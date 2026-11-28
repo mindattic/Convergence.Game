@@ -143,7 +143,7 @@ namespace GridGame.App
             new Lesson { Id = "taunt", Title = "Roles & Taunt", FocusSlot = 0, Waits = true, Scene = "taunt", SceneFirst = true,
                 Short = "Commander, each of us has a role. Order the Tank to Taunt and every foe in reach comes for it, so our casters can finish their spells.",
                 Text = "Commander, each of us has a role. The Tank taunts: Taunt makes every enemy in reach come for it, so our casters can finish their spells. Strikers hit hardest, the Healer mends.",
-                Example = "Example: the Tank → Taunt → Go.",
+                Example = "Example: the Tank → Taunt → Perform.",
                 Done = (b, c, e) => e.Exists(x => x is BuffAppliedEvent a && a.BuffId == "taunting"),
                 Marks = b => b.SlotMarks(a => (a.Id ?? "").Contains("taunt")) },
             new Lesson { Id = "guard", Title = "Guard us", Patience = 2,
