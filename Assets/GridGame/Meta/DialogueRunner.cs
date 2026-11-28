@@ -397,8 +397,8 @@ namespace GridGame.Meta
                     return had ? null : $"{c.Class(e.Id).Name} joins you!";
                 }
                 case DialogueEffectType.JoinNpc:
-                    // Named bare, like every archetype (canon, 2026-11-21): "Blacksmith joins the caravan!".
-                    return s.Flags.Add(ContentLoader.NpcFlagPrefix + e.Id) ? $"{Npc(e.Id)} joins the caravan!" : null;
+                    // Named bare, like every archetype (canon, 2026-11-21): "Blacksmith joins the caravan".
+                    return s.Flags.Add(ContentLoader.NpcFlagPrefix + e.Id) ? $"{Npc(e.Id)} joins the caravan" : null;
                 case DialogueEffectType.OpenStation:
                     return $"{CampUnlocks.StationName(e.Id)} opens at Camp!";
                 case DialogueEffectType.JoinHero:

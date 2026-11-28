@@ -118,11 +118,11 @@ namespace GridGame.App
                 if (report.UnlockedStage != null) Ui.MenuRow("New stage unlocked", report.UnlockedStage, null, list).WithKindIcon(RowKind.Stage).Q<Label>("value").AddToClassList("gold");
                 if (report.NewSlots > 0) Ui.MenuRow("Ability slot unlocked!", $"+{report.NewSlots}", null, list).WithKindIcon(RowKind.Ability).Q<Label>("label").AddToClassList("good");
                 foreach (var g in report.GuestsJoined)
-                    Ui.MenuRow($"{c.Class(g).Name} joins the caravan!", "New hero", null, list).WithKindIcon(RowKind.Hero, g).Q<Label>("label").AddToClassList("good");
+                    Ui.MenuRow($"{c.Class(g).Name} joins the caravan", "New hero", null, list).WithKindIcon(RowKind.Hero, g).Q<Label>("label").AddToClassList("good");
                 // GG-T537: a vendor whose story beat is this clear arrives at Camp (its join scene plays on the way there).
                 foreach (var arrival in CampUnlocks.Arrivals(c, App.Save, stageId))
                 {
-                    var ar = Ui.MenuRow(arrival + "!", "At Camp", null, list);
+                    var ar = Ui.MenuRow(arrival, "At Camp", null, list);
                     ar.name = "results-arrival";
                     ar.KindIcon(RowKind.Npc);
                     ar.Q<Label>("label").AddToClassList("good");
@@ -538,7 +538,7 @@ namespace GridGame.App
             Ui.Margin(Ui.Thumb(def.Id, box, 96), right: Space.S16);
             var text = Ui.El("col", box);
             text.style.flexGrow = 1; text.style.flexShrink = 1;
-            var head = Ui.Text($"{def.Name} wants to join you!", "t-h2 good", text);
+            var head = Ui.Text($"{def.Name} wants to join you", "t-h2 good", text);
             head.style.whiteSpace = WhiteSpace.Normal;
             var sub = Ui.Text($"Lv {offer.Level} - fights on its own with the Pincer keyword. No gear or skills; grows slowly (max Lv {Domestication.LevelCap}).", "small dim", text);
             sub.style.whiteSpace = WhiteSpace.Normal;
@@ -596,7 +596,7 @@ namespace GridGame.App
             if (wandererTalked)
             {
                 bool joined = App.Save.Hero(def.Id) != null;
-                Ui.Text(joined ? $"{def.Name} joins the caravan!" : $"{def.Name} goes their own way.", joined ? "h2 good" : "h2 dim", text).style.whiteSpace = WhiteSpace.Normal;
+                Ui.Text(joined ? $"{def.Name} joins the caravan" : $"{def.Name} goes their own way.", joined ? "h2 good" : "h2 dim", text).style.whiteSpace = WhiteSpace.Normal;
                 if (!joined) Ui.Text("Back to the road. You may meet them again.", "small dim", text);
                 return;
             }
