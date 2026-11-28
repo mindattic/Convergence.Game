@@ -323,6 +323,7 @@ namespace GridGame.App
             waveLabel.style.flexShrink = 0;
             coinLabel = Ui.Text("", "h2 gold shadow", bar);
             coinLabel.style.width = Fit.W(17f); coinLabel.style.unityTextAlign = TextAnchor.MiddleRight;
+            coinLabel.style.backgroundColor = Palette.Shade; coinLabel.style.borderTopLeftRadius = coinLabel.style.borderTopRightRadius = coinLabel.style.borderBottomLeftRadius = coinLabel.style.borderBottomRightRadius = Space.S8; // GG-T2149: pale backdrop shards pass behind the top bar
         }
 
         /// <summary>The announcement anchor (§9.0, GG-T1824): an empty, input-free box on the board's top edge where the
