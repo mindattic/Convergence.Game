@@ -1,12 +1,12 @@
 {
   "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
-  "name": "GridGame",
+  "name": "Convergence: Fall of Somnolith",
   "kind": "game",
   "tagline": "Tactics where position is the only weapon.",
-  "summary": "GridGame is a portrait-mobile tactics RPG in Unity 6: Terra Battle-style pincer combat on a Grandia II-style timeline that only moves when you act, plus a Final Fantasy-style camp, all on a deterministic, engine-free battle core.",
+  "summary": "Convergence: Fall of Somnolith is a portrait-mobile tactics RPG in Unity 6: Terra Battle-style pincer combat on a Grandia II-style timeline that only moves when you act, plus a Final Fantasy-style camp, all on a deterministic, engine-free battle core.",
   "pitchTitle": "Every drop asks one question: does it finish a line?",
   "pitch": [
-    "In GridGame, moving never deals damage. You drag a hero across a 6 by 8 board one tile at a time, anyone in the way slides into the tile you just left, and you strike by trapping enemies in an unbroken straight line between two heroes. Chains, supporters and 2 by 2 bosses that need a pincer as wide as they are turn every drag into a small puzzle.",
+    "In Convergence, moving never deals damage. You drag a hero across a 6 by 8 board one tile at a time, anyone in the way slides into the tile you just left, and you strike by trapping enemies in an unbroken straight line between two heroes. Chains, supporters and 2 by 2 bosses that need a pincer as wide as they are turn every drag into a small puzzle.",
     "Thinking time is free. The clock advances only when you commit an action, so a battle plays the same on a five-minute bus ride as in an all-night session. Enemy turns load toward an act line you can see, hits in the pushback zone shove them back, and spell casts ride a second lane where a well-timed hit staggers and cancels them.",
     "Between battles there is a full camp in the Final Fantasy tradition: merchant, blacksmith, alchemist, inn, caravan upgrades, a summon circle, bounties and a bestiary, across ten themes and 25 hand-built stages.",
     "Under the art is a rules engine written as pure, seeded C# with no `UnityEngine` reference. Every battle is reproducible, a built-in bot can play any stage in seconds, and content such as classes, abilities, items, recipes and stages is JSON validated at load."
@@ -44,7 +44,7 @@
   "stack": ["C#", "Unity 6", "UI Toolkit", "Android", "Windows", "WebGL"],
   "ecosystem": {
     "text": [
-      "GridGame keeps player profiles and settings through Unity.Shared and records its battle clips with MindAttic.Media.Capture.",
+      "Convergence keeps player profiles and settings through Unity.Shared and records its battle clips with MindAttic.Media.Capture.",
       "TownWalker is its traversal lab, testing how a town on giant legs could carry the party across a monster-overrun world."
     ],
     "related": [
@@ -60,7 +60,7 @@
       "The campaign plays end to end through the real UI, and Windows and Android release builds, a crash reporter and release lint are in place.",
       "The work toward 1.0 is the front door and onboarding drills, the Commander story and regional lore, Trust and team cohesion, one consistent hub, fair summoning, complete audio and art, and the Google Play release itself. Story crawl text is still placeholder."
     ],
-    "milestone": "GridGame 1.0: a polished, releasable game on Google Play."
+    "milestone": "Convergence 1.0: a polished, releasable game on Google Play."
   },
   "callToAction": "Take your first pincer"
 }

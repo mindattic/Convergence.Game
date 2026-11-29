@@ -62,7 +62,7 @@ namespace Convergence.App
         {
             bool ok = SignedIn;
             if (ok) { try { GGICloud_Synchronize(); } catch (Exception) { } }
-            else if (interactive) Debug.Log("[Cloud] iCloud unavailable: sign into iCloud and allow GridGame to use iCloud in Settings");
+            else if (interactive) Debug.Log("[Cloud] iCloud unavailable: sign into iCloud and allow Convergence to use iCloud in Settings");
             done(ok);
         }
 

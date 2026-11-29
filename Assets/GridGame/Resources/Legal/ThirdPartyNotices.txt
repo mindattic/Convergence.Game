@@ -1,6 +1,6 @@
 THIRD-PARTY NOTICES
 
-GridGame includes software and assets from the parties below, used under the licenses named. Art, music and sound credits are on the Credits screen.
+Convergence: Fall of Somnolith includes software and assets from the parties below, used under the licenses named. Art, music and sound credits are on the Credits screen.
 
 UNITY
 Made with Unity. Unity engine, Input System, UI Toolkit, In-App Purchasing and Test Framework packages are copyright Unity Technologies, used under the Unity Terms of Service and the Unity Companion License (https://unity.com/legal).

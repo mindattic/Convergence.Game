@@ -456,7 +456,7 @@ namespace Convergence.App
             }
         }
 
-        /// <summary>GG-T1645: the last drill won, so Start Campaign's New to GridGame? now defaults to Skip.</summary>
+        /// <summary>GG-T1645: the last drill won, so Start Campaign's New to Convergence? now defaults to Skip.</summary>
         private void MarkDrillsFinished()
         {
             if (App.Settings == null || App.Settings.DrillsFinished) return;

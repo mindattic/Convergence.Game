@@ -178,7 +178,7 @@ namespace Convergence.App
                 App.Persist();
                 go();
             }
-            Confirm.Choose("New to GridGame?",
+            Confirm.Choose("New to " + GameApp.Series + "?",
                 veteran ? "You've run the drills before, Commander. Skip them and go straight to Camp, or run them again."
                         : "A few short drills teach the board before the campaign begins. Skip them if you know the game.",
                 "Play the drills", RowKind.Enter, go, "Skip to Camp", RowKind.Station, Skip, veteran, "newgame-drills");
