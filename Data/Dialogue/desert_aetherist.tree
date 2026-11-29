@@ -1,0 +1,26 @@
+dialogue desert_aetherist
+title: The dust-sifter
+trigger: StageCleared desert-02
+speaker aetherist - name=Manasmith portrait=aetherist-00
+speaker alchemist - name=Alchemist portrait=alchemist
+
+node hail aetherist
+  Off the trays. Every grain on them is a day's sifting.
+  -> letter
+
+node letter alchemist
+  He's the refiner I wrote to. Waystone dust spoils in a week. He can make it keep.
+  -> ask
+
+node ask aetherist
+  I can. Twenty years in the Choir's mines taught me. For years my best shards went north into the Arkgrave fog, paid in Halcyon coin. I'd like to know who's still minting it. Your wagon looks like a good place to ask.
+  * Climb on. Bring the trays. -> joined
+  * Why did you leave the mines? -> why
+
+node why aetherist
+  I sifted for the Choir for twenty years. Nobody ever asked where the shards went. Now I'm asking.
+  -> joined
+
+node joined aetherist
+  Bring me dust, I'll make you Shards. I keep a ledger. So should you.
+  do: JoinNpc aetherist

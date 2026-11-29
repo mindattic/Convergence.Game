@@ -1,11 +1,10 @@
 dialogue desert2_party_talk
 title: Marching north
 trigger: ThemeStart desert2
-speaker commander $commander
 speaker aetherist - name=Manasmith portrait=aetherist-00
 
-node a commander
-  The shell's still breaking, and the whole red host is marching north. Toward the arches. My people's arches.
+node a aetherist
+  The shell's still breaking, and the whole red host is marching north. Toward the arches.
   -> b
 
 node b aetherist

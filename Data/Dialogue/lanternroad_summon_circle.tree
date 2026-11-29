@@ -1,0 +1,16 @@
+dialogue lanternroad_summon_circle
+title: A calling circle
+trigger: StageCleared lanternroad-02
+speaker alchemist - name=Alchemist portrait=alchemist
+
+node a alchemist
+  See the ring burned into the shrine floor? Every lantern on the wall leans toward it.
+  -> b
+
+node b alchemist
+  A calling circle. Pilgrims used them to send for help along the road. Put coin in the bowl, and someone out there looking for a cause hears it.
+  -> c
+
+node c alchemist
+  Take it back to camp. You'll want every hand you can get.
+  do: OpenStation summon

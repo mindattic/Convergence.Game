@@ -1,0 +1,29 @@
+dialogue talk_alchemist_beacon
+title: A beacon
+trigger: Talk npc:alchemist
+when: NpcJoined aetherist
+once
+speaker alchemist - name=Alchemist portrait=alchemist
+
+node open alchemist
+  The smith says the engines are a wall. I've been doing sums of my own.
+  * What do yours say? -> beacon
+  * Why not a wall? -> wall
+  * Later. -> later
+
+node beacon alchemist
+  It comes down whatever anyone does. The engines choose where. A beacon on a coast, so the ship hits sand and not the town.
+  -> more
+
+node wall alchemist
+  Walls hold until they don't. Then everyone behind them is surprised. I'd rather not be surprised.
+  -> more
+
+node more alchemist
+  Go on. I like being argued with.
+  * What do your sums say? -> beacon
+  * Why not a wall? -> wall
+  * That's enough. -> later
+
+node later alchemist
+  Think about it. Somebody should.

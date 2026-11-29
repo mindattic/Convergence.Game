@@ -1,0 +1,28 @@
+dialogue talk_aetherist_mines
+title: The mines
+trigger: Talk npc:aetherist
+once
+speaker aetherist - name=Manasmith portrait=aetherist-00
+
+node open aetherist
+  You want the mines. Fine. Ask, and I'll tell you what I can prove.
+  * What did you do there? -> work
+  * What didn't add up? -> sums
+  * Never mind. -> later
+
+node work aetherist
+  Weighed. Every cart of mana that came out, every cart that went up the spire. Twenty years of carts.
+  -> more
+
+node sums aetherist
+  Twice what the Lullaby needs went up that spire. Three times, some years. I asked once. Once was enough.
+  -> more
+
+node more aetherist
+  Next.
+  * What did you do there? -> work
+  * What didn't add up? -> sums
+  * That's all. -> later
+
+node later aetherist
+  Good. I charge for speculation.

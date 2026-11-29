@@ -8,14 +8,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:910a938f8bb7d36db0d7d094698f2e4e604f297709a37ad5854a11823e9a94e7",
+      "hash": "sha256:c8887794ba435fbb1c5d867d636884e5f6a0e7a4ca82e4ca8122c1b0430e6e20",
       "about": [
         "character-alchemist",
-        "character-commander",
         "place-bloom"
       ],
       "speakers": [
-        "character-commander",
         "character-alchemist"
       ],
       "payload": {
@@ -24,14 +22,14 @@
         "nodes": [
           {
             "id": "a",
-            "speaker": "character-commander",
-            "line": "Red flowers on the Choir's white stone. This came down from the Somnolith, and it isn't taking anything. I can feel that it isn't.",
+            "speaker": "character-alchemist",
+            "line": "Red flowers on the Choir's white stone. This came down from the Somnolith, and it isn't taking anything. My best ingredients have always come from here. Now I know why.",
             "next": "b"
           },
           {
             "id": "b",
             "speaker": "character-alchemist",
-            "line": "My best ingredients have always come from here. It all fell here, and it took root: moss, blossom, beasts come back changed. Not only death. Look at you. Out here nobody paid for you to breathe."
+            "line": "Moss, blossom, beasts come back changed. The Wild live in it and nobody tithes them. And look at you. Out here nobody paid for you to breathe."
           }
         ]
       }
@@ -437,7 +435,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ace95126776dcd81ac4cccadf79a125828ba5e1511fbf6c4308d2ac53533d0a9",
+      "hash": "sha256:eb874055ae44493914fc143b6db8fe5bf8451c0bdd46670ebdebb722344f451c",
       "about": [
         "character-aetherist"
       ],
@@ -451,15 +449,15 @@
           {
             "id": "greet",
             "speaker": "character-aetherist",
-            "line": "Back again? Mind the trays. The dust on them still remembers being part of something bigger.",
+            "line": "Back again. Mind the trays. What are you after?",
             "choices": [
               {
                 "text": "What is the dust, really?",
                 "next": "dust"
               },
               {
-                "text": "Do you still sing?",
-                "next": "hymn"
+                "text": "How do you make it keep?",
+                "next": "keep"
               },
               {
                 "text": "Just passing through.",
@@ -470,19 +468,19 @@
           {
             "id": "dust",
             "speaker": "character-aetherist",
-            "line": "Crust off the Somnolith. Most of it's dead stone. A little still holds mana, and if you sing to it right, it gathers into a Shard instead of drifting home.",
+            "line": "Crust off the Somnolith. Most of it's dead stone. A little still holds mana, and left alone it drifts home. I don't leave it alone.",
             "next": "greet"
           },
           {
-            "id": "hymn",
+            "id": "keep",
             "speaker": "character-aetherist",
-            "line": "Not their Lullaby. I sang that for the Choir until I saw where the surplus went. Now I only hum to the trays. They listen better.",
+            "line": "Press, heat, patience. The Choir taught me. They also taught me to weigh what goes in and what comes out. Those numbers never matched.",
             "next": "greet"
           },
           {
             "id": "bye",
             "speaker": "character-aetherist",
-            "line": "Go carefully. And bring me anything that glitters when the Somnolith is up."
+            "line": "Bring me anything that glitters when the Somnolith's up. Receipts optional. Not really."
           }
         ]
       }
@@ -912,14 +910,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:cd4491ed4dc4fea7ee3a5616e958138bd5ae4c5dfd5a22baf98f51d058dc510c",
+      "hash": "sha256:7155e66d7f67ad9b6882191efd562fe4a0fad192dac1fcc36b22b79fec23df1e",
       "about": [
         "character-aetherist",
-        "character-commander",
         "place-cave"
       ],
       "speakers": [
-        "character-commander",
         "character-aetherist",
         "$trusted"
       ],
@@ -929,8 +925,8 @@
         "nodes": [
           {
             "id": "a",
-            "speaker": "character-commander",
-            "line": "The wraith knights lowered their blades to me, then fought us anyway. And this arch hummed awake as I passed. What is it holding up?",
+            "speaker": "character-aetherist",
+            "line": "The wraith knights lowered their blades to you, then fought us anyway. And that arch hummed awake as you passed. Ask me what it's holding up.",
             "next": "b"
           },
           {
@@ -4507,14 +4503,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:f6511b48c6a76c0cb545f315430e16ce80e89285dd04cdadc72039d905887b6a",
+      "hash": "sha256:c99b186b74d9d0a7ed30a7039e4dea51186eac70e22e03722cd113aba4c98401",
       "about": [
         "character-aetherist",
-        "character-commander",
         "place-desert2"
       ],
       "speakers": [
-        "character-commander",
         "character-aetherist"
       ],
       "payload": {
@@ -4523,8 +4517,8 @@
         "nodes": [
           {
             "id": "a",
-            "speaker": "character-commander",
-            "line": "The shell's still breaking, and the whole red host is marching north. Toward the arches. My people's arches.",
+            "speaker": "character-aetherist",
+            "line": "The shell's still breaking, and the whole red host is marching north. Toward the arches.",
             "next": "b"
           },
           {
@@ -4541,14 +4535,15 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:5ceceb46a2ec419177c79b16af61d216093d060cd8b3d73e6a897c593b067086",
+      "hash": "sha256:324873ff6fc4431a93ecd6c8663bb7e8a88a3c507f7595e36df6327aa7f1e5fb",
       "about": [
         "character-aetherist",
+        "character-alchemist",
         "place-desert-02"
       ],
       "speakers": [
         "character-aetherist",
-        "$commander"
+        "character-alchemist"
       ],
       "payload": {
         "title": "The dust-sifter",
@@ -4557,40 +4552,40 @@
           {
             "id": "hail",
             "speaker": "character-aetherist",
-            "line": "Don't step on the trays! Every grain on them took me a day to sift out of the sand.",
-            "next": "reply"
+            "line": "Off the trays. Every grain on them is a day's sifting.",
+            "next": "letter"
           },
           {
-            "id": "reply",
-            "speaker": "$commander",
-            "line": "You're sifting the Shardfall? The Choir punishes anyone who steals from its dig.",
+            "id": "letter",
+            "speaker": "character-alchemist",
+            "line": "He's the refiner I wrote to. Waystone dust spoils in a week. He can make it keep.",
             "next": "ask"
           },
           {
             "id": "ask",
             "speaker": "character-aetherist",
-            "line": "Then it's a good thing I'm leaving. You have a wagon and I have a trade: bring me dust, I'll make you Shards. Room for one more?",
+            "line": "I can. Twenty years in the Choir's mines taught me. For years my best shards went north into the Arkgrave fog, paid in Halcyon coin. I'd like to know who's still minting it. Your wagon looks like a good place to ask.",
             "choices": [
               {
-                "text": "Climb on. We could use a trade.",
+                "text": "Climb on. Bring the trays.",
                 "next": "joined"
               },
               {
-                "text": "How do you make Shards out of dust?",
-                "next": "hymn"
+                "text": "Why did you leave the mines?",
+                "next": "why"
               }
             ]
           },
           {
-            "id": "hymn",
+            "id": "why",
             "speaker": "character-aetherist",
-            "line": "I sing to it. I learned the Lullaby in the Cathedral's lower choir, then learned to sing it backwards. It makes the mana gather instead of drain.",
+            "line": "I sifted for the Choir for twenty years. Nobody ever asked where the shards went. Now I'm asking.",
             "next": "joined"
           },
           {
             "id": "joined",
             "speaker": "character-aetherist",
-            "line": "Then I'll set my trays by your fire. Keep bringing me dust and I'll keep you in Shards."
+            "line": "Bring me dust, I'll make you Shards. I keep a ledger. So should you."
           }
         ]
       }
@@ -4601,13 +4596,17 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b42ea56e7499627abe6b6fda4305af700de5439e2919142de8f2e437596c1f5f",
+      "hash": "sha256:9cab0f2c6d8ec2e81879c07923041c7f5aa254ecec6ec876c6d0bceb31808bbc",
       "about": [
-        "character-alchemist"
+        "character-alchemist",
+        "character-blacksmith",
+        "character-merchant",
+        "place-lanternroad-01"
       ],
       "speakers": [
-        "character-alchemist",
-        "$commander"
+        "character-merchant",
+        "character-blacksmith",
+        "character-alchemist"
       ],
       "payload": {
         "title": "A splice-cutter",
@@ -4615,41 +4614,41 @@
         "nodes": [
           {
             "id": "hail",
-            "speaker": "character-alchemist",
-            "line": "Careful where you step. I've got a whole batch drying on those rocks.",
-            "next": "reply"
+            "speaker": "character-merchant",
+            "line": "That's the shrine, partner. Last bottle's in my pack, and she's the one who fills them.",
+            "next": "flux"
           },
           {
-            "id": "reply",
-            "speaker": "$commander",
-            "line": "A splice-cutter? Out here?",
+            "id": "flux",
+            "speaker": "character-blacksmith",
+            "line": "Need flux. For Halcyon metal. Merchant says you make it.",
             "next": "ask"
           },
           {
             "id": "ask",
             "speaker": "character-alchemist",
-            "line": "Someone has to study what the red rivers do. I could use a wagon. Mind if I come along?",
+            "line": "I do. Flux, cures, whatever the shrine lamps leave behind. You, the quiet one. Hold out your hand. Everyone's light dims a bit each year. Yours hasn't dimmed at all. Sit still.",
             "choices": [
               {
-                "text": "Climb on.",
+                "text": "Come with us. Bring the flux.",
                 "next": "joined"
               },
               {
-                "text": "Is it safe?",
-                "next": "safe"
+                "text": "What's wrong with my hand?",
+                "next": "hand"
               }
             ]
           },
           {
-            "id": "safe",
+            "id": "hand",
             "speaker": "character-alchemist",
-            "line": "Safer than leaving me here. I'll keep you patched up.",
+            "line": "Nothing. That's what's wrong with it. I'd like to keep looking, if there's room on your wagon.",
             "next": "joined"
           },
           {
             "id": "joined",
             "speaker": "character-alchemist",
-            "line": "Here, take this bottle. You'll need it sooner than you think."
+            "line": "Here, a first bottle. Fill it before you need it, not after."
           }
         ]
       }
@@ -4698,14 +4697,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:f04caeb23139ab3fda2eb808e7f5a35bc4fe17a4f0fd0368decbc9adec80ce1f",
+      "hash": "sha256:9c70159f8ce2353a8c892966797e57beeadd7b572700e6ff89fbdcb1246dddee",
       "about": [
         "character-alchemist",
-        "character-commander",
         "place-desert"
       ],
       "speakers": [
-        "character-commander",
         "character-alchemist",
         "$trusted"
       ],
@@ -4715,14 +4712,14 @@
         "nodes": [
           {
             "id": "a",
-            "speaker": "character-commander",
-            "line": "Red earth, and horns taller than towers. Did these fall? My hand aches when I go near them.",
+            "speaker": "character-alchemist",
+            "line": "Red earth, and horns taller than towers. Some of them fell: the Somnolith's own shell, shed as it comes. The Choir digs it out and the Ember pray for the rest.",
             "next": "b"
           },
           {
             "id": "b",
             "speaker": "character-alchemist",
-            "line": "Some of them are the Somnolith's own shell, shed as it comes. The Choir digs it out and the Ember pray for the rest. And that ache is your mana answering. Everyone's runs thin. Yours is whole. I've never seen that.",
+            "line": "Your hand aches near them, doesn't it? That's your mana answering. Everyone's runs thin. Yours is whole. I've never seen that.",
             "choices": [
               {
                 "text": "You've watched my hand all morning. Say it.",
@@ -6606,14 +6603,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:15f9fbc7011e0460ce6ff7657d7cc089e2b9b686733fcb329de4865b184b2930",
+      "hash": "sha256:4312c3fb41b459eb028bac8f9d7ad0e2b4022c9df403701cba5a0107e4e65915",
       "about": [
         "character-alchemist",
-        "character-commander",
         "place-lanternroad"
       ],
       "speakers": [
-        "character-commander",
         "character-alchemist",
         "$trusted"
       ],
@@ -6623,8 +6618,8 @@
         "nodes": [
           {
             "id": "a",
-            "speaker": "character-commander",
-            "line": "That mural lit when I touched it. One moon, and nothing beside it. I know that sky. I don't know how I know it.",
+            "speaker": "character-alchemist",
+            "line": "That mural lit when you touched it. One moon, and nothing beside it. You looked at it like you knew that sky.",
             "next": "b"
           },
           {
@@ -6679,13 +6674,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:68bc95ab0c4979c4707793ba3707a7f7e72977d2f79f68e7bbf45b095b36b4a4",
+      "hash": "sha256:bf8fe7a833f20c88cb50abfb9415a5558ce29a1744d52a2554631b2d6f1e02e6",
       "about": [
         "character-alchemist",
         "place-lanternroad-02"
       ],
       "speakers": [
-        "$commander",
         "character-alchemist"
       ],
       "payload": {
@@ -6694,8 +6688,8 @@
         "nodes": [
           {
             "id": "a",
-            "speaker": "$commander",
-            "line": "There's a ring burned into the shrine floor, and every lantern on the wall leans toward it.",
+            "speaker": "character-alchemist",
+            "line": "See the ring burned into the shrine floor? Every lantern on the wall leans toward it.",
             "next": "b"
           },
           {
@@ -6706,8 +6700,8 @@
           },
           {
             "id": "c",
-            "speaker": "$commander",
-            "line": "Then we'll carry it back to camp. We need every hand we can get."
+            "speaker": "character-alchemist",
+            "line": "Take it back to camp. You'll want every hand you can get."
           }
         ]
       }
@@ -9173,6 +9167,456 @@
             "id": "worth",
             "speaker": "$trusted",
             "line": "Don't promise that. Just don't make me regret it."
+          }
+        ]
+      }
+    },
+    "dialogue:talk_aetherist_coin": {
+      "key": "dialogue:talk_aetherist_coin",
+      "id": "conversation-talk-aetherist-coin",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4572791f5c69cf107ddb5d4e57c86fa7d86d81134a7d66edc4d0413c4dcdbf9e",
+      "about": [
+        "character-aetherist"
+      ],
+      "speakers": [
+        "character-aetherist"
+      ],
+      "payload": {
+        "title": "Halcyon coin",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "character-aetherist",
+            "line": "Look at this. Halcyon coin. Paid for my best shards, year after year. Not a scratch on it.",
+            "choices": [
+              {
+                "text": "Who paid you in it?",
+                "next": "who"
+              },
+              {
+                "text": "Where did your shards end up?",
+                "next": "where"
+              },
+              {
+                "text": "Later.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "who",
+            "speaker": "character-aetherist",
+            "line": "A broker in the Arkgrave fog. Never saw a face. Ten thousand years since anyone minted these, and somebody still has a purse of them.",
+            "next": "more"
+          },
+          {
+            "id": "where",
+            "speaker": "character-aetherist",
+            "line": "Wherever the buyer took them. I stopped asking. That was a mistake. I've started again.",
+            "next": "more"
+          },
+          {
+            "id": "more",
+            "speaker": "character-aetherist",
+            "line": "Well?",
+            "choices": [
+              {
+                "text": "Who paid you in it?",
+                "next": "who"
+              },
+              {
+                "text": "Where did your shards end up?",
+                "next": "where"
+              },
+              {
+                "text": "That's all.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "later",
+            "speaker": "character-aetherist",
+            "line": "Keep your eyes open in the fog."
+          }
+        ]
+      }
+    },
+    "dialogue:talk_aetherist_mines": {
+      "key": "dialogue:talk_aetherist_mines",
+      "id": "conversation-talk-aetherist-mines",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:eb41feb80c8ef391bf793a3cbebf3cfb5caca04162a66ed5cd9153f0cdbd0d4a",
+      "about": [
+        "character-aetherist"
+      ],
+      "speakers": [
+        "character-aetherist"
+      ],
+      "payload": {
+        "title": "The mines",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "character-aetherist",
+            "line": "You want the mines. Fine. Ask, and I'll tell you what I can prove.",
+            "choices": [
+              {
+                "text": "What did you do there?",
+                "next": "work"
+              },
+              {
+                "text": "What didn't add up?",
+                "next": "sums"
+              },
+              {
+                "text": "Never mind.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "work",
+            "speaker": "character-aetherist",
+            "line": "Weighed. Every cart of mana that came out, every cart that went up the spire. Twenty years of carts.",
+            "next": "more"
+          },
+          {
+            "id": "sums",
+            "speaker": "character-aetherist",
+            "line": "Twice what the Lullaby needs went up that spire. Three times, some years. I asked once. Once was enough.",
+            "next": "more"
+          },
+          {
+            "id": "more",
+            "speaker": "character-aetherist",
+            "line": "Next.",
+            "choices": [
+              {
+                "text": "What did you do there?",
+                "next": "work"
+              },
+              {
+                "text": "What didn't add up?",
+                "next": "sums"
+              },
+              {
+                "text": "That's all.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "later",
+            "speaker": "character-aetherist",
+            "line": "Good. I charge for speculation."
+          }
+        ]
+      }
+    },
+    "dialogue:talk_aetherist_taps": {
+      "key": "dialogue:talk_aetherist_taps",
+      "id": "conversation-talk-aetherist-taps",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:31fb63f9d846b9f669f314027c8050f69031349a8a935e5f47d852fc8e5b7033",
+      "about": [
+        "character-aetherist"
+      ],
+      "speakers": [
+        "character-aetherist"
+      ],
+      "payload": {
+        "title": "More taps",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "character-aetherist",
+            "line": "Everyone at this fire has a theory about your engines. Want mine? It's cheaper than theirs.",
+            "choices": [
+              {
+                "text": "What do you think they are?",
+                "next": "taps"
+              },
+              {
+                "text": "You don't trust the plan.",
+                "next": "plan"
+              },
+              {
+                "text": "Not today.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "taps",
+            "speaker": "character-aetherist",
+            "line": "Halcyon built taps and called them Anchors. Why would these be any different? Push it away and every lamp in the world goes out with it.",
+            "next": "more"
+          },
+          {
+            "id": "plan",
+            "speaker": "character-aetherist",
+            "line": "I don't trust anything I haven't weighed. You haven't let me weigh this one.",
+            "next": "more"
+          },
+          {
+            "id": "more",
+            "speaker": "character-aetherist",
+            "line": "Anything else? I'm not getting any less suspicious.",
+            "choices": [
+              {
+                "text": "What do you think they are?",
+                "next": "taps"
+              },
+              {
+                "text": "You don't trust the plan.",
+                "next": "plan"
+              },
+              {
+                "text": "No.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "later",
+            "speaker": "character-aetherist",
+            "line": "Bring me a receipt and I'll believe anything."
+          }
+        ]
+      }
+    },
+    "dialogue:talk_alchemist_beacon": {
+      "key": "dialogue:talk_alchemist_beacon",
+      "id": "conversation-talk-alchemist-beacon",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:55dc43da28b29209b50319990e928ff7bb4f08553f875ec3d92c29aa4459849b",
+      "about": [
+        "character-alchemist"
+      ],
+      "speakers": [
+        "character-alchemist"
+      ],
+      "payload": {
+        "title": "A beacon",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "character-alchemist",
+            "line": "The smith says the engines are a wall. I've been doing sums of my own.",
+            "choices": [
+              {
+                "text": "What do yours say?",
+                "next": "beacon"
+              },
+              {
+                "text": "Why not a wall?",
+                "next": "wall"
+              },
+              {
+                "text": "Later.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "beacon",
+            "speaker": "character-alchemist",
+            "line": "It comes down whatever anyone does. The engines choose where. A beacon on a coast, so the ship hits sand and not the town.",
+            "next": "more"
+          },
+          {
+            "id": "wall",
+            "speaker": "character-alchemist",
+            "line": "Walls hold until they don't. Then everyone behind them is surprised. I'd rather not be surprised.",
+            "next": "more"
+          },
+          {
+            "id": "more",
+            "speaker": "character-alchemist",
+            "line": "Go on. I like being argued with.",
+            "choices": [
+              {
+                "text": "What do your sums say?",
+                "next": "beacon"
+              },
+              {
+                "text": "Why not a wall?",
+                "next": "wall"
+              },
+              {
+                "text": "That's enough.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "later",
+            "speaker": "character-alchemist",
+            "line": "Think about it. Somebody should."
+          }
+        ]
+      }
+    },
+    "dialogue:talk_alchemist_flux": {
+      "key": "dialogue:talk_alchemist_flux",
+      "id": "conversation-talk-alchemist-flux",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fd3c620716c76a17ca53136c994e7c6c3baaa8491393b460de08b905143afaaf",
+      "about": [
+        "character-alchemist"
+      ],
+      "speakers": [
+        "character-alchemist"
+      ],
+      "payload": {
+        "title": "The smith's flux",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "character-alchemist",
+            "line": "You want to know what I put in the smith's flux. Everyone does. He won't ask.",
+            "choices": [
+              {
+                "text": "What's in it?",
+                "next": "in"
+              },
+              {
+                "text": "Why does Halcyon metal need it?",
+                "next": "why"
+              },
+              {
+                "text": "Another time.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "in",
+            "speaker": "character-alchemist",
+            "line": "Shrine-lamp soot, salt, and one drop of my own colour. Don't tell him the last part. He'd refuse it.",
+            "next": "more"
+          },
+          {
+            "id": "why",
+            "speaker": "character-alchemist",
+            "line": "Halcyon metal remembers being whole and fights anything that changes it. The flux makes it forget, just long enough for a hammer.",
+            "next": "more"
+          },
+          {
+            "id": "more",
+            "speaker": "character-alchemist",
+            "line": "Anything else? I have a kettle on.",
+            "choices": [
+              {
+                "text": "What's in it?",
+                "next": "in"
+              },
+              {
+                "text": "Why does Halcyon metal need it?",
+                "next": "why"
+              },
+              {
+                "text": "That's all.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "later",
+            "speaker": "character-alchemist",
+            "line": "Your secret's safe. So is mine."
+          }
+        ]
+      }
+    },
+    "dialogue:talk_alchemist_light": {
+      "key": "dialogue:talk_alchemist_light",
+      "id": "conversation-talk-alchemist-light",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c76b4f08e6fbfe2e92dc4739fbc06ef56a9f0ba2fd23373077bff431966dca68",
+      "about": [
+        "character-alchemist"
+      ],
+      "speakers": [
+        "character-alchemist"
+      ],
+      "payload": {
+        "title": "Hands, please",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "character-alchemist",
+            "line": "Hands, please. Palms up. Hold still.",
+            "choices": [
+              {
+                "text": "Is something wrong?",
+                "next": "wrong"
+              },
+              {
+                "text": "What are you writing?",
+                "next": "writing"
+              },
+              {
+                "text": "Not now.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "wrong",
+            "speaker": "character-alchemist",
+            "line": "No. Same as last week. Nothing's wrong.",
+            "next": "more"
+          },
+          {
+            "id": "writing",
+            "speaker": "character-alchemist",
+            "line": "Numbers. Yours, and the sky's. I'm not sure yet they belong on the same page.",
+            "next": "more"
+          },
+          {
+            "id": "more",
+            "speaker": "character-alchemist",
+            "line": "A little longer. Don't fidget.",
+            "choices": [
+              {
+                "text": "Is something wrong?",
+                "next": "wrong"
+              },
+              {
+                "text": "What are you writing?",
+                "next": "writing"
+              },
+              {
+                "text": "That's enough.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "later",
+            "speaker": "character-alchemist",
+            "line": "Fine. Same time next week. Don't look at me like that."
           }
         ]
       }

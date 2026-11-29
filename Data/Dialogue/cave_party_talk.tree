@@ -1,12 +1,11 @@
 dialogue cave_party_talk
 title: Where the light goes
 trigger: ThemeStart cave
-speaker commander $commander
 speaker trusted $trusted
 speaker aetherist - name=Manasmith portrait=aetherist-00
 
-node a commander
-  The wraith knights lowered their blades to me, then fought us anyway. And this arch hummed awake as I passed. What is it holding up?
+node a aetherist
+  The wraith knights lowered their blades to you, then fought us anyway. And that arch hummed awake as you passed. Ask me what it's holding up.
   -> b
 
 node b aetherist

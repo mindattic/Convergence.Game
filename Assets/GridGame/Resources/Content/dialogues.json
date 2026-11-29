@@ -583,20 +583,21 @@
     "Trigger": { "Kind": "StageCleared", "Id": "lanternroad-01" },
     "Speakers": [
       { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" },
-      { "Id": "commander", "Class": "$commander" }
+      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" },
+      { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" }
     ],
     "Nodes": [
-      { "Id": "hail", "Speaker": "alchemist", "Next": "reply" },
-      { "Id": "reply", "Speaker": "commander", "Next": "ask" },
+      { "Id": "hail", "Speaker": "merchant", "Next": "flux" },
+      { "Id": "flux", "Speaker": "smith", "Next": "ask" },
       {
         "Id": "ask", "Speaker": "alchemist",
         "Choices": [
-          { "Next": "joined", "Effects": [ { "Type": "JoinNpc", "Id": "alchemist" } ] },
-          { "Next": "safe" }
+          { "Next": "joined" },
+          { "Next": "hand" }
         ]
       },
-      { "Id": "safe", "Speaker": "alchemist", "Effects": [ { "Type": "JoinNpc", "Id": "alchemist" } ], "Next": "joined" },
-      { "Id": "joined", "Speaker": "alchemist", "Effects": [ { "Type": "GrantItem", "Id": "empty_bottle", "Amount": 1 } ] }
+      { "Id": "hand", "Speaker": "alchemist", "Next": "joined" },
+      { "Id": "joined", "Speaker": "alchemist", "Effects": [ { "Type": "JoinNpc", "Id": "alchemist" }, { "Type": "GrantItem", "Id": "empty_bottle", "Amount": 1 } ] }
     ]
   },
   {
@@ -604,13 +605,12 @@
     "Title": "A calling circle",
     "Trigger": { "Kind": "StageCleared", "Id": "lanternroad-02" },
     "Speakers": [
-      { "Id": "commander", "Class": "$commander" },
       { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" }
     ],
     "Nodes": [
-      { "Id": "a", "Speaker": "commander", "Next": "b" },
+      { "Id": "a", "Speaker": "alchemist", "Next": "b" },
       { "Id": "b", "Speaker": "alchemist", "Next": "c" },
-      { "Id": "c", "Speaker": "commander", "Effects": [ { "Type": "OpenStation", "Id": "summon" } ] }
+      { "Id": "c", "Speaker": "alchemist", "Effects": [ { "Type": "OpenStation", "Id": "summon" } ] }
     ]
   },
   {
@@ -646,20 +646,20 @@
     "Trigger": { "Kind": "StageCleared", "Id": "desert-02" },
     "Speakers": [
       { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" },
-      { "Id": "commander", "Class": "$commander" }
+      { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" }
     ],
     "Nodes": [
-      { "Id": "hail", "Speaker": "aetherist", "Next": "reply" },
-      { "Id": "reply", "Speaker": "commander", "Next": "ask" },
+      { "Id": "hail", "Speaker": "aetherist", "Next": "letter" },
+      { "Id": "letter", "Speaker": "alchemist", "Next": "ask" },
       {
         "Id": "ask", "Speaker": "aetherist",
         "Choices": [
-          { "Next": "joined", "Effects": [ { "Type": "JoinNpc", "Id": "aetherist" } ] },
-          { "Next": "hymn" }
+          { "Next": "joined" },
+          { "Next": "why" }
         ]
       },
-      { "Id": "hymn", "Speaker": "aetherist", "Effects": [ { "Type": "JoinNpc", "Id": "aetherist" } ], "Next": "joined" },
-      { "Id": "joined", "Speaker": "aetherist" }
+      { "Id": "why", "Speaker": "aetherist", "Next": "joined" },
+      { "Id": "joined", "Speaker": "aetherist", "Effects": [ { "Type": "JoinNpc", "Id": "aetherist" } ] }
     ]
   },
   {
@@ -682,12 +682,11 @@
     "Trigger": { "Kind": "ThemeStart", "Id": "lanternroad" },
     "Conditions": [ { "Type": "NpcJoined", "Id": "alchemist" } ],
     "Speakers": [
-      { "Id": "commander", "Class": "$commander" },
       { "Id": "trusted", "Class": "$trusted" },
       { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" }
     ],
     "Nodes": [
-      { "Id": "a", "Speaker": "commander", "Next": "b" },
+      { "Id": "a", "Speaker": "alchemist", "Next": "b" },
       {
         "Id": "b", "Speaker": "alchemist",
         "Choices": [
@@ -711,12 +710,11 @@
     "Title": "What the shards are",
     "Trigger": { "Kind": "ThemeStart", "Id": "desert" },
     "Speakers": [
-      { "Id": "commander", "Class": "$commander" },
       { "Id": "trusted", "Class": "$trusted" },
       { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" }
     ],
     "Nodes": [
-      { "Id": "a", "Speaker": "commander", "Next": "b" },
+      { "Id": "a", "Speaker": "alchemist", "Next": "b" },
       {
         "Id": "b", "Speaker": "alchemist",
         "Choices": [
@@ -801,12 +799,11 @@
     "Title": "Where the light goes",
     "Trigger": { "Kind": "ThemeStart", "Id": "cave" },
     "Speakers": [
-      { "Id": "commander", "Class": "$commander" },
       { "Id": "trusted", "Class": "$trusted" },
       { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" }
     ],
     "Nodes": [
-      { "Id": "a", "Speaker": "commander", "Next": "b" },
+      { "Id": "a", "Speaker": "aetherist", "Next": "b" },
       {
         "Id": "b", "Speaker": "aetherist",
         "Choices": [
@@ -980,11 +977,10 @@
     "Title": "Where it came down",
     "Trigger": { "Kind": "ThemeStart", "Id": "bloom" },
     "Speakers": [
-      { "Id": "commander", "Class": "$commander" },
       { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" }
     ],
     "Nodes": [
-      { "Id": "a", "Speaker": "commander", "Next": "b" },
+      { "Id": "a", "Speaker": "alchemist", "Next": "b" },
       { "Id": "b", "Speaker": "alchemist" }
     ]
   },
@@ -1008,11 +1004,10 @@
     "Title": "Marching north",
     "Trigger": { "Kind": "ThemeStart", "Id": "desert2" },
     "Speakers": [
-      { "Id": "commander", "Class": "$commander" },
       { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" }
     ],
     "Nodes": [
-      { "Id": "a", "Speaker": "commander", "Next": "b" },
+      { "Id": "a", "Speaker": "aetherist", "Next": "b" },
       { "Id": "b", "Speaker": "aetherist" }
     ]
   },
@@ -1224,18 +1219,20 @@
     "Id": "camp_aetherist_chat",
     "Title": "Chat with the manasmith",
     "Trigger": { "Kind": "Talk", "Id": "npc:aetherist" },
-    "Speakers": [ { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" } ],
+    "Speakers": [
+      { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" }
+    ],
     "Nodes": [
       {
         "Id": "greet", "Speaker": "aetherist",
         "Choices": [
           { "Next": "dust" },
-          { "Next": "hymn" },
+          { "Next": "keep" },
           { "Next": "bye" }
         ]
       },
       { "Id": "dust", "Speaker": "aetherist", "Next": "greet" },
-      { "Id": "hymn", "Speaker": "aetherist", "Next": "greet" },
+      { "Id": "keep", "Speaker": "aetherist", "Next": "greet" },
       { "Id": "bye", "Speaker": "aetherist" }
     ]
   },
@@ -5970,6 +5967,187 @@
         ]
       },
       { "Id": "later", "Speaker": "smith" }
+    ]
+  },
+  {
+    "Id": "talk_alchemist_flux",
+    "Title": "The smith's flux",
+    "Trigger": { "Kind": "Talk", "Id": "npc:alchemist" },
+    "Once": true,
+    "Speakers": [
+      { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" }
+    ],
+    "Nodes": [
+      {
+        "Id": "open", "Speaker": "alchemist",
+        "Choices": [
+          { "Next": "in" },
+          { "Next": "why" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "in", "Speaker": "alchemist", "Next": "more" },
+      { "Id": "why", "Speaker": "alchemist", "Next": "more" },
+      {
+        "Id": "more", "Speaker": "alchemist",
+        "Choices": [
+          { "Next": "in" },
+          { "Next": "why" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "later", "Speaker": "alchemist" }
+    ]
+  },
+  {
+    "Id": "talk_alchemist_light",
+    "Title": "Hands, please",
+    "Trigger": { "Kind": "Talk", "Id": "npc:alchemist" },
+    "Once": true,
+    "Speakers": [
+      { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" }
+    ],
+    "Nodes": [
+      {
+        "Id": "open", "Speaker": "alchemist",
+        "Choices": [
+          { "Next": "wrong" },
+          { "Next": "writing" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "wrong", "Speaker": "alchemist", "Next": "more" },
+      { "Id": "writing", "Speaker": "alchemist", "Next": "more" },
+      {
+        "Id": "more", "Speaker": "alchemist",
+        "Choices": [
+          { "Next": "wrong" },
+          { "Next": "writing" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "later", "Speaker": "alchemist" }
+    ]
+  },
+  {
+    "Id": "talk_alchemist_beacon",
+    "Title": "A beacon",
+    "Trigger": { "Kind": "Talk", "Id": "npc:alchemist" },
+    "Conditions": [ { "Type": "NpcJoined", "Id": "aetherist" } ],
+    "Once": true,
+    "Speakers": [
+      { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" }
+    ],
+    "Nodes": [
+      {
+        "Id": "open", "Speaker": "alchemist",
+        "Choices": [
+          { "Next": "beacon" },
+          { "Next": "wall" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "beacon", "Speaker": "alchemist", "Next": "more" },
+      { "Id": "wall", "Speaker": "alchemist", "Next": "more" },
+      {
+        "Id": "more", "Speaker": "alchemist",
+        "Choices": [
+          { "Next": "beacon" },
+          { "Next": "wall" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "later", "Speaker": "alchemist" }
+    ]
+  },
+  {
+    "Id": "talk_aetherist_mines",
+    "Title": "The mines",
+    "Trigger": { "Kind": "Talk", "Id": "npc:aetherist" },
+    "Once": true,
+    "Speakers": [
+      { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" }
+    ],
+    "Nodes": [
+      {
+        "Id": "open", "Speaker": "aetherist",
+        "Choices": [
+          { "Next": "work" },
+          { "Next": "sums" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "work", "Speaker": "aetherist", "Next": "more" },
+      { "Id": "sums", "Speaker": "aetherist", "Next": "more" },
+      {
+        "Id": "more", "Speaker": "aetherist",
+        "Choices": [
+          { "Next": "work" },
+          { "Next": "sums" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "later", "Speaker": "aetherist" }
+    ]
+  },
+  {
+    "Id": "talk_aetherist_taps",
+    "Title": "More taps",
+    "Trigger": { "Kind": "Talk", "Id": "npc:aetherist" },
+    "Once": true,
+    "Speakers": [
+      { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" }
+    ],
+    "Nodes": [
+      {
+        "Id": "open", "Speaker": "aetherist",
+        "Choices": [
+          { "Next": "taps" },
+          { "Next": "plan" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "taps", "Speaker": "aetherist", "Next": "more" },
+      { "Id": "plan", "Speaker": "aetherist", "Next": "more" },
+      {
+        "Id": "more", "Speaker": "aetherist",
+        "Choices": [
+          { "Next": "taps" },
+          { "Next": "plan" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "later", "Speaker": "aetherist" }
+    ]
+  },
+  {
+    "Id": "talk_aetherist_coin",
+    "Title": "Halcyon coin",
+    "Trigger": { "Kind": "Talk", "Id": "npc:aetherist" },
+    "Once": true,
+    "Speakers": [
+      { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" }
+    ],
+    "Nodes": [
+      {
+        "Id": "open", "Speaker": "aetherist",
+        "Choices": [
+          { "Next": "who" },
+          { "Next": "where" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "who", "Speaker": "aetherist", "Next": "more" },
+      { "Id": "where", "Speaker": "aetherist", "Next": "more" },
+      {
+        "Id": "more", "Speaker": "aetherist",
+        "Choices": [
+          { "Next": "who" },
+          { "Next": "where" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "later", "Speaker": "aetherist" }
     ]
   }
 ]

@@ -1,0 +1,28 @@
+dialogue talk_alchemist_flux
+title: The smith's flux
+trigger: Talk npc:alchemist
+once
+speaker alchemist - name=Alchemist portrait=alchemist
+
+node open alchemist
+  You want to know what I put in the smith's flux. Everyone does. He won't ask.
+  * What's in it? -> in
+  * Why does Halcyon metal need it? -> why
+  * Another time. -> later
+
+node in alchemist
+  Shrine-lamp soot, salt, and one drop of my own colour. Don't tell him the last part. He'd refuse it.
+  -> more
+
+node why alchemist
+  Halcyon metal remembers being whole and fights anything that changes it. The flux makes it forget, just long enough for a hammer.
+  -> more
+
+node more alchemist
+  Anything else? I have a kettle on.
+  * What's in it? -> in
+  * Why does Halcyon metal need it? -> why
+  * That's all. -> later
+
+node later alchemist
+  Your secret's safe. So is mine.

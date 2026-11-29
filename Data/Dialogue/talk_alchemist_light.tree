@@ -1,0 +1,28 @@
+dialogue talk_alchemist_light
+title: Hands, please
+trigger: Talk npc:alchemist
+once
+speaker alchemist - name=Alchemist portrait=alchemist
+
+node open alchemist
+  Hands, please. Palms up. Hold still.
+  * Is something wrong? -> wrong
+  * What are you writing? -> writing
+  * Not now. -> later
+
+node wrong alchemist
+  No. Same as last week. Nothing's wrong.
+  -> more
+
+node writing alchemist
+  Numbers. Yours, and the sky's. I'm not sure yet they belong on the same page.
+  -> more
+
+node more alchemist
+  A little longer. Don't fidget.
+  * Is something wrong? -> wrong
+  * What are you writing? -> writing
+  * That's enough. -> later
+
+node later alchemist
+  Fine. Same time next week. Don't look at me like that.

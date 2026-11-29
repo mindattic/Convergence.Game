@@ -2,12 +2,11 @@ dialogue lanternroad_party_talk
 title: One moon on the wall
 trigger: ThemeStart lanternroad
 when: NpcJoined alchemist
-speaker commander $commander
 speaker trusted $trusted
 speaker alchemist - name=Alchemist portrait=alchemist
 
-node a commander
-  That mural lit when I touched it. One moon, and nothing beside it. I know that sky. I don't know how I know it.
+node a alchemist
+  That mural lit when you touched it. One moon, and nothing beside it. You looked at it like you knew that sky.
   -> b
 
 node b alchemist

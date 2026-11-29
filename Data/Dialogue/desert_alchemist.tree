@@ -1,0 +1,28 @@
+dialogue desert_alchemist
+title: A splice-cutter
+trigger: StageCleared lanternroad-01
+speaker alchemist - name=Alchemist portrait=alchemist
+speaker merchant - name='Lantern Merchant' portrait=courier
+speaker smith - name=Blacksmith portrait=tinkerer
+
+node hail merchant
+  That's the shrine, partner. Last bottle's in my pack, and she's the one who fills them.
+  -> flux
+
+node flux smith
+  Need flux. For Halcyon metal. Merchant says you make it.
+  -> ask
+
+node ask alchemist
+  I do. Flux, cures, whatever the shrine lamps leave behind. You, the quiet one. Hold out your hand. Everyone's light dims a bit each year. Yours hasn't dimmed at all. Sit still.
+  * Come with us. Bring the flux. -> joined
+  * What's wrong with my hand? -> hand
+
+node hand alchemist
+  Nothing. That's what's wrong with it. I'd like to keep looking, if there's room on your wagon.
+  -> joined
+
+node joined alchemist
+  Here, a first bottle. Fill it before you need it, not after.
+  do: JoinNpc alchemist
+  do: GrantItem empty_bottle 1

@@ -1,12 +1,11 @@
 dialogue bloom_party_talk
 title: Where it came down
 trigger: ThemeStart bloom
-speaker commander $commander
 speaker alchemist - name=Alchemist portrait=alchemist
 
-node a commander
-  Red flowers on the Choir's white stone. This came down from the Somnolith, and it isn't taking anything. I can feel that it isn't.
+node a alchemist
+  Red flowers on the Choir's white stone. This came down from the Somnolith, and it isn't taking anything. My best ingredients have always come from here. Now I know why.
   -> b
 
 node b alchemist
-  My best ingredients have always come from here. It all fell here, and it took root: moss, blossom, beasts come back changed. Not only death. Look at you. Out here nobody paid for you to breathe.
+  Moss, blossom, beasts come back changed. The Wild live in it and nobody tithes them. And look at you. Out here nobody paid for you to breathe.

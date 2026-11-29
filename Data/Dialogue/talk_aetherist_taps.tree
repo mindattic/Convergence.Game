@@ -1,0 +1,28 @@
+dialogue talk_aetherist_taps
+title: More taps
+trigger: Talk npc:aetherist
+once
+speaker aetherist - name=Manasmith portrait=aetherist-00
+
+node open aetherist
+  Everyone at this fire has a theory about your engines. Want mine? It's cheaper than theirs.
+  * What do you think they are? -> taps
+  * You don't trust the plan. -> plan
+  * Not today. -> later
+
+node taps aetherist
+  Halcyon built taps and called them Anchors. Why would these be any different? Push it away and every lamp in the world goes out with it.
+  -> more
+
+node plan aetherist
+  I don't trust anything I haven't weighed. You haven't let me weigh this one.
+  -> more
+
+node more aetherist
+  Anything else? I'm not getting any less suspicious.
+  * What do you think they are? -> taps
+  * You don't trust the plan. -> plan
+  * No. -> later
+
+node later aetherist
+  Bring me a receipt and I'll believe anything.

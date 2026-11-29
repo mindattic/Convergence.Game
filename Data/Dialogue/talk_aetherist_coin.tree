@@ -1,0 +1,28 @@
+dialogue talk_aetherist_coin
+title: Halcyon coin
+trigger: Talk npc:aetherist
+once
+speaker aetherist - name=Manasmith portrait=aetherist-00
+
+node open aetherist
+  Look at this. Halcyon coin. Paid for my best shards, year after year. Not a scratch on it.
+  * Who paid you in it? -> who
+  * Where did your shards end up? -> where
+  * Later. -> later
+
+node who aetherist
+  A broker in the Arkgrave fog. Never saw a face. Ten thousand years since anyone minted these, and somebody still has a purse of them.
+  -> more
+
+node where aetherist
+  Wherever the buyer took them. I stopped asking. That was a mistake. I've started again.
+  -> more
+
+node more aetherist
+  Well?
+  * Who paid you in it? -> who
+  * Where did your shards end up? -> where
+  * That's all. -> later
+
+node later aetherist
+  Keep your eyes open in the fog.

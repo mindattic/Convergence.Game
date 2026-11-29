@@ -1,0 +1,21 @@
+dialogue camp_aetherist_chat
+title: Chat with the manasmith
+trigger: Talk npc:aetherist
+speaker aetherist - name=Manasmith portrait=aetherist-00
+
+node greet aetherist
+  Back again. Mind the trays. What are you after?
+  * What is the dust, really? -> dust
+  * How do you make it keep? -> keep
+  * Just passing through. -> bye
+
+node dust aetherist
+  Crust off the Somnolith. Most of it's dead stone. A little still holds mana, and left alone it drifts home. I don't leave it alone.
+  -> greet
+
+node keep aetherist
+  Press, heat, patience. The Choir taught me. They also taught me to weigh what goes in and what comes out. Those numbers never matched.
+  -> greet
+
+node bye aetherist
+  Bring me anything that glitters when the Somnolith's up. Receipts optional. Not really.

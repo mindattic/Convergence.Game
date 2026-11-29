@@ -1,16 +1,15 @@
 dialogue desert_party_talk
 title: What the shards are
 trigger: ThemeStart desert
-speaker commander $commander
 speaker trusted $trusted
 speaker alchemist - name=Alchemist portrait=alchemist
 
-node a commander
-  Red earth, and horns taller than towers. Did these fall? My hand aches when I go near them.
+node a alchemist
+  Red earth, and horns taller than towers. Some of them fell: the Somnolith's own shell, shed as it comes. The Choir digs it out and the Ember pray for the rest.
   -> b
 
 node b alchemist
-  Some of them are the Somnolith's own shell, shed as it comes. The Choir digs it out and the Ember pray for the rest. And that ache is your mana answering. Everyone's runs thin. Yours is whole. I've never seen that.
+  Your hand aches near them, doesn't it? That's your mana answering. Everyone's runs thin. Yours is whole. I've never seen that.
   * You've watched my hand all morning. Say it. -> speak
     if: TrustAtLeast $trusted 25
   * Whole, and I don't know why. Let's keep moving.
