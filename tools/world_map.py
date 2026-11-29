@@ -71,7 +71,15 @@ Every key can be set in the region's palette entry. Writes
                                         Copses, Outcrops
     world_map-<region>-spots.png        debug overlay: roads, spots, clump rings, the edge band and location margin
 
-Later steps (tiles) are further subcommands on the same parser.
+    python tools/world_map.py tiles <image> --region <id> --tile <px> [--out DIR]      (GG-T1673)
+
+tiles cuts the art into a grid of <= tile x tile pieces at its own resolution -- never upscaled; the last row and
+column keep whatever is left rather than padding or scaling. Meant for --out under Resources (e.g.
+Assets/GridGame/Resources/WorldMap/<region>), since these are the scroll tiles RegionDef.Art/Tiles load at runtime.
+Reassembles the pieces in memory and checks the result against the source pixel-for-pixel before reporting success,
+so a bad cut (gap, overlap, off-by-one) fails loudly instead of shipping. Writes
+    <region>-tile-<row>-<col>.png       each piece, named by its position
+    tiles.json                          Region, Width, Height, Tile, Rows, Cols, and each piece's Row/Col/X/Y/W/H/File
 """
 import argparse
 import json
@@ -1658,6 +1666,54 @@ def cmd_spots(args):
     return 0
 
 
+def cut_tiles(image, tile):
+    """The image cut into a grid of <= tile x tile pieces (GG-T1673): full tiles except the last row/column, which
+    keeps whatever is left -- never upscaled, never padded. Returns (rows, cols, pieces), each piece
+    (row, col, x, y, w, h, crop)."""
+    w, h = image.size
+    cols = -(-w // tile)  # ceil
+    rows = -(-h // tile)
+    pieces = []
+    for r in range(rows):
+        y, ph = r * tile, min(tile, h - r * tile)
+        for c in range(cols):
+            x, pw = c * tile, min(tile, w - c * tile)
+            pieces.append((r, c, x, y, pw, ph, image.crop((x, y, x + pw, y + ph))))
+    return rows, cols, pieces
+
+
+def verify_tiles(image, tile, pieces):
+    """Pastes every piece back at its recorded (x, y) and checks the result against the source pixel-for-pixel
+    (GG-T1673's "prove end to end"): the cut must be lossless -- no gap, overlap or off-by-one."""
+    canvas = Image.new(image.mode, image.size)
+    for _, _, x, y, _, _, crop in pieces:
+        canvas.paste(crop, (x, y))
+    src = np.asarray(image)
+    out = np.asarray(canvas)
+    return src.shape == out.shape and bool(np.array_equal(src, out))
+
+
+def cmd_tiles(args):
+    image = Image.open(args.image).convert("RGB")
+    tile = args.tile
+    rows, cols, pieces = cut_tiles(image, tile)
+    out = Path(args.out) if args.out else image.parent
+    out.mkdir(parents=True, exist_ok=True)
+    manifest_tiles = []
+    for r, c, x, y, w, h, crop in pieces:
+        name = "%s-tile-%d-%d.png" % (args.region, r, c)
+        crop.save(out / name)
+        manifest_tiles.append({"Row": r, "Col": c, "X": x, "Y": y, "W": w, "H": h, "File": name})
+    manifest = {"Region": args.region, "Width": image.width, "Height": image.height, "Tile": tile,
+                "Rows": rows, "Cols": cols, "Tiles": manifest_tiles}
+    (out / "tiles.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
+    ok = verify_tiles(image, tile, pieces)
+    print("%s: %dx%d px cut into %d rows x %d cols of <= %dpx tiles (%d pieces) -> %s%s" % (
+        args.region, image.width, image.height, rows, cols, tile, len(pieces), out,
+        "" if ok else "  ** VERIFY FAILED: reassembly does not match the source **"))
+    return 0 if ok else 1
+
+
 def rgb_of(lab):
     """Lab -> sRGB 0..255 (inverse of srgb_to_lab), for writing cluster colours as hex."""
     l, a, b = lab
@@ -1717,6 +1773,14 @@ def main(argv=None):
     c.add_argument("--cell", type=int, help="working-grid cell in px (default: the palette entry's cell, else %d)" % CELL)
     c.add_argument("--out", help="output directory (default: the image's directory)")
     c.set_defaults(func=cmd_spots)
+    c = sub.add_parser("tiles", help="cut the art into scroll tiles at native resolution, into Resources (GG-T1673)")
+    c.add_argument("image")
+    c.add_argument("--region", required=True, help="region id, used to name the tiles and the manifest's Region")
+    c.add_argument("--tile", type=int, required=True, help="tile size in px (RegionDef.Tiles); the art's own size, "
+                                                            "never upscaled -- the last row/col keeps what's left")
+    c.add_argument("--out", help="output directory, e.g. Assets/GridGame/Resources/WorldMap/<region> (default: the "
+                                 "image's directory)")
+    c.set_defaults(func=cmd_tiles)
     args = p.parse_args(argv)
     return args.func(args)
 
