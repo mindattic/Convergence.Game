@@ -363,7 +363,7 @@ namespace GridGame.App
             if (BoardView.Hatches(def)) // GG-T895: a slime glob squelches with its own cue and a callout
             {
                 globTiles.Remove(sq.At);
-                App.Audio.Sfx("slime.squish", 0.9f);
+                App.Audio.Sfx("battle.squish", 0.9f);
                 Text?.Show(sq.At, CombatTextKind.Callout, "Squish!", 0.3f, Color.Lerp(col, Palette.White, 0.25f));
             }
             else if (def?.Circle != null) RuneScuffed(sq, def); // GG-T939: a hero scuffs a Choir rune out
@@ -554,7 +554,7 @@ namespace GridGame.App
         // ── GG-T886 (§7, §14.23): the Alchemist's Oil Flask ──────────────────────────────────────
 
         /// <summary>The oil flask: a corked bottle tumbles in a high arc onto the picked tile and bursts, sloshing a splat of
-        /// oil over every tile of the pool with a wet slosh (cue <c>alchemist.slosh</c>, a placeholder until its file
+        /// oil over every tile of the pool with a wet slosh (cue <c>battle.slosh</c>, a placeholder until its file
         /// exists: docs/SFX.md, over a low <c>element.water</c>). The "marked" region event that follows draws the slick.
         /// Reduce Motion: a short straight toss, no tumble or shake.</summary>
         private IEnumerator OilFlaskAnim(Unit caster, TileStateDef oil, AbilityResolvedEvent ar)
@@ -578,8 +578,8 @@ namespace GridGame.App
                 board.Lines.Dot(p + new Vector2(-6f, -7f), 7f, Palette.White.WithA(0.6f));
             });
             board.Lines.ClearLines();
-            App.Audio.Sfx("alchemist.slosh", 0.9f);
-            App.Audio.Sfx("element.water", 0.75f, 0.55f); // stand-in until alchemist.slosh has its own sound
+            App.Audio.Sfx("battle.slosh", 0.9f);
+            App.Audio.Sfx("element.water", 0.75f, 0.55f); // stand-in until battle.slosh has its own sound
             App.Audio.Sfx("battle.shatter", 0.35f, 1.8f); // the glass breaking
             foreach (var t in ar.Tiles) board.Splat(t, col);
             Emit(StyleOf(DamageType.Physical), to, 0.4f, quiet: true);
@@ -627,8 +627,8 @@ namespace GridGame.App
                 yield return Tween.Run(Timing.Quick * 0.8f, k => cv.Root.style.scale = new Scale(new Vector3(1f + 0.18f * k, 1f - 0.22f * k, 1f)));
                 App.StartCoroutine(Tween.Run(Timing.Quick, k => cv.Root.style.scale = new Scale(new Vector3(1.18f - 0.18f * k, 0.78f + 0.22f * k, 1f))));
             }
-            App.Audio.Sfx("slime.vomit", 0.9f);
-            App.Audio.Sfx("element.water", 0.7f, 0.6f); // stand-in until slime.vomit has its own sound
+            App.Audio.Sfx("battle.vomit", 0.9f);
+            App.Audio.Sfx("element.water", 0.7f, 0.6f); // stand-in until battle.vomit has its own sound
             float dist = Vector2.Distance(from, to);
             float travel = calm ? 0.2f : Mathf.Clamp(dist / 1400f, 0.32f, 0.55f);
             float height = Mathf.Max(220f, dist * 0.55f);

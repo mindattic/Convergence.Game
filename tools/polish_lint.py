@@ -54,7 +54,7 @@ USS_RULES = {
     "POL-A3": ("never", [r"-unity-font-style:\s*bold"], []),
 }
 CUE = re.compile(r"\bSfx\(\s*\"([^\"]+)\"")
-CUE_OK = re.compile(r"^(ui|battle|element|status|story)\.")
+CUE_OK = re.compile(r"^(ui|battle|element|status|story|camp)\.")  # camp.* added by GG-T465 (BIBLE §11, 2026-11-20)
 
 
 def strip_comments(text):
