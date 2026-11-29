@@ -1,0 +1,102 @@
+/* Vendor menu design page (GG-T2221): the page chrome matches the other docs/design pages; the mock screens are
+   drawn in design px (1170 wide) and scaled down, so every size reads straight from DESIGN_SYSTEM.md. */
+*, *::before, *::after { box-sizing: border-box; }
+:root {
+  color-scheme: dark;
+  --bg: #0d0f14; --panel: #151821; --line: #2a2f3d; --fg: #e6e8ee; --muted: #9097a8; --accent: #7fd1ff; --hot: #ffcf6b; --ok: #6fd6c4; --no: #e0784a;
+  --display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --game: "M PLUS Rounded 1c", "Segoe UI", system-ui, sans-serif;
+
+  /* Manapunk tokens (DESIGN_SYSTEM §2.1); the warm switch swaps in the §8 proposal. */
+  --mp-stage: #0C0C16; --mp-pane-top: #22203A; --mp-pane-bot: #100F1C; --mp-rail: #60646F; --mp-rail-dark: #34363F;
+  --mp-accent: #7590C8; --mp-text: #E6E6EE; --mp-dim: #A4A3BC; --mp-gold: #FFD959; --mp-veil: rgba(5, 5, 12, .72);
+}
+.warm {
+  --mp-pane-top: #25202E; --mp-pane-bot: #120F16; --mp-rail: #606466; --mp-rail-dark: #343436; --mp-accent: #7590AA;
+}
+html, body { background: var(--bg); color: var(--fg); margin: 0; }
+body { font-family: var(--body); font-size: 14px; line-height: 1.5; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 40px; }
+.wrap { max-width: 1320px; margin: 0 auto; display: grid; gap: 28px; }
+section { display: grid; gap: 12px; min-width: 0; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(22px, 3.2vw, 32px); letter-spacing: .04em; margin: 0; text-transform: uppercase; }
+h2 { font-family: var(--display); font-size: 15px; letter-spacing: .08em; text-transform: uppercase; margin: 0; }
+h3 { font-family: var(--display); font-size: 15px; letter-spacing: .04em; margin: 0 0 6px; }
+.sub { color: var(--muted); margin: 4px 0 0; max-width: 90ch; }
+.mono { font-family: var(--mono); }
+.m { color: var(--muted); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; min-width: 0; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.controls .lbl { font-family: var(--display); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+.btn { font: inherit; color: var(--fg); background: #1c2030; border: 1px solid #3a4157; border-radius: 6px; padding: 6px 12px; cursor: pointer; min-height: 36px; }
+.btn:hover { border-color: var(--accent); }
+.btn.on { border-color: var(--hot); color: var(--hot); }
+.status { font-family: var(--mono); font-size: 12.5px; color: var(--muted); min-height: 1.5em; }
+.status b { color: var(--hot); font-weight: 500; }
+
+/* Bucket strip */
+.buckets { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+.bucket { display: grid; gap: 8px; min-width: 0; max-width: 100%; }
+.bucket h3 { margin: 0; }
+.bucket p { margin: 0; color: var(--muted); font-size: 12.5px; max-width: 46ch; }
+.device { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #05050a; max-width: 100%; }
+.scaler { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+
+/* The mock screen, in design px */
+.dev-inner { position: absolute; left: 0; top: 0; background: var(--mp-stage); overflow: hidden; }
+.backdrop { position: absolute; inset: 0; background:
+  radial-gradient(120% 60% at 50% 30%, color-mix(in srgb, var(--tint) 22%, transparent), transparent 70%),
+  linear-gradient(180deg, #1a1830 0%, #14121f 55%, #0c0b14 100%); }
+.backdrop::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(255,255,255,.018) 0 6px, transparent 6px 18px); }
+.box { position: absolute; overflow: hidden; }
+.box-edge { position: absolute; inset: 0; border: 4px dashed rgba(255, 207, 107, .35); pointer-events: none; z-index: 9; }
+.portrait { position: absolute; left: 50%; transform: translateX(-50%); z-index: 1; }
+.portrait img, .portrait svg { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.fade { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--mp-stage) 70%, transparent) 55%, var(--mp-stage) 100%); }
+
+.g { font-family: var(--game); font-weight: 700; font-size: 48px; color: var(--mp-text); line-height: 1.25; }
+.hdr { position: absolute; left: 24px; right: 24px; height: 150px; z-index: 5; display: flex; align-items: center; gap: 16px; }
+.hdr .back { width: 132px; height: 132px; border-radius: 8px; background: #2A2840; border: 3px solid var(--mp-rail); border-bottom-width: 10px; border-bottom-color: var(--mp-rail-dark); display: grid; place-items: center; }
+.hdr .back svg { width: 64px; height: 64px; }
+.hdr .ttl { flex: 1; min-width: 0; text-align: center; }
+.hdr .ttl .name { font-weight: 800; }
+.hdr .ttl .subt { color: var(--mp-gold); font-size: 40px; }
+.hdr .gold { color: var(--mp-gold); font-weight: 800; white-space: nowrap; }
+
+.win { position: absolute; left: 24px; right: 24px; z-index: 4; border-radius: 10px; border: 3px solid var(--mp-rail); border-top: 6px solid var(--mp-accent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--mp-pane-top) 94%, transparent), color-mix(in srgb, var(--mp-pane-bot) 94%, transparent)); padding: 21px 24px; }
+.speech .plate { display: inline-block; font-weight: 800; color: var(--mp-gold); margin-bottom: 8px; }
+.speech .line { color: var(--mp-text); }
+.speech .line.slot { color: var(--mp-dim); font-style: italic; }
+.menu { display: flex; flex-direction: column; gap: 24px; }
+.row { position: relative; display: flex; align-items: center; gap: 24px; padding: 0 24px 0 8px; border-radius: 6px; cursor: pointer; border: 3px solid transparent; user-select: none;
+  transition: transform .06s ease-out, background-color .06s ease-out; }
+.row:hover { background: rgba(255, 255, 255, .04); }
+.row .ico { flex: none; width: 96px; height: 96px; display: grid; place-items: center; }
+.row .ico span { width: 64px; height: 64px; border-radius: 14px; display: grid; place-items: center; font-weight: 800; font-size: 36px; color: #0c0c16; background: var(--ic, var(--mp-accent)); }
+.row .lab { flex: 1; min-width: 0; font-weight: 800; }
+.row .badge { font-size: 36px; font-weight: 800; padding: 4px 22px; border-radius: 999px; background: var(--mp-gold); color: #241a00; }
+.row.sel { background: rgba(0, 0, 0, .38); border-color: var(--mp-rail); border-top-color: #05050c; transform: translateY(3px) scale(.985); }
+.row.dis { opacity: .6; }
+.row.pressed { transform: scale(.97); }
+.toast { position: absolute; left: 50%; transform: translateX(-50%); z-index: 8; padding: 20px 40px; border-radius: 10px; border: 3px solid var(--mp-rail); border-top: 6px solid var(--mp-accent); background: var(--mp-pane-top); white-space: nowrap; opacity: 0; transition: opacity .15s; }
+.toast.show { opacity: 1; }
+.zone { position: absolute; left: 0; right: 0; border-top: 4px dashed rgba(111, 214, 196, .55); z-index: 7; pointer-events: none; }
+.zone span { position: absolute; right: 16px; top: 4px; font: 500 30px var(--mono); color: rgba(111, 214, 196, .9); }
+.hideguides .zone, .hideguides .box-edge { display: none; }
+
+/* Tables */
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid var(--line); }
+th { font-family: var(--display); font-weight: 600; letter-spacing: .04em; color: var(--muted); }
+td.ok { color: var(--ok); } td.no { color: var(--no); }
+.flags { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 16px; }
+.flag { border-top: 3px solid var(--hot); }
+.flag p { margin: 0 0 8px; }
+.flag .alt { color: var(--muted); font-size: 13px; }
+ul.specs { margin: 0; padding-left: 20px; }
+ul.specs li { margin-bottom: 4px; }
+code { font-family: var(--mono); font-size: 12.5px; color: #cfd5e3; }
+@media (max-width: 640px) { .buckets { gap: 16px; } }

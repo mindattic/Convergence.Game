@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GridGame Vendor Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=M+PLUS+Rounded+1c:wght@700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Vendor Menu</h1>
+    <p class="sub">One standard screen for every caravan vendor (GG-T2221, part of GG-T2220 and epic GG-T2198). The vendor stands in full portrait behind a short command menu: Buy, Sell, the vendor's own services, Talk, Exit. Rows are select-then-confirm (R3), one live tap target tall (R7), and the whole menu sits in the thumb zone on every device bucket (§5, §9). Spec: <code>docs/DESIGN_SYSTEM.md</code> §3.1. Design only; the screen is GG-T2222. Portraits are placeholders until GG-T2232 (the Manasmith uses its existing portrait).</p>
+  </header>
+
+  <section>
+    <div class="controls" id="vendors"><span class="lbl">Vendor</span></div>
+    <div class="controls" id="talk"><span class="lbl">Talk</span></div>
+    <div class="controls" id="opts"><span class="lbl">View</span></div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <section>
+    <h2>The menu on each aspect bucket</h2>
+    <p class="sub">Tap a row once to select it (it presses in and the vendor's line becomes the row's caption); tap it again to confirm. Nothing starts selected. The dashed gold box is the 1170 x 2532 stage box; the green line is the top of the thumb zone (bottom 45 % of the safe stage).</p>
+    <div class="buckets" id="buckets"></div>
+  </section>
+
+  <section>
+    <h2>Every vendor's rows</h2>
+    <div class="tablewrap card"><table id="rows-table"></table></div>
+  </section>
+
+  <section>
+    <h2>Why five rows at most</h2>
+    <p class="sub">The menu's height is 2 x 24 (window padding) + n x row + (n - 1) x 24. It must fit between the thumb-zone line and the bottom gutter on the narrowest-zone shapes, where rows grow (TapTarget, GG-T2144).</p>
+    <div class="tablewrap card"><table id="cap-table"></table></div>
+  </section>
+
+  <section>
+    <h2>For the owner</h2>
+    <div class="flags" id="flags"></div>
+  </section>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
