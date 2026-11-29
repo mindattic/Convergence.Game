@@ -12,15 +12,15 @@ namespace GridGame.App
 {
     // GG-T119: enchanting moved to the Enchantress's own station, and resting is the Innkeeper's (the old Heal tab
     // was the Inn under another name, which would have let the Alchemist open it before the Innkeeper joined).
+    /// <summary>The Alchemist's Brew recipe list, opened from his vendor menu (<see cref="AlchemistPage"/>, GG-T2225).</summary>
     public sealed class AlchemistScreen : HubPage
     {
         private RecipeDef selected;
         public override string Id => "alchemist";
-        protected override string Title => "Alchemist";
+        protected override string Title => "Brew";
         protected override string Backdrop => "swamp";
         protected override string Subtitle => $"{Facilities.Current(C, S, CraftStation.Alchemy)} · {StationProgress.HeaderText(S, StationKind.Alchemist)}";
         protected override bool SubtitleInBody => true;
-        protected override string Npc => CampNpcs.Alchemist;
 
         protected override void BuildBody(VisualElement body)
         {

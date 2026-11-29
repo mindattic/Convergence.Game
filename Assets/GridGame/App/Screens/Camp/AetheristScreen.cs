@@ -11,13 +11,17 @@ using UnityEngine.UIElements;
 namespace GridGame.App
 {
     /// <summary>The Aetherist's counter (GG-T624): buy Aetherite Dust with gold, refine it into Aetherite Shards. The
-    /// only station whose two actions are both currency exchanges — no recipes, no gear.</summary>
+    /// only station whose two actions are both currency exchanges — no recipes, no gear. Opened on Buy or Refine from the
+    /// Manasmith's vendor menu (<see cref="AetheristPage"/>, GG-T2225).</summary>
     public sealed class AetheristScreen : HubPage
     {
-        public override string Id => "aetherist";
-        protected override string Title => "Manasmith";
+        private readonly bool refining;
+
+        public AetheristScreen(bool refining = false) => this.refining = refining;
+
+        public override string Id => refining ? "aetherist-refining" : "aetherist";
+        protected override string Title => refining ? "Refine" : "Buy Dust";
         protected override string Backdrop => "desert";
-        protected override string Npc => CampNpcs.Aetherist;
 
         private int buyAmount = 10;
         private int refineAmount = 1;
@@ -39,7 +43,16 @@ namespace GridGame.App
             var greet = ShopBark(C, "aetherist/greet");
             if (greet != null) Ui.Para(greet, bal, "dim");
 
-            var buy = Ui.Panel(body, "Buy Dust with gold", false, "aetherist-buy-panel");
+            if (refining) RefinePanel(body, dust, maxRefine);
+            else BuyPanel(body, maxBuy);
+
+            Ui.Note($"{DustEconomy.DustPerShard} {DustEconomy.DustName} refines into 1 {ShardText.Short}. {DustEconomy.DustName} costs {DustEconomy.GoldPerDust} G a piece here — " +
+                $"buying {ShardText.Plural} outright at the {ShardText.Store} is the better rate; Dust is the free-play path, earned in battle.", body);
+        }
+
+        private void BuyPanel(VisualElement body, int maxBuy)
+        {
+            var buy =Ui.Panel(body, "Buy Dust with gold", false, "aetherist-buy-panel");
             var pick = Ui.Actions(buy);
             var buyCount = Ui.Stepper(pick, buyAmount.ToString("N0"), () => { buyAmount = Math.Max(1, buyAmount - 1); Refresh(); }, () => { buyAmount += 1; Refresh(); }, out var buyMinus, out var buyPlus, "gold");
             buyMinus.name = "aetherist-buy-minus";
@@ -53,8 +66,11 @@ namespace GridGame.App
             var buyBtn = RowIcon.IconButton($"Buy {buyAmount:N0} {DustEconomy.DustName}", RowKind.Confirm, () => Done(DustEconomy.Buy(C, S, buyAmount), true, "ui.buy"), "btn--primary", buy);
             buyBtn.name = "aetherist-buy";
             Ui.SetEnabled(buyBtn, buyAmount <= maxBuy);
+        }
 
-            var refine = Ui.Panel(body, "Refine into " + ShardText.Plural, false, "aetherist-refine-panel");
+        private void RefinePanel(VisualElement body, int dust, int maxRefine)
+        {
+            var refine =Ui.Panel(body, "Refine into " + ShardText.Plural, false, "aetherist-refine-panel");
             var rpick = Ui.Actions(refine);
             var refineCount = Ui.Stepper(rpick, refineAmount.ToString("N0"), () => { refineAmount = Math.Max(1, refineAmount - 1); Refresh(); }, () => { refineAmount += 1; Refresh(); }, out var refineMinus, out var refinePlus, "gold");
             refineMinus.name = "aetherist-refine-minus";
@@ -76,10 +92,6 @@ namespace GridGame.App
             }, "btn--primary", refine);
             refineBtn.name = "aetherist-refine";
             Ui.SetEnabled(refineBtn, refineAmount <= maxRefine);
-
-
-            Ui.Note($"{DustEconomy.DustPerShard} {DustEconomy.DustName} refines into 1 {ShardText.Short}. {DustEconomy.DustName} costs {DustEconomy.GoldPerDust} G a piece here — " +
-                $"buying {ShardText.Plural} outright at the {ShardText.Store} is the better rate; Dust is the free-play path, earned in battle.", body);
         }
 
         /// <summary>A random line for this shop occasion, or null with nothing authored for it yet.</summary>
