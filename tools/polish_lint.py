@@ -289,6 +289,11 @@ KIT_TAP = re.compile(r"(?:\b(\w+)\s*=\s*)?(\bUi\.Button|\bUi\.MenuRow|\bnew\s+Bu
 KIT_SPACE = re.compile(r"\bstyle\.(?:margin|padding)\w*\s*=(?!=)")
 
 
+# Screens/ classes that are dev/test-only, never reached by a player (GG-T2186): a raw diagnostic grid has no reason
+# to adopt the player-facing menu kit (BIBLE 26.7). Real player screens, however custom-looking, stay measured.
+KIT_SKIP_SCREENS = {"BreedGalleryScreen"}
+
+
 def kit_hits():
     """POL-K1..K4 hits in App/Screens: (rule, screen class, file, line, what)."""
     hits, screens = [], []
@@ -297,15 +302,18 @@ def kit_hits():
             continue
         rel = os.path.relpath(os.path.join(SCREENS_DIR, p), ROOT).replace("\\", "/")
         text = strip_comments(open(os.path.join(SCREENS_DIR, p), encoding="utf-8", errors="replace").read())
-        decls = [(m.start(), m.group(1)) for m in CLASS_DECL.finditer(text)]
+        decls = [(m.start(), m.group(1)) for m in CLASS_DECL.finditer(text) if m.group(1) not in KIT_SKIP_SCREENS]
         screens += [n for _, n in decls]
         ends = [s for s, _ in decls[1:]] + [len(text)]
 
         def span(pos):
-            return next(((n, s, e) for (s, n), e in zip(decls, ends) if s <= pos < e), ("(file)", 0, len(text)))
+            return next(((n, s, e) for (s, n), e in zip(decls, ends) if s <= pos < e), (None, 0, len(text)))
 
         def add(rule, pos, what):
-            hits.append((rule, span(pos)[0], rel, text.count("\n", 0, pos) + 1, what))
+            owner = span(pos)[0]
+            if owner is None:  # inside a KIT_SKIP_SCREENS class, or before any class declaration
+                return
+            hits.append((rule, owner, rel, text.count("\n", 0, pos) + 1, what))
 
         for m in KIT_HEADER.finditer(text):
             add("POL-K1", m.start(), "own page title")
