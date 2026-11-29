@@ -1957,3 +1957,17 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
   premise paragraph; canon `Data/Prose/canon/01`, `02`, `04`, `05`, `06` carry it with dated Amended notes.
 - *Why:* owner direction for the Convergence identity (epic GG-T2198): "ten millennia", the sleep and the orbit share
   the span, and the plan stays vague but worth reading.
+
+## 2026-11-29 — Ward-Engines: one per region, each held by its Guardian, the region boss (owner, GG-T2202)
+
+- **Was** (GG-T1663, GG-T2074): Mana Waystones stood alone, each guarded by whatever the mana drew; the prologue's
+  `ward_engine` was "the first waystone's guardian". The Wards / Mana Stones idea (GG-T2193) was parked over a clash with
+  the [Ward] status.
+- **Now:** Halcyon left one Ward-Engine in each of the 15 regions; a region's waystones are its engine's outlying stones,
+  and the road runs waystone to waystone to the engine. Each engine is held by a **Guardian**, the region's boss (its last
+  authored story battle; the waystones' `BattleKind.Guardian` fights are lesser guardians). The Tithe Moors engine guards
+  itself: the prologue's `ward_engine` is its housing. What the engines do once all are awake is the war council's open
+  argument and no text settles it. BIBLE §27.3.6 and the region table in `Data/Prose/canon/07-regions.md`; §28.8 and the
+  §25.6.4 Tome note carry Amended markers. GG-T2193 closes as superseded. Ids are unchanged.
+- *Why:* owner, 2026-11-29 (epic GG-T2198): "reactivate the ancient machines, each guarded by a monstrous Guardian";
+  the "Wards" are the engines, so no new noun competes with the status.

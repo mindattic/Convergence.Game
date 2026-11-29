@@ -5292,7 +5292,7 @@ Owner: heroes get passive/reactive abilities from class kits, skill-tree nodes, 
 - **Bots:** `CampRoutine` opens every chest and reads each Tome to the first party hero with a free slot.
 - *(Tests: `PassiveRewardTests`.)*
 
-*Amended 2026-11-28 (GG-T2074, owner-approved prologue, docs/STORY_SLICE.md): a Tome may teach a Spell.* The Collector's chest (`chest_tithe`: the Tome of Bolt, a Storm Flask, 150 G) holds `tome_bolt`, which teaches the Spell Bolt. `RewardCatalog.TomeTeaches` accepts a battle passive or a Spell; a Tome's Spell is for a class whose `Abilities` list it (`AllowedFor`: the Red Mage), it goes into `HeroSave.Known` and takes no passive slot. The Ward-Engine (`ward_engine`, stage `prologue-ward`, the first waystone's guardian) is the §3.3.1 element-locked foe: every resistance 0 but Lightning ×1.5, `RevealResistances`, on a cold-tinted Mecha Armor portrait (`mecha-armor-03`).
+*Amended 2026-11-28 (GG-T2074, owner-approved prologue, docs/STORY_SLICE.md): a Tome may teach a Spell.* The Collector's chest (`chest_tithe`: the Tome of Bolt, a Storm Flask, 150 G) holds `tome_bolt`, which teaches the Spell Bolt. `RewardCatalog.TomeTeaches` accepts a battle passive or a Spell; a Tome's Spell is for a class whose `Abilities` list it (`AllowedFor`: the Red Mage), it goes into `HeroSave.Known` and takes no passive slot. The Ward-Engine (`ward_engine`, stage `prologue-ward`, ~~the first waystone's guardian~~ **Amended 2026-11-29 (GG-T2202):** the Tithe Moors engine's own housing, the one engine that is its own Guardian, [§27.3.6](#2736-the-ward-engines-gg-t2202-owner-2026-11-29)) is the §3.3.1 element-locked foe: every resistance 0 but Lightning ×1.5, `RevealResistances`, on a cold-tinted Mecha Armor portrait (`mecha-armor-03`).
 
 ### 25.6.5 Stat requirements on abilities (GG-T590, from GG-T168)
 
@@ -6251,7 +6251,18 @@ The paragraph later tasks quote (crawls, vendor talk, store copy). Canon: `Data/
 
 - **Dates.** The Somnolith arrived and was stopped about ten thousand years ago; Halcyon fell (the Undertow) within a lifetime of that; the Commander slept from that night to now. The old "1,200 years" (GG-T1305, GG-T533) is retired.
 - **Mana is the world's power.** Lamps, mills, forges and the Underspire's neon all burn the Somnolith's mana, and every draw pulls it a little closer: society runs on its own looming threat.
-- **What the plan does stays vague.** The Ward-Engines' purpose when all are awake (repel it, call it down, open the way to greet it) is never stated; the Camp argues about it. Ward-Engine canon is GG-T2202.
+- **What the plan does stays vague.** The Ward-Engines' purpose when all are awake (repel it, call it down, open the way to greet it) is never stated; the Camp argues about it. Ward-Engine canon is GG-T2202 ([§27.3.6](#2736-the-ward-engines-gg-t2202-owner-2026-11-29)).
+
+#### 27.3.6 The Ward-Engines (GG-T2202, owner 2026-11-29)
+
+Owner, 2026-11-29: *"reactivate the ancient machines, each guarded by a monstrous Guardian."* Canon, with the full region table and the council's argument: [GG-REGIONS](../Data/Prose/canon/07-regions.md) "Ward-Engines". It folds in the parked Wards / Mana Stones idea (GG-T2193, superseded): the "Wards" **are** the Ward-Engines, so no new noun competes with the [Ward] status.
+
+- **One engine per region**, all 15 (main campaign and postgame), sunk into the land under shrines, keeps and churches built on top of it unknowing. The caravan's road runs engine to engine; this is the overworld route ([§28](#28-the-overworld), GG-T1987).
+- **One model with the waystones.** A region's Mana Waystones ([§28.8](#288-mana-waystones)) are its engine's outlying stones and run on it. The road goes waystone to waystone and ends at the engine; the road out opens once the engine wakes, which is today's rule that clearing a region's last stage opens the next.
+- **The Guardian is the region's boss**: the last authored story battle of the region, launched through `StageLauncher.Launch`, never a library battle. The waystones' guardians (`BattleKind.Guardian`, GG-T1711, §28.9) are lesser things that drifted in after. Most Guardians are monsters swollen on the engine's leak; a few are people who fed on it first.
+- **The prologue machine.** The Tithe Moors engine is the one that guards itself: its housing unfolds and fights. The prologue's `ward_engine` (stage `prologue-ward`, *The Sleeping Stone*, lightning-locked, §3.3.1) is that housing, so on the moors the engine and its Guardian are one thing, and beating it wakes the engine and the first waystone together. The moors' Captain (`greenvalley-03`) stays the pursuer, not a Guardian. Ids are unchanged.
+- **The Guardians**, by region battle and class: Tithe Moors `prologue-ward`/`ward_engine`; Lantern Road `lanternroad-03`/`oni02`; Shardfall `desert-03`/`mechaarmor01`; Arkgrave `swamp-03`/`swampmistress00`; Anchor Wastes `cave-03`/`cyclops02`; the Still `still-03`/`chronomancer`; Halcyon `cityruins-03`/`ceramicknight06`; Cathedral `cathedral-03`/`hierarch`; Bloom `bloom-03`/`templar05`; Free Holds `greenvalley-05`/`holdwright`; Underspire `cityruins-05`/`minotaur01`; Drowned Arks `swamp-05`/`bloatdrowner`; Deep Shardfall `desert-05`/`crystalbrute`; Under the Anchors `cave-05`/`chainwarden`; Morrow's Shadow `morrowsshadow-03`/`demonlord`. Where the Captain shares the finale, the Guardian is the monster beside him.
+- **What they do stays open.** The Anchors hold the Somnolith up and the waystones slow it; the engines do neither, as far as anyone can see, until the last one wakes. The war council's readings (a wall that pushes it back, a beacon that chooses where it lands, a house lit to receive a guest) all fit, and no text picks one.
 
 ## 28. The Overworld
 
@@ -6316,8 +6327,8 @@ Status: **Proposed**, owner-approved 2026-11-27, epic GG-T1652. Design only; not
 
 ### 28.8 Mana Waystones
 
-- **Lore:** Halcyon machines that slow the Somnolith's descent, long dormant. **Only the Commander sees and wakes them**: the unseen player, the last sleeper of Halcyon ~~who woke too late~~ (**Amended 2026-11-29, GG-T2201:** woken on purpose, on time, as Halcyon's hail-mary; [§27.3.5](#2735-the-premise-gg-t2201-owner-2026-11-29)). That is why the caravan goes where the Commander says. Nobody else's maps have them.
-- **On the map:** a dormant waystone shows only as a faint glint once the fog near it lifts. Reaching one usually means clearing what has settled around it (a guardian battle: beasts drawn to the mana, or Choir/claimant forces).
+- **Lore:** Halcyon machines that slow the Somnolith's descent, long dormant. **Only the Commander sees and wakes them**: the unseen player, the last sleeper of Halcyon ~~who woke too late~~ (**Amended 2026-11-29, GG-T2201:** woken on purpose, on time, as Halcyon's hail-mary; [§27.3.5](#2735-the-premise-gg-t2201-owner-2026-11-29)). That is why the caravan goes where the Commander says. Nobody else's maps have them. **Amended 2026-11-29 (GG-T2202):** a region's waystones are its Ward-Engine's outlying stones and run on it; the road ends at the engine and its Guardian, the region boss ([§27.3.6](#2736-the-ward-engines-gg-t2202-owner-2026-11-29)).
+- **On the map:** a dormant waystone shows only as a faint glint once the fog near it lifts. Reaching one usually means clearing what has settled around it (a guardian battle: beasts drawn to the mana, or Choir/claimant forces). *(Amended 2026-11-29, GG-T2202: these are lesser guardians; the region's Guardian holds its Ward-Engine.)*
 - **Waking one gives:**
   - **A permanent protective circle:** no ambushes and no danger build-up inside it, and camping inside is safe. **Overlapping circles form safe corridors**, so a chain of woken waystones makes a safe road network through a region; the danger gauge rises only outside every circle.
   - **Fog lifted** inside the circle and the roads it touches revealed.
