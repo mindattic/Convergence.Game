@@ -8,7 +8,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:c074a060af575c0dcaf41211ce57bd1160bab302577262ecd3408bf3c5334914",
+      "hash": "sha256:51e9f25b40cce779dd65a92f33a3873c87a1134f5ae43046b61e3587d01a27c0",
       "about": [
         "character-merchant",
         "place-bloom"
@@ -24,7 +24,7 @@
           {
             "id": "a",
             "speaker": "$commander",
-            "line": "Red flowers on the Choir's white stone. This came down from the Manalith, and it isn't taking anything. I can feel that it isn't.",
+            "line": "Red flowers on the Choir's white stone. This came down from the Somnolith, and it isn't taking anything. I can feel that it isn't.",
             "next": "b"
           },
           {
@@ -144,7 +144,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:c8f2a90022411edf95dda85da3fbc0553768a4e39bc1e07d65abbee4a507fe7d",
+      "hash": "sha256:363c24c49c5ee559b6a51e570fffd3a7bccd2b34488fa056f251c893b4d343db",
       "about": [
         "class-cyclops02",
         "place-cave-03"
@@ -166,7 +166,7 @@
           {
             "id": "b",
             "speaker": "$commander",
-            "line": "Came down with the shell? So you fell out of the Manalith's own crust. And now you guard an Anchor.",
+            "line": "Came down with the shell? So you fell out of the Somnolith's own crust. And now you guard an Anchor.",
             "next": "c"
           },
           {
@@ -436,7 +436,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:5c2b19de7ce5066c6c6f8496fbc1caba4f21ef584986f5e3606a86deb04a75e9",
+      "hash": "sha256:ace95126776dcd81ac4cccadf79a125828ba5e1511fbf6c4308d2ac53533d0a9",
       "about": [
         "character-aetherist"
       ],
@@ -469,7 +469,7 @@
           {
             "id": "dust",
             "speaker": "character-aetherist",
-            "line": "Crust off the Manalith. Most of it's dead stone. A little still holds mana, and if you sing to it right, it gathers into a Shard instead of drifting home.",
+            "line": "Crust off the Somnolith. Most of it's dead stone. A little still holds mana, and if you sing to it right, it gathers into a Shard instead of drifting home.",
             "next": "greet"
           },
           {
@@ -481,7 +481,7 @@
           {
             "id": "bye",
             "speaker": "character-aetherist",
-            "line": "Go carefully. And bring me anything that glitters when the Manalith is up."
+            "line": "Go carefully. And bring me anything that glitters when the Somnolith is up."
           }
         ]
       }
@@ -584,7 +584,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:daa42b07f43e818fc0afc226c1349a5768aeee6ee42a141a3e117585c7f81926",
+      "hash": "sha256:bf6a9e762bd27d266b33b37a71649ed8e8ed5ac1713c8a660892830b8de94918",
       "about": [
         "character-enchantress"
       ],
@@ -613,7 +613,7 @@
           {
             "id": "runes",
             "speaker": "character-enchantress",
-            "line": "That the Manalith is closer than it was last month. They always say that. They're always right.",
+            "line": "That the Somnolith is closer than it was last month. They always say that. They're always right.",
             "next": "greet"
           },
           {
@@ -630,7 +630,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:666c01b8b81bde0ce5e8603201952b8ea1563bec53eb13134e95c07d10d42c0c",
+      "hash": "sha256:ee16fdf9cf6a1d235175048e09fa549955dcbf439f0e7342628893a062ca1584",
       "about": [
         "character-innkeeper"
       ],
@@ -659,7 +659,7 @@
           {
             "id": "news",
             "speaker": "character-innkeeper",
-            "line": "The Captain's still looking for us. Someone in the last hold swore they saw the Manalith blink. People talk.",
+            "line": "The Captain's still looking for us. Someone in the last hold swore they saw the Somnolith blink. People talk.",
             "next": "greet"
           },
           {
@@ -676,7 +676,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:c6707008d765e31c023a18a9ac30e6d6bdb39aa9a734091c5442127e7ab8942f",
+      "hash": "sha256:563418723a1fb6abf00999afb56d3536833a2f95b172f65f067b1c8b2b155a4c",
       "about": [
         "character-merchant"
       ],
@@ -722,7 +722,7 @@
           {
             "id": "map",
             "speaker": "character-merchant",
-            "line": "Still accurate, mostly. The roads move when the Manalith pulls. Trust the lanterns over the paper.",
+            "line": "Still accurate, mostly. The roads move when the Somnolith pulls. Trust the lanterns over the paper.",
             "next": "greet"
           },
           {
@@ -805,7 +805,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:5f10fd1c58e8f656fb6362fb0ea6063c026fe8fdbce1dc0a0719625d972490cf",
+      "hash": "sha256:f22dc462309455c5d7694ca16a7ad7a073e8a159d37671ff4849d67f0340ef40",
       "about": [
         "character-commander",
         "character-enchantress",
@@ -823,7 +823,7 @@
           {
             "id": "a",
             "speaker": "character-commander",
-            "line": "That music is coming from the walls. I know this sound. We sang the Manalith to sleep with it.",
+            "line": "That music is coming from the walls. I know this sound. We sang the Somnolith to sleep with it.",
             "next": "b"
           },
           {
@@ -911,7 +911,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:3a75d165b3e0eba583093bb3fba8a4b77e0f5660dc95998956033898616b59e4",
+      "hash": "sha256:962708c4e32b823ac064de5ae893fd8f6bb44c58549eca206a70da5a9417a567",
       "about": [
         "character-blacksmith",
         "character-commander",
@@ -935,7 +935,7 @@
           {
             "id": "b",
             "speaker": "character-blacksmith",
-            "line": "Nothing. The Street's engineer read the arch you woke: it's a tap, not a support. It draws the Manalith's mana down, and the drawing is the pull that brings it closer. The Watch knew you for one of Halcyon's. They saluted their own.",
+            "line": "Nothing. The Street's engineer read the arch you woke: it's a tap, not a support. It draws the Somnolith's mana down, and the drawing is the pull that brings it closer. The Watch knew you for one of Halcyon's. They saluted their own.",
             "choices": [
               {
                 "text": "You looked at me differently when the Watch saluted. Tell me why.",
@@ -953,7 +953,7 @@
           {
             "id": "speak",
             "speaker": "$trusted",
-            "line": "Because they saluted, and I didn't know if I should. Halcyon put the Manalith to sleep and drank the spill. Maybe you were one of them. I know who you've been out here. That's the one I'm following.",
+            "line": "Because they saluted, and I didn't know if I should. Halcyon put the Somnolith to sleep and drank the spill. Maybe you were one of them. I know who you've been out here. That's the one I'm following.",
             "choices": [
               {
                 "text": "Keep judging me by what I do out here. Hold me to it.",
@@ -1184,7 +1184,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:7025bac13183798d4f8c435f93de18f7645bcc2bb66f2052987b09cd61ac6630",
+      "hash": "sha256:1d455d70498d25af813eda2b62b87bcd630cf9e34643b070325ec5cbb3b83a11",
       "about": [
         "character-innkeeper",
         "place-cityruins2"
@@ -1206,7 +1206,7 @@
           {
             "id": "b",
             "speaker": "character-innkeeper",
-            "line": "Halcyon's taps. Our runner wires those signs herself: every lamp down here drinks from the lines that pull the Manalith closer. Three crews want the empty spire, and every one has asked after you by name."
+            "line": "Halcyon's taps. Our runner wires those signs herself: every lamp down here drinks from the lines that pull the Somnolith closer. Three crews want the empty spire, and every one has asked after you by name."
           }
         ]
       }
@@ -1217,7 +1217,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:c9ea9c60c76b7e01dc8d1143e7d965ca63a8f539e62814acb93f8c7dadd2fede",
+      "hash": "sha256:498a0806531798bbc8ac9cc7ea3cdaf67cda12ac06216d5641b896947ea4d29c",
       "about": [
         "character-commander",
         "character-innkeeper",
@@ -1241,7 +1241,7 @@
           {
             "id": "b",
             "speaker": "character-innkeeper",
-            "line": "The witch read it while you stared. Halcyon couldn't stop the Manalith, so it fed it to sleep and drank what spilled. Every scrap of mana in us is the Manalith's. And you were in that room. I'm still deciding what I think of that.",
+            "line": "The witch read it while you stared. Halcyon couldn't stop the Somnolith, so it fed it to sleep and drank what spilled. Every scrap of mana in us is the Somnolith's. And you were in that room. I'm still deciding what I think of that.",
             "choices": [
               {
                 "text": "And you? You saw that face as well.",
@@ -4505,7 +4505,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:0a6c5e9521fb8f47c172d2c3c01881ab081b103e64facb23a74c70629a815307",
+      "hash": "sha256:788ad50dd46e14e984cf2db0b4f68490516f7a9d247ebe8533bc0dd6ed264de7",
       "about": [
         "character-alchemist",
         "place-desert2"
@@ -4527,7 +4527,7 @@
           {
             "id": "b",
             "speaker": "character-alchemist",
-            "line": "Our deserter knows the banners. His own kin lead the march: open every tap at once and drag the Manalith down, the way their creed always wanted. If they reach the Anchors first, the sky decides for all of us."
+            "line": "Our deserter knows the banners. His own kin lead the march: open every tap at once and drag the Somnolith down, the way their creed always wanted. If they reach the Anchors first, the sky decides for all of us."
           }
         ]
       }
@@ -4696,7 +4696,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:305a9e8bd1e0edf20acfbedc6b47d7f1e4fb5507ac0238115e8d34e415437444",
+      "hash": "sha256:f04caeb23139ab3fda2eb808e7f5a35bc4fe17a4f0fd0368decbc9adec80ce1f",
       "about": [
         "character-alchemist",
         "character-commander",
@@ -4720,7 +4720,7 @@
           {
             "id": "b",
             "speaker": "character-alchemist",
-            "line": "Some of them are the Manalith's own shell, shed as it comes. The Choir digs it out and the Ember pray for the rest. And that ache is your mana answering. Everyone's runs thin. Yours is whole. I've never seen that.",
+            "line": "Some of them are the Somnolith's own shell, shed as it comes. The Choir digs it out and the Ember pray for the rest. And that ache is your mana answering. Everyone's runs thin. Yours is whole. I've never seen that.",
             "choices": [
               {
                 "text": "You've watched my hand all morning. Say it.",
@@ -5607,7 +5607,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d21191c1f1dc3ccfd3f3645fabe076e42bbb695fa866b2b9d27a43a5d2203a46",
+      "hash": "sha256:31d871843181dd82084da1938e7a32bf0b775bfed70632282c2e029138dcf4de",
       "about": [
         "character-commander"
       ],
@@ -5622,7 +5622,7 @@
           {
             "id": "open",
             "speaker": "character-commander",
-            "line": "The knight from the Ember sits with their back to the fire, red-and-black armour still on, facing the dark where the Manalith hangs.",
+            "line": "The knight from the Ember sits with their back to the fire, red-and-black armour still on, facing the dark where the Somnolith hangs.",
             "choices": [
               {
                 "text": "You fought beside us a long while before you joined. Why now?",
@@ -5652,7 +5652,7 @@
           {
             "id": "rivers",
             "speaker": "$hero",
-            "line": "Where I come from we drink from the red rivers under the fallen shards. It burns going down. It's the Manalith's own body, and we take it into ours.",
+            "line": "Where I come from we drink from the red rivers under the fallen shards. It burns going down. It's the Somnolith's own body, and we take it into ours.",
             "next": "want"
           },
           {
@@ -5665,7 +5665,7 @@
                 "next": "want_truth"
               },
               {
-                "text": "I don't know what the Manalith is. I'm not ready to decide its fate.",
+                "text": "I don't know what the Somnolith is. I'm not ready to decide its fate.",
                 "next": "unsure"
               },
               {
@@ -6143,7 +6143,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:3158784ce6f4b6340752317d75d80c8320cabbf5ee542d3312085e63f75ace1c",
+      "hash": "sha256:b7f3c9e28c3e6903166a69316c72f1daf10db6c6676bff94227286aa1e93a908",
       "about": [
         "character-commander"
       ],
@@ -6188,7 +6188,7 @@
           {
             "id": "lantern",
             "speaker": "$hero",
-            "line": "We keep the lanterns lit through the gorges, all the way to the pilgrim shrines. We do not ask why the Manalith hangs there. You ask a great deal, I think.",
+            "line": "We keep the lanterns lit through the gorges, all the way to the pilgrim shrines. We do not ask why the Somnolith hangs there. You ask a great deal, I think.",
             "next": "asks"
           },
           {
@@ -6584,7 +6584,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:13efb8919cbc7b3e98301c0317c973d69bbf9a0d3bc75d1a014508b0fca7d4c7",
+      "hash": "sha256:5bbd94bbe81ef98fb992a219abc6b68543dde014af01414ebff0e09de70b3c9f",
       "about": [
         "character-commander",
         "character-merchant",
@@ -6608,7 +6608,7 @@
           {
             "id": "b",
             "speaker": "character-merchant",
-            "line": "The sage on the stair says it's the oldest painting on the road, older than the Choir. Before the Manalith there was only the Moon. The pilgrims light lanterns to keep it asleep. I sell them the oil, and lately I wonder what I'm selling.",
+            "line": "The sage on the stair says it's the oldest painting on the road, older than the Choir. Before the Somnolith there was only the Moon. The pilgrims light lanterns to keep it asleep. I sell them the oil, and lately I wonder what I'm selling.",
             "choices": [
               {
                 "text": "You've been staring at that moon longer than I have. What do you see?",
@@ -6626,7 +6626,7 @@
           {
             "id": "speak",
             "speaker": "$trusted",
-            "line": "Where I grew up there was a word for the sky before the Manalith. We used it to scare children. If you know that sky, Commander, you've been somewhere none of us can follow. I'd still like to try.",
+            "line": "Where I grew up there was a word for the sky before the Somnolith. We used it to scare children. If you know that sky, Commander, you've been somewhere none of us can follow. I'd still like to try.",
             "choices": [
               {
                 "text": "Then don't follow. Walk it with me, and tell me what you see that I don't.",
@@ -6963,12 +6963,16 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:2c17875dd259f2ea5e819b626542d16355b7755e3e0ed4c9d5519180fc704fe2",
-      "about": [],
+      "hash": "sha256:0201b5acf23aa035d266db9a817433f09ca9e4865cb064758af3aceb48b521e0",
+      "about": [
+        "character-commander",
+        "class-barbarian",
+        "class-knight"
+      ],
       "speakers": [
-        "$commander",
-        "$knight",
-        "$barbarian"
+        "character-commander",
+        "class-knight",
+        "class-barbarian"
       ],
       "payload": {
         "title": "The Road to Tithe",
@@ -6976,19 +6980,19 @@
         "nodes": [
           {
             "id": "sky",
-            "speaker": "$commander",
-            "line": "Wind, heather and a grey sky. Far off, the Manalith hangs over the moor, bigger than the Moorfolk say it used to be.",
+            "speaker": "character-commander",
+            "line": "Wind, heather and a grey sky. Far off, the Somnolith hangs over the moor, bigger than the Moorfolk say it used to be.",
             "next": "road"
           },
           {
             "id": "road",
-            "speaker": "$knight",
+            "speaker": "class-knight",
             "line": "Tithe is down this road. Half a day if the weather holds.",
             "next": "heather"
           },
           {
             "id": "heather",
-            "speaker": "$barbarian",
+            "speaker": "class-barbarian",
             "line": "Something's moving in the heather. Wolves. Stay close to the cart."
           }
         ]
@@ -7023,12 +7027,16 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:77e5b02a08778c7e7a5c076d4b1937436cfe1c08d1f521fe61598864dd8d471c",
-      "about": [],
+      "hash": "sha256:0c747bbd9b0ee20d02e2f1413296305e5579dbf587e60b313c0a13fefa3e04a0",
+      "about": [
+        "character-commander",
+        "class-cleric",
+        "class-knight"
+      ],
       "speakers": [
-        "$commander",
-        "$cleric",
-        "$knight"
+        "character-commander",
+        "class-cleric",
+        "class-knight"
       ],
       "payload": {
         "title": "The Stone Wakes",
@@ -7036,19 +7044,19 @@
         "nodes": [
           {
             "id": "circle",
-            "speaker": "$commander",
+            "speaker": "character-commander",
             "line": "The stone hums awake. A circle of light rolls out over the moor, and the fog lifts off every road it touches.",
             "next": "ease"
           },
           {
             "id": "ease",
-            "speaker": "$cleric",
-            "line": "Look up. The Manalith. It eased, just a hair.",
+            "speaker": "class-cleric",
+            "line": "Look up. The Somnolith. It eased, just a hair.",
             "next": "more"
           },
           {
             "id": "more",
-            "speaker": "$knight",
+            "speaker": "class-knight",
             "line": "If one stone does that, there are more of them out there. Only you can see them. Lead the way."
           }
         ]
@@ -7270,7 +7278,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:be37cc9a7f9bdc867db564a4d2700cf0940ad5bde157c1a118c6a462aaf3a13f",
+      "hash": "sha256:9f04d9d1cf3176aa0ba0a1f876b2860f27085d77d61dc1aeb3096a424ee459b8",
       "about": [
         "character-blacksmith"
       ],
@@ -7297,7 +7305,7 @@
           {
             "id": "c",
             "speaker": "character-blacksmith",
-            "line": "Out of whatever the gremlins drink at the dig. The Manalith's shell, maybe. I'll keep studying them."
+            "line": "Out of whatever the gremlins drink at the dig. The Somnolith's shell, maybe. I'll keep studying them."
           }
         ]
       }
@@ -7705,7 +7713,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:7cd9552e8d20b0adcf8946853fd9d186f700d43401de115c9b1a4589d070fb61",
+      "hash": "sha256:754998c973e464d0fc05c3321fa47e3398d2e077780d4f33747e2f7b4c13942b",
       "about": [
         "character-merchant"
       ],
@@ -7719,7 +7727,7 @@
           {
             "id": "ask",
             "speaker": "character-merchant",
-            "line": "The moor frogs glow brighter on the nights the Manalith stirs. I think it's caught in their glands. Bring me three and I'll prove it.",
+            "line": "The moor frogs glow brighter on the nights the Somnolith stirs. I think it's caught in their glands. Bring me three and I'll prove it.",
             "choices": [
               {
                 "text": "We'll catch some.",
@@ -15432,7 +15440,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:1c70923785c7c48d9818f26cbb93e7c0d12a3d7b51a6382889e5d26d5372f440",
+      "hash": "sha256:110f6a72a28899b51b3ad247eb536c24e82e34952b5bf2d98fca0346da85f531",
       "about": [],
       "speakers": [
         "$hero",
@@ -15501,7 +15509,7 @@
           {
             "id": "ask3",
             "speaker": "$hero",
-            "line": "Why fight at all? The Manalith comes either way.",
+            "line": "Why fight at all? The Somnolith comes either way.",
             "choices": [
               {
                 "text": "Because there's nothing else to do.",
@@ -15545,7 +15553,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:015ebd7f97289676b81e0037b2e3de64619018aa38f12201816a27a1713d32cc",
+      "hash": "sha256:e40240f95cb1ccd53b33db2e7ebeefc7d9ae7d5bb57360b980a00cd7ae889d42",
       "about": [
         "faction-ember"
       ],
@@ -15572,7 +15580,7 @@
           {
             "id": "ask1",
             "speaker": "$hero",
-            "line": "I am. Look at it, bigger every year. What should be done about the Manalith?",
+            "line": "I am. Look at it, bigger every year. What should be done about the Somnolith?",
             "choices": [
               {
                 "text": "Nothing. The Choir has it handled.",
@@ -15616,7 +15624,7 @@
           {
             "id": "ask3",
             "speaker": "$hero",
-            "line": "The Choir digs up the Manalith's shell and sells it back to us. What would you do about their dig?",
+            "line": "The Choir digs up the Somnolith's shell and sells it back to us. What would you do about their dig?",
             "choices": [
               {
                 "text": "Leave it. Too many guards.",
@@ -15660,7 +15668,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b346fa0feab159887d1486aaa87c39f38d31c7a35e59c0afab7526d882f3f018",
+      "hash": "sha256:aea938e243862e7115bf975dd807a785049e0aa151158f78a40fac0dd09ee056",
       "about": [
         "faction-fendark"
       ],
@@ -15701,7 +15709,7 @@
                 "next": "ask2"
               },
               {
-                "text": "Up to the Manalith, to keep it asleep.",
+                "text": "Up to the Somnolith, to keep it asleep.",
                 "next": "ask2"
               }
             ]
@@ -16005,7 +16013,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:383ca607fcbc23ebc250f822d8a0cc1cf64cd971d2eea04e651907bbe1d433e5",
+      "hash": "sha256:f2503918a112100cb2dd5a29562c744ae5faac993bdf812d9ad4ba9dc37c130e",
       "about": [],
       "speakers": [
         "$hero",
@@ -16052,7 +16060,7 @@
           {
             "id": "ask2",
             "speaker": "$hero",
-            "line": "The Manalith is bigger every season. What do you think it is?",
+            "line": "The Somnolith is bigger every season. What do you think it is?",
             "choices": [
               {
                 "text": "A rock in the sky. I try not to look at it.",
@@ -16233,7 +16241,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:a792626dc3f53e714b5b57e6cc4d36a32c4ec512e5a00c3c43eb6065fe790593",
+      "hash": "sha256:ccb0141d797497e1b25845689214680630438cd8c081dfcc35ab3c30403d43ae",
       "about": [
         "faction-wild"
       ],
@@ -16260,7 +16268,7 @@
           {
             "id": "ask1",
             "speaker": "$hero",
-            "line": "Out in the Bloom, red things grow where pieces of the Manalith fell. Should we burn them?",
+            "line": "Out in the Bloom, red things grow where pieces of the Somnolith fell. Should we burn them?",
             "choices": [
               {
                 "text": "Only the ones that bite.",

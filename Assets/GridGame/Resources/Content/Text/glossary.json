@@ -79,12 +79,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:910e6272bd517a0b6eba46c733bcff5f5351b8b0a5c513d2c317d3c9de8dad78",
+      "hash": "sha256:8d1d46fc5b6b27ec3a2e02884802e634d47aa92de7b65dcff0e9d580a656dda0",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Mana",
-        "definition": "The Manalith's energy and the life in every person: one thing. Every spell, a healer's touch and Halcyon's old machines all run on it. In battle it fills the party's one mana bar.",
+        "definition": "The Somnolith's energy and the life in every person: one thing. Every spell, a healer's touch and Halcyon's old machines all run on it. In battle it fills the party's one mana bar.",
         "aliases": []
       }
     },
@@ -110,12 +110,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:f5a15befc813018a1826d8a6658c04d91d64e932e986cf8f187138353613f273",
+      "hash": "sha256:0048ef544fc330081ecd595646df1ea866586af83e154a47bfa0c44885d49cbb",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Manafall",
-        "definition": "When the Manalith's wake lets go and its Mana Dust comes down heavily: slow, glinting blue motes drifting out of the sky. It comes more often, and thicker, the closer the Manalith draws.",
+        "definition": "When the Somnolith's wake lets go and its Mana Dust comes down heavily: slow, glinting blue motes drifting out of the sky. It comes more often, and thicker, the closer the Somnolith draws.",
         "aliases": []
       }
     },
@@ -1468,12 +1468,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:5d83c3672127bc8739487cff3b2334849eb0feeda4677a437afdb622dc771ff2",
+      "hash": "sha256:6f7f6c835a696ef98597118ff63a4bdc52d09c734f6aac5e16d0be63f495fba3",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Magic",
-        "definition": "Mana made to act: mana dust gathered, concentrated and channelled into a phenomenon or a change in a living body, such as fire, ice, lightning, sleep or poison. Every spell, hymn and enchantment works this way, and all of it comes from the Manalith; without it there would be no magic.",
+        "definition": "Mana made to act: mana dust gathered, concentrated and channelled into a phenomenon or a change in a living body, such as fire, ice, lightning, sleep or poison. Every spell, hymn and enchantment works this way, and all of it comes from the Somnolith; without it there would be no magic.",
         "aliases": []
       }
     },
@@ -1517,12 +1517,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d0ae43a8e4cbf184b1176e4b6cfd9730f53adb9212dfb6acba5e0bdc905fcb75",
+      "hash": "sha256:4db5540b94d126aac28a9c160fce53b179b7a4752011cd1e9724fff097e4f08c",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Mana Dust",
-        "definition": "The Manalith breaking up: its debris burns and grinds apart high in the air and settles across the world as a blue sparkle, thicker in every region as the Manalith draws closer. Raw mana that dissipates if nothing holds it. The Manasmith refines it into Mana Shards.",
+        "definition": "The Somnolith breaking up: its debris burns and grinds apart high in the air and settles across the world as a blue sparkle, thicker in every region as the Somnolith draws closer. Raw mana that dissipates if nothing holds it. The Manasmith refines it into Mana Shards.",
         "aliases": []
       }
     },
