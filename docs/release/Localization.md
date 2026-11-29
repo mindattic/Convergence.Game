@@ -1,6 +1,6 @@
 # Localization sizing (GG-T1551)
 
-What localising GridGame would take, measured on `main` on 2026-11-27. The counts are regex heuristics (a string with a
+What localising Convergence would take, measured on `main` on 2026-11-27. The counts are regex heuristics (a string with a
 space and three letters in a row), so read them as +/- 15%; they are a sizing, not an inventory. Glyph coverage was read
 straight from the font cmaps (the same chain `tools/check_glyphs.py` uses).
 

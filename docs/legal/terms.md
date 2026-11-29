@@ -1,4 +1,4 @@
-# GridGame: Terms of Service
+# Convergence: Terms of Service
 
 > **DRAFT for the owner's review (GG-T472, 2026-11-20; refreshed GG-T1540, 2026-11-27). Not legal advice.** Fill in the bracketed fields and have it
 > reviewed before release; host it at a public URL and link it from the store listings (and in-game, from Settings or
@@ -10,7 +10,7 @@
 
 ## 1. The game
 
-GridGame ("the Game") is a single-player game licensed, not sold, to you for personal, non-commercial use on
+Convergence: Fall of Somnolith ("the Game") is a single-player game licensed, not sold, to you for personal, non-commercial use on
 devices you own or control, under these terms and the terms of the store you got it from (Google Play's Terms of
 Service or Apple's Licensed Application End User License Agreement, which also apply). If these terms conflict with
 the store's mandatory terms, the store's terms win.

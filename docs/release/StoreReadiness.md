@@ -75,7 +75,7 @@ Today: 52 rows, 12 missing, 19 partial, 11 owner, 10 done.
 | S13 | Release pipeline | **partial** | `tools/build.ps1` builds each platform; no one-command release with gates and no scripted upload | GG-T1513, GG-T1514 | - |
 | S14 | Support contact | **missing** | `docs/STORE_LISTING.md` 7b: support email, support URL and privacy contact are 'owner to supply'; no About section in Settings | GG-T1541, GG-T1542, GG-T1543 | GG-T1258 |
 | S15 | Stale `Editor/GaidenBuild.cs` duplicate | **missing** | `Assets/GridGame/Editor/GaidenBuild.cs` still exists beside `ConvergenceBuild.cs` (a second AssetPostprocessor and Prose pre-build hook) | GG-T1511 | - |
-| S16 | Game name | **owner** | Working titles GridGame/Gaiden in the listing, app name and docs | GG-T573 | - |
+| S16 | Game name | **owner** | Chosen: Convergence: Fall of Somnolith (GG-T2195); app name and docs say it (GG-T2249, GG-T2254); trademark search and package id (GG-T2239) remain | GG-T573 | - |
 | S17 | Story text published from Prose | **owner** | The slice's crawls, descriptions and barks wait for the owner's approval in Prose | GG-T1520 | GG-T1270 |
 
 ## Owner-only

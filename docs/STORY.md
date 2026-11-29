@@ -1,4 +1,4 @@
-# GridGame Gaiden: story (a pointer, not a source)
+# Convergence: story (a pointer, not a source)
 
 **The story lives in Prose, not in this repo** (GG-T355, owner 2026-11-07: *"all dialog/conversations, descriptions,
 screen crawls, everything is sourced from prose ... the Game handles gameplay, and Prose handles narrative"*).

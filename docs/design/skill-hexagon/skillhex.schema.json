@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "skillhex.schema.json",
-  "title": "GridGame skill hexagon (skill-hex)",
+  "title": "Convergence skill hexagon (skill-hex)",
   "description": "The one board every hero is built on: six stat corners, six family wedges, a hexagonal lattice of ability slots each ringed by stat passives, and every hero as a starting path. Read by docs/design/skill-hexagon (the page) and by the game (ContentLoader). Hand-editable: one node or hero per line.",
   "type": "object",
   "required": ["Version", "Radius", "Stats", "Families", "Costs", "Nodes", "Heroes"],

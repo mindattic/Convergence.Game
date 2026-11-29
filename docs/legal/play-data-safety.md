@@ -1,4 +1,4 @@
-# GridGame: Google Play Data safety answers
+# Convergence: Google Play Data safety answers
 
 > **DRAFT for the owner's review (GG-T472, 2026-11-20; refreshed GG-T1540, 2026-11-27).** The answers to enter in Play Console > App content > Data
 > safety, based on what the release build does at the commit that adds this file. Google holds the developer

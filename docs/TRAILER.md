@@ -41,7 +41,7 @@ All runs: `python tools/harness.py <cmd> --record` (adds `-capture video hq`), d
 | 6 | 28-34 s | Timeline and hold-timer tension, a clutch heal/shove | `clips` | Optional; swap for another region's backdrop if the clip is weak. |
 | 7 | 34-39 s | Region variety: 2 cuts of 2.5 s of other regions' battles | `campaign 6` | Shows different backdrops and foes. |
 | 8 | 39-42 s | Level-up / loot / Camp forge | `fullloop 2` | |
-| 9 | 42-45 s | Title card: logo, "GridGame", platform line, fade out | still from `docs/store/screenshots` or the title frame | Hold 2 s, music fades. |
+| 9 | 42-45 s | Title card: logo, "Convergence: Fall of Somnolith", platform line, fade out | still from `docs/store/screenshots` or the title frame | Hold 2 s, music fades. |
 
 No store-page text claims beyond what the game shows; no frames with debug UI, harness overlays or coach boxes.
 

@@ -19,7 +19,7 @@ pulling the latest from Prose first.
 ## Product name (GG-T2195)
 
 The shipping title is **Convergence: Fall of Somnolith** ("Convergence" is the series name). Unity's `productName` is
-"Convergence" too (GG-T2249; "GridGame" was the internal codename). Where each name shows:
+"Convergence" too (GG-T2249; "GridGame" was the internal codename, now retired). Where each name shows:
 
 | Where | Shows | Set by |
 |---|---|---|
@@ -222,7 +222,7 @@ fallback, so any emulator runs it without hiding Vulkan; `-vulkan` still builds 
 and the release bundle keeps Unity's default list (GG-T549). Verified 2026-11-21 on Pixel 7 (20:9), Galaxy Z Flip6 (22:9), iPad 9th gen (4:3), a 480 x 800 mdpi phone
 and BlueStacks 5; findings filed as GG-T548 (telemetry error console), GG-T550 (4:3 list screens), GG-T551 (tiny text
 at 480 x 800). LDPlayer 4 is Android 7.1 and can't install
-GridGame (min SDK 26); BlueStacks 5 (Android 9) can. Run one emulator at a time. The development APK shows Unity's
+Convergence (min SDK 26); BlueStacks 5 (Android 9) can. Run one emulator at a time. The development APK shows Unity's
 "Development Build" mark and has the automation endpoint (`tools/androidcheck.py` drives it over `adb forward`).
 
 ### Google Play Console (the owner)
@@ -238,7 +238,7 @@ GridGame (min SDK 26); BlueStacks 5 (Android 9) can. Run one emulator at a time.
    permission has been uploaded to some track. **Display titles (GG-T568):** the currency is **Mana Shards**, so
    create the products with these titles (the product ids keep the old word and must not change): `diamonds_100`
    "100 Aetherite Shards", `diamonds_500` "500 Aetherite Shards", `diamonds_1000` "1,000 Aetherite Shards",
-   `diamonds_2500` "2,500 Aetherite Shards"; description "Mana Shards for GridGame: a random summon, an
+   `diamonds_2500` "2,500 Aetherite Shards"; description "Mana Shards for Convergence: a random summon, an
    instant Rested refill or a lucky craft." Use the same titles on App Store Connect.
 
 **Play Billing Library (GG-T1517).** Play requires Billing Library 8 or newer for new apps and updates (version 7 ran out its extension on 1 Nov 2026; check the Play Console deprecation page for the current date). `com.unity.purchasing` 5.4.4 bundles **9.0.0** (`Plugins/UnityPurchasing/Android/IAPResolver/IAPAndroidDependencies.cs`, `com.android.billingclient:billing:9.0.0`), so no package upgrade is needed; re-check the bundled version on every Unity IAP bump. `GG_IAP` is defined by `Convergence.App.asmdef`'s `versionDefines` whenever `com.unity.purchasing` >= 5.0.0 is installed, in every build including the Android release, not by Player Settings.

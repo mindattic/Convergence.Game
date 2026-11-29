@@ -1,6 +1,8 @@
-# GridGame: Age-rating questionnaire answers
+# Convergence: Age-rating questionnaire answers
 
 > **GG-T694 (2026-11-23):** the working title dropped "Gaiden"; this document now says GridGame throughout.
+>
+> **Amended 2026-11-29 (GG-T2254):** the game is Convergence: Fall of Somnolith (GG-T2195); the codename GridGame is retired.
 
 > **DRAFT for the owner's review (GG-T472, 2026-11-20; refreshed GG-T1540, 2026-11-27).** Suggested answers for Google Play's IARC questionnaire
 > (Play Console > App content > Content ratings) and Apple's age-rating questions (App Store Connect > App

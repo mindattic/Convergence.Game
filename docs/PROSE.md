@@ -1,10 +1,10 @@
-# GridGame and Prose: the story conduit (GG-T355)
+# Convergence and Prose: the story conduit (GG-T355)
 
 Owner, 2026-11-07: *"the Game handles gameplay, and Prose handles narrative"*; *"all dialog/conversations,
 descriptions, screen crawls, everything is sourced from prose"*; *"everything will be assigned guids and retrieved at
 compile time … its not hard coded into the game its pulled from a dedicated literary system."*
 
-GridGame is a consumer of the Prose narrative engine (`D:\Projects\MindAttic\Prose`), universe **`gridgame`**
+Convergence is a consumer of the Prose narrative engine (`D:\Projects\MindAttic\Prose`), universe **`gridgame`**
 ("GridGame"). The standard is Prose's [RFC 0017](../../Prose/docs/rfc/0017-game-data-conduit.md) and
 [docs/CONDUIT.md](../../Prose/docs/CONDUIT.md). Gameplay (numbers, rules, stages, AI, balance) lives in this repo.
 Story (canon entities and every word a player reads as story) lives in Prose. This repo never authors story.

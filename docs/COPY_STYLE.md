@@ -1,6 +1,6 @@
 # Copy and label style (GG-T2045)
 
-How GridGame's interface words are written: who speaks, how they are cased, which verb a button uses, which one
+How Convergence's interface words are written: who speaks, how they are cased, which verb a button uses, which one
 name each concept has, how numbers print, how long a label may be on the narrowest screen, and what empty and error
 states say. The page version, with a label-fit checker, is
 [docs/design/copy-style/index.html](design/copy-style/index.html) (opens from disk).

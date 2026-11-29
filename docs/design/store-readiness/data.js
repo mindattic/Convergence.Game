@@ -616,7 +616,7 @@ window.StoreReadiness = {
       "area": "Shared",
       "item": "Game name",
       "status": "owner",
-      "evidence": "Working titles GridGame/Gaiden in the listing, app name and docs",
+      "evidence": "Chosen: Convergence: Fall of Somnolith (GG-T2195); app name and docs say it (GG-T2249, GG-T2254); trademark search and package id (GG-T2239) remain",
       "gaps": [
         "GG-T573"
       ],

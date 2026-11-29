@@ -1,6 +1,6 @@
 # GridGame.Unity
 
-A portrait-mobile tactics RPG in Unity 6: Terra Battle pincer combat on a Grandia II-style timeline that only moves when you act, plus a Final Fantasy-style camp, all on a deterministic engine-free battle core.
+**Convergence: Fall of Somnolith**, a portrait-mobile tactics RPG in Unity 6: Terra Battle pincer combat on a Grandia II-style timeline that only moves when you act, plus a Final Fantasy-style camp, all on a deterministic engine-free battle core.
 
 [![Unity](https://img.shields.io/badge/Unity-6000.4.3f1-black)](../ProjectSettings/ProjectVersion.txt) [![C#](https://img.shields.io/badge/language-C%23-239120)](../Assets/GridGame) [![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20Android%20%7C%20WebGL-blue)](../tools/build.ps1) [![Tests](https://img.shields.io/badge/tests-880%20passing-brightgreen)](../Tests/Core.Tests) [![Status](https://img.shields.io/badge/status-in%20development-orange)](BIBLE.md)
 
@@ -165,7 +165,7 @@ No prefabs, no hand-built scenes, no Inspector wiring.
 
 ## Capture
 
-GridGame records itself with [MindAttic.Media.Capture](https://github.com/mindattic/MindAttic.Media.Capture), through its Unity package `com.mindattic.media.capture` (MindAttic.Media.Capture.Unity, referenced from `Packages/manifest.json` as `file:../../MindAttic.Media.Capture/unity/com.mindattic.media.capture`). It auto-starts in Editor Play sessions and development builds. Its own README covers the engine, the rule format and the `capture` agent; this section is what GridGame does with it.
+Convergence records itself with [MindAttic.Media.Capture](https://github.com/mindattic/MindAttic.Media.Capture), through its Unity package `com.mindattic.media.capture` (MindAttic.Media.Capture.Unity, referenced from `Packages/manifest.json` as `file:../../MindAttic.Media.Capture/unity/com.mindattic.media.capture`). It auto-starts in Editor Play sessions and development builds. Its own README covers the engine, the rule format and the `capture` agent; this section is what Convergence does with it.
 
 Prerequisites: the capture agent installed by MindAttic.Media.Capture's `run.ps1` (`%LOCALAPPDATA%\MindAttic\Capture\bin\capture.exe`; `MINDATTIC_CAPTURE_AGENT` points elsewhere) and ffmpeg. Recording needs a GPU, so none of this works with `--headless`.
 
@@ -223,7 +223,7 @@ play; the two switches work on their own against a built exe too:
 $env:MINDATTIC_CLI_MUTED = '1'; .\Build\Windows\Convergence.exe
 ```
 
-GridGame's own music/SFX volume (`Assets/GridGame/App/Services/Audio.cs`, driven by `Meta.SettingsSave`)
+Convergence's own music/SFX volume (`Assets/GridGame/App/Services/Audio.cs`, driven by `Meta.SettingsSave`)
 does not yet read from Unity.Shared profiles (that migration is the separate, larger GG-T99); this mute
 is a session-only override independent of it, reaching only `AudioListener.volume`.
 

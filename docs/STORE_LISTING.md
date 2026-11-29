@@ -13,9 +13,9 @@ Character counts were measured with Python `len()` on the exact strings below. R
 
 **The name is chosen (owner, 2026-11-29, GG-T2195): `Convergence: Fall of Somnolith`** (30 characters, exactly the store
 limit). "Convergence" is the series name, "Fall of Somnolith" this entry's subtitle. Enter the full title in the store
-name field on both stores; the phone's home-screen label is the short form **Convergence** (11). "GridGame" stays the
-internal codename for now: `productName`, company `MindAttic` and package `com.mindattic.gridgame` are unchanged, since
-none of them is shown to players in the store (see [RELEASE_BUILD.md](RELEASE_BUILD.md) "Product name"). No copy in
+name field on both stores; the phone's home-screen label is the short form **Convergence** (11). "GridGame" was the
+internal codename, now retired: `productName` is Convergence too (GG-T2249); company `MindAttic` and package
+`com.mindattic.gridgame` are unchanged (the package until owner GG-T2239), since neither is shown to players in the store (see [RELEASE_BUILD.md](RELEASE_BUILD.md) "Product name"). No copy in
 sections 2 to 7 contains the name, so nothing else needs rewording. The owner should still run a trademark search
 (USPTO/EUIPO) and an exact-name search in both store consoles before submitting. A web search is not a clearance.
 

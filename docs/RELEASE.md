@@ -12,7 +12,7 @@ status: living
 A portrait-mobile tactics RPG (Terra Battle pincers on a Grandia II-style timeline, plus an FF-style Camp) for phone
 players, built in Unity 6 on a deterministic, engine-free battle core.
 
-## 2. The milestone: GridGame 1.0 on Google Play {#milestone}
+## 2. The milestone: Convergence 1.0 on Google Play {#milestone}
 - **Milestone:** MS-27, "GridGame 1.0: a polished, releasable game on Google Play"
 - **Published means:** a signed Android App Bundle released to production on Google Play (staged rollout), found and
   installed from the Play Store.

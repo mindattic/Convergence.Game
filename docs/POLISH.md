@@ -1,6 +1,6 @@
 # The Polish Standard
 
-GridGame Gaiden's official definition of *polish*, its measurable rules, and the pass that runs each test cycle. Bible law: [GG-LAW-14](BIBLE.md#GG-LAW-14). Tickets: GG-T249 (this document), GG-T250 (tokens), GG-T251 (audits + scorecard), GG-T252–T256 (dimension work).
+Convergence's official definition of *polish*, its measurable rules, and the pass that runs each test cycle. Bible law: [GG-LAW-14](BIBLE.md#GG-LAW-14). Tickets: GG-T249 (this document), GG-T250 (tokens), GG-T251 (audits + scorecard), GG-T252–T256 (dimension work).
 
 ## 1. Definition
 

@@ -1,6 +1,6 @@
-# Somnolith visual spec (shared: GridGame.Unity and SpaceGod)
+# Somnolith visual spec (shared: Convergence.Unity and SpaceGod)
 
-One spec for the Somnolith / Midnight Geode satellite, so GridGame (Unity, GG-T679) and SpaceGod (Unreal, US-T458)
+One spec for the Somnolith / Midnight Geode satellite, so Convergence (Unity, GG-T679) and SpaceGod (Unreal, US-T458)
 draw the same thing. This file is meant to be identical in both repos (GG-T680). Change a value here and in the
 other repo in the same breath.
 
@@ -11,7 +11,7 @@ chunk bursts, so this frame is stale until `SomnolithShot` re-renders it.
 ## Units and frames
 
 - **D** = the satellite's longest bounding-box edge, as the mesh is imported, measured at its rest pose. Every
-  distance below is in D, so the spec holds at any scale. GridGame scales the model so D = 1 unit.
+  distance below is in D, so the spec holds at any scale. Convergence scales the model so D = 1 unit.
 - The mesh is centred on its bounding-box centre. All rotation and emission happen about that centre.
 - **View space**, used for light directions: +x right, +y up, +z toward the viewer (right-handed, OpenGL-style).
   Unity converts to world space with z negated, because its camera looks down +z. Unreal converts to its own axes.
@@ -20,7 +20,7 @@ chunk bursts, so this frame is stale until `SomnolithShot` re-renders it.
 ## Source asset
 
 - Meshy "Midnight Geode" (2026-11-22): the FBX plus base colour, metallic, roughness and normal PNGs (2048²).
-- The source mesh has 1,218,020 polygons and is about 1.901 x 1.164 x 1.162 in Blender units. GridGame ships a
+- The source mesh has 1,218,020 polygons and is about 1.901 x 1.164 x 1.162 in Blender units. Convergence ships a
   decimated copy: 40,000 triangles (Blender Decimate, collapse), with the textures at 1024².
   - Unity: `Resources/Somnolith/somnolith-satellite-00.fbx` and `-00.png` (base), `-normal-00.png`, and
     `-metallic-00.png`. The last one is packed: R = metallic, A = smoothness = 1 − roughness.
@@ -45,7 +45,7 @@ pose(t) = Euler(pitch 15, yaw 0, roll 25)                  // start pose
   strength 1.0.
 - A Fresnel rim adds emission: `MANA_BLUE * 1.5 * pow(1 − saturate(dot(V, N)), 3)`, with N taken after the
   normal map. Nothing else is emissive.
-- **MANA_BLUE = #7590C8** (sRGB; linear ≈ 0.178, 0.279, 0.578). It is GridGame's Manapunk theme accent, "the
+- **MANA_BLUE = #7590C8** (sRGB; linear ≈ 0.178, 0.279, 0.578). It is Convergence's Manapunk theme accent, "the
   Somnolith's blue", sampled from the Somnolith art (GG-T678).
 
 ## Debris
@@ -61,7 +61,7 @@ rocks, while still being the same disintegrating-mass particles.
 | Spawn | random points on a sphere of radius 0.45 D about the centre (the shell only) |
 | Shard size | 0.003 to 0.012 D across, uniform random |
 | Start velocity | outward (radial) at 0.02 D/s ±50% (0.01 to 0.03) |
-| Fall | 0.05 D/s², constant. GridGame: screen-down. SpaceGod: toward the planet |
+| Fall | 0.05 D/s², constant. Convergence: screen-down. SpaceGod: toward the planet |
 | Spin | 30 to 180 deg/s about a random axis |
 | Life | 6 s, with alpha 1 until 4.5 s, then linear to 0 at 6 s |
 | Dark shards (80%) | albedo = the base texture's average colour × 0.5 = **#342E42**, lit, no emission |
@@ -78,14 +78,14 @@ rocks, while still being the same disintegrating-mass particles.
 - Rim/back: a MANA_BLUE directional light at intensity 0.4, from view-space (0.4, 0.3, -1), i.e. behind the
   satellite and to the upper right. The original spec gave no direction for it, so this one is chosen here.
 - Bloom: threshold 1.0, intensity 1.
-- Ambient is whatever the scene has. In GridGame it is Unity's default ambient (not set by the rig).
+- Ambient is whatever the scene has. In Convergence it is Unity's default ambient (not set by the rig).
 
 ## Framing (UI)
 
 - The camera has a 30° vertical FOV and sits 1 / 0.7 / (2·tan 15°) = 2.666 D from the centre, so D spans 70% of
   the frame height.
-- GridGame: a square 768² frame. The backdrop scales the frame by 1/0.7, so the satellite keeps the on-screen size
-  of the old flat art. Shards fade in the last 12% toward each frame edge so they never cut off hard (GridGame
+- Convergence: a square 768² frame. The backdrop scales the frame by 1/0.7, so the satellite keeps the on-screen size
+  of the old flat art. Shards fade in the last 12% toward each frame edge so they never cut off hard (Convergence
   only, since it frames the satellite in a box).
 
 ## Reference frame

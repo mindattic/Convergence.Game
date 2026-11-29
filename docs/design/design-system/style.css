@@ -1,4 +1,4 @@
-/* GridGame design system page (GG-T2044). Page chrome matches the other docs/design pages; the .mp-* classes mock the
+/* Convergence design system page (GG-T2044). Page chrome matches the other docs/design pages; the .mp-* classes mock the
    game's Manapunk kit at 1/3 scale (132 design px = 44 CSS px), so the states read the way they do on a phone. */
 *, *::before, *::after { box-sizing: border-box; }
 :root {

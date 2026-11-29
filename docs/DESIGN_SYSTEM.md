@@ -1,4 +1,4 @@
-# GridGame design system (GG-T2044)
+# Convergence design system (GG-T2044)
 
 The one place a screen's look and behaviour is decided. It is written down from what already ships (`App/UI/Tokens.cs`, `Resources/UI/Theme.uss`, `App/UI/Ui.cs`) and from the owner's decisions in [BIBLE §9.0](BIBLE.md#90-battle-hud-rows-gg-t1808-owner-2026-11-27), [§11.5](BIBLE.md#115-the-visual-language), [§11.6](BIBLE.md#116-vector-shapes--the-shapes-standard-gg-t735-gg-t736-gg-t737), [§26.6](BIBLE.md#266-units-and-overflow-gg-t272-gg-t271-owner-2026-11-05) and [§26.7](BIBLE.md#267-the-menu-kit-gg-t454-owner-2026-11-20). The visual reference, with live states and the device table, is [docs/design/design-system/index.html](design/design-system/index.html) (it opens from disk). Input: the UX review, [docs/design/ux-review/REVIEW.md](design/ux-review/REVIEW.md) (GG-T1940).
 
@@ -442,7 +442,7 @@ inventing a populated-by-nobody middle bucket keeps this to three.
   original Stage-sized `w,h` (unchanged), while only the sky/foreground plates' cover-crop sizing uses the larger
   bleed rect. Flagged here, not resolved — the next ticket's job.
 - The seam between the fixed frame and the widened fill should never read as a hard line. `SOMNOLITH_VISUAL_SPEC.md`
-  already has the precedent for exactly this, in GridGame's own boxed satellite framing: "Shards fade in the last
+  already has the precedent for exactly this, in Convergence's own boxed satellite framing: "Shards fade in the last
   12% toward each frame edge so they never cut off hard." The same idea — a soft blend, not a visible cut —
   generalizes to the Stage-box/margin seam; whether that is a vignette inside `LivingBackdrop` or a gradient over
   the join is an implementation choice for later, not fixed here.

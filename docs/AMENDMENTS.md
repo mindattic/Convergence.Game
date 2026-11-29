@@ -7,13 +7,16 @@ status: living
 updated: 2026-10-09
 ---
 
-# GridGame — Amendments to the GridGame2026 bible
+# Convergence — Amendments to the GridGame2026 bible
 
 > **GG-T694 (2026-11-23):** the working title dropped "Gaiden" — this log says GridGame throughout;
 > entries below that use "Gaiden" as a historical nickname for a specific past decision are left as written.
 >
+> **Amended 2026-11-29 (GG-T2254):** the codename "GridGame" is retired; the game is **Convergence: Fall of Somnolith**
+> (GG-T2195, epic GG-T2198). Dated entries below keep the name they were written with.
+>
 > **Retired lore (GG-T946):** entries below that name the Pale Concord, the Somnolith or aether are historical and superseded by GG-T577 (no Concord) and GG-T675 (the Manalith, mana). They are kept as written, not rewritten.
-> Every deliberate deviation of GridGame from the GridGame2026 `docs/BIBLE.md`, one bullet
+> Every deliberate deviation of Convergence from the GridGame2026 `docs/BIBLE.md`, one bullet
 > each, with rationale. The [BIBLE](BIBLE.md) marks each inline as **Amended 2026-10-09:**. Items
 > the new code simply has not built yet are not amendments; they stay as spec marked ⬜ in the bible
 > and [USER_STORIES](USER_STORIES.md). "Owner" = confirmed by the project owner.

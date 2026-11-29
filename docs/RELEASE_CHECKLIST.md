@@ -1,6 +1,6 @@
 # Release checklist (GG-T1118)
 
-What "release candidate" means for GridGame and where each gate lives. A candidate is ready when every gate in section 1 holds. Section 2 is steps only the owner can do; section 3 is the runs that wait for night. This page points at the sources and does not restate them: [BIBLE](BIBLE.md) section 8, [POLISH](POLISH.md), [RELEASE_SCOPE](RELEASE_SCOPE.md), [RELEASE_BUILD](RELEASE_BUILD.md) and [STORE_LISTING](STORE_LISTING.md).
+What "release candidate" means for Convergence and where each gate lives. A candidate is ready when every gate in section 1 holds. Section 2 is steps only the owner can do; section 3 is the runs that wait for night. This page points at the sources and does not restate them: [BIBLE](BIBLE.md) section 8, [POLISH](POLISH.md), [RELEASE_SCOPE](RELEASE_SCOPE.md), [RELEASE_BUILD](RELEASE_BUILD.md) and [STORE_LISTING](STORE_LISTING.md).
 
 Ground rules (the owner's):
 

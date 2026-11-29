@@ -1,4 +1,4 @@
-// GridGame design system (GG-T2044). A plain global so the page opens from file:// with no fetch.
+// Convergence design system (GG-T2044). A plain global so the page opens from file:// with no fetch.
 // `generated` is tokens.js, written by tools/design_tokens.py from Theme.uss, Tokens.cs, GameApp.cs and devices.json
 // (GG-T2047); the rest is the spec in docs/DESIGN_SYSTEM.md.
 window.DS = {

@@ -1,4 +1,4 @@
-# GridGame: Privacy Policy
+# Convergence: Privacy Policy
 
 > **DRAFT for the owner's review (GG-T472, 2026-11-20; refreshed GG-T1540, 2026-11-27). Not legal advice.** Written from what the code does at the
 > commit that adds it. Fill in the bracketed fields, have it reviewed, then host it at a public URL (both stores need
@@ -8,11 +8,11 @@
 **Developer:** MindAttic ("we", "us")
 **Contact:** [privacy contact email, owner decision GG-T1558]
 **Policy URL:** [public URL, owner decision GG-T1558]
-**App:** GridGame (Android package and iOS bundle id both `com.mindattic.gridgame`)
+**App:** Convergence: Fall of Somnolith (Android package and iOS bundle id both `com.mindattic.gridgame`)
 
 ## The short version
 
-GridGame is a single-player game. It has **no accounts of our own, no ads, no analytics SDK and no online play.**
+Convergence is a single-player game. It has **no accounts of our own, no ads, no analytics SDK and no online play.**
 Your progress is saved on your device. If you choose, it is also backed up to **Google Play Games** (Android) or
 **iCloud** (iOS), which Google or Apple hold under your own account; we never receive it. We don't collect your name,
 email, location, contacts, photos or device identifiers. When you buy Mana Shards, Google Play or the Apple App Store handles the payment; we never see your card
@@ -98,7 +98,7 @@ when approved.
 Because we don't collect personal data, there is nothing for us to access, correct, export or delete on our side.
 You can delete game data on the device by deleting save slots in the game or uninstalling the app (and removing it
 from your device backups). To delete cloud copies, use Google Play Games (delete the game's saved data or your Play
-Games data) or, on iOS, Settings > [your name] > iCloud > Manage Account Storage > GridGame. Purchase history is kept by Google or Apple; refunds and purchase records are handled through them.
+Games data) or, on iOS, Settings > [your name] > iCloud > Manage Account Storage > Convergence. Purchase history is kept by Google or Apple; refunds and purchase records are handled through them.
 If you have questions, or believe we hold data about you, contact [privacy contact email].
 
 ## Changes

@@ -1,6 +1,6 @@
 # Target devices
 
-The phones GridGame is laid out, tuned and tested for, and the numbers each tool should use for them. The data lives
+The phones Convergence is laid out, tuned and tested for, and the numbers each tool should use for them. The data lives
 in [`tools/devices.json`](../../tools/devices.json), the one source for device sizes; this page explains it and cites
 where every figure came from. The rule it serves is [BIBLE §26.9](../BIBLE.md#269-target-devices-gg-t2025).
 Checked 2026-11-28 (GG-T2025).
