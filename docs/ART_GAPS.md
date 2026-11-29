@@ -37,6 +37,7 @@ icon is not in the script: it is set by `GridGameBuild.ApplyAppIcons` (GG-T486).
 | Themes with no board tile of their own | 5 | Every postgame `…2` theme borrows its base theme's tile |
 | Ability / item / status / pickup / caravan icons missing | 0 | 329 / 1,289 / 17 / 4 / 9, all covered |
 | Male portrait variants missing | 0 | Every class with a `MalePortrait` has its file (the Warden's included) |
+| War council advisors on borrowed hero art | 6 | Every vendor speaks over a hero's portrait (section 1.6, GG-T2234) |
 
 Done since the first audit: the app icon (GG-T486), the postgame stages now name their own `…2` themes (GG-T502), the
 Warden's male portrait, and the Echo hero was cut (GG-T531).
@@ -133,6 +134,48 @@ Lamp-Eater, is in section 2.3 (`duskstalker`).
 supersedes the GG-T1425/GG-T1427 premise above (a female/male portrait pick); the two mannequin rows and their
 prompts are dropped, and `commander-00.png`/`commander-male-00.png` are removed rather than replaced.
 
+### 1.6 The war council: advisor portraits (GG-T2234)
+
+The caravan's vendors are the story's fixed cast (BIBLE §25.0.1.2, design page `docs/design/war-council/`). Each is
+seen on every visit, full size behind the vendor menu (DESIGN_SYSTEM §3.1), and as a 200-px tile beside every line
+they speak (§3.2). Today each speaks over a hero's art (`dialogues.json` speakers), so the face that tells the story
+is also a recruit on the battlefield. Design page with every prompt and file name: `docs/design/advisor-portraits/`.
+
+What is on disk now:
+
+| Speaker id | Advisor | Draws today | Verdict |
+|---|---|---|---|
+| `merchant` | Nell Coppergate | `courier` (`courier-female-00.png`), the Courier hero | Borrowed; new art |
+| `innkeeper` | Sorrel Ashby (keeper, not council; owner to decide) | `pandagirl` (`panda-keeper-female-00.png`), the Panda Keeper hero | Borrowed; new art |
+| `smith` | Edric Vane | `tinkerer` (`tinkerer-female-00.png`), the Tinkerer hero, and a woman | Borrowed and the wrong sex; new art |
+| `alchemist` | Sen Arakawa | `alchemist` (`alchemist-female-00.png`), the Alchemist hero | Borrowed; new art |
+| `aetherist` | Quint Halder | `aetherist-00.png`, the only advisor art no hero draws (section 3) | Has art, but it is a young woman in Choir white and cyan, the colours of the order he walked out on; new art |
+| `enchantress` | Isolde Wray | `whitewitch` (`lightweaver-female-00.png`), the Lightweaver hero | Borrowed; new art |
+
+**Composition, on top of the house style.** The vendor menu shows the figure centred, cropped from the top, with the
+face in the band under the header and the lower body fading behind the menu. The tile is `tools/make_thumbs.py`'s
+default head crop (no class draws these files): a square 0.42 × the figure's height, hung from the top of its
+silhouette. So every prompt keeps the face lit and turned to the viewer, holds the hook prop at chest height where both
+crops see it, and raises nothing above the head (a staff, a raised hand or a tall hat moves the top of the silhouette
+and the tile loses the face). Each figure carries the world: the lamps, tools and stock burn the Somnolith's pale blue
+mana, and the scrap and plate they trade in is Halcyon relic, pale rustless alloy etched with faint glyphs. Each
+advisor's accent is their council tint. None wears the Hierarch's white with cyan.
+
+**Files** (`tools/asset_names.py` layout). The art is a person, not a class, so the stem is the advisor's name and no
+hero file can collide: the owner saves the pick as `Art/Portraits/<stem>-source.png` (GG-T2235), and the framing task
+(GG-T2236) cuts the background (`GridGame.Studio/tools/remove_bg.py`), centres it on the 1024×1024 transparent canvas
+(BIBLE §12.1.2) as `Resources/Portraits/<stem>-00.png`, bakes `Resources/Thumbs/<stem>-00.png` with
+`python tools/make_thumbs.py`, and points the speaker's `Portrait` at the stem. Ids never change.
+
+| # | Advisor (speaker id) | Source file / game file | Hook | Prompt |
+|---|---|---|---|---|
+| A1 | Nell Coppergate, the Merchant (`merchant`) | `Art/Portraits/nell-coppergate-source.png` / `nell-coppergate-00.png` | Her gran's dead brass lantern, now lit | `Nell Coppergate, travelling moor merchant woman in her forties, quick warm grin, sleeves rolled, weathered ochre coat with brass buttons and a satchel of corked potion bottles and herb bundles, a strap of pale rustless Halcyon scrap plates etched with faint glyphs over one shoulder, holding up an old dented brass lantern at chest height that glows with pale blue mana light, a pencil-stub tally ledger tucked in her belt, gold accent, facing the viewer, face well lit, nothing raised above her head, {…}` |
+| A2 | Sorrel Ashby, the Innkeeper (`innkeeper`) | `Art/Portraits/sorrel-ashby-source.png` / `sorrel-ashby-00.png` | Paid the hamlet's tithe from her own colour: thinner and paler than she looks | `Sorrel Ashby, sturdy village innkeeper woman in her fifties, plain kind face, faintly too pale and thin under her clothes as if her own colour had been drained, one grey streak in auburn hair tied back, rust-orange shawl over a flour-dusted apron, holding a steaming bowl of stew and a wooden ladle at chest height, a ring of old inn keys and a small mana lamp glowing pale blue at her hip, warm copper accent, facing the viewer, face well lit, nothing raised above her head, {…}` |
+| A3 | Edric Vane, the Blacksmith (`smith`) | `Art/Portraits/edric-vane-source.png` / `edric-vane-00.png` | The Collector's plate he forged with one seam left in it on purpose | `Edric Vane, broad quiet blacksmith in his fifties, close-cropped grey beard, burn-scarred forearms, scorched leather apron over a soot-grey tunic, an iron levy brand on one wrist, holding a curved piece of pale rustless Halcyon armour plate etched with faint glyphs at chest height, a single hairline seam running through it, forge hammer in his other hand at his side, mana embers glowing pale blue in a hand brazier on his belt, steel grey accent, facing the viewer, face well lit, nothing raised above his head, {…}` |
+| A4 | Sen Arakawa, the Alchemist (`alchemist`) | `Art/Portraits/sen-arakawa-source.png` / `sen-arakawa-00.png` | Writes things down mid-conversation, studying your hands | `Sen Arakawa, curious young shrine alchemist woman in her thirties, keen fond eyes, round spectacles, dark hair pinned up with a pencil, indigo shrine coat with a red sash and paper lantern charms, rows of small vials of glowing green tincture and a jar of pale blue waystone dust on her bandolier, open notebook in one hand and pencil in the other at chest height, mid-note, herb green accent, facing the viewer, face well lit, nothing raised above her head, {…}` |
+| A5 | Quint Halder, the Manasmith (`aetherist`) | `Art/Portraits/quint-halder-source.png` / `quint-halder-00.png` | Twenty years in the Choir's shard mines, walked out; trusts receipts | `Quint Halder, wiry sceptical ex-miner in his fifties, dry narrow-eyed look, stubble, grey dust-caked work coat with a darker patch where a white and cyan order badge was torn off, jeweller's loupe pushed up on his brow, holding a shallow brass sifting pan of glowing blue mana dust at chest height with a few cut crystal shards in it, a bundle of paper receipts on a spike at his belt, slate blue accent, facing the viewer, face well lit, nothing raised above his head, {…}` |
+| A6 | Isolde Wray, the Enchantress (`enchantress`) | `Art/Portraits/isolde-wray-source.png` / `isolde-wray-00.png` | Reads Halcyon's script aloud, stops halfway through a word | `Isolde Wray, precise young marsh rune-binder woman in her late twenties, level questioning gaze, dark blue fen robes patched with scraps of pale Halcyon cloth printed with faint glyphs, old Ark boarding tags strung at her waist, holding a pale rustless Halcyon plate inscribed with glyphs at chest height, one finger on a glyph that glows violet, a rune stylus in her other hand, violet accent, facing the viewer, face well lit, nothing raised above her head, {…}` |
+
 ## 2. Postgame (stages 25-40)
 
 ### 2.1 Regions with no backdrop set
@@ -192,7 +235,8 @@ so it draws as the mannequin in battle, on the inspect card, in the Bestiary and
 
 - The Monster Tamer's female look draws `wild-child-female-00.png`; its male look has its own file. It is hidden with
   Taming, so only the Wild Child shows. Give it its own art if Taming returns.
-- `aetherist-00.png` and `aetherist-male-00.png` are on disk but no class draws them.
+- `aetherist-00.png` and `aetherist-male-00.png` are on disk but no class draws them; the Manasmith's dialogue speaker
+  borrows `aetherist-00` until `quint-halder-00.png` lands (section 1.6).
 - `mannequin` is the dev/training dummy and the fallback art; it appears in no stage.
 - No icon gaps (icons are generated by `GridGame.Studio/tools/make_icons.py`, not Midjourney).
 - The premium currency (Aetherite to players, GG-T568; item `mat_diamond`) still uses the `lorc/cut-diamond` icon in

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Advisor Portrait Prompts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Advisor Portraits</h1>
+    <p class="sub">Midjourney prompts for the war council's full portraits (GG-T2234, part of GG-T2233 and epic GG-T2198). Each is shown full size behind the vendor menu (<code>docs/DESIGN_SYSTEM.md</code> §3.1) and as a 200-px tile in dialogue (§3.2). Spec: <code>docs/ART_GAPS.md</code> section 1.6. Cast: <code>docs/BIBLE.md</code> §25.0.1.2 and <code>docs/design/war-council/</code>.</p>
+  </header>
+
+  <section>
+    <h2>Composition</h2>
+    <div class="comp card">
+      <div class="canvas" aria-label="1024 canvas with the two crops">
+        <div class="fig"></div>
+        <div class="tile">tile</div>
+        <div class="fade">menu</div>
+      </div>
+      <ul>
+        <li><b>Face lit and turned to the viewer.</b> The vendor menu crops from the top, so the face sits in the band under the header.</li>
+        <li><b>The hook prop at chest height.</b> Both the full figure and the tile see it; the legs fade behind the menu.</li>
+        <li><b>Nothing above the head.</b> The tile is <code>tools/make_thumbs.py</code>'s default head crop, a square 0.42 × the figure's height hung from the top of its silhouette. A raised staff or a tall hat moves that top and the tile loses the face.</li>
+        <li><b>The world in every figure.</b> Lamps and stock burn the Somnolith's pale blue mana; the scrap and plate are Halcyon relics, pale rustless alloy with faint glyphs. Accent is the council tint, never the Hierarch's white with cyan.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>The prompts</h2>
+    <div class="cast" id="cast"></div>
+  </section>
+
+  <section>
+    <h2>From prompt to game</h2>
+    <ol class="steps card" id="steps"></ol>
+  </section>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
