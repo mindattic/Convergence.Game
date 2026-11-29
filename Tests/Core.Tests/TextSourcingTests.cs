@@ -164,7 +164,7 @@ namespace GridGame.Tests
             Assert.That(t, Is.Not.Null);
             Assert.That(t.Missing, Is.False);
             Assert.That(t.Kind, Is.EqualTo("crawl"));
-            Assert.That(t.Id, Is.EqualTo("crawl-prologue"));
+            Assert.That(t.Id, Is.EqualTo("crawl-opening-1"));
             if (t.Source == ProseText.Seed) { Assert.That(t.Version, Is.EqualTo(0)); Assert.That(t.Guid, Is.Null, "a seed was never in Prose's hands"); }
             else { Assert.That(t.Source, Is.EqualTo("prose")); Assert.That(t.Version, Is.GreaterThanOrEqualTo(1)); }
             Assert.That(Real.TryText("class:" + Real.Classes.Values.First().Id)?.Id, Does.StartWith("description-class-"));

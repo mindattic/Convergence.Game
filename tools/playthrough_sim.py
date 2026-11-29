@@ -286,8 +286,6 @@ def buy_potions(econ, decisions):
     pots = [i for i in econ["stock"] if "potion" in i["Id"] and i["price"] <= max(1, econ["Gold"] * 0.15) and i["have"] < 3]
     if not pots or not H._goto("shop"):
         return
-    call("click", name="tab-buy")
-    time.sleep(0.6)
     p = min(pots, key=lambda i: i["price"])
     want = 3 - p["have"]
     g = call("economy")["Gold"]

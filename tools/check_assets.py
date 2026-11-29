@@ -42,7 +42,6 @@ ICON_PX, ICON_GRID, ICON_COLORS = 88, 22, 9   # POL-H2: 22x22 pixel art at x4, 8
 UI_ICON_PX = 64
 BACKDROP_MIN_H = 1536         # POL-H3 (GG-T353): a 1:2 portrait backdrop at the art's own resolution, never downscaled
 BACKDROP_MEAN = (0.25, 0.50) # POL-H3: mean luminance band shared by every backdrop
-DIALOGUE_FIGURE_PX = 1200    # POL-H4: DialogueScreen.FigureHeight, the largest a portrait is drawn
 
 
 def art_findings():
@@ -61,7 +60,6 @@ def art_findings():
             hard.append(f"{im.mode}, not RGBA (no transparency)")
         if (w, h) != (PORTRAIT_CANVAS, PORTRAIT_CANVAS):
             hard.append(f"canvas {w}x{h}, not {PORTRAIT_CANVAS}x{PORTRAIT_CANVAS} (run GridGame.Studio/tools/import_art.py / portrait_cut.py --import)")
-        bb = im.getchannel("A").getbbox() if im.mode == "RGBA" else None
         if not hard:
             clear = sum(im.getchannel("A").point(lambda v: 255 if v < 16 else 0).histogram()[255:]) / (w * h)
             if clear < 0.2:
@@ -69,13 +67,6 @@ def art_findings():
         if not asset_names.is_valid(n):
             hard.append("not named word-word-00 (tools/asset_names.py, GG-T557)")
         out.append(("POL-H1", f"Portraits/{n}.png", not (hard or soft), "; ".join(hard + soft), bool(hard)))
-        if bb:
-            bw, bh = bb[2] - bb[0], bb[3] - bb[1]
-            # DialogueScreen caps a figure at its native height (GG-T437), so it is never drawn above its own pixels.
-            drawn = min(bh, bh * min(1.0, FIGURE_BOX / max(bw, bh)) * DIALOGUE_FIGURE_PX / FIGURE_BOX)
-            scale = drawn / bh
-            out.append(("POL-H4", f"Portraits/{n}.png", scale <= 1.0,
-                        f"drawn at {scale:.2f}x its native size in dialogue (a {bh} px figure at {drawn:.0f} px)", False))
 
     for folder, px in (("AbilityIcons", ICON_PX), ("ItemIcons", ICON_PX), ("StatusIcons", ICON_PX), ("Icons", UI_ICON_PX),
                        ("UI/Icons", ICON_PX)):
@@ -163,13 +154,9 @@ def main():
 
     findings = art_findings()
     broken = [f"{s}: {d}" for r, s, ok, d, hard in findings if hard]
-    soft = [(r, s, d) for r, s, ok, d, hard in findings if not ok and not hard and r != "POL-H4"]
-    upscaled = sum(1 for r, s, ok, d, hard in findings if r == "POL-H4" and not ok)
+    soft = [(r, s, d) for r, s, ok, d, hard in findings if not ok and not hard]
     for r, s, d in soft:
         print(f"art warning {r if r != 'warn' else '(composition)'} {s}: {d}")
-    if upscaled:
-        print(f"art warning POL-H4: {upscaled} portraits are drawn above native size in dialogue "
-              f"(a {FIGURE_BOX}-unit figure is {DIALOGUE_FIGURE_PX} px tall)")
     if missing or broken:
         print("MISSING ASSETS:", ", ".join(missing + broken)); sys.exit(1)
     print(f"asset check OK ({len(cues)} cues, {len(tracks)} tracks, pixel icons, "

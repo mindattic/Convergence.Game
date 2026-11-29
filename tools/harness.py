@@ -1141,11 +1141,12 @@ def fullloop(run="fullloop", battles=4, speed=3):
     gold0, inv0 = call("camp")["Gold"], _inv()
     shot("01-hub-start")
 
-    # GG-T174/GG-T537: a fresh camp opens stations one at a time, each on a stage clear: the Merchant (after the
-    # tutorial) and the Bounty board (after The Lantern Road III) both start locked.
-    for row in ("locked-merchant", "locked-bounties"):
-        if not call("names", prefix=row):
-            fails.append(f"fresh camp: {row} should be a locked row")
+    # GG-T174/GG-T537: a fresh camp opens stations one at a time, each on a stage clear; the Bounty board (after
+    # The Lantern Road III) starts locked. GG-T2210: the Merchant joins at the wake, so she is open from the start.
+    if not call("names", prefix="locked-bounties"):
+        fails.append("fresh camp: locked-bounties should be a locked row")
+    if call("names", prefix="locked-merchant"):
+        fails.append("fresh camp: the Merchant should be open (she joins at the wake)")
 
     # Fights: Adventure -> first stage, story beats, then `battles` battles in a row.
     call("clicktext", text="Journey"); time.sleep(0.8)
@@ -1210,8 +1211,8 @@ def fullloop(run="fullloop", battles=4, speed=3):
     # Merchant: sell one of something the fights dropped (fall back to anything sellable).
     sellable = camp["sellable"]
     pick = next((s for s in sellable if s["Id"] in gained), sellable[0] if sellable else None)
-    if pick and _goto("shop"):
-        call("clicktext", text="Sell"); time.sleep(0.6)
+    if pick and _goto("merchant"):
+        call("click", name="vendor-sell"); time.sleep(0.6)
         call("click", name=f"cart-plus-{pick['Id']}"); time.sleep(0.4)
         call("click", name="shop-commit"); time.sleep(0.8)
         after = call("camp")["Gold"]

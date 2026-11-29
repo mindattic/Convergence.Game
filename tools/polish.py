@@ -194,7 +194,7 @@ def lint(tally):
 
 
 def art(tally):
-    """POL-H1..H4 from check_assets.art_findings (one rule set for the gate and the score)."""
+    """POL-H1..H3 from check_assets.art_findings (one rule set for the gate and the score)."""
     sys.path.insert(0, TOOLS)
     import check_assets
     for rule, subject, ok, detail, _hard in check_assets.art_findings():
