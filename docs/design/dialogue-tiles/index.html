@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GridGame Tile Dialogue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=M+PLUS+Rounded+1c:wght@700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Tile Dialogue</h1>
+    <p class="sub">Conversations show each speaker as a portrait tile beside the line, not a whole figure on the stage (GG-T2229, part of GG-T2228 and epic GG-T2198; supersedes GG-T225's whole-figure rule). The tile is the baked 200-px thumbnail (R9). The story is told by the caravan's fixed cast; the Commander is never shown (GG-T2189), so a Commander line has a plate and no tile. Spec: <code>docs/DESIGN_SYSTEM.md</code> §3.2. Design only; the screen is GG-T2230. Spoken lines are slots for Prose texts.</p>
+  </header>
+
+  <section>
+    <div class="controls" id="scenes"><span class="lbl">Scene</span></div>
+    <div class="controls" id="opts"><span class="lbl">View</span></div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <section>
+    <h2>The conversation on each aspect bucket</h2>
+    <p class="sub">Tap any box (or Next) to play the next line; the three buckets move together. The dashed gold box is the 1170 x 2532 stage box; the green line is the top of the thumb zone.</p>
+    <div class="buckets" id="buckets"></div>
+  </section>
+
+  <section>
+    <h2>Who gets a tile</h2>
+    <div class="tablewrap card"><table id="who-table"></table></div>
+  </section>
+
+  <section>
+    <h2>Motion</h2>
+    <div class="tablewrap card"><table id="motion-table"></table></div>
+  </section>
+
+  <section>
+    <h2>For the owner</h2>
+    <div class="flags" id="flags"></div>
+  </section>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
