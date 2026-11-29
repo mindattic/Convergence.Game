@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Convergence War Council</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>The War Council</h1>
+    <p class="sub">The caravan's vendors carry the story, in the order they join (GG-T2209, part of GG-T2207 and epic GG-T2198). Each meeting looks like chance and isn't: every advisor is tied by trade to the one before. Spec: <code>docs/BIBLE.md</code> §25.0.1.2. Canon: <code>Data/Prose/canon/05-factions.md</code>. Names are proposals until the owner confirms them.</p>
+  </header>
+
+  <section>
+    <h2>The road, and who joins where</h2>
+    <ol class="road" id="road"></ol>
+  </section>
+
+  <section>
+    <h2>The cast</h2>
+    <div class="controls" id="views"><span class="lbl">Show</span></div>
+    <div class="cast" id="cast"></div>
+  </section>
+
+  <section>
+    <h2>When the last engine wakes</h2>
+    <p class="sub">The council's argument (BIBLE §27.3.6). All of these fit what Halcyon left, and the story never picks one.</p>
+    <div class="stances" id="stances"></div>
+  </section>
+
+  <section>
+    <h2>Rules</h2>
+    <ul class="rules card" id="rules"></ul>
+  </section>
+
+  <section>
+    <h2>For the owner: the Innkeeper</h2>
+    <div class="keeper card" id="keeper"></div>
+  </section>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

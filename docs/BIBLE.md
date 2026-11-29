@@ -4817,14 +4817,15 @@ loot or chance; the `GearWorn`, `CanBrew` and `FirstArmor` dialogue triggers are
 
 | # | Clear this stage | Who or what arrives | Join beat (dialogues.json) | The scene, for the writer |
 |---|---|---|---|---|
-| 1 | The Tithe Moors I (the tutorial) | **Merchant** (§25.1) | `greenvalley_road_merchant` | A lantern peddler who trades the moor road between tithe-takers hails the newly woken party after their first fight and throws in with people the Choir's ledgers don't list. |
-| 2 | The Tithe Moors II | **Innkeeper**: the Inn and Medic Wagon (§25.3.1) | `greenvalley_after_first` | A moorland innkeeper whose village was tithed empty catches up with the caravan and offers to keep it fed and rested, since there is no one left at home to serve. |
-| 3 | The Tithe Moors III (the prologue boss) | **Blacksmith**: Repair (§25.0.4) | `greenvalley_smith` | The tithe-captain's forced smith, freed when the captain falls, refused to forge for the Choir again; he will mend the gear of the sleepers who broke the levy. |
-| 4 | The Lantern Road I | **Alchemist**: Brew (§25.0.5), and with him the Blacksmith's workshop (Forge, Upgrade, Salvage, lucky craft; §25.0.4, §25.0.6) | `desert_alchemist` | A splice-cutter selling cures at a lantern shrine recognises the sleepers' undimmed light and joins to study it, handing over a first bottle. |
+| 1 | The Tithe Moors I (the tutorial) | **Merchant** (§25.1) | `greenvalley_road_merchant` | *(Amended 2026-11-29, GG-T2209.)* Nell Coppergate (§25.0.1.2) has been there since the wake: she staked the scavengers who pried the vault open and held the dead lantern that lit in the Commander's hand. This is the scene where she stops pretending she is only along for the scrap. GG-T2210 moves her join to the wake itself. |
+| 2 | The Tithe Moors II | **Innkeeper**: the Inn and Medic Wagon (§25.3.1) | `greenvalley_after_first` | *(Amended 2026-11-29, GG-T2209.)* Sorrel Ashby kept the inn at Tithe, the hamlet the Collector bled dry. With the Collector gone and nobody left to serve, she follows Nell's wheel ruts and offers to keep the camp fed and rested. She keeps the camp but is not one of the council (proposed, waiting on the owner; §25.0.1.2). |
+| 3 | The Tithe Moors III (the prologue boss) | **Blacksmith**: Repair (§25.0.4) | `greenvalley_smith` | *(Amended 2026-11-29, GG-T2209.)* Edric Vane, the Captain's pressed smith, forged the Collector's plate from Halcyon plating Nell sold him. When the Captain falls he goes looking for whoever broke his plate, and offers to mend their gear instead. |
+| 4 | The Lantern Road I | **Alchemist**: Brew (§25.0.5), and with him the Blacksmith's workshop (Forge, Upgrade, Salvage, lucky craft; §25.0.4, §25.0.6) | `desert_alchemist` | *(Amended 2026-11-29, GG-T2209.)* Sen Arakawa, a splice-cutter at a lantern shrine, sells Nell her potions and makes the flux Edric needs to work Halcyon alloy, which is why his workshop opens with her. The caravan comes to restock. She stays to study the Commander's light, which doesn't thin, and hands over a first bottle. |
 | 5 | The Lantern Road II (chapter 1's stage) | **Summon Circle** (§25.10) and the **Diamond Store** row (§25.18.1) | `lanternroad_summon_circle` | In the shrine of the moonless mural Warden finds the Still's thaw-sigil; with the Alchemist's salts it can wake another sleeper, so the first circle is drawn at Camp. |
 | 6 | The Lantern Road III (the region boss) | **Bounties** and **Mercenaries** (§22.4, §25.10.1) | `lanternroad_bounties` | Travellers at the Innkeeper's fire name the beasts and outlaws on the road; she pins their names to a board, and the sellswords who hunt them start coming by. |
 | 7 | The Shardfall I | **Crucible** (§22.10) | `desert_crucible` | The Blacksmith finds a ring of fused shard-glass that replays every fight held inside it, and sets it up as a proving ground. |
-| 10 | The Arkgrave I | **Enchantress** (§25.3.4) | `swamp_enchantress` | A voice in the fog over the grounded arks: a Halcyon-taught binder who sets runes into armour, and who wants to know why the sleepers' light holds when hers fades. |
+| 8 | The Shardfall II | **Manasmith**: refines Mana Dust into Shards (§27.3.3) | `desert_aetherist` | *(Row added 2026-11-29, GG-T2209; the beat was already built.)* Quint Halder walked out of the Choir's shard mines. Sen has written ahead, and he buys the caravan's waystone dust before it fades. He joins to find out why this dust is cleaner than any he has sifted. |
+| 10 | The Arkgrave I | **Enchantress** (§25.3.4) | `swamp_enchantress` | *(Amended 2026-11-29, GG-T2209.)* A voice in the fog over the grounded arks: Isolde Wray, a binder taught from Halcyon scraps, who has paid Quint for his best shards in Halcyon coin for years. He leads the caravan into the fog to see who still has that coin. She sets runes into armour, and wants to know why the Commander's light holds when hers fades. |
 | 11 | The Arkgrave II | **Caravan** (§25.12) | `swamp_caravan` | The Merchant strips axles and plating from the ark wrecks and rigs the caravan into wagons that can carry a growing camp. |
 
 *Play order (checked 2026-11-21, GG-T538):* the **#** column is the campaign index, the order of `campaign.json`'s
@@ -4869,6 +4870,54 @@ March on the Anchors", at `desert-05`, the postgame Deep Shardfall at index 35).
 - **Test Mode** (§6, GG-T93) never plays story, so `TestLoop.NewSave` **auto-joins every NPC** up front — the loop exercises repair, rest, buy, brew and learn from cycle 1. The automation sweep's preview save and `newgame npcs=1` do the same.
 - **Old saves:** save version 4's migration joins every NPC on any older save (they had been using every service). New Game+ keeps flags, so nobody leaves.
 - Abilities/Learn, the Summon Circle, Bounties, the Caravan and the Crucible (§22.10) have no keeper; the last four open on their own stage clears (§25.0.1.1, §25.0.3).
+
+#### 25.0.1.2 The war council (added 2026-11-29, owner, GG-T2209; epic GG-T2198)
+
+**Amended 2026-11-29 (owner, GG-T2209):** a fixed cast tells the story, and that cast is the caravan's vendors, not
+the summoned heroes. Heroes don't have to talk about the plot. The vendors join in the order the table above
+gives, and by the Arkgrave they are the Commander's **war council**. Each meeting looks like chance and isn't: every
+advisor is already tied to the one before by trade, so the caravan goes looking for the next one for a plain reason.
+Design page: [`docs/design/war-council/`](design/war-council/index.html). Canon:
+[GG-FACTIONS](../Data/Prose/canon/05-factions.md) "The war council".
+
+- **Talking is optional.** The plot moves without a single Talk. Talk is where you learn things, never a gate.
+- **The Commander is never shown.** Conversations use the advisor's portrait tile (GG-T2219), and the Commander's
+  lines are the player's choices, never a portrait or a voiced line (GG-T2189).
+- **Knowledge is spread across the cast.** Nobody knows the whole of it. Each advisor holds one piece and keeps one
+  thing back, and what they keep back is a payoff for a later chapter.
+- **The argument** (§27.3.6) is about what the engines do once the last one wakes. Push it back (the wall), choose
+  where it lands (the beacon), or open the house to it (the guest). Quint adds a fourth reading that suspects the
+  plan itself. No text settles it.
+
+| # | Advisor | Joins | Why they are on this road | The link to the next | Knows | Won't say (pays off) | Stance |
+|---|---|---|---|---|---|---|---|
+| 1 | **Nell Coppergate**, the Merchant: potions and ingredients | The wake (prologue; today `greenvalley-01`, GG-T2210 moves it) | She buys Halcyon scrap from moor scavengers and sells them potions. She staked the Knight, the Barbarian and the Cleric to pry the vault door for a share of what came out. | The Collector's plate rings like her own scrap. She sold that plating to the Captain's smith, and she knows where he's kept. | Prices, roads, debts, whose names are in the Choir's ledgers. | On the first night she meant to sell the Commander to the Collector, and she knows exactly what she'd have got (chapter 6, when every claimant asks her the price). | Keeps the tally: engines woken, days left, who paid. She only notes that nobody has stopped walking. |
+| 2 | **Edric Vane**, the Blacksmith: buy, forge, repair weapons | `greenvalley-03`, when the Captain falls | The Captain pressed him into forging for the levy. | He can't work Halcyon alloy without a flux that only the lantern-shrine splice-cutter makes. | Metal. Halcyon plate doesn't rust, and it mends faster near the Commander. Later: shard-glass is not stone (chapter 1). | He left a seam in the Collector's plate on purpose, for anyone who learned to hit it. He still can't decide if that makes him brave or a coward. | **The wall:** wake them all and push it back up where Halcyon left it, for another ten thousand years. |
+| 3 | **Sen Arakawa**, the Alchemist: Brew | `lanternroad-01` | She cuts cures at a lantern shrine and supplies Nell's potions. Nell is down to one bottle. | Waystone dust spoils before she can use it. Only a Shardfall refiner can make it keep, and she writes ahead to one. | Mana in bodies: everyone's runs thin from the tithe, and the Commander's is whole (chapter 1). | The Commander's light gets brighter as the Somnolith gets closer, and she has no idea what that means. | **The beacon:** it comes down whatever anyone does; the engines choose *where*. |
+| 4 | **Quint Halder**, the Manasmith: Mana Dust into Shards | `desert-02` | He refined in the Choir's shard mines for twenty years and walked out. Now he sifts dust for whoever pays. | For years his best shards have gone into the Arkgrave fog, bought with Halcyon coin. He wants to know who still has it. | The mines' tallies: the Choir sends far more mana up the spire than any Lullaby could need (chapter 4's skim, guessed early). | His own shards are in the Cathedral organ's pipes. | **The tap:** Halcyon built taps and called them Anchors, so why trust that these engines are any different? Push it away and every lamp in the world goes out with it. |
+| 5 | **Isolde Wray**, the Enchantress: runes into armour | `swamp-01` (behind `Features.Enchanter`) | A Fen-dark binder, taught from Halcyon scraps among the grounded Arks. | Last of the line. With her the council is complete, and she is the one who reads the engines' inscriptions aloud. | Halcyon's script: Ark boarding orders, the engines' plates (chapter 2). | She found the Commander's name on an Ark roll, among the commanders who chose to feed the Lullaby (chapter 4). She has kept it to herself since the night they met. | **The guest:** in Halcyon's script, *ward* also means a guest in your keeping. What kind of house lights every lamp at once? |
+
+**Voices.**
+- **Nell** is quick and warm, and counts in everything. She talks in prices and debts, calls the Commander "partner", and her joke is always that she's owed. *"Lantern was my gran's. Never once lit. I'd say you owe me for the oil, but there wasn't any."*
+- **Edric** uses few words, in a hammer's rhythm, and explains by fixing things. He names an object by what it's for. *"Plate's a promise. Mine broke. Give me your sword."*
+- **Sen** is curious, fond, a little clinical. She writes things down mid-conversation and asks to look at your hands. *"Everyone's light dims a bit each year. Yours hasn't dimmed at all. Sit still."*
+- **Quint** is dry and suspicious, the one sceptic. He weighs everything, trusts receipts over people, and is kind only in private. *"I sifted for the Choir for twenty years. Nobody ever asked where the shards went. I'm asking you."*
+- **Isolde** is precise and answers with questions. She translates as she goes, and sometimes stops halfway through a word. *"The plate says 'keep'. Or 'keeper'. Halcyon used one word for both. That should worry you more than it does."*
+
+**The Innkeeper (proposed; owner to decide).** **Sorrel Ashby** kept the inn at Tithe and joins at `greenvalley-02`,
+between Nell and Edric. Proposal: she keeps her beat where it is, because rest is needed that early, and she **is not
+on the council**. She keeps the table the council argues at and never takes a side. The council's quarrel is over
+whether to keep a guest, and she is the only one of them who has ever actually kept one. Knows: everyone who passes
+her fire (she pins the bounty board at `lanternroad-03`). Won't say: she paid the tithe for half the hamlet out of
+her own colour, and she is thinner than she looks. That stays secret until chapter 3, when she finds her village's
+colour in a tank. Voice: practical, plain, feeds people before she lets them talk. *"Eat. Then argue. That's the
+rule at my table."* **For the owner:** keep her as a non-council keeper (this proposal), or move her beat after
+Edric's and give her a seat. If she gets a seat, her chapter 3 beat is her stance: whoever it saves, someone pays.
+
+**Not on the council:** the caravan crew (`caravan.json`: Brannoc, Sister Ilsabet, Old Hask, Penny Tallow and the
+rest, §25.12.1) and every hero. **Names** are proposals until the owner confirms them. The Camp ids (`merchant`,
+`smith`/`blacksmith`, `alchemist`, `aetherist`, `enchantress`, `innkeeper`) never change; putting the names into
+content is later work (GG-T2210, GG-T2212).
 
 ### 25.0.3 Stations open one at a time (GG-T174)
 

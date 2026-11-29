@@ -1971,3 +1971,18 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
   §25.6.4 Tome note carry Amended markers. GG-T2193 closes as superseded. Ids are unchanged.
 - *Why:* owner, 2026-11-29 (epic GG-T2198): "reactivate the ancient machines, each guarded by a monstrous Guardian";
   the "Wards" are the engines, so no new noun competes with the status.
+
+## 2026-11-29 — The war council: the vendors carry the story (owner, GG-T2209)
+
+- **Was** (GG-T537): each vendor was a separate chance meeting on a stage clear, unnamed and unconnected. The heroes
+  and keepers shared the story between them, and the §25.0.1.1 table had no Manasmith row.
+- **Now:** the vendors are a fixed, named cast and the Commander's war council, in join order: Nell Coppergate
+  (Merchant, from the wake), Edric Vane (Blacksmith), Sen Arakawa (Alchemist), Quint Halder (Manasmith) and Isolde
+  Wray (Enchantress). Each is tied to the one before by trade, so every meeting is believable. Each holds one piece of
+  the truth, keeps one thing back for a later chapter, and takes a side on what the engines do (tally, wall, beacon,
+  tap, guest). Proposed for the owner: the Innkeeper, Sorrel Ashby, keeps her stage-2 beat and is not on the council.
+  BIBLE §25.0.1.2, the §25.0.1.1 scene column, canon `05-factions.md` "The war council", and
+  `docs/design/war-council/`. Names are proposals and ids are unchanged.
+- *Why:* owner, 2026-11-29 (epic GG-T2198): a fixed cast keeps the narrative under control, the heroes don't have to
+  talk about the plot, and these "coincidental" meetings have to hold together because these people become the war
+  council.

@@ -36,3 +36,15 @@ The heroes come from six peoples (factions.json):
 - **Halcyon's failures:** purple prototypes, cyber-zombies, heavy troopers, mecha armour and tech gremlins: attempts to put mana into bodies and machines.
 - **Too much red:** hellspawn, infernalists and the Demon Lord, what grows where mana takes hold too fast, or where a body takes more than it can hold.
 - **Natural:** wolves, bats, frogs, slimes, trolls, yetis and nagas, ordinary creatures of a world under strain. Tree golems are moss growing over old bone.
+
+## The war council
+
+*(Added 2026-11-29, GG-T2209, owner, epic GG-T2198. Names are proposals until the owner confirms them.)* The story is carried by the caravan's vendors, not the heroes: five present-day people who join one at a time and become the Commander's war council. Each meeting looks like chance and is not, because each advisor is tied to the one before by trade. Nobody holds the whole truth; each knows one piece and keeps one thing back.
+
+- **Nell Coppergate, the Merchant.** A moor peddler who buys Halcyon scrap and sells potions. She staked the scavengers who pried the Commander's vault and was holding her gran's dead lantern when it lit in the Commander's hand. She keeps the tally, and won't say that on the first night she meant to sell the Commander to the Collector.
+- **Edric Vane, the Blacksmith.** The Captain's pressed smith, who forged the Collector's plate from scrap Nell sold him and joins when the Captain falls. He says a ward is a wall. He won't say he left a seam in that plate on purpose.
+- **Sen Arakawa, the Alchemist.** A splice-cutter at a lantern shrine, Nell's potion supplier, and the maker of the flux Edric needs for Halcyon alloy. She says the engines are a beacon that chooses where the Somnolith lands. She won't say the Commander's light brightens as it nears.
+- **Quint Halder, the Manasmith.** A refiner who walked out of the Choir's shard mines, written to by Sen because waystone dust spoils. He suspects the engines are only more taps, like the Anchors. He won't say his shards are in the Cathedral organ's pipes.
+- **Isolde Wray, the Enchantress.** A Fen-dark binder taught from Halcyon scraps, who has paid Quint in Halcyon coin for years. She reads Halcyon's script, where *ward* also means a guest in your keeping. She won't say she has found the Commander's name on an Ark roll among the commanders who fed the Lullaby.
+
+**The Innkeeper**, Sorrel Ashby of Tithe, keeps the table the council argues at. Whether she sits at it is the owner's call. The caravan crew and the heroes are not advisors. The Commander is never shown and never speaks with a face.
