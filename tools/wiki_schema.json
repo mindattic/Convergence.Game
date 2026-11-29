@@ -199,7 +199,7 @@
       {"Id": "guard", "title": "Guard", "glossary": "guard", "bible": "3.1.9"},
       {"Id": "mana", "title": "Mana and orbs", "glossary": "mana_charge", "bible": "3.1"},
       {"Id": "trust", "title": "Trust and recruiting", "glossary": "trust", "bible": "25.11.2.1"},
-      {"Id": "rested", "title": "Rested", "glossary": "rested", "bible": "25.18"},
+      {"Id": "rested", "title": "Stamina", "glossary": "rested", "bible": "25.18"},
       {"Id": "summon", "title": "Summon Circle", "glossary": "summon_circle", "bible": "25.10"},
       {"Id": "refinery", "title": "The Refinery", "glossary": "refinery", "bible": "24.9.1"}
     ]

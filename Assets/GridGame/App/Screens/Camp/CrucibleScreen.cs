@@ -79,7 +79,7 @@ namespace GridGame.App
             var foot = Ui.Footer(body, "crucible-footer");
             var costCol = Ui.El("col grow", foot);
             if (!can) Ui.Para(why, costCol, "bad");
-            Ui.Caption($"Costs {RestedPool.LaunchCost} Rested: the energy for a run, up to {RestedPool.Max}, +1 every {(int)RestedPool.RegenEvery.TotalMinutes} min", costCol, "dim");
+            Ui.Caption($"Costs {RestedPool.LaunchCost} Stamina: the energy for a run, up to {RestedPool.Max}, +1 every {(int)RestedPool.RegenEvery.TotalMinutes} min", costCol, "dim");
             var enter = RowIcon.IconButton("Enter the Crucible", RowKind.Enter, () => CrucibleLauncher.Launch(false), "btn--primary", foot);
             enter.name = "crucible-enter";
             Ui.SetEnabled(enter, can);

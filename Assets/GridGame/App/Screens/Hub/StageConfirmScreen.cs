@@ -52,7 +52,7 @@ namespace GridGame.App
             Ui.Field("Enemy level", $"Lv {st.LevelOverride ?? Progression.RecommendedLevel(Math.Max(0, index))}", info);
             Ui.Field("State", cleared ? (k > 0 ? "Cleared · hunt" : "Cleared") : "New", info, cleared ? null : "gold", "stage-confirm-state");
             if (theme != null) Ui.Field("Travel", TravelRules.OnTheRoad(S) ? HubScreen.TravelLine(S) : "Sets out from camp", info, null, "stage-confirm-travel"); // GG-T1786
-            if (!RestedPool.Exempt(S)) Ui.Field("Rested", $"Costs {RestedPool.LaunchCost} (have {S.Rested.Points}/{RestedPool.Max})", info, null, "stage-confirm-rested");
+            if (!RestedPool.Exempt(S)) Ui.Field("Stamina", $"Costs {RestedPool.LaunchCost} (have {S.Rested.Points}/{RestedPool.Max})", info, null, "stage-confirm-rested");
             if (Features.Bounties)
             {
                 var bounties = Bounties.OnStage(C, S, stageId);

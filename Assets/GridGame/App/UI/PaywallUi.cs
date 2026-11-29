@@ -84,7 +84,7 @@ namespace GridGame.App
             var s = app.Save;
             if (s == null || RestedPool.CanLaunch(s, DateTime.UtcNow, out var why)) return true;
             app.Audio.Sfx("ui.error");
-            Confirm.Show($"{why}\nRefill Rested — {Paywall.Tag(PaywallKind.RestedRefill, s)}?", "Refill", () => Refill(retry));
+            Confirm.Show($"{why}\nRefill Stamina — {Paywall.Tag(PaywallKind.RestedRefill, s)}?", "Refill", () => Refill(retry));
             return false;
         }
 
@@ -136,7 +136,7 @@ namespace GridGame.App
             var now = DateTime.UtcNow;
             int pts = RestedPool.Points(s, now);
             w.name = "camp-rested";
-            Ui.Caption("Rested", w, "dim");
+            Ui.Caption("Stamina", w, "dim");
             // "Unlimited" is wider than "10/10": one step smaller, and it scrolls if the window is narrower still (GG-T395).
             Ui.Marquee(Ui.Text(RestedPool.Exempt(s) ? "Unlimited" : $"{pts}/{RestedPool.Max}", "kit-name num", w), false);
             Ui.Gauge(RestedPool.Exempt(s) ? 1f : pts / (float)RestedPool.Max, w);

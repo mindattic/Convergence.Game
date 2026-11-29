@@ -107,7 +107,7 @@ window.MONETIZATION = {
   shardPrices: [
     ["Summon draw x1", "100 Shards (or 600 G)", "DiamondSummon.Price"],
     ["Summon draw x10", "1,000 Shards (or 6,000 G), proposal: no discount", "GG-T1428"],
-    ["Instant Rested refill", "25 Shards (or 150 G)", "RestedPool.DiamondRefillPrice"],
+    ["Instant Stamina refill", "25 Shards (or 150 G)", "RestedPool.DiamondRefillPrice"],
     ["Single cosmetic", "placeholder 200 to 400 Shards", "GG-T1456"]
   ],
 

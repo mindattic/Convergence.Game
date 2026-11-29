@@ -164,7 +164,7 @@ namespace GridGame.App
             cont.name = "camp-continue";
             cont.style.marginTop = Space.S16;
             if (next != null && !RestedPool.Exempt(s))
-                Ui.Caption($"Costs {RestedPool.LaunchCost} Rested", campaign, "dim").name = "camp-fight-cost";
+                Ui.Caption($"Costs {RestedPool.LaunchCost} Stamina", campaign, "dim").name = "camp-fight-cost";
 
             // The tiles are the two groups the nav has no tab for (GG-T1963): Craft and Journal, each opening a CampGroupScreen of
             // its members (GG-T1613). Every destination keeps its old Camp row name as a hidden full-size marker, so camp tips,

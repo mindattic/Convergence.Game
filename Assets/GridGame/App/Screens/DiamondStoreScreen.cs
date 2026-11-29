@@ -163,7 +163,7 @@ namespace GridGame.App
             img.AddToClassList("icon-gap");
             Ui.Heading(ShardText.Of(have), head, "gold").name = "diamond-count";
             Ui.Caption($"1 {ShardText.Short} = {DiamondExchange.GoldPerDiamond} G · {ShardText.ShortOf(DiamondExchange.DiamondsPerDollar)} = $1.00", bal, "dim");
-            Ui.Para($"{ShardText.Plural} pay for a random summon, an instant Rested refill and a lucky craft. Anything priced in {ShardText.ShortPlural} can also be paid in gold at the same rate.", bal, "dim");
+            Ui.Para($"{ShardText.Plural} pay for a random summon, an instant Stamina refill and a lucky craft. Anything priced in {ShardText.ShortPlural} can also be paid in gold at the same rate.", bal, "dim");
 
             var ex = Ui.Panel(body, "Exchange gold", false, "diamond-exchange-panel");
             var amt = Ui.Heading($"{amount:N0}", ex, "gold diamond-amount-box");

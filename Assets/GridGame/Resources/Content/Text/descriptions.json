@@ -23419,13 +23419,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d716494797d263bf3b2ccbe090d1d0757aeb66848e43809e92a43485d45acdab",
+      "hash": "sha256:467f6bde1206b67853c5d54b105e04655910b4287895dc32165a541e2b55d83e",
       "about": [
         "item-mat-diamond"
       ],
       "speakers": [],
       "payload": {
-        "short": "Mana made stable: Mana Dust refined into a crystal that holds its mana instead of dissipating. It pays for a random summon at the circle, an instant Rested refill, or a lucky craft at the forge."
+        "short": "Mana made stable: Mana Dust refined into a crystal that holds its mana instead of dissipating. It pays for a random summon at the circle, an instant Stamina refill, or a lucky craft at the forge."
       }
     },
     "item:mat_dragon_scale": {

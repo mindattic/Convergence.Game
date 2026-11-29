@@ -357,9 +357,9 @@ def launch_stage(sid, decisions):
         call("click", name="stage-enter")
     time.sleep(1.0)
     texts = call("texts")
-    if any("Refill Rested" in t for t in texts):
+    if any("Refill Stamina" in t for t in texts):
         econ = call("economy")
-        decisions.append(f"Rested empty at stage {sid}: refill {econ['refill']['gold']}g (have {econ['Gold']}), diamonds {econ['diamonds']}")
+        decisions.append(f"Stamina empty at stage {sid}: refill {econ['refill']['gold']}g (have {econ['Gold']}), diamonds {econ['diamonds']}")
         call("clicktext", text="Refill")
         time.sleep(3.5)
     sc = wait_screen(("battle", "crawl", "dialogue"), 12)

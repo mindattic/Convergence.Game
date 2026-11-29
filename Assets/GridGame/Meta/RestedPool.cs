@@ -47,7 +47,7 @@ namespace GridGame.Meta
             why = null;
             if (Exempt(s) || Points(s, now) >= LaunchCost) return true;
             var wait = NextIn(s, now);
-            why = $"The party is exhausted — no Rested left. Next point in {(int)wait.TotalMinutes}:{wait.Seconds:00}.";
+            why = $"The party is exhausted — no Stamina left. Next point in {(int)wait.TotalMinutes}:{wait.Seconds:00}.";
             return false;
         }
 

@@ -125,12 +125,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:c129d2e21a13604e2e056b8ac674fadd584354dd4d31efe2f2f386a0bbcf54be",
+      "hash": "sha256:ee078c782689f0c99bed1b3cf01b9199fc67a97f859ca13528b9f1aedcdd0c16",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Mana Shard",
-        "definition": "Mana made stable. The Manasmith refines Mana Dust into these crystals, which hold their mana instead of dissipating. The premium currency, bought in the Mana Shard Store; it pays for a random summon, an instant Rested refill and a lucky craft.",
+        "definition": "Mana made stable. The Manasmith refines Mana Dust into these crystals, which hold their mana instead of dissipating. The premium currency, bought in the Mana Shard Store; it pays for a random summon, an instant Stamina refill and a lucky craft.",
         "aliases": [
           "Mana Shards",
           "Shard",
@@ -1171,12 +1171,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:28ef0aed7e44783f27ed57cbd6ca0168238bd962d9705a3c14f40133d47f51e5",
+      "hash": "sha256:d11816c5f8e7dbfaa3f94317ab978bc76186e7f198e0e6f15b106c6bbb5807f5",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Gold",
-        "definition": "The everyday coin of the road. Every battle pays it, and the Merchant, the Blacksmith's repairs, the Camp's facilities, the Summon Circle, Rested refills and the Manasmith's Dust all take it.",
+        "definition": "The everyday coin of the road. Every battle pays it, and the Merchant, the Blacksmith's repairs, the Camp's facilities, the Summon Circle, Stamina refills and the Manasmith's Dust all take it.",
         "aliases": []
       }
     },
@@ -1928,11 +1928,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:f35953f90221c0217eafcf6db66a10c61474f5ab392962f4785a1154a714c0c9",
+      "hash": "sha256:f85f4bdcf6a49806b7619843879486e75c3ed6b8de0b18942f2023dcbbaa14fb",
       "about": [],
       "speakers": [],
       "payload": {
-        "term": "Rested",
+        "term": "Stamina",
         "definition": "The party's shared energy. Each stage launch spends one point from a pool of ten, and one point comes back every ten minutes. Gold or Mana Shards refill it at once.",
         "aliases": []
       }

@@ -121,7 +121,7 @@ namespace GridGame.App
                 int recommended = st.LevelOverride ?? Progression.RecommendedLevel(index);
                 string state = cleared ? (k > 0 ? "Cleared · hunt" : "Cleared") : "New";
                 bool hunted = Features.Bounties && Bounties.OnStage(C, S, st.Id).Count > 0; // a hunted target roams here (GG-T431)
-                var row = Ui.MenuRow(st.Name, can ? $"{state} · Lv {recommended} · {RestedPool.LaunchCost} Rested" : $"{state} · Locked", () => Launch(st, index), list, null, can);
+                var row = Ui.MenuRow(st.Name, can ? $"{state} · Lv {recommended} · {RestedPool.LaunchCost} Stamina" : $"{state} · Locked", () => Launch(st, index), list, null, can);
                 row.name = "stage-" + st.Id;
                 if (hunted) RowIcon.Prefix(row.Q<Label>("value"), "map-bounty");
                 // GG-T715: the region's tile leads every stage, badged Cleared / New / Locked (was a star, open star or
