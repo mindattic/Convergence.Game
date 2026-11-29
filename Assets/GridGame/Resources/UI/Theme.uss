@@ -1026,3 +1026,18 @@
 .description-panel .description-panel__page .unity-label { max-width: var(--measure-text); }
 .description-panel .description-panel__page .glossary-text { max-width: var(--measure-text); }
 .description-panel .description-panel__page .btn { margin-top: 0; margin-bottom: 0; }
+
+/* ── Settings > Windows theme editor (GG-T407, POL-K4, GG-T2186): its wrapping swatch/tile grids and slider parts
+   named here instead of set inline, since Unity UI Toolkit has no CSS gap -- these classes are the gap. ── */
+.window-sample-footer { margin-top: var(--space-8); }
+.window-name-row { margin-top: var(--space-16); }
+.window-name-field { margin-right: var(--space-12); }
+.window-name-input { padding-left: var(--space-16); padding-right: var(--space-16); }
+.window-theme-grid { padding-left: var(--space-12); padding-right: var(--space-12); }
+.window-theme-cell { padding: var(--space-12); }
+.window-tile-label { padding-left: var(--space-16); padding-right: var(--space-16); }
+.window-tone-footer { margin-top: var(--space-8); padding-right: var(--space-16); }
+.window-color-header { margin-top: var(--space-8); padding-left: var(--space-16); }
+.window-color-swatch { margin-left: var(--space-16); }
+.window-slider-row { padding-left: var(--space-16); }
+.window-slider-track { margin-left: var(--space-12); margin-right: var(--space-12); }

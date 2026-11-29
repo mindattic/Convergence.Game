@@ -131,9 +131,8 @@ namespace GridGame.App
             Ui.Text("HP 340/340", "small grow", stats);
             Ui.Text("1,250 G", "small gold", stats);
             Ui.Text("A dim caption line", "small dim", w);
-            var row = Ui.El("row", w);
+            var row = Ui.El("row window-sample-footer", w);
             row.style.justifyContent = Justify.FlexEnd;
-            row.style.marginTop = Space.S8;
             RowIcon.IconButton("Cancel", RowKind.Close, null, null, row); // the sample dialog wears the real one's icons (GG-T751)
             RowIcon.IconButton("Confirm", RowKind.Confirm, null, "btn--primary", row);
         }
@@ -147,22 +146,21 @@ namespace GridGame.App
             Ui.Section(St.CustomThemes.Count > 0 ? $"Yours ({St.CustomThemes.Count}/{WindowThemeCatalog.MaxCustom})" : "Yours: edit any theme, then Save", c);
             if (St.CustomThemes.Count > 0) Grid(c, St.CustomThemes, "custom");
 
-            var row = Ui.El("row", c);
-            row.style.marginTop = Space.S16;
+            var row = Ui.El("row window-name-row", c);
             row.style.alignItems = Align.Center;
             // A rebuild (any structural edit, a resize) keeps what the player typed.
             nameField = new TextField { name = "window-name-field", maxLength = WindowThemeCatalog.MaxNameLength, value = typedName ?? NextName() };
+            nameField.AddToClassList("window-name-field");
             nameField.RegisterValueChangedCallback(e => typedName = e.newValue);
             nameField.style.flexGrow = 1; nameField.style.flexShrink = 1;
             nameField.style.fontSize = TypeScale.Base;
             nameField.style.minHeight = Size.Target;
-            nameField.style.marginRight = Space.TargetHalfGap;
             var input = nameField.Q(className: "unity-text-field__input") ?? nameField.Q(className: "unity-base-text-field__input");
             if (input != null)
             {
+                input.AddToClassList("window-name-input");
                 input.style.backgroundColor = Palette.Ink.WithA(0.9f);
                 input.style.color = Palette.White;
-                input.style.paddingLeft = input.style.paddingRight = Space.S16;
             }
             row.Add(nameField);
             RowIcon.IconButton("Save as new", RowKind.Save, () => SaveAsNew(nameField.value), null, row).name = "window-save-new";
@@ -172,15 +170,12 @@ namespace GridGame.App
         private void Grid(VisualElement c, IEnumerable<WindowThemeDef> themes, string kind)
         {
             int cols = Fit.Roomy ? 4 : 3;
-            var grid = Ui.El("row", c);
+            var grid = Ui.El("row window-theme-grid", c);
             grid.style.flexWrap = Wrap.Wrap;
-            grid.style.paddingLeft = grid.style.paddingRight = Space.TargetHalfGap;
             foreach (var t in themes)
             {
-                var cell = Ui.El(null, grid);
+                var cell = Ui.El("window-theme-cell", grid);
                 cell.style.width = Length.Percent(100f / cols);
-                cell.style.paddingLeft = cell.style.paddingRight = Space.TargetHalfGap;
-                cell.style.paddingTop = cell.style.paddingBottom = Space.TargetHalfGap;
                 var tile = Tile(t, cell, t.Name == baseName);
                 tile.name = $"{kind}-{t.Name.ToLowerInvariant().Replace(' ', '-')}";
                 var theme = t;
@@ -203,14 +198,13 @@ namespace GridGame.App
             tile.style.borderBottomColor = selected ? gold : sides[3];
             tile.style.borderTopLeftRadius = tile.style.borderTopRightRadius = tile.style.borderBottomLeftRadius = tile.style.borderBottomRightRadius = Space.S16;
             WindowThemes.DressWith(tile, t);
-            var l = Ui.Text(t.Name, "small", tile);
+            var l = Ui.Text(t.Name, "small window-tile-label", tile);
             l.style.unityTextAlign = TextAnchor.MiddleCenter;
             l.style.whiteSpace = WhiteSpace.Normal;
             l.style.alignSelf = Align.Stretch; // wraps against the tile's width, not its own shrink-wrapped one
             // A dark plate under white text: the swatch behind the name runs from near-white to saturated, so no one text colour clears 4.5:1 on all of them.
             l.style.color = Palette.White;
             l.style.backgroundColor = Palette.Ink.WithA(0.8f);
-            l.style.paddingLeft = l.style.paddingRight = Space.S16;
             l.style.borderTopLeftRadius = l.style.borderTopRightRadius = l.style.borderBottomLeftRadius = l.style.borderBottomRightRadius = Space.S16;
             return tile;
         }
@@ -324,9 +318,8 @@ namespace GridGame.App
             if (g.Mode == WindowThemeCatalog.Corners)
             {
                 // Four chips laid out like the corners they colour (FF7's window config).
-                var grid = Ui.El("row", c);
+                var grid = Ui.El("row window-theme-grid", c);
                 grid.style.flexWrap = Wrap.Wrap;
-                grid.style.paddingLeft = grid.style.paddingRight = Space.TargetHalfGap;
                 for (int i = 0; i < 4; i++)
                 {
                     int k = i;
@@ -346,9 +339,8 @@ namespace GridGame.App
                     Slider(c, "Center Y", "window-center-y", 0, 100, Mathf.RoundToInt(g.Center[1] * 100), v => $"{v}%", v => { g.Center[1] = v / 100f; Changed(); });
                 }
                 Option("Stops", g.Stops.Count.ToString(), () => { CycleStops(); ChangedAndRebuild(); }, c, "window-stops");
-                var row = Ui.El("row", c);
+                var row = Ui.El("row window-theme-grid", c);
                 row.style.flexWrap = Wrap.Wrap;
-                row.style.paddingLeft = row.style.paddingRight = Space.TargetHalfGap;
                 sel = Mathf.Clamp(sel, 0, g.Stops.Count - 1);
                 for (int i = 0; i < g.Stops.Count; i++)
                 {
@@ -420,15 +412,13 @@ namespace GridGame.App
             var ids = new List<string> { null };
             ids.AddRange(WindowThemes.TextureIds);
             int cols = Fit.Roomy ? 4 : 3;
-            var grid = Ui.El("row", c);
+            var grid = Ui.El("row window-theme-grid", c);
             grid.style.flexWrap = Wrap.Wrap;
-            grid.style.paddingLeft = grid.style.paddingRight = Space.TargetHalfGap;
             var x = draft.Texture;
             foreach (var id in ids)
             {
-                var cell = Ui.El(null, grid);
+                var cell = Ui.El("window-theme-cell", grid);
                 cell.style.width = Length.Percent(100f / cols);
-                cell.style.paddingLeft = cell.style.paddingRight = cell.style.paddingTop = cell.style.paddingBottom = Space.TargetHalfGap;
                 // Each choice previews this theme's gradient wearing that texture.
                 var probe = draft.Clone();
                 probe.Name = WindowThemes.TextureLabel(id);
@@ -503,9 +493,8 @@ namespace GridGame.App
             if (draft.Text != null) targets.Add(("Text", () => draft.Text, v => draft.Text = v));
             if (targets.Count == 0) return;
             frameSel = Mathf.Clamp(frameSel, 0, targets.Count - 1);
-            var row = Ui.El("row", c);
+            var row = Ui.El("row window-theme-grid", c);
             row.style.flexWrap = Wrap.Wrap;
-            row.style.paddingLeft = row.style.paddingRight = Space.TargetHalfGap;
             for (int i = 0; i < targets.Count; i++)
             {
                 int k = i;
@@ -534,10 +523,8 @@ namespace GridGame.App
             Slider(c, "Brightness", "window-brightness", 0, ToneSteps, Pos(tone.Brightness), Fmt, v => SetTone(b: v / (float)ToneSteps), mark: ToneMid);
             Slider(c, "Contrast", "window-contrast", 0, ToneSteps, Pos(tone.Contrast), Fmt, v => SetTone(k: v / (float)ToneSteps), mark: ToneMid);
             Slider(c, "Gamma", "window-gamma", 0, ToneSteps, Pos(tone.Gamma), Fmt, v => SetTone(g: v / (float)ToneSteps), mark: ToneMid);
-            var row = Ui.El("row", c);
+            var row = Ui.El("row window-tone-footer", c);
             row.style.justifyContent = Justify.FlexEnd;
-            row.style.marginTop = Space.S8;
-            row.style.paddingRight = Space.S16;
             var reset = RowIcon.IconButton("Reset", RowKind.NewGamePlus, () => { SetTone(WindowTone.Neutral, WindowTone.Neutral, WindowTone.Neutral); Rebuild(); }, null, row);
             reset.name = "window-tone-reset";
             void ShowReset() => Ui.SetEnabled(reset, !draft.Tone.IsNeutral);
@@ -583,9 +570,8 @@ namespace GridGame.App
         /// <summary>A colour chip: filled with its colour, its name and hex over it; gold-framed when selected.</summary>
         private void Chip(VisualElement parent, string label, Func<string> get, int perRow, bool selected, Action onTap, string name)
         {
-            var cell = Ui.El(null, parent);
+            var cell = Ui.El("window-theme-cell", parent);
             cell.style.width = Length.Percent(100f / Mathf.Max(1, perRow));
-            cell.style.paddingLeft = cell.style.paddingRight = cell.style.paddingTop = cell.style.paddingBottom = Space.TargetHalfGap;
             var chip = Ui.El("center", cell);
             chip.name = name;
             chip.style.minHeight = Size.Target;
@@ -608,16 +594,13 @@ namespace GridGame.App
         /// <summary>FF-style colour config: a swatch with its hex, then R, G and B sliders 0-255.</summary>
         private void ColorEditor(VisualElement c, string label, Func<string> get, Action<string> set)
         {
-            var head = Ui.El("row", c);
+            var head = Ui.El("row window-color-header", c);
             head.style.alignItems = Align.Center;
-            head.style.marginTop = Space.S8;
-            head.style.paddingLeft = Space.S16;
             Ui.Text(label, "menu-label grow", head);
             var hex = Ui.Text("", "h2 gold", head);
             hex.name = "window-hex";
-            var sw = Ui.El(null, head);
+            var sw = Ui.El("window-color-swatch", head);
             sw.style.width = Size.Target; sw.style.height = Size.Plate;
-            sw.style.marginLeft = Space.S16;
             sw.style.borderTopWidth = sw.style.borderBottomWidth = sw.style.borderLeftWidth = sw.style.borderRightWidth = Size.Hairline;
             sw.style.borderTopColor = sw.style.borderBottomColor = sw.style.borderLeftColor = sw.style.borderRightColor = Palette.Text;
             sw.style.borderTopLeftRadius = sw.style.borderTopRightRadius = sw.style.borderBottomLeftRadius = sw.style.borderBottomRightRadius = Space.S8;
@@ -641,11 +624,10 @@ namespace GridGame.App
         /// <paramref name="mark"/> draws a tick at that value (the neutral centre of a two-way bar, GG-T563).</summary>
         private void Slider(VisualElement c, string label, string name, int min, int max, int value, Func<int, string> fmt, Action<int> onChange, Color? tint = null, int? mark = null)
         {
-            var row = Ui.El("row", c);
+            var row = Ui.El("row window-slider-row", c);
             row.name = name;
             row.style.alignItems = Align.Center;
             row.style.minHeight = Size.Target;
-            row.style.paddingLeft = Space.S16;
             var l = Ui.Text(label, "small", row);
             l.style.width = label.Length <= 1 ? Size.Icon : Size.Label;
             l.style.flexShrink = 0;
@@ -663,12 +645,11 @@ namespace GridGame.App
             }
             var minus = Ui.IconButton(RowKind.Window, () => Set(cur - 1, true), row, classes: "btn--small", tex: Art.StepGlyph(false));
             minus.name = name + "-down";
-            var track = Ui.El(null, row);
+            var track = Ui.El("window-slider-track", row);
             track.name = name + "-track";
             track.style.flexGrow = 1; track.style.flexShrink = 1;
             track.style.height = Size.Target;
             track.style.justifyContent = Justify.Center;
-            track.style.marginLeft = track.style.marginRight = Space.TargetHalfGap;
             var bar = Ui.El(null, track);
             bar.pickingMode = PickingMode.Ignore;
             bar.style.height = Size.Crack;
@@ -688,6 +669,8 @@ namespace GridGame.App
                 tick.style.left = Length.Percent((Mathf.Clamp(mark.Value, min, max) - min) * 100f / (max - min));
                 tick.style.top = tick.style.bottom = Space.S8;
                 tick.style.width = Size.Hairline;
+                // Not moved to Theme.uss (GG-T2186): centers the tick exactly on its Length.Percent position, a value
+                // that always equals -Size.Hairline/2 -- hardcoding it in CSS would silently drift if Hairline ever changes.
                 tick.style.marginLeft = -Size.Hairline / 2f;
                 tick.style.backgroundColor = Palette.Text;
             }
