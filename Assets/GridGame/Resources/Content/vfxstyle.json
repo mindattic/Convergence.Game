@@ -30,7 +30,10 @@
     { "Id": "frightened", "Core": "#B07CE8", "Glow": "#E6D2FF", "Accent": "#FFFFFF", "Shape": "mote", "Motion": "contract", "Cue": "status.debuff", "Count": 8, "Size": 15, "Reach": 120, "Time": "Standard", "Tint": "#D9C2F5" },
     { "Id": "shredded", "Core": "#C9D1DE", "Glow": "#FF6A4D", "Accent": "#FFFFFF", "Shape": "shard", "Motion": "burst", "Cue": "battle.shatter", "Count": 11, "Size": 15, "Reach": 140, "Time": "Standard", "Tint": "#FFC2B3" },
     { "Id": "guarded", "Core": "#5FE6F2", "Glow": "#CFFAFF", "Shape": "rune", "Motion": "pulse", "Cue": "battle.cast", "Count": 6, "Size": 14, "Reach": 110, "Time": "Standard", "Ring": true },
-    { "Id": "raging", "Core": "#E0442B", "Glow": "#FFB3A1", "Shape": "smoke", "Motion": "rise", "Cue": "battle.cast", "Count": 8, "Size": 30, "Reach": 120, "Time": "Emphasis", "LingerEvery": 1 }
+    { "Id": "raging", "Core": "#E0442B", "Glow": "#FFB3A1", "Shape": "smoke", "Motion": "rise", "Cue": "battle.cast", "Count": 8, "Size": 30, "Reach": 120, "Time": "Emphasis", "LingerEvery": 1 },
+    { "Id": "linked", "Core": "#B36BFF", "Glow": "#E6D2FF", "Shape": "rune", "Motion": "pulse", "Cue": "status.debuff", "Count": 8, "Size": 16, "Reach": 130, "Time": "Standard" },
+    { "Id": "floating", "Core": "#9FD3F0", "Glow": "#E0F6FF", "Shape": "mote", "Motion": "drift", "Cue": "battle.whoosh", "Count": 8, "Size": 14, "Reach": 110, "Time": "Standard" },
+    { "Id": "anchored", "Core": "#7A8FA6", "Glow": "#C2CEDB", "Shape": "rune", "Motion": "pulse", "Cue": "battle.cast", "Count": 6, "Size": 14, "Reach": 110, "Time": "Standard", "Ring": true }
   ],
   "Tiers": [
     { "Tier": "Minor", "Count": 0.75, "Size": 0.9, "Shake": 0, "HitStop": 0, "Prefab": null },
