@@ -1037,7 +1037,7 @@ namespace GridGame.App
     /// Reduce Motion the fill jumps and the glow holds still. It never carries the spell's name.</summary>
     public sealed class ManaMeter : VisualElement
     {
-        private static readonly Color Charging = Palette.Mana, Full = Color.Lerp(Palette.Mana, Color.white, 0.45f);
+        private static readonly Color Charging = Palette.Mana, Full = Color.Lerp(Palette.Mana, Palette.White, 0.45f);
         private readonly VisualElement fill;
         private float target, shown, clock;
         private bool ready;

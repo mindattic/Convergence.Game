@@ -344,6 +344,6 @@ namespace GridGame.App
 
         private static Color WithAlpha(Color c, float a) { c.a *= a; return c; }
 
-        private static Color Hex(string hex) => ColorUtility.TryParseHtmlString(hex, out var c) ? c : Color.magenta;
+        private static Color Hex(string hex) => ColorUtility.TryParseHtmlString(hex, out var c) ? c : Palette.ParseError;
     }
 }

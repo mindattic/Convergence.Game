@@ -115,7 +115,9 @@ namespace GridGame.App
                     float n = 0.55f * Sample(octaves[0], 4, u, v) + 0.3f * Sample(octaves[1], 8, u, v) + 0.15f * Sample(octaves[2], 16, u, v);
                     // Bias toward wisps and gaps rather than an even haze.
                     float a = Ease.InOut(Mathf.InverseLerp(0.3f, 0.78f, n));
-                    px[y * TexSize + x] = new Color32(255, 255, 255, (byte)Mathf.RoundToInt(a * 255f));
+                    Color32 c = Palette.White;
+                    c.a = (byte)Mathf.RoundToInt(a * 255f);
+                    px[y * TexSize + x] = c;
                 }
             noise.SetPixels32(px);
             noise.Apply(false, true);

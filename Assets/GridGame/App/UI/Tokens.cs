@@ -54,6 +54,8 @@ namespace GridGame.App
         public static readonly Color ManaIndigo = new Color(0x4B / 255f, 0x44 / 255f, 0x7D / 255f);
         public static readonly Color ManaBloom = new Color(0x7A / 255f, 0x74 / 255f, 0xAB / 255f);
         public static readonly Color ManaGlint = new Color(0xB4 / 255f, 0x51 / 255f, 0x6C / 255f);
+        /// <summary>ManalithRig's rock debris: the model's base texture's average colour (104, 92, 132) x 0.5.</summary>
+        public static readonly Color ManaRock = new Color32(0x34, 0x2E, 0x42, 0xFF);
         // GG-T688: the orb as a Manapunk glass bulb (BIBLE §11.5): pewter collar, dark glass empty, mana blue lit.
         public static readonly Color OrbCollar = new Color(0x60 / 255f, 0x64 / 255f, 0x6F / 255f);
         public static readonly Color OrbGlass = new Color(0x22 / 255f, 0x20 / 255f, 0x3A / 255f);
@@ -189,6 +191,10 @@ namespace GridGame.App
         /// <summary>A #RRGGBB content color (vfxstyle.json), or <paramref name="fallback"/> when absent or malformed.</summary>
         public static Color Hex(string hex, Color fallback) =>
             hex != null && ColorUtility.TryParseHtmlString(hex, out var c) ? c : fallback;
+
+        /// <summary>A hex string that failed to parse (SkillHexView.Hex): an impossible-to-miss error flag, not a design
+        /// colour.</summary>
+        public static readonly Color ParseError = Color.magenta;
     }
 
     /// <summary>
