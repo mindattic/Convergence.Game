@@ -1,0 +1,66 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
+  "name": "GridGame",
+  "kind": "game",
+  "tagline": "Tactics where position is the only weapon.",
+  "summary": "GridGame is a portrait-mobile tactics RPG in Unity 6: Terra Battle-style pincer combat on a Grandia II-style timeline that only moves when you act, plus a Final Fantasy-style camp, all on a deterministic, engine-free battle core.",
+  "pitchTitle": "Every drop asks one question: does it finish a line?",
+  "pitch": [
+    "In GridGame, moving never deals damage. You drag a hero across a 6 by 8 board one tile at a time, anyone in the way slides into the tile you just left, and you strike by trapping enemies in an unbroken straight line between two heroes. Chains, supporters and 2 by 2 bosses that need a pincer as wide as they are turn every drag into a small puzzle.",
+    "Thinking time is free. The clock advances only when you commit an action, so a battle plays the same on a five-minute bus ride as in an all-night session. Enemy turns load toward an act line you can see, hits in the pushback zone shove them back, and spell casts ride a second lane where a well-timed hit staggers and cancels them.",
+    "Between battles there is a full camp in the Final Fantasy tradition: merchant, blacksmith, alchemist, inn, caravan upgrades, a summon circle, bounties and a bestiary, across ten themes and 25 hand-built stages.",
+    "Under the art is a rules engine written as pure, seeded C# with no `UnityEngine` reference. Every battle is reproducible, a built-in bot can play any stage in seconds, and content such as classes, abilities, items, recipes and stages is JSON validated at load."
+  ],
+  "audience": [
+    { "title": "Tactics fans on a phone", "text": "Deep, positional battles in portrait, played one-handed and at your own pace." },
+    { "title": "Terra Battle and Grandia players", "text": "Pincer combat and a readable action timeline, combined into one system." },
+    { "title": "JRPG players who love a camp", "text": "Forge, brew, enchant, summon, hunt bounties and fill a bestiary between stages." },
+    { "title": "Developers curious about game architecture", "text": "See a Unity game built entirely in code on a deterministic, testable rules core." }
+  ],
+  "features": [
+    { "title": "Pincer combat", "text": "Trap enemies in an ally-free straight line between two heroes to strike, with chains, supporters and wide pincers for 2 by 2 bosses." },
+    { "title": "A clock that waits for you", "text": "An act-advanced timeline with a pushback zone and a second casting lane where hits stagger and cancel enemy spells." },
+    { "title": "Shared mana bank", "text": "A capped bank of mana orbs, refilled by pincers, crits, steals and interrupts, spent on each hero's bar of spells, skills and items." },
+    { "title": "A living board", "text": "Elements and status effects such as Frozen, Wet, Steam, Shock, Sleep and Silence, plus traps, knockback, blocks, movable tiles and board pickups." },
+    { "title": "Gear that wears", "text": "Weapons shatter after a visible warning, and a backup weapon swaps in automatically." },
+    { "title": "A full camp", "text": "Items, Equip, Abilities, Party, Merchant, Blacksmith with Masterwork crafting, Alchemist, Inn, Caravan upgrades, Summon Circle, Bounties and Bestiary." },
+    { "title": "A campaign with content to spare", "text": "Ten themes and 25 hand-built stages; 64 hero and 114 enemy classes, 197 abilities, 243 items and 154 recipes." },
+    { "title": "Auto mode", "text": "Hand a battle to the built-in bot, the same one that soak-tests every stage." },
+    { "title": "Original sound", "text": "Synthesized sound effects for every event, five music tracks and pixel-art icons." }
+  ],
+  "stepsTitle": "How a battle plays",
+  "steps": [
+    { "title": "Read the timeline", "text": "See which enemy acts next and which spells are being cast on the lane below." },
+    { "title": "Drag a hero", "text": "Move cardinally, tile by tile, sliding friends and foes out of the way." },
+    { "title": "Close the pincer", "text": "Finish a straight line between two heroes and everyone trapped inside is struck, with supporters joining in." },
+    { "title": "Spend the mana", "text": "Turn the orbs you earned into spells, skills and items before the next enemy turn arrives." }
+  ],
+  "quickstart": {
+    "title": "Build it from source",
+    "text": "There is no public build yet. With Unity 6000.4.3f1 (Editor closed), the .NET 10 SDK and Python 3:",
+    "lang": "powershell",
+    "code": "git clone https://github.com/mindattic/GridGame.Unity.git\ncd GridGame.Unity\npwsh tools/build.ps1\n.\\Build\\Windows\\GridGame.exe"
+  },
+  "stack": ["C#", "Unity 6", "UI Toolkit", "Android", "Windows", "WebGL"],
+  "ecosystem": {
+    "text": [
+      "GridGame keeps player profiles and settings through Unity.Shared and records its battle clips with MindAttic.Media.Capture.",
+      "TownWalker is its traversal lab, testing how a town on giant legs could carry the party across a monster-overrun world."
+    ],
+    "related": [
+      { "name": "Unity.Shared", "text": "Player profiles and settings" },
+      { "name": "MindAttic.Media.Capture", "text": "Battle clip and screenshot capture" },
+      { "name": "TownWalker", "text": "The traversal lab for a walking town" }
+    ]
+  },
+  "status": {
+    "stage": "Active development",
+    "headline": "The core loop is finished; now the road to Google Play",
+    "text": [
+      "The campaign plays end to end through the real UI, and Windows and Android release builds, a crash reporter and release lint are in place.",
+      "The work toward 1.0 is the front door and onboarding drills, the Commander story and regional lore, Trust and team cohesion, one consistent hub, fair summoning, complete audio and art, and the Google Play release itself. Story crawl text is still placeholder."
+    ],
+    "milestone": "GridGame 1.0: a polished, releasable game on Google Play."
+  },
+  "callToAction": "Take your first pincer"
+}
