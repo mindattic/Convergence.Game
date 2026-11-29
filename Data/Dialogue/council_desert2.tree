@@ -1,0 +1,19 @@
+dialogue council_desert2
+title: The deep shard
+trigger: StageCleared desert-05
+speaker alchemist - name=Alchemist portrait=alchemist
+speaker smith - name=Blacksmith portrait=tinkerer
+speaker merchant - name='Lantern Merchant' portrait=courier
+
+node n1 alchemist
+  Thirteen. The beacon's nearly whole. Where does it point? Only you know.
+  -> n2
+
+node n2 smith
+  The wall's nearly whole.
+  -> n3
+
+node n3 merchant
+  Two.
+  * Two.
+  * Not yet.

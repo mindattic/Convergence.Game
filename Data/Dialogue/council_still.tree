@@ -1,0 +1,29 @@
+dialogue council_still
+title: The clocks stop
+trigger: StageCleared still-03
+speaker merchant - name='Lantern Merchant' portrait=courier
+speaker innkeeper - name=Innkeeper portrait=pandagirl
+speaker smith - name=Blacksmith portrait=tinkerer
+speaker enchantress - name=Enchantress portrait=whitewitch
+speaker aetherist - name=Manasmith portrait=aetherist-00
+
+node n1 merchant
+  Six. And now I know who paid for you, partner. They're in the tally.
+  -> n2
+
+node n2 innkeeper
+  Tithe's in that column. Eat anyway.
+  -> n3
+
+node n3 smith
+  Then make it count. Push it back up and nobody pays again.
+  -> n4
+
+node n4 enchantress
+  Or open the door and stop paying to keep it shut. Which costs less?
+  -> n5
+
+node n5 aetherist
+  Whichever has a receipt. Neither does.
+  * It'll count.
+  * The spire next.

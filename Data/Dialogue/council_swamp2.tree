@@ -1,0 +1,19 @@
+dialogue council_swamp2
+title: The sunk Ark
+trigger: StageCleared swamp-05
+speaker enchantress - name=Enchantress portrait=whitewitch
+speaker aetherist - name=Manasmith portrait=aetherist-00
+speaker merchant - name='Lantern Merchant' portrait=courier
+
+node n1 enchantress
+  Twelve. The Arks ran. The engines stayed. Somebody has to stay home for a guest.
+  -> n2
+
+node n2 aetherist
+  Or to keep the tap running.
+  -> n3
+
+node n3 merchant
+  Three.
+  * Three.
+  * Out of the water first.

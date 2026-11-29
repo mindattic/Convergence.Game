@@ -1,0 +1,24 @@
+dialogue council_lanternroad
+title: Two lamps lit
+trigger: StageCleared lanternroad-03
+speaker merchant - name='Lantern Merchant' portrait=courier
+speaker smith - name=Blacksmith portrait=tinkerer
+speaker alchemist - name=Alchemist portrait=alchemist
+speaker innkeeper - name=Innkeeper portrait=pandagirl
+
+node n1 merchant
+  Two engines. Two, partner. I'm drawing a fresh column.
+  -> n2
+
+node n2 smith
+  Two stones back in the wall.
+  -> n3
+
+node n3 alchemist
+  Walls don't hum like that. Beacons do.
+  -> n4
+
+node n4 innkeeper
+  Supper first. You can both be wrong after.
+  * Two. Keep counting.
+  * Eat. We walk at dawn.

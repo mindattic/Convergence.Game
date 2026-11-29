@@ -1,0 +1,28 @@
+dialogue council_swamp
+title: The engine room
+trigger: StageCleared swamp-03
+speaker enchantress - name=Enchantress portrait=whitewitch
+speaker smith - name=Blacksmith portrait=tinkerer
+speaker aetherist - name=Manasmith portrait=aetherist-00
+speaker merchant - name='Lantern Merchant' portrait=courier
+
+node n1 enchantress
+  The plate on this one says 'ward'. A guard. Or a guest.
+  -> n2
+
+node n2 smith
+  A guard. A wall.
+  -> n3
+
+node n3 aetherist
+  A guest? Who invites the thing that's falling on them?
+  -> n4
+
+node n4 enchantress
+  A house that lights every lamp at once is expecting someone.
+  -> n5
+
+node n5 merchant
+  Four, partner. I'm out of room on the page.
+  * Get another page.
+  * Four. Keep the wagon moving.

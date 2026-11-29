@@ -1,0 +1,19 @@
+dialogue council_bloom
+title: Rooted
+trigger: StageCleared bloom-03
+speaker alchemist - name=Alchemist portrait=alchemist
+speaker smith - name=Blacksmith portrait=tinkerer
+speaker merchant - name='Lantern Merchant' portrait=courier
+
+node n1 alchemist
+  Nine. And this one grew things. Does a wall grow flowers?
+  -> n2
+
+node n2 smith
+  Moss grows on walls.
+  -> n3
+
+node n3 merchant
+  Nine, partner. Six to go.
+  * Six to go.
+  * Walk.

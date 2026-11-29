@@ -4491,6 +4491,777 @@
         ]
       }
     },
+    "dialogue:council_bloom": {
+      "key": "dialogue:council_bloom",
+      "id": "conversation-council-bloom",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0c905e957e1787e065d3adee85664b8a2686d433b933501f8f6477317be1d01a",
+      "about": [
+        "character-alchemist",
+        "character-blacksmith",
+        "character-merchant",
+        "place-bloom-03"
+      ],
+      "speakers": [
+        "character-alchemist",
+        "character-blacksmith",
+        "character-merchant"
+      ],
+      "payload": {
+        "title": "Rooted",
+        "start": "n1",
+        "nodes": [
+          {
+            "id": "n1",
+            "speaker": "character-alchemist",
+            "line": "Nine. And this one grew things. Does a wall grow flowers?",
+            "next": "n2"
+          },
+          {
+            "id": "n2",
+            "speaker": "character-blacksmith",
+            "line": "Moss grows on walls.",
+            "next": "n3"
+          },
+          {
+            "id": "n3",
+            "speaker": "character-merchant",
+            "line": "Nine, partner. Six to go.",
+            "choices": [
+              {
+                "text": "Six to go.",
+                "next": ""
+              },
+              {
+                "text": "Walk.",
+                "next": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "dialogue:council_cathedral": {
+      "key": "dialogue:council_cathedral",
+      "id": "conversation-council-cathedral",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:69a99d8e23a0013eaa32c674b960ab66905a8dbf39d02ee3d8f732fa99856a5d",
+      "about": [
+        "character-aetherist",
+        "character-alchemist",
+        "character-blacksmith",
+        "character-enchantress",
+        "character-innkeeper",
+        "character-merchant",
+        "place-cathedral-03"
+      ],
+      "speakers": [
+        "character-merchant",
+        "character-blacksmith",
+        "character-alchemist",
+        "character-aetherist",
+        "character-enchantress",
+        "character-innkeeper"
+      ],
+      "payload": {
+        "title": "Still here",
+        "start": "n1",
+        "nodes": [
+          {
+            "id": "n1",
+            "speaker": "character-merchant",
+            "line": "Eight. And the sky's as low as ever. So I'll ask it plain, partner. What are they for?",
+            "next": "n2"
+          },
+          {
+            "id": "n2",
+            "speaker": "character-blacksmith",
+            "line": "A wall.",
+            "next": "n3"
+          },
+          {
+            "id": "n3",
+            "speaker": "character-alchemist",
+            "line": "A beacon.",
+            "next": "n4"
+          },
+          {
+            "id": "n4",
+            "speaker": "character-aetherist",
+            "line": "Taps.",
+            "next": "n5"
+          },
+          {
+            "id": "n5",
+            "speaker": "character-enchantress",
+            "line": "A house, lit for a guest.",
+            "next": "n6"
+          },
+          {
+            "id": "n6",
+            "speaker": "character-innkeeper",
+            "line": "I'll keep the table, whichever. Well?",
+            "choices": [
+              {
+                "text": "Seven more.",
+                "next": "end"
+              }
+            ]
+          },
+          {
+            "id": "end",
+            "speaker": "character-merchant",
+            "line": "Seven more. I'll start a new page."
+          }
+        ]
+      }
+    },
+    "dialogue:council_cave": {
+      "key": "dialogue:council_cave",
+      "id": "conversation-council-cave",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a641fee873ceaea8876ff31d2fdb196d87f0165292c96c48d323ba91daa83f5a",
+      "about": [
+        "character-aetherist",
+        "character-alchemist",
+        "character-blacksmith",
+        "character-merchant",
+        "place-cave-03"
+      ],
+      "speakers": [
+        "character-aetherist",
+        "character-alchemist",
+        "character-blacksmith",
+        "character-merchant"
+      ],
+      "payload": {
+        "title": "Under the arches",
+        "start": "n1",
+        "nodes": [
+          {
+            "id": "n1",
+            "speaker": "character-aetherist",
+            "line": "The arch drew. These engines will too. More taps.",
+            "next": "n2"
+          },
+          {
+            "id": "n2",
+            "speaker": "character-alchemist",
+            "line": "Taps pull it closer. A beacon chooses where. Same pull, different aim.",
+            "next": "n3"
+          },
+          {
+            "id": "n3",
+            "speaker": "character-blacksmith",
+            "line": "Or it pushes. Can't tell a push from a pull with your eyes shut.",
+            "next": "n4"
+          },
+          {
+            "id": "n4",
+            "speaker": "character-merchant",
+            "line": "Five. Nobody's quit walking. I check every night.",
+            "choices": [
+              {
+                "text": "Five. Keep checking.",
+                "next": ""
+              },
+              {
+                "text": "Sleep. All of you.",
+                "next": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "dialogue:council_cave2": {
+      "key": "dialogue:council_cave2",
+      "id": "conversation-council-cave2",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:49f8f954b45a2bd8c2f104e7387bd7ac4b8931774f8ff3a586197a2eabe0d55f",
+      "about": [
+        "character-innkeeper",
+        "character-merchant",
+        "place-cave-05"
+      ],
+      "speakers": [
+        "character-merchant",
+        "character-innkeeper"
+      ],
+      "payload": {
+        "title": "One left",
+        "start": "n1",
+        "nodes": [
+          {
+            "id": "n1",
+            "speaker": "character-merchant",
+            "line": "Fourteen. One left, partner. Everyone at this fire has a different end in mind, and you haven't told one of us.",
+            "next": "n2"
+          },
+          {
+            "id": "n2",
+            "speaker": "character-innkeeper",
+            "line": "Whichever it is, there'll be supper after.",
+            "choices": [
+              {
+                "text": "One more.",
+                "next": ""
+              },
+              {
+                "text": "Supper, then.",
+                "next": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "dialogue:council_cityruins": {
+      "key": "dialogue:council_cityruins",
+      "id": "conversation-council-cityruins",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:44200d3f757bde67f364dc3f82bb19c28786756446c47786cabb2c69ba1484ea",
+      "about": [
+        "character-aetherist",
+        "character-alchemist",
+        "character-blacksmith",
+        "character-enchantress",
+        "character-merchant",
+        "place-cityruins-03"
+      ],
+      "speakers": [
+        "character-enchantress",
+        "character-alchemist",
+        "character-blacksmith",
+        "character-aetherist",
+        "character-merchant"
+      ],
+      "payload": {
+        "title": "The spire stair",
+        "start": "n1",
+        "nodes": [
+          {
+            "id": "n1",
+            "speaker": "character-enchantress",
+            "line": "The archive called them commanders. You were one. What did your council vote for?",
+            "next": "n2"
+          },
+          {
+            "id": "n2",
+            "speaker": "character-alchemist",
+            "line": "Leave it. Seven engines. Whatever this is, it's nearly lit.",
+            "next": "n3"
+          },
+          {
+            "id": "n3",
+            "speaker": "character-blacksmith",
+            "line": "Nearly mended.",
+            "next": "n4"
+          },
+          {
+            "id": "n4",
+            "speaker": "character-aetherist",
+            "line": "Nearly drained.",
+            "next": "n5"
+          },
+          {
+            "id": "n5",
+            "speaker": "character-merchant",
+            "line": "Seven, partner. One more on this road. Then what?",
+            "choices": [
+              {
+                "text": "Then the organ.",
+                "next": ""
+              },
+              {
+                "text": "Then we keep walking.",
+                "next": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "dialogue:council_cityruins2": {
+      "key": "dialogue:council_cityruins2",
+      "id": "conversation-council-cityruins2",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6e876c224be4e540ac2937f1a1e2e857154c9b72b8aa2eae3b5d4d03d71120fb",
+      "about": [
+        "character-aetherist",
+        "character-enchantress",
+        "character-merchant",
+        "place-cityruins-05"
+      ],
+      "speakers": [
+        "character-aetherist",
+        "character-enchantress",
+        "character-merchant"
+      ],
+      "payload": {
+        "title": "The bottom of the drains",
+        "start": "n1",
+        "nodes": [
+          {
+            "id": "n1",
+            "speaker": "character-aetherist",
+            "line": "Eleven. Every tap in the Underspire ran into this one. I rest my case.",
+            "next": "n2"
+          },
+          {
+            "id": "n2",
+            "speaker": "character-enchantress",
+            "line": "Or every lamp down there was waiting for the guest.",
+            "next": "n3"
+          },
+          {
+            "id": "n3",
+            "speaker": "character-merchant",
+            "line": "Four to go, partner.",
+            "choices": [
+              {
+                "text": "Four.",
+                "next": ""
+              },
+              {
+                "text": "Rest your case on the wagon.",
+                "next": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "dialogue:council_desert": {
+      "key": "dialogue:council_desert",
+      "id": "conversation-council-desert",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ae5dd064a1eb5abc122d96bc0429d20bc562d821d884fcc8c574b71e0a51283f",
+      "about": [
+        "character-aetherist",
+        "character-alchemist",
+        "character-blacksmith",
+        "character-innkeeper",
+        "character-merchant",
+        "place-desert-03"
+      ],
+      "speakers": [
+        "character-merchant",
+        "character-aetherist",
+        "character-blacksmith",
+        "character-alchemist",
+        "character-innkeeper"
+      ],
+      "payload": {
+        "title": "Under the glass",
+        "start": "n1",
+        "nodes": [
+          {
+            "id": "n1",
+            "speaker": "character-merchant",
+            "line": "Three. The days-left column is still smudge.",
+            "next": "n2"
+          },
+          {
+            "id": "n2",
+            "speaker": "character-aetherist",
+            "line": "Three taps. Halcyon built taps once and called them Anchors.",
+            "next": "n3"
+          },
+          {
+            "id": "n3",
+            "speaker": "character-blacksmith",
+            "line": "It's a wall.",
+            "next": "n4"
+          },
+          {
+            "id": "n4",
+            "speaker": "character-alchemist",
+            "line": "Then why does it point somewhere? Walls don't point.",
+            "next": "n5"
+          },
+          {
+            "id": "n5",
+            "speaker": "character-innkeeper",
+            "line": "Three engines, three opinions, one pot. Sit.",
+            "choices": [
+              {
+                "text": "Three. Not the last.",
+                "next": ""
+              },
+              {
+                "text": "Argue on the road. We're moving.",
+                "next": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "dialogue:council_desert2": {
+      "key": "dialogue:council_desert2",
+      "id": "conversation-council-desert2",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7ffd448950637bf3396616301b4b0c907d1d9a05865818d416150810690b259d",
+      "about": [
+        "character-alchemist",
+        "character-blacksmith",
+        "character-merchant",
+        "place-desert-05"
+      ],
+      "speakers": [
+        "character-alchemist",
+        "character-blacksmith",
+        "character-merchant"
+      ],
+      "payload": {
+        "title": "The deep shard",
+        "start": "n1",
+        "nodes": [
+          {
+            "id": "n1",
+            "speaker": "character-alchemist",
+            "line": "Thirteen. The beacon's nearly whole. Where does it point? Only you know.",
+            "next": "n2"
+          },
+          {
+            "id": "n2",
+            "speaker": "character-blacksmith",
+            "line": "The wall's nearly whole.",
+            "next": "n3"
+          },
+          {
+            "id": "n3",
+            "speaker": "character-merchant",
+            "line": "Two.",
+            "choices": [
+              {
+                "text": "Two.",
+                "next": ""
+              },
+              {
+                "text": "Not yet.",
+                "next": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "dialogue:council_greenvalley2": {
+      "key": "dialogue:council_greenvalley2",
+      "id": "conversation-council-greenvalley2",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a29fda08ad3a41f29b8cb1d6a0971edf2e134ed1b0254ecb2b99e063da99717d",
+      "about": [
+        "character-blacksmith",
+        "character-innkeeper",
+        "character-merchant",
+        "place-greenvalley-05"
+      ],
+      "speakers": [
+        "character-blacksmith",
+        "character-innkeeper",
+        "character-merchant"
+      ],
+      "payload": {
+        "title": "The holds' engine",
+        "start": "n1",
+        "nodes": [
+          {
+            "id": "n1",
+            "speaker": "character-blacksmith",
+            "line": "Ten. The Captain's done, and so is my plate. The wall isn't.",
+            "next": "n2"
+          },
+          {
+            "id": "n2",
+            "speaker": "character-innkeeper",
+            "line": "Tithe's a day down that road. Eat before anybody goes soft.",
+            "next": "n3"
+          },
+          {
+            "id": "n3",
+            "speaker": "character-merchant",
+            "line": "Ten. Five to go.",
+            "choices": [
+              {
+                "text": "Five.",
+                "next": ""
+              },
+              {
+                "text": "We don't go home yet.",
+                "next": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "dialogue:council_lanternroad": {
+      "key": "dialogue:council_lanternroad",
+      "id": "conversation-council-lanternroad",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d97ee8162dea0bd1debaabf43692879ae93f8b97da7bc33a733187243e39aef8",
+      "about": [
+        "character-alchemist",
+        "character-blacksmith",
+        "character-innkeeper",
+        "character-merchant",
+        "place-lanternroad-03"
+      ],
+      "speakers": [
+        "character-merchant",
+        "character-blacksmith",
+        "character-alchemist",
+        "character-innkeeper"
+      ],
+      "payload": {
+        "title": "Two lamps lit",
+        "start": "n1",
+        "nodes": [
+          {
+            "id": "n1",
+            "speaker": "character-merchant",
+            "line": "Two engines. Two, partner. I'm drawing a fresh column.",
+            "next": "n2"
+          },
+          {
+            "id": "n2",
+            "speaker": "character-blacksmith",
+            "line": "Two stones back in the wall.",
+            "next": "n3"
+          },
+          {
+            "id": "n3",
+            "speaker": "character-alchemist",
+            "line": "Walls don't hum like that. Beacons do.",
+            "next": "n4"
+          },
+          {
+            "id": "n4",
+            "speaker": "character-innkeeper",
+            "line": "Supper first. You can both be wrong after.",
+            "choices": [
+              {
+                "text": "Two. Keep counting.",
+                "next": ""
+              },
+              {
+                "text": "Eat. We walk at dawn.",
+                "next": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "dialogue:council_still": {
+      "key": "dialogue:council_still",
+      "id": "conversation-council-still",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e9f5a26ac2e784f39cc760e7fc88bfc36c7eea35956ecf7ccf94254f09d222cf",
+      "about": [
+        "character-aetherist",
+        "character-blacksmith",
+        "character-enchantress",
+        "character-innkeeper",
+        "character-merchant",
+        "place-still-03"
+      ],
+      "speakers": [
+        "character-merchant",
+        "character-innkeeper",
+        "character-blacksmith",
+        "character-enchantress",
+        "character-aetherist"
+      ],
+      "payload": {
+        "title": "The clocks stop",
+        "start": "n1",
+        "nodes": [
+          {
+            "id": "n1",
+            "speaker": "character-merchant",
+            "line": "Six. And now I know who paid for you, partner. They're in the tally.",
+            "next": "n2"
+          },
+          {
+            "id": "n2",
+            "speaker": "character-innkeeper",
+            "line": "Tithe's in that column. Eat anyway.",
+            "next": "n3"
+          },
+          {
+            "id": "n3",
+            "speaker": "character-blacksmith",
+            "line": "Then make it count. Push it back up and nobody pays again.",
+            "next": "n4"
+          },
+          {
+            "id": "n4",
+            "speaker": "character-enchantress",
+            "line": "Or open the door and stop paying to keep it shut. Which costs less?",
+            "next": "n5"
+          },
+          {
+            "id": "n5",
+            "speaker": "character-aetherist",
+            "line": "Whichever has a receipt. Neither does.",
+            "choices": [
+              {
+                "text": "It'll count.",
+                "next": ""
+              },
+              {
+                "text": "The spire next.",
+                "next": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "dialogue:council_swamp": {
+      "key": "dialogue:council_swamp",
+      "id": "conversation-council-swamp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:26accf158dc38550d9b2a67c5c487b84eae44b2960e11a43a19ebf229098cd72",
+      "about": [
+        "character-aetherist",
+        "character-blacksmith",
+        "character-enchantress",
+        "character-merchant",
+        "place-swamp-03"
+      ],
+      "speakers": [
+        "character-enchantress",
+        "character-blacksmith",
+        "character-aetherist",
+        "character-merchant"
+      ],
+      "payload": {
+        "title": "The engine room",
+        "start": "n1",
+        "nodes": [
+          {
+            "id": "n1",
+            "speaker": "character-enchantress",
+            "line": "The plate on this one says 'ward'. A guard. Or a guest.",
+            "next": "n2"
+          },
+          {
+            "id": "n2",
+            "speaker": "character-blacksmith",
+            "line": "A guard. A wall.",
+            "next": "n3"
+          },
+          {
+            "id": "n3",
+            "speaker": "character-aetherist",
+            "line": "A guest? Who invites the thing that's falling on them?",
+            "next": "n4"
+          },
+          {
+            "id": "n4",
+            "speaker": "character-enchantress",
+            "line": "A house that lights every lamp at once is expecting someone.",
+            "next": "n5"
+          },
+          {
+            "id": "n5",
+            "speaker": "character-merchant",
+            "line": "Four, partner. I'm out of room on the page.",
+            "choices": [
+              {
+                "text": "Get another page.",
+                "next": ""
+              },
+              {
+                "text": "Four. Keep the wagon moving.",
+                "next": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "dialogue:council_swamp2": {
+      "key": "dialogue:council_swamp2",
+      "id": "conversation-council-swamp2",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4a03748d449e6fa62763aadd8c3a4e5f28185e7b6c866330ebe68cda42b2a2d2",
+      "about": [
+        "character-aetherist",
+        "character-enchantress",
+        "character-merchant",
+        "place-swamp-05"
+      ],
+      "speakers": [
+        "character-enchantress",
+        "character-aetherist",
+        "character-merchant"
+      ],
+      "payload": {
+        "title": "The sunk Ark",
+        "start": "n1",
+        "nodes": [
+          {
+            "id": "n1",
+            "speaker": "character-enchantress",
+            "line": "Twelve. The Arks ran. The engines stayed. Somebody has to stay home for a guest.",
+            "next": "n2"
+          },
+          {
+            "id": "n2",
+            "speaker": "character-aetherist",
+            "line": "Or to keep the tap running.",
+            "next": "n3"
+          },
+          {
+            "id": "n3",
+            "speaker": "character-merchant",
+            "line": "Three.",
+            "choices": [
+              {
+                "text": "Three.",
+                "next": ""
+              },
+              {
+                "text": "Out of the water first.",
+                "next": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
     "dialogue:desert2_party_talk": {
       "key": "dialogue:desert2_party_talk",
       "id": "conversation-desert2-party-talk",

@@ -1,0 +1,36 @@
+dialogue council_cathedral
+title: Still here
+trigger: StageCleared cathedral-03
+speaker merchant - name='Lantern Merchant' portrait=courier
+speaker smith - name=Blacksmith portrait=tinkerer
+speaker alchemist - name=Alchemist portrait=alchemist
+speaker aetherist - name=Manasmith portrait=aetherist-00
+speaker enchantress - name=Enchantress portrait=whitewitch
+speaker innkeeper - name=Innkeeper portrait=pandagirl
+
+node n1 merchant
+  Eight. And the sky's as low as ever. So I'll ask it plain, partner. What are they for?
+  -> n2
+
+node n2 smith
+  A wall.
+  -> n3
+
+node n3 alchemist
+  A beacon.
+  -> n4
+
+node n4 aetherist
+  Taps.
+  -> n5
+
+node n5 enchantress
+  A house, lit for a guest.
+  -> n6
+
+node n6 innkeeper
+  I'll keep the table, whichever. Well?
+  * Seven more. -> end
+
+node end merchant
+  Seven more. I'll start a new page.

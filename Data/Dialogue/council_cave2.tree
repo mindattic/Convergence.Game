@@ -1,0 +1,14 @@
+dialogue council_cave2
+title: One left
+trigger: StageCleared cave-05
+speaker merchant - name='Lantern Merchant' portrait=courier
+speaker innkeeper - name=Innkeeper portrait=pandagirl
+
+node n1 merchant
+  Fourteen. One left, partner. Everyone at this fire has a different end in mind, and you haven't told one of us.
+  -> n2
+
+node n2 innkeeper
+  Whichever it is, there'll be supper after.
+  * One more.
+  * Supper, then.

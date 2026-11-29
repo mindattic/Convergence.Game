@@ -1,0 +1,29 @@
+dialogue council_cityruins
+title: The spire stair
+trigger: StageCleared cityruins-03
+speaker enchantress - name=Enchantress portrait=whitewitch
+speaker alchemist - name=Alchemist portrait=alchemist
+speaker smith - name=Blacksmith portrait=tinkerer
+speaker aetherist - name=Manasmith portrait=aetherist-00
+speaker merchant - name='Lantern Merchant' portrait=courier
+
+node n1 enchantress
+  The archive called them commanders. You were one. What did your council vote for?
+  -> n2
+
+node n2 alchemist
+  Leave it. Seven engines. Whatever this is, it's nearly lit.
+  -> n3
+
+node n3 smith
+  Nearly mended.
+  -> n4
+
+node n4 aetherist
+  Nearly drained.
+  -> n5
+
+node n5 merchant
+  Seven, partner. One more on this road. Then what?
+  * Then the organ.
+  * Then we keep walking.

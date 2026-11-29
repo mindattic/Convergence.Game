@@ -1,0 +1,19 @@
+dialogue council_cityruins2
+title: The bottom of the drains
+trigger: StageCleared cityruins-05
+speaker aetherist - name=Manasmith portrait=aetherist-00
+speaker enchantress - name=Enchantress portrait=whitewitch
+speaker merchant - name='Lantern Merchant' portrait=courier
+
+node n1 aetherist
+  Eleven. Every tap in the Underspire ran into this one. I rest my case.
+  -> n2
+
+node n2 enchantress
+  Or every lamp down there was waiting for the guest.
+  -> n3
+
+node n3 merchant
+  Four to go, partner.
+  * Four.
+  * Rest your case on the wagon.

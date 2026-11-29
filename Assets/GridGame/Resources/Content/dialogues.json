@@ -1,5 +1,301 @@
 [
   {
+    "Id": "council_bloom",
+    "Title": "Rooted",
+    "Trigger": { "Kind": "StageCleared", "Id": "bloom-03" },
+    "Speakers": [
+      { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" },
+      { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
+      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+    ],
+    "Nodes": [
+      { "Id": "n1", "Speaker": "alchemist", "Next": "n2" },
+      { "Id": "n2", "Speaker": "smith", "Next": "n3" },
+      {
+        "Id": "n3", "Speaker": "merchant",
+        "Choices": [
+          {},
+          {}
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "council_cathedral",
+    "Title": "Still here",
+    "Trigger": { "Kind": "StageCleared", "Id": "cathedral-03" },
+    "Speakers": [
+      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" },
+      { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
+      { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" },
+      { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" },
+      { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" },
+      { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" }
+    ],
+    "Nodes": [
+      { "Id": "n1", "Speaker": "merchant", "Next": "n2" },
+      { "Id": "n2", "Speaker": "smith", "Next": "n3" },
+      { "Id": "n3", "Speaker": "alchemist", "Next": "n4" },
+      { "Id": "n4", "Speaker": "aetherist", "Next": "n5" },
+      { "Id": "n5", "Speaker": "enchantress", "Next": "n6" },
+      {
+        "Id": "n6", "Speaker": "innkeeper",
+        "Choices": [
+          { "Next": "end" }
+        ]
+      },
+      { "Id": "end", "Speaker": "merchant" }
+    ]
+  },
+  {
+    "Id": "council_cave",
+    "Title": "Under the arches",
+    "Trigger": { "Kind": "StageCleared", "Id": "cave-03" },
+    "Speakers": [
+      { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" },
+      { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" },
+      { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
+      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+    ],
+    "Nodes": [
+      { "Id": "n1", "Speaker": "aetherist", "Next": "n2" },
+      { "Id": "n2", "Speaker": "alchemist", "Next": "n3" },
+      { "Id": "n3", "Speaker": "smith", "Next": "n4" },
+      {
+        "Id": "n4", "Speaker": "merchant",
+        "Choices": [
+          {},
+          {}
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "council_cave2",
+    "Title": "One left",
+    "Trigger": { "Kind": "StageCleared", "Id": "cave-05" },
+    "Speakers": [
+      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" },
+      { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" }
+    ],
+    "Nodes": [
+      { "Id": "n1", "Speaker": "merchant", "Next": "n2" },
+      {
+        "Id": "n2", "Speaker": "innkeeper",
+        "Choices": [
+          {},
+          {}
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "council_cityruins",
+    "Title": "The spire stair",
+    "Trigger": { "Kind": "StageCleared", "Id": "cityruins-03" },
+    "Speakers": [
+      { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" },
+      { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" },
+      { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
+      { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" },
+      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+    ],
+    "Nodes": [
+      { "Id": "n1", "Speaker": "enchantress", "Next": "n2" },
+      { "Id": "n2", "Speaker": "alchemist", "Next": "n3" },
+      { "Id": "n3", "Speaker": "smith", "Next": "n4" },
+      { "Id": "n4", "Speaker": "aetherist", "Next": "n5" },
+      {
+        "Id": "n5", "Speaker": "merchant",
+        "Choices": [
+          {},
+          {}
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "council_cityruins2",
+    "Title": "The bottom of the drains",
+    "Trigger": { "Kind": "StageCleared", "Id": "cityruins-05" },
+    "Speakers": [
+      { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" },
+      { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" },
+      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+    ],
+    "Nodes": [
+      { "Id": "n1", "Speaker": "aetherist", "Next": "n2" },
+      { "Id": "n2", "Speaker": "enchantress", "Next": "n3" },
+      {
+        "Id": "n3", "Speaker": "merchant",
+        "Choices": [
+          {},
+          {}
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "council_desert",
+    "Title": "Under the glass",
+    "Trigger": { "Kind": "StageCleared", "Id": "desert-03" },
+    "Speakers": [
+      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" },
+      { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" },
+      { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
+      { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" },
+      { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" }
+    ],
+    "Nodes": [
+      { "Id": "n1", "Speaker": "merchant", "Next": "n2" },
+      { "Id": "n2", "Speaker": "aetherist", "Next": "n3" },
+      { "Id": "n3", "Speaker": "smith", "Next": "n4" },
+      { "Id": "n4", "Speaker": "alchemist", "Next": "n5" },
+      {
+        "Id": "n5", "Speaker": "innkeeper",
+        "Choices": [
+          {},
+          {}
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "council_desert2",
+    "Title": "The deep shard",
+    "Trigger": { "Kind": "StageCleared", "Id": "desert-05" },
+    "Speakers": [
+      { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" },
+      { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
+      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+    ],
+    "Nodes": [
+      { "Id": "n1", "Speaker": "alchemist", "Next": "n2" },
+      { "Id": "n2", "Speaker": "smith", "Next": "n3" },
+      {
+        "Id": "n3", "Speaker": "merchant",
+        "Choices": [
+          {},
+          {}
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "council_greenvalley2",
+    "Title": "The holds' engine",
+    "Trigger": { "Kind": "StageCleared", "Id": "greenvalley-05" },
+    "Speakers": [
+      { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
+      { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" },
+      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+    ],
+    "Nodes": [
+      { "Id": "n1", "Speaker": "smith", "Next": "n2" },
+      { "Id": "n2", "Speaker": "innkeeper", "Next": "n3" },
+      {
+        "Id": "n3", "Speaker": "merchant",
+        "Choices": [
+          {},
+          {}
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "council_lanternroad",
+    "Title": "Two lamps lit",
+    "Trigger": { "Kind": "StageCleared", "Id": "lanternroad-03" },
+    "Speakers": [
+      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" },
+      { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
+      { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" },
+      { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" }
+    ],
+    "Nodes": [
+      { "Id": "n1", "Speaker": "merchant", "Next": "n2" },
+      { "Id": "n2", "Speaker": "smith", "Next": "n3" },
+      { "Id": "n3", "Speaker": "alchemist", "Next": "n4" },
+      {
+        "Id": "n4", "Speaker": "innkeeper",
+        "Choices": [
+          {},
+          {}
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "council_still",
+    "Title": "The clocks stop",
+    "Trigger": { "Kind": "StageCleared", "Id": "still-03" },
+    "Speakers": [
+      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" },
+      { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" },
+      { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
+      { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" },
+      { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" }
+    ],
+    "Nodes": [
+      { "Id": "n1", "Speaker": "merchant", "Next": "n2" },
+      { "Id": "n2", "Speaker": "innkeeper", "Next": "n3" },
+      { "Id": "n3", "Speaker": "smith", "Next": "n4" },
+      { "Id": "n4", "Speaker": "enchantress", "Next": "n5" },
+      {
+        "Id": "n5", "Speaker": "aetherist",
+        "Choices": [
+          {},
+          {}
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "council_swamp",
+    "Title": "The engine room",
+    "Trigger": { "Kind": "StageCleared", "Id": "swamp-03" },
+    "Speakers": [
+      { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" },
+      { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
+      { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" },
+      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+    ],
+    "Nodes": [
+      { "Id": "n1", "Speaker": "enchantress", "Next": "n2" },
+      { "Id": "n2", "Speaker": "smith", "Next": "n3" },
+      { "Id": "n3", "Speaker": "aetherist", "Next": "n4" },
+      { "Id": "n4", "Speaker": "enchantress", "Next": "n5" },
+      {
+        "Id": "n5", "Speaker": "merchant",
+        "Choices": [
+          {},
+          {}
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "council_swamp2",
+    "Title": "The sunk Ark",
+    "Trigger": { "Kind": "StageCleared", "Id": "swamp-05" },
+    "Speakers": [
+      { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" },
+      { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" },
+      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+    ],
+    "Nodes": [
+      { "Id": "n1", "Speaker": "enchantress", "Next": "n2" },
+      { "Id": "n2", "Speaker": "aetherist", "Next": "n3" },
+      {
+        "Id": "n3", "Speaker": "merchant",
+        "Choices": [
+          {},
+          {}
+        ]
+      }
+    ]
+  },
+  {
     "Id": "recruit_ronin_greenvalley",
     "Title": "A wounded ronin",
     "Trigger": { "Kind": "Recruit", "Id": "ronin" },

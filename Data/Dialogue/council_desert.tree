@@ -1,0 +1,29 @@
+dialogue council_desert
+title: Under the glass
+trigger: StageCleared desert-03
+speaker merchant - name='Lantern Merchant' portrait=courier
+speaker aetherist - name=Manasmith portrait=aetherist-00
+speaker smith - name=Blacksmith portrait=tinkerer
+speaker alchemist - name=Alchemist portrait=alchemist
+speaker innkeeper - name=Innkeeper portrait=pandagirl
+
+node n1 merchant
+  Three. The days-left column is still smudge.
+  -> n2
+
+node n2 aetherist
+  Three taps. Halcyon built taps once and called them Anchors.
+  -> n3
+
+node n3 smith
+  It's a wall.
+  -> n4
+
+node n4 alchemist
+  Then why does it point somewhere? Walls don't point.
+  -> n5
+
+node n5 innkeeper
+  Three engines, three opinions, one pot. Sit.
+  * Three. Not the last.
+  * Argue on the road. We're moving.

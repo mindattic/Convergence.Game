@@ -1,0 +1,24 @@
+dialogue council_cave
+title: Under the arches
+trigger: StageCleared cave-03
+speaker aetherist - name=Manasmith portrait=aetherist-00
+speaker alchemist - name=Alchemist portrait=alchemist
+speaker smith - name=Blacksmith portrait=tinkerer
+speaker merchant - name='Lantern Merchant' portrait=courier
+
+node n1 aetherist
+  The arch drew. These engines will too. More taps.
+  -> n2
+
+node n2 alchemist
+  Taps pull it closer. A beacon chooses where. Same pull, different aim.
+  -> n3
+
+node n3 smith
+  Or it pushes. Can't tell a push from a pull with your eyes shut.
+  -> n4
+
+node n4 merchant
+  Five. Nobody's quit walking. I check every night.
+  * Five. Keep checking.
+  * Sleep. All of you.
