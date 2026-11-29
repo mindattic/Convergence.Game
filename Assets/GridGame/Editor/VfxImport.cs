@@ -5,11 +5,11 @@ using Newtonsoft.Json;
 using UnityEditor;
 using UnityEngine;
 
-namespace GridGame.EditorTools
+namespace Convergence.EditorTools
 {
     /// <summary>
     /// GG-T269: one-time preparation of the effect prefabs imported from GridGame2026 into Resources/Vfx
-    /// (Unity -batchmode -executeMethod GridGame.EditorTools.VfxImport.Prepare). Strips the old project's
+    /// (Unity -batchmode -executeMethod Convergence.EditorTools.VfxImport.Prepare). Strips the old project's
     /// scripts and audio (cues come from vfx.json), makes every ParticleSystem scale with its transform,
     /// moves URP-only materials onto the built-in legacy particle shaders, and measures each effect
     /// (duration, loop, extent) into tools/vfx-measure.json for authoring vfx.json.

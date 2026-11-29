@@ -17,7 +17,7 @@ param(
     [switch]$SkipProse
 )
 & "$PSScriptRoot/prose-sync.ps1" -Skip:$SkipProse
-# The Unity-side pre-build hook (GridGameBuild.SyncProse) sees this and does not pull a second time.
+# The Unity-side pre-build hook (ConvergenceBuild.SyncProse) sees this and does not pull a second time.
 $env:GG_PROSE_SYNCED = "1"
 
 if ($Target -eq "Android" -and -not $Dev) {
@@ -37,14 +37,14 @@ if ($Target -eq "Android" -and -not $Dev) {
     }
 }
 
-# GridGameBuild.BuildIOS reads this (the Unity command line doesn't carry -Dev).
+# ConvergenceBuild.BuildIOS reads this (the Unity command line doesn't carry -Dev).
 if ($Target -eq "iOS") { $env:GG_IOS_DEV = if ($Dev) { "1" } else { "" } }
 
 $method = switch ($Target) {
-    "Android" { if ($Dev) { "GridGame.EditorTools.GridGameBuild.BuildAndroid" } else { "GridGame.EditorTools.GridGameBuild.BuildAndroidRelease" } }
-    "iOS" { "GridGame.EditorTools.GridGameBuild.BuildIOS" }
-    "WebGL" { "GridGame.EditorTools.GridGameBuild.BuildWebGL" }
-    "Windows" { if ($Release) { "GridGame.EditorTools.GridGameBuild.BuildWindowsRelease" } else { "GridGame.EditorTools.GridGameBuild.BuildWindowsDev" } }
+    "Android" { if ($Dev) { "Convergence.EditorTools.ConvergenceBuild.BuildAndroid" } else { "Convergence.EditorTools.ConvergenceBuild.BuildAndroidRelease" } }
+    "iOS" { "Convergence.EditorTools.ConvergenceBuild.BuildIOS" }
+    "WebGL" { "Convergence.EditorTools.ConvergenceBuild.BuildWebGL" }
+    "Windows" { if ($Release) { "Convergence.EditorTools.ConvergenceBuild.BuildWindowsRelease" } else { "Convergence.EditorTools.ConvergenceBuild.BuildWindowsDev" } }
 }
 & "$PSScriptRoot/unity.ps1" -Method $method -Log "build-$Target"
 exit $LASTEXITCODE

@@ -1,6 +1,6 @@
 {
-  "name": "GridGame.Editor",
-  "rootNamespace": "GridGame.EditorTools",
+  "name": "Convergence.Editor",
+  "rootNamespace": "Convergence.EditorTools",
   "references": ["Convergence.Core", "Convergence.Meta", "Convergence.App"],
   "includePlatforms": ["Editor"],
   "excludePlatforms": [],

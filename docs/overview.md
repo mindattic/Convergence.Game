@@ -155,7 +155,7 @@ python tools/check_kit_icons.py # verify no hero kit has two abilities with the 
 | Content | `Assets/GridGame/Resources/Content` | 15 JSON files: every class, ability, buff, item, recipe, drop table, stage, campaign theme, trap and caravan upgrade. |
 | App | `Assets/GridGame/App` | Unity presentation. One empty scene; `GameApp` builds everything in code with UI Toolkit and `Theme.uss`. |
 | Automation | `Assets/GridGame/App/Automation` | Development-build HTTP endpoint for scripted play, input injection, screenshots and layout audits. |
-| Build | `Assets/GridGame/Editor/GridGameBuild.cs` | Batchmode build and compile-check entry points used by `tools/unity.ps1`. |
+| Build | `Assets/GridGame/Editor/ConvergenceBuild.cs` | Batchmode build and compile-check entry points used by `tools/unity.ps1`. |
 
 No prefabs, no hand-built scenes, no Inspector wiring.
 

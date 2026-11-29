@@ -1,7 +1,7 @@
 using UnityEditor;
 using UnityEngine;
 
-namespace GridGame.EditorTools
+namespace Convergence.EditorTools
 {
     /// <summary>
     /// GG-T719 (GG-T713): import settings for the baked actor thumbnails under Resources/Thumbs (tools/make_thumbs.py).

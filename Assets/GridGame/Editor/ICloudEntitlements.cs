@@ -4,7 +4,7 @@ using UnityEditor;
 using UnityEditor.Callbacks;
 using UnityEditor.iOS.Xcode;
 
-namespace GridGame.EditorTools
+namespace Convergence.EditorTools
 {
     /// <summary>
     /// Cloud save on iOS (§15.2, GG-T609): turns on the iCloud capability with key-value storage in the exported Xcode

@@ -100,7 +100,7 @@ GG-T1147.
 ## Continuation (GG-T1147, 2026-11-25)
 
 A second fresh profile (Warden, Barbarian, Cleric) on a dev player rebuilt from this checkout with
-`tools/unity.ps1 -Method GridGame.EditorTools.GridGameBuild.BuildWindowsDev` (batch mode, no editor open; it overwrote
+`tools/unity.ps1 -Method Convergence.EditorTools.ConvergenceBuild.BuildWindowsDev` (batch mode, no editor open; it overwrote
 `Build/Windows`, and the working tree carried other agents' uncommitted edits). It has the HeroTimeline turn modes and
 the Board tab. The tutorial battle was not played by coach: `call autoplay on=1` won it (the GG-T1146 loss does not
 reproduce under autoplay), so tutorial lessons were not re-checked. Played through the real UI: title, New Game, party

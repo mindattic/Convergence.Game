@@ -1,6 +1,6 @@
 // Browser smoke test for the WebGL build: boots the game in Chromium, walks title → new game → camp,
 // reloads the page and checks the save survived (IndexedDB). Screenshots → artifacts/webgl/.
-// Menu buttons are tapped by name, so it needs a development WebGL build (GridGameBuild.BuildWebGL -dev; GG-T1783).
+// Menu buttons are tapped by name, so it needs a development WebGL build (ConvergenceBuild.BuildWebGL -dev; GG-T1783).
 //   python -m http.server 8099 --directory Build/WebGL   (in another shell)
 //   node tools/webcheck.mjs [url]
 import { chromium } from "playwright";

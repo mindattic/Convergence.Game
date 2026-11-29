@@ -7,7 +7,7 @@ window.StoreReadiness = {
       "area": "Android",
       "item": "Android App Bundle (.aab)",
       "status": "done",
-      "evidence": "`GridGameBuild.BuildAndroidRelease` writes `Build/AndroidRelease/GridGame.aab` (IL2CPP, release, native symbols in the bundle); RELEASE_CHECKLIST gate 2; GG-T1513 wraps it in the one-command release with its gates",
+      "evidence": "`ConvergenceBuild.BuildAndroidRelease` writes `Build/AndroidRelease/GridGame.aab` (IL2CPP, release, native symbols in the bundle); RELEASE_CHECKLIST gate 2; GG-T1513 wraps it in the one-command release with its gates",
       "gaps": [
         "GG-T1513"
       ],
@@ -203,7 +203,7 @@ window.StoreReadiness = {
       "area": "Android",
       "item": "Adaptive icon",
       "status": "done",
-      "evidence": "GG-T486 (closed): `GridGameBuild.ApplyAppIcons` fills every legacy, round and adaptive slot from `Assets/GridGame/AppIcon/`",
+      "evidence": "GG-T486 (closed): `ConvergenceBuild.ApplyAppIcons` fills every legacy, round and adaptive slot from `Assets/GridGame/AppIcon/`",
       "gaps": [],
       "recheck": []
     },
@@ -235,7 +235,7 @@ window.StoreReadiness = {
       "area": "iOS",
       "item": "Bundle id `com.mindattic.gridgame`",
       "status": "done",
-      "evidence": "`GridGameBuild.IosBundleId` (= `AndroidPackage`), set by `BuildIOS`",
+      "evidence": "`ConvergenceBuild.IosBundleId` (= `AndroidPackage`), set by `BuildIOS`",
       "gaps": [],
       "recheck": []
     },
@@ -567,7 +567,7 @@ window.StoreReadiness = {
       "area": "Shared",
       "item": "Versioning",
       "status": "partial",
-      "evidence": "`version.txt` = `1` becomes `bundleVersion`; build numbers are the commit count (`GridGameBuild.AndroidVersionCode`, iOS `buildNumber`); no semantic version or release notes",
+      "evidence": "`version.txt` = `1` becomes `bundleVersion`; build numbers are the commit count (`ConvergenceBuild.AndroidVersionCode`, iOS `buildNumber`); no semantic version or release notes",
       "gaps": [
         "GG-T1512"
       ],
@@ -605,7 +605,7 @@ window.StoreReadiness = {
       "area": "Shared",
       "item": "Stale `Editor/GaidenBuild.cs` duplicate",
       "status": "missing",
-      "evidence": "`Assets/GridGame/Editor/GaidenBuild.cs` still exists beside `GridGameBuild.cs` (a second AssetPostprocessor and Prose pre-build hook)",
+      "evidence": "`Assets/GridGame/Editor/GaidenBuild.cs` still exists beside `ConvergenceBuild.cs` (a second AssetPostprocessor and Prose pre-build hook)",
       "gaps": [
         "GG-T1511"
       ],

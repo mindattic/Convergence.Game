@@ -95,5 +95,5 @@ rocks, while still being the same disintegrating-mass particles.
   shed mass is one continuous trailing tail of small shards, not periodic rocks.
 - Each engine's own RNG decides the positions, sizes and spins, so expect the same counts and the same look, not
   the same pixels.
-- Unity re-renders it with `tools/unity.ps1 -Method GridGame.EditorTools.GridGameBuild.SomnolithShot` (needs
+- Unity re-renders it with `tools/unity.ps1 -Method Convergence.EditorTools.ConvergenceBuild.SomnolithShot` (needs
   graphics, not `-nographics`). The log prints the live counts.

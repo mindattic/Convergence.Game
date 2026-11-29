@@ -15,7 +15,7 @@ Today: 52 rows, 12 missing, 19 partial, 11 owner, 10 done.
 
 | # | Item | Status | Evidence | Gap ticket | Re-check after |
 |---|---|---|---|---|---|
-| A1 | Android App Bundle (.aab) | **done** | `GridGameBuild.BuildAndroidRelease` writes `Build/AndroidRelease/GridGame.aab` (IL2CPP, release, native symbols in the bundle); RELEASE_CHECKLIST gate 2; GG-T1513 wraps it in the one-command release with its gates | GG-T1513 | - |
+| A1 | Android App Bundle (.aab) | **done** | `ConvergenceBuild.BuildAndroidRelease` writes `Build/AndroidRelease/GridGame.aab` (IL2CPP, release, native symbols in the bundle); RELEASE_CHECKLIST gate 2; GG-T1513 wraps it in the one-command release with its gates | GG-T1513 | - |
 | A2 | Target API level | **partial** | `BuildAndroidRelease` sets `targetSdkVersion = AndroidApiLevelAuto` (highest SDK installed; `ProjectSettings.asset` `AndroidTargetSdkVersion: 0`); nothing logs the resolved level or fails below Play's requirement; API 36 expected for new apps and updates from 31 Aug 2026; GG-T1515 adds the gate and confirms the number on Google's page | GG-T1515 | - |
 | A3 | Minimum SDK 31 (Android 12) | **done** | `BuildAndroidRelease` sets `AndroidApiLevel31`; only the dev APK keeps 26 for the emulator | - | - |
 | A4 | ARM64 only | **done** | `BuildAndroidRelease` sets `targetArchitectures = ARM64` (the dev APK adds x86_64); GG-T1516 verifies the built bundle carries only arm64-v8a libraries | GG-T1516 | - |
@@ -31,7 +31,7 @@ Today: 52 rows, 12 missing, 19 partial, 11 owner, 10 done.
 | A14 | Listing copy (name, short and full description) | **partial** | `docs/STORE_LISTING.md` has the copy and measured limits; the name is chosen: Convergence: Fall of Somnolith (GG-T2195) | GG-T1523, GG-T573, GG-T1530 | GG-T1258, GG-T1270, GG-T1289 |
 | A15 | Internal and closed testing (12 testers x 14 days) | **owner** | Nothing uploaded yet; new personal developer accounts must run a closed test with 12+ opted-in testers for 14 days before applying for production | GG-T1526, GG-T1527, GG-T1123 | - |
 | A16 | Android 12+ system splash | **missing** | Unity's splash is off (`EnsureScene`: `SplashScreen.show = false`), so the OS shows its default splash on every cold start | GG-T1519 | - |
-| A17 | Adaptive icon | **done** | GG-T486 (closed): `GridGameBuild.ApplyAppIcons` fills every legacy, round and adaptive slot from `Assets/GridGame/AppIcon/` | - | - |
+| A17 | Adaptive icon | **done** | GG-T486 (closed): `ConvergenceBuild.ApplyAppIcons` fills every legacy, round and adaptive slot from `Assets/GridGame/AppIcon/` | - | - |
 | A18 | Upload from the command line | **missing** | Uploads are manual through Play Console | GG-T1514, GG-T1528 | - |
 | A19 | Production rollout | **owner** | Waits on A15 and production access | GG-T1531 | - |
 
@@ -39,7 +39,7 @@ Today: 52 rows, 12 missing, 19 partial, 11 owner, 10 done.
 
 | # | Item | Status | Evidence | Gap ticket | Re-check after |
 |---|---|---|---|---|---|
-| I1 | Bundle id `com.mindattic.gridgame` | **done** | `GridGameBuild.IosBundleId` (= `AndroidPackage`), set by `BuildIOS` | - | - |
+| I1 | Bundle id `com.mindattic.gridgame` | **done** | `ConvergenceBuild.IosBundleId` (= `AndroidPackage`), set by `BuildIOS` | - | - |
 | I2 | Signing and provisioning | **owner** | `BuildIOS` turns on automatic signing for `GG_IOS_TEAM_ID` when set (RELEASE_BUILD 'iOS'); needs an Apple Developer account and a Mac | GG-T1535, GG-T479 | - |
 | I3 | App Store Connect record, Paid Apps agreement | **owner** | No App ID or app record yet | GG-T1537, GG-T1536 | - |
 | I4 | App Privacy labels | **missing** | `docs/legal/app-privacy-labels.md` does not exist yet | GG-T1540, GG-T1539 | GG-T1289 |
@@ -71,10 +71,10 @@ Today: 52 rows, 12 missing, 19 partial, 11 owner, 10 done.
 | S9 | App size | **done** | RELEASE_BUILD 'Size budget' (GG-T499): 163 MB of Play's 200 MB compressed download (`bundletool get-size total`); GG-T1513 turns it into a gate that fails over 190 MB | GG-T1513 | GG-T1289 |
 | S10 | Icons and splash per platform | **partial** | Android icons done (A17); Android 12 splash (A16), iOS icon (I11) and launch screen (I12) open | GG-T1519, GG-T1533 | - |
 | S11 | Offline behaviour and interruptions | **partial** | The game plays offline; boot, Shard Store, cloud-save offer/Restore and Play Games sign-in are not audited with no network or a captive portal | GG-T1549 | GG-T1258 |
-| S12 | Versioning | **partial** | `version.txt` = `1` becomes `bundleVersion`; build numbers are the commit count (`GridGameBuild.AndroidVersionCode`, iOS `buildNumber`); no semantic version or release notes | GG-T1512 | - |
+| S12 | Versioning | **partial** | `version.txt` = `1` becomes `bundleVersion`; build numbers are the commit count (`ConvergenceBuild.AndroidVersionCode`, iOS `buildNumber`); no semantic version or release notes | GG-T1512 | - |
 | S13 | Release pipeline | **partial** | `tools/build.ps1` builds each platform; no one-command release with gates and no scripted upload | GG-T1513, GG-T1514 | - |
 | S14 | Support contact | **missing** | `docs/STORE_LISTING.md` 7b: support email, support URL and privacy contact are 'owner to supply'; no About section in Settings | GG-T1541, GG-T1542, GG-T1543 | GG-T1258 |
-| S15 | Stale `Editor/GaidenBuild.cs` duplicate | **missing** | `Assets/GridGame/Editor/GaidenBuild.cs` still exists beside `GridGameBuild.cs` (a second AssetPostprocessor and Prose pre-build hook) | GG-T1511 | - |
+| S15 | Stale `Editor/GaidenBuild.cs` duplicate | **missing** | `Assets/GridGame/Editor/GaidenBuild.cs` still exists beside `ConvergenceBuild.cs` (a second AssetPostprocessor and Prose pre-build hook) | GG-T1511 | - |
 | S16 | Game name | **owner** | Working titles GridGame/Gaiden in the listing, app name and docs | GG-T573 | - |
 | S17 | Story text published from Prose | **owner** | The slice's crawls, descriptions and barks wait for the owner's approval in Prose | GG-T1520 | GG-T1270 |
 

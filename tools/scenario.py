@@ -71,7 +71,7 @@ def ensure_build(build):
         return
     print("building the Windows dev player ...", flush=True)
     r = subprocess.run(["powershell", "-NoProfile", "-File", os.path.join(ROOT, "tools", "unity.ps1"),
-                        "-Method", "GridGame.EditorTools.GridGameBuild.BuildWindowsDev"])
+                        "-Method", "Convergence.EditorTools.ConvergenceBuild.BuildWindowsDev"])
     if r.returncode:
         sys.exit(f"build failed ({r.returncode})")
 

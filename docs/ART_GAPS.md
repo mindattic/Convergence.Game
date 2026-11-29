@@ -22,7 +22,7 @@ postgame. Each class gets the first stage whose waves field it. Bosses are the r
 targets. Byte-identical portraits come from an MD5 pass.
 
 Rerun: `python -I tools/art_gaps.py [--json out.json]`. It prints a summary; `--json` writes the full report. The app
-icon is not in the script: it is set by `GridGameBuild.ApplyAppIcons` (GG-T486).
+icon is not in the script: it is set by `ConvergenceBuild.ApplyAppIcons` (GG-T486).
 
 ## Counts
 
@@ -245,7 +245,7 @@ so it draws as the mannequin in battle, on the inspect card, in the Bestiary and
 ## 4. Optional: a painted app icon
 
 The shipped icon (GG-T486) is the Somnolith and the Moon on a night sky, made by `GridGame.Studio/tools/make_app_icon.py`
-into `Assets/GridGame/AppIcon/` and set on every build by `GridGameBuild.ApplyAppIcons`. For a painted replacement,
+into `Assets/GridGame/AppIcon/` and set on every build by `ConvergenceBuild.ApplyAppIcons`. For a painted replacement,
 generate at 1024×1024 or larger with the subject in the centre 66% (Android adaptive foreground):
 `square app icon, a stylized white porcelain knight's helm split by a crimson pincer of two blades, huge pale moon
 behind, bold readable silhouette, painterly anime style, deep indigo background, centered, no text --ar 1:1 --niji 5`

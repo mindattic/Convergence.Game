@@ -5,7 +5,7 @@ using UnityEditor;
 using UnityEditor.Android;
 using UnityEngine;
 
-namespace GridGame.EditorTools
+namespace Convergence.EditorTools
 {
     /// <summary>
     /// GG-T1519: the Android 12+ system splash (shown on every cold start; Unity's own splash is off) gets the boot
@@ -17,12 +17,12 @@ namespace GridGame.EditorTools
 
         public void OnPostGenerateGradleAndroidProject(string path)
         {
-            GridGameBuild.ApplyAndroidSplash(path);
-            GridGameBuild.ApplyAndroidLabel(path);
+            ConvergenceBuild.ApplyAndroidSplash(path);
+            ConvergenceBuild.ApplyAndroidLabel(path);
         }
     }
 
-    public static partial class GridGameBuild
+    public static partial class ConvergenceBuild
     {
         public const string SplashIconSource = AppIconFolder + "app-icon-adaptive-fore-432-00.png";
         public const string SplashIconName = "gg_splash_icon";

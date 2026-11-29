@@ -1,7 +1,7 @@
 # Release builds (GG-T478, GG-T479)
 
 How to produce the store builds. Everything runs from the command line through `tools/build.ps1`, which drives Unity
-in batchmode through `Assets/GridGame/Editor/GridGameBuild.cs`. The Unity Editor must be closed while it runs.
+in batchmode through `Assets/GridGame/Editor/ConvergenceBuild.cs`. The Unity Editor must be closed while it runs.
 What still stands between these builds and the stores: [release/StoreReadiness.md](release/StoreReadiness.md).
 
 | Command | Output | What it is |
@@ -25,7 +25,7 @@ codename, and for now it is still Unity's `productName`. Where each name shows:
 |---|---|---|
 | Store name field (Play, App Store) | Convergence: Fall of Somnolith (30, the limit) | entered by hand from [STORE_LISTING.md](STORE_LISTING.md) |
 | Title screen, credits, About | CONVERGENCE wordmark over "Fall of Somnolith"; the full title in credits and About | `GameApp.Series` / `Subtitle` / `Title` |
-| Android launcher label | Convergence | `GridGameBuild.ApplyAndroidLabel` rewrites `app_name` in the generated Gradle project |
+| Android launcher label | Convergence | `ConvergenceBuild.ApplyAndroidLabel` rewrites `app_name` in the generated Gradle project |
 | iOS home-screen name | Convergence | `ICloudEntitlements.SetDisplayName` writes `CFBundleDisplayName` into the exported Info.plist |
 | Windows window title, WebGL page title | GridGame | `productName` (dev/test targets only) |
 | Windows exe, `.aab`/`.apk` file names | GridGame | the build paths above, not `productName` |
@@ -81,7 +81,7 @@ $t = "C:\Program Files\Unity\Hub\Editor\6000.4.3f1\Editor\Data\PlaybackEngines\A
 ```
 
 The first bundle (2026-11-20) was 547 MB (545 MB download): Unity's automatic Android format had left the 81 JPEG
-backdrops as raw RGB24, 13.5 MB each. `GridGameImport` (`Assets/GridGame/Editor/GridGameBuild.cs`) now gives Android its own
+backdrops as raw RGB24, 13.5 MB each. `GridGameImport` (`Assets/GridGame/Editor/ConvergenceBuild.cs`) now gives Android its own
 explicit settings, and Standalone/iOS/WebGL keep the defaults:
 
 | Asset (Android only) | Setting | Compressed in the bundle |
@@ -110,7 +110,7 @@ once and commit the rewritten `.meta` files (they record the Android override) w
 
 **System splash (GG-T1519).** Android 12+ shows its own splash on every cold start (Unity's splash is off). Every
 Android build runs `GridGameAndroidSplash` (`Assets/GridGame/Editor/GridGameAndroidSplash.cs`), which calls
-`GridGameBuild.ApplyAndroidSplash` on the generated `unityLibrary`: it copies
+`ConvergenceBuild.ApplyAndroidSplash` on the generated `unityLibrary`: it copies
 `Assets/GridGame/AppIcon/app-icon-adaptive-fore-432-00.png` to `res/drawable-nodpi/gg_splash_icon.png`, points
 `windowSplashScreenAnimatedIcon` in `res/values-v31/styles.xml` at it, and writes the Player splash background
 colour (`m_SplashScreenBackgroundColor`, #1F1F20, the in-game boot colour) into `staticSplashScreenBackgroundColor`
@@ -309,16 +309,16 @@ What a release build does today, and what is still the owner's call:
 ## iOS (GG-T479; the Xcode steps need a Mac and an Apple account, the owner)
 
 **The export (any machine, Windows included).** `pwsh tools/build.ps1 -Platform iOS` (or the Editor menu **GridGame >
-Export iOS Xcode Project**) runs `GridGameBuild.BuildIOS` and writes an **Xcode project folder**, `Build/iOS`
+Export iOS Xcode Project**) runs `ConvergenceBuild.BuildIOS` and writes an **Xcode project folder**, `Build/iOS`
 (`Unity-iPhone.xcodeproj` inside). Windows can export it (the iOSSupport module is installed with Unity 6000.4.3f1);
 only Xcode on a Mac can compile, sign, archive and upload it. What the export sets:
 
 | Setting | Value | Why |
 |---|---|---|
-| Bundle id | `com.mindattic.gridgame` (`GridGameBuild.IosBundleId`, the same as the Play package) | the App Store Connect record must match |
+| Bundle id | `com.mindattic.gridgame` (`ConvergenceBuild.IosBundleId`, the same as the Play package) | the App Store Connect record must match |
 | Scripting backend | IL2CPP, "optimize speed" code generation | iOS's only backend; ARM64 is the only iOS architecture |
 | Devices | iPhone only (`targetDevice` set to iPhone only by the build) | GG-T724: iPads would only letterbox |
-| Minimum iOS | **17.0** (`GridGameBuild.IosMinimumVersion`) | GG-T724, BIBLE §26.3: iPhone 13 (A15) and newer flagships |
+| Minimum iOS | **17.0** (`ConvergenceBuild.IosMinimumVersion`) | GG-T724, BIBLE §26.3: iPhone 13 (A15) and newer flagships |
 | Orientation | portrait, full screen, status bar hidden | the stage is portrait-only |
 | Version | `CFBundleShortVersionString` = `version.txt`; `CFBundleVersion` (build number) = the commit count, like the Play version code | App Store Connect refuses an upload whose build number isn't higher than the last one for that version; `GG_IOS_BUILD_NUMBER=<n>` forces one (shallow clones stop the build, as on Android) |
 | Signing | automatic signing for `GG_IOS_TEAM_ID` when that environment variable is set; otherwise none (pick the team in Xcode) | the team id is not a secret, but the build puts the project's own signing settings and build number back afterwards so `ProjectSettings.asset` never records a team |
