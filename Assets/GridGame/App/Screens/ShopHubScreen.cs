@@ -8,47 +8,32 @@ using UnityEngine.UIElements;
 namespace GridGame.App
 {
     /// <summary>
-    /// The Shop (GG-T1637): the nav Shop tab's one page, with the Merchant, the Shard Store and the Offers as tabs. The
-    /// Merchant and the Shard Store are hosted, not copied: one instance of each lives as long as the hub, so carts, the
-    /// exchange amount and the purchase status survive a tab switch. The Merchant's tab is locked until he joins.
+    /// The Shop (GG-T1637): the Shard Store and the Offers as tabs. The Shard Store is hosted, not copied: one instance
+    /// lives as long as the hub, so the exchange amount and the purchase status survive a tab switch. The Merchant left
+    /// for his own vendor screen (<see cref="MerchantPage"/>, GG-T2223); this page is where the Shop goes until he joins.
     /// </summary>
     public sealed class ShopHubScreen : HubPage
     {
-        private const int MerchantTab = 0, ShardsTab = 1, OffersTab = 2;
-        private static readonly string[] TabNames = { "Merchant", ShardText.Plural, "Offers" };
+        private const int ShardsTab = 0, OffersTab = 1;
+        private static readonly string[] TabNames = { ShardText.Plural, "Offers" };
 
-        internal readonly ShopScreen Merchant = new ShopScreen();
         internal readonly DiamondStoreScreen Shards = new DiamondStoreScreen();
-        private int tab = -1;
+        private int tab = ShardsTab;
 
         /// <summary>The Shop opened on its Shard Store tab: the Camp's currency strip goes here (GG-T1963).</summary>
         internal static ShopHubScreen OnShards() => new ShopHubScreen { tab = ShardsTab };
 
         public override string Id => "shop-hub";
         protected override string Title => "Shop";
-        protected override string Backdrop => tab == MerchantTab ? base.Backdrop : "cityruins";
-        protected override string Npc => tab == MerchantTab ? CampNpcs.Merchant : null;
-        protected override string TipStation => tab == MerchantTab ? Merchant.Id : tab == ShardsTab ? Shards.Id : Id;
+        protected override string Backdrop => "cityruins";
+        protected override string TipStation => tab == ShardsTab ? Shards.Id : Id;
         protected override Action ShardsTap => tab == ShardsTab ? null : () => Pick(ShardsTab);
-
-        private bool MerchantOpen => CampUnlocks.NpcOpen(S, CampNpcs.Merchant);
-
-        protected override void Build(VisualElement root)
-        {
-            if (tab < 0 || (tab == MerchantTab && !MerchantOpen)) tab = MerchantOpen ? MerchantTab : ShardsTab;
-            base.Build(root);
-        }
 
         protected override void BuildBody(VisualElement body)
         {
-            Ui.Tabs(TabNames, tab, Pick, body, i => i == MerchantTab && !MerchantOpen,
-                _ => App.Toast(CampUnlocks.JoinHint(C, CampNpcs.Merchant)));
-            switch (tab)
-            {
-                case MerchantTab: Merchant.BuildAsTab(this, body); break;
-                case ShardsTab: Shards.BuildAsTab(this, body); break;
-                default: BuildOffers(body); break;
-            }
+            Ui.Tabs(TabNames, tab, Pick, body);
+            if (tab == ShardsTab) Shards.BuildAsTab(this, body);
+            else BuildOffers(body);
         }
 
         private void Pick(int i)
@@ -174,7 +159,7 @@ namespace GridGame.App
         public override void Tick(float dt)
         {
             base.Tick(dt);
-            if (tab != MerchantTab) Shards.Tick(dt);
+            Shards.Tick(dt);
         }
     }
 }

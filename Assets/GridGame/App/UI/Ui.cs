@@ -357,7 +357,7 @@ namespace GridGame.App
                 case StageSelectScreen _: case StageConfirmScreen _: return CampMenu.Campaign;
                 case HeroScreen _: case ItemsScreen _: case RespecScreen _: return CampMenu.Heroes; // Status, Abilities, Party; the bag and the respec are the hero's own gear and talents
                 case SummonScreen _: case SummonHistoryScreen _: case MercenaryScreen _: return CampMenu.Summon;
-                case ShopHubScreen _: case ShopScreen _: case DiamondStoreScreen _: return CampMenu.Shop;
+                case ShopHubScreen _: case MerchantPage _: case ShopScreen _: case DiamondStoreScreen _: return CampMenu.Shop;
                 default: return NavBadges.Home;
             }
         }
@@ -371,8 +371,9 @@ namespace GridGame.App
         }
 
         /// <summary>The page a Camp destination (a <see cref="CampMenu"/> id) opens, shared by the nav tabs and the hub's
-        /// tiles and group menus: Heroes opens Abilities while a skill waits to be trained, else Status; Shop opens the Shop
-        /// hub (GG-T1637). Null for a destination that is an action rather than a page (Inn, New Game+,
+        /// tiles and group menus: Heroes opens Abilities while a skill waits to be trained, else Status; Shop opens the
+        /// Merchant's vendor screen once he has joined (GG-T2223), else the Shop hub (GG-T1637). Null for a destination
+        /// that is an action rather than a page (Inn, New Game+,
         /// Save &amp; Quit) or an unknown id.</summary>
         internal static GameScreen NavDestination(SaveData s, string id)
         {
@@ -387,7 +388,7 @@ namespace GridGame.App
                     var gear = AutoEquip.FirstNew(GameApp.I.Content, s);
                     return gear != null ? new EquipScreen(gear.Value.Hero.ClassId) : (GameScreen)new StatusScreen(lead);
                 case CampMenu.Summon: return !CampUnlocks.SummonOpen(s) && Mercenaries.Open(s) ? new MercenaryScreen() : (GameScreen)new SummonScreen();
-                case CampMenu.Shop: return new ShopHubScreen();
+                case CampMenu.Shop: return CampUnlocks.NpcOpen(s, CampNpcs.Merchant) ? new MerchantPage() : (GameScreen)new ShopHubScreen();
                 case CampMenu.Diamonds: return new DiamondStoreScreen();
                 case CampMenu.Respec: return new RespecScreen();
                 case CampMenu.Mercenaries: return new MercenaryScreen();

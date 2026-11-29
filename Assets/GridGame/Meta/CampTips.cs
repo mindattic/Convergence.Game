@@ -27,7 +27,7 @@ namespace GridGame.Meta
         public static readonly IReadOnlyList<CampTip> All = new[]
         {
             new CampTip { Station = "shop", Title = "The Merchant",
-                Text = "Spend your first battle gold on Healing Potions: tap + to add some, then Buy. The Sell tab turns spare drops back into gold.",
+                Text = "Spend your first battle gold on Healing Potions: tap + to add some, then Buy. Sell, on the Merchant's menu, turns spare drops back into gold.",
                 Target = "cart-plus-healing_potion_basic" },
             new CampTip { Station = "blacksmith", Title = "The Blacksmith",
                 Text = "Gear wears down in battle. Tap a worn piece to mend it before it shatters.",

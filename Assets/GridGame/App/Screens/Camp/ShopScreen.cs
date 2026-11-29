@@ -10,37 +10,44 @@ using UnityEngine.UIElements;
 
 namespace GridGame.App
 {
+    /// <summary>The Merchant's Buy or Sell list, opened from his vendor menu (<see cref="MerchantPage"/>, GG-T2223).</summary>
     public sealed class ShopScreen : HubPage
     {
-        private int tab;
+        /// <summary>The Bargain shelf's place in <see cref="buyCategory"/>: the first of Buy's sections (§3.1).</summary>
+        private const int BargainShelf = -2;
+        private readonly bool selling;
         private string bargainSelected;
         private int buyCategory = -1;
         private readonly Dictionary<string, int> buyCart = new Dictionary<string, int>();
         private readonly Dictionary<string, int> sellCart = new Dictionary<string, int>();
         private ScrollView cartScroll;
         private float keepScroll;
-        public override string Id => "shop";
-        protected override string Title => "Merchant";
-        protected override string Npc => CampNpcs.Merchant;
+
+        public ShopScreen(bool selling = false) { this.selling = selling; }
+
+        public override string Id => selling ? "shop-sell" : "shop";
+        protected override string Title => selling ? "Sell" : "Buy";
 
         protected override void BuildBody(VisualElement body)
         {
-            Ui.Tabs(new[] { "Buy", "Sell", "Bargain" }, tab, i => { tab = i; bargainSelected = null; Refresh(); }, body);
-            if (tab == 2) { BuildBargain(body); return; }
-            bool selling = tab == 1;
             // GG-T538 (§25.0.10): the shelf grows with progress; a fresh Merchant shows the first stock tier only.
             var items = selling ? Shop.Sellable(C, S) : Shop.Stock(C, S).Where(i => Features.Offers(i.Id)).ToList();
             if (!selling)
             {
-                // GG-T1161 (§25.1): one category at a time (about 110 rows in one list was a wall); the first non-empty one opens.
+                // GG-T1161 (§25.1): one category at a time (about 110 rows in one list was a wall); the first non-empty one
+                // opens. GG-T2223: the Bargain shelf is the first section, ahead of the stock.
                 var cats = items.Select(Shop.SectionOf).Distinct().OrderBy(c => c).ToList();
-                if (cats.Count > 0)
+                if (buyCategory != BargainShelf && !cats.Contains(buyCategory)) buyCategory = cats.Count > 0 ? cats[0] : BargainShelf;
+                var names = new[] { "Bargain" }.Concat(cats.Select(c => Shop.Sections[c])).ToArray();
+                Ui.Tabs(names, buyCategory == BargainShelf ? 0 : cats.IndexOf(buyCategory) + 1, i =>
                 {
-                    if (!cats.Contains(buyCategory)) buyCategory = cats[0];
-                    var catTabs = Ui.Tabs(cats.Select(c => Shop.Sections[c]).ToArray(), cats.IndexOf(buyCategory), i => { buyCategory = cats[i]; keepScroll = 0f; Refresh(); }, body);
-                    Ui.Margin(catTabs, top: Space.S24);
-                    items = items.Where(i => Shop.SectionOf(i) == buyCategory).ToList();
-                }
+                    buyCategory = i == 0 ? BargainShelf : cats[i - 1];
+                    bargainSelected = null;
+                    keepScroll = 0f;
+                    Refresh();
+                }, body);
+                if (buyCategory == BargainShelf) { BuildBargain(body); return; }
+                items = items.Where(i => Shop.SectionOf(i) == buyCategory).ToList();
             }
             var list = Ui.ListPanel(body, null, out cartScroll);
             // A −/+ tap rebuilds the page: keep the list where the player had scrolled it, not back at the top.
@@ -120,7 +127,7 @@ namespace GridGame.App
             Refresh();
         }
 
-        // ── "Used / Bargain" shelf: rotating worn weapons/armor at a discount (US-246) ──
+        // ── "Used / Bargain" shelf, Buy's first section: rotating worn weapons/armor at a discount (US-246) ──
 
         private void BuildBargain(VisualElement body)
         {
