@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T681: the ordinary Moon as a real 3D body, a stage layer like the Somnolith. It shares the Somnolith's render path

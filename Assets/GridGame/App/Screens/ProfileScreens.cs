@@ -6,7 +6,7 @@ using Unity.Shared.Core;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     // ─────────────────────────────────────────────────────────────────────────────
     // Player profiles (bible §15.4, GG-T99) — GridGame2026's ProfileSelect / ProfileCreate, built in code.

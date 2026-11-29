@@ -9,7 +9,7 @@ using Convergence.Core.Rules;
 using Convergence.Meta;
 using UnityEngine;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T1205: the stage load. The router runs <see cref="Prepare"/> behind its fade before the battle is first mounted

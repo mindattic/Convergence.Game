@@ -15,7 +15,7 @@ using MindAttic.Telemetry.Unity;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// The battle. Layout follows the bible HUD rows (§9.0): top bar (hamburger · stage and wave · gold) · timeline ·

@@ -8,7 +8,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>The Hero screen's Status tab (§25.0, GG-T435): the per-hero character sheet that was the Status screen.</summary>
     internal sealed class StatusTab : HeroTab

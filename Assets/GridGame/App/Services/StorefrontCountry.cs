@@ -8,7 +8,7 @@ using UnityEngine.Scripting;
 using UnityEngine.Purchasing;
 #endif
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// The storefront country for <see cref="LootBoxPolicy.Country"/> (BIBLE §25.10.4, GG-T1635). A <c>-storefront XX</c>

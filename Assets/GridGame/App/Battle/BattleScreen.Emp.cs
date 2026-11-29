@@ -2,7 +2,7 @@ using System.Collections;
 using Convergence.Core.Battle;
 using UnityEngine;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>EMP Pulse on the board (§7, GG-T879): a crackle of static, then three cyan rings ripple out from the picked
     /// tile across the 3x3 it covers while sparks jitter along their edge, before the jams ("Jammed!"/"Interrupted!"), the

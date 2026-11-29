@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// The bounty skull (§22.4, GG-T431): a dark red roundel with a white ☠ (the glyph the trap marks already use, so it is

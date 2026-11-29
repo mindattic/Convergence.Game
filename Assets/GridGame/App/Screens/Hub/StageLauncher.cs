@@ -8,7 +8,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>The one way into a battle: plays a chapter crawl that is still due (§27, GG-T386: one after every fifth
     /// stage, normally on the way back from its results), then any pending story-beat dialogue (§27.1), then the stage.</summary>

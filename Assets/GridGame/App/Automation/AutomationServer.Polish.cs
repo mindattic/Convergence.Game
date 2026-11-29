@@ -5,7 +5,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App.Automation
+namespace Convergence.App.Automation
 {
     /// <summary>
     /// The Polish Standard's in-engine checks (GG-T251, docs/POLISH.md): per-rule tallies (subjects checked/failed)

@@ -6,7 +6,7 @@ using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 using UnityEngine;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>Three save slots as JSON files (atomic write via temp + replace, with the previous write kept as a
     /// rolling backup that loads automatically when the slot file is bad, GG-T482) in one folder: the active player

@@ -6,7 +6,7 @@ using UnityEngine.AdaptivePerformance;
 using System.Runtime.InteropServices;
 #endif
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T1548: while a phone reports thermal throttling, the frame cap drops to <see cref="HotFrameCap"/> and the

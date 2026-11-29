@@ -8,7 +8,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>Modal confirm dialog on the overlay layer, built on the kit's modal (<see cref="Ui.Modal"/>).</summary>
     public static class Confirm

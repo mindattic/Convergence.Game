@@ -1,6 +1,6 @@
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T1330: About — the studio, the version and build, the copyright line, then rows opening the Privacy policy and

@@ -5,7 +5,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// Settings → Windows (GG-T407; owner 2026-11-17: "make the gradient totally editable just like the FF and chrono

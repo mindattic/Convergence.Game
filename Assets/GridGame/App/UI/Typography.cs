@@ -1,6 +1,6 @@
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>The one shared paragraph rule (POL-A2/A5/A6, GG-T273): wrapped text long enough to be a paragraph is body
     /// text — at least body size, and no wider than about 60 characters (≈ 30 em at a ~0.5 em average glyph advance).</summary>

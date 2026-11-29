@@ -7,7 +7,7 @@ using MindAttic.Telemetry.Unity;
 using Newtonsoft.Json;
 using UnityEngine;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T484: every unhandled exception, in every build, is written to the device's own error log

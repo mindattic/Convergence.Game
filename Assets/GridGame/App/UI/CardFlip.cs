@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T1071: the one flip rule for anything that turns about its vertical (Y) axis on a flat UI: a timeline diamond

@@ -2,7 +2,7 @@ using System.Collections;
 using Convergence.Core.Battle;
 using UnityEngine;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     public sealed partial class BattleScreen
     {

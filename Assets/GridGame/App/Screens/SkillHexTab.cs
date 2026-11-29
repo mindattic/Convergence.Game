@@ -5,7 +5,7 @@ using Convergence.Core.Rules;
 using Convergence.Meta;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     // ─────────────────────────────────────────────────────────────────────────────
     // Board: the hero's skill hexagon (GG-T1056)

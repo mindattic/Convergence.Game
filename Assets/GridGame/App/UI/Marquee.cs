@@ -4,7 +4,7 @@ using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T271 / GG-T305 — the one marquee every single-line text shares (buttons, tabs, menu rows, names, chips, badges,

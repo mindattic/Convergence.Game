@@ -8,7 +8,7 @@ using Convergence.Meta;
 using Newtonsoft.Json.Linq;
 using UnityEngine;
 
-namespace GridGame.App.Dev
+namespace Convergence.App.Dev
 {
     /// <summary>
     /// GG-T1801: puts a built scenario on screen. The save goes on slot -1 (Persist never writes it), the Hub is shown,

@@ -5,7 +5,7 @@ using Newtonsoft.Json.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App.Dev
+namespace Convergence.App.Dev
 {
     /// <summary>
     /// GG-T1939: owner walkthrough notes. With Developer options on, a corner Note button (and the battle pause menu's Note row)

@@ -6,7 +6,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T925: the Codex, the in-game Lore / Encyclopedia (GG-T922) a player reads to catch up. One tab per

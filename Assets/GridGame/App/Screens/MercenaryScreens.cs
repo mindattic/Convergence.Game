@@ -5,7 +5,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     // ── Mercenaries board (GG-T233, §25.10.1) ────────────────────────────────────
 

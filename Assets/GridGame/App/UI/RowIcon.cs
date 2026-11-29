@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// What a tappable thing is (GG-T712/GG-T714, owner 2026-11-23: "every item or place or selectable must be prefixed with

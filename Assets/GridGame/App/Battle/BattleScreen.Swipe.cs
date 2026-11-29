@@ -2,7 +2,7 @@ using System.Collections;
 using Convergence.Core.Battle;
 using UnityEngine;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>Swipe Boon on the board (§7, GG-T866): a quick gold swipe arcs from the Thief into the foe and back, carrying
     /// a bead in the stolen boon's own colour, with a whoosh out and a pickup chime on the catch, and a "Stolen &lt;Boon&gt;!"

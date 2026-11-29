@@ -4,7 +4,7 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using UnityEngine;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T1204 (GG-T1202): every texture one stage needs, worked out before it starts: the party's portraits, figures,

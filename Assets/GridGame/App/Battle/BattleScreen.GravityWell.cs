@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Convergence.Core.Battle;
 using UnityEngine;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>Gravity Well on the board (§7, GG-T883): a low thrum, then a violet vortex opens on the picked tile -
     /// rings collapsing inward while motes spiral down into it from the edge of its reach - before each caught foe's

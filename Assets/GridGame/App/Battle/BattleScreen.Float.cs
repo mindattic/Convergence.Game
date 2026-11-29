@@ -4,7 +4,7 @@ using Convergence.Core.Battle;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>Float on the board (§7, GG-T872, the Drifter's spell): an airy whoosh over a soft chime, then pale sky-blue
     /// updraft rings widen under the picked unit while motes rise past it, and the unit lifts off its tile and bobs on the

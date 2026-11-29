@@ -1,3 +1,4 @@
+using Convergence.App;
 using NUnit.Framework;
 
 namespace GridGame.App.Tests

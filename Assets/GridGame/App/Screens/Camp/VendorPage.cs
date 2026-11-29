@@ -5,7 +5,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// The shared vendor screen (GG-T2222, docs/DESIGN_SYSTEM.md §3.1): the station's backdrop, the keeper's full portrait

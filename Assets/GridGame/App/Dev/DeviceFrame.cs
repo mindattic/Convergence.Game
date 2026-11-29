@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App.Dev
+namespace Convergence.App.Dev
 {
     /// <summary>
     /// GG-T2119: the emulated phone's camera cutout (Dynamic Island, notch or punch-hole) and rounded screen corners, drawn

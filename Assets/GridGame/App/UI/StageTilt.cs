@@ -2,7 +2,7 @@ using Convergence.Core.Content;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T682: how far the device is tilted away from however it is being held, for the layered stage's parallax

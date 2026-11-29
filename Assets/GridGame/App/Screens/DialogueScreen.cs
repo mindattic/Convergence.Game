@@ -7,7 +7,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// A conversation (§27.1, GG-T117, GG-T225, DESIGN_SYSTEM §3.2): the speakers take the left and right of the one

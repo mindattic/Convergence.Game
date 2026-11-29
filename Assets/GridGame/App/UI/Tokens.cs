@@ -2,7 +2,7 @@ using System;
 using Convergence.Core.Content;
 using UnityEngine;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// The design tokens (GG-T250, docs/POLISH.md POL-A1/B1/B4/C1/E1/E2). Every color, type size, spacing step,

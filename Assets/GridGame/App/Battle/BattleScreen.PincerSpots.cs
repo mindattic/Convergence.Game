@@ -4,7 +4,7 @@ using Convergence.Core.Battle;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T1945 (UX review §6.3, §9.0): pincer spots. While a hero is selected and the clock is frozen, every empty tile it

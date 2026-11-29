@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.App.Dev;
+using Convergence.App.Dev;
 using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
@@ -12,7 +12,7 @@ using MindAttic.Telemetry.Unity;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     public sealed partial class BattleScreen
     {

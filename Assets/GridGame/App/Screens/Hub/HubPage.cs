@@ -8,7 +8,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>Base for hub sub-screens: background art, header with back + gold, body column.</summary>
     public abstract class HubPage : GameScreen

@@ -5,7 +5,7 @@ using Convergence.Core.Content;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// Region rules (GG-T359, BIBLE §14.20), the view half: the opening banner per rule, painted tiles and telegraphed

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T1330: the studio's legal links, in one place for the About screen (and the store listing to match). The URLs

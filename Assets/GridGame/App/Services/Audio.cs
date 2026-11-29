@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using Convergence.Core.Content;
 using UnityEngine;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>Music + SFX by key. Every battle event maps to a cue (bible §12.0: every event gets a sound).</summary>
     public sealed class Audio : MonoBehaviour

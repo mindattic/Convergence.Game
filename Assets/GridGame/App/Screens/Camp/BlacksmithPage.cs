@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using Convergence.Core.Content;
 using Convergence.Meta;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// The Blacksmith on the shared vendor screen (GG-T2224, docs/DESIGN_SYSTEM.md §3.1): Forge, Repair, Talk, Exit over

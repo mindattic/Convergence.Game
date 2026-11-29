@@ -5,7 +5,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// Text whose bracketed keywords are tap tooltips (GG-T300, owner: "anything in brackets is a tap tooltip"):

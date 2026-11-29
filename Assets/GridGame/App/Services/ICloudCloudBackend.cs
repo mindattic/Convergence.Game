@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 using Convergence.Meta;
 using UnityEngine;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// iCloud cloud save (§15.2, GG-T609): the iCloud key-value store (NSUbiquitousKeyValueStore) through the small native

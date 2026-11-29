@@ -6,7 +6,7 @@ using UnityEngine.Profiling;
 using UnityEngine.Rendering;
 using UnityEngine.UIElements;
 
-namespace GridGame.App.Dev
+namespace Convergence.App.Dev
 {
     /// <summary>
     /// GG-T2101: the BIBLE §30 budget, measured. Samples every frame's time, the GC allocation in it, texture memory and the

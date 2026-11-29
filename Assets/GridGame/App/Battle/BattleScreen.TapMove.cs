@@ -5,7 +5,7 @@ using Convergence.Core.Rules;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T1977 (accessibility I1, WCAG 2.5.7): tap-to-move, the alternative to dragging. With a hero selected, a tap on an

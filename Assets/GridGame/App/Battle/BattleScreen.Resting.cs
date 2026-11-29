@@ -4,7 +4,7 @@ using Convergence.Core.Battle;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T1954 (UX review #12): the recovery tray at the timeline's right end, collapsed to one "+N resting" kit chip.

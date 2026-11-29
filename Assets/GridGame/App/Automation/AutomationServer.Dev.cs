@@ -16,7 +16,7 @@ using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App.Automation
+namespace Convergence.App.Automation
 {
     /// <summary>Test-only cheat routes: scenarios, gear, items, levels, stages, bonds, and in-battle dev and demo hooks.</summary>
     public sealed partial class AutomationServer

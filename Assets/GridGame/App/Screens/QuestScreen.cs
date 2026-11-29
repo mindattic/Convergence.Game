@@ -3,7 +3,7 @@ using Convergence.Core.Content;
 using Convergence.Meta;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>The quest journal (§22.11, GG-T237): quests ready to hand in, under way, heard of, still to ask about,
     /// and done. Optional side quests — separate from the bounty board and never in the campaign's way.</summary>

@@ -1,7 +1,7 @@
 using Unity.Shared.Core;
 using UnityEngine;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     // GG-T205: GridGame doesn't read its sound settings from Unity.Shared profiles yet (that migration is
     // GG-T99, separate and out of scope here); this is the narrow slice that still lets a CLI or agent

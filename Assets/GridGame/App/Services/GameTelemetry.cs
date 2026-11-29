@@ -5,7 +5,7 @@ using MindAttic.Telemetry;
 using MindAttic.Telemetry.Unity;
 using UnityEngine;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T548: where a MindAttic.Telemetry session may write, per platform. <see cref="TelemetryUnity.Begin"/> writes to

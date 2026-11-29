@@ -6,7 +6,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// One hero at a time: portrait slam, an XP bar that ticks through every level crossed, then stat

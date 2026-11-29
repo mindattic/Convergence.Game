@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App.Dev
+namespace Convergence.App.Dev
 {
     /// <summary>
     /// GG-T1938: the in-app Developer gate, separate from <see cref="CommandLine.DebugOptionsAllowed"/> (launch flags) so the

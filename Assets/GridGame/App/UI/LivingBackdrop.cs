@@ -3,7 +3,7 @@ using Convergence.Core.Content;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// The staged, living backdrop (GG-T576; owner: "the Somnolith needs to be the same in every picture ... a living

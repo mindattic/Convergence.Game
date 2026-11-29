@@ -5,7 +5,7 @@ using Convergence.Core.Battle;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>Mid-battle recruitment on the board (§25.11.1, GG-T132): a neutral recruitable stands apart in an amber
     /// TALK frame; tap it with a hero beside it to talk. Unmet terms: it says what it wants (no time passes). Met: it

@@ -4,7 +4,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// The first-use lesson for a Camp station (GG-T173; coach marks since GG-T539): a blocking popup naming the station's

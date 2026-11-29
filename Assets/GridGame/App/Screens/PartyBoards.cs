@@ -3,7 +3,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     // ─────────────────────────────────────────────────────────────────────────────
     // Party builds: each hero's battle bar and a tap-through to its board (GG-T1044, GG-T1891)

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T1648: Settings > How to play > Play a drill. One row per campaign.json Tutorial drill; a row replaces this

@@ -240,7 +240,7 @@ GridGame (min SDK 26); BlueStacks 5 (Android 9) can. Run one emulator at a time.
    `diamonds_2500` "2,500 Aetherite Shards"; description "Mana Shards for GridGame: a random summon, an
    instant Rested refill or a lucky craft." Use the same titles on App Store Connect.
 
-**Play Billing Library (GG-T1517).** Play requires Billing Library 8 or newer for new apps and updates (version 7 ran out its extension on 1 Nov 2026; check the Play Console deprecation page for the current date). `com.unity.purchasing` 5.4.4 bundles **9.0.0** (`Plugins/UnityPurchasing/Android/IAPResolver/IAPAndroidDependencies.cs`, `com.android.billingclient:billing:9.0.0`), so no package upgrade is needed; re-check the bundled version on every Unity IAP bump. `GG_IAP` is defined by `GridGame.App.asmdef`'s `versionDefines` whenever `com.unity.purchasing` >= 5.0.0 is installed, in every build including the Android release, not by Player Settings.
+**Play Billing Library (GG-T1517).** Play requires Billing Library 8 or newer for new apps and updates (version 7 ran out its extension on 1 Nov 2026; check the Play Console deprecation page for the current date). `com.unity.purchasing` 5.4.4 bundles **9.0.0** (`Plugins/UnityPurchasing/Android/IAPResolver/IAPAndroidDependencies.cs`, `com.android.billingclient:billing:9.0.0`), so no package upgrade is needed; re-check the bundled version on every Unity IAP bump. `GG_IAP` is defined by `Convergence.App.asmdef`'s `versionDefines` whenever `com.unity.purchasing` >= 5.0.0 is installed, in every build including the Android release, not by Player Settings.
 
 **One-command release (GG-T1513).** `pwsh tools/release.ps1` runs `release_lint`, the release AAB build, a bundletool `get-size total` gate (fails over 190 MB of Play's 200 MB), `tools/check_aab.py`, the target-SDK log check and `tools/release_notes.py`, then writes `Build/AndroidRelease/release.json` (version, buildNumber, sizes, sha256, notes) and tags `v<version>+<build>` locally. `-DryRun` skips the build and the tag.
 
@@ -270,7 +270,7 @@ define in an Android player). Turning it on needs, in order:
    `com.google.play.games` package from github.com/playgameservices/play-games-plugin-for-unity) to
    `Packages/manifest.json`; write the id into the plugin's Android setup (`GooglePlayGames/.../GameInfo.cs` and
    `Assets/Plugins/Android/GooglePlayGamesManifest.androidlib`, which the plugin's setup step generates from the id —
-   do it from a script, not the Editor window); add the plugin's runtime assembly to `GridGame.App.asmdef`
+   do it from a script, not the Editor window); add the plugin's runtime assembly to `Convergence.App.asmdef`
    `references`; add `GG_PLAY_GAMES` to the Android scripting define symbols in `ProjectSettings/ProjectSettings.asset`;
    then build the Android bundle and confirm `PlayGamesCloudBackend` compiles against the installed plugin version
    (it was written against the v11 `ISavedGameClient` API without the package present).

@@ -6,12 +6,12 @@ using GooglePlayGames.BasicApi.SavedGame;
 using Convergence.Meta;
 using UnityEngine;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// Play Games Services Saved Games (§15.2, GG-T608), through the Google Play Games plugin for Unity (v11+, Play Games
     /// v2 SDK: sign-in is automatic at launch). Compiled only into an Android player with the <c>GG_PLAY_GAMES</c> define,
-    /// which is set together with installing the plugin package and adding its assembly to GridGame.App.asmdef — see
+    /// which is set together with installing the plugin package and adding its assembly to Convergence.App.asmdef — see
     /// docs/RELEASE_BUILD.md "Cloud save". The plugin delivers Saved Games callbacks on the game thread.
     /// Conflicts between two devices' unsynced writes resolve to the longer play time (the most progress), the same rule
     /// that makes a newer cloud copy an offer rather than a silent overwrite.

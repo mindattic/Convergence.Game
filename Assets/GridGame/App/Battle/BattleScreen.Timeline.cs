@@ -7,7 +7,7 @@ using Convergence.Core.Content;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// The timeline (GG-T287, Resonance-style, BIBLE §2): one track with a small diamond every second, icons flowing

@@ -3,7 +3,7 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using UnityEngine;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// The tech gremlin's Sabotage on the board (GG-T948, the view half of GG-T903, BIBLE §14.23): a crackling spark of

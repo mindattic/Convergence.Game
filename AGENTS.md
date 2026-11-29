@@ -53,7 +53,7 @@ open and adds a screenshot to a preview set. Say in one line what was set up. On
   `abilities:spells/fire` by breadcrumb names, `info`; add more in `ScenarioLander.Openers`).
 
 ## Owner walkthrough notes
-With Developer options on (`GridGame.App.Dev.DevOptions.Enabled`), the game shows a small Note button in the top-left corner and a
+With Developer options on (`Convergence.App.Dev.DevOptions.Enabled`), the game shows a small Note button in the top-left corner and a
 Note row in the battle pause menu. It captures a screenshot, takes a comment and saves
 `persistentDataPath/feedback/<timestamp>/shot.png` + `note.json` (comment, screen, battle stage/wave/units, build, device, time).
 `python tools/import_feedback.py [--dir <path>] [--dry-run]` files each new note as a GridGame.Unity fix ticket (part-of GG-T1937,

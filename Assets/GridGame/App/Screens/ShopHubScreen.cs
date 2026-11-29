@@ -5,7 +5,7 @@ using Convergence.Core.Content;
 using Convergence.Meta;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// The Shop (GG-T1637): the Shard Store and the Offers as tabs. The Shard Store is hosted, not copied: one instance

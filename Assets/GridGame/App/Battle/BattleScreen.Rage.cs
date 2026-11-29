@@ -6,7 +6,7 @@ using Convergence.Core.Content;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// Minotaur rage on the board (§14.18, GG-T898; owner: "a minotaur goes rage, steam comes out of their 'ears' from

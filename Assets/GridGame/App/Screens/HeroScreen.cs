@@ -4,7 +4,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     // ─────────────────────────────────────────────────────────────────────────────
     // Heroes: one tabbed screen for Status / Equip / Abilities (+ Talents) / Party (§25.0, GG-T435)

@@ -5,7 +5,7 @@ using Convergence.Core.Content;
 using Convergence.Meta;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// Camp lessons that start on the Camp menu itself (GG-T539): a vendor who just joined the caravan (the join table in

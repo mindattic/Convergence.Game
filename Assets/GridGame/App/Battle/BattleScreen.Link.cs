@@ -2,7 +2,7 @@ using System.Collections;
 using Convergence.Core.Battle;
 using UnityEngine;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>Curse Link on the board (§8.1, GG-T873): a violet tether snakes out between the two Linked foes when the
     /// hex lands, and every echo runs a pulse down it from the struck foe to its partner with an "Echo" callout over the

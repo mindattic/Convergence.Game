@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T706: the blue mystic fog that fills the out-of-bounds area around a letterboxed stage (bible §26.3). A screen

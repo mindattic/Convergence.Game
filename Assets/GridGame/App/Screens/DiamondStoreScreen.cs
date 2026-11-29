@@ -3,7 +3,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>Which real-money store this build talks to (§25.18.1, GG-T455), and the way into the Diamond Store from any
     /// "not enough Diamonds" moment.</summary>

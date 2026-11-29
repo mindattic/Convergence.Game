@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T1804: the full-art preview. Heroes are drawn as their thumbnail everywhere outside the story and reveals; tapping

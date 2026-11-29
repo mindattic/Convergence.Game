@@ -3,7 +3,7 @@ using Convergence.Core.Battle;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>Pole Vault on the board (§7, GG-T868): the Lancer crouches, plants the spear on the tile it clears and
     /// arcs high over the unit there (a whoosh on take-off, a "Vault" callout, the token swelling at the top of the jump

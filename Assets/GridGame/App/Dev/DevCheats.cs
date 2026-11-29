@@ -8,7 +8,7 @@ using MindAttic.Telemetry;
 using MindAttic.Telemetry.Unity;
 using UnityEngine;
 
-namespace GridGame.App.Dev
+namespace Convergence.App.Dev
 {
     /// <summary>
     /// GG-T1938: the dev automation's save cheats (devstage, devxp, devgive, devequipall, newgame npcs=1) as plain calls, so

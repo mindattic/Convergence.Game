@@ -8,7 +8,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>The Summon history (§25.10.3, GG-T1430): the save's last <see cref="Gacha.HistoryKeep"/> banner pulls,
     /// newest first, each a card (<c>summon-history-{i}</c>) with the hero, what the pull gave, when, on which banner and

@@ -3,7 +3,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T305 (owner: "perfect text wrapping on all things (hyphenated or word wrap as an option), and one-line things

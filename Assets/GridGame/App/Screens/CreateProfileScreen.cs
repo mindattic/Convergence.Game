@@ -3,7 +3,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// Create Profile (bible §15.4, GG-T1344, GG-T1957): one step in the menu kit. The Commander's name, prefilled with

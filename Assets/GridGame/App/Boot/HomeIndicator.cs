@@ -2,7 +2,7 @@
 using System.Runtime.InteropServices;
 #endif
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T2121: the iPhone home indicator auto-hides in battle (a drag on the board's bottom row stays clear of it) and

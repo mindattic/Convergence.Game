@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// How a <see cref="Shapes"/> shape looks (GG-T735): body thickness, outline thickness, arrowhead size and dash pattern,

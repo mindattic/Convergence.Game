@@ -4,7 +4,7 @@ using Convergence.Meta;
 using MindAttic.Telemetry.Unity;
 using UnityEngine;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T59: per-encounter telemetry. While a telemetry session is open (editor / development builds), every

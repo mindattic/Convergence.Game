@@ -16,7 +16,7 @@ using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App.Automation
+namespace Convergence.App.Automation
 {
     /// <summary>
     /// Development-build-only remote control so the game can be played and inspected by a script:

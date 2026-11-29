@@ -1,6 +1,6 @@
 {
-  "name": "GridGame.App",
-  "rootNamespace": "GridGame.App",
+  "name": "Convergence.App",
+  "rootNamespace": "Convergence.App",
   "references": ["Convergence.Core", "Convergence.Meta", "Unity.InputSystem", "MindAttic.Media.Capture.Unity", "MindAttic.Telemetry.Unity", "Unity.Shared.Core", "Unity.Purchasing", "Unity.Purchasing.Stores"],
   "includePlatforms": [],
   "excludePlatforms": [],

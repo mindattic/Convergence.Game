@@ -2,7 +2,7 @@ using System.Collections;
 using Convergence.Core.Battle;
 using UnityEngine;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// The combo (GG-T851, BIBLE §1.2.8) off the board (GG-T1828, §9.0): no meter frame or contributor chips. It plays

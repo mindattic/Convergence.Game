@@ -5,7 +5,7 @@ using Convergence.Core.Rules;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     // ─────────────────────────────────────────────────────────────────────────────
     // Skill hexagon board view (GG-T1055)

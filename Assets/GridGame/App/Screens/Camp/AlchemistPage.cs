@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using Convergence.Core.Content;
 using Convergence.Meta;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// The Alchemist on the shared vendor screen (GG-T2225, docs/DESIGN_SYSTEM.md §3.1): Brew, Talk, Exit over his portrait.

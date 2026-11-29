@@ -15,7 +15,7 @@ using MindAttic.Telemetry.Unity;
 using Newtonsoft.Json;
 using UnityEngine;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T58: endless capture. Under `-demo -endless` with MindAttic.Media.Capture running (`-capture-config path.json`),

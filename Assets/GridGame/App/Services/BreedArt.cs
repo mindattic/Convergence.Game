@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using Convergence.Core.Content;
 using UnityEngine;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T1774 (docs/research/sprite-recolor.md §8): a creature breed's art, baked once per (art file, breed). The art's

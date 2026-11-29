@@ -494,7 +494,7 @@ namespace GridGame.EditorTools
             int code = 1;
             try
             {
-                var rt = GridGame.App.SomnolithRig.RenderNow(20f, 1f / 30f, Color.black);
+                var rt = Convergence.App.SomnolithRig.RenderNow(20f, 1f / 30f, Color.black);
                 if (rt == null) Debug.LogError("[Build] Somnolith model or shader missing");
                 else
                 {
@@ -525,7 +525,7 @@ namespace GridGame.EditorTools
             int code = 1;
             try
             {
-                var rt = GridGame.App.MoonRig.RenderNow(0f, Color.black);
+                var rt = Convergence.App.MoonRig.RenderNow(0f, Color.black);
                 if (rt == null) Debug.LogError("[Build] Moon shader missing");
                 else
                 {

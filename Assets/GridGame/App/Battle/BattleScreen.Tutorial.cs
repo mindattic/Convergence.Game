@@ -11,7 +11,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// The guided first battle (US-331, expanded 2026-10-11 — owner: "there needs to be a full tutorial with

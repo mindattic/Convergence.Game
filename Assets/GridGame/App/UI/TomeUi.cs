@@ -5,7 +5,7 @@ using Convergence.Core.Rules;
 using Convergence.Meta;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// Learnable-passive rewards on screen (§25.6.4, GG-T301): a Tome's taught passive as its generated sentence (terms

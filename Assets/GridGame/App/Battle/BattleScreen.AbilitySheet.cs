@@ -7,7 +7,7 @@ using Convergence.Core.Rules;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T1914 (§9.0, owner 2026-11-28): the Abilities button and the sheet it opens. The sheet slides up over the dimmed,

@@ -6,7 +6,7 @@ using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using Convergence.Meta;
 
-namespace GridGame.App.Dev
+namespace Convergence.App.Dev
 {
     public enum ScenarioKind { Battle, Screen, Camp }
 

@@ -16,7 +16,7 @@ using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App.Automation
+namespace Convergence.App.Automation
 {
     /// <summary>Pointer and text input routes: taps, clicks, drags, presses, typing, picking, scrolling and waiting for idle.</summary>
     public sealed partial class AutomationServer

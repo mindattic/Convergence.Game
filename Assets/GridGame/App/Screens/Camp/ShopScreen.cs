@@ -8,7 +8,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>The Merchant's Buy or Sell list, opened from his vendor menu (<see cref="MerchantPage"/>, GG-T2223).</summary>
     public sealed class ShopScreen : HubPage

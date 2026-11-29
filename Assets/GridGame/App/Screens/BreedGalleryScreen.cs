@@ -3,7 +3,7 @@ using Convergence.Core.Content;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T1798, test-only (automation <c>devbreeds</c>): every enemy class whose art has a breed mask, one row each, one

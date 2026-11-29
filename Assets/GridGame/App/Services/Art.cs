@@ -4,7 +4,7 @@ using Convergence.Core.Content;
 using Convergence.Meta;
 using UnityEngine;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>How long a cached texture lives (GG-T1203): <see cref="Art.BeginScope"/> tags every load made under it,
     /// <see cref="Art.ReleaseScope"/> drops them. Ordered most durable first.</summary>

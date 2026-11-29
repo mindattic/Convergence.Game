@@ -7,7 +7,7 @@ using Convergence.Core.Content;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// Action cut-ins (owner direction 2026-10-11: "portrait slides … should be action packed just like the board that

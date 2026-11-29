@@ -1,9 +1,9 @@
 using System;
-using GridGame.App.Dev;
+using Convergence.App.Dev;
 using Convergence.Core.Battle;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T1938: the pause menu's Developer cheats, shown only while Settings &gt; Developer &gt; Cheats is on. Kill all enemies

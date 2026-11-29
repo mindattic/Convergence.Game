@@ -7,7 +7,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>GG-T2023: one hero's Talk sheet, opened from their Talk row when they have bond scenes: their Talk topic,
     /// then their open scenes, then the locked ones (their Trust scenes and the pair scenes they're in) with the tier each

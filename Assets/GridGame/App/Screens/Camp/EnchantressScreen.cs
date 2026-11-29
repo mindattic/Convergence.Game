@@ -8,7 +8,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>The Enchantress's station: the Enchant recipes that used to be the Alchemist's second tab. Every
     /// enchant is Master tier and she has no ladder of her own to climb, so her recipes still unlock with the

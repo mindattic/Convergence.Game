@@ -59,13 +59,13 @@ namespace GridGame.EditorTools
         }
 
         /// <summary>
-        /// GG-T2195: the launcher label is the series name (<see cref="GridGame.App.GameApp.Series"/>), not productName,
+        /// GG-T2195: the launcher label is the series name (<see cref="Convergence.App.GameApp.Series"/>), not productName,
         /// which stays "GridGame" because on Windows it names the save folder. Rewrites app_name in the launcher and
         /// unityLibrary modules' res/values/strings.xml, whichever exist.
         /// </summary>
         public static void ApplyAndroidLabel(string libraryPath)
         {
-            string label = SecurityElement.Escape(GridGame.App.GameApp.Series);
+            string label = SecurityElement.Escape(Convergence.App.GameApp.Series);
             int written = 0;
             foreach (var module in new[] { libraryPath, Path.Combine(libraryPath, "..", "launcher") })
                 if (RewriteXml(Path.Combine(module, "src", "main", "res", "values", "strings.xml"),

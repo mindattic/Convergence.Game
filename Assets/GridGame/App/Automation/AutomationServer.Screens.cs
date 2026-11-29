@@ -16,7 +16,7 @@ using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App.Automation
+namespace Convergence.App.Automation
 {
     /// <summary>Navigation and app routes: back, home, new game, launch, goto, settings, profiles, safe area, device frame, window size, quit.</summary>
     public sealed partial class AutomationServer

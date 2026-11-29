@@ -8,7 +8,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>The Hero screen's Party tab (§25.5, GG-T435): the active party first, then the reserve, then the party's
     /// cohesion pairs (GG-T1970). Every hero is a card; tap to select it, tap again to swap it in or out.</summary>

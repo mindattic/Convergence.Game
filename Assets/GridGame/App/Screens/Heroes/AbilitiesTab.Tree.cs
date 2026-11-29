@@ -6,7 +6,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// The per-hero Abilities tree editor (GG-T1917, GG-T2159): this hero's battle Abilities sheet, out of battle, in a sheet.

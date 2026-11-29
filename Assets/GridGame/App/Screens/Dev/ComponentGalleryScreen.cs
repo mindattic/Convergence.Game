@@ -4,7 +4,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T2049, dev-only (Settings &gt; Developer, <c>-start components</c>): every kit component (docs/DESIGN_SYSTEM.md §3,

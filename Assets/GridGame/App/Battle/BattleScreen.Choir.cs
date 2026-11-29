@@ -5,7 +5,7 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using UnityEngine;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// The Choir's rune circle on the board (GG-T939, BIBLE §14.17; the rules are GG-T902's BattleRunner.Choir): a rune is

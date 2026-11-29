@@ -3,7 +3,7 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using UnityEngine;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>Substitution on the board (§7, GG-T862, the White Ninja): the blow that would have felled the ninja meets a
     /// log instead. A "Substitution!" callout and a puff of white smoke where the ninja stood, a log drops there with a

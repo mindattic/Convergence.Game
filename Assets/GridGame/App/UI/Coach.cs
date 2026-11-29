@@ -5,7 +5,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>One coach mark (GG-T539): what to box, what the player must do there, and when it is done.</summary>
     public sealed class CoachStep

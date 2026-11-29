@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T846 (BIBLE §14.23, Shapes §11.6): the vector dressing on a painted region tile. The party's own hidden mark

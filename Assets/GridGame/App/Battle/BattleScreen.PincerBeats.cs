@@ -6,7 +6,7 @@ using Convergence.Core.Content;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T836 (battle feel, GG-T823): the pincer beat sequencer, keyed on <see cref="PincerPhaseEvent"/>. A pincer plays

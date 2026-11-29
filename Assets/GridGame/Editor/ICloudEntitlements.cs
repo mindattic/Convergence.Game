@@ -44,9 +44,9 @@ namespace GridGame.EditorTools
             var plistPath = Path.Combine(pathToBuiltProject, "Info.plist");
             var plist = new PlistDocument();
             plist.ReadFromFile(plistPath);
-            plist.root.SetString("CFBundleDisplayName", GridGame.App.GameApp.Series);
+            plist.root.SetString("CFBundleDisplayName", Convergence.App.GameApp.Series);
             plist.WriteToFile(plistPath);
-            UnityEngine.Debug.Log($"[Build] iOS display name: {GridGame.App.GameApp.Series} (GG-T2195)");
+            UnityEngine.Debug.Log($"[Build] iOS display name: {Convergence.App.GameApp.Series} (GG-T2195)");
         }
     }
 }

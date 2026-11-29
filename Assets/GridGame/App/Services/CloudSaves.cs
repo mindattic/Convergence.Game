@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using Convergence.Meta;
 using UnityEngine;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>A platform's cloud save store: it only moves snapshot bytes and metadata; every decision is
     /// <see cref="CloudSave"/>'s. Callbacks arrive on the main thread, exactly once each.</summary>

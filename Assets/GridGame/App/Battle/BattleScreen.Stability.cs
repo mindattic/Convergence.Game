@@ -5,7 +5,7 @@ using MindAttic.Telemetry;
 using MindAttic.Telemetry.Unity;
 using UnityEngine;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T61: the hooks <see cref="EndlessStability"/> uses to keep a `-demo -endless` run alive for hundreds of

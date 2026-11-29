@@ -4,7 +4,7 @@ using Convergence.Core.Content;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// Named-VFX flourishes (bible §6.2): abilities carry a CastVfx/ProjectileVfx/ImpactVfx/LingerVfx name

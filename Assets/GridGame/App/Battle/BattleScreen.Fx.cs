@@ -7,7 +7,7 @@ using Convergence.Core.Content;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// Staging (owner direction 2026-10-11): "there is a rhythm and tempo to gameplay that requires pauses and

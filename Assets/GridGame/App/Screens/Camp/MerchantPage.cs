@@ -1,6 +1,6 @@
 using Convergence.Meta;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// The Merchant on the shared vendor screen (GG-T2223, docs/DESIGN_SYSTEM.md §3.1): Buy, Sell, Talk, Exit over his

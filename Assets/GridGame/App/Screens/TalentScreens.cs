@@ -4,7 +4,7 @@ using Convergence.Core.Content;
 using Convergence.Meta;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     // The Inn's Respec (§25.6.3, GG-T53), on the skill board since the talent trees retired (GG-T1081, GG-T1088).
 

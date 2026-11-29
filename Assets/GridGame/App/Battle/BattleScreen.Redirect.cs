@@ -2,7 +2,7 @@ using System.Collections;
 using Convergence.Core.Battle;
 using UnityEngine;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>Redirect Flow on the board (§7, GG-T887): a pale jade chi stream runs from the cleansed ally into the foe
     /// beside the Monk, one bead down it per debuff carried (in each status's own colour), with a "Redirect" callout over

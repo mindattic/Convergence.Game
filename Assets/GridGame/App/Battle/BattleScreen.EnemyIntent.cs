@@ -3,7 +3,7 @@ using Convergence.Core.Battle;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T1947 (UX review §1.4 #4, §6 item 5, §9.0): enemy intent. While the party's window is open, each of the next two

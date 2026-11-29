@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 using MindAttic.Media.Capture;
 using MindAttic.Media.Capture.Unity;
 
-namespace GridGame.App.Automation
+namespace Convergence.App.Automation
 {
     /// <summary>
     /// GG-T1005: the harness's hooks into MindAttic.Media.Capture while a <c>-capture</c> run is recording.

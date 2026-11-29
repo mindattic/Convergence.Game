@@ -17,7 +17,7 @@ using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App.Automation
+namespace Convergence.App.Automation
 {
     /// <summary>Battle routes: start a battle, autoplay, speed, turn mode, commands, the bot's suggestion, combo and banner reads.</summary>
     public sealed partial class AutomationServer

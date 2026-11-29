@@ -2,7 +2,7 @@ using Convergence.Core.Content;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T1322 (bible §11.2): every launch opens on the MindAttic LLC logo and the copyright line, fading in and out

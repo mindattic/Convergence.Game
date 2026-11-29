@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T679/GG-T680: the Somnolith as a real 3D satellite, a self-contained layer any backdrop can show. One shared rig

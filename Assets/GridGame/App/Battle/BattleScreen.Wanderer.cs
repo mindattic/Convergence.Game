@@ -3,7 +3,7 @@ using Convergence.Core.Battle;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>Wanderers on the board (§25.11.2, GG-T342): a wandering hero pops in with a rose keyline, a WANDERER tag and
     /// its own rose turn icon, and a billboard says what it wants; each time trust grows it floats "Trust n/m", and a full

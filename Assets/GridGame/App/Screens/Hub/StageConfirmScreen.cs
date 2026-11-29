@@ -8,7 +8,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// The step between the stage list and the battle (GG-T723, owner 2026-11-23: "yes confirmation step, show them whose

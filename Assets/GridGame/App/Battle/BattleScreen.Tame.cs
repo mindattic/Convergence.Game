@@ -3,7 +3,7 @@ using Convergence.Core.Battle;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>Taming on the board (§25.11.3, GG-T303): a tamed monster turns chartreuse (keyline, TAMED tag and its own
     /// timeline icon in <see cref="Palette.Tamed"/>) with a "Tamed!" float; each of its own turns floats its bond; a full

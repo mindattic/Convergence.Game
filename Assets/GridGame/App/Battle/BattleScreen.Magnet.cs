@@ -2,7 +2,7 @@ using System.Collections;
 using Convergence.Core.Battle;
 using UnityEngine;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>Magnetize on the board (§7, GG-T878): a low magnetic hum, rings pulse in on the picked tile, and a crackling
     /// blue-white arc reaches from the tile to every gripped foe before the pulls (DisplacedEvents) and plate swings

@@ -5,7 +5,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>The Forge's Diamond controls (§24.6.5, GG-T235): the way to the Diamond Store, and a lucky craft that spends
     /// <see cref="Crafting.LuckyDiamondCost"/> Diamonds (or their gold, GG-T455) for a far better Masterwork chance, revealed

@@ -8,7 +8,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>The hub's Craft or Journal group (GG-T1613): that group's CampMenu destinations as tiles, named and opened as
     /// they were on the hub's flat grid.</summary>

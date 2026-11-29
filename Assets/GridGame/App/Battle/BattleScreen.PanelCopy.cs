@@ -1,6 +1,6 @@
 using Convergence.Core.Content;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T1953 (UX review #7): every instruction line the description panel shows, one verb-first line per state, in one

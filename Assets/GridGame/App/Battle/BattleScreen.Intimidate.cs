@@ -4,7 +4,7 @@ using Convergence.Core.Battle;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>Intimidate on the board (§7, GG-T884): the Blue Lion's roar - a low war cry under a growl, a camera
     /// shake, and pale-blue shockwave rings rolling off the Lion while each adjacent foe it reaches flinches violet - before

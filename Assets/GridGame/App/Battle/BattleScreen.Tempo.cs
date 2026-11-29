@@ -5,7 +5,7 @@ using Convergence.Core.Battle;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>Party tempo readout (GG-T268, BIBLE §2.11): "Tempo +2" under the timeline, the track tinted cool
     /// while foes are slowed and warm while the party is slowed.</summary>

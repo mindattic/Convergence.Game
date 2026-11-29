@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using Random = UnityEngine.Random;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// The one visual language (GG-T253, docs/POLISH.md POL-E4..E6): every element impact, status taking hold,

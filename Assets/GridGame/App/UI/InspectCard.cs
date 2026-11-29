@@ -10,7 +10,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// Hold any icon to read it (GG-T252, POL-D1 recognition over recall): one floating card anchored to the held

@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>The kit's small controls (docs/DESIGN_SYSTEM.md §3, GG-T2048): icon button, chip, badge, segmented control and
     /// progress bar. Each takes its sizes from <see cref="Size"/> and its look from Theme.uss's <c>.kit-*</c> rules; a

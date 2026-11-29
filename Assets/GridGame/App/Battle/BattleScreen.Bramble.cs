@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>Rooted on the board (§7 Bramble Snare, §8.1, GG-T881): four bramble vines snake up from the foot of the
     /// tile and coil round the unit, thorns budding along them, with a low rustle, before the status burst and the

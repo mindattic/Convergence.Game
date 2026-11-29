@@ -5,7 +5,7 @@ using Convergence.Core.Battle;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>What a piece of floating battle text is saying (GG-T826, bible §9.1 "Combat text"). The kind picks the
     /// face, colour, outline, motion and size; the call only supplies the words and how big the moment is.</summary>

@@ -5,7 +5,7 @@ using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App.Automation
+namespace Convergence.App.Automation
 {
     /// <summary>
     /// GG-T1783: the WebGL build's name-tap bridge. A browser player has no HTTP automation endpoint (no sockets) and

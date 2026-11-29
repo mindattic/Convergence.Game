@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using Convergence.Meta;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// The Manasmith on the shared vendor screen (GG-T2225, docs/DESIGN_SYSTEM.md §3.1): Buy, Refine, Talk, Exit over the

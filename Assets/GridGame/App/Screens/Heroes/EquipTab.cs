@@ -8,7 +8,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>The Hero screen's Equip tab (§25.4, GG-T435).</summary>
     internal sealed class EquipTab : HeroTab

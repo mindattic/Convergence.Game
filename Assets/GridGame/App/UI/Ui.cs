@@ -7,7 +7,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// The widget kit. Every screen composes these; nothing positions itself with magic pixel offsets
@@ -60,9 +60,9 @@ namespace GridGame.App
         }
 
         /// <summary>GG-T271/T305: makes a label one line that may shrink below its text; when it overflows it becomes the
-        /// shared marquee (see <see cref="GridGame.App.Marquee"/>; every overflowing one-liner gets it, this only opts a
+        /// shared marquee (see <see cref="Convergence.App.Marquee"/>; every overflowing one-liner gets it, this only opts a
         /// label into shrinking).</summary>
-        public static Label Marquee(Label label, bool grow = true) => GridGame.App.Marquee.Apply(label, grow);
+        public static Label Marquee(Label label, bool grow = true) => Convergence.App.Marquee.Apply(label, grow);
 
         public static VisualElement Window(string title = null, VisualElement parent = null, string classes = null)
         {

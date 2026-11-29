@@ -5,7 +5,7 @@ using Convergence.Core.Battle;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>Afterimage on the board (§7, GG-T867): the Speedster's dash streaks a pale ghost trail down its line (a few
     /// fading copies of its art), leaves a translucent, shimmering copy on the tile it left with an "Afterimage" callout,

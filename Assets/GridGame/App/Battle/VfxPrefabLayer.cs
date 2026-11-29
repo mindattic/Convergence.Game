@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using Object = UnityEngine.Object;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T269: premade particle prefabs (Resources/Vfx, normalized by vfx.json) on the UI Toolkit board. An

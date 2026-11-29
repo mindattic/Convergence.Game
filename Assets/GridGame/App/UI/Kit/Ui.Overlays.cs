@@ -3,7 +3,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>The kit's overlay surfaces (docs/DESIGN_SYSTEM.md §4, GG-T2048): the modal window, the bottom and full-screen
     /// sheet, and the toast. Each sits on <see cref="GameApp.Overlay"/>; a modal or sheet stands on a <c>.veil</c> named

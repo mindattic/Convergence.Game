@@ -3,7 +3,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>Plays a paywall job out (§25.18, GG-T232): a modal bar that fills over the job's duration, a cue as it
     /// starts and another as it lands, then <see cref="Paywall.Finish"/> applies the effect. A job cut short by

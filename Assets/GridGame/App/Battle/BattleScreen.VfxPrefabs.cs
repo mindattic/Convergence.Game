@@ -3,7 +3,7 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using UnityEngine;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T269: where vfxstyle.json names an effect prefab (vfx.json), it plays instead of the code-drawn burst; a

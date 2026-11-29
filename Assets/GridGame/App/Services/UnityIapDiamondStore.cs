@@ -1,4 +1,4 @@
-// GG-T468: compiled only when com.unity.purchasing is in the project (GridGame.App.asmdef's versionDefines sets GG_IAP), so
+// GG-T468: compiled only when com.unity.purchasing is in the project (Convergence.App.asmdef's versionDefines sets GG_IAP), so
 // the dotnet build of the Unity-generated csproj still passes before Unity has regenerated it with the package.
 #if GG_IAP
 using System;
@@ -9,7 +9,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.Purchasing;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// The real-money Diamond store (§25.18.1, GG-T468): Unity IAP 5 over Google Play Billing on Android and StoreKit on

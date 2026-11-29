@@ -4,7 +4,7 @@ using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T1210: the gentle "handheld camera" drift of every framed actor thumbnail. Owner 2026-11-26: "make sure the

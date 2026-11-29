@@ -5,7 +5,7 @@ using Convergence.Core.Battle;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>Smokebomb on the board (§7, GG-T861, GG-T1916, the Black Ninja): a whoosh and a grey burst of smoke billow out
     /// of the ninja's tile with a "Vanish" callout and its token goes with it (off the board until its next turn; the turn's

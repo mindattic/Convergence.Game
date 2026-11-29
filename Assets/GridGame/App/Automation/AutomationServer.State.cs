@@ -16,7 +16,7 @@ using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App.Automation
+namespace Convergence.App.Automation
 {
     /// <summary>Read-only routes: the state and layout dumps, logs, screenshots and recordings, element and style queries, camp and economy reads.</summary>
     public sealed partial class AutomationServer

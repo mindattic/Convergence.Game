@@ -5,7 +5,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// Data-driven menu window themes (GG-T407). The presets come from <c>Resources/UI/themes.json</c> (validated by

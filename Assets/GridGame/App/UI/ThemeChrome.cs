@@ -7,7 +7,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>
     /// GG-T564: Brightness/Contrast/Gamma for the parts of a theme Theme.uss paints (its <c>.theme-&lt;style&gt;</c> block,

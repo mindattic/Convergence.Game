@@ -8,7 +8,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>The Blacksmith's Forge (Forge and Upgrade) or Repair (Repair and Salvage), opened from his vendor menu
     /// (<see cref="BlacksmithPage"/>, GG-T2224).</summary>

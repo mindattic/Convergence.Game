@@ -8,7 +8,7 @@ using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>Hunts for marked targets: collect what was slain (with a claim cue), track what is hunted, and take a fresh
     /// poster. Each poster shows the target's portrait under the bounty skull, its title, its kind, the clue naming its

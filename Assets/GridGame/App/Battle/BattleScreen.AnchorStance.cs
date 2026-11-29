@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Convergence.Core.Battle;
 using UnityEngine;
 
-namespace GridGame.App
+namespace Convergence.App
 {
     /// <summary>Anchor Stance on the board (§7, GG-T882): the Warden's shield drops and plants in front of it with a clang
     /// and a dust ring, then a steel brace line runs out to each ally beside it (the allies it now holds in place), with an
