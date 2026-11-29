@@ -23803,6 +23803,81 @@
         "short": "A curved horn torn from a raging oni."
       }
     },
+    "item:mat_deer_hide": {
+      "key": "item:mat_deer_hide",
+      "id": "description-item-mat-deer-hide",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3b86d962e0c97a40b46709c542abce14cf73d1742b26c00d86854fd94d6f91c7",
+      "about": [
+        "item-mat-deer-hide"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "Supple hide from a bolting deer."
+      }
+    },
+    "item:mat_boar_hide": {
+      "key": "item:mat_boar_hide",
+      "id": "description-item-mat-boar-hide",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2fce1ac550a38f9e636a47a75ffd9e6d3d0a74f4203f3e5a1e0729df8066708d",
+      "about": [
+        "item-mat-boar-hide"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "Tough, bristled hide from an ill-tempered boar."
+      }
+    },
+    "item:mat_boar_tusk": {
+      "key": "item:mat_boar_tusk",
+      "id": "description-item-mat-boar-tusk",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4ac6f45d528a9cd315f4ce4e8cc51a9ccd995e3804da0c200370b5c04f6165d2",
+      "about": [
+        "item-mat-boar-tusk"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A curved tusk, sharp enough to gore."
+      }
+    },
+    "item:mat_buffalo_hide": {
+      "key": "item:mat_buffalo_hide",
+      "id": "description-item-mat-buffalo-hide",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b298ee356137ffe5194fc6ec6e0410ba5770da30661923efc8691c5223ae80f2",
+      "about": [
+        "item-mat-buffalo-hide"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "Thick hide from a heavy game buffalo."
+      }
+    },
+    "item:mat_buffalo_horn": {
+      "key": "item:mat_buffalo_horn",
+      "id": "description-item-mat-buffalo-horn",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e3f4e307043f386f5751a17b62a53a1b078848590268948bb5b8ed25f4230a1b",
+      "about": [
+        "item-mat-buffalo-horn"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A broad horn, lowered first in every charge."
+      }
+    },
     "item:mat_phantom_wisp": {
       "key": "item:mat_phantom_wisp",
       "id": "description-item-mat-phantom-wisp",

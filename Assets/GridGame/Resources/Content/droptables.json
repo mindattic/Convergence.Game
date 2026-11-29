@@ -3118,18 +3118,87 @@
     "Id": "deer",
     "CoinsMin": 0,
     "CoinsMax": 0,
-    "Entries": []
+    "Entries": [
+      {
+        "Item": "mat_deer_hide",
+        "Chance": 0.55,
+        "Min": 1,
+        "Max": 2
+      },
+      {
+        "Item": "mat_leather",
+        "Chance": 0.25,
+        "Min": 1,
+        "Max": 1
+      },
+      {
+        "Item": "chest_wooden",
+        "Chance": 0.015,
+        "Min": 1,
+        "Max": 1
+      }
+    ]
   },
   {
     "Id": "buffalo",
     "CoinsMin": 0,
     "CoinsMax": 0,
-    "Entries": []
+    "Entries": [
+      {
+        "Item": "mat_buffalo_hide",
+        "Chance": 0.55,
+        "Min": 1,
+        "Max": 2
+      },
+      {
+        "Item": "mat_buffalo_horn",
+        "Chance": 0.3,
+        "Min": 1,
+        "Max": 1
+      },
+      {
+        "Item": "mat_leather",
+        "Chance": 0.2,
+        "Min": 1,
+        "Max": 2
+      },
+      {
+        "Item": "chest_wooden",
+        "Chance": 0.02,
+        "Min": 1,
+        "Max": 1
+      }
+    ]
   },
   {
     "Id": "boar",
     "CoinsMin": 0,
     "CoinsMax": 0,
-    "Entries": []
+    "Entries": [
+      {
+        "Item": "mat_boar_hide",
+        "Chance": 0.5,
+        "Min": 1,
+        "Max": 2
+      },
+      {
+        "Item": "mat_boar_tusk",
+        "Chance": 0.35,
+        "Min": 1,
+        "Max": 1
+      },
+      {
+        "Item": "mat_leather",
+        "Chance": 0.2,
+        "Min": 1,
+        "Max": 1
+      },
+      {
+        "Item": "chest_wooden",
+        "Chance": 0.015,
+        "Min": 1,
+        "Max": 1
+      }
+    ]
   }
 ]
