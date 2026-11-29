@@ -585,6 +585,8 @@
 /* GG-T2087: a station's ready chip at the end of a recipe row, centred on the row, its rim in the label's Good green. */
 .menu-row > .kit-chip { align-self: center; flex-shrink: 0; }
 .kit-chip--good { border-color: var(--color-good); }
+/* GG-T2222: the vendor menu sits one gutter (24) above the safe bottom: the page body's 8 plus this 16. */
+.vendor-menu { margin-bottom: var(--space-16); }
 .kit-segmented { flex-direction: row; flex-wrap: nowrap; align-items: stretch; padding: 0 var(--space-12); }
 .kit-segment { flex-grow: 1; flex-shrink: 1; flex-basis: 0; padding: 0 var(--space-16); white-space: normal; }
 .kit-segment--selected { border-bottom-width: 3px; border-top-color: var(--color-well-edge); translate: 0 6px; background-color: var(--color-btn-pressed); }
