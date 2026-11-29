@@ -12,7 +12,8 @@ namespace GridGame.App
 {
     /// <summary>The Enchantress's station: the Enchant recipes that used to be the Alchemist's second tab. Every
     /// enchant is Master tier and she has no ladder of her own to climb, so her recipes still unlock with the
-    /// Alchemist's station level (her reagents are his brews); her header says how far off that is.</summary>
+    /// Alchemist's station level (her reagents are his brews); her header says how far off that is. Opened as Enchant
+    /// from her vendor menu (<see cref="EnchantressPage"/>, GG-T2226).</summary>
     public sealed class EnchantressScreen : HubPage
     {
         private RecipeDef selected;
@@ -32,11 +33,10 @@ namespace GridGame.App
         /// <summary>The most of the stage the selected enchant's Needs block takes before it scrolls, in percent.</summary>
         private const float NeedsMaxPct = 26;
         public override string Id => "enchantress";
-        protected override string Title => "Enchantress";
+        protected override string Title => "Enchant";
         protected override string Backdrop => "swamp";
         protected override string Subtitle => "Unlocks with the Alchemist: " + StationProgress.HeaderText(S, StationKind.Alchemist);
         protected override bool SubtitleInBody => true;
-        protected override string Npc => CampNpcs.Enchantress;
 
         protected override void BuildBody(VisualElement body)
         {

@@ -395,7 +395,7 @@ namespace GridGame.App
                 case CampMenu.Items: return new ItemsScreen();
                 case CampMenu.Blacksmith: return new BlacksmithPage(); // GG-T2224
                 case CampMenu.Alchemist: return new AlchemistPage(); // GG-T2225
-                case CampMenu.Enchantress: return new EnchantressScreen();
+                case CampMenu.Enchantress: return new EnchantressPage(); // GG-T2226
                 case CampMenu.Aetherist: return new AetheristPage(); // GG-T2225
                 case CampMenu.Caravan: return new CaravanScreen();
                 case CampMenu.Talk: return new TalkScreen();

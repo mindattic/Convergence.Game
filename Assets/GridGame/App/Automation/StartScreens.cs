@@ -13,7 +13,7 @@ namespace GridGame.App.Automation
         public static readonly string[] All =
         {
             "title", "hub", "stages", "items", "status", "equip", "abilities", "talents", "respec", "party", "shop", "merchant", "smith", "blacksmith",
-            "alchemy", "alchemist", "manasmith", "aetherist", "enchantress", "talk", "summon", "caravan", "bounties", "crucible", "bestiary", "settings", "windows", "credits", "newgame", "load",
+            "alchemy", "alchemist", "manasmith", "aetherist", "enchant", "enchantress", "talk", "summon", "caravan", "bounties", "crucible", "bestiary", "settings", "windows", "credits", "newgame", "load",
             "profiles", "newprofile", "createprofile", "splash", "diamonds", "mercenaries", "summon-history", "quests", "about", "components", "drill-picker",
             "codex",
         };
@@ -54,6 +54,7 @@ namespace GridGame.App.Automation
                 case "alchemist": screen = new AlchemistScreen(); break;
                 case "manasmith": screen = new AetheristPage(); break; // GG-T2225
                 case "aetherist": screen = new AetheristScreen(); break;
+                case "enchant": screen = new EnchantressPage(); break; // GG-T2226
                 case "enchantress": screen = new EnchantressScreen(); break;
                 case "talk": screen = new TalkScreen(); break;
                 case "summon": screen = new SummonScreen(); break;
