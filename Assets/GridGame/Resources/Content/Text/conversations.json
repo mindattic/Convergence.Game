@@ -8,14 +8,15 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:51e9f25b40cce779dd65a92f33a3873c87a1134f5ae43046b61e3587d01a27c0",
+      "hash": "sha256:910a938f8bb7d36db0d7d094698f2e4e604f297709a37ad5854a11823e9a94e7",
       "about": [
-        "character-merchant",
+        "character-alchemist",
+        "character-commander",
         "place-bloom"
       ],
       "speakers": [
-        "$commander",
-        "character-merchant"
+        "character-commander",
+        "character-alchemist"
       ],
       "payload": {
         "title": "Where it came down",
@@ -23,14 +24,14 @@
         "nodes": [
           {
             "id": "a",
-            "speaker": "$commander",
+            "speaker": "character-commander",
             "line": "Red flowers on the Choir's white stone. This came down from the Somnolith, and it isn't taking anything. I can feel that it isn't.",
             "next": "b"
           },
           {
             "id": "b",
-            "speaker": "character-merchant",
-            "line": "The Herald says it all fell here: moss, blossom, beasts come back changed. The Wild live in it and nobody tithes them. Look at you. Out here nobody paid for you to breathe, and you're standing like you know it."
+            "speaker": "character-alchemist",
+            "line": "My best ingredients have always come from here. It all fell here, and it took root: moss, blossom, beasts come back changed. Not only death. Look at you. Out here nobody paid for you to breathe."
           }
         ]
       }
@@ -805,7 +806,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:f22dc462309455c5d7694ca16a7ad7a073e8a159d37671ff4849d67f0340ef40",
+      "hash": "sha256:4aa000b188f72284835604ab2c5ab94bf9aad6bf55b6d0f847265fd6b0f9fdd2",
       "about": [
         "character-commander",
         "character-enchantress",
@@ -829,7 +830,7 @@
           {
             "id": "b",
             "speaker": "character-enchantress",
-            "line": "Your Lullaby. The Choir built the organ around it. The runaway says every hold's tithe ends in those pipes, and the Hierarch drinks the skim. The Lullaby needs a little. He takes the rest. Let's make it stop.",
+            "line": "Your Lullaby. The Choir built the organ around it, and every hold's tithe ends in those pipes. Ask the Hierarch where it goes from there. Then let's make it stop.",
             "choices": [
               {
                 "text": "Before we go in. You've got something to say.",
@@ -911,15 +912,15 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:962708c4e32b823ac064de5ae893fd8f6bb44c58549eca206a70da5a9417a567",
+      "hash": "sha256:cd4491ed4dc4fea7ee3a5616e958138bd5ae4c5dfd5a22baf98f51d058dc510c",
       "about": [
-        "character-blacksmith",
+        "character-aetherist",
         "character-commander",
         "place-cave"
       ],
       "speakers": [
         "character-commander",
-        "character-blacksmith",
+        "character-aetherist",
         "$trusted"
       ],
       "payload": {
@@ -934,8 +935,8 @@
           },
           {
             "id": "b",
-            "speaker": "character-blacksmith",
-            "line": "Nothing. The Street's engineer read the arch you woke: it's a tap, not a support. It draws the Somnolith's mana down, and the drawing is the pull that brings it closer. The Watch knew you for one of Halcyon's. They saluted their own.",
+            "speaker": "character-aetherist",
+            "line": "Nothing. I've weighed enough Choir mana to know a tap when I see one. It's not a support. It draws the Somnolith's mana down, and the drawing is the pull that brings it closer. The Watch knew you for one of Halcyon's. They saluted their own.",
             "choices": [
               {
                 "text": "You looked at me differently when the Watch saluted. Tell me why.",
@@ -953,7 +954,7 @@
           {
             "id": "speak",
             "speaker": "$trusted",
-            "line": "Because they saluted, and I didn't know if I should. Halcyon put the Somnolith to sleep and drank the spill. Maybe you were one of them. I know who you've been out here. That's the one I'm following.",
+            "line": "Because they saluted, and I didn't know if I should. Whatever you were to them, I know who you've been out here. That's the one I'm following.",
             "choices": [
               {
                 "text": "Keep judging me by what I do out here. Hold me to it.",
@@ -1184,13 +1185,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:1d455d70498d25af813eda2b62b87bcd630cf9e34643b070325ec5cbb3b83a11",
+      "hash": "sha256:d7a9dcd8155858b2caa4061c18088a7be535c962464ca3131c1e1dfb9079c8c8",
       "about": [
+        "character-commander",
         "character-innkeeper",
         "place-cityruins2"
       ],
       "speakers": [
-        "$commander",
+        "character-commander",
         "character-innkeeper"
       ],
       "payload": {
@@ -1199,14 +1201,14 @@
         "nodes": [
           {
             "id": "a",
-            "speaker": "$commander",
+            "speaker": "character-commander",
             "line": "The organ's broken and the Underspire's lights are brighter than ever. What are they burning?",
             "next": "b"
           },
           {
             "id": "b",
             "speaker": "character-innkeeper",
-            "line": "Halcyon's taps. Our runner wires those signs herself: every lamp down here drinks from the lines that pull the Somnolith closer. Three crews want the empty spire, and every one has asked after you by name."
+            "line": "Halcyon's taps. Every lamp down here drinks from the lines that pull the Somnolith closer. Three crews want the empty spire, and every one has asked after you by name."
           }
         ]
       }
@@ -1217,15 +1219,15 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:498a0806531798bbc8ac9cc7ea3cdaf67cda12ac06216d5641b896947ea4d29c",
+      "hash": "sha256:fb142b7c49e97455b1b314703e33a710bc768cd9feac1ed44fa7c6eb27067f8f",
       "about": [
         "character-commander",
-        "character-innkeeper",
+        "character-enchantress",
         "place-cityruins"
       ],
       "speakers": [
         "character-commander",
-        "character-innkeeper",
+        "character-enchantress",
         "$trusted"
       ],
       "payload": {
@@ -1240,8 +1242,8 @@
           },
           {
             "id": "b",
-            "speaker": "character-innkeeper",
-            "line": "The witch read it while you stared. Halcyon couldn't stop the Somnolith, so it fed it to sleep and drank what spilled. Every scrap of mana in us is the Somnolith's. And you were in that room. I'm still deciding what I think of that.",
+            "speaker": "character-enchantress",
+            "line": "I read it while you stared. Halcyon couldn't stop the Somnolith, so it fed it to sleep and drank what spilled. Every scrap of mana in us is the Somnolith's. And you were in that room. I'm still deciding what I think of that.",
             "choices": [
               {
                 "text": "And you? You saw that face as well.",
@@ -4505,14 +4507,15 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:788ad50dd46e14e984cf2db0b4f68490516f7a9d247ebe8533bc0dd6ed264de7",
+      "hash": "sha256:f6511b48c6a76c0cb545f315430e16ce80e89285dd04cdadc72039d905887b6a",
       "about": [
-        "character-alchemist",
+        "character-aetherist",
+        "character-commander",
         "place-desert2"
       ],
       "speakers": [
-        "$commander",
-        "character-alchemist"
+        "character-commander",
+        "character-aetherist"
       ],
       "payload": {
         "title": "Marching north",
@@ -4520,14 +4523,14 @@
         "nodes": [
           {
             "id": "a",
-            "speaker": "$commander",
+            "speaker": "character-commander",
             "line": "The shell's still breaking, and the whole red host is marching north. Toward the arches. My people's arches.",
             "next": "b"
           },
           {
             "id": "b",
-            "speaker": "character-alchemist",
-            "line": "Our deserter knows the banners. His own kin lead the march: open every tap at once and drag the Somnolith down, the way their creed always wanted. If they reach the Anchors first, the sky decides for all of us."
+            "speaker": "character-aetherist",
+            "line": "I know those banners. I refined their shard. They mean to open every tap at once and drag the Somnolith down, the way their creed always wanted. If they reach the Anchors first, the sky decides for all of us."
           }
         ]
       }
@@ -5016,29 +5019,38 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:1c194411f6cdd369c2d8746bfc3e336a55e4135d69dba0dee7316a7dc16c8b32",
+      "hash": "sha256:f02272319eaa113a1ebd1b0169b9d667e4d6aa5229822b3e297b7e96961b1499",
       "about": [
+        "character-blacksmith",
+        "character-commander",
         "character-merchant",
         "place-greenvalley2"
       ],
       "speakers": [
-        "$commander",
+        "character-commander",
+        "character-blacksmith",
         "character-merchant"
       ],
       "payload": {
-        "title": "Asking the price",
+        "title": "Where the rain missed",
         "start": "a",
         "nodes": [
           {
             "id": "a",
-            "speaker": "$commander",
+            "speaker": "character-commander",
             "line": "Walls on every hold, and the Captain's colours still on the gate. The Choir's gone. Who is he collecting for now?",
             "next": "b"
           },
           {
             "id": "b",
+            "speaker": "character-blacksmith",
+            "line": "Himself. He sold the holds' tithe to the Choir and called it peace. I forged the levy plate. I know what he got.",
+            "next": "c"
+          },
+          {
+            "id": "c",
             "speaker": "character-merchant",
-            "line": "Himself. The knight who rode with us swore her oath to that hold, and he sold it out from under her. And at every gate I trade at, someone asks me a price. Not for the spire. For you."
+            "line": "And at every gate I trade at, someone asks me a price. Not for the spire. For you."
           }
         ]
       }
@@ -5608,7 +5620,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:31d871843181dd82084da1938e7a32bf0b775bfed70632282c2e029138dcf4de",
+      "hash": "sha256:cd95dc944ebb2b8688ec2d71ad8b415e930b7f21dc8d88d111de53c1308fbea1",
       "about": [
         "character-commander"
       ],
@@ -5653,7 +5665,7 @@
           {
             "id": "rivers",
             "speaker": "$hero",
-            "line": "Where I come from we drink from the red rivers under the fallen shards. It burns going down. It's the Somnolith's own body, and we take it into ours.",
+            "line": "Where I come from we drink from the red rivers. It burns going down. I haven't had a drop since I walked away, and I still wake up thirsty.",
             "next": "want"
           },
           {
@@ -5678,7 +5690,7 @@
           {
             "id": "want_truth",
             "speaker": "$hero",
-            "line": "Most of us want it down. All the way down, broken open, done. I'm still deciding whether I'm most of us.",
+            "line": "To stop being thirsty. To stop looking up. I'm still deciding whether that makes me a deserter.",
             "next": "cult"
           },
           {
@@ -5696,7 +5708,7 @@
           {
             "id": "cult",
             "speaker": "$hero",
-            "line": "You should know the Infernalists are Ember too. They'd open the Anchors wide to drag it here. Some of them were my friends.",
+            "line": "You should know the Ember will come looking for me. Some of them were my friends.",
             "next": "answer"
           },
           {
@@ -5742,7 +5754,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ff86586c1c0d774f1653b88e40b0e7da299314596a84f894d78032b3730f1391",
+      "hash": "sha256:54ff351cbba59ed6c4530a4693ee163ae5dd4b44bb985cfdff88da19cec1d3b8",
       "about": [
         "character-commander"
       ],
@@ -5812,7 +5824,7 @@
           {
             "id": "truth",
             "speaker": "$hero",
-            "line": "Halcyon. We live in its ships, you know. Its Arks, lying in the mud where the tides threw them. Some nights the old doors still hum.",
+            "line": "Halcyon. My grandmother had a word for that. She said it like a curse and a prayer at once. I'll stay and find out which.",
             "next": "runaways"
           },
           {
@@ -5830,7 +5842,7 @@
           {
             "id": "runaways",
             "speaker": "$hero",
-            "line": "Half the Fen-dark ran from the Choir's choirs. They taught the tithe songs once. They know what the Lullaby really takes, and they don't sing anymore.",
+            "line": "Half the Fen-dark ran from the Choir's choirs. I ran with them. None of us sing anymore.",
             "next": "ask"
           },
           {
@@ -6010,7 +6022,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:267fca47bfd7b2378253a515d868324866da8dc35a47a803317faaa3bc67ce7a",
+      "hash": "sha256:910be29dc1e200af5fae64bf1399876b0563552039530bfa22276a7de4661403",
       "about": [
         "character-commander"
       ],
@@ -6055,7 +6067,7 @@
           {
             "id": "oath",
             "speaker": "$hero",
-            "line": "I swore an oath to my hold once. Then the Captain sold our tithe to the Choir and called it peace. So I ask you plainly: what do you want sworn?",
+            "line": "I swore an oath to my hold once. I kept it. The hold didn't. So I ask you plainly: what do you want sworn?",
             "next": "swear"
           },
           {
@@ -6412,7 +6424,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:48f814d0d24c915b9e50b8af1ffe09edacf4d86fe78bbfffdec900b315a89779",
+      "hash": "sha256:5d78e46f2d6542b695b915bc7300b2439262805d40c237c0855f2674799f3461",
       "about": [
         "character-commander"
       ],
@@ -6457,7 +6469,7 @@
           {
             "id": "grow",
             "speaker": "$hero",
-            "line": "Out in the Wild, things grow where the sky's pieces fell. Red things, in the white. The Choir says they're poison. They're not. They're just alive.",
+            "line": "Out in the Wild there are red flowers in the white stone. The Choir burns them. I keep them.",
             "next": "listen"
           },
           {
@@ -6585,15 +6597,15 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:5bbd94bbe81ef98fb992a219abc6b68543dde014af01414ebff0e09de70b3c9f",
+      "hash": "sha256:15f9fbc7011e0460ce6ff7657d7cc089e2b9b686733fcb329de4865b184b2930",
       "about": [
+        "character-alchemist",
         "character-commander",
-        "character-merchant",
         "place-lanternroad"
       ],
       "speakers": [
         "character-commander",
-        "character-merchant",
+        "character-alchemist",
         "$trusted"
       ],
       "payload": {
@@ -6608,8 +6620,8 @@
           },
           {
             "id": "b",
-            "speaker": "character-merchant",
-            "line": "The sage on the stair says it's the oldest painting on the road, older than the Choir. Before the Somnolith there was only the Moon. The pilgrims light lanterns to keep it asleep. I sell them the oil, and lately I wonder what I'm selling.",
+            "speaker": "character-alchemist",
+            "line": "It's the oldest painting on the road, older than the Choir. Before the Somnolith there was only the Moon. And it lit for you, the way your light never thins. Hold still. I'm writing this down.",
             "choices": [
               {
                 "text": "You've been staring at that moon longer than I have. What do you see?",
@@ -6619,7 +6631,7 @@
                 ]
               },
               {
-                "text": "Keep selling. We'll learn what it buys.",
+                "text": "Write it down. We'll learn what it means.",
                 "next": ""
               }
             ]
@@ -7028,16 +7040,16 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:0c747bbd9b0ee20d02e2f1413296305e5579dbf587e60b313c0a13fefa3e04a0",
+      "hash": "sha256:84eb511c6d1c5b4c0d670ad2d5ccd244d49a648d03154e7140221270339cf818",
       "about": [
         "character-commander",
-        "class-cleric",
-        "class-knight"
+        "character-merchant",
+        "class-cleric"
       ],
       "speakers": [
         "character-commander",
         "class-cleric",
-        "class-knight"
+        "character-merchant"
       ],
       "payload": {
         "title": "The Stone Wakes",
@@ -7057,8 +7069,8 @@
           },
           {
             "id": "more",
-            "speaker": "class-knight",
-            "line": "If one stone does that, there are more of them out there. Only you can see them. Lead the way."
+            "speaker": "character-merchant",
+            "line": "One stone, and the sky eases. How many more, partner? I'm starting a tally."
           }
         ]
       }
@@ -8873,15 +8885,15 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:09733f7df5e6fabc49e34e17a925d723fe33c56a46cab7157d3fa4f58790f8f9",
+      "hash": "sha256:c79ff3d0effd52f69769b1decfc08b67f01e0f25915fad1de0b6c8d61a160815",
       "about": [
         "character-commander",
-        "character-enchantress",
+        "character-merchant",
         "place-still"
       ],
       "speakers": [
         "character-commander",
-        "character-enchantress",
+        "character-merchant",
         "$trusted"
       ],
       "payload": {
@@ -8891,13 +8903,13 @@
           {
             "id": "a",
             "speaker": "character-commander",
-            "line": "The Still. I woke in one of these tanks. I think I died in one, too.",
+            "line": "The Still. These tanks are the same make as the one I woke in on the moor.",
             "next": "b"
           },
           {
             "id": "b",
-            "speaker": "character-enchantress",
-            "line": "You did. They were Halcyon's tanks, and now the Choir runs the tithe through them. That's what brought you back: colour taken from the holds. The Innkeeper found her village's in the next tank.",
+            "speaker": "character-merchant",
+            "line": "Same maker, same ledger. Your tank-house on the moor was one of the Still's, partner. The tithe kept you alive: colour taken from the holds. The Innkeeper found her village's in the next tank.",
             "next": "c"
           },
           {
@@ -8908,8 +8920,8 @@
           },
           {
             "id": "d",
-            "speaker": "character-enchantress",
-            "line": "The rest goes up the spire. To someone who's been drinking it for a very long time.",
+            "speaker": "character-merchant",
+            "line": "The ledgers agree. More comes in than goes to the Anchors, and the rest goes up the spire. Somebody up there has been drinking it a long time.",
             "choices": [
               {
                 "text": "You haven't said a word since the tanks. Say it.",
@@ -15578,7 +15590,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:e40240f95cb1ccd53b33db2e7ebeefc7d9ae7d5bb57360b980a00cd7ae889d42",
+      "hash": "sha256:880478e84ba93c36bc2c4ece9e0de7134badfb0e427f60c18bfc68acdff735dd",
       "about": [
         "faction-ember"
       ],
@@ -15649,7 +15661,7 @@
           {
             "id": "ask3",
             "speaker": "$hero",
-            "line": "The Choir digs up the Somnolith's shell and sells it back to us. What would you do about their dig?",
+            "line": "The Choir digs up the Shardfall and sells it back to us. What would you do about their dig?",
             "choices": [
               {
                 "text": "Leave it. Too many guards.",
@@ -15693,7 +15705,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:aea938e243862e7115bf975dd807a785049e0aa151158f78a40fac0dd09ee056",
+      "hash": "sha256:7aa26daa1543543c526e763a73dd42ad8f466638f6e1fed00f6ad862a2a96a80",
       "about": [
         "faction-fendark"
       ],
@@ -15723,7 +15735,7 @@
             "line": "Good. Most don't even know the word. Do you know where the Choir sends the tithe?",
             "choices": [
               {
-                "text": "Up the spire to the Cathedral, and more of it than the Lullaby needs.",
+                "text": "Up the spire. Past that, nobody's told me.",
                 "next": "ask2",
                 "tags": [
                   "right-answer"
@@ -15808,7 +15820,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:01a1c93638e7a063995381a592fde9c266ffe1fa89bb0956c572c6d5c76fc003",
+      "hash": "sha256:b18dceb95534a571cc7558e79e1f3ba8432fbc018b6f9ccb77734bf97137d229",
       "about": [
         "faction-holds"
       ],
@@ -15879,7 +15891,7 @@
           {
             "id": "ask3",
             "speaker": "$hero",
-            "line": "The Captain sold our tithe to the Choir. If you had the Captain at sword's point, what then?",
+            "line": "The Captain bled my hold white. If you had the Captain at sword's point, what then?",
             "choices": [
               {
                 "text": "Walk away. It's not my fight.",
@@ -16266,7 +16278,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ccb0141d797497e1b25845689214680630438cd8c081dfcc35ab3c30403d43ae",
+      "hash": "sha256:282b387735b17d4b33155a9e7c12036c780fe09caceac12cef72b8c06450f662",
       "about": [
         "faction-wild"
       ],
@@ -16293,7 +16305,7 @@
           {
             "id": "ask1",
             "speaker": "$hero",
-            "line": "Out in the Bloom, red things grow where pieces of the Somnolith fell. Should we burn them?",
+            "line": "Out in the Bloom, red things grow on the white stone. Should we burn them?",
             "choices": [
               {
                 "text": "Only the ones that bite.",

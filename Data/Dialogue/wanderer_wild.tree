@@ -1,0 +1,50 @@
+dialogue wanderer_wild
+title: Something from the Wild
+trigger: Wanderer wild
+speaker hero $hero
+speaker with $with
+
+node meet hero
+  The beasts here listen to me. They didn't mind you. That's rare.
+  -> reply
+
+node reply with
+  We didn't come to hurt anything that leaves us alone.
+  -> ask1
+
+node ask1 hero
+  Out in the Bloom, red things grow on the white stone. Should we burn them?
+  * Only the ones that bite. -> ask2
+    wit: 0
+  * No. Something growing isn't the same as something hurting. -> ask2
+    wit: 1
+  * Burn it all. It came from the sky. -> ask2
+    wit: -1
+
+node ask2 hero
+  A wolf takes a sheep from a hold. Who's wrong?
+  * The wolf. Hunt down every one. -> ask3
+    wit: -1
+  * The wolf, I guess. -> ask3
+    wit: 0
+  * Nobody. The wolf is hungry and the hold is poor. Fix the hunger. -> ask3
+    wit: 1
+
+node ask3 hero
+  If I come, my animals come too. Will your people mind fur in the stew?
+  * Bring them. A camp with beasts in it is never taken by surprise. -> weigh
+    wit: 1
+  * Leave them. They'll slow us down. -> weigh
+    wit: -1
+  * As long as they don't eat the rations. -> weigh
+    wit: 0
+
+node weigh hero
+  Let me ask them what they think. They're thinking.
+  -> $outcome
+
+node join hero
+  They like you. So do I, a little. We'll come.
+
+node part hero
+  They don't trust you. Neither do I. Off you go.

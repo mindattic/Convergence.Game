@@ -10,7 +10,7 @@ node a commander
   -> b
 
 node b enchantress
-  Your Lullaby. The Choir built the organ around it. The runaway says every hold's tithe ends in those pipes, and the Hierarch drinks the skim. The Lullaby needs a little. He takes the rest. Let's make it stop.
+  Your Lullaby. The Choir built the organ around it, and every hold's tithe ends in those pipes. Ask the Hierarch where it goes from there. Then let's make it stop.
   * Before we go in. You've got something to say. -> speak
     if: TrustAtLeast $trusted 25
   * We stop it. Today.

@@ -1,0 +1,12 @@
+dialogue cityruins2_party_talk
+title: Everyone wants the spire
+trigger: ThemeStart cityruins2
+speaker commander $commander
+speaker innkeeper - name=Innkeeper portrait=pandagirl
+
+node a commander
+  The organ's broken and the Underspire's lights are brighter than ever. What are they burning?
+  -> b
+
+node b innkeeper
+  Halcyon's taps. Every lamp down here drinks from the lines that pull the Somnolith closer. Three crews want the empty spire, and every one has asked after you by name.

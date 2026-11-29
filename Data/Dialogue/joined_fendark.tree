@@ -32,7 +32,7 @@ node who commander
     do: AddTrust $hero -5
 
 node truth hero
-  Halcyon. We live in its ships, you know. Its Arks, lying in the mud where the tides threw them. Some nights the old doors still hum.
+  Halcyon. My grandmother had a word for that. She said it like a curse and a prayer at once. I'll stay and find out which.
   -> runaways
 
 node help hero
@@ -44,7 +44,7 @@ node shut hero
   -> runaways
 
 node runaways hero
-  Half the Fen-dark ran from the Choir's choirs. They taught the tithe songs once. They know what the Lullaby really takes, and they don't sing anymore.
+  Half the Fen-dark ran from the Choir's choirs. I ran with them. None of us sing anymore.
   -> ask
 
 node ask commander

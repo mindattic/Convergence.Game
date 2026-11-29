@@ -1,0 +1,50 @@
+dialogue wanderer_holds
+title: A sworn sword of the Holds
+trigger: Wanderer holds
+speaker hero $hero
+speaker with $with
+
+node meet hero
+  Well fought. You held the line like you'd sworn to it.
+  -> reply
+
+node reply with
+  We swore to each other. That's enough for us.
+  -> ask1
+
+node ask1 hero
+  My hold paid the tithe every year and hated every drop. What did you do on tithe day?
+  * We paid. It's the law. -> ask2
+    wit: -1
+  * We kept our heads down and got out. -> ask2
+    wit: 0
+  * We stole the Choir's caravan, so Saltmoss kept its colour. -> ask2
+    wit: 1
+
+node ask2 hero
+  An oath is only worth what it costs you. Would you keep one that hurt?
+  * Yes. That's the only kind that means anything. -> ask3
+    wit: 1
+  * Depends who I swore it to. -> ask3
+    wit: 0
+  * No. Words are cheap. -> ask3
+    wit: -1
+
+node ask3 hero
+  The Captain bled my hold white. If you had the Captain at sword's point, what then?
+  * Walk away. It's not my fight. -> weigh
+    wit: 0
+  * Bring the Captain back to answer to the holds. -> weigh
+    wit: 1
+  * Strike a deal. The Captain pays well. -> weigh
+    wit: -1
+
+node weigh hero
+  Give me a moment. I don't swear lightly.
+  -> $outcome
+
+node join hero
+  Then I swear it: my sword is yours until the road ends. Lead on.
+
+node part hero
+  No. You haven't earned an oath from me. Go with care.

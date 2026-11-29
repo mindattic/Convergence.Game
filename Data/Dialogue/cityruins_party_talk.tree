@@ -3,14 +3,14 @@ title: The council in the archive
 trigger: ThemeStart cityruins
 speaker commander $commander
 speaker trusted $trusted
-speaker innkeeper - name=Innkeeper portrait=pandagirl
+speaker enchantress - name=Enchantress portrait=whitewitch
 
 node a commander
   The archive woke for me. A council, a vote, a row of commanders. One of those faces was mine.
   -> b
 
-node b innkeeper
-  The witch read it while you stared. Halcyon couldn't stop the Somnolith, so it fed it to sleep and drank what spilled. Every scrap of mana in us is the Somnolith's. And you were in that room. I'm still deciding what I think of that.
+node b enchantress
+  I read it while you stared. Halcyon couldn't stop the Somnolith, so it fed it to sleep and drank what spilled. Every scrap of mana in us is the Somnolith's. And you were in that room. I'm still deciding what I think of that.
   * And you? You saw that face as well. -> speak
     if: TrustAtLeast $trusted 25
   * Take the time you need. I'm still deciding too.

@@ -680,15 +680,16 @@
     "Id": "lanternroad_party_talk",
     "Title": "One moon on the wall",
     "Trigger": { "Kind": "ThemeStart", "Id": "lanternroad" },
+    "Conditions": [ { "Type": "NpcJoined", "Id": "alchemist" } ],
     "Speakers": [
       { "Id": "commander", "Class": "$commander" },
       { "Id": "trusted", "Class": "$trusted" },
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+      { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" }
     ],
     "Nodes": [
       { "Id": "a", "Speaker": "commander", "Next": "b" },
       {
-        "Id": "b", "Speaker": "merchant",
+        "Id": "b", "Speaker": "alchemist",
         "Choices": [
           { "Next": "speak", "Conditions": [ { "Type": "TrustAtLeast", "Id": "$trusted", "Amount": 25 } ] },
           {}
@@ -802,12 +803,12 @@
     "Speakers": [
       { "Id": "commander", "Class": "$commander" },
       { "Id": "trusted", "Class": "$trusted" },
-      { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" }
+      { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" }
     ],
     "Nodes": [
       { "Id": "a", "Speaker": "commander", "Next": "b" },
       {
-        "Id": "b", "Speaker": "smith",
+        "Id": "b", "Speaker": "aetherist",
         "Choices": [
           { "Next": "speak", "Conditions": [ { "Type": "TrustAtLeast", "Id": "$trusted", "Amount": 25 } ] },
           {}
@@ -831,14 +832,14 @@
     "Speakers": [
       { "Id": "commander", "Class": "$commander" },
       { "Id": "trusted", "Class": "$trusted" },
-      { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" }
+      { "Id": "merchant", "Name": "Merchant", "Portrait": "courier" }
     ],
     "Nodes": [
       { "Id": "a", "Speaker": "commander", "Next": "b" },
-      { "Id": "b", "Speaker": "enchantress", "Next": "c" },
+      { "Id": "b", "Speaker": "merchant", "Next": "c" },
       { "Id": "c", "Speaker": "commander", "Next": "d" },
       {
-        "Id": "d", "Speaker": "enchantress",
+        "Id": "d", "Speaker": "merchant",
         "Choices": [
           { "Next": "speak", "Conditions": [ { "Type": "TrustAtLeast", "Id": "$trusted", "Amount": 25 } ] },
           {}
@@ -923,12 +924,12 @@
     "Speakers": [
       { "Id": "commander", "Class": "$commander" },
       { "Id": "trusted", "Class": "$trusted" },
-      { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" }
+      { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" }
     ],
     "Nodes": [
       { "Id": "a", "Speaker": "commander", "Next": "b" },
       {
-        "Id": "b", "Speaker": "innkeeper",
+        "Id": "b", "Speaker": "enchantress",
         "Choices": [
           { "Next": "speak", "Conditions": [ { "Type": "TrustAtLeast", "Id": "$trusted", "Amount": 25 } ] },
           {}
@@ -980,11 +981,11 @@
     "Trigger": { "Kind": "ThemeStart", "Id": "bloom" },
     "Speakers": [
       { "Id": "commander", "Class": "$commander" },
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+      { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" }
     ],
     "Nodes": [
       { "Id": "a", "Speaker": "commander", "Next": "b" },
-      { "Id": "b", "Speaker": "merchant" }
+      { "Id": "b", "Speaker": "alchemist" }
     ]
   },
   {
@@ -993,11 +994,13 @@
     "Trigger": { "Kind": "ThemeStart", "Id": "greenvalley2" },
     "Speakers": [
       { "Id": "commander", "Class": "$commander" },
+      { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
       { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
     ],
     "Nodes": [
       { "Id": "a", "Speaker": "commander", "Next": "b" },
-      { "Id": "b", "Speaker": "merchant" }
+      { "Id": "b", "Speaker": "smith", "Next": "c" },
+      { "Id": "c", "Speaker": "merchant" }
     ]
   },
   {
@@ -1006,11 +1009,11 @@
     "Trigger": { "Kind": "ThemeStart", "Id": "desert2" },
     "Speakers": [
       { "Id": "commander", "Class": "$commander" },
-      { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" }
+      { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" }
     ],
     "Nodes": [
       { "Id": "a", "Speaker": "commander", "Next": "b" },
-      { "Id": "b", "Speaker": "alchemist" }
+      { "Id": "b", "Speaker": "aetherist" }
     ]
   },
   {
@@ -5657,12 +5660,12 @@
     "Speakers": [
       { "Id": "commander", "Class": "$commander" },
       { "Id": "cleric", "Class": "cleric" },
-      { "Id": "knight", "Class": "knight" }
+      { "Id": "merchant", "Name": "Merchant", "Portrait": "courier" }
     ],
     "Nodes": [
       { "Id": "circle", "Speaker": "commander", "Next": "ease" },
       { "Id": "ease", "Speaker": "cleric", "Next": "more" },
-      { "Id": "more", "Speaker": "knight" }
+      { "Id": "more", "Speaker": "merchant" }
     ]
   },
   {

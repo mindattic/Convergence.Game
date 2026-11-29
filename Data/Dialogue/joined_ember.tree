@@ -19,7 +19,7 @@ node signed hero
   -> rivers
 
 node rivers hero
-  Where I come from we drink from the red rivers under the fallen shards. It burns going down. It's the Somnolith's own body, and we take it into ours.
+  Where I come from we drink from the red rivers. It burns going down. I haven't had a drop since I walked away, and I still wake up thirsty.
   -> want
 
 node want commander
@@ -32,7 +32,7 @@ node want commander
     do: AddTrust $hero -5
 
 node want_truth hero
-  Most of us want it down. All the way down, broken open, done. I'm still deciding whether I'm most of us.
+  To stop being thirsty. To stop looking up. I'm still deciding whether that makes me a deserter.
   -> cult
 
 node unsure hero
@@ -44,7 +44,7 @@ node lead hero
   -> cult
 
 node cult hero
-  You should know the Infernalists are Ember too. They'd open the Anchors wide to drag it here. Some of them were my friends.
+  You should know the Ember will come looking for me. Some of them were my friends.
   -> answer
 
 node answer commander

@@ -19,7 +19,7 @@ node signed hero
   -> oath
 
 node oath hero
-  I swore an oath to my hold once. Then the Captain sold our tithe to the Choir and called it peace. So I ask you plainly: what do you want sworn?
+  I swore an oath to my hold once. I kept it. The hold didn't. So I ask you plainly: what do you want sworn?
   -> swear
 
 node swear commander

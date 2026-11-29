@@ -3,22 +3,22 @@ title: What the tanks hold
 trigger: ThemeStart still
 speaker commander $commander
 speaker trusted $trusted
-speaker enchantress - name=Enchantress portrait=whitewitch
+speaker merchant - name=Merchant portrait=courier
 
 node a commander
-  The Still. I woke in one of these tanks. I think I died in one, too.
+  The Still. These tanks are the same make as the one I woke in on the moor.
   -> b
 
-node b enchantress
-  You did. They were Halcyon's tanks, and now the Choir runs the tithe through them. That's what brought you back: colour taken from the holds. The Innkeeper found her village's in the next tank.
+node b merchant
+  Same maker, same ledger. Your tank-house on the moor was one of the Still's, partner. The tithe kept you alive: colour taken from the holds. The Innkeeper found her village's in the next tank.
   -> c
 
 node c commander
   Then I'm alive on their colour. And there's more here than any Lullaby needs. I can feel it.
   -> d
 
-node d enchantress
-  The rest goes up the spire. To someone who's been drinking it for a very long time.
+node d merchant
+  The ledgers agree. More comes in than goes to the Anchors, and the rest goes up the spire. Somebody up there has been drinking it a long time.
   * You haven't said a word since the tanks. Say it. -> speak
     if: TrustAtLeast $trusted 25
   * Then that's where we go.

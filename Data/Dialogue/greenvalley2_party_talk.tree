@@ -1,0 +1,17 @@
+dialogue greenvalley2_party_talk
+title: Where the rain missed
+trigger: ThemeStart greenvalley2
+speaker commander $commander
+speaker smith - name=Blacksmith portrait=tinkerer
+speaker merchant - name='Lantern Merchant' portrait=courier
+
+node a commander
+  Walls on every hold, and the Captain's colours still on the gate. The Choir's gone. Who is he collecting for now?
+  -> b
+
+node b smith
+  Himself. He sold the holds' tithe to the Choir and called it peace. I forged the levy plate. I know what he got.
+  -> c
+
+node c merchant
+  And at every gate I trade at, someone asks me a price. Not for the spire. For you.

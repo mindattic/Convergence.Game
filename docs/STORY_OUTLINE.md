@@ -295,7 +295,8 @@ Who is who, as drawn, is in canon (`05-factions.md`) and BIBLE §14.11 to §14.1
   (GG-T2209). The advisor joins in §2.1 marked provisional follow today's data; regions marked "(cast bible)" get an
   advisor only if the cast bible adds one. The Merchant's join moves from The Tithe Moors I
   (`greenvalley_road_merchant`) to the prologue's wake; the scene and unlock tasks make that change.
-- **Reveals re-homed from heroes in this re-cut** (GG-T2212 does the text): the Lantern Road sage's mural (to the
+- **Reveals re-homed from heroes in this re-cut** (done in the seeds, GG-T2212; the Hierarch's boss introduction is a
+  Prose draft for GG-T2218; still to write: the Blacksmith's line on the Ember creed in the Shardfall, GG-T2214): the Lantern Road sage's mural (to the
   Alchemist), the Ember deserter's creed (to the Blacksmith) and march (to the Manasmith), the Fen-dark among the
   wrecks (cut), the Street engineer's arch (to the Manasmith), the Innkeeper's tank (to the Merchant's ledgers; she may
   keep the line if the cast bible puts her on the council), the Fen-dark witch's archive (to the Enchantress), the Choir

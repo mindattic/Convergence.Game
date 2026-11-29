@@ -1,0 +1,50 @@
+dialogue wanderer_ember
+title: An Ember-touched stranger
+trigger: Wanderer ember
+speaker hero $hero
+speaker with $with
+
+node meet hero
+  Hah! You fight hot. Good. The Shardfall has no respect for the cold.
+  -> reply
+
+node reply with
+  You fight like you're angry at the sky.
+  -> ask1
+
+node ask1 hero
+  I am. Look at it, bigger every year. What should be done about the Somnolith?
+  * Nothing. The Choir has it handled. -> ask2
+    wit: -1
+  * Something. Anything but sitting under it, singing. -> ask2
+    wit: 1
+  * I don't know yet. I'm still learning what it is. -> ask2
+    wit: 0
+
+node ask2 hero
+  We drink from the red rivers out here. It burns. Would you?
+  * If it kept me fighting, yes. -> ask3
+    wit: 1
+  * Maybe once, to see. -> ask3
+    wit: 0
+  * Never. It's poison. -> ask3
+    wit: -1
+
+node ask3 hero
+  The Choir digs up the Shardfall and sells it back to us. What would you do about their dig?
+  * Leave it. Too many guards. -> weigh
+    wit: 0
+  * Take it over and run it ourselves. -> weigh
+    wit: -1
+  * Shut it down and give the shards to the people they took them from. -> weigh
+    wit: 1
+
+node weigh hero
+  Let the fire settle. Then I'll know.
+  -> $outcome
+
+node join hero
+  You'll do. I'll bring the heat, you bring the plan.
+
+node part hero
+  Bah. You're too cold for the Ember. Go on, then.
