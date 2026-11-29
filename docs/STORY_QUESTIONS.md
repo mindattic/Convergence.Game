@@ -10,7 +10,9 @@ From the Prose canon `Data/Prose/canon/` (05-factions, 06-arc) and BIBLE §27:
 
 - Premise: the Somnolith, an ancient thing stopped long ago and hanging beside the one Moon, now coming closer. Its mana
   is the life in every person (GG-T526, GG-T575, GG-T577). One word: mana, never essence.
-- Lead: the Commander (GG-T1305), a person of Halcyon brought back from the dead. Every hero is a present-day person.
+- Lead: the Commander (GG-T1305), amended GG-T2201: Halcyon's sleeper, laid down on purpose and woken after ten
+  thousand years with a plan only they know (wake the Ward-Engines region by region, GG-T2202). The plot is carried by
+  the caravan advisors, the war council, not the heroes (GG-T2203, `STORY_OUTLINE.md`). Every hero is a present-day person.
   Heroes are named by role with the article, no personal names (GG-T565). Each class has a female and a male version.
 - Villain: the Hierarch, the Choir's human leader, who alone knows the whole truth and drinks the skim.
 - Tone: bittersweet. Keep it simple (owner, GG-T577: "its a video game so dont make it too complex").
