@@ -28,18 +28,19 @@ namespace GridGame.App
         private static readonly Vector3 StartEuler = new Vector3(15f, 0f, 25f);
         private static readonly Vector3 TumbleRate = new Vector3(3f, 7f, 1.7f); // deg/s about local X, Y, Z
         private const float WobbleDegrees = 4f, WobbleSeconds = 40f;
-        private const float ShardsPerSecond = 12f, GlowShare = 0.2f, ShellRadius = 0.45f;
-        private const float ShardMin = 0.006f, ShardMax = 0.025f, ChunkMin = 0.03f, ChunkMax = 0.05f;
+        /// <summary>GG-T2190: the debris shed smaller and denser, with no discrete chunk bursts, so it reads as a soft
+        /// continuous tail (still the Manalith's disintegrating mass) rather than falling rocks.</summary>
+        private const float ShardsPerSecond = 16f, GlowShare = 0.2f, ShellRadius = 0.45f;
+        private const float ShardMin = 0.003f, ShardMax = 0.012f;
         private const float Speed = 0.02f, SpeedSpread = 0.5f, Fall = 0.05f, SpinMin = 30f, SpinMax = 180f;
-        private const float Life = 6f, FadeSeconds = 1.5f, BurstMin = 8f, BurstMax = 12f;
-        private const int BurstCount = 5;
+        private const float Life = 6f, FadeSeconds = 1.5f;
         /// <summary>GG-T743: the fine dust: tiny shards on their own seed, shed faster and pushed harder down the wake
         /// the closer the Manalith comes (rate DustRateMin..DustRateMax/s, push DustPushMin..DustPushMax D/s^2).</summary>
         private const float DustMin = 0.002f, DustMax = 0.006f, DustRateMin = 15f, DustRateMax = 70f;
         private const float DustPushMin = 0.01f, DustPushMax = 0.08f;
         private const int DustSeed = 7331, DustMaxParticles = 512;
-        /// <summary>The particle systems' loop. The chunk bursts are drawn once over it (8-12 s apart) and repeat with it;
-        /// GG-T684: a 600 s loop of ~60 burst entries, stepped by hand, crashed the player inside ParticleSystem.Simulate.</summary>
+        /// <summary>The particle systems' loop duration; kept short since GG-T684: a 600 s loop with many hand-stepped
+        /// entries crashed the player inside ParticleSystem.Simulate.</summary>
         private const float LoopSeconds = 120f;
         private const float GlowIntensity = 2f, RimLightIntensity = 0.4f, BloomThreshold = 1f;
         /// <summary>View space: +x right, +y up, +z toward the viewer (the camera sits on +z looking at the satellite).</summary>
@@ -53,7 +54,7 @@ namespace GridGame.App
         private Transform pivot;
         private Camera cam;
         private RenderTexture rt;
-        private ParticleSystem debris, chunks, dust;
+        private ParticleSystem debris, dust;
         private float t;
         private bool started;
 
@@ -140,7 +141,6 @@ namespace GridGame.App
             var shardMat = ShardMaterial(shardShader, ManaBlue * GlowIntensity);
             var rocks = RockMeshes(4);
             debris = SteadyDebris(shardMat, rocks);
-            chunks = Chunks(shardMat, rocks);
             dust = Dust(shardMat, rocks);
             Pose();
         }
@@ -197,21 +197,6 @@ namespace GridGame.App
                 new ParticleSystem.MinMaxGradient(flag) { mode = ParticleSystemGradientMode.RandomColor });
             var em = ps.emission;
             em.rateOverTime = ShardsPerSecond;
-            return ps;
-        }
-
-        /// <summary>The bigger chunks: BurstCount at a time, 8-12 s apart. The burst times come from the seed up front and
-        /// go in as emission bursts (ParticleSystem.Emit from script stops a hand-simulated system's own emission).</summary>
-        private ParticleSystem Chunks(Material mat, Mesh[] rocks)
-        {
-            var ps = Shards("Chunks", mat, rocks, ChunkMin, ChunkMax, new ParticleSystem.MinMaxGradient(Palette.Black));
-            var em = ps.emission;
-            em.rateOverTime = 0f;
-            var rnd = new System.Random(Seed);
-            var bursts = new List<ParticleSystem.Burst>();
-            for (float at = Range(rnd, BurstMin, BurstMax); at < LoopSeconds; at += Range(rnd, BurstMin, BurstMax))
-                bursts.Add(new ParticleSystem.Burst(at, (short)BurstCount));
-            em.SetBursts(bursts.ToArray());
             return ps;
         }
 
@@ -348,7 +333,6 @@ namespace GridGame.App
             t += dt;
             Pose();
             debris.Simulate(dt, true, !started, false);
-            chunks.Simulate(dt, true, !started, false);
             dust.Simulate(dt, true, !started, false);
             started = true;
         }
@@ -359,14 +343,8 @@ namespace GridGame.App
             var rig = Ensure();
             if (rig == null) return null;
             int frames = Mathf.RoundToInt(seconds / step);
-            int prev = 0;
-            for (int i = 0; i < frames; i++)
-            {
-                rig.Advance(step);
-                if (rig.chunks.particleCount > prev) Debug.Log($"[Build] Manalith chunk burst at t={rig.t:0.00}s");
-                prev = rig.chunks.particleCount;
-            }
-            Debug.Log($"[Build] Manalith t={rig.t:0.00}s: {rig.debris.particleCount} shards, {rig.chunks.particleCount} chunks, {rig.dust.particleCount} dust alive");
+            for (int i = 0; i < frames; i++) rig.Advance(step);
+            Debug.Log($"[Build] Manalith t={rig.t:0.00}s: {rig.debris.particleCount} shards, {rig.dust.particleCount} dust alive");
             rig.cam.backgroundColor = background;
             rig.cam.Render();
             rig.cam.backgroundColor = Palette.Clear;
@@ -407,8 +385,8 @@ namespace GridGame.App
         private void Run(bool on)
         {
             if (on == debris.isPlaying) return;
-            if (on) { debris.Play(true); chunks.Play(true); dust.Play(true); }
-            else { debris.Pause(true); chunks.Pause(true); dust.Pause(true); }
+            if (on) { debris.Play(true); dust.Play(true); }
+            else { debris.Pause(true); dust.Pause(true); }
         }
 
         private void OnDestroy()

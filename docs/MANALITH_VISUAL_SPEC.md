@@ -5,7 +5,8 @@ draw the same thing. This file is meant to be identical in both repos (GG-T680).
 other repo in the same breath.
 
 Reference frame: `docs/images/manalith-unity-00.png` (Unity, t = 20 s, black background). SpaceGod's matching
-frame goes beside it.
+frame goes beside it. **Pending re-render (GG-T2190):** the Debris section below shrank the shards and dropped the
+chunk bursts, so this frame is stale until `ManalithShot` re-renders it.
 
 ## Units and frames
 
@@ -49,23 +50,26 @@ pose(t) = Euler(pitch 15, yaw 0, roll 25)                  // start pose
 
 ## Debris
 
+**Amended 2026-11-29 (GG-T2190; owner: the falling debris read as literal rock chunks, "significantly smaller... in
+fact none" as discrete chunks, more like a comet's tail):** the steady shards shrank and thickened and the periodic
+chunk bursts are gone outright, so the shed mass reads as one soft, continuous trailing tail, not individual falling
+rocks, while still being the same disintegrating-mass particles.
+
 | Item | Value |
 |---|---|
-| Steady rate | 12 shards/s |
+| Steady rate | 16 shards/s |
 | Spawn | random points on a sphere of radius 0.45 D about the centre (the shell only) |
-| Shard size | 0.006 to 0.025 D across, uniform random |
+| Shard size | 0.003 to 0.012 D across, uniform random |
 | Start velocity | outward (radial) at 0.02 D/s ±50% (0.01 to 0.03) |
 | Fall | 0.05 D/s², constant. GridGame: screen-down. SpaceGod: toward the planet |
 | Spin | 30 to 180 deg/s about a random axis |
 | Life | 6 s, with alpha 1 until 4.5 s, then linear to 0 at 6 s |
 | Dark shards (80%) | albedo = the base texture's average colour × 0.5 = **#342E42**, lit, no emission |
 | Glowing shards (20%) | the same albedo plus MANA_BLUE emission × 2 |
-| Chunk bursts | 5 chunks of 0.03 to 0.05 D, dark, every 8 to 12 s (uniform). The same motion rules apply |
+| Chunk bursts | none (removed, GG-T2190): the bigger periodic chunks were the literal-rock-fall read; the steady shards above carry the whole effect now |
 | Shape | irregular low-poly rocks: icosahedra with each vertex radius jittered ×0.75 to 1.15 and the rock squashed (1, 0.6 to 1, 0.7 to 1). 4 variants |
 | Seed | 1337 for every random stream |
 | Simulation space | world: shards don't follow the tumble once they leave |
-
-Burst times are drawn up front from the seed: first at U(8, 12), then each next one U(8, 12) later.
 
 ## Lighting (where the engine controls it)
 
@@ -87,10 +91,9 @@ Burst times are drawn up front from the seed: first at U(8, 12), then each next 
 ## Reference frame
 
 - t = 20 s, reached in fixed 1/30 s steps from t = 0, seed 1337, on a black background.
-- Unity at that moment: 72 shards alive (12/s × 6 s, the steady state) and 5 chunks, from the burst at
-  t ≈ 17.33 s. The bursts come at t ≈ 8.87 s and 17.33 s: C#'s `System.Random(1337)` draws the burst times,
-  which are 8.85 + 8.46.
+- Unity at that moment: 96 shards alive (16/s × 6 s, the steady state). No chunk bursts (removed, GG-T2190): the
+  shed mass is one continuous trailing tail of small shards, not periodic rocks.
 - Each engine's own RNG decides the positions, sizes and spins, so expect the same counts and the same look, not
-  the same pixels. A port that wants the same burst times can copy the two numbers above.
+  the same pixels.
 - Unity re-renders it with `tools/unity.ps1 -Method GridGame.EditorTools.GridGameBuild.ManalithShot` (needs
-  graphics, not `-nographics`). The log prints the burst times and the live counts.
+  graphics, not `-nographics`). The log prints the live counts.
