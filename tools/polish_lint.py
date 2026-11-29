@@ -41,7 +41,10 @@ CS_RULES = {
     "POL-E1": ("token", [rf"\bTween\.(?:Run|Wait|Move|Fade|Shake|Pop)\(\s*{NUM}\s*[,)]"], [r"\bTiming\.\w+"]),
     "POL-E2": ("token", [r"Mathf\.Sin\(\s*\w+\s*\*\s*Mathf\.PI\s*\)", r"\bMathf\.SmoothStep\("], [r"\bEase\.\w+"]),
     "POL-A3": ("never", [r"\bFontStyle\.Bold(?:AndItalic)?\b"], []),
-    "POL-A6": ("never", [r"\.Length\s*>\s*\d+\s*\?"], []),
+    # A length-gated ternary that actually swaps in a smaller/bigger number (a hand-rolled text-fit hack), not any
+    # .Length ternary: a null/empty check or a truncation (`s.Length>400?s.Substring(0,400):s`) isn't this rule's
+    # concern (GG-T2175, 3 false positives: BattleScreen.Playback.cs:1664, BoardView.cs:1470, SkillHexTab.cs:55).
+    "POL-A6": ("never", [r"\.Length\s*>\s*\d+\s*\?\s*-?\d+(?:\.\d+)?f?\s*:\s*-?\d+(?:\.\d+)?f?\b"], []),
     "POL-E3": ("never", [r"\bTween\.\w+\(\s*Random\.Range"], []),
 }
 USS_RULES = {
