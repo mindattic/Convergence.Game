@@ -31,7 +31,7 @@
 
   function sky(frac) {
     var s = el("span", "sky");
-    s.setAttribute("aria-label", "Manalith " + frac + " of the screen, Moon " + d.moon);
+    s.setAttribute("aria-label", "Somnolith " + frac + " of the screen, Moon " + d.moon);
     var m = el("span", "lith");
     var size = Math.round(frac * 60);
     m.style.width = m.style.height = size + "px";

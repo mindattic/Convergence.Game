@@ -10,7 +10,7 @@ node a commander
   -> b
 
 node b innkeeper
-  The witch read it while you stared. Halcyon couldn't stop the Manalith, so it fed it to sleep and drank what spilled. Every scrap of mana in us is the Manalith's. And you were in that room. I'm still deciding what I think of that.
+  The witch read it while you stared. Halcyon couldn't stop the Somnolith, so it fed it to sleep and drank what spilled. Every scrap of mana in us is the Somnolith's. And you were in that room. I'm still deciding what I think of that.
   * And you? You saw that face as well. -> speak
     if: TrustAtLeast $trusted 25
   * Take the time you need. I'm still deciding too.

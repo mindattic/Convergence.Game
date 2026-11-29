@@ -1934,3 +1934,12 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
   above that say Manalith are kept as written.
 - *Why:* owner decision in chat, 2026-11-29: "Manalith" is too generic and does not make the thing hanging over the
   player's head all game frightening; the sleep-stone does.
+
+## 2026-11-29 — Internal ids follow the Somnolith name (owner, GG-T2196)
+
+- **Was** (entry above, GG-T2194): internal ids kept `Manalith`.
+- **Now:** code, shaders, `Resources/Somnolith/`, the sky art (`Sky/somnolith-00.png`, `somnolith-shard-00..05`), the
+  `sky.json` key and `SkyDef` field, `tools/make_sky_assets.py --somnolith` and the visual spec
+  (`docs/SOMNOLITH_VISUAL_SPEC.md`) say Somnolith; assets moved with their `.meta`, GUIDs unchanged. The canon file
+  `Data/Prose/canon/02-manalith.md` and the Prose key `GG-SOMNOLITH` stay.
+- *Why:* owner, 2026-11-29: "rename 'Manalith' to 'Somnolith' update all lore and everything."

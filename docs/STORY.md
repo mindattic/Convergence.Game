@@ -5,7 +5,7 @@ screen crawls, everything is sourced from prose ... the Game handles gameplay, a
 
 - **Canon** (the premise, factions, places, characters and their relations) is the Prose universe **`gridgame`**
   ("GridGame") in the Prose narrative engine (`D:\Projects\MindAttic\Prose`): its UniverseCanon sections, staged in
-  `Data/Prose/canon/`. The premise is the owner's *the Manalith* (2026-11-21, amended GG-T577): an ancient thing, not a
+  `Data/Prose/canon/`. The premise is the owner's *the Somnolith* (2026-11-21, amended GG-T577): an ancient thing, not a
   moon, stopped long ago and hanging in the sky beside the Moon, now coming closer; its mana is the life in every
   person; the player is the Commander (GG-T1305, replacing the Warden), a person of Halcyon
   brought back from the dead who leads present-day heroes but does not fight, and near whom Halcyon tech wakes; the

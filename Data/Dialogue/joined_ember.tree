@@ -5,7 +5,7 @@ speaker commander $commander
 speaker hero $hero
 
 node open commander
-  The knight from the Ember sits with their back to the fire, red-and-black armour still on, facing the dark where the Manalith hangs.
+  The knight from the Ember sits with their back to the fire, red-and-black armour still on, facing the dark where the Somnolith hangs.
   * You fought beside us a long while before you joined. Why now? -> walked
     if: TrustAtLeast $hero 15
   * You've joined the caravan. Before we march, I want to talk. -> signed
@@ -19,14 +19,14 @@ node signed hero
   -> rivers
 
 node rivers hero
-  Where I come from we drink from the red rivers under the fallen shards. It burns going down. It's the Manalith's own body, and we take it into ours.
+  Where I come from we drink from the red rivers under the fallen shards. It burns going down. It's the Somnolith's own body, and we take it into ours.
   -> want
 
 node want commander
   The knight's gauntlet tightens on a cup that isn't there.
   * Then tell me what you want. I'd rather know than guess. -> want_truth
     do: AddTrust $hero 6
-  * I don't know what the Manalith is. I'm not ready to decide its fate. -> unsure
+  * I don't know what the Somnolith is. I'm not ready to decide its fate. -> unsure
     do: AddTrust $hero 3
   * Whatever the Ember wants, here you follow my lead. -> lead
     do: AddTrust $hero -5

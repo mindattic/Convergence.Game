@@ -5,7 +5,7 @@ Owner ask: colorize enemy art so a "Red" or "Albino" or rarer breed looks like a
 ## 1. How GridGame draws creatures today
 
 - **UI Toolkit, not sprites.** There is no SpriteRenderer for units. Tokens are `VisualElement`s with `style.backgroundImage` (see `App/Battle/BoardView.cs`, `App/Services/Art.cs`). The only colour control now is `unityBackgroundImageTintColor`, a flat multiply. Multiply alone can only darken or tint, which is why a tint looks cheap.
-- **Built-in render pipeline.** `Packages/manifest.json` has no URP/HDRP. Custom shaders already exist in `Resources/Shaders` (Manalith bloom and satellite), and the Manalith already renders to a RenderTexture that UI Toolkit shows. That is a working precedent for "GPU-draw into a texture, hand it to UI Toolkit".
+- **Built-in render pipeline.** `Packages/manifest.json` has no URP/HDRP. Custom shaders already exist in `Resources/Shaders` (Somnolith bloom and satellite), and the Somnolith already renders to a RenderTexture that UI Toolkit shows. That is a working precedent for "GPU-draw into a texture, hand it to UI Toolkit".
 - **Art is painted / AI-generated, not pixel art.** Portraits and creatures are 1024x1024 RGBA PNGs in `Assets/GridGame/Resources/Portraits/` (about 520 files), named `word-word-NN.png` (`slime-00..03`, `bat-00..02`). Bilinear filter, no mipmaps, sRGB, max size 2048. Painted art has soft gradients and anti-aliased edges, so hard palette indexing (classic pixel-art swaps) does not fit.
 - **Variants already exist as `-NN` files** (`AssetNames`, variant 00 = default). Breeds are a different axis: same drawing, different colouring. Do not burn `-NN` numbers on them.
 - Art authoring scripts live in the sibling GridGame.Studio repo (GG-T579); `tools/` here only checks assets.
@@ -75,7 +75,7 @@ Albino is a ramp plus a keep-region change, not a plain desaturate:
 **Bake-on-load, mask-driven, ramp-based recolor in OKLab.**
 
 1. Keep the base art untouched. Add `<stem>-mask.png` (R = body, G = secondary, B = keep-as-is) beside it.
-2. Add one shader `GridGame/BreedRecolor` in `Resources/Shaders`. `Art` runs it once per (sprite, breed) with `Graphics.Blit` into a RenderTexture, reads it into a cached `Texture2D`, and returns that. UI Toolkit shows it exactly like today's art: no UI change, no per-frame cost. The Manalith RT path already proves the pattern here.
+2. Add one shader `GridGame/BreedRecolor` in `Resources/Shaders`. `Art` runs it once per (sprite, breed) with `Graphics.Blit` into a RenderTexture, reads it into a cached `Texture2D`, and returns that. UI Toolkit shows it exactly like today's art: no UI change, no per-frame cost. The Somnolith RT path already proves the pattern here.
 3. Breeds are **data** (`Content/*.json`), picked by a seeded weighted roll when an enemy spawns. Core stays pure C#: it only stores the breed id string; colour lives in the App layer.
 4. Core and rules never see colour. A breed may later carry a stat multiplier, but that is a separate bible decision.
 

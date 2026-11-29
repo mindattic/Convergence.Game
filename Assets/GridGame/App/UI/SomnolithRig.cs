@@ -6,36 +6,36 @@ using UnityEngine.UIElements;
 namespace GridGame.App
 {
     /// <summary>
-    /// GG-T679/GG-T680: the Manalith as a real 3D satellite, a self-contained layer any backdrop can show. One shared rig
+    /// GG-T679/GG-T680: the Somnolith as a real 3D satellite, a self-contained layer any backdrop can show. One shared rig
     /// (off-screen, on its own layer) holds the Midnight Geode model tumbling slowly, the debris it sheds, its two lights
     /// and a camera that renders all of it, with bloom, into one transparent <see cref="Texture"/>. A layer shows that
     /// texture as its background (<see cref="Attach"/>); the rig renders only while an attached layer is on a panel.
-    /// Every number comes from docs/MANALITH_VISUAL_SPEC.md, shared with SpaceGod (US-T458), in satellite diameters D
+    /// Every number comes from docs/SOMNOLITH_VISUAL_SPEC.md, shared with SpaceGod (US-T458), in satellite diameters D
     /// (D = the model's longest bounding-box edge, scaled here to 1 unit). Reduce Motion holds pose and debris still.
     /// </summary>
-    public sealed class ManalithRig : MonoBehaviour
+    public sealed class SomnolithRig : MonoBehaviour
     {
         public const int Layer = 30; // VfxPrefabLayer owns 31
-        public const string ModelKey = "Manalith/manalith-satellite-00";
+        public const string ModelKey = "Somnolith/somnolith-satellite-00";
         /// <summary>The share of the frame's height the satellite's diameter fills (the layer sizes itself by this).</summary>
         public const float FillHeight = 0.7f;
         public const float FovDegrees = 30f;
         public const int Seed = 1337;
 
         public static readonly Color ManaBlue = Palette.OrbLit;
-        public static readonly Color RockColor = Palette.ManalithRock;
+        public static readonly Color RockColor = Palette.SomnolithRock;
 
         private static readonly Vector3 StartEuler = new Vector3(15f, 0f, 25f);
         private static readonly Vector3 TumbleRate = new Vector3(3f, 7f, 1.7f); // deg/s about local X, Y, Z
         private const float WobbleDegrees = 4f, WobbleSeconds = 40f;
         /// <summary>GG-T2190: the debris shed smaller and denser, with no discrete chunk bursts, so it reads as a soft
-        /// continuous tail (still the Manalith's disintegrating mass) rather than falling rocks.</summary>
+        /// continuous tail (still the Somnolith's disintegrating mass) rather than falling rocks.</summary>
         private const float ShardsPerSecond = 16f, GlowShare = 0.2f, ShellRadius = 0.45f;
         private const float ShardMin = 0.003f, ShardMax = 0.012f;
         private const float Speed = 0.02f, SpeedSpread = 0.5f, Fall = 0.05f, SpinMin = 30f, SpinMax = 180f;
         private const float Life = 6f, FadeSeconds = 1.5f;
         /// <summary>GG-T743: the fine dust: tiny shards on their own seed, shed faster and pushed harder down the wake
-        /// the closer the Manalith comes (rate DustRateMin..DustRateMax/s, push DustPushMin..DustPushMax D/s^2).</summary>
+        /// the closer the Somnolith comes (rate DustRateMin..DustRateMax/s, push DustPushMin..DustPushMax D/s^2).</summary>
         private const float DustMin = 0.002f, DustMax = 0.006f, DustRateMin = 15f, DustRateMax = 70f;
         private const float DustPushMin = 0.01f, DustPushMax = 0.08f;
         private const int DustSeed = 7331, DustMaxParticles = 512;
@@ -48,7 +48,7 @@ namespace GridGame.App
         internal static readonly Vector3 KeyFrom = new Vector3(-0.5f, 0.7f, 0.5f), RimFrom = new Vector3(0.4f, 0.3f, -1f);
         private const int TexSize = 768;
 
-        private static ManalithRig instance;
+        private static SomnolithRig instance;
         private static readonly List<WeakReference<VisualElement>> users = new List<WeakReference<VisualElement>>();
 
         private Transform pivot;
@@ -61,7 +61,7 @@ namespace GridGame.App
         /// <summary>The rig's live render, or null when the model is missing (callers fall back to the flat art).</summary>
         public static Texture Texture => Ensure() != null ? instance.rt : null;
 
-        /// <summary>Shows the live Manalith as <paramref name="e"/>'s background; the rig renders while it is on a panel.</summary>
+        /// <summary>Shows the live Somnolith as <paramref name="e"/>'s background; the rig renders while it is on a panel.</summary>
         public static bool Attach(VisualElement e)
         {
             var rig = Ensure();
@@ -71,16 +71,16 @@ namespace GridGame.App
             return true;
         }
 
-        private static ManalithRig Ensure()
+        private static SomnolithRig Ensure()
         {
             if (instance != null) return instance;
             var model = Resources.Load<GameObject>(ModelKey);
-            var satShader = Resources.Load<Shader>("Shaders/ManalithSatellite");
+            var satShader = Resources.Load<Shader>("Shaders/SomnolithSatellite");
             if (model == null || satShader == null) return null;
-            var go = new GameObject("ManalithRig") { hideFlags = HideFlags.DontSave };
+            var go = new GameObject("SomnolithRig") { hideFlags = HideFlags.DontSave };
             if (Application.isPlaying) DontDestroyOnLoad(go);
             go.transform.position = new Vector3(-50000f, 0f, 0f); // far from the VFX rig and anything else
-            instance = go.AddComponent<ManalithRig>();
+            instance = go.AddComponent<SomnolithRig>();
             instance.Build(model, satShader);
             return instance;
         }
@@ -92,9 +92,9 @@ namespace GridGame.App
             pivot.SetParent(transform, false);
             var inst = Instantiate(model, pivot, false);
             var mat = new Material(satShader);
-            mat.SetTexture("_MainTex", Resources.Load<Texture2D>("Manalith/manalith-satellite-00"));
-            mat.SetTexture("_MetallicGlossMap", Resources.Load<Texture2D>("Manalith/manalith-satellite-metallic-00"));
-            mat.SetTexture("_BumpMap", Resources.Load<Texture2D>("Manalith/manalith-satellite-normal-00"));
+            mat.SetTexture("_MainTex", Resources.Load<Texture2D>("Somnolith/somnolith-satellite-00"));
+            mat.SetTexture("_MetallicGlossMap", Resources.Load<Texture2D>("Somnolith/somnolith-satellite-metallic-00"));
+            mat.SetTexture("_BumpMap", Resources.Load<Texture2D>("Somnolith/somnolith-satellite-normal-00"));
             mat.SetFloat("_BumpScale", 1f);
             mat.SetColor("_RimColor", ManaBlue);
             mat.SetFloat("_RimPower", 3f);
@@ -127,17 +127,17 @@ namespace GridGame.App
             cam.allowHDR = true;
             cam.allowMSAA = true;
             cam.depth = -60;
-            rt = new RenderTexture(TexSize, TexSize, 24, RenderTextureFormat.ARGBHalf) { name = "Manalith", antiAliasing = 4 };
+            rt = new RenderTexture(TexSize, TexSize, 24, RenderTextureFormat.ARGBHalf) { name = "Somnolith", antiAliasing = 4 };
             rt.Create();
             cam.targetTexture = rt;
-            var bloom = cam.gameObject.AddComponent<ManalithBloom>();
+            var bloom = cam.gameObject.AddComponent<SomnolithBloom>();
             bloom.Threshold = BloomThreshold;
             cam.enabled = false;
 
             Light(KeyFrom, Palette.White, 1f);
             Light(RimFrom, ManaBlue, RimLightIntensity);
 
-            var shardShader = Resources.Load<Shader>("Shaders/ManalithShard");
+            var shardShader = Resources.Load<Shader>("Shaders/SomnolithShard");
             var shardMat = ShardMaterial(shardShader, ManaBlue * GlowIntensity);
             var rocks = RockMeshes(4);
             debris = SteadyDebris(shardMat, rocks);
@@ -344,7 +344,7 @@ namespace GridGame.App
             if (rig == null) return null;
             int frames = Mathf.RoundToInt(seconds / step);
             for (int i = 0; i < frames; i++) rig.Advance(step);
-            Debug.Log($"[Build] Manalith t={rig.t:0.00}s: {rig.debris.particleCount} shards, {rig.dust.particleCount} dust alive");
+            Debug.Log($"[Build] Somnolith t={rig.t:0.00}s: {rig.debris.particleCount} shards, {rig.dust.particleCount} dust alive");
             rig.cam.backgroundColor = background;
             rig.cam.Render();
             rig.cam.backgroundColor = Palette.Clear;
@@ -368,7 +368,7 @@ namespace GridGame.App
             Pose();
         }
 
-        /// <summary>GG-T734: how close the Manalith has come (0 far off .. 1 at its fullest, from story progress): the closer,
+        /// <summary>GG-T734: how close the Somnolith has come (0 far off .. 1 at its fullest, from story progress): the closer,
         /// the harder it sheds (up to 2.5x the steady shard rate). <paramref name="wakeAngle"/> is the backdrop's wake
         /// direction (screen degrees clockwise from right): GG-T743 streams the fine dust along it, faster and denser as it nears.</summary>
         public static void SetApproach(float approach, float wakeAngle)
@@ -396,9 +396,9 @@ namespace GridGame.App
         }
     }
 
-    /// <summary>The rig camera's bloom (Hidden/GridGame/ManalithBloom): threshold, four box down/up steps, combine.</summary>
+    /// <summary>The rig camera's bloom (Hidden/GridGame/SomnolithBloom): threshold, four box down/up steps, combine.</summary>
     [ExecuteAlways] // the screenshot tool renders the rig from batchmode, outside play mode
-    public sealed class ManalithBloom : MonoBehaviour
+    public sealed class SomnolithBloom : MonoBehaviour
     {
         public float Threshold = 1f, Intensity = 1f;
         private const int Steps = 4;
@@ -409,7 +409,7 @@ namespace GridGame.App
         {
             if (mat == null)
             {
-                var s = Resources.Load<Shader>("Shaders/ManalithBloom");
+                var s = Resources.Load<Shader>("Shaders/SomnolithBloom");
                 if (s == null) { Graphics.Blit(src, dst); return; }
                 mat = new Material(s) { hideFlags = HideFlags.DontSave };
             }

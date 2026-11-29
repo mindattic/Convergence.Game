@@ -34,7 +34,7 @@ Notes:
 - Story text already lives apart from gameplay JSON (BIBLE section 27.2, [PROSE.md](../PROSE.md)), so that half is keyed
   and can be translated per key. The gameplay-JSON half mixes ids, flags and display text in the same objects, so each
   file needs its display fields identified and overlaid.
-- Names and glossary terms need a translator glossary first; the lore uses coined words (Manalith, Hollow, the tithe)
+- Names and glossary terms need a translator glossary first; the lore uses coined words (Somnolith, Hollow, the tithe)
   that must be fixed once and reused.
 - The ~800 `.cs` literals are small beside the content, but their interpolation makes them the long pole for engineering.
 

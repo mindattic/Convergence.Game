@@ -4,9 +4,9 @@ One spec for the Somnolith / Midnight Geode satellite, so GridGame (Unity, GG-T6
 draw the same thing. This file is meant to be identical in both repos (GG-T680). Change a value here and in the
 other repo in the same breath.
 
-Reference frame: `docs/images/manalith-unity-00.png` (Unity, t = 20 s, black background). SpaceGod's matching
+Reference frame: `docs/images/somnolith-unity-00.png` (Unity, t = 20 s, black background). SpaceGod's matching
 frame goes beside it. **Pending re-render (GG-T2190):** the Debris section below shrank the shards and dropped the
-chunk bursts, so this frame is stale until `ManalithShot` re-renders it.
+chunk bursts, so this frame is stale until `SomnolithShot` re-renders it.
 
 ## Units and frames
 
@@ -22,7 +22,7 @@ chunk bursts, so this frame is stale until `ManalithShot` re-renders it.
 - Meshy "Midnight Geode" (2026-11-22): the FBX plus base colour, metallic, roughness and normal PNGs (2048²).
 - The source mesh has 1,218,020 polygons and is about 1.901 x 1.164 x 1.162 in Blender units. GridGame ships a
   decimated copy: 40,000 triangles (Blender Decimate, collapse), with the textures at 1024².
-  - Unity: `Resources/Manalith/manalith-satellite-00.fbx` and `-00.png` (base), `-normal-00.png`, and
+  - Unity: `Resources/Somnolith/somnolith-satellite-00.fbx` and `-00.png` (base), `-normal-00.png`, and
     `-metallic-00.png`. The last one is packed: R = metallic, A = smoothness = 1 − roughness.
 
 ## Tumble (closed form, so it is the same at any frame rate)
@@ -95,5 +95,5 @@ rocks, while still being the same disintegrating-mass particles.
   shed mass is one continuous trailing tail of small shards, not periodic rocks.
 - Each engine's own RNG decides the positions, sizes and spins, so expect the same counts and the same look, not
   the same pixels.
-- Unity re-renders it with `tools/unity.ps1 -Method GridGame.EditorTools.GridGameBuild.ManalithShot` (needs
+- Unity re-renders it with `tools/unity.ps1 -Method GridGame.EditorTools.GridGameBuild.SomnolithShot` (needs
   graphics, not `-nographics`). The log prints the live counts.

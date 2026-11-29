@@ -19,7 +19,7 @@ node signed hero
   -> lantern
 
 node lantern hero
-  We keep the lanterns lit through the gorges, all the way to the pilgrim shrines. We do not ask why the Manalith hangs there. You ask a great deal, I think.
+  We keep the lanterns lit through the gorges, all the way to the pilgrim shrines. We do not ask why the Somnolith hangs there. You ask a great deal, I think.
   -> asks
 
 node asks commander

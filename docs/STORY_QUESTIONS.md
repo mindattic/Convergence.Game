@@ -8,7 +8,7 @@ and the answers are recorded under "Decisions" below (and then in BIBLE §27 and
 
 From the Prose canon `Data/Prose/canon/` (05-factions, 06-arc) and BIBLE §27:
 
-- Premise: the Manalith, an ancient thing stopped long ago and hanging beside the one Moon, now coming closer. Its mana
+- Premise: the Somnolith, an ancient thing stopped long ago and hanging beside the one Moon, now coming closer. Its mana
   is the life in every person (GG-T526, GG-T575, GG-T577). One word: mana, never essence.
 - Lead: the Commander (GG-T1305), a person of Halcyon brought back from the dead. Every hero is a present-day person.
   Heroes are named by role with the article, no personal names (GG-T565). Each class has a female and a male version.
@@ -18,13 +18,13 @@ From the Prose canon `Data/Prose/canon/` (05-factions, 06-arc) and BIBLE §27:
 - Morrow stays a place name, final (owner 2026-11-23, GG-T648): Morrow's Shadow I-III, the region rule Morrow's Dark and
   the chapter Morrow Holds. Only the moon lost the name.
 - Retired: Pale Concord, Bright Host and its war, celestials/angels, the Herald as a Host messenger, "Morrow"/"the moon"
-  for the Manalith, heroes as sleepers, Echo class, the Longmother/spider-town premise (GG-T120), *Under Morrow*, *A War
+  for the Somnolith, heroes as sleepers, Echo class, the Longmother/spider-town premise (GG-T120), *Under Morrow*, *A War
   in Heaven*.
 
 ## Housekeeping before the discussion
 
 - **GG-T277** (open in USER_STORIES, 2026-11-05) still describes the Longmother premise and says to hold lore until the
-  owner gives direction. The owner has since given direction (the Manalith, 2026-11-21). Options: (a) close GG-T277 as
+  owner gives direction. The owner has since given direction (the Somnolith, 2026-11-21). Options: (a) close GG-T277 as
   superseded by GG-T526/GG-T577; (b) keep it open and fold it into this ticket; (c) leave it for the crawl rewrite only.
   Suggested: (a), once this discussion is done.
 - `docs/STORY_OUTLINE.md` is marked superseded but still carries the old open questions (what the moon is, who the
@@ -35,8 +35,8 @@ From the Prose canon `Data/Prose/canon/` (05-factions, 06-arc) and BIBLE §27:
 ### Q1. Premise: how much does the player learn, and when?
 
 The canon holds a lot (the bond, the skim, the blanking, the shell, the Bloom). The reveal order in 06-arc is: the
-Manalith is not on the oldest art (Lantern Road), the shell and its body (Shardfall), the arches are taps (Anchor
-Wastes), the Still's surplus, Halcyon's archive (the mana in everyone is the Manalith's), the Cathedral (the skim).
+Somnolith is not on the oldest art (Lantern Road), the shell and its body (Shardfall), the arches are taps (Anchor
+Wastes), the Still's surplus, Halcyon's archive (the mana in everyone is the Somnolith's), the Cathedral (the skim).
 - A. Keep that order; the full bond is revealed at Halcyon (chapter 4), before the Hierarch.
 - B. Hold the bond back until after the Hierarch falls, so the Cathedral is about the skim only and the postgame carries
   the bigger reveal.
@@ -45,7 +45,7 @@ Wastes), the Still's surplus, Halcyon's archive (the mana in everyone is the Man
 ### Q2. Factions: what part does each of the six peoples play?
 
 Street, Free Holds, Lantern Road, Fen-dark, Ember, Wild are heroes' origins. Only the Ember have a stated stance (most
-want the Manalith down; a few don't). The others have no stated stake in the endings.
+want the Somnolith down; a few don't). The others have no stated stake in the endings.
 - A. Each people backs one ending (for example Ember = let it come, Lantern Road = keep it asleep, Street/Fen-dark = cut
   the lines, Free Holds and Wild split) and their heroes comment on the final choice in party talks.
 - B. Peoples stay flavour only; heroes disagree as individuals by role, not by faction.

@@ -927,9 +927,9 @@
 
 /* ── Menu theme: Manapunk (GG-T678, BIBLE §11.5; owner 2026-11-22: "not steampunk but manapunk... like a high tech
    facility but also old and abandoned"). Between Dark and Classic: Dark's flat, quiet surfaces, tinted toward the
-   Manalith's indigo. Smoked-glass panes (themes.json gradient #22203A→#100F1C, a faint soft-light wear), framed by
+   Somnolith's indigo. Smoked-glass panes (themes.json gradient #22203A→#100F1C, a faint soft-light wear), framed by
    thin pewter rails (#60646F, darker #34363F underneath), with contained mana as the one accent: the window's top edge
-   is a lit conduit (#7590C8, sampled from the Manalith art), and so is the active tab and the primary button. Sizes
+   is a lit conduit (#7590C8, sampled from the Somnolith art), and so is the active tab and the primary button. Sizes
    and radii are exactly .theme-dark's, so layout and the POL-C1 lint are untouched; only colour changes. Text #E6E6EE,
    dim #A4A3BC (both above 6:1 on every pane). gold / good / bad / rarity stay semantic. */
 .theme-manapunk .stage { background-color: rgb(12, 12, 22); color: rgb(230, 230, 238); }

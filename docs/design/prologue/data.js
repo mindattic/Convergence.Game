@@ -7,7 +7,7 @@ window.PROLOGUE = {
   premise: [
     "The Commander, the last sleeper of Halcyon, wakes too late in a Halcyon vault under the Tithe Moors. Moorfolk scavengers prying at its door (the Knight, the Barbarian and the Cleric) are fighting slimes drawn to the leaking mana when the vault's lights, and their own dead Mana Orbs, wake around the Commander.",
     "They take the Commander to the hamlet of Tithe, which the Captain's Tithe Collector bleeds dry and where he holds a Red Mage prisoner at the toll bridge. The first clash fails: his plate faces the party, rocks guard his flanks and every blow clangs. They fall back, camp, and the Barbarian learns Sunder. In the rematch Sunder shatters the plate. The Red Mage joins, the Collector's chest holds a Tome of Bolt, and his white tithe wagon becomes the caravan.",
-    "On the road only the Commander sees a waystone glint. Its Halcyon Ward-Engine can be hurt only by Lightning. The Red Mage casts Bolt, the stone wakes, its circle rolls out over the moor and the Manalith eases a touch. That ends the prologue."
+    "On the road only the Commander sees a waystone glint. Its Halcyon Ward-Engine can be hurt only by Lightning. The Red Mage casts Bolt, the stone wakes, its circle rolls out over the moor and the Somnolith eases a touch. That ends the prologue."
   ],
   bar: [
     ["Believable", "Every lesson is something these people would do anyway: buy a potion before a fight, run from one they can't win, train, try again."],
@@ -53,7 +53,7 @@ window.PROLOGUE = {
       what: "A glob slime blocks the way out and the Cleric is hurt.",
       teaches: ["Abilities, Spells, Heal, Cast", "Tap anything to read it (Info)"],
       battle: { stage: "tutorial-03", foes: "slimes, a bat, a glob slime", note: "As built." },
-      reward: "Out under the sky, the Manalith a speck beside the Moon.",
+      reward: "Out under the sky, the Somnolith a speck beside the Moon.",
       skip: "As drill 1.",
       cards: [{ at: 1.0, text: "Abilities, Spells, Heal, Cast" }] },
     { id: "leg1", title: "The Road to Tithe", start: 7.75, minutes: 3,
@@ -114,8 +114,8 @@ window.PROLOGUE = {
       cards: [{ at: 0.8, text: "Only Lightning hurts it: check its Info" }, { at: 3.0, text: "Waking the stone (conversation)" }] },
     { id: "stone", title: "The Stone Wakes", start: 32.25, minutes: 1.5,
       node: { id: "greenvalley.waystone-1", kind: "Waystone", name: "The Sleeping Stone" },
-      what: "The Commander lays a hand on it and it hums awake. Its circle rolls out across the moor, fog lifts off the roads it touches, and in the sky the Manalith eases a hair. The region card: The Tithe Moors.",
-      teaches: ["Why you seek waystones: a safe circle, fog lifted, Mana Dust, the Manalith eases"],
+      what: "The Commander lays a hand on it and it hums awake. Its circle rolls out across the moor, fog lifts off the roads it touches, and in the sky the Somnolith eases a hair. The region card: The Tithe Moors.",
+      teaches: ["Why you seek waystones: a safe circle, fog lifted, Mana Dust, the Somnolith eases"],
       battle: null,
       reward: "The first waystone woken (tally 1), its circle, Mana Dust gathering. The Tithe Moors opens.",
       skip: "Skip shows the region card.",

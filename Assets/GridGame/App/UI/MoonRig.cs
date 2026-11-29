@@ -6,8 +6,8 @@ using UnityEngine.UIElements;
 namespace GridGame.App
 {
     /// <summary>
-    /// GG-T681: the ordinary Moon as a real 3D body, a stage layer like the Manalith. It shares the Manalith's render path
-    /// (<see cref="ManalithRig"/>): the same PBR shader with its rim turned off, the same key light direction (one sun for
+    /// GG-T681: the ordinary Moon as a real 3D body, a stage layer like the Somnolith. It shares the Somnolith's render path
+    /// (<see cref="SomnolithRig"/>): the same PBR shader with its rim turned off, the same key light direction (one sun for
     /// both bodies), an off-screen camera into a transparent texture, and the bloom pass at zero intensity, which only
     /// un-premultiplies the edges for UI Toolkit. The sphere and its maps are built in code from a fixed seed: highland
     /// and dark maria albedo, craters with raised rims and a few bright ray systems, and a normal map from that height.
@@ -15,7 +15,7 @@ namespace GridGame.App
     /// </summary>
     public sealed class MoonRig : MonoBehaviour
     {
-        public const int Layer = 29; // ManalithRig owns 30, VfxPrefabLayer 31
+        public const int Layer = 29; // SomnolithRig owns 30, VfxPrefabLayer 31
         /// <summary>The share of the frame's height the Moon's diameter fills (the layer sizes itself by this).</summary>
         public const float FillHeight = 0.9f;
         private const float FovDegrees = 20f, SpinDegreesPerSecond = 0.8f, AxisTilt = 6.7f;
@@ -43,11 +43,11 @@ namespace GridGame.App
         private static MoonRig Ensure()
         {
             if (instance != null) return instance;
-            var shader = Resources.Load<Shader>("Shaders/ManalithSatellite");
+            var shader = Resources.Load<Shader>("Shaders/SomnolithSatellite");
             if (shader == null) return null;
             var go = new GameObject("MoonRig") { hideFlags = HideFlags.DontSave };
             if (Application.isPlaying) DontDestroyOnLoad(go);
-            go.transform.position = new Vector3(-60000f, 0f, 0f); // apart from the Manalith rig and the VFX rig
+            go.transform.position = new Vector3(-60000f, 0f, 0f); // apart from the Somnolith rig and the VFX rig
             instance = go.AddComponent<MoonRig>();
             instance.Build(shader);
             return instance;
@@ -90,7 +90,7 @@ namespace GridGame.App
             rt = new RenderTexture(TexSize, TexSize, 24, RenderTextureFormat.ARGBHalf) { name = "Moon", antiAliasing = 4 };
             rt.Create();
             cam.targetTexture = rt;
-            var edge = cam.gameObject.AddComponent<ManalithBloom>();
+            var edge = cam.gameObject.AddComponent<SomnolithBloom>();
             edge.Intensity = 0f;
             cam.enabled = false;
 
@@ -101,7 +101,7 @@ namespace GridGame.App
             key.intensity = 1f;
             key.shadows = LightShadows.None;
             key.cullingMask = 1 << Layer;
-            key.transform.rotation = Quaternion.LookRotation(-ManalithRig.ViewToWorld(ManalithRig.KeyFrom));
+            key.transform.rotation = Quaternion.LookRotation(-SomnolithRig.ViewToWorld(SomnolithRig.KeyFrom));
             Pose();
         }
 

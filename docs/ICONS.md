@@ -22,7 +22,7 @@ Rules:
 - **One concept, one icon.** The same concept uses the same silhouette everywhere. Quests on the hub tile and quest
   markers on the map share `lorc/scroll-unfurled`, and Bounties share the skull. Two different concepts never share a
   silhouette and palette in one group. `tools/check_kit_icons.py` already enforces this for hero kits.
-- **The palette carries the meaning.** Chrome and navigation use `manapunk`, the Manalith blue of BIBLE 11.5. Locked,
+- **The palette carries the meaning.** Chrome and navigation use `manapunk`, the Somnolith blue of BIBLE 11.5. Locked,
   disabled, muted and spent states use `pewter`. Danger and leaving use `wine`. Content icons keep their element or
   material palette (`fire`, `steel`, `arcane`...). Rarity has one silhouette, and the tier is its palette.
 - **Real art wins over an icon.** A hero thumbnail, a keeper portrait or a region tile stays the picture wherever it
@@ -52,7 +52,7 @@ Every palette in `tools/icons.json` stays. GG-T2050 adds three for chrome:
 
 | Palette | Light | Base | Dark | Use |
 |---|---|---|---|---|
-| `manapunk` | `#ACA5D3` | `#7590C8` | `#41386F` | navigation, chrome, settings rows (the Manalith blue, `Palette.OrbLit`) |
+| `manapunk` | `#ACA5D3` | `#7590C8` | `#41386F` | navigation, chrome, settings rows (the Somnolith blue, `Palette.OrbLit`) |
 | `pewter` | `#8C909C` | `#60646F` | `#34363F` | locked, disabled, muted, acted, developer (`Palette.Pewter*`) |
 | `wine` | `#E8A0BC` | `#963659` | `#3E1022` | quit and leave (the danger button rim) |
 

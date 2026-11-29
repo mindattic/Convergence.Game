@@ -3,12 +3,12 @@ using System.Collections.Generic;
 
 namespace GridGame.Core.World
 {
-    /// <summary>Tuning for woken Mana Waystones (BIBLE 28.8): Mana Dust gathering at each stone and how far each eases the Manalith.</summary>
+    /// <summary>Tuning for woken Mana Waystones (BIBLE 28.8): Mana Dust gathering at each stone and how far each eases the Somnolith.</summary>
     public sealed class WaystoneDustConfig
     {
         public double DustPerHour = 0.5;
         public int CapPerStone = 12;
-        public float ManalithStepPerStone = 0.006f;
+        public float SomnolithStepPerStone = 0.006f;
         public float MinSizeFactor = 0.7f;
     }
 
@@ -65,12 +65,12 @@ namespace GridGame.Core.World
             return total;
         }
 
-        /// <summary>The Manalith's size once <paramref name="wokenCount"/> stones are woken: each eases it by a step of the
+        /// <summary>The Somnolith's size once <paramref name="wokenCount"/> stones are woken: each eases it by a step of the
         /// base size, never below <see cref="WaystoneDustConfig.MinSizeFactor"/> of it.</summary>
-        public static float ManalithSize(float baseSize, int wokenCount, WaystoneDustConfig config = null)
+        public static float SomnolithSize(float baseSize, int wokenCount, WaystoneDustConfig config = null)
         {
             var c = config ?? Default;
-            float eased = baseSize * (1f - c.ManalithStepPerStone * Math.Max(0, wokenCount));
+            float eased = baseSize * (1f - c.SomnolithStepPerStone * Math.Max(0, wokenCount));
             return Math.Max(baseSize * c.MinSizeFactor, eased);
         }
     }

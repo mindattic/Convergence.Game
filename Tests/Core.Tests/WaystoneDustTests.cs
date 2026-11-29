@@ -5,7 +5,7 @@ using NUnit.Framework;
 
 namespace GridGame.Tests
 {
-    /// <summary>Mana Dust at woken waystones and the Manalith step (GG-T1693).</summary>
+    /// <summary>Mana Dust at woken waystones and the Somnolith step (GG-T1693).</summary>
     public class WaystoneDustTests
     {
         static WaystoneDust Make()
@@ -82,14 +82,14 @@ namespace GridGame.Tests
         }
 
         [Test]
-        public void Manalith_shrinks_per_woken_stone_and_clamps_at_the_floor()
+        public void Somnolith_shrinks_per_woken_stone_and_clamps_at_the_floor()
         {
-            var cfg = new WaystoneDustConfig { ManalithStepPerStone = 0.01f, MinSizeFactor = 0.7f };
-            Assert.That(WaystoneDust.ManalithSize(0.5f, 0, cfg), Is.EqualTo(0.5f).Within(1e-6));
-            Assert.That(WaystoneDust.ManalithSize(0.5f, 10, cfg), Is.EqualTo(0.45f).Within(1e-6));
-            Assert.That(WaystoneDust.ManalithSize(0.5f, 10, cfg), Is.LessThan(WaystoneDust.ManalithSize(0.5f, 5, cfg)));
-            Assert.That(WaystoneDust.ManalithSize(0.5f, 1000, cfg), Is.EqualTo(0.35f).Within(1e-6));
-            Assert.That(WaystoneDust.ManalithSize(0.5f, -3, cfg), Is.EqualTo(0.5f).Within(1e-6));
+            var cfg = new WaystoneDustConfig { SomnolithStepPerStone = 0.01f, MinSizeFactor = 0.7f };
+            Assert.That(WaystoneDust.SomnolithSize(0.5f, 0, cfg), Is.EqualTo(0.5f).Within(1e-6));
+            Assert.That(WaystoneDust.SomnolithSize(0.5f, 10, cfg), Is.EqualTo(0.45f).Within(1e-6));
+            Assert.That(WaystoneDust.SomnolithSize(0.5f, 10, cfg), Is.LessThan(WaystoneDust.SomnolithSize(0.5f, 5, cfg)));
+            Assert.That(WaystoneDust.SomnolithSize(0.5f, 1000, cfg), Is.EqualTo(0.35f).Within(1e-6));
+            Assert.That(WaystoneDust.SomnolithSize(0.5f, -3, cfg), Is.EqualTo(0.5f).Within(1e-6));
         }
     }
 }

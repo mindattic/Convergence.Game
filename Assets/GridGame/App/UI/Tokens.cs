@@ -46,7 +46,7 @@ namespace GridGame.App
         /// <summary>A tappable glossary [term] (GG-T300): the same light blue class cards always marked keywords with.</summary>
         public static readonly Color Term = new Color(0.61f, 0.78f, 1f);
         public static readonly Color Mana = new Color(0.42f, 0.78f, 1f);
-        // GG-T673: the battle's mana orbs, their bloom and their trails, sampled from the blue Manalith art (GG-T674,
+        // GG-T673: the battle's mana orbs, their bloom and their trails, sampled from the blue Somnolith art (GG-T674,
         // owner: "it's blue like mana is expected to be"): near-black navy glass, indigo liquid, a lighter violet bloom and
         // the art's red-pink glint.
         public static readonly Color ManaDeep = new Color(0x20 / 255f, 0x19 / 255f, 0x3C / 255f);
@@ -65,8 +65,8 @@ namespace GridGame.App
         public static readonly Color PewterLight = new Color(0x8C / 255f, 0x90 / 255f, 0x9C / 255f);
         /// <summary>A dialogue nameplate's rim while its speaker is not talking.</summary>
         public static readonly Color PlateRim = new Color(0.42f, 0.46f, 0.62f);
-        /// <summary>The Manalith's rock: the base texture's average colour (104, 92, 132) x 0.5.</summary>
-        public static readonly Color ManalithRock = new Color(0x34 / 255f, 0x2E / 255f, 0x42 / 255f);
+        /// <summary>The Somnolith's rock: the base texture's average colour (104, 92, 132) x 0.5.</summary>
+        public static readonly Color SomnolithRock = new Color(0x34 / 255f, 0x2E / 255f, 0x42 / 255f);
         // The conduit's glass always holds a dim charge of mana (it reads as a mana line even between pulses).
         public static readonly Color ConduitGlass = new Color(0x2D / 255f, 0x34 / 255f, 0x6C / 255f, 0.9f);
         public static readonly Color ConduitMana = new Color(0x9C / 255f, 0xB2 / 255f, 0xE2 / 255f, 0.95f);
@@ -406,12 +406,12 @@ namespace GridGame.App
             public static readonly Color CardLine = new Color(0.22f, 0.20f, 0.38f);
             public static readonly Color CardTrim = new Color(0.78f, 0.66f, 0.36f);
             public static readonly Color CoachShade = new Color(0f, 0f, 0.04f);
-            public static readonly Color ManalithBlue = new Color(0.365f, 0.392f, 0.639f);
+            public static readonly Color SomnolithBlue = new Color(0.365f, 0.392f, 0.639f);
             /// <summary>Multiplier: the moon's albedo.</summary>
             public static readonly Color Regolith = new Color(1f, 0.985f, 0.95f);
             public static readonly Color FogGround = new Color(0.035f, 0.05f, 0.11f);
             public static readonly Color FogDeep = new Color(0.16f, 0.22f, 0.47f, 0.85f);
-            /// <summary>Manalith blue #7590C8.</summary>
+            /// <summary>Somnolith blue #7590C8.</summary>
             public static readonly Color FogMana = new Color(0.46f, 0.56f, 0.78f, 0.42f);
             public static readonly Color FogGlint = new Color(0.66f, 0.77f, 0.94f, 0.16f);
             public static readonly Color ShapeInk = new Color(0f, 0f, 0.05f, 0.9f);

@@ -10,7 +10,7 @@ The Commander, the last sleeper of Halcyon, wakes too late in a Halcyon vault un
 
 They take the Commander to the hamlet of Tithe, which the Captain's Tithe Collector bleeds dry and where he holds a Red Mage prisoner at the toll bridge. The first clash fails: his plate faces the party, rocks guard his flanks and every blow clangs. They fall back, camp, and the Barbarian learns Sunder. In the rematch Sunder shatters the plate. The Red Mage joins, the Collector's chest holds a Tome of Bolt, and his white tithe wagon becomes the caravan.
 
-On the road only the Commander sees a waystone glint. Its Halcyon Ward-Engine can be hurt only by Lightning. The Red Mage casts Bolt, the stone wakes, its circle rolls out over the moor and the Manalith eases a touch. That ends the prologue.
+On the road only the Commander sees a waystone glint. Its Halcyon Ward-Engine can be hurt only by Lightning. The Red Mage casts Bolt, the stone wakes, its circle rolls out over the moor and the Somnolith eases a touch. That ends the prologue.
 
 ## The bar
 
@@ -41,7 +41,7 @@ Times are from the first tap. Node ids are proposals for `world.json`'s moors re
 | 22:15 | **The Rematch.** Sunder glows on the Barbarian's chip (a pointer). The plate shatters with a cut-in; a pincer from the front finishes him. The Red Mage: "You took his plate off with an axe. I like you already." | `greenvalley.bridge` | Do, then name (PLATE SHATTERED); what you learn at camp beats the fight you lost | `prologue-bridge-2`: the Collector and two guards; Sunder carries ShattersPlate (GG-T2072, GG-T2073) | The Red Mage joins; the chest: Tome of Bolt, a Storm Flask, gold; the white tithe wagon becomes the caravan | Won with every reward |
 | 25:45 | **The Glint.** The Red Mage reads the tome. Only the Commander sees a glint on a bare hilltop: "There's nothing there." "There is for them." | edge `greenvalley.bridge` > `greenvalley.waystone-1` | A tome teaches a spell; only the Commander sees waystones; fog lifts with travel | None | Bolt on the Red Mage | Caravan below the stone, Bolt learned |
 | 28:45 | **The Sleeping Stone.** A Halcyon Ward-Engine unfolds. Swords, Sunder and fire read 0; its Info shows a lightning mark; Bolt hits for real. | `greenvalley.waystone-1` (Waystone) | Info shows what hurts a foe; element locks; the Storm Flask fallback | `prologue-ward`: the Ward-Engine (tinted mecha, every resistance 0 except Lightning x1.5; GG-T2071, GG-T2074) | The stone, ready to wake | Fight won |
-| 32:15 | **The Stone Wakes.** Its circle rolls out, fog lifts off the roads it touches, the Manalith eases a hair. Region card: The Tithe Moors. | `greenvalley.waystone-1` | Why you seek waystones | None | Waystone tally 1, its circle, Mana Dust gathering; the Tithe Moors opens | Region card |
+| 32:15 | **The Stone Wakes.** Its circle rolls out, fog lifts off the roads it touches, the Somnolith eases a hair. Region card: The Tithe Moors. | `greenvalley.waystone-1` | Why you seek waystones | None | Waystone tally 1, its circle, Mana Dust gathering; the Tithe Moors opens | Region card |
 
 ### Blocking cards
 

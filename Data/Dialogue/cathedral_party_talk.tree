@@ -6,7 +6,7 @@ speaker trusted $trusted
 speaker enchantress - name=Enchantress portrait=whitewitch
 
 node a commander
-  That music is coming from the walls. I know this sound. We sang the Manalith to sleep with it.
+  That music is coming from the walls. I know this sound. We sang the Somnolith to sleep with it.
   -> b
 
 node b enchantress

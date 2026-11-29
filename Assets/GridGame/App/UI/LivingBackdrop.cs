@@ -8,22 +8,22 @@ namespace GridGame.App
     /// <summary>
     /// The staged, living backdrop (GG-T576; owner: "the Somnolith needs to be the same in every picture ... a living
     /// backdrop (imagine slowly moving shards of Somnolith being dragged across the sky)"). Back to front: the backdrop's
-    /// sky plate (Resources/Skies), the ordinary Moon, the one canonical Manalith (sized and placed per region from
+    /// sky plate (Resources/Skies), the ordinary Moon, the one canonical Somnolith (sized and placed per region from
     /// Content/sky.json, growing as the campaign goes on), its shards drifting across the sky, then the foreground plate
     /// (the backdrop with its sky cut out, under the backdrop's own resource key). A gentle idle sway moves the near layers
     /// more than the far ones. Reduce Motion keeps every layer still.
     ///
-    /// GG-T670: behind the Manalith runs the wake of debris it drags across the sky (<see cref="DebrisDef"/>), and now
+    /// GG-T670: behind the Somnolith runs the wake of debris it drags across the sky (<see cref="DebrisDef"/>), and now
     /// and then the Aetherain falls from it, glints of aether dust drifting down over the landscape
     /// (<see cref="AetherainDef"/>). Reduce Motion holds the wake still and skips the Aetherain.
     ///
     /// GG-T681: a stage of separate layers, each with a depth (Content/sky.json Parallax.Depths): the sky plate, the Moon
-    /// (a live 3D body, <see cref="MoonRig"/>), the Manalith and its debris (<see cref="ManalithRig"/>), the drifting shards
+    /// (a live 3D body, <see cref="MoonRig"/>), the Somnolith and its debris (<see cref="SomnolithRig"/>), the drifting shards
     /// and the foreground plate. Every layer moves by its depth times one shared shift, as if one camera moved.
     ///
     /// The plates cover the screen at the art's own aspect (cropping, never stretching, so 9:23 to 3:4 all fill), with a
     /// small margin so the sway never shows an edge. The bodies are placed in screen terms (see <see cref="SkyDef"/>), so
-    /// the Manalith stays in the visible sky at every aspect. A backdrop that isn't split (an interior, a rejected split)
+    /// the Somnolith stays in the visible sky at every aspect. A backdrop that isn't split (an interior, a rejected split)
     /// is drawn flat exactly as before.
     /// </summary>
     public sealed class LivingBackdrop
@@ -60,7 +60,7 @@ namespace GridGame.App
             public float X0, Y, Size, Speed, Spin, Angle0, Opacity, Aspect;
         }
 
-        /// <summary>One piece of the Manalith's wake (GG-T670). U0 is where it starts along the wake (0 at the body, 1 at
+        /// <summary>One piece of the Somnolith's wake (GG-T670). U0 is where it starts along the wake (0 at the body, 1 at
         /// the far end), Across its offset across the wake (-1..1), Jitter its size wobble; it is sized once at its largest
         /// and scaled down as it drifts away.</summary>
         private sealed class Debris
@@ -70,7 +70,7 @@ namespace GridGame.App
             public bool Speck;
         }
 
-        /// <summary>GG-T734: one fine grit streak pouring off the Manalith: a thin rounded bar laid along the wake, its
+        /// <summary>GG-T734: one fine grit streak pouring off the Somnolith: a thin rounded bar laid along the wake, its
         /// length the trail it leaves. U0 is where it starts along the wake, Across its offset across it, Jitter its
         /// size wobble, Speed its share of the base drift rate.</summary>
         private sealed class Grit
@@ -91,7 +91,7 @@ namespace GridGame.App
         private readonly List<Debris> debris = new List<Debris>();
         private readonly List<Mote> motes = new List<Mote>();
         private readonly List<Grit> grit = new List<Grit>();
-        /// <summary>GG-T734: how close the Manalith is here (0 far off, 1 at its fullest), from story progress.</summary>
+        /// <summary>GG-T734: how close the Somnolith is here (0 far off, 1 at its fullest), from story progress.</summary>
         private readonly float approach;
         /// <summary>Round pieces (specks, motes) are coloured, not textured, so the backdrop tint is applied to them by hand.</summary>
         private readonly List<(VisualElement el, Color c)> tinted = new List<(VisualElement, Color)>();
@@ -120,7 +120,7 @@ namespace GridGame.App
 
             depth = def.Parallax?.Depths ?? new StageDepthsDef();
             sky = Layer(skyTex);
-            // GG-T681: the Moon is a live 3D body (MoonRig, on the Manalith's render path) when asked for, else its image.
+            // GG-T681: the Moon is a live 3D body (MoonRig, on the Somnolith's render path) when asked for, else its image.
             if (def.Moon?.Model == "procedural")
             {
                 moon = Layer(null);
@@ -139,27 +139,27 @@ namespace GridGame.App
             approach = def.ApproachFor(region);
             BuildDebris(rnd); // behind the body: it sits in front of its own wake
             BuildGrit(rnd);
-            // GG-T679: the Manalith is the live 3D satellite (ManalithRig) when its model loads, else the flat art.
-            if (!string.IsNullOrEmpty(def.Manalith?.Model))
+            // GG-T679: the Somnolith is the live 3D satellite (SomnolithRig) when its model loads, else the flat art.
+            if (!string.IsNullOrEmpty(def.Somnolith?.Model))
             {
                 som = Layer(null);
-                if (ManalithRig.Attach(som))
+                if (SomnolithRig.Attach(som))
                 {
                     live = true;
                     // GG-T734: the closer it has come, the harder it sheds, its fine dust streaming off along the wake.
-                    ManalithRig.SetApproach(approach, wake?.Angle ?? new DebrisDef().Angle);
+                    SomnolithRig.SetApproach(approach, wake?.Angle ?? new DebrisDef().Angle);
                 }
                 else { bg.Remove(som); som = null; }
             }
             if (som == null)
             {
-                var somTex = Load(def.Manalith?.Image);
+                var somTex = Load(def.Somnolith?.Image);
                 som = somTex != null ? Layer(somTex) : null;
                 somAspect = somTex != null ? (float)somTex.height / somTex.width : 1f;
             }
             else somAspect = 1f;
             if (moon != null) moon.style.opacity = def.Moon.Opacity;
-            if (som != null) som.style.opacity = def.Manalith.Opacity;
+            if (som != null) som.style.opacity = def.Somnolith.Opacity;
             BuildShards();
             fg = Layer(fgTex);
             // The Aetherain falls in front of the landscape (still inside this backdrop, so behind every screen's content).
@@ -225,12 +225,12 @@ namespace GridGame.App
         private static Color ParseColor(string hex, Color fallback) =>
             !string.IsNullOrEmpty(hex) && ColorUtility.TryParseHtmlString(hex, out var c) ? c : fallback;
 
-        /// <summary>GG-T674: one colour from a palette sampled from the Manalith art (repeats weight it).</summary>
+        /// <summary>GG-T674: one colour from a palette sampled from the Somnolith art (repeats weight it).</summary>
         private static Color PickColor(System.Collections.Generic.List<string> palette, System.Random rnd, Color fallback) =>
             palette == null || palette.Count == 0 ? fallback : ParseColor(palette[rnd.Next(palette.Count)], fallback);
 
-        /// <summary>The Manalith art's deep blue (GG-T674), for a palette that is missing.</summary>
-        private static readonly Color ManalithBlue = Palette.Scene.ManalithBlue;
+        /// <summary>The Somnolith art's deep blue (GG-T674), for a palette that is missing.</summary>
+        private static readonly Color SomnolithBlue = Palette.Scene.SomnolithBlue;
 
         private void BuildDebris(System.Random rnd)
         {
@@ -244,11 +244,11 @@ namespace GridGame.App
                 Texture2D tex = speck ? null : Load(images[rnd.Next(images.Count)]);
                 if (!speck && tex == null) speck = true;
                 // Two uniform draws averaged lean the offset toward the wake's centre line; the power leans pieces
-                // toward the body, so the wake is densest where it leaves the Manalith.
+                // toward the body, so the wake is densest where it leaves the Somnolith.
                 float across = (float)(rnd.NextDouble() + rnd.NextDouble() - 1.0);
                 var piece = new Debris
                 {
-                    El = speck ? Dot(PickColor(d.SpeckColors, rnd, ManalithBlue)) : Layer(tex),
+                    El = speck ? Dot(PickColor(d.SpeckColors, rnd, SomnolithBlue)) : Layer(tex),
                     U0 = Mathf.Pow((float)rnd.NextDouble(), 1.6f),
                     Across = across,
                     Jitter = 0.6f + 0.6f * (float)rnd.NextDouble(),
@@ -263,8 +263,8 @@ namespace GridGame.App
             }
         }
 
-        /// <summary>GG-T734: the fine grit streaming off the Manalith, many more and much smaller than the wake's pieces,
-        /// each a streak whose trail grows as the Manalith closes in.</summary>
+        /// <summary>GG-T734: the fine grit streaming off the Somnolith, many more and much smaller than the wake's pieces,
+        /// each a streak whose trail grows as the Somnolith closes in.</summary>
         private void BuildGrit(System.Random rnd)
         {
             var d = wake;
@@ -274,7 +274,7 @@ namespace GridGame.App
             {
                 var g = new Grit
                 {
-                    El = Dot(PickColor(d.GritColors, rnd, ManalithRig.ManaBlue)),
+                    El = Dot(PickColor(d.GritColors, rnd, SomnolithRig.ManaBlue)),
                     // Leaned toward the body, like the wake: densest where it pours off.
                     U0 = Mathf.Pow((float)rnd.NextDouble(), 1.3f),
                     Across = (float)(rnd.NextDouble() + rnd.NextDouble() - 1.0),
@@ -294,7 +294,7 @@ namespace GridGame.App
             {
                 var m = new Mote
                 {
-                    El = Dot(PickColor(rain.Colors, rnd, ManalithBlue)),
+                    El = Dot(PickColor(rain.Colors, rnd, SomnolithBlue)),
                     X0 = (float)rnd.NextDouble(),
                     Phase = (float)rnd.NextDouble(),
                     Speed = (0.8f + 0.4f * (float)rnd.NextDouble()) / Mathf.Max(1f, rain.FallSeconds),
@@ -328,7 +328,7 @@ namespace GridGame.App
             else if (moon != null) Place(moon, def.Moon.Size, moonAspect, def.Moon.X, def.Moon.Y, def.Moon.Rotation);
             // The live satellite fills FillHeight of its square frame, so the frame is enlarged to keep the body the
             // size the flat art was; it tumbles on its own, so no fixed rotation.
-            if (som != null && live) Place(som, region.Size / ManalithRig.FillHeight, 1f, region.X, region.Y, 0f);
+            if (som != null && live) Place(som, region.Size / SomnolithRig.FillHeight, 1f, region.X, region.Y, 0f);
             else if (som != null) Place(som, region.Size, somAspect, region.X, region.Y, region.Rotation);
             foreach (var sh in shards)
             {
@@ -336,7 +336,7 @@ namespace GridGame.App
                 sh.El.style.width = sw; sh.El.style.height = sw * sh.Aspect;
                 sh.El.style.left = Space.S0; sh.El.style.top = sh.Y * skyBottom - sw * sh.Aspect / 2f;
             }
-            // The wake leaves the Manalith's centre along Angle; each piece is sized once at its largest and scaled in Tick.
+            // The wake leaves the Somnolith's centre along Angle; each piece is sized once at its largest and scaled in Tick.
             somX = region.X * w; somY = region.Y * skyBottom; somR = region.Size * refW / 2f;
             if (wake != null)
             {
@@ -395,7 +395,7 @@ namespace GridGame.App
             sky.style.translate = Move(shift, depth.Sky);
             if (moon != null) moon.style.translate = Move(shift, depth.Moon);
             float bob = still ? 0f : Mathf.Sin(t * 0.11f) * 0.004f * h;
-            var somShift = shift * depth.Manalith + new Vector2(0f, bob);
+            var somShift = shift * depth.Somnolith + new Vector2(0f, bob);
             if (som != null) som.style.translate = new Translate(somShift.x, somShift.y);
             TickWake(t, somShift.x, somShift.y);
             TickGrit(t, somShift.x, somShift.y);
@@ -425,7 +425,7 @@ namespace GridGame.App
         /// <summary>The most a depth-1 layer can move, as a share of the width (the plates are enlarged to hide edges).</summary>
         private float MaxShift() => def.Parallax.Amplitude + def.Parallax.TiltAmplitude;
 
-        /// <summary>The wake follows the Manalith (its sway and bob); each piece drifts from the body to the far end and
+        /// <summary>The wake follows the Somnolith (its sway and bob); each piece drifts from the body to the far end and
         /// starts again near the body, shrinking and fading as it goes. Reduce Motion holds every piece where it began.</summary>
         private void TickWake(float t, float followX, float followY)
         {

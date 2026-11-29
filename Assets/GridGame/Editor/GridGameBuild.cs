@@ -485,17 +485,17 @@ namespace GridGame.EditorTools
             if (Application.isBatchMode) EditorApplication.Exit(0);
         }
 
-        /// <summary>GG-T680: renders the Manalith rig at t = 20 s (fixed 1/30 s steps from t = 0, debris seed 1337) on
-        /// black into docs/images/manalith-unity-00.png, the frame compared with SpaceGod's (docs/MANALITH_VISUAL_SPEC.md).
+        /// <summary>GG-T680: renders the Somnolith rig at t = 20 s (fixed 1/30 s steps from t = 0, debris seed 1337) on
+        /// black into docs/images/somnolith-unity-00.png, the frame compared with SpaceGod's (docs/SOMNOLITH_VISUAL_SPEC.md).
         /// Needs graphics: run without -nographics.</summary>
-        public static void ManalithShot()
+        public static void SomnolithShot()
         {
             EnsureScene();
             int code = 1;
             try
             {
-                var rt = GridGame.App.ManalithRig.RenderNow(20f, 1f / 30f, Color.black);
-                if (rt == null) Debug.LogError("[Build] Manalith model or shader missing");
+                var rt = GridGame.App.SomnolithRig.RenderNow(20f, 1f / 30f, Color.black);
+                if (rt == null) Debug.LogError("[Build] Somnolith model or shader missing");
                 else
                 {
                     var ldr = RenderTexture.GetTemporary(rt.width, rt.height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
@@ -507,14 +507,14 @@ namespace GridGame.EditorTools
                     tex.Apply();
                     RenderTexture.active = prev;
                     RenderTexture.ReleaseTemporary(ldr);
-                    var path = System.IO.Path.GetFullPath("docs/images/manalith-unity-00.png");
+                    var path = System.IO.Path.GetFullPath("docs/images/somnolith-unity-00.png");
                     System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(path));
                     System.IO.File.WriteAllBytes(path, tex.EncodeToPNG());
-                    Debug.Log("[Build] Manalith shot -> " + path);
+                    Debug.Log("[Build] Somnolith shot -> " + path);
                     code = 0;
                 }
             }
-            catch (System.Exception e) { Debug.LogError("[Build] Manalith shot failed: " + e); }
+            catch (System.Exception e) { Debug.LogError("[Build] Somnolith shot failed: " + e); }
             if (Application.isBatchMode) EditorApplication.Exit(code);
         }
 
@@ -575,12 +575,12 @@ namespace GridGame.EditorTools
         /// (3: GG-T499 Android overrides; 4: GG-T576 sky plates and sky bodies; 5: GG-T486 app icons).</summary>
         public override uint GetVersion() => 6;
 
-        private const string ManalithFolder = "Assets/GridGame/Resources/Manalith/";
+        private const string SomnolithFolder = "Assets/GridGame/Resources/Somnolith/";
 
-        /// <summary>GG-T679: the Manalith model brings only its mesh; ManalithRig builds the material in code.</summary>
+        /// <summary>GG-T679: the Somnolith model brings only its mesh; SomnolithRig builds the material in code.</summary>
         private void OnPreprocessModel()
         {
-            if (!assetPath.StartsWith(ManalithFolder)) return;
+            if (!assetPath.StartsWith(SomnolithFolder)) return;
             var mi = (ModelImporter)assetImporter;
             mi.materialImportMode = ModelImporterMaterialImportMode.None;
             mi.animationType = ModelImporterAnimationType.None;
@@ -607,7 +607,7 @@ namespace GridGame.EditorTools
                 icon.textureCompression = TextureImporterCompression.Uncompressed;
                 return;
             }
-            if (assetPath.StartsWith(ManalithFolder))
+            if (assetPath.StartsWith(SomnolithFolder))
             {
                 // GG-T679: the satellite's PBR maps are sampled in 3D at many sizes, so mips and repeat; the normal and
                 // packed metallic/smoothness maps are data, not colour.
@@ -639,7 +639,7 @@ namespace GridGame.EditorTools
             // GG-T353: backdrops keep the art's resolution (1536x3072 originals): 4096 so Unity never halves them.
             // Still CompressedHQ (BC7 / ASTC 4x4, ~1 byte per pixel, no mips): ~4.5 MB of texture memory each.
             else if (assetPath.Contains("/Backgrounds/")) ti.maxTextureSize = 4096;
-            // GG-T576: sky plates are soft 512x1024 fills behind a split backdrop's foreground; the Manalith (786 px),
+            // GG-T576: sky plates are soft 512x1024 fills behind a split backdrop's foreground; the Somnolith (786 px),
             // its shards and the Moon are drawn at most about screen-width.
             else if (assetPath.Contains("/Skies/") || assetPath.Contains("/Sky/")) ti.maxTextureSize = 1024;
             else if (assetPath.Contains("/Icons/")) { ti.maxTextureSize = 128; ti.textureCompression = TextureImporterCompression.Uncompressed; }

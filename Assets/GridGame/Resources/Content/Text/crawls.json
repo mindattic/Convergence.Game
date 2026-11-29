@@ -29,7 +29,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:bd046109b3ffd21dbab00511ef50334da4dbbfd97ff418f78d49fd3ff9968988",
+      "hash": "sha256:175711c2397530b7d82209876e7993307d0c6aad8f01f750cfd0c86678e95b0e",
       "about": [
         "place-swamp",
         "place-swamp-01"
@@ -39,7 +39,7 @@
         "title": "The Grounded Arks",
         "paragraphs": [
           "The mural on the pilgrim road showed a sky with the Moon alone in it. You knew that sky, and could not say how.",
-          "In the Shardfall the crew learned what the red horns are: the Manalith's shell, shed as it comes closer, and some of it not shell at all. The Choir digs it out. The Ember pray for the rest to follow.",
+          "In the Shardfall the crew learned what the red horns are: the Somnolith's shell, shed as it comes closer, and some of it not shell at all. The Choir digs it out. The Ember pray for the rest to follow.",
           "Now the road drops into a gold-hazed fen where great hulls lie broken among the reeds, a long way from any sea. Nobody has opened them in twelve hundred years. Nobody has tried with you there."
         ]
       }
@@ -71,7 +71,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:8d07367bccc96737fb2501933c0081e4d0607565a1dbfd5c3c016e01beeb9cdf",
+      "hash": "sha256:3c0cfce9c1fc836b7f368c64ad855fa58af89f9d58e26b6b036f23a87a1837ac",
       "about": [
         "place-cityruins",
         "place-cityruins-02"
@@ -80,7 +80,7 @@
       "payload": {
         "title": "The Spire Stair",
         "paragraphs": [
-          "The Anchors hold nothing up. They are taps, and every draw down their lines pulls the Manalith a little closer.",
+          "The Anchors hold nothing up. They are taps, and every draw down their lines pulls the Somnolith a little closer.",
           "Under the white dome of the Still the crew found where the tithe goes: tanks of it, far more than any Lullaby needs. They found the tank you woke in, too. The colour that brought you back was taken from people like the ones who stole the caravan with you.",
           "Above Halcyon's dead city the Choir's spire climbs into a pink sky. At the top waits the Hierarch, and whatever all that tithe is for. Nobody in the crew asks you to pay it back. They just keep walking beside you."
         ]
@@ -92,7 +92,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:10bb790586e71d7957ef5ea8de6395267ce8874cc415f088934c153450236645",
+      "hash": "sha256:d99a5ccbec71e60d2603ef0dd6785bd17fca6a9453e28cb140dae348f6987567",
       "about": [
         "place-bloom",
         "place-bloom-01"
@@ -101,9 +101,9 @@
       "payload": {
         "title": "What Came Down",
         "paragraphs": [
-          "The Hierarch is gone and the organ is broken. No one drinks the skim now. But above the empty spire the Manalith hangs where it hung, beside the Moon, and it is still coming.",
+          "The Hierarch is gone and the organ is broken. No one drinks the skim now. But above the empty spire the Somnolith hangs where it hung, beside the Moon, and it is still coming.",
           "Halcyon stopped it, fed it and ran from it, and you helped. Everything the crew have learned of it since the moors has been hunger: the tithe, the taps, the pull.",
-          "Past the Choir's fallen pillars lies country the Choir stopped watching, where pieces of the Manalith came down and red blossom grows over the white stone. The crew want to see what grows there. You go with them."
+          "Past the Choir's fallen pillars lies country the Choir stopped watching, where pieces of the Somnolith came down and red blossom grows over the white stone. The crew want to see what grows there. You go with them."
         ]
       }
     },
@@ -113,7 +113,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:c021684ab967b04d0e1374e568990d6ab716b91363cbaa731e2f2c48de59df7e",
+      "hash": "sha256:20e32bc94218098f79fa4e4b32a41b8b081da5757eb6b6f2c3491b8c5b4d1bae",
       "about": [
         "place-cityruins-04",
         "place-cityruins2"
@@ -122,7 +122,7 @@
       "payload": {
         "title": "Claimants to the Spire",
         "paragraphs": [
-          "In the Bloom the crew found what the Manalith leaves where it lands: moss and red blossom, beasts come back changed, and the Wild living among them. Not everything that came down is hungry.",
+          "In the Bloom the crew found what the Somnolith leaves where it lands: moss and red blossom, beasts come back changed, and the Wild living among them. Not everything that came down is hungry.",
           "It was the first place you have stood where your being alive cost no one. The Red Seal's last warden tried to burn it anyway, and failed.",
           "Now word of the empty spire has reached every road. The Free Holds have walled themselves up, and the Captain is still collecting. Under the spire the Underspire's neon still burns on Halcyon's taps, and the Arkgrave is filling with water.",
           "Everyone wants the spire. And everyone who wants it asks the same question about you: what is the Commander worth?"
@@ -135,7 +135,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:cc92ac85c302369f32416a21b615ff0aa09efac4dff52a34bfc4df122081cc79",
+      "hash": "sha256:d43aa0e97d7d0f9d2ff919c92e71412d8f5c7a5091cddc4c5aac32598db71ba9",
       "about": [
         "place-desert",
         "place-desert-05"
@@ -146,7 +146,7 @@
         "paragraphs": [
           "The Captain lost the holds, and the Herd Boss lost the markets under the spire. In the flooded Arkgrave the Swamp Mistress rose with the tide one more time.",
           "Every claimant wanted the same thing in the end, and it was not the spire. It was you. The Choir wanted Halcyon's key. Now everyone does.",
-          "Out of the deep Shardfall, where the shell is still breaking, the Ember are marching. The whole red host is headed for the Anchors, to open every tap at once and drag the Manalith down.",
+          "Out of the deep Shardfall, where the shell is still breaking, the Ember are marching. The whole red host is headed for the Anchors, to open every tap at once and drag the Somnolith down.",
           "Whoever reaches the arches first decides how close the sky comes."
         ]
       }
@@ -157,7 +157,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ea5696f225f6af5cfa4d51c0b821b2435070c40ab3f3c44dc00ea1e2c0720afe",
+      "hash": "sha256:88523e566379a3cdcdd48d1d0790ceaa4f536c60928d9e15faed43f189e29335",
       "about": [
         "place-morrowsshadow",
         "place-morrowsshadow-03"
@@ -167,9 +167,9 @@
         "title": "Morrow Holds",
         "paragraphs": [
           "Under the arches the Watch's last captain lowered his blade and gave the Anchors back to a commander of Halcyon. The chains answer you now. Only Halcyon's mana can open or close them, and yours is the last of it.",
-          "The Ember did not get their taps. The Anchors hold, and the Manalith hangs as low as it ever has, and no lower.",
-          "Past the last arch lies Morrow's Shadow: cracked plains, rock floating loose in the air, and a sky the Manalith fills, its crystals close enough to count. Beside it the Moon is a small, steady disc, the same as it has always been.",
-          "Somewhere in that dark the Demon Lord is calling the Manalith down. Past him waits a choice that only you can make. Around the fire, the crew have already started telling you what they would keep."
+          "The Ember did not get their taps. The Anchors hold, and the Somnolith hangs as low as it ever has, and no lower.",
+          "Past the last arch lies Morrow's Shadow: cracked plains, rock floating loose in the air, and a sky the Somnolith fills, its crystals close enough to count. Beside it the Moon is a small, steady disc, the same as it has always been.",
+          "Somewhere in that dark the Demon Lord is calling the Somnolith down. Past him waits a choice that only you can make. Around the fire, the crew have already started telling you what they would keep."
         ]
       }
     },
@@ -197,7 +197,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:9806aa0fa3a0371362414703f5ee0c9301cd344acc3038ebdef2bb3e1929320f",
+      "hash": "sha256:f0116202875f0fc8bffd75e8aaa909185f435345f0a16ebe4bfa2ac18677bdc8",
       "about": [
         "place-cathedral",
         "place-cathedral-03"
@@ -208,7 +208,7 @@
         "paragraphs": [
           "The Hierarch falls, and the organ breaks. The tithe that ran up the spire for twelve hundred years runs nowhere now, and no one will drink the skim again.",
           "You saw your own face in the archive, among the commanders who chose to feed the Lullaby. Halcyon built all of this, and you helped. Today you broke the last of what your people made.",
-          "The Manalith does not fall. The Anchors still hold it, as low in the sky as it has ever been, and it is still coming.",
+          "The Somnolith does not fall. The Anchors still hold it, as low in the sky as it has ever been, and it is still coming.",
           "But the crew are still here. So are you."
         ]
       }
@@ -238,7 +238,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:07ef9cc1f613d758b59f232812a1b0ef639203a3700a74810763132852c5861d",
+      "hash": "sha256:1e812d7f2ee783e9a4c7f0a262d640248396954ade6c1059c59dca9a6fbf3dfa",
       "about": [
         "place-morrowsshadow"
       ],
@@ -246,8 +246,8 @@
       "payload": {
         "title": "Tithe Day",
         "paragraphs": [
-          "Above the world, beside the Moon, hangs the Manalith: a vast crusted stone, bristling with crystal, with a faint light leaking out between the cracks. It is not a moon.",
-          "The Moon never changes. The Manalith does. Every year it fills a little more of the sky, and every year the Choir has to sing a little harder to keep it asleep."
+          "Above the world, beside the Moon, hangs the Somnolith: a vast crusted stone, bristling with crystal, with a faint light leaking out between the cracks. It is not a moon.",
+          "The Moon never changes. The Somnolith does. Every year it fills a little more of the sky, and every year the Choir has to sing a little harder to keep it asleep."
         ]
       }
     },
@@ -317,7 +317,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:824626d13ab9b57153ba5f0d303cebb89e8f06d80c9e919f275133919db15a48",
+      "hash": "sha256:35446fe96bceafd24373d08445c413caf90417616d5b1caf1c4c17776da8cd48",
       "about": [
         "place-bloom"
       ],
@@ -325,7 +325,7 @@
       "payload": {
         "title": "The Bloom",
         "paragraphs": [
-          "The reservoir broke, and what the Hierarch stole came down: red blossom through the old white stone, moss over Halcyon's dead. The Manalith is a third larger here than it was over Halcyon, and for the first time, under it, something grows.",
+          "The reservoir broke, and what the Hierarch stole came down: red blossom through the old white stone, moss over Halcyon's dead. The Somnolith is a third larger here than it was over Halcyon, and for the first time, under it, something grows.",
           "Nobody has held the Bloom since the Cathedral fell, so everything that came to feed on it is still here, in the numbers of a place left alone. Redline cuts the blossom to sell. The Choir's last Templars come to burn it. The moss stands up to fight them both."
         ]
       }
@@ -336,7 +336,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:bbda69559affc280c5423fe68957fda4a2cb5bd32018d8a18db3671e0b690bbb",
+      "hash": "sha256:6be14bf6d1c857c9f78b688e6f9db605f33a684c888d26efba7def088961cf3c",
       "about": [
         "place-cathedral"
       ],
@@ -344,8 +344,8 @@
       "payload": {
         "title": "The Choir's Cathedral",
         "paragraphs": [
-          "At the top of the spire the Choir sings the tithe up into the sky, and takes more than the Manalith needs. The rest fills the organ's pipes, and the Hierarch drinks from them.",
-          "The Manalith has never hung so large over anyone's head. The Choir's whole force is waiting, every order of it at once, and the floor above the pipes is already giving way. The spire was Halcyon's before it was theirs. Some of its doors still know you."
+          "At the top of the spire the Choir sings the tithe up into the sky, and takes more than the Somnolith needs. The rest fills the organ's pipes, and the Hierarch drinks from them.",
+          "The Somnolith has never hung so large over anyone's head. The Choir's whole force is waiting, every order of it at once, and the floor above the pipes is already giving way. The spire was Halcyon's before it was theirs. Some of its doors still know you."
         ]
       }
     },
@@ -355,7 +355,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:9b2da652a8cf23a87abd58dea5743902b7459376b214cf477d0dd4697f8b7d0a",
+      "hash": "sha256:e53247215a46374bc47e5a2ee154d5b72e07d6a6e5a685334bf31ba9bfb58299",
       "about": [
         "place-cave"
       ],
@@ -363,7 +363,7 @@
       "payload": {
         "title": "The Anchor Wastes",
         "paragraphs": [
-          "North of the last hold the world turns white, and the Anchors stand across it: arches bigger than mountains, humming so low you feel it in your teeth. They are not holding anything up. They are drawing mana down, and the Manalith follows the draw.",
+          "North of the last hold the world turns white, and the Anchors stand across it: arches bigger than mountains, humming so low you feel it in your teeth. They are not holding anything up. They are drawing mana down, and the Somnolith follows the draw.",
           "It hangs larger every day you walk toward it. The Watch still stands at every arch, long past the time it should have died, and the cold breeds its own. The ice will slide you past where you meant to stop, and the floor will crack, and then it is gone."
         ]
       }
@@ -374,7 +374,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:449ecd0dde03303fc3d6a8238a7ebf305ad16c99c28177d495d259422ae1b0f6",
+      "hash": "sha256:ffec7685827cb1a8fdee18bb14d12077b76e56eae8f5dc46cf99f6ed00b7706f",
       "about": [
         "place-cave2"
       ],
@@ -382,7 +382,7 @@
       "payload": {
         "title": "Under the Anchors",
         "paragraphs": [
-          "The arches were built on something. Under the Anchors the chains run down into the dark, and the Ember have come to pull every one of them open and bring the Manalith down. Only Halcyon's mana can open or close them. Only you have any left.",
+          "The arches were built on something. Under the Anchors the chains run down into the dark, and the Ember have come to pull every one of them open and bring the Somnolith down. Only Halcyon's mana can open or close them. Only you have any left.",
           "When an Anchor heaves, everything near it is dragged a step closer, friend and foe. Chain wardens and hook throwers pull you out of line between heaves. A pincer here closes or breaks by the field, not by your heroes."
         ]
       }
@@ -393,7 +393,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:c43f1a1be4ff775894396eb3c983961e382279758642d4fef5c427aa2b001366",
+      "hash": "sha256:8079b40814a054179b36e29b29a5286601f46ffd0ab34128a74b879f045c6884",
       "about": [
         "place-cityruins"
       ],
@@ -402,7 +402,7 @@
         "title": "Halcyon",
         "paragraphs": [
           "Out of the Still's back gate the dead towers of Halcyon rise under a pink sky. You knew these streets once. They have been dark for twelve hundred years, and the city's memory went dark with them.",
-          "Mana is thinnest here, so close under the Manalith that what lives in the towers has almost nothing of its own. Ghosts, the Hollow, and echoes that mock you by doing what you just did. Above it all the Hierarch's spire drinks."
+          "Mana is thinnest here, so close under the Somnolith that what lives in the towers has almost nothing of its own. Ghosts, the Hollow, and echoes that mock you by doing what you just did. Above it all the Hierarch's spire drinks."
         ]
       }
     },
@@ -412,7 +412,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:807b28c5ca960f0eab377b3b689eb7e59f490a11fde9ba831f058439907321f8",
+      "hash": "sha256:0e2afa3c2c7867b4af5821a74630e84cd5d0d5f327d96ea530b1bda5bb0c580b",
       "about": [
         "place-cityruins2"
       ],
@@ -420,7 +420,7 @@
       "payload": {
         "title": "The Underspire",
         "paragraphs": [
-          "Under the spire, Halcyon is holding its breath. The neon markets of the Underspire still run, on the old taps, and every light kept burning down here draws the Manalith a little closer.",
+          "Under the spire, Halcyon is holding its breath. The neon markets of the Underspire still run, on the old taps, and every light kept burning down here draws the Somnolith a little closer.",
           "Burrowers and pit lurkers live in the hollows beneath the streets. Shovers push whoever they can toward the holes. The floor cracks under every fight and does not mend. The Street will make you an offer. Count the tiles you are standing on first."
         ]
       }
@@ -431,7 +431,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:717d6e78aaaa7ede86abbd491527508e22d0615e27a573ad6d1ce0c610eadda4",
+      "hash": "sha256:d7338e702788cdd6d424da0f984b8469755425aa634b6a44f0aef9aadda7a7d4",
       "about": [
         "place-desert"
       ],
@@ -439,8 +439,8 @@
       "payload": {
         "title": "The Shardfall",
         "paragraphs": [
-          "Past the pass the grass gives out and the ground goes red. The first great pieces of the Manalith's shell came down here, and the Choir's walkers still dig at them.",
-          "The Manalith hangs a little larger now, and it did not let go of its shell alone. Things fell with it, and they move under the sand. The Ember drink from the red rivers and leave the ground burning behind them. Here, standing still is how you lose."
+          "Past the pass the grass gives out and the ground goes red. The first great pieces of the Somnolith's shell came down here, and the Choir's walkers still dig at them.",
+          "The Somnolith hangs a little larger now, and it did not let go of its shell alone. Things fell with it, and they move under the sand. The Ember drink from the red rivers and leave the ground burning behind them. Here, standing still is how you lose."
         ]
       }
     },
@@ -450,7 +450,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:1fb76d47c014eecfc359740487338d2d4f660b9ccf19838c972504afe405ee66",
+      "hash": "sha256:048053305dd936698a357c65bd43a9527e7b902f0e644c1319bf279bd050d3e6",
       "about": [
         "place-desert2"
       ],
@@ -458,7 +458,7 @@
       "payload": {
         "title": "Deep Shardfall",
         "paragraphs": [
-          "Nobody digs in the deep Shardfall anymore, and nobody guards it. The shell lies thickest here, and the Manalith is still shedding it. The Ember have made this their heartland, and the Captain has followed the money.",
+          "Nobody digs in the deep Shardfall anymore, and nobody guards it. The shell lies thickest here, and the Somnolith is still shedding it. The Ember have made this their heartland, and the Captain has followed the money.",
           "The shard callers bring the strikes down on purpose. A piece of sky lands where the timeline says it will, on friend and foe alike. Read it and get clear. Read it well and you can stand them under it."
         ]
       }
@@ -469,7 +469,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:c27f16e9e44ac6f166b628354085e7af3cde65d5b87c42ade1d968fbe20bc3af",
+      "hash": "sha256:6bd44a17f3399242e0c13e95203d558063b209b769d2aa4a5056047b771b8d81",
       "about": [
         "place-greenvalley"
       ],
@@ -478,7 +478,7 @@
         "title": "The Tithe Moors",
         "paragraphs": [
           "Saltmoss is behind you, and the Choir's white caravan rattles under your crew. Ahead the moors roll grey and green, stone wall after stone wall, and every hold you pass has paid the tithe for longer than it has kept records.",
-          "Overhead the Manalith is only a speck, a little larger than the old folk remember. Out here the danger is still the ordinary kind: things gone hungry under it, and the Captain's men on your trail. Stand in the slime and it holds you. Fire lets you go."
+          "Overhead the Somnolith is only a speck, a little larger than the old folk remember. Out here the danger is still the ordinary kind: things gone hungry under it, and the Captain's men on your trail. Stand in the slime and it holds you. Fire lets you go."
         ]
       }
     },
@@ -488,7 +488,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b1d98894f356460fa5ed1e2994c56a1ada2e61172ef24c3cc80af380eacdab8b",
+      "hash": "sha256:8d1a1cd78d5086a1129a224485799a525a0823e1f2e42e12aa4dcb08e63f9205",
       "about": [
         "place-greenvalley2"
       ],
@@ -497,7 +497,7 @@
         "title": "The Free Holds",
         "paragraphs": [
           "The gold hills again, and every gate barred. With the Hierarch gone, the Free Holds have stopped paying the tithe and started building walls. Everyone who wants the empty spire comes here first. So does the Captain, still collecting.",
-          "The Manalith hangs larger over the holds than it did over the moors where you started. The wrights throw up fresh walls every wave, and a wall between you and a foe is a pincer you do not get to close. Break them, or go around."
+          "The Somnolith hangs larger over the holds than it did over the moors where you started. The wrights throw up fresh walls every wave, and a wall between you and a foe is a pincer you do not get to close. Break them, or go around."
         ]
       }
     },
@@ -507,7 +507,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:00cd32db4f1b1638a6d1568a3917702c7aa1bdd2eb450ce4828c8ce016d6b7a9",
+      "hash": "sha256:e4a041f4c53764d4a07584f1c3851ba5556a9d4c0acfec47602d4bb7e993ee61",
       "about": [
         "place-lanternroad"
       ],
@@ -516,7 +516,7 @@
         "title": "The Lantern Road",
         "paragraphs": [
           "The moors fall away and the pilgrim road climbs: stone stairs up the gorges, lanterns hung by hands no one will name, shrines painted with skies older than anyone's grandparents.",
-          "Look up and the Manalith has hardly moved. What makes the road harder is only the road. The oni hold the passes, and everything else comes fast and from the side, off the cliffs and out of the bamboo. Watch who moves next, or someone will move first."
+          "Look up and the Somnolith has hardly moved. What makes the road harder is only the road. The oni hold the passes, and everything else comes fast and from the side, off the cliffs and out of the bamboo. Watch who moves next, or someone will move first."
         ]
       }
     },
@@ -526,7 +526,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:e4db33eb41430aaece9bddac5d1e5d1b56c26fe50e0fd5f0ee31f37293bde1eb",
+      "hash": "sha256:4c24028c52b76752d3eb6dd46246ca09d4b98e4278b24b45efdff535aaf99c2d",
       "about": [
         "place-morrowsshadow"
       ],
@@ -534,7 +534,7 @@
       "payload": {
         "title": "Morrow's Shadow",
         "paragraphs": [
-          "Past the last road, the Manalith fills the sky. You can count its crystals. The Moon hangs small and steady beside it, the way it always has, the way it did the night you first saw them both.",
+          "Past the last road, the Somnolith fills the sky. You can count its crystals. The Moon hangs small and steady beside it, the way it always has, the way it did the night you first saw them both.",
           "Its pull lifts the ground and thins the light, and anything more than two tiles from your heroes is lost in the dark. Every danger of the road is here at its worst, and none of it will be seen coming. The Anchors still hold. At the end of this road, the choice is yours."
         ]
       }
@@ -545,7 +545,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:583d8bcf831c09983c6a13934ebc5068f5ac53cc41a543bff5f68d5558c24d58",
+      "hash": "sha256:da1421d33873c84232430ced77c06e843ff24b282dcded37053d1671ad4a6a23",
       "about": [
         "place-still"
       ],
@@ -553,7 +553,7 @@
       "payload": {
         "title": "The Still",
         "paragraphs": [
-          "Every beam off the ice comes down in one place: a white dome at the foot of Halcyon's spire, and above it an oculus that frames the Manalith like a painting. This is the Still. You died here the night the city fell, and here the tithe brought you back. No one else came out.",
+          "Every beam off the ice comes down in one place: a white dome at the foot of Halcyon's spire, and above it an oculus that frames the Somnolith like a painting. This is the Still. You died here the night the city fell, and here the tithe brought you back. No one else came out.",
           "The Choir fills its tanks with the tithe now. The Hollow stand in its queues, the ones who paid too much, and the Bulwark has mined the floors you have to cross. Choose every step. Some of them are wrong."
         ]
       }
@@ -564,7 +564,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:f753ac3cfc2b7d4fbaaa8773eaf56312ddf1cf04a9f8ad28184296bb17b442b2",
+      "hash": "sha256:58e94b31de35292b71ef7680a6d231045ad2c98c527bbdb0d23c83b5d0f9118b",
       "about": [
         "place-swamp"
       ],
@@ -572,7 +572,7 @@
       "payload": {
         "title": "The Arkgrave",
         "paragraphs": [
-          "The road west drops into warm fog, and out of it rise the ribs of ships the size of towns. Halcyon built them to outrun the Manalith's pull. The tide brought them here instead, the night the city fell, and they never sailed again.",
+          "The road west drops into warm fog, and out of it rise the ribs of ships the size of towns. Halcyon built them to outrun the Somnolith's pull. The tide brought them here instead, the night the city fell, and they never sailed again.",
           "Nothing burns in the fen. It keeps. Lurkers, shamblers and the dead it has held on to wait among the hulls, and no single fight here is the one that ends you. It is the wet, and the next fight, and the one after that."
         ]
       }
@@ -583,7 +583,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:63610963c7fd7b0479cdee69397920f3e7854b71529ab97b75c9a6b478c87d93",
+      "hash": "sha256:d2c3862745e6230dde3f6ce8b940de46d0057350d0a7fc09c99765e19f5f4b5f",
       "about": [
         "place-swamp2"
       ],
@@ -591,7 +591,7 @@
       "payload": {
         "title": "The Drowned Arks",
         "paragraphs": [
-          "The Arkgrave again, and the fen is rising. The ships Halcyon built to run from the Manalith are going under at last, row by row, under a sky it fills more of every night.",
+          "The Arkgrave again, and the fen is rising. The ships Halcyon built to run from the Somnolith are going under at last, row by row, under a sky it fills more of every night.",
           "The tide comes in on a clock. Whoever stands in the water is slowed and shocked, and storm callers ride the flood while drowners come up out of it. There is less ground every wave. Spend it well."
         ]
       }

@@ -9,9 +9,9 @@ in `06-arc.md`, the regions in `07-regions.md`); where they ever disagree, the c
 brought back 1,200 years later when the Choir's tithe runs through the Still's tanks. On tithe day in Saltmoss a
 handful of present-day people steal the Choir's white tithe caravan and run, and the Commander goes with them. Near
 the Commander, Halcyon tech wakes, so the crew can fight with Mana Orbs and open doors no one has opened in centuries.
-The road from the Tithe Moors to the Choir's Cathedral shows them, one piece at a time, what the Manalith is doing,
+The road from the Tithe Moors to the Choir's Cathedral shows them, one piece at a time, what the Somnolith is doing,
 what Halcyon did to stop it, and that the Hierarch drinks the surplus of the Lullaby. The Hierarch falls, but the
-Manalith is still coming; the postgame road runs to Morrow's Shadow, where the player chooses how it ends.
+Somnolith is still coming; the postgame road runs to Morrow's Shadow, where the player chooses how it ends.
 
 ## 1. The rules for the arc
 
@@ -19,7 +19,7 @@ Manalith is still coming; the postgame road runs to Morrow's Shadow, where the p
   Commander wakes the tech that shows it (a mural, an Ark door, an archive) but does not remember it; someone else reads
   it out. Only the Hierarch knows the whole truth, and tells it too late to matter.
 - **The Commander learns what Halcyon did.** Their memory is in pieces: how parts of Halcyon worked, faces, orders. Each
-  chapter gives back a piece, and the pieces add up to Halcyon's choice to stop, feed and drink from the Manalith, and
+  chapter gives back a piece, and the pieces add up to Halcyon's choice to stop, feed and drink from the Somnolith, and
   the Commander's own part in it.
 - **Strength and target are the same thing.** Halcyon keyed its machines to its own people's mana. That is why the orbs
   fight for this party and why the Anchors will answer; it is also why the Choir hunts the Commander from the Arkgrave
@@ -74,8 +74,8 @@ introductions are the existing `StageStart` beats (BIBLE §27.0); the Camp keepe
   Road III. A shrine mural, dark for centuries, lights when the Commander touches it. Over the pass the road drops into
   red country: horns of fallen shell in red earth, the Choir's dig guarded by the Captain's shield-walker, Ember zealots
   drinking the red rivers.
-- **Revelation:** the oldest art shows the Moon alone, with no Manalith; then, in the Shardfall, the shell is falling
-  and some of what fell is the Manalith's body. The Choir mines it; the Ember want the rest of it down.
+- **Revelation:** the oldest art shows the Moon alone, with no Somnolith; then, in the Shardfall, the shell is falling
+  and some of what fell is the Somnolith's body. The Choir mines it; the Ember want the rest of it down.
 - **Who carries it:** a Lantern Road sage reads the mural; the Alchemist (joins at The Lantern Road I) notices the
   Commander's mana is whole where everyone else's is thin; the Blacksmith says the shard-glass of the Crucible is not
   stone; the Ember deserter (the Dark Templar) names the Ember's creed and may join here.
@@ -107,7 +107,7 @@ introductions are the existing `StageStart` beats (BIBLE §27.0); the Camp keepe
   The Kiln Guard captain on the spire stair (Halcyon III), with the Demon Lord's surprise arrival in its fourth wave
   as a foreshadow. The Choir sings the tithe up into the organ; the Hierarch at Cathedral III, Undying while the Choir
   stands.
-- **Revelation:** the archive shows the stopping, the feeding and the fall: the mana in everyone is the Manalith's. At
+- **Revelation:** the archive shows the stopping, the feeding and the fall: the mana in everyone is the Somnolith's. At
   the top of the spire the organ is the reservoir, and the Hierarch drinks the skim.
 - **Who carries it:** a Fen-dark witch reads the archive; a Choir runaway in the crew names the skim; the Hierarch, the
   only one who knows the whole truth, tells the rest in the boss introduction and wants the Commander as Halcyon's key.
@@ -115,16 +115,16 @@ introductions are the existing `StageStart` beats (BIBLE §27.0); the Camp keepe
   that they helped do it.
 
 ### Ending: Still Here
-- **Beat:** the Hierarch falls, the organ breaks and the skim ends. The Manalith does not fall (the Anchors still hold),
+- **Beat:** the Hierarch falls, the organ breaks and the skim ends. The Somnolith does not fall (the Anchors still hold),
   but it hangs as low as ever and is still coming. The crew are still here. Credits; the postgame opens.
 - **The Commander:** has broken what their people built, and kept the crew.
 
 ### ch05: What Came Down (the Bloom)
 - **Beats:** red blossom and moss over the Choir's broken white pillars; Redline harvesting it, the Red Seal's last
   wardens and Bulwark holdouts burning it, moss-golems guarding it; the Red Seal's last warden at The Bloom III.
-- **Revelation:** where the Manalith's substance took root, things grow. It is not only death.
+- **Revelation:** where the Somnolith's substance took root, things grow. It is not only death.
 - **Who carries it:** the Herald and the Wild, who live in it.
-- **The Commander:** finds something of the Manalith that is not hungry, and the first place where their being alive
+- **The Commander:** finds something of the Somnolith that is not hungry, and the first place where their being alive
   costs no one.
 
 ### ch06: Claimants to the Spire (the Free Holds, the Underspire, the Drowned Arks)
@@ -140,23 +140,23 @@ introductions are the existing `StageStart` beats (BIBLE §27.0); the Camp keepe
 ### ch07: The March on the Anchors (Deep Shardfall, Under the Anchors)
 - **Beats:** shard strikes on the old dig and the Captain's militia still at it; the Ember host marching; under the
   arches, chain wardens, hookthrowers and anchor hulks hauling the chains.
-- **Revelation:** the Ember march on the Anchors to open every tap and drag the Manalith down.
+- **Revelation:** the Ember march on the Anchors to open every tap and drag the Somnolith down.
 - **Who carries it:** the Ember deserter, whose own people lead the march; the Watch's last captain, who gives the
   Anchors back to a commander of Halcyon.
 - **The Commander:** gains the Anchors. Only Halcyon's mana can open or close them, so every ending now runs through the
   Commander.
 
 ### ch08: Morrow Holds (Morrow's Shadow)
-- **Beats:** the Manalith fills the sky, its crystals close enough to count, the Moon a small, steady disc beside it;
+- **Beats:** the Somnolith fills the sky, its crystals close enough to count, the Moon a small, steady disc beside it;
   floating rock over cracked plains; dusk stalkers, lamp snuffers, gloom menders and the dusk mimic in the dark; the
-  Demon Lord at Morrow's Shadow III, falling under the Manalith he called.
+  Demon Lord at Morrow's Shadow III, falling under the Somnolith he called.
 - **Revelation:** the Anchors hold, and the choice is the player's.
 - **Who carries it:** the Camp keepers, each speaking for what they would keep.
 - **The Commander:** has every piece they will get, and chooses.
 
 ### Final: the chosen ending
 After the first victory on Morrow's Shadow III the player picks one ending (GG-ARC, Endings), each with its own crawl:
-**keep it asleep** (the Lullaby without the skim), **cut the lines** (close every tap; the Manalith drifts out and
+**keep it asleep** (the Lullaby without the skim), **cut the lines** (close every tap; the Somnolith drifts out and
 everyone's mana dims), or **let it come** (stop the Lullaby; what follows stays a mystery). Every ending costs everyone,
 and the Commander is the last of Halcyon's people to decide for the world.
 
@@ -203,7 +203,7 @@ The art is read in one line: **white is hollowed, colour is alive.** The Choir's
 power armour, white robes and ponchos; its halls are white domes of glowing cyan tanks; the people it has used up are
 white too. Everyone who fights it wears colour: neon streetwear, hold steel and green cloaks, indigo and red on the
 lantern road, the black and blue of the fen witches. The Ember wears red and black. Where the white has fallen, red
-blossom grows over its pillars. The Manalith beside the Moon grows region by region until it fills the sky.
+blossom grows over its pillars. The Somnolith beside the Moon grows region by region until it fills the sky.
 
 | # | Region (theme id) | Stages | Art | Reading |
 |---|---|---|---|---|
@@ -215,13 +215,13 @@ blossom grows over its pillars. The Manalith beside the Moon grows region by reg
 | 6 | The Still (`still`) | 16-18 | white dome, cyan tanks, the sky in the oculus, catwalks | the vault the Commander came back from; where the tithe is stored |
 | 7 | Halcyon (`cityruins`) | 19-21 | ruined tech city, pink-red sky, towers and cables | Halcyon's dead city under the spire |
 | 8 | The Choir's Cathedral (`cathedral`) | 22-24 | cyan organ of pipes, rose windows | the top of the spire; the organ is the reservoir |
-| 9 | The Bloom (`bloom`) | 25-27 | red blossom and moss over broken white pillars | where the Manalith's substance took root |
+| 9 | The Bloom (`bloom`) | 25-27 | red blossom and moss over broken white pillars | where the Somnolith's substance took root |
 | 10 | The Free Holds (`greenvalley2`) | 28-29 | walled hill-forts over gold grass | the holds, walled up and trading |
 | 11 | The Underspire (`cityruins2`) | 30-31 | neon night markets in the rain, the white spire behind cables | the Street's home under the spire |
 | 12 | The Drowned Arks (`swamp2`) | 32-33 | Arkgrave art | the Arkgrave flooding |
 | 13 | Deep Shardfall (`desert2`) | 34-35 | Shardfall art | the shell breaking, shards still falling |
 | 14 | Under the Anchors (`cave2`) | 36-37 | Anchor Wastes art | beneath the arches, the chains |
-| 15 | Morrow's Shadow (`morrowsshadow`) | 38-40 | the Manalith filling the sky over cracked plains, floating rock | where the Anchors hold last |
+| 15 | Morrow's Shadow (`morrowsshadow`) | 38-40 | the Somnolith filling the sky over cracked plains, floating rock | where the Anchors hold last |
 
 Who is who, as drawn, is in canon (`05-factions.md`) and BIBLE §14.11 to §14.19; the region dangers are in
 `07-regions.md`.

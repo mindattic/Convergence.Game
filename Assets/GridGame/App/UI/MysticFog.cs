@@ -7,7 +7,7 @@ namespace GridGame.App
     /// GG-T706: the blue mystic fog that fills the out-of-bounds area around a letterboxed stage (bible §26.3). A screen
     /// shape outside the supported phone range (tablets, foldables opened, desktop windows) gets the nearest valid stage,
     /// centred, and this fills the rest instead of black: a deep night-blue ground under three soft fog banks tinted from
-    /// the Manalith blue (#7590C8, §11.5) that drift slowly against each other, with a faint slow breathing glow. The fog
+    /// the Somnolith blue (#7590C8, §11.5) that drift slowly against each other, with a faint slow breathing glow. The fog
     /// is one procedural noise texture made once at start (no asset), stretched large so it reads as soft vapour.
     /// Reduce Motion: the banks hold still in their rest pose. Hidden (and not ticking) whenever the stage fills the screen.
     /// </summary>
@@ -27,7 +27,7 @@ namespace GridGame.App
         private static readonly Bank[] Banks =
         {
             new Bank(Palette.Scene.FogDeep, 3f, 47f, 61f, 0.0f),  // deep indigo body
-            new Bank(Palette.Scene.FogMana, 4.5f, 37f, 43f, 1.7f),  // Manalith blue #7590C8
+            new Bank(Palette.Scene.FogMana, 4.5f, 37f, 43f, 1.7f),  // Somnolith blue #7590C8
             new Bank(Palette.Scene.FogGlint, 6f, 29f, 33f, 3.9f), // pale mana glint
         };
 

@@ -3,7 +3,7 @@ window.Overworld = {
     "The caravan travels a simple overworld map and the Commander decides where it goes. Campaign stages, recruiting, bounties, bosses, treasure and grinding all happen at places on that map. The map is campaign advancement; it replaces the Adventure list and reverses the GG-T115 “No Overworld” ruling.",
     "The Commander is the unseen player: the last sleeper of Halcyon, who woke too late.",
     "Why the caravan follows: the Commander reads the old roads. Halcyon's Mana Waystones light only near the Commander, revealing routes and hidden places no one else can see. Nobody else's maps have them.",
-    "Mana Waystones are Halcyon machines that slow the Manalith's descent, long dormant. Waking them is the goal the caravan travels toward."
+    "Mana Waystones are Halcyon machines that slow the Somnolith's descent, long dormant. Waking them is the goal the caravan travels toward."
   ],
   quote: "the overworld is the only thing that makes this thing make sense.",
 
@@ -81,7 +81,7 @@ window.Overworld = {
     ["Corridors", "Overlapping circles form safe corridors. A chain of woken stones makes a safe road network; the danger gauge rises only outside every circle."],
     ["Fog", "Lifted inside the circle; roads it touches are revealed."],
     ["Mana Dust", "Gathers at the stone over time, collected when the caravan passes or camps there. The existing DustEconomy Mana Dust, refined into Shards at the Aetherist (DustPerShard = 10). No new currency; a per-stone cap keeps Shards in balance with the store."],
-    ["Manalith", "Each woken stone lowers that region's sky Manalith a touch (sky.json Size) and counts toward the story's waystone tally."],
+    ["Somnolith", "Each woken stone lowers that region's sky Somnolith a touch (sky.json Size) and counts toward the story's waystone tally."],
     ["Placement", "The natural stopping points between campaign locations; roadsigns between regions sit near one."]
   ],
 
@@ -111,7 +111,7 @@ window.Overworld = {
     ["How to fight", "The five drills, kept."],
     ["How to travel", "The first leg on the map: Navigate, the route line, the day dial, the danger pulse, a scripted ambush, Interrupt and set up camp."],
     ["Camp", "Eat, sleep, wake Well Rested, the circle, a first hunt."],
-    ["Why you seek Mana Waystones", "The first dormant stone only the Commander can see, its guardian fight, waking it: the circle appears, the Manalith eases."]
+    ["Why you seek Mana Waystones", "The first dormant stone only the Commander can see, its guardian fight, waking it: the circle appears, the Somnolith eases."]
   ],
   onboardingNote: "Meta/Onboarding.cs gains Travel, Camp and Waystone after Crawl, Drill(n) and HubIntro, resumed through StoryBeats.Resume as today.",
 
@@ -152,7 +152,7 @@ window.Overworld = {
       ["GG-T1683", "Danger", [["GG-T1684", "Danger gauge"], ["GG-T1685", "Safe circles"]]],
       ["GG-T1686", "Fog of war", [["GG-T1687", "Fog reveal mask"]]],
       ["GG-T1688", "Weather and clouds", [["GG-T1689", "Port weather and clouds"], ["GG-T1690", "Weather effects"]]],
-      ["GG-T1691", "Mana Waystones", [["GG-T1692", "Waystone wake rule"], ["GG-T1693", "Waystone dust and Manalith"]]],
+      ["GG-T1691", "Mana Waystones", [["GG-T1692", "Waystone wake rule"], ["GG-T1693", "Waystone dust and Somnolith"]]],
       ["GG-T1694", "Camp rules", [["GG-T1695", "Camp circle and hunt spots"], ["GG-T1696", "Wild events"], ["GG-T1697", "Food sleep Well Rested"], ["GG-T1698", "Predator encroachment"]]],
       ["GG-T1699", "Battle difficulty", [["GG-T1700", "Difficulty function"], ["GG-T1701", "Battle picker"]]]
     ]],
