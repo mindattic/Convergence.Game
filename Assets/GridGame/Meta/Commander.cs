@@ -11,7 +11,8 @@ namespace GridGame.Meta
     }
 
     /// <summary>The Commander (§25.20, GG-T1575): the player, who speaks in dialogue as the speaker class
-    /// <see cref="Token"/>. The name matches the {commander} text token (GG-T1342). Not a hero: no Trust, no bonds.</summary>
+    /// <see cref="Token"/>. The name matches the {commander} text token (GG-T1342). Not a hero: no Trust, no bonds.
+    /// GG-T2189: no portrait and not an in-world person (XCOM-style); never drawn, addressed directly as "you".</summary>
     public static class Commander
     {
         /// <summary>The dialogue speaker class that binds to the Commander.</summary>
@@ -20,22 +21,11 @@ namespace GridGame.Meta
         public const string TextToken = "{commander}";
         /// <summary>The name when neither the save nor the profile gives one.</summary>
         public const string Fallback = "Commander";
-        /// <summary>The Commander's Portraits/ file (GG-T1425): the female look, the default until the Founding's pick
-        /// (GG-T2127). A mannequin placeholder until the real art lands (GG-T1427).</summary>
-        public static readonly string Portrait = AssetNames.Of("commander");
-        /// <summary>GG-T2127: the male look's Portraits/ file.</summary>
-        public static readonly string MalePortrait = AssetNames.Of("commander_male");
 
         /// <summary>The save's <see cref="SaveData.CommanderName"/>, else <paramref name="profileName"/>, else <see cref="Fallback"/>.</summary>
         public static string Name(SaveData s, string profileName = null) =>
             !string.IsNullOrWhiteSpace(s?.CommanderName) ? s.CommanderName
             : !string.IsNullOrWhiteSpace(profileName) ? profileName.Trim() : Fallback;
-
-        /// <summary>GG-T2127: the Portraits/ file of <paramref name="look"/>.</summary>
-        public static string PortraitOf(HeroVariant look) => look == HeroVariant.Male ? MalePortrait : Portrait;
-
-        /// <summary>GG-T2127: the Portraits/ file of the save's <see cref="SaveData.CommanderLook"/> (the female look with no save).</summary>
-        public static string PortraitOf(SaveData s) => PortraitOf(s?.CommanderLook ?? HeroVariant.Female);
 
         /// <summary>GG-T2127: how the Founding's pick shows <paramref name="p"/> ("they/them").</summary>
         public static string Label(CommanderPronouns p) =>

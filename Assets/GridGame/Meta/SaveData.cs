@@ -30,11 +30,9 @@ namespace GridGame.Meta
         public string Name = "Lightbearer";
         /// <summary>The player's own name (GG-T1342): what <see cref="Commander.Name"/> and the {commander} text token say.</summary>
         public string CommanderName;
-        /// <summary>GG-T2127: the Commander's look, asked at the Founding: the female (commander) or male (commander_male)
-        /// portrait (<see cref="Commander.PortraitOf"/>). Save v30: an older save keeps the female look it always showed.</summary>
-        public HeroVariant CommanderLook = HeroVariant.Female;
-        /// <summary>GG-T2127: the Commander's pronouns, asked at the Founding with the look; story text says them through
-        /// the pronoun tokens (<see cref="Commander.Fill"/>). Save v30: an older save is they/them.</summary>
+        /// <summary>GG-T2127: the Commander's pronouns; story text says them through the pronoun tokens
+        /// (<see cref="Commander.Fill"/>). Save v30: an older save is they/them. GG-T2189: no longer asked (the Commander
+        /// has no portrait and no look to pick), so every save is they/them unless hand-edited.</summary>
         public CommanderPronouns CommanderPronouns = CommanderPronouns.TheyThem;
         public DateTime CreatedUtc = DateTime.UtcNow;
         public DateTime UpdatedUtc = DateTime.UtcNow;

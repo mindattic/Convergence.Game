@@ -366,8 +366,9 @@ namespace GridGame.Meta
                 s.Version = 29;
             }
             s.World.CarriedOrbs = null;
-            // GG-T2127: the Commander's look and pronouns. An older save keeps the female look and is they/them (the
-            // field defaults); any version, a value the enums don't know (a hand-edited or future save) reads as those.
+            // GG-T2127: the Commander's pronouns. An older save is they/them (the field default); any version, a value
+            // the enum doesn't know (a hand-edited or future save) reads as that. GG-T2189: the look (CommanderLook) is
+            // retired with the Commander's portrait; the field is gone, and SaveFiles.Settings ignores it on an older save.
             if (s.Version < 30) s.Version = 30;
             // GG-T1917: each hero's Abilities sheet arrangement. An older save's heroes get an empty one (the default tree);
             // any version, a hand-edited one is tidied.
@@ -378,7 +379,6 @@ namespace GridGame.Meta
                 h.Actions ??= new ActionLayout();
                 h.Actions.Sanitize();
             }
-            if (s.CommanderLook != HeroVariant.Female && s.CommanderLook != HeroVariant.Male) s.CommanderLook = HeroVariant.Female;
             if (!Enum.IsDefined(typeof(CommanderPronouns), s.CommanderPronouns)) s.CommanderPronouns = CommanderPronouns.TheyThem;
             s.Trust ??= new Dictionary<string, int>();
             s.Cohesion ??= new Dictionary<string, int>();

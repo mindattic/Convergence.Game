@@ -178,11 +178,11 @@ namespace GridGame.Meta
             Bonds.PairKey(a, b) is string key ? $"{ContentLoader.PairSceneFlagPrefix}{dialogueId}:{key}" : null;
 
         /// <summary>A speaker's display name and portrait id, with "$lead"/"$with"/"$party:N"/"$trusted" bound to this
-        /// save's heroes and "$commander" to the <see cref="Commander"/>.</summary>
+        /// save's heroes and "$commander" to the <see cref="Commander"/> (GG-T2189: no portrait, ever).</summary>
         public (string name, string portrait) Resolve(DialogueSpeaker sp)
         {
             if (sp == null) return ("", null);
-            if (sp.Class == Commander.Token) return (sp.Name ?? Commander.Name(s), sp.Portrait ?? Commander.PortraitOf(s));
+            if (sp.Class == Commander.Token) return (sp.Name ?? Commander.Name(s), null);
             string cls = sp.Class == "$lead" ? s.Party.FirstOrDefault() : Who(sp.Class);
             var def = c.TryClass(cls);
             return (sp.Name ?? def?.Name ?? sp.Id, sp.Portrait ?? def?.Id);

@@ -4,25 +4,15 @@ using NUnit.Framework;
 
 namespace GridGame.Tests
 {
-    /// <summary>GG-T2127: the Commander's look and pronouns, asked at the Founding and kept on the save (v30).</summary>
+    /// <summary>GG-T2127: the Commander's pronouns, kept on the save (v30). GG-T2189: the Commander has no portrait and
+    /// no look to pick (XCOM-style direct address); the look pick and its tests are retired.</summary>
     public class CommanderLookTests
     {
         [Test]
-        public void A_new_save_is_the_female_look_and_they_them()
+        public void A_new_save_is_they_them()
         {
             var s = new SaveData();
-            Assert.That(s.CommanderLook, Is.EqualTo(HeroVariant.Female));
             Assert.That(s.CommanderPronouns, Is.EqualTo(CommanderPronouns.TheyThem));
-            Assert.That(Commander.PortraitOf(s), Is.EqualTo(Commander.Portrait));
-            Assert.That(Commander.PortraitOf((SaveData)null), Is.EqualTo(Commander.Portrait));
-        }
-
-        [Test]
-        public void The_male_look_draws_the_commander_male_portrait()
-        {
-            var s = new SaveData { CommanderLook = HeroVariant.Male };
-            Assert.That(Commander.PortraitOf(s), Is.EqualTo(Commander.MalePortrait));
-            Assert.That(Commander.MalePortrait, Is.EqualTo(AssetNames.Of("commander_male")));
         }
 
         [TestCase(CommanderPronouns.TheyThem, "they saw them; their orb was theirs, by themself. They came.")]
@@ -54,34 +44,35 @@ namespace GridGame.Tests
         }
 
         [Test]
-        public void A_v29_save_loads_as_the_female_look_and_they_them()
+        public void A_v29_save_loads_as_they_them()
         {
             var old = new SaveData { Version = 29 };
-            string json = SaveFiles.Serialize(old)
-                .Replace("\"CommanderLook\": \"Female\",", "")
-                .Replace("\"CommanderPronouns\": \"TheyThem\",", "");
-            Assume.That(json, Does.Not.Contain("CommanderLook"));
+            string json = SaveFiles.Serialize(old).Replace("\"CommanderPronouns\": \"TheyThem\",", "");
             Assume.That(json, Does.Not.Contain("CommanderPronouns"));
             var back = SaveMigrations.Migrate(SaveFiles.Deserialize(json));
             Assert.That(back.Version, Is.EqualTo(SaveData.CurrentVersion));
-            Assert.That(back.CommanderLook, Is.EqualTo(HeroVariant.Female));
             Assert.That(back.CommanderPronouns, Is.EqualTo(CommanderPronouns.TheyThem));
         }
 
         [Test]
-        public void The_pick_round_trips_and_unknown_values_read_as_the_defaults()
+        public void An_older_saves_stale_look_field_is_ignored()
         {
-            var s = new SaveData { CommanderLook = HeroVariant.Male, CommanderPronouns = CommanderPronouns.HeHim };
+            var old = new SaveData { Version = 29 };
+            string json = SaveFiles.Serialize(old).Replace("\"CommanderPronouns\": \"TheyThem\",", "\"CommanderLook\": \"Male\", \"CommanderPronouns\": \"TheyThem\",");
+            var back = SaveMigrations.Migrate(SaveFiles.Deserialize(json));
+            Assert.That(back.CommanderPronouns, Is.EqualTo(CommanderPronouns.TheyThem));
+        }
+
+        [Test]
+        public void The_pick_round_trips_and_unknown_values_read_as_the_default()
+        {
+            var s = new SaveData { CommanderPronouns = CommanderPronouns.HeHim };
             var back = SaveMigrations.Migrate(SaveFiles.Deserialize(SaveFiles.Serialize(s)));
-            Assert.That(back.CommanderLook, Is.EqualTo(HeroVariant.Male));
             Assert.That(back.CommanderPronouns, Is.EqualTo(CommanderPronouns.HeHim));
 
-            string odd = SaveFiles.Serialize(s)
-                .Replace("\"CommanderLook\": \"Male\"", "\"CommanderLook\": 5")
-                .Replace("\"CommanderPronouns\": \"HeHim\"", "\"CommanderPronouns\": 9");
+            string odd = SaveFiles.Serialize(s).Replace("\"CommanderPronouns\": \"HeHim\"", "\"CommanderPronouns\": 9");
             Assume.That(odd, Does.Contain("\"CommanderPronouns\": 9"));
             var fixedUp = SaveMigrations.Migrate(SaveFiles.Deserialize(odd));
-            Assert.That(fixedUp.CommanderLook, Is.EqualTo(HeroVariant.Female));
             Assert.That(fixedUp.CommanderPronouns, Is.EqualTo(CommanderPronouns.TheyThem));
         }
     }
