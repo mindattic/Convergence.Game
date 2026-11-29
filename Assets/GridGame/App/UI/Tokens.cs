@@ -18,11 +18,17 @@ namespace GridGame.App
         /// <summary>A window's subtitle line (USS <c>--color-sub</c>, <c>.window-sub</c>).</summary>
         public static readonly Color TextSub = new Color(0.816f, 0.816f, 0.84f);
         public static readonly Color White = Color.white;
+        /// <summary>Pure black (GG-T2182): a rendering-pipeline background (camera clear, panel clear value) or a Lerp
+        /// endpoint that wants exact (0,0,0), distinct from <see cref="Ink"/>'s near-black UI tone.</summary>
+        public static readonly Color Black = Color.black;
         public static readonly Color Ink = new Color(0.055f, 0.055f, 0.07f);
         public static readonly Color Panel = new Color(0.17f, 0.17f, 0.19f, 0.94f);
         public static readonly Color Shade = new Color(0f, 0f, 0f, 0.6f);
         /// <summary>The tint that dims a full-screen backdrop behind a menu or dialogue (neutral, GG-T385).</summary>
         public static readonly Color BackdropDim = new Color(0.42f, 0.42f, 0.44f);
+        /// <summary>Mid-gray (GG-T2182): a neutral preview/parse-fallback default before a real color is known (the dev-only
+        /// theme editor's swatch mixer, a breed ramp's malformed hex stop) -- not a design colour in its own right.</summary>
+        public static readonly Color Gray = Color.gray;
         public static readonly Color Frame = new Color(0.93f, 0.93f, 0.94f);
         /// <summary>The dark block outline behind text (USS <c>--color-text-edge</c>, GG-T385).</summary>
         public static readonly Color TextEdge = new Color(0.03f, 0.03f, 0.047f);

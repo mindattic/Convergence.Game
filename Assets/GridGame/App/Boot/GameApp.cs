@@ -134,7 +134,7 @@ namespace GridGame.App
             var cam = new GameObject("Camera").AddComponent<Camera>();
             cam.transform.SetParent(transform, false);
             cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = Color.black;
+            cam.backgroundColor = Palette.Black;
             cam.cullingMask = 0;
 
             Content = LoadContent();
@@ -218,7 +218,7 @@ namespace GridGame.App
             settings.referenceResolution = new Vector2Int(DesignWidth, DesignHeight);
             settings.screenMatchMode = PanelScreenMatchMode.MatchWidthOrHeight;
             settings.clearColor = true;
-            settings.colorClearValue = Color.black;
+            settings.colorClearValue = Palette.Black;
 
             var docGo = new GameObject("UI");
             docGo.transform.SetParent(transform, false);
@@ -229,7 +229,7 @@ namespace GridGame.App
 
             var root = Document.rootVisualElement;
             root.styleSheets.Add(Resources.Load<StyleSheet>("UI/Theme"));
-            root.style.backgroundColor = Color.black;
+            root.style.backgroundColor = Palette.Black;
             Fonts.UseBody(root);
 
             letterbox = new VisualElement();
