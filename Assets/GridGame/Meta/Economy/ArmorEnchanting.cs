@@ -6,7 +6,7 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     // ─────────────────────────────────────────────────────────────────────────────
     // Armor enchants (GG-T179, §25.0.8): the Enchantress binds a passive (regeneration, poison ward, thorns…) into a

@@ -337,7 +337,7 @@ namespace Convergence.Core.Content
         public string Intensity;
         public string Sfx;
         /// <summary>Class-agnostic Skill: learnable by any hero regardless of class, like every Spell already is
-        /// (<see cref="GridGame.Meta.MetaServices.Abilities.Learnable"/>). Ignored on Spell/Passive, which already
+        /// (<see cref="Convergence.Meta.MetaServices.Abilities.Learnable"/>). Ignored on Spell/Passive, which already
         /// have their own universal/owning-class rules.</summary>
         public bool Universal;
         /// <summary>Passive/Reactive only (GG-T296): when and how it fires (§4.1). Null on Active abilities and on

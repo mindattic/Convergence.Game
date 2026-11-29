@@ -6,7 +6,7 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>
     /// The Crucible (§22.10, GG-T95): a quick, endless survival battle fought from camp inside a normal saved

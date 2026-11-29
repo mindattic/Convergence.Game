@@ -4,7 +4,7 @@ using System.Linq;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>One mercenary under contract (GG-T233): paid upfront for <see cref="Term"/> battles at
     /// <see cref="Rate"/> gold each; <see cref="BattlesLeft"/> counts down on every battle fought, used or not.</summary>

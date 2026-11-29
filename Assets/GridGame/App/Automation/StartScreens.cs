@@ -28,8 +28,8 @@ namespace GridGame.App.Automation
             bool needsSave = id != "title" && id != "credits" && id != "about" && id != "newgame" && id != "load" && id != "profiles" && id != "newprofile" && id != "createprofile" && id != "splash";
             if (needsSave && app.Save == null)
             {
-                app.Save = Meta.Progression.NewGame(app.Content, "Preview");
-                Meta.CampNpcs.JoinAll(app.Save); // the sweep shows every Camp station (GG-T119)
+                app.Save = Convergence.Meta.Progression.NewGame(app.Content, "Preview");
+                Convergence.Meta.CampNpcs.JoinAll(app.Save); // the sweep shows every Camp station (GG-T119)
                 app.Slot = -1;
             }
             string hero = app.Save?.Party.FirstOrDefault();
@@ -147,7 +147,7 @@ namespace GridGame.App.Automation
 
         private static void PreviewCoach(GameScreen _)
         {
-            var tip = Meta.CampTips.For("blacksmith") ?? Meta.CampTips.All.FirstOrDefault();
+            var tip = Convergence.Meta.CampTips.For("blacksmith") ?? Convergence.Meta.CampTips.All.FirstOrDefault();
             if (tip == null) return;
             Coach.Run(new CoachLesson
             {
@@ -159,7 +159,7 @@ namespace GridGame.App.Automation
         private static void PreviewInspect(GameApp app, GameScreen host, string hero)
         {
             var h = app.Save.Hero(hero);
-            var ability = h == null ? null : Meta.HeroBoard.OwnedAbilities(app.Content, h).Select(app.Content.TryAbility).FirstOrDefault(x => x != null)
+            var ability = h == null ? null : Convergence.Meta.HeroBoard.OwnedAbilities(app.Content, h).Select(app.Content.TryAbility).FirstOrDefault(x => x != null)
                 ?? app.Content.Abilities.Values.FirstOrDefault();
             if (ability == null) return;
             var block = host.Root.Q("status-known-abilities");
@@ -169,13 +169,13 @@ namespace GridGame.App.Automation
 
         private static string PreviewStage(GameApp app) => app.Content.CampaignStages()[0].Id;
 
-        private static Meta.BattleReport PreviewDefeat(GameApp app)
+        private static Convergence.Meta.BattleReport PreviewDefeat(GameApp app)
         {
             var c = app.Content;
             var party = app.Save.Party;
             string foe = c.Classes.Keys.FirstOrDefault(k => !party.Contains(k));
             string target = party.FirstOrDefault();
-            var r = new Meta.BattleReport { StageId = PreviewStage(app), XpEach = 12 };
+            var r = new Convergence.Meta.BattleReport { StageId = PreviewStage(app), XpEach = 12 };
             r.LastHits.Add(new Convergence.Core.Battle.RecordedHit { Trap = true, TargetClass = party.LastOrDefault(), Amount = 40 });
             r.LastHits.Add(new Convergence.Core.Battle.RecordedHit { AttackerClass = foe, TargetClass = target, AbilityId = c.Abilities.Keys.FirstOrDefault(), Amount = 1250 });
             r.LastHits.Add(new Convergence.Core.Battle.RecordedHit { AttackerClass = foe, TargetClass = target, Amount = 96, Knockout = true });
@@ -184,40 +184,40 @@ namespace GridGame.App.Automation
 
         private static GameScreen PreviewDrill(GameApp app)
         {
-            var order = Meta.Drills.NewGameOrder(app.Content);
+            var order = Convergence.Meta.Drills.NewGameOrder(app.Content);
             string stage = order.Skip(1).FirstOrDefault(id => app.Content.TryStage(id) != null) ?? order.FirstOrDefault();
             if (stage == null) return null;
-            var r = new Meta.BattleReport { Victory = true, StageId = stage, Gold = 60, XpEach = 14 };
+            var r = new Convergence.Meta.BattleReport { Victory = true, StageId = stage, Gold = 60, XpEach = 14 };
             foreach (var it in app.Content.Items.Values.Where(i => i.Type == Convergence.Core.Content.ItemType.CraftingMaterial).Take(3)) r.Items[it.Id] = 1;
             return new PostBattleScreen(r, stage);
         }
 
-        private static Meta.BattleReport PreviewLevelUps(GameApp app)
+        private static Convergence.Meta.BattleReport PreviewLevelUps(GameApp app)
         {
-            var r = new Meta.BattleReport { Victory = true, StageId = PreviewStage(app), Gold = 214, XpEach = 380 };
+            var r = new Convergence.Meta.BattleReport { Victory = true, StageId = PreviewStage(app), Gold = 214, XpEach = 380 };
             foreach (var id in app.Save.Party.Take(3))
             {
                 var h = app.Save.Hero(id);
-                int lv = h != null ? Meta.Progression.Level(h) : 1;
+                int lv = h != null ? Convergence.Meta.Progression.Level(h) : 1;
                 r.LevelUps.Add((id, lv, lv + 2));
             }
             return r;
         }
 
-        private static Meta.BattleReport PreviewReport(GameApp app, bool mid)
+        private static Convergence.Meta.BattleReport PreviewReport(GameApp app, bool mid)
         {
             var c = app.Content;
             var items = c.Items.Values;
             var theme = c.ThemeOf(PreviewStage(app));
-            var r = new Meta.BattleReport
+            var r = new Convergence.Meta.BattleReport
             {
                 Victory = true, StageId = PreviewStage(app), Gold = 214, XpEach = 38,
             };
             // GG-T1786: "results-mid" is a win on the road (orbs carried, the Medic Wagon's patch); the other a win back at camp.
-            if (mid) { Meta.TravelRules.SetOut(app.Save); app.Save.World.CarriedMana = 400; r.CarriedMana = 400; r.MedicHealed = 18; }
+            if (mid) { Convergence.Meta.TravelRules.SetOut(app.Save); app.Save.World.CarriedMana = 400; r.CarriedMana = 400; r.MedicHealed = 18; }
             else
             {
-                Meta.TravelRules.MakeCamp(app.Save);
+                Convergence.Meta.TravelRules.MakeCamp(app.Save);
                 r.Milestone = theme?.Name ?? "Preview";
                 var milestoneItem = items.FirstOrDefault(i => i.Type == Convergence.Core.Content.ItemType.Consumable);
                 r.MilestoneItem = milestoneItem?.Id;

@@ -5,7 +5,7 @@ using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>
     /// What became of owned Mana Orbs (GG-T1811, BIBLE §3.1.0): the owner retired them as a progression item ("RETIRE them

@@ -3,7 +3,7 @@ using System;
 using GooglePlayGames;
 using GooglePlayGames.BasicApi;
 using GooglePlayGames.BasicApi.SavedGame;
-using GridGame.Meta;
+using Convergence.Meta;
 using UnityEngine;
 
 namespace GridGame.App

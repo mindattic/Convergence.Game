@@ -4,7 +4,7 @@ using System.Globalization;
 using System.Linq;
 using Convergence.Core.Content;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>Where a Camp destination sits on the hub (GG-T1346, docs/design/hub-navigation): the two pillars, the Camp
     /// tiles that open a screen directly, the Craft and Journal group menus, and the System rows.</summary>
@@ -71,7 +71,7 @@ namespace GridGame.Meta
             {
                 if (CampUnlocks.CrucibleOpen(s))
                 {
-                    bool canLaunch = GridGame.Meta.Crucible.CanLaunch(c, s, out var why);
+                    bool canLaunch = Convergence.Meta.Crucible.CanLaunch(c, s, out var why);
                     Add(Crucible, "Crucible", CampGroup.Crucible, canLaunch, why, canLaunch ? CrucibleRecord(s, TurnModeSetting.Resolve(s, settings)) : "");
                 }
                 else Add(Crucible, "Crucible", CampGroup.Crucible, false, CampUnlocks.MilestoneHint(c, CampUnlocks.CrucibleAfter));
@@ -86,7 +86,7 @@ namespace GridGame.Meta
                 // GG-T1786: the Inn row is camp rest (CampRestService), free: the party eats a meal from Food if it can and
                 // sleeps to morning. On the road it reads "Set up camp" (resting makes camp first); the respec waits for camp.
                 bool camped = !TravelRules.OnTheRoad(s);
-                bool hurt = s.Roster.Any(h => GridGame.Meta.Inn.MissingHp(c, s, h) > 0);
+                bool hurt = s.Roster.Any(h => Convergence.Meta.Inn.MissingHp(c, s, h) > 0);
                 Add(Inn, "Rest", CampGroup.Heroes, value: RestValue(s), badge: hurt, npc: CampNpcs.Innkeeper);
                 if (Features.InnRespecRow && camped) Add(Respec, "Inn: Respec", CampGroup.Heroes, npc: CampNpcs.Innkeeper);
             }
@@ -110,19 +110,19 @@ namespace GridGame.Meta
                 Add(Caravan, "Caravan", CampGroup.Craft, CampUnlocks.CaravanOpen(s), CampUnlocks.MilestoneHint(c, CampUnlocks.CaravanAfter), levels > 0 ? $"{levels} upgrades" : "");
             }
 
-            if (c.QuestOrder.Any(q => GridGame.Meta.Quests.State(c, s, q) != QuestState.Locked))
+            if (c.QuestOrder.Any(q => Convergence.Meta.Quests.State(c, s, q) != QuestState.Locked))
             {
-                int ready = GridGame.Meta.Quests.ReadyCount(c, s);
+                int ready = Convergence.Meta.Quests.ReadyCount(c, s);
                 Add(Quests, "Quests", CampGroup.Journal, value: ready > 0 ? $"! {ready} to hand in" : $"{s.Quests.Active.Count} under way", badge: ready > 0);
             }
             if (Features.Bounties)
                 Add(Bounties, "Bounties", CampGroup.Journal, CampUnlocks.BountiesOpen(s), CampUnlocks.MilestoneHint(c, CampUnlocks.BountiesAfter),
                     s.Bounty.Slain.Count > 0 ? $"☠ {s.Bounty.Slain.Count} to collect" : s.Bounty.Taken.Count > 0 ? $"Hunting {s.Bounty.Taken.Count}" : "", s.Bounty.Slain.Count > 0);
-            Add(Mercenaries, "Mercenaries", CampGroup.Summon, GridGame.Meta.Mercenaries.Open(s), CampUnlocks.MilestoneHint(c, CampUnlocks.BountiesAfter),
+            Add(Mercenaries, "Mercenaries", CampGroup.Summon, Convergence.Meta.Mercenaries.Open(s), CampUnlocks.MilestoneHint(c, CampUnlocks.BountiesAfter),
                 s.Mercenaries.Contracts.Count > 0 ? $"{s.Mercenaries.Contracts.Count} hired" : "");
             int newTalks = DialogueRunner.NewTalkCount(c, s);
             Add(Talk, "Talk", CampGroup.Journal, value: newTalks > 0 ? $"{newTalks} new" : "", badge: newTalks > 0);
-            int codexNew = GridGame.Meta.Codex.UnreadCount(c, s);
+            int codexNew = Convergence.Meta.Codex.UnreadCount(c, s);
             Add(Codex, "Codex", CampGroup.Journal, value: codexNew > 0 ? $"{codexNew} new" : "", badge: codexNew > 0);
             Add(Bestiary, "Bestiary", CampGroup.Journal);
 

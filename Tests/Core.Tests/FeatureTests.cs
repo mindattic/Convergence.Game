@@ -4,7 +4,7 @@ using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
-using GridGame.Meta;
+using Convergence.Meta;
 using NUnit.Framework;
 using static GridGame.Tests.TestKit;
 
@@ -142,7 +142,7 @@ namespace GridGame.Tests
         [Test] // generic mana: every hero spell's cost is within the top spell cost
         public void Every_hero_spell_costs_between_one_orb_and_the_top_cost()
         {
-            foreach (var a in Real.Abilities.Values.Where(x => GridGame.Meta.Abilities.IsHeroUsable(x) && x.Kind == AbilityKind.Spell))
+            foreach (var a in Real.Abilities.Values.Where(x => Convergence.Meta.Abilities.IsHeroUsable(x) && x.Kind == AbilityKind.Spell))
                 Assert.That(a.Cost, Is.InRange(1, BattleConfig.MaxSpellOrbCost));
         }
     }

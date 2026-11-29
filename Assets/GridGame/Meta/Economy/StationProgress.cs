@@ -6,7 +6,7 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     // ─────────────────────────────────────────────────────────────────────────────
     // Station progression (§24.6.1, GG-T35): craft/brew/repair/salvage levels up the

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Convergence.Core.Content;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>One tab of the hub's bottom nav (GG-T1338): whether it opens, why not, and its badge text.</summary>
     public sealed class NavTab

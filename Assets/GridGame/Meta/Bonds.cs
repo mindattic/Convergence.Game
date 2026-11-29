@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>How a hero joined, which sets the Trust they arrive with (§25.20, <see cref="BondsConfig"/>).</summary>
     public enum JoinRoute { Starting, StoryRecruit, Rapport, Hire }

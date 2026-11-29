@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Convergence.Core.Content;
 using Convergence.Core.World;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>GG-T1778: <see cref="WorldSave"/> to and from the Convergence.Core.World types (BIBLE §28.13).</summary>
     public static class WorldSaveAdapter

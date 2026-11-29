@@ -4,7 +4,7 @@ using System.Linq;
 using Convergence.Core.Content;
 using Convergence.Core;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>
     /// Which learned passives a hero fights with (§25.6.4, GG-T301). A hero's class-kit passives (<see cref="ClassDef.Abilities"/>)

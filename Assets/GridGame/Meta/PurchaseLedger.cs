@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>The save's record of real-money purchases (§25.18.1, GG-T469): every store transaction id already granted.</summary>
     public sealed class PurchaseSave

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Convergence.Core.Battle;
-using GridGame.Meta;
+using Convergence.Meta;
 using NUnit.Framework;
 using static GridGame.Tests.TestKit;
 

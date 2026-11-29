@@ -1,7 +1,7 @@
 using System;
 using System.Globalization;
 using System.Threading;
-using GridGame.Meta;
+using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.Scripting;
 #if GG_IAP

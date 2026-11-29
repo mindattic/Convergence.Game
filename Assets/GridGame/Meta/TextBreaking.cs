@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>
     /// GG-T305: deterministic English hyphenation, engine-free so the dotnet tests pin it. A compact rule set in the spirit

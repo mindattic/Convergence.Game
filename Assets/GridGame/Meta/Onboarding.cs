@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using Convergence.Core.Content;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>GG-T1392: the onboarding step a save is on, in order: the opening crawl, the tutorial drills, Camp's first
     /// visit, done.</summary>

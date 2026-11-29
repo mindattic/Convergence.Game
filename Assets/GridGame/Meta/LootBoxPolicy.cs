@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using Convergence.Core.Content;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>
     /// Whether paid random items may be sold here (BIBLE §25.10.4, GG-T1433): from the storefront country, a Shard-priced

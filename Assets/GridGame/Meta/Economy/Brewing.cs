@@ -6,7 +6,7 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     // ─────────────────────────────────────────────────────────────────────────────
     // Bottle brewing (GG-T176, §25.0.5): an Empty Bottle from the Merchant plus looted monster trophies brews a

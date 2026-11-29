@@ -6,7 +6,7 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>
     /// The one rule for whether a unit can ever be lost for good (GG-T114). Owner rule: "no one dies permanently,

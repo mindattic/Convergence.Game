@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using Convergence.Core.Content;
 using Convergence.Core.World;
-using GridGame.Meta;
+using Convergence.Meta;
 using Newtonsoft.Json;
 using NUnit.Framework;
 using static GridGame.Tests.TestKit;

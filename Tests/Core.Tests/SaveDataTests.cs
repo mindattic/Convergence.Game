@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
-using GridGame.Meta;
+using Convergence.Meta;
 using System.Linq;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;

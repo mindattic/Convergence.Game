@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using Convergence.Core.Battle;
 using Convergence.Core.Rules;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>The bounty board (§22.4, GG-T431): marked targets taken, slain and awaiting their reward, and paid.</summary>
     public sealed class BountySave

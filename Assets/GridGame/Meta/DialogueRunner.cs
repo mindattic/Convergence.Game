@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Convergence.Core.Content;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>One spoken line as the screen shows it: who (resolved name + portrait) and what.</summary>
     public sealed class DialogueLine
@@ -14,7 +14,7 @@ namespace GridGame.Meta
         /// <summary>The class whose portrait shows (Art.Portrait resolves its file, GG-T557), or null for none.</summary>
         public string Portrait;
         public string Text;
-        /// <summary>The Commander (the player, <see cref="GridGame.Meta.Commander"/>) speaks this line.</summary>
+        /// <summary>The Commander (the player, <see cref="Convergence.Meta.Commander"/>) speaks this line.</summary>
         public bool Commander;
         /// <summary>A choice the player picked to leave this line (null when it auto-advanced).</summary>
         public string Answer;

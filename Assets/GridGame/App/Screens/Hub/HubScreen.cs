@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
-using GridGame.Meta;
+using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -76,7 +76,7 @@ namespace GridGame.App
             // Mode banner (GG-T1962): names the road-or-camp mode (TravelRules) in one line and carries its one action, the
             // Inn's rest: "Set up camp" on the road, "Rest" once camped (GG-T1612, GG-T1786). Respec lives on Talents (GG-T2085).
             bool road = TravelRules.OnTheRoad(s);
-            int wounded = s.Party.Select(s.Hero).Count(h => h != null && GridGame.Meta.Inn.MissingHp(c, s, h) > 0);
+            int wounded = s.Party.Select(s.Hero).Count(h => h != null && Convergence.Meta.Inn.MissingHp(c, s, h) > 0);
             var inn = Dest(CampMenu.Inn);
             var respec = Dest(CampMenu.Respec);
             var banner = Ui.Window(null, col);

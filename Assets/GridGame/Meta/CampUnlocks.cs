@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Convergence.Core.Content;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>
     /// Which Camp stations are open, and if not, when they will be (GG-T174, bible §25.0.3). GG-T537 (owner, 2026-11-21):

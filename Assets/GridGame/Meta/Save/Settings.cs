@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Convergence.Core.Battle;
 using Convergence.Core.Rules;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>The player's settings — one set per profile, stored in Profiles/&lt;Name&gt;/settings.json through
     /// <see cref="GameSettings"/> (GG-T99), not in a save slot.</summary>

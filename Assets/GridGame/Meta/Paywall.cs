@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Convergence.Core.Content;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>The paywall hooks. <c>LuckyDiamond</c> is retired (GG-T455): Diamonds come from the exchange
     /// (<see cref="DiamondExchange"/>) now; the value stays (saves store the kind) so an old save's pending job lands as a

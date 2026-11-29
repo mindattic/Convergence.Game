@@ -205,8 +205,8 @@ namespace GridGame.Tests
         /// into a fresh battle (same events, clock and active hero).</summary>
         private static BattleState PlayHeroTimelineStage(ContentDb db, int seed, System.Func<HeroBot> makeBot)
         {
-            var save = GridGame.Meta.Progression.NewGame(db, "ModeC");
-            var setup = GridGame.Meta.BattleFactory.Build(db, save, db.CampaignStages()[0].Id, seed, 1, TurnMode.HeroTimeline);
+            var save = Convergence.Meta.Progression.NewGame(db, "ModeC");
+            var setup = Convergence.Meta.BattleFactory.Build(db, save, db.CampaignStages()[0].Id, seed, 1, TurnMode.HeroTimeline);
             var commands = new List<BattleCommand>();
             var played = new StringBuilder();
             int heroActions = 0;

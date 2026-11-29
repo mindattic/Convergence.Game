@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>
     /// One save slot (bible §15). Plain data, JSON-serialized by the app's save store.
@@ -126,7 +126,7 @@ namespace GridGame.Meta
         /// Save v11: an older build refuses this save rather than drop the ledger and pay a re-delivered order twice.</summary>
         public PurchaseSave Purchases = new PurchaseSave();
         public Dictionary<string, BestiaryEntry> Bestiary = new Dictionary<string, BestiaryEntry>();
-        /// <summary>GG-T923: Codex entries unlocked, "&lt;kind&gt;:&lt;id&gt;" (<see cref="GridGame.Meta.Codex"/>). Save v16: an
+        /// <summary>GG-T923: Codex entries unlocked, "&lt;kind&gt;:&lt;id&gt;" (<see cref="Convergence.Meta.Codex"/>). Save v16: an
         /// older save back-fills everything it had already reached, taken as read.</summary>
         public HashSet<string> Codex = new HashSet<string>();
         /// <summary>GG-T923: Codex entries the player has opened; unlocked and not in here is "new".</summary>
@@ -151,7 +151,7 @@ namespace GridGame.Meta
         /// <summary>GG-T1626: tutorial drills won (<see cref="Drills"/>). Save v24: an older save that finished the tutorial
         /// counts every drill cleared.</summary>
         public HashSet<string> ClearedDrills = new HashSet<string>();
-        /// <summary>GG-T1392: the onboarding step this campaign is on (<see cref="GridGame.Meta.Onboarding"/>). Save v25: an
+        /// <summary>GG-T1392: the onboarding step this campaign is on (<see cref="Convergence.Meta.Onboarding"/>). Save v25: an
         /// older save is Done.</summary>
         public OnboardingSave Onboarding = new OnboardingSave();
         /// <summary>GG-T1778: the overworld (<see cref="WorldSave"/>, BIBLE §28.13). Save v26: an older save starts camped at
@@ -169,7 +169,7 @@ namespace GridGame.Meta
             if (itemId == null || n == 0) return;
             int v = Count(itemId) + n;
             if (v <= 0) Inventory.Remove(itemId); else Inventory[itemId] = v;
-            if (n > 0) GridGame.Meta.Codex.Unlock(this, CodexKinds.Item, itemId); // GG-T923: a gained item unlocks its Codex entry
+            if (n > 0) Convergence.Meta.Codex.Unlock(this, CodexKinds.Item, itemId); // GG-T923: a gained item unlocks its Codex entry
             // Worn copies can't outnumber owned copies; when copies leave the bag the most-worn go first (an enchanted
             // copy, GG-T179, last).
             if (Worn.TryGetValue(itemId, out var worn))

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using Convergence.Core.Content;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>GG-T923: which Codex entries this save has unlocked (<see cref="SaveData.Codex"/>) and read
     /// (<see cref="SaveData.CodexRead"/>). An entry unlocks once and never locks again; unlocked and unread is "new" (the

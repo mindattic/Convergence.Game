@@ -4,7 +4,7 @@ using System.Linq;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>Where a quest stands for this save (§22.11, GG-T237).</summary>
     public enum QuestState { Locked, Available, Active, Ready, Done }

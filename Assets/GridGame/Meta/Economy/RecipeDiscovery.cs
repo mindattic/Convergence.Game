@@ -6,7 +6,7 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     // ─────────────────────────────────────────────────────────────────────────────
     // Recipe discovery (§24.6.2, GG-T36): recipes start hidden; a recipe is discovered once its

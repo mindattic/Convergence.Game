@@ -3,7 +3,7 @@ using System.Linq;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>A hero's next ability on the skill hexagon (GG-T1404): the nearest ability node it doesn't own whose ability
     /// it doesn't know, by <see cref="SkillHexBoard.CheapestRoute"/> from <see cref="HeroBoard.Owned"/> (its class Start path

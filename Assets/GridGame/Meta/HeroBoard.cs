@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>A hero's skill hexagon as the game reads it (GG-T1057, docs/design/skill-hexagon/PLAN.md): the nodes it owns
     /// and the stats its owned passives give it. A hero with no <see cref="HeroSave.HexNodes"/> yet (null or empty: a new

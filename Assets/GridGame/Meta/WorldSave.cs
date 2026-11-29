@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>GG-T1778: the overworld part of a save (BIBLE §28.13). Plain data; <see cref="WorldSaveAdapter"/> turns it into
     /// and out of the Convergence.Core.World types. Save v26: an older save is placed camped at its furthest cleared stage's node.</summary>

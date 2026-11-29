@@ -1,7 +1,7 @@
 using System.Linq;
 using System.Collections.Generic;
 using Convergence.Core.Content;
-using GridGame.Meta;
+using Convergence.Meta;
 using UnityEngine;
 
 namespace GridGame.App
@@ -684,7 +684,7 @@ namespace GridGame.App
         public static void ApplyTheme(string name) => ApplyTheme(WindowThemes.Resolve(name));
 
         /// <summary>Switches to <paramref name="theme"/> itself (the Window Editor's live draft).</summary>
-        public static void ApplyTheme(GridGame.Meta.WindowThemeDef theme)
+        public static void ApplyTheme(Convergence.Meta.WindowThemeDef theme)
         {
             WindowThemes.SetCurrent(theme);
             if (window != null) WindowThemes.Paint(window, WindowThemes.Current);

@@ -4,7 +4,7 @@ using System.Linq;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>What a party is short of, as the board bot reads it (GG-T1047).</summary>
     public enum PartyNeed { Heal, Cleanse, Damage, Area, Support, Control }

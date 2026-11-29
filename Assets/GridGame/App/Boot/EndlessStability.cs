@@ -6,7 +6,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
 using Convergence.Core.Battle;
-using GridGame.Meta;
+using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.Profiling;
 using UnityEngine.UIElements;

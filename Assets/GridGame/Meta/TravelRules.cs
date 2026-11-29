@@ -2,7 +2,7 @@ using System;
 using Convergence.Core.Content;
 using Convergence.Core.World;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>GG-T1785 (BIBLE §28, GG-T1705): travel replaces expeditions. The caravan is on the road whenever it is not
     /// camped (<see cref="WorldSave.Camped"/>); launching a battle from camp sets out. A win on the road carries the party

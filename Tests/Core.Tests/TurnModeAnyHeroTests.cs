@@ -588,8 +588,8 @@ namespace GridGame.Tests
         /// <summary>A campaign battle on the first stage, Gentle dial, in <paramref name="mode"/>.</summary>
         private static BattleSetup CampaignSetup(ContentDb db, int seed, TurnMode mode)
         {
-            var save = GridGame.Meta.Progression.NewGame(db, "ModeA");
-            return GridGame.Meta.BattleFactory.Build(db, save, db.CampaignStages()[0].Id, seed, 1, mode);
+            var save = Convergence.Meta.Progression.NewGame(db, "ModeA");
+            return Convergence.Meta.BattleFactory.Build(db, save, db.CampaignStages()[0].Id, seed, 1, mode);
         }
 
         /// <summary>Plays <paramref name="setup"/> with <paramref name="bot"/>, checks every accepted command was the whole
@@ -699,10 +699,10 @@ namespace GridGame.Tests
         [Test]
         public void The_results_row_names_turns_and_actions_only_when_they_differ()
         {
-            Assert.That(new GridGame.Meta.BattleReport().TurnsLabel(), Is.EqualTo(""));
-            Assert.That(new GridGame.Meta.BattleReport { PartyTurns = 1, Actions = 1 }.TurnsLabel(), Is.EqualTo("1 turn"));
-            Assert.That(new GridGame.Meta.BattleReport { PartyTurns = 7, Actions = 7 }.TurnsLabel(), Is.EqualTo("7 turns"));
-            Assert.That(new GridGame.Meta.BattleReport { PartyTurns = 4, Actions = 11 }.TurnsLabel(), Is.EqualTo("4 turns, 11 actions"));
+            Assert.That(new Convergence.Meta.BattleReport().TurnsLabel(), Is.EqualTo(""));
+            Assert.That(new Convergence.Meta.BattleReport { PartyTurns = 1, Actions = 1 }.TurnsLabel(), Is.EqualTo("1 turn"));
+            Assert.That(new Convergence.Meta.BattleReport { PartyTurns = 7, Actions = 7 }.TurnsLabel(), Is.EqualTo("7 turns"));
+            Assert.That(new Convergence.Meta.BattleReport { PartyTurns = 4, Actions = 11 }.TurnsLabel(), Is.EqualTo("4 turns, 11 actions"));
         }
 
         [Test]

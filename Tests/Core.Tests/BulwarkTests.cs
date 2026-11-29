@@ -108,7 +108,7 @@ namespace GridGame.Tests
                 Assert.That(ContentLoader.Validate(Real).Any(p => p.Contains(cleave.Id) && p.Contains("DrainsOrbs")), Is.True, "a hero skill can't siphon");
             }
             finally { siphon.DrainsOrbs = keep; cleave.DrainsOrbs = 0; }
-            Assert.That(GridGame.Meta.Abilities.IsHeroUsable(siphon), Is.False, "charges are never learnable");
+            Assert.That(Convergence.Meta.Abilities.IsHeroUsable(siphon), Is.False, "charges are never learnable");
         }
 
         [Test]

@@ -11,7 +11,7 @@ using System.Threading;
 using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
-using GridGame.Meta;
+using Convergence.Meta;
 using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -44,7 +44,7 @@ namespace GridGame.App.Automation
                 {
                     // Test-only (GG-T39): a fresh save starts every hero bare-handed (weapons are bought
                     // at the Blacksmith), so harness checks of weapon-durability UI need something equipped
-                    // first. Mirrors Meta.Equipment.Equip (grants + equips) across the whole roster.
+                    // first. Mirrors Convergence.Meta.Equipment.Equip (grants + equips) across the whole roster.
                     if (app.Save == null) return new { error = "no save" };
                     // Equips into the item's own slot, so armor set pieces (GG-T182) work too; wear=0.5: battle-worn to that
                     // fraction of max (GG-T175's Blacksmith onboarding check).

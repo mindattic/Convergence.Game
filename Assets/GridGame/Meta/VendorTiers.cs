@@ -4,7 +4,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using Convergence.Core.Content;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>
     /// GG-T538 (owner, 2026-11-21: "some are progress gated, some are training gated, the usual"): the Merchant's stock and

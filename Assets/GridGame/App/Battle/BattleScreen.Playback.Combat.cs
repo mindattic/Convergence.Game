@@ -4,7 +4,7 @@ using System.Linq;
 using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
-using GridGame.Meta;
+using Convergence.Meta;
 using MindAttic.Media.Capture;
 using MindAttic.Media.Capture.Unity;
 using MindAttic.Telemetry.Unity;

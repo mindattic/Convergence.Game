@@ -1,6 +1,6 @@
 using System;
 using System.IO;
-using GridGame.Meta;
+using Convergence.Meta;
 using NUnit.Framework;
 using Unity.Shared.Core;
 

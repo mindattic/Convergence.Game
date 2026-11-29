@@ -2,7 +2,7 @@ using System.Linq;
 using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
-using GridGame.Meta;
+using Convergence.Meta;
 using NUnit.Framework;
 using Unity.Shared.Core.Json;
 using Unity.Shared.Core;

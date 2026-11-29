@@ -3,7 +3,7 @@ using System.Linq;
 using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
-using GridGame.Meta;
+using Convergence.Meta;
 using NUnit.Framework;
 using static GridGame.Tests.TestKit;
 
@@ -14,7 +14,7 @@ namespace GridGame.Tests
     {
 
         public static IEnumerable<object[]> HeroAbilities() =>
-            Real.Abilities.Values.Where(GridGame.Meta.Abilities.IsHeroUsable).Select(a => new object[] { a.Id });
+            Real.Abilities.Values.Where(Convergence.Meta.Abilities.IsHeroUsable).Select(a => new object[] { a.Id });
         [TestCaseSource(nameof(HeroAbilities))]
         public void Every_hero_ability_resolves_against_a_live_board(string abilityId)
         {

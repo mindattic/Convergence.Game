@@ -2,7 +2,7 @@ using System;
 using System.Linq;
 using Convergence.Core.Content;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>The Summon Ticket's player-facing names (BIBLE §25.10.3, GG-T1422), as <see cref="ShardText"/> is the Shard's.</summary>
     public static class TicketText

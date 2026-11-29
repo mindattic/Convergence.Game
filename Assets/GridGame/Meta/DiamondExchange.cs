@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Convergence.Core.Content;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>
     /// The premium currency's player-facing name (§25.18.1, GG-T568 then GG-T675; owner 2026-11-22: the real-money currency

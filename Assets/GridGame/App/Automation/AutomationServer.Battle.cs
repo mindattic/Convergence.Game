@@ -12,7 +12,7 @@ using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.World;
-using GridGame.Meta;
+using Convergence.Meta;
 using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.UIElements;

@@ -1,6 +1,6 @@
 using System.Linq;
 using Convergence.Core.Content;
-using GridGame.Meta;
+using Convergence.Meta;
 using UnityEngine.UIElements;
 
 namespace GridGame.App

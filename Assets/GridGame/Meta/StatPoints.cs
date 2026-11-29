@@ -4,7 +4,7 @@ using System.Linq;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>
     /// Level-up stat points (§15.1, GG-T591, from GG-T168): every level past 1 earns one free point the player puts into

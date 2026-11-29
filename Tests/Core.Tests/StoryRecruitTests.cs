@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Convergence.Core.Bot;
 using Convergence.Core.Content;
-using GridGame.Meta;
+using Convergence.Meta;
 using NUnit.Framework;
 
 namespace GridGame.Tests

@@ -4,7 +4,7 @@ using System.Linq;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>
     /// The bounty board (§22.4, GG-T431): hunts for marked targets. Each bounty is a tougher, titled variant of an existing

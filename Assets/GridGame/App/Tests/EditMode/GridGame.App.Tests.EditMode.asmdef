@@ -3,7 +3,7 @@
     "rootNamespace": "GridGame.App.Tests",
     "references": [
         "Convergence.Core",
-        "GridGame.Meta",
+        "Convergence.Meta",
         "GridGame.App",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"

@@ -11,7 +11,7 @@ using System.Threading;
 using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
-using GridGame.Meta;
+using Convergence.Meta;
 using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.UIElements;

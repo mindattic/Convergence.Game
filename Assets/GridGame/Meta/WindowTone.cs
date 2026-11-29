@@ -1,6 +1,6 @@
 using System;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>
     /// A window theme's display adjustment (GG-T563; owner 2026-11-21: "themes needs to support Brightness/Contrast/Gamma;

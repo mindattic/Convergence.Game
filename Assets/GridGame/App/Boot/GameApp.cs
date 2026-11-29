@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
-using GridGame.Meta;
+using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -62,7 +62,7 @@ namespace GridGame.App
         private readonly SettingsSave fallbackSettings = new SettingsSave();
         public Audio Audio { get; private set; }
         /// <summary>GG-T456: which track plays: a shuffle bag per region, one draw per stage, and the Camp's draw.</summary>
-        public Meta.MusicPlaylist Playlist { get; } = new Meta.MusicPlaylist(System.Environment.TickCount);
+        public Convergence.Meta.MusicPlaylist Playlist { get; } = new Convergence.Meta.MusicPlaylist(System.Environment.TickCount);
         public ScreenRouter Router { get; private set; }
         public VisualElement Stage { get; private set; }
         public VisualElement Overlay { get; private set; }
@@ -151,7 +151,7 @@ namespace GridGame.App
             Cloud.Start();
             Audio = Audio.Create(transform);
 
-            if (CommandLine.Has("-allfeatures")) GridGame.Meta.Features.EnableAll(); // GG-T392: every hidden system back on
+            if (CommandLine.Has("-allfeatures")) Convergence.Meta.Features.EnableAll(); // GG-T392: every hidden system back on
             BuildPanel();
             Router = new ScreenRouter(Stage.Q("screens"), Stage.Q("fade"));
             Router.Changed += VariantPicker.OnScreen; // GG-T532: a hero who joined is asked female/male at the next quiet screen
@@ -522,23 +522,23 @@ namespace GridGame.App
             if (QualitySettings.GetQualityLevel() != quality) QualitySettings.SetQualityLevel(quality, true);
             // GG-T1240: on mobile vsync is not a setting.
             bool mobileGfx = Application.isMobilePlatform;
-            int cap = GridGame.Meta.GameSettings.ClampFrameRateCap(st.FrameRateCap);
+            int cap = Convergence.Meta.GameSettings.ClampFrameRateCap(st.FrameRateCap);
             QualitySettings.vSyncCount = !mobileGfx && st.VSync ? 1 : 0;
             // GG-T1548: the frame rate and Effects amount go through the thermal step-down, which only ever lowers them.
             ThermalStepDown.Apply(cap, Mathf.Clamp01(st.VfxAmount));
             Tween.ShakeScale = Mathf.Clamp01(st.ScreenShake);
             Tween.Speed = Dev.DevOptions.BattleSpeed(st.BattleSpeed); // GG-T1938: up to x8 from the pause menu with Cheats on
             // GG-T392: with the look presets hidden (Features.LookPresets off) every profile draws with the defaults.
-            bool presets = GridGame.Meta.Features.LookPresets;
-            Art.ApplyTheme(presets ? st.MenuTheme : GridGame.Meta.SettingsSave.DefaultMenuTheme);
+            bool presets = Convergence.Meta.Features.LookPresets;
+            Art.ApplyTheme(presets ? st.MenuTheme : Convergence.Meta.SettingsSave.DefaultMenuTheme);
             Ui.ApplyMenuTheme(Document?.rootVisualElement);
-            Fonts.ApplyFont(presets ? st.FontName : GridGame.Meta.SettingsSave.DefaultFontName);
+            Fonts.ApplyFont(presets ? st.FontName : Convergence.Meta.SettingsSave.DefaultFontName);
             TextFit.Configure(presets && st.Hyphenate);
             // GG-T495 accessibility: text size scales the one GUI size (GG-T770, --type-base), reduce motion for every shared tween.
             TextSize.Apply(Document?.rootVisualElement, st.TextScale);
             // GG-T1222: UI scale and the phone's thumb margin take effect in the next stage fit (FitStage).
-            uiScale = GridGame.Meta.GameSettings.ClampUiScale(st.UiScale);
-            thumbMargin = Application.isMobilePlatform ? GridGame.Meta.GameSettings.ClampThumbMargin(st.ThumbMargin) : 0;
+            uiScale = Convergence.Meta.GameSettings.ClampUiScale(st.UiScale);
+            thumbMargin = Application.isMobilePlatform ? Convergence.Meta.GameSettings.ClampThumbMargin(st.ThumbMargin) : 0;
             ApplyDisplay(st);
             Tween.Calm = st.ReduceMotion;
             // GG-T525: Colorblind palette swaps the team marks to a blue/orange pair: Palette for marks drawn in code
@@ -549,7 +549,7 @@ namespace GridGame.App
 
         /// <summary>Display → Window mode and Resolution (GG-T1222), desktop players only: the window is left as launched
         /// until the player picks one, and is only reset when it differs from what they picked.</summary>
-        private static void ApplyDisplay(GridGame.Meta.SettingsSave st)
+        private static void ApplyDisplay(Convergence.Meta.SettingsSave st)
         {
             if (Application.isMobilePlatform || Application.isEditor || Application.platform == RuntimePlatform.WebGLPlayer) return;
             bool sized = st.ResolutionWidth > 0 && st.ResolutionHeight > 0;

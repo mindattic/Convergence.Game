@@ -4,7 +4,7 @@ using Convergence.Core.Battle;
 using Convergence.Core.Bot;
 using Convergence.Core.Content;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>
     /// The Equip tab's "Auto-equip best" (GG-T1972, UX review E2): for each of the hero's eleven slots, the best piece in

@@ -367,8 +367,8 @@ namespace GridGame.Tests
         /// stranded: mid-round the bot Guards at most <see cref="HeroBot.RoundGuardLimit"/> times by choice), then replays it.</summary>
         private static BattleState PlayRoundStage(ContentDb db, int seed, HeroBot bot)
         {
-            var save = GridGame.Meta.Progression.NewGame(db, "ModeB");
-            var setup = GridGame.Meta.BattleFactory.Build(db, save, db.CampaignStages()[0].Id, seed, 1, TurnMode.UnmovedThisRound);
+            var save = Convergence.Meta.Progression.NewGame(db, "ModeB");
+            var setup = Convergence.Meta.BattleFactory.Build(db, save, db.CampaignStages()[0].Id, seed, 1, TurnMode.UnmovedThisRound);
             var commands = new List<BattleCommand>();
             var played = new StringBuilder();
             var final = BotRunner.Play(db, setup, bot, 3000, (cmd, ev, st) =>
@@ -409,8 +409,8 @@ namespace GridGame.Tests
         public void The_same_seed_decides_the_same_rotation()
         {
             var db = Real;
-            var save = GridGame.Meta.Progression.NewGame(db, "ModeB");
-            var setup = GridGame.Meta.BattleFactory.Build(db, save, db.CampaignStages()[0].Id, 17, 1, TurnMode.UnmovedThisRound);
+            var save = Convergence.Meta.Progression.NewGame(db, "ModeB");
+            var setup = Convergence.Meta.BattleFactory.Build(db, save, db.CampaignStages()[0].Id, 17, 1, TurnMode.UnmovedThisRound);
             var a = new List<string>();
             var b = new List<string>();
             BotRunner.Play(db, setup, new HeroBot(17), 200, (cmd, ev, st) => { if (cmd != null) a.Add(cmd.ToString()); });

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 namespace Convergence.Core.Content
 {
     // ─────────────────────────────────────────────────────────────────────────────
-    // Dialogue (§27.1, GG-T117): dialogues.json. The engine (GridGame.Meta.DialogueRunner) is a data
+    // Dialogue (§27.1, GG-T117): dialogues.json. The engine (Convergence.Meta.DialogueRunner) is a data
     // interpreter over these shapes; conditions and effects are the save's own vocabulary, not a script.
     // ─────────────────────────────────────────────────────────────────────────────
 

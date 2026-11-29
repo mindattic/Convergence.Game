@@ -21,8 +21,8 @@ namespace GridGame.Tests
             Assert.That(c.HasTag("Boss") && c.HasTag("Undead") && c.HasTag("Sentient"), Is.True);
             Assert.That(c.Support.Range, Is.GreaterThanOrEqualTo(2), "a boss's support reaches further");
             Assert.That(c.BossPhases.Any(p => p.OnEnterAbility == "lich_soul_harvest"), Is.True);
-            Assert.That(GridGame.Meta.Abilities.IsHeroUsable(db.Abilities["lich_soul_harvest"]), Is.False, "a boss-phase move no hero can learn");
-            Assert.That(GridGame.Meta.Abilities.IsHeroUsable(db.Abilities["charge_soulfire"]), Is.False);
+            Assert.That(Convergence.Meta.Abilities.IsHeroUsable(db.Abilities["lich_soul_harvest"]), Is.False, "a boss-phase move no hero can learn");
+            Assert.That(Convergence.Meta.Abilities.IsHeroUsable(db.Abilities["charge_soulfire"]), Is.False);
             var arkgrave = db.Campaign.Themes.Where(t => t.Id == "swamp").SelectMany(t => t.Stages).ToList();
             Assert.That(arkgrave.Any(id => db.Stages[id].Waves.Any(w => w.Enemies.Any(e => e.Class == "lich"))), "placed in the Arkgrave");
         }

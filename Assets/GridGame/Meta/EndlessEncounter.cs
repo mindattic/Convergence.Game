@@ -4,7 +4,7 @@ using Convergence.Core.Battle;
 using Convergence.Core.Bot;
 using Convergence.Core.Content;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>
     /// GG-T64: one endless encounter as a pure function of its seed — the single place `-demo -endless`

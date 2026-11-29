@@ -8,7 +8,7 @@ using System.Text;
 using Convergence.Core.Content;
 using Newtonsoft.Json;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>
     /// The platform-free save transfer code (§15.2, GG-T607): one save slot as copyable text, for moving a game to another

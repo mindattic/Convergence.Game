@@ -4,7 +4,7 @@ using System.Globalization;
 using System.Linq;
 using Newtonsoft.Json;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>
     /// One menu window theme as data (GG-T407; owner 2026-11-17: "make the gradient totally editable just like the FF and

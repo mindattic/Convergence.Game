@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Convergence.Core.Content;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>
     /// The Shop's offers (GG-T1450, offers.json, docs/design/monetization): each sells for real money as a

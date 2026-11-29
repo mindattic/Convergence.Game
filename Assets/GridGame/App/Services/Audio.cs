@@ -54,7 +54,7 @@ namespace GridGame.App
         private float master = 1f;
         private bool muteWhenUnfocused, focused = true;
 
-        public void Apply(Meta.SettingsSave s)
+        public void Apply(Convergence.Meta.SettingsSave s)
         {
             master = Mathf.Clamp01(s.MasterVolume);
             muteWhenUnfocused = s.MuteWhenUnfocused;

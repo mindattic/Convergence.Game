@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Convergence.Core.Content;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>
     /// The summon banners' rolls (BIBLE §25.10.3, GG-T1419): who a banner can bring (<see cref="Pool"/>), the chance of each

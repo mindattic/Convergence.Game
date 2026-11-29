@@ -7,7 +7,7 @@ using Convergence.Core.Battle;
 using Convergence.Core.Bot;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
-using GridGame.Meta;
+using Convergence.Meta;
 using MindAttic.Media.Capture;
 using MindAttic.Media.Capture.Unity;
 using MindAttic.Telemetry;
@@ -25,7 +25,7 @@ namespace GridGame.App
     public sealed partial class BattleScreen : GameScreen
     {
         public override string Id => "battle";
-        /// <summary>GG-T456: one track per stage, drawn once from the region's shuffle bag (Meta.MusicPlaylist) and kept
+        /// <summary>GG-T456: one track per stage, drawn once from the region's shuffle bag (Convergence.Meta.MusicPlaylist) and kept
         /// while overlays (level-ups, dialogue) come and go over the battle. A Crucible run plays MomentMusic.crucible when
         /// campaign.json lists any (GG-T458), else any region's battle track.</summary>
         public override string Music => music ??= (InCrucible ? App.Playlist.Moment(App.Content.Campaign, MusicPlaylist.Crucible) : null)

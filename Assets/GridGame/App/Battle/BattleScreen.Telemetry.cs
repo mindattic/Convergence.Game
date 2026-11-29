@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using Convergence.Core.Battle;
-using GridGame.Meta;
+using Convergence.Meta;
 using MindAttic.Telemetry.Unity;
 using UnityEngine;
 

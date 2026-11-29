@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Convergence.Core.Content;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>One guided first-use prompt for a Camp station (GG-T173).</summary>
     public sealed class CampTip

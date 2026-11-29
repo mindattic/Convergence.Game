@@ -9,7 +9,7 @@ using Newtonsoft.Json.Linq;
 using Unity.Shared.Core;
 using Unity.Shared.Core.Json;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>
     /// Player profiles (bible §15.4, GG-T99) on top of the shared com.mindattic.unity.shared package: each profile is

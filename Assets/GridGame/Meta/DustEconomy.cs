@@ -2,7 +2,7 @@ using System;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>
     /// Aetherite Dust (§25.18.1, GG-T569/623-625): earned in play and bought with gold, refined by the Aetherist at Camp

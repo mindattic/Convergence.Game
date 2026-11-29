@@ -1,7 +1,7 @@
 using System;
 using Convergence.Core.Content;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>
     /// The campaign's bookends (§27, GG-T231): the prologue after a new campaign's party pick, and the ending —

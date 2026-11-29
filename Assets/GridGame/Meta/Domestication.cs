@@ -5,7 +5,7 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>
     /// Domestication (§25.11.3, GG-T303): a tamed monster still standing at a victory with a full bond asks to join. Accepted,

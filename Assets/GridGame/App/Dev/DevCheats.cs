@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
-using GridGame.Meta;
+using Convergence.Meta;
 using MindAttic.Telemetry;
 using MindAttic.Telemetry.Unity;
 using UnityEngine;

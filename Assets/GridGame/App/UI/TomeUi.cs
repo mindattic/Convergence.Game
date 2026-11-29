@@ -2,7 +2,7 @@ using System;
 using System.Linq;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
-using GridGame.Meta;
+using Convergence.Meta;
 using UnityEngine.UIElements;
 
 namespace GridGame.App

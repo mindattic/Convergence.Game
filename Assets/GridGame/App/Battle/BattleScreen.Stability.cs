@@ -1,4 +1,4 @@
-using GridGame.Meta;
+using Convergence.Meta;
 using MindAttic.Media.Capture;
 using MindAttic.Media.Capture.Unity;
 using MindAttic.Telemetry;

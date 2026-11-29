@@ -1,7 +1,7 @@
 using System;
 using System.IO;
 using Convergence.Core.Battle;
-using GridGame.Meta;
+using Convergence.Meta;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 using Unity.Shared.Core;

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Convergence.Core.Content;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>
     /// GG-T593 (§25.6.5, from GG-T168): how the camp routine (GG-T54's bot) spends level-up stat points now that abilities

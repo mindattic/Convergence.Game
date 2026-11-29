@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Convergence.Core.Content;
-using GridGame.Meta;
+using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.Purchasing;
 
@@ -184,7 +184,7 @@ namespace GridGame.App
         {
             productsFailed = false;
             store.FetchProducts(StoreCatalog.Products.Select(p => new ProductDefinition(p.Id,
-                p.Type == GridGame.Meta.ProductType.NonConsumable ? UnityEngine.Purchasing.ProductType.NonConsumable : UnityEngine.Purchasing.ProductType.Consumable)).ToList());
+                p.Type == Convergence.Meta.ProductType.NonConsumable ? UnityEngine.Purchasing.ProductType.NonConsumable : UnityEngine.Purchasing.ProductType.Consumable)).ToList());
         }
 
         private void OnStoreConnected()
@@ -314,7 +314,7 @@ namespace GridGame.App
             Debug.Log($"[IAP] purchases fetched: {o?.PendingOrders?.Count ?? 0} unfinished, {o?.DeferredOrders?.Count ?? 0} deferred, {o?.ConfirmedOrders?.Count ?? 0} finished");
             if (o?.ConfirmedOrders == null) return;
             foreach (var order in o.ConfirmedOrders)
-                if (StoreCatalog.Of(ProductIdOf(order))?.Type == GridGame.Meta.ProductType.NonConsumable && !restored.Contains(order))
+                if (StoreCatalog.Of(ProductIdOf(order))?.Type == Convergence.Meta.ProductType.NonConsumable && !restored.Contains(order))
                     restored.Add(order);
             DrainRestored();
         }

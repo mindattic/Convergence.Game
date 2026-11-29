@@ -5,7 +5,7 @@ using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
-using GridGame.Meta;
+using Convergence.Meta;
 using NUnit.Framework;
 using static GridGame.Tests.TestKit;
 

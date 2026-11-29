@@ -1,7 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using GridGame.Meta;
+using Convergence.Meta;
 using UnityEngine;
 
 namespace GridGame.App

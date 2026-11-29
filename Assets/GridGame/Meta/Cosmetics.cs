@@ -4,7 +4,7 @@ using System.Linq;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>What a cosmetic dresses: a unit's portrait frame, the menu windows, or the hub's backdrop.</summary>
     public enum CosmeticKind

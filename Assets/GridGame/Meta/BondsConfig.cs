@@ -1,4 +1,4 @@
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>Every tuning number of Trust and cohesion in one place (bible §25.20), read by <see cref="Bonds"/> and the
     /// battle payoffs, so each can be dialed without touching the rules.</summary>

@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using Convergence.Core.Content;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>
     /// Picks the music (GG-T456). Every stage (five waves) plays one looping track drawn from its region's playlist;

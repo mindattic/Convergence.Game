@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using Convergence.Core.Content;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>What a vendor menu row does (docs/DESIGN_SYSTEM.md §3.1): the rows always come in this order.</summary>
     public enum VendorRowKind { Buy, Sell, Service, Talk, Exit }

@@ -1,5 +1,5 @@
 ﻿using System.Linq;
-using GridGame.Meta;
+using Convergence.Meta;
 using NUnit.Framework;
 
 namespace GridGame.Tests

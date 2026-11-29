@@ -3,7 +3,7 @@ using System.Linq;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>A hero's place on the skill hexagon (GG-T1031, docs/design/skill-hexagon/PLAN.md): the nodes it owns
     /// (<see cref="HeroSave.HexNodes"/>), bought with its <see cref="HeroSave.SkillPoints"/> (1 per level, owner

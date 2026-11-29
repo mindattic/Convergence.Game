@@ -1,6 +1,6 @@
 using System;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     public sealed class RestedSave
     {

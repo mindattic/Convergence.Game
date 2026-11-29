@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using Convergence.Core.Content;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>
     /// The Summon Circle's random draw for Diamonds (§25.10.2, GG-T343). Owner, 2026-11-07: "another way is to simply

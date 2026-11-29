@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>How a store sells a product: a consumable can be bought again and again, a non-consumable is owned once
     /// and restores on a new device.</summary>

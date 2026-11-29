@@ -1,7 +1,7 @@
 using System.Linq;
 using GridGame.App.Dev;
 using Convergence.Core.Content;
-using GridGame.Meta;
+using Convergence.Meta;
 using NUnit.Framework;
 using UnityEngine;
 

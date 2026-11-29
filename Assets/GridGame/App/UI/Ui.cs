@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
-using GridGame.Meta;
+using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -927,7 +927,7 @@ namespace GridGame.App
         public const string TamedRole = "Tamed";
 
         /// <summary>The badge for a roster member: its class's Role, or <see cref="TamedRole"/> for a domesticated monster.</summary>
-        public static string RoleOf(GridGame.Meta.HeroSave h, ClassDef def) => h != null && h.Domesticated ? TamedRole : def?.Role;
+        public static string RoleOf(Convergence.Meta.HeroSave h, ClassDef def) => h != null && h.Domesticated ? TamedRole : def?.Role;
 
         /// <summary>What each role brings to the party (§25.13), one line.</summary>
         public static string RoleBlurb(string role)

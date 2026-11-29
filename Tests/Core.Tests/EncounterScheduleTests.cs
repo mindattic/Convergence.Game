@@ -1,6 +1,6 @@
 using System.Linq;
 using Convergence.Core.Content;
-using GridGame.Meta;
+using Convergence.Meta;
 using NUnit.Framework;
 using static GridGame.Tests.TestKit;
 

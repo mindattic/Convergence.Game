@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     public sealed class HeroSave
     {

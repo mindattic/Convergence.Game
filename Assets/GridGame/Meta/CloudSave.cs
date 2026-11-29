@@ -2,7 +2,7 @@ using System;
 using System.Text;
 using Convergence.Core.Content;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>What the cloud holds for one slot (a Play Games snapshot's metadata, GG-T608; an iCloud key-value
     /// envelope's header, GG-T609).</summary>

@@ -7,7 +7,7 @@ using System.Text;
 using Newtonsoft.Json;
 using Unity.Shared.Core;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>
     /// The account wallet (§25.18.1, GG-T567/GG-T620): the Diamonds bought or earned on this device for one store login,
@@ -40,7 +40,7 @@ namespace GridGame.Meta
         /// <summary>GG-T1447: the cosmetic ids this login owns.</summary>
         public HashSet<string> Cosmetics = new HashSet<string>(StringComparer.Ordinal);
 
-        /// <summary>GG-T1450: offer id (<see cref="GridGame.Meta.Offers"/>) → how many times this login claimed it.</summary>
+        /// <summary>GG-T1450: offer id (<see cref="Convergence.Meta.Offers"/>) → how many times this login claimed it.</summary>
         public Dictionary<string, int> OfferClaims = new Dictionary<string, int>(StringComparer.Ordinal);
 
         /// <summary>GG-T621: save identity (<see cref="WalletMigration.IdentityOf"/>) → what was carried in from that save,

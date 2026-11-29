@@ -1,6 +1,6 @@
 using Convergence.Core.Content;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>GG-T2127: the Commander's pronouns, picked at the Founding (<see cref="SaveData.CommanderPronouns"/>).</summary>
     public enum CommanderPronouns

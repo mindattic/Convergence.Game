@@ -4,7 +4,7 @@ using System.Linq;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>
     /// Test Mode (`-testmode`, GG-T93): the engine-free half of a bot-only loop that self-plays the whole

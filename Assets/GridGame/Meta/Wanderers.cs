@@ -4,7 +4,7 @@ using System.Linq;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>
     /// Wanderers (§25.11.2, GG-T342; amends the GG-T236 random rescues). Owner, 2026-11-07: "you will sometimes meet a hero

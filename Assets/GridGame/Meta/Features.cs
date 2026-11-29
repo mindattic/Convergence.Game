@@ -1,4 +1,4 @@
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>
     /// The release-scope switch table (GG-T392, docs/RELEASE_SCOPE.md). One place that says which finished systems the

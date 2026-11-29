@@ -6,7 +6,7 @@ using Convergence.Core.Battle;
 using Convergence.Core.Bot;
 using Convergence.Core.Content;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>
     /// GG-T56: a random, level-appropriate hero party for an endless encounter (the hero side of

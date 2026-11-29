@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>What the account wallet holds about one save it carried Diamonds in from (GG-T621).</summary>
     public sealed class CarriedSave

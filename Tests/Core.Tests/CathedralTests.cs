@@ -3,7 +3,7 @@ using System.IO;
 using System.Linq;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
-using GridGame.Meta;
+using Convergence.Meta;
 using NUnit.Framework;
 using static GridGame.Tests.TestKit;
 
@@ -86,8 +86,8 @@ namespace GridGame.Tests
             Assert.That(phase.PrefersCharge, Is.True);
             var pour = db.Abilities[phase.OnEnterAbility];
             Assert.That((pour.Shape, pour.BaseHeal > 0, pour.ApplyBuff, pour.HastenU > 0f), Is.EqualTo((TargetShape.Self, true, "empowered", true)));
-            Assert.That(GridGame.Meta.Abilities.IsHeroUsable(pour), Is.False, "a free boss-phase spell is never learnable");
-            Assert.That(GridGame.Meta.Abilities.IsHeroUsable(charge), Is.False);
+            Assert.That(Convergence.Meta.Abilities.IsHeroUsable(pour), Is.False, "a free boss-phase spell is never learnable");
+            Assert.That(Convergence.Meta.Abilities.IsHeroUsable(charge), Is.False);
             Assert.That(h.Abilities, Does.Contain("vampires_kiss"));
         }
 

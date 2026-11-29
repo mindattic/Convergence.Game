@@ -4,7 +4,7 @@ using System.Linq;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 
-namespace GridGame.Meta
+namespace Convergence.Meta
 {
     /// <summary>
     /// The tutorial drills (GG-T1374, GG-T1626): campaign.json's Tutorial stages, each a stage with Lessons. A drill plays
