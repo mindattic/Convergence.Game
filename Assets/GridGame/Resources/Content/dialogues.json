@@ -494,20 +494,22 @@
     "Trigger": { "Kind": "StageCleared", "Id": "greenvalley-03" },
     "Speakers": [
       { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
-      { "Id": "commander", "Class": "$commander" }
+      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
     ],
     "Nodes": [
-      { "Id": "hail", "Speaker": "smith", "Next": "reply" },
-      { "Id": "reply", "Speaker": "commander", "Next": "ask" },
+      { "Id": "hail", "Speaker": "smith", "Next": "know" },
+      { "Id": "know", "Speaker": "merchant", "Next": "ask" },
       {
         "Id": "ask", "Speaker": "smith",
         "Choices": [
-          { "Next": "joined", "Effects": [ { "Type": "JoinNpc", "Id": "blacksmith" } ] },
+          { "Next": "joined" },
+          { "Next": "seam" },
           { "Next": "proof" }
         ]
       },
-      { "Id": "proof", "Speaker": "smith", "Effects": [ { "Type": "JoinNpc", "Id": "blacksmith" } ], "Next": "joined" },
-      { "Id": "joined", "Speaker": "smith" }
+      { "Id": "seam", "Speaker": "smith", "Next": "joined" },
+      { "Id": "proof", "Speaker": "smith", "Next": "joined" },
+      { "Id": "joined", "Speaker": "smith", "Effects": [ { "Type": "JoinNpc", "Id": "blacksmith" } ] }
     ]
   },
   {
@@ -630,12 +632,11 @@
     "Title": "Glass that remembers",
     "Trigger": { "Kind": "StageCleared", "Id": "desert-01" },
     "Speakers": [
-      { "Id": "commander", "Class": "$commander" },
       { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" }
     ],
     "Nodes": [
       { "Id": "a", "Speaker": "smith", "Next": "b" },
-      { "Id": "b", "Speaker": "commander", "Next": "c" },
+      { "Id": "b", "Speaker": "smith", "Next": "c" },
       { "Id": "c", "Speaker": "smith", "Effects": [ { "Type": "OpenStation", "Id": "crucible" } ] }
     ]
   },
@@ -1170,7 +1171,9 @@
     "Id": "camp_blacksmith_chat",
     "Title": "Chat with the blacksmith",
     "Trigger": { "Kind": "Talk", "Id": "npc:blacksmith" },
-    "Speakers": [ { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" } ],
+    "Speakers": [
+      { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" }
+    ],
     "Nodes": [
       {
         "Id": "greet", "Speaker": "smith",
@@ -5876,6 +5879,97 @@
         ]
       },
       { "Id": "later", "Speaker": "merchant" }
+    ]
+  },
+  {
+    "Id": "talk_smith_plate",
+    "Title": "The Collector's plate",
+    "Trigger": { "Kind": "Talk", "Id": "npc:blacksmith" },
+    "Once": true,
+    "Speakers": [
+      { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" }
+    ],
+    "Nodes": [
+      {
+        "Id": "open", "Speaker": "smith",
+        "Choices": [
+          { "Next": "pressed" },
+          { "Next": "ours" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "pressed", "Speaker": "smith", "Next": "more" },
+      { "Id": "ours", "Speaker": "smith", "Next": "more" },
+      {
+        "Id": "more", "Speaker": "smith",
+        "Choices": [
+          { "Next": "pressed" },
+          { "Next": "ours" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "later", "Speaker": "smith" }
+    ]
+  },
+  {
+    "Id": "talk_smith_halcyon",
+    "Title": "Halcyon metal",
+    "Trigger": { "Kind": "Talk", "Id": "npc:blacksmith" },
+    "Once": true,
+    "Speakers": [
+      { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" }
+    ],
+    "Nodes": [
+      {
+        "Id": "open", "Speaker": "smith",
+        "Choices": [
+          { "Next": "mends" },
+          { "Next": "work" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "mends", "Speaker": "smith", "Next": "more" },
+      { "Id": "work", "Speaker": "smith", "Next": "more" },
+      {
+        "Id": "more", "Speaker": "smith",
+        "Choices": [
+          { "Next": "mends" },
+          { "Next": "work" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "later", "Speaker": "smith" }
+    ]
+  },
+  {
+    "Id": "talk_smith_wall",
+    "Title": "A wall",
+    "Trigger": { "Kind": "Talk", "Id": "npc:blacksmith" },
+    "Conditions": [ { "Type": "NpcJoined", "Id": "alchemist" } ],
+    "Once": true,
+    "Speakers": [
+      { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" }
+    ],
+    "Nodes": [
+      {
+        "Id": "open", "Speaker": "smith",
+        "Choices": [
+          { "Next": "wall" },
+          { "Next": "wrong" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "wall", "Speaker": "smith", "Next": "more" },
+      { "Id": "wrong", "Speaker": "smith", "Next": "more" },
+      {
+        "Id": "more", "Speaker": "smith",
+        "Choices": [
+          { "Next": "wall" },
+          { "Next": "wrong" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "later", "Speaker": "smith" }
     ]
   }
 ]

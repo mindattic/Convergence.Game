@@ -1,0 +1,29 @@
+dialogue talk_smith_wall
+title: A wall
+trigger: Talk npc:blacksmith
+when: NpcJoined alchemist
+once
+speaker smith - name=Blacksmith portrait=tinkerer
+
+node open smith
+  These engines. I know what they are.
+  * What are they? -> wall
+  * What if you're wrong? -> wrong
+  * Not now. -> later
+
+node wall smith
+  A wall. Halcyon built it, and it sagged. We wake them all, prop it back up where they left it. Ten thousand more years. Good work, if it holds.
+  -> more
+
+node wrong smith
+  Then I'm wrong. A wall's still a wall. Nobody ever drowned behind one.
+  -> more
+
+node more smith
+  Anything else?
+  * What are they? -> wall
+  * What if you're wrong? -> wrong
+  * No. -> later
+
+node later smith
+  Back to it.

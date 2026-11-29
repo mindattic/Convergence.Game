@@ -2,26 +2,30 @@ dialogue greenvalley_smith
 title: A smith who said no
 trigger: StageCleared greenvalley-03
 speaker smith - name=Blacksmith portrait=tinkerer
-speaker commander $commander
+speaker merchant - name='Lantern Merchant' portrait=courier
 
 node hail smith
-  That's a Choir wagon. And you're not Choir.
-  -> reply
+  Which of you broke the Collector's plate?
+  -> know
 
-node reply commander
-  You noticed. Are you going to turn us in?
+node know merchant
+  Easy, partner. That's the Captain's smith. I sold him the plating. Halcyon scrap, top price.
   -> ask
 
 node ask smith
-  The Choir asked me to forge their tithe chains. I said no. I'll fix your gear if you take me with you.
-  * Deal. -> joined
-    do: JoinNpc blacksmith
-  * Prove you're any good. -> proof
+  Forged it from her scrap. Forged it because the Captain said so. Plate's a promise. Mine broke. I'm done forging his.
+  * Then forge ours. -> joined
+  * How did we break it? -> seam
+  * Show us what you can do. -> proof
+
+node seam smith
+  Hit it where it was weak. Every plate has a seam.
+  -> joined
 
 node proof smith
-  Hand me your worst blade. There. Sharper than when you bought it.
-  do: JoinNpc blacksmith
+  Give me your worst blade. There. Sharper than when you bought it.
   -> joined
 
 node joined smith
-  The Captain's beaten, and the tithe still goes up the old road to the Still. Let's go and see where it ends.
+  The Captain's beaten. The tithe still rolls up the old road to the Still. Where it goes, my hammer goes.
+  do: JoinNpc blacksmith

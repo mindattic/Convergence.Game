@@ -1,0 +1,28 @@
+dialogue talk_smith_plate
+title: The Collector's plate
+trigger: Talk npc:blacksmith
+once
+speaker smith - name=Blacksmith portrait=tinkerer
+
+node open smith
+  You want to ask about the plate. Ask.
+  * Why forge it for him? -> pressed
+  * Will you make plate for us? -> ours
+  * Later. -> later
+
+node pressed smith
+  He had my forge, my tools and the bridge. Forge, or don't eat. I ate.
+  -> more
+
+node ours smith
+  Better plate. Yours won't have a seam.
+  -> more
+
+node more smith
+  More?
+  * Why forge it for him? -> pressed
+  * Will you make plate for us? -> ours
+  * That's all. -> later
+
+node later smith
+  Anvil's here.

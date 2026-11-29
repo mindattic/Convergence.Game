@@ -1,0 +1,16 @@
+dialogue desert_crucible
+title: Glass that remembers
+trigger: StageCleared desert-01
+speaker smith - name=Blacksmith portrait=tinkerer
+
+node a smith
+  Shardfall sand, fired with a sliver of shell. Comes out glass, and the glass remembers the heat. Stone doesn't remember. This isn't stone.
+  -> b
+
+node b smith
+  The forges out here buy it by the cartload from the Ember. They don't sell for coin. They want the Somnolith all the way down, broken open like this. Every shard they sell is a prayer.
+  -> c
+
+node c smith
+  Give me a crucible and a few quiet nights. Bring me shards and steel. I'll see what the glass will take.
+  do: OpenStation crucible

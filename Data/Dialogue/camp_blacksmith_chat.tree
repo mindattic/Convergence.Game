@@ -1,0 +1,16 @@
+dialogue camp_blacksmith_chat
+title: Chat with the blacksmith
+trigger: Talk npc:blacksmith
+speaker smith - name=Blacksmith portrait=tinkerer
+
+node greet smith
+  Gear holding up? Show me.
+  * Anything new on the anvil? -> trade
+  * Just passing through. -> bye
+
+node trade smith
+  Halcyon steel, off the walkers at the dig. Older than anyone's counting and still better than anything I make. Humbling.
+  -> greet
+
+node bye smith
+  Keep your edge clean.

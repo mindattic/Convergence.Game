@@ -539,7 +539,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:a71eca41503b8e084c292939dc6da3fa13344e2caa0488a12e9c436e4f366821",
+      "hash": "sha256:09b090a06d71af315b11d1ccfeb2426ee8ef4c0f434e45e44d88a7a9a1e49b36",
       "about": [
         "character-blacksmith"
       ],
@@ -568,7 +568,7 @@
           {
             "id": "trade",
             "speaker": "character-blacksmith",
-            "line": "Halcyon steel, off the walkers at the dig. Twelve hundred years old and still better than anything I can make. Humbling.",
+            "line": "Halcyon steel, off the walkers at the dig. Older than anyone's counting and still better than anything I make. Humbling.",
             "next": "greet"
           },
           {
@@ -4660,14 +4660,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d9f3cbbfbb6685d804d8c1d757b9fe4e67d2894ac6bc2a719e4d77db7485ed58",
+      "hash": "sha256:d2736ae9c1710edbcbd0e639f85851e0f680398620ef83a316196b026db8b5f2",
       "about": [
         "character-blacksmith",
         "place-desert-01"
       ],
       "speakers": [
-        "character-blacksmith",
-        "$commander"
+        "character-blacksmith"
       ],
       "payload": {
         "title": "Glass that remembers",
@@ -4676,19 +4675,19 @@
           {
             "id": "a",
             "speaker": "character-blacksmith",
-            "line": "See this? Shardfall sand, fired with a sliver of shell. It comes out as glass, and the glass remembers the heat. It remembers anything you pour through it.",
+            "line": "Shardfall sand, fired with a sliver of shell. Comes out glass, and the glass remembers the heat. Stone doesn't remember. This isn't stone.",
             "next": "b"
           },
           {
             "id": "b",
-            "speaker": "$commander",
-            "line": "Can it remember an edge? We're losing blades faster than we find them.",
+            "speaker": "character-blacksmith",
+            "line": "The forges out here buy it by the cartload from the Ember. They don't sell for coin. They want the Somnolith all the way down, broken open like this. Every shard they sell is a prayer.",
             "next": "c"
           },
           {
             "id": "c",
             "speaker": "character-blacksmith",
-            "line": "Give me a crucible and a few quiet nights at camp. Bring me shards and steel, and I'll find out what they'll take."
+            "line": "Give me a crucible and a few quiet nights. Bring me shards and steel. I'll see what the glass will take."
           }
         ]
       }
@@ -5474,13 +5473,15 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:dd2c0bb667d3554224ea83748b5d48fe9c63ef6a47496f2cc3467a1700399dca",
+      "hash": "sha256:5736be2c1beaa525b2a0bd97b0a067a112ebbbbc87449f380f47a9af7d6dce45",
       "about": [
-        "character-blacksmith"
+        "character-blacksmith",
+        "character-merchant",
+        "place-greenvalley-03"
       ],
       "speakers": [
         "character-blacksmith",
-        "$commander"
+        "character-merchant"
       ],
       "payload": {
         "title": "A smith who said no",
@@ -5489,40 +5490,50 @@
           {
             "id": "hail",
             "speaker": "character-blacksmith",
-            "line": "That's a Choir wagon. And you're not Choir.",
-            "next": "reply"
+            "line": "Which of you broke the Collector's plate?",
+            "next": "know"
           },
           {
-            "id": "reply",
-            "speaker": "$commander",
-            "line": "You noticed. Are you going to turn us in?",
+            "id": "know",
+            "speaker": "character-merchant",
+            "line": "Easy, partner. That's the Captain's smith. I sold him the plating. Halcyon scrap, top price.",
             "next": "ask"
           },
           {
             "id": "ask",
             "speaker": "character-blacksmith",
-            "line": "The Choir asked me to forge their tithe chains. I said no. I'll fix your gear if you take me with you.",
+            "line": "Forged it from her scrap. Forged it because the Captain said so. Plate's a promise. Mine broke. I'm done forging his.",
             "choices": [
               {
-                "text": "Deal.",
+                "text": "Then forge ours.",
                 "next": "joined"
               },
               {
-                "text": "Prove you're any good.",
+                "text": "How did we break it?",
+                "next": "seam"
+              },
+              {
+                "text": "Show us what you can do.",
                 "next": "proof"
               }
             ]
           },
           {
+            "id": "seam",
+            "speaker": "character-blacksmith",
+            "line": "Hit it where it was weak. Every plate has a seam.",
+            "next": "joined"
+          },
+          {
             "id": "proof",
             "speaker": "character-blacksmith",
-            "line": "Hand me your worst blade. There. Sharper than when you bought it.",
+            "line": "Give me your worst blade. There. Sharper than when you bought it.",
             "next": "joined"
           },
           {
             "id": "joined",
             "speaker": "character-blacksmith",
-            "line": "The Captain's beaten, and the tithe still goes up the old road to the Still. Let's go and see where it ends."
+            "line": "The Captain's beaten. The tithe still rolls up the old road to the Still. Where it goes, my hammer goes."
           }
         ]
       }
@@ -13112,6 +13123,231 @@
             "id": "wrong",
             "speaker": "$with",
             "line": "Save the flash for the one who hurts most."
+          }
+        ]
+      }
+    },
+    "dialogue:talk_smith_halcyon": {
+      "key": "dialogue:talk_smith_halcyon",
+      "id": "conversation-talk-smith-halcyon",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ba80bdb3861c973a9b3955392e14841ae41d4269a0588f553174bee404c9d18c",
+      "about": [
+        "character-blacksmith"
+      ],
+      "speakers": [
+        "character-blacksmith"
+      ],
+      "payload": {
+        "title": "Halcyon metal",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "character-blacksmith",
+            "line": "Halcyon plate. Ten thousand years in a bog and not a spot of rust. Something else, too.",
+            "choices": [
+              {
+                "text": "What else?",
+                "next": "mends"
+              },
+              {
+                "text": "Can you work it?",
+                "next": "work"
+              },
+              {
+                "text": "Another time.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "mends",
+            "speaker": "character-blacksmith",
+            "line": "It mends. Dents come out on their own. Faster when you're near. I've watched. I'd like to know why.",
+            "next": "more"
+          },
+          {
+            "id": "work",
+            "speaker": "character-blacksmith",
+            "line": "Barely. It fights the hammer. Needs a flux I can't make. Somebody up the road can.",
+            "next": "more"
+          },
+          {
+            "id": "more",
+            "speaker": "character-blacksmith",
+            "line": "Go on.",
+            "choices": [
+              {
+                "text": "What else does it do?",
+                "next": "mends"
+              },
+              {
+                "text": "Can you work it?",
+                "next": "work"
+              },
+              {
+                "text": "Enough metal.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "later",
+            "speaker": "character-blacksmith",
+            "line": "Bring me scrap. I'll keep looking."
+          }
+        ]
+      }
+    },
+    "dialogue:talk_smith_plate": {
+      "key": "dialogue:talk_smith_plate",
+      "id": "conversation-talk-smith-plate",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:472492f28da00526bd2aabf37a0b1959670bf7a1bfa1bc01a9d900fe4c8679a9",
+      "about": [
+        "character-blacksmith"
+      ],
+      "speakers": [
+        "character-blacksmith"
+      ],
+      "payload": {
+        "title": "The Collector's plate",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "character-blacksmith",
+            "line": "You want to ask about the plate. Ask.",
+            "choices": [
+              {
+                "text": "Why forge it for him?",
+                "next": "pressed"
+              },
+              {
+                "text": "Will you make plate for us?",
+                "next": "ours"
+              },
+              {
+                "text": "Later.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "pressed",
+            "speaker": "character-blacksmith",
+            "line": "He had my forge, my tools and the bridge. Forge, or don't eat. I ate.",
+            "next": "more"
+          },
+          {
+            "id": "ours",
+            "speaker": "character-blacksmith",
+            "line": "Better plate. Yours won't have a seam.",
+            "next": "more"
+          },
+          {
+            "id": "more",
+            "speaker": "character-blacksmith",
+            "line": "More?",
+            "choices": [
+              {
+                "text": "Why forge it for him?",
+                "next": "pressed"
+              },
+              {
+                "text": "Will you make plate for us?",
+                "next": "ours"
+              },
+              {
+                "text": "That's all.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "later",
+            "speaker": "character-blacksmith",
+            "line": "Anvil's here."
+          }
+        ]
+      }
+    },
+    "dialogue:talk_smith_wall": {
+      "key": "dialogue:talk_smith_wall",
+      "id": "conversation-talk-smith-wall",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2c02409313c3144a4e3b44029ee47203e58961e94c6649a71ce977740f16bd7e",
+      "about": [
+        "character-blacksmith"
+      ],
+      "speakers": [
+        "character-blacksmith"
+      ],
+      "payload": {
+        "title": "A wall",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "character-blacksmith",
+            "line": "These engines. I know what they are.",
+            "choices": [
+              {
+                "text": "What are they?",
+                "next": "wall"
+              },
+              {
+                "text": "What if you're wrong?",
+                "next": "wrong"
+              },
+              {
+                "text": "Not now.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "wall",
+            "speaker": "character-blacksmith",
+            "line": "A wall. Halcyon built it, and it sagged. We wake them all, prop it back up where they left it. Ten thousand more years. Good work, if it holds.",
+            "next": "more"
+          },
+          {
+            "id": "wrong",
+            "speaker": "character-blacksmith",
+            "line": "Then I'm wrong. A wall's still a wall. Nobody ever drowned behind one.",
+            "next": "more"
+          },
+          {
+            "id": "more",
+            "speaker": "character-blacksmith",
+            "line": "Anything else?",
+            "choices": [
+              {
+                "text": "What are they?",
+                "next": "wall"
+              },
+              {
+                "text": "What if you're wrong?",
+                "next": "wrong"
+              },
+              {
+                "text": "No.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "later",
+            "speaker": "character-blacksmith",
+            "line": "Back to it."
           }
         ]
       }

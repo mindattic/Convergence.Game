@@ -1,0 +1,28 @@
+dialogue talk_smith_halcyon
+title: Halcyon metal
+trigger: Talk npc:blacksmith
+once
+speaker smith - name=Blacksmith portrait=tinkerer
+
+node open smith
+  Halcyon plate. Ten thousand years in a bog and not a spot of rust. Something else, too.
+  * What else? -> mends
+  * Can you work it? -> work
+  * Another time. -> later
+
+node mends smith
+  It mends. Dents come out on their own. Faster when you're near. I've watched. I'd like to know why.
+  -> more
+
+node work smith
+  Barely. It fights the hammer. Needs a flux I can't make. Somebody up the road can.
+  -> more
+
+node more smith
+  Go on.
+  * What else does it do? -> mends
+  * Can you work it? -> work
+  * Enough metal. -> later
+
+node later smith
+  Bring me scrap. I'll keep looking.
