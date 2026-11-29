@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Deploys the current Release build to C:\Apps\GridGame, then offers Normal Play, Demo +
+  Deploys the current Release build to C:\Apps\Convergence, then offers Normal Play, Demo +
   Capture, or Quit.
 .PARAMETER Sound
   Launch with audio. Without it, launches muted: Unity.Shared's session mute (-muted /
@@ -21,7 +21,7 @@ if ($LASTEXITCODE -ne 0) {
     exit $LASTEXITCODE
 }
 
-$exe = "C:\Apps\GridGame\GridGame.exe"
+$exe = "C:\Apps\Convergence\Convergence.exe"
 if (-not (Test-Path $exe)) {
     Write-Host "Deploy reported success but $exe is missing." -ForegroundColor Red
     exit 1

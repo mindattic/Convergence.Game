@@ -67,7 +67,7 @@ def ensure_build(build):
         print("build is up to date")
         return
     if not build:
-        print("WARNING: Build/Windows/GridGame.exe is older than Assets/ (or missing); pass --build to rebuild", flush=True)
+        print(f"WARNING: {os.path.relpath(harness.EXE, harness.ROOT)} is older than Assets/ (or missing); pass --build to rebuild", flush=True)
         return
     print("building the Windows dev player ...", flush=True)
     r = subprocess.run(["powershell", "-NoProfile", "-File", os.path.join(ROOT, "tools", "unity.ps1"),

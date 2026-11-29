@@ -85,9 +85,9 @@ namespace Convergence.EditorTools
         }
 
         [MenuItem("GridGame/Build Windows (Development)")]
-        public static void BuildWindowsDev() => Build(BuildTarget.StandaloneWindows64, ArgValue("-buildOutput") ?? "Build/Windows/GridGame.exe", true);
+        public static void BuildWindowsDev() => Build(BuildTarget.StandaloneWindows64, ArgValue("-buildOutput") ?? "Build/Windows/Convergence.exe", true);
 
-        /// <summary>The value after <paramref name="flag"/> on the command line, or null (GG-T707: <c>-buildOutput DIR/GridGame.exe</c>
+        /// <summary>The value after <paramref name="flag"/> on the command line, or null (GG-T707: <c>-buildOutput DIR/Convergence.exe</c>
         /// builds the dev player somewhere else, so a build never has to overwrite Build/Windows while players run from it).</summary>
         private static string ArgValue(string flag)
         {
@@ -96,7 +96,7 @@ namespace Convergence.EditorTools
             return i >= 0 && i + 1 < a.Length ? a[i + 1] : null;
         }
 
-        public static void BuildWindowsRelease() => Build(BuildTarget.StandaloneWindows64, "Build/WindowsRelease/GridGame.exe", false);
+        public static void BuildWindowsRelease() => Build(BuildTarget.StandaloneWindows64, "Build/WindowsRelease/Convergence.exe", false);
 
         public const string AndroidPackage = "com.mindattic.gridgame";
 
@@ -148,7 +148,7 @@ namespace Convergence.EditorTools
             PlayerSettings.SetGraphicsAPIs(BuildTarget.Android, CommandLine("-vulkan")
                 ? new[] { UnityEngine.Rendering.GraphicsDeviceType.Vulkan }
                 : new[] { UnityEngine.Rendering.GraphicsDeviceType.OpenGLES3, UnityEngine.Rendering.GraphicsDeviceType.Vulkan });
-            Build(BuildTarget.Android, CommandLine("-vulkan") ? "Build/Android/GridGame-vulkan.apk" : "Build/Android/GridGame.apk", true);
+            Build(BuildTarget.Android, CommandLine("-vulkan") ? "Build/Android/Convergence-vulkan.apk" : "Build/Android/Convergence.apk", true);
         }
 
         /// <summary>
@@ -213,7 +213,7 @@ namespace Convergence.EditorTools
                         : $"[Build] Android: GG_ANDROID_KEYSTORE '{store}' doesn't exist — the bundle is DEBUG-signed (docs/RELEASE_BUILD.md)");
                 }
                 Debug.Log($"[Build] Android: version {PlayerSettings.bundleVersion} ({PlayerSettings.Android.bundleVersionCode})");
-                Build(BuildTarget.Android, "Build/AndroidRelease/GridGame.aab", false, exitWhenDone: false);
+                Build(BuildTarget.Android, "Build/AndroidRelease/Convergence.aab", false, exitWhenDone: false);
             }
             finally
             {

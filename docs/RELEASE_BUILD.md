@@ -6,10 +6,10 @@ What still stands between these builds and the stores: [release/StoreReadiness.m
 
 | Command | Output | What it is |
 |---|---|---|
-| `pwsh tools/build.ps1` | `Build/Windows/GridGame.exe` | Windows development player (automation endpoint on) |
-| `pwsh tools/build.ps1 -Release` | `Build/WindowsRelease/GridGame.exe` | Windows release player |
-| `pwsh tools/build.ps1 -Platform Android` | `Build/AndroidRelease/GridGame.aab` | **Google Play bundle**: IL2CPP, ARM64 only, release, signed with the upload key |
-| `pwsh tools/build.ps1 -Platform Android -Dev` | `Build/Android/GridGame.apk` | Emulator/test APK: ARM64 + x86_64, development, debug-signed (`tools/androidcheck.py`) |
+| `pwsh tools/build.ps1` | `Build/Windows/Convergence.exe` | Windows development player (automation endpoint on) |
+| `pwsh tools/build.ps1 -Release` | `Build/WindowsRelease/Convergence.exe` | Windows release player |
+| `pwsh tools/build.ps1 -Platform Android` | `Build/AndroidRelease/Convergence.aab` | **Google Play bundle**: IL2CPP, ARM64 only, release, signed with the upload key |
+| `pwsh tools/build.ps1 -Platform Android -Dev` | `Build/Android/Convergence.apk` | Emulator/test APK: ARM64 + x86_64, development, debug-signed (`tools/androidcheck.py`) |
 | `pwsh tools/build.ps1 -Platform iOS` | `Build/iOS` | **Xcode project** for the App Store: IL2CPP, iPhone only, iOS 17+, release (`-Dev`: development); signed and archived in Xcode on a Mac |
 | `pwsh tools/build.ps1 -Platform WebGL` | `Build/WebGL` | WebGL |
 
@@ -28,7 +28,7 @@ The shipping title is **Convergence: Fall of Somnolith** ("Convergence" is the s
 | Android launcher label | Convergence | `ConvergenceBuild.ApplyAndroidLabel` rewrites `app_name` in the generated Gradle project |
 | iOS home-screen name | Convergence | `ICloudEntitlements.SetDisplayName` writes `CFBundleDisplayName` into the exported Info.plist |
 | Windows window title, iOS `CFBundleName` | Convergence | `productName` |
-| Windows exe, `.aab`/`.apk` file names | GridGame | the build paths above, not `productName` (GG-T2269 renames them) |
+| Windows exe, `.aab`/`.apk` file names, the `C:\Apps\Convergence` deploy and `Convergence.lnk` | Convergence | the build paths above and `tools/run.ps1`, not `productName` (GG-T2269) |
 
 `productName` has no subtitle because on Windows it is half of the data folder and the PlayerPrefs key, and Windows
 forbids a colon in folder names: `%USERPROFILE%\AppData\LocalLow\MindAttic\Convergence` holds `Profiles/`, `Telemetry/`,
@@ -77,7 +77,7 @@ with bundletool (ships with Unity) rather than the .aab file size, which also ca
 
 ```powershell
 $t = "C:\Program Files\Unity\Hub\Editor\6000.4.3f1\Editor\Data\PlaybackEngines\AndroidPlayer"
-& "$t\OpenJDK\bin\java.exe" -jar "$t\Tools\bundletool-all-1.17.2.jar" build-apks --bundle=Build\AndroidRelease\GridGame.aab --output=gg.apks --overwrite
+& "$t\OpenJDK\bin\java.exe" -jar "$t\Tools\bundletool-all-1.17.2.jar" build-apks --bundle=Build\AndroidRelease\Convergence.aab --output=gg.apks --overwrite
 & "$t\OpenJDK\bin\java.exe" -jar "$t\Tools\bundletool-all-1.17.2.jar" get-size total --apks=gg.apks
 ```
 
@@ -162,12 +162,12 @@ An `.aab` doesn't install directly. Either upload it to an **internal testing** 
 test, installs from the Play Store on your devices), or use `bundletool`:
 
 ```powershell
-java -jar bundletool.jar build-apks --bundle=Build\AndroidRelease\GridGame.aab --output=gg.apks --connected-device `
+java -jar bundletool.jar build-apks --bundle=Build\AndroidRelease\Convergence.aab --output=gg.apks --connected-device `
   --ks=D:\Secrets\gridgame-upload.jks --ks-key-alias=upload
 java -jar bundletool.jar install-apks --apks=gg.apks
 ```
 
-For day-to-day testing the `-Dev` APK is simpler: `adb install -r Build\Android\GridGame.apk`.
+For day-to-day testing the `-Dev` APK is simpler: `adb install -r Build\Android\Convergence.apk`.
 
 ### Profiling on a real phone (GG-T481, the owner)
 
@@ -204,8 +204,8 @@ To play the whole game with the mouse as it looks on a given phone or tablet, us
 `C:\Apps\Android.Emulator.Suite\AndroidEmulatorSuite.exe`, Desktop shortcut "Android Emulator Suite").
 
 1. Publish the APK: `powershell -ExecutionPolicy Bypass -File tools\deploy-apk.ps1 -Build` builds the `-Dev` APK
-   and copies it to `C:\Apps\GridGame.Unity\GridGame.apk` (with `GridGame.txt`: version, commit, build
-   time). Without `-Build` it publishes the APK already in `Build\Android`. The suite's **Build APK** button runs the
+   and copies it to `C:\Apps\GridGame.Unity\Convergence.apk` (with `Convergence.txt`: version, commit, build
+   time), plus the same pair as `GridGame.apk`/`GridGame.txt`, which the suite's entry still installs until GG-T2261. Without `-Build` it publishes the APK already in `Build\Android`. The suite's **Build APK** button runs the
    same command.
 2. Open the suite: app **GridGame**, pick a device from the gallery (about 100 real phones, foldables, tablets
    and iPhone/iPad aspect profiles, with photo and specs; search and filter by form), pick an emulator (Android
@@ -245,7 +245,7 @@ GridGame (min SDK 26); BlueStacks 5 (Android 9) can. Run one emulator at a time.
 
 **One-command release (GG-T1513).** `pwsh tools/release.ps1` runs `release_lint`, the release AAB build, a bundletool `get-size total` gate (fails over 190 MB of Play's 200 MB), `tools/check_aab.py`, the target-SDK log check and `tools/release_notes.py`, then writes `Build/AndroidRelease/release.json` (version, buildNumber, sizes, sha256, notes) and tags `v<version>+<build>` locally. `-DryRun` skips the build and the tag.
 
-**Scripted upload (GG-T1514).** `python tools/play_upload.py` sends `Build/AndroidRelease/GridGame.aab` to Play through
+**Scripted upload (GG-T1514).** `python tools/play_upload.py` sends `Build/AndroidRelease/Convergence.aab` to Play through
 the Developer API (edit, bundle, track with the release notes, commit). Setup, once: `pip install
 google-api-python-client google-auth`; in Play Console > Setup > API access link a Google Cloud project, create a
 service account and give it release permission on the app; download its JSON key and keep it outside git

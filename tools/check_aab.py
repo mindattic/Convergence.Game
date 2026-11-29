@@ -4,7 +4,7 @@ listed in docs/legal/play-data-safety.md (the backticked names in its Permission
 GG-T2027: also reports the screen values the device matrix needs (max aspect, resizeable activity, display cutout mode)
 and fails when the max aspect is below --min-aspect (default 2.6, the Galaxy Z Fold cover's 23.1:9) on an activity that
 isn't resizeable.
-Usage: python tools/check_aab.py [Build/AndroidRelease/GridGame.aab] [--bundletool JAR] [--java EXE]
+Usage: python tools/check_aab.py [Build/AndroidRelease/Convergence.aab] [--bundletool JAR] [--java EXE]
 Without --bundletool/--java, uses the newest Unity Hub editor's AndroidPlayer tools."""
 import argparse, glob, os, re, struct, subprocess, sys, zipfile
 import xml.etree.ElementTree as ET
@@ -125,7 +125,7 @@ def is_androidx_internal(perm, package):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("aab", nargs="?", default=os.path.join(ROOT, "Build", "AndroidRelease", "GridGame.aab"))
+    ap.add_argument("aab", nargs="?", default=os.path.join(ROOT, "Build", "AndroidRelease", "Convergence.aab"))
     ap.add_argument("--bundletool")
     ap.add_argument("--java")
     ap.add_argument("--min-aspect", type=float, default=2.6)

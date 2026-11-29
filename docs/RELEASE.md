@@ -34,7 +34,7 @@ This charter promotes and links the existing release docs rather than repeating 
 
 ## 3. Done when (acceptance checks)
 Each line is also a `tickets milestone check`.
-1. build — `pwsh tools/build.ps1 -Release -Platform Android` writes `Build/AndroidRelease/GridGame.aab` with zero
+1. build — `pwsh tools/build.ps1 -Release -Platform Android` writes `Build/AndroidRelease/Convergence.aab` with zero
    `error CS` (RELEASE_CHECKLIST gates 1-2).
 2. harness — the release stability check, run once on the release candidate, records no crash, hang or memory drift
    in `docs/EndlessStability.md`.

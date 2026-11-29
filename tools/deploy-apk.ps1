@@ -8,8 +8,9 @@
 .DESCRIPTION
     -Build first runs tools\build.ps1 -Platform Android -Dev (IL2CPP, ARM64 + x86_64, development, debug-signed:
     docs/RELEASE_BUILD.md), which needs the Unity Editor closed and no other Unity batchmode on this project.
-    Then copies Build\Android\GridGame.apk to C:\Apps\GridGame.Unity\ with a GridGame.txt beside it
-    (version, version code, commit, build time) that the suite shows.
+    Then copies Build\Android\Convergence.apk to C:\Apps\GridGame.Unity\ as Convergence.apk and, until the suite
+    moves to it (GG-T2261), GridGame.apk, each with a .txt beside it (version, version code, commit, build time)
+    that the suite shows.
 
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File tools\deploy-apk.ps1 -Build
@@ -22,7 +23,6 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
-$apk = Join-Path $repo 'Build\Android\GridGame.apk'
 
 if ($Build) {
     # One Unity at a time: a second batchmode on the same project fails on the project lock.
@@ -32,14 +32,18 @@ if ($Build) {
     & (Join-Path $PSScriptRoot 'build.ps1') -Platform Android -Dev -SkipProse:$SkipProse
     if ($LASTEXITCODE -ne 0) { Write-Host "Android build failed (exit $LASTEXITCODE): see Logs\build-Android.log" -ForegroundColor Red; exit $LASTEXITCODE }
 }
-if (-not (Test-Path $apk)) { Write-Host "No APK at $apk. Run with -Build." -ForegroundColor Red; exit 1 }
+# GG-T2269: Convergence.apk; an APK built before the rename is still GridGame.apk.
+$apk = @('Convergence.apk', 'GridGame.apk') | ForEach-Object { Join-Path $repo "Build\Android\$_" } | Where-Object { Test-Path $_ } | Select-Object -First 1
+if (-not $apk) { Write-Host "No APK in $repo\Build\Android. Run with -Build." -ForegroundColor Red; exit 1 }
 
 New-Item -ItemType Directory -Force $Out | Out-Null
-Copy-Item -Force $apk (Join-Path $Out 'GridGame.apk')
 $version = (Get-Content (Join-Path $repo 'version.txt') -Raw).Trim()
 $commit = (git -C $repo rev-parse --short HEAD).Trim()
 $count = (git -C $repo rev-list --count HEAD).Trim()
 $built = (Get-Item $apk).LastWriteTime.ToString('yyyy-MM-dd HH:mm')
-Set-Content -Encoding UTF8 -Path (Join-Path $Out 'GridGame.txt') -Value "Convergence $version, development APK (ARM64 + x86_64), commit $commit (#$count), built $built"
-Write-Host "Published $apk -> $Out\GridGame.apk ($([math]::Round((Get-Item $apk).Length / 1MB)) MB)" -ForegroundColor Green
+foreach ($name in 'Convergence', 'GridGame') {
+    Copy-Item -Force $apk (Join-Path $Out "$name.apk")
+    Set-Content -Encoding UTF8 -Path (Join-Path $Out "$name.txt") -Value "Convergence $version, development APK (ARM64 + x86_64), commit $commit (#$count), built $built"
+}
+Write-Host "Published $apk -> $Out\Convergence.apk and GridGame.apk ($([math]::Round((Get-Item $apk).Length / 1MB)) MB)" -ForegroundColor Green
 Write-Host "Play it on an emulated device: C:\Apps\Android.Emulator.Suite\AndroidEmulatorSuite.exe"

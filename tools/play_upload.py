@@ -102,7 +102,7 @@ def load_release(aab, notes_file):
 
 def main():
     ap = argparse.ArgumentParser(description="Upload the release .aab to Google Play (GG-T1514).")
-    ap.add_argument("--aab", default=os.path.join(OUT, "GridGame.aab"), help="bundle to upload")
+    ap.add_argument("--aab", default=os.path.join(OUT, "Convergence.aab"), help="bundle to upload")
     ap.add_argument("--track", default="internal", choices=["internal", "closed", "production"],
                     help="Play track (closed is Play's 'alpha'); default internal")
     ap.add_argument("--rollout", type=float, default=None, help="staged rollout fraction, e.g. 0.1 (production)")

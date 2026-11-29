@@ -2,13 +2,13 @@
 <#
 .SYNOPSIS
     Shuts down any running Convergence player, clears the release build output, rebuilds the Windows
-    Release player from scratch, and publishes a standalone copy to C:\Apps\GridGame\ — same
+    Release player from scratch, and publishes a standalone copy to C:\Apps\Convergence\ — same
     process UnityEve/Automata/KdpPublish/IdiotProof use to always have a fresh, independent deployed
     copy instead of a possibly-stale one.
 
 .DESCRIPTION
-    1. Stops any running GridGame.exe process launched from *this* repo's Build\ output or
-       from the deployed copy at C:\Apps\GridGame\ — never another git worktree's dev player
+    1. Stops any running Convergence.exe (or pre-rename GridGame.exe) process launched from *this* repo's Build\ output or
+       from the deployed copy at C:\Apps\Convergence\ (or the old C:\Apps\GridGame\) — never another git worktree's dev player
        (GG-T21: Get-Process only sees the process name, so an unscoped Stop-Process -Force here
        would silently kill a sibling worktree's unrelated long-running session, indistinguishable
        to that session from an unexplained crash).
@@ -16,8 +16,8 @@
        import / script-compile cache, which survives exactly as it does for a normal
        Editor rebuild) — so the player build below is never a stale incremental copy.
     3. Runs tools\unity.ps1 -Method Convergence.EditorTools.ConvergenceBuild.BuildWindowsRelease in Unity
-       batch mode (requires the Editor closed) -> Build\WindowsRelease\GridGame.exe.
-    4. Copies Build\WindowsRelease\* -> C:\Apps\GridGame\.
+       batch mode (requires the Editor closed) -> Build\WindowsRelease\Convergence.exe.
+    4. Copies Build\WindowsRelease\* -> C:\Apps\Convergence\.
 
     Steps 1-4 are skipped when the deployed commit is up to date, unless -Force. The repo-root
     run.bat (the Desktop shortcut's target) opens a menu first (MAT-T67): 1) Deploy & Run calls
@@ -25,7 +25,7 @@
     script never prompts, so agents and /deploy run it unattended.
 
 .PARAMETER Launch
-    After publishing, immediately run the deployed GridGame.exe.
+    After publishing, immediately run the deployed Convergence.exe.
 
 .PARAMETER Force
     Rebuild and republish even when the deployed commit is up to date. It skips only that check.
@@ -51,8 +51,9 @@ $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 
 $repoDir  = Split-Path $PSScriptRoot   # tools\ -> GridGame.Unity\
-$out      = 'C:\Apps\GridGame'
-$exeName  = 'GridGame.exe'
+$out      = 'C:\Apps\Convergence'
+$oldOut   = 'C:\Apps\GridGame'   # GG-T2269: the pre-rename deploy, left in place; its player is still stopped below
+$exeName  = 'Convergence.exe'
 $buildDir = Join-Path $repoDir 'Build\WindowsRelease'
 $runBat = Join-Path $repoDir 'run.bat'
 $marker    = Join-Path $out '.deploy-commit'
@@ -100,14 +101,16 @@ Write-Host ''
 Write-Host '  Stopping running instance...' -ForegroundColor Yellow
 $repoDirPrefix = $repoDir.TrimEnd('\') + '\'
 $outPrefix     = $out.TrimEnd('\') + '\'
-$procs = Get-Process 'GridGame' -ErrorAction SilentlyContinue | Where-Object {
+$oldOutPrefix  = $oldOut.TrimEnd('\') + '\'
+$procs = Get-Process 'Convergence', 'GridGame' -ErrorAction SilentlyContinue | Where-Object {
     # Trailing-separator prefix match, not a raw StartsWith: a bare prefix would also match a
     # sibling worktree whose name extends this one's (GG-T7 vs. GG-T70/GG-T71..79) — the exact
     # cross-worktree kill GG-T21 exists to prevent (GG-T153). $_.Path can also throw (access
     # denied) for a process owned by another user/elevation level; treat that as "not ours".
     try { $exePath = $_.Path } catch { $exePath = $null }
     $exePath -and ($exePath.StartsWith($repoDirPrefix, [System.StringComparison]::OrdinalIgnoreCase) `
-                   -or $exePath.StartsWith($outPrefix, [System.StringComparison]::OrdinalIgnoreCase))
+                   -or $exePath.StartsWith($outPrefix, [System.StringComparison]::OrdinalIgnoreCase) `
+                   -or $exePath.StartsWith($oldOutPrefix, [System.StringComparison]::OrdinalIgnoreCase))
 }
 if ($procs) {
     $procs | Stop-Process -Force
@@ -160,7 +163,7 @@ Set-Content -LiteralPath $marker -Value $head -NoNewline
 
 # ── Desktop shortcut ─────────────────────────────────────────────────────────
 # Points at run.bat (not the exe directly), which asks first: Deploy & Run, or Run (MAT-T67).
-$shortcut = Join-Path ([Environment]::GetFolderPath('Desktop')) 'GridGame.lnk'
+$shortcut = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Convergence.lnk'
 $link = (New-Object -ComObject WScript.Shell).CreateShortcut($shortcut)
 $link.TargetPath       = $runBat
 $link.WorkingDirectory = $repoDir

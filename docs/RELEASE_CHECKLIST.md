@@ -14,7 +14,7 @@ Ground rules (the owner's):
 | # | Gate | How to check | Source |
 |---|------|--------------|--------|
 | 1 | Windows release build compiles | `pwsh tools/build.ps1 -Release`: zero `error CS` | [BIBLE 8](BIBLE.md#GG-§8) item 1 |
-| 2 | Android release bundle builds | `pwsh tools/build.ps1 -Release -Platform Android` writes `Build/AndroidRelease/GridGame.aab`, zero `error CS` | [RELEASE_BUILD](RELEASE_BUILD.md) "Android (Google Play)", GG-T478 |
+| 2 | Android release bundle builds | `pwsh tools/build.ps1 -Release -Platform Android` writes `Build/AndroidRelease/Convergence.aab`, zero `error CS` | [RELEASE_BUILD](RELEASE_BUILD.md) "Android (Google Play)", GG-T478 |
 | 3 | BIBLE 8 quality bar | Every story in the candidate meets items 1-7 of BIBLE 8; anything short stays 🟡/⬜ ([GG-LAW-12](BIBLE.md#GG-LAW-12)) | [BIBLE 8](BIBLE.md#GG-§8) |
 | 4 | Polish baseline holds | No dimension scores below `docs/polish/baseline.json` (recorded 2026-11-17); a drop fails the pass and gets a `fix` ticket | [GG-LAW-14](BIBLE.md#GG-LAW-14), [POLISH](POLISH.md) section 4, `tools/polish.py` |
 | 5 | Release scope switches match the verdicts | `Assets/GridGame/Meta/Features.cs` has Crucible, bounties, caravan upgrades and barks, menu theme, font and wrap presets and the Camp Inn: Respec row off; compare against the verdict table | [RELEASE_SCOPE](RELEASE_SCOPE.md) "The switch" and "Verdicts", [BIBLE 8.1](BIBLE.md#81-release-scope-gg-t392-owner-2026-11-16), GG-T392 |

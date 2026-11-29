@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-    Creates (or refreshes) the "GridGame" Desktop shortcut, pointing at run.bat, whose
+    Creates (or refreshes) the "Convergence" Desktop shortcut, pointing at run.bat, whose
     menu asks first: 1) Deploy & Run (pull, rebuild if changed, launch) or 2) Run the published build.
 
 .DESCRIPTION
@@ -15,8 +15,8 @@ $ErrorActionPreference = 'Stop'
 
 $repoDir = Split-Path $PSScriptRoot   # tools\ -> GridGame.Unity\
 $runBat = Join-Path $repoDir 'run.bat'
-$exe = 'C:\Apps\GridGame\GridGame.exe'
-$lnk = Join-Path ([Environment]::GetFolderPath('Desktop')) 'GridGame.lnk'
+$exe = 'C:\Apps\Convergence\Convergence.exe'
+$lnk = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Convergence.lnk'   # GG-T2269; an older GridGame.lnk is left alone
 
 $shell = New-Object -ComObject WScript.Shell
 $shortcut = $shell.CreateShortcut($lnk)

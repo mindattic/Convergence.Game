@@ -148,7 +148,7 @@ def live_sweep(tally, out, quick):
     only with --quick. Returns per-aspect tallies so dimension C can be scored at its worst aspect."""
     import atexit
     import harness as h
-    atexit.register(h._quit_launched)  # GG-T1227: harness registers this only under its own __main__; an exception here must not leave GridGame.exe running
+    atexit.register(h._quit_launched)  # GG-T1227: harness registers this only under its own __main__; an exception here must not leave the player running
     run = os.path.relpath(out, os.path.join(ROOT, "artifacts")).replace("\\", "/")
     shapes = [("default", 585, 1266)] if quick else [(label, int(round(1200 * a)), 1200) for label, a in h.ASPECTS]
     per_aspect, shots, fills, errors = {}, {}, {}, []

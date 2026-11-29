@@ -48,7 +48,7 @@ No store-page text claims beyond what the game shows; no frames with debug UI, h
 ## Capture steps
 
 1. `orchestrator clis` must say the heavy-process lease is free; hold it for the whole capture (one player at a time).
-2. `Build/Windows/GridGame.exe` must be current (`tools/build.ps1`); the harness launches it.
+2. `Build/Windows/Convergence.exe` must be current (`tools/build.ps1`); the harness launches it.
 3. Run, one at a time, each with `--record`:
    `python tools/harness.py storyarc trailer-story` , `python tools/harness.py clips 8 --record`,
    `python tools/harness.py campaign trailer-camp --record`, `python tools/harness.py fullloop 2 --record`.

@@ -111,7 +111,7 @@ $polishOut = Get-ChildItem (Join-Path $wt "artifacts") -Recurse -Filter "polish*
 foreach ($f in $polishOut) { Copy-Item $f.FullName (Join-Path $out ("balance-" + $f.Name)) -Force }
 
 # ── 3. build + endless telemetry (shared checkout, only when it is idle) ────────────────────────────────────
-$busy = @(Get-Process Unity, GridGame -ErrorAction SilentlyContinue).Count -gt 0
+$busy = @(Get-Process Unity, Convergence, GridGame -ErrorAction SilentlyContinue).Count -gt 0
 if ($busy) {
     Write-Log "play: skipped (Unity or the player is running)"
     $summary["play"] = @{ exit = "skipped"; seconds = 0; log = "Unity or the player was running" }

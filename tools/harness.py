@@ -87,7 +87,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import devices
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-EXE = os.path.join(ROOT, "Build", "Windows", "GridGame.exe")
+# GG-T2269: the player is Convergence.exe; a dev build made before the rename is still GridGame.exe until rebuilt.
+EXE_NAMES = ("Convergence.exe", "GridGame.exe")
+EXE = next((p for p in (os.path.join(ROOT, "Build", "Windows", n) for n in EXE_NAMES) if os.path.exists(p)),
+           os.path.join(ROOT, "Build", "Windows", EXE_NAMES[0]))
+
+
+def _data_dir(exe):
+    """The player's <exe name>_Data folder (Unity names it after the exe)."""
+    return os.path.splitext(exe)[0] + "_Data"
 # GG-T21: this used to default every worktree to the same fixed port (7787), so two agents running
 # harness.py in sibling GridGame worktrees at once would collide — the second one's launch()
 # sees the first's player already listening and calls quit on it, silently ending an unrelated
@@ -193,7 +201,8 @@ def _other_players():
     try:
         out = subprocess.run(
             ["powershell", "-NoProfile", "-Command",
-             "Get-CimInstance Win32_Process -Filter \"Name='GridGame.exe'\" | Select-Object ProcessId,CommandLine | ConvertTo-Json"],
+             "Get-CimInstance Win32_Process -Filter \"" + " OR ".join(f"Name='{n}'" for n in EXE_NAMES) + "\""
+             " | Select-Object ProcessId,CommandLine | ConvertTo-Json"],
             capture_output=True, text=True, timeout=30).stdout.strip()
         rows = json.loads(out) if out else []
     except Exception:
@@ -2936,8 +2945,7 @@ def battle_clips(run="clips", count=10, speed=3, timeout=240, capture=True, rela
     for rule-triggered recording, only -capture-config is). So this passes -capture-config pointing at the
     built player's own copy of capture.json, which still needs "enabled": true to actually record — set
     that before calling this, and back to false afterward, then rebuild so the committed state matches."""
-    extra = ("-capture-config", os.path.join(os.path.dirname(EXE), "GridGame_Data",
-                                              "StreamingAssets", "capture.json")) if capture else ()
+    extra = ("-capture-config", os.path.join(_data_dir(EXE), "StreamingAssets", "capture.json")) if capture else ()
     if relaunch:
         launch(run, extra=extra)
     call("speed", x=speed)
@@ -3453,8 +3461,8 @@ def _report_death(art, returncode, n, extra_note=""):
     lines = [f"process died after {n} clips (returncode={returncode}) at {time.strftime('%Y-%m-%d %H:%M:%S')}", extra_note]
     dumps_dir = os.path.join(os.environ.get("LOCALAPPDATA", ""), "CrashDumps")
     try:
-        names = [f for f in os.listdir(dumps_dir) if "GridGame" in f]
-        lines.append(f"CrashDumps matching GridGame: {names or 'none'}")
+        names = [f for f in os.listdir(dumps_dir) if any(os.path.splitext(n)[0] in f for n in EXE_NAMES)]
+        lines.append(f"CrashDumps matching Convergence/GridGame: {names or 'none'}")
     except Exception as e:
         lines.append(f"could not list CrashDumps: {e}")
     try:
@@ -3703,7 +3711,7 @@ def endless(count, seed=None, capture=False, run="endless", speed=None, turn_mod
     if turn_mode:  # GG-T775: -turnMode <name>; the player rejects (and logs) a mode that isn't built yet
         extra += ["-turnMode", turn_mode]
     if capture:
-        src = os.path.join(os.path.dirname(exe), "GridGame_Data", "StreamingAssets", "capture.json")
+        src = os.path.join(_data_dir(exe), "StreamingAssets", "capture.json")
         if not os.path.exists(src):
             src = os.path.join(ROOT, "Assets", "StreamingAssets", "capture.json")
         with open(src, encoding="utf-8") as f:

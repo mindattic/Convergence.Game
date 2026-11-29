@@ -7,7 +7,7 @@ window.StoreReadiness = {
       "area": "Android",
       "item": "Android App Bundle (.aab)",
       "status": "done",
-      "evidence": "`ConvergenceBuild.BuildAndroidRelease` writes `Build/AndroidRelease/GridGame.aab` (IL2CPP, release, native symbols in the bundle); RELEASE_CHECKLIST gate 2; GG-T1513 wraps it in the one-command release with its gates",
+      "evidence": "`ConvergenceBuild.BuildAndroidRelease` writes `Build/AndroidRelease/Convergence.aab` (IL2CPP, release, native symbols in the bundle); RELEASE_CHECKLIST gate 2; GG-T1513 wraps it in the one-command release with its gates",
       "gaps": [
         "GG-T1513"
       ],

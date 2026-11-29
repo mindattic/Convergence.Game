@@ -15,7 +15,7 @@ Today: 52 rows, 12 missing, 19 partial, 11 owner, 10 done.
 
 | # | Item | Status | Evidence | Gap ticket | Re-check after |
 |---|---|---|---|---|---|
-| A1 | Android App Bundle (.aab) | **done** | `ConvergenceBuild.BuildAndroidRelease` writes `Build/AndroidRelease/GridGame.aab` (IL2CPP, release, native symbols in the bundle); RELEASE_CHECKLIST gate 2; GG-T1513 wraps it in the one-command release with its gates | GG-T1513 | - |
+| A1 | Android App Bundle (.aab) | **done** | `ConvergenceBuild.BuildAndroidRelease` writes `Build/AndroidRelease/Convergence.aab` (IL2CPP, release, native symbols in the bundle); RELEASE_CHECKLIST gate 2; GG-T1513 wraps it in the one-command release with its gates | GG-T1513 | - |
 | A2 | Target API level | **partial** | `BuildAndroidRelease` sets `targetSdkVersion = AndroidApiLevelAuto` (highest SDK installed; `ProjectSettings.asset` `AndroidTargetSdkVersion: 0`); nothing logs the resolved level or fails below Play's requirement; API 36 expected for new apps and updates from 31 Aug 2026; GG-T1515 adds the gate and confirms the number on Google's page | GG-T1515 | - |
 | A3 | Minimum SDK 31 (Android 12) | **done** | `BuildAndroidRelease` sets `AndroidApiLevel31`; only the dev APK keeps 26 for the emulator | - | - |
 | A4 | ARM64 only | **done** | `BuildAndroidRelease` sets `targetArchitectures = ARM64` (the dev APK adds x86_64); GG-T1516 verifies the built bundle carries only arm64-v8a libraries | GG-T1516 | - |

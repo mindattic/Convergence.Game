@@ -13,7 +13,7 @@ $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 $out = Join-Path $root "Build/AndroidRelease"
-$aab = Join-Path $out "GridGame.aab"
+$aab = Join-Path $out "Convergence.aab"
 $requiredSdk = 36
 
 function Invoke-Native([string]$Exe, [string[]]$Arguments) {

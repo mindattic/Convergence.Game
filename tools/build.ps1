@@ -1,9 +1,9 @@
 # Builds a player. Windows default: the development player (with the automation endpoint compiled in).
 #   pwsh tools/build.ps1 [-Release] [-Target|-Platform Windows|Android|iOS|WebGL] [-Dev] [-SkipProse]
-# Android (GG-T478, docs/RELEASE_BUILD.md): the Google Play bundle Build/AndroidRelease/GridGame.aab (IL2CPP, ARM64,
+# Android (GG-T478, docs/RELEASE_BUILD.md): the Google Play bundle Build/AndroidRelease/Convergence.aab (IL2CPP, ARM64,
 # version code = commit count), signed with the upload key named in the git-ignored android-signing.env (or GG_ANDROID_*
 # environment variables), debug-signed when there is none. -Dev instead builds the emulator APK
-# Build/Android/GridGame.apk (ARM64 + x86_64, development, debug-signed; tools/androidcheck.py).
+# Build/Android/Convergence.apk (ARM64 + x86_64, development, debug-signed; tools/androidcheck.py).
 # iOS (GG-T479): exports the Xcode project Build/iOS (IL2CPP, iPhone only, iOS 17+); a Mac with Xcode signs, archives and
 # uploads it. GG_IOS_TEAM_ID in the environment turns on automatic signing for that team. -Dev: a development export.
 # GG-T355: first pulls the latest published story text from Prose into Content/Text (tools/prose-sync.ps1); with the
