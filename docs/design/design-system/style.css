@@ -148,6 +148,13 @@ th { font-family: var(--display); font-weight: 600; letter-spacing: .04em; color
 .warm-demo-pane .mp-row { margin: calc(12 * var(--u)) 0; }
 .warm-tag { display: inline-block; font-family: var(--mono); font-size: 11px; border: 1px solid #5a4a22; color: var(--hot); border-radius: 4px; padding: 0 6px; margin-left: 8px; }
 
+/* Proposed aspect-ratio buckets (GG-T2192) */
+.aspect-diagrams { display: grid; gap: 20px; }
+.aspect-row { display: flex; flex-wrap: wrap; gap: 20px; }
+.aspect-cell { width: 150px; }
+.aspect-cell svg { width: 100%; height: auto; display: block; background: #060608; border-radius: 6px; }
+.aspect-cell .m { color: var(--muted); margin: 4px 0 0; }
+
 /* Do / do not */
 .dos { display: grid; gap: 10px; }
 .do-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 110px; gap: 10px; align-items: stretch; }

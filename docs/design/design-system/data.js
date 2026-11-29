@@ -61,6 +61,31 @@ window.DS = {
     ]
   },
 
+  // 2026-11-29 (GG-T2192, proposed, not yet in GameApp.cs/LivingBackdrop.cs/Sky.cs): a small fixed set of
+  // aspect-ratio buckets instead of the stage's live elastic growth (GameApp.StageSizeFor/FitStage, bible §26.3),
+  // the leftover device space on a non-matching shape filled by widened background art instead of more board or
+  // MysticFog's flat vapour. Buckets and shapes read off tools/devices.json (checked 2026-11-28). Full rationale,
+  // the method/field-level proposal and what's left out: DESIGN_SYSTEM.md §9.
+  aspect: {
+    note: "GG-T2192, proposed 2026-11-29: three fixed stage buckets off tools/devices.json instead of GameApp's live elastic growth. Bucket A is already within 0.5% of this today. Bucket B (today grown to 1170×2860/2872) and Bucket C (ipad, already framed at 1424×2532) would both freeze at Bucket A's anchor box and fill the leftover device space with widened LivingBackdrop/Sky art. Not yet in GameApp.cs, LivingBackdrop.cs or Sky.cs — the owner sees this page first.",
+    anchor: [1170, 2532],
+    buckets: [
+      { id: "A", label: "Phone (anchor) — ~19.5:9", range: "aspect 0.45–0.4622", shapes: ["iphone-notch-390", "iphone-mini", "iphone-notch-428", "iphone-island-393", "iphone-island-430", "iphone-402", "iphone-440", "iphone-air", "galaxy-fhd", "galaxy-qhd", "galaxy-20x9", "pixel-20x9"], fill: "none — already within 0.5% of the anchor" },
+      { id: "B", label: "Phone, extra-tall — ~22:9", range: "aspect 0.4074–0.4091", shapes: ["galaxy-flip-main", "galaxy-fold-cover"], fill: "~164–170 design px top + bottom, widened sky/foreground art (today: stage grown to 2860/2872)" },
+      { id: "C", label: "Tablet / wide window — 9:16+", range: "aspect 0.6949+ (ipad)", shapes: ["ipad"], fill: "127 design px each side, widened sky/foreground art instead of MysticFog" }
+    ],
+    diagrams: [
+      { title: "Bucket B — Galaxy Z Fold6 cover (22:9)", cells: [
+        { label: "Today: grown", w: 1170, h: 2872, boxW: 1170, boxH: 2872, fill: "grown", note: "GameApp.StageSizeFor grows StageHeight to 2872 — 13% more board and chrome reflowed in" },
+        { label: "Proposed: frozen + filled", w: 1170, h: 2872, boxW: 1170, boxH: 2532, axis: "v", fill: "widened", note: "stage frozen at the anchor; ~170 px top and bottom filled by widened backdrop art" }
+      ] },
+      { title: "Bucket C — iPad (already framed, 1424 wide)", cells: [
+        { label: "Today: MysticFog", w: 1424, h: 2532, boxW: 1170, boxH: 2532, axis: "h", fill: "flat", note: "127 px each side, filled by MysticFog's flat procedural vapour" },
+        { label: "Proposed: widened art", w: 1424, h: 2532, boxW: 1170, boxH: 2532, axis: "h", fill: "widened", note: "the same 127 px each side, filled by widened backdrop art instead" }
+      ] }
+    ]
+  },
+
   elevation: [
     { level: 0, layer: "Stage", holds: "backdrop, board", edge: "none" },
     { level: 1, layer: "Page", holds: "windows, lists, cards", edge: "rail rim, lit mana top" },

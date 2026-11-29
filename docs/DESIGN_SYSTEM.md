@@ -296,3 +296,90 @@ buttons, tabs, nav, toast, gauge, scrollbar, card-selected), `Tokens.cs`'s `Pale
 gradient stops — then `python tools/design_tokens.py` to regenerate the reference page's `tokens.js`. A live
 side-by-side (today vs. proposed, same mocks, same markup) is already on the reference page:
 [docs/design/design-system/index.html#warmth](design/design-system/index.html#warmth).
+
+## 9. 2026-11-29: fixed aspect-ratio buckets, widened backgrounds (GG-T2192, proposed)
+
+With about 30 days left before wrap, the owner's direction is polish, not new systems. The overworld map was just
+scoped down to a decorative tap-node skin (GG-T1673 family), not travelable exploration, so this proposal assumes
+that simpler map rather than anything that would need to reflow around a bigger or smaller viewport.
+
+**The problem.** §5 already says "the stage scales uniformly... up to 1424 wide (9:16) or 3000 tall (about 9:23)."
+That growth is live in `GameApp.StageSizeFor`/`FitStage` (bible §26.3, GG-T706): the spare axis beyond
+`DesignWidth`×`DesignHeight` (1170 × 2532, 19.5:9, the reference device `iphone15pro`'s shape) grows edge to edge
+up to `MaxStageWidth` (1424, 9:16) or `MaxStageHeight` (3000, ~9:23) before the stage is letterboxed in
+`MysticFog`'s flat procedural vapour instead. For most in-target phones that growth is under 0.5% (§5's table:
+1170 × 2532 to 1170 × 2544) and not worth touching. For two in-target shapes it is not small: the Galaxy Z Flip6
+main screen and the Z Fold6 cover screen grow the stage to 1170 × 2860 / 2872 — 13% more board and chrome reflowed
+into view than the reference device sees, not a cropped or scaled copy of the same layout. That is the "elastic"
+behaviour this ticket asks to replace with a small fixed set of shapes, the leftover device space filled by wider
+background art instead.
+
+**The bucket set**, read off `tools/devices.json` (schema 1, checked 2026-11-28, 15 shapes) rather than assumed:
+
+| Bucket | devices.json aspect (w/h) | Shapes | Proposed stage |
+|---|---|---|---|
+| **A — Phone (anchor), ~19.5:9** | 0.45 – 0.4622 | iphone-notch-390, iphone-mini, iphone-notch-428, iphone-island-393 (reference), iphone-island-430, iphone-402, iphone-440, iphone-air, galaxy-fhd, galaxy-qhd, galaxy-20x9*, pixel-20x9* | **1170 × 2532 exactly** (`GameApp.DesignWidth` × `DesignHeight`) — 12 of the matrix's 15 shapes; already within 0.5% of this today, so effectively no change |
+| **B — Phone, extra-tall, ~22:9** | 0.4074 – 0.4091 | galaxy-flip-main, galaxy-fold-cover | Bucket A's **same** 1170 × 2532 box, framed top/bottom, not grown to 2860/2872 |
+| **C — Tablet / wide window, 9:16+** | 0.6949+ (ipad) | ipad (already `inTarget: false`) | Bucket A's **same** 1170 × 2532 box, framed left/right at 1424 wide — this is today's only shape that already takes the framed path |
+
+\* `galaxy-20x9` and `pixel-20x9` are `inTarget: false` (comparison rows) and sit only 2.6-3.7% narrower than the
+anchor (today's stage grows to 1170 × 2600/2626, not a visible amount); they're absorbed into Bucket A rather than
+given a fourth bucket.
+
+There is no fourth, "~16:9" bucket. The task brief guessed one might be needed (the task's own words: "a more
+standard phone ratio e.g. ~16:9"), but the matrix has nothing between Bucket A's 0.4622 and Bucket C's 0.6949 —
+`MaxStageWidth` (1424, exactly 9:16) is today's upper growth limit for that empty gap, not a shape any device
+actually has. Folding it into Bucket C (anything beyond Bucket A's anchor gets framed, not grown) rather than
+inventing a populated-by-nobody middle bucket keeps this to three.
+
+**The fill, named at the method/field level (proposal only — nothing below is built):**
+
+- `GameApp.StageSizeFor(float screenAspect)`: today's two `Mathf.Clamp(..., DesignWidth/Height, MaxStageWidth/Height)`
+  calls grow the spare axis continuously. Proposed: both calls collapse to always return the unchanged
+  `DesignWidth`/`DesignHeight` (no growth past the anchor), so every shape outside Bucket A's tight band falls
+  through to the framed path that already exists for tablets.
+- `GameApp.FitStage()`: the `framed` test (today `exactW > MaxStageWidth + 2f || exactH > MaxStageHeight + 2f`)
+  tightens toward `exactW > DesignWidth + 2f || exactH > DesignHeight + 2f`, so Bucket B's two shapes take the
+  same pad/frame branch Bucket C already uses. `FramePad` (today one flat 36 design-px constant) would need to
+  become bucket-aware: roughly 164/170 design px split top and bottom for Flip/Fold-cover (half of 2860-2532 and
+  2872-2532), versus Bucket C's existing 127 px each side ((1424-1170)/2) — the exact top/bottom split (even, or
+  weighted toward whichever side isn't already eaten by the safe-area inset) is left to the implementation ticket.
+- `LivingBackdrop.Layout()` already does the needed trick for any aspect it's given — its own class doc says the
+  plates "cover the screen at the art's own aspect (cropping, never stretching, so 9:23 to 3:4 all fill)" via
+  `coverW = Mathf.Max(w, h * aspect) * (1 + 2*margin)`. Today `w,h` come from `bg.resolvedStyle`, and `bg` is sized
+  by `GameScreen.BleedBackdrops`, which only bleeds a screen's backdrop under the safe-area insets *inside* the
+  Stage's own box — the frame margin outside it is `MysticFog`'s flat noise, not scene art. Proposed: when
+  `FitStage` marks the stage framed, hand the living backdrop's root the full `fit` rect (Stage box plus the frame
+  pad) instead of just the Stage-bound rect. No change to `Layout()`'s cover-crop math itself — it already fills
+  whatever rect it measures; it has just never been handed a rect bigger than the Stage before.
+- Risk this surfaces in `Sky.cs`: `SkyDef`/`SkyRegionDef`'s `X`/`Y` placement (0-1, "screen terms", per the file's
+  own doc comment) is authored against the Stage box. If the backdrop's measured rect grows to include the frame
+  margin, the Manalith/Moon/wake's 0-1 placement would drift outward with it. The fix is two rects, not one:
+  `Layout()` keeps placing bodies, shards and the debris wake (`somX`, `somY`, `skyBottom`, `refW`) off the
+  original Stage-sized `w,h` (unchanged), while only the sky/foreground plates' cover-crop sizing uses the larger
+  bleed rect. Flagged here, not resolved — the next ticket's job.
+- The seam between the fixed frame and the widened fill should never read as a hard line. `MANALITH_VISUAL_SPEC.md`
+  already has the precedent for exactly this, in GridGame's own boxed satellite framing: "Shards fade in the last
+  12% toward each frame edge so they never cut off hard." The same idea — a soft blend, not a visible cut —
+  generalizes to the Stage-box/margin seam; whether that is a vignette inside `LivingBackdrop` or a gradient over
+  the join is an implementation choice for later, not fixed here.
+
+**Considered and left out, on purpose:**
+- A fourth ultrawide/desktop bucket for RDP or windowed play: no shape in `tools/devices.json` needs one, and
+  Bucket C's existing framed path (not pinned to any particular width beyond the anchor) already absorbs any
+  wider window without a new number.
+- Splitting Bucket A further (Apple's 390-440 pt family reads 0.46-0.4622, Samsung's FHD/QHD reads exactly
+  0.4615): under 0.5% apart and already under 12 design px of difference in today's rounding — not worth a second
+  bucket.
+
+**Scope boundary (deliberate):** this section is the proposal. It does **not** change `GameApp.cs`,
+`LivingBackdrop.cs`, `Sky.cs`, `Theme.uss` or `Tokens.cs`. If the owner approves it, the follow-up is: the
+`StageSizeFor`/`FitStage` threshold change above; `FramePad` becoming bucket-aware instead of one constant; a
+second, frame-inclusive bleed rect for `LivingBackdrop` (likely a `GameScreen.BleedBackdrops` overload) alongside
+today's Stage-bound one; `Sky.cs`'s region placement moving to the two-rect scheme; and re-deriving §5's per-shape
+table (today's "Stage" column shows galaxy-flip-main/fold-cover at 1170 × 2860/2872 and ipad framed at
+1424 × 2532 — Bucket B's rows would change to 1170 × 2532 framed, and §5's "Thumb zone from y" column, computed off
+the grown stage height, would need to be re-derived off the frozen 2532 instead). None of §1's R1-R9, the
+Space/Size/Type/Radii/Motion tokens, or Bucket A's own numbers move. A lightweight diagram of the bucket idea is
+on the reference page:
+[docs/design/design-system/index.html#aspect](design/design-system/index.html#aspect).

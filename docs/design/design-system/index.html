@@ -17,7 +17,7 @@
   </header>
 
   <nav class="toc">
-    <a href="#rules">Rules</a><a href="#colour">Colour</a><a href="#warmth">Proposed warmth</a><a href="#type">Type</a><a href="#space">Space</a><a href="#radii">Radii and elevation</a><a href="#motion">Motion</a><a href="#components">Components</a><a href="#overlays">Sheets and modals</a><a href="#layout">Layout and thumb zone</a><a href="#dos">Do and do not</a>
+    <a href="#rules">Rules</a><a href="#colour">Colour</a><a href="#warmth">Proposed warmth</a><a href="#type">Type</a><a href="#space">Space</a><a href="#radii">Radii and elevation</a><a href="#motion">Motion</a><a href="#components">Components</a><a href="#overlays">Sheets and modals</a><a href="#layout">Layout and thumb zone</a><a href="#aspect">Proposed aspect buckets</a><a href="#dos">Do and do not</a>
   </nav>
 
   <section id="rules">
@@ -111,6 +111,19 @@
     <div class="devwrap">
       <div class="card"><svg id="phone" viewBox="0 0 300 700" role="img" aria-label="Stage diagram"></svg></div>
       <div class="card scroll"><table class="devtable" id="dev-table"></table><p class="m" id="dev-note"></p></div>
+    </div>
+  </section>
+
+  <section id="aspect">
+    <h2>Proposed: fixed aspect-ratio buckets <span class="warm-tag">proposed, not built</span></h2>
+    <p class="sub" id="aspect-note"></p>
+    <div class="card scroll"><table id="aspect-table"></table></div>
+    <div class="card">
+      <h3>Today's elastic growth vs. a frozen anchor, widened background fill</h3>
+      <div class="aspect-diagrams" id="aspect-diagrams"></div>
+      <p class="m" style="margin-bottom:0">Dashed outline: the fixed 1170 × 2532 anchor box. Striped margin: where
+      widened <code>LivingBackdrop</code>/<code>Sky</code> art would fill instead of more board (Bucket B) or
+      <code>MysticFog</code>'s flat vapour (Bucket C) — see the amendment in <a id="l-spec3">DESIGN_SYSTEM.md</a> §9.</p>
     </div>
   </section>
 

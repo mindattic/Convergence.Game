@@ -382,6 +382,60 @@
   pick(ref[0], ref[1]);
   el("p", "m", "Red: 132 design px falls under 44 pt/dp on that shape (the narrow Galaxy screens). An open question for the owner, in DESIGN_SYSTEM.md §5. Devices file checked " + G.devicesChecked + ".", $("dev-table").parentNode);
 
+  // ── Proposed: fixed aspect-ratio buckets (GG-T2192) ──
+  if (D.aspect) {
+    $("l-spec3").href = L.spec;
+    $("aspect-note").textContent = D.aspect.note;
+    var shapeLabel = {};
+    G.shapes.forEach(function (s) { shapeLabel[s.id] = s; });
+    table($("aspect-table"), ["Bucket", "devices.json range", "Shapes", "Proposed fill"],
+      D.aspect.buckets.map(function (b) {
+        var names = b.shapes.map(function (id) { var s = shapeLabel[id]; return s ? s.id + (s.inTarget ? "" : "*") : id; }).join(", ");
+        return [b.label, b.range, names, b.fill];
+      }));
+    el("p", "m", "* inTarget: false in tools/devices.json — a comparison shape, folded into Bucket A rather than given its own bucket (DESIGN_SYSTEM.md §9).", $("aspect-table").parentNode);
+
+    var wake = ["#2D346C", "#46508E", "#6B3C6A"]; // Sky.cs DebrisDef.SpeckColors, the actual wake palette
+    function marginRects(axis, w, h, boxW, boxH) {
+      if (axis === "v") {
+        var m = (h - boxH) / 2;
+        return [{ x: 0, y: 0, w: w, h: m }, { x: 0, y: h - m, w: w, h: m }];
+      }
+      var m2 = (w - boxW) / 2;
+      return [{ x: 0, y: 0, w: m2, h: h }, { x: w - m2, y: 0, w: m2, h: h }];
+    }
+    function miniStage(parent, c) {
+      var cell = el("div", "aspect-cell", null, parent);
+      el("div", "m", c.label, cell);
+      var s = svg("svg", { viewBox: "0 0 " + c.w + " " + c.h }, cell);
+      svg("rect", { x: 2, y: 2, width: c.w - 4, height: c.h - 4, rx: 40, fill: "#100F1C", stroke: "#60646F", "stroke-width": 6 }, s);
+      if (c.fill === "grown") {
+        svg("rect", { x: 10, y: 10, width: c.w - 20, height: c.h - 20, rx: 24, fill: "#7590C8", opacity: .22 }, s);
+      } else {
+        marginRects(c.axis, c.w, c.h, c.boxW, c.boxH).forEach(function (r, i) {
+          if (c.fill === "flat") { svg("rect", { x: r.x, y: r.y, width: r.w, height: r.h, fill: "#2a2f3d" }, s); return; }
+          var n = wake.length, step = c.axis === "v" ? r.h / n : r.w / n;
+          for (var k = 0; k < n; k++) {
+            var attrs = c.axis === "v"
+              ? { x: r.x, y: r.y + k * step, width: r.w, height: step + 1 }
+              : { x: r.x + k * step, y: r.y, width: step + 1, height: r.h };
+            attrs.fill = wake[k]; attrs.opacity = .5 + .15 * k;
+            svg("rect", attrs, s);
+          }
+        });
+        var bx = (c.w - c.boxW) / 2, by = (c.h - c.boxH) / 2;
+        svg("rect", { x: bx, y: by, width: c.boxW, height: c.boxH, fill: "none", stroke: "#D6D2F0", "stroke-width": 8, "stroke-dasharray": "48 32" }, s);
+      }
+      el("div", "m", c.note, cell).style.fontSize = "11px";
+    }
+    D.aspect.diagrams.forEach(function (d) {
+      var group = el("div", null, null, $("aspect-diagrams"));
+      el("h4", null, d.title, group);
+      var row = el("div", "aspect-row", null, group);
+      d.cells.forEach(function (c) { miniStage(row, c); });
+    });
+  }
+
   // ── Do and do not ──
   D.dos.forEach(function (d) {
     var r = el("div", "do-row", null, $("dos-list"));
