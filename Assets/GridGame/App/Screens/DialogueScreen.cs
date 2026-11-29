@@ -10,18 +10,19 @@ using UnityEngine.UIElements;
 namespace GridGame.App
 {
     /// <summary>
-    /// A conversation (§27.1, GG-T117, GG-T225): the speakers stand on the left and right as their whole, uncropped
-    /// portraits, each with a name plate on the one shared text box below. The lines trade back and forth in that
+    /// A conversation (§27.1, GG-T117, GG-T225, DESIGN_SYSTEM §3.2): the speakers take the left and right of the one
+    /// shared text box at the bottom, each with a name plate on its top edge. The lines trade back and forth in that
     /// box — each replaces the last and types out — and whoever is talking has their name plate lit (theme accent,
-    /// glow) and their portrait full-bright and nudged forward, while the listener's plate and portrait dim. The
-    /// player's choices appear in the same box. It only draws what <see cref="DialogueRunner"/> says; every save
-    /// change happens there.
+    /// glow) while the listener's dims. Inside the box, on the speaker's side, one portrait tile shows the last speaker
+    /// with art as their baked thumbnail: lit while they talk, dimmed while the Commander answers them or the choices
+    /// show (GG-T2230). The Commander never has a tile (GG-T2189). The player's choices appear in the same box. It only
+    /// draws what <see cref="DialogueRunner"/> says; every save change happens there.
     /// </summary>
     public sealed class DialogueScreen : GameScreen
     {
         private const float CharsPerSecond = 70f;
-        /// <summary>How long a talking/listening swap (and a speaker stepping on or off) takes.</summary>
-        private const float SwapSeconds = 0.2f;
+        /// <summary>How far a tile slides toward its own edge as it leaves, and from outside it as it arrives (§3.2).</summary>
+        private const float TileSlide = 40f;
         private readonly DialogueDef def;
         private readonly string with;
         private DialogueRunner run;
@@ -30,6 +31,8 @@ namespace GridGame.App
         private readonly string backdrop;
         private readonly Side[] sides = { new Side(0), new Side(1) };
         private int talking = -1;
+        /// <summary>The side whose tile shows (the last speaker other than the Commander, if they have one), or -1.</summary>
+        private int tileSide = -1;
         private VisualElement controls;
         private Label typing, typingLabel;
         private string typingText;
@@ -42,21 +45,24 @@ namespace GridGame.App
         /// <summary>Where bond chips (GG-T1297) stack while they show.</summary>
         private VisualElement bondChips;
 
-        /// <summary>One side of the conversation: who stands there, their whole portrait and their name plate.
-        /// <see cref="Lit"/> (talking 1 / listening 0) and <see cref="Present"/> (on stage 1 / off 0) ease toward
-        /// their targets every frame, so no change is ever a single-frame swap.</summary>
+        /// <summary>One side of the conversation: who speaks there, their tile and their name plate. <see cref="Portrait"/>
+        /// is the tile's art (an id with a baked thumbnail) or null. <see cref="Lit"/> (talking 1 / listening 0),
+        /// <see cref="Present"/> (plate up 1 / off 0) and <see cref="Shown"/> (tile in 1 / out 0) ease toward their targets
+        /// every frame, so no change is ever a single-frame swap.</summary>
         private sealed class Side
         {
             public readonly int Index;
             public string Speaker, Portrait, Name;
+            /// <summary>The occupant has a tile: a baked thumbnail, or a keeper's station emblem.</summary>
+            public bool HasTile;
             /// <summary>A new occupant waiting for the old one to step off (Present reaching 0) before stepping on.</summary>
             public bool Pending;
             public string PendingSpeaker, PendingPortrait, PendingName;
-            public float Lit, LitTarget, Present, PresentTarget;
-            public VisualElement Art, Plate, GlowNear, GlowFar;
+            public float Lit, LitTarget, Present, PresentTarget, Shown;
+            public VisualElement Tile, Emblem, Plate, GlowNear, GlowFar;
             public Label NameLabel;
             public Side(int index) { Index = index; }
-            public float Toward => Index == 0 ? 1f : -1f; // +x points toward the middle of the screen
+            public float Outward => Index == 0 ? -1f : 1f; // +x points toward this side's own edge
         }
 
         /// <param name="next">Screen to replace this one with when it ends (a story beat's battle); null = go back (Camp Talk).</param>
@@ -114,18 +120,12 @@ namespace GridGame.App
             // first line's effects before the player sees it.
             run ??= new DialogueRunner(App.Content, App.Save, def, with);
             shownLines = shownLog = 0;
-            talking = -1;
+            talking = tileSide = -1;
+            // No figures stand above the box (§3.2): the backdrop shows there, and a tap on it is "next line".
             var bg = Ui.El("fill", root);
             LivingBackdrop.Show(bg, backdrop, 0);
             bg.style.unityBackgroundImageTintColor = Palette.BackdropDim;
-
-            // The stage: a whole portrait standing on each side, feet behind the text box.
-            var stage = Ui.El(null, root);
-            stage.name = "dlg-stage";
-            stage.style.position = Position.Absolute;
-            // The figures stand at the content column's edges, over the text box's name plates (GG-T398).
-            stage.style.left = stage.style.right = Fit.Inset; stage.style.top = Fit.H(5.9f); stage.style.bottom = Fit.H(25.3f);
-            stage.RegisterCallback<ClickEvent>(_ => TapLine());
+            bg.RegisterCallback<ClickEvent>(_ => TapLine());
 
             var title = Ui.Text(def.Title ?? "", "small dim shadow", root);
             title.style.position = Position.Absolute; title.style.left = Fit.Inset + Space.S32; title.style.top = Space.S48;
@@ -156,53 +156,64 @@ namespace GridGame.App
                 if (e.target is VisualElement t && controls != null && (t == controls || controls.Contains(t))) return;
                 TapLine();
             });
-            var text = Ui.Text("", "h2", box);
+            foreach (var s in sides)
+            {
+                s.Speaker = s.Portrait = s.Name = null;
+                s.HasTile = s.Pending = false;
+                s.Lit = s.LitTarget = s.Present = s.PresentTarget = s.Shown = 0f;
+            }
+            // The line between the two tile slots, top-aligned; only one tile shows at a time.
+            var line = Ui.El("row", box);
+            line.name = "dlg-line";
+            line.style.alignItems = Align.FlexStart;
+            BuildSide(sides[0], line, box);
+            var text = Ui.Text("", "h2", line);
             text.name = "dlg-text";
             text.style.whiteSpace = WhiteSpace.Normal;
             text.style.unityFontStyleAndWeight = FontStyle.Normal;
             text.style.fontSize = TypeScale.Base;
             text.style.flexGrow = 1;
+            text.style.flexShrink = 1;
+            text.style.flexBasis = 0;
             text.style.minHeight = 230;
             typing = null;
+            BuildSide(sides[1], line, box);
 
             controls = Ui.El("col", box);
             controls.name = "dlg-controls";
             controls.style.justifyContent = Justify.FlexEnd;
-
-            foreach (var s in sides)
-            {
-                s.Speaker = s.Portrait = s.Name = null;
-                s.Pending = false;
-                s.Lit = s.LitTarget = s.Present = s.PresentTarget = 0f;
-                BuildSide(s, stage, box);
-            }
 
             typingLabel = text;
             ShowNew();
             if (DemoMode.Active) App.StartCoroutine(AutoPlay());
         }
 
-        /// <summary>On-screen height of a full 640-px-tall portrait canvas (POL-H1: 640 px = one person's height).</summary>
-        private const float FigureHeight = 1200f;
-        private const float PersonCanvas = 640f;
-
-        /// <summary>Builds a side's whole-portrait frame (contain-fit, bottom-aligned, never a thumbnail framing) and
-        /// its name plate, which sits on the text box's top edge with two soft glow layers behind it.</summary>
-        private static void BuildSide(Side s, VisualElement stage, VisualElement box)
+        /// <summary>Builds a side's portrait tile in the line row (the baked thumbnail at <see cref="Ui.ThumbMaxSize"/>, so
+        /// a conversation never loads a full portrait; a tap opens the full art, R9) and its name plate, which sits on the
+        /// text box's top edge with two soft glow layers behind it.</summary>
+        private static void BuildSide(Side s, VisualElement line, VisualElement box)
         {
             string tag = s.Index == 0 ? "left" : "right";
-            var p = Ui.El(null, stage);
-            p.name = "dlg-portrait-" + tag;
-            p.pickingMode = PickingMode.Ignore;
-            p.style.position = Position.Absolute;
-            p.style.bottom = Space.S0; p.style.height = FigureHeight; p.style.width = FigureHeight;
-            // GG-T387: flush with the screen edge, not 64 px past it: the frame is the figure's own box (Art.PortraitFigure),
-            // so any overhang cut the figure's outer edge off.
-            if (s.Index == 0) p.style.left = Space.S0; else p.style.right = Space.S0;
-            p.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
-            p.style.backgroundPositionY = new BackgroundPosition(BackgroundPositionKeyword.Bottom);
-            p.style.opacity = 0f;
-            s.Art = p;
+            var tile = Ui.Thumb(null, line, Ui.ThumbMaxSize, thumbOnly: true);
+            tile.name = "dlg-portrait-" + tag;
+            tile.style.flexShrink = 0;
+            tile.style.marginLeft = s.Index == 0 ? Space.S0 : Space.S24;
+            tile.style.marginRight = s.Index == 0 ? Space.S24 : Space.S0;
+            SetBorder(tile, 3);
+            tile.style.display = DisplayStyle.None;
+            tile.RegisterCallback<ClickEvent>(e =>
+            {
+                if (s.Portrait == null) return; // the emblem: a tap there is "next line" like the rest of the box
+                e.StopPropagation();
+                ArtPreview.Open(s.Portrait);
+            });
+            var emblem = RowIcon.SetIcon(RowIcon.IconId(RowKind.Station), null);
+            emblem.style.position = Position.Absolute;
+            emblem.style.left = emblem.style.right = emblem.style.top = emblem.style.bottom = Space.S16;
+            emblem.style.display = DisplayStyle.None;
+            tile.Add(emblem);
+            s.Tile = tile;
+            s.Emblem = emblem;
 
             var plate = Ui.El(null, box);
             plate.name = "dlg-plate-" + tag;
@@ -256,34 +267,44 @@ namespace GridGame.App
             if (typed >= typingText.Length) LineDone();
         }
 
-        /// <summary>Eases a side toward its targets and draws it: the talker's portrait full-bright, full-size and
-        /// nudged toward the middle, its plate lit in the theme accent with a glow; the listener's dimmed, shrunk
-        /// back, plate greyed. A side being handed to a new speaker steps the old one off first.</summary>
+        /// <summary>Eases a side toward its targets and draws it: the talker's tile full-bright, full-size and framed in
+        /// the accent, its plate lit in the theme accent with a glow; the listener's tile dimmed, shrunk back and framed
+        /// in the rail, plate greyed. A tile leaves (fading, sliding toward its own edge) before the other side's comes
+        /// in, so only one ever shows; a side handed to a new speaker steps the old one off first. Reduce Motion keeps the
+        /// fades and drops the slide and the scale.</summary>
         private void Animate(Side s, float dt)
         {
-            float step = dt / SwapSeconds;
-            s.Lit = Mathf.MoveTowards(s.Lit, s.LitTarget, step);
+            s.Lit = Mathf.MoveTowards(s.Lit, s.LitTarget, dt / Timing.Standard);
             float presentTarget = s.Pending ? 0f : s.PresentTarget;
-            s.Present = Mathf.MoveTowards(s.Present, presentTarget, step);
+            s.Present = Mathf.MoveTowards(s.Present, presentTarget, dt / (presentTarget < s.Present ? Timing.Quick : Timing.Standard));
             if (s.Pending && s.Present <= 0f)
             {
                 s.Pending = false;
                 Occupy(s, s.PendingSpeaker, s.PendingPortrait, s.PendingName);
             }
-            if (s.Art == null) return;
+            float shownTarget = tileSide == s.Index && s.HasTile && !s.Pending ? 1f : 0f;
+            if (shownTarget > s.Shown && sides[1 - s.Index].Shown > 0f) shownTarget = s.Shown;
+            s.Shown = Mathf.MoveTowards(s.Shown, shownTarget, dt / (shownTarget < s.Shown ? Timing.Quick : Timing.Standard));
+            if (s.Tile == null) return;
 
-            float lit = Tween.EaseOut(s.Lit), present = Tween.EaseOut(s.Present);
+            bool calm = App.Settings.ReduceMotion;
+            float lit = Tween.EaseOut(s.Lit), present = Tween.EaseOut(s.Present), shown = Tween.EaseOut(s.Shown);
             var accent = Art.ThemeAccent;
 
-            s.Art.style.opacity = s.Portrait != null ? present : 0f;
-            float tint = Mathf.Lerp(0.42f, 1f, lit);
-            s.Art.style.unityBackgroundImageTintColor = Palette.Grey(tint);
-            s.Art.style.scale = new Scale(Vector2.one * Mathf.Lerp(0.93f, 1f, lit));
-            s.Art.style.translate = new Translate(s.Toward * (Mathf.Lerp(0f, 40f, lit) - (1f - present) * 140f), 0);
+            s.Tile.style.display = s.Shown > 0f ? DisplayStyle.Flex : DisplayStyle.None;
+            s.Tile.style.opacity = shown;
+            s.Tile.style.translate = new Translate(calm ? 0f : s.Outward * (1f - shown) * TileSlide, 0);
+            s.Tile.style.scale = new Scale(Vector2.one * (calm ? 1f : Mathf.Lerp(0.93f, 1f, lit)));
+            var tint = Palette.Grey(Mathf.Lerp(0.42f, 1f, lit));
+            var art = s.Tile.Q(Ui.ThumbArt);
+            if (art != null) art.style.unityBackgroundImageTintColor = tint;
+            s.Emblem.style.unityBackgroundImageTintColor = tint;
+            var frame = Color.Lerp(Palette.Pewter, Palette.OrbLit, lit);
+            s.Tile.style.borderTopColor = s.Tile.style.borderBottomColor = s.Tile.style.borderLeftColor = s.Tile.style.borderRightColor = frame;
 
             s.Plate.style.opacity = present * Mathf.Lerp(0.6f, 1f, lit);
-            s.Plate.style.scale = new Scale(Vector2.one * Mathf.Lerp(0.9f, 1.06f, lit));
-            s.Plate.style.translate = new Translate(0, Mathf.Lerp(8f, 0f, lit));
+            s.Plate.style.scale = new Scale(Vector2.one * (calm ? 1f : Mathf.Lerp(0.9f, 1.06f, lit)));
+            s.Plate.style.translate = new Translate(0, calm ? 0f : Mathf.Lerp(8f, 0f, lit));
             var dimBg = Palette.Ink.WithA(0.92f);
             var litBg = Color.Lerp(accent, Palette.Black, 0.3f); litBg.a = 0.98f;
             s.Plate.style.backgroundColor = Color.Lerp(dimBg, litBg, lit);
@@ -298,32 +319,50 @@ namespace GridGame.App
             }
         }
 
-        private static void Occupy(Side s, string speaker, string portrait, string name)
+        /// <summary>Puts <paramref name="speaker"/> on the side: their baked thumbnail in the tile (<paramref name="portrait"/>
+        /// already checked by <see cref="TileArt"/>), else a keeper's station emblem, else no tile. The same speaker with
+        /// another expression cross-fades in place.</summary>
+        private void Occupy(Side s, string speaker, string portrait, string name)
         {
+            string was = s.Portrait;
+            bool sameSpeaker = s.Speaker == speaker;
             s.Speaker = speaker;
-            s.Portrait = HasPortrait(portrait) ? portrait : null;
+            s.Portrait = portrait;
             s.Name = name;
-            if (s.Art == null) return;
-            var fig = s.Portrait != null ? Art.PortraitFigure(s.Portrait) : null;
-            s.Art.style.backgroundImage = new StyleBackground(fig);
-            // One scale for every speaker: a 640-unit figure = FigureHeight. The figure is its box on the 1024 portrait
-            // fitted inside 640 (Art.FigureSize, GG-T352), so a creature smaller than that is drawn that much smaller
-            // (POL-H1) and a 234-px slime isn't stretched to a person's height.
-            if (fig != null)
-            {
-                float k = FigureHeight / PersonCanvas;
-                var size = Art.FigureSize(s.Portrait);
-                float h = Mathf.Min(size.y, PersonCanvas) * k;
-                // Never drawn above its own pixels (POL-H4, GG-T437): a ~1000-px figure at 1200 blurred on the largest
-                // stage, so a figure stops at its native height and keeps its aspect.
-                float cap = Art.FigureNativeHeight(s.Portrait);
-                if (h > cap) k *= cap / h;
-                s.Art.style.height = Mathf.Min(size.y, PersonCanvas) * k;
-                s.Art.style.width = size.x * k;
-            }
+            s.HasTile = portrait != null || Keeper(speaker);
+            if (s.Tile == null) return;
+            if (sameSpeaker && was != null && portrait != null && was != portrait && s.Shown > 0f) CrossFade(s.Tile, was);
+            Ui.PortraitThumb(s.Tile, portrait, true, thumbOnly: true);
+            s.Emblem.style.display = portrait == null && s.HasTile ? DisplayStyle.Flex : DisplayStyle.None;
             s.NameLabel.text = name ?? "";
             s.Plate.style.display = string.IsNullOrEmpty(name) ? DisplayStyle.None : DisplayStyle.Flex;
         }
+
+        /// <summary>The old expression <paramref name="was"/> laid over the tile and faded out over the new one.</summary>
+        private void CrossFade(VisualElement tile, string was)
+        {
+            var ghost = new VisualElement { pickingMode = PickingMode.Ignore };
+            ghost.style.position = Position.Absolute;
+            ghost.style.left = ghost.style.right = ghost.style.top = ghost.style.bottom = Space.S0;
+            tile.Add(ghost);
+            Ui.PortraitThumb(ghost, was, true, thumbOnly: true);
+            App.StartCoroutine(FadeOutGhost(ghost));
+        }
+
+        private static IEnumerator FadeOutGhost(VisualElement ghost)
+        {
+            yield return Tween.Run(Timing.Quick, k => ghost.style.opacity = 1f - k);
+            ghost.RemoveFromHierarchy();
+        }
+
+        /// <summary>The portrait id a tile draws: one with a baked thumbnail, else null. A conversation never loads a full
+        /// portrait (R9, DESIGN_SYSTEM §3.2).</summary>
+        private static string TileArt(string id) => HasPortrait(id) && Art.Thumb(id) != null ? id : null;
+
+        /// <summary>A caravan keeper speaking as itself (a classless speaker named for a Camp NPC; dialogues call the
+        /// Blacksmith "smith"): with no thumbnail yet its tile shows the station emblem, as the vendor menu does (§3.1).</summary>
+        private bool Keeper(string speakerId) =>
+            (speakerId == "smith" || CampNpcs.All.Contains(speakerId)) && run.Def.Speakers.FirstOrDefault(x => x?.Id == speakerId)?.Class == null;
 
         private bool Typing => typing != null && typed < typingText.Length;
 
@@ -355,24 +394,29 @@ namespace GridGame.App
             ShowLine(line);
         }
 
-        /// <summary>Hands the line's speaker a side and lights it: the talker's plate and portrait come up, the
-        /// other side's go down.</summary>
+        /// <summary>Hands the line's speaker a side and lights it: the talker's plate and tile come up, the other side's
+        /// go down. The tile is the last speaker's other than the Commander's: a Commander line leaves it where it is,
+        /// dimmed, and a speaker with no art takes it away so the line has the box's full width.</summary>
         private void Speak(DialogueLine line)
         {
             int side = SideFor(line);
             var s = sides[side];
             string speaker = line.SpeakerId ?? "";
-            string portrait = HasPortrait(line.Portrait) ? line.Portrait : null;
-            bool same = s.Pending ? s.PendingSpeaker == speaker : s.Speaker == speaker;
-            if (!same || (s.Pending ? s.PendingPortrait : s.Portrait) != portrait)
+            string portrait = TileArt(line.Portrait);
+            if ((s.Pending ? s.PendingSpeaker : s.Speaker) != speaker)
             {
                 if (s.Speaker == null || s.Present <= 0f) { s.Pending = false; Occupy(s, speaker, portrait, line.Name); }
                 else { s.Pending = true; s.PendingSpeaker = speaker; s.PendingPortrait = portrait; s.PendingName = line.Name; }
             }
+            else if ((s.Pending ? s.PendingPortrait : s.Portrait) != portrait)
+            {
+                if (s.Pending) s.PendingPortrait = portrait;
+                else Occupy(s, speaker, portrait, line.Name);
+            }
+            if (!line.Commander) tileSide = portrait != null || Keeper(speaker) ? side : -1;
             s.PresentTarget = 1f;
             s.LitTarget = 1f;
             sides[1 - side].LitTarget = 0f;
-            if (talking != side) s.Art?.BringToFront();
             talking = side;
         }
 
@@ -387,11 +431,12 @@ namespace GridGame.App
         }
 
         /// <summary>The side a speaker stands on: theirs if they already have one, else a free one, else (a third
-        /// speaker) the side of whoever is not talking right now, so the one who just spoke stays put. GG-T1576: in a
-        /// dialogue with a Commander speaker, the Commander stands left and everyone else right.</summary>
+        /// speaker) the side of whoever is not talking right now, so the one who just spoke stays put. In a dialogue with
+        /// a Commander speaker, the Commander takes the right and everyone else the left, so the face reads first and the
+        /// player's words sit where a phone puts a reply (§3.2, flipping GG-T1576).</summary>
         private int SideFor(DialogueLine line)
         {
-            if (CommanderSpeaker != null) return line.Commander ? 0 : 1;
+            if (CommanderSpeaker != null) return line.Commander ? 1 : 0;
             string speakerId = line.SpeakerId ?? "";
             for (int i = 0; i < 2; i++)
                 if ((sides[i].Pending ? sides[i].PendingSpeaker : sides[i].Speaker) == speakerId) return i;
@@ -401,14 +446,15 @@ namespace GridGame.App
         }
 
         /// <summary>True when there is portrait art for class <paramref name="id"/> (a speaker's class, or the class an NPC
-        /// speaker's <c>Portrait</c> borrows, GG-T557). Dialogue always shows it whole (GG-T225).</summary>
+        /// speaker's <c>Portrait</c> borrows, GG-T557). Dialogue shows its baked thumbnail as a tile (§3.2).</summary>
         internal static bool HasPortrait(string id) => !string.IsNullOrEmpty(id) && !id.StartsWith("$") && Art.HasPortrait(id);
 
         /// <summary>The dialogue's Commander speaker (GG-T1576), or null when the player doesn't speak in it.</summary>
         private DialogueSpeaker CommanderSpeaker => run.Def.Speakers.FirstOrDefault(x => x?.Class == Commander.Token);
 
         /// <summary>The line has fully typed out: offer its choices, or a Next button. GG-T1576: choices are the
-        /// Commander's lines, so in a dialogue with a Commander speaker their side lights (stepping on if not there yet).</summary>
+        /// Commander's lines, so in a dialogue with a Commander speaker their side lights (stepping on if not there yet);
+        /// either way the tile dims while the choices show (§3.2).</summary>
         private void LineDone()
         {
             if (typing != null) typing.text = typingText;
@@ -421,6 +467,7 @@ namespace GridGame.App
                     var (name, portrait) = run.Resolve(commander);
                     Speak(new DialogueLine { SpeakerId = commander.Id, Name = name, Portrait = portrait, Commander = true });
                 }
+                else if (tileSide >= 0) sides[tileSide].LitTarget = 0f;
                 var choices = run.Choices;
                 for (int i = 0; i < choices.Count; i++)
                 {
@@ -658,7 +705,7 @@ namespace GridGame.App
                 var row = Ui.MenuRow(name, value, open, list, null, topic != null || own.Count > 0);
                 // GG-T748: every partner leads with its kind icon (BIBLE §26.7). An NPC: the thumbnail of the topic's first
                 // speaker with art (GG-T225), else the bust emblem; a hero: its baked thumbnail (§12.1.1, GG-T720). The whole
-                // figure stands only in the conversation itself.
+                // figure shows only when a thumbnail is tapped (R9).
                 var icon = npc ? row.KindIcon(RowKind.Npc, topic?.Speakers.Select(sp => sp.Portrait ?? sp.Class).FirstOrDefault(DialogueScreen.HasPortrait))
                     : row.KindIcon(RowKind.Hero, DialogueScreen.HasPortrait(who) ? who : null);
                 row.name = "talk-" + (npc ? npcId : who);
