@@ -35,8 +35,8 @@ namespace Convergence.EditorTools
             UnityEngine.Debug.Log($"[Cloud] iCloud key-value storage entitlement added ({Path.GetFileName(file)})");
         }
 
-        /// <summary>GG-T2195: the home-screen name is the series name, not productName (which stays "GridGame"; on
-        /// Windows it names the save folder). Writes CFBundleDisplayName into the exported Info.plist.</summary>
+        /// <summary>GG-T2195: the home-screen name is the series name, set explicitly rather than left to
+        /// productName. Writes CFBundleDisplayName into the exported Info.plist.</summary>
         [PostProcessBuild(101)]
         public static void SetDisplayName(BuildTarget target, string pathToBuiltProject)
         {

@@ -59,8 +59,8 @@ namespace Convergence.EditorTools
         }
 
         /// <summary>
-        /// GG-T2195: the launcher label is the series name (<see cref="Convergence.App.GameApp.Series"/>), not productName,
-        /// which stays "GridGame" because on Windows it names the save folder. Rewrites app_name in the launcher and
+        /// GG-T2195: the launcher label is the series name (<see cref="Convergence.App.GameApp.Series"/>), set explicitly
+        /// rather than left to productName. Rewrites app_name in the launcher and
         /// unityLibrary modules' res/values/strings.xml, whichever exist.
         /// </summary>
         public static void ApplyAndroidLabel(string libraryPath)

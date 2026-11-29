@@ -18,8 +18,8 @@ pulling the latest from Prose first.
 
 ## Product name (GG-T2195)
 
-The shipping title is **Convergence: Fall of Somnolith** ("Convergence" is the series name). "GridGame" is the internal
-codename, and for now it is still Unity's `productName`. Where each name shows:
+The shipping title is **Convergence: Fall of Somnolith** ("Convergence" is the series name). Unity's `productName` is
+"Convergence" too (GG-T2249; "GridGame" was the internal codename). Where each name shows:
 
 | Where | Shows | Set by |
 |---|---|---|
@@ -27,25 +27,23 @@ codename, and for now it is still Unity's `productName`. Where each name shows:
 | Title screen, credits, About | CONVERGENCE wordmark over "Fall of Somnolith"; the full title in credits and About | `GameApp.Series` / `Subtitle` / `Title` |
 | Android launcher label | Convergence | `ConvergenceBuild.ApplyAndroidLabel` rewrites `app_name` in the generated Gradle project |
 | iOS home-screen name | Convergence | `ICloudEntitlements.SetDisplayName` writes `CFBundleDisplayName` into the exported Info.plist |
-| Windows window title, WebGL page title | GridGame | `productName` (dev/test targets only) |
-| Windows exe, `.aab`/`.apk` file names | GridGame | the build paths above, not `productName` |
+| Windows window title, iOS `CFBundleName` | Convergence | `productName` |
+| Windows exe, `.aab`/`.apk` file names | GridGame | the build paths above, not `productName` (GG-T2269 renames them) |
 
-Why `productName` was not changed: on Windows it is half of the data folder and the PlayerPrefs key
-(`%USERPROFILE%\AppData\LocalLow\MindAttic\GridGame` holds `Profiles/`, `Telemetry/`, `Diagnostics/`, `feedback/`;
-`HKCU\Software\MindAttic\GridGame` holds the dev-options prefs), and the harness tools read that path. Renaming it would
-orphan every Windows save and break those tools. On Android (`/Android/data/com.mindattic.gridgame/files`, prefs keyed by
-package) and iOS (the app sandbox, keyed by bundle id) the data location does not depend on `productName`, so the phones
-lose nothing either way. A colon is also a poor fit for `productName`: Windows forbids it in folder names and Unity uses
-`productName` for the LocalLow folder, so the full title could never be the value there; it would be "Convergence".
+`productName` has no subtitle because on Windows it is half of the data folder and the PlayerPrefs key, and Windows
+forbids a colon in folder names: `%USERPROFILE%\AppData\LocalLow\MindAttic\Convergence` holds `Profiles/`, `Telemetry/`,
+`Diagnostics/`, `feedback/`, and `HKCU\Software\MindAttic\Convergence` holds the dev-options prefs. On Android
+(`/Android/data/com.mindattic.gridgame/files`, prefs keyed by package) and iOS (the app sandbox, keyed by bundle id) the
+data location does not depend on `productName`. The Android package id and iOS bundle id must stay as they are, or the
+stores treat it as a different app and phone saves are lost.
 
-The copy is in place for when the codename overhaul renames `productName` (GG-T2249): on the first Windows launch under
-the new name, `ProductRenameMigration` (Meta, called from `GameApp.OpenProfiles`, GG-T2248) copies the four folders from
-`LocalLow\MindAttic\GridGame` when the new folder has no profiles (Profiles through a staging folder, each file checked;
-files already in the new folder kept; the old folder never changed), copies the dev-options prefs from
-`HKCU\Software\MindAttic\GridGame`, logs what it copied and writes `migrated-from-GridGame.txt` so it runs once.
-`tools/import_feedback.py` reads `LocalLow\MindAttic\Convergence\feedback`, falling back to the GridGame folder. The rename
-still has to update the paths in AGENTS.md, docs/FRESH_PLAYER_RUN.md and docs/RELEASE_SCOPE.md. The Android package id
-and iOS bundle id must stay as they are, or the stores treat it as a different app and phone saves are lost.
+Until GG-T2249 the Windows folder and key were `LocalLow\MindAttic\GridGame` and `HKCU\Software\MindAttic\GridGame`. On the
+first Windows launch as Convergence, `ProductRenameMigration` (Meta, called from `GameApp.OpenProfiles`, GG-T2248) copies
+the four folders from the GridGame folder when the Convergence folder has no profiles (Profiles through a staging folder,
+each file checked; files already in the new folder kept; the old folder never changed), copies the dev-options prefs from
+the old key, logs what it copied (`[Profiles] copied N files from ...`) and writes `migrated-from-GridGame.txt` so it runs
+once. `tools/import_feedback.py` reads `LocalLow\MindAttic\Convergence\feedback`, falling back to the GridGame folder.
+Unity's own crash reports likewise move from `%TEMP%\MindAttic\GridGame\Crashes` to `%TEMP%\MindAttic\Convergence\Crashes`.
 
 ## Android (Google Play)
 
