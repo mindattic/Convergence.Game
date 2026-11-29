@@ -23,8 +23,7 @@ namespace GridGame.App
         public const int Seed = 1337;
 
         public static readonly Color ManaBlue = Palette.OrbLit;
-        /// <summary>The base texture's average colour (104, 92, 132) x 0.5.</summary>
-        public static readonly Color RockColor = Palette.ManaRock;
+        public static readonly Color RockColor = Palette.ManalithRock;
 
         private static readonly Vector3 StartEuler = new Vector3(15f, 0f, 25f);
         private static readonly Vector3 TumbleRate = new Vector3(3f, 7f, 1.7f); // deg/s about local X, Y, Z
@@ -123,7 +122,7 @@ namespace GridGame.App
             cam.farClipPlane = dist + 5f;
             cam.cullingMask = 1 << Layer;
             cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = new Color(0f, 0f, 0f, 0f);
+            cam.backgroundColor = Palette.Clear;
             cam.allowHDR = true;
             cam.allowMSAA = true;
             cam.depth = -60;
@@ -370,7 +369,7 @@ namespace GridGame.App
             Debug.Log($"[Build] Manalith t={rig.t:0.00}s: {rig.debris.particleCount} shards, {rig.chunks.particleCount} chunks, {rig.dust.particleCount} dust alive");
             rig.cam.backgroundColor = background;
             rig.cam.Render();
-            rig.cam.backgroundColor = new Color(0f, 0f, 0f, 0f);
+            rig.cam.backgroundColor = Palette.Clear;
             return rig.rt;
         }
 

@@ -3,7 +3,7 @@ using GridGame.Core.Content;
 
 namespace GridGame.Core.Battle
 {
-    public enum BattlePhase { PlayerInput, Victory, Defeat, Escaped, Retreated }
+    public enum BattlePhase { PlayerInput, Victory, Defeat, Escaped, Retreated, Withdrawn }
 
     public sealed class Trap
     {
@@ -29,6 +29,8 @@ namespace GridGame.Core.Battle
         public List<string> EquippedItemIds = new List<string>();
         /// <summary>Ability bar entries: ability id, or "item:id". Null/empty = empty slot.</summary>
         public List<string> Bar = new List<string>();
+        /// <summary>GG-T1917: the hero's saved Abilities sheet arrangement (<c>HeroSave.Actions</c>); null = the default tree.</summary>
+        public GridGame.Core.Rules.ActionLayout Layout;
         /// <summary>Item id → owned count, used to size bar item stacks.</summary>
         public Dictionary<string, int> ItemCounts = new Dictionary<string, int>();
         public Coord? Start;
@@ -68,8 +70,9 @@ namespace GridGame.Core.Battle
         public int Difficulty = DifficultyTable.Neutral;
         /// <summary>The turn mode (§2.13, GG-T767): who on the party may act, and when. Default <see cref="TurnMode.PartyWindow"/>.</summary>
         public TurnMode TurnMode = TurnMode.PartyWindow;
-        /// <summary>Orbs carried over from the previous battle of an expedition (§22.5).</summary>
-        public int StartOrbs;
+        /// <summary>Points granted to the party mana pool before wave 1 (§3.1.0): mana carried on the road, Mana Casks and
+        /// Well Rested; past <see cref="BattleConfig.PartyManaCapacity"/> they are lost.</summary>
+        public int StartMana;
         /// <summary>Guest classes that must not appear (already recruited, or — only with permadeath on — lost).</summary>
         public HashSet<string> ExcludedGuests = new HashSet<string>();
         /// <summary>Permadeath for this battle — set only from the meta layer's single rule (<c>Permadeath.Enabled</c>,
@@ -131,6 +134,9 @@ namespace GridGame.Core.Battle
         /// <summary>GG-T1111 (§2.13.3): hero turns taken — bumped when the active hero's action lands under
         /// <c>TurnRules.HeroesOnTimeline</c> (a winning action included); 0 in every other mode. Display only.</summary>
         public int HeroTurns;
+        /// <summary>GG-T2070: blows that clanged off an unyielding plate's front for 0, toward a stage's
+        /// <see cref="WithdrawDef.AfterPlateClangs"/>.</summary>
+        public int PlateClangs;
         /// <summary>Banked gold paid out mid-battle (a recruitable's PayGold, GG-T132): the meta layer deducts it whatever the outcome.</summary>
         public int CoinsSpent;
         /// <summary>§1.2.8 (GG-T849): the best combo this battle (display and stats only).</summary>
@@ -163,7 +169,7 @@ namespace GridGame.Core.Battle
             return new BattleResults
             {
                 Coins = Coins, Xp = Xp, ActionsTaken = ActionsTaken, TicksElapsed = TicksElapsed, CoinsSpent = CoinsSpent,
-                TurnsEnded = TurnsEnded, ActionsAtTurnEnd = ActionsAtTurnEnd, Rounds = Rounds, HeroTurns = HeroTurns,
+                TurnsEnded = TurnsEnded, ActionsAtTurnEnd = ActionsAtTurnEnd, Rounds = Rounds, HeroTurns = HeroTurns, PlateClangs = PlateClangs,
                 BestComboRank = BestComboRank, BestComboScore = BestComboScore,
                 ComboAttackerPoints = new Dictionary<string, int>(ComboAttackerPoints),
                 ComboSupporterPoints = new Dictionary<string, int>(ComboSupporterPoints),
@@ -303,9 +309,9 @@ namespace GridGame.Core.Battle
         /// <summary>Free for a new board item to appear (a pickup drop, the Power Amplifier): walkable, nobody standing
         /// there, no trap, and no other item (§1.1.3, GG-T129). Every item placement goes through this one check.</summary>
         public bool FreeForItem(Coord c) => Walkable(c) && UnitAt(c) == null && TrapAt(c) == null && ItemFree(c);
-        /// <summary>Per-spell mana meters (§3.1.0, GG-LAW-6): hero unit id → points per bar slot, 0..Cost x
-        /// <see cref="BattleConfig.ManaPointsPerOrb"/>. Only Spell slots carry a meter; a missing entry reads 0.</summary>
-        public Dictionary<int, int[]> SpellMana = new Dictionary<int, int[]>();
+        /// <summary>The party mana pool (§3.1.0, GG-LAW-6): one integer of points, 0..<see cref="BattleConfig.PartyManaCapacity"/>,
+        /// belonging to the party rather than a hero or a spell.</summary>
+        public int PartyMana;
         public int Wave;
         /// <summary>Delayed mid-wave spawns (§14.8) queued by <c>SpawnWave</c>, resolved as the clock reaches their trigger tick.</summary>
         public List<PendingSpawn> PendingSpawns = new List<PendingSpawn>();
@@ -416,8 +422,8 @@ namespace GridGame.Core.Battle
             return null;
         }
 
-        /// <summary>The spell in <paramref name="slot"/> of <paramref name="h"/>'s bar when it carries a meter (an unlocked
-        /// Spell slot with a cost), else null (§3.1.0).</summary>
+        /// <summary>The spell in <paramref name="slot"/> of <paramref name="h"/>'s bar when it costs mana (an unlocked Spell
+        /// slot with a cost), else null (§3.1.0).</summary>
         public AbilityDef MeteredSpell(Unit h, int slot)
         {
             if (h == null || slot < 0 || slot >= h.Bar.Count || slot >= h.UnlockedSlots) return null;
@@ -427,51 +433,23 @@ namespace GridGame.Core.Battle
             return a != null && a.Kind == AbilityKind.Spell && a.Cost > 0 ? a : null;
         }
 
-        /// <summary>Points that fill the slot's meter: the spell's cost x <see cref="BattleConfig.ManaPointsPerOrb"/>; 0 with no meter.</summary>
-        public int ManaFull(Unit h, int slot)
+        /// <summary>The slot's price from the party pool: the spell's cost x <see cref="BattleConfig.ManaPointsPerOrb"/>; 0
+        /// for a slot that isn't a costed spell.</summary>
+        public int SpellPrice(Unit h, int slot)
         {
             var a = MeteredSpell(h, slot);
             return a == null ? 0 : a.Cost * BattleConfig.ManaPointsPerOrb;
         }
 
-        public int ManaIn(int heroId, int slot) =>
-            slot >= 0 && SpellMana.TryGetValue(heroId, out var m) && slot < m.Length ? m[slot] : 0;
+        /// <summary>The slot's spell can be paid: the pool holds at least its price (§3.1.0).</summary>
+        public bool SpellReady(Unit h, int slot) => PartyMana >= SpellPrice(h, slot);
 
-        public void SetMana(int heroId, int slot, int points)
-        {
-            if (slot < 0 || slot >= BattleRunner.MaxSlots) return;
-            if (!SpellMana.TryGetValue(heroId, out var m)) SpellMana[heroId] = m = new int[BattleRunner.MaxSlots];
-            m[slot] = System.Math.Max(0, points);
-        }
+        /// <summary>The pool is at capacity: earning stops (§3.1.0).</summary>
+        public bool PartyManaFull => PartyMana >= BattleConfig.PartyManaCapacity;
 
-        /// <summary>The slot's spell can be paid: its meter is full, or the slot carries no meter (§3.1.0).</summary>
-        public bool SpellReady(Unit h, int slot)
-        {
-            int full = ManaFull(h, slot);
-            return full <= 0 || ManaIn(h.Id, slot) >= full;
-        }
-
-        /// <summary>Full meters and all meters of the living heroes, in party then slot order (§3.1.0 fullness damping).</summary>
-        public void CountMeters(out int full, out int total)
-        {
-            full = 0; total = 0;
-            foreach (var u in Units)
-            {
-                if (!u.IsHero || !u.Alive) continue;
-                for (int i = 0; i < u.Bar.Count; i++)
-                {
-                    int f = ManaFull(u, i);
-                    if (f <= 0) continue;
-                    total++;
-                    if (ManaIn(u.Id, i) >= f) full++;
-                }
-            }
-        }
-
-        public int ReadySpellCount { get { CountMeters(out int full, out _); return full; } }
-
-        /// <summary>Every meter of every living hero is full (or there are none): earning stops (§3.1.0).</summary>
-        public bool AllSpellsFull { get { CountMeters(out int full, out int total); return full >= total; } }
+        /// <summary>Sets the pool, clamped to 0..capacity.</summary>
+        public void SetPartyMana(int points) =>
+            PartyMana = System.Math.Max(0, System.Math.Min(BattleConfig.PartyManaCapacity, points));
 
         public BattleState Clone()
         {
@@ -490,8 +468,6 @@ namespace GridGame.Core.Battle
             s.PendingSpawns = new List<PendingSpawn>(PendingSpawns.Count);
             foreach (var p in PendingSpawns) s.PendingSpawns.Add(p.Clone());
             s.Bounties = Bounties.ConvertAll(b => b.Clone());
-            s.SpellMana = new Dictionary<int, int[]>(SpellMana.Count);
-            foreach (var kv in SpellMana) s.SpellMana[kv.Key] = (int[])kv.Value.Clone();
             s.Results = Results.Clone();
             s.Combo = Combo.Clone();
             s.Tempo = new List<TempoEffect>(Tempo.Count);

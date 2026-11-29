@@ -31,7 +31,7 @@ namespace GridGame.App
             var all = C.QuestOrder;
             Section("Ready to hand in!", all.Where(q => Quests.State(C, S, q) == QuestState.Ready), (q, card) =>
             {
-                var b = RowIcon.IconButton("Hand in", RowKind.Quest, () => TurnIn(q), "btn--primary btn--small", card);
+                var b = RowIcon.IconButton("Hand in", RowKind.Quest, () => TurnIn(q), "btn--primary btn--small", card, confirmTap: true);
                 b.name = "quest-turnin-" + q.Id;
             });
             Section("Under way", all.Where(q => Quests.State(C, S, q) == QuestState.Active), (q, card) =>
@@ -39,7 +39,7 @@ namespace GridGame.App
             var heard = Quests.Heard(C, S);
             Section("Heard of", heard, (q, card) =>
             {
-                var b = RowIcon.IconButton("Accept", RowKind.Quest, () => Accept(q), "btn--small", card);
+                var b = RowIcon.IconButton("Accept", RowKind.Quest, () => Accept(q), "btn--small", card, confirmTap: true);
                 b.name = "quest-accept-" + q.Id;
             });
             Section("Ask around", all.Where(q => Quests.State(C, S, q) == QuestState.Available && !heard.Contains(q)), null);
@@ -50,20 +50,77 @@ namespace GridGame.App
         private void Card(QuestDef q, VisualElement parent, System.Action<QuestDef, VisualElement> extra)
         {
             var st = Quests.State(C, S, q);
-            var card = Ui.Card(parent, ThumbFor(q), q.Name, out var col, "quest-" + q.Id);
+            var thumb = GiverPortrait(q) ?? ThumbFor(q);
+            var card = Ui.Card(parent, thumb, q.Name, out var col, "quest-" + q.Id);
+            if (thumb == null)
+            {
+                var icon = card.KindIcon(RowKind.Quest);
+                icon.style.width = icon.style.height = Kit.Thumb;
+            }
             string theme = C.Campaign.Themes.FirstOrDefault(t => t.Id == q.Theme)?.Name;
             Ui.Caption($"{q.Giver}{(theme != null ? " · " + theme : "")}", col, "dim");
             var chain = Quests.ChainLine(C, S, q); // GG-T434: the chain's steps
             if (chain != null) Ui.Para(chain, col, "gold");
-            if (st == QuestState.Available && !Quests.Heard(C, S).Contains(q))
+            bool asking = st == QuestState.Available && !Quests.Heard(C, S).Contains(q);
+            bool canTalk = CanTalk(q);
+            if (asking)
+                Ui.Para(q.Giver == "Party" ? "One of your companions has something on their mind. Talk to the party."
+                    : canTalk ? $"The {q.Giver} has something on their mind. Talk to them."
+                    : $"The {q.Giver} has something on their mind, but you haven't met them yet. Clear more stages to meet them.", col);
+            else
             {
-                Ui.Para(q.Giver == "Party" ? "One of your companions has something on their mind. Talk to the party." : $"The {q.Giver} has something on their mind. Talk to them.", col);
-                return;
+                Ui.Para(q.Summary, col);
+                Ui.Para(st == QuestState.Done ? Quests.Describe(C, q) : $"{Quests.Describe(C, q)}  {Quests.Progress(S, q)}/{Quests.Goal(q)}", col, st == QuestState.Ready ? "good" : "gold");
+                Ui.Para("Reward: " + Quests.RewardText(C, q), col, "dim");
             }
-            Ui.Para(q.Summary, col);
-            Ui.Para(st == QuestState.Done ? Quests.Describe(C, q) : $"{Quests.Describe(C, q)}  {Quests.Progress(S, q)}/{Quests.Goal(q)}", col, st == QuestState.Ready ? "good" : "gold");
-            Ui.Para("Reward: " + Quests.RewardText(C, q), col, "dim");
-            if (extra != null) extra(q, Ui.Actions(col));
+            var actions = Ui.Actions(col);
+            if (canTalk) RowIcon.IconButton("Talk", RowKind.Talk, () => Talk(q), "btn--small", actions).name = "quest-talk-" + q.Id;
+            else
+            {
+                var (label, go) = NextPlace(q, asking);
+                RowIcon.IconButton(label, RowKind.Enter, () => App.Router.Push(go()), "btn--small", actions).name = "quest-next-" + q.Id;
+            }
+            extra?.Invoke(q, actions);
+        }
+
+        /// <summary>Whether the giver is someone to talk to: the party, or an NPC who has joined the caravan.</summary>
+        private bool CanTalk(QuestDef q)
+        {
+            var id = GiverId(q);
+            return System.Array.IndexOf(DialogueDef.Npcs, id) < 0 || DialogueRunner.NpcJoined(S, id);
+        }
+
+        /// <summary>Where a quest moves on when its giver can't be talked to yet: the road to meet them, else the place its
+        /// objective is worked.</summary>
+        private static (string label, System.Func<GameScreen> go) NextPlace(QuestDef q, bool meetGiver)
+        {
+            switch (meetGiver ? QuestObjectiveKind.ClearStage : q.Objective.Kind)
+            {
+                case QuestObjectiveKind.Recruit: return ("To Recruit", () => new SummonScreen());
+                case QuestObjectiveKind.ReachLevel:
+                case QuestObjectiveKind.LearnSkill: return ("To Heroes", () => new HeroScreen());
+                default: return ("To Journey", () => new StageSelectScreen());
+            }
+        }
+
+        private string GiverId(QuestDef q)
+        {
+            var words = (q.Giver ?? "").ToLowerInvariant().Split(' ');
+            return words[words.Length - 1];
+        }
+
+        private string GiverPortrait(QuestDef q)
+        {
+            var id = GiverId(q);
+            return DialogueScreen.HasPortrait(id) ? id : null;
+        }
+
+        /// <summary>Opens the giver's conversation: an NPC's Talk topic, else the Talk list (the party has no one voice).</summary>
+        private void Talk(QuestDef q)
+        {
+            var id = GiverId(q);
+            var topic = System.Array.IndexOf(DialogueDef.Npcs, id) >= 0 ? DialogueRunner.TalkTopic(C, S, ContentLoader.NpcFlagPrefix + id) : null;
+            App.Router.Push(topic != null ? new DialogueScreen(topic, (string)null, (GameScreen)null) : (GameScreen)new TalkScreen());
         }
 
         /// <summary>The portrait a quest card leads with: the foe to defeat (a family's first member), or the hero to

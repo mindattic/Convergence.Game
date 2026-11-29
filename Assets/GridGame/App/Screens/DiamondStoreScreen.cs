@@ -72,19 +72,13 @@ namespace GridGame.App
     /// <see cref="Confirm"/>'s so Android Back cancels them and a navigation clears them.</summary>
     public static class SpendGate
     {
-        private const string VeilName = "confirm-veil";
         private static readonly System.Random Rng = new System.Random();
 
         private static (VisualElement veil, VisualElement window, Action cancel) Veil(string question, string name)
         {
-            var veil = Ui.El("fill veil col center", GameApp.I.Overlay);
-            veil.name = VeilName;
-            veil.pickingMode = PickingMode.Position;
-            var w = Ui.Panel(veil, null, false, name);
-            w.style.width = Length.Percent(76);
-            Ui.Heading(question, w).style.whiteSpace = WhiteSpace.Normal;
+            var w = Ui.Modal(question, null, name, false);
+            var veil = w.parent;
             Action cancel = () => veil.RemoveFromHierarchy();
-            veil.userData = cancel;
             return (veil, w, cancel);
         }
 
@@ -148,8 +142,15 @@ namespace GridGame.App
         private int amount = 100;
         private static readonly int[] Steps = { -100, -10, 10, 100 };
 
-        protected override void BuildBody(VisualElement body)
+        protected override void BuildBody(VisualElement page)
         {
+            // GG-T1974: the balance, exchange and packs scroll; the footer stays under them, above the bottom nav.
+            var scroll = new ScrollView(ScrollViewMode.Vertical);
+            scroll.AddToClassList("list");
+            scroll.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
+            scroll.touchScrollBehavior = ScrollView.TouchScrollBehavior.Clamped;
+            page.Add(scroll);
+            var body = scroll.contentContainer;
             int have = DiamondExchange.Have(S);
             int max = DiamondExchange.MaxBuy(C, S);
             amount = Math.Max(1, amount);
@@ -157,9 +158,7 @@ namespace GridGame.App
             var bal = Ui.Panel(body, null, false, "diamond-balance");
             var head = Ui.El("row", bal);
             head.style.alignItems = Align.Center;
-            // GG-T745 (§26.7): the Diamond's pixel icon, else the Diamond emblem.
-            var icon = Art.ItemIcon(Crafting.DiamondId);
-            var img = head.KindIcon(RowKind.Diamond, icon);
+            var img = head.KindIcon(RowKind.Diamond);
             img.style.width = img.style.height = Size.Icon;
             img.AddToClassList("icon-gap");
             Ui.Heading(ShardText.Of(have), head, "gold").name = "diamond-count";
@@ -202,14 +201,14 @@ namespace GridGame.App
                     var pack = p;
                     var local = store.PriceOf(pack);
                     localized |= local != null;
-                    var value = DiamondStores.InFlight == pack.ProductId ? "Processing…" : local ?? pack.Price;
+                    var value = DiamondStores.InFlight == pack.ProductId ? "Processing" : local ?? pack.Price;
                     var row = Ui.MenuRow(ShardText.ShortOf(pack.Diamonds), value, () => Buy(store, pack), packs, null, open);
-                    row.KindIcon(RowKind.Diamond, icon); // GG-T745
+                    row.KindIcon(RowKind.Diamond);
                     row.name = "diamond-pack-" + pack.Diamonds;
                 }
                 if (store.CanRestore)
                 {
-                    var restore = Ui.MenuRow("Restore purchases", DiamondStores.InFlight == RestoreId ? "Checking…" : "", () => Restore(store), packs, null, open);
+                    var restore = Ui.MenuRow("Restore purchases", DiamondStores.InFlight == RestoreId ? "Checking" : "", () => Restore(store), packs, null, open);
                     restore.KindIcon(RowKind.NewGamePlus); // GG-T754 (§26.7)
                     restore.name = "diamond-restore";
                 }
@@ -217,9 +216,9 @@ namespace GridGame.App
                     : $"A flat rate: every pack is the same price per {ShardText.Short}.", packs);
             }
 
-            var foot = Ui.Footer(body, "diamond-footer");
+            var foot = Ui.Footer(page, "diamond-footer");
             Ui.Name($"{ShardText.ShortOf(amount)} for {Ui.Gold(DiamondExchange.GoldFor(amount))}", foot, "grow");
-            var go = RowIcon.IconButton("Exchange", RowKind.Confirm, Exchange, "btn--primary", foot); // GG-T745
+            var go = RowIcon.IconButton("Exchange", RowKind.Confirm, Exchange, "btn--primary", foot, confirmTap: false); // GG-T745
             go.name = "diamond-exchange";
             Ui.SetEnabled(go, amount <= max);
         }
@@ -250,8 +249,8 @@ namespace GridGame.App
 
         private (string state, string text, string tone) StateLine(IDiamondStore store)
         {
-            if (DiamondStores.InFlight == RestoreId) return ("processing", "Checking your purchases…", "warn");
-            if (DiamondStores.InFlight != null) return ("processing", "Processing your purchase… The store will ask you to confirm. Keep the game open.", "warn");
+            if (DiamondStores.InFlight == RestoreId) return ("processing", "Checking your purchases", "warn");
+            if (DiamondStores.InFlight != null) return ("processing", "Processing your purchase. The store will ask you to confirm. Keep the game open.", "warn");
             if (last != null)
                 switch (last.Kind)
                 {

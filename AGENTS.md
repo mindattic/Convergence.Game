@@ -26,8 +26,13 @@ D:\Projects\MindAttic\GridGame2026 is the frozen design reference — read it, n
 - `Core/Battle/BattleRunner*.cs` — the rules (setup, movement/pincers, abilities, timeline, enemy turns)
 - `Core/Battle/BattleConfig.cs` — every tuning number
 - `Core/Bot/HeroBot.cs` — bot player (soak tests, autoplay, hints); `Meta/CampRoutine.cs` — bot camp manager
-- `App/Battle/BattleScreen*.cs` — HUD, drag input, event playback
-- `App/Screens/*.cs` — title, camp hub, vendors, results; `App/UI/Ui.cs` — widget kit
+- `App/Battle/BattleScreen.<Concern>.cs` — one partial class: HUD, drag input, event playback
+  (`BattleScreen.Playback.<Family>.cs`)
+- `App/Screens/<Area>/<Name>Screen.cs` — one screen per file (FrontDoor, Hub, Camp, Heroes, Items, Summon, Story,
+  Settings); `App/UI/Ui.cs` — widget kit
+- `Meta/` — save and camp services by domain (`Meta/Economy/`, `Meta/Heroes/`, `Meta/Save/`);
+  `Core/Content/Models/` and `Core/Content/Validation/` — content definitions and load-time checks
+- docs/CODE_STYLE.md — 1200-line cap and one screen per file, checked by `python tools/polish_lint.py --size`
 - `App/Automation/AutomationServer.cs` — dev-build HTTP control (tap/drag/screenshot/state/layout)
 - `tools/` — test, build, harness, asset and glyph checks (the art/audio/content authoring scripts and the thumbnail
   framer live in the sibling GridGame.Studio repo, GG-T579)
@@ -39,8 +44,19 @@ pick a preset or write a spec (every field optional; fill each gap yourself), th
 It launches a detached player on a throwaway "Scenario" profile at that device's size and safe area, leaves the window
 open and adds a screenshot to a preview set. Say in one line what was set up. One game instance at a time (--replace).
 - Presets (`tools/scenarios/*.json`): `overworld`, `first-boss`, `final-boss`, `camp-midgame`, `summon`, `caravan`,
-  `skill-hex`, and per region `<theme>-start` / `<theme>-boss` (greenvalley, lanternroad, desert, swamp, cave, still,
+  `skill-hex`, `potion-equipped` (a Healing Potion on the Knight's bar: Abilities > Consumables in battle), `potion-equipped-open-at-consumables` (the same, landed with that sheet open), and per region `<theme>-start` / `<theme>-boss` (greenvalley, lanternroad, desert, swamp, cave, still,
   cityruins, cathedral, bloom, greenvalley2, cityruins2, swamp2, desert2, cave2, morrowsshadow).
 - Spec fields (`Assets/GridGame/App/Dev/Scenario.cs`): `target` (first-boss, boss:N, boss:<class>, final-boss,
   stage:<id>, region:<theme>, screen:<id>, overworld), `party`, `level`, `progress`, `gear`, `caravan`, `gold`, `food`,
-  `onTheRoad`, `carriedOrbs`, `allFeatures`, `settings`, `fullStage`, `realLaunch`.
+  `onTheRoad`, `carriedOrbs`, `allFeatures`, `consumables` (class → item → count, on the bar), `settings`, `fullStage`,
+  `realLaunch`, `open` (a state opened on the landed screen with no taps: `abilities:consumables`,
+  `abilities:spells/fire` by breadcrumb names, `info`; add more in `ScenarioLander.Openers`).
+
+## Owner walkthrough notes
+With Developer options on (`GridGame.App.Dev.DevOptions.Enabled`), the game shows a small Note button in the top-left corner and a
+Note row in the battle pause menu. It captures a screenshot, takes a comment and saves
+`persistentDataPath/feedback/<timestamp>/shot.png` + `note.json` (comment, screen, battle stage/wave/units, build, device, time).
+`python tools/import_feedback.py [--dir <path>] [--dry-run]` files each new note as a GridGame.Unity fix ticket (part-of GG-T1937,
+approved, screenshot attached and linked in a ticket note) and writes `imported.txt` in the folder so it is never filed twice.
+Default folder: `%USERPROFILE%\AppData\LocalLow\MindAttic\GridGameeedback`. From Android:
+`adb pull /sdcard/Android/data/com.mindattic.gridgame/files/feedback ./feedback-android`, then `--dir ./feedback-android`.

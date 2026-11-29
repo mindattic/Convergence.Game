@@ -1,0 +1,36 @@
+{
+ "long": [
+  "Assets/GridGame/App/Battle/BoardView.cs",
+  "Assets/GridGame/App/UI/Ui.cs",
+  "Assets/GridGame/Core/Battle/BattleRunner.cs",
+  "Assets/GridGame/Core/Bot/HeroBot.cs"
+ ],
+ "shared": {
+  "Assets/GridGame/App/Screens/AboutScreen.cs": [
+   "AboutScreen",
+   "ThirdPartyNoticesScreen"
+  ],
+  "Assets/GridGame/App/Screens/DialogueScreen.cs": [
+   "DialogueScreen",
+   "TalkScreen"
+  ],
+  "Assets/GridGame/App/Screens/HeroScreen.cs": [
+   "AbilitiesScreen",
+   "EquipScreen",
+   "HeroScreen",
+   "PartyScreen",
+   "SkillTreeScreen",
+   "StatusScreen"
+  ],
+  "Assets/GridGame/App/Screens/MercenaryScreens.cs": [
+   "MercenaryRenewalScreen",
+   "MercenaryScreen"
+  ],
+  "Assets/GridGame/App/Screens/ProfileScreens.cs": [
+   "ProfileNameScreen",
+   "ProfileSelectScreen",
+   "SaveExportScreen",
+   "SaveImportScreen"
+  ]
+ }
+}

@@ -44,11 +44,11 @@ namespace GridGame.Meta
             Caravan = "caravan", Talk = "talk", Quests = "quests", Bounties = "bounties", Bestiary = "bestiary",
             Codex = "codex", Settings = "settings", NewGamePlus = "newgameplus", Quit = "quit";
 
-        /// <summary>GG-T1786: the Rest row's value: "Make camp" on the road, else the Food on hand, and "no meal" when it
+        /// <summary>GG-T1786: the Rest row's value: "Set up camp" on the road, else the Food on hand, and "no meal" when it
         /// can't feed the party tonight (rest still heals; only Well Rested needs the meal).</summary>
         public static string RestValue(SaveData s)
         {
-            if (TravelRules.OnTheRoad(s)) return "Make camp";
+            if (TravelRules.OnTheRoad(s)) return "Set up camp";
             int food = s.World?.Food ?? 0;
             bool fed = s.World != null && (s.World.AteMeal || food >= GridGame.Core.World.CampRest.MealCost(s.Party.Count));
             return fed ? $"{food} Food" : $"{food} Food · no meal";
@@ -66,7 +66,7 @@ namespace GridGame.Meta
             void Keeper(string id, string label, CampGroup group, string npc) =>
                 Add(id, label, group, CampUnlocks.NpcOpen(s, npc), CampUnlocks.JoinHint(c, npc), npc: npc);
 
-            Add(Campaign, "Adventure", CampGroup.Campaign, value: $"Stage {Math.Min(s.HighestClearedStage + 2, c.CampaignStages().Count)}");
+            Add(Campaign, "Journey", CampGroup.Campaign, value: $"Stage {Math.Min(s.HighestClearedStage + 2, c.CampaignStages().Count)}");
             if (Features.Crucible)
             {
                 if (CampUnlocks.CrucibleOpen(s))
@@ -84,7 +84,7 @@ namespace GridGame.Meta
             if (CampUnlocks.NpcOpen(s, CampNpcs.Innkeeper))
             {
                 // GG-T1786: the Inn row is camp rest (CampRestService), free: the party eats a meal from Food if it can and
-                // sleeps to morning. On the road it reads "Make camp" (resting makes camp first); the respec waits for camp.
+                // sleeps to morning. On the road it reads "Set up camp" (resting makes camp first); the respec waits for camp.
                 bool camped = !TravelRules.OnTheRoad(s);
                 bool hurt = s.Roster.Any(h => GridGame.Meta.Inn.MissingHp(c, s, h) > 0);
                 Add(Inn, "Rest", CampGroup.Heroes, value: RestValue(s), badge: hurt, npc: CampNpcs.Innkeeper);
@@ -118,7 +118,7 @@ namespace GridGame.Meta
             if (Features.Bounties)
                 Add(Bounties, "Bounties", CampGroup.Journal, CampUnlocks.BountiesOpen(s), CampUnlocks.MilestoneHint(c, CampUnlocks.BountiesAfter),
                     s.Bounty.Slain.Count > 0 ? $"☠ {s.Bounty.Slain.Count} to collect" : s.Bounty.Taken.Count > 0 ? $"Hunting {s.Bounty.Taken.Count}" : "", s.Bounty.Slain.Count > 0);
-            Add(Mercenaries, "Mercenaries", CampGroup.Journal, GridGame.Meta.Mercenaries.Open(s), CampUnlocks.MilestoneHint(c, CampUnlocks.BountiesAfter),
+            Add(Mercenaries, "Mercenaries", CampGroup.Summon, GridGame.Meta.Mercenaries.Open(s), CampUnlocks.MilestoneHint(c, CampUnlocks.BountiesAfter),
                 s.Mercenaries.Contracts.Count > 0 ? $"{s.Mercenaries.Contracts.Count} hired" : "");
             int newTalks = DialogueRunner.NewTalkCount(c, s);
             Add(Talk, "Talk", CampGroup.Journal, value: newTalks > 0 ? $"{newTalks} new" : "", badge: newTalks > 0);

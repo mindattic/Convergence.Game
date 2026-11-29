@@ -147,7 +147,7 @@ namespace GridGame.Tests
         {
             var b = new SetBonusDef { Pieces = 5, Stats = new Stats { Strength = 3 }, Resistances = { [DamageType.Fire] = 0.6f }, PincerDamageBonus = 0.1f, RegenPerTurn = 2, BattleStartManaOrbs = 1, StartsProtected = true };
             var text = ArmorSets.Describe(b);
-            foreach (var part in new[] { "STR +3", "Fire ×0.6", "Pincer +10%", "Regen 2/turn", "+100 mana to every spell at battle start", "Starts battles Protected" })
+            foreach (var part in new[] { "STR +3", "Fire ×0.6", "Pincer +10%", "Regen 2/turn", "+100 mana at battle start", "Starts battles Protected" })
                 Assert.That(text, Does.Contain(part));
         }
 
@@ -194,11 +194,9 @@ namespace GridGame.Tests
             var db = WithSet(new SetBonusDef { Pieces = 5, BattleStartManaOrbs = 2, StartsProtected = true });
             var bare = BattleWith(db);
             var s = BattleWith(db, Pieces(5));
-            var kb = Hero(bare, "knight");
-            var ks = Hero(s, "knight");
             Assert.That(Hero(s, "knight").HasBuff("protection"), Is.True);
             Assert.That(Hero(bare, "knight").HasBuff("protection"), Is.False);
-            Assert.That(s.ManaIn(ks.Id, 0), Is.EqualTo(System.Math.Min(s.ManaFull(ks, 0), bare.ManaIn(kb.Id, 0) + 2 * BattleConfig.ManaPointsPerOrb)));
+            Assert.That(ManaIn(s), Is.EqualTo(System.Math.Min(BattleConfig.PartyManaCapacity, ManaIn(bare) + 2 * BattleConfig.ManaPointsPerOrb)));
         }
 
         [Test]

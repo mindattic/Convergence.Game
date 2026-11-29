@@ -3,24 +3,24 @@
     "Id": "mana_casks",
     "Name": "Mana Casks",
     "Icon": "mat_essence_spark",
-    "Description": "Every battle starts with every spell's mana bar partly filled.",
+    "Description": "Every battle starts with mana already in the party bar.",
     "Crew": "Brannoc",
     "CrewRole": "cask-keeper",
     "Levels": [
       {
         "Cost": 400,
-        "Value": 1,
-        "Text": "+100 mana to every spell each battle"
+        "Value": 100,
+        "Text": "+100 mana each battle"
       },
       {
         "Cost": 900,
-        "Value": 2,
-        "Text": "+200 mana to every spell each battle"
+        "Value": 200,
+        "Text": "+200 mana each battle"
       },
       {
         "Cost": 1800,
-        "Value": 3,
-        "Text": "+300 mana to every spell each battle"
+        "Value": 300,
+        "Text": "+300 mana each battle"
       }
     ]
   },
@@ -100,7 +100,7 @@
       {
         "Cost": 300,
         "Value": 1,
-        "Text": "Adventure shows each battle's foes"
+        "Text": "Journey shows each battle's foes"
       }
     ]
   },

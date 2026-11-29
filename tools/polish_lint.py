@@ -5,6 +5,8 @@ per-site text-fit checks, random durations, hand-written easing curves and off-t
     python tools/polish_lint.py            # table
     python tools/polish_lint.py --json     # machine-readable, read by tools/polish.py
     python tools/polish_lint.py --hits     # every POL-K hit, one line each (screen, file:line, what)
+    python tools/polish_lint.py --size     # POL-S1 offenders; exit 1 on any not in tools/size_baseline.json
+    python tools/polish_lint.py --write-size-baseline   # record today's POL-S1 offenders as known
 
 Scores follow POLISH.md section 3: a rule's score is the share of its subjects that pass. For "token" rules the
 subject is each use site (a token use passes, a literal fails); for "never" rules the subject is each file
@@ -14,6 +16,11 @@ The kit rules (GG-T1373, BIBLE §26.7, Ui.cs "the menu kit") read App/Screens on
 with zero hits passes): POL-K1 a screen draws its own page title ("title"/"h1" text, a "header" element) instead of
 Ui.Header; POL-K2 a raw Ui.Window instead of a kit role (Panel, ListPanel, DetailPanel, Footer); POL-K3 a tappable
 (Ui.Button, Ui.MenuRow, new Button) with no KindIcon; POL-K4 an inline style.margin*/padding* set in a screen.
+
+POL-S1 (GG-T2024, docs/CODE_STYLE.md) scores each .cs file under Assets/GridGame and Tests: it fails when the file is
+over 1200 lines or declares two or more screens (concrete GameScreen subclasses). Offenders that predate the rule are
+listed in tools/size_baseline.json and pass; split one and drop its entry there. A shared file passes while its
+screens stay a subset of its baselined set.
 """
 import json
 import os
@@ -27,18 +34,33 @@ USS = os.path.join(ROOT, "Assets", "GridGame", "Resources", "UI", "Theme.uss")
 TOKEN_FILES = {os.path.join(APP, "UI", "Tokens.cs")}
 PALETTE_FILES = {os.path.join(APP, "UI", "WindowThemes.cs")}  # theme definitions: color data, exempt from POL-B1 (GG-T1184)
 SKIP_DIRS = {os.path.join(APP, "Automation")}  # dev-only tooling, never shipped
+# dev-only screens that may keep literals under the token rules (GG-T2135), each with its reason
+DEV_ALLOW = {
+    os.path.join(APP, "Screens", "WindowEditorScreen.cs"): "theme editor: its default stops and frame colours are hex data it edits",
+    os.path.join(APP, "Screens", "BreedGalleryScreen.cs"): "dense review grid of every class x breed at small sizes; never shown to players",
+    os.path.join(APP, "Dev", "DevOptions.cs"): "dev overlay drawn over the game, outside the player's UI",
+}
 
 NUM = r"-?\d+(?:\.\d+)?f?"
 
 # rule -> (kind, literal regexes, token regexes)
 CS_RULES = {
     # a literal size passed to FloatText( or board.Float( is counted by float_size_literals below (GG-T829)
-    "POL-A1": ("token", [rf"\bfontSize\s*=\s*{NUM}\b"], [r"\bTypeScale\.\w+"]),
-    "POL-B1": ("token", [r"\bnew\s+Color32?\s*\(", r"\bColor\.(?:white|black|red|green|blue|yellow|cyan|magenta|gray|grey)\b"],
+    "POL-A1": ("token", [rf"\bfontSize\s*=\s*{NUM}\b"], [r"\bTypeScale\.\w+", r"\bTypeFloor\.\w+"]),
+    # GG-T2135: Color(?:32)?, not Color32?, which only matched "Color3" and so missed every new Color(...); a hex colour in a
+    # string ("#7fd1ff") is a literal colour too
+    "POL-B1": ("token", [r"\bnew\s+Color(?:32)?\s*\(", r"\bColor\.(?:white|black|red|green|blue|yellow|cyan|magenta|gray|grey)\b",
+                         r"\"#[0-9a-fA-F]{3,8}\""],
                [r"\bPalette\.\w+"]),
-    "POL-C1": ("token", [rf"\bstyle\.(?:margin|padding)\w*\s*=\s*{NUM}\b", rf"\bstyle\.(?:width|height|left|right|top|bottom)\s*=\s*{NUM}\b"],
-               [r"\bSpace\.\w+", r"\bSize\.\w+", r"\bFit\.\w+", r"\bLength\.Percent\("]),  # GG-T272 stage-relative units
-    "POL-E1": ("token", [rf"\bTween\.(?:Run|Wait|Move|Fade|Shake|Pop)\(\s*{NUM}\s*[,)]"], [r"\bTiming\.\w+"]),
+    # a corner radius is a literal assigned to a border*Radius, or the radius argument of SetRadius(e, r) / SetBorder(e, r, w, c);
+    # a USS length in a C# string ("12px") is a literal size too (GG-T2135)
+    "POL-C1": ("token", [rf"\bstyle\.(?:margin|padding)\w*\s*=\s*{NUM}\b", rf"\bstyle\.(?:width|height|left|right|top|bottom)\s*=\s*{NUM}\b",
+                         rf"\bborder\w*Radius\s*=\s*{NUM}\b", rf"\bSetRadius\(\s*\w+\s*,\s*{NUM}\s*[)+-]",
+                         rf"\bSetBorder\(\s*\w+\s*,\s*{NUM}\s*,", r"\"[^\"\n]*\b\d+px\b[^\"\n]*\""],
+               [r"\bSpace\.\w+", r"\bSize\.\w+", r"\bFit\.\w+", r"\bLength\.Percent\(", r"\bRadius\.\w+"]),  # GG-T272 stage-relative units
+    # a raw wait is a duration too (GG-T2135)
+    "POL-E1": ("token", [rf"\bTween\.(?:Run|Wait|Move|Fade|Shake|Pop)\(\s*{NUM}\s*[,)]", rf"\bWaitForSeconds(?:Realtime)?\(\s*{NUM}\s*\)"],
+               [r"\bTiming\.\w+"]),
     "POL-E2": ("token", [r"Mathf\.Sin\(\s*\w+\s*\*\s*Mathf\.PI\s*\)", r"\bMathf\.SmoothStep\("], [r"\bEase\.\w+"]),
     "POL-A3": ("never", [r"\bFontStyle\.Bold(?:AndItalic)?\b"], []),
     # A length-gated ternary that actually swaps in a smaller/bigger number (a hand-rolled text-fit hack), not any
@@ -50,7 +72,8 @@ CS_RULES = {
 USS_RULES = {
     "POL-A1": ("token", [r"font-size:\s*\d"], [r"font-size:\s*var\(--type"]),
     "POL-B1": ("token", [r"\brgba?\(", r"#[0-9a-fA-F]{3,8}\b"], [r"var\(--color"]),
-    "POL-C1": ("token", [r"\b(?:margin|padding)[\w-]*:\s*-?\d+px"], [r"\b(?:margin|padding)[\w-]*:\s*var\(--space"]),
+    "POL-C1": ("token", [r"\b(?:margin|padding)[\w-]*:\s*-?\d+px", r"\bborder[\w-]*-radius:\s*\d+px"],
+               [r"\b(?:margin|padding)[\w-]*:\s*var\(--space", r"\bborder[\w-]*-radius:\s*var\(--radius"]),
     "POL-A3": ("never", [r"-unity-font-style:\s*bold"], []),
 }
 CUE = re.compile(r"\bSfx\(\s*\"([^\"]+)\"")
@@ -146,8 +169,8 @@ def lint():
         rel = os.path.relpath(p, ROOT).replace("\\", "/")
         subjects_files.append(rel)
         text = strip_comments(open(p, encoding="utf-8", errors="replace").read())
-        for rule, (_, lits, toks) in CS_RULES.items():
-            if rule == "POL-B1" and p in PALETTE_FILES:
+        for rule, (kind, lits, toks) in CS_RULES.items():
+            if rule == "POL-B1" and p in PALETTE_FILES or kind == "token" and p in DEV_ALLOW:
                 continue
             for rx in lits:
                 n = len(re.findall(rx, text))
@@ -157,7 +180,7 @@ def lint():
                 n = len(re.findall(rx, text))
                 if n:
                     tok[rule][rel] += n
-        n = float_size_literals(text)
+        n = 0 if p in DEV_ALLOW else float_size_literals(text)
         if n:
             lit["POL-A1"][rel] += n
         cues.update(CUE.findall(text))
@@ -192,6 +215,7 @@ def lint():
         }
     out.update(vfx_rules())
     out.update(kit_rules())
+    out.update(size_rules())
     bad = sorted(c for c in cues if not CUE_OK.match(c))
     out["POL-F1"] = {
         "kind": "cue", "checked": len(cues), "failed": len(bad),
@@ -210,8 +234,10 @@ def vfx_rules():
     """POL-E4: every element and status has a vfxstyle.json look, and the battle VFX code has no per-element or
     per-status switch of its own (GG-T253). POL-E5: three tiers that scale count, shake and hit-stop upward, read by the
     hit playback."""
-    models = open(os.path.join(ROOT, "Assets", "GridGame", "Core", "Content", "ContentModels.cs"), encoding="utf-8").read()
-    elements = re.search(r"enum DamageType\s*\{([^}]*)\}", models).group(1).replace(" ", "").split(",")
+    core = os.path.join(ROOT, "Assets", "GridGame", "Core", "Content")
+    enum = next(m for d, _, fs in os.walk(core) for f in fs if f.endswith(".cs")
+                for m in [re.search(r"enum DamageType\s*\{([^}]*)\}", open(os.path.join(d, f), encoding="utf-8").read())] if m)
+    elements = enum.group(1).replace(" ", "").split(",")
     buffs = [b["Id"] for b in json.load(open(os.path.join(CONTENT, "buffs.json"), encoding="utf-8"))]
     path = os.path.join(CONTENT, "vfxstyle.json")
     sheet = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
@@ -309,7 +335,79 @@ def kit_rules():
     return out
 
 
+SIZE_ROOTS = [os.path.join(ROOT, "Assets", "GridGame"), os.path.join(ROOT, "Tests")]
+SIZE_BASELINE = os.path.join(ROOT, "tools", "size_baseline.json")
+MAX_LINES = 1200
+CLASS_BASE = re.compile(r"^\s*((?:\w+\s+)*)class\s+(\w+)(?:<[^>{]*>)?\s*:\s*([\w.]+)", re.M)
+
+
+def cs_files():
+    for top in SIZE_ROOTS:
+        for d, dirs, fs in os.walk(top):
+            dirs[:] = [x for x in dirs if x not in ("bin", "obj")]
+            for f in fs:
+                if f.endswith(".cs"):
+                    yield os.path.join(d, f)
+
+
+def size_offenders():
+    """POL-S1: ({file: lines} over MAX_LINES, {file: [screens]} with two or more screens, files checked)."""
+    long, bases, where, abstract, checked = {}, {}, defaultdict(set), set(), 0
+    for p in cs_files():
+        checked += 1
+        rel = os.path.relpath(p, ROOT).replace("\\", "/")
+        raw = open(p, encoding="utf-8", errors="replace").read()
+        n = len(raw.splitlines())
+        if n > MAX_LINES:
+            long[rel] = n
+        for m in CLASS_BASE.finditer(strip_comments(raw)):
+            name = m.group(2)
+            bases[name] = m.group(3).split(".")[-1]
+            where[name].add(rel)
+            if "abstract" in m.group(1).split():
+                abstract.add(name)
+
+    def is_screen(name, seen=()):
+        b = bases.get(name)
+        return b == "GameScreen" or (b in bases and b not in seen and is_screen(b, seen + (name,)))
+
+    per_file = defaultdict(set)
+    for name in bases:
+        if name not in abstract and is_screen(name):
+            for rel in where[name]:
+                per_file[rel].add(name)
+    shared = {rel: sorted(v) for rel, v in sorted(per_file.items()) if len(v) > 1}
+    return long, shared, checked
+
+
+def size_rules():
+    long, shared, checked = size_offenders()
+    base = json.load(open(SIZE_BASELINE, encoding="utf-8")) if os.path.exists(SIZE_BASELINE) else {}
+    new = [(rel, f"{n} lines") for rel, n in sorted(long.items()) if rel not in base.get("long", [])]
+    new += [(rel, "screens " + "+".join(v)) for rel, v in shared.items()
+            if not set(v) <= set(base.get("shared", {}).get(rel, []))]
+    bad = {rel for rel, _ in new}
+    return {"POL-S1": {"kind": "size", "checked": checked, "failed": len(bad),
+                       "score": round(100.0 * (checked - len(bad)) / checked, 1) if checked else None,
+                       "known": len((set(long) | set(shared)) - bad),
+                       "new": new, "worst": [(rel, 1) for rel, _ in new[:5]]}}
+
+
 def main():
+    if "--write-size-baseline" in sys.argv:
+        long, shared, _ = size_offenders()
+        with open(SIZE_BASELINE, "w", encoding="utf-8", newline="\n") as f:
+            json.dump({"long": sorted(long), "shared": shared}, f, indent=1)
+            f.write("\n")
+        print(f"size baseline written ({len(long)} long files, {len(shared)} shared-screen files)")
+        return
+    if "--size" in sys.argv:
+        r = size_rules()["POL-S1"]
+        for rel, what in r["new"]:
+            print(f"POL-S1 {rel}  {what}")
+        print(f"POL-S1 {'clean' if not r['new'] else 'FAILED'}: {len(r['new'])} new, {r['known']} known in "
+              f"tools/size_baseline.json, {r['checked']} files")
+        sys.exit(1 if r["new"] else 0)
     if "--hits" in sys.argv:
         for rule, owner, rel, line, what in kit_hits()[0]:
             print(f"{rule} {owner:24} {rel}:{line}  {what}")

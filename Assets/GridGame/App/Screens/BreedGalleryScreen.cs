@@ -17,7 +17,7 @@ namespace GridGame.App
         protected override void Build(VisualElement root)
         {
             root.style.backgroundColor = new Color(0.07f, 0.07f, 0.10f);
-            root.style.paddingTop = root.style.paddingLeft = root.style.paddingRight = Space.S16;
+            root.style.paddingTop = root.style.paddingLeft = root.style.paddingRight = Space.TargetHalfGap;
             var db = GameApp.I.Content;
             var breeds = db.BreedOrder.Where(b => b != null).ToList();
             var classes = db.Classes.Values
@@ -44,7 +44,7 @@ namespace GridGame.App
                     host.style.flexGrow = 1;
                     host.style.flexBasis = 0;
                     host.style.height = Size.Medallion;
-                    host.style.marginLeft = host.style.marginRight = Space.S4;
+                    host.style.marginLeft = host.style.marginRight = Space.S2;
                     host.style.backgroundColor = new Color(0.13f, 0.13f, 0.17f);
                     Ui.PortraitThumb(host, c.Id, useThumb: false, breed: b.IsPlain ? null : b.Id);
                     row.Add(host);

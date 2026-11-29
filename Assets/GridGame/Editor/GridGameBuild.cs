@@ -100,6 +100,35 @@ namespace GridGame.EditorTools
 
         public const string AndroidPackage = "com.mindattic.gridgame";
 
+        /// <summary>The tallest screen Android may open the game on without letterboxing it (height / width). The device
+        /// matrix (tools/devices.json, docs/BIBLE.md 26.5) tops out at the Galaxy Z Fold5 cover, 23.1:9 (2.56), with the
+        /// Z Flip main screen at 22:9 (2.44); a lower cap puts both in Android's own black bars.</summary>
+        public const float AndroidMaxAspectRatio = 2.6f;
+
+        /// <summary>The serialized androidSupportedAspectRatio value for "Custom" (0 legacy wide screen, 1 native, 2 custom).
+        /// Unity 6 dropped the internal AspectRatioMode enum; PlayerSettings.Android.supportedAspectRatioMode is a plain
+        /// internal int now.</summary>
+        private const int AndroidAspectRatioModeCustom = 2;
+
+        /// <summary>GG-T2027: the screen settings both Android builds share. A custom max aspect of
+        /// <see cref="AndroidMaxAspectRatio"/> (the Custom aspect ratio mode, only settable through the serialized
+        /// PlayerSettings); rendering into the display cutout (Unity writes layoutInDisplayCutoutMode shortEdges), with
+        /// <c>GameApp.ApplySafeArea</c> keeping content inside <see cref="Screen.safeArea"/>; and a resizeable activity, so
+        /// folding or unfolding a Fold hands the running game the new size instead of restarting or letterboxing it.</summary>
+        private static void ApplyAndroidScreen()
+        {
+            var so = new SerializedObject(Unsupported.GetSerializedAssetInterfaceSingleton("PlayerSettings"));
+            var mode = so.FindProperty("androidSupportedAspectRatio");
+            if (mode == null)
+                throw new UnityEditor.Build.BuildFailedException("[Build] Android: can't set PlayerSettings' aspect ratio mode to Custom (androidSupportedAspectRatio not found)");
+            mode.intValue = AndroidAspectRatioModeCustom;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            PlayerSettings.Android.maxAspectRatio = AndroidMaxAspectRatio;
+            PlayerSettings.Android.renderOutsideSafeArea = true;
+            PlayerSettings.Android.resizeableActivity = true;
+            Debug.Log($"[Build] Android: max aspect {AndroidMaxAspectRatio}, cutout shortEdges, resizeable activity");
+        }
+
         /// <summary>The development APK (ARM64 + x86_64, so the emulator runs it; tools/androidcheck.py). Debug-signed.
         /// <c>tools/build.ps1 -Platform Android -Dev</c>.</summary>
         public static void BuildAndroid()
@@ -108,6 +137,7 @@ namespace GridGame.EditorTools
             PlayerSettings.SetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64 | AndroidArchitecture.X86_64;
             PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
+            ApplyAndroidScreen();
             EditorUserBuildSettings.buildAppBundle = false;
             // GG-T549: the dev APK is GLES3-first. A development build labels every Vulkan object, and the Android
             // Emulator's Vulkan driver (vulkan.ranchu) crashes in vk_common_SetDebugUtilsObjectNameEXT ~3 min in, so
@@ -150,6 +180,7 @@ namespace GridGame.EditorTools
             // GG-T725: Play release floor is Android 12 (BIBLE 26.3); the dev APK (BuildAndroid) stays at 26 for BlueStacks 5.
             PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel31;
             PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevelAuto;
+            ApplyAndroidScreen();
             PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android, true);
             CheckPlayTargets();
             int oldCode = PlayerSettings.Android.bundleVersionCode;
@@ -221,10 +252,11 @@ namespace GridGame.EditorTools
                 throw new UnityEditor.Build.BuildFailedException($"[Build] Android release: target SDK {(target > 0 ? target.ToString() : "unknown (no installed platform found)")} is below Play's required API {PlayRequiredTargetSdk}. Install the Android API {PlayRequiredTargetSdk} platform in Unity Hub (or the SDK Manager) and rebuild (docs/RELEASE_BUILD.md).");
         }
 
-        /// <summary>The highest android-N under the Android SDK's platforms folder (Unity's configured SDK, else ANDROID_SDK_ROOT / ANDROID_HOME), 0 when none.</summary>
+        /// <summary>The highest android-N under the Android SDK's platforms folder (Unity's configured SDK, else the SDK Unity
+        /// Hub installs inside the Android module, else ANDROID_SDK_ROOT / ANDROID_HOME), 0 when none.</summary>
         private static int HighestInstalledPlatform()
         {
-            var roots = new[] { EditorPrefs.GetString("AndroidSdkRoot", ""), Environment.GetEnvironmentVariable("ANDROID_SDK_ROOT"), Environment.GetEnvironmentVariable("ANDROID_HOME") };
+            var roots = new[] { EditorPrefs.GetString("AndroidSdkRoot", ""), Path.Combine(BuildPipeline.GetPlaybackEngineDirectory(BuildTarget.Android, BuildOptions.None), "SDK"), Environment.GetEnvironmentVariable("ANDROID_SDK_ROOT"), Environment.GetEnvironmentVariable("ANDROID_HOME") };
             int best = 0;
             foreach (var root in roots)
             {
@@ -325,6 +357,10 @@ namespace GridGame.EditorTools
             PlayerSettings.iOS.targetDevice = iOSTargetDevice.iPhoneOnly;
             PlayerSettings.iOS.targetOSVersionString = IosMinimumVersion;
             PlayerSettings.iOS.requiresFullScreen = true;
+            // GG-T2027: a swipe up from the bottom edge is the game's first (a drag on the board's last row), the system's
+            // only on a second swipe. GG-T2121: the home indicator is shown player-wide; HomeIndicator auto-hides it in battle.
+            PlayerSettings.iOS.deferSystemGesturesMode = UnityEngine.iOS.SystemGestureDeferMode.BottomEdge;
+            PlayerSettings.iOS.hideHomeButton = false;
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
 
             string oldBuild = PlayerSettings.iOS.buildNumber;
@@ -607,6 +643,8 @@ namespace GridGame.EditorTools
             // its shards and the Moon are drawn at most about screen-width.
             else if (assetPath.Contains("/Skies/") || assetPath.Contains("/Sky/")) ti.maxTextureSize = 1024;
             else if (assetPath.Contains("/Icons/")) { ti.maxTextureSize = 128; ti.textureCompression = TextureImporterCompression.Uncompressed; }
+            // GG-T2050: the UI chrome icons (docs/ICONS.md) are 22-px pixel art at x4, so they keep hard pixels.
+            if (assetPath.Contains("/UI/Icons/")) ti.filterMode = FilterMode.Point;
             AndroidOverride(ti);
         }
 

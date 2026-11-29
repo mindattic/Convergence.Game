@@ -125,8 +125,16 @@ namespace GridGame.Core.Battle
     /// <see cref="To"/> (its <see cref="TeleportedEvent"/> follows). The view puffs smoke, calls "Vanish" and flashes the landing.</summary>
     public sealed class VanishedEvent : BattleEvent
     {
-        public int UnitId; public Coord From; public Coord To; public string AbilityId;
-        public override string ToString() => $"Vanished {UnitId} {From}->{To}";
+        public int UnitId; public Coord From; public string AbilityId;
+        public override string ToString() => $"Vanished {UnitId} at {From}";
+    }
+
+    /// <summary>GG-T1916: a unit that vanished in a Smokebomb's smoke reappears on <see cref="To"/> as its next turn comes.
+    /// A <see cref="TeleportedEvent"/> follows to move the token.</summary>
+    public sealed class ReappearedEvent : BattleEvent
+    {
+        public int UnitId; public Coord From; public Coord To;
+        public override string ToString() => $"Reappeared {UnitId} {From}->{To}";
     }
 
     /// <summary>GG-T861: a foe's charge locked on a unit that vanished re-plans: onto <see cref="NewTargetId"/> at
@@ -314,6 +322,8 @@ namespace GridGame.Core.Battle
         public int UnitId; public float FromU; public float ToU; public int StunTicks;
         /// <summary>GG-T319: ticks added to a recovering (off-bar) icon's recovery; 0 when it was on the bar.</summary>
         public int RecoverTicks;
+        /// <summary>GG-T1946: how much later the foe now acts, in ticks (the push as the rules applied it, after the cap).</summary>
+        public int Ticks;
         public override string ToString() => $"PushedBack {UnitId} {FromU:F2}->{ToU:F2} stun={StunTicks}";
     }
 
@@ -617,7 +627,11 @@ namespace GridGame.Core.Battle
     {
         public bool Victory;
         public bool Escaped;
-        public override string ToString() => Victory ? "Victory" : Escaped ? "Escaped" : "Defeat";
+        /// <summary>GG-T2070: a stage's scripted withdrawal ended it, with the party's <see cref="Line"/> to the Commander.
+        /// Null rather than false otherwise, so the recorder leaves it out of every other battle's record.</summary>
+        public bool? Withdrawn;
+        public string Line;
+        public override string ToString() => Victory ? "Victory" : Escaped ? "Escaped" : Withdrawn == true ? "Withdrawn" : "Defeat";
     }
 
     public sealed class RevivedEvent : BattleEvent
@@ -689,38 +703,32 @@ namespace GridGame.Core.Battle
     /// foe's siphon takes points away.</summary>
     public enum ManaGainKind { Grant, Earned, Siphon }
 
-    /// <summary>One spell meter's change in a <see cref="ManaGainedEvent"/> (§3.1.0).</summary>
-    public sealed class ManaMeterDelta
-    {
-        public int UnitId; public int Slot; public int Delta; public int After; public int Full;
-        public override string ToString() => $"{UnitId}#{Slot} {Delta:+0;-0} -> {After}/{Full}";
-    }
-
-    /// <summary>A mana gain (after damping) or siphon reached the spell meters (§3.1.0): every meter it changed, with the
-    /// points each moved; the view derives each slot's fill from <see cref="ManaMeterDelta.After"/>.</summary>
+    /// <summary>A mana gain (after damping) or siphon reached the party pool (§3.1.0). <see cref="Amount"/> is the points
+    /// that landed (negative for a siphon), <see cref="Wasted"/> the points of a gain lost past capacity.</summary>
     public sealed class ManaGainedEvent : BattleEvent
     {
         public int SourceId = -1; public int Amount; public string Reason;
         public ManaGainKind Kind;
+        /// <summary>The pool before and after, and its capacity.</summary>
+        public int Before, After, Capacity;
+        /// <summary>Points of a gain that didn't fit under <see cref="Capacity"/>.</summary>
+        public int Wasted;
         /// <summary>A <see cref="ManaGainKind.Grant"/>'s whole orbs, or the orbs a <see cref="ManaGainKind.Siphon"/> took.
-        /// A grant that found every meter full still reports them, with <see cref="Amount"/> 0 and no meters.</summary>
+        /// A grant that found the pool full still reports them, with <see cref="Amount"/> 0 and all of it wasted.</summary>
         public int Orbs;
         /// <summary>An earned pincer gain's hero count and chain link (the Billboard shows the arithmetic).</summary>
         public int Participants; public int Chain;
-        public List<ManaMeterDelta> Meters = new List<ManaMeterDelta>();
-        /// <summary>The meters this gain filled (each also gets a <see cref="SpellReadyEvent"/>).</summary>
-        public List<ManaMeterDelta> Readied = new List<ManaMeterDelta>();
-        public override string ToString() => $"ManaGained {Amount:+0;-0} ({Reason}) x{Meters.Count}";
+        public override string ToString() => $"ManaGained {Amount:+0;-0} ({Reason}) {Before}->{After}/{Capacity}" + (Wasted > 0 ? $" wasted {Wasted}" : "");
     }
 
-    /// <summary>A spell's meter became full: it can be cast (§3.1.0).</summary>
+    /// <summary>A spell became affordable: the pool now holds at least its price (§3.1.0).</summary>
     public sealed class SpellReadyEvent : BattleEvent
     {
         public int UnitId; public int Slot; public string AbilityId;
         public override string ToString() => $"SpellReady {UnitId}#{Slot} {AbilityId}";
     }
 
-    /// <summary>A cast emptied its spell's own meter (§3.1.0); no other meter moves.</summary>
+    /// <summary>A cast paid its price from the party pool at cast start (§3.1.0).</summary>
     public sealed class SpellManaSpentEvent : BattleEvent
     {
         public int UnitId; public int Slot; public string AbilityId; public int Points;
@@ -738,6 +746,14 @@ namespace GridGame.Core.Battle
     {
         public int UnitId; public int AttackerId;
         public override string ToString() => $"Plate broken on {UnitId}";
+    }
+
+    /// <summary>GG-T2069 (§13.5): a <c>ShattersPlate</c> ability broke the plate outright, from any side (its
+    /// <see cref="PlateBrokenEvent"/> follows). <see cref="Left"/> is what the plate had left.</summary>
+    public sealed class PlateShatteredEvent : BattleEvent
+    {
+        public int UnitId; public int AttackerId; public string AbilityId; public int Left;
+        public override string ToString() => $"Plate shattered on {UnitId} by {AbilityId} ({Left})";
     }
 
     /// <summary>An armored unit turned to face its target (its plate turns with it).</summary>

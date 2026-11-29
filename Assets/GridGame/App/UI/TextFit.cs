@@ -98,12 +98,8 @@ namespace GridGame.App
                 return;
             }
             if (wrapped) Wrap(t, w, rs.fontSize);
-            else if (t.ClassListContains(EllipsisClass)) { } // GG-T728: shrunk to the floor, then the engine's own ellipsis (no scrolling frame to catch mid-crawl)
             else if (!GlossaryWord(t, glossary)) Marquee.Check(t, w);
         }
-
-        /// <summary>Opt-in class for one-line text that shrinks to the floor and then ends in an ellipsis rather than scrolling.</summary>
-        public const string EllipsisClass = "ellipsis-only";
 
         // ---------------------------------------------------------------------------------------------------------
         // GG-T711 (owner 2026-11-23: "the sheer quantity of devices is mind boggling, the scaling of text to fit boxes is
@@ -270,7 +266,9 @@ namespace GridGame.App
             if (list == null || list.childCount > 80) return float.NaN;
             string role = null;
             foreach (var c in t.GetClasses()) { role = c; break; }
-            if (role == null) return float.NaN;
+            // GG-T2164: a value column is not a shared-size role: each row's value is its own length ("ON" beside "As launched"),
+            // so one long value shrunk to the floor must not drag every short one down with it.
+            if (role == null || role == "menu-value") return float.NaN;
             float cap = float.NaN;
             foreach (var sib in list.Children())
             {

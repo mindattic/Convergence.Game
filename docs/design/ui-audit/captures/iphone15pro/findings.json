@@ -1,0 +1,1731 @@
+{
+ "ticket": "GG-T2029",
+ "device": "iphone15pro",
+ "name": "iPhone 15 Pro",
+ "shape": "iphone-island-393",
+ "captured": "2026-11-28T09:16:12",
+ "frame": {
+  "type": "island",
+  "corner": 165,
+  "refw": 1179,
+  "refh": 2556,
+  "w": 378,
+  "h": 112,
+  "top": 34,
+  "r": 56
+ },
+ "screens": 46,
+ "errors": {
+  "drill-picker": "not captured",
+  "overlay-dialogue": "not captured",
+  "overlay-coach": "not captured",
+  "overlay-inspect": "not captured",
+  "overlay-confirm": "not captured",
+  "overlay-toast": "not captured"
+ },
+ "totals": {
+  "overflow": 1,
+  "clipped": 0,
+  "overlap": 0,
+  "offStage": 0,
+  "underCutout": 0,
+  "topInset": 0,
+  "homeIndicator": 47,
+  "targetsUnder44pt": 7,
+  "contrastFails": 24,
+  "contrastUnderCutout": 0,
+  "coveredText": 116,
+  "screensWith": {
+   "overflow": [
+    "components"
+   ],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [
+    "abilities",
+    "alchemist",
+    "battle",
+    "battle-boss",
+    "caravan",
+    "components",
+    "credits",
+    "enchantress",
+    "quests",
+    "settings",
+    "shop",
+    "status",
+    "windows"
+   ],
+   "targetsUnder44pt": [
+    "components",
+    "enchantress",
+    "items",
+    "profiles",
+    "title"
+   ],
+   "contrastFails": [
+    "battle",
+    "battle-boss",
+    "blacksmith",
+    "components",
+    "crucible",
+    "diamonds",
+    "enchantress",
+    "levelup",
+    "newprofile",
+    "shop",
+    "summon",
+    "windows"
+   ],
+   "contrastUnderCutout": [],
+   "coveredText": [
+    "codex",
+    "components"
+   ]
+  }
+ },
+ "findings": {
+  "title": {
+   "landedOn": "title",
+   "png": "docs/design/ui-audit/captures/iphone15pro/title.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [
+    {
+     "target": "Start Campaign",
+     "pt": [
+      309.0,
+      43.7
+     ]
+    }
+   ],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 10,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  },
+  "hub": {
+   "landedOn": "hub",
+   "png": "docs/design/ui-audit/captures/iphone15pro/hub.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 27,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  },
+  "stages": {
+   "landedOn": "stages",
+   "png": "docs/design/ui-audit/captures/iphone15pro/stages.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 20,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  },
+  "items": {
+   "landedOn": "items",
+   "png": "docs/design/ui-audit/captures/iphone15pro/items.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [
+    {
+     "target": "X-Potion",
+     "pt": [
+      355.0,
+      43.7
+     ]
+    }
+   ],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 27,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  },
+  "status": {
+   "landedOn": "status",
+   "png": "docs/design/ui-audit/captures/iphone15pro/status.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [
+    "No bonds yet. Heroes grow closer pinceri\u2026"
+   ],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 83,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "equip": {
+   "landedOn": "equip",
+   "png": "docs/design/ui-audit/captures/iphone15pro/equip.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 61,
+   "minTextPt": 10.4,
+   "layoutProblems": []
+  },
+  "abilities": {
+   "landedOn": "abilities",
+   "png": "docs/design/ui-audit/captures/iphone15pro/abilities.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [
+    "Smite a foe with a judging blow that wei\u2026"
+   ],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 79,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  },
+  "talents": {
+   "landedOn": "talents",
+   "png": "docs/design/ui-audit/captures/iphone15pro/talents.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 35,
+   "minTextPt": 10.1,
+   "layoutProblems": []
+  },
+  "respec": {
+   "landedOn": "respec",
+   "png": "docs/design/ui-audit/captures/iphone15pro/respec.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 59,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  },
+  "party": {
+   "landedOn": "party",
+   "png": "docs/design/ui-audit/captures/iphone15pro/party.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 68,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  },
+  "shop": {
+   "landedOn": "shop",
+   "png": "docs/design/ui-audit/captures/iphone15pro/shop.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [
+    "Copper Knuckles",
+    "80 G",
+    "\u2212",
+    "0",
+    "+"
+   ],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [
+    {
+     "text": "Buy",
+     "ratio": 2.21,
+     "need": 4.5,
+     "fg": "#282e44",
+     "bg": "#52628a"
+    }
+   ],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 59,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  },
+  "blacksmith": {
+   "landedOn": "blacksmith",
+   "png": "docs/design/ui-audit/captures/iphone15pro/blacksmith.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [
+    {
+     "text": "Nothing needs repair yet",
+     "ratio": 2.17,
+     "need": 4.5,
+     "fg": "#272e43",
+     "bg": "#506087"
+    }
+   ],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 20,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  },
+  "alchemist": {
+   "landedOn": "alchemist",
+   "png": "docs/design/ui-audit/captures/iphone15pro/alchemist.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [
+    "???",
+    "Missing Oni Horn"
+   ],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 38,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  },
+  "enchantress": {
+   "landedOn": "enchantress",
+   "png": "docs/design/ui-audit/captures/iphone15pro/enchantress.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [
+    "Chain Mail",
+    "Cleric"
+   ],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [
+    {
+     "target": "Gutterscrap Stompers",
+     "pt": [
+      349.3,
+      43.7
+     ]
+    }
+   ],
+   "contrastFails": [
+    {
+     "text": "Enchant",
+     "ratio": 2.15,
+     "need": 4.5,
+     "fg": "#272d43",
+     "bg": "#4f5f86"
+    }
+   ],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 62,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  },
+  "talk": {
+   "landedOn": "talk",
+   "png": "docs/design/ui-audit/captures/iphone15pro/talk.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 29,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  },
+  "bounties": {
+   "landedOn": "bounties",
+   "png": "docs/design/ui-audit/captures/iphone15pro/bounties.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 29,
+   "minTextPt": 13.1,
+   "layoutProblems": []
+  },
+  "crucible": {
+   "landedOn": "crucible",
+   "png": "docs/design/ui-audit/captures/iphone15pro/crucible.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [
+    {
+     "text": "Costs 1 Rested: the energy for a run, up\u2026",
+     "ratio": 3.65,
+     "need": 4.5,
+     "fg": "#a4a3bc",
+     "bg": "#474760"
+    },
+    {
+     "text": "Enter the Crucible",
+     "ratio": 2.2,
+     "need": 4.5,
+     "fg": "#282e44",
+     "bg": "#52618a"
+    }
+   ],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 35,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  },
+  "bestiary": {
+   "landedOn": "bestiary",
+   "png": "docs/design/ui-audit/captures/iphone15pro/bestiary.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 13,
+   "minTextPt": 10.4,
+   "layoutProblems": []
+  },
+  "settings": {
+   "landedOn": "settings",
+   "png": "docs/design/ui-audit/captures/iphone15pro/settings.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [
+    "Pincer close-ups",
+    "ON",
+    "Sound"
+   ],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 40,
+   "minTextPt": 10.1,
+   "layoutProblems": []
+  },
+  "windows": {
+   "landedOn": "windows",
+   "png": "docs/design/ui-audit/captures/iphone15pro/windows.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [
+    "Lacquer",
+    "Moss",
+    "Dusk"
+   ],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [
+    {
+     "text": "Delete",
+     "ratio": 4.21,
+     "need": 4.5,
+     "fg": "#ad7580",
+     "bg": "#311c2b"
+    }
+   ],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 49,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  },
+  "credits": {
+   "landedOn": "credits",
+   "png": "docs/design/ui-audit/captures/iphone15pro/credits.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [
+    "GRIDGAME A MindAttic game \u2014 design, code\u2026"
+   ],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 2,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  },
+  "newgame": {
+   "landedOn": "newgame",
+   "png": "docs/design/ui-audit/captures/iphone15pro/newgame.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 7,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  },
+  "load": {
+   "landedOn": "load",
+   "png": "docs/design/ui-audit/captures/iphone15pro/load.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 5,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  },
+  "profiles": {
+   "landedOn": "profiles",
+   "png": "docs/design/ui-audit/captures/iphone15pro/profiles.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [
+    {
+     "target": "Scenario",
+     "pt": [
+      345.0,
+      43.7
+     ]
+    }
+   ],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 8,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  },
+  "newprofile": {
+   "landedOn": "profile-name",
+   "png": "docs/design/ui-audit/captures/iphone15pro/newprofile.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [
+    {
+     "text": "Create",
+     "ratio": 2.17,
+     "need": 4.5,
+     "fg": "#272e43",
+     "bg": "#506087"
+    }
+   ],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 4,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  },
+  "createprofile": {
+   "landedOn": "create-profile",
+   "png": "docs/design/ui-audit/captures/iphone15pro/createprofile.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 6,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  },
+  "splash": {
+   "landedOn": "create-profile",
+   "png": "docs/design/ui-audit/captures/iphone15pro/splash.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 6,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  },
+  "diamonds": {
+   "landedOn": "diamonds",
+   "png": "docs/design/ui-audit/captures/iphone15pro/diamonds.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [
+    {
+     "text": "$25.00",
+     "ratio": 2.58,
+     "need": 4.5,
+     "fg": "#e6e6ee",
+     "bg": "#7490c8"
+    }
+   ],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 37,
+   "minTextPt": 12.4,
+   "layoutProblems": []
+  },
+  "mercenaries": {
+   "landedOn": "mercenaries",
+   "png": "docs/design/ui-audit/captures/iphone15pro/mercenaries.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 22,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  },
+  "summon-history": {
+   "landedOn": "summon-history",
+   "png": "docs/design/ui-audit/captures/iphone15pro/summon-history.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 12,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  },
+  "quests": {
+   "landedOn": "quests",
+   "png": "docs/design/ui-audit/captures/iphone15pro/quests.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [
+    "Grown, Not Forged",
+    "Blacksmith \u00b7 The Shardfall"
+   ],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 28,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  },
+  "about": {
+   "landedOn": "about",
+   "png": "docs/design/ui-audit/captures/iphone15pro/about.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 12,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  },
+  "components": {
+   "landedOn": "components",
+   "png": "docs/design/ui-audit/captures/iphone15pro/components.png",
+   "overflow": [
+    {
+     "subject": "Saved",
+     "detail": "wrapped text cut off (58>0)"
+    }
+   ],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [
+    "Disabled"
+   ],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [
+    {
+     "target": "Pressed",
+     "pt": [
+      83.3,
+      43.3
+     ]
+    },
+    {
+     "target": "Pressed",
+     "pt": [
+      83.3,
+      43.3
+     ]
+    },
+    {
+     "target": "Pressed",
+     "pt": [
+      83.3,
+      43.3
+     ]
+    }
+   ],
+   "contrastFails": [
+    {
+     "text": "Pressed",
+     "ratio": 3.47,
+     "need": 4.5,
+     "fg": "#0c0c16",
+     "bg": "#5463aa"
+    },
+    {
+     "text": "Disabled",
+     "ratio": 2.17,
+     "need": 4.5,
+     "fg": "#272e44",
+     "bg": "#506088"
+    },
+    {
+     "text": "Disabled",
+     "ratio": 4.34,
+     "need": 4.5,
+     "fg": "#ab737d",
+     "bg": "#2c1824"
+    }
+   ],
+   "contrastUnderCutout": [],
+   "coveredText": [
+    {
+     "text": "btn--small",
+     "by": "clipped"
+    },
+    {
+     "text": "Default",
+     "by": "clipped"
+    },
+    {
+     "text": "Pressed",
+     "by": "clipped"
+    },
+    {
+     "text": "Selected",
+     "by": "clipped"
+    },
+    {
+     "text": "Disabled",
+     "by": "clipped"
+    },
+    {
+     "text": "Icon buttons",
+     "by": "clipped"
+    },
+    {
+     "text": "Icon sizes in a button: inline, button, \u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "Icons",
+     "by": "clipped"
+    },
+    {
+     "text": "Inline 32",
+     "by": "clipped"
+    },
+    {
+     "text": "Button 48",
+     "by": "clipped"
+    },
+    {
+     "text": "Row 64",
+     "by": "clipped"
+    },
+    {
+     "text": "Nav 72",
+     "by": "clipped"
+    },
+    {
+     "text": "Set icons (Art.UiIcon), one per row kind",
+     "by": "clipped"
+    },
+    {
+     "text": "RowIcon.Line: an inline icon before wrap\u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "Have: 3 / 3",
+     "by": "clipped"
+    },
+    {
+     "text": "Need: 1 / 4",
+     "by": "clipped"
+    },
+    {
+     "text": "Menu rows",
+     "by": "clipped"
+    },
+    {
+     "text": "Default",
+     "by": "clipped"
+    },
+    {
+     "text": "Value",
+     "by": "clipped"
+    },
+    {
+     "text": "Pressed",
+     "by": "clipped"
+    },
+    {
+     "text": "Value",
+     "by": "clipped"
+    },
+    {
+     "text": "Selected",
+     "by": "clipped"
+    },
+    {
+     "text": "Value",
+     "by": "clipped"
+    },
+    {
+     "text": "Disabled",
+     "by": "clipped"
+    },
+    {
+     "text": "Value",
+     "by": "clipped"
+    },
+    {
+     "text": "Compact",
+     "by": "clipped"
+    },
+    {
+     "text": "Value",
+     "by": "clipped"
+    },
+    {
+     "text": "Prefixed label",
+     "by": "clipped"
+    },
+    {
+     "text": "Tabs",
+     "by": "clipped"
+    },
+    {
+     "text": "Active",
+     "by": "clipped"
+    },
+    {
+     "text": "Tab",
+     "by": "clipped"
+    },
+    {
+     "text": "Locked",
+     "by": "clipped"
+    },
+    {
+     "text": "Segmented",
+     "by": "clipped"
+    },
+    {
+     "text": "One",
+     "by": "clipped"
+    },
+    {
+     "text": "Two",
+     "by": "clipped"
+    },
+    {
+     "text": "Three",
+     "by": "clipped"
+    },
+    {
+     "text": "Chips",
+     "by": "clipped"
+    },
+    {
+     "text": "Plain",
+     "by": "clipped"
+    },
+    {
+     "text": "Icon",
+     "by": "clipped"
+    },
+    {
+     "text": "Tap",
+     "by": "clipped"
+    },
+    {
+     "text": "Selected",
+     "by": "clipped"
+    },
+    {
+     "text": "Gold",
+     "by": "clipped"
+    },
+    {
+     "text": "Stepper",
+     "by": "clipped"
+    },
+    {
+     "text": "\u2212",
+     "by": "clipped"
+    },
+    {
+     "text": "5",
+     "by": "clipped"
+    },
+    {
+     "text": "+",
+     "by": "clipped"
+    },
+    {
+     "text": "\u2212",
+     "by": "clipped"
+    },
+    {
+     "text": "1",
+     "by": "clipped"
+    },
+    {
+     "text": "+",
+     "by": "clipped"
+    },
+    {
+     "text": "Badges",
+     "by": "clipped"
+    },
+    {
+     "text": "3",
+     "by": "clipped"
+    },
+    {
+     "text": "New",
+     "by": "clipped"
+    },
+    {
+     "text": "99+",
+     "by": "clipped"
+    },
+    {
+     "text": "Progress bars",
+     "by": "clipped"
+    },
+    {
+     "text": "7 / 20",
+     "by": "clipped"
+    },
+    {
+     "text": "20 / 20",
+     "by": "clipped"
+    },
+    {
+     "text": "Gauges",
+     "by": "clipped"
+    },
+    {
+     "text": "Party mana bar: empty, part, priced, sho\u2026",
+     "by": "clipped"
+    },
+    {
+     "text": "Cards",
+     "by": "clipped"
+    },
+    {
+     "text": "Default",
+     "by": "clipped"
+    },
+    {
+     "text": "HEALER",
+     "by": "clipped"
+    },
+    {
+     "text": "Alchemist",
+     "by": "clipped"
+    },
+    {
+     "text": "Pressed",
+     "by": "clipped"
+    },
+    {
+     "text": "HEALER",
+     "by": "clipped"
+    },
+    {
+     "text": "Alchemist",
+     "by": "clipped"
+    },
+    {
+     "text": "Selected",
+     "by": "clipped"
+    },
+    {
+     "text": "HEALER",
+     "by": "clipped"
+    },
+    {
+     "text": "Alchemist",
+     "by": "clipped"
+    },
+    {
+     "text": "Empty state",
+     "by": "clipped"
+    },
+    {
+     "text": "Nothing here yet.",
+     "by": "clipped"
+    },
+    {
+     "text": "Next step",
+     "by": "clipped"
+    },
+    {
+     "text": "Modal",
+     "by": "clipped"
+    },
+    {
+     "text": "A question for the player?",
+     "by": "clipped"
+    },
+    {
+     "text": "Cancel",
+     "by": "clipped"
+    },
+    {
+     "text": "Yes",
+     "by": "clipped"
+    },
+    {
+     "text": "Sheet",
+     "by": "clipped"
+    },
+    {
+     "text": "Sheet",
+     "by": "clipped"
+    },
+    {
+     "text": "Row",
+     "by": "clipped"
+    },
+    {
+     "text": "Value",
+     "by": "clipped"
+    },
+    {
+     "text": "Toast",
+     "by": "clipped"
+    },
+    {
+     "text": "Saved",
+     "by": "clipped"
+    },
+    {
+     "text": "Shapes",
+     "by": "clipped"
+    },
+    {
+     "text": "Arrow",
+     "by": "clipped"
+    },
+    {
+     "text": "BezierArrow",
+     "by": "clipped"
+    },
+    {
+     "text": "OrthoArrow",
+     "by": "clipped"
+    },
+    {
+     "text": "OrthoPathArrow",
+     "by": "clipped"
+    },
+    {
+     "text": "DashedArrow",
+     "by": "clipped"
+    },
+    {
+     "text": "Chevron",
+     "by": "clipped"
+    },
+    {
+     "text": "Bar",
+     "by": "clipped"
+    },
+    {
+     "text": "Dot",
+     "by": "clipped"
+    },
+    {
+     "text": "Ring",
+     "by": "clipped"
+    },
+    {
+     "text": "Pie",
+     "by": "clipped"
+    },
+    {
+     "text": "RoundedRect",
+     "by": "clipped"
+    },
+    {
+     "text": "Filled rect",
+     "by": "clipped"
+    },
+    {
+     "text": "Dashed rect",
+     "by": "clipped"
+    },
+    {
+     "text": "Progress frame",
+     "by": "clipped"
+    }
+   ],
+   "contrastSamples": 32,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  },
+  "codex": {
+   "landedOn": "codex",
+   "png": "docs/design/ui-audit/captures/iphone15pro/codex.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [
+    {
+     "text": "Places 15/26",
+     "by": "covered"
+    },
+    {
+     "text": "Factions 2/6",
+     "by": "covered"
+    },
+    {
+     "text": "???",
+     "by": "clipped"
+    },
+    {
+     "text": "???",
+     "by": "clipped"
+    },
+    {
+     "text": "???",
+     "by": "clipped"
+    },
+    {
+     "text": "???",
+     "by": "clipped"
+    },
+    {
+     "text": "???",
+     "by": "clipped"
+    },
+    {
+     "text": "???",
+     "by": "clipped"
+    },
+    {
+     "text": "???",
+     "by": "clipped"
+    },
+    {
+     "text": "The Arkgrave I",
+     "by": "clipped"
+    },
+    {
+     "text": "The Arkgrave II",
+     "by": "clipped"
+    },
+    {
+     "text": "The Lantern Road I",
+     "by": "clipped"
+    },
+    {
+     "text": "The Lantern Road II",
+     "by": "clipped"
+    },
+    {
+     "text": "The Lantern Road III",
+     "by": "clipped"
+    },
+    {
+     "text": "The Shardfall I",
+     "by": "clipped"
+    },
+    {
+     "text": "The Shardfall II",
+     "by": "clipped"
+    },
+    {
+     "text": "The Shardfall III",
+     "by": "clipped"
+    },
+    {
+     "text": "The Tithe Moors I",
+     "by": "clipped"
+    },
+    {
+     "text": "The Tithe Moors II",
+     "by": "clipped"
+    },
+    {
+     "text": "The Tithe Moors III",
+     "by": "clipped"
+    }
+   ],
+   "contrastSamples": 26,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  },
+  "results": {
+   "landedOn": "postbattle",
+   "png": "docs/design/ui-audit/captures/iphone15pro/results.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 39,
+   "minTextPt": 12.1,
+   "layoutProblems": []
+  },
+  "results-mid": {
+   "landedOn": "postbattle",
+   "png": "docs/design/ui-audit/captures/iphone15pro/results-mid.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 45,
+   "minTextPt": 12.1,
+   "layoutProblems": []
+  },
+  "results-defeat": {
+   "landedOn": "postbattle",
+   "png": "docs/design/ui-audit/captures/iphone15pro/results-defeat.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 14,
+   "minTextPt": 12.8,
+   "layoutProblems": []
+  },
+  "results-drill": {
+   "landedOn": "postbattle",
+   "png": "docs/design/ui-audit/captures/iphone15pro/results-drill.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 12,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  },
+  "levelup": {
+   "landedOn": "levelup",
+   "png": "docs/design/ui-audit/captures/iphone15pro/levelup.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [
+    {
+     "text": "TANK",
+     "ratio": 2.8,
+     "need": 4.5,
+     "fg": "#f25c4c",
+     "bg": "#404952"
+    }
+   ],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 21,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  },
+  "battle": {
+   "landedOn": "battle",
+   "png": "docs/design/ui-audit/captures/iphone15pro/battle.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [
+    "Roar",
+    "a",
+    "challenge:",
+    "for",
+    "two",
+    "turns",
+    "every",
+    "enemy",
+    "that",
+    "can",
+    "reach",
+    "you"
+   ],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [
+    {
+     "text": "YOU",
+     "ratio": 4.25,
+     "need": 4.5,
+     "fg": "#f4f4f6",
+     "bg": "#507f54"
+    }
+   ],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 28,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  },
+  "battle-boss": {
+   "landedOn": "battle",
+   "png": "docs/design/ui-audit/captures/iphone15pro/battle-boss.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [
+    "Roar",
+    "a",
+    "challenge:",
+    "for",
+    "two",
+    "turns",
+    "every",
+    "enemy",
+    "that",
+    "can",
+    "reach",
+    "you"
+   ],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [
+    {
+     "text": "The Captain",
+     "ratio": 2.35,
+     "need": 4.5,
+     "fg": "#db66ff",
+     "bg": "#5c587b"
+    },
+    {
+     "text": "500 G",
+     "ratio": 3.46,
+     "need": 4.5,
+     "fg": "#e6e6ee",
+     "bg": "#707a8e"
+    },
+    {
+     "text": "YOU",
+     "ratio": 2.57,
+     "need": 4.5,
+     "fg": "#f4f4f6",
+     "bg": "#6ea682"
+    },
+    {
+     "text": "BOSS",
+     "ratio": 2.38,
+     "need": 4.5,
+     "fg": "#db66ff",
+     "bg": "#6a5751"
+    },
+    {
+     "text": "Roar",
+     "ratio": 3.48,
+     "need": 4.5,
+     "fg": "#a4a3bc",
+     "bg": "#4e4e30"
+    },
+    {
+     "text": "a",
+     "ratio": 3.96,
+     "need": 4.5,
+     "fg": "#a4a3bc",
+     "bg": "#484430"
+    },
+    {
+     "text": "every",
+     "ratio": 4.26,
+     "need": 4.5,
+     "fg": "#a4a3bc",
+     "bg": "#404126"
+    },
+    {
+     "text": "enemy",
+     "ratio": 3.49,
+     "need": 4.5,
+     "fg": "#a4a3bc",
+     "bg": "#4d4e2d"
+    },
+    {
+     "text": "reach",
+     "ratio": 2.68,
+     "need": 4.5,
+     "fg": "#a4a3bc",
+     "bg": "#605e3d"
+    },
+    {
+     "text": "you",
+     "ratio": 2.59,
+     "need": 4.5,
+     "fg": "#a4a3bc",
+     "bg": "#62613e"
+    }
+   ],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 28,
+   "minTextPt": 8.7,
+   "layoutProblems": []
+  },
+  "overworld": {
+   "landedOn": "hub",
+   "png": "docs/design/ui-audit/captures/iphone15pro/overworld.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 29,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  },
+  "camp": {
+   "landedOn": "hub",
+   "png": "docs/design/ui-audit/captures/iphone15pro/camp.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 22,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  },
+  "skill-hex": {
+   "landedOn": "talents",
+   "png": "docs/design/ui-audit/captures/iphone15pro/skill-hex.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 35,
+   "minTextPt": 10.1,
+   "layoutProblems": []
+  },
+  "summon": {
+   "landedOn": "summon",
+   "png": "docs/design/ui-audit/captures/iphone15pro/summon.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [
+    {
+     "text": "x1 \u00b7 1 Summon Ticket",
+     "ratio": 1.19,
+     "need": 4.5,
+     "fg": "#0c0c16",
+     "bg": "#1d1d35"
+    }
+   ],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 25,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  },
+  "caravan": {
+   "landedOn": "caravan",
+   "png": "docs/design/ui-audit/captures/iphone15pro/caravan.png",
+   "overflow": [],
+   "clipped": [],
+   "overlap": [],
+   "offStage": [],
+   "underCutout": [],
+   "topInset": [],
+   "homeIndicator": [
+    "Next: Expedition bonus +50%",
+    "1,200 G"
+   ],
+   "engineUnsafeArea": [],
+   "targetsUnder44pt": [],
+   "contrastFails": [],
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "contrastSamples": 32,
+   "minTextPt": 13.4,
+   "layoutProblems": []
+  }
+ }
+}

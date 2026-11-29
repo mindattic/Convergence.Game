@@ -7,7 +7,7 @@ using static GridGame.Tests.TestKit;
 
 namespace GridGame.Tests
 {
-    /// <summary>Mana Orbs retired as progression (GG-T1811, BIBLE §3.1.0) and full spell meters settling into Mana Dust
+    /// <summary>Mana Orbs retired as progression (GG-T1811, BIBLE §3.1.0) and the unspent party pool settling into Mana Dust
     /// (GG-T676, §3.1.4.2).</summary>
     public class ManaOrbsTests
     {
@@ -65,10 +65,12 @@ namespace GridGame.Tests
         }
 
         [Test]
-        public void Unspent_orbs_settle_into_one_dust_each()
+        public void Unspent_mana_settles_into_one_dust_per_whole_100_points()
         {
-            Assert.That(DustEconomy.SettleOrbs(5), Is.EqualTo(5 * DustEconomy.DustPerOrbLeft));
-            Assert.That(DustEconomy.SettleOrbs(-1), Is.EqualTo(0));
+            Assert.That(DustEconomy.SettleMana(500), Is.EqualTo(5 * DustEconomy.DustPerOrbLeft));
+            Assert.That(DustEconomy.SettleMana(599), Is.EqualTo(5 * DustEconomy.DustPerOrbLeft), "a part-100 remainder pays nothing");
+            Assert.That(DustEconomy.SettleMana(99), Is.EqualTo(0));
+            Assert.That(DustEconomy.SettleMana(-1), Is.EqualTo(0));
         }
     }
 }

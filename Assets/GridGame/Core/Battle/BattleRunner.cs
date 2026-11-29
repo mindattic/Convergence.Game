@@ -50,6 +50,7 @@ namespace GridGame.Core.Battle
             if (!BattleEngine.IsAuthorized(S, cmd)) { Emit(new AbilityRefusedEvent { CasterId = BattleEngine.CommandHeroId(cmd), Reason = "Not your hero" }); return; }
             // GG-T542: a tutorial set-up is no one's action: no time passes, no turn is spent.
             if (cmd is TutorialSceneCommand scene) { DoScene(scene); EnforceTileInvariant(nameof(TutorialSceneCommand)); return; }
+            if (cmd is DevCheatCommand dev) { DoDevCheat(dev); EnforceTileInvariant(nameof(DevCheatCommand)); return; } // GG-T1938
 
             // GG-T1083 (§2.13.3): under HeroTimeline only the hero whose own icon arrived may act.
             if (S.UnitById(BattleEngine.CommandHeroId(cmd)) is Unit waiting && TurnRules.NotThisHerosTurn(S, waiting))
@@ -152,6 +153,7 @@ namespace GridGame.Core.Battle
                 // GG-T944: count the party turn for the results (pure counters, read by nothing in the rules).
                 S.Results.TurnsEnded++;
                 S.Results.ActionsAtTurnEnd = S.Results.ActionsTaken;
+                CheckWithdraw(); // GG-T2070: AfterTurns counts ended turns
             }
             if (!S.IsOver) ReturnControl(newWindow, roundStarted);
             // GG-T1075 (§2.13.3): the active hero fell as its turn opened (a TurnEnd/TurnStart hook, a burn) — the
@@ -476,6 +478,7 @@ namespace GridGame.Core.Battle
         private void ReturnControl(bool newWindow = true, bool roundStarted = false)
         {
             if (!newWindow) { Emit(new PlayerControlEvent { NewWindow = false }); return; }
+            if (!TurnRules.HeroesOnTimeline(S)) ReappearHeroes(); // GG-T1916: the party's next turn brings a vanished hero back
             AgePickups();
             AgeCorpses();
             MaybeSpawnAmplifier();
@@ -529,6 +532,7 @@ namespace GridGame.Core.Battle
             foreach (var u in S.Units)
             {
                 if (u.Burrowed && u.Hp > 0 && u.Team == Team.Enemy) { enemiesAlive = true; continue; } // GG-T901: under the board, still in the fight
+                if (u.Vanished && u.Hp > 0 && u.Team == Team.Hero && !u.IsIndependent) { heroesAlive = true; continue; } // GG-T1916: in the smoke, still in the fight
                 if (!u.Alive) continue;
                 // A tamed or domesticated monster alone doesn't keep the party in the fight (GG-T303).
                 if (u.Team == Team.Hero) { if (!u.IsIndependent) heroesAlive = true; } else if (u.Team == Team.Enemy && !u.IsCorpse) enemiesAlive = true; // bodies (and neutrals, GG-T132) don't hold up a wave
@@ -539,12 +543,14 @@ namespace GridGame.Core.Battle
                 Emit(new BattleEndedEvent { Victory = false });
                 return true;
             }
+            if (CheckWithdraw()) return true;
             // GG-T512: the board just went clear but a reinforcement is queued for this wave (§14.8): it lands now instead
             // of holding the wave open on an empty board. One that can't be placed anywhere is dropped (the wave ends).
             if (!enemiesAlive) { BringReinforcementsForward(); enemiesAlive = AnyFoeOnBoard(); }
             if (!enemiesAlive) foreach (var p in S.PendingSpawns) if (!p.Consumed && p.Wave == S.Wave) enemiesAlive = true;
             if (!enemiesAlive)
             {
+                ReappearHeroes(quiet: true); // GG-T1916: nobody left to hide from
                 int clearCoins = Math.Max(0, S.Stage.Waves[S.Wave].ClearCoins);
                 S.Results.Coins += clearCoins;
                 Emit(new WaveClearedEvent { Wave = S.Wave, Coins = clearCoins });
@@ -563,40 +569,74 @@ namespace GridGame.Core.Battle
             return false;
         }
 
+        /// <summary>GG-T2070: the stage's scripted withdrawal, once its plate clangs or ended party turns are reached: the
+        /// battle ends as <see cref="BattlePhase.Withdrawn"/> with the party's line to the Commander. Returns true if it ended.</summary>
+        private bool CheckWithdraw()
+        {
+            var w = S.Stage?.Withdraw;
+            if (S.IsOver || w == null) return S.IsOver;
+            bool due = (w.AfterPlateClangs > 0 && S.Results.PlateClangs >= w.AfterPlateClangs)
+                || (w.AfterTurns > 0 && S.Results.TurnsEnded >= w.AfterTurns);
+            if (!due) return false;
+            S.Phase = BattlePhase.Withdrawn;
+            Announce(w.Line);
+            Emit(new BattleEndedEvent { Victory = false, Withdrawn = true, Line = w.Line });
+            return true;
+        }
+
         // ─────────────────────────────────────────────────────────────────────────────
         // Mana
         // ─────────────────────────────────────────────────────────────────────────────
 
-        /// <summary>An earned mana gain (§3.1.0): damped by the share of full spell meters, then added to every meter. Every
-        /// caller is an earned source; whole grants (items, pickups, steal, gear) call GrantOrbs. Earning stops while
-        /// every meter is full.</summary>
+        /// <summary>An earned mana gain (§3.1.0): damped by how full the party pool is, then added to it. Every caller is an
+        /// earned source; whole grants (items, pickups, steal, gear) call GrantOrbs. Earning stops while the pool is full.</summary>
         private void EarnMana(int amount, int sourceId, string reason, int participants = 0, int chain = 0)
         {
-            if (S.AllSpellsFull) return;
+            if (S.PartyManaFull) return;
             amount = BattleEngine.DampedCharge(S, amount);
             if (amount <= 0) return;
             GainMana(amount, sourceId, reason, e => { e.Kind = ManaGainKind.Earned; e.Participants = participants; e.Chain = chain; });
         }
 
-        /// <summary>A whole grant (§3.1.0): <paramref name="orbs"/> x <see cref="BattleConfig.ManaPointsPerOrb"/> points to
-        /// every meter as one undamped gain. One that finds every meter full is still reported (Amount 0, no meters), so
-        /// the Log can say so.</summary>
+        /// <summary>A whole grant (§3.1.0): <paramref name="orbs"/> x <see cref="BattleConfig.ManaPointsPerOrb"/> points into
+        /// the pool as one undamped gain; points past capacity are lost and reported. One that finds the pool full is still
+        /// reported (Amount 0, all wasted), so the Log can say so.</summary>
         private void GrantOrbs(int orbs, int sourceId, string reason)
         {
             if (orbs <= 0) return;
-            if (!GainMana(orbs * BattleConfig.ManaPointsPerOrb, sourceId, reason, e => e.Orbs = orbs))
-                Emit(new ManaGainedEvent { SourceId = sourceId, Reason = reason, Kind = ManaGainKind.Grant, Orbs = orbs });
+            GrantMana(orbs * BattleConfig.ManaPointsPerOrb, sourceId, reason, orbs);
         }
 
-        /// <summary>Applies a gain (or a negative siphon) to the spell meters and reports it; false when no meter moved.</summary>
+        /// <summary>A whole grant of <paramref name="points"/> (§3.1.0), the same way as <see cref="GrantOrbs"/>; a grant made
+        /// in points (mana carried on the road, Mana Casks, Well Rested) reports 0 <paramref name="orbs"/>.</summary>
+        private void GrantMana(int points, int sourceId, string reason, int orbs = 0)
+        {
+            if (points <= 0) return;
+            if (!GainMana(points, sourceId, reason, e => e.Orbs = orbs))
+                Emit(new ManaGainedEvent
+                {
+                    SourceId = sourceId, Reason = reason, Kind = ManaGainKind.Grant, Orbs = orbs,
+                    Before = S.PartyMana, After = S.PartyMana, Capacity = BattleConfig.PartyManaCapacity, Wasted = points,
+                });
+        }
+
+        /// <summary>Applies a gain (or a negative siphon) to the party pool and reports it, then a SpellReadyEvent for each
+        /// spell it made affordable; false when the pool didn't move.</summary>
         private bool GainMana(int points, int sourceId, string reason, Action<ManaGainedEvent> tag = null)
         {
             var e = BattleEngine.GainMana(S, points, reason, sourceId);
             if (e == null) return false;
             tag?.Invoke(e);
             Emit(e);
-            foreach (var d in e.Readied)
-                Emit(new SpellReadyEvent { UnitId = d.UnitId, Slot = d.Slot, AbilityId = S.UnitById(d.UnitId)?.Bar[d.Slot].AbilityId });
+            foreach (var u in S.Units)
+            {
+                if (!u.IsHero || !u.Alive) continue;
+                for (int i = 0; i < u.Bar.Count; i++)
+                {
+                    int price = S.SpellPrice(u, i);
+                    if (price > e.Before && price <= e.After) Emit(new SpellReadyEvent { UnitId = u.Id, Slot = i, AbilityId = u.Bar[i].AbilityId });
+                }
+            }
             return true;
         }
 
@@ -966,7 +1006,7 @@ namespace GridGame.Core.Battle
             if (def.Roots && u.IsFloating) { Announce("Floating!", u.Id); return; } // GG-T859: roots find no ground to grip
             if (def.Frightens) // GG-T916: bosses and Heavy units don't scare; the rest remember what they fear
             {
-                if (IsBossLike(u) || u.IsHeavy) { Announce("Immune!", u.Id); return; }
+                if (u.IsBossLike || u.IsHeavy) { Announce("Immune!", u.Id); return; }
                 var src = sourceId >= 0 ? S.UnitById(sourceId) : null;
                 if (src == null || !src.Alive || !src.OnBoard) src = NearestFoeOf(u);
                 sourceId = src?.Id ?? -1;
@@ -1017,10 +1057,6 @@ namespace GridGame.Core.Battle
             Emit(new CastCancelledEvent { EntryId = cast.Id, CasterId = u.Id, AbilityId = cast.AbilityId, Reason = "rooted" });
         }
 
-        /// <summary>Same test as <see cref="Taming.WhyNot"/>'s "Too mighty": a Boss tag, a rule break, or boss phases.</summary>
-        private static bool IsBossLike(Unit u) =>
-            u.Def.HasTag("Boss") || u.RuleBreak != RuleBreak.None || (u.Def.BossPhases != null && u.Def.BossPhases.Count > 0);
-
         /// <summary>The nearest living, on-board unit of the opposing side (footprint Manhattan, ties by lowest Id), or null.</summary>
         private Unit NearestFoeOf(Unit u)
         {
@@ -1044,11 +1080,12 @@ namespace GridGame.Core.Battle
         }
 
         /// <summary>GG-T857 (§13.5): a <see cref="BuffDef.PlateChip"/> debuff takes a fixed bite out of the bearer's plate
-        /// whichever way it faces, unlike a blow, which only dents it from the front. Same events as a blow on the plate.</summary>
+        /// whichever way it faces, unlike a blow, which only dents it from the front. Same events as a blow on the plate.
+        /// GG-T2069: an unyielding plate shrugs the bite off (a 0 clang).</summary>
         private void ChipPlate(Unit u, int amount, int sourceId)
         {
             if (!u.HasPlate || amount <= 0) return;
-            int bite = Math.Min(amount, u.PlateHp);
+            int bite = Unyielding(u) ? 0 : Math.Min(amount, u.PlateHp);
             u.PlateHp -= bite;
             Emit(new PlateHitEvent { UnitId = u.Id, AttackerId = sourceId, Amount = bite, Left = u.PlateHp, Max = u.PlateMax });
             if (u.PlateHp == 0)

@@ -80,22 +80,16 @@ namespace GridGame.App
         /// <summary>GG-T1377: the battle lessons by id, in their first-battle order; a drill's stage picks and places them.</summary>
         private static readonly Lesson[] AllLessons =
         {
-            new Lesson { Id = "move", Title = "Move us", DemoMove = true, Waits = true,
-                Short = "Commander, drag any of us tile by tile. Whoever stands in the way swaps into the tile we leave, and moving never hurts.",
-                Text = "Commander, send us where you want us: drag one of us across the board, tile by tile. Anyone in the way swaps into the tile we just left — moving never hurts anyone.",
-                Example = "Example: follow the glowing path to the glowing tile.",
-                Done = (b, c, e) => c is MoveCommand,
-                Marks = b => b.MoveMarks(b.BotMove(), null) },
             new Lesson { Id = "pincer", Title = "Pincer it", DemoMove = true, Waits = true, Scene = "pincer",
-                Short = "Commander, put a foe in a straight line between two of us and we PINCER it. Both of us strike.",
-                Text = "Commander, put an enemy in a straight line between two of us and we PINCER it — both of us strike. Any of us linked to an attacker by an unbroken chain of allies joins in as a supporter, each with our own support action.",
+                Short = "Commander, drag one of us tile by tile; moving never hurts. Put a foe in a straight line between two of us and we PINCER it. Both of us strike.",
+                Text = "Commander, drag one of us across the board, tile by tile: anyone in the way swaps into the tile we just left, and moving never hurts. Put an enemy in a straight line between two of us and we PINCER it — both of us strike. Any of us linked to an attacker by an unbroken chain of allies joins in as a supporter, each with our own support action.",
                 Example = "Example: Hero · Slime · Hero in a row or column.",
                 Done = (b, c, e) => e.Exists(x => x is PincerFormedEvent p && p.Team == Team.Hero),
                 Marks = b => b.MoveMarks(b.FindMove(pv => pv.Pincers.Exists(p => p.A.IsHero)), "Drag the {0} along the dotted line: the drop traps the foe between two heroes.") },
             // GG-T252: recognition over recall — anything on screen explains itself. GG-T450: a tap reads it too.
             new Lesson { Id = "read", Title = "Read the field", Patience = 3, DoneOnInspect = true,
-                Short = "Commander, size them up first: tap any of us, a foe, a timeline icon or a spell slot to read its card. Holding reads it too.",
-                Text = "Commander, size up the field before you order us: tap one of us, an enemy or an icon on the timeline to read its card; tap a spell slot that can't be used yet to see why. The card stays until your next tap. Holding anything — a spell slot or status pip too — reads it without acting.",
+                Short = "Commander, size them up first: tap any of us, a foe or a timeline icon to read its card; Abilities lists every move. Holding reads it too.",
+                Text = "Commander, size up the field before you order us: tap one of us, an enemy or an icon on the timeline to read its card; in Abilities, open a move that can't be used yet to see why. The card stays until your next tap. Holding anything — a status pip too — reads it without acting.",
                 Example = "Example: tap a slime to open its card.",
                 Done = (b, c, e) => false,
                 Marks = b => b.ReadMarks() },
@@ -115,22 +109,9 @@ namespace GridGame.App
                 Example = "Example: lift one of us, then drag off the board and let go.",
                 Done = (b, c, e) => c is MoveCommand,
                 Marks = b => b.CancelMarks() },
-            // GG-T731: what mana is, before Mana teaches how to earn it (each spell's own fill bar, §3.1.0, GG-T1821).
-            new Lesson { Id = "orbs", Title = "Spell mana", Patience = 2,
-                Short = "Commander, each of our spells has its own bar. Mana fills it as we fight; a full bar glows, ready to cast.",
-                Text = "Commander, every spell on our bar has its own mana bar. As we earn mana, every spell's bar fills by the same amount, so a cheap spell fills sooner than a costly one. A full bar glows: that spell is ready to cast, and casting it empties only its own bar.",
-                Example = "Example: watch the spell bars fill as our pincers land.",
-                Done = (b, c, e) => e.Exists(x => x is ManaGainedEvent g && g.Amount > 0),
-                Marks = b => b.OrbMarks() },
-            new Lesson { Id = "mana", Title = "Earn mana",
-                Short = "Commander, our pincers fill every spell's bar with mana.",
-                Text = "Commander, our pincers pour mana into every spell's bar. Lean pincers earn the most: every extra one of us divides the mana, every chain link multiplies it.",
-                Example = "Example: two of us taking half a foe's HP earn 60 mana for every spell.",
-                Done = (b, c, e) => e.Exists(x => x is ManaGainedEvent m && m.Kind == ManaGainKind.Earned && m.Reason == "pincer"), Patience = 3,
-                Marks = b => b.ManaMarks() },
             new Lesson { Id = "chain", Title = "Chain them", DemoMove = true, Waits = true, Scene = "chain",
-                Short = "Commander, one order can set off several pincers at once: a CHAIN. Every link strikes and earns more mana.",
-                Text = "Commander, one drag can set off several pincers in a row — a CHAIN. Every link strikes, and every link earns more mana than the last.",
+                Short = "Commander, one order can set off several pincers at once: a CHAIN. Every link strikes and fills our mana bar.",
+                Text = "Commander, one drag can set off several pincers in a row — a CHAIN. Every link strikes, and every link adds more to our mana bar than the last.",
                 Example = "Example: line both foes up between us, then drag the last of us in.",
                 Done = (b, c, e) => e.Exists(x => x is PincerFormedEvent p && p.Team == Team.Hero && p.ChainIndex >= 1),
                 Marks = b => b.MoveMarks(b.FindMove(pv => pv.Pincers.Count(p => p.A.IsHero) >= 2), "Drag the {0} along the dotted line: the drop closes two pincers at once.") },
@@ -141,11 +122,11 @@ namespace GridGame.App
                 Done = (b, c, e) => e.Exists(x => x is PincerFormedEvent p && p.Team == Team.Hero && p.Supporters.Count > 0),
                 Marks = b => b.MoveMarks(b.FindMove(pv => pv.Pincers.Exists(p => p.A.IsHero && p.SupportersA.Count + p.SupportersB.Count > 0)), "Drag the {0} along the dotted line: the third hero joins in as a supporter.") },
             new Lesson { Id = "spell", Title = "Call a spell", FocusSlot = 0, Waits = true, Scene = "spell",
-                Short = "Commander, tap one of us, a lit spell, a target, then Cast. A spell charges on the timeline, then lands.",
-                Text = "Commander, to call a spell tap one of us, a lit spell, then a target, then Cast. A spell charges first — its bar fills as time moves — then it flies and lands.",
-                Example = "Example: the Healer → Heal → a hurt ally → Cast.",
+                Short = "Commander, the thin bar above Abilities is the whole party's mana, and every action fills it. A spell lights once the bar holds its cost.",
+                Text = "Commander, the thin bar above Abilities, Info and GUARD is the whole party's mana. Every action fills it: pincers, chain links, kills, breaking a cast, GUARD. A spell lights once the bar holds its cost, and casting spends that cost from the bar. To call one, tap one of us, Abilities, the spell, a target, then Cast; it charges on the timeline, then lands. Skills cost no mana and recharge after use, and items come in stacks.",
+                Example = "Example: the Healer → Abilities → Heal → a hurt ally → Cast.",
                 Done = (b, c, e) => e.Exists(x => x is CastQueuedEvent q && !q.IsCharge),
-                Marks = b => b.SlotMarks(a => a.Kind == AbilityKind.Spell, preferHeal: true) },
+                Marks = b => b.ManaBarMarks(b.SlotMarks(a => a.Kind == AbilityKind.Spell, preferHeal: true)) },
             new Lesson { Id = "buffs", Title = "Buffs & debuffs", Patience = 3, Waits = true, Scene = "buffs",
                 Short = "Commander, coloured pips on a token are its buffs (blue) and debuffs (purple). Tap it to read them.",
                 Text = "Commander, watch the coloured pips on a token: its buffs (blue) and debuffs (purple), like poison, haste, shields, slows. Hold one of us or a foe, or a pip in the panel, to read exactly what each does and how long it lasts.",
@@ -162,15 +143,15 @@ namespace GridGame.App
             new Lesson { Id = "taunt", Title = "Roles & Taunt", FocusSlot = 0, Waits = true, Scene = "taunt", SceneFirst = true,
                 Short = "Commander, each of us has a role. Order the Tank to Taunt and every foe in reach comes for it, so our casters can finish their spells.",
                 Text = "Commander, each of us has a role. The Tank taunts: Taunt makes every enemy in reach come for it, so our casters can finish their spells. Strikers hit hardest, the Healer mends.",
-                Example = "Example: the Tank → Taunt → Go.",
+                Example = "Example: the Tank → Taunt → Perform.",
                 Done = (b, c, e) => e.Exists(x => x is BuffAppliedEvent a && a.BuffId == "taunting"),
                 Marks = b => b.SlotMarks(a => (a.Id ?? "").Contains("taunt")) },
             new Lesson { Id = "guard", Title = "Guard us", Patience = 2,
-                Short = "Commander, GUARD gives up our turn: time skips to the next enemy with all of us shielded. Call it when there's no good move or no time. Time we don't use is banked as mana in every spell's bar.",
-                Text = "Commander, GUARD gives up what is left of our turn: the clock skips to the next enemy turn with all of us shielded. Call it when there is no good move, or when the gap before the next enemy is too short for any action. The turn time we leave unused is banked as mana in every spell's bar.",
-                ShortHeroTimeline = "Commander, GUARD gives up the acting hero's turn: it is shielded and the clock runs on to the next hero's icon. Call it when there's no good move or no time. Time we don't use is banked as mana in every spell's bar.",
-                TextHeroTimeline = "Commander, GUARD gives up the acting hero's turn: that hero is shielded and the clock runs on to the next hero's icon, foes acting on the way. Call it when there is no good move, or when the gap before the next icon is too short for any action.",
-                Example = "Example: tap GUARD at the top right.",
+                Short = "Commander, GUARD defends and adds mana: time skips to the next enemy with all of us shielded, and the time we don't use fills our mana bar. Call it when there's no good move or no time.",
+                Text = "Commander, GUARD gives up what is left of our turn: the clock skips to the next enemy turn with all of us shielded. Call it when there is no good move, or when the gap before the next enemy is too short for any action. The turn time we leave unused flows into our mana bar.",
+                ShortHeroTimeline = "Commander, GUARD defends and adds mana: the acting hero is shielded, the clock runs on to the next hero's icon, and the time we don't use fills our mana bar. Call it when there's no good move or no time.",
+                TextHeroTimeline = "Commander, GUARD gives up the acting hero's turn: that hero is shielded and the clock runs on to the next hero's icon, foes acting on the way. Call it when there is no good move, or when the gap before the next icon is too short for any action. The turn time we leave unused flows into our mana bar.",
+                Example = "Example: tap GUARD at the bottom right.",
                 Done = (b, c, e) => c is ShieldCommand,
                 Marks = b => b.GuardMarks() },
             new Lesson { Id = "pickup", Title = "Grab pickups", Waits = true, Scene = "pickup",
@@ -191,12 +172,6 @@ namespace GridGame.App
                 Example = "Example: hold an armored foe later on to see its plate and which way it faces.",
                 Done = (b, c, e) => e.Exists(x => x is PlateBrokenEvent),
                 Marks = b => b.PlateMarks() },
-            new Lesson { Id = "ready", Title = "Ready, Commander", Patience = 99,
-                Short = "That's all we know, Commander: move us, pincer, chain for mana, cast with care, let the Tank take the hits. Lead us through the last wave!",
-                Text = "That's all we know, Commander: move us, pincer, chain for mana, cast with care, let the Tank take the hits. Lead us through the last wave!",
-                Example = "Tip: Settings → How to play has all of this, and can replay the lessons.",
-                Done = (b, c, e) => false,
-                Marks = b => b.ReadyMarks() },
         };
 
         /// <summary>GG-T190: did this command's drag shove an enemy into a line that its drop then pincered?</summary>
@@ -224,7 +199,7 @@ namespace GridGame.App
         /// <summary>GG-T1377: "Drill n of 5": this stage's place among campaign.json's Tutorial drills.</summary>
         private string DrillLabel()
         {
-            var drills = App.Content.Campaign?.Tutorial ?? new List<string>();
+            var drills = Drills.OrderOf(App.Content, State.Stage?.Id);
             int n = drills.FindIndex(id => string.Equals(id, State.Stage?.Id, StringComparison.OrdinalIgnoreCase));
             return n < 0 ? "" : $"Drill {n + 1} of {drills.Count} · ";
         }
@@ -244,7 +219,7 @@ namespace GridGame.App
             if (App.Save != null && !practice)
             {
                 foreach (var l in Lessons) Coach.MarkSeen(App.Save, "battle-" + l.Id);
-                if ((App.Content.Campaign?.Tutorial ?? new List<string>()).All(id => DrillLessonsSeen(App.Save, App.Content.TryStage(id))))
+                if (Drills.NewGameOrder(App.Content).All(id => DrillLessonsSeen(App.Save, App.Content.TryStage(id))))
                     App.Save.TutorialDone = true;
                 App.Persist();
             }
@@ -319,10 +294,9 @@ namespace GridGame.App
             var hero = State.Units.FirstOrDefault(u => u.IsHero && u.Alive && u.Def.Role == l.FocusRole);
             if (hero == null) return;
             SelectHero(hero.Id);
-            if (l.FocusSlot >= 0 && l.FocusSlot < slotViews.Count)
+            if (l.FocusSlot >= 0 && l.FocusSlot < BarSlots && abilitiesButton != null)
             {
-                var slot = slotViews[l.FocusSlot];
-                App.StartCoroutine(Tween.Pop(slot, 1.15f, 0.4f));
+                App.StartCoroutine(Tween.Pop(abilitiesButton, 1.15f, 0.4f));
                 App.StartCoroutine(Tween.Pop(board.Units[hero.Id].Root, 1.12f, 0.4f));
             }
         }
@@ -359,7 +333,7 @@ namespace GridGame.App
             btns.style.alignSelf = Align.FlexStart;
             bool last = TutorialStep == Lessons.Length - 1;
             Button first = null;
-            if (last) (first = RowIcon.IconButton("Got it", RowKind.Confirm, FinishTutorial, "btn--small btn--primary", btns)).name = "tutorial-done";
+            if (last) (first = RowIcon.IconButton("Got it", RowKind.Confirm, FinishTutorial, "btn--small btn--primary", btns, confirmTap: false)).name = "tutorial-done";
             else if (!LessonWaiting) (first = RowIcon.IconButton("Next", RowKind.Enter, NextLesson, "btn--small btn--primary", btns)).name = "tutorial-next";
             if (first != null) Ui.Margin(first, right: Space.S24);
             RowIcon.IconButton("Skip", RowKind.Close, FinishTutorial, "btn--small", btns).name = "tutorial-skip";
@@ -497,7 +471,7 @@ namespace GridGame.App
                 Id = "drill-intro-" + stage.Id,
                 Kicker = DrillLabel().TrimEnd(' ', '·'),
                 Title = stage.Name,
-                Text = stage.Intro,
+                Text = string.Equals(App.Content.Campaign?.Tutorial?.FirstOrDefault(), stage.Id, StringComparison.OrdinalIgnoreCase) ? Coach.LoopLine + "\n\n" + stage.Intro : stage.Intro,
                 Hold = CoachHold,
                 Practice = practice,
                 Finished = how =>
@@ -548,13 +522,13 @@ namespace GridGame.App
             if (Coach.Pending(s, "battle-guard") && BattleEngine.TooLittleTime(State))
             {
                 RunSystem("battle-guard", "Guard", TurnRules.HeroesOnTimeline(State) // GG-T815 (§2.13.3): Guard shields only the acting hero
-                    ? "Too little time for this hero to act before the next icon. GUARD gives its turn up, shielded."
-                    : "Too little time for any hero to act before the next enemy. GUARD gives the turn up with every hero shielded.", GuardMarks());
+                    ? "Too little time for this hero to act before the next icon. GUARD gives its turn up, shielded, and the time left fills the mana bar."
+                    : "Too little time for any hero to act before the next enemy. GUARD gives the turn up with every hero shielded, and the time left fills the mana bar.", GuardMarks());
                 return;
             }
             if (Coach.Pending(s, "battle-potion") && PotionPick() is (Unit hero, int slot))
             {
-                RunSystem("battle-potion", "Potions", "A potion on a hero's bar acts at once and uses no spell bar. Drink one before a hurt hero falls.", CastMarks(hero, slot));
+                RunSystem("battle-potion", "Potions", "A potion acts at once and costs no mana; each drink spends one from its stack. Drink one before a hurt hero falls.", CastMarks(hero, slot));
                 return;
             }
             if (comboLanded >= ComboRank.B)
@@ -589,8 +563,37 @@ namespace GridGame.App
                 return;
             }
             if (Coach.Pending(s, "battle-hidden") && HiddenMine() is Coord mine)
+            {
                 RunSystem("battle-hidden", "Hidden mines", "A buried [Mine] shows for a moment, then fades: it is [Hidden]. Foes can't see yours and you can't see theirs, until someone steps on it and it pops.", HiddenMarks(mine));
+                return;
+            }
+            StartJustInTimeLesson();
         }
+
+        /// <summary>GG-T1960: the drill lessons that left the drills (UX review §4.4), each taught the first time its situation
+        /// is on the board in a real stage, at most one per <see cref="JustInTimeGapSeconds"/>.</summary>
+        private static readonly string[] JustInTimeLessons = { "support", "shove", "buffs", "taunt", "pickup", "interrupt", "plate" };
+
+        private const float JustInTimeGapSeconds = 60f;
+        private float lastJustInTimeAt = float.NegativeInfinity;
+
+        private void StartJustInTimeLesson()
+        {
+            if (State.Tutorial || Time.unscaledTime - lastJustInTimeAt < JustInTimeGapSeconds) return;
+            foreach (var id in JustInTimeLessons)
+            {
+                if (!Coach.Pending(App.Save, "battle-" + id) || (id == "taunt" && !HealerHurt())) continue;
+                var l = AllLessons.First(x => x.Id == id);
+                var marks = SafeMarks(l.Marks);
+                if (marks.Count == 0) continue;
+                lastJustInTimeAt = Time.unscaledTime;
+                RunSystem("battle-" + id, l.Title, l.Short, marks);
+                return;
+            }
+        }
+
+        /// <summary>GG-T1960: Taunt is taught once a foe has reached the party's Healer.</summary>
+        private bool HealerHurt() => State.Units.Exists(u => u.IsCommandable && u.Alive && u.Def.Role == "Healer" && u.HpFraction < 1f);
 
         // ── GG-T908: Heavy foes, tactical tiles, hidden mines ──
 
@@ -720,7 +723,7 @@ namespace GridGame.App
         {
             if (!State.Units.Exists(u => u.IsCommandable && u.Alive && u.HpFraction < 0.8f)) return null;
             foreach (var h in State.Units.Where(u => u.IsCommandable && u.Alive))
-                for (int i = 0; i < slotViews.Count; i++)
+                for (int i = 0; i < BarSlots; i++)
                 {
                     var a = BattleEngine.SlotAbility(State, h, i);
                     if (a != null && a.Kind == AbilityKind.Item && BattleEngine.GetSlotStatus(State, h.Id, i) == SlotStatus.Ready) return (h, i);
@@ -736,7 +739,7 @@ namespace GridGame.App
         {
             var found = new List<(Unit hero, int slot, AbilityDef a)>();
             foreach (var h in State.Units.Where(u => u.IsCommandable && u.Alive))
-                for (int i = 0; i < slotViews.Count; i++)
+                for (int i = 0; i < BarSlots; i++)
                 {
                     var a = BattleEngine.SlotAbility(State, h, i);
                     if (a != null && want(a) && BattleEngine.GetSlotStatus(State, h.Id, i) == SlotStatus.Ready) found.Add((h, i, a));
@@ -886,32 +889,11 @@ namespace GridGame.App
             };
         }
 
-        /// <summary>A coach step on the commandable hero's first spell bar (§3.1.0: mana fills each spell's own bar,
-        /// GG-T1821), or null when it carries no spell.</summary>
-        private List<CoachStep> SpellBarMarks(Func<AbilityDef, string> caption)
-        {
-            var hero = State.Units.FirstOrDefault(u => u.IsCommandable && u.Alive);
-            for (int i = 0; hero != null && i < slotViews.Count; i++)
-            {
-                var a = BattleEngine.SlotAbility(State, hero, i);
-                if (a == null || State.ManaFull(hero, i) <= 0) continue;
-                int k = i;
-                return new List<CoachStep> { new CoachStep { Caption = caption(a), Element = () => k < slotViews.Count ? slotViews[k].Q("meter") : null, Info = true } };
-            }
-            return null;
-        }
-
-        /// <summary>GG-T731: what mana is, shown on a spell's own fill bar.</summary>
-        private List<CoachStep> OrbMarks() =>
-            SpellBarMarks(_ => "Each spell has its own bar. Mana fills it as we fight; a full bar glows: that spell is ready to cast.");
-
-        private List<CoachStep> ManaMarks() =>
-            SpellBarMarks(a => $"Pincers, strikes, kills and Clutch! moments fill every spell's bar: {a.Name} glows when its bar is full and ready to cast (tap the bar).");
-
-        /// <summary>A cast mark: tap the hero, its slot, the target (when it has one), then Cast / Use / Go.</summary>
+        /// <summary>A cast mark: tap the hero, Abilities, the move's tab and row, Perform / Cast / Use, the target (when it has
+        /// one), then Cast / Use / Go.</summary>
         private List<CoachStep> CastMarks(Unit hero, int slot)
         {
-            if (hero == null || slot < 0 || slot >= slotViews.Count) return null;
+            if (hero == null || slot < 0 || slot >= BarSlots) return null;
             var a = BattleEngine.SlotAbility(State, hero, slot);
             if (a == null || BattleEngine.GetSlotStatus(State, hero.Id, slot) != SlotStatus.Ready) return null;
             int id = hero.Id;
@@ -927,15 +909,32 @@ namespace GridGame.App
                     : valid.Where(t => State.UnitAt(t) is Unit u && u.IsHero).OrderBy(t => State.UnitAt(t).HpFraction).FirstOrDefault();
                 target = valid.Contains(pick) ? pick : valid[0];
             }
-            string verb = a.Kind == AbilityKind.Item ? "Use" : a.Kind == AbilityKind.Spell ? "Cast" : "Go";
+            string verb = CommitVerb(a);
+            var path = ActionTree.PathTo(ActionTree.For(State, hero), slot);
+            if (path == null) return null;
             bool Aiming() => coachCommitted || (SelectedHeroId == id && TargetingSlot == slot);
+            bool Ready() => coachCommitted || (SelectedHeroId == id && BattleEngine.GetSlotStatus(State, id, slot) == SlotStatus.Ready);
+            bool SheetOpen() => AbilitiesOpen && sheetHeroId == id;
+            bool SheetAt(int depth) => SheetOpen() && sheetPath.Count > depth
+                && Enumerable.Range(0, depth + 1).All(i => sheetPath[i].Name == path[i].Name && sheetPath[i].Slot == path[i].Slot);
             var marks = new List<CoachStep>
             {
                 new CoachStep { Caption = $"Tap the {hero.Name}.", Area = () => UnitRect(id),
                     Done = () => coachCommitted || (SelectedHeroId == id && !pressing), Valid = () => State.UnitById(id) is Unit u && u.Alive },
-                new CoachStep { Caption = $"Tap {a.Name}.", Element = () => slot < slotViews.Count ? slotViews[slot] : null,
-                    Done = Aiming, Valid = () => coachCommitted || (SelectedHeroId == id && BattleEngine.GetSlotStatus(State, id, slot) == SlotStatus.Ready) },
+                new CoachStep { Caption = $"Tap Abilities to find {a.Name}.", Element = () => abilitiesButton,
+                    Done = () => Aiming() || SheetOpen(), Valid = Ready },
             };
+            // The sheet (GG-T1922): the move's tab, any folder holding it, its row, then the commit button. A step the sheet
+            // already stands past (it opened on that tab) is done at once.
+            for (int d = 0; d < path.Count; d++)
+            {
+                var node = path[d];
+                int depth = d;
+                string el = node.IsMove ? "move" + node.Slot : d == 0 ? "tab-" + node.Name.ToLowerInvariant().Replace(' ', '-') : "folder-" + node.Name.ToLowerInvariant();
+                marks.Add(new CoachStep { Caption = node.IsMove ? $"Tap {a.Name}." : d == 0 ? $"Tap the {node.Name} tab." : $"Open {node.Name}.",
+                    Element = () => sheetVeil?.Q(el), Done = () => Aiming() || SheetAt(depth), Valid = Ready });
+            }
+            marks.Add(new CoachStep { Caption = $"Tap {CommitVerb(a)}.", Element = () => sheetVeil?.Q("abilities-commit"), Done = Aiming, Valid = Ready });
             if (target is Coord t)
             {
                 var who = State.UnitAt(t);
@@ -976,16 +975,23 @@ namespace GridGame.App
             return marks;
         }
 
-        /// <summary>Ready: the last wave's foes, all of the board (GG-T542: every lesson points at something).</summary>
-        private List<CoachStep> ReadyMarks() => board == null ? null : new List<CoachStep>
-        {
-            new CoachStep { Caption = "Clear the last wave: every foe on the board (tap to begin).", Element = () => board?.Root, Info = true },
-        };
-
         private List<CoachStep> GuardMarks() => guardButton == null ? null : new List<CoachStep>
         {
-            new CoachStep { Caption = "Tap GUARD.", Element = () => guardButton, Done = () => coachCommitted },
+            new CoachStep { Caption = "This thin bar is the party's mana. GUARD adds the time you leave to it (tap it).", Element = () => partyManaHost, Info = true },
+            new CoachStep { Caption = "Tap GUARD: it shields and adds mana.", Element = () => guardButton, Done = () => coachCommitted },
         };
+
+        /// <summary>GG-T1934: the spell lesson opens on the party mana bar and the action row before the cast's own marks.</summary>
+        private List<CoachStep> ManaBarMarks(List<CoachStep> cast)
+        {
+            if (cast == null || partyManaHost == null) return cast;
+            cast.InsertRange(0, new[]
+            {
+                new CoachStep { Caption = "This thin bar is the whole party's mana. Every action fills it, and a spell spends its cost from it (tap it).", Element = () => partyManaHost, Info = true },
+                new CoachStep { Caption = "Abilities holds every spell, skill and item; Info reads the field; GUARD defends and adds mana (tap the row).", Element = () => abilityBar, Info = true },
+            });
+            return cast;
+        }
 
         private List<CoachStep> PlateMarks()
         {

@@ -20,11 +20,17 @@ namespace GridGame.App
     /// </summary>
     public sealed partial class BattleScreen
     {
-        // ── Geometry (design px). The frame spans the stage; the slot sits on the left gutter, GUARD on the right. ──
-        private const float TimelineY = 250f;
-        private const float TimelineFrameHeight = 150f;
+        // ── Geometry (design px). The frame spans the stage; the slot sits on the left gutter, the tray at the right end. ──
+        /// <summary>GG-T2118 (owner 2026-11-28, §9.0): the timeline sits a gutter under the board, in the thumb zone, above the
+        /// party mana strip and the action row.</summary>
+        private static float TimelineY => BoardBottom + Space.S8 + TimelineFrameHeight / 2f;
+        /// <summary>GG-T2142: the frame reserves its own row under the diamonds for the gap hint (the seconds and what fits), so the
+        /// mana strip and the action row under the frame never cover it, whatever size the text draws at.</summary>
+        private const float GapLabelHeight = Size.Icon;
+        private const float TimelineFrameHeight = TrackY + IconSpan / 2f + Space.S4 + GapLabelHeight;
+        private static float TimelineBottom => TimelineY + TimelineFrameHeight / 2f;
         /// <summary>The track line's y inside the timeline frame; every icon centres on it.</summary>
-        private const float TrackY = TimelineFrameHeight / 2f;
+        private const float TrackY = 75f;
         private const float Sqrt2 = 1.41421356f;
         private const float IconSide = 60f, IconSpan = IconSide * Sqrt2, IconBorder = 4f;
         private const float SlotSide = 96f, SlotSpan = SlotSide * Sqrt2, SlotBorder = 6f;
@@ -63,16 +69,17 @@ namespace GridGame.App
         private static float TrackX1 => TrayX0 - Space.S16 - IconSpan / 2f;
 
         // ── The recovery tray (GG-T319): after acting, a turn icon spends its recovery OFF the bar, here, between the
-        // track's right end and GUARD. Its diamonds sit in a diamond lattice (left = back on the bar soonest), shrunk
-        // and dimmed, each traced by a countdown ring; when one runs out the icon slides onto the bar at its entry. ──
-        private const float TrayScale = 0.58f;
-        /// <summary>The lattice step: two ringed tray diamonds a step apart along a diagonal sit edge to edge.</summary>
-        private const float TrayCell = 66f;
-        private static float TrayW => 2f * TrayCell;
-        /// <summary>Right edge of the tray: a gutter short of GUARD.</summary>
-        private static float TrayX1 => GameApp.StageWidth - Fit.Edge - Size.Target - Space.S16;
+        // track's right end and the stage edge. GG-T1954 (UX review #12): the tray is one "+N resting" chip, not a lattice
+        // of dimmed diamonds; an icon flies into the chip, hides while it recovers, and flies back out onto the bar at its
+        // entry when its recovery runs out. A tap on the chip lists who rests and when each comes back. ──
+        /// <summary>The scale an icon shrinks to as it flies into the chip (and grows from as it leaves).</summary>
+        private const float TrayScale = 0.35f;
+        /// <summary>Width (design px) the tray keeps at the track's right end for the resting chip.</summary>
+        private const float RestingChipWidth = 240f;
+        private static float TrayW => RestingChipWidth;
+        /// <summary>Right edge of the tray: the stage's edge gutter (GUARD lives on the ability bar, GG-T1904).</summary>
+        private static float TrayX1 => GameApp.StageWidth - Fit.Edge;
         private static float TrayX0 => TrayX1 - TrayW;
-        private static float TraySocketSide => TrayW / Sqrt2 + Space.S8;
         private static float XOfU(float u) => TrackX0 + Mathf.Clamp01(u) * (TrackX1 - TrackX0);
 
         private VisualElement timelineFrame, timelineBar, timelineIcons, timelineSlot, slotFrame, slotHalo;
@@ -99,7 +106,6 @@ namespace GridGame.App
         /// <summary>GG-T1071: icons mid-pushback: where the slide began (u), how far it has run (0..1), and the Y-axis
         /// turns it spins; LayoutIcons draws them eased from there toward their live u.</summary>
         private readonly Dictionary<int, (float fromU, float k, int turns)> pushSlides = new Dictionary<int, (float, float, int)>();
-        private VisualElement traySocket;
         /// <summary>Off for the very first sync of a build, so the opening layout doesn't fire arrival/glow sounds.</summary>
         private bool timelineSeeded;
 
@@ -123,7 +129,7 @@ namespace GridGame.App
             timelineBar.style.position = Position.Absolute;
             timelineBar.style.top = TrackY - Size.Track / 2f; timelineBar.style.height = Size.Track;
             timelineBar.style.backgroundColor = Palette.Text.WithA(0.85f);
-            timelineBar.style.borderTopLeftRadius = timelineBar.style.borderTopRightRadius = timelineBar.style.borderBottomLeftRadius = timelineBar.style.borderBottomRightRadius = 3;
+            timelineBar.style.borderTopLeftRadius = timelineBar.style.borderTopRightRadius = timelineBar.style.borderBottomLeftRadius = timelineBar.style.borderBottomRightRadius = Radius.R3;
 
             // A small diamond every second, a bigger one every five (no Zone, no "ACT": the left end is acting).
             int n = Mathf.Max(1, Mathf.RoundToInt(BattleConfig.BarSeconds));
@@ -137,22 +143,12 @@ namespace GridGame.App
                 d.style.top = TrackY - side / 2f;
                 d.style.rotate = new Rotate(45f);
                 d.style.backgroundColor = major ? Palette.Text : Palette.TextDim;
-                SetBorder(d, 2f, 2f, Palette.Ink);
+                SetBorder(d, Radius.R2, 2f, Palette.Ink);
                 frame.Add(d);
                 delimiters.Add((d, side, s));
             }
 
             BuildGapLane(frame);
-
-            // The tray's socket: one dark diamond the four-slot lattice fills, echoing the prominence slot at the left.
-            traySocket = new VisualElement { name = "tl-tray", pickingMode = PickingMode.Ignore };
-            traySocket.style.position = Position.Absolute;
-            traySocket.style.width = traySocket.style.height = TraySocketSide;
-            traySocket.style.top = TrackY - TraySocketSide / 2f;
-            traySocket.style.rotate = new Rotate(45f);
-            traySocket.style.backgroundColor = Palette.Ink.WithA(0.45f);
-            SetBorder(traySocket, 8f, 2f, Palette.TextDim.WithA(0.45f));
-            frame.Add(traySocket);
 
             timelineIcons = Ui.El("", frame);
             timelineIcons.name = "timeline-icons";
@@ -162,38 +158,47 @@ namespace GridGame.App
             timelineIcons.schedule.Execute(CycleBeat).Every(1200);
             timelineIcons.schedule.Execute(PulseTimeline).Every(33);
 
+            BuildRestingChip(frame);
+
             BuildSlot(frame);
 
-            var shield = Ui.Button("GUARD", () => { if (CanCommand()) Commit(new ShieldCommand()); }, "btn--icon", root);
-            shield.name = "shield";
-            guardButton = shield;
-            shield.style.position = Position.Absolute;
-            shield.style.right = Fit.Edge; shield.style.top = TimelineY - Size.Target / 2f; shield.style.width = shield.style.height = Size.Target;
-            shield.style.fontSize = TypeScale.Base;
             LayoutTimelineFrame();
         }
 
         // ── The gap (GG-T311, §2.0): the stretch between the left edge and the next enemy icon is the party's time ──
         private VisualElement gapLane;
-        private Label gapLabel;
+        private Label gapLabel, gapYou;
+        /// <summary>GG-T1944: the window lane is a block a chip tall, so it reads as a labelled stretch, not a line.</summary>
+        private const float GapBlockHeight = Size.Chip;
+        /// <summary>GG-T1944: the narrowest lane (design px) that still carries its "YOU" label.</summary>
+        private const float GapYouMinWidth = 96f;
         /// <summary>GG-T1091 (§2.13.2): "Round 3 · 2 of 4 moved", above the track's left end, only when rounds are kept.</summary>
         private Label roundLabel;
-        private Button guardButton;
-        private static readonly Color GapRoomy = new Color(0.35f, 0.85f, 0.45f), GapTight = new Color(1f, 0.72f, 0.2f), GapNone = new Color(1f, 0.3f, 0.25f);
+        private static readonly Color GapRoomy = Palette.Vfx.GapRoomy, GapTight = Palette.Vfx.GapTight, GapNone = Palette.Vfx.Harmful;
 
         private void BuildGapLane(VisualElement frame)
         {
             gapLane = new VisualElement { name = "tl-gap", pickingMode = PickingMode.Ignore };
             gapLane.style.position = Position.Absolute;
-            gapLane.style.top = TrackY - Size.Gauge / 2f; gapLane.style.height = Size.Gauge;
-            gapLane.style.borderTopLeftRadius = gapLane.style.borderTopRightRadius = gapLane.style.borderBottomLeftRadius = gapLane.style.borderBottomRightRadius = 7;
+            gapLane.style.top = TrackY - GapBlockHeight / 2f; gapLane.style.height = GapBlockHeight;
+            gapLane.style.borderTopLeftRadius = gapLane.style.borderTopRightRadius = gapLane.style.borderBottomLeftRadius = gapLane.style.borderBottomRightRadius = Radius.R8;
             gapLane.style.display = DisplayStyle.None;
             frame.Add(gapLane); // above the track, under the icons
+            gapYou = Ui.Text("YOU", "tiny shadow", gapLane);
+            gapYou.name = "tl-gap-you";
+            gapYou.pickingMode = PickingMode.Ignore;
+            gapYou.style.position = Position.Absolute;
+            gapYou.style.left = Space.S16; gapYou.style.top = Space.S0; gapYou.style.bottom = Space.S0;
+            gapYou.style.unityTextAlign = TextAnchor.MiddleLeft;
+            gapYou.style.color = Palette.Text;
+            Fonts.UseHeavy(gapYou);
             gapLabel = Ui.Text("", "tiny shadow", frame);
             gapLabel.name = "tl-gap-time";
+            Ui.Scrim(gapLabel); // GG-T1898
             gapLabel.pickingMode = PickingMode.Ignore;
             gapLabel.style.position = Position.Absolute;
-            gapLabel.style.top = TrackY + IconSpan / 2f - Space.S8;
+            gapLabel.style.top = TrackY + IconSpan / 2f + Space.S4; gapLabel.style.height = GapLabelHeight;
+            gapLabel.style.unityTextAlign = TextAnchor.MiddleCenter;
             gapLabel.style.display = DisplayStyle.None;
             Fonts.UseHeavy(gapLabel);
             roundLabel = Ui.Text("", "tiny shadow", frame);
@@ -203,7 +208,7 @@ namespace GridGame.App
             roundLabel.style.top = TrackY - IconSpan / 2f - Space.S8;
             roundLabel.style.left = XOfU(0f);
             roundLabel.style.maxWidth = Mathf.Max(0f, XOfU(1f) - XOfU(0f) - TempoLabelWidth); // GG-T1158: never runs under the tempo caption
-            roundLabel.style.whiteSpace = WhiteSpace.NoWrap; roundLabel.style.overflow = Overflow.Hidden; roundLabel.style.textOverflow = TextOverflow.Ellipsis;
+            roundLabel.style.whiteSpace = WhiteSpace.NoWrap;
             roundLabel.style.color = Palette.GoldLight;
             roundLabel.style.display = DisplayStyle.None;
             Fonts.UseHeavy(roundLabel);
@@ -248,6 +253,9 @@ namespace GridGame.App
             gapLane.style.left = XOfU(0f);
             gapLane.style.width = w;
             gapLane.style.backgroundColor = c.WithA(0.45f);
+            gapLane.style.borderTopColor = gapLane.style.borderBottomColor = gapLane.style.borderLeftColor = gapLane.style.borderRightColor = c;
+            gapLane.style.borderTopWidth = gapLane.style.borderBottomWidth = gapLane.style.borderLeftWidth = gapLane.style.borderRightWidth = 2f;
+            gapYou.style.display = w >= GapYouMinWidth ? DisplayStyle.Flex : DisplayStyle.None;
             string fits = skill && drag ? "move or skill" : drag ? "move only" : skill ? "skill only" : "Guard";
             if (TurnRules.OneHeroPerTurn(State) && (skill || drag)) // GG-T787 (§2.13.1): the gap holds one hero's one action
                 fits = "one hero: " + (skill && drag ? "move or skill" : drag ? "move" : "skill");
@@ -259,7 +267,7 @@ namespace GridGame.App
             float gapMin = Fit.Edge + SlotSpan + Space.S8; // GG-T1158: clear of the NOW portrait
             gapLabel.style.left = Mathf.Max(gapMin, XOfU(0f) + Mathf.Max(0f, w * 0.5f - 60f));
             gapLabel.style.maxWidth = Mathf.Max(0f, XOfU(1f) + IconSpan / 2f - gapMin);
-            gapLabel.style.whiteSpace = WhiteSpace.NoWrap; gapLabel.style.overflow = Overflow.Hidden; gapLabel.style.textOverflow = TextOverflow.Ellipsis;
+            gapLabel.style.whiteSpace = WhiteSpace.NoWrap;
         }
 
         /// <summary>The prominence slot: a gold socket holding a large diamond of the next (or acting) actor, its seconds under it.</summary>
@@ -273,12 +281,12 @@ namespace GridGame.App
             slotHalo = Halo(timelineSlot, SlotSpan);
             var socket = DiamondPart(timelineSlot, "tl-socket", SlotSide + 12f, SlotSpan);
             socket.style.backgroundColor = Palette.Ink.WithA(0.7f);
-            SetBorder(socket, 8f, 3f, Palette.Gold.WithA(0.9f));
+            SetBorder(socket, Radius.R8, 3f, Palette.Gold.WithA(0.9f));
             SelectionRing(timelineSlot, SlotSide + 26f, SlotSpan);
             slotFrame = DiamondPart(timelineSlot, "tl-frame", SlotSide, SlotSpan);
             slotFrame.style.backgroundColor = Palette.Ink;
             slotFrame.style.overflow = Overflow.Hidden;
-            SetBorder(slotFrame, 8f, SlotBorder, Palette.TeamFoe);
+            SetBorder(slotFrame, Radius.R8, SlotBorder, Palette.TeamFoe);
             slotFrame.style.display = DisplayStyle.None;
             slotTime = Ui.Text("", "tiny shadow", timelineSlot);
             slotTime.name = "tl-slot-time";
@@ -287,16 +295,29 @@ namespace GridGame.App
             slotTime.style.left = slotTime.style.right = Space.S0; slotTime.style.bottom = -Space.S8;
             slotTime.style.unityTextAlign = TextAnchor.MiddleCenter;
             Fonts.UseHeavy(slotTime);
-            InspectCard.Attach(timelineSlot, body => drawn.TryGetValue(slotEntry, out var e) && BuildTimelineCard(body, e), tap: true); // GG-T450
-            timelineSlot.RegisterCallback<ClickEvent>(_ => { if (drawn.TryGetValue(slotEntry, out var e)) OnTimelineTap(e.OwnerId); });
+            InspectCard.Attach(timelineSlot, body => !examining && drawn.TryGetValue(slotEntry, out var e) && BuildTimelineCard(body, e), tap: true); // GG-T450
+            timelineSlot.RegisterCallback<ClickEvent>(_ =>
+            {
+                if (!drawn.TryGetValue(slotEntry, out var e)) return;
+                if (examining) ExamineTimeline(timelineSlot, e);
+                else OnTimelineTap(timelineSlot, e.OwnerId);
+            });
         }
 
         /// <summary>The white selection ring behind a diamond (GG-T288), shown while its owner is the selected unit.</summary>
         private static void SelectionRing(VisualElement host, float side, float span)
         {
             var ring = DiamondPart(host, "tl-sel", side, span);
-            SetBorder(ring, 6f, 4f, Palette.White);
+            SetBorder(ring, Radius.R6, 4f, Palette.White);
             ring.style.display = DisplayStyle.None;
+        }
+
+        /// <summary>Shows a diamond's selection ring white for the selected unit, gold for the tap arrow's diamond (GG-T2118).</summary>
+        private void PickRing(VisualElement ring, VisualElement host, bool selected)
+        {
+            bool picked = tapArrowFrom == host;
+            ring.style.display = picked || selected ? DisplayStyle.Flex : DisplayStyle.None;
+            SetBorder(ring, Radius.R6, 4f, picked ? Palette.Gold : Palette.White);
         }
 
         /// <summary>The unit the panel shows: an inspected foe (or ally) if any, else the selected hero.</summary>
@@ -306,18 +327,118 @@ namespace GridGame.App
         /// <summary>
         /// GG-T288: tapping a timeline icon (or the prominence slot) selects its owner exactly as tapping it on the board
         /// does: a hero becomes the selected hero, a foe fills the info panel (gated by what the Bestiary knows). Pre-move
-        /// only: never mid-drag, mid-playback or while aiming a slot.
+        /// only: never mid-drag, mid-playback or while aiming a slot. GG-T2118: any tap but mid-drag also highlights the
+        /// diamond and draws the tap arrow from it to its owner's tile; tapping the same diamond again clears it.
         /// </summary>
-        private void OnTimelineTap(int unitId)
+        private void OnTimelineTap(VisualElement from, int unitId)
         {
-            if (!CanCommand() || TargetingSlot >= 0) return;
+            bool again = tapArrowFrom == from;
+            ClearTapArrow();
+            if (again) return;
             var u = State.UnitById(unitId);
             if (u == null || !u.Alive) return;
-            ClearHint();
-            if (u.IsCommandable) SelectHero(u.Id);
-            else { panelUnitId = u.Id; SyncPanel(); }
+            bool arrow = !dragging && board.Units.TryGetValue(u.Id, out var av) && !av.Dead;
+            if (arrow) ShowTapArrow(from, u.Id);
+            bool select = CanCommand() && TargetingSlot < 0;
+            if (select)
+            {
+                ClearHint();
+                if (u.IsCommandable) SelectHero(u.Id);
+                else { panelUnitId = u.Id; SyncPanel(); }
+            }
+            if (!arrow && !select) return;
             App.Audio.Sfx("ui.click");
             if (!ReduceMotion && board.Units.TryGetValue(u.Id, out var v) && !v.Dead) App.StartCoroutine(Tween.Pop(v.Root, 1.08f, Timing.Quick));
+        }
+
+        // ── The tap arrow (GG-T2118, §9.0): a filled, outlined Bezier arrow from a tapped diamond up to its owner's tile ──
+        /// <summary>Seconds the tap arrow stays before it clears itself.</summary>
+        private const float TapArrowSeconds = 4f;
+        /// <summary>The arrow's bow as a share of its span; its side is picked so the curve bulges above the chord.</summary>
+        private const float TapArrowBow = 0.18f;
+        private TapArrowLayer tapArrowLayer;
+        /// <summary>The diamond (an icon, or the prominence slot) the arrow leaves from; null when no arrow shows.</summary>
+        private VisualElement tapArrowFrom;
+        private int tapArrowUnit = -1;
+        private float tapArrowAt;
+
+        /// <summary>The stage-sized, input-free layer the tap arrow draws in, over the board and the timeline. Any press that
+        /// doesn't land on the arrow's own diamond clears it.</summary>
+        private void BuildTapArrow(VisualElement root)
+        {
+            tapArrowFrom = null; tapArrowUnit = -1;
+            tapArrowLayer = new TapArrowLayer { name = "timeline-arrow" };
+            root.Add(tapArrowLayer);
+            root.RegisterCallback<PointerDownEvent>(evt =>
+            {
+                if (tapArrowFrom != null && !(evt.target is VisualElement ve && (ve == tapArrowFrom || tapArrowFrom.Contains(ve)))) ClearTapArrow();
+            }, TrickleDown.TrickleDown);
+        }
+
+        private void ShowTapArrow(VisualElement from, int unitId)
+        {
+            tapArrowFrom = from; tapArrowUnit = unitId; tapArrowAt = Time.unscaledTime;
+            TickTapArrow(tapArrowAt);
+        }
+
+        private void ClearTapArrow()
+        {
+            tapArrowFrom = null; tapArrowUnit = -1;
+            tapArrowLayer?.Hide();
+        }
+
+        /// <summary>Re-aims the arrow at the diamond's top point and the owner's tile centre (both move), draws it on over
+        /// <see cref="Timing.Standard"/> (whole at once under Reduce Motion) and clears it after <see cref="TapArrowSeconds"/>,
+        /// or once its diamond, its owner or the prominence slot's actor is gone.</summary>
+        private void TickTapArrow(float t)
+        {
+            if (tapArrowFrom == null || tapArrowLayer == null) return;
+            bool slotMoved = tapArrowFrom == timelineSlot && !(drawn.TryGetValue(slotEntry, out var se) && se.OwnerId == tapArrowUnit);
+            if (t - tapArrowAt > TapArrowSeconds || slotMoved || tapArrowFrom.panel == null
+                || !board.Units.TryGetValue(tapArrowUnit, out var v) || v.Dead) { ClearTapArrow(); return; }
+            var fb = tapArrowFrom.worldBound;
+            var from = tapArrowLayer.WorldToLocal(new Vector2(fb.center.x, fb.yMin));
+            var to = tapArrowLayer.WorldToLocal(board.Root.LocalToWorld(BoardView.CenterOf(v.Tile, v.W, v.H)));
+            float k = ReduceMotion ? 1f : Mathf.Clamp01((t - tapArrowAt) / Timing.Standard);
+            tapArrowLayer.Show(from, to, 1f - (1f - k) * (1f - k) * (1f - k));
+        }
+
+        /// <summary>Paints the tap arrow: Shapes.BezierArrow (GG-T1833), filled and outlined, cut to its drawn-on share.</summary>
+        private sealed class TapArrowLayer : VisualElement
+        {
+            private static ShapeStyle Style => ShapeStyle.Indicator.Tint(Palette.Gold).Thick(12f);
+            private Vector2 from, to;
+            private float k;
+            private bool shown;
+
+            public TapArrowLayer()
+            {
+                pickingMode = PickingMode.Ignore;
+                style.position = Position.Absolute;
+                style.left = style.top = style.right = style.bottom = Space.S0;
+                generateVisualContent += Paint;
+            }
+
+            public void Show(Vector2 a, Vector2 b, float share) { from = a; to = b; k = share; shown = true; MarkDirtyRepaint(); }
+            public void Hide() { if (!shown) return; shown = false; MarkDirtyRepaint(); }
+
+            private void Paint(MeshGenerationContext ctx)
+            {
+                var span = to - from;
+                if (!shown || k <= 0f || span.sqrMagnitude < 1f) return;
+                // The auto bow: the control points sit a third in from each end, pushed off the chord to the side above it.
+                float bow = to.x >= from.x ? -TapArrowBow : TapArrowBow;
+                var off = new Vector2(-span.y, span.x).normalized * (span.magnitude * bow);
+                Vector2 b0 = from, b1 = from + span / 3f + off, b2 = from + span * (2f / 3f) + off, b3 = to;
+                if (k < 1f)
+                {
+                    // De Casteljau: the first k of the curve is itself a cubic, so the head rides the drawing tip.
+                    var p01 = Vector2.Lerp(b0, b1, k); var p12 = Vector2.Lerp(b1, b2, k); var p23 = Vector2.Lerp(b2, b3, k);
+                    var p012 = Vector2.Lerp(p01, p12, k); var p123 = Vector2.Lerp(p12, p23, k);
+                    b1 = p01; b2 = p012; b3 = Vector2.Lerp(p012, p123, k);
+                }
+                Shapes.BezierArrow(ctx.painter2D, b0, b1, b2, b3, Style);
+            }
         }
 
         /// <summary>Re-applies the stage-width-dependent x positions (build and resize).</summary>
@@ -329,7 +450,7 @@ namespace GridGame.App
             timelineBar.style.width = Mathf.Max(0f, XOfU(1f) + IconSpan / 2f - start);
             float bar = Mathf.Max(0.0001f, BattleConfig.BarSeconds);
             foreach (var (d, side, s) in delimiters) d.style.left = XOfU(s / bar) - side / 2f;
-            if (traySocket != null) traySocket.style.left = TrayX0 + TrayW / 2f - TraySocketSide / 2f;
+            if (trayHost != null) trayHost.style.left = TrayX0;
             if (lastAt != null) LayoutIcons(lastAt);
         }
 
@@ -367,6 +488,27 @@ namespace GridGame.App
         /// clip) cuts it back to the diamond. A turn shows the owner's portrait; a cast its ability icon, inset so the
         /// whole icon sits inside the diamond.
         /// </summary>
+        /// <summary>GG-T1944: the prominence slot's "YOU" face while the party's window is open: the word, upright, on ink.</summary>
+        private static void SetYouArt(VisualElement frame, float side, float border)
+        {
+            frame.Q("tl-art")?.RemoveFromHierarchy();
+            float inner = side - 2f * border, s = inner * Sqrt2;
+            var art = new VisualElement { name = "tl-art", pickingMode = PickingMode.Ignore };
+            art.style.position = Position.Absolute;
+            art.style.width = art.style.height = s;
+            art.style.left = art.style.top = (inner - s) / 2f;
+            art.style.rotate = new Rotate(-45f);
+            frame.Add(art);
+            var you = Ui.Text("YOU", "shadow", art);
+            you.name = "tl-slot-you";
+            you.pickingMode = PickingMode.Ignore;
+            you.style.position = Position.Absolute;
+            you.style.left = you.style.top = you.style.right = you.style.bottom = Space.S0;
+            you.style.unityTextAlign = TextAnchor.MiddleCenter;
+            you.style.color = Palette.Good;
+            Fonts.UseHeavy(you);
+        }
+
         private void SetDiamondArt(VisualElement frame, float side, float border, TimelineEntry e)
         {
             frame.Q("tl-art")?.RemoveFromHierarchy();
@@ -415,7 +557,7 @@ namespace GridGame.App
 
         private static Color TurnRing(Unit owner) =>
             owner != null && owner.IsIndependent ? (owner.Wanderer ? Palette.Wanderer : Palette.Tamed) // an independent ally's own icon (GG-T303, GG-T342)
-            : owner != null && (owner.Def.HasTag("Boss") || owner.IsMultiTile) ? Palette.TeamBoss : Palette.TeamFoe;
+            : owner != null && (owner.IsBossLike || owner.IsMultiTile) ? Palette.TeamBoss : Palette.TeamFoe;
 
         /// <summary>An icon's own colour: enemy red, boss purple, hero cast teal, enemy charge amber; under Colorblind palette
         /// (GG-T525) hero casts blue, foes and their casts orange, a boss vermilion.</summary>
@@ -449,7 +591,7 @@ namespace GridGame.App
             var frame = DiamondPart(icon, "tl-frame", IconSide, IconSpan);
             frame.style.backgroundColor = Palette.Ink; // opaque, so the track never shows through
             frame.style.overflow = Overflow.Hidden;
-            SetBorder(frame, 5f, IconBorder, EntryColor(e));
+            SetBorder(frame, Radius.R5, IconBorder, EntryColor(e));
             SetDiamondArt(frame, IconSide, IconBorder, e);
             // GG-T1071: the diamond's back face, shown only while a pushback spin has it facing away (CardFlip).
             var back = new VisualElement { name = "tl-back", pickingMode = PickingMode.Ignore };
@@ -459,9 +601,23 @@ namespace GridGame.App
             back.style.display = DisplayStyle.None;
             frame.Add(back);
             if (e.Kind == TimelineKind.Turn) icon.Add(new RecoverRing(IconSpan));
+            if (e.Kind == TimelineKind.Turn && State.UnitById(e.OwnerId) is Unit boss && boss.Team == Team.Enemy && boss.IsBossLike) BossTag(icon);
             AttachTimelineInspect(icon, e);
-            icon.RegisterCallback<ClickEvent>(_ => OnTimelineTap(e.OwnerId)); // GG-T288: a tap selects, a hold reads
+            icon.RegisterCallback<ClickEvent>(_ => { if (examining) ExamineTimeline(icon, e); else OnTimelineTap(icon, e.OwnerId); }); // GG-T288: a tap selects, a hold reads
             return icon;
+        }
+
+        /// <summary>GG-T1952: a boss's turn diamond wears "BOSS" across its lower tip, in the boss purple.</summary>
+        private static void BossTag(VisualElement icon)
+        {
+            var tag = new Label("BOSS") { name = "tl-boss", pickingMode = PickingMode.Ignore };
+            tag.AddToClassList("shadow");
+            tag.style.position = Position.Absolute;
+            tag.style.left = tag.style.right = Space.S0; tag.style.bottom = Space.S0;
+            tag.style.unityTextAlign = TextAnchor.MiddleCenter;
+            tag.style.fontSize = BoardView.TileLabelFont; Fonts.UseHeavy(tag);
+            tag.style.color = Palette.TeamBoss;
+            icon.Add(tag);
         }
 
         // ── Sync ────────────────────────────────────────────────────────────────
@@ -475,7 +631,7 @@ namespace GridGame.App
             foreach (var e in State.Timeline)
             {
                 if (e.Kind == TimelineKind.Cast && unplayedCasts.Contains(e.Id)) continue; // its CastQueued beat hasn't played
-                if (e.Kind != TimelineKind.Hazard && (!board.Units.TryGetValue(e.OwnerId, out var ov) || ov.Dead)) continue; // a rule event has no owner (GG-T359)
+                if (e.Kind != TimelineKind.Hazard && (!board.Units.TryGetValue(e.OwnerId, out var ov) || (ov.Dead && !(State.UnitById(e.OwnerId) is Unit vu && vu.Vanished)))) continue; // a rule event has no owner (GG-T359); a vanished hero keeps its turn (GG-T1916)
                 drawn[e.Id] = e;
                 at[e.Id] = Mathf.Clamp01(uOverride != null && uOverride.TryGetValue(e.Id, out var ou) ? ou : BattleEngine.BarU(State, e));
             }
@@ -562,7 +718,7 @@ namespace GridGame.App
                 bool isNext = e.Id == nextActorEntry;
                 var c = EntryColor(e);
                 var frame = icon.Q("tl-frame");
-                if (frame != null) SetBorder(frame, 5f, isNext ? IconBorder + 1f : IconBorder, isNext ? Palette.Gold : c);
+                if (frame != null) SetBorder(frame, Radius.R5, isNext ? IconBorder + 1f : IconBorder, isNext ? Palette.Gold : c);
                 icon.EnableInClassList("tl-next", isNext); // its scale is LayoutIcons' (the tray shrinks it)
                 float k = Halted(e) || inTray.Contains(e.Id) ? 0f : Mathf.Clamp01(1f - at[e.Id] * BattleConfig.BarSeconds / ApproachSeconds);
                 approach[e.Id] = (c, k);
@@ -602,26 +758,38 @@ namespace GridGame.App
 
         private static float ReadyIntensity(float r) => Mathf.Lerp(ReadyMinIntensity, 1f, r);
 
-        /// <summary>The prominence slot shows the acting entry during its turn, otherwise the next actor.</summary>
+        /// <summary>GG-T1944: the prominence slot's entry while the party's window is open: it reads "YOU", not the next foe.</summary>
+        private const int YouSlotEntry = int.MinValue + 1;
+
+        /// <summary>GG-T1944 (UX review §1.4 #2): the party's window is open: input, nobody acting, no hero's own turn holding
+        /// the slot, the battle still on. The next foe then sits at the window lane's end, not in the slot.</summary>
+        private bool PartyWindowOpen(int activeHero) =>
+            !playing && actingEntry < 0 && activeHero < 0 && !ended && !State.IsOver && State.Phase == BattlePhase.PlayerInput;
+
+        /// <summary>The prominence slot shows the acting entry during its turn ("NOW"), "YOU" while the party's window is open,
+        /// otherwise the next actor.</summary>
         private void SyncSlot(Dictionary<int, float> at)
         {
             if (timelineSlot == null) return;
             int activeHero = ActiveHeroEntry(); // GG-T1109: the hero whose own icon arrived holds the slot while it acts
-            int id = actingEntry >= 0 && drawn.ContainsKey(actingEntry) ? actingEntry : activeHero >= 0 ? activeHero : nextActorEntry;
+            bool you = PartyWindowOpen(activeHero);
+            int id = actingEntry >= 0 && drawn.ContainsKey(actingEntry) ? actingEntry : activeHero >= 0 ? activeHero : you ? YouSlotEntry : nextActorEntry;
             drawn.TryGetValue(id, out var e);
             if (id != slotEntry)
             {
                 slotEntry = id;
-                SetDiamondArt(slotFrame, SlotSide, SlotBorder, e);
-                slotFrame.style.display = e != null ? DisplayStyle.Flex : DisplayStyle.None;
+                if (you) SetYouArt(slotFrame, SlotSide, SlotBorder);
+                else SetDiamondArt(slotFrame, SlotSide, SlotBorder, e);
+                slotFrame.style.display = e != null || you ? DisplayStyle.Flex : DisplayStyle.None;
                 if (e != null && timelineSeeded)
                 {
                     App.Audio.Sfx("battle.whoosh", 0.5f, 1.25f); // a new actor takes the slot
                     if (!ReduceMotion) App.StartCoroutine(Tween.Pop(timelineSlot, 1.18f, Timing.Standard));
                 }
             }
+            if (you) { SetBorder(slotFrame, Radius.R8, SlotBorder, Palette.Good); slotTime.text = ""; return; }
             if (e == null) { slotTime.text = ""; return; }
-            SetBorder(slotFrame, 8f, SlotBorder, EntryColor(e));
+            SetBorder(slotFrame, Radius.R8, SlotBorder, EntryColor(e));
             float secs = at.TryGetValue(e.Id, out var u) ? u * BattleConfig.BarSeconds : 0f;
             bool now = e.Id == actingEntry || e.Id == activeHero;
             slotTime.text = now || secs < 0.05f ? "NOW" : $"{secs:0.0}s";
@@ -643,11 +811,9 @@ namespace GridGame.App
             float now = Time.unscaledTime;
             foreach (var e in entries)
                 PlaceIcon(e, XOfU(SlideU(e.Id, at[e.Id])), TrackY, e.Id == nextActorEntry ? NextScale : 1f, 0f, now);
-            for (int i = 0; i < tray.Count; i++)
-            {
-                var (cx, cy) = TraySlot(i);
-                PlaceIcon(tray[i], cx, cy, TrayScale, 1f, now);
-            }
+            foreach (var e in tray) PlaceIcon(e, TrayX0 + TrayW / 2f, TrackY, TrayScale, 1f, now);
+            SyncRestingChip(tray.Count);
+            SyncVanishedMarker();
             var cluster = new List<TimelineEntry>();
             void Flush()
             {
@@ -665,17 +831,7 @@ namespace GridGame.App
                 lastX = x;
             }
             Flush();
-            for (int i = tray.Count - 1; i >= 0; i--) timelineIconViews[tray[i].Id].BringToFront(); // the soonest back on top
             foreach (var id in trayFlights.Keys) if (timelineIconViews.TryGetValue(id, out var fv)) fv.BringToFront();
-        }
-
-        /// <summary>Centre of tray slot <paramref name="i"/>: left, top, bottom, right of the lattice; a fifth and on stack
-        /// a step up on the slots before them.</summary>
-        private static (float x, float y) TraySlot(int i)
-        {
-            float c = TrayCell, depth = i / 4;
-            var (dx, dy) = (i % 4) switch { 0 => (c / 2f, 0f), 1 => (c, -c / 2f), 2 => (c, c / 2f), _ => (1.5f * c, 0f) };
-            return (TrayX0 + dx, TrackY + dy - Space.S8 * depth);
         }
 
         /// <summary>Puts one icon at its target centre and scale, or partway there while a tray flight runs, and draws its
@@ -698,6 +854,9 @@ namespace GridGame.App
                 }
             }
             icon.style.left = x; icon.style.top = y;
+            bool resting = trayK > 0f && !trayFlights.ContainsKey(e.Id); // GG-T1954: inside the chip, out of sight
+            icon.style.display = resting ? DisplayStyle.None : DisplayStyle.Flex;
+            if (resting && tapArrowFrom == icon) ClearTapArrow();
             // GG-T1071: a pushback spins the diamond about its Y axis: its width follows |cos|, its back shows past 90°.
             float w = 1f;
             var back = icon.Q("tl-back");
@@ -816,7 +975,7 @@ namespace GridGame.App
                 var status = owner == null ? null : StatusOf(owner, e);
                 var art = icon.Q("tl-art");
                 bool tray = inTray.Contains(e.Id);
-                if (status == null) { badge?.RemoveFromHierarchy(); if (art != null) art.style.opacity = tray ? 0.6f : 1f; continue; } // a tray icon reads dimmed
+                if (status == null || tray) { badge?.RemoveFromHierarchy(); if (art != null) art.style.opacity = 1f; continue; } // a resting icon hides in the chip
                 if (badge != null && badge.viewDataKey != status.Value.icon) { badge.RemoveFromHierarchy(); badge = null; }
                 if (badge == null)
                 {
@@ -832,7 +991,7 @@ namespace GridGame.App
                 if (art != null) art.style.opacity = 0.55f; // dimmed: it isn't moving
             }
             foreach (var b in timelineIcons.Query<VisualElement>(className: "tl-status").ToList())
-                if (b.name != null && b.name.StartsWith("tl-status-") && !drawn.Values.Any(e => "tl-status-" + e.Id == b.name && State.UnitById(e.OwnerId) is Unit o && o.Alive && StatusOf(o, e) != null))
+                if (b.name != null && b.name.StartsWith("tl-status-") && !drawn.Values.Any(e => "tl-status-" + e.Id == b.name && State.UnitById(e.OwnerId) is Unit o && (o.Alive || o.Vanished) && StatusOf(o, e) != null))
                     b.RemoveFromHierarchy();
         }
 
@@ -840,13 +999,16 @@ namespace GridGame.App
 
         /// <summary>
         /// 30 Hz: each approaching icon's halo and its owner's tile pulse in the icon's colour, faster and brighter the
-        /// nearer it is to acting; the next actor's tile keeps a gold border like its icon. Reduce Motion holds it steady.
+        /// nearer it is to acting; the next actor's tile keeps a ring in its own colour (GG-T1948). Reduce Motion holds it steady.
         /// </summary>
         private void PulseTimeline()
         {
             if (State == null || board == null || timelineIcons == null || Paused) return;
             if (trayFlights.Count > 0 && lastAt != null) { LayoutIcons(lastAt); SyncTimelineStatus(); } // tray flights run on this beat too
             float t = Time.unscaledTime;
+            TickTapArrow(t);
+            TickPincerSpots(t);
+            TickEnemyIntent();
             // GG-T672: advance each ramping foe icon's beat by its own current rate (slow and faint at half way, quick and
             // full under ImminentSeconds); accumulating phase keeps a quickening beat continuous.
             float dt = lastPulseTime < 0f ? 0f : Mathf.Clamp(t - lastPulseTime, 0f, 0.1f);
@@ -895,14 +1057,16 @@ namespace GridGame.App
                 k = Mathf.Max(0f, k);
                 float pulse = ReduceMotion ? 1f : 0.65f + 0.35f * Mathf.Sin(t * (3f + 7f * k));
                 var fill = c.WithA(0.3f * k * pulse);
-                var border = next ? Palette.Gold : c.WithA(0.35f + 0.65f * k * pulse);
+                // GG-T1948: the next actor's tile ring is its own colour, never gold (gold is the pincer spots, the timeline's
+                // next foe and the Abilities preview) and never red (the enemy intent arrows).
+                var border = next ? Palette.NextActorRing : c.WithA(0.35f + 0.65f * k * pulse);
                 float width = next ? 7f : 3f + 4f * k;
                 if (ownerRamp.TryGetValue(kv.Key, out var ramp))
                 {
                     // GG-T672: the tile beats with its icon's halo (same phase), faint at half way, unmistakable in the last second.
                     float inten = ReadyIntensity(ramp.r);
                     fill = c.WithA(inten * (ImminentFillFloor + ImminentFillSwing * ramp.beat));
-                    border = next ? Palette.Gold : c.WithA(Mathf.Lerp(0.35f, 1f, inten));
+                    border = next ? Palette.NextActorRing : c.WithA(Mathf.Lerp(0.35f, 1f, inten));
                     float w = Mathf.Lerp(3f, ImminentBorder + ImminentBorderSwing * ramp.beat, inten);
                     width = next ? Mathf.Max(7f, w) : w;
                 }
@@ -910,17 +1074,20 @@ namespace GridGame.App
                 cueKeep.Add(kv.Key);
             }
             board.HideCues(cueKeep);
-            // Selection cross-highlight (GG-T288): the selected unit's icons and its tile share a white outline.
+            // Selection cross-highlight (GG-T288): the selected unit's icons and its tile share a white outline. The diamond
+            // the tap arrow leaves from (GG-T2118) rings gold instead.
             int sel = SelectedUnitId;
             foreach (var kv in timelineIconViews)
             {
                 var ring = kv.Value.Q("tl-sel");
-                if (ring != null) ring.style.display = drawn.TryGetValue(kv.Key, out var de) && de.OwnerId == sel ? DisplayStyle.Flex : DisplayStyle.None;
+                if (ring != null) PickRing(ring, kv.Value, drawn.TryGetValue(kv.Key, out var de) && de.OwnerId == sel);
             }
             var slotRing = timelineSlot?.Q("tl-sel");
-            if (slotRing != null) slotRing.style.display = drawn.TryGetValue(slotEntry, out var sde) && sde.OwnerId == sel ? DisplayStyle.Flex : DisplayStyle.None;
+            if (slotRing != null) PickRing(slotRing, timelineSlot, drawn.TryGetValue(slotEntry, out var sde) && sde.OwnerId == sel);
             if (!dragging && board.Units.TryGetValue(sel, out var sv) && !sv.Dead) board.SetSelection(sv.Tile, sv.W, sv.H, Palette.White);
             else board.SetSelection(null, 1, 1, Palette.White);
+            // GG-T1948: the selected token stands lifted off its base plate inside the white ring.
+            foreach (var kv in board.Units) kv.Value.SetLifted(!dragging && kv.Key == sel && !kv.Value.Dead);
             // GG-T1110: under HeroTimeline the hero whose turn it is wears a hero-blue ring on its tile, the board's half of
             // the NOW slot (which already holds its icon, GG-T1109); it breathes gently unless Reduce Motion holds it steady.
             if (!dragging && TurnRules.HeroesOnTimeline(State) && board.Units.TryGetValue(State.ActiveHeroId, out var hv) && !hv.Dead)

@@ -1848,3 +1848,58 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
   skill description panel below. Announcements overlay the board's top edge; Log → hamburger menu page, Party → hero
   long-press sheet, Lore → hub, Combo → brief callout plus results, lessons and advice → the panel.
 - *Why:* owner (quoted above): too much on one screen; every row has one job and the panel explains the ability.
+
+## 2026-11-28 — One shared party mana pool replaces the per-spell meters; bottom row [Abilities][Info][GUARD] (owner, GG-T1915, GG-T1924)
+
+- **Owner, 2026-11-28 (GG-T1915):** *"button 1 would be Abilities (Skill/Spells/Consumables), Button 2 would be the
+  guard button which would increase defense and send additional mana to your mana bar which is a thin bar that fills
+  and allow you to perform spells and abilities (that aren't on cooldown)"*. Clarified by the owner: the mana bar is
+  **one thin bar for the whole party**, not per spell and not per hero. The owner then approved the bottom row
+  **[Abilities][Info][GUARD]** (Info = Examine) with the thin bar full width just above the three buttons.
+- **Was ([GG-LAW-6](BIBLE.md#GG-LAW-6), [§3.1.0](BIBLE.md#310-the-party-mana-pool-gg-t1915-owner-2026-11-28) history):**
+  per-spell mana meters (GG-T1807): every Spell slot had its own meter, full at cost x 100; every gain filled every
+  meter; casting emptied only that meter; each slot drew its own fill bar in a row of five icon-only slots plus GUARD.
+- **Now ([§3.1.0](BIBLE.md#310-the-party-mana-pool-gg-t1915-owner-2026-11-28), [§2.5](BIBLE.md#25-auto-skip--shield),
+  [§9.0](BIBLE.md#90-battle-hud-rows-gg-t1808-owner-2026-11-27)):** one integer party pool in points; a spell's price
+  is cost x 100, spent at cast start with no refund on interrupt; capacity `PartyManaCapacity` 1000, fixed per battle;
+  earned gains damped by pool fullness, earning stops at full; whole grants N x 100 points undamped, overflow lost and
+  reported; siphons take N x 100, floor 0; Echo pays the copied price from the pool (foes, skills and 0-cost copies
+  free); Guard unchanged, its gain going into the bar; skills keep cooldowns and consumables stacks; a won stage settles
+  floor(pool / 100) x `DustPerOrbLeft` Dust and an expedition carries the pool's points; recorder schema 7 /
+  `rulesVersion` 3, older records legacy. GG-LAW-6 is back to a shared, visible, capped pool. Mana Orbs stay retired
+  (GG-T1811).
+- **Pending owner (the planner's defaults):** capacity 1000, fullness damping kept, Guard unchanged, stage-end Dust
+  floor(pool / 100), carried mana as points, and the grant translation N x 100.
+- *Why:* owner (quoted above): abilities don't have to fit in a square box, Guard and the Abilities button sit under the
+  thumb, and one thin bar is read at a glance.
+
+## 2026-11-28 — Target devices: every iPhone 12-17 and Galaxy S21-S25, one device file (owner, GG-T2025)
+
+- **Owner, 2026-11-28:** the target is the latest Apple and Samsung phones from the last five years: iPhone 12 to 17
+  (all variants) and Galaxy S21 to S25 (including + and Ultra), plus the Z Flip/Fold screens as optional.
+- **Was ([§26.3](BIBLE.md#263-adaptive-stage-gg-t169), GG-T724):** flagships from 2021 on, floor A15 / Snapdragon 8 Gen 1
+  / Exynos 2200 (iPhone 13, Galaxy S22); the iPhone 12 mini and 13 mini "not designed for" (below 390 pt); each tool
+  kept its own device table (`scenario.py` `DEVICES`, `uiaudit.py` `METRICS`, `harness.py` `DEVICE_ASPECTS`).
+- **Now ([§26.9](BIBLE.md#269-target-devices-gg-t2025)):** every iPhone 12 to 17 (minis, Plus, Pro, Pro Max, 16e, Air)
+  and every Galaxy S21 to S25 (base, +, Ultra, FE, S25 Edge) are targets, Z Flip5/6 main and Z Fold5/6 cover a should;
+  the floor for those families is the A14 and Snapdragon 888 / Exynos 2100. `tools/devices.json` is the one source of
+  device numbers (portrait px, scale, ppi, safe areas, aspect, refresh, chip tier, year), grouped into fifteen shapes
+  with a representative id each; [docs/devices/DEVICES.md](devices/DEVICES.md) cites the sources. Pixel keeps GG-T724's
+  rule. The aspect range and stage sizes are unchanged.
+- **Pending:** the Galaxy safe-area insets and a few Galaxy dp widths are estimates until read on a device; GG-T2026
+  moves the tools onto `tools/devices.json`.
+- *Why:* the owner's matrix is the phones players own today, and every tool should use the same published numbers
+  instead of its own estimates.
+
+## 2026-11-28 — Target baseline: 2023 hardware, the iPhone 15 Pro as reference (owner, GG-T2116)
+
+- **Owner, 2026-11-28:** asked when the iPhone 15 came out (September 2023), then "ok make that be the baseline", and
+  clarified "iphone 15 pro".
+- **Was ([§26.9](BIBLE.md#269-target-devices-gg-t2025), GG-T2025):** every iPhone 12 to 17 and every Galaxy S21 to S25,
+  floor A14 / Snapdragon 888 / Exynos 2100.
+- **Now (§26.9):** the reference device is the iPhone 15 Pro. In target: iPhone 15 Pro and 15 Pro Max and every iPhone
+  16 and 17 model; the Galaxy S23 series and newer; the 2023+ Z Flip and Fold cover screens. Out: the iPhone 12, 13 and
+  14 families, the base iPhone 15 and 15 Plus, the Galaxy S21 and S22 families. `tools/devices.json` gains `inTarget` on
+  every device and a top-level `reference`; DEVICES.md marks the out-of-target rows; the audit and capture tools default
+  to the in-target set (GG-T2026). The file is regenerated by `tools/gen_devices.py`.
+- *Why:* the owner's baseline is the iPhone 15 Pro, so older hardware is no longer designed or tested for.

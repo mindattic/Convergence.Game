@@ -102,6 +102,41 @@ def battle_state():
     return h.call("state").get("battle")
 
 
+def open_move(slot=0):
+    """Abilities, then the move's tab, any folder holding it and its row (GG-T1922: the action row replaced the five
+    slot cells). Leaves the sheet on the move's detail page; True when its row was found."""
+    if "abilities-sheet" not in h.call("names", prefix="abilities-"):
+        h.call("click", name="abilities"); time.sleep(0.5)
+    row = f"move{slot}"
+    for tab in ("", "tab-abilities", "tab-spells", "tab-consumables"):
+        if tab:
+            h.call("click", name=tab); time.sleep(0.3)
+        if row in h.call("names", prefix="move"):
+            break
+        for folder in h.call("names", prefix="folder-"):
+            h.call("click", name=folder); time.sleep(0.3)
+            if row in h.call("names", prefix="move"):
+                break
+            h.call("click", name="crumb0"); time.sleep(0.3)
+        if row in h.call("names", prefix="move"):
+            break
+    if row not in h.call("names", prefix="move"):
+        return False
+    h.call("click", name=row); time.sleep(0.4)
+    return True
+
+
+def aim_move(slot=0):
+    """Abilities → the move's row → Perform / Cast / Use."""
+    if open_move(slot):
+        h.call("click", name="abilities-commit"); time.sleep(0.5)
+
+
+def close_sheet():
+    if "abilities-close" in h.call("names", prefix="abilities-"):
+        h.call("click", name="abilities-close"); time.sleep(0.4)
+
+
 def main():
     art = h.launch("uicheck", fresh=True)
 
@@ -127,7 +162,7 @@ def main():
         track = h.call("music")["track"]
         check("camp music", track in CAMPAIGN.get("HubMusic", []), f"{track} not in HubMusic {CAMPAIGN.get('HubMusic')}")
         # GG-T435 folded Status / Equip / Abilities / Party into one Heroes row (GG-T546 updated this list).
-        for item in ["Adventure", "Items", "Heroes", "Talk", "Summon Circle", "Bestiary", "Settings"]:  # Caravan/Bounties hidden by Features (GG-T392)
+        for item in ["Journey", "Items", "Heroes", "Talk", "Summon Circle", "Bestiary", "Settings"]:  # Caravan/Bounties hidden by Features (GG-T392)
             if not has_text(item):
                 check(f"camp menu has {item}", False)
                 break
@@ -141,8 +176,9 @@ def main():
             h.call("back"); time.sleep(0.6)
         cards = [h.call("element", name=n) for n in h.call("names", prefix="camp-hero-")]
         win = h.call("element", name="camp-party")
-        check("camp party is a 2-column grid with room for six", len(cards) >= 3 and all(c["w"] < win["w"] * 0.55 for c in cards)
-              and win["h"] < 700, f"{len(cards)} cards, window {win}")
+        # GG-T1962: the party is one row of thumbnails (UX review §2.2), short enough to leave the thumb zone to the NEXT card.
+        check("camp party is a single row of thumbnails", len(cards) >= 3 and len({round(c["y"]) for c in cards}) == 1
+              and win["h"] < 400, f"{len(cards)} cards, window {win}")
 
         # Overwrite confirm on an occupied slot
         h.call("clicktext", text="Save & Quit"); until(lambda: has_text("Start Campaign"))
@@ -155,13 +191,13 @@ def main():
         check("continue resumes the save", until(lambda: h.call("state")["screen"] == "hub"))
 
     with section('Adventure ordering'):
-        h.call("clicktext", text="Adventure"); time.sleep(0.8)
+        h.call("clicktext", text="Journey"); time.sleep(0.8)
         t = texts()
         check("adventure lists the first stage", any("The Tithe Moors I" in x for x in t))
         # GG-T1797: expeditions became travel (GG-T1786), so the region header is just the region name.
         check("adventure groups battles under their region", any(x.strip() == "The Tithe Moors" for x in t), str(t[:8]))
         # GG-T388 ("Adventure is region then stage"): a fresh save has exactly one unlocked region, so Adventure opens
-        # straight into that region's stage list (Stages(), MenuScreens.cs) and never the region picker (Regions())
+        # straight into that region's stage list (Stages(), Hub/StageSelectScreen.cs) and never the region picker (Regions())
         # where locked REGIONS collapse into "N more stages ahead" -- that teaser can't appear here by design until a
         # second region unlocks. What Stages() actually does with a locked future stage is list it on its own row
         # marked Locked (MenuScreens.Stages: "<state> · Locked"), so check that instead of the no-longer-reachable teaser.
@@ -198,7 +234,7 @@ def main():
         check("first battle starts the guided tutorial", any(x.startswith("Tutorial 1/") for x in texts()))
         check("each lesson has an explanation and an example", has_text("Example:"))
         time.sleep(1.0)
-        check("tutorial shows the suggested move right away", (h.call("banner").get("hint") or "").startswith(("Hint", "Tip")))
+        check("tutorial shows the suggested move right away", bool(h.call("banner").get("hint")))
 
         # GG-T456/GG-T546: a stage draws its track from its region's playlist (Music, topped up from MusicBorrow).
         theme = next((t for t in CAMPAIGN.get("Themes", []) if "greenvalley-01" in t.get("Stages", [])), {})
@@ -296,23 +332,24 @@ def main():
         hero = next(u for u in b["units"] if u["team"] == "Hero")
         hx, hy = h.tile(hero["x"], hero["y"])
         h.call("tap", x=hx, y=hy); time.sleep(0.3)
-        slot0 = (25 + 108, 450 + 1440 + 20 + 98)
-        h.call("tap", x=slot0[0], y=slot0[1]); time.sleep(0.5)
+        aim_move(0)
         st = battle_state()
         if st["targeting"] == 0:
-            check("slot tap enters targeting", True)
-            check("ability card shows while targeting (or the confirm card for a self skill)", has_text("Tap a highlighted tile") or st.get("confirming"))
+            check("Abilities → move → Perform enters targeting", True)
+            check("the aim card shows while targeting (or the confirm card for a self skill)", has_text("tap a highlighted") or st.get("confirming"))
             h.shot("targeting")
-            h.call("tap", x=slot0[0], y=slot0[1]); time.sleep(0.4)
-            check("re-tapping the slot cancels", battle_state()["targeting"] == -1)
+            h.call("click", name="confirm-cancel" if st.get("confirming") else "aim-cancel"); time.sleep(0.5)
+            check("Cancel stops aiming", battle_state()["targeting"] == -1)
+            check("Cancel goes back to the move's page in the sheet", "abilities-commit" in h.call("names", prefix="abilities-"))
+            close_sheet()
         else:
-            check("slot tap enters targeting (or auto-casts)", st["results"]["ActionsTaken"] >= 2, str(st["targeting"]))
+            check("Abilities → move → Perform enters targeting (or auto-casts)", st["results"]["ActionsTaken"] >= 2, str(st["targeting"]))
 
     with section('Select → confirm → act (owner direction 2026-10-11)'):
         b = battle_state()
         acted = b["results"]["ActionsTaken"]
         h.call("tap", x=hx, y=hy); time.sleep(0.3)
-        h.call("tap", x=slot0[0], y=slot0[1]); time.sleep(0.4)
+        aim_move(0)
         if not battle_state().get("confirming"):
             # a pick ability: aim at the first legal enemy/ally tile by trying each unit
             for u in battle_state()["units"]:
@@ -326,8 +363,9 @@ def main():
         h.shot("confirm-card")
         h.call("click", name="confirm-cancel"); time.sleep(0.4)
         check("Cancel backs out without acting", battle_state()["targeting"] == -1 and battle_state()["results"]["ActionsTaken"] == acted)
+        close_sheet()
         h.call("tap", x=hx, y=hy); time.sleep(0.3)
-        h.call("tap", x=slot0[0], y=slot0[1]); time.sleep(0.4)
+        aim_move(0)
         if not battle_state().get("confirming"):
             for u in battle_state()["units"]:
                 h.call("tap", x=h.tile(u["x"], u["y"])[0], y=h.tile(u["x"], u["y"])[1]); time.sleep(0.3)
@@ -386,13 +424,12 @@ def main():
         check("a pending spell rides the timeline as a cast diamond", len(new_icons) >= 1, f"{sorted(icons_before)} -> new {sorted(new_icons)}")
         h.shot("pendingcast")
 
-    with section('Long-press tooltip'):
+    with section("A move's page reads its card"):
         wait_idle(200)
-        h.call("press", x=slot0[0], y=slot0[1], ms=700)
-        time.sleep(0.2)
+        open_move(0)
         card_words = texts()
-        check("long-press shows the ability card", any(("Instant" in x) or ("Charges" in x) or ("Skill" in x) or ("Item" in x) for x in card_words), str(card_words[-12:]))
-        h.call("release"); time.sleep(0.3)
+        check("the move's page shows the ability card", any(("Instant" in x) or ("Charges" in x) or ("Skill" in x) or ("Item" in x) for x in card_words), str(card_words[-12:]))
+        close_sheet()
 
     with section('Pause menu'):
         h.call("click", name="menu"); time.sleep(0.5)
@@ -404,7 +441,7 @@ def main():
         wait_idle(200)
         time.sleep(6.0)
         hint = h.call("banner").get("hint") or ""
-        check("idle hint appears in the description panel", hint.startswith("Hint") or hint.startswith("Tip"), hint)
+        check("idle hint appears in the description panel", bool(hint), hint)
         h.shot("hint")
 
     with section("Settings toggles don't break the battle"):

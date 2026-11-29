@@ -25,28 +25,35 @@ namespace GridGame.App
             bg.style.unityBackgroundImageTintColor = Palette.BackdropDim;
             var col = Ui.El("fill col", root);
             Ui.Header("Profiles", () => App.Router.Back(), col, out _);
-            var list = Ui.ListPanel(Ui.PageBody(col), "Choose a profile", "profile-list");
+            var body = Ui.PageBody(col);
+            var list = Ui.ListPanel(body, "Choose a profile", "profile-list");
             Ui.Para("Each profile keeps its own settings and its own three save slots.", list, "dim");
             string current = App.Profile.Name;
             foreach (var name in App.Profile.List())
             {
                 string n = name;
                 bool active = string.Equals(n, current, StringComparison.OrdinalIgnoreCase);
-                var row = Ui.MenuRow(n, active ? "Playing" : "", () => Switch(n), list);
+                var card = Ui.El("card", list); // the row and its own actions stay together
+                card.style.flexDirection = FlexDirection.Column;
+                card.style.alignItems = Align.Stretch;
+                var row = Ui.MenuRow(n, active ? "Playing" : "", () => Switch(n), card);
                 row.name = "profile-" + n;
                 row.KindIcon(RowKind.Hero); // GG-T738 (§26.7)
                 if (active) row.Q<Label>("label").AddToClassList("gold");
-                var actions = Ui.Actions(list);
+                var actions = Ui.Actions(card);
                 actions.AddToClassList("kit-note"); // under the row's label
                 var rename = RowIcon.IconButton("Rename", RowKind.Settings, () => App.Router.Push(new ProfileNameScreen(n)), "btn--small", actions);
                 rename.name = "rename-" + n;
-                var delete = RowIcon.IconButton("Delete", RowKind.Close, () => AskDelete(n), "btn--small", actions);
+                var spacer = Ui.El("grow", actions);
+                spacer.style.minWidth = Space.S24;
+                var delete = RowIcon.IconButton("Delete", RowKind.Close, () => AskDelete(n), "btn--small btn--danger", actions);
                 delete.name = "delete-" + n;
+                if (active) Ui.Select(row);
             }
-            var create = Ui.MenuRow("+ New profile", "", () => App.Router.Push(new CreateProfileScreen()), list);
+            var foot = Ui.Footer(body, "profile-footer");
+            foot.AddToClassList("kit-footer--end");
+            var create = RowIcon.IconButton("New profile", RowKind.New, () => App.Router.Push(new CreateProfileScreen()), "btn--primary", foot);
             create.name = "new-profile";
-            create.KindIcon(RowKind.New);
-            Ui.SelectFirst(list);
         }
 
         private void Switch(string name)
@@ -66,7 +73,7 @@ namespace GridGame.App
             Confirm.Show($"Delete profile \"{name}\"? Its settings and save slots go with it (moved to the trash folder, not erased).{more}", "Delete", () =>
             {
                 try { App.DeleteProfile(name); App.Toast($"Deleted {name}"); }
-                catch (Exception e) when (e is ArgumentException || e is InvalidOperationException || e is System.IO.IOException) { App.Toast("Couldn't delete it"); Debug.LogError("[Profiles] delete: " + e.Message); }
+                catch (Exception e) when (e is ArgumentException || e is InvalidOperationException || e is System.IO.IOException) { App.Toast($"Couldn't delete {name}. Try again."); Debug.LogError("[Profiles] delete: " + e.Message); }
                 Refresh();
             });
         }
@@ -111,25 +118,10 @@ namespace GridGame.App
             field.schedule.Execute(() => field.Focus()).ExecuteLater(200);
         }
 
-        /// <summary>A one-line profile-name box (this screen and Create Profile's step 1, GG-T1344).</summary>
-        internal static TextField NameField(string name, string value, VisualElement parent)
-        {
-            var f = new TextField { name = name, maxLength = ProfileStore.MaxNameLength, value = value ?? "" };
-            f.style.fontSize = TypeScale.Base;
-            f.style.marginTop = Space.S8; f.style.marginBottom = Space.S8;
-            f.style.minHeight = Size.Target; // GG-T2170: match .btn's tap-target height so Next/Back line up beside it
-            var input = f.Q(className: "unity-text-field__input") ?? f.Q(className: "unity-base-text-field__input");
-            if (input != null)
-            {
-                input.style.backgroundColor = Palette.Ink.WithA(0.9f);
-                input.style.color = Palette.White;
-                input.style.paddingLeft = input.style.paddingRight = Space.S16;
-                input.style.borderTopWidth = input.style.borderBottomWidth = input.style.borderLeftWidth = input.style.borderRightWidth = Size.Hairline;
-                input.style.borderTopColor = input.style.borderBottomColor = input.style.borderLeftColor = input.style.borderRightColor = Palette.Neutral.WithA(0.8f);
-            }
-            parent.Add(f);
-            return f;
-        }
+        /// <summary>A one-line profile-name box (this screen and Create Profile, GG-T1344). Ui.Input's "kit-input" class
+        /// already matches .btn's tap-target height (GG-T2170), so Next/Back line up beside it.</summary>
+        internal static TextField NameField(string name, string value, VisualElement parent) =>
+            Ui.Input(name, value, parent, ProfileStore.MaxNameLength);
 
         /// <summary>The reason <paramref name="name"/> can't be used, or null when it can.</summary>
         public static string Problem(string name, string renaming)
@@ -171,7 +163,8 @@ namespace GridGame.App
             catch (Exception e) when (e is ArgumentException || e is InvalidOperationException || e is System.IO.IOException)
             {
                 App.Audio.Sfx("ui.error");
-                problem.text = "Couldn't do that: " + e.Message;
+                problem.text = renaming == null ? "Couldn't create the profile. Try again." : "Couldn't rename the profile. Try again.";
+                Debug.LogError("[Profiles] " + (renaming == null ? "create" : "rename") + ": " + e.Message);
             }
         }
     }
@@ -185,20 +178,8 @@ namespace GridGame.App
         /// <summary>A tall read/write text box for a transfer code (wraps, scrolls).</summary>
         public static TextField CodeField(string name, string value, bool readOnly, VisualElement parent)
         {
-            var f = new TextField { name = name, multiline = true, isReadOnly = readOnly, value = value ?? "", maxLength = SaveTransfer.MaxCodeChars };
+            var f = Ui.Input(name, value, parent, SaveTransfer.MaxCodeChars, multiline: true, readOnly: readOnly);
             f.style.height = Size.CodeBox;
-            f.style.marginTop = Space.S8; f.style.marginBottom = Space.S8;
-            f.style.whiteSpace = WhiteSpace.Normal;
-            var input = f.Q(className: "unity-text-field__input") ?? f.Q(className: "unity-base-text-field__input");
-            if (input != null)
-            {
-                input.style.backgroundColor = Palette.Ink.WithA(0.9f);
-                input.style.color = Palette.White;
-                input.style.whiteSpace = WhiteSpace.Normal;
-                input.style.unityTextAlign = TextAnchor.UpperLeft;
-                input.style.paddingLeft = input.style.paddingRight = Space.S16;
-            }
-            parent.Add(f);
             return f;
         }
 
@@ -315,7 +296,7 @@ namespace GridGame.App
             else if (!SaveTransfer.TryImport(field?.value, App.Content, out save, out why, App.Profile?.Name)) { }
             else if (SaveTransfer.SharesPurchasesWith(save, SaveTransferUi.AllSlotPaths(App)))
                 why = "That save is already on this device. A save with purchases can be moved to another device, not copied here.";
-            if (why == null && !App.Saves.Write(slot, save)) why = "Couldn't save!";
+            if (why == null && !App.Saves.Write(slot, save)) why = "Couldn't save. Free some space and try again.";
             if (why != null)
             {
                 App.Audio.Sfx("ui.error");
