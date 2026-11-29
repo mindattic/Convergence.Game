@@ -115,7 +115,7 @@ namespace GridGame.App
             var f = new TextField { name = name, maxLength = ProfileStore.MaxNameLength, value = value ?? "" };
             f.style.fontSize = TypeScale.Base;
             f.style.marginTop = Space.S8; f.style.marginBottom = Space.S8;
-            f.style.minHeight = Space.S96;
+            f.style.minHeight = Size.Target; // GG-T2170: match .btn's tap-target height so Next/Back line up beside it
             var input = f.Q(className: "unity-text-field__input") ?? f.Q(className: "unity-base-text-field__input");
             if (input != null)
             {
