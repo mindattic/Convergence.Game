@@ -1943,3 +1943,17 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
   (`docs/SOMNOLITH_VISUAL_SPEC.md`) say Somnolith; assets moved with their `.meta`, GUIDs unchanged. The canon file
   `Data/Prose/canon/02-manalith.md` and the Prose key `GG-SOMNOLITH` stay.
 - *Why:* owner, 2026-11-29: "rename 'Manalith' to 'Somnolith' update all lore and everything."
+
+## 2026-11-29 — The premise: ten millennia, a world on mana, the Commander as Halcyon's hail-mary (owner, GG-T2201)
+
+- **Was** (GG-T1305, GG-T1662): Halcyon fell 1,200 years ago; the Commander died in the Still that night and was
+  brought back 1,200 years later when the Choir's tithe ran through its tanks, "woke too late"; "no one in the story is
+  a sleeper".
+- **Now:** the Somnolith has orbited for ten thousand years and is about to converge with the earth; whether it is the
+  final enemy or a saviour stays unknown. The world runs on its mana. Halcyon fell within a lifetime of stopping it and,
+  that night, laid the Commander down to sleep on purpose with a plan only they know (gather this age's warriors, wake
+  the Ward-Engines, bring everyone to one place at one hour; what happens there is never said). The Commander slept
+  the same ten thousand years and woke on time; the tithe only kept them alive. BIBLE §27.3.5 holds the quotable
+  premise paragraph; canon `Data/Prose/canon/01`, `02`, `04`, `05`, `06` carry it with dated Amended notes.
+- *Why:* owner direction for the Convergence identity (epic GG-T2198): "ten millennia", the sleep and the orbit share
+  the span, and the plan stays vague but worth reading.
