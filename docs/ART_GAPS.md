@@ -28,7 +28,7 @@ icon is not in the script: it is set by `GridGameBuild.ApplyAppIcons` (GG-T486).
 
 | Kind | Gaps | Notes |
 |---|---|---|
-| App icon | 0 | Done (GG-T486), made from the Manalith sky art; a painted icon is optional (section 4) |
+| App icon | 0 | Done (GG-T486), made from the Somnolith sky art; a painted icon is optional (section 4) |
 | Classes on the mannequin | 21 | The Hierarch (final boss), `mockingecho` (its file is a byte copy) and 19 postgame region foes |
 | Other shared portraits | 2 | `templar-04` is a byte copy of `templar-03`; `nagaegg` draws `naga-00` |
 | Rule-break finale bosses on a plain foe's art | 7 | Stages 3-21. The 8th, the Hierarch, is counted under the mannequin |
@@ -58,8 +58,8 @@ and 18 status icons.
   delivered at 1536×3072 (1:2, POL-H3, mean luminance 0.25-0.50) and named `<set>-00.jpg` onward. The backdrop prompts
   carry no model flag. They are not characters, so `--niji` doesn't apply.
   **Two moons (GG-T575, BIBLE §27.3):** a new backdrop paints at most the ordinary **Moon**: one small, round, pale
-  moon, about 7% of the frame's height, high in open sky. It never paints the **Manalith** (the lumpy second moon) or
-  any large moon, planet or giant sphere. The Manalith is one canonical sprite composited in-engine at a size set by
+  moon, about 7% of the frame's height, high in open sky. It never paints the **Somnolith** (the lumpy second moon) or
+  any large moon, planet or giant sphere. The Somnolith is one canonical sprite composited in-engine at a size set by
   chapter, so leave a generous stretch of clear, uncluttered sky (upper third) for it to sit in. Interiors keep a
   window, oculus or opening that shows that sky.
 
@@ -200,7 +200,7 @@ so it draws as the mannequin in battle, on the inspect card, in the Bestiary and
 
 ## 4. Optional: a painted app icon
 
-The shipped icon (GG-T486) is the Manalith and the Moon on a night sky, made by `GridGame.Studio/tools/make_app_icon.py`
+The shipped icon (GG-T486) is the Somnolith and the Moon on a night sky, made by `GridGame.Studio/tools/make_app_icon.py`
 into `Assets/GridGame/AppIcon/` and set on every build by `GridGameBuild.ApplyAppIcons`. For a painted replacement,
 generate at 1024×1024 or larger with the subject in the centre 66% (Android adaptive foreground):
 `square app icon, a stylized white porcelain knight's helm split by a crimson pincer of two blades, huge pale moon

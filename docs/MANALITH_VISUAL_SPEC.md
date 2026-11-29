@@ -1,6 +1,6 @@
-# Manalith visual spec (shared: GridGame.Unity and SpaceGod)
+# Somnolith visual spec (shared: GridGame.Unity and SpaceGod)
 
-One spec for the Manalith / Midnight Geode satellite, so GridGame (Unity, GG-T679) and SpaceGod (Unreal, US-T458)
+One spec for the Somnolith / Midnight Geode satellite, so GridGame (Unity, GG-T679) and SpaceGod (Unreal, US-T458)
 draw the same thing. This file is meant to be identical in both repos (GG-T680). Change a value here and in the
 other repo in the same breath.
 
@@ -46,7 +46,7 @@ pose(t) = Euler(pitch 15, yaw 0, roll 25)                  // start pose
 - A Fresnel rim adds emission: `MANA_BLUE * 1.5 * pow(1 − saturate(dot(V, N)), 3)`, with N taken after the
   normal map. Nothing else is emissive.
 - **MANA_BLUE = #7590C8** (sRGB; linear ≈ 0.178, 0.279, 0.578). It is GridGame's Manapunk theme accent, "the
-  Manalith's blue", sampled from the Manalith art (GG-T678).
+  Somnolith's blue", sampled from the Somnolith art (GG-T678).
 
 ## Debris
 

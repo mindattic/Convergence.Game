@@ -1920,3 +1920,17 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
   their thumbs are deleted; GG-T1427 is wont-do (`docs/ART_GAPS.md` §1.5).
 - *Why:* owner decision in chat, 2026-11-29: a faceless, directly-addressed Commander reads better than a reanimated
   Halcyon character the player picks a face for.
+
+## 2026-11-29 — The Manalith is the Somnolith again (owner, GG-T2194)
+
+- **Was** ([§27.3.3](BIBLE.md#2733-the-mana-terminology-gg-t675-owner-2026-11-22), GG-T577/GG-T675): the thing in the
+  sky was **the Manalith** (*mana* + *lithos*, "the mana stone"), renamed from the original Somnolith as part of the
+  aether-to-mana retcon.
+- **Now:** it is **the Somnolith** again (*somnus* + *lithos*, "the sleep-stone"), always in full. The BIBLE, the Somnolith
+  visual spec, `docs/ART_GAPS.md` and the Prose canon (`Data/Prose/canon/`, re-pushed) say Somnolith. Only the name
+  goes back: mana stays mana, and Mana Dust, Mana Shards, the Manafall and the Manasmith stand. Internal ids keep
+  `Manalith` (`ManalithRig`, the shaders, the `sky.json` key and `SkyDef` field, art and canon file names). Player-facing
+  content text is swept by GG-T2196; the game's title, *Convergence: Fall of Somnolith*, is GG-T2195. Older entries
+  above that say Manalith are kept as written.
+- *Why:* owner decision in chat, 2026-11-29: "Manalith" is too generic and does not make the thing hanging over the
+  player's head all game frightening; the sleep-stone does.
