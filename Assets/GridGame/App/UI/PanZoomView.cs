@@ -107,13 +107,18 @@ namespace GridGame.App
         private float lastMoveTime;
         private IVisualElementScheduledItem fling;
 
-        public PanZoomView(PanZoomState state = null)
+        /// <summary><paramref name="zoomOff"/> locks <see cref="MinScale"/>/<see cref="MaxScale"/> to 1 (GG-T1721): pan
+        /// and fling behave exactly as they do here, but every zoom gesture (wheel, pinch, <see cref="ZoomTo"/>) clamps
+        /// back to 1, so the world map scrolls like the Skill Hex without ever scaling its content. Re-centre on a point
+        /// (the party marker) either way with <see cref="CenterOn"/>; it doesn't depend on zoom being enabled.</summary>
+        public PanZoomView(PanZoomState state = null, bool zoomOff = false)
         {
             State = state ?? new PanZoomState();
             name = "pan-zoom";
             style.overflow = Overflow.Hidden;
             style.flexGrow = 1;
             style.minHeight = 200;
+            if (zoomOff) MinScale = MaxScale = 1f;
 
             Content = new VisualElement { name = "pan-zoom-content", pickingMode = PickingMode.Position };
             Content.style.position = Position.Absolute;
