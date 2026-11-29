@@ -948,7 +948,7 @@ namespace GridGame.App
     internal sealed class RecoverRing : VisualElement
     {
         private float frac = -1f;
-        private Color color = Color.white;
+        private Color color = Palette.White;
 
         public RecoverRing(float span)
         {

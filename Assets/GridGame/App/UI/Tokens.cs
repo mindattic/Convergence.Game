@@ -18,6 +18,9 @@ namespace GridGame.App
         /// <summary>A window's subtitle line (USS <c>--color-sub</c>, <c>.window-sub</c>).</summary>
         public static readonly Color TextSub = new Color(0.816f, 0.816f, 0.84f);
         public static readonly Color White = Color.white;
+        /// <summary>GG-T2181: an overbright flash's start color (out of 0..1 range on purpose), Lerp'd down to
+        /// <see cref="White"/> as a cut-in portrait twist-zooms in (BattleScreen.CutIns.TwistCard).</summary>
+        public static readonly Color FlashHot = new Color(3f, 3f, 3f);
         /// <summary>Pure black (GG-T2182): a rendering-pipeline background (camera clear, panel clear value) or a Lerp
         /// endpoint that wants exact (0,0,0), distinct from <see cref="Ink"/>'s near-black UI tone.</summary>
         public static readonly Color Black = Color.black;
