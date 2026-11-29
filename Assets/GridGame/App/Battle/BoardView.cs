@@ -48,8 +48,8 @@ namespace GridGame.App
             // Rounded-square outline matching the tile frame (GG-T732); SetGlow tints it, a beat pulses it.
             Glow = new VisualElement { pickingMode = PickingMode.Ignore };
             Glow.style.position = Position.Absolute;
-            Glow.style.left = Glow.style.top = Glow.style.right = Glow.style.bottom = -5f;
-            float gr = tile * 0.4f + 5f;
+            Glow.style.left = Glow.style.top = Glow.style.right = Glow.style.bottom = -Size.GlowOutset;
+            float gr = tile * 0.4f + Size.GlowOutset;
             Glow.style.borderTopLeftRadius = Glow.style.borderTopRightRadius = Glow.style.borderBottomLeftRadius = Glow.style.borderBottomRightRadius = gr;
             Glow.style.borderTopWidth = Glow.style.borderBottomWidth = Glow.style.borderLeftWidth = Glow.style.borderRightWidth = 5f;
             Glow.style.opacity = 0f;

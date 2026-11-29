@@ -349,6 +349,13 @@ namespace GridGame.App
         // GG-T678: Manapunk window hardware. A corner clamp's arm length and bar thickness and its bolt head; the edge
         // conduit's tube width, and the shortest window that gets a conduit at all.
         public const float ClampArm = 44, ClampBar = 6, ClampBolt = 14, Conduit = 8, ConduitMinHeight = 220;
+        // POL-C1 (GG-T2178): how far a tile's glow outline sits outside the tile itself (BoardView).
+        public const float GlowOutset = 5;
+        // POL-C1 (GG-T2178): the Skill Hex board's six corner stat labels (SkillHexView), sized to its own geometry.
+        public const float HexCornerLabelW = 100, HexCornerLabelH = 42;
+        // POL-C1 (GG-T2178): a toast's distance up from the stage bottom, and the extra stack step per toast already
+        // on screen (GameApp.ToastRoutine, GG-T1867).
+        public const float ToastBottom = 260, ToastStack = 170;
         // Controls and table columns (POL-C2: a tap target is at least 132×132)
         public const float Plate = 92, Target = 132, Cell = 170, Slot = 196, Card = 300,
             ColumnS = 70, Column = 90, ColumnL = 100, Label = 180;

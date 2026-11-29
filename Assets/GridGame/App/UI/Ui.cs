@@ -1084,7 +1084,7 @@ namespace GridGame.App
             style.overflow = Overflow.Hidden;
             fill = new VisualElement { pickingMode = PickingMode.Ignore };
             fill.style.position = Position.Absolute;
-            fill.style.left = fill.style.top = fill.style.bottom = 0;
+            fill.style.left = fill.style.top = fill.style.bottom = Space.S0;
             fill.style.backgroundColor = Charging;
             fill.style.borderTopRightRadius = fill.style.borderBottomRightRadius = r;
             Add(fill);

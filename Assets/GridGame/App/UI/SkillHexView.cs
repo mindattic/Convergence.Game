@@ -101,10 +101,10 @@ namespace GridGame.App
                 var at = centre + corners[k] * (BoardRadius + 40f);
                 var label = new Label(id) { pickingMode = PickingMode.Ignore };
                 label.style.position = Position.Absolute;
-                label.style.left = at.x - 50f;
-                label.style.top = at.y - 21f;
-                label.style.width = 100f;
-                label.style.height = 42f;
+                label.style.left = at.x - Size.HexCornerLabelW / 2f;
+                label.style.top = at.y - Size.HexCornerLabelH / 2f;
+                label.style.width = Size.HexCornerLabelW;
+                label.style.height = Size.HexCornerLabelH;
                 label.style.unityTextAlign = TextAnchor.MiddleCenter;
                 label.style.fontSize = TypeScale.Caption;
                 Fonts.UseHeavy(label);
