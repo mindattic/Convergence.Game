@@ -16,8 +16,10 @@ namespace GridGame.Meta
         /// <summary>Stable id the App maps to the station screen and icon ("forge", "repair", "brew").</summary>
         public string Id;
         public string Label;
-        /// <summary>What the speech window says while the row is selected.</summary>
+        /// <summary>What the speech window says while the row is selected (and toasts while it is dimmed).</summary>
         public string Caption;
+        /// <summary>False: the trade is not open yet (the Blacksmith's Forge before his workshop); shown dimmed.</summary>
+        public bool Enabled = true;
     }
 
     /// <summary>What one vendor offers: a null caption leaves its row out.</summary>
@@ -44,7 +46,7 @@ namespace GridGame.Meta
         public string Id;
         public string Label;
         public string Caption;
-        /// <summary>False: shown dimmed, never runs (Talk with nothing to say).</summary>
+        /// <summary>False: shown dimmed, never runs (Talk with nothing to say, a service not open yet).</summary>
         public bool Enabled = true;
         /// <summary>The row carries a New badge (Talk with an unseen topic).</summary>
         public bool New;
@@ -85,7 +87,7 @@ namespace GridGame.Meta
             if (spec.BuyCaption != null) rows.Add(new VendorRow { Kind = VendorRowKind.Buy, Id = Buy, Label = "Buy", Caption = spec.BuyCaption });
             if (spec.SellCaption != null) rows.Add(new VendorRow { Kind = VendorRowKind.Sell, Id = Sell, Label = "Sell", Caption = spec.SellCaption });
             foreach (var sv in services)
-                rows.Add(new VendorRow { Kind = VendorRowKind.Service, Id = sv.Id, Label = sv.Label, Caption = sv.Caption ?? "" });
+                rows.Add(new VendorRow { Kind = VendorRowKind.Service, Id = sv.Id, Label = sv.Label, Caption = sv.Caption ?? "", Enabled = sv.Enabled });
             if (talk != VendorTalk.Hidden)
             {
                 bool any = talk != VendorTalk.Nothing;

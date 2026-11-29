@@ -10,31 +10,41 @@ using UnityEngine.UIElements;
 
 namespace GridGame.App
 {
+    /// <summary>The Blacksmith's Forge (Forge and Upgrade) or Repair (Repair and Salvage), opened from his vendor menu
+    /// (<see cref="BlacksmithPage"/>, GG-T2224).</summary>
     public sealed class BlacksmithScreen : HubPage
     {
-        private const int RepairTab = 3;
-        /// <summary>-1 until first built: then Repair if the workshop is still closed or his camp tip is due (GG-T175), else Forge.</summary>
-        private int tab = -1;
+        private const int ForgeTab = 0, UpgradeTab = 1, SalvageTab = 2, RepairTab = 3;
+        private readonly bool forging;
+        private int tab;
         private RecipeDef selected;
-        public override string Id => "blacksmith";
-        protected override string Title => "Blacksmith";
+
+        public BlacksmithScreen(bool forging = false)
+        {
+            this.forging = forging;
+            tab = forging ? ForgeTab : RepairTab;
+        }
+
+        public override string Id => forging ? "smith-forge" : "blacksmith";
+        protected override string Title => forging ? "Forge" : "Repair";
         protected override string Backdrop => "cave";
         protected override string Subtitle => $"{Facilities.Current(C, S, CraftStation.Forge)} · {StationProgress.ShortText(S, StationKind.Blacksmith)}";
         protected override bool SubtitleInBody => true;
-        protected override string Npc => CampNpcs.Blacksmith;
         /// <summary>The Forge tab has its own tip, the first forge (GG-T177), then the first armor once the weapon is made
-        /// (GG-T178); Repair keeps the Blacksmith's.</summary>
-        protected override string TipStation => tab != 0 ? Id : Forging.ArmorStep(S) ? Forging.ArmorTipStation : Forging.TipStation;
+        /// (GG-T178); Repair and Salvage keep the Blacksmith's.</summary>
+        protected override string TipStation => tab == UpgradeTab ? null : tab != ForgeTab ? CampNpcs.Blacksmith
+            : Forging.ArmorStep(S) ? Forging.ArmorTipStation : Forging.TipStation;
 
         protected override void BuildBody(VisualElement body)
         {
-            // GG-T175 (§25.0.4): he joins to mend worn gear, so Repair is his only open tab at first; Forge, Upgrade and
-            // Salvage are dimmed and say when they arrive.
+            // GG-T175 (§25.0.4): he joins to mend worn gear, so Repair is his only open trade at first; Forge (dimmed on his
+            // menu) and Salvage are dimmed and say when they arrive.
             bool workshop = CampUnlocks.SmithWorkshopOpen(S);
-            if (tab < 0) tab = workshop && (CampTips.Pending(S, Id) == null || !Repair.Pieces(C, S).Any()) ? 0 : RepairTab;
             if (!workshop) tab = RepairTab;
-            Ui.Tabs(new[] { "Forge", "Upgrade", "Salvage", "Repair" }, tab, i => { tab = i; selected = null; Refresh(); }, body,
-                i => !workshop && i != RepairTab, _ => App.Toast(CampUnlocks.SmithWorkshopHint(App.Content)));
+            int[] tabs = forging && workshop ? new[] { ForgeTab, UpgradeTab } : new[] { RepairTab, SalvageTab };
+            string[] names = tabs[0] == ForgeTab ? new[] { "Forge", "Upgrade" } : new[] { "Repair", "Salvage" };
+            Ui.Tabs(names, Array.IndexOf(tabs, tab), i => { tab = tabs[i]; selected = null; Refresh(); }, body,
+                i => !workshop && tabs[i] != RepairTab, _ => App.Toast(CampUnlocks.SmithWorkshopHint(App.Content)));
             var list = Ui.ListPanel(body);
             var detail = Ui.DetailPanel(body);
             // GG-T177 (§25.0.6): until the first forge is made, the Forge opens on the starter weapon its tip walks.
@@ -395,10 +405,10 @@ namespace GridGame.App
             var next = Ui.Actions(state);
             if (any)
             {
-                RowIcon.IconButton("Upgrade", RowKind.Craft, () => { tab = 1; selected = null; Refresh(); }, "btn--small", next);
-                RowIcon.IconButton("Salvage", RowKind.Item, () => { tab = 2; selected = null; Refresh(); }, "btn--small", next);
+                RowIcon.IconButton("Upgrade", RowKind.Craft, () => App.Router.Replace(new BlacksmithScreen(true) { tab = UpgradeTab }), "btn--small", next);
+                RowIcon.IconButton("Salvage", RowKind.Item, () => { tab = SalvageTab; selected = null; Refresh(); }, "btn--small", next);
             }
-            else RowIcon.IconButton("Forge", RowKind.Craft, () => { tab = 0; selected = null; Refresh(); }, "btn--small", next);
+            else RowIcon.IconButton("Forge", RowKind.Craft, () => App.Router.Replace(new BlacksmithScreen(true)), "btn--small", next);
         }
 
         /// <summary>GG-T544: the line under a worn piece's repair row — "Cheaper to wait" while it's above the threshold, then

@@ -393,7 +393,7 @@ namespace GridGame.App
                 case CampMenu.Respec: return new RespecScreen();
                 case CampMenu.Mercenaries: return new MercenaryScreen();
                 case CampMenu.Items: return new ItemsScreen();
-                case CampMenu.Blacksmith: return new BlacksmithScreen();
+                case CampMenu.Blacksmith: return new BlacksmithPage(); // GG-T2224
                 case CampMenu.Alchemist: return new AlchemistScreen();
                 case CampMenu.Enchantress: return new EnchantressScreen();
                 case CampMenu.Aetherist: return new AetheristScreen();
