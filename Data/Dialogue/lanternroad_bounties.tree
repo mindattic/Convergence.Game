@@ -1,0 +1,16 @@
+dialogue lanternroad_bounties
+title: Names on the board
+trigger: StageCleared lanternroad-03
+speaker innkeeper - name=Innkeeper portrait=pandagirl
+
+node a innkeeper
+  Every shrine on this road has a board, and every board has names on it. Beasts, bandits, a deserter or two from the Red Seal.
+  -> b
+
+node b innkeeper
+  The shrines pay for those names, and the villages do when the Choir won't.
+  -> c
+
+node c innkeeper
+  I'll copy the board for camp. Bring back proof and I'll bring back coin.
+  do: OpenStation bounties

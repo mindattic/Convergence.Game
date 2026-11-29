@@ -1,20 +1,20 @@
 dialogue still_party_talk
 title: What the tanks hold
 trigger: ThemeStart still
-speaker commander $commander
+speaker innkeeper - name=Innkeeper portrait=pandagirl
 speaker trusted $trusted
 speaker merchant - name=Merchant portrait=courier
 
-node a commander
-  The Still. These tanks are the same make as the one I woke in on the moor.
+node a merchant
+  The Still. These tanks are the same make as the one you woke in on the moor.
   -> b
 
 node b merchant
-  Same maker, same ledger. Your tank-house on the moor was one of the Still's, partner. The tithe kept you alive: colour taken from the holds. The Innkeeper found her village's in the next tank.
+  Same maker, same ledger. Your tank-house on the moor was one of the Still's, partner. The tithe kept you alive: colour taken from the holds.
   -> c
 
-node c commander
-  Then I'm alive on their colour. And there's more here than any Lullaby needs. I can feel it.
+node c innkeeper
+  This one's Tithe's. It has our mark on it. Half of what's in there is mine. I paid for the ones who couldn't.
   -> d
 
 node d merchant

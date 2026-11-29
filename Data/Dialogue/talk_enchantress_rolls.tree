@@ -1,0 +1,28 @@
+dialogue talk_enchantress_rolls
+title: The Ark rolls
+trigger: Talk npc:enchantress
+once
+speaker enchantress - name=Enchantress portrait=whitewitch
+
+node open enchantress
+  I've read the Ark rolls. Thousands of names, in a hand that never shook. Do you want to hear some?
+  * Was anyone you knew on them? -> knew
+  * Was my name on one? -> mine
+  * No. -> later
+
+node knew enchantress
+  Halcyon's dead are nobody I knew. Isn't that the point of a roll? So someone remembers who you can't?
+  -> more
+
+node mine enchantress
+  You don't know your name. How would I find it?
+  -> more
+
+node more enchantress
+  Anything else?
+  * Was anyone you knew on them? -> knew
+  * Was my name on one? -> mine
+  * That's all. -> later
+
+node later enchantress
+  Sleep. I'll keep the rolls.

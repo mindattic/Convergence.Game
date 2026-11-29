@@ -1,0 +1,26 @@
+dialogue greenvalley_after_first
+title: The innkeeper catches up
+trigger: StageCleared greenvalley-02
+speaker innkeeper - name=Innkeeper portrait=pandagirl
+speaker merchant - name='Lantern Merchant' portrait=courier
+
+node one innkeeper
+  Wheel ruts all the way from Tithe. Yours, merchant. Heaviest wagon on the moor.
+  -> two
+
+node two merchant
+  The innkeeper at Tithe, partner. Fed me every tithe day for six years. Charged me for the soup, never for the bread.
+  -> ask
+
+node ask innkeeper
+  The Collector's gone, and so is everyone I cooked for. You've a wagon, no cook and no plan. Eat. Then argue. That's the rule at my table.
+  * Pull up a chair. -> joined
+  * What will it cost us? -> cheap
+
+node cheap innkeeper
+  Less than starving. Feed me and I'll feed you.
+  -> joined
+
+node joined innkeeper
+  Good. Now, who's peeling the potatoes?
+  do: JoinNpc innkeeper

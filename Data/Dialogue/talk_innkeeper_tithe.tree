@@ -1,0 +1,32 @@
+dialogue talk_innkeeper_tithe
+title: Tithe
+trigger: Talk npc:innkeeper
+once
+speaker innkeeper - name=Innkeeper portrait=pandagirl
+
+node open innkeeper
+  Sit. You've got the face of someone about to ask about Tithe.
+  * What happened to them? -> grey
+  * Why follow us? -> follow
+  * You look tired. -> tired
+
+node grey innkeeper
+  Tithe paid its colour every month. I watched them go grey at my tables, one by one. Then there was nobody left to serve.
+  -> more
+
+node follow innkeeper
+  Somebody had to feed you. And you're the first people in years to make the Collector run.
+  -> more
+
+node tired innkeeper
+  Innkeepers always look tired. Eat your soup.
+  -> more
+
+node more innkeeper
+  Anything else, or is that bowl getting cold?
+  * What happened to them? -> grey
+  * Why follow us? -> follow
+  * Nothing. -> later
+
+node later innkeeper
+  Good. Finish it.

@@ -1,0 +1,29 @@
+dialogue talk_innkeeper_guests
+title: Guests
+trigger: Talk npc:innkeeper
+when: NpcJoined enchantress
+once
+speaker innkeeper - name=Innkeeper portrait=pandagirl
+
+node open innkeeper
+  The enchantress says Halcyon's word for ward also means a guest. Funny. I'm the only one at this fire who's ever kept one.
+  * What's it like, keeping guests? -> keeping
+  * Would you keep one you didn't know? -> stranger
+  * Another time. -> later
+
+node keeping innkeeper
+  You give them a bed and a meal. You learn their names. And you lock up the good spoons.
+  -> more
+
+node stranger innkeeper
+  Every guest is one you don't know, the first night. That's what makes them a guest.
+  -> more
+
+node more innkeeper
+  Go on.
+  * What's it like, keeping guests? -> keeping
+  * Would you keep one you didn't know? -> stranger
+  * That's all. -> later
+
+node later innkeeper
+  The door's open. It usually is.

@@ -1,11 +1,10 @@
 dialogue cityruins2_party_talk
 title: Everyone wants the spire
 trigger: ThemeStart cityruins2
-speaker commander $commander
 speaker innkeeper - name=Innkeeper portrait=pandagirl
 
-node a commander
-  The organ's broken and the Underspire's lights are brighter than ever. What are they burning?
+node a innkeeper
+  The organ's broken, and the Underspire's lights burn brighter than ever. Ask me what they're burning.
   -> b
 
 node b innkeeper

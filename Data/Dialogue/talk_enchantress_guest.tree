@@ -1,0 +1,28 @@
+dialogue talk_enchantress_guest
+title: A guest
+trigger: Talk npc:enchantress
+once
+speaker enchantress - name=Enchantress portrait=whitewitch
+
+node open enchantress
+  The others say wall, beacon, tap. Have any of them read the plates?
+  * What do the plates say? -> ward
+  * Then what are the engines? -> guest
+  * Later. -> later
+
+node ward enchantress
+  "Ward." It means a guard. It also means a guest in your keeping. Halcyon used the one word for both.
+  -> more
+
+node guest enchantress
+  What kind of house lights every lamp at once? One expecting someone. I'd like to know who.
+  -> more
+
+node more enchantress
+  Well?
+  * What do the plates say? -> ward
+  * Then what are the engines? -> guest
+  * That's enough. -> later
+
+node later enchantress
+  Think about the lamps.

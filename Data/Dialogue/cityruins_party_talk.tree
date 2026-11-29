@@ -1,12 +1,11 @@
 dialogue cityruins_party_talk
 title: The council in the archive
 trigger: ThemeStart cityruins
-speaker commander $commander
 speaker trusted $trusted
 speaker enchantress - name=Enchantress portrait=whitewitch
 
-node a commander
-  The archive woke for me. A council, a vote, a row of commanders. One of those faces was mine.
+node a enchantress
+  The archive woke for you. A council, a vote, a row of commanders. One of those faces is yours. Did you think I wouldn't see it?
   -> b
 
 node b enchantress

@@ -1,12 +1,11 @@
 dialogue cathedral_party_talk
 title: The organ
 trigger: ThemeStart cathedral
-speaker commander $commander
 speaker trusted $trusted
 speaker enchantress - name=Enchantress portrait=whitewitch
 
-node a commander
-  That music is coming from the walls. I know this sound. We sang the Somnolith to sleep with it.
+node a enchantress
+  That music is coming from the walls. You know it, don't you? Your face says you sang it once.
   -> b
 
 node b enchantress

@@ -471,21 +471,21 @@
     "Title": "The innkeeper catches up",
     "Trigger": { "Kind": "StageCleared", "Id": "greenvalley-02" },
     "Speakers": [
-      { "Id": "commander", "Class": "$commander" },
-      { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" }
+      { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" },
+      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
     ],
     "Nodes": [
-      { "Id": "one", "Speaker": "commander", "Next": "two" },
-      { "Id": "two", "Speaker": "innkeeper", "Next": "ask" },
+      { "Id": "one", "Speaker": "innkeeper", "Next": "two" },
+      { "Id": "two", "Speaker": "merchant", "Next": "ask" },
       {
         "Id": "ask", "Speaker": "innkeeper",
         "Choices": [
-          { "Next": "joined", "Effects": [ { "Type": "JoinNpc", "Id": "innkeeper" } ] },
-          { "Next": "cheap", "Effects": [ { "Type": "JoinNpc", "Id": "innkeeper" } ] }
+          { "Next": "joined" },
+          { "Next": "cheap" }
         ]
       },
       { "Id": "cheap", "Speaker": "innkeeper", "Next": "joined" },
-      { "Id": "joined", "Speaker": "innkeeper" }
+      { "Id": "joined", "Speaker": "innkeeper", "Effects": [ { "Type": "JoinNpc", "Id": "innkeeper" } ] }
     ]
   },
   {
@@ -618,12 +618,11 @@
     "Title": "Names on the board",
     "Trigger": { "Kind": "StageCleared", "Id": "lanternroad-03" },
     "Speakers": [
-      { "Id": "commander", "Class": "$commander" },
       { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" }
     ],
     "Nodes": [
       { "Id": "a", "Speaker": "innkeeper", "Next": "b" },
-      { "Id": "b", "Speaker": "commander", "Next": "c" },
+      { "Id": "b", "Speaker": "innkeeper", "Next": "c" },
       { "Id": "c", "Speaker": "innkeeper", "Effects": [ { "Type": "OpenStation", "Id": "bounties" } ] }
     ]
   },
@@ -827,14 +826,14 @@
     "Title": "What the tanks hold",
     "Trigger": { "Kind": "ThemeStart", "Id": "still" },
     "Speakers": [
-      { "Id": "commander", "Class": "$commander" },
+      { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" },
       { "Id": "trusted", "Class": "$trusted" },
       { "Id": "merchant", "Name": "Merchant", "Portrait": "courier" }
     ],
     "Nodes": [
-      { "Id": "a", "Speaker": "commander", "Next": "b" },
+      { "Id": "a", "Speaker": "merchant", "Next": "b" },
       { "Id": "b", "Speaker": "merchant", "Next": "c" },
-      { "Id": "c", "Speaker": "commander", "Next": "d" },
+      { "Id": "c", "Speaker": "innkeeper", "Next": "d" },
       {
         "Id": "d", "Speaker": "merchant",
         "Choices": [
@@ -919,12 +918,11 @@
     "Title": "The council in the archive",
     "Trigger": { "Kind": "ThemeStart", "Id": "cityruins" },
     "Speakers": [
-      { "Id": "commander", "Class": "$commander" },
       { "Id": "trusted", "Class": "$trusted" },
       { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" }
     ],
     "Nodes": [
-      { "Id": "a", "Speaker": "commander", "Next": "b" },
+      { "Id": "a", "Speaker": "enchantress", "Next": "b" },
       {
         "Id": "b", "Speaker": "enchantress",
         "Choices": [
@@ -948,12 +946,11 @@
     "Title": "The organ",
     "Trigger": { "Kind": "ThemeStart", "Id": "cathedral" },
     "Speakers": [
-      { "Id": "commander", "Class": "$commander" },
       { "Id": "trusted", "Class": "$trusted" },
       { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" }
     ],
     "Nodes": [
-      { "Id": "a", "Speaker": "commander", "Next": "b" },
+      { "Id": "a", "Speaker": "enchantress", "Next": "b" },
       {
         "Id": "b", "Speaker": "enchantress",
         "Choices": [
@@ -1042,11 +1039,10 @@
     "Title": "Everyone wants the spire",
     "Trigger": { "Kind": "ThemeStart", "Id": "cityruins2" },
     "Speakers": [
-      { "Id": "commander", "Class": "$commander" },
       { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" }
     ],
     "Nodes": [
-      { "Id": "a", "Speaker": "commander", "Next": "b" },
+      { "Id": "a", "Speaker": "innkeeper", "Next": "b" },
       { "Id": "b", "Speaker": "innkeeper" }
     ]
   },
@@ -1069,20 +1065,20 @@
     "Trigger": { "Kind": "StageCleared", "Id": "swamp-01" },
     "Speakers": [
       { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" },
-      { "Id": "commander", "Class": "$commander" }
+      { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" }
     ],
     "Nodes": [
-      { "Id": "hail", "Speaker": "enchantress", "Next": "reply" },
-      { "Id": "reply", "Speaker": "commander", "Next": "ask" },
+      { "Id": "hail", "Speaker": "enchantress", "Next": "know" },
+      { "Id": "know", "Speaker": "aetherist", "Next": "ask" },
       {
         "Id": "ask", "Speaker": "enchantress",
         "Choices": [
-          { "Next": "joined", "Effects": [ { "Type": "JoinNpc", "Id": "enchantress" } ] },
-          { "Next": "rune" }
+          { "Next": "joined" },
+          { "Next": "script" }
         ]
       },
-      { "Id": "rune", "Speaker": "enchantress", "Effects": [ { "Type": "JoinNpc", "Id": "enchantress" } ], "Next": "joined" },
-      { "Id": "joined", "Speaker": "enchantress", "Effects": [ { "Type": "GrantItem", "Id": "mat_arcane_dust", "Amount": 1 } ] }
+      { "Id": "script", "Speaker": "enchantress", "Next": "joined" },
+      { "Id": "joined", "Speaker": "enchantress", "Effects": [ { "Type": "JoinNpc", "Id": "enchantress" }, { "Type": "GrantItem", "Id": "mat_arcane_dust", "Amount": 1 } ] }
     ]
   },
   {
@@ -1090,12 +1086,11 @@
     "Title": "The manifest",
     "Trigger": { "Kind": "ThemeStart", "Id": "swamp" },
     "Speakers": [
-      { "Id": "commander", "Class": "$commander" },
       { "Id": "trusted", "Class": "$trusted" },
       { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" }
     ],
     "Nodes": [
-      { "Id": "a", "Speaker": "commander", "Next": "b" },
+      { "Id": "a", "Speaker": "enchantress", "Next": "b" },
       {
         "Id": "b", "Speaker": "enchantress",
         "Choices": [
@@ -6148,6 +6143,189 @@
         ]
       },
       { "Id": "later", "Speaker": "aetherist" }
+    ]
+  },
+  {
+    "Id": "talk_innkeeper_tithe",
+    "Title": "Tithe",
+    "Trigger": { "Kind": "Talk", "Id": "npc:innkeeper" },
+    "Once": true,
+    "Speakers": [
+      { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" }
+    ],
+    "Nodes": [
+      {
+        "Id": "open", "Speaker": "innkeeper",
+        "Choices": [
+          { "Next": "grey" },
+          { "Next": "follow" },
+          { "Next": "tired" }
+        ]
+      },
+      { "Id": "grey", "Speaker": "innkeeper", "Next": "more" },
+      { "Id": "follow", "Speaker": "innkeeper", "Next": "more" },
+      { "Id": "tired", "Speaker": "innkeeper", "Next": "more" },
+      {
+        "Id": "more", "Speaker": "innkeeper",
+        "Choices": [
+          { "Next": "grey" },
+          { "Next": "follow" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "later", "Speaker": "innkeeper" }
+    ]
+  },
+  {
+    "Id": "talk_innkeeper_table",
+    "Title": "My table",
+    "Trigger": { "Kind": "Talk", "Id": "npc:innkeeper" },
+    "Conditions": [ { "Type": "NpcJoined", "Id": "alchemist" } ],
+    "Once": true,
+    "Speakers": [
+      { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" }
+    ],
+    "Nodes": [
+      {
+        "Id": "open", "Speaker": "innkeeper",
+        "Choices": [
+          { "Next": "side" },
+          { "Next": "think" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "side", "Speaker": "innkeeper", "Next": "more" },
+      { "Id": "think", "Speaker": "innkeeper", "Next": "more" },
+      {
+        "Id": "more", "Speaker": "innkeeper",
+        "Choices": [
+          { "Next": "side" },
+          { "Next": "think" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "later", "Speaker": "innkeeper" }
+    ]
+  },
+  {
+    "Id": "talk_innkeeper_guests",
+    "Title": "Guests",
+    "Trigger": { "Kind": "Talk", "Id": "npc:innkeeper" },
+    "Conditions": [ { "Type": "NpcJoined", "Id": "enchantress" } ],
+    "Once": true,
+    "Speakers": [
+      { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" }
+    ],
+    "Nodes": [
+      {
+        "Id": "open", "Speaker": "innkeeper",
+        "Choices": [
+          { "Next": "keeping" },
+          { "Next": "stranger" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "keeping", "Speaker": "innkeeper", "Next": "more" },
+      { "Id": "stranger", "Speaker": "innkeeper", "Next": "more" },
+      {
+        "Id": "more", "Speaker": "innkeeper",
+        "Choices": [
+          { "Next": "keeping" },
+          { "Next": "stranger" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "later", "Speaker": "innkeeper" }
+    ]
+  },
+  {
+    "Id": "talk_enchantress_script",
+    "Title": "Halcyon's script",
+    "Trigger": { "Kind": "Talk", "Id": "npc:enchantress" },
+    "Once": true,
+    "Speakers": [
+      { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" }
+    ],
+    "Nodes": [
+      {
+        "Id": "open", "Speaker": "enchantress",
+        "Choices": [
+          { "Next": "learn" },
+          { "Next": "word" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "learn", "Speaker": "enchantress", "Next": "more" },
+      { "Id": "word", "Speaker": "enchantress", "Next": "more" },
+      {
+        "Id": "more", "Speaker": "enchantress",
+        "Choices": [
+          { "Next": "learn" },
+          { "Next": "word" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "later", "Speaker": "enchantress" }
+    ]
+  },
+  {
+    "Id": "talk_enchantress_guest",
+    "Title": "A guest",
+    "Trigger": { "Kind": "Talk", "Id": "npc:enchantress" },
+    "Once": true,
+    "Speakers": [
+      { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" }
+    ],
+    "Nodes": [
+      {
+        "Id": "open", "Speaker": "enchantress",
+        "Choices": [
+          { "Next": "ward" },
+          { "Next": "guest" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "ward", "Speaker": "enchantress", "Next": "more" },
+      { "Id": "guest", "Speaker": "enchantress", "Next": "more" },
+      {
+        "Id": "more", "Speaker": "enchantress",
+        "Choices": [
+          { "Next": "ward" },
+          { "Next": "guest" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "later", "Speaker": "enchantress" }
+    ]
+  },
+  {
+    "Id": "talk_enchantress_rolls",
+    "Title": "The Ark rolls",
+    "Trigger": { "Kind": "Talk", "Id": "npc:enchantress" },
+    "Once": true,
+    "Speakers": [
+      { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" }
+    ],
+    "Nodes": [
+      {
+        "Id": "open", "Speaker": "enchantress",
+        "Choices": [
+          { "Next": "knew" },
+          { "Next": "mine" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "knew", "Speaker": "enchantress", "Next": "more" },
+      { "Id": "mine", "Speaker": "enchantress", "Next": "more" },
+      {
+        "Id": "more", "Speaker": "enchantress",
+        "Choices": [
+          { "Next": "knew" },
+          { "Next": "mine" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "later", "Speaker": "enchantress" }
     ]
   }
 ]

@@ -804,14 +804,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:4aa000b188f72284835604ab2c5ab94bf9aad6bf55b6d0f847265fd6b0f9fdd2",
+      "hash": "sha256:5737fd3c9c381c142fa1232a1f0e5b2ba1ec875c3bf66fca7abd0efc76a509f1",
       "about": [
-        "character-commander",
         "character-enchantress",
         "place-cathedral"
       ],
       "speakers": [
-        "character-commander",
         "character-enchantress",
         "$trusted"
       ],
@@ -821,8 +819,8 @@
         "nodes": [
           {
             "id": "a",
-            "speaker": "character-commander",
-            "line": "That music is coming from the walls. I know this sound. We sang the Somnolith to sleep with it.",
+            "speaker": "character-enchantress",
+            "line": "That music is coming from the walls. You know it, don't you? Your face says you sang it once.",
             "next": "b"
           },
           {
@@ -1181,14 +1179,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d7a9dcd8155858b2caa4061c18088a7be535c962464ca3131c1e1dfb9079c8c8",
+      "hash": "sha256:921661cbee0066924bcfcc35b3a7812774a2ffdec3242161d33164dccd89b791",
       "about": [
-        "character-commander",
         "character-innkeeper",
         "place-cityruins2"
       ],
       "speakers": [
-        "character-commander",
         "character-innkeeper"
       ],
       "payload": {
@@ -1197,8 +1193,8 @@
         "nodes": [
           {
             "id": "a",
-            "speaker": "character-commander",
-            "line": "The organ's broken and the Underspire's lights are brighter than ever. What are they burning?",
+            "speaker": "character-innkeeper",
+            "line": "The organ's broken, and the Underspire's lights burn brighter than ever. Ask me what they're burning.",
             "next": "b"
           },
           {
@@ -1215,14 +1211,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:fb142b7c49e97455b1b314703e33a710bc768cd9feac1ed44fa7c6eb27067f8f",
+      "hash": "sha256:ebfd5ce78031665287f053e4793ca89893cc350fb0d322e7c8802030c7cb0d9a",
       "about": [
-        "character-commander",
         "character-enchantress",
         "place-cityruins"
       ],
       "speakers": [
-        "character-commander",
         "character-enchantress",
         "$trusted"
       ],
@@ -1232,8 +1226,8 @@
         "nodes": [
           {
             "id": "a",
-            "speaker": "character-commander",
-            "line": "The archive woke for me. A council, a vote, a row of commanders. One of those faces was mine.",
+            "speaker": "character-enchantress",
+            "line": "The archive woke for you. A council, a vote, a row of commanders. One of those faces is yours. Did you think I wouldn't see it?",
             "next": "b"
           },
           {
@@ -5057,14 +5051,15 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:f5b27bbd9da66089b81da7e24282b4b72bb0fb7595be28c6e46a987f629dcc56",
+      "hash": "sha256:d7e5ffd24ea7c232ced8146279d500ac90c544e90f2aefaa1e60032c0ea58fc9",
       "about": [
         "character-innkeeper",
-        "place-greenvalley-01"
+        "character-merchant",
+        "place-greenvalley-02"
       ],
       "speakers": [
-        "$commander",
-        "character-innkeeper"
+        "character-innkeeper",
+        "character-merchant"
       ],
       "payload": {
         "title": "The innkeeper catches up",
@@ -5072,27 +5067,27 @@
         "nodes": [
           {
             "id": "one",
-            "speaker": "$commander",
-            "line": "You're the innkeeper from Saltmoss. You followed us?",
+            "speaker": "character-innkeeper",
+            "line": "Wheel ruts all the way from Tithe. Yours, merchant. Heaviest wagon on the moor.",
             "next": "two"
           },
           {
             "id": "two",
-            "speaker": "character-innkeeper",
-            "line": "Somebody had to. You stole the tithe wagon with no food and no plan.",
+            "speaker": "character-merchant",
+            "line": "The innkeeper at Tithe, partner. Fed me every tithe day for six years. Charged me for the soup, never for the bread.",
             "next": "ask"
           },
           {
             "id": "ask",
             "speaker": "character-innkeeper",
-            "line": "I'll cook, you fight. Fair?",
+            "line": "The Collector's gone, and so is everyone I cooked for. You've a wagon, no cook and no plan. Eat. Then argue. That's the rule at my table.",
             "choices": [
               {
-                "text": "Fair.",
+                "text": "Pull up a chair.",
                 "next": "joined"
               },
               {
-                "text": "How much will it cost us?",
+                "text": "What will it cost us?",
                 "next": "cheap"
               }
             ]
@@ -6564,14 +6559,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:8ba17cdaba135995986d2d296a84a597745ef414bf4714ec0f12030a2e51c84e",
+      "hash": "sha256:b4c54a257b94c6d527e90945293726a50a6313b52230f06316f779a1a83e0cc5",
       "about": [
         "character-innkeeper",
         "place-lanternroad-03"
       ],
       "speakers": [
-        "character-innkeeper",
-        "$commander"
+        "character-innkeeper"
       ],
       "payload": {
         "title": "Names on the board",
@@ -6585,14 +6579,14 @@
           },
           {
             "id": "b",
-            "speaker": "$commander",
-            "line": "And somebody pays for those names?",
+            "speaker": "character-innkeeper",
+            "line": "The shrines pay for those names, and the villages do when the Choir won't.",
             "next": "c"
           },
           {
             "id": "c",
             "speaker": "character-innkeeper",
-            "line": "The shrines do, and the villages, when the Choir won't. I'll copy the board for camp. Bring back proof and I'll bring back coin."
+            "line": "I'll copy the board for camp. Bring back proof and I'll bring back coin."
           }
         ]
       }
@@ -8888,15 +8882,15 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:c79ff3d0effd52f69769b1decfc08b67f01e0f25915fad1de0b6c8d61a160815",
+      "hash": "sha256:d3ab6f04083fef7664757362d47b3cdced8e034cac0feb530c216af132096d9d",
       "about": [
-        "character-commander",
+        "character-innkeeper",
         "character-merchant",
         "place-still"
       ],
       "speakers": [
-        "character-commander",
         "character-merchant",
+        "character-innkeeper",
         "$trusted"
       ],
       "payload": {
@@ -8905,20 +8899,20 @@
         "nodes": [
           {
             "id": "a",
-            "speaker": "character-commander",
-            "line": "The Still. These tanks are the same make as the one I woke in on the moor.",
+            "speaker": "character-merchant",
+            "line": "The Still. These tanks are the same make as the one you woke in on the moor.",
             "next": "b"
           },
           {
             "id": "b",
             "speaker": "character-merchant",
-            "line": "Same maker, same ledger. Your tank-house on the moor was one of the Still's, partner. The tithe kept you alive: colour taken from the holds. The Innkeeper found her village's in the next tank.",
+            "line": "Same maker, same ledger. Your tank-house on the moor was one of the Still's, partner. The tithe kept you alive: colour taken from the holds.",
             "next": "c"
           },
           {
             "id": "c",
-            "speaker": "character-commander",
-            "line": "Then I'm alive on their colour. And there's more here than any Lullaby needs. I can feel it.",
+            "speaker": "character-innkeeper",
+            "line": "This one's Tithe's. It has our mark on it. Half of what's in there is mine. I paid for the ones who couldn't.",
             "next": "d"
           },
           {
@@ -9045,13 +9039,15 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:0c3dc0da0dd047e0d5e4e2afefffbf4ec696e26d1b57c6c59b9e1773064720b4",
+      "hash": "sha256:10e8d5eaba415124786338251788c93ca05caf32575d7743aa66b08056dff5c3",
       "about": [
-        "character-enchantress"
+        "character-aetherist",
+        "character-enchantress",
+        "place-swamp-01"
       ],
       "speakers": [
         "character-enchantress",
-        "$commander"
+        "character-aetherist"
       ],
       "payload": {
         "title": "A voice in the fog",
@@ -9060,34 +9056,34 @@
           {
             "id": "hail",
             "speaker": "character-enchantress",
-            "line": "Stop. You're walking straight into a hag's song.",
-            "next": "reply"
+            "line": "Stop. You're walking straight into a hag's song. And you, refiner. Your shards always come in the same knot. I've paid for them in Halcyon coin for years.",
+            "next": "know"
           },
           {
-            "id": "reply",
-            "speaker": "$commander",
-            "line": "Who's there? Show yourself.",
+            "id": "know",
+            "speaker": "character-aetherist",
+            "line": "So you're the broker. I've been wanting a word.",
             "next": "ask"
           },
           {
             "id": "ask",
             "speaker": "character-enchantress",
-            "line": "I sang for the Choir once. Now I teach people how not to listen. Will you take a runaway?",
+            "line": "You'll have several. I bind wards, the Fen-dark way, learned from Halcyon scraps among the Arks. I read their script, mostly. Will your wagon take a binder?",
             "choices": [
               {
                 "text": "Come with us.",
                 "next": "joined"
               },
               {
-                "text": "Prove you're on our side.",
-                "next": "rune"
+                "text": "What does the script say?",
+                "next": "script"
               }
             ]
           },
           {
-            "id": "rune",
+            "id": "script",
             "speaker": "character-enchantress",
-            "line": "Here. A rune that blocks a hag's song. Keep it close.",
+            "line": "Here, on this plate. \"Keep.\" Or \"keeper.\" Halcyon used one word for both. That should worry you more than it does.",
             "next": "joined"
           },
           {
@@ -9104,14 +9100,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:f1e8843118febbc53179785b7a81cd8457a38f6f86e61725fa13e7295915fcf8",
+      "hash": "sha256:0b42c54c44a90d9894fe7b4b412f1b025eeb70785a559b6a33c03ee23a3c32d3",
       "about": [
-        "character-commander",
         "character-enchantress",
         "place-swamp"
       ],
       "speakers": [
-        "character-commander",
         "character-enchantress",
         "$trusted"
       ],
@@ -9121,8 +9115,8 @@
         "nodes": [
           {
             "id": "a",
-            "speaker": "character-commander",
-            "line": "That door opened for me when none of you could force it. And I remember names being called for boarding. Mine wasn't one of them.",
+            "speaker": "character-enchantress",
+            "line": "That door opened for you when none of us could force it. You stood in it a long while, listening to something none of us heard. Names, was it?",
             "next": "b"
           },
           {
@@ -9617,6 +9611,462 @@
             "id": "later",
             "speaker": "character-alchemist",
             "line": "Fine. Same time next week. Don't look at me like that."
+          }
+        ]
+      }
+    },
+    "dialogue:talk_enchantress_guest": {
+      "key": "dialogue:talk_enchantress_guest",
+      "id": "conversation-talk-enchantress-guest",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9765a7229933c556539ba536e27d30e1fd902dc27dd615ccf3810adc106ba7d3",
+      "about": [
+        "character-enchantress"
+      ],
+      "speakers": [
+        "character-enchantress"
+      ],
+      "payload": {
+        "title": "A guest",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "character-enchantress",
+            "line": "The others say wall, beacon, tap. Have any of them read the plates?",
+            "choices": [
+              {
+                "text": "What do the plates say?",
+                "next": "ward"
+              },
+              {
+                "text": "Then what are the engines?",
+                "next": "guest"
+              },
+              {
+                "text": "Later.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "ward",
+            "speaker": "character-enchantress",
+            "line": "\"Ward.\" It means a guard. It also means a guest in your keeping. Halcyon used the one word for both.",
+            "next": "more"
+          },
+          {
+            "id": "guest",
+            "speaker": "character-enchantress",
+            "line": "What kind of house lights every lamp at once? One expecting someone. I'd like to know who.",
+            "next": "more"
+          },
+          {
+            "id": "more",
+            "speaker": "character-enchantress",
+            "line": "Well?",
+            "choices": [
+              {
+                "text": "What do the plates say?",
+                "next": "ward"
+              },
+              {
+                "text": "Then what are the engines?",
+                "next": "guest"
+              },
+              {
+                "text": "That's enough.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "later",
+            "speaker": "character-enchantress",
+            "line": "Think about the lamps."
+          }
+        ]
+      }
+    },
+    "dialogue:talk_enchantress_rolls": {
+      "key": "dialogue:talk_enchantress_rolls",
+      "id": "conversation-talk-enchantress-rolls",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fd188a9d879b1c9dc3623de5b478270db0c921fd0107a811304dbc45395b1064",
+      "about": [
+        "character-enchantress"
+      ],
+      "speakers": [
+        "character-enchantress"
+      ],
+      "payload": {
+        "title": "The Ark rolls",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "character-enchantress",
+            "line": "I've read the Ark rolls. Thousands of names, in a hand that never shook. Do you want to hear some?",
+            "choices": [
+              {
+                "text": "Was anyone you knew on them?",
+                "next": "knew"
+              },
+              {
+                "text": "Was my name on one?",
+                "next": "mine"
+              },
+              {
+                "text": "No.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "knew",
+            "speaker": "character-enchantress",
+            "line": "Halcyon's dead are nobody I knew. Isn't that the point of a roll? So someone remembers who you can't?",
+            "next": "more"
+          },
+          {
+            "id": "mine",
+            "speaker": "character-enchantress",
+            "line": "You don't know your name. How would I find it?",
+            "next": "more"
+          },
+          {
+            "id": "more",
+            "speaker": "character-enchantress",
+            "line": "Anything else?",
+            "choices": [
+              {
+                "text": "Was anyone you knew on them?",
+                "next": "knew"
+              },
+              {
+                "text": "Was my name on one?",
+                "next": "mine"
+              },
+              {
+                "text": "That's all.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "later",
+            "speaker": "character-enchantress",
+            "line": "Sleep. I'll keep the rolls."
+          }
+        ]
+      }
+    },
+    "dialogue:talk_enchantress_script": {
+      "key": "dialogue:talk_enchantress_script",
+      "id": "conversation-talk-enchantress-script",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8e27a07c6e500ca0cb189ebdaa5ec309c5fae69510ee21c93b1d9eef8dac70b8",
+      "about": [
+        "character-enchantress"
+      ],
+      "speakers": [
+        "character-enchantress"
+      ],
+      "payload": {
+        "title": "Halcyon's script",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "character-enchantress",
+            "line": "You want a lesson? Halcyon wrote in pairs. Every word has a shadow. Ask me one.",
+            "choices": [
+              {
+                "text": "How did you learn it?",
+                "next": "learn"
+              },
+              {
+                "text": "Teach me a word.",
+                "next": "word"
+              },
+              {
+                "text": "Not tonight.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "learn",
+            "speaker": "character-enchantress",
+            "line": "Scraps. Boarding orders nailed to Ark doors. A child's primer in a sunk cabin. The Fen-dark taught me the rest, badly. Does that sound like enough to trust?",
+            "next": "more"
+          },
+          {
+            "id": "word",
+            "speaker": "character-enchantress",
+            "line": "\"Lamp.\" Also \"debt.\" They meant the same thing to Halcyon. Do you see why that bothers me?",
+            "next": "more"
+          },
+          {
+            "id": "more",
+            "speaker": "character-enchantress",
+            "line": "Another?",
+            "choices": [
+              {
+                "text": "How did you learn it?",
+                "next": "learn"
+              },
+              {
+                "text": "Teach me a word.",
+                "next": "word"
+              },
+              {
+                "text": "Enough.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "later",
+            "speaker": "character-enchantress",
+            "line": "The script keeps. It's kept this long."
+          }
+        ]
+      }
+    },
+    "dialogue:talk_innkeeper_guests": {
+      "key": "dialogue:talk_innkeeper_guests",
+      "id": "conversation-talk-innkeeper-guests",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9605b60bf769ef61e90d1a6289cef67359961e631712f7d918e60ce88887896f",
+      "about": [
+        "character-innkeeper"
+      ],
+      "speakers": [
+        "character-innkeeper"
+      ],
+      "payload": {
+        "title": "Guests",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "character-innkeeper",
+            "line": "The enchantress says Halcyon's word for ward also means a guest. Funny. I'm the only one at this fire who's ever kept one.",
+            "choices": [
+              {
+                "text": "What's it like, keeping guests?",
+                "next": "keeping"
+              },
+              {
+                "text": "Would you keep one you didn't know?",
+                "next": "stranger"
+              },
+              {
+                "text": "Another time.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "keeping",
+            "speaker": "character-innkeeper",
+            "line": "You give them a bed and a meal. You learn their names. And you lock up the good spoons.",
+            "next": "more"
+          },
+          {
+            "id": "stranger",
+            "speaker": "character-innkeeper",
+            "line": "Every guest is one you don't know, the first night. That's what makes them a guest.",
+            "next": "more"
+          },
+          {
+            "id": "more",
+            "speaker": "character-innkeeper",
+            "line": "Go on.",
+            "choices": [
+              {
+                "text": "What's it like, keeping guests?",
+                "next": "keeping"
+              },
+              {
+                "text": "Would you keep one you didn't know?",
+                "next": "stranger"
+              },
+              {
+                "text": "That's all.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "later",
+            "speaker": "character-innkeeper",
+            "line": "The door's open. It usually is."
+          }
+        ]
+      }
+    },
+    "dialogue:talk_innkeeper_table": {
+      "key": "dialogue:talk_innkeeper_table",
+      "id": "conversation-talk-innkeeper-table",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:022c171ede9f732f822e4455191ad07018e0f905cbc089d1b00c85b51fb95cf4",
+      "about": [
+        "character-innkeeper"
+      ],
+      "speakers": [
+        "character-innkeeper"
+      ],
+      "payload": {
+        "title": "My table",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "character-innkeeper",
+            "line": "They argue at my table every night now. Walls, beacons, whatever's next. I don't take sides. I take bowls.",
+            "choices": [
+              {
+                "text": "Whose side are you on?",
+                "next": "side"
+              },
+              {
+                "text": "What do you think the engines are?",
+                "next": "think"
+              },
+              {
+                "text": "Later.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "side",
+            "speaker": "character-innkeeper",
+            "line": "The side that's eaten. Nobody wins an argument hungry, and nobody's thrown a punch over my stew yet.",
+            "next": "more"
+          },
+          {
+            "id": "think",
+            "speaker": "character-innkeeper",
+            "line": "I think you're all tired. Ask me again after supper. You'll get the same answer.",
+            "next": "more"
+          },
+          {
+            "id": "more",
+            "speaker": "character-innkeeper",
+            "line": "More?",
+            "choices": [
+              {
+                "text": "Whose side are you on?",
+                "next": "side"
+              },
+              {
+                "text": "What do you think the engines are?",
+                "next": "think"
+              },
+              {
+                "text": "No.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "later",
+            "speaker": "character-innkeeper",
+            "line": "Then help me with the plates."
+          }
+        ]
+      }
+    },
+    "dialogue:talk_innkeeper_tithe": {
+      "key": "dialogue:talk_innkeeper_tithe",
+      "id": "conversation-talk-innkeeper-tithe",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6c4bce30287b6a8db535ad4ae026350ad286b5be73e6f8ada6296f5424efba44",
+      "about": [
+        "character-innkeeper"
+      ],
+      "speakers": [
+        "character-innkeeper"
+      ],
+      "payload": {
+        "title": "Tithe",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "character-innkeeper",
+            "line": "Sit. You've got the face of someone about to ask about Tithe.",
+            "choices": [
+              {
+                "text": "What happened to them?",
+                "next": "grey"
+              },
+              {
+                "text": "Why follow us?",
+                "next": "follow"
+              },
+              {
+                "text": "You look tired.",
+                "next": "tired"
+              }
+            ]
+          },
+          {
+            "id": "grey",
+            "speaker": "character-innkeeper",
+            "line": "Tithe paid its colour every month. I watched them go grey at my tables, one by one. Then there was nobody left to serve.",
+            "next": "more"
+          },
+          {
+            "id": "follow",
+            "speaker": "character-innkeeper",
+            "line": "Somebody had to feed you. And you're the first people in years to make the Collector run.",
+            "next": "more"
+          },
+          {
+            "id": "tired",
+            "speaker": "character-innkeeper",
+            "line": "Innkeepers always look tired. Eat your soup.",
+            "next": "more"
+          },
+          {
+            "id": "more",
+            "speaker": "character-innkeeper",
+            "line": "Anything else, or is that bowl getting cold?",
+            "choices": [
+              {
+                "text": "What happened to them?",
+                "next": "grey"
+              },
+              {
+                "text": "Why follow us?",
+                "next": "follow"
+              },
+              {
+                "text": "Nothing.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "later",
+            "speaker": "character-innkeeper",
+            "line": "Good. Finish it."
           }
         ]
       }

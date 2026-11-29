@@ -1,12 +1,11 @@
 dialogue swamp_party_talk
 title: The manifest
 trigger: ThemeStart swamp
-speaker commander $commander
 speaker trusted $trusted
 speaker enchantress - name=Enchantress portrait=whitewitch
 
-node a commander
-  That door opened for me when none of you could force it. And I remember names being called for boarding. Mine wasn't one of them.
+node a enchantress
+  That door opened for you when none of us could force it. You stood in it a long while, listening to something none of us heard. Names, was it?
   -> b
 
 node b enchantress

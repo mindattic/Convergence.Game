@@ -1,0 +1,28 @@
+dialogue talk_enchantress_script
+title: Halcyon's script
+trigger: Talk npc:enchantress
+once
+speaker enchantress - name=Enchantress portrait=whitewitch
+
+node open enchantress
+  You want a lesson? Halcyon wrote in pairs. Every word has a shadow. Ask me one.
+  * How did you learn it? -> learn
+  * Teach me a word. -> word
+  * Not tonight. -> later
+
+node learn enchantress
+  Scraps. Boarding orders nailed to Ark doors. A child's primer in a sunk cabin. The Fen-dark taught me the rest, badly. Does that sound like enough to trust?
+  -> more
+
+node word enchantress
+  "Lamp." Also "debt." They meant the same thing to Halcyon. Do you see why that bothers me?
+  -> more
+
+node more enchantress
+  Another?
+  * How did you learn it? -> learn
+  * Teach me a word. -> word
+  * Enough. -> later
+
+node later enchantress
+  The script keeps. It's kept this long.

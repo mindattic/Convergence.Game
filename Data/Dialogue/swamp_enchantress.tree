@@ -1,0 +1,27 @@
+dialogue swamp_enchantress
+title: A voice in the fog
+trigger: StageCleared swamp-01
+speaker enchantress - name=Enchantress portrait=whitewitch
+speaker aetherist - name=Manasmith portrait=aetherist-00
+
+node hail enchantress
+  Stop. You're walking straight into a hag's song. And you, refiner. Your shards always come in the same knot. I've paid for them in Halcyon coin for years.
+  -> know
+
+node know aetherist
+  So you're the broker. I've been wanting a word.
+  -> ask
+
+node ask enchantress
+  You'll have several. I bind wards, the Fen-dark way, learned from Halcyon scraps among the Arks. I read their script, mostly. Will your wagon take a binder?
+  * Come with us. -> joined
+  * What does the script say? -> script
+
+node script enchantress
+  Here, on this plate. "Keep." Or "keeper." Halcyon used one word for both. That should worry you more than it does.
+  -> joined
+
+node joined enchantress
+  Take this dust. It remembers the Arkgrave. It might help you.
+  do: JoinNpc enchantress
+  do: GrantItem mat_arcane_dust 1

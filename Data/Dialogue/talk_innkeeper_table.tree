@@ -1,0 +1,29 @@
+dialogue talk_innkeeper_table
+title: My table
+trigger: Talk npc:innkeeper
+when: NpcJoined alchemist
+once
+speaker innkeeper - name=Innkeeper portrait=pandagirl
+
+node open innkeeper
+  They argue at my table every night now. Walls, beacons, whatever's next. I don't take sides. I take bowls.
+  * Whose side are you on? -> side
+  * What do you think the engines are? -> think
+  * Later. -> later
+
+node side innkeeper
+  The side that's eaten. Nobody wins an argument hungry, and nobody's thrown a punch over my stew yet.
+  -> more
+
+node think innkeeper
+  I think you're all tired. Ask me again after supper. You'll get the same answer.
+  -> more
+
+node more innkeeper
+  More?
+  * Whose side are you on? -> side
+  * What do you think the engines are? -> think
+  * No. -> later
+
+node later innkeeper
+  Then help me with the plates.
