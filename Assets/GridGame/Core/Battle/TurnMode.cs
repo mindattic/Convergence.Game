@@ -1,4 +1,4 @@
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>
     /// The turn mode (bible §2.13, GG-T762/GG-T767): the rule for which heroes may act and when. Copied from

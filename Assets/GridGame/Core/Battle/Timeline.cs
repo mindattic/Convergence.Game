@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>Turn: a unit's turn icon. Cast: a charging spell. Hazard: a region rule's telegraphed event (GG-T359) —
     /// no owner unit (OwnerId 0); it counts down like a cast and resolves its rule event's effects on arrival.</summary>

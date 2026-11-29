@@ -1,7 +1,7 @@
 using System;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>A Tame landed (GG-T303): the monster is on the party's side for <see cref="Turns"/> of its own turns.</summary>
     public sealed class TamedEvent : BattleEvent

@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.Core;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
-using GridGame.Core.Rules;
+using Convergence.Core;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
 using GridGame.Meta;
 using NUnit.Framework;
 using static GridGame.Tests.TestKit;
@@ -706,7 +706,7 @@ namespace GridGame.Tests
             var c = Real;
             var save = Progression.NewGame(c, "Stack");
             var setup = BattleFactory.Build(c, save, c.CampaignStages()[1].Id, 5, 1); // GG-T311: about loot, so on the Gentle dial
-            var st = GridGame.Core.Bot.BotRunner.Play(c, setup, new GridGame.Core.Bot.HeroBot(2), 3000);
+            var st = Convergence.Core.Bot.BotRunner.Play(c, setup, new Convergence.Core.Bot.HeroBot(2), 3000);
             Assert.That(st.Phase, Is.EqualTo(BattlePhase.Victory));
             var item = st.Results.Items.Keys.FirstOrDefault();
             if (item == null) return;
@@ -774,7 +774,7 @@ namespace GridGame.Tests
             var c = Real;
             var save = Progression.NewGame(c, "Best");
             var setup = BattleFactory.Build(c, save, c.CampaignStages()[1].Id, 9, 1); // a short battle (the first is a 20-wave gauntlet); GG-T311: Gentle dial
-            var st = GridGame.Core.Bot.BotRunner.Play(c, setup, new GridGame.Core.Bot.HeroBot(1), 3000); // GG-T308/GG-T311: a command is one hero action or a forced Guard
+            var st = Convergence.Core.Bot.BotRunner.Play(c, setup, new Convergence.Core.Bot.HeroBot(1), 3000); // GG-T308/GG-T311: a command is one hero action or a forced Guard
             Assert.That(st.Phase, Is.EqualTo(BattlePhase.Victory));
             BattleFactory.Commit(c, save, st);
             foreach (var kv in st.Results.Kills)

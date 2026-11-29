@@ -1,7 +1,7 @@
 using System;
 using System.Collections;
 using System.Linq;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -176,9 +176,9 @@ namespace GridGame.App.Automation
             string foe = c.Classes.Keys.FirstOrDefault(k => !party.Contains(k));
             string target = party.FirstOrDefault();
             var r = new Meta.BattleReport { StageId = PreviewStage(app), XpEach = 12 };
-            r.LastHits.Add(new Core.Battle.RecordedHit { Trap = true, TargetClass = party.LastOrDefault(), Amount = 40 });
-            r.LastHits.Add(new Core.Battle.RecordedHit { AttackerClass = foe, TargetClass = target, AbilityId = c.Abilities.Keys.FirstOrDefault(), Amount = 1250 });
-            r.LastHits.Add(new Core.Battle.RecordedHit { AttackerClass = foe, TargetClass = target, Amount = 96, Knockout = true });
+            r.LastHits.Add(new Convergence.Core.Battle.RecordedHit { Trap = true, TargetClass = party.LastOrDefault(), Amount = 40 });
+            r.LastHits.Add(new Convergence.Core.Battle.RecordedHit { AttackerClass = foe, TargetClass = target, AbilityId = c.Abilities.Keys.FirstOrDefault(), Amount = 1250 });
+            r.LastHits.Add(new Convergence.Core.Battle.RecordedHit { AttackerClass = foe, TargetClass = target, Amount = 96, Knockout = true });
             return r;
         }
 
@@ -188,7 +188,7 @@ namespace GridGame.App.Automation
             string stage = order.Skip(1).FirstOrDefault(id => app.Content.TryStage(id) != null) ?? order.FirstOrDefault();
             if (stage == null) return null;
             var r = new Meta.BattleReport { Victory = true, StageId = stage, Gold = 60, XpEach = 14 };
-            foreach (var it in app.Content.Items.Values.Where(i => i.Type == Core.Content.ItemType.CraftingMaterial).Take(3)) r.Items[it.Id] = 1;
+            foreach (var it in app.Content.Items.Values.Where(i => i.Type == Convergence.Core.Content.ItemType.CraftingMaterial).Take(3)) r.Items[it.Id] = 1;
             return new PostBattleScreen(r, stage);
         }
 
@@ -219,11 +219,11 @@ namespace GridGame.App.Automation
             {
                 Meta.TravelRules.MakeCamp(app.Save);
                 r.Milestone = theme?.Name ?? "Preview";
-                var milestoneItem = items.FirstOrDefault(i => i.Type == Core.Content.ItemType.Consumable);
+                var milestoneItem = items.FirstOrDefault(i => i.Type == Convergence.Core.Content.ItemType.Consumable);
                 r.MilestoneItem = milestoneItem?.Id;
             }
-            var tome = items.FirstOrDefault(i => i.Type == Core.Content.ItemType.Tome);
-            foreach (var it in items.Where(i => i.Type == Core.Content.ItemType.CraftingMaterial).Take(14)) r.Items[it.Id] = 2;
+            var tome = items.FirstOrDefault(i => i.Type == Convergence.Core.Content.ItemType.Tome);
+            foreach (var it in items.Where(i => i.Type == Convergence.Core.Content.ItemType.CraftingMaterial).Take(14)) r.Items[it.Id] = 2;
             if (tome != null) { r.Items[tome.Id] = 1; app.Save.AddItem(tome.Id, 1); }
             return r;
         }

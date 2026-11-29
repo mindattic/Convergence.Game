@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using GridGame.Core.Content;
-using GridGame.Core.Rules;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>GG-T371 (§3.3.1): a hero's ability washed a trap off a tile, or turned it into another (elements.json tile
     /// reactions: Fire burns the slime trail away, Ice freezes the mire solid, the Disarm Kit pulls a mine).</summary>

@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace GridGame.Core.Content
+namespace Convergence.Core.Content
 {
     /// <summary>What a neutral recruitable wants before it will join (§25.11.1, GG-T132). All of a recruitable's
     /// conditions must hold at the moment a hero talks to it.</summary>

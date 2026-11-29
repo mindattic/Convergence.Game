@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
 using GridGame.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -886,7 +886,7 @@ namespace GridGame.App
 
         /// <summary>Most orb pips a cost draws before it switches to one orb and a count (GG-T372).</summary>
         /// <summary>GG-T673: spells cost at most BattleConfig.MaxSpellOrbCost orbs, so every cost shows as pips.</summary>
-        public const int MaxCostPips = GridGame.Core.Battle.BattleConfig.MaxSpellOrbCost;
+        public const int MaxCostPips = Convergence.Core.Battle.BattleConfig.MaxSpellOrbCost;
 
         /// <summary>Mana cost as orb pips: 3 → three orbs; above <see cref="MaxCostPips"/> one orb and "×N" (out of space).
         /// <paramref name="have"/> (GG-T673): orbs the party holds; pips past it dim, so an unaffordable spell reads at a glance.</summary>
@@ -967,8 +967,8 @@ namespace GridGame.App
         }
 
         /// <summary>What a buff does, in words, built from its mechanics so it never drifts from the numbers (GG-T907: the
-        /// one definition lives in Core, <see cref="GridGame.Core.Rules.KeywordText.Buff"/>, where the tests read it).</summary>
-        public static string BuffEffect(BuffDef d) => GridGame.Core.Rules.KeywordText.Buff(d);
+        /// one definition lives in Core, <see cref="Convergence.Core.Rules.KeywordText.Buff"/>, where the tests read it).</summary>
+        public static string BuffEffect(BuffDef d) => Convergence.Core.Rules.KeywordText.Buff(d);
 
         /// <summary>An enemy's kit in a few words (§14.4) — shown on its card and in the bestiary.</summary>
         public static string KitTraits(ContentDb c, ClassDef d)
@@ -987,7 +987,7 @@ namespace GridGame.App
             foreach (var id in d.Abilities)
                 if (c.TryAbility(id) is AbilityDef a && (a.Kind == AbilityKind.Passive || a.Kind == AbilityKind.Reactive) && !string.IsNullOrEmpty(a.Name))
                     t.Add(a.Trigger == null ? a.Name.ToLowerInvariant()
-                        : $"{a.Name.ToLowerInvariant()} ({GridGame.Core.Rules.TriggerText.KindLabel(a).ToLowerInvariant()}: {GridGame.Core.Rules.TriggerText.Describe(c, a).TrimEnd('.')})"); // GG-T296
+                        : $"{a.Name.ToLowerInvariant()} ({Convergence.Core.Rules.TriggerText.KindLabel(a).ToLowerInvariant()}: {Convergence.Core.Rules.TriggerText.Describe(c, a).TrimEnd('.')})"); // GG-T296
             if (d.ImmuneBuffs != null && d.ImmuneBuffs.Count > 0) t.Add("immune to " + string.Join("/", d.ImmuneBuffs));
             return t.Count == 0 ? "" : char.ToUpper(t[0][0]) + string.Join(" · ", t).Substring(1);
         }

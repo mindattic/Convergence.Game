@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace GridGame.Core.Content
+namespace Convergence.Core.Content
 {
     /// <summary>A summon banner's kind (BIBLE §25.10.3): Standard is always open, Featured runs for a window.</summary>
     public enum BannerKind { Standard, Featured }

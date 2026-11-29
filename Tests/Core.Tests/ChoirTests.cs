@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.Core;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
-using GridGame.Core.Rules;
+using Convergence.Core;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
 using NUnit.Framework;
 using static GridGame.Tests.TestKit;
 
@@ -78,7 +78,7 @@ namespace GridGame.Tests
             var seen = new List<BattleEvent>();
             for (int i = 0; i < 16 && !seen.OfType<AbilityResolvedEvent>().Any(e => e.AbilityId == "charge_psalm_of_certainty") && !s.IsOver; i++)
             {
-                confessor.Pos = new GridGame.Core.Coord(psalmist.Pos.X + (psalmist.Pos.X < 5 ? 1 : -1), psalmist.Pos.Y); // keep it beside the singer
+                confessor.Pos = new Convergence.Core.Coord(psalmist.Pos.X + (psalmist.Pos.X < 5 ? 1 : -1), psalmist.Pos.Y); // keep it beside the singer
                 seen.AddRange(Turn(s, new ShieldCommand()));
             }
             var psalm = seen.OfType<AbilityResolvedEvent>().FirstOrDefault(e => e.AbilityId == "charge_psalm_of_certainty");

@@ -1,6 +1,6 @@
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>
     /// Countermarch (§25.11.2.1, GG-T336, the Tactician): a foe's turn icon trades places on the timeline with the foe

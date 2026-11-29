@@ -3,9 +3,9 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
-using GridGame.Core.Rules;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
 using GridGame.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -277,7 +277,7 @@ namespace GridGame.App
 
             // A Passive/Reactive works by its trigger, generated from the data (GG-T296, §4.1). A description that only restates
             // the numbers above ("18 Fire dmg + burning") adds nothing and is left out.
-            if (a.Trigger != null) Bullets(body, new List<string> { GridGame.Core.Rules.TriggerText.Describe(GameApp.I?.Content, a) });
+            if (a.Trigger != null) Bullets(body, new List<string> { Convergence.Core.Rules.TriggerText.Describe(GameApp.I?.Content, a) });
             if (!string.IsNullOrEmpty(a.Description) && !StatSummary.IsMatch(a.Description))
             {
                 var d = GlossaryText.Create(a.Description, "t-body", body, false);
@@ -287,8 +287,8 @@ namespace GridGame.App
             if (a.Trigger == null)
                 Bullets(body, new List<string>
                 {
-                    "How it targets: " + GridGame.Core.Rules.TargetText.How(a),
-                    "Who it targets: " + GridGame.Core.Rules.TargetText.Who(a),
+                    "How it targets: " + Convergence.Core.Rules.TargetText.How(a),
+                    "Who it targets: " + Convergence.Core.Rules.TargetText.Who(a),
                 });
             if (!string.IsNullOrEmpty(note)) { var n = Line(body, note, "t-caption", Palette.TextDim); n.style.marginTop = Space.S8; }
             return true;
@@ -340,7 +340,7 @@ namespace GridGame.App
             Line(c, d.Kind == BuffKind.Buff ? "Buff" : "Debuff", "t-caption", d.Kind == BuffKind.Buff ? Palette.Good : Palette.Bad);
             var what = Line(body, char.ToUpper(Ui.BuffEffect(d)[0]) + Ui.BuffEffect(d).Substring(1), "t-body");
             what.style.marginTop = Space.S16;
-            string unit = d.Unit == GridGame.Core.Content.DurationUnit.Turns ? "turns" : "s";
+            string unit = d.Unit == Convergence.Core.Content.DurationUnit.Turns ? "turns" : "s";
             Line(body, remaining >= 0 ? $"{remaining} {unit} left" : $"Lasts {d.Duration} {unit}", "t-caption", Palette.TextDim);
             return true;
         }
@@ -366,7 +366,7 @@ namespace GridGame.App
                 Line(row, $"Bounty target · tougher than its kind ({u.Def.Name}). Kill it, then collect at the bounty board", "t-caption", Palette.Bad).style.flexShrink = 1;
             }
             Line(head, reveal ? $"HP {u.Hp}/{u.MaxHp}" : "HP ??? — defeat more to learn it", "t-caption");
-            if (reveal) Line(head, $"{Ui.StatLine(u.Effective)} · EVA {GridGame.Core.Rules.Formulas.Evasion(u):0}%", "t-caption", Palette.TextDim); // GG-T297
+            if (reveal) Line(head, $"{Ui.StatLine(u.Effective)} · EVA {Convergence.Core.Rules.Formulas.Evasion(u):0}%", "t-caption", Palette.TextDim); // GG-T297
             else if (knowledge >= BestiaryKnowledge.Speed) Line(head, $"SPD {u.Effective.Speed:0}", "t-caption", Palette.TextDim);
             if (!u.IsHero && (knowledge >= BestiaryKnowledge.Elements || u.Def.RevealResistances)) Line(head, BestiaryKnowledge.ElementLine(u.Def), "t-caption", Palette.TextDim);
             // What it brings as a supporter (GG-T298, §1.2.3): every hero; a foe once its abilities are known.
@@ -423,9 +423,9 @@ namespace GridGame.App
         }
 
         /// <summary>GG-T892: the Heavy keyword line (§1.1.3, §14.2) the unit card and the Bestiary show, with its counters.</summary>
-        public const string HeavyLine = GridGame.Core.Rules.KeywordText.HeavyLine; // GG-T907: [Heavy] is a glossary term
-        /// <summary>GG-T892: a Heavy unit while it is <see cref="GridGame.Core.Battle.Unit.IsFloating"/>.</summary>
-        public const string HeavyFloatingLine = GridGame.Core.Rules.KeywordText.HeavyFloatingLine;
+        public const string HeavyLine = Convergence.Core.Rules.KeywordText.HeavyLine; // GG-T907: [Heavy] is a glossary term
+        /// <summary>GG-T892: a Heavy unit while it is <see cref="Convergence.Core.Battle.Unit.IsFloating"/>.</summary>
+        public const string HeavyFloatingLine = Convergence.Core.Rules.KeywordText.HeavyFloatingLine;
 
         /// <summary>A tamed monster's bond meter (GG-T303): bond so far out of what it needs, the turns its tame has left,
         /// and what a full bond means. A domesticated monster just says it is the party's for good.</summary>
@@ -464,7 +464,7 @@ namespace GridGame.App
             var g = Ui.Gauge(u.TrustNeeded <= 0 ? 0f : Mathf.Clamp01(u.Trust / (float)u.TrustNeeded), row, 220);
             g.name = "inspect-trust-gauge";
             string note = u.TrustFull ? "[Trust] full: if they're standing at victory, say what they want to hear and they join you."
-                : $"A [Wanderer]: fights on its own. Each hero [Pincer] it's part of earns {GridGame.Core.Battle.BattleConfig.TrustPerPincer} [Trust], each heal {GridGame.Core.Battle.BattleConfig.TrustPerHeal}.";
+                : $"A [Wanderer]: fights on its own. Each hero [Pincer] it's part of earns {Convergence.Core.Battle.BattleConfig.TrustPerPincer} [Trust], each heal {Convergence.Core.Battle.BattleConfig.TrustPerHeal}.";
             var t = GlossaryText.Create(note, "t-caption", box, false);
             t.style.marginTop = Space.S8;
         }
@@ -495,7 +495,7 @@ namespace GridGame.App
             GlossaryText.Create(e.Text, "t-body", body, false);
             if (buff != null)
             {
-                string unit = buff.Unit == GridGame.Core.Content.DurationUnit.Turns ? "turns" : "s";
+                string unit = buff.Unit == Convergence.Core.Content.DurationUnit.Turns ? "turns" : "s";
                 var n = Line(body, $"{char.ToUpper(Ui.BuffEffect(buff)[0])}{Ui.BuffEffect(buff).Substring(1)} · lasts {buff.Duration} {unit}", "t-caption", Palette.TextDim);
                 n.style.marginTop = Space.S8;
             }

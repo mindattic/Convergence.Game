@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.Core;
-using GridGame.Core.Battle;
-using GridGame.Core.Bot;
-using GridGame.Core.Content;
-using GridGame.Core.Rules;
+using Convergence.Core;
+using Convergence.Core.Battle;
+using Convergence.Core.Bot;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
 using GridGame.Meta;
 using Newtonsoft.Json;
 using NUnit.Framework;
@@ -623,7 +623,7 @@ namespace GridGame.Tests
             float baseChance = Crafting.MasterworkChance(c, s);
             Assert.That(baseChance >= Crafting.MasterworkBaseChance, Is.True);
 
-            foreach (var h in s.Roster) h.TotalXp = GridGame.Core.Rules.Formulas.TotalXpForLevel(20);
+            foreach (var h in s.Roster) h.TotalXp = Convergence.Core.Rules.Formulas.TotalXpForLevel(20);
             float leveledChance = Crafting.MasterworkChance(c, s);
             Assert.That(leveledChance > baseChance, Is.True, "higher party Luck should raise the chance");
 
@@ -653,7 +653,7 @@ namespace GridGame.Tests
             return craft;
         }
 
-        private static float StatSum(GridGame.Core.Content.Stats st) =>
+        private static float StatSum(Convergence.Core.Content.Stats st) =>
             st.Strength + st.Vitality + st.Agility + st.Speed + st.Intelligence + st.Wisdom + st.Luck;
 
         [Test]

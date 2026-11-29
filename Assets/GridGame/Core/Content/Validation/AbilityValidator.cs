@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using static GridGame.Core.Content.ContentLoader;
+using static Convergence.Core.Content.ContentLoader;
 
-namespace GridGame.Core.Content
+namespace Convergence.Core.Content
 {
     /// <summary>The abilities.json checks, triggers included. Part of <see cref="ContentLoader.Validate"/>.</summary>
     internal static class AbilityValidator
@@ -90,8 +90,8 @@ namespace GridGame.Core.Content
                 if (a.Vanishes && (a.Shape != TargetShape.Self || a.Mode != TargetMode.Auto || a.IsTeleport || a.Kind != AbilityKind.Skill))
                     p.Add($"ability {a.Id}: a Smokebomb (Vanishes) is a Self / Auto Skill and not also a Teleport");
                 // GG-T1916: an authored Abilities sheet folder is one the tree knows.
-                if (a.Category != null && System.Array.IndexOf(GridGame.Core.Rules.ActionTree.Categories, a.Category) < 0)
-                    p.Add($"ability {a.Id}: Category '{a.Category}' is not one of {string.Join(", ", GridGame.Core.Rules.ActionTree.Categories)}");
+                if (a.Category != null && System.Array.IndexOf(Convergence.Core.Rules.ActionTree.Categories, a.Category) < 0)
+                    p.Add($"ability {a.Id}: Category '{a.Category}' is not one of {string.Join(", ", Convergence.Core.Rules.ActionTree.Categories)}");
                 // GG-T868: a Pole Vault is a blink whose pick is the free tile beyond a unit beside the caster.
                 if (a.Vaults && (!a.IsTeleport || a.Shape != TargetShape.SingleTile || a.Mode != TargetMode.PickTile || a.Filter != TargetFilter.EmptyOnly
                                  || (a.Kind != AbilityKind.Skill && a.Kind != AbilityKind.Spell)))

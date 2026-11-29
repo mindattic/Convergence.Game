@@ -1,7 +1,7 @@
 using System;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>Afterimage (§1.2, §7, GG-T867, the Speedster): the dash, the afterimage's pincer end for the rest of the
     /// action, the foes it draws until the Speedster's next turn, and its fading. See <see cref="Afterimage"/>.</summary>

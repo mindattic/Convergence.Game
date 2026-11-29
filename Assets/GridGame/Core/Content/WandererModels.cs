@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace GridGame.Core.Content
+namespace Convergence.Core.Content
 {
     /// <summary>A STORY.md faction (factions.json, GG-T342) and the hero classes who belong to it. A wanderer talked to by a
     /// companion of their own faction is easier to win over (Meta <c>Wanderers.Judge</c>), and a faction's Wanderer talk

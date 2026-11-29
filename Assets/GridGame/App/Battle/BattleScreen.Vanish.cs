@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.Core.Battle;
+using Convergence.Core.Battle;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -44,7 +44,7 @@ namespace GridGame.App
 
         /// <summary>Billowing puffs of <see cref="SmokeColor"/> drift out of <paramref name="tile"/>, swell and thin, round a
         /// dense core; <paramref name="scale"/> of a tile and a bit of reach.</summary>
-        private IEnumerator SmokeBurst(GridGame.Core.Coord tile, float scale)
+        private IEnumerator SmokeBurst(Convergence.Core.Coord tile, float scale)
         {
             Vector2 at = BoardView.CenterOf(tile);
             float reach = BoardView.Tile * scale;
@@ -81,7 +81,7 @@ namespace GridGame.App
         }
 
         /// <summary>The flash where the ninja reappears, timed to its teleport fading it back in.</summary>
-        private IEnumerator ReappearFlash(GridGame.Core.Coord to)
+        private IEnumerator ReappearFlash(Convergence.Core.Coord to)
         {
             yield return Tween.Wait(Timing.Quick);
             Vector2 at = BoardView.CenterOf(to);

@@ -208,7 +208,7 @@ namespace GridGame.App
             ps.randomSeed = DustSeed;
             var main = ps.main;
             main.maxParticles = DustMaxParticles;
-            ApplyDust(ps, 0f, new GridGame.Core.Content.DebrisDef().Angle);
+            ApplyDust(ps, 0f, new Convergence.Core.Content.DebrisDef().Angle);
             return ps;
         }
 

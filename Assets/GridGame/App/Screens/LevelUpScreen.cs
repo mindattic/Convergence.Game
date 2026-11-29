@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
-using GridGame.Core.Content;
-using GridGame.Core.Rules;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
 using GridGame.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;

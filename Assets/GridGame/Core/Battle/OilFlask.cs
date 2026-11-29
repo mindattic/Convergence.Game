@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using GridGame.Core.Content;
-using GridGame.Core.Rules;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>
     /// Oil Flask (§7, §14.23, GG-T886, the Alchemist's skill): a <see cref="RuleEffectKind.MarkTiles"/> of a "kindling" tile

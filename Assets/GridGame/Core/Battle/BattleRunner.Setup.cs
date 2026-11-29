@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using GridGame.Core.Content;
-using GridGame.Core.Rules;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     internal sealed partial class BattleRunner
     {

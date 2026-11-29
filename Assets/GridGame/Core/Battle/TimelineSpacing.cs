@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>
     /// GG-T318 (§2.12): spaces foes out on the timeline. A foe that just acted would naturally act again

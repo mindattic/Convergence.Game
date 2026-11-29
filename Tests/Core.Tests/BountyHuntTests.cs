@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.Core;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
+using Convergence.Core;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
 using GridGame.Meta;
 using NUnit.Framework;
 using static GridGame.Tests.TestKit;
@@ -92,7 +92,7 @@ namespace GridGame.Tests
             Assert.That(mark.Name, Is.EqualTo("Grimjaw the Mauler"));
             Assert.That(mark.MaxHp, Is.GreaterThan(plain.MaxHp));
             Assert.That(mark.Level, Is.EqualTo(plain.Level + BattleConfig.BountyLevelBonus));
-            Assert.That(mark.LevelStats.Speed, Is.EqualTo(GridGame.Core.Rules.Formulas.StatsAtLevel(mark.Def, mark.Level).Speed), "the timeline reads the same");
+            Assert.That(mark.LevelStats.Speed, Is.EqualTo(Convergence.Core.Rules.Formulas.StatsAtLevel(mark.Def, mark.Level).Speed), "the timeline reads the same");
             Assert.That(ev.OfType<BountyTargetEvent>().Single(e => !e.Slain).UnitId, Is.EqualTo(mark.Id));
             Assert.That(s.Bounties.Single().Spawned, Is.True);
         }

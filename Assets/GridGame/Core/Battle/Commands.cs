@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>A player decision. Exactly one command is applied per committed action. Plain data only (ids, tiles,
     /// numbers) and stamped with the seat that issued it (GG-LAW-13); <see cref="CommandCodec"/> serializes it.</summary>

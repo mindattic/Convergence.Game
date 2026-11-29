@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace GridGame.Core.World
+namespace Convergence.Core.World
 {
     public enum WildEventKind { RecruitHero, WildBoss, Treasure, Bounty }
 

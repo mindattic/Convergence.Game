@@ -4,7 +4,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 using GridGame.Meta;
 using UnityEngine;
 using UnityEngine.Purchasing;

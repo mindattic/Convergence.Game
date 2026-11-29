@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace GridGame.Core.Content
+namespace Convergence.Core.Content
 {
     /// <summary>
     /// One node in an archetype skill tree (§25.6.1, GG-T50). Unlocking it costs <see cref="Cost"/> skill

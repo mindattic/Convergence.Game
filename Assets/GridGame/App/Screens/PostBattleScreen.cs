@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 using GridGame.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -84,7 +84,7 @@ namespace GridGame.App
             reveals.Add(App.StartCoroutine(TitleCue(title, report.Victory)));
 
             bool onRoad = report.Victory && TravelRules.OnTheRoad(App.Save);
-            bool comboTile = report.BestComboRank != GridGame.Core.Battle.ComboRank.None;
+            bool comboTile = report.BestComboRank != Convergence.Core.Battle.ComboRank.None;
             if (report.Victory || report.Retreated) SummaryRow(col, comboTile);
             if (onRoad) CarriedBox(c, col);
 
@@ -128,8 +128,8 @@ namespace GridGame.App
                 }
                 NextAbilityRows(c, list);
                 // Higher difficulty, greater rewards (GG-T309): name the dial the gold, XP and drops above were scaled by.
-                if (report.Difficulty > GridGame.Core.Battle.DifficultyTable.Neutral)
-                    Ui.MenuRow($"Difficulty {report.Difficulty}", "rewards " + GridGame.Core.Battle.DifficultyTable.RewardLabel(report.Difficulty), null, list).WithKindIcon(RowKind.Settings).name = "results-difficulty";
+                if (report.Difficulty > Convergence.Core.Battle.DifficultyTable.Neutral)
+                    Ui.MenuRow($"Difficulty {report.Difficulty}", "rewards " + Convergence.Core.Battle.DifficultyTable.RewardLabel(report.Difficulty), null, list).WithKindIcon(RowKind.Settings).name = "results-difficulty";
                 if (comboTile) TurnsRow(list);
                 ComboRows(c, list, !comboTile);
                 BondRows(c, list);
@@ -255,7 +255,7 @@ namespace GridGame.App
             if (report.XpEach > 0) Tile(row, Art.UiIcon("cur-xp"), $"+{report.XpEach}", "XP each", null, "results-xp");
             if (comboTile)
                 Tile(row, Art.UiIcon("battle-perform"), $"{report.BestComboRank} · {report.BestComboScore}", "Best combo",
-                    report.BestComboRank >= GridGame.Core.Battle.ComboRank.S ? "gold" : "good", "results-best-combo");
+                    report.BestComboRank >= Convergence.Core.Battle.ComboRank.S ? "gold" : "good", "results-best-combo");
             else if (report.TurnsLabel().Length > 0)
                 Tile(row, Art.UiIcon("battle-turn-start"), report.TurnsLabel(), "Battle length", null, "results-turns");
         }
@@ -498,7 +498,7 @@ namespace GridGame.App
         /// combo points earned supporting) and each hero's combo points (GG-T1828), from <see cref="BattleReport"/>; nothing when no combo ran.</summary>
         private void ComboRows(ContentDb c, VisualElement list, bool best = true)
         {
-            if (report.BestComboRank == GridGame.Core.Battle.ComboRank.None) return;
+            if (report.BestComboRank == Convergence.Core.Battle.ComboRank.None) return;
             if (best) BestComboRow(list);
             if (report.TopSupporter != null && report.TopSupporterPoints > 0)
             {
@@ -524,7 +524,7 @@ namespace GridGame.App
             var best = Ui.MenuRow("Best combo", $"{report.BestComboRank} · {report.BestComboScore} pts", null, list);
             best.name = "results-best-combo";
             best.KindIcon(RowKind.Hero, Art.UiIcon("battle-perform"));
-            best.Q<Label>("value")?.AddToClassList(report.BestComboRank >= GridGame.Core.Battle.ComboRank.S ? "gold" : "good");
+            best.Q<Label>("value")?.AddToClassList(report.BestComboRank >= Convergence.Core.Battle.ComboRank.S ? "gold" : "good");
         }
 
         /// <summary>GG-T1556 (§22.8): each hero who leveled up this battle, with <see cref="NextAbility.Line"/> and a Learn button

@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.Core;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
+using Convergence.Core;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
 using GridGame.Meta;
 using NUnit.Framework;
 using static GridGame.Tests.TestKit;
@@ -271,8 +271,8 @@ namespace GridGame.Tests
             foreach (var cls in Real.Classes.Values)
             {
                 Assert.That(string.IsNullOrEmpty(cls.Name), Is.False, cls.Id);
-                var st = GridGame.Core.Rules.Formulas.StatsAtLevel(cls, 10);
-                Assert.That(GridGame.Core.Rules.Formulas.MaxHp(st, 10) > 0, Is.True, cls.Id);
+                var st = Convergence.Core.Rules.Formulas.StatsAtLevel(cls, 10);
+                Assert.That(Convergence.Core.Rules.Formulas.MaxHp(st, 10) > 0, Is.True, cls.Id);
                 // A class whose art isn't made yet declares the mannequin placeholder (GG-T351/GG-T350: the Hierarch):
                 // It draws the mannequin's file (Portrait "mannequin", GG-T557), so the class carries the mannequin's own framing.
                 bool placeholder = cls.Portrait == "mannequin" && cls.Id != "mannequin";

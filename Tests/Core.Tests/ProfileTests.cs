@@ -1,6 +1,6 @@
 using System;
 using System.IO;
-using GridGame.Core.Battle;
+using Convergence.Core.Battle;
 using GridGame.Meta;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;

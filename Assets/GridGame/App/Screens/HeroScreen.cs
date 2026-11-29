@@ -1,5 +1,5 @@
 using System.Linq;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 using GridGame.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -179,7 +179,7 @@ namespace GridGame.App
 
         /// <summary>The item category icon of an equipment slot: weapon, armor or accessory.</summary>
         public static string Slot(EquipmentSlot slot) =>
-            slot == EquipmentSlot.Weapon ? "itemcat-weapon" : System.Array.IndexOf(GridGame.Core.Battle.BattleEngine.ArmorSlots, slot) >= 0 ? "itemcat-armor" : "itemcat-accessory";
+            slot == EquipmentSlot.Weapon ? "itemcat-weapon" : System.Array.IndexOf(Convergence.Core.Battle.BattleEngine.ArmorSlots, slot) >= 0 ? "itemcat-armor" : "itemcat-accessory";
 
         /// <summary>A stat's short name led by its icon, in a line <paramref name="width"/> wide (the icon's room included).</summary>
         public static Label StatLabel(string abbr, VisualElement parent, float width, string classes = "dim")

@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.World
+namespace Convergence.Core.World
 {
     /// <summary>How fast the caravan moves (BIBLE 28.3). The defaults walk a typical 1000px leg of a ~3000px region map in
     /// about eleven daylight hours, most of a day.</summary>

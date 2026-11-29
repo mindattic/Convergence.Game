@@ -1,7 +1,7 @@
 using System;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>
     /// Anchor Stance (§7, GG-T882, the Warden's skill): the Warden plants its shield and wears [Anchored] until its next

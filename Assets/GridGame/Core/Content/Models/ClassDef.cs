@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace GridGame.Core.Content
+namespace Convergence.Core.Content
 {
     // Plain data definitions deserialized from Assets/GridGame/Resources/Content/*.json.
     // Property names are the JSON keys (PascalCase); enums serialize as strings.

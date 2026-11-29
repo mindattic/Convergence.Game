@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Rules
+namespace Convergence.Core.Rules
 {
     /// <summary>One node of a hero's move tree (§9.0, GG-T1914): a tab, a category folder, or a move on a bar slot.</summary>
     public sealed class ActionNode

@@ -1,8 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
 using GridGame.Meta;
 using UnityEngine;
 using UnityEngine.InputSystem;

@@ -4,7 +4,7 @@ using System.Linq;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
-namespace GridGame.Core.Content
+namespace Convergence.Core.Content
 {
     /// <summary>
     /// GG-T355 (BIBLE §27.2, docs/PROSE.md): the game handles gameplay and Prose handles narrative. Every story string a

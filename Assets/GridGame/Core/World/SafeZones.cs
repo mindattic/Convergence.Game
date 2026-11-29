@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.World
+namespace Convergence.Core.World
 {
     /// <summary>The safe union of the camp circle and the woken waystone circles (GG-T1685, BIBLE 28.4, 28.8): danger
     /// does not rise inside it, and overlapping circles form one corridor. Distances are along a polyline in art pixels.</summary>

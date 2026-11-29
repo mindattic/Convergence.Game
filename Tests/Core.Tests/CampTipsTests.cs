@@ -52,7 +52,7 @@ namespace GridGame.Tests
             Assert.That(CampTips.Resolve(c, s, tip), Is.SameAs(tip), "no worn gear: the tip reads as written");
             var worn = CampNpcTests.WearLeadWeapon(c, s, 0.5f);
             var resolved = CampTips.Resolve(c, s, tip);
-            Assert.That(resolved.Target, Is.EqualTo(Repair.RowNameFor(s.Party[0], GridGame.Core.Content.EquipmentSlot.Weapon)));
+            Assert.That(resolved.Target, Is.EqualTo(Repair.RowNameFor(s.Party[0], Convergence.Core.Content.EquipmentSlot.Weapon)));
             Assert.That(resolved.Text, Does.Contain(worn.Item.Name).And.Contain((int)System.Math.Round(worn.Fraction * 100) + "%"));
             Assert.That(CampTips.Resolve(c, s, CampTips.For("shop")), Is.SameAs(CampTips.For("shop")), "other tips are untouched");
         }
@@ -68,7 +68,7 @@ namespace GridGame.Tests
             var noBottle = CampTips.Resolve(c, s, tip);
             Assert.That(noBottle.Target, Is.EqualTo("recipe-recipe_bottle_healing"));
             Assert.That(noBottle.Text, Does.Contain("Empty Bottle").And.Contain("Merchant"));
-            s.AddItem(GridGame.Core.Content.ContentLoader.EmptyBottle, 1);
+            s.AddItem(Convergence.Core.Content.ContentLoader.EmptyBottle, 1);
             Assert.That(Brewing.FirstBrew(c, s)?.Id, Is.EqualTo("recipe_bottle_healing"));
             var ready = CampTips.Resolve(c, s, tip);
             Assert.That(ready.Target, Is.EqualTo(CampTips.CraftButton));

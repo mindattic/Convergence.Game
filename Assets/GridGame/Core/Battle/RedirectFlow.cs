@@ -1,7 +1,7 @@
 using System;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>
     /// Redirect Flow (§7, GG-T887, the Monk's skill): every debuff on the picked adjacent ally leaves it and lands, with

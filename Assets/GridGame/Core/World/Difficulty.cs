@@ -1,6 +1,6 @@
 using System;
 
-namespace GridGame.Core.World
+namespace Convergence.Core.World
 {
     /// <summary>The kinds of battle the overworld starts (BIBLE 28.9); <see cref="SideStory"/> and <see cref="Story"/> keep their authored levels.</summary>
     public enum BattleKind { Ambush, Hunt, GameAnimals, WildBoss, Guardian, Defend, SideStory, Story }

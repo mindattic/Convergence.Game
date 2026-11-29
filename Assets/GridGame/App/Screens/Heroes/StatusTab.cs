@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
-using GridGame.Core.Rules;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
 using GridGame.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -48,12 +48,12 @@ namespace GridGame.App
             int hp = h.Hp > 0 ? Math.Min(h.Hp, u.MaxHp) : u.MaxHp;
             Ui.RoleBadge(Ui.RoleOf(h, def), stats).style.alignSelf = Align.FlexStart;
             Ui.Para(Ui.RoleBlurb(Ui.RoleOf(h, def)), stats, "dim");
-            GlossaryText.Create(GridGame.Core.Rules.SupportText.Describe(C, def.Support), "kit-text gold", stats).name = "hero-support"; // GG-T298
+            GlossaryText.Create(Convergence.Core.Rules.SupportText.Describe(C, def.Support), "kit-text gold", stats).name = "hero-support"; // GG-T298
             Ui.Heading($"HP  {hp} / {u.MaxHp}", RowIcon.Line("stat-hp", stats));
             Ui.Gauge(hp / (float)u.MaxHp, stats);
-            var (lvl, into) = GridGame.Core.Rules.Formulas.LevelFromTotalXp(h.TotalXp);
+            var (lvl, into) = Convergence.Core.Rules.Formulas.LevelFromTotalXp(h.TotalXp);
             Ui.Heading($"Level {lvl}", RowIcon.Line("stat-level", stats), "gold");
-            Ui.Caption($"Next: {GridGame.Core.Rules.Formulas.XpToNext(lvl) - into} XP", RowIcon.Line("cur-xp", stats), "dim");
+            Ui.Caption($"Next: {Convergence.Core.Rules.Formulas.XpToNext(lvl) - into} XP", RowIcon.Line("cur-xp", stats), "dim");
             Ui.Caption($"Skill points: {h.SkillPoints}", RowIcon.Line("cur-skill-points", stats), "dim");
 
             // GG-T48: base (pre-gear) vs. gear-bought vs. total, instead of just the effective total.

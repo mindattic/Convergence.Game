@@ -1,6 +1,6 @@
 using System;
 
-namespace GridGame.Core.World
+namespace Convergence.Core.World
 {
     /// <summary>A screen colour grade as plain numbers (GG-T1679): hue rotation in degrees, saturation, brightness and
     /// contrast as multipliers, then an overlay <see cref="TintR"/>/<see cref="TintG"/>/<see cref="TintB"/> (0..1) mixed in

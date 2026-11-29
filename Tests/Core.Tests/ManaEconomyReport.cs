@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using GridGame.Core.Battle;
-using GridGame.Core.Bot;
+using Convergence.Core.Battle;
+using Convergence.Core.Bot;
 using GridGame.Meta;
 using NUnit.Framework;
 using static GridGame.Tests.TestKit;
@@ -51,7 +51,7 @@ namespace GridGame.Tests
             TestContext.Out.WriteLine(sb.ToString());
         }
 
-        private static void PlayCampaign(GridGame.Core.Content.ContentDb c, float randomness, int seed, Tally t)
+        private static void PlayCampaign(Convergence.Core.Content.ContentDb c, float randomness, int seed, Tally t)
         {
             var s = Progression.NewGame(c, "Mana", Progression.StartingRoster);
             int battleSeed = seed * 1000;

@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Rules
+namespace Convergence.Core.Rules
 {
     /// <summary>
     /// GG-T907: the words the cards print for the battle-feel keywords (Heavy, Floating, Rooted, Shredded, Frightened,

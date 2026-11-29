@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.Core;
+using Convergence.Core;
 using NUnit.Framework;
 
 namespace GridGame.Tests

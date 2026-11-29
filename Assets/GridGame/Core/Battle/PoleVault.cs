@@ -1,8 +1,8 @@
 using System;
-using GridGame.Core.Content;
-using GridGame.Core.Rules;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>
     /// Pole Vault (§7, GG-T868, the Lancer's skill): plant the spear and leap over a unit standing right beside the

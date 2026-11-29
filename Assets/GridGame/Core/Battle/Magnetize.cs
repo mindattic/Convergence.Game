@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>
     /// Magnetize (§7, GG-T878, the Tinkerer's spell): every plated or Tech-tagged foe within the ability's radius of the

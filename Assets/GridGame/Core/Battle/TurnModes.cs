@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>
     /// The turn modes a player may pick (bible §2.13, GG-T774): Settings' "Turn mode" row and New Game's lock offer only

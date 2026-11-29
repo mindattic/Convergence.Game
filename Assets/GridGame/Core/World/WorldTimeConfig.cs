@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace GridGame.Core.World
+namespace Convergence.Core.World
 {
     /// <summary>One part of the day (Dawn, Day, Dusk, Night) as hours on the 24-hour clock. <see cref="ToHour"/> may be
     /// earlier than <see cref="FromHour"/>: the period then runs past midnight (Night 20 to 5).</summary>

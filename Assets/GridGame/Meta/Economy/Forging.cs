@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.Core;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
-using GridGame.Core.Rules;
+using Convergence.Core;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
 
 namespace GridGame.Meta
 {
@@ -56,10 +56,10 @@ namespace GridGame.Meta
         public static HeroSave SuitedHero(ContentDb c, SaveData s, ItemDef item)
         {
             if (c == null || s == null || item == null || item.Slot != EquipmentSlot.Weapon) return null;
-            float score = GridGame.Core.Bot.MetaHeuristics.Score(item);
+            float score = Convergence.Core.Bot.MetaHeuristics.Score(item);
             return s.Party.Select(s.Hero)
                 .Where(h => h != null && Equipment.Fits(c, h, item, EquipmentSlot.Weapon))
-                .Select(h => (h, gain: score - GridGame.Core.Bot.MetaHeuristics.Score(c.TryItem(h.WeaponId))))
+                .Select(h => (h, gain: score - Convergence.Core.Bot.MetaHeuristics.Score(c.TryItem(h.WeaponId))))
                 .Where(x => x.gain > 0f)
                 .OrderByDescending(x => Affinity(c, x.h, item)).ThenByDescending(x => x.gain)
                 .Select(x => x.h).FirstOrDefault();
@@ -131,10 +131,10 @@ namespace GridGame.Meta
         public static HeroSave SuitedWearer(ContentDb c, SaveData s, ItemDef item)
         {
             if (c == null || s == null || item == null || Array.IndexOf(BattleEngine.ArmorSlots, item.Slot) < 0) return null;
-            float score = GridGame.Core.Bot.MetaHeuristics.Score(item);
+            float score = Convergence.Core.Bot.MetaHeuristics.Score(item);
             return s.Party.Select(s.Hero)
                 .Where(h => h != null && Equipment.Fits(c, h, item, item.Slot))
-                .Select(h => (h, gain: score - GridGame.Core.Bot.MetaHeuristics.Score(c.TryItem(Equipment.Equipped(h, item.Slot)))))
+                .Select(h => (h, gain: score - Convergence.Core.Bot.MetaHeuristics.Score(c.TryItem(Equipment.Equipped(h, item.Slot)))))
                 .Where(x => x.gain > 0f)
                 .OrderByDescending(x => Affinity(c, x.h, item)).ThenByDescending(x => x.gain)
                 .Select(x => x.h).FirstOrDefault();

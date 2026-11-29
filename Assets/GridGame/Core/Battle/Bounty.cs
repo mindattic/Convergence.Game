@@ -1,6 +1,6 @@
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>A marked bounty target for one battle (§22.4, GG-T431): a tougher, titled variant of an existing enemy class
     /// that joins wave <see cref="Wave"/> (or the next wave with room). Built by the meta layer (<c>Bounties.MarksFor</c>)

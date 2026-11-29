@@ -1,4 +1,4 @@
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 using System.Linq;
 using NUnit.Framework;
 
@@ -312,7 +312,7 @@ namespace GridGame.Tests
                 var db = ValidDb();
                 db.GlossaryOrder.Add(new GlossaryEntry { Id = "burning", Term = "Burning", Text = "On fire." });
                 db.GlossaryOrder.Add(new GlossaryEntry { Id = "supporter", Term = "Supporter", Text = "Backs a pincer." });
-                foreach (var k in GridGame.Core.Rules.KeywordText.Keywords)
+                foreach (var k in Convergence.Core.Rules.KeywordText.Keywords)
                     if (k != leaveOut) db.GlossaryOrder.Add(new GlossaryEntry { Id = k.ToLowerInvariant().Replace(' ', '_'), Term = k, Text = "A keyword." });
                 Glossary.Index(db);
                 return db;

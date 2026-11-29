@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.Core;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
-using GridGame.Core.Rules;
+using Convergence.Core;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
 
 namespace GridGame.Meta
 {
@@ -113,12 +113,12 @@ namespace GridGame.Meta
         {
             var fits = new List<(HeroSave, bool)>();
             if (c == null || s == null || i == null || i.Type != ItemType.Equipment) return fits;
-            float score = GridGame.Core.Bot.MetaHeuristics.Score(i);
+            float score = Convergence.Core.Bot.MetaHeuristics.Score(i);
             var slots = SlotsFor(i);
             foreach (var h in s.Party.Select(s.Hero))
             {
                 if (h == null || !Equipment.Fits(c, h, i, slots[0])) continue;
-                float worst = slots.Min(slot => GridGame.Core.Bot.MetaHeuristics.Score(c.TryItem(Equipment.Equipped(h, slot))));
+                float worst = slots.Min(slot => Convergence.Core.Bot.MetaHeuristics.Score(c.TryItem(Equipment.Equipped(h, slot))));
                 fits.Add((h, score > worst));
             }
             return fits;

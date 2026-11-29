@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using GridGame.Core.Battle;
+using Convergence.Core.Battle;
 using GridGame.Meta;
 using MindAttic.Telemetry.Unity;
 using UnityEngine;

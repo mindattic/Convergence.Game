@@ -1,6 +1,6 @@
 using System;
 
-namespace GridGame.Core.Content
+namespace Convergence.Core.Content
 {
     /// <summary>One theme's background set as found on disk: its stem and how many images it has.</summary>
     public readonly struct BackdropSet

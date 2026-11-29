@@ -1,6 +1,6 @@
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     internal sealed partial class BattleRunner
     {

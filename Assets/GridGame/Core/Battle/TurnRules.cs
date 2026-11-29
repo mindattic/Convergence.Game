@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using GridGame.Core.Rules;
+using Convergence.Core.Rules;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>
     /// The turn-mode seam (bible §2.13, GG-T768): the <b>one</b> place a <see cref="TurnMode"/> answers
@@ -394,7 +394,7 @@ namespace GridGame.Core.Battle
         public static List<Unit> GuardProtects(BattleState s)
         {
             Require(s);
-            if (!HeroesOnTimeline(s)) return s.LivingList(GridGame.Core.Content.Team.Hero);
+            if (!HeroesOnTimeline(s)) return s.LivingList(Convergence.Core.Content.Team.Hero);
             var list = new List<Unit>();
             if (s.UnitById(s.ActiveHeroId) is Unit active && active.Alive) list.Add(active);
             return list;

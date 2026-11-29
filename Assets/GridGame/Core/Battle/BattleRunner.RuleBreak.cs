@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using GridGame.Core.Content;
-using GridGame.Core.Rules;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>A finale boss broke a standard rule (§14.9, GG-T234). <see cref="Arrived"/> marks the entrance banner
     /// naming the rule and its counterplay; every other one marks the rule biting.</summary>

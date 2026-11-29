@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
 namespace GridGame.Meta
 {

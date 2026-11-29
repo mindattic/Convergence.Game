@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 using NUnit.Framework;
 using static GridGame.Tests.TestKit;
 

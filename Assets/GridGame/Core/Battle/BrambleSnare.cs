@@ -1,7 +1,7 @@
-using GridGame.Core.Content;
-using GridGame.Core.Rules;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>
     /// Bramble Snare (§7, GG-T881, the Wild Child's spell): brambles burst up round one foe and hold it [Rooted] for 2

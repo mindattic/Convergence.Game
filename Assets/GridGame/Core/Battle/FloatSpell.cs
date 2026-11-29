@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>
     /// Float (§7, GG-T872, the Drifter's spell): lays [Floating] (§8.1, <see cref="Unit.FloatingBuffId"/>) on the picked

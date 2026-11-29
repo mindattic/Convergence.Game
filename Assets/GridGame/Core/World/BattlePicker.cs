@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.World
+namespace Convergence.Core.World
 {
     /// <summary>A hand-crafted battle in the library (BIBLE 28.9): a stage tagged by region, biome, kind and base tier.</summary>
     public sealed class LibraryBattle

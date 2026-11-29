@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace GridGame.Core.Content
+namespace Convergence.Core.Content
 {
     /// <summary>A hero family (families.json, GG-T971, BIBLE §25.6.6): a loose collection of hero classes that share a
     /// fantasy, a role and a kit, so two heroes of one family can spec into the same moves. Every

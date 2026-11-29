@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
-using GridGame.Core.Rules;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
 using NUnit.Framework;
 using static GridGame.Tests.TestKit;
 

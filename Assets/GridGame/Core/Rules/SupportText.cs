@@ -1,8 +1,8 @@
 using System;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Rules
+namespace Convergence.Core.Rules
 {
     /// <summary>
     /// A class's support action (§1.2.3, GG-T298) as one generated sentence, e.g. "As a [Supporter] (reach 2): gives the

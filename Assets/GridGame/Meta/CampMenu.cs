@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
 namespace GridGame.Meta
 {
@@ -50,7 +50,7 @@ namespace GridGame.Meta
         {
             if (TravelRules.OnTheRoad(s)) return "Set up camp";
             int food = s.World?.Food ?? 0;
-            bool fed = s.World != null && (s.World.AteMeal || food >= GridGame.Core.World.CampRest.MealCost(s.Party.Count));
+            bool fed = s.World != null && (s.World.AteMeal || food >= Convergence.Core.World.CampRest.MealCost(s.Party.Count));
             return fed ? $"{food} Food" : $"{food} Food · no meal";
         }
 
@@ -143,7 +143,7 @@ namespace GridGame.Meta
         public static bool GroupBadge(IEnumerable<CampDestination> menu, CampGroup group) => menu.Any(d => d.Group == group && d.Badge);
 
         /// <summary>The Crucible row's record: "Endless waves" before the first run, then "Best: 12 waves" for this turn mode.</summary>
-        public static string CrucibleRecord(SaveData s, Core.Battle.TurnMode mode)
+        public static string CrucibleRecord(SaveData s, Convergence.Core.Battle.TurnMode mode)
         {
             if (s.Crucible == null || s.Crucible.Runs == 0) return "Endless waves";
             int best = s.Crucible.BestFor(mode);

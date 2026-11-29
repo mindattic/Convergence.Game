@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace GridGame.Core.World
+namespace Convergence.Core.World
 {
     /// <summary>Camp circle numbers as data (GG-T1695, BIBLE 28.5); lengths are art pixels.</summary>
     public sealed class CampConfig

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace GridGame.Core.Content
+namespace Convergence.Core.Content
 {
     /// <summary>One scheduled endless encounter: everything <see cref="EncounterSchedule"/> stratified for it.
     /// Feed it to <see cref="EncounterGenerator.Generate(ContentDb, EncounterPlan)"/> for the enemy side and to

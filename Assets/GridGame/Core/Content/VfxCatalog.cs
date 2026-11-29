@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace GridGame.Core.Content
+namespace Convergence.Core.Content
 {
     /// <summary>Once plays to its duration and is gone; Loop keeps going until its owner (a status, a unit) ends it.</summary>
     public enum VfxMode { Once, Loop }

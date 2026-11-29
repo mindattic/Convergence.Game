@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using static GridGame.Core.Content.ContentLoader;
+using static Convergence.Core.Content.ContentLoader;
 
-namespace GridGame.Core.Content
+namespace Convergence.Core.Content
 {
     /// <summary>The dialogue checks. Part of <see cref="ContentLoader.Validate"/>.</summary>
     internal static class DialogueValidator

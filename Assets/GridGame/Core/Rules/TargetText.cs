@@ -1,8 +1,8 @@
 using System;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Rules
+namespace Convergence.Core.Rules
 {
     /// <summary>
     /// How an ability targets and who it targets, as two generated sentences (BIBLE §9.0, GG-T1816), e.g.

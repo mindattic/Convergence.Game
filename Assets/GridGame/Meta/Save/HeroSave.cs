@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
-using GridGame.Core.Content;
-using GridGame.Core.Rules;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
 
 namespace GridGame.Meta
 {
@@ -90,9 +90,9 @@ namespace GridGame.Meta
     public static class HeroVariants
     {
         /// <summary>The Portraits/ file <paramref name="def"/> draws as <paramref name="v"/> (GG-T557,
-        /// <see cref="GridGame.Core.Content.ClassDef.PortraitFile"/>): its male art when male and it has one, else its
+        /// <see cref="Convergence.Core.Content.ClassDef.PortraitFile"/>): its male art when male and it has one, else its
         /// default art; <paramref name="variant"/> picks a numbered alternate (a costume), default the class's own.</summary>
-        public static string PortraitFile(GridGame.Core.Content.ClassDef def, HeroVariant v, int? variant = null) =>
+        public static string PortraitFile(Convergence.Core.Content.ClassDef def, HeroVariant v, int? variant = null) =>
             def?.PortraitFile(v == HeroVariant.Male, variant);
 
         /// <summary>The owned hero's variant; Female for a class the save doesn't hold.</summary>

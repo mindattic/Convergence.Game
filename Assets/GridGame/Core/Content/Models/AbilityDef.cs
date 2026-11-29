@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace GridGame.Core.Content
+namespace Convergence.Core.Content
 {
     public enum DamageType { Physical, Fire, Ice, Lightning, Poison, Holy, Dark, Arcane }
 
@@ -286,7 +286,7 @@ namespace GridGame.Core.Content
         /// <c>Battle.SmokeVanish</c>), auto-resolving any pincer it lands in like Teleport. A Rooted caster still drops the
         /// smoke but can't vanish. A Self / Auto Skill.</summary>
         public bool Vanishes;
-        /// <summary>GG-T1916: the Abilities sheet folder this move always sits in (<see cref="GridGame.Core.Rules.ActionTree.Categories"/>,
+        /// <summary>GG-T1916: the Abilities sheet folder this move always sits in (<see cref="Convergence.Core.Rules.ActionTree.Categories"/>,
         /// e.g. "Ninjutsu" for the ninjas' own moves); null folds it by damage type as before.</summary>
         public string Category;
         /// <summary>Movement (GG-T183): the caster and its (one-tile) target trade tiles.</summary>

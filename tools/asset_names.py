@@ -1,4 +1,4 @@
-"""The one asset file-naming rule for the tools (GG-T561); the game's copy is GridGame.Core.Content.AssetNames.
+"""The one asset file-naming rule for the tools (GG-T561); the game's copy is Convergence.Core.Content.AssetNames.
 
 A file name is a stem (lowercase words joined by '-') plus a two-digit variant from -00, then the extension:
 acolyte-female-00.png, hag-02.png, tithe-moors-00.jpg. Variant 00 is the default art; 01, 02, ... are alternates

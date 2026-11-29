@@ -1,6 +1,6 @@
 using System;
 
-namespace GridGame.Core.World
+namespace Convergence.Core.World
 {
     /// <summary>
     /// The overworld's clock (GG-T1678), ported from Unity.Rea.Overworld Core/Simulation/WorldClock.cs (Sun.vb's theTime and

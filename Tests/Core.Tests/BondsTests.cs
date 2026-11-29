@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.Core;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
+using Convergence.Core;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
 using GridGame.Meta;
 using NUnit.Framework;
 using static GridGame.Tests.TestKit;
@@ -286,7 +286,7 @@ namespace GridGame.Tests
             foreach (var (tier, reaches) in new (int?, bool)[] { (null, false), (BattleConfig.BondedReachTier - 1, false), (BattleConfig.BondedReachTier, true), (5, true) })
             {
                 var (s, knight, cleric) = ReachChain(tier);
-                var found = GridGame.Core.Rules.PincerDetector.FindSupporters(s, knight, cleric);
+                var found = Convergence.Core.Rules.PincerDetector.FindSupporters(s, knight, cleric);
                 Assert.That(found.Any(u => u.Def.Id == "scout"), Is.True, $"tier {tier}: the scout touches the knight");
                 Assert.That(found.Any(u => u.Def.Id == "mage"), Is.EqualTo(reaches), $"tier {tier}");
             }

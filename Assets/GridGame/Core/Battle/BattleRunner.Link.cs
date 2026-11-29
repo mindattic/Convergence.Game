@@ -1,6 +1,6 @@
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>
     /// Curse Link (§7, §8.1, GG-T873): a Links buff (Linked) lands on the picked foe and on its <see cref="CurseLink.Partner"/>,

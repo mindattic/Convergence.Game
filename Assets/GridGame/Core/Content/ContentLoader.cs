@@ -4,7 +4,7 @@ using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 using Newtonsoft.Json.Linq;
 
-namespace GridGame.Core.Content
+namespace Convergence.Core.Content
 {
     /// <summary>
     /// Builds a <see cref="ContentDb"/> from the JSON documents. The text source is injected
@@ -273,7 +273,7 @@ namespace GridGame.Core.Content
             VfxStyleSheet.Validate(db, p);
             VfxCatalog.Validate(db, p);
             AttackTypeSheet.Validate(db, p); // GG-T556
-            p.AddRange(GridGame.Core.Battle.DifficultyTable.Problems()); // the 1..10 dial (GG-T309)
+            p.AddRange(Convergence.Core.Battle.DifficultyTable.Problems()); // the 1..10 dial (GG-T309)
             Glossary.Validate(db, p);
             Glossary.ValidateKeywords(db, p); // GG-T907
             CodexValidator.Validate(db, p); // GG-T936

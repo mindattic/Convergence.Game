@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Rules
+namespace Convergence.Core.Rules
 {
     /// <summary>The weapon blow a trigger context came from (GG-T296).</summary>
     public enum BlowKind { None, Pincer, Support, Melee, Ranged, Counter }

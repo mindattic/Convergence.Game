@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace GridGame.Core.Content
+namespace Convergence.Core.Content
 {
     /// <summary>What a place on a region map is (BIBLE §28.2). A <see cref="Stage"/> node points at a stages.json stage; a
     /// <see cref="Waystone"/> has a protective circle (<see cref="NodeDef.Radius"/>, §28.8).</summary>

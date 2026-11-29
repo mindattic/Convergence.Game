@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
-using GridGame.Core.Rules;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
 using GridGame.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -91,7 +91,7 @@ namespace GridGame.App
             bool swap = slotName != null && h.Bar[slot].StartsWith("weapon:");
             Ui.Para(slotName == null ? $"Slot {slot + 1}: empty" : $"Slot {slot + 1}: {slotName}", swap ? RowIcon.Line("battle-weapon-swap", barW) : barW, "gold").name = "abilities-slot-name";
             // GG-T298: what this hero does when it joins a pincer as a supporter.
-            var support = GlossaryText.Create(GridGame.Core.Rules.SupportText.Describe(C, C.Class(h.ClassId).Support), "kit-text gold", barW);
+            var support = GlossaryText.Create(Convergence.Core.Rules.SupportText.Describe(C, C.Class(h.ClassId).Support), "kit-text gold", barW);
             support.name = "abilities-support";
             Ui.Para("Pick a slot, then choose what goes in it — or move it along the bar.", barW, "dim");
             var tools = Ui.Actions(barW);

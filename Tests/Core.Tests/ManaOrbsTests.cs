@@ -1,6 +1,6 @@
 using System.Linq;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
 using GridGame.Meta;
 using NUnit.Framework;
 using static GridGame.Tests.TestKit;
@@ -60,8 +60,8 @@ namespace GridGame.Tests
 
             var again = Progression.NewGame(c, "T");
             again.OrbRolls = 7;
-            var a = ManaOrbs.HalcyonGear(c, again, theme, new GridGame.Core.Rng(42));
-            Assert.That(ManaOrbs.HalcyonGear(c, again, theme, new GridGame.Core.Rng(42)), Is.SameAs(a), "seeded: the same roll picks the same piece");
+            var a = ManaOrbs.HalcyonGear(c, again, theme, new Convergence.Core.Rng(42));
+            Assert.That(ManaOrbs.HalcyonGear(c, again, theme, new Convergence.Core.Rng(42)), Is.SameAs(a), "seeded: the same roll picks the same piece");
         }
 
         [Test]

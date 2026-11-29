@@ -1,8 +1,8 @@
 using System;
-using GridGame.Core.Content;
-using GridGame.Core.Rules;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>
     /// The Technician's EMP Pulse (GG-T879, §7): a Square(1) spell that catches only <see cref="Tag"/>-tagged foes

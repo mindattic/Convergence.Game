@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using GridGame.Core.Content;
-using GridGame.Core.Rules;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>Mid-battle recruitment (§25.11.1, GG-T132; Fire Emblem's "talk"): neutral recruitables, what heroes do for
     /// them, and the Talk command that brings them over.</summary>

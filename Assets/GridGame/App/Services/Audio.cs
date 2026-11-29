@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 using UnityEngine;
 
 namespace GridGame.App

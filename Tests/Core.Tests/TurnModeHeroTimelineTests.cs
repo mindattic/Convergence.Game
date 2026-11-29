@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Text;
-using GridGame.Core;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
-using GridGame.Core.Rules;
+using Convergence.Core;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
 using NUnit.Framework;
 using static GridGame.Tests.TestKit;
 
@@ -871,7 +871,7 @@ namespace GridGame.Tests
         #endregion
 
         // BattleRunner is internal and its tie rule private: read it by reflection rather than widen it for a test.
-        private static readonly Type RunnerType = typeof(BattleEngine).Assembly.GetType("GridGame.Core.Battle.BattleRunner", throwOnError: true);
+        private static readonly Type RunnerType = typeof(BattleEngine).Assembly.GetType("Convergence.Core.Battle.BattleRunner", throwOnError: true);
 
         private static object NewRunner(BattleState s) =>
             Activator.CreateInstance(RunnerType, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, new object[] { s, new List<BattleEvent>() }, null);

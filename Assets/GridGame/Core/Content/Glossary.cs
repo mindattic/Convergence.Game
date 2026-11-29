@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace GridGame.Core.Content
+namespace Convergence.Core.Content
 {
     /// <summary>What a glossary entry can point at for richer detail on its term card (GG-T300).</summary>
     public enum GlossaryLinkKind { None, Buff, Ability, Stat, Item }

@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace GridGame.Core.Content
+namespace Convergence.Core.Content
 {
     /// <summary>
     /// A story crawl (§27): campaign.json's <c>Opening</c> (GG-T1363: played once at the start of a new campaign, in

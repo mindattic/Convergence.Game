@@ -36,19 +36,19 @@ namespace GridGame.Meta
         public const int PairCreditCapPerBattle = 5;
 
         // ── Battle payoffs ─────────────────────────────────────────────────────────
-        public const float CritPerTrustTier = GridGame.Core.Battle.BattleConfig.CritPerTrustTier;
-        public const float EvasionPerTrustTier = GridGame.Core.Battle.BattleConfig.EvasionPerTrustTier;
+        public const float CritPerTrustTier = Convergence.Core.Battle.BattleConfig.CritPerTrustTier;
+        public const float EvasionPerTrustTier = Convergence.Core.Battle.BattleConfig.EvasionPerTrustTier;
         /// <summary>Trust tier that grants Resolve: once per battle, survive a lethal blow at <see cref="ResolveHp"/>.</summary>
-        public const int ResolveTier = GridGame.Core.Battle.BattleConfig.ResolveTier;
-        public const int ResolveHp = GridGame.Core.Battle.BattleConfig.ResolveHp;
+        public const int ResolveTier = Convergence.Core.Battle.BattleConfig.ResolveTier;
+        public const int ResolveHp = Convergence.Core.Battle.BattleConfig.ResolveHp;
         /// <summary>Bonded pincer partners (the two ends) deal this much more damage per cohesion tier.</summary>
-        public const float PincerDamagePerCohesionTier = GridGame.Core.Battle.BattleConfig.PincerDamagePerCohesionTier;
+        public const float PincerDamagePerCohesionTier = Convergence.Core.Battle.BattleConfig.PincerDamagePerCohesionTier;
         /// <summary>From this cohesion tier a supporter's reach is +<see cref="BondedReachBonus"/> toward its partner.</summary>
-        public const int BondedReachTier = GridGame.Core.Battle.BattleConfig.BondedReachTier;
-        public const int BondedReachBonus = GridGame.Core.Battle.BattleConfig.BondedReachBonus;
+        public const int BondedReachTier = Convergence.Core.Battle.BattleConfig.BondedReachTier;
+        public const int BondedReachBonus = Convergence.Core.Battle.BattleConfig.BondedReachBonus;
         /// <summary>From this cohesion tier heals, shields and buffs one partner gives the other are +<see cref="BondedSupportBonus"/>.</summary>
-        public const int BondedSupportTier = GridGame.Core.Battle.BattleConfig.BondedSupportTier;
-        public const float BondedSupportBonus = GridGame.Core.Battle.BattleConfig.BondedSupportBonus;
+        public const int BondedSupportTier = Convergence.Core.Battle.BattleConfig.BondedSupportTier;
+        public const float BondedSupportBonus = Convergence.Core.Battle.BattleConfig.BondedSupportBonus;
         /// <summary>Cohesion tier that unlocks a pair's authored Duo support.</summary>
         public const int DuoTier = 5;
 

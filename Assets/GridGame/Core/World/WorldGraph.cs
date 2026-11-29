@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.World
+namespace Convergence.Core.World
 {
     /// <summary>One edge walked in a <see cref="Route"/>; <see cref="Reversed"/> when it is walked from B to A.</summary>
     public readonly struct RouteLeg

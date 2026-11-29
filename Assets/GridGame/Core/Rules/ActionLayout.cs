@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace GridGame.Core.Rules
+namespace Convergence.Core.Rules
 {
     /// <summary>One group of a hero's saved move tree (GG-T1917): a named folder, or (no name) a run of loose moves at the
     /// top level of its tab. <see cref="Category"/> is the default category it was made from, if any.</summary>

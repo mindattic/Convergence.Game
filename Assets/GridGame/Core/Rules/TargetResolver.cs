@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Rules
+namespace Convergence.Core.Rules
 {
     /// <summary>The aim-mode catalogue (plan abilities-screen-and-info §3, GG-T2141): every ability aims one of these ways.
     /// None: commit casts at once (self, the whole board, a passive, a Smokebomb). Unit: tap a highlighted unit. Multi: tap

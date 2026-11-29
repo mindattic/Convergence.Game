@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.Core.Bot;
-using GridGame.Core.Content;
+using Convergence.Core.Bot;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>
     /// GG-T59: per-encounter telemetry. Watches one battle's event stream (every command's events, fed through

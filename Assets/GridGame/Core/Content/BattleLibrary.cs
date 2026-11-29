@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using GridGame.Core.Battle;
-using GridGame.Core.World;
+using Convergence.Core.Battle;
+using Convergence.Core.World;
 
-namespace GridGame.Core.Content
+namespace Convergence.Core.Content
 {
     /// <summary>The battle library's files (GG-T1709, BIBLE §28.9). Resources can't list a folder through the loader's
     /// text source, so battles/index.json names each battles/&lt;region&gt;/&lt;name&gt; file, and each file is a list of

@@ -1,8 +1,8 @@
 using System.Linq;
-using GridGame.Core;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
-using GridGame.Core.Rules;
+using Convergence.Core;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
 using NUnit.Framework;
 using static GridGame.Tests.TestKit;
 
@@ -138,7 +138,7 @@ namespace GridGame.Tests
             int maxSteps = BattleEngine.MaxDragSteps(s);
             // GG-T311: the human drag model — pickup, then DragSecondsPerTile a tile.
             Assert.That(maxSteps, Is.EqualTo((int)System.Math.Floor((window - BattleConfig.DragPickupSeconds) / BattleConfig.DragSecondsPerTile + 1e-4)));
-            var bot = new GridGame.Core.Bot.HeroBot(3);
+            var bot = new Convergence.Core.Bot.HeroBot(3);
             Assert.That(BattleEngine.MaxDragSteps(s, bot.ThinkSeconds), Is.LessThan(maxSteps), "the bot's think time costs tiles");
             for (int i = 0; i < 4 && !s.IsOver; i++)
             {

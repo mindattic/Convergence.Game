@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
 namespace GridGame.Meta
 {

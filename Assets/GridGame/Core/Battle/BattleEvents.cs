@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>
     /// Everything that happens in a battle is reported as an ordered stream of these. The
@@ -618,7 +618,7 @@ namespace GridGame.Core.Battle
     public sealed class WaveClearedEvent : BattleEvent
     {
         public int Wave;
-        /// <summary>Gold banked for clearing it (<see cref="GridGame.Core.Content.WaveDef.ClearCoins"/>, the Crucible's per-wave pay).</summary>
+        /// <summary>Gold banked for clearing it (<see cref="Convergence.Core.Content.WaveDef.ClearCoins"/>, the Crucible's per-wave pay).</summary>
         public int Coins;
         public override string ToString() => $"WaveCleared {Wave + 1}" + (Coins > 0 ? $" +{Coins}G" : "");
     }

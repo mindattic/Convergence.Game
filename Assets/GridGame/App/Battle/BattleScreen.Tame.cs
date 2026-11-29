@@ -1,5 +1,5 @@
 using System.Collections;
-using GridGame.Core.Battle;
+using Convergence.Core.Battle;
 using UnityEngine;
 using UnityEngine.UIElements;
 

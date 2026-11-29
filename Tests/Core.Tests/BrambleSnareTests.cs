@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.Core;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
-using GridGame.Core.Rules;
+using Convergence.Core;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
 using NUnit.Framework;
 using static GridGame.Tests.TestKit;
 
@@ -54,9 +54,9 @@ namespace GridGame.Tests
 
         private static float BotScore(BattleState s, Unit caster, AbilityDef a, Coord anchor)
         {
-            var m = typeof(GridGame.Core.Bot.HeroBot).GetMethod("ScoreAbility", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            var m = typeof(Convergence.Core.Bot.HeroBot).GetMethod("ScoreAbility", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
             Assert.That(m, Is.Not.Null, "HeroBot.ScoreAbility");
-            return (float)m.Invoke(new GridGame.Core.Bot.HeroBot(1), new object[] { s, caster, a, anchor });
+            return (float)m.Invoke(new Convergence.Core.Bot.HeroBot(1), new object[] { s, caster, a, anchor });
         }
 
         [Test]

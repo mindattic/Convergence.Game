@@ -2,8 +2,8 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
 using GridGame.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -203,7 +203,7 @@ namespace GridGame.App
                 Ui.RoleBadge(def.Role, info).style.marginBottom = Space.S8;
                 var desc = GlossaryText.Create(def.Description ?? "", "kit-text dim", info);
                 desc.style.whiteSpace = WhiteSpace.Normal;
-                var sup = GlossaryText.Create(GridGame.Core.Rules.SupportText.Describe(App.Content, def.Support), "kit-text gold", info); // GG-T298
+                var sup = GlossaryText.Create(Convergence.Core.Rules.SupportText.Describe(App.Content, def.Support), "kit-text gold", info); // GG-T298
                 sup.style.whiteSpace = WhiteSpace.Normal; sup.style.marginTop = Space.S8;
                 if (locked.Contains(showId)) Ui.Caption("Locked in", info, "good").style.marginTop = Space.S8;
                 App.StartCoroutine(SlamIn(row));

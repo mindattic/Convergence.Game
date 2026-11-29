@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.Core.Content;
-using GridGame.Core;
+using Convergence.Core.Content;
+using Convergence.Core;
 
 namespace GridGame.Meta
 {

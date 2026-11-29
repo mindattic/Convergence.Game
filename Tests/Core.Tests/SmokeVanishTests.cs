@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.Core;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
+using Convergence.Core;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
 using GridGame.Meta;
 using NUnit.Framework;
 using static GridGame.Tests.TestKit;
@@ -145,7 +145,7 @@ namespace GridGame.Tests
             var s = Setup();
             var ninja = Hero(s, "knight");
             ninja.Bar[0] = new AbilitySlot { AbilityId = Id };
-            var path = GridGame.Core.Rules.ActionTree.PathTo(GridGame.Core.Rules.ActionTree.For(s, ninja), 0);
+            var path = Convergence.Core.Rules.ActionTree.PathTo(Convergence.Core.Rules.ActionTree.For(s, ninja), 0);
             Assert.That(path.Select(n => n.Name), Is.EqualTo(new[] { "Abilities", "Ninjutsu", "Smokebomb" }));
         }
 

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>What one target is likely to take from a command (GG-T252, POL-D1): ranges over several sampled rolls.</summary>
     public sealed class OutcomeTarget

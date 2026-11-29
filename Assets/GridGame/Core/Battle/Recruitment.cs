@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>A hero talks to the neutral recruitable cardinally beside it (§25.11.1, GG-T132; Fire Emblem's "talk").
     /// Conditions unmet: it says what it wants and the talk is free (no clock). Met: it joins — costs an action.</summary>

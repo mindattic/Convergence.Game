@@ -1,6 +1,6 @@
 using System;
 
-namespace GridGame.Core.World
+namespace Convergence.Core.World
 {
     /// <summary>Camp rest numbers as data (GG-T1697, BIBLE 28.6).</summary>
     public sealed class CampRestConfig

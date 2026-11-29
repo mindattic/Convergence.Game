@@ -1,8 +1,8 @@
 using System;
 using System.IO;
 using System.Linq;
-using GridGame.Core.Battle;
-using GridGame.Core.Bot;
+using Convergence.Core.Battle;
+using Convergence.Core.Bot;
 using GridGame.Meta;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;

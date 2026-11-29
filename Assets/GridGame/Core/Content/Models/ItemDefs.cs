@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace GridGame.Core.Content
+namespace Convergence.Core.Content
 {
     /// <summary>Tome (GG-T301): teaches <see cref="ItemDef.TeachesAbility"/>, a Passive or Reactive, to a chosen hero.
     /// Chest (GG-T301): opened from the bag, it rolls <see cref="ItemDef.OpensTable"/> (a droptables.json row).</summary>
@@ -129,7 +129,7 @@ namespace GridGame.Core.Content
 
     /// <summary>A named five-piece armor set (GG-T182, armorsets.json): one Head/Torso/Legs/Gloves/Boots piece
     /// each, all of one <see cref="ArmorWeight"/>, with 2- and 5-piece bonuses resolved by
-    /// <see cref="GridGame.Core.Rules.ArmorSets"/>. <see cref="Level"/> is the campaign level it's pitched at.</summary>
+    /// <see cref="Convergence.Core.Rules.ArmorSets"/>. <see cref="Level"/> is the campaign level it's pitched at.</summary>
     public sealed class ArmorSetDef
     {
         public string Id;

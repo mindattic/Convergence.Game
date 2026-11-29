@@ -1,6 +1,6 @@
 using System;
-using GridGame.Core.Content;
-using GridGame.Core.World;
+using Convergence.Core.Content;
+using Convergence.Core.World;
 
 namespace GridGame.Meta
 {

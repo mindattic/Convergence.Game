@@ -1,6 +1,6 @@
 using System;
 using GridGame.App.Dev;
-using GridGame.Core.Battle;
+using Convergence.Core.Battle;
 using UnityEngine.UIElements;
 
 namespace GridGame.App

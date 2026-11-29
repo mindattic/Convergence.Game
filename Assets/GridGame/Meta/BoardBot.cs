@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.Core.Content;
-using GridGame.Core.Rules;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
 
 namespace GridGame.Meta
 {
@@ -162,7 +162,7 @@ namespace GridGame.Meta
 
         /// <summary>A seed for <see cref="Spend"/> from the routine's rng without drawing from it (so the forge rolls a seeded
         /// soak relies on stay put), or from the save's name when there is none.</summary>
-        public static int SeedFor(SaveData s, Core.Rng rng) =>
+        public static int SeedFor(SaveData s, Convergence.Core.Rng rng) =>
             rng != null ? (int)rng.Clone().NextUInt() : (int)Hash(0, s?.Name ?? "", "");
 
         /// <summary>Unowned ability nodes covering a need the party has none of: routes may pass through these at the ability

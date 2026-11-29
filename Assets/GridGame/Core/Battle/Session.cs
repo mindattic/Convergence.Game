@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>
     /// A player's seat (GG-LAW-13, Unity.Multiplayer's multiplayer-ready standard, GG-T192). Every command carries the

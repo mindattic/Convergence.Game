@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>One step of the 1..10 difficulty dial (§22.9, GG-T309). Every number is a plain multiplier on the
     /// designed game (level 10 = the enemy side exactly as authored and balanced).</summary>

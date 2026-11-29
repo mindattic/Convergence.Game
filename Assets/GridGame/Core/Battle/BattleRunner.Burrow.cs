@@ -1,8 +1,8 @@
 using System;
-using GridGame.Core.Content;
-using GridGame.Core.Rules;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     // ── Burrow ambush (GG-T901, BIBLE §14.23) ─────────────────────────────────────────────────────────────────────
     // A foe with a Burrow ability (the scorpion's) goes under on its turn: it leaves the board (OnBoard false, so not

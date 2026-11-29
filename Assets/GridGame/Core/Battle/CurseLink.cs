@@ -1,6 +1,6 @@
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>
     /// Curse Link (§7, §8.1, GG-T873, the Hexer's spell): the picked foe and its partner both carry Linked for its

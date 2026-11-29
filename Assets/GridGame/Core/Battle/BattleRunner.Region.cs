@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>
     /// Region rules (GG-T359, BIBLE §14.20): the battle half. A stage's rules (its theme's plus its own) come into play at
@@ -729,7 +729,7 @@ namespace GridGame.Core.Battle
             foreach (var c in AreaOf(e, ctx))
             {
                 var m = S.Region.At(c);
-                if (!StateMatches(m, e.State) || !GridGame.Core.Rules.EnemyPlanner.IsGadgetOf(S, m, u.Team)) continue;
+                if (!StateMatches(m, e.State) || !Convergence.Core.Rules.EnemyPlanner.IsGadgetOf(S, m, u.Team)) continue;
                 var from = m.OwnerTeam;
                 m.OwnerTeam = u.Team;
                 m.OwnerId = u.Id;

@@ -1,5 +1,5 @@
 using System.Linq;
-using GridGame.Core.Rules;
+using Convergence.Core.Rules;
 using GridGame.Meta;
 using NUnit.Framework;
 using static GridGame.Tests.TestKit;

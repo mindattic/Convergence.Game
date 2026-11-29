@@ -72,7 +72,7 @@ GridGame is **NOT**:
  └──────────────▲───────────────────────────────────────────────▲────────────────────────────────┘
                 │ commands ↓  events ↑                          │ services
  ┌──────────────┴──────────────────────────┐   ┌────────────────┴──────────────────────────────┐
- │ GridGame.Core (noEngineReferences)      │   │ GridGame.Meta (noEngineReferences)            │
+ │ Convergence.Core (noEngineReferences)   │   │ GridGame.Meta (noEngineReferences)            │
  │  Battle/BattleEngine.Apply(cmd)→events  │◀──│  SaveData, SaveMigrations                     │
  │  BattleRunner.* (rules), BattleState,   │   │  Progression, BattleFactory (save↔battle),    │
  │  Timeline, ManaBank, Unit, BattleConfig │   │  Shop, Crafting, Repair, Inn, Camp, Equipment,│
@@ -86,7 +86,7 @@ GridGame is **NOT**:
 
 ### 4.1 Projects / assemblies
 
-- `GridGame.Core` (`Assets/GridGame/Core/GridGame.Core.asmdef`, `noEngineReferences: true`) — the battle simulation, rules, content model, bot. Only dependency: `Newtonsoft.Json.dll`.
+- `Convergence.Core` (`Assets/GridGame/Core/Convergence.Core.asmdef`, `noEngineReferences: true`) — the battle simulation, rules, content model, bot. Only dependency: `Newtonsoft.Json.dll`.
 - `GridGame.Meta` (`noEngineReferences: true`, references Core) — save model and every Camp service.
 - `GridGame.App` (references Core, Meta, `Unity.InputSystem`) — presentation, input, audio, automation.
 - `GridGame.Editor` (Editor only) — `Editor/GridGameBuild.cs`: batchmode entry points (`EnsureScene`, `BuildWindowsDev`, `BuildWindowsRelease`, `BuildAndroid` (emulator APK), `BuildAndroidRelease` (the Google Play .aab, GG-T478, [RELEASE_BUILD](RELEASE_BUILD.md)), `BuildWebGL`, `CompileCheck`, `ReimportArt`). This file is the only "scene authoring" the project has.
@@ -180,7 +180,7 @@ Land a feature end-to-end and verify it before committing — no mid-phase commi
 The UI is a fixed 1170×2532 design stage. **Amended 2026-10-09:** `GameApp.FitStage` (not the old `AspectGuard`) scales the stage to the limiting axis and centers it; the rest of the screen is black bars. The game never stretches or squashes. **Amended 2026-10-21 (GG-T169, owner: "on-device experience is king"):** 1170×2532 is now the *minimum* stage, not a fixed one — phones from 9:21 to 9:16 fill the whole screen (the stage grows taller or wider to match), and only shapes outside that range (tablets, ultra-tall) get bars, with an outline frame around the stage ([§26.3](#263-adaptive-stage-gg-t169)). Still never stretched or squashed. *(Source: `App/Boot/GameApp.cs`.)*
 
 ### {#GG-LAW-9} Core has no UnityEngine
-`GridGame.Core` and `GridGame.Meta` are `noEngineReferences: true` and must compile and run under plain `dotnet test`. All randomness goes through the seeded `Core/Util/Rng` (xoshiro128\*\*); no `System.Random`, no time reads, no static mutable battle state. The presentation never decides a rule; it sends commands and plays back events. *(Source: asmdefs; test `Battles_replay_identically_from_seed`.)*
+`Convergence.Core` and `GridGame.Meta` are `noEngineReferences: true` and must compile and run under plain `dotnet test`. All randomness goes through the seeded `Core/Util/Rng` (xoshiro128\*\*); no `System.Random`, no time reads, no static mutable battle state. The presentation never decides a rule; it sends commands and plays back events. *(Source: asmdefs; test `Battles_replay_identically_from_seed`.)*
 
 ### {#GG-LAW-10} Content is JSON validated at load
 Game content lives only in `Resources/Content/*.json`. `ContentLoader.Load` rejects unknown fields, empty or duplicate ids; `ContentLoader.Validate` resolves every cross-reference (classes, items, abilities, buffs, drop tables, traps, stages, themes, summon pool, enchant essences). A content change is done only when `Real_content_loads_and_cross_references_resolve` is green.
@@ -318,7 +318,7 @@ For combat/targeting/VFX sub-vocabulary see [Appendix §18 Glossary](#18-glossar
 
 A tactical-RPG hybrid where the player **drags heroes one tile at a time across a 6×8 grid** to flank enemies and trigger **pincer attacks**. Combat runs on a **timeline** of enemy icons that "load" left → right and act when they arrive; the clock advances only when the player commits an action. Magic, items and class skills are managed through the **AbilityBar**. Between battles the party rests at a Final Fantasy–style **Camp** menu.
 
-The game is a **deterministic pure-C# simulation** (`GridGame.Core`) with a **code-built UI Toolkit front end** (`GridGame.App`) that plays the simulation's events back. There are no prefabs, no hand-built scenes and no Inspector wiring; art, audio and content load from `Resources`. **One exception (amended 2026-11-05, owner, GG-T269):** premade particle-effect prefabs under `Resources/Vfx/`, spawned and driven by code ([§6.2](#62-vfx-pipeline)).
+The game is a **deterministic pure-C# simulation** (`Convergence.Core`) with a **code-built UI Toolkit front end** (`GridGame.App`) that plays the simulation's events back. There are no prefabs, no hand-built scenes and no Inspector wiring; art, audio and content load from `Resources`. **One exception (amended 2026-11-05, owner, GG-T269):** premade particle-effect prefabs under `Resources/Vfx/`, spawned and driven by code ([§6.2](#62-vfx-pipeline)).
 
 ### 0.1 Design pillars
 
@@ -2734,7 +2734,7 @@ Owner: "all characters are 1024x1024 with transparent backgrounds; that's the ru
 
 Owner 2026-11-21: "all assets (png, ogg, w/e) should follow this naming standard 'word-word-00.{ext}' so lowercase, hyphen delimited, and numbered even if there is only 1 they should all start with a `-00`; you never know if you want to start selling Christmas costume variants".
 
-- **The rule.** A file name is a stem (lowercase words joined by `-`) and a two-digit variant from `-00`: `acolyte-female-00.png`. `-00` is the default art; `-01`, `-02`... are alternates of the same thing (a costume). One helper builds every name: `GridGame.Core.Content.AssetNames` (`Stem(words)`, `File(stem, variant)`), and `tools/asset_names.py` is the same rule for the tools. Ids never change; only files are named this way.
+- **The rule.** A file name is a stem (lowercase words joined by `-`) and a two-digit variant from `-00`: `acolyte-female-00.png`. `-00` is the default art; `-01`, `-02`... are alternates of the same thing (a costume). One helper builds every name: `Convergence.Core.Content.AssetNames` (`Stem(words)`, `File(stem, variant)`), and `tools/asset_names.py` is the same rule for the tools. Ids never change; only files are named this way.
 - **Heroes.** `<name>-female-NN.png` and `<name>-male-NN.png`, the name being the class's `Name` (Acolyte → `acolyte-female-00`, Panda Keeper → `panda-keeper-male-00`), not its id (`sister`).
 - **Enemies.** `<name>-NN.png`. Classes that share one `Name` are looks of the same enemy and number that name's files in id order (the four `Hag`s are `hag-00`..`hag-03`, `cyclops06` is `cyclops-05`); a variant with a `Name` of its own is its own name at `-00` (`harpy-raider-00`, `bulwark-siege-gunner-00`). A new look of an existing enemy is the next free number.
 - **The data.** Each class names its files: `"Portrait"` is the default art's stem (`acolyte-female`, `hag`), `"MalePortrait"` the male art's (`acolyte-male`; absent = none yet), `"PortraitVariant"` the number both use (default 0). `ClassDef.PortraitFile(male, variant)` is the one lookup (`Art.Portrait`, `HeroVariants.PortraitFile`, the tools, GridGame.Studio). A class that draws another's art names that stem: the Monster Tamer `wild-child-female`, the Naga Egg `naga` (byte-identical copies were dropped), placeholders `mannequin` (`mannequin-00`). `"ArtSource"` keeps the GridGame2026 art key `import_art.py` reads.

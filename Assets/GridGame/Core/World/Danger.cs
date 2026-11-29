@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.World
+namespace Convergence.Core.World
 {
     /// <summary>How the danger gauge rises and pulses (BIBLE 28.4).</summary>
     public sealed class DangerConfig

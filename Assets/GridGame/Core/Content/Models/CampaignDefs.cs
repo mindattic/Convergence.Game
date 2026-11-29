@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace GridGame.Core.Content
+namespace Convergence.Core.Content
 {
     /// <summary>A caravan upgrade (§25.12): bought with gold, one value per level.</summary>
     public sealed class CaravanUpgradeDef

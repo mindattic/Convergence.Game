@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     public enum BattlePhase { PlayerInput, Victory, Defeat, Escaped, Retreated, Withdrawn }
 
@@ -30,7 +30,7 @@ namespace GridGame.Core.Battle
         /// <summary>Ability bar entries: ability id, or "item:id". Null/empty = empty slot.</summary>
         public List<string> Bar = new List<string>();
         /// <summary>GG-T1917: the hero's saved Abilities sheet arrangement (<c>HeroSave.Actions</c>); null = the default tree.</summary>
-        public GridGame.Core.Rules.ActionLayout Layout;
+        public Convergence.Core.Rules.ActionLayout Layout;
         /// <summary>Item id → owned count, used to size bar item stacks.</summary>
         public Dictionary<string, int> ItemCounts = new Dictionary<string, int>();
         public Coord? Start;

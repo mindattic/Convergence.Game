@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using GridGame.Core;
-using GridGame.Core.Battle;
-using GridGame.Core.Bot;
-using GridGame.Core.Content;
-using GridGame.Core.Rules;
+using Convergence.Core;
+using Convergence.Core.Battle;
+using Convergence.Core.Bot;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
 using NUnit.Framework;
 using static GridGame.Tests.TestKit;
 
@@ -428,11 +428,11 @@ namespace GridGame.Tests
         {
             var (s, _) = Trio();
             var goblin = s.LivingList(Team.Enemy).First();
-            var before = GridGame.Core.Rules.EnemyPlanner.PickTarget(s, goblin);
+            var before = Convergence.Core.Rules.EnemyPlanner.PickTarget(s, goblin);
             foreach (var h in s.LivingList(Team.Hero)) h.ActedThisRound = h != before;
-            Assert.That(GridGame.Core.Rules.EnemyPlanner.PickTarget(s, goblin), Is.SameAs(before));
+            Assert.That(Convergence.Core.Rules.EnemyPlanner.PickTarget(s, goblin), Is.SameAs(before));
             foreach (var h in s.LivingList(Team.Hero)) h.ActedThisRound = h == before;
-            Assert.That(GridGame.Core.Rules.EnemyPlanner.PickTarget(s, goblin), Is.SameAs(before));
+            Assert.That(Convergence.Core.Rules.EnemyPlanner.PickTarget(s, goblin), Is.SameAs(before));
         }
 
         // ── GG-T1090 (GG-T1087): the smart bot's save-vs-spend round planner ────────────────────────

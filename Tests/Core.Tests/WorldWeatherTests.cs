@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using GridGame.Core.World;
+using Convergence.Core.World;
 using NUnit.Framework;
 
 namespace GridGame.Tests

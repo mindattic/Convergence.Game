@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using GridGame.Core.Content;
-using GridGame.Core.World;
+using Convergence.Core.Content;
+using Convergence.Core.World;
 using GridGame.Meta;
 using Newtonsoft.Json;
 using NUnit.Framework;

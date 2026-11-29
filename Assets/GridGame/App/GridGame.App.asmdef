@@ -1,7 +1,7 @@
 {
   "name": "GridGame.App",
   "rootNamespace": "GridGame.App",
-  "references": ["GridGame.Core", "GridGame.Meta", "Unity.InputSystem", "MindAttic.Media.Capture.Unity", "MindAttic.Telemetry.Unity", "Unity.Shared.Core", "Unity.Purchasing", "Unity.Purchasing.Stores"],
+  "references": ["Convergence.Core", "GridGame.Meta", "Unity.InputSystem", "MindAttic.Media.Capture.Unity", "MindAttic.Telemetry.Unity", "Unity.Shared.Core", "Unity.Purchasing", "Unity.Purchasing.Stores"],
   "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,

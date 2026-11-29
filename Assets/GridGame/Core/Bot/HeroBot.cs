@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
-using GridGame.Core.Rules;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
 
-namespace GridGame.Core.Bot
+namespace Convergence.Core.Bot
 {
     /// <summary>
     /// A player stand-in that drives the real command API. Greedy one-ply: it previews every

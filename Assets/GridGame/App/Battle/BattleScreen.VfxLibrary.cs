@@ -1,6 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 using UnityEngine;
 using UnityEngine.UIElements;
 

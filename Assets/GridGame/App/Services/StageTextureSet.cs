@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
 using UnityEngine;
 
 namespace GridGame.App

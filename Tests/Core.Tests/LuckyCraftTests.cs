@@ -1,8 +1,8 @@
 using System;
 using System.Linq;
-using GridGame.Core;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
+using Convergence.Core;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
 using GridGame.Meta;
 using NUnit.Framework;
 using static GridGame.Tests.TestKit;
@@ -60,7 +60,7 @@ namespace GridGame.Tests
             Assert.That(lucky, Is.GreaterThan(plain));
             Assert.That(lucky, Is.LessThanOrEqualTo(Crafting.LuckyMaxChance));
             s.StationXp["blacksmith"] = 9999;
-            foreach (var h in s.Roster) h.TotalXp = GridGame.Core.Rules.Formulas.TotalXpForLevel(60);
+            foreach (var h in s.Roster) h.TotalXp = Convergence.Core.Rules.Formulas.TotalXpForLevel(60);
             Assert.That(Crafting.MasterworkChance(c, s, lucky: true), Is.LessThanOrEqualTo(Crafting.LuckyMaxChance));
         }
 

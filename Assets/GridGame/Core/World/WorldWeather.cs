@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace GridGame.Core.World
+namespace Convergence.Core.World
 {
     public enum WeatherKind { Clear, Overcast, Rain, FogBank, Storm, Snow, Mist }
 

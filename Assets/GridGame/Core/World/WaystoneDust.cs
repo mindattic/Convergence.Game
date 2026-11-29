@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace GridGame.Core.World
+namespace Convergence.Core.World
 {
     /// <summary>Tuning for woken Mana Waystones (BIBLE 28.8): Mana Dust gathering at each stone and how far each eases the Somnolith.</summary>
     public sealed class WaystoneDustConfig

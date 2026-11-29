@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.World
+namespace Convergence.Core.World
 {
     /// <summary>One protective circle of a woken Mana Waystone, in art pixels (BIBLE 28.8).</summary>
     public readonly struct WaystoneCircle

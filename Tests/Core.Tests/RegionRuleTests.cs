@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.Core;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
+using Convergence.Core;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
 using NUnit.Framework;
 using static GridGame.Tests.TestKit;
 
@@ -318,7 +318,7 @@ namespace GridGame.Tests
         {
             var (s, _) = Battle(Db(OnStart(new RuleEffectDef { Kind = RuleEffectKind.Schedule, Area = RuleArea.Tiles, Tiles = { new Coord(1, 7) }, Event = "strike", Seconds = 3f })),
                 RuledStage(("tank", 5, 0)), ("knight", 1, 7));
-            var move = new GridGame.Core.Bot.HeroBot(3).BestMove(s);
+            var move = new Convergence.Core.Bot.HeroBot(3).BestMove(s);
             Assert.That(move, Is.Not.Null);
             Assert.That(move.Path.Last(), Is.Not.EqualTo(new Coord(1, 7)));
             Assert.That(RegionBoard.DangerAt(s, move.Path.Last(), Hero(s, "knight")), Is.EqualTo(0f), "it ends somewhere the strike won't land");

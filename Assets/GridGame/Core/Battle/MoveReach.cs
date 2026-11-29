@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>An empty tile a hero can walk to this window whose drop traps live foes in a pincer (GG-T1945).</summary>
     public sealed class PincerSpot

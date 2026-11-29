@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Newtonsoft.Json;
 
-namespace GridGame.Core.Content
+namespace Convergence.Core.Content
 {
     /// <summary>The skill hexagon (skillhex.json, GG-T1022, docs/design/skill-hexagon/PLAN.md): the one board every hero is
     /// built on. Six stat corners, six family wedges between them, a hexagonal lattice of <see cref="Radius"/> in axial

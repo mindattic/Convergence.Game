@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
-using GridGame.Core.Content;
-using GridGame.Core.World;
+using Convergence.Core.Content;
+using Convergence.Core.World;
 
 namespace GridGame.Meta
 {
-    /// <summary>GG-T1778: <see cref="WorldSave"/> to and from the Core.World types (BIBLE §28.13).</summary>
+    /// <summary>GG-T1778: <see cref="WorldSave"/> to and from the Convergence.Core.World types (BIBLE §28.13).</summary>
     public static class WorldSaveAdapter
     {
         /// <summary>The clock at the saved minute. A new clock already stands at its config's StartHour, so it is advanced only

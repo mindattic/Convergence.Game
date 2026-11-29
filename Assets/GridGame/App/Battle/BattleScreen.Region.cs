@@ -1,7 +1,7 @@
 using System.Collections;
-using GridGame.Core;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
+using Convergence.Core;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -287,10 +287,10 @@ namespace GridGame.App
             App.Content.TryRegionRule(ruleId)?.Name ?? App.Content.TryRegionRule(App.Content.RuleEventRule.TryGetValue(eventId ?? "", out var r) ? r : null)?.Name ?? "Hazard";
 
         /// <summary>GG-T830: each queued hazard's tiles by timeline entry, for its countdown once it leaves the bar.</summary>
-        private readonly System.Collections.Generic.Dictionary<int, System.Collections.Generic.List<GridGame.Core.Coord>> hazardTiles = new System.Collections.Generic.Dictionary<int, System.Collections.Generic.List<GridGame.Core.Coord>>();
+        private readonly System.Collections.Generic.Dictionary<int, System.Collections.Generic.List<Convergence.Core.Coord>> hazardTiles = new System.Collections.Generic.Dictionary<int, System.Collections.Generic.List<Convergence.Core.Coord>>();
 
         /// <summary>GG-T830: where a hazard's countdown floats: the middle of its tiles.</summary>
-        private static Vector2 HazardCenter(System.Collections.Generic.List<GridGame.Core.Coord> tiles)
+        private static Vector2 HazardCenter(System.Collections.Generic.List<Convergence.Core.Coord> tiles)
         {
             var sum = Vector2.zero;
             foreach (var t in tiles) sum += BoardView.CenterOf(t);
@@ -344,7 +344,7 @@ namespace GridGame.App
 
         /// <summary>GG-T846: a revealed mark pops on its tile with a short board shake (Reduce Motion: neither; the gold
         /// flash still shows it).</summary>
-        private void RevealPop(GridGame.Core.Coord at)
+        private void RevealPop(Convergence.Core.Coord at)
         {
             if (ReduceMotion) return;
             var cell = board.RegionCellAt(at);
@@ -407,7 +407,7 @@ namespace GridGame.App
 
         /// <summary>A rule's hook damage is a burn from a fire mark: the hit is Fire with no source, and the unit stands on a
         /// fire mark, or the hit names a rule that paints one (the mark may be gone by the time the beat plays).</summary>
-        private TileStateDef FireTileBurn(DamagedEvent d, GridGame.Core.Coord at)
+        private TileStateDef FireTileBurn(DamagedEvent d, Convergence.Core.Coord at)
         {
             if (d.SourceId >= 0 || d.Type != DamageType.Fire) return null;
             var here = State?.Region?.At(at);
@@ -435,7 +435,7 @@ namespace GridGame.App
         /// <summary>The slam: a low rumble under a board shake, then the fissure runs out from the caster tile by tile, each
         /// one flashing the crack's colour with a burst of grit and a stone crack (the "marked" region event that follows
         /// draws the cracks). Reduce Motion: no shake, one quick pass.</summary>
-        private IEnumerator FissureAnim(Unit caster, AbilityDef a, TileStateDef crack, GridGame.Core.Coord anchor)
+        private IEnumerator FissureAnim(Unit caster, AbilityDef a, TileStateDef crack, Convergence.Core.Coord anchor)
         {
             int count = 3;
             foreach (var e in a.RuleEffects) if (e != null && e.Area == RuleArea.Line) { count = e.Count; break; }
@@ -489,7 +489,7 @@ namespace GridGame.App
 
         /// <summary>The barricade drops in: a Shapes crate falls onto the tile, lands with a clank, a dust kick and a short
         /// shake (Reduce Motion: it is simply there, with the clank). The "marked" region event that follows draws it.</summary>
-        private IEnumerator BarricadeDropAnim(GridGame.Core.Coord at)
+        private IEnumerator BarricadeDropAnim(Convergence.Core.Coord at)
         {
             var crate = board.CrateDrop(at);
             var c = BoardView.CenterOf(at);
@@ -591,7 +591,7 @@ namespace GridGame.App
 
         /// <summary>Hatching marks (slime globs) on the board, by tile: their state id, kept from the region events so a
         /// rule spawn landing on one plays the hatch pop instead of the generic entrance.</summary>
-        private readonly System.Collections.Generic.Dictionary<GridGame.Core.Coord, string> globTiles = new System.Collections.Generic.Dictionary<GridGame.Core.Coord, string>();
+        private readonly System.Collections.Generic.Dictionary<Convergence.Core.Coord, string> globTiles = new System.Collections.Generic.Dictionary<Convergence.Core.Coord, string>();
 
         private void TrackGlobs(RegionTilesEvent rt)
         {
@@ -615,7 +615,7 @@ namespace GridGame.App
         /// <summary>A slime vomits its glob: it squashes down and heaves, a gooey blob arcs high onto the tile trailing
         /// drips, and lands with a wet splat (the "marked" region event that follows draws the wobbling glob there).
         /// Reduce Motion: a short straight toss, no squash or drips.</summary>
-        private IEnumerator GlobLobAnim(Unit caster, TileStateDef glob, GridGame.Core.Coord at)
+        private IEnumerator GlobLobAnim(Unit caster, TileStateDef glob, Convergence.Core.Coord at)
         {
             var col = Art.HexColor(glob.Color, Palette.Good);
             bool calm = ReduceMotion;
@@ -653,7 +653,7 @@ namespace GridGame.App
         /// <summary>A glob hatches (its OnExpire SpawnUnit): the blob bursts in a splat and the slime pops out of it with an
         /// overshoot and a "Hatched!" callout. False when the spawn didn't land on a tracked glob of a state that spawns its
         /// class (the caller then plays the usual entrance).</summary>
-        private bool TryHatchPop(UnitView v, Unit u, GridGame.Core.Coord at)
+        private bool TryHatchPop(UnitView v, Unit u, Convergence.Core.Coord at)
         {
             if (!globTiles.TryGetValue(at, out var state)) return false;
             var def = App.Content.TryTileState(state);
@@ -667,7 +667,7 @@ namespace GridGame.App
         }
 
         /// <summary>The hatch pop. Reduce Motion: the slime fades in, no shake or overshoot.</summary>
-        private IEnumerator HatchPop(UnitView v, GridGame.Core.Coord at, Color col)
+        private IEnumerator HatchPop(UnitView v, Convergence.Core.Coord at, Color col)
         {
             board.Splat(at, col);
             App.Audio.Sfx("battle.crit", 0.7f, 1.4f);

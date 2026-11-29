@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 
-namespace GridGame.Core.Content
+namespace Convergence.Core.Content
 {
     /// <summary>
     /// A creature breed (GG-T1774, docs/research/sprite-recolor.md): the same drawing coloured another way, a Red, a Shadow

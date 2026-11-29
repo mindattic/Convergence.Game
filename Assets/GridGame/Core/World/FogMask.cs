@@ -1,7 +1,7 @@
 using System;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.World
+namespace Convergence.Core.World
 {
     /// <summary>A region's fog-of-war reveal mask (BIBLE 28.7, GG-T1687): a low-res bit grid over the region's art pixels.
     /// A cell is revealed once its centre falls inside a revealed circle or band; reveals only ever add, so they are

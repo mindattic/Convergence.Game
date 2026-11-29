@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace GridGame.Core.Content
+namespace Convergence.Core.Content
 {
     // ── Region rules (GG-T359, BIBLE §14.20) ────────────────────────────────────────────────────────────────────
     // A campaign theme or a stage names the board rules it plays under (campaign.json / stages.json "Rules"); each rule

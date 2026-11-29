@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace GridGame.Core.Content
+namespace Convergence.Core.Content
 {
     /// <summary>
     /// One attack type in attacktypes.json (GG-T556): what a physical hit sounds like. <see cref="Sfx"/> names every

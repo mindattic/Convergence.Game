@@ -1,6 +1,6 @@
 {
-  "name": "GridGame.Core",
-  "rootNamespace": "GridGame.Core",
+  "name": "Convergence.Core",
+  "rootNamespace": "Convergence.Core",
   "references": [],
   "includePlatforms": [],
   "excludePlatforms": [],

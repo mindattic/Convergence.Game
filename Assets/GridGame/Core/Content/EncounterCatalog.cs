@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.Core.Battle;
+using Convergence.Core.Battle;
 
-namespace GridGame.Core.Content
+namespace Convergence.Core.Content
 {
     /// <summary>
     /// GG-T184: the authored enemy groups (encounters.json, <see cref="EncounterGroupDef"/>). Each group is one enemy

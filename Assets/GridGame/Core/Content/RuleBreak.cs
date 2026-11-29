@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace GridGame.Core.Content
+namespace Convergence.Core.Content
 {
     /// <summary>A finale boss's signature break from standard play (§14.9, GG-T234), set per spawn on a stage wave
     /// (<see cref="SpawnDef.RuleBreak"/>) so the same class fights by the normal rules everywhere else.</summary>

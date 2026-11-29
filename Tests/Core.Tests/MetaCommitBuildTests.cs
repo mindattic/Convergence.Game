@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.Core;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
-using GridGame.Core.Rules;
+using Convergence.Core;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
 using GridGame.Meta;
 using NUnit.Framework;
 using static GridGame.Tests.TestKit;
@@ -595,7 +595,7 @@ namespace GridGame.Tests
             Assume.That(board, Is.Not.Null);
             var target = BoardBot.PickTarget(c, s, h, 1);
             Assert.That(target, Is.Not.Null);
-            Assert.That(board.Node(target.Value).Kind, Is.EqualTo(GridGame.Core.Content.SkillHexNodeKind.Ability));
+            Assert.That(board.Node(target.Value).Kind, Is.EqualTo(Convergence.Core.Content.SkillHexNodeKind.Ability));
             Assert.That(HeroBoard.Owned(c, h).Owns(target.Value), Is.False);
             var bare = new SaveData();
             Assert.That(BoardBot.Needs(c, bare)[PartyNeed.Heal], Is.EqualTo(BoardBot.Importance[PartyNeed.Heal]));

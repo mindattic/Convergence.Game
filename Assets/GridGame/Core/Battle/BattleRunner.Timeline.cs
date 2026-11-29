@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     internal sealed partial class BattleRunner
     {
@@ -247,7 +247,7 @@ namespace GridGame.Core.Battle
         /// GG-T807 (§2.13.3): a commanded hero's own icon reached the left edge. Until GG-T808 hands that hero to the player,
         /// the icon is reset and put back on its cycle: off the bar for <see cref="BattleConfig.RecoverBaseSeconds"/>, then
         /// re-entering at its Speed's entry (<see cref="BattleEngine.EntrySeconds"/>, judged against
-        /// <see cref="GridGame.Core.Rules.Formulas.ReferenceHeroSpeed"/>). It never ends the party's window and runs no TurnStart/TurnEnd hooks
+        /// <see cref="Convergence.Core.Rules.Formulas.ReferenceHeroSpeed"/>). It never ends the party's window and runs no TurnStart/TurnEnd hooks
         /// (those stay at party-turn boundaries, §2.13.1). Hero icons are not spaced: <see cref="TimelineSpacing"/> keeps
         /// foes' turns apart for the player's sake, and a hero's own turn is the player's, so it races the foes unspaced.
         /// </summary>

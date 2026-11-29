@@ -2,7 +2,7 @@
     "name": "GridGame.App.Tests.EditMode",
     "rootNamespace": "GridGame.App.Tests",
     "references": [
-        "GridGame.Core",
+        "Convergence.Core",
         "GridGame.Meta",
         "GridGame.App",
         "UnityEngine.TestRunner",

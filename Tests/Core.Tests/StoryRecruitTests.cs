@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.Core.Bot;
-using GridGame.Core.Content;
+using Convergence.Core.Bot;
+using Convergence.Core.Content;
 using GridGame.Meta;
 using NUnit.Framework;
 

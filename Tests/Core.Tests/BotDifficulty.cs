@@ -1,5 +1,5 @@
 using System;
-using GridGame.Core.Battle;
+using Convergence.Core.Battle;
 
 namespace GridGame.Tests
 {

@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace GridGame.Core.Content
+namespace Convergence.Core.Content
 {
     /// <summary>
     /// Learnable-passive rewards (GG-T301, §25.6.4): a <see cref="ItemType.Tome"/> teaches one Passive or Reactive to a

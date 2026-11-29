@@ -1,9 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.Core;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
+using Convergence.Core;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
 using GridGame.Meta;
 using MindAttic.Media.Capture;
 using MindAttic.Media.Capture.Unity;
@@ -38,7 +38,7 @@ namespace GridGame.App
             var color = SupportColor(sa.Effect);
             if (sa.Effect == SupportEffect.Cast && !sup.IsHero) color = Palette.CastEnemy; // GG-T839: a foe supporter's spell echo reads as theirs
             // GG-T298: the float names the edge it brings ("+20% Crit", "Fireball", "Poisoned", "Pushback +0.5 s").
-            string what = GridGame.Core.Rules.SupportText.Short(App.Content, sa.Effect, sa.Amount, sa.AbilityId, sa.BuffId);
+            string what = Convergence.Core.Rules.SupportText.Short(App.Content, sa.Effect, sa.Amount, sa.AbilityId, sa.BuffId);
             Feed(what == null ? $"✦ {sup.Name}: {label}" : $"✦ {sup.Name}: {label} — {what}", color);
             App.Audio.Sfx(SupportCue(sup, sa.Effect), 0.7f, 1.2f);
             App.StartCoroutine(Tween.Pop(sv.Root, 1.12f, 0.18f));
@@ -87,7 +87,7 @@ namespace GridGame.App
         /// <summary>GG-T915: the supporter's own <c>SupportDef.Sfx</c> when its class sets one, else the effect's cue.</summary>
         private static string SupportCue(Unit sup, SupportEffect e)
         {
-            string own = GridGame.Core.Rules.PincerDetector.SupportOf(sup).Sfx;
+            string own = Convergence.Core.Rules.PincerDetector.SupportOf(sup).Sfx;
             return string.IsNullOrEmpty(own) ? SupportSfx(e) : own;
         }
 
@@ -125,7 +125,7 @@ namespace GridGame.App
         /// </summary>
         private IEnumerator ThrownAnim(Unit a, Unit t)
         {
-            var def = GridGame.Core.Rules.PincerDetector.SupportOf(a);
+            var def = Convergence.Core.Rules.PincerDetector.SupportOf(a);
             var c = SupportColor(SupportEffect.Volley);
             Vector2 from = ViewCenter(a), to = ViewCenter(t);
             App.Audio.Sfx(SupportCue(a, SupportEffect.Volley), 0.7f, 1.2f);

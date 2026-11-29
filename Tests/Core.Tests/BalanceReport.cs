@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using GridGame.Core.Battle;
-using GridGame.Core.Bot;
+using Convergence.Core.Battle;
+using Convergence.Core.Bot;
 using GridGame.Meta;
 using NUnit.Framework;
 using static GridGame.Tests.TestKit;
@@ -62,7 +62,7 @@ namespace GridGame.Tests
                     {
                         // GG-T276: a seeded Masterwork roll per campaign seed, stage and try. Unseeded, the forge rolled off the
                         // clock, so the same content gave a different ledger (1/4 vs 3/4 finished) every run.
-                        var camp = CampRoutine.Run(c, s, visit, new GridGame.Core.Rng(unchecked(seed * 100003 + si * 16 + attempt)));
+                        var camp = CampRoutine.Run(c, s, visit, new Convergence.Core.Rng(unchecked(seed * 100003 + si * 16 + attempt)));
                         // GG-T540: how often the routine reaches for the Blacksmith, not just what it paid him.
                         Add(visit, "#repairs", camp.Count(m => m.StartsWith("Repaired ")));
                         Add(visit, "#salvages", camp.Count(m => m.StartsWith("Salvaged ")));

@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 using Newtonsoft.Json;
 
 // dotnet run --project tools/world_check -- <draft.json> [<draft.json> ...]

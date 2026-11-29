@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>
     /// Commands as plain JSON and back (multiplayer-ready rule 6, GG-LAW-13): the seat, the hero id and the picked tiles,

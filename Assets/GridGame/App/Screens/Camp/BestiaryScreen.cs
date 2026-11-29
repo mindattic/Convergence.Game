@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
-using GridGame.Core.Rules;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
 using GridGame.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -168,7 +168,7 @@ namespace GridGame.App
                 var kit = Ui.KitTraits(C, d);
                 if (kit.Length > 0) GlossaryText.Create(kit, "kit-text gold", w);
                 // What it does standing in a pincer chain (GG-T307, §1.2.3): every foe has its own support, read at this tier.
-                GlossaryText.Create(GridGame.Core.Rules.SupportText.Describe(C, d.Support, named: true), "kit-text gold", w).name = "beast-support";
+                GlossaryText.Create(Convergence.Core.Rules.SupportText.Describe(C, d.Support, named: true), "kit-text gold", w).name = "beast-support";
                 // Its abilities as chips: hold one to read it whole (GG-T252).
                 var ids = d.Abilities.Concat(string.IsNullOrEmpty(d.ChargeAbility) ? Enumerable.Empty<string>() : new[] { d.ChargeAbility }).Distinct();
                 var chips = Ui.El("row", w);
@@ -186,8 +186,8 @@ namespace GridGame.App
                     Ui.Name(ab.Name, chip);
                     InspectCard.Attach(chip, b => InspectCard.Ability(b, ab), tap: true); // GG-T450: chips have no other tap
                 }
-                Ui.Para(GridGame.Core.Rules.EnemyPlanner.Describe(d.Targeting != Targeting.Auto ? d.Targeting : d.BaseStats.Intelligence >= 14 ? Targeting.Weakest : d.Tags.Contains("Sentient") ? Targeting.Threat : Targeting.Closest), w, "warn");
-                Ui.Para(GridGame.Core.Rules.EnemyPlanner.DescribeBrain(d.Brain), w);
+                Ui.Para(Convergence.Core.Rules.EnemyPlanner.Describe(d.Targeting != Targeting.Auto ? d.Targeting : d.BaseStats.Intelligence >= 14 ? Targeting.Weakest : d.Tags.Contains("Sentient") ? Targeting.Threat : Targeting.Closest), w, "warn");
+                Ui.Para(Convergence.Core.Rules.EnemyPlanner.DescribeBrain(d.Brain), w);
             }
             var hint = BestiaryKnowledge.Hint(e);
             if (hint != null) Ui.Para(hint, w, "dim").name = "beast-hint";

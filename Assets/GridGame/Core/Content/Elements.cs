@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace GridGame.Core.Content
+namespace Convergence.Core.Content
 {
     // ── There is always a way (GG-T371, BIBLE §3.3.1) ───────────────────────────────────────────────────────────────
     // Owner 2026-11-08: "always a way to defeat them (cast fire against ice, be able to buy a consumable with elemental

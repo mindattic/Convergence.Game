@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
-using GridGame.Core.Rules;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
 using GridGame.Meta;
 using NUnit.Framework;
 using static GridGame.Tests.TestKit;
@@ -267,7 +267,7 @@ namespace GridGame.Tests
 
             // Over many opens every tome a chest lists turns up.
             var table = Real.DropTables["chest_gilded"];
-            var rng = new GridGame.Core.Rng(5);
+            var rng = new Convergence.Core.Rng(5);
             var seen = new HashSet<string>();
             for (int i = 0; i < 400; i++) foreach (var id in Chests.Roll(Real, table, rng).Items.Keys) seen.Add(id);
             foreach (var e in table.Entries) Assert.That(seen, Does.Contain(e.Item));

@@ -1,4 +1,4 @@
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>A wandering hero for one battle (§25.11.2, GG-T342; was the GG-T236 captive): a hero class the player
     /// doesn't own who steps onto <see cref="Wave"/> and fights the monsters on its own. Rolled by the meta layer

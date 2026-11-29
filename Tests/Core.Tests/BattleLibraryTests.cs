@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using GridGame.Core;
-using GridGame.Core.Content;
-using GridGame.Core.World;
+using Convergence.Core;
+using Convergence.Core.Content;
+using Convergence.Core.World;
 using Newtonsoft.Json;
 using NUnit.Framework;
 using static GridGame.Tests.TestKit;
@@ -130,7 +130,7 @@ namespace GridGame.Tests
         {
             var b = Valid("t-unit");
             var e = b.Stage.Waves[0].Enemies[0];
-            e.X = GridGame.Core.Battle.BattleConfig.Cols;
+            e.X = Convergence.Core.Battle.BattleConfig.Cols;
             e.Y = 0;
             Assert.That(Load(b), Has.Some.Contains("is off the board"));
         }
@@ -149,8 +149,8 @@ namespace GridGame.Tests
         public void An_off_board_block_fails()
         {
             var b = Valid("t-block");
-            b.Stage.Blocks.Add(new Coord(0, GridGame.Core.Battle.BattleConfig.Rows));
-            Assert.That(Load(b), Has.Some.Contains($"block (0,{GridGame.Core.Battle.BattleConfig.Rows}) is off the board"));
+            b.Stage.Blocks.Add(new Coord(0, Convergence.Core.Battle.BattleConfig.Rows));
+            Assert.That(Load(b), Has.Some.Contains($"block (0,{Convergence.Core.Battle.BattleConfig.Rows}) is off the board"));
         }
 
         static LibraryBattle WithWaves(string id, int waves)

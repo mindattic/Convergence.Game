@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.Core;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
-using GridGame.Core.Rules;
+using Convergence.Core;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
 
 namespace GridGame.Meta
 {
@@ -18,7 +18,7 @@ namespace GridGame.Meta
         public bool Escaped;
         /// <summary>A voluntary pause-menu Retreat (FFIV-style partial loss, §22.2) — distinct from Defeat.</summary>
         public bool Retreated;
-        /// <summary>GG-T2070: the stage's scripted withdrawal ended it (<see cref="GridGame.Core.Content.WithdrawDef"/>): no
+        /// <summary>GG-T2070: the stage's scripted withdrawal ended it (<see cref="Convergence.Core.Content.WithdrawDef"/>): no
         /// defeat and no costs, the story goes on; <see cref="WithdrawLine"/> is the party's line to the Commander.</summary>
         public bool Withdrawn;
         public string WithdrawLine;

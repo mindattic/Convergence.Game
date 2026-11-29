@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Rules
+namespace Convergence.Core.Rules
 {
     /// <summary>The skill hexagon at runtime (GG-T1023, docs/design/skill-hexagon/PLAN.md): lattice adjacency, the
     /// frontier a hero can take next, the cheapest route to a node, the SP a route costs and the stats a hero's owned

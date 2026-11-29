@@ -1,5 +1,5 @@
 using System.Linq;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 using GridGame.Meta;
 using NUnit.Framework;
 
@@ -111,10 +111,10 @@ namespace GridGame.Tests
         public void The_blacksmith_opens_with_only_repair_until_the_alchemist_joins()
         {
             var s = Fresh();
-            DialogueRunner.ApplyEffect(TestKit.Real, s, new GridGame.Core.Content.DialogueEffect { Type = GridGame.Core.Content.DialogueEffectType.JoinNpc, Id = CampNpcs.Blacksmith });
+            DialogueRunner.ApplyEffect(TestKit.Real, s, new Convergence.Core.Content.DialogueEffect { Type = Convergence.Core.Content.DialogueEffectType.JoinNpc, Id = CampNpcs.Blacksmith });
             Assert.That(CampUnlocks.NpcOpen(s, CampNpcs.Blacksmith), Is.True);
             Assert.That(CampUnlocks.SmithWorkshopOpen(s), Is.False, "Forge/Upgrade/Salvage wait");
-            DialogueRunner.ApplyEffect(TestKit.Real, s, new GridGame.Core.Content.DialogueEffect { Type = GridGame.Core.Content.DialogueEffectType.JoinNpc, Id = CampNpcs.Alchemist });
+            DialogueRunner.ApplyEffect(TestKit.Real, s, new Convergence.Core.Content.DialogueEffect { Type = Convergence.Core.Content.DialogueEffectType.JoinNpc, Id = CampNpcs.Alchemist });
             Assert.That(CampUnlocks.SmithWorkshopOpen(s), Is.True);
             Assert.That(CampUnlocks.SmithWorkshopOpen(new SaveData { TestMode = true }), Is.True);
             Assert.That(CampUnlocks.SmithWorkshopOpen(new SaveData { NewGamePlus = 1 }), Is.True);

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using GridGame.Core.Battle;
+using Convergence.Core.Battle;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 using Newtonsoft.Json.Linq;
@@ -41,7 +41,7 @@ namespace GridGame.Meta
             public const string Difficulty = "difficulty";
             /// <summary>Settings → Text size (GG-T495): 100, 115 or 130 (percent).</summary>
             public const string TextScale = "textScale";
-            /// <summary>The turn mode (§2.13, GG-T773): a <see cref="GridGame.Core.Battle.TurnMode"/> name, default PartyWindow.</summary>
+            /// <summary>The turn mode (§2.13, GG-T773): a <see cref="Convergence.Core.Battle.TurnMode"/> name, default PartyWindow.</summary>
             public const string TurnMode = "turnMode";
             /// <summary>Graphics and Sound (GG-T1221): see the matching <see cref="SettingsSave"/> fields.</summary>
             public const string QualityLevel = "qualityLevel";

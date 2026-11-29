@@ -102,13 +102,13 @@ namespace GridGame.App
         public static bool Active => lesson != null;
 
         /// <summary>A lesson image's Resources key: "Tutorial/hub-shop" reads Tutorial/hub-shop-00 (the asset naming rule,
-        /// <see cref="GridGame.Core.Content.AssetNames"/>, GG-T561).</summary>
+        /// <see cref="Convergence.Core.Content.AssetNames"/>, GG-T561).</summary>
         internal static string ImageKey(string image)
         {
             if (string.IsNullOrEmpty(image)) return image;
             int slash = image.LastIndexOf('/');
-            return slash < 0 ? GridGame.Core.Content.AssetNames.Of(image)
-                : GridGame.Core.Content.AssetNames.Path(image.Substring(0, slash), image.Substring(slash + 1));
+            return slash < 0 ? Convergence.Core.Content.AssetNames.Of(image)
+                : Convergence.Core.Content.AssetNames.Path(image.Substring(0, slash), image.Substring(slash + 1));
         }
         /// <summary>The marks are up (past the popup): input outside the box is refused.</summary>
         public static bool InSteps => lesson != null && stepIndex >= 0;

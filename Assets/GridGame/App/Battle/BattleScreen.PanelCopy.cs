@@ -1,4 +1,4 @@
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
 namespace GridGame.App
 {

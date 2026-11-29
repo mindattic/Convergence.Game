@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using GridGame.Core;
-using GridGame.Core.Battle;
-using GridGame.Core.Bot;
-using GridGame.Core.Content;
+using Convergence.Core;
+using Convergence.Core.Battle;
+using Convergence.Core.Bot;
+using Convergence.Core.Content;
 using NUnit.Framework;
 using static GridGame.Tests.TestKit;
 
@@ -74,7 +74,7 @@ namespace GridGame.Tests
                 Assert.That(TurnRules.HasActed(s, h), Is.EqualTo(h.ActedThisWindow), $"HasActed {h.Id}");
             }
             var use = new UseSlotCommand { HeroId = -1, Slot = 0 };
-            Assert.That(BattleEngine.CommandTicks(s, use), Is.EqualTo(Math.Max(1, GridGame.Core.Rules.Formulas.SecondsToTicks(BattleConfig.HeroActionSeconds))), "CommandTicks use");
+            Assert.That(BattleEngine.CommandTicks(s, use), Is.EqualTo(Math.Max(1, Convergence.Core.Rules.Formulas.SecondsToTicks(BattleConfig.HeroActionSeconds))), "CommandTicks use");
             Assert.That(BattleEngine.CommandTicks(s, new ShieldCommand()), Is.EqualTo(0), "CommandTicks guard");
         }
 

@@ -5,7 +5,7 @@ using System.IO.Compression;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 using Newtonsoft.Json;
 
 namespace GridGame.Meta

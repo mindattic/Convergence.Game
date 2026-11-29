@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Bot
+namespace Convergence.Core.Bot
 {
     /// <summary>
     /// A stand-in for what a player does at camp between battles, expressed against plain callbacks so

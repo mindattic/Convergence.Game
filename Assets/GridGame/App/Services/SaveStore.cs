@@ -49,7 +49,7 @@ namespace GridGame.App
         /// GG-T482: when the slot file is missing or unreadable (a write cut off by a dead battery, a corrupted flash
         /// block) the rolling backup — the save one write earlier — is loaded instead and put back as the slot file, so
         /// the next write can't rotate the bad file into the backup. The bad file is kept as slotN.json.corrupt.</summary>
-        public SaveData Load(int slot, GridGame.Core.Content.ContentDb content = null)
+        public SaveData Load(int slot, Convergence.Core.Content.ContentDb content = null)
         {
             var p = PathFor(slot);
             var bak = BackupPathFor(slot);
@@ -79,7 +79,7 @@ namespace GridGame.App
             return restored;
         }
 
-        private SaveData TryRead(string path, int slot, GridGame.Core.Content.ContentDb content, out string error, out bool keepFiles)
+        private SaveData TryRead(string path, int slot, Convergence.Core.Content.ContentDb content, out string error, out bool keepFiles)
         {
             error = null;
             keepFiles = false;

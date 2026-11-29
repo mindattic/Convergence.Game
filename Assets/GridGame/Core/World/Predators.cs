@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace GridGame.Core.World
+namespace Convergence.Core.World
 {
     /// <summary>A predator family that can join a hunt in a region (BIBLE 28.5).</summary>
     public readonly struct PredatorFamily

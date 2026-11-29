@@ -1,7 +1,7 @@
 using System;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>
     /// Swipe Boon (§7, GG-T866, the Thief's skill): lifts one boon off an adjacent foe and wears it, with the time it had

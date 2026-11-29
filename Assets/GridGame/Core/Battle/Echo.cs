@@ -1,8 +1,8 @@
 using System;
-using GridGame.Core.Content;
-using GridGame.Core.Rules;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>
     /// Echo (GG-T388): the move no other hero had — copying an ability. An Echo picks one unit and repeats the last Active

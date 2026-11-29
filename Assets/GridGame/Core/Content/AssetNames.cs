@@ -1,7 +1,7 @@
 using System;
 using System.Text;
 
-namespace GridGame.Core.Content
+namespace Convergence.Core.Content
 {
     /// <summary>
     /// The one asset file-naming rule (GG-T561, owner 2026-11-21: "all assets (png, ogg, w/e) should follow this naming

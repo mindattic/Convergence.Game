@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace GridGame.Core.Content
+namespace Convergence.Core.Content
 {
     /// <summary>All loaded content, indexed by id. Immutable after load.</summary>
     public sealed class ContentDb

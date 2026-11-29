@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace GridGame.Core.Content
+namespace Convergence.Core.Content
 {
     /// <summary>How hard an effect lands (POL-E5): scales particle count, size, screen shake and hit-stop.</summary>
     public enum VfxTier { Minor, Major, Ultimate }

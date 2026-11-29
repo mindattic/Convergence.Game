@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 using GridGame.Meta;
 using NUnit.Framework;
 using static GridGame.Tests.TestKit;
@@ -93,7 +93,7 @@ namespace GridGame.Tests
             var c = Real;
             var s = Progression.NewGame(c, "Late");
             s.HighestClearedStage = c.CampaignStages().Count - 1; // every family in the campaign is reached
-            foreach (var h in s.Roster) h.TotalXp = GridGame.Core.Rules.Formulas.TotalXpForLevel(10);
+            foreach (var h in s.Roster) h.TotalXp = Convergence.Core.Rules.Formulas.TotalXpForLevel(10);
             var st = Crucible.Generate(c, s, 4242);
             var used = new List<string>();
             for (int i = 0; i < st.Waves.Count; i++)

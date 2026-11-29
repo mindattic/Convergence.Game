@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>Combo ranks (§1.2.8, GG-T849), Devil May Cry style. None = no combo running.</summary>
     public enum ComboRank { None, D, C, B, A, S, SS, SSS }

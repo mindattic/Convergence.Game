@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     /// <summary>
     /// GG-T1938: the pause menu's Developer cheats (<see cref="DevCheatCommand"/>), resolved through the same choke-points

@@ -1,6 +1,6 @@
 using System.Collections;
 using System.Linq;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 using GridGame.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -128,7 +128,7 @@ namespace GridGame.App
 
             var pitch = Ui.Para($"\"{m.Pitch}\"", sh, "dim");
             pitch.style.flexShrink = 0; pitch.style.minWidth = 0; pitch.style.whiteSpace = WhiteSpace.Normal; // GG-T1897: the full quote wraps to its height, never cut off
-            GlossaryText.Create(GridGame.Core.Rules.SupportText.Describe(C, def.Support), "kit-text gold", sh); // GG-T298
+            GlossaryText.Create(Convergence.Core.Rules.SupportText.Describe(C, def.Support), "kit-text gold", sh); // GG-T298
             int adj = Mercenaries.HaggleAdjust(S, m.Class);
             if (adj != 0) Ui.Caption(adj < 0 ? $"Haggled down {-adj}%" : $"Price up {adj}%", sh, adj < 0 ? "gold" : "bad");
             if (Mercenaries.Walked(S, m.Class)) { Ui.Para("Walked off. Back after the next battle.", sh, "bad"); return; }

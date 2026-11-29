@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace GridGame.Core.World
+namespace Convergence.Core.World
 {
     /// <summary>The backdrop layer a battle draws over its scene for the weather it was fought in (BIBLE 28).</summary>
     public enum BattleOverlay { None, Rain, Snow, Mist, FogBank, Storm }

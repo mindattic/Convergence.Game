@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Battle
+namespace Convergence.Core.Battle
 {
     public sealed class BuffInstance
     {
@@ -95,15 +95,15 @@ namespace GridGame.Core.Battle
         public List<BuffInstance> Buffs = new List<BuffInstance>();
         public Dictionary<string, int> Cooldowns = new Dictionary<string, int>();
         /// <summary>Passive/Reactive ability ids this hero learned (skill-tree nodes, rewards), from <see cref="HeroSpec.Passives"/>
-        /// (GG-T296). One of the trigger sources (<see cref="GridGame.Core.Rules.Triggers.Sources"/>).</summary>
+        /// (GG-T296). One of the trigger sources (<see cref="Convergence.Core.Rules.Triggers.Sources"/>).</summary>
         public List<string> Passives = new List<string>();
         /// <summary>Trigger ability id → own turns before it may fire again (<see cref="TriggerDef.Cooldown"/>).</summary>
         public Dictionary<string, int> TriggerCooldowns = new Dictionary<string, int>();
         public List<AbilitySlot> Bar = new List<AbilitySlot>();
         public int UnlockedSlots = 2;
-        /// <summary>GG-T1917: the hero's own arrangement of its Abilities sheet (<see cref="GridGame.Core.Rules.ActionTree.For"/>),
+        /// <summary>GG-T1917: the hero's own arrangement of its Abilities sheet (<see cref="Convergence.Core.Rules.ActionTree.For"/>),
         /// or null for the default tree. Never mutated in battle, so Clone()'s shallow copy may share it.</summary>
-        public GridGame.Core.Rules.ActionLayout Layout;
+        public Convergence.Core.Rules.ActionLayout Layout;
 
         // Equipment (heroes)
         public string WeaponId;
@@ -391,7 +391,7 @@ namespace GridGame.Core.Battle
         /// <summary>Evasion points from equipped gear (GG-T297), summed at spawn; a broken piece takes its share back out.</summary>
         public float GearEvasion;
 
-        /// <summary>Evasion points from gear and buffs (GG-T297); <see cref="GridGame.Core.Rules.Formulas.Evasion"/> adds AGI/Luck and caps it.</summary>
+        /// <summary>Evasion points from gear and buffs (GG-T297); <see cref="Convergence.Core.Rules.Formulas.Evasion"/> adds AGI/Luck and caps it.</summary>
         public float EvasionBonus
         {
             get { float e = GearEvasion; foreach (var b in Buffs) e += b.Def.EvasionBonus; return e; }

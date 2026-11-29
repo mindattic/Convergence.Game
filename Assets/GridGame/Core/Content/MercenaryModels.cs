@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 
-namespace GridGame.Core.Content
+namespace Convergence.Core.Content
 {
     /// <summary>How a mercenary takes being haggled with (mercenaries.json, GG-T233).</summary>
     public enum MercTemperament { Easygoing, Fair, Greedy }

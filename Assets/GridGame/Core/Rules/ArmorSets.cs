@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using GridGame.Core.Content;
+using Convergence.Core.Content;
 
-namespace GridGame.Core.Rules
+namespace Convergence.Core.Rules
 {
     /// <summary>How far a hero is into one named armor set (GG-T182): pieces worn out of five, and which bonus tiers
     /// that switches on.</summary>

@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace GridGame.Core.Content
+namespace Convergence.Core.Content
 {
     /// <summary>What an optional side quest asks for (§22.11, GG-T237) — only things the save already tracks. GG-T434 added
     /// <see cref="DefeatFamily"/>, <see cref="Recruit"/>, <see cref="ReachLevel"/> and <see cref="LearnSkill"/>.</summary>

@@ -8,10 +8,10 @@ using System.Linq;
 using System.Net;
 using System.Text;
 using System.Threading;
-using GridGame.Core;
-using GridGame.Core.Battle;
-using GridGame.Core.Content;
-using GridGame.Core.World;
+using Convergence.Core;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
+using Convergence.Core.World;
 using GridGame.Meta;
 using Newtonsoft.Json;
 using UnityEngine;
@@ -188,7 +188,7 @@ namespace GridGame.App.Automation
                 case "suggest":
                 {
                     if (!(app.Router.Current is BattleScreen sb2)) return new { error = "not in battle" };
-                    var cmd = new GridGame.Core.Bot.HeroBot(5).BestMove(sb2.State);
+                    var cmd = new Convergence.Core.Bot.HeroBot(5).BestMove(sb2.State);
                     if (cmd == null) return new { error = "no move" };
                     var pv = BattleEngine.PreviewMove(sb2.State, cmd.HeroId, cmd.Path);
                     var hero = sb2.State.UnitById(cmd.HeroId);
