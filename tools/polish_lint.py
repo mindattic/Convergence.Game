@@ -293,6 +293,10 @@ KIT_SPACE = re.compile(r"\bstyle\.(?:margin|padding)\w*\s*=(?!=)")
 # Screens/ classes that are dev/test-only, never reached by a player (GG-T2186): a raw diagnostic grid has no reason
 # to adopt the player-facing menu kit (BIBLE 26.7). Real player screens, however custom-looking, stay measured.
 KIT_SKIP_SCREENS = {"BreedGalleryScreen"}
+# POL-K4 only (GG-T2186): real player screens whose own custom controls (a slider, a wrapping swatch/tile grid) need
+# layout math no kit role provides -- Unity UI Toolkit has no CSS gap, so a grid's even gutters and a slider's track/
+# tick positions are necessarily inline margin/padding, not ad-hoc screen spacing the rule is meant to catch.
+KIT_K4_ALLOW_CUSTOM_WIDGETS = {"WindowEditorScreen"}
 
 
 def kit_hits():
@@ -329,6 +333,8 @@ def kit_hits():
             if not iconed:
                 add("POL-K3", m.start(), re.sub(r"\s+", " ", m.group(2)) + " without KindIcon")
         for m in KIT_SPACE.finditer(text):
+            if span(m.start())[0] in KIT_K4_ALLOW_CUSTOM_WIDGETS:
+                continue
             add("POL-K4", m.start(), "inline " + text[m.start() + 6:m.end() - 1].strip())
     return hits, screens
 
