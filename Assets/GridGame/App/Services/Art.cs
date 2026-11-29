@@ -650,6 +650,27 @@ namespace GridGame.App
             return t;
         }
 
+        private static Texture2D stepMinus, stepPlus;
+
+        /// <summary>A stepper's − or + glyph, drawn once in white (tinted by whatever reads it): the kit has no minus/plus
+        /// icon of its own (GG-T407, WindowEditorScreen's sliders; reused by any other +/- stepper, e.g. DiamondStoreScreen).</summary>
+        public static Texture2D StepGlyph(bool plus)
+        {
+            if (plus ? stepPlus != null : stepMinus != null) return plus ? stepPlus : stepMinus;
+            const int n = 64, half = 6;
+            var t = new Texture2D(n, n, TextureFormat.RGBA32, false) { name = plus ? "step-plus" : "step-minus", wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.DontSave };
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    bool bar = Mathf.Abs(y - n / 2) < half && x >= 12 && x < n - 12;
+                    bool stem = plus && Mathf.Abs(x - n / 2) < half && y >= 12 && y < n - 12;
+                    t.SetPixel(x, y, bar || stem ? Color.white : Color.clear);
+                }
+            t.Apply();
+            if (plus) stepPlus = t; else stepMinus = t;
+            return t;
+        }
+
         // ── Menu themes (owner 2026-10-11: "make multiple Themes ... updated in Settings and remembers it"; GG-T407:
         // "make the gradient totally editable ... many different themes to choose from") ─────────────────────────────
         // A theme is data now: Resources/UI/themes.json presets plus the profile's own (SettingsSave.CustomThemes), baked
