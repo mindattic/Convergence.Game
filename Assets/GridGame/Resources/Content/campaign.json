@@ -3,11 +3,11 @@
     "Title": "Tithe Day",
     "Backdrop": "greenvalley",
     "Pages": [
-      { "Name": "the fallen Halcyon world", "Backdrop": "cityruins" },
-      { "Name": "the Somnolith", "Backdrop": "morrowsshadow" },
-      { "Name": "the forgetting", "Backdrop": "still" },
-      { "Name": "the heroes", "Backdrop": "greenvalley" },
-      { "Name": "the Commander wakes", "Backdrop": "still" }
+      { "Name": "the Somnolith coming down", "Backdrop": "morrowsshadow" },
+      { "Name": "a world on its mana", "Backdrop": "greenvalley2" },
+      { "Name": "Halcyon stops it and falls", "Backdrop": "cityruins" },
+      { "Name": "the sleeper laid down", "Backdrop": "still" },
+      { "Name": "the Commander wakes with the plan", "Backdrop": "greenvalley" }
     ]
   },
   "Ending": {

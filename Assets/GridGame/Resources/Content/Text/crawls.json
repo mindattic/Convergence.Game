@@ -219,16 +219,16 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:7c32aabf866c42ff2bc30093788cb5f9ae1541e1842ff7507e8eeccf8e90bd0c",
+      "hash": "sha256:08c1968b1176eb96acff7a751d1157c83d6e17016628350319377ebf0fb54372",
       "about": [
-        "place-cityruins"
+        "place-morrowsshadow"
       ],
       "speakers": [],
       "payload": {
         "title": "Tithe Day",
         "paragraphs": [
-          "Once there was Halcyon. Its towers burned with light, its Arks rode the tides, and in every hand an orb held a little of the sky.",
-          "Halcyon fell in a single night, twelve hundred years ago. The tides rose higher than its towers, its lights went out, and by dawn most of its people were gone."
+          "For ten thousand years the Somnolith has circled the world, a crusted stone beside the Moon with light leaking from its cracks.",
+          "Now it is coming down. No one knows whether it comes to end the world or to save it."
         ]
       }
     },
@@ -238,16 +238,16 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:1e812d7f2ee783e9a4c7f0a262d640248396954ade6c1059c59dca9a6fbf3dfa",
+      "hash": "sha256:a9a79fd77f6171c2af8ecfd3e14f1b19e30c52716e8e969b24477c9728378898",
       "about": [
-        "place-morrowsshadow"
+        "place-greenvalley2"
       ],
       "speakers": [],
       "payload": {
         "title": "Tithe Day",
         "paragraphs": [
-          "Above the world, beside the Moon, hangs the Somnolith: a vast crusted stone, bristling with crystal, with a faint light leaking out between the cracks. It is not a moon.",
-          "The Moon never changes. The Somnolith does. Every year it fills a little more of the sky, and every year the Choir has to sing a little harder to keep it asleep."
+          "Its mana lights the lamps, turns the mills and beats in every living heart. This age lives on the power of the thing about to fall on it.",
+          "Every lamp that burns pulls it a little closer."
         ]
       }
     },
@@ -257,17 +257,16 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:51b1320a4bf9ab3dbed90554d3ded6c55b3427e7e7a1eba9ab15f7cb86fe13e9",
+      "hash": "sha256:f48fde6bf36349d9b81d7638bfd1a8d1f93fdec4348dce1c48bb548a5ed798e1",
       "about": [
-        "place-still"
+        "place-cityruins"
       ],
       "speakers": [],
       "payload": {
         "title": "Tithe Day",
         "paragraphs": [
-          "The song is the Lullaby, and it is paid for. Once a year the Choir's white collectors come for the tithe: a share of the colour, the mana, the life in every person.",
-          "Those tithed too hard come back white and empty, and walk behind the caravans. People call them the Hollow.",
-          "Twelve hundred years of tithes and hymns, and the world forgot what Halcyon was, and why it fell. The Choir has never wanted it remembered."
+          "It came once before. Halcyon, the greatest empire the world has known, stopped it in the sky and left it there.",
+          "Within a lifetime Halcyon was gone. Its people knew the sky would not hold forever."
         ]
       }
     },
@@ -277,17 +276,16 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:a0fa266b9985b537eb85e72cf4f85064f7176d1f0a79b6c0797417b55489ada5",
+      "hash": "sha256:c19bc2bf3a0fec6437f475511b870250e37273e3893306cc7f1db92fed9165d3",
       "about": [
-        "place-greenvalley"
+        "place-still"
       ],
       "speakers": [],
       "payload": {
         "title": "Tithe Day",
         "paragraphs": [
-          "Today is tithe day in Saltmoss, on the Tithe Moors. The white caravan waits in the square, and the Captain's militia keep the queue straight.",
-          "A handful of ordinary people have decided they will not stand in it. They have nothing left to give and nowhere to run to. They do not know they are heroes yet.",
-          "They only know they are going to steal that caravan."
+          "On the night it fell, Halcyon laid one of its commanders down to sleep, to wake when the Somnolith came back.",
+          "No army. No heir. One sleeper, and a plan."
         ]
       }
     },
@@ -297,17 +295,17 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:e57bef1922e9b1b4f5b3d8b1c977fdc38e3e66dfa79a176fe48b13c166daaaad",
+      "hash": "sha256:e2c6a08301637eecd0ca82818aaa6403ae9bd8d9444fe466028342d8fb02cc41",
       "about": [
-        "place-still"
+        "place-greenvalley"
       ],
       "speakers": [],
       "payload": {
         "title": "Tithe Day",
         "paragraphs": [
-          "Far from Saltmoss, in a cold tank in the Still, the tithe runs through someone who died the night Halcyon fell.",
-          "A heart starts. Eyes open on white walls and cyan light, and nothing is familiar but the weight of an orb in an empty hand.",
-          "Wake up, {commander}. You are twelve hundred years late, and by dawn you will be standing in Saltmoss, beside a caravan that is about to be stolen."
+          "Ten thousand years later, on a grey moor, a tank cracks open, and Halcyon's dead machines remember their own.",
+          "Wake up, {commander}. Your memory is in pieces, but the plan is whole, and only you know it: gather the warriors of this age, wake what Halcyon left behind, and bring everyone to one place at one hour.",
+          "What happens then is yours alone to know."
         ]
       }
     },
