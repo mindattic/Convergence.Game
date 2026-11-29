@@ -582,10 +582,49 @@ namespace Convergence.App
         public const string ThrowawayProfile = "Throwaway";
 
         /// <summary>
+        /// GG-T2248: on Windows, copies the old product's data folder and Developer PlayerPrefs (registry, read with reg.exe
+        /// since PlayerPrefs only sees the current product) into this product's, once, when productName has changed
+        /// (<see cref="ProductRenameMigration"/>). The old folder and registry key are left as they were.
+        /// </summary>
+        private static void MigrateProductRename()
+        {
+            if (Application.platform != RuntimePlatform.WindowsPlayer && Application.platform != RuntimePlatform.WindowsEditor) return;
+            try
+            {
+                var m = ProductRenameMigration.Run(Application.persistentDataPath);
+                if (!m.Ran) return;
+                Debug.Log($"[Profiles] copied {m.Copied.Count} files from {m.From}, kept {m.Skipped.Count} already here; the old folder is untouched (GG-T2248)");
+                string oldKey = $@"HKCU\Software\{Application.companyName}\{ProductRenameMigration.OldProductName}";
+                foreach (var key in Dev.DevOptions.PrefKeys)
+                {
+                    if (PlayerPrefs.HasKey(key)) continue;
+                    var value = ProductRenameMigration.ParseRegDword(RegQuery(oldKey, ProductRenameMigration.PrefValueName(key)));
+                    if (value == null) continue;
+                    PlayerPrefs.SetInt(key, value.Value);
+                    Debug.Log($"[Profiles] PlayerPrefs {key} = {value.Value} copied from {oldKey}");
+                }
+                PlayerPrefs.Save();
+            }
+            catch (Exception e) { Debug.LogError("[Profiles] product-rename migration failed (the old folder is untouched): " + e.Message); }
+        }
+
+        private static string RegQuery(string key, string valueName)
+        {
+            var info = new System.Diagnostics.ProcessStartInfo("reg", $"query \"{key}\" /v \"{valueName}\"")
+            {
+                UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true, CreateNoWindow = true,
+            };
+            using var p = System.Diagnostics.Process.Start(info);
+            string output = p.StandardOutput.ReadToEnd();
+            p.WaitForExit(5000);
+            return output;
+        }
+
+        /// <summary>
         /// Picks the Profiles folder and the profile, then points <see cref="Saves"/> at that profile's slots:
         /// `-saveRoot DIR` (harness/tests) keeps everything under DIR/Profiles; Unity.Shared's `-profiles-root DIR` /
         /// MINDATTIC_PROFILES_ROOT name the folder outright; `-demo` / `-testmode` use a throwaway folder under the
-        /// temp cache. Only the real folder (persistentDataPath/Profiles) gets the one-time legacy migration.
+        /// temp cache. Only the real folder (persistentDataPath/Profiles) gets the one-time legacy and product-rename migrations.
         /// `-profile NAME` selects (or creates) that profile; otherwise the last one used.
         /// </summary>
         private void OpenProfiles()
@@ -604,6 +643,7 @@ namespace Convergence.App
             }
             else
             {
+                MigrateProductRename();
                 // GG-T566: UseDataPath honours the -profiles-root / MINDATTIC_PROFILES_ROOT override itself; a release build
                 // without -enableDebugOptions pins the real folder instead.
                 store = CommandLine.DebugOptionsAllowed

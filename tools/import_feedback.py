@@ -18,7 +18,10 @@ import argparse, json, os, shutil, subprocess, sys
 PARENT = "GG-T1937"
 REPO = "GridGame.Unity"
 ATTACH_ROOT = r"D:\Projects\MindAttic\MindAttic.Tickets\data\attachments"
-DEFAULT_DIR = os.path.join(os.path.expanduser("~"), "AppData", "LocalLow", "MindAttic", "GridGame", "feedback")
+# The Windows player's data folder follows productName; GridGame is the name before Convergence (GG-T2248).
+_LOCALLOW = os.path.join(os.path.expanduser("~"), "AppData", "LocalLow", "MindAttic")
+DEFAULT_DIR = next((d for d in (os.path.join(_LOCALLOW, p, "feedback") for p in ("Convergence", "GridGame")) if os.path.isdir(d)),
+                   os.path.join(_LOCALLOW, "Convergence", "feedback"))
 MARK = "imported.txt"
 
 

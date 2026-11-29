@@ -38,11 +38,14 @@ package) and iOS (the app sandbox, keyed by bundle id) the data location does no
 lose nothing either way. A colon is also a poor fit for `productName`: Windows forbids it in folder names and Unity uses
 `productName` for the LocalLow folder, so the full title could never be the value there; it would be "Convergence".
 
-When the codename overhaul renames `productName` (and the Windows build output), it must move
-`LocalLow\MindAttic\GridGame` to the new folder (or copy it on first launch when the new one is empty), copy the
-`HKCU\Software\MindAttic\GridGame` registry values, and update the paths in `tools/import_feedback.py`, AGENTS.md,
-docs/FRESH_PLAYER_RUN.md and docs/RELEASE_SCOPE.md. The Android package id and iOS bundle id must stay as they are, or
-the stores treat it as a different app and phone saves are lost.
+The copy is in place for when the codename overhaul renames `productName` (GG-T2249): on the first Windows launch under
+the new name, `ProductRenameMigration` (Meta, called from `GameApp.OpenProfiles`, GG-T2248) copies the four folders from
+`LocalLow\MindAttic\GridGame` when the new folder has no profiles (Profiles through a staging folder, each file checked;
+files already in the new folder kept; the old folder never changed), copies the dev-options prefs from
+`HKCU\Software\MindAttic\GridGame`, logs what it copied and writes `migrated-from-GridGame.txt` so it runs once.
+`tools/import_feedback.py` reads `LocalLow\MindAttic\Convergence\feedback`, falling back to the GridGame folder. The rename
+still has to update the paths in AGENTS.md, docs/FRESH_PLAYER_RUN.md and docs/RELEASE_SCOPE.md. The Android package id
+and iOS bundle id must stay as they are, or the stores treat it as a different app and phone saves are lost.
 
 ## Android (Google Play)
 

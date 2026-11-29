@@ -17,7 +17,7 @@ namespace Convergence.App.Dev
     /// </summary>
     public static class PerfStats
     {
-        private const string HudKey = "gridgame.dev.perfhud";
+        internal const string HudKey = "gridgame.dev.perfhud";
         /// <summary>The longest window the perf route keeps (ten minutes at 60 fps).</summary>
         private const int WindowCap = 36000;
         private const float HudRefreshSeconds = 0.25f;
