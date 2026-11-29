@@ -16,6 +16,34 @@ What still stands between these builds and the stores: [release/StoreReadiness.m
 `-Platform` and `-Target` are the same switch. Add `-SkipProse` to build with the committed story text instead of
 pulling the latest from Prose first.
 
+## Product name (GG-T2195)
+
+The shipping title is **Convergence: Fall of Somnolith** ("Convergence" is the series name). "GridGame" is the internal
+codename, and for now it is still Unity's `productName`. Where each name shows:
+
+| Where | Shows | Set by |
+|---|---|---|
+| Store name field (Play, App Store) | Convergence: Fall of Somnolith (30, the limit) | entered by hand from [STORE_LISTING.md](STORE_LISTING.md) |
+| Title screen, credits, About | CONVERGENCE wordmark over "Fall of Somnolith"; the full title in credits and About | `GameApp.Series` / `Subtitle` / `Title` |
+| Android launcher label | Convergence | `GridGameBuild.ApplyAndroidLabel` rewrites `app_name` in the generated Gradle project |
+| iOS home-screen name | Convergence | `ICloudEntitlements.SetDisplayName` writes `CFBundleDisplayName` into the exported Info.plist |
+| Windows window title, WebGL page title | GridGame | `productName` (dev/test targets only) |
+| Windows exe, `.aab`/`.apk` file names | GridGame | the build paths above, not `productName` |
+
+Why `productName` was not changed: on Windows it is half of the data folder and the PlayerPrefs key
+(`%USERPROFILE%\AppData\LocalLow\MindAttic\GridGame` holds `Profiles/`, `Telemetry/`, `Diagnostics/`, `feedback/`;
+`HKCU\Software\MindAttic\GridGame` holds the dev-options prefs), and the harness tools read that path. Renaming it would
+orphan every Windows save and break those tools. On Android (`/Android/data/com.mindattic.gridgame/files`, prefs keyed by
+package) and iOS (the app sandbox, keyed by bundle id) the data location does not depend on `productName`, so the phones
+lose nothing either way. A colon is also a poor fit for `productName`: Windows forbids it in folder names and Unity uses
+`productName` for the LocalLow folder, so the full title could never be the value there; it would be "Convergence".
+
+When the codename overhaul renames `productName` (and the Windows build output), it must move
+`LocalLow\MindAttic\GridGame` to the new folder (or copy it on first launch when the new one is empty), copy the
+`HKCU\Software\MindAttic\GridGame` registry values, and update the paths in `tools/import_feedback.py`, AGENTS.md,
+docs/FRESH_PLAYER_RUN.md and docs/RELEASE_SCOPE.md. The Android package id and iOS bundle id must stay as they are, or
+the stores treat it as a different app and phone saves are lost.
+
 ## Android (Google Play)
 
 **What the bundle is.** Package `com.mindattic.gridgame`, min SDK 31 (Android 12; the dev APK stays at 26), target SDK = the highest

@@ -17,10 +17,13 @@ namespace GridGame.App
     /// </summary>
     public sealed class GameApp : MonoBehaviour
     {
-        /// <summary>GG-T694: the game's one current display name — title screen, credits and ProjectSettings'
-        /// productName are meant to agree; a bare placeholder until the owner picks a real one, so the next
-        /// rename is a one-line change here (plus ProjectSettings, which Unity can't read this from).</summary>
-        public const string Title = "GridGame";
+        /// <summary>GG-T2195: the shipping title is the series name plus this entry's subtitle. The title screen,
+        /// credits and About read these; the Android launcher label and iOS home-screen name use <see cref="Series"/>
+        /// (set at build time, docs/RELEASE_BUILD.md "Product name"). ProjectSettings' productName stays "GridGame"
+        /// for now: on Windows it names the save folder and PlayerPrefs key.</summary>
+        public const string Series = "Convergence";
+        public const string Subtitle = "Fall of Somnolith";
+        public const string Title = Series + ": " + Subtitle;
 
         /// <summary>The minimum stage: every screen is laid out to fit at least this (19.5:9 portrait).</summary>
         public const int DesignWidth = 1170;

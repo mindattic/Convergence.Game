@@ -1,4 +1,5 @@
 using System.IO;
+using System.Security;
 using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEditor.Android;
@@ -14,7 +15,11 @@ namespace GridGame.EditorTools
     {
         public int callbackOrder => 0;
 
-        public void OnPostGenerateGradleAndroidProject(string path) => GridGameBuild.ApplyAndroidSplash(path);
+        public void OnPostGenerateGradleAndroidProject(string path)
+        {
+            GridGameBuild.ApplyAndroidSplash(path);
+            GridGameBuild.ApplyAndroidLabel(path);
+        }
     }
 
     public static partial class GridGameBuild
@@ -51,6 +56,23 @@ namespace GridGame.EditorTools
                 Debug.LogWarning("[Build] android splash: no staticSplashScreenBackgroundColor in " + colors);
 
             Debug.Log("[Build] android splash: icon " + SplashIconName + ", background " + hex + " (GG-T1519)");
+        }
+
+        /// <summary>
+        /// GG-T2195: the launcher label is the series name (<see cref="GridGame.App.GameApp.Series"/>), not productName,
+        /// which stays "GridGame" because on Windows it names the save folder. Rewrites app_name in the launcher and
+        /// unityLibrary modules' res/values/strings.xml, whichever exist.
+        /// </summary>
+        public static void ApplyAndroidLabel(string libraryPath)
+        {
+            string label = SecurityElement.Escape(GridGame.App.GameApp.Series);
+            int written = 0;
+            foreach (var module in new[] { libraryPath, Path.Combine(libraryPath, "..", "launcher") })
+                if (RewriteXml(Path.Combine(module, "src", "main", "res", "values", "strings.xml"),
+                        "(<string name=\"app_name\">)[^<]*(</string>)", "${1}" + label + "${2}"))
+                    written++;
+            if (written == 0) Debug.LogWarning("[Build] android label: no app_name in strings.xml");
+            else Debug.Log("[Build] android label: " + label + " (GG-T2195)");
         }
 
         private static bool RewriteXml(string file, string pattern, string replacement)

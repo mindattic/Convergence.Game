@@ -1,8 +1,8 @@
-GRIDGAME
+CONVERGENCE: FALL OF SOMNOLITH
 A MindAttic game — design, code and direction by Ryan DeBraal.
 
 CHARACTER & WORLD ART
-Original illustrations created for GridGame (MindAttic).
+Original illustrations created for Convergence: Fall of Somnolith (MindAttic).
 
 MUSIC
 "Teller of the Tales", "Minstrel Guild", "Crusade", "Heroic Age", "Heartbreaking"

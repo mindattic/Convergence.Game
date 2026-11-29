@@ -30,9 +30,13 @@ namespace GridGame.App
             staged.Clear();
             var col = Ui.El("fill col center", root);
             // GG-T1350 (§11.2): the Main Menu's code-drawn wordmark, Cinzel over a mana conduit underline.
-            var title = Ui.Display(GameApp.Title.ToUpperInvariant(), col, "shadow");
+            var title = Ui.Display(GameApp.Series.ToUpperInvariant(), col, "shadow");
             title.name = "title-wordmark";
             Stage(title);
+            var subtitle = Ui.Heading(GameApp.Subtitle, col, "gold");
+            subtitle.name = "title-subtitle";
+            Ui.Scrim(subtitle);
+            Stage(subtitle);
             var conduit = Ui.El("title-conduit", col);
             conduit.name = "title-conduit";
             conduit.style.width = Fit.C(56f);

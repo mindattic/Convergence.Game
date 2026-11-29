@@ -11,10 +11,15 @@ Character counts were measured with Python `len()` on the exact strings below. R
 
 ## 1. App name
 
-**Status of the name (GG-T573 is still open, no name has been chosen).** `productName` is now **`GridGame`** (GG-T696 dropped
-"Gaiden"; company `MindAttic`, package `com.mindattic.gridgame`). The listing below uses the recommended **Pincer Moon** as its
-working name. When GG-T573 closes, change the name once here and in `productName`; no copy in sections 2 to 7 contains the
-name, so nothing else needs rewording. Keep the store name field to 30 characters (both stores).
+**The name is chosen (owner, 2026-11-29, GG-T2195): `Convergence: Fall of Somnolith`** (30 characters, exactly the store
+limit). "Convergence" is the series name, "Fall of Somnolith" this entry's subtitle. Enter the full title in the store
+name field on both stores; the phone's home-screen label is the short form **Convergence** (11). "GridGame" stays the
+internal codename for now: `productName`, company `MindAttic` and package `com.mindattic.gridgame` are unchanged, since
+none of them is shown to players in the store (see [RELEASE_BUILD.md](RELEASE_BUILD.md) "Product name"). No copy in
+sections 2 to 7 contains the name, so nothing else needs rewording. The owner should still run a trademark search
+(USPTO/EUIPO) and an exact-name search in both store consoles before submitting. A web search is not a clearance.
+
+The candidates considered before the choice (kept for the record):
 
 | Candidate | Length | Conflict check (web search, 2026-11-20) | Notes |
 |---|---|---|---|
@@ -24,9 +29,7 @@ name, so nothing else needs rewording. Keep the store name field to 30 character
 | **Under Morrow** | 12 | No exact match. A "Morrow" survival RPG on Steam and an "Overmorrow" listing exist | It was the retired story's title. Morrow is still current data (Morrow's Shadow), but the name is *pending the story pass* |
 | **Pincer Moon: Tactics** | 20 | As Pincer Moon | Spells out the genre where the store shows only the name |
 
-Recommendation, used for the listing: **Pincer Moon** (or **Pincer Moon: Tactics**). The owner should run a trademark search (USPTO/EUIPO)
-and an exact-name search in both store consoles before committing. A web search is not a clearance. Changing the name
-means changing `productName`. The package id can stay as it is, since it is never shown to players.
+The earlier recommendation was **Pincer Moon**; the owner chose Convergence: Fall of Somnolith instead.
 
 ## 2. Subtitle (App Store, max 30)
 
@@ -162,7 +165,7 @@ in before submission, and use the same addresses in [legal/privacy-policy.md](le
 
 | Field | Limit | Used |
 |---|---|---|
-| App name | 30 | 11 (Pincer Moon) |
+| App name | 30 | 30 (Convergence: Fall of Somnolith, GG-T2195) |
 | Subtitle (App Store) | 30 | 30 |
 | Short description (Play) | 80 | 77 |
 | Promotional text (App Store) | 170 | 151 |

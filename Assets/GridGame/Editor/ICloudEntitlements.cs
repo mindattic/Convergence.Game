@@ -34,6 +34,20 @@ namespace GridGame.EditorTools
             caps.WriteToFile();
             UnityEngine.Debug.Log($"[Cloud] iCloud key-value storage entitlement added ({Path.GetFileName(file)})");
         }
+
+        /// <summary>GG-T2195: the home-screen name is the series name, not productName (which stays "GridGame"; on
+        /// Windows it names the save folder). Writes CFBundleDisplayName into the exported Info.plist.</summary>
+        [PostProcessBuild(101)]
+        public static void SetDisplayName(BuildTarget target, string pathToBuiltProject)
+        {
+            if (target != BuildTarget.iOS) return;
+            var plistPath = Path.Combine(pathToBuiltProject, "Info.plist");
+            var plist = new PlistDocument();
+            plist.ReadFromFile(plistPath);
+            plist.root.SetString("CFBundleDisplayName", GridGame.App.GameApp.Series);
+            plist.WriteToFile(plistPath);
+            UnityEngine.Debug.Log($"[Build] iOS display name: {GridGame.App.GameApp.Series} (GG-T2195)");
+        }
     }
 }
 #endif
