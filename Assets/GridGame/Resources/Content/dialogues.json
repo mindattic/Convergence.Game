@@ -351,12 +351,11 @@
     "Title": "A lantern on the road",
     "Trigger": { "Kind": "StageCleared", "Id": "greenvalley-01" },
     "Speakers": [
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" },
-      { "Id": "commander", "Class": "$commander" }
+      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
     ],
     "Nodes": [
-      { "Id": "hail", "Speaker": "merchant", "Next": "reply" },
-      { "Id": "reply", "Speaker": "commander", "Next": "ask" },
+      { "Id": "hail", "Speaker": "merchant", "Next": "confess" },
+      { "Id": "confess", "Speaker": "merchant", "Next": "ask" },
       {
         "Id": "ask", "Speaker": "merchant",
         "Choices": [
@@ -5753,6 +5752,130 @@
       { "Id": "unfold", "Speaker": "commander", "Next": "lock" },
       { "Id": "lock", "Speaker": "knight", "Next": "bolt" },
       { "Id": "bolt", "Speaker": "redmage" }
+    ]
+  },
+  {
+    "Id": "talk_merchant_lantern",
+    "Title": "Gran's lantern",
+    "Trigger": { "Kind": "Talk", "Id": "npc:merchant" },
+    "Once": true,
+    "Speakers": [
+      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+    ],
+    "Nodes": [
+      {
+        "Id": "open", "Speaker": "merchant",
+        "Choices": [
+          { "Next": "gran" },
+          { "Next": "door" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "gran", "Speaker": "merchant", "Next": "more" },
+      { "Id": "door", "Speaker": "merchant", "Next": "more" },
+      {
+        "Id": "more", "Speaker": "merchant",
+        "Choices": [
+          { "Next": "gran" },
+          { "Next": "door" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "later", "Speaker": "merchant" }
+    ]
+  },
+  {
+    "Id": "talk_merchant_colour",
+    "Title": "What things cost",
+    "Trigger": { "Kind": "Talk", "Id": "npc:merchant" },
+    "Once": true,
+    "Speakers": [
+      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+    ],
+    "Nodes": [
+      {
+        "Id": "open", "Speaker": "merchant",
+        "Choices": [
+          { "Next": "tithe" },
+          { "Next": "lamp" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "tithe", "Speaker": "merchant", "Next": "more" },
+      { "Id": "lamp", "Speaker": "merchant", "Next": "more" },
+      {
+        "Id": "more", "Speaker": "merchant",
+        "Choices": [
+          { "Next": "tithe" },
+          { "Next": "lamp" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "later", "Speaker": "merchant" }
+    ]
+  },
+  {
+    "Id": "talk_merchant_tally",
+    "Title": "The tally",
+    "Trigger": { "Kind": "Talk", "Id": "npc:merchant" },
+    "Conditions": [ { "Type": "NpcJoined", "Id": "blacksmith" } ],
+    "Once": true,
+    "Speakers": [
+      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+    ],
+    "Nodes": [
+      {
+        "Id": "open", "Speaker": "merchant",
+        "Choices": [
+          { "Next": "sums" },
+          { "Next": "paid" },
+          { "Next": "price" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "sums", "Speaker": "merchant", "Next": "more" },
+      { "Id": "paid", "Speaker": "merchant", "Next": "more" },
+      { "Id": "price", "Speaker": "merchant", "Next": "more" },
+      {
+        "Id": "more", "Speaker": "merchant",
+        "Choices": [
+          { "Next": "sums" },
+          { "Next": "paid" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "later", "Speaker": "merchant" }
+    ]
+  },
+  {
+    "Id": "talk_merchant_ledgers",
+    "Title": "The Choir's ledgers",
+    "Trigger": { "Kind": "Talk", "Id": "npc:merchant" },
+    "Conditions": [ { "Type": "NpcJoined", "Id": "alchemist" } ],
+    "Once": true,
+    "Speakers": [
+      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+    ],
+    "Nodes": [
+      {
+        "Id": "open", "Speaker": "merchant",
+        "Choices": [
+          { "Next": "read" },
+          { "Next": "names" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "read", "Speaker": "merchant", "Next": "more" },
+      { "Id": "names", "Speaker": "merchant", "Next": "more" },
+      {
+        "Id": "more", "Speaker": "merchant",
+        "Choices": [
+          { "Next": "read" },
+          { "Next": "names" },
+          { "Next": "later" }
+        ]
+      },
+      { "Id": "later", "Speaker": "merchant" }
     ]
   }
 ]

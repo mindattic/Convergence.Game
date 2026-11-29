@@ -1,0 +1,29 @@
+dialogue talk_merchant_ledgers
+title: The Choir's ledgers
+trigger: Talk npc:merchant
+when: NpcJoined alchemist
+once
+speaker merchant - name='Lantern Merchant' portrait=courier
+
+node open merchant
+  Want to know something? The Choir writes everything down. Every hold, every tithe, every name.
+  * You've read them? -> read
+  * Whose names? -> names
+  * Keep your secrets. -> later
+
+node read merchant
+  Bought a crate of old ones as wrapping paper. Best purchase I ever made. Their sums are tidy. Too tidy. Nobody's that honest about money.
+  -> more
+
+node names merchant
+  Every family that paid. Mine's in there, gran's hand on every receipt. Paid in full, every year, and somehow still owing.
+  -> more
+
+node more merchant
+  More? Careful. I charge for the second secret.
+  * You've read them? -> read
+  * Whose names? -> names
+  * I'll owe you. -> later
+
+node later merchant
+  Smart. Secrets are the dearest thing I sell.

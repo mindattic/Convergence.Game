@@ -1,0 +1,28 @@
+dialogue talk_merchant_colour
+title: What things cost
+trigger: Talk npc:merchant
+once
+speaker merchant - name='Lantern Merchant' portrait=courier
+
+node open merchant
+  Ask me what anything costs, partner. I know them all. It's a sickness.
+  * What does the tithe cost? -> tithe
+  * What does a lamp cost? -> lamp
+  * Nothing today. -> later
+
+node tithe merchant
+  Colour. The Choir's wagons draw a little out of everyone each year, the stuff in your blood that lights you up. Folk get paler, slower. Nobody gets a receipt.
+  -> more
+
+node lamp merchant
+  Same as everything: the Somnolith's mana. Lamps, mills, forges, all of it drinks from the thing up there, and every lamp lit pulls it a hair closer. Business is booming.
+  -> more
+
+node more merchant
+  Go on. Ask me another.
+  * What does the tithe cost? -> tithe
+  * What does a lamp cost? -> lamp
+  * That's enough sums. -> later
+
+node later merchant
+  That one's free. Don't tell anyone.

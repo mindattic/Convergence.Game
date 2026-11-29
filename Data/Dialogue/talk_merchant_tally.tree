@@ -1,0 +1,34 @@
+dialogue talk_merchant_tally
+title: The tally
+trigger: Talk npc:merchant
+when: NpcJoined blacksmith
+once
+speaker merchant - name='Lantern Merchant' portrait=courier
+
+node open merchant
+  I keep a tally. Engines woken, days left, who paid. Want a look?
+  * What's on it so far? -> sums
+  * Who paid? -> paid
+  * What would I fetch, on your tally? -> price
+  * Not now. -> later
+
+node sums merchant
+  Engines woken: I tick one every time a stone hums. Days left: nobody honest knows, so that column's mostly smudge. And my favourite, folk who've quit walking. Still zero.
+  -> more
+
+node paid merchant
+  Three scavengers, one pressed smith, a hamlet's worth of colour. Not all of it in coin. I write it down so somebody does.
+  -> more
+
+node price merchant
+  Never ask a merchant that, partner. We always know. Next question.
+  -> more
+
+node more merchant
+  What else? The ink's still wet.
+  * What's on it so far? -> sums
+  * Who paid? -> paid
+  * That'll do. -> later
+
+node later merchant
+  It'll be longer next time. It always is.

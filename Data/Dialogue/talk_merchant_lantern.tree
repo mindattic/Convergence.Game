@@ -1,0 +1,28 @@
+dialogue talk_merchant_lantern
+title: Gran's lantern
+trigger: Talk npc:merchant
+once
+speaker merchant - name='Lantern Merchant' portrait=courier
+
+node open merchant
+  You keep looking at that lantern like it owes you money. Fair. It owes me plenty.
+  * Tell me about your gran. -> gran
+  * Why pay three strangers to open a door? -> door
+  * Another time. -> later
+
+node gran merchant
+  Sold lamp oil on this road for fifty years. Kept one lantern off the shelf for a customer who'd come up out of the ground. Halcyon folk, she said. I thought she was selling a story. Then it lit.
+  -> more
+
+node door merchant
+  For a share of whatever came out. That's the story, partner, and I'm sticking to it for now.
+  -> more
+
+node more merchant
+  Anything else, or are we done being sentimental?
+  * Tell me about your gran. -> gran
+  * Why pay three strangers to open a door? -> door
+  * We're done. -> later
+
+node later merchant
+  It'll keep. Lanterns are patient. Turns out.

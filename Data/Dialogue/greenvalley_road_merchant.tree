@@ -2,37 +2,36 @@ dialogue greenvalley_road_merchant
 title: A lantern on the road
 trigger: StageCleared greenvalley-01
 speaker merchant - name='Lantern Merchant' portrait=courier
-speaker commander $commander
 
 node hail merchant
-  First fight off the moors and nobody dead. All right, partner, I'll stop pretending I staked those three for the scrap.
-  -> reply
+  First fight off the moors and nobody dead. I'd cheer, but I'm doing sums.
+  -> confess
 
-node reply commander
-  Then what did you stake them for?
+node confess merchant
+  A confession, partner, free of charge. I didn't stake those three for the scrap. Scrap doesn't light lanterns.
   -> ask
 
 node ask merchant
-  For whatever lit my gran's lantern. That's you. So here's my first honest offer: a very good map of the moors, twenty gold.
+  So here's my first honest offer: the best map of the moors there is. Drew it myself. Twenty gold.
   * Partners, then. No more pretending. -> joined
     do: SetFlag merchant_honest
   * We'll buy the map. -> map
     if: GoldAtLeast 20
     do: GrantGold -20
     do: SetFlag bought_map
-  * Keep your map. We'll manage. -> snubbed
+  * Keep it. We'll find our own way. -> snubbed
     do: SetFlag merchant_snubbed
 
 node map merchant
-  Sold. And a potion for good faith, since we're being honest now.
+  Sold. And a potion on the house, since we're being honest. Don't get used to either.
   do: GrantItem healing_potion_basic 1
   * Partners, then. -> joined
     do: SetFlag merchant_honest
-  * Just the map. -> snubbed
+  * Just the goods, thanks. -> snubbed
     do: SetFlag merchant_snubbed
 
 node snubbed merchant
-  Suit yourself, partner. The offer keeps, and so does the map.
+  Suit yourself, partner. The offer keeps. So does the tally.
 
 node joined merchant
-  Partners. I'll keep the tally, you keep walking.
+  Partners. I keep the tally, you keep walking. So far you're ahead.

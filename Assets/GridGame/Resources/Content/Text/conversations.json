@@ -5394,15 +5394,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:779ef85f1d9da1fadb8e0ea66509206fe1faa2a73389e25588f6080b888992e0",
+      "hash": "sha256:4c1f46e26823f2907e9face2181ffe431c8ae9073c1f72c9fd4ef58803fcdbbf",
       "about": [
-        "character-commander",
         "character-merchant",
         "place-greenvalley-01"
       ],
       "speakers": [
-        "character-merchant",
-        "character-commander"
+        "character-merchant"
       ],
       "payload": {
         "title": "A lantern on the road",
@@ -5411,19 +5409,19 @@
           {
             "id": "hail",
             "speaker": "character-merchant",
-            "line": "First fight off the moors and nobody dead. All right, partner, I'll stop pretending I staked those three for the scrap.",
-            "next": "reply"
+            "line": "First fight off the moors and nobody dead. I'd cheer, but I'm doing sums.",
+            "next": "confess"
           },
           {
-            "id": "reply",
-            "speaker": "character-commander",
-            "line": "Then what did you stake them for?",
+            "id": "confess",
+            "speaker": "character-merchant",
+            "line": "A confession, partner, free of charge. I didn't stake those three for the scrap. Scrap doesn't light lanterns.",
             "next": "ask"
           },
           {
             "id": "ask",
             "speaker": "character-merchant",
-            "line": "For whatever lit my gran's lantern. That's you. So here's my first honest offer: a very good map of the moors, twenty gold.",
+            "line": "So here's my first honest offer: the best map of the moors there is. Drew it myself. Twenty gold.",
             "choices": [
               {
                 "text": "Partners, then. No more pretending.",
@@ -5437,7 +5435,7 @@
                 ]
               },
               {
-                "text": "Keep your map. We'll manage.",
+                "text": "Keep it. We'll find our own way.",
                 "next": "snubbed"
               }
             ]
@@ -5445,14 +5443,14 @@
           {
             "id": "map",
             "speaker": "character-merchant",
-            "line": "Sold. And a potion for good faith, since we're being honest now.",
+            "line": "Sold. And a potion on the house, since we're being honest. Don't get used to either.",
             "choices": [
               {
                 "text": "Partners, then.",
                 "next": "joined"
               },
               {
-                "text": "Just the map.",
+                "text": "Just the goods, thanks.",
                 "next": "snubbed"
               }
             ]
@@ -5460,12 +5458,12 @@
           {
             "id": "snubbed",
             "speaker": "character-merchant",
-            "line": "Suit yourself, partner. The offer keeps, and so does the map."
+            "line": "Suit yourself, partner. The offer keeps. So does the tally."
           },
           {
             "id": "joined",
             "speaker": "character-merchant",
-            "line": "Partners. I'll keep the tally, you keep walking."
+            "line": "Partners. I keep the tally, you keep walking. So far you're ahead."
           }
         ]
       }
@@ -9164,6 +9162,316 @@
             "id": "worth",
             "speaker": "$trusted",
             "line": "Don't promise that. Just don't make me regret it."
+          }
+        ]
+      }
+    },
+    "dialogue:talk_merchant_colour": {
+      "key": "dialogue:talk_merchant_colour",
+      "id": "conversation-talk-merchant-colour",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6f770739aace04c16fa3dbd4b3181becd439864ba4d028b8b1bb68c52be21a38",
+      "about": [
+        "character-merchant"
+      ],
+      "speakers": [
+        "character-merchant"
+      ],
+      "payload": {
+        "title": "What things cost",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "character-merchant",
+            "line": "Ask me what anything costs, partner. I know them all. It's a sickness.",
+            "choices": [
+              {
+                "text": "What does the tithe cost?",
+                "next": "tithe"
+              },
+              {
+                "text": "What does a lamp cost?",
+                "next": "lamp"
+              },
+              {
+                "text": "Nothing today.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "tithe",
+            "speaker": "character-merchant",
+            "line": "Colour. The Choir's wagons draw a little out of everyone each year, the stuff in your blood that lights you up. Folk get paler, slower. Nobody gets a receipt.",
+            "next": "more"
+          },
+          {
+            "id": "lamp",
+            "speaker": "character-merchant",
+            "line": "Same as everything: the Somnolith's mana. Lamps, mills, forges, all of it drinks from the thing up there, and every lamp lit pulls it a hair closer. Business is booming.",
+            "next": "more"
+          },
+          {
+            "id": "more",
+            "speaker": "character-merchant",
+            "line": "Go on. Ask me another.",
+            "choices": [
+              {
+                "text": "What does the tithe cost?",
+                "next": "tithe"
+              },
+              {
+                "text": "What does a lamp cost?",
+                "next": "lamp"
+              },
+              {
+                "text": "That's enough sums.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "later",
+            "speaker": "character-merchant",
+            "line": "That one's free. Don't tell anyone."
+          }
+        ]
+      }
+    },
+    "dialogue:talk_merchant_lantern": {
+      "key": "dialogue:talk_merchant_lantern",
+      "id": "conversation-talk-merchant-lantern",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:99b9c7e0ea9e167a6585bbac3e0907608dafad43af796a23d64ba68cf4794cbe",
+      "about": [
+        "character-merchant"
+      ],
+      "speakers": [
+        "character-merchant"
+      ],
+      "payload": {
+        "title": "Gran's lantern",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "character-merchant",
+            "line": "You keep looking at that lantern like it owes you money. Fair. It owes me plenty.",
+            "choices": [
+              {
+                "text": "Tell me about your gran.",
+                "next": "gran"
+              },
+              {
+                "text": "Why pay three strangers to open a door?",
+                "next": "door"
+              },
+              {
+                "text": "Another time.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "gran",
+            "speaker": "character-merchant",
+            "line": "Sold lamp oil on this road for fifty years. Kept one lantern off the shelf for a customer who'd come up out of the ground. Halcyon folk, she said. I thought she was selling a story. Then it lit.",
+            "next": "more"
+          },
+          {
+            "id": "door",
+            "speaker": "character-merchant",
+            "line": "For a share of whatever came out. That's the story, partner, and I'm sticking to it for now.",
+            "next": "more"
+          },
+          {
+            "id": "more",
+            "speaker": "character-merchant",
+            "line": "Anything else, or are we done being sentimental?",
+            "choices": [
+              {
+                "text": "Tell me about your gran.",
+                "next": "gran"
+              },
+              {
+                "text": "Why pay three strangers to open a door?",
+                "next": "door"
+              },
+              {
+                "text": "We're done.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "later",
+            "speaker": "character-merchant",
+            "line": "It'll keep. Lanterns are patient. Turns out."
+          }
+        ]
+      }
+    },
+    "dialogue:talk_merchant_ledgers": {
+      "key": "dialogue:talk_merchant_ledgers",
+      "id": "conversation-talk-merchant-ledgers",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4ff27be8f9b750bc1e7d596d500c5979307b08c8b87f49e6857bd0926704ae1d",
+      "about": [
+        "character-merchant"
+      ],
+      "speakers": [
+        "character-merchant"
+      ],
+      "payload": {
+        "title": "The Choir's ledgers",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "character-merchant",
+            "line": "Want to know something? The Choir writes everything down. Every hold, every tithe, every name.",
+            "choices": [
+              {
+                "text": "You've read them?",
+                "next": "read"
+              },
+              {
+                "text": "Whose names?",
+                "next": "names"
+              },
+              {
+                "text": "Keep your secrets.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "read",
+            "speaker": "character-merchant",
+            "line": "Bought a crate of old ones as wrapping paper. Best purchase I ever made. Their sums are tidy. Too tidy. Nobody's that honest about money.",
+            "next": "more"
+          },
+          {
+            "id": "names",
+            "speaker": "character-merchant",
+            "line": "Every family that paid. Mine's in there, gran's hand on every receipt. Paid in full, every year, and somehow still owing.",
+            "next": "more"
+          },
+          {
+            "id": "more",
+            "speaker": "character-merchant",
+            "line": "More? Careful. I charge for the second secret.",
+            "choices": [
+              {
+                "text": "You've read them?",
+                "next": "read"
+              },
+              {
+                "text": "Whose names?",
+                "next": "names"
+              },
+              {
+                "text": "I'll owe you.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "later",
+            "speaker": "character-merchant",
+            "line": "Smart. Secrets are the dearest thing I sell."
+          }
+        ]
+      }
+    },
+    "dialogue:talk_merchant_tally": {
+      "key": "dialogue:talk_merchant_tally",
+      "id": "conversation-talk-merchant-tally",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b480ec3ab9fc2bd3a1a84c54f430c3a724b9be57035e26250afd0e7632793c7a",
+      "about": [
+        "character-merchant"
+      ],
+      "speakers": [
+        "character-merchant"
+      ],
+      "payload": {
+        "title": "The tally",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "character-merchant",
+            "line": "I keep a tally. Engines woken, days left, who paid. Want a look?",
+            "choices": [
+              {
+                "text": "What's on it so far?",
+                "next": "sums"
+              },
+              {
+                "text": "Who paid?",
+                "next": "paid"
+              },
+              {
+                "text": "What would I fetch, on your tally?",
+                "next": "price"
+              },
+              {
+                "text": "Not now.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "sums",
+            "speaker": "character-merchant",
+            "line": "Engines woken: I tick one every time a stone hums. Days left: nobody honest knows, so that column's mostly smudge. And my favourite, folk who've quit walking. Still zero.",
+            "next": "more"
+          },
+          {
+            "id": "paid",
+            "speaker": "character-merchant",
+            "line": "Three scavengers, one pressed smith, a hamlet's worth of colour. Not all of it in coin. I write it down so somebody does.",
+            "next": "more"
+          },
+          {
+            "id": "price",
+            "speaker": "character-merchant",
+            "line": "Never ask a merchant that, partner. We always know. Next question.",
+            "next": "more"
+          },
+          {
+            "id": "more",
+            "speaker": "character-merchant",
+            "line": "What else? The ink's still wet.",
+            "choices": [
+              {
+                "text": "What's on it so far?",
+                "next": "sums"
+              },
+              {
+                "text": "Who paid?",
+                "next": "paid"
+              },
+              {
+                "text": "That'll do.",
+                "next": "later"
+              }
+            ]
+          },
+          {
+            "id": "later",
+            "speaker": "character-merchant",
+            "line": "It'll be longer next time. It always is."
           }
         ]
       }
