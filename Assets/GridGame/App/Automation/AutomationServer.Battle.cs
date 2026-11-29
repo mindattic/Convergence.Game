@@ -11,6 +11,7 @@ using System.Threading;
 using GridGame.Core;
 using GridGame.Core.Battle;
 using GridGame.Core.Content;
+using GridGame.Core.World;
 using GridGame.Meta;
 using Newtonsoft.Json;
 using UnityEngine;
@@ -73,6 +74,81 @@ namespace GridGame.App.Automation
                     // Push would grow the screen stack by two (battle, then its postbattle) every time.
                     app.Router.ResetTo(new BattleScreen(synthId));
                     return new { ok = true, stage = synthId, source = src.Id, level, enemies = wave.Enemies.Select(e => e.Class).ToList() };
+                }
+                case "draftbattle": // GG-T1710: draft a library battle from tags (EncounterGenerator), launch it for preview, save=1 commits it
+                {
+                    string region = q["region"];
+                    if (string.IsNullOrWhiteSpace(region)) return new { error = "region required" };
+                    if (!Enum.TryParse(q["kind"], true, out BattleKind kind) || kind == BattleKind.Story)
+                        return new { error = $"kind must be one of {string.Join("|", Enum.GetNames(typeof(BattleKind)).Where(n => n != nameof(BattleKind.Story)))}" };
+                    var families = (q["families"] ?? "").Split(',').Select(s => s.Trim()).Where(s => s.Length > 0).ToList();
+                    if (families.Count == 0) return new { error = "families required (comma-separated DropTable ids)" };
+                    int tier = Mathf.Clamp((int)F(q["tier"], BattleLibrary.MinTier), BattleLibrary.MinTier, BattleLibrary.MaxTier);
+                    string biome = q["biome"];
+                    string id = q["id"];
+
+                    var donor = q["stage"] != null ? app.Content.TryStage(q["stage"])
+                        : app.Content.Stages.Values.Where(s => !s.IsTest && s.Waves.Count > 0 && string.Equals(s.Theme, region, StringComparison.OrdinalIgnoreCase))
+                            .OrderBy(s => s.Id, StringComparer.Ordinal).FirstOrDefault();
+                    if (donor == null) return new { error = $"no donor stage found for region '{region}' (or pass stage=<id>)" };
+
+                    int level = (int)F(q["level"], 0);
+                    if (level <= 0)
+                    {
+                        int donorIndex = app.Content.CampaignStages().FindIndex(s => s.Id == donor.Id);
+                        level = donor.LevelOverride ?? (donorIndex >= 0 ? Progression.RecommendedLevel(donorIndex) : 5);
+                    }
+                    int seed = (int)F(q["seed"], 0);
+                    if (seed == 0) seed = UnityEngine.Random.Range(1, int.MaxValue);
+
+                    // EncounterPlan.Biome documents the donor's own Theme, not the library tag below -- Generate() doesn't read it either way.
+                    var plan = new EncounterPlan { Seed = seed, Biome = donor.Theme, StageId = donor.Id, Families = families, Level = level };
+                    StageDef stage;
+                    try { stage = EncounterGenerator.Generate(app.Content, plan); }
+                    catch (Exception ex) { return new { error = ex.Message }; }
+                    if (!string.IsNullOrWhiteSpace(id)) stage.Id = id;
+
+                    // Register in the live ContentDb and launch it, same trick randombattle uses, so the harness/dev
+                    // tool can screenshot or play the draft before anyone commits it to disk.
+                    app.Content.Stages[stage.Id] = stage;
+                    if (app.Save == null) { app.Save = Progression.NewGame(app.Content, "Bot"); app.Slot = 2; }
+                    app.Router.ResetTo(new BattleScreen(stage.Id));
+
+                    string saved = null;
+                    if (q["save"] == "1")
+                    {
+                        if (string.IsNullOrWhiteSpace(id)) return new { error = "id required to save" };
+#if UNITY_EDITOR
+                        var battle = new LibraryBattle { Id = stage.Id, Region = region, Biome = biome, Kind = kind, Tier = tier, Stage = stage };
+                        string fileName = q["file"] ?? id;
+                        var dir = Path.Combine(Application.dataPath, "GridGame/Resources/Content/battles", region);
+                        Directory.CreateDirectory(dir);
+                        var filePath = Path.Combine(dir, $"{fileName}.json");
+                        var battles = File.Exists(filePath)
+                            ? JsonConvert.DeserializeObject<List<LibraryBattle>>(File.ReadAllText(filePath), ContentLoader.Settings) ?? new List<LibraryBattle>()
+                            : new List<LibraryBattle>();
+                        battles.RemoveAll(b => string.Equals(b.Id, battle.Id, StringComparison.OrdinalIgnoreCase));
+                        battles.Add(battle);
+                        File.WriteAllText(filePath, JsonConvert.SerializeObject(battles, Formatting.Indented, ContentLoader.Settings));
+
+                        var indexPath = Path.Combine(Application.dataPath, "GridGame/Resources/Content/battles/index.json");
+                        var entries = File.Exists(indexPath) ? JsonConvert.DeserializeObject<List<string>>(File.ReadAllText(indexPath)) ?? new List<string>() : new List<string>();
+                        var entry = $"{region}/{fileName}";
+                        if (!entries.Any(e => string.Equals(e, entry, StringComparison.OrdinalIgnoreCase)))
+                        {
+                            entries.Add(entry);
+                            entries.Sort(StringComparer.OrdinalIgnoreCase);
+                            File.WriteAllText(indexPath, JsonConvert.SerializeObject(entries, Formatting.Indented));
+                        }
+                        UnityEditor.AssetDatabase.Refresh();
+                        saved = $"battles/{entry}.json";
+#else
+                        return new { error = "save only works from the Unity Editor" };
+#endif
+                    }
+
+                    return new { ok = true, draft = stage.Id, region, kind = kind.ToString(), tier, level, seed, families, saved,
+                                 waves = stage.Waves.Count, enemies = stage.Waves.SelectMany(w => w.Enemies).Select(e => e.Class).Distinct().ToList() };
                 }
                 case "tilt": // GG-T682: stand in for the accelerometer (gravity x,y,z in device axes); off=1 hands it back
                     StageTilt.Simulated = q["off"] == "1" ? (Vector3?)null : new Vector3(F(q["x"], 0), F(q["y"], -1), F(q["z"], 0));
