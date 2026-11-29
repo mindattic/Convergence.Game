@@ -194,6 +194,46 @@
   D.roles.forEach(function (r) { swatch($("roles"), r.hex, r.alpha, r.role, r.token + " · " + r.use); });
   G.colors.forEach(function (c) { swatch($("uss"), c.hex, c.alpha, c.var, "Theme.uss :root"); });
 
+  // ── Proposed warmth (GG-T2191) ──
+  if (D.warmth) {
+    $("l-spec2").href = L.spec;
+    $("warmth-note").textContent = D.warmth.note;
+    D.warmth.pairs.forEach(function (p) {
+      var c = el("div", "card warm-pair", null, $("warmth-grid"));
+      el("h3", null, p.role, c);
+      var r = el("div", "warm-row", null, c);
+      function mini(label, hex) {
+        var m = el("div", "warm-sw", null, r);
+        el("i", null, null, m).style.background = hex;
+        el("b", null, label, m);
+        el("span", null, hex, m);
+      }
+      mini("today", p.current);
+      el("span", "warm-arrow", "→", r);
+      mini("proposed", p.proposed);
+      el("p", "m", p.change, c).style.margin = "4px 0 0";
+    });
+
+    function paneDemo(label, vars) {
+      var col = el("div", null, null, $("warmth-demo"));
+      el("h3", null, label, col);
+      var pane = el("div", "mp-pane mp warm-demo-pane", null, col);
+      for (var k in vars) pane.style.setProperty(k, vars[k]);
+      el("div", null, "Smoked glass, select-then-confirm, mana lip", pane).style.color = "var(--mp-dim)";
+      row("Elixir", "120 G", "selected", pane);
+      row("Ether", "60 G", "", pane);
+      btn("Buy", "primary", pane);
+    }
+    paneDemo("Today (shipped)", {});
+    var proposedVars = {};
+    D.warmth.pairs.forEach(function (p) {
+      var map = { "Pane top": "--mp-pane-a", "Pane bottom": "--mp-pane-b", "Rail (pewter)": "--mp-rail", "Rail dark": "--mp-rail-dark",
+        "Rail light": "--mp-rail-light", "Accent (OrbLit)": "--mp-mana", "Accent light": "--mp-mana-light", "Accent deep": "--mp-mana-deep" };
+      if (map[p.role]) proposedVars[map[p.role]] = p.proposed;
+    });
+    paneDemo("Proposed (GG-T2191)", proposedVars);
+  }
+
   // ── Space, size ──
   G.space.forEach(function (s) {
     var b = el("div", "bar", null, $("space-bars"));

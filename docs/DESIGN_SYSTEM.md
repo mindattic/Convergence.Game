@@ -233,3 +233,66 @@ From [REVIEW.md](design/ux-review/REVIEW.md), the findings that belong to the ki
 - **Words broken mid-syllable** on Abilities, **gold clipped** on Summon history: R5.
 - **A footer under the nav** on the Shard Store, **toasts over content**: §4 and §6.
 - **One name per concept** (Diamonds, Shards, Mana Shards): the copy guide (GG-T2045).
+
+## 8. 2026-11-29: a warmer, more painterly Manapunk (GG-T2191, proposed)
+
+With about 30 days left before wrap, the owner's direction is polish, not new systems. This is a design-direction
+pass on the **existing, already-finalized** Manapunk skin (§11.5, GG-T2044, closed) — not a second theme, not a
+rewrite. The owner's reference is *Final Fantasy Resonance*'s HD-2D feel. GG-T2191's research turned up no
+reliable public detail on that game's UI specifically (just the general HD-2D genre language: warm, painterly
+light over hand-crafted materials, not a cold tech surface), so this proposal leans on that genre language rather
+than copying a screenshot nobody has confirmed.
+
+**The owner's own priority order stays the order:** familiar/friendly first, cutting-edge second, and *most of
+all* universally responsive third. Nothing below trades responsiveness for skin fidelity: every rule in §1 (R1
+through R9), every Space/Size/Type/Radii/Motion token, the per-device table in §5 and the thumb zone are
+**unchanged**. So are every gameplay colour (Good/Bad/Warn/Info, Hero/Foe/Boss, Term, Danger, Gold, elements,
+rarity, gauges) — §2.1 already says those "stay the same in every theme," and this proposal doesn't touch them.
+This is eight colour tokens, nothing else.
+
+**The idea.** Manapunk's own fiction already points at warmth: the owner described it (GG-T678) as "the Halcyon
+technology used to contain mana... like a high tech facility but also old and abandoned." Read that as a
+well-tended apothecary's lantern-glow instead of a derelict lab's cold diagnostic light, and the smoked glass,
+pewter rails and contained-mana accent all get *less blue*, not a different hue. Every pair below only lowers an
+existing token's blue channel by 8-20 % — never a hue rotation — so nothing drifts toward Boss's magenta
+(`#DB66FF`) or Gold/Warn's amber (POL-B4: one hue family, one meaning stays true). The existing noise texture
+(0.3 opacity, soft-light blend, 0.02 grain in the gradient, `themes.json`'s Manapunk entry) already does real work
+toward "painterly" and needs no change: warming the base colours it sits on is enough to make it read like aged
+brass and warm smoke instead of sterile vapor.
+
+| Role | Current | Proposed | Change |
+|---|---|---|---|
+| Pane top | `#22203A` | `#25202E` | R +3, B −12 (≈−20 %): warm charcoal-plum, not blue-black |
+| Pane bottom | `#100F1C` | `#120F16` | same nudge, the gradient's dark stop |
+| Rail (`Palette.Pewter`) | `#60646F` | `#606466` | B −9 (≈−8 %): aged bronze-pewter, not cool steel |
+| Rail dark (`PewterDark`) | `#34363F` | `#343436` | same nudge, a window's lower edge |
+| Rail light (`PewterLight`) | `#8C909C` | `#8C9090` | same nudge, a gauge sleeve's lit top |
+| Accent (`Palette.OrbLit`) | `#7590C8` | `#7590AA` | B −30 (≈−15 %): less icy blue, same blue-violet family |
+| Accent light (`OrbLitHighlight`) | `#ACA5D3` | `#ACA5B3` | same nudge, the primary button's rim |
+| Accent deep | `#41386F` | `#41385E` | same nudge, the primary button's lip |
+
+**Checked, not assumed:**
+- *Text contrast (R8's pane requirement, "above 6:1 on every pane"):* `--color-text` (`#E6E6EE`) against both pane
+  stops, current and proposed, computed by the sRGB relative-luminance formula: bottom stop ≈15.3:1 → ≈14.9:1, top
+  stop ≈12.7:1 → ≈12.0:1. Comfortably clear of the 6:1 floor in both cases; the nudge is too small to threaten it.
+- *Hue-family collision (POL-B4):* the proposed accent (`#7590AA`) sits next to Boss's `#DB66FF` (far more
+  saturated magenta) and Hero's `#78ABFF` (clearly more blue) — still its own muted blue-violet, the gap doesn't
+  narrow.
+- *R1-R9:* none of the nine rules name a hex value or a hue; all nine describe layout, interaction, text handling
+  or targets, so none are touched.
+- *Responsiveness:* no Space, Size, Type, Radii or Motion token changes; the per-device table (§5) and thumb zone
+  are untouched; nothing here changes a touch target, a text floor, or a screen's layout.
+
+**Considered and left out of this proposal, on purpose:** a bigger radius bump (§2.4's button/card 8 → something
+closer to the base theme's 16) would read friendlier too, but it is a sizing change the POL-C1 lint checks and the
+radius table cross-checks against Tokens.cs, not a pure colour nudge — a separate task if the owner wants it, not
+bundled here.
+
+**Scope boundary (deliberate):** this section is the proposal. It does **not** change `Theme.uss`, `Tokens.cs` or
+`Ui.cs`. If the owner approves it, the follow-up is small and contained: the eight hex literals above in
+`Theme.uss`'s `.theme-manapunk` block (the eight rules in §2.1 and §3 that read them: window top/bottom edges,
+buttons, tabs, nav, toast, gauge, scrollbar, card-selected), `Tokens.cs`'s `Palette.Pewter`, `PewterDark`,
+`PewterLight`, `OrbLit`, `OrbLitHighlight` and the Manapunk entry's `deep` colour, and `themes.json`'s Manapunk
+gradient stops — then `python tools/design_tokens.py` to regenerate the reference page's `tokens.js`. A live
+side-by-side (today vs. proposed, same mocks, same markup) is already on the reference page:
+[docs/design/design-system/index.html#warmth](design/design-system/index.html#warmth).

@@ -137,6 +137,17 @@ th { font-family: var(--display); font-weight: 600; letter-spacing: .04em; color
 .devtable tr.on td { background: rgba(127,209,255,.08); }
 .devtable td.warn { color: var(--no); }
 
+/* Proposed warmth (GG-T2191) */
+.warm-pair { display: grid; gap: 8px; }
+.warm-row { display: flex; align-items: center; gap: 10px; }
+.warm-sw { display: grid; gap: 2px; justify-items: center; font-size: 11px; color: var(--muted); }
+.warm-sw i { width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--line); display: block; }
+.warm-sw b { font-weight: 600; color: var(--fg); }
+.warm-arrow { color: var(--muted); font-size: 18px; }
+.warm-demo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.warm-demo-pane .mp-row { margin: calc(12 * var(--u)) 0; }
+.warm-tag { display: inline-block; font-family: var(--mono); font-size: 11px; border: 1px solid #5a4a22; color: var(--hot); border-radius: 4px; padding: 0 6px; margin-left: 8px; }
+
 /* Do / do not */
 .dos { display: grid; gap: 10px; }
 .do-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 110px; gap: 10px; align-items: stretch; }
@@ -149,6 +160,7 @@ th { font-family: var(--display); font-weight: 600; letter-spacing: .04em; color
   .devwrap { grid-template-columns: minmax(0, 1fr); }
   .devwrap svg { max-width: 240px; margin: 0 auto; }
   .split { grid-template-columns: minmax(0, 1fr); }
+  .warm-demo { grid-template-columns: minmax(0, 1fr); }
   .do-row { grid-template-columns: minmax(0, 1fr); }
   .do-row .r { padding: 0 0 6px; }
 }

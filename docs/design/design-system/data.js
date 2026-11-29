@@ -43,6 +43,24 @@ window.DS = {
     { role: "Veil", hex: "#05050C", alpha: 0.72, token: ".veil", use: "behind modals and sheets" }
   ],
 
+  // 2026-11-29 (GG-T2191, proposed, not yet in Theme.uss/Tokens.cs): a warmer, more painterly read for Manapunk,
+  // leaning toward the Final Fantasy Resonance / HD-2D direction. Full rationale, contrast numbers and the R1-R9
+  // and priority-order check: DESIGN_SYSTEM.md §8. Every pair below only reduces the blue channel of an existing
+  // token (never a hue rotation), so nothing moves toward Boss's magenta (#DB66FF, POL-B4) or Gold/Warn's amber.
+  warmth: {
+    note: "GG-T2191, proposed 2026-11-29: a warmer, more painterly Manapunk — not a new theme, not a rewrite. Eight colour tokens only; every space, size, type, radius, motion and layout rule in this page is unchanged. Not yet in Theme.uss or Tokens.cs: the owner sees this page first.",
+    pairs: [
+      { role: "Pane top", current: "#22203A", proposed: "#25202E", change: "R +3, B -12 (~-20%): the smoked glass reads warm charcoal-plum, not blue-black." },
+      { role: "Pane bottom", current: "#100F1C", proposed: "#120F16", change: "same nudge, the gradient's dark stop." },
+      { role: "Rail (pewter)", current: "#60646F", proposed: "#606466", change: "B -9 (~-8%): frames and rims read aged bronze-pewter, not cool steel." },
+      { role: "Rail dark", current: "#34363F", proposed: "#343436", change: "same nudge, a window's lower edge." },
+      { role: "Rail light", current: "#8C909C", proposed: "#8C9090", change: "same nudge, a gauge sleeve's lit top." },
+      { role: "Accent (OrbLit)", current: "#7590C8", proposed: "#7590AA", change: "B -30 (~-15%): less icy sci-fi blue, same blue-violet family — checked next to Boss's magenta (#DB66FF) and Hero's blue (#78ABFF): still clearly its own hue, nothing closes that gap." },
+      { role: "Accent light", current: "#ACA5D3", proposed: "#ACA5B3", change: "same nudge, the primary button's rim." },
+      { role: "Accent deep", current: "#41386F", proposed: "#41385E", change: "same nudge, the primary button's lip." }
+    ]
+  },
+
   elevation: [
     { level: 0, layer: "Stage", holds: "backdrop, board", edge: "none" },
     { level: 1, layer: "Page", holds: "windows, lists, cards", edge: "rail rim, lit mana top" },
