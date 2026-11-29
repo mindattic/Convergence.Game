@@ -20,7 +20,7 @@ is the most fun, I can see all of them being viable game modes."
 ## Method
 
 - **Headless only.** The comparison runs on bot soaks, not game players. `tools/turn_modes.py` (GG-T778) runs the soak
-  (`HeldTurnSoakReport` via `dotnet test --filter`) once per mode, with `GRIDGAME_TURN_MODE` set to that mode. It
+  (`HeldTurnSoakReport` via `dotnet test --filter`) once per mode, with `CONVERGENCE_TURN_MODE` set to that mode. It
   gathers the per-mode JSONs (`turn-mode-<mode>-<bot>.json`) into `artifacts/turn-modes/<date>/` and prints one
   markdown table.
 - **Equal terms.** Every mode gets the same inputs:

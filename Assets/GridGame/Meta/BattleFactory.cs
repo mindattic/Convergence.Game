@@ -43,7 +43,7 @@ namespace Convergence.Meta
             Build(c, s, c.Stage(stageId), seed, difficulty, profileTurnMode);
 
         /// <summary>A battle for this save. <paramref name="difficulty"/> is the profile's dial 1..10 (GG-T309; the app passes
-        /// <c>Settings.Difficulty.Level</c>, the soaks GRIDGAME_DIFFICULTY); the default <see cref="DifficultyTable.Neutral"/> is unscaled.
+        /// <c>Settings.Difficulty.Level</c>, the soaks CONVERGENCE_DIFFICULTY); the default <see cref="DifficultyTable.Neutral"/> is unscaled.
         /// <paramref name="profileTurnMode"/> is the profile's turn mode (§2.13, GG-T773; the app passes <c>Settings.TurnMode</c>);
         /// the save's lock wins over it (<see cref="TurnModeSetting.Resolve"/>).</summary>
         public static BattleSetup Build(ContentDb c, SaveData s, StageDef stage, int seed, int difficulty = DifficultyTable.Neutral,

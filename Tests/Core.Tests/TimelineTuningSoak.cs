@@ -14,13 +14,13 @@ using NUnit.Framework;
 namespace Convergence.Tests
 {
     /// <summary>
-    /// GG-T321: a measurement soak for the re-entry timeline (GG-T318), not a gate. With GRIDGAME_TIMELINE_SOAK=&lt;out.md&gt;
+    /// GG-T321: a measurement soak for the re-entry timeline (GG-T318), not a gate. With CONVERGENCE_TIMELINE_SOAK=&lt;out.md&gt;
     /// it plays the main campaign stages with the smart and casual bots and reports, per stage: wins, the gap between
     /// consecutive enemy turns (median, share under a minimum drag), the forced-Guard share of hero actions and the
     /// actions per window. Unset, it does nothing.
-    /// Knobs: GRIDGAME_DIFFICULTY (1..10, default 10); GRIDGAME_SOAK_PARTY = campaign (default: the party the campaign has at
-    /// that stage, starting with the real three) | six; GRIDGAME_SOAK_PER_STAGE (default 4); GRIDGAME_MINGAP / GRIDGAME_MAXSPREAD
-    /// / GRIDGAME_JITTER override that difficulty row's spacing; GRIDGAME_TUNE="EntryBaseSeconds=4;RecoverBaseSeconds=1"
+    /// Knobs: CONVERGENCE_DIFFICULTY (1..10, default 10); CONVERGENCE_SOAK_PARTY = campaign (default: the party the campaign has at
+    /// that stage, starting with the real three) | six; CONVERGENCE_SOAK_PER_STAGE (default 4); CONVERGENCE_MINGAP / CONVERGENCE_MAXSPREAD
+    /// / CONVERGENCE_JITTER override that difficulty row's spacing; CONVERGENCE_TUNE="EntryBaseSeconds=4;RecoverBaseSeconds=1"
     /// overrides BattleConfig statics.
     /// </summary>
     public class TimelineTuningSoak
@@ -32,26 +32,26 @@ namespace Convergence.Tests
         }
 
         private static float? EnvF(string name) =>
-            float.TryParse(Environment.GetEnvironmentVariable(name), NumberStyles.Float, CultureInfo.InvariantCulture, out var v) ? v : (float?)null;
+            float.TryParse(TestKit.Env(name), NumberStyles.Float, CultureInfo.InvariantCulture, out var v) ? v : (float?)null;
 
         [Test]
         public void Timeline_tuning_soak()
         {
-            var outPath = Environment.GetEnvironmentVariable("GRIDGAME_TIMELINE_SOAK");
-            if (string.IsNullOrEmpty(outPath)) { TestContext.Out.WriteLine("GRIDGAME_TIMELINE_SOAK not set — nothing run"); return; }
+            var outPath = TestKit.Env("CONVERGENCE_TIMELINE_SOAK");
+            if (string.IsNullOrEmpty(outPath)) { TestContext.Out.WriteLine("CONVERGENCE_TIMELINE_SOAK not set — nothing run"); return; }
 
             int difficulty = BotDifficulty.FromEnv();
-            string partyMode = Environment.GetEnvironmentVariable("GRIDGAME_SOAK_PARTY") ?? "campaign";
-            int perStage = int.TryParse(Environment.GetEnvironmentVariable("GRIDGAME_SOAK_PER_STAGE"), out var ps) ? ps : 4;
+            string partyMode = TestKit.Env("CONVERGENCE_SOAK_PARTY") ?? "campaign";
+            int perStage = int.TryParse(TestKit.Env("CONVERGENCE_SOAK_PER_STAGE"), out var ps) ? ps : 4;
             var row = DifficultyTable.At(difficulty);
-            if (EnvF("GRIDGAME_MINGAP") is float mg) row.MinGapSeconds = mg;
-            if (EnvF("GRIDGAME_MAXSPREAD") is float sp) row.MaxSpreadSeconds = sp;
-            if (EnvF("GRIDGAME_JITTER") is float jt) row.JitterSeconds = jt;
-            foreach (var kv in (Environment.GetEnvironmentVariable("GRIDGAME_TUNE") ?? "").Split(';', StringSplitOptions.RemoveEmptyEntries))
+            if (EnvF("CONVERGENCE_MINGAP") is float mg) row.MinGapSeconds = mg;
+            if (EnvF("CONVERGENCE_MAXSPREAD") is float sp) row.MaxSpreadSeconds = sp;
+            if (EnvF("CONVERGENCE_JITTER") is float jt) row.JitterSeconds = jt;
+            foreach (var kv in (TestKit.Env("CONVERGENCE_TUNE") ?? "").Split(';', StringSplitOptions.RemoveEmptyEntries))
             {
                 var parts = kv.Split('=');
                 var f = typeof(BattleConfig).GetField(parts[0].Trim());
-                Assert.That(f != null && !f.IsLiteral && !f.IsInitOnly, $"GRIDGAME_TUNE: {parts[0]} is not a tunable BattleConfig field");
+                Assert.That(f != null && !f.IsLiteral && !f.IsInitOnly, $"CONVERGENCE_TUNE: {parts[0]} is not a tunable BattleConfig field");
                 f.SetValue(null, Convert.ChangeType(float.Parse(parts[1], CultureInfo.InvariantCulture), f.FieldType, CultureInfo.InvariantCulture));
             }
 
@@ -66,8 +66,8 @@ namespace Convergence.Tests
             sb.AppendLine("|---|---|---|---|---|---|---|---|");
             var bots = new[] { "smart", "skilled", "casual" };
             var totals = bots.ToDictionary(b => b, _ => new Tally());
-            float skilledLevel = EnvF("GRIDGAME_SKILLED_LEVEL") ?? HeroBot.SkilledSkillLevel;
-            float skilledThink = EnvF("GRIDGAME_SKILLED_THINK") ?? HeroBot.SkilledThinkSeconds;
+            float skilledLevel = EnvF("CONVERGENCE_SKILLED_LEVEL") ?? HeroBot.SkilledSkillLevel;
+            float skilledThink = EnvF("CONVERGENCE_SKILLED_THINK") ?? HeroBot.SkilledThinkSeconds;
             sb.Insert(sb.ToString().IndexOf("| stage", StringComparison.Ordinal), $"Skilled bot: SkillLevel {skilledLevel}, think {skilledThink}s\n\n");
             int battle = 0;
             for (int si = 0; si < stages.Count; si++)

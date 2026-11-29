@@ -25,12 +25,23 @@ namespace Convergence.Tests
 
         public static string ContentDir => Path.Combine(RepoRoot, "Assets", "GridGame", "Resources", "Content");
 
+        /// <summary>GG-T2270: reads a CONVERGENCE_* soak variable, falling back to its old GRIDGAME_* name so shells and
+        /// scheduled jobs that still set the old one keep working.</summary>
+        public static string Env(string name)
+        {
+            var v = Environment.GetEnvironmentVariable(name);
+            const string prefix = "CONVERGENCE_";
+            if (v == null && name.StartsWith(prefix, StringComparison.Ordinal))
+                v = Environment.GetEnvironmentVariable("GRIDGAME_" + name.Substring(prefix.Length));
+            return v;
+        }
+
         private static ContentDb real;
         public static ContentDb Real => real ??= ContentLoader.Load(name =>
         {
-            // GG-T276: a balance experiment can point GRIDGAME_CONTENT_OVERRIDE_DIR at scratch copies of some content files
+            // GG-T276: a balance experiment can point CONVERGENCE_CONTENT_OVERRIDE_DIR at scratch copies of some content files
             // (e.g. an abilities.json with other costs); any file there wins over the repo's, the rest load as usual.
-            var o = Environment.GetEnvironmentVariable("GRIDGAME_CONTENT_OVERRIDE_DIR");
+            var o = TestKit.Env("CONVERGENCE_CONTENT_OVERRIDE_DIR");
             var op = string.IsNullOrEmpty(o) ? null : Path.Combine(o, name + ".json");
             if (op != null && File.Exists(op)) return File.ReadAllText(op);
             var p = Path.Combine(ContentDir, name + ".json");
@@ -38,7 +49,7 @@ namespace Convergence.Tests
         });
 
         /// <summary>
-        /// GG-T777 (bible §2.13): the turn mode every bot soak plays — GRIDGAME_TURN_MODE names a <see cref="TurnMode"/>
+        /// GG-T777 (bible §2.13): the turn mode every bot soak plays — CONVERGENCE_TURN_MODE names a <see cref="TurnMode"/>
         /// (any case); unset is <see cref="TurnMode.PartyWindow"/>, today's rule. An unknown or not-yet-built mode throws
         /// (<see cref="TurnModeSetting.TryParseBuilt"/>) so a typo never silently measures PartyWindow.
         /// </summary>
@@ -46,9 +57,9 @@ namespace Convergence.Tests
         {
             get
             {
-                var v = Environment.GetEnvironmentVariable("GRIDGAME_TURN_MODE");
+                var v = TestKit.Env("CONVERGENCE_TURN_MODE");
                 if (string.IsNullOrWhiteSpace(v)) return TurnMode.PartyWindow;
-                if (!TurnModeSetting.TryParseBuilt(v, out var mode, out var error)) throw new ArgumentException("GRIDGAME_TURN_MODE: " + error);
+                if (!TurnModeSetting.TryParseBuilt(v, out var mode, out var error)) throw new ArgumentException("CONVERGENCE_TURN_MODE: " + error);
                 return mode;
             }
         }

@@ -331,7 +331,7 @@ updated: 2026-10-09
   join the starting party (§25.14).
 - Call the owner may overrule: **a defeat keeps its XP** (§22.2) — without it a learning player could never get past a
   20-wave first battle.
-- Harness: `tools/harness.py` now uses port 7787 (`GRIDGAME_PORT`); GridGameCaravan's player also listens on 7777.
+- Harness: `tools/harness.py` now uses port 7787 (`CONVERGENCE_PORT`); GridGameCaravan's player also listens on 7777.
 
 ## 2026-10-11 — armor plates and corpses (owner)
 
@@ -900,7 +900,7 @@ Owner: "This is a difficulty question, and the higher the difficulty the greater
   - `DifficultyTable` (validated, monotonic) scales enemy HP and plates ×0.55→×1.0, enemy damage to heroes ×0.60→×1.0 and enemy level −2→0 from 1 to 10. Level 10 is the designed game: its enemy side is exactly as authored, so every balance number still holds there.
   - Rewards rise with the dial: coins, XP and drop chance ×0.6 at 1 → ×1.0 at 5 → **×1.5 at 10**. *Effect on the default game:* a player at 10 now earns 1.5× the gold, XP and drops the economy paid before; the curve is one table row per level if that needs retuning.
   - Old settings migrate: Easy → 5, a below-×1 Custom → the nearest level, everything else → 10.
-  - Soaks fight at `GRIDGAME_DIFFICULTY` (default 10); `polish.py --balance --difficulty N`.
+  - Soaks fight at `CONVERGENCE_DIFFICULTY` (default 10); `polish.py --balance --difficulty N`.
 - *(Tests: `DifficultyTests`.)*
 
 ## 2026-11-06 — Defenders evade: Evasion from AGI and Luck, dodge synergies (owner, GG-T297)
@@ -1652,7 +1652,7 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
   into the party's totals.
 - **Now:** support healing is a heal whose source is the supporter of the last Heal support action (until the next
   support action or pincer); support counts and heal totals are hero-side only. The table gains average held seconds
-  per move and an `ALL` row. With `GRIDGAME_SOAK_OUT` set to a folder, each bot (greedy, casual) also writes
+  per move and an `ALL` row. With `CONVERGENCE_SOAK_OUT` set to a folder, each bot (greedy, casual) also writes
   `held-turn-<label>.json`: raw sums plus winPct, turnUsedPct, avgHeldSeconds, guardPct, forcedPct, mana by reason,
   support heal/buff/haste/cleanse, per stage and overall. No gameplay or `BattleConfig` value changed.
 - *Why:* GG-T596 tunes against agreed targets and needs numbers it can read, overall and per stage, that measure the

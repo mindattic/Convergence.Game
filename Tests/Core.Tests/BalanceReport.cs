@@ -171,16 +171,16 @@ namespace Convergence.Tests
         /// <summary>GG-T540: the economy instrument behind <c>tools/polish.py --balance</c>. Plays the managed-camp rows
         /// (greedy and casual, trio start with story recruits, 4 seeds each) and writes where the main campaign's gold went —
         /// battle pay against each camp phase, per run and per theme, plus repair/salvage/break counts — as JSON to
-        /// GRIDGAME_ECONOMY_OUT. Ignored without that variable, so the regular suite doesn't play these campaigns twice.</summary>
-        /// <summary>GG-T276: campaign seeds per economy row (GRIDGAME_ECONOMY_SEEDS, default 4); more seeds average out a single seed's luck.</summary>
+        /// CONVERGENCE_ECONOMY_OUT. Ignored without that variable, so the regular suite doesn't play these campaigns twice.</summary>
+        /// <summary>GG-T276: campaign seeds per economy row (CONVERGENCE_ECONOMY_SEEDS, default 4); more seeds average out a single seed's luck.</summary>
         private static readonly int EconomySeeds =
-            int.TryParse(System.Environment.GetEnvironmentVariable("GRIDGAME_ECONOMY_SEEDS"), out var es) && es > 0 ? es : 4;
+            int.TryParse(TestKit.Env("CONVERGENCE_ECONOMY_SEEDS"), out var es) && es > 0 ? es : 4;
 
         [Test]
         public void Economy_ledger()
         {
-            var outPath = System.Environment.GetEnvironmentVariable("GRIDGAME_ECONOMY_OUT");
-            if (string.IsNullOrEmpty(outPath)) Assert.Ignore("set GRIDGAME_ECONOMY_OUT (tools/polish.py --balance does)");
+            var outPath = TestKit.Env("CONVERGENCE_ECONOMY_OUT");
+            if (string.IsNullOrEmpty(outPath)) Assert.Ignore("set CONVERGENCE_ECONOMY_OUT (tools/polish.py --balance does)");
             int seeds = EconomySeeds;
             var json = new StringBuilder("{");
             string Obj(Dictionary<string, int> d) => "{" + string.Join(",", d.Select(kv => $"\"{kv.Key}\":{kv.Value / (float)seeds:F1}")) + "}";

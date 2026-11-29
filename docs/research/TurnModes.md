@@ -20,7 +20,7 @@ Fixed inputs (the same for every mode, GG-T778):
   is a 0/4 wall for the bots (GG-T742, GG-T919).
 - **Seeds:** 1, 2, 3 (up to 4 attempts per stage; a seed's run stops at a stage it cannot clear).
 - **Bots:** smart (`HeroBot` randomness 0, the soak's `greedy` case) and casual (randomness 0.5).
-- **Difficulty:** 5 and 10 (`GRIDGAME_DIFFICULTY`).
+- **Difficulty:** 5 and 10 (`CONVERGENCE_DIFFICULTY`).
 
 Each row pools every listed stage across the seeds ("ALL"). Columns follow the TURN_MODES.md metrics: win %, runs,
 battle length (hero actions, enemy turns, seconds per run), decisions per player turn (heroes able to act, legal actions
@@ -138,7 +138,7 @@ against the soak's 900-command cap), so some casual losses, mostly the 11 at swa
 rather than real defeats. The soak doesn't separate the two yet (follow-up ticket).
 
 **GG-T1175 follow-up.** The soak report and `tools/turn_modes.py` now have a `capped` column: battles that end with neither
-Victory nor Defeat when BotRunner's 900-command cap runs out. Probe on 1b733a3b (Core only, `GRIDGAME_SOAK_STAGES=swamp-01`,
+Victory nor Defeat when BotRunner's 900-command cap runs out. Probe on 1b733a3b (Core only, `CONVERGENCE_SOAK_STAGES=swamp-01`,
 seed 1, casual, difficulty 5): all 4 attempts were capped (0 wins, 4 capped, about 892 hero actions and 897 enemy turns per
 run, 0 refusals, 0 defeats, downtime max 3). So the swamp-01 casual "losses" are cap timeouts, not Defeats, and no refusal or
 stuck-round was seen (rounds keep resetting, about 1 hero action per enemy turn). Heroes per round at the sampled turn starts

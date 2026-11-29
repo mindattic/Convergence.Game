@@ -99,7 +99,7 @@ python tools/telemetry_report.py RUN   # endless-run telemetry report (win rates
                                        #   -> artifacts/endless/RUN/report.md + report.html
 ```
 
-Each worktree's harness gets its own port derived from its path; set `GRIDGAME_PORT` to override. Screenshots land in `artifacts/<run>/`.
+Each worktree's harness gets its own port derived from its path; set `CONVERGENCE_PORT` to override. (The old `GRIDGAME_PORT` and other `GRIDGAME_*` names still work.) Screenshots land in `artifacts/<run>/`.
 
 Content and art tools: the art, audio and content authoring scripts (portraits, icons, tiles, sound effects, music,
 lesson images, the weapon and counter-item generators, vendor tiers, lorem placeholders, the Midjourney male-variant

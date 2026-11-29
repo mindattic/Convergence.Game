@@ -1,7 +1,7 @@
 """Turn-mode comparison soak (GG-T778, docs/TURN_MODES.md).
 
 For each requested turn mode and difficulty, runs the HeldTurnSoakReport bot soak headlessly
-(`dotnet test --filter`) with GRIDGAME_TURN_MODE set to that mode, on one fixed stage list and seed set, for the smart
+(`dotnet test --filter`) with CONVERGENCE_TURN_MODE set to that mode, on one fixed stage list and seed set, for the smart
 (greedy, randomness 0) and casual (randomness 0.5) bots. The soak writes turn-mode-<mode>-<bot>.json per bot
 (GG-T913); this script gathers them into artifacts/turn-modes/<date>/ as turn-mode-<mode>-<bot>-d<difficulty>.json and
 prints one markdown comparison table (the docs/TURN_MODES.md metrics, all listed stages pooled), plus a per-stage win
@@ -12,9 +12,9 @@ table with --per-stage.
     python tools/turn_modes.py --dry-run                    # print the dotnet commands and env, run nothing
     python tools/turn_modes.py --table artifacts/turn-modes/2026-11-24   # re-print the table from gathered JSONs
 
-The soak knobs it sets (HeldTurnSoakReport): GRIDGAME_TURN_MODE, GRIDGAME_DIFFICULTY, GRIDGAME_SOAK_STAGES (the
-campaign is still played in order up to the last listed stage, only the listed ones are tallied), GRIDGAME_SOAK_SEEDS
-and GRIDGAME_SOAK_OUT.
+The soak knobs it sets (HeldTurnSoakReport): CONVERGENCE_TURN_MODE, CONVERGENCE_DIFFICULTY, CONVERGENCE_SOAK_STAGES (the
+campaign is still played in order up to the last listed stage, only the listed ones are tallied), CONVERGENCE_SOAK_SEEDS
+and CONVERGENCE_SOAK_OUT.
 """
 import argparse
 import datetime
@@ -104,11 +104,11 @@ def run_one(args, mode, difficulty, out, scratch, failed):
     """One dotnet test run: both requested bots for one mode at one difficulty. Returns the gathered JSON paths."""
     raw = os.path.join(scratch, f"{mode}-d{difficulty}")
     env = {
-        "GRIDGAME_TURN_MODE": mode,
-        "GRIDGAME_DIFFICULTY": str(difficulty),
-        "GRIDGAME_SOAK_STAGES": ",".join(args.stages),
-        "GRIDGAME_SOAK_SEEDS": ",".join(map(str, args.seeds)),
-        "GRIDGAME_SOAK_OUT": raw,
+        "CONVERGENCE_TURN_MODE": mode,
+        "CONVERGENCE_DIFFICULTY": str(difficulty),
+        "CONVERGENCE_SOAK_STAGES": ",".join(args.stages),
+        "CONVERGENCE_SOAK_SEEDS": ",".join(map(str, args.seeds)),
+        "CONVERGENCE_SOAK_OUT": raw,
     }
     cmd = ["dotnet", "test", PROJ, "--filter", soak_filter(args.bots), "--logger", "console;verbosity=normal"]
     if args.dry_run:

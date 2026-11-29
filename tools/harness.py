@@ -94,9 +94,9 @@ EXE = os.path.join(ROOT, "Build", "Windows", "GridGame.exe")
 # agent's run mid-battle with no crash/exception trail (confirmed live: a 5h stress run here died
 # after ~5 minutes with a clean Application.Quit() shutdown sequence in Player.log that this script
 # never requested). Deriving the default from the worktree's own path keeps every worktree's harness
-# on its own port automatically; GRIDGAME_PORT still overrides it for anyone who wants a fixed value.
+# on its own port automatically; CONVERGENCE_PORT still overrides it for anyone who wants a fixed value.
 _DEFAULT_PORT = 20000 + (int(hashlib.sha1(ROOT.encode()).hexdigest(), 16) % 20000)
-PORT = int(os.environ.get("GRIDGAME_PORT", str(_DEFAULT_PORT)))
+PORT = int(os.environ.get("CONVERGENCE_PORT") or os.environ.get("GRIDGAME_PORT", str(_DEFAULT_PORT)))  # GG-T2270: old name still read
 BASE = f"http://127.0.0.1:{PORT}"
 
 # GG-T314: set from __main__ when --headless is anywhere in argv (stripped before each subcommand's
@@ -1718,7 +1718,7 @@ def frontdoor(run="frontdoor", capture=True, name="Rowan", retries=2):
     -saveRoot (artifacts/<run>/saves, wiped first), one game player, with -coach so every lesson runs. Not a soak.
       splash (-start splash: the boot a player gets; automation otherwise opens on the Title) -> Create Profile, all
       three steps (name typed, Next, Next, Begin) -> Main Menu (the profile row shows the name) -> Start Campaign (no
-      slot picker: every slot is empty) -> team pick -> New to GridGame? -> Play the drills -> opening crawl, Skip ->
+      slot picker: every slot is empty) -> team pick -> New to Convergence? -> Play the drills -> opening crawl, Skip ->
       any Founding dialogue -> drills 1..5 played through coach_battle (each popup and mark followed, the bot's move
       between lessons; a lost drill is retried) -> the last drill's To Camp -> the graduation card (Lead on) -> Camp's
       first-visit lesson (hub-adventure) followed with coach_follow.
@@ -1775,8 +1775,8 @@ def frontdoor(run="frontdoor", capture=True, name="Rowan", retries=2):
         if not _lock_party():
             fails.append("the team pick didn't lock in the starting party")
 
-        # 5. New to GridGame? -> Play the drills.
-        _step("new-to-gridgame")
+        # 5. New to Convergence? -> Play the drills.
+        _step("new-to-convergence")
         end = time.time() + 15
         while time.time() < end and not call("names", prefix="choose-first"):
             if call("names", prefix="variant-female"):  # only with -variants; take the default look
@@ -1784,10 +1784,10 @@ def frontdoor(run="frontdoor", capture=True, name="Rowan", retries=2):
             time.sleep(0.5)
         if call("names", prefix="choose-first"):
             time.sleep(0.6)
-            shot("07-new-to-gridgame")
+            shot("07-new-to-convergence")
             call("click", name="choose-first"); time.sleep(1.0)
         else:
-            fails.append("New to GridGame? never asked")
+            fails.append("New to Convergence? never asked")
 
         # 6. The opening crawl (Skip), then any Founding dialogue.
         _step("opening-crawl")

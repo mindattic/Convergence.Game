@@ -17,14 +17,14 @@ namespace Convergence.Tests
     /// effects (§1.2.3): plays the campaign with bots and tabulates average turn time used, Guard frequency, mana from
     /// Guard vs pincers (and the other sources), support heal / buff / haste / cleanse totals and win rate per stage,
     /// plus an all-stages row. Every tuning number it reports on lives in <see cref="BattleConfig"/>. Asserts only that
-    /// nothing stalls. GG-T595: with GRIDGAME_SOAK_OUT set to a folder, each bot's table is also written there as
+    /// nothing stalls. GG-T595: with CONVERGENCE_SOAK_OUT set to a folder, each bot's table is also written there as
     /// <c>held-turn-&lt;label&gt;.json</c> (raw sums and derived rates) for the GG-T596 tuning pass. GG-T913: the
     /// turn-mode comparison metrics of docs/TURN_MODES.md (battle length, decisions per player turn, hero actions per enemy
     /// turn, downtime, pincers and chains, forced vs chosen Guards, slot uses by kind, bot refusals, combo results) for
-    /// the mode GRIDGAME_TURN_MODE names (<see cref="TestKit.SoakTurnMode"/>), also written as
-    /// <c>turn-mode-&lt;mode&gt;-&lt;label&gt;.json</c>. GG-T778 (tools/turn_modes.py): GRIDGAME_SOAK_STAGES=<id>[,<id>...] tallies
+    /// the mode CONVERGENCE_TURN_MODE names (<see cref="TestKit.SoakTurnMode"/>), also written as
+    /// <c>turn-mode-&lt;mode&gt;-&lt;label&gt;.json</c>. GG-T778 (tools/turn_modes.py): CONVERGENCE_SOAK_STAGES=<id>[,<id>...] tallies
     /// only those stages (the campaign is still played in order up to the last of them, so each is met at its campaign
-    /// level), GRIDGAME_SOAK_SEEDS=<n>[,<n>...] replaces the default seeds 1..3, and GRIDGAME_DIFFICULTY=1..10 plays that
+    /// level), CONVERGENCE_SOAK_SEEDS=<n>[,<n>...] replaces the default seeds 1..3, and CONVERGENCE_DIFFICULTY=1..10 plays that
     /// difficulty (unset keeps the raw, neutral rules this report always used).
     /// </summary>
     public class HeldTurnSoakReport
@@ -266,7 +266,7 @@ namespace Convergence.Tests
             var seedList = SoakSeeds();
             int seeds = seedList.Count;
             var onlyStages = SoakStages();
-            var difficultyEnv = System.Environment.GetEnvironmentVariable("GRIDGAME_DIFFICULTY");
+            var difficultyEnv = TestKit.Env("CONVERGENCE_DIFFICULTY");
             int difficulty = string.IsNullOrWhiteSpace(difficultyEnv) ? DifficultyTable.Neutral : BotDifficulty.FromEnv(); // GG-T778
             foreach (int seed in seedList)
             {
@@ -284,7 +284,7 @@ namespace Convergence.Tests
                     {
                         DialogueRunner.PlayPendingBeatsHeadless(c, s, stage.Id);
                         CampRoutine.Run(c, s);
-                        var setup = BattleFactory.Build(c, s, stage.Id, battleSeed++, difficulty, SoakTurnMode); // GG-T777: GRIDGAME_TURN_MODE
+                        var setup = BattleFactory.Build(c, s, stage.Id, battleSeed++, difficulty, SoakTurnMode); // GG-T777: CONVERGENCE_TURN_MODE
                         Row row;
                         if (!tally) row = new Row(); // GG-T778: played to reach the listed stages, not reported
                         else if (!rows.TryGetValue(stage.Id, out row)) rows[stage.Id] = row = new Row();
@@ -321,7 +321,7 @@ namespace Convergence.Tests
             sb.AppendLine(ModeLine("ALL", all));
             TestContext.Out.WriteLine(sb.ToString());
 
-            var outDir = System.Environment.GetEnvironmentVariable("GRIDGAME_SOAK_OUT");
+            var outDir = TestKit.Env("CONVERGENCE_SOAK_OUT");
             if (!string.IsNullOrEmpty(outDir))
             {
                 System.IO.Directory.CreateDirectory(outDir);
@@ -337,25 +337,25 @@ namespace Convergence.Tests
             Assert.That(rows, Is.Not.Empty);
         }
 
-        /// <summary>GG-T778: GRIDGAME_SOAK_SEEDS=<n>[,<n>...] (default 1,2,3).</summary>
+        /// <summary>GG-T778: CONVERGENCE_SOAK_SEEDS=<n>[,<n>...] (default 1,2,3).</summary>
         private static List<int> SoakSeeds()
         {
-            var v = System.Environment.GetEnvironmentVariable("GRIDGAME_SOAK_SEEDS");
+            var v = TestKit.Env("CONVERGENCE_SOAK_SEEDS");
             if (string.IsNullOrWhiteSpace(v)) return new List<int> { 1, 2, 3 };
             return v.Split(',', System.StringSplitOptions.RemoveEmptyEntries | System.StringSplitOptions.TrimEntries)
                 .Select(x => int.Parse(x, CultureInfo.InvariantCulture)).ToList();
         }
 
-        /// <summary>GG-T778: GRIDGAME_SOAK_STAGES=<id>[,<id>...], or null for every campaign stage. An id that is not a
+        /// <summary>GG-T778: CONVERGENCE_SOAK_STAGES=<id>[,<id>...], or null for every campaign stage. An id that is not a
         /// campaign stage throws, so a typo never silently measures nothing.</summary>
         private static HashSet<string> SoakStages()
         {
-            var v = System.Environment.GetEnvironmentVariable("GRIDGAME_SOAK_STAGES");
+            var v = TestKit.Env("CONVERGENCE_SOAK_STAGES");
             if (string.IsNullOrWhiteSpace(v)) return null;
             var set = new HashSet<string>(v.Split(',', System.StringSplitOptions.RemoveEmptyEntries | System.StringSplitOptions.TrimEntries));
             var known = new HashSet<string>(Real.CampaignStages().Select(st => st.Id));
             var bad = set.Where(id => !known.Contains(id)).ToList();
-            if (bad.Count > 0) throw new System.ArgumentException("GRIDGAME_SOAK_STAGES: not campaign stages: " + string.Join(", ", bad));
+            if (bad.Count > 0) throw new System.ArgumentException("CONVERGENCE_SOAK_STAGES: not campaign stages: " + string.Join(", ", bad));
             return set;
         }
 
