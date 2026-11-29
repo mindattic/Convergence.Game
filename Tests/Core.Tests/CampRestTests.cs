@@ -1,7 +1,7 @@
 using Convergence.Core.World;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Camp night rules (GG-T1697, 28.6): meal, 8-hour sleep, Well Rested until the next nightfall.</summary>
     public class CampRestTests

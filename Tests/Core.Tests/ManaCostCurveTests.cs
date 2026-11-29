@@ -7,9 +7,9 @@ using Convergence.Core.Bot;
 using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T373: spell prices on the 1–12 curve (BIBLE §3.1.1), folded onto the 1..4 costs (GG-T673); a cost of N
     /// costs N x <see cref="BattleConfig.ManaPointsPerOrb"/> points from the party pool (§3.1.0). Owner 2026-11-08: "with 12 mana

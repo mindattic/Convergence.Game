@@ -5,9 +5,9 @@ using Convergence.Core.Rules;
 using Convergence.Meta;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T1033 (docs/design/skill-hexagon/PLAN.md, Saves): a save from before the skill hexagon stands each hero
     /// on the board when it loads: its class Start path plus the cheapest route to every ability it knows, free; spent

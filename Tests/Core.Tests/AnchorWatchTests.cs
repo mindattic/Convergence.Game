@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The Anchor Watch (GG-T334, BIBLE §14.16): three undying knights of the arches. A Sentry that never leaves its
     /// post and answers blows with a chilling riposte, a Reaver whose oath holds once, and a Vigilant that lends the Watch

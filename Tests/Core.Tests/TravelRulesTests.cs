@@ -4,9 +4,9 @@ using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T1785: travel rules (mana as pool points and wounds carry on the road, a loss camps, camp rest heals free, Medic Wagon).</summary>
     public class TravelRulesTests

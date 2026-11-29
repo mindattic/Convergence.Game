@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The Machinist's Barricade (GG-T934, BIBLE §7 and §14.23): it raises a <c>machinist_barricade</c> on an
     /// empty tile for 20 s. Nothing walks through it; a line charge stops at it, sparing whoever is behind, and bashes it;

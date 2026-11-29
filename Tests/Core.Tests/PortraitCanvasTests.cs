@@ -5,9 +5,9 @@ using System.IO.Compression;
 using System.Linq;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>
     /// GG-T352. Owner 2026-11-07: "all characters are 1024x1024 with transparent backgrounds; that's the rule, that's

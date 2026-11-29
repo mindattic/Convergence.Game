@@ -4,7 +4,7 @@ using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Generic Cohesion scenes (GG-T1623 content, GG-T1627 runtime): selector validation, DialogueRunner.GenericMatch
     /// scoring, BondScenes offering one generic per pair per Level, the pair flag, and PlayBondScenesHeadless.</summary>

@@ -6,9 +6,9 @@ using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Magnetize (§7, GG-T878): the Tinkerer's spell drags every plated or Tech-tagged foe within 3 of the picked
     /// tile up to 2 tiles toward it, nearest first, and swings their plates to face it; Heavy foes resist unless Floating,

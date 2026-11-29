@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T1134 (BIBLE §25.6.6.1, slice 2 leftovers). The engine seam: a class carries an Element and an ability
     /// flagged ElementFromCaster takes it, with that element's row of ElementVariants (numbers and rider). The four ninja

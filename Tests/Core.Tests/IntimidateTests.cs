@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T884: the Blue Lion's Intimidate (bible §7): a roar that leaves every adjacent foe Frightened of the Lion,
     /// so on its next turn it backs straight away - into a firewall, out of a pincer round a hero - and the HeroBot's

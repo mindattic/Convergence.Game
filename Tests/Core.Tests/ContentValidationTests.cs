@@ -2,7 +2,7 @@ using Convergence.Core.Content;
 using System.Linq;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>
     /// Only the happy path (real content validates clean, ContentAndSoakTests) was covered before this

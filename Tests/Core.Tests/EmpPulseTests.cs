@@ -6,9 +6,9 @@ using Convergence.Core.Bot;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The Technician's EMP Pulse (GG-T879, BIBLE §7): a Square(1) spell that touches only Tech-tagged foes,
     /// silencing each and staggering its held cast (cancelled past its own length), and whose "emp" tile reactions show and

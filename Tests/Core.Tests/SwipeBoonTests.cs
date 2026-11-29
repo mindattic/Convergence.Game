@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Swipe Boon (§7, GG-T866): the Thief lifts one boon (Empowered, Ward, Protection, Blurred, Regen) off an
     /// adjacent foe and wears it with the time it had left; the hero bot only wants it against a buffed foe.</summary>

@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Bramble Snare (§7, GG-T881): the Wild Child roots one foe for 2 turns; roots landing on a Line charger snap
     /// its charge off; the hero bot only wants it on a foe that would get away, a Line charger or a hooker.</summary>

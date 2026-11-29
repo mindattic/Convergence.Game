@@ -3,9 +3,9 @@ using System.IO;
 using System.Linq;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T1667: world.json loads through the content pipeline and WorldContent.Validate's rules each fail with a clear message.</summary>
     public class WorldContentTests

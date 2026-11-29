@@ -3,9 +3,9 @@ using System.IO;
 using System.Linq;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The platform-free save transfer code (§15.2, GG-T607): a slot as copyable text that reads back into the same
     /// save, refuses anything damaged, foreign or newer, and spots a paid save already on the device.</summary>

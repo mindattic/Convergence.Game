@@ -4,9 +4,9 @@ using Convergence.Core.Content;
 using Convergence.Meta;
 using Newtonsoft.Json;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>§25.18 (GG-T232): the paywall hooks and the party's Rested pool.</summary>
     public class PaywallRestedTests

@@ -3,7 +3,7 @@ using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T174: Camp stations open one at a time; a closed one says when it arrives; nothing used ever relocks.</summary>
     public class CampUnlocksTests

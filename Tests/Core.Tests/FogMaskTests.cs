@@ -2,7 +2,7 @@ using Convergence.Core.Content;
 using Convergence.Core.World;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Fog-of-war reveal mask (GG-T1687): circle, band, clamping, round-trip, idempotence, node visibility.</summary>
     public class FogMaskTests

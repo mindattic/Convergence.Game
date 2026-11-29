@@ -6,7 +6,7 @@ using Convergence.Meta;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T923: Codex unlock tracking (SaveData.Codex / CodexRead, save v16); GG-T929: its live hooks.</summary>
     public class CodexTests

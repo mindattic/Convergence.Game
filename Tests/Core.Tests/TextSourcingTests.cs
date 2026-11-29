@@ -7,7 +7,7 @@ using Convergence.Meta;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T355 Phase 2 (BIBLE §27.2, docs/PROSE.md): the game handles gameplay, Prose handles narrative. Every
     /// story string comes from Content/Text (Prose-applied, or the one-time seed); the gameplay JSON holds none; the

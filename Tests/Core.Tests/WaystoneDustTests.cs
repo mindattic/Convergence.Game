@@ -3,7 +3,7 @@ using Convergence.Core.Content;
 using Convergence.Core.World;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Mana Dust at woken waystones and the Somnolith step (GG-T1693).</summary>
     public class WaystoneDustTests

@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The scorpion's burrow ambush (GG-T901, BIBLE §14.23): with no hero adjacent it goes under (off the board,
     /// untargetable) leaving a hidden burrow mark on its tile, and surfaces under the nearest hero 1.5 s later as a queued,

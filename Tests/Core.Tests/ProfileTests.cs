@@ -6,7 +6,7 @@ using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 using Unity.Shared.Core;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T99 (bible §15.4): player profiles on com.mindattic.unity.shared — the legacy-save migration, per-profile
     /// isolation of saves and settings, and switching profiles reloading settings. Every test runs in its own temp folder,

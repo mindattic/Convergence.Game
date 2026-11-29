@@ -4,9 +4,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Covers the Merchant's rotating "Used / Bargain" shelf: discounted, pre-worn weapons and
     /// armor with per-instance durability (bible §25.1, US-246, GG-T38).</summary>

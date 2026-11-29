@@ -80,7 +80,7 @@ if (-not $head) {
 } else {
     Write-Log "suite copy at $wt ($head)"
 }
-# The suite links the sibling Unity.Shared source (Tests/GridGame.Core.csproj); a worktree sits elsewhere, so point
+# The suite links the sibling Unity.Shared source (Tests/Convergence.Core/Convergence.Core.csproj); a worktree sits elsewhere, so point
 # that one relative path at the real sibling with a junction.
 $shared = Join-Path (Split-Path -Parent $repo) "Unity.Shared"
 $wtShared = Join-Path (Split-Path -Parent $wt) "Unity.Shared"

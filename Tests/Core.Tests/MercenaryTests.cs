@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T233: mercenaries hired for a negotiated number of battles, counted down whether used or not,
     /// reoffering when nearly up, and leaving (gear handed back) when the contract runs out.</summary>

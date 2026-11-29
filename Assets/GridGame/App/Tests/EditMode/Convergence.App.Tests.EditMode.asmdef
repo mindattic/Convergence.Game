@@ -1,6 +1,6 @@
 {
-    "name": "GridGame.App.Tests.EditMode",
-    "rootNamespace": "GridGame.App.Tests",
+    "name": "Convergence.App.Tests.EditMode",
+    "rootNamespace": "Convergence.App.Tests",
     "references": [
         "Convergence.Core",
         "Convergence.Meta",

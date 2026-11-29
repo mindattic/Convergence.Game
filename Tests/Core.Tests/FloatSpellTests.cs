@@ -4,9 +4,9 @@ using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Float (§7, GG-T872): the Drifter's spell lays [Floating] on the picked unit, ally or foe (never redirected
     /// onto the caster); a floating Heavy foe can be moved; the hero bot floats a Heavy foe a ready mover can then set into

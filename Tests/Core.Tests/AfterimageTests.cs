@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Afterimage (§1.2.1, §7, GG-T867): the Speedster dashes in a straight line and leaves an afterimage that is a
     /// pincer end of its own for the rest of the action and draws foes' attacks until its next turn, then fades.</summary>

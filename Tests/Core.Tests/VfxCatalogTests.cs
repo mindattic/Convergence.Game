@@ -3,9 +3,9 @@ using System.IO;
 using System.Linq;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T269: vfx.json lists the effect prefabs and vfxstyle.json points elements, tiers and statuses at them.</summary>
     public class VfxCatalogTests

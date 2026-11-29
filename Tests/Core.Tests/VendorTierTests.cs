@@ -4,7 +4,7 @@ using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T538 (BIBLE §25.0.10), owner 2026-11-21: "some are progress gated, some are training gated, the usual."
     /// The Merchant's stock and the Forge and Alchemy recipe lists start small and grow with progress tiers (region clears)

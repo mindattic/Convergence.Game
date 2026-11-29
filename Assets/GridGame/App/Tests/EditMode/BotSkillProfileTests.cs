@@ -1,7 +1,6 @@
-using Convergence.App;
 using NUnit.Framework;
 
-namespace GridGame.App.Tests
+namespace Convergence.App.Tests
 {
     public class BotSkillProfileTests
     {

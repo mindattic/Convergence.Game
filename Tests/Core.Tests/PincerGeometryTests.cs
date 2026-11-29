@@ -4,9 +4,9 @@ using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>
     /// GG-T98: the pincer outline was drawn from end-of-command State, so a member that moved later in the same

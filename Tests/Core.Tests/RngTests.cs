@@ -4,7 +4,7 @@ using System.Linq;
 using Convergence.Core;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>
     /// Battle replays and records are keyed on a seed, so Rng must stay bit-exact across runs (GG-T24).

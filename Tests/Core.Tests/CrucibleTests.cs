@@ -8,9 +8,9 @@ using Convergence.Core.Content;
 using Convergence.Meta;
 using Newtonsoft.Json;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T95: the Crucible (§22.10) — endless escalating waves from camp that keep every reward.</summary>
     public class CrucibleTests

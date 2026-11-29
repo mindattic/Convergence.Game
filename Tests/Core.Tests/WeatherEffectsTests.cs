@@ -2,7 +2,7 @@ using System;
 using Convergence.Core.World;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Weather effects as data (GG-T1690): travel speed, danger, battle overlay and rule per kind.</summary>
     public class WeatherEffectsTests

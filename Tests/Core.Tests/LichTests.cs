@@ -3,9 +3,9 @@ using System.Linq;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The Lich (GG-T331, BIBLE §14.13): a boss caster that rains Soulfire on a 3×3, harvests every hero once at
     /// half HP, and leaves a grave that raises it again unless the party smashes it.</summary>

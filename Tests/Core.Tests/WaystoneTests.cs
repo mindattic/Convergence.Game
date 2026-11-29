@@ -3,7 +3,7 @@ using Convergence.Core.Content;
 using Convergence.Core.World;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Mana Waystone wake rule (GG-T1692): glint under fog, guardian gate, idempotent wake, circles and their union.</summary>
     public class WaystoneTests

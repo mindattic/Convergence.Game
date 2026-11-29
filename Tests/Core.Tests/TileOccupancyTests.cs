@@ -8,9 +8,9 @@ using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>
     /// GG-T97: there can never be two actors occupying the same tile once a slide is over (owner 2026-10-19). The

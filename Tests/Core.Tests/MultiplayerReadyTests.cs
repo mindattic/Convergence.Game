@@ -3,9 +3,9 @@ using System.Linq;
 using Convergence.Core;
 using Convergence.Core.Battle;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>
     /// GG-LAW-13 / Unity.Multiplayer multiplayer-ready rule 8 (GG-T192): a LocalSession with two seats, each commanding

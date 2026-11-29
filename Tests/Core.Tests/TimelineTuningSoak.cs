@@ -11,7 +11,7 @@ using Convergence.Core.Rules;
 using Convergence.Meta;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>
     /// GG-T321: a measurement soak for the re-entry timeline (GG-T318), not a gate. With GRIDGAME_TIMELINE_SOAK=&lt;out.md&gt;

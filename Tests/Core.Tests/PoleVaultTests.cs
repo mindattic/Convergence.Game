@@ -4,9 +4,9 @@ using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T868: the Lancer's Pole Vault (bible §7): a leap over the unit beside it (ally or foe, Heavy included)
     /// onto the free tile beyond, never entering the tile between, with pincers checked on landing; and the HeroBot's

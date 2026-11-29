@@ -4,9 +4,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The Free Holds (GG-T346, BIBLE §22.3.4, STORY.md §5): the owner's seven walled hill-fort landscapes become
     /// the backgrounds of the postgame chapter "The Moors Beyond the Stills" (<c>greenvalley2</c>). Its two stages are

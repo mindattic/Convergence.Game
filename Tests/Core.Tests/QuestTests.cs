@@ -6,9 +6,9 @@ using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Optional side quests (bible §22.11, GG-T237): content, the dialogue vocabulary, battle progress, hand-in.</summary>
     public class QuestTests

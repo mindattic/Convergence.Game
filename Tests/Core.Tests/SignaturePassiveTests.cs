@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T302 (§4.1.2): every hero class and most enemy families carry signature Passive/Reactive abilities, written
     /// as data on the GG-T296 trigger engine, with honest text.</summary>

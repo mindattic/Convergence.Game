@@ -5,9 +5,9 @@ using System.Linq;
 using Convergence.Core.Content;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T1022: skillhex.json loads into <see cref="ContentDb.SkillHex"/> and <see cref="ContentLoader.ValidateSkillHex"/>
     /// holds it to tools/skillhex/validate.py's rules. Each broken fixture is the real board with one thing changed.</summary>

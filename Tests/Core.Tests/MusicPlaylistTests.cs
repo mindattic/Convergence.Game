@@ -4,7 +4,7 @@ using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T456: a stage draws one track from its region's shuffle bag; nothing repeats until the bag empties,
     /// a refill never opens with the track that just played, and a thin region borrows up to MinSize.</summary>

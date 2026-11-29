@@ -2,9 +2,9 @@ using System.Linq;
 using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T357 (BIBLE §22.3.4): the postgame in story order on one rising level curve. The Bloom first, then the
     /// five older chapters (the Free Holds, the Underspire, the Drowned Arks, Deep Shardfall, Under the Anchors), then

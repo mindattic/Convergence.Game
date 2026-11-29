@@ -2,9 +2,9 @@ using System;
 using System.Text;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Cloud save's engine-free rules (§15.2, GG-T608): snapshot names, the snapshot body, which copy wins, and the
     /// one-upload-a-minute debounce. The Play Games plugin itself only moves the bytes these produce.</summary>

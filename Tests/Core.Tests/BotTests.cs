@@ -7,9 +7,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Bot;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     public class BotTests
     {

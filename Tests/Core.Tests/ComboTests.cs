@@ -4,9 +4,9 @@ using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T911 (§1.2.8, GG-T849): the hero combo - supporter credit, variety vs halving, window close, enemy pincers, results.</summary>
     public class ComboTests

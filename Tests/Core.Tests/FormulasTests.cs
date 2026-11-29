@@ -4,7 +4,7 @@ using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     public class FormulasTests
     {

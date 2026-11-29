@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Bot;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The Operative's Time Bomb (GG-T874, BIBLE §7): the spell plants a bomb on a foe that rides it as a queued
     /// hazard (a Follow schedule: its tiles move with the carrier) and blows 4 s of clock later for 16 Fire on the carrier

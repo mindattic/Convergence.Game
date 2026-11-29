@@ -1,9 +1,9 @@
 using System.Linq;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The Drowned Arks' region rule (GG-T362, BIBLE §14.20.4): a tide that rises row by row from the party's
     /// side, slows and wets whoever stands in it, and the three drowned monsters built around it.</summary>

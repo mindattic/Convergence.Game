@@ -1,7 +1,6 @@
-using Convergence.App;
 using NUnit.Framework;
 
-namespace GridGame.App.Tests
+namespace Convergence.App.Tests
 {
     /// <summary>GG-T484: the error log never carries the player's folders or profile name.</summary>
     public class CrashReporterTests

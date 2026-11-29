@@ -5,9 +5,9 @@ using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T1037 / GG-T1064: hero classes cut from the roster (<see cref="ClassDef.IsCut"/>) stay in the content for
     /// the Codex, but leave every pool, Validate keeps them out of the summon pool, guests and recruitables, and a save that

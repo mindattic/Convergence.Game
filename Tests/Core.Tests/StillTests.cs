@@ -4,9 +4,9 @@ using System.Linq;
 using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The Still (GG-T344, BIBLE §22.3, STORY.md §5): the great tithe-dome at the foot of Halcyon's spire, a
     /// campaign chapter between the Anchor Wastes and Halcyon built from six landscapes the owner made — and the backdrop

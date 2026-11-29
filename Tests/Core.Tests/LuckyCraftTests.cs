@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>§24.6.5 (GG-T235): the Diamond lucky craft, priced in Diamonds and payable with gold through the exchange (GG-T455).</summary>
     public class LuckyCraftTests

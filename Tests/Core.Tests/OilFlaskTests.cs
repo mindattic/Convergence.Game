@@ -6,9 +6,9 @@ using Convergence.Core.Bot;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The Alchemist's Oil Flask (GG-T886, BIBLE §7 and §14.23): a Skill that paints regionrules <c>oilslicks</c>
     /// state <c>oil</c> on a Plus around an empty tile. A foe that enters it is Slowed (the party treads it freely); Fire turns

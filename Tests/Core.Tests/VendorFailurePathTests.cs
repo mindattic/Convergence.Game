@@ -4,9 +4,9 @@ using System.Linq;
 using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Failure paths for the vendor/crafting/repair/inn gold economy (GG-T30): every rejection must
     /// leave gold and inventory untouched, and the pricing/growth formulas must hold at their edges.</summary>

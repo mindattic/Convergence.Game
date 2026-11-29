@@ -6,9 +6,9 @@ using Convergence.Core.Content;
 using Convergence.Meta;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T973 (BIBLE §25.6.6.1): merged abilities leave an alias stub in abilities.json (Id + MergedInto). The loader
     /// moves stubs into <see cref="ContentDb.AbilityAliases"/>, Validate keeps them pointing at live abilities (no chains, no

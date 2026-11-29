@@ -3,9 +3,9 @@ using System.Linq;
 using Convergence.Core;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T971 (BIBLE §25.6.6): the hero families. Every hero class names exactly one known family, no family is
     /// empty or a lone member without a reason, the ring runs 1..N, and FamilyContent.Validate catches each break.</summary>

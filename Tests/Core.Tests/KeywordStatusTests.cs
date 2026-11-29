@@ -4,9 +4,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Keyword statuses (§8.1): what each one does on the board, against the shipped buffs.json numbers.</summary>
     public class KeywordStatusTests

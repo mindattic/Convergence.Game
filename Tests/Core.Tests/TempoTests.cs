@@ -2,9 +2,9 @@ using System.Linq;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Party tempo (GG-T268, BIBLE §2.11): hero haste slows enemy icons, Slow on heroes speeds them; it stacks.</summary>
     public class TempoTests

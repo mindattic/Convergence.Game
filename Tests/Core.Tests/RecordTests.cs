@@ -6,9 +6,9 @@ using Convergence.Core.Bot;
 using Convergence.Meta;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>
     /// Battle records (§22.6). The check always runs; set GRIDGAME_RECORDS=&lt;dir&gt; to also write a soak of bot-played

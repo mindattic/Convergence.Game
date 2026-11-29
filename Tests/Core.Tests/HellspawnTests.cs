@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The Hellspawn (GG-T340, BIBLE §14.19): what the Ember makes of a beast or a person who drinks from the red
     /// rivers. Every one carries Bloodscent — its blows land 50% harder on a foe below half HP, the new OtherHpBelow

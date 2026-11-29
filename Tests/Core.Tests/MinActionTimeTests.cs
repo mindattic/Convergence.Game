@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Bot;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>
     /// GG-T311 (§2.0), owner: "Heroes go first in the round, but unless they can get in a pincer between the intervals

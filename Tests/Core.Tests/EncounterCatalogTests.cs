@@ -5,9 +5,9 @@ using System.Linq;
 using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T184: 100+ distinct authored enemy groups, spread across the campaign and the Crucible.</summary>
     public class EncounterCatalogTests

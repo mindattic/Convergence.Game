@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Bot;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>
     /// Mana economy instrument (§3.1.0, GG-T247, GG-T1915): bots play every campaign stage once per seed with natural progression (a loss moves on; hard-won XP keeps) and report how full

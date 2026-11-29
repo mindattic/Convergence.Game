@@ -2,9 +2,9 @@ using System.Linq;
 using Convergence.Core.Battle;
 using Convergence.Core.Rules;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T283: an enemy charge with CooldownTurns rests between charges (templars used to Smite every turn).</summary>
     public class EnemyChargeCooldownTests

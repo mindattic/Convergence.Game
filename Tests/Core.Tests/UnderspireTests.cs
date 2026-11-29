@@ -4,9 +4,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The Street markets (GG-T349, BIBLE §22.3.4, STORY.md §5): the owner's nine neon underspire night-market
     /// landscapes become the backgrounds of the postgame chapter "The Underspire" (<c>cityruins2</c>). Its two stages are

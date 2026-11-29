@@ -3,7 +3,7 @@ using System.Linq;
 using Convergence.Core.World;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Camp circle and hunt spots (GG-T1695, 28.5).</summary>
     public class CampSiteTests

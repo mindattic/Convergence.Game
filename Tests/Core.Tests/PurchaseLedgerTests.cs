@@ -2,9 +2,9 @@ using System;
 using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>§25.18.1 (GG-T469): every real-money transaction pays out exactly once, refunds take back only what's left,
     /// and the ledger survives a save round trip and the v11 migration.</summary>

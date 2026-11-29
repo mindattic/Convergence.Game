@@ -8,9 +8,9 @@ using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T371 (BIBLE §3.3.1), owner 2026-11-08: "always a way to defeat them (cast fire against ice, be able to
     /// buy a consumable with elemental effects in case your party doesn't have what it needs specced into the build, there

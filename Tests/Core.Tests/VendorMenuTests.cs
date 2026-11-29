@@ -5,7 +5,7 @@ using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The shared vendor menu (GG-T2222, DESIGN_SYSTEM §3.1): Buy, Sell, services, Talk, Exit in that order, only
     /// the rows a vendor has, five at most; Talk dims with nothing to say and carries New on an unseen topic.</summary>

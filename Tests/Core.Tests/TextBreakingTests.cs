@@ -2,7 +2,7 @@
 using Convergence.Meta;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T305: the pure hyphenation helper and the line breaker every wrapped label goes through.</summary>
     public class TextBreakingTests

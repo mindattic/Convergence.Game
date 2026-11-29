@@ -3,7 +3,7 @@ using System.Linq;
 using Convergence.Meta;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T1447/GG-T1564: the real-money catalogue's account limits, and the account wallet granting and refunding
     /// by product: offer Tickets and cosmetics, non-consumables owned once, restores and refunds.</summary>

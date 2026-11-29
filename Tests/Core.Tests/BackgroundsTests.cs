@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Backgrounds at the art's own resolution, named after their story region (GG-T353, BIBLE §12.1). Owner
     /// 2026-11-07: "make sure the source files for the Backgrounds all get proper naming to identify them to their world

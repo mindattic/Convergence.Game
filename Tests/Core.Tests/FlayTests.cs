@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Bot;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T864: the Ripper's Flay (bible §7): a hit that lays Shredded on, chipping the plate from any side — the
     /// answer to plated and Heavy foes — and the HeroBot's reason to reach for it.</summary>

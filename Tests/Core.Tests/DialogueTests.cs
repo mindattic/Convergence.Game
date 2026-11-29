@@ -5,7 +5,7 @@ using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The dialogue engine (§27.1, GG-T117): dialogues.json validation, DialogueRunner's walk/choices/
     /// effects in the save vocabulary, and the story-beat / Camp Talk triggers.</summary>

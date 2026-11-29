@@ -2,7 +2,7 @@ using System.Linq;
 using Convergence.Meta;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T173: the camp tutorial shows each station's tip once, never to bots, and can be replayed.</summary>
     public class CampTipsTests

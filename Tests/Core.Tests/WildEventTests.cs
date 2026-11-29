@@ -4,7 +4,7 @@ using System.Linq;
 using Convergence.Core.World;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Seeded Wild events (GG-T1696, 28.5).</summary>
     public class WildEventTests

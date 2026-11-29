@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Bot;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The Barbarian's Earthsplitter (GG-T869, BIBLE §7 and §14.21): a slam that cracks the picked empty tile beside
     /// the Barbarian and the two beyond it (the real crackingfloor <c>cracked</c>, painted along a <see cref="RuleArea.Line"/>).

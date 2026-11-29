@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Rules;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T1581: a hero's Trust tier fights with it — crit, evasion and once-per-battle Resolve.</summary>
     public class TrustPayoffTests

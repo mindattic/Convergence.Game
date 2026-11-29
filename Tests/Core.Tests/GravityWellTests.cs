@@ -4,9 +4,9 @@ using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Gravity Well (§7, GG-T883): the Dark Templar's spell pulls every foe within 2 tiles of the picked tile one
     /// tile toward it, nearest first; Heavy foes resist unless they float, Rooted ones hold, heroes stay; the hero bot

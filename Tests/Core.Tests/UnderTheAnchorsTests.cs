@@ -1,9 +1,9 @@
 using System.Linq;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Under the Anchors' region rule (GG-T364, BIBLE §14.20.3): a sunk anchor that heaves every unit near it a
     /// step closer, and the three anchor monsters built around it.</summary>

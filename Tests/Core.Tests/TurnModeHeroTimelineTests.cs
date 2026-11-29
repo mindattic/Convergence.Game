@@ -8,9 +8,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>
     /// GG-T1070 (bible §2.4, §2.13.3, core GG-T807): in <see cref="TurnMode.HeroTimeline"/> each commanded hero rides the

@@ -4,9 +4,9 @@ using Convergence.Core;
 using Convergence.Core.Battle;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>
     /// GG-T767 (bible §2.13): the <see cref="TurnMode"/> setting. PartyWindow is the default, the setup's mode reaches the

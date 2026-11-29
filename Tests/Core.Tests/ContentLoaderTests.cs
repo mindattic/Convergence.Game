@@ -4,7 +4,7 @@ using System.Linq;
 using Convergence.Core.Content;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     public class ContentLoaderTests
     {

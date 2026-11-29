@@ -2,7 +2,7 @@ using System;
 using Convergence.Core.World;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The overworld Difficulty function (GG-T1700, 28.9): tier band, level offset and elite chance from the factors.</summary>
     public class WorldDifficultyTests

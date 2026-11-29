@@ -4,9 +4,9 @@ using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T997: a direct (single-target) enemy charge with Pull (Hook Line) hauls its victim toward the caster,
     /// and Heavy, Rooted and Anchor-Stance-braced heroes hold.</summary>

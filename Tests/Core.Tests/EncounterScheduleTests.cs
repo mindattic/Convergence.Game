@@ -2,9 +2,9 @@ using System.Linq;
 using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T60: the endless spectrum coverage scheduler.</summary>
     public class EncounterScheduleTests

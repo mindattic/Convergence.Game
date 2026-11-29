@@ -7,9 +7,9 @@ using Convergence.Core.Content;
 using Convergence.Core.World;
 using Newtonsoft.Json;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T1780: the battle library (GG-T1709, BIBLE §28.9): battles/index.json's files load into ContentDb.Battles,
     /// and <see cref="BattleLibrary.Validate"/> rejects duplicate ids, unknown classes, non-library kinds, tiers outside

@@ -1,7 +1,7 @@
 using Convergence.Core.World;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Predator encroachment odds (GG-T1698): inside less than outside, night more than day, Wilds depth, determinism, family table.</summary>
     public class PredatorTests

@@ -5,9 +5,9 @@ using Convergence.Core.Bot;
 using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T56: a random, level-appropriate hero party for an endless encounter.</summary>
     public class EncounterPartyTests

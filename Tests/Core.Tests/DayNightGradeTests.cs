@@ -1,7 +1,7 @@
 using Convergence.Core.World;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The day/night colour grades as data (GG-T1679, 28.3): neutral noon, purple (not black) midnight, smooth blends.</summary>
     public class DayNightGradeTests

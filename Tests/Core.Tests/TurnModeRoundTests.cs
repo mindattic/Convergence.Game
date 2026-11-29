@@ -7,9 +7,9 @@ using Convergence.Core.Bot;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>
     /// GG-T1066 (bible §2.13.2, rules GG-T794): <see cref="TurnMode.UnmovedThisRound"/> through the <see cref="TurnRules"/>

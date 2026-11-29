@@ -4,7 +4,7 @@ using Convergence.Meta;
 using NUnit.Framework;
 using Unity.Shared.Core;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T621: a save's Diamonds and purchase ledger move into the account wallet once, never twice (not on a
     /// second run, a copy of the save, an older backup of it, or a crash between the two writes), never lose a Diamond,

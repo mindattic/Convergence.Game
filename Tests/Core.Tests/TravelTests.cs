@@ -3,7 +3,7 @@ using Convergence.Core.Content;
 using Convergence.Core.World;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The caravan walking a route by world time (GG-T1681, BIBLE 28.3): polylines, legs, direction, night, arrival.</summary>
     public class TravelTests

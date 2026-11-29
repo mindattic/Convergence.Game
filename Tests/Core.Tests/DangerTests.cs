@@ -2,7 +2,7 @@ using Convergence.Core.Content;
 using Convergence.Core.World;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The danger gauge (GG-T1684, 28.4): rise, night and weather, suppression, ambush, reset, pulse.</summary>
     public class DangerTests

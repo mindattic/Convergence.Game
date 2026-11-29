@@ -4,9 +4,9 @@ using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Region rules (GG-T359, BIBLE §14.20): data-driven board rules a theme or stage plays under — painted tile
     /// states, telegraphed timeline events, hooks — and the monster abilities, deaths and immunities that touch them.</summary>

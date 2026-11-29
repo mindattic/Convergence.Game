@@ -3,7 +3,7 @@ using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T1346: the Camp hub's destinations as one list, grouped for the pillars, tiles and group menus.</summary>
     public class CampMenuTests

@@ -4,9 +4,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The Infernalists (GG-T338, BIBLE §14.14): four Ember zealots that set heroes Burning and an Executioner
     /// that hits Burning heroes 50% harder — the new OtherHasStatus trigger condition.</summary>

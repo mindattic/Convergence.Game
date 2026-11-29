@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The Choir (GG-T335, BIBLE §14.17): the Pale Concord's engineer-priests. A Cantor whose Tithe Hymn reaches the
     /// whole party and can Silence it, a Psalmist that Empowers the Concord, and a Confessor that heals, cleanses and wards

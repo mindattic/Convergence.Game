@@ -4,9 +4,9 @@ using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The Void Sentinel (GG-T330, BIBLE §14.12): a slow, plated Guardian whose Void Beam is the first authored
     /// Line charge — it hits every hero still on the marked line and Silences them.</summary>

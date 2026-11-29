@@ -5,7 +5,7 @@ using Convergence.Core.Rules;
 using Convergence.Meta;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T231: the story start to finish — prologue and ending crawls, the level-gated interlude, boss
     /// introductions (StageStart) and the ending flag.</summary>

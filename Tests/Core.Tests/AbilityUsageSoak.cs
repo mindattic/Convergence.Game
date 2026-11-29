@@ -9,9 +9,9 @@ using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>
     /// GG-T246: a measurement soak, not a gate. With GRIDGAME_ABILITY_RECORDS=&lt;dir&gt; it plays every hero class (in

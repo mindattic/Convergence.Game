@@ -3,9 +3,9 @@ using System.Linq;
 using Convergence.Core;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T974 (BIBLE §25.6.6.1, slice 1: the audit's Vanguard, Blade and Brawn rows). Each folded move left
     /// abilities.json as a MergedInto alias stub, every class, loadout and attack-type entry names the survivor, its board

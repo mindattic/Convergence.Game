@@ -2,9 +2,9 @@ using System;
 using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>§25.10.4 (GG-T1433): paid random items by storefront country; earned Summon Tickets stay allowed.</summary>
     public class LootBoxPolicyTests

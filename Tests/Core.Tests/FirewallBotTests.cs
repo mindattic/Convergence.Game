@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Bot;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T932: the hero bots (smart and casual share ScoreAbility) price a Firewall by
     /// <see cref="HeroBot.WallValue"/>: each wall tile on a foe's way in, behind a foe a ready shove can push into it or

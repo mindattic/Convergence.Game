@@ -6,7 +6,7 @@ using Convergence.Meta;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T1917: a hero's own arrangement of the Abilities sheet, laid over the default tree, and its save (v31).</summary>
     public class ActionLayoutTests

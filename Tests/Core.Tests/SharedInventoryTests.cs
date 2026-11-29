@@ -3,9 +3,9 @@ using System.Linq;
 using Convergence.Core.Battle;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T285: the party's item slots draw from one shared inventory, never a full copy per hero.</summary>
     public class SharedInventoryTests

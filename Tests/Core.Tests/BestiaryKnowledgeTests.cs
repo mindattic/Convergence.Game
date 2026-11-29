@@ -6,7 +6,7 @@ using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T290 (§25.11): the Bestiary learns from defeats, and the Scan ability is gone.</summary>
     public class BestiaryKnowledgeTests

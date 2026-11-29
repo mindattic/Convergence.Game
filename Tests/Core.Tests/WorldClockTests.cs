@@ -1,7 +1,7 @@
 using Convergence.Core.World;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The world clock and its day periods (GG-T1678, 28.3): boundaries, wrap past midnight, days, progress.</summary>
     public class WorldClockTests

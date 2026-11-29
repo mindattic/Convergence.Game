@@ -3,9 +3,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Mana Orbs retired as progression (GG-T1811, BIBLE §3.1.0) and the unspent party pool settling into Mana Dust
     /// (GG-T676, §3.1.4.2).</summary>

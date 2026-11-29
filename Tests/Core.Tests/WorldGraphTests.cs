@@ -4,7 +4,7 @@ using Convergence.Core.Content;
 using Convergence.Core.World;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Pathfinding over a region's graph (GG-T1676, BIBLE 28.2): cheapest route, locked roads, polylines, bridges.</summary>
     public class WorldGraphTests

@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Smokebomb (§7, GG-T861, GG-T1916, the Black Ninja's Ninjutsu): smoke on the ninja's tile and its 4 neighbours
     /// (blows aimed into it roll as if Blind, the party's own smoke never fouls the party), then the ninja vanishes (off the

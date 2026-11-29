@@ -3,9 +3,9 @@ using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T827 (bible 9.1): a <see cref="DamagedEvent"/> carries what combat text reads by - the blow's
     /// overshoot past the HP left (<see cref="DamagedEvent.Overkill"/>) and the target's elemental multiplier as a word

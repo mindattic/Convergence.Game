@@ -2,9 +2,9 @@ using System.Linq;
 using Convergence.Core;
 using Convergence.Core.Battle;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>
     /// GG-T1945: <see cref="MoveReach"/> finds the shortest walkable route for tap-to-move and the pincer spots: the empty

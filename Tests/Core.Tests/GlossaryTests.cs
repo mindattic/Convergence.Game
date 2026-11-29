@@ -4,7 +4,7 @@ using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T300: the [term] grammar, glossary.json and its validation.</summary>
     public class GlossaryTests

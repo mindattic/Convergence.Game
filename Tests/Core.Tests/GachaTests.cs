@@ -4,9 +4,9 @@ using System.Linq;
 using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>§25.10.3 (GG-T1419, GG-T1600): the summon banners' odds, roll and pull record.</summary>
     public class GachaTests

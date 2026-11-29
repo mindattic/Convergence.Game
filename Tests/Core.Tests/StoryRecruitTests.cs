@@ -5,7 +5,7 @@ using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T118: a new game starts with a small party and the rest join at story beats through dialogue
     /// (JoinHero), on top of rescued guests and the Summon Circle — and nobody is ever lost for good.</summary>

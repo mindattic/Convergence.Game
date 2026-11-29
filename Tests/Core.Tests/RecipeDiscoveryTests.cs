@@ -2,9 +2,9 @@ using System.Linq;
 using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Recipe discovery (§24.6.2, GG-T36): recipes start hidden and are learned from a recipe
     /// scroll, first-ever pickup of the recipe's rarest input, or the station reaching the recipe's tier.</summary>

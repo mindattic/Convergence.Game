@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The Firewall (GG-T931, BIBLE §7 and §14.23): a Spell that paints regionrules <c>firewalls</c> state
     /// <c>firewall</c> on a <see cref="TargetShape.Wall"/>, three tiles across the line from the caster. Whoever enters it

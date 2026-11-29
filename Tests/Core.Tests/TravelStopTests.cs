@@ -4,7 +4,7 @@ using Convergence.Core.Content;
 using Convergence.Core.World;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Where travel stops and how roadsigns move the caravan between regions (GG-T1682, BIBLE 28.1, 28.3): dusk and
     /// Continue, Interrupt, arrival, a stalled caravan, locked signs, unplaceable roads.</summary>

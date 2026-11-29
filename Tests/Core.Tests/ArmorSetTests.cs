@@ -6,9 +6,9 @@ using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T182: 100 armor pieces in 20 named five-piece sets with 2- and 5-piece bonuses.</summary>
     public class ArmorSetTests

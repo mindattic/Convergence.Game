@@ -1,7 +1,7 @@
 using System;
 using Convergence.Core.Battle;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The difficulty dial the measurement soaks fight at (GG-T309): GRIDGAME_DIFFICULTY=1..10, default 10 — the
     /// designed game every balance pass targets — so `polish.py --balance --difficulty 5` measures a gentler dial.</summary>

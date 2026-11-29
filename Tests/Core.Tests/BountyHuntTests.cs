@@ -6,9 +6,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Bounty hunts (§22.4, GG-T431): marked, titled targets that roam one stage, spawn with a skull when their
     /// bounty is taken, and pay out at the board after they fall.</summary>

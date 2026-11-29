@@ -4,7 +4,7 @@ using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T136: the content half of "every system hands off to the next" — nothing a fight drops is a dead
     /// end, and nothing a station asks for is unobtainable.</summary>

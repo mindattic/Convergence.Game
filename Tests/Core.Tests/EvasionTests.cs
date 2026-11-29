@@ -6,9 +6,9 @@ using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T297 (§13.1.0): defenders evade with AGI and Luck (plus buffs and gear); a dodge fires OnDodge; pincers can't be dodged.</summary>
     public class EvasionTests

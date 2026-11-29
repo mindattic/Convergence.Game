@@ -4,9 +4,9 @@ using System.Linq;
 using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>§25.10.3 (GG-T1424, GG-T1617): a x1 or x10 banner pull's payment, its in-batch pity and Echoes, and how its job lands.</summary>
     public class GachaPullTests

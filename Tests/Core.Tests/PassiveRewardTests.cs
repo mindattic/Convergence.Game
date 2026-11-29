@@ -6,9 +6,9 @@ using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Learnable-passive rewards (bible §25.6.4, GG-T301): Tomes from quests, bounties, campaign milestones, chests
     /// and battle drops; teaching; the passive slot cap; save round-trip; reward-table validation.</summary>

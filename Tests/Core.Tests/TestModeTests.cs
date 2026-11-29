@@ -6,9 +6,9 @@ using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Test Mode (`-testmode`, GG-T93): enemy level follows the party on a test save and is unchanged
     /// otherwise; stage picking keeps the loop cycling; the headless loop runs battle → results → camp.</summary>

@@ -2,9 +2,9 @@ using System.Linq;
 using Convergence.Core.Rules;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T593 (§25.6.5): the bot's stat-spend heuristic picks the next class ability its <c>Requires</c> lock
     /// out, on-build first. Level-up stat points are retired (GG-T1058), so there is nothing for it to spend and the camp

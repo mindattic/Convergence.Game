@@ -5,9 +5,9 @@ using System.Linq;
 using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T181: 100 unique base weapons across every weapon class, each with its own stat profile or trait,
     /// a way to get it and an icon; every one carries the generated +1/+2/+3 and six-enchant variants.</summary>

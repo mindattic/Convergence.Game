@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The Choir's Cathedral (GG-T350, BIBLE §22.3.3, STORY.md §5): the main campaign's finale at the top of
     /// Halcyon's spire, built from four landscapes the owner made. The organ is the Hierarch's reservoir and the Choir

@@ -1,9 +1,9 @@
 using System.Linq;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Deep Shardfall's region rule (GG-T363, BIBLE §14.20.2): telegraphed shard strikes that leave crystals, and
     /// the three Shardfall monsters built around them.</summary>

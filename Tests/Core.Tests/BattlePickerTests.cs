@@ -3,7 +3,7 @@ using Convergence.Core.Content;
 using Convergence.Core.World;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The battle library picker (GG-T1701, 28.9): band, widening, cross-region fallback, recency, determinism.</summary>
     public class BattlePickerTests

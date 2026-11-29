@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using Convergence.Core.World;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>World weather and clouds (GG-T1689): seeded schedule, region tables, minimum spell, continuous drift.</summary>
     public class WorldWeatherTests

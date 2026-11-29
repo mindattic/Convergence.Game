@@ -6,9 +6,9 @@ using Convergence.Core.Bot;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T935 (BIBLE §7, §14.23): the hero bots raise the Machinist's Barricade only where it matters
     /// (<see cref="HeroBot.BarricadeValue"/>): on a pending foe line charge between the charger and a hero (worth the trample

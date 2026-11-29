@@ -2,9 +2,9 @@ using System.Collections.Generic;
 using System.Linq;
 using Convergence.Core.Battle;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T189 (§2.5), GG-T1915 (§3.1.0): Guard ends the turn early and banks the unused turn time as one damped
     /// earned gain into the party mana pool.</summary>

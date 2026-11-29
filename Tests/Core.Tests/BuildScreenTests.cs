@@ -2,9 +2,9 @@ using System.Linq;
 using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The Camp Status screen's Build-screen read models (GG-T48): known proficiencies and the one-line build
     /// summary, computed off a hero's existing Known list and its class. GG-T1098: the talent trees are retired, so the

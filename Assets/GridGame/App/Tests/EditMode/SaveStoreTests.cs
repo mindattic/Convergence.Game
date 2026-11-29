@@ -1,4 +1,3 @@
-using Convergence.App;
 using System;
 using System.IO;
 using Convergence.Meta;
@@ -6,7 +5,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 
-namespace GridGame.App.Tests
+namespace Convergence.App.Tests
 {
     public class SaveStoreTests
     {

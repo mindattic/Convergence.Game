@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Tree golem Root Grasp (§14.24, GG-T904): a tree golem's landed blow roots the hero for 1 turn, its Root Snare
     /// support rolls Rooted instead of Slowed, and a pincer-planning foe prefers the set-up that pins a Rooted hero.</summary>

@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Wanderers (§25.11.2, GG-T342; was the GG-T236 random rescues): the seeded roll now brings a wandering hero
     /// who fights the monsters on their own, earns trust from hero pincers and heals, and at a victory may be talked into

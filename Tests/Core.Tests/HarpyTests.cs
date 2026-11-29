@@ -4,9 +4,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The Murder harpies (GG-T329, BIBLE §14.11): three swift Street flyers — a raider whose talons Slow (party
     /// tempo), a shrieker whose Gale Shriek drags heroes out of formation, and a spotter whose ranged darts Silence.</summary>

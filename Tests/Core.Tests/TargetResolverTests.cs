@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Shape × mode × filter targeting (bible §5, GG-LAW-5) — Tiles, Passes, Collect, IsValidPick, Opposite.</summary>
     public class TargetResolverTests

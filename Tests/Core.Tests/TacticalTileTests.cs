@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Tactical tiles (GG-T842, BIBLE §14.23): a painted mark records the team and unit that painted it, and a
     /// state's <see cref="TileStateDef.Affects"/> decides whom its hooks and OnMark effects reach. A hero's firewall burns

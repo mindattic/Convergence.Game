@@ -4,9 +4,9 @@ using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Cracking floors (GG-T368, BIBLE §14.21), owner 2026-11-08: "cracking floors which open up holes to fall into
     /// that takes off some life and respawns actor next to hole (what if there are no free spaces? figure it out)".

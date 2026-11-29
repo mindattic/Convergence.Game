@@ -3,9 +3,9 @@ using System.Linq;
 using Convergence.Core;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T976 (BIBLE §25.6.6.1, slice 3: the audit's Arcane, Occult and Grace rows). Each folded move left
     /// abilities.json as a MergedInto alias stub, every class and loadout names the survivor, and each hero whose

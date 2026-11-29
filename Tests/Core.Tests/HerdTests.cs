@@ -4,9 +4,9 @@ using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The Herd (GG-T339, BIBLE §14.18): Street kids spliced with horns and bull-mass, muscle for hire. Their
     /// loyalty is the Stampede — when any ally falls, every bull still standing charges and its next turn comes sooner —

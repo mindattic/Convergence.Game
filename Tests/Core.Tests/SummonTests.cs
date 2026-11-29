@@ -6,9 +6,9 @@ using Convergence.Core.Content;
 using Convergence.Meta;
 using Newtonsoft.Json;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>§25.10.2 (GG-T343): the Summon Circle's random draw for Diamonds, beside the gold, deliberate summon.</summary>
     public class SummonTests

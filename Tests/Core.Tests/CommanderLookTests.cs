@@ -2,7 +2,7 @@ using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T2127: the Commander's pronouns, kept on the save (v30). GG-T2189: the Commander has no portrait and
     /// no look to pick (XCOM-style direct address); the look pick and its tests are retired.</summary>

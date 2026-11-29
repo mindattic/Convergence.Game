@@ -6,9 +6,9 @@ using Convergence.Core.World;
 using Convergence.Meta;
 using Newtonsoft.Json;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T1781: SaveData.World v26 (GG-T1778, BIBLE §28.13). The v25 -> v26 migration, frontier placement, the JSON
     /// round trip of every <see cref="WorldSave"/> field and the <see cref="WorldSaveAdapter"/> round trips.</summary>

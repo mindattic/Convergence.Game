@@ -1,4 +1,3 @@
-using Convergence.App;
 using System.Linq;
 using Convergence.App.Dev;
 using Convergence.Core.Content;
@@ -6,7 +5,7 @@ using Convergence.Meta;
 using NUnit.Framework;
 using UnityEngine;
 
-namespace GridGame.App.Tests
+namespace Convergence.App.Tests
 {
     /// <summary>GG-T1801: a scenario's generated save stands coherently at its target.</summary>
     public class ScenarioBuilderTests

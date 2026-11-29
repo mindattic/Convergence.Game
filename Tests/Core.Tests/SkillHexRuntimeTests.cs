@@ -3,9 +3,9 @@ using System.Linq;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T1023: <see cref="SkillHexBoard"/>'s adjacency, frontier, cheapest route, SP cost and stat totals,
     /// on a small hand-built radius-2 board and on the real skillhex.json.</summary>

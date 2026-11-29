@@ -7,7 +7,7 @@ using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T1650: Drills.Report (GG-T1647) reads a finished drill and writes nothing; Drills.Commit writes.</summary>
     public class DrillsReportTests

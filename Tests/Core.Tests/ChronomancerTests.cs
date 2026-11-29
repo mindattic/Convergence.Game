@@ -3,9 +3,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The Chronomancer (GG-T275, BIBLE §14.10): Temporal Drag fights the party's stacked haste on the net-tempo timeline.</summary>
     public class ChronomancerTests

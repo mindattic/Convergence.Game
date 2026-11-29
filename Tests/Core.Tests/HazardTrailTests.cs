@@ -4,9 +4,9 @@ using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Hazard trails (GG-T370, BIBLE §14.22), owner 2026-11-08: "some enemies drop slime trails when they move, some
     /// fire, some ice, some land mines... always a way to defeat them". Each hazard is a tile state; the counters are

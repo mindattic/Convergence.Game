@@ -3,7 +3,7 @@ using Convergence.Core.Content;
 using Convergence.Core.World;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Safe circles (GG-T1685, 28.4, 28.8): camp and woken waystone circles form one safe union along a road.</summary>
     public class SafeZoneTests

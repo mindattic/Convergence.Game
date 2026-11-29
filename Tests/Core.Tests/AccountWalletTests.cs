@@ -4,7 +4,7 @@ using Convergence.Meta;
 using NUnit.Framework;
 using Unity.Shared.Core;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T620: the account wallet is one Diamond balance + purchase ledger per store login on the device, shared
     /// by every profile and slot, kept in its own file beside the profiles rather than in any save.</summary>

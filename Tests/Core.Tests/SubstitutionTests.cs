@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The White Ninja's Substitution (GG-T862, BIBLE §7): once per battle, a foe's blow that would KO the ninja
     /// strikes a log instead; the ninja reappears on a random free tile beside an ally and the log stands one turn as an

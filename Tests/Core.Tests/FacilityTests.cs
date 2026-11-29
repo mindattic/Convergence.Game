@@ -2,9 +2,9 @@ using System.Linq;
 using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T432 (§25.12.2): gold-bought facility levels at the Forge and the Alchemist gate material tiers.</summary>
     public class FacilityTests

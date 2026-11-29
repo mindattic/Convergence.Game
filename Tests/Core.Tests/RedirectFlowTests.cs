@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Redirect Flow (§7, GG-T887): the Monk lifts every debuff off an adjacent ally and pours it, with its
     /// remaining duration, into the foe beside the Monk; the hero bot only wants it for a damaging or disabling debuff.</summary>

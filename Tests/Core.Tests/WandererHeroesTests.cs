@@ -8,9 +8,9 @@ using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>
     /// The heroes from the owner's art who are recruited as wanderers (§25.11.2.1; owner 2026-11-07: "met mid-battle, earn

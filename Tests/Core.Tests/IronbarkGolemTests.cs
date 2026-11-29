@@ -2,9 +2,9 @@ using System.Linq;
 using Convergence.Core;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T952 (BIBLE §14.25): the Ironbark Golem, a late-game foe that is both Heavy and plated, so the answer is a
     /// Float to move it into a pincer and an armor breaker (Flay's Shredded); both must be in the player's hands first.</summary>

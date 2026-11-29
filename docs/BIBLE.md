@@ -90,7 +90,7 @@ GridGame is **NOT**:
 - `Convergence.Meta` (`noEngineReferences: true`, references Core) — save model and every Camp service.
 - `Convergence.App` (references Core, Meta, `Unity.InputSystem`) — presentation, input, audio, automation.
 - `GridGame.Editor` (Editor only) — `Editor/GridGameBuild.cs`: batchmode entry points (`EnsureScene`, `BuildWindowsDev`, `BuildWindowsRelease`, `BuildAndroid` (emulator APK), `BuildAndroidRelease` (the Google Play .aab, GG-T478, [RELEASE_BUILD](RELEASE_BUILD.md)), `BuildWebGL`, `CompileCheck`, `ReimportArt`). This file is the only "scene authoring" the project has.
-- `Tests/GridGame.Core/GridGame.Core.csproj` — compiles the Unity source of Core + Meta as a plain .NET Standard 2.1 library (proving [GG-LAW-9](#GG-LAW-9) on every build); `Tests/Core.Tests/Core.Tests.csproj` — the NUnit suite on top of it, run with `dotnet test` (no Unity needed).
+- `Tests/Convergence.Core/Convergence.Core.csproj` — compiles the Unity source of Core + Meta as a plain .NET Standard 2.1 library (proving [GG-LAW-9](#GG-LAW-9) on every build); `Tests/Core.Tests/Core.Tests.csproj` — the NUnit suite on top of it, run with `dotnet test` (no Unity needed).
 
 ### 4.2 Domain model — the NOUNS
 

@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Heavy keyword (GG-T891 Core, GG-T914 content; BIBLE 1.1.3, 14.2): a Heavy class is never displaced by anyone
     /// else unless it carries the "floating" buff.</summary>

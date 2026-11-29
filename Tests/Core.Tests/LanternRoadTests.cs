@@ -4,9 +4,9 @@ using System.Linq;
 using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The Lantern Road (GG-T345, BIBLE §22.3.2, STORY.md §5): the lantern-lit pilgrim road out of the Tithe Moors
     /// toward the Shardfall, a campaign chapter built from four landscapes the owner made. Existing units only: oni

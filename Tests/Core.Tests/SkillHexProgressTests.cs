@@ -5,7 +5,7 @@ using Convergence.Core.Rules;
 using Convergence.Meta;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T1076: <see cref="SkillHexProgress"/>'s Join, Buy and BuyRoute on a small hand-built radius-2 board
     /// (passives cost 1 SP, abilities 2, so a price is told apart from a node count).</summary>

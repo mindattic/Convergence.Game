@@ -3,9 +3,9 @@ using System.Linq;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T247, GG-T1915 (§3.1.0): the party mana pool — every gain into one pool capped at its capacity, fullness
     /// damping on earned gains, undamped whole grants that lose what doesn't fit, the siphon floor, spending at cast and the

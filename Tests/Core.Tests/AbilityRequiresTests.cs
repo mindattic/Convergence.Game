@@ -2,9 +2,9 @@ using System.Linq;
 using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T590 (§25.6.5): every Learn-screen ability carries a stat-threshold <see cref="AbilityDef.Requires"/>,
     /// nothing else does, and the met/unmet helpers read it the way the Learn screen and bots will.</summary>

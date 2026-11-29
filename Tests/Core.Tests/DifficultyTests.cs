@@ -6,9 +6,9 @@ using Convergence.Meta;
 using NUnit.Framework;
 using Unity.Shared.Core.Json;
 using Unity.Shared.Core;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The 1..10 difficulty dial (GG-T309, §22.9): one table, monotonic, 10 = the designed game, rewards rising
     /// with the level, a default of 10 and the §22.9 presets migrating onto it.</summary>

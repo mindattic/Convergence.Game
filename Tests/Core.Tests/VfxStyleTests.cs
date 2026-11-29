@@ -3,9 +3,9 @@ using System.IO;
 using System.Linq;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T253: vfxstyle.json is the one look table (POL-E4) and abilities land at a tier (POL-E5).</summary>
     public class VfxStyleTests

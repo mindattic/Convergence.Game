@@ -3,9 +3,9 @@ using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T2070: a stage's scripted withdrawal (StageDef.Withdraw) ends the battle as BattlePhase.Withdrawn once
     /// its unyielding-plate clangs are reached, with the party's line to the Commander; neither a win nor a defeat.</summary>

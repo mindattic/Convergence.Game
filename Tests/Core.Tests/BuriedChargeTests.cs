@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Bot;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The Engineer's Buried Charge (GG-T876, BIBLE §7 and §14.23): it buries a <c>buriedmine</c> that shows for
     /// 2 s, then only the party sees it; whoever steps on it, a hero too, pops it out and it blows 1.5 s later on its tile

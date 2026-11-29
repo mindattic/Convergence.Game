@@ -6,9 +6,9 @@ using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The aim-mode catalogue (GG-T2141, plan abilities-screen-and-info §3): every ability aims one way (none, unit,
     /// multi, direction, tile); a PickMulti carries up to MaxPicks units in one command and resolves each in pick order; a

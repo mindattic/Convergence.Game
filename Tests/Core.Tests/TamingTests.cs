@@ -7,9 +7,9 @@ using Convergence.Core.Rules;
 using Convergence.Meta;
 using Newtonsoft.Json;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>
     /// GG-T303 (§25.11.3): the Monster Tamer's Tame (and the Dog Whistle) turn a wild, non-Sentient monster to the party's

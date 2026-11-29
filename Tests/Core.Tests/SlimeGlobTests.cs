@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The slime's glob (GG-T894, BIBLE §14.23): slime02/slime03 lob a glob (charge_slime_glob) onto a free tile
     /// within 3 near the party while fewer than 4 slimes stand; left alone for 8 seconds it hatches a slime01 a level below

@@ -4,9 +4,9 @@ using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Curse Link (§7, §8.1, GG-T873): the Hexer's spell binds the picked foe to its farthest teammate with Linked;
     /// half of a blow on one echoes to the other, never back, and the link dies with either foe.</summary>

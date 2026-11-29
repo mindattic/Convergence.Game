@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Bot;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>The Hexstalker's Flare Shot (GG-T888, BIBLE §7, §14.20.6 and §14.23): a flare on a tile shows every hidden
     /// mark within 2 for good and lights the same tiles with <c>flare-light</c> for about two turns: a Lights tile (no foe on

@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Bot;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T2069 (bible §13.5): an unyielding plate takes every ordinary blow from its front for 0 and never
     /// dents; a ShattersPlate ability (Sunder) breaks any plate outright from any side, and the bot reaches for it.</summary>

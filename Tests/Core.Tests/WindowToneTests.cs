@@ -1,7 +1,7 @@
 using Convergence.Meta;
 using NUnit.Framework;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>
     /// GG-T563: a window theme's Brightness/Contrast/Gamma. 0.5 everywhere is the theme exactly as authored; each bar

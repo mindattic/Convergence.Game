@@ -7,9 +7,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Bot;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>
     /// GG-T768 (bible §2.13): the <see cref="TurnRules"/> seam. PartyWindow through the seam is today's GG-T308/GG-T311

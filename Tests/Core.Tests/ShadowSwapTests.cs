@@ -6,9 +6,9 @@ using Convergence.Core.Bot;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T865: the Assassin's Shadow Swap (bible §7): trade places with a foe within 3, dropping it where the
     /// Assassin stood (into a firewall, onto a mine, beside a pit, into a pincer line) with both running the EnterTile

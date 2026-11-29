@@ -2,9 +2,9 @@ using System.Collections.Generic;
 using Convergence.Core.Rules;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Level-up stat points (§15.1, GG-T591) are retired for the skill hexagon (GG-T1058): nothing is earned at
     /// any level, so nothing can be spent, and the camp routine spends nothing. Old picks stay in the save, untouched.</summary>

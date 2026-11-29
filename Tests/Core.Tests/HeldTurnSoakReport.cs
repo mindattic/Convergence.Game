@@ -8,9 +8,9 @@ using Convergence.Core.Bot;
 using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>
     /// GG-T191 soak instrument for the held-turn timeline (§2.0), the Guard mana bank (§2.5, §3.1.9) and class support

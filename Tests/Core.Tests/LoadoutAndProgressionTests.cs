@@ -2,9 +2,9 @@ using System.Linq;
 using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Camp-screen edge cases (GG-T31): equip/unequip, the ability bar, learning, and new-game/progression rules.</summary>
     public class LoadoutAndProgressionTests

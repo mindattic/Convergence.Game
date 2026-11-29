@@ -5,9 +5,9 @@ using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Meta;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>GG-T183: at least 100 hero abilities that differ in mechanic, every one buyable at the Learn screen and
     /// none a no-op; plus the movement / timeline / drain mechanics the audit added to the dispatcher.</summary>

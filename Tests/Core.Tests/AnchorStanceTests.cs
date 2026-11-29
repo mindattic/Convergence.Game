@@ -4,9 +4,9 @@ using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using NUnit.Framework;
-using static GridGame.Tests.TestKit;
+using static Convergence.Tests.TestKit;
 
-namespace GridGame.Tests
+namespace Convergence.Tests
 {
     /// <summary>Anchor Stance (§7, GG-T882): the Warden wears [Anchored] until its next action - Rooted, Heavy (the buff-based
     /// Heavy path), and every ally beside it is braced: no foe's shove, pull, swap or rule drag moves it, while its own side
