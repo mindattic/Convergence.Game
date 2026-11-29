@@ -1,4 +1,4 @@
-# GridGame nightly run (owner 2026-11-17: "keep coding and building, leave the tests for overnight; a
+# Convergence nightly run (owner 2026-11-17: "keep coding and building, leave the tests for overnight; a
 # MindAttic.Scheduler job that does all the logging and telemetry after 2am every night").
 #
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tools\nightly.ps1 [-SkipBuild] [-Encounters 30] [-NoTickets]
@@ -147,7 +147,7 @@ if (-not $NoTickets -and $failing.Count -gt 0) {
 $verdict = if (-not $head) { "**NOT RUN: the clean copy of main could not be made (see the copy row)**" }
            elseif (-not (Test-Path $trx)) { "**NOT RUN: dotnet test wrote no results (see suite.log)**" }
            else { "**$passed passed, $failed failed**" }
-$md = @("# GridGame nightly $stamp", "", "main at ``$head``. Suite: $verdict.", "",
+$md = @("# Convergence nightly $stamp", "", "main at ``$head``. Suite: $verdict.", "",
         "| Step | Exit | Seconds | Log |", "|---|---|---|---|")
 foreach ($k in $summary.Keys) { $s = $summary[$k]; $md += "| $k | $($s.exit) | $($s.seconds) | $($s.log) |" }
 $lintLog = Join-Path $out "release_lint.log"

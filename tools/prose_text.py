@@ -590,7 +590,7 @@ def cmd_drop_orphans(args) -> int:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="GridGame's Content/Text (Prose) snapshot and checks (docs/PROSE.md).")
+    ap = argparse.ArgumentParser(description="Convergence's Content/Text (Prose) snapshot and checks (docs/PROSE.md).")
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("snapshot", "check", "seed-missing", "drop-orphans"):
         p = sub.add_parser(name)

@@ -42,7 +42,7 @@ Self-play harness: launches the development player with the automation endpoint 
     harness-step rules), so a command that fails (an exception, or exit 1 on a check) leaves a fail replay .mp4 and a
     fail-COMMAND screenshot in the capture session folder before the harness exits. endless and clips keep their configs.
 
-    GG-T1186: launch() never quits or kills a GridGame player this harness process didn't start (another agent's run).
+    GG-T1186: launch() never quits or kills a Convergence player this harness process didn't start (another agent's run).
     It waits for it to exit (polling every 10 s, up to --wait-existing SECONDS, default 600), then refuses with an error
     naming the PID(s) and run. --kill-existing anywhere in the args (or launch(kill_existing=True)) restores the old
     quit-and-kill. A player this same harness process launched earlier is always replaced.
@@ -187,7 +187,7 @@ WAIT_EXISTING = 600.0
 
 
 def _other_players():
-    """GG-T1186: [(pid, run)] of running GridGame players this harness process did not start; run is the artifacts/<run>
+    """GG-T1186: [(pid, run)] of running Convergence players this harness process did not start; run is the artifacts/<run>
     folder from the player's -artifacts argument, or None."""
     mine = {p.pid for p in _procs}
     try:
@@ -228,7 +228,7 @@ def _wait_or_refuse_others(kill_existing):
             subprocess.run(["taskkill", "/F", "/T", "/PID", str(pid)], capture_output=True)
         return
     names = ", ".join(f"PID {pid}" + (f" (run {run})" if run else "") for pid, run in others)
-    print(f"[harness] a GridGame player this harness didn't start is running: {names}; waiting up to {WAIT_EXISTING:.0f} s", flush=True)
+    print(f"[harness] a Convergence player this harness didn't start is running: {names}; waiting up to {WAIT_EXISTING:.0f} s", flush=True)
     deadline = time.time() + WAIT_EXISTING
     while time.time() < deadline:
         time.sleep(10)
@@ -236,7 +236,7 @@ def _wait_or_refuse_others(kill_existing):
         if not others:
             return
     names = ", ".join(f"PID {pid}" + (f" (run {run})" if run else "") for pid, run in others)
-    raise RuntimeError(f"refusing to launch: a GridGame player this harness didn't start is still running: {names}. "
+    raise RuntimeError(f"refusing to launch: a Convergence player this harness didn't start is still running: {names}. "
                        "Wait for it to finish, or pass --kill-existing (launch(kill_existing=True)) to quit it.")
 
 

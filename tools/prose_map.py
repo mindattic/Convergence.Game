@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GG-T355: GridGame's mapper for the Prose conduit (docs/PROSE.md; Prose docs/CONDUIT.md section 6).
+"""GG-T355: Convergence's mapper for the Prose conduit (docs/PROSE.md; Prose docs/CONDUIT.md section 6).
 
     python tools/prose_map.py [--content Assets/GridGame/Resources/Content] [--out Data/Prose/gridgame.universe.json]
 
@@ -357,7 +357,7 @@ def undescribed_entities(doc: dict, content: dict) -> list:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="GridGame's Prose mapper (docs/PROSE.md).")
+    ap = argparse.ArgumentParser(description="Convergence's Prose mapper (docs/PROSE.md).")
     ap.add_argument("--content", default=K.CONTENT_DIR)
     ap.add_argument("--out", default=os.environ.get("PROSE_KIT_UNIVERSE_FILE",
                                                     os.path.join("Data", "Prose", "gridgame.universe.json")))

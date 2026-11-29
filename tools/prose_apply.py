@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GG-T355: GridGame's applier for the Prose conduit (docs/PROSE.md; Prose docs/CONDUIT.md section 6).
+"""GG-T355: Convergence's applier for the Prose conduit (docs/PROSE.md; Prose docs/CONDUIT.md section 6).
 
     python tools/prose_apply.py <pending-dir> [--content Assets/GridGame/Resources/Content]
                                 [--out Assets/GridGame/Resources/Content/Text] [--dry-run]
@@ -15,7 +15,7 @@ writes applied.jsonl itself.
 
 - applied: written (or already identical). A retired text is removed from its file.
 - orphan:  the key names no gameplay record (tools/prose_keys.game_keys), or names one of another kind.
-- skipped: the text cannot be applied as it is (not prose-text/1, a kind GridGame does not use, not approved or
+- skipped: the text cannot be applied as it is (not prose-text/1, a kind Convergence does not use, not approved or
            published, or its key is already held by another text id).
 
 Text files (one per kind; written only by this script, never by hand: an edit belongs in Prose):
@@ -122,7 +122,7 @@ def check(doc) -> str:
     if not isinstance(doc.get("id"), str) or not STABLE_ID.match(doc["id"]):
         return f"id '{doc.get('id')}' is not a stable slug"
     if doc.get("kind") not in FILES:
-        return f"kind '{doc.get('kind')}' is not one GridGame uses ({', '.join(FILES)})"
+        return f"kind '{doc.get('kind')}' is not one Convergence uses ({', '.join(FILES)})"
     if not isinstance(doc.get("key"), str) or not KEY_RE.match(doc["key"]):
         return f"key '{doc.get('key')}' is not a valid key"
     if not isinstance(doc.get("version"), int) or doc["version"] < 1:
@@ -208,7 +208,7 @@ def apply_all(pending: str, content_dir: str, out: str, dry_run: bool, err=sys.s
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="GridGame's Prose applier (docs/PROSE.md).")
+    ap = argparse.ArgumentParser(description="Convergence's Prose applier (docs/PROSE.md).")
     ap.add_argument("pending", nargs="?", default=os.environ.get("PROSE_KIT_PENDING", os.path.join("Data", "Prose", "pending")))
     ap.add_argument("--content", default=K.CONTENT_DIR)
     ap.add_argument("--out", default=os.path.join(K.CONTENT_DIR, "Text"))

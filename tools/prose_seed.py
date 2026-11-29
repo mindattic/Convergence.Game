@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GG-T355: the first seed. Converted the story text GridGame's content JSON held into prose-text/1 drafts for Prose
+"""GG-T355: the first seed. Converted the story text Convergence's content JSON held into prose-text/1 drafts for Prose
 (RFC 0017 section 7, "First seed"). Since Phase 2 the gameplay JSON holds no story text, so this reads the content with
 Content/Text joined back on (prose_text.load_content_with_text): re-seeding drafts the game's current words.
 
@@ -260,7 +260,7 @@ def build(content: dict, known: set) -> list:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="Seed GridGame's in-repo story text into prose-text/1 drafts.")
+    ap = argparse.ArgumentParser(description="Seed Convergence's in-repo story text into prose-text/1 drafts.")
     ap.add_argument("out")
     ap.add_argument("--content", default=K.CONTENT_DIR)
     ap.add_argument("--universe", default=os.path.join("Data", "Prose", "gridgame.universe.json"))

@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-    Shuts down any running GridGame, clears the release build output, rebuilds the Windows
+    Shuts down any running Convergence player, clears the release build output, rebuilds the Windows
     Release player from scratch, and publishes a standalone copy to C:\Apps\GridGame\ — same
     process UnityEve/Automata/KdpPublish/IdiotProof use to always have a fresh, independent deployed
     copy instead of a possibly-stale one.
@@ -165,7 +165,7 @@ $link = (New-Object -ComObject WScript.Shell).CreateShortcut($shortcut)
 $link.TargetPath       = $runBat
 $link.WorkingDirectory = $repoDir
 $link.IconLocation     = "$exe,0"
-$link.Description      = 'GridGame: 1) Deploy & Run (pull, rebuild, launch) or 2) Run the published build'
+$link.Description      = 'Convergence: 1) Deploy & Run (pull, rebuild, launch) or 2) Run the published build'
 $link.Save()
 Write-Host "    Shortcut -> $shortcut" -ForegroundColor Gray
 

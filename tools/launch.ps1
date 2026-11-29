@@ -36,7 +36,7 @@ if ($Sound) { Remove-Item Env:MINDATTIC_CLI_MUTED -ErrorAction SilentlyContinue 
 
 $muteLabel = if ($Sound) { "" } else { " (muted)" }
 Write-Host ""
-Write-Host "  GridGame" -ForegroundColor Cyan
+Write-Host "  Convergence" -ForegroundColor Cyan
 Write-Host "  [1] Normal Play$muteLabel"
 Write-Host "  [2] Demo + Capture$muteLabel"
 Write-Host "  [3] Quit"

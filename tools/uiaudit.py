@@ -13,7 +13,7 @@ in pt/dp and mm (design px through the stage scale and the device's ppi), text c
 safe-area intrusions and the whole polish measure. A screen whose main scroll view runs past the viewport (GG-T2147)
 is paged one viewport at a time through the `scroll` endpoint: <screen>-p2.png, -p3.png and so on, each measured on its
 own (so GG-T2155's clipped/covered text is judged per page), and page count = ceil(content / viewport), capped by
---max-pages. Refuses to start while any other GridGame player is running.
+--max-pages. Refuses to start while any other Convergence player is running.
 Devices come from tools/devices.json (tools/devices.py): a device or shape id, "shapes" (one in-target device per shape)
 or "all" (every in-target device).
 """
@@ -398,7 +398,7 @@ def main():
 
     others = harness._other_players()
     if others:
-        sys.exit("a GridGame player is already running (" + ", ".join(f"PID {p}" for p, _ in others)
+        sys.exit("a Convergence player is already running (" + ", ".join(f"PID {p}" for p, _ in others)
                  + "); one game instance at a time, and this tool never closes someone else's. Try again once it is closed.")
     scenario.ensure_build(a.build)
     for d in targets:

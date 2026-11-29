@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GG-T355: GridGame's side of the Prose conduit, the parts the mapper, the seed and the applier share
+"""GG-T355: Convergence's side of the Prose conduit, the parts the mapper, the seed and the applier share
 (docs/PROSE.md; Prose docs/CONDUIT.md, RFC 0017).
 
 - Loading the content JSON (read only; never written here).

@@ -82,7 +82,7 @@ def refuse_or_replace(replace):
         return
     names = ", ".join(f"PID {pid}" + (f" (run {run})" if run else "") for pid, run in others)
     if not replace:
-        sys.exit(f"a GridGame player is already running: {names}. One game instance at a time; pass --replace to close it.")
+        sys.exit(f"a Convergence player is already running: {names}. One game instance at a time; pass --replace to close it.")
     try:
         if harness.alive():
             harness.call("quit", timeout=3)
@@ -185,7 +185,7 @@ def main():
     ap.add_argument("scenario", nargs="?", help="a preset name or a target")
     ap.add_argument("--spec", help="a spec JSON file instead of a preset or target")
     ap.add_argument("--device", default=devices.DEFAULT, type=device_arg, help="a device id or a shape id (listed below)")
-    ap.add_argument("--replace", action="store_true", help="close a running GridGame player first")
+    ap.add_argument("--replace", action="store_true", help="close a running Convergence player first")
     ap.add_argument("--build", action="store_true", help="rebuild the Windows dev player if it is stale")
     ap.add_argument("--no-show", action="store_true", help="skip the preview set")
     a = ap.parse_args()

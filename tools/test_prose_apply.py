@@ -1,4 +1,4 @@
-"""GG-T355: tests of tools/prose_apply.py, GridGame's Prose applier (docs/PROSE.md), end to end on a fixture, with no
+"""GG-T355: tests of tools/prose_apply.py, Convergence's Prose applier (docs/PROSE.md), end to end on a fixture, with no
 Hub and no approval needed. Also pins the key scheme (tools/prose_keys.py) the applier and the seed share.
 
     python -m unittest tools/test_prose_apply.py        (from the repo root)

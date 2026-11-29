@@ -40,6 +40,6 @@ $version = (Get-Content (Join-Path $repo 'version.txt') -Raw).Trim()
 $commit = (git -C $repo rev-parse --short HEAD).Trim()
 $count = (git -C $repo rev-list --count HEAD).Trim()
 $built = (Get-Item $apk).LastWriteTime.ToString('yyyy-MM-dd HH:mm')
-Set-Content -Encoding UTF8 -Path (Join-Path $Out 'GridGame.txt') -Value "GridGame $version, development APK (ARM64 + x86_64), commit $commit (#$count), built $built"
+Set-Content -Encoding UTF8 -Path (Join-Path $Out 'GridGame.txt') -Value "Convergence $version, development APK (ARM64 + x86_64), commit $commit (#$count), built $built"
 Write-Host "Published $apk -> $Out\GridGame.apk ($([math]::Round((Get-Item $apk).Length / 1MB)) MB)" -ForegroundColor Green
 Write-Host "Play it on an emulated device: C:\Apps\Android.Emulator.Suite\AndroidEmulatorSuite.exe"

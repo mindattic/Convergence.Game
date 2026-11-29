@@ -23,7 +23,7 @@ $shortcut = $shell.CreateShortcut($lnk)
 $shortcut.TargetPath = $runBat
 $shortcut.WorkingDirectory = $repoDir
 if (Test-Path $exe) { $shortcut.IconLocation = "$exe,0" }
-$shortcut.Description = 'GridGame: 1) Deploy & Run (pull, rebuild, launch) or 2) Run the published build'
+$shortcut.Description = 'Convergence: 1) Deploy & Run (pull, rebuild, launch) or 2) Run the published build'
 $shortcut.Save()
 
 Write-Host "Shortcut created: $lnk -> $runBat" -ForegroundColor Green

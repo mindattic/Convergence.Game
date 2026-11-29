@@ -106,7 +106,7 @@ class Site:
         return "\n".join(lines) + "\n"
 
     def top_index(self, kinds: list) -> str:
-        lines = ["# GridGame wiki", "", "Generated from the game's content and Prose texts (tools/wiki_pages.py). Do not edit.", ""]
+        lines = ["# Convergence wiki", "", "Generated from the game's content and Prose texts (tools/wiki_pages.py). Do not edit.", ""]
         for kind, items in kinds:
             lines.append(f"- [{plural(kind)}]({kind}/index.md) ({len(items)})")
         return "\n".join(lines) + "\n"
