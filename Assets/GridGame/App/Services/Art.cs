@@ -664,7 +664,7 @@ namespace GridGame.App
                 {
                     bool bar = Mathf.Abs(y - n / 2) < half && x >= 12 && x < n - 12;
                     bool stem = plus && Mathf.Abs(x - n / 2) < half && y >= 12 && y < n - 12;
-                    t.SetPixel(x, y, bar || stem ? Color.white : Color.clear);
+                    t.SetPixel(x, y, bar || stem ? Palette.White : Palette.Clear);
                 }
             t.Apply();
             if (plus) stepPlus = t; else stepMinus = t;

@@ -48,8 +48,9 @@ CS_RULES = {
     # a literal size passed to FloatText( or board.Float( is counted by float_size_literals below (GG-T829)
     "POL-A1": ("token", [rf"\bfontSize\s*=\s*{NUM}\b"], [r"\bTypeScale\.\w+", r"\bTypeFloor\.\w+"]),
     # GG-T2135: Color(?:32)?, not Color32?, which only matched "Color3" and so missed every new Color(...); a hex colour in a
-    # string ("#7fd1ff") is a literal colour too
-    "POL-B1": ("token", [r"\bnew\s+Color(?:32)?\s*\(", r"\bColor\.(?:white|black|red|green|blue|yellow|cyan|magenta|gray|grey)\b",
+    # string ("#7fd1ff") is a literal colour too. The first-argument digit lookahead (GG-T2186) excludes a computed shade of
+    # an already-tokenized colour (BoardView.cs: new Color(c.r * EdgeShade, ...), no magic number anywhere in it).
+    "POL-B1": ("token", [r"\bnew\s+Color(?:32)?\s*\((?=[^,)]*\d)", r"\bColor\.(?:white|black|red|green|blue|yellow|cyan|magenta|gray|grey)\b",
                          r"\"#[0-9a-fA-F]{3,8}\""],
                [r"\bPalette\.\w+"]),
     # a corner radius is a literal assigned to a border*Radius, or the radius argument of SetRadius(e, r) / SetBorder(e, r, w, c);
