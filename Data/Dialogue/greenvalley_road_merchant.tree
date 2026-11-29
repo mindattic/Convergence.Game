@@ -5,35 +5,34 @@ speaker merchant - name='Lantern Merchant' portrait=courier
 speaker commander $commander
 
 node hail merchant
-  A white wagon with no white collectors on it. Now there's something you don't see.
+  First fight off the moors and nobody dead. All right, partner, I'll stop pretending I staked those three for the scrap.
   -> reply
 
 node reply commander
-  We're not Choir. Are you going to tell anyone?
+  Then what did you stake them for?
   -> ask
 
 node ask merchant
-  Not if you let me ride along. I've got lanterns, oil, and a very good map for twenty gold.
-  * Come with us. -> joined
-    do: JoinNpc merchant
+  For whatever lit my gran's lantern. That's you. So here's my first honest offer: a very good map of the moors, twenty gold.
+  * Partners, then. No more pretending. -> joined
+    do: SetFlag merchant_honest
   * We'll buy the map. -> map
     if: GoldAtLeast 20
     do: GrantGold -20
     do: SetFlag bought_map
-  * We don't need you. -> snubbed
+  * Keep your map. We'll manage. -> snubbed
     do: SetFlag merchant_snubbed
 
 node map merchant
-  Sold. And a potion for good faith. Now, about that ride?
+  Sold. And a potion for good faith, since we're being honest now.
   do: GrantItem healing_potion_basic 1
-  * Come along. -> joined
-    do: JoinNpc merchant
-  * We're fine. -> snubbed
+  * Partners, then. -> joined
+    do: SetFlag merchant_honest
+  * Just the map. -> snubbed
     do: SetFlag merchant_snubbed
 
 node snubbed merchant
-  Rude. I'm coming anyway. You'll need me.
-  do: JoinNpc merchant
+  Suit yourself, partner. The offer keeps, and so does the map.
 
 node joined merchant
-  Splendid. I'll set up shop in the back.
+  Partners. I'll keep the tally, you keep walking.

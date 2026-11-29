@@ -499,6 +499,9 @@ namespace GridGame.Meta
         {
             var log = new List<string>();
             if (s == null) return log;
+            // GG-T2210: the bots wake first, meeting the Merchant the way a new campaign does.
+            foreach (var wake in c.DialogueOrder.Where(d => IsWakeBeat(d) && !s.SeenDialogues.Contains(d.Id) && CanBind(s, d)).ToList())
+                log.AddRange(PlayHeadless(c, s, wake));
             for (var d = NextBeat(c, s, stageId); d != null && !s.SeenDialogues.Contains(d.Id); d = NextBeat(c, s, stageId))
                 log.AddRange(PlayHeadless(c, s, d));
             return log;
@@ -543,6 +546,11 @@ namespace GridGame.Meta
         /// <summary>GG-T537: a Camp vendor's join beat: a StageCleared story beat with a JoinNpc or OpenStation effect.</summary>
         public static bool IsVendorBeat(DialogueDef d) => d?.Trigger?.Kind == DialogueTriggerKind.StageCleared
             && d.AllEffects().Any(e => e != null && (e.Type == DialogueEffectType.JoinNpc || e.Type == DialogueEffectType.OpenStation));
+
+        /// <summary>GG-T2210: the prologue's Wake beat that brings a Camp keeper (the Merchant finds the Commander waking): a
+        /// Prologue Wake dialogue with a JoinNpc effect.</summary>
+        public static bool IsWakeBeat(DialogueDef d) => d?.Trigger?.Kind == DialogueTriggerKind.Prologue && d.Trigger.Id == "Wake"
+            && d.AllEffects().Any(e => e?.Type == DialogueEffectType.JoinNpc);
 
         /// <summary>Who Camp's Talk row offers: the party, then every joined NPC ("npc:&lt;id&gt;").</summary>
         public static List<string> TalkPartners(SaveData s)

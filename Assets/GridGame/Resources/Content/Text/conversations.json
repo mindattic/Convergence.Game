@@ -5382,14 +5382,15 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:f9d9029a61b942279e8179bdf1792bd6aa85779730c76a66798b1b1cb6f2d709",
+      "hash": "sha256:779ef85f1d9da1fadb8e0ea66509206fe1faa2a73389e25588f6080b888992e0",
       "about": [
+        "character-commander",
         "character-merchant",
-        "place-greenvalley"
+        "place-greenvalley-01"
       ],
       "speakers": [
         "character-merchant",
-        "$commander"
+        "character-commander"
       ],
       "payload": {
         "title": "A lantern on the road",
@@ -5398,22 +5399,22 @@
           {
             "id": "hail",
             "speaker": "character-merchant",
-            "line": "A white wagon with no white collectors on it. Now there's something you don't see.",
+            "line": "First fight off the moors and nobody dead. All right, partner, I'll stop pretending I staked those three for the scrap.",
             "next": "reply"
           },
           {
             "id": "reply",
-            "speaker": "$commander",
-            "line": "We're not Choir. Are you going to tell anyone?",
+            "speaker": "character-commander",
+            "line": "Then what did you stake them for?",
             "next": "ask"
           },
           {
             "id": "ask",
             "speaker": "character-merchant",
-            "line": "Not if you let me ride along. I've got lanterns, oil, and a very good map for twenty gold.",
+            "line": "For whatever lit my gran's lantern. That's you. So here's my first honest offer: a very good map of the moors, twenty gold.",
             "choices": [
               {
-                "text": "Come with us.",
+                "text": "Partners, then. No more pretending.",
                 "next": "joined"
               },
               {
@@ -5424,7 +5425,7 @@
                 ]
               },
               {
-                "text": "We don't need you.",
+                "text": "Keep your map. We'll manage.",
                 "next": "snubbed"
               }
             ]
@@ -5432,14 +5433,14 @@
           {
             "id": "map",
             "speaker": "character-merchant",
-            "line": "Sold. And a potion for good faith. Now, about that ride?",
+            "line": "Sold. And a potion for good faith, since we're being honest now.",
             "choices": [
               {
-                "text": "Come along.",
+                "text": "Partners, then.",
                 "next": "joined"
               },
               {
-                "text": "We're fine.",
+                "text": "Just the map.",
                 "next": "snubbed"
               }
             ]
@@ -5447,12 +5448,12 @@
           {
             "id": "snubbed",
             "speaker": "character-merchant",
-            "line": "Rude. I'm coming anyway. You'll need me."
+            "line": "Suit yourself, partner. The offer keeps, and so does the map."
           },
           {
             "id": "joined",
             "speaker": "character-merchant",
-            "line": "Splendid. I'll set up shop in the back."
+            "line": "Partners. I'll keep the tally, you keep walking."
           }
         ]
       }
@@ -7198,12 +7199,18 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:480f75997ed846799f7f1c6962c94275d634917dcdc0f733bc44034c918a7012",
-      "about": [],
+      "hash": "sha256:0e52a10faa8ccc76b3e4b4429ee9fbeba58231efa8e74dbecf53e9fadacf2d1f",
+      "about": [
+        "character-commander",
+        "character-merchant",
+        "class-barbarian",
+        "class-knight"
+      ],
       "speakers": [
-        "$commander",
-        "$barbarian",
-        "$knight"
+        "character-commander",
+        "class-barbarian",
+        "class-knight",
+        "character-merchant"
       ],
       "payload": {
         "title": "Cold Open",
@@ -7211,26 +7218,44 @@
         "nodes": [
           {
             "id": "cold",
-            "speaker": "$commander",
+            "speaker": "character-commander",
             "line": "A heartbeat, slow and far away. Frost cracks on the glass in front of your face.",
             "next": "light"
           },
           {
             "id": "light",
-            "speaker": "$commander",
+            "speaker": "character-commander",
             "line": "Cold. Then light. Then voices.",
             "next": "door"
           },
           {
             "id": "door",
-            "speaker": "$barbarian",
+            "speaker": "class-barbarian",
             "line": "Put your back into it. The door's half open and the slimes are already in the pipes.",
             "next": "lights"
           },
           {
             "id": "lights",
-            "speaker": "$knight",
-            "line": "Wait. The lamps in here just came on. Who's down there?"
+            "speaker": "class-knight",
+            "line": "Wait. The lamps in here just came on. Who's down there?",
+            "next": "lantern"
+          },
+          {
+            "id": "lantern",
+            "speaker": "character-merchant",
+            "line": "Mind the glass. Here, take this. My gran's lantern. Never once lit.",
+            "next": "lit"
+          },
+          {
+            "id": "lit",
+            "speaker": "character-commander",
+            "line": "The wick catches in your hand and burns steady, though the lantern holds no oil at all.",
+            "next": "partner"
+          },
+          {
+            "id": "partner",
+            "speaker": "character-merchant",
+            "line": "I'd say you owe me for the oil, but there wasn't any. I paid these three to pry your door open, partner. You're riding with me."
           }
         ]
       }

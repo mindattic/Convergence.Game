@@ -23,8 +23,8 @@ namespace GridGame.App
 
         private static readonly Station[] Stations =
         {
-            new Station { Row = "camp-merchant", Id = "shop", Title = "The Merchant joined",
-                Text = "A peddler now trades with the caravan: potions, gear and bottles for the gold your battles win.",
+            new Station { Row = "camp-merchant", Id = "shop", Title = "The Merchant",
+                Text = "The Merchant who found you at the vault trades from the caravan: potions, gear and bottles for the gold your battles win.",
                 Open = s => CampUnlocks.NpcOpen(s, CampNpcs.Merchant) },
             new Station { Row = "camp-blacksmith", Id = "blacksmith", Title = "The Blacksmith joined",
                 Text = "Worn gear shatters in battle. The smith mends it, and later forges weapons and armor from what foes drop.",

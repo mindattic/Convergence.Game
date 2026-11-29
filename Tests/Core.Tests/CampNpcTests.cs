@@ -90,9 +90,11 @@ namespace GridGame.Tests
             var c = Real;
             var s = Progression.NewGame(c, "T");
             var met = new Dictionary<string, string>();
+            var wake = CampUnlocks.WakeNpcs(c);
             foreach (var stage in c.CampaignStages())
             {
                 DialogueRunner.PlayPendingBeatsHeadless(c, s, stage.Id);
+                foreach (var n in wake) if (CampNpcs.Joined(s, n) && !met.ContainsKey(n)) met[n] = "wake";
                 foreach (var n in Npcs) Assert.That(CampNpcs.Joined(s, n) && !met.ContainsKey(n), Is.False, $"{n} joined before {stage.Id} was cleared, off its beat");
                 s.ClearedStages.Add(stage.Id);
                 for (var d = DialogueRunner.PendingVendorBeat(c, s); d != null; d = DialogueRunner.PendingVendorBeat(c, s))
@@ -100,7 +102,7 @@ namespace GridGame.Tests
                 foreach (var n in Npcs) if (CampNpcs.Joined(s, n) && !met.ContainsKey(n)) met[n] = stage.Id;
             }
             Assert.That(met.Keys, Is.EquivalentTo(Npcs), "someone is never met");
-            Assert.That(met[CampNpcs.Merchant], Is.EqualTo("greenvalley-01"));
+            Assert.That(met[CampNpcs.Merchant], Is.EqualTo("wake"), "GG-T2210: she finds the Commander waking");
             Assert.That(met[CampNpcs.Innkeeper], Is.EqualTo("greenvalley-02"));
             Assert.That(met[CampNpcs.Blacksmith], Is.EqualTo("greenvalley-03"));
             Assert.That(met[CampNpcs.Alchemist], Is.EqualTo("lanternroad-01"));
@@ -127,7 +129,8 @@ namespace GridGame.Tests
         public void Every_vendor_joins_on_its_own_stage_clear()
         {
             var stages = new HashSet<string>();
-            foreach (var npc in Npcs)
+            Assert.That(CampUnlocks.WakeNpcs(Real), Is.EqualTo(new[] { CampNpcs.Merchant }), "GG-T2210: only the Merchant is there at the wake");
+            foreach (var npc in Npcs.Except(CampUnlocks.WakeNpcs(Real)))
             {
                 var beat = CampUnlocks.JoinBeat(Real, npc);
                 Assert.That(beat, Is.Not.Null, $"no stage-clear beat joins the {npc}");
@@ -225,10 +228,12 @@ namespace GridGame.Tests
             Assert.That(DialogueRunner.PendingVendorBeat(Real, old), Is.Null, "no run of join scenes at the next Camp");
 
             var current = Progression.NewGame(Real, "Now");
-            current.ClearedStages.Add("greenvalley-01"); current.HighestClearedStage = 0;
             SaveMigrations.Migrate(current, Real);
-            Assert.That(CampNpcs.Joined(current, CampNpcs.Merchant), Is.True);
-            Assert.That(DialogueRunner.PendingVendorBeat(Real, current)?.Id, Is.EqualTo("greenvalley_road_merchant"), "a current save still gets the scene");
+            Assert.That(CampNpcs.Joined(current, CampNpcs.Merchant), Is.True, "GG-T2210: every save is past the wake");
+            current.ClearedStages.Add("greenvalley-01"); current.ClearedStages.Add("greenvalley-02"); current.HighestClearedStage = 1;
+            SaveMigrations.Migrate(current, Real);
+            Assert.That(CampNpcs.Joined(current, CampNpcs.Innkeeper), Is.True);
+            Assert.That(DialogueRunner.PendingVendorBeat(Real, current)?.Id, Is.EqualTo("greenvalley_after_first"), "a current save still gets the scene");
         }
 
         [Test]

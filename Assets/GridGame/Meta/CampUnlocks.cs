@@ -79,6 +79,21 @@ namespace GridGame.Meta
         public static DialogueDef JoinBeat(ContentDb c, string npc) =>
             c?.DialogueOrder.FirstOrDefault(d => DialogueRunner.IsVendorBeat(d) && d.AllEffects().Any(e => e?.Type == DialogueEffectType.JoinNpc && e.Id == npc));
 
+        /// <summary>GG-T2210 (§25.0.1.2): the keepers already there when the Commander wakes, from the JoinNpc effects of the
+        /// Prologue Wake beat (the Merchant).</summary>
+        public static List<string> WakeNpcs(ContentDb c) =>
+            c?.DialogueOrder.Where(DialogueRunner.IsWakeBeat).SelectMany(d => d.AllEffects())
+                .Where(e => e?.Type == DialogueEffectType.JoinNpc && e.Id != null).Select(e => e.Id).Distinct().ToList() ?? new List<string>();
+
+        /// <summary>GG-T2210: joins the keepers who are there at the wake, whether or not the wake scene played, so a skipped
+        /// scene never keeps the Merchant shut. Idempotent.</summary>
+        public static void Wake(ContentDb c, SaveData s)
+        {
+            if (s == null) return;
+            s.Flags ??= new HashSet<string>();
+            foreach (var npc in WakeNpcs(c)) s.Flags.Add(ContentLoader.NpcFlagPrefix + npc);
+        }
+
         /// <summary>The stage whose clear brings <paramref name="npc"/> (its join beat's stage), or null.</summary>
         public static string JoinStage(ContentDb c, string npc) => JoinBeat(c, npc)?.Trigger.Id;
 

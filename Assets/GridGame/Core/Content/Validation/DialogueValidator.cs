@@ -198,10 +198,12 @@ namespace GridGame.Core.Content
                         break;
                 }
                 // GG-T537 (owner): a Camp vendor joins on a story beat of the campaign (clear a stage), never on an
-                // incidental trigger, and always: the beat is a StageCleared one with no conditions.
+                // incidental trigger, and always: the beat is a StageCleared one with no conditions. GG-T2210: a keeper can
+                // also be there from the start, joining in the unconditional Prologue Wake beat.
+                bool wake = trigger.Kind == DialogueTriggerKind.Prologue && trigger.Id == "Wake" && e.Type == DialogueEffectType.JoinNpc;
                 if ((e.Type == DialogueEffectType.JoinNpc || e.Type == DialogueEffectType.OpenStation)
-                    && (trigger.Kind != DialogueTriggerKind.StageCleared || d.Conditions.Count > 0))
-                    p.Add($"{where}: {e.Type} belongs in an unconditional StageCleared story beat (GG-T537)");
+                    && (trigger.Kind != DialogueTriggerKind.StageCleared && !wake || d.Conditions.Count > 0))
+                    p.Add($"{where}: {e.Type} belongs in an unconditional StageCleared story beat or the Prologue Wake (GG-T537, GG-T2210)");
             }
             foreach (var c in d.Conditions) Cond(c, w);
 

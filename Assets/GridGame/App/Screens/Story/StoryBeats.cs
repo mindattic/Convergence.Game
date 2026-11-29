@@ -129,8 +129,13 @@ namespace GridGame.App
 
         /// <summary>A new campaign's first screen (GG-T1358, the one onboarding sequencer): the first tutorial drill, The
         /// Trap (GG-T1958, REVIEW.md §4.3), then the opening crawl (if any), then the Founding scene (GG-T1594, if one is
-        /// due), then the second drill when it exists, else Camp.</summary>
-        public static GameScreen NewCampaign() => NewCampaignStep(0);
+        /// due), then the second drill when it exists, else Camp. GG-T2210: the Merchant is there at the wake, so she is
+        /// with the caravan from the first screen on.</summary>
+        public static GameScreen NewCampaign()
+        {
+            CampUnlocks.Wake(GameApp.I.Content, GameApp.I.Save);
+            return NewCampaignStep(0);
+        }
 
         /// <summary>GG-T1958: the first drill's results card Next: the opening crawl, the Founding, then the second drill.</summary>
         public static GameScreen AfterFirstDrill() => NewCampaignStep(1);

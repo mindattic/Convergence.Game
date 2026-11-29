@@ -940,6 +940,8 @@ namespace GridGame.Meta
             {
                 s.Flags ??= new HashSet<string>();
                 s.SeenDialogues ??= new HashSet<string>();
+                foreach (var npc in CampUnlocks.WakeNpcs(c)) // GG-T2210: every save is past the wake
+                    if (s.Flags.Add(ContentLoader.NpcFlagPrefix + npc)) Notes.Add($"{DialogueRunner.Npc(npc)} joined (there at the wake, GG-T2210)");
                 var stages = c.CampaignStages();
                 foreach (var d in c.DialogueOrder)
                 {

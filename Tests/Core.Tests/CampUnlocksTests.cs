@@ -70,6 +70,22 @@ namespace GridGame.Tests
             Assert.That(CampUnlocks.DiamondStoreOpen(bought), Is.True, "a save that bought Diamonds keeps the store");
         }
 
+        /// <summary>GG-T2210: the Merchant is open from the start: the wake joins her, scene played or not, and a loaded save
+        /// gets her too.</summary>
+        [Test]
+        public void The_wake_opens_the_merchant()
+        {
+            var c = TestKit.Real;
+            var s = Progression.NewGame(c, "T");
+            Assert.That(CampUnlocks.NpcOpen(s, CampNpcs.Merchant), Is.False, "before the wake");
+            CampUnlocks.Wake(c, s);
+            Assert.That(CampUnlocks.NpcOpen(s, CampNpcs.Merchant), Is.True);
+            Assert.That(CampUnlocks.NpcOpen(s, CampNpcs.Blacksmith), Is.False, "the Blacksmith still waits for his beat");
+            var loaded = Progression.NewGame(c, "L");
+            SaveMigrations.Migrate(loaded, c);
+            Assert.That(CampUnlocks.NpcOpen(loaded, CampNpcs.Merchant), Is.True);
+        }
+
         [Test]
         public void Bot_and_new_game_plus_saves_see_everything()
         {
@@ -82,11 +98,11 @@ namespace GridGame.Tests
         public void Join_hints_name_the_story_beat_that_recruits_each_keeper()
         {
             var c = TestKit.Real;
-            Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Merchant), Is.EqualTo("Joins after The Tithe Moors I"));
+            Assert.That(CampUnlocks.WakeNpcs(c), Is.EqualTo(new[] { CampNpcs.Merchant }), "GG-T2210: the Merchant is there at the wake");
             Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Innkeeper), Is.EqualTo("Joins after The Tithe Moors II"));
             Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Blacksmith), Is.EqualTo("Joins after The Tithe Moors III"));
             Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Alchemist), Is.EqualTo("Joins after The Lantern Road I"));
-            foreach (var npc in CampNpcs.All)
+            foreach (var npc in CampNpcs.All.Except(CampUnlocks.WakeNpcs(c)))
                 Assert.That(CampUnlocks.JoinHint(c, npc), Does.StartWith("Joins after "), npc + " has no stage-clear join beat");
             Assert.That(CampUnlocks.SmithWorkshopHint(c), Is.EqualTo("Opens when the Alchemist joins, after The Lantern Road I"));
         }

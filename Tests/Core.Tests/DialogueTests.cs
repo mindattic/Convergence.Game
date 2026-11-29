@@ -204,9 +204,8 @@ namespace GridGame.Tests
             Assert.That(s.Flags, Does.Contain("bought_map"));
             Assert.That(s.Count("healing_potion_basic"), Is.EqualTo(potions + 1), "node effects apply on arrival");
             Assert.That(r.Transcript[2].Answer, Is.EqualTo(mapLabel));
-            r.Choose(r.Choices.FindIndex(c => c.Effects.Any(e => e.Type == DialogueEffectType.JoinNpc && e.Id == "merchant")));
-            Assert.That(DialogueRunner.NpcJoined(s, "merchant"));
-            Assert.That(r.Log, Has.Some.Contains("Merchant joins"));
+            r.Choose(r.Choices.FindIndex(c => c.Effects.Any(e => e.Type == DialogueEffectType.SetFlag && e.Id == "merchant_honest")));
+            Assert.That(s.Flags, Does.Contain("merchant_honest"));
             Assert.That(r.Finished, Is.False);
             r.Advance();
             Assert.That(r.Finished);
@@ -214,13 +213,15 @@ namespace GridGame.Tests
         }
 
         [Test]
-        public void Every_branch_of_the_road_merchant_ends_with_the_merchant_joined()
+        public void Every_branch_of_the_wake_ends_with_the_merchant_joined()
         {
-            // Nobody is lost for good, and no Camp service can be refused away (GG-T119 hides unjoined services).
+            // Nobody is lost for good, and no Camp service can be refused away (GG-T119 hides unjoined services). GG-T2210:
+            // the Merchant joins at the wake, not on the road.
+            Assert.That(Merchant.AllEffects().Any(e => e.Type == DialogueEffectType.JoinNpc), Is.False, "the road scene no longer joins her");
             for (int pick = 0; pick < 3; pick++)
             {
                 var s = NewSave(gold: 100);
-                var r = new DialogueRunner(Real, s, Merchant);
+                var r = new DialogueRunner(Real, s, Real.Dialogues["prologue_wake"]);
                 int guard = 0;
                 while (!r.Finished && guard++ < 20)
                 {

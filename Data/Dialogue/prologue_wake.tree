@@ -5,6 +5,7 @@ backdrop: greenvalley
 speaker commander $commander
 speaker knight knight
 speaker barbarian barbarian
+speaker merchant - name='Lantern Merchant' portrait=courier
 
 node cold commander
   A heartbeat, slow and far away. Frost cracks on the glass in front of your face.
@@ -20,3 +21,16 @@ node door barbarian
 
 node lights knight
   Wait. The lamps in here just came on. Who's down there?
+  -> lantern
+
+node lantern merchant
+  Mind the glass. Here, take this. My gran's lantern. Never once lit.
+  -> lit
+
+node lit commander
+  The wick catches in your hand and burns steady, though the lantern holds no oil at all.
+  -> partner
+
+node partner merchant
+  I'd say you owe me for the oil, but there wasn't any. I paid these three to pry your door open, partner. You're riding with me.
+  do: JoinNpc merchant

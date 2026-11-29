@@ -360,24 +360,19 @@
       {
         "Id": "ask", "Speaker": "merchant",
         "Choices": [
-          { "Next": "joined", "Effects": [ { "Type": "JoinNpc", "Id": "merchant" } ] },
-          {
-            "Next": "map",
-            "Conditions": [ { "Type": "GoldAtLeast", "Amount": 20 } ],
-            "Effects": [ { "Type": "GrantGold", "Amount": -20 }, { "Type": "SetFlag", "Id": "bought_map" } ]
-          },
+          { "Next": "joined", "Effects": [ { "Type": "SetFlag", "Id": "merchant_honest" } ] },
+          { "Next": "map", "Conditions": [ { "Type": "GoldAtLeast", "Amount": 20 } ], "Effects": [ { "Type": "GrantGold", "Amount": -20 }, { "Type": "SetFlag", "Id": "bought_map" } ] },
           { "Next": "snubbed", "Effects": [ { "Type": "SetFlag", "Id": "merchant_snubbed" } ] }
         ]
       },
       {
-        "Id": "map", "Speaker": "merchant",
-        "Effects": [ { "Type": "GrantItem", "Id": "healing_potion_basic", "Amount": 1 } ],
+        "Id": "map", "Speaker": "merchant", "Effects": [ { "Type": "GrantItem", "Id": "healing_potion_basic", "Amount": 1 } ],
         "Choices": [
-          { "Next": "joined", "Effects": [ { "Type": "JoinNpc", "Id": "merchant" } ] },
+          { "Next": "joined", "Effects": [ { "Type": "SetFlag", "Id": "merchant_honest" } ] },
           { "Next": "snubbed", "Effects": [ { "Type": "SetFlag", "Id": "merchant_snubbed" } ] }
         ]
       },
-      { "Id": "snubbed", "Speaker": "merchant", "Effects": [ { "Type": "JoinNpc", "Id": "merchant" } ] },
+      { "Id": "snubbed", "Speaker": "merchant" },
       { "Id": "joined", "Speaker": "merchant" }
     ]
   },
@@ -5728,13 +5723,17 @@
     "Speakers": [
       { "Id": "commander", "Class": "$commander" },
       { "Id": "knight", "Class": "knight" },
-      { "Id": "barbarian", "Class": "barbarian" }
+      { "Id": "barbarian", "Class": "barbarian" },
+      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
     ],
     "Nodes": [
       { "Id": "cold", "Speaker": "commander", "Next": "light" },
       { "Id": "light", "Speaker": "commander", "Next": "door" },
       { "Id": "door", "Speaker": "barbarian", "Next": "lights" },
-      { "Id": "lights", "Speaker": "knight" }
+      { "Id": "lights", "Speaker": "knight", "Next": "lantern" },
+      { "Id": "lantern", "Speaker": "merchant", "Next": "lit" },
+      { "Id": "lit", "Speaker": "commander", "Next": "partner" },
+      { "Id": "partner", "Speaker": "merchant", "Effects": [ { "Type": "JoinNpc", "Id": "merchant" } ] }
     ]
   },
   {
