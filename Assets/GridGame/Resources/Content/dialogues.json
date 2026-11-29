@@ -1347,12 +1347,12 @@
     "Title": "Under the face",
     "Trigger": { "Kind": "ThemeStart", "Id": "morrowsshadow" },
     "Speakers": [
-      { "Id": "commander", "Class": "$commander" },
-      { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" }
+      { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" },
+      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
     ],
     "Nodes": [
-      { "Id": "a", "Speaker": "commander", "Next": "b" },
-      { "Id": "b", "Speaker": "enchantress" }
+      { "Id": "a", "Speaker": "enchantress", "Next": "b" },
+      { "Id": "b", "Speaker": "merchant" }
     ]
   },
   {
@@ -6622,6 +6622,34 @@
         ]
       },
       { "Id": "later", "Speaker": "enchantress" }
+    ]
+  },
+  {
+    "Id": "council_morrowsshadow",
+    "Title": "The last engine",
+    "Trigger": { "Kind": "StageStart", "Id": "morrowsshadow-03" },
+    "Speakers": [
+      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" },
+      { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
+      { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" },
+      { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" },
+      { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" },
+      { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" }
+    ],
+    "Nodes": [
+      { "Id": "n1", "Speaker": "merchant", "Next": "n2" },
+      { "Id": "n2", "Speaker": "smith", "Next": "n3" },
+      { "Id": "n3", "Speaker": "aetherist", "Next": "n4" },
+      { "Id": "n4", "Speaker": "enchantress", "Next": "n5" },
+      { "Id": "n5", "Speaker": "alchemist", "Next": "n6" },
+      {
+        "Id": "n6", "Speaker": "innkeeper",
+        "Choices": [
+          { "Next": "end" },
+          { "Next": "end" }
+        ]
+      },
+      { "Id": "end", "Speaker": "merchant" }
     ]
   }
 ]

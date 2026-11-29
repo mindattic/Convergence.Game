@@ -1,0 +1,12 @@
+dialogue morrowsshadow_party_talk
+title: Under the face
+trigger: ThemeStart morrowsshadow
+speaker enchantress - name=Enchantress portrait=whitewitch
+speaker merchant - name='Lantern Merchant' portrait=courier
+
+node a enchantress
+  It fills the whole sky. You can count the crystals. And the Moon's still beside it, small and steady. Did you know it would look like this?
+  -> b
+
+node b merchant
+  Fourteen engines, partner. One road left. Whatever you've got planned, it's on this road.

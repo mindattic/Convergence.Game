@@ -5076,6 +5076,87 @@
         ]
       }
     },
+    "dialogue:council_morrowsshadow": {
+      "key": "dialogue:council_morrowsshadow",
+      "id": "conversation-council-morrowsshadow",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b974773d7f7de399090c2146dd1de56b082568a9419e02514a329bb23c601f83",
+      "about": [
+        "character-aetherist",
+        "character-alchemist",
+        "character-blacksmith",
+        "character-enchantress",
+        "character-innkeeper",
+        "character-merchant",
+        "place-morrowsshadow-03"
+      ],
+      "speakers": [
+        "character-merchant",
+        "character-blacksmith",
+        "character-aetherist",
+        "character-enchantress",
+        "character-alchemist",
+        "character-innkeeper"
+      ],
+      "payload": {
+        "title": "The last engine",
+        "start": "n1",
+        "nodes": [
+          {
+            "id": "n1",
+            "speaker": "character-merchant",
+            "line": "Fourteen awake. One left, under that thing, with the Demon Lord sitting on it. Before we go, everybody gets one word. I'm keeping the tally.",
+            "next": "n2"
+          },
+          {
+            "id": "n2",
+            "speaker": "character-blacksmith",
+            "line": "Keep it asleep. The Lullaby, without the skim. Ten thousand more years, and nobody drinks.",
+            "next": "n3"
+          },
+          {
+            "id": "n3",
+            "speaker": "character-aetherist",
+            "line": "Cut the lines. Every tap. Let it drift off. The lamps go dim, and we learn to see in the dark.",
+            "next": "n4"
+          },
+          {
+            "id": "n4",
+            "speaker": "character-enchantress",
+            "line": "Stop singing. Let it come. A house this lit is expecting a guest. I'd like to open the door.",
+            "next": "n5"
+          },
+          {
+            "id": "n5",
+            "speaker": "character-alchemist",
+            "line": "It comes or it goes whatever we say. The engines only choose where. So choose.",
+            "next": "n6"
+          },
+          {
+            "id": "n6",
+            "speaker": "character-innkeeper",
+            "line": "Whoever's right, the fire will be going after. That's my word.",
+            "choices": [
+              {
+                "text": "One more engine.",
+                "next": "end"
+              },
+              {
+                "text": "Let's go.",
+                "next": "end"
+              }
+            ]
+          },
+          {
+            "id": "end",
+            "speaker": "character-merchant",
+            "line": "Tally's open, partner. The last line's yours."
+          }
+        ]
+      }
+    },
     "dialogue:council_still": {
       "key": "dialogue:council_still",
       "id": "conversation-council-still",
@@ -7477,14 +7558,15 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:290bf6bd4d1a85d0e3a510ec73a0ea81889fa3e1a088f46964366263edf50760",
+      "hash": "sha256:7f9653cbb09265098ee3ec4766d97f90c54b53c3e3631e55ad5a3a2cf14a2b9c",
       "about": [
         "character-enchantress",
+        "character-merchant",
         "place-morrowsshadow"
       ],
       "speakers": [
-        "$commander",
-        "character-enchantress"
+        "character-enchantress",
+        "character-merchant"
       ],
       "payload": {
         "title": "Under the face",
@@ -7492,14 +7574,14 @@
         "nodes": [
           {
             "id": "a",
-            "speaker": "$commander",
-            "line": "It fills the whole sky. I can count the crystals. The Anchors are holding, and the rest is mine to decide.",
+            "speaker": "character-enchantress",
+            "line": "It fills the whole sky. You can count the crystals. And the Moon's still beside it, small and steady. Did you know it would look like this?",
             "next": "b"
           },
           {
             "id": "b",
-            "speaker": "character-enchantress",
-            "line": "Ours to tell you, yours to choose. The Innkeeper would keep it asleep, without the skim, and pay for it in people as gently as anyone can. The Blacksmith would cut the lines, even if every forge burns dimmer. And I want to know what it is, and letting it come is the only way. The Moon's still beside it, small and steady. Whatever you choose costs everyone. We'll still be here."
+            "speaker": "character-merchant",
+            "line": "Fourteen engines, partner. One road left. Whatever you've got planned, it's on this road."
           }
         ]
       }

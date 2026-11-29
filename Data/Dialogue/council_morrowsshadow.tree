@@ -1,0 +1,37 @@
+dialogue council_morrowsshadow
+title: The last engine
+trigger: StageStart morrowsshadow-03
+speaker merchant - name='Lantern Merchant' portrait=courier
+speaker smith - name=Blacksmith portrait=tinkerer
+speaker aetherist - name=Manasmith portrait=aetherist-00
+speaker enchantress - name=Enchantress portrait=whitewitch
+speaker alchemist - name=Alchemist portrait=alchemist
+speaker innkeeper - name=Innkeeper portrait=pandagirl
+
+node n1 merchant
+  Fourteen awake. One left, under that thing, with the Demon Lord sitting on it. Before we go, everybody gets one word. I'm keeping the tally.
+  -> n2
+
+node n2 smith
+  Keep it asleep. The Lullaby, without the skim. Ten thousand more years, and nobody drinks.
+  -> n3
+
+node n3 aetherist
+  Cut the lines. Every tap. Let it drift off. The lamps go dim, and we learn to see in the dark.
+  -> n4
+
+node n4 enchantress
+  Stop singing. Let it come. A house this lit is expecting a guest. I'd like to open the door.
+  -> n5
+
+node n5 alchemist
+  It comes or it goes whatever we say. The engines only choose where. So choose.
+  -> n6
+
+node n6 innkeeper
+  Whoever's right, the fire will be going after. That's my word.
+  * One more engine. -> end
+  * Let's go. -> end
+
+node end merchant
+  Tally's open, partner. The last line's yours.
