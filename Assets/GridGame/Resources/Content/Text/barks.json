@@ -607,9 +607,9 @@
     "bark:shop/aetherist/greet": {
       "key": "bark:shop/aetherist/greet",
       "id": "bark-shop-aetherist-greet",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
+      "guid": "01a201a2-ac75-738d-aa76-ebef60761e31",
+      "version": 1,
+      "source": "prose",
       "hash": "sha256:9f31312b456f2c16e3360e2ea0fbf7e84ac67f47494b807bd862403117359b38",
       "about": [
         "character-aetherist"
@@ -628,10 +628,10 @@
     "bark:shop/aetherist/leave": {
       "key": "bark:shop/aetherist/leave",
       "id": "bark-shop-aetherist-leave",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:04b811c238222845dfef06d675fc8216f458fba78d1df668823cc77a4cc9f832",
+      "guid": "01a201a2-e62b-70ae-8dd5-7bd776480166",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:b35143ae9ed479c2714bfcc99c4df44034c6453a236daa56a108e8b6bf546538",
       "about": [
         "character-aetherist"
       ],
@@ -649,9 +649,9 @@
     "bark:shop/aetherist/refine": {
       "key": "bark:shop/aetherist/refine",
       "id": "bark-shop-aetherist-refine",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
+      "guid": "01a201a3-1a8f-7528-9432-e5e1355c2e8d",
+      "version": 1,
+      "source": "prose",
       "hash": "sha256:63f82dd0e72ec179643482cd7a0428c3118f8b1ee96c517608c39ae1bc15309c",
       "about": [
         "character-aetherist"
@@ -670,9 +670,9 @@
     "bark:shop/aetherist/short": {
       "key": "bark:shop/aetherist/short",
       "id": "bark-shop-aetherist-short",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
+      "guid": "01a201a3-4df0-744d-8796-f7d4f8c5c209",
+      "version": 1,
+      "source": "prose",
       "hash": "sha256:03b6fb00f8eed68fa65cb175e77dea7aa7fdee24c64105c74bfbf72ac70af9f4",
       "about": [
         "character-aetherist"

@@ -96,17 +96,17 @@
     "dialogue:boss_intro_cathedral": {
       "key": "dialogue:boss_intro_cathedral",
       "id": "conversation-boss-intro-cathedral",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:66023b8abb24a399c18e94ed5b0608deef646fc2cef583bff02be460f966daca",
+      "guid": "01a1b972-6c42-796f-b2c7-e17a1143c47d",
+      "version": 5,
+      "source": "prose",
+      "hash": "sha256:2ee48a3fbe7394fa6dd7653e3d6043fb95b29cfb9f6a8cbcca4d8663ec5fbe12",
       "about": [
         "class-hierarch",
         "place-cathedral-03"
       ],
       "speakers": [
         "class-hierarch",
-        "$commander"
+        "$lead"
       ],
       "payload": {
         "title": "The Hierarch",
@@ -115,24 +115,24 @@
           {
             "id": "a",
             "speaker": "class-hierarch",
-            "line": "Thieves from the holds, in my own white wagon. Do you know how long my Choir has kept the Manalith asleep?",
+            "line": "Thieves from the holds, in my own white wagon. Do you know how long I have kept the Somnolith in the sky?",
             "next": "b"
           },
           {
             "id": "b",
-            "speaker": "$commander",
-            "line": "The Lullaby needs a thread of the tithe. You drank everything else.",
+            "speaker": "$lead",
+            "line": "The Anchors hold the Somnolith. They need a thread of the tithe. You drank everything else.",
             "next": "c"
           },
           {
             "id": "c",
             "speaker": "class-hierarch",
-            "line": "Twelve hundred years of singing, and it still sleeps. While my Choir sings, I do not stay down.",
+            "line": "Two hundred years of it, and I am still here. While my Choir sings, I do not stay down.",
             "next": "d"
           },
           {
             "id": "d",
-            "speaker": "$commander",
+            "speaker": "$lead",
             "line": "Silence the Choir first. Everything every hold ever paid is in that organ. Let's give it back!"
           }
         ]
@@ -219,17 +219,17 @@
     "dialogue:boss_intro_desert": {
       "key": "dialogue:boss_intro_desert",
       "id": "conversation-boss-intro-desert",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:9608eb1d17b44ebf51330e06ba0f84cb6ab721e3535bbfda276ef66572a683f0",
+      "guid": "01a1b972-6c5c-76fa-9334-691bd25770f4",
+      "version": 5,
+      "source": "prose",
+      "hash": "sha256:98cfcba31fadcd2f74492aa29b4e027f60cdda79ee14a95401380e886a8dd1eb",
       "about": [
         "class-mechaarmor01",
         "place-desert-03"
       ],
       "speakers": [
         "class-mechaarmor01",
-        "$commander"
+        "$lead"
       ],
       "payload": {
         "title": "The Walker at the Dig",
@@ -238,24 +238,24 @@
           {
             "id": "a",
             "speaker": "class-mechaarmor01",
-            "line": "CHOIR DIG. TITHED CREWS ONLY. TURN BACK. Look, kids, I just drive this thing for the Red Seal. Go home.",
+            "line": "CONCORD DIG. AUTHORISED CREWS ONLY. TURN BACK. ...Look, kids, I just drive this thing. Go home.",
             "next": "b"
           },
           {
             "id": "b",
-            "speaker": "$commander",
-            "line": "Look at the crates, they're glowing. They're digging mana out of the Manalith's fallen shell.",
+            "speaker": "$lead",
+            "line": "Look at the crates, they're glowing. They're mining light out of the Somnolith's fallen shell.",
             "next": "c"
           },
           {
             "id": "c",
             "speaker": "class-mechaarmor01",
-            "line": "SHIELD WALL ACTIVE. SIDE ASSAULTS WILL BE DEFLECTED. That's the card talking. The card's not wrong.",
+            "line": "SHIELD WALL ACTIVE. SIDE ASSAULTS WILL BE DEFLECTED. ...That's the card talking. The card's not wrong.",
             "next": "d"
           },
           {
             "id": "d",
-            "speaker": "$commander",
+            "speaker": "$lead",
             "line": "Side hits glance off that shield. Pincer it top to bottom, or keep cracking it until it breaks."
           }
         ]
@@ -4766,18 +4766,16 @@
     "dialogue:desert_recruit_support": {
       "key": "dialogue:desert_recruit_support",
       "id": "conversation-desert-recruit-support",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:e0191285185ddfab7d87b71ca3c2e07ff3464e68906c4d6e7d5979bfbf2843d4",
+      "guid": "01a1b972-6cee-78c8-9114-a07b03b27cf0",
+      "version": 4,
+      "source": "prose",
+      "hash": "sha256:44b684e54cce9000b20e3455fc76bf216de22a4a753667f8759bc7c81676d8a2",
       "about": [
-        "character-commander",
         "place-desert"
       ],
       "speakers": [
         "$recruit",
-        "character-commander",
-        "$party:2"
+        "$lead"
       ],
       "payload": {
         "title": "Stranded in the red",
@@ -4786,178 +4784,34 @@
           {
             "id": "meet",
             "speaker": "$recruit",
-            "line": "Hey! White wagon! Don't run me down, I'm not with the Choir. I just look this dusty.",
+            "line": "Hey! White wagon! Don't run me down, I'm not Concord. I just look this dusty.",
             "next": "reply"
           },
           {
             "id": "reply",
-            "speaker": "character-commander",
+            "speaker": "$lead",
             "line": "You're a long way from the Underspire. What are you doing out in the red?",
             "choices": [
               {
-                "text": "Climb aboard. Explain on the way.",
-                "next": "aboard"
+                "text": "Climb aboard.",
+                "next": "joined"
               },
               {
                 "text": "It's rough out here.",
                 "next": "warned"
-              },
-              {
-                "text": "Who left you out here?",
-                "next": "stiffed"
               }
             ]
-          },
-          {
-            "id": "aboard",
-            "speaker": "$recruit",
-            "line": "Not so fast. I don't climb into anything I haven't looked under first.",
-            "next": "inspect"
           },
           {
             "id": "warned",
             "speaker": "$recruit",
-            "line": "Rough? The Choir's dig hired me to fix their walkers, then stiffed me. They're cracking the Manalith's fallen shell open out there.",
-            "next": "inspect"
-          },
-          {
-            "id": "stiffed",
-            "speaker": "$recruit",
-            "line": "The Choir's dig. Hired me to keep their walkers walking, paid me in blessings, and left me a canteen and a direction.",
-            "next": "inspect"
-          },
-          {
-            "id": "inspect",
-            "speaker": "$recruit",
-            "line": "Your axle's cracked, by the way. And there's an orb bolted under the bench that's humming. Those don't hum. Nothing from Halcyon hums anymore.",
-            "next": "orb"
-          },
-          {
-            "id": "orb",
-            "speaker": "character-commander",
-            "line": "The Engineer is already halfway under the wagon.",
-            "choices": [
-              {
-                "text": "It does that near me.",
-                "next": "near"
-              },
-              {
-                "text": "Can you fix the axle?",
-                "next": "axle"
-              }
-            ]
-          },
-          {
-            "id": "near",
-            "speaker": "$recruit",
-            "line": "Near you. Step back. Further. It's gone quiet. Come closer. It's humming again. That's not possible, and I'd like to take it apart.",
-            "next": "backer"
-          },
-          {
-            "id": "axle",
-            "speaker": "$recruit",
-            "line": "Of course I can fix the axle. The question is whether you can pay better than the Choir did.",
-            "next": "pay"
-          },
-          {
-            "id": "pay",
-            "speaker": "character-commander",
-            "line": "The Engineer waits, wrench in hand.",
-            "choices": [
-              {
-                "text": "Water, and a ride out of the red.",
-                "next": "fair"
-              },
-              {
-                "text": "Nothing yet. But we won't leave you stranded.",
-                "next": "promise"
-              }
-            ]
-          },
-          {
-            "id": "fair",
-            "speaker": "$recruit",
-            "line": "Water is the only coin out here that nobody fakes. Done.",
-            "next": "backer"
-          },
-          {
-            "id": "promise",
-            "speaker": "$recruit",
-            "line": "Everyone says that. The Choir said it. Still, you stopped the wagon, which is more than they did.",
-            "next": "backer"
-          },
-          {
-            "id": "backer",
-            "speaker": "$party:2",
-            "line": "It's not only the bench orb. In a fight our orbs wake around the Commander. Every one of them.",
-            "next": "believe"
-          },
-          {
-            "id": "believe",
-            "speaker": "$recruit",
-            "line": "Every orb in a fight? The dig would kill for that. They're breaking open a fallen shell for a fraction of it.",
-            "next": "stakes"
-          },
-          {
-            "id": "stakes",
-            "speaker": "character-commander",
-            "line": "The Commander looks out over the red, toward the dig.",
-            "choices": [
-              {
-                "text": "Then come keep it out of their hands.",
-                "next": "joined"
-              },
-              {
-                "text": "The Ember will want it too.",
-                "next": "ember"
-              }
-            ]
-          },
-          {
-            "id": "ember",
-            "speaker": "$recruit",
-            "line": "The Ember? Then you're driving the whitest wagon in the red past the people who burn white things. You'll need it to run faster than it does.",
+            "line": "Rough? The dig hired me to fix their walkers, then stiffed me. They're cracking the Somnolith's fallen shell open out there.",
             "next": "joined"
           },
           {
             "id": "joined",
             "speaker": "$recruit",
-            "line": "Deal. I'll fix your axle on the move. And keep the wagon moving. The Ember hates anything white.",
-            "choices": [
-              {
-                "text": "Welcome aboard, Engineer.",
-                "next": "welcome"
-              },
-              {
-                "text": "Thank the one who vouched for us.",
-                "next": "credit"
-              },
-              {
-                "text": "Fix the axle first. The orb can wait.",
-                "next": "terms"
-              }
-            ]
-          },
-          {
-            "id": "welcome",
-            "speaker": "$recruit",
-            "line": "Aboard and under it. Wake me if anything else starts humming."
-          },
-          {
-            "id": "credit",
-            "speaker": "$party:2",
-            "line": "I only said what I saw. You'd have climbed under the wagon either way.",
-            "next": "thanks"
-          },
-          {
-            "id": "thanks",
-            "speaker": "$recruit",
-            "line": "Probably. But it's nice to be asked for once, instead of hired."
-          },
-          {
-            "id": "terms",
-            "speaker": "$recruit",
-            "line": "Fine. Axle first. But I'm keeping a list of questions, and it's getting long."
+            "line": "Deal. I'll fix your axle on the move. And keep the wagon moving. The Ember hates anything white."
           }
         ]
       }

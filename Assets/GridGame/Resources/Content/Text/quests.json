@@ -175,10 +175,10 @@
     "quest:q_frog_glands": {
       "key": "quest:q_frog_glands",
       "id": "quest-q-frog-glands",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:a612f89b281997c9a901bf07b0927a20d3988bb9e8205f0bca92904078435e68",
+      "guid": "01a1b972-ef9b-759f-85b0-5e581b6ed1ef",
+      "version": 3,
+      "source": "prose",
+      "hash": "sha256:172ec082d43650d5f189dba4c35f24643d98cff0d8529df24167b0da4741baa6",
       "about": [
         "character-merchant",
         "place-greenvalley"
@@ -186,9 +186,9 @@
       "speakers": [],
       "payload": {
         "title": "What the Frogs Know",
-        "brief": "The merchant swears the moor frogs glow brighter on the nights the Manalith stirs, and that the glow is its light caught in their glands. Bring three and they'll test the theory -- and find someone to pay for it.",
+        "brief": "The merchant swears the moor frogs glow brighter on the nights the Somnolith stirs, and that the glow is its light caught in their glands. Bring three and they'll test the theory -- and find someone to pay for it.",
         "giver": "character-merchant",
-        "complete": "Bright as a lantern, the lot of them. Manalith light, right in the gland. That's worth knowing, and worth paying for."
+        "complete": "Bright as a lantern, the lot of them. Somnolith light, right in the gland. That's worth knowing, and worth paying for."
       }
     },
     "quest:q_grown_not_forged": {
