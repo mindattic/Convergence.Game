@@ -26,7 +26,7 @@ namespace GridGame.App
 
             var title = new Label($"Breeds: {classes.Count} masked classes x {breeds.Count} breeds") { name = "breed-title" };
             title.style.color = Color.white;
-            title.style.fontSize = 28;
+            title.style.fontSize = TypeScale.Base;
             title.style.marginBottom = 8;
             root.Add(title);
 
@@ -66,7 +66,7 @@ namespace GridGame.App
         {
             var l = new Label(text);
             l.style.color = new Color(0.9f, 0.88f, 0.84f);
-            l.style.fontSize = 18;
+            l.style.fontSize = TypeScale.Caption;
             l.style.flexGrow = 1;
             l.style.flexBasis = 0;
             l.style.unityTextAlign = TextAnchor.MiddleCenter;

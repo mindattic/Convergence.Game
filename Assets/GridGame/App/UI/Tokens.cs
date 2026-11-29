@@ -196,6 +196,10 @@ namespace GridGame.App
 
         /// <summary>The one GUI text size in design px for this screen and Text size; see <see cref="GuiType"/>.</summary>
         public static float Base => GuiType.Base;
+
+        /// <summary>POL-A2's caption floor (30 px / 10 pt): a fixed-size label too small to be body text (a tight hex
+        /// corner stat, a dense diagnostic grid), kept as a named size instead of a bare literal (POL-A1, GG-T2173).</summary>
+        public const float Caption = 30;
     }
 
     /// <summary>

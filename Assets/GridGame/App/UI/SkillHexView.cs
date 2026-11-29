@@ -106,7 +106,7 @@ namespace GridGame.App
                 label.style.width = 100f;
                 label.style.height = 42f;
                 label.style.unityTextAlign = TextAnchor.MiddleCenter;
-                label.style.fontSize = 30;
+                label.style.fontSize = TypeScale.Caption;
                 Fonts.UseHeavy(label);
                 label.style.color = statColors[k];
                 Add(label);
