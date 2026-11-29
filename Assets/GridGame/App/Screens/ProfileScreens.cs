@@ -90,7 +90,9 @@ namespace GridGame.App
             bg.style.unityBackgroundImageTintColor = Palette.BackdropDim;
             var col = Ui.El("fill col", root);
             Ui.Header(renaming == null ? "New Profile" : "Rename Profile", () => App.Router.Back(), col, out _);
-            var w = Ui.Panel(Ui.PageBody(col), renaming == null ? "Name your profile" : $"New name for \"{renaming}\"");
+            var body = Ui.PageBody(col);
+            body.style.justifyContent = Justify.FlexEnd; // GG-T2171: dock low (GG-T1853 idiom) so the sky stays visible
+            var w = Ui.Panel(body, renaming == null ? "Name your profile" : $"New name for \"{renaming}\"");
 
             // A resize rebuild keeps what was typed (the old field is still referenced here until replaced).
             field = NameField("profile-name-field", field?.value ?? renaming ?? "", w);

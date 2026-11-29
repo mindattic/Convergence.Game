@@ -90,19 +90,13 @@ namespace GridGame.App
             var col = Ui.El("fill col", root);
             Action back = step > 1 || CanCancel ? () => App.Router.Back() : null;
             Ui.Header("Create Profile", back, col, out _, $"Step {step} of 3");
-            if (step == 2)
-            {
-                SettingsStep(Ui.PageBody(col));
-                return;
-            }
-            // GG-T2169: steps 1 and 3 are short message cards, like a dialogue line; dock them to the bottom
-            // (DialogueScreen's convention) instead of a full-page panel, so the backdrop's sky stays visible above.
-            var dock = Ui.El("col", root);
-            dock.style.position = Position.Absolute;
-            dock.style.left = dock.style.right = Fit.Inset + Fit.Edge;
-            dock.style.bottom = Space.S48;
-            if (step == 1) NameStep(dock);
-            else SummaryStep(dock);
+            var body = Ui.PageBody(col);
+            // GG-T2169/GG-T2171: steps 1 and 3 are short message cards; dock them low (SaveSlotScreen's
+            // GG-T1853 idiom) so the backdrop's sky stays visible above. Step 2's settings list stays top-down.
+            if (step != 2) body.style.justifyContent = Justify.FlexEnd;
+            if (step == 1) NameStep(body);
+            else if (step == 2) SettingsStep(body);
+            else SummaryStep(body);
         }
 
         private void NameStep(VisualElement body)
