@@ -11,6 +11,9 @@ status: living
 > canon; this file holds the scope.
 
 ## 1. Product definition
+In [docs/ECOSYSTEM.md](../../docs/ECOSYSTEM.md) terms, Convergence is one of the studio's **games**: it owns no
+platform concern and builds on the platform repos in §6.
+
 *Convergence: Fall of Somnolith* is a portrait-mobile tactics RPG for phone players: Terra Battle pincer combat on a
 Grandia II-style timeline that only moves when you act, a Final Fantasy-style caravan hub, and a story told by a war
 council of caravan advisors while the Somnolith, the thing in the sky the world runs on, converges with the earth. It
@@ -128,102 +131,120 @@ The deterministic pincer battle.
 - **S4.1.1 One-command builds** — GG-T2339 — built. **S4.1.2 Automation and harness** — GG-T2340 — built.
   **S4.1.3 Capture** — GG-T2341 — built.
 
-### E5. Front door and onboarding — GG-T1258 — MS-27 (900)
-Splash to the hub for a new player.
-- Built: F Commander profile on first run — GG-T1336; F Start Campaign and opening crawl — GG-T1351; F Tutorial
-  drills — GG-T1369; F Onboarding skip and resume — GG-T1388.
-#### F5.1 Studio splash and legal — GG-T1316 — MS-27
-- **S5.1.1 MindAttic splash on every launch** — GG-T1317 — MS-27. As a player, every launch opens on the MindAttic LLC
-  logo and copyright line, tap to skip. Acceptance: given a launch, when I tap, then the splash ends. Tasks: owner
-  picks the logo GG-T1333, swap it in GG-T1334.
-
-### E6. Commander and world lore — GG-T1270 — MS-27 (800)
-- Built: F Commander canon and arc — GG-T1303; F Commander replaces the Warden — GG-T1387; F Regional lore — GG-T1469;
-  F Commander faceless — GG-T2189.
-#### F6.1 Crawls and the story arc — GG-T1474 — MS-27
-- **S6.1.1 Slice texts published** — GG-T1518 — MS-27. As the owner, I approve and publish the slice's crawls,
-  descriptions, conversations and barks in Prose so builds pull them. Tasks: GG-T1520 (owner), GG-T1571, GG-T1602.
-
-### E7. Forming the team: Trust and cohesion — GG-T1257 — MS-27 (700)
-- Built: F Bonds in camp and conversation — GG-T1261; F Bonds earned in battle — GG-T1262; F Meeting the team — GG-T1264.
-#### F7.1 Bonds foundation — GG-T1259 — MS-27
-- **S7.1.1 Trust and cohesion rules reviewed** — GG-T1266 — MS-27. Task: owner review GG-T1291.
-#### F7.2 Core cast bond content — GG-T1265 — MS-27
-- **S7.2.1 Bond scenes published** — GG-T1288 — MS-27. Task: owner publishes the drafts GG-T1381.
-
-### E8. Hub, progression, roster and monetization — GG-T1289 — MS-27 (600)
-- Built: F Hub root and quick return — GG-T1320; F One look and feel — GG-T1365; F Abilities keep coming — GG-T1393.
-#### F8.1 Roster acquisition and Summon — GG-T1410 — MS-27
-- **S8.1.1 Summon numbers approved** — GG-T1412 — MS-27. Task: owner approves GG-T1414.
-#### F8.2 Shop and offers — GG-T1441 — MS-27
-- **S8.2.1 Age band, spend limit and parental gate** — GG-T1436 — MS-27. Task: owner confirms with counsel GG-T1439.
-- **S8.2.2 Placement map and real prices** — GG-T1442 — MS-27. Task: owner sets prices GG-T1445.
-
-### E9. Vertical slice to a complete product — GG-T1941 — MS-27 (600)
-A scripted prologue, one look and feel, every target phone, and an abbreviated but complete game.
-- Built: F Target phones matrix and tools — GG-T1984; F Code health — GG-T1985; the Somnolith rename GG-T2194..T2196.
-#### F9.1 Design system: one look and feel — GG-T1986 — MS-27
-- **S9.1.1 One icon style** — GG-T2001 — MS-27. Task: GG-T2052.
-#### F9.2 Overworld map: decorative slice — GG-T1987 — MS-27
+### E9. The Tithe Moors, end to end — GG-T1941 — MS-27 (1000)
+The Tithe Moors played end to end: the region on the decorative world map with its battles, quests and bounties,
+healing, drops, wear and repair, a boss and an ending crawl, winnable from start to finish.
+- Built: F Code health — GG-T1985; the Somnolith rename GG-T2194..T2196.
+#### F9.2 The moors on the world map — GG-T1987 — MS-27 (1090)
 - **S9.2.1 The Tithe Moors region** — GG-T2002 — MS-27. As a player, the Tithe Moors appear on the map from the
   owner's painting. Task: GG-T1743.
 - **S9.2.2 The map screen** — GG-T2003 — MS-27. As a player, I scroll the map, see nodes, a static party pin, markers
   and a legend, and a location card opens the node's battle or stage. Tasks: GG-T1722, T1724, T1725, T1726, T1729,
   T1731, T1739, T2053.
 - **S9.2.3 Battles on the map** — GG-T2005 — MS-27. Ambush and hunt nodes launch library battles. Tasks: GG-T1711, T1713.
-#### F9.3 The whole loop, abbreviated — GG-T1988 — MS-27
+#### F9.3 The whole loop, abbreviated — GG-T1988 — MS-27 (1080)
 - **S9.3.1 Quests and bounties on the moors** — GG-T2007 — MS-27. Tasks: GG-T2055, T2057.
 - **S9.3.2 Wounds, healing, drops, wear and repair** — GG-T2008 — MS-27. Tasks: GG-T2058, T2059, T2060.
 - **S9.3.3 Boss, ending crawl and a winnable slice** — GG-T2009 — MS-27. Tasks: GG-T2063, T2064.
-#### F9.4 Scripted prologue — GG-T1989 — MS-27
-- **S9.4.1 Prologue script and texts** — GG-T2010 — MS-27. Tasks: GG-T2067, T2068 (owner); story GG-T2131 (task T2137).
-- **S9.4.2 Onboarding rebuilt as the prologue** — GG-T2012 — MS-27. Tasks: GG-T2077..T2083.
-#### F9.5 Every screen in the system — GG-T1990 — MS-27
+
+### E15. Finished look and sound on every phone — GG-T2343 — MS-27 (900)
+Every screen in one look, readable and fitting on every target phone, cool and frugal on battery and offline, with the
+owner's own art, music and sound in place of every placeholder.
+- Built: F Target phones matrix and tools — GG-T1984; F Cool, frugal and offline — GG-T1484 (stories GG-T1504, T1505,
+  T1508).
+#### F9.1 Design system: one look and feel — GG-T1986 — MS-27 (990)
+- **S9.1.1 One complete icon set** — GG-T2001 — MS-27. Task: GG-T2052.
+#### F9.5 Every screen in the system — GG-T1990 — MS-27 (980)
 - **S9.5.1 Every menu screen on the kit** — GG-T2013 — MS-27. Story GG-T2084 (task T2168); tasks GG-T1973, T2086,
   T2088, T2093.
 - **S9.5.2 Label and icon audit at zero findings** — GG-T2016 — MS-27. Tasks: GG-T2094..T2097, T2150.
-#### F9.6 Fits and runs well on every target phone — GG-T1991 — MS-27
+#### F9.6 Fits and runs well on every target phone — GG-T1991 — MS-27 (970)
 - **S9.6.1 Clean uiaudit on every shape** — GG-T2017 — MS-27. Tasks: GG-T2098, T2099, T2100.
 - **S9.6.2 Performance budget held** — GG-T2018 — MS-27. Tasks: GG-T2103, T2104, T2105 (owner).
-#### F9.7 Complete-product acceptance — GG-T1992 — MS-27
-- Tasks: harness slice flow GG-T2107, iPhone run GG-T2108, Galaxy run GG-T2109, owner sign-off GG-T2110.
+#### F11.5 Audio and art complete — GG-T1568 — MS-27 (950)
+- Tasks: owner listening pass GG-T1141, owner art GG-T1215, owner music GG-T462, owner SFX purchase GG-T463, map the
+  library GG-T464, owner gap art GG-T492.
 
-### E10. Convergence identity — GG-T2198 — MS-27 (600, inside E9)
-- Built: F Premise canon — GG-T2199; F GridGame becomes Convergence — GG-T2237.
-#### F10.1 War council of advisors — GG-T2207 — MS-27
+### E5. Front door and onboarding — GG-T1258 — MS-27 (800)
+A new player is welcomed and taught: the studio splash, main menu, a Commander profile on first run, start and
+continue, the opening crawl and a scripted prologue that teaches the loop.
+- Built: F Commander profile on first run — GG-T1336; F Start Campaign and opening crawl — GG-T1351; F Tutorial
+  drills — GG-T1369; F Onboarding skip and resume — GG-T1388.
+#### F5.1 Studio splash and legal — GG-T1316 — MS-27 (890)
+- **S5.1.1 MindAttic splash on every launch** — GG-T1317 — MS-27. As a player, every launch opens on the MindAttic LLC
+  logo and copyright line, tap to skip. Acceptance: given a launch, when I tap, then the splash ends. Tasks: owner
+  picks the logo GG-T1333, swap it in GG-T1334.
+#### F9.4 Scripted prologue — GG-T1989 — MS-27 (880)
+- **S9.4.1 Prologue story and script** — GG-T2010 — MS-27. Tasks: GG-T2067, T2068 (owner); story GG-T2131 (task T2137).
+- **S9.4.2 Coach, flow and skip: onboarding rebuilt as the prologue** — GG-T2012 — MS-27. Tasks: GG-T2077..T2083.
+
+### E6. The story told — GG-T1270 — MS-27 (700)
+The faceless Commander, the world's lore and the Somnolith's convergence, carried by crawls and by a war council of
+caravan advisors, each with a portrait of their own.
+- Built: F Commander canon and arc — GG-T1303; F Commander replaces the Warden — GG-T1387; F Regional lore — GG-T1469;
+  F Commander faceless — GG-T2189; F Convergence premise canon — GG-T2199.
+#### F6.1 Crawls and the story arc — GG-T1474 — MS-27 (790)
+- **S6.1.1 Slice texts published** — GG-T1518 — MS-27. As the owner, I approve and publish the slice's crawls,
+  descriptions, conversations and barks in Prose so builds pull them. Tasks: GG-T1520 (owner), GG-T1571, GG-T1602.
+#### F10.1 War council of advisors — GG-T2207 — MS-27 (780)
 - Task (proposed, owner to approve): device audit of the final choice GG-T2272.
-#### F10.2 Vendor menu and tile dialogue — GG-T2219 — MS-27
+#### F10.3 Advisor full portraits — GG-T2232 — MS-27 (770)
+- **S10.3.1 Every advisor has a portrait** — GG-T2233 — MS-27. Tasks: owner generates GG-T2235, framing GG-T2236.
+
+### E7. Forming the team: Trust and cohesion — GG-T1257 — MS-27 (600)
+- Built: F Bonds in camp and conversation — GG-T1261; F Bonds earned in battle — GG-T1262; F Meeting the team — GG-T1264.
+#### F7.1 Bonds foundation — GG-T1259 — MS-27 (690)
+- **S7.1.1 Trust and cohesion rules reviewed** — GG-T1266 — MS-27. Task: owner review GG-T1291.
+#### F7.2 Core cast bond content — GG-T1265 — MS-27 (680)
+- **S7.2.1 Bond scenes published** — GG-T1288 — MS-27. Task: owner publishes the drafts GG-T1381.
+
+### E8. A fair caravan hub — GG-T1289 — MS-27 (500)
+One hub root reachable from every screen, abilities that keep arriving, heroes earned in play or summoned with
+disclosed odds, one vendor menu, and a Shop that never sells power.
+- Built: F Hub root and quick return — GG-T1320; F One look and feel — GG-T1365; F Abilities keep coming — GG-T1393.
+#### F8.1 Roster acquisition and Summon — GG-T1410 — MS-27 (590)
+- **S8.1.1 Summon numbers approved** — GG-T1412 — MS-27. Task: owner approves GG-T1414.
+#### F8.2 Shop and offers — GG-T1441 — MS-27 (580)
+- **S8.2.1 Age band, spend limit and parental gate** — GG-T1436 — MS-27. Task: owner confirms with counsel GG-T1439.
+- **S8.2.2 Placement map and real prices** — GG-T1442 — MS-27. Task: owner sets prices GG-T1445.
+#### F10.2 Vendor menu and tile dialogue — GG-T2219 — MS-27 (570)
 - **S10.2.1 One vendor menu** — GG-T2220 — MS-27. Task: GG-T2227.
 - **S10.2.2 Portrait tiles in dialogue** — GG-T2228 — MS-27. Task: GG-T2231.
-#### F10.3 Advisor full portraits — GG-T2232 — MS-27
-- **S10.3.1 Each advisor has a portrait** — GG-T2233 — MS-27. Tasks: owner generates GG-T2235, framing GG-T2236.
-#### F10.4 Coordinated Convergence moves — GG-T2255 — MS-27
-- **S10.4.1 Repo, sibling and tickets under Convergence names** — GG-T2256 — MS-27. Tasks: GG-T2258, T2259, T2260.
-- **S10.4.2 Every reference follows** — GG-T2261 — MS-27. Tasks: GG-T2262, T2263 (and Agency's MAT-T358, related).
 
-### E11. Release and Google Play — GG-T1476 — MS-27 (500)
-#### F11.1 Release pipeline and versioning — GG-T1479 — MS-27
+### E11. Convergence 1.0 on Google Play — GG-T1476 — MS-27 (400)
+Convergence 1.0 live on Google Play under its own name: versioned release builds, the Play listing and staged rollout,
+public privacy and legal pages, launch languages, one stability check at the release candidate, and the whole slice
+accepted on target phones.
+- Built: F GridGame becomes Convergence — GG-T2237.
+#### F11.1 Release pipeline and versioning — GG-T1479 — MS-27 (490)
 - Tasks: deploy through run.ps1 to R: GG-T1163, then delete the old player folder GG-T1164.
 - **S11.1.1 One readiness list, re-audited** — GG-T1486 — MS-27. Task: GG-T1510.
 - **S11.1.2 Scripted upload to internal testing** — GG-T1488 — MS-27. Task: owner service account GG-T1528.
-#### F11.2 Google Play release — GG-T1481 — MS-27
-- Task: Play policy compliance page GG-T1534.
-- **S11.2.1 Play developer account, key and tracks** — GG-T1491 — MS-27. Owner tasks: GG-T1524..T1527.
-- **S11.2.2 Store listing and app content** — GG-T1493 — MS-27. Tasks: GG-T1522, owner GG-T1529, GG-T1530.
-- **S11.2.3 Production with staged rollout** — GG-T1494 — MS-27. Owner task: GG-T1531.
-#### F11.3 Privacy, legal and player data — GG-T1483 — MS-27
+#### F10.4 Released under the Convergence name — GG-T2255 — MS-27 (480)
+- **S10.4.1 The repo moves** — GG-T2256 — MS-27. Tasks: GG-T2258, T2259, T2260.
+- **S10.4.2 Other repos follow the move** — GG-T2261 — MS-27. Tasks: GG-T2262, T2263 (Agency MAT-T358 and Capture
+  M.CAPT-T250 are related; they sit in their own repos' trees).
+#### F11.3 Privacy, legal and player data — GG-T1483 — MS-27 (470)
 - **S11.3.1 Public privacy, terms and support pages** — GG-T1500 — MS-27. Tasks: owner details GG-T1541, publish GG-T1542.
 - **S11.3.2 Legal links and data deletion in Settings** — GG-T1501 — MS-27. Task: GG-T1543.
-- **S11.3.3 Consent-gated crash reports** — GG-T1502 — MS-27. Tasks: owner decision GG-T1545, GG-T1546.
-#### F11.4 Phone quality — GG-T1484 — MS-27
-- **S11.4.1 Launch languages and countries** — GG-T1506 — MS-27. Owner task: GG-T1552.
-#### F11.5 Audio and art complete — GG-T1568 — MS-27
-- Tasks: owner listening pass GG-T1141, owner art GG-T1215, owner music GG-T462, owner SFX purchase GG-T463, map the
-  library GG-T464, owner gap art GG-T492.
-#### F11.6 Release stability check, once at RC — GG-T1569 — MS-27
+- **S11.3.3 Consented crash reporting through MindAttic.Telemetry** — GG-T1502 — MS-27. Tasks: owner decision
+  GG-T1545, GG-T1546 (requires MindAttic.Telemetry's Unity telemetry, M.TELE-T30).
+#### F11.2 Google Play release — GG-T1481 — MS-27 (460)
+- Task: Play policy compliance page GG-T1534.
+- **S11.2.1 Play developer account, key and tracks** — GG-T1491 — MS-27. Owner tasks: GG-T1524..T1527.
+- **S11.2.2 Store listing and app content** — GG-T1493 — MS-27 (requires S11.2.1 and S11.3.1). Tasks: GG-T1522,
+  owner GG-T1529, GG-T1530.
+- **S11.2.3 Production with staged rollout** — GG-T1494 — MS-27 (requires S11.2.2). Owner task: GG-T1531.
+- **S11.2.4 Launch languages and countries** — GG-T1506 — MS-27. Owner task: GG-T1552.
+#### F11.6 Release stability check, once at RC — GG-T1569 — MS-27 (450)
 - Tasks: Capture crash fix GG-T1151, the one RC run GG-T1570, the RC balance tune GG-T596, capture off by default GG-T2167.
+#### F9.7 Polish and release 1.0: complete-product acceptance — GG-T1992 — MS-27 (440)
+- Tasks: harness slice flow GG-T2107, iPhone run GG-T2108, Galaxy run GG-T2109, owner sign-off GG-T2110.
 
-### E12. The whole world — GG-T2275 — MS-104 (300)
+The epic "Convergence identity" (GG-T2198) was an epic inside an epic; it is dissolved (MAT-T462) and its features live
+under E6, E8 and E11 above.
+
+### E12. The whole world — GG-T2275 — MS-104 (300; requires MS-27's closing feature GG-T1992)
 #### F12.1 Every region on the map — GG-T1763 — MS-104
 - **S12.1.1 Swamp and mountains regions** — GG-T1764 — MS-104. As a player, the swamp and mountain regions from the
   owner's maps join the map with their nodes and roadsigns. Tasks: GG-T1765, T1766.
@@ -241,7 +262,7 @@ A scripted prologue, one look and feel, every target phone, and an abbreviated b
 - **S12.4.1 Ship 1.1 on Google Play** — GG-T2279 — MS-104. The owner plays a fresh install and an upgraded 1.0 save
   and signs it off; docs are current.
 
-### E13. iOS and cloud save — GG-T2280 — MS-105 (200)
+### E13. iOS and cloud save — GG-T2280 — MS-105 (200; requires 1.1's closing feature GG-T2278)
 #### F13.1 Apple App Store release — GG-T1482 — MS-105
 - **S13.1.1 Xcode export passes processing** — GG-T1495 — MS-105. Tasks: GG-T1532, T1533, T479.
 - **S13.1.2 App Store Connect and TestFlight** — GG-T1496 — MS-105. Owner tasks: GG-T1535..T1538.
@@ -254,7 +275,7 @@ The code is built (GG-T607 transfer code, GG-T608 Play Games, GG-T609 iCloud); w
 #### F13.3 Polish and release 1.2 — GG-T2281 — MS-105
 - **S13.3.1 Ship 1.2 on both stores** — GG-T2282 — MS-105. One save carried between an iPhone and an Android phone.
 
-### E14. The finished game — GG-T2283 — MS-106 (100)
+### E14. The finished game — GG-T2283 — MS-106 (100; requires 1.2's closing feature GG-T2281)
 #### F14.1 Duo supports — GG-T1280 — MS-106
 - **S14.1.1 Duo support engine** — GG-T1310. **S14.1.2 Duo supports for the core cast** — GG-T1311. Both MS-106.
 #### F14.2 The Commander in battle — GG-T1453 — MS-106
@@ -284,12 +305,17 @@ The code is built (GG-T607 transfer code, GG-T608 Play Games, GG-T609 iCloud); w
 ## 6. Interfaces and dependencies
 - **Prose** (`127.0.0.1:5900`, universe `gridgame`): narrative source; drafts pushed by agents, published by the owner.
 - **GridGame.Studio**: art, audio and content tools that write into this repo.
-- **Unity.Shared**: profiles and the session mute. **MindAttic.Media.Capture**: recording. **MindAttic.Agency**: the
-  agent standard and the brochure generator.
+- Platform repos, by concern ([docs/ECOSYSTEM.md](../../docs/ECOSYSTEM.md)): **engine kit** Unity.Shared (profiles,
+  session mute); **media** MindAttic.Media.Capture (recording); **logging and telemetry** MindAttic.Telemetry (crash
+  reports, M.TELE-T30); **shipping** MindAttic.Deploy and the shared run menu (`run.ps1` to `R:\MindAttic\Apps`, GG-T1163
+  requires MAT-T273/T289); **automation drivers** Auto.GamePlay and Android.Emulator.Suite (device runs); **agent
+  standard** MindAttic.Agency (rules, brochure); **the plan** MindAttic.Tickets. **UI controls**: MindAttic.Components
+  owns shared controls and has a Unity package (M.COMP-T287); Convergence's design system (F9.1) is the game's own look
+  and has not been checked against that package (open question for the owner, MAT-T471).
 - **Google Play Console / Play Games Services**, later **App Store Connect / iCloud**: distribution and cloud save.
 
 ## 7. Release sequence
-1. **MS-27 — Convergence 1.0 on Google Play** (active, [RELEASE.md](RELEASE.md)): epics E5-E11.
+1. **MS-27 — Convergence 1.0 on Google Play** (active, [RELEASE.md](RELEASE.md)): epics E9, E15, E5, E6, E7, E8, E11, in that order.
 2. **MS-104 — Convergence 1.1: the whole world**: E12.
 3. **MS-105 — Convergence 1.2: iOS and cloud save**: E13.
 4. **MS-106 — Convergence 1.3: the finished game**: E14. When it is reached, the product is finished.
@@ -298,3 +324,4 @@ The code is built (GG-T607 transfer code, GG-T608 Play Games, GG-T609 iCloud); w
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from README, BIBLE, RELEASE_SCOPE, the charter, the commit log and the ticket history. Travel on the map moved to the Never list (owner 2026-11-29). iOS, cloud save, Duo supports, the Commander in battle, the Enchantress and cosmetics, all deferred by the 2026-11-27 reset, placed in MS-105 and MS-106. | MAT-T361 |
+| 2026-11-30 | MAT-T462 source-to-sea pass: 8 renamed (E9 to an outcome, E6, E8, E11, the moors map, cool-and-frugal, crash reporting, its task), 2 buckets dissolved (E10 Convergence identity, an epic inside an epic; E9's mixed slice split into The Tithe Moors end to end and the new E15 Finished look and sound on every phone GG-T2343), 7 requires added (1 cross-repo: GG-T1546 requires Telemetry M.TELE-T30; 3 cross-milestone), 1 platform re-point (crash reporting through MindAttic.Telemetry); GG-T1484 closed as built; priorities re-stamped 1000 to 400 for MS-27 | MAT-T471 |
