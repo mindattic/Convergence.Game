@@ -49,25 +49,18 @@ Each line is also a `tickets milestone check`.
 | 800 | GG-T1270 Commander and world lore | The Commander story, told through canon, crawls and beats | GG-T1303 Commander canon and arc, incl. the battle-role spec (890), GG-T1387 Commander replaces the Warden (880), GG-T1474 Crawls and the story arc (860); GG-T1469 Regional lore landed during triage |
 | 700 | GG-T1257 Forming the team: Trust and cohesion | Heroes met in scenes and bound by Trust and cohesion | GG-T1259 Bonds foundation, incl. the dialogue tree compiler (790), GG-T1264 Meeting the team (780), GG-T1261 Bonds in camp and conversation (770), GG-T1262 Bonds earned and paid off in battle (760), GG-T1265 Core cast bond content (750) |
 | 600 | GG-T1289 Hub, progression, roster and monetization | One hub, steady abilities, fair Summon and Shop | GG-T1320 Hub root and quick return (690), GG-T1365 One look and feel (680), GG-T1393 Abilities keep coming (670), GG-T1410 Roster acquisition and Summon (660), GG-T1441 Shop, offers and fair play (650) |
+| 600 | GG-T1941 Vertical slice to a complete product (added to MS-27 2026-11-30, MAT-T361) | A scripted prologue, one look and feel, every target phone, the decorative map slice and the whole loop abbreviated; holds GG-T2198 Convergence identity | GG-T1986 Design system (680s), GG-T1987 Overworld map slice (660), GG-T1988 The whole loop, GG-T1989 Scripted prologue, GG-T1990 Every screen in the system, GG-T1991 Every target phone, GG-T1992 Complete-product acceptance; GG-T2198: GG-T2207 War council, GG-T2219 Vendor menu and tile dialogue, GG-T2232 Advisor portraits, GG-T2255 Coordinated moves |
 | 500 | GG-T1476 Release and Google Play | Everything between the build and the Play Store | GG-T1479 Release pipeline, versioning and readiness list (590), GG-T1568 Audio and art complete (580), GG-T1483 Privacy, legal and player data (570), GG-T1484 Phone quality (560), GG-T1481 Google Play release (550), GG-T1569 Release stability check, run once at RC (540) |
 
 ## 5. Out of scope (not before this milestone)
-A new request that lands here is filed `proposed`, never approved automatically.
-- **iOS and the App Store** (GG-T1482 and its tasks, iCloud save GG-T1127..T1129, GG-T479): needs a Mac and an Apple
-  account; Google Play ships first, iOS is the next milestone.
-- **Turn-mode experiments** (GG-T762, GG-T819..T822): the default PartyWindow ships; the other modes stay as they are.
-- **Soaks, reruns and continuous loops** (GG-T61, T589, T1191, T1253, T1254, T276, the nightly): replaced by one
-  release stability check at the release candidate. The GridGame.Nightly scheduler job stays off (Legion,
-  2026-11-27, 8/8 "Off").
-- **Season pass and cosmetics** (GG-T1452): new systems after launch.
-- **The Commander in battle** (advice card and orders, GG-T1453): a new combat system; the hint stays as it is.
-- **Duo supports** (GG-T1280, T1310, T1311) and the bond night balance run (GG-T1281, T1312): bonds ship with
-  Trust tiers and bonded pincers/supports only.
-- **Dialogue tree graph page** (GG-T1271, T1296): authoring tool nicety.
-- **Hidden systems** stay hidden (RELEASE_SCOPE "The switch"): Enchantress, taming, Crucible/bounty switches as
-  recorded there. Gambits, monster meat, spell augmentation (GG-T406): out.
-- **Skill-hex bot soaks** (GG-T1048, T1189) and the trailer (GG-T488).
-- An exhaustive bughunt (GG-T927): bugs found in kept code are filed one by one.
+The whole product, including what comes after this milestone, is in [SPEC.md](SPEC.md); permanent rejections are its
+§2.2 **Never in the product** list (travel on the map, turn-mode experiments, soaks and the nightly, taming, gambits,
+monster meat, the dialogue graph page, the trailer). Deferred here, planned in later milestones:
+- **The rest of the world** (more regions, battles for every region, hero side stories): MS-104, Convergence 1.1.
+- **iOS and the App Store, cloud save** (GG-T1482, GG-T500): MS-105, Convergence 1.2.
+- **Duo supports** (GG-T1280), **the Commander in battle** (GG-T1453), **the Enchantress** (switch stays off until
+  then), **cosmetics and the season pass** (GG-T1452): MS-106, Convergence 1.3, the finished game.
+- The bond night balance run (GG-T1281, T1312): replaced by the one RC check, GG-T1569.
 
 ## 6. Current verified state
 - Core loop playable end to end: run 8 finished the main campaign through the real UI, 24/24 main stages first try
@@ -86,4 +79,9 @@ A new request that lands here is filed `proposed`, never approved automatically.
   and the open tickets; Legion vote: Approve, 7 of 9 (plurality quorum reached, 9 of 9 answered); dissent: two voters wanted iOS/App Store kept in 1.0 (and one the Commander battle role); kept out, since iOS needs a Mac and the battle-role spec stays in scope.
 - 2026-11-27 — GridGame.Nightly: Legion "Off" (8 of 9 voters answered, all Off): it stays disabled; tests and soaks
   run on an owner /test and once at the release candidate.
+- 2026-11-30 — MAT-T360 consolidation (MAT-T361): 220 open → done 2, superseded 30 (the travel-based overworld epic
+  GG-T1652 against the owner's 2026-11-29 decorative-map ruling, the drills phone run, profiling and texture tasks
+  folded into GG-T2018/T2104, a duplicate owner-details task), wont-do 2, kept 186; GG-T1941 put on MS-27; planned
+  milestones MS-104/105/106 filed from deferred work (about 40 tickets reopened, 47 built stories filed closed); spec:
+  built 34 + 14 built features in MS-27 epics, MS-27 36 open stories, MS-104/105/106 21 stories. See SPEC.md.
 - Triage: 369 open → done 6, duplicate 2, wont-do 85 (incl. emptied containers merged into the kept features), kept 228 (plus this job ticket); 47 more were closed by other sessions landing their work during the triage. New: features GG-T1568 Audio and art complete and GG-T1569 Release stability check, task GG-T1570 (run the RC check once); GG-T596 reworded as the RC balance tune.

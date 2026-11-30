@@ -8,6 +8,12 @@
 
 There is no public build or store listing yet. Build it from source with the Quick start below.
 
+## Scope
+
+[SPEC.md](SPEC.md) is the complete product on paper: every epic, feature and story, built or not, the release
+sequence (1.0 on Google Play, 1.1 the whole world, 1.2 iOS and cloud save, 1.3 the finished game) and what is never
+in the game. [RELEASE.md](RELEASE.md) is the current finish line, milestone MS-27: Convergence 1.0 on Google Play.
+
 ## Why
 
 - Position is the only weapon: movement never deals damage, so every drop asks whether it finishes a line.
