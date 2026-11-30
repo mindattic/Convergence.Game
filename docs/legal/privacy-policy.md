@@ -8,7 +8,7 @@
 **Developer:** MindAttic ("we", "us")
 **Contact:** [privacy contact email, owner decision GG-T1558]
 **Policy URL:** [public URL, owner decision GG-T1558]
-**App:** Convergence: Fall of Somnolith (Android package and iOS bundle id both `com.mindattic.gridgame`)
+**App:** Convergence: Fall of Somnolith (Android package and iOS bundle id both `com.mindattic.convergence`)
 
 ## The short version
 

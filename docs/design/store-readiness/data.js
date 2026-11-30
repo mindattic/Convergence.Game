@@ -233,7 +233,7 @@ window.StoreReadiness = {
     {
       "id": "I1",
       "area": "iOS",
-      "item": "Bundle id `com.mindattic.gridgame`",
+      "item": "Bundle id `com.mindattic.convergence`",
       "status": "done",
       "evidence": "`ConvergenceBuild.IosBundleId` (= `AndroidPackage`), set by `BuildIOS`",
       "gaps": [],

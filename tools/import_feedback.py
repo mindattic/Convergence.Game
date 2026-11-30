@@ -9,8 +9,8 @@ adds a note with the screenshot and the note.json details, approves it, links it
   python tools/import_feedback.py --dir <path>    # any folder of note folders (e.g. one pulled from a phone)
   python tools/import_feedback.py --dry-run       # list what would be filed
 
-From an Android device (package com.mindattic.gridgame):
-  adb pull /sdcard/Android/data/com.mindattic.gridgame/files/feedback ./feedback-android
+From an Android device (package com.mindattic.convergence):
+  adb pull /sdcard/Android/data/com.mindattic.convergence/files/feedback ./feedback-android
   python tools/import_feedback.py --dir ./feedback-android
 """
 import argparse, json, os, shutil, subprocess, sys

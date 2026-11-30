@@ -15,10 +15,10 @@ updated: 2026-10-21
 > **Amended 2026-11-29 (GG-T2254):** the codename is retired (epic GG-T2198) and this bible says Convergence. "GridGame"
 > still appears, deliberately, where it is a record or a name that exists: dated Amended markers, owner quotes, ticket
 > titles and commit references; the predecessor project GridGame2026 and the sibling GridGame.Studio; and identifiers
-> not yet moved: the `Assets/GridGame/` folder (until GG-T2257), the repo name GridGame.Unity (GG-T2258), the package
-> id `com.mindattic.gridgame` (owner, GG-T2239), the GG ticket prefix, `gridgame-text/1` schema ids, the Prose universe
+> not yet moved: the `Assets/GridGame/` folder (until GG-T2257), the repo name GridGame.Unity (GG-T2258), the GG ticket prefix, `gridgame-text/1` schema ids, the Prose universe
 > id `gridgame`, the telemetry GameId, code names such as `GridGameImport` and the `GridGame/` Editor menu, and the
-> `[Obsolete]` `GridGame.EditorTools.GridGameBuild` forwarder (until GG-T2261).
+> `[Obsolete]` `GridGame.EditorTools.GridGameBuild` forwarder (until GG-T2261). The package id moved from `com.mindattic.gridgame` to
+> `com.mindattic.convergence` before any store upload (GG-T2250).
 >
 > Single source of truth for what Convergence IS, is NOT, and the rules that keep it coherent. `README.md` says how to build/run; this says how to think about the system.
 >

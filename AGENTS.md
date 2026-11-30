@@ -61,4 +61,4 @@ Note row in the battle pause menu. It captures a screenshot, takes a comment and
 `python tools/import_feedback.py [--dir <path>] [--dry-run]` files each new note as a GridGame.Unity fix ticket (part-of GG-T1937,
 approved, screenshot attached and linked in a ticket note) and writes `imported.txt` in the folder so it is never filed twice.
 Default folder: `%USERPROFILE%\AppData\LocalLow\MindAttic\Convergence\feedback` (the GridGame folder before GG-T2249). From Android:
-`adb pull /sdcard/Android/data/com.mindattic.gridgame/files/feedback ./feedback-android`, then `--dir ./feedback-android`.
+`adb pull /sdcard/Android/data/com.mindattic.convergence/files/feedback ./feedback-android`, then `--dir ./feedback-android`.

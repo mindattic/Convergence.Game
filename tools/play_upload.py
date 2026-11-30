@@ -23,7 +23,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "Build", "AndroidRelease")
-PACKAGE = "com.mindattic.gridgame"
+PACKAGE = "com.mindattic.convergence"
 ENV_FILE = os.path.join(ROOT, "play-publisher.env")
 ENV_VAR = "GG_PLAY_SERVICE_ACCOUNT"
 SCOPE = "https://www.googleapis.com/auth/androidpublisher"

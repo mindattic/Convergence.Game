@@ -98,7 +98,7 @@ namespace Convergence.EditorTools
 
         public static void BuildWindowsRelease() => Build(BuildTarget.StandaloneWindows64, "Build/WindowsRelease/Convergence.exe", false);
 
-        public const string AndroidPackage = "com.mindattic.gridgame";
+        public const string AndroidPackage = "com.mindattic.convergence";
 
         /// <summary>The tallest screen Android may open the game on without letterboxing it (height / width). The device
         /// matrix (tools/devices.json, docs/BIBLE.md 26.5) tops out at the Galaxy Z Fold5 cover, 23.1:9 (2.56), with the

@@ -39,7 +39,7 @@ Today: 52 rows, 12 missing, 19 partial, 11 owner, 10 done.
 
 | # | Item | Status | Evidence | Gap ticket | Re-check after |
 |---|---|---|---|---|---|
-| I1 | Bundle id `com.mindattic.gridgame` | **done** | `ConvergenceBuild.IosBundleId` (= `AndroidPackage`), set by `BuildIOS` | - | - |
+| I1 | Bundle id `com.mindattic.convergence` | **done** | `ConvergenceBuild.IosBundleId` (= `AndroidPackage`), set by `BuildIOS` | - | - |
 | I2 | Signing and provisioning | **owner** | `BuildIOS` turns on automatic signing for `GG_IOS_TEAM_ID` when set (RELEASE_BUILD 'iOS'); needs an Apple Developer account and a Mac | GG-T1535, GG-T479 | - |
 | I3 | App Store Connect record, Paid Apps agreement | **owner** | No App ID or app record yet | GG-T1537, GG-T1536 | - |
 | I4 | App Privacy labels | **missing** | `docs/legal/app-privacy-labels.md` does not exist yet | GG-T1540, GG-T1539 | GG-T1289 |

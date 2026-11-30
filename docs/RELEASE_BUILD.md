@@ -33,9 +33,11 @@ The shipping title is **Convergence: Fall of Somnolith** ("Convergence" is the s
 `productName` has no subtitle because on Windows it is half of the data folder and the PlayerPrefs key, and Windows
 forbids a colon in folder names: `%USERPROFILE%\AppData\LocalLow\MindAttic\Convergence` holds `Profiles/`, `Telemetry/`,
 `Diagnostics/`, `feedback/`, and `HKCU\Software\MindAttic\Convergence` holds the dev-options prefs. On Android
-(`/Android/data/com.mindattic.gridgame/files`, prefs keyed by package) and iOS (the app sandbox, keyed by bundle id) the
-data location does not depend on `productName`. The Android package id and iOS bundle id must stay as they are, or the
-stores treat it as a different app and phone saves are lost.
+(`/Android/data/com.mindattic.convergence/files`, prefs keyed by package) and iOS (the app sandbox, keyed by bundle id) the
+data location does not depend on `productName`. The Android package id and iOS bundle id must stay as they are once a
+build is uploaded, or the stores treat it as a different app and phone saves are lost. They changed once, before any
+upload: `com.mindattic.gridgame` became `com.mindattic.convergence` (GG-T2250); on a test phone that still has the old
+build, `adb uninstall com.mindattic.gridgame` first (its saves under the old package are not carried over).
 
 Until GG-T2249 the Windows folder and key were `LocalLow\MindAttic\GridGame` and `HKCU\Software\MindAttic\GridGame`. On the
 first Windows launch as Convergence, `ProductRenameMigration` (Meta, called from `GameApp.OpenProfiles`, GG-T2248) copies
@@ -47,7 +49,7 @@ Unity's own crash reports likewise move from `%TEMP%\MindAttic\GridGame\Crashes`
 
 ## Android (Google Play)
 
-**What the bundle is.** Package `com.mindattic.gridgame`, min SDK 31 (Android 12; the dev APK stays at 26), target SDK = the highest
+**What the bundle is.** Package `com.mindattic.convergence`, min SDK 31 (Android 12; the dev APK stays at 26), target SDK = the highest
 platform installed with Unity (36 with Unity 6000.4.3f1; Play's minimum target rises every August), IL2CPP with
 "optimize speed" code generation, ARM64 only (every Play device since 2019; x86_64 is only for the emulator APK),
 Unity's default graphics APIs (Vulkan with a GLES3 fallback), portrait.
@@ -176,10 +178,10 @@ backdrop memory item is already handled by the Android ASTC import above (81 bac
 oversized textures found. What needs a device (install the `-Dev` APK, `adb devices` must list the phone):
 
 1. Frame time in a big battle: start a late-stage battle with 4 heroes and many foes, then
-   `adb shell dumpsys gfxinfo com.mindattic.gridgame framestats` (reset first with `... reset`) after a minute of play;
+   `adb shell dumpsys gfxinfo com.mindattic.convergence framestats` (reset first with `... reset`) after a minute of play;
    read 50th/90th/99th percentile frame time and janky-frame %. Target: 90th percentile under the display refresh
    interval (16.7 ms at 60 Hz). The in-game `fps` value is also on the automation endpoint (`state`).
-2. Memory: `adb shell dumpsys meminfo com.mindattic.gridgame` at title, hub, and after 10 battles in a row (watch
+2. Memory: `adb shell dumpsys meminfo com.mindattic.convergence` at title, hub, and after 10 battles in a row (watch
    Graphics, Native, TOTAL PSS for growth); note the peak.
 3. Load times: `adb shell am start -W -n <package>/<activity>` gives cold-start TotalTime; time hub to battle by eye
    or screen recording.
@@ -263,7 +265,7 @@ define in an Android player). Turning it on needs, in order:
 
 1. **The owner, Play Console:** the app exists (above) → *Grow > Play Games Services > Setup and management >
    Configuration*: create the Play Games Services project for the app, add an **Android OAuth credential** for
-   package `com.mindattic.gridgame` with the SHA-1 of the **app signing key** (Play App Signing page) and a second one
+   package `com.mindattic.convergence` with the SHA-1 of the **app signing key** (Play App Signing page) and a second one
    with the **upload key**'s SHA-1 (for sideloaded test builds), turn on **Saved Games** (*Configuration > Properties*),
    add the testers under *Testers*, and publish the Play Games configuration. Send the agent the **application id**
    (the 12-digit number shown at the top of that page) — nothing else is secret or needed.
@@ -293,12 +295,12 @@ What a release build does today, and what is still the owner's call:
   device model, type, message, stack), rolled at 256 KB, at most 50 records a launch and 3 of the same exception.
   Paths are scrubbed: the data folder becomes `<data>`, a user's home folder `<user>`, a profile name `<profile>`. No
   save data, device id, account or IP is in it. On Android it's under
-  `/sdcard/Android/data/com.mindattic.gridgame/files/Diagnostics/` (`adb pull` it from a test phone).
+  `/sdcard/Android/data/com.mindattic.convergence/files/Diagnostics/` (`adb pull` it from a test phone).
 - **MindAttic.Telemetry** gets the same record as an `exception` event, but only where telemetry runs at all: the
   editor and development builds (it is gated off in release builds and writes to the local disk, `R:\Telemetry`, so
   it can't carry reports from players' phones). That is why it isn't the release sink. On phones and tablets
   (development builds), `GameTelemetry` (`App/Services/GameTelemetry.cs`, GG-T548) writes it under
-  `<persistentDataPath>/Telemetry/GridGame/` instead (Android: `/sdcard/Android/data/com.mindattic.gridgame/files/Telemetry/`),
+  `<persistentDataPath>/Telemetry/GridGame/` instead (Android: `/sdcard/Android/data/com.mindattic.convergence/files/Telemetry/`),
   keeps the newest 20 sessions, and logs a failure as a plain line, never a red error over the battle.
 - **Not built: sending managed exceptions home from players' phones.** It needs a service and a privacy-policy line,
   so it waits for the owner's pick. Options, cheapest first: (1) **Unity Cloud Diagnostics** (free tier; link the
@@ -316,7 +318,7 @@ only Xcode on a Mac can compile, sign, archive and upload it. What the export se
 
 | Setting | Value | Why |
 |---|---|---|
-| Bundle id | `com.mindattic.gridgame` (`ConvergenceBuild.IosBundleId`, the same as the Play package) | the App Store Connect record must match |
+| Bundle id | `com.mindattic.convergence` (`ConvergenceBuild.IosBundleId`, the same as the Play package) | the App Store Connect record must match |
 | Scripting backend | IL2CPP, "optimize speed" code generation | iOS's only backend; ARM64 is the only iOS architecture |
 | Devices | iPhone only (`targetDevice` set to iPhone only by the build) | GG-T724: iPads would only letterbox |
 | Minimum iOS | **17.0** (`ConvergenceBuild.IosMinimumVersion`) | GG-T724, BIBLE §26.3: iPhone 13 (A15) and newer flagships |
@@ -342,7 +344,7 @@ breaks against GG-T479's epic (GG-T477).
    and if Xcode reports a "Permission denied" build phase script, run `chmod +x` on the scripts it names in the
    exported folder.
 3. **App Store Connect** (appstoreconnect.apple.com) > Apps > New App: platform iOS, name, primary language, bundle
-   id `com.mindattic.gridgame` (register it first under Certificates, Identifiers & Profiles > Identifiers if it isn't
+   id `com.mindattic.convergence` (register it first under Certificates, Identifiers & Profiles > Identifiers if it isn't
    offered; enable the **In-App Purchase** capability there), SKU (any unique string, e.g. `gridgame`).
 4. **Agreements, Tax and Banking**: accept the Paid Apps agreement and fill in banking and tax; in-app purchases can't
    be sold (or even tested in the sandbox reliably) until it is active.
@@ -386,7 +388,7 @@ hand. Without an iCloud account on the phone, with iCloud off for the game, or w
 reports itself signed out and cloud save does nothing. The store holds 1 MB for the whole app (every profile's slots
 together; a slot is tens of KB packed). Each owner step is its own ticket with the exact checklist:
 
-1. **The owner, Apple developer account (GG-T1127):** Identifiers > App ID `com.mindattic.gridgame` > tick **iCloud**
+1. **The owner, Apple developer account (GG-T1127):** Identifiers > App ID `com.mindattic.convergence` > tick **iCloud**
    with "Include CloudKit support" **off** > Save; regenerate manual provisioning profiles (automatic signing does it
    itself). Nothing to send back: there is no container id.
 2. **The owner, Mac (GG-T1128):** export (`pwsh tools/build.ps1 -Platform iOS`), confirm Signing & Capabilities shows
