@@ -1989,3 +1989,23 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
 - *Why:* owner, 2026-11-29 (epic GG-T2198): a fixed cast keeps the narrative under control, the heroes don't have to
   talk about the plot, and these "coincidental" meetings have to hold together because these people become the war
   council.
+## 2026-11-29 — Owner hands the open calls to the agent: every pending GG-T2198 decision settled (owner, GG-T2271)
+
+- **Was:** a list of calls waiting on the owner: Android package id (GG-T2239), ticket prefix (GG-T2240), whether the
+  Innkeeper sits on the council, which ending words ship, the proposed final-choice screen (GG-T2268), the vendor-menu
+  and tile-dialogue layout calls, the cast names, the three human Guardians and the wake location.
+- **Now:**
+  - Package id **`com.mindattic.convergence`** on Android and iOS. Play has nothing uploaded, so the change is free (GG-T2250).
+  - The **GG** ticket prefix stays. It is internal, and every commit subject and doc cites GG-T ids.
+  - **Sorrel Ashby** hosts the council at the inn and is not a member. There is no Innkeeper vendor page.
+  - Endings use the canon set: **keep it asleep / cut the lines / let it come** (canon `06-arc.md`). "Keep it asleep"
+    is what the Somnolith's name promises.
+  - The final-choice screen (GG-T2268) is approved and kept small: vendor-menu rows over tiles, three short ending
+    crawls, then credits.
+  - Vendor menu, as proposed: services are rows, the Blacksmith's rows fold, Talk dims when there's nothing new, and
+    only the Merchant buys back.
+  - Tile dialogue, as proposed: the Commander sits on the right, one 200 px tile per speaker, and a tap opens the full art.
+  - Confirmed: the cast names (Nell Coppergate, Edric Vane, Sen Arakawa, Quint Halder, Isolde Wray), the three human
+    Guardians (Hierarch, Chronomancer, Holdwright) and the tank-house wake.
+  - The coordinated rename moves (GG-T2255) go ahead.
+- *Why:* owner, 2026-11-29: "change everything and make decisions yourself".
