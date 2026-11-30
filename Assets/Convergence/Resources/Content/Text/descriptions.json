@@ -4424,11 +4424,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:aad825da8ca0975d30b23e81fc8e01839dc8b4088c2e2cf64fe607ea62e42486",
+      "hash": "sha256:57bd6e228c286ee93813a80234c5e66950ef1b5cda3644ea7106e9427b945b62",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "Red-and-black knights of the Shardfall who drink from its red rivers. Most of them want the Manalith down; a few don't."
+        "long": "Red-and-black knights of the Shardfall who drink from its red rivers. Most of them want the Somnolith down; a few don't."
       }
     },
     "codex:faction/fendark": {
@@ -4489,11 +4489,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:cab098fadcafe19ebdeb52509eab54821e91cdfd5acb2ecd25109b85bdfe4a0c",
+      "hash": "sha256:6663b68fb546ac794f1c2d2f513ce160085653c5a685451f1138ee050fa25c76",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "Wild children, beast tamers and things the Bloom has touched, living out where the Manalith's fallen substance takes root."
+        "long": "Wild children, beast tamers and things the Bloom has touched, living out where the Somnolith's fallen substance takes root."
       }
     },
     "codex:keyword/skill_board": {
@@ -4515,11 +4515,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:4249ad1d0e1883799b012f54e7d6bbb1460a1e0855418d493a02784093a0be7b",
+      "hash": "sha256:48733c281e317928f0a4730268e5cdacd6323acf47a1976e79acb9843f9968cc",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "Where the Hierarch's reservoir broke and the Manalith's substance came down and took root: red life in a white ruin, the first sign that what is coming is not only death. Nobody has held it since the Cathedral fell. Redline cuts the blossom to sell, Bulwark holdouts and the Choir's last Templars come to burn it, and moss grown over Halcyon's dead stands up to guard it, all in the numbers of a place left alone. The Manalith is a third larger here than over Halcyon. The wild children and beast tamers of the Wild live out here."
+        "long": "Where the Hierarch's reservoir broke and the Somnolith's substance came down and took root: red life in a white ruin, the first sign that what is coming is not only death. Nobody has held it since the Cathedral fell. Redline cuts the blossom to sell, Bulwark holdouts and the Choir's last Templars come to burn it, and moss grown over Halcyon's dead stands up to guard it, all in the numbers of a place left alone. The Somnolith is a third larger here than over Halcyon. The wild children and beast tamers of the Wild live out here."
       }
     },
     "codex:place/cathedral": {
@@ -4528,11 +4528,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:e1179d1712828f76e3a285a71070a55b8e5207c544b3382db8048b4804a06dee",
+      "hash": "sha256:4a865c7ca5cacb75036db17e455211ea5f0bfe4c383efab24099c83795b2d27d",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "The Choir's seat at the top of Halcyon's spire, where the tithe is sung up to keep the Manalith asleep. The Lullaby takes more mana than the Manalith needs, and the surplus fills the Cathedral organ's pipes: the reservoir the Hierarch drinks from. It is the worst of the road because the Choir's whole force fights here at once, the Bulwark, the Kiln Guard, its Templars and its singers, on a floor that gives way above the pipes, under a Manalith larger than it has ever hung. The spire was Halcyon's before it was the Choir's: near the Commander its sealed doors answer, and the organ's pipes stir in a way the Hierarch has never heard."
+        "long": "The Choir's seat at the top of Halcyon's spire, where the tithe is sung up to keep the Somnolith asleep. The Lullaby takes more mana than the Somnolith needs, and the surplus fills the Cathedral organ's pipes: the reservoir the Hierarch drinks from. It is the worst of the road because the Choir's whole force fights here at once, the Bulwark, the Kiln Guard, its Templars and its singers, on a floor that gives way above the pipes, under a Somnolith larger than it has ever hung. The spire was Halcyon's before it was the Choir's: near the Commander its sealed doors answer, and the organ's pipes stir in a way the Hierarch has never heard."
       }
     },
     "codex:place/cave": {
@@ -4541,11 +4541,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:8a50d7c80cad557fbe188da9bb9e1f277b60ded49ca3090b13da0b8e809b0ac7",
+      "hash": "sha256:8a51ac8e2e786fab50e4a4f5586bb743651619370b3ff55292f5be5325522e3e",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "A waste crossed by Halcyon's great arches, the Anchors. They are not supports but taps: each one draws mana down from the Manalith, and the draw is the pull that brings it closer. The Watch, Halcyon's Anchor guard, still stands at every arch long after it should have died, and the Kiln Guard's porcelain knights walk among them. The cold breeds its own: cyclopes, trolls, yetis and ice maulers. It is worse than the Arkgrave because the ground itself turns on the party: ice that slides a hero past where they meant to stop, and a floor that cracks and is gone. Near the Commander an arch wakes and hums louder, and the Watch's wraith knights salute."
+        "long": "A waste crossed by Halcyon's great arches, the Anchors. They are not supports but taps: each one draws mana down from the Somnolith, and the draw is the pull that brings it closer. The Watch, Halcyon's Anchor guard, still stands at every arch long after it should have died, and the Kiln Guard's porcelain knights walk among them. The cold breeds its own: cyclopes, trolls, yetis and ice maulers. It is worse than the Arkgrave because the ground itself turns on the party: ice that slides a hero past where they meant to stop, and a floor that cracks and is gone. Near the Commander an arch wakes and hums louder, and the Watch's wraith knights salute."
       }
     },
     "codex:place/cave2": {
@@ -4554,11 +4554,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:eb8865b33083a39df8dc367b87ea3ede51e50d6f67452ca427094c88c73ae3c1",
+      "hash": "sha256:731880b79a6b812fb4907d689b76f1bde2591ceb9bd70e25ce1c52c63bbc8e35",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "Beneath Halcyon's arches, where the Anchors draw on the Manalith. The Ember march here to open every tap and drag it down. Only Halcyon's mana can open or close the Anchors, so every side wants the Commander. Chain wardens and hook throwers drag their foes out of line, and when an Anchor heaves, everything near it is pulled one step closer, so a pincer closes or breaks by the heave, not by the heroes."
+        "long": "Beneath Halcyon's arches, where the Anchors draw on the Somnolith. The Ember march here to open every tap and drag it down. Only Halcyon's mana can open or close the Anchors, so every side wants the Commander. Chain wardens and hook throwers drag their foes out of line, and when an Anchor heaves, everything near it is pulled one step closer, so a pincer closes or breaks by the heave, not by the heroes."
       }
     },
     "codex:place/cityruins": {
@@ -4567,11 +4567,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:9220879149e9b5460f1a00536cd26bbc446c93b9feb89c2ea689d4bf00d8eea8",
+      "hash": "sha256:65b6797e84814b729989aa9b64db1f385ee9cdea81c189f2572e59c35747d736",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "The dead towers of Halcyon under a sky gone pink. Halcyon stopped the Manalith, sang the first Lullaby, and fell 1,200 years ago. Its archives ran on mana, so when the city went dark its memory went dark with it. It is worse than the Still because mana is thinnest here: ghosts, phantoms and the Hollow have almost nothing of their own, mocking echoes turn the party's own moves back on it, and the Kiln Guard holds the stair to the Cathedral. Near the Commander a dead archive wakes for a moment and shows the stopping, the feeding and the fall, and among the commanders who chose to feed the Lullaby is a face the Commander knows."
+        "long": "The dead towers of Halcyon under a sky gone pink. Halcyon stopped the Somnolith, sang the first Lullaby, and fell 1,200 years ago. Its archives ran on mana, so when the city went dark its memory went dark with it. It is worse than the Still because mana is thinnest here: ghosts, phantoms and the Hollow have almost nothing of their own, mocking echoes turn the party's own moves back on it, and the Kiln Guard holds the stair to the Cathedral. Near the Commander a dead archive wakes for a moment and shows the stopping, the feeding and the fall, and among the commanders who chose to feed the Lullaby is a face the Commander knows."
       }
     },
     "codex:place/cityruins2": {
@@ -4580,11 +4580,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:6b43f7aad6eea4fdd4f6e862c1fe2b04ea560bb8410debf131d00838a9a956bf",
+      "hash": "sha256:47ecb3f2b3289e1fc8607f62f3908a60464386fb9684e04691bddb9af04c8b00",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "The neon city under Halcyon's ruins, home of the Street and of gangs like Redline and the Herd. It keeps its lights on with mana drawn off Halcyon's old taps, and so keeps pulling the Manalith closer. Burrowers and pit lurkers live in the hollows under its streets, and shovers push whoever they can toward the holes. The floor cracks under every fight here and does not mend."
+        "long": "The neon city under Halcyon's ruins, home of the Street and of gangs like Redline and the Herd. It keeps its lights on with mana drawn off Halcyon's old taps, and so keeps pulling the Somnolith closer. Burrowers and pit lurkers live in the hollows under its streets, and shovers push whoever they can toward the holes. The floor cracks under every fight here and does not mend."
       }
     },
     "codex:place/desert": {
@@ -4593,11 +4593,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:050325ead8e1420a26c63a493d0264e3b54b5dccbafad799603abb6028896737",
+      "hash": "sha256:556ec10fe0941dbe67aee46157134847a09e54e0016f9ebeccc530276b38220a",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "The waste where the first great pieces of the Manalith's shell came down. The Choir mines it with Red Seal walkers in mecha armour. The Ember drink from its red rivers and want the rest of the Manalith down. It is worse than the road because things fell with the shell: sandmaws rise from under the dig, and the Ember's hellspawn leave the ground burning, the first hazard that punishes a party for standing still. The Manalith hangs larger here than over the moors. Half-buried Halcyon machinery, the tech gremlins' old nests and the shells of prototype walkers, flickers awake as the Commander passes, and the shard-glass under it is not stone."
+        "long": "The waste where the first great pieces of the Somnolith's shell came down. The Choir mines it with Red Seal walkers in mecha armour. The Ember drink from its red rivers and want the rest of the Somnolith down. It is worse than the road because things fell with the shell: sandmaws rise from under the dig, and the Ember's hellspawn leave the ground burning, the first hazard that punishes a party for standing still. The Somnolith hangs larger here than over the moors. Half-buried Halcyon machinery, the tech gremlins' old nests and the shells of prototype walkers, flickers awake as the Commander passes, and the shard-glass under it is not stone."
       }
     },
     "codex:place/desert2": {
@@ -4606,11 +4606,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:9a1147d65f02d06f5b1bf2c56bd9ef105ed8adc68db1450642df4da3e6343969",
+      "hash": "sha256:a87abfda97178f0b974bf8c8271b8912f7681cd84ed969f17b03ffdf5c522f35",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "The deep Shardfall, where the Manalith's shed shell lies thickest and is still falling. It is the Ember's heartland: their shard callers bring the strikes down on purpose, and crystal brutes and shard skitterers came down with the shell. The Captain is here too, still collecting. A strike lands where the timeline says it will, on friend and foe alike, so the party has to read it and can learn to use it. From here the Ember march on the Anchors."
+        "long": "The deep Shardfall, where the Somnolith's shed shell lies thickest and is still falling. It is the Ember's heartland: their shard callers bring the strikes down on purpose, and crystal brutes and shard skitterers came down with the shell. The Captain is here too, still collecting. A strike lands where the timeline says it will, on friend and foe alike, so the party has to read it and can learn to use it. From here the Ember march on the Anchors."
       }
     },
     "codex:place/greenvalley": {
@@ -4619,11 +4619,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:443de0882f7ef252bef9a670b16768d20616b12acf8ae2410610c66b805d7d05",
+      "hash": "sha256:d200cb372bc7b65d50d5fe9074adaa3fb31738252f7211ffe3b723ad86b16808",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "Moor and hill country of the Free Holds, where the Choir's white collectors come once a year to take the tithe of mana. In Saltmoss, on tithe day, a handful of present-day people stole the Choir's white tithe caravan and ran, and the Commander, brought back 1,200 years late, ran with them. The Manalith is still a speck over the moors, so the danger is ordinary: wolves, frogs and slimes under strain, and the Captain's soldiers on the caravan's trail. The slimes teach the first lesson of the road: a monster can change the floor, and fire answers it. Halcyon tech wakes here for the first time in twelve centuries: a dead lantern relights in the Commander's hand, and the Mana Orbs the party fights with come alive because the Commander is near."
+        "long": "Moor and hill country of the Free Holds, where the Choir's white collectors come once a year to take the tithe of mana. In Saltmoss, on tithe day, a handful of present-day people stole the Choir's white tithe caravan and ran, and the Commander, brought back 1,200 years late, ran with them. The Somnolith is still a speck over the moors, so the danger is ordinary: wolves, frogs and slimes under strain, and the Captain's soldiers on the caravan's trail. The slimes teach the first lesson of the road: a monster can change the floor, and fire answers it. Halcyon tech wakes here for the first time in twelve centuries: a dead lantern relights in the Commander's hand, and the Mana Orbs the party fights with come alive because the Commander is near."
       }
     },
     "codex:place/greenvalley2": {
@@ -4632,11 +4632,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:345b85c6886365fb053e9ee673f9d46f0d8a977490eb1c100d7451fdf89cacb6",
+      "hash": "sha256:867211365dedd01fbf17e4291730e26d9d0c18f555fba2bf1d2a599d013d6ab8",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "The Free Holds themselves: castles, keeps and villages that paid the Choir's tithe for centuries and lived under a Manalith they worshipped and feared without understanding it. With the Hierarch gone, every hold has walled itself in and trades with whoever comes, and every claimant to the empty spire comes here first. The Captain is still collecting, and sold a knight's oath to do it. The holds fight a siege the old way: wrights throw up fresh walls every wave, splitting any line that tries to close around a foe."
+        "long": "The Free Holds themselves: castles, keeps and villages that paid the Choir's tithe for centuries and lived under a Somnolith they worshipped and feared without understanding it. With the Hierarch gone, every hold has walled itself in and trades with whoever comes, and every claimant to the empty spire comes here first. The Captain is still collecting, and sold a knight's oath to do it. The holds fight a siege the old way: wrights throw up fresh walls every wave, splitting any line that tries to close around a foe."
       }
     },
     "codex:place/lanternroad": {
@@ -4645,11 +4645,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ae773f5e5e2ad893268365bf10466ce9ce5e024e8e2b0cadd7e486647b637483",
+      "hash": "sha256:d5a81b9c4787993cf54e8e29494431ba2850698bb535d1cfafed28bec976b671",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "The pilgrim road through the gorges, lit by lanterns that the sword-schools, monks and ninja of the road keep burning. Its shrines hold old murals of the night sky. The Manalith has barely grown since the moors, so what makes the road worse is distance: the climb is steep, the oni and their masked raiders hold the passes, and bats, flying monkeys and steppin razor gangers come in fast and from the side. Here the party learns to read the timeline before the floor ever asks it to. A shrine mural lights when the Commander touches it, and shows a night sky with the Moon alone: the oldest art has no Manalith."
+        "long": "The pilgrim road through the gorges, lit by lanterns that the sword-schools, monks and ninja of the road keep burning. Its shrines hold old murals of the night sky. The Somnolith has barely grown since the moors, so what makes the road worse is distance: the climb is steep, the oni and their masked raiders hold the passes, and bats, flying monkeys and steppin razor gangers come in fast and from the side. Here the party learns to read the timeline before the floor ever asks it to. A shrine mural lights when the Commander touches it, and shows a night sky with the Moon alone: the oldest art has no Somnolith."
       }
     },
     "codex:place/morrowsshadow": {
@@ -4658,11 +4658,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:0016e82360b056ed08d8cb06a9a94149604965cbbffb188b012c3970eed13135",
+      "hash": "sha256:a7c14825ad2e5fc3efc810bcf5024f9e0df77cd81d28caf1807acf45f09463e2",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "The region named for tomorrow's shadow, out past the last road. Here the Manalith fills the sky, its crystals close enough to count, with the Moon a small, steady disc beside it. Its pull lifts the ground and thins the light, so anything more than two tiles from a hero is lost in the dark. What lives here thrives in it: dusk stalkers, lamp snuffers, gloom menders, dusk mimics, and the Ember at their most numerous. The Anchors still hold. At the end of this road the Commander decides what happens next."
+        "long": "The region named for tomorrow's shadow, out past the last road. Here the Somnolith fills the sky, its crystals close enough to count, with the Moon a small, steady disc beside it. Its pull lifts the ground and thins the light, so anything more than two tiles from a hero is lost in the dark. What lives here thrives in it: dusk stalkers, lamp snuffers, gloom menders, dusk mimics, and the Ember at their most numerous. The Anchors still hold. At the end of this road the Commander decides what happens next."
       }
     },
     "codex:place/still": {
@@ -4671,11 +4671,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:6428302a4c5a65d27a0143890d65c973397d4964b146c89f24545fcc1563dfae",
+      "hash": "sha256:406c4cd6785cc2f59b1f4b23de5ec3ea5266a7578f93602e6e5083499ae2a1c5",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "Halcyon's sleep-vault at the foot of the spire, under an oculus that frames the Manalith. The Commander lay dead here through the night Halcyon fell, and when the tithe ran through its tanks the Still brought them back. No one else came out. The Choir holds it now and fills its tanks with the tithe on its way up to the Cathedral. It is worse than the Anchor Wastes because the foes are what the tithe leaves behind: the Hollow, who paid too much, and Halcyon's chromed failures, guarded by the Bulwark, who fight with ordnance and bury mines where the party has to step. The vault's doors and tanks know the Commander, and open for them as they did once before."
+        "long": "Halcyon's sleep-vault at the foot of the spire, under an oculus that frames the Somnolith. The Commander lay dead here through the night Halcyon fell, and when the tithe ran through its tanks the Still brought them back. No one else came out. The Choir holds it now and fills its tanks with the tithe on its way up to the Cathedral. It is worse than the Anchor Wastes because the foes are what the tithe leaves behind: the Hollow, who paid too much, and Halcyon's chromed failures, guarded by the Bulwark, who fight with ordnance and bury mines where the party has to step. The vault's doors and tanks know the Commander, and open for them as they did once before."
       }
     },
     "codex:place/swamp": {
@@ -4684,11 +4684,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:9cb3a45f503e8bb21ed433814c821d374379a26c72115cb0c4d97fcdf1181246",
+      "hash": "sha256:96b7720b198de3f4a8211e3880ff4f1b1a9284c1169539886e9f573058f94ca9",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "A fen where Halcyon's Arks lie grounded, far inland. They were ships, built to escape the Manalith's pull, and the tides threw them here the night Halcyon fell. The witches and healers of the Fen-dark live among the wrecks. It is worse than the Shardfall because the fen does not burn, it keeps: lurkers, marsh shamblers, tree golems and the dead it has held on to, a lich among the hulls and a swamp mistress with her coven, and every fight wears the party down in the wet. An Ark door that has not moved since Halcyon fell opens for the Commander, and the Choir hears of it."
+        "long": "A fen where Halcyon's Arks lie grounded, far inland. They were ships, built to escape the Somnolith's pull, and the tides threw them here the night Halcyon fell. The witches and healers of the Fen-dark live among the wrecks. It is worse than the Shardfall because the fen does not burn, it keeps: lurkers, marsh shamblers, tree golems and the dead it has held on to, a lich among the hulls and a swamp mistress with her coven, and every fight wears the party down in the wet. An Ark door that has not moved since Halcyon fell opens for the Commander, and the Choir hears of it."
       }
     },
     "codex:place/swamp2": {
@@ -4697,11 +4697,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:3eafd3c0714d29c40fbcdd4d41fb03f28e8fa05bbc2cf0c82dc85f2739a8e687",
+      "hash": "sha256:c709743035df3b23af23d3d9e8e7861ec32c3811baaa7d5026d9572abec1bcc1",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "More of Halcyon's Arks, the ships it built to run from the Manalith's pull, thrown inland the night Halcyon fell and now going under as the fen rises. Storm callers ride the flood, bloat drowners come up out of it, and the hags and the Swamp Mistress keep the wrecks. The tide comes in on a clock: rows of the field flood, anyone standing wet is slowed and shocked, and there is less ground every wave."
+        "long": "More of Halcyon's Arks, the ships it built to run from the Somnolith's pull, thrown inland the night Halcyon fell and now going under as the fen rises. Storm callers ride the flood, bloat drowners come up out of it, and the hags and the Swamp Mistress keep the wrecks. The tide comes in on a clock: rows of the field flood, anyone standing wet is slowed and shocked, and there is less ground every wave."
       }
     },
     "codex:story/chapter/ch01": {
@@ -4723,11 +4723,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:310ae81bc33c3821713216a943652ee39902398b7e0eae739b6b90174b68b7e8",
+      "hash": "sha256:9f7d1de1beac47148ac3eb54e65929a314826efa74661e164e8b9b77a4c75ab2",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "The Grounded Arks. In the fens lie Halcyon's Arks, ships built to escape the Manalith's pull and thrown inland by the tides the night Halcyon fell. Halcyon tried to run."
+        "long": "The Grounded Arks. In the fens lie Halcyon's Arks, ships built to escape the Somnolith's pull and thrown inland by the tides the night Halcyon fell. Halcyon tried to run."
       }
     },
     "codex:story/chapter/ch03": {
@@ -4762,11 +4762,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:cc8258fa0cabcd4f78f5c297540814383a2fc453586f85e02a4dc4b4ddf309bc",
+      "hash": "sha256:9a42e4b5db8fecbe6f6ab9af24fcbe301d1fbefdd6b74a59caba23dd91ae389a",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "What Came Down. After the Hierarch, the crew go into the Bloom, where pieces of the Manalith came down and took root: red blossom and moss over the Choir's broken white pillars, and the Wild living among them. The Red Seal's last wardens burn it. What is coming is not only death."
+        "long": "What Came Down. After the Hierarch, the crew go into the Bloom, where pieces of the Somnolith came down and took root: red blossom and moss over the Choir's broken white pillars, and the Wild living among them. The Red Seal's last wardens burn it. What is coming is not only death."
       }
     },
     "codex:story/chapter/ch06": {
@@ -4788,11 +4788,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:eaf7a539d97090e6cddc3257833e24c03a35fd6d20a20eddc790a75030090f7c",
+      "hash": "sha256:20cb1d3f690f69690afef44db695efaac800da109c729e82cf235eca3c599b55",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "The March on the Anchors. The Ember march out of the deep Shardfall, where the shell is still breaking, to open every tap on the Anchors at once and drag the Manalith down. The crew go under the arches to meet them."
+        "long": "The March on the Anchors. The Ember march out of the deep Shardfall, where the shell is still breaking, to open every tap on the Anchors at once and drag the Somnolith down. The crew go under the arches to meet them."
       }
     },
     "codex:story/chapter/ch08": {
@@ -4801,11 +4801,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:292a61e5c81f0bbdc6b4e9f59f88f1d303edfe48d4ababe1be7c1f53667e53fa",
+      "hash": "sha256:b01c9f8830ebc99979baba25e15c3c2f6a667772626450927120416a48e2e34b",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "Morrow Holds. In Morrow's Shadow the Manalith fills the sky, its crystals close enough to count, with the Moon a small, steady disc beside it. The Demon Lord calls it down. The Anchors hold, and what happens next is the Commander's to choose."
+        "long": "Morrow Holds. In Morrow's Shadow the Somnolith fills the sky, its crystals close enough to count, with the Moon a small, steady disc beside it. The Demon Lord calls it down. The Anchors hold, and what happens next is the Commander's to choose."
       }
     },
     "codex:story/dialogue/boss_intro_cathedral": {
@@ -4853,11 +4853,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:018f178df360f7a92d8eb9ce0aa8ef5a93ac9a615d8905a29f5904541db39943",
+      "hash": "sha256:a5d15001e3fa0f657b040cc607ca97a06c8c8444b76275b4234dbb13958b502c",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "The Walker at the Dig. In the Shardfall the Choir mines what fell from the Manalith's shell, and a walker in mecha armour, driven for the Red Seal, guards the dig. Side blows glance off its shield wall, so the party pincers it top to bottom or keeps cracking it until the shield breaks."
+        "long": "The Walker at the Dig. In the Shardfall the Choir mines what fell from the Somnolith's shell, and a walker in mecha armour, driven for the Red Seal, guards the dig. Side blows glance off its shield wall, so the party pincers it top to bottom or keeps cracking it until the shield breaks."
       }
     },
     "codex:story/dialogue/boss_intro_greenvalley": {
@@ -4931,11 +4931,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:60edfc88006cfcd5956a014c43498d64a5288e21a06e4e867b2eaf5f6b15def1",
+      "hash": "sha256:126ec04c10722f5876fd83606aced36d021090a09cd601e9f35cec73fb6214f5",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "Still Here. In the Choir's Cathedral the Hierarch falls, and the skim ends. But the Manalith is still in the sky, and it is still coming closer."
+        "long": "Still Here. In the Choir's Cathedral the Hierarch falls, and the skim ends. But the Somnolith is still in the sky, and it is still coming closer."
       }
     },
     "faction:ember": {
@@ -12948,13 +12948,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:792e4cc47dc53950ade5405a3e27368d6c9290d979f9384023dc8d9ee9aa2f34",
+      "hash": "sha256:3142223beb432c78998c96e33ae43394ff0645444441f8daf93685ee060979e7",
       "about": [
         "item-eq-mace-starfall"
       ],
       "speakers": [],
       "payload": {
-        "short": "Forged from a stone that fell from the Manalith."
+        "short": "Forged from a stone that fell from the Somnolith."
       }
     },
     "item:eq_mace_starfall_ench_flame": {
@@ -12963,13 +12963,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:782d59024fd37cc4429bfa0f7328f52aaf73a05bdd6f8f5b20dbe6851944f788",
+      "hash": "sha256:1ff517888fff56166f16932297ef994639943664508026a2458fd3669eb32a95",
       "about": [
         "item-eq-mace-starfall-ench-flame"
       ],
       "speakers": [],
       "payload": {
-        "short": "Forged from a stone that fell from the Manalith.\nImbued with Flame mana."
+        "short": "Forged from a stone that fell from the Somnolith.\nImbued with Flame mana."
       }
     },
     "item:eq_mace_starfall_ench_frost": {
@@ -12978,13 +12978,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:bdb474f74a1e909d7b88bf0247516a63dc3a88671683c2be1eb9994ebec883e4",
+      "hash": "sha256:92ba7231bac0d9cb88b01b1751c17cc8fc62c99b7f41a8e38c36de6e78df9d91",
       "about": [
         "item-eq-mace-starfall-ench-frost"
       ],
       "speakers": [],
       "payload": {
-        "short": "Forged from a stone that fell from the Manalith.\nImbued with Frost mana."
+        "short": "Forged from a stone that fell from the Somnolith.\nImbued with Frost mana."
       }
     },
     "item:eq_mace_starfall_ench_holy": {
@@ -12993,13 +12993,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:f5c06657d99026489cfd6222b27a36dab570e4f652c209130ecfc03db6c4717c",
+      "hash": "sha256:82765654054b2a3e551a8666d03ef0125c02840fbdf9d8c76e278367aa0c3b9c",
       "about": [
         "item-eq-mace-starfall-ench-holy"
       ],
       "speakers": [],
       "payload": {
-        "short": "Forged from a stone that fell from the Manalith.\nImbued with Holy mana."
+        "short": "Forged from a stone that fell from the Somnolith.\nImbued with Holy mana."
       }
     },
     "item:eq_mace_starfall_ench_poison": {
@@ -13008,13 +13008,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:81a79946382122cfdd49e1d7a5f49ae847cba5eed3e47f5826dae806dc7b838d",
+      "hash": "sha256:fa016e8acd744c55e5115eea685e4ba95e9d0646baae438b3adf7d1f95809380",
       "about": [
         "item-eq-mace-starfall-ench-poison"
       ],
       "speakers": [],
       "payload": {
-        "short": "Forged from a stone that fell from the Manalith.\nImbued with Poison mana."
+        "short": "Forged from a stone that fell from the Somnolith.\nImbued with Poison mana."
       }
     },
     "item:eq_mace_starfall_ench_shadow": {
@@ -13023,13 +13023,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:af9fef67d278cf6b200c0f80cb303d4b0ec0401570d63595efcc6aa7509580e2",
+      "hash": "sha256:86a123bd696d55a9c9b340f69c2a8a9c76b88c162c9177d739c44d00090de7f5",
       "about": [
         "item-eq-mace-starfall-ench-shadow"
       ],
       "speakers": [],
       "payload": {
-        "short": "Forged from a stone that fell from the Manalith.\nImbued with Shadow mana."
+        "short": "Forged from a stone that fell from the Somnolith.\nImbued with Shadow mana."
       }
     },
     "item:eq_mace_starfall_ench_spark": {
@@ -13038,13 +13038,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:74102a32e0a7cf977a51b24bc0f9925ece09b4851b56741ae9dac12608b5737b",
+      "hash": "sha256:4472d22a72547788e0992001b83ac3bfcde2d8a7f0766abd9cb5f4645dd8359c",
       "about": [
         "item-eq-mace-starfall-ench-spark"
       ],
       "speakers": [],
       "payload": {
-        "short": "Forged from a stone that fell from the Manalith.\nImbued with Spark mana."
+        "short": "Forged from a stone that fell from the Somnolith.\nImbued with Spark mana."
       }
     },
     "item:eq_mace_starfall_plus1": {
@@ -13053,13 +13053,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:baf6ca237f815679e9ce6e78173a30950af795131aa5b1d532ce01667a1906e1",
+      "hash": "sha256:b70eca5e287574aa2eda72b693289e57f5e20a96eeeacc6738ac0e16e81f4f65",
       "about": [
         "item-eq-mace-starfall-plus1"
       ],
       "speakers": [],
       "payload": {
-        "short": "Forged from a stone that fell from the Manalith. (upgraded +1)"
+        "short": "Forged from a stone that fell from the Somnolith. (upgraded +1)"
       }
     },
     "item:eq_mace_starfall_plus2": {
@@ -13068,13 +13068,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:e74bae506fa226201da6336f144956ca4466aaaf7111cc5e63f58216d60eb118",
+      "hash": "sha256:193950b95a39d14ae71657b7c198d5a6056deecdbe9b7357dccab801698c893d",
       "about": [
         "item-eq-mace-starfall-plus2"
       ],
       "speakers": [],
       "payload": {
-        "short": "Forged from a stone that fell from the Manalith. (upgraded +2)"
+        "short": "Forged from a stone that fell from the Somnolith. (upgraded +2)"
       }
     },
     "item:eq_mace_starfall_plus3": {
@@ -13083,13 +13083,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:2f0f335fbfe50ebe4370f06abaa254e20d39e7fe0a06167dfa5370e0efc6f851",
+      "hash": "sha256:4f8beed619823a508cab5b815521fa62799dfec0dac58c206d3e9b87a8378153",
       "about": [
         "item-eq-mace-starfall-plus3"
       ],
       "speakers": [],
       "payload": {
-        "short": "Forged from a stone that fell from the Manalith. (upgraded +3)"
+        "short": "Forged from a stone that fell from the Somnolith. (upgraded +3)"
       }
     },
     "item:eq_mace_templar": {
@@ -24482,13 +24482,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:7b7b513e456d6f33ee96fe52a022a8f3b6a57597bd198cb1f8bccb02ab2f841e",
+      "hash": "sha256:db582e1eb85e4b34a0f13d9dbce394958445ba49a0c7f188b043b5cb856cd061",
       "about": [
         "character-aetherist"
       ],
       "speakers": [],
       "payload": {
-        "short": "A Choir defector who learned the Lullaby backwards and refines the Manalith's fallen dust into Mana Shards for the caravan."
+        "short": "A Choir defector who learned the Lullaby backwards and refines the Somnolith's fallen dust into Mana Shards for the caravan."
       }
     },
     "npc:alchemist": {
@@ -25217,13 +25217,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:bbe89ee2fcf7fb1449a2abe46d7b81800333555bb4083db40e6c04758e520e5d",
+      "hash": "sha256:cfa67f144219b7c732647a3b022e6694afdb502c492a939c1f31b467460d61f9",
       "about": [
         "place-morrowsshadow-03"
       ],
       "speakers": [],
       "payload": {
-        "short": "The lowest ground under the Manalith, where its crystals can be counted one by one. The Ember's Demon Lord holds it, and past this battle there is no more road, only the choice."
+        "short": "The lowest ground under the Somnolith, where its crystals can be counted one by one. The Ember's Demon Lord holds it, and past this battle there is no more road, only the choice."
       }
     },
     "place:still": {
@@ -25607,12 +25607,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:641fe08a3aa6726ad808fa92d528e3dad48dd1169b54206a2ac0c5e50cc6bd35",
+      "hash": "sha256:d92f3ae8ce8fbdaa00674964db9edf43582793df0217582167a56a330351741d",
       "about": [],
       "speakers": [],
       "payload": {
         "name": "Shardfall",
-        "short": "In Deep Shardfall the Manalith's shell is breaking. Shards fall on the party: each strike shows on the timeline and its tiles light up before it lands. Where one lands it leaves a crystal; end a turn on it for a Ward."
+        "short": "In Deep Shardfall the Somnolith's shell is breaking. Shards fall on the party: each strike shows on the timeline and its tiles light up before it lands. Where one lands it leaves a crystal; end a turn on it for a Ward."
       }
     },
     "rule:slimeglobs": {
