@@ -290,6 +290,63 @@ The code is built (GG-T607 transfer code, GG-T608 Play Games, GG-T609 iCloud); w
 - **S14.5.1 Ship the finished game** — GG-T2287 — MS-106. The owner plays from a fresh install to the ending and New
   Game+, and 1.3 is live on both stores.
 
+### Filed after this spec was written (MAT-T478)
+Open tickets filed after the last spec pass, listed under their parent until the spec tree is rendered from the plan (M.TIX-T535).
+- Under **GG-T1495** Xcode export passes processing
+  - GG-T1533 (task) iOS icon set and launch screen
+  - GG-T479 (task) iOS build pipeline
+- Under **GG-T1460** Season pass
+  - GG-T1463 (task) Season pass screen
+- Under **GG-T2005** Battles on the road
+  - GG-T1713 (task) Moors battles batch 1
+- Under **GG-T2003** The map you travel on
+  - GG-T1724 (task) Map tiles and edge fog
+  - GG-T1725 (task) Map nodes and labels
+  - GG-T1726 (task) Party markers
+  - GG-T1729 (task) Map clouds weather grade
+  - GG-T1731 (task) Location card
+  - GG-T1739 (task) Nav Campaign opens map
+- Under **GG-T1758** Side story content
+  - GG-T1760 (task) Street side stories
+  - GG-T1761 (task) Lantern side stories
+- Under **GG-T1758** Side story content
+  - GG-T1762 (task) Fendark Wild Ember side stories
+- Under **GG-T1764** Swamp and mountains regions
+  - GG-T1766 (task) Mountains region
+- Under **GG-T2003** The map you travel on
+  - GG-T2053 (task) Map markers and legend
+- Under **GG-T2007** Quests and bounties on the map
+  - GG-T2057 (task) Slice quest and bounty content
+- Under **GG-T2008** Heal, craft, repair, equip in the loop
+  - GG-T2059 (task) Crafting on slice pacing
+  - GG-T2060 (task) Repairing in the slice
+- Under **GG-T2009** A boss and an ending
+  - GG-T2064 (task) Slice balance by calculation
+- Under **GG-T2010** Prologue story and script
+  - GG-T2068 (task) OWNER: publish prologue texts
+- Under **GG-T2013** Menu screens in the system
+  - GG-T2086 (task) Heroes on the system
+  - GG-T2088 (task) Journal screens on the system
+  - GG-T2093 (task) World map HUD on the system
+- Under **GG-T2017** Every screen fits every shape
+  - GG-T2099 (task) Fit on every Galaxy shape
+- Under **GG-T2017** Every screen fits every shape
+  - GG-T2100 (task) Fit on the foldables
+- Under **GG-T2018** Performance on the targets
+  - GG-T2104 (task) Texture memory ceiling
+  - GG-T2105 (task) OWNER: on-phone perf check
+- Under **GG-T2131** 
+  - GG-T2137 (task) Prologue place cards: Name and Lore (place: description texts via prose_text.py 
+- Under **GG-T2016** Perfect labels and icons
+  - GG-T2150 (task) uiaudit overlay states: capture dialogue box, coach card, Inspect card, confirm 
+- Under **GG-T2084** Front door on the system
+  - GG-T2168 (task) Front door uiaudit capture on iphone15pro (then galaxys25): python tools/uiaudit
+- Under **GG-T2256** The repo moves
+  - GG-T2259 (task) Local folder renames
+  - GG-T2260 (task) Tickets registration moves
+- Under **GG-T2261** Other repos follow the move
+  - GG-T2263 (task) Workspace root follows the move
+
 ## 5. Non-functional requirements
 - **Platforms:** Android (Google Play, AAB) first; iOS at MS-105. Windows and WebGL are development builds only.
 - **Devices:** 2023 hardware and newer (iPhone 15 and later, Galaxy S21 and later, Z Flip and Fold): every shape from
@@ -325,3 +382,4 @@ The code is built (GG-T607 transfer code, GG-T608 Play Games, GG-T609 iCloud); w
 |---|---|---|
 | 2026-11-30 | Specification written from README, BIBLE, RELEASE_SCOPE, the charter, the commit log and the ticket history. Travel on the map moved to the Never list (owner 2026-11-29). iOS, cloud save, Duo supports, the Commander in battle, the Enchantress and cosmetics, all deferred by the 2026-11-27 reset, placed in MS-105 and MS-106. | MAT-T361 |
 | 2026-11-30 | MAT-T462 source-to-sea pass: 8 renamed (E9 to an outcome, E6, E8, E11, the moors map, cool-and-frugal, crash reporting, its task), 2 buckets dissolved (E10 Convergence identity, an epic inside an epic; E9's mixed slice split into The Tithe Moors end to end and the new E15 Finished look and sound on every phone GG-T2343), 7 requires added (1 cross-repo: GG-T1546 requires Telemetry M.TELE-T30; 3 cross-milestone), 1 platform re-point (crash reporting through MindAttic.Telemetry); GG-T1484 closed as built; priorities re-stamped 1000 to 400 for MS-27 | MAT-T471 |
+| 2026-11-30 | MAT-T478 spec drift repaired: 12 open tickets filed after the spec listed in section 4 | MAT-T478 |
