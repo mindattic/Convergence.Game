@@ -195,6 +195,7 @@ namespace Convergence.Meta
             s.SeenCrawls.Clear();
             s.SeenDialogues.Clear(); // story beats replay with the crawls; flags (joined NPCs) carry over
             s.Flags.Remove(Story.EndingFlag);
+            s.Flags.RemoveWhere(f => f != null && f.StartsWith(Story.ChosenEndingPrefix, StringComparison.Ordinal)); // GG-T2268: ask again
             return Result.Success($"New Game+ {s.NewGamePlus} — enemies grow stronger");
         }
 

@@ -190,6 +190,9 @@ def game_keys(content: dict) -> dict:
                 keys[f"crawl:opening/{n}"] = "crawl"
         if isinstance(camp.get("Ending"), dict):
             keys["crawl:ending"] = "crawl"
+        for e in camp.get("Endings") or []:  # GG-T2268: the final choice's endings
+            if isinstance(e, dict) and e.get("Id"):
+                keys["crawl:ending/" + e["Id"]] = "crawl"
         for ch in camp.get("Chapters") or []:  # GG-T386 (replaces the retired crawl:<themeId>)
             if isinstance(ch, dict) and ch.get("Id"):
                 keys["crawl:chapter/" + ch["Id"]] = "crawl"

@@ -218,6 +218,8 @@ namespace Convergence.Core.Content
             if (id.StartsWith("chapter/", StringComparison.OrdinalIgnoreCase))
                 return Campaign.Chapters.Find(c => Same(c?.Id, id.Substring("chapter/".Length)));
             if (Same(id, "ending")) return Campaign.Ending;
+            if (id.StartsWith("ending/", StringComparison.OrdinalIgnoreCase)) // GG-T2268: the ending chosen
+                return Campaign.Endings.Find(e => Same(e?.Id, id.Substring("ending/".Length)));
             if (Same(id, "opening") || Same(id, "prologue")) return Campaign.Opening; // GG-T1363: the Codex's prologue is the Opening
             return null;
         }

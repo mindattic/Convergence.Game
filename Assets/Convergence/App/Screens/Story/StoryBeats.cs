@@ -51,6 +51,8 @@ namespace Convergence.App
         public static void AfterResults(bool victory, string stageId)
         {
             var app = GameApp.I;
+            // GG-T2268: the last story battle asks the final choice, which plays its ending and the credits.
+            if (Story.FinalChoiceDue(app.Content, app.Save, victory, stageId)) { app.Router.ResetTo(new FinalChoiceScreen(stageId)); return; }
             if (Story.EndingDue(app.Content, app.Save, victory, stageId))
             {
                 Story.MarkEndingSeen(app.Save);

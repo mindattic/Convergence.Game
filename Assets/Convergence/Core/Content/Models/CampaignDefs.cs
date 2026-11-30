@@ -107,6 +107,9 @@ namespace Convergence.Core.Content
         /// the one after the final boss.</summary>
         public CrawlDef Opening;
         public CrawlDef Ending;
+        /// <summary>GG-T2268: the final choice's endings, in menu order, each a crawl on the same <see cref="CrawlDef.Stage"/>
+        /// (the last story battle). Its first victory asks which one plays, then the credits.</summary>
+        public List<CrawlDef> Endings = new List<CrawlDef>();
         /// <summary>GG-T386: the chapter crawls, in campaign order, one after every fifth campaign stage (each names the
         /// stage it follows). They replace the per-theme crawls, so the player never sees two scrolls back to back.</summary>
         public List<CrawlDef> Chapters = new List<CrawlDef>();

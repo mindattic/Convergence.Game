@@ -213,6 +213,75 @@
         ]
       }
     },
+    "crawl:ending/asleep": {
+      "key": "crawl:ending/asleep",
+      "id": "crawl-ending-asleep",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b2c47c1602ae780da7b7b51db86b519813d9520189dc9343f7d93850fc73be9b",
+      "about": [
+        "place-morrowsshadow",
+        "place-morrowsshadow-03"
+      ],
+      "speakers": [],
+      "payload": {
+        "title": "Keep it asleep",
+        "paragraphs": [
+          "All fifteen engines sing together, and the Lullaby holds. No skim this time. No spire, no organ, no one drinking.",
+          "The Somnolith stays where it has always hung, low and quiet over the world. It does not wake. It does not leave.",
+          "The mana keeps flowing, and the price keeps being paid, a little from everyone, so that no one pays it all.",
+          "You will not live to hear the song end. Neither will anyone you know.",
+          "The crew light the fire anyway. Somewhere above it, something sleeps, and dreams whatever it dreams."
+        ]
+      }
+    },
+    "crawl:ending/come": {
+      "key": "crawl:ending/come",
+      "id": "crawl-ending-come",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:082d3d511789d36b41225769d9062328da2fc93c3683740d3b91fa7a52c51053",
+      "about": [
+        "place-morrowsshadow",
+        "place-morrowsshadow-03"
+      ],
+      "speakers": [],
+      "payload": {
+        "title": "Let it come",
+        "paragraphs": [
+          "The singing stops. Fifteen engines fall silent, and the sky does not.",
+          "The Somnolith comes down the last of its long road, as slow as it ever was, and as sure.",
+          "Some say it was light. Some say it was an ending. The ones who were there do not agree, and do not argue.",
+          "You opened the door. Whatever came through it found you waiting.",
+          "The fire is still going. The Innkeeper kept that promise."
+        ]
+      }
+    },
+    "crawl:ending/cut": {
+      "key": "crawl:ending/cut",
+      "id": "crawl-ending-cut",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:935649ec6848a7317f86675e3520a8b96e56c3278376d706cc3690409f4cd25b",
+      "about": [
+        "place-morrowsshadow",
+        "place-morrowsshadow-03"
+      ],
+      "speakers": [],
+      "payload": {
+        "title": "Cut the lines",
+        "paragraphs": [
+          "One by one, the taps close. The engines go still, and for the first time in ten thousand years nothing pulls.",
+          "The Somnolith drifts. Slowly at first, then farther each night, until it is only one more star.",
+          "The lamps go dim. Wounds take longer to close. Lives grow shorter, quieter, plainer.",
+          "But every drop of mana left in the world belongs to the one who carries it.",
+          "No one will ever know what it came here to do. The crew learn to see in the dark."
+        ]
+      }
+    },
     "crawl:opening/1": {
       "key": "crawl:opening/1",
       "id": "crawl-opening-1",

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Convergence.Core.Content;
 
 namespace Convergence.Meta
@@ -25,6 +26,55 @@ namespace Convergence.Meta
             s.Flags.Add(EndingFlag);
             Codex.Unlock(s, CodexKinds.Story, "ending"); // GG-T929
         }
+
+        /// <summary>GG-T2268: the chosen ending's flag is this plus its id (one at a time); New Game+ clears it.</summary>
+        public const string ChosenEndingPrefix = "story:ending/";
+
+        /// <summary>GG-T2268: the council beat the final choice echoes (<see cref="EndingRows"/>).</summary>
+        public const string CouncilBeat = "council_morrowsshadow";
+
+        /// <summary>GG-T2268: true when this result should ask the final choice: a victory over the endings' stage on a save
+        /// that hasn't chosen. Never on a Test Mode save.</summary>
+        public static bool FinalChoiceDue(ContentDb c, SaveData s, bool victory, string stageId)
+        {
+            var first = c.Campaign.Endings.Count > 0 ? c.Campaign.Endings[0] : null;
+            return victory && s != null && !s.TestMode && first?.Stage != null
+                && string.Equals(first.Stage, stageId, StringComparison.OrdinalIgnoreCase) && ChosenEnding(c, s) == null;
+        }
+
+        /// <summary>GG-T2268: the ending this save chose, or null.</summary>
+        public static CrawlDef ChosenEnding(ContentDb c, SaveData s) =>
+            s == null ? null : c.Campaign.Endings.Find(e => e?.Id != null && s.Flags.Contains(ChosenEndingPrefix + e.Id));
+
+        /// <summary>GG-T2268: records <paramref name="ending"/> as the save's choice (replacing any earlier one) and opens
+        /// its Codex entry, which outlives New Game+.</summary>
+        public static void ChooseEnding(SaveData s, CrawlDef ending)
+        {
+            s.Flags.RemoveWhere(f => f != null && f.StartsWith(ChosenEndingPrefix, StringComparison.Ordinal));
+            s.Flags.Add(ChosenEndingPrefix + ending.Id);
+            Codex.Unlock(s, CodexKinds.Story, "ending/" + ending.Id);
+        }
+
+        /// <summary>GG-T2268: the final choice as vendor menu rows (docs/DESIGN_SYSTEM.md §3.1), one per ending in campaign
+        /// order: its title, and as its caption the council's word for it, the line in <see cref="CouncilBeat"/> that names
+        /// the title ("Keep it asleep."), or empty when no line does.</summary>
+        public static List<VendorRow> EndingRows(ContentDb c)
+        {
+            var rows = new List<VendorRow>();
+            c.Dialogues.TryGetValue(CouncilBeat, out var beat);
+            foreach (var e in c.Campaign.Endings)
+            {
+                if (e?.Id == null) continue;
+                var line = Advocate(beat, e);
+                rows.Add(new VendorRow { Kind = VendorRowKind.Service, Id = e.Id, Label = e.Title, Caption = line?.Text ?? "" });
+            }
+            return rows;
+        }
+
+        /// <summary>GG-T2268: the line in the council beat that argues for <paramref name="ending"/>, or null.</summary>
+        public static DialogueNode Advocate(DialogueDef beat, CrawlDef ending) =>
+            beat == null || string.IsNullOrEmpty(ending?.Title) ? null
+                : beat.Nodes.Find(n => n?.Text != null && n.Text.IndexOf(ending.Title, StringComparison.OrdinalIgnoreCase) >= 0);
 
         /// <summary>GG-T386: the chapter crawl due on this save, or null: the latest chapter whose stage the save has
         /// cleared and which hasn't played. Never on a Test Mode save (bots never see story). Earlier unplayed chapters

@@ -32,6 +32,9 @@ namespace Convergence.Core.Content
         /// <summary>A chapter's Prose key (GG-T386).</summary>
         public static string ChapterKey(string id) => "crawl:chapter/" + id;
 
+        /// <summary>A final-choice ending's Prose key (GG-T2268).</summary>
+        public static string EndingKey(string id) => "crawl:ending/" + id;
+
         /// <summary>What <c>SaveData.SeenCrawls</c> records once a chapter has played (theme ids lived there before
         /// GG-T386, so chapters carry a prefix of their own).</summary>
         public string SeenMark => "chapter:" + Id;

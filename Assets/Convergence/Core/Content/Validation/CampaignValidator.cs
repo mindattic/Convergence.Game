@@ -14,7 +14,25 @@ namespace Convergence.Core.Content
             ValidateCrawl(db, db.Campaign.Opening, "campaign Opening", false, p);
             ValidatePages(db, db.Campaign.Opening, "campaign Opening", p);
             ValidateCrawl(db, db.Campaign.Ending, "campaign Ending", true, p);
+            ValidateEndings(db, p);
             ValidateChapters(db, p);
+        }
+
+        /// <summary>GG-T2268: the final choice's endings each have an id, a title, text and the one shared stage.</summary>
+        private static void ValidateEndings(ContentDb db, List<string> p)
+        {
+            var endings = db.Campaign.Endings;
+            for (int i = 0; i < endings.Count; i++)
+            {
+                var e = endings[i];
+                string w = $"campaign Endings[{i}]";
+                if (e == null) { p.Add($"{w}: null entry"); continue; }
+                if (string.IsNullOrWhiteSpace(e.Id)) p.Add($"{w}: needs an Id");
+                else w = $"campaign ending '{e.Id}'";
+                ValidateCrawl(db, e, w, true, p);
+                if (e.Pages.Count > 0) p.Add($"{w}: only the Opening has Pages");
+                if (endings[0] != null && !string.Equals(e.Stage, endings[0].Stage, StringComparison.OrdinalIgnoreCase)) p.Add($"{w}: every ending follows the same Stage");
+            }
         }
 
         /// <summary>GG-T231: a campaign crawl (Opening/Ending) is optional, but one that exists needs text, a known

@@ -57,7 +57,7 @@ SEED = "seed"
 NARRATIVE = {
     "classes": [("*", "Description"), ("*", "Lore"), ("*", "BossPhases", "*", "Announce")],
     "dialogues": [("*", "Crawl"), ("*", "Nodes", "*", "Text"), ("*", "Nodes", "*", "Choices", "*", "Label")],
-    "campaign": [("Prologue", "Crawl"), ("Opening", "Crawl"), ("Opening", "Pages", "*", "Text"), ("Ending", "Crawl"), ("Themes", "*", "Crawl"), ("Chapters", "*", "Crawl")],
+    "campaign": [("Prologue", "Crawl"), ("Opening", "Crawl"), ("Opening", "Pages", "*", "Text"), ("Ending", "Crawl"), ("Endings", "*", "Crawl"), ("Themes", "*", "Crawl"), ("Chapters", "*", "Crawl")],
     "quests": [("*", "Summary"), ("*", "TurnIn")],
     "glossary": [("*", "Text")],
     "items": [("*", "Description")],
@@ -179,6 +179,10 @@ def hydrate(content: dict, texts: dict) -> dict:
         p = pay(f"crawl:opening/{n}") if isinstance(pg, dict) else None
         if p is not None:
             pg["Text"] = _crawl(p)
+    for e in camp.get("Endings") or []:  # GG-T2268: the final choice's endings
+        p = pay("crawl:ending/" + e.get("Id", "")) if isinstance(e, dict) else None
+        if p is not None:
+            e["Crawl"] = _crawl(p)
     for ch in camp.get("Chapters") or []:  # GG-T386: chapter crawls replaced the per-theme crawls
         p = pay("crawl:chapter/" + ch.get("Id", "")) if isinstance(ch, dict) else None
         if p is not None:
