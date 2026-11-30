@@ -25,5 +25,8 @@ node n4 alchemist
 
 node n5 innkeeper
   Three engines, three opinions, one pot. Sit.
-  * Three. Not the last.
-  * Argue on the road. We're moving.
+  * Three. Not the last. -> end
+  * Argue on the road. We're moving. -> end
+
+node end innkeeper
+  Take a bowl with you, then. Nobody argues well hungry.

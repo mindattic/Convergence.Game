@@ -12,7 +12,7 @@ node b enchantress
   I read it while you stared. Halcyon couldn't stop the Somnolith, so it fed it to sleep and drank what spilled. Every scrap of mana in us is the Somnolith's. And you were in that room. I'm still deciding what I think of that.
   * And you? You saw that face as well. -> speak
     if: TrustAtLeast $trusted 25
-  * Take the time you need. I'm still deciding too.
+  * Take the time you need. I'm still deciding too. -> end
 
 node speak trusted
   I've decided. A face on a wall is who you were. I've watched who you are. If that council made you, you've spent every day since unmaking it. I'll stand with the one I've watched.
@@ -26,3 +26,6 @@ node stop trusted
 
 node thank trusted
   Then take mine until you can give it yourself.
+
+node end enchantress
+  Then we'll decide on the road.

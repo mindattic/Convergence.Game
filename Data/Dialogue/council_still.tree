@@ -25,5 +25,8 @@ node n4 enchantress
 
 node n5 aetherist
   Whichever has a receipt. Neither does.
-  * It'll count.
-  * The spire next.
+  * It'll count. -> end
+  * The spire next. -> end
+
+node end merchant
+  Then I'll bring the ledger. It counts everything.

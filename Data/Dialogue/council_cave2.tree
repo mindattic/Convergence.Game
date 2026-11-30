@@ -10,5 +10,8 @@ node n1 merchant
 
 node n2 innkeeper
   Whichever it is, there'll be supper after.
-  * One more.
-  * Supper, then.
+  * One more. -> end
+  * Supper, then. -> end
+
+node end innkeeper
+  Supper's on. Nobody argues with a full bowl.

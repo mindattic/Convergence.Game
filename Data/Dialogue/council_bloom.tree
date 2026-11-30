@@ -15,5 +15,8 @@ node n2 smith
 
 node n3 merchant
   Nine, partner. Six to go.
-  * Six to go.
-  * Walk.
+  * Six to go. -> end
+  * Walk. -> end
+
+node end alchemist
+  Then I'll press one of these flowers. Proof, for later.

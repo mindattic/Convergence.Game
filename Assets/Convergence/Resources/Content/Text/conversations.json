@@ -804,7 +804,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:5737fd3c9c381c142fa1232a1f0e5b2ba1ec875c3bf66fca7abd0efc76a509f1",
+      "hash": "sha256:2de37cc1d2574f482d9fc2f0e3c4982ea0bf644207af6ffe8d3507a0f32d234c",
       "about": [
         "character-enchantress",
         "place-cathedral"
@@ -837,7 +837,7 @@
               },
               {
                 "text": "We stop it. Today.",
-                "next": ""
+                "next": "end"
               }
             ]
           },
@@ -865,6 +865,11 @@
             "id": "voice",
             "speaker": "$trusted",
             "line": "I know it. I'd know it through a whole choir."
+          },
+          {
+            "id": "end",
+            "speaker": "character-enchantress",
+            "line": "Today, then. Mind the pipes."
           }
         ]
       }
@@ -908,7 +913,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:7155e66d7f67ad9b6882191efd562fe4a0fad192dac1fcc36b22b79fec23df1e",
+      "hash": "sha256:09b179cbc3515e2971efb73cfdb22732df1afa94ffa2c27ae0b21053e2d1a224",
       "about": [
         "character-aetherist",
         "place-cave"
@@ -941,7 +946,7 @@
               },
               {
                 "text": "Halcyon's, then. I'd still rather know than guess.",
-                "next": ""
+                "next": "end"
               }
             ]
           },
@@ -969,6 +974,11 @@
             "id": "glad",
             "speaker": "$trusted",
             "line": "Still here. Ask me again after the next arch."
+          },
+          {
+            "id": "end",
+            "speaker": "character-aetherist",
+            "line": "So would I. I'll weigh what I can."
           }
         ]
       }
@@ -1211,7 +1221,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ebfd5ce78031665287f053e4793ca89893cc350fb0d322e7c8802030c7cb0d9a",
+      "hash": "sha256:1f92e0ffc03a2d8190879fe72aa5ddcb7e726c8116f5aa0bcf3466a176d103b0",
       "about": [
         "character-enchantress",
         "place-cityruins"
@@ -1244,7 +1254,7 @@
               },
               {
                 "text": "Take the time you need. I'm still deciding too.",
-                "next": ""
+                "next": "end"
               }
             ]
           },
@@ -1272,6 +1282,11 @@
             "id": "thank",
             "speaker": "$trusted",
             "line": "Then take mine until you can give it yourself."
+          },
+          {
+            "id": "end",
+            "speaker": "character-enchantress",
+            "line": "Then we'll decide on the road."
           }
         ]
       }
@@ -4497,7 +4512,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:0c905e957e1787e065d3adee85664b8a2686d433b933501f8f6477317be1d01a",
+      "hash": "sha256:94d876ee34f03ce82bff73857010758f721547685ce1f3a39f8c271f02f44988",
       "about": [
         "character-alchemist",
         "character-blacksmith",
@@ -4532,13 +4547,18 @@
             "choices": [
               {
                 "text": "Six to go.",
-                "next": ""
+                "next": "end"
               },
               {
                 "text": "Walk.",
-                "next": ""
+                "next": "end"
               }
             ]
+          },
+          {
+            "id": "end",
+            "speaker": "character-alchemist",
+            "line": "Then I'll press one of these flowers. Proof, for later."
           }
         ]
       }
@@ -4626,7 +4646,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:a641fee873ceaea8876ff31d2fdb196d87f0165292c96c48d323ba91daa83f5a",
+      "hash": "sha256:6d7872005e527267f452ac9b4f2079bdadcde3724e5e564aa6cca9bcaa0f50c2",
       "about": [
         "character-aetherist",
         "character-alchemist",
@@ -4669,13 +4689,18 @@
             "choices": [
               {
                 "text": "Five. Keep checking.",
-                "next": ""
+                "next": "end"
               },
               {
                 "text": "Sleep. All of you.",
-                "next": ""
+                "next": "end"
               }
             ]
+          },
+          {
+            "id": "end",
+            "speaker": "character-merchant",
+            "line": "I'll check. Then I'll sleep. Probably."
           }
         ]
       }
@@ -4686,7 +4711,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:49f8f954b45a2bd8c2f104e7387bd7ac4b8931774f8ff3a586197a2eabe0d55f",
+      "hash": "sha256:5f2681ba0faeba4edc54b7727e35bf6853e830b503cd951d724f8609c200756c",
       "about": [
         "character-innkeeper",
         "character-merchant",
@@ -4713,13 +4738,18 @@
             "choices": [
               {
                 "text": "One more.",
-                "next": ""
+                "next": "end"
               },
               {
                 "text": "Supper, then.",
-                "next": ""
+                "next": "end"
               }
             ]
+          },
+          {
+            "id": "end",
+            "speaker": "character-innkeeper",
+            "line": "Supper's on. Nobody argues with a full bowl."
           }
         ]
       }
@@ -4730,7 +4760,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:44200d3f757bde67f364dc3f82bb19c28786756446c47786cabb2c69ba1484ea",
+      "hash": "sha256:56ae4856c1a8a57a7172a47f5b5a581d6c2c2ce0045ad33cfdf5942cc357232d",
       "about": [
         "character-aetherist",
         "character-alchemist",
@@ -4781,13 +4811,18 @@
             "choices": [
               {
                 "text": "Then the organ.",
-                "next": ""
+                "next": "end"
               },
               {
                 "text": "Then we keep walking.",
-                "next": ""
+                "next": "end"
               }
             ]
+          },
+          {
+            "id": "end",
+            "speaker": "character-enchantress",
+            "line": "That isn't an answer. I'll take it, for now."
           }
         ]
       }
@@ -4798,7 +4833,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:6e876c224be4e540ac2937f1a1e2e857154c9b72b8aa2eae3b5d4d03d71120fb",
+      "hash": "sha256:1714d3cfb4edafdb1b348f513298163afa1169e8024a3f35f4e7ab139c0f3954",
       "about": [
         "character-aetherist",
         "character-enchantress",
@@ -4833,13 +4868,18 @@
             "choices": [
               {
                 "text": "Four.",
-                "next": ""
+                "next": "end"
               },
               {
                 "text": "Rest your case on the wagon.",
-                "next": ""
+                "next": "end"
               }
             ]
+          },
+          {
+            "id": "end",
+            "speaker": "character-aetherist",
+            "line": "Four. My case stays open."
           }
         ]
       }
@@ -4850,7 +4890,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ae5dd064a1eb5abc122d96bc0429d20bc562d821d884fcc8c574b71e0a51283f",
+      "hash": "sha256:1c406aca87bc629e04f2bda42be92254ab91daa6eb2b5b1d57f49a18b82702f6",
       "about": [
         "character-aetherist",
         "character-alchemist",
@@ -4901,13 +4941,18 @@
             "choices": [
               {
                 "text": "Three. Not the last.",
-                "next": ""
+                "next": "end"
               },
               {
                 "text": "Argue on the road. We're moving.",
-                "next": ""
+                "next": "end"
               }
             ]
+          },
+          {
+            "id": "end",
+            "speaker": "character-innkeeper",
+            "line": "Take a bowl with you, then. Nobody argues well hungry."
           }
         ]
       }
@@ -4918,7 +4963,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:7ffd448950637bf3396616301b4b0c907d1d9a05865818d416150810690b259d",
+      "hash": "sha256:26e11a835f9f4992a53793446f2ca9bb7f3566986f3e9a8203cdc3c9eec35763",
       "about": [
         "character-alchemist",
         "character-blacksmith",
@@ -4953,13 +4998,18 @@
             "choices": [
               {
                 "text": "Two.",
-                "next": ""
+                "next": "end"
               },
               {
                 "text": "Not yet.",
-                "next": ""
+                "next": "end"
               }
             ]
+          },
+          {
+            "id": "end",
+            "speaker": "character-merchant",
+            "line": "Two. I'm leaving room for the last line."
           }
         ]
       }
@@ -4970,7 +5020,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:a29fda08ad3a41f29b8cb1d6a0971edf2e134ed1b0254ecb2b99e063da99717d",
+      "hash": "sha256:a5814fab4b3495f9cf5f51c95e0d6e40c12db69145f0c40e41b46343c40b9471",
       "about": [
         "character-blacksmith",
         "character-innkeeper",
@@ -5005,13 +5055,18 @@
             "choices": [
               {
                 "text": "Five.",
-                "next": ""
+                "next": "end"
               },
               {
                 "text": "We don't go home yet.",
-                "next": ""
+                "next": "end"
               }
             ]
+          },
+          {
+            "id": "end",
+            "speaker": "character-innkeeper",
+            "line": "Then eat now. Home keeps."
           }
         ]
       }
@@ -5022,7 +5077,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d97ee8162dea0bd1debaabf43692879ae93f8b97da7bc33a733187243e39aef8",
+      "hash": "sha256:561dedb6c7704d670317ea1be17a30af3f7c0b49544300ffdf44e4d9a8f2bd11",
       "about": [
         "character-alchemist",
         "character-blacksmith",
@@ -5065,13 +5120,18 @@
             "choices": [
               {
                 "text": "Two. Keep counting.",
-                "next": ""
+                "next": "end"
               },
               {
                 "text": "Eat. We walk at dawn.",
-                "next": ""
+                "next": "end"
               }
             ]
+          },
+          {
+            "id": "end",
+            "speaker": "character-merchant",
+            "line": "Counting's done. Pass the bread, partner."
           }
         ]
       }
@@ -5163,7 +5223,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:e9f5a26ac2e784f39cc760e7fc88bfc36c7eea35956ecf7ccf94254f09d222cf",
+      "hash": "sha256:7f09505036a5dc85c91900f2bee3e66c90362ab192b889bddca9d7b74f3833d3",
       "about": [
         "character-aetherist",
         "character-blacksmith",
@@ -5214,13 +5274,18 @@
             "choices": [
               {
                 "text": "It'll count.",
-                "next": ""
+                "next": "end"
               },
               {
                 "text": "The spire next.",
-                "next": ""
+                "next": "end"
               }
             ]
+          },
+          {
+            "id": "end",
+            "speaker": "character-merchant",
+            "line": "Then I'll bring the ledger. It counts everything."
           }
         ]
       }
@@ -5231,7 +5296,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:26accf158dc38550d9b2a67c5c487b84eae44b2960e11a43a19ebf229098cd72",
+      "hash": "sha256:b267eba8fd576c2fec7a7bed75136f9f1bb03229c6b66f7ea4c7105c801f5df3",
       "about": [
         "character-aetherist",
         "character-blacksmith",
@@ -5280,13 +5345,18 @@
             "choices": [
               {
                 "text": "Get another page.",
-                "next": ""
+                "next": "end"
               },
               {
                 "text": "Four. Keep the wagon moving.",
-                "next": ""
+                "next": "end"
               }
             ]
+          },
+          {
+            "id": "end",
+            "speaker": "character-merchant",
+            "line": "New page. Same column."
           }
         ]
       }
@@ -5297,7 +5367,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:4a03748d449e6fa62763aadd8c3a4e5f28185e7b6c866330ebe68cda42b2a2d2",
+      "hash": "sha256:61892e48c325ebc93083362595f508e03e141389d53cfe803c770b9266af3d24",
       "about": [
         "character-aetherist",
         "character-enchantress",
@@ -5332,13 +5402,18 @@
             "choices": [
               {
                 "text": "Three.",
-                "next": ""
+                "next": "end"
               },
               {
                 "text": "Out of the water first.",
-                "next": ""
+                "next": "end"
               }
             ]
+          },
+          {
+            "id": "end",
+            "speaker": "character-merchant",
+            "line": "Three, and dry boots. I'll write both down."
           }
         ]
       }
@@ -5543,7 +5618,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:9c70159f8ce2353a8c892966797e57beeadd7b572700e6ff89fbdcb1246dddee",
+      "hash": "sha256:9fbe88e0876afb3faa998ad39a56e425066f1b46b86153102f090a45e96bd3bf",
       "about": [
         "character-alchemist",
         "place-desert"
@@ -5576,7 +5651,7 @@
               },
               {
                 "text": "Whole, and I don't know why. Let's keep moving.",
-                "next": ""
+                "next": "end"
               }
             ]
           },
@@ -5604,6 +5679,11 @@
             "id": "near",
             "speaker": "$trusted",
             "line": "Not alone. That's an easy promise to keep."
+          },
+          {
+            "id": "end",
+            "speaker": "character-alchemist",
+            "line": "Moving. I'll keep watching that hand."
           }
         ]
       }
@@ -7449,7 +7529,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:4312c3fb41b459eb028bac8f9d7ad0e2b4022c9df403701cba5a0107e4e65915",
+      "hash": "sha256:1d0450df5afe2b5937c18a0ae42a0d1cd5d20e67fbcf3473f93e54ab13aa55ca",
       "about": [
         "character-alchemist",
         "place-lanternroad"
@@ -7482,7 +7562,7 @@
               },
               {
                 "text": "Write it down. We'll learn what it means.",
-                "next": ""
+                "next": "end"
               }
             ]
           },
@@ -7510,6 +7590,11 @@
             "id": "tell",
             "speaker": "$trusted",
             "line": "As it comes. I'll be listening, Commander."
+          },
+          {
+            "id": "end",
+            "speaker": "character-alchemist",
+            "line": "Every word. Hold still a moment longer."
           }
         ]
       }
@@ -9735,7 +9820,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d3ab6f04083fef7664757362d47b3cdced8e034cac0feb530c216af132096d9d",
+      "hash": "sha256:7ccacfa161754f29b86a3cae18d0abed8747c7af0c7ce61288c9c7ad32edd445",
       "about": [
         "character-innkeeper",
         "character-merchant",
@@ -9782,7 +9867,7 @@
               },
               {
                 "text": "Then that's where we go.",
-                "next": ""
+                "next": "end"
               }
             ]
           },
@@ -9810,6 +9895,11 @@
             "id": "carry",
             "speaker": "$trusted",
             "line": "When I'm ready. Not today. But thank you for asking."
+          },
+          {
+            "id": "end",
+            "speaker": "character-merchant",
+            "line": "Up the spire, then. Mind the stairs, partner."
           }
         ]
       }
@@ -9953,7 +10043,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:0b42c54c44a90d9894fe7b4b412f1b025eeb70785a559b6a33c03ee23a3c32d3",
+      "hash": "sha256:d9b00d63d210c7b8290d69e68769850daaa605d925629bbc06ed80dcbff6dabd",
       "about": [
         "character-enchantress",
         "place-swamp"
@@ -9986,7 +10076,7 @@
               },
               {
                 "text": "Let them hunt. We keep the wagon moving.",
-                "next": ""
+                "next": "end"
               }
             ]
           },
@@ -10014,6 +10104,11 @@
             "id": "worth",
             "speaker": "$trusted",
             "line": "Don't promise that. Just don't make me regret it."
+          },
+          {
+            "id": "end",
+            "speaker": "character-enchantress",
+            "line": "Moving, then. And nobody opens a door alone."
           }
         ]
       }

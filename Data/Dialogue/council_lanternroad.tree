@@ -20,5 +20,8 @@ node n3 alchemist
 
 node n4 innkeeper
   Supper first. You can both be wrong after.
-  * Two. Keep counting.
-  * Eat. We walk at dawn.
+  * Two. Keep counting. -> end
+  * Eat. We walk at dawn. -> end
+
+node end merchant
+  Counting's done. Pass the bread, partner.

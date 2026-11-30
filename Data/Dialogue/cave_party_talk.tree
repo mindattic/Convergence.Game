@@ -12,7 +12,7 @@ node b aetherist
   Nothing. I've weighed enough Choir mana to know a tap when I see one. It's not a support. It draws the Somnolith's mana down, and the drawing is the pull that brings it closer. The Watch knew you for one of Halcyon's. They saluted their own.
   * You looked at me differently when the Watch saluted. Tell me why. -> speak
     if: TrustAtLeast $trusted 25
-  * Halcyon's, then. I'd still rather know than guess.
+  * Halcyon's, then. I'd still rather know than guess. -> end
 
 node speak trusted
   Because they saluted, and I didn't know if I should. Whatever you were to them, I know who you've been out here. That's the one I'm following.
@@ -26,3 +26,6 @@ node hold trusted
 
 node glad trusted
   Still here. Ask me again after the next arch.
+
+node end aetherist
+  So would I. I'll weigh what I can.

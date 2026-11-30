@@ -25,5 +25,8 @@ node n4 aetherist
 
 node n5 merchant
   Seven, partner. One more on this road. Then what?
-  * Then the organ.
-  * Then we keep walking.
+  * Then the organ. -> end
+  * Then we keep walking. -> end
+
+node end enchantress
+  That isn't an answer. I'll take it, for now.

@@ -12,7 +12,7 @@ node b enchantress
   Halcyon's Arks. The manifest says they sailed the night the city fell, and the tides threw them here. Halcyon tried to run. And a door that knows your hand is news the Choir will hear. They'll hunt you now, not just the wagon.
   * They'll hunt you too, for riding with me. You can still walk away. -> speak
     if: TrustAtLeast $trusted 25
-  * Let them hunt. We keep the wagon moving.
+  * Let them hunt. We keep the wagon moving. -> end
 
 node speak trusted
   Walk away to what? A hold that pays the tithe and waits for the wagons? I followed you before that door ever opened. The Choir caring about it doesn't change much.
@@ -26,3 +26,6 @@ node back trusted
 
 node worth trusted
   Don't promise that. Just don't make me regret it.
+
+node end enchantress
+  Moving, then. And nobody opens a door alone.

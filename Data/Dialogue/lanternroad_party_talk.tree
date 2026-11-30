@@ -13,7 +13,7 @@ node b alchemist
   It's the oldest painting on the road, older than the Choir. Before the Somnolith there was only the Moon. And it lit for you, the way your light never thins. Hold still. I'm writing this down.
   * You've been staring at that moon longer than I have. What do you see? -> speak
     if: TrustAtLeast $trusted 25
-  * Write it down. We'll learn what it means.
+  * Write it down. We'll learn what it means. -> end
 
 node speak trusted
   Where I grew up there was a word for the sky before the Somnolith. We used it to scare children. If you know that sky, Commander, you've been somewhere none of us can follow. I'd still like to try.
@@ -27,3 +27,6 @@ node walk trusted
 
 node tell trusted
   As it comes. I'll be listening, Commander.
+
+node end alchemist
+  Every word. Hold still a moment longer.

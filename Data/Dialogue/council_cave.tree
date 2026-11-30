@@ -20,5 +20,8 @@ node n3 smith
 
 node n4 merchant
   Five. Nobody's quit walking. I check every night.
-  * Five. Keep checking.
-  * Sleep. All of you.
+  * Five. Keep checking. -> end
+  * Sleep. All of you. -> end
+
+node end merchant
+  I'll check. Then I'll sleep. Probably.

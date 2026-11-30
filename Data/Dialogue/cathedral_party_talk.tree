@@ -12,7 +12,7 @@ node b enchantress
   Your Lullaby. The Choir built the organ around it, and every hold's tithe ends in those pipes. Ask the Hierarch where it goes from there. Then let's make it stop.
   * Before we go in. You've got something to say. -> speak
     if: TrustAtLeast $trusted 25
-  * We stop it. Today.
+  * We stop it. Today. -> end
 
 node speak trusted
   Only this. Whatever you sang in that room long ago, you walked us here to end it. I go in beside you.
@@ -26,3 +26,6 @@ node together trusted
 
 node voice trusted
   I know it. I'd know it through a whole choir.
+
+node end enchantress
+  Today, then. Mind the pipes.

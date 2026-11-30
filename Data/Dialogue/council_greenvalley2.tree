@@ -15,5 +15,8 @@ node n2 innkeeper
 
 node n3 merchant
   Ten. Five to go.
-  * Five.
-  * We don't go home yet.
+  * Five. -> end
+  * We don't go home yet. -> end
+
+node end innkeeper
+  Then eat now. Home keeps.

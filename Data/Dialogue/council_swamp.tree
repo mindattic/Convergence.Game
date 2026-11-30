@@ -24,5 +24,8 @@ node n4 enchantress
 
 node n5 merchant
   Four, partner. I'm out of room on the page.
-  * Get another page.
-  * Four. Keep the wagon moving.
+  * Get another page. -> end
+  * Four. Keep the wagon moving. -> end
+
+node end merchant
+  New page. Same column.

@@ -14,10 +14,11 @@
       {
         "Id": "n3", "Speaker": "merchant",
         "Choices": [
-          {},
-          {}
+          { "Next": "end" },
+          { "Next": "end" }
         ]
-      }
+      },
+      { "Id": "end", "Speaker": "alchemist" }
     ]
   },
   {
@@ -64,10 +65,11 @@
       {
         "Id": "n4", "Speaker": "merchant",
         "Choices": [
-          {},
-          {}
+          { "Next": "end" },
+          { "Next": "end" }
         ]
-      }
+      },
+      { "Id": "end", "Speaker": "merchant" }
     ]
   },
   {
@@ -83,10 +85,11 @@
       {
         "Id": "n2", "Speaker": "innkeeper",
         "Choices": [
-          {},
-          {}
+          { "Next": "end" },
+          { "Next": "end" }
         ]
-      }
+      },
+      { "Id": "end", "Speaker": "innkeeper" }
     ]
   },
   {
@@ -108,10 +111,11 @@
       {
         "Id": "n5", "Speaker": "merchant",
         "Choices": [
-          {},
-          {}
+          { "Next": "end" },
+          { "Next": "end" }
         ]
-      }
+      },
+      { "Id": "end", "Speaker": "enchantress" }
     ]
   },
   {
@@ -129,10 +133,11 @@
       {
         "Id": "n3", "Speaker": "merchant",
         "Choices": [
-          {},
-          {}
+          { "Next": "end" },
+          { "Next": "end" }
         ]
-      }
+      },
+      { "Id": "end", "Speaker": "aetherist" }
     ]
   },
   {
@@ -154,10 +159,11 @@
       {
         "Id": "n5", "Speaker": "innkeeper",
         "Choices": [
-          {},
-          {}
+          { "Next": "end" },
+          { "Next": "end" }
         ]
-      }
+      },
+      { "Id": "end", "Speaker": "innkeeper" }
     ]
   },
   {
@@ -175,10 +181,11 @@
       {
         "Id": "n3", "Speaker": "merchant",
         "Choices": [
-          {},
-          {}
+          { "Next": "end" },
+          { "Next": "end" }
         ]
-      }
+      },
+      { "Id": "end", "Speaker": "merchant" }
     ]
   },
   {
@@ -196,10 +203,11 @@
       {
         "Id": "n3", "Speaker": "merchant",
         "Choices": [
-          {},
-          {}
+          { "Next": "end" },
+          { "Next": "end" }
         ]
-      }
+      },
+      { "Id": "end", "Speaker": "innkeeper" }
     ]
   },
   {
@@ -219,10 +227,11 @@
       {
         "Id": "n4", "Speaker": "innkeeper",
         "Choices": [
-          {},
-          {}
+          { "Next": "end" },
+          { "Next": "end" }
         ]
-      }
+      },
+      { "Id": "end", "Speaker": "merchant" }
     ]
   },
   {
@@ -244,10 +253,11 @@
       {
         "Id": "n5", "Speaker": "aetherist",
         "Choices": [
-          {},
-          {}
+          { "Next": "end" },
+          { "Next": "end" }
         ]
-      }
+      },
+      { "Id": "end", "Speaker": "merchant" }
     ]
   },
   {
@@ -268,10 +278,11 @@
       {
         "Id": "n5", "Speaker": "merchant",
         "Choices": [
-          {},
-          {}
+          { "Next": "end" },
+          { "Next": "end" }
         ]
-      }
+      },
+      { "Id": "end", "Speaker": "merchant" }
     ]
   },
   {
@@ -289,10 +300,11 @@
       {
         "Id": "n3", "Speaker": "merchant",
         "Choices": [
-          {},
-          {}
+          { "Next": "end" },
+          { "Next": "end" }
         ]
-      }
+      },
+      { "Id": "end", "Speaker": "merchant" }
     ]
   },
   {
@@ -986,7 +998,7 @@
         "Id": "b", "Speaker": "alchemist",
         "Choices": [
           { "Next": "speak", "Conditions": [ { "Type": "TrustAtLeast", "Id": "$trusted", "Amount": 25 } ] },
-          {}
+          { "Next": "end" }
         ]
       },
       {
@@ -997,7 +1009,8 @@
         ]
       },
       { "Id": "walk", "Speaker": "trusted" },
-      { "Id": "tell", "Speaker": "trusted" }
+      { "Id": "tell", "Speaker": "trusted" },
+      { "Id": "end", "Speaker": "alchemist" }
     ]
   },
   {
@@ -1014,7 +1027,7 @@
         "Id": "b", "Speaker": "alchemist",
         "Choices": [
           { "Next": "speak", "Conditions": [ { "Type": "TrustAtLeast", "Id": "$trusted", "Amount": 25 } ] },
-          {}
+          { "Next": "end" }
         ]
       },
       {
@@ -1025,7 +1038,8 @@
         ]
       },
       { "Id": "close", "Speaker": "trusted" },
-      { "Id": "near", "Speaker": "trusted" }
+      { "Id": "near", "Speaker": "trusted" },
+      { "Id": "end", "Speaker": "alchemist" }
     ]
   },
   {
@@ -1103,7 +1117,7 @@
         "Id": "b", "Speaker": "aetherist",
         "Choices": [
           { "Next": "speak", "Conditions": [ { "Type": "TrustAtLeast", "Id": "$trusted", "Amount": 25 } ] },
-          {}
+          { "Next": "end" }
         ]
       },
       {
@@ -1114,7 +1128,8 @@
         ]
       },
       { "Id": "hold", "Speaker": "trusted" },
-      { "Id": "glad", "Speaker": "trusted" }
+      { "Id": "glad", "Speaker": "trusted" },
+      { "Id": "end", "Speaker": "aetherist" }
     ]
   },
   {
@@ -1134,7 +1149,7 @@
         "Id": "d", "Speaker": "merchant",
         "Choices": [
           { "Next": "speak", "Conditions": [ { "Type": "TrustAtLeast", "Id": "$trusted", "Amount": 25 } ] },
-          {}
+          { "Next": "end" }
         ]
       },
       {
@@ -1145,7 +1160,8 @@
         ]
       },
       { "Id": "spend", "Speaker": "trusted" },
-      { "Id": "carry", "Speaker": "trusted" }
+      { "Id": "carry", "Speaker": "trusted" },
+      { "Id": "end", "Speaker": "merchant" }
     ]
   },
   {
@@ -1223,7 +1239,7 @@
         "Id": "b", "Speaker": "enchantress",
         "Choices": [
           { "Next": "speak", "Conditions": [ { "Type": "TrustAtLeast", "Id": "$trusted", "Amount": 25 } ] },
-          {}
+          { "Next": "end" }
         ]
       },
       {
@@ -1234,7 +1250,8 @@
         ]
       },
       { "Id": "stop", "Speaker": "trusted" },
-      { "Id": "thank", "Speaker": "trusted" }
+      { "Id": "thank", "Speaker": "trusted" },
+      { "Id": "end", "Speaker": "enchantress" }
     ]
   },
   {
@@ -1251,7 +1268,7 @@
         "Id": "b", "Speaker": "enchantress",
         "Choices": [
           { "Next": "speak", "Conditions": [ { "Type": "TrustAtLeast", "Id": "$trusted", "Amount": 25 } ] },
-          {}
+          { "Next": "end" }
         ]
       },
       {
@@ -1262,7 +1279,8 @@
         ]
       },
       { "Id": "together", "Speaker": "trusted" },
-      { "Id": "voice", "Speaker": "trusted" }
+      { "Id": "voice", "Speaker": "trusted" },
+      { "Id": "end", "Speaker": "enchantress" }
     ]
   },
   {
@@ -1391,7 +1409,7 @@
         "Id": "b", "Speaker": "enchantress",
         "Choices": [
           { "Next": "speak", "Conditions": [ { "Type": "TrustAtLeast", "Id": "$trusted", "Amount": 25 } ] },
-          {}
+          { "Next": "end" }
         ]
       },
       {
@@ -1402,7 +1420,8 @@
         ]
       },
       { "Id": "back", "Speaker": "trusted" },
-      { "Id": "worth", "Speaker": "trusted" }
+      { "Id": "worth", "Speaker": "trusted" },
+      { "Id": "end", "Speaker": "enchantress" }
     ]
   },
   {

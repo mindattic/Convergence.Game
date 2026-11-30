@@ -12,7 +12,7 @@ node b alchemist
   Your hand aches near them, doesn't it? That's your mana answering. Everyone's runs thin. Yours is whole. I've never seen that.
   * You've watched my hand all morning. Say it. -> speak
     if: TrustAtLeast $trusted 25
-  * Whole, and I don't know why. Let's keep moving.
+  * Whole, and I don't know why. Let's keep moving. -> end
 
 node speak trusted
   The ache. I've seen people go near a shard and come back thin. You come back steadier. I don't understand it, and I don't need to. I just want to be close when it matters.
@@ -26,3 +26,6 @@ node close trusted
 
 node near trusted
   Not alone. That's an easy promise to keep.
+
+node end alchemist
+  Moving. I'll keep watching that hand.

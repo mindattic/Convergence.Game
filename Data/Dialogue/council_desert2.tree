@@ -15,5 +15,8 @@ node n2 smith
 
 node n3 merchant
   Two.
-  * Two.
-  * Not yet.
+  * Two. -> end
+  * Not yet. -> end
+
+node end merchant
+  Two. I'm leaving room for the last line.

@@ -15,5 +15,8 @@ node n2 aetherist
 
 node n3 merchant
   Three.
-  * Three.
-  * Out of the water first.
+  * Three. -> end
+  * Out of the water first. -> end
+
+node end merchant
+  Three, and dry boots. I'll write both down.

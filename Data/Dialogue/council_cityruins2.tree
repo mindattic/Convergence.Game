@@ -15,5 +15,8 @@ node n2 enchantress
 
 node n3 merchant
   Four to go, partner.
-  * Four.
-  * Rest your case on the wagon.
+  * Four. -> end
+  * Rest your case on the wagon. -> end
+
+node end aetherist
+  Four. My case stays open.
