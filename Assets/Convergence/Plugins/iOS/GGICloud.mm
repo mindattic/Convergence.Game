@@ -1,9 +1,9 @@
 // iCloud key-value store bridge for cloud save (BIBLE §15.2, GG-T609). The C# side is
-// Assets/GridGame/App/Services/ICloudCloudBackend.cs; every decision (keys, value format, conflicts) is made there and in
+// Assets/Convergence/App/Services/ICloudCloudBackend.cs; every decision (keys, value format, conflicts) is made there and in
 // Meta/CloudSave. This file only moves strings in and out of NSUbiquitousKeyValueStore and forwards
 // NSUbiquitousKeyValueStoreDidChangeExternallyNotification to Unity as "reason|key<TAB>key...".
 // Needs the iCloud key-value storage entitlement (com.apple.developer.ubiquity-kvstore-identifier), which
-// Assets/GridGame/Editor/ICloudEntitlements.cs adds to the exported Xcode project. Without it, or without an iCloud
+// Assets/Convergence/Editor/ICloudEntitlements.cs adds to the exported Xcode project. Without it, or without an iCloud
 // account on the device, GGICloud_Available() is false and the game treats the cloud as absent.
 #import <Foundation/Foundation.h>
 

@@ -1,6 +1,6 @@
 # Offline and interruption audit (GG-T1549)
 
-Read-only audit by code; no device run. Paths are under `Assets/GridGame/App/`.
+Read-only audit by code; no device run. Paths are under `Assets/Convergence/App/`.
 
 | Scenario | Expected | Code evidence | Status |
 |---|---|---|---|

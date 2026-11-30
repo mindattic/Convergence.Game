@@ -15,7 +15,7 @@ namespace Convergence.EditorTools
     /// </summary>
     public static partial class ConvergenceBuild
     {
-        public const string ScenePath = "Assets/GridGame/Scenes/Main.unity";
+        public const string ScenePath = "Assets/Convergence/Scenes/Main.unity";
 
         [MenuItem("GridGame/Ensure Main Scene")]
         public static void EnsureScene()
@@ -36,10 +36,10 @@ namespace Convergence.EditorTools
             AssetDatabase.SaveAssets();
         }
 
-        public const string AppIconFolder = "Assets/GridGame/AppIcon/";
+        public const string AppIconFolder = "Assets/Convergence/AppIcon/";
 
         /// <summary>
-        /// GG-T486: the app icon from Assets/GridGame/AppIcon (GridGame.Studio/tools/make_app_icon.py): the 1024 master as
+        /// GG-T486: the app icon from Assets/Convergence/AppIcon (GridGame.Studio/tools/make_app_icon.py): the 1024 master as
         /// the default icon for every platform, and on Android each legacy, round and adaptive (background + foreground
         /// layer) slot gets the file drawn at its own size. Uses the generic PlatformIcon API, not
         /// UnityEditor.Android.AndroidPlatformIconKind, so the editor compiles whatever the active target is (the Android
@@ -475,7 +475,7 @@ namespace Convergence.EditorTools
         /// <summary>Force-reimport every Resources asset so GridGameImport's settings apply (run after adding art).</summary>
         public static void ReimportArt()
         {
-            foreach (var guid in AssetDatabase.FindAssets("", new[] { "Assets/GridGame/Resources" }))
+            foreach (var guid in AssetDatabase.FindAssets("", new[] { "Assets/Convergence/Resources" }))
             {
                 var path = AssetDatabase.GUIDToAssetPath(guid);
                 if (AssetDatabase.IsValidFolder(path)) continue;
@@ -575,7 +575,7 @@ namespace Convergence.EditorTools
         /// (3: GG-T499 Android overrides; 4: GG-T576 sky plates and sky bodies; 5: GG-T486 app icons).</summary>
         public override uint GetVersion() => 6;
 
-        private const string SomnolithFolder = "Assets/GridGame/Resources/Somnolith/";
+        private const string SomnolithFolder = "Assets/Convergence/Resources/Somnolith/";
 
         /// <summary>GG-T679: the Somnolith model brings only its mesh; SomnolithRig builds the material in code.</summary>
         private void OnPreprocessModel()
@@ -622,7 +622,7 @@ namespace Convergence.EditorTools
                 m.textureCompression = TextureImporterCompression.CompressedHQ;
                 return;
             }
-            if (!assetPath.StartsWith("Assets/GridGame/Resources/")) return;
+            if (!assetPath.StartsWith("Assets/Convergence/Resources/")) return;
             var ti = (TextureImporter)assetImporter;
             ti.textureType = TextureImporterType.Default;
             ti.mipmapEnabled = false;
@@ -674,7 +674,7 @@ namespace Convergence.EditorTools
 
         private void OnPreprocessAudio()
         {
-            if (!assetPath.StartsWith("Assets/GridGame/Resources/Audio/")) return;
+            if (!assetPath.StartsWith("Assets/Convergence/Resources/Audio/")) return;
             var ai = (AudioImporter)assetImporter;
             var s = ai.defaultSampleSettings;
             if (assetPath.Contains("/Music/"))

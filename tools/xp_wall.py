@@ -2,7 +2,7 @@
 
     python tools/xp_wall.py [--markdown]
 
-Reads the XP shapes of Assets/GridGame/Core/Rules/Formulas.cs (XpToNext, XpReward, StatsAtLevel, mirrored below),
+Reads the XP shapes of Assets/Convergence/Core/Rules/Formulas.cs (XpToNext, XpReward, StatsAtLevel, mirrored below),
 every campaign stage's waves (stages.json, a wave's Group expanded from encounters.json), each stage's level
 (LevelOverride, else campaign index + 1, BIBLE "The postgame curve") and each foe's XpReward/BaseStats/Growth
 (classes.json). It then plays the campaign straight through on paper and prints, for every postgame stage from The
@@ -30,7 +30,7 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CONTENT = os.path.join(ROOT, "Assets", "GridGame", "Resources", "Content")
+CONTENT = os.path.join(ROOT, "Assets", "Convergence", "Resources", "Content")
 STATS = ("Strength", "Vitality", "Agility", "Speed", "Stamina", "Intelligence", "Wisdom", "Luck")
 POSTGAME_FIRST = "bloom-01"
 MAIN_LAST_LEVEL = 24  # the Cathedral's last stage; "past 24" in the options below

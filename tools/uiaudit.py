@@ -3,7 +3,7 @@ GG-T1837: capture every screen for the screen-by-screen UI audit (docs/research/
 
     python tools/uiaudit.py [--device iphone15pro|<device>|<shape>|shapes|all] [--screens hub,battle,...] [--dry-run] [--build]
 
-Walks the StartScreens ids (Assets/GridGame/App/Automation/StartScreens.cs, plus the results screens and the kit's
+Walks the StartScreens ids (Assets/Convergence/App/Automation/StartScreens.cs, plus the results screens and the kit's
 overlays: dialogue box, coach card, Inspect card, confirm and toast, each opened over its host, GG-T2150) with `goto`, then
 the scenario-only spots (battle, boss, overworld, camp on the road, skill hex, summon, caravan) with the in-session
 `scenario` endpoint, one player at a time at the device's size and safe area, with its camera cutout and screen corners
@@ -27,7 +27,7 @@ from polish import contrast
 
 ROOT = harness.ROOT
 OUT = os.path.join(ROOT, "docs", "design", "ui-audit", "captures")
-START_SCREENS = os.path.join(ROOT, "Assets", "GridGame", "App", "Automation", "StartScreens.cs")
+START_SCREENS = os.path.join(ROOT, "Assets", "Convergence", "App", "Automation", "StartScreens.cs")
 
 # device id: (ppi, device px per point, unit), from tools/devices.json.
 METRICS = {d: devices.metrics(d) for d in devices.DEVICES}

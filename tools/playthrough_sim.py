@@ -49,7 +49,7 @@ if TURN_MODE is None and "--turn-mode" in sys.argv[:-1]:
     TURN_MODE = sys.argv[sys.argv.index("--turn-mode") + 1]
 ROOT = H.ROOT
 LOG = os.path.join(ROOT, "artifacts", RUN, "play.jsonl")
-CONTENT = os.path.join(ROOT, "Assets", "GridGame", "Resources", "Content")
+CONTENT = os.path.join(ROOT, "Assets", "Convergence", "Resources", "Content")
 
 _campaign = json.load(open(os.path.join(CONTENT, "campaign.json"), encoding="utf-8"))
 _themes = _campaign["Themes"]

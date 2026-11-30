@@ -3,7 +3,7 @@
 This brief lets the owner settle three questions in one pass. GG-T1025 already settled the SP economy, Luck, stat
 growth, the healing stat and the cut classes; its description holds those answers. The model is in
 [PLAN.md](PLAN.md), the gap list in [GAPS.md](GAPS.md) and the last signature pass in [SIGNATURES.md](SIGNATURES.md).
-The numbers below come from `Assets/GridGame/Resources/Content/skillhex.json`, `abilities.json` and `classes.json`
+The numbers below come from `Assets/Convergence/Resources/Content/skillhex.json`, `abilities.json` and `classes.json`
 on main at `bd4f896e`. The hero spot is placed the way `tools/skillhex/validate.py` (`hero_spots`) places it.
 "d" is the lattice distance from a hero's spot, and the validator warns above d1.
 

@@ -1,7 +1,7 @@
 """Regenerate skillhex.json from content (the "Regenerate from content" tool).
 
 This throws away hand edits to the board: it re-runs the layout generator (docs/design/skill-hexagon/generate.js)
-over data.js in a headless browser and rewrites Assets/GridGame/Resources/Content/skillhex.json, then runs sync.py. Heroes with Status New and the
+over data.js in a headless browser and rewrites Assets/Convergence/Resources/Content/skillhex.json, then runs sync.py. Heroes with Status New and the
 Note on any node or hero that still exists are carried over from the current file.
 Normal page loads never run the generator; they draw skillhex.json as it is.
 
@@ -17,7 +17,7 @@ from playwright.sync_api import sync_playwright
 
 REPO = Path(__file__).resolve().parents[2]
 PAGE = REPO / "docs" / "design" / "skill-hexagon"
-SRC = REPO / "Assets" / "GridGame" / "Resources" / "Content" / "skillhex.json"
+SRC = REPO / "Assets" / "Convergence" / "Resources" / "Content" / "skillhex.json"
 # $schema as seen from the content folder (generate.js writes it relative to the page folder)
 SCHEMA_REF = "../../../../docs/design/skill-hexagon/skillhex.schema.json"
 

@@ -17,13 +17,13 @@ namespace Convergence.Tests
             get
             {
                 var dir = new DirectoryInfo(AppContext.BaseDirectory);
-                while (dir != null && !Directory.Exists(Path.Combine(dir.FullName, "Assets", "GridGame"))) dir = dir.Parent;
+                while (dir != null && !Directory.Exists(Path.Combine(dir.FullName, "Assets", "Convergence"))) dir = dir.Parent;
                 if (dir == null) throw new DirectoryNotFoundException("Repo root not found");
                 return dir.FullName;
             }
         }
 
-        public static string ContentDir => Path.Combine(RepoRoot, "Assets", "GridGame", "Resources", "Content");
+        public static string ContentDir => Path.Combine(RepoRoot, "Assets", "Convergence", "Resources", "Content");
 
         /// <summary>GG-T2270: reads a CONVERGENCE_* soak variable, falling back to its old GRIDGAME_* name so shells and
         /// scheduled jobs that still set the old one keep working.</summary>

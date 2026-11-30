@@ -72,7 +72,7 @@ window.VENDOR_DATA = {
       ],
       decision: "Armor and Weapons stay as tabs inside Enchant." },
     { id: "aetherist", title: "Manasmith", npc: "CampNpcs.Aetherist", screen: "AetheristScreen", tint: "#7590c8", focus: 0.18,
-      portrait: "../../../Assets/GridGame/Resources/Portraits/aetherist-00.png",
+      portrait: "../../../Assets/Convergence/Resources/Portraits/aetherist-00.png",
       today: "Two panels: Buy Dust with gold, Refine into Mana Shards.",
       rows: [
         { kind: "buy",  caption: "Buy Dust with gold." },

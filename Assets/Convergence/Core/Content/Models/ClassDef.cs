@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 namespace Convergence.Core.Content
 {
-    // Plain data definitions deserialized from Assets/GridGame/Resources/Content/*.json.
+    // Plain data definitions deserialized from Assets/Convergence/Resources/Content/*.json.
     // Property names are the JSON keys (PascalCase); enums serialize as strings.
 
     /// <summary>Neutral (GG-T132): a recruitable bystander on the board — neither side fights it or counts it; a hero who

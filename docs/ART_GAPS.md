@@ -6,8 +6,8 @@ asset also needs a small content or code change before it can show, that is call
 
 ## How this was computed
 
-`tools/art_gaps.py` (GG-T752, read-only, not a build gate) loads `Assets/GridGame/Resources/Content/*.json`, lists the
-art folders under `Assets/GridGame/Resources` and applies the lookups and fallbacks the game uses at runtime. Every
+`tools/art_gaps.py` (GG-T752, read-only, not a build gate) loads `Assets/Convergence/Resources/Content/*.json`, lists the
+art folders under `Assets/Convergence/Resources` and applies the lookups and fallbacks the game uses at runtime. Every
 file name goes through `tools/asset_names.py` (the hyphenated `-00` layout, GG-T561):
 
 | Asset | Lookup | Fallback when missing |
@@ -245,7 +245,7 @@ so it draws as the mannequin in battle, on the inspect card, in the Bestiary and
 ## 4. Optional: a painted app icon
 
 The shipped icon (GG-T486) is the Somnolith and the Moon on a night sky, made by `GridGame.Studio/tools/make_app_icon.py`
-into `Assets/GridGame/AppIcon/` and set on every build by `ConvergenceBuild.ApplyAppIcons`. For a painted replacement,
+into `Assets/Convergence/AppIcon/` and set on every build by `ConvergenceBuild.ApplyAppIcons`. For a painted replacement,
 generate at 1024×1024 or larger with the subject in the centre 66% (Android adaptive foreground):
 `square app icon, a stylized white porcelain knight's helm split by a crimson pincer of two blades, huge pale moon
 behind, bold readable silhouette, painterly anime style, deep indigo background, centered, no text --ar 1:1 --niji 5`

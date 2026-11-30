@@ -22,9 +22,9 @@ straight from the font cmaps (the same chain `tools/check_glyphs.py` uses).
 
 | Source | Strings | Words | Notes |
 |---|---|---|---|
-| `Assets/GridGame/App/**/*.cs` (114 files) | ~470 | ~1,400 | Screens, buttons, tutorial, toasts; 145 are interpolated (`{}`) |
-| `Assets/GridGame/Meta/**/*.cs` (46 files) | ~110 | ~410 | Wallet, shop, camp, bonds messages; 59 interpolated |
-| `Assets/GridGame/Core/**/*.cs` (105 files) | ~225 | ~810 | Rules text (`SupportText`, difficulty, battle log); 164 interpolated, the hardest to translate |
+| `Assets/Convergence/App/**/*.cs` (114 files) | ~470 | ~1,400 | Screens, buttons, tutorial, toasts; 145 are interpolated (`{}`) |
+| `Assets/Convergence/Meta/**/*.cs` (46 files) | ~110 | ~410 | Wallet, shop, camp, bonds messages; 59 interpolated |
+| `Assets/Convergence/Core/**/*.cs` (105 files) | ~225 | ~810 | Rules text (`SupportText`, difficulty, battle log); 164 interpolated, the hardest to translate |
 | `Resources/Content/Text/*.json` (Prose story text) | ~3,360 | ~44,500 | `descriptions` 1,925 strings / 29.5k words, `conversations` 1,005 / 8.9k, `glossary` 210 / 3.1k, `quests` 97 / 1.3k, `crawls` 46 / 1.2k, `barks` 76 / 0.7k |
 | `Resources/Content/*.json` (gameplay data) | ~3,550 | ~20,300 | `abilities` 545 / 6.5k, `items` 1,667 / 6.1k, `classes` 513 / 3.0k, `skillhex` 156 / 2.2k, plus `encounters`, `dialogues`, `stages`, `vfx` labels |
 | **Total** | **~7,700** | **~68,000** | Single-word names (heroes, items, places) are not counted: probably another 1,500-2,500 short strings |
@@ -68,7 +68,7 @@ Findings:
 
 ## 3. Layout and construction risks
 
-Measured in `Assets/GridGame/**`:
+Measured in `Assets/Convergence/**`:
 
 - **Sentences built by concatenation and interpolation.** About 441 `"..." + value` concatenations and about 2,000 uses
   of `$"..."` / `string.Format` across App, Meta and Core. Word order, gender and agreement cannot be translated inside

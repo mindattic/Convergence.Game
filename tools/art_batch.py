@@ -16,7 +16,7 @@ BACK = ("vertical cinematic matte painting, near-photoreal concept art, atmosphe
         "small round pale moon high in the sky, wide clear open sky in the upper third, no people, no text --ar 1:2 "
         "--style raw --no large moon, planet, giant sphere, second moon")
 CLASSES = {}
-p = os.path.join(ROOT, "Assets", "GridGame", "Resources", "Content", "classes.json")
+p = os.path.join(ROOT, "Assets", "Convergence", "Resources", "Content", "classes.json")
 d = json.load(open(p, encoding="utf-8-sig"))
 for c in (d if isinstance(d, list) else next(v for v in d.values() if isinstance(v, list))):
     CLASSES[c["Id"]] = c
@@ -60,7 +60,7 @@ for n, pr in rows:
         head("Backdrops (generate 4-6 each, save as <set>-00.jpg, -01.jpg ...)")
         s = BACKDROP[n]
         text = re.sub(r"\[ … \]", BACK, pr)
-        out.append(f"{n}. Files `Assets/GridGame/Resources/Backgrounds/{s}-00.jpg` onward\n\n       {text}\n")
+        out.append(f"{n}. Files `Assets/Convergence/Resources/Backgrounds/{s}-00.jpg` onward\n\n       {text}\n")
         continue
     text = pr.replace("{…}", CHAR)
     if n in DIRECT:
@@ -73,7 +73,7 @@ for n, pr in rows:
         extra = ""
         if n == 47:
             extra = f"\n       Lamp-Eater bounty variant (save as `lamp-eater-00.png`): same prompt, ending `…with swallowed lanterns glowing through its ribs`."
-        out.append(f"{n}. File `Assets/GridGame/Resources/Portraits/{f}.png`" + (" (replaces a byte copy of the mannequin)" if n == 2 else "") + f"\n\n       {text}{extra}\n")
+        out.append(f"{n}. File `Assets/Convergence/Resources/Portraits/{f}.png`" + (" (replaces a byte copy of the mannequin)" if n == 2 else "") + f"\n\n       {text}{extra}\n")
         if n == 1:
             fol.append("- `dialogues.json` speaker `boss`: change `\"Portrait\": \"mannequin\"` to `\"hierarch\"`.")
     elif n in BOSS:
@@ -85,11 +85,11 @@ for n, pr in rows:
         out.append(f"{n}. Proposed file `Portraits/{BOUNTY[n]}-00.png`\n\n       {text}\n")
     elif n == 10:
         head("Portraits for mannequin or copied-file classes")
-        out.append(f"{n}. File `Assets/GridGame/Resources/Portraits/naga-egg-00.png`\n\n       {text}\n")
+        out.append(f"{n}. File `Assets/Convergence/Resources/Portraits/naga-egg-00.png`\n\n       {text}\n")
         fol.append("- `nagaegg`: change `\"Portrait\": \"naga\"` to `\"Portrait\": \"naga-egg\"`.")
     elif n == 11:
         head("Portraits for mannequin or copied-file classes")
-        out.append(f"{n}. File `Assets/GridGame/Resources/Portraits/templar-04.png` (replaces a byte copy of templar-03; no JSON change)\n\n       {text}\n")
+        out.append(f"{n}. File `Assets/Convergence/Resources/Portraits/templar-04.png` (replaces a byte copy of templar-03; no JSON change)\n\n       {text}\n")
 fol.append("- Backdrops: add `\"Backgrounds\": \"drowned-arks\"` / `deep-shardfall` / `under-the-anchors` to themes `swamp2` / `desert2` / `cave2` in campaign.json, or name the files `swamp2-00.jpg` etc.")
 fol.append("- Bosses (3-9) and bounties (12-22): code or content change needed first (portrait override field); not covered here.")
 open(os.path.join(ROOT, "docs", "ART_BATCH.md"), "w", encoding="utf-8", newline="\n").write("\n".join(out + fol) + "\n")

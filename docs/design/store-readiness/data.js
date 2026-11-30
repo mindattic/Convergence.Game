@@ -128,7 +128,7 @@ window.StoreReadiness = {
       "area": "Android",
       "item": "Store icon 512x512",
       "status": "done",
-      "evidence": "`Assets/GridGame/AppIcon/app-icon-store-00.png` (512x512 PNG; Play accepts 32-bit with alpha)",
+      "evidence": "`Assets/Convergence/AppIcon/app-icon-store-00.png` (512x512 PNG; Play accepts 32-bit with alpha)",
       "gaps": [],
       "recheck": []
     },
@@ -203,7 +203,7 @@ window.StoreReadiness = {
       "area": "Android",
       "item": "Adaptive icon",
       "status": "done",
-      "evidence": "GG-T486 (closed): `ConvergenceBuild.ApplyAppIcons` fills every legacy, round and adaptive slot from `Assets/GridGame/AppIcon/`",
+      "evidence": "GG-T486 (closed): `ConvergenceBuild.ApplyAppIcons` fills every legacy, round and adaptive slot from `Assets/Convergence/AppIcon/`",
       "gaps": [],
       "recheck": []
     },
@@ -349,7 +349,7 @@ window.StoreReadiness = {
       "area": "iOS",
       "item": "App icon without alpha",
       "status": "missing",
-      "evidence": "`Assets/GridGame/AppIcon/app-icon-00.png` is 1024x1024 RGBA and is the default icon for iOS (`ApplyAppIcons`); the App Store rejects a marketing icon with alpha",
+      "evidence": "`Assets/Convergence/AppIcon/app-icon-00.png` is 1024x1024 RGBA and is the default icon for iOS (`ApplyAppIcons`); the App Store rejects a marketing icon with alpha",
       "gaps": [
         "GG-T1533"
       ],
@@ -605,7 +605,7 @@ window.StoreReadiness = {
       "area": "Shared",
       "item": "Stale `Editor/GaidenBuild.cs` duplicate",
       "status": "missing",
-      "evidence": "`Assets/GridGame/Editor/GaidenBuild.cs` still exists beside `ConvergenceBuild.cs` (a second AssetPostprocessor and Prose pre-build hook)",
+      "evidence": "`Assets/Convergence/Editor/GaidenBuild.cs` still exists beside `ConvergenceBuild.cs` (a second AssetPostprocessor and Prose pre-build hook)",
       "gaps": [
         "GG-T1511"
       ],

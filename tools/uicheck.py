@@ -23,9 +23,9 @@ atexit.register(h._quit_launched)  # GG-T1227: harness registers this only under
 
 results = []
 CAMPAIGN = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                                       "Assets", "GridGame", "Resources", "Content", "campaign.json"), encoding="utf-8"))
+                                       "Assets", "Convergence", "Resources", "Content", "campaign.json"), encoding="utf-8"))
 DIALOGUES = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                                        "Assets", "GridGame", "Resources", "Content", "dialogues.json"), encoding="utf-8"))
+                                        "Assets", "Convergence", "Resources", "Content", "dialogues.json"), encoding="utf-8"))
 
 
 def check(name, ok, detail=""):

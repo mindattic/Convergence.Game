@@ -1,20 +1,20 @@
 {
  "long": [
-  "Assets/GridGame/App/Battle/BoardView.cs",
-  "Assets/GridGame/App/UI/Ui.cs",
-  "Assets/GridGame/Core/Battle/BattleRunner.cs",
-  "Assets/GridGame/Core/Bot/HeroBot.cs"
+  "Assets/Convergence/App/Battle/BoardView.cs",
+  "Assets/Convergence/App/UI/Ui.cs",
+  "Assets/Convergence/Core/Battle/BattleRunner.cs",
+  "Assets/Convergence/Core/Bot/HeroBot.cs"
  ],
  "shared": {
-  "Assets/GridGame/App/Screens/AboutScreen.cs": [
+  "Assets/Convergence/App/Screens/AboutScreen.cs": [
    "AboutScreen",
    "ThirdPartyNoticesScreen"
   ],
-  "Assets/GridGame/App/Screens/DialogueScreen.cs": [
+  "Assets/Convergence/App/Screens/DialogueScreen.cs": [
    "DialogueScreen",
    "TalkScreen"
   ],
-  "Assets/GridGame/App/Screens/HeroScreen.cs": [
+  "Assets/Convergence/App/Screens/HeroScreen.cs": [
    "AbilitiesScreen",
    "EquipScreen",
    "HeroScreen",
@@ -22,11 +22,11 @@
    "SkillTreeScreen",
    "StatusScreen"
   ],
-  "Assets/GridGame/App/Screens/MercenaryScreens.cs": [
+  "Assets/Convergence/App/Screens/MercenaryScreens.cs": [
    "MercenaryRenewalScreen",
    "MercenaryScreen"
   ],
-  "Assets/GridGame/App/Screens/ProfileScreens.cs": [
+  "Assets/Convergence/App/Screens/ProfileScreens.cs": [
    "ProfileNameScreen",
    "ProfileSelectScreen",
    "SaveExportScreen",

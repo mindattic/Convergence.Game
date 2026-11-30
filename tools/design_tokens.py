@@ -13,9 +13,9 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-USS = os.path.join(ROOT, "Assets", "GridGame", "Resources", "UI", "Theme.uss")
-TOKENS = os.path.join(ROOT, "Assets", "GridGame", "App", "UI", "Tokens.cs")
-GAMEAPP = os.path.join(ROOT, "Assets", "GridGame", "App", "Boot", "GameApp.cs")
+USS = os.path.join(ROOT, "Assets", "Convergence", "Resources", "UI", "Theme.uss")
+TOKENS = os.path.join(ROOT, "Assets", "Convergence", "App", "UI", "Tokens.cs")
+GAMEAPP = os.path.join(ROOT, "Assets", "Convergence", "App", "Boot", "GameApp.cs")
 DEVICES = os.path.join(ROOT, "tools", "devices.json")
 OUT = os.path.join(ROOT, "docs", "design", "design-system", "tokens.js")
 

@@ -1,5 +1,5 @@
 """Art gap report (GG-T752; was docs/ART_GAPS.md Appendix A). Read-only: it loads the content JSON and lists the art
-folders under Assets/GridGame/Resources, then applies the lookups and fallbacks the game uses at runtime, with every
+folders under Assets/Convergence/Resources, then applies the lookups and fallbacks the game uses at runtime, with every
 file name resolved through tools/asset_names.py (the hyphenated -00 layout, GG-T561):
 
   Portrait      Portraits/<ClassDef.PortraitFile>   (Portrait / MalePortrait / PortraitVariant)  else the mannequin
@@ -50,7 +50,7 @@ def strings(x):
 
 class Res:
     def __init__(self, root):
-        self.res = os.path.join(root, "Assets", "GridGame", "Resources")
+        self.res = os.path.join(root, "Assets", "Convergence", "Resources")
         self.content = os.path.join(self.res, "Content")
         self._files = {}
 

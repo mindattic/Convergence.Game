@@ -28,7 +28,7 @@ window.SLICE = {
           proof: ["play:prologue-vault", "play:prologue-ambush", "play:prologue-bridge-skirmish"], landed: ["GG-T1958", "GG-T1959", "GG-T1960", "GG-T1961", "GG-T2075", "GG-T2138"], open: [],
           note: "campaign.json Prologue replaces Tutorial for new games, in this order: prologue-vault, prologue-ambush, prologue-bridge-skirmish, prologue-bridge-a, prologue-bridge-b, prologue-ward. The three drills stay under Play a drill." },
         { what: "Prologue conversations and barks", beat: "every beat", status: "built",
-          proof: ["file:Assets/GridGame/Resources/Content/dialogues.json"], landed: ["GG-T2066", "GG-T2067"], open: ["GG-T2068", "GG-T1748"],
+          proof: ["file:Assets/Convergence/Resources/Content/dialogues.json"], landed: ["GG-T2066", "GG-T2067"], open: ["GG-T2068", "GG-T1748"],
           note: "14 conversations and barks compiled from Data/Dialogue. The owner still has to publish the Prose texts (GG-T2068)." },
         { what: "The onboarding steps that string the beats together and resume them", beat: "Wake to Waystone", status: "missing",
           proof: [], landed: [], open: ["GG-T2077", "GG-T1746", "GG-T2083"],

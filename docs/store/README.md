@@ -7,8 +7,8 @@ consoles (GG-T1530). The feature graphic and icons carry no title text, so they 
 | Asset | Store | Spec | File | Made by |
 |---|---|---|---|---|
 | Feature graphic | Google Play | 1024x500, 24-bit PNG, no alpha | `feature-graphic-1024x500.png` | `python tools/store_feature_graphic.py` |
-| Hi-res icon | Google Play | 512x512, 32-bit PNG | `Assets/GridGame/AppIcon/app-icon-store-00.png` | `GridGame.Studio/tools/make_app_icon.py` (GG-T486) |
-| App icon | App Store | 1024x1024, PNG, no alpha | `Assets/GridGame/AppIcon/app-icon-00.png` | `GridGame.Studio/tools/make_app_icon.py` (GG-T486) |
+| Hi-res icon | Google Play | 512x512, 32-bit PNG | `Assets/Convergence/AppIcon/app-icon-store-00.png` | `GridGame.Studio/tools/make_app_icon.py` (GG-T486) |
+| App icon | App Store | 1024x1024, PNG, no alpha | `Assets/Convergence/AppIcon/app-icon-00.png` | `GridGame.Studio/tools/make_app_icon.py` (GG-T486) |
 | Phone screenshots | Google Play | 1080x1920 (9:16), 8 shots | `screenshots/1080x1920/` | automation harness, `screenshot super=2` |
 | Phone screenshots | App Store, 6.5-inch | 1284x2778, 8 shots | `screenshots/1284x2778/` | automation harness, `screenshot super=2` |
 | Phone screenshots | App Store, 6.9-inch | 1320x2868 | not made yet (GG-T1522) | automation harness |
@@ -19,8 +19,8 @@ consoles (GG-T1530). The feature graphic and icons carry no title text, so they 
 ## Feature graphic
 
 `tools/store_feature_graphic.py` builds it from art the game already ships: a 500 px band of a battle backdrop
-(`Assets/GridGame/Resources/Backgrounds`, default `shardfall-01.jpg`, the orange world with the horn spires) and five
-full-body hero portraits (`Assets/GridGame/Resources/Portraits`) stood in a line, the centre one largest and the
+(`Assets/Convergence/Resources/Backgrounds`, default `shardfall-01.jpg`, the orange world with the horn spires) and five
+full-body hero portraits (`Assets/Convergence/Resources/Portraits`) stood in a line, the centre one largest and the
 flanks smaller and dimmer, each over a soft shadow, with the bottom of the backdrop faded dark. There is no text on it:
 Play shows the app name next to the graphic, and a baked-in title would go stale with the rename.
 

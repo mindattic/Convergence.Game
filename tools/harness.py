@@ -398,7 +398,7 @@ def vfxsheet(run="vfxsheet", limit=0, extra=(), frames=48, every=4):
     of each, and composes artifacts/<run>/strips/<ability>.png plus one grid per element in artifacts/<run>/ (a row per
     ability), so 'same element = same family look, different elements = distinguishable' can be judged at a glance."""
     from PIL import Image
-    content = os.path.join(ROOT, "Assets", "GridGame", "Resources", "Content")
+    content = os.path.join(ROOT, "Assets", "Convergence", "Resources", "Content")
     abilities = [a for a in json.load(open(os.path.join(content, "abilities.json"), encoding="utf-8"))
                  if a.get("Kind") != "Passive"]
     if limit:
@@ -462,7 +462,7 @@ def vfxprefabs(run="vfxprefabs", ids=None, extra=(), frames=36, every=3):
     fixed-step strip of each, and composes artifacts/<run>/prefabs.png (a row per effect, its id burned in) so sizes
     and looks can be normalized by eye."""
     from PIL import Image, ImageDraw
-    effects = json.load(open(os.path.join(ROOT, "Assets", "GridGame", "Resources", "Content", "vfx.json"), encoding="utf-8"))["Effects"]
+    effects = json.load(open(os.path.join(ROOT, "Assets", "Convergence", "Resources", "Content", "vfx.json"), encoding="utf-8"))["Effects"]
     if ids:
         effects = [e for e in effects if e["Id"] in ids]
     launch(run, extra=extra, fresh=True)
@@ -1468,7 +1468,7 @@ def _to_camp(timeout=90):
 
 def drill_lessons(stage):
     """The lesson ids a drill stage teaches, in order (Content/stages.json `Lessons`)."""
-    with open(os.path.join(ROOT, "Assets", "GridGame", "Resources", "Content", "stages.json"), encoding="utf-8") as fh:
+    with open(os.path.join(ROOT, "Assets", "Convergence", "Resources", "Content", "stages.json"), encoding="utf-8") as fh:
         stages = json.load(fh)
     return tuple(l["Id"] for s in stages if s["Id"] == stage for l in s.get("Lessons") or ())
 
@@ -1704,7 +1704,7 @@ def coachskip(run="coachskip", capture=True):
 
 def _tutorial_stages():
     """campaign.json's Tutorial list (the drill stage ids, in order)."""
-    with open(os.path.join(ROOT, "Assets", "GridGame", "Resources", "Content", "campaign.json"), encoding="utf-8") as fh:
+    with open(os.path.join(ROOT, "Assets", "Convergence", "Resources", "Content", "campaign.json"), encoding="utf-8") as fh:
         return list(json.load(fh).get("Tutorial") or ())
 
 
@@ -2678,7 +2678,7 @@ def _drain_story(seen, tag, limit=30):
 _ANNOUNCE = ("wandering", "ignores", "rises", "joins the fight")
 
 
-_TEXT_DIR = os.path.join(ROOT, "Assets", "GridGame", "Resources", "Content", "Text")
+_TEXT_DIR = os.path.join(ROOT, "Assets", "Convergence", "Resources", "Content", "Text")
 _prose_texts = None
 
 

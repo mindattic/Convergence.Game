@@ -16,8 +16,8 @@ namespace Convergence.EditorTools
     /// </summary>
     public static class VfxImport
     {
-        private const string PrefabDir = "Assets/GridGame/Resources/Vfx";
-        private const string LibDir = "Assets/GridGame/Vfx";
+        private const string PrefabDir = "Assets/Convergence/Resources/Vfx";
+        private const string LibDir = "Assets/Convergence/Vfx";
 
         [MenuItem("GridGame/Prepare Effect Prefabs")]
         public static void Prepare()

@@ -8,7 +8,7 @@ window.DS = {
     review: "../ux-review/REVIEW.md",
     copy: { label: "Copy guide (GG-T2045)", md: "../../COPY_STYLE.md", page: "../copy-style/index.html" },
     icons: { label: "Icon style (GG-T2046)", md: "../../ICONS.md", page: "../icon-set/index.html" },
-    thumb: "../../../Assets/GridGame/Resources/Thumbs/knight-female-00.png"
+    thumb: "../../../Assets/Convergence/Resources/Thumbs/knight-female-00.png"
   },
 
   rules: [

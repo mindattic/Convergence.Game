@@ -59,7 +59,7 @@ Every palette in `tools/icons.json` stays. GG-T2050 adds three for chrome:
 ## What GG-T2050 has to change in the pipeline
 
 - `make_icons.py` still writes to `Assets/Gaiden/Resources` (its `RES`), a path from before the rename. Point it at
-  `Assets/GridGame/Resources`.
+  `Assets/Convergence/Resources`.
 - Add a manifest group for the kit icons (say `kit`, written to `Resources/KitIcons/<id>-00.png` and loaded by an
   `Art.KitIcon(id)`). It covers every row below that is not already a status, ability, item or pickup icon.
 - Add two options. `rot<deg>` rotates the source (the recipe already takes `rot`): Back is `plain-arrow` turned 90
@@ -417,7 +417,7 @@ Every `RowKind` that draws a code emblem today, and the inventory row whose icon
 
 ### Unicode glyph icons to migrate
 
-| Glyph | Used for | Where (Assets/GridGame/App, Meta) | Becomes |
+| Glyph | Used for | Where (Assets/Convergence/App, Meta) | Becomes |
 |---|---|---|---|
 | ★ U+2605 | Masterwork prefix; defeat feed line | LuckyCraftUi.cs 48, 101; BattleScreen.Playback.cs 921 | currency/Masterwork; battle/Defeated |
 | ✦ U+2726 | enchant / armor passive; support feed line; other item | BattleScreen.Playback.cs 693 | itemcat/Enchanted; battle/Support |

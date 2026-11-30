@@ -212,7 +212,7 @@ def audio(tally):
         for f in rep[kind]["files"]:
             tally.one(rule, f["ok"], {"screen": "audio", "subject": f["file"],
                                       "detail": f"{f['lufs']} LUFS, {f['dbtp']} dBTP (target {rep[kind]['target']})"})
-    app = os.path.join(ROOT, "Assets", "GridGame", "App")
+    app = os.path.join(ROOT, "Assets", "Convergence", "App")
 
     def src(rel):
         p = os.path.join(app, rel)
@@ -252,7 +252,7 @@ def uicheck():
 
 def campaign_order():
     try:
-        camp = json.load(open(os.path.join(ROOT, "Assets", "GridGame", "Resources", "Content", "campaign.json"), encoding="utf-8"))
+        camp = json.load(open(os.path.join(ROOT, "Assets", "Convergence", "Resources", "Content", "campaign.json"), encoding="utf-8"))
         return [sid for t in camp["Themes"] for sid in t["Stages"]]
     except Exception:
         return []

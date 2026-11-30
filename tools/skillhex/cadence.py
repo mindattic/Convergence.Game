@@ -23,7 +23,7 @@ import os
 import sys
 
 REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-CONTENT = os.path.join(REPO, 'Assets', 'GridGame', 'Resources', 'Content')
+CONTENT = os.path.join(REPO, 'Assets', 'Convergence', 'Resources', 'Content')
 DEFAULT_HEX = os.path.join(CONTENT, 'skillhex.json')
 DEFAULT_OUT = os.path.join(REPO, 'docs', 'design', 'ability-cadence')
 DIRS = [(1, 0), (0, 1), (-1, 1), (-1, 0), (0, -1), (1, -1)]

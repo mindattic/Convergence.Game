@@ -1,4 +1,4 @@
-"""Write docs/design/skill-hexagon/skillhex.js from Assets/GridGame/Resources/Content/skillhex.json.
+"""Write docs/design/skill-hexagon/skillhex.js from Assets/Convergence/Resources/Content/skillhex.json.
 
 skillhex.json (in the game content folder) is the single source of truth for the skill hexagon board. The page draws it from
 skillhex.js (`window.SKILLHEX = <json>;`) so it still opens from file:// with no fetch.
@@ -11,7 +11,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 PAGE = REPO / "docs" / "design" / "skill-hexagon"
-SRC = REPO / "Assets" / "GridGame" / "Resources" / "Content" / "skillhex.json"
+SRC = REPO / "Assets" / "Convergence" / "Resources" / "Content" / "skillhex.json"
 OUT = PAGE / "skillhex.js"
 
 

@@ -1,8 +1,8 @@
 """Composes the Google Play feature graphic (GG-T1521).
 
 Play wants a 1024x500 JPEG or 24-bit PNG with no alpha. This builds it from art the game already ships: a 1536x3072
-battle backdrop from Assets/GridGame/Resources/Backgrounds, scaled to 1024 wide with a 500 px band cut out of it, and
-a line of full-body hero portraits from Assets/GridGame/Resources/Portraits stood in front, the centre one largest and
+battle backdrop from Assets/Convergence/Resources/Backgrounds, scaled to 1024 wide with a 500 px band cut out of it, and
+a line of full-body hero portraits from Assets/Convergence/Resources/Portraits stood in front, the centre one largest and
 the flanks stepping back (smaller, dimmer). No title text or logo goes on it, so it stays valid whatever name GG-T573
 picks; Play draws the app name beside the graphic itself.
 
@@ -21,7 +21,7 @@ from pathlib import Path
 from PIL import Image, ImageEnhance, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
-RES = ROOT / "Assets" / "GridGame" / "Resources"
+RES = ROOT / "Assets" / "Convergence" / "Resources"
 OUT = ROOT / "docs" / "store" / "feature-graphic-1024x500.png"
 W, H = 1024, 500
 

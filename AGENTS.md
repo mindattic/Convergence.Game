@@ -4,15 +4,16 @@ Read the shared protocol at ..\mindattic-agent-standard\AGENTS.md, then this fil
 
 ## What this is
 Convergence: Fall of Somnolith, the first Convergence game ("GridGame" was the codename, retired by
-epic GG-T2198; `Assets/GridGame/`, the repo name and the GG ticket prefix are unchanged).
+epic GG-T2198; the game lives in `Assets/Convergence/`, moved from `Assets/GridGame/` by GG-T2257; the repo name and
+the GG ticket prefix are unchanged).
 A clean rebuild of GridGame2026 (Terra Battle pincer combat + Grandia II timeline + FF-style camp).
 D:\Projects\MindAttic\GridGame2026 is the frozen design reference — read it, never edit it.
 
 ## Laws (do not break)
-1. **Core is pure C#.** `Assets/GridGame/Core` and `Assets/GridGame/Meta` have `noEngineReferences`; no `UnityEngine`.
+1. **Core is pure C#.** `Assets/Convergence/Core` and `Assets/Convergence/Meta` have `noEngineReferences`; no `UnityEngine`.
    The battle changes only through `BattleEngine.Apply(command) → events`. Presentation never mutates state.
 2. **Content is data.** Classes, abilities, buffs, items, recipes, drops, stages, campaign live in
-   `Assets/GridGame/Resources/Content/*.json` and must pass `ContentLoader.Validate`.
+   `Assets/Convergence/Resources/Content/*.json` and must pass `ContentLoader.Validate`.
 3. **No editor work.** One empty scene; `GameApp` builds everything in code (UI Toolkit + `Theme.uss`).
    No prefabs, no Inspector wiring, never ask the owner to click around in the Unity Editor.
 4. **Done = verified by play, not asserted.** Before claiming anything works:
@@ -48,7 +49,7 @@ open and adds a screenshot to a preview set. Say in one line what was set up. On
 - Presets (`tools/scenarios/*.json`): `overworld`, `first-boss`, `final-boss`, `camp-midgame`, `summon`, `caravan`,
   `skill-hex`, `potion-equipped` (a Healing Potion on the Knight's bar: Abilities > Consumables in battle), `potion-equipped-open-at-consumables` (the same, landed with that sheet open), and per region `<theme>-start` / `<theme>-boss` (greenvalley, lanternroad, desert, swamp, cave, still,
   cityruins, cathedral, bloom, greenvalley2, cityruins2, swamp2, desert2, cave2, morrowsshadow).
-- Spec fields (`Assets/GridGame/App/Dev/Scenario.cs`): `target` (first-boss, boss:N, boss:<class>, final-boss,
+- Spec fields (`Assets/Convergence/App/Dev/Scenario.cs`): `target` (first-boss, boss:N, boss:<class>, final-boss,
   stage:<id>, region:<theme>, screen:<id>, overworld), `party`, `level`, `progress`, `gear`, `caravan`, `gold`, `food`,
   `onTheRoad`, `carriedOrbs`, `allFeatures`, `consumables` (class → item → count, on the bar), `settings`, `fullStage`,
   `realLaunch`, `open` (a state opened on the landed screen with no taps: `abilities:consumables`,

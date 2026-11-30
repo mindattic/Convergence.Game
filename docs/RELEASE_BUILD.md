@@ -1,7 +1,7 @@
 # Release builds (GG-T478, GG-T479)
 
 How to produce the store builds. Everything runs from the command line through `tools/build.ps1`, which drives Unity
-in batchmode through `Assets/GridGame/Editor/ConvergenceBuild.cs`. The Unity Editor must be closed while it runs.
+in batchmode through `Assets/Convergence/Editor/ConvergenceBuild.cs`. The Unity Editor must be closed while it runs.
 What still stands between these builds and the stores: [release/StoreReadiness.md](release/StoreReadiness.md).
 
 | Command | Output | What it is |
@@ -84,7 +84,7 @@ $t = "C:\Program Files\Unity\Hub\Editor\6000.4.3f1\Editor\Data\PlaybackEngines\A
 ```
 
 The first bundle (2026-11-20) was 547 MB (545 MB download): Unity's automatic Android format had left the 81 JPEG
-backdrops as raw RGB24, 13.5 MB each. `GridGameImport` (`Assets/GridGame/Editor/ConvergenceBuild.cs`) now gives Android its own
+backdrops as raw RGB24, 13.5 MB each. `GridGameImport` (`Assets/Convergence/Editor/ConvergenceBuild.cs`) now gives Android its own
 explicit settings, and Standalone/iOS/WebGL keep the defaults:
 
 | Asset (Android only) | Setting | Compressed in the bundle |
@@ -112,9 +112,9 @@ Changing the import rules: bump `GridGameImport.GetVersion()` so Unity re-import
 once and commit the rewritten `.meta` files (they record the Android override) with the rule change.
 
 **System splash (GG-T1519).** Android 12+ shows its own splash on every cold start (Unity's splash is off). Every
-Android build runs `GridGameAndroidSplash` (`Assets/GridGame/Editor/GridGameAndroidSplash.cs`), which calls
+Android build runs `GridGameAndroidSplash` (`Assets/Convergence/Editor/GridGameAndroidSplash.cs`), which calls
 `ConvergenceBuild.ApplyAndroidSplash` on the generated `unityLibrary`: it copies
-`Assets/GridGame/AppIcon/app-icon-adaptive-fore-432-00.png` to `res/drawable-nodpi/gg_splash_icon.png`, points
+`Assets/Convergence/AppIcon/app-icon-adaptive-fore-432-00.png` to `res/drawable-nodpi/gg_splash_icon.png`, points
 `windowSplashScreenAnimatedIcon` in `res/values-v31/styles.xml` at it, and writes the Player splash background
 colour (`m_SplashScreenBackgroundColor`, #1F1F20, the in-game boot colour) into `staticSplashScreenBackgroundColor`
 in `res/values/colors.xml`. Nothing is set in the Editor; a missing file or item only logs a warning in the build log.

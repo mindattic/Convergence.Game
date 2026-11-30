@@ -5,14 +5,14 @@ using Convergence.Core.Content;
 using Newtonsoft.Json;
 
 // dotnet run --project tools/world_check -- <draft.json> [<draft.json> ...]
-// Loads Assets/GridGame/Resources/Content, merges every draft's regions into one world and prints WorldContent.Validate's
+// Loads Assets/Convergence/Resources/Content, merges every draft's regions into one world and prints WorldContent.Validate's
 // problems. Exit 0 only when every draft deserializes and nothing is reported.
 static class Program
 {
     static int Main(string[] args)
     {
         if (args.Length == 0) { Console.Error.WriteLine("usage: world_check <draft.json> [<draft.json> ...]"); return 2; }
-        string content = Path.Combine(RepoRoot(), "Assets", "GridGame", "Resources", "Content");
+        string content = Path.Combine(RepoRoot(), "Assets", "Convergence", "Resources", "Content");
         var db = ContentLoader.Load(name =>
         {
             var f = Path.Combine(content, name + ".json");
@@ -40,7 +40,7 @@ static class Program
     static string RepoRoot()
     {
         for (var d = new DirectoryInfo(AppContext.BaseDirectory); d != null; d = d.Parent)
-            if (Directory.Exists(Path.Combine(d.FullName, "Assets", "GridGame"))) return d.FullName;
-        throw new DirectoryNotFoundException("no Assets/GridGame above " + AppContext.BaseDirectory);
+            if (Directory.Exists(Path.Combine(d.FullName, "Assets", "Convergence"))) return d.FullName;
+        throw new DirectoryNotFoundException("no Assets/Convergence above " + AppContext.BaseDirectory);
     }
 }

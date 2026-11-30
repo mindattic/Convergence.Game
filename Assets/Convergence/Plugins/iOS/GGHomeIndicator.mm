@@ -1,4 +1,4 @@
-// Home indicator auto-hide per screen (GG-T2121). The C# side is Assets/GridGame/App/Boot/HomeIndicator.cs, which
+// Home indicator auto-hide per screen (GG-T2121). The C# side is Assets/Convergence/App/Boot/HomeIndicator.cs, which
 // asks for it hidden in battle and shown everywhere else. Unity's root view controller answers
 // prefersHomeIndicatorAutoHidden from the player-wide PlayerSettings.iOS.hideHomeButton, so this file replaces that
 // method on the root controller's class with one that returns the flag set here, then asks UIKit to re-read it.

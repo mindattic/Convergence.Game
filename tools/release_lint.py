@@ -4,7 +4,7 @@ tools/polish_lint.py (a table by default, --json for machines). Report only, nev
     python tools/release_lint.py            # table
     python tools/release_lint.py --json     # machine-readable
 
-Checks, over Assets/GridGame/Resources/Content/*.json (+ Content/Text/*.json) and the App UI string literals
+Checks, over Assets/Convergence/Resources/Content/*.json (+ Content/Text/*.json) and the App UI string literals
 (App/Automation is skipped, as polish_lint does):
   lorem            lorem ipsum text
   placeholder      TODO / TBD / FIXME / placeholder / dummy / test text in a player-visible string
@@ -27,9 +27,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import asset_names  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RES = os.path.join(ROOT, "Assets", "GridGame", "Resources")
+RES = os.path.join(ROOT, "Assets", "Convergence", "Resources")
 CONTENT = os.path.join(RES, "Content")
-APP = os.path.join(ROOT, "Assets", "GridGame", "App")
+APP = os.path.join(ROOT, "Assets", "Convergence", "App")
 SKIP_DIRS = {os.path.join(APP, "Automation")}  # dev-only tooling, never shipped
 
 LOREM = re.compile(r"\blorem ipsum\b|\bdolor sit amet\b|\bconsectetur adipiscing\b", re.I)
@@ -103,7 +103,7 @@ def scan_test_stages(findings, contents):
             if s in test_ids:
                 reach[s].add(f"{name}:{where}")
     for sid, where in sorted(reach.items()):
-        findings.append(("test-stage", "Assets/GridGame/Resources/Content/stages.json", sid, "reached from " + sorted(where)[0]))
+        findings.append(("test-stage", "Assets/Convergence/Resources/Content/stages.json", sid, "reached from " + sorted(where)[0]))
 
 
 def exists(folder, f):

@@ -15,7 +15,7 @@ plus the party's level against the stage's recommended level. Usage:
                                  [--detail-wave 3] [--content DIR]
 
 RUN_DIR is an artifacts/polish/<stamp> folder (records/<source>/<source>_<stage>_<n>.json). --content defaults to
-Assets/GridGame/Resources/Content; pass an override dir's parent when a run used GAIDEN_CONTENT_OVERRIDE_DIR (files
+Assets/Convergence/Resources/Content; pass an override dir's parent when a run used GAIDEN_CONTENT_OVERRIDE_DIR (files
 missing there fall back to the default).
 """
 import argparse
@@ -25,7 +25,7 @@ import json
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CONTENT = os.path.join(ROOT, "Assets", "GridGame", "Resources", "Content")
+CONTENT = os.path.join(ROOT, "Assets", "Convergence", "Resources", "Content")
 NOISE_BUFFS = {"protection"}  # the hero Shield/guard stance, applied to the whole party every guard turn
 
 

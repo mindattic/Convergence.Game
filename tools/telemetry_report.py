@@ -35,7 +35,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP = "GridGame"
-CONTENT = os.path.join(ROOT, "Assets", "GridGame", "Resources", "Content")
+CONTENT = os.path.join(ROOT, "Assets", "Convergence", "Resources", "Content")
 BASIC_KEYS = {"attack", "support-attack", "other", "shatter"}
 WIN = "victory"
 STALL_OUTCOMES = {"stalled", "unrecorded", "crash", "stall", "hang"}

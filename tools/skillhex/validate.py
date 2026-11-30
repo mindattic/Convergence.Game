@@ -5,10 +5,10 @@ Usage:
     python tools/skillhex/validate.py [SKILLHEX] [--abilities PATH] [--classes PATH] [--schema PATH]
 
 Defaults are relative to the repo root:
-    SKILLHEX     Assets/GridGame/Resources/Content/skillhex.json
+    SKILLHEX     Assets/Convergence/Resources/Content/skillhex.json
     --schema     docs/design/skill-hexagon/skillhex.schema.json
-    --abilities  Assets/GridGame/Resources/Content/abilities.json
-    --classes    Assets/GridGame/Resources/Content/classes.json
+    --abilities  Assets/Convergence/Resources/Content/abilities.json
+    --classes    Assets/Convergence/Resources/Content/classes.json
 
 Checks (see docs/design/skill-hexagon/PLAN.md):
     - schema (only when the jsonschema package is installed; otherwise a warning)
@@ -34,7 +34,7 @@ import sys
 from collections import Counter, defaultdict
 
 REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-CONTENT = os.path.join(REPO, 'Assets', 'GridGame', 'Resources', 'Content')
+CONTENT = os.path.join(REPO, 'Assets', 'Convergence', 'Resources', 'Content')
 DEFAULT_HEX = os.path.join(CONTENT, 'skillhex.json')
 DEFAULT_SCHEMA = os.path.join(REPO, 'docs', 'design', 'skill-hexagon', 'skillhex.schema.json')
 STAT_IDS = ['VIT', 'STR', 'AGI', 'SPD', 'WIS', 'INT']

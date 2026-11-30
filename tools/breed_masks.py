@@ -24,8 +24,8 @@ from scipy import ndimage
 from scipy.cluster.vq import kmeans2
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PORTRAITS = os.path.join(ROOT, "Assets", "GridGame", "Resources", "Portraits")
-BREEDS = os.path.join(ROOT, "Assets", "GridGame", "Resources", "Content", "breeds.json")
+PORTRAITS = os.path.join(ROOT, "Assets", "Convergence", "Resources", "Portraits")
+BREEDS = os.path.join(ROOT, "Assets", "Convergence", "Resources", "Content", "breeds.json")
 
 
 # ---- colour ------------------------------------------------------------------------------------------------------

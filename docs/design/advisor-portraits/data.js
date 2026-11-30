@@ -1,7 +1,7 @@
 /* Advisor portrait data (GG-T2234): the twin of docs/ART_GAPS.md section 1.6. Change both together. */
 window.PORTRAIT_DATA = {
   suffix: "full body character concept art, standing three-quarter view, painterly anime style, loose ink linework, soft flat shading, muted palette, isolated on plain off-white background, no text, no frame --ar 1:1 --niji 5",
-  thumbs: "../../../Assets/GridGame/Resources/Thumbs/",
+  thumbs: "../../../Assets/Convergence/Resources/Thumbs/",
   cast: [
     {
       speaker: "merchant", stem: "nell-coppergate", name: "Nell Coppergate", role: "Merchant", tint: "#c9a24a",

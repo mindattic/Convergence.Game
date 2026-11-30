@@ -25,13 +25,13 @@ Today: 52 rows, 12 missing, 19 partial, 11 owner, 10 done.
 | A8 | Data safety form | **partial** | `docs/legal/play-data-safety.md` (GG-T472) predates Play Games sign-in, Saved Games cloud save and the Transfer code | GG-T1540, GG-T1529 | GG-T1289 |
 | A9 | Content rating (IARC) | **partial** | `docs/legal/age-ratings.md` answers exist; to be refreshed for what shipped, then entered by the owner | GG-T1540, GG-T1529 | GG-T1257, GG-T1270, GG-T1289 |
 | A10 | Target audience | **owner** | `docs/legal/privacy-policy.md` still asks the owner to confirm the target age group ('not directed at children under 13') | GG-T1541, GG-T1529 | - |
-| A11 | Store icon 512x512 | **done** | `Assets/GridGame/AppIcon/app-icon-store-00.png` (512x512 PNG; Play accepts 32-bit with alpha) | - | - |
+| A11 | Store icon 512x512 | **done** | `Assets/Convergence/AppIcon/app-icon-store-00.png` (512x512 PNG; Play accepts 32-bit with alpha) | - | - |
 | A12 | Feature graphic 1024x500 | **missing** | No feature graphic in the repo | GG-T1521 | - |
 | A13 | Phone screenshots | **partial** | `docs/store/screenshots/1080x1920/` (8 shots) predate the hub UX, front door and Summon slices | GG-T1522 | GG-T1258, GG-T1289 |
 | A14 | Listing copy (name, short and full description) | **partial** | `docs/STORE_LISTING.md` has the copy and measured limits; the name is chosen: Convergence: Fall of Somnolith (GG-T2195) | GG-T1523, GG-T573, GG-T1530 | GG-T1258, GG-T1270, GG-T1289 |
 | A15 | Internal and closed testing (12 testers x 14 days) | **owner** | Nothing uploaded yet; new personal developer accounts must run a closed test with 12+ opted-in testers for 14 days before applying for production | GG-T1526, GG-T1527, GG-T1123 | - |
 | A16 | Android 12+ system splash | **missing** | Unity's splash is off (`EnsureScene`: `SplashScreen.show = false`), so the OS shows its default splash on every cold start | GG-T1519 | - |
-| A17 | Adaptive icon | **done** | GG-T486 (closed): `ConvergenceBuild.ApplyAppIcons` fills every legacy, round and adaptive slot from `Assets/GridGame/AppIcon/` | - | - |
+| A17 | Adaptive icon | **done** | GG-T486 (closed): `ConvergenceBuild.ApplyAppIcons` fills every legacy, round and adaptive slot from `Assets/Convergence/AppIcon/` | - | - |
 | A18 | Upload from the command line | **missing** | Uploads are manual through Play Console | GG-T1514, GG-T1528 | - |
 | A19 | Production rollout | **owner** | Waits on A15 and production access | GG-T1531 | - |
 
@@ -49,7 +49,7 @@ Today: 52 rows, 12 missing, 19 partial, 11 owner, 10 done.
 | I8 | TestFlight | **owner** | No build uploaded yet | GG-T1538 | - |
 | I9 | Privacy manifest (PrivacyInfo.xcprivacy) | **missing** | No `.xcprivacy` under `Assets/`; Unity's engine manifest does not cover the game's code or `GGICloud.mm` | GG-T1532 | - |
 | I10 | Export compliance (ITSAppUsesNonExemptEncryption) | **missing** | Not set in the exported Info.plist, so App Store Connect asks on every upload | GG-T1532 | - |
-| I11 | App icon without alpha | **missing** | `Assets/GridGame/AppIcon/app-icon-00.png` is 1024x1024 RGBA and is the default icon for iOS (`ApplyAppIcons`); the App Store rejects a marketing icon with alpha | GG-T1533 | - |
+| I11 | App icon without alpha | **missing** | `Assets/Convergence/AppIcon/app-icon-00.png` is 1024x1024 RGBA and is the default icon for iOS (`ApplyAppIcons`); the App Store rejects a marketing icon with alpha | GG-T1533 | - |
 | I12 | Launch screen | **missing** | `ProjectSettings.asset` `iOSLaunchScreenType: 0` (Unity's default); nothing set from `BuildIOS` | GG-T1533 | - |
 | I13 | Review guidelines, incl. loot-box odds | **partial** | Odds shown before purchase for the Diamond summon (`Meta/DiamondSummon.cs` `Odds`, GG-T503 closed); no full guideline walk yet; the Summon slice must keep the odds disclosure | GG-T1534 | GG-T1289 |
 | I14 | Xcode project compiles, archives, passes processing | **owner** | `BuildIOS` exports `Build/iOS` from Windows; nothing has compiled it on a Mac yet | GG-T479, GG-T1128 | - |
@@ -74,7 +74,7 @@ Today: 52 rows, 12 missing, 19 partial, 11 owner, 10 done.
 | S12 | Versioning | **partial** | `version.txt` = `1` becomes `bundleVersion`; build numbers are the commit count (`ConvergenceBuild.AndroidVersionCode`, iOS `buildNumber`); no semantic version or release notes | GG-T1512 | - |
 | S13 | Release pipeline | **partial** | `tools/build.ps1` builds each platform; no one-command release with gates and no scripted upload | GG-T1513, GG-T1514 | - |
 | S14 | Support contact | **missing** | `docs/STORE_LISTING.md` 7b: support email, support URL and privacy contact are 'owner to supply'; no About section in Settings | GG-T1541, GG-T1542, GG-T1543 | GG-T1258 |
-| S15 | Stale `Editor/GaidenBuild.cs` duplicate | **missing** | `Assets/GridGame/Editor/GaidenBuild.cs` still exists beside `ConvergenceBuild.cs` (a second AssetPostprocessor and Prose pre-build hook) | GG-T1511 | - |
+| S15 | Stale `Editor/GaidenBuild.cs` duplicate | **missing** | `Assets/Convergence/Editor/GaidenBuild.cs` still exists beside `ConvergenceBuild.cs` (a second AssetPostprocessor and Prose pre-build hook) | GG-T1511 | - |
 | S16 | Game name | **owner** | Chosen: Convergence: Fall of Somnolith (GG-T2195); app name and docs say it (GG-T2249, GG-T2254); trademark search and package id (GG-T2239) remain | GG-T573 | - |
 | S17 | Story text published from Prose | **owner** | The slice's crawls, descriptions and barks wait for the owner's approval in Prose | GG-T1520 | GG-T1270 |
 

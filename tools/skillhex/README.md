@@ -1,6 +1,6 @@
 # tools/skillhex: the skill hexagon edit loop
 
-The skill hexagon board lives in one file, `Assets/GridGame/Resources/Content/skillhex.json`. The game
+The skill hexagon board lives in one file, `Assets/Convergence/Resources/Content/skillhex.json`. The game
 loads it, and the editor page at `docs/design/skill-hexagon/index.html` draws it from `skillhex.js`, a
 copy of the same JSON that `sync.py` writes so the page opens from `file://` without a fetch. The model
 is described in `docs/design/skill-hexagon/PLAN.md`, and the empty Open slots are listed in
@@ -18,7 +18,7 @@ is described in `docs/design/skill-hexagon/PLAN.md`, and the empty Open slots ar
    The Validation panel updates after every edit. *Undo edit* steps back one edit.
 2. **Save.** *Save* writes the board back in the file's one-line-per-entry layout, so diffs stay small.
    - From `file://` in Chrome or Edge, the first Save asks where to write. Choose
-     `Assets/GridGame/Resources/Content/skillhex.json`. Later saves write to the same file. Use *Open…*
+     `Assets/Convergence/Resources/Content/skillhex.json`. Later saves write to the same file. Use *Open…*
      to load the file first if you want Save to go straight back to it.
    - In browsers without the file picker, Save downloads `skillhex.json`. Move it over the content file.
    - In the claude.ai artifact viewer, downloads and file pickers are blocked. Use *Copy JSON* and paste

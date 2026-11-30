@@ -63,7 +63,7 @@ ffmpeg -ss IN -to OUT -i SESSION_Video.mp4 -an -vf "scale=1080:1920:force_origin
 # list shots in shots.txt as: file 'shot01.mp4' ... then
 ffmpeg -f concat -safe 0 -i shots.txt -c copy picture.mp4
 # music: trim to the downbeat, fade out the last 2 s
-ffmpeg -i Assets/GridGame/Resources/Audio/Music/lanterns-rising-00.ogg -ss MUSIC_IN -t 45 -af "afade=t=in:d=0.5,afade=t=out:st=43:d=2" music.m4a
+ffmpeg -i Assets/Convergence/Resources/Audio/Music/lanterns-rising-00.ogg -ss MUSIC_IN -t 45 -af "afade=t=in:d=0.5,afade=t=out:st=43:d=2" music.m4a
 ffmpeg -i picture.mp4 -i music.m4a -c:v copy -c:a aac -b:a 192k -shortest gridgame-trailer-45s.mp4
 ```
 

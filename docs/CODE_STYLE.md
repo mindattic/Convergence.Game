@@ -5,7 +5,7 @@ These rules keep files small enough that two agents working on different feature
 `python tools/polish_lint.py` table shows POL-S1 next to the other polish rules.
 
 ## Limits
-- **No .cs file over 1200 lines** (Assets/GridGame and Tests). Split by concern before you cross it, not after.
+- **No .cs file over 1200 lines** (Assets/Convergence and Tests). Split by concern before you cross it, not after.
 - **One screen per file.** A screen is any concrete `GameScreen` subclass (directly or through `HubPage` or
   `HeroScreen`). The file is named after the screen: `App/Screens/<Area>/<Name>Screen.cs`. Helpers only that screen
   uses (a row builder, a nested popup) live in the same file; helpers two screens share get their own file beside them.

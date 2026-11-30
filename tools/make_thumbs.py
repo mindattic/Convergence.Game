@@ -4,7 +4,7 @@ Owner 2026-11-23: "need to use thumbnails for every usage of an actor except whe
 used like in discussions; seeing a tiny version of a 1024x1024 character looks bad". A 1024 portrait shrunk to a 64 px
 tile with no mipmaps aliases, so every small use draws a purpose-made 256 px image instead.
 
-For each Assets/GridGame/Resources/Portraits/<name>.png this writes Assets/GridGame/Resources/Thumbs/<name>.png (and a
+For each Assets/Convergence/Resources/Portraits/<name>.png this writes Assets/Convergence/Resources/Thumbs/<name>.png (and a
 hand-written .meta) with the class's existing head framing baked in. The crop is exactly Ui.PortraitThumb's window: a
 square of side W/Zoom centred at (X*W, Y*H) (Y measured from the top), grown by MARGIN (10%) of that side on every side
 (GG-T1210: room for the handheld wobble), padded transparent where it runs off the canvas, downscaled premultiplied
@@ -37,7 +37,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import asset_names  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-RES = ROOT / "Assets" / "GridGame" / "Resources"
+RES = ROOT / "Assets" / "Convergence" / "Resources"
 PORTRAITS = RES / "Portraits"
 THUMBS = RES / "Thumbs"
 CLASSES = RES / "Content" / "classes.json"

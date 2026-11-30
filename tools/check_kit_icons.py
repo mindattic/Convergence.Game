@@ -5,7 +5,7 @@ listed in tools/kit_icon_baseline.json; fix one and drop its line there. New col
 import json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CONTENT = os.path.join(ROOT, "Assets", "GridGame", "Resources", "Content")
+CONTENT = os.path.join(ROOT, "Assets", "Convergence", "Resources", "Content")
 BASELINE = os.path.join(ROOT, "tools", "kit_icon_baseline.json")
 
 

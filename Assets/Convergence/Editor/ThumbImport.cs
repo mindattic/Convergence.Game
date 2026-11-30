@@ -12,7 +12,7 @@ namespace Convergence.EditorTools
     /// </summary>
     public sealed class ThumbImport : AssetPostprocessor
     {
-        public const string ThumbFolder = "Assets/GridGame/Resources/Thumbs/";
+        public const string ThumbFolder = "Assets/Convergence/Resources/Thumbs/";
 
         public override int GetPostprocessOrder() => 1;
         public override uint GetVersion() => 2;

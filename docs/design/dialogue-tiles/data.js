@@ -20,10 +20,10 @@ window.TILE_DATA = {
   // shows its station emblem in the tile (as §3.1 does for the full portrait); anyone else with no art has no tile.
   speakers: {
     commander:  { name: "Commander", commander: true },
-    aetherist:  { name: "Manasmith", art: "../../../Assets/GridGame/Resources/Thumbs/aetherist-00.png", tint: "#7590c8" },
+    aetherist:  { name: "Manasmith", art: "../../../Assets/Convergence/Resources/Thumbs/aetherist-00.png", tint: "#7590c8" },
     blacksmith: { name: "Blacksmith", emblem: "B", tint: "#9aa4b0" },
-    cleric:     { name: "Cleric", art: "../../../Assets/GridGame/Resources/Thumbs/cleric-female-00.png", tint: "#e8d28a" },
-    knight:     { name: "Knight", art: "../../../Assets/GridGame/Resources/Thumbs/knight-female-00.png", tint: "#78abff" },
+    cleric:     { name: "Cleric", art: "../../../Assets/Convergence/Resources/Thumbs/cleric-female-00.png", tint: "#e8d28a" },
+    knight:     { name: "Knight", art: "../../../Assets/Convergence/Resources/Thumbs/knight-female-00.png", tint: "#78abff" },
     stranger:   { name: "Stranger", tint: "#a4a3bc" }
   },
 

@@ -17,7 +17,7 @@ with zero hits passes): POL-K1 a screen draws its own page title ("title"/"h1" t
 Ui.Header; POL-K2 a raw Ui.Window instead of a kit role (Panel, ListPanel, DetailPanel, Footer); POL-K3 a tappable
 (Ui.Button, Ui.MenuRow, new Button) with no KindIcon; POL-K4 an inline style.margin*/padding* set in a screen.
 
-POL-S1 (GG-T2024, docs/CODE_STYLE.md) scores each .cs file under Assets/GridGame and Tests: it fails when the file is
+POL-S1 (GG-T2024, docs/CODE_STYLE.md) scores each .cs file under Assets/Convergence and Tests: it fails when the file is
 over 1200 lines or declares two or more screens (concrete GameScreen subclasses). Offenders that predate the rule are
 listed in tools/size_baseline.json and pass; split one and drop its entry there. A shared file passes while its
 screens stay a subset of its baselined set.
@@ -29,8 +29,8 @@ import sys
 from collections import Counter, defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-APP = os.path.join(ROOT, "Assets", "GridGame", "App")
-USS = os.path.join(ROOT, "Assets", "GridGame", "Resources", "UI", "Theme.uss")
+APP = os.path.join(ROOT, "Assets", "Convergence", "App")
+USS = os.path.join(ROOT, "Assets", "Convergence", "Resources", "UI", "Theme.uss")
 TOKEN_FILES = {os.path.join(APP, "UI", "Tokens.cs")}
 PALETTE_FILES = {os.path.join(APP, "UI", "WindowThemes.cs")}  # theme definitions: color data, exempt from POL-B1 (GG-T1184)
 SKIP_DIRS = {os.path.join(APP, "Automation")}  # dev-only tooling, never shipped
@@ -226,7 +226,7 @@ def lint():
     return out
 
 
-CONTENT = os.path.join(ROOT, "Assets", "GridGame", "Resources", "Content")
+CONTENT = os.path.join(ROOT, "Assets", "Convergence", "Resources", "Content")
 VFX_FILES = [os.path.join(APP, "Battle", f) for f in
              ("BattleScreen.Fx.cs", "BattleScreen.Playback.cs", "BattleScreen.VfxLibrary.cs", "BattleScreen.VfxStyle.cs")]
 
@@ -235,7 +235,7 @@ def vfx_rules():
     """POL-E4: every element and status has a vfxstyle.json look, and the battle VFX code has no per-element or
     per-status switch of its own (GG-T253). POL-E5: three tiers that scale count, shake and hit-stop upward, read by the
     hit playback."""
-    core = os.path.join(ROOT, "Assets", "GridGame", "Core", "Content")
+    core = os.path.join(ROOT, "Assets", "Convergence", "Core", "Content")
     enum = next(m for d, _, fs in os.walk(core) for f in fs if f.endswith(".cs")
                 for m in [re.search(r"enum DamageType\s*\{([^}]*)\}", open(os.path.join(d, f), encoding="utf-8").read())] if m)
     elements = enum.group(1).replace(" ", "").split(",")
@@ -349,7 +349,7 @@ def kit_rules():
     return out
 
 
-SIZE_ROOTS = [os.path.join(ROOT, "Assets", "GridGame"), os.path.join(ROOT, "Tests")]
+SIZE_ROOTS = [os.path.join(ROOT, "Assets", "Convergence"), os.path.join(ROOT, "Tests")]
 SIZE_BASELINE = os.path.join(ROOT, "tools", "size_baseline.json")
 MAX_LINES = 1200
 CLASS_BASE = re.compile(r"^\s*((?:\w+\s+)*)class\s+(\w+)(?:<[^>{]*>)?\s*:\s*([\w.]+)", re.M)

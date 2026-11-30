@@ -75,7 +75,7 @@ Every key can be set in the region's palette entry. Writes
 
 tiles cuts the art into a grid of <= tile x tile pieces at its own resolution -- never upscaled; the last row and
 column keep whatever is left rather than padding or scaling. Meant for --out under Resources (e.g.
-Assets/GridGame/Resources/WorldMap/<region>), since these are the scroll tiles RegionDef.Art/Tiles load at runtime.
+Assets/Convergence/Resources/WorldMap/<region>), since these are the scroll tiles RegionDef.Art/Tiles load at runtime.
 Reassembles the pieces in memory and checks the result against the source pixel-for-pixel before reporting success,
 so a bad cut (gap, overlap, off-by-one) fails loudly instead of shipping. Writes
     <region>-tile-<row>-<col>.png       each piece, named by its position
@@ -1778,7 +1778,7 @@ def main(argv=None):
     c.add_argument("--region", required=True, help="region id, used to name the tiles and the manifest's Region")
     c.add_argument("--tile", type=int, required=True, help="tile size in px (RegionDef.Tiles); the art's own size, "
                                                             "never upscaled -- the last row/col keeps what's left")
-    c.add_argument("--out", help="output directory, e.g. Assets/GridGame/Resources/WorldMap/<region> (default: the "
+    c.add_argument("--out", help="output directory, e.g. Assets/Convergence/Resources/WorldMap/<region> (default: the "
                                  "image's directory)")
     c.set_defaults(func=cmd_tiles)
     args = p.parse_args(argv)

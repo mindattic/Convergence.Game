@@ -121,7 +121,7 @@ namespace Convergence.App.Automation
 #if UNITY_EDITOR
                         var battle = new LibraryBattle { Id = stage.Id, Region = region, Biome = biome, Kind = kind, Tier = tier, Stage = stage };
                         string fileName = q["file"] ?? id;
-                        var dir = Path.Combine(Application.dataPath, "GridGame/Resources/Content/battles", region);
+                        var dir = Path.Combine(Application.dataPath, "Convergence/Resources/Content/battles", region);
                         Directory.CreateDirectory(dir);
                         var filePath = Path.Combine(dir, $"{fileName}.json");
                         var battles = File.Exists(filePath)
@@ -131,7 +131,7 @@ namespace Convergence.App.Automation
                         battles.Add(battle);
                         File.WriteAllText(filePath, JsonConvert.SerializeObject(battles, Formatting.Indented, ContentLoader.Settings));
 
-                        var indexPath = Path.Combine(Application.dataPath, "GridGame/Resources/Content/battles/index.json");
+                        var indexPath = Path.Combine(Application.dataPath, "Convergence/Resources/Content/battles/index.json");
                         var entries = File.Exists(indexPath) ? JsonConvert.DeserializeObject<List<string>>(File.ReadAllText(indexPath)) ?? new List<string>() : new List<string>();
                         var entry = $"{region}/{fileName}";
                         if (!entries.Any(e => string.Equals(e, entry, StringComparison.OrdinalIgnoreCase)))
