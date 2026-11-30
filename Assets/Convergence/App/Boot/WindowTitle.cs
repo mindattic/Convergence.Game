@@ -8,7 +8,7 @@ namespace Convergence.App
 {
     /// <summary>
     /// GG-T2252: the Windows player's title bar shows <see cref="GameApp.Title"/>. Unity titles the window with productName,
-    /// which stays "GridGame" for now because on Windows it names the save folder, so the window is retitled at startup.
+    /// which is the short "Convergence" because on Windows it names the save folder, so the window is retitled at startup.
     /// Every other platform has no title bar to set, and this does nothing.
     /// </summary>
     public static class WindowTitle

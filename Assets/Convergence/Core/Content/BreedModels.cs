@@ -8,7 +8,7 @@ namespace Convergence.Core.Content
     /// A creature breed (GG-T1774, docs/research/sprite-recolor.md): the same drawing coloured another way, a Red, a Shadow
     /// or a rarer one, rolled by weight when a foe spawns. Looks only: Core stores the breed id on the unit
     /// (<see cref="Battle.Unit.Breed"/>) and never reads a colour; the App bakes the recolour (BreedArt, the
-    /// <c>GridGame/BreedRecolor</c> shader) through the art's region mask (<c>&lt;file&gt;-mask.png</c>: R body, G secondary,
+    /// <c>Hidden/Convergence/BreedRecolor</c> shader) through the art's region mask (<c>&lt;file&gt;-mask.png</c>: R body, G secondary,
     /// B keep-as-is). Content/breeds.json, in file order.
     /// </summary>
     public sealed class BreedDef

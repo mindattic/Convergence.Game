@@ -870,14 +870,14 @@ PlayerSettings:
   editorAssembliesCompatibilityLevel: 1
   m_RenderingPath: 1
   m_MobileRenderingPath: 1
-  metroPackageName: GridGame
+  metroPackageName: Convergence
   metroPackageVersion: 
   metroCertificatePath: 
   metroCertificatePassword: 
   metroCertificateSubject: 
   metroCertificateIssuer: 
   metroCertificateNotAfter: 0000000000000000
-  metroApplicationDescription: GridGame
+  metroApplicationDescription: Convergence
   wsaImages: {}
   metroTileShortName: 
   metroTileShowName: 0

@@ -20,7 +20,7 @@ namespace Convergence.App
     /// </summary>
     public static class GameTelemetry
     {
-        public const string GameId = "GridGame";
+        public const string GameId = "Convergence";
         /// <summary>Session folders kept on a device; older ones are deleted when a new session starts.</summary>
         public const int MobileKeepSessions = 20;
 

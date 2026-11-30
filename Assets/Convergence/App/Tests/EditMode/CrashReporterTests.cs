@@ -8,8 +8,8 @@ namespace Convergence.App.Tests
         [Test]
         public void Scrub_RemovesTheDataFolder()
         {
-            var s = CrashReporter.Scrub("IOException: C:/Users/Ann/AppData/LocalLow/MindAttic/GridGame/x.json locked",
-                "C:/Users/Ann/AppData/LocalLow/MindAttic/GridGame");
+            var s = CrashReporter.Scrub("IOException: C:/Users/Ann/AppData/LocalLow/MindAttic/Convergence/x.json locked",
+                "C:/Users/Ann/AppData/LocalLow/MindAttic/Convergence");
             Assert.AreEqual("IOException: <data>/x.json locked", s);
         }
 

@@ -16,11 +16,11 @@ namespace Convergence.Meta
     /// <c>Profiles/&lt;Name&gt;/settings.json</c> plus <c>Profiles/&lt;Name&gt;/Saves/slot1-3.json</c>. Settings belong to the
     /// profile, not to a save slot (this reverses the 2026-10-09 "settings are per save slot" amendment). The shared
     /// <c>common</c> block carries what every MindAttic game reads (volumes, mutes, reduce motion, language); everything
-    /// GridGame-only lives under <c>game</c>. <see cref="SettingsSave"/> stays the in-memory model the app reads.
+    /// Convergence-only lives under <c>game</c>. <see cref="SettingsSave"/> stays the in-memory model the app reads.
     /// </summary>
     public static class GameSettings
     {
-        /// <summary>Keys of the GridGame-only <c>game</c> block of settings.json.</summary>
+        /// <summary>Keys of the Convergence-only <c>game</c> block of settings.json.</summary>
         public static class Keys
         {
             public const string BattleSpeed = "battleSpeed";

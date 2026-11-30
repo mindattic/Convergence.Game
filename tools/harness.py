@@ -97,7 +97,7 @@ def _data_dir(exe):
     """The player's <exe name>_Data folder (Unity names it after the exe)."""
     return os.path.splitext(exe)[0] + "_Data"
 # GG-T21: this used to default every worktree to the same fixed port (7787), so two agents running
-# harness.py in sibling GridGame worktrees at once would collide — the second one's launch()
+# harness.py in sibling Convergence worktrees at once would collide — the second one's launch()
 # sees the first's player already listening and calls quit on it, silently ending an unrelated
 # agent's run mid-battle with no crash/exception trail (confirmed live: a 5h stress run here died
 # after ~5 minutes with a clean Application.Quit() shutdown sequence in Player.log that this script

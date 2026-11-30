@@ -150,8 +150,8 @@ namespace Convergence.App
         }
 
 #if UNITY_WEBGL && !UNITY_EDITOR
-        [DllImport("__Internal")] private static extern void GridGameSyncFiles();
-        private static void Flush() => GridGameSyncFiles();
+        [DllImport("__Internal")] private static extern void ConvergenceSyncFiles();
+        private static void Flush() => ConvergenceSyncFiles();
 #else
         private static void Flush() { }
 #endif

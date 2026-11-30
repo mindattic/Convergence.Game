@@ -396,7 +396,7 @@ namespace Convergence.App
         }
     }
 
-    /// <summary>The rig camera's bloom (Hidden/GridGame/SomnolithBloom): threshold, four box down/up steps, combine.</summary>
+    /// <summary>The rig camera's bloom (Hidden/Convergence/SomnolithBloom): threshold, four box down/up steps, combine.</summary>
     [ExecuteAlways] // the screenshot tool renders the rig from batchmode, outside play mode
     public sealed class SomnolithBloom : MonoBehaviour
     {

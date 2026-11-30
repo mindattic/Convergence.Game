@@ -19,7 +19,7 @@ namespace Convergence.EditorTools
         private const string PrefabDir = "Assets/Convergence/Resources/Vfx";
         private const string LibDir = "Assets/Convergence/Vfx";
 
-        [MenuItem("GridGame/Prepare Effect Prefabs")]
+        [MenuItem("Convergence/Prepare Effect Prefabs")]
         public static void Prepare()
         {
             FixMaterials();
@@ -96,7 +96,7 @@ namespace Convergence.EditorTools
         /// <summary>The project's stand-in for URP's default particle material: legacy Alpha Blended, Unity's soft dot.</summary>
         private static Material DefaultMaterial()
         {
-            const string path = LibDir + "/Materials/GridGameDefaultParticle.mat";
+            const string path = LibDir + "/Materials/ConvergenceDefaultParticle.mat";
             if (defaultMat != null) return defaultMat;
             defaultMat = AssetDatabase.LoadAssetAtPath<Material>(path);
             if (defaultMat != null) return defaultMat;

@@ -1,11 +1,11 @@
 // GG-T1783: the WebGL name-tap bridge (development builds; AutomationServer.WebGL.cs). Puts
-// window.gridgameAutomation.click(name[, timeoutMs]) on the page: it SendMessages AutomationServer.WebClick, which
+// window.convergenceAutomation.click(name[, timeoutMs]) on the page: it SendMessages AutomationServer.WebClick, which
 // taps the UI Toolkit element of that name the way the HTTP automation `click` op does, and resolves with its reply
 // ({ ok, target } or { ok: false, error }).
 mergeInto(LibraryManager.library, {
   GGWebBridge_Register: function (objectNamePtr) {
     var objectName = UTF8ToString(objectNamePtr);
-    var bridge = window.gridgameAutomation || { pending: {}, seq: 0 };
+    var bridge = window.convergenceAutomation || { pending: {}, seq: 0 };
     bridge.objectName = objectName;
     bridge.click = function (name, timeoutMs) {
       return new Promise(function (resolve) {
@@ -18,13 +18,13 @@ mergeInto(LibraryManager.library, {
         send(objectName, "WebClick", id + "|" + name);
       });
     };
-    window.gridgameAutomation = bridge;
+    window.convergenceAutomation = bridge;
   },
 
   GGWebBridge_Reply: function (idPtr, jsonPtr) {
     var id = UTF8ToString(idPtr);
     var json = UTF8ToString(jsonPtr);
-    var bridge = window.gridgameAutomation;
+    var bridge = window.convergenceAutomation;
     var resolve = bridge && bridge.pending[id];
     if (!resolve) return;
     delete bridge.pending[id];

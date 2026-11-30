@@ -40,14 +40,14 @@ async function tapDesign(x, y) {
 }
 
 // GG-T1783: tap a UI Toolkit element by name through the WebGL name-tap bridge (AutomationServer.WebGL.cs +
-// GridGameWebBridge.jslib, development builds), the browser twin of the HTTP automation `click` op. Retries while the
+// ConvergenceWebBridge.jslib, development builds), the browser twin of the HTTP automation `click` op. Retries while the
 // element isn't on screen yet (a screen transition); `optional` names (a crawl that may not play) don't fail the run.
 async function tapName(name, { timeout = 15000, optional = false } = {}) {
   const t0 = Date.now();
   let reply = null;
   while (Date.now() - t0 < timeout) {
     reply = await page.evaluate(
-      (n) => (window.gridgameAutomation ? window.gridgameAutomation.click(n, 8000) : { ok: false, error: "no window.gridgameAutomation (not a development WebGL build?)" }),
+      (n) => (window.convergenceAutomation ? window.convergenceAutomation.click(n, 8000) : { ok: false, error: "no window.convergenceAutomation (not a development WebGL build?)" }),
       name);
     if (reply?.ok) break;
     await page.waitForTimeout(400);

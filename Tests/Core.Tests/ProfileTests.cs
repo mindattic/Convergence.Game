@@ -19,7 +19,7 @@ namespace Convergence.Tests
         [SetUp]
         public void SetUp()
         {
-            data = Path.Combine(Path.GetTempPath(), "GridGameProfileTests_" + Guid.NewGuid().ToString("N"));
+            data = Path.Combine(Path.GetTempPath(), "ConvergenceProfileTests_" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(data);
             store = ProfileStore.ForDataPath(data);
         }
@@ -89,7 +89,7 @@ namespace Convergence.Tests
             Assert.That(ps.Common.SfxVolume, Is.EqualTo(0.25f).Within(1e-4));
             Assert.That(ps.Common.MuteSfx, Is.True);
             Assert.That(ps.Common.ReduceMotion, Is.True);
-            // ...and the GridGame-only ones live under game.
+            // ...and the Convergence-only ones live under game.
             Assert.That(ps.Game.GetFloat(GameSettings.Keys.BattleSpeed), Is.EqualTo(3f));
             Assert.That(ps.Game.GetString(GameSettings.Keys.MenuTheme), Is.EqualTo("Slate"));
             Assert.That(ps.Game.GetBool(GameSettings.Keys.ColorblindMode), Is.True);
@@ -222,7 +222,7 @@ namespace Convergence.Tests
             {
                 Profiles.SessionMuted = true;
                 session.Switch("Alice");
-                Assert.That(session.Settings.MusicVolume, Is.EqualTo(0.8f).Within(1e-4), "GridGame reads the stored volume; the CLI mute is SessionAudio's job");
+                Assert.That(session.Settings.MusicVolume, Is.EqualTo(0.8f).Within(1e-4), "Convergence reads the stored volume; the CLI mute is SessionAudio's job");
                 session.SaveSettings();
             }
             finally { Profiles.SessionMuted = false; }

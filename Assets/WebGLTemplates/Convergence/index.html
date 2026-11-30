@@ -6,8 +6,8 @@
     <title>Convergence: Fall of Somnolith</title>
   </head>
   <!-- GG-T1783: Unity's Minimal template, plus window.unityInstance once the player has loaded, so a script
-       (tools/webcheck.mjs) can reach the player; AutomationServer.WebGL.cs and GridGameWebBridge.jslib add
-       window.gridgameAutomation.click(name) on top of it in development builds. -->
+       (tools/webcheck.mjs) can reach the player; AutomationServer.WebGL.cs and ConvergenceWebBridge.jslib add
+       window.convergenceAutomation.click(name) on top of it in development builds. -->
   <body style="text-align: center; padding: 0; border: 0; margin: 0;">
     <canvas id="unity-canvas" width={{{ WIDTH }}} height={{{ HEIGHT }}} tabindex="-1" style="width: {{{ WIDTH }}}px; height: {{{ HEIGHT }}}px; background: {{{ BACKGROUND_FILENAME ? 'url(\'Build/' + BACKGROUND_FILENAME.replace(/'/g, '%27') + '\') center / cover' : BACKGROUND_COLOR }}}"></canvas>
     <script src="Build/{{{ LOADER_FILENAME }}}"></script>

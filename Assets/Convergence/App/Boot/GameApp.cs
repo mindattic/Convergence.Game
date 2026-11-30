@@ -220,8 +220,8 @@ namespace Convergence.App
         private void BuildPanel()
         {
             var settings = ScriptableObject.CreateInstance<PanelSettings>();
-            settings.name = "GridGamePanel";
-            settings.themeStyleSheet = Resources.Load<ThemeStyleSheet>("UI/GridGameTheme");
+            settings.name = "ConvergencePanel";
+            settings.themeStyleSheet = Resources.Load<ThemeStyleSheet>("UI/ConvergenceTheme");
             settings.scaleMode = PanelScaleMode.ScaleWithScreenSize;
             settings.referenceResolution = new Vector2Int(DesignWidth, DesignHeight);
             settings.screenMatchMode = PanelScreenMatchMode.MatchWidthOrHeight;

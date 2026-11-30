@@ -11,7 +11,7 @@ using NUnit.Framework;
 /// instead of being quietly self-healed by the release net (GG-T97). Never toggled per test — fixtures run in parallel.
 /// </summary>
 [SetUpFixture]
-public sealed class GridGameTestAssemblySetup
+public sealed class ConvergenceTestAssemblySetup
 {
     [OneTimeSetUp]
     public void StrictBoard() => BattleEngine.StrictTiles = true;

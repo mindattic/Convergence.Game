@@ -105,7 +105,7 @@ namespace Convergence.App
         private static void Install()
         {
             if (instance != null || !DemoMode.Endless) return;
-            var go = new GameObject("GridGame.EndlessStability") { hideFlags = HideFlags.HideInHierarchy };
+            var go = new GameObject("Convergence.EndlessStability") { hideFlags = HideFlags.HideInHierarchy };
             DontDestroyOnLoad(go);
             instance = go.AddComponent<EndlessStability>();
         }

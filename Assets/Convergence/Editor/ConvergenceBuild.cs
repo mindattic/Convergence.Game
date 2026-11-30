@@ -17,7 +17,7 @@ namespace Convergence.EditorTools
     {
         public const string ScenePath = "Assets/Convergence/Scenes/Main.unity";
 
-        [MenuItem("GridGame/Ensure Main Scene")]
+        [MenuItem("Convergence/Ensure Main Scene")]
         public static void EnsureScene()
         {
             Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
@@ -45,7 +45,7 @@ namespace Convergence.EditorTools
         /// UnityEditor.Android.AndroidPlatformIconKind, so the editor compiles whatever the active target is (the Android
         /// extension only loads while Android is active; see EmbedAndroidSymbols). A missing file only warns.
         /// </summary>
-        [MenuItem("GridGame/Apply App Icons")]
+        [MenuItem("Convergence/Apply App Icons")]
         public static void ApplyAppIcons()
         {
             Texture2D Load(string name)
@@ -84,7 +84,7 @@ namespace Convergence.EditorTools
             try { return File.ReadAllText("version.txt").Trim(); } catch { return "1.0.0"; }
         }
 
-        [MenuItem("GridGame/Build Windows (Development)")]
+        [MenuItem("Convergence/Build Windows (Development)")]
         public static void BuildWindowsDev() => Build(BuildTarget.StandaloneWindows64, ArgValue("-buildOutput") ?? "Build/Windows/Convergence.exe", true);
 
         /// <summary>The value after <paramref name="flag"/> on the command line, or null (GG-T707: <c>-buildOutput DIR/Convergence.exe</c>
@@ -347,7 +347,7 @@ namespace Convergence.EditorTools
         /// without it Xcode asks for the team. The project's own build number and signing settings are put back
         /// afterwards, so ProjectSettings never records a team. <c>tools/build.ps1 -Platform iOS</c>.
         /// </summary>
-        [MenuItem("GridGame/Export iOS Xcode Project")]
+        [MenuItem("Convergence/Export iOS Xcode Project")]
         public static void BuildIOS()
         {
             var nt = UnityEditor.Build.NamedBuildTarget.iOS;
@@ -399,8 +399,8 @@ namespace Convergence.EditorTools
             // Uncompressed so any static file server (and Playwright) can serve it without special headers.
             PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Disabled;
             PlayerSettings.WebGL.decompressionFallback = false;
-            // GG-T1783: Unity's Minimal template plus window.unityInstance (Assets/WebGLTemplates/GridGame).
-            PlayerSettings.WebGL.template = "PROJECT:GridGame";
+            // GG-T1783: Unity's Minimal template plus window.unityInstance (Assets/WebGLTemplates/Convergence).
+            PlayerSettings.WebGL.template = "PROJECT:Convergence";
             PlayerSettings.defaultWebScreenWidth = 585;
             PlayerSettings.defaultWebScreenHeight = 1266;
             Build(BuildTarget.WebGL, "Build/WebGL", CommandLine("-dev"));
@@ -472,7 +472,7 @@ namespace Convergence.EditorTools
             if (exitWhenDone && Application.isBatchMode) EditorApplication.Exit(s.result == BuildResult.Succeeded ? 0 : 1);
         }
 
-        /// <summary>Force-reimport every Resources asset so GridGameImport's settings apply (run after adding art).</summary>
+        /// <summary>Force-reimport every Resources asset so ConvergenceImport's settings apply (run after adding art).</summary>
         public static void ReimportArt()
         {
             foreach (var guid in AssetDatabase.FindAssets("", new[] { "Assets/Convergence/Resources" }))
@@ -562,14 +562,14 @@ namespace Convergence.EditorTools
     /// GG-T355: a build started any other way (File > Build) still pulls Prose text first. Builds through
     /// <see cref="ConvergenceBuild"/> have already synced, so this does nothing for them.
     /// </summary>
-    public sealed class GridGameProsePreBuild : UnityEditor.Build.IPreprocessBuildWithReport
+    public sealed class ConvergenceProsePreBuild : UnityEditor.Build.IPreprocessBuildWithReport
     {
         public int callbackOrder => -100;
         public void OnPreprocessBuild(BuildReport report) => ConvergenceBuild.SyncProse();
     }
 
     /// <summary>Import settings by folder so no asset ever needs hand-tuning in the Inspector.</summary>
-    public sealed class GridGameImport : AssetPostprocessor
+    public sealed class ConvergenceImport : AssetPostprocessor
     {
         /// <summary>Bumped whenever the rules below change, so Unity re-imports everything they touch on its own
         /// (3: GG-T499 Android overrides; 4: GG-T576 sky plates and sky bodies; 5: GG-T486 app icons).</summary>

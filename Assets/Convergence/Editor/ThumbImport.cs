@@ -5,7 +5,7 @@ namespace Convergence.EditorTools
 {
     /// <summary>
     /// GG-T719 (GG-T713): import settings for the baked actor thumbnails under Resources/Thumbs (tools/make_thumbs.py).
-    /// <see cref="GridGameImport"/> turns mipmaps off for everything in Resources; a 320 px thumb is drawn at 40-200 px,
+    /// <see cref="ConvergenceImport"/> turns mipmaps off for everything in Resources; a 320 px thumb is drawn at 40-200 px,
     /// so without mips it aliases exactly like the shrunk portraits it replaces. This runs after it
     /// (<see cref="GetPostprocessOrder"/> 1) and gives Thumbs mips, trilinear filtering, a 512 cap (the 320 px thumb kept whole, GG-T1210) and CompressedHQ,
     /// with an Android ASTC 6x6 override (GG-T499). Portraits keep no mips.

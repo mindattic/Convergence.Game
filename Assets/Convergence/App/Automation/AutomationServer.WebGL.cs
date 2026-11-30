@@ -11,7 +11,7 @@ namespace Convergence.App.Automation
     /// GG-T1783: the WebGL build's name-tap bridge. A browser player has no HTTP automation endpoint (no sockets) and
     /// only a canvas, so a script (tools/webcheck.mjs) couldn't find a UI Toolkit element by name and had to tap
     /// hard-coded design coordinates. In a development WebGL build this adds an <see cref="AutomationServer"/> without
-    /// a listener on its own GameObject, and GridGameWebBridge.jslib puts <c>window.gridgameAutomation.click(name)</c>
+    /// a listener on its own GameObject, and ConvergenceWebBridge.jslib puts <c>window.convergenceAutomation.click(name)</c>
     /// on the page: it SendMessages <see cref="WebClick"/>, which does what the HTTP <c>click</c> op does
     /// (<c>Stage.Q(name)</c> → visible check → <see cref="DesignPoint"/> → <see cref="Tap"/> through the panel) and
     /// hands the same JSON reply back to the page's promise.
@@ -19,7 +19,7 @@ namespace Convergence.App.Automation
     public sealed partial class AutomationServer
     {
         /// <summary>The GameObject SendMessage targets; the jslib is told it at registration.</summary>
-        public const string WebBridgeObject = "GridGameWebBridge";
+        public const string WebBridgeObject = "ConvergenceWebBridge";
 
 #if UNITY_WEBGL && !UNITY_EDITOR
         [DllImport("__Internal")] private static extern void GGWebBridge_Register(string objectName);
@@ -45,7 +45,7 @@ namespace Convergence.App.Automation
             root.RegisterCallback<PointerMoveEvent>(Receipt, TrickleDown.TrickleDown);
             root.RegisterCallback<PointerUpEvent>(Receipt, TrickleDown.TrickleDown);
             GGWebBridge_Register(gameObject.name);
-            Debug.Log("[Automation] WebGL name-tap bridge ready (window.gridgameAutomation)");
+            Debug.Log("[Automation] WebGL name-tap bridge ready (window.convergenceAutomation)");
         }
 
         /// <summary>SendMessage entry point: <c>"&lt;request id&gt;|&lt;element name&gt;"</c>. Replies through the jslib with the

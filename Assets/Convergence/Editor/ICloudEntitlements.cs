@@ -16,7 +16,7 @@ namespace Convergence.EditorTools
     public static class ICloudEntitlements
     {
         /// <summary>Relative to the Xcode project's root, next to the main target's sources.</summary>
-        private const string EntitlementsFile = "Unity-iPhone/GridGame.entitlements";
+        private const string EntitlementsFile = "Unity-iPhone/Convergence.entitlements";
 
         [PostProcessBuild(100)]
         public static void OnPostprocessBuild(BuildTarget target, string pathToBuiltProject)

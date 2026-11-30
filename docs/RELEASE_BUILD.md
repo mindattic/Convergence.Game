@@ -84,7 +84,7 @@ $t = "C:\Program Files\Unity\Hub\Editor\6000.4.3f1\Editor\Data\PlaybackEngines\A
 ```
 
 The first bundle (2026-11-20) was 547 MB (545 MB download): Unity's automatic Android format had left the 81 JPEG
-backdrops as raw RGB24, 13.5 MB each. `GridGameImport` (`Assets/Convergence/Editor/ConvergenceBuild.cs`) now gives Android its own
+backdrops as raw RGB24, 13.5 MB each. `ConvergenceImport` (`Assets/Convergence/Editor/ConvergenceBuild.cs`) now gives Android its own
 explicit settings, and Standalone/iOS/WebGL keep the defaults:
 
 | Asset (Android only) | Setting | Compressed in the bundle |
@@ -108,11 +108,11 @@ Vorbis 0.25 or 32 kHz (~-5 MB), then **Play Asset Delivery** install-time asset 
 200 MB base cap) for music or backdrops. PAD changes how those assets load (Addressables or AssetBundles instead of
 `Resources.Load`), so it is a code change, not a setting.
 
-Changing the import rules: bump `GridGameImport.GetVersion()` so Unity re-imports what they touch, then build Android
+Changing the import rules: bump `ConvergenceImport.GetVersion()` so Unity re-imports what they touch, then build Android
 once and commit the rewritten `.meta` files (they record the Android override) with the rule change.
 
 **System splash (GG-T1519).** Android 12+ shows its own splash on every cold start (Unity's splash is off). Every
-Android build runs `GridGameAndroidSplash` (`Assets/Convergence/Editor/GridGameAndroidSplash.cs`), which calls
+Android build runs `ConvergenceAndroidSplash` (`Assets/Convergence/Editor/ConvergenceAndroidSplash.cs`), which calls
 `ConvergenceBuild.ApplyAndroidSplash` on the generated `unityLibrary`: it copies
 `Assets/Convergence/AppIcon/app-icon-adaptive-fore-432-00.png` to `res/drawable-nodpi/gg_splash_icon.png`, points
 `windowSplashScreenAnimatedIcon` in `res/values-v31/styles.xml` at it, and writes the Player splash background
@@ -300,7 +300,7 @@ What a release build does today, and what is still the owner's call:
   editor and development builds (it is gated off in release builds and writes to the local disk, `R:\Telemetry`, so
   it can't carry reports from players' phones). That is why it isn't the release sink. On phones and tablets
   (development builds), `GameTelemetry` (`App/Services/GameTelemetry.cs`, GG-T548) writes it under
-  `<persistentDataPath>/Telemetry/GridGame/` instead (Android: `/sdcard/Android/data/com.mindattic.convergence/files/Telemetry/`),
+  `<persistentDataPath>/Telemetry/Convergence/` instead (Android: `/sdcard/Android/data/com.mindattic.convergence/files/Telemetry/`),
   keeps the newest 20 sessions, and logs a failure as a plain line, never a red error over the battle.
 - **Not built: sending managed exceptions home from players' phones.** It needs a service and a privacy-policy line,
   so it waits for the owner's pick. Options, cheapest first: (1) **Unity Cloud Diagnostics** (free tier; link the
@@ -311,7 +311,7 @@ What a release build does today, and what is still the owner's call:
 
 ## iOS (GG-T479; the Xcode steps need a Mac and an Apple account, the owner)
 
-**The export (any machine, Windows included).** `pwsh tools/build.ps1 -Platform iOS` (or the Editor menu **GridGame >
+**The export (any machine, Windows included).** `pwsh tools/build.ps1 -Platform iOS` (or the Editor menu **Convergence >
 Export iOS Xcode Project**) runs `ConvergenceBuild.BuildIOS` and writes an **Xcode project folder**, `Build/iOS`
 (`Unity-iPhone.xcodeproj` inside). Windows can export it (the iOSSupport module is installed with Unity 6000.4.3f1);
 only Xcode on a Mac can compile, sign, archive and upload it. What the export sets:

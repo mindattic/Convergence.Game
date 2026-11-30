@@ -230,7 +230,7 @@ Every build ships the latest **published** Prose text.
 - **Where the pull runs:**
   - `tools/build.ps1` runs `tools/prose-sync.ps1` (kit pull with `--status published`, then kit apply) before Unity.
   - `ConvergenceBuild.Build` calls `SyncProse()`, which does the same for menu and batch builds.
-  - `GridGameProsePreBuild` (an `IPreprocessBuildWithReport`) covers File > Build.
+  - `ConvergenceProsePreBuild` (an `IPreprocessBuildWithReport`) covers File > Build.
   - Each pull runs once per build. After `build.ps1` has pulled, Unity does not pull again (`GG_PROSE_SYNCED=1`).
 - **When Prose can't be reached** (the Hub is offline, the kit is missing, or a kit step fails), the step logs a warning
   and the build uses the committed `Content/Text` snapshot. A build never fails because Prose is down.

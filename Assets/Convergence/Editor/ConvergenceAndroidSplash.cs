@@ -11,7 +11,7 @@ namespace Convergence.EditorTools
     /// GG-T1519: the Android 12+ system splash (shown on every cold start; Unity's own splash is off) gets the boot
     /// background and the adaptive icon foreground. Runs on every Android build, after Unity writes the Gradle project.
     /// </summary>
-    public class GridGameAndroidSplash : IPostGenerateGradleAndroidProject
+    public class ConvergenceAndroidSplash : IPostGenerateGradleAndroidProject
     {
         public int callbackOrder => 0;
 

@@ -119,7 +119,7 @@ namespace Convergence.App
         {
             // Options.Enabled false is the config's kill switch ("enabled": false): capture is meant to be off, not down.
             if (instance != null || !DemoMode.Endless || CaptureUnity.Options == null || !CaptureUnity.Options.Enabled) return;
-            var go = new GameObject("GridGame.EndlessCapture") { hideFlags = HideFlags.HideInHierarchy };
+            var go = new GameObject("Convergence.EndlessCapture") { hideFlags = HideFlags.HideInHierarchy };
             DontDestroyOnLoad(go);
             instance = go.AddComponent<EndlessCapture>();
         }
@@ -465,7 +465,7 @@ namespace Convergence.App
                 }
             var sidecar = new
             {
-                kind = "gridgame-endless-encounter",
+                kind = "convergence-endless-encounter",
                 encounter = e.Index,
                 seed = e.Seed,
                 stage = stage?.Id,

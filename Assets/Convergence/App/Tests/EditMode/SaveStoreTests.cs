@@ -15,7 +15,7 @@ namespace Convergence.App.Tests
         [SetUp]
         public void SetUp()
         {
-            root = Path.Combine(Path.GetTempPath(), "GridGameSaveStoreTests_" + Guid.NewGuid().ToString("N"));
+            root = Path.Combine(Path.GetTempPath(), "ConvergenceSaveStoreTests_" + Guid.NewGuid().ToString("N"));
             store = new SaveStore(root);
         }
 

@@ -2,7 +2,7 @@
 // with Graphics.Blit. The region mask picks what changes: R body, G secondary, B keep-as-is (eyes, claws, teeth; B wins
 // where it overlaps R or G). A recoloured pixel keeps its own OKLab lightness as the coordinate into the region's ramp,
 // so the painted shading survives; alpha is untouched except a breed's own Alpha on the recoloured regions.
-Shader "Hidden/GridGame/BreedRecolor"
+Shader "Hidden/Convergence/BreedRecolor"
 {
     Properties
     {
