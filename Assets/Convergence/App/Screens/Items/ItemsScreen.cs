@@ -138,6 +138,11 @@ namespace Convergence.App
         protected override string Title => "Items";
         private static readonly string[] Tabs = { "All", "Consumables", "Gear", "Materials" };
 
+        public ItemsScreen() { }
+
+        /// <summary>GG-T2381: opens with <paramref name="select"/>'s detail showing (the Bolt lesson's Tome).</summary>
+        public ItemsScreen(ItemDef select) { selected = select; }
+
         protected override void BuildBody(VisualElement body)
         {
             Ui.Tabs(Tabs, tab, i => { tab = i; selected = null; Refresh(); }, body);

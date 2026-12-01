@@ -270,6 +270,10 @@ namespace Convergence.App
         /// <summary>GG-T2373: the Learn lesson's id (its save flag is "lesson:camp-sunder").</summary>
         private const string SunderLesson = "camp-sunder";
 
+        /// <summary>GG-T2381: the Stone step's lesson (save flag "lesson:camp-bolt"): the Collector's chest, its Tome of
+        /// Bolt, and the Red Mage who reads it.</summary>
+        private const string BoltLesson = "camp-bolt", BoltChest = "chest_tithe", BoltTome = "tome_bolt", BoltHero = "redmage", BoltSkill = "bolt";
+
         private static bool HasPrologue(ContentDb c) => c?.Campaign?.Prologue != null && c.Campaign.Prologue.Count > 0;
 
         /// <summary>Prologue step <paramref name="i"/>, its checkpoint written as it starts: its Prologue scenes, one after
@@ -309,7 +313,7 @@ namespace Convergence.App
                 case OnboardingStep.Learn:
                     return Scenes(step, () => LearnSunder(next), null);
                 case OnboardingStep.Stone:
-                    return Scenes("Glint", () => Scenes(step, () => PrologueBattle(WardBattle, next), null), null);
+                    return LearnBolt(() => Scenes("Glint", () => Scenes(step, () => PrologueBattle(WardBattle, next), null), null));
                 default: // Wake, Hamlet play their scenes; Shop, Equip (no screen yet) and Withdraw pass through
                     return Scenes(step, next, null);
             }
@@ -420,6 +424,77 @@ namespace Convergence.App
             if (h.Bar.Contains(Training.LearnSkill)) return;
             int slot = Training.SlotFor(s, h);
             if (slot >= 0) Abilities.Assign(c, s, h, slot, Training.LearnSkill);
+        }
+
+        /// <summary>GG-T2381: before the Glint scenes the Collector's chest is opened (if it still sits in the bag) and Items
+        /// shows its Tome of Bolt, whose "Teach to" Red Mage button a lesson boxes; once the Red Mage knows Bolt,
+        /// <paramref name="next"/>. With lessons off the Tome is simply read to her. Either way Bolt ends up on her bar.</summary>
+        private static GameScreen LearnBolt(Func<GameScreen> next)
+        {
+            var app = GameApp.I;
+            var c = app.Content;
+            var s = app.Save;
+            var h = s.Hero(BoltHero);
+            var tome = c.TryItem(BoltTome);
+            if (h == null || tome == null || h.Known.Contains(BoltSkill))
+            {
+                BarBolt(c, s);
+                app.Persist();
+                return next();
+            }
+            bool lesson = !Coach.Suppressed && !Coach.Off(s);
+            if (s.Count(BoltTome) <= 0 && s.Count(BoltChest) > 0)
+            {
+                var opened = Chests.Open(c, s, BoltChest, out _);
+                if (lesson && opened.Ok) app.Toast(opened.Message, 2.8f);
+            }
+            if (!lesson || s.Count(BoltTome) <= 0)
+            {
+                Tomes.Teach(c, s, BoltTome, BoltHero);
+                BarBolt(c, s);
+                app.Persist();
+                return next();
+            }
+            app.Persist();
+            var screen = new ItemsScreen(tome);
+            string hero = c.TryClass(BoltHero)?.Name ?? BoltHero;
+            string spell = c.TryAbility(BoltSkill)?.Name ?? BoltSkill;
+            bool Learned() => app.Save != s || s.Hero(BoltHero)?.Known.Contains(BoltSkill) == true;
+            int tries = 0;
+            IVisualElementScheduledItem item = null;
+            item = app.Stage.schedule.Execute(() =>
+            {
+                if (app.Save != s || ++tries > 50) { item.Pause(); return; }
+                if (app.Router.Current != screen || screen.Root?.panel == null || Coach.Active) return;
+                item.Pause();
+                Coach.Run(new CoachLesson
+                {
+                    Id = BoltLesson, Kicker = "Items", Title = $"Read the {tome.Name}",
+                    Text = $"The Collector's chest held the {tome.Name}. Read it to the {hero}: she learns {spell}, and the spell goes straight onto her battle bar.",
+                    Steps = new List<CoachStep>
+                    {
+                        new CoachStep { Caption = $"Tap the {hero}.", Element = () => CampTipOverlay.Find("teach-" + BoltHero), Done = Learned },
+                    },
+                    Finished = _ =>
+                    {
+                        if (app.Save != s) return;
+                        if (!Learned()) Tomes.Teach(c, s, BoltTome, BoltHero);
+                        BarBolt(c, s);
+                        app.Persist();
+                        app.Router.ResetTo(next());
+                    },
+                });
+            }).StartingIn(120).Every(100);
+            return screen;
+        }
+
+        /// <summary>Puts Bolt on the Red Mage's battle bar once she knows it (<see cref="Training.SlotFor"/>). Safe to repeat.</summary>
+        private static void BarBolt(ContentDb c, SaveData s)
+        {
+            var h = s.Hero(BoltHero);
+            if (h == null || !h.Known.Contains(BoltSkill) || h.Bar.Contains(BoltSkill) || c.TryAbility(BoltSkill) == null) return;
+            int slot = Training.SlotFor(s, h);
+            if (slot >= 0) Abilities.Assign(c, s, h, slot, BoltSkill);
         }
     }
 }
