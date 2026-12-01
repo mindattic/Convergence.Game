@@ -176,6 +176,23 @@ namespace Convergence.Meta
             return id == null ? -1 : c.CampaignStages().FindIndex(x => string.Equals(x.Id, id, StringComparison.OrdinalIgnoreCase));
         }
 
+        /// <summary>GG-T2369: with <see cref="Features.Slice"/> on, a region (campaign theme) whose first stage is past
+        /// campaign.json's <c>SliceEnding.Stage</c>: its roadsign reads <see cref="Convergence.Core.World.Roadsigns.SliceClosedReason"/>.</summary>
+        public static bool IsRegionClosed(ContentDb c, string regionId)
+        {
+            if (!Features.Slice) return false;
+            int last = SliceLastStage(c);
+            var theme = c.Campaign.Themes.Find(t => t != null && string.Equals(t.Id, regionId, StringComparison.OrdinalIgnoreCase));
+            if (last < 0 || theme == null || theme.Stages.Count == 0) return false;
+            int first = c.CampaignStages().FindIndex(x => string.Equals(x.Id, theme.Stages[0], StringComparison.OrdinalIgnoreCase));
+            return first > last;
+        }
+
+        /// <summary>Takes a roadsign for this save: <see cref="Convergence.Core.World.Roadsigns.Transfer"/> with the save's
+        /// cleared stages and the slice's closed regions.</summary>
+        public static Convergence.Core.World.RoadsignTransfer TakeRoadsign(ContentDb c, SaveData s, RoadsignDef sign) =>
+            Convergence.Core.World.Roadsigns.Transfer(sign, c.World, s.ClearedStages.Contains, r => IsRegionClosed(c, r));
+
         public static int RecommendedLevel(int campaignIndex) => campaignIndex + 1;
 
         /// <summary>The party's level: the average of its heroes' levels, rounded (min 1). Small and shared on
