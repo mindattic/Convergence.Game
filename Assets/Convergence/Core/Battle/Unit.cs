@@ -407,10 +407,6 @@ namespace Convergence.Core.Battle
 
         public float HpFraction => MaxHp <= 0 ? 0f : (float)Hp / MaxHp;
 
-        /// <summary>GG-T2362: a copy that shares every list and dictionary with this unit; only for a move preview, whose
-        /// walk writes nothing but <see cref="Pos"/>.</summary>
-        public Unit ShallowClone() => (Unit)MemberwiseClone();
-
         public Unit Clone()
         {
             var u = (Unit)MemberwiseClone();
