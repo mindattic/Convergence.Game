@@ -149,11 +149,16 @@ namespace Convergence.App
         public static GameScreen NewCampaign()
         {
             CampUnlocks.Wake(GameApp.I.Content, GameApp.I.Save);
-            return NewCampaignStep(0);
+            return HasPrologue(GameApp.I.Content) ? PrologueStep(0) : NewCampaignStep(0);
         }
 
-        /// <summary>GG-T1958: the first drill's results card Next: the opening crawl, the Founding, then the second drill.</summary>
-        public static GameScreen AfterFirstDrill() => NewCampaignStep(1);
+        /// <summary>GG-T1958: the first drill's results card Next: the opening crawl, the Founding, then the second drill.
+        /// GG-T2355: with a Prologue, the step after the first battle.</summary>
+        public static GameScreen AfterFirstDrill()
+        {
+            var c = GameApp.I.Content;
+            return HasPrologue(c) ? AfterPrologueBattle(c.Campaign.Prologue[0], false) : NewCampaignStep(1);
+        }
 
         private static GameScreen NewCampaignStep(int i) =>
             i >= NewCampaignSteps.Length ? new HubScreen() : NewCampaignSteps[i](() => NewCampaignStep(i + 1));
@@ -228,6 +233,13 @@ namespace Convergence.App
         {
             var app = GameApp.I;
             var r = Onboarding.Next(app.Save, app.Content);
+            int at = HasPrologue(app.Content) ? Array.IndexOf(PrologueSteps, r.Step) : -1;
+            if (at >= 0)
+            {
+                // GG-T2355: a prologue step resumes at its own entry; the Shop and Equip steps wait at Camp until their coach (GG-T2079).
+                if (r.Step == OnboardingStep.Shop || r.Step == OnboardingStep.Equip) return new HubScreen();
+                return PrologueStep(at);
+            }
             switch (r.Step)
             {
                 case OnboardingStep.Crawl: // GG-T1958: past The Trap, unless the save stopped at the crawl before drill 1 moved ahead of it
@@ -240,6 +252,127 @@ namespace Convergence.App
                     return new HubScreen();
                 default: return null;
             }
+        }
+
+        /// <summary>GG-T2355: a new game with campaign.json Prologue battles plays the prologue (docs/STORY_SLICE.md) instead
+        /// of the Tutorial drills, step by step in this order.</summary>
+        private static readonly OnboardingStep[] PrologueSteps =
+        {
+            OnboardingStep.Wake, OnboardingStep.FirstFight, OnboardingStep.Crawl, OnboardingStep.Road, OnboardingStep.Hamlet,
+            OnboardingStep.Shop, OnboardingStep.Equip, OnboardingStep.Bridge, OnboardingStep.Withdraw, OnboardingStep.Learn,
+            OnboardingStep.Rematch, OnboardingStep.Stone,
+        };
+
+        /// <summary>campaign.json Prologue's battles by index (GG-T2138): the vault, the ambush, the bridge skirmish, the
+        /// bridge fight the Collector ends with a withdraw, the rematch, the ward.</summary>
+        private const int VaultBattle = 0, AmbushBattle = 1, SkirmishBattle = 2, BridgeBattle = 3, RematchBattle = 4, WardBattle = 5;
+
+        /// <summary>GG-T2077 notes: the Camp step grants Sunder on the Barbarian (Training.Teach would pick another skill).</summary>
+        private const string SunderHero = "barbarian", SunderSkill = "sunder";
+
+        private static bool HasPrologue(ContentDb c) => c?.Campaign?.Prologue != null && c.Campaign.Prologue.Count > 0;
+
+        /// <summary>Prologue step <paramref name="i"/>, its checkpoint written as it starts: its Prologue scenes, one after
+        /// another, then its battle (whose results card carries on via <see cref="AfterPrologueBattle"/>) or the next step.
+        /// Past the last step the onboarding is done and Camp opens.</summary>
+        private static GameScreen PrologueStep(int i)
+        {
+            var app = GameApp.I;
+            var c = app.Content;
+            if (i >= PrologueSteps.Length)
+            {
+                Onboarding.Finish(app.Save);
+                app.Persist();
+                return new HubScreen();
+            }
+            var step = PrologueSteps[i];
+            Onboarding.Begin(app.Save, step);
+            if (step == OnboardingStep.Learn) GrantSunder(c, app.Save);
+            app.Persist();
+            Func<GameScreen> next = () => PrologueStep(i + 1);
+            switch (step)
+            {
+                case OnboardingStep.FirstFight:
+                    return Scenes(step, () => PrologueBattle(VaultBattle, next), null, 1);
+                case OnboardingStep.Crawl: // the opening crawl, then the vault door; the Founding scene never plays here (GG-T2066 note)
+                    var p = c.Campaign.Opening;
+                    string backdrop = OpeningBackdrop(p);
+                    GameScreen Door() => Scenes(step, next, backdrop);
+                    return p == null ? Door() : new StoryCrawlScreen(p, Door);
+                case OnboardingStep.Road:
+                    return Scenes(step, () => PrologueBattle(AmbushBattle, next), null);
+                case OnboardingStep.Bridge:
+                    var skirmish = PrologueStage(c, SkirmishBattle);
+                    int fight = skirmish != null && !Drills.IsCleared(app.Save, skirmish.Id) ? SkirmishBattle : BridgeBattle;
+                    return Scenes(step, () => PrologueBattle(fight, next), null);
+                case OnboardingStep.Rematch:
+                    return Scenes(step, () => PrologueBattle(RematchBattle, next), null);
+                case OnboardingStep.Stone:
+                    return Scenes("Glint", () => Scenes(step, () => PrologueBattle(WardBattle, next), null), null);
+                default: // Wake, Hamlet, Learn play their scenes; Shop, Equip (no screen yet) and Withdraw pass through
+                    return Scenes(step, next, null);
+            }
+        }
+
+        /// <summary>GG-T2355: a Prologue battle's results card Next: the next step's screen. The skirmish leads on to the
+        /// bridge fight; that fight, withdrawn from (or won), to the Withdraw checkpoint; the ward, won, finishes the
+        /// onboarding. A stage outside the Prologue goes to Camp.</summary>
+        public static GameScreen AfterPrologueBattle(string stageId, bool withdrawn)
+        {
+            var app = GameApp.I;
+            var order = app.Content.Campaign?.Prologue;
+            int n = order == null ? -1 : order.FindIndex(id => string.Equals(id, stageId, StringComparison.OrdinalIgnoreCase));
+            switch (n)
+            {
+                case VaultBattle: return PrologueAt(OnboardingStep.Crawl);
+                case AmbushBattle: return PrologueAt(OnboardingStep.Hamlet);
+                case SkirmishBattle: return PrologueAt(OnboardingStep.Bridge);
+                case BridgeBattle:
+                    return PrologueAt(withdrawn || Drills.IsCleared(app.Save, stageId) ? OnboardingStep.Withdraw : OnboardingStep.Bridge);
+                case RematchBattle: return PrologueAt(OnboardingStep.Stone);
+                case WardBattle: return PrologueStep(PrologueSteps.Length);
+                default: return new HubScreen();
+            }
+        }
+
+        private static GameScreen PrologueAt(OnboardingStep step) => PrologueStep(Array.IndexOf(PrologueSteps, step));
+
+        /// <summary>Prologue battle <paramref name="n"/>, or <paramref name="next"/> when campaign.json has no such stage.</summary>
+        private static GameScreen PrologueBattle(int n, Func<GameScreen> next)
+        {
+            var stage = PrologueStage(GameApp.I.Content, n);
+            return stage == null ? next() : new BattleScreen(stage.Id);
+        }
+
+        private static StageDef PrologueStage(ContentDb c, int n)
+        {
+            var order = c?.Campaign?.Prologue;
+            return order != null && n < order.Count ? c.TryStage(order[n]) : null;
+        }
+
+        private static GameScreen Scenes(OnboardingStep step, Func<GameScreen> then, string backdrop, int drill = 0) =>
+            Scenes(Onboarding.PrologueTrigger(step), then, backdrop, drill);
+
+        /// <summary>The Prologue scenes for <paramref name="trigger"/> (<see cref="DialogueRunner.PrologueScenes"/>), each
+        /// chosen as the last ends, then <paramref name="then"/>.</summary>
+        private static GameScreen Scenes(string trigger, Func<GameScreen> then, string backdrop, int drill = 0)
+        {
+            if (trigger == null) return then();
+            var app = GameApp.I;
+            var beat = DialogueRunner.PrologueScenes(app.Content, app.Save, trigger, drill).FirstOrDefault();
+            return beat == null ? then() : Play(beat, () => Scenes(trigger, then, backdrop, drill), backdrop);
+        }
+
+        /// <summary>Learns Sunder on the Barbarian and puts it on the battle bar (<see cref="Training.SlotFor"/>). Safe to repeat.</summary>
+        private static void GrantSunder(ContentDb c, SaveData s)
+        {
+            var h = s.Hero(SunderHero);
+            if (h == null || c.TryAbility(SunderSkill) == null) return;
+            if (!h.Known.Contains(SunderSkill)) h.Known.Add(SunderSkill);
+            Codex.Unlock(s, CodexKinds.Ability, SunderSkill);
+            if (h.Bar.Contains(SunderSkill)) return;
+            int slot = Training.SlotFor(s, h);
+            if (slot >= 0) Abilities.Assign(c, s, h, slot, SunderSkill);
         }
     }
 }
