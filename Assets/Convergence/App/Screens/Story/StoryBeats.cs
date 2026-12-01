@@ -273,6 +273,9 @@ namespace Convergence.App
         /// <summary>GG-T2378: world.json's region and Waystone node the ward battle wakes.</summary>
         private const string PrologueRegion = "greenvalley", WardStone = "ward-stone";
 
+        /// <summary>GG-T2385: world.json's node for the hamlet of Tithe, where a skipped prologue leaves the caravan camped.</summary>
+        private const string Hamlet = "tithe";
+
         /// <summary>GG-T2381: the Stone step's lesson (save flag "lesson:camp-bolt"): the Collector's chest, its Tome of
         /// Bolt, and the Red Mage who reads it.</summary>
         private const string BoltLesson = "camp-bolt", BoltChest = "chest_tithe", BoltTome = "tome_bolt", BoltHero = "redmage", BoltSkill = "bolt";
@@ -314,9 +317,24 @@ namespace Convergence.App
                 if (id != null) s.ClearedDrills.Add(id);
             WakeWardStone(c, s);
             Onboarding.Finish(s);
-            TravelRules.MakeCamp(s);
+            CampAtHamlet(c, s);
             app.Persist();
             return new HubScreen();
+        }
+
+        /// <summary>GG-T2385: places the caravan camped at the hamlet of Tithe on the prologue's region map; without that
+        /// node in world.json it just makes camp where it is.</summary>
+        private static void CampAtHamlet(ContentDb c, SaveData s)
+        {
+            var region = c.Region(PrologueRegion);
+            if (region?.TryNode(Hamlet) != null && s.World != null)
+            {
+                s.World.RegionId = region.Id;
+                s.World.NodeId = Hamlet;
+                s.World.Route = new List<string>();
+                s.World.Distance = 0;
+            }
+            TravelRules.MakeCamp(s);
         }
 
         /// <summary>Prologue step <paramref name="i"/>, its checkpoint written as it starts: its Prologue scenes, one after

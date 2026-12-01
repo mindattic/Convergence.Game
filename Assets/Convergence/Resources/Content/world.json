@@ -14,6 +14,13 @@
      "Y": 450,
      "Name": "The Ward Stone",
      "Radius": 160
+    },
+    {
+     "Id": "tithe",
+     "Kind": "Settlement",
+     "X": 560,
+     "Y": 520,
+     "Name": "The Hamlet of Tithe"
     }
    ],
    "Edges": [],

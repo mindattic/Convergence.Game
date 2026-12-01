@@ -1703,6 +1703,59 @@ def coachskip(run="coachskip", capture=True):
     return not fails
 
 
+def skipprologue(run="skipprologue"):
+    """GG-T2385: a fresh profile's Start Campaign, the team pick, then Skip on New to Convergence? (newgame-drills).
+    Checks: Camp opens; the save (slot1.json) has the onboarding done and the caravan camped at the hamlet of Tithe
+    (World greenvalley / tithe, no route, not on the road); no log errors. Exit 1 on any failure."""
+    fails = []
+    launch(run, fresh=True)
+    try:
+        _wait_screen("title"); time.sleep(0.8)
+        _tap_until(lambda: call("click", name="title-start"), lambda: call("state")["screen"] != "title", tries=4)
+        if call("state")["screen"] == "newgame":
+            call("clicktext", text="Slot 1"); time.sleep(1.0)
+        if not _lock_party():
+            fails.append("the team pick didn't lock in the starting party")
+        end = time.time() + 15
+        while time.time() < end and not call("names", prefix="choose-second"):
+            if call("names", prefix="variant-female"):
+                call("click", name="variant-female")
+            time.sleep(0.5)
+        if not call("names", prefix="choose-second"):
+            fails.append(f"New to Convergence? never asked (on {call('state')['screen']})")
+            raise RuntimeError("no newgame-drills")
+        time.sleep(0.6)
+        shot("01-new-to-convergence")
+        call("click", name="choose-second")
+        if not _wait_screen("hub", 10):
+            fails.append(f"Skip didn't open Camp (on {call('state')['screen']})")
+        time.sleep(1.0)
+        shot("02-camp")
+        st = call("state")
+        if (st.get("save") or {}).get("onTheRoad"):
+            fails.append("the caravan is on the road after Skip")
+        save = _slot_save(run)
+        w = (save or {}).get("World") or {}
+        if save is None:
+            fails.append("no slot1.json was written")
+        elif (w.get("RegionId"), w.get("NodeId"), w.get("Camped")) != ("greenvalley", "tithe", True) or w.get("Route"):
+            fails.append(f"not camped at the hamlet: World {w.get('RegionId')}/{w.get('NodeId')} camped={w.get('Camped')} route={w.get('Route')}")
+        if save is not None and ((save.get("Onboarding") or {}).get("Step") not in ("Done", 3)):
+            fails.append(f"the onboarding isn't done: {save.get('Onboarding')}")
+        errs = [l[:300] for l in call("logs") if l.startswith(("Error", "Exception")) and "first mouse" not in l]
+        if errs:
+            fails.append(f"log errors {errs[:3]}")
+    except RuntimeError:
+        pass
+    finally:
+        try:
+            call("quit", timeout=3)
+        except Exception:
+            pass
+    print("FAILURES:" if fails else "SKIP PROLOGUE OK", *fails, sep="\n  ")
+    return not fails
+
+
 def _tutorial_stages():
     """campaign.json's Tutorial list (the drill stage ids, in order)."""
     with open(os.path.join(ROOT, "Assets", "Convergence", "Resources", "Content", "campaign.json"), encoding="utf-8") as fh:
@@ -4208,6 +4261,9 @@ def _dispatch(cmd):
         else:
             ok = coachskip(names[0] if names else "coachskip", capture=cap)
         sys.exit(0 if ok else 1)
+    elif cmd == "skipprologue":
+        # skipprologue [RUN]  (GG-T2385: fresh profile, Skip on New to Convergence?, lands camped at the hamlet)
+        sys.exit(0 if skipprologue(sys.argv[2] if len(sys.argv) > 2 else "skipprologue") else 1)
     elif cmd == "frontdoor":
         # frontdoor [RUN] [--name NAME] [--nocapture]  (GG-T1408: one player, the whole first run; not a soak)
         nm = sys.argv[sys.argv.index("--name") + 1] if "--name" in sys.argv else "Rowan"
