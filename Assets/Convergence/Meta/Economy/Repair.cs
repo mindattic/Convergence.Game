@@ -75,6 +75,7 @@ namespace Convergence.Meta
         /// worn first, and leaves pieces above the threshold for later (they can still be repaired by hand).</summary>
         public static Result RepairAll(ContentDb c, SaveData s)
         {
+            if (!CanRepairHere(c, s)) return Result.Fail(NotHereMessage);
             var due = DuePieces(c, s);
             if (due.Count == 0) return Result.Fail("Nothing needs repair yet");
             int done = 0, spent = 0;
@@ -126,6 +127,18 @@ namespace Convergence.Meta
         /// <summary>The most worn equipped piece (lowest durability fraction), or null when nobody wears gear that wears.</summary>
         public static WornPiece MostWorn(ContentDb c, SaveData s) => Pieces(c, s).OrderBy(p => p.Fraction).FirstOrDefault();
 
+        public const string NotHereMessage = "Repair only while camped or at a settlement";
+
+        /// <summary>GG-T2352: gear is mended only while camped, or standing at a Settlement or Camp map node; a save not yet
+        /// on the overworld counts as camped.</summary>
+        public static bool CanRepairHere(ContentDb c, SaveData s)
+        {
+            var w = s?.World;
+            if (w == null || w.Camped) return true;
+            if (w.Route != null && w.Route.Count > 0) return false;
+            var kind = c?.Node(w.RegionId, w.NodeId)?.Kind;
+            return kind == NodeKind.Settlement || kind == NodeKind.Camp;
+        }
 
         public static Result RepairWeapon(ContentDb c, SaveData s, HeroSave h)
         {
@@ -133,6 +146,7 @@ namespace Convergence.Meta
             if (item == null || item.Durability <= 0) return Result.Fail("Nothing to repair");
             int cost = Cost(c, s, item, h.WeaponDurability, h.WeaponRepairs, h.WeaponMastery);
             if (cost == 0) return Result.Fail("Already in top shape");
+            if (!CanRepairHere(c, s)) return Result.Fail(NotHereMessage);
             if (s.Gold < cost) return Result.Fail("Not enough gold");
             s.Gold -= cost;
             h.WeaponRepairs++;
@@ -150,6 +164,7 @@ namespace Convergence.Meta
             if (item == null || item.Durability <= 0) return Result.Fail("Nothing to repair");
             int cost = Cost(c, s, item, piece.Durability, piece.Repairs, piece.Mastery);
             if (cost == 0) return Result.Fail("Already in top shape");
+            if (!CanRepairHere(c, s)) return Result.Fail(NotHereMessage);
             if (s.Gold < cost) return Result.Fail("Not enough gold");
             s.Gold -= cost;
             piece.Repairs++;
