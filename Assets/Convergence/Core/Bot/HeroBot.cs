@@ -154,10 +154,12 @@ namespace Convergence.Core.Bot
             {
                 // GG-T311: a gap too short to drag in still leaves this hero's bar (no `continue` past the slots).
                 bool canDrag = BattleEngine.CanMove(s, h.Id) && maxSteps > 0;
+                // GG-T2103: L-paths cut at maxSteps repeat the same walk many times; each walk is previewed (one state clone) once.
+                var previewed = new Dictionary<List<Coord>, MovePreview>(PathComparer.Instance);
                 void AddDrag(List<Coord> full)
                 {
                     var path = full.Count > maxSteps ? full.GetRange(0, maxSteps) : full;
-                    var pv = BattleEngine.PreviewMove(s, h.Id, path);
+                    if (!previewed.TryGetValue(path, out var pv)) previewed[path] = pv = BattleEngine.PreviewMove(s, h.Id, path);
                     if (pv.StepsTaken.Count == 0) return;
                     int walked = pv.StepsTaken.Count;
                     float think = walked <= quickSteps && full.Count <= quickSteps ? thinkNow * QuickThinkFactor : thinkNow;
@@ -347,6 +349,26 @@ namespace Convergence.Core.Bot
         {
             yield return Path(from, to, true);
             if (from.X != to.X && from.Y != to.Y) yield return Path(from, to, false);
+        }
+
+        private sealed class PathComparer : IEqualityComparer<List<Coord>>
+        {
+            public static readonly PathComparer Instance = new PathComparer();
+
+            public bool Equals(List<Coord> a, List<Coord> b)
+            {
+                if (ReferenceEquals(a, b)) return true;
+                if (a == null || b == null || a.Count != b.Count) return false;
+                for (int i = 0; i < a.Count; i++) if (a[i] != b[i]) return false;
+                return true;
+            }
+
+            public int GetHashCode(List<Coord> path)
+            {
+                int h = path.Count;
+                foreach (var c in path) h = h * 31 + c.GetHashCode();
+                return h;
+            }
         }
 
         private static List<Coord> Path(Coord from, Coord to, bool xFirst)

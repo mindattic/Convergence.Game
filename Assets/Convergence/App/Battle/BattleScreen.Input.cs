@@ -90,7 +90,7 @@ namespace Convergence.App
                 pressPos = evt.localPosition;
                 dragTile = unit.Pos;
                 dragPath.Clear();
-                preview = null;
+                preview = null; refusedStep = null;
                 lastPointerPos = evt.localPosition;
                 lastPointerTime = Time.unscaledTime;
                 board.Root.CapturePointer(evt.pointerId);
@@ -180,7 +180,7 @@ namespace Convergence.App
             pressPos = startPos;
             dragTile = hero.Pos;
             dragPath.Clear();
-            preview = null;
+            preview = null; refusedStep = null;
             lastPointerPos = startPos;
             lastPointerTime = Time.unscaledTime;
             return true;
@@ -483,6 +483,13 @@ namespace Convergence.App
         /// time, §1.1) — or, on a fast near-45° flick straight onto a diagonal tile, a single diagonal slip.</summary>
         private void ExtendPath(Coord target, bool fastDiagonal = false)
         {
+            // GG-T2103: a finger pressing on a refused step re-sends it on every pointer move; the board has not changed, so
+            // the step is not previewed (a full state clone) again.
+            if (refusedStep is { } r && r.pathLength == dragPath.Count && r.target == target && r.fastDiagonal == fastDiagonal)
+            {
+                BumpHeavy(r.blocked, dragPath);
+                return;
+            }
             int guard = 0;
             while (dragTile != target && guard++ < 16)
             {
@@ -518,10 +525,10 @@ namespace Convergence.App
                             : new Coord(dragTile.X + Math.Sign(dx), dragTile.Y);
                         candidate[candidate.Count - 1] = alt;
                         pv = BattleEngine.PreviewMove(State, dragHeroId, candidate);
-                        if (pv.StepsTaken.Count < candidate.Count) { BumpHeavy(blocked, dragPath); return; }
+                        if (pv.StepsTaken.Count < candidate.Count) { Refuse(blocked); return; }
                         step = alt;
                     }
-                    else { BumpHeavy(blocked, dragPath); return; }
+                    else { Refuse(blocked); return; }
                 }
                 dragPath.Add(step);
                 dragTile = step;
@@ -529,8 +536,15 @@ namespace Convergence.App
                 App.Audio.Sfx("battle.move", 0.5f);
                 ApplyPreview(pv, dragHeroId);
             }
+
+            void Refuse(Coord blocked)
+            {
+                refusedStep = (dragPath.Count, target, fastDiagonal, blocked);
+                BumpHeavy(blocked, dragPath);
+            }
         }
 
+        private (int pathLength, Coord target, bool fastDiagonal, Coord blocked)? refusedStep;
         private Coord? heavyBumpAt;
         private float heavyBumpTime = -10f;
 
@@ -541,7 +555,7 @@ namespace Convergence.App
         /// </summary>
         private void BumpHeavy(Coord blocked, List<Coord> path)
         {
-            var at = path.Count > 0 ? BattleEngine.PreviewMove(State, dragHeroId, path).Positions : null;
+            var at = path.Count > 0 ? (preview ?? BattleEngine.PreviewMove(State, dragHeroId, path)).Positions : null;
             Unit occ = null;
             foreach (var u in State.Units)
             {
@@ -672,7 +686,7 @@ namespace Convergence.App
                 if (hero != null) board.Place(v, hero.Pos);
             }
             dragPath.Clear();
-            preview = null;
+            preview = null; refusedStep = null;
             SyncAll();
         }
 
