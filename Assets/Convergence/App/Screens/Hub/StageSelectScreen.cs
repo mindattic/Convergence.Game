@@ -56,8 +56,9 @@ namespace Convergence.App
                 region = regions.Count == 1 ? regions[0].Id : null;
             }
             var open = region == null ? null : regions.Find(t => t.Id == region);
-            if (open == null) Regions(regions, locked, list);
+            if (open == null) Regions(regions, stages, locked, list);
             else Stages(open, stages, regions.Count > 1, list);
+            Tighten(list);
             Ui.SelectFirst(list);
             // The hand rests on the next stage that can be entered, never a locked one (GG-T1155).
             if (open != null)
@@ -65,16 +66,36 @@ namespace Convergence.App
                     if (row.name != null && row.name.StartsWith("stage-") && !row.ClassListContains("menu-row--disabled")) { Ui.Select(row); break; }
         }
 
-        /// <summary>Step one: every unlocked region with its state — a stage not yet won (New), or every stage cleared
-        /// (huntable). Travel (GG-T1786) shows no per-region progress: the road is one journey, not a region's run.</summary>
-        private void Regions(List<ThemeDef> regions, int locked, VisualElement list)
+        /// <summary>Step one: every unlocked region as a card — its backdrop as an art strip, then a row with its progress
+        /// ("2/3 cleared · Rec. Lv 12", or Cleared once every stage is won, huntable) and the next stage's name under it
+        /// (GG-T1973). Travel (GG-T1786) shows no per-region progress: the road is one journey, not a region's run.</summary>
+        private void Regions(List<ThemeDef> regions, List<StageDef> stages, int locked, VisualElement list)
         {
             Ui.Para("Pick a region. Cleared stages stay open: hunt them for XP, loot and wanderers.", list, "dim");
             foreach (var theme in regions)
             {
                 var t = theme;
                 int cleared = theme.Stages.Count(id => S.ClearedStages.Contains(id));
-                string status = cleared < theme.Stages.Count ? $"New · {cleared}/{theme.Stages.Count} cleared" : $"Cleared {cleared}/{theme.Stages.Count}";
+                StageDef next = null;
+                int nextIndex = -1;
+                foreach (var id in theme.Stages)
+                {
+                    var st = C.TryStage(id);
+                    int index = st == null ? -1 : stages.FindIndex(x => x.Id == st.Id);
+                    if (index < 0 || S.ClearedStages.Contains(st.Id) || !Progression.IsStageUnlocked(S, index)) continue;
+                    next = st; nextIndex = index; break;
+                }
+                var strip = Ui.El("region-strip", list);
+                strip.name = "region-art-" + theme.Id;
+                strip.pickingMode = PickingMode.Ignore;
+                strip.style.height = Size.RegionStrip;
+                strip.style.flexShrink = 0f;
+                strip.style.marginTop = Kit.Gap;
+                strip.style.backgroundImage = new StyleBackground(Art.Background(theme.Id));
+                strip.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Cover);
+                string status = cleared < theme.Stages.Count
+                    ? $"{cleared}/{theme.Stages.Count} cleared" + (next != null ? $" · Rec. Lv {Recommended(next, nextIndex)}" : "")
+                    : $"Cleared {cleared}/{theme.Stages.Count}";
                 bool hunted = Features.Bounties && theme.Stages.Any(id => Bounties.OnStage(C, S, id).Count > 0); // a hunted target roams here (GG-T431)
                 var row = Ui.MenuRow(theme.Name, status, () => { region = t.Id; Refresh(); }, list, null, true);
                 row.name = "expedition-" + theme.Id;
@@ -82,6 +103,7 @@ namespace Convergence.App
                 // GG-T715: the region's board tile leads the row, badged Cleared (every stage won) or New (one still to win).
                 RowIcon.Badge(row.KindIcon(RowKind.Place, theme.Id), cleared == theme.Stages.Count ? RowKind.Cleared : RowKind.New);
                 if (cleared < theme.Stages.Count) row.Q<Label>("value")?.AddToClassList("gold");
+                if (next != null) Ui.Note($"Next: {next.Name}", list).name = "region-next-" + theme.Id;
             }
             if (locked > 0) Ui.MenuRow($"{locked} more stage{(locked == 1 ? "" : "s")} ahead", "Locked", null, list, null, false).KindIcon(RowKind.Locked);
         }
@@ -116,9 +138,7 @@ namespace Convergence.App
                 int index = stages.FindIndex(x => x.Id == st.Id);
                 bool cleared = S.ClearedStages.Contains(st.Id);
                 bool can = Progression.IsStageUnlocked(S, index);
-                // Same level BattleFactory.Build actually fights it at: the postgame bonus stages carry a
-                // LevelOverride, so the index-based curve alone advertised the wrong level for them (GG-T70).
-                int recommended = st.LevelOverride ?? Progression.RecommendedLevel(index);
+                int recommended = Recommended(st, index);
                 string state = cleared ? (k > 0 ? "Cleared · hunt" : "Cleared") : "New";
                 bool hunted = Features.Bounties && Bounties.OnStage(C, S, st.Id).Count > 0; // a hunted target roams here (GG-T431)
                 var row = Ui.MenuRow(st.Name, can ? $"{state} · Lv {recommended} · {RestedPool.LaunchCost} Stamina" : $"{state} · Locked", () => Launch(st, index), list, null, can);
@@ -140,6 +160,22 @@ namespace Convergence.App
                     Ui.Note($"Drops: {drops}", list);
                 }
             }
+        }
+
+        /// <summary>Same level BattleFactory.Build actually fights a stage at: the postgame bonus stages carry a
+        /// LevelOverride, so the index-based curve alone advertised the wrong level for them (GG-T70).</summary>
+        private static int Recommended(StageDef st, int index) => st.LevelOverride ?? Progression.RecommendedLevel(index);
+
+        /// <summary>GG-T1973: rows keep the kit row height instead of growing into the panel and spreading ~180 px apart;
+        /// a trailing spacer takes the spare height, so the list reads top-down with no gaps between its cards.</summary>
+        private static void Tighten(VisualElement list)
+        {
+            foreach (var row in list.Children())
+                if (row.ClassListContains("menu-row")) row.style.flexGrow = 0f;
+            var rest = Ui.El(null, list);
+            rest.name = "stage-list-rest";
+            rest.pickingMode = PickingMode.Ignore;
+            rest.style.flexGrow = 1f;
         }
 
         /// <summary>The Enter arrow at the right end of an enterable stage row (GG-T715), after its value.</summary>

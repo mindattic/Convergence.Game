@@ -698,6 +698,8 @@ namespace Convergence.App
         public const float IconS = 40, Chip = 50, IconM = 56, Orb = 60, Icon = 64, IconL = 76, AvatarW = 80, Glyph = 88,
             Avatar = 96, PartySlot = 180, Thumb = 120, Medallion = 140, Gem = 192, PortraitW = 360, PortraitH = 400,
             ArtW = 420, ArtH = 620;
+        // GG-T1973: the band of a region's backdrop over its card on Stage select.
+        public const float RegionStrip = 96;
         // GG-T673: the mana trails a mote leaves on its way to the spell bars. TrailSwing/TrailLift bound the bezier control
         // point's random sideways and upward offset.
         public const float TrailSpark = 22, TrailSwing = 120, TrailLift = 160;
