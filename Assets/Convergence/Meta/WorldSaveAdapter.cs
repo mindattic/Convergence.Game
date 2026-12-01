@@ -85,6 +85,16 @@ namespace Convergence.Meta
             r.GuardiansCleared = new List<string>(state.GuardianCleared);
         }
 
+        /// <summary>GG-T2379: the waystones woken across every region (what eases the Somnolith).</summary>
+        public static int WokenCount(WorldSave w)
+        {
+            int n = 0;
+            if (w?.Regions != null)
+                foreach (var r in w.Regions.Values)
+                    if (r?.Woken != null) n += r.Woken.Count;
+            return n;
+        }
+
         public static WaystoneDust Dust(RegionSave r, WaystoneState state, WaystoneDustConfig config = null)
         {
             var dust = new WaystoneDust(state, config);

@@ -101,7 +101,7 @@ namespace Convergence.App
         private readonly SkyRegionDef region;
         private readonly BackdropLayerDef layer;
         private readonly StageDepthsDef depth;
-        private readonly float aspect, moonAspect, somAspect, start;
+        private readonly float aspect, moonAspect, somAspect, somSize, start;
         private readonly bool still, live, liveMoon;
         private Color tint = Palette.White;
         private float w, h, skyBottom, refW;
@@ -113,6 +113,9 @@ namespace Convergence.App
             this.bg = bg; this.layer = layer; this.def = def; this.still = still;
             bg.AddToClassList(RootClass);
             region = def.RegionFor(theme);
+            // GG-T2379 (BIBLE 28.8): every woken waystone eases the Somnolith a step smaller.
+            var save = GameApp.I != null ? GameApp.I.Save : null;
+            somSize = Core.World.WaystoneDust.SomnolithSize(region.Size, save != null ? Meta.WorldSaveAdapter.WokenCount(save.World) : 0);
             aspect = (float)fgTex.width / fgTex.height;
             start = Time.realtimeSinceStartup;
             bg.style.backgroundImage = StyleKeyword.None;
@@ -328,8 +331,8 @@ namespace Convergence.App
             else if (moon != null) Place(moon, def.Moon.Size, moonAspect, def.Moon.X, def.Moon.Y, def.Moon.Rotation);
             // The live satellite fills FillHeight of its square frame, so the frame is enlarged to keep the body the
             // size the flat art was; it tumbles on its own, so no fixed rotation.
-            if (som != null && live) Place(som, region.Size / SomnolithRig.FillHeight, 1f, region.X, region.Y, 0f);
-            else if (som != null) Place(som, region.Size, somAspect, region.X, region.Y, region.Rotation);
+            if (som != null && live) Place(som, somSize / SomnolithRig.FillHeight, 1f, region.X, region.Y, 0f);
+            else if (som != null) Place(som, somSize, somAspect, region.X, region.Y, region.Rotation);
             foreach (var sh in shards)
             {
                 float sw = sh.Size * refW;
@@ -337,7 +340,7 @@ namespace Convergence.App
                 sh.El.style.left = Space.S0; sh.El.style.top = sh.Y * skyBottom - sw * sh.Aspect / 2f;
             }
             // The wake leaves the Somnolith's centre along Angle; each piece is sized once at its largest and scaled in Tick.
-            somX = region.X * w; somY = region.Y * skyBottom; somR = region.Size * refW / 2f;
+            somX = region.X * w; somY = region.Y * skyBottom; somR = somSize * refW / 2f;
             if (wake != null)
             {
                 float a = wake.Angle * Mathf.Deg2Rad;
