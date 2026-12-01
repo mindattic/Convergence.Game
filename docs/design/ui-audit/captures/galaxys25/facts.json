@@ -1,6 +1,6 @@
 {
  "device": "galaxys25",
- "captured": "2026-11-28T08:30:09",
+ "captured": "2026-12-01T16:01:04",
  "screens": {
   "title": {
    "screen": "title",
@@ -42,22 +42,8 @@
      "mm": 7.4
     },
     "checked": 6,
-    "undersizedCount": 1,
-    "undersized": [
-     {
-      "target": "Start Campaign",
-      "w": {
-       "px": 920,
-       "dp": 283.1,
-       "mm": 51.9
-      },
-      "h": {
-       "px": 130,
-       "dp": 40.0,
-       "mm": 7.3
-      }
-     }
-    ],
+    "undersizedCount": 0,
+    "undersized": [],
     "gapFloor": {
      "px": 24,
      "dp": 7.4,
@@ -86,7 +72,7 @@
     "total": 6
    },
    "text": {
-    "count": 10,
+    "count": 11,
     "captionFloor": {
      "px": 30,
      "dp": 9.2,
@@ -103,16 +89,17 @@
      "mm": 2.3
     },
     "underCaptionFloor": 0,
-    "contrastSamples": 10,
+    "contrastSamples": 11,
     "contrastFails": 0,
-    "minContrast": 5.44,
+    "coveredCount": 0,
+    "minContrast": 5.42,
     "items": [
      {
-      "text": "GRIDGAME",
+      "text": "CONVERGENCE",
       "rect": [
-       467.0,
-       666.0,
-       234.0,
+       420.0,
+       535.0,
+       329.0,
        64.0
       ],
       "size": {
@@ -121,11 +108,36 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
-       "bg": "#443a53",
-       "ratio": 8.56,
-       "worstStop": 8.56,
+       "bg": "#443c54",
+       "ratio": 8.36,
+       "worstStop": 8.36,
+       "need": 4.5,
+       "pass": true
+      }
+     },
+     {
+      "text": "Fall of Somnolith",
+      "rect": [
+       393.0,
+       604.0,
+       384.0,
+       66.0
+      ],
+      "size": {
+       "px": 40,
+       "dp": 12.3,
+       "mm": 2.3
+      },
+      "large": false,
+      "covered": null,
+      "contrast": {
+       "fg": "#ffffff",
+       "bg": "#23202c",
+       "ratio": 15.98,
+       "worstStop": 15.98,
        "need": 4.5,
        "pass": true
       }
@@ -134,7 +146,7 @@
       "text": "Slide. Flank. Strike.",
       "rect": [
        366.0,
-       761.0,
+       701.0,
        436.0,
        66.0
       ],
@@ -144,11 +156,12 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
-       "fg": "#a4a3bc",
-       "bg": "#2c1f2c",
-       "ratio": 6.37,
-       "worstStop": 6.37,
+       "fg": "#ffffff",
+       "bg": "#271f2c",
+       "ratio": 15.93,
+       "worstStop": 15.93,
        "need": 4.5,
        "pass": true
       }
@@ -157,7 +170,7 @@
       "text": "Start Campaign",
       "rect": [
        280.0,
-       997.0,
+       953.0,
        719.0,
        65.0
       ],
@@ -167,6 +180,7 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
        "bg": "#181625",
@@ -180,7 +194,7 @@
       "text": "Load",
       "rect": [
        275.0,
-       1149.0,
+       1137.0,
        730.0,
        66.0
       ],
@@ -190,11 +204,12 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
-       "fg": "#9897a5",
-       "bg": "#232137",
-       "ratio": 5.44,
-       "worstStop": 5.44,
+       "fg": "#9898a5",
+       "bg": "#232237",
+       "ratio": 5.42,
+       "worstStop": 5.42,
        "need": 4.5,
        "pass": true
       }
@@ -203,7 +218,7 @@
       "text": "Profile",
       "rect": [
        275.0,
-       1304.0,
+       1323.0,
        558.0,
        66.0
       ],
@@ -213,6 +228,7 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
        "bg": "#201f32",
@@ -226,7 +242,7 @@
       "text": "Scenario",
       "rect": [
        852.0,
-       1304.0,
+       1323.0,
        176.0,
        66.0
       ],
@@ -236,6 +252,7 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#ffd959",
        "bg": "#211f32",
@@ -249,7 +266,7 @@
       "text": "Settings",
       "rect": [
        275.0,
-       1459.0,
+       1511.0,
        730.0,
        66.0
       ],
@@ -259,6 +276,7 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
        "bg": "#1e1c2e",
@@ -272,7 +290,7 @@
       "text": "About",
       "rect": [
        275.0,
-       1614.0,
+       1699.0,
        730.0,
        66.0
       ],
@@ -282,6 +300,7 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
        "bg": "#1b1a29",
@@ -295,7 +314,7 @@
       "text": "Credits",
       "rect": [
        275.0,
-       1770.0,
+       1885.0,
        730.0,
        66.0
       ],
@@ -305,6 +324,7 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
        "bg": "#181725",
@@ -328,11 +348,12 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
-       "fg": "#a4a3bc",
+       "fg": "#e6e6ee",
        "bg": "#202128",
-       "ratio": 6.52,
-       "worstStop": 6.52,
+       "ratio": 12.91,
+       "worstStop": 12.91,
        "need": 4.5,
        "pass": true
       }
@@ -362,20 +383,20 @@
    "polish": {
     "counts": {
      "POL-A2": {
-      "checkedCount": 10,
+      "checkedCount": 11,
       "failed": 0
      },
      "POL-A3": {
-      "checkedCount": 10,
+      "checkedCount": 11,
       "failed": 0
      },
      "POL-C5": {
-      "checkedCount": 18,
+      "checkedCount": 19,
       "failed": 0
      },
      "POL-C2": {
       "checkedCount": 6,
-      "failed": 1
+      "failed": 0
      },
      "POL-C3": {
       "checkedCount": 6,
@@ -387,11 +408,6 @@
      }
     },
     "findings": [
-     {
-      "rule": "POL-C2",
-      "subject": "Start Campaign",
-      "detail": "920x130 < 132x132"
-     },
      {
       "rule": "POL-C3",
       "subject": "Start Campaign",
@@ -406,11 +422,13 @@
     "fill": {
      "minX": 93.0,
      "maxX": 1077.0,
-     "band": 666.0,
+     "band": 535.0,
      "main": 984.0
     }
    },
-   "layoutProblems": []
+   "layoutProblems": [],
+   "page": 1,
+   "pages": 1
   },
   "hub": {
    "screen": "hub",
@@ -27349,14 +27367,15 @@
     "underCaptionFloor": 0,
     "contrastSamples": 2,
     "contrastFails": 0,
-    "minContrast": 11.46,
+    "coveredCount": 0,
+    "minContrast": 11.74,
     "items": [
      {
       "text": "Credits",
       "rect": [
-       194.0,
-       149.0,
-       949.0,
+       227.0,
+       167.0,
+       916.0,
        66.0
       ],
       "size": {
@@ -27365,6 +27384,7 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
        "bg": "#100f1c",
@@ -27375,10 +27395,10 @@
       }
      },
      {
-      "text": "GRIDGAME A MindAttic game \u2014 design, code\u2026",
+      "text": "CONVERGENCE: FALL OF SOMNOLITH A MindAtt\u2026",
       "rect": [
        50.0,
-       298.0,
+       329.0,
        1050.0,
        2844.0
       ],
@@ -27388,11 +27408,12 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
-       "bg": "#2a293a",
-       "ratio": 11.46,
-       "worstStop": 11.46,
+       "bg": "#28273a",
+       "ratio": 11.74,
+       "worstStop": 11.74,
        "need": 4.5,
        "pass": true
       }
@@ -27454,7 +27475,9 @@
      "main": 1124.0
     }
    },
-   "layoutProblems": []
+   "layoutProblems": [],
+   "page": 1,
+   "pages": 2
   },
   "newgame": {
    "screen": "newgame",
@@ -27528,14 +27551,15 @@
     "underCaptionFloor": 0,
     "contrastSamples": 7,
     "contrastFails": 0,
-    "minContrast": 11.98,
+    "coveredCount": 0,
+    "minContrast": 11.95,
     "items": [
      {
       "text": "Start Campaign",
       "rect": [
-       194.0,
-       149.0,
-       949.0,
+       227.0,
+       167.0,
+       916.0,
        66.0
       ],
       "size": {
@@ -27544,6 +27568,7 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
        "bg": "#11111e",
@@ -27557,7 +27582,7 @@
       "text": "Choose a slot",
       "rect": [
        50.0,
-       1736.0,
+       1608.0,
        1067.0,
        66.0
       ],
@@ -27567,20 +27592,21 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
-       "bg": "#26253c",
-       "ratio": 11.98,
-       "worstStop": 11.98,
+       "bg": "#27253c",
+       "ratio": 11.95,
+       "worstStop": 11.95,
        "need": 4.5,
        "pass": true
       }
      },
      {
-      "text": "Slot 1 \u2014 Empty",
+      "text": "Slot 1 \u00b7 Empty",
       "rect": [
        205.0,
-       1856.0,
+       1743.0,
        870.0,
        66.0
       ],
@@ -27590,20 +27616,21 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
-       "bg": "#232237",
-       "ratio": 12.48,
-       "worstStop": 12.48,
+       "bg": "#242238",
+       "ratio": 12.43,
+       "worstStop": 12.43,
        "need": 4.5,
        "pass": true
       }
      },
      {
-      "text": "Slot 2 \u2014 Empty",
+      "text": "Slot 2 \u00b7 Empty",
       "rect": [
        205.0,
-       2011.0,
+       1929.0,
        870.0,
        66.0
       ],
@@ -27613,6 +27640,7 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
        "bg": "#201f32",
@@ -27623,10 +27651,10 @@
       }
      },
      {
-      "text": "Slot 3 \u2014 Empty",
+      "text": "Slot 3 \u00b7 Empty",
       "rect": [
        205.0,
-       2166.0,
+       2117.0,
        870.0,
        66.0
       ],
@@ -27636,11 +27664,12 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
-       "bg": "#1c1b2c",
-       "ratio": 13.62,
-       "worstStop": 13.62,
+       "bg": "#1d1b2c",
+       "ratio": 13.58,
+       "worstStop": 13.58,
        "need": 4.5,
        "pass": true
       }
@@ -27649,7 +27678,7 @@
       "text": "More options",
       "rect": [
        205.0,
-       2321.0,
+       2305.0,
        765.0,
        66.0
       ],
@@ -27659,11 +27688,12 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
-       "bg": "#191826",
-       "ratio": 14.1,
-       "worstStop": 14.1,
+       "bg": "#191825",
+       "ratio": 14.11,
+       "worstStop": 14.11,
        "need": 4.5,
        "pass": true
       }
@@ -27672,7 +27702,7 @@
       "text": "Show",
       "rect": [
        990.0,
-       2321.0,
+       2305.0,
        108.0,
        66.0
       ],
@@ -27682,6 +27712,7 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
        "bg": "#191826",
@@ -27744,17 +27775,19 @@
      {
       "rule": "POL-C9",
       "subject": "newgame",
-      "detail": "empty band 1466px > 15% of 2541"
+      "detail": "empty band 1308px > 15% of 2541"
      }
     ],
     "fill": {
      "minX": 23.0,
      "maxX": 1147.0,
-     "band": 1466.0,
+     "band": 1308.0,
      "main": 1124.0
     }
    },
-   "layoutProblems": []
+   "layoutProblems": [],
+   "page": 1,
+   "pages": 1
   },
   "load": {
    "screen": "load",
@@ -27828,14 +27861,15 @@
     "underCaptionFloor": 0,
     "contrastSamples": 5,
     "contrastFails": 0,
-    "minContrast": 5.46,
+    "coveredCount": 0,
+    "minContrast": 5.45,
     "items": [
      {
       "text": "Load",
       "rect": [
-       194.0,
-       149.0,
-       949.0,
+       227.0,
+       167.0,
+       916.0,
        66.0
       ],
       "size": {
@@ -27844,6 +27878,7 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
        "bg": "#11111e",
@@ -27857,7 +27892,7 @@
       "text": "Choose a save",
       "rect": [
        50.0,
-       1891.0,
+       1796.0,
        1067.0,
        66.0
       ],
@@ -27867,6 +27902,7 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
        "bg": "#26243c",
@@ -27877,10 +27913,10 @@
       }
      },
      {
-      "text": "Slot 1 \u2014 Empty",
+      "text": "Slot 1 \u00b7 Empty",
       "rect": [
        205.0,
-       2011.0,
+       1929.0,
        870.0,
        66.0
       ],
@@ -27890,20 +27926,21 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#9897a4",
-       "bg": "#222136",
-       "ratio": 5.46,
-       "worstStop": 5.46,
+       "bg": "#232136",
+       "ratio": 5.45,
+       "worstStop": 5.45,
        "need": 4.5,
        "pass": true
       }
      },
      {
-      "text": "Slot 2 \u2014 Empty",
+      "text": "Slot 2 \u00b7 Empty",
       "rect": [
        205.0,
-       2166.0,
+       2117.0,
        870.0,
        66.0
       ],
@@ -27913,20 +27950,21 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
-       "fg": "#9696a1",
-       "bg": "#1e1d2e",
-       "ratio": 5.63,
-       "worstStop": 5.63,
+       "fg": "#9696a2",
+       "bg": "#1e1d2f",
+       "ratio": 5.62,
+       "worstStop": 5.62,
        "need": 4.5,
        "pass": true
       }
      },
      {
-      "text": "Slot 3 \u2014 Empty",
+      "text": "Slot 3 \u00b7 Empty",
       "rect": [
        205.0,
-       2321.0,
+       2305.0,
        870.0,
        66.0
       ],
@@ -27936,11 +27974,12 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#94949e",
-       "bg": "#191826",
-       "ratio": 5.8,
-       "worstStop": 5.8,
+       "bg": "#1a1827",
+       "ratio": 5.79,
+       "worstStop": 5.79,
        "need": 4.5,
        "pass": true
       }
@@ -27998,17 +28037,19 @@
      {
       "rule": "POL-C9",
       "subject": "load",
-      "detail": "empty band 1621px > 15% of 2541"
+      "detail": "empty band 1495px > 15% of 2541"
      }
     ],
     "fill": {
      "minX": 23.0,
      "maxX": 1147.0,
-     "band": 1621.0,
+     "band": 1495.0,
      "main": 1124.0
     }
    },
-   "layoutProblems": []
+   "layoutProblems": [],
+   "page": 1,
+   "pages": 1
   },
   "profiles": {
    "screen": "profiles",
@@ -28050,22 +28091,8 @@
      "mm": 7.4
     },
     "checked": 5,
-    "undersizedCount": 1,
-    "undersized": [
-     {
-      "target": "Scenario",
-      "w": {
-       "px": 1027,
-       "dp": 316.0,
-       "mm": 57.9
-      },
-      "h": {
-       "px": 130,
-       "dp": 40.0,
-       "mm": 7.3
-      }
-     }
-    ],
+    "undersizedCount": 0,
+    "undersized": [],
     "gapFloor": {
      "px": 24,
      "dp": 7.4,
@@ -28096,14 +28123,15 @@
     "underCaptionFloor": 0,
     "contrastSamples": 8,
     "contrastFails": 0,
-    "minContrast": 6.05,
+    "coveredCount": 0,
+    "minContrast": 6.09,
     "items": [
      {
       "text": "Profiles",
       "rect": [
-       194.0,
-       149.0,
-       949.0,
+       227.0,
+       167.0,
+       916.0,
        66.0
       ],
       "size": {
@@ -28112,6 +28140,7 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
        "bg": "#11111e",
@@ -28125,7 +28154,7 @@
       "text": "Choose a profile",
       "rect": [
        50.0,
-       298.0,
+       329.0,
        1067.0,
        66.0
       ],
@@ -28135,6 +28164,7 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
        "bg": "#27253d",
@@ -28148,7 +28178,7 @@
       "text": "Each profile keeps its own settings and \u2026",
       "rect": [
        50.0,
-       376.0,
+       407.0,
        1067.0,
        126.0
       ],
@@ -28158,11 +28188,12 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#a4a3bc",
-       "bg": "#26253c",
-       "ratio": 6.05,
-       "worstStop": 6.05,
+       "bg": "#26243c",
+       "ratio": 6.1,
+       "worstStop": 6.1,
        "need": 4.5,
        "pass": true
       }
@@ -28171,7 +28202,7 @@
       "text": "Scenario",
       "rect": [
        226.0,
-       1954.0,
+       1877.0,
        683.0,
        65.0
       ],
@@ -28181,11 +28212,12 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#ffd959",
-       "bg": "#13121b",
-       "ratio": 13.56,
-       "worstStop": 13.56,
+       "bg": "#13121c",
+       "ratio": 13.55,
+       "worstStop": 13.55,
        "need": 4.5,
        "pass": true
       }
@@ -28194,7 +28226,7 @@
       "text": "Playing",
       "rect": [
        928.0,
-       1954.0,
+       1877.0,
        147.0,
        65.0
       ],
@@ -28204,11 +28236,12 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
-       "bg": "#13121b",
-       "ratio": 14.97,
-       "worstStop": 14.97,
+       "bg": "#13131c",
+       "ratio": 14.87,
+       "worstStop": 14.87,
        "need": 4.5,
        "pass": true
       }
@@ -28217,8 +28250,8 @@
       "text": "Rename",
       "rect": [
        219.0,
-       2109.0,
-       159.0,
+       2063.0,
+       161.0,
        66.0
       ],
       "size": {
@@ -28227,6 +28260,7 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
        "bg": "#2a2840",
@@ -28240,7 +28274,7 @@
       "text": "Delete",
       "rect": [
        916.0,
-       2109.0,
+       2063.0,
        138.0,
        66.0
       ],
@@ -28250,6 +28284,7 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#ffb0b8",
        "bg": "#3c1a26",
@@ -28263,7 +28298,7 @@
       "text": "New profile",
       "rect": [
        814.0,
-       2330.0,
+       2313.0,
        242.0,
        66.0
       ],
@@ -28273,6 +28308,7 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#0c0c16",
        "bg": "#7590c8",
@@ -28324,7 +28360,7 @@
      },
      "POL-C2": {
       "checkedCount": 5,
-      "failed": 1
+      "failed": 0
      },
      "POL-C3": {
       "checkedCount": 5,
@@ -28335,13 +28371,7 @@
       "failed": 0
      }
     },
-    "findings": [
-     {
-      "rule": "POL-C2",
-      "subject": "Scenario",
-      "detail": "1027x130 < 132x132"
-     }
-    ],
+    "findings": [],
     "fill": {
      "minX": 23.0,
      "maxX": 1147.0,
@@ -28349,7 +28379,9 @@
      "main": 1124.0
     }
    },
-   "layoutProblems": []
+   "layoutProblems": [],
+   "page": 1,
+   "pages": 1
   },
   "newprofile": {
    "screen": "newprofile",
@@ -28422,15 +28454,16 @@
     },
     "underCaptionFloor": 0,
     "contrastSamples": 4,
-    "contrastFails": 1,
-    "minContrast": 2.17,
+    "contrastFails": 0,
+    "coveredCount": 0,
+    "minContrast": 6.72,
     "items": [
      {
       "text": "New Profile",
       "rect": [
-       194.0,
-       149.0,
-       949.0,
+       227.0,
+       167.0,
+       916.0,
        66.0
       ],
       "size": {
@@ -28439,6 +28472,7 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
        "bg": "#11111e",
@@ -28452,7 +28486,7 @@
       "text": "Name your profile",
       "rect": [
        50.0,
-       298.0,
+       1999.0,
        1067.0,
        66.0
       ],
@@ -28462,6 +28496,7 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
        "bg": "#26243b",
@@ -28475,7 +28510,7 @@
       "text": "Cancel",
       "rect": [
        593.0,
-       564.0,
+       2313.0,
        138.0,
        66.0
       ],
@@ -28485,6 +28520,7 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
        "bg": "#2a2840",
@@ -28498,7 +28534,7 @@
       "text": "Create",
       "rect": [
        916.0,
-       564.0,
+       2317.0,
        139.0,
        66.0
       ],
@@ -28508,13 +28544,14 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
-       "fg": "#272e43",
-       "bg": "#506087",
-       "ratio": 2.17,
-       "worstStop": 2.17,
+       "fg": "#a4a3bc",
+       "bg": "#1e1d2e",
+       "ratio": 6.72,
+       "worstStop": 6.72,
        "need": 4.5,
-       "pass": false
+       "pass": true
       }
      }
     ]
@@ -28570,17 +28607,19 @@
      {
       "rule": "POL-C9",
       "subject": "profile-name",
-      "detail": "empty band 1859px > 15% of 2541"
+      "detail": "empty band 1699px > 15% of 2541"
      }
     ],
     "fill": {
      "minX": 23.0,
      "maxX": 1147.0,
-     "band": 1859.0,
+     "band": 1699.0,
      "main": 1124.0
     }
    },
-   "layoutProblems": []
+   "layoutProblems": [],
+   "page": 1,
+   "pages": 1
   },
   "createprofile": {
    "screen": "createprofile",
@@ -28654,6 +28693,7 @@
     "underCaptionFloor": 0,
     "contrastSamples": 6,
     "contrastFails": 0,
+    "coveredCount": 0,
     "minContrast": 6.09,
     "items": [
      {
@@ -28670,6 +28710,7 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
        "bg": "#11111e",
@@ -28683,7 +28724,7 @@
       "text": "Who leads the crew?",
       "rect": [
        50.0,
-       291.0,
+       1732.0,
        1067.0,
        66.0
       ],
@@ -28693,6 +28734,7 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
        "bg": "#26253c",
@@ -28706,7 +28748,7 @@
       "text": "This is the name the story calls you. It\u2026",
       "rect": [
        120.0,
-       364.0,
+       1805.0,
        1001.0,
        126.0
       ],
@@ -28716,11 +28758,12 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#a4a3bc",
-       "bg": "#242238",
-       "ratio": 6.27,
-       "worstStop": 6.27,
+       "bg": "#242339",
+       "ratio": 6.21,
+       "worstStop": 6.21,
        "need": 4.5,
        "pass": true
       }
@@ -28729,9 +28772,9 @@
       "text": "Commander",
       "rect": [
        68.0,
-       509.0,
+       1951.0,
        1034.0,
-       124.0
+       157.0
       ],
       "size": {
        "px": 40,
@@ -28739,6 +28782,7 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#f4f4f6",
        "bg": "#0e0e12",
@@ -28752,7 +28796,7 @@
       "text": "Music, sound, difficulty and the rest ar\u2026",
       "rect": [
        120.0,
-       659.0,
+       2133.0,
        1001.0,
        126.0
       ],
@@ -28762,11 +28806,12 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#a4a3bc",
-       "bg": "#1c1b2b",
-       "ratio": 6.88,
-       "worstStop": 6.88,
+       "bg": "#1d1b2c",
+       "ratio": 6.86,
+       "worstStop": 6.86,
        "need": 4.5,
        "pass": true
       }
@@ -28775,7 +28820,7 @@
       "text": "Create",
       "rect": [
        916.0,
-       823.0,
+       2313.0,
        139.0,
        66.0
       ],
@@ -28785,6 +28830,7 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#0c0c16",
        "bg": "#7590c8",
@@ -28847,17 +28893,19 @@
      {
       "rule": "POL-C9",
       "subject": "create-profile",
-      "detail": "empty band 1600px > 15% of 2541"
+      "detail": "empty band 1499px > 15% of 2541"
      }
     ],
     "fill": {
      "minX": 23.0,
      "maxX": 1147.0,
-     "band": 1600.0,
+     "band": 1499.0,
      "main": 1124.0
     }
    },
-   "layoutProblems": []
+   "layoutProblems": [],
+   "page": 1,
+   "pages": 1
   },
   "splash": {
    "screen": "splash",
@@ -28931,7 +28979,8 @@
     "underCaptionFloor": 0,
     "contrastSamples": 6,
     "contrastFails": 0,
-    "minContrast": 6.09,
+    "coveredCount": 0,
+    "minContrast": 6.01,
     "items": [
      {
       "text": "Create Profile",
@@ -28947,6 +28996,7 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
        "bg": "#11111e",
@@ -28960,7 +29010,7 @@
       "text": "Who leads the crew?",
       "rect": [
        50.0,
-       291.0,
+       1732.0,
        1067.0,
        66.0
       ],
@@ -28970,11 +29020,12 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
-       "bg": "#26243c",
-       "ratio": 12.08,
-       "worstStop": 12.08,
+       "bg": "#26253c",
+       "ratio": 11.98,
+       "worstStop": 11.98,
        "need": 4.5,
        "pass": true
       }
@@ -28983,7 +29034,7 @@
       "text": "This is the name the story calls you. It\u2026",
       "rect": [
        120.0,
-       364.0,
+       1805.0,
        1001.0,
        126.0
       ],
@@ -28993,11 +29044,12 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#a4a3bc",
-       "bg": "#242238",
-       "ratio": 6.27,
-       "worstStop": 6.27,
+       "bg": "#242339",
+       "ratio": 6.21,
+       "worstStop": 6.21,
        "need": 4.5,
        "pass": true
       }
@@ -29005,10 +29057,10 @@
      {
       "text": "Commander",
       "rect": [
-       72.0,
-       519.0,
-       1027.0,
-       68.0
+       68.0,
+       1951.0,
+       1034.0,
+       157.0
       ],
       "size": {
        "px": 40,
@@ -29016,11 +29068,12 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
-       "fg": "#ffffff",
-       "bg": "#101015",
-       "ratio": 18.97,
-       "worstStop": 18.97,
+       "fg": "#f4f4f6",
+       "bg": "#0e0e12",
+       "ratio": 17.54,
+       "worstStop": 17.54,
        "need": 4.5,
        "pass": true
       }
@@ -29029,7 +29082,7 @@
       "text": "Music, sound, difficulty and the rest ar\u2026",
       "rect": [
        120.0,
-       622.0,
+       2133.0,
        1001.0,
        126.0
       ],
@@ -29039,6 +29092,7 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#a4a3bc",
        "bg": "#1d1b2c",
@@ -29052,7 +29106,7 @@
       "text": "Create",
       "rect": [
        916.0,
-       788.0,
+       2313.0,
        139.0,
        66.0
       ],
@@ -29062,11 +29116,12 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#0c0c16",
-       "bg": "#7590c8",
-       "ratio": 6.09,
-       "worstStop": 6.09,
+       "bg": "#748fc6",
+       "ratio": 6.01,
+       "worstStop": 6.01,
        "need": 4.5,
        "pass": true
       }
@@ -29124,17 +29179,19 @@
      {
       "rule": "POL-C9",
       "subject": "create-profile",
-      "detail": "empty band 1634px > 15% of 2541"
+      "detail": "empty band 1499px > 15% of 2541"
      }
     ],
     "fill": {
      "minX": 23.0,
      "maxX": 1147.0,
-     "band": 1634.0,
+     "band": 1499.0,
      "main": 1124.0
     }
    },
-   "layoutProblems": []
+   "layoutProblems": [],
+   "page": 1,
+   "pages": 1
   },
   "diamonds": {
    "screen": "diamonds",
@@ -32602,14 +32659,15 @@
     "underCaptionFloor": 0,
     "contrastSamples": 12,
     "contrastFails": 0,
-    "minContrast": 6.36,
+    "coveredCount": 0,
+    "minContrast": 6.3,
     "items": [
      {
       "text": "About",
       "rect": [
-       194.0,
-       149.0,
-       949.0,
+       227.0,
+       167.0,
+       916.0,
        66.0
       ],
       "size": {
@@ -32618,6 +32676,7 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
        "bg": "#100f1c",
@@ -32628,10 +32687,10 @@
       }
      },
      {
-      "text": "GridGame",
+      "text": "Convergence: Fall of Somnolith",
       "rect": [
        48.0,
-       310.0,
+       341.0,
        1073.0,
        66.0
       ],
@@ -32641,11 +32700,12 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#ffd959",
-       "bg": "#26243c",
-       "ratio": 10.94,
-       "worstStop": 10.94,
+       "bg": "#27253c",
+       "ratio": 10.82,
+       "worstStop": 10.82,
        "need": 4.5,
        "pass": true
       }
@@ -32654,7 +32714,7 @@
       "text": "MindAttic LLC",
       "rect": [
        50.0,
-       384.0,
+       415.0,
        1067.0,
        66.0
       ],
@@ -32664,6 +32724,7 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
        "bg": "#25233a",
@@ -32674,10 +32735,10 @@
       }
      },
      {
-      "text": "Version 1.0.0 (build 34669638, developme\u2026",
+      "text": "Version 1.0.0 (build e088671d, developme\u2026",
       "rect": [
        50.0,
-       455.0,
+       486.0,
        1067.0,
        66.0
       ],
@@ -32687,11 +32748,12 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
-       "bg": "#242338",
-       "ratio": 12.33,
-       "worstStop": 12.33,
+       "bg": "#252339",
+       "ratio": 12.28,
+       "worstStop": 12.28,
        "need": 4.5,
        "pass": true
       }
@@ -32700,7 +32762,7 @@
       "text": "\u00a9 2026 MindAttic LLC. All rights reserve\u2026",
       "rect": [
        120.0,
-       523.0,
+       554.0,
        1001.0,
        66.0
       ],
@@ -32710,11 +32772,12 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#a4a3bc",
-       "bg": "#232136",
-       "ratio": 6.36,
-       "worstStop": 6.36,
+       "bg": "#232237",
+       "ratio": 6.3,
+       "worstStop": 6.3,
        "need": 4.5,
        "pass": true
       }
@@ -32723,7 +32786,7 @@
       "text": "Legal",
       "rect": [
        48.0,
-       612.0,
+       643.0,
        1073.0,
        66.0
       ],
@@ -32733,11 +32796,12 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#ffd959",
-       "bg": "#211f32",
-       "ratio": 11.73,
-       "worstStop": 11.73,
+       "bg": "#212034",
+       "ratio": 11.6,
+       "worstStop": 11.6,
        "need": 4.5,
        "pass": true
       }
@@ -32746,7 +32810,7 @@
       "text": "Privacy policy",
       "rect": [
        205.0,
-       728.0,
+       775.0,
        767.0,
        66.0
       ],
@@ -32756,11 +32820,12 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
-       "bg": "#1e1d2f",
-       "ratio": 13.3,
-       "worstStop": 13.3,
+       "bg": "#1f1e30",
+       "ratio": 13.15,
+       "worstStop": 13.15,
        "need": 4.5,
        "pass": true
       }
@@ -32769,7 +32834,7 @@
       "text": "Open",
       "rect": [
        992.0,
-       728.0,
+       775.0,
        107.0,
        66.0
       ],
@@ -32779,11 +32844,12 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
-       "bg": "#1f1d2f",
-       "ratio": 13.27,
-       "worstStop": 13.27,
+       "bg": "#1f1e30",
+       "ratio": 13.15,
+       "worstStop": 13.15,
        "need": 4.5,
        "pass": true
       }
@@ -32792,7 +32858,7 @@
       "text": "Terms of service",
       "rect": [
        205.0,
-       883.0,
+       963.0,
        767.0,
        66.0
       ],
@@ -32802,6 +32868,7 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
        "bg": "#1c1a2a",
@@ -32815,7 +32882,7 @@
       "text": "Open",
       "rect": [
        992.0,
-       883.0,
+       963.0,
        107.0,
        66.0
       ],
@@ -32825,6 +32892,7 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
        "bg": "#1c1b2b",
@@ -32838,7 +32906,7 @@
       "text": "Third-party notices",
       "rect": [
        205.0,
-       1038.0,
+       1151.0,
        767.0,
        66.0
       ],
@@ -32848,6 +32916,7 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
        "bg": "#191825",
@@ -32861,7 +32930,7 @@
       "text": "Open",
       "rect": [
        992.0,
-       1038.0,
+       1151.0,
        107.0,
        66.0
       ],
@@ -32871,6 +32940,7 @@
        "mm": 2.3
       },
       "large": false,
+      "covered": null,
       "contrast": {
        "fg": "#e6e6ee",
        "bg": "#191826",
@@ -32933,17 +33003,19 @@
      {
       "rule": "POL-C9",
       "subject": "about",
-      "detail": "empty band 1377px > 15% of 2541"
+      "detail": "empty band 1249px > 15% of 2541"
      }
     ],
     "fill": {
      "minX": 23.0,
      "maxX": 1147.0,
-     "band": 1377.0,
+     "band": 1249.0,
      "main": 1124.0
     }
    },
-   "layoutProblems": []
+   "layoutProblems": [],
+   "page": 1,
+   "pages": 1
   },
   "results": {
    "screen": "results",
@@ -45351,6 +45423,192 @@
     }
    },
    "layoutProblems": []
+  },
+  "credits-p2": {
+   "screen": "credits-p2",
+   "method": "goto",
+   "landedOn": "credits",
+   "png": "docs/design/ui-audit/captures/galaxys25/credits-p2.png",
+   "device": {
+    "name": "galaxys25",
+    "px": [
+     1080,
+     2340
+    ],
+    "ppi": 416,
+    "pxPerUnit": 3.0,
+    "unit": "dp",
+    "devicePxPerDesignPx": 0.9231
+   },
+   "window": [
+    604,
+    1312
+   ],
+   "stage": {
+    "design": [
+     1170.0,
+     2541.0
+    ],
+    "framed": false,
+    "rect": [
+     0.0,
+     0.0,
+     604.0,
+     1312.0
+    ]
+   },
+   "tapTargets": {
+    "floor": {
+     "px": 132,
+     "dp": 40.6,
+     "mm": 7.4
+    },
+    "checked": 1,
+    "undersizedCount": 0,
+    "undersized": [],
+    "gapFloor": {
+     "px": 24,
+     "dp": 7.4,
+     "mm": 1.4
+    },
+    "gapsChecked": 0,
+    "tightGapCount": 0,
+    "tightGaps": [],
+    "total": 1
+   },
+   "text": {
+    "count": 2,
+    "captionFloor": {
+     "px": 30,
+     "dp": 9.2,
+     "mm": 1.7
+    },
+    "min": {
+     "px": 40,
+     "dp": 12.3,
+     "mm": 2.3
+    },
+    "median": {
+     "px": 40,
+     "dp": 12.3,
+     "mm": 2.3
+    },
+    "underCaptionFloor": 0,
+    "contrastSamples": 2,
+    "contrastFails": 0,
+    "coveredCount": 0,
+    "minContrast": 11.46,
+    "items": [
+     {
+      "text": "Credits",
+      "rect": [
+       227.0,
+       167.0,
+       916.0,
+       66.0
+      ],
+      "size": {
+       "px": 40,
+       "dp": 12.3,
+       "mm": 2.3
+      },
+      "large": false,
+      "covered": null,
+      "contrast": {
+       "fg": "#e6e6ee",
+       "bg": "#100f1c",
+       "ratio": 15.28,
+       "worstStop": 15.28,
+       "need": 4.5,
+       "pass": true
+      }
+     },
+     {
+      "text": "CONVERGENCE: FALL OF SOMNOLITH A MindAtt\u2026",
+      "rect": [
+       50.0,
+       -415.0,
+       1050.0,
+       2844.0
+      ],
+      "size": {
+       "px": 40,
+       "dp": 12.3,
+       "mm": 2.3
+      },
+      "large": false,
+      "covered": null,
+      "contrast": {
+       "fg": "#e6e6ee",
+       "bg": "#2a293a",
+       "ratio": 11.46,
+       "worstStop": 11.46,
+       "need": 4.5,
+       "pass": true
+      }
+     }
+    ]
+   },
+   "safeArea": {
+    "insets": {
+     "safeTop": 104.0,
+     "safeBottom": 78.0,
+     "design": [
+      1170.0,
+      2541.0
+     ],
+     "screens": [
+      104.602646,
+      2359.37085
+     ],
+     "device": "(x:0.00, y:0.00, width:604.00, height:1312.00)",
+     "screen": [
+      604,
+      1312
+     ]
+    },
+    "intrusions": []
+   },
+   "polish": {
+    "counts": {
+     "POL-A2": {
+      "checkedCount": 2,
+      "failed": 0
+     },
+     "POL-A3": {
+      "checkedCount": 2,
+      "failed": 0
+     },
+     "POL-C5": {
+      "checkedCount": 5,
+      "failed": 0
+     },
+     "POL-A5": {
+      "checkedCount": 1,
+      "failed": 0
+     },
+     "POL-C2": {
+      "checkedCount": 1,
+      "failed": 0
+     },
+     "POL-C9": {
+      "checkedCount": 1,
+      "failed": 0
+     }
+    },
+    "findings": [],
+    "fill": {
+     "minX": 23.0,
+     "maxX": 1147.0,
+     "band": 116.0,
+     "main": 1124.0
+    }
+   },
+   "layoutProblems": [],
+   "of": "credits",
+   "page": 2,
+   "pages": 2,
+   "scrollOffset": 743.841064
   }
  }
 }

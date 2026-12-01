@@ -41,7 +41,7 @@ namespace Convergence.App
             conduit.name = "title-conduit";
             conduit.style.width = Fit.C(56f);
             Stage(conduit);
-            var tag = Ui.Heading("Slide. Flank. Strike.", col, "dim");
+            var tag = Ui.Heading("Slide. Flank. Strike.", col); // GG-T2353: full text colour on the scrim; dim read 4.31:1 over the backdrop
             Ui.Margin(tag, top: Space.S16, bottom: Fit.H(4f));
             Ui.Scrim(tag); // GG-T1887
             Stage(tag);
@@ -77,7 +77,7 @@ namespace Convergence.App
             credits.KindIcon(RowKind.Lore);
             Ui.SelectFirst(menu);
 
-            var ver = Ui.Caption($"v{Application.version}", root, "dim corner-tag"); // GG-T1794: POL-C9 skips corner tags
+            var ver = Ui.Caption($"v{Application.version}", root, "corner-tag"); // GG-T1794: POL-C9 skips corner tags; GG-T2353: not dim (3.98:1)
             ver.style.position = Position.Absolute;
             ver.style.right = Space.S32; ver.style.bottom = Space.S24;
             Ui.Scrim(ver);
