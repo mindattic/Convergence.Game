@@ -130,6 +130,13 @@ namespace Convergence.App
                 });
                 return;
             }
+            // GG-T2351 (§25.0.4): once a Collector fight has worn the gear, the Blacksmith's repair lesson rings Repair all,
+            // even before he joins the caravan after The Tithe Moors III.
+            if (Coach.Pending(s, RepairLesson) && RepairPlan(GameApp.I.Content, s))
+            {
+                Coach.Run(RepairLessonFor(GameApp.I.Content, s));
+                return;
+            }
             if (Coach.Pending(s, "equip") && EquipPlan(GameApp.I.Content, s) is (HeroSave h, EquipmentSlot slot, ItemDef item))
             {
                 Coach.Run(EquipLesson(GameApp.I.Content, s, h, slot, item));
@@ -199,6 +206,47 @@ namespace Convergence.App
                         Done = () => GameApp.I.Router.Current is HeroScreen hs && hs.Id == "talents" },
                     new CoachStep { Caption = "Tap a node next to your trail to see its route and cost, then Buy route.",
                         Element = () => CampTipOverlay.Find("hex-board"), Info = true },
+                },
+            };
+        }
+
+        /// <summary>GG-T2351: the repair lesson's id (its save flag is "lesson:hub-repair") and the Collector fights that wear gear.</summary>
+        public const string RepairLesson = "hub-repair";
+        private static readonly string[] CollectorFights = { "prologue-bridge-a", "prologue-bridge-b" };
+
+        /// <summary>GG-T2351: a Collector fight is behind the party, gear is mended here, and Repair all can mend a due piece.</summary>
+        public static bool RepairPlan(ContentDb c, SaveData s) =>
+            s?.ClearedDrills != null && CollectorFights.Any(s.ClearedDrills.Contains) && Repair.CanRepairHere(c, s)
+            && Repair.DuePieces(c, s).Any(p => Repair.Cost(c, s, p) <= s.Gold);
+
+        private static CoachLesson RepairLessonFor(ContentDb c, SaveData s)
+        {
+            bool joined = CampNpcs.Joined(s, CampNpcs.Blacksmith);
+            bool OnRepair() => GameApp.I.Router.Current is BlacksmithScreen b && b.Id == "blacksmith";
+            var steps = joined && CampTipOverlay.Find("camp-blacksmith") != null
+                ? TapSteps(s, "camp-blacksmith")
+                : new List<CoachStep>();
+            if (steps.Count > 0)
+                steps.Add(new CoachStep { Caption = "Tap Repair.", Element = () => CampTipOverlay.Find("vendor-" + BlacksmithPage.RepairRow), Done = OnRepair });
+            steps.Add(new CoachStep
+            {
+                Caption = "Tap Repair all to mend every worn piece.",
+                Element = () => OnRepair() ? CampTipOverlay.Find(BlacksmithScreen.RepairAllButton) : null,
+                // Not joined yet: Edric comes to the party himself, so his Repair tab opens without a Camp row.
+                Enter = steps.Count > 0 ? null : () => { if (!OnRepair()) GameApp.I.Router.Push(new BlacksmithScreen()); },
+            });
+            return new CoachLesson
+            {
+                Id = RepairLesson, Kicker = "Camp", Title = "Repair",
+                Text = "The Collector's blows wore your gear down. Edric Vane, the smith who forged that plate, offers to mend it. Worn gear shatters in battle, so repair it while camped or at a settlement.",
+                Image = "Tutorial/" + RepairLesson,
+                Steps = steps,
+                // The repair is taught: the Blacksmith's own Repair tip would only repeat it.
+                Finished = how =>
+                {
+                    if (how != CoachEnd.Completed || GameApp.I.Save != s) return;
+                    CampTips.MarkSeen(s, CampNpcs.Blacksmith);
+                    GameApp.I.Persist();
                 },
             };
         }
