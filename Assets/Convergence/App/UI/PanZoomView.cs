@@ -106,6 +106,7 @@ namespace Convergence.App
         private Vector2 velocity;
         private float lastMoveTime;
         private IVisualElementScheduledItem fling;
+        private float flingLast;
 
         /// <summary><paramref name="zoomOff"/> locks <see cref="MinScale"/>/<see cref="MaxScale"/> to 1 (GG-T1721): pan
         /// and fling behave exactly as they do here, but every zoom gesture (wheel, pinch, <see cref="ZoomTo"/>) clamps
@@ -336,28 +337,27 @@ namespace Convergence.App
             return (a, b);
         }
 
+        // One ticker per view, paused between flings, so a fling allocates no closure or scheduled item.
         private void StartFling()
         {
-            StopFling();
-            float last = Time.realtimeSinceStartup;
-            fling = schedule.Execute(() =>
-            {
-                float now = Time.realtimeSinceStartup;
-                float dt = Mathf.Min(now - last, 0.05f);
-                last = now;
-                IdleFrameRate.Stir();
-                var before = State.Pan;
-                Apply(State.Pan + velocity * dt);
-                velocity = PanZoomMath.Decay(velocity, dt);
-                // Stop once it has slowed to a crawl or run into an edge.
-                if (velocity.sqrMagnitude < 20f * 20f || (State.Pan - before).sqrMagnitude < 0.01f) StopFling();
-            }).Every(16);
+            flingLast = Time.realtimeSinceStartup;
+            if (fling == null) fling = schedule.Execute(FlingStep).Every(16);
+            else fling.Resume();
         }
 
-        private void StopFling()
+        private void FlingStep()
         {
-            fling?.Pause();
-            fling = null;
+            float now = Time.realtimeSinceStartup;
+            float dt = Mathf.Min(now - flingLast, 0.05f);
+            flingLast = now;
+            IdleFrameRate.Stir();
+            var before = State.Pan;
+            Apply(State.Pan + velocity * dt);
+            velocity = PanZoomMath.Decay(velocity, dt);
+            // Stop once it has slowed to a crawl or run into an edge.
+            if (velocity.sqrMagnitude < 20f * 20f || (State.Pan - before).sqrMagnitude < 0.01f) StopFling();
         }
+
+        private void StopFling() => fling?.Pause();
     }
 }
