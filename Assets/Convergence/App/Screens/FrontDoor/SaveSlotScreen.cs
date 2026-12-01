@@ -171,6 +171,14 @@ namespace Convergence.App
             bool any = Drills.NewGameOrder(c).Any(id => c.TryStage(id) != null);
             if (!any || DemoMode.Active) { go(); return; }
             bool veteran = App.Settings?.DrillsFinished == true;
+            if (StoryBeats.HasPrologue(c)) // GG-T2383: Skip plays none of the prologue but keeps first-time lessons on
+            {
+                Confirm.Choose("New to " + GameApp.Series + "?",
+                    veteran ? "You've played the prologue before, Commander. Skip it and start at Camp, or play it again."
+                            : "The prologue teaches the board as the story begins. Skip it if you know the game.",
+                    "Play the prologue", RowKind.Enter, go, "Skip", RowKind.Station, () => App.Router.ResetTo(StoryBeats.SkipPrologue()), veteran, "newgame-drills");
+                return;
+            }
             void Skip()
             {
                 Coach.TurnOff(App.Save);

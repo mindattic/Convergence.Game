@@ -277,7 +277,47 @@ namespace Convergence.App
         /// Bolt, and the Red Mage who reads it.</summary>
         private const string BoltLesson = "camp-bolt", BoltChest = "chest_tithe", BoltTome = "tome_bolt", BoltHero = "redmage", BoltSkill = "bolt";
 
-        private static bool HasPrologue(ContentDb c) => c?.Campaign?.Prologue != null && c.Campaign.Prologue.Count > 0;
+        public static bool HasPrologue(ContentDb c) => c?.Campaign?.Prologue != null && c.Campaign.Prologue.Count > 0;
+
+        /// <summary>GG-T2383: the save is in one of the prologue's steps.</summary>
+        public static bool InPrologue(ContentDb c, SaveData s) =>
+            HasPrologue(c) && s?.Onboarding != null && Array.IndexOf(PrologueSteps, s.Onboarding.Step) >= 0;
+
+        /// <summary>GG-T2383: Start Campaign's Skip, or Skip tutorial during a prologue step: the prologue's outcome without
+        /// playing it. The Red Mage joins, the Barbarian knows Sunder and the Red Mage Bolt, two Healing Potions are in the
+        /// bag and on a bar, the Medic Wagon is granted, every prologue battle is cleared, the ward stone wakes and the
+        /// onboarding is done; Camp opens, camped. First-time lessons stay on.</summary>
+        public static GameScreen SkipPrologue()
+        {
+            var app = GameApp.I;
+            var c = app.Content;
+            var s = app.Save;
+            CampUnlocks.Wake(c, s);
+            if (s.Hero(BoltHero) == null && Summon.StoryPick(c, s, BoltHero, "Mage") is string mage)
+                Summon.Join(c, s, mage, JoinRoute.StoryRecruit);
+            GrantSunder(c, s);
+            var h = s.Hero(BoltHero);
+            if (h != null && !h.Known.Contains(BoltSkill) && c.TryItem(BoltTome) != null)
+            {
+                s.AddItem(BoltTome, 1);
+                if (!Tomes.Teach(c, s, BoltTome, BoltHero).Ok) s.AddItem(BoltTome, -1);
+            }
+            BarBolt(c, s);
+            if (c.TryItem(CampCoach.PotionId) != null)
+            {
+                s.AddItem(CampCoach.PotionId, 2);
+                if (CampCoach.PotionPlan(s) is (HeroSave carrier, int slot)) Abilities.Assign(c, s, carrier, slot, "item:" + CampCoach.PotionId);
+            }
+            CaravanUpgrades.Grant(s, CaravanUpgrades.MedicWagon);
+            s.ClearedDrills ??= new HashSet<string>();
+            foreach (var id in c.Campaign?.Prologue ?? new List<string>())
+                if (id != null) s.ClearedDrills.Add(id);
+            WakeWardStone(c, s);
+            Onboarding.Finish(s);
+            TravelRules.MakeCamp(s);
+            app.Persist();
+            return new HubScreen();
+        }
 
         /// <summary>Prologue step <paramref name="i"/>, its checkpoint written as it starts: its Prologue scenes, one after
         /// another, then its battle (whose results card carries on via <see cref="AfterPrologueBattle"/>) or the next step.

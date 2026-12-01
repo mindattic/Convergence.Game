@@ -269,6 +269,15 @@ namespace Convergence.App
                 Confirm.Show("Stop this drill's lessons and play on?", "Stop", () => End(CoachEnd.TurnedOff));
                 return;
             }
+            if (StoryBeats.InPrologue(GameApp.I.Content, GameApp.I.Save)) // GG-T2383: the same skip as Start Campaign's
+            {
+                Confirm.Show("Skip the rest of the prologue and go to Camp?", "Skip", () =>
+                {
+                    End(CoachEnd.TurnedOff);
+                    GameApp.I.Router.ResetTo(StoryBeats.SkipPrologue());
+                });
+                return;
+            }
             Confirm.Show("Turn off every tutorial lesson? You can replay them from Settings › How to play.", "Turn off", () =>
             {
                 var s = GameApp.I.Save;
