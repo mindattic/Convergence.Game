@@ -4,8 +4,14 @@ using Convergence.Core.Content;
 namespace Convergence.Meta
 {
     /// <summary>GG-T1392: the onboarding step a save is on, in order: the opening crawl, the tutorial drills, Camp's first
-    /// visit, done.</summary>
-    public enum OnboardingStep { Crawl, Drill, HubIntro, Done }
+    /// visit, done. GG-T2077: the prologue's steps (docs/STORY_SLICE.md) follow, numbered after Done so an older save
+    /// reads as it did.</summary>
+    public enum OnboardingStep
+    {
+        Crawl = 0, Drill = 1, HubIntro = 2, Done = 3,
+        Wake = 4, FirstFight = 5, Road = 6, Hamlet = 7, Shop = 8, Equip = 9, Bridge = 10, Withdraw = 11, Learn = 12,
+        Rematch = 13, Stone = 14,
+    }
 
     /// <summary>GG-T1392: where a new campaign's onboarding stands (<see cref="SaveData.Onboarding"/>). Save v25: an older
     /// save is <see cref="OnboardingStep.Done"/>.</summary>
@@ -78,8 +84,30 @@ namespace Convergence.Meta
                     return id != null && c.TryStage(id) != null
                         ? new OnboardingResume(OnboardingStep.Drill, n, id)
                         : new OnboardingResume(OnboardingStep.HubIntro);
-                default:
+                case OnboardingStep.Done:
                     return new OnboardingResume(OnboardingStep.Done);
+                default: // GG-T2077: a prologue step resumes at itself
+                    return new OnboardingResume(o.Step);
+            }
+        }
+
+        /// <summary>GG-T2077: the Prologue dialogue trigger Id (<see cref="DialogueDef.PrologueSteps"/>) that plays on
+        /// <paramref name="step"/>, or null when none does.</summary>
+        public static string PrologueTrigger(OnboardingStep step)
+        {
+            switch (step)
+            {
+                case OnboardingStep.Wake: return "Wake";
+                case OnboardingStep.FirstFight:
+                case OnboardingStep.Drill: return "Drill";
+                case OnboardingStep.Crawl: return "Crawl";
+                case OnboardingStep.Road: return "Travel";
+                case OnboardingStep.Hamlet: return "Tithe";
+                case OnboardingStep.Bridge: return "Bridge";
+                case OnboardingStep.Learn: return "Camp";
+                case OnboardingStep.Rematch: return "Rematch";
+                case OnboardingStep.Stone: return "Waystone";
+                default: return null;
             }
         }
     }
