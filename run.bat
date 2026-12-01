@@ -1,27 +1,18 @@
 @echo off
-rem The Desktop shortcut runs this. It asks first (MAT-T67):
-rem   1) Deploy & Run: tools\run.ps1 -Force -Launch pulls latest, rebuilds Release, publishes to
-rem      C:\Apps\Convergence, refreshes the Desktop shortcut and launches it.
-rem   2) Run: launches the published C:\Apps\Convergence\Convergence.exe without deploying (deploys if missing).
-rem Agents and /deploy call tools\run.ps1 directly; it never prompts.
-rem No goto/labels on purpose: this file is LF, and cmd's label search is unreliable in LF files.
-setlocal
-set "APP_DIR=C:\Apps\Convergence"
-set "APP_EXE=%APP_DIR%\Convergence.exe"
-echo.
-echo   Convergence
-echo     1^) Deploy ^& Run
-echo     2^) Run
-echo.
-choice /c 12 /n /m "  Choose 1 or 2: "
-set "PICK=%ERRORLEVEL%"
-if "%PICK%"=="2" if not exist "%APP_EXE%" (
-    echo   Nothing is published at %APP_DIR% yet - deploying first.
-    set "PICK=1"
+rem The MindAttic standard run.bat (MAT-T279), written by deploy-lib.ps1's Write-RunBat - edits here are overwritten.
+rem Double-click: the run.ps1 menu (1 Redeploy, 2 Run Debug, 3 Run Release). Arguments pass through to run.ps1.
+title GridGame.Unity
+set "RUN_PS1=%~dp0run.ps1"
+if not exist "%RUN_PS1%" (
+    echo run.ps1 not found at "%RUN_PS1%".
+    pause
+    exit /b 1
 )
-if "%PICK%"=="2" (
-    start "" /d "%APP_DIR%" "%APP_EXE%"
-    exit /b 0
+powershell -NoProfile -ExecutionPolicy Bypass -File "%RUN_PS1%" %*
+if errorlevel 1 (
+    echo.
+    echo run.ps1 failed ^(exit %errorlevel%^).
+    pause
+    exit /b 1
 )
-powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\run.ps1" -Force -Launch %*
-exit /b %ERRORLEVEL%
+exit /b 0
