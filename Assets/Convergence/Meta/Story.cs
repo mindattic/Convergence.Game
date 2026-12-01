@@ -27,6 +27,18 @@ namespace Convergence.Meta
             Codex.Unlock(s, CodexKinds.Story, "ending"); // GG-T929
         }
 
+        /// <summary>GG-T2344: set once the slice ending has played; New Game+ clears it.</summary>
+        public const string SliceEndingFlag = "story:slice-ending";
+
+        /// <summary>GG-T2344: true when this result should roll the slice ending (<see cref="Features.Slice"/> on): a victory
+        /// over <c>campaign.json</c>'s <c>SliceEnding.Stage</c> on a save that hasn't seen it. Never on a Test Mode save.</summary>
+        public static bool SliceEndingDue(ContentDb c, SaveData s, bool victory, string stageId) =>
+            Features.Slice && victory && s != null && !s.TestMode && c.Campaign.SliceEnding?.Stage != null
+            && string.Equals(c.Campaign.SliceEnding.Stage, stageId, StringComparison.OrdinalIgnoreCase)
+            && !s.Flags.Contains(SliceEndingFlag);
+
+        public static void MarkSliceEndingSeen(SaveData s) => s.Flags.Add(SliceEndingFlag);
+
         /// <summary>GG-T2268: the chosen ending's flag is this plus its id (one at a time); New Game+ clears it.</summary>
         public const string ChosenEndingPrefix = "story:ending/";
 

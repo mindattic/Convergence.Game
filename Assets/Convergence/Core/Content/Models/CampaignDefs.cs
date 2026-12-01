@@ -107,6 +107,9 @@ namespace Convergence.Core.Content
         /// the one after the final boss.</summary>
         public CrawlDef Opening;
         public CrawlDef Ending;
+        /// <summary>GG-T2344: the vertical slice's ending, after the first victory over its <see cref="CrawlDef.Stage"/> while
+        /// <c>Features.Slice</c> is on: the crawl, the credits, then Camp. Prose key <c>crawl:ending/slice</c>.</summary>
+        public CrawlDef SliceEnding;
         /// <summary>GG-T2268: the final choice's endings, in menu order, each a crawl on the same <see cref="CrawlDef.Stage"/>
         /// (the last story battle). Its first victory asks which one plays, then the credits.</summary>
         public List<CrawlDef> Endings = new List<CrawlDef>();

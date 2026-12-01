@@ -14,6 +14,7 @@ namespace Convergence.Core.Content
             ValidateCrawl(db, db.Campaign.Opening, "campaign Opening", false, p);
             ValidatePages(db, db.Campaign.Opening, "campaign Opening", p);
             ValidateCrawl(db, db.Campaign.Ending, "campaign Ending", true, p);
+            ValidateCrawl(db, db.Campaign.SliceEnding, "campaign SliceEnding", true, p); // GG-T2344
             ValidateEndings(db, p);
             ValidateChapters(db, p);
         }
@@ -44,7 +45,7 @@ namespace Convergence.Core.Content
             if (string.IsNullOrWhiteSpace(crawl.Crawl)) p.Add($"{w}: needs Crawl text");
             if (crawl.Backdrop != null && !db.Campaign.Themes.Exists(t => string.Equals(t.Id, crawl.Backdrop, StringComparison.OrdinalIgnoreCase))) p.Add($"{w}: unknown backdrop theme '{crawl.Backdrop}'");
             if (needsStage && (crawl.Stage == null || db.ThemeOf(crawl.Stage) == null)) p.Add($"{w}: needs a campaign Stage, has '{crawl.Stage}'");
-            if (!needsStage && crawl.Stage != null) p.Add($"{w}: only the Ending names a Stage");
+            if (!needsStage && crawl.Stage != null) p.Add($"{w}: only an ending names a Stage");
         }
 
         /// <summary>GG-T1363: the Opening is paged (at least one page, each with a known backdrop theme and words under
@@ -65,6 +66,7 @@ namespace Convergence.Core.Content
                 }
             }
             if (db.Campaign.Ending?.Pages.Count > 0) p.Add("campaign Ending: only the Opening has Pages");
+            if (db.Campaign.SliceEnding?.Pages.Count > 0) p.Add("campaign SliceEnding: only the Opening has Pages");
             foreach (var ch in db.Campaign.Chapters)
                 if (ch?.Pages.Count > 0) p.Add($"campaign chapter '{ch.Id}': only the Opening has Pages");
         }

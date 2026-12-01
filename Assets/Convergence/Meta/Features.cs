@@ -49,6 +49,10 @@ namespace Convergence.Meta
         /// stays payable in gold. Release builds sell nothing until a billing integration replaces the placeholder store.</summary>
         public static bool DiamondStore = true;
 
+        /// <summary>The vertical slice (GG-T2344): the first victory over campaign.json's <c>SliceEnding.Stage</c> rolls the
+        /// slice ending crawl and the credits, then Camp. Not a system to reach, so <see cref="EnableAll"/> turns it off.</summary>
+        public static bool Slice = true;
+
         /// <summary>Whether the player may be offered this summon or shop entry: everything, unless it is a hidden
         /// system's way in.</summary>
         public static bool Offers(string id) => Taming || (id != TamerClass && id != TamingItem);
@@ -61,6 +65,7 @@ namespace Convergence.Meta
         public static void EnableAll()
         {
             Crucible = Bounties = Caravan = LookPresets = InnRespecRow = Taming = Enchanter = DiamondStore = true;
+            Slice = false;
         }
     }
 }

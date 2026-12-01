@@ -62,6 +62,19 @@ namespace Convergence.App
                     new CreditsScreen(() => new TitleScreen())));
                 return;
             }
+            // GG-T2344: the slice ending: the boss's defeat beat due now (else it would wait for the next launch), the
+            // slice crawl, the credits, then Camp.
+            if (Story.SliceEndingDue(app.Content, app.Save, victory, stageId))
+            {
+                Story.MarkSliceEndingSeen(app.Save);
+                app.Persist();
+                var e = app.Content.Campaign.SliceEnding;
+                string backdrop = e.Backdrop ?? app.Content.ThemeOf(stageId)?.Id;
+                GameScreen Crawl() => new StoryCrawlScreen(e.Title, e.Crawl, backdrop, new CreditsScreen(() => Camp()));
+                var beat = DialogueRunner.PendingBeat(app.Content, app.Save, stageId);
+                app.Router.ResetTo(beat == null ? Crawl() : Play(beat, Crawl, backdrop));
+                return;
+            }
             // GG-T386: the chapter crawl this victory earned, then Camp. GG-T537: a vendor's join beat (no crawl of its own)
             // still plays between the scroll and Camp, so the vendor arrives with the party; a level interlude waits.
             // GG-T1478: the first victory over a region's last stage also plays the next region's entry crawl, inside the

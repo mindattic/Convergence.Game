@@ -162,7 +162,8 @@ namespace Convergence.App
             foreach (var g in report.GuestsLost) // permadeath only (a future Ironman mode), never in the normal game
                 Ui.MenuRow($"{c.Class(g).Name} fell in battle", "Gone for good", null, list).WithKindIcon(RowKind.Hero, g).Q<Label>("label").AddToClassList("bad");
 
-            bool ending = Story.EndingDue(c, App.Save, report.Victory, stageId) || Story.FinalChoiceDue(c, App.Save, report.Victory, stageId); // GG-T2268
+            bool ending = Story.EndingDue(c, App.Save, report.Victory, stageId) || Story.FinalChoiceDue(c, App.Save, report.Victory, stageId) // GG-T2268
+                || Story.SliceEndingDue(c, App.Save, report.Victory, stageId); // GG-T2344
             if (ending) Ui.Para("The road ahead is quiet, for now. Continue to see how the story closes.", list, "gold").style.whiteSpace = WhiteSpace.Normal;
             // GG-T1786 (travel, §28): To Camp on the road sets up camp (the mana carried is let go), then goes to Camp; Next
             // battle stays on the road. GG-T513: one primary, on the right; To Camp steps back to a plain button beside it.
