@@ -520,7 +520,7 @@ namespace Convergence.Core.Battle
         /// <summary>Applies only the movement of a drag to a copy of the state (no time, no damage) for the live ghost preview.</summary>
         public static MovePreview PreviewMove(BattleState s, int heroId, List<Coord> path)
         {
-            var copy = s.Clone();
+            var copy = s.CloneForMovePreview();
             var r = new BattleRunner(copy, new List<BattleEvent>()) { PreviewOnly = true };
             var preview = new MovePreview();
             var hero = copy.UnitById(heroId);

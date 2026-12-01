@@ -1,6 +1,6 @@
 dialogue greenvalley_smith
 title: A smith who said no
-trigger: StageCleared greenvalley-03
+trigger: StageCleared greenvalley-01
 speaker smith - name=Blacksmith portrait=tinkerer
 speaker merchant - name='Lantern Merchant' portrait=courier
 
@@ -27,5 +27,5 @@ node proof smith
   -> joined
 
 node joined smith
-  The Captain's beaten. The tithe still rolls up the old road to the Still. Where it goes, my hammer goes.
+  The Captain still holds the moors. He'll want a new plate and a new Collector, and he won't get either from me. Where you go, my hammer goes.
   do: JoinNpc blacksmith

@@ -1,12 +1,12 @@
 dialogue desert_alchemist
 title: A splice-cutter
-trigger: StageCleared lanternroad-01
+trigger: StageCleared greenvalley-02
 speaker alchemist - name=Alchemist portrait=alchemist
 speaker merchant - name='Lantern Merchant' portrait=courier
 speaker smith - name=Blacksmith portrait=tinkerer
 
 node hail merchant
-  That's the shrine, partner. Last bottle's in my pack, and she's the one who fills them.
+  Down to my last bottle, partner, and here comes the one who fills them. Every hold on the moor buys her cures.
   -> flux
 
 node flux smith
@@ -14,7 +14,7 @@ node flux smith
   -> ask
 
 node ask alchemist
-  I do. Flux, cures, whatever the shrine lamps leave behind. You, the quiet one. Hold out your hand. Everyone's light dims a bit each year. Yours hasn't dimmed at all. Sit still.
+  I do. Flux, cures, whatever the Collector left in the ground. You, the quiet one. Hold out your hand. Everyone's light dims a bit each year. Yours hasn't dimmed at all. Sit still.
   * Come with us. Bring the flux. -> joined
   * What's wrong with my hand? -> hand
 

@@ -12,8 +12,6 @@
                                                                                         the paged opening, n from 1; the retired
                                                                                         Prologue's crawl:prologue is still read)
     crawl         crawl:ending                     crawl-ending                         campaign.json Ending.Crawl
-    crawl         crawl:ending/slice               crawl-ending-slice                   campaign.json SliceEnding.Crawl (GG-T2344: the
-                                                                                        vertical slice's ending)
     crawl         crawl:chapter/<chapterId>        crawl-chapter-<chapterId>            campaign.json Chapters[] (GG-T386: one after
                                                                                         every fifth stage; the per-theme crawls
                                                                                         crawl:<themeId> are retired)
@@ -192,8 +190,6 @@ def game_keys(content: dict) -> dict:
                 keys[f"crawl:opening/{n}"] = "crawl"
         if isinstance(camp.get("Ending"), dict):
             keys["crawl:ending"] = "crawl"
-        if isinstance(camp.get("SliceEnding"), dict):  # GG-T2344
-            keys["crawl:ending/slice"] = "crawl"
         for e in camp.get("Endings") or []:  # GG-T2268: the final choice's endings
             if isinstance(e, dict) and e.get("Id"):
                 keys["crawl:ending/" + e["Id"]] = "crawl"

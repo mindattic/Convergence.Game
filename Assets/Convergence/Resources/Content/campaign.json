@@ -15,11 +15,6 @@
     "Backdrop": "cathedral",
     "Stage": "cathedral-03"
   },
-  "SliceEnding": {
-    "Title": "The Road Ahead",
-    "Backdrop": "greenvalley",
-    "Stage": "greenvalley-03"
-  },
   "Endings": [
     { "Id": "asleep", "Title": "Keep it asleep", "Backdrop": "still", "Stage": "morrowsshadow-03" },
     { "Id": "cut", "Title": "Cut the lines", "Backdrop": "greenvalley", "Stage": "morrowsshadow-03" },

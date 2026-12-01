@@ -79,6 +79,7 @@ namespace Convergence.App
             built = true;
             CloseAbilities(false);
             timelineIconViews.Clear();
+            iconPulseParts.Clear();
             shownCoins = -1;
             if (!firstBuild)
             {

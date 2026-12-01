@@ -57,7 +57,7 @@ SEED = "seed"
 NARRATIVE = {
     "classes": [("*", "Description"), ("*", "Lore"), ("*", "BossPhases", "*", "Announce")],
     "dialogues": [("*", "Crawl"), ("*", "Nodes", "*", "Text"), ("*", "Nodes", "*", "Choices", "*", "Label")],
-    "campaign": [("Prologue", "Crawl"), ("Opening", "Crawl"), ("Opening", "Pages", "*", "Text"), ("Ending", "Crawl"), ("SliceEnding", "Crawl"), ("Endings", "*", "Crawl"), ("Themes", "*", "Crawl"), ("Chapters", "*", "Crawl")],
+    "campaign": [("Prologue", "Crawl"), ("Opening", "Crawl"), ("Opening", "Pages", "*", "Text"), ("Ending", "Crawl"), ("Endings", "*", "Crawl"), ("Themes", "*", "Crawl"), ("Chapters", "*", "Crawl")],
     "quests": [("*", "Summary"), ("*", "TurnIn")],
     "glossary": [("*", "Text")],
     "items": [("*", "Description")],
@@ -170,7 +170,7 @@ def hydrate(content: dict, texts: dict) -> dict:
         if cr is not None:
             d["Crawl"] = _crawl(cr)
     camp = content.get("campaign") if isinstance(content.get("campaign"), dict) else {}
-    for part, key in (("Prologue", "crawl:prologue"), ("Ending", "crawl:ending"), ("SliceEnding", "crawl:ending/slice")):
+    for part, key in (("Prologue", "crawl:prologue"), ("Ending", "crawl:ending")):
         p = pay(key)
         if p is not None and isinstance(camp.get(part), dict):
             camp[part]["Crawl"] = _crawl(p)

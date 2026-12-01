@@ -82,10 +82,12 @@ namespace Convergence.App
         private static float TrayX0 => TrayX1 - TrayW;
         private static float XOfU(float u) => TrackX0 + Mathf.Clamp01(u) * (TrackX1 - TrackX0);
 
-        private VisualElement timelineFrame, timelineBar, timelineIcons, timelineSlot, slotFrame, slotHalo;
+        private VisualElement timelineFrame, timelineBar, timelineIcons, timelineSlot, slotFrame, slotHalo, slotSel;
         private Label slotTime;
         private readonly List<(VisualElement d, float side, float seconds)> delimiters = new List<(VisualElement, float, float)>();
         private readonly Dictionary<int, VisualElement> timelineIconViews = new Dictionary<int, VisualElement>();
+        /// <summary>Each icon's halo and selection ring, held so the 30 Hz pulse doesn't query the tree for them every beat.</summary>
+        private readonly Dictionary<int, (VisualElement halo, VisualElement sel)> iconPulseParts = new Dictionary<int, (VisualElement, VisualElement)>();
         /// <summary>What the bar draws right now: the state's entries plus in-flight cast ghosts, minus casts whose
         /// CastQueued beat hasn't played yet and icons whose owner isn't on the board (yet / any more).</summary>
         private readonly Dictionary<int, TimelineEntry> drawn = new Dictionary<int, TimelineEntry>();
@@ -111,7 +113,7 @@ namespace Convergence.App
 
         private void BuildTimeline(VisualElement root)
         {
-            timelineIconViews.Clear(); drawn.Clear(); approach.Clear(); glowing.Clear(); delimiters.Clear();
+            timelineIconViews.Clear(); iconPulseParts.Clear(); drawn.Clear(); approach.Clear(); glowing.Clear(); delimiters.Clear();
             recoverView.Clear(); inTray.Clear(); trayFlights.Clear(); iconScaleNow.Clear(); ringFlash.Clear(); pushSlides.Clear();
             nextActorEntry = -1; slotEntry = int.MinValue; actingEntry = -1; timelineSeeded = false;
 
@@ -282,7 +284,7 @@ namespace Convergence.App
             var socket = DiamondPart(timelineSlot, "tl-socket", SlotSide + 12f, SlotSpan);
             socket.style.backgroundColor = Palette.Ink.WithA(0.7f);
             SetBorder(socket, Radius.R8, 3f, Palette.Gold.WithA(0.9f));
-            SelectionRing(timelineSlot, SlotSide + 26f, SlotSpan);
+            slotSel = SelectionRing(timelineSlot, SlotSide + 26f, SlotSpan);
             slotFrame = DiamondPart(timelineSlot, "tl-frame", SlotSide, SlotSpan);
             slotFrame.style.backgroundColor = Palette.Ink;
             slotFrame.style.overflow = Overflow.Hidden;
@@ -305,11 +307,12 @@ namespace Convergence.App
         }
 
         /// <summary>The white selection ring behind a diamond (GG-T288), shown while its owner is the selected unit.</summary>
-        private static void SelectionRing(VisualElement host, float side, float span)
+        private static VisualElement SelectionRing(VisualElement host, float side, float span)
         {
             var ring = DiamondPart(host, "tl-sel", side, span);
             SetBorder(ring, Radius.R6, 4f, Palette.White);
             ring.style.display = DisplayStyle.None;
+            return ring;
         }
 
         /// <summary>Shows a diamond's selection ring white for the selected unit, gold for the tap arrow's diamond (GG-T2118).</summary>
@@ -586,8 +589,7 @@ namespace Convergence.App
             icon.style.flexShrink = 0;
             icon.style.width = icon.style.height = IconSpan;
             icon.style.top = TrackY - IconSpan / 2f; // centred on the line
-            Halo(icon, IconSpan);
-            SelectionRing(icon, IconSide + 16f, IconSpan);
+            iconPulseParts[e.Id] = (Halo(icon, IconSpan), SelectionRing(icon, IconSide + 16f, IconSpan));
             var frame = DiamondPart(icon, "tl-frame", IconSide, IconSpan);
             frame.style.backgroundColor = Palette.Ink; // opaque, so the track never shows through
             frame.style.overflow = Overflow.Hidden;
@@ -622,15 +624,12 @@ namespace Convergence.App
 
         // ── Sync ────────────────────────────────────────────────────────────────
 
-        private readonly Dictionary<int, float> syncAt = new Dictionary<int, float>();
-
         private void SyncTimeline(Dictionary<int, float> uOverride)
         {
             if (timelineIcons == null || State == null) return;
             if (uOverride == null && !playing) RefreshRecoverView(); // at rest the state is the truth; playback keeps its snapshots
             drawn.Clear();
-            var at = syncAt;
-            at.Clear();
+            var at = new Dictionary<int, float>();
             foreach (var e in State.Timeline)
             {
                 if (e.Kind == TimelineKind.Cast && unplayedCasts.Contains(e.Id)) continue; // its CastQueued beat hasn't played
@@ -661,7 +660,7 @@ namespace Convergence.App
                     created.Add(kv.Key);
                 }
             foreach (var kv in timelineIconViews.ToList())
-                if (!drawn.ContainsKey(kv.Key)) { kv.Value.RemoveFromHierarchy(); timelineIconViews.Remove(kv.Key); trayFlights.Remove(kv.Key); iconScaleNow.Remove(kv.Key); pushSlides.Remove(kv.Key); }
+                if (!drawn.ContainsKey(kv.Key)) { kv.Value.RemoveFromHierarchy(); timelineIconViews.Remove(kv.Key); iconPulseParts.Remove(kv.Key); trayFlights.Remove(kv.Key); iconScaleNow.Remove(kv.Key); pushSlides.Remove(kv.Key); }
             SyncTray(created);
             lastAt = at;
             SyncGap(at, uOverride != null);
@@ -1037,8 +1036,7 @@ namespace Convergence.App
                 float inten = ramping ? ReadyIntensity(r) : 0f;
                 // A foe with a turn and a charge on the bar: its tile follows the readier entry's ramp and beat.
                 if (ramping && (!ownerRamp.TryGetValue(e.OwnerId, out var or) || r > or.r)) ownerRamp[e.OwnerId] = (r, beat);
-                var halo = icon.Q("tl-halo");
-                if (halo != null)
+                if (iconPulseParts.TryGetValue(kv.Key, out var parts) && parts.halo is VisualElement halo)
                 {
                     halo.style.unityBackgroundImageTintColor = c;
                     halo.style.opacity = ramping ? inten * (ImminentHaloFloor + (1f - ImminentHaloFloor) * beat) : k * pulse;
@@ -1081,12 +1079,9 @@ namespace Convergence.App
             // the tap arrow leaves from (GG-T2118) rings gold instead.
             int sel = SelectedUnitId;
             foreach (var kv in timelineIconViews)
-            {
-                var ring = kv.Value.Q("tl-sel");
-                if (ring != null) PickRing(ring, kv.Value, drawn.TryGetValue(kv.Key, out var de) && de.OwnerId == sel);
-            }
-            var slotRing = timelineSlot?.Q("tl-sel");
-            if (slotRing != null) PickRing(slotRing, timelineSlot, drawn.TryGetValue(slotEntry, out var sde) && sde.OwnerId == sel);
+                if (iconPulseParts.TryGetValue(kv.Key, out var parts) && parts.sel != null)
+                    PickRing(parts.sel, kv.Value, drawn.TryGetValue(kv.Key, out var de) && de.OwnerId == sel);
+            if (slotSel != null && timelineSlot != null) PickRing(slotSel, timelineSlot, drawn.TryGetValue(slotEntry, out var sde) && sde.OwnerId == sel);
             if (!dragging && board.Units.TryGetValue(sel, out var sv) && !sv.Dead) board.SetSelection(sv.Tile, sv.W, sv.H, Palette.White);
             else board.SetSelection(null, 1, 1, Palette.White);
             // GG-T1948: the selected token stands lifted off its base plate inside the white ring.

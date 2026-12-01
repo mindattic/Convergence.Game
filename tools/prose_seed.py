@@ -159,7 +159,7 @@ def build(content: dict, known: set) -> list:
                             {"title": d.get("Title") or d["Id"], "paragraphs": paragraphs(d["Crawl"])},
                             trigger_about(d.get("Trigger") or {}, known)))
     camp = content["campaign"] if isinstance(content["campaign"], dict) else {}
-    for part, key in (("Prologue", "crawl:prologue"), ("Ending", "crawl:ending"), ("SliceEnding", "crawl:ending/slice")):
+    for part, key in (("Prologue", "crawl:prologue"), ("Ending", "crawl:ending")):
         p = camp.get(part)
         if isinstance(p, dict) and p.get("Crawl"):
             about = [K.place_entity(p[k]) for k in ("Backdrop", "Stage") if p.get(k) and K.place_entity(p[k]) in known]
