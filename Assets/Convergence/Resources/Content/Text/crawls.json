@@ -282,6 +282,28 @@
         ]
       }
     },
+    "crawl:ending/slice": {
+      "key": "crawl:ending/slice",
+      "id": "crawl-ending-slice",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:36816b7969c6bc02332bf131a91d6a47d4508939f4a1fe03fdcf1a81d1127ea5",
+      "about": [
+        "place-greenvalley",
+        "place-greenvalley-03"
+      ],
+      "speakers": [],
+      "payload": {
+        "title": "The Road Ahead",
+        "paragraphs": [
+          "The Captain goes down in the heather, and this time his men do not wait to see him get up. They scatter over the walls and into the rain.",
+          "The white caravan is yours. Behind you, Saltmoss will be made to pay for the tithe you took. Ahead, the pilgrim road climbs out of the moors toward the pass, and lanterns no one has lit in a long time.",
+          "Overhead the Somnolith hangs a little closer than it did last night. Nobody on the moors can tell you why.",
+          "The plan is still whole, {commander}. The road is long, and this is only the first stretch of it."
+        ]
+      }
+    },
     "crawl:opening/1": {
       "key": "crawl:opening/1",
       "id": "crawl-opening-1",
