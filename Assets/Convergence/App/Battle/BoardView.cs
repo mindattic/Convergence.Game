@@ -1383,6 +1383,8 @@ namespace Convergence.App
         public const float PointLife = 0.15f;
         private const float MinVertexDistance = 4f;
         private readonly List<Trail> trails = new List<Trail>();
+        private readonly List<Vector2> pts = new List<Vector2>();
+        private readonly List<float> fade = new List<float>();
         private IVisualElementScheduledItem ticker;
 
         public TrailLayer() { generateVisualContent += Draw; pickingMode = PickingMode.Ignore; }
@@ -1421,12 +1423,15 @@ namespace Convergence.App
         private void Tick()
         {
             float now = Time.unscaledTime;
-            foreach (var t in trails)
+            for (int i = trails.Count - 1; i >= 0; i--)
             {
+                var t = trails[i];
                 if (t.Following) Sample(t, now);
-                t.Points.RemoveAll(q => now - q.T > PointLife);
+                int aged = 0;
+                while (aged < t.Points.Count && now - t.Points[aged].T > PointLife) aged++;
+                if (aged > 0) t.Points.RemoveRange(0, aged);
+                if (!t.Following && t.Points.Count < 2) trails.RemoveAt(i);
             }
-            trails.RemoveAll(t => !t.Following && t.Points.Count < 2);
             if (trails.Count == 0) ticker.Pause();
             MarkDirtyRepaint();
         }
@@ -1434,8 +1439,6 @@ namespace Convergence.App
         private void Draw(MeshGenerationContext ctx)
         {
             float now = Time.unscaledTime;
-            var pts = new List<Vector2>();
-            var fade = new List<float>();
             foreach (var t in trails)
             {
                 pts.Clear(); fade.Clear();
@@ -1458,8 +1461,7 @@ namespace Convergence.App
         private static void Ribbon(MeshGenerationContext ctx, List<Vector2> pts, List<float> fade, float width, Color color, float alpha)
         {
             int n = pts.Count;
-            var verts = new Vertex[n * 2];
-            var idx = new ushort[(n - 1) * 6];
+            var mesh = ctx.Allocate(n * 2, (n - 1) * 6);
             for (int i = 0; i < n; i++)
             {
                 // UI Toolkit culls back faces: this tangent keeps the strip's winding front-facing for newest-first points.
@@ -1470,19 +1472,15 @@ namespace Convergence.App
                 var c = color.WithA(color.a * alpha * fade[i] * fade[i]);
                 var l = pts[i] - normal * half;
                 var r = pts[i] + normal * half;
-                verts[i * 2] = new Vertex { position = new Vector3(l.x, l.y, Vertex.nearZ), tint = c };
-                verts[i * 2 + 1] = new Vertex { position = new Vector3(r.x, r.y, Vertex.nearZ), tint = c };
+                mesh.SetNextVertex(new Vertex { position = new Vector3(l.x, l.y, Vertex.nearZ), tint = c });
+                mesh.SetNextVertex(new Vertex { position = new Vector3(r.x, r.y, Vertex.nearZ), tint = c });
             }
             for (int i = 0; i < n - 1; i++)
             {
                 ushort l0 = (ushort)(i * 2), r0 = (ushort)(i * 2 + 1), l1 = (ushort)(i * 2 + 2), r1 = (ushort)(i * 2 + 3);
-                int k = i * 6;
-                idx[k] = l0; idx[k + 1] = l1; idx[k + 2] = r0;
-                idx[k + 3] = r0; idx[k + 4] = l1; idx[k + 5] = r1;
+                mesh.SetNextIndex(l0); mesh.SetNextIndex(l1); mesh.SetNextIndex(r0);
+                mesh.SetNextIndex(r0); mesh.SetNextIndex(l1); mesh.SetNextIndex(r1);
             }
-            var mesh = ctx.Allocate(verts.Length, idx.Length);
-            mesh.SetAllVertices(verts);
-            mesh.SetAllIndices(idx);
         }
     }
 
