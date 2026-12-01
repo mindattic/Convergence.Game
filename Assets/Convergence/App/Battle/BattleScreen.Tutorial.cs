@@ -284,6 +284,7 @@ namespace Convergence.App
             if (cmd is TutorialSceneCommand) return; // a lesson's set-up is nobody's action
             if (Coach.InSteps) coachCommitted = true;
             if (events.Exists(x => x is ReinforcementsArrivedEvent)) reinforcementsArrived = events.OfType<ReinforcementsArrivedEvent>().SelectMany(r => r.Spawned).ToList();
+            if (events.Exists(x => x is PlateShatteredEvent p && State.UnitById(p.UnitId)?.Def?.Id == CollectorClass)) collectorPlateShattered = true;
             if (!TutorialActive) { NoteComboRank(events); return; }
             var l = CurrentLesson;
             if (LessonWaiting) return;
@@ -532,6 +533,7 @@ namespace Convergence.App
         private void StartSystemLesson()
         {
             var s = App.Save;
+            if (StartRematchLesson(s)) return;
             if (Coach.Pending(s, "battle-guard") && BattleEngine.TooLittleTime(State))
             {
                 RunSystem("battle-guard", "Guard", TurnRules.HeroesOnTimeline(State) // GG-T815 (§2.13.3): Guard shields only the acting hero
@@ -581,6 +583,49 @@ namespace Convergence.App
                 return;
             }
             StartJustInTimeLesson();
+        }
+
+        /// <summary>campaign.json Prologue's rematch battle (StoryBeats' RematchBattle) and the camp skill it coaches.</summary>
+        private const int RematchBattle = 4;
+        private const string SunderHero = "barbarian", SunderSkill = "sunder", CollectorClass = "collector";
+
+        private bool collectorPlateShattered;
+
+        private bool InRematch()
+        {
+            var p = App.Content?.Campaign?.Prologue;
+            return p != null && p.Count > RematchBattle && p[RematchBattle] == stageId;
+        }
+
+        /// <summary>GG-T2375: the rematch coaches Sunder on the Tithe Collector's plate, then, once it shatters, a pincer
+        /// from the front.</summary>
+        private bool StartRematchLesson(SaveData s)
+        {
+            if (!InRematch() || !(State.Units.FirstOrDefault(u => u.Alive && u.Def?.Id == CollectorClass) is Unit collector)) return false;
+            if (Coach.Pending(s, "battle-sunder") && SunderPick() is (Unit barbarian, int slot))
+            {
+                RunSystem("battle-sunder", "Sunder", "The Collector's plate turns every blow aimed at its face. Sunder cracks armor plate: break it, and his front lies open.",
+                    CastMarks(barbarian, slot, collector));
+                if (Coach.Active) return true;
+            }
+            if (collectorPlateShattered && Coach.Pending(s, "battle-pincer-front"))
+            {
+                int id = collector.Id;
+                RunSystem("battle-pincer-front", "Pincer from the front", "His plate is gone. Pincer him from the front now, where it used to guard him.",
+                    MoveMarks(FindMove(pv => pv.Pincers.Exists(p => p.Opponents.Exists(o => o.Id == id))), "Drag the {0} along the dotted line: pincer him from the front."));
+                if (Coach.Active) return true;
+            }
+            return false;
+        }
+
+        /// <summary>The Barbarian's Sunder slot, when it is ready.</summary>
+        private (Unit, int)? SunderPick()
+        {
+            var h = State.Units.FirstOrDefault(u => u.IsCommandable && u.Alive && u.Def?.Id == SunderHero);
+            if (h == null) return null;
+            for (int i = 0; i < BarSlots; i++)
+                if (BattleEngine.SlotAbility(State, h, i)?.Id == SunderSkill && BattleEngine.GetSlotStatus(State, h.Id, i) == SlotStatus.Ready) return (h, i);
+            return null;
         }
 
         /// <summary>GG-T1960: the drill lessons that left the drills (UX review §4.4), each taught the first time its situation
@@ -920,7 +965,7 @@ namespace Convergence.App
 
         /// <summary>A cast mark: tap the hero, Abilities, the move's tab and row, Perform / Cast / Use, the target (when it has
         /// one), then Cast / Use / Go.</summary>
-        private List<CoachStep> CastMarks(Unit hero, int slot)
+        private List<CoachStep> CastMarks(Unit hero, int slot, Unit aimAt = null)
         {
             if (hero == null || slot < 0 || slot >= BarSlots) return null;
             var a = BattleEngine.SlotAbility(State, hero, slot);
@@ -931,6 +976,12 @@ namespace Convergence.App
             {
                 var valid = BattleEngine.ValidTargets(State, id, slot);
                 if (valid.Count == 0) return null;
+                if (aimAt != null)
+                {
+                    var at = valid.Where(t => State.UnitAt(t)?.Id == aimAt.Id).ToList();
+                    if (at.Count == 0) return null;
+                    valid = at;
+                }
                 bool harmful = a.BaseDamage > 0 || a.Filter == TargetFilter.EnemyOnly;
                 // A heal or a potion goes to the most hurt ally it can reach; anything harmful to a foe.
                 var pick = harmful
