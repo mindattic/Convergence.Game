@@ -12,7 +12,7 @@ namespace Convergence.Meta
     /// earned, spent or worn (no XP, gold, loot, item use or durability wear; wounds stay as they were) and campaign
     /// progress never moves. The Bestiary still counts the foes seen and defeated, and a win marks the drill cleared
     /// (<see cref="SaveData.ClearedDrills"/>). GG-T2138: campaign.json's Prologue battles are drills too, but story battles:
-    /// a win pays its gold, loot and XP (<see cref="Commit"/>); a practice replay (<see cref="Report"/>) still pays nothing.
+    /// a win pays its gold, loot and XP and, like a withdrawal, wears its gear (<see cref="Commit"/>); a practice replay (<see cref="Report"/>) still pays nothing.
     /// </summary>
     public static class Drills
     {
@@ -98,6 +98,14 @@ namespace Convergence.Meta
             }
             if (rep.Victory || (rep.Withdrawn && prologue))
             {
+                // GG-T2060: a Prologue battle won or withdrawn from (the Collector fights) wears the gear it was fought in,
+                // so the Blacksmith's repair lesson has something to mend.
+                if (prologue)
+                {
+                    foreach (var u in battle.Units.Where(u => u.IsHero && !u.IsGuest && !u.IsVisitor))
+                        if (s.Hero(u.Def.Id) is HeroSave h) BattleFactory.SyncGear(s, h, u, r);
+                    BattleFactory.KeepBrokenFragments(s, r);
+                }
                 s.ClearedDrills ??= new HashSet<string>();
                 rep.FirstClear = s.ClearedDrills.Add(battle.Stage.Id);
             }
