@@ -123,11 +123,27 @@ namespace Convergence.App
                 if (!st.Open(s) || CampTips.Pending(s, st.Id) == null || !Coach.Pending(s, "hub-" + st.Id)) continue;
                 var row = st.Row;
                 if (CampTipOverlay.Find(row) == null) continue;
+                var steps = TapSteps(s, row);
+                bool shop = st.Id == "shop";
+                if (shop) steps.AddRange(PotionBuySteps(GameApp.I.Content, s));
                 Coach.Run(new CoachLesson
                 {
                     Id = "hub-" + st.Id, Kicker = "Camp", Title = st.Title, Text = st.Text, Image = "Tutorial/hub-" + st.Id,
-                    Steps = TapSteps(s, row),
+                    Steps = steps,
+                    // GG-T2372: the purchase is taught: the Buy list's own + / Buy tip would only repeat it.
+                    Finished = !shop ? (System.Action<CoachEnd>)null : how =>
+                    {
+                        if (how != CoachEnd.Completed || GameApp.I.Save != s) return;
+                        CampTips.MarkSeen(s, st.Id);
+                        GameApp.I.Persist();
+                    },
                 });
+                return;
+            }
+            // GG-T2372: a Healing Potion in the bag and on no party hero's bar: walk Heroes > Abilities > the hero > a slot > Items > the potion.
+            if (Coach.Pending(s, PotionLesson) && PotionPlan(s) is (HeroSave holder, int barSlot) && CampTipOverlay.Find("camp-heroes") != null)
+            {
+                Coach.Run(PotionLessonFor(GameApp.I.Content, holder, barSlot));
                 return;
             }
             // GG-T2351 (§25.0.4): once a Collector fight has worn the gear, the Blacksmith's repair lesson rings Repair all,
@@ -247,6 +263,66 @@ namespace Convergence.App
                     if (how != CoachEnd.Completed || GameApp.I.Save != s) return;
                     CampTips.MarkSeen(s, CampNpcs.Blacksmith);
                     GameApp.I.Persist();
+                },
+            };
+        }
+
+        /// <summary>GG-T2372: the potion the Merchant lesson buys, and the lesson that puts it on a hero's bar (its save flag is
+        /// "lesson:hub-equip-potion").</summary>
+        public const string PotionId = "healing_potion_basic", PotionLesson = "hub-equip-potion";
+
+        /// <summary>GG-T2372: after the Merchant's row, his Buy row, then + on a Healing Potion, then Buy.</summary>
+        private static List<CoachStep> PotionBuySteps(ContentDb c, SaveData s)
+        {
+            var potion = c.TryItem(PotionId);
+            bool OnBuy() => GameApp.I.Router.Current is ShopScreen sh && sh.Id == "shop";
+            int before = 0;
+            return new List<CoachStep>
+            {
+                new CoachStep { Caption = "Tap Buy.", Element = () => GameApp.I.Router.Current is MerchantPage ? CampTipOverlay.Find("vendor-" + VendorMenu.Buy) : null,
+                    Done = OnBuy },
+                new CoachStep { Caption = "Tap + to put a Healing Potion in your cart.", Element = () => OnBuy() ? CampTipOverlay.Find("cart-plus-" + PotionId) : null,
+                    Valid = () => potion != null && s.Gold >= potion.BaseCost && Shop.MaxBuy(s, potion) > 0 },
+                new CoachStep { Caption = "Tap Buy.", Element = () => OnBuy() ? CampTipOverlay.Find("shop-commit") : null,
+                    Enter = () => before = s.Count(PotionId), Done = () => s.Count(PotionId) > before },
+            };
+        }
+
+        /// <summary>GG-T2372: the first party hero with an empty open bar slot, while a Healing Potion is in the bag and no party
+        /// hero carries one on its bar; null otherwise.</summary>
+        public static (HeroSave, int)? PotionPlan(SaveData s)
+        {
+            if (s?.Party == null || s.Count(PotionId) <= 0) return null;
+            var heroes = s.Party.Select(s.Hero).Where(h => h != null).ToList();
+            if (heroes.Any(h => h.Bar.Contains("item:" + PotionId))) return null;
+            int open = System.Math.Min(Progression.UnlockedSlots(s), Progression.MaxBarSlots);
+            foreach (var h in heroes)
+                for (int i = 0; i < open && i < h.Bar.Count; i++)
+                    if (h.Bar[i] == null) return (h, i);
+            return null;
+        }
+
+        private static CoachLesson PotionLessonFor(ContentDb c, HeroSave h, int barSlot)
+        {
+            string hero = c.TryClass(h.ClassId)?.Name ?? h.ClassId;
+            string id = h.ClassId;
+            bool OnAbilities() => GameApp.I.Router.Current is HeroScreen hs && hs.Id == "abilities";
+            bool OnHero() => OnAbilities() && GameApp.I.Router.Current is HeroScreen hs && hs.HeroId == id;
+            return new CoachLesson
+            {
+                Id = PotionLesson, Kicker = "Camp", Title = "Battle items",
+                Text = $"A potion in the bag can't be drunk in battle until it sits on a hero's battle bar. Put the Healing Potion on the {hero}'s bar.",
+                Image = "Tutorial/" + PotionLesson,
+                Steps = new List<CoachStep>
+                {
+                    new CoachStep { Caption = "Tap Heroes.", Element = () => CampTipOverlay.Find("camp-heroes"),
+                        Done = () => GameApp.I.Router.Current is HeroScreen },
+                    new CoachStep { Caption = "Tap Abilities.", Element = () => CampTipOverlay.Find("tab-abilities"), Done = OnAbilities },
+                    new CoachStep { Caption = $"Tap the {hero}.", Element = () => CampTipOverlay.Find("hero-pick-" + id), Done = OnHero },
+                    new CoachStep { Caption = $"Tap slot {barSlot + 1}.", Element = () => OnHero() ? CampTipOverlay.Find("bar-slot-" + barSlot) : null },
+                    new CoachStep { Caption = "Tap Items.", Element = () => OnHero() ? CampTipOverlay.Find("tab-items") : null },
+                    new CoachStep { Caption = "Tap the Healing Potion.", Element = () => OnHero() ? CampTipOverlay.Find("item-" + PotionId) : null,
+                        Done = () => h.Bar.Contains("item:" + PotionId) },
                 },
             };
         }

@@ -67,6 +67,7 @@ namespace Convergence.App
                 int idx = i;
                 // R3: a kit card; the picked slot is pressed in rather than ringed in gold.
                 var cell = Ui.El("card card-tap" + (i == slot ? " tap--selected" : ""), bar);
+                cell.name = "bar-slot-" + i;
                 cell.style.flexDirection = FlexDirection.Column;
                 cell.style.alignItems = Align.Center;
                 cell.style.justifyContent = Justify.Center;
@@ -131,7 +132,7 @@ namespace Convergence.App
                 {
                     var item = it;
                     bool weapon = item.Slot == EquipmentSlot.Weapon;
-                    ItemUi.Row(item, weapon ? "swap in battle" : $"×{S.Count(item.Id)}", () => Done(Abilities.Assign(C, S, h, slot, (weapon ? "weapon:" : "item:") + item.Id)), list, slot < unlocked);
+                    ItemUi.Row(item, weapon ? "swap in battle" : $"×{S.Count(item.Id)}", () => Done(Abilities.Assign(C, S, h, slot, (weapon ? "weapon:" : "item:") + item.Id)), list, slot < unlocked, rowName: "item-" + item.Id);
                 }
             }
         }
