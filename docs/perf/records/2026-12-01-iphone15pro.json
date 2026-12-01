@@ -1,0 +1,191 @@
+{
+  "ticket": "GG-T2101",
+  "device": "iphone15pro",
+  "device_px": [
+    1179,
+    2556
+  ],
+  "when": "2026-12-01T16:04:21",
+  "host": "Windows dev player (a desktop proxy, not the phone)",
+  "budget": {
+    "fps": 60,
+    "frame_p95_ms": 16.666666666666668,
+    "ui_ms": 8,
+    "texture_mb": 512,
+    "allocated_mb": 1024,
+    "mono_heap_mb": 128,
+    "gc_bytes_per_frame": 1024,
+    "cold_start_s": 5
+  },
+  "flows": {
+    "battle": {
+      "preset": "first-boss",
+      "perf": {
+        "frames": 2420,
+        "seconds": 40.8,
+        "fps_avg": 59.3,
+        "frame_ms": {
+          "avg": 16.86,
+          "p50": 16.67,
+          "p95": 16.67,
+          "p99": 18.8,
+          "max": 108.68
+        },
+        "over_16ms_pct": 1.3,
+        "over_33ms_pct": 0.3,
+        "gc_source": "profiler",
+        "gc_alloc_kb_total": 81968.0,
+        "gc_alloc_bytes_per_frame": 34683,
+        "gc_alloc_frames_pct": 100.0,
+        "texture_mb": 382.4,
+        "allocated_mb": 156.6,
+        "reserved_mb": 284.3,
+        "mono_heap_mb": 40.1,
+        "cold_start_s": 4.29,
+        "target_fps": 60,
+        "player_fps": 60,
+        "thermal_hot": false,
+        "render_interval": 1,
+        "dev_build": true,
+        "system_used_mb": 737.3,
+        "main_thread_ms_last": 16.66,
+        "ui_ms": {
+          "avg": 1.77,
+          "p95": 3.44,
+          "max": 26.41
+        },
+        "screen": "battle",
+        "screen_size": [
+          604,
+          1312
+        ]
+      },
+      "verdict": {
+        "fps_avg": {
+          "measured": 59.3,
+          "budget": 60,
+          "ok": true
+        },
+        "frame_p95_ms": {
+          "measured": 16.67,
+          "budget": 16.67,
+          "ok": true
+        },
+        "texture_mb": {
+          "measured": 382.4,
+          "budget": 512,
+          "ok": true
+        },
+        "allocated_mb": {
+          "measured": 156.6,
+          "budget": 1024,
+          "ok": true
+        },
+        "mono_heap_mb": {
+          "measured": 40.1,
+          "budget": 128,
+          "ok": true
+        },
+        "gc_bytes_per_frame": {
+          "measured": 34683,
+          "budget": 1024,
+          "ok": false
+        },
+        "ui_ms_p95": {
+          "measured": 3.44,
+          "budget": 8,
+          "ok": true
+        }
+      }
+    },
+    "map": {
+      "preset": "overworld",
+      "screen": "hub",
+      "swipes": 20,
+      "perf": {
+        "frames": 1243,
+        "seconds": 20.72,
+        "fps_avg": 60.0,
+        "frame_ms": {
+          "avg": 16.67,
+          "p50": 16.67,
+          "p95": 16.67,
+          "p99": 16.72,
+          "max": 17.05
+        },
+        "over_16ms_pct": 0.0,
+        "over_33ms_pct": 0.0,
+        "gc_source": "profiler",
+        "gc_alloc_kb_total": 2039.4,
+        "gc_alloc_bytes_per_frame": 1680,
+        "gc_alloc_frames_pct": 100.0,
+        "texture_mb": 304.7,
+        "allocated_mb": 119.5,
+        "reserved_mb": 248.3,
+        "mono_heap_mb": 22.2,
+        "cold_start_s": 3.57,
+        "target_fps": 60,
+        "player_fps": 60,
+        "thermal_hot": false,
+        "render_interval": 1,
+        "dev_build": true,
+        "system_used_mb": 611.2,
+        "main_thread_ms_last": 16.65,
+        "ui_ms": {
+          "avg": 0.17,
+          "p95": 0.29,
+          "max": 11.22
+        },
+        "screen": "hub",
+        "screen_size": [
+          604,
+          1312
+        ]
+      },
+      "verdict": {
+        "fps_avg": {
+          "measured": 60.0,
+          "budget": 60,
+          "ok": true
+        },
+        "frame_p95_ms": {
+          "measured": 16.67,
+          "budget": 16.67,
+          "ok": true
+        },
+        "texture_mb": {
+          "measured": 304.7,
+          "budget": 512,
+          "ok": true
+        },
+        "allocated_mb": {
+          "measured": 119.5,
+          "budget": 1024,
+          "ok": true
+        },
+        "mono_heap_mb": {
+          "measured": 22.2,
+          "budget": 128,
+          "ok": true
+        },
+        "gc_bytes_per_frame": {
+          "measured": 1680,
+          "budget": 1024,
+          "ok": false
+        },
+        "ui_ms_p95": {
+          "measured": 0.29,
+          "budget": 8,
+          "ok": true
+        }
+      },
+      "note": "no map screen exists yet; the camp scroll stands in for the map scroll"
+    }
+  },
+  "cold_start_s": 4.29,
+  "cold_start": {
+    "measured": 4.29,
+    "budget": 5,
+    "ok": true
+  }
+}
