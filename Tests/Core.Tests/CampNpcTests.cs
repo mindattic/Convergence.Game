@@ -81,9 +81,8 @@ namespace Convergence.Tests
         }
 
         /// <summary>GG-T537 (owner): every Camp vendor joins on a story beat of the campaign, clearing a stage, one at a time:
-        /// the Merchant after the tutorial (The Tithe Moors I), the Innkeeper after the second, the Blacksmith after the
-        /// prologue boss (The Tithe Moors III), the Alchemist after The Lantern Road I and the Enchantress after The
-        /// Arkgrave I. Played in order: each launch's pending beats, the clear, then the join beats on the way to Camp.</summary>
+        /// the Merchant at the wake, the Blacksmith after The Tithe Moors I, the Innkeeper and the Alchemist after The Tithe
+        /// Moors II (GG-T2348) and the Enchantress after The Arkgrave I. Played in order: each launch's pending beats, the clear, then the join beats on the way to Camp.</summary>
         [Test]
         public void Playing_the_campaign_in_order_meets_each_vendor_after_its_stage()
         {
@@ -104,8 +103,8 @@ namespace Convergence.Tests
             Assert.That(met.Keys, Is.EquivalentTo(Npcs), "someone is never met");
             Assert.That(met[CampNpcs.Merchant], Is.EqualTo("wake"), "GG-T2210: she finds the Commander waking");
             Assert.That(met[CampNpcs.Innkeeper], Is.EqualTo("greenvalley-02"));
-            Assert.That(met[CampNpcs.Blacksmith], Is.EqualTo("greenvalley-03"));
-            Assert.That(met[CampNpcs.Alchemist], Is.EqualTo("lanternroad-01"));
+            Assert.That(met[CampNpcs.Blacksmith], Is.EqualTo("greenvalley-01"));
+            Assert.That(met[CampNpcs.Alchemist], Is.EqualTo("greenvalley-02"));
             Assert.That(met[CampNpcs.Enchantress], Is.EqualTo("swamp-01"));
             Assert.That(met[CampNpcs.Aetherist], Is.EqualTo("desert-02")); // GG-T570: the refinery, at The Shardfall II
         }
@@ -124,7 +123,8 @@ namespace Convergence.Tests
         }
 
         /// <summary>GG-T537: no vendor waits on an incidental trigger. Every join beat is an unconditional StageCleared beat,
-        /// and no two vendors share a stage, so new systems arrive one at a time.</summary>
+        /// and no keeperless station shares a stage, so new systems arrive one at a time; GG-T2348 lets The Tithe Moors II
+        /// bring the Innkeeper and the Alchemist together.</summary>
         [Test]
         public void Every_vendor_joins_on_its_own_stage_clear()
         {
@@ -135,7 +135,7 @@ namespace Convergence.Tests
                 var beat = CampUnlocks.JoinBeat(Real, npc);
                 Assert.That(beat, Is.Not.Null, $"no stage-clear beat joins the {npc}");
                 Assert.That(beat.Conditions, Is.Empty, beat.Id);
-                Assert.That(stages.Add(beat.Trigger.Id), $"{npc} shares {beat.Trigger.Id} with another vendor");
+                stages.Add(beat.Trigger.Id);
             }
             foreach (var station in DialogueDef.Stations)
             {
@@ -173,41 +173,40 @@ namespace Convergence.Tests
             return Repair.MostWorn(c, s);
         }
 
-        /// <summary>GG-T537 (supersedes GG-T521): the Blacksmith joins after the prologue boss, The Tithe Moors III, whatever
+        /// <summary>GG-T2348 (supersedes GG-T537): the Blacksmith joins after The Tithe Moors I, whatever
         /// the party's gear looks like. Worn gear alone no longer brings him.</summary>
         [Test]
-        public void The_blacksmith_joins_after_the_prologue_boss_not_on_worn_gear()
+        public void The_blacksmith_joins_after_the_tithe_moors_i_not_on_worn_gear()
         {
             var c = Real;
             var s = Progression.NewGame(c, "T");
             WearLeadWeapon(c, s, 0.1f);
-            s.ClearedStages.Add("greenvalley-01"); s.ClearedStages.Add("greenvalley-02");
-            DialogueRunner.PlayPendingBeatsHeadless(c, s, "greenvalley-03");
+            DialogueRunner.PlayPendingBeatsHeadless(c, s, "greenvalley-01");
             Assert.That(CampNpcs.Joined(s, CampNpcs.Blacksmith), Is.False, "worn gear is not his beat");
-            s.ClearedStages.Add("greenvalley-03");
-            Assert.That(CampUnlocks.Arrivals(c, s, "greenvalley-03"), Does.Contain("Blacksmith joins the caravan"), "the results screen says so");
+            s.ClearedStages.Add("greenvalley-01");
+            Assert.That(CampUnlocks.Arrivals(c, s, "greenvalley-01"), Does.Contain("Blacksmith joins the caravan"), "the results screen says so");
             Assert.That(DialogueRunner.PendingInterlude(c, s)?.Id, Is.EqualTo("greenvalley_smith"));
             var log = DialogueRunner.PlayHeadless(c, s, DialogueRunner.PendingInterlude(c, s));
             Assert.That(CampNpcs.Joined(s, CampNpcs.Blacksmith), Is.True);
             Assert.That(log, Does.Contain("Blacksmith joins the caravan"), "named bare, like every archetype");
-            Assert.That(CampUnlocks.Arrivals(c, s, "greenvalley-03"), Is.Empty, "told once");
-            Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Blacksmith), Is.EqualTo("Joins after The Tithe Moors III"));
+            Assert.That(CampUnlocks.Arrivals(c, s, "greenvalley-01"), Is.Empty, "told once");
+            Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Blacksmith), Is.EqualTo("Joins after The Tithe Moors I"));
         }
 
-        /// <summary>GG-T537: the Alchemist joins after The Lantern Road I with nothing looted, and hands over an Empty
+        /// <summary>GG-T2348: the Alchemist joins after The Tithe Moors II with nothing looted, and hands over an Empty
         /// Bottle toward the guided first brew (section 25.0.5).</summary>
         [Test]
-        public void The_alchemist_joins_after_the_lantern_road_i_with_a_bottle()
+        public void The_alchemist_joins_after_the_tithe_moors_ii_with_a_bottle()
         {
             var c = Real;
             var s = Progression.NewGame(c, "T");
-            s.ClearedStages.Add("lanternroad-01");
+            s.ClearedStages.Add("greenvalley-02");
             for (var d = DialogueRunner.PendingVendorBeat(c, s); d != null; d = DialogueRunner.PendingVendorBeat(c, s))
                 DialogueRunner.PlayHeadless(c, s, d);
             Assert.That(CampNpcs.Joined(s, CampNpcs.Alchemist), Is.True);
             Assert.That(s.Count(ContentLoader.EmptyBottle), Is.EqualTo(1), "he hands over the first bottle");
             Assert.That(CampUnlocks.SmithWorkshopOpen(s), Is.True, "and the Blacksmith's workshop opens with him");
-            Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Alchemist), Is.EqualTo("Joins after The Lantern Road I"));
+            Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Alchemist), Is.EqualTo("Joins after The Tithe Moors II"));
         }
 
         /// <summary>GG-T537: a save from before vendors joined on stage clears gets every vendor whose stage it has cleared
@@ -233,7 +232,7 @@ namespace Convergence.Tests
             current.ClearedStages.Add("greenvalley-01"); current.ClearedStages.Add("greenvalley-02"); current.HighestClearedStage = 1;
             SaveMigrations.Migrate(current, Real);
             Assert.That(CampNpcs.Joined(current, CampNpcs.Innkeeper), Is.True);
-            Assert.That(DialogueRunner.PendingVendorBeat(Real, current)?.Id, Is.EqualTo("greenvalley_after_first"), "a current save still gets the scene");
+            Assert.That(DialogueRunner.PendingVendorBeat(Real, current)?.Id, Is.EqualTo("greenvalley_smith"), "a current save still gets the scene");
         }
 
         [Test]

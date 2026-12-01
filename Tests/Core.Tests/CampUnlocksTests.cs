@@ -100,11 +100,11 @@ namespace Convergence.Tests
             var c = TestKit.Real;
             Assert.That(CampUnlocks.WakeNpcs(c), Is.EqualTo(new[] { CampNpcs.Merchant }), "GG-T2210: the Merchant is there at the wake");
             Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Innkeeper), Is.EqualTo("Joins after The Tithe Moors II"));
-            Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Blacksmith), Is.EqualTo("Joins after The Tithe Moors III"));
-            Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Alchemist), Is.EqualTo("Joins after The Lantern Road I"));
+            Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Blacksmith), Is.EqualTo("Joins after The Tithe Moors I"));
+            Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Alchemist), Is.EqualTo("Joins after The Tithe Moors II"));
             foreach (var npc in CampNpcs.All.Except(CampUnlocks.WakeNpcs(c)))
                 Assert.That(CampUnlocks.JoinHint(c, npc), Does.StartWith("Joins after "), npc + " has no stage-clear join beat");
-            Assert.That(CampUnlocks.SmithWorkshopHint(c), Is.EqualTo("Opens when the Alchemist joins, after The Lantern Road I"));
+            Assert.That(CampUnlocks.SmithWorkshopHint(c), Is.EqualTo("Opens when the Alchemist joins, after The Tithe Moors II"));
         }
 
         [Test]

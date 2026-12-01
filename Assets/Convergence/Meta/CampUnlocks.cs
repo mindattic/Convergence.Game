@@ -47,7 +47,7 @@ namespace Convergence.Meta
         /// has joined (GG-T177 hands it the first forge). Old saves joined everyone (v4 migration), so they keep it.</summary>
         public static bool SmithWorkshopOpen(SaveData s) => s != null && (Veteran(s) || CampNpcs.Joined(s, CampNpcs.Alchemist));
 
-        /// <summary>The locked workshop tab's hint: "Opens when the Alchemist joins, after The Lantern Road I".</summary>
+        /// <summary>The locked workshop tab's hint: "Opens when the Alchemist joins, after The Tithe Moors II".</summary>
         public static string SmithWorkshopHint(ContentDb c)
         {
             var stage = c?.TryStage(JoinStage(c, CampNpcs.Alchemist));

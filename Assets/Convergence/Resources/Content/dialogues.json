@@ -775,6 +775,30 @@
     ]
   },
   {
+    "Id": "greenvalley_smith",
+    "Title": "A smith who said no",
+    "Trigger": { "Kind": "StageCleared", "Id": "greenvalley-01" },
+    "Speakers": [
+      { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
+      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
+    ],
+    "Nodes": [
+      { "Id": "hail", "Speaker": "smith", "Next": "know" },
+      { "Id": "know", "Speaker": "merchant", "Next": "ask" },
+      {
+        "Id": "ask", "Speaker": "smith",
+        "Choices": [
+          { "Next": "joined" },
+          { "Next": "seam" },
+          { "Next": "proof" }
+        ]
+      },
+      { "Id": "seam", "Speaker": "smith", "Next": "joined" },
+      { "Id": "proof", "Speaker": "smith", "Next": "joined" },
+      { "Id": "joined", "Speaker": "smith", "Effects": [ { "Type": "JoinNpc", "Id": "blacksmith" } ] }
+    ]
+  },
+  {
     "Id": "greenvalley_after_first",
     "Title": "The innkeeper catches up",
     "Trigger": { "Kind": "StageCleared", "Id": "greenvalley-02" },
@@ -794,30 +818,6 @@
       },
       { "Id": "cheap", "Speaker": "innkeeper", "Next": "joined" },
       { "Id": "joined", "Speaker": "innkeeper", "Effects": [ { "Type": "JoinNpc", "Id": "innkeeper" } ] }
-    ]
-  },
-  {
-    "Id": "greenvalley_smith",
-    "Title": "A smith who said no",
-    "Trigger": { "Kind": "StageCleared", "Id": "greenvalley-03" },
-    "Speakers": [
-      { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
-      { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" }
-    ],
-    "Nodes": [
-      { "Id": "hail", "Speaker": "smith", "Next": "know" },
-      { "Id": "know", "Speaker": "merchant", "Next": "ask" },
-      {
-        "Id": "ask", "Speaker": "smith",
-        "Choices": [
-          { "Next": "joined" },
-          { "Next": "seam" },
-          { "Next": "proof" }
-        ]
-      },
-      { "Id": "seam", "Speaker": "smith", "Next": "joined" },
-      { "Id": "proof", "Speaker": "smith", "Next": "joined" },
-      { "Id": "joined", "Speaker": "smith", "Effects": [ { "Type": "JoinNpc", "Id": "blacksmith" } ] }
     ]
   },
   {
@@ -888,7 +888,7 @@
   {
     "Id": "desert_alchemist",
     "Title": "A splice-cutter",
-    "Trigger": { "Kind": "StageCleared", "Id": "lanternroad-01" },
+    "Trigger": { "Kind": "StageCleared", "Id": "greenvalley-02" },
     "Speakers": [
       { "Id": "alchemist", "Name": "Alchemist", "Portrait": "alchemist" },
       { "Id": "merchant", "Name": "Lantern Merchant", "Portrait": "courier" },
