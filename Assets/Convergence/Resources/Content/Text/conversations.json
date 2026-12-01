@@ -5517,12 +5517,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:9cab0f2c6d8ec2e81879c07923041c7f5aa254ecec6ec876c6d0bceb31808bbc",
+      "hash": "sha256:14d7a73dc85d5f6993c84211f2d277bbab4cb0410ac8951bcba4a77ca1b560bc",
       "about": [
         "character-alchemist",
         "character-blacksmith",
         "character-merchant",
-        "place-lanternroad-01"
+        "place-greenvalley-02"
       ],
       "speakers": [
         "character-merchant",
@@ -5536,7 +5536,7 @@
           {
             "id": "hail",
             "speaker": "character-merchant",
-            "line": "That's the shrine, partner. Last bottle's in my pack, and she's the one who fills them.",
+            "line": "Down to my last bottle, partner, and here comes the one who fills them. Every hold on the moor buys her cures.",
             "next": "flux"
           },
           {
@@ -5548,7 +5548,7 @@
           {
             "id": "ask",
             "speaker": "character-alchemist",
-            "line": "I do. Flux, cures, whatever the shrine lamps leave behind. You, the quiet one. Hold out your hand. Everyone's light dims a bit each year. Yours hasn't dimmed at all. Sit still.",
+            "line": "I do. Flux, cures, whatever the Collector left in the ground. You, the quiet one. Hold out your hand. Everyone's light dims a bit each year. Yours hasn't dimmed at all. Sit still.",
             "choices": [
               {
                 "text": "Come with us. Bring the flux.",
@@ -6397,11 +6397,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:5736be2c1beaa525b2a0bd97b0a067a112ebbbbc87449f380f47a9af7d6dce45",
+      "hash": "sha256:490251565c46c9599c5e120d20eaa9a529d90f759acd186efb16b44d43ea2bf7",
       "about": [
         "character-blacksmith",
         "character-merchant",
-        "place-greenvalley-03"
+        "place-greenvalley-01"
       ],
       "speakers": [
         "character-blacksmith",
@@ -6457,7 +6457,7 @@
           {
             "id": "joined",
             "speaker": "character-blacksmith",
-            "line": "The Captain's beaten. The tithe still rolls up the old road to the Still. Where it goes, my hammer goes."
+            "line": "The Captain still holds the moors. He'll want a new plate and a new Collector, and he won't get either from me. Where you go, my hammer goes."
           }
         ]
       }
