@@ -270,6 +270,9 @@ namespace Convergence.App
         /// <summary>GG-T2373: the Learn lesson's id (its save flag is "lesson:camp-sunder").</summary>
         private const string SunderLesson = "camp-sunder";
 
+        /// <summary>GG-T2378: world.json's region and Waystone node the ward battle wakes.</summary>
+        private const string PrologueRegion = "greenvalley", WardStone = "ward-stone";
+
         /// <summary>GG-T2381: the Stone step's lesson (save flag "lesson:camp-bolt"): the Collector's chest, its Tome of
         /// Bolt, and the Red Mage who reads it.</summary>
         private const string BoltLesson = "camp-bolt", BoltChest = "chest_tithe", BoltTome = "tome_bolt", BoltHero = "redmage", BoltSkill = "bolt";
@@ -335,9 +338,26 @@ namespace Convergence.App
                 case BridgeBattle:
                     return PrologueAt(withdrawn || Drills.IsCleared(app.Save, stageId) ? OnboardingStep.Withdraw : OnboardingStep.Bridge);
                 case RematchBattle: return PrologueAt(OnboardingStep.Stone);
-                case WardBattle: return PrologueStep(PrologueSteps.Length);
+                case WardBattle:
+                    WakeWardStone(app.Content, app.Save);
+                    return PrologueStep(PrologueSteps.Length);
                 default: return new HubScreen();
             }
+        }
+
+        /// <summary>GG-T2378: the ward won clears the prologue waystone's guardian and wakes the stone, its Dust clock
+        /// starting at the world clock's minute. Nothing happens when world.json has no such stone.</summary>
+        private static void WakeWardStone(ContentDb c, SaveData s)
+        {
+            var region = c.Region(PrologueRegion);
+            if (region?.TryNode(WardStone) == null || s.World == null) return;
+            var r = WorldSaveAdapter.Region(s.World, region.Id);
+            var stones = WorldSaveAdapter.Waystones(r, region);
+            var dust = WorldSaveAdapter.Dust(r, stones);
+            stones.ClearGuardian(WardStone);
+            if (!dust.Wake(WardStone, WardStone, WorldSaveAdapter.Clock(s.World).Minutes)) return;
+            WorldSaveAdapter.Store(r, stones);
+            WorldSaveAdapter.Store(r, dust);
         }
 
         private static GameScreen PrologueAt(OnboardingStep step) => PrologueStep(Array.IndexOf(PrologueSteps, step));

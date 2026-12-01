@@ -1,1 +1,23 @@
-{"Regions": []}
+{
+ "Regions": [
+  {
+   "Id": "greenvalley",
+   "Art": "WorldMap/greenvalley",
+   "Width": 1600,
+   "Height": 901,
+   "Tiles": 4,
+   "Nodes": [
+    {
+     "Id": "ward-stone",
+     "Kind": "Waystone",
+     "X": 800,
+     "Y": 450,
+     "Name": "The Ward Stone",
+     "Radius": 160
+    }
+   ],
+   "Edges": [],
+   "Roadsigns": []
+  }
+ ]
+}

@@ -59,7 +59,7 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void The_shipped_world_file_loads_empty_and_valid()
+        public void The_shipped_world_file_loads_valid_with_the_prologue_ward_stone()
         {
             var db = ContentLoader.Load(name =>
             {
@@ -67,7 +67,13 @@ namespace Convergence.Tests
                 return File.Exists(path) ? File.ReadAllText(path) : null;
             });
             Assert.That(db.World, Is.Not.Null);
-            Assert.That(db.World.Regions, Is.Empty);
+            var p = new List<string>();
+            WorldContent.Validate(db, db.World, p);
+            Assert.That(p, Is.Empty);
+            var stone = db.Region("greenvalley")?.TryNode("ward-stone");
+            Assert.That(stone, Is.Not.Null);
+            Assert.That(stone.Kind, Is.EqualTo(NodeKind.Waystone));
+            Assert.That(stone.Radius, Is.GreaterThan(0));
         }
 
         [Test]
