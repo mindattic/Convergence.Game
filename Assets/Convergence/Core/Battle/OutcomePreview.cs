@@ -105,6 +105,41 @@ namespace Convergence.Core.Battle
         /// </summary>
         public static List<EnemyIntent> Intent(BattleState s, int actors = 2, int samples = 6)
         {
+            int key = IntentKey(s, actors, samples);
+            if (intentCache != null && intentCacheKey == key && intentCacheState.TryGetTarget(out var cached) && ReferenceEquals(cached, s))
+                return intentCache;
+            var result = RunIntent(s, actors, samples);
+            intentCacheState = new System.WeakReference<BattleState>(s);
+            intentCacheKey = key;
+            intentCache = result;
+            return result;
+        }
+
+        /// <summary>GG-T2368: the last <see cref="Intent"/> answer, reused while the same state is at the same version, so a
+        /// refresh that changed nothing the foes would see doesn't rerun every sample's clock on a fresh clone.</summary>
+        private static System.WeakReference<BattleState> intentCacheState;
+        private static int intentCacheKey;
+        private static List<EnemyIntent> intentCache;
+
+        /// <summary>The state's version as the foes' coming turns see it: the clock, actions taken, each unit's place, life
+        /// and statuses, and each bar entry's standing.</summary>
+        private static int IntentKey(BattleState s, int actors, int samples)
+        {
+            unchecked
+            {
+                int k = actors * 31 + samples;
+                k = k * 31 + s.Clock.GetHashCode();
+                k = k * 31 + s.Results.ActionsTaken;
+                foreach (var u in s.Units)
+                    k = ((((k * 31 + u.Id) * 31 + (u.Alive ? 1 : 0)) * 31 + u.Pos.GetHashCode()) * 31 + u.Hp) * 31 + u.Buffs.Count;
+                foreach (var e in s.Timeline)
+                    k = ((((k * 31 + e.Id) * 31 + e.OwnerId) * 31 + e.Ip) * 31 + e.StunTicks) * 31 + e.RecoverTicks;
+                return k;
+            }
+        }
+
+        private static List<EnemyIntent> RunIntent(BattleState s, int actors, int samples)
+        {
             var result = new List<EnemyIntent>();
             var next = new List<(int ticks, TimelineEntry e)>();
             foreach (var e in s.Timeline)
