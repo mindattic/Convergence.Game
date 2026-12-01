@@ -13,10 +13,16 @@ namespace Convergence.App
 
         protected override void Build(VisualElement root)
         {
+            var bg = Ui.El("fill", root);
+            LivingBackdrop.Show(bg, "cityruins", 0);
+            bg.style.unityBackgroundImageTintColor = Palette.BackdropDim;
             var col = Ui.El("fill col", root);
             Ui.Header("About", () => App.Router.Back(), col, out _);
-            // GG-T1884: a plain window, not a filling list, so the six lines stack at their own height instead of spreading.
-            var list = Ui.Panel(Ui.PageBody(col), null, false, "about-list");
+            var body = Ui.PageBody(col);
+            // GG-T1884: a plain window, not a filling list, so the six lines stack at their own height instead of spreading;
+            // GG-T2367: docked low over the front door's sky (GG-T1853 idiom) instead of leaving a dead band beneath it.
+            body.style.justifyContent = Justify.FlexEnd;
+            var list = Ui.Panel(body, null, false, "about-list");
             Ui.Section(GameApp.Title, list).name = "about-title";
             Ui.Para(Legal.Studio, list).name = "about-studio";
             var version = Ui.Para("Version " + Legal.VersionLine(), list);

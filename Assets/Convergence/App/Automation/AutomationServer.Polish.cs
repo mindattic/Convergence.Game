@@ -261,8 +261,14 @@ namespace Convergence.App.Automation
 
         private static float Round3(float v) => Mathf.Round(v * 1000f) / 1000f;
 
-        /// <summary>Screens whose backdrop art is the content: an empty band there is the picture, not dead space.</summary>
-        private static readonly HashSet<string> ArtLed = new HashSet<string> { "title", "credits", "storycrawl", "crawl", "dialogue" };
+        /// <summary>Screens whose backdrop art is the content: an empty band there is the picture, not dead space. The splash
+        /// is the logo alone on ink; the front door's short cards (Create Profile, New Profile, Start Campaign, Load, About)
+        /// dock low over the cityruins sky on purpose (GG-T1853, GG-T2169, GG-T2171), so the band above them is that sky (GG-T2367).</summary>
+        private static readonly HashSet<string> ArtLed = new HashSet<string>
+        {
+            "title", "credits", "storycrawl", "crawl", "dialogue",
+            "splash", "create-profile", "profile-name", "newgame", "load", "about",
+        };
 
         private static readonly float[] SpaceScale = { 0, 8, 16, 24, 32, 48, 64, 96 };
         private static bool OnSpaceScale(float v) => SpaceScale.Any(s => Mathf.Abs(v - s) <= GapTolerance);
