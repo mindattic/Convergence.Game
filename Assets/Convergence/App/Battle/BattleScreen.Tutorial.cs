@@ -424,7 +424,10 @@ namespace Convergence.App
             if (!CoachOn || !CanCommand() || pressing || TargetingSlot >= 0 || State.IsOver) return;
             if (TutorialActive)
             {
+                // GG-T2374: while the drill's next lesson waits for its wave (the bridge skirmish's wave 0 after Pickups),
+                // a hurt hero still gets the Potions lesson.
                 if (!LessonWaiting) StartTutorialCoach();
+                else if (!practice) StartPotionLesson();
                 return;
             }
             if (!practice) StartSystemLesson();
@@ -541,11 +544,7 @@ namespace Convergence.App
                     : "Too little time for any hero to act before the next enemy. GUARD gives the turn up with every hero shielded, and the time left fills the mana bar.", GuardMarks());
                 return;
             }
-            if (Coach.Pending(s, "battle-potion") && PotionPick() is (Unit hero, int slot))
-            {
-                RunSystem("battle-potion", "Potions", "A potion acts at once and costs no mana; each drink spends one from its stack. Drink one before a hurt hero falls.", CastMarks(hero, slot));
-                return;
-            }
+            if (StartPotionLesson()) return;
             if (comboLanded >= ComboRank.B)
             {
                 // GG-T853: the first B-or-better combo opens the Combo lesson.
@@ -626,6 +625,15 @@ namespace Convergence.App
             for (int i = 0; i < BarSlots; i++)
                 if (BattleEngine.SlotAbility(State, h, i)?.Id == SunderSkill && BattleEngine.GetSlotStatus(State, h.Id, i) == SlotStatus.Ready) return (h, i);
             return null;
+        }
+
+        /// <summary>The Potions lesson, the first time a hero is hurt with a potion ready on a bar: hero, Abilities, the
+        /// Consumables tab, the potion, Use, the most hurt hero, confirm.</summary>
+        private bool StartPotionLesson()
+        {
+            if (!Coach.Pending(App.Save, "battle-potion") || !(PotionPick() is (Unit hero, int slot))) return false;
+            RunSystem("battle-potion", "Potions", "A potion acts at once and costs no mana; each drink spends one from its stack. Drink one before a hurt hero falls.", CastMarks(hero, slot));
+            return Coach.Active;
         }
 
         /// <summary>GG-T1960: the drill lessons that left the drills (UX review §4.4), each taught the first time its situation
