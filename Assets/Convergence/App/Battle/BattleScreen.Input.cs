@@ -347,7 +347,8 @@ namespace Convergence.App
         private bool Untimed => App.Settings.UntimedTurns || Drills.BeforeClock(App.Content, State?.Stage);
 
         private float holdElapsed, holdWindow = -1f, holdLastTime;
-        private int holdTurnTicks = -1;
+        private int holdTurnTicks = -1, holdTicksShown = -1, holdTenthsShown = -1;
+        private Dictionary<int, float> holdAt;
         private VisualElement holdDrain, holdDrainFill, holdLane;
         private Label holdLabel;
         private IVisualElementScheduledItem holdTicker;
@@ -359,6 +360,8 @@ namespace Convergence.App
             holdElapsed = TurnRules.HeroesOnTimeline(State) ? heroTurnElapsed : 0f; // GG-T1183: the 4 s began with the turn, so a pickup carries on from where it is
             holdLastTime = Time.unscaledTime;
             holdTurnTicks = BattleEngine.TurnTicks(State);
+            holdTicksShown = holdTenthsShown = -1;
+            holdAt = null;
             holdWindow = BattleEngine.TurnWindowSeconds(State);
             if (!board.Units.TryGetValue(dragHeroId, out var v)) return;
 
@@ -449,9 +452,14 @@ namespace Convergence.App
             float k = holdWindow > 0f ? Mathf.Clamp01(holdElapsed / holdWindow) : 0f;
             bool frozen = TurnRules.HeroesOnTimeline(State); // GG-T1172: a Mode C hero's turn never runs the clock
             int ticks = !frozen && holdTurnTicks > 0 ? Mathf.FloorToInt(k * holdTurnTicks) : 0;
-            var at = BattleEngine.TimelineUAfter(State, ticks);
-            RefreshRecoverView(ticks); // GG-T319: tray rings count down with the hold; one that runs out slides onto the bar
-            SyncTimeline(at);
+            if (ticks != holdTicksShown || holdAt == null)
+            {
+                holdTicksShown = ticks;
+                holdAt = BattleEngine.TimelineUAfter(State, ticks);
+                RefreshRecoverView(ticks); // GG-T319: tray rings count down with the hold; one that runs out slides onto the bar
+                SyncTimeline(holdAt);
+            }
+            var at = holdAt;
             holdDrainFill.style.width = Length.Percent((1f - k) * 100f);
             holdDrainFill.style.backgroundColor = Color.Lerp(HoldEmpty, HoldFull, 1f - k);
             float nextU = frozen ? 1f - k : 2f; // GG-T286: u is seconds-to-act over BarSeconds, so the next enemy is the lowest u (left = acts)
@@ -466,7 +474,8 @@ namespace Convergence.App
             float laneW = XOfU(nextU) - XOfU(0f);
             holdLane.style.width = laneW; // the stretch between the left edge (acts) and the next enemy
             holdLane.style.backgroundColor = Color.Lerp(Palette.Vfx.Harmful.WithA(0.7f), Palette.Gold.WithA(0.55f), 1f - k);
-            holdLabel.text = $"{Mathf.Max(0f, holdWindow - holdElapsed):0.0}s";
+            int tenths = Mathf.RoundToInt(Mathf.Max(0f, holdWindow - holdElapsed) * 10f);
+            if (tenths != holdTenthsShown) { holdTenthsShown = tenths; holdLabel.text = $"{tenths / 10f:0.0}s"; }
             holdLabel.style.left = XOfU(0f) + Mathf.Max(0f, laneW * 0.5f - 30f);
         }
 

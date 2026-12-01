@@ -624,12 +624,15 @@ namespace Convergence.App
 
         // ── Sync ────────────────────────────────────────────────────────────────
 
+        private readonly Dictionary<int, float> syncAt = new Dictionary<int, float>();
+
         private void SyncTimeline(Dictionary<int, float> uOverride)
         {
             if (timelineIcons == null || State == null) return;
             if (uOverride == null && !playing) RefreshRecoverView(); // at rest the state is the truth; playback keeps its snapshots
             drawn.Clear();
-            var at = new Dictionary<int, float>();
+            var at = syncAt;
+            at.Clear();
             foreach (var e in State.Timeline)
             {
                 if (e.Kind == TimelineKind.Cast && unplayedCasts.Contains(e.Id)) continue; // its CastQueued beat hasn't played
