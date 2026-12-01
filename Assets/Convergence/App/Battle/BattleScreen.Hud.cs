@@ -152,7 +152,10 @@ namespace Convergence.App
         /// <summary>The turn strip (GG-T1943, UX review §1.4 #2): whose turn it is and the heroes who can still act.</summary>
         private VisualElement turnStrip, turnHeroes;
         private Label turnState;
-        private string turnStripKey;
+        /// <summary>GG-T2357: what the strip last drew (state line and unit ids), compared each beat in place of a built key.</summary>
+        private string turnStripState;
+        private readonly List<int> turnStripIds = new List<int>();
+        private bool turnStripDrawn;
 
         /// <summary>GG-T1943 (§9.0 row 1): one line under the stage name, on its own dark plate: YOUR TURN, CLOCK RUNNING, ENEMY
         /// TURN or TOO LITTLE TIME, then a thumbnail for each hero who can still act (thumbnails, so no name is ever cut).
@@ -176,7 +179,7 @@ namespace Convergence.App
             turnHeroes = Ui.El("row", turnStrip);
             turnHeroes.name = "turn-heroes";
             turnHeroes.pickingMode = PickingMode.Ignore;
-            turnStripKey = null;
+            turnStripDrawn = false;
             turnStrip.schedule.Execute(SyncTurnStrip).Every(100);
             SyncTurnStrip();
         }
@@ -188,33 +191,55 @@ namespace Convergence.App
             if (turnStrip == null || State == null) return;
             string state;
             Color color;
-            var who = new List<Unit>();
-            var actor = playing && actingEntry >= 0 ? State.UnitById(State.Timeline.FirstOrDefault(e => e.Id == actingEntry)?.OwnerId ?? -1) : null;
+            Unit actor = null;
+            List<Unit> heroes = null;
+            if (playing && actingEntry >= 0)
+                foreach (var e in State.Timeline)
+                    if (e.Id == actingEntry) { actor = State.UnitById(e.OwnerId); break; }
             if (ended || State.IsOver) { state = null; color = Palette.Text; }
-            else if (actor != null && !actor.IsHero) { state = "ENEMY TURN"; color = Palette.Bad; who.Add(actor); }
-            else if (!playing && BattleEngine.TooLittleTime(State)) { state = "TOO LITTLE TIME · tap GUARD"; color = Palette.Bad; }
+            else if (actor != null && !actor.IsHero) { state = "ENEMY TURN"; color = Palette.Bad; }
+            else if (!playing && BattleEngine.TooLittleTime(State)) { state = "TOO LITTLE TIME · tap GUARD"; color = Palette.Bad; actor = null; }
             else
             {
                 bool clock = !Untimed && (dragging || heroTurnHero >= 0);
                 state = clock ? "CLOCK RUNNING" : "YOUR TURN";
                 color = clock ? Palette.Warn : Palette.Good;
-                who.AddRange(BattleEngine.HeroesLeftToAct(State));
+                actor = null;
+                heroes = BattleEngine.HeroesLeftToAct(State);
             }
-            string key = state + "|" + string.Join(",", who.Select(u => u.Id));
-            if (key == turnStripKey) return;
-            turnStripKey = key;
+            if (state == null) actor = null;
+            if (turnStripDrawn && state == turnStripState && SameTurnUnits(actor, heroes)) return;
+            turnStripDrawn = true;
+            turnStripState = state;
+            turnStripIds.Clear();
+            if (actor != null) turnStripIds.Add(actor.Id);
+            if (heroes != null) foreach (var u in heroes) turnStripIds.Add(u.Id);
             turnStrip.style.display = state == null ? DisplayStyle.None : DisplayStyle.Flex;
             turnState.text = state ?? "";
             turnState.style.color = color;
             turnHeroes.Clear();
-            foreach (var u in who)
-            {
-                var t = Ui.Thumb(u.Def.Id, turnHeroes, Size.IconS);
-                t.name = "turn-unit-" + u.Id;
-                t.pickingMode = PickingMode.Ignore;
-                t.style.marginLeft = Space.S8;
-                t.style.borderTopLeftRadius = t.style.borderTopRightRadius = t.style.borderBottomLeftRadius = t.style.borderBottomRightRadius = Space.S8;
-            }
+            if (actor != null) AddTurnThumb(actor);
+            if (heroes != null) foreach (var u in heroes) AddTurnThumb(u);
+        }
+
+        /// <summary>GG-T2357: whether the strip already shows exactly these units, in order, without building a key.</summary>
+        private bool SameTurnUnits(Unit actor, List<Unit> heroes)
+        {
+            int n = (actor != null ? 1 : 0) + (heroes?.Count ?? 0);
+            if (n != turnStripIds.Count) return false;
+            int i = 0;
+            if (actor != null && turnStripIds[i++] != actor.Id) return false;
+            if (heroes != null) foreach (var u in heroes) if (turnStripIds[i++] != u.Id) return false;
+            return true;
+        }
+
+        private void AddTurnThumb(Unit u)
+        {
+            var t = Ui.Thumb(u.Def.Id, turnHeroes, Size.IconS);
+            t.name = "turn-unit-" + u.Id;
+            t.pickingMode = PickingMode.Ignore;
+            t.style.marginLeft = Space.S8;
+            t.style.borderTopLeftRadius = t.style.borderTopRightRadius = t.style.borderBottomLeftRadius = t.style.borderBottomRightRadius = Space.S8;
         }
 
         /// <summary>The announcement anchor (§9.0, GG-T1824): an empty, input-free box on the board's top edge where the
