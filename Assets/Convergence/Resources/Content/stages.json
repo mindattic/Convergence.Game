@@ -4821,8 +4821,8 @@
     "Music": "Battle",
     "IsTest": false,
     "Lessons": [
-      { "Id": "read", "Wave": 0 },
-      { "Id": "spell", "Wave": 0, "FocusRole": "Mage" }
+      { "Id": "immune", "Wave": 0 },
+      { "Id": "bolt", "Wave": 0, "FocusRole": "Mage" }
     ],
     "Waves": [
       {

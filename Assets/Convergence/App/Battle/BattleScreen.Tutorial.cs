@@ -172,6 +172,19 @@ namespace Convergence.App
                 Example = "Example: hold an armored foe later on to see its plate and which way it faces.",
                 Done = (b, c, e) => e.Exists(x => x is PlateBrokenEvent),
                 Marks = b => b.PlateMarks() },
+            // GG-T2081: the Sleeping Stone's lessons: Info shows the Ward-Engine's immunities, then the Red Mage casts Bolt.
+            new Lesson { Id = "immune", Title = "Check its Info", Patience = 3, Waits = true,
+                Short = "Commander, every blow reads 0 on that engine. Tap Info, then the engine: its card shows what it's immune to, and what still hurts it.",
+                Text = "Commander, some foes shrug off whole elements. Tap Info, then a foe, to read its card in the panel: an IMMUNE mark is an element that does nothing, and a lightning mark with x1.5 is the one that hurts. Info stops the clock while it's on; tap Info again to close it.",
+                Example = "Example: Info → the Ward-Engine.",
+                Done = (b, c, e) => false,
+                Marks = b => b.ImmuneMarks() },
+            new Lesson { Id = "bolt", Title = "Cast Bolt", FocusSlot = 0, Waits = true, Scene = "spell",
+                Short = "Commander, only Lightning answers that engine. Once the party's mana bar holds Bolt's cost, have the Red Mage cast it.",
+                Text = "Commander, the Red Mage's Bolt is Lightning, the one element the Ward-Engine can't shrug off. Bolt lights once the thin party mana bar above Abilities holds its cost, and casting spends that cost from the bar. Tap the Red Mage, Abilities, Spells, Bolt, the engine, then Cast.",
+                Example = "Example: the Red Mage → Abilities → Spells → Bolt → the Ward-Engine → Cast.",
+                Done = (b, c, e) => e.Exists(x => x is CastQueuedEvent q && !q.IsCharge),
+                Marks = b => b.ManaBarMarks(b.SlotMarks(a => a.Id == "bolt")) },
         };
 
         /// <summary>GG-T190: did this command's drag shove an enemy into a line that its drop then pincered?</summary>
@@ -886,6 +899,22 @@ namespace Convergence.App
             {
                 new CoachStep { Caption = $"Tap the {foe.Name} to read its card.", Area = () => UnitRect(id),
                     Done = () => InspectCard.IsOpen, Valid = () => State.UnitById(id) is Unit u && u.Alive },
+            };
+        }
+
+        /// <summary>GG-T2081: Info on, then the foe whose resistances are the lesson (<see cref="ClassDef.RevealResistances"/>).</summary>
+        private List<CoachStep> ImmuneMarks()
+        {
+            var foe = State.Units.FirstOrDefault(u => u.Alive && !u.IsHero && u.Def.RevealResistances);
+            if (foe == null || infoButton == null) return null;
+            int id = foe.Id;
+            bool Alive() => State.UnitById(id) is Unit u && u.Alive;
+            return new List<CoachStep>
+            {
+                new CoachStep { Caption = "Tap Info: taps read what they land on, and the clock stops.", Element = () => infoButton,
+                    Done = () => examining, Valid = Alive },
+                new CoachStep { Caption = $"Tap the {foe.Name}: its card shows what it's immune to.", Area = () => UnitRect(id),
+                    Done = () => examineCard != null, Valid = () => examining && Alive() },
             };
         }
 
