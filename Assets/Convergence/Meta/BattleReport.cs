@@ -66,7 +66,7 @@ namespace Convergence.Meta
         /// <summary>GG-T1790, GG-T1927: mana points carried into the next battle on the road (<see cref="TravelRules.AfterBattle"/>);
         /// 0 at camp.</summary>
         public int CarriedMana;
-        /// <summary>GG-T1790: HP the Medic Wagon patched up after this win on the road (<see cref="MedicWagon"/>).</summary>
+        /// <summary>GG-T1790: HP the Medic Wagon patched up after this win (<see cref="MedicWagon"/>; GG-T2058: on the road or not).</summary>
         public int MedicHealed;
         // Guests (§25.11)
         public List<string> GuestsJoined = new List<string>();

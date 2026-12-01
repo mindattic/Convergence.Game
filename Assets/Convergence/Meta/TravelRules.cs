@@ -7,7 +7,7 @@ namespace Convergence.Meta
     /// <summary>GG-T1785 (BIBLE §28, GG-T1705): travel replaces expeditions. The caravan is on the road whenever it is not
     /// camped (<see cref="WorldSave.Camped"/>); launching a battle from camp sets out. A win on the road carries the party
     /// mana pool's points into the next battle and wounds stay; a loss falls back to camp with no mana. Camp rest (<see cref="CampRestService"/>)
-    /// heals the whole roster for free, and the Medic Wagon (<see cref="MedicWagon"/>) patches wounds after each win on the road.
+    /// heals the whole roster for free, and the Medic Wagon (<see cref="MedicWagon"/>) patches wounds after each win (GG-T2058).
     /// Wired in GG-T1790: BattleFactory.Build/Commit, the Inn (camp rest) and the launcher; GG-T1786 retired the Expeditions
     /// shim and moved the App (Adventure list, results, Camp's Rest row, respec and Crucible gates) onto these.
     /// TODO(owner, GG-T1705): the old expedition completion bonus (half the expedition's coins) has no equivalent here,
@@ -38,13 +38,14 @@ namespace Convergence.Meta
         /// none at camp.</summary>
         public static int StartMana(SaveData s) => OnTheRoad(s) ? Math.Max(0, s.World.CarriedMana) : 0;
 
-        /// <summary>After a battle fought on the road (wounds are already written by the commit): a win carries the pool's
-        /// <paramref name="manaLeft"/> points on and the Medic Wagon patches the party; any other ending falls back to camp
-        /// with no mana. Returns the points now carried (0 at camp) and, through <paramref name="medicHealed"/>, the HP the
-        /// wagon gave. Does nothing at camp.</summary>
+        /// <summary>After a battle (wounds are already written by the commit): a win has the Medic Wagon patch the party,
+        /// camped or not (GG-T2058: wounds carry from battle to battle until the Inn or the wagon heals them). On the road a
+        /// win also carries the pool's <paramref name="manaLeft"/> points on, and any other ending falls back to camp with no
+        /// mana. Returns the points now carried (0 at camp) and, through <paramref name="medicHealed"/>, the HP the wagon
+        /// gave.</summary>
         public static int AfterBattle(ContentDb c, SaveData s, bool victory, int manaLeft, out int medicHealed)
         {
-            medicHealed = 0;
+            medicHealed = victory ? MedicWagon.Patch(c, s) : 0;
             if (!OnTheRoad(s)) return 0;
             if (!victory)
             {
@@ -52,13 +53,12 @@ namespace Convergence.Meta
                 return 0;
             }
             s.World.CarriedMana = Math.Max(0, manaLeft);
-            medicHealed = MedicWagon.Patch(c, s);
             return s.World.CarriedMana;
         }
     }
 
     /// <summary>GG-T1785: the Medic Wagon's wagon medic patches up a share of each party hero's missing HP after every battle
-    /// won on the road. The share is the upgrade level's Value, clamped to 0..1 (caravan.json "medic_wagon").</summary>
+    /// won, on the road or not (GG-T2058). The share is the upgrade level's Value, clamped to 0..1 (caravan.json "medic_wagon").</summary>
     public static class MedicWagon
     {
         public static float Share(ContentDb c, SaveData s) =>

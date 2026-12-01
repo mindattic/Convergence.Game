@@ -408,7 +408,7 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void Medic_wagon_share_is_clamped_to_one_and_heals_only_on_the_road()
+        public void Medic_wagon_share_is_clamped_to_one_and_heals_after_any_win()
         {
             var c = BuildContent();
             var hero = Progression.NewHero(c, "knight");
@@ -421,13 +421,12 @@ namespace Convergence.Tests
             s.Caravan["medic_wagon"] = 1; // Levels[0].Value = 2: clamped to a full heal
 
             Assert.That(MedicWagon.Share(c, s), Is.EqualTo(1f));
-            TravelRules.AfterBattle(c, s, true, 0, out int atCamp);
-            Assert.That(atCamp, Is.EqualTo(0), "no wagon medic at camp");
+            TravelRules.AfterBattle(c, s, false, 0, out int lost);
+            Assert.That(lost, Is.EqualTo(0), "no wagon medic after a loss");
             Assert.That(Inn.MissingHp(c, s, hero), Is.EqualTo(missing));
 
-            TravelRules.SetOut(s);
-            TravelRules.AfterBattle(c, s, true, 0, out int onRoad);
-            Assert.That(onRoad, Is.EqualTo(missing));
+            TravelRules.AfterBattle(c, s, true, 0, out int atCamp);
+            Assert.That(atCamp, Is.EqualTo(missing), "GG-T2058: the wagon patches at camp too");
             Assert.That(hero.Hp, Is.EqualTo(0));
         }
     }

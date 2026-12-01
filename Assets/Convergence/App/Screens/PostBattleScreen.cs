@@ -91,6 +91,8 @@ namespace Convergence.App
             var list = Ui.ListPanel(col, null, "results-list");
             if (report.Victory)
             {
+                if (!onRoad && report.MedicHealed > 0) // GG-T2058: the wagon patches after every win, not just on the road
+                    Ui.MenuRow("Medic Wagon", $"+{report.MedicHealed} HP", null, list).WithKindIcon(RowKind.Station).name = "results-medic";
                 // GG-T514: milestones, unlocks and decisions (a joining hero, a tame or wanderer offer) lead the list, so a
                 // player tapping on past the results still sees them; the loot grid and its Teach card follow.
                 if (report.CampaignComplete) Ui.MenuRow("Campaign complete", "New Game+ unlocked at camp", null, list).WithKindIcon(RowKind.NewGamePlus).Q<Label>("label").AddToClassList("gold");
@@ -279,7 +281,7 @@ namespace Convergence.App
             if (max > 0) Tile(row, Art.UiIcon("stat-hp"), $"{Ui.Count(hp)}/{Ui.Count(max)}", "Party HP", hp < max ? "warn" : "good", "travel-hp");
             Tile(row, Art.UiIcon("stat-mana"), Ui.Count(report.CarriedMana), "Mana", report.CarriedMana > 0 ? null : "dim", "travel-orbs");
             if (report.MedicHealed > 0) Tile(row, Art.UiIcon("station-caravan"), $"+{report.MedicHealed} HP", "Medic Wagon", "good", "travel-medic");
-            Ui.Para("Wounds carry to the next battle. Set up camp to rest.", w, "dim").style.whiteSpace = WhiteSpace.Normal;
+            Ui.Para("Wounds carry to the next battle until the Inn or the Medic Wagon heals them.", w, "dim").style.whiteSpace = WhiteSpace.Normal;
         }
 
         /// <summary>A summary tile: the icon over the value (heavy, <paramref name="tone"/>) over a dim caption; tiles share
