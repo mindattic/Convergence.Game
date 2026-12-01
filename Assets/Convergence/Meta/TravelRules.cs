@@ -62,7 +62,7 @@ namespace Convergence.Meta
     public static class MedicWagon
     {
         public static float Share(ContentDb c, SaveData s) =>
-            Math.Max(0f, Math.Min(1f, CaravanUpgrades.Value(c, s, "medic_wagon")));
+            Math.Max(0f, Math.Min(1f, CaravanUpgrades.Value(c, s, CaravanUpgrades.MedicWagon)));
 
         /// <summary>Heals each wounded, standing party hero by the share of their missing HP (rounded up); a hero brought to
         /// full reads Hp 0, as everywhere in the save. Returns the total HP healed.</summary>
@@ -87,9 +87,10 @@ namespace Convergence.Meta
         }
     }
 
-    /// <summary>GG-T1785: camp rest, which replaces the Inn's gold heal. Only at camp: the party eats the meal if Food allows
+    /// <summary>GG-T1785: camp rest, which replaces the Inn's gold heal: the party eats the meal if Food allows
     /// (<see cref="CampRest.Eat"/>) and sleeps to morning (<see cref="CampRest.Sleep"/>); the whole roster wakes at full HP for
-    /// free. Well Rested only comes with the meal and a full night's sleep.</summary>
+    /// free. Well Rested only comes with the meal and a full night's sleep. GG-T2350: the hamlet Inn rests the party
+    /// without making camp, so a caravan on the road stays on it.</summary>
     public static class CampRestService
     {
         public sealed class Outcome
@@ -110,7 +111,7 @@ namespace Convergence.Meta
         public static Result Rest(SaveData s, out Outcome outcome, WorldTimeConfig time = null, CampRestConfig config = null)
         {
             outcome = new Outcome();
-            if (s?.World == null || !s.World.Camped) return Result.Fail("On the road: set up camp to rest");
+            if (s?.World == null) return Result.Fail("Nowhere to rest");
             var night = WorldSaveAdapter.Night(s.World);
             var clock = WorldSaveAdapter.Clock(s.World, time);
             outcome.Ate = night.AteMeal || CampRest.Eat(night, s.Party.Count, config);

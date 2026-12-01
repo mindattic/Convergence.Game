@@ -38,6 +38,16 @@ namespace Convergence.Meta
             return Result.Success($"{def.Name}: {next.Text}");
         }
 
+        /// <summary>GG-T2350: raises <paramref name="id"/> to at least <paramref name="level"/> for free (never lowers it).</summary>
+        public static void Grant(SaveData s, string id, int level = 1)
+        {
+            if (s == null || Level(s, id) >= level) return;
+            s.Caravan[id] = level;
+        }
+
+        /// <summary>Upgrade id of the Medic Wagon: patches wounds after each win (GG-T1785).</summary>
+        public const string MedicWagon = "medic_wagon";
+
         /// <summary>Upgrade id of the Enchanter's Wagon: armor enchants cost less gold (GG-T75).</summary>
         public const string EnchanterWagon = "enchanter_wagon";
         /// <summary>Upgrade id of the Quartermaster's Ledger: salvage returns more materials (GG-T75).</summary>

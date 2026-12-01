@@ -105,6 +105,7 @@ namespace Convergence.Meta
                     foreach (var u in battle.Units.Where(u => u.IsHero && !u.IsGuest && !u.IsVisitor))
                         if (s.Hero(u.Def.Id) is HeroSave h) BattleFactory.SyncGear(s, h, u, r);
                     BattleFactory.KeepBrokenFragments(s, r);
+                    CaravanUpgrades.Grant(s, CaravanUpgrades.MedicWagon); // GG-T2350: the prologue grants the Medic Wagon
                 }
                 s.ClearedDrills ??= new HashSet<string>();
                 rep.FirstClear = s.ClearedDrills.Add(battle.Stage.Id);

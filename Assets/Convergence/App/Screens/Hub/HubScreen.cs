@@ -360,7 +360,6 @@ namespace Convergence.App
 
         private void Rest()
         {
-            TravelRules.MakeCamp(App.Save); // GG-T1790: camp rest, free; on the road the caravan makes camp first
             var r = CampRestService.Rest(App.Save, out _);
             App.Toast(r.Message);
             App.Audio.Sfx(r.Ok ? "battle.heal" : "ui.error");
