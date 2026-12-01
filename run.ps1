@@ -43,7 +43,7 @@ $Override = @{
     # ReleaseExe  = 'MyApp.exe'
     # DebugArgs   = @('--dev')                  # always passed to Run Debug, before the pass-through arguments
     # ReleaseArgs = @()                         # keep empty for a true standalone run
-    # PreBuild    = { param($Config, $Out) }    # or a cmd.exe line with {config} and {out}
+    PreBuild    = { param($Config, $Out) . "$PSScriptRoot\tools\sibling-links.ps1"; Repair-SiblingPackageLinks $PSScriptRoot }   # GG-T159 package links
     # PostBuild   = 'copy /y extra.json "{out}"'
     # Configs     = @('Debug', 'Release')       # which configs Redeploy builds
     # Plan        = @{ Kind = 'dotnet'; Projects = @("$PSScriptRoot\src\MyApp\MyApp.csproj") }
