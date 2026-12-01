@@ -20,6 +20,8 @@ namespace Convergence.Meta
         public const string FirstSkillFlag = "onboard:first-skill";
         /// <summary>The Abilities screen's camp tip while this step is ahead (its plain "abilities" tip otherwise).</summary>
         public const string TipStation = "abilities-learn";
+        /// <summary>GG-T2373: the prologue's Learn step teaches this skill to this hero (docs/STORY_SLICE.md beat 17:45).</summary>
+        public const string LearnHero = "barbarian", LearnSkill = "sunder";
 
         /// <summary>The guided first skill: which hero learns which skill, and whether the bar has room for it.</summary>
         public sealed class Plan
@@ -38,9 +40,12 @@ namespace Convergence.Meta
 
         /// <summary>Step 7 is the current onboarding step: the first armor enchant is done (§25.0.8) and the first skill isn't.
         /// With the Enchanter hidden (<see cref="Features.Enchanter"/>, GG-T436) the enchant step is skipped and step 7
-        /// follows the first armor (step 5) instead, so the chain never stalls on a station the player can't open.</summary>
-        public static bool Step(SaveData s) => !FirstDone(s) &&
-            (Features.Enchanter ? s.Flags.Contains(ArmorEnchanting.FirstEnchantFlag) : Forging.ArmorDone(s));
+        /// follows the first armor (step 5) instead, so the chain never stalls on a station the player can't open.
+        /// GG-T2373: the prologue's Learn step (<see cref="OnboardingStep.Learn"/>) is step 7 too, for Sunder on the Barbarian.</summary>
+        public static bool Step(SaveData s) => !FirstDone(s) && (Prologue(s) ||
+            (Features.Enchanter ? s.Flags.Contains(ArmorEnchanting.FirstEnchantFlag) : Forging.ArmorDone(s)));
+
+        private static bool Prologue(SaveData s) => s.Onboarding?.Step == OnboardingStep.Learn;
 
         /// <summary>Is <paramref name="a"/> right now the guided first skill (<see cref="First"/>'s pick, free, auto-slotted)?</summary>
         public static bool Guides(ContentDb c, SaveData s, AbilityDef a) => a != null && Step(s) && First(c, s)?.Skill == a;
@@ -63,6 +68,7 @@ namespace Convergence.Meta
             if (c == null || !Step(s)) return null;
             var board = SkillHexProgress.Board(c);
             if (board == null) return null;
+            if (Prologue(s)) return ProloguePlan(c, s, board);
             var heroes = s.Party.Select(s.Hero).Where(h => h != null).Concat(s.Roster.Where(h => !s.Party.Contains(h.ClassId)));
             foreach (var h in heroes)
             {
@@ -75,6 +81,21 @@ namespace Convergence.Meta
                 return new Plan { Hero = h, Skill = c.TryAbility(board.Node(pick.Value).Ability), Node = pick.Value, Join = join, Slot = SlotFor(s, h) };
             }
             return null;
+        }
+
+        /// <summary>GG-T2373: the Learn step's plan, <see cref="LearnSkill"/>'s ability node for <see cref="LearnHero"/> (on its
+        /// Start frontier), or null when the hero is missing or already knows it.</summary>
+        private static Plan ProloguePlan(ContentDb c, SaveData s, SkillHexBoard board)
+        {
+            var h = s.Hero(LearnHero);
+            var skill = c.TryAbility(LearnSkill);
+            if (h == null || skill == null || h.Known.Contains(LearnSkill)) return null;
+            var node = board.Def.Nodes.FirstOrDefault(n => n.Kind == SkillHexNodeKind.Ability && n.Ability == LearnSkill);
+            if (node == null) return null;
+            bool join = (h.HexNodes?.Count ?? 0) == 0;
+            var owned = join ? board.StartOf(h.ClassId) : SkillHexProgress.Owned(h).Nodes;
+            if (owned.Contains((node.Q, node.R)) || board.CheapestRoute(owned, (node.Q, node.R)) == null) return null;
+            return new Plan { Hero = h, Skill = skill, Node = (node.Q, node.R), Join = join, Slot = SlotFor(s, h) };
         }
 
         private static (int Q, int R)? NodeFor(ContentDb c, SkillHexBoard board, HeroSave h, IReadOnlyCollection<(int Q, int R)> owned)

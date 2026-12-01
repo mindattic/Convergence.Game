@@ -267,8 +267,8 @@ namespace Convergence.App
         /// bridge fight the Collector ends with a withdraw, the rematch, the ward.</summary>
         private const int VaultBattle = 0, AmbushBattle = 1, SkirmishBattle = 2, BridgeBattle = 3, RematchBattle = 4, WardBattle = 5;
 
-        /// <summary>GG-T2077 notes: the Camp step grants Sunder on the Barbarian (Training.Teach would pick another skill).</summary>
-        private const string SunderHero = "barbarian", SunderSkill = "sunder";
+        /// <summary>GG-T2373: the Learn lesson's id (its save flag is "lesson:camp-sunder").</summary>
+        private const string SunderLesson = "camp-sunder";
 
         private static bool HasPrologue(ContentDb c) => c?.Campaign?.Prologue != null && c.Campaign.Prologue.Count > 0;
 
@@ -287,7 +287,6 @@ namespace Convergence.App
             }
             var step = PrologueSteps[i];
             Onboarding.Begin(app.Save, step);
-            if (step == OnboardingStep.Learn) GrantSunder(c, app.Save);
             app.Persist();
             Func<GameScreen> next = () => PrologueStep(i + 1);
             switch (step)
@@ -307,9 +306,11 @@ namespace Convergence.App
                     return Scenes(step, () => PrologueBattle(fight, next), null);
                 case OnboardingStep.Rematch:
                     return Scenes(step, () => PrologueBattle(RematchBattle, next), null);
+                case OnboardingStep.Learn:
+                    return Scenes(step, () => LearnSunder(next), null);
                 case OnboardingStep.Stone:
                     return Scenes("Glint", () => Scenes(step, () => PrologueBattle(WardBattle, next), null), null);
-                default: // Wake, Hamlet, Learn play their scenes; Shop, Equip (no screen yet) and Withdraw pass through
+                default: // Wake, Hamlet play their scenes; Shop, Equip (no screen yet) and Withdraw pass through
                     return Scenes(step, next, null);
             }
         }
@@ -363,16 +364,62 @@ namespace Convergence.App
             return beat == null ? then() : Play(beat, () => Scenes(trigger, then, backdrop, drill), backdrop);
         }
 
+        /// <summary>GG-T2373: the Learn step opens Heroes > Abilities > Board on the Barbarian, whose guided lesson offers
+        /// Sunder free (<see cref="Training.First"/>), and a lesson boxes its Learn button (<see cref="Training.Teach"/>);
+        /// then <paramref name="next"/>. With lessons off (or nothing to teach) Sunder is simply granted.</summary>
+        private static GameScreen LearnSunder(Func<GameScreen> next)
+        {
+            var app = GameApp.I;
+            var s = app.Save;
+            var plan = Training.First(app.Content, s);
+            if (Coach.Suppressed || Coach.Off(s) || plan == null || plan.Skill.Id != Training.LearnSkill)
+            {
+                GrantSunder(app.Content, s);
+                app.Persist();
+                return next();
+            }
+            CampTips.MarkSeen(s, Training.TipStation); // this lesson is the training tip
+            var screen = new HeroScreen(HeroScreen.AbilitiesTabIndex, plan.Hero.ClassId, AbilitiesTab.TalentsSub);
+            string hero = app.Content.TryClass(plan.Hero.ClassId)?.Name ?? plan.Hero.ClassId;
+            bool Learned() => app.Save != s || s.Hero(Training.LearnHero)?.Known.Contains(Training.LearnSkill) == true;
+            int tries = 0;
+            IVisualElementScheduledItem item = null;
+            item = app.Stage.schedule.Execute(() =>
+            {
+                if (app.Save != s || ++tries > 50) { item.Pause(); return; }
+                if (app.Router.Current != screen || screen.Root?.panel == null || Coach.Active) return;
+                item.Pause();
+                Coach.Run(new CoachLesson
+                {
+                    Id = SunderLesson, Kicker = "Camp", Title = $"Learn {plan.Skill.Name}",
+                    Text = $"The {hero} can learn {plan.Skill.Name} free: its node sits next to the start of the {hero}'s trail on the Talents board, and the skill goes straight onto the battle bar.",
+                    Image = "Tutorial/" + SunderLesson,
+                    Steps = new List<CoachStep>
+                    {
+                        new CoachStep { Caption = "Tap Learn.", Element = () => CampTipOverlay.Find(CampTips.CraftButton), Done = Learned },
+                    },
+                    Finished = _ =>
+                    {
+                        if (app.Save != s) return;
+                        GrantSunder(app.Content, s);
+                        app.Persist();
+                        app.Router.ResetTo(next());
+                    },
+                });
+            }).StartingIn(120).Every(100);
+            return screen;
+        }
+
         /// <summary>Learns Sunder on the Barbarian and puts it on the battle bar (<see cref="Training.SlotFor"/>). Safe to repeat.</summary>
         private static void GrantSunder(ContentDb c, SaveData s)
         {
-            var h = s.Hero(SunderHero);
-            if (h == null || c.TryAbility(SunderSkill) == null) return;
-            if (!h.Known.Contains(SunderSkill)) h.Known.Add(SunderSkill);
-            Codex.Unlock(s, CodexKinds.Ability, SunderSkill);
-            if (h.Bar.Contains(SunderSkill)) return;
+            var h = s.Hero(Training.LearnHero);
+            if (h == null || c.TryAbility(Training.LearnSkill) == null) return;
+            if (!h.Known.Contains(Training.LearnSkill)) h.Known.Add(Training.LearnSkill);
+            Codex.Unlock(s, CodexKinds.Ability, Training.LearnSkill);
+            if (h.Bar.Contains(Training.LearnSkill)) return;
             int slot = Training.SlotFor(s, h);
-            if (slot >= 0) Abilities.Assign(c, s, h, slot, SunderSkill);
+            if (slot >= 0) Abilities.Assign(c, s, h, slot, Training.LearnSkill);
         }
     }
 }
