@@ -852,7 +852,7 @@
       },
       {
         "Item": "mat_tattered_cloth",
-        "Chance": 0.15,
+        "Chance": 0.3,
         "Min": 1,
         "Max": 1
       },
