@@ -50,7 +50,6 @@ namespace Convergence.App
             Glow.style.borderTopWidth = Glow.style.borderBottomWidth = Glow.style.borderLeftWidth = Glow.style.borderRightWidth = 5f;
             Glow.style.opacity = 0f;
             glowColor = Palette.White;
-            Glow.schedule.Execute(PulseGlow).Every(33);
             Root.Add(Glow);
 
             // Same frame as every menu portrait (.thumb): white rounded border over the window gradient.
@@ -156,12 +155,6 @@ namespace Convergence.App
                 skull.schedule.Execute(() => skull.style.scale = new Scale(Vector3.one * (1f + 0.14f * Mathf.Sin(Tween.Clock * 3f)))).Every(33);
             }
 
-            // One scheduled beat drives the cracked badge glow; cheap no-op when it is inactive.
-            Root.schedule.Execute(() =>
-            {
-                if (weaponGlow) WeaponCrack.style.opacity = 0.55f + 0.45f * Mathf.Abs(Mathf.Sin(Tween.Clock * 3f));
-            }).Every(33);
-
             // GG-T951: the Floating buff's drop shadow, under everything else on the tile; the card itself lifts off it.
             FloatShadow = new VisualElement { name = "floatshadow-" + u.Id, pickingMode = PickingMode.Ignore };
             FloatShadow.style.position = Position.Absolute;
@@ -175,9 +168,9 @@ namespace Convergence.App
             Base = new Plinth { name = "plinth-" + u.Id };
             Root.Insert(0, Base);
             SetPlinth(u);
-            Root.schedule.Execute(StepLift).Every(33);
             floatPhase = u.Id * 1.37f; // floaters bob out of step with each other
-            Root.schedule.Execute(StepFloat).Every(33);
+            // GG-T2354: one 30 Hz beat per token drives the glow pulse, the cracked badge, the selection lift and the float.
+            Root.schedule.Execute(Beat).Every(33);
 
             if (u.IsSnakeSegment)
             {
@@ -370,18 +363,22 @@ namespace Convergence.App
             if (GameApp.I?.Settings?.ReduceMotion == true) { lift = target; Pose(); }
         }
 
-        private void StepLift()
+        private void Beat()
         {
-            if (Mathf.Approximately(lift, liftTarget)) return;
-            lift = Mathf.MoveTowards(lift, liftTarget, SelectLift * 0.033f / SelectLiftTime);
-            Pose();
+            PulseGlow();
+            if (weaponGlow) WeaponCrack.style.opacity = 0.55f + 0.45f * Mathf.Abs(Mathf.Sin(Tween.Clock * 3f));
+            bool lifting = !Mathf.Approximately(lift, liftTarget);
+            if (lifting) lift = Mathf.MoveTowards(lift, liftTarget, SelectLift * 0.033f / SelectLiftTime);
+            if (floating || settleStart >= 0f) StepFloat();
+            else if (lifting) Pose();
         }
 
         /// <summary>Raises everything but the plate and the float shadow by the float and selection lifts.</summary>
         private void Pose()
         {
-            foreach (var child in Root.Children())
+            for (int i = 0; i < Root.hierarchy.childCount; i++)
             {
+                var child = Root.hierarchy[i];
                 if (child == FloatShadow || child == Base) continue;
                 child.style.translate = new Translate(0, floatY - lift);
                 if (child == Frame || child == Glow) child.style.rotate = new Rotate(floatTilt);
