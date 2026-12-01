@@ -60,7 +60,7 @@ namespace Convergence.Meta
             foreach (var id in s.Bounty.Taken) if (Def(c, id) is BountyDef b && !board.Contains(b)) board.Add(b);
             var open = c.Bounties.Values
                 .Where(b => !s.Bounty.Claimed.Contains(b.Id) && !board.Contains(b))
-                .Where(b => { int i = StageIndex(c, b); return i >= 0 && Progression.IsStageUnlocked(s, i); })
+                .Where(b => { int i = StageIndex(c, b); return i >= 0 && Progression.IsStageUnlocked(c, s, i); })
                 .OrderBy(b => b.Id, StringComparer.Ordinal).ToList();
             var rng = new Random(Seed(s));
             for (int i = open.Count - 1; i > 0; i--) { int j = rng.Next(i + 1); (open[i], open[j]) = (open[j], open[i]); }

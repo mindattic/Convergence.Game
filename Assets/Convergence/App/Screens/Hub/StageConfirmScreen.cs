@@ -77,7 +77,7 @@ namespace Convergence.App
             if (S.Party.Count == 0) Ui.Empty("No one is in the party.", party);
             RowIcon.IconButton("Change party", RowKind.Hero, () => App.Router.Push(new PartyScreen()), "btn--small", Ui.Actions(party)).name = "stage-party-change";
 
-            bool can = index < 0 || Progression.IsStageUnlocked(S, index);
+            bool can = index < 0 || Progression.IsStageUnlocked(C, S, index);
             string why = can ? null : "Locked";
             if (can && S.Party.Count == 0) { can = false; why = "Put someone in the party first."; }
             Foot(body, can, why);

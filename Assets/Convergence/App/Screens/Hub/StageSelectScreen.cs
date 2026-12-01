@@ -46,7 +46,7 @@ namespace Convergence.App
                 var theme = C.Campaign.Themes[ti];
                 int first = stages.FindIndex(x => theme.Stages.Count > 0 && x.Id == theme.Stages[0]);
                 if (first < 0) continue;
-                if (!Progression.IsStageUnlocked(S, first)) { locked += theme.Stages.Count; continue; }
+                if (!Progression.IsStageUnlocked(C, S, first)) { locked += theme.Stages.Count; continue; }
                 regions.Add(theme);
             }
             // Opens on the only region there is; with several, on the list.
@@ -82,7 +82,7 @@ namespace Convergence.App
                 {
                     var st = C.TryStage(id);
                     int index = st == null ? -1 : stages.FindIndex(x => x.Id == st.Id);
-                    if (index < 0 || S.ClearedStages.Contains(st.Id) || !Progression.IsStageUnlocked(S, index)) continue;
+                    if (index < 0 || S.ClearedStages.Contains(st.Id) || !Progression.IsStageUnlocked(C, S, index)) continue;
                     next = st; nextIndex = index; break;
                 }
                 var strip = Ui.El("region-strip", list);
@@ -137,7 +137,7 @@ namespace Convergence.App
                 if (st == null) continue;
                 int index = stages.FindIndex(x => x.Id == st.Id);
                 bool cleared = S.ClearedStages.Contains(st.Id);
-                bool can = Progression.IsStageUnlocked(S, index);
+                bool can = Progression.IsStageUnlocked(C, S, index);
                 int recommended = Recommended(st, index);
                 string state = cleared ? (k > 0 ? "Cleared · hunt" : "Cleared") : "New";
                 bool hunted = Features.Bounties && Bounties.OnStage(C, S, st.Id).Count > 0; // a hunted target roams here (GG-T431)

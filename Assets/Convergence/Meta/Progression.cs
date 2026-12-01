@@ -159,6 +159,23 @@ namespace Convergence.Meta
 
         public static bool IsStageUnlocked(SaveData s, int campaignIndex) => campaignIndex <= s.HighestClearedStage + 1;
 
+        /// <summary>GG-T2345: <see cref="IsStageUnlocked(SaveData,int)"/>, and with <see cref="Features.Slice"/> on nothing
+        /// past campaign.json's <c>SliceEnding.Stage</c>: the slice closes the regions past the moors.</summary>
+        public static bool IsStageUnlocked(ContentDb c, SaveData s, int campaignIndex)
+        {
+            if (!IsStageUnlocked(s, campaignIndex)) return false;
+            if (!Features.Slice) return true;
+            int last = SliceLastStage(c);
+            return last < 0 || campaignIndex <= last;
+        }
+
+        /// <summary>The campaign index of campaign.json's <c>SliceEnding.Stage</c>, or -1 when there is none.</summary>
+        public static int SliceLastStage(ContentDb c)
+        {
+            var id = c?.Campaign?.SliceEnding?.Stage;
+            return id == null ? -1 : c.CampaignStages().FindIndex(x => string.Equals(x.Id, id, StringComparison.OrdinalIgnoreCase));
+        }
+
         public static int RecommendedLevel(int campaignIndex) => campaignIndex + 1;
 
         /// <summary>The party's level: the average of its heroes' levels, rounded (min 1). Small and shared on

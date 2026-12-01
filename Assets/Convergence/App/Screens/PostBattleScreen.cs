@@ -308,7 +308,7 @@ namespace Convergence.App
         {
             var stages = c.CampaignStages();
             int idx = stages.FindIndex(s => s.Id == stageId);
-            return idx >= 0 && idx + 1 < stages.Count && Progression.IsStageUnlocked(App.Save, idx + 1) ? stages[idx + 1].Id : null;
+            return idx >= 0 && idx + 1 < stages.Count && Progression.IsStageUnlocked(c, App.Save, idx + 1) ? stages[idx + 1].Id : null;
         }
 
         /// <summary>Crucible results (§22.10): waves survived, the record, and the whole haul, which a Crucible run

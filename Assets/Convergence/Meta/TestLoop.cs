@@ -48,7 +48,7 @@ namespace Convergence.Meta
             var stages = c.CampaignStages();
             var unlocked = c.Campaign.Themes
                 .Select(t => (theme: t, first: t.Stages.Count > 0 ? stages.FindIndex(x => x.Id == t.Stages[0]) : -1))
-                .Where(x => x.first >= 0 && Progression.IsStageUnlocked(s, x.first))
+                .Where(x => x.first >= 0 && Progression.IsStageUnlocked(c, s, x.first))
                 .OrderBy(x => x.first).Select(x => x.theme).ToList();
             if (unlocked.Count == 0) return stages.FirstOrDefault()?.Id;
             int back = Math.Min(unlocked.Count - 1, Math.Max(0, consecutiveLosses) / LossesBeforeStepBack);
