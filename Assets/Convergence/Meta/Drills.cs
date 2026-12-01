@@ -41,12 +41,12 @@ namespace Convergence.Meta
 
         public static bool Skipped(SaveData s) => s?.Flags != null && s.Flags.Contains(SkippedFlag);
 
-        /// <summary>GG-T1398: the drills are skipped as a set; the onboarding moves on to Camp's first visit.</summary>
+        /// <summary>GG-T1398: the drills are skipped as a set; the onboarding is done.</summary>
         public static void Skip(SaveData s)
         {
             if (s == null) return;
             s.Flags.Add(SkippedFlag);
-            Onboarding.Begin(s, OnboardingStep.HubIntro);
+            Onboarding.Finish(s);
         }
 
         /// <summary>GG-T1959: the lesson that teaches the turn clock; its drill is The Clock.</summary>

@@ -418,6 +418,22 @@ namespace Convergence.App
                 onContinue = () => StageLauncher.Launch(stageId, true);
                 FooterButton("Retry", RowKind.NewGamePlus, Go, true, row).name = "retry";
             }
+            else if (Drills.IsPrologue(c, stageId) && nextId != null)
+            {
+                onContinue = () => App.Router.ResetTo(StoryBeats.AfterPrologueBattle(stageId, fellBack));
+                FooterButton("Next", RowKind.Enter, Go, true, row).name = "next";
+            }
+            else if (Drills.IsPrologue(c, stageId))
+            {
+                onContinue = () =>
+                {
+                    Onboarding.Finish(App.Save);
+                    App.Persist();
+                    MarkDrillsFinished();
+                    StoryBeats.AfterResults(true, stageId);
+                };
+                FooterButton("To Camp", RowKind.Station, Go, true, row).name = "continue";
+            }
             else if (first)
             {
                 onContinue = () =>
@@ -441,7 +457,7 @@ namespace Convergence.App
             {
                 onContinue = () =>
                 {
-                    Onboarding.Begin(App.Save, OnboardingStep.HubIntro);
+                    Onboarding.Finish(App.Save);
                     App.Persist();
                     MarkDrillsFinished();
                     StoryBeats.AfterResults(true, stageId);

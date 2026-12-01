@@ -204,7 +204,7 @@ namespace Convergence.App
             var app = GameApp.I;
             var second = Drills.Skipped(app.Save) ? null : TutorialStage(app.Content, 1);
             if (second != null) return DrillAt(1, second.Id);
-            Onboarding.Begin(app.Save, OnboardingStep.HubIntro); // GG-T1645: Start Campaign's Skip to Camp
+            Onboarding.Finish(app.Save); // GG-T1645: Start Campaign's Skip to Camp
             app.Persist();
             return next();
         }
