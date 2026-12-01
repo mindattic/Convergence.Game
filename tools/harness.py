@@ -20,6 +20,9 @@ Self-play harness: launches the development player with the automation endpoint 
     python tools/harness.py frontdoor [RUN] [--name NAME] [--nocapture]  # GG-T1408: fresh -saveRoot first run: splash, Create Profile, Main Menu,
                                              #   Start Campaign, crawl Skip, drills 1-5 by coach mark, graduation, Camp's first lesson.
                                              #   One game player, run when the owner asks; not a soak.
+    python tools/harness.py prologue [RUN] [--device DEVICE] [--nocapture]  # GG-T2083: fresh -saveRoot, -coach, every prologue
+                                             #   beat to the woken waystone, a screenshot per beat; DEVICE from tools/devices.json
+    python tools/harness.py prologueskip [RUN] [--device DEVICE]  # GG-T2385/T2083: Skip on New to Convergence?, camped at Tithe
     python tools/harness.py repairall [RUN] [--nocapture]  # GG-T544: Repair all takes only gear below 60%, "Cheaper to wait", price hints; 9:23 and 3:4, recorded
     python tools/harness.py clips N          # generate N random-stage/random-wave battle clips
     python tools/harness.py boardaudit N     # GG-T97/T129: N autoplayed battles; fail if two tokens (or two items) are ever drawn on one tile
@@ -1703,12 +1706,118 @@ def coachskip(run="coachskip", capture=True):
     return not fails
 
 
-def skipprologue(run="skipprologue"):
+def _device_launch(run, device, extra=()):
+    """GG-T2083: a fresh -saveRoot launch at a tools/devices.json device's shape (scaled to fit this desktop, like
+    tools/scenario.py), with its safe area and frame."""
+    import scenario
+    dev = devices.device_id(device)
+    ww, wh = scenario.window_size(dev)
+    _, dh, top, bottom = devices.screen(dev)
+    launch(run, width=ww, height=wh, extra=extra, fresh=True)
+    call("safearea", top=top, bottom=bottom, ref=dh)
+    frame = devices.frame(dev)
+    if frame:
+        call("deviceframe", **frame)
+
+
+def _onboarding_step(run):
+    return ((_slot_save(run) or {}).get("Onboarding") or {}).get("Step")
+
+
+def prologue(run="prologue", device=devices.DEFAULT, capture=True, timeout=3600):
+    """GG-T2083: the whole prologue as a new player meets it, on a fresh -saveRoot with -coach at a devices.json shape:
+    Start Campaign, the team pick, New to Convergence? -> Play the prologue, then every beat (the wake, the vault fight,
+    the crawl, the road ambush, the hamlet, the bridge and the Collector's withdraw, Sunder, the rematch, the Tome of
+    Bolt, the glint and the Ward-Engine) to the woken waystone and Camp. Each beat (a new onboarding step or screen) is
+    screenshot to artifacts/<run>/NN-<step>-<screen>.png; dialogue and crawls are played through, every coach lesson
+    followed, battles played through coach_battle. Checks: Camp opens with the onboarding Done, the ward stone awake in
+    the save, no log errors. Exit 1 on any failure."""
+    fails = []
+    del _COACH_SEEN[:]
+    del _COACH_SHOTS[:]
+    _device_launch(run, device, extra=("-coach",) + (("-capture", "video", "hq") if capture else ()))
+    n, last = 0, None
+
+    def beat(scr):
+        nonlocal n, last
+        step = _onboarding_step(run)
+        if (step, scr) != last:
+            last = (step, scr)
+            n += 1
+            time.sleep(0.8)
+            _step(f"{step}-{scr}")
+            shot(f"{n:02d}-{str(step).lower()}-{scr}")
+
+    try:
+        _wait_screen("title"); time.sleep(0.8)
+        beat("title")
+        _tap_until(lambda: call("click", name="title-start"), lambda: call("state")["screen"] != "title", tries=4)
+        if call("state")["screen"] == "newgame":
+            call("clicktext", text="Slot 1"); time.sleep(1.0)
+        beat("team-pick")
+        if not _lock_party():
+            fails.append("the team pick didn't lock in the starting party")
+        end = time.time() + 15
+        while time.time() < end and not call("names", prefix="choose-first"):
+            if call("names", prefix="variant-female"):
+                call("click", name="variant-female")
+            time.sleep(0.5)
+        if not call("names", prefix="choose-first"):
+            fails.append(f"New to Convergence? never asked (on {call('state')['screen']})")
+            raise RuntimeError("no newgame-drills")
+        beat("new-to-convergence")
+        call("click", name="choose-first"); time.sleep(1.0)
+        deadline = time.time() + timeout
+        while time.time() < deadline:
+            scr = call("state")["screen"]
+            beat(scr)
+            if scr == "hub" and _onboarding_step(run) in ("Done", 3) and not coach_info().get("active"):
+                break
+            if coach_info().get("active"):
+                coach_follow(f"p{n}", settle=1.0)
+            elif scr == "battle":
+                time.sleep(1.5)
+                coach_battle(f"p{n}")
+            elif scr in ("crawl", "dialogue"):
+                through_story(wait=1.0)
+            elif scr == "levelup":
+                call("clicktext", text="Skip"); time.sleep(1.0)
+            elif scr in ("postbattle", "results"):
+                if _tap_failed(call("click", name="continue")) and _tap_failed(call("clicktext", text="Next")):
+                    call("clicktext", text="Continue")
+                time.sleep(1.2)
+            else:
+                time.sleep(1.0)
+        else:
+            fails.append(f"the prologue never reached Camp with the onboarding done (on {call('state')['screen']}, step {_onboarding_step(run)})")
+        save = _slot_save(run) or {}
+        if "ward-stone" not in json.dumps(save.get("World") or {}):
+            fails.append("the save's World doesn't name the ward stone")
+        errs = [l[:300] for l in call("logs") if l.startswith(("Error", "Exception")) and "first mouse" not in l]
+        if errs:
+            fails.append(f"log errors {errs[:3]}")
+    except RuntimeError:
+        pass
+    finally:
+        print("beats:", n, "coach shots:", len(_COACH_SHOTS))
+        try:
+            call("quit", timeout=3)
+        except Exception:
+            pass
+    print("FAILURES:" if fails else "PROLOGUE OK", *fails, sep="\n  ")
+    return not fails
+
+
+def skipprologue(run="skipprologue", device=None):
     """GG-T2385: a fresh profile's Start Campaign, the team pick, then Skip on New to Convergence? (newgame-drills).
     Checks: Camp opens; the save (slot1.json) has the onboarding done and the caravan camped at the hamlet of Tithe
-    (World greenvalley / tithe, no route, not on the road); no log errors. Exit 1 on any failure."""
+    (World greenvalley / tithe, no route, not on the road); no log errors. Exit 1 on any failure. device (GG-T2083): a
+    tools/devices.json device or shape id to size the player like."""
     fails = []
-    launch(run, fresh=True)
+    if device:
+        _device_launch(run, device)
+    else:
+        launch(run, fresh=True)
     try:
         _wait_screen("title"); time.sleep(0.8)
         _tap_until(lambda: call("click", name="title-start"), lambda: call("state")["screen"] != "title", tries=4)
@@ -4261,9 +4370,16 @@ def _dispatch(cmd):
         else:
             ok = coachskip(names[0] if names else "coachskip", capture=cap)
         sys.exit(0 if ok else 1)
-    elif cmd == "skipprologue":
-        # skipprologue [RUN]  (GG-T2385: fresh profile, Skip on New to Convergence?, lands camped at the hamlet)
-        sys.exit(0 if skipprologue(sys.argv[2] if len(sys.argv) > 2 else "skipprologue") else 1)
+    elif cmd in ("skipprologue", "prologueskip", "prologue"):
+        # skipprologue|prologueskip [RUN] [--device DEVICE]  (GG-T2385: fresh profile, Skip on New to Convergence?, lands
+        # camped at the hamlet); prologue [RUN] [--device DEVICE] [--nocapture]  (GG-T2083: every beat to the woken waystone)
+        dev = sys.argv[sys.argv.index("--device") + 1] if "--device" in sys.argv else None
+        names = [a for a in sys.argv[2:] if not a.startswith("--") and a != dev]
+        if cmd == "prologue":
+            ok = prologue(names[0] if names else "prologue", device=dev or devices.DEFAULT, capture="--nocapture" not in sys.argv)
+        else:
+            ok = skipprologue(names[0] if names else cmd, device=dev)
+        sys.exit(0 if ok else 1)
     elif cmd == "frontdoor":
         # frontdoor [RUN] [--name NAME] [--nocapture]  (GG-T1408: one player, the whole first run; not a soak)
         nm = sys.argv[sys.argv.index("--name") + 1] if "--name" in sys.argv else "Rowan"
