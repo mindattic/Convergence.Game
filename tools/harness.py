@@ -29,7 +29,8 @@ Self-play harness: launches the development player with the automation endpoint 
     python tools/harness.py durability       # GG-T39: last-strike weapon badge + drag-preview shatter warning
     python tools/harness.py crucible [WAVES [RUN]]  # GG-T95: camp -> Crucible -> Auto -> leave after WAVES (99 = fight to a wipe) -> results -> camp
     python tools/harness.py storyarc [RUN] [--nocapture]  # GG-T241: title -> prologue -> camp systems -> boss -> ending -> credits, recorded
-    python tools/harness.py stress HOURS     # unattended soak test (GG-T21); default 4h
+    python tools/harness.py sliceending [RUN]  # GG-T2370: win The Tithe Moors III -> slice ending crawl -> credits -> camp
+    python tools/harness.py stress HOURS    # unattended soak test (GG-T21); default 4h
     python tools/harness.py endless N [--seed S] [--capture] [--speed X] [--turn-mode M]  # GG-T62: -demo -endless run of N encounters, auto-relaunching on crash/hang
     python tools/harness.py testmode N       # GG-T93: -testmode self-play, N full battle→results→camp cycles
     python tools/harness.py profiles         # GG-T99: profile picker / new profile / Settings shots; settings follow the profile
@@ -2933,6 +2934,50 @@ def storyarc(run="storyarc", capture=True):
     return all(ok.values()) and not errors
 
 
+def sliceending(run="sliceending"):
+    """GG-T2370: the vertical slice's end (BIBLE §27.0, STORY_SLICE arc item 5). A new game wins The Tithe Moors III; the
+    results screen's Continue plays the Captain's defeat beat if due, the slice ending crawl and the rolling credits, then
+    lands on the map, camped, with the slice flag set. Launched without -allfeatures, since that turns Features.Slice off."""
+    ok, seen = {}, []
+    st = lambda: call("state")
+    save = lambda: st().get("save") or {}
+    launch(run, fresh=True)
+    call("newgame", slot=0, gold=100); time.sleep(1)
+    call("devstage", stage="greenvalley-03")
+    call("devxp", hero="all", level=20)
+    call("launch", stage="greenvalley-03"); time.sleep(1.5)
+    _drain_story(seen, "01-gv3")
+    ok["gv3_in_battle"] = _wait_screen("battle", 8)
+    ok["gv3_forced_win"] = (call("devwin") or {}).get("ok") is True
+    time.sleep(1.5); _skip_levelups(st())
+    ok["results"] = _wait_screen("postbattle", 6)
+    shot("02-gv3-results")
+    call("click", name="continue"); time.sleep(1.5)
+    end = time.time() + 40
+    while time.time() < end and st()["screen"] == "dialogue":  # the Captain's defeat beat, when due, plays first
+        finish_dialogue(); time.sleep(1.0)
+    ok["slice_crawl"] = _wait_screen("crawl", 6)
+    if ok["slice_crawl"]:
+        time.sleep(3.0); shot("03-slice-crawl")
+        seen.append(("crawl", " ".join(map(str, call("texts")))[:400]))
+        call("clicktext", text="Skip")
+    ok["credits_roll"] = _wait_screen("credits-roll", 6)
+    if ok["credits_roll"]:
+        time.sleep(3.0); shot("04-credits-mid")
+        call("clicktext", text="Skip")
+    ok["credits_then_camp"] = _wait_screen("hub", 15)
+    shot("05-camp-after")
+    ok["slice_flag_set"] = "story:slice-ending" in (save().get("flags") or [])
+    logs = call("logs")
+    errors = [l[:300] for l in logs if l.startswith(("Error", "Exception")) and "first mouse" not in l]
+    print(json.dumps({"checks": ok, "story": seen, "errors": errors}, indent=1))
+    try:
+        call("quit", timeout=5)
+    except Exception:
+        pass
+    return all(ok.values()) and not errors
+
+
 def battle_clips(run="clips", count=10, speed=3, timeout=240, capture=True, relaunch=True):
     """Generates many short, independent battle clips via the randombattle endpoint: a random real
     stage + a random wave from it (one enemy family per clip, per the house wave convention), at that
@@ -4236,6 +4281,8 @@ def _dispatch(cmd):
         sys.exit(0 if bonds(sys.argv[2] if len(sys.argv) > 2 else "bonds") else 1)
     elif cmd == "storyarc":
         sys.exit(0 if storyarc(sys.argv[2] if len(sys.argv) > 2 else "storyarc", capture="--nocapture" not in sys.argv) else 1)
+    elif cmd == "sliceending":
+        sys.exit(0 if sliceending(sys.argv[2] if len(sys.argv) > 2 else "sliceending") else 1)
     elif cmd == "profiles":
         sys.exit(0 if profiles(sys.argv[2] if len(sys.argv) > 2 else "profiles") else 1)
     elif cmd == "testmode":
