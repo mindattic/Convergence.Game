@@ -1428,7 +1428,12 @@ def coach_battle(tag="b1", timeout=1200, lessons=BATTLE_LESSONS):
             idle = 0
             continue
         idle += 1
-        if idle >= 6:
+        if idle >= 6 and call("names", prefix="examine-tint"):
+            # GG-T2391: a lesson that ends with Info on (battle-immune) leaves the clock stopped and every command
+            # refused; the player taps Info again to close it.
+            call("click", name="info")
+            idle = 0
+        elif idle >= 6:
             # Once the last lesson (Ready) is behind it, the bot plays the rest of the battle out like a player would,
             # spells and items included; until then the player takes the bot's best move between lessons.
             if f"battle-{lessons[-1]}-popup" in _COACH_SEEN:
