@@ -548,8 +548,10 @@ def _lock_party(ids=STARTING_PARTY, timeout=10.0):
     time.sleep(0.5)  # let the screen's fade-in finish before the first tap
     for cid in ids:
         name = f"tile-{cid}"
-        call("scrollto", name=name); time.sleep(0.25)  # most of the grid starts below the fold
         for tap in ("preview", "lock in"):
+            # Most of the grid starts below the fold, and the preview re-lays the screen out (on a short device window
+            # the tile drops off the stage), so bring the tile back into view before each tap.
+            call("scrollto", name=name); time.sleep(0.25)
             r = call("click", name=name); time.sleep(0.4)
             if _tap_failed(r):
                 print(f"pick_party: {tap} tap on {cid} didn't land: {r}")
