@@ -1,14 +1,15 @@
 ---
 name: run
-description: Launch the already-published Convergence build (C:\Apps\Convergence\Convergence.exe) — the same exe the Desktop shortcut Convergence.lnk opens. Does not rebuild; use /deploy first for a fresh build.
+description: Launch the already-deployed Convergence build (<Release folder>\Convergence.Game\Convergence.exe) - the same exe run.bat's Run Release opens. Does not rebuild; use /release first for a fresh build.
 ---
 
 When invoked:
 
-In one tool call: `Start-Process` `C:\Apps\Convergence\Convergence.exe`; if it is missing, fall back to the
-pre-rename `C:\Apps\GridGame\GridGame.exe` (GG-T2269), and if neither exists say so and point at `/deploy`. Don't invoke the `unthrottle` skill yourself. A
-self-invoked one does nothing (only a user-typed `/unthrottle` writes the context gate's marker).
+In one tool call: dot-source `..\mindattic-agent-standard\shared\paths.ps1` (from the repo root) and `Start-Process`
+`(Join-Path (Get-MindAtticRelease) 'Convergence.Game\Convergence.exe')`; if it is missing, say so and point at
+`/release`. Don't invoke the `unthrottle` skill yourself. A self-invoked one does nothing (only a user-typed
+`/unthrottle` writes the context gate's marker).
 
-This is the published build, not a dev/Editor run. For iterating on code, use `tools\test.ps1`,
+This is the deployed build, not a dev/Editor run. For iterating on code, use `tools\test.ps1`,
 `tools\build.ps1`, or the harness (`python tools\harness.py smoke|sweep|campaign`) per AGENTS.md
-instead — this skill only ever opens the fixed `C:\Apps\Convergence\` copy (or the pre-rename `C:\Apps\GridGame\` one).
+instead - this skill only ever opens the one deployed copy in `<Release folder>\Convergence.Game\` (MAT-T550).

@@ -3,8 +3,8 @@
 #
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tools\nightly.ps1 [-SkipBuild] [-Encounters 30] [-NoTickets]
 #
-# Registered as the MindAttic.Scheduler manifest job "GridGame.Nightly" (its jobs.json, daily 02:00, task
-# \MindAttic\Scheduler\GridGame.Nightly).
+# Registered as the MindAttic.Scheduler manifest job "Convergence.Nightly" (its jobs.json, daily 02:00, task
+# \MindAttic\Scheduler\Convergence.Nightly).
 # This is the one place outside an owner /test turn where the suites and soaks run (the golden rule's "tests run
 # last, once, when the user asks": the owner asked for them nightly). Everything lands in artifacts\nightly\<date>\:
 #

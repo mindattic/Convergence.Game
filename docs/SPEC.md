@@ -364,7 +364,7 @@ Open tickets filed after the last spec pass, listed under their parent until the
 - **Convergence.Studio**: art, audio and content tools that write into this repo.
 - Platform repos, by concern ([docs/ECOSYSTEM.md](../../docs/ECOSYSTEM.md)): **engine kit** Unity.Shared (profiles,
   session mute); **media** MindAttic.Media.Capture (recording); **logging and telemetry** MindAttic.Telemetry (crash
-  reports, M.TELE-T30); **shipping** MindAttic.Deploy and the shared run menu (`run.ps1` to `R:\MindAttic\Apps`, GG-T1163
+  reports, M.TELE-T30); **shipping** MindAttic.Deploy and the shared run menu (`run.ps1` to `<Release folder>`, GG-T1163
   requires MAT-T273/T289); **automation drivers** Auto.GamePlay and Android.Emulator.Suite (device runs); **agent
   standard** MindAttic.Agency (rules, brochure); **the plan** MindAttic.Tickets. **UI controls**: MindAttic.Components
   owns shared controls and has a Unity package (M.COMP-T287); Convergence's design system (F9.1) is the game's own look

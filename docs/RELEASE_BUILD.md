@@ -28,7 +28,7 @@ The shipping title is **Convergence: Fall of Somnolith** ("Convergence" is the s
 | Android launcher label | Convergence | `ConvergenceBuild.ApplyAndroidLabel` rewrites `app_name` in the generated Gradle project |
 | iOS home-screen name | Convergence | `ICloudEntitlements.SetDisplayName` writes `CFBundleDisplayName` into the exported Info.plist |
 | Windows window title, iOS `CFBundleName` | Convergence | `productName` |
-| Windows exe, `.aab`/`.apk` file names, the `C:\Apps\Convergence` deploy and `Convergence.lnk` | Convergence | the build paths above and `tools/run.ps1`, not `productName` (GG-T2269) |
+| Windows exe, `.aab`/`.apk` file names, the `<Release folder>\Convergence.Game` deploy and `Convergence.lnk` | Convergence | the build paths above and `tools/run.ps1`, not `productName` (GG-T2269) |
 
 `productName` has no subtitle because on Windows it is half of the data folder and the PlayerPrefs key, and Windows
 forbids a colon in folder names: `%USERPROFILE%\AppData\LocalLow\MindAttic\Convergence` holds `Profiles/`, `Telemetry/`,
@@ -203,10 +203,10 @@ development build, watch the log for `[Thermal]` lines while the phone heats up.
 
 To play the whole game with the mouse as it looks on a given phone or tablet, use the **Android Emulator Suite**
 (its own repo, `D:\Projects\MindAttic\Android.Emulator.Suite`; deployed to
-`C:\Apps\Android.Emulator.Suite\AndroidEmulatorSuite.exe`, Desktop shortcut "Android Emulator Suite").
+`<Release folder>\Android.Emulator.Suite\AndroidEmulatorSuite.exe`, Desktop shortcut "Android Emulator Suite").
 
 1. Publish the APK: `powershell -ExecutionPolicy Bypass -File tools\deploy-apk.ps1 -Build` builds the `-Dev` APK
-   and copies it to `C:\Apps\GridGame.Unity\Convergence.apk` (with `Convergence.txt`: version, commit, build
+   and copies it to `<Release folder>\Convergence.Game\Convergence.apk` (with `Convergence.txt`: version, commit, build
    time), plus the same pair as `GridGame.apk`/`GridGame.txt`, which the suite's entry still installs until GG-T2261. Without `-Build` it publishes the APK already in `Build\Android`. The suite's **Build APK** button runs the
    same command.
 2. Open the suite: app **GridGame**, pick a device from the gallery (about 100 real phones, foldables, tablets

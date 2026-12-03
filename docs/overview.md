@@ -66,7 +66,7 @@ pwsh tools/build.ps1
 
 You should see the title screen. Choose New Game, pick a slot and you land at the Camp menu; Adventure starts the first stage. The window letterboxes to portrait and never stretches. Mouse acts as your finger, and Esc is back or pause.
 
-To publish a Release build to `C:\Apps\Convergence` instead, run `run.bat` (what the Desktop shortcut runs). It asks first: 1) Deploy & Run rebuilds, publishes and launches it; 2) Run launches the build already published. Unattended, run `tools\run.ps1` (add `-Launch` to start it afterwards, `-Force` to rebuild even when up to date).
+To publish a Release build to `<Release folder>\Convergence.Game` (the one deployed copy, MAT-T550) instead, run `/release` or `run.bat` (the MindAttic run menu: 1) Redeploy builds and deploys it, 2) Run Debug opens the Unity Editor, 3) Run Release launches the build already deployed, 13 does both). Unattended, run `tools\run.ps1` (add `-Launch` to start it afterwards, `-Force` to rebuild even when up to date).
 
 ## Commands
 
@@ -78,7 +78,7 @@ pwsh tools/build.ps1             # Windows development player -> Build/Windows
 pwsh tools/build.ps1 -Release    # Windows Release player
 pwsh tools/build.ps1 -Target Android                          # APK -> Build/Android
 pwsh tools/build.ps1 -Target WebGL; node tools/webcheck.mjs   # browser build + Playwright check
-run.bat                          # menu: 1) Deploy & Run (rebuild Release, publish to C:\Apps\Convergence, launch) 2) Run
+run.bat                          # menu: 1) Redeploy (Release, to <Release folder>\Convergence.Game) 2) Run Debug 3) Run Release
 pwsh tools/run.ps1 [-Launch] [-Force]   # the same deploy, no menu
 tools\launch.bat                 # deploy, then pick Normal Play or Demo + Capture (muted by default)
 pwsh tools/make-desktop-shortcut.ps1   # Desktop shortcut to run.bat (the menu)

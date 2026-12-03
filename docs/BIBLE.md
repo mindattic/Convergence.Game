@@ -16,8 +16,8 @@ updated: 2026-10-21
 > still appears, deliberately, where it is a record or a name that exists: dated Amended markers, owner quotes, ticket
 > titles and commit references; the predecessor project GridGame2026 and the sibling Convergence.Studio; and identifiers
 > not yet moved: the GG ticket prefix, `gridgame-text/1` schema ids, the Prose universe
-> id `gridgame`, the old-name migration constants (ProductRenameMigration, the GridGame.exe and `GRIDGAME_*` fallbacks), the
-> nightly's Scheduler job name GridGame.Nightly and the emulator suite's `C:\Apps\GridGame.Unity` drop (GG-T2261). The repo is
+> id `gridgame`, the old-name migration constants (ProductRenameMigration, the GridGame.exe and `GRIDGAME_*` fallbacks), and
+> the `GridGame.apk` copy `tools/deploy-apk.ps1` still writes beside `Convergence.apk` in `<Release folder>\Convergence.Game` (GG-T2261). The repo is
 > Convergence.Game (was GridGame.Unity, GG-T2258) and the `GridGame.EditorTools.GridGameBuild` forwarder is gone (GG-T2399). The package id moved from `com.mindattic.gridgame` to
 > `com.mindattic.convergence` before any store upload (GG-T2250), and the `Assets/GridGame/` folder became `Assets/Convergence/` (GG-T2257).
 >

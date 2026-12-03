@@ -1,15 +1,16 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-    GG-T547: publishes the Android development APK to C:\Apps\GridGame.Unity\ for local device emulation with the
-    Android Emulator Suite (D:\Projects\MindAttic\Android.Emulator.Suite, deployed to C:\Apps\Android.Emulator.Suite),
-    whose "GridGame" app entry installs C:\Apps\GridGame.Unity\GridGame.apk.
+    GG-T547: publishes the Android development APK to <Release folder>\Convergence.Game\ (beside the Windows player,
+    MAT-T550; the Release folder comes from mindattic-agent-standard\shared\paths.ps1) for local device emulation with
+    the Android Emulator Suite (D:\Projects\MindAttic\Android.Emulator.Suite, deployed to
+    <Release folder>\Android.Emulator.Suite).
 
 .DESCRIPTION
     -Build first runs tools\build.ps1 -Platform Android -Dev (IL2CPP, ARM64 + x86_64, development, debug-signed:
     docs/RELEASE_BUILD.md), which needs the Unity Editor closed and no other Unity batchmode on this project.
-    Then copies Build\Android\Convergence.apk to C:\Apps\GridGame.Unity\ as Convergence.apk and, until the suite
-    moves to it (GG-T2261), GridGame.apk, each with a .txt beside it (version, version code, commit, build time)
+    Then copies Build\Android\Convergence.apk to the Release folder's Convergence.Game\ as Convergence.apk and, until
+    the suite moves to it (GG-T2261), GridGame.apk, each with a .txt beside it (version, version code, commit, build time)
     that the suite shows.
 
 .EXAMPLE
@@ -19,10 +20,12 @@
 param(
     [switch]$Build,
     [switch]$SkipProse,
-    [string]$Out = 'C:\Apps\GridGame.Unity'
+    [string]$Out
 )
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
+. (Join-Path $repo '..\mindattic-agent-standard\shared\paths.ps1')
+if (-not $Out) { $Out = Join-Path (Get-MindAtticRelease) 'Convergence.Game' }
 
 if ($Build) {
     # One Unity at a time: a second batchmode on the same project fails on the project lock.
@@ -46,4 +49,4 @@ foreach ($name in 'Convergence', 'GridGame') {
     Set-Content -Encoding UTF8 -Path (Join-Path $Out "$name.txt") -Value "Convergence $version, development APK (ARM64 + x86_64), commit $commit (#$count), built $built"
 }
 Write-Host "Published $apk -> $Out\Convergence.apk and GridGame.apk ($([math]::Round((Get-Item $apk).Length / 1MB)) MB)" -ForegroundColor Green
-Write-Host "Play it on an emulated device: C:\Apps\Android.Emulator.Suite\AndroidEmulatorSuite.exe"
+Write-Host "Play it on an emulated device: $(Join-Path (Get-MindAtticRelease) 'Android.Emulator.Suite\AndroidEmulatorSuite.exe')"

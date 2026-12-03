@@ -2,13 +2,13 @@
 <#
 .SYNOPSIS
     Shuts down any running Convergence player, clears the release build output, rebuilds the Windows
-    Release player from scratch, and publishes a standalone copy to C:\Apps\Convergence\ — same
+    Release player from scratch, and publishes a standalone copy to <Release folder>\Convergence.Game\ — same
     process UnityEve/Automata/KdpPublish/IdiotProof use to always have a fresh, independent deployed
     copy instead of a possibly-stale one.
 
 .DESCRIPTION
     1. Stops any running Convergence.exe (or pre-rename GridGame.exe) process launched from *this* repo's Build\ output or
-       from the deployed copy at C:\Apps\Convergence\ (or the old C:\Apps\GridGame\) — never another git worktree's dev player
+       from the deployed copy at <Release folder>\Convergence.Game\ — never another git worktree's dev player
        (GG-T21: Get-Process only sees the process name, so an unscoped Stop-Process -Force here
        would silently kill a sibling worktree's unrelated long-running session, indistinguishable
        to that session from an unexplained crash).
@@ -17,12 +17,14 @@
        Editor rebuild) — so the player build below is never a stale incremental copy.
     3. Runs tools\unity.ps1 -Method Convergence.EditorTools.ConvergenceBuild.BuildWindowsRelease in Unity
        batch mode (requires the Editor closed) -> Build\WindowsRelease\Convergence.exe.
-    4. Copies Build\WindowsRelease\* -> C:\Apps\Convergence\.
+    4. Copies Build\WindowsRelease\* -> <Release folder>\Convergence.Game\ (the one deployed copy, MAT-T550; the
+       Release folder comes from mindattic-agent-standard\shared\paths.ps1). tools\deploy-apk.ps1's APK drop beside it
+       is kept.
 
     Steps 1-4 are skipped when the deployed commit is up to date, unless -Force. The repo-root
     run.bat (the Desktop shortcut's target) opens a menu first (MAT-T67): 1) Deploy & Run calls
     this script with -Force -Launch; 2) Run starts the published exe without calling it. This
-    script never prompts, so agents and /deploy run it unattended.
+    script never prompts, so agents run it unattended.
 
 .PARAMETER Launch
     After publishing, immediately run the deployed Convergence.exe.
@@ -51,8 +53,9 @@ $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 
 $repoDir  = Split-Path $PSScriptRoot   # tools\ -> Convergence.Game\
-$out      = 'C:\Apps\Convergence'
-$oldOut   = 'C:\Apps\GridGame'   # GG-T2269: the pre-rename deploy, left in place; its player is still stopped below
+. (Join-Path $repoDir '..\mindattic-agent-standard\shared\paths.ps1')
+$out      = Join-Path (Get-MindAtticRelease) 'Convergence.Game'
+$apkDrop  = 'Convergence.apk', 'Convergence.txt', 'GridGame.apk', 'GridGame.txt'   # tools\deploy-apk.ps1's, kept
 $exeName  = 'Convergence.exe'
 $buildDir = Join-Path $repoDir 'Build\WindowsRelease'
 $runBat = Join-Path $repoDir 'run.bat'
@@ -101,7 +104,6 @@ Write-Host ''
 Write-Host '  Stopping running instance...' -ForegroundColor Yellow
 $repoDirPrefix = $repoDir.TrimEnd('\') + '\'
 $outPrefix     = $out.TrimEnd('\') + '\'
-$oldOutPrefix  = $oldOut.TrimEnd('\') + '\'
 $procs = Get-Process 'Convergence', 'GridGame' -ErrorAction SilentlyContinue | Where-Object {
     # Trailing-separator prefix match, not a raw StartsWith: a bare prefix would also match a
     # sibling worktree whose name extends this one's (GG-T7 vs. GG-T70/GG-T71..79) — the exact
@@ -109,8 +111,7 @@ $procs = Get-Process 'Convergence', 'GridGame' -ErrorAction SilentlyContinue | W
     # denied) for a process owned by another user/elevation level; treat that as "not ours".
     try { $exePath = $_.Path } catch { $exePath = $null }
     $exePath -and ($exePath.StartsWith($repoDirPrefix, [System.StringComparison]::OrdinalIgnoreCase) `
-                   -or $exePath.StartsWith($outPrefix, [System.StringComparison]::OrdinalIgnoreCase) `
-                   -or $exePath.StartsWith($oldOutPrefix, [System.StringComparison]::OrdinalIgnoreCase))
+                   -or $exePath.StartsWith($outPrefix, [System.StringComparison]::OrdinalIgnoreCase))
 }
 if ($procs) {
     $procs | Stop-Process -Force
@@ -149,7 +150,7 @@ Write-Host ''
 Write-Host "  Publishing $builtExe" -ForegroundColor Cyan
 Write-Host "    -> $out\$exeName"
 
-if (Test-Path $out) { Remove-Item -Recurse -Force $out }
+if (Test-Path $out) { Get-ChildItem -LiteralPath $out -Force | Where-Object { $apkDrop -notcontains $_.Name } | Remove-Item -Recurse -Force }
 New-Item -ItemType Directory -Force $out | Out-Null
 Copy-Item -Recurse -Force (Join-Path $buildDir '*') $out
 
