@@ -5,10 +5,10 @@
     "dialogue:bloom_party_talk": {
       "key": "dialogue:bloom_party_talk",
       "id": "conversation-bloom-party-talk",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:c8887794ba435fbb1c5d867d636884e5f6a0e7a4ca82e4ca8122c1b0430e6e20",
+      "guid": "01a1b97a-f97b-7f6c-a655-95fc8ace835a",
+      "version": 5,
+      "source": "prose",
+      "hash": "sha256:b6d3755498a84b1023cdff63f3c9f8ed29c4b0c0b0991ced0467d25af3e9243c",
       "about": [
         "character-alchemist",
         "place-bloom"
@@ -96,9 +96,9 @@
       "key": "dialogue:boss_intro_cathedral",
       "id": "conversation-boss-intro-cathedral",
       "guid": "01a1b972-6c42-796f-b2c7-e17a1143c47d",
-      "version": 5,
+      "version": 7,
       "source": "prose",
-      "hash": "sha256:2ee48a3fbe7394fa6dd7653e3d6043fb95b29cfb9f6a8cbcca4d8663ec5fbe12",
+      "hash": "sha256:60fe28d00c7952fe9982c6eccf7f11babe602bc22cec59c9e072c0884fa89742",
       "about": [
         "class-hierarch",
         "place-cathedral-03"
@@ -120,19 +120,19 @@
           {
             "id": "b",
             "speaker": "$lead",
-            "line": "The Anchors hold the Somnolith. They need a thread of the tithe. You drank everything else.",
+            "line": "The Anchors keep it there. What do you keep?",
             "next": "c"
           },
           {
             "id": "c",
             "speaker": "class-hierarch",
-            "line": "Two hundred years of it, and I am still here. While my Choir sings, I do not stay down.",
+            "line": "The rest. The Lullaby needs a thread of the tithe. I have drunk everything else for two hundred years, and while my Choir sings, I do not stay down.",
             "next": "d"
           },
           {
             "id": "d",
             "speaker": "$lead",
-            "line": "Silence the Choir first. Everything every hold ever paid is in that organ. Let's give it back!"
+            "line": "Then the Choir goes quiet first. Everything every hold ever paid is in that organ. Let's give it back!"
           }
         ]
       }
@@ -432,10 +432,10 @@
     "dialogue:camp_aetherist_chat": {
       "key": "dialogue:camp_aetherist_chat",
       "id": "conversation-camp-aetherist-chat",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:eb874055ae44493914fc143b6db8fe5bf8451c0bdd46670ebdebb722344f451c",
+      "guid": "01a20266-75fc-730b-b48c-598a1549a9b2",
+      "version": 4,
+      "source": "prose",
+      "hash": "sha256:8df9939b01e91c4bb1471a7223eb2f1e2471f7cb97eacac8c93e791a6fcb63b7",
       "about": [
         "character-aetherist"
       ],
@@ -534,10 +534,10 @@
     "dialogue:camp_blacksmith_chat": {
       "key": "dialogue:camp_blacksmith_chat",
       "id": "conversation-camp-blacksmith-chat",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:09b090a06d71af315b11d1ccfeb2426ee8ef4c0f434e45e44d88a7a9a1e49b36",
+      "guid": "01a1b972-6c89-798c-bdcc-65fc52d94cab",
+      "version": 4,
+      "source": "prose",
+      "hash": "sha256:f5439265d6db9a8219fa0274c04d8124ae66b9b0a2633d6ed07952efd7508b64",
       "about": [
         "character-blacksmith"
       ],
@@ -801,10 +801,10 @@
     "dialogue:cathedral_party_talk": {
       "key": "dialogue:cathedral_party_talk",
       "id": "conversation-cathedral-party-talk",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:2de37cc1d2574f482d9fc2f0e3c4982ea0bf644207af6ffe8d3507a0f32d234c",
+      "guid": "01a1b972-6cb1-7f40-84bd-59fa25e5315d",
+      "version": 4,
+      "source": "prose",
+      "hash": "sha256:2eadc15020359a66ff7786678d711c08c59b37c75d836018f877820396946ed3",
       "about": [
         "character-enchantress",
         "place-cathedral"
@@ -910,10 +910,10 @@
     "dialogue:cave_party_talk": {
       "key": "dialogue:cave_party_talk",
       "id": "conversation-cave-party-talk",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:09b179cbc3515e2971efb73cfdb22732df1afa94ffa2c27ae0b21053e2d1a224",
+      "guid": "01a1b972-6cb6-78a9-8564-56a348b37f93",
+      "version": 5,
+      "source": "prose",
+      "hash": "sha256:acc019981b9ff6b1b0a59cd8b2e361b2725392618c650a87e6efa47a0eb8ca7d",
       "about": [
         "character-aetherist",
         "place-cave"
@@ -1186,10 +1186,10 @@
     "dialogue:cityruins2_party_talk": {
       "key": "dialogue:cityruins2_party_talk",
       "id": "conversation-cityruins2-party-talk",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:921661cbee0066924bcfcc35b3a7812774a2ffdec3242161d33164dccd89b791",
+      "guid": "01a1b972-6cda-7ec9-9363-0470213bb9ac",
+      "version": 5,
+      "source": "prose",
+      "hash": "sha256:d483fbc648d391661fdc6fa95147100cc2b35d44b294fb62fd4fe18db4892009",
       "about": [
         "character-innkeeper",
         "place-cityruins2"
@@ -1218,10 +1218,10 @@
     "dialogue:cityruins_party_talk": {
       "key": "dialogue:cityruins_party_talk",
       "id": "conversation-cityruins-party-talk",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:1f92e0ffc03a2d8190879fe72aa5ddcb7e726c8116f5aa0bcf3466a176d103b0",
+      "guid": "01a1b972-6ccc-716a-b277-9a8c297a5997",
+      "version": 5,
+      "source": "prose",
+      "hash": "sha256:bf19ff2dd5cdaea7ca27069be8b29fe4f64a063bc368d0976141a33ade5aff2f",
       "about": [
         "character-enchantress",
         "place-cityruins"
@@ -4509,10 +4509,10 @@
     "dialogue:council_bloom": {
       "key": "dialogue:council_bloom",
       "id": "conversation-council-bloom",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:94d876ee34f03ce82bff73857010758f721547685ce1f3a39f8c271f02f44988",
+      "guid": "01a22a36-4ff8-744c-8bbd-fa16679fef3d",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:c1f1d32e5784083968a0fac38d748bca02911a55a52bc4a8b5833ce3b6a892c9",
       "about": [
         "character-alchemist",
         "character-blacksmith",
@@ -4566,10 +4566,10 @@
     "dialogue:council_cathedral": {
       "key": "dialogue:council_cathedral",
       "id": "conversation-council-cathedral",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:69a99d8e23a0013eaa32c674b960ab66905a8dbf39d02ee3d8f732fa99856a5d",
+      "guid": "01a22a2a-7b6c-7e7f-ad6d-b4cd049f425c",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:87c0ff6f62bd0384b3cdde6f56c4c662b8c2abc9eb460673f8047a3afc89e9cf",
       "about": [
         "character-aetherist",
         "character-alchemist",
@@ -4643,10 +4643,10 @@
     "dialogue:council_cave": {
       "key": "dialogue:council_cave",
       "id": "conversation-council-cave",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:6d7872005e527267f452ac9b4f2079bdadcde3724e5e564aa6cca9bcaa0f50c2",
+      "guid": "01a22a36-50bb-7803-befb-7f364df46c84",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:8a992b71b3272a5f3ec8f35de886a4c1ebac041b94325a7bdb7c230556ed8091",
       "about": [
         "character-aetherist",
         "character-alchemist",
@@ -4708,10 +4708,10 @@
     "dialogue:council_cave2": {
       "key": "dialogue:council_cave2",
       "id": "conversation-council-cave2",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:5f2681ba0faeba4edc54b7727e35bf6853e830b503cd951d724f8609c200756c",
+      "guid": "01a22a36-5129-7819-8f39-e8a17e21e756",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:a46507f84c9735a8c87ff7390f44c1025cb8471e68497d9cb8a7a405cc5ccd2a",
       "about": [
         "character-innkeeper",
         "character-merchant",
@@ -4757,10 +4757,10 @@
     "dialogue:council_cityruins": {
       "key": "dialogue:council_cityruins",
       "id": "conversation-council-cityruins",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:56ae4856c1a8a57a7172a47f5b5a581d6c2c2ce0045ad33cfdf5942cc357232d",
+      "guid": "01a22a36-51af-754a-aab4-d36f996757d2",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:a1a19fc879fbe6abc9e377baf9c5b2c796b8acf7b1c1f5c33f8dae1fbf64f928",
       "about": [
         "character-aetherist",
         "character-alchemist",
@@ -4830,9 +4830,9 @@
     "dialogue:council_cityruins2": {
       "key": "dialogue:council_cityruins2",
       "id": "conversation-council-cityruins2",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
+      "guid": "01a22a36-5243-78b6-aca2-240fdd8e3215",
+      "version": 1,
+      "source": "prose",
       "hash": "sha256:1714d3cfb4edafdb1b348f513298163afa1169e8024a3f35f4e7ab139c0f3954",
       "about": [
         "character-aetherist",
@@ -4887,10 +4887,10 @@
     "dialogue:council_desert": {
       "key": "dialogue:council_desert",
       "id": "conversation-council-desert",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:1c406aca87bc629e04f2bda42be92254ab91daa6eb2b5b1d57f49a18b82702f6",
+      "guid": "01a22a36-52c1-7d0b-adef-5264c1561729",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:1dd91e7d9077b497a5833bbd512655459727d7380eef37b7bf65b58a42aaf845",
       "about": [
         "character-aetherist",
         "character-alchemist",
@@ -4960,10 +4960,10 @@
     "dialogue:council_desert2": {
       "key": "dialogue:council_desert2",
       "id": "conversation-council-desert2",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:26e11a835f9f4992a53793446f2ca9bb7f3566986f3e9a8203cdc3c9eec35763",
+      "guid": "01a22a36-532e-78e9-8b75-020f46053483",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:b3a750f85c7ac8307ba80c92ef2d4ad34f0364e15ab82b9e41793aff015fba0c",
       "about": [
         "character-alchemist",
         "character-blacksmith",
@@ -5017,10 +5017,10 @@
     "dialogue:council_greenvalley2": {
       "key": "dialogue:council_greenvalley2",
       "id": "conversation-council-greenvalley2",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:a5814fab4b3495f9cf5f51c95e0d6e40c12db69145f0c40e41b46343c40b9471",
+      "guid": "01a22a36-53c6-7e7f-a2f9-af914eda11a5",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:c666e27a95e283ca1f17b88c069790da0d40368f3a8adad0289e92fcb7617978",
       "about": [
         "character-blacksmith",
         "character-innkeeper",
@@ -5074,10 +5074,10 @@
     "dialogue:council_lanternroad": {
       "key": "dialogue:council_lanternroad",
       "id": "conversation-council-lanternroad",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:561dedb6c7704d670317ea1be17a30af3f7c0b49544300ffdf44e4d9a8f2bd11",
+      "guid": "01a22a36-542b-7cd7-9020-36fc7a8c4b38",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:bd27f1f75f2f8c28b531a8f3e404e9710eb1bc038863f93125d9b26218b34c1a",
       "about": [
         "character-alchemist",
         "character-blacksmith",
@@ -5139,10 +5139,10 @@
     "dialogue:council_morrowsshadow": {
       "key": "dialogue:council_morrowsshadow",
       "id": "conversation-council-morrowsshadow",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:b974773d7f7de399090c2146dd1de56b082568a9419e02514a329bb23c601f83",
+      "guid": "01a22a2a-7c49-7469-a5cc-720b93b54e47",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:e210699eb609e212fe884b9fc67248f9571f6bac67537b3c11d8e720dfa357ef",
       "about": [
         "character-aetherist",
         "character-alchemist",
@@ -5220,10 +5220,10 @@
     "dialogue:council_still": {
       "key": "dialogue:council_still",
       "id": "conversation-council-still",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:7f09505036a5dc85c91900f2bee3e66c90362ab192b889bddca9d7b74f3833d3",
+      "guid": "01a22a36-54ba-7779-80b0-beb6125b9db9",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:5b748a6bcfaa2c5394bca7679bc2b19ff8c30cb58b5ad0ad1c8c0ca10e4014d8",
       "about": [
         "character-aetherist",
         "character-blacksmith",
@@ -5293,10 +5293,10 @@
     "dialogue:council_swamp": {
       "key": "dialogue:council_swamp",
       "id": "conversation-council-swamp",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:b267eba8fd576c2fec7a7bed75136f9f1bb03229c6b66f7ea4c7105c801f5df3",
+      "guid": "01a22a36-5528-7a0e-bf8b-c16da0848e65",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:5721c7d0a10efaece4b1f1e9acd0d4683fc0df8a08b5486e46ef5e5479baace4",
       "about": [
         "character-aetherist",
         "character-blacksmith",
@@ -5364,10 +5364,10 @@
     "dialogue:council_swamp2": {
       "key": "dialogue:council_swamp2",
       "id": "conversation-council-swamp2",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:61892e48c325ebc93083362595f508e03e141389d53cfe803c770b9266af3d24",
+      "guid": "01a22a36-55a4-7180-9a9c-47a525fd1d94",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:b644517436ddbf910bbdcf68031954580af3c993277964fde8a213cc21a57023",
       "about": [
         "character-aetherist",
         "character-enchantress",
@@ -5421,10 +5421,10 @@
     "dialogue:desert2_party_talk": {
       "key": "dialogue:desert2_party_talk",
       "id": "conversation-desert2-party-talk",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:c99b186b74d9d0a7ed30a7039e4dea51186eac70e22e03722cd113aba4c98401",
+      "guid": "01a1b972-6cf5-7771-9eef-f8cde20eb13f",
+      "version": 6,
+      "source": "prose",
+      "hash": "sha256:9a9cdaba07c56c4d1e420c432fa96a67639845e5cada7ebd2fe7ccec5a5bb843",
       "about": [
         "character-aetherist",
         "place-desert2"
@@ -5453,10 +5453,10 @@
     "dialogue:desert_aetherist": {
       "key": "dialogue:desert_aetherist",
       "id": "conversation-desert-aetherist",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:324873ff6fc4431a93ecd6c8663bb7e8a88a3c507f7595e36df6327aa7f1e5fb",
+      "guid": "01a20266-a9cb-723f-9eeb-a2c1284349e1",
+      "version": 4,
+      "source": "prose",
+      "hash": "sha256:b2786bea23c11b3b149e10d7941f243b28f61dc4b51e901fbd18445f1b766da7",
       "about": [
         "character-aetherist",
         "character-alchemist",
@@ -5517,12 +5517,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:9cab0f2c6d8ec2e81879c07923041c7f5aa254ecec6ec876c6d0bceb31808bbc",
+      "hash": "sha256:14d7a73dc85d5f6993c84211f2d277bbab4cb0410ac8951bcba4a77ca1b560bc",
       "about": [
         "character-alchemist",
         "character-blacksmith",
         "character-merchant",
-        "place-lanternroad-01"
+        "place-greenvalley-02"
       ],
       "speakers": [
         "character-merchant",
@@ -5536,7 +5536,7 @@
           {
             "id": "hail",
             "speaker": "character-merchant",
-            "line": "That's the shrine, partner. Last bottle's in my pack, and she's the one who fills them.",
+            "line": "Down to my last bottle, partner, and here comes the one who fills them. Every hold on the moor buys her cures.",
             "next": "flux"
           },
           {
@@ -5548,7 +5548,7 @@
           {
             "id": "ask",
             "speaker": "character-alchemist",
-            "line": "I do. Flux, cures, whatever the shrine lamps leave behind. You, the quiet one. Hold out your hand. Everyone's light dims a bit each year. Yours hasn't dimmed at all. Sit still.",
+            "line": "I do. Flux, cures, whatever the Collector left in the ground. You, the quiet one. Hold out your hand. Everyone's light dims a bit each year. Yours hasn't dimmed at all. Sit still.",
             "choices": [
               {
                 "text": "Come with us. Bring the flux.",
@@ -5577,10 +5577,10 @@
     "dialogue:desert_crucible": {
       "key": "dialogue:desert_crucible",
       "id": "conversation-desert-crucible",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:d2736ae9c1710edbcbd0e639f85851e0f680398620ef83a316196b026db8b5f2",
+      "guid": "01a20266-d9f2-79ce-9b74-2a289c7467e5",
+      "version": 3,
+      "source": "prose",
+      "hash": "sha256:dea460d4394dbc678f1201cd29139ef6afdd68a5c926999d1b82944062568468",
       "about": [
         "character-blacksmith",
         "place-desert-01"
@@ -5615,10 +5615,10 @@
     "dialogue:desert_party_talk": {
       "key": "dialogue:desert_party_talk",
       "id": "conversation-desert-party-talk",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:9fbe88e0876afb3faa998ad39a56e425066f1b46b86153102f090a45e96bd3bf",
+      "guid": "01a1b972-6ce8-73a9-9eab-6b80bd2b99b0",
+      "version": 6,
+      "source": "prose",
+      "hash": "sha256:f2b84bcf4cc0d3bb465ba41c0d7a6484fee166c1a37d3071df94440a864f7065",
       "about": [
         "character-alchemist",
         "place-desert"
@@ -5938,10 +5938,10 @@
     "dialogue:greenvalley2_party_talk": {
       "key": "dialogue:greenvalley2_party_talk",
       "id": "conversation-greenvalley2-party-talk",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:f02272319eaa113a1ebd1b0169b9d667e4d6aa5229822b3e297b7e96961b1499",
+      "guid": "01a1b972-6d32-720b-8e48-083566a0e0d3",
+      "version": 4,
+      "source": "prose",
+      "hash": "sha256:df473593f8925b7c176ba5072705c1fab1d729aca35e20abbfb2096aa983b8f1",
       "about": [
         "character-blacksmith",
         "character-commander",
@@ -5980,10 +5980,10 @@
     "dialogue:greenvalley_after_first": {
       "key": "dialogue:greenvalley_after_first",
       "id": "conversation-greenvalley-after-first",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:d7e5ffd24ea7c232ced8146279d500ac90c544e90f2aefaa1e60032c0ea58fc9",
+      "guid": "01a1b972-6cfc-7075-8b6e-f241f400830d",
+      "version": 4,
+      "source": "prose",
+      "hash": "sha256:4ed8d9803deb8f757f05aaf34c93694b4990b1de44c8d2a68ae4791fe98c5dfc",
       "about": [
         "character-innkeeper",
         "character-merchant",
@@ -6314,10 +6314,10 @@
     "dialogue:greenvalley_road_merchant": {
       "key": "dialogue:greenvalley_road_merchant",
       "id": "conversation-greenvalley-road-merchant",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:4c1f46e26823f2907e9face2181ffe431c8ae9073c1f72c9fd4ef58803fcdbbf",
+      "guid": "01a1b972-6d24-749e-a94f-be4036311af6",
+      "version": 4,
+      "source": "prose",
+      "hash": "sha256:8c0fd67aa0804f0ed6de84c4dabfde72991ca761313f8f6bab58b1b49d45e0ed",
       "about": [
         "character-merchant",
         "place-greenvalley-01"
@@ -6397,11 +6397,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:5736be2c1beaa525b2a0bd97b0a067a112ebbbbc87449f380f47a9af7d6dce45",
+      "hash": "sha256:490251565c46c9599c5e120d20eaa9a529d90f759acd186efb16b44d43ea2bf7",
       "about": [
         "character-blacksmith",
         "character-merchant",
-        "place-greenvalley-03"
+        "place-greenvalley-01"
       ],
       "speakers": [
         "character-blacksmith",
@@ -6457,7 +6457,7 @@
           {
             "id": "joined",
             "speaker": "character-blacksmith",
-            "line": "The Captain's beaten. The tithe still rolls up the old road to the Still. Where it goes, my hammer goes."
+            "line": "The Captain still holds the moors. He'll want a new plate and a new Collector, and he won't get either from me. Where you go, my hammer goes."
           }
         ]
       }
@@ -6550,10 +6550,10 @@
     "dialogue:joined_ember": {
       "key": "dialogue:joined_ember",
       "id": "conversation-joined-ember",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:cd95dc944ebb2b8688ec2d71ad8b415e930b7f21dc8d88d111de53c1308fbea1",
+      "guid": "01a22a36-5832-76b5-b122-00a6a41ef97b",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:de25b8c0963402b27b867493d8531c92d06f16feed1aa2176143aafb8c9b7826",
       "about": [
         "character-commander"
       ],
@@ -6684,10 +6684,10 @@
     "dialogue:joined_fendark": {
       "key": "dialogue:joined_fendark",
       "id": "conversation-joined-fendark",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:54ff351cbba59ed6c4530a4693ee163ae5dd4b44bb985cfdff88da19cec1d3b8",
+      "guid": "01a22a36-58b6-7809-b4c1-2aa6dafedd24",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:1ca0130e437ec19025bbb3031bccf8114437f5fff8f47f40b8257f1cc8697927",
       "about": [
         "character-commander"
       ],
@@ -6952,10 +6952,10 @@
     "dialogue:joined_holds": {
       "key": "dialogue:joined_holds",
       "id": "conversation-joined-holds",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:910be29dc1e200af5fae64bf1399876b0563552039530bfa22276a7de4661403",
+      "guid": "01a22a36-5917-76e3-82c0-0c40f305c644",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:0106d54b77aa2bbb84d256cdca6042439d8ef49f7181b2e80e4ee8609c7697b5",
       "about": [
         "character-commander"
       ],
@@ -7354,10 +7354,10 @@
     "dialogue:joined_wild": {
       "key": "dialogue:joined_wild",
       "id": "conversation-joined-wild",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:5d78e46f2d6542b695b915bc7300b2439262805d40c237c0855f2674799f3461",
+      "guid": "01a22a36-5976-7739-b960-d9662e2b0a66",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:1f6459de1220c8bb5ea44fa6e257ab60138558edfa54431274be321163e59bbb",
       "about": [
         "character-commander"
       ],
@@ -7488,10 +7488,10 @@
     "dialogue:lanternroad_bounties": {
       "key": "dialogue:lanternroad_bounties",
       "id": "conversation-lanternroad-bounties",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:b4c54a257b94c6d527e90945293726a50a6313b52230f06316f779a1a83e0cc5",
+      "guid": "01a20267-0da4-70e3-a9dd-02d4d3986a57",
+      "version": 3,
+      "source": "prose",
+      "hash": "sha256:f3fdaa68b4326ebf20f00e9c9218c2919717aa2ab859da5c4c38fda10daf5fd9",
       "about": [
         "character-innkeeper",
         "place-lanternroad-03"
@@ -7526,10 +7526,10 @@
     "dialogue:lanternroad_party_talk": {
       "key": "dialogue:lanternroad_party_talk",
       "id": "conversation-lanternroad-party-talk",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:1d0450df5afe2b5937c18a0ae42a0d1cd5d20e67fbcf3473f93e54ab13aa55ca",
+      "guid": "01a1b972-6d41-7ab3-a253-dac5ee9d9857",
+      "version": 5,
+      "source": "prose",
+      "hash": "sha256:4b3c9cea581f35d6237f0a6a9945164418ce14eb10390ae39a623c6f12172bfb",
       "about": [
         "character-alchemist",
         "place-lanternroad"
@@ -7602,10 +7602,10 @@
     "dialogue:lanternroad_summon_circle": {
       "key": "dialogue:lanternroad_summon_circle",
       "id": "conversation-lanternroad-summon-circle",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:bf8fe7a833f20c88cb50abfb9415a5558ce29a1744d52a2554631b2d6f1e02e6",
+      "guid": "01a20267-3fa2-79e9-9fb4-04c5bdd96896",
+      "version": 3,
+      "source": "prose",
+      "hash": "sha256:7f40a5b509dde82c51cae78537a89cbabf52964600b536c7b83def9864e4478f",
       "about": [
         "character-alchemist",
         "place-lanternroad-02"
@@ -7640,10 +7640,10 @@
     "dialogue:morrowsshadow_party_talk": {
       "key": "dialogue:morrowsshadow_party_talk",
       "id": "conversation-morrowsshadow-party-talk",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:7f9653cbb09265098ee3ec4766d97f90c54b53c3e3631e55ad5a3a2cf14a2b9c",
+      "guid": "01a1b97a-fd35-7cbc-a58a-bb28ea854d5e",
+      "version": 5,
+      "source": "prose",
+      "hash": "sha256:8664afa0a4957858815186df2826af9e197f5761a232d479e1cdec02f3ce541c",
       "about": [
         "character-enchantress",
         "character-merchant",
@@ -7972,10 +7972,10 @@
     "dialogue:prologue_stone_wakes": {
       "key": "dialogue:prologue_stone_wakes",
       "id": "conversation-prologue-stone-wakes",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:84eb511c6d1c5b4c0d670ad2d5ccd244d49a648d03154e7140221270339cf818",
+      "guid": "01a22a36-5acd-7e9c-b639-f3c33bf9be29",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:5bc203b4e77c2338a8597227ec8e1d1c846cb18c4ee9770557fd7d00d4ee5a5c",
       "about": [
         "character-commander",
         "character-merchant",
@@ -8143,10 +8143,10 @@
     "dialogue:prologue_wake": {
       "key": "dialogue:prologue_wake",
       "id": "conversation-prologue-wake",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:0e52a10faa8ccc76b3e4b4429ee9fbeba58231efa8e74dbecf53e9fadacf2d1f",
+      "guid": "01a22a36-5b3f-775b-a123-5cefe4165009",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:dde2a0b464b4cc9171f54d99bcb90a2b765ae920b2fa0b72377336c4899b40fe",
       "about": [
         "character-commander",
         "character-merchant",
@@ -9817,10 +9817,10 @@
     "dialogue:still_party_talk": {
       "key": "dialogue:still_party_talk",
       "id": "conversation-still-party-talk",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:7ccacfa161754f29b86a3cae18d0abed8747c7af0c7ce61288c9c7ad32edd445",
+      "guid": "01a1b972-6dab-786e-9a75-37dee54fe1ca",
+      "version": 5,
+      "source": "prose",
+      "hash": "sha256:f49436b727acea390d28fcd4ec9ccce1ba38968c38ec73d4b4998c00d4f23340",
       "about": [
         "character-innkeeper",
         "character-merchant",
@@ -9979,10 +9979,10 @@
     "dialogue:swamp_enchantress": {
       "key": "dialogue:swamp_enchantress",
       "id": "conversation-swamp-enchantress",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:10e8d5eaba415124786338251788c93ca05caf32575d7743aa66b08056dff5c3",
+      "guid": "01a1b972-6db3-7690-b1ca-76cd8cb1dca8",
+      "version": 4,
+      "source": "prose",
+      "hash": "sha256:a31259042a3a24101913bbcbb383ce1b57f88d95261d96544ac02df35b27152a",
       "about": [
         "character-aetherist",
         "character-enchantress",
@@ -10040,10 +10040,10 @@
     "dialogue:swamp_party_talk": {
       "key": "dialogue:swamp_party_talk",
       "id": "conversation-swamp-party-talk",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:d9b00d63d210c7b8290d69e68769850daaa605d925629bbc06ed80dcbff6dabd",
+      "guid": "01a1b972-6dba-7c5e-9906-6536e0e587f0",
+      "version": 5,
+      "source": "prose",
+      "hash": "sha256:8d83af623fcfaa1bdafa495d059cbe83aa4d927e9a5ecd066f0b1b23916951c1",
       "about": [
         "character-enchantress",
         "place-swamp"
@@ -10116,10 +10116,10 @@
     "dialogue:talk_aetherist_coin": {
       "key": "dialogue:talk_aetherist_coin",
       "id": "conversation-talk-aetherist-coin",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:4572791f5c69cf107ddb5d4e57c86fa7d86d81134a7d66edc4d0413c4dcdbf9e",
+      "guid": "01a22a2a-82ad-7ccb-8945-8c2b35e5c275",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:926e2c2528f1b857e7ab0c500cf0e5b5fddd2c71ae632db255e3802a641a1439",
       "about": [
         "character-aetherist"
       ],
@@ -10191,10 +10191,10 @@
     "dialogue:talk_aetherist_mines": {
       "key": "dialogue:talk_aetherist_mines",
       "id": "conversation-talk-aetherist-mines",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:eb41feb80c8ef391bf793a3cbebf3cfb5caca04162a66ed5cd9153f0cdbd0d4a",
+      "guid": "01a22a2a-8319-7272-9455-2aa9b7d4f1c9",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:d2f1e974dec9d364fff317c33b640ada5f27f92062dafec5d7941801d73a455f",
       "about": [
         "character-aetherist"
       ],
@@ -10266,10 +10266,10 @@
     "dialogue:talk_aetherist_taps": {
       "key": "dialogue:talk_aetherist_taps",
       "id": "conversation-talk-aetherist-taps",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:31fb63f9d846b9f669f314027c8050f69031349a8a935e5f47d852fc8e5b7033",
+      "guid": "01a22a2a-8377-750e-a7a0-b1aeef78a7a1",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:c03b7b7bbb651a4d1a35d6af5e011e82c50db080747c34721371a0364b19731c",
       "about": [
         "character-aetherist"
       ],
@@ -10341,10 +10341,10 @@
     "dialogue:talk_alchemist_beacon": {
       "key": "dialogue:talk_alchemist_beacon",
       "id": "conversation-talk-alchemist-beacon",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:55dc43da28b29209b50319990e928ff7bb4f08553f875ec3d92c29aa4459849b",
+      "guid": "01a22a2a-8414-7a90-9d1c-2158436130e4",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:7e4d536946131ea2c3ae265e59e8f7b40982e97d548dc91f4797a39a5a0a88b2",
       "about": [
         "character-alchemist"
       ],
@@ -10416,10 +10416,10 @@
     "dialogue:talk_alchemist_flux": {
       "key": "dialogue:talk_alchemist_flux",
       "id": "conversation-talk-alchemist-flux",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:fd3c620716c76a17ca53136c994e7c6c3baaa8491393b460de08b905143afaaf",
+      "guid": "01a22a2a-8480-7a73-8c19-f5240a7ab193",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:91117b428222391de1d83bdd1881aab0893dcc7168d1fa4ca1302cd332d466dc",
       "about": [
         "character-alchemist"
       ],
@@ -10491,10 +10491,10 @@
     "dialogue:talk_alchemist_light": {
       "key": "dialogue:talk_alchemist_light",
       "id": "conversation-talk-alchemist-light",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:c76b4f08e6fbfe2e92dc4739fbc06ef56a9f0ba2fd23373077bff431966dca68",
+      "guid": "01a22a2a-84f4-78b3-b46a-0aa02f6ddbdd",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:4fd43134cd24930692c1be174a9a0f9ff359ed86a1c3db0a36784464d196d0e6",
       "about": [
         "character-alchemist"
       ],
@@ -10566,10 +10566,10 @@
     "dialogue:talk_enchantress_guest": {
       "key": "dialogue:talk_enchantress_guest",
       "id": "conversation-talk-enchantress-guest",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:9765a7229933c556539ba536e27d30e1fd902dc27dd615ccf3810adc106ba7d3",
+      "guid": "01a22a2a-8561-7757-a29a-12ba5b3fea2c",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:c0fbfdeae76d436f5a808495f19d5388e80cb59f0e0662f81ee7088ea7ee5a7d",
       "about": [
         "character-enchantress"
       ],
@@ -10641,10 +10641,10 @@
     "dialogue:talk_enchantress_rolls": {
       "key": "dialogue:talk_enchantress_rolls",
       "id": "conversation-talk-enchantress-rolls",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:fd188a9d879b1c9dc3623de5b478270db0c921fd0107a811304dbc45395b1064",
+      "guid": "01a22a2a-85d4-75f4-b5b7-0a813f6d5fc9",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:278e86bb0070ad0d3923f84bb54297a155b3185709c6d1154082545b18e242e2",
       "about": [
         "character-enchantress"
       ],
@@ -10716,10 +10716,10 @@
     "dialogue:talk_enchantress_script": {
       "key": "dialogue:talk_enchantress_script",
       "id": "conversation-talk-enchantress-script",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:8e27a07c6e500ca0cb189ebdaa5ec309c5fae69510ee21c93b1d9eef8dac70b8",
+      "guid": "01a22a2a-862e-7a3f-b18c-04d630e3f2fe",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:cc4358b92bb19df9cd15141f34254a8a3c6ef0bf52e682a9695b97741a3da214",
       "about": [
         "character-enchantress"
       ],
@@ -10791,10 +10791,10 @@
     "dialogue:talk_innkeeper_guests": {
       "key": "dialogue:talk_innkeeper_guests",
       "id": "conversation-talk-innkeeper-guests",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:9605b60bf769ef61e90d1a6289cef67359961e631712f7d918e60ce88887896f",
+      "guid": "01a22a2a-86be-7cbf-a52c-21e72499b766",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:dc79b0b3064e3297806f1cbffd6a05e2260d53580dc39fdbe7e1d8b9c705ab69",
       "about": [
         "character-innkeeper"
       ],
@@ -10866,10 +10866,10 @@
     "dialogue:talk_innkeeper_table": {
       "key": "dialogue:talk_innkeeper_table",
       "id": "conversation-talk-innkeeper-table",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:022c171ede9f732f822e4455191ad07018e0f905cbc089d1b00c85b51fb95cf4",
+      "guid": "01a22a2a-8736-7d76-a86e-4c2a1a75a2bf",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:4671d64f4dd1bdd09233643379a75ada8cf4d2bd5cd3378f77cda4408706e74f",
       "about": [
         "character-innkeeper"
       ],
@@ -10941,10 +10941,10 @@
     "dialogue:talk_innkeeper_tithe": {
       "key": "dialogue:talk_innkeeper_tithe",
       "id": "conversation-talk-innkeeper-tithe",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:6c4bce30287b6a8db535ad4ae026350ad286b5be73e6f8ada6296f5424efba44",
+      "guid": "01a22a2a-878a-7108-8938-d979b23d2882",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:461ab106b2626294fffd84c94cd3e7ca45de281d8ca2fe097d870ed64aa2f735",
       "about": [
         "character-innkeeper"
       ],
@@ -11022,10 +11022,10 @@
     "dialogue:talk_merchant_colour": {
       "key": "dialogue:talk_merchant_colour",
       "id": "conversation-talk-merchant-colour",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:6f770739aace04c16fa3dbd4b3181becd439864ba4d028b8b1bb68c52be21a38",
+      "guid": "01a22a2a-87f3-7331-8853-290afbc85733",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:e1838a04222da1a185fffae81ec5224024e7f78c3f24dcaecd565616fe385d09",
       "about": [
         "character-merchant"
       ],
@@ -11097,10 +11097,10 @@
     "dialogue:talk_merchant_lantern": {
       "key": "dialogue:talk_merchant_lantern",
       "id": "conversation-talk-merchant-lantern",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:99b9c7e0ea9e167a6585bbac3e0907608dafad43af796a23d64ba68cf4794cbe",
+      "guid": "01a22a2a-8845-7140-9fb3-6e1cda75f29e",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:23c19eab78f7eba25d7b1f8682d8c15270564b45e6744c5a4128975705d38d80",
       "about": [
         "character-merchant"
       ],
@@ -11172,10 +11172,10 @@
     "dialogue:talk_merchant_ledgers": {
       "key": "dialogue:talk_merchant_ledgers",
       "id": "conversation-talk-merchant-ledgers",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:4ff27be8f9b750bc1e7d596d500c5979307b08c8b87f49e6857bd0926704ae1d",
+      "guid": "01a22a2a-88a6-781d-aa3b-a640382f0845",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:d7f61f88c449242d54ca442e7e5776d57787cf90e9f5961949c048fcbfaa5c7d",
       "about": [
         "character-merchant"
       ],
@@ -11247,10 +11247,10 @@
     "dialogue:talk_merchant_tally": {
       "key": "dialogue:talk_merchant_tally",
       "id": "conversation-talk-merchant-tally",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:b480ec3ab9fc2bd3a1a84c54f430c3a724b9be57035e26250afd0e7632793c7a",
+      "guid": "01a22a2a-8919-7b75-95f0-905d80b85fd9",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:5943151ad874d06f8a8d05476d6fe02bc9a9eb4a6e6262441333eaf6eb2fd69a",
       "about": [
         "character-merchant"
       ],
@@ -14972,10 +14972,10 @@
     "dialogue:talk_smith_halcyon": {
       "key": "dialogue:talk_smith_halcyon",
       "id": "conversation-talk-smith-halcyon",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:ba80bdb3861c973a9b3955392e14841ae41d4269a0588f553174bee404c9d18c",
+      "guid": "01a22a2a-89aa-7d98-9810-26ea935c86a9",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:1f18f8b5836c5cb8f73bc516e20cb877e907fe99ff42ba259e653e5040b4bba1",
       "about": [
         "character-blacksmith"
       ],
@@ -15047,10 +15047,10 @@
     "dialogue:talk_smith_plate": {
       "key": "dialogue:talk_smith_plate",
       "id": "conversation-talk-smith-plate",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:472492f28da00526bd2aabf37a0b1959670bf7a1bfa1bc01a9d900fe4c8679a9",
+      "guid": "01a22a2a-8a04-7d45-b79f-bd9b7ffb4bf5",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:fe9ab2fe44de07910886cfeeba8ed2caaf3c6a522bddbe5b10529ff84c09e6d7",
       "about": [
         "character-blacksmith"
       ],
@@ -15122,10 +15122,10 @@
     "dialogue:talk_smith_wall": {
       "key": "dialogue:talk_smith_wall",
       "id": "conversation-talk-smith-wall",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:2c02409313c3144a4e3b44029ee47203e58961e94c6649a71ce977740f16bd7e",
+      "guid": "01a22a2a-8a5c-7b00-bc01-e3a700f3d9a7",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:7b68f861cf0d2c32116e4fd3b06b073076650c9f5b8c42d1bdff061c85e24732",
       "about": [
         "character-blacksmith"
       ],
@@ -17973,10 +17973,10 @@
     "dialogue:wanderer_ember": {
       "key": "dialogue:wanderer_ember",
       "id": "conversation-wanderer-ember",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:880478e84ba93c36bc2c4ece9e0de7134badfb0e427f60c18bfc68acdff735dd",
+      "guid": "01a1b972-6fc1-78b5-a2fe-97f6f4ffde16",
+      "version": 6,
+      "source": "prose",
+      "hash": "sha256:d585dfd5c869d899330e608ad5632b6fbd85cab4b4608c61a3bb699ab6194edb",
       "about": [
         "faction-ember"
       ],
@@ -18088,10 +18088,10 @@
     "dialogue:wanderer_fendark": {
       "key": "dialogue:wanderer_fendark",
       "id": "conversation-wanderer-fendark",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:7aa26daa1543543c526e763a73dd42ad8f466638f6e1fed00f6ad862a2a96a80",
+      "guid": "01a1b972-6fcb-71b4-8946-c31c9079bbd8",
+      "version": 5,
+      "source": "prose",
+      "hash": "sha256:98545d5f93ae96f302672b48d669b64b51acdef6742629e15bbfe2cd019f40db",
       "about": [
         "faction-fendark"
       ],
@@ -18203,10 +18203,10 @@
     "dialogue:wanderer_holds": {
       "key": "dialogue:wanderer_holds",
       "id": "conversation-wanderer-holds",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:b18dceb95534a571cc7558e79e1f3ba8432fbc018b6f9ccb77734bf97137d229",
+      "guid": "01a1b972-6fd3-781e-9109-62bb0ec50b1c",
+      "version": 4,
+      "source": "prose",
+      "hash": "sha256:0c7be9fa31ed15cc010080226ea5a3c5de472c445519c9c48e8696260d2e2cb6",
       "about": [
         "faction-holds"
       ],
@@ -18661,10 +18661,10 @@
     "dialogue:wanderer_wild": {
       "key": "dialogue:wanderer_wild",
       "id": "conversation-wanderer-wild",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:282b387735b17d4b33155a9e7c12036c780fe09caceac12cef72b8c06450f662",
+      "guid": "01a1b972-6ff3-716f-8a99-75eab03971f8",
+      "version": 5,
+      "source": "prose",
+      "hash": "sha256:1163decd7dd746dd454281d0587e6c53f333c711b8148fa070ec5ed7a997de3c",
       "about": [
         "faction-wild"
       ],

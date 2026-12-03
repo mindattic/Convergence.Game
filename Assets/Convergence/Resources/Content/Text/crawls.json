@@ -5,10 +5,10 @@
     "crawl:chapter/ch01": {
       "key": "crawl:chapter/ch01",
       "id": "crawl-chapter-ch01",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:7bdc0d659b162a4265c411a1d0b81153665f7a4b3b066164c69116af9492272d",
+      "guid": "01a1e747-589c-7950-85e9-1327f05214f2",
+      "version": 4,
+      "source": "prose",
+      "hash": "sha256:330a2380a15a146f2beee42764cd9e98cb93739d78bdb6ba4c8b074f1352f6b3",
       "about": [
         "place-lanternroad",
         "place-lanternroad-02"
@@ -17,19 +17,20 @@
       "payload": {
         "title": "Over the Pass",
         "paragraphs": [
-          "The Captain is beaten, for now, and the white caravan is yours. Behind it the moors are grey with rain, and Saltmoss will be made to pay the tithe you took.",
-          "Ahead, the pilgrim road climbs out of the moors: stone stairs up night gorges, and paper lanterns no one has lit in a long time. Past the pass lies red country, where pieces of the sky have come down and the Ember wait.",
-          "The orbs fight for your crew, and a dead lantern burns in your hand. No one on the moors could say why. Someone on the road might."
+          "The moors are behind you. The Captain went down on the moor and got back up, which is the trouble with captains. And the Street crews who chased you down the moor roads were never after you. Someone paid them to bring the caravan back. White wagons are worth more than runaways.",
+          "The Lantern Road climbs out of the gorges on stone stairs, under gates and paper lanterns, with the Moon low and blue over the peaks and the Somnolith hanging beside it. The pilgrims and road-wardens who keep it wear indigo and black with red sashes, and they don't ask where a white caravan came from. They have their own trouble.",
+          "Oni raiders hold the pass. Steppin Razors wait on the switchbacks. The wolves up here have changed since the last piece of crust came down. At the summit sits the oni chief, and he does not stay down.",
+          "Past the pass, the pilgrims say, the road drops into red country, where pieces of the Somnolith came down. The Choir digs there. The Captain is already waiting."
         ]
       }
     },
     "crawl:chapter/ch02": {
       "key": "crawl:chapter/ch02",
       "id": "crawl-chapter-ch02",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:175711c2397530b7d82209876e7993307d0c6aad8f01f750cfd0c86678e95b0e",
+      "guid": "01a1e747-7101-7d22-a957-35fbc5778e0e",
+      "version": 4,
+      "source": "prose",
+      "hash": "sha256:ee1a619c921ff89d5a6b4b07893e40f4476a4894cef398ab21d054ad8d7c1750",
       "about": [
         "place-swamp",
         "place-swamp-01"
@@ -38,19 +39,21 @@
       "payload": {
         "title": "The Grounded Arks",
         "paragraphs": [
-          "The mural on the pilgrim road showed a sky with the Moon alone in it. You knew that sky, and could not say how.",
-          "In the Shardfall the crew learned what the red horns are: the Somnolith's shell, shed as it comes closer, and some of it not shell at all. The Choir digs it out. The Ember pray for the rest to follow.",
-          "Now the road drops into a gold-hazed fen where great hulls lie broken among the reeds, a long way from any sea. Nobody has opened them in twelve hundred years. Nobody has tried with you there."
+          "The Shardfall taught you three things. The Somnolith is shedding: those great pale horns in the red earth are pieces of it, and some of them are more than stone. The Choir mines what falls. And the Ember, in their red and black, drink from the red rivers and want the rest of it down.",
+          "Not all of them. One of their knights, in black with a red sword, didn't like the sound of it.",
+          "Now the road sinks into gold haze and rot. The marsh is full of ships: hulls the size of holds, masts like dead forests. Arks, built to leave. Every one of them grounded.",
+          "The Fen-dark live here, witches and healers in black and blue who know more about aether than they say. So do hags, shamblers, lurkers and the naga. The Lich, last captain of an Ark, still won't let his ship die. Its drowned pilot, the Swamp Mistress, rules the deep water.",
+          "The Arks were Halcyon's way out, and the sea threw them here. On the horizon, past the fog, stand the arches."
         ]
       }
     },
     "crawl:chapter/ch03": {
       "key": "crawl:chapter/ch03",
       "id": "crawl-chapter-ch03",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:7ffa766f0ff7b2577c08985496e05d7aa464caa5b09b802eb1548a1ac2d51686",
+      "guid": "01a1e747-7314-7caa-899a-03a08e5d6f9e",
+      "version": 4,
+      "source": "prose",
+      "hash": "sha256:5b5be565a7e4d55540e3cc3bb77f6929ad704e15ecc6a615f7d489f9ec16aa7a",
       "about": [
         "place-cave",
         "place-cave-03"
@@ -59,19 +62,20 @@
       "payload": {
         "title": "Where the Beams Go",
         "paragraphs": [
-          "The Arks were Halcyon's, and Halcyon tried to run in them. The tide that night threw them here, and most of the people aboard never left.",
-          "You remember the boarding orders. You remember that you were not on a ship. And the door that opened for you has been noticed: the Choir is no longer chasing a stolen caravan. It is hunting you.",
-          "North, colossal arches stand over pink-lit snow, their chains humming in the cold. Past them is the white dome where you woke. The crew have never asked where you came from. Soon they will not need to."
+          "The Anchors are real. Blue stone arches over pink-lit snow, taller than weather. They aren't holding anything up. They draw the Somnolith's aether down, and every draw pulls it a little closer. You watched the beams come out of them, all running the same way.",
+          "The beams end at a white dome at the foot of the spire. The Still: the vault where the Warden slept. Inside, the Hollow stand in queues that never seem to move. The Bulwark guard rows of glowing cyan tanks in their white power armour. The Choir sings, and the colour comes out of people like breath on a cold morning.",
+          "The tanks hold more than the Lullaby could ever need. Someone has to ask where the rest goes.",
+          "The Chronomancer keeps the Still's clocks. Beyond the dome waits Halcyon, dead under its own spire."
         ]
       }
     },
     "crawl:chapter/ch04": {
       "key": "crawl:chapter/ch04",
       "id": "crawl-chapter-ch04",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:3c0cfce9c1fc836b7f368c64ad855fa58af89f9d58e26b6b036f23a87a1837ac",
+      "guid": "01a1e747-737f-7867-9f2d-af658c81f17a",
+      "version": 4,
+      "source": "prose",
+      "hash": "sha256:f08b1a95205286999c1b0abb93c5e06d4b306c97ad0dce7fd6cf3c41c85232c5",
       "about": [
         "place-cityruins",
         "place-cityruins-02"
@@ -80,19 +84,21 @@
       "payload": {
         "title": "The Spire Stair",
         "paragraphs": [
-          "The Anchors hold nothing up. They are taps, and every draw down their lines pulls the Somnolith a little closer.",
-          "Under the white dome of the Still the crew found where the tithe goes: tanks of it, far more than any Lullaby needs. They found the tank you woke in, too. The colour that brought you back was taken from people like the ones who stole the caravan with you.",
-          "Above Halcyon's dead city the Choir's spire climbs into a pink sky. At the top waits the Hierarch, and whatever all that tithe is for. Nobody in the crew asks you to pay it back. They just keep walking beside you."
+          "The surplus doesn't stay in the Still. It climbs. Every beam, every tank, every line of cable runs up the spire, and at the top someone is drinking it.",
+          "Halcyon was the Warden's city once. Now it's towers and cables under a pink-red sky, and the Street's dead walk it: the Ghost, the Phantom and the Reaper, three hooded girls who never came home. The Kiln Guard hold the stair in white porcelain, and their captain holds the last landing.",
+          "At the top stands the Choir's Cathedral, all rose windows and cyan pipes, the Somnolith in its vault window. The organ is the reservoir. The Choir sings the tithe up into it, and the Red Seal guard the pews.",
+          "Behind it all sits the Hierarch. While the Choir sings, the Hierarch will not fall.",
+          "And you aren't the only ones climbing. Something red has been seen on the stair below."
         ]
       }
     },
     "crawl:chapter/ch05": {
       "key": "crawl:chapter/ch05",
       "id": "crawl-chapter-ch05",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:d99a5ccbec71e60d2603ef0dd6785bd17fca6a9453e28cb140dae348f6987567",
+      "guid": "01a1e747-7429-7ec2-af15-28558a0288fd",
+      "version": 3,
+      "source": "prose",
+      "hash": "sha256:e02f9c092620f1e5083e150bc8c02d0280d0bd53fde373c8dbe84cec3420be83",
       "about": [
         "place-bloom",
         "place-bloom-01"
@@ -101,19 +107,20 @@
       "payload": {
         "title": "What Came Down",
         "paragraphs": [
-          "The Hierarch is gone and the organ is broken. No one drinks the skim now. But above the empty spire the Somnolith hangs where it hung, beside the Moon, and it is still coming.",
-          "Halcyon stopped it, fed it and ran from it, and you helped. Everything the crew have learned of it since the moors has been hunger: the tithe, the taps, the pull.",
-          "Past the Choir's fallen pillars lies country the Choir stopped watching, where pieces of the Somnolith came down and red blossom grows over the white stone. The crew want to see what grows there. You go with them."
+          "Where the reservoir's aether came down hardest, red blossom grows. It pushes up through Halcyon's broken pillars and covers the white stone in moss and flowers. They call it the Bloom. It grows where the Somnolith's substance fell, and it is not death.",
+          "With the Hierarch gone, everyone wants what came down. Redline harvest it for the markets. The last wardens of the Red Seal and the Bulwark holdouts want it burned. Moss-golems, old bones grown green, stand guard over it, and nobody knows who told them to.",
+          "The Free Holds have walled themselves in on the gold hills, and behind their gates they are selling it. The Captain is behind the trade. He has found a new tithe.",
+          "Finish it at the holds. Then the road goes down into the Underspire, where the markets never close."
         ]
       }
     },
     "crawl:chapter/ch06": {
       "key": "crawl:chapter/ch06",
       "id": "crawl-chapter-ch06",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:20e32bc94218098f79fa4e4b32a41b8b081da5757eb6b6f2c3491b8c5b4d1bae",
+      "guid": "01a1e747-74a7-7129-8d7e-b2fa09ad89c4",
+      "version": 4,
+      "source": "prose",
+      "hash": "sha256:95e616fd77a2a8a36606da23ca846c8195678384b6a16761c70dca8c2945b844",
       "about": [
         "place-cityruins-04",
         "place-cityruins2"
@@ -122,20 +129,20 @@
       "payload": {
         "title": "Claimants to the Spire",
         "paragraphs": [
-          "In the Bloom the crew found what the Somnolith leaves where it lands: moss and red blossom, beasts come back changed, and the Wild living among them. Not everything that came down is hungry.",
-          "It was the first place you have stood where your being alive cost no one. The Red Seal's last warden tried to burn it anyway, and failed.",
-          "Now word of the empty spire has reached every road. The Free Holds have walled themselves up, and the Captain is still collecting. Under the spire the Underspire's neon still burns on Halcyon's taps, and the Arkgrave is filling with water.",
-          "Everyone wants the spire. And everyone who wants it asks the same question about you: what is the Commander worth?"
+          "The Free Holds are free of the Captain. Their gates are open again.",
+          "The Underspire is the Street's home: neon night markets in the rain, cables overhead and the white spire behind them, empty at the top. Down here, three claimants want it. The Herd Boss and his bull-spliced kids. What's left of the Choir, still singing to nobody. And Redline, masked and red, with the Murder on black wings above them. The floor of the Underspire is breaking under all of them.",
+          "Under the quarrel sits a bigger question, and the Somnolith keeps asking it, a little larger every night. The Arks were built to leave. Should anyone go? Or do you stand?",
+          "Past the markets, the Arkgrave is flooding, and the Swamp Mistress rises with the tide. Out in Deep Shardfall the pieces are still falling, and the Captain's militia are still at the dig."
         ]
       }
     },
     "crawl:chapter/ch07": {
       "key": "crawl:chapter/ch07",
       "id": "crawl-chapter-ch07",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:d43aa0e97d7d0f9d2ff919c92e71412d8f5c7a5091cddc4c5aac32598db71ba9",
+      "guid": "01a1e747-757e-7c07-b51f-de553ae2ffff",
+      "version": 4,
+      "source": "prose",
+      "hash": "sha256:d9b9f3c878bba46d4fbc65432a23169edae2bc1fc8bd875f4cd75e73ae0868a1",
       "about": [
         "place-desert",
         "place-desert-05"
@@ -144,60 +151,65 @@
       "payload": {
         "title": "The March on the Anchors",
         "paragraphs": [
-          "The Captain lost the holds, and the Herd Boss lost the markets under the spire. In the flooded Arkgrave the Swamp Mistress rose with the tide one more time.",
-          "Every claimant wanted the same thing in the end, and it was not the spire. It was you. The Choir wanted Halcyon's key. Now everyone does.",
-          "Out of the deep Shardfall, where the shell is still breaking, the Ember are marching. The whole red host is headed for the Anchors, to open every tap at once and drag the Somnolith down.",
-          "Whoever reaches the arches first decides how close the sky comes."
+          "The Arks will not fly. The drowned ones never could, and the rest are going under.",
+          "The Ember have stopped waiting. Their host is marching on the Anchors to open every tap at once and drag the Somnolith down.",
+          "So you go under the arches, where the chains are. Chain wardens, hookthrowers and anchor hulks haul at them in the dark, and the Anchor Watch keep a fire that should have gone out long ago.",
+          "Then out past the last road, to Morrow's Shadow, where the Somnolith fills the sky and the ground floats. Things live in the dark there: dusk stalkers, lamp snuffers, gloom menders, and something that wears the shape of what you trust.",
+          "Past them waits the Demon Lord, under the Somnolith he means to call down."
         ]
       }
     },
     "crawl:chapter/ch08": {
       "key": "crawl:chapter/ch08",
       "id": "crawl-chapter-ch08",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:88523e566379a3cdcdd48d1d0790ceaa4f536c60928d9e15faed43f189e29335",
+      "guid": "01a1e747-75d3-772b-9841-8377390a6096",
+      "version": 6,
+      "source": "prose",
+      "hash": "sha256:5ab380ab1e6961ece630e68716aefae2476dfa1048589e9a2b52722230b10623",
       "about": [
         "place-morrowsshadow",
         "place-morrowsshadow-03"
       ],
       "speakers": [],
       "payload": {
-        "title": "Morrow Holds",
+        "title": "The Anchors Hold",
         "paragraphs": [
-          "Under the arches the Watch's last captain lowered his blade and gave the Anchors back to a commander of Halcyon. The chains answer you now. Only Halcyon's mana can open or close them, and yours is the last of it.",
-          "The Ember did not get their taps. The Anchors hold, and the Somnolith hangs as low as it ever has, and no lower.",
-          "Past the last arch lies Morrow's Shadow: cracked plains, rock floating loose in the air, and a sky the Somnolith fills, its crystals close enough to count. Beside it the Moon is a small, steady disc, the same as it has always been.",
-          "Somewhere in that dark the Demon Lord is calling the Somnolith down. Past him waits a choice that only you can make. Around the fire, the crew have already started telling you what they would keep."
+          "The Demon Lord falls under the Manalith he tried to call down. It doesn't come.",
+          "The Anchors hold. Their chains still hum in the cold, and the arches still stand over the snow. The Manalith stays in the sky, as close as it has ever been and no closer.",
+          "Nobody can say for how long. Keep it asleep, cut the lines, or let it come: that question is yours now, and it isn't answered today.",
+          "Which leaves the caravan. It was the Choir's, white from axle to awning, and you stole it on tithe day. It has been a home, a battlefield and a rumour on every road since.",
+          "Now you decide what it becomes."
         ]
       }
     },
     "crawl:dialogue/interlude_level10_motives": {
       "key": "crawl:dialogue/interlude_level10_motives",
       "id": "crawl-dialogue-interlude-level10-motives",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:053933354c21c7b60004bc9382ab17ebd63b976fbe118f4a469406f6474079b6",
+      "guid": "01a1b972-702e-7c11-b9fe-d95bd5f13172",
+      "version": 6,
+      "source": "prose",
+      "hash": "sha256:5dd7ab92c09b9bac6108c805e71ad3d45396667bc86cde24477146452956282e",
       "about": [],
       "speakers": [],
       "payload": {
         "title": "Why We Ran",
         "paragraphs": [
-          "The white caravan rolls into the Arkgrave, a gold-hazed fen where Halcyon's ships lie on their sides, far from any sea.",
-          "Twelve hundred years ago these Arks fled the city's fall, and the tides threw them here. The crew camps in the shadow of a hull, and nobody says aloud that they are running too.",
-          "By the fire the Innkeeper sits down beside the Commander. She has carried a question since tithe day."
+          "Somewhere between one hold and the next, you stopped being the kids who stole a caravan.",
+          "People know the white wagons now. Holds leave their gates unbarred for you. Children on the moors play at being you, one of them the collector, the rest of them running, everyone arguing over who gets to drive.",
+          "It would be easy to keep going on that alone. Most runaways do, right up until the day the Choir catches them.",
+          "But the road keeps telling you things. The ledgers are wrong. The tithe goes somewhere. Running saved you; it won't save the holds.",
+          "So one night, by a fire beside the wagons, with the Somnolith low over the camp, somebody finally asks the question every runaway avoids.",
+          "Why did you really run?"
         ]
       }
     },
     "crawl:ending": {
       "key": "crawl:ending",
       "id": "crawl-ending",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:f0116202875f0fc8bffd75e8aaa909185f435345f0a16ebe4bfa2ac18677bdc8",
+      "guid": "01a1b972-703a-7523-9067-dce551892c53",
+      "version": 6,
+      "source": "prose",
+      "hash": "sha256:2ecd19dc6ae4e78411e7510635873522bcd64cbf893cd698d01d2deb63b187b1",
       "about": [
         "place-cathedral",
         "place-cathedral-03"
@@ -206,19 +218,21 @@
       "payload": {
         "title": "Still Here",
         "paragraphs": [
-          "The Hierarch falls, and the organ breaks. The tithe that ran up the spire for twelve hundred years runs nowhere now, and no one will drink the skim again.",
-          "You saw your own face in the archive, among the commanders who chose to feed the Lullaby. Halcyon built all of this, and you helped. Today you broke the last of what your people made.",
-          "The Somnolith does not fall. The Anchors still hold it, as low in the sky as it has ever been, and it is still coming.",
-          "But the crew are still here. So are you."
+          "The Hierarch falls, and the organ breaks the way a dam breaks: slowly, then all at once.",
+          "Everything it held comes down. The aether of every hold that ever paid pours out of the pipes, down the spire and out over the world, over the moors and Saltmoss and towns whose names you never learned.",
+          "The Somnolith does not fall. In the morning it hangs as close as it did yesterday, and nobody can tell you what it is, or what it came here to do.",
+          "But the Choir's tanks are empty, and the spire is quiet. What to do about the thing in the sky is still to decide, and this time nobody decides it in secret.",
+          "You have a stolen white caravan, a long road, and each other. The Warden woke too late to save Halcyon. Not too late for this.",
+          "You're still here."
         ]
       }
     },
     "crawl:ending/asleep": {
       "key": "crawl:ending/asleep",
       "id": "crawl-ending-asleep",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
+      "guid": "01a22a2d-8282-77b4-9ab3-38bd7f30ca0f",
+      "version": 1,
+      "source": "prose",
       "hash": "sha256:b2c47c1602ae780da7b7b51db86b519813d9520189dc9343f7d93850fc73be9b",
       "about": [
         "place-morrowsshadow",
@@ -239,9 +253,9 @@
     "crawl:ending/come": {
       "key": "crawl:ending/come",
       "id": "crawl-ending-come",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
+      "guid": "01a22a2d-82f3-7983-9824-4a5c92962fe6",
+      "version": 1,
+      "source": "prose",
       "hash": "sha256:082d3d511789d36b41225769d9062328da2fc93c3683740d3b91fa7a52c51053",
       "about": [
         "place-morrowsshadow",
@@ -262,9 +276,9 @@
     "crawl:ending/cut": {
       "key": "crawl:ending/cut",
       "id": "crawl-ending-cut",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
+      "guid": "01a22a2d-8350-7a26-9e9a-97098138f377",
+      "version": 1,
+      "source": "prose",
       "hash": "sha256:935649ec6848a7317f86675e3520a8b96e56c3278376d706cc3690409f4cd25b",
       "about": [
         "place-morrowsshadow",
@@ -307,9 +321,9 @@
     "crawl:opening/1": {
       "key": "crawl:opening/1",
       "id": "crawl-opening-1",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
+      "guid": "01a22a2a-8c31-74d1-af05-0fae485adade",
+      "version": 1,
+      "source": "prose",
       "hash": "sha256:08c1968b1176eb96acff7a751d1157c83d6e17016628350319377ebf0fb54372",
       "about": [
         "place-morrowsshadow"
@@ -326,9 +340,9 @@
     "crawl:opening/2": {
       "key": "crawl:opening/2",
       "id": "crawl-opening-2",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
+      "guid": "01a22a2a-8c83-7ca9-b5e9-22f651eba91a",
+      "version": 1,
+      "source": "prose",
       "hash": "sha256:a9a79fd77f6171c2af8ecfd3e14f1b19e30c52716e8e969b24477c9728378898",
       "about": [
         "place-greenvalley2"
@@ -345,9 +359,9 @@
     "crawl:opening/3": {
       "key": "crawl:opening/3",
       "id": "crawl-opening-3",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
+      "guid": "01a22a2a-8d07-749f-97e1-bbb624581a97",
+      "version": 1,
+      "source": "prose",
       "hash": "sha256:f48fde6bf36349d9b81d7638bfd1a8d1f93fdec4348dce1c48bb548a5ed798e1",
       "about": [
         "place-cityruins"
@@ -364,9 +378,9 @@
     "crawl:opening/4": {
       "key": "crawl:opening/4",
       "id": "crawl-opening-4",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
+      "guid": "01a22a2a-8d7b-7f96-891c-63c819eb8e02",
+      "version": 1,
+      "source": "prose",
       "hash": "sha256:c19bc2bf3a0fec6437f475511b870250e37273e3893306cc7f1db92fed9165d3",
       "about": [
         "place-still"
@@ -383,10 +397,10 @@
     "crawl:opening/5": {
       "key": "crawl:opening/5",
       "id": "crawl-opening-5",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:e2c6a08301637eecd0ca82818aaa6403ae9bd8d9444fe466028342d8fb02cc41",
+      "guid": "01a22a2a-8dd2-7076-80db-be0fa77b5724",
+      "version": 1,
+      "source": "prose",
+      "hash": "sha256:4e86f9c2fcc43736451990d2da05db0973ec11ad7d72f2f5f47d6ce7a05ab67a",
       "about": [
         "place-greenvalley"
       ],
