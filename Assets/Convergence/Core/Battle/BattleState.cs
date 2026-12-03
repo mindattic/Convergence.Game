@@ -475,6 +475,20 @@ namespace Convergence.Core.Battle
             s.Region = Region.Clone();
             return s;
         }
+
+        /// <summary>GG-T2362: the narrow copy a move preview walks on (<see cref="BattleEngine.PreviewMove"/>). A PreviewOnly
+        /// walk moves units and movable tiles and may drop a movable, and writes nothing else, so only those are copied
+        /// (units shallowly); the rest is shared with this state and must not be written through the copy.</summary>
+        public BattleState CloneForMovePreview()
+        {
+            var s = (BattleState)MemberwiseClone();
+            s.Rng = Rng.Clone();
+            s.Units = new List<Unit>(Units.Count);
+            foreach (var u in Units) s.Units.Add(u.ShallowClone());
+            s.Movables = new List<MovableTile>(Movables.Count);
+            foreach (var m in Movables) s.Movables.Add(m.Clone());
+            return s;
+        }
     }
 
     /// <summary>One stacking party tempo effect: +N slows every enemy turn icon, −N speeds them (GG-T268).</summary>
