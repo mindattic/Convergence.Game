@@ -2,7 +2,7 @@
 layer: spec
 status: living
 ---
-# Convergence (GridGame.Unity) — Product specification
+# Convergence (Convergence.Game) — Product specification
 
 > The complete product, written down before it is built (owner, 2026-11-30, MAT-T360). Every epic, feature and
 > story the finished game will have is listed here, built or not. The ticket tree mirrors this file one to one:
@@ -42,7 +42,7 @@ Commander's advice and orders, the Enchantress, and look-only cosmetics with a s
 - **Night and weather in battle** (GG-T1715): it needed the day/night system above.
 - **Real-time play, multiplayer, roguelike runs, permadeath, deck-building** (BIBLE §3).
 - **Turn-mode experiments** (GG-T762, T819..T822): the PartyWindow timeline is the game.
-- **Soaks, reruns and continuous loops, and the GridGame nightly** (GG-T61, T589, T1191, T1253, T1254, T276): one
+- **Soaks, reruns and continuous loops, and the nightly run** (GG-T61, T589, T1191, T1253, T1254, T276): one
   stability check runs at each release candidate.
 - **Taming and domestication** (GG-T433): a fourth way to grow the roster with half-heroes; the switch stays off.
 - **Gambits** (GG-T299), **monster meat** (GG-T304), **spell augmentation** (GG-T406).

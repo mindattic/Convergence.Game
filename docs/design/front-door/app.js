@@ -50,7 +50,7 @@
       html: function () {
         var cont = state.hasSave ? '<div class="pane" data-go="camp" style="cursor:pointer"><h3>Continue</h3><p class="tok">' + esc(state.name) + "</p><p>Tithe Moors II</p><p>3:12 played &middot; 2026-11-27 18:40</p><p>&#9679; &#9679; &#9679;</p></div>" : "";
         var rows = [["start", "Start Campaign"], ["menu", "Load"], ["menu", "Profile"], ["menu", "Settings"], ["about", "About"], ["credits", "Credits"]].map(function (r) { return '<button class="mrow" data-go="' + r[0] + '"><span class="ico">&#9670;</span><span>' + r[1] + "</span></button>"; }).join("");
-        return '<div class="wordmark">GRIDGAME</div><div class="conduit"></div><div class="tag">Profile: ' + esc(state.name) + '</div><div class="pad">' + cont + '<div class="pane rows">' + rows + "</div></div>";
+        return '<div class="wordmark">CONVERGENCE</div><div class="conduit"></div><div class="tag">Profile: ' + esc(state.name) + '</div><div class="pad">' + cont + '<div class="pane rows">' + rows + "</div></div>";
       }
     },
     start: {

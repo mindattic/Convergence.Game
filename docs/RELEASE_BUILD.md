@@ -345,7 +345,7 @@ breaks against GG-T479's epic (GG-T477).
    exported folder.
 3. **App Store Connect** (appstoreconnect.apple.com) > Apps > New App: platform iOS, name, primary language, bundle
    id `com.mindattic.convergence` (register it first under Certificates, Identifiers & Profiles > Identifiers if it isn't
-   offered; enable the **In-App Purchase** capability there), SKU (any unique string, e.g. `gridgame`).
+   offered; enable the **In-App Purchase** capability there), SKU (any unique string, e.g. `convergence`).
 4. **Agreements, Tax and Banking**: accept the Paid Apps agreement and fill in banking and tax; in-app purchases can't
    be sold (or even tested in the sandbox reliably) until it is active.
 5. **In-app purchases** (GG-T471): Monetization > In-App Purchases, four **consumables** with product ids

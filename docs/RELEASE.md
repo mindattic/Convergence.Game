@@ -2,7 +2,7 @@
 layer: release
 status: living
 ---
-# GridGame.Unity — Release charter
+# Convergence.Game — Release charter
 
 > The one finish line this repo is working toward. Every open ticket in this repo sits under one of the epics
 > below, and every epic is part of the milestone. Work that does not fit is out of scope until this milestone is
@@ -13,7 +13,7 @@ A portrait-mobile tactics RPG (Terra Battle pincers on a Grandia II-style timeli
 players, built in Unity 6 on a deterministic, engine-free battle core.
 
 ## 2. The milestone: Convergence 1.0 on Google Play {#milestone}
-- **Milestone:** MS-27, "GridGame 1.0: a polished, releasable game on Google Play"
+- **Milestone:** MS-27, "Convergence.Game 1.0 on Google Play"
 - **Published means:** a signed Android App Bundle released to production on Google Play (staged rollout), found and
   installed from the Play Store.
 - **The natural stopping point:** a new player installs the game, meets the MindAttic splash, creates their

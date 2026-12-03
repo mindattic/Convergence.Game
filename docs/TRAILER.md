@@ -9,7 +9,7 @@ itself is not captured yet (see Status).
 - Prep done (this file). Footage not captured and nothing cut: the capture needs a player running for several
   minutes under the heavy-process lease, and the cut needs the clips watched shot by shot.
 - Left to do: capture the shots below, pick the best take of each, run the assembly, drop the result at
-  `docs/store/trailer/gridgame-trailer-45s.mp4` (size permitting; else keep it under `R:\MindAttic\Media\Capture` and link it).
+  `docs/store/trailer/convergence-trailer-45s.mp4` (size permitting; else keep it under `R:\MindAttic\Media\Capture` and link it).
 - Raw footage from earlier runs already exists under `R:\MindAttic\Media\Capture\Unity.GridGame\<session>\*_Video.mp4`
   (the 2026-11-22 sessions are the newest) but predates the latest UI and icon work; prefer a fresh run.
 
@@ -52,7 +52,7 @@ No store-page text claims beyond what the game shows; no frames with debug UI, h
 3. Run, one at a time, each with `--record`:
    `python tools/harness.py storyarc trailer-story` , `python tools/harness.py clips 8 --record`,
    `python tools/harness.py campaign trailer-camp --record`, `python tools/harness.py fullloop 2 --record`.
-4. Sessions land in `R:\MindAttic\Media\Capture\GridGame.Unity\<UTC session>\*_Video.mp4`. Scrub each with ffplay and note
+4. Sessions land in `R:\MindAttic\Media\Capture\Convergence.Game\<UTC session>\*_Video.mp4`. Scrub each with ffplay and note
    in/out times per shot in the table above.
 
 ## Assembly (ffmpeg)
@@ -64,7 +64,7 @@ ffmpeg -ss IN -to OUT -i SESSION_Video.mp4 -an -vf "scale=1080:1920:force_origin
 ffmpeg -f concat -safe 0 -i shots.txt -c copy picture.mp4
 # music: trim to the downbeat, fade out the last 2 s
 ffmpeg -i Assets/Convergence/Resources/Audio/Music/lanterns-rising-00.ogg -ss MUSIC_IN -t 45 -af "afade=t=in:d=0.5,afade=t=out:st=43:d=2" music.m4a
-ffmpeg -i picture.mp4 -i music.m4a -c:v copy -c:a aac -b:a 192k -shortest gridgame-trailer-45s.mp4
+ffmpeg -i picture.mp4 -i music.m4a -c:v copy -c:a aac -b:a 192k -shortest convergence-trailer-45s.mp4
 ```
 
 Check before landing: duration 30-60 s, `ffprobe` loudness near -16 LUFS (`ffmpeg -i f -af loudnorm=print_format=summary -f null -`),

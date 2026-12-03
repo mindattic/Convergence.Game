@@ -1,4 +1,4 @@
-# GridGame.Unity
+# Convergence.Game
 
 **Convergence: Fall of Somnolith**, a portrait-mobile tactics RPG in Unity 6: Terra Battle pincer combat on a Grandia II-style timeline that only moves when you act, plus a Final Fantasy-style camp, all on a deterministic engine-free battle core.
 
@@ -57,8 +57,8 @@ Prerequisites:
 Clone, test and build the Windows development player:
 
 ```powershell
-git clone https://github.com/mindattic/GridGame.Unity.git
-cd GridGame.Unity
+git clone https://github.com/mindattic/Convergence.Game.git
+cd Convergence.Game
 pwsh tools/test.ps1
 pwsh tools/build.ps1
 .\Build\Windows\Convergence.exe
@@ -177,7 +177,7 @@ Prerequisites: the capture agent installed by MindAttic.Media.Capture's `run.ps1
 
 **Player flags.** `-capture video hq` records the whole session (`campaign()` documents `-capture video screen 5` for recording a soak). `-capture-config PATH` loads trigger rules; `Assets/StreamingAssets/capture.json` (one clip from `battle-start` to `battle-end`) is never auto-loaded just because it exists, and it ships with `"enabled": false`.
 
-**Where files land.** Recordings go to the session folder under `R:\MindAttic\Media\Capture\GridGame.Unity\<session>\`; harness screenshots stay in `artifacts/<run>/`. Preview sets go under `R:\MindAttic\Media\Preview\GridGame.Unity\`.
+**Where files land.** Recordings go to the session folder under `R:\MindAttic\Media\Capture\Convergence.Game\<session>\`; harness screenshots stay in `artifacts/<run>/`. Preview sets go under `R:\MindAttic\Media\Preview\GridGame.Unity\`.
 
 **Recorded harness runs: `--record`.** Anywhere in a harness command's args, `--record` adds `-capture video hq` to every launch and loads `tools/harness.capture.json`: a 30 s replay buffer, a `harness-fail` rule that saves the last 25 s plus 2 s after as a fail replay, and a `harness-step` rule that turns each step into a chapter marker (sweep, storyarc and coach raise them). When a command fails, by exception or exit 1 on a check, the harness raises `harness-fail`, takes a `fail-COMMAND` screenshot and waits for the replay before exiting. `endless` and `clips` keep their own configs.
 

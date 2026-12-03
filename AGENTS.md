@@ -1,11 +1,11 @@
-# GridGame.Unity — agent entrypoint
+# Convergence.Game — agent entrypoint
 
 Read the shared protocol at ..\mindattic-agent-standard\AGENTS.md, then this file, then docs/BIBLE.md.
 
 ## What this is
 Convergence: Fall of Somnolith, the first Convergence game ("GridGame" was the codename, retired by
-epic GG-T2198; the game lives in `Assets/Convergence/`, moved from `Assets/GridGame/` by GG-T2257; the repo name and
-the GG ticket prefix are unchanged).
+epic GG-T2198; the game lives in `Assets/Convergence/`, moved from `Assets/GridGame/` by GG-T2257; the repo was GridGame.Unity until
+GG-T2258; the GG ticket prefix is unchanged).
 A clean rebuild of GridGame2026 (Terra Battle pincer combat + Grandia II timeline + FF-style camp).
 D:\Projects\MindAttic\GridGame2026 is the frozen design reference — read it, never edit it.
 
@@ -59,7 +59,7 @@ open and adds a screenshot to a preview set. Say in one line what was set up. On
 With Developer options on (`Convergence.App.Dev.DevOptions.Enabled`), the game shows a small Note button in the top-left corner and a
 Note row in the battle pause menu. It captures a screenshot, takes a comment and saves
 `persistentDataPath/feedback/<timestamp>/shot.png` + `note.json` (comment, screen, battle stage/wave/units, build, device, time).
-`python tools/import_feedback.py [--dir <path>] [--dry-run]` files each new note as a GridGame.Unity fix ticket (part-of GG-T1937,
+`python tools/import_feedback.py [--dir <path>] [--dry-run]` files each new note as a Convergence.Game fix ticket (part-of GG-T1937,
 approved, screenshot attached and linked in a ticket note) and writes `imported.txt` in the folder so it is never filed twice.
 Default folder: `%USERPROFILE%\AppData\LocalLow\MindAttic\Convergence\feedback` (the GridGame folder before GG-T2249). From Android:
 `adb pull /sdcard/Android/data/com.mindattic.convergence/files/feedback ./feedback-android`, then `--dir ./feedback-android`.
