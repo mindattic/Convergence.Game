@@ -7,8 +7,8 @@ consoles (GG-T1530). The feature graphic and icons carry no title text, so they 
 | Asset | Store | Spec | File | Made by |
 |---|---|---|---|---|
 | Feature graphic | Google Play | 1024x500, 24-bit PNG, no alpha | `feature-graphic-1024x500.png` | `python tools/store_feature_graphic.py` |
-| Hi-res icon | Google Play | 512x512, 32-bit PNG | `Assets/Convergence/AppIcon/app-icon-store-00.png` | `GridGame.Studio/tools/make_app_icon.py` (GG-T486) |
-| App icon | App Store | 1024x1024, PNG, no alpha | `Assets/Convergence/AppIcon/app-icon-00.png` | `GridGame.Studio/tools/make_app_icon.py` (GG-T486) |
+| Hi-res icon | Google Play | 512x512, 32-bit PNG | `Assets/Convergence/AppIcon/app-icon-store-00.png` | `Convergence.Studio/tools/make_app_icon.py` (GG-T486) |
+| App icon | App Store | 1024x1024, PNG, no alpha | `Assets/Convergence/AppIcon/app-icon-00.png` | `Convergence.Studio/tools/make_app_icon.py` (GG-T486) |
 | Phone screenshots | Google Play | 1080x1920 (9:16), 8 shots | `screenshots/1080x1920/` | automation harness, `screenshot super=2` |
 | Phone screenshots | App Store, 6.5-inch | 1284x2778, 8 shots | `screenshots/1284x2778/` | automation harness, `screenshot super=2` |
 | Phone screenshots | App Store, 6.9-inch | 1320x2868 | not made yet (GG-T1522) | automation harness |

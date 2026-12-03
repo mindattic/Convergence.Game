@@ -283,7 +283,7 @@ namespace Convergence.Core.Content
 
         /// <summary>GG-T837: the cues a class's <see cref="SupportDef.Sfx"/> may name — every battle/element/status cue that
         /// has a file under Resources/Audio/Sfx (App Audio maps <c>battle.crucible_wave</c> to <c>battle-crucible-wave-00</c>).
-        /// A new cue goes here once its file is made (GridGame.Studio/tools/make_sfx.py).</summary>
+        /// A new cue goes here once its file is made (Convergence.Studio/tools/make_sfx.py).</summary>
         public static readonly HashSet<string> SupportSfxCues = new HashSet<string>
         {
             "battle.cast", "battle.channel", "battle.clang", "battle.crit", "battle.dash", "battle.explosion",

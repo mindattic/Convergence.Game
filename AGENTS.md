@@ -38,7 +38,7 @@ D:\Projects\MindAttic\GridGame2026 is the frozen design reference — read it, n
 - docs/CODE_STYLE.md — 1200-line cap and one screen per file, checked by `python tools/polish_lint.py --size`
 - `App/Automation/AutomationServer.cs` — dev-build HTTP control (tap/drag/screenshot/state/layout)
 - `tools/` — test, build, harness, asset and glyph checks (the art/audio/content authoring scripts and the thumbnail
-  framer live in the sibling GridGame.Studio repo, GG-T579)
+  framer live in the sibling Convergence.Studio repo, GG-T579)
 
 ## Showing the owner something
 The owner never plays to a point. Turn their words ("show me the first boss", "the Summon screen") into a scenario:

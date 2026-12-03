@@ -8,7 +8,7 @@ Owner ask: colorize enemy art so a "Red" or "Albino" or rarer breed looks like a
 - **Built-in render pipeline.** `Packages/manifest.json` has no URP/HDRP. Custom shaders already exist in `Resources/Shaders` (Somnolith bloom and satellite), and the Somnolith already renders to a RenderTexture that UI Toolkit shows. That is a working precedent for "GPU-draw into a texture, hand it to UI Toolkit".
 - **Art is painted / AI-generated, not pixel art.** Portraits and creatures are 1024x1024 RGBA PNGs in `Assets/GridGame/Resources/Portraits/` (about 520 files), named `word-word-NN.png` (`slime-00..03`, `bat-00..02`). Bilinear filter, no mipmaps, sRGB, max size 2048. Painted art has soft gradients and anti-aliased edges, so hard palette indexing (classic pixel-art swaps) does not fit.
 - **Variants already exist as `-NN` files** (`AssetNames`, variant 00 = default). Breeds are a different axis: same drawing, different colouring. Do not burn `-NN` numbers on them.
-- Art authoring scripts live in the sibling GridGame.Studio repo (GG-T579); `tools/` here only checks assets.
+- Art authoring scripts live in the sibling Convergence.Studio repo (GG-T579); `tools/` here only checks assets.
 
 ## 2. Techniques compared
 
@@ -34,7 +34,7 @@ Owner ask: colorize enemy art so a "Red" or "Albino" or rarer breed looks like a
 
 ## 4. Auto-generating masks for about 500 sprites
 
-Do not paint every mask by hand. A Python tool in GridGame.Studio runs once per new sprite and writes `<name>-mask.png` next to the art:
+Do not paint every mask by hand. A Python tool in Convergence.Studio runs once per new sprite and writes `<name>-mask.png` next to the art:
 
 1. **Cluster.** k-means (k = 4 to 6) on the opaque pixels in OKLab. Large smooth clusters are body candidates.
 2. **Find "keep" pixels by rule:** small, high-contrast blobs (eyes, teeth), small near-white or near-black blobs inside the body (pupils), small very saturated blobs (gems, glow), and grey/metallic regions that do not match the body hue. Connected components under about 1.5% of the silhouette in the extreme lightness ranges go to keep.
@@ -119,7 +119,7 @@ Weights are relative, so adding a breed never forces a re-balance. Only enemies 
 ## 9. Step-by-step authoring (artist or agent)
 
 **Once (tooling, separate ticket):**
-1. Write the mask generator in GridGame.Studio (section 4).
+1. Write the mask generator in Convergence.Studio (section 4).
 2. Add the `GridGame/BreedRecolor` shader and the `Art` bake-and-cache path.
 3. Add `breeds.json` and a `ContentLoader.Validate` rule (every ramp exists, weights positive).
 4. Add a `tools/` check that lists enemies without masks.

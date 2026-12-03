@@ -109,13 +109,13 @@ Each worktree's harness gets its own port derived from its path; set `CONVERGENC
 
 Content and art tools: the art, audio and content authoring scripts (portraits, icons, tiles, sound effects, music,
 lesson images, the weapon and counter-item generators, vendor tiers, lorem placeholders, the Midjourney male-variant
-batch) live in the sibling **GridGame.Studio** repo's `tools/` with the Studio app (GG-T579, GGS-T9); they find this
+batch) live in the sibling **Convergence.Studio** repo's `tools/` with the Studio app (GG-T579, GGS-T9); they find this
 checkout by themselves. The build gates stay here.
 
 ```powershell
-python ../GridGame.Studio/tools/make_sfx.py         # regenerate the original sound effects
-python ../GridGame.Studio/tools/import_art.py       # regenerate art and audio from the GridGame2026 reference project
-python ../GridGame.Studio/tools/make_icons.py       # regenerate the pixel-art icons
+python ../Convergence.Studio/tools/make_sfx.py         # regenerate the original sound effects
+python ../Convergence.Studio/tools/import_art.py       # regenerate art and audio from the GridGame2026 reference project
+python ../Convergence.Studio/tools/make_icons.py       # regenerate the pixel-art icons
 python tools/check_assets.py     # verify every referenced asset exists
 python tools/check_glyphs.py     # verify every UI glyph exists in the bundled fonts
 python tools/check_kit_icons.py # verify no hero kit has two abilities with the same icon

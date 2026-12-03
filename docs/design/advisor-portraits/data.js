@@ -42,7 +42,7 @@ window.PORTRAIT_DATA = {
   ],
   steps: [
     "Owner (GG-T2235): generate each prompt in Midjourney, pick one per advisor, save it as Art/Portraits/<stem>-source.png.",
-    "Agent (GG-T2236): cut the background with GridGame.Studio/tools/remove_bg.py and centre the figure on the 1024×1024 transparent canvas as Resources/Portraits/<stem>-00.png (BIBLE §12.1.2).",
+    "Agent (GG-T2236): cut the background with Convergence.Studio/tools/remove_bg.py and centre the figure on the 1024×1024 transparent canvas as Resources/Portraits/<stem>-00.png (BIBLE §12.1.2).",
     "Agent: bake Resources/Thumbs/<stem>-00.png with python tools/make_thumbs.py (the default head crop, since no class draws these files).",
     "Agent: point the speaker's Portrait in dialogues.json at the stem. Speaker ids never change."
   ]

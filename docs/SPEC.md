@@ -58,7 +58,7 @@ Commander's advice and orders, the Enchantress, and look-only cosmetics with a s
   the store accounts, and signs off each release on a phone.
 - **Agents**: build bottom-up through the queue; verify by building; never run soaks except the one RC check.
 - **Prose** (narrative engine, universe `gridgame`): the source of every story string, pulled at build time.
-- **GridGame.Studio**: the content and art tooling repo that writes into this one.
+- **Convergence.Studio**: the content and art tooling repo that writes into this one.
 
 ## 4. Requirements
 Status is **built** (closed ticket, with evidence) or the milestone that delivers it: **MS-27** (active, 1.0 on Google
@@ -361,7 +361,7 @@ Open tickets filed after the last spec pass, listed under their parent until the
 
 ## 6. Interfaces and dependencies
 - **Prose** (`127.0.0.1:5900`, universe `gridgame`): narrative source; drafts pushed by agents, published by the owner.
-- **GridGame.Studio**: art, audio and content tools that write into this repo.
+- **Convergence.Studio**: art, audio and content tools that write into this repo.
 - Platform repos, by concern ([docs/ECOSYSTEM.md](../../docs/ECOSYSTEM.md)): **engine kit** Unity.Shared (profiles,
   session mute); **media** MindAttic.Media.Capture (recording); **logging and telemetry** MindAttic.Telemetry (crash
   reports, M.TELE-T30); **shipping** MindAttic.Deploy and the shared run menu (`run.ps1` to `R:\MindAttic\Apps`, GG-T1163

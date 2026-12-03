@@ -99,7 +99,7 @@ namespace Convergence.Tests
             var dir = Path.Combine(RepoRoot, "Assets", "Convergence", "Resources", "ItemIcons");
             var missing = Real.Items.Values.Where(i => i.Slot == EquipmentSlot.Weapon && !File.Exists(Path.Combine(dir, AssetNames.Of(i.Id) + ".png")))
                 .Select(i => i.Id).ToList();
-            Assert.That(missing, Is.Empty, "weapons without an icon (run GridGame.Studio/tools/make_icons.py --missing): " + string.Join(", ", missing));
+            Assert.That(missing, Is.Empty, "weapons without an icon (run Convergence.Studio/tools/make_icons.py --missing): " + string.Join(", ", missing));
         }
     }
 }

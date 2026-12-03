@@ -484,7 +484,7 @@ namespace Convergence.App
         // ── The figure on a portrait (GG-T352) ─────────────────────────────────────
         // Owner 2026-11-07: "all characters are 1024x1024 with transparent backgrounds; that's the rule, that's what the
         // assets are." Thumbnail framings window that whole canvas (baked into Thumbs/ by tools/make_thumbs.py). Whole-figure views draw only the figure's
-        // box on it (ClassDef.Figure, the alpha bounds GridGame.Studio/tools/import_art.py writes), so a figure reads at the same size it
+        // box on it (ClassDef.Figure, the alpha bounds Convergence.Studio/tools/import_art.py writes), so a figure reads at the same size it
         // always did instead of shrinking into its canvas margins.
 
         /// <summary>The size whole-figure views measure a figure by: its box fitted inside this square, never enlarged

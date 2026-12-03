@@ -7,7 +7,7 @@ made by the same ImageMagick recipe as `make_icons.py`.
 ## The style
 
 Owner-approved default: **game-icons.net silhouettes (CC BY 3.0), run through the existing pixel pipeline
-(`GridGame.Studio/tools/make_icons.py`, docs/PIXEL_ICONS.md), in the Manapunk palette, UI chrome included.** So the
+(`Convergence.Studio/tools/make_icons.py`, docs/PIXEL_ICONS.md), in the Manapunk palette, UI chrome included.** So the
 code-drawn `KindEmblem` discs and the Unicode glyphs used as icons both go. Every icon in the game, from the
 status pips to the nav tabs, comes out of one recipe:
 

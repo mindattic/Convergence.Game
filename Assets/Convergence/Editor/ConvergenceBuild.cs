@@ -39,7 +39,7 @@ namespace Convergence.EditorTools
         public const string AppIconFolder = "Assets/Convergence/AppIcon/";
 
         /// <summary>
-        /// GG-T486: the app icon from Assets/Convergence/AppIcon (GridGame.Studio/tools/make_app_icon.py): the 1024 master as
+        /// GG-T486: the app icon from Assets/Convergence/AppIcon (Convergence.Studio/tools/make_app_icon.py): the 1024 master as
         /// the default icon for every platform, and on Android each legacy, round and adaptive (background + foreground
         /// layer) slot gets the file drawn at its own size. Uses the generic PlatformIcon API, not
         /// UnityEditor.Android.AndroidPlatformIconKind, so the editor compiles whatever the active target is (the Android
