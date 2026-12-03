@@ -39,7 +39,7 @@
     "title": "Build it from source",
     "text": "There is no public build yet. With Unity 6000.4.3f1 (Editor closed), the .NET 10 SDK and Python 3:",
     "lang": "powershell",
-    "code": "git clone https://github.com/mindattic/GridGame.Unity.git\ncd GridGame.Unity\npwsh tools/build.ps1\n.\\Build\\Windows\\Convergence.exe"
+    "code": "git clone https://github.com/mindattic/Convergence.Game.git\ncd Convergence.Game\npwsh tools/build.ps1\n.\\Build\\Windows\\Convergence.exe"
   },
   "stack": ["C#", "Unity 6", "UI Toolkit", "Android", "Windows", "WebGL"],
   "ecosystem": {

@@ -60,13 +60,15 @@ function Invoke-Step([string]$name, [string]$file, [string[]]$arguments, [string
 Write-Log "nightly start ($repo)"
 
 # ── 1. suite on a clean origin/main ─────────────────────────────────────────────────────────────────────────
-$root = Join-Path $env:LOCALAPPDATA "MindAttic\GridGameNightly"
+$root = Join-Path $env:LOCALAPPDATA "MindAttic\ConvergenceNightly"
+# GG-T2399: the run folder was MindAttic\GridGameNightly before the rename; clear its leftover copies the same way below.
+$oldRoot = Join-Path $env:LOCALAPPDATA "MindAttic\GridGameNightly"
 git -C $repo fetch -q origin main 2>&1 | Out-Null
 # A test host or the build server can still hold Tests\...\bin DLLs; a half-deleted copy then blocked every later
 # night's worktree add, silently (GG-T428: 2026-11-18/19 tested nothing). Release the locks, clear old copies best
 # effort, and always add into a fresh per-run folder so a stuck leftover can never block the run.
 dotnet build-server shutdown 2>&1 | Out-Null
-Get-ChildItem $root -Directory -Filter "main*" -ErrorAction SilentlyContinue | ForEach-Object {
+Get-ChildItem $root, $oldRoot -Directory -Filter "main*" -ErrorAction SilentlyContinue | ForEach-Object {
     git -C $repo worktree remove --force $_.FullName 2>&1 | Out-Null
     Remove-Item -Recurse -Force $_.FullName -ErrorAction SilentlyContinue
 }
@@ -132,7 +134,7 @@ if ($busy) {
 # ── 4. a fix ticket per new failing test ────────────────────────────────────────────────────────────────────
 $filed = @()
 if (-not $NoTickets -and $failing.Count -gt 0) {
-    $open = (tickets ticket list --repo GridGame.Unity --status open --format csv 2>$null) -join "`n"
+    $open = (tickets ticket list --repo Convergence.Game --status open --format csv 2>$null) -join "`n"
     foreach ($f in $failing | Select-Object -First 25) {
         $short = ($f.Name -split '\.')[-1]
         if ($open -match [regex]::Escape($short)) { continue }

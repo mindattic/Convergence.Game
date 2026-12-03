@@ -210,7 +210,7 @@ def main():
     print("screenshot:", png)
     if not a.no_show:
         subprocess.run(["powershell", "-NoProfile", "-File", r"D:\Projects\MindAttic\mindattic-agent-standard\preview.ps1",
-                        "-Title", f"Scenario: {name}", "-Repo", "GridGame.Unity", "-File", png])
+                        "-Title", f"Scenario: {name}", "-Repo", "Convergence.Game", "-File", png])
 
 
 if __name__ == "__main__":

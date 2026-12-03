@@ -1,7 +1,7 @@
 """Files a fix ticket for each owner walkthrough note saved by the in-game Note button (GG-T1939).
 
 The game (Developer options on) saves persistentDataPath/feedback/<timestamp>/{shot.png,note.json}. For each folder not yet
-imported this files `tickets ticket new --repo GridGame.Unity --type fix`, copies the screenshot into the ticket's attachments,
+imported this files `tickets ticket new --repo Convergence.Game --type fix`, copies the screenshot into the ticket's attachments,
 adds a note with the screenshot and the note.json details, approves it, links it part-of GG-T1937 and writes
 <folder>/imported.txt (the ticket id) so the note is never filed twice.
 
@@ -16,7 +16,7 @@ From an Android device (package com.mindattic.convergence):
 import argparse, json, os, shutil, subprocess, sys
 
 PARENT = "GG-T1937"
-REPO = "GridGame.Unity"
+REPO = "Convergence.Game"
 ATTACH_ROOT = r"D:\Projects\MindAttic\MindAttic.Tickets\data\attachments"
 # The Windows player's data folder follows productName; GridGame is the name before Convergence (GG-T2248).
 _LOCALLOW = os.path.join(os.path.expanduser("~"), "AppData", "LocalLow", "MindAttic")

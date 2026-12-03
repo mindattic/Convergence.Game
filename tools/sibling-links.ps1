@@ -2,8 +2,8 @@
 # them. Packages/manifest.json pulls com.mindattic.media.capture/telemetry via "file:../../<Repo>/..."
 # paths, two levels above the project root. In the main checkout that lands on the real sibling
 # repo (<WorkspaceRoot>\<Repo>). In a per-ticket worktree
-# (<WorkspaceRoot>.worktrees\GridGame.Unity\<Ticket>\...) the same climb instead lands on
-# <WorkspaceRoot>.worktrees\GridGame.Unity\<Repo>, which has no repo of its own unless something
+# (<WorkspaceRoot>.worktrees\Convergence.Game\<Ticket>\...) the same climb instead lands on
+# <WorkspaceRoot>.worktrees\Convergence.Game\<Repo>, which has no repo of its own unless something
 # put one there -- Unity then refuses with "invalid dependencies ... cannot be found". Auto-create
 # a directory junction at that spot, pointing at the real sibling repo, so a fresh worktree builds
 # with no manual setup. Junctions (not symlinks) because creating a symlink needs
@@ -35,7 +35,7 @@ function Repair-SiblingPackageLinks([string]$ProjectRoot) {
         if (Test-Path $resolved) { continue } # already resolves - nothing to do
 
         # Walk the relative path's leading ".." segments off Packages\ to find the first missing
-        # directory: that's the sibling-repo folder itself (e.g. "...\GridGame.Unity\MindAttic.
+        # directory: that's the sibling-repo folder itself (e.g. "...\Convergence.Game\MindAttic.
         # Capture"), not the package subfolder beneath it.
         $segments = $relPath -split '[\\/]'
         $upCount = 0

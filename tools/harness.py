@@ -4267,7 +4267,8 @@ def _new_files(top, ext, skip=("saves",)):
 
 def _session_video(timeout=30.0):
     """GG-T1007: the --record session video (MindAttic.Media.Capture finalizes it after the player quits)."""
-    roots = [os.path.join(ROOT, "artifacts"), r"R:\MindAttic\Media\Capture\GridGame.Unity",
+    roots = [os.path.join(ROOT, "artifacts"), r"R:\MindAttic\Media\Capture\Convergence.Game",
+             r"R:\MindAttic\Media\Capture\GridGame.Unity",  # GG-T2399: the pre-rename session folder, kept one release
              r"R:\MindAttic\Capture\GridGame.Unity"]  # LEGACY-ROOT: old root, kept one release
     deadline = time.time() + timeout
     while True:
@@ -4294,7 +4295,7 @@ def _publish_preview():
             print("[preview] the run wrote no screenshots or video; no preview set made")
             return
         title = " ".join([cmd, *runs])
-        new = [agent, "set", "new", "--title", title, "--repo", "GridGame.Unity"]
+        new = [agent, "set", "new", "--title", title, "--repo", "Convergence.Game"]
         if PREVIEW_TICKET:
             new += ["--ticket", PREVIEW_TICKET]
         out = subprocess.run(new, capture_output=True, text=True, check=True).stdout

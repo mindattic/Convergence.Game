@@ -13,7 +13,7 @@
 #>
 $ErrorActionPreference = 'Stop'
 
-$repoDir = Split-Path $PSScriptRoot   # tools\ -> GridGame.Unity\
+$repoDir = Split-Path $PSScriptRoot   # tools\ -> Convergence.Game\
 $runBat = Join-Path $repoDir 'run.bat'
 $exe = 'C:\Apps\Convergence\Convergence.exe'
 $lnk = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Convergence.lnk'   # GG-T2269; an older GridGame.lnk is left alone

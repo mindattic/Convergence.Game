@@ -2,7 +2,7 @@
   "kit": 1,
   "consumer": "gridgame",
   "universe": "gridgame",
-  "displayName": "GridGame",
+  "displayName": "Convergence",
   "root": "../..",
   "mapper": "python tools/prose_map.py --out Data/Prose/gridgame.universe.json",
   "applier": "python tools/prose_apply.py Data/Prose/pending --content Assets/Convergence/Resources/Content --out Assets/Convergence/Resources/Content/Text",

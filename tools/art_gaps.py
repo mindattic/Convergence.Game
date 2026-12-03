@@ -314,7 +314,7 @@ def summary(rep):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Read-only art gap report (GG-T752).")
     ap.add_argument("root", nargs="?", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                    help="GridGame.Unity checkout (default: this script's repo)")
+                    help="Convergence.Game checkout (default: this script's repo)")
     ap.add_argument("--json", help="write the full JSON report here ('-' for stdout)")
     a = ap.parse_args(argv)
     rep = report(a.root)

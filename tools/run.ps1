@@ -50,7 +50,7 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 
-$repoDir  = Split-Path $PSScriptRoot   # tools\ -> GridGame.Unity\
+$repoDir  = Split-Path $PSScriptRoot   # tools\ -> Convergence.Game\
 $out      = 'C:\Apps\Convergence'
 $oldOut   = 'C:\Apps\GridGame'   # GG-T2269: the pre-rename deploy, left in place; its player is still stopped below
 $exeName  = 'Convergence.exe'

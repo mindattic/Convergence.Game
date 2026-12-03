@@ -52,7 +52,7 @@ MAPPER_VERSION = "1"
 
 UNIVERSE_RECORD = {
     "id": K.UNIVERSE,
-    "name": "GridGame",
+    "name": "Convergence",
     "tagline": "The Somnolith",
     "setting": (
         "An ancient thing hangs in the sky beside the Moon. It is not a moon: long ago it was stopped on its way in and "

@@ -15,7 +15,7 @@ Repair-SiblingPackageLinks $root
 $ver = (Select-String -Path "$root/ProjectSettings/ProjectVersion.txt" -Pattern "m_EditorVersion: (.+)").Matches[0].Groups[1].Value.Trim()
 $unity = "C:\Program Files\Unity\Hub\Editor\$ver\Editor\Unity.exe"
 if (-not (Test-Path $unity)) { throw "Unity $ver not installed at $unity" }
-# Unity's Editor window title includes the project folder's leaf name (e.g. "GridGame.Unity" in
+# Unity's Editor window title includes the project folder's leaf name (e.g. "Convergence.Game" in
 # the main checkout, or the ticket folder name in a per-ticket worktree) -- match that instead of
 # a hardcoded pre-Fleet-Rename name so this guard actually fires wherever the project lives.
 $projectName = Split-Path -Leaf $root
