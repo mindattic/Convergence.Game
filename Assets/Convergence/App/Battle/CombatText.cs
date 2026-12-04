@@ -140,7 +140,7 @@ namespace Convergence.App
                 case CombatTextKind.Weak: return new CombatTextStyle(CombatFace.Heavy, Palette.Vfx.Weak, 1.2f, 0.3f, 4f, Palette.Vfx.WeakEdge, true, CombatMotion.Pop, 0.7f, 0.35f);
                 case CombatTextKind.Resist: return new CombatTextStyle(CombatFace.Heavy, Palette.Vfx.Resist, 1f, 0f, 3f, Edge, true, CombatMotion.Arc, 0.7f, 0.3f);
                 case CombatTextKind.Combo: return new CombatTextStyle(CombatFace.Heavy, Palette.GoldLight, 1.6f, 0.6f, 5f, Palette.Vfx.ComboEdge, true, CombatMotion.Slam, 0.9f, 0.2f);
-                case CombatTextKind.Callout: return new CombatTextStyle(CombatFace.Display, Palette.GoldLight, 1.5f, 0.5f, 3f, Edge, true, CombatMotion.Pop, 1.1f, 0.35f);
+                case CombatTextKind.Callout: return new CombatTextStyle(CombatFace.Heavy, Palette.GoldLight, 1.5f, 0.5f, 4f, Edge, true, CombatMotion.Pop, 1.1f, 0.35f);
                 default: return new CombatTextStyle(CombatFace.Heavy, Palette.Text, 1f, 0.2f, 2f, Edge, true, CombatMotion.Rise, 0.8f, 0.3f);
             }
         }
