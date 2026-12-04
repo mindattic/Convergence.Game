@@ -53,5 +53,27 @@ namespace Convergence.App
             }
             if (replaceCurrent) app.Router.Replace(next); else app.Router.Push(next);
         }
+
+        /// <summary>GG-T1711 (BIBLE 28.9): an overworld battle drawn from the library (ambush, hunt, game animals, waystone
+        /// guardian, Wild boss, defence) at the Difficulty level offset. <paramref name="input"/> is
+        /// <see cref="LibraryBattles.Input"/> with where the battle fired filled in; null builds it from the save alone.
+        /// Story kinds go to <see cref="Launch"/> with their authored stage. False (with a toast) when the library has no
+        /// battle of that kind.</summary>
+        public static bool LaunchLibrary(Convergence.Core.World.BattleKind kind, string regionId, bool replaceCurrent,
+            Convergence.Core.World.DifficultyInput? input = null)
+        {
+            var app = GameApp.I;
+            if (app.Save == null || !LibraryBattles.IsLibraryKind(kind)) return false;
+            if (!RestedGate.Check(() => LaunchLibrary(kind, regionId, replaceCurrent, input))) return false;
+            var ask = input ?? LibraryBattles.Input(app.Content, app.Save, kind, regionId);
+            ask.Kind = kind;
+            var stage = LibraryBattles.Prepare(app.Content, app.Save, regionId, ask, LibraryBattles.SeedFor(app.Save, regionId));
+            if (stage == null) { app.Toast("No battle waits here yet."); app.Audio.Sfx("ui.error"); return false; }
+            RestedGate.Spend();
+            app.Persist();
+            GameScreen next = new BattleScreen(stage.Id);
+            if (replaceCurrent) app.Router.Replace(next); else app.Router.Push(next);
+            return true;
+        }
     }
 }
