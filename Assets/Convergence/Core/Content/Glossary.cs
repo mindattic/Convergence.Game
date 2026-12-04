@@ -112,6 +112,25 @@ namespace Convergence.Core.Content
             return sb.ToString();
         }
 
+        /// <summary>
+        /// GG-T2417: <paramref name="text"/> with at most <paramref name="max"/> of its terms still bracketed (so still
+        /// tap tooltips): the first ones not already in <paramref name="seen"/> (which records them). Every other term reads
+        /// as plain text, so a list of descriptions links each word once instead of reading as a wall of links.
+        /// </summary>
+        public static string LimitTerms(string text, ISet<string> seen, int max = 1)
+        {
+            if (!HasTerms(text)) return text ?? "";
+            var sb = new StringBuilder();
+            int kept = 0;
+            foreach (var r in Parse(text))
+            {
+                bool link = r.IsTerm && kept < max && (seen == null || seen.Add(r.Text));
+                if (link) kept++;
+                sb.Append(link ? r.ToString() : r.Text);
+            }
+            return sb.ToString();
+        }
+
         private static readonly Regex Tag = new Regex(@"<(/?)([a-zA-Z]+)(=[^>]*)?>");
 
         /// <summary>

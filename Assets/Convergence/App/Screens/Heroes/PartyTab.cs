@@ -19,7 +19,9 @@ namespace Convergence.App
 
         public override void BuildBody(VisualElement body)
         {
-            var list = Ui.ListPanel(body, $"Active party {S.Party.Count}/{Progression.MaxPartySize}", "party-list");
+            var list = Ui.ListPanel(body, $"Active party {S.Party.Count}/{Progression.MaxPartySize}", out var scroll, "party-list");
+            Ui.TopAligned(scroll); // GG-T2417: cards from the top at their own pitch, never capped into the next card
+            linked = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach (var h in S.Party.Select(S.Hero).Where(h => h != null)) HeroCard(list, h, true);
             var reserve = S.Roster.Where(h => !S.Party.Contains(h.ClassId)).OrderBy(h => h.ClassId).ToList();
             if (reserve.Count > 0)
@@ -29,6 +31,10 @@ namespace Convergence.App
             }
             BondsUi.PairLines(C, S, list);
         }
+
+        /// <summary>Glossary terms already linked on this build of the tab (GG-T2417): each card links its first new term
+        /// only, so the descriptions don't read as a wall of links.</summary>
+        private HashSet<string> linked;
 
         private void HeroCard(VisualElement list, HeroSave h, bool active)
         {
@@ -44,7 +50,7 @@ namespace Convergence.App
             Ui.Caption($"Lv {u.Level}", lv);
             Ui.Margin(lv, right: Space.S24);
             Ui.Caption($"HP {u.MaxHp}", RowIcon.Line("stat-hp", facts));
-            GlossaryText.Create(C.Class(h.ClassId).Card ?? "", "kit-text dim", col);
+            GlossaryText.Create(Glossary.LimitTerms(C.Class(h.ClassId).Card, linked), "kit-text dim", col);
             if (active) PartyBoards.Row(C, S, h, col); // GG-T1891: the bar and a tap-through to the board, in place of the mini boards
             card.AddToClassList("card-tap");
             Ui.Tappable(card, () => Done(Party.Toggle(S, h.ClassId)), "ui.confirm", confirmTap: true);

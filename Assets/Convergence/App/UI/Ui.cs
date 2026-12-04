@@ -469,7 +469,7 @@ namespace Convergence.App
         /// grid (row-wrap content, e.g. the Bestiary) opts out and drops the fill class, so its cells never stretch.</summary>
         private static void FillViewport(ScrollView s)
         {
-            if (s.ClassListContains("list--empty")) { s.RemoveFromClassList("list--fill"); s.contentContainer.style.minHeight = StyleKeyword.Null; return; }
+            if (s.ClassListContains("list--empty") || s.ClassListContains(ListTopClass)) { s.RemoveFromClassList("list--fill"); s.contentContainer.style.minHeight = StyleKeyword.Null; return; }
             float h = s.contentViewport.layout.height;
             if (float.IsNaN(h) || h <= 0f) return;
             bool column = s.contentContainer.resolvedStyle.flexDirection == FlexDirection.Column;
@@ -488,6 +488,20 @@ namespace Convergence.App
                 rowsOnly ? new StyleEnum<Justify>(Justify.SpaceEvenly)
                 : anyRow && !empty ? new StyleEnum<Justify>(Justify.SpaceBetween)
                 : new StyleEnum<Justify>(StyleKeyword.Null);
+        }
+
+        /// <summary>Class of a list that opts out of <see cref="FillViewport"/> (<see cref="TopAligned"/>).</summary>
+        public const string ListTopClass = "list--top";
+
+        /// <summary>GG-T2417: a list of tall tappable cards (the Party tab) keeps its cards at the card's own 24-px pitch from
+        /// the top: no spare-height spreading (a dead band under the title) and no row cap (.list--fill caps a pressable
+        /// at --row-fill-max, which clipped a card's last row into the next card).</summary>
+        public static void TopAligned(ScrollView s)
+        {
+            s.AddToClassList(ListTopClass);
+            s.RemoveFromClassList("list--fill");
+            s.contentContainer.style.minHeight = StyleKeyword.Null;
+            s.contentContainer.style.justifyContent = StyleKeyword.Null;
         }
 
         private static bool IsFillRow(VisualElement e) =>
