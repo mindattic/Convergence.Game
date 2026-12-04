@@ -33,6 +33,8 @@ namespace Convergence.Core.Content
         public int Width, Height;
         /// <summary>Scroll tile size in pixels (the art is cut into Tiles x Tiles pieces).</summary>
         public int Tiles;
+        /// <summary>GG-T1725: where the region's name is lettered across the land, in art pixels; null is the art's centre.</summary>
+        public WorldPoint NameAt;
         public List<NodeDef> Nodes = new List<NodeDef>();
         public List<EdgeDef> Edges = new List<EdgeDef>();
         public List<RoadsignDef> Roadsigns = new List<RoadsignDef>();
@@ -65,6 +67,9 @@ namespace Convergence.Core.Content
     public sealed class EdgeDef
     {
         public string A, B;
+        /// <summary>GG-T1725: the road's lore name, lettered along it on the map once it is open ("The Drovers' Way"); null is
+        /// an unnamed road.</summary>
+        public string Name;
         /// <summary>The road from A to B, first point at A and last at B; empty is a straight line.</summary>
         public List<WorldPoint> Points = new List<WorldPoint>();
         /// <summary>Travel length in art pixels; 0 means the polyline's own length (<see cref="WorldContent.LengthOf"/>).</summary>

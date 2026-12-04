@@ -6,6 +6,10 @@
    "Width": 1600,
    "Height": 901,
    "Tiles": 4,
+   "NameAt": {
+    "X": 820,
+    "Y": 330
+   },
    "Nodes": [
     {
      "Id": "vault",
@@ -114,6 +118,7 @@
     {
      "A": "vault",
      "B": "ward-stone",
+     "Name": "The Sleeper's Path",
      "Points": [
       {
        "X": 142,
@@ -317,6 +322,7 @@
     {
      "A": "vault",
      "B": "tithe-bridge",
+     "Name": "Tithe Lane",
      "Points": [
       {
        "X": 142,
@@ -687,6 +693,7 @@
     {
      "A": "tithe",
      "B": "moors-1",
+     "Name": "The Low Road",
      "Points": [
       {
        "X": 410,
@@ -1010,6 +1017,7 @@
     {
      "A": "moors-1",
      "B": "drovers-rest",
+     "Name": "The Drovers' Way",
      "Points": [
       {
        "X": 630,
@@ -1555,6 +1563,7 @@
     {
      "A": "shepherds-stone",
      "B": "moors-2",
+     "Name": "Shepherd's Track",
      "Points": [
       {
        "X": 887,
@@ -2253,6 +2262,7 @@
     {
      "A": "moors-2",
      "B": "moors-3",
+     "Name": "The Captain's Road",
      "Points": [
       {
        "X": 1166,
@@ -2622,6 +2632,7 @@
     {
      "A": "moors-3",
      "B": "pilgrim-stone",
+     "Name": "The Pilgrim Way",
      "Points": [
       {
        "X": 1454,

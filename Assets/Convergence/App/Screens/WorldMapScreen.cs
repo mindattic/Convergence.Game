@@ -64,6 +64,8 @@ namespace Convergence.App
             BuildTiles(map, region);
             sky.AddClouds(map, whole);
             BuildHaze(map, region);
+            // GG-T1725: the region's and the open roads' lore names, lettered on the land (under the hour's grade).
+            WorldMapLabels.AddLand(map, region, App.Content, App.Save);
             // GG-T1722: the open roads and the you-are-here pin, at a constant screen width and size.
             BuildNodes(map, region);
             // GG-T1731: the location card floats over the map's right side; tapping a node fills it, Close empties it.
@@ -82,6 +84,8 @@ namespace Convergence.App
             ObjectiveLine.Add(hud, o => ShowObjective(view, o));
             if (region.TryNode(focus) is NodeDef target) Focus(view, target);
             sky.AddGrade(map, whole);
+            // GG-T1725: name plates, roadsigns and waystone glints, over the grade so they stay legible at night.
+            WorldMapLabels.AddMarks(map, region, App.Content, App.Save, App.Settings.ReduceMotion);
             var w = App.Save?.World;
             sky.Show(w != null ? WorldSaveAdapter.Clock(w) : new Convergence.Core.World.WorldClock(), w?.WildSeed ?? 0, region.Id);
             // The ground beyond the art wears the hour's grade too, so the graded art meets it without a seam.
