@@ -26,6 +26,8 @@ namespace Convergence.App
         private static Texture2D hazeRamp;
 
         private readonly string regionId;
+        /// <summary>GG-T2078: a node whose card opens, centred, as the map comes up (the objective line's target).</summary>
+        private readonly string focus;
         private VisualElement map;
         private VisualElement card;
         private RegionDef region;
@@ -35,8 +37,8 @@ namespace Convergence.App
         private WorldMapSky sky;
 
         /// <summary><paramref name="regionId"/> null shows the caravan's region (<c>SaveData.World.RegionId</c>), else
-        /// the first region in world.json.</summary>
-        public WorldMapScreen(string regionId = null) { this.regionId = regionId; }
+        /// the first region in world.json. <paramref name="focus"/> names a node to centre with its card open (GG-T2078).</summary>
+        public WorldMapScreen(string regionId = null, string focus = null) { this.regionId = regionId; this.focus = focus; }
 
         protected override void Build(VisualElement root)
         {
@@ -71,6 +73,14 @@ namespace Convergence.App
             card.style.width = Length.Percent(46);
             card.style.maxWidth = 560;
             col.Add(card);
+            // GG-T2078: the objective line floats over the map's top-left; a tap shows its target here.
+            var hud = new VisualElement { name = "worldmap-objective", pickingMode = PickingMode.Ignore };
+            hud.style.position = Position.Absolute;
+            hud.style.left = Space.S16; hud.style.top = Space.S16;
+            hud.style.maxWidth = Length.Percent(46);
+            stage.Add(hud);
+            ObjectiveLine.Add(hud, o => ShowObjective(view, o));
+            if (region.TryNode(focus) is NodeDef target) Focus(view, target);
             sky.AddGrade(map, whole);
             var w = App.Save?.World;
             sky.Show(w != null ? WorldSaveAdapter.Clock(w) : new Convergence.Core.World.WorldClock(), w?.WildSeed ?? 0, region.Id);
@@ -260,6 +270,33 @@ namespace Convergence.App
             var enter = RowIcon.IconButton("Enter", RowKind.Enter, () => StageLauncher.Launch(stageId, false), "btn--primary", foot);
             enter.name = "worldmap-card-enter";
             Ui.SetEnabled(enter, can);
+        }
+
+        /// <summary>GG-T2078: the objective's node on this map gets its card and is centred; one elsewhere opens its own map.</summary>
+        private void ShowObjective(PanZoomView view, Objective o)
+        {
+            if (o?.NodeId != null && (o.RegionId == null || string.Equals(o.RegionId, region?.Id, StringComparison.OrdinalIgnoreCase))
+                && region?.TryNode(o.NodeId) is NodeDef n)
+                Focus(view, n);
+            else if (o?.NodeId != null) App.Router.Push(new WorldMapScreen(o.RegionId, o.NodeId));
+            else ObjectiveLine.ShowTarget(o);
+        }
+
+        /// <summary>Opens <paramref name="n"/>'s card and pans it to the viewport's centre once the map has laid it out.</summary>
+        private void Focus(PanZoomView view, NodeDef n)
+        {
+            ShowCard(n);
+            var hit = map?.Q("worldmap-node-" + n.Id);
+            if (hit == null) return;
+            if (!float.IsNaN(hit.layout.width) && hit.layout.width > 0f) { view.CenterOn(hit); return; }
+            EventCallback<GeometryChangedEvent> once = null;
+            once = _ =>
+            {
+                if (float.IsNaN(hit.layout.width) || hit.layout.width <= 0f) return;
+                hit.UnregisterCallback(once);
+                view.CenterOn(hit);
+            };
+            hit.RegisterCallback(once);
         }
 
         private void CloseCard()

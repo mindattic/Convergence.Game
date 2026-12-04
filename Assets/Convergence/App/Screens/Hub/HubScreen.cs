@@ -94,6 +94,7 @@ namespace Convergence.App
                 rest.style.marginLeft = Space.S16;
             }
             if (inn != null && !inn.Open && !string.IsNullOrEmpty(inn.Hint)) Ui.Note(inn.Hint, banner).name = "locked-inn";
+            ObjectiveLine.Add(col); // GG-T2078: the one thing to do next; a tap shows it on the map
 
             // The NEXT card anchors to the bottom of the body, so its one filled Fight button sits in the thumb zone above
             // the tiles and nav (DESIGN_SYSTEM §5); a short screen scrolls instead of clipping.

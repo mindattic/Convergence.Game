@@ -1,0 +1,41 @@
+using System;
+using Convergence.Meta;
+using UnityEngine.UIElements;
+
+namespace Convergence.App
+{
+    /// <summary>
+    /// GG-T2078: the always-visible objective line (<see cref="Objectives.Current"/>) on the map HUD and the hub: one short
+    /// window, "Objective" over the thing to do next. A tap shows its target: the world map with the target node's card
+    /// open, else the quest journal for a quest with no place on the map.
+    /// </summary>
+    public static class ObjectiveLine
+    {
+        public const string Name = "objective-line";
+
+        /// <summary>Adds the line for the save's current objective to <paramref name="parent"/>; nothing when there is none.
+        /// <paramref name="onTap"/> overrides the tap (the map HUD shows the target in place).</summary>
+        public static VisualElement Add(VisualElement parent, Action<Objective> onTap = null)
+        {
+            var app = GameApp.I;
+            var o = Objectives.Current(app?.Content, app?.Save);
+            if (o == null || string.IsNullOrEmpty(o.Text)) return null;
+            var line = Ui.Window(null, parent);
+            line.name = Name;
+            line.style.flexShrink = 0;
+            Ui.Caption("Objective", line, "gold").name = "objective-label";
+            Ui.Para(o.Text, line).name = "objective-text";
+            Ui.Tappable(line, () => (onTap ?? ShowTarget)(o), "ui.select");
+            return line;
+        }
+
+        /// <summary>The world map at the target node, card open; a quest with no node opens the journal instead.</summary>
+        public static void ShowTarget(Objective o)
+        {
+            var app = GameApp.I;
+            if (o == null || app == null) return;
+            if (o.NodeId == null && o.QuestId != null) { app.Router.PushOrReturn(new QuestScreen()); return; }
+            app.Router.PushOrReturn(new WorldMapScreen(o.RegionId, o.NodeId));
+        }
+    }
+}

@@ -247,6 +247,14 @@ namespace Convergence.App.Dev
                 s.World.CarriedMana = Math.Max(0, def.CarriedOrbs ?? 0) * BattleConfig.ManaPointsPerOrb;
             }
             else TravelRules.MakeCamp(s);
+            if (!string.IsNullOrWhiteSpace(def.Onboarding))
+            {
+                if (!Enum.TryParse(def.Onboarding.Trim(), true, out OnboardingStep step) || !Enum.IsDefined(typeof(OnboardingStep), step))
+                    throw new ArgumentException($"onboarding: unknown step '{def.Onboarding}'");
+                s.Onboarding ??= new OnboardingSave();
+                s.Onboarding.Step = step; // GG-T2078: mid-prologue, so Camp's objective line shows that step's
+                s.Onboarding.Drill = 0;
+            }
             return result;
         }
 

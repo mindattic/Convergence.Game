@@ -47,6 +47,9 @@ namespace Convergence.App.Dev
         /// <summary>GG-T2129: a state the target screen opens on once it is up, with no taps: "abilities:consumables", "info",
         /// "abilities:spells/fire" (see <see cref="ScenarioOpen"/> and <see cref="ScenarioLander.Openers"/>).</summary>
         public string Open;
+        /// <summary>GG-T2078: an <see cref="Convergence.Meta.OnboardingStep"/> name ("Shop", "Bridge") the save stands at
+        /// instead of a finished onboarding, so Camp shows that prologue step's objective line.</summary>
+        public string Onboarding;
 
         public static ScenarioDef Parse(string json) =>
             JsonConvert.DeserializeObject<ScenarioDef>(json) ?? new ScenarioDef();
