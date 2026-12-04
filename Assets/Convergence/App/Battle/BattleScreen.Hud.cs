@@ -42,12 +42,14 @@ namespace Convergence.App
         /// <summary>GG-T2158: the action row is one live tap target tall (<see cref="Kit.Row"/>, 48 dp / 44 pt on this screen); the
         /// description panel, which stretches to the bottom, gives the height. The board's tiles do not change.</summary>
         private static float BarHeight => Kit.Row;
-        /// <summary>GG-T2143: the top bar hugs its content, never less than 110 px: the title line (the type size, which grows on a
-        /// narrow phone, GG-T2114) over the boss gauge (boss waves, GG-T1952), then the turn strip (GG-T1943). The board and the rows
-        /// under it move down by what it grows; the description panel, which stretches to the bottom, gives the height.</summary>
-        private static float TopBarHeight => Mathf.Max(110f, Mathf.Ceil(TitleLineHeight + Size.Bar + Space.S8 + Space.S8 + Space.S8 + Size.IconS));
+        /// <summary>GG-T2402 (owner): the top bar is one header row (R1) whose three boxes, the hamburger, the stage line and the
+        /// gold, are exactly this tall and share one vertical centre: one live tap target (<see cref="Kit.Row"/>, the hamburger's
+        /// own height), or the title line (the type size, which grows on a narrow phone, GG-T2114) over the boss gauge (boss waves,
+        /// GG-T1952) if that is ever taller. The GG-T1943 turn strip under it is gone. The board and the rows under it move down by
+        /// what it grows; the description panel, which stretches to the bottom, gives the height.</summary>
+        private static float TopBarHeight => Mathf.Max(Kit.Row, Mathf.Ceil(TitleLineHeight + Size.Bar + Space.S4 + Space.S4 + Space.S8 + Space.S8));
         /// <summary>GG-T2166: one title line as the text actually lays out (the type size plus its glyph padding, not 1.25x), so the
-        /// boss name, its HP bar and the turn strip each own a band and the board's top edge never lands on the turn label.</summary>
+        /// boss name and its HP bar each own a band and the board's top edge never lands on the title.</summary>
         private static float TitleLineHeight => TypeScale.Base * 1.6f;
         private static float BannerTop => BoardTop + Space.S8;
         /// <summary>One announcement line's height; the billboard stacks up to <see cref="BillboardMaxLines"/> of them.</summary>
@@ -89,36 +91,42 @@ namespace Convergence.App
             var bar = Ui.El("row", root);
             bar.style.position = Position.Absolute;
             bar.style.left = Fit.Edge; bar.style.right = Fit.Edge; bar.style.top = TopBarTop; bar.style.height = TopBarHeight;
-            // GG-T2158: the pause button's hit area is a full tap target, centred on the bar and overhanging it, so the drawn bar
-            // keeps its height; a tap on the margin around the icon opens the menu too.
+            bar.style.alignItems = Align.Center;
+            // GG-T2158: the pause button's hit area is a full tap target; a tap on the margin around the icon opens the menu too.
+            // GG-T2402: the button is the bar's height, so it, the stage line and the gold line up edge for edge.
             menuHit = Ui.El("col center", bar);
             menuHit.name = "menu-hit";
-            menuHit.style.alignSelf = Align.Center;
-            menuHit.style.width = menuHit.style.height = Kit.Row;
+            menuHit.style.width = menuHit.style.height = TopBarHeight;
             menuHit.RegisterCallback<ClickEvent>(e => { if (e.target == menuHit) OpenMenu(); });
-            RowIcon.HamburgerButton(OpenMenu, menuHit); // GG-T754: icon-only pause
+            RowIcon.HamburgerButton(OpenMenu, menuHit).style.height = TopBarHeight; // GG-T754: icon-only pause
             // §9.0 row 1: the stage name and "Wave n/m" small on one line between the hamburger and the gold; the name
-            // shrinks to the floor, then scrolls (GG-T1143), the wave never does.
-            // GG-T1943: under that line, in the same row, the turn strip (BuildTurnStrip), so it costs the board no height.
+            // shrinks to the floor, then scrolls (GG-T1143), the wave never does. GG-T2402: the line is drawn at full text colour,
+            // and the GG-T1943 turn strip under it is gone (owner: greyed-out heroes and the timeline's YOU slot already say it).
             var col = Ui.El("col grow", bar);
+            col.name = "stage-line";
             col.style.alignItems = Align.Stretch; col.style.justifyContent = Justify.Center;
-            col.style.minWidth = Space.S0; col.style.flexShrink = 0;
+            col.style.minWidth = Space.S0; col.style.flexShrink = 1;
             col.style.marginLeft = col.style.marginRight = Space.S16;
+            HeaderBox(col);
             var mid = Ui.El("row", col);
             mid.style.alignItems = Align.Center; mid.style.justifyContent = Justify.Center;
             mid.style.minWidth = Space.S0;
             stageName = Ui.Marquee(Ui.Text(State.Stage.Name, "small shadow", mid), grow: false);
+            stageName.style.color = Palette.Text;
             stageName.style.flexShrink = 1; stageName.style.minWidth = Space.S0; stageName.style.unityTextAlign = TextAnchor.MiddleCenter;
-            // GG-T1951 (§9.0): the goal ("Defeat every foe", or what ends a scripted fight) takes turns with the stage name on
-            // the same line, so it costs the bar no third line. A plain swap, nothing slides.
+            // GG-T1951 (§9.0): a stage's own goal (what ends a scripted fight, or the Crucible's) takes turns with the stage name
+            // on the same line, so it costs the bar no third line. A plain swap, nothing slides. GG-T2402 (owner): the default
+            // goal, "Defeat every foe", is every fight's goal, so it is never shown.
             stageLineShowsGoal = false;
-            stageName.schedule.Execute(SwapStageLine).Every(StageLineSwapMs).StartingIn(StageLineSwapMs);
+            if (HasOwnGoal) stageName.schedule.Execute(SwapStageLine).Every(StageLineSwapMs).StartingIn(StageLineSwapMs);
             var sep = Ui.Text("·", "small shadow", mid);
             sep.style.flexShrink = 0; sep.style.marginLeft = sep.style.marginRight = Space.S8;
+            sep.style.color = Palette.Text;
             // Full-colour, not .dim: the LivingBackdrop's drifting shards pass behind the top bar, and dim grey "1/5"
             // vanished against a pale shard so the label read as just "Wave" (GG-T666).
             waveLabel = Ui.Text("", "small shadow", mid);
             waveLabel.style.flexShrink = 0;
+            waveLabel.style.color = Palette.Text;
             // GG-T1952 (§9.0): during a boss wave the stage name gives way to the boss's name over a thin HP bar, so the boss
             // costs no row of its own.
             bossBox = Ui.El("col", mid);
@@ -134,112 +142,41 @@ namespace Convergence.App
             gauge.style.height = Size.Bar + Space.S4; gauge.style.marginTop = Space.S4; gauge.style.flexShrink = 0;
             bossHpFill = Ui.El("gauge-fill", gauge);
             bossBarId = -1;
-            coinLabel = Ui.Text("", "h2 gold shadow", bar);
-            coinLabel.style.width = Fit.W(17f); coinLabel.style.unityTextAlign = TextAnchor.MiddleRight;
-            coinLabel.style.backgroundColor = Palette.Shade; coinLabel.style.borderTopLeftRadius = coinLabel.style.borderTopRightRadius = coinLabel.style.borderBottomLeftRadius = coinLabel.style.borderBottomRightRadius = Space.S8; // GG-T2149: pale backdrop shards pass behind the top bar
-            BuildTurnStrip(col);
+            // GG-T2402 (R1): gold top-right in the header's own currency style (Ui.Currencies): the coin icon, then the count with
+            // thousands separators. It counts the purse plus this battle's drops, so it is built here, not from the save. Its box
+            // matches the stage line's (owner: the hamburger, the gold and the stage line share one height).
+            var currencies = Ui.El("header-currencies", bar);
+            currencies.name = "header-currencies";
+            HeaderBox(currencies);
+            var goldIcon = RowIcon.SetIcon("cur-gold", "header-gold-icon");
+            goldIcon.name = "header-gold-icon";
+            goldIcon.style.width = goldIcon.style.height = Size.IconInline;
+            currencies.Add(goldIcon);
+            coinLabel = Ui.Text("", "header-gold shadow", currencies);
+            coinLabel.name = "header-gold";
         }
 
         private string GoalText => InCrucible ? "Last as many waves as you can" : State.Stage.GoalText();
+
+        /// <summary>GG-T2402 (owner): whether this fight's goal is its own (a scripted withdrawal, the Crucible); the default,
+        /// "Defeat every foe", is never shown on the stage line or the first wave's billboard.</summary>
+        private bool HasOwnGoal => InCrucible || State.Stage.Withdraw != null;
+
+        /// <summary>GG-T2402: one of the top bar's boxes (the stage line, the gold): the bar's exact height, centred on it, on the
+        /// shade plate that keeps its text readable over the drifting backdrop shards (GG-T2149).</summary>
+        private static void HeaderBox(VisualElement box)
+        {
+            box.style.height = TopBarHeight;
+            box.style.backgroundColor = Palette.Shade;
+            Ui.Pad(box, Space.S16, Space.S0, Space.S16, Space.S0);
+            box.style.borderTopLeftRadius = box.style.borderTopRightRadius = box.style.borderBottomLeftRadius = box.style.borderBottomRightRadius = Radius.R8;
+        }
 
         private void SwapStageLine()
         {
             if (State == null) return;
             stageLineShowsGoal = !stageLineShowsGoal && !ended;
             stageName.text = stageLineShowsGoal ? GoalText : State.Stage.Name;
-        }
-
-        /// <summary>The turn strip (GG-T1943, UX review §1.4 #2): whose turn it is and the heroes who can still act.</summary>
-        private VisualElement turnStrip, turnHeroes;
-        private Label turnState;
-        /// <summary>GG-T2357: what the strip last drew (state line and unit ids), compared each beat in place of a built key.</summary>
-        private string turnStripState;
-        private readonly List<int> turnStripIds = new List<int>();
-        private bool turnStripDrawn;
-
-        /// <summary>GG-T1943 (§9.0 row 1): one line under the stage name, on its own dark plate: YOUR TURN, CLOCK RUNNING, ENEMY
-        /// TURN or TOO LITTLE TIME, then a thumbnail for each hero who can still act (thumbnails, so no name is ever cut).
-        /// It polls the state on a short beat and redraws only when what it says changes; nothing on it moves.</summary>
-        private void BuildTurnStrip(VisualElement parent)
-        {
-            turnStrip = Ui.El("row", parent);
-            turnStrip.name = "turn-strip";
-            turnStrip.pickingMode = PickingMode.Ignore;
-            turnStrip.style.alignSelf = Align.Center;
-            turnStrip.style.height = Size.IconS;
-            turnStrip.style.marginTop = Space.S8; turnStrip.style.flexShrink = 0;
-            turnStrip.style.backgroundColor = Palette.Ink.WithA(0.6f);
-            Ui.Pad(turnStrip, Space.S16, Space.S0, Space.S16, Space.S0);
-            turnStrip.style.borderTopLeftRadius = turnStrip.style.borderTopRightRadius =
-                turnStrip.style.borderBottomLeftRadius = turnStrip.style.borderBottomRightRadius = Space.S8;
-            turnState = Ui.Text("", "small shadow", turnStrip);
-            turnState.name = "turn-state";
-            turnState.pickingMode = PickingMode.Ignore;
-            turnState.style.flexShrink = 1; turnState.style.minWidth = Space.S0;
-            turnHeroes = Ui.El("row", turnStrip);
-            turnHeroes.name = "turn-heroes";
-            turnHeroes.pickingMode = PickingMode.Ignore;
-            turnStripDrawn = false;
-            turnStrip.schedule.Execute(SyncTurnStrip).Every(100);
-            SyncTurnStrip();
-        }
-
-        /// <summary>GG-T1943: fills the turn strip from the state. The rules are the state's own (TurnRules via BattleEngine);
-        /// the clock runs while a hero is held, or while a hero-timeline turn's own seconds tick (TickHeroTurn), never untimed.</summary>
-        private void SyncTurnStrip()
-        {
-            if (turnStrip == null || State == null) return;
-            string state;
-            Color color;
-            Unit actor = null;
-            List<Unit> heroes = null;
-            if (playing && actingEntry >= 0)
-                foreach (var e in State.Timeline)
-                    if (e.Id == actingEntry) { actor = State.UnitById(e.OwnerId); break; }
-            if (ended || State.IsOver) { state = null; color = Palette.Text; }
-            else if (actor != null && !actor.IsHero) { state = "ENEMY TURN"; color = Palette.Bad; }
-            else if (!playing && BattleEngine.TooLittleTime(State)) { state = "TOO LITTLE TIME · tap GUARD"; color = Palette.Bad; actor = null; }
-            else
-            {
-                bool clock = !Untimed && (dragging || heroTurnHero >= 0);
-                state = clock ? "CLOCK RUNNING" : "YOUR TURN";
-                color = clock ? Palette.Warn : Palette.Good;
-                actor = null;
-                heroes = BattleEngine.HeroesLeftToAct(State);
-            }
-            if (state == null) actor = null;
-            if (turnStripDrawn && state == turnStripState && SameTurnUnits(actor, heroes)) return;
-            turnStripDrawn = true;
-            turnStripState = state;
-            turnStripIds.Clear();
-            if (actor != null) turnStripIds.Add(actor.Id);
-            if (heroes != null) foreach (var u in heroes) turnStripIds.Add(u.Id);
-            turnStrip.style.display = state == null ? DisplayStyle.None : DisplayStyle.Flex;
-            turnState.text = state ?? "";
-            turnState.style.color = color;
-            turnHeroes.Clear();
-            if (actor != null) AddTurnThumb(actor);
-            if (heroes != null) foreach (var u in heroes) AddTurnThumb(u);
-        }
-
-        /// <summary>GG-T2357: whether the strip already shows exactly these units, in order, without building a key.</summary>
-        private bool SameTurnUnits(Unit actor, List<Unit> heroes)
-        {
-            int n = (actor != null ? 1 : 0) + (heroes?.Count ?? 0);
-            if (n != turnStripIds.Count) return false;
-            int i = 0;
-            if (actor != null && turnStripIds[i++] != actor.Id) return false;
-            if (heroes != null) foreach (var u in heroes) if (turnStripIds[i++] != u.Id) return false;
-            return true;
-        }
-
-        private void AddTurnThumb(Unit u)
-        {
-            var t = Ui.Thumb(u.Def.Id, turnHeroes, Size.IconS);
-            t.name = "turn-unit-" + u.Id;
-            t.pickingMode = PickingMode.Ignore;
-            t.style.marginLeft = Space.S8;
-            t.style.borderTopLeftRadius = t.style.borderTopRightRadius = t.style.borderBottomLeftRadius = t.style.borderBottomRightRadius = Space.S8;
         }
 
         /// <summary>The announcement anchor (§9.0, GG-T1824): an empty, input-free box on the board's top edge where the
@@ -272,7 +209,7 @@ namespace Convergence.App
             // tablet they don't stretch past usefulness; the board centres and the timeline spans the stage (GG-T398).
             float inset = Fit.Inset;
             LayoutAbilityBar(inset);
-            if (menuHit != null) menuHit.style.width = menuHit.style.height = Kit.Row;
+            if (menuHit != null) menuHit.style.width = menuHit.style.height = TopBarHeight;
             if (Root?.Q("description-panel") is VisualElement desc)
             {
                 desc.style.left = desc.style.right = inset + Fit.Edge;
@@ -456,7 +393,6 @@ namespace Convergence.App
             SyncTimeline(null);
             SyncBar();
             SyncPanel();
-            SyncTurnStrip();
             int wave = Math.Min(State.Wave + 1, State.Stage.Waves.Count);
             waveLabel.text = InCrucible ? $"Crucible wave {wave}" : $"Wave {wave}/{State.Stage.Waves.Count}";
             if (shownCoins < 0) SyncCoins();

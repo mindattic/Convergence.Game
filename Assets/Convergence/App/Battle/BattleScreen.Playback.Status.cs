@@ -202,7 +202,7 @@ namespace Convergence.App
         private void SyncCoins(int? value = null)
         {
             shownCoins = value ?? ((App.Save?.Gold ?? 0) + State.Results.Coins);
-            coinLabel.text = $"{shownCoins} G";
+            coinLabel.text = Ui.Gold(shownCoins); // GG-T2402: "5,000 G", as the hub header writes it
         }
 
         /// <summary>

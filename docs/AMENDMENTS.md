@@ -2019,3 +2019,17 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
   the grid and checkerboard draw as before.
 - *Why:* owner, 2026-12-04: "the board tile borders should be toggled off by default; I think it works better when the
   board looks more open rather than strictly a 6x8 grid."
+
+## 2026-12-04 — Battle header: one row, no turn strip, no default goal (owner, GG-T2402)
+
+- **Was:** the battle top bar held the stage line over a turn strip (GG-T1943: YOUR TURN / CLOCK RUNNING / ENEMY TURN /
+  TOO LITTLE TIME on a dark plate, then a thumbnail for each hero who could still act); the stage line swapped with the
+  goal, "Defeat every foe" in nearly every fight (GG-T1951); gold was a boxed "260 G" with no icon.
+- **Now:** one header row (DESIGN_SYSTEM R1): the hamburger, the stage line (stage name · Wave n/m at full text colour) and
+  the gold (coin icon, "5,000 G") are three boxes of one exact height and one vertical centre (`TopBarHeight`, one tap
+  target). The turn strip is gone; the timeline's YOU slot, window lane and NOW slot already say whose turn it is. The
+  default goal is never shown, on the stage line or the first wave's billboard; a stage with its own goal (a scripted
+  withdrawal, the Crucible) still swaps it in.
+- *Why:* owner, 2026-12-04: the turn strip is superfluous, "it's obvious who can still go because acted heroes are greyed
+  out"; "the hamburger and money and announcement box need to match each other's height perfectly"; "'Defeat every foe'
+  is the objective of pretty much every mission so it's basically redundant".

@@ -280,7 +280,7 @@ namespace Convergence.App
                 string count = foes == 0 ? null : foes == 1 ? "1 foe" : $"{foes} foes";
                 string waveOf = wv.TotalWaves > 1 ? $"Wave {wv.Wave + 1} of {wv.TotalWaves}" : null;
                 string line = waveOf != null && count != null ? $"{waveOf}: {count}" : waveOf ?? count;
-                if (wv.Wave == 0) line = line != null ? $"{line} · {GoalText}" : GoalText;
+                if (wv.Wave == 0 && HasOwnGoal) line = line != null ? $"{line} · {GoalText}" : GoalText; // GG-T2402: never the default goal
                 if (line != null) ShowBanner(line);
                 if (wv.Wave > 0 || wv.TotalWaves > 1)
                 {
