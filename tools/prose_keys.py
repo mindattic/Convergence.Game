@@ -46,6 +46,11 @@
     description   codex:<kind>/<id>                description-codex-<kind>-<id>        codex.json Key "<kind>:<id>" (GG-T936: a
                                                                                         Codex entry's body, payload "long"; OPTIONAL,
                                                                                         the entry falls back to its record's words)
+    description   place:<regionId>/<nodeId>        description-place-<regionId>-<nodeId>  world.json Regions[].Nodes[] (GG-T2137: the
+                                                                                        map's location card, payload "name" + "short";
+                                                                                        OPTIONAL, the card falls back to the node's
+                                                                                        own Name and Lore, which tools/world_map.py
+                                                                                        drafts)
 
 Stays in the game (UI and mechanics, not story): names (class, item, ability, theme, stage, quest-board labels;
 Prose holds them as entity names, the game owns the id), ability Description and Trigger.Callout (mechanical floats),
@@ -101,7 +106,30 @@ OPTIONAL_PREFIXES = ("codex:",)
 
 
 def is_optional(key: str) -> bool:
-    return key.startswith(OPTIONAL_PREFIXES)
+    return key.startswith(OPTIONAL_PREFIXES) or is_node_place_key(key)
+
+
+def node_place_key(region_id: str, node_id: str) -> str:
+    """GG-T2137: a world map node's location-card text key, 'place:<regionId>/<nodeId>' (ProseText.NodePlaceKey)."""
+    return f"place:{region_id}/{node_id}"
+
+
+def is_node_place_key(key: str) -> bool:
+    """A world node's place key (optional: the card falls back to world.json's own Name and Lore). Theme and stage
+    place keys never hold a '/'."""
+    return key.startswith("place:") and "/" in key
+
+
+def world_nodes(content: dict) -> list:
+    """(region id, node) for every world.json node with an id, in file order."""
+    world = content.get("world") if isinstance(content.get("world"), dict) else {}
+    out = []
+    for r in world.get("Regions") or []:
+        if isinstance(r, dict) and r.get("Id"):
+            for n in r.get("Nodes") or []:
+                if isinstance(n, dict) and n.get("Id"):
+                    out.append((r["Id"], n))
+    return out
 
 
 def codex_text_key(codex_key: str) -> str:
@@ -125,12 +153,12 @@ def load_content(content_dir: str = CONTENT_DIR) -> dict:
     (campaign: an empty object), so a partial fixture still loads."""
     out = {}
     for name in ("classes", "factions", "campaign", "stages", "dialogues", "quests", "glossary", "caravan",
-                 "mercenaries", "items", "armorsets", "skilltrees", "regionrules", "codex"):
+                 "mercenaries", "items", "armorsets", "skilltrees", "regionrules", "codex", "world"):
         path = os.path.join(content_dir, name + ".json")
         if os.path.isfile(path):
             out[name] = load(path)
         else:
-            out[name] = {} if name == "campaign" else []
+            out[name] = {} if name in ("campaign", "world") else []
     return out
 
 
@@ -250,6 +278,8 @@ def game_keys(content: dict) -> dict:
     for e in content.get("codex") or []:  # GG-T936: optional Codex bodies
         if isinstance(e, dict) and (e.get("Key") or "").strip():
             keys[codex_text_key(e["Key"])] = "description"
+    for rid, n in world_nodes(content):  # GG-T2137: optional location-card texts
+        keys[node_place_key(rid, n["Id"])] = "description"
     return keys
 
 

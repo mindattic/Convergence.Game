@@ -25091,6 +25091,198 @@
         "short": "The high keep, where the Captain commands the holds' soldiers from behind the last wall. Every wall the wrights raise splits the field again, and it has to be broken under fire."
       }
     },
+    "place:greenvalley/barn-bridge": {
+      "key": "place:greenvalley/barn-bridge",
+      "id": "description-place-greenvalley-barn-bridge",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6a85f013eb8801a384de61d470c09b594d74626daf767b3f949d018775847410",
+      "about": [
+        "place-greenvalley"
+      ],
+      "speakers": [],
+      "payload": {
+        "name": "The Barn Bridge",
+        "short": "A narrow footbridge of laid stone where the river runs straight and shallow under the barn."
+      }
+    },
+    "place:greenvalley/drovers-rest": {
+      "key": "place:greenvalley/drovers-rest",
+      "id": "description-place-greenvalley-drovers-rest",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c43a22e1be912faa87f1eabf4946190ee535968a19947c51cf782f122930e616",
+      "about": [
+        "place-greenvalley"
+      ],
+      "speakers": [],
+      "payload": {
+        "name": "The Drovers' Rest",
+        "short": "A ring of fire-blackened stones by the ford where the drovers camp, sheltered and in sight of the river. A safe place to set up camp when dusk comes."
+      }
+    },
+    "place:greenvalley/moors-1": {
+      "key": "place:greenvalley/moors-1",
+      "id": "description-place-greenvalley-moors-1",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:83e1ebc05d50ca6c2946edc06b47899bd0114dfba2aa37eb05044da19f87da54",
+      "about": [
+        "place-greenvalley-01"
+      ],
+      "speakers": [],
+      "payload": {
+        "name": "The Low Pasture",
+        "short": "Wolves came down off the ridges after the lambs. The shepherds have stopped going out alone."
+      }
+    },
+    "place:greenvalley/moors-2": {
+      "key": "place:greenvalley/moors-2",
+      "id": "description-place-greenvalley-moors-2",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ad5b66fcec08a7367bd4bfb79a54b3b0b7a1bcee996b7ac5ea06672aa00d6daa",
+      "about": [
+        "place-greenvalley-02"
+      ],
+      "speakers": [],
+      "payload": {
+        "name": "The Wet Hollows",
+        "short": "Slimes drawn to the leak have fouled the hollows. Their trails slow the feet, and fire burns them clean."
+      }
+    },
+    "place:greenvalley/moors-3": {
+      "key": "place:greenvalley/moors-3",
+      "id": "description-place-greenvalley-moors-3",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b16b5fddd7efea6d75fd523b753bc2613947d8cbcd1fe33b6b4a1192cc57a952",
+      "about": [
+        "place-greenvalley-03"
+      ],
+      "speakers": [],
+      "payload": {
+        "name": "The Captain's Rise",
+        "short": "The Captain's men are camped on the high ground. The road out of the moors runs past their fires."
+      }
+    },
+    "place:greenvalley/pilgrim-stone": {
+      "key": "place:greenvalley/pilgrim-stone",
+      "id": "description-place-greenvalley-pilgrim-stone",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e60077c14d9f68a8dc76f5569e49436e31069671351fa8ba790d70a13265ca58",
+      "about": [
+        "place-greenvalley"
+      ],
+      "speakers": [],
+      "payload": {
+        "name": "The Pilgrim Stone",
+        "short": "A waystone at the foot of the old pilgrim road, where it climbs out of the moors toward the Lantern Road."
+      }
+    },
+    "place:greenvalley/shepherds-stone": {
+      "key": "place:greenvalley/shepherds-stone",
+      "id": "description-place-greenvalley-shepherds-stone",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a49657f4959c77e7b88bd86048b2b5967c00f48a21a0192ee146f1b78a1de322",
+      "about": [
+        "place-greenvalley"
+      ],
+      "speakers": [],
+      "payload": {
+        "name": "The Shepherd's Stone",
+        "short": "A lone stone the shepherds lean on and never wonder at. Only the Commander sees the glint under the lichen."
+      }
+    },
+    "place:greenvalley/tithe": {
+      "key": "place:greenvalley/tithe",
+      "id": "description-place-greenvalley-tithe",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0a73d5b11c292bd812a7bc3fd0188c66628672920c4f9093260c4af9e5c64b7c",
+      "about": [
+        "place-greenvalley"
+      ],
+      "speakers": [],
+      "payload": {
+        "name": "The Hamlet of Tithe",
+        "short": "Sheep, peat smoke and a Choir tithe-post. The Captain's Tithe Collector takes more every month, and the folk pay and keep their eyes on the road."
+      }
+    },
+    "place:greenvalley/tithe-barn": {
+      "key": "place:greenvalley/tithe-barn",
+      "id": "description-place-greenvalley-tithe-barn",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cbb2e6eb30120c6d07e5a1f59d6791293405ec7433cf5d5a8f170e74bdaf41dd",
+      "about": [
+        "place-greenvalley"
+      ],
+      "speakers": [],
+      "payload": {
+        "name": "The Tithe Barn",
+        "short": "The Choir's old grain barn across the river, roof long fallen in. Something still nests in the loft."
+      }
+    },
+    "place:greenvalley/tithe-bridge": {
+      "key": "place:greenvalley/tithe-bridge",
+      "id": "description-place-greenvalley-tithe-bridge",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:159c48aeb151f1374ce103ab5f95d2fbf925b0719ac5de1431e893dd65a362c3",
+      "about": [
+        "place-greenvalley"
+      ],
+      "speakers": [],
+      "payload": {
+        "name": "The Tithe Bridge",
+        "short": "The old stone toll bridge the hamlet's carts cross, the only dry way over the river this side of the moors. The Captain's Tithe Collector holds it, with his white tithe wagon and a Red Mage in irons."
+      }
+    },
+    "place:greenvalley/vault": {
+      "key": "place:greenvalley/vault",
+      "id": "description-place-greenvalley-vault",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a24fc160d12b5620fda74e4999ffac3ac1c0d475bd36340420b3f56f41e9c04f",
+      "about": [
+        "place-greenvalley"
+      ],
+      "speakers": [],
+      "payload": {
+        "name": "The Sleeper's Vault",
+        "short": "A Halcyon tank-house under the moor, where the Commander slept ten thousand years and woke on time. The Merchant's hired scavengers cracked its door for salvage. Its lights still wake for the Commander and no one else."
+      }
+    },
+    "place:greenvalley/ward-stone": {
+      "key": "place:greenvalley/ward-stone",
+      "id": "description-place-greenvalley-ward-stone",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:aa2c8c1f0162a0f5e1011ab54175e276f5e8c03874e87ad523d0e97ba6877dc1",
+      "about": [
+        "place-greenvalley"
+      ],
+      "speakers": [],
+      "payload": {
+        "name": "The Sleeping Stone",
+        "short": "Standing stones on a bare hill a short walk from the vault. Under them sleeps the moors' Ward-Engine, its own guardian. Only the Commander sees the glint on the hilltop."
+      }
+    },
     "place:greenvalley2": {
       "key": "place:greenvalley2",
       "id": "description-place-greenvalley2",
@@ -25164,6 +25356,22 @@
       "speakers": [],
       "payload": {
         "short": "The pass at the top of the road. A masked oni and its raiders hold it and want the white wagon as their toll. The mask gets back up while its raiders stand, so cut them down first."
+      }
+    },
+    "place:lanternroad/pass-foot": {
+      "key": "place:lanternroad/pass-foot",
+      "id": "description-place-lanternroad-pass-foot",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:902c4caad1167dd723cd8684338b7e29c8bf674b507bab0417a322476a878ef3",
+      "about": [
+        "place-lanternroad"
+      ],
+      "speakers": [],
+      "payload": {
+        "name": "The Foot of the Pass",
+        "short": "Where the pilgrim road from the moors meets the climb."
       }
     },
     "place:morrowsshadow": {

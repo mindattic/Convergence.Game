@@ -240,6 +240,11 @@ def hydrate(content: dict, texts: dict) -> dict:
         p = pay(K.codex_text_key(e.get("Key") or "")) if isinstance(e, dict) and e.get("Key") else None
         if p is not None:
             e["Body"] = p.get("long") or p.get("short")
+    for rid, n in K.world_nodes(content):  # GG-T2137: a node's card text; no text, or only its seed (world.json's own
+        e = texts.get(K.node_place_key(rid, n["Id"]))  # words copied), keeps world.json's words; a Prose text replaces them
+        p = e.get("payload") or {} if isinstance(e, dict) and e.get("source", "prose") != SEED else None
+        if p is not None:
+            n["Name"], n["Lore"] = p.get("name") or n.get("Name"), p.get("short") or n.get("Lore")
     return content
 
 

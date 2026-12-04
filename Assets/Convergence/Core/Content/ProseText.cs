@@ -126,6 +126,7 @@ namespace Convergence.Core.Content
                 k[$"bark:merc/{m.Class}/renewal"] = "bark";
             }
             foreach (var e in db.CodexOrder) if (!string.IsNullOrWhiteSpace(e?.Key)) k[CodexDef.TextKey(e.Key.Trim())] = "description"; // GG-T936 (optional)
+            foreach (var (region, node) in WorldNodes(db)) k[NodePlaceKey(region.Id, node.Id)] = "description"; // GG-T2137 (optional)
             return k;
         }
 
@@ -155,7 +156,25 @@ namespace Convergence.Core.Content
 
         /// <summary>GG-T936: a key whose text may not exist yet (a Codex body, which falls back to the record's own words):
         /// missing it is not a problem. tools/prose_keys.py is_optional mirrors it.</summary>
-        public static bool IsOptional(string key) => key != null && key.StartsWith(CodexKey, StringComparison.Ordinal);
+        public static bool IsOptional(string key) => key != null && (key.StartsWith(CodexKey, StringComparison.Ordinal) || IsNodePlaceKey(key));
+
+        /// <summary>GG-T2137: a world map node's location-card text key, "place:&lt;regionId&gt;/&lt;nodeId&gt;" (payload "name" and
+        /// "short"; tools/prose_keys.py node_place_key). Optional: with no text, or only the seed, the card keeps world.json's
+        /// own Name and Lore; a text published from Prose replaces them.</summary>
+        public static string NodePlaceKey(string regionId, string nodeId) => PlaceKey + regionId + "/" + nodeId;
+
+        /// <summary>A <see cref="NodePlaceKey"/>; theme and stage place keys never hold a '/'.</summary>
+        public static bool IsNodePlaceKey(string key) => key != null && key.StartsWith(PlaceKey, StringComparison.Ordinal) && key.IndexOf('/') >= 0;
+
+        /// <summary>Every world.json node with an id, with its region, in file order (none when world.json is absent).</summary>
+        public static IEnumerable<(RegionDef region, NodeDef node)> WorldNodes(ContentDb db)
+        {
+            if (db.World?.Regions == null) yield break;
+            foreach (var r in db.World.Regions)
+                if (!string.IsNullOrEmpty(r?.Id) && r.Nodes != null)
+                    foreach (var n in r.Nodes)
+                        if (!string.IsNullOrEmpty(n?.Id)) yield return (r, n);
+        }
 
         /// <summary>GG-T374: the description key of every place (campaign region, and each campaign stage that is not a
         /// test stage), hero faction and caravan crew member, keyed "theme:&lt;id&gt;", "stage:&lt;id&gt;", "faction:&lt;id&gt;",
@@ -414,6 +433,24 @@ namespace Convergence.Core.Content
                 };
                 e.Body = te == null ? null : Str(te.Payload, "long") ?? Str(te.Payload, "short");
                 if (te != null && e.Body == null) db.TextProblems.Add($"text {key}: payload has no 'long'");
+            }
+            foreach (var (region, node) in WorldNodes(db))
+            {
+                // GG-T2137: a node's location card (name and lore) from Prose; no text keeps world.json's own words.
+                string key = NodePlaceKey(region.Id, node.Id);
+                texts.TryGetValue(key, out var te);
+                if (te != null && kindOf[key] != "description") te = null;
+                db.Texts[key] = new TextRef
+                {
+                    Key = key, Kind = "description", Id = te?.Id, Guid = te?.Guid, Version = te?.Version ?? 0,
+                    Source = te == null ? null : te.Source ?? "prose", Hash = te?.Hash, Missing = te == null,
+                };
+                // A seed is world.json's own words copied for Prose, so only a published text replaces them (world.json
+                // stays the draft tools/world_map.py writes; a stale seed never shadows a later edit there).
+                if (te == null || te.Source == Seed) continue;
+                node.Name = Str(te.Payload, "name") ?? node.Name;
+                node.Lore = Str(te.Payload, "short") ?? node.Lore;
+                if (Str(te.Payload, "short") == null) db.TextProblems.Add($"text {key}: payload has no 'short'");
             }
             foreach (var m in db.Mercenaries)
             {

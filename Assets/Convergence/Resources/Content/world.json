@@ -13,7 +13,7 @@
      "X": 142,
      "Y": 542,
      "Name": "The Sleeper's Vault",
-     "Lore": "Where the Commander woke, too late. The door still hums when the Commander passes and for no one else."
+     "Lore": "A Halcyon tank-house under the moor, where the Commander slept ten thousand years and woke on time. The Merchant's hired scavengers cracked its door for salvage. Its lights still wake for the Commander and no one else."
     },
     {
      "Id": "ward-stone",
@@ -21,7 +21,7 @@
      "X": 101,
      "Y": 370,
      "Name": "The Sleeping Stone",
-     "Lore": "Standing stones on a low hill a short walk from the vault. Under them, Halcyon's first engine, its own guardian.",
+     "Lore": "Standing stones on a bare hill a short walk from the vault. Under them sleeps the moors' Ward-Engine, its own guardian. Only the Commander sees the glint on the hilltop.",
      "Radius": 160
     },
     {
@@ -30,7 +30,7 @@
      "X": 334,
      "Y": 560,
      "Name": "The Tithe Bridge",
-     "Lore": "The old stone span the hamlet's carts cross. The only dry way over the river this side of the moors."
+     "Lore": "The old stone toll bridge the hamlet's carts cross, the only dry way over the river this side of the moors. The Captain's Tithe Collector holds it, with his white tithe wagon and a Red Mage in irons."
     },
     {
      "Id": "tithe",
@@ -38,7 +38,7 @@
      "X": 410,
      "Y": 630,
      "Name": "The Hamlet of Tithe",
-     "Lore": "Sheep, peat smoke and a Choir tithe-post. The folk pay what the Choir asks and keep their eyes on the road."
+     "Lore": "Sheep, peat smoke and a Choir tithe-post. The Captain's Tithe Collector takes more every month, and the folk pay and keep their eyes on the road."
     },
     {
      "Id": "moors-1",
@@ -55,7 +55,7 @@
      "X": 710,
      "Y": 522,
      "Name": "The Drovers' Rest",
-     "Lore": "A ring of fire-blackened stones where the drovers camp. Sheltered, and in sight of the river."
+     "Lore": "A ring of fire-blackened stones by the ford where the drovers camp, sheltered and in sight of the river. A safe place to set up camp when dusk comes."
     },
     {
      "Id": "shepherds-stone",
