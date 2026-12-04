@@ -1,5 +1,6 @@
 using System;
 using Convergence.Core.Content;
+using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -10,7 +11,8 @@ namespace Convergence.App
     /// scroll tiles (Resources/&lt;RegionDef.Art&gt;/tiles.json + one PNG per tile), laid out at native resolution (one art
     /// pixel on one device pixel, never upscaled) inside a zoom-off <see cref="PanZoomView"/>, so it scrolls and flings
     /// like the Skill Hex. The edges never show as a border: a haze falloff fades the land into the haze colour that also
-    /// fills the screen behind the art, so the region never visibly ends at the scroll limits. Nodes, roadsigns, markers
+    /// fills the screen behind the art, so the region never visibly ends at the scroll limits. GG-T1729: <see cref="WorldMapSky"/>
+    /// adds drifting cloud shadows, the hour's day/night grade and the region's weather. Nodes, roadsigns, markers
     /// and the route line come later (GG-T1725 on).
     /// </summary>
     public sealed class WorldMapScreen : GameScreen
@@ -26,6 +28,7 @@ namespace Convergence.App
         private readonly string regionId;
         private VisualElement map;
         private RegionDef region;
+        private WorldMapSky sky;
 
         /// <summary><paramref name="regionId"/> null shows the caravan's region (<c>SaveData.World.RegionId</c>), else
         /// the first region in world.json.</summary>
@@ -41,13 +44,27 @@ namespace Convergence.App
             Ui.Header(region != null ? Title(region.Id) : "Map", () => App.Router.Back(), col, out _);
             if (region == null) { Ui.Para("No map yet.", Ui.PageBody(col)); return; }
 
+            // GG-T1729: the stage frames the viewport so the weather overlay sits over it in screen space.
+            var stage = new VisualElement { name = "worldmap-stage" };
+            stage.style.flexGrow = 1;
+            col.Add(stage);
             var view = new PanZoomView(State, zoomOff: true) { name = "worldmap-view" };
-            view.style.backgroundColor = Palette.Scene.MapHaze;
-            col.Add(view);
+            view.style.flexGrow = 1;
+            stage.Add(view);
             map = new VisualElement { name = "worldmap-art", pickingMode = PickingMode.Position };
             view.Add(map);
+            sky = new WorldMapSky(stage, App.Settings.ReduceMotion);
+            var whole = new Rect(0, 0, region.Width, region.Height);
             BuildTiles(map, region);
+            sky.AddClouds(map, whole);
             BuildHaze(map, region);
+            sky.AddGrade(map, whole);
+            var w = App.Save?.World;
+            sky.Show(w != null ? WorldSaveAdapter.Clock(w) : new Convergence.Core.World.WorldClock(), w?.WildSeed ?? 0, region.Id);
+            // The ground beyond the art wears the hour's grade too, so the graded art meets it without a seam.
+            var ground = WorldMapSky.Graded(Palette.Scene.MapHaze, sky.Grade);
+            col.style.backgroundColor = ground;
+            view.style.backgroundColor = ground;
             // Native resolution: the art's pixels map 1:1 onto the device's, whatever the panel's scaling.
             map.RegisterCallback<AttachToPanelEvent>(_ => Size());
             view.RegisterCallback<GeometryChangedEvent>(_ => Size());
@@ -60,6 +77,7 @@ namespace Convergence.App
         {
             if (map == null || region == null) return;
             float k = PointsPerArtPixel(map.scaledPixelsPerPoint);
+            sky?.SetScale(k);
             float w = region.Width * k, h = region.Height * k;
             if (Mathf.Approximately(map.resolvedStyle.width, w) && Mathf.Approximately(map.resolvedStyle.height, h)) return;
             map.style.width = w;

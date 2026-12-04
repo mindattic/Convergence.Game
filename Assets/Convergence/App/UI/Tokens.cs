@@ -417,6 +417,16 @@ namespace Convergence.App
             public static readonly Color ShapeInk = new Color(0f, 0f, 0.05f, 0.9f);
             /// <summary>The world map's edge haze and the ground beyond the art (GG-T1724): a pale blue-grey mist.</summary>
             public static readonly Color MapHaze = new Color(0.62f, 0.67f, 0.72f);
+            /// <summary>GG-T1729: the drifting cloud shadows on the world map (alpha = the darkest a shadow gets).</summary>
+            public static readonly Color MapCloudShadow = new Color(0.07f, 0.09f, 0.16f, 0.34f);
+            /// <summary>GG-T1729: rain streaks over the world map.</summary>
+            public static readonly Color MapRain = new Color(0.78f, 0.84f, 0.92f, 0.55f);
+            /// <summary>GG-T1729: snowflakes over the world map.</summary>
+            public static readonly Color MapSnow = new Color(1f, 1f, 1f, 0.85f);
+            /// <summary>GG-T1729: the pale veil of mist and fog banks.</summary>
+            public static readonly Color MapMist = new Color(0.86f, 0.89f, 0.92f);
+            /// <summary>GG-T1729: the grey veil of overcast, rain and storm skies.</summary>
+            public static readonly Color MapGloom = new Color(0.16f, 0.18f, 0.22f);
         }
 
         /// <summary>The skill hexagon's own palette (docs/design/skill-hexagon/style.css).</summary>
