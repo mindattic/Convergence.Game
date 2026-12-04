@@ -415,6 +415,8 @@ namespace Convergence.App
             public static readonly Color FogMana = new Color(0.46f, 0.56f, 0.78f, 0.42f);
             public static readonly Color FogGlint = new Color(0.66f, 0.77f, 0.94f, 0.16f);
             public static readonly Color ShapeInk = new Color(0f, 0f, 0.05f, 0.9f);
+            /// <summary>The world map's edge haze and the ground beyond the art (GG-T1724): a pale blue-grey mist.</summary>
+            public static readonly Color MapHaze = new Color(0.62f, 0.67f, 0.72f);
         }
 
         /// <summary>The skill hexagon's own palette (docs/design/skill-hexagon/style.css).</summary>
