@@ -16,8 +16,11 @@ namespace Convergence.App
     /// Only ever reached via <see cref="PostBattleScreen.RouteFrom"/>, which skips it entirely when
     /// nobody leveled up. Each hero's <see cref="NextAbility"/> shows beneath the stat deltas with a Learn button.
     /// </summary>
-    public sealed class LevelUpScreen : GameScreen
+    public sealed class LevelUpScreen : GameScreen, ICodexNoticeHost
     {
+        /// <summary>GG-T2406: the battle's "New Codex entry" note, lettered at the pane's foot for every hero's fanfare
+        /// instead of a toast in the empty band above (this screen has no header).</summary>
+        private string codexNote;
         private readonly BattleReport report;
         private readonly string stageId;
         private int index;
@@ -55,19 +58,24 @@ namespace Convergence.App
             var bg = Ui.El("fill", root);
             LivingBackdrop.Show(bg, PostBattleScreen.ThemeOf(c, report, stageId), 1);
             bg.style.unityBackgroundImageTintColor = Palette.BackdropDim;
-            var col = Ui.El("fill col center", root);
+            // GG-T2406 (DESIGN_SYSTEM layout, BIBLE §9.0):the title and one standard pane centred in the content column, every line in the
+            // pane on its left edge, the Codex note at the pane's foot, and Skip / Learn in the footer in the thumb zone.
+            var col = Ui.El("fill col", root);
+            Fit.Columnize(col, Space.S32); // the same centred column as the results this fanfare hands off to
+            Ui.El("grow", col);
 
             var head = Ui.Display("LEVEL UP", col, "shadow");
             head.name = "levelup-title";
             head.style.fontSize = TypeScale.Celebration;
             head.style.unityTextAlign = TextAnchor.MiddleCenter;
             head.style.color = Palette.Gold;
-            Ui.Margin(head, bottom: Space.S32);
+            Ui.Margin(head, bottom: Space.S24);
 
-            portraitRow = Ui.El("row", col);
+            var pane = Ui.Panel(col, null, false, "levelup-pane");
+            portraitRow = Ui.El("row", pane);
             portraitRow.style.opacity = 0f;
             var frame = Ui.El(null, portraitRow);
-            frame.style.width = Size.PortraitW; frame.style.height = Size.PortraitH;
+            frame.style.width = Size.PortraitW; frame.style.height = Size.PortraitH; frame.style.flexShrink = 0;
             frame.style.borderTopWidth = frame.style.borderBottomWidth = frame.style.borderLeftWidth = frame.style.borderRightWidth = Size.Hairline;
             var roleColor = Ui.RoleColor(def.Role);
             frame.style.borderTopColor = frame.style.borderBottomColor = frame.style.borderLeftColor = frame.style.borderRightColor = roleColor;
@@ -75,32 +83,42 @@ namespace Convergence.App
             frame.style.backgroundImage = new StyleBackground(Art.PortraitFigure(classId));
             frame.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
 
-            var info = Ui.El("col", portraitRow);
-            Ui.Margin(info, left: Space.S24); info.style.width = Fit.C(27f);
+            // Name, role badge, level and XP bar share one left edge (flex-start: the badge no longer stretches); the bar
+            // alone spans the column.
+            var info = Ui.El("col grow", portraitRow);
+            Ui.Margin(info, left: Space.S24);
+            info.style.flexShrink = 1;
+            info.style.alignItems = Align.FlexStart;
             Ui.Heading(def.Name, info, "shadow").name = "levelup-name";
             Ui.Margin(Ui.RoleBadge(def.Role, info), bottom: Space.S8);
             levelLabel = Ui.Heading($"Lv {from}", info, "shadow gold");
             levelLabel.name = "levelup-level";
             xpBar = Ui.ProgressBar(0f, info, null, "levelup-xp");
+            xpBar.style.alignSelf = Align.Stretch;
             Ui.Margin(xpBar, top: Space.S8);
 
-            statColumn = Ui.El("col", col);
-            Ui.Margin(statColumn, top: Space.S24);
+            statColumn = Ui.El("col", pane);
 
             // GG-T1556 (§22.8): the hero's next ability on the skill hexagon, with Learn to its Board route. Learn leaves the
             // fanfare for the results and opens the Board on top of them, so Back from the Board lands on the results.
+            // The line runs the pane's full width; Learn is the footer's primary.
             var heroSave = App.Save.Hero(classId);
             var next = NextAbility.For(c, heroSave);
             if (next != null)
             {
-                var nextRow = Ui.El("row", col);
-                nextRow.name = "levelup-next-ability";
-                Ui.Margin(nextRow, top: Space.S24); nextRow.style.alignItems = Align.Center;
-                var line = Ui.Para(NextAbility.Line(c, heroSave), nextRow, "gold");
-                line.style.flexShrink = 1;
-                Ui.Margin(line, right: Space.S16);
-                RowIcon.IconButton("Learn", RowKind.Ability, () => Learn(classId, next), "btn--small", nextRow).name = "levelup-learn";
+                var line = Ui.Para(NextAbility.Line(c, heroSave), pane, "gold");
+                line.name = "levelup-next-ability";
+                Ui.Margin(line, top: Space.S16);
             }
+
+            if (codexNote != null)
+            {
+                var note = Ui.Para(codexNote, pane);
+                note.name = "levelup-codex";
+                Ui.Margin(note, top: Space.S16);
+            }
+
+            Ui.El("grow", col);
 
             // Root is reused across Refresh() calls (one per hero that leveled up) — Root.Clear() drops
             // child elements but not callbacks registered on Root itself, so this must only ever bind once
@@ -108,8 +126,11 @@ namespace Convergence.App
             // A tap on the Skip button's own ClickEvent also bubbles up to root — without the Button filter one
             // tap on "Skip ›" ran Skip() twice and jumped past the next hero's fanfare too (GG-T70).
             if (!skipHandlerBound) { root.RegisterCallback<ClickEvent>(e => { if (!(e.target is Button)) Skip(); }); skipHandlerBound = true; }
-            var skip = RowIcon.IconButton("Skip", RowKind.Enter, Skip, "btn--small", root);
-            skip.style.position = Position.Absolute; skip.style.right = Space.S32; skip.style.bottom = Space.S48;
+            // The standard footer (as PostBattleScreen's): Skip, then Learn as the primary; Skip is the primary alone.
+            var footer = Ui.Footer(col, "levelup-footer");
+            FooterButton("Skip", RowKind.Enter, Skip, next == null, footer).name = "levelup-skip";
+            if (next != null) FooterButton("Learn", RowKind.Ability, () => Learn(classId, next), true, footer).name = "levelup-learn";
+            Ui.El("", col).style.height = Kit.Gap;
 
             // A rebuild mid-fanfare (a resize) restarts this hero's fanfare: stop the one already playing, or two ran at
             // once and each Advance()d (a hero skipped, PostBattle Replace()d twice).
@@ -132,6 +153,27 @@ namespace Convergence.App
         }
 
         private bool leaving;
+
+        public bool ShowCodexNotice(string text)
+        {
+            if (hidden || leaving || Root == null) return false;
+            codexNote = text;
+            var note = Root.Q<Label>("levelup-codex");
+            if (note != null) { note.text = text; return true; }
+            var pane = Root.Q("levelup-pane");
+            if (pane == null) return false;
+            note = Ui.Para(text, pane);
+            note.name = "levelup-codex";
+            Ui.Margin(note, top: Space.S16);
+            return true;
+        }
+
+        private static Button FooterButton(string text, RowKind kind, System.Action onClick, bool primary, VisualElement footer)
+        {
+            var b = RowIcon.IconButton(text, kind, onClick, primary ? "btn--primary" : null, footer);
+            b.style.flexGrow = 1; b.style.flexShrink = 1; b.style.flexBasis = 0;
+            return b;
+        }
 
         private void Learn(string heroId, NextAbility.Pick next)
         {

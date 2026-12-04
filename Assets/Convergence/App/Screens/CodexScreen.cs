@@ -336,7 +336,20 @@ namespace Convergence.App
             pending.Clear();
             if (app == null || fresh.Count == 0) yield break;
             string title = fresh.Count == 1 && c != null ? c.CodexEntry(fresh[0].Kind, fresh[0].Id).Title : null;
-            app.Toast(fresh.Count > 1 ? $"{fresh.Count} new Codex entries" : string.IsNullOrWhiteSpace(title) ? "New Codex entry" : $"New Codex entry: {title}", 2.4f);
+            string text = fresh.Count > 1 ? $"{fresh.Count} new Codex entries" : string.IsNullOrWhiteSpace(title) ? "New Codex entry" : $"New Codex entry: {title}";
+            // GG-T2406: a battle's unlocks land in the frame its end routes to the next screen; wait out that fade so the
+            // screen it lands on (the Level Up pane) can letter the note in its own layout instead of a detached toast.
+            while (app != null && app.Router != null && app.Router.Busy) yield return null;
+            if (app == null) yield break;
+            if (app.Router?.Current is ICodexNoticeHost host && host.ShowCodexNotice(text)) yield break;
+            app.Toast(text, 2.4f);
         }
+    }
+
+    /// <summary>GG-T2406: a screen with no header (no toast band of its own) that shows the Codex notice inside its own
+    /// layout. Return false to fall back to the toast.</summary>
+    public interface ICodexNoticeHost
+    {
+        bool ShowCodexNotice(string text);
     }
 }
