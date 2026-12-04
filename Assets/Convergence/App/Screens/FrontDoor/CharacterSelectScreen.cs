@@ -28,6 +28,7 @@ namespace Convergence.App
         private Coroutine finishRoutine;
         private VisualElement partyStrip, revealPanel, grid;
         private Button lockBtn;
+        private Label lockReason;
 
         /// <summary>Without this, backing out during the 0.7s Lock-In fanfare (the header's Back button has no
         /// `finishing` guard) left Finish() running: it still fired onDone() afterward, silently starting/
@@ -69,6 +70,7 @@ namespace Convergence.App
             partyStrip.style.justifyContent = Justify.Center;
             partyStrip.style.marginTop = Space.S8; partyStrip.style.marginBottom = Space.S8;
 
+            // GG-T2407: the preview pane is collapsed until a hero is tapped (RefreshState), not an empty box.
             revealPanel = Ui.Window(null, col);
             revealPanel.style.minHeight = Size.PortraitH + 2 * Kit.PadY;
             Fit.Center(revealPanel);
@@ -76,12 +78,25 @@ namespace Convergence.App
             lockBtn = RowIcon.IconButton("Lock in", RowKind.Confirm, LockInHighlighted, "btn--primary", col);
             lockBtn.style.alignSelf = Align.Center;
             lockBtn.style.width = Size.Card;
-            lockBtn.style.marginBottom = Space.S8;
+            // GG-T2407: why Lock in is off, and how many are chosen, on one reserved line under it.
+            lockReason = Ui.Caption(" ", col, "dim");
+            lockReason.name = "charselect-lock-reason";
+            lockReason.style.unityTextAlign = TextAnchor.MiddleCenter;
+            lockReason.style.marginBottom = Space.S8;
 
             var gridWindow = Ui.Window("Every Hero", col);
             gridWindow.style.flexGrow = 1;
             Fit.Center(gridWindow);
-            grid = Ui.List(gridWindow).contentContainer;
+            var scroll = Ui.List(gridWindow);
+            grid = scroll.contentContainer;
+            // GG-T2407 (POL-C8): the vertical scroller takes its width off the right of the viewport, which left the
+            // centred tiles a wider gutter on the left of the window than on the right; pad the left by the same width.
+            scroll.contentViewport.RegisterCallback<GeometryChangedEvent>(_ =>
+            {
+                var bar = scroll.verticalScroller;
+                float w = bar.resolvedStyle.display == DisplayStyle.Flex && bar.resolvedStyle.visibility == Visibility.Visible ? bar.layout.width : 0f;
+                if (!Mathf.Approximately(grid.resolvedStyle.paddingLeft, w)) grid.style.paddingLeft = w;
+            });
             grid.style.flexDirection = FlexDirection.Row;
             grid.style.flexWrap = Wrap.Wrap;
             grid.style.justifyContent = Justify.Center;
@@ -164,18 +179,26 @@ namespace Convergence.App
             for (int i = 0; i < PartySize; i++)
             {
                 var slot = Ui.El("col", partyStrip);
+                slot.name = "party-slot-" + (i + 1);
                 slot.style.width = Size.PartySlot; slot.style.marginLeft = slot.style.marginRight = Space.S8; slot.style.alignItems = Align.Center;
                 if (i < locked.Count)
                 {
-                    Ui.Thumb(locked[i], slot, Kit.Avatar);
+                    // GG-T2407: a chosen hero fills its slot at the grid's own tile size.
+                    var th = Ui.Thumb(locked[i], slot, Size.Cell, thumbOnly: true);
+                    th.style.marginRight = Space.S0;
                     var nm = Ui.Caption(App.Content.Class(locked[i]).Name, slot);
                     nm.style.unityTextAlign = TextAnchor.MiddleCenter;
                 }
                 else
                 {
+                    // GG-T2407: an empty slot is a full-strength tile frame at the grid's size with its number in it,
+                    // not a faint 96-px square at 30 % opacity.
                     var empty = Ui.El("thumb", slot);
-                    empty.style.width = empty.style.height = Size.Avatar;
-                    empty.style.opacity = 0.3f;
+                    empty.style.width = empty.style.height = Size.Cell;
+                    empty.style.marginRight = Space.S0;
+                    empty.style.alignItems = Align.Center;
+                    empty.style.justifyContent = Justify.Center;
+                    Ui.Heading((i + 1).ToString(), empty, "dim");
                     // Reserve the name line so the strip doesn't grow (and shove the page down) on the first lock-in.
                     Ui.Caption(" ", slot);
                 }
@@ -183,6 +206,7 @@ namespace Convergence.App
 
             revealPanel.Clear();
             var showId = highlighted ?? (locked.Count > 0 && !finishing ? locked[locked.Count - 1] : null);
+            revealPanel.style.display = finishing || showId != null ? DisplayStyle.Flex : DisplayStyle.None;
             if (finishing) { Ui.Heading("Party complete", revealPanel, "gold").style.unityTextAlign = TextAnchor.MiddleCenter; }
             else if (showId != null)
             {
@@ -208,7 +232,6 @@ namespace Convergence.App
                 if (locked.Contains(showId)) Ui.Caption("Locked in", info, "good").style.marginTop = Space.S8;
                 App.StartCoroutine(SlamIn(row));
             }
-            else Ui.Para("Tap a hero below to preview them.", revealPanel, "dim").style.unityTextAlign = TextAnchor.MiddleCenter;
 
             foreach (var child in grid.Children())
             {
@@ -219,7 +242,10 @@ namespace Convergence.App
                 child.style.opacity = isLocked ? 0.25f : (highlighted == id ? 1f : 0.85f);
                 child.EnableInClassList("tap--selected", highlighted == id); // R3: pressed in, never colour alone
             }
-            Ui.SetEnabled(lockBtn, !finishing && highlighted != null && !locked.Contains(highlighted));
+            bool canLock = !finishing && highlighted != null && !locked.Contains(highlighted);
+            Ui.SetEnabled(lockBtn, canLock);
+            string chosen = $"{locked.Count} of {PartySize} chosen";
+            lockReason.text = finishing ? chosen : canLock ? $"{chosen}. Lock in {App.Content.Class(highlighted).Name}?" : $"{chosen}. Tap a hero first.";
         }
     }
 }
