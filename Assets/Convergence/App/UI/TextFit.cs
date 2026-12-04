@@ -264,8 +264,12 @@ namespace Convergence.App
             var row = t.parent;
             var list = row?.parent;
             if (list == null || list.childCount > 80) return float.NaN;
+            // GG-T2419: the role is the first of the kit's own classes. Unity's constructors add theirs first
+            // (unity-text-element, unity-label, unity-button), so taking the very first class made every text in the list
+            // one role: a stepper's boxed count or a long value shrunk in one row dragged every label and value in the list
+            // down with it (Settings read a size below body text), and the menu-value exclusion below never matched.
             string role = null;
-            foreach (var c in t.GetClasses()) { role = c; break; }
+            foreach (var c in t.GetClasses()) { if (!c.StartsWith("unity-", System.StringComparison.Ordinal)) { role = c; break; } }
             // GG-T2164: a value column is not a shared-size role: each row's value is its own length ("ON" beside "As launched"),
             // so one long value shrunk to the floor must not drag every short one down with it.
             if (role == null || role == "menu-value") return float.NaN;

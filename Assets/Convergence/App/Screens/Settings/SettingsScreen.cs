@@ -29,14 +29,13 @@ namespace Convergence.App
                 st.Difficulty.Level = Math.Max(DifficultyTable.Min, Math.Min(DifficultyTable.Max, to));
                 App.SaveSettings(); Refresh();
             }
-            var row = Ui.El("row", parent);
+            // GG-T2419: a menu row like every other setting (the row height, padding, label and icon of its neighbours), the
+            // stepper on its end the way the shop's item rows carry theirs; the stepper shows the level, so no value label.
+            var row = Ui.MenuRow("Difficulty", null, null, parent);
             row.name = "settings-difficulty";
-            row.style.alignItems = Align.Center;
-            row.style.minHeight = Kit.Row;
-            Ui.Pad(row, left: Kit.Indent); // the label lines up with the menu rows' labels
-            row.KindIcon(RowKind.Bounty); // GG-T750 (§26.7): lines up with the setting rows' icons
-            Ui.Text("Difficulty", "menu-label grow", row);
-            var n = Ui.Stepper(row, level.ToString(), () => Set(level - 1), () => Set(level + 1), out var minus, out var plus, "gold");
+            row.Q<Label>("value")?.RemoveFromHierarchy();
+            row.KindIcon(RowKind.Bounty); // GG-T750 (§26.7)
+            var n = Ui.Stepper(row, level.ToString(), () => Set(level - 1), () => Set(level + 1), out var minus, out var plus);
             minus.name = "difficulty-down";
             n.name = "difficulty-level";
             plus.name = "difficulty-up";
