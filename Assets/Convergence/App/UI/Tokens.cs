@@ -270,6 +270,12 @@ namespace Convergence.App
             /// battle art dimmed by the board scrim (sky.json BoardScrim, 0.35) the light core alone is 3.8:1 or better against
             /// every campaign theme's median art, and core or keyline is 3.5:1 or better against any of it.</summary>
             public static readonly Color GridLine = new Color(0.8f, 0.82f, 0.88f);
+            /// <summary>The board tile art's checkerboard tints while the grid is on (owner direction 2026-10-11: light and
+            /// low-contrast so the stage background reads through the board).</summary>
+            public static readonly Color TileLight = new Color(1f, 1f, 1f, 0.34f), TileDark = new Color(0.78f, 0.82f, 0.9f, 0.24f);
+            /// <summary>GG-T2429: with the grid off (the default) every tile takes this one tint, so no light/dark seam marks
+            /// a cell's edge and the board reads as open ground.</summary>
+            public static readonly Color TileOpen = new Color(0.9f, 0.92f, 0.95f, 0.28f);
             public static readonly Color Well = new Color(0.55f, 0.30f, 0.95f);
             public static readonly Color WellEye = new Color(0.12f, 0.04f, 0.2f, 0.9f);
             public static readonly Color Burning = new Color(1f, 0.45f, 0.1f);
@@ -818,6 +824,9 @@ namespace Convergence.App
     public static class Dim
     {
         public const float Row = 0.6f;
+        /// <summary>GG-T2429: the board grid's opacity while a hero is held with Settings → Board grid off: faint, just enough
+        /// to read the drop tiles.</summary>
+        public const float GridHeld = 0.35f;
     }
 
     /// <summary>Duration tokens in seconds (POL-E1). Anything longer than Cinematic is a hold, also in the cinematic band.</summary>

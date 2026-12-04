@@ -107,6 +107,7 @@ namespace Convergence.App.Dev
                     case "mutesfx": st.MuteSfx = on; break;
                     case "cutins": st.PincerCutIns = on; break;
                     case "confirm": st.ConfirmActions = on; break;
+                    case "boardgrid": st.BoardGrid = on; break; // GG-T2429
                     case "menutheme": st.MenuTheme = v?.ToString(); break;
                     case "hyphenate": st.Hyphenate = on; break;
                     case "textsize": st.TextScale = TextSize.Clamp(v != null && int.TryParse(v.ToString(), out var n) ? n : 100); break;

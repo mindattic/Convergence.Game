@@ -29,6 +29,7 @@ namespace Convergence.Meta
             public const string ColorblindMode = "colorblindMode";
             public const string PincerCutIns = "pincerCutIns";
             public const string ConfirmActions = "confirmActions";
+            public const string BoardGrid = "boardGrid";
             public const string MenuTheme = "menuTheme";
             /// <summary>The player's own window themes (GG-T407): an array of <see cref="WindowThemeDef"/> objects.</summary>
             public const string CustomThemes = "customThemes";
@@ -105,6 +106,7 @@ namespace Convergence.Meta
             d.ColorblindMode = g.GetBool(Keys.ColorblindMode, d.ColorblindMode);
             d.PincerCutIns = g.GetBool(Keys.PincerCutIns, d.PincerCutIns);
             d.ConfirmActions = g.GetBool(Keys.ConfirmActions, d.ConfirmActions);
+            d.BoardGrid = g.GetBool(Keys.BoardGrid, d.BoardGrid);
             d.MenuTheme = g.GetString(Keys.MenuTheme, d.MenuTheme);
             d.FontName = g.GetString(Keys.FontName, d.FontName);
             // GG-T385: the default look became the Chrono gray window and the M PLUS Rounded face. A profile written before
@@ -181,6 +183,7 @@ namespace Convergence.Meta
             g.Set(Keys.ColorblindMode, s.ColorblindMode);
             g.Set(Keys.PincerCutIns, s.PincerCutIns);
             g.Set(Keys.ConfirmActions, s.ConfirmActions);
+            g.Set(Keys.BoardGrid, s.BoardGrid);
             g.Set(Keys.MenuTheme, s.MenuTheme ?? SettingsSave.DefaultMenuTheme);
             g.Set(Keys.FontName, s.FontName ?? SettingsSave.DefaultFontName);
             g.Set(Keys.LookVersion, CurrentLookVersion);

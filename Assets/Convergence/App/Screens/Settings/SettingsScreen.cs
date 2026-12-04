@@ -222,6 +222,7 @@ namespace Convergence.App
             Toggle(RowKind.Timer, "Drag timer (4 s)", st.DragTimer, v => st.DragTimer = v);
             Toggle(RowKind.Confirm, "Confirm before acting", st.ConfirmActions, v => st.ConfirmActions = v);
             Toggle(RowKind.Focus, "Pincer close-ups", st.PincerCutIns, v => st.PincerCutIns = v);
+            Toggle(RowKind.Frame, "Board grid", st.BoardGrid, v => st.BoardGrid = v, "settings-board-grid"); // GG-T2429: off by default
 
             Section("Sound");
             Cycle(RowKind.Speaker, "Master volume", st.MasterVolume, new[] { 0f, 0.2f, 0.4f, 0.6f, 0.8f, 1f }, "{0:0%}", v => st.MasterVolume = v, "settings-master-volume");

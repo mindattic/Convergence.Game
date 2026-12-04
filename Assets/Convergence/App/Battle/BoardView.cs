@@ -569,11 +569,9 @@ namespace Convergence.App
                     t.style.position = Position.Absolute;
                     t.style.left = x * Tile; t.style.top = y * Tile;
                     t.style.width = Tile; t.style.height = Tile;
-                    // GridGame2026's tile art recoloured per biome (Convergence.Studio/tools/make_tiles.py), tinted light/dark for the checkerboard.
-                    bool light = (x + y) % 2 == 0;
+                    // GridGame2026's tile art recoloured per biome (Convergence.Studio/tools/make_tiles.py), tinted light/dark for
+                    // the checkerboard while the grid is on, one open-ground tint while it is off (SetGrid, GG-T2429).
                     t.style.backgroundImage = new StyleBackground(App.Art.BoardTile(theme));
-                    // Owner direction 2026-10-11: lighter and lower-contrast so the stage background reads clearly through the board.
-                    t.style.unityBackgroundImageTintColor = light ? Palette.White.WithA(0.34f) : Palette.Vfx.Shard.WithA(0.24f);
                     TileLayer.Add(t);
                     tiles[x, y] = t;
 
@@ -588,9 +586,31 @@ namespace Convergence.App
                 }
             for (int x = 0; x <= BattleConfig.Cols; x++) GridLine(x * Tile, 0f, true);
             for (int y = 0; y <= BattleConfig.Rows; y++) GridLine(0f, y * Tile, false);
+            SetGrid(false, false);
         }
 
         public readonly VisualElement GridLayer;
+        private bool? gridOn, gridHeld;
+
+        /// <summary>GG-T2429: Settings → Board grid. <paramref name="on"/> draws the full grid over the checkerboard tiles;
+        /// off (the default) hides it and gives every tile one tint so the board reads as open ground, except that while a
+        /// hero is <paramref name="held"/> a faint grid (<see cref="Dim.GridHeld"/>) shows the drop tiles. Cheap to call
+        /// every frame: it restyles only on a change.</summary>
+        public void SetGrid(bool on, bool held)
+        {
+            if (gridOn != on)
+                for (int y = 0; y < BattleConfig.Rows; y++)
+                    for (int x = 0; x < BattleConfig.Cols; x++)
+                        tiles[x, y].style.unityBackgroundImageTintColor = !on ? Palette.Vfx.TileOpen
+                            : (x + y) % 2 == 0 ? Palette.Vfx.TileLight : Palette.Vfx.TileDark;
+            if (gridOn != on || gridHeld != held)
+            {
+                float opacity = on ? 1f : held ? Dim.GridHeld : 0f;
+                GridLayer.style.opacity = opacity;
+                GridLayer.style.display = opacity > 0f ? DisplayStyle.Flex : DisplayStyle.None;
+            }
+            gridOn = on; gridHeld = held;
+        }
 
         /// <summary>GG-T1950: one grid line through (<paramref name="x"/>, <paramref name="y"/>) across the whole board.</summary>
         private void GridLine(float x, float y, bool vertical)

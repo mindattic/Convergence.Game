@@ -70,6 +70,7 @@ namespace Convergence.App.Automation
                         case "mutesfx": st.MuteSfx = on; break;
                         case "cutins": st.PincerCutIns = on; break;
                         case "confirm": st.ConfirmActions = on; break;
+                        case "boardgrid": st.BoardGrid = on; break; // GG-T2429
                         case "menutheme": st.MenuTheme = q["value"]; break; // GG-T185: value=Slate|Classic|...
                         case "hyphenate": st.Hyphenate = on; break; // GG-T305: Text wrapping → Hyphenate
                         case "textsize": st.TextScale = TextSize.Clamp((int)F(q["value"], 100)); break; // GG-T495: value=100|115|130

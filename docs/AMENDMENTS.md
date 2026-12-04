@@ -2009,3 +2009,13 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
     Guardians (Hierarch, Chronomancer, Holdwright) and the tank-house wake.
   - The coordinated rename moves (GG-T2255) go ahead.
 - *Why:* owner, 2026-11-29: "change everything and make decisions yourself".
+
+## 2026-12-04 — Board grid off by default (owner direction, GG-T2429)
+
+- **Was:** the battle board always drew its grid lines (GG-T1950) over light/dark checkerboard tiles, so every cell's
+  edge showed.
+- **Now:** Settings > Gameplay > **Board grid**, off by default and saved per profile. Off, the grid lines hide and every
+  tile takes one tint, so the board reads as open ground; while a hero is held a faint grid shows the drop tiles. On,
+  the grid and checkerboard draw as before.
+- *Why:* owner, 2026-12-04: "the board tile borders should be toggled off by default; I think it works better when the
+  board looks more open rather than strictly a 6x8 grid."

@@ -463,6 +463,9 @@ namespace Convergence.App
 
         public override void Tick(float dt)
         {
+            // GG-T2429: Settings → Board grid (off by default); a faint grid while a hero is held. Before the pause check, so
+            // a change made in Settings from the pause menu shows at once.
+            board?.SetGrid(App.Settings.BoardGrid, dragging);
             TickPrefabFx();
             SyncBossBar();
             if (Paused)

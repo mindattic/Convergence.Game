@@ -25,6 +25,10 @@ namespace Convergence.Meta
         public bool PincerCutIns = true;
         /// <summary>Pick a target, then confirm (owner direction 2026-10-11). Off = commit on the pick, for veterans.</summary>
         public bool ConfirmActions = true;
+        /// <summary>Settings → Gameplay → Board grid (GG-T2429): the battle board's grid lines. Off by default (owner
+        /// direction 2026-12-04: the board reads as open ground, not a strict 6×8 grid); a faint grid still shows while a
+        /// hero is held, so drop targets stay clear.</summary>
+        public bool BoardGrid;
         /// <summary>Menu window theme by name: a preset from Resources/UI/themes.json or one of <see cref="CustomThemes"/>
         /// (GG-T407); unknown/missing names fall back to the default: Manapunk since 2026-11-22 (GG-T678), Dark before
         /// (see <see cref="DefaultMenuTheme"/>).</summary>
