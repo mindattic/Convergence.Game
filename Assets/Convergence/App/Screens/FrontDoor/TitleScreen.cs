@@ -19,6 +19,8 @@ namespace Convergence.App
         /// <summary>GG-T1794: the menu and the Continue card span this share of the content column, so the side margins stay
         /// inside POL-C9's 10% (66 left 17% each side on a phone-framed stage).</summary>
         private const float TitleColumnPct = 84f;
+        /// <summary>GG-T2412: the wordmark's letter spacing as a share of its size (spaced Cinzel caps).</summary>
+        private const float WordmarkTracking = 0.08f;
 
         protected override void Build(VisualElement root)
         {
@@ -28,22 +30,25 @@ namespace Convergence.App
             shade.style.backgroundColor = Palette.Ink.WithA(0.45f);
 
             staged.Clear();
-            var col = Ui.El("fill col center", root);
+            var col = Ui.El("fill col center title-lockup", root);
             // GG-T1350 (§11.2): the Main Menu's code-drawn wordmark, Cinzel over a mana conduit underline.
-            var title = Ui.Display(GameApp.Series.ToUpperInvariant(), col, "shadow");
+            // GG-T2412: the game's name is the dominant element: the celebration size (the one size above the GUI size,
+            // as VICTORY), tracked out, full white on a heavy edge with a mana halo (.title-wordmark).
+            var title = Ui.Display(GameApp.Series.ToUpperInvariant(), col, "title-wordmark");
             title.name = "title-wordmark";
+            title.style.fontSize = TypeScale.Celebration;
+            title.style.letterSpacing = TypeScale.Celebration * WordmarkTracking;
             Stage(title);
-            var subtitle = Ui.Heading(GameApp.Subtitle, col, "gold");
+            // GG-T2412: the subtitle and tagline are one set on a dark edge and halo (.title-lockup__line), not on plates.
+            var subtitle = Ui.Heading(GameApp.Subtitle, col, "gold title-lockup__line");
             subtitle.name = "title-subtitle";
-            Ui.Scrim(subtitle);
             Stage(subtitle);
             var conduit = Ui.El("title-conduit", col);
             conduit.name = "title-conduit";
             conduit.style.width = Fit.C(56f);
             Stage(conduit);
-            var tag = Ui.Heading("Slide. Flank. Strike.", col); // GG-T2353: full text colour on the scrim; dim read 4.31:1 over the backdrop
+            var tag = Ui.Heading("Slide. Flank. Strike.", col, "title-lockup__line"); // GG-T2353: full text colour; dim read 4.31:1 over the backdrop
             Ui.Margin(tag, top: Space.S16, bottom: Fit.H(4f));
-            Ui.Scrim(tag); // GG-T1887
             Stage(tag);
 
             int recent = App.Saves.MostRecent();

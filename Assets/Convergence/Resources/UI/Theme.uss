@@ -121,6 +121,7 @@
     --color-label: rgb(170, 184, 255); /* an inactive tab, nav tab or tile label */
     --color-alert: rgb(214, 48, 64); /* a nav tab's count badge */
     --color-mana-core: rgb(220, 240, 255); /* the pale core of the title conduit */
+    --color-mana-glow: rgba(107, 199, 255, 0.7); /* GG-T2412: the halo round the Main Menu wordmark */
     --color-mana-tint: rgba(107, 199, 255, 0.14); /* an active nav tab, a pressed tile */
     --color-mana-faint: rgba(107, 199, 255, 0.08); /* a hub tile at rest */
     --color-continue: rgba(20, 24, 60, 0.75); /* the title screen's Continue panel */
@@ -370,6 +371,11 @@
 .card-tap.thumb.tap--selected { border-width: 3px; border-color: var(--color-frame); border-top-color: var(--color-well-edge); translate: 0 3px; scale: 0.985 0.985; }
 /* The Main Menu's mana conduit under the wordmark (GG-T1350): a lit line with a pale core. */
 .title-conduit { height: 6px; margin-top: var(--space-8); border-radius: var(--radius-3); background-color: var(--color-mana); border-top-width: 2px; border-top-color: var(--color-mana-core); }
+/* GG-T2412: the Main Menu lockup. The wordmark is the dominant element: celebration size (set in TitleScreen), full
+   white, a heavy dark edge and a mana halo; the subtitle and tagline read as one set on that edge and a soft dark halo,
+   with no plate behind them. Three classes so they outrank a theme's flat .title / depth overrides. */
+.title-lockup .title.title-wordmark { color: var(--color-white); -unity-text-outline-width: 4px; -unity-text-outline-color: var(--color-text-edge); text-shadow: 0 0 18px var(--color-mana-glow); }
+.title-lockup .kit-heading.title-lockup__line { -unity-text-outline-width: 3px; -unity-text-outline-color: var(--color-text-edge); text-shadow: 0 3px 12px var(--color-text-drop); }
 .splash-copy { margin-top: var(--space-32); }
 .crawl-title { -unity-text-align: middle-center; margin-bottom: var(--space-64); }
 .title-continue { align-items: flex-start; background-color: var(--color-continue); border-width: 3px; border-color: var(--color-mana); }
