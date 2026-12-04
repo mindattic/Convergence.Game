@@ -105,7 +105,7 @@
      "Id": "barn-bridge",
      "Kind": "Bridge",
      "X": 1087,
-     "Y": 392,
+     "Y": 375,
      "Name": "The Barn Bridge",
      "Lore": "A narrow footbridge of laid stone where the river runs straight and shallow under the barn."
     }
@@ -309,7 +309,10 @@
       }
      ],
      "Danger": 0.5,
-     "Biome": "grass"
+     "Biome": "grass",
+     "Encounters": [
+      "wolf"
+     ]
     },
     {
      "A": "vault",
@@ -537,7 +540,10 @@
       }
      ],
      "Danger": 0.6,
-     "Biome": "grass"
+     "Biome": "grass",
+     "Encounters": [
+      "wolf"
+     ]
     },
     {
      "A": "tithe-bridge",
@@ -673,7 +679,10 @@
       }
      ],
      "Danger": 0.6,
-     "Biome": "grass"
+     "Biome": "grass",
+     "Encounters": [
+      "wolf"
+     ]
     },
     {
      "A": "tithe",
@@ -993,7 +1002,10 @@
       }
      ],
      "Danger": 1.0,
-     "Biome": "grass"
+     "Biome": "grass",
+     "Encounters": [
+      "wolf"
+     ]
     },
     {
      "A": "moors-1",
@@ -1330,6 +1342,9 @@
      ],
      "Danger": 1.0,
      "Biome": "grass",
+     "Encounters": [
+      "wolf"
+     ],
      "RevealedBy": "greenvalley-01"
     },
     {
@@ -1531,6 +1546,10 @@
      ],
      "Danger": 0.9,
      "Biome": "grass",
+     "Encounters": [
+      "wolf",
+      "slime"
+     ],
      "RevealedBy": "greenvalley-01"
     },
     {
@@ -1852,6 +1871,10 @@
      ],
      "Danger": 1.0,
      "Biome": "grass",
+     "Encounters": [
+      "slime",
+      "wolf"
+     ],
      "RevealedBy": "greenvalley-01"
     },
     {
@@ -2089,10 +2112,29 @@
       {
        "X": 1087,
        "Y": 392
+      },
+      {
+       "X": 1086.0,
+       "Y": 388.0
+      },
+      {
+       "X": 1085.6,
+       "Y": 383.7
+      },
+      {
+       "X": 1085.8,
+       "Y": 379.4
+      },
+      {
+       "X": 1087,
+       "Y": 375
       }
      ],
      "Danger": 1.2,
      "Biome": "grass",
+     "Encounters": [
+      "slime"
+     ],
      "RevealedBy": "greenvalley-02"
     },
     {
@@ -2101,23 +2143,7 @@
      "Points": [
       {
        "X": 1087,
-       "Y": 392
-      },
-      {
-       "X": 1086.0,
-       "Y": 390.0
-      },
-      {
-       "X": 1084.7,
-       "Y": 385.3
-      },
-      {
-       "X": 1084.3,
-       "Y": 380.8
-      },
-      {
-       "X": 1084.6,
-       "Y": 376.4
+       "Y": 375
       },
       {
        "X": 1085.2,
@@ -2218,6 +2244,10 @@
      ],
      "Danger": 1.2,
      "Biome": "grass",
+     "Encounters": [
+      "slime",
+      "wolf"
+     ],
      "RevealedBy": "greenvalley-02"
     },
     {
@@ -2583,6 +2613,10 @@
      ],
      "Danger": 1.3,
      "Biome": "grass",
+     "Encounters": [
+      "soldier",
+      "slime"
+     ],
      "RevealedBy": "greenvalley-02"
     },
     {
@@ -2864,6 +2898,10 @@
      ],
      "Danger": 1.1,
      "Biome": "grass",
+     "Encounters": [
+      "soldier",
+      "wolf"
+     ],
      "RevealedBy": "greenvalley-03"
     }
    ],
