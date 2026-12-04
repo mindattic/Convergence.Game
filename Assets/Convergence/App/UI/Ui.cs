@@ -354,7 +354,7 @@ namespace Convergence.App
             }
             switch (above)
             {
-                case StageSelectScreen _: case StageConfirmScreen _: return CampMenu.Campaign;
+                case StageSelectScreen _: case StageConfirmScreen _: case WorldMapScreen _: return CampMenu.Campaign;
                 case HeroScreen _: case ItemsScreen _: case RespecScreen _: return CampMenu.Heroes; // Status, Abilities, Party; the bag and the respec are the hero's own gear and talents
                 case SummonScreen _: case SummonHistoryScreen _: case MercenaryScreen _: return CampMenu.Summon;
                 case ShopHubScreen _: case MerchantPage _: case ShopScreen _: case DiamondStoreScreen _: return CampMenu.Shop;
@@ -379,7 +379,7 @@ namespace Convergence.App
         {
             switch (id)
             {
-                case CampMenu.Campaign: return new StageSelectScreen();
+                case CampMenu.Campaign: return CampaignPage(GameApp.I.Content, s);
                 case CampMenu.Crucible: return new CrucibleScreen();
                 case CampMenu.Heroes:
                     string lead = s.Party.FirstOrDefault();
@@ -407,6 +407,19 @@ namespace Convergence.App
                 default: return null;
             }
         }
+
+        /// <summary>GG-T1739 (BIBLE §28): what the Journey tab and the hub's Continue open. The map of the region that places
+        /// the next stage (<see cref="HubScreen.NextStage"/>) as a front layer: a tapped node's card enters the same stage
+        /// flow as before. Stage select while no map places that stage (or nothing is left to fight).</summary>
+        internal static GameScreen CampaignPage(ContentDb c, SaveData s)
+        {
+            var region = MapRegion(c, s);
+            return region != null ? new WorldMapScreen(region.Id) : (GameScreen)new StageSelectScreen();
+        }
+
+        /// <summary>The region map that places the next stage, or null (GG-T1739).</summary>
+        internal static RegionDef MapRegion(ContentDb c, SaveData s) =>
+            c?.World == null || s == null ? null : c.World.RegionOfStage(HubScreen.NextStage(c, s));
 
         // ── The menu kit (GG-T454, Tokens.cs Kit): the builders every menu screen lays itself out with ──────────────
 

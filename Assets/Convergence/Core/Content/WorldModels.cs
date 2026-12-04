@@ -14,6 +14,11 @@ namespace Convergence.Core.Content
         public List<RegionDef> Regions = new List<RegionDef>();
 
         public RegionDef TryRegion(string id) => id == null ? null : Regions.Find(r => r != null && string.Equals(r.Id, id, StringComparison.OrdinalIgnoreCase));
+
+        /// <summary>The region whose map has a <see cref="NodeKind.Stage"/> node for <paramref name="stageId"/>; null when no
+        /// map places that stage yet (GG-T1739).</summary>
+        public RegionDef RegionOfStage(string stageId) => string.IsNullOrEmpty(stageId) ? null
+            : Regions.Find(r => r?.Nodes != null && r.Nodes.Exists(n => n != null && n.Kind == NodeKind.Stage && string.Equals(n.StageId, stageId, StringComparison.OrdinalIgnoreCase)));
     }
 
     /// <summary>One region's painted relief map and the hand-authored graph over it (§28.1, §28.2). Coordinates are art

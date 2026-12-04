@@ -157,14 +157,16 @@ namespace Convergence.App
             // Rested shows here only while it gates: below full, its meter, timer and refills (§25.18).
             if (!RestedPool.Exempt(s) && RestedPool.Points(s, DateTime.UtcNow) < RestedPool.Max) RestedGate.PanelIn(campaign, Refresh);
             // The card's one filled button closes it, lowest on the body, so it sits in the thumb zone (GG-T2085).
-            var cont = RowIcon.IconButton(next != null ? "Fight" : adv?.Label ?? "Journey", next != null ? RowKind.Enter : RowKind.Place, () =>
+            // GG-T1739: while a region map places the next stage, Continue opens that map (its node card enters the stage).
+            bool fight = next != null && Ui.MapRegion(c, s) == null;
+            var cont = RowIcon.IconButton(fight ? "Fight" : adv?.Label ?? "Journey", fight ? RowKind.Enter : RowKind.Place, () =>
             {
-                if (next != null) StageLauncher.Launch(next, false);
-                else App.Router.Push(new StageSelectScreen());
-            }, "btn--primary", campaign, false, Art.UiIcon(next != null ? "hub-continue" : "hub-stage-select"));
+                if (fight) StageLauncher.Launch(next, false);
+                else App.Router.Push(Ui.CampaignPage(App.Content, App.Save));
+            }, "btn--primary", campaign, false, Art.UiIcon(fight ? "hub-continue" : "hub-stage-select"));
             cont.name = "camp-continue";
             cont.style.marginTop = Space.S16;
-            if (next != null && !RestedPool.Exempt(s))
+            if (fight && !RestedPool.Exempt(s))
                 Ui.Caption($"Costs {RestedPool.LaunchCost} Stamina", campaign, "dim").name = "camp-fight-cost";
 
             // The tiles are the two groups the nav has no tab for (GG-T1963): Craft and Journal, each opening a CampGroupScreen of
