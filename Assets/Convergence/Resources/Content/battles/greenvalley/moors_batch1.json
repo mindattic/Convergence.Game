@@ -1,0 +1,4190 @@
+[
+  {
+    "Id": "gv-ambush-wolf-pack",
+    "Region": "greenvalley",
+    "Biome": "moor",
+    "Kind": "Ambush",
+    "Tier": 1,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 4
+        },
+        {
+          "X": 5,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "wolf00",
+              "Level": 1,
+              "X": 1,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf01",
+              "Level": 1,
+              "X": 4,
+              "Y": 1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "wolf02",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf03",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "wolf00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf01",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf02",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 20
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-ambush-road-gangers",
+    "Region": "greenvalley",
+    "Biome": "moor",
+    "Kind": "Ambush",
+    "Tier": 1,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "ganger00",
+              "Level": 1,
+              "X": 2,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger01",
+              "Level": 1,
+              "X": 3,
+              "Y": 1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "ganger00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "goblinthug00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "ganger03",
+              "Level": 2,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-ambush-tithe-riders",
+    "Region": "greenvalley",
+    "Biome": "moor",
+    "Kind": "Ambush",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "soldier00",
+              "Level": 2,
+              "X": 1,
+              "Y": 2,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "soldier01",
+              "Level": 2,
+              "X": 4,
+              "Y": 2,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "ganger01",
+              "Level": 2,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger03",
+              "Level": 2,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "soldier02",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "soldier00",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 20
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "captain",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-ambush-ridge-wolves",
+    "Region": "greenvalley",
+    "Biome": "ridge",
+    "Kind": "Ambush",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 1,
+          "Y": 3
+        },
+        {
+          "X": 4,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "wolf02",
+              "Level": 2,
+              "X": 0,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf03",
+              "Level": 2,
+              "X": 5,
+              "Y": 1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "wolf01",
+              "Level": 2,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf02",
+              "Level": 2,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "werewolf00",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-ambush-harpy-dive",
+    "Region": "greenvalley",
+    "Biome": "moor",
+    "Kind": "Ambush",
+    "Tier": 3,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "harpy01",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy02",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "bat00",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "bat01",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "bat02",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "harpy01",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy02",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 15
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "harpy03",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-ambush-ford-raid",
+    "Region": "greenvalley",
+    "Biome": "river",
+    "Kind": "Ambush",
+    "Tier": 3,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 3
+        },
+        {
+          "X": 3,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "frog00",
+              "Level": 3,
+              "X": 1,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "frog01",
+              "Level": 3,
+              "X": 4,
+              "Y": 1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "ganger04",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger05",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "toad00",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "frog03",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "ganger06",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger04",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 20
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-ambush-moonlit-pack",
+    "Region": "greenvalley",
+    "Biome": "moor",
+    "Kind": "Ambush",
+    "Tier": 4,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "wolf01",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf02",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf03",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "werewolf00",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf00",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "wolf02",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf03",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 20
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "werewolf00",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf01",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-ambush-tithe-column",
+    "Region": "greenvalley",
+    "Biome": "moor",
+    "Kind": "Ambush",
+    "Tier": 4,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 5
+        },
+        {
+          "X": 5,
+          "Y": 5
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "soldier00",
+              "Level": 4,
+              "X": 1,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "soldier01",
+              "Level": 4,
+              "X": 2,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "soldier02",
+              "Level": 4,
+              "X": 3,
+              "Y": 1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "soldier03",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger02",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "captain",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "soldier00",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 25
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "soldier01",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "soldier02",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "captain",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-ambush-herd-raiders",
+    "Region": "greenvalley",
+    "Biome": "ridge",
+    "Kind": "Ambush",
+    "Tier": 5,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 1,
+          "Y": 4
+        },
+        {
+          "X": 4,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "minotaur03",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger01",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "minotaur04",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger05",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "minotaur03",
+              "Level": 7,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur04",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 20
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "minotaur01",
+              "Level": 7,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-ambush-copse-cutthroats",
+    "Region": "greenvalley",
+    "Biome": "copse",
+    "Kind": "Ambush",
+    "Tier": 5,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 2
+        },
+        {
+          "X": 3,
+          "Y": 5
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "ganger02",
+              "Level": 5,
+              "X": 0,
+              "Y": 2,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger05",
+              "Level": 5,
+              "X": 5,
+              "Y": 2,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "ganger06",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger03",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger04",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "goblinthug00",
+              "Level": 7,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger02",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 15
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "ganger06",
+              "Level": 7,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger05",
+              "Level": 7,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-ambush-storm-wing",
+    "Region": "greenvalley",
+    "Biome": "moor",
+    "Kind": "Ambush",
+    "Tier": 6,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "harpy02",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy03",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "harpy01",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "bat02",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "bat01",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "harpy03",
+              "Level": 7,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy02",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 20
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "werewolf00",
+              "Level": 8,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf03",
+              "Level": 8,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "harpy03",
+              "Level": 8,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy01",
+              "Level": 8,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-ambush-tithe-reckoning",
+    "Region": "greenvalley",
+    "Biome": "moor",
+    "Kind": "Ambush",
+    "Tier": 6,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 4
+        },
+        {
+          "X": 5,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "soldier01",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "soldier02",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "soldier03",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "captain",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger06",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "soldier00",
+              "Level": 7,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "soldier03",
+              "Level": 7,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 20
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "minotaur04",
+              "Level": 8,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger05",
+              "Level": 7,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "captain",
+              "Level": 8,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "soldier02",
+              "Level": 8,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-hunt-slime-meadow",
+    "Region": "greenvalley",
+    "Biome": "moor",
+    "Kind": "Hunt",
+    "Tier": 1,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "slime00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "slime01",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "slime00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "slime02",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "slime01",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "slime00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "slime02",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 20
+            }
+          ]
+        }
+      ],
+      "Rules": [
+        "slimetrail"
+      ]
+    }
+  },
+  {
+    "Id": "gv-hunt-frog-reeds",
+    "Region": "greenvalley",
+    "Biome": "river",
+    "Kind": "Hunt",
+    "Tier": 1,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "frog00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "frog01",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "frog02",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "frog00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "toad00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-hunt-bat-hollow",
+    "Region": "greenvalley",
+    "Biome": "ridge",
+    "Kind": "Hunt",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 1,
+          "Y": 3
+        },
+        {
+          "X": 4,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "bat00",
+              "Level": 2,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "bat01",
+              "Level": 2,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "bat02",
+              "Level": 2,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "bat00",
+              "Level": 2,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "bat01",
+              "Level": 2,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "bat02",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-hunt-wolf-tracks",
+    "Region": "greenvalley",
+    "Biome": "moor",
+    "Kind": "Hunt",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "wolf00",
+              "Level": 2,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf01",
+              "Level": 2,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "wolf02",
+              "Level": 2,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "wolf03",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf00",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 20
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "wolf01",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-hunt-slime-bog",
+    "Region": "greenvalley",
+    "Biome": "river",
+    "Kind": "Hunt",
+    "Tier": 3,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "slime01",
+              "Level": 3,
+              "X": 1,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "slime02",
+              "Level": 3,
+              "X": 4,
+              "Y": 1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "slime03",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "slime00",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "slime02",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "slime01",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 15
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "slime03",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ],
+      "Rules": [
+        "slimetrail"
+      ]
+    }
+  },
+  {
+    "Id": "gv-hunt-skelepede-barrow",
+    "Region": "greenvalley",
+    "Biome": "ridge",
+    "Kind": "Hunt",
+    "Tier": 3,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 3
+        },
+        {
+          "X": 5,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "skelepede00",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "undead00",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "skelepede01",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "undead00",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "skelepede00",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 20
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "skelepede01",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-hunt-harpy-crags",
+    "Region": "greenvalley",
+    "Biome": "ridge",
+    "Kind": "Hunt",
+    "Tier": 4,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 2
+        },
+        {
+          "X": 3,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "harpy01",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy02",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "harpy01",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "bat02",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "harpy03",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy02",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 20
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "harpy03",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-hunt-goblin-den",
+    "Region": "greenvalley",
+    "Biome": "copse",
+    "Kind": "Hunt",
+    "Tier": 4,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 1,
+          "Y": 4
+        },
+        {
+          "X": 4,
+          "Y": 2
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "goblinthug00",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger00",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "ganger01",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger03",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger04",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "goblinthug00",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger00",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 20
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "ganger04",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger03",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-hunt-toad-shallows",
+    "Region": "greenvalley",
+    "Biome": "river",
+    "Kind": "Hunt",
+    "Tier": 5,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 5
+        },
+        {
+          "X": 5,
+          "Y": 5
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "frog01",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "frog03",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "toad00",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "frog02",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "frog00",
+              "Level": 7,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "frog01",
+              "Level": 7,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 15
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "toad00",
+              "Level": 7,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "frog03",
+              "Level": 7,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-hunt-wolf-den",
+    "Region": "greenvalley",
+    "Biome": "copse",
+    "Kind": "Hunt",
+    "Tier": 5,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 3
+        },
+        {
+          "X": 3,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "wolf00",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf01",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf02",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "wolf03",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "werewolf00",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "wolf01",
+              "Level": 7,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf02",
+              "Level": 7,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 20
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "werewolf00",
+              "Level": 7,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-hunt-barrow-dead",
+    "Region": "greenvalley",
+    "Biome": "ridge",
+    "Kind": "Hunt",
+    "Tier": 6,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 1,
+          "Y": 2
+        },
+        {
+          "X": 4,
+          "Y": 2
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "undead00",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "skelepede00",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "skelepede01",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "undead00",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "undead00",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "skelepede01",
+              "Level": 7,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "skelepede00",
+              "Level": 7,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 20
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "undead00",
+              "Level": 8,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "skelepede01",
+              "Level": 8,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "undead00",
+              "Level": 8,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-hunt-high-moor-mix",
+    "Region": "greenvalley",
+    "Biome": "moor",
+    "Kind": "Hunt",
+    "Tier": 6,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "wolf02",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy02",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "slime03",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "bat02",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "frog03",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf03",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "werewolf00",
+              "Level": 7,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy03",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "slime03",
+              "Level": 8,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf02",
+              "Level": 8,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 20
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "harpy03",
+              "Level": 8,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "werewolf00",
+              "Level": 8,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ],
+      "Rules": [
+        "slimetrail"
+      ]
+    }
+  },
+  {
+    "Id": "gv-game-deer-glade",
+    "Region": "greenvalley",
+    "Biome": "copse",
+    "Kind": "GameAnimals",
+    "Tier": 1,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 3
+        },
+        {
+          "X": 5,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "deer",
+              "Level": 1,
+              "X": 1,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "deer",
+              "Level": 1,
+              "X": 4,
+              "Y": 1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "deer",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "deer",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-game-boar-thicket",
+    "Region": "greenvalley",
+    "Biome": "copse",
+    "Kind": "GameAnimals",
+    "Tier": 1,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 1,
+          "Y": 4
+        },
+        {
+          "X": 4,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "boar",
+              "Level": 1,
+              "X": 2,
+              "Y": 1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "boar",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "boar",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-game-buffalo-ford",
+    "Region": "greenvalley",
+    "Biome": "river",
+    "Kind": "GameAnimals",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "buffalo",
+              "Level": 2,
+              "X": 2,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "buffalo",
+              "Level": 2,
+              "X": 3,
+              "Y": 1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "buffalo",
+              "Level": 2,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "deer",
+              "Level": 2,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-game-deer-and-wolves",
+    "Region": "greenvalley",
+    "Biome": "moor",
+    "Kind": "GameAnimals",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "deer",
+              "Level": 2,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "deer",
+              "Level": 2,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "deer",
+              "Level": 2,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "wolf00",
+              "Level": 2,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 20
+            },
+            {
+              "Class": "wolf01",
+              "Level": 2,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 20
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-game-boar-sounder",
+    "Region": "greenvalley",
+    "Biome": "copse",
+    "Kind": "GameAnimals",
+    "Tier": 3,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 3
+        },
+        {
+          "X": 3,
+          "Y": 5
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "boar",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "boar",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "boar",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "boar",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "boar",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-game-buffalo-herd",
+    "Region": "greenvalley",
+    "Biome": "moor",
+    "Kind": "GameAnimals",
+    "Tier": 3,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "buffalo",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "buffalo",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "buffalo",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "deer",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "deer",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "buffalo",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-game-stalked-herd",
+    "Region": "greenvalley",
+    "Biome": "moor",
+    "Kind": "GameAnimals",
+    "Tier": 4,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 5
+        },
+        {
+          "X": 5,
+          "Y": 5
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "deer",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "deer",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "buffalo",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "wolf02",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf03",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "boar",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "buffalo",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-game-ridge-boars",
+    "Region": "greenvalley",
+    "Biome": "ridge",
+    "Kind": "GameAnimals",
+    "Tier": 4,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 3
+        },
+        {
+          "X": 3,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "boar",
+              "Level": 4,
+              "X": 1,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "boar",
+              "Level": 4,
+              "X": 4,
+              "Y": 1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "boar",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "boar",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "wolf01",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 20
+            },
+            {
+              "Class": "boar",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-wildboss-moor-werewolf",
+    "Region": "greenvalley",
+    "Biome": "moor",
+    "Kind": "WildBoss",
+    "Tier": 3,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 4
+        },
+        {
+          "X": 5,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "wolf00",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf01",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "wolf02",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf03",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "werewolf00",
+              "Level": 5,
+              "X": 2,
+              "Y": 1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-wildboss-herd-boss",
+    "Region": "greenvalley",
+    "Biome": "ridge",
+    "Kind": "WildBoss",
+    "Tier": 4,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 1,
+          "Y": 3
+        },
+        {
+          "X": 4,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "minotaur03",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur04",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "ganger05",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger06",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "minotaur01",
+              "Level": 6,
+              "X": 3,
+              "Y": 1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-wildboss-harpy-queen",
+    "Region": "greenvalley",
+    "Biome": "ridge",
+    "Kind": "WildBoss",
+    "Tier": 4,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "harpy01",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy02",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "bat01",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "bat02",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy01",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "harpy03",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-wildboss-bog-toad",
+    "Region": "greenvalley",
+    "Biome": "river",
+    "Kind": "WildBoss",
+    "Tier": 5,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 1,
+          "Y": 4
+        },
+        {
+          "X": 4,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "frog00",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "frog01",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "frog03",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "slime02",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "slime03",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "toad00",
+              "Level": 7,
+              "X": 2,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "frog02",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ],
+      "Rules": [
+        "slimetrail"
+      ]
+    }
+  },
+  {
+    "Id": "gv-wildboss-barrow-king",
+    "Region": "greenvalley",
+    "Biome": "ridge",
+    "Kind": "WildBoss",
+    "Tier": 6,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 3
+        },
+        {
+          "X": 5,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "undead00",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "skelepede00",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "skelepede01",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "undead00",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "undead00",
+              "Level": 8,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "skelepede01",
+              "Level": 8,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 20
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "minotaur02",
+              "Level": 9,
+              "X": 2,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "undead00",
+              "Level": 8,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-wildboss-tithe-deserter",
+    "Region": "greenvalley",
+    "Biome": "moor",
+    "Kind": "WildBoss",
+    "Tier": 6,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 5
+        },
+        {
+          "X": 3,
+          "Y": 5
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "ganger02",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger05",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "soldier03",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "soldier02",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "ganger06",
+              "Level": 8,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "goblinthug00",
+              "Level": 8,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 20
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "captain",
+              "Level": 9,
+              "X": 3,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "soldier00",
+              "Level": 8,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-guardian-stone-slimes",
+    "Region": "greenvalley",
+    "Biome": "moor",
+    "Kind": "Guardian",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 1,
+          "Y": 4
+        },
+        {
+          "X": 4,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "slime00",
+              "Level": 2,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "slime01",
+              "Level": 2,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "slime02",
+              "Level": 2,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "slime03",
+              "Level": 2,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "ward_engine",
+              "Level": 2,
+              "X": 2,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "slime00",
+              "Level": 2,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ],
+      "Rules": [
+        "slimetrail"
+      ]
+    }
+  },
+  {
+    "Id": "gv-guardian-mana-drawn-wolves",
+    "Region": "greenvalley",
+    "Biome": "moor",
+    "Kind": "Guardian",
+    "Tier": 3,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 3
+        },
+        {
+          "X": 5,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "wolf00",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf01",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "wolf02",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf03",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "ward_engine",
+              "Level": 3,
+              "X": 3,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "werewolf00",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-guardian-ridge-stone",
+    "Region": "greenvalley",
+    "Biome": "ridge",
+    "Kind": "Guardian",
+    "Tier": 4,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 1,
+          "Y": 2
+        },
+        {
+          "X": 4,
+          "Y": 2
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "bat00",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "bat01",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "bat02",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "harpy01",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy02",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "ward_engine",
+              "Level": 5,
+              "X": 2,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy03",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-guardian-river-stone",
+    "Region": "greenvalley",
+    "Biome": "river",
+    "Kind": "Guardian",
+    "Tier": 4,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "frog00",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "frog01",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "frog03",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "toad00",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "slime03",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "frog02",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 15
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "ward_engine",
+              "Level": 6,
+              "X": 3,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "toad00",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-guardian-barrow-stone",
+    "Region": "greenvalley",
+    "Biome": "ridge",
+    "Kind": "Guardian",
+    "Tier": 5,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 4
+        },
+        {
+          "X": 5,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "skelepede00",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "skelepede01",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "undead00",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "undead00",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "skelepede01",
+              "Level": 7,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "undead00",
+              "Level": 7,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 20
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "ward_engine",
+              "Level": 7,
+              "X": 2,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "skelepede00",
+              "Level": 7,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-guardian-claimant-camp",
+    "Region": "greenvalley",
+    "Biome": "moor",
+    "Kind": "Guardian",
+    "Tier": 6,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 1,
+          "Y": 3
+        },
+        {
+          "X": 4,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "soldier00",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "soldier01",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "ganger04",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger05",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger06",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "soldier03",
+              "Level": 7,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "captain",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "minotaur04",
+              "Level": 8,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "soldier02",
+              "Level": 8,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 20
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "ward_engine",
+              "Level": 9,
+              "X": 3,
+              "Y": 1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "captain",
+              "Level": 8,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-defend-hamlet-wolves",
+    "Region": "greenvalley",
+    "Biome": "moor",
+    "Kind": "Defend",
+    "Tier": 1,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 5
+        },
+        {
+          "X": 5,
+          "Y": 5
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "wolf00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf01",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "wolf00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf02",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "wolf03",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-defend-mill-gangers",
+    "Region": "greenvalley",
+    "Biome": "river",
+    "Kind": "Defend",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 4
+        },
+        {
+          "X": 3,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "ganger00",
+              "Level": 2,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger01",
+              "Level": 2,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "goblinthug00",
+              "Level": 2,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger03",
+              "Level": 2,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "ganger00",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger04",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 20
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "ganger03",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-defend-shrine-dead",
+    "Region": "greenvalley",
+    "Biome": "ridge",
+    "Kind": "Defend",
+    "Tier": 3,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 1,
+          "Y": 3
+        },
+        {
+          "X": 4,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "undead00",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "skelepede00",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "skelepede01",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "undead00",
+              "Level": 3,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "skelepede00",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "skelepede01",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-defend-farm-tithe",
+    "Region": "greenvalley",
+    "Biome": "moor",
+    "Kind": "Defend",
+    "Tier": 4,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 4
+        },
+        {
+          "X": 5,
+          "Y": 4
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "soldier00",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "soldier01",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "soldier02",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger02",
+              "Level": 4,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "captain",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "soldier03",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 20
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "soldier01",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "soldier00",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-defend-copse-village",
+    "Region": "greenvalley",
+    "Biome": "copse",
+    "Kind": "Defend",
+    "Tier": 5,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 2,
+          "Y": 2
+        },
+        {
+          "X": 3,
+          "Y": 5
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "harpy01",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "harpy02",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "wolf02",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf03",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "werewolf00",
+              "Level": 5,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "harpy03",
+              "Level": 7,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "bat02",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "werewolf00",
+              "Level": 7,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wolf01",
+              "Level": 7,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 20
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "gv-defend-bridge-town",
+    "Region": "greenvalley",
+    "Biome": "river",
+    "Kind": "Defend",
+    "Tier": 6,
+    "Stage": {
+      "Blocks": [
+        {
+          "X": 0,
+          "Y": 3
+        },
+        {
+          "X": 5,
+          "Y": 3
+        }
+      ],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "ganger05",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger06",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "soldier03",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "minotaur03",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "minotaur04",
+              "Level": 6,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "captain",
+              "Level": 7,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "soldier02",
+              "Level": 7,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "minotaur04",
+              "Level": 8,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "ganger06",
+              "Level": 8,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 20
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "minotaur01",
+              "Level": 8,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "captain",
+              "Level": 8,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
