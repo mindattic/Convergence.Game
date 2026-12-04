@@ -27,7 +27,11 @@ namespace Convergence.App
 
         private readonly string regionId;
         private VisualElement map;
+        private VisualElement card;
         private RegionDef region;
+
+        /// <summary>A node's hit area on the map, in art pixels (its pin is drawn smaller inside it).</summary>
+        public const float NodeHit = 56f;
         private WorldMapSky sky;
 
         /// <summary><paramref name="regionId"/> null shows the caravan's region (<c>SaveData.World.RegionId</c>), else
@@ -58,6 +62,15 @@ namespace Convergence.App
             BuildTiles(map, region);
             sky.AddClouds(map, whole);
             BuildHaze(map, region);
+            // GG-T1722: the open roads and the you-are-here pin, at a constant screen width and size.
+            BuildNodes(map, region);
+            // GG-T1731: the location card floats over the map's right side; tapping a node fills it, Close empties it.
+            card = new VisualElement { name = "worldmap-card", pickingMode = PickingMode.Ignore };
+            card.style.position = Position.Absolute;
+            card.style.right = Space.S16; card.style.bottom = Space.S16;
+            card.style.width = Length.Percent(46);
+            card.style.maxWidth = 560;
+            col.Add(card);
             sky.AddGrade(map, whole);
             var w = App.Save?.World;
             sky.Show(w != null ? WorldSaveAdapter.Clock(w) : new Convergence.Core.World.WorldClock(), w?.WildSeed ?? 0, region.Id);
@@ -176,6 +189,118 @@ namespace Convergence.App
         {
             float u = 1f - Mathf.Clamp01(inward);
             return u * u * (3f - 2f * u);
+        }
+
+        /// <summary>A tappable pin per node (GG-T1731); a tap that turns into a drag pans instead (<see cref="PanZoomView"/>).
+        /// Name plates and kind glyphs are GG-T1725's.</summary>
+        private void BuildNodes(VisualElement map, RegionDef r)
+        {
+            foreach (var n in r.Nodes)
+            {
+                if (n == null || string.IsNullOrEmpty(n.Id)) continue;
+                var node = n;
+                var hit = Place(map, "worldmap-node-" + n.Id, new Rect(n.X - NodeHit / 2f, n.Y - NodeHit / 2f, NodeHit, NodeHit));
+                hit.pickingMode = PickingMode.Position;
+                hit.style.alignItems = Align.Center;
+                hit.style.justifyContent = Justify.Center;
+                var pin = new VisualElement { pickingMode = PickingMode.Ignore };
+                pin.style.width = Length.Percent(40); pin.style.height = Length.Percent(40);
+                pin.style.backgroundColor = Palette.Gold;
+                pin.style.borderTopLeftRadius = pin.style.borderTopRightRadius = pin.style.borderBottomLeftRadius = pin.style.borderBottomRightRadius = Length.Percent(50);
+                pin.style.borderTopWidth = pin.style.borderBottomWidth = pin.style.borderLeftWidth = pin.style.borderRightWidth = 2;
+                pin.style.borderTopColor = pin.style.borderBottomColor = pin.style.borderLeftColor = pin.style.borderRightColor = Palette.Ink;
+                hit.Add(pin);
+                hit.RegisterCallback<ClickEvent>(_ => ShowCard(node));
+            }
+        }
+
+        /// <summary>The location card (BIBLE §28.3, GG-T1731): illustration, name, kind, lore lines and, for a battle, its
+        /// Challenge rating; Enter opens the node's stage through <see cref="StageLauncher"/> once it is unlocked.</summary>
+        private void ShowCard(NodeDef n)
+        {
+            if (card == null) return;
+            card.Clear();
+            card.pickingMode = PickingMode.Position;
+            var c = App.Content;
+            var s = App.Save;
+            var stage = n.Kind == NodeKind.Stage ? c?.TryStage(n.StageId) : null;
+
+            var panel = Ui.Panel(card, null, false, "worldmap-card-panel");
+            var art = new VisualElement { name = "worldmap-card-art", pickingMode = PickingMode.Ignore };
+            art.style.height = 180;
+            art.style.backgroundImage = new StyleBackground(Art.Background(IllustrationTheme(c, n, region)));
+            art.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Cover);
+            Ui.Margin(art, bottom: Space.S8);
+            panel.Add(art);
+            Ui.Heading(LocationName(n, stage), panel, "gold").name = "worldmap-card-name";
+            Ui.Caption(KindLabel(n.Kind), panel, "dim").name = "worldmap-card-kind";
+            if (!string.IsNullOrWhiteSpace(n.Lore)) Ui.Para(n.Lore.Trim(), panel).name = "worldmap-card-lore";
+
+            bool can = false;
+            string why = null;
+            if (stage != null)
+            {
+                var stages = c.CampaignStages();
+                int index = stages.FindIndex(x => x.Id == stage.Id);
+                int recommended = stage.LevelOverride ?? Progression.RecommendedLevel(Math.Max(0, index));
+                string rating = Challenge(recommended, PartyLevel(s));
+                Ui.Field("Challenge", $"{rating} · Lv {recommended}", panel, rating == "Hard" ? "bad" : rating == "Easy" ? "good" : null, "worldmap-card-challenge");
+                can = s == null || index < 0 || Progression.IsStageUnlocked(c, s, index);
+                if (!can) why = "Locked";
+                else if (s != null && s.Party.Count == 0) { can = false; why = "Put someone in the party first."; }
+            }
+
+            var foot = Ui.Footer(card, "worldmap-card-footer");
+            RowIcon.IconButton("Close", RowKind.Close, CloseCard, "btn--small", foot).name = "worldmap-card-close";
+            var mid = Ui.El("col grow", foot);
+            mid.style.flexShrink = 1; mid.style.minWidth = 0;
+            if (stage == null) return;
+            if (!can && !string.IsNullOrEmpty(why)) Ui.Para(why, mid, "bad").name = "worldmap-card-why";
+            string stageId = stage.Id;
+            var enter = RowIcon.IconButton("Enter", RowKind.Enter, () => StageLauncher.Launch(stageId, false), "btn--primary", foot);
+            enter.name = "worldmap-card-enter";
+            Ui.SetEnabled(enter, can);
+        }
+
+        private void CloseCard()
+        {
+            if (card == null) return;
+            card.Clear();
+            card.pickingMode = PickingMode.Ignore;
+        }
+
+        /// <summary>The card's art: the backdrop of the stage's region for a battle, else of the map's own region.</summary>
+        private static string IllustrationTheme(ContentDb c, NodeDef n, RegionDef r) =>
+            (n.Kind == NodeKind.Stage && n.StageId != null ? c?.ThemeOf(n.StageId)?.Id : null) ?? r?.Id;
+
+        /// <summary>The node's own name, else its stage's, else its id.</summary>
+        public static string LocationName(NodeDef n, StageDef stage) =>
+            !string.IsNullOrWhiteSpace(n?.Name) ? n.Name : !string.IsNullOrWhiteSpace(stage?.Name) ? stage.Name : n?.Id ?? "";
+
+        /// <summary>The kind line in capitals (FORTRESS, SETTLEMENT, RUIN, CAMP…); a stage node is a BATTLEGROUND.</summary>
+        public static string KindLabel(NodeKind k) => k == NodeKind.Stage ? "BATTLEGROUND" : k.ToString().ToUpperInvariant();
+
+        /// <summary>Easy / Medium / Hard: the stage's recommended level against the party's (two or more levels under is
+        /// Easy, two or more over is Hard).</summary>
+        public static string Challenge(int recommended, int partyLevel)
+        {
+            int d = recommended - partyLevel;
+            return d <= -2 ? "Easy" : d >= 2 ? "Hard" : "Medium";
+        }
+
+        /// <summary>The active party's mean level, rounded; 1 with no party or save.</summary>
+        public static int PartyLevel(SaveData s)
+        {
+            if (s?.Party == null) return 1;
+            int sum = 0, count = 0;
+            foreach (var id in s.Party)
+            {
+                var h = s.Hero(id);
+                if (h == null) continue;
+                sum += Progression.Level(h);
+                count++;
+            }
+            return count == 0 ? 1 : Mathf.Max(1, Mathf.RoundToInt(sum / (float)count));
         }
 
         private static string Title(string id) => string.IsNullOrEmpty(id) ? "Map" : char.ToUpperInvariant(id[0]) + id.Substring(1);
