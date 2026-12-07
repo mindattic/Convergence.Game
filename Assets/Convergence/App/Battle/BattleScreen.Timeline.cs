@@ -25,9 +25,10 @@ namespace Convergence.App
         /// party mana strip and the action row.</summary>
         private static float TimelineY => BoardBottom + Space.S8 + TimelineFrameHeight / 2f;
         /// <summary>GG-T2142: the frame reserves its own row under the diamonds for the gap hint (the seconds and what fits), so the
-        /// mana strip and the action row under the frame never cover it, whatever size the text draws at.</summary>
-        private const float GapLabelHeight = Size.Icon;
-        private const float TimelineFrameHeight = TrackY + IconSpan / 2f + Space.S4 + GapLabelHeight;
+        /// mana strip and the action row under the frame never cover it, whatever size the text draws at. GG-T2403: the row is one
+        /// text line as it lays out (<see cref="TitleLineHeight"/>, which follows the type size) plus the scrim's padding.</summary>
+        private static float GapLabelHeight => TitleLineHeight + 2 * Space.S4;
+        private static float TimelineFrameHeight => TrackY + IconSpan / 2f + Space.S4 + GapLabelHeight;
         private static float TimelineBottom => TimelineY + TimelineFrameHeight / 2f;
         /// <summary>The track line's y inside the timeline frame; every icon centres on it.</summary>
         private const float TrackY = 75f;
@@ -66,7 +67,7 @@ namespace Convergence.App
         /// <summary>x of the "acts now" end of the track (u = 0): an icon there touches the prominence slot.</summary>
         private static float TrackX0 => Fit.Edge + SlotSpan + Space.S16 + IconSpan / 2f;
         /// <summary>x of u = 1 (BarSeconds away): an icon there ends a gutter short of the recovery tray.</summary>
-        private static float TrackX1 => TrayX0 - Space.S16 - IconSpan / 2f;
+        private static float TrackX1 => TrayX0 - 2 * Space.TargetHalfGap - IconSpan / 2f; // GG-T2403: R7's gap from the tray's chip
 
         // ── The recovery tray (GG-T319): after acting, a turn icon spends its recovery OFF the bar, here, between the
         // track's right end and the stage edge. GG-T1954 (UX review #12): the tray is one chip (faded faces and "Back in 2.4s", GG-T2428), not a lattice
@@ -169,11 +170,9 @@ namespace Convergence.App
 
         // ── The gap (GG-T311, §2.0): the stretch between the left edge and the next enemy icon is the party's time ──
         private VisualElement gapLane;
-        private Label gapLabel, gapYou;
+        private Label gapLabel;
         /// <summary>GG-T1944: the window lane is a block a chip tall, so it reads as a labelled stretch, not a line.</summary>
         private const float GapBlockHeight = Size.Chip;
-        /// <summary>GG-T1944: the narrowest lane (design px) that still carries its "YOU" label.</summary>
-        private const float GapYouMinWidth = 96f;
         /// <summary>GG-T1091 (§2.13.2): "Round 3 · 2 of 4 moved", above the track's left end, only when rounds are kept.</summary>
         private Label roundLabel;
         private static readonly Color GapRoomy = Palette.Vfx.GapRoomy, GapTight = Palette.Vfx.GapTight, GapNone = Palette.Vfx.Harmful;
@@ -186,14 +185,6 @@ namespace Convergence.App
             gapLane.style.borderTopLeftRadius = gapLane.style.borderTopRightRadius = gapLane.style.borderBottomLeftRadius = gapLane.style.borderBottomRightRadius = Radius.R8;
             gapLane.style.display = DisplayStyle.None;
             frame.Add(gapLane); // above the track, under the icons
-            gapYou = Ui.Text("YOU", "tiny shadow", gapLane);
-            gapYou.name = "tl-gap-you";
-            gapYou.pickingMode = PickingMode.Ignore;
-            gapYou.style.position = Position.Absolute;
-            gapYou.style.left = Space.S16; gapYou.style.top = Space.S0; gapYou.style.bottom = Space.S0;
-            gapYou.style.unityTextAlign = TextAnchor.MiddleLeft;
-            gapYou.style.color = Palette.Text;
-            Fonts.UseHeavy(gapYou);
             gapLabel = Ui.Text("", "tiny shadow", frame);
             gapLabel.name = "tl-gap-time";
             Ui.Scrim(gapLabel); // GG-T1898
@@ -257,7 +248,6 @@ namespace Convergence.App
             gapLane.style.backgroundColor = c.WithA(0.45f);
             gapLane.style.borderTopColor = gapLane.style.borderBottomColor = gapLane.style.borderLeftColor = gapLane.style.borderRightColor = c;
             gapLane.style.borderTopWidth = gapLane.style.borderBottomWidth = gapLane.style.borderLeftWidth = gapLane.style.borderRightWidth = 2f;
-            gapYou.style.display = w >= GapYouMinWidth ? DisplayStyle.Flex : DisplayStyle.None;
             string fits = skill && drag ? "move or skill" : drag ? "move only" : skill ? "skill only" : "Guard";
             if (TurnRules.OneHeroPerTurn(State) && (skill || drag)) // GG-T787 (§2.13.1): the gap holds one hero's one action
                 fits = "one hero: " + (skill && drag ? "move or skill" : drag ? "move" : "skill");

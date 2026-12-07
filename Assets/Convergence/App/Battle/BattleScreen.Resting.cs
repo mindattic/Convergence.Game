@@ -30,7 +30,7 @@ namespace Convergence.App
             trayHost = new VisualElement { name = "tl-tray", pickingMode = PickingMode.Ignore };
             trayHost.style.position = Position.Absolute;
             trayHost.style.width = TrayW;
-            trayHost.style.top = TrackY - Size.Target / 2f; trayHost.style.height = Size.Target;
+            trayHost.style.top = TrackY - Kit.Row / 2f; trayHost.style.height = Kit.Row; // GG-T2403: one tap row, centred on the track
             trayHost.style.flexDirection = FlexDirection.Row;
             trayHost.style.justifyContent = Justify.FlexEnd;
             trayHost.style.alignItems = Align.Center;
@@ -40,6 +40,7 @@ namespace Convergence.App
             restingChip = Ui.Chip("", trayHost, onClick: TapRestingChip, name: "tl-resting");
             restingChip.style.marginLeft = restingChip.style.marginRight = restingChip.style.marginTop = restingChip.style.marginBottom = Space.S0;
             restingChip.style.maxWidth = TrayW;
+            restingChip.style.height = Kit.Row; // as tall as the tray's row, never taller when its line wraps
             restingChip.style.flexShrink = 1; // beside the GG-T2160 vanished marker it narrows and wraps
             restingLabel = restingChip.Q<Label>();
             restingLabel.style.whiteSpace = WhiteSpace.Normal; // a large type scale wraps to two lines rather than cutting the time

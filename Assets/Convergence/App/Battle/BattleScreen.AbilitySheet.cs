@@ -39,14 +39,8 @@ namespace Convergence.App
             var cell = abilitiesButton = HudCell(bar);
             cell.name = "abilities";
             Ui.Pressable(cell);
-            var thumb = Ui.El(null, cell);
-            thumb.name = "abilities-thumb";
-            thumb.pickingMode = PickingMode.Ignore;
-            thumb.style.width = thumb.style.height = Size.IconL;
-            thumb.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
-            var word = Ui.Text("Abilities", "tiny", cell);
-            word.pickingMode = PickingMode.Ignore;
-            Ui.Marquee(word);
+            var thumb = new VisualElement { name = "abilities-thumb" };
+            Ui.Marquee(CellFace(cell, thumb, "Abilities"));
             var dot = Ui.El(null, cell);
             dot.name = "abilities-dot";
             dot.pickingMode = PickingMode.Ignore;

@@ -293,10 +293,7 @@ namespace Convergence.App
             var cell = infoButton = HudCell(bar);
             cell.name = "info";
             Ui.Pressable(cell);
-            var icon = cell.KindIcon(RowKind.Eye);
-            icon.style.width = icon.style.height = Size.IconL;
-            icon.style.marginRight = Space.S0;
-            Ui.Text("Info", "tiny", cell).pickingMode = PickingMode.Ignore;
+            CellFace(cell, cell.KindIcon(RowKind.Eye), "Info");
             cell.RegisterCallback<ClickEvent>(_ => ToggleExamine());
         }
 
@@ -307,7 +304,7 @@ namespace Convergence.App
 
         /// <summary>GG-T1904 (owner 2026-11-28, §9.0): GUARD at the right end of the bottom action row, in thumb reach, built
         /// apart from the other cells (GG-T1914). Its Protection shield fills the cell above the GUARD
-        /// caption, which always shows: TextFit shrinks it to the 30 px floor rather than hiding it (GG-T2112).</summary>
+        /// caption, laid out as every cell is (<see cref="CellFace"/>).</summary>
         private void BuildGuardCell(VisualElement bar)
         {
             var cell = guardButton = HudCell(bar);
@@ -317,26 +314,34 @@ namespace Convergence.App
             cell.style.borderTopColor = cell.style.borderBottomColor = cell.style.borderLeftColor = cell.style.borderRightColor = GuardEdge;
             Ui.Pressable(cell);
             cell.RegisterCallback<ClickEvent>(_ => { ExitExamine(); if (CanCommand()) Commit(new ShieldCommand()); });
-            var icon = Ui.El(null, cell); icon.name = "icon";
-            icon.pickingMode = PickingMode.Ignore;
-            icon.style.position = Position.Absolute;
-            icon.style.left = icon.style.top = icon.style.right = Space.S16;
+            var icon = new VisualElement { name = "icon" };
             icon.style.backgroundImage = new StyleBackground(Art.StatusIcon("protection"));
+            CellFace(cell, icon, "GUARD").name = "guard-label";
+        }
+
+        /// <summary>GG-T2403: the one layout of an action-row cell: <paramref name="icon"/> centred in the room above one
+        /// label line, the label centred on the cell's bottom padding, so Abilities, Info and GUARD share a baseline at any
+        /// type size and no label sits on the rim.</summary>
+        private static Label CellFace(VisualElement cell, VisualElement icon, string word)
+        {
+            cell.style.justifyContent = Justify.FlexEnd;
+            cell.style.alignItems = Align.Stretch;
+            Ui.Pad(cell, Space.S0, Space.S4, Space.S0, Space.S4);
+            if (icon.parent != cell) cell.Insert(0, icon);
+            icon.pickingMode = PickingMode.Ignore;
+            icon.style.flexGrow = 1; icon.style.flexShrink = 1; icon.style.flexBasis = 0;
+            icon.style.width = icon.style.height = StyleKeyword.Auto;
+            icon.style.minHeight = Space.S0;
+            icon.style.marginLeft = icon.style.marginRight = icon.style.marginTop = icon.style.marginBottom = Space.S0;
             icon.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
-            var caption = Ui.Text("GUARD", "tiny shadow", cell);
-            caption.name = "guard-label";
-            caption.pickingMode = PickingMode.Ignore;
-            caption.style.position = Position.Absolute;
-            caption.style.left = caption.style.right = Space.S0;
-            caption.style.bottom = Space.S8;
-            caption.style.unityTextAlign = TextAnchor.LowerCenter;
-            caption.style.whiteSpace = WhiteSpace.NoWrap;
-            Fonts.UseHeavy(caption);
-            cell.RegisterCallback<GeometryChangedEvent>(_ =>
-            {
-                var need = caption.MeasureTextSize(caption.text, 0, VisualElement.MeasureMode.Undefined, 0, VisualElement.MeasureMode.Undefined);
-                icon.style.bottom = Space.S8 + need.y;
-            });
+            var label = Ui.Text(word, "tiny shadow", cell);
+            label.pickingMode = PickingMode.Ignore;
+            label.style.flexShrink = 0;
+            label.style.height = TitleLineHeight;
+            label.style.unityTextAlign = TextAnchor.MiddleCenter;
+            label.style.whiteSpace = WhiteSpace.NoWrap;
+            Fonts.UseHeavy(label);
+            return label;
         }
 
         /// <summary>One cell of the action row: a window-framed column that takes an even share of the row.</summary>
