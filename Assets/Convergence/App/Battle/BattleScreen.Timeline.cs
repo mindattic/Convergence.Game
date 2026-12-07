@@ -824,12 +824,12 @@ namespace Convergence.App
             foreach (var id in trayFlights.Keys) if (timelineIconViews.TryGetValue(id, out var fv)) fv.BringToFront();
         }
 
-        /// <summary>Puts one icon at its target centre and scale, or partway there while a tray flight runs, and draws its
+        /// <summary>Puts one icon at its target centre and scale, or partway there (spinning, GG-T2438) while a tray flight runs, and draws its
         /// recovery ring (shown as far as the icon is in the tray).</summary>
         private void PlaceIcon(TimelineEntry e, float cx, float cy, float scale, float trayK, float now)
         {
             var icon = timelineIconViews[e.Id];
-            float x = cx - IconSpan / 2f, y = cy - IconSpan / 2f, blend = trayK;
+            float x = cx - IconSpan / 2f, y = cy - IconSpan / 2f, blend = trayK, spin = 0f;
             if (trayFlights.TryGetValue(e.Id, out var f))
             {
                 float k = f.dur <= 0f ? 1f : Mathf.Clamp01((now - f.t0) / f.dur);
@@ -838,7 +838,8 @@ namespace Convergence.App
                 {
                     float ek = Tween.EaseInOut(k);
                     x = Mathf.Lerp(f.x, x, ek);
-                    y = Mathf.Lerp(f.y, y, ek) - (trayK > 0.5f ? 34f : 0f) * Mathf.Sin(Mathf.PI * k); // a small hop into the tray
+                    y = Mathf.Lerp(f.y, y, ek);
+                    spin = 360f * ek; // GG-T2438: one spin to the right as it slides, its back showing mid-turn
                     scale = Mathf.Lerp(f.s, scale, ek);
                     blend = Mathf.Lerp(1f - trayK, trayK, ek);
                 }
@@ -850,8 +851,8 @@ namespace Convergence.App
             // GG-T1071: a pushback spins the diamond about its Y axis: its width follows |cos|, its back shows past 90°.
             float w = 1f;
             var back = icon.Q("tl-back");
-            if (pushSlides.TryGetValue(e.Id, out var ps) && trayK <= 0f)
-                w = CardFlip.Apply(back, ps.turns * 360f * PushEase(ps.k), 1f / IconSpan);
+            if (pushSlides.TryGetValue(e.Id, out var ps) && trayK <= 0f) spin = ps.turns * 360f * PushEase(ps.k);
+            if (spin > 0f) w = CardFlip.Apply(back, spin, 1f / IconSpan);
             else if (back != null) back.style.display = DisplayStyle.None;
             icon.style.scale = new Scale(new Vector2(scale * w, scale));
             iconScaleNow[e.Id] = scale;
@@ -880,7 +881,7 @@ namespace Convergence.App
         private IEnumerator PushSlide(int entryId, float fromU, float toU, float seconds)
         {
             if (!timelineIconViews.TryGetValue(entryId, out var icon) || inTray.Contains(entryId)) yield break;
-            trayFlights.Remove(entryId); // a half-finished tray hop would pull it off the track's Y
+            trayFlights.Remove(entryId); // a half-finished tray flight would pull it off the track's Y
             icon.style.transformOrigin = new TransformOrigin(Length.Percent(50), Length.Percent(50));
             icon.style.rotate = new Rotate(new Angle(0f));
             icon.BringToFront();

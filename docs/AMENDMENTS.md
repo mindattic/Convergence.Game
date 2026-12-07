@@ -2046,3 +2046,15 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
 - *Why:* owner, 2026-12-04: the diamond "boosts the damage of the entire attack sequence; it should be like a battery
   where most get used up in one attack but sometimes it will have enough 'juice' for more attacks", with "a radial loader
   around its edge so that you can see how much more time/rounds/uses it has in it."
+
+## 2026-12-07 — Card backs; the timeline spins instead of tossing (owner, GG-T2437, GG-T2438)
+
+- **Was:** an icon flying into or out of the timeline's resting chip at the right end hopped there in an arc; the card
+  back that a pushback spin or a recruit flip showed was a generated navy lattice texture, the same for every side.
+- **Now:** every actor board tile and timeline diamond has a card back from tokens (`CardBack`: the theme's pane colour, a
+  pewter rim, a team-tinted emblem, no portrait). One flip helper (`CardFlip.Flip`) turns anything about its Y axis: X
+  scale through |cos|, the back past 90°, the front past 270°, an optional sound, a crossfade under Reduce Motion;
+  `UnitView.ShowBack` holds a tile face down (for Prone, GG-T2427). The flight to and from the chip slides flat and spins
+  one full turn to the right, back showing mid-turn, as a pushback already did. BIBLE §9 (resting chip).
+- *Why:* owner, 2026-12-04: "when an actor is pushed back on the timeline they should spin to the right instead of being
+  'tossed like a football' back to the beginning", and tiles and diamonds both have "backs".
