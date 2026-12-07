@@ -573,7 +573,7 @@ namespace Convergence.EditorTools
     {
         /// <summary>Bumped whenever the rules below change, so Unity re-imports everything they touch on its own
         /// (3: GG-T499 Android overrides; 4: GG-T576 sky plates and sky bodies; 5: GG-T486 app icons).</summary>
-        public override uint GetVersion() => 6;
+        public override uint GetVersion() => 7; // 7: GG-T2434 Tutorial ASTC on Android
 
         private const string SomnolithFolder = "Assets/Convergence/Resources/Somnolith/";
 
@@ -665,6 +665,9 @@ namespace Convergence.EditorTools
             // 1 bit per pixel); its sky plate is soft, so ASTC 12x12 (~0.9 bits per pixel, ~60 KB each).
             else if (assetPath.Contains("/Skies/")) { a.maxTextureSize = 1024; a.format = TextureImporterFormat.ASTC_12x12; }
             else if (assetPath.Contains("/Sky/")) { a.maxTextureSize = 1024; a.format = TextureImporterFormat.ASTC_6x6; }
+            // GG-T2434: the coach's lesson illustrations (about 900x990, not multiples of 4) fell back to raw RGB24 under
+            // Android's automatic ETC2 (6 MB each, 42 MB for 32); ASTC takes any size.
+            else if (assetPath.Contains("/Tutorial/")) { a.maxTextureSize = 1024; a.format = TextureImporterFormat.ASTC_6x6; }
             else return;
             a.overridden = true;
             a.compressionQuality = 100; // "best" ASTC search: slower import, better blocks, same size
