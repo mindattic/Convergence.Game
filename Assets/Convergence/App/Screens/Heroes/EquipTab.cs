@@ -13,8 +13,6 @@ namespace Convergence.App
     /// <summary>The Hero screen's Equip tab (§25.4, GG-T435).</summary>
     internal sealed class EquipTab : HeroTab
     {
-        /// <summary>The slot grid's columns: the layout grid's 4 (docs/DESIGN_SYSTEM.md §5), as the tiles' USS flex-basis sets them.</summary>
-        private const int GridColumns = 4;
         private EquipmentSlot slot = EquipmentSlot.Weapon;
         private string previewId;
         public override string Id => "equip";
@@ -53,7 +51,9 @@ namespace Convergence.App
                 var it = C.TryItem(Equipment.Equipped(h, sl));
                 bool mastery = MasteryFor(sl);
                 bool enchanted = h.Armor.TryGetValue(sl, out var worn) && ArmorEnchanting.PassiveOf(C, worn.Enchant) != null; // GG-T179
-                var tile = Ui.El("kit-tile equip-tile", slotGrid);
+                // GG-T2416: each tile sits in a cell a quarter of the grid wide (the layout grid's 4 columns), so the last
+                // row's tiles keep the columns' width and centre under the rows above instead of leaving a hole.
+                var tile = Ui.El("kit-tile equip-tile", Ui.El("equip-cell", slotGrid));
                 tile.name = "equip-slot-" + sl; // GG-T448: so a specific slot can be selected by automation without clicking its display text
                 tile.KindIcon(RowKind.Item, it != null ? Art.ItemIcon(it.Id) : Art.UiIcon(HeroIcons.Slot(sl))); // GG-T718: the worn piece, else the slot's category icon
                 // GG-T2416: every slot tile's words at the one GUI size (R8): they wrap at that size rather than each
@@ -69,10 +69,6 @@ namespace Convergence.App
                 tile.EnableInClassList("equip-tile--selected", sl == slot);
                 Ui.Tappable(tile, () => { slot = s2; previewId = null; Refresh(); }, "ui.select");
             }
-            // GG-T2416: the last row is filled out with empty cells, so its tiles keep the columns of the rows above
-            // instead of growing to share the row (11 slots drew 4/4/3 with a wider third row).
-            for (int n = AutoEquip.Slots.Count(); n % GridColumns != 0; n++)
-                Ui.El("kit-tile equip-tile", slotGrid).style.visibility = Visibility.Hidden;
 
             if (!h.Domesticated)
             {

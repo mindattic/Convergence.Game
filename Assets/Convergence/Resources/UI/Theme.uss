@@ -436,7 +436,9 @@
 .kit-tile.is-pressed { border-color: var(--color-mana); background-color: var(--color-mana-tint); }
 .kit-tile--locked > .menu-icon { opacity: 0.6; } /* the padlock marks it; the label keeps its contrast (GG-T2085) */
 /* GG-T1972: the Equip tab's slot grid, four thumbnails a row; names wrap, never cut off */
-.equip-tile { flex-basis: 21%; height: auto; min-height: 160px; padding: var(--space-8) var(--space-4); justify-content: flex-start; }
+.equip-grid { justify-content: center; } /* GG-T2416: 11 slots read 4/4/3 with the short last row centred, no hole */
+.equip-cell { flex-basis: 25%; flex-grow: 0; flex-shrink: 0; } /* one column of the grid; its tile fills it, so a row's tiles share one height */
+.equip-tile { flex-basis: auto; height: auto; min-height: 160px; padding: var(--space-8) var(--space-4); justify-content: flex-start; }
 .equip-tile > .kit-tile-label, .equip-tile > .kit-tile-value { white-space: normal; }
 .equip-tile--selected { border-color: var(--color-mana); background-color: var(--color-well); translate: 0 3px; scale: 0.985 0.985; }
 

@@ -329,6 +329,24 @@ namespace Convergence.App
         private static float Measure(TextElement t, string s) =>
             t.MeasureTextSize(s ?? "", 0, VisualElement.MeasureMode.Undefined, 0, VisualElement.MeasureMode.Undefined).x;
 
+        /// <summary>
+        /// GG-T2416: the width lines are fitted to. A label sized to its own text is as wide as its longest word, which can
+        /// measure a rounding hair wider than the box it laid out: fitted to the box less <see cref="Slack"/>, that word was
+        /// split mid-word ("Glov-es", "Boo-ts" on the Equip tiles). A word within <see cref="Slack"/> of the box already
+        /// fits, so the width is never narrower than it.
+        /// </summary>
+        private static float BreakWidth(TextElement t, string source, float w)
+        {
+            float width = w - Slack;
+            foreach (var word in source.Split(' ', '\n'))
+            {
+                if (word.Length == 0) continue;
+                float m = Measure(t, word);
+                if (m > width && m <= w + Slack) width = m;
+            }
+            return width;
+        }
+
         private static void Wrap(TextElement t, float w, float fontSize)
         {
             var st = wraps.GetValue(t, _ => new WrapState());
@@ -361,7 +379,7 @@ namespace Convergence.App
             float maxLine = w; // untouched text: any narrowing re-checks it
             if (st.Source.Length > 0 && (st.Source.IndexOf(' ') >= 0 || Measure(t, st.Source) > w))
             {
-                var r = LineBreaker.Break(st.Source, w - Slack, s => Measure(t, s), Hyphenate);
+                var r = LineBreaker.Break(st.Source, BreakWidth(t, st.Source, w), s => Measure(t, s), Hyphenate);
                 if (r.Changed)
                 {
                     output = string.Join("\n", r.Lines);
