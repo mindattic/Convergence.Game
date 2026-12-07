@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -111,11 +112,11 @@ namespace Convergence.App
             onClose?.Invoke();
         }
 
-        private static int liveToasts;
-
-        /// <summary>The kit's toast (§4): a small pane named <c>toast</c>, for <paramref name="seconds"/>, in the band just under
-        /// the header (below the safe top), out of the thumb zone so it never covers a page's actions (GG-T2156); it lets
-        /// taps through. A second one stacks under the first, never over it (GG-T1867).</summary>
+        /// <summary>The kit's toast (§4): a small pane named <c>toast</c>, for <paramref name="seconds"/>, in the one toast lane
+        /// (GG-T2415). Its home is the band just under the header (<see cref="Size.ToastTop"/> below the safe top, the same
+        /// place on every screen, out of the thumb zone, GG-T2156); when a tab, button or other tappable (any
+        /// <c>.pressable</c>) or another live toast is in that band, it takes the nearest free band instead, so it never
+        /// covers a control. It lets taps through, and drops in and lifts out over time (a fade only under Reduce Motion).</summary>
         public static void Toast(string text, float seconds = 1.8f) => GameApp.I.StartCoroutine(ToastRoutine(text, seconds));
 
         private static IEnumerator ToastRoutine(string text, float seconds)
@@ -123,16 +124,78 @@ namespace Convergence.App
             var t = Text(text, "toast shadow", GameApp.I.Overlay);
             t.name = "toast";
             t.pickingMode = PickingMode.Ignore;
-            t.style.top = GameApp.SafeTop + Size.ToastTop + liveToasts * Size.ToastStack;
-            liveToasts++;
+            float home = GameApp.SafeTop + Size.ToastTop;
+            var lifted = new Translate(0, Tween.Calm ? 0f : -Kit.Gap);
+            t.style.top = home;
             t.style.opacity = 0;
-            yield return null;
+            t.style.translate = lifted;
+            yield return null; // one layout pass sizes the pane
+            if (t.panel != null) t.style.top = LaneTop(t, home);
             t.style.opacity = 1;
+            t.style.translate = new Translate(0, 0);
             yield return new WaitForSecondsRealtime(seconds);
             t.style.opacity = 0;
+            t.style.translate = lifted;
             yield return new WaitForSecondsRealtime(Timing.Standard);
             t.RemoveFromHierarchy();
-            liveToasts--;
+        }
+
+        /// <summary>GG-T2415: the top (in overlay px) of the free band nearest <paramref name="home"/> that fits
+        /// <paramref name="toast"/> between the safe top and the safe bottom without overlapping a shown tappable or another
+        /// toast across the pane's width; <paramref name="home"/> itself when it is free or nothing fits.</summary>
+        private static float LaneTop(VisualElement toast, float home)
+        {
+            var overlay = GameApp.I.Overlay;
+            float h = toast.layout.height, left = toast.layout.xMin, right = toast.layout.xMax;
+            if (float.IsNaN(h) || h <= 0f || float.IsNaN(left)) return home;
+            float floor = GameApp.SafeTop, ceil = GameApp.StageHeight - GameApp.SafeBottom;
+            var blocked = new List<Vector2>();
+            void Block(float top, float bottom, float xMin, float xMax)
+            {
+                if (xMax > left && xMin < right && bottom > top) blocked.Add(new Vector2(top, bottom));
+            }
+            GameApp.I.Stage.Query(className: "pressable").ForEach(e =>
+            {
+                if (!ShownRect(e, out var world)) return;
+                var r = overlay.WorldToLocal(world);
+                Block(r.yMin, r.yMax, r.xMin, r.xMax);
+            });
+            overlay.Query("toast").ForEach(o =>
+            {
+                if (o == toast || o.style.top.keyword != StyleKeyword.Undefined) return;
+                float oh = o.layout.height;
+                if (float.IsNaN(oh)) return;
+                Block(o.style.top.value.value, o.style.top.value.value + oh, o.layout.xMin, o.layout.xMax);
+            });
+            bool Free(float top) =>
+                top >= floor && top + h <= ceil && !blocked.Exists(b => top < b.y && top + h > b.x);
+            if (Free(home)) return home;
+            float best = home, bestDist = float.MaxValue;
+            foreach (var b in blocked)
+                foreach (float top in new[] { b.y + Kit.Gap, b.x - Kit.Gap - h })
+                    if (Mathf.Abs(top - home) < bestDist && Free(top)) { best = top; bestDist = Mathf.Abs(top - home); }
+            return best;
+        }
+
+        /// <summary>Whether <paramref name="e"/> is drawn (it and every ancestor displayed, visible and not transparent) and
+        /// its world rect clipped to any scroll view it sits in (a row scrolled out of view covers nothing).</summary>
+        private static bool ShownRect(VisualElement e, out Rect world)
+        {
+            world = e.worldBound;
+            for (var a = e; a != null; a = a.hierarchy.parent)
+            {
+                var rs = a.resolvedStyle;
+                if (rs.display == DisplayStyle.None || rs.visibility == Visibility.Hidden || rs.opacity <= 0f) return false;
+                if (a != e && a is ScrollView sv)
+                {
+                    var v = sv.contentViewport.worldBound;
+                    float xMin = Mathf.Max(world.xMin, v.xMin), yMin = Mathf.Max(world.yMin, v.yMin);
+                    float xMax = Mathf.Min(world.xMax, v.xMax), yMax = Mathf.Min(world.yMax, v.yMax);
+                    if (xMax <= xMin || yMax <= yMin) return false;
+                    world = Rect.MinMaxRect(xMin, yMin, xMax, yMax);
+                }
+            }
+            return world.width > 0f && world.height > 0f && !float.IsNaN(world.width);
         }
     }
 }
