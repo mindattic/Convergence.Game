@@ -8,7 +8,7 @@ namespace Convergence.App
     /// <summary>
     /// GG-T1947 (UX review §1.4 #4, §6 item 5, §9.0): enemy intent. While the party's window is open, each of the next two
     /// foes on the bar that would hurt a hero gets a thin red Bezier arrow (Shapes, filled and outlined) from its tile to
-    /// the hero it would hit hardest, with a damage badge at the arrow's middle: the range (and KO odds) from
+    /// the hero it would hit hardest, with a damage pill on the hero it points at (GG-T2421): the range (and KO odds) from
     /// <see cref="OutcomePreviewer.Intent"/>, the foes' own brains run on clones. It hides while dragging and while a
     /// timeline diamond's tap arrow shows, so the two never cross. Nothing moves, so Reduce Motion changes nothing.
     /// </summary>
@@ -49,11 +49,26 @@ namespace Convergence.App
             intentLayer.style.display = intentArrows.Count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
-        /// <summary>Runs the prediction and rebuilds the arrows and their badges.</summary>
+        /// <summary>One foe's predicted hit on the hero its arrow points at.</summary>
+        private struct IntentHit
+        {
+            public int FoeId, Min, Max;
+            public float Ko;
+        }
+
+        /// <summary>The current prediction by target hero id (GG-T2421), read by the hero's sheet.</summary>
+        private readonly Dictionary<int, IntentHit> intentHits = new Dictionary<int, IntentHit>();
+
+        /// <summary>A predicted hit as the pill shows it (GG-T2421): "7", "4–7", or "≤7" when it may whiff (min 0).</summary>
+        private static string IntentAmount(int min, int max) => min <= 0 ? $"≤{max}" : Range(min, max);
+
+        /// <summary>Runs the prediction and rebuilds the arrows and their damage pills.</summary>
         private void PredictIntent()
         {
             intentArrows.Clear();
+            intentHits.Clear();
             intentLayer.Clear();
+            var pillsOn = new Dictionary<int, int>();
             foreach (var intent in OutcomePreviewer.Intent(State, IntentActors))
             {
                 OutcomeTarget top = null;
@@ -61,21 +76,59 @@ namespace Convergence.App
                     if (t.DamageMax > 0 && (top == null || t.DamageMax > top.DamageMax)) top = t;
                 if (top == null || !IntentBend(intent.ActorId, top.UnitId, out var b0, out var b1, out var b2, out var b3)) continue;
                 intentArrows.Add((intent.ActorId, top.UnitId));
+                if (!intentHits.ContainsKey(top.UnitId))
+                    intentHits[top.UnitId] = new IntentHit { FoeId = intent.ActorId, Min = top.DamageMin, Max = top.DamageMax, Ko = top.KillChance };
                 var mid = (b0 + 3f * b1 + 3f * b2 + b3) / 8f;
-                string text = $"−{Range(top.DamageMin, top.DamageMax)}" + (top.KillChance > 0f ? (top.KillChance >= 1f ? " KO" : $" KO {Mathf.RoundToInt(top.KillChance * 100)}%") : "");
-                var badge = new Label(text) { name = "intent-badge-" + intent.ActorId, pickingMode = PickingMode.Ignore };
-                badge.AddToClassList("shadow");
-                badge.style.position = Position.Absolute;
-                badge.style.width = BoardView.Tile * 1.6f;
-                badge.style.left = mid.x - BoardView.Tile * 0.8f;
-                badge.style.top = mid.y - TypeScale.Base;
-                badge.style.unityTextAlign = TextAnchor.MiddleCenter;
-                badge.style.fontSize = TypeScale.Base;
-                badge.style.color = top.KillChance > 0f ? Palette.Gold : Palette.Text;
-                Fonts.UseHeavy(badge);
-                intentLayer.Add(badge);
+                pillsOn.TryGetValue(top.UnitId, out int n);
+                pillsOn[top.UnitId] = n + 1;
+                IntentPill(intent.ActorId, top, mid, n);
             }
             intentLayer.MarkDirtyRepaint();
+        }
+
+        /// <summary>
+        /// GG-T2421: the damage pill, on the target hero, not mid-arrow: a solid kit chip (dark plate, foe-red rim) holding
+        /// the predicted hit, and under it a skull chip with the KO odds when the hit can drop the hero. It sits centred on the
+        /// token's top corner on the side away from the arrow's bow, so the arrow never runs under its text; a second foe on
+        /// the same hero takes the other corner. Long-press the hero for the words ("Next hit: up to 7 damage").
+        /// </summary>
+        private void IntentPill(int foeId, OutcomeTarget top, Vector2 arrowMid, int nth)
+        {
+            if (!board.Units.TryGetValue(top.UnitId, out var tv)) return;
+            var c = BoardView.CenterOf(tv.Tile, tv.W, tv.H);
+            float halfW = tv.W * BoardView.Tile / 2f, halfH = tv.H * BoardView.Tile / 2f;
+            bool left = (arrowMid.x >= c.x) == (nth % 2 == 0);
+            var pill = new VisualElement { name = "intent-badge-" + foeId, pickingMode = PickingMode.Ignore };
+            pill.style.position = Position.Absolute;
+            pill.style.flexDirection = FlexDirection.Column;
+            pill.style.alignItems = Align.Center;
+            pill.style.left = left ? c.x - halfW : c.x + halfW;
+            pill.style.top = c.y - halfH;
+            pill.style.translate = new Translate(Length.Percent(-50), Length.Percent(-50));
+            IntentChip(Ui.Chip(IntentAmount(top.DamageMin, top.DamageMax), pill, tone: "bad", name: "intent-damage"));
+            if (top.KillChance > 0f)
+                IntentChip(Ui.Chip(top.KillChance >= 1f ? "KO" : $"{Mathf.RoundToInt(top.KillChance * 100)}%", pill, RowKind.Bounty, tone: "gold", name: "intent-ko"));
+            intentLayer.Add(pill);
+        }
+
+        private static void IntentChip(VisualElement chip)
+        {
+            chip.style.borderLeftColor = chip.style.borderRightColor = chip.style.borderTopColor = chip.style.borderBottomColor = Palette.TeamFoe;
+            chip.pickingMode = PickingMode.Ignore;
+            foreach (var l in chip.Query<Label>().ToList()) Fonts.UseHeavy(l);
+        }
+
+        /// <summary>GG-T2421: the hero's sheet says what its pill means, once, in words.</summary>
+        private void IntentSheetLine(VisualElement body, Unit u)
+        {
+            if (!intentHits.TryGetValue(u.Id, out var hit) || intentLayer == null || intentLayer.style.display == DisplayStyle.None) return;
+            string amount = hit.Min <= 0 ? $"up to {hit.Max}" : Range(hit.Min, hit.Max);
+            string foe = State.UnitById(hit.FoeId)?.Name ?? "a foe";
+            string ko = hit.Ko >= 1f ? " · it will KO" : hit.Ko > 0f ? $" · {Mathf.RoundToInt(hit.Ko * 100)}% to KO" : "";
+            var line = Ui.Text($"Next hit: {amount} damage from {foe}{ko}", "t-caption bad", body);
+            line.name = "sheet-intent";
+            line.style.marginTop = Space.S8;
+            line.style.whiteSpace = WhiteSpace.Normal;
         }
 
         /// <summary>The arrow's control points in board space, bowed above the chord like the tap arrow; false when either
