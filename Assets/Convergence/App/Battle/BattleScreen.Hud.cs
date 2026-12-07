@@ -148,12 +148,7 @@ namespace Convergence.App
             var currencies = Ui.El("header-currencies", bar);
             currencies.name = "header-currencies";
             HeaderBox(currencies);
-            var goldIcon = RowIcon.SetIcon("cur-gold", "header-gold-icon");
-            goldIcon.name = "header-gold-icon";
-            goldIcon.style.width = goldIcon.style.height = Size.IconInline;
-            currencies.Add(goldIcon);
-            coinLabel = Ui.Text("", "header-gold shadow", currencies);
-            coinLabel.name = "header-gold";
+            coinLabel = Ui.GoldReadout(currencies, 0); // GG-T2409: the one gold readout; SyncCoins writes the live count
         }
 
         private string GoalText => InCrucible ? "Last as many waves as you can" : State.Stage.GoalText();

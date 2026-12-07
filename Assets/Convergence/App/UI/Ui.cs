@@ -262,11 +262,7 @@ namespace Convergence.App
             more.name = "header-more";
             more.style.display = DisplayStyle.None;
             foreach (var c in chips) { var ci = c.chip.Q(className: RowIcon.Class); ci.style.width = ci.style.height = Size.IconInline; }
-            var goldIcon = RowIcon.SetIcon("cur-gold", "header-gold-icon");
-            goldIcon.name = "header-gold-icon";
-            goldIcon.style.width = goldIcon.style.height = Size.IconInline;
-            bar.Add(goldIcon);
-            Text(Gold(s.Gold), "header-gold shadow", bar).name = "header-gold";
+            GoldReadout(bar, s.Gold);
 
             int mode = 0;
             void Apply()
@@ -647,6 +643,20 @@ namespace Convergence.App
         }
 
         public static string Gold(int g) => Count(g) + " G";
+        /// <summary>GG-T2409: the one gold readout (R1): the coin icon at the inline icon size, then the count as
+        /// <see cref="Gold"/> writes it ("5,000 G") in the header-gold style. The hub and sub-page headers
+        /// (<see cref="Currencies"/>) and the battle header add it the same way; returns the label so a live count can update it.</summary>
+        public static Label GoldReadout(VisualElement bar, int gold)
+        {
+            var icon = RowIcon.SetIcon("cur-gold", "header-gold-icon");
+            icon.name = "header-gold-icon";
+            icon.style.width = icon.style.height = Size.IconInline;
+            bar.Add(icon);
+            var label = Text(Gold(gold), "header-gold shadow", bar);
+            label.name = "header-gold";
+            return label;
+        }
+
         /// <summary>A whole count with thousands commas ("1,250"), the same on every device: the phone's own culture
         /// would print "1.250" or a narrow no-break space the game font may not have.</summary>
         public static string Count(int n) => n.ToString("N0", System.Globalization.CultureInfo.InvariantCulture);
