@@ -411,19 +411,18 @@ namespace Convergence.Core.Bot
                 // GG-T306: the smart bot weighs each supporter by what its support effect brings (PincerPlanner.SupportWorth).
                 if (TimelineAware) { foreach (var su in p.SupportersA) score += 0.6f * PincerPlanner.SupportWorth(su); foreach (var su in p.SupportersB) score += 0.6f * PincerPlanner.SupportWorth(su); }
                 else score += 2f * (p.SupportersA.Count + p.SupportersB.Count);
-                // Power Amplifier (owner direction 2026-10-11): a pincer attacker (never a supporter)
-                // who ends this move standing on the amplifier strikes amplified — worth real priority.
-                if (s.Amplifier.HasValue)
-                    foreach (var att in new[] { p.A, p.B })
-                        if (pv.Positions.TryGetValue(att.Id, out var ap) && ap == s.Amplifier.Value) score += 8f;
             }
-            // Pickups along the path (§13.3.1): worth a detour, more so a tonic for a hurt hero.
+            score += AmplifierValue(s, pv);
+            // Pickups along the path (§13.3.1): a free item is worth a detour (GG-T2423: more than any small positional
+            // term, less than a pincer), more so a tonic for a hurt hero; one on a dangerous tile is worth half.
             foreach (var step in pv.StepsTaken)
             {
                 var pk = s.PickupAt(step);
                 if (pk == null) continue;
                 s.Content.Pickups.TryGetValue(pk.PickupId, out var def);
-                score += 4f + (def != null && def.HealFraction > 0f ? 8f * (1f - hero.HpFraction) : 1f);
+                float worth = PickupWorth + (def != null && def.HealFraction > 0f ? 8f * (1f - hero.HpFraction) : 1f);
+                if (s.Region.Tiles.Count > 0 && RegionBoard.DangerAt(s, step, hero) > 0f) worth *= 0.5f;
+                score += worth;
             }
             // Region rules (GG-T359): crossing a hazardous painted tile costs a little, ending on one (or under a
             // telegraphed hazard about to land) costs a lot, so soaks walk around barricade fires and out of strike zones.
@@ -462,6 +461,51 @@ namespace Convergence.Core.Bot
                 }
             }
             return score + rng.NextFloat() * 0.01f;
+        }
+
+        /// <summary>Base score of collecting one pickup on the way (GG-T2423: enough to out-weigh a free move's positional terms).</summary>
+        private const float PickupWorth = 8f;
+
+        /// <summary>
+        /// GG-T2423 (§1.2.6): the Power Amplifier is used by a hero pincer attacker whose footprint ends cardinally beside
+        /// it (the rule's <see cref="Unit.TouchesTileFrom"/> alignment; nobody can stand on it). The first pincer in
+        /// resolution order that aligns uses it, so that pincer alone earns the extra damage its amplified end deals —
+        /// <see cref="AmplifiedStrikeValue"/> — plus the mana charge. (A multi-use amplifier would keep crediting later
+        /// aligned pincers here while it has charge left, instead of stopping at the first.)
+        /// </summary>
+        private static float AmplifierValue(BattleState s, MovePreview pv)
+        {
+            if (!pv.Amplifier.HasValue) return 0f;
+            var amp = pv.Amplifier.Value;
+            foreach (var p in pv.Pincers)
+            {
+                float best = 0f;
+                foreach (var att in new[] { p.A, p.B })
+                    if (att.Alive && pv.Positions.TryGetValue(att.Id, out var ap) && att.TouchesTileFrom(ap, amp))
+                    { best = AmplifiedStrikeValue(s, p, att); break; } // the rule amplifies the first aligned end
+                if (best > 0f) return best + AmplifierChargeWorth;
+            }
+            return 0f;
+        }
+
+        /// <summary>The mana an amplified pincer charges (BattleConfig.AmplifierCharge), in move-score points.</summary>
+        private const float AmplifierChargeWorth = 2f;
+
+        /// <summary>
+        /// What one amplified end adds to a pincer: the multiplier's extra share of that end's blow on every foe it
+        /// really strikes (not armored, not a corpse, not a ward-turned row), scaled by the end's own pincer damage bonus.
+        /// A pincer of the same shape is worth 10 a foe, so a plain one-foe pincer gains about 7.5.
+        /// </summary>
+        private static float AmplifiedStrikeValue(BattleState s, Pincer p, Unit att)
+        {
+            int struck = 0;
+            foreach (var o in p.Opponents)
+            {
+                if (!o.Alive || o.IsCorpse || BattleEngine.IsArmored(s, o)) continue;
+                if (RuleBreakRules.WardsPincer(o, p.A.Pos, p.B.Pos)) continue;
+                struck++;
+            }
+            return struck * 10f * (BattleConfig.AmplifierDamageMultiplier - 1f) * (1f + Math.Max(0f, att.PincerDamageBonus));
         }
 
         /// <summary>True when this move would land a pincer on a real (unarmored, living, non-corpse) foe.</summary>

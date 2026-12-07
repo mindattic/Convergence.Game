@@ -278,6 +278,18 @@ namespace Convergence.Core.Battle
         public bool Occupies(Coord c) =>
             OnBoard && c.X >= Pos.X && c.X < Pos.X + W && c.Y >= Pos.Y && c.Y < Pos.Y + H;
 
+        /// <summary>
+        /// Is <paramref name="tile"/> cardinally next to this unit's footprint were it anchored at <paramref name="at"/>
+        /// (and not under it)? The Power Amplifier's alignment rule (§1.2.6), shared by the rule and the bot (GG-T2423).
+        /// </summary>
+        public bool TouchesTileFrom(Coord at, Coord tile)
+        {
+            bool Covers(Coord c) => c.X >= at.X && c.X < at.X + W && c.Y >= at.Y && c.Y < at.Y + H;
+            if (Covers(tile)) return false;
+            foreach (var d in Coord.Cardinals) if (Covers(tile + d)) return true;
+            return false;
+        }
+
         public IEnumerable<Coord> Tiles()
         {
             for (int dy = 0; dy < H; dy++)

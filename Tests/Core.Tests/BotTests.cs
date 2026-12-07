@@ -165,6 +165,56 @@ namespace Convergence.Tests
             }
         }
 
+        // ── GG-T2423: the Power Amplifier and pickups ─────────────────────────
+
+        private static float ScoreOf(HeroBot bot, BattleState s, Unit hero, List<Coord> path)
+        {
+            var score = typeof(HeroBot).GetMethod("ScoreMove", BindingFlags.NonPublic | BindingFlags.Instance);
+            Assert.That(score, Is.Not.Null, "HeroBot.ScoreMove");
+            return (float)score.Invoke(bot, new object[] { s, BattleEngine.PreviewMove(s, hero.Id, path), hero });
+        }
+
+        [Test]
+        public void Bot_prefers_the_pincer_that_ends_aligned_with_the_amplifier()
+        {
+            // The knight closes the same pincer on the goblin at (4,3) by two L-paths. Walking via (5,3) leaves the
+            // amplifier at (4,4), beside its end; walking via (4,4) shoves the amplifier back onto (5,4), out of line.
+            var db = Mini();
+            var (s, _) = Battle(db, Stage(("goblin", 3, 3)), ("cleric", 2, 3), ("knight", 5, 4));
+            s.Amplifier = new Coord(4, 4);
+            var knight = Hero(s, "knight");
+            var aligned = P((5, 3), (4, 3));
+            var shoved = P((4, 4), (4, 3));
+            var pa = BattleEngine.PreviewMove(s, knight.Id, aligned);
+            var pb = BattleEngine.PreviewMove(s, knight.Id, shoved);
+            Assert.That(pa.Pincers, Is.Not.Empty);
+            Assert.That(pb.Pincers.Count, Is.EqualTo(pa.Pincers.Count));
+            Assert.That(pa.Amplifier, Is.EqualTo(new Coord(4, 4)));
+            Assert.That(pb.Amplifier, Is.Not.EqualTo(new Coord(4, 4)));
+
+            var bot = new HeroBot(7, randomness: 0f);
+            Assert.That(ScoreOf(bot, s, knight, aligned) - ScoreOf(bot, s, knight, shoved), Is.GreaterThan(5f));
+
+            // ...and the rule agrees the aligned move strikes amplified (same TouchesTile alignment).
+            var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = knight.Id, Path = aligned });
+            Assert.That(ev.OfType<AmplifierUsedEvent>(), Has.Exactly(1).Items);
+        }
+
+        [Test]
+        public void Bot_detours_through_a_pickup_when_the_move_costs_nothing_else()
+        {
+            // Same end, same pincer: one L-path crosses a pickup, the other doesn't.
+            var db = Mini();
+            db.Pickups["pk"] = new PickupDef { Id = "pk", Name = "Charm", Weight = 1, Orbs = 1 };
+            var (s, _) = Battle(db, Stage(("goblin", 3, 3)), ("cleric", 2, 3), ("knight", 5, 4));
+            s.Pickups.Add(new Pickup { Id = s.NextPickupId++, PickupId = "pk", At = new Coord(4, 4), ActionsLeft = 99 });
+            var knight = Hero(s, "knight");
+            var collecting = P((4, 4), (4, 3));
+            var plain = P((5, 3), (4, 3));
+            var bot = new HeroBot(7, randomness: 0f);
+            Assert.That(ScoreOf(bot, s, knight, collecting) - ScoreOf(bot, s, knight, plain), Is.GreaterThan(6f));
+        }
+
         // ── MetaHeuristics ──────────────────────────────────────────────────
 
         [Test]

@@ -12,6 +12,8 @@ namespace Convergence.Core.Battle
         public List<Coord> StepsTaken = new List<Coord>();
         public List<Pincer> Pincers = new List<Pincer>();
         public bool Blocked;
+        /// <summary>The Power Amplifier's tile after the walk (a hero walking into it shoves it), or null (GG-T2423).</summary>
+        public Coord? Amplifier;
     }
 
     /// <summary>
@@ -528,6 +530,7 @@ namespace Convergence.Core.Battle
             preview.Blocked = !r.WalkPath(hero, path, preview.StepsTaken);
             foreach (var u in copy.Units) if (u.Alive) preview.Positions[u.Id] = u.Pos;
             preview.Pincers = PincerDetector.Detect(copy, Team.Hero, hero);
+            preview.Amplifier = copy.Amplifier;
             return preview;
         }
     }

@@ -518,11 +518,7 @@ namespace Convergence.Core.Battle
         }
 
         /// <summary>Is <paramref name="c"/> cardinally next to any tile of <paramref name="u"/>?</summary>
-        private static bool TouchesTile(Unit u, Coord c)
-        {
-            foreach (var d in Coord.Cardinals) if (u.Occupies(c + d) && !u.Occupies(c)) return true;
-            return false;
-        }
+        private static bool TouchesTile(Unit u, Coord c) => u.OnBoard && u.TouchesTileFrom(u.Pos, c);
 
         // ── Knockback (§6.3): shield bash and friends ──
 
