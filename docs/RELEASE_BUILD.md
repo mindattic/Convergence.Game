@@ -100,9 +100,12 @@ explicit settings, and Standalone/iOS/WebGL keep the defaults:
 table above) imported as RGBA32 on Android (320 px NPOT with mips ignores the ASTC override; 136 MB) and the 32 Tutorial
 lesson images fell back to raw RGB24 (42 MB). Thumbs now import at 256 (power of two), Tutorial and Vfx/Textures take
 ASTC 6x6 on Android: **196.9 MB**, under Play's cap but over the 190 MB gate. What is left: ~128 MB of serialized assets
-(portraits are the largest), 32 MB of music, 31 MB of native code. Next lever: Play Asset Delivery via Unity's split
-application binary (an install-time asset pack outside the 200 MB base), or portraits at ASTC 8x8 (~15 MB, visible on
-dialogue art): an owner decision.
+(portraits are the largest), 32 MB of music, 31 MB of native code. The owner chose Play Asset Delivery: `BuildAndroidRelease` turns on Unity's split application binary,
+so the game's data ships as the install-time asset pack `UnityDataAssetPack` (Play installs it with the app; limit 1.5 GB)
+and the **base module is 46 MB** of Play's 200 MB (total download base + pack: 197 MB). `tools/release.ps1` gates the base
+module (`get-size total --modules=base`, 190 MB) and reports the total. The asset delivery library's foreground-service
+permissions are removed from the launcher manifest (`TrimAssetDeliveryPermissions`): install-time packs never use its
+download service. Local install with packs: `bundletool build-apks --local-testing` then `install-apks`.
 
 Headroom is about 37 MB. Every new backdrop costs ~0.37 MB, a portrait ~0.2 MB, a minute of music ~0.55 MB. ASTC
 barely shrinks in the zip (portraits only zip well because of their transparent margins), so these per-asset costs add

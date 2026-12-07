@@ -186,6 +186,11 @@ namespace Convergence.EditorTools
             int oldCode = PlayerSettings.Android.bundleVersionCode;
             PlayerSettings.Android.bundleVersionCode = AndroidVersionCode();
             EditorUserBuildSettings.buildAppBundle = true;
+            // GG-T2434 (owner 2026-12-07): the game's data ships as Unity's install-time asset pack (Play Asset Delivery), so
+            // the base module holds the code and first scene and stays far under Play's 200 MB base cap as the world grows;
+            // Play installs the pack with the app, and the player reads it like the base data. Off again afterwards.
+            bool hadSplit = PlayerSettings.Android.splitApplicationBinary;
+            PlayerSettings.Android.splitApplicationBinary = true;
             EmbedAndroidSymbols();
 
             bool hadCustom = PlayerSettings.Android.useCustomKeystore;
@@ -223,6 +228,7 @@ namespace Convergence.EditorTools
                 if (signed) { PlayerSettings.Android.keystoreName = oldStore; PlayerSettings.Android.keyaliasName = oldAlias; }
                 PlayerSettings.Android.bundleVersionCode = oldCode;
                 EditorUserBuildSettings.buildAppBundle = false;
+                PlayerSettings.Android.splitApplicationBinary = hadSplit;
                 AssetDatabase.SaveAssets();
             }
             if (Application.isBatchMode) EditorApplication.Exit(lastResult == BuildResult.Succeeded ? 0 : 1);

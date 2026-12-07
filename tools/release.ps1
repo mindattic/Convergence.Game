@@ -68,18 +68,24 @@ $sizes = $null
 $sha = $null
 if (Test-Path $aab) {
     $tools = Find-AndroidTools
-    Write-Host "== size gate (limit $MaxMB MB of Play's 200 MB)"
+    Write-Host "== size gate (base module limit $MaxMB MB of Play's 200 MB)"
     $apks = Join-Path $out "size-check.apks"
     Remove-Item $apks -ErrorAction SilentlyContinue
     Invoke-Native $tools.Java @("-jar", $tools.Jar, "build-apks", "--bundle=$aab", "--output=$apks", "--overwrite") | Out-Null
-    $total = Invoke-Native $tools.Java @("-jar", $tools.Jar, "get-size", "total", "--apks=$apks")
+    # GG-T2434: the game's data is Unity's install-time asset pack (split application binary), so Play's 200 MB cap
+    # applies to the base module alone; the total (base + pack, what a player downloads) is reported, not gated.
+    function Get-DownloadSize([string[]]$extra) {
+        $out = Invoke-Native $tools.Java (@("-jar", $tools.Jar, "get-size", "total", "--apks=$apks") + $extra)
+        $nums = @($out | Select-String -Pattern "^\d+,\d+$" | Select-Object -Last 1)
+        if (-not $nums) { throw "could not read bundletool get-size output: $out" }
+        return ($nums[0].Line -split ",") | ForEach-Object { [long]$_ }
+    }
+    $minB, $maxB = Get-DownloadSize @()
+    $baseMin, $baseMax = Get-DownloadSize @("--modules=base")
     Remove-Item $apks -ErrorAction SilentlyContinue
-    $nums = @($total | Select-String -Pattern "^\d+,\d+$" | Select-Object -Last 1)
-    if (-not $nums) { throw "could not read bundletool get-size output: $total" }
-    $minB, $maxB = ($nums[0].Line -split ",") | ForEach-Object { [long]$_ }
-    $sizes = [ordered]@{ aabBytes = (Get-Item $aab).Length; downloadMinBytes = $minB; downloadMaxBytes = $maxB }
-    Write-Host ("aab {0:N1} MB, download {1:N1} to {2:N1} MB" -f ($sizes.aabBytes / 1MB), ($minB / 1MB), ($maxB / 1MB))
-    if ($maxB -gt $MaxMB * 1MB) { throw ("download size {0:N1} MB is over the {1} MB gate" -f ($maxB / 1MB), $MaxMB) }
+    $sizes = [ordered]@{ aabBytes = (Get-Item $aab).Length; downloadMinBytes = $minB; downloadMaxBytes = $maxB; baseMaxBytes = $baseMax }
+    Write-Host ("aab {0:N1} MB, base module {1:N1} MB, total download {2:N1} to {3:N1} MB" -f ($sizes.aabBytes / 1MB), ($baseMax / 1MB), ($minB / 1MB), ($maxB / 1MB))
+    if ($baseMax -gt $MaxMB * 1MB) { throw ("base module {0:N1} MB is over the {1} MB gate" -f ($baseMax / 1MB), $MaxMB) }
 
     Write-Host "== check_aab"
     Invoke-Native python @("tools/check_aab.py", $aab) | Write-Host
