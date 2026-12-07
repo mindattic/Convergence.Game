@@ -132,6 +132,18 @@ namespace Convergence.App
                 art.style.marginBottom = Space.S16;
                 Ui.PortraitThumb(art, u.Def.Id);
             }
+            if (u.IsHero && u.Def != null)
+            {
+                // The Heroes > Status profile's role badge, its blurb and the HP gauge above the sheet.
+                var badge = Ui.RoleBadge(u.Def.Role, body);
+                badge.name = "info-role";
+                badge.style.alignSelf = Align.Center;
+                string blurb = Ui.RoleBlurb(u.Def.Role);
+                if (blurb.Length > 0) Ui.Para(blurb, body, "dim");
+                var hp = Ui.Gauge(u.MaxHp <= 0 ? 0f : Mathf.Clamp01(u.Hp / (float)u.MaxHp), body);
+                hp.name = "info-hp-gauge";
+                hp.style.marginBottom = Space.S16;
+            }
             return UnitSheet(body, u);
         }
 
