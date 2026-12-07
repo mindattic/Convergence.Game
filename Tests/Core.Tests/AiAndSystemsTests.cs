@@ -401,6 +401,56 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void Amplifier_extra_charge_chance_grows_with_party_luck_and_caps()
+        {
+            Assert.That(Formulas.AmplifierExtraChargeChance(40f) > Formulas.AmplifierExtraChargeChance(10f), Is.True);
+            Assert.That(Formulas.AmplifierExtraChargeChance(10000f), Is.EqualTo(BattleConfig.AmplifierExtraChargeMaxChance));
+            Assert.That(Formulas.AmplifierExtraChargeChance(0f), Is.EqualTo(BattleConfig.AmplifierExtraChargeBaseChance).Within(1e-3));
+        }
+
+        /// <summary>GG-T2424: one amplified sequence, the knight beside it; returns each hero's damage and the events.</summary>
+        private static (int knight, int cleric, BattleState s, List<BattleEvent> ev) AmplifiedPincer(int charge)
+        {
+            var db = Mini();
+            var (s, _) = Battle(db, Stage(("goblin", 3, 3), ("goblin", 4, 3)), ("cleric", 2, 3), ("knight", 5, 3));
+            if (charge > 0) { s.Amplifier = new Coord(4, 4); s.AmplifierCharge = charge; }
+            var knight = Hero(s, "knight");
+            var cleric = Hero(s, "cleric");
+            var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = knight.Id, Path = P((4, 3)) });
+            int Dealt(Unit u) => ev.OfType<DamagedEvent>().Where(d => d.SourceId == u.Id).Sum(d => d.Amount);
+            return (Dealt(knight), Dealt(cleric), s, ev);
+        }
+
+        [Test]
+        public void An_amplified_sequence_boosts_the_other_attacker_too()
+        {
+            var plain = AmplifiedPincer(0);
+            var amped = AmplifiedPincer(1);
+            Assert.That(plain.cleric, Is.GreaterThan(0), "the unaligned attacker must strike for the test to mean anything");
+            Assert.That(amped.cleric, Is.GreaterThan(plain.cleric));
+            Assert.That(amped.knight, Is.GreaterThan(plain.knight));
+        }
+
+        [Test]
+        public void An_amplifier_with_charge_left_stays_on_the_board_and_drains_one_per_sequence()
+        {
+            var r = AmplifiedPincer(2);
+            var used = r.ev.OfType<AmplifierUsedEvent>().Single();
+            Assert.That((used.ChargeBefore, used.ChargeAfter), Is.EqualTo((2, 1)));
+            Assert.That(r.s.Amplifier, Is.EqualTo(new Coord(4, 4)));
+            Assert.That(r.s.AmplifierCharge, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void An_amplifier_spending_its_last_charge_leaves_the_board()
+        {
+            var r = AmplifiedPincer(1);
+            var used = r.ev.OfType<AmplifierUsedEvent>().Single();
+            Assert.That((used.ChargeBefore, used.ChargeAfter), Is.EqualTo((1, 0)));
+            Assert.That(r.s.Amplifier == null || r.ev.OfType<AmplifierSpawnedEvent>().Any(), Is.True);
+        }
+
+        [Test]
         public void Enemies_cannot_use_the_amplifier_but_stepping_on_it_shoves_it_back()
         {
             var db = Mini();

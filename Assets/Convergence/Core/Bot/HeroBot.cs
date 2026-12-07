@@ -468,25 +468,32 @@ namespace Convergence.Core.Bot
 
         /// <summary>
         /// GG-T2423 (§1.2.6): the Power Amplifier is used by a hero pincer attacker whose footprint ends cardinally beside
-        /// it (the rule's <see cref="Unit.TouchesTileFrom"/> alignment; nobody can stand on it). The first pincer in
-        /// resolution order that aligns uses it, so that pincer alone earns the extra damage its amplified end deals —
-        /// <see cref="AmplifiedStrikeValue"/> — plus the mana charge. (A multi-use amplifier would keep crediting later
-        /// aligned pincers here while it has charge left, instead of stopping at the first.)
+        /// it (the rule's <see cref="Unit.TouchesTileFrom"/> alignment; nobody can stand on it). GG-T2424: one aligned end
+        /// anywhere in the sequence spends one charge and amplifies the whole sequence, so every pincer of it earns the
+        /// extra damage of both its ends (<see cref="AmplifiedStrikeValue"/>), plus the mana charge. Spending the last
+        /// charge removes it, so a move that empties it is worth a little less than one that leaves some for later.
         /// </summary>
         private static float AmplifierValue(BattleState s, MovePreview pv)
         {
-            if (!pv.Amplifier.HasValue) return 0f;
+            if (!pv.Amplifier.HasValue || s.AmplifierCharge <= 0) return 0f;
             var amp = pv.Amplifier.Value;
+            bool aligned = false;
+            foreach (var p in pv.Pincers)
+                foreach (var att in new[] { p.A, p.B })
+                    if (att.Alive && pv.Positions.TryGetValue(att.Id, out var ap) && att.TouchesTileFrom(ap, amp)) aligned = true;
+            if (!aligned) return 0f;
+            float gain = 0f;
             foreach (var p in pv.Pincers)
             {
-                float best = 0f;
-                foreach (var att in new[] { p.A, p.B })
-                    if (att.Alive && pv.Positions.TryGetValue(att.Id, out var ap) && att.TouchesTileFrom(ap, amp))
-                    { best = AmplifiedStrikeValue(s, p, att); break; } // the rule amplifies the first aligned end
-                if (best > 0f) return best + AmplifierChargeWorth;
+                gain += AmplifiedStrikeValue(s, p, p.A);
+                if (p.B != p.A) gain += AmplifiedStrikeValue(s, p, p.B);
             }
-            return 0f;
+            if (gain <= 0f) return 0f;
+            return gain + AmplifierChargeWorth - (s.AmplifierCharge == 1 ? AmplifierLastChargeCost : 0f);
         }
+
+        /// <summary>What the bot gives up by spending an amplifier's last charge (it leaves the board), in move-score points.</summary>
+        private const float AmplifierLastChargeCost = 1f;
 
         /// <summary>The mana an amplified pincer charges (BattleConfig.AmplifierCharge), in move-score points.</summary>
         private const float AmplifierChargeWorth = 2f;

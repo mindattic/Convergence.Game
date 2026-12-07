@@ -2033,3 +2033,16 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
 - *Why:* owner, 2026-12-04: the turn strip is superfluous, "it's obvious who can still go because acted heroes are greyed
   out"; "the hamburger and money and announcement box need to match each other's height perfectly"; "'Defeat every foe'
   is the objective of pretty much every mission so it's basically redundant".
+
+## 2026-12-04 — Power Amplifier as a battery (owner direction, GG-T2424)
+
+- **Was:** a hero pincer attacker beside the amplifier struck ×1.75 on its own blow only, and the amplifier was gone after
+  that one use; the diamond showed no sign of what it did or how much it had.
+- **Now:** the amplifier supports the whole attack sequence it is aligned with: every hero blow on a foe in that move's
+  chain (both attackers, every link, supporters, follow-ups) lands ×1.5 (`BattleConfig.AmplifierDamageMultiplier`, lowered
+  because it now covers the whole sequence). It holds a charge: 1, plus luck-scaled rolls for a 2nd and 3rd
+  (`AmplifierMaxCharge` 3, `Formulas.AmplifierExtraChargeChance`; 80/16/4% at Luck 0). Each amplified sequence drains one;
+  it leaves the board at 0. A radial ring around the diamond shows the charge left. BIBLE §1.2.6.
+- *Why:* owner, 2026-12-04: the diamond "boosts the damage of the entire attack sequence; it should be like a battery
+  where most get used up in one attack but sometimes it will have enough 'juice' for more attacks", with "a radial loader
+  around its edge so that you can see how much more time/rounds/uses it has in it."

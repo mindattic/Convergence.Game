@@ -378,5 +378,9 @@ namespace Convergence.Core.Rules
         /// <summary>Per-action chance that a Power Amplifier appears, from the living party's combined Luck (§1.2.6).</summary>
         public static float AmplifierChance(float partyLuck) =>
             Clamp(BattleConfig.AmplifierBaseChance + partyLuck * BattleConfig.AmplifierChancePerLuck, 0f, BattleConfig.AmplifierMaxChance);
+
+        /// <summary>Chance a spawning amplifier holds one more charge, from the living party's combined Luck (§1.2.6, GG-T2424).</summary>
+        public static float AmplifierExtraChargeChance(float partyLuck) =>
+            Clamp(BattleConfig.AmplifierExtraChargeBaseChance + partyLuck * BattleConfig.AmplifierExtraChargePerLuck, 0f, BattleConfig.AmplifierExtraChargeMaxChance);
     }
 }

@@ -642,8 +642,8 @@ namespace Convergence.Core.Battle
 
     public sealed class AmplifierSpawnedEvent : BattleEvent
     {
-        public Coord At;
-        public override string ToString() => $"Amplifier appears at {At}";
+        public Coord At; public int Charge;
+        public override string ToString() => $"Amplifier appears at {At} charge={Charge}";
     }
 
     public sealed class AmplifierMovedEvent : BattleEvent
@@ -654,8 +654,9 @@ namespace Convergence.Core.Battle
 
     public sealed class AmplifierUsedEvent : BattleEvent
     {
-        public Coord At; public int HeroId;
-        public override string ToString() => $"Amplifier used by {HeroId} at {At}";
+        /// <summary>One amplified attack sequence drained it from ChargeBefore to ChargeAfter; at 0 it left the board (GG-T2424).</summary>
+        public Coord At; public int HeroId; public int ChargeBefore, ChargeAfter;
+        public override string ToString() => $"Amplifier used by {HeroId} at {At} charge {ChargeBefore}->{ChargeAfter}";
     }
 
     public sealed class RemainsLeftEvent : BattleEvent

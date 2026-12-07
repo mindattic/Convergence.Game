@@ -452,8 +452,13 @@ namespace Convergence.Core.Battle
                 }
             if (free.Count == 0) return;
             var at = free[S.Rng.Range(0, free.Count)];
+            // GG-T2424: a battery. Most hold one charge; luck sometimes packs one or two more.
+            int charge = 1;
+            float extra = Formulas.AmplifierExtraChargeChance(luck);
+            while (charge < BattleConfig.AmplifierMaxCharge && S.Rng.Chance(extra)) charge++;
             S.Amplifier = at;
-            Emit(new AmplifierSpawnedEvent { At = at });
+            S.AmplifierCharge = charge;
+            Emit(new AmplifierSpawnedEvent { At = at, Charge = charge });
             Announce("Power Amplifier!");
         }
 
@@ -677,6 +682,9 @@ namespace Convergence.Core.Battle
                 return;
             }
             float hpBefore = target.HpFraction;
+            // Power Amplifier (§1.2.6, GG-T2424): an amplified sequence's hero blows on foes all land harder.
+            if (amplifierMult != 1f && hit != HitKind.Miss && amount > 0 && source != null && source.Team == Team.Hero && target.Team != Team.Hero)
+                amount = Math.Max(1, (int)Math.Round(amount * amplifierMult));
             if (hit != HitKind.Miss && amount > 0 && IsArmored(target)) { amount = 0; note = "Armored!"; }
             // Always ReductionMultiplier passives (GG-T296): Tough Hide's physical blows land at 70%, on heroes too now.
             if (hit != HitKind.Miss && amount > 0)

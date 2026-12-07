@@ -224,8 +224,19 @@ namespace Convergence.Core.Battle
         public const float AmplifierChancePerLuck = 0.003f;
         /// <summary>…capped here.</summary>
         public const float AmplifierMaxChance = 0.45f;
-        /// <summary>A pincer attacker standing on the amplifier strikes this much harder (and mints a bonus orb).</summary>
-        public const float AmplifierDamageMultiplier = 1.75f;
+        /// <summary>
+        /// Every hero blow on a foe in an amplified attack sequence (both attackers, chained pincers, supporters and
+        /// follow-ups) lands this much harder (GG-T2424; was ×1.75 on the aligned attacker's own blow only).
+        /// </summary>
+        public const float AmplifierDamageMultiplier = 1.5f;
+        /// <summary>The most charge an amplifier can hold; each amplified sequence drains one (GG-T2424).</summary>
+        public const int AmplifierMaxCharge = 3;
+        /// <summary>A spawn starts with 1 charge and rolls for each more, stopping at the first miss: this base chance…</summary>
+        public const float AmplifierExtraChargeBaseChance = 0.2f;
+        /// <summary>…plus this per point of the living party's combined Luck…</summary>
+        public const float AmplifierExtraChargePerLuck = 0.002f;
+        /// <summary>…capped here.</summary>
+        public const float AmplifierExtraChargeMaxChance = 0.5f;
 
         // ── Bonded pincer partners (§25.20, GG-T1308) ────────────────────────────────
         /// <summary>A hero pincer whose two attackers are bonded deals this much more damage per cohesion tier

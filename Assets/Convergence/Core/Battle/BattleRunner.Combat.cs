@@ -224,6 +224,43 @@ namespace Convergence.Core.Battle
             // awarded as the pincer that reaches the count forms.
             bool heroMove = team == Team.Hero && mustInclude == null && dropped != null && dropped.IsHero;
             int clutchAt = BattleConfig.ClutchPincersInOneMove;
+            float outerAmp = amplifierMult;
+            Unit amplified = team == Team.Hero ? AmplifiedBy(pincers, mustInclude) : null;
+            if (amplified != null)
+            {
+                int before = S.AmplifierCharge, after = Math.Max(0, before - 1);
+                var at = S.Amplifier.Value;
+                if (after == 0) S.Amplifier = null; else S.AmplifierCharge = after;
+                Emit(new AmplifierUsedEvent { At = at, HeroId = amplified.Id, ChargeBefore = before, ChargeAfter = after });
+                Announce("Amplified!", amplified.Id);
+                amplifierMult = BattleConfig.AmplifierDamageMultiplier;
+            }
+            try { ResolvePincerChain(pincers, team, dropped, mustInclude, heroMove, clutchAt); }
+            finally { amplifierMult = outerAmp; }
+            if (amplified != null && amplified.Alive && !S.IsOver) EarnMana(BattleConfig.AmplifierCharge, amplified.Id, "amplifier");
+        }
+
+        /// <summary>
+        /// Power Amplifier (§1.2.6, GG-T2424): the first live hero pincer attacker of this sequence cardinally beside it, or
+        /// null. It supports the whole sequence: every hero blow on a foe until the chain ends lands ×<see cref="amplifierMult"/>.
+        /// </summary>
+        private Unit AmplifiedBy(List<Pincer> pincers, Unit mustInclude)
+        {
+            if (!S.Amplifier.HasValue || S.AmplifierCharge <= 0) return null;
+            foreach (var p in pincers)
+            {
+                if (mustInclude != null && p.A != mustInclude && p.B != mustInclude) continue;
+                foreach (var attacker in new[] { p.A, p.B })
+                    if (attacker.Alive && TouchesTile(attacker, S.Amplifier.Value)) return attacker;
+            }
+            return null;
+        }
+
+        /// <summary>The multiplier on every hero blow on a foe while an amplified sequence resolves (1 otherwise).</summary>
+        private float amplifierMult = 1f;
+
+        private void ResolvePincerChain(List<Pincer> pincers, Team team, Unit dropped, Unit mustInclude, bool heroMove, int clutchAt)
+        {
             int chain = 0;
             foreach (var p in pincers)
             {
@@ -275,18 +312,6 @@ namespace Convergence.Core.Battle
             }
             WardPincer(p, team);
 
-            // Power Amplifier: a hero attacker standing on it strikes amplified and uses it up (§1.2.6).
-            Unit amplified = null;
-            if (team == Team.Hero && S.Amplifier.HasValue)
-                foreach (var attacker in new[] { p.A, p.B })
-                    if (amplified == null && attacker.Alive && TouchesTile(attacker, S.Amplifier.Value)) amplified = attacker;
-            if (amplified != null)
-            {
-                Emit(new AmplifierUsedEvent { At = S.Amplifier.Value, HeroId = amplified.Id });
-                Announce("Amplified!", amplified.Id);
-                S.Amplifier = null;
-            }
-
             var hpBefore = new Dictionary<Unit, int>();
             foreach (var o in p.Opponents) hpBefore[o] = o.Hp;
             // GG-T833 (§1.2.4): three phases. Prep — supporters that help the attacker (a Crit edge, a buff, a heal,
@@ -310,7 +335,6 @@ namespace Convergence.Core.Battle
                     // weapon wears once however many ends it holds.
                     strikeFromAfterimage = p.IsAfterimageEnd(end == 0) ? (end == 0 ? p.AAfterimage : p.BAfterimage) : null;
                     float mult = 1f + attacker.PincerDamageBonus + bondTier * BattleConfig.PincerDamagePerCohesionTier;
-                    if (attacker == amplified) mult *= BattleConfig.AmplifierDamageMultiplier;
                     bool shatters = attacker.IsHero && attacker.WeaponId != null && attacker.WeaponDurability == 1;
                     if (shatters) mult *= BattleConfig.ShatterTargetMultiplier;
                     foreach (var target in p.Opponents)
@@ -365,7 +389,6 @@ namespace Convergence.Core.Battle
                 float chainMult = 1f + BattleConfig.ChargeChainBonus * chainIndex;
                 if (share > 0f)
                     EarnMana(Math.Max(BattleConfig.MinPincerCharge, (int)Math.Round(BattleConfig.PincerChargePerHp * share * chainMult / divisor)), p.A.Id, "pincer", participants, chainIndex + 1);
-                if (amplified != null && amplified.Alive) EarnMana(BattleConfig.AmplifierCharge, amplified.Id, "amplifier");
             }
             chainBonusDepth = 0;
         }

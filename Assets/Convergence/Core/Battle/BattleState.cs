@@ -209,6 +209,8 @@ namespace Convergence.Core.Battle
     {
         public MovableKind Kind;
         public Coord Pos;
+        /// <summary>The amplifier's charge left (§1.2.6, GG-T2424): one drains per amplified sequence; gone at 0.</summary>
+        public int Charge;
         public MovableTile Clone() => (MovableTile)MemberwiseClone();
     }
 
@@ -293,9 +295,16 @@ namespace Convergence.Core.Battle
             {
                 var amp = Movables.Find(m => m.Kind == MovableKind.Amplifier);
                 if (!value.HasValue) { if (amp != null) Movables.Remove(amp); return; }
-                if (amp == null) Movables.Add(new MovableTile { Kind = MovableKind.Amplifier, Pos = value.Value });
+                if (amp == null) Movables.Add(new MovableTile { Kind = MovableKind.Amplifier, Pos = value.Value, Charge = 1 });
                 else amp.Pos = value.Value;
             }
+        }
+
+        /// <summary>The amplifier's charge left (GG-T2424), 0 with none on the board. A newly placed one holds 1.</summary>
+        public int AmplifierCharge
+        {
+            get { foreach (var m in Movables) if (m.Kind == MovableKind.Amplifier) return m.Charge; return 0; }
+            set { foreach (var m in Movables) if (m.Kind == MovableKind.Amplifier) m.Charge = value; }
         }
 
         /// <summary>Free for something new to appear (spawn, wave, reinforcement, egg, guest, recruitable, snake segment,

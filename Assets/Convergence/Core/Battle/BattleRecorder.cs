@@ -247,6 +247,7 @@ namespace Convergence.Core.Battle
             ["traps"] = new JArray(s.Traps.Select(t => new JObject { ["id"] = t.TrapId, ["x"] = t.At.X, ["y"] = t.At.Y })),
             ["blocks"] = new JArray(s.Blocks.Select(b => new JArray(b.X, b.Y))),
             ["amplifier"] = s.Amplifier.HasValue ? new JArray(s.Amplifier.Value.X, s.Amplifier.Value.Y) : null,
+            ["amplifierCharge"] = s.AmplifierCharge,
         };
 
         /// <summary>The party mana pool (§3.1.0): its points and capacity.</summary>
