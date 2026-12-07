@@ -798,6 +798,7 @@ namespace Convergence.App
             Units[u.Id] = v;
             UnitLayer.Add(v.Root);
             Place(v, u.Pos);
+            if (u.IsProne) v.ShowBack(true); // GG-T2440: a board rebuilt mid-Prone (undo, resume) keeps the tile face down
             return v;
         }
 
