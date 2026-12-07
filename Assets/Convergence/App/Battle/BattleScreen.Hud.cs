@@ -566,8 +566,9 @@ namespace Convergence.App
                 InspectCard.Ability(panel, read, state: SlotState(reader, readSlot, read));
                 return;
             }
-            // A running lesson is the panel's content (§9.0, GG-T1827) until an aim, a held slot or a unit the player reads needs it.
-            if (TutorialActive && panelUnitId < 0)
+            // A running lesson is the panel's content (§9.0, GG-T1827) until an aim, a held slot or a unit the player reads needs it,
+            // or while the coach's popup or caption teaches it (GG-T2404: one tutorial surface, never two with duplicate buttons).
+            if (TutorialActive && panelUnitId < 0 && !Coach.Active)
             {
                 TutorialCard(panel);
                 return;

@@ -51,6 +51,9 @@ namespace Convergence.App
         public bool SkipPopup;
         /// <summary>While true the coach hides and waits (the pause menu, battle playback).</summary>
         public Func<bool> Hold;
+        /// <summary>GG-T2404: what the popup card must not cover (world space; the units the lesson names): with the first
+        /// step's box it moves the card above or below them instead of centring it over them.</summary>
+        public Func<Rect?> Avoid;
         /// <summary>Called once at the end: <see cref="CoachEnd"/> says how it ended.</summary>
         public Action<CoachEnd> Finished;
         /// <summary>GG-T1647: a practice drill's lesson leaves the save alone: no seen flag, and Skip tutorial turns nothing off.</summary>
@@ -246,6 +249,7 @@ namespace Convergence.App
             RowIcon.IconButton("Next", RowKind.Enter, BeginSteps, "btn--primary", row).name = lesson.NextName;
             // The first box shows under the popup already, so the popup reads as "this, here".
             PreviewFirstBox();
+            card.RegisterCallback<GeometryChangedEvent>(_ => KeepClear());
             GameApp.I.Audio?.Sfx("ui.select", 0.7f);
             if (!ReduceMotion)
             {
@@ -260,6 +264,25 @@ namespace Convergence.App
             if (first == null || !Resolve(first, out var r)) return;
             Place(box, r, BoxPad);
             box.style.display = DisplayStyle.Flex;
+        }
+
+        /// <summary>GG-T2404: a centred popup that would cover the first step's box or the lesson's <see cref="CoachLesson.Avoid"/>
+        /// area moves to whichever side of it has more room, so the units the lesson talks about stay in sight.</summary>
+        private static void KeepClear()
+        {
+            if (lesson == null || veil == null || card == null) return;
+            Rect? avoid = null;
+            var first = lesson.Steps.FirstOrDefault();
+            if (first != null && Resolve(first, out var r)) avoid = r;
+            Rect? extra = null;
+            try { extra = lesson.Avoid?.Invoke(); } catch (Exception ex) { Debug.LogException(ex); }
+            if (extra is Rect x && x.width > 0f && x.height > 0f)
+                avoid = avoid is Rect a ? Rect.MinMaxRect(Mathf.Min(a.xMin, x.xMin), Mathf.Min(a.yMin, x.yMin), Mathf.Max(a.xMax, x.xMax), Mathf.Max(a.yMax, x.yMax)) : x;
+            // Only a still-centred card moves, once: the side it takes is decided by the rect, so it never flips back.
+            if (!(avoid is Rect keep) || veil.style.justifyContent.value != Justify.Center || !card.worldBound.Overlaps(keep)) return;
+            var v = veil.worldBound;
+            var side = keep.yMin - v.yMin >= v.yMax - keep.yMax ? Justify.FlexStart : Justify.FlexEnd;
+            veil.style.justifyContent = side;
         }
 
         private static void AskTurnOff()

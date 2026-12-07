@@ -326,6 +326,7 @@ namespace Convergence.App
             col.style.flexShrink = 1;
             var title = Ui.Text($"{DrillLabel()}Lesson {TutorialStep + 1} of {Lessons.Length} · {l.Title}", "small gold", col);
             title.name = "tutorial-title";
+            title.style.whiteSpace = WhiteSpace.Normal; // GG-T2404 (R5): the long drill · lesson · title line wraps, never clips
             if (LessonWaiting)
             {
                 var w = Ui.Text($"Next lesson arrives in wave {l.Wave + 1}. Keep fighting — clear this wave!", "tiny", col);
@@ -416,6 +417,13 @@ namespace Convergence.App
         /// battle system met for the first time: Guard, potions, reinforcements, Heavy foes, tactical tiles, hidden mines) opens.</summary>
         private void TickCoach()
         {
+            // GG-T2404: one tutorial surface at a time: the panel drops its lesson card while a coach popup or caption is up,
+            // and takes it back when the coach closes.
+            if (Coach.Active != panelCoachOn)
+            {
+                panelCoachOn = Coach.Active;
+                if (TutorialActive) SyncPanel();
+            }
             if (Coach.Active)
             {
                 if (AutoPlay || ended) Coach.Cancel();
@@ -469,12 +477,14 @@ namespace Convergence.App
                 Steps = marks,
                 SkipPopup = popupDone,
                 Hold = CoachHold,
+                Avoid = HeroesRect,
                 Practice = practice,
                 Finished = how => TutorialCoachEnded(step, how, hadMarks),
             });
         }
 
         private bool drillIntroShown;
+        private bool panelCoachOn;
 
         /// <summary>GG-T1641: the drill's intro card (its stage's <see cref="StageDef.Intro"/>) before the first lesson: a coach
         /// popup with no marks, so it fades in with its chime (Reduce Motion drops the fade) and Next opens lesson 1.</summary>
@@ -490,6 +500,7 @@ namespace Convergence.App
                 Title = stage.Name,
                 Text = string.Equals(App.Content.Campaign?.Tutorial?.FirstOrDefault(), stage.Id, StringComparison.OrdinalIgnoreCase) ? Coach.LoopLine + "\n\n" + stage.Intro : stage.Intro,
                 Hold = CoachHold,
+                Avoid = HeroesRect,
                 Practice = practice,
                 Finished = how =>
                 {
@@ -500,6 +511,20 @@ namespace Convergence.App
         }
 
         private bool CoachHold() => Paused || playing || ended || State == null || State.IsOver;
+
+        /// <summary>GG-T2404: the party's tiles on the board (world space), which a drill's popup card stays clear of.</summary>
+        private Rect? HeroesRect()
+        {
+            Rect? all = null;
+            if (State == null || board == null) return null;
+            foreach (var u in State.Units)
+            {
+                if (!u.IsHero || !u.Alive || !board.Units.TryGetValue(u.Id, out var v) || v?.Root?.panel == null) continue;
+                var r = v.Root.worldBound;
+                all = all is Rect a ? Rect.MinMaxRect(Mathf.Min(a.xMin, r.xMin), Mathf.Min(a.yMin, r.yMin), Mathf.Max(a.xMax, r.xMax), Mathf.Max(a.yMax, r.yMax)) : r;
+            }
+            return all;
+        }
 
         private void TutorialCoachEnded(int step, CoachEnd how, bool hadMarks)
         {
