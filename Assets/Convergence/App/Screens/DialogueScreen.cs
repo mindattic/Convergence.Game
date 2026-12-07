@@ -35,6 +35,8 @@ namespace Convergence.App
         private int tileSide = -1;
         private VisualElement controls;
         private Label typing, typingLabel;
+        /// <summary>The whole line, invisible, under the typing copy: it gives the box the line's height (GG-T2410).</summary>
+        private Label textSizer;
         private string typingText;
         private float typed;
         private int shownLines, shownLog;
@@ -167,25 +169,44 @@ namespace Convergence.App
             line.name = "dlg-line";
             line.style.alignItems = Align.FlexStart;
             BuildSide(sides[0], line, box);
-            var text = Ui.Text("", "h2", line);
-            text.name = "dlg-text";
-            text.style.whiteSpace = WhiteSpace.Normal;
-            text.style.unityFontStyleAndWeight = FontStyle.Normal;
-            text.style.fontSize = TypeScale.Base;
-            text.style.flexGrow = 1;
-            text.style.flexShrink = 1;
-            text.style.flexBasis = 0;
-            text.style.minHeight = 230;
+            // GG-T2410: the box fits its line. An invisible copy of the whole line sizes the text cell, so the box takes
+            // the line's height from its first letter and holds still while it types; the typing copy lies over it.
+            var cell = Ui.El(null, line);
+            cell.name = "dlg-text-cell";
+            cell.style.flexGrow = 1;
+            cell.style.flexShrink = 1;
+            cell.style.flexBasis = 0;
+            textSizer = LineText("dlg-text-sizer", cell);
+            textSizer.style.visibility = Visibility.Hidden;
+            var text = LineText("dlg-text", cell);
+            text.style.position = Position.Absolute;
+            text.style.left = text.style.top = text.style.right = Space.S0;
             typing = null;
             BuildSide(sides[1], line, box);
 
+            // One tap target tall even while the line types, so Next comes up right under the last line without the box
+            // growing; the choices stack taller. The box never takes more than the detail share of the stage.
             controls = Ui.El("col", box);
             controls.name = "dlg-controls";
             controls.style.justifyContent = Justify.FlexEnd;
+            controls.style.minHeight = Kit.Row;
+            box.style.maxHeight = Fit.H(Kit.DetailMaxPct);
 
             typingLabel = text;
             ShowNew();
             if (DemoMode.Active) App.StartCoroutine(AutoPlay());
+        }
+
+        /// <summary>A copy of the line's text in the cell: body type, wrapping, the cell's full width.</summary>
+        private static Label LineText(string name, VisualElement cell)
+        {
+            var t = Ui.Text("", "h2", cell);
+            t.name = name;
+            t.pickingMode = PickingMode.Ignore;
+            t.style.whiteSpace = WhiteSpace.Normal;
+            t.style.unityFontStyleAndWeight = FontStyle.Normal;
+            t.style.fontSize = TypeScale.Base;
+            return t;
         }
 
         /// <summary>Builds a side's portrait tile in the line row (the baked thumbnail at <see cref="Ui.ThumbMaxSize"/>, so
@@ -426,6 +447,7 @@ namespace Convergence.App
             typingText = line.Text ?? "";
             typed = 0;
             typing.text = "";
+            if (textSizer != null) textSizer.text = typingText;
             controls.Clear();
             App.Audio.Sfx("ui.select");
         }

@@ -1,4 +1,5 @@
 using Convergence.Core.Content;
+using Unity.Shared.Core;
 
 namespace Convergence.Meta
 {
@@ -22,10 +23,19 @@ namespace Convergence.Meta
         /// <summary>The name when neither the save nor the profile gives one.</summary>
         public const string Fallback = "Commander";
 
-        /// <summary>The save's <see cref="SaveData.CommanderName"/>, else <paramref name="profileName"/>, else <see cref="Fallback"/>.</summary>
+        /// <summary>The save's <see cref="SaveData.CommanderName"/>, else <paramref name="profileName"/>, else <see cref="Fallback"/>.
+        /// GG-T2410: the store's own <see cref="ProfileStore.DefaultName"/> ("Default") is no name, so a fresh profile's
+        /// Commander (and a save started on it) is "Commander", never "Default".</summary>
         public static string Name(SaveData s, string profileName = null) =>
-            !string.IsNullOrWhiteSpace(s?.CommanderName) ? s.CommanderName
-            : !string.IsNullOrWhiteSpace(profileName) ? profileName.Trim() : Fallback;
+            Given(s?.CommanderName) ? s.CommanderName.Trim()
+            : Given(profileName) ? profileName.Trim() : Fallback;
+
+        /// <summary>GG-T2410: how a profile's name shows (the title menu's Profile row, the profile list): the store's own
+        /// unclaimed <see cref="ProfileStore.DefaultName"/> folder reads as <see cref="Fallback"/>.</summary>
+        public static string ProfileLabel(string profileName) => Given(profileName) ? profileName.Trim() : Fallback;
+
+        private static bool Given(string name) =>
+            !string.IsNullOrWhiteSpace(name) && !string.Equals(name.Trim(), ProfileStore.DefaultName, System.StringComparison.OrdinalIgnoreCase);
 
         /// <summary>GG-T2127: how the Founding's pick shows <paramref name="p"/> ("they/them").</summary>
         public static string Label(CommanderPronouns p) =>

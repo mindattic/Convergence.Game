@@ -36,7 +36,7 @@ namespace Convergence.App
                 var card = Ui.El("card", list); // the row and its own actions stay together
                 card.style.flexDirection = FlexDirection.Column;
                 card.style.alignItems = Align.Stretch;
-                var row = Ui.MenuRow(n, active ? "Playing" : "", () => Switch(n), card);
+                var row = Ui.MenuRow(Commander.ProfileLabel(n), active ? "Playing" : "", () => Switch(n), card); // GG-T2410: never "Default"
                 row.name = "profile-" + n;
                 row.KindIcon(RowKind.Hero); // GG-T738 (§26.7)
                 if (active) row.Q<Label>("label").AddToClassList("gold");
@@ -61,7 +61,7 @@ namespace Convergence.App
             if (!string.Equals(name, App.Profile.Name, StringComparison.OrdinalIgnoreCase))
             {
                 App.SwitchProfile(name);
-                App.Toast($"Playing as {App.Profile.Name}");
+                App.Toast($"Playing as {Commander.ProfileLabel(App.Profile.Name)}");
             }
             App.Router.Back();
         }
@@ -69,8 +69,8 @@ namespace Convergence.App
         private void AskDelete(string name)
         {
             bool last = App.Profile.List().Count <= 1;
-            string more = last ? " A fresh Default profile takes its place." : "";
-            Confirm.Show($"Delete profile \"{name}\"? Its settings and save slots go with it (moved to the trash folder, not erased).{more}", "Delete", () =>
+            string more = last ? " A fresh profile takes its place." : "";
+            Confirm.Show($"Delete profile \"{Commander.ProfileLabel(name)}\"? Its settings and save slots go with it (moved to the trash folder, not erased).{more}", "Delete", () =>
             {
                 try { App.DeleteProfile(name); App.Toast($"Deleted {name}"); }
                 catch (Exception e) when (e is ArgumentException || e is InvalidOperationException || e is System.IO.IOException) { App.Toast($"Couldn't delete {name}. Try again."); Debug.LogError("[Profiles] delete: " + e.Message); }

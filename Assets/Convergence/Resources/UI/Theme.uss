@@ -482,7 +482,7 @@
 .veil { background-color: var(--color-shade); }
 
 /* ── Overlays on the kit (GG-T2092): dialogue, coach, inspect card ──────── */
-.window.dlg-box { min-height: 560px; padding-top: var(--space-64); }
+.window.dlg-box { padding-top: var(--space-64); } /* GG-T2410: the box fits its line; no fixed height */
 .dlg-plate { min-width: 260px; padding: 0 var(--space-32); }
 .dlg-choice { margin-top: var(--space-8); }
 .dlg-wits-row { flex-direction: row; align-items: center; padding: var(--space-16) var(--space-24); }
