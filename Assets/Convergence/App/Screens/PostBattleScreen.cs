@@ -336,7 +336,7 @@ namespace Convergence.App
             // GG-T945: the run's own mode's record (Crucible.Commit filled it), not another mode's.
             Ui.MenuRow("Best haul", Ui.Gold(report.CrucibleBestGold), null, list).WithKindIcon(RowKind.Crucible).name = "crucible-best-gold";
             TicketsRow(list);
-            Ui.MenuRow("Experience", $"+{report.XpEach} each", null, list).WithKindIcon(RowKind.Hero).name = "crucible-xp";
+            Ui.MenuRow("Experience", $"+{report.XpEach} each", null, list).WithKindIcon(RowKind.Hero, Art.UiIcon("cur-xp")).name = "crucible-xp";
             NextAbilityRows(c, list);
             TurnsRow(list);
             RevealItems(report.Items, c, list);
@@ -360,14 +360,13 @@ namespace Convergence.App
             Headline("FALL BACK", Palette.Gold, "withdraw-title", col);
             Subhead(NameOf(c, report, stageId), col);
 
-            var w = Ui.Panel(col, null, true);
-            Ui.Margin(w, top: Space.S48);
-            var list = Ui.List(w).contentContainer;
+            var list = HugPanel(col); // GG-T2405: three lines, so the card hugs them rather than stretching to the footer
             if (!string.IsNullOrEmpty(report.WithdrawLine))
                 Ui.Para(report.WithdrawLine, list).name = "withdraw-line";
             Ui.Para("Nothing is lost. Everyone recovers, and the road goes on.", list, "dim");
             TurnsRow(list);
 
+            Ui.El("grow", col);
             onContinue = () => StoryBeats.AfterResults(true, stageId);
             FooterButton("Continue", RowKind.Enter, () => { if (continued) return; continued = true; onContinue(); }, true, Ui.Footer(col, "results-footer")).name = "continue";
             Ui.El("", col).style.height = Kit.Gap;
@@ -391,22 +390,21 @@ namespace Convergence.App
                 passed ? Palette.Gold : Palette.Bad, "drill-title", col);
             Subhead(idx >= 0 ? $"Drill {idx + 1} of {drills.Count} · {NameOf(c, report, stageId)}" : NameOf(c, report, stageId), col);
 
-            var w = Ui.Panel(col, null, true);
-            Ui.Margin(w, top: Space.S48);
-            var list = Ui.List(w).contentContainer;
+            var list = HugPanel(col);
+            // GG-T2405: the title already says "Drill cleared", so the line under it never repeats it.
             var t = Ui.Para(fellBack && !string.IsNullOrEmpty(report.WithdrawLine) ? report.WithdrawLine
                 : !passed ? "Nothing is lost in a drill, Commander. Run us through it again from the start."
                 : first ? "That's the trap, Commander. Catch a foe between two of us and it falls."
-                : nextId != null ? "Drill cleared. We're ready for the next, Commander."
+                : nextId != null ? "We're ready for the next, Commander."
                 : "That's all we know, Commander. Lead us out.", list);
             t.name = "drill-line";
-            // GG-T2138: a prologue battle is a story battle and pays out like one.
-            if (report.Gold > 0) Ui.MenuRow("Gold", "+" + Ui.Gold(report.Gold), null, list).WithKindIcon(RowKind.Shop).Q<Label>("value").AddToClassList("gold");
-            if (report.XpEach > 0) Ui.MenuRow("XP each", $"+{report.XpEach}", null, list).WithKindIcon(RowKind.Hero).name = "results-xp";
-            TurnsRow(list);
-            ComboRows(c, list);
+            // GG-T2138: a prologue battle is a story battle and pays out like one. GG-T2405: its stats are one row of
+            // tiles (gold, XP, battle length, best combo, each its own icon), not four full-height menu rows.
+            DrillStats(list);
+            ComboRows(c, list, false);
             if (report.Items.Count > 0) RevealItems(report.Items, c, list);
 
+            Ui.El("grow", col); // the card hugs its content; the spare height sits between it and the footer
             var row = Ui.Footer(col, "results-footer");
             if (report.Practice)
             {
@@ -475,6 +473,36 @@ namespace Convergence.App
             }
         }
 
+        /// <summary>GG-T2405: a short results card (a drill, a fall back) as tall as what it shows, under the subhead; it
+        /// scrolls inside itself only when it runs longer than the column (the window keeps shrinking, its list does not
+        /// grow). Returns the list's content container.</summary>
+        private static VisualElement HugPanel(VisualElement col)
+        {
+            var w = Ui.Panel(col);
+            Ui.Margin(w, top: Space.S48);
+            var sv = Ui.List(w);
+            w.style.flexBasis = StyleKeyword.Auto; // .window--scroller's basis 0 would pin it at its minimum height
+            sv.style.flexGrow = 0;
+            return sv.contentContainer;
+        }
+
+        /// <summary>GG-T2405: a drill's (or prologue battle's) stats as one row of summary tiles, each with its own icon:
+        /// gold, the XP each hero earned, how long the battle ran and the best combo.</summary>
+        private void DrillStats(VisualElement list)
+        {
+            var row = Ui.El("row", list);
+            row.name = "results-summary";
+            Ui.Margin(row, top: Space.S16, bottom: Space.S16);
+            if (report.Gold > 0) Tile(row, Art.UiIcon("cur-gold"), "+" + Ui.Gold(report.Gold), "Gold", "gold", "results-gold");
+            if (report.XpEach > 0) Tile(row, Art.UiIcon("cur-xp"), $"+{report.XpEach}", "XP each", null, "results-xp");
+            if (report.TurnsLabel().Length > 0)
+                Tile(row, Art.UiIcon("battle-turn-start"), report.TurnsLabel(), "Battle length", null, "results-turns");
+            if (report.BestComboRank != Convergence.Core.Battle.ComboRank.None)
+                Tile(row, Art.UiIcon("battle-perform"), $"{report.BestComboRank} · {report.BestComboScore}", "Best combo",
+                    report.BestComboRank >= Convergence.Core.Battle.ComboRank.S ? "gold" : "good", "results-best-combo");
+            if (row.childCount == 0) row.RemoveFromHierarchy();
+        }
+
         /// <summary>GG-T1645: the last drill won, so Start Campaign's New to Convergence? now defaults to Skip.</summary>
         private void MarkDrillsFinished()
         {
@@ -510,7 +538,8 @@ namespace Convergence.App
         {
             string value = report.TurnsLabel();
             if (value.Length == 0) return;
-            Ui.MenuRow("Battle length", value, null, list).WithKindIcon(RowKind.Hero).name = "results-turns";
+            // GG-T2405: its own icon (the turn mark), never the hero glyph the XP row also used.
+            Ui.MenuRow("Battle length", value, null, list).WithKindIcon(RowKind.Hero, Art.UiIcon("battle-turn-start")).name = "results-turns";
         }
 
         /// <summary>GG-T852 (§1.2.8): the battle's best combo (rank and score) and its top supporter (the hero with the most
@@ -643,8 +672,8 @@ namespace Convergence.App
             Ui.MenuRow(TicketText.Plural, "+" + report.TicketsEarned.ToString("N0"), null, list).WithKindIcon(RowKind.Item, Art.ItemIcon("mat_summon_ticket")).name = "results-tickets";
         }
 
-        /// <summary>Loot per item in this grid row (GG-T1969).</summary>
-        private const int LootColumns = 5;
+        /// <summary>Loot per item in this grid row (GG-T1969); three, so each drop's name fits under its icon (GG-T2405).</summary>
+        private const int LootColumns = 3;
 
         /// <summary>GG-T1969: the loot as a grid of item icons with their counts (hold or tap one to read it), popping in one
         /// by one; then, with <paramref name="teach"/>, one Teach card per looted Tome (GG-T301) and an Open block per Chest.</summary>
@@ -666,8 +695,15 @@ namespace Convergence.App
                 cell.style.alignItems = Align.Center;
                 cell.style.justifyContent = Justify.Center;
                 Ui.Pad(cell, top: Space.S8, bottom: Space.S8);
-                cell.KindIcon(RowKind.Item, Art.ItemIcon(it.Id)).style.marginRight = Space.S0;
-                Ui.Caption($"×{n}", cell).AddToClassList(Ui.RarityClass(it.Rarity));
+                var icon = cell.KindIcon(RowKind.Item, Art.ItemIcon(it.Id));
+                icon.style.marginRight = Space.S0;
+                icon.style.width = icon.style.height = Size.Icon; // row role, docs/ICONS.md (GG-T2405)
+                // GG-T2405: each drop is named under its icon (the count beside the name), not a bare count.
+                var label = Ui.Caption($"{it.Name} ×{n}", cell);
+                label.name = "loot-name";
+                label.AddToClassList(Ui.RarityClass(it.Rarity));
+                label.style.whiteSpace = WhiteSpace.Normal;
+                label.style.unityTextAlign = TextAnchor.MiddleCenter;
                 Ui.Pressable(cell);
                 var shown = it;
                 InspectCard.Attach(cell, b => { ItemUi.Detail(b, shown, c); return true; }, tap: true);
