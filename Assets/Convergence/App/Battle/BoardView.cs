@@ -842,12 +842,17 @@ namespace Convergence.App
 
         // ── Pickups (§13.3.1): a bobbing, glowing token on its tile; a ring shows how long until it fades ──
         public readonly Dictionary<int, VisualElement> PickupViews = new Dictionary<int, VisualElement>();
+        /// <summary>GG-T2425: a pickup token is a round disc around its icon drawn at the icon master's own size (ICONS.md's
+        /// 88-px grid), so it reads as an item and never as a square unit token.</summary>
+        public const float PickupSize = Size.Glyph + 2 * Space.S8;
+        /// <summary>GG-T2425: the pickups a hero can reach this turn; their tokens pulse gently (Reduce Motion: no pulse).</summary>
+        public readonly HashSet<int> ReachablePickups = new HashSet<int>();
 
         public VisualElement AddPickup(Pickup p, PickupDef def)
         {
             var root = new VisualElement { name = "pickup-" + p.Id, pickingMode = PickingMode.Ignore };
             root.style.position = Position.Absolute;
-            root.style.width = root.style.height = Tile * 0.56f;
+            root.style.width = root.style.height = PickupSize;
             var c = App.Art.HexColor(def?.Color, Palette.Gold);
             var glow = new VisualElement { pickingMode = PickingMode.Ignore };
             glow.style.position = Position.Absolute;
@@ -858,7 +863,7 @@ namespace Convergence.App
             var disc = new VisualElement { name = "disc", pickingMode = PickingMode.Ignore };
             disc.style.position = Position.Absolute;
             disc.style.left = disc.style.top = disc.style.right = disc.style.bottom = Space.S0;
-            SetRadius(disc, Tile * 0.28f);
+            SetRadius(disc, PickupSize * 0.5f);
             disc.style.backgroundColor = Palette.Ink.WithA(0.92f);
             disc.style.borderTopWidth = disc.style.borderBottomWidth = disc.style.borderLeftWidth = disc.style.borderRightWidth = 5;
             disc.style.borderTopColor = disc.style.borderBottomColor = disc.style.borderLeftColor = disc.style.borderRightColor = c;
@@ -880,6 +885,10 @@ namespace Convergence.App
                 float t = Tween.Clock * 3f + phase;
                 disc.style.translate = new Translate(0, -8f * Mathf.Abs(Mathf.Sin(t)));
                 glow.style.opacity = 0.65f + 0.35f * Mathf.Sin(t * 1.3f);
+                bool pulse = ReachablePickups.Contains(p.Id) && GameApp.I?.Settings?.ReduceMotion != true;
+                float k = pulse ? 1f + 0.08f * (0.5f + 0.5f * Mathf.Sin(Tween.Clock * 4f)) : 1f;
+                disc.style.scale = new Scale(new Vector2(k, k));
+                if (pulse) glow.style.opacity = 1f;
             }).Every(33);
             MarkLayer.Add(root);
             PickupViews[p.Id] = root;
@@ -887,7 +896,7 @@ namespace Convergence.App
         }
 
         /// <summary>The top-left of a pickup token centred on <paramref name="at"/>.</summary>
-        public static Vector2 PickupPos(Coord at) => CenterOf(at) - new Vector2(Tile * 0.28f, Tile * 0.28f);
+        public static Vector2 PickupPos(Coord at) => CenterOf(at) - new Vector2(PickupSize * 0.5f, PickupSize * 0.5f);
 
         /// <summary>Put a pickup token on a tile. Pickups move like actors since GG-T228, so its userData — the tile it is
         /// drawn on, which BoardAudit checks (GG-T129) — follows every placement.</summary>

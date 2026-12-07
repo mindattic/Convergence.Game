@@ -514,6 +514,7 @@ namespace Convergence.App
             TickBoardInspect();
             if (TutorialActive && !LessonWaiting && CurrentLesson.DoneOnInspect && InspectCard.IsOpen && (!CoachOn || (!Coach.Active && coachPopupFor == TutorialStep))) NextLesson();
             TickCoach();
+            TickPickupCues();
 
             if (!AutoPlay && CanCommand() && !pressing && TargetingSlot < 0 && HintsEnabled && !Coach.Active)
             {

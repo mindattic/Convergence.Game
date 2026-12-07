@@ -461,7 +461,7 @@ namespace Convergence.App
             if (board.PickupViews.TryGetValue(e.PickupEntryId, out var v))
             {
                 var start = new Vector2(v.resolvedStyle.left, v.resolvedStyle.top);
-                var to = hero != null ? ViewCenter(hero) - new Vector2(BoardView.Tile * 0.28f, BoardView.Tile * 0.28f + 40f) : start;
+                var to = hero != null ? ViewCenter(hero) - new Vector2(BoardView.PickupSize * 0.5f, BoardView.PickupSize * 0.5f + 40f) : start;
                 yield return Tween.Run(Timing.Quick, k => { v.style.left = Mathf.Lerp(start.x, to.x, k); v.style.top = Mathf.Lerp(start.y, to.y, k); v.style.scale = new Scale(Vector2.one * (1f + 0.4f * k)); });
                 v.RemoveFromHierarchy();
                 board.PickupViews.Remove(e.PickupEntryId);
