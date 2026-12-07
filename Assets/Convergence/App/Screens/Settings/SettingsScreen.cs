@@ -33,6 +33,7 @@ namespace Convergence.App
             // stepper on its end the way the shop's item rows carry theirs; the stepper shows the level, so no value label.
             var row = Ui.MenuRow("Difficulty", null, null, parent);
             row.name = "settings-difficulty";
+            row.style.paddingTop = row.style.paddingBottom = Space.S0; // the stepper's targets are the row's height
             row.Q<Label>("value")?.RemoveFromHierarchy();
             row.KindIcon(RowKind.Bounty); // GG-T750 (§26.7)
             var n = Ui.Stepper(row, level.ToString(), () => Set(level - 1), () => Set(level + 1), out var minus, out var plus);

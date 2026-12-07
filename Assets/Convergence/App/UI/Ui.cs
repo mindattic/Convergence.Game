@@ -113,8 +113,8 @@ namespace Convergence.App
             root.Query(className: "window").ForEach(w => { TintWindow(w); WindowThemes.Dress(w); });
         }
 
-        /// <summary>The shared count stepper (GG-T1880): plain − and + buttons around the value in a boxed field, the
-        /// Diamonds treatment (GG-T1869). The caller names the buttons and enables them.</summary>
+        /// <summary>The shared count stepper (GG-T1880): two equal square − and + buttons around the value as plain body
+        /// text (GG-T2419). The caller names the buttons and enables them.</summary>
         public static Label Stepper(VisualElement parent, string value, Action onMinus, Action onPlus, out Button minus, out Button plus, string tone = null)
         {
             minus = Button("−", onMinus, "btn--small stepper-btn", parent);
