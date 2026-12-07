@@ -207,65 +207,62 @@ namespace Convergence.App
         {
             if (Base == null) return;
             bool tamed = independent ?? u.IsIndependent;
-            Base.Set(u.IsCorpse || u.IsNeutral || tamed ? Plinth.Side.None : u.IsHero && independent != false ? Plinth.Side.Hero : u.IsBossLike ? Plinth.Side.Boss : Plinth.Side.Foe);
+            var side = u.IsCorpse || u.IsNeutral || tamed ? Plinth.Side.None : u.IsHero && independent != false ? Plinth.Side.Hero : u.IsBossLike ? Plinth.Side.Boss : Plinth.Side.Foe;
+            Base.Set(side);
+            backTint = side == Plinth.Side.Hero ? Palette.TeamHero : side == Plinth.Side.Boss ? Palette.TeamBoss : side == Plinth.Side.Foe ? Palette.TeamFoe : Palette.PewterLight;
+            if (cardBack != null) CardBack.Tint(cardBack, backTint);
         }
 
         private VisualElement cardBack;
+        private Color backTint = Palette.PewterLight;
 
-        /// <summary>GG-T1072: the tile's back face, built on first use: the same rounded frame as the front, filled with
-        /// the card-back texture. Placeholder art (<see cref="CardFlip.DiamondBack"/>) until the owner supplies a real back.</summary>
-        private VisualElement CardBack
+        /// <summary>GG-T1072, GG-T2437: the tile's back face (<see cref="CardBack"/>: theme pane, pewter rim, a
+        /// team-tinted emblem), built on first use in the same rounded frame as the front.</summary>
+        private VisualElement BackFace
         {
             get
             {
                 if (cardBack != null) return cardBack;
-                cardBack = new VisualElement { name = "card-back-" + Id, pickingMode = PickingMode.Ignore };
-                cardBack.AddToClassList("unit-frame");
-                cardBack.style.position = Position.Absolute;
+                cardBack = CardBack.Create("card-back-" + Id, backTint, Size.Hairline);
                 cardBack.style.left = cardBack.style.top = cardBack.style.right = cardBack.style.bottom = Space.S8;
                 cardBack.style.borderTopLeftRadius = Frame.style.borderTopLeftRadius; cardBack.style.borderTopRightRadius = Frame.style.borderTopRightRadius;
                 cardBack.style.borderBottomLeftRadius = Frame.style.borderBottomLeftRadius; cardBack.style.borderBottomRightRadius = Frame.style.borderBottomRightRadius;
-                cardBack.style.backgroundImage = new StyleBackground(CardFlip.DiamondBack);
-                cardBack.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Cover);
-                cardBack.style.display = DisplayStyle.None;
                 Root.Add(cardBack);
                 return cardBack;
             }
         }
 
+        /// <summary>Shows or hides everything on the tile's front (portrait, bars, badges); the glow stays.</summary>
+        private void ShowFront(bool front)
+        {
+            foreach (var child in Root.Children())
+                if (child != cardBack && child != Glow) child.style.visibility = front ? Visibility.Visible : Visibility.Hidden;
+        }
+
+        /// <summary>True while the tile is held face down (<see cref="ShowBack"/>).</summary>
+        public bool FaceDown { get; private set; }
+
+        /// <summary>GG-T2437: holds the tile face down (its back at full width, the front hidden) or turns it face up
+        /// again, with no flip; <see cref="FlipCard"/> animates it.</summary>
+        public void ShowBack(bool faceDown)
+        {
+            FaceDown = faceDown;
+            Root.style.scale = new Scale(Vector2.one);
+            CardFlip.Hold(BackFace, faceDown, ShowFront);
+        }
+
         /// <summary>
         /// GG-T1072: a card flip about the tile's vertical (Y) axis, <paramref name="turns"/> half-turns of 180° over
-        /// <paramref name="seconds"/> (2 = a full turn back to the front). Drawn with the shared <see cref="CardFlip"/>
-        /// rule: the width scales by |cos(angle)| down to one pixel edge-on, the front (portrait, bars, badges) shows only
-        /// while the tile faces the camera and the back texture only once it has turned past 90°, so the face swap lands
-        /// on the edge-on frame with no pop. <paramref name="atBack"/> runs once, the first frame the back fully faces the
-        /// camera (180°), so a change to the front (a new team look) happens unseen.
+        /// <paramref name="seconds"/> (2 = a full turn back to the front), through <see cref="CardFlip.Flip"/>: the back
+        /// past 90°, the front past 270°, a crossfade under Reduce Motion. <paramref name="atBack"/> runs once, when the
+        /// back first faces the camera, so a change to the front (a new team look) happens unseen. An odd count leaves
+        /// the tile face down (<see cref="FaceDown"/>).
         /// </summary>
-        public IEnumerator FlipCard(float seconds, int turns = 2, System.Action atBack = null)
+        public IEnumerator FlipCard(float seconds, int turns = 2, System.Action atBack = null, string sound = null)
         {
-            var back = CardBack;
-            float total = 180f * Mathf.Max(1, turns);
-            float onePixel = 1f / Mathf.Max(1f, tileSize * W);
-            bool fired = atBack == null;
-            bool? showingFront = null;
-            void Pose(float deg)
-            {
-                bool front = CardFlip.FrontFacing(deg);
-                if (showingFront != front)
-                {
-                    showingFront = front;
-                    foreach (var child in Root.Children())
-                        if (child != back && child != Glow) child.style.visibility = front ? Visibility.Visible : Visibility.Hidden;
-                }
-                float w = CardFlip.Apply(back, deg, onePixel);
-                Root.style.scale = new Scale(new Vector2(w, 1f));
-                if (!fired && deg >= 180f) { fired = true; atBack(); }
-            }
-            yield return Tween.Run(seconds, k => Pose(total * k), Tween.EaseInOut);
-            Pose(total);
-            if (!fired) { fired = true; atBack(); }
-            // Rest on whichever face the flip ended on; an even count is back on the front at full width.
-            Root.style.scale = new Scale(new Vector2(CardFlip.WidthScale(total, onePixel), 1f));
+            int half = Mathf.Max(1, turns);
+            yield return CardFlip.Flip(Root, BackFace, seconds, 180f * half, sound, ShowFront, atBack);
+            FaceDown = FaceDown != (half % 2 == 1);
         }
 
         /// <summary>The HP fraction the gauge shows now (playback's beat, not the resolved state); the top bar's boss bar mirrors it.</summary>

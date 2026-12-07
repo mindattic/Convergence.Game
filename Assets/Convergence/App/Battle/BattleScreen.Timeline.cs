@@ -585,13 +585,8 @@ namespace Convergence.App
             frame.style.overflow = Overflow.Hidden;
             SetBorder(frame, Radius.R5, IconBorder, EntryColor(e));
             SetDiamondArt(frame, IconSide, IconBorder, e);
-            // GG-T1071: the diamond's back face, shown only while a pushback spin has it facing away (CardFlip).
-            var back = new VisualElement { name = "tl-back", pickingMode = PickingMode.Ignore };
-            back.style.position = Position.Absolute;
-            back.style.left = back.style.top = back.style.right = back.style.bottom = Space.S0;
-            back.style.backgroundImage = new StyleBackground(CardFlip.DiamondBack);
-            back.style.display = DisplayStyle.None;
-            frame.Add(back);
+            // GG-T1071, GG-T2437: the diamond's back face, shown only while a spin has it facing away (CardFlip).
+            frame.Add(CardBack.Create("tl-back", EntryColor(e), IconBorder, hostTurned: true));
             if (e.Kind == TimelineKind.Turn) icon.Add(new RecoverRing(IconSpan));
             if (e.Kind == TimelineKind.Turn && State.UnitById(e.OwnerId) is Unit boss && boss.Team == Team.Enemy && boss.IsBossLike) BossTag(icon);
             AttachTimelineInspect(icon, e);

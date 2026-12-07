@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -45,35 +46,65 @@ namespace Convergence.App
             return w;
         }
 
-        private static Texture2D diamondBack;
+        private static bool ReduceMotion => GameApp.I?.Settings?.ReduceMotion == true;
 
         /// <summary>
-        /// Placeholder back art for a timeline diamond (no owner art exists yet): a dark navy fill with a fine lattice and
-        /// a nested inner frame and pip, so it reads as the reverse of a card, never a mirrored portrait. Drawn square;
-        /// on a 45°-turned diamond frame the lattice shows as a diamond lattice. Real art is the owner's call.
+        /// GG-T2437: the one flip over time. Turns <paramref name="host"/> <paramref name="degrees"/> about its Y axis
+        /// over <paramref name="seconds"/> (360 = a full spin back to the front, 180 = it ends face down): its X scale
+        /// runs through |cos| (down to one pixel edge-on, folded into the host's own scale), the back shows past 90° and
+        /// the front again past 270°. <paramref name="faces"/> hears each face swap (true = front) so a host can hide
+        /// front parts that sit above the back; <paramref name="atBack"/> runs once, when the back first faces the
+        /// camera, so a change to the front happens unseen. <paramref name="sound"/> plays as it starts. Reduce Motion:
+        /// no turn, the back crossfades in over the front (and out again on a full turn).
         /// </summary>
-        public static Texture2D DiamondBack => diamondBack != null ? diamondBack : diamondBack = MakeDiamondBack();
-
-        private static Texture2D MakeDiamondBack()
+        public static IEnumerator Flip(VisualElement host, VisualElement back, float seconds, float degrees = 360f,
+            string sound = null, System.Action<bool> faces = null, System.Action atBack = null, float volume = 1f, float pitch = 1f)
         {
-            const int s = 64;
-            var t = new Texture2D(s, s, TextureFormat.RGBA32, false)
-            { name = "diamond-back", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear, hideFlags = HideFlags.DontSave };
-            var baseC = Palette.Scene.CardBack;
-            var lineC = Palette.Scene.CardLine;
-            var trimC = Palette.Scene.CardTrim;
-            for (int y = 0; y < s; y++)
-                for (int x = 0; x < s; x++)
+            if (host == null || back == null) yield break;
+            if (!string.IsNullOrEmpty(sound)) GameApp.I?.Audio?.Sfx(sound, volume, pitch);
+            bool endsFront = FrontFacing(degrees);
+            bool fired = atBack == null;
+            if (ReduceMotion)
+            {
+                back.style.display = DisplayStyle.Flex;
+                back.BringToFront();
+                yield return Tween.Run(seconds, k =>
                 {
-                    int edge = Mathf.Min(Mathf.Min(x, y), Mathf.Min(s - 1 - x, s - 1 - y));
-                    var c = (x + y) % 8 == 0 || (x - y + s) % 8 == 0 ? lineC : baseC; // fine cross-hatch
-                    if (edge >= 10 && edge <= 11) c = trimC;                       // inner frame
-                    else if (edge >= 12 && edge <= 13) c = baseC;                  // a clear band inside it
-                    if (edge >= 27) c = trimC;                                     // the centre pip
-                    t.SetPixel(x, y, c);
-                }
-            t.Apply();
-            return t;
+                    back.style.opacity = endsFront ? Mathf.Sin(Mathf.PI * k) : k;
+                    if (!fired && k >= 0.5f) { fired = true; atBack(); }
+                });
+                if (!fired) atBack();
+                back.style.opacity = 1f;
+                back.style.display = endsFront ? DisplayStyle.None : DisplayStyle.Flex;
+                faces?.Invoke(endsFront);
+                yield break;
+            }
+            var s = host.style.scale.keyword == StyleKeyword.Undefined ? (Vector2)host.style.scale.value.value : Vector2.one;
+            float onePixel = 1f / Mathf.Max(1f, host.resolvedStyle.width * Mathf.Abs(s.x));
+            bool? showingFront = null;
+            void Pose(float deg)
+            {
+                bool front = FrontFacing(deg);
+                if (showingFront != front) { showingFront = front; faces?.Invoke(front); }
+                float w = Apply(back, deg, onePixel);
+                host.style.scale = new Scale(new Vector2(s.x * w, s.y));
+                if (!fired && deg >= 180f) { fired = true; atBack(); }
+            }
+            yield return Tween.Run(seconds, k => Pose(degrees * k), Tween.EaseInOut);
+            Pose(degrees);
+            if (!fired) atBack();
+            host.style.scale = new Scale(new Vector2(s.x * WidthScale(degrees, onePixel), s.y));
+        }
+
+        /// <summary>GG-T2437: holds a host face down (or face up again) with no turn: the back shown over the front at
+        /// full width, or hidden. <paramref name="faces"/> as in <see cref="Flip"/>.</summary>
+        public static void Hold(VisualElement back, bool faceDown, System.Action<bool> faces = null)
+        {
+            if (back == null) return;
+            back.style.opacity = 1f;
+            back.style.display = faceDown ? DisplayStyle.Flex : DisplayStyle.None;
+            if (faceDown) back.BringToFront();
+            faces?.Invoke(!faceDown);
         }
     }
 }
