@@ -67,6 +67,7 @@ namespace Convergence.App
             // GG-T1725: the region's and the open roads' lore names, lettered on the land (under the hour's grade).
             WorldMapLabels.AddLand(map, region, App.Content, App.Save);
             // GG-T1722: the open roads and the you-are-here pin, at a constant screen width and size.
+            WorldMapMarks.Add(map, region, App.Save);
             BuildNodes(map, region);
             // GG-T1731: the location card floats over the map's right side; tapping a node fills it, Close empties it.
             card = new VisualElement { name = "worldmap-card", pickingMode = PickingMode.Ignore };
