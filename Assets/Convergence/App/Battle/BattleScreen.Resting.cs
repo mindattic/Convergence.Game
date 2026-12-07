@@ -17,7 +17,7 @@ namespace Convergence.App
         /// <summary>Faces the chip shows before the rest wait in its tap card.</summary>
         private const int RestingFacesMax = 3;
         private VisualElement trayHost, restingChip, restingFaces;
-        private Label restingLabel;
+        private Label restingLabel, restingMore;
         private int restingShown = -1;
         private string restingKey = "";
 
@@ -41,15 +41,24 @@ namespace Convergence.App
             restingChip.style.marginLeft = restingChip.style.marginRight = restingChip.style.marginTop = restingChip.style.marginBottom = Space.S0;
             restingChip.style.maxWidth = TrayW;
             restingChip.style.height = Kit.Row; // as tall as the tray's row, never taller when its line wraps
-            restingChip.style.flexShrink = 1; // beside the GG-T2160 vanished marker it narrows and wraps
+            restingChip.style.flexShrink = 1; // beside the GG-T2160 vanished marker it narrows
+            // GG-T2428: faces above, one line of words under them. Side by side, three faces left the label about one
+            // character wide in the tray's width, so it wrapped a letter per line down the stage edge.
+            restingChip.style.flexDirection = FlexDirection.Column;
+            restingChip.style.justifyContent = Justify.Center;
+            restingChip.style.alignItems = Align.Center;
             restingLabel = restingChip.Q<Label>();
-            restingLabel.style.whiteSpace = WhiteSpace.Normal; // a large type scale wraps to two lines rather than cutting the time
+            restingLabel.style.whiteSpace = WhiteSpace.NoWrap; // one line; a large type scale ends it with an ellipsis
+            restingLabel.style.overflow = Overflow.Hidden;
+            restingLabel.style.textOverflow = TextOverflow.Ellipsis;
             restingLabel.style.unityTextAlign = TextAnchor.MiddleCenter;
-            restingLabel.style.flexShrink = 1;
+            restingLabel.style.maxWidth = Length.Percent(100);
+            restingLabel.style.fontSize = TypeScale.Caption; // the faces carry who; the line only says when
+            restingChip.style.paddingLeft = restingChip.style.paddingRight = Space.S8;
             restingFaces = new VisualElement { name = "tl-resting-faces", pickingMode = PickingMode.Ignore };
             restingFaces.style.flexDirection = FlexDirection.Row;
             restingFaces.style.flexShrink = 0;
-            restingFaces.style.marginRight = Space.S8;
+            restingFaces.style.marginBottom = Space.S4;
             restingChip.Insert(0, restingFaces);
         }
 
@@ -68,7 +77,17 @@ namespace Convergence.App
                 SyncTrayHost();
             }
             if (shown.Count == 0) return;
-            restingLabel.text = PanelCopy(PanelState.RestingChip, n: shown.Count - Mathf.Min(shown.Count, RestingFacesMax), extra: time);
+            restingLabel.text = PanelCopy(PanelState.RestingChip, n: 0, extra: time);
+            int more = shown.Count - Mathf.Min(shown.Count, RestingFacesMax);
+            if (restingMore == null)
+            {
+                restingMore = new Label { name = "tl-resting-more", pickingMode = PickingMode.Ignore };
+                restingMore.AddToClassList("kit-text");
+                restingMore.style.fontSize = TypeScale.Caption;
+                restingMore.style.marginLeft = Space.S4;
+                restingMore.style.unityTextAlign = TextAnchor.MiddleLeft;
+            }
+            restingMore.text = more > 0 ? $"+{more}" : "";
             string key = string.Join(",", shown.Take(RestingFacesMax).Select(e => e.OwnerId));
             if (key == restingKey) return; // the faces rebuild only when who leads the tray changes, not as the seconds tick
             restingKey = key;
@@ -82,6 +101,7 @@ namespace Convergence.App
                 face.style.opacity = Dim.Row; // faded: off the bar for now
                 if (i > 0) face.style.marginLeft = -Size.IconS / 3f;
             }
+            restingFaces.Add(restingMore); // GG-T2428: "+N" beside the faces, past the chip's three
         }
 
         /// <summary>The tray shows while anyone rests or a hero is in the smoke (GG-T2160).</summary>
