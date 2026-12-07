@@ -690,8 +690,14 @@ namespace Convergence.App
         private static void SetRadius(VisualElement e, float r) =>
             e.style.borderTopLeftRadius = e.style.borderTopRightRadius = e.style.borderBottomLeftRadius = e.style.borderBottomRightRadius = r;
 
-        // ── Power Amplifier marker (§1.2.6): a pulsing gold diamond on its tile ──
+        // ── Power Amplifier marker (§1.2.6): a pulsing gold diamond on its tile, its charge ring around its edge ──
         private VisualElement amp;
+        private VisualElement ampRing;
+        private float ampCharge = 1f;
+        /// <summary>The charge ring (GG-T2424): one lit run around the diamond's edge, charge / AmplifierMaxCharge of it.</summary>
+        public VisualElement AmpRing => ampRing;
+        /// <summary>The ring's lit share, 0..1 (full ring = full charge).</summary>
+        public float AmpChargeFraction => ampCharge;
         public VisualElement Amp => amp;
         /// <summary>The tile the amplifier token is drawn on (null while hidden) — for BoardAudit (GG-T129).</summary>
         public Coord? AmpTile { get; private set; }
@@ -715,6 +721,11 @@ namespace Convergence.App
                 glow.style.unityBackgroundImageTintColor = Palette.Warn.WithA(0.8f);
                 amp.Add(glow);
                 MarkLayer.Add(amp);
+                ampRing = new VisualElement { name = "amplifier-charge", pickingMode = PickingMode.Ignore };
+                ampRing.style.position = Position.Absolute;
+                ampRing.style.width = ampRing.style.height = Tile * AmpRingSize;
+                ampRing.generateVisualContent += DrawAmpRing;
+                MarkLayer.Add(ampRing);
                 amp.schedule.Execute(() =>
                 {
                     float k = 1f + 0.08f * Mathf.Sin(Tween.Clock * 5f);
@@ -722,7 +733,8 @@ namespace Convergence.App
                 }).Every(33);
             }
             AmpTile = at;
-            amp.style.display = at.HasValue ? DisplayStyle.Flex : DisplayStyle.None;
+            amp.style.display = ampRing.style.display = at.HasValue ? DisplayStyle.Flex : DisplayStyle.None;
+            amp.style.opacity = ampRing.style.opacity = 1f;
             if (at.HasValue) PlaceAmp(CenterOf(at.Value));
         }
 
@@ -730,6 +742,33 @@ namespace Convergence.App
         {
             amp.style.left = centre.x - Tile * 0.25f;
             amp.style.top = centre.y - Tile * 0.25f;
+            ampRing.style.left = centre.x - Tile * AmpRingSize * 0.5f;
+            ampRing.style.top = centre.y - Tile * AmpRingSize * 0.5f;
+        }
+
+        /// <summary>Sets the charge ring's lit share (GG-T2424): <paramref name="charge"/> of <see cref="BattleConfig.AmplifierMaxCharge"/>.</summary>
+        public void SetAmpCharge(float charge)
+        {
+            if (ampRing == null) return;
+            ampCharge = Mathf.Clamp01(charge / BattleConfig.AmplifierMaxCharge);
+            ampRing.MarkDirtyRepaint();
+        }
+
+        /// <summary>The ring's box, in tiles: its diamond runs just outside the pulsing diamond's tips.</summary>
+        private const float AmpRingSize = 0.9f;
+
+        private void DrawAmpRing(MeshGenerationContext ctx)
+        {
+            var p = ctx.painter2D;
+            var c = ampRing.contentRect.center;
+            float h = ampRing.contentRect.width / 2f - 4f;
+            var v = new[] { c + new Vector2(0f, -h), c + new Vector2(h, 0f), c + new Vector2(0f, h), c + new Vector2(-h, 0f) };
+            Shapes.Line(p, v, ShapeStyle.Indicator.Thick(8f).Tint(Palette.Ink.WithA(0.8f)), closed: true);
+            if (ampCharge <= 0f) return;
+            var run = new List<Vector2> { v[0] };
+            float rem = ampCharge * 4f;
+            for (int i = 0; i < 4 && rem > 0f; i++, rem -= 1f) run.Add(Vector2.Lerp(v[i], v[(i + 1) % 4], Mathf.Min(1f, rem)));
+            Shapes.Line(p, run, ShapeStyle.Indicator.Thick(8f).Tint(Palette.Vfx.AmpRing));
         }
 
         /// <summary>Board-space rect around every tile of a group (a pincer's attackers + opponents), slightly outside the frames.</summary>

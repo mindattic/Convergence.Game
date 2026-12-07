@@ -147,19 +147,19 @@ namespace Convergence.App
             return UnitSheet(body, u);
         }
 
-        /// <summary>The Power Amplifier explained (§1.2.6), today's rule from its own numbers. GG-T2424's battery adds its
-        /// charge-left line to <c>bullets</c>.</summary>
+        /// <summary>The Power Amplifier explained (§1.2.6), its rule from its own numbers and its charge left (GG-T2424).</summary>
         private bool AmpCard(VisualElement body)
         {
             if (!State.Amplifier.HasValue) return false;
+            int charge = State.AmplifierCharge;
             var bullets = new List<string>
             {
-                $"A hero pincer attacker on a tile beside it strikes ×{BattleConfig.AmplifierDamageMultiplier:0.##} and fills the party's mana bar.",
-                "One pincer uses it up. Supporters don't set it off.",
+                $"When a hero pincer attacker stands on a tile beside it, every hero hit in that attack, chains and supports included, deals ×{BattleConfig.AmplifierDamageMultiplier:0.##} damage and fills the party's mana bar.",
+                $"Each amplified attack uses 1 charge; it's gone at 0. The ring around it shows what's left (full ring: {BattleConfig.AmplifierMaxCharge}).",
                 "A hero walking into it shoves it along; a foe can't use it, but stepping into it shoves it away.",
             };
             return InspectCard.Explain(body, null, "Power Amplifier", "Board item", Palette.Gold,
-                "Powers up the next pincer lined up beside it.", bullets);
+                $"Supports a pincer next to it: ×{BattleConfig.AmplifierDamageMultiplier:0.##} damage to the whole attack · {charge} charge left.", bullets);
         }
     }
 }

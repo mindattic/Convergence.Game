@@ -389,6 +389,7 @@ namespace Convergence.App
             board.SyncRegion(State); // GG-T359
             board.SyncBlocks(State.Blocks);
             board.SyncAmplifier(State.Amplifier);
+            board.SetAmpCharge(State.AmplifierCharge);
             board.SyncPickups(State);
             SyncTimeline(null);
             SyncBar();

@@ -110,7 +110,7 @@ namespace Convergence.App
             }
             if (State.Amplifier is Coord amp && Coach.Pending(s, "battle-amplifier"))
                 RunSystem("battle-amplifier", "Power Amplifier",
-                    $"A hero pincer attacker beside the glowing diamond strikes ×{BattleConfig.AmplifierDamageMultiplier:0.##} and fills the party's mana bar. Walk into it to shove it into place.",
+                    $"Pincer with an attacker beside the glowing diamond: the whole attack deals ×{BattleConfig.AmplifierDamageMultiplier:0.##} damage and fills the party's mana bar. Its ring shows the charge left. Walk into it to shove it into place.",
                     new List<CoachStep>
                     {
                         new CoachStep { Caption = "Pincer from a tile beside the Amplifier (tap it).", Area = () => State.Amplifier is Coord a ? TileRect(a) : null, Info = true, Valid = () => State.Amplifier.HasValue },
