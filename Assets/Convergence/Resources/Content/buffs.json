@@ -413,5 +413,17 @@
     "EndsOnAction": true,
     "Letter": "A",
     "Color": "#7A8FA6"
+  },
+  {
+    "Id": "prone",
+    "Name": "Prone",
+    "Kind": "Buff",
+    "Unit": "Turns",
+    "Duration": 1,
+    "Stacking": "Refresh",
+    "Hides": true,
+    "EndsOnAction": true,
+    "Letter": "P",
+    "Color": "#5E6B7A"
   }
 ]

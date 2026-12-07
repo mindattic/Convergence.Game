@@ -75,7 +75,7 @@ namespace Convergence.Core.Rules
         {
             var members = new List<(Unit U, Coord? Ghost)>();
             foreach (var u in s.Units)
-                if (u.Alive && u.Team == team && !u.IsMultiTile && u.CanPincer) members.Add((u, null));
+                if (u.Alive && u.Team == team && !u.IsMultiTile && u.CanPincer && !u.IsProne) members.Add((u, null));
             // GG-T867: for the rest of its dash's action a Speedster's afterimage is a pincer end of its own, on a tile
             // nothing has since taken.
             var ghosts = new List<(Unit U, Coord? Ghost)>();
@@ -109,6 +109,7 @@ namespace Convergence.Core.Rules
             {
                 var occ = s.UnitAt(c);
                 if (occ == null || occ.Team == team || occ.IsNeutral) return null; // a neutral in the line is a gap (GG-T132)
+                if (occ.IsProne) return null; // GG-T2440: a prone foe can't be pincered, and it breaks the line
                 if (!opponents.Contains(occ)) opponents.Add(occ);
             }
             if (opponents.Count == 0) return null;
@@ -132,7 +133,7 @@ namespace Convergence.Core.Rules
         {
             var allies = new List<Unit>();
             foreach (var u in s.Units)
-                if (u.Alive && u.Team == attacker.Team && u != attacker && u != partner) allies.Add(u);
+                if (u.Alive && u.Team == attacker.Team && u != attacker && u != partner && !u.IsProne) allies.Add(u);
             allies.Sort((x, y) => x.Id.CompareTo(y.Id));
 
             var dist = new Dictionary<Unit, int> { [attacker] = 0 };

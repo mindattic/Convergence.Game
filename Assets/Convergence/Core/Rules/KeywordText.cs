@@ -43,6 +43,7 @@ namespace Convergence.Core.Rules
             if (d.Links) parts.Add($"{Pct(BattleConfig.LinkEchoFraction)} of any harm to it echoes to its linked partner, never back");
             if (d.Intercepts) parts.Add($"the next blow on it falls on its guardian within {BattleConfig.GuardReach} tiles");
             if (d.Taunts) parts.Add("foes may only attack taunting heroes");
+            if (d.Hides) parts.Add("face down: foes can't target, pincer or catch it, but it can still be moved"); // GG-T2440
             if (d.HaltsTimeline) parts.Add("timeline halted");
             if (d.BlocksSpells) parts.Add("can't cast spells");
             if (d.OutgoingDamageMultiplier > 1f) parts.Add($"deals {Pct(d.OutgoingDamageMultiplier - 1f)} more damage");

@@ -60,6 +60,12 @@ namespace Convergence.Core.Content
         public bool BlocksSpells;
         /// <summary>Taunt (§14.1.1): while any hero carries this, enemies may only pick taunting heroes.</summary>
         public bool Taunts;
+        /// <summary>Prone (GG-T2440, the stealthy kits' Prone): the bearer lies face down, hidden from its foes. No foe's
+        /// ability picks it or catches it in an area, no pincer traps it (a line holding it is broken), and no enemy picks it
+        /// as a target; it flanks and supports no pincer of its own while it lies there. It can still be shoved, pulled or
+        /// swapped (moving it is not targeting it). Authored with <see cref="EndsOnAction"/>: it lifts as the bearer's next
+        /// command starts.</summary>
+        public bool Hides;
         /// <summary>Guard (GG-T533, the Warden's Stand Guard): while the bearer carries this, the next foe's blow or hostile
         /// ability that lands on it is taken by whoever applied the buff (<c>BuffInstance.SourceId</c>) instead, if that
         /// guardian is alive, free to move and within <c>BattleConfig.GuardReach</c> tiles. The buff is spent on that blow.</summary>

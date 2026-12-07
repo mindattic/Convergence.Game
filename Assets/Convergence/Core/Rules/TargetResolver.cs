@@ -51,6 +51,7 @@ namespace Convergence.Core.Rules
         {
             // A neutral recruitable (GG-T132) is nobody's foe: only a hero's ally-only ability (a heal, a ward) reaches it.
             if (u.IsNeutral) return filter == TargetFilter.AllyOnly && caster.IsHero;
+            if (u.IsProne && caster != null && u.Team != caster.Team) return false; // GG-T2440: hidden from every foe's ability
             switch (filter)
             {
                 case TargetFilter.EnemyOnly: return u.Team != caster.Team;

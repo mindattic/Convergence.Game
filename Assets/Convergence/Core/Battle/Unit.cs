@@ -366,6 +366,12 @@ namespace Convergence.Core.Battle
         /// pincer end of this unit's (<c>PincerDetector</c>).</summary>
         public bool AfterimagePincers;
 
+        /// <summary>GG-T2440: carries a Hides buff (Prone): its tile is face down and no foe can target, pincer or catch it.</summary>
+        public bool IsProne
+        {
+            get { foreach (var b in Buffs) if (b.Def.Hides) return true; return false; }
+        }
+
         /// <summary>Carries a taunt buff: enemies must come for this hero (§14.1.1).</summary>
         public bool IsTaunting
         {

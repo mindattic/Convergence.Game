@@ -942,6 +942,12 @@
     "LinkId": "anchored"
   },
   {
+    "Id": "prone",
+    "Term": "Prone",
+    "LinkKind": "Buff",
+    "LinkId": "prone"
+  },
+  {
     "Id": "heavy",
     "Term": "Heavy"
   },

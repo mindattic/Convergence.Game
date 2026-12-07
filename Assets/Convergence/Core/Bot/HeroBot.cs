@@ -771,6 +771,7 @@ namespace Convergence.Core.Bot
                                 if (exposed > 0 || s.HeroCastsInFlight > 0) score += 6f + 5f * exposed + 3f * s.HeroCastsInFlight;
                             }
                         }
+                        else if (gift.Hides) score += Prone.Value(s, t); // GG-T2440: only when a lethal hit is coming
                         else score += close ? BuffValue(gift, t, s) : 0.3f;
                     }
                     if ((a.BaseDamage > 0 && a.BaseHeal <= 0) || (a.ApplyBuff != null && s.Content.TryBuff(a.ApplyBuff)?.Kind == BuffKind.Debuff)) score -= 20f; // harm+heal spares friends (GG-T183)

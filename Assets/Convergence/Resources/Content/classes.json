@@ -231,6 +231,7 @@
     ],
     "Resistances": {},
     "Abilities": [
+      "prone",
       "cleave",
       "war_cry",
       "mug",
@@ -995,6 +996,7 @@
     "Resistances": {},
     "Element": "Dark",
     "Abilities": [
+      "prone",
       "cleave",
       "war_cry",
       "mug",
@@ -18720,6 +18722,7 @@
     ],
     "Resistances": {},
     "Abilities": [
+      "prone",
       "cleave",
       "war_cry",
       "mug",

@@ -49,6 +49,8 @@ namespace Convergence.Core.Rules
         public static Unit PickFrom(BattleState s, Unit enemy, List<Unit> heroes)
         {
             if (heroes == null || heroes.Count == 0) return null;
+            heroes = heroes.FindAll(h => !h.IsProne); // GG-T2440: a prone hero is hidden; no foe picks it
+            if (heroes.Count == 0) return null;
             // Taunt (§14.1.1): a taunting hero in reach overrides every personality.
             var taunters = heroes.FindAll(h => h.IsTaunting);
             if (taunters.Count > 0) heroes = taunters;
