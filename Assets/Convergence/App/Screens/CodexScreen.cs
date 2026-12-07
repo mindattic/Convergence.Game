@@ -289,10 +289,11 @@ namespace Convergence.App
 
     /// <summary>
     /// GG-T926: a "New Codex entry" toast whenever the story kinds (places, factions, characters, foes, story) gain an
-    /// entry, in battle or in the hub. Unlocks are gathered for a frame and shown as one toast ("New Codex entry: The
-    /// Tithe Moors", or "3 new Codex entries"), so a battle's end or a joining hero doesn't stack a pile of them. Items,
-    /// abilities and keywords stay quiet (they unlock with every pickup and glossary tap); a back-fill read straight
-    /// away, a bot save and a save that is no longer the one being played show nothing.
+    /// entry, in the hub or after a battle (never over the board, GG-T2415). Unlocks are gathered for a frame (a battle's
+    /// until it is over) and shown as one toast ("New Codex entry: The Tithe Moors", or "3 new Codex entries"), so
+    /// a battle's end or a joining hero doesn't stack a pile of them. Items, abilities and keywords stay quiet (they unlock
+    /// with every pickup and glossary tap); a back-fill read straight away, a seeded save's own entries, a bot save and a save
+    /// that is no longer the one being played show nothing.
     /// </summary>
     public static class CodexNotice
     {
@@ -325,8 +326,12 @@ namespace Convergence.App
         private static System.Collections.IEnumerator Flush()
         {
             yield return null; // a back-fill marks its entries read in the same call; let it finish first
-            scheduled = false;
             var app = GameApp.I;
+            // GG-T2415: a battle's unlocks wait for the battle to end (the board is no place for them); later unlocks join
+            // this one notice. GG-T2406: the battle's end routes to the next screen; wait out that fade too, so the screen
+            // it lands on (the Level Up pane) can letter the note in its own layout instead of a detached toast.
+            while (app != null && app.Router != null && (app.Router.Busy || app.Router.Current is BattleScreen)) yield return null;
+            scheduled = false;
             var c = app != null ? app.Content : null;
             var fresh = new List<(string Kind, string Id)>();
             foreach (var p in pending)
@@ -337,10 +342,6 @@ namespace Convergence.App
             if (app == null || fresh.Count == 0) yield break;
             string title = fresh.Count == 1 && c != null ? c.CodexEntry(fresh[0].Kind, fresh[0].Id).Title : null;
             string text = fresh.Count > 1 ? $"{fresh.Count} new Codex entries" : string.IsNullOrWhiteSpace(title) ? "New Codex entry" : $"New Codex entry: {title}";
-            // GG-T2406: a battle's unlocks land in the frame its end routes to the next screen; wait out that fade so the
-            // screen it lands on (the Level Up pane) can letter the note in its own layout instead of a detached toast.
-            while (app != null && app.Router != null && app.Router.Busy) yield return null;
-            if (app == null) yield break;
             if (app.Router?.Current is ICodexNoticeHost host && host.ShowCodexNotice(text)) yield break;
             app.Toast(text, 2.4f);
         }

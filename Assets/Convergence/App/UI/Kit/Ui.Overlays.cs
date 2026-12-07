@@ -115,8 +115,9 @@ namespace Convergence.App
         /// <summary>The kit's toast (§4): a small pane named <c>toast</c>, for <paramref name="seconds"/>, in the one toast lane
         /// (GG-T2415). Its home is the band just under the header (<see cref="Size.ToastTop"/> below the safe top, the same
         /// place on every screen, out of the thumb zone, GG-T2156); when a tab, button or other tappable (any
-        /// <c>.pressable</c>) or another live toast is in that band, it takes the nearest free band instead, so it never
-        /// covers a control. It lets taps through, and drops in and lifts out over time (a fade only under Reduce Motion).</summary>
+        /// <c>.pressable</c>), the battle board or another live toast is in that band, it takes the nearest free band instead,
+        /// so it never covers a control, and it steers clear of text where a band allows (<see cref="LaneTop"/>).
+        /// It lets taps through, and drops in and lifts out over time (a fade only under Reduce Motion).</summary>
         public static void Toast(string text, float seconds = 1.8f) => GameApp.I.StartCoroutine(ToastRoutine(text, seconds));
 
         private static IEnumerator ToastRoutine(string text, float seconds)
@@ -140,9 +141,11 @@ namespace Convergence.App
             t.RemoveFromHierarchy();
         }
 
-        /// <summary>GG-T2415: the top (in overlay px) of the free band nearest <paramref name="home"/> that fits
-        /// <paramref name="toast"/> between the safe top and the safe bottom without overlapping a shown tappable or another
-        /// toast across the pane's width; <paramref name="home"/> itself when it is free or nothing fits.</summary>
+        /// <summary>GG-T2415: the top (in overlay px) of the band nearest <paramref name="home"/> that fits
+        /// <paramref name="toast"/> between the safe top and the safe bottom, across the pane's width, without covering a shown
+        /// tappable, the battle board (every tile counts, actors or not) or another toast, and, where a band allows it,
+        /// without covering text (pane headers, labels) either: failing that it takes the free band over the least text, so
+        /// background art before words. <paramref name="home"/> itself when it is clear or nothing fits.</summary>
         private static float LaneTop(VisualElement toast, float home)
         {
             var overlay = GameApp.I.Overlay;
@@ -150,30 +153,48 @@ namespace Convergence.App
             if (float.IsNaN(h) || h <= 0f || float.IsNaN(left)) return home;
             float floor = GameApp.SafeTop, ceil = GameApp.StageHeight - GameApp.SafeBottom;
             var blocked = new List<Vector2>();
-            void Block(float top, float bottom, float xMin, float xMax)
+            var worded = new List<Vector2>();
+            void Block(List<Vector2> into, float top, float bottom, float xMin, float xMax)
             {
-                if (xMax > left && xMin < right && bottom > top) blocked.Add(new Vector2(top, bottom));
+                if (xMax > left && xMin < right && bottom > top) into.Add(new Vector2(top, bottom));
             }
-            GameApp.I.Stage.Query(className: "pressable").ForEach(e =>
+            void Shown(List<Vector2> into, VisualElement e)
             {
                 if (!ShownRect(e, out var world)) return;
                 var r = overlay.WorldToLocal(world);
-                Block(r.yMin, r.yMax, r.xMin, r.xMax);
+                Block(into, r.yMin, r.yMax, r.xMin, r.xMax);
+            }
+            GameApp.I.Stage.Query(className: "pressable").ForEach(e => Shown(blocked, e));
+            GameApp.I.Stage.Query("board").ForEach(e => Shown(blocked, e));
+            GameApp.I.Stage.Query<TextElement>().ForEach(e =>
+            {
+                if (e.name != "toast" && !string.IsNullOrWhiteSpace(e.text)) Shown(worded, e);
             });
             overlay.Query("toast").ForEach(o =>
             {
                 if (o == toast || o.style.top.keyword != StyleKeyword.Undefined) return;
                 float oh = o.layout.height;
                 if (float.IsNaN(oh)) return;
-                Block(o.style.top.value.value, o.style.top.value.value + oh, o.layout.xMin, o.layout.xMax);
+                Block(blocked, o.style.top.value.value, o.style.top.value.value + oh, o.layout.xMin, o.layout.xMax);
             });
             bool Free(float top) =>
                 top >= floor && top + h <= ceil && !blocked.Exists(b => top < b.y && top + h > b.x);
-            if (Free(home)) return home;
-            float best = home, bestDist = float.MaxValue;
-            foreach (var b in blocked)
-                foreach (float top in new[] { b.y + Kit.Gap, b.x - Kit.Gap - h })
-                    if (Mathf.Abs(top - home) < bestDist && Free(top)) { best = top; bestDist = Mathf.Abs(top - home); }
+            float Words(float top)
+            {
+                float covered = 0f;
+                foreach (var w in worded) covered += Mathf.Max(0f, Mathf.Min(top + h, w.y) - Mathf.Max(top, w.x));
+                return covered;
+            }
+            if (Free(home) && Words(home) <= 0f) return home;
+            float best = home, bestWords = Free(home) ? Words(home) : float.MaxValue, bestDist = 0f;
+            foreach (var list in new[] { blocked, worded })
+                foreach (var b in list)
+                    foreach (float top in new[] { b.y + Kit.Gap, b.x - Kit.Gap - h })
+                    {
+                        if (!Free(top)) continue;
+                        float words = Words(top), dist = Mathf.Abs(top - home);
+                        if (words < bestWords || (words == bestWords && dist < bestDist)) { best = top; bestWords = words; bestDist = dist; }
+                    }
             return best;
         }
 

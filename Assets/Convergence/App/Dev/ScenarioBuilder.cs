@@ -255,6 +255,10 @@ namespace Convergence.App.Dev
                 s.Onboarding.Step = step; // GG-T2078: mid-prologue, so Camp's objective line shows that step's
                 s.Onboarding.Drill = 0;
             }
+            // GG-T2415: the seeded progress is the save's past, not a discovery: its Codex entries are unlocked and read, so
+            // the first look or battle doesn't toast "122 new Codex entries".
+            Codex.Sync(c, s);
+            (s.CodexRead ??= new HashSet<string>()).UnionWith(s.Codex);
             return result;
         }
 
