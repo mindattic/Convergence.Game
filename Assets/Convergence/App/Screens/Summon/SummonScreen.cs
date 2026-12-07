@@ -24,9 +24,6 @@ namespace Convergence.App
 
         private string StarterLine => $"The circle gives you {TicketText.Of(starterGrant)} to begin with.";
 
-        /// <summary>The open Rates list's height in design px: about ten rows, the rest scrolls.</summary>
-        private const float OddsListMaxHeight = 560;
-
         /// <summary>The Recruit tab's Summon | Mercenaries switch (GG-T1964), atop both pages; a page not open yet is
         /// locked with its unlock hint.</summary>
         internal static void RecruitTabs(VisualElement body, int active)
@@ -62,16 +59,17 @@ namespace Convergence.App
             : t.TotalHours >= 1 ? $"{(int)t.TotalHours}h {t.Minutes}m"
             : $"{Math.Max(0, t.Minutes)}m {Math.Max(0, t.Seconds)}s";
 
-        /// <summary>A banner's tab (§25.10.3, GG-T1428): the featured portraits and the countdown to its close, the
-        /// Rates list, the wallet, and the x1 and x<see cref="BannerDef.MultiCount"/> pulls naming what they take.</summary>
+        /// <summary>A banner's tab (§25.10.3, GG-T1428): one window holding the featured portraits, the blurb and the
+        /// countdown to its close, then the odds line with Rates and History as a pair; under it, pinned to the foot of the
+        /// column, the x1 and x<see cref="BannerDef.MultiCount"/> pulls naming what they take as the standard full-width
+        /// action row. The balances are the header's alone (GG-T2418: no second wallet in the body).</summary>
         private void Banner(VisualElement body, BannerDef b, bool busy)
         {
             var w = Ui.Panel(body, b.Name, false, "summon-banner-" + b.Id);
-            // GG-T1789 (POL-C9): the banner window takes the column's spare height and spreads its blocks through it,
-            // so a tall phone has no dead band under the pull buttons; it never shrinks, so an open Rates list still fits.
-            w.style.flexGrow = 1;
+            // GG-T2418: the window is as tall as what it says (no blocks spread through dead space, GG-T1789's old
+            // SpaceBetween); an open Rates list grows it into the column's spare height and scrolls inside it.
+            w.style.flexGrow = 0;
             w.style.flexShrink = 0;
-            w.style.justifyContent = Justify.SpaceBetween;
             var head = Ui.El("row", w);
             foreach (var id in b.Featured.Where(id => C.TryClass(id) != null)) Ui.Thumb(id, head, Kit.Thumb).name = "summon-featured-" + id;
             var col = Ui.El("col grow", head);
@@ -89,23 +87,23 @@ namespace Convergence.App
                     if (left <= TimeSpan.Zero) { Refresh(); return; }
                     ends.text = "Ends in " + Left(left);
                 }).Every(1000);
+            if (starterGrant > 0) Ui.Para(StarterLine, col, "gold").name = "summon-starter";
             RatesRow(w, b);
 
-            int diamonds = DiamondExchange.Have(S), tickets = SummonTickets.Have(S);
-            var wallet = Ui.Actions(w);
-            wallet.name = "summon-wallet";
-            Ui.Chip($"{ShardText.ShortPlural}: {Ui.Count(diamonds)}", wallet, RowKind.Diamond, tone: "gold", name: "summon-wallet-shards");
-            Ui.Chip($"{TicketText.Plural}: {Ui.Count(tickets)}", wallet, RowKind.Summon, name: "summon-wallet-tickets");
-            if (starterGrant > 0) Ui.Para(StarterLine, w, "gold").name = "summon-starter";
-            var row = Ui.Actions(w);
-            PullButton(row, b, 1, busy, "btn--small btn--primary").name = "summon-draw";
-            PullButton(row, b, b.MultiCount, busy, "btn--small").name = "summon-draw-multi";
+            int diamonds = DiamondExchange.Have(S);
             if (!LootBoxPolicy.PaidAllowed) Ui.Para(LootBoxPolicy.OffLine, w, "dim").name = "summon-paid-off"; // GG-T1433
             else if (Gacha.Price(S, b, 1).shards > 0 && diamonds < b.PullShards)
             {
                 Ui.Para($"Short of {ShardText.ShortPlural}, the rest is paid in gold at the exchange rate.", w, "dim");
                 RowIcon.IconButton(ShardText.Store, RowKind.Diamond, DiamondStores.Open, "btn--small", Ui.Actions(w)).name = "summon-diamond-store"; // GG-T750
             }
+
+            // The standard bottom action row (Ui.Footer): x1 the one primary, the multi-pull beside it, sharing the width
+            // evenly; its auto top margin pins it to the column's foot, in the thumb zone, whatever the window's height.
+            var row = Ui.Footer(body, "summon-footer");
+            row.parent.style.marginTop = StyleKeyword.Auto;
+            PullButton(row, b, 1, busy, "btn--primary").name = "summon-draw";
+            PullButton(row, b, b.MultiCount, busy, null).name = "summon-draw-multi";
         }
 
         /// <summary>What a pull takes, as its button names it: "1 Summon Ticket", "1,000 Mana Shards", "40 Mana Shards + 360 G".</summary>
@@ -137,7 +135,8 @@ namespace Convergence.App
                 }
                 Confirm.Show($"Pay {pay} for {(count == 1 ? "a pull" : $"{count} pulls")} on {b.Name}? {RatesLine(b, Gacha.Odds(C, S, b))}.", "Summon", () => Pull(b, count));
             }, classes, row, confirmTap: false);
-            Ui.SetEnabled(btn, !busy && !S.TestMode && Gacha.Pool(C, S, b).Count > 0 && LootBoxPolicy.Allows(S, b, count).Ok);
+            btn.style.flexGrow = 1; btn.style.flexShrink = 1; btn.style.flexBasis = 0; // the footer's buttons share its width
+            Ui.SetEnabled(btn,!busy && !S.TestMode && Gacha.Pool(C, S, b).Count > 0 && LootBoxPolicy.Allows(S, b, count).Ok);
             return btn;
         }
 
@@ -173,14 +172,19 @@ namespace Convergence.App
         private void RatesRow(VisualElement w, BannerDef b)
         {
             var odds = Gacha.Odds(C, S, b);
-            var row = Ui.Actions(w);
-            var line = Ui.Name(RatesLine(b, odds), row, "gold grow");
+            var line = Ui.Name(RatesLine(b, odds), w, "gold");
             line.name = "summon-odds";
             line.style.whiteSpace = WhiteSpace.Normal;
+            // GG-T2418: Rates and History are one pair under the odds line, sharing the row's width evenly.
+            var row = Ui.Actions(w);
+            row.name = "summon-odds-actions";
             // A bounded scroller: every row laid out in full pushed the pull buttons off a page that doesn't scroll (GG-T494).
+            // Open, it takes the column's spare height (the window grows to hold it) and scrolls inside itself.
             var list = new ScrollView(ScrollViewMode.Vertical) { horizontalScrollerVisibility = ScrollerVisibility.Hidden };
             list.touchScrollBehavior = ScrollView.TouchScrollBehavior.Clamped;
-            list.style.maxHeight = OddsListMaxHeight;
+            list.style.flexGrow = 1;
+            list.style.flexShrink = 1;
+            list.style.minHeight = 0;
             w.Add(list);
             list.name = "summon-odds-list";
             list.style.display = DisplayStyle.None;
@@ -199,10 +203,14 @@ namespace Convergence.App
             {
                 bool open = list.style.display == DisplayStyle.None;
                 list.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
+                w.style.flexGrow = open ? 1 : 0;
+                w.style.flexShrink = open ? 1 : 0;
                 toggle.Q<Label>().text = open ? "Hide rates" : "Rates"; // GG-T750: the IconButton's label, not Button.text
             }, "btn--small", row);
             toggle.name = "summon-odds-btn";
-            RowIcon.IconButton("History", RowKind.Menu, () => App.Router.Push(new SummonHistoryScreen()), "btn--small", row).name = "summon-history-btn";
+            var history = RowIcon.IconButton("History", RowKind.Menu, () => App.Router.Push(new SummonHistoryScreen()), "btn--small", row);
+            history.name = "summon-history-btn";
+            foreach (var btn in new[] { toggle, history }) { btn.style.flexGrow = 1; btn.style.flexShrink = 1; btn.style.flexBasis = 0; }
         }
 
         /// <summary>The Recruit tab: the gold chosen summon, any hero from the pool by name.</summary>

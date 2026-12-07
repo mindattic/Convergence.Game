@@ -56,7 +56,8 @@ namespace Convergence.App
             // GG-T1590: the hub's bottom nav under the body.
             if (ShowsHubChrome) Ui.NavBar(col, this);
             // GG-T1361: Gold, Shards and Summon Tickets on every hub page; tapping Shards opens the Shard Store.
-            Ui.Currencies(CurrencyBar, App.Save, ShardsTap, talk, this is DiamondStoreScreen, this is SummonScreen);
+            // Summon spends both Shards and Tickets and shows its balances here only (GG-T2418), so it keeps both chips at zero.
+            Ui.Currencies(CurrencyBar, App.Save, ShardsTap, talk, this is DiamondStoreScreen || this is SummonScreen, this is SummonScreen);
             CampTipOverlay.ShowIfPending(this, TipStation);
         }
 
