@@ -38,6 +38,7 @@ namespace Convergence.App
             activePointerId = evt.pointerId;
             var tile = board.TileAt(evt.localPosition);
             var unit = State.UnitAt(tile);
+            if (TargetingSlot < 0) PickInfo(tile, unit); // GG-T2431: what Info opens; the press still does what it did
             // GG-T1977: with a hero selected, an empty tile is a tap-to-move pick, taken on the release over it.
             if (tapMoveTile != tile) ClearTapMove();
             if (unit == null && TapMoveAllowed(tile))
@@ -414,7 +415,7 @@ namespace Convergence.App
             }
             if (heroTurnHero != State.ActiveHeroId) { heroTurnHero = State.ActiveHeroId; heroTurnElapsed = 0f; }
             if (dragging) { heroTurnElapsed = holdElapsed; return; }
-            if (!Untimed) heroTurnElapsed += dt;
+            if (!Untimed && !InfoModalOpen && !examining) heroTurnElapsed += dt; // GG-T2431 (§2.0): looking is free
             float window = BattleEngine.TurnWindowSeconds(State);
             if (heroTurnElapsed >= window && window > 0f && !pressing && TargetingSlot < 0 && !AutoPlay && !CoachRail && !coachCancelStep && CanCommand())
             {
