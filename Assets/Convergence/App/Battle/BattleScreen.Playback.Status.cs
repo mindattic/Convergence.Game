@@ -315,6 +315,19 @@ namespace Convergence.App
         }
 
         /// <summary>GG-T830: a status running out, cleansed, cured or broken fades out struck through over its bearer.</summary>
+        /// <summary>GG-T2440: Prone taking hold turns the tile face down (a half flip), then its status pops in as any
+        /// buff's does (its burst is the sound); Prone lifting turns it face up again with a whoosh, then names the status gone.</summary>
+        private IEnumerator ProneAnim(BuffAppliedEvent laid, BuffRemovedEvent lifted)
+        {
+            int id = laid?.UnitId ?? lifted.UnitId;
+            bool down = laid != null;
+            if (board.Units.TryGetValue(id, out var v) && !v.Dead && v.FaceDown != down)
+                yield return v.FlipCard(Timing.Quick, 1, null, down ? null : "battle.whoosh");
+            if (down) { yield return InflictAnim(laid); yield break; }
+            RefreshUnit(id);
+            StatusGoneText(lifted);
+        }
+
         private void StatusGoneText(BuffRemovedEvent br)
         {
             var u = State.UnitById(br.UnitId);

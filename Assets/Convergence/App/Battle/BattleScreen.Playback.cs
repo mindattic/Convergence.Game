@@ -225,7 +225,9 @@ namespace Convergence.App
                 case PickupExpiredEvent pe: return PickupExpiredAnim(pe);
 
                 case BuffAppliedEvent ba when ba.BuffId == "raging": return RageAnim(ba); // GG-T898: steam from the ears, RAGE
+                case BuffAppliedEvent ba when App.Content.TryBuff(ba.BuffId)?.Hides == true: return ProneAnim(ba, null); // GG-T2440
                 case BuffAppliedEvent ba: return InflictAnim(ba);
+                case BuffRemovedEvent br when App.Content.TryBuff(br.BuffId)?.Hides == true: return ProneAnim(null, br);
                 case BuffRemovedEvent br: RefreshUnit(br.UnitId); if (br.Reason == "steam") App.Audio.Sfx("element.steam", 0.8f); if (br.Reason != "steam") StatusGoneText(br); return br.Reason == "steam" ? FloatText(br.UnitId, CombatTextKind.Weak, "Steam!", 0.25f) : null;
                 case BuffTickedEvent bt: RefreshUnit(bt.UnitId); StatusCountdownText(bt); return null;
                 case AnnounceEvent an when an.Text == "Blocked!": wallBlocked = true; return null; // GG-T935: shown on the wall by its hit

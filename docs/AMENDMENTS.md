@@ -2058,3 +2058,24 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
   one full turn to the right, back showing mid-turn, as a pushback already did. BIBLE §9 (resting chip).
 - *Why:* owner, 2026-12-04: "when an actor is pushed back on the timeline they should spin to the right instead of being
   'tossed like a football' back to the beginning", and tiles and diamonds both have "backs".
+
+## 2026-12-07 — Prone: a stealth move that turns the tile face down (owner direction, GG-T2427, GG-T2440)
+
+- **New:** Prone (`prone`, a free Self / Auto Skill, AGI 3, CD 4) for the stealthy kits (Thief, Black Ninja, Assassin).
+  The hero wears [Prone] (`BuffDef.Hides`) and its tile turns face down (`UnitView.FlipCard`, an odd turn), then face
+  up with a whoosh when it lifts.
+- **Decisions the owner left open, taken here:**
+  - **How long:** until the bearer's next action, not the round's end (`EndsOnAction`, as Anchor Stance: lifted,
+    "acted", as its next command starts). The timeline has no "round" under the default PartyWindow mode, so "until its
+    next turn" is the one term every turn mode shares.
+  - **What it hides from:** foes only. No foe's ability picks it or catches it in an area, a charge already locked on it
+    misses it, no enemy picks it as a target (`EnemyPlanner.PickFrom`), and no pincer traps it: a prone foe in the line
+    breaks the line. Friends still reach it (a heal, a ward).
+  - **Moving it:** a prone unit can still be shoved, pulled or swapped and stays face down (LAW 1: moving is not hitting).
+  - **Its own side:** a prone unit is no pincer end and no supporter while it lies there, so a hero can't hide and still
+    strike.
+  - **The bot:** HeroBot lies prone only when the foes' next blows and the charges locked on it would kill it
+    (`Prone.Value`); with every hero prone no foe has a hero to pick.
+  - **The Info modal and inspect card:** a hero shows [Prone] among its statuses; a face-down foe shows only "?".
+- *Why:* owner, 2026-12-04: "certain moves like 'Prone' make a character unattackable, because their tile is flipped for
+  that round; it's a stealth move."

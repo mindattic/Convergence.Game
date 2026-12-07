@@ -111,10 +111,19 @@ namespace Convergence.App
             inspectOpen = InspectCard.Show(v.Root, body => UnitSheet(body, u));
         }
 
+        /// <summary>GG-T2440: a foe lying Prone shows only its card back; its sheet is a "?".</summary>
+        private static bool FaceDownFoe(Unit u) => u.IsProne && !u.IsHero;
+
         /// <summary>A unit's sheet (GG-T1825, the old Party page's readout): its stats and statuses with the turns they have
         /// left (<see cref="InspectCard.Unit"/>), and for a hero its skills, each with its kind and when it is ready.</summary>
         private bool UnitSheet(VisualElement body, Unit u)
         {
+            if (FaceDownFoe(u))
+            {
+                Ui.Heading("?", body).name = "sheet-hidden";
+                Ui.Para("Prone: face down until it acts again. You can't target it.", body, "dim");
+                return true;
+            }
             if (!InspectCard.Unit(body, State, u, Knowledge(u))) return false;
             if (!u.IsHero) return true;
             IntentSheetLine(body, u);

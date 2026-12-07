@@ -416,7 +416,7 @@ namespace Convergence.App
                 var col = Art.HexColor(b.Def.Color, b.Def.Kind == BuffKind.Buff ? Palette.Mana : Palette.Vfx.Debuff);
                 var pip = Ui.StatusPip(b.Def.Id, string.IsNullOrEmpty(b.Def.Letter) ? b.Def.Name.Substring(0, 1) : b.Def.Letter, col, 40, r);
                 pip.style.marginRight = Space.S8;
-                var t = GlossaryText.Create($"{TermOf(b.Def.Name)} — {Ui.BuffEffect(b.Def)} ({b.Remaining} left)", "t-caption", r, false);
+                var t = GlossaryText.Create($"{TermOf(b.Def.Name)} — {Ui.BuffEffect(b.Def)}{(b.Def.EndsOnAction ? "" : $" ({b.Remaining} left)")}", "t-caption", r, false);
                 t.style.flexShrink = 1;
             }
             return true;

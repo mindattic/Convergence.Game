@@ -123,7 +123,7 @@ namespace Convergence.App
         /// and skills; a foe's as far as the Bestiary knows, its next move and any spell it is charging).</summary>
         private bool InfoUnitCard(VisualElement body, Unit u)
         {
-            if (u.Def != null)
+            if (u.Def != null && !FaceDownFoe(u))
             {
                 var art = Ui.El("thumb", body);
                 art.name = "info-portrait";
