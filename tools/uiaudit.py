@@ -10,7 +10,9 @@ the scenario-only spots (battle, boss, overworld, camp on the road, skill hex, s
 drawn over the UI (tools/scenario.py, GG-T2119), so the captures show what the hardware hides. Per screen it writes
 docs/design/ui-audit/captures/<device>/<screen>.png and an entry in that folder's facts.json: tap targets and text sizes
 in pt/dp and mm (design px through the stage scale and the device's ppi), text contrast sampled from the screenshot,
-safe-area intrusions and the whole polish measure. A screen whose main scroll view runs past the viewport (GG-T2147)
+safe-area intrusions, the whole polish measure and the layout checks of tools/uilayout.py (GG-T2414: dead space in a
+pane, near-miss edges and baselines, overlapping text or panes, a string shown twice; tools/uiaudit_baseline.py gathers
+them into each device's findings.json, offline). A screen whose main scroll view runs past the viewport (GG-T2147)
 is paged one viewport at a time through the `scroll` endpoint: <screen>-p2.png, -p3.png and so on, each measured on its
 own (so GG-T2155's clipped/covered text is judged per page), and page count = ceil(content / viewport), capped by
 --max-pages. Refuses to start while any other Convergence player is running.
@@ -22,6 +24,7 @@ import argparse, json, os, re, shutil, statistics, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import devices
 import harness
+import uilayout
 import scenario
 from polish import contrast
 
@@ -161,6 +164,7 @@ def measure(device, name, method, png):
         hidden = hidden_reason(t)
         texts.append({"text": t["t"], "rect": [t["x"], t["y"], t["w"], t["h"]], "size": u.both(t["size"]),
                       "large": t["large"], "covered": hidden,
+                      "clip": t.get("clipped", 0), "cover": t.get("covered", 0), "alpha": t["color"][3],
                       "contrast": None if hidden else sample_contrast(img, sb, t)})
     sizes = [t["size"]["px"] for t in texts]
     ratios = [t["contrast"] for t in texts if t["contrast"]]
@@ -177,7 +181,7 @@ def measure(device, name, method, png):
             gaps.append({"target": f["subject"], "gap": u.both(float(m.group(1)))})
     c2, c3 = counts.get("POL-C2") or {}, counts.get("POL-C3") or {}
 
-    return {
+    out = {
         "screen": name,
         "method": method,
         "landedOn": state.get("screen"),
@@ -204,9 +208,11 @@ def measure(device, name, method, png):
             "insets": safe,
             "intrusions": [f["subject"] for f in findings if f["rule"] == "POL-C5" and "unsafe area" in (f["detail"] or "")],
         },
-        "polish": {"counts": counts, "findings": findings, "fill": pol.get("fill")},
+        "polish": {"counts": counts, "findings": findings, "fill": pol.get("fill"), "panes": pol.get("panes")},
         "layoutProblems": lay.get("problems") or [],
     }
+    out["layout"] = uilayout.check(out)
+    return out
 
 
 def settled(name, timeout=20.0):
@@ -262,7 +268,7 @@ def capture_one(device, name, method, facts):
     f = facts[name]
     print(f"  {name:16} on {f['landedOn']}: targets {f['tapTargets']['undersizedCount']}/{f['tapTargets']['checked']} small, "
           f"contrast {f['text']['contrastFails']}/{f['text']['contrastSamples']} low, "
-          f"{len(f['safeArea']['intrusions'])} in unsafe area", flush=True)
+          f"{len(f['safeArea']['intrusions'])} in unsafe area, {f['layout']['count']} layout", flush=True)
 
 
 SCROLL_SETTLE = 0.6  # seconds after a scroll before the shot: one layout pass plus the scroller's fade

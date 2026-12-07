@@ -7,6 +7,7 @@
     medium: "Breaks a placement, efficiency or clarity rule, or an owner ask",
     low: "Capture tooling or polish"
   };
+  var LAYOUT_CHECKS = [["deadSpace", "Dead space"], ["misaligned", "Misaligned"], ["overlaps", "Overlap"], ["duplicates", "Duplicated text"]];
   var AREA = { hub: "Front door and hub", shops: "Shops and party", battle: "Battle" };
   var REVIEW = { reviewed: "reviewed", "not-reviewed": "not reviewed", "wrong-screen": "wrong screen", skipped: "skipped" };
 
@@ -100,7 +101,9 @@
     var f = d.devices[dev] && d.devices[dev].screens[s.name];
     if (!f) { box.appendChild(el("p", "muted", "No measured facts for this capture (harness frame only).")); return; }
     var det = el("details", "facts");
-    var problems = f.taps[1] + f.taps[2] + f.contrast[1] + f.safeIntrusions + f.layoutProblems.length + Object.keys(f.polishFails).length;
+    var lc = f.layoutCounts || {};
+    var layoutFlags = Object.keys(lc).reduce(function (n, k) { return n + lc[k]; }, 0);
+    var problems = f.taps[1] + f.taps[2] + f.contrast[1] + f.safeIntrusions + f.layoutProblems.length + Object.keys(f.polishFails).length + layoutFlags;
     det.appendChild(el("summary", "", "Measured facts on " + dev + (problems ? " (" + problems + " flags)" : " (no flags)")));
     var dl = el("dl");
     if (f.landedOn && f.landedOn !== s.name) factRow(dl, "Landed on", f.landedOn, s.name.indexOf(f.landedOn) !== 0);
@@ -119,6 +122,15 @@
     var pf = Object.keys(f.polishFails);
     factRow(dl, "Polish lint", pf.length ? pf.map(function (r) { return r + " ×" + f.polishFails[r]; }).join(", ") : "no fails", pf.length > 0);
     f.layoutProblems.forEach(function (p, i) { factRow(dl, i ? "" : "Layout", p, true); });
+    // GG-T2414: tools/uilayout.py's layout-quality checks
+    if (f.layoutChecks) {
+      LAYOUT_CHECKS.forEach(function (c) {
+        var n = lc[c[0]] || 0;
+        factRow(dl, c[1], n ? n + " found" : "none", n > 0);
+        f.layoutChecks[c[0]].forEach(function (p) { factRow(dl, "", p, true); });
+      });
+      if (!f.layoutExact) factRow(dl, "", "captured before panes and hidden-text fractions were recorded: no dead-space check, and text partly under a bar or overlay can read as an overlap");
+    }
     det.appendChild(dl);
     box.appendChild(det);
   }

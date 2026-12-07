@@ -119,96 +119,561 @@ window.UiAudit = {
  },
  "devices": {
   "iphone17pro": {
-   "captured": "2026-11-28T00:05:23",
+   "captured": "2026-11-28T08:29:35",
    "screens": {
     "title": {
      "landedOn": "title",
      "taps": [
       6,
       0,
-      0
+      2
      ],
      "textCount": 10,
      "minText": "13.7 pt",
      "contrast": [
       10,
-      2,
-      4.04
+      0,
+      5.44
      ],
-     "lowContrast": [
-      [
-       "v1.0.0",
-       4.04,
-       4.5,
-       "#a4a3bc",
-       "#41424e"
-      ],
-      [
-       "Slide. Flank. Strike.",
-       4.32,
-       4.5,
-       "#a4a3bc",
-       "#4a3853"
-      ]
-     ],
+     "lowContrast": [],
      "safeIntrusions": 0,
-     "polishFails": {},
-     "layoutProblems": []
+     "polishFails": {
+      "POL-C3": 2
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "hub": {
      "landedOn": "hub",
      "taps": [
-      16,
+      15,
       0,
-      0
+      9
      ],
-     "textCount": 41,
-     "minText": "12.7 pt",
-     "contrast": [
-      38,
-      1,
-      4.21
-     ],
-     "lowContrast": [
-      [
-       "New ability ready",
-       4.21,
-       4.5,
-       "#8490c3",
-       "#2b3137"
-      ]
-     ],
-     "safeIntrusions": 0,
-     "polishFails": {},
-     "layoutProblems": []
-    },
-    "stages": {
-     "landedOn": "stages",
-     "taps": [
-      13,
-      0,
-      7
-     ],
-     "textCount": 22,
+     "textCount": 27,
      "minText": "13.7 pt",
      "contrast": [
-      22,
+      27,
       0,
       4.82
      ],
      "lowContrast": [],
      "safeIntrusions": 0,
      "polishFails": {
-      "POL-C3": 7
+      "POL-C3": 9,
+      "POL-C8": 1
      },
-     "layoutProblems": []
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "stages": {
+     "landedOn": "stages",
+     "taps": [
+      11,
+      0,
+      0
+     ],
+     "textCount": 20,
+     "minText": "13.7 pt",
+     "contrast": [
+      20,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "items": {
      "landedOn": "items",
      "taps": [
+      17,
+      0,
+      2
+     ],
+     "textCount": 27,
+     "minText": "13.7 pt",
+     "contrast": [
+      27,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-C3": 2
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "status": {
+     "landedOn": "status",
+     "taps": [
+      16,
+      0,
+      0
+     ],
+     "textCount": 124,
+     "minText": "13.1 pt",
+     "contrast": [
+      83,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-C8": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "baselines of 'Lv 20' and 'Lv 20' differ by 4px",
+       "left edges of 'TANK' and 'Taunts enemies onto itself and takes the…' differ by 5px",
+       "left edges of 'Next: tier 1 at 10 Trust: +2% crit and +…' and 'Home' differ by 9px"
+      ],
+      "overlaps": [
+       "'Bonds' overlaps 'Home' by 113x39px",
+       "'Bonds' overlaps 'Journey' by 163x39px",
+       "'Bonds' overlaps 'Heroes' by 142x41px",
+       "'Bonds' overlaps 'Recruit' by 152x39px",
+       "'Bonds' overlaps 'Shop' by 101x39px"
+      ],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 3,
+      "overlaps": 5,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "equip": {
+     "landedOn": "equip",
+     "taps": [
+      27,
+      0,
+      0
+     ],
+     "textCount": 61,
+     "minText": "10.7 pt",
+     "contrast": [
+      61,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "baselines of 'Lv 20' and 'Lv 20' differ by 4px",
+       "baselines of 'Head' and 'Weapon' differ by 4px",
+       "baselines of 'Torso' and 'Weapon' differ by 4px",
+       "baselines of 'Legs' and 'Weapon' differ by 4px",
+       "baselines of 'Iron Helm' and 'Hunter's Bow' differ by 3px",
+       "baselines of 'Chain Mail' and 'Hunter's Bow' differ by 3px"
+      ],
+      "overlaps": [
+       "'Nothing in your bag fits this slot. Forg…' overlaps 'Heroes' by 142x10px"
+      ],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 7,
+      "overlaps": 1,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "abilities": {
+     "landedOn": "abilities",
+     "taps": [
+      29,
+      0,
+      0
+     ],
+     "textCount": 107,
+     "minText": "13.7 pt",
+     "contrast": [
+      79,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "baselines of 'Lv 20' and 'Lv 20' differ by 4px"
+      ],
+      "overlaps": [
+       "'Smite a foe with a judging blow that wei…' overlaps 'Home' by 53x39px",
+       "'Smite a foe with a judging blow that wei…' overlaps 'Journey' by 163x39px",
+       "'Smite a foe with a judging blow that wei…' overlaps 'Heroes' by 142x39px",
+       "'Smite a foe with a judging blow that wei…' overlaps 'Recruit' by 152x39px",
+       "'Smite a foe with a judging blow that wei…' overlaps 'Shop' by 101x39px"
+      ],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 1,
+      "overlaps": 5,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "talents": {
+     "landedOn": "talents",
+     "taps": [
       19,
       0,
+      0
+     ],
+     "textCount": 35,
+     "minText": "10.3 pt",
+     "contrast": [
+      35,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "baselines of 'Lv 20' and 'Lv 20' differ by 4px"
+      ],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 1,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "respec": {
+     "landedOn": "respec",
+     "taps": [
+      11,
+      0,
+      0
+     ],
+     "textCount": 59,
+     "minText": "13.7 pt",
+     "contrast": [
+      59,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "party": {
+     "landedOn": "party",
+     "taps": [
+      18,
+      0,
+      0
+     ],
+     "textCount": 68,
+     "minText": "13.7 pt",
+     "contrast": [
+      68,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "left edges of 'Status' and 'Active party 4/6' differ by 4px"
+      ],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 1,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "shop": {
+     "landedOn": "shop",
+     "taps": [
+      29,
+      0,
+      0
+     ],
+     "textCount": 138,
+     "minText": "13.7 pt",
+     "contrast": [
+      59,
+      1,
+      2.21
+     ],
+     "lowContrast": [
+      [
+       "Buy",
+       2.21,
+       4.5,
+       "#282e44",
+       "#52628a"
+      ]
+     ],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "baselines of 'Buy' and 'Pay: 0 G' differ by 3px"
+      ],
+      "overlaps": [
+       "'Tallow Lantern' overlaps 'Pay: 0 G' by 369x43px",
+       "'75 G' overlaps 'Pay: 0 G' by 97x43px",
+       "'Copper Knuckles' overlaps 'Journey' by 163x10px",
+       "'Copper Knuckles' overlaps 'Heroes' by 62x10px",
+       "'80 G' overlaps 'Heroes' by 60x10px"
+      ],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 1,
+      "overlaps": 5,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "blacksmith": {
+     "landedOn": "blacksmith",
+     "taps": [
+      14,
+      0,
+      0
+     ],
+     "textCount": 20,
+     "minText": "13.7 pt",
+     "contrast": [
+      20,
+      1,
+      2.17
+     ],
+     "lowContrast": [
+      [
+       "Nothing needs repair yet",
+       2.17,
+       4.5,
+       "#272e43",
+       "#506087"
+      ]
+     ],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-C9": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [
+       "'Upgrade' overlaps 'Each repair lowers the piece's max durab…' by 175x21px",
+       "'Salvage' overlaps 'Each repair lowers the piece's max durab…' by 161x21px"
+      ],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 2,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "alchemist": {
+     "landedOn": "alchemist",
+     "taps": [
+      16,
+      0,
+      0
+     ],
+     "textCount": 52,
+     "minText": "13.7 pt",
+     "contrast": [
+      38,
+      0,
+      4.63
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "baselines of 'Missing Arcane Dust' and 'Home' differ by 4px",
+       "baselines of 'Missing Arcane Dust' and 'Journey' differ by 4px",
+       "baselines of 'Missing Arcane Dust' and 'Heroes' differ by 4px"
+      ],
+      "overlaps": [
+       "'Mana Potion — Arcane Dust + Slime Gel' overlaps 'Pick a recipe to see what it needs.' by 791x88px",
+       "'15 G' overlaps 'Pick a recipe to see what it needs.' by 97x59px",
+       "'Missing Arcane Dust' overlaps 'Shop' by 80x49px"
+      ],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 3,
+      "overlaps": 3,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "enchantress": {
+     "landedOn": "enchantress",
+     "taps": [
+      27,
+      0,
       7
+     ],
+     "textCount": 78,
+     "minText": "13.7 pt",
+     "contrast": [
+      62,
+      1,
+      2.15
+     ],
+     "lowContrast": [
+      [
+       "Enchant",
+       2.15,
+       4.5,
+       "#272d43",
+       "#4f5f86"
+      ]
+     ],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-C3": 7
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "left edges of 'Poison Ward' and 'Leather Gloves' differ by 8px",
+       "left edges of 'Steadfast' and 'Iron Helm' differ by 8px",
+       "left edges of 'Riposte' and 'Chain Mail' differ by 8px",
+       "left edges of 'Mana Siphon' and 'Leather Leggings' differ by 8px"
+      ],
+      "overlaps": [
+       "'Iron Helm' overlaps 'Knight's Gutterscrap Stompers' by 653x13px",
+       "'Iron Helm' overlaps 'No enchant yet' by 653x47px",
+       "'Knight' overlaps 'Close' by 115x48px",
+       "'Chain Mail' overlaps 'Regeneration' by 704x14px",
+       "'Knight' overlaps 'Regeneration' by 30x14px",
+       "'Knight' overlaps '0 G' by 71x14px"
+      ],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 4,
+      "overlaps": 35,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "talk": {
+     "landedOn": "talk",
+     "taps": [
+      16,
+      0,
+      2
      ],
      "textCount": 29,
      "minText": "13.7 pt",
@@ -220,372 +685,116 @@ window.UiAudit = {
      "lowContrast": [],
      "safeIntrusions": 0,
      "polishFails": {
-      "POL-C3": 7
+      "POL-C3": 2
      },
-     "layoutProblems": []
-    },
-    "status": {
-     "landedOn": "status",
-     "taps": [
-      18,
-      0,
-      7
-     ],
-     "textCount": 130,
-     "minText": "13.7 pt",
-     "contrast": [
-      86,
-      0,
-      4.81
-     ],
-     "lowContrast": [],
-     "safeIntrusions": 0,
-     "polishFails": {
-      "POL-C3": 7,
-      "POL-C8": 1
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
      },
-     "layoutProblems": []
-    },
-    "equip": {
-     "landedOn": "equip",
-     "taps": [
-      20,
-      0,
-      7
-     ],
-     "textCount": 69,
-     "minText": "13.7 pt",
-     "contrast": [
-      63,
-      0,
-      4.82
-     ],
-     "lowContrast": [],
-     "safeIntrusions": 0,
-     "polishFails": {
-      "POL-C3": 7
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
      },
-     "layoutProblems": []
-    },
-    "abilities": {
-     "landedOn": "abilities",
-     "taps": [
-      30,
-      0,
-      7
-     ],
-     "textCount": 117,
-     "minText": "8.6 pt",
-     "contrast": [
-      79,
-      1,
-      3.26
-     ],
-     "lowContrast": [
-      [
-       "Move",
-       3.26,
-       4.5,
-       "#6f6e7c",
-       "#201e30"
-      ]
-     ],
-     "safeIntrusions": 0,
-     "polishFails": {
-      "POL-A2": 2,
-      "POL-C3": 7
-     },
-     "layoutProblems": []
-    },
-    "talents": {
-     "landedOn": "talents",
-     "taps": [
-      21,
-      0,
-      7
-     ],
-     "textCount": 41,
-     "minText": "10.3 pt",
-     "contrast": [
-      41,
-      0,
-      4.82
-     ],
-     "lowContrast": [],
-     "safeIntrusions": 1,
-     "polishFails": {
-      "POL-C5": 3,
-      "POL-C3": 7
-     },
-     "layoutProblems": []
-    },
-    "respec": {
-     "landedOn": "respec",
-     "taps": [
-      13,
-      0,
-      8
-     ],
-     "textCount": 60,
-     "minText": "13.7 pt",
-     "contrast": [
-      60,
-      0,
-      4.82
-     ],
-     "lowContrast": [],
-     "safeIntrusions": 0,
-     "polishFails": {
-      "POL-C3": 8
-     },
-     "layoutProblems": []
-    },
-    "party": {
-     "landedOn": "party",
-     "taps": [
-      15,
-      0,
-      7
-     ],
-     "textCount": 113,
-     "minText": "10.3 pt",
-     "contrast": [
-      100,
-      0,
-      4.82
-     ],
-     "lowContrast": [],
-     "safeIntrusions": 0,
-     "polishFails": {
-      "POL-C3": 7,
-      "POL-C8": 5
-     },
-     "layoutProblems": []
-    },
-    "shop": {
-     "landedOn": "shop",
-     "taps": [
-      31,
-      0,
-      8
-     ],
-     "textCount": 139,
-     "minText": "13.7 pt",
-     "contrast": [
-      61,
-      7,
-      1.47
-     ],
-     "lowContrast": [
-      [
-       "Buy",
-       1.47,
-       4.5,
-       "#2b3249",
-       "#404b6b"
-      ],
-      [
-       "−",
-       3.18,
-       4.5,
-       "#737282",
-       "#26243a"
-      ],
-      [
-       "−",
-       3.19,
-       4.5,
-       "#727281",
-       "#252438"
-      ],
-      [
-       "−",
-       3.21,
-       4.5,
-       "#727080",
-       "#242237"
-      ],
-      [
-       "−",
-       3.24,
-       4.5,
-       "#706f7d",
-       "#211f32"
-      ],
-      [
-       "−",
-       3.27,
-       4.5,
-       "#6f6d7b",
-       "#1f1d2f"
-      ]
-     ],
-     "safeIntrusions": 0,
-     "polishFails": {
-      "POL-C3": 8
-     },
-     "layoutProblems": []
-    },
-    "blacksmith": {
-     "landedOn": "blacksmith",
-     "taps": [
-      14,
-      0,
-      8
-     ],
-     "textCount": 19,
-     "minText": "13.7 pt",
-     "contrast": [
-      19,
-      1,
-      1.44
-     ],
-     "lowContrast": [
-      [
-       "Nothing needs repair yet",
-       1.44,
-       4.5,
-       "#293046",
-       "#3d4866"
-      ]
-     ],
-     "safeIntrusions": 0,
-     "polishFails": {
-      "POL-C3": 8
-     },
-     "layoutProblems": []
-    },
-    "alchemist": {
-     "landedOn": "alchemist",
-     "taps": [
-      19,
-      0,
-      8
-     ],
-     "textCount": 52,
-     "minText": "13.7 pt",
-     "contrast": [
-      38,
-      0,
-      4.61
-     ],
-     "lowContrast": [],
-     "safeIntrusions": 0,
-     "polishFails": {
-      "POL-C3": 8
-     },
-     "layoutProblems": []
-    },
-    "enchantress": {
-     "landedOn": "enchantress",
-     "taps": [
-      16,
-      0,
-      8
-     ],
-     "textCount": 76,
-     "minText": "13.7 pt",
-     "contrast": [
-      60,
-      1,
-      1.43
-     ],
-     "lowContrast": [
-      [
-       "Enchant",
-       1.43,
-       4.5,
-       "#292f46",
-       "#3d4766"
-      ]
-     ],
-     "safeIntrusions": 0,
-     "polishFails": {
-      "POL-C3": 8
-     },
-     "layoutProblems": []
-    },
-    "talk": {
-     "landedOn": "talk",
-     "taps": [
-      21,
-      0,
-      7
-     ],
-     "textCount": 80,
-     "minText": "8.6 pt",
-     "contrast": [
-      39,
-      0,
-      4.82
-     ],
-     "lowContrast": [],
-     "safeIntrusions": 0,
-     "polishFails": {
-      "POL-A2": 64,
-      "POL-C3": 7
-     },
-     "layoutProblems": []
+     "layoutExact": false
     },
     "bounties": {
      "landedOn": "bounties",
      "taps": [
-      11,
+      9,
       0,
-      7
+      0
      ],
-     "textCount": 47,
+     "textCount": 29,
      "minText": "13.4 pt",
      "contrast": [
-      47,
+      29,
       0,
       4.82
      ],
      "lowContrast": [],
      "safeIntrusions": 0,
-     "polishFails": {
-      "POL-C3": 7
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
      },
-     "layoutProblems": []
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "crucible": {
      "landedOn": "crucible",
      "taps": [
-      10,
+      9,
       0,
-      7
+      0
      ],
      "textCount": 35,
      "minText": "13.7 pt",
      "contrast": [
       35,
-      1,
-      1.47
+      2,
+      2.2
      ],
      "lowContrast": [
       [
        "Enter the Crucible",
-       1.47,
+       2.2,
        4.5,
-       "#2b3149",
-       "#404a6b"
+       "#282e44",
+       "#52618a"
+      ],
+      [
+       "Costs 1 Rested: the energy for a run, up…",
+       3.62,
+       4.5,
+       "#a4a3bc",
+       "#454863"
       ]
      ],
      "safeIntrusions": 0,
-     "polishFails": {
-      "POL-C3": 7
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "left edges of 'Foes' and 'Show names' differ by 9px",
+       "left edges of 'Show names' and 'Record' differ by 11px"
+      ],
+      "overlaps": [
+       "'Costs 1 Rested: the energy for a run, up…' overlaps 'Enter the Crucible' by 383x23px"
+      ],
+      "duplicates": []
      },
-     "layoutProblems": []
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 2,
+      "overlaps": 1,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "bestiary": {
      "landedOn": "bestiary",
      "taps": [
-      53,
+      44,
       0,
-      7
+      0
      ],
-     "textCount": 13,
-     "minText": "13.7 pt",
+     "textCount": 53,
+     "minText": "10.7 pt",
      "contrast": [
       13,
       0,
@@ -593,97 +802,103 @@ window.UiAudit = {
      ],
      "lowContrast": [],
      "safeIntrusions": 0,
-     "polishFails": {
-      "POL-C3": 7
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
      },
-     "layoutProblems": []
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "settings": {
      "landedOn": "settings",
      "taps": [
-      19,
+      18,
       0,
-      7
+      0
      ],
-     "textCount": 87,
+     "textCount": 90,
      "minText": "10.3 pt",
      "contrast": [
-      41,
-      1,
-      3.18
+      40,
+      0,
+      4.82
      ],
-     "lowContrast": [
-      [
-       "+",
-       3.18,
-       4.5,
-       "#737283",
-       "#26243b"
-      ]
-     ],
+     "lowContrast": [],
      "safeIntrusions": 0,
-     "polishFails": {
-      "POL-C3": 7
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [
+       "'Pincer close-ups' overlaps 'Journey' by 163x25px",
+       "'Pincer close-ups' overlaps 'Heroes' by 142x25px",
+       "'Pincer close-ups' overlaps 'Recruit' by 152x25px",
+       "'Pincer close-ups' overlaps 'Shop' by 14x25px",
+       "'ON' overlaps 'Shop' by 47x25px"
+      ],
+      "duplicates": []
      },
-     "layoutProblems": []
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 5,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "windows": {
      "landedOn": "windows",
      "taps": [
-      36,
+      34,
       0,
-      7
+      0
      ],
-     "textCount": 61,
+     "textCount": 59,
      "minText": "13.7 pt",
      "contrast": [
-      51,
-      5,
-      2.65
+      49,
+      1,
+      4.21
      ],
      "lowContrast": [
       [
        "Delete",
-       2.65,
+       4.21,
        4.5,
-       "#805865",
-       "#2c1d2e"
-      ],
-      [
-       "Reset",
-       3.2,
-       4.5,
-       "#727181",
-       "#242338"
-      ],
-      [
-       "Cyberpunk",
-       3.33,
-       4.5,
-       "#f4f4f6",
-       "#8a76de"
-      ],
-      [
-       "Ember",
-       3.57,
-       4.5,
-       "#f4f4f6",
-       "#8f7d76"
-      ],
-      [
-       "Parchment",
-       4.1,
-       4.5,
-       "#f4f4f6",
-       "#89744a"
+       "#ad7580",
+       "#311c2b"
       ]
      ],
      "safeIntrusions": 0,
      "polishFails": {
-      "POL-C3": 7,
       "POL-C8": 2
      },
-     "layoutProblems": []
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "left edges of 'Items' and 'Manapunk' differ by 4px"
+      ],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 1,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "credits": {
      "landedOn": "credits",
@@ -702,7 +917,20 @@ window.UiAudit = {
      "lowContrast": [],
      "safeIntrusions": 0,
      "polishFails": {},
-     "layoutProblems": []
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "newgame": {
      "landedOn": "newgame",
@@ -723,7 +951,20 @@ window.UiAudit = {
      "polishFails": {
       "POL-C9": 1
      },
-     "layoutProblems": []
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "load": {
      "landedOn": "load",
@@ -744,7 +985,20 @@ window.UiAudit = {
      "polishFails": {
       "POL-C9": 1
      },
-     "layoutProblems": []
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "profiles": {
      "landedOn": "profiles",
@@ -758,12 +1012,25 @@ window.UiAudit = {
      "contrast": [
       8,
       0,
-      6.05
+      6.09
      ],
      "lowContrast": [],
      "safeIntrusions": 0,
      "polishFails": {},
-     "layoutProblems": []
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "newprofile": {
      "landedOn": "profile-name",
@@ -777,22 +1044,35 @@ window.UiAudit = {
      "contrast": [
       4,
       1,
-      1.44
+      2.17
      ],
      "lowContrast": [
       [
        "Create",
-       1.44,
+       2.17,
        4.5,
-       "#2a3047",
-       "#3e4867"
+       "#272e44",
+       "#506088"
       ]
      ],
      "safeIntrusions": 0,
      "polishFails": {
       "POL-C9": 1
      },
-     "layoutProblems": []
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "createprofile": {
      "landedOn": "create-profile",
@@ -801,27 +1081,32 @@ window.UiAudit = {
       0,
       0
      ],
-     "textCount": 5,
+     "textCount": 6,
      "minText": "13.7 pt",
      "contrast": [
-      5,
-      1,
-      1.43
+      6,
+      0,
+      6.09
      ],
-     "lowContrast": [
-      [
-       "Next",
-       1.43,
-       4.5,
-       "#292f46",
-       "#3d4766"
-      ]
-     ],
+     "lowContrast": [],
      "safeIntrusions": 0,
      "polishFails": {
       "POL-C9": 1
      },
-     "layoutProblems": []
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "splash": {
      "landedOn": "create-profile",
@@ -830,307 +1115,343 @@ window.UiAudit = {
       0,
       0
      ],
-     "textCount": 5,
+     "textCount": 6,
      "minText": "13.7 pt",
      "contrast": [
-      5,
-      1,
-      1.38
+      6,
+      0,
+      5.47
      ],
-     "lowContrast": [
-      [
-       "Next",
-       1.38,
-       4.5,
-       "#272c42",
-       "#39425f"
-      ]
-     ],
+     "lowContrast": [],
      "safeIntrusions": 0,
      "polishFails": {
       "POL-C9": 1
      },
-     "layoutProblems": []
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "diamonds": {
      "landedOn": "diamonds",
      "taps": [
-      18,
+      17,
       0,
-      7
+      0
      ],
-     "textCount": 38,
+     "textCount": 37,
      "minText": "12.4 pt",
      "contrast": [
-      38,
+      37,
       1,
-      1.29
+      3.07
      ],
      "lowContrast": [
       [
-       "Exchange",
-       1.29,
+       "$25.00",
+       3.07,
        4.5,
-       "#0c0c16",
-       "#21253a"
+       "#e6e6ee",
+       "#7481b0"
       ]
      ],
-     "safeIntrusions": 1,
-     "polishFails": {
-      "POL-C5": 1,
-      "POL-C3": 7
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "baselines of 'Exchange' and '100 Mana Shards for 600 G' differ by 3px"
+      ],
+      "overlaps": [
+       "'A flat rate: every pack is the same pric…' overlaps '100 Mana Shards for 600 G' by 617x19px",
+       "'A flat rate: every pack is the same pric…' overlaps 'Exchange' by 194x16px"
+      ],
+      "duplicates": []
      },
-     "layoutProblems": []
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 1,
+      "overlaps": 2,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "results": {
      "landedOn": "postbattle",
      "taps": [
-      13,
+      22,
       0,
-      0
+      15
      ],
-     "textCount": 54,
-     "minText": "13.7 pt",
+     "textCount": 39,
+     "minText": "12.7 pt",
      "contrast": [
-      36,
-      1,
-      4.29
+      39,
+      0,
+      6.09
      ],
-     "lowContrast": [
-      [
-       "The Tithe Moors I",
-       4.29,
-       4.5,
-       "#a4a3bc",
-       "#363f52"
-      ]
-     ],
+     "lowContrast": [],
      "safeIntrusions": 0,
-     "polishFails": {},
-     "layoutProblems": []
+     "polishFails": {
+      "POL-C3": 15,
+      "POL-C8": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "results-mid": {
      "landedOn": "postbattle",
      "taps": [
-      13,
+      21,
       0,
-      0
+      15
      ],
-     "textCount": 57,
-     "minText": "10.3 pt",
+     "textCount": 45,
+     "minText": "12.4 pt",
      "contrast": [
-      37,
+      45,
       0,
-      4.57
+      6.09
      ],
      "lowContrast": [],
      "safeIntrusions": 0,
-     "polishFails": {},
-     "layoutProblems": []
+     "polishFails": {
+      "POL-C3": 15,
+      "POL-C8": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "battle": {
      "landedOn": "battle",
      "taps": [
-      7,
+      4,
       0,
       0
      ],
      "textCount": 88,
-     "minText": "11.7 pt",
+     "minText": "13.7 pt",
      "contrast": [
-      17,
+      27,
       0,
-      4.61
+      4.59
      ],
      "lowContrast": [],
      "safeIntrusions": 0,
-     "polishFails": {},
-     "layoutProblems": []
+     "polishFails": {
+      "POL-C8": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "battle-boss": {
      "landedOn": "battle",
      "taps": [
-      7,
+      4,
       0,
       0
      ],
      "textCount": 89,
-     "minText": "12.4 pt",
+     "minText": "8.9 pt",
      "contrast": [
-      15,
-      3,
-      3.2
+      28,
+      13,
+      1.98
      ],
      "lowContrast": [
       [
-       "500 G",
-       3.2,
+       "Roar",
+       1.98,
        4.5,
-       "#e6e6ee",
-       "#778093"
+       "#a4a3bc",
+       "#737352"
       ],
       [
-       "TANK",
-       3.51,
+       "every",
+       2.09,
        4.5,
-       "#f25c4c",
-       "#41382e"
+       "#a4a3bc",
+       "#6e704c"
       ],
       [
-       "·",
-       4.11,
+       "BOSS",
+       2.19,
        4.5,
-       "#e6e6ee",
-       "#616f84"
+       "#db66ff",
+       "#6e5c62"
+      ],
+      [
+       "a",
+       2.41,
+       4.5,
+       "#a4a3bc",
+       "#686544"
+      ],
+      [
+       "YOU",
+       2.75,
+       4.5,
+       "#f4f4f6",
+       "#67a26c"
+      ],
+      [
+       "that",
+       2.88,
+       4.5,
+       "#a4a3bc",
+       "#5b5946"
       ]
      ],
      "safeIntrusions": 0,
      "polishFails": {
-      "POL-C8": 3
+      "POL-A2": 1,
+      "POL-C8": 2
      },
-     "layoutProblems": []
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "baselines of 'The Captain' and 'Wave 1/1' differ by 7px"
+      ],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 1,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "overworld": {
      "landedOn": "hub",
      "taps": [
       16,
-      0,
-      0
-     ],
-     "textCount": 41,
-     "minText": "12.7 pt",
-     "contrast": [
-      38,
       1,
-      4.21
+      2
      ],
-     "lowContrast": [
-      [
-       "New ability ready",
-       4.21,
-       4.5,
-       "#8490c3",
-       "#2b3137"
-      ]
+     "textCount": 29,
+     "minText": "13.7 pt",
+     "contrast": [
+      29,
+      0,
+      4.82
      ],
+     "lowContrast": [],
      "safeIntrusions": 0,
-     "polishFails": {},
-     "layoutProblems": []
+     "polishFails": {
+      "POL-C2": 1,
+      "POL-C3": 2,
+      "POL-C8": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "camp": {
      "landedOn": "hub",
      "taps": [
-      15,
+      13,
       0,
-      0
+      7
      ],
-     "textCount": 35,
+     "textCount": 22,
      "minText": "13.7 pt",
      "contrast": [
-      35,
-      10,
-      1.23
+      22,
+      0,
+      4.82
      ],
-     "lowContrast": [
-      [
-       "Joins after The Tithe Moors I",
-       1.23,
-       4.5,
-       "#8793b1",
-       "#798493"
-      ],
-      [
-       "Opens after The Lantern Road II",
-       1.32,
-       4.5,
-       "#808797",
-       "#6f746e"
-      ],
-      [
-       "Shard Store",
-       1.32,
-       4.5,
-       "#929ba5",
-       "#828769"
-      ],
-      [
-       "0 Shards",
-       1.36,
-       4.5,
-       "#808382",
-       "#6f6e52"
-      ],
-      [
-       "Merchant",
-       1.58,
-       4.5,
-       "#8189aa",
-       "#666a71"
-      ],
-      [
-       "Summon Circle",
-       1.62,
-       4.5,
-       "#8087a4",
-       "#646768"
-      ]
-     ],
+     "lowContrast": [],
      "safeIntrusions": 0,
-     "polishFails": {},
-     "layoutProblems": []
+     "polishFails": {
+      "POL-C3": 7,
+      "POL-C8": 1,
+      "POL-C9": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "skill-hex": {
      "landedOn": "talents",
      "taps": [
-      21,
+      19,
       0,
-      7
+      0
      ],
-     "textCount": 41,
+     "textCount": 35,
      "minText": "10.3 pt",
-     "contrast": [
-      41,
-      0,
-      4.82
-     ],
-     "lowContrast": [],
-     "safeIntrusions": 1,
-     "polishFails": {
-      "POL-C5": 3,
-      "POL-C3": 7
-     },
-     "layoutProblems": []
-    },
-    "summon": {
-     "landedOn": "summon",
-     "taps": [
-      14,
-      0,
-      7
-     ],
-     "textCount": 24,
-     "minText": "13.7 pt",
-     "contrast": [
-      24,
-      0,
-      4.82
-     ],
-     "lowContrast": [],
-     "safeIntrusions": 0,
-     "polishFails": {
-      "POL-C3": 7
-     },
-     "layoutProblems": []
-    },
-    "caravan": {
-     "landedOn": "caravan",
-     "taps": [
-      11,
-      0,
-      7
-     ],
-     "textCount": 54,
-     "minText": "13.7 pt",
      "contrast": [
       35,
       0,
@@ -1138,64 +1459,76 @@ window.UiAudit = {
      ],
      "lowContrast": [],
      "safeIntrusions": 0,
-     "polishFails": {
-      "POL-C3": 7
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "baselines of 'Lv 20' and 'Lv 20' differ by 4px"
+      ],
+      "overlaps": [],
+      "duplicates": []
      },
-     "layoutProblems": []
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 1,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
-    "mercenaries": {
-     "landedOn": "mercenaries",
+    "summon": {
+     "landedOn": "summon",
      "taps": [
-      14,
+      15,
       0,
-      7
+      4
      ],
-     "textCount": 68,
+     "textCount": 25,
      "minText": "13.7 pt",
      "contrast": [
-      48,
-      0,
-      4.82
+      25,
+      1,
+      1.19
      ],
-     "lowContrast": [],
+     "lowContrast": [
+      [
+       "x1 · 1 Summon Ticket",
+       1.19,
+       4.5,
+       "#0c0c16",
+       "#1d1d35"
+      ]
+     ],
      "safeIntrusions": 0,
      "polishFails": {
-      "POL-C3": 7
+      "POL-C3": 4
      },
-     "layoutProblems": []
-    },
-    "summon-history": {
-     "landedOn": "summon-history",
-     "taps": [
-      8,
-      0,
-      7
-     ],
-     "textCount": 13,
-     "minText": "13.7 pt",
-     "contrast": [
-      13,
-      0,
-      4.82
-     ],
-     "lowContrast": [],
-     "safeIntrusions": 0,
-     "polishFails": {
-      "POL-C5": 1,
-      "POL-C3": 7
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "left edges of 'Standard' and 'Standard Summon' differ by 4px"
+      ],
+      "overlaps": [],
+      "duplicates": []
      },
-     "layoutProblems": [
-      "label off-stage horizontally '5,000 G' x=1013..1176"
-     ]
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 1,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
-    "quests": {
-     "landedOn": "quests",
+    "caravan": {
+     "landedOn": "caravan",
      "taps": [
-      8,
+      9,
       0,
-      7
+      0
      ],
-     "textCount": 52,
+     "textCount": 51,
      "minText": "13.7 pt",
      "contrast": [
       32,
@@ -1204,10 +1537,130 @@ window.UiAudit = {
      ],
      "lowContrast": [],
      "safeIntrusions": 0,
-     "polishFails": {
-      "POL-C3": 7
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "baselines of 'Home' and 'Next: Expedition bonus +50%' differ by 12px"
+      ],
+      "overlaps": [
+       "'Next: Expedition bonus +50%' overlaps 'Shop' by 83x47px"
+      ],
+      "duplicates": []
      },
-     "layoutProblems": []
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 1,
+      "overlaps": 1,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "mercenaries": {
+     "landedOn": "mercenaries",
+     "taps": [
+      11,
+      0,
+      0
+     ],
+     "textCount": 22,
+     "minText": "13.7 pt",
+     "contrast": [
+      22,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "left edges of 'Summon' and 'Swords for hire, paid upfront for a set …' differ by 4px"
+      ],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 1,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "summon-history": {
+     "landedOn": "summon-history",
+     "taps": [
+      6,
+      0,
+      0
+     ],
+     "textCount": 12,
+     "minText": "13.7 pt",
+     "contrast": [
+      12,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-C9": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "quests": {
+     "landedOn": "quests",
+     "taps": [
+      10,
+      0,
+      0
+     ],
+     "textCount": 62,
+     "minText": "13.7 pt",
+     "contrast": [
+      28,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [
+       "'Grown, Not Forged' overlaps 'Journey' by 163x18px",
+       "'Grown, Not Forged' overlaps 'Heroes' by 142x18px",
+       "'Grown, Not Forged' overlaps 'Recruit' by 152x18px",
+       "'Grown, Not Forged' overlaps 'Shop' by 83x18px"
+      ],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 4,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "about": {
      "landedOn": "about",
@@ -1216,17 +1669,32 @@ window.UiAudit = {
       0,
       0
      ],
-     "textCount": 11,
+     "textCount": 12,
      "minText": "13.7 pt",
      "contrast": [
-      11,
+      12,
       0,
-      6.31
+      6.36
      ],
      "lowContrast": [],
      "safeIntrusions": 0,
-     "polishFails": {},
-     "layoutProblems": []
+     "polishFails": {
+      "POL-C9": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "battle-spells": {
      "landedOn": "battle",
@@ -1250,7 +1718,22 @@ window.UiAudit = {
      },
      "layoutProblems": [
       "text overflows (119>107) 'Fireball'"
-     ]
+     ],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": [
+       "'STR 18  VIT 26  AGI 17  SPD 20 INT 43  W…' is shown 2 times"
+      ]
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 1
+     },
+     "layoutExact": false
     },
     "battle-idle-ready": {
      "landedOn": "battle",
@@ -1274,7 +1757,20 @@ window.UiAudit = {
      },
      "layoutProblems": [
       "text overflows (119>107) 'Fireball'"
-     ]
+     ],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "battle-aim": {
      "landedOn": "battle",
@@ -1296,7 +1792,20 @@ window.UiAudit = {
       "POL-C3": 2,
       "POL-C8": 1
      },
-     "layoutProblems": []
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "battle-confirm": {
      "landedOn": "battle",
@@ -1318,7 +1827,20 @@ window.UiAudit = {
       "POL-C3": 2,
       "POL-C8": 1
      },
-     "layoutProblems": []
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "battle-pause": {
      "landedOn": "battle",
@@ -1340,7 +1862,20 @@ window.UiAudit = {
       "POL-A2": 2,
       "POL-C8": 2
      },
-     "layoutProblems": []
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "battle-log": {
      "landedOn": "battle",
@@ -1362,7 +1897,24 @@ window.UiAudit = {
       "POL-A2": 2,
       "POL-C8": 2
      },
-     "layoutProblems": []
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [
+       "'1.7s · move or skill' overlaps 'Battle log' by 420x50px",
+       "'1.7s' overlaps 'Battle log' by 46x53px",
+       "'GUARD' overlaps 'Battle log' by 56x56px"
+      ],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 3,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "battle-unitsheet": {
      "landedOn": "battle",
@@ -1384,12 +1936,140 @@ window.UiAudit = {
       "POL-A2": 2,
       "POL-C8": 2
      },
-     "layoutProblems": []
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": [
+       "'STR 21  VIT 26  AGI 17  SPD 22 INT 47  W…' is shown 2 times"
+      ]
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 1
+     },
+     "layoutExact": false
+    },
+    "results-defeat": {
+     "landedOn": "postbattle",
+     "taps": [
+      6,
+      0,
+      0
+     ],
+     "textCount": 14,
+     "minText": "13.1 pt",
+     "contrast": [
+      14,
+      0,
+      6.09
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "results-drill": {
+     "landedOn": "postbattle",
+     "taps": [
+      6,
+      0,
+      3
+     ],
+     "textCount": 12,
+     "minText": "13.7 pt",
+     "contrast": [
+      12,
+      0,
+      6.09
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-C3": 3,
+      "POL-C8": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "levelup": {
+     "landedOn": "levelup",
+     "taps": [
+      2,
+      0,
+      0
+     ],
+     "textCount": 17,
+     "minText": "13.7 pt",
+     "contrast": [
+      17,
+      1,
+      2.89
+     ],
+     "lowContrast": [
+      [
+       "TANK",
+       2.89,
+       4.5,
+       "#f25c4c",
+       "#3e474e"
+      ]
+     ],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-C9": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "left edges of 'Knight' and 'TANK' differ by 6px",
+       "left edges of 'TANK' and 'Lv 22' differ by 6px",
+       "baselines of 'Next ability: Shield Rush, 1 SP' and 'Learn' differ by 3px"
+      ],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 3,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
     }
    }
   },
   "pixel9": {
-   "captured": "2026-11-28T00:07:52",
+   "captured": "2026-11-28T01:40:02",
    "screens": {
     "results": {
      "landedOn": "postbattle",
@@ -1403,67 +2083,117 @@ window.UiAudit = {
      "contrast": [
       38,
       0,
-      5.17
+      5.23
      ],
      "lowContrast": [],
      "safeIntrusions": 0,
      "polishFails": {},
-     "layoutProblems": []
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [
+       "'Iron Ore' overlaps 'Continue' by 184x40px",
+       "'Iron Ore' overlaps 'Next battle' by 236x40px"
+      ],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 2,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "battle": {
      "landedOn": "battle",
      "taps": [
-      7,
+      4,
       0,
       0
      ],
-     "textCount": 89,
-     "minText": "12.3 dp",
+     "textCount": 85,
+     "minText": "14.1 dp",
      "contrast": [
-      18,
-      0,
-      5.67
+      20,
+      1,
+      3.51
      ],
-     "lowContrast": [],
+     "lowContrast": [
+      [
+       "Info",
+       3.51,
+       4.5,
+       "#837f86",
+       "#322b31"
+      ]
+     ],
      "safeIntrusions": 0,
      "polishFails": {},
-     "layoutProblems": []
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "battle-boss": {
      "landedOn": "battle",
      "taps": [
-      7,
+      4,
       0,
       0
      ],
-     "textCount": 89,
-     "minText": "13.0 dp",
+     "textCount": 86,
+     "minText": "14.1 dp",
      "contrast": [
       18,
       2,
-      3.15
+      2.84
      ],
      "lowContrast": [
       [
-       "STR 12  VIT 35  AGI 17  SPD 14 INT 9  WI…",
-       3.15,
+       "Info",
+       2.84,
        4.5,
-       "#a4a3bc",
-       "#565434"
+       "#8f908e",
+       "#484940"
       ],
       [
-       "500 G",
-       3.63,
+       "3.5s",
+       3.53,
        4.5,
-       "#e6e6ee",
-       "#677890"
+       "#f4f4f6",
+       "#9a7982"
       ]
      ],
      "safeIntrusions": 0,
      "polishFails": {
       "POL-C8": 3
      },
-     "layoutProblems": []
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "battle-aim": {
      "landedOn": "battle",
@@ -1485,7 +2215,20 @@ window.UiAudit = {
       "POL-C3": 2,
       "POL-C8": 1
      },
-     "layoutProblems": []
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "battle-confirm": {
      "landedOn": "battle",
@@ -1507,12 +2250,1488 @@ window.UiAudit = {
       "POL-C3": 2,
       "POL-C8": 1
      },
-     "layoutProblems": []
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "title": {
+     "landedOn": "title",
+     "taps": [
+      6,
+      0,
+      0
+     ],
+     "textCount": 10,
+     "minText": "14.1 dp",
+     "contrast": [
+      10,
+      0,
+      5.44
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "hub": {
+     "landedOn": "hub",
+     "taps": [
+      15,
+      0,
+      0
+     ],
+     "textCount": 40,
+     "minText": "13.0 dp",
+     "contrast": [
+      40,
+      1,
+      4.23
+     ],
+     "lowContrast": [
+      [
+       "Craft",
+       4.23,
+       4.5,
+       "#aab8ff",
+       "#564f47"
+      ]
+     ],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "stages": {
+     "landedOn": "stages",
+     "taps": [
+      11,
+      0,
+      0
+     ],
+     "textCount": 20,
+     "minText": "14.1 dp",
+     "contrast": [
+      20,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "items": {
+     "landedOn": "items",
+     "taps": [
+      17,
+      0,
+      0
+     ],
+     "textCount": 27,
+     "minText": "14.1 dp",
+     "contrast": [
+      27,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "status": {
+     "landedOn": "status",
+     "taps": [
+      16,
+      0,
+      0
+     ],
+     "textCount": 124,
+     "minText": "14.1 dp",
+     "contrast": [
+      86,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-C8": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "baselines of 'Lv 20' and 'Lv 20' differ by 4px",
+       "left edges of 'TANK' and 'Taunts enemies onto itself and takes the…' differ by 6px",
+       "left edges of 'Home' and 'Weapon' differ by 8px"
+      ],
+      "overlaps": [
+       "'No bonds yet. Heroes grow closer pinceri…' overlaps 'Home' by 110x10px",
+       "'No bonds yet. Heroes grow closer pinceri…' overlaps 'Campaign' by 192x10px",
+       "'No bonds yet. Heroes grow closer pinceri…' overlaps 'Heroes' by 140x12px",
+       "'No bonds yet. Heroes grow closer pinceri…' overlaps 'Summon' by 164x10px",
+       "'No bonds yet. Heroes grow closer pinceri…' overlaps 'Shop' by 96x10px",
+       "'Gear' overlaps 'Home' by 110x36px"
+      ],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 3,
+      "overlaps": 10,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "equip": {
+     "landedOn": "equip",
+     "taps": [
+      24,
+      0,
+      0
+     ],
+     "textCount": 63,
+     "minText": "14.1 dp",
+     "contrast": [
+      46,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-C8": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "baselines of 'Lv 20' and 'Lv 20' differ by 4px"
+      ],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 1,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "abilities": {
+     "landedOn": "abilities",
+     "taps": [
+      29,
+      0,
+      0
+     ],
+     "textCount": 107,
+     "minText": "14.1 dp",
+     "contrast": [
+      90,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "baselines of 'Lv 20' and 'Lv 20' differ by 4px"
+      ],
+      "overlaps": [
+       "'Knight's Oath' overlaps 'Campaign' by 192x42px",
+       "'Knight's Oath' overlaps 'Heroes' by 140x42px",
+       "'Knight's Oath' overlaps 'Summon' by 108x42px",
+       "'Skill · CD 3' overlaps 'Summon' by 36x42px",
+       "'Skill · CD 3' overlaps 'Shop' by 77x42px"
+      ],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 1,
+      "overlaps": 5,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "talents": {
+     "landedOn": "talents",
+     "taps": [
+      19,
+      0,
+      0
+     ],
+     "textCount": 35,
+     "minText": "10.5 dp",
+     "contrast": [
+      35,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "baselines of 'Lv 20' and 'Lv 20' differ by 4px"
+      ],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 1,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "respec": {
+     "landedOn": "respec",
+     "taps": [
+      11,
+      0,
+      0
+     ],
+     "textCount": 59,
+     "minText": "14.1 dp",
+     "contrast": [
+      59,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "party": {
+     "landedOn": "party",
+     "taps": [
+      18,
+      0,
+      0
+     ],
+     "textCount": 69,
+     "minText": "14.1 dp",
+     "contrast": [
+      69,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "left edges of 'Status' and 'Party cohesion: every pair at tier 0 of …' differ by 4px"
+      ],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 1,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "shop": {
+     "landedOn": "shop",
+     "taps": [
+      32,
+      0,
+      0
+     ],
+     "textCount": 138,
+     "minText": "14.1 dp",
+     "contrast": [
+      65,
+      1,
+      2.21
+     ],
+     "lowContrast": [
+      [
+       "Buy",
+       2.21,
+       4.5,
+       "#282e44",
+       "#52628a"
+      ]
+     ],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [
+       "'Tallow Lantern' overlaps 'Select an item.' by 367x28px",
+       "'75 G' overlaps 'Select an item.' by 96x28px",
+       "'Copper Knuckles' overlaps 'Pay: 0 G' by 367x22px",
+       "'80 G' overlaps 'Pay: 0 G' by 96x22px",
+       "'Fits everyone, not an upgrade' overlaps 'Home' by 48x38px",
+       "'Fits everyone, not an upgrade' overlaps 'Campaign' by 192x38px"
+      ],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 9,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "blacksmith": {
+     "landedOn": "blacksmith",
+     "taps": [
+      14,
+      0,
+      0
+     ],
+     "textCount": 20,
+     "minText": "14.1 dp",
+     "contrast": [
+      20,
+      1,
+      2.17
+     ],
+     "lowContrast": [
+      [
+       "Nothing needs repair yet",
+       2.17,
+       4.5,
+       "#272e43",
+       "#506087"
+      ]
+     ],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-C9": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "left edges of 'All gear sound (24 pieces at full durabi…' and 'Upgrade' differ by 6px"
+      ],
+      "overlaps": [
+       "'Upgrade' overlaps 'Each repair lowers the piece's max durab…' by 172x20px",
+       "'Salvage' overlaps 'Each repair lowers the piece's max durab…' by 158x20px"
+      ],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 1,
+      "overlaps": 2,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "alchemist": {
+     "landedOn": "alchemist",
+     "taps": [
+      17,
+      0,
+      0
+     ],
+     "textCount": 51,
+     "minText": "14.1 dp",
+     "contrast": [
+      38,
+      0,
+      4.59
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "left edges of 'Missing Oni Horn' and 'Summon' differ by 6px"
+      ],
+      "overlaps": [
+       "'Missing Arcane Dust' overlaps 'Pick a recipe to see what it needs.' by 403x52px"
+      ],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 1,
+      "overlaps": 1,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "enchantress": {
+     "landedOn": "enchantress",
+     "taps": [
+      17,
+      0,
+      0
+     ],
+     "textCount": 75,
+     "minText": "14.1 dp",
+     "contrast": [
+      48,
+      1,
+      2.15
+     ],
+     "lowContrast": [
+      [
+       "Enchant",
+       2.15,
+       4.5,
+       "#272d43",
+       "#505f86"
+      ]
+     ],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [
+       "'Leather Leggings' overlaps 'Recovers 6% of its HP at the end of each…' by 655x54px",
+       "'Barbarian' overlaps 'Recovers 6% of its HP at the end of each…' by 198x54px",
+       "'Leather Gloves' overlaps '✔ Arcane Dust ×1   (have 1)' by 655x56px",
+       "'Barbarian' overlaps '✔ Arcane Dust ×1   (have 1)' by 198x56px",
+       "'Gutterscrap Stompers' overlaps '✔ 0 G  (first rune free)' by 655x56px",
+       "'Barbarian' overlaps '✔ 0 G  (first rune free)' by 198x56px"
+      ],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 7,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "talk": {
+     "landedOn": "talk",
+     "taps": [
+      20,
+      0,
+      0
+     ],
+     "textCount": 78,
+     "minText": "14.1 dp",
+     "contrast": [
+      39,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [
+       "'Cold hands' overlaps 'Campaign' by 192x16px",
+       "'Cold hands' overlaps 'Heroes' by 140x16px",
+       "'Cold hands' overlaps 'Summon' by 24x16px",
+       "'Trust 3 needed' overlaps 'Summon' by 120x16px",
+       "'Trust 3 needed' overlaps 'Shop' by 78x16px"
+      ],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 5,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "bounties": {
+     "landedOn": "bounties",
+     "taps": [
+      9,
+      0,
+      0
+     ],
+     "textCount": 45,
+     "minText": "13.7 dp",
+     "contrast": [
+      45,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "crucible": {
+     "landedOn": "crucible",
+     "taps": [
+      9,
+      0,
+      0
+     ],
+     "textCount": 35,
+     "minText": "14.1 dp",
+     "contrast": [
+      35,
+      2,
+      2.19
+     ],
+     "lowContrast": [
+      [
+       "Enter the Crucible",
+       2.19,
+       4.5,
+       "#282e44",
+       "#516189"
+      ],
+      [
+       "Costs 1 Rested: the energy for a run, up…",
+       3.69,
+       4.5,
+       "#a4a3bc",
+       "#46475d"
+      ]
+     ],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "left edges of 'Foes' and 'Show names' differ by 10px",
+       "left edges of 'Show names' and 'Record' differ by 12px"
+      ],
+      "overlaps": [
+       "'Costs 1 Rested: the energy for a run, up…' overlaps 'Enter the Crucible' by 377x24px"
+      ],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 2,
+      "overlaps": 1,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "bestiary": {
+     "landedOn": "bestiary",
+     "taps": [
+      51,
+      0,
+      0
+     ],
+     "textCount": 11,
+     "minText": "14.1 dp",
+     "contrast": [
+      11,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "settings": {
+     "landedOn": "settings",
+     "taps": [
+      18,
+      0,
+      0
+     ],
+     "textCount": 87,
+     "minText": "10.5 dp",
+     "contrast": [
+      42,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [
+       "'Display' overlaps 'Home' by 110x32px",
+       "'Display' overlaps 'Campaign' by 192x30px",
+       "'Display' overlaps 'Heroes' by 140x30px",
+       "'Display' overlaps 'Summon' by 164x30px",
+       "'Display' overlaps 'Shop' by 100x30px"
+      ],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 5,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "windows": {
+     "landedOn": "windows",
+     "taps": [
+      37,
+      0,
+      0
+     ],
+     "textCount": 59,
+     "minText": "14.1 dp",
+     "contrast": [
+      52,
+      1,
+      4.21
+     ],
+     "lowContrast": [
+      [
+       "Delete",
+       4.21,
+       4.5,
+       "#ad7580",
+       "#311c2b"
+      ]
+     ],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-C8": 2
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "left edges of 'Items' and 'Manapunk' differ by 4px"
+      ],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 1,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "credits": {
+     "landedOn": "credits",
+     "taps": [
+      1,
+      0,
+      0
+     ],
+     "textCount": 2,
+     "minText": "14.1 dp",
+     "contrast": [
+      2,
+      0,
+      11.49
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "newgame": {
+     "landedOn": "newgame",
+     "taps": [
+      5,
+      0,
+      0
+     ],
+     "textCount": 7,
+     "minText": "14.1 dp",
+     "contrast": [
+      7,
+      0,
+      11.98
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-C9": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "load": {
+     "landedOn": "load",
+     "taps": [
+      4,
+      0,
+      0
+     ],
+     "textCount": 5,
+     "minText": "14.1 dp",
+     "contrast": [
+      5,
+      0,
+      5.46
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-C9": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "profiles": {
+     "landedOn": "profiles",
+     "taps": [
+      5,
+      0,
+      0
+     ],
+     "textCount": 8,
+     "minText": "14.1 dp",
+     "contrast": [
+      8,
+      0,
+      6.05
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "newprofile": {
+     "landedOn": "profile-name",
+     "taps": [
+      3,
+      0,
+      0
+     ],
+     "textCount": 4,
+     "minText": "14.1 dp",
+     "contrast": [
+      4,
+      1,
+      2.17
+     ],
+     "lowContrast": [
+      [
+       "Create",
+       2.17,
+       4.5,
+       "#272e43",
+       "#506088"
+      ]
+     ],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-C9": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "createprofile": {
+     "landedOn": "create-profile",
+     "taps": [
+      1,
+      0,
+      0
+     ],
+     "textCount": 5,
+     "minText": "14.1 dp",
+     "contrast": [
+      5,
+      1,
+      2.17
+     ],
+     "lowContrast": [
+      [
+       "Next",
+       2.17,
+       4.5,
+       "#272e43",
+       "#506087"
+      ]
+     ],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-C9": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "left edges of 'Step 1 of 3' and 'Who leads the crew?' differ by 10px"
+      ],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 1,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "splash": {
+     "landedOn": "create-profile",
+     "taps": [
+      1,
+      0,
+      0
+     ],
+     "textCount": 5,
+     "minText": "14.1 dp",
+     "contrast": [
+      5,
+      1,
+      2.04
+     ],
+     "lowContrast": [
+      [
+       "Next",
+       2.04,
+       4.5,
+       "#252b40",
+       "#4b5a7e"
+      ]
+     ],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-C9": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "left edges of 'Step 1 of 3' and 'Who leads the crew?' differ by 10px"
+      ],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 1,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "diamonds": {
+     "landedOn": "diamonds",
+     "taps": [
+      17,
+      0,
+      0
+     ],
+     "textCount": 37,
+     "minText": "13.4 dp",
+     "contrast": [
+      37,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "mercenaries": {
+     "landedOn": "mercenaries",
+     "taps": [
+      15,
+      0,
+      0
+     ],
+     "textCount": 68,
+     "minText": "14.1 dp",
+     "contrast": [
+      68,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [
+       "'3 battles 180 G' overlaps 'Campaign' by 192x60px",
+       "'5 battles 270 G' overlaps 'Heroes' by 140x60px",
+       "'5 battles 270 G' overlaps 'Summon' by 26x60px",
+       "'10 battles 480 G' overlaps 'Summon' by 114x60px",
+       "'10 battles 480 G' overlaps 'Shop' by 59x60px"
+      ],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 5,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "summon-history": {
+     "landedOn": "summon-history",
+     "taps": [
+      6,
+      0,
+      0
+     ],
+     "textCount": 12,
+     "minText": "14.1 dp",
+     "contrast": [
+      12,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-C9": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "left edges of 'No pulls yet. Each banner pull is kept h…' and 'Summon' differ by 6px"
+      ],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 1,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "quests": {
+     "landedOn": "quests",
+     "taps": [
+      10,
+      0,
+      0
+     ],
+     "textCount": 62,
+     "minText": "14.1 dp",
+     "contrast": [
+      29,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [
+       "'The Blacksmith has something on their mi…' overlaps 'Campaign' by 192x60px",
+       "'The Blacksmith has something on their mi…' overlaps 'Heroes' by 140x60px",
+       "'The Blacksmith has something on their mi…' overlaps 'Summon' by 164x60px",
+       "'The Blacksmith has something on their mi…' overlaps 'Shop' by 80x60px"
+      ],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 4,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "about": {
+     "landedOn": "about",
+     "taps": [
+      4,
+      0,
+      0
+     ],
+     "textCount": 12,
+     "minText": "14.1 dp",
+     "contrast": [
+      12,
+      0,
+      6.33
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-C9": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "results-mid": {
+     "landedOn": "postbattle",
+     "taps": [
+      14,
+      0,
+      0
+     ],
+     "textCount": 57,
+     "minText": "14.1 dp",
+     "contrast": [
+      37,
+      0,
+      5.32
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "overworld": {
+     "landedOn": "hub",
+     "taps": [
+      15,
+      0,
+      0
+     ],
+     "textCount": 40,
+     "minText": "13.0 dp",
+     "contrast": [
+      40,
+      1,
+      4.23
+     ],
+     "lowContrast": [
+      [
+       "Craft",
+       4.23,
+       4.5,
+       "#aab8ff",
+       "#564f47"
+      ]
+     ],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "camp": {
+     "landedOn": "hub",
+     "taps": [
+      14,
+      0,
+      0
+     ],
+     "textCount": 34,
+     "minText": "14.1 dp",
+     "contrast": [
+      34,
+      9,
+      1.24
+     ],
+     "lowContrast": [
+      [
+       "Shard Store",
+       1.24,
+       4.5,
+       "#99a1ae",
+       "#8d9278"
+      ],
+      [
+       "Joins after The Tithe Moors I",
+       1.34,
+       4.5,
+       "#8d99bf",
+       "#798494"
+      ],
+      [
+       "0 Shards",
+       1.45,
+       4.5,
+       "#8b929c",
+       "#77785a"
+      ],
+      [
+       "Opens after The Lantern Road II",
+       1.5,
+       4.5,
+       "#868ea8",
+       "#6e726e"
+      ],
+      [
+       "Summon Circle",
+       1.52,
+       4.5,
+       "#868da7",
+       "#6e706c"
+      ],
+      [
+       "Merchant",
+       1.58,
+       4.5,
+       "#8289a3",
+       "#686a66"
+      ]
+     ],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "baselines of 'Opens after The Lantern Road II' and 'Heroes' differ by 8px",
+       "baselines of 'Joins after The Tithe Moors I' and 'Heroes' differ by 8px"
+      ],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 2,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "skill-hex": {
+     "landedOn": "talents",
+     "taps": [
+      19,
+      0,
+      0
+     ],
+     "textCount": 35,
+     "minText": "10.5 dp",
+     "contrast": [
+      35,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "baselines of 'Lv 20' and 'Lv 20' differ by 4px"
+      ],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 1,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "summon": {
+     "landedOn": "summon",
+     "taps": [
+      13,
+      0,
+      0
+     ],
+     "textCount": 23,
+     "minText": "14.1 dp",
+     "contrast": [
+      23,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "left edges of 'Standard' and 'Standard Summon' differ by 4px"
+      ],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 1,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "caravan": {
+     "landedOn": "caravan",
+     "taps": [
+      9,
+      0,
+      0
+     ],
+     "textCount": 52,
+     "minText": "14.1 dp",
+     "contrast": [
+      35,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [
+       "'Now: Expedition bonus +25%' overlaps '43 new Codex entries' by 842x62px",
+       "'Next: Expedition bonus +50%' overlaps '43 new Codex entries' by 842x40px",
+       "'1,200 G' overlaps 'Campaign' by 143x12px"
+      ],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 3,
+      "duplicates": 0
+     },
+     "layoutExact": false
     }
    }
   },
   "ipad": {
-   "captured": "2026-11-28T00:07:35",
+   "captured": "2026-11-28T01:42:57",
    "screens": {
     "results": {
      "landedOn": "postbattle",
@@ -1526,68 +3745,143 @@ window.UiAudit = {
      "contrast": [
       38,
       1,
-      4.29
+      4.39
      ],
      "lowContrast": [
       [
        "The Tithe Moors I",
-       4.29,
+       4.39,
        4.5,
        "#a4a3bc",
-       "#363f52"
+       "#353e50"
       ]
      ],
      "safeIntrusions": 0,
      "polishFails": {},
-     "layoutProblems": []
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "battle": {
      "landedOn": "battle",
      "taps": [
-      7,
+      4,
       0,
       0
      ],
-     "textCount": 89,
-     "minText": "15.4 pt",
+     "textCount": 86,
+     "minText": "18.2 pt",
      "contrast": [
       19,
-      0,
-      5.89
+      1,
+      3.54
      ],
-     "lowContrast": [],
+     "lowContrast": [
+      [
+       "Info",
+       3.54,
+       4.5,
+       "#827f85",
+       "#302a30"
+      ]
+     ],
      "safeIntrusions": 0,
      "polishFails": {},
-     "layoutProblems": []
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "battle-boss": {
      "landedOn": "battle",
      "taps": [
-      7,
+      4,
       0,
       0
      ],
-     "textCount": 89,
-     "minText": "17.3 pt",
+     "textCount": 87,
+     "minText": "15.4 pt",
      "contrast": [
-      19,
-      1,
-      3.47
+      28,
+      5,
+      1.7
      ],
      "lowContrast": [
       [
-       "3.7s",
-       3.47,
+       "RULE BREAKER",
+       1.7,
+       3.0,
+       "#f54eba",
+       "#626d70"
+      ],
+      [
+       "500 G",
+       3.43,
        4.5,
-       "#f4f4f6",
-       "#997a8c"
+       "#e6e6ee",
+       "#717b8e"
+      ],
+      [
+       "Info",
+       3.59,
+       4.5,
+       "#7e7e85",
+       "#29292f"
+      ],
+      [
+       "·",
+       4.11,
+       4.5,
+       "#e6e6ee",
+       "#616f84"
+      ],
+      [
+       "Wave 1/1",
+       4.29,
+       4.5,
+       "#e6e6ee",
+       "#5f6c80"
       ]
      ],
      "safeIntrusions": 0,
      "polishFails": {
       "POL-C8": 3
      },
-     "layoutProblems": []
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "battle-aim": {
      "landedOn": "battle",
@@ -1609,7 +3903,20 @@ window.UiAudit = {
       "POL-C3": 2,
       "POL-C8": 1
      },
-     "layoutProblems": []
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
     },
     "battle-confirm": {
      "landedOn": "battle",
@@ -1631,7 +3938,1541 @@ window.UiAudit = {
       "POL-C3": 2,
       "POL-C8": 1
      },
-     "layoutProblems": []
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "title": {
+     "landedOn": "title",
+     "taps": [
+      6,
+      0,
+      2
+     ],
+     "textCount": 10,
+     "minText": "18.2 pt",
+     "contrast": [
+      10,
+      0,
+      5.44
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-C3": 2
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "hub": {
+     "landedOn": "hub",
+     "taps": [
+      15,
+      1,
+      0
+     ],
+     "textCount": 40,
+     "minText": "18.2 pt",
+     "contrast": [
+      40,
+      2,
+      3.99
+     ],
+     "lowContrast": [
+      [
+       "Heroes",
+       3.99,
+       4.5,
+       "#aab8ff",
+       "#4c5270"
+      ],
+      [
+       "Craft",
+       4.31,
+       4.5,
+       "#aab8ff",
+       "#544e46"
+      ]
+     ],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-A5": 1,
+      "POL-C2": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "baselines of 'New ability ready' and 'Summon Circle' differ by 7px",
+       "baselines of 'New ability ready' and 'Merchant' differ by 7px"
+      ],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 2,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "stages": {
+     "landedOn": "stages",
+     "taps": [
+      11,
+      0,
+      0
+     ],
+     "textCount": 20,
+     "minText": "18.2 pt",
+     "contrast": [
+      20,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "items": {
+     "landedOn": "items",
+     "taps": [
+      17,
+      1,
+      2
+     ],
+     "textCount": 27,
+     "minText": "18.2 pt",
+     "contrast": [
+      27,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-C2": 1,
+      "POL-C3": 2
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "status": {
+     "landedOn": "status",
+     "taps": [
+      16,
+      0,
+      0
+     ],
+     "textCount": 124,
+     "minText": "18.2 pt",
+     "contrast": [
+      88,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-C8": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "baselines of 'Lv 20' and 'Lv 20' differ by 4px",
+       "left edges of 'TANK' and 'Taunts enemies onto itself and takes the…' differ by 6px",
+       "baselines of 'Heroes' and 'Weapon' differ by 7px",
+       "baselines of 'Home' and 'Hunter's Bow  (100/100)' differ by 7px",
+       "baselines of 'Campaign' and 'Weapon' differ by 7px",
+       "baselines of 'Summon' and 'Weapon' differ by 7px"
+      ],
+      "overlaps": [
+       "'Weapon' overlaps 'Home' by 109x57px",
+       "'Hunter's Bow  (100/100)' overlaps 'Campaign' by 190x57px",
+       "'Hunter's Bow  (100/100)' overlaps 'Heroes' by 139x58px",
+       "'Hunter's Bow  (100/100)' overlaps 'Summon' by 163x57px",
+       "'Hunter's Bow  (100/100)' overlaps 'Shop' by 99x57px"
+      ],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 7,
+      "overlaps": 5,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "equip": {
+     "landedOn": "equip",
+     "taps": [
+      24,
+      0,
+      0
+     ],
+     "textCount": 63,
+     "minText": "18.2 pt",
+     "contrast": [
+      46,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "baselines of 'Lv 20' and 'Lv 20' differ by 4px"
+      ],
+      "overlaps": [
+       "'Ring II' overlaps 'Home' by 19x13px",
+       "'Ring II' overlaps 'Campaign' by 190x13px",
+       "'Ring II' overlaps 'Heroes' by 139x14px",
+       "'Ring II' overlaps 'Summon' by 163x13px",
+       "'Iron Band' overlaps 'Shop' by 99x13px"
+      ],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 1,
+      "overlaps": 5,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "abilities": {
+     "landedOn": "abilities",
+     "taps": [
+      30,
+      0,
+      0
+     ],
+     "textCount": 107,
+     "minText": "18.2 pt",
+     "contrast": [
+      104,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "baselines of 'Lv 20' and 'Lv 20' differ by 4px",
+       "baselines of 'Keeps' and 'Heroes' differ by 12px",
+       "baselines of 'Keeps' and 'Campaign' differ by 12px",
+       "baselines of 'Keeps' and 'Summon' differ by 12px",
+       "baselines of 'Keeps' and 'Shop' differ by 12px",
+       "baselines of 'the' and 'Heroes' differ by 12px"
+      ],
+      "overlaps": [
+       "'Keeps' overlaps 'Home' by 75x49px",
+       "'oath:' overlaps 'Campaign' by 99x49px",
+       "'the' overlaps 'Campaign' by 67x49px",
+       "'Knight' overlaps 'Heroes' by 10x50px",
+       "'trades' overlaps 'Heroes' by 118x50px",
+       "'places' overlaps 'Summon' by 14x49px"
+      ],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 34,
+      "overlaps": 17,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "talents": {
+     "landedOn": "talents",
+     "taps": [
+      19,
+      0,
+      0
+     ],
+     "textCount": 35,
+     "minText": "13.6 pt",
+     "contrast": [
+      35,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "baselines of 'Lv 20' and 'Lv 20' differ by 4px"
+      ],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 1,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "respec": {
+     "landedOn": "respec",
+     "taps": [
+      11,
+      0,
+      0
+     ],
+     "textCount": 59,
+     "minText": "18.2 pt",
+     "contrast": [
+      59,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "party": {
+     "landedOn": "party",
+     "taps": [
+      18,
+      0,
+      0
+     ],
+     "textCount": 69,
+     "minText": "18.2 pt",
+     "contrast": [
+      69,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "left edges of 'Status' and 'Party cohesion: every pair at tier 0 of …' differ by 4px"
+      ],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 1,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "shop": {
+     "landedOn": "shop",
+     "taps": [
+      32,
+      0,
+      0
+     ],
+     "textCount": 138,
+     "minText": "18.2 pt",
+     "contrast": [
+      65,
+      1,
+      2.21
+     ],
+     "lowContrast": [
+      [
+       "Buy",
+       2.21,
+       4.5,
+       "#282e44",
+       "#52628a"
+      ]
+     ],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [
+       "'Copper Knuckles' overlaps 'Pay: 0 G' by 619x41px",
+       "'80 G' overlaps 'Pay: 0 G' by 95x41px",
+       "'Farmer's Sickle' overlaps 'Campaign' by 190x9px",
+       "'Farmer's Sickle' overlaps 'Heroes' by 139x9px",
+       "'80 G' overlaps 'Summon' by 28x9px"
+      ],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 5,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "blacksmith": {
+     "landedOn": "blacksmith",
+     "taps": [
+      14,
+      0,
+      0
+     ],
+     "textCount": 20,
+     "minText": "18.2 pt",
+     "contrast": [
+      20,
+      1,
+      2.17
+     ],
+     "lowContrast": [
+      [
+       "Nothing needs repair yet",
+       2.17,
+       4.5,
+       "#272e43",
+       "#506087"
+      ]
+     ],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-C9": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "left edges of 'All gear sound (24 pieces at full durabi…' and 'Upgrade' differ by 4px"
+      ],
+      "overlaps": [
+       "'Upgrade' overlaps 'Each repair lowers the piece's max durab…' by 171x19px",
+       "'Salvage' overlaps 'Each repair lowers the piece's max durab…' by 157x19px"
+      ],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 1,
+      "overlaps": 2,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "alchemist": {
+     "landedOn": "alchemist",
+     "taps": [
+      19,
+      0,
+      0
+     ],
+     "textCount": 51,
+     "minText": "18.2 pt",
+     "contrast": [
+      42,
+      1,
+      4.46
+     ],
+     "lowContrast": [
+      [
+       "Hi-Potion",
+       4.46,
+       4.5,
+       "#4c9760",
+       "#1a223c"
+      ]
+     ],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [
+       "'Coming later' overlaps 'Pick a recipe to see what it needs.' by 1305x47px",
+       "'Ether' overlaps 'Campaign' by 190x28px",
+       "'Ether' overlaps 'Heroes' by 139x28px",
+       "'Ether' overlaps 'Summon' by 125x28px",
+       "'🔒 Journeyman' overlaps 'Summon' by 18x34px",
+       "'🔒 Journeyman' overlaps 'Shop' by 99x34px"
+      ],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 6,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "enchantress": {
+     "landedOn": "enchantress",
+     "taps": [
+      17,
+      0,
+      0
+     ],
+     "textCount": 75,
+     "minText": "18.2 pt",
+     "contrast": [
+      48,
+      1,
+      2.15
+     ],
+     "lowContrast": [
+      [
+       "Enchant",
+       2.15,
+       4.5,
+       "#272d43",
+       "#505f87"
+      ]
+     ],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [
+       "'Leather Leggings' overlaps 'Regeneration — Regenerate' by 908x31px",
+       "'Leather Leggings' overlaps 'Recovers 6% of its HP at the end of each…' by 908x26px",
+       "'Barbarian' overlaps 'Regeneration — Regenerate' by 196x31px",
+       "'Barbarian' overlaps 'Recovers 6% of its HP at the end of each…' by 196x26px",
+       "'Leather Gloves' overlaps 'Needs' by 908x26px",
+       "'Leather Gloves' overlaps '✔ Arcane Dust ×1   (have 1)' by 908x29px"
+      ],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 17,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "talk": {
+     "landedOn": "talk",
+     "taps": [
+      20,
+      0,
+      2
+     ],
+     "textCount": 78,
+     "minText": "18.2 pt",
+     "contrast": [
+      39,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-C3": 2
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [
+       "'Cold hands' overlaps 'Campaign' by 190x37px",
+       "'Cold hands' overlaps 'Heroes' by 139x37px",
+       "'Cold hands' overlaps 'Summon' by 101x37px",
+       "'Trust 3 needed' overlaps 'Summon' by 42x37px",
+       "'Trust 3 needed' overlaps 'Shop' by 99x37px"
+      ],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 5,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "bounties": {
+     "landedOn": "bounties",
+     "taps": [
+      9,
+      0,
+      0
+     ],
+     "textCount": 45,
+     "minText": "17.7 pt",
+     "contrast": [
+      45,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "crucible": {
+     "landedOn": "crucible",
+     "taps": [
+      9,
+      0,
+      0
+     ],
+     "textCount": 35,
+     "minText": "18.2 pt",
+     "contrast": [
+      35,
+      2,
+      2.2
+     ],
+     "lowContrast": [
+      [
+       "Enter the Crucible",
+       2.2,
+       4.5,
+       "#282e44",
+       "#52618a"
+      ],
+      [
+       "Costs 1 Rested: the energy for a run, up…",
+       4.26,
+       4.5,
+       "#a4a3bc",
+       "#3d3e50"
+      ]
+     ],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "left edges of 'Foes' and 'Show names' differ by 9px",
+       "left edges of 'Show names' and 'Record' differ by 11px"
+      ],
+      "overlaps": [
+       "'Costs 1 Rested: the energy for a run, up…' overlaps 'Enter the Crucible' by 354x21px"
+      ],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 2,
+      "overlaps": 1,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "bestiary": {
+     "landedOn": "bestiary",
+     "taps": [
+      60,
+      0,
+      0
+     ],
+     "textCount": 11,
+     "minText": "18.2 pt",
+     "contrast": [
+      11,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "settings": {
+     "landedOn": "settings",
+     "taps": [
+      18,
+      0,
+      0
+     ],
+     "textCount": 87,
+     "minText": "17.3 pt",
+     "contrast": [
+      42,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "windows": {
+     "landedOn": "windows",
+     "taps": [
+      37,
+      0,
+      0
+     ],
+     "textCount": 59,
+     "minText": "18.2 pt",
+     "contrast": [
+      52,
+      1,
+      4.21
+     ],
+     "lowContrast": [
+      [
+       "Delete",
+       4.21,
+       4.5,
+       "#ad7580",
+       "#311c2b"
+      ]
+     ],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-C8": 2
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "left edges of 'Items' and 'Manapunk' differ by 4px",
+       "left edges of 'Lacquer' and 'Home' differ by 4px",
+       "left edges of 'Home' and 'Mono' differ by 4px"
+      ],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 3,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "credits": {
+     "landedOn": "credits",
+     "taps": [
+      1,
+      0,
+      0
+     ],
+     "textCount": 2,
+     "minText": "18.2 pt",
+     "contrast": [
+      2,
+      0,
+      11.46
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-A5": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "newgame": {
+     "landedOn": "newgame",
+     "taps": [
+      5,
+      0,
+      0
+     ],
+     "textCount": 7,
+     "minText": "18.2 pt",
+     "contrast": [
+      7,
+      0,
+      11.98
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-C9": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "load": {
+     "landedOn": "load",
+     "taps": [
+      4,
+      0,
+      0
+     ],
+     "textCount": 5,
+     "minText": "18.2 pt",
+     "contrast": [
+      5,
+      0,
+      5.45
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-C9": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "profiles": {
+     "landedOn": "profiles",
+     "taps": [
+      5,
+      1,
+      0
+     ],
+     "textCount": 8,
+     "minText": "18.2 pt",
+     "contrast": [
+      8,
+      0,
+      5.97
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-A5": 1,
+      "POL-C2": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "newprofile": {
+     "landedOn": "profile-name",
+     "taps": [
+      3,
+      0,
+      0
+     ],
+     "textCount": 4,
+     "minText": "18.2 pt",
+     "contrast": [
+      4,
+      1,
+      2.17
+     ],
+     "lowContrast": [
+      [
+       "Create",
+       2.17,
+       4.5,
+       "#272e44",
+       "#506088"
+      ]
+     ],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-C9": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "createprofile": {
+     "landedOn": "create-profile",
+     "taps": [
+      1,
+      0,
+      0
+     ],
+     "textCount": 5,
+     "minText": "18.2 pt",
+     "contrast": [
+      5,
+      1,
+      2.17
+     ],
+     "lowContrast": [
+      [
+       "Next",
+       2.17,
+       4.5,
+       "#272e43",
+       "#506087"
+      ]
+     ],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-A5": 1,
+      "POL-C9": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "left edges of 'Step 1 of 3' and 'Who leads the crew?' differ by 10px"
+      ],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 1,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "splash": {
+     "landedOn": "create-profile",
+     "taps": [
+      1,
+      0,
+      0
+     ],
+     "textCount": 5,
+     "minText": "18.2 pt",
+     "contrast": [
+      5,
+      1,
+      2.04
+     ],
+     "lowContrast": [
+      [
+       "Next",
+       2.04,
+       4.5,
+       "#252b40",
+       "#4b5a7e"
+      ]
+     ],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-A5": 1,
+      "POL-C9": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "left edges of 'Step 1 of 3' and 'Who leads the crew?' differ by 10px"
+      ],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 1,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "diamonds": {
+     "landedOn": "diamonds",
+     "taps": [
+      17,
+      0,
+      0
+     ],
+     "textCount": 37,
+     "minText": "17.3 pt",
+     "contrast": [
+      37,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "mercenaries": {
+     "landedOn": "mercenaries",
+     "taps": [
+      18,
+      0,
+      0
+     ],
+     "textCount": 71,
+     "minText": "18.2 pt",
+     "contrast": [
+      71,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "summon-history": {
+     "landedOn": "summon-history",
+     "taps": [
+      6,
+      0,
+      0
+     ],
+     "textCount": 12,
+     "minText": "18.2 pt",
+     "contrast": [
+      12,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-C9": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "left edges of 'No pulls yet. Each banner pull is kept h…' and 'Summon' differ by 4px"
+      ],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 1,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "quests": {
+     "landedOn": "quests",
+     "taps": [
+      10,
+      0,
+      0
+     ],
+     "textCount": 62,
+     "minText": "18.2 pt",
+     "contrast": [
+      29,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "about": {
+     "landedOn": "about",
+     "taps": [
+      4,
+      0,
+      0
+     ],
+     "textCount": 12,
+     "minText": "18.2 pt",
+     "contrast": [
+      12,
+      0,
+      6.36
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-C9": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "results-mid": {
+     "landedOn": "postbattle",
+     "taps": [
+      14,
+      0,
+      0
+     ],
+     "textCount": 57,
+     "minText": "18.2 pt",
+     "contrast": [
+      39,
+      1,
+      4.29
+     ],
+     "lowContrast": [
+      [
+       "The Tithe Moors I",
+       4.29,
+       4.5,
+       "#a4a3bc",
+       "#363f52"
+      ]
+     ],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [
+       "'Empty Bottle' overlaps 'To Camp' by 169x57px",
+       "'Empty Bottle' overlaps 'Next battle' by 234x57px"
+      ],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 2,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "overworld": {
+     "landedOn": "hub",
+     "taps": [
+      15,
+      1,
+      0
+     ],
+     "textCount": 40,
+     "minText": "18.2 pt",
+     "contrast": [
+      40,
+      2,
+      3.99
+     ],
+     "lowContrast": [
+      [
+       "Heroes",
+       3.99,
+       4.5,
+       "#aab8ff",
+       "#4c5270"
+      ],
+      [
+       "Craft",
+       4.31,
+       4.5,
+       "#aab8ff",
+       "#544e46"
+      ]
+     ],
+     "safeIntrusions": 0,
+     "polishFails": {
+      "POL-C2": 1
+     },
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "baselines of 'New ability ready' and 'Summon Circle' differ by 7px",
+       "baselines of 'New ability ready' and 'Merchant' differ by 7px"
+      ],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 2,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "camp": {
+     "landedOn": "hub",
+     "taps": [
+      14,
+      0,
+      0
+     ],
+     "textCount": 34,
+     "minText": "18.2 pt",
+     "contrast": [
+      34,
+      10,
+      1.43
+     ],
+     "lowContrast": [
+      [
+       "0 Shards",
+       1.43,
+       4.5,
+       "#8993b1",
+       "#737a7d"
+      ],
+      [
+       "Merchant",
+       1.52,
+       4.5,
+       "#858da1",
+       "#6c7162"
+      ],
+      [
+       "Summon Circle",
+       1.53,
+       4.5,
+       "#858ca7",
+       "#6c6f6c"
+      ],
+      [
+       "Opens after The Lantern Road II",
+       1.55,
+       4.5,
+       "#838ba7",
+       "#696d6c"
+      ],
+      [
+       "Shard Store",
+       1.6,
+       4.5,
+       "#8188a8",
+       "#65686e"
+      ],
+      [
+       "Joins after The Tithe Moors I",
+       1.63,
+       4.5,
+       "#7f87a0",
+       "#636661"
+      ]
+     ],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "baselines of 'Opens after The Lantern Road II' and 'Heroes' differ by 6px",
+       "baselines of 'Joins after The Tithe Moors I' and 'Heroes' differ by 6px"
+      ],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 2,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "skill-hex": {
+     "landedOn": "talents",
+     "taps": [
+      19,
+      0,
+      0
+     ],
+     "textCount": 35,
+     "minText": "13.6 pt",
+     "contrast": [
+      35,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "baselines of 'Lv 20' and 'Lv 20' differ by 4px"
+      ],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 1,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "summon": {
+     "landedOn": "summon",
+     "taps": [
+      13,
+      0,
+      0
+     ],
+     "textCount": 23,
+     "minText": "18.2 pt",
+     "contrast": [
+      23,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [
+       "left edges of 'Standard' and 'Standard Summon' differ by 4px"
+      ],
+      "overlaps": [],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 1,
+      "overlaps": 0,
+      "duplicates": 0
+     },
+     "layoutExact": false
+    },
+    "caravan": {
+     "landedOn": "caravan",
+     "taps": [
+      10,
+      0,
+      0
+     ],
+     "textCount": 52,
+     "minText": "18.2 pt",
+     "contrast": [
+      37,
+      0,
+      4.82
+     ],
+     "lowContrast": [],
+     "safeIntrusions": 0,
+     "polishFails": {},
+     "layoutProblems": [],
+     "layoutChecks": {
+      "deadSpace": [],
+      "misaligned": [],
+      "overlaps": [
+       "'Next: Adventure shows each battle's foes' overlaps 'Campaign' by 190x38px",
+       "'Next: Adventure shows each battle's foes' overlaps 'Heroes' by 139x38px",
+       "'Next: Adventure shows each battle's foes' overlaps 'Summon' by 163x38px",
+       "'Next: Adventure shows each battle's foes' overlaps 'Shop' by 99x38px"
+      ],
+      "duplicates": []
+     },
+     "layoutCounts": {
+      "deadSpace": 0,
+      "misaligned": 0,
+      "overlaps": 4,
+      "duplicates": 0
+     },
+     "layoutExact": false
     }
    }
   }
@@ -1646,7 +5487,9 @@ window.UiAudit = {
     "GG-T1884"
    ],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -1660,7 +5503,9 @@ window.UiAudit = {
     "GG-T1856"
    ],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -1675,7 +5520,9 @@ window.UiAudit = {
     "GG-T1856"
    ],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -1687,7 +5534,9 @@ window.UiAudit = {
    ],
    "findings": [],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -1701,7 +5550,9 @@ window.UiAudit = {
     "GG-T1852"
    ],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -1713,7 +5564,9 @@ window.UiAudit = {
    ],
    "findings": [],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -1729,7 +5582,9 @@ window.UiAudit = {
     "GG-T1856"
    ],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -1746,6 +5601,18 @@ window.UiAudit = {
     "GG-T1848"
    ],
    "devices": [
+    "iphone17pro",
+    "pixel9",
+    "ipad"
+   ]
+  },
+  {
+   "name": "levelup",
+   "area": "hub",
+   "review": "not-reviewed",
+   "notes": [],
+   "findings": [],
+   "devices": [
     "iphone17pro"
    ]
   },
@@ -1760,7 +5627,9 @@ window.UiAudit = {
     "GG-T1853"
    ],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -1772,7 +5641,9 @@ window.UiAudit = {
     "GG-T1853"
    ],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -1786,7 +5657,9 @@ window.UiAudit = {
     "GG-T1852"
    ],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -1798,7 +5671,9 @@ window.UiAudit = {
    ],
    "findings": [],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -1810,7 +5685,9 @@ window.UiAudit = {
     "GG-T1851"
    ],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -1822,7 +5699,9 @@ window.UiAudit = {
     "GG-T1885"
    ],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -1844,13 +5723,35 @@ window.UiAudit = {
    ]
   },
   {
-   "name": "results-mid",
+   "name": "results-defeat",
    "area": "hub",
    "review": "not-reviewed",
    "notes": [],
    "findings": [],
    "devices": [
     "iphone17pro"
+   ]
+  },
+  {
+   "name": "results-drill",
+   "area": "hub",
+   "review": "not-reviewed",
+   "notes": [],
+   "findings": [],
+   "devices": [
+    "iphone17pro"
+   ]
+  },
+  {
+   "name": "results-mid",
+   "area": "hub",
+   "review": "not-reviewed",
+   "notes": [],
+   "findings": [],
+   "devices": [
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -1866,7 +5767,9 @@ window.UiAudit = {
     "GG-T1856"
    ],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -1880,7 +5783,9 @@ window.UiAudit = {
     "GG-T1856"
    ],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -1895,7 +5800,9 @@ window.UiAudit = {
     "GG-T1850"
    ],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -1911,7 +5818,9 @@ window.UiAudit = {
     "GG-T1856"
    ],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -1927,7 +5836,9 @@ window.UiAudit = {
     "GG-T1856"
    ],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -1945,7 +5856,9 @@ window.UiAudit = {
     "GG-T1876"
    ],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -1960,7 +5873,9 @@ window.UiAudit = {
     "GG-T1863"
    ],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -1976,7 +5891,9 @@ window.UiAudit = {
     "GG-T1883"
    ],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -1989,7 +5906,9 @@ window.UiAudit = {
     "GG-T1868"
    ],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -2004,7 +5923,9 @@ window.UiAudit = {
     "GG-T1871"
    ],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -2019,7 +5940,9 @@ window.UiAudit = {
     "GG-T1873"
    ],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -2035,7 +5958,9 @@ window.UiAudit = {
     "GG-T1876"
    ],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -2049,7 +5974,9 @@ window.UiAudit = {
     "GG-T1882"
    ],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -2062,7 +5989,9 @@ window.UiAudit = {
     "GG-T1857"
    ],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -2076,7 +6005,9 @@ window.UiAudit = {
     "GG-T1891"
    ],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -2091,7 +6022,9 @@ window.UiAudit = {
     "GG-T1862"
    ],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -2108,7 +6041,9 @@ window.UiAudit = {
     "GG-T1880"
    ],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -2121,7 +6056,9 @@ window.UiAudit = {
     "GG-T1875"
    ],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -2137,7 +6074,9 @@ window.UiAudit = {
     "GG-T1876"
    ],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -2151,7 +6090,9 @@ window.UiAudit = {
     "GG-T1867"
    ],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -2165,7 +6106,9 @@ window.UiAudit = {
     "GG-T1883"
    ],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -2181,7 +6124,9 @@ window.UiAudit = {
     "GG-T1876"
    ],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {
@@ -2195,7 +6140,9 @@ window.UiAudit = {
     "GG-T1878"
    ],
    "devices": [
-    "iphone17pro"
+    "iphone17pro",
+    "pixel9",
+    "ipad"
    ]
   },
   {

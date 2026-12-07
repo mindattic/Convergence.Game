@@ -15,7 +15,25 @@
   "r": 60
  },
  "screens": 41,
- "errors": {},
+ "errors": {
+  "merchant": "not captured",
+  "smith": "not captured",
+  "alchemy": "not captured",
+  "manasmith": "not captured",
+  "aetherist": "not captured",
+  "enchant": "not captured",
+  "components": "not captured",
+  "drill-picker": "not captured",
+  "codex": "not captured",
+  "results-defeat": "not captured",
+  "results-drill": "not captured",
+  "levelup": "not captured",
+  "overlay-dialogue": "not captured",
+  "overlay-coach": "not captured",
+  "overlay-inspect": "not captured",
+  "overlay-confirm": "not captured",
+  "overlay-toast": "not captured"
+ },
  "totals": {
   "overflow": 0,
   "clipped": 0,
@@ -27,6 +45,11 @@
   "targetsUnder44pt": 4,
   "contrastFails": 22,
   "contrastUnderCutout": 0,
+  "coveredText": 0,
+  "deadSpace": 0,
+  "misaligned": 29,
+  "layoutOverlap": 54,
+  "duplicates": 0,
   "screensWith": {
    "overflow": [],
    "clipped": [],
@@ -73,11 +96,55 @@
     "splash",
     "windows"
    ],
-   "contrastUnderCutout": []
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "deadSpace": [],
+   "misaligned": [
+    "abilities",
+    "alchemist",
+    "blacksmith",
+    "bounties",
+    "caravan",
+    "createprofile",
+    "crucible",
+    "equip",
+    "party",
+    "settings",
+    "shop",
+    "skill-hex",
+    "splash",
+    "status",
+    "summon",
+    "summon-history",
+    "talents",
+    "windows"
+   ],
+   "layoutOverlap": [
+    "abilities",
+    "alchemist",
+    "blacksmith",
+    "caravan",
+    "crucible",
+    "diamonds",
+    "enchantress",
+    "mercenaries",
+    "quests",
+    "results",
+    "settings",
+    "shop",
+    "status",
+    "windows"
+   ],
+   "duplicates": []
   }
  },
  "findings": {
   "title": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "title",
    "png": "docs/design/ui-audit/captures/iphone16e/title.png",
    "overflow": [],
@@ -91,11 +158,17 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 10,
    "minTextPt": 13.3,
    "layoutProblems": []
   },
   "hub": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "hub",
    "png": "docs/design/ui-audit/captures/iphone16e/hub.png",
    "overflow": [],
@@ -112,11 +185,17 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 39,
    "minTextPt": 12.3,
    "layoutProblems": []
   },
   "stages": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "stages",
    "png": "docs/design/ui-audit/captures/iphone16e/stages.png",
    "overflow": [],
@@ -130,11 +209,17 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 20,
    "minTextPt": 13.3,
    "layoutProblems": []
   },
   "items": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "items",
    "png": "docs/design/ui-audit/captures/iphone16e/items.png",
    "overflow": [],
@@ -156,11 +241,97 @@
    ],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 27,
    "minTextPt": 13.3,
    "layoutProblems": []
   },
   "status": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "Lv 20",
+     "b": "Lv 20",
+     "delta": 4,
+     "detail": "baselines of 'Lv 20' and 'Lv 20' differ by 4px"
+    },
+    {
+     "edge": "left",
+     "a": "TANK",
+     "b": "Taunts enemies onto itself and takes the\u2026",
+     "delta": 6,
+     "detail": "left edges of 'TANK' and 'Taunts enemies onto itself and takes the\u2026' differ by 6px"
+    },
+    {
+     "edge": "left",
+     "a": "Next: tier 1 at 10 Trust: +2% crit and +\u2026",
+     "b": "Home",
+     "delta": 10,
+     "detail": "left edges of 'Next: tier 1 at 10 Trust: +2% crit and +\u2026' and 'Home' differ by 10px"
+    },
+    {
+     "edge": "left",
+     "a": "Home",
+     "b": "No bonds yet. Heroes grow closer pinceri\u2026",
+     "delta": 10,
+     "detail": "left edges of 'Home' and 'No bonds yet. Heroes grow closer pinceri\u2026' differ by 10px"
+    }
+   ],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "Bonds",
+     "b": "Home",
+     "by": [
+      112,
+      57
+     ],
+     "detail": "'Bonds' overlaps 'Home' by 112x57px"
+    },
+    {
+     "kind": "text",
+     "a": "Bonds",
+     "b": "Campaign",
+     "by": [
+      195,
+      57
+     ],
+     "detail": "'Bonds' overlaps 'Campaign' by 195x57px"
+    },
+    {
+     "kind": "text",
+     "a": "Bonds",
+     "b": "Heroes",
+     "by": [
+      141,
+      59
+     ],
+     "detail": "'Bonds' overlaps 'Heroes' by 141x59px"
+    },
+    {
+     "kind": "text",
+     "a": "Bonds",
+     "b": "Summon",
+     "by": [
+      166,
+      57
+     ],
+     "detail": "'Bonds' overlaps 'Summon' by 166x57px"
+    },
+    {
+     "kind": "text",
+     "a": "Bonds",
+     "b": "Shop",
+     "by": [
+      100,
+      57
+     ],
+     "detail": "'Bonds' overlaps 'Shop' by 100x57px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "status",
    "png": "docs/design/ui-audit/captures/iphone16e/status.png",
    "overflow": [],
@@ -176,11 +347,25 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 83,
    "minTextPt": 13.3,
    "layoutProblems": []
   },
   "equip": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "Lv 20",
+     "b": "Lv 20",
+     "delta": 4,
+     "detail": "baselines of 'Lv 20' and 'Lv 20' differ by 4px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "equip",
    "png": "docs/design/ui-audit/captures/iphone16e/equip.png",
    "overflow": [],
@@ -205,11 +390,36 @@
    ],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 44,
    "minTextPt": 13.3,
    "layoutProblems": []
   },
   "abilities": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "Lv 20",
+     "b": "Lv 20",
+     "delta": 4,
+     "detail": "baselines of 'Lv 20' and 'Lv 20' differ by 4px"
+    }
+   ],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "Smite a foe with a judging blow that wei\u2026",
+     "b": "Home",
+     "by": [
+      52,
+      64
+     ],
+     "detail": "'Smite a foe with a judging blow that wei\u2026' overlaps 'Home' by 52x64px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "abilities",
    "png": "docs/design/ui-audit/captures/iphone16e/abilities.png",
    "overflow": [],
@@ -225,11 +435,25 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 79,
    "minTextPt": 13.3,
    "layoutProblems": []
   },
   "talents": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "Lv 20",
+     "b": "Lv 20",
+     "delta": 4,
+     "detail": "baselines of 'Lv 20' and 'Lv 20' differ by 4px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "talents",
    "png": "docs/design/ui-audit/captures/iphone16e/talents.png",
    "overflow": [],
@@ -243,11 +467,17 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 35,
    "minTextPt": 10.0,
    "layoutProblems": []
   },
   "respec": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "respec",
    "png": "docs/design/ui-audit/captures/iphone16e/respec.png",
    "overflow": [],
@@ -261,11 +491,25 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 59,
    "minTextPt": 13.3,
    "layoutProblems": []
   },
   "party": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "Status",
+     "b": "Party cohesion: every pair at tier 0 of \u2026",
+     "delta": 4,
+     "detail": "left edges of 'Status' and 'Party cohesion: every pair at tier 0 of \u2026' differ by 4px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "party",
    "png": "docs/design/ui-audit/captures/iphone16e/party.png",
    "overflow": [],
@@ -279,11 +523,108 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 69,
    "minTextPt": 13.3,
    "layoutProblems": []
   },
   "shop": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "Shop",
+     "b": "Copper Knuckles",
+     "delta": 8,
+     "detail": "baselines of 'Shop' and 'Copper Knuckles' differ by 8px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Shop",
+     "b": "80 G",
+     "delta": 8,
+     "detail": "baselines of 'Shop' and '80 G' differ by 8px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Home",
+     "b": "Copper Knuckles",
+     "delta": 7,
+     "detail": "baselines of 'Home' and 'Copper Knuckles' differ by 7px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Home",
+     "b": "80 G",
+     "delta": 7,
+     "detail": "baselines of 'Home' and '80 G' differ by 7px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Campaign",
+     "b": "80 G",
+     "delta": 7,
+     "detail": "baselines of 'Campaign' and '80 G' differ by 7px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Summon",
+     "b": "Copper Knuckles",
+     "delta": 7,
+     "detail": "baselines of 'Summon' and 'Copper Knuckles' differ by 7px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Summon",
+     "b": "80 G",
+     "delta": 7,
+     "detail": "baselines of 'Summon' and '80 G' differ by 7px"
+    }
+   ],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "Fits everyone, not an upgrade",
+     "b": "Select an item.",
+     "by": [
+      985,
+      43
+     ],
+     "detail": "'Fits everyone, not an upgrade' overlaps 'Select an item.' by 985x43px"
+    },
+    {
+     "kind": "text",
+     "a": "Copper Knuckles",
+     "b": "Campaign",
+     "by": [
+      195,
+      58
+     ],
+     "detail": "'Copper Knuckles' overlaps 'Campaign' by 195x58px"
+    },
+    {
+     "kind": "text",
+     "a": "Copper Knuckles",
+     "b": "Heroes",
+     "by": [
+      64,
+      58
+     ],
+     "detail": "'Copper Knuckles' overlaps 'Heroes' by 64x58px"
+    },
+    {
+     "kind": "text",
+     "a": "80 G",
+     "b": "Heroes",
+     "by": [
+      58,
+      58
+     ],
+     "detail": "'80 G' overlaps 'Heroes' by 58x58px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "shop",
    "png": "docs/design/ui-audit/captures/iphone16e/shop.png",
    "overflow": [],
@@ -309,11 +650,46 @@
     }
    ],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 60,
    "minTextPt": 13.3,
    "layoutProblems": []
   },
   "blacksmith": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "All gear sound (24 pieces at full durabi\u2026",
+     "b": "Upgrade",
+     "delta": 6,
+     "detail": "left edges of 'All gear sound (24 pieces at full durabi\u2026' and 'Upgrade' differ by 6px"
+    }
+   ],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "Upgrade",
+     "b": "Each repair lowers the piece's max durab\u2026",
+     "by": [
+      174,
+      22
+     ],
+     "detail": "'Upgrade' overlaps 'Each repair lowers the piece's max durab\u2026' by 174x22px"
+    },
+    {
+     "kind": "text",
+     "a": "Salvage",
+     "b": "Each repair lowers the piece's max durab\u2026",
+     "by": [
+      160,
+      22
+     ],
+     "detail": "'Salvage' overlaps 'Each repair lowers the piece's max durab\u2026' by 160x22px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "blacksmith",
    "png": "docs/design/ui-audit/captures/iphone16e/blacksmith.png",
    "overflow": [],
@@ -335,11 +711,66 @@
     }
    ],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 20,
    "minTextPt": 13.3,
    "layoutProblems": []
   },
   "alchemist": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "Summon",
+     "b": "Missing Oni Horn",
+     "delta": 4,
+     "detail": "left edges of 'Summon' and 'Missing Oni Horn' differ by 4px"
+    }
+   ],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "Mana Potion \u2014 Arcane Dust + Slime Gel",
+     "b": "Pick a recipe to see what it needs.",
+     "by": [
+      761,
+      82
+     ],
+     "detail": "'Mana Potion \u2014 Arcane Dust + Slime Gel' overlaps 'Pick a recipe to see what it needs.' by 761x82px"
+    },
+    {
+     "kind": "text",
+     "a": "15 G",
+     "b": "Pick a recipe to see what it needs.",
+     "by": [
+      97,
+      51
+     ],
+     "detail": "'15 G' overlaps 'Pick a recipe to see what it needs.' by 97x51px"
+    },
+    {
+     "kind": "text",
+     "a": "Missing Arcane Dust",
+     "b": "Summon",
+     "by": [
+      166,
+      10
+     ],
+     "detail": "'Missing Arcane Dust' overlaps 'Summon' by 166x10px"
+    },
+    {
+     "kind": "text",
+     "a": "Missing Arcane Dust",
+     "b": "Shop",
+     "by": [
+      79,
+      10
+     ],
+     "detail": "'Missing Arcane Dust' overlaps 'Shop' by 79x10px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "alchemist",
    "png": "docs/design/ui-audit/captures/iphone16e/alchemist.png",
    "overflow": [],
@@ -356,11 +787,108 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 37,
    "minTextPt": 13.3,
    "layoutProblems": []
   },
   "enchantress": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "Iron Helm",
+     "b": "Regeneration \u2014 Regenerate",
+     "by": [
+      657,
+      28
+     ],
+     "detail": "'Iron Helm' overlaps 'Regeneration \u2014 Regenerate' by 657x28px"
+    },
+    {
+     "kind": "text",
+     "a": "Barbarian",
+     "b": "Regeneration \u2014 Regenerate",
+     "by": [
+      201,
+      28
+     ],
+     "detail": "'Barbarian' overlaps 'Regeneration \u2014 Regenerate' by 201x28px"
+    },
+    {
+     "kind": "text",
+     "a": "Leather Leggings",
+     "b": "Needs",
+     "by": [
+      657,
+      10
+     ],
+     "detail": "'Leather Leggings' overlaps 'Needs' by 657x10px"
+    },
+    {
+     "kind": "text",
+     "a": "Leather Leggings",
+     "b": "\u2714 Arcane Dust \u00d71   (have 1)",
+     "by": [
+      657,
+      49
+     ],
+     "detail": "'Leather Leggings' overlaps '\u2714 Arcane Dust \u00d71   (have 1)' by 657x49px"
+    },
+    {
+     "kind": "text",
+     "a": "Barbarian",
+     "b": "Needs",
+     "by": [
+      201,
+      10
+     ],
+     "detail": "'Barbarian' overlaps 'Needs' by 201x10px"
+    },
+    {
+     "kind": "text",
+     "a": "Barbarian",
+     "b": "\u2714 Arcane Dust \u00d71   (have 1)",
+     "by": [
+      201,
+      49
+     ],
+     "detail": "'Barbarian' overlaps '\u2714 Arcane Dust \u00d71   (have 1)' by 201x49px"
+    },
+    {
+     "kind": "text",
+     "a": "Leather Gloves",
+     "b": "\u2714 0 G  (first rune free)",
+     "by": [
+      657,
+      62
+     ],
+     "detail": "'Leather Gloves' overlaps '\u2714 0 G  (first rune free)' by 657x62px"
+    },
+    {
+     "kind": "text",
+     "a": "Barbarian",
+     "b": "\u2714 0 G  (first rune free)",
+     "by": [
+      201,
+      62
+     ],
+     "detail": "'Barbarian' overlaps '\u2714 0 G  (first rune free)' by 201x62px"
+    },
+    {
+     "kind": "text",
+     "a": "Gutterscrap Stompers",
+     "b": "Enchant",
+     "by": [
+      137,
+      31
+     ],
+     "detail": "'Gutterscrap Stompers' overlaps 'Enchant' by 137x31px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "enchantress",
    "png": "docs/design/ui-audit/captures/iphone16e/enchantress.png",
    "overflow": [],
@@ -385,11 +913,17 @@
     }
    ],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 46,
    "minTextPt": 13.3,
    "layoutProblems": []
   },
   "talk": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "talk",
    "png": "docs/design/ui-audit/captures/iphone16e/talk.png",
    "overflow": [],
@@ -403,11 +937,25 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 29,
    "minTextPt": 13.3,
    "layoutProblems": []
   },
   "bounties": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "Ashpelt the Moonless",
+     "b": "Take",
+     "delta": 5,
+     "detail": "baselines of 'Ashpelt the Moonless' and 'Take' differ by 5px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "bounties",
    "png": "docs/design/ui-audit/captures/iphone16e/bounties.png",
    "overflow": [],
@@ -421,11 +969,50 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 29,
    "minTextPt": 13.0,
    "layoutProblems": []
   },
   "crucible": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "Foes",
+     "b": "Show names",
+     "delta": 10,
+     "detail": "left edges of 'Foes' and 'Show names' differ by 10px"
+    },
+    {
+     "edge": "left",
+     "a": "Show names",
+     "b": "Record",
+     "delta": 12,
+     "detail": "left edges of 'Show names' and 'Record' differ by 12px"
+    },
+    {
+     "edge": "left",
+     "a": "Lv 20",
+     "b": "Change team",
+     "delta": 12,
+     "detail": "left edges of 'Lv 20' and 'Change team' differ by 12px"
+    }
+   ],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "Costs 1 Rested: the energy for a run, up\u2026",
+     "b": "Enter the Crucible",
+     "by": [
+      381,
+      23
+     ],
+     "detail": "'Costs 1 Rested: the energy for a run, up\u2026' overlaps 'Enter the Crucible' by 381x23px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "crucible",
    "png": "docs/design/ui-audit/captures/iphone16e/crucible.png",
    "overflow": [],
@@ -454,11 +1041,17 @@
     }
    ],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 35,
    "minTextPt": 13.3,
    "layoutProblems": []
   },
   "bestiary": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "bestiary",
    "png": "docs/design/ui-audit/captures/iphone16e/bestiary.png",
    "overflow": [],
@@ -472,11 +1065,66 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 11,
    "minTextPt": 13.3,
    "layoutProblems": []
   },
   "settings": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "Home",
+     "b": "Display",
+     "delta": 12,
+     "detail": "left edges of 'Home' and 'Display' differ by 12px"
+    }
+   ],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "Effects",
+     "b": "Campaign",
+     "by": [
+      195,
+      45
+     ],
+     "detail": "'Effects' overlaps 'Campaign' by 195x45px"
+    },
+    {
+     "kind": "text",
+     "a": "Effects",
+     "b": "Heroes",
+     "by": [
+      141,
+      45
+     ],
+     "detail": "'Effects' overlaps 'Heroes' by 141x45px"
+    },
+    {
+     "kind": "text",
+     "a": "Effects",
+     "b": "Summon",
+     "by": [
+      166,
+      45
+     ],
+     "detail": "'Effects' overlaps 'Summon' by 166x45px"
+    },
+    {
+     "kind": "text",
+     "a": "100%",
+     "b": "Shop",
+     "by": [
+      79,
+      45
+     ],
+     "detail": "'100%' overlaps 'Shop' by 79x45px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "settings",
    "png": "docs/design/ui-audit/captures/iphone16e/settings.png",
    "overflow": [],
@@ -492,11 +1140,116 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 40,
    "minTextPt": 10.0,
    "layoutProblems": []
   },
   "windows": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "Items",
+     "b": "Manapunk",
+     "delta": 4,
+     "detail": "left edges of 'Items' and 'Manapunk' differ by 4px"
+    }
+   ],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "Starfield",
+     "b": "Delete",
+     "by": [
+      137,
+      14
+     ],
+     "detail": "'Starfield' overlaps 'Delete' by 137x14px"
+    },
+    {
+     "kind": "text",
+     "a": "Ink Wash",
+     "b": "Reset",
+     "by": [
+      78,
+      14
+     ],
+     "detail": "'Ink Wash' overlaps 'Reset' by 78x14px"
+    },
+    {
+     "kind": "text",
+     "a": "Steel",
+     "b": "Save",
+     "by": [
+      97,
+      14
+     ],
+     "detail": "'Steel' overlaps 'Save' by 97x14px"
+    },
+    {
+     "kind": "text",
+     "a": "Lacquer",
+     "b": "Home",
+     "by": [
+      91,
+      19
+     ],
+     "detail": "'Lacquer' overlaps 'Home' by 91x19px"
+    },
+    {
+     "kind": "text",
+     "a": "Lacquer",
+     "b": "Campaign",
+     "by": [
+      128,
+      19
+     ],
+     "detail": "'Lacquer' overlaps 'Campaign' by 128x19px"
+    },
+    {
+     "kind": "text",
+     "a": "Moss",
+     "b": "Campaign",
+     "by": [
+      23,
+      19
+     ],
+     "detail": "'Moss' overlaps 'Campaign' by 23x19px"
+    },
+    {
+     "kind": "text",
+     "a": "Moss",
+     "b": "Heroes",
+     "by": [
+      141,
+      19
+     ],
+     "detail": "'Moss' overlaps 'Heroes' by 141x19px"
+    },
+    {
+     "kind": "text",
+     "a": "Dusk",
+     "b": "Summon",
+     "by": [
+      133,
+      19
+     ],
+     "detail": "'Dusk' overlaps 'Summon' by 133x19px"
+    },
+    {
+     "kind": "text",
+     "a": "Dusk",
+     "b": "Shop",
+     "by": [
+      67,
+      19
+     ],
+     "detail": "'Dusk' overlaps 'Shop' by 67x19px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "windows",
    "png": "docs/design/ui-audit/captures/iphone16e/windows.png",
    "overflow": [],
@@ -522,11 +1275,17 @@
     }
    ],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 49,
    "minTextPt": 13.3,
    "layoutProblems": []
   },
   "credits": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "credits",
    "png": "docs/design/ui-audit/captures/iphone16e/credits.png",
    "overflow": [],
@@ -542,11 +1301,17 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 2,
    "minTextPt": 13.3,
    "layoutProblems": []
   },
   "newgame": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "newgame",
    "png": "docs/design/ui-audit/captures/iphone16e/newgame.png",
    "overflow": [],
@@ -560,11 +1325,17 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 7,
    "minTextPt": 13.3,
    "layoutProblems": []
   },
   "load": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "load",
    "png": "docs/design/ui-audit/captures/iphone16e/load.png",
    "overflow": [],
@@ -578,11 +1349,17 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 5,
    "minTextPt": 13.3,
    "layoutProblems": []
   },
   "profiles": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "profiles",
    "png": "docs/design/ui-audit/captures/iphone16e/profiles.png",
    "overflow": [],
@@ -604,11 +1381,17 @@
    ],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 8,
    "minTextPt": 13.3,
    "layoutProblems": []
   },
   "newprofile": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "profile-name",
    "png": "docs/design/ui-audit/captures/iphone16e/newprofile.png",
    "overflow": [],
@@ -630,11 +1413,25 @@
     }
    ],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 4,
    "minTextPt": 13.3,
    "layoutProblems": []
   },
   "createprofile": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "Step 1 of 3",
+     "b": "Who leads the crew?",
+     "delta": 9,
+     "detail": "left edges of 'Step 1 of 3' and 'Who leads the crew?' differ by 9px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "create-profile",
    "png": "docs/design/ui-audit/captures/iphone16e/createprofile.png",
    "overflow": [],
@@ -656,11 +1453,25 @@
     }
    ],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 5,
    "minTextPt": 13.3,
    "layoutProblems": []
   },
   "splash": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "Step 1 of 3",
+     "b": "Who leads the crew?",
+     "delta": 9,
+     "detail": "left edges of 'Step 1 of 3' and 'Who leads the crew?' differ by 9px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "create-profile",
    "png": "docs/design/ui-audit/captures/iphone16e/splash.png",
    "overflow": [],
@@ -682,11 +1493,38 @@
     }
    ],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 5,
    "minTextPt": 13.3,
    "layoutProblems": []
   },
   "diamonds": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "A flat rate: every pack is the same pric\u2026",
+     "b": "100 Mana Shards for 600 G",
+     "by": [
+      628,
+      45
+     ],
+     "detail": "'A flat rate: every pack is the same pric\u2026' overlaps '100 Mana Shards for 600 G' by 628x45px"
+    },
+    {
+     "kind": "text",
+     "a": "A flat rate: every pack is the same pric\u2026",
+     "b": "Exchange",
+     "by": [
+      193,
+      43
+     ],
+     "detail": "'A flat rate: every pack is the same pric\u2026' overlaps 'Exchange' by 193x43px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "diamonds",
    "png": "docs/design/ui-audit/captures/iphone16e/diamonds.png",
    "overflow": [],
@@ -700,11 +1538,28 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 37,
    "minTextPt": 12.3,
    "layoutProblems": []
   },
   "mercenaries": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "\"I hold a line. You pay me by the fight,\u2026",
+     "b": "Shop",
+     "by": [
+      83,
+      64
+     ],
+     "detail": "'\"I hold a line. You pay me by the fight,\u2026' overlaps 'Shop' by 83x64px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "mercenaries",
    "png": "docs/design/ui-audit/captures/iphone16e/mercenaries.png",
    "overflow": [],
@@ -730,11 +1585,25 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 63,
    "minTextPt": 13.3,
    "layoutProblems": []
   },
   "summon-history": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "No pulls yet. Each banner pull is kept h\u2026",
+     "b": "Summon",
+     "delta": 6,
+     "detail": "left edges of 'No pulls yet. Each banner pull is kept h\u2026' and 'Summon' differ by 6px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "summon-history",
    "png": "docs/design/ui-audit/captures/iphone16e/summon-history.png",
    "overflow": [],
@@ -748,11 +1617,58 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 12,
    "minTextPt": 13.3,
    "layoutProblems": []
   },
   "quests": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "Grown, Not Forged",
+     "b": "Campaign",
+     "by": [
+      195,
+      46
+     ],
+     "detail": "'Grown, Not Forged' overlaps 'Campaign' by 195x46px"
+    },
+    {
+     "kind": "text",
+     "a": "Grown, Not Forged",
+     "b": "Heroes",
+     "by": [
+      141,
+      46
+     ],
+     "detail": "'Grown, Not Forged' overlaps 'Heroes' by 141x46px"
+    },
+    {
+     "kind": "text",
+     "a": "Grown, Not Forged",
+     "b": "Summon",
+     "by": [
+      166,
+      46
+     ],
+     "detail": "'Grown, Not Forged' overlaps 'Summon' by 166x46px"
+    },
+    {
+     "kind": "text",
+     "a": "Grown, Not Forged",
+     "b": "Shop",
+     "by": [
+      83,
+      46
+     ],
+     "detail": "'Grown, Not Forged' overlaps 'Shop' by 83x46px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "quests",
    "png": "docs/design/ui-audit/captures/iphone16e/quests.png",
    "overflow": [],
@@ -770,11 +1686,17 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 29,
    "minTextPt": 13.3,
    "layoutProblems": []
   },
   "about": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "about",
    "png": "docs/design/ui-audit/captures/iphone16e/about.png",
    "overflow": [],
@@ -788,11 +1710,38 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 12,
    "minTextPt": 13.3,
    "layoutProblems": []
   },
   "results": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "Empty Bottle",
+     "b": "Continue",
+     "by": [
+      187,
+      33
+     ],
+     "detail": "'Empty Bottle' overlaps 'Continue' by 187x33px"
+    },
+    {
+     "kind": "text",
+     "a": "Empty Bottle",
+     "b": "Next battle",
+     "by": [
+      238,
+      33
+     ],
+     "detail": "'Empty Bottle' overlaps 'Next battle' by 238x33px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "postbattle",
    "png": "docs/design/ui-audit/captures/iphone16e/results.png",
    "overflow": [],
@@ -809,11 +1758,17 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 36,
    "minTextPt": 13.3,
    "layoutProblems": []
   },
   "results-mid": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "postbattle",
    "png": "docs/design/ui-audit/captures/iphone16e/results-mid.png",
    "overflow": [],
@@ -830,11 +1785,17 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 37,
    "minTextPt": 13.3,
    "layoutProblems": []
   },
   "battle": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "battle",
    "png": "docs/design/ui-audit/captures/iphone16e/battle.png",
    "overflow": [],
@@ -864,11 +1825,17 @@
     }
    ],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 17,
    "minTextPt": 13.3,
    "layoutProblems": []
   },
   "battle-boss": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "battle",
    "png": "docs/design/ui-audit/captures/iphone16e/battle-boss.png",
    "overflow": [],
@@ -912,11 +1879,17 @@
     }
    ],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 17,
    "minTextPt": 13.3,
    "layoutProblems": []
   },
   "overworld": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "hub",
    "png": "docs/design/ui-audit/captures/iphone16e/overworld.png",
    "overflow": [],
@@ -933,11 +1906,17 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 39,
    "minTextPt": 12.3,
    "layoutProblems": []
   },
   "camp": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "hub",
    "png": "docs/design/ui-audit/captures/iphone16e/camp.png",
    "overflow": [],
@@ -1023,11 +2002,25 @@
     }
    ],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 34,
    "minTextPt": 12.7,
    "layoutProblems": []
   },
   "skill-hex": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "Lv 20",
+     "b": "Lv 20",
+     "delta": 4,
+     "detail": "baselines of 'Lv 20' and 'Lv 20' differ by 4px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "talents",
    "png": "docs/design/ui-audit/captures/iphone16e/skill-hex.png",
    "overflow": [],
@@ -1041,11 +2034,25 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 35,
    "minTextPt": 10.0,
    "layoutProblems": []
   },
   "summon": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "Standard",
+     "b": "Standard Summon",
+     "delta": 4,
+     "detail": "left edges of 'Standard' and 'Standard Summon' differ by 4px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "summon",
    "png": "docs/design/ui-audit/captures/iphone16e/summon.png",
    "overflow": [],
@@ -1059,11 +2066,86 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 23,
    "minTextPt": 13.3,
    "layoutProblems": []
   },
   "caravan": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "Next: Expedition bonus +50%",
+     "b": "Home",
+     "delta": 9,
+     "detail": "baselines of 'Next: Expedition bonus +50%' and 'Home' differ by 9px"
+    }
+   ],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "Strongbox",
+     "b": "43 new Codex entries",
+     "by": [
+      746,
+      59
+     ],
+     "detail": "'Strongbox' overlaps '43 new Codex entries' by 746x59px"
+    },
+    {
+     "kind": "text",
+     "a": "Lv 1/2",
+     "b": "43 new Codex entries",
+     "by": [
+      95,
+      59
+     ],
+     "detail": "'Lv 1/2' overlaps '43 new Codex entries' by 95x59px"
+    },
+    {
+     "kind": "text",
+     "a": "Next: Expedition bonus +50%",
+     "b": "Campaign",
+     "by": [
+      195,
+      55
+     ],
+     "detail": "'Next: Expedition bonus +50%' overlaps 'Campaign' by 195x55px"
+    },
+    {
+     "kind": "text",
+     "a": "Next: Expedition bonus +50%",
+     "b": "Heroes",
+     "by": [
+      141,
+      55
+     ],
+     "detail": "'Next: Expedition bonus +50%' overlaps 'Heroes' by 141x55px"
+    },
+    {
+     "kind": "text",
+     "a": "Next: Expedition bonus +50%",
+     "b": "Summon",
+     "by": [
+      166,
+      55
+     ],
+     "detail": "'Next: Expedition bonus +50%' overlaps 'Summon' by 166x55px"
+    },
+    {
+     "kind": "text",
+     "a": "Next: Expedition bonus +50%",
+     "b": "Shop",
+     "by": [
+      83,
+      55
+     ],
+     "detail": "'Next: Expedition bonus +50%' overlaps 'Shop' by 83x55px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "caravan",
    "png": "docs/design/ui-audit/captures/iphone16e/caravan.png",
    "overflow": [],
@@ -1079,6 +2161,7 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 33,
    "minTextPt": 13.3,
    "layoutProblems": []

@@ -7,7 +7,10 @@ Reads docs/design/ui-audit/captures/<device>/facts.json (only the screens uiaudi
 findings.json: per screen the text that overflows or is cut off, elements clipped by a parent, overlaps, off-stage
 labels, text under the camera cutout, in the top inset or over the home indicator (on-screen text rects through the
 stage into device px, against tools/devices.json's cutout and safe area), tap targets under 44 pt, and contrast fails (samples
-under the cutout read the painted black, so they are counted apart). Prints the Markdown summary table for
+under the cutout read the painted black, so they are counted apart), and the layout checks of tools/uilayout.py (GG-T2414):
+deadSpace (a pane under 60% filled), misaligned (near-miss left edges or baselines), layoutOverlap (texts or panes
+over each other) and duplicates (one string shown twice), rerun here over facts.json, so a new rule reads old captures
+without a player. Prints the Markdown summary table for
 docs/design/ui-audit/BASELINE.md.
 """
 import json, os, sys
@@ -15,6 +18,7 @@ import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import devices
 import uiaudit
+import uilayout
 
 MIN_PT = 44.0
 SLACK = 8  # device px a text rect may graze an inset by (glyph boxes carry padding)
@@ -81,7 +85,10 @@ def screen_findings(device, f):
         if min(w, h) < MIN_PT:
             small.append({"target": u["target"], "pt": [w, h]})
 
-    return {"landedOn": f.get("landedOn"), "png": f["png"], "overflow": overflow, "clipped": clipped, "overlap": overlap,
+    lay = uilayout.check(f)
+    return {"deadSpace": lay["deadSpace"], "misaligned": lay["misaligned"], "layoutOverlap": lay["overlaps"],
+            "duplicates": lay["duplicates"], "layoutExact": lay["exact"], "landedOn": f.get("landedOn"),
+            "png": f["png"], "overflow": overflow, "clipped": clipped, "overlap": overlap,
             "offStage": offstage, "underCutout": under_cutout, "topInset": top_inset, "homeIndicator": home_indicator,
             "engineUnsafeArea": f["safeArea"]["intrusions"], "targetsUnder44pt": small, "contrastFails": contrast_fails,
             "contrastUnderCutout": contrast_cutout, "coveredText": covered_text, "contrastSamples": f["text"]["contrastSamples"],
@@ -89,7 +96,7 @@ def screen_findings(device, f):
 
 
 KEYS = ["overflow", "clipped", "overlap", "offStage", "underCutout", "topInset", "homeIndicator", "targetsUnder44pt",
-        "contrastFails", "contrastUnderCutout", "coveredText"]
+        "contrastFails", "contrastUnderCutout", "coveredText", "deadSpace", "misaligned", "layoutOverlap", "duplicates"]
 
 
 def build(device):

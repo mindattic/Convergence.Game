@@ -11,6 +11,8 @@ import re
 import subprocess
 import sys
 
+import uilayout
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 AUDIT = ROOT / "docs" / "design" / "ui-audit"
 CHECKLIST = ROOT / "docs" / "research" / "MobileGameAccessibility.md"
@@ -68,6 +70,7 @@ def ticket(tid):
 
 def facts(screen):
     tap, text = screen.get("tapTargets", {}), screen.get("text", {})
+    lay = uilayout.check(screen) if "text" in screen else None
     polish = screen.get("polish", {})
     fails = {r: c["failed"] for r, c in polish.get("counts", {}).items() if c.get("failed")}
     problems = [p if isinstance(p, str) else json.dumps(p, ensure_ascii=False)
@@ -85,6 +88,10 @@ def facts(screen):
         "safeIntrusions": len(screen.get("safeArea", {}).get("intrusions", [])),
         "polishFails": fails,
         "layoutProblems": problems[:6],
+        # GG-T2414: dead space, near-miss edges, overlap and duplicated strings (tools/uilayout.py), rerun over the facts
+        "layoutChecks": {k: [i["detail"] for i in lay[k]][:6] for k in uilayout.KINDS} if lay else None,
+        "layoutCounts": {k: len(lay[k]) for k in uilayout.KINDS} if lay else None,
+        "layoutExact": lay["exact"] if lay else None,
     }
 
 

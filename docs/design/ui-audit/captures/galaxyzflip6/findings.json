@@ -15,7 +15,25 @@
   "r": 25
  },
  "screens": 41,
- "errors": {},
+ "errors": {
+  "merchant": "not captured",
+  "smith": "not captured",
+  "alchemy": "not captured",
+  "manasmith": "not captured",
+  "aetherist": "not captured",
+  "enchant": "not captured",
+  "components": "not captured",
+  "drill-picker": "not captured",
+  "codex": "not captured",
+  "results-defeat": "not captured",
+  "results-drill": "not captured",
+  "levelup": "not captured",
+  "overlay-dialogue": "not captured",
+  "overlay-coach": "not captured",
+  "overlay-inspect": "not captured",
+  "overlay-confirm": "not captured",
+  "overlay-toast": "not captured"
+ },
  "totals": {
   "overflow": 0,
   "clipped": 0,
@@ -27,6 +45,11 @@
   "targetsUnder44pt": 4,
   "contrastFails": 18,
   "contrastUnderCutout": 0,
+  "coveredText": 0,
+  "deadSpace": 0,
+  "misaligned": 45,
+  "layoutOverlap": 65,
+  "duplicates": 2,
   "screensWith": {
    "overflow": [],
    "clipped": [],
@@ -64,11 +87,54 @@
     "summon",
     "windows"
    ],
-   "contrastUnderCutout": []
+   "contrastUnderCutout": [],
+   "coveredText": [],
+   "deadSpace": [],
+   "misaligned": [
+    "abilities",
+    "alchemist",
+    "battle",
+    "battle-boss",
+    "bounties",
+    "diamonds",
+    "enchantress",
+    "equip",
+    "mercenaries",
+    "party",
+    "shop",
+    "skill-hex",
+    "status",
+    "summon",
+    "talents",
+    "windows"
+   ],
+   "layoutOverlap": [
+    "abilities",
+    "alchemist",
+    "bestiary",
+    "blacksmith",
+    "caravan",
+    "crucible",
+    "enchantress",
+    "mercenaries",
+    "settings",
+    "shop",
+    "status",
+    "windows"
+   ],
+   "duplicates": [
+    "battle",
+    "battle-boss"
+   ]
   }
  },
  "findings": {
   "title": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "title",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/title.png",
    "overflow": [],
@@ -82,11 +148,17 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 10,
    "minTextPt": null,
    "layoutProblems": []
   },
   "hub": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "hub",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/hub.png",
    "overflow": [],
@@ -108,11 +180,17 @@
    ],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 41,
    "minTextPt": null,
    "layoutProblems": []
   },
   "stages": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "stages",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/stages.png",
    "overflow": [],
@@ -126,11 +204,17 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 20,
    "minTextPt": null,
    "layoutProblems": []
   },
   "items": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "items",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/items.png",
    "overflow": [],
@@ -144,11 +228,140 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 27,
    "minTextPt": null,
    "layoutProblems": []
   },
   "status": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "Lv 20",
+     "b": "Lv 20",
+     "delta": 5,
+     "detail": "baselines of 'Lv 20' and 'Lv 20' differ by 5px"
+    },
+    {
+     "edge": "left",
+     "a": "TANK",
+     "b": "Taunts enemies onto itself and takes the\u2026",
+     "delta": 6,
+     "detail": "left edges of 'TANK' and 'Taunts enemies onto itself and takes the\u2026' differ by 6px"
+    },
+    {
+     "edge": "left",
+     "a": "Taunts enemies onto itself and takes the\u2026",
+     "b": "As",
+     "delta": 3,
+     "detail": "left edges of 'Taunts enemies onto itself and takes the\u2026' and 'As' differ by 3px"
+    }
+   ],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "Head",
+     "b": "Home",
+     "by": [
+      107,
+      10
+     ],
+     "detail": "'Head' overlaps 'Home' by 107x10px"
+    },
+    {
+     "kind": "text",
+     "a": "Iron Helm  (100/100)",
+     "b": "Journey",
+     "by": [
+      149,
+      10
+     ],
+     "detail": "'Iron Helm  (100/100)' overlaps 'Journey' by 149x10px"
+    },
+    {
+     "kind": "text",
+     "a": "Iron Helm  (100/100)",
+     "b": "Heroes",
+     "by": [
+      135,
+      12
+     ],
+     "detail": "'Iron Helm  (100/100)' overlaps 'Heroes' by 135x12px"
+    },
+    {
+     "kind": "text",
+     "a": "Iron Helm  (100/100)",
+     "b": "Recruit",
+     "by": [
+      146,
+      10
+     ],
+     "detail": "'Iron Helm  (100/100)' overlaps 'Recruit' by 146x10px"
+    },
+    {
+     "kind": "text",
+     "a": "Iron Helm  (100/100)",
+     "b": "Shop",
+     "by": [
+      94,
+      10
+     ],
+     "detail": "'Iron Helm  (100/100)' overlaps 'Shop' by 94x10px"
+    },
+    {
+     "kind": "text",
+     "a": "Torso",
+     "b": "Home",
+     "by": [
+      107,
+      20
+     ],
+     "detail": "'Torso' overlaps 'Home' by 107x20px"
+    },
+    {
+     "kind": "text",
+     "a": "Chain Mail  (180/180)",
+     "b": "Journey",
+     "by": [
+      149,
+      20
+     ],
+     "detail": "'Chain Mail  (180/180)' overlaps 'Journey' by 149x20px"
+    },
+    {
+     "kind": "text",
+     "a": "Chain Mail  (180/180)",
+     "b": "Heroes",
+     "by": [
+      135,
+      20
+     ],
+     "detail": "'Chain Mail  (180/180)' overlaps 'Heroes' by 135x20px"
+    },
+    {
+     "kind": "text",
+     "a": "Chain Mail  (180/180)",
+     "b": "Recruit",
+     "by": [
+      146,
+      20
+     ],
+     "detail": "'Chain Mail  (180/180)' overlaps 'Recruit' by 146x20px"
+    },
+    {
+     "kind": "text",
+     "a": "Chain Mail  (180/180)",
+     "b": "Shop",
+     "by": [
+      94,
+      20
+     ],
+     "detail": "'Chain Mail  (180/180)' overlaps 'Shop' by 94x20px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "status",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/status.png",
    "overflow": [],
@@ -167,11 +380,60 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 92,
    "minTextPt": null,
    "layoutProblems": []
   },
   "equip": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "Lv 20",
+     "b": "Lv 20",
+     "delta": 5,
+     "detail": "baselines of 'Lv 20' and 'Lv 20' differ by 5px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Head",
+     "b": "Weapon",
+     "delta": 4,
+     "detail": "baselines of 'Head' and 'Weapon' differ by 4px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Torso",
+     "b": "Weapon",
+     "delta": 4,
+     "detail": "baselines of 'Torso' and 'Weapon' differ by 4px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Legs",
+     "b": "Weapon",
+     "delta": 4,
+     "detail": "baselines of 'Legs' and 'Weapon' differ by 4px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Iron Helm",
+     "b": "Hunter's Bow",
+     "delta": 3,
+     "detail": "baselines of 'Iron Helm' and 'Hunter's Bow' differ by 3px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Chain Mail",
+     "b": "Hunter's Bow",
+     "delta": 3,
+     "detail": "baselines of 'Chain Mail' and 'Hunter's Bow' differ by 3px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "equip",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/equip.png",
    "overflow": [],
@@ -185,11 +447,66 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 61,
    "minTextPt": null,
    "layoutProblems": []
   },
   "abilities": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "Lv 20",
+     "b": "Lv 20",
+     "delta": 5,
+     "detail": "baselines of 'Lv 20' and 'Lv 20' differ by 5px"
+    }
+   ],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "and",
+     "b": "Home",
+     "by": [
+      48,
+      28
+     ],
+     "detail": "'and' overlaps 'Home' by 48x28px"
+    },
+    {
+     "kind": "text",
+     "a": "shields",
+     "b": "Journey",
+     "by": [
+      68,
+      28
+     ],
+     "detail": "'shields' overlaps 'Journey' by 68x28px"
+    },
+    {
+     "kind": "text",
+     "a": "them",
+     "b": "Journey",
+     "by": [
+      77,
+      28
+     ],
+     "detail": "'them' overlaps 'Journey' by 77x28px"
+    },
+    {
+     "kind": "text",
+     "a": "Ward",
+     "b": "Heroes",
+     "by": [
+      59,
+      30
+     ],
+     "detail": "'Ward' overlaps 'Heroes' by 59x30px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "abilities",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/abilities.png",
    "overflow": [],
@@ -214,11 +531,25 @@
     }
    ],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 106,
    "minTextPt": null,
    "layoutProblems": []
   },
   "talents": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "Lv 20",
+     "b": "Lv 20",
+     "delta": 5,
+     "detail": "baselines of 'Lv 20' and 'Lv 20' differ by 5px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "talents",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/talents.png",
    "overflow": [],
@@ -232,11 +563,17 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 35,
    "minTextPt": null,
    "layoutProblems": []
   },
   "respec": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "respec",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/respec.png",
    "overflow": [],
@@ -250,11 +587,25 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 59,
    "minTextPt": null,
    "layoutProblems": []
   },
   "party": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "Status",
+     "b": "Active party 4/6",
+     "delta": 6,
+     "detail": "left edges of 'Status' and 'Active party 4/6' differ by 6px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "party",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/party.png",
    "overflow": [],
@@ -268,11 +619,116 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 68,
    "minTextPt": null,
    "layoutProblems": []
   },
   "shop": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "Buy",
+     "b": "Pay: 0 G",
+     "delta": 3,
+     "detail": "baselines of 'Buy' and 'Pay: 0 G' differ by 3px"
+    }
+   ],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "Copper Knuckles",
+     "b": "Select an item.",
+     "by": [
+      375,
+      37
+     ],
+     "detail": "'Copper Knuckles' overlaps 'Select an item.' by 375x37px"
+    },
+    {
+     "kind": "text",
+     "a": "80 G",
+     "b": "Select an item.",
+     "by": [
+      92,
+      37
+     ],
+     "detail": "'80 G' overlaps 'Select an item.' by 92x37px"
+    },
+    {
+     "kind": "text",
+     "a": "Farmer's Sickle",
+     "b": "Pay: 0 G",
+     "by": [
+      375,
+      15
+     ],
+     "detail": "'Farmer's Sickle' overlaps 'Pay: 0 G' by 375x15px"
+    },
+    {
+     "kind": "text",
+     "a": "80 G",
+     "b": "Pay: 0 G",
+     "by": [
+      92,
+      15
+     ],
+     "detail": "'80 G' overlaps 'Pay: 0 G' by 92x15px"
+    },
+    {
+     "kind": "text",
+     "a": "Fits everyone, not an upgrade",
+     "b": "Home",
+     "by": [
+      48,
+      28
+     ],
+     "detail": "'Fits everyone, not an upgrade' overlaps 'Home' by 48x28px"
+    },
+    {
+     "kind": "text",
+     "a": "Fits everyone, not an upgrade",
+     "b": "Journey",
+     "by": [
+      155,
+      28
+     ],
+     "detail": "'Fits everyone, not an upgrade' overlaps 'Journey' by 155x28px"
+    },
+    {
+     "kind": "text",
+     "a": "Fits everyone, not an upgrade",
+     "b": "Heroes",
+     "by": [
+      135,
+      28
+     ],
+     "detail": "'Fits everyone, not an upgrade' overlaps 'Heroes' by 135x28px"
+    },
+    {
+     "kind": "text",
+     "a": "Fits everyone, not an upgrade",
+     "b": "Recruit",
+     "by": [
+      146,
+      28
+     ],
+     "detail": "'Fits everyone, not an upgrade' overlaps 'Recruit' by 146x28px"
+    },
+    {
+     "kind": "text",
+     "a": "Fits everyone, not an upgrade",
+     "b": "Shop",
+     "by": [
+      96,
+      30
+     ],
+     "detail": "'Fits everyone, not an upgrade' overlaps 'Shop' by 96x30px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "shop",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/shop.png",
    "overflow": [],
@@ -300,11 +756,38 @@
     }
    ],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 71,
    "minTextPt": null,
    "layoutProblems": []
   },
   "blacksmith": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "Upgrade",
+     "b": "Each repair lowers the piece's max durab\u2026",
+     "by": [
+      168,
+      22
+     ],
+     "detail": "'Upgrade' overlaps 'Each repair lowers the piece's max durab\u2026' by 168x22px"
+    },
+    {
+     "kind": "text",
+     "a": "Salvage",
+     "b": "Each repair lowers the piece's max durab\u2026",
+     "by": [
+      153,
+      22
+     ],
+     "detail": "'Salvage' overlaps 'Each repair lowers the piece's max durab\u2026' by 153x22px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "blacksmith",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/blacksmith.png",
    "overflow": [],
@@ -326,11 +809,104 @@
     }
    ],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 20,
    "minTextPt": null,
    "layoutProblems": []
   },
   "alchemist": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "\ud83d\udd12 Journeyman",
+     "b": "Home",
+     "delta": 8,
+     "detail": "baselines of '\ud83d\udd12 Journeyman' and 'Home' differ by 8px"
+    },
+    {
+     "edge": "baseline",
+     "a": "\ud83d\udd12 Journeyman",
+     "b": "Journey",
+     "delta": 9,
+     "detail": "baselines of '\ud83d\udd12 Journeyman' and 'Journey' differ by 9px"
+    },
+    {
+     "edge": "baseline",
+     "a": "\ud83d\udd12 Journeyman",
+     "b": "Heroes",
+     "delta": 9,
+     "detail": "baselines of '\ud83d\udd12 Journeyman' and 'Heroes' differ by 9px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Hi-Potion",
+     "b": "Home",
+     "delta": 8,
+     "detail": "baselines of 'Hi-Potion' and 'Home' differ by 8px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Hi-Potion",
+     "b": "Shop",
+     "delta": 8,
+     "detail": "baselines of 'Hi-Potion' and 'Shop' differ by 8px"
+    }
+   ],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "Ether",
+     "b": "Pick a recipe to see what it needs.",
+     "by": [
+      618,
+      51
+     ],
+     "detail": "'Ether' overlaps 'Pick a recipe to see what it needs.' by 618x51px"
+    },
+    {
+     "kind": "text",
+     "a": "\ud83d\udd12 Journeyman",
+     "b": "Pick a recipe to see what it needs.",
+     "by": [
+      268,
+      55
+     ],
+     "detail": "'\ud83d\udd12 Journeyman' overlaps 'Pick a recipe to see what it needs.' by 268x55px"
+    },
+    {
+     "kind": "text",
+     "a": "Hi-Potion",
+     "b": "Recruit",
+     "by": [
+      49,
+      46
+     ],
+     "detail": "'Hi-Potion' overlaps 'Recruit' by 49x46px"
+    },
+    {
+     "kind": "text",
+     "a": "\ud83d\udd12 Journeyman",
+     "b": "Recruit",
+     "by": [
+      78,
+      46
+     ],
+     "detail": "'\ud83d\udd12 Journeyman' overlaps 'Recruit' by 78x46px"
+    },
+    {
+     "kind": "text",
+     "a": "\ud83d\udd12 Journeyman",
+     "b": "Shop",
+     "by": [
+      76,
+      46
+     ],
+     "detail": "'\ud83d\udd12 Journeyman' overlaps 'Shop' by 76x46px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "alchemist",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/alchemist.png",
    "overflow": [],
@@ -344,11 +920,256 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 43,
    "minTextPt": null,
    "layoutProblems": []
   },
   "enchantress": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "Armor",
+     "b": "Worn armor",
+     "delta": 4,
+     "detail": "left edges of 'Armor' and 'Worn armor' differ by 4px"
+    },
+    {
+     "edge": "left",
+     "a": "Leather Gloves",
+     "b": "Poison Ward",
+     "delta": 9,
+     "detail": "left edges of 'Leather Gloves' and 'Poison Ward' differ by 9px"
+    },
+    {
+     "edge": "left",
+     "a": "Poison Ward",
+     "b": "Gutterscrap Stompers",
+     "delta": 3,
+     "detail": "left edges of 'Poison Ward' and 'Gutterscrap Stompers' differ by 3px"
+    },
+    {
+     "edge": "left",
+     "a": "Gutterscrap Stompers",
+     "b": "Thorns",
+     "delta": 3,
+     "detail": "left edges of 'Gutterscrap Stompers' and 'Thorns' differ by 3px"
+    },
+    {
+     "edge": "left",
+     "a": "Thorns",
+     "b": "Iron Helm",
+     "delta": 9,
+     "detail": "left edges of 'Thorns' and 'Iron Helm' differ by 9px"
+    },
+    {
+     "edge": "left",
+     "a": "Iron Helm",
+     "b": "Steadfast",
+     "delta": 9,
+     "detail": "left edges of 'Iron Helm' and 'Steadfast' differ by 9px"
+    },
+    {
+     "edge": "left",
+     "a": "Steadfast",
+     "b": "Chain Mail",
+     "delta": 9,
+     "detail": "left edges of 'Steadfast' and 'Chain Mail' differ by 9px"
+    },
+    {
+     "edge": "left",
+     "a": "Chain Mail",
+     "b": "Riposte",
+     "delta": 9,
+     "detail": "left edges of 'Chain Mail' and 'Riposte' differ by 9px"
+    },
+    {
+     "edge": "left",
+     "a": "Riposte",
+     "b": "Leather Leggings",
+     "delta": 9,
+     "detail": "left edges of 'Riposte' and 'Leather Leggings' differ by 9px"
+    },
+    {
+     "edge": "left",
+     "a": "Leather Leggings",
+     "b": "Mana Siphon",
+     "delta": 9,
+     "detail": "left edges of 'Leather Leggings' and 'Mana Siphon' differ by 9px"
+    },
+    {
+     "edge": "left",
+     "a": "Mana Siphon",
+     "b": "Leather Gloves",
+     "delta": 9,
+     "detail": "left edges of 'Mana Siphon' and 'Leather Gloves' differ by 9px"
+    }
+   ],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "Chain Mail",
+     "b": "Knight's Gutterscrap Stompers",
+     "by": [
+      653,
+      17
+     ],
+     "detail": "'Chain Mail' overlaps 'Knight's Gutterscrap Stompers' by 653x17px"
+    },
+    {
+     "kind": "text",
+     "a": "Chain Mail",
+     "b": "No enchant yet",
+     "by": [
+      653,
+      41
+     ],
+     "detail": "'Chain Mail' overlaps 'No enchant yet' by 653x41px"
+    },
+    {
+     "kind": "text",
+     "a": "Knight",
+     "b": "Close",
+     "by": [
+      109,
+      52
+     ],
+     "detail": "'Knight' overlaps 'Close' by 109x52px"
+    },
+    {
+     "kind": "text",
+     "a": "Leather Leggings",
+     "b": "Need materials",
+     "by": [
+      723,
+      19
+     ],
+     "detail": "'Leather Leggings' overlaps 'Need materials' by 723x19px"
+    },
+    {
+     "kind": "text",
+     "a": "Knight",
+     "b": "Need materials",
+     "by": [
+      131,
+      19
+     ],
+     "detail": "'Knight' overlaps 'Need materials' by 131x19px"
+    },
+    {
+     "kind": "text",
+     "a": "Gutterscrap Stompers",
+     "b": "Regeneration \u2014 Regenerate",
+     "by": [
+      661,
+      15
+     ],
+     "detail": "'Gutterscrap Stompers' overlaps 'Regeneration \u2014 Regenerate' by 661x15px"
+    },
+    {
+     "kind": "text",
+     "a": "Gutterscrap Stompers",
+     "b": "Recovers 6% of its HP at the end of each\u2026",
+     "by": [
+      661,
+      43
+     ],
+     "detail": "'Gutterscrap Stompers' overlaps 'Recovers 6% of its HP at the end of each\u2026' by 661x43px"
+    },
+    {
+     "kind": "text",
+     "a": "Barbarian",
+     "b": "Regeneration \u2014 Regenerate",
+     "by": [
+      192,
+      15
+     ],
+     "detail": "'Barbarian' overlaps 'Regeneration \u2014 Regenerate' by 192x15px"
+    },
+    {
+     "kind": "text",
+     "a": "Barbarian",
+     "b": "Recovers 6% of its HP at the end of each\u2026",
+     "by": [
+      192,
+      43
+     ],
+     "detail": "'Barbarian' overlaps 'Recovers 6% of its HP at the end of each\u2026' by 192x43px"
+    },
+    {
+     "kind": "text",
+     "a": "Iron Helm",
+     "b": "Needs",
+     "by": [
+      738,
+      15
+     ],
+     "detail": "'Iron Helm' overlaps 'Needs' by 738x15px"
+    },
+    {
+     "kind": "text",
+     "a": "Iron Helm",
+     "b": "\u2714 Arcane Dust \u00d71   (have 1)",
+     "by": [
+      738,
+      41
+     ],
+     "detail": "'Iron Helm' overlaps '\u2714 Arcane Dust \u00d71   (have 1)' by 738x41px"
+    },
+    {
+     "kind": "text",
+     "a": "Cleric",
+     "b": "Needs",
+     "by": [
+      116,
+      15
+     ],
+     "detail": "'Cleric' overlaps 'Needs' by 116x15px"
+    },
+    {
+     "kind": "text",
+     "a": "Cleric",
+     "b": "\u2714 Arcane Dust \u00d71   (have 1)",
+     "by": [
+      116,
+      41
+     ],
+     "detail": "'Cleric' overlaps '\u2714 Arcane Dust \u00d71   (have 1)' by 116x41px"
+    },
+    {
+     "kind": "text",
+     "a": "Chain Mail",
+     "b": "\u2714 0 G  (first rune free)",
+     "by": [
+      738,
+      50
+     ],
+     "detail": "'Chain Mail' overlaps '\u2714 0 G  (first rune free)' by 738x50px"
+    },
+    {
+     "kind": "text",
+     "a": "Cleric",
+     "b": "\u2714 0 G  (first rune free)",
+     "by": [
+      116,
+      50
+     ],
+     "detail": "'Cleric' overlaps '\u2714 0 G  (first rune free)' by 116x50px"
+    },
+    {
+     "kind": "text",
+     "a": "Leather Leggings",
+     "b": "Enchant",
+     "by": [
+      147,
+      17
+     ],
+     "detail": "'Leather Leggings' overlaps 'Enchant' by 147x17px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "enchantress",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/enchantress.png",
    "overflow": [],
@@ -381,11 +1202,17 @@
     }
    ],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 68,
    "minTextPt": null,
    "layoutProblems": []
   },
   "talk": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "talk",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/talk.png",
    "overflow": [],
@@ -399,11 +1226,25 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 29,
    "minTextPt": null,
    "layoutProblems": []
   },
   "bounties": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "Ashpelt the Moonless",
+     "b": "Take",
+     "delta": 2,
+     "detail": "baselines of 'Ashpelt the Moonless' and 'Take' differ by 2px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "bounties",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/bounties.png",
    "overflow": [],
@@ -417,11 +1258,28 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 29,
    "minTextPt": null,
    "layoutProblems": []
   },
   "crucible": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "Costs 1 Rested: the energy for a run, up\u2026",
+     "b": "Enter the Crucible",
+     "by": [
+      367,
+      22
+     ],
+     "detail": "'Costs 1 Rested: the energy for a run, up\u2026' overlaps 'Enter the Crucible' by 367x22px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "crucible",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/crucible.png",
    "overflow": [],
@@ -450,11 +1308,28 @@
     }
    ],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 35,
    "minTextPt": null,
    "layoutProblems": []
   },
   "bestiary": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "The Shardfall \u00b7 20/20 met",
+     "b": "Tap a creature.",
+     "by": [
+      1050,
+      31
+     ],
+     "detail": "'The Shardfall \u00b7 20/20 met' overlaps 'Tap a creature.' by 1050x31px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "bestiary",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/bestiary.png",
    "overflow": [],
@@ -468,11 +1343,58 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 14,
    "minTextPt": null,
    "layoutProblems": []
   },
   "settings": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "Music volume",
+     "b": "Journey",
+     "by": [
+      155,
+      17
+     ],
+     "detail": "'Music volume' overlaps 'Journey' by 155x17px"
+    },
+    {
+     "kind": "text",
+     "a": "Music volume",
+     "b": "Heroes",
+     "by": [
+      135,
+      17
+     ],
+     "detail": "'Music volume' overlaps 'Heroes' by 135x17px"
+    },
+    {
+     "kind": "text",
+     "a": "Music volume",
+     "b": "Recruit",
+     "by": [
+      146,
+      17
+     ],
+     "detail": "'Music volume' overlaps 'Recruit' by 146x17px"
+    },
+    {
+     "kind": "text",
+     "a": "60%",
+     "b": "Shop",
+     "by": [
+      70,
+      17
+     ],
+     "detail": "'60%' overlaps 'Shop' by 70x17px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "settings",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/settings.png",
    "overflow": [],
@@ -486,11 +1408,152 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 44,
    "minTextPt": null,
    "layoutProblems": []
   },
   "windows": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "Items",
+     "b": "Manapunk",
+     "delta": 6,
+     "detail": "left edges of 'Items' and 'Manapunk' differ by 6px"
+    },
+    {
+     "edge": "left",
+     "a": "Presets",
+     "b": "Presets",
+     "delta": 4,
+     "detail": "left edges of 'Presets' and 'Presets' differ by 4px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Journey",
+     "b": "Aurora",
+     "delta": 12,
+     "detail": "baselines of 'Journey' and 'Aurora' differ by 12px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Heroes",
+     "b": "Carbon",
+     "delta": 12,
+     "detail": "baselines of 'Heroes' and 'Carbon' differ by 12px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Heroes",
+     "b": "Aurora",
+     "delta": 12,
+     "detail": "baselines of 'Heroes' and 'Aurora' differ by 12px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Recruit",
+     "b": "Carbon",
+     "delta": 12,
+     "detail": "baselines of 'Recruit' and 'Carbon' differ by 12px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Recruit",
+     "b": "Linen",
+     "delta": 12,
+     "detail": "baselines of 'Recruit' and 'Linen' differ by 12px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Shop",
+     "b": "Carbon",
+     "delta": 12,
+     "detail": "baselines of 'Shop' and 'Carbon' differ by 12px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Shop",
+     "b": "Linen",
+     "delta": 12,
+     "detail": "baselines of 'Shop' and 'Linen' differ by 12px"
+    }
+   ],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "Mono",
+     "b": "Delete",
+     "by": [
+      131,
+      34
+     ],
+     "detail": "'Mono' overlaps 'Delete' by 131x34px"
+    },
+    {
+     "kind": "text",
+     "a": "Sunset",
+     "b": "Reset",
+     "by": [
+      77,
+      34
+     ],
+     "detail": "'Sunset' overlaps 'Reset' by 77x34px"
+    },
+    {
+     "kind": "text",
+     "a": "Terminal",
+     "b": "Save",
+     "by": [
+      92,
+      34
+     ],
+     "detail": "'Terminal' overlaps 'Save' by 92x34px"
+    },
+    {
+     "kind": "text",
+     "a": "Carbon",
+     "b": "Home",
+     "by": [
+      87,
+      44
+     ],
+     "detail": "'Carbon' overlaps 'Home' by 87x44px"
+    },
+    {
+     "kind": "text",
+     "a": "Carbon",
+     "b": "Journey",
+     "by": [
+      107,
+      44
+     ],
+     "detail": "'Carbon' overlaps 'Journey' by 107x44px"
+    },
+    {
+     "kind": "text",
+     "a": "Aurora",
+     "b": "Recruit",
+     "by": [
+      119,
+      44
+     ],
+     "detail": "'Aurora' overlaps 'Recruit' by 119x44px"
+    },
+    {
+     "kind": "text",
+     "a": "Aurora",
+     "b": "Shop",
+     "by": [
+      64,
+      44
+     ],
+     "detail": "'Aurora' overlaps 'Shop' by 64x44px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "windows",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/windows.png",
    "overflow": [],
@@ -523,11 +1586,17 @@
     }
    ],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 55,
    "minTextPt": null,
    "layoutProblems": []
   },
   "credits": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "credits",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/credits.png",
    "overflow": [],
@@ -543,11 +1612,17 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 2,
    "minTextPt": null,
    "layoutProblems": []
   },
   "newgame": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "newgame",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/newgame.png",
    "overflow": [],
@@ -561,11 +1636,17 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 7,
    "minTextPt": null,
    "layoutProblems": []
   },
   "load": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "load",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/load.png",
    "overflow": [],
@@ -579,11 +1660,17 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 5,
    "minTextPt": null,
    "layoutProblems": []
   },
   "profiles": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "profiles",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/profiles.png",
    "overflow": [],
@@ -605,11 +1692,17 @@
    ],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 8,
    "minTextPt": null,
    "layoutProblems": []
   },
   "newprofile": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "profile-name",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/newprofile.png",
    "overflow": [],
@@ -631,11 +1724,17 @@
     }
    ],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 4,
    "minTextPt": null,
    "layoutProblems": []
   },
   "createprofile": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "create-profile",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/createprofile.png",
    "overflow": [],
@@ -649,11 +1748,17 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 6,
    "minTextPt": null,
    "layoutProblems": []
   },
   "splash": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "create-profile",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/splash.png",
    "overflow": [],
@@ -667,11 +1772,25 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 6,
    "minTextPt": null,
    "layoutProblems": []
   },
   "diamonds": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "Exchange",
+     "b": "100 Mana Shards for 600 G",
+     "delta": 3,
+     "detail": "baselines of 'Exchange' and '100 Mana Shards for 600 G' differ by 3px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "diamonds",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/diamonds.png",
    "overflow": [],
@@ -685,11 +1804,76 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 37,
    "minTextPt": null,
    "layoutProblems": []
   },
   "mercenaries": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "Summon",
+     "b": "Swords for hire, paid upfront for a set \u2026",
+     "delta": 6,
+     "detail": "left edges of 'Summon' and 'Swords for hire, paid upfront for a set \u2026' differ by 6px"
+    }
+   ],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "3 battles 180 G",
+     "b": "Journey",
+     "by": [
+      155,
+      33
+     ],
+     "detail": "'3 battles 180 G' overlaps 'Journey' by 155x33px"
+    },
+    {
+     "kind": "text",
+     "a": "5 battles 270 G",
+     "b": "Heroes",
+     "by": [
+      135,
+      33
+     ],
+     "detail": "'5 battles 270 G' overlaps 'Heroes' by 135x33px"
+    },
+    {
+     "kind": "text",
+     "a": "5 battles 270 G",
+     "b": "Recruit",
+     "by": [
+      20,
+      35
+     ],
+     "detail": "'5 battles 270 G' overlaps 'Recruit' by 20x35px"
+    },
+    {
+     "kind": "text",
+     "a": "10 battles 480 G",
+     "b": "Recruit",
+     "by": [
+      104,
+      35
+     ],
+     "detail": "'10 battles 480 G' overlaps 'Recruit' by 104x35px"
+    },
+    {
+     "kind": "text",
+     "a": "10 battles 480 G",
+     "b": "Shop",
+     "by": [
+      61,
+      33
+     ],
+     "detail": "'10 battles 480 G' overlaps 'Shop' by 61x33px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "mercenaries",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/mercenaries.png",
    "overflow": [],
@@ -703,11 +1887,17 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 69,
    "minTextPt": null,
    "layoutProblems": []
   },
   "summon-history": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "summon-history",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/summon-history.png",
    "overflow": [],
@@ -721,11 +1911,17 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 12,
    "minTextPt": null,
    "layoutProblems": []
   },
   "quests": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "quests",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/quests.png",
    "overflow": [],
@@ -741,11 +1937,17 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 31,
    "minTextPt": null,
    "layoutProblems": []
   },
   "about": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "about",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/about.png",
    "overflow": [],
@@ -759,11 +1961,17 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 12,
    "minTextPt": null,
    "layoutProblems": []
   },
   "results": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "postbattle",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/results.png",
    "overflow": [],
@@ -777,11 +1985,17 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 39,
    "minTextPt": null,
    "layoutProblems": []
   },
   "results-mid": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "postbattle",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/results-mid.png",
    "overflow": [],
@@ -795,11 +2009,45 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 45,
    "minTextPt": null,
    "layoutProblems": []
   },
   "battle": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "The Arkgrave I",
+     "b": "YOUR TURN",
+     "delta": 7,
+     "detail": "left edges of 'The Arkgrave I' and 'YOUR TURN' differ by 7px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [
+    {
+     "text": "Skill \u00b7 recharge 3 turns",
+     "count": 2,
+     "rects": [
+      [
+       258.0,
+       2277.0,
+       445.0,
+       65.0
+      ],
+      [
+       474.0,
+       2698.0,
+       445.0,
+       65.0
+      ]
+     ],
+     "detail": "'Skill \u00b7 recharge 3 turns' is shown 2 times"
+    }
+   ],
+   "panesMeasured": false,
    "landedOn": "battle",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/battle.png",
    "overflow": [],
@@ -815,11 +2063,45 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 49,
    "minTextPt": null,
    "layoutProblems": []
   },
   "battle-boss": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "The Captain",
+     "b": "Wave 1/1",
+     "delta": 9,
+     "detail": "baselines of 'The Captain' and 'Wave 1/1' differ by 9px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [
+    {
+     "text": "Skill \u00b7 recharge 3 turns",
+     "count": 2,
+     "rects": [
+      [
+       258.0,
+       2277.0,
+       445.0,
+       65.0
+      ],
+      [
+       474.0,
+       2698.0,
+       445.0,
+       65.0
+      ]
+     ],
+     "detail": "'Skill \u00b7 recharge 3 turns' is shown 2 times"
+    }
+   ],
+   "panesMeasured": false,
    "landedOn": "battle",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/battle-boss.png",
    "overflow": [],
@@ -864,11 +2146,17 @@
     }
    ],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 50,
    "minTextPt": null,
    "layoutProblems": []
   },
   "overworld": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "hub",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/overworld.png",
    "overflow": [],
@@ -890,11 +2178,17 @@
    ],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 41,
    "minTextPt": null,
    "layoutProblems": []
   },
   "camp": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "hub",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/camp.png",
    "overflow": [],
@@ -937,11 +2231,25 @@
     }
    ],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 33,
    "minTextPt": null,
    "layoutProblems": []
   },
   "skill-hex": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "Lv 20",
+     "b": "Lv 20",
+     "delta": 5,
+     "detail": "baselines of 'Lv 20' and 'Lv 20' differ by 5px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "talents",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/skill-hex.png",
    "overflow": [],
@@ -955,11 +2263,25 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 35,
    "minTextPt": null,
    "layoutProblems": []
   },
   "summon": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "Standard",
+     "b": "Standard Summon",
+     "delta": 6,
+     "detail": "left edges of 'Standard' and 'Standard Summon' differ by 6px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "summon",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/summon.png",
    "overflow": [],
@@ -981,11 +2303,28 @@
     }
    ],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 24,
    "minTextPt": null,
    "layoutProblems": []
   },
   "caravan": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "300 G",
+     "b": "Journey",
+     "by": [
+      120,
+      24
+     ],
+     "detail": "'300 G' overlaps 'Journey' by 120x24px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "caravan",
    "png": "docs/design/ui-audit/captures/galaxyzflip6/caravan.png",
    "overflow": [],
@@ -1001,6 +2340,7 @@
    "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
+   "coveredText": [],
    "contrastSamples": 36,
    "minTextPt": null,
    "layoutProblems": []

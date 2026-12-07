@@ -3,7 +3,7 @@
  "device": "galaxys25",
  "name": "Galaxy S25",
  "shape": "galaxy-fhd",
- "captured": "2026-11-28T08:30:09",
+ "captured": "2026-12-01T16:01:04",
  "frame": {
   "type": "punch",
   "corner": 90,
@@ -16,6 +16,12 @@
  },
  "screens": 44,
  "errors": {
+  "merchant": "not captured",
+  "smith": "not captured",
+  "alchemy": "not captured",
+  "manasmith": "not captured",
+  "aetherist": "not captured",
+  "enchant": "not captured",
   "components": "not captured",
   "drill-picker": "not captured",
   "codex": "not captured",
@@ -33,10 +39,14 @@
   "underCutout": 0,
   "topInset": 0,
   "homeIndicator": 51,
-  "targetsUnder44pt": 6,
-  "contrastFails": 25,
+  "targetsUnder44pt": 4,
+  "contrastFails": 24,
   "contrastUnderCutout": 0,
   "coveredText": 0,
+  "deadSpace": 0,
+  "misaligned": 32,
+  "layoutOverlap": 60,
+  "duplicates": 0,
   "screensWith": {
    "overflow": [],
    "clipped": [],
@@ -59,9 +69,7 @@
    "targetsUnder44pt": [
     "enchantress",
     "items",
-    "overworld",
-    "profiles",
-    "title"
+    "overworld"
    ],
    "contrastFails": [
     "battle",
@@ -70,18 +78,55 @@
     "crucible",
     "enchantress",
     "levelup",
-    "newprofile",
     "settings",
     "shop",
     "summon",
     "windows"
    ],
    "contrastUnderCutout": [],
-   "coveredText": []
+   "coveredText": [],
+   "deadSpace": [],
+   "misaligned": [
+    "abilities",
+    "battle-boss",
+    "crucible",
+    "diamonds",
+    "enchantress",
+    "equip",
+    "levelup",
+    "mercenaries",
+    "newprofile",
+    "party",
+    "settings",
+    "shop",
+    "skill-hex",
+    "status",
+    "summon",
+    "talents",
+    "windows"
+   ],
+   "layoutOverlap": [
+    "abilities",
+    "alchemist",
+    "blacksmith",
+    "caravan",
+    "crucible",
+    "diamonds",
+    "enchantress",
+    "quests",
+    "shop",
+    "windows"
+   ],
+   "duplicates": []
   }
  },
  "findings": {
   "title": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "title",
    "png": "docs/design/ui-audit/captures/galaxys25/title.png",
    "overflow": [],
@@ -92,23 +137,20 @@
    "topInset": [],
    "homeIndicator": [],
    "engineUnsafeArea": [],
-   "targetsUnder44pt": [
-    {
-     "target": "Start Campaign",
-     "pt": [
-      283.1,
-      40.0
-     ]
-    }
-   ],
+   "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
    "coveredText": [],
-   "contrastSamples": 10,
+   "contrastSamples": 11,
    "minTextPt": null,
    "layoutProblems": []
   },
   "hub": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "hub",
    "png": "docs/design/ui-audit/captures/galaxys25/hub.png",
    "overflow": [],
@@ -128,6 +170,11 @@
    "layoutProblems": []
   },
   "stages": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "stages",
    "png": "docs/design/ui-audit/captures/galaxys25/stages.png",
    "overflow": [],
@@ -147,6 +194,11 @@
    "layoutProblems": []
   },
   "items": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "items",
    "png": "docs/design/ui-audit/captures/galaxys25/items.png",
    "overflow": [],
@@ -174,6 +226,33 @@
    "layoutProblems": []
   },
   "status": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "Lv 20",
+     "b": "Lv 20",
+     "delta": 4,
+     "detail": "baselines of 'Lv 20' and 'Lv 20' differ by 4px"
+    },
+    {
+     "edge": "left",
+     "a": "TANK",
+     "b": "Taunts enemies onto itself and takes the\u2026",
+     "delta": 6,
+     "detail": "left edges of 'TANK' and 'Taunts enemies onto itself and takes the\u2026' differ by 6px"
+    },
+    {
+     "edge": "left",
+     "a": "Bonds",
+     "b": "Home",
+     "delta": 12,
+     "detail": "left edges of 'Bonds' and 'Home' differ by 12px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "status",
    "png": "docs/design/ui-audit/captures/galaxys25/status.png",
    "overflow": [],
@@ -195,6 +274,61 @@
    "layoutProblems": []
   },
   "equip": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "Lv 20",
+     "b": "Lv 20",
+     "delta": 4,
+     "detail": "baselines of 'Lv 20' and 'Lv 20' differ by 4px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Head",
+     "b": "Weapon",
+     "delta": 4,
+     "detail": "baselines of 'Head' and 'Weapon' differ by 4px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Torso",
+     "b": "Weapon",
+     "delta": 4,
+     "detail": "baselines of 'Torso' and 'Weapon' differ by 4px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Legs",
+     "b": "Weapon",
+     "delta": 4,
+     "detail": "baselines of 'Legs' and 'Weapon' differ by 4px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Iron Helm",
+     "b": "Hunter's Bow",
+     "delta": 3,
+     "detail": "baselines of 'Iron Helm' and 'Hunter's Bow' differ by 3px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Chain Mail",
+     "b": "Hunter's Bow",
+     "delta": 3,
+     "detail": "baselines of 'Chain Mail' and 'Hunter's Bow' differ by 3px"
+    },
+    {
+     "edge": "left",
+     "a": "Best gear on",
+     "b": "STR",
+     "delta": 11,
+     "detail": "left edges of 'Best gear on' and 'STR' differ by 11px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "equip",
    "png": "docs/design/ui-audit/captures/galaxys25/equip.png",
    "overflow": [],
@@ -214,6 +348,70 @@
    "layoutProblems": []
   },
   "abilities": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "Lv 20",
+     "b": "Lv 20",
+     "delta": 4,
+     "detail": "baselines of 'Lv 20' and 'Lv 20' differ by 4px"
+    }
+   ],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "Smite a foe with a judging blow that wei\u2026",
+     "b": "Home",
+     "by": [
+      52,
+      42
+     ],
+     "detail": "'Smite a foe with a judging blow that wei\u2026' overlaps 'Home' by 52x42px"
+    },
+    {
+     "kind": "text",
+     "a": "Smite a foe with a judging blow that wei\u2026",
+     "b": "Journey",
+     "by": [
+      163,
+      42
+     ],
+     "detail": "'Smite a foe with a judging blow that wei\u2026' overlaps 'Journey' by 163x42px"
+    },
+    {
+     "kind": "text",
+     "a": "Smite a foe with a judging blow that wei\u2026",
+     "b": "Heroes",
+     "by": [
+      141,
+      44
+     ],
+     "detail": "'Smite a foe with a judging blow that wei\u2026' overlaps 'Heroes' by 141x44px"
+    },
+    {
+     "kind": "text",
+     "a": "Smite a foe with a judging blow that wei\u2026",
+     "b": "Recruit",
+     "by": [
+      151,
+      42
+     ],
+     "detail": "'Smite a foe with a judging blow that wei\u2026' overlaps 'Recruit' by 151x42px"
+    },
+    {
+     "kind": "text",
+     "a": "Smite a foe with a judging blow that wei\u2026",
+     "b": "Shop",
+     "by": [
+      101,
+      42
+     ],
+     "detail": "'Smite a foe with a judging blow that wei\u2026' overlaps 'Shop' by 101x42px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "abilities",
    "png": "docs/design/ui-audit/captures/galaxys25/abilities.png",
    "overflow": [],
@@ -236,6 +434,19 @@
    "layoutProblems": []
   },
   "talents": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "Lv 20",
+     "b": "Lv 20",
+     "delta": 4,
+     "detail": "baselines of 'Lv 20' and 'Lv 20' differ by 4px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "talents",
    "png": "docs/design/ui-audit/captures/galaxys25/talents.png",
    "overflow": [],
@@ -255,6 +466,11 @@
    "layoutProblems": []
   },
   "respec": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "respec",
    "png": "docs/design/ui-audit/captures/galaxys25/respec.png",
    "overflow": [],
@@ -274,6 +490,19 @@
    "layoutProblems": []
   },
   "party": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "Status",
+     "b": "Active party 4/6",
+     "delta": 4,
+     "detail": "left edges of 'Status' and 'Active party 4/6' differ by 4px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "party",
    "png": "docs/design/ui-audit/captures/galaxys25/party.png",
    "overflow": [],
@@ -293,6 +522,50 @@
    "layoutProblems": []
   },
   "shop": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "Buy",
+     "b": "Pay: 0 G",
+     "delta": 4,
+     "detail": "baselines of 'Buy' and 'Pay: 0 G' differ by 4px"
+    }
+   ],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "Tallow Lantern",
+     "b": "Select an item.",
+     "by": [
+      370,
+      51
+     ],
+     "detail": "'Tallow Lantern' overlaps 'Select an item.' by 370x51px"
+    },
+    {
+     "kind": "text",
+     "a": "75 G",
+     "b": "Select an item.",
+     "by": [
+      97,
+      51
+     ],
+     "detail": "'75 G' overlaps 'Select an item.' by 97x51px"
+    },
+    {
+     "kind": "text",
+     "a": "Fits everyone, not an upgrade",
+     "b": "Pay: 0 G",
+     "by": [
+      734,
+      60
+     ],
+     "detail": "'Fits everyone, not an upgrade' overlaps 'Pay: 0 G' by 734x60px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "shop",
    "png": "docs/design/ui-audit/captures/galaxys25/shop.png",
    "overflow": [],
@@ -322,6 +595,32 @@
    "layoutProblems": []
   },
   "blacksmith": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "Upgrade",
+     "b": "Each repair lowers the piece's max durab\u2026",
+     "by": [
+      174,
+      21
+     ],
+     "detail": "'Upgrade' overlaps 'Each repair lowers the piece's max durab\u2026' by 174x21px"
+    },
+    {
+     "kind": "text",
+     "a": "Salvage",
+     "b": "Each repair lowers the piece's max durab\u2026",
+     "by": [
+      161,
+      21
+     ],
+     "detail": "'Salvage' overlaps 'Each repair lowers the piece's max durab\u2026' by 161x21px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "blacksmith",
    "png": "docs/design/ui-audit/captures/galaxys25/blacksmith.png",
    "overflow": [],
@@ -349,6 +648,52 @@
    "layoutProblems": []
   },
   "alchemist": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "Mana Potion \u2014 Arcane Dust + Slime Gel",
+     "b": "Pick a recipe to see what it needs.",
+     "by": [
+      792,
+      12
+     ],
+     "detail": "'Mana Potion \u2014 Arcane Dust + Slime Gel' overlaps 'Pick a recipe to see what it needs.' by 792x12px"
+    },
+    {
+     "kind": "text",
+     "a": "15 G",
+     "b": "Pick a recipe to see what it needs.",
+     "by": [
+      97,
+      12
+     ],
+     "detail": "'15 G' overlaps 'Pick a recipe to see what it needs.' by 97x12px"
+    },
+    {
+     "kind": "text",
+     "a": "Missing Oni Horn",
+     "b": "Recruit",
+     "by": [
+      151,
+      15
+     ],
+     "detail": "'Missing Oni Horn' overlaps 'Recruit' by 151x15px"
+    },
+    {
+     "kind": "text",
+     "a": "Missing Oni Horn",
+     "b": "Shop",
+     "by": [
+      80,
+      15
+     ],
+     "detail": "'Missing Oni Horn' overlaps 'Shop' by 80x15px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "alchemist",
    "png": "docs/design/ui-audit/captures/galaxys25/alchemist.png",
    "overflow": [],
@@ -371,6 +716,365 @@
    "layoutProblems": []
   },
   "enchantress": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "Knight's Gutterscrap Stompers",
+     "b": "Knight",
+     "delta": 4,
+     "detail": "baselines of 'Knight's Gutterscrap Stompers' and 'Knight' differ by 4px"
+    },
+    {
+     "edge": "left",
+     "a": "Leather Leggings",
+     "b": "Poison Ward",
+     "delta": 8,
+     "detail": "left edges of 'Leather Leggings' and 'Poison Ward' differ by 8px"
+    },
+    {
+     "edge": "left",
+     "a": "Leather Gloves",
+     "b": "Thorns",
+     "delta": 8,
+     "detail": "left edges of 'Leather Gloves' and 'Thorns' differ by 8px"
+    },
+    {
+     "edge": "left",
+     "a": "Iron Helm",
+     "b": "Riposte",
+     "delta": 8,
+     "detail": "left edges of 'Iron Helm' and 'Riposte' differ by 8px"
+    },
+    {
+     "edge": "left",
+     "a": "Chain Mail",
+     "b": "Mana Siphon",
+     "delta": 8,
+     "detail": "left edges of 'Chain Mail' and 'Mana Siphon' differ by 8px"
+    },
+    {
+     "edge": "baseline",
+     "a": "Cleric",
+     "b": "Enchant",
+     "delta": 6,
+     "detail": "baselines of 'Cleric' and 'Enchant' differ by 6px"
+    }
+   ],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "Iron Helm",
+     "b": "Knight's Gutterscrap Stompers",
+     "by": [
+      656,
+      62
+     ],
+     "detail": "'Iron Helm' overlaps 'Knight's Gutterscrap Stompers' by 656x62px"
+    },
+    {
+     "kind": "text",
+     "a": "Knight",
+     "b": "Close",
+     "by": [
+      114,
+      35
+     ],
+     "detail": "'Knight' overlaps 'Close' by 114x35px"
+    },
+    {
+     "kind": "text",
+     "a": "Chain Mail",
+     "b": "Need materials",
+     "by": [
+      719,
+      50
+     ],
+     "detail": "'Chain Mail' overlaps 'Need materials' by 719x50px"
+    },
+    {
+     "kind": "text",
+     "a": "Knight",
+     "b": "Need materials",
+     "by": [
+      138,
+      50
+     ],
+     "detail": "'Knight' overlaps 'Need materials' by 138x50px"
+    },
+    {
+     "kind": "text",
+     "a": "Leather Leggings",
+     "b": "Regeneration",
+     "by": [
+      705,
+      12
+     ],
+     "detail": "'Leather Leggings' overlaps 'Regeneration' by 705x12px"
+    },
+    {
+     "kind": "text",
+     "a": "Knight",
+     "b": "Regeneration",
+     "by": [
+      32,
+      12
+     ],
+     "detail": "'Knight' overlaps 'Regeneration' by 32x12px"
+    },
+    {
+     "kind": "text",
+     "a": "Knight",
+     "b": "0 G",
+     "by": [
+      71,
+      12
+     ],
+     "detail": "'Knight' overlaps '0 G' by 71x12px"
+    },
+    {
+     "kind": "text",
+     "a": "Leather Gloves",
+     "b": "Poison Ward",
+     "by": [
+      711,
+      10
+     ],
+     "detail": "'Leather Gloves' overlaps 'Poison Ward' by 711x10px"
+    },
+    {
+     "kind": "text",
+     "a": "Knight",
+     "b": "Poison Ward",
+     "by": [
+      37,
+      10
+     ],
+     "detail": "'Knight' overlaps 'Poison Ward' by 37x10px"
+    },
+    {
+     "kind": "text",
+     "a": "Knight",
+     "b": "0 G",
+     "by": [
+      72,
+      10
+     ],
+     "detail": "'Knight' overlaps '0 G' by 72x10px"
+    },
+    {
+     "kind": "text",
+     "a": "Iron Helm",
+     "b": "Steadfast",
+     "by": [
+      647,
+      11
+     ],
+     "detail": "'Iron Helm' overlaps 'Steadfast' by 647x11px"
+    },
+    {
+     "kind": "text",
+     "a": "Barbarian",
+     "b": "Steadfast",
+     "by": [
+      101,
+      11
+     ],
+     "detail": "'Barbarian' overlaps 'Steadfast' by 101x11px"
+    },
+    {
+     "kind": "text",
+     "a": "Barbarian",
+     "b": "0 G",
+     "by": [
+      72,
+      11
+     ],
+     "detail": "'Barbarian' overlaps '0 G' by 72x11px"
+    },
+    {
+     "kind": "text",
+     "a": "Chain Mail",
+     "b": "Riposte",
+     "by": [
+      647,
+      9
+     ],
+     "detail": "'Chain Mail' overlaps 'Riposte' by 647x9px"
+    },
+    {
+     "kind": "text",
+     "a": "Barbarian",
+     "b": "Master",
+     "by": [
+      145,
+      9
+     ],
+     "detail": "'Barbarian' overlaps 'Master' by 145x9px"
+    },
+    {
+     "kind": "text",
+     "a": "Leather Leggings",
+     "b": "Mana Siphon",
+     "by": [
+      647,
+      10
+     ],
+     "detail": "'Leather Leggings' overlaps 'Mana Siphon' by 647x10px"
+    },
+    {
+     "kind": "text",
+     "a": "Leather Leggings",
+     "b": "Recovers 6% of its HP at the end of each\u2026",
+     "by": [
+      655,
+      54
+     ],
+     "detail": "'Leather Leggings' overlaps 'Recovers 6% of its HP at the end of each\u2026' by 655x54px"
+    },
+    {
+     "kind": "text",
+     "a": "Barbarian",
+     "b": "Master",
+     "by": [
+      145,
+      10
+     ],
+     "detail": "'Barbarian' overlaps 'Master' by 145x10px"
+    },
+    {
+     "kind": "text",
+     "a": "Barbarian",
+     "b": "Recovers 6% of its HP at the end of each\u2026",
+     "by": [
+      201,
+      54
+     ],
+     "detail": "'Barbarian' overlaps 'Recovers 6% of its HP at the end of each\u2026' by 201x54px"
+    },
+    {
+     "kind": "text",
+     "a": "Gutterscrap Stompers",
+     "b": "Frog Gland \u00d72   (have 0)",
+     "by": [
+      655,
+      57
+     ],
+     "detail": "'Gutterscrap Stompers' overlaps 'Frog Gland \u00d72   (have 0)' by 655x57px"
+    },
+    {
+     "kind": "text",
+     "a": "Barbarian",
+     "b": "Frog Gland \u00d72   (have 0)",
+     "by": [
+      201,
+      57
+     ],
+     "detail": "'Barbarian' overlaps 'Frog Gland \u00d72   (have 0)' by 201x57px"
+    },
+    {
+     "kind": "text",
+     "a": "Iron Helm",
+     "b": "Into the Knight's Gutterscrap Stompers",
+     "by": [
+      736,
+      45
+     ],
+     "detail": "'Iron Helm' overlaps 'Into the Knight's Gutterscrap Stompers' by 736x45px"
+    },
+    {
+     "kind": "text",
+     "a": "Iron Helm",
+     "b": "Enchant",
+     "by": [
+      153,
+      60
+     ],
+     "detail": "'Iron Helm' overlaps 'Enchant' by 153x60px"
+    },
+    {
+     "kind": "text",
+     "a": "Cleric",
+     "b": "Into the Knight's Gutterscrap Stompers",
+     "by": [
+      120,
+      45
+     ],
+     "detail": "'Cleric' overlaps 'Into the Knight's Gutterscrap Stompers' by 120x45px"
+    },
+    {
+     "kind": "text",
+     "a": "Chain Mail",
+     "b": "Journey",
+     "by": [
+      163,
+      42
+     ],
+     "detail": "'Chain Mail' overlaps 'Journey' by 163x42px"
+    },
+    {
+     "kind": "text",
+     "a": "Chain Mail",
+     "b": "Heroes",
+     "by": [
+      141,
+      42
+     ],
+     "detail": "'Chain Mail' overlaps 'Heroes' by 141x42px"
+    },
+    {
+     "kind": "text",
+     "a": "Chain Mail",
+     "b": "Recruit",
+     "by": [
+      151,
+      42
+     ],
+     "detail": "'Chain Mail' overlaps 'Recruit' by 151x42px"
+    },
+    {
+     "kind": "text",
+     "a": "Cleric",
+     "b": "Shop",
+     "by": [
+      80,
+      42
+     ],
+     "detail": "'Cleric' overlaps 'Shop' by 80x42px"
+    },
+    {
+     "kind": "text",
+     "a": "Mana Siphon",
+     "b": "Regeneration \u2014 Regenerate",
+     "by": [
+      655,
+      62
+     ],
+     "detail": "'Mana Siphon' overlaps 'Regeneration \u2014 Regenerate' by 655x62px"
+    },
+    {
+     "kind": "text",
+     "a": "Master",
+     "b": "Regeneration \u2014 Regenerate",
+     "by": [
+      145,
+      62
+     ],
+     "detail": "'Master' overlaps 'Regeneration \u2014 Regenerate' by 145x62px"
+    },
+    {
+     "kind": "text",
+     "a": "Into the Knight's Gutterscrap Stompers",
+     "b": "Enchant",
+     "by": [
+      170,
+      39
+     ],
+     "detail": "'Into the Knight's Gutterscrap Stompers' overlaps 'Enchant' by 170x39px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "enchantress",
    "png": "docs/design/ui-audit/captures/galaxys25/enchantress.png",
    "overflow": [],
@@ -413,6 +1117,11 @@
    "layoutProblems": []
   },
   "talk": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "talk",
    "png": "docs/design/ui-audit/captures/galaxys25/talk.png",
    "overflow": [],
@@ -432,6 +1141,11 @@
    "layoutProblems": []
   },
   "bounties": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "bounties",
    "png": "docs/design/ui-audit/captures/galaxys25/bounties.png",
    "overflow": [],
@@ -451,6 +1165,37 @@
    "layoutProblems": []
   },
   "crucible": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "Foes",
+     "b": "Show names",
+     "delta": 10,
+     "detail": "left edges of 'Foes' and 'Show names' differ by 10px"
+    },
+    {
+     "edge": "left",
+     "a": "Show names",
+     "b": "Record",
+     "delta": 12,
+     "detail": "left edges of 'Show names' and 'Record' differ by 12px"
+    }
+   ],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "Costs 1 Rested: the energy for a run, up\u2026",
+     "b": "Enter the Crucible",
+     "by": [
+      382,
+      23
+     ],
+     "detail": "'Costs 1 Rested: the energy for a run, up\u2026' overlaps 'Enter the Crucible' by 382x23px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "crucible",
    "png": "docs/design/ui-audit/captures/galaxys25/crucible.png",
    "overflow": [],
@@ -485,6 +1230,11 @@
    "layoutProblems": []
   },
   "bestiary": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "bestiary",
    "png": "docs/design/ui-audit/captures/galaxys25/bestiary.png",
    "overflow": [],
@@ -504,6 +1254,19 @@
    "layoutProblems": []
   },
   "settings": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "Home",
+     "b": "Sound",
+     "delta": 12,
+     "detail": "left edges of 'Home' and 'Sound' differ by 12px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "settings",
    "png": "docs/design/ui-audit/captures/galaxys25/settings.png",
    "overflow": [],
@@ -533,6 +1296,100 @@
    "layoutProblems": []
   },
   "windows": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "Items",
+     "b": "Manapunk",
+     "delta": 4,
+     "detail": "left edges of 'Items' and 'Manapunk' differ by 4px"
+    }
+   ],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "Starfield",
+     "b": "Delete",
+     "by": [
+      138,
+      52
+     ],
+     "detail": "'Starfield' overlaps 'Delete' by 138x52px"
+    },
+    {
+     "kind": "text",
+     "a": "Ink Wash",
+     "b": "Reset",
+     "by": [
+      87,
+      52
+     ],
+     "detail": "'Ink Wash' overlaps 'Reset' by 87x52px"
+    },
+    {
+     "kind": "text",
+     "a": "Steel",
+     "b": "Save",
+     "by": [
+      97,
+      52
+     ],
+     "detail": "'Steel' overlaps 'Save' by 97x52px"
+    },
+    {
+     "kind": "text",
+     "a": "Lacquer",
+     "b": "Home",
+     "by": [
+      91,
+      27
+     ],
+     "detail": "'Lacquer' overlaps 'Home' by 91x27px"
+    },
+    {
+     "kind": "text",
+     "a": "Lacquer",
+     "b": "Journey",
+     "by": [
+      112,
+      25
+     ],
+     "detail": "'Lacquer' overlaps 'Journey' by 112x25px"
+    },
+    {
+     "kind": "text",
+     "a": "Moss",
+     "b": "Heroes",
+     "by": [
+      141,
+      25
+     ],
+     "detail": "'Moss' overlaps 'Heroes' by 141x25px"
+    },
+    {
+     "kind": "text",
+     "a": "Dusk",
+     "b": "Recruit",
+     "by": [
+      124,
+      25
+     ],
+     "detail": "'Dusk' overlaps 'Recruit' by 124x25px"
+    },
+    {
+     "kind": "text",
+     "a": "Dusk",
+     "b": "Shop",
+     "by": [
+      68,
+      25
+     ],
+     "detail": "'Dusk' overlaps 'Shop' by 68x25px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "windows",
    "png": "docs/design/ui-audit/captures/galaxys25/windows.png",
    "overflow": [],
@@ -567,6 +1424,11 @@
    "layoutProblems": []
   },
   "credits": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "credits",
    "png": "docs/design/ui-audit/captures/galaxys25/credits.png",
    "overflow": [],
@@ -576,7 +1438,7 @@
    "underCutout": [],
    "topInset": [],
    "homeIndicator": [
-    "GRIDGAME A MindAttic game \u2014 design, code\u2026"
+    "CONVERGENCE: FALL OF SOMNOLITH A MindAtt\u2026"
    ],
    "engineUnsafeArea": [],
    "targetsUnder44pt": [],
@@ -588,6 +1450,11 @@
    "layoutProblems": []
   },
   "newgame": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "newgame",
    "png": "docs/design/ui-audit/captures/galaxys25/newgame.png",
    "overflow": [],
@@ -607,6 +1474,11 @@
    "layoutProblems": []
   },
   "load": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "load",
    "png": "docs/design/ui-audit/captures/galaxys25/load.png",
    "overflow": [],
@@ -626,6 +1498,11 @@
    "layoutProblems": []
   },
   "profiles": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "profiles",
    "png": "docs/design/ui-audit/captures/galaxys25/profiles.png",
    "overflow": [],
@@ -636,15 +1513,7 @@
    "topInset": [],
    "homeIndicator": [],
    "engineUnsafeArea": [],
-   "targetsUnder44pt": [
-    {
-     "target": "Scenario",
-     "pt": [
-      316.0,
-      40.0
-     ]
-    }
-   ],
+   "targetsUnder44pt": [],
    "contrastFails": [],
    "contrastUnderCutout": [],
    "coveredText": [],
@@ -653,6 +1522,19 @@
    "layoutProblems": []
   },
   "newprofile": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "Cancel",
+     "b": "Create",
+     "delta": 4,
+     "detail": "baselines of 'Cancel' and 'Create' differ by 4px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "profile-name",
    "png": "docs/design/ui-audit/captures/galaxys25/newprofile.png",
    "overflow": [],
@@ -664,15 +1546,7 @@
    "homeIndicator": [],
    "engineUnsafeArea": [],
    "targetsUnder44pt": [],
-   "contrastFails": [
-    {
-     "text": "Create",
-     "ratio": 2.17,
-     "need": 4.5,
-     "fg": "#272e43",
-     "bg": "#506087"
-    }
-   ],
+   "contrastFails": [],
    "contrastUnderCutout": [],
    "coveredText": [],
    "contrastSamples": 4,
@@ -680,6 +1554,11 @@
    "layoutProblems": []
   },
   "createprofile": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "create-profile",
    "png": "docs/design/ui-audit/captures/galaxys25/createprofile.png",
    "overflow": [],
@@ -699,6 +1578,11 @@
    "layoutProblems": []
   },
   "splash": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "create-profile",
    "png": "docs/design/ui-audit/captures/galaxys25/splash.png",
    "overflow": [],
@@ -718,6 +1602,30 @@
    "layoutProblems": []
   },
   "diamonds": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "Exchange",
+     "b": "100 Mana Shards for 600 G",
+     "delta": 4,
+     "detail": "baselines of 'Exchange' and '100 Mana Shards for 600 G' differ by 4px"
+    }
+   ],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "A flat rate: every pack is the same pric\u2026",
+     "b": "100 Mana Shards for 600 G",
+     "by": [
+      618,
+      66
+     ],
+     "detail": "'A flat rate: every pack is the same pric\u2026' overlaps '100 Mana Shards for 600 G' by 618x66px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "diamonds",
    "png": "docs/design/ui-audit/captures/galaxys25/diamonds.png",
    "overflow": [],
@@ -737,6 +1645,19 @@
    "layoutProblems": []
   },
   "mercenaries": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "Summon",
+     "b": "Swords for hire, paid upfront for a set \u2026",
+     "delta": 4,
+     "detail": "left edges of 'Summon' and 'Swords for hire, paid upfront for a set \u2026' differ by 4px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "mercenaries",
    "png": "docs/design/ui-audit/captures/galaxys25/mercenaries.png",
    "overflow": [],
@@ -756,6 +1677,11 @@
    "layoutProblems": []
   },
   "summon-history": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "summon-history",
    "png": "docs/design/ui-audit/captures/galaxys25/summon-history.png",
    "overflow": [],
@@ -775,6 +1701,52 @@
    "layoutProblems": []
   },
   "quests": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "Blacksmith \u00b7 The Shardfall",
+     "b": "Journey",
+     "by": [
+      163,
+      41
+     ],
+     "detail": "'Blacksmith \u00b7 The Shardfall' overlaps 'Journey' by 163x41px"
+    },
+    {
+     "kind": "text",
+     "a": "Blacksmith \u00b7 The Shardfall",
+     "b": "Heroes",
+     "by": [
+      141,
+      41
+     ],
+     "detail": "'Blacksmith \u00b7 The Shardfall' overlaps 'Heroes' by 141x41px"
+    },
+    {
+     "kind": "text",
+     "a": "Blacksmith \u00b7 The Shardfall",
+     "b": "Recruit",
+     "by": [
+      151,
+      41
+     ],
+     "detail": "'Blacksmith \u00b7 The Shardfall' overlaps 'Recruit' by 151x41px"
+    },
+    {
+     "kind": "text",
+     "a": "Blacksmith \u00b7 The Shardfall",
+     "b": "Shop",
+     "by": [
+      83,
+      41
+     ],
+     "detail": "'Blacksmith \u00b7 The Shardfall' overlaps 'Shop' by 83x41px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "quests",
    "png": "docs/design/ui-audit/captures/galaxys25/quests.png",
    "overflow": [],
@@ -797,6 +1769,11 @@
    "layoutProblems": []
   },
   "about": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "about",
    "png": "docs/design/ui-audit/captures/galaxys25/about.png",
    "overflow": [],
@@ -816,6 +1793,11 @@
    "layoutProblems": []
   },
   "results": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "postbattle",
    "png": "docs/design/ui-audit/captures/galaxys25/results.png",
    "overflow": [],
@@ -835,6 +1817,11 @@
    "layoutProblems": []
   },
   "results-mid": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "postbattle",
    "png": "docs/design/ui-audit/captures/galaxys25/results-mid.png",
    "overflow": [],
@@ -854,6 +1841,11 @@
    "layoutProblems": []
   },
   "results-defeat": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "postbattle",
    "png": "docs/design/ui-audit/captures/galaxys25/results-defeat.png",
    "overflow": [],
@@ -873,6 +1865,11 @@
    "layoutProblems": []
   },
   "results-drill": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "postbattle",
    "png": "docs/design/ui-audit/captures/galaxys25/results-drill.png",
    "overflow": [],
@@ -892,6 +1889,26 @@
    "layoutProblems": []
   },
   "levelup": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "Knight",
+     "b": "TANK",
+     "delta": 6,
+     "detail": "left edges of 'Knight' and 'TANK' differ by 6px"
+    },
+    {
+     "edge": "left",
+     "a": "TANK",
+     "b": "Lv 22",
+     "delta": 6,
+     "detail": "left edges of 'TANK' and 'Lv 22' differ by 6px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "levelup",
    "png": "docs/design/ui-audit/captures/galaxys25/levelup.png",
    "overflow": [],
@@ -919,6 +1936,11 @@
    "layoutProblems": []
   },
   "battle": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "battle",
    "png": "docs/design/ui-audit/captures/galaxys25/battle.png",
    "overflow": [],
@@ -967,6 +1989,19 @@
    "layoutProblems": []
   },
   "battle-boss": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "The Captain",
+     "b": "Wave 1/1",
+     "delta": 9,
+     "detail": "baselines of 'The Captain' and 'Wave 1/1' differ by 9px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "battle",
    "png": "docs/design/ui-audit/captures/galaxys25/battle-boss.png",
    "overflow": [],
@@ -1099,6 +2134,11 @@
    "layoutProblems": []
   },
   "overworld": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "hub",
    "png": "docs/design/ui-audit/captures/galaxys25/overworld.png",
    "overflow": [],
@@ -1126,6 +2166,11 @@
    "layoutProblems": []
   },
   "camp": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "hub",
    "png": "docs/design/ui-audit/captures/galaxys25/camp.png",
    "overflow": [],
@@ -1145,6 +2190,19 @@
    "layoutProblems": []
   },
   "skill-hex": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "baseline",
+     "a": "Lv 20",
+     "b": "Lv 20",
+     "delta": 4,
+     "detail": "baselines of 'Lv 20' and 'Lv 20' differ by 4px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "talents",
    "png": "docs/design/ui-audit/captures/galaxys25/skill-hex.png",
    "overflow": [],
@@ -1164,6 +2222,19 @@
    "layoutProblems": []
   },
   "summon": {
+   "deadSpace": [],
+   "misaligned": [
+    {
+     "edge": "left",
+     "a": "Standard",
+     "b": "Standard Summon",
+     "delta": 4,
+     "detail": "left edges of 'Standard' and 'Standard Summon' differ by 4px"
+    }
+   ],
+   "layoutOverlap": [],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "summon",
    "png": "docs/design/ui-audit/captures/galaxys25/summon.png",
    "overflow": [],
@@ -1191,6 +2262,22 @@
    "layoutProblems": []
   },
   "caravan": {
+   "deadSpace": [],
+   "misaligned": [],
+   "layoutOverlap": [
+    {
+     "kind": "text",
+     "a": "1,200 G",
+     "b": "Journey",
+     "by": [
+      126,
+      27
+     ],
+     "detail": "'1,200 G' overlaps 'Journey' by 126x27px"
+    }
+   ],
+   "duplicates": [],
+   "panesMeasured": false,
    "landedOn": "caravan",
    "png": "docs/design/ui-audit/captures/galaxys25/caravan.png",
    "overflow": [],

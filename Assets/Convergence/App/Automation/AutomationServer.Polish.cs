@@ -247,9 +247,22 @@ namespace Convergence.App.Automation
                 fill = new { minX = Mathf.Round(minX), maxX = Mathf.Round(maxX), band = Mathf.Round(band), main = Mathf.Round(main) };
             }
 
+            // GG-T2414: the panes (windows and scroll views) tools/uiaudit.py judges for dead space and overlap: each one's
+            // design rect and, for a scroll view, how tall its content runs (a list longer than its viewport is full).
+            var panes = stage.Query<VisualElement>().ToList().Where(e => (e.ClassListContains("window") || e is ScrollView) && Shown(e))
+                .Select(e =>
+                {
+                    var r = D(e.worldBound);
+                    float? contentH = e is ScrollView sv ? Mathf.Round(sv.contentContainer.worldBound.height * k) : (float?)null;
+                    return new { name = TargetName(e), kind = e is ScrollView ? "scroll" : "window", rect = new[] { Mathf.Round(r.x), Mathf.Round(r.y), Mathf.Round(r.width), Mathf.Round(r.height) }, contentH };
+                })
+                .Where(p => p.rect[2] >= 1 && p.rect[3] >= 1)
+                .ToList();
+
             return new
             {
                 fill,
+                panes,
                 screen = app.Router.Current?.Id,
                 design = new[] { GameApp.StageWidth, GameApp.StageHeight },
                 counts = counts.ToDictionary(kv => kv.Key, kv => new { checkedCount = kv.Value[0], failed = kv.Value[1] }),
