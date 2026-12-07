@@ -109,7 +109,7 @@ namespace Convergence.Core.Content
             var s = db.Sky;
             if (s == null) return;
             if (string.IsNullOrEmpty(s.Somnolith?.Image)) p.Add("sky: Somnolith needs an Image");
-            if (string.IsNullOrEmpty(s.Moon?.Image)) p.Add("sky: Moon needs an Image");
+            if (string.IsNullOrEmpty(s.Moon?.Image) && string.IsNullOrEmpty(s.Moon?.Model)) p.Add("sky: Moon needs a Model or an Image");
             if (s.Shards != null && s.Shards.Count > 0 && (s.Shards.Images == null || s.Shards.Images.Count == 0))
                 p.Add("sky: Shards has a Count but no Images");
             if (s.Shards != null && (s.Shards.MinSize <= 0 || s.Shards.MaxSize < s.Shards.MinSize))
@@ -164,7 +164,9 @@ namespace Convergence.Core.Content
     {
         public string Image;
         /// <summary>GG-T679: a 3D model drawn live in place of <see cref="Image"/> (the Image stays the fallback). For the
-        /// Moon (GG-T681) the only model is "procedural": a cratered sphere built in code (MoonRig).</summary>
+        /// Moon (GG-T681) the only model is "procedural": the code-built Moon (MoonRig, GG-T2430: its own design, not Earth's moon,
+        /// and the same body in every backdrop; it loads Resources/Moon/moon-model instead when that exists). The flat
+        /// Sky/moon-00 image is retired: with a Model the Moon needs no Image.</summary>
         public string Model;
         /// <summary>True while the image is stand-in art awaiting the owner's.</summary>
         public bool Placeholder;

@@ -97,3 +97,29 @@ rocks, while still being the same disintegrating-mass particles.
   the same pixels.
 - Unity re-renders it with `tools/unity.ps1 -Method Convergence.EditorTools.ConvergenceBuild.SomnolithShot` (needs
   graphics, not `-nographics`). The log prints the live counts.
+
+## The Moon (Convergence, GG-T2430)
+
+The ordinary Moon hangs beside the Somnolith in every sky. It is **not Earth's moon** (owner, 2026-12-04): no maria,
+no craters, no ray systems, no grey regolith. It is one body, the same model and look in every backdrop (title, hub,
+battle, results, dialogue, map); `LivingBackdrop` places it from `sky.json`'s single `Moon` entry, as it places the
+Somnolith. Built in code by `App/UI/MoonRig.cs` from seed 4217; there is no flat image (the old `Sky/moon-00.png`
+sprite is retired).
+
+| Part | Value |
+|---|---|
+| Body | a sphere of diameter D = 1, pale pearl lilac (`Palette.Scene.MoonPearl`, darker plates toward `MoonPlate`) |
+| Plates | 26 crystal plates (a spherical Voronoi on a jittered Fibonacci sphere), each its own shade, tilted up to 0.12 and stepped ±0.01 D, so the facets catch the key light differently |
+| Seams | grooves 0.035 rad wide, 0.012 D deep, lit faint mana blue (`MoonVein`) along their floor |
+| Rift | one fracture along a 110° great-circle arc, up to 0.09 rad wide in its middle, tapering to nothing at its ends, 0.045 D deep, jagged by two sines, glowing `MoonVein` at its floor: the Moon's signature mark |
+| Material | the Somnolith's PBR shader: not metallic, smoothness 0.35, normal strength 0.8, mana-blue rim at intensity 0.6 (power 4), quieter kin to the Somnolith's 1.5 |
+| Ring | 56 small Somnolith-rock shards (`SomnolithRock`, 20% glowing mana blue ×1.5) in a thin annulus 0.66 to 0.9 D from the centre, ±0.015 D thick, tilted 14° toward the viewer and rolled 8° |
+| Motion | the body turns 0.8°/s about an axis tilted 6.7°; the ring turns 2.5°/s about its own normal. Reduce Motion holds both still |
+| Lighting | the Somnolith's key light (one sun for both bodies); no rim light |
+| Framing | 20° FOV; D fills 48% of the square 320² frame (the ring fills most of the rest); the backdrop scales the frame by 1/0.48 so the body keeps sky.json's `Moon.Size` |
+| Memory | one 320² ARGBHalf render target and 512×256 albedo + normal maps with mips: about 2 MB |
+
+**Model hook.** If `Resources/Moon/moon-model` exists (an imported model, with optional `moon-00`, `moon-metallic-00`
+and `moon-normal-00` maps in the same layout as `Somnolith/somnolith-satellite-*`), MoonRig loads it in place of the
+procedural sphere, scaled so its longest edge is D, with the same shader, rim, light and ring. A Meshy.ai model drops
+in with no code change. Unity re-renders the Moon alone with `ConvergenceBuild` `MoonShot` (artifacts/moon-unity.png).
