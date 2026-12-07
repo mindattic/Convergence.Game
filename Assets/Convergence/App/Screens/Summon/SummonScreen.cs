@@ -59,26 +59,20 @@ namespace Convergence.App
             : t.TotalHours >= 1 ? $"{(int)t.TotalHours}h {t.Minutes}m"
             : $"{Math.Max(0, t.Minutes)}m {Math.Max(0, t.Seconds)}s";
 
-        /// <summary>A banner's tab (§25.10.3, GG-T1428): one window holding the featured portraits, the blurb and the
-        /// countdown to its close, then the odds line with Rates and History as a pair; under it, pinned to the foot of the
-        /// column, the x1 and x<see cref="BannerDef.MultiCount"/> pulls naming what they take as the standard full-width
-        /// action row. The balances are the header's alone (GG-T2418: no second wallet in the body).</summary>
+        /// <summary>A banner's tab (§25.10.3, GG-T1428): one window filling the column down to the pull row, its spare height
+        /// the banner's art (the featured heroes' portraits, or every hero who may answer on Standard), then the odds said
+        /// once, the countdown to its close and Rates and History as a pair; under it, pinned to the foot of the column, the
+        /// x1 and x<see cref="BannerDef.MultiCount"/> pulls as the standard full-width action row. The balances are the
+        /// header's alone (GG-T2418: no second wallet in the body).</summary>
         private void Banner(VisualElement body, BannerDef b, bool busy)
         {
-            var w = Ui.Panel(body, b.Name, false, "summon-banner-" + b.Id);
-            // GG-T2418: the window is as tall as what it says (no blocks spread through dead space, GG-T1789's old
-            // SpaceBetween); an open Rates list grows it into the column's spare height and scrolls inside it.
-            w.style.flexGrow = 0;
-            w.style.flexShrink = 0;
-            var head = Ui.El("row", w);
-            foreach (var id in b.Featured.Where(id => C.TryClass(id) != null)) Ui.Thumb(id, head, Kit.Thumb).name = "summon-featured-" + id;
-            var col = Ui.El("col grow", head);
-            int pool = Gacha.Pool(C, S, b).Count;
-            Ui.Para(b.Kind == BannerKind.Featured
-                ? $"{TabName(b)} answers {OddsText.Percent(b.FeaturedShare)} of the pulls here; the rest are any of {pool} heroes."
-                : $"Any of {pool} heroes may answer, each as likely as the next. A hero you already have comes as an {Gacha.EchoName}.", col, "dim");
+            var w = Ui.Panel(body, b.Name, true, "summon-banner-" + b.Id);
+            var stage = BannerArt(w, b);
+            var odds = Ui.Name(RatesLine(b, Gacha.Odds(C, S, b)) + ".", w, "gold");
+            odds.name = "summon-odds";
+            odds.style.whiteSpace = WhiteSpace.Normal;
             var closes = Gacha.Closes(C, b, DateTime.UtcNow);
-            var ends = Ui.Caption(closes is DateTime at ? "Ends in " + Left(at - DateTime.UtcNow) : "Always open", col, "gold");
+            var ends = Ui.Caption(closes is DateTime at ? "Ends in " + Left(at - DateTime.UtcNow) : "Always open", w, "gold");
             ends.name = "summon-ends";
             if (closes is DateTime close)
                 ends.schedule.Execute(() =>
@@ -87,8 +81,9 @@ namespace Convergence.App
                     if (left <= TimeSpan.Zero) { Refresh(); return; }
                     ends.text = "Ends in " + Left(left);
                 }).Every(1000);
-            if (starterGrant > 0) Ui.Para(StarterLine, col, "gold").name = "summon-starter";
-            RatesRow(w, b);
+            if (b.Kind != BannerKind.Featured) Ui.Para($"A hero you already have comes as an {Gacha.EchoName}.", w, "dim");
+            if (starterGrant > 0) Ui.Para(StarterLine, w, "gold").name = "summon-starter";
+            RatesRow(w, b, stage);
 
             int diamonds = DiamondExchange.Have(S);
             if (!LootBoxPolicy.PaidAllowed) Ui.Para(LootBoxPolicy.OffLine, w, "dim").name = "summon-paid-off"; // GG-T1433
@@ -120,11 +115,25 @@ namespace Convergence.App
             return string.Join(" + ", parts);
         }
 
+        /// <summary>The same, short enough that both pull buttons show at one size (GG-T2418): "10 Tickets", "100 Shards + 360 G".</summary>
+        private string ShortPay(int tickets, int shards)
+        {
+            var parts = new List<string>();
+            if (tickets > 0) parts.Add($"{tickets:N0} {(tickets == 1 ? "Ticket" : "Tickets")}");
+            if (shards > 0)
+            {
+                var (qd, qg) = DiamondExchange.Quote(S, shards);
+                if (qd > 0) parts.Add($"{qd:N0} {(qd == 1 ? "Shard" : "Shards")}");
+                if (qg > 0) parts.Add(Ui.Gold(qg));
+            }
+            return string.Join(" + ", parts);
+        }
+
         private Button PullButton(VisualElement row, BannerDef b, int count, bool busy, string classes)
         {
             var (tickets, shards) = Gacha.Price(S, b, count);
             string pay = PayText(tickets, shards);
-            var btn = RowIcon.IconButton($"x{count} · {pay}", RowKind.Confirm, () =>
+            var btn = RowIcon.IconButton($"×{count} · {ShortPay(tickets, shards)}", RowKind.Confirm, () =>
             {
                 var can = Gacha.CanPull(C, S, b, count);
                 if (!can.Ok)
@@ -157,29 +166,78 @@ namespace Convergence.App
             });
         }
 
-        /// <summary>The next pull's odds in a line: the featured share, or the even chance of each hero.</summary>
+        /// <summary>The next pull's odds in a line, the only place the tab says them: the featured share and each other
+        /// hero's chance, or the even chance of each hero.</summary>
         private string RatesLine(BannerDef b, List<DrawOdds> odds)
         {
             if (odds.Count == 0) return "No one is left to answer";
             if (b.Kind == BannerKind.Featured && b.Featured.Count > 0)
-                return $"Featured: {OddsText.Percent(b.FeaturedShare)} together; each other hero {odds[odds.Count - 1].Label}";
-            return $"Each of these {odds.Count} heroes: {odds[0].Label}";
+            {
+                int others = odds.Count(o => !b.Featured.Contains(o.ClassId, StringComparer.OrdinalIgnoreCase));
+                string share = $"{TabName(b)} answers {OddsText.Percent(b.FeaturedShare)} of the pulls";
+                return others == 0 ? share : $"{share}; each of the other {others} heroes {odds[odds.Count - 1].Label}";
+            }
+            return $"Any of {odds.Count} heroes may answer, each {odds[0].Label}";
         }
 
-        /// <summary>The banner's odds, disclosed before purchase (GG-T503): one line (<c>summon-odds</c>) and a <b>Rates</b>
+        /// <summary>The banner's art in the window's spare height (GG-T2418): the featured heroes' portraits side by side,
+        /// each as large as the space allows (a tap opens the full art), or on Standard every hero who may answer as a
+        /// thumbnail, scrolling inside the space. Returns the stage, which the open Rates list takes over.</summary>
+        private VisualElement BannerArt(VisualElement w, BannerDef b)
+        {
+            var stage = Ui.El("row", w);
+            stage.name = "summon-stage";
+            stage.style.flexGrow = 1;
+            stage.style.flexShrink = 1;
+            stage.style.flexBasis = 0;
+            stage.style.minHeight = 0;
+            stage.style.justifyContent = Justify.Center;
+            var featured = b.Featured.Where(id => C.TryClass(id) != null).ToList();
+            if (featured.Count > 0)
+            {
+                var arts = new List<VisualElement>();
+                foreach (var id in featured)
+                {
+                    var art = Ui.El("thumb", stage);
+                    art.name = "summon-featured-" + id;
+                    Ui.PortraitThumb(art, id, useThumb: false);
+                    Ui.Tappable(art, () => ArtPreview.Open(id), null);
+                    if (arts.Count > 0) Ui.Margin(art, left: Kit.Gap);
+                    arts.Add(art);
+                }
+                stage.RegisterCallback<GeometryChangedEvent>(_ =>
+                {
+                    var r = stage.contentRect;
+                    float side = Mathf.Floor(Mathf.Min(r.height, (r.width - Kit.Gap * (arts.Count - 1)) / arts.Count));
+                    if (side <= 0) return;
+                    foreach (var art in arts) art.style.width = art.style.height = side;
+                });
+                return stage;
+            }
+            var pool = new ScrollView(ScrollViewMode.Vertical) { horizontalScrollerVisibility = ScrollerVisibility.Hidden };
+            pool.touchScrollBehavior = ScrollView.TouchScrollBehavior.Clamped;
+            pool.name = "summon-pool-art";
+            pool.style.flexGrow = 1;
+            pool.contentContainer.style.flexDirection = FlexDirection.Row;
+            pool.contentContainer.style.flexWrap = Wrap.Wrap;
+            pool.contentContainer.style.justifyContent = Justify.Center;
+            stage.Add(pool);
+            foreach (var id in Gacha.Pool(C, S, b))
+                Ui.Margin(Ui.Thumb(id, pool.contentContainer, Kit.Thumb, thumbOnly: true), Space.S8, Space.S8, Space.S8, Space.S8);
+            return stage;
+        }
+
+        /// <summary>The banner's odds, disclosed before purchase (GG-T503): under the odds line (<c>summon-odds</c>), a <b>Rates</b>
         /// button (<c>summon-odds-btn</c>) that opens the full list (<c>summon-odds-list</c>, a row <c>summon-odds-{classId}</c>
         /// per hero with its chance), all read from <see cref="Gacha.Odds"/>, the list the pull rolls from.</summary>
-        private void RatesRow(VisualElement w, BannerDef b)
+        private void RatesRow(VisualElement w, BannerDef b, VisualElement stage)
         {
             var odds = Gacha.Odds(C, S, b);
-            var line = Ui.Name(RatesLine(b, odds), w, "gold");
-            line.name = "summon-odds";
-            line.style.whiteSpace = WhiteSpace.Normal;
             // GG-T2418: Rates and History are one pair under the odds line, sharing the row's width evenly.
             var row = Ui.Actions(w);
             row.name = "summon-odds-actions";
             // A bounded scroller: every row laid out in full pushed the pull buttons off a page that doesn't scroll (GG-T494).
-            // Open, it takes the column's spare height (the window grows to hold it) and scrolls inside itself.
+            // Open, it takes the banner art's place in the window's spare height and scrolls inside itself.
             var list = new ScrollView(ScrollViewMode.Vertical) { horizontalScrollerVisibility = ScrollerVisibility.Hidden };
             list.touchScrollBehavior = ScrollView.TouchScrollBehavior.Clamped;
             list.style.flexGrow = 1;
@@ -203,8 +261,7 @@ namespace Convergence.App
             {
                 bool open = list.style.display == DisplayStyle.None;
                 list.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
-                w.style.flexGrow = open ? 1 : 0;
-                w.style.flexShrink = open ? 1 : 0;
+                stage.style.display = open ? DisplayStyle.None : DisplayStyle.Flex;
                 toggle.Q<Label>().text = open ? "Hide rates" : "Rates"; // GG-T750: the IconButton's label, not Button.text
             }, "btn--small", row);
             toggle.name = "summon-odds-btn";
