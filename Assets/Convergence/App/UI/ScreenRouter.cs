@@ -102,6 +102,8 @@ namespace Convergence.App
         // GG-T2028: the screen re-fit after the new top screen was built but before its fade cleared; refreshed then.
         private bool resizedInTransition;
         private VisualElement loading, loadingFill;
+        // GG-T2104: the screen root mounted last, for the texture sweep when the next one replaces it.
+        private VisualElement mounted;
 
         /// <summary>GG-T1205: true while the top screen's <see cref="GameScreen.Prepare"/> runs behind the fade: it is
         /// Current but not mounted yet, so it is neither ticked nor told the app was suspended.</summary>
@@ -336,13 +338,18 @@ namespace Convergence.App
             host.Clear();
             resizedInTransition = false; // the screen mounted now is built for the stage as it is
             var top = Current;
-            if (top == null) { Art.FocusScreenScope(0); return; }
+            var old = mounted;
+            mounted = null;
+            if (top == null) { Art.FocusScreenScope(0); TextureResidency.Sweep(old, host.panel?.visualTree); return; }
             // GG-T1206: what the mounted screen loads belongs to its own Screen token, or to no token at all (the battle's
             // stays Stage), never to a screen it covers.
             if (!top.HoldsScreenArt) Art.FocusScreenScope(0);
             else if (top.ArtToken == 0) top.ArtToken = Art.OpenScreenScope();
             else Art.FocusScreenScope(top.ArtToken);
-            host.Add(top.Mount());
+            host.Add(mounted = top.Mount());
+            // GG-T2104: the replaced screen's heavy textures (backdrops, a region's map tiles) that nothing live still
+            // draws are unloaded now, behind the fade, so one region of tiles and the shown backdrops stay resident.
+            if (old != mounted) TextureResidency.Sweep(old, host.panel?.visualTree ?? host);
             if (top.Music != null) GameApp.I.Audio.Music(top.Music);
             top.OnShown();
             Changed?.Invoke(top);

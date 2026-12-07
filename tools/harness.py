@@ -6,7 +6,7 @@ Self-play harness: launches the development player with the automation endpoint 
     python tools/harness.py aspects          # GG-T169/T706: title/hub/battle; 9:23..9:16 fill, 10:16/2:3/3:4, 9:25 and 1:1 framed
     python tools/harness.py aspects devices  # GG-T724/T2026: the same per in-target screen shape (tools/devices.json) plus the framed fold inners
     python tools/harness.py aspects DEVICE   # GG-T2026: a device or shape id, shapes or all (tools/devices.py)
-    python tools/harness.py perf [RUN] [--device DEVICE]  # GG-T2101: one battle and one camp scroll at a device shape, checked against BIBLE §30; writes docs/perf/records/<date>-<device>.json
+    python tools/harness.py perf [RUN] [--device DEVICE]  # GG-T2101: one battle, one camp scroll and (GG-T2104) a world-map visit at a device shape, checked against BIBLE §30; writes docs/perf/records/<date>-<device>.json
     python tools/harness.py safeareas [RUN] [--nocapture] [--device DEVICE] [key=value ...]  # GG-T483: fake notch + gesture bar at 9:23 and 3:4 (--device: each device's own shape and safe area); title/camp/merchant/results/battle
     python tools/harness.py refold [RUN] [--device DEVICE]  # GG-T2028: one player at a Fold cover, hub, resize to the Fold main and back; each shape must re-lay out live
     python tools/harness.py a11y [RUN] [--nocapture] [key=value ...]  # GG-T495: settings/camp/merchant/results/battle, e.g. textsize=130
@@ -973,11 +973,69 @@ def _perf_launch(run, preset, device, want):
     raise RuntimeError(f"scenario {preset} never reached {want} (screen {st.get('screen')})")
 
 
+def _perf_settle(want, timeout=30):
+    """Waits until the screen is one of `want` and no transition runs, then a beat for the sweep and the GPU upload."""
+    deadline = time.time() + timeout
+    st = {}
+    while time.time() < deadline:
+        st = call("state")
+        if st.get("screen") in want and not st.get("transitioning"):
+            break
+        time.sleep(0.3)
+    time.sleep(1.5)
+    return st
+
+
+def _perf_worldmap(run, cx, scroll_seconds):
+    """GG-T2104: Profiler totals per step of a map visit (the camp, the first region's map scrolled, another region's
+    map, back to the camp) with the heavy textures resident at each; checked against PERF_BUDGET and the residency rule
+    (after a region swap only that region's tiles are resident; back at the camp none are)."""
+    steps = {}
+
+    def snap(name):
+        p = call("perf")
+        steps[name] = {"screen": p.get("screen"), "texture_mb": p.get("texture_mb"), "allocated_mb": p.get("allocated_mb"),
+                       "mono_heap_mb": p.get("mono_heap_mb"), "texture_residency": p.get("texture_residency")}
+        return p
+
+    snap("camp")
+    call("goto", screen="worldmap:greenvalley")
+    _perf_settle(("worldmap",))
+    call("perf", reset=1)
+    end = time.time() + scroll_seconds / 2
+    swipes = 0
+    while time.time() < end:
+        a, b = (cx + 300, cx - 300) if swipes % 2 == 0 else (cx - 300, cx + 300)
+        call("drag", path=f"{a},1200;{(a + b) // 2},1150;{b},1100", step=0.25)
+        swipes += 1
+    scroll = snap("worldmap-greenvalley")
+    shot(run + "-worldmap")
+    call("goto", screen="worldmap:swamp")
+    _perf_settle(("worldmap",))
+    snap("worldmap-swamp")
+    call("back")
+    _perf_settle(("worldmap",))
+    call("back")
+    _perf_settle(("hub",))
+    snap("camp-after")
+    res = lambda k: (steps[k].get("texture_residency") or {})
+    tiles_one_region = (res("worldmap-swamp").get("unloaded_last") or 0) > 0
+    peak = max((v.get("texture_mb") or 0) for v in steps.values())
+    verdict = _perf_verdict(scroll)
+    verdict["texture_mb_peak"] = {"measured": peak, "budget": PERF_BUDGET["texture_mb"], "ok": peak <= PERF_BUDGET["texture_mb"]}
+    verdict["one_region_resident"] = {"measured": res("worldmap-swamp").get("unloaded_last"), "budget": "> 0 unloaded on region swap",
+                                      "ok": tiles_one_region}
+    back = res("camp-after").get("heavy_resident_mb", 0)
+    verdict["camp_after_not_above_map"] = {"measured": back, "budget": res("worldmap-greenvalley").get("heavy_resident_mb"),
+                                           "ok": back <= (res("worldmap-greenvalley").get("heavy_resident_mb") or 0)}
+    return {"preset": "overworld", "swipes": swipes, "perf": scroll, "steps": steps, "verdict": verdict}
+
+
 def perf(run="perf", device=devices.DEFAULT, battle_seconds=40, scroll_seconds=20, out=None):
-    """GG-T2101: one battle (first-boss, autoplay) and one camp scroll (the overworld scenario: there is no map screen
-    yet, so the camp's list stands in for the map) at a device shape, each measured through the automation perf window,
+    """GG-T2101: one battle (first-boss, autoplay), one camp scroll and (GG-T2104) a world-map visit with a region swap
+    (the overworld scenario) at a device shape, each measured through the automation perf window,
     checked against PERF_BUDGET and written as one JSON record (docs/perf/records/ by default)."""
-    record = {"ticket": "GG-T2101", "device": device, "device_px": list(devices.screen(device)[:2]),
+    record = {"ticket": "GG-T2101 / GG-T2104", "device": device, "device_px": list(devices.screen(device)[:2]),
               "when": time.strftime("%Y-%m-%dT%H:%M:%S"), "host": "Windows dev player (a desktop proxy, not the phone)",
               "budget": PERF_BUDGET, "flows": {}}
 
@@ -1009,7 +1067,12 @@ def perf(run="perf", device=devices.DEFAULT, battle_seconds=40, scroll_seconds=2
     shot(run + "-map")
     record["flows"]["map"] = {"preset": "overworld", "screen": st.get("screen"), "swipes": swipes, "perf": p,
                               "verdict": _perf_verdict(p),
-                              "note": "no map screen exists yet; the camp scroll stands in for the map scroll"}
+                              "note": "the camp list scroll"}
+
+    # GG-T2104: the world map at native resolution, then another region, then back to the camp: the texture memory and
+    # TextureResidency's heavy-texture figures at each step show one region of tiles resident at a time and the
+    # backdrops unloading on screen change.
+    record["flows"]["worldmap"] = _perf_worldmap(run, cx, scroll_seconds)
     _stop_player()
 
     record["cold_start"] = {"measured": cold, "budget": PERF_BUDGET["cold_start_s"],

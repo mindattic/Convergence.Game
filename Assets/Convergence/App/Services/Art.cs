@@ -48,6 +48,10 @@ namespace Convergence.App
         /// <summary>Textures held by path (the `-leakprobe` line, GG-T375): bounded by the art on disk, never per battle.</summary>
         internal static int CachedTextures => cache.Count;
 
+        /// <summary>GG-T2104: true when Art's cache or thumbnails hold <paramref name="t"/>, so its scopes (not
+        /// <see cref="TextureResidency"/>'s screen-change sweep) decide when it goes.</summary>
+        internal static bool Holds(Texture2D t) => t != null && (cache.ContainsValue(t) || thumbs.ContainsValue(t));
+
         // GG-T1193: the cache is an LRU with a cap. Evicting only drops our references (the cache, owner and figure-sprite
         // entries); Unity unloads a texture once nothing else holds it (Resources.UnloadUnusedAssets), so a texture still
         // drawn by a window or the board keeps living and is simply re-found by Resources.Load when asked for again.

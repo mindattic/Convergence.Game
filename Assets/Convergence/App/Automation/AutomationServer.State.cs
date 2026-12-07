@@ -35,6 +35,7 @@ namespace Convergence.App.Automation
                     var p = Dev.PerfStats.Snapshot();
                     p["screen"] = app.Router.Current?.Id;
                     p["screen_size"] = new[] { Screen.width, Screen.height };
+                    p["texture_residency"] = TextureResidency.Snapshot(); // GG-T2104: heavy textures resident and unloaded on screen change
                     return p;
                 }
                 case "boardaudit":
