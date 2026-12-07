@@ -162,7 +162,7 @@ window.StoreReadiness = {
       "area": "Android",
       "item": "Listing copy (name, short and full description)",
       "status": "partial",
-      "evidence": "`docs/STORE_LISTING.md` has the copy and measured limits; the name is still a working title",
+      "evidence": "`docs/STORE_LISTING.md` has the copy and measured limits; the name is chosen: Convergence: Fall of Somnolith (GG-T2195)",
       "gaps": [
         "GG-T1523",
         "GG-T573",
@@ -420,10 +420,9 @@ window.StoreReadiness = {
       "id": "S1",
       "area": "Shared",
       "item": "Privacy policy and terms at public URLs",
-      "status": "missing",
-      "evidence": "`docs/legal/privacy-policy.md` and `docs/legal/terms.md` carry `[privacy contact email]` / `[URL]` placeholders and are not hosted (`docs/STORE_LISTING.md` 7b)",
+      "status": "partial",
+      "evidence": "GG-T1542: the policy, terms and `docs/legal/support.md` are built into one self-contained page, `docs/design/legal-pages/` (regenerated from the .md by `tools/legal_pages.py`), and the game's URLs are in `Assets/Convergence/Meta/StoreLinks.cs`: `https://mindattic.github.io/Convergence.Game/legal/#privacy`, `#terms`, `#support`. Not live yet: the Pages site publishes only the brochure (see Legal pages hosting below), and the docs still carry the owner's `[privacy contact email]` / `[support email]` / `[URL]` markers",
       "gaps": [
-        "GG-T1540",
         "GG-T1541",
         "GG-T1542"
       ],
@@ -447,11 +446,9 @@ window.StoreReadiness = {
       "id": "S3",
       "area": "Shared",
       "item": "Account deletion / data erasure",
-      "status": "partial",
-      "evidence": "No accounts, so the account-deletion rules do not apply; but there is no in-game way to delete local and cloud save data",
-      "gaps": [
-        "GG-T1544"
-      ],
+      "status": "done",
+      "evidence": "No accounts, so the account-deletion rules do not apply. Settings > Data > **Delete all game data** (GG-T1580, BIBLE §15.4) erases, after two confirms, every profile, save slot and setting on the device, the account wallet (Shards, owned products, cosmetics; not refunded) and every slot's cloud copy (Play Games snapshot delete, iCloud key removal, GG-T1544). GDPR erasure is self-service in the game; the privacy policy should name this row as the way to erase data",
+      "gaps": [],
       "recheck": []
     },
     {
@@ -502,7 +499,7 @@ window.StoreReadiness = {
       "area": "Shared",
       "item": "Accessibility",
       "status": "partial",
-      "evidence": "Settings > Accessibility in `App/Screens/HubScreens.cs` (Text size GG-T495, colorblind palette, reduce motion); no Accessibility Nutrition Labels answers",
+      "evidence": "Settings > Accessibility in `App/Screens/Settings/SettingsScreen.cs` (Text size GG-T495, colorblind palette, reduce motion); no Accessibility Nutrition Labels answers",
       "gaps": [
         "GG-T1553",
         "GG-T1539"
@@ -589,8 +586,8 @@ window.StoreReadiness = {
       "id": "S14",
       "area": "Shared",
       "item": "Support contact",
-      "status": "missing",
-      "evidence": "`docs/STORE_LISTING.md` 7b: support email, support URL and privacy contact are 'owner to supply'; no About section in Settings",
+      "status": "partial",
+      "evidence": "Support page written (`docs/legal/support.md`: contact, purchases and refunds, cloud save, Transfer save, deleting data) and its URL is `StoreLinks.Support`; the support email is still the owner's (`docs/STORE_LISTING.md` 7b); Settings > About links it (GG-T1543)",
       "gaps": [
         "GG-T1541",
         "GG-T1542",

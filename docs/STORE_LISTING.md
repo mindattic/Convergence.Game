@@ -147,19 +147,21 @@ Meet the Commander: a new opening, a first-run profile and short drill stages th
 
 ## 7b. Contact and URLs
 
-None of these exist in the repo yet. They are owner inputs, tracked with the publishing checklist (GG-T1476). Fill them
-in before submission, and use the same addresses in [legal/privacy-policy.md](legal/privacy-policy.md) and
-[legal/terms.md](legal/terms.md), which still read `[privacy contact email]`, `[support email]` and `[URL]`.
+The emails are owner inputs (GG-T1541), tracked with the publishing checklist (GG-T1476); use the same addresses in
+[legal/privacy-policy.md](legal/privacy-policy.md), [legal/terms.md](legal/terms.md) and
+[legal/support.md](legal/support.md), which still read `[privacy contact email]`, `[support email]` and `[URL]`. The
+three page URLs are the game's own (`Assets/Convergence/Meta/StoreLinks.cs`, GG-T1542) but do not load until the owner
+picks the host (docs/release/StoreReadiness.md, "Legal pages hosting"); fetch each before entering it.
 
 | Field | Where used | Value |
 |---|---|---|
 | Developer name | Play, App Store | MindAttic |
 | Support email | Play (required), App Store | *owner to supply* |
 | Privacy contact email | privacy policy, Play data safety | *owner to supply* |
-| Privacy policy URL | Play (required), App Store (required) | *owner to host `legal/privacy-policy.md`* |
-| Support URL | App Store (required) | *owner to supply* |
+| Privacy policy URL | Play (required), App Store (required) | `https://mindattic.github.io/Convergence.Game/legal/#privacy` (placeholder until hosted) |
+| Support URL | App Store (required) | `https://mindattic.github.io/Convergence.Game/legal/#support` (placeholder until hosted) |
 | Marketing URL | App Store (optional) | *owner to supply* |
-| Terms URL | App Store EULA field (optional) | *owner to host `legal/terms.md`* |
+| Terms URL | App Store EULA field (optional) | `https://mindattic.github.io/Convergence.Game/legal/#terms` (placeholder until hosted) |
 
 ## 7c. Limits re-measured (GG-T1523, Python `len()`, 2026-11-27)
 

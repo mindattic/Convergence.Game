@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Convergence: Privacy, Terms and Support</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="brand">Convergence: Fall of Somnolith</p>
+    <nav class="tabs" role="tablist" aria-label="Pages">
+      <a id="privacy-tab" role="tab" href="#privacy">Privacy</a>
+      <a id="terms-tab" role="tab" href="#terms">Terms</a>
+      <a id="support-tab" role="tab" href="#support">Support</a>
+    </nav>
+  </header>
+  <main>
+<!-- BEGIN pages (tools/legal_pages.py) -->
+<article id="privacy" class="page" role="tabpanel" aria-labelledby="privacy-tab">
+<h1>Convergence: Privacy Policy</h1>
+<p class="draft"><strong>DRAFT for the owner's review (GG-T472, 2026-11-20; refreshed GG-T1540, 2026-11-27). Not legal advice.</strong> Written from what the code does at the commit that adds it. Fill in the bracketed fields, have it reviewed, then host it at a public URL (both stores need one). Re-check it whenever a package, SDK or network feature is added.</p>
+<p><strong>Effective date:</strong> <mark class="owner">[date of first release]</mark></p>
+<p><strong>Developer:</strong> MindAttic ("we", "us")</p>
+<p><strong>Contact:</strong> <mark class="owner">[privacy contact email, owner decision GG-T1558]</mark></p>
+<p><strong>Policy URL:</strong> <mark class="owner">[public URL, owner decision GG-T1558]</mark></p>
+<p><strong>App:</strong> Convergence: Fall of Somnolith (Android package and iOS bundle id both <code>com.mindattic.convergence</code>)</p>
+<h2>The short version</h2>
+<p>Convergence is a single-player game. It has <strong>no accounts of our own, no ads, no analytics SDK and no online play.</strong> Your progress is saved on your device. If you choose, it is also backed up to <strong>Google Play Games</strong> (Android) or <strong>iCloud</strong> (iOS), which Google or Apple hold under your own account; we never receive it. We don't collect your name, email, location, contacts, photos or device identifiers. When you buy Mana Shards, Google Play or the Apple App Store handles the payment; we never see your card or bank details.</p>
+<h2>What stays on your device</h2>
+<ul><li><strong>Save files and settings.</strong> Your save slots (heroes, items, progress, Mana Shards, and the list of store transaction ids already granted, so a purchase is never paid out twice), your player-profile name and your settings are written to the app's private storage on your device. They are not sent to us.</li><li><strong>Error log.</strong> If the game hits an unexpected error, it writes a short record to a log file in its private storage: the time, app version, platform, OS version, device model and the error's technical text, with folder paths and your profile name removed. It never contains your save, a device id or an account. It stays on the device; the release game doesn't upload it. (Separately, Google Play may collect crash and "app not responding" reports through Android vitals, and Apple may share crash logs if you opted in to share analytics with developers, under their policies.)</li><li><strong>Device backups.</strong> Android's Auto Backup and iCloud/iTunes device backups may copy the app's private storage as part of your own device backup, under your Google or Apple account and their policies. We cannot read those backups. This is also how a reinstall can bring your progress (and purchased Mana Shards) back, as can the cloud save above.</li></ul>
+<h2>Cloud save (optional, through Google or Apple)</h2>
+<ul><li><strong>Android: Google Play Games Saved Games.</strong> On Android the game signs in to Google Play Games when it starts, using the Google account on your phone, to keep your save slots in your Play Games cloud storage. What is stored: for each save slot, the same text the Transfer save code holds (your heroes, items, progress, Mana Shards, the list of store transaction ids already granted, and your player-profile name), plus the play time and a short description such as "Name, 12 heroes, 3:20 played". Google also gives the game your Play Games player id and name for the sign-in. This is held by Google under your Google account and <a href="https://policies.google.com/privacy">Google's privacy policy</a> and Play Games terms; we run no server and cannot read it. If you decline or aren't signed in, the game works normally and keeps the save on the device only.</li><li><strong>iOS: iCloud key-value storage.</strong> If iCloud is on for your Apple ID and for the game, each save slot (the same contents as above) is stored in your iCloud under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>. The game has no sign-in of its own for this; with iCloud off it does nothing. We cannot read it.</li><li><strong>How it is used.</strong> Uploads happen after you save (at most about once a minute and when you leave the game). When a cloud copy is newer than the one on the device, the game asks before replacing anything. Deleting a save in the game does not delete its cloud copy; remove it from your Play Games or iCloud storage (see "Your choices").</li></ul>
+<h2>Transfer save code</h2>
+<p>Settings has <strong>Transfer save</strong> and <strong>Import save</strong>. Transfer save shows a slot as a block of text (a code starting <code>GGS1.</code>) that you can copy; Import save reads one into an empty slot. The code contains your save, so anyone you give it to can load it, and anyone who edits it can change it. It never leaves the device unless you copy it somewhere yourself. A code whose purchases are already in another slot on the same device is refused.</p>
+<h2>In-app purchases</h2>
+<p>Mana Shards can be bought with real money through <strong>Google Play Billing</strong> (Android) or <strong>Apple's App Store / StoreKit</strong> (iOS), using Unity's In-App Purchasing library.</p>
+<ul><li>The store collects and processes your payment information under its own privacy policy (<a href="https://policies.google.com/privacy">Google</a>, <a href="https://www.apple.com/legal/privacy/">Apple</a>). We receive only what the store gives the app to complete the order: the product bought, a transaction id / purchase token and a receipt. The app uses them on your device to add the Shards once and records the transaction id in your save.</li><li><strong>Unity In-App Purchasing</strong> may send purchase-related diagnostics (for example, that a purchase of a product succeeded, its price and currency, the store, and app and device attributes) to Unity Technologies, depending on the Unity project's Developer Data settings. See Unity's privacy policy: <a href="https://unity.com/legal/privacy-policy">https://unity.com/legal/privacy-policy</a>. <mark class="owner">[Owner: confirm the project's Unity Dashboard &gt; Project Settings &gt; Developer Data choices before release and update this paragraph to match.]</mark></li></ul>
+<h2>What the release game does NOT do</h2>
+<ul><li>No advertising, ad SDKs or advertising identifiers.</li><li>No analytics or crash-reporting SDK at present. (Unity Analytics, Cloud Diagnostics crash reporting and performance reporting are turned off in the project.) <mark class="owner">[Owner: the crash-reporting service choice O_C2 is open. If one is adopted it will send scrubbed error records only when a Settings switch, off by default, is on (GG-T1546); update this policy, Data safety and the App Privacy labels first. If none is chosen, keep this line.]</mark></li><li>No sign-in of our own (the optional Google Play Games / iCloud cloud save above is the only sign-in), no social features, chat or user-generated content shared with others.</li><li>No location, camera, microphone, contacts or photo access.</li><li>Our own developer tools are compiled out of, or switched off in, release builds: the automation server exists only in development builds; MindAttic.Telemetry (battle logs) and MindAttic.Media.Capture (screen recording) only run in the editor and development builds, write only to the developer's own computer, and never transmit anything.</li></ul>
+<h2>Children</h2>
+<p>The game is not directed at children under 13 <mark class="owner">[owner: confirm the target age group you declare in Play Console's Target audience and App Store Connect]</mark>. We don't knowingly collect personal information from anyone, including children. Purchases on a child's device are subject to the store's parental controls (Google Play's purchase approval / Family Link, Apple's Ask to Buy); a purchase waiting for approval shows as pending in the game and arrives when approved.</p>
+<h2>Your choices and rights</h2>
+<p>Because we don't collect personal data, there is nothing for us to access, correct, export or delete on our side. You can delete game data on the device by deleting save slots in the game or uninstalling the app (and removing it from your device backups). To delete cloud copies, use Google Play Games (delete the game's saved data or your Play Games data) or, on iOS, Settings &gt; [your name] &gt; iCloud &gt; Manage Account Storage &gt; Convergence. Purchase history is kept by Google or Apple; refunds and purchase records are handled through them. If you have questions, or believe we hold data about you, contact <mark class="owner">[privacy contact email]</mark>.</p>
+<h2>Changes</h2>
+<p>If the game starts collecting anything (for example, analytics or crash reports), we will update this policy and the store listings before that version ships, and change the effective date above.</p>
+</article>
+<article id="terms" class="page" role="tabpanel" aria-labelledby="terms-tab">
+<h1>Convergence: Terms of Service</h1>
+<p class="draft"><strong>DRAFT for the owner's review (GG-T472, 2026-11-20; refreshed GG-T1540, 2026-11-27). Not legal advice.</strong> Fill in the bracketed fields and have it reviewed before release; host it at a public URL and link it from the store listings (and in-game, from Settings or the Shard Store, if you want it one tap away).</p>
+<p><strong>Effective date:</strong> <mark class="owner">[date of first release]</mark></p>
+<p><strong>Developer:</strong> MindAttic, <mark class="owner">[legal entity name, address, country]</mark></p>
+<p><strong>Contact:</strong> <mark class="owner">[support email, owner decision GG-T1558]</mark></p>
+<h2>1. The game</h2>
+<p>Convergence: Fall of Somnolith ("the Game") is a single-player game licensed, not sold, to you for personal, non-commercial use on devices you own or control, under these terms and the terms of the store you got it from (Google Play's Terms of Service or Apple's Licensed Application End User License Agreement, which also apply). If these terms conflict with the store's mandatory terms, the store's terms win.</p>
+<h2>2. Mana Shards (virtual currency)</h2>
+<ul><li>Mana Shards ("Shards") are an in-game currency. They can be <strong>earned in play, exchanged for in-game gold</strong> at the rate shown in the Shard Store (currently 6 gold per Shard), or <strong>bought with real money</strong> in packs through Google Play or the App Store at the prices the store shows (currently 100 Shards per US$1.00 or the local equivalent the store sets).</li><li>Shards and everything bought with them (a random hero summon, an instant Rested refill, a lucky craft) are a <strong>limited, revocable licence</strong> to use in-game content. They have no cash value, can't be exchanged for real money or anything outside the Game, and can't be sold or transferred.</li><li><strong>Random items.</strong> The Shard summon brings one hero at random from the heroes you don't yet have; every one of them is equally likely. A lucky craft raises the chance of a Masterwork result by the amount the Forge shows; it does not guarantee one. <mark class="owner">[Owner: keep this paragraph in step with the in-game odds disclosure.]</mark></li><li>Your Shards live in your save on your device. If you use the optional cloud save (Google Play Games or iCloud) or a Transfer save code, copies of your save, Shards included, are held by Google or Apple, or by you. <strong>We can't restore Shards lost because a save was deleted, a device was lost or reset without a backup or cloud copy, or the app was uninstalled without one</strong>, because we hold no copy of your save. Purchases are tied to the save that was loaded when the purchase completed.</li><li>We may change Shard prices, packs, exchange rates and what Shards buy in future updates. We won't take away Shards you already have except as stated in section 3.</li></ul>
+<h2>3. Payments and refunds</h2>
+<ul><li>All real-money payments are processed by Google or Apple. Their refund policies apply; contact them for refunds.</li><li>If a purchase is refunded or reversed, we may remove the Shards it granted, but only those still unspent; we never take gold or other items in their place.</li><li>If you were charged but your Shards didn't arrive, restart the Game with the same save loaded and an internet connection: an unfinished purchase is delivered again automatically. If it still doesn't arrive, contact <mark class="owner">[support email]</mark> with the store's order number.</li><li>Where local consumer law gives you rights that can't be waived (for example, EU/UK withdrawal rules for digital content), those rights are not affected. By buying Shards you ask for them to be delivered immediately, and you acknowledge that, where the law allows, this means the right of withdrawal no longer applies once they're delivered.</li></ul>
+<h2>4. Fair use</h2>
+<p>The optional cloud save depends on Google Play Games or iCloud and is provided as is; those services' terms apply to it, and a cloud copy may be unavailable or replaced by a newer one from another device (the Game asks first). A Transfer save code contains your whole save: keep it to yourself; a code that was edited or came from someone else is used at your own risk.</p>
+<p>Don't reverse-engineer, cheat-modify or redistribute the Game except as the law allows. Single-player saves are yours to play as you like; we don't police them, but we can't help with saves that were edited.</p>
+<h2>5. Availability and changes</h2>
+<p>We may update, change or stop offering the Game or any feature. The Game is provided "as is", to the extent the law allows, without warranties. To the extent the law allows, our total liability to you is limited to the amount you paid for Mana Shards in the 12 months before the claim.</p>
+<h2>6. Privacy</h2>
+<p>See the Privacy Policy (<mark class="owner">[URL]</mark>). In short: no accounts of our own, no ads, no analytics SDK; optional cloud save through Google Play Games or iCloud; purchases go through Google/Apple.</p>
+<h2>7. Law and contact</h2>
+<p>These terms are governed by the laws of <mark class="owner">[jurisdiction]</mark>, except where your local consumer law says otherwise. Questions: <mark class="owner">[support email]</mark>.</p>
+</article>
+<article id="support" class="page" role="tabpanel" aria-labelledby="support-tab">
+<h1>Convergence: Support</h1>
+<p class="draft"><strong>DRAFT for the owner's review (GG-T1542, 2026-12-07).</strong> The bracketed fields are owner inputs (GG-T1541); fill them with the same values as <a href="#privacy">privacy-policy.md</a> and <a href="#terms">terms.md</a>. Published, with those two, as the self-contained page in <code>docs/design/legal-pages/</code> at the URLs in <code>Assets/Convergence/Meta/StoreLinks.cs</code>.</p>
+<p><strong>App:</strong> Convergence: Fall of Somnolith (Android package and iOS bundle id both <code>com.mindattic.convergence</code>)</p>
+<p><strong>Developer:</strong> MindAttic, <mark class="owner">[legal entity name, address, country]</mark></p>
+<p><strong>Contact:</strong> <mark class="owner">[support email, owner decision GG-T1558]</mark></p>
+<p>Write to the address above with your device model, the app version (Settings &gt; About shows it, for example "Version 1.0.0 (build 1a2b3c4d)") and what happened. For a purchase, include the store's order number. We answer in English, usually within <mark class="owner">[response time, owner to set]</mark>.</p>
+<h2>Purchases and refunds</h2>
+<p><strong>I was charged but my Mana Shards didn't arrive.</strong> Restart the game with the same save loaded and an internet connection: an unfinished purchase is delivered again automatically. If it still hasn't arrived, write to us with the store's order number (Google Play: the "GPA." number in your Google Play order history; App Store: the order id in your Apple purchase history).</p>
+<p><strong>How do I get a refund?</strong> Payments are taken by Google Play or the App Store, not by us, so refunds go through them: Google Play at <a href="https://support.google.com/googleplay/answer/2479637">https://support.google.com/googleplay/answer/2479637</a>, Apple at <a href="https://reportaproblem.apple.com">https://reportaproblem.apple.com</a>. If a purchase is refunded, the game may remove the Shards it granted that are still unspent (Terms, section 3).</p>
+<p><strong>A purchase is "pending".</strong> It is waiting for the store, for example for a parent's approval (Family Link, Ask to Buy) or a slow payment method. It arrives on its own once the store completes it.</p>
+<h2>Cloud save</h2>
+<p><strong>Is my progress backed up?</strong> On Android the game signs in to Google Play Games and keeps each save slot in your Play Games cloud storage. On iOS, with iCloud on for your Apple ID and for the game, each slot is kept in your iCloud. We run no server and cannot see or restore these copies; they belong to your Google or Apple account.</p>
+<p><strong>I reinstalled or changed phones.</strong> Sign in with the same Google account (Android) or Apple ID (iOS), open the game and choose <strong>Restore from cloud</strong> on the Load screen: the device's empty slots fill from your cloud copies. When the cloud copy is newer than the one on the device, it asks before replacing anything.</p>
+<h2>Moving a save without the cloud (Transfer save)</h2>
+<p>Settings &gt; Data &gt; <strong>Transfer save</strong> shows a save slot as a code starting <code>GGS1.</code>; copy it somewhere safe. On the other device, Settings &gt; Data &gt; <strong>Import save</strong> reads it into an empty slot. The code is your whole save, Shards included: anyone you give it to can load it, so keep it to yourself. A code whose purchases are already in another slot on the same device is refused.</p>
+<h2>Deleting your data</h2>
+<p>We hold no copy of your data, so there is nothing to ask us to delete. To erase everything the game keeps, use Settings &gt; Data &gt; <strong>Delete all game data</strong>: after two confirmations it deletes every profile, save slot and setting on the device and every slot's cloud copy (Google Play Games or iCloud). Purchased Shards, products and cosmetics are lost too and are not refunded. Uninstalling also removes the data on the device, but not the cloud copies or your device backups.</p>
+<h2>More</h2>
+<ul><li><a href="#privacy">Privacy policy</a></li><li><a href="#terms">Terms of service</a></li></ul>
+</article>
+<!-- END pages -->
+  </main>
+  <footer>
+    <p>&copy; MindAttic. No cookies, no tracking. Source: <code>docs/legal/privacy-policy.md</code>, <code>terms.md</code> and <code>support.md</code> (GG-T1542); edit those, then regenerate this page. Highlighted brackets are owner inputs still to fill (GG-T1541).</p>
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -60,7 +60,7 @@ Today: 52 rows, 12 missing, 19 partial, 11 owner, 10 done.
 
 | # | Item | Status | Evidence | Gap ticket | Re-check after |
 |---|---|---|---|---|---|
-| S1 | Privacy policy and terms at public URLs | **missing** | `docs/legal/privacy-policy.md` and `docs/legal/terms.md` carry `[privacy contact email]` / `[URL]` placeholders and are not hosted (`docs/STORE_LISTING.md` 7b) | GG-T1540, GG-T1541, GG-T1542 | - |
+| S1 | Privacy policy and terms at public URLs | **partial** | GG-T1542: the policy, terms and `docs/legal/support.md` are built into one self-contained page, `docs/design/legal-pages/` (regenerated from the .md by `tools/legal_pages.py`), and the game's URLs are in `Assets/Convergence/Meta/StoreLinks.cs`: `https://mindattic.github.io/Convergence.Game/legal/#privacy`, `#terms`, `#support`. Not live yet: the Pages site publishes only the brochure (see Legal pages hosting below), and the docs still carry the owner's `[privacy contact email]` / `[support email]` / `[URL]` markers | GG-T1541, GG-T1542 | - |
 | S2 | GDPR / COPPA (target audience) | **partial** | Policy says the game is not directed at under-13s, pending the owner's confirmation; no personal data leaves the device except through the stores' purchase and cloud-save services | GG-T1541, GG-T1534 | GG-T1289 |
 | S3 | Account deletion / data erasure | **done** | No accounts, so the account-deletion rules do not apply. Settings > Data > **Delete all game data** (GG-T1580, BIBLE §15.4) erases, after two confirms, every profile, save slot and setting on the device, the account wallet (Shards, owned products, cosmetics; not refunded) and every slot's cloud copy (Play Games snapshot delete, iCloud key removal, GG-T1544). GDPR erasure is self-service in the game; the privacy policy should name this row as the way to erase data | - | - |
 | S4 | Crash reporting and analytics consent | **partial** | `App/Services/CrashReporter.cs` writes C# exceptions to `Diagnostics/errors.jsonl` on the device only; native crashes reach Android vitals and the Xcode Organizer; no analytics, so no consent toggle yet | GG-T1545, GG-T1546, GG-T1543 | - |
@@ -73,10 +73,30 @@ Today: 52 rows, 12 missing, 19 partial, 11 owner, 10 done.
 | S11 | Offline behaviour and interruptions | **partial** | The game plays offline; boot, Shard Store, cloud-save offer/Restore and Play Games sign-in are not audited with no network or a captive portal | GG-T1549 | GG-T1258 |
 | S12 | Versioning | **partial** | `version.txt` = `1` becomes `bundleVersion`; build numbers are the commit count (`ConvergenceBuild.AndroidVersionCode`, iOS `buildNumber`); no semantic version or release notes | GG-T1512 | - |
 | S13 | Release pipeline | **partial** | `tools/build.ps1` builds each platform; no one-command release with gates and no scripted upload | GG-T1513, GG-T1514 | - |
-| S14 | Support contact | **missing** | `docs/STORE_LISTING.md` 7b: support email, support URL and privacy contact are 'owner to supply'; no About section in Settings | GG-T1541, GG-T1542, GG-T1543 | GG-T1258 |
+| S14 | Support contact | **partial** | Support page written (`docs/legal/support.md`: contact, purchases and refunds, cloud save, Transfer save, deleting data) and its URL is `StoreLinks.Support`; the support email is still the owner's (`docs/STORE_LISTING.md` 7b); Settings > About links it (GG-T1543) | GG-T1541, GG-T1542, GG-T1543 | GG-T1258 |
 | S15 | Stale `Editor/GaidenBuild.cs` duplicate | **missing** | `Assets/Convergence/Editor/GaidenBuild.cs` still exists beside `ConvergenceBuild.cs` (a second AssetPostprocessor and Prose pre-build hook) | GG-T1511 | - |
 | S16 | Game name | **owner** | Chosen: Convergence: Fall of Somnolith (GG-T2195); app name and docs say it (GG-T2249, GG-T2254); trademark search and package id (GG-T2239) remain | GG-T573 | - |
 | S17 | Story text published from Prose | **owner** | The slice's crawls, descriptions and barks wait for the owner's approval in Prose | GG-T1520 | GG-T1270 |
+
+## Legal pages hosting (GG-T1542, checked 2026-12-07)
+
+The repo (`mindattic/convergence.game`) is **public** and GitHub Pages is **on** (`https://mindattic.github.io/Convergence.Game/`,
+built by `.github/workflows/docs.yml`). That workflow calls MindAttic.Agency's shared `brochure-pages.yml`, which
+publishes only the brochure built from `.github/brochure.json` (index.html, 404, theme, screenshots): no file under
+`docs/` reaches the site, so the legal pages are not public yet. Owner decision, one of:
+
+1. **Publish the legal pages with the brochure (recommended).** Teach MindAttic.Agency's `build-brochure.ps1` to copy a
+   repo's `docs/design/legal-pages/` folder to `/legal/` (a change in MindAttic.Agency, which every brochure repo
+   shares). The URLs in `StoreLinks.cs` then load as they stand; add them to `brochure.json` `links` so the brochure
+   footer shows them.
+2. **Host on mindattic.com.** Put the three pages on the studio site (for example `https://mindattic.com/convergence/privacy`)
+   and change the three constants in `StoreLinks.cs` and 7b of `docs/STORE_LISTING.md`.
+3. **Link the files on GitHub** (`https://github.com/mindattic/Convergence.Game/blob/main/docs/legal/privacy-policy.md`
+   and the rest). Public today with no work, but the page carries GitHub's chrome and the draft banner; acceptable to
+   both stores only as a stop-gap.
+
+Whichever is chosen, fill the owner markers first (GG-T1541), run `python tools/legal_pages.py`, and fetch each URL
+before entering it in Play Console and App Store Connect.
 
 ## Owner-only
 

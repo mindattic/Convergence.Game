@@ -1,0 +1,36 @@
+*,*::before,*::after{box-sizing:border-box}
+:root {
+  color-scheme: dark;
+  --bg: #0d0f14;
+  --panel: #151821;
+  --line: #2a2f3d;
+  --fg: #e6e8ee;
+  --muted: #9097a8;
+  --accent: #7fd1ff;
+  --owner: #b99cff;
+  --display: "Segoe UI", system-ui, sans-serif;
+  --body: "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+html, body { background: var(--bg); color: var(--fg); margin: 0; }
+body { font-family: var(--body); font-size: 16px; line-height: 1.6; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 40px; }
+.wrap { max-width: 760px; margin: 0 auto; display: grid; gap: 18px; }
+header { display: grid; gap: 10px; }
+.brand { font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tabs a { color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; min-height: 44px; display: inline-flex; align-items: center; }
+.tabs a:hover { color: var(--fg); }
+.tabs a[aria-selected="true"] { color: var(--bg); background: var(--accent); border-color: var(--accent); font-weight: 600; }
+.page { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 20px 16px; min-width: 0; overflow-wrap: anywhere; }
+.js .page { display: none; }
+.js .page.current { display: block; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(22px, 4vw, 30px); margin: 14px 0 10px; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 18px; color: var(--accent); margin: 24px 0 6px; }
+p, ul { margin: 8px 0; }
+ul { padding-left: 22px; }
+li { margin: 6px 0; }
+a { color: var(--accent); }
+code { font-family: var(--mono); font-size: 13px; background: #1d2130; border-radius: 4px; padding: 0 4px; }
+.draft { color: var(--muted); border-left: 3px solid var(--owner); padding-left: 12px; }
+mark.owner { background: transparent; color: var(--owner); border-bottom: 1px dashed var(--owner); }
+footer { color: var(--muted); font-size: 13px; }
