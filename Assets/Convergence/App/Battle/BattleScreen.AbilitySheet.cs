@@ -40,7 +40,7 @@ namespace Convergence.App
             cell.name = "abilities";
             Ui.Pressable(cell);
             var thumb = new VisualElement { name = "abilities-thumb" };
-            Ui.Marquee(CellFace(cell, thumb, "Abilities"));
+            Ui.Marquee(CellFace(cell, thumb, "Abilities"), grow: false); // GG-T2403: a growing clip would split the cell with the icon and lift the label off the shared baseline
             var dot = Ui.El(null, cell);
             dot.name = "abilities-dot";
             dot.pickingMode = PickingMode.Ignore;
