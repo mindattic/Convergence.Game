@@ -73,13 +73,29 @@ namespace Convergence.App
 
             var dests = CampMenu.Build(c, s, App.Settings);
             CampDestination Dest(string id) => dests.FirstOrDefault(d => d.Id == id);
+
+            // The body's windows are one stack a Kit.Gap apart (each window's own margin), anchored to the bottom of the body,
+            // so the NEXT card's one filled Fight button sits in the thumb zone above the Craft/Journal row and the nav
+            // (DESIGN_SYSTEM §5); the spare height is the backdrop above the stack, never a band inside it (GG-T2413). A short
+            // screen scrolls instead of clipping.
+            var body = new ScrollView();
+            body.style.flexGrow = 1;
+            col.Add(body);
+            var page = body.contentContainer;
+            page.style.justifyContent = Justify.FlexEnd;
+            body.contentViewport.RegisterCallback<GeometryChangedEvent>(_ =>
+            {
+                float vh = body.contentViewport.layout.height;
+                if (!float.IsNaN(vh) && vh > 0f) page.style.minHeight = Mathf.Floor(vh);
+            });
+
             // Mode banner (GG-T1962): names the road-or-camp mode (TravelRules) in one line and carries its one action, the
             // Inn's rest: "Set up camp" on the road, "Rest" once camped (GG-T1612, GG-T1786). Respec lives on Talents (GG-T2085).
             bool road = TravelRules.OnTheRoad(s);
             int wounded = s.Party.Select(s.Hero).Count(h => h != null && Convergence.Meta.Inn.MissingHp(c, s, h) > 0);
             var inn = Dest(CampMenu.Inn);
             var respec = Dest(CampMenu.Respec);
-            var banner = Ui.Window(null, col);
+            var banner = Ui.Window(null, page);
             banner.name = "camp-mode";
             banner.style.flexShrink = 0;
             var modeRow = Ui.El("row", banner);
@@ -94,20 +110,7 @@ namespace Convergence.App
                 rest.style.marginLeft = Space.S16;
             }
             if (inn != null && !inn.Open && !string.IsNullOrEmpty(inn.Hint)) Ui.Note(inn.Hint, banner).name = "locked-inn";
-            ObjectiveLine.Add(col); // GG-T2078: the one thing to do next; a tap shows it on the map
-
-            // The NEXT card anchors to the bottom of the body, so its one filled Fight button sits in the thumb zone above
-            // the tiles and nav (DESIGN_SYSTEM §5); a short screen scrolls instead of clipping.
-            var body = new ScrollView();
-            body.style.flexGrow = 1;
-            col.Add(body);
-            var page = body.contentContainer;
-            page.style.justifyContent = Justify.FlexEnd;
-            body.contentViewport.RegisterCallback<GeometryChangedEvent>(_ =>
-            {
-                float vh = body.contentViewport.layout.height;
-                if (!float.IsNaN(vh) && vh > 0f) page.style.minHeight = Mathf.Floor(vh);
-            });
+            ObjectiveLine.Add(page); // GG-T2078: the one thing to do next; a tap shows it on the map
 
             // GG-T75 (§25.12.1): once the Caravan station is open, a rotating one-line crew bark at the top of the body.
             if (Features.Caravan && CampUnlocks.CaravanOpen(s))
@@ -117,15 +120,16 @@ namespace Convergence.App
                 CaravanScreen.BarkLine(c, s, gossip);
             }
 
-            // Crucible card (§22.10): endless waves; closed mid-expedition or before its milestone, saying why.
+            // Crucible card (§22.10): endless waves; closed mid-expedition or before its milestone, it shrinks to one compact
+            // disabled row whose value says why (GG-T2413).
             var crucible = Dest(CampMenu.Crucible);
             if (crucible != null)
             {
                 var card = Ui.Window(null, page);
-                var row = Ui.MenuRow(crucible.Label, crucible.Value, crucible.Open ? (Action)(() => App.Router.Push(new CrucibleScreen())) : null, card, null, crucible.Open);
+                var row = Ui.MenuRow(crucible.Label, crucible.Open ? crucible.Value : crucible.Hint, crucible.Open ? (Action)(() => App.Router.Push(new CrucibleScreen())) : null, card, null, crucible.Open);
                 row.name = crucible.Open ? "camp-crucible" : "locked-crucible";
                 row.KindIcon(crucible.Open ? RowKind.Crucible : RowKind.Locked);
-                if (!crucible.Open) Subline(row, crucible.Hint);
+                row.EnableInClassList("menu-row--compact", !crucible.Open);
             }
 
             var campaign = Ui.Window(null, page);
@@ -177,8 +181,12 @@ namespace Convergence.App
             //   nav-campaign: camp-adventure;  nav-heroes: camp-heroes;  nav-summon: camp-summon-circle, camp-mercenaries;
             //   nav-shop: camp-merchant, camp-diamonds
             // (each locked-<name> while that member is closed).
-            var grid = Ui.El("kit-pillar", page);
+            // Craft and Journal are secondary buttons in the kit's standard style, a Kit.Gap apart and on the windows' edges.
+            var grid = Ui.El("row", page);
             grid.name = "camp-tiles";
+            grid.style.flexShrink = 0;
+            grid.style.marginLeft = grid.style.marginRight = grid.style.marginBottom = Space.S8;
+            grid.style.marginTop = Kit.Gap - Space.S8;
             var nav = Ui.NavBar(frame, this);
             var groups = new Dictionary<CampGroup, VisualElement>();
             foreach (var d in dests)
@@ -186,7 +194,7 @@ namespace Convergence.App
                 VisualElement host;
                 if (d.Group == CampGroup.Craft || d.Group == CampGroup.Journal)
                 {
-                    if (!groups.TryGetValue(d.Group, out host)) groups[d.Group] = host = GroupTile(grid, dests, d.Group);
+                    if (!groups.TryGetValue(d.Group, out host)) groups[d.Group] = host = GroupButton(grid, dests, d.Group, groups.Count > 0);
                 }
                 else
                 {
@@ -202,19 +210,6 @@ namespace Convergence.App
                 marker.pickingMode = PickingMode.Ignore;
             }
 
-            // GG-T518: a closed destination's hint sits whole, wrapping if it must, in small type under the row's name.
-            void Subline(VisualElement row, string text)
-            {
-                if (string.IsNullOrEmpty(text)) return;
-                var name = row.Q<Label>("label");
-                var stack = Ui.El("col", row);
-                stack.style.flexGrow = 1f; stack.style.flexShrink = 1f;
-                row.Insert(row.IndexOf(name), stack);
-                stack.Add(name);
-                var sub = Ui.Text(text, "small dim", stack);
-                sub.name = "hint";
-                sub.style.whiteSpace = WhiteSpace.Normal;
-            }
             MercenaryCamp.OnCamp(this);
             CampCoach.OnHub(this); // GG-T539: a vendor who just joined, or a first piece of gear to put on, gets its lesson
         }
@@ -308,23 +303,25 @@ namespace Convergence.App
             return tile;
         }
 
-        /// <summary>The Craft or Journal tile: open if any member is, badged if any member waits, else dimmed with the
-        /// group's first hint; it opens the group's <see cref="CampGroupScreen"/>.</summary>
-        private static VisualElement GroupTile(VisualElement grid, List<CampDestination> dests, CampGroup group)
+        /// <summary>The Craft or Journal button (GG-T2413: the kit's standard secondary button, not a tile): open if any member
+        /// is, badged if any member waits, else padlocked and its tap toasts the group's first hint; it opens the group's
+        /// <see cref="CampGroupScreen"/>. <paramref name="after"/> sets it a Kit.Gap from the button before it.</summary>
+        private static VisualElement GroupButton(VisualElement row, List<CampDestination> dests, CampGroup group, bool after)
         {
             bool open = CampMenu.GroupOpen(dests, group);
             string label = group == CampGroup.Craft ? "Craft" : "Journal", hint = CampMenu.GroupHint(dests, group);
-            var tile = Ui.El("kit-tile", grid);
-            tile.name = (open ? "camp-" : "locked-") + label.ToLowerInvariant();
-            tile.EnableInClassList("kit-tile--locked", !open);
-            var icon = tile.KindIcon(group == CampGroup.Craft ? RowKind.Craft : RowKind.Codex, Art.UiIcon(group == CampGroup.Craft ? "hub-craft" : "hub-journal"));
+            var b = RowIcon.IconButton(label, group == CampGroup.Craft ? RowKind.Craft : RowKind.Codex,
+                open ? (Action)(() => App.Router.PushOrReturn(new CampGroupScreen(group))) : () => App.Toast(hint),
+                null, row, false, Art.UiIcon(group == CampGroup.Craft ? "hub-craft" : "hub-journal"));
+            b.name = (open ? "camp-" : "locked-") + label.ToLowerInvariant();
+            b.style.flexGrow = 1; b.style.flexBasis = 0; b.style.minWidth = 0;
+            b.style.paddingLeft = b.style.paddingRight = Space.S16;
+            b.style.marginLeft = after ? Kit.Gap : Space.S0;
+            b.style.marginRight = b.style.marginTop = b.style.marginBottom = Space.S0;
+            var icon = b.Q(className: RowIcon.Class);
             if (!open) RowIcon.Badge(icon, RowKind.Locked);
             else if (CampMenu.GroupBadge(dests, group)) RowIcon.Badge(icon, RowKind.New);
-            Ui.Marquee(Ui.Text(label, "kit-tile-label", tile));
-            if (!open && !string.IsNullOrEmpty(hint)) Ui.Text(hint, "kit-tile-value", tile).name = "hint";
-            if (open) Ui.Tappable(tile, () => App.Router.PushOrReturn(new CampGroupScreen(group)), "ui.select");
-            else Ui.Tappable(tile, () => App.Toast(hint), "ui.error");
-            return tile;
+            return b;
         }
 
         /// <summary>A destination's icon in the menu set (docs/ICONS.md, hub tiles and stations).</summary>
