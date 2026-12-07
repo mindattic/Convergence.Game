@@ -51,6 +51,19 @@ namespace Convergence.Core.Content
         public List<SpawnDef> Enemies = new List<SpawnDef>();
     }
 
+    /// <summary>GG-T2432 (BIBLE §14.26): what a power site is. A place of power is one tile or a 2x2; a leyline is a
+    /// connected run of tiles, weaker, that joins places or crosses the board.</summary>
+    public enum PowerSiteKind { Place, Leyline }
+
+    /// <summary>GG-T2432 (BIBLE §14.26): one authored power site: its kind, the school it favours (an ability of that damage
+    /// type cast from it gains <see cref="Battle.BattleConfig.PowerSchoolBonus"/> more; null = none) and its tiles.</summary>
+    public sealed class PowerSiteDef
+    {
+        public PowerSiteKind Kind;
+        public DamageType? School;
+        public List<Coord> Tiles = new List<Coord>();
+    }
+
     public sealed class StageDef
     {
         public string Id;
@@ -68,6 +81,9 @@ namespace Convergence.Core.Content
         public List<WaveDef> Waves = new List<WaveDef>();
         /// <summary>Region rule ids (regionrules.json, GG-T359) this stage plays under, on top of its theme's.</summary>
         public List<string> Rules = new List<string>();
+        /// <summary>GG-T2432 (BIBLE §14.26): the stage's places of power and leylines, fixed for the whole battle. None
+        /// authored = a campaign battle may roll one place of power (<see cref="Battle.BattleConfig.PowerSiteChance"/>).</summary>
+        public List<PowerSiteDef> PowerSites = new List<PowerSiteDef>();
         /// <summary>GG-T542: the tutorial battle's lesson set-ups: which foe a lesson brings on when its situation isn't on
         /// the board (a <see cref="TutorialSceneDef"/> per lesson id). Read only in a tutorial battle.</summary>
         public List<TutorialSceneDef> Scenes = new List<TutorialSceneDef>();

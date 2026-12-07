@@ -70,6 +70,10 @@ namespace Convergence.Core.Battle
         public int Difficulty = DifficultyTable.Neutral;
         /// <summary>The turn mode (§2.13, GG-T767): who on the party may act, and when. Default <see cref="TurnMode.PartyWindow"/>.</summary>
         public TurnMode TurnMode = TurnMode.PartyWindow;
+        /// <summary>GG-T2432 (§14.26): a stage with no authored power sites may roll one place of power
+        /// (<see cref="BattleConfig.PowerSiteChance"/>). The campaign's battles set it (<c>BattleFactory</c>); a hand-built
+        /// setup (a test, a preview) leaves it off, so its board is exactly what it authored.</summary>
+        public bool PowerSiteRoll;
         /// <summary>Points granted to the party mana pool before wave 1 (§3.1.0): mana carried on the road, Mana Casks and
         /// Well Rested; past <see cref="BattleConfig.PartyManaCapacity"/> they are lost.</summary>
         public int StartMana;
