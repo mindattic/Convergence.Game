@@ -131,10 +131,14 @@ namespace Convergence.App
                 Ui.Margin(card, Space.TargetHalfGap, Space.S16, Space.TargetHalfGap, Space.TargetHalfGap);
                 Ui.Pad(card, Space.S8, Space.S8, Space.S8, Space.S8);
                 var thumb = Ui.Thumb(id, card, Kit.Thumb);
-                var lv = Ui.Badge($"Lv {Progression.Level(h)}", thumb, "gold");
+                // GG-T2408: the level is a number on a dark plate hung off the thumb's top-left corner (the New badge
+                // takes the bottom-right), so the face stays clear; "Lv 4" at the one text size covered most of it.
+                var lv = Ui.Badge(Progression.Level(h).ToString(), thumb, "gold");
                 lv.name = "hero-level";
+                lv.style.backgroundColor = Palette.Ink;
                 lv.style.position = Position.Absolute;
-                lv.style.left = lv.style.bottom = Space.S0;
+                lv.style.left = lv.style.top = -Space.S8;
+                thumb.style.overflow = Overflow.Visible; // the art clips in its own thumb-clip box
                 if (NextAbility.Ready(C, S, id)) RowIcon.Badge(thumb, RowKind.New);
                 var name = Ui.Caption(C.TryClass(id)?.Name ?? id, card, inParty ? "t-heavy" : "t-heavy dim");
                 Ui.Margin(name, top: Space.S8);

@@ -92,28 +92,6 @@ namespace Convergence.App
                 for (int r = -n; r <= n; r++)
                     if (board.Contains((q, r))) points.Add((q, r));
 
-            // Corner labels: the stat ids, just outside each corner, at the 30-px floor (POL-A2) in the real Heavy
-            // cut, not faux bold (POL-A3) (GG-T1068).
-            for (int k = 0; k < 6; k++)
-            {
-                var id = k < stats.Count ? stats[k]?.Id : null;
-                if (string.IsNullOrEmpty(id)) continue;
-                var at = centre + corners[k] * (BoardRadius + 40f);
-                var label = new Label(id) { pickingMode = PickingMode.Ignore };
-                label.style.position = Position.Absolute;
-                label.style.left = at.x - Size.HexLabelW / 2f;
-                label.style.top = at.y - Size.HexLabelH / 2f;
-                label.style.width = Size.HexLabelW;
-                label.style.height = Size.HexLabelH;
-                label.style.unityTextAlign = TextAnchor.MiddleCenter;
-                // TypeScale.Caption (30px, POL-A2's caption floor) matches this comment's own "30-px floor" above;
-                // TypeFloor.ShrinkMin (24px) is a different, smaller floor (GG-T2184).
-                label.style.fontSize = TypeScale.Caption;
-                Fonts.UseHeavy(label);
-                label.style.color = statColors[k];
-                Add(label);
-            }
-
             generateVisualContent += Draw;
             RegisterCallback<PointerMoveEvent>(e => SetHover(HitTest(e.localPosition)));
             RegisterCallback<PointerLeaveEvent>(_ => SetHover(null));
@@ -131,7 +109,59 @@ namespace Convergence.App
             var host = new PanZoomView(state) { MinScale = 0.25f };
             view = new SkillHexView(board);
             host.Add(view);
+            view.AddCornerLabels(host);
             return host;
+        }
+
+        /// <summary>
+        /// The corner labels (the stat ids) on a layer over <paramref name="host"/>'s viewport rather than in the scaled
+        /// board (GG-T2408): fitted whole, the board draws at well under half size, which took labels drawn inside it far
+        /// below the 30-px floor (R8). Here they are kit captions at the one GUI size, in the real Heavy cut (POL-A3), each
+        /// placed just outside its corner wherever the pan and zoom put it, kept inside the viewport, and hidden while
+        /// its corner is panned out of view. The layer takes no taps, so every node under a label still answers.
+        /// </summary>
+        private void AddCornerLabels(PanZoomView host)
+        {
+            var layer = new VisualElement { name = "skill-hex-labels", pickingMode = PickingMode.Ignore };
+            layer.style.position = Position.Absolute;
+            layer.style.left = layer.style.top = layer.style.right = layer.style.bottom = Space.S0;
+            host.hierarchy.Add(layer);
+
+            var stats = Board.Def.Stats ?? new List<SkillHexStatDef>();
+            var labels = new List<(Label Label, Vector2 Corner, Vector2 Dir)>();
+            for (int k = 0; k < 6; k++)
+            {
+                var id = k < stats.Count ? stats[k]?.Id : null;
+                if (string.IsNullOrEmpty(id)) continue;
+                var label = Ui.Caption(id, layer, "t-heavy");
+                label.name = "skill-hex-label-" + id.ToLowerInvariant();
+                label.style.position = Position.Absolute;
+                label.style.color = statColors[k];
+                labels.Add((label, centre + corners[k] * BoardRadius, corners[k]));
+            }
+
+            void Place()
+            {
+                var view = host.layout.size;
+                if (float.IsNaN(view.x) || view.x <= 0f) return;
+                foreach (var (label, corner, dir) in labels)
+                {
+                    var size = label.layout.size;
+                    if (float.IsNaN(size.x)) size = Vector2.zero;
+                    var at = host.Pan + corner * host.Scale;
+                    bool shown = at.x >= 0f && at.y >= 0f && at.x <= view.x && at.y <= view.y;
+                    label.style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;
+                    if (!shown) continue;
+                    // Out from the corner by the label's own half extent along that direction, plus a gap.
+                    float reach = Mathf.Abs(dir.x) * size.x / 2f + Mathf.Abs(dir.y) * size.y / 2f + Space.S8;
+                    var mid = at + dir * reach;
+                    label.style.left = Mathf.Clamp(mid.x - size.x / 2f, 0f, Mathf.Max(0f, view.x - size.x));
+                    label.style.top = Mathf.Clamp(mid.y - size.y / 2f, 0f, Mathf.Max(0f, view.y - size.y));
+                }
+            }
+            host.Changed += Place;
+            host.RegisterCallback<GeometryChangedEvent>(_ => Place());
+            foreach (var (label, _, _) in labels) label.RegisterCallback<GeometryChangedEvent>(_ => Place());
         }
 
         /// <summary>The hero's trail: its Start path (hot) and the nodes it bought since (accent).</summary>
