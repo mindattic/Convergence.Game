@@ -13,6 +13,8 @@ namespace Convergence.App
     /// <summary>The Hero screen's Equip tab (§25.4, GG-T435).</summary>
     internal sealed class EquipTab : HeroTab
     {
+        /// <summary>The slot grid's columns: the layout grid's 4 (docs/DESIGN_SYSTEM.md §5), as the tiles' USS flex-basis sets them.</summary>
+        private const int GridColumns = 4;
         private EquipmentSlot slot = EquipmentSlot.Weapon;
         private string previewId;
         public override string Id => "equip";
@@ -54,10 +56,12 @@ namespace Convergence.App
                 var tile = Ui.El("kit-tile equip-tile", slotGrid);
                 tile.name = "equip-slot-" + sl; // GG-T448: so a specific slot can be selected by automation without clicking its display text
                 tile.KindIcon(RowKind.Item, it != null ? Art.ItemIcon(it.Id) : Art.UiIcon(HeroIcons.Slot(sl))); // GG-T718: the worn piece, else the slot's category icon
-                Ui.Text(ItemUi.SlotName(sl), "kit-tile-label", tile);
+                // GG-T2416: every slot tile's words at the one GUI size (R8): they wrap at that size rather than each
+                // shrinking to its own need, which drew a short name small and a long one (given up on) large.
+                Ui.Text(ItemUi.SlotName(sl), "kit-tile-label " + TextFit.NoFitClass, tile);
                 var valueRow = it != null && (mastery || enchanted) ? Ui.El("icon-line", tile) : tile;
                 if (it != null && mastery) valueRow.Add(RowIcon.SetIcon("cur-masterwork", RowIcon.InlineClass));
-                var value = Ui.Text(it == null ? "Empty" : it.Name, "kit-tile-value", valueRow);
+                var value = Ui.Text(it == null ? "Empty" : it.Name, "kit-tile-value " + TextFit.NoFitClass, valueRow);
                 if (it != null && enchanted) valueRow.Add(RowIcon.SetIcon("itemcat-enchanted", RowIcon.InlineClass));
                 value.name = "value";
                 if (it != null) value.AddToClassList(Ui.RarityClass(it.Rarity));
@@ -65,16 +69,23 @@ namespace Convergence.App
                 tile.EnableInClassList("equip-tile--selected", sl == slot);
                 Ui.Tappable(tile, () => { slot = s2; previewId = null; Refresh(); }, "ui.select");
             }
+            // GG-T2416: the last row is filled out with empty cells, so its tiles keep the columns of the rows above
+            // instead of growing to share the row (11 slots drew 4/4/3 with a wider third row).
+            for (int n = AutoEquip.Slots.Count(); n % GridColumns != 0; n++)
+                Ui.El("kit-tile equip-tile", slotGrid).style.visibility = Visibility.Hidden;
 
             if (!h.Domesticated)
             {
                 var plan = AutoEquip.Plan(C, S, h);
                 var auto = Ui.Actions(slotList.contentContainer);
                 auto.name = "equip-auto";
-                var autoBtn = Ui.Button(plan.Count == 0 ? "Best gear on" : $"Auto-equip best ({plan.Count})",
-                    () => Done(AutoEquip.Apply(C, S, h), cue: "ui.equip"), null, auto, confirmTap: true);
+                // GG-T2416: a standard button across the row in both states; with nothing better in the bag a tap says so
+                // (it used to sit disabled and alone at the left, reading as broken).
+                var autoBtn = plan.Count == 0
+                    ? Ui.Button("Best gear on", () => App.Toast("Nothing in your bag beats what's on."), null, auto)
+                    : Ui.Button($"Auto-equip best ({plan.Count})", () => Done(AutoEquip.Apply(C, S, h), cue: "ui.equip"), null, auto, confirmTap: true);
                 autoBtn.name = "equip-auto-best";
-                Ui.SetEnabled(autoBtn, plan.Count > 0);
+                autoBtn.style.flexGrow = 1f;
                 foreach (var p in plan)
                     Ui.Caption($"{ItemUi.SlotName(p.Slot)}: {p.Item.Name}", slotList.contentContainer, "gold");
             }
