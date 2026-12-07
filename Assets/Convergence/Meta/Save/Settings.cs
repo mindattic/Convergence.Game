@@ -29,6 +29,9 @@ namespace Convergence.Meta
         /// direction 2026-12-04: the board reads as open ground, not a strict 6×8 grid); a faint grid still shows while a
         /// hero is held, so drop targets stay clear.</summary>
         public bool BoardGrid;
+        /// <summary>Settings → About → Share crash reports (GG-T1543): consent to send scrubbed error records. Off by
+        /// default; nothing reads it until a crash-reporting service is wired (GG-T1546).</summary>
+        public bool ShareCrashReports;
         /// <summary>Menu window theme by name: a preset from Resources/UI/themes.json or one of <see cref="CustomThemes"/>
         /// (GG-T407); unknown/missing names fall back to the default: Manapunk since 2026-11-22 (GG-T678), Dark before
         /// (see <see cref="DefaultMenuTheme"/>).</summary>

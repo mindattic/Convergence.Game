@@ -158,7 +158,7 @@ namespace Convergence.App
             // The active profile's settings (GG-T99, §15.4): one set for every save slot, kept in its settings.json.
             var st = App.Settings;
             // GG-T454: one scrolling list (the rows, then How to play), so the last rows are never cut off a short phone.
-            // GG-T1223: grouped into sections; GG-T1968 orders them Accessibility, Gameplay, Sound, Graphics, Display, Experimental, Data.
+            // GG-T1223: grouped into sections; GG-T1968 orders them Accessibility, Gameplay, Sound, Graphics, Display, Experimental, Data, then About (GG-T1543).
             var w = Ui.ListPanel(body, null, "settings-list");
             // GG-T750 (§26.7): every setting row leads with its own kind icon (GG-T1886), the save rows with the Save disk.
             VisualElement Row(RowKind kind, string label, string value, Action set, string name = null)
@@ -282,14 +282,27 @@ namespace Convergence.App
             importRow.KindIcon(RowKind.Save);
             if (Features.DiamondStore && DiamondExchange.Wallet != null) SpendingLimitRow(DiamondExchange.Wallet, w);
             DeleteAllDataRow(w);
-            if (Dev.DevOptions.Unlocked) DeveloperSection(w, Section);
-            // GG-T1330: version, legal links and third-party notices.
-            var about = Ui.MenuRow("About", "", () => App.Router.Push(new AboutScreen()), w);
+
+            // GG-T1543: the public pages (StoreLinks, GG-T1542), crash-report consent (inert until GG-T1546), then the
+            // GG-T1330 About screen (studio, copyright, third-party notices) and the version line CrashReporter records.
+            Section("About");
+            void Link(RowKind kind, string label, string url, string name)
+            {
+                var row = Ui.MenuRow(label, "Open", () => Legal.Open(url), w);
+                row.KindIcon(kind);
+                row.name = name;
+            }
+            Link(RowKind.Document, "Privacy policy", Legal.PrivacyPolicyUrl, "settings-privacy");
+            Link(RowKind.Document, "Terms of service", Legal.TermsUrl, "settings-terms");
+            Link(RowKind.Talk, "Support", Legal.SupportUrl, "settings-support");
+            Toggle(RowKind.Status, "Share crash reports", st.ShareCrashReports, v => st.ShareCrashReports = v, "settings-share-crash-reports");
+            var about = Ui.MenuRow("Credits and notices", "", () => App.Router.Push(new AboutScreen()), w);
             about.name = "settings-about";
             about.KindIcon(RowKind.Codex);
             var version = Ui.Note("Version " + Legal.VersionLine(), w);
             version.name = "settings-version";
             Dev.DevOptions.CountTaps(version); // GG-T1938: seven taps unlock the Developer section
+            if (Dev.DevOptions.Unlocked) DeveloperSection(w, Section);
             var help = Ui.El("col", w);
             help.name = "settings-help";
             Ui.Section("How to play", help);

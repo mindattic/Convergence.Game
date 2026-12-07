@@ -1,16 +1,18 @@
+using Convergence.Meta;
 using UnityEngine;
 
 namespace Convergence.App
 {
     /// <summary>
-    /// GG-T1330: the studio's legal links, in one place for the About screen (and the store listing to match). The URLs
-    /// are placeholders until the owner names the real pages and contact (GG-T1558).
+    /// GG-T1330: the studio's legal links, in one place for the About screen and Settings > About. The URLs are
+    /// <see cref="StoreLinks"/> (GG-T1542), placeholders until the owner confirms the host (GG-T1541).
     /// </summary>
     public static class Legal
     {
         public const string Studio = "MindAttic LLC";
-        public const string PrivacyPolicyUrl = "https://mindattic.com/privacy";
-        public const string TermsUrl = "https://mindattic.com/terms";
+        public const string PrivacyPolicyUrl = StoreLinks.PrivacyPolicy;
+        public const string TermsUrl = StoreLinks.Terms;
+        public const string SupportUrl = StoreLinks.Support;
 
         /// <summary>Resources path of the bundled third-party notices.</summary>
         public const string ThirdPartyNoticesResource = "Legal/ThirdPartyNotices";
