@@ -69,7 +69,7 @@ namespace Convergence.App
         private static float TrackX1 => TrayX0 - Space.S16 - IconSpan / 2f;
 
         // ── The recovery tray (GG-T319): after acting, a turn icon spends its recovery OFF the bar, here, between the
-        // track's right end and the stage edge. GG-T1954 (UX review #12): the tray is one "+N resting" chip, not a lattice
+        // track's right end and the stage edge. GG-T1954 (UX review #12): the tray is one chip (faded faces and "Back in 2.4s", GG-T2428), not a lattice
         // of dimmed diamonds; an icon flies into the chip, hides while it recovers, and flies back out onto the bar at its
         // entry when its recovery runs out. A tap on the chip lists who rests and when each comes back. ──
         /// <summary>The scale an icon shrinks to as it flies into the chip (and grows from as it leaves).</summary>
@@ -817,7 +817,7 @@ namespace Convergence.App
             foreach (var e in entries)
                 PlaceIcon(e, XOfU(SlideU(e.Id, at[e.Id])), TrackY, e.Id == nextActorEntry ? NextScale : 1f, 0f, now);
             foreach (var e in tray) PlaceIcon(e, TrayX0 + TrayW / 2f, TrackY, TrayScale, 1f, now);
-            SyncRestingChip(tray.Count);
+            SyncRestingChip(tray);
             SyncVanishedMarker();
             var cluster = new List<TimelineEntry>();
             void Flush()
@@ -1085,7 +1085,8 @@ namespace Convergence.App
                 if (iconPulseParts.TryGetValue(kv.Key, out var parts) && parts.sel != null)
                     PickRing(parts.sel, kv.Value, drawn.TryGetValue(kv.Key, out var de) && de.OwnerId == sel);
             if (slotSel != null && timelineSlot != null) PickRing(slotSel, timelineSlot, drawn.TryGetValue(slotEntry, out var sde) && sde.OwnerId == sel);
-            if (!dragging && board.Units.TryGetValue(sel, out var sv) && !sv.Dead) board.SetSelection(sv.Tile, sv.W, sv.H, Palette.White);
+            if (!dragging && InfoTilePick is Coord ip) board.SetSelection(ip, 1, 1, Palette.White); // GG-T2431: a picked board item
+            else if (!dragging && board.Units.TryGetValue(sel, out var sv) && !sv.Dead) board.SetSelection(sv.Tile, sv.W, sv.H, Palette.White);
             else board.SetSelection(null, 1, 1, Palette.White);
             // GG-T1948: the selected token stands lifted off its base plate inside the white ring.
             foreach (var kv in board.Units) kv.Value.SetLifted(!dragging && kv.Key == sel && !kv.Value.Dead);

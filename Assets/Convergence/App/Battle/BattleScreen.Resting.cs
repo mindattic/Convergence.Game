@@ -7,20 +7,26 @@ using UnityEngine.UIElements;
 namespace Convergence.App
 {
     /// <summary>
-    /// GG-T1954 (UX review #12): the recovery tray at the timeline's right end, collapsed to one "+N resting" kit chip.
-    /// Recovering icons hide inside it (BattleScreen.Timeline places them); a tap lists who rests and when each returns.
+    /// GG-T1954 (UX review #12): the recovery tray at the timeline's right end, collapsed to one kit chip. Recovering icons
+    /// hide inside it (BattleScreen.Timeline places them); a tap lists who rests and when each returns. GG-T2428 (owner: "+1
+    /// resting" meant nothing): the chip shows the resting actors' faded faces, soonest back first, and when the first one
+    /// rejoins the bar ("Back in 2.4s"), so it reads as "these come back" at a glance.
     /// </summary>
     public sealed partial class BattleScreen
     {
-        private VisualElement trayHost, restingChip;
+        /// <summary>Faces the chip shows before the rest wait in its tap card.</summary>
+        private const int RestingFacesMax = 3;
+        private VisualElement trayHost, restingChip, restingFaces;
         private Label restingLabel;
         private int restingShown = -1;
+        private string restingKey = "";
 
         /// <summary>GG-T1954: the tray's one control, a kit chip right-aligned at the stage edge and centred on the track, hidden
         /// while nobody rests. It never moves or pulses, so Reduce Motion changes nothing.</summary>
         private void BuildRestingChip(VisualElement frame)
         {
             restingShown = -1;
+            restingKey = "";
             trayHost = new VisualElement { name = "tl-tray", pickingMode = PickingMode.Ignore };
             trayHost.style.position = Position.Absolute;
             trayHost.style.width = TrayW;
@@ -36,17 +42,45 @@ namespace Convergence.App
             restingChip.style.maxWidth = TrayW;
             restingChip.style.flexShrink = 1; // beside the GG-T2160 vanished marker it narrows and wraps
             restingLabel = restingChip.Q<Label>();
-            restingLabel.style.whiteSpace = WhiteSpace.Normal; // a large type scale wraps to two lines rather than cutting the count
+            restingLabel.style.whiteSpace = WhiteSpace.Normal; // a large type scale wraps to two lines rather than cutting the time
             restingLabel.style.unityTextAlign = TextAnchor.MiddleCenter;
+            restingLabel.style.flexShrink = 1;
+            restingFaces = new VisualElement { name = "tl-resting-faces", pickingMode = PickingMode.Ignore };
+            restingFaces.style.flexDirection = FlexDirection.Row;
+            restingFaces.style.flexShrink = 0;
+            restingFaces.style.marginRight = Space.S8;
+            restingChip.Insert(0, restingFaces);
         }
 
-        private void SyncRestingChip(int n)
+        /// <summary>Brings the chip up to date with <paramref name="tray"/> (the resting entries, soonest back first): up to
+        /// <see cref="RestingFacesMax"/> faded faces, overlapped like the vanished marker's, and the first one's time back.</summary>
+        private void SyncRestingChip(System.Collections.Generic.List<TimelineEntry> tray)
         {
-            if (trayHost == null || n == restingShown) return;
-            restingShown = n;
-            restingChip.style.display = n > 0 ? DisplayStyle.Flex : DisplayStyle.None;
-            SyncTrayHost();
-            if (n > 0) restingLabel.text = PanelCopy(PanelState.RestingChip, n: n);
+            if (trayHost == null || State == null) return;
+            var shown = tray.Where(e => State.UnitById(e.OwnerId) is Unit o && o.Alive).ToList();
+            float secs = shown.Count > 0 && recoverView.TryGetValue(shown[0].Id, out var r) ? r.left / (float)BattleConfig.TicksPerSecond : 0f;
+            string time = $"{secs:0.0}";
+            if (restingShown != shown.Count)
+            {
+                restingShown = shown.Count;
+                restingChip.style.display = shown.Count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+                SyncTrayHost();
+            }
+            if (shown.Count == 0) return;
+            restingLabel.text = PanelCopy(PanelState.RestingChip, n: shown.Count - Mathf.Min(shown.Count, RestingFacesMax), extra: time);
+            string key = string.Join(",", shown.Take(RestingFacesMax).Select(e => e.OwnerId));
+            if (key == restingKey) return; // the faces rebuild only when who leads the tray changes, not as the seconds tick
+            restingKey = key;
+            restingFaces.Clear();
+            for (int i = 0; i < shown.Count && i < RestingFacesMax; i++)
+            {
+                var u = State.UnitById(shown[i].OwnerId);
+                var face = Ui.Thumb(u.Def.Id, restingFaces, Size.IconS);
+                face.name = "tl-resting-" + u.Id;
+                face.pickingMode = PickingMode.Ignore;
+                face.style.opacity = Dim.Row; // faded: off the bar for now
+                if (i > 0) face.style.marginLeft = -Size.IconS / 3f;
+            }
         }
 
         /// <summary>The tray shows while anyone rests or a hero is in the smoke (GG-T2160).</summary>
