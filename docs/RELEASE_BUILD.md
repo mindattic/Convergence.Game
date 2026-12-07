@@ -96,6 +96,14 @@ explicit settings, and Standalone/iOS/WebGL keep the defaults:
 | Everything else (fonts, VFX, data, icons, dex) | unchanged | ~30 MB |
 | **Download (bundletool get-size total)** | | **545 MB -> 163 MB** |
 
+**2026-12-07 (GG-T2434):** the download had grown to **252 MB** (over Play's 200 MB): the 261 actor thumbs (new since the
+table above) imported as RGBA32 on Android (320 px NPOT with mips ignores the ASTC override; 136 MB) and the 32 Tutorial
+lesson images fell back to raw RGB24 (42 MB). Thumbs now import at 256 (power of two), Tutorial and Vfx/Textures take
+ASTC 6x6 on Android: **196.9 MB**, under Play's cap but over the 190 MB gate. What is left: ~128 MB of serialized assets
+(portraits are the largest), 32 MB of music, 31 MB of native code. Next lever: Play Asset Delivery via Unity's split
+application binary (an install-time asset pack outside the 200 MB base), or portraits at ASTC 8x8 (~15 MB, visible on
+dialogue art): an owner decision.
+
 Headroom is about 37 MB. Every new backdrop costs ~0.37 MB, a portrait ~0.2 MB, a minute of music ~0.55 MB. ASTC
 barely shrinks in the zip (portraits only zip well because of their transparent margins), so these per-asset costs add
 up linearly. Visual check (2026-11-20, astcenc via `EditorUtility.CompressTexture`, viewed at 2x zoom): ASTC 8x8 on a

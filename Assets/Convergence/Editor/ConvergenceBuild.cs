@@ -573,7 +573,7 @@ namespace Convergence.EditorTools
     {
         /// <summary>Bumped whenever the rules below change, so Unity re-imports everything they touch on its own
         /// (3: GG-T499 Android overrides; 4: GG-T576 sky plates and sky bodies; 5: GG-T486 app icons).</summary>
-        public override uint GetVersion() => 7; // 7: GG-T2434 Tutorial ASTC on Android
+        public override uint GetVersion() => 8; // 7-8: GG-T2434 Tutorial and Vfx/Textures ASTC on Android
 
         private const string SomnolithFolder = "Assets/Convergence/Resources/Somnolith/";
 
@@ -620,6 +620,19 @@ namespace Convergence.EditorTools
                 m.filterMode = FilterMode.Trilinear;
                 m.maxTextureSize = 1024;
                 m.textureCompression = TextureImporterCompression.CompressedHQ;
+                return;
+            }
+            if (assetPath.StartsWith("Assets/Convergence/Vfx/Textures/"))
+            {
+                // GG-T2434: effect sheets and particles (208, 24 MB at Unity's automatic ASTC 4x4) are soft, fast and
+                // additive, so Android takes ASTC 6x6 at their own size; every other platform keeps its settings.
+                var v = (TextureImporter)assetImporter;
+                var va = v.GetPlatformTextureSettings("Android");
+                va.overridden = true;
+                va.maxTextureSize = v.maxTextureSize;
+                va.format = TextureImporterFormat.ASTC_6x6;
+                va.compressionQuality = 100;
+                v.SetPlatformTextureSettings(va);
                 return;
             }
             if (!assetPath.StartsWith("Assets/Convergence/Resources/")) return;
