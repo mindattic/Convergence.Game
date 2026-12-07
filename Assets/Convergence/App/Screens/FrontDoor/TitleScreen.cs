@@ -67,7 +67,7 @@ namespace Convergence.App
             load.name = "title-load";
             load.KindIcon(RowKind.Save);
             // GG-T99 (§15.4): the player profile owns the settings and these three slots; switch / create / rename / delete here.
-            var profile = Ui.MenuRow("Profile", App.Profile?.Name ?? "", () => App.Router.Push(new ProfileSelectScreen()), menu);
+            var profile = Ui.MenuRow("Profile", Commander.ProfileLabel(App.Profile?.Name), () => App.Router.Push(new ProfileSelectScreen()), menu);
             profile.name = "title-profile";
             profile.KindIcon(RowKind.Hero);
             profile.Q<Label>("value").AddToClassList("gold");
