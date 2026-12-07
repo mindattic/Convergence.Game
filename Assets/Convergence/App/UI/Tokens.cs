@@ -273,9 +273,9 @@ namespace Convergence.App
             /// <summary>The board tile art's checkerboard tints while the grid is on (owner direction 2026-10-11: light and
             /// low-contrast so the stage background reads through the board).</summary>
             public static readonly Color TileLight = new Color(1f, 1f, 1f, 0.34f), TileDark = new Color(0.78f, 0.82f, 0.9f, 0.24f);
-            /// <summary>GG-T2429: with the grid off (the default) every tile takes this one tint, so no light/dark seam marks
-            /// a cell's edge and the board reads as open ground.</summary>
-            public static readonly Color TileOpen = new Color(0.9f, 0.92f, 0.95f, 0.28f);
+            /// <summary>GG-T2429: with the grid off (the default) the board's tile layer is this one flat wash instead of the
+            /// tiles (their art has edges baked in), so nothing marks a cell's edge and the board reads as open ground.</summary>
+            public static readonly Color TileOpen = new Color(0.9f, 0.92f, 0.95f, 0.10f);
             public static readonly Color Well = new Color(0.55f, 0.30f, 0.95f);
             public static readonly Color WellEye = new Color(0.12f, 0.04f, 0.2f, 0.9f);
             public static readonly Color Burning = new Color(1f, 0.45f, 0.1f);

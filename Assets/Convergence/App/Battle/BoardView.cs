@@ -570,7 +570,7 @@ namespace Convergence.App
                     t.style.left = x * Tile; t.style.top = y * Tile;
                     t.style.width = Tile; t.style.height = Tile;
                     // GridGame2026's tile art recoloured per biome (Convergence.Studio/tools/make_tiles.py), tinted light/dark for
-                    // the checkerboard while the grid is on, one open-ground tint while it is off (SetGrid, GG-T2429).
+                    // the checkerboard while the grid is on; hidden under one open-ground wash while it is off (SetGrid, GG-T2429).
                     t.style.backgroundImage = new StyleBackground(App.Art.BoardTile(theme));
                     TileLayer.Add(t);
                     tiles[x, y] = t;
@@ -599,10 +599,17 @@ namespace Convergence.App
         public void SetGrid(bool on, bool held)
         {
             if (gridOn != on)
+            {
+                // The tile art has its edges baked in, so tiled cells always read as a grid: off, the cells are hidden and
+                // the tile layer takes one seamless open-ground wash instead (rocks and shadows on the layer stay).
                 for (int y = 0; y < BattleConfig.Rows; y++)
                     for (int x = 0; x < BattleConfig.Cols; x++)
-                        tiles[x, y].style.unityBackgroundImageTintColor = !on ? Palette.Vfx.TileOpen
-                            : (x + y) % 2 == 0 ? Palette.Vfx.TileLight : Palette.Vfx.TileDark;
+                    {
+                        tiles[x, y].style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
+                        tiles[x, y].style.unityBackgroundImageTintColor = (x + y) % 2 == 0 ? Palette.Vfx.TileLight : Palette.Vfx.TileDark;
+                    }
+                TileLayer.style.backgroundColor = on ? Color.clear : Palette.Vfx.TileOpen;
+            }
             if (gridOn != on || gridHeld != held)
             {
                 float opacity = on ? 1f : held ? Dim.GridHeld : 0f;
