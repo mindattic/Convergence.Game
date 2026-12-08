@@ -288,7 +288,7 @@ namespace Convergence.App
             var cell = infoButton = HudCell(bar);
             cell.name = "info";
             Ui.Pressable(cell);
-            CellFace(cell, cell.KindIcon(RowKind.Eye), "Info");
+            CellFace(cell, cell.KindIcon(RowKind.Eye, Art.UiIcon("battle-info")), "Info");
             cell.RegisterCallback<ClickEvent>(_ => ToggleExamine());
         }
 
@@ -298,7 +298,7 @@ namespace Convergence.App
         private static readonly Color GuardEdge = Palette.PewterLight;
 
         /// <summary>GG-T1904 (owner 2026-11-28, §9.0): GUARD at the right end of the bottom action row, in thumb reach, built
-        /// apart from the other cells (GG-T1914). Its Protection shield fills the cell above the GUARD
+        /// apart from the other cells (GG-T1914). Its checked shield (battle-guard, GG-T2052) fills the cell above the GUARD
         /// caption, laid out as every cell is (<see cref="CellFace"/>).</summary>
         private void BuildGuardCell(VisualElement bar)
         {
@@ -310,7 +310,7 @@ namespace Convergence.App
             Ui.Pressable(cell);
             cell.RegisterCallback<ClickEvent>(_ => { ExitExamine(); if (CanCommand()) Commit(new ShieldCommand()); });
             var icon = new VisualElement { name = "icon" };
-            icon.style.backgroundImage = new StyleBackground(Art.StatusIcon("protection"));
+            icon.style.backgroundImage = new StyleBackground(Art.UiIcon("battle-guard"));
             CellFace(cell, icon, "GUARD").name = "guard-label";
         }
 
@@ -627,7 +627,7 @@ namespace Convergence.App
             }
             if (know >= BestiaryKnowledge.Stats) Ui.Text($"{Ui.StatLine(u.Effective)}  ·  EVA {Convergence.Core.Rules.Formulas.Evasion(u):0}%", "tiny dim", col); // GG-T297
             else if (know >= BestiaryKnowledge.Speed) Ui.Text($"SPD {u.Effective.Speed:0}  ·  defeat more to learn the rest", "tiny dim", col);
-            if (!u.IsHero && (know >= BestiaryKnowledge.Elements || u.Def.RevealResistances)) Ui.Text(BestiaryKnowledge.ElementLine(u.Def), "tiny dim", col);
+            if (!u.IsHero && (know >= BestiaryKnowledge.Elements || u.Def.RevealResistances)) Ui.ElementChips(u.Def, col);
             if (!u.IsHero)
             {
                 int n = BattleEngine.ActionsUntilTurn(State, u.Id);
@@ -716,7 +716,7 @@ namespace Convergence.App
                 btns.style.marginTop = Space.S8;
                 var cancel = RowIcon.IconButton("Cancel", RowKind.Close, CancelByPlayer, "btn--small", btns);
                 cancel.name = "confirm-cancel";
-                var ok = RowIcon.IconButton(CommitVerb(a), RowKind.Confirm, ConfirmPending, "btn--primary", btns, confirmTap: false);
+                var ok = RowIcon.IconButton(CommitVerb(a), RowKind.Confirm, ConfirmPending, "btn--primary", btns, confirmTap: false, Art.UiIcon(RowIcon.CommitId(a.Kind)));
                 ok.name = "confirm-action";
             }
             InspectCard.Ability(panel, a, state: SlotState(hero, slot, a));

@@ -74,22 +74,30 @@ namespace Convergence.Meta
         /// weakness or resistance".</summary>
         public static string ElementLine(ClassDef d)
         {
-            var parts = new List<string>();
+            var parts = ElementParts(d);
+            if (parts.Count == 0) return "No elemental weakness or resistance";
+            var s = string.Join(" · ", parts.ConvertAll(p => p.Text));
+            return char.ToUpperInvariant(s[0]) + s.Substring(1);
+        }
+
+        /// <summary><see cref="ElementLine"/>'s parts, each with the element it names (lower case, e.g. "weak to Fire
+        /// (×1.5)"), for a row of element chips (GG-T2052). Empty when the class has no weakness or resistance.</summary>
+        public static List<(DamageType Type, string Text)> ElementParts(ClassDef d)
+        {
+            var parts = new List<(DamageType, string)>();
             var open = new List<DamageType>();
             foreach (DamageType t in Enum.GetValues(typeof(DamageType)))
                 if (d?.Resistances == null || !d.Resistances.TryGetValue(t, out var m) || m > 0f) open.Add(t);
             bool locked = open.Count == 1;
-            if (locked) parts.Add($"immune to all but {open[0]}");
+            if (locked) parts.Add((open[0], $"immune to all but {open[0]}"));
             if (d?.Resistances != null)
                 foreach (var kv in d.Resistances)
                 {
                     if (Math.Abs(kv.Value - 1f) < 0.001f || (locked && kv.Value <= 0f)) continue;
-                    parts.Add(kv.Value <= 0f ? $"immune to {kv.Key}"
-                        : kv.Value > 1f ? $"weak to {kv.Key} (×{kv.Value:0.##})" : $"resists {kv.Key} (×{kv.Value:0.##})");
+                    parts.Add((kv.Key, kv.Value <= 0f ? $"immune to {kv.Key}"
+                        : kv.Value > 1f ? $"weak to {kv.Key} (×{kv.Value:0.##})" : $"resists {kv.Key} (×{kv.Value:0.##})"));
                 }
-            if (parts.Count == 0) return "No elemental weakness or resistance";
-            var s = string.Join(" · ", parts);
-            return char.ToUpperInvariant(s[0]) + s.Substring(1);
+            return parts;
         }
 
         /// <summary>"Defeat 2 more to learn its HP and stats", or null when everything is known.</summary>

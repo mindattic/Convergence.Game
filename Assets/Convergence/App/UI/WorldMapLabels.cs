@@ -238,23 +238,18 @@ namespace Convergence.App
             holder.style.alignItems = Align.Center;
             holder.style.justifyContent = Justify.Center;
             var color = lit ? GlintWoken : GlintDormant;
-            // A soft round halo, then a four-pointed star (two thin crossed diamonds) at its heart.
+            // A soft round halo, then the waystone set icon (map-waystone, GG-T2052) at its heart, as the legend shows it.
             var halo = new VisualElement { pickingMode = PickingMode.Ignore };
             halo.style.position = Position.Absolute;
             halo.style.width = Length.Percent(100); halo.style.height = Length.Percent(100);
             halo.style.backgroundColor = color.WithA(lit ? 0.32f : 0.18f);
             Round(halo, Length.Percent(50));
             holder.Add(halo);
-            foreach (float turn in new[] { 0f, 90f })
-            {
-                var ray = new VisualElement { pickingMode = PickingMode.Ignore };
-                ray.style.position = Position.Absolute;
-                ray.style.width = Length.Percent(18); ray.style.height = Length.Percent(80);
-                ray.style.backgroundColor = color;
-                Round(ray, Length.Percent(50));
-                ray.style.rotate = new Rotate(turn);
-                holder.Add(ray);
-            }
+            var stone = RowIcon.SetIcon(WorldMapMarkers.Icon(MapMarker.Waystone), null);
+            stone.name = "worldmap-glint-icon";
+            stone.style.position = Position.Absolute;
+            stone.style.width = stone.style.height = Length.Percent(80);
+            holder.Add(stone);
             holder.style.opacity = lit ? 1f : DormantMax;
             map.Add(holder);
             return holder;
@@ -269,7 +264,14 @@ namespace Convergence.App
             sign.style.alignItems = Align.Center;
             sign.style.translate = new Translate(Length.Percent(Inward(region, s.X)), Length.Percent(-100));
             anchor.Add(sign);
-            var board = Ui.Text(SignText(content, save, s), null, sign);
+            var face = Ui.El("row", sign);
+            face.style.alignItems = Align.Center;
+            var icon = RowIcon.SetIcon(WorldMapMarkers.Icon(MapMarker.Roadsign), RowIcon.InlineClass);
+            icon.name = "worldmap-roadsign-icon";
+            icon.style.marginRight = Space.S4;
+            if (!readable) icon.style.opacity = 0.6f;
+            face.Add(icon);
+            var board = Ui.Text(SignText(content, save, s), null, face);
             board.name = readable ? "worldmap-roadsign-board" : "worldmap-roadsign-board-unread";
             Fonts.UseDisplay(board);
             board.style.unityTextOutlineWidth = 0;

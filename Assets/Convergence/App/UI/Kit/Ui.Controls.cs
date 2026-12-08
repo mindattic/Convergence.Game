@@ -24,15 +24,16 @@ namespace Convergence.App
 
         /// <summary>A chip (§3): a pill holding an optional inline icon (<see cref="Size.IconInline"/>) and a short label. With
         /// <paramref name="onClick"/> it is a full tap target that sinks on press; <paramref name="selected"/> shows it pressed
-        /// in (<see cref="SetSelected"/>). <paramref name="tone"/> colours the label (gold, dim, good, bad).</summary>
+        /// in (<see cref="SetSelected"/>). <paramref name="tone"/> colours the label (gold, dim, good, bad). <paramref name="tex"/>,
+        /// a set icon (<see cref="Art.UiIcon"/>), replaces the kind's icon.</summary>
         public static VisualElement Chip(string text, VisualElement parent, RowKind? icon = null, Action onClick = null,
-            bool selected = false, string tone = null, string name = null)
+            bool selected = false, string tone = null, string name = null, Texture2D tex = null)
         {
             var chip = El("kit-chip", parent);
             if (name != null) chip.name = name;
-            if (icon.HasValue)
+            if (icon.HasValue || tex != null)
             {
-                var i = chip.KindIcon(icon.Value);
+                var i = chip.KindIcon(icon ?? RowKind.Status, tex);
                 i.style.width = i.style.height = Size.IconInline;
                 i.style.marginRight = Space.S8;
             }
@@ -44,6 +45,20 @@ namespace Convergence.App
             }
             SetSelected(chip, selected);
             return chip;
+        }
+
+        /// <summary>A class's elemental weaknesses and resistances as a wrapping row of chips, each led by its element's set
+        /// icon (<see cref="RowIcon.ElementId"/>); the plain "No elemental weakness" line when it has none (GG-T2052).</summary>
+        public static VisualElement ElementChips(Convergence.Core.Content.ClassDef d, VisualElement parent)
+        {
+            var parts = Convergence.Meta.BestiaryKnowledge.ElementParts(d);
+            if (parts.Count == 0) return Text(Convergence.Meta.BestiaryKnowledge.ElementLine(d), "tiny dim", parent);
+            var row = El("row", parent);
+            row.name = "element-chips";
+            row.style.flexWrap = Wrap.Wrap;
+            foreach (var p in parts)
+                Chip(char.ToUpperInvariant(p.Text[0]) + p.Text.Substring(1), row, tone: "dim", tex: Art.UiIcon(RowIcon.ElementId(p.Type)));
+            return row;
         }
 
         /// <summary>A badge (§3): a small count or word on a pill that takes no taps (a nav tab's count, "New").

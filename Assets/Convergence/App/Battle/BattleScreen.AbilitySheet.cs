@@ -32,8 +32,9 @@ namespace Convergence.App
 
         public bool AbilitiesOpen => sheetVeil != null && sheetVeil.parent != null;
 
-        /// <summary>The Abilities cell of the bottom row: the selected hero's thumbnail over the word, and a dot when a
-        /// move became ready since the sheet last opened. A tap opens the sheet; a hold re-aims the hero's last move.</summary>
+        /// <summary>The Abilities cell of the bottom row: the selected hero's thumbnail (the battle-abilities set icon without
+        /// one) over the word, and a dot when a move became ready since the sheet last opened. A tap opens the sheet; a hold
+        /// re-aims the hero's last move.</summary>
         private void BuildAbilitiesCell(VisualElement bar)
         {
             var cell = abilitiesButton = HudCell(bar);
@@ -73,7 +74,7 @@ namespace Convergence.App
             if (abilitiesButton == null) return;
             var hero = State.UnitById(SelectedHeroId);
             var thumb = abilitiesButton.Q("abilities-thumb");
-            var tex = hero?.Def != null ? Art.Thumb(hero.Def.Id) : null;
+            var tex = (hero?.Def != null ? Art.Thumb(hero.Def.Id) : null) ?? Art.UiIcon("battle-abilities");
             thumb.style.backgroundImage = tex != null ? new StyleBackground(tex) : new StyleBackground(StyleKeyword.None);
             thumb.style.display = tex != null ? DisplayStyle.Flex : DisplayStyle.None;
             bool fresh = false;
@@ -477,7 +478,7 @@ namespace Convergence.App
             foot.style.marginTop = Space.S8;
             var back = RowIcon.IconButton("Back", RowKind.Back, SheetBack, "btn--small", foot);
             back.name = "abilities-back";
-            var go = RowIcon.IconButton(CommitVerb(a), RowKind.Confirm, () => CommitMove(hero, slot), "btn--primary", foot, confirmTap: false);
+            var go = RowIcon.IconButton(CommitVerb(a), RowKind.Confirm, () => CommitMove(hero, slot), "btn--primary", foot, confirmTap: false, Art.UiIcon(RowIcon.CommitId(a.Kind)));
             go.name = "abilities-commit";
             go.SetEnabled(ready && CanCommand());
         }

@@ -255,6 +255,14 @@ namespace Convergence.App
         /// <summary>True when <paramref name="icon"/> is a kind's set icon, not the thing's own art.</summary>
         public static bool IsSetIcon(VisualElement icon) => icon != null && icon.ClassListContains(SetClass);
 
+        /// <summary>The set icon id of element <paramref name="t"/> (docs/ICONS.md "Elements"), e.g. <c>elem-fire</c>.</summary>
+        public static string ElementId(Convergence.Core.Content.DamageType t) => "elem-" + t.ToString().ToLowerInvariant();
+
+        /// <summary>The set icon id of a battle commit verb (<see cref="Convergence.Core.Content.AbilityKind"/>): Use for an
+        /// item, Cast for a spell, Perform for the rest (docs/ICONS.md "Battle actions").</summary>
+        public static string CommitId(Convergence.Core.Content.AbilityKind k) =>
+            k == Convergence.Core.Content.AbilityKind.Item ? "battle-use" : k == Convergence.Core.Content.AbilityKind.Spell ? "battle-cast" : "battle-perform";
+
         /// <summary>The menu-set icon id (<see cref="Art.UiIcon"/>, docs/ICONS.md "KindEmblem kinds to migrate") of
         /// <paramref name="kind"/>.</summary>
         public static string IconId(RowKind kind)
