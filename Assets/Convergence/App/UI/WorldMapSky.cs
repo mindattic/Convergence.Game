@@ -19,7 +19,7 @@ namespace Convergence.App
     /// (brightness) and a tint veil (the period's tint at its strength), so night is the jRPG purple, never black. UI Toolkit
     /// has no per-element colour matrix, so hue, saturation and contrast are not applied; <see cref="Graded"/> gives the same
     /// shade-and-tint result for flat colours (the ground beyond the art), so the art and the ground meet without a seam.</item>
-    /// <item><b>Weather</b> in screen space over the viewport: rain or storm streaks, snowflakes, a mist or fog veil, an
+    /// <item><b>Weather</b> in screen space over the viewport: rain or storm streaks, snowflakes (mist and fog are more clouds, GG-T2476), an
     /// overcast gloom, all graded for the hour.</item>
     /// </list>
     /// Markers and the route line go above <see cref="ArtTop"/>, so neither the clouds nor the weather ever hide them,
@@ -128,7 +128,8 @@ namespace Convergence.App
                 RefreshCloudAlpha(cover / 20f);
             }
             if (cloudRegion != sky.RegionId || cloudSeed != seed) BuildClouds(seed, sky.RegionId);
-            float showing = CloudsShowing(cloudDef, sky.CloudCoverage);
+            // GG-T2476: mist brings most of the clouds out and a fog bank all of them, whatever the cover reads.
+            float showing = CloudsShowing(cloudDef, Mathf.Max(sky.CloudCoverage, sky.Kind == WeatherKind.FogBank ? 1f : sky.Kind == WeatherKind.Mist ? 0.8f : 0f));
             for (int i = 0; i < cloudList.Count; i++)
             {
                 float a = Mathf.Clamp01(showing - i);
@@ -229,8 +230,8 @@ namespace Convergence.App
                     veilAlpha = 0.24f; fallTex = RainTex; fallColor = Palette.Scene.MapRain; fallTile = 72f; break;
                 case WeatherKind.Snow:
                     veilColor = mist; veilAlpha = 0.10f; fallTex = SnowTex; fallColor = Palette.Scene.MapSnow; fallTile = 160f; break;
-                case WeatherKind.Mist: veilColor = mist; veilAlpha = 0.16f; driftAlpha = 0.35f; break;
-                case WeatherKind.FogBank: veilColor = mist; veilAlpha = 0.28f; driftAlpha = 0.5f; break;
+                // GG-T2476: mist and fog are more of the separate clouds (Sync raises the count), never a sheet over the map.
+                case WeatherKind.Mist: case WeatherKind.FogBank: break;
             }
             veil.style.backgroundColor = Graded(veilColor, grade);
             veil.style.opacity = veilAlpha;
