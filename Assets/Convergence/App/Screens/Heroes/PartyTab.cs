@@ -40,6 +40,7 @@ namespace Convergence.App
         {
             var u = Progression.Preview(C, h);
             var card = Ui.Card(list, h.ClassId, null, out var col);
+            CosmeticLooks.DressEquippedFrame(card.Q(className: "thumb")); // GG-T1458
             var nameRow = Ui.El("row", col);
             Ui.Name(C.Class(h.ClassId).Name, nameRow);
             Ui.RoleBadge(Ui.RoleOf(h, C.Class(h.ClassId)), nameRow);

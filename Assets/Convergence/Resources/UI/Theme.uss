@@ -634,6 +634,8 @@
     border-color: var(--color-frame);
     overflow: hidden;
 }
+/* GG-T1458: an equipped unit-frame cosmetic (CosmeticLooks.DressFrame) colours the border inline; the variant thickens it. */
+.unit-frame.unit-frame--cosmetic, .thumb.unit-frame--cosmetic { border-width: 5px; }
 .unit-keyline { position: absolute; left: 0; top: 0; right: 0; bottom: 0; border-width: 4px; border-radius: var(--radius-12); }
 .unit-keyline--hero { border-color: var(--color-hero); }
 .unit-keyline--foe { border-color: var(--color-enemy); }

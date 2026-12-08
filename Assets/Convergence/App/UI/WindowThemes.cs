@@ -72,7 +72,8 @@ namespace Convergence.App
 
         private static IEnumerable<WindowThemeDef> Customs => GameApp.I?.Settings?.CustomThemes ?? Enumerable.Empty<WindowThemeDef>();
 
-        /// <summary>A theme by name: a preset, else one of the profile's custom themes, else the default (an old save's
+        /// <summary>A theme by name: a preset, else one of the profile's custom themes, else an owned premium theme
+        /// (<see cref="CosmeticLooks"/>), else the default (an old save's
         /// theme name — Chrono, Classic, Slate … — is still a preset).</summary>
         public static WindowThemeDef Resolve(string name)
         {
@@ -82,6 +83,8 @@ namespace Convergence.App
                 if (p != null) return Tuned(p);
                 var t = Customs.FirstOrDefault(x => x != null && string.Equals(x.Name, name, StringComparison.OrdinalIgnoreCase));
                 if (t != null) return t;
+                var premium = CosmeticLooks.ThemeNamed(name); // GG-T1458: a premium theme draws only while owned
+                if (premium != null && CosmeticLooks.Owns(premium)) return Tuned(premium.Theme);
             }
             return Tuned(Presets.FirstOrDefault(x => x.Name == DefaultName) ?? Presets[0]);
         }

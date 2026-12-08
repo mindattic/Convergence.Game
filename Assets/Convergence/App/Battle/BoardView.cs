@@ -83,6 +83,7 @@ namespace Convergence.App
             Keyline.AddToClassList("unit-keyline");
             Frame.Add(Keyline);
             SetTeamLook(u);
+            if (u.IsHero && !u.IsCorpse) CosmeticLooks.DressEquippedFrame(Frame); // GG-T1458: the equipped unit frame, outside the keyline and rings
             // GG-T2443: the approach, turn and selection outlines sit on the card itself, in front of the art, the keyline's
             // own shape, so they lift, float and flip with it instead of hanging behind it at the cell.
             CueRing = NewRing("ring-cue"); TurnRing = NewRing("ring-turn"); SelectRing = NewRing("ring-selected");

@@ -143,6 +143,13 @@ namespace Convergence.App
         {
             Ui.Section("Presets", c);
             Grid(c, WindowThemes.Presets.Select(WindowThemes.Tuned), "preset");
+            // GG-T1458: the premium themes, each locked until the account owns it (Wardrobe and the Shop's Cosmetics tab sell them).
+            var premium = CosmeticLooks.OfKind(CosmeticKind.Theme).ToList();
+            if (premium.Count > 0)
+            {
+                Ui.Section("Premium", c);
+                Grid(c, premium.Select(p => WindowThemes.Tuned(p.Theme)), "premium", n => !CosmeticLooks.Owns(CosmeticLooks.ThemeNamed(n)));
+            }
             Ui.Section(St.CustomThemes.Count > 0 ? $"Yours ({St.CustomThemes.Count}/{WindowThemeCatalog.MaxCustom})" : "Yours: edit any theme, then Save", c);
             if (St.CustomThemes.Count > 0) Grid(c, St.CustomThemes, "custom");
 
@@ -167,7 +174,7 @@ namespace Convergence.App
         }
 
         /// <summary>A wrapping grid of theme tiles: each shows its gradient, texture and frame, named over it.</summary>
-        private void Grid(VisualElement c, IEnumerable<WindowThemeDef> themes, string kind)
+        private void Grid(VisualElement c, IEnumerable<WindowThemeDef> themes, string kind, Func<string, bool> locked = null)
         {
             int cols = Fit.Roomy ? 4 : 3;
             var grid = Ui.El("row window-theme-grid", c);
@@ -179,6 +186,14 @@ namespace Convergence.App
                 var tile = Tile(t, cell, t.Name == baseName);
                 tile.name = $"{kind}-{t.Name.ToLowerInvariant().Replace(' ', '-')}";
                 var theme = t;
+                if (locked != null && locked(t.Name))
+                {
+                    tile.style.opacity = 0.55f;
+                    Ui.Text("Locked", "small dim", tile).name = "window-tile-locked";
+                    var how = CosmeticLooks.HowToGet(CosmeticLooks.ThemeNamed(t.Name));
+                    Ui.Tappable(tile, () => App.Toast($"{theme.Name} is locked: {how}"), "ui.error");
+                    continue;
+                }
                 Ui.Tappable(tile, () => Pick(theme), "ui.select");
             }
         }

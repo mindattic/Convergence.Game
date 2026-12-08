@@ -8,17 +8,18 @@ using UnityEngine.UIElements;
 namespace Convergence.App
 {
     /// <summary>
-    /// The Shop (GG-T1637): the Shard Store, the Offers and the Season Pass (GG-T1463) as tabs. The Shard Store is hosted, not copied: one instance
+    /// The Shop (GG-T1637): the Shard Store, the Offers, the Season Pass (GG-T1463) and the Cosmetics (the Wardrobe, GG-T1458) as tabs. The Shard Store is hosted, not copied: one instance
     /// lives as long as the hub, so the exchange amount and the purchase status survive a tab switch. The Merchant left
     /// for his own vendor screen (<see cref="MerchantPage"/>, GG-T2223); this page is where the Shop goes until he joins.
     /// </summary>
     public sealed class ShopHubScreen : HubPage
     {
-        private const int ShardsTab = 0, OffersTab = 1, PassTab = 2;
-        private static readonly string[] TabNames = { ShardText.Plural, "Offers", "Pass" };
+        private const int ShardsTab = 0, OffersTab = 1, PassTab = 2, CosmeticsTab = 3;
+        private static readonly string[] TabNames = { ShardText.Plural, "Offers", "Pass", "Cosmetics" };
 
         internal readonly DiamondStoreScreen Shards = new DiamondStoreScreen();
         private readonly SeasonPassScreen pass = new SeasonPassScreen();
+        private readonly WardrobeScreen wardrobe = new WardrobeScreen();
         private int tab = ShardsTab;
 
         /// <summary>The Shop opened on its Shard Store tab: the Camp's currency strip goes here (GG-T1963).</summary>
@@ -35,6 +36,7 @@ namespace Convergence.App
             Ui.Tabs(TabNames, tab, Pick, body);
             if (tab == ShardsTab) Shards.BuildAsTab(this, body);
             else if (tab == PassTab) pass.BuildAsTab(this, body);
+            else if (tab == CosmeticsTab) wardrobe.BuildAsTab(this, body);
             else BuildOffers(body);
         }
 

@@ -216,6 +216,13 @@ namespace Convergence.App
                 Row(RowKind.TextWrap, "Text wrapping", st.Hyphenate ? "Hyphenate" : "Word wrap", () => st.Hyphenate = !st.Hyphenate, "settings-text-wrap");
             }
 
+            if (DiamondExchange.Wallet != null)
+            {
+                // GG-T1458: equip and buy cosmetics (unit frames, window themes, hub backdrops).
+                var wardrobe = Ui.MenuRow("Wardrobe", "Open", () => App.Router.Push(new WardrobeScreen()), w);
+                wardrobe.name = "settings-wardrobe";
+                wardrobe.KindIcon(RowKind.Frame);
+            }
             Section("Gameplay");
             DifficultyControl(st, w); // GG-T309: the 1..10 dial
             Cycle(RowKind.Speed, "Battle speed", st.BattleSpeed, new[] { 0.5f, 1f, 1.5f, 2f, 3f }, "×{0:0.#}", v => st.BattleSpeed = v);
