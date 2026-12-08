@@ -1,0 +1,14 @@
+{
+  "schema": "prose-text/1",
+  "id": "description-duo-cleric-sage",
+  "universe": "gridgame",
+  "kind": "description",
+  "key": "duo:cleric-sage",
+  "about": [],
+  "version": 1,
+  "status": "draft",
+  "payload": {
+    "name": "Twin Psalm",
+    "short": "The Cleric and the Sage, bonded to the full: two healers sing as one, and the whole party keeps mending for six ticks."
+  }
+}

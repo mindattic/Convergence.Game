@@ -1,0 +1,14 @@
+{
+  "schema": "prose-text/1",
+  "id": "description-duo-barbarian-engineer",
+  "universe": "gridgame",
+  "kind": "description",
+  "key": "duo:barbarian-engineer",
+  "about": [],
+  "version": 1,
+  "status": "draft",
+  "payload": {
+    "name": "Wrecking Charge",
+    "short": "The Barbarian and the Engineer, bonded to the full: a rigged charge goes off behind the Barbarian's swing and blasts every trapped foe far back down the timeline."
+  }
+}

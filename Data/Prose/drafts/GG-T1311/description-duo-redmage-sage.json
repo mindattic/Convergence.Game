@@ -1,0 +1,14 @@
+{
+  "schema": "prose-text/1",
+  "id": "description-duo-redmage-sage",
+  "universe": "gridgame",
+  "kind": "description",
+  "key": "duo:redmage-sage",
+  "about": [],
+  "version": 1,
+  "status": "draft",
+  "payload": {
+    "name": "Starfall",
+    "short": "The Red Mage and the Sage, bonded to the full: the two casters loose a damaging spell at full power, free, on every trapped foe."
+  }
+}

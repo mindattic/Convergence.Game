@@ -4938,6 +4938,146 @@
         "long": "Still Here. In the Choir's Cathedral the Hierarch falls, and the skim ends. But the Somnolith is still in the sky, and it is still coming closer."
       }
     },
+    "duo:barbarian-cleric": {
+      "key": "duo:barbarian-cleric",
+      "id": "description-duo-barbarian-cleric",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1ef3e7ffdba1812fffe699083d9c62b89b03ca85b6dd96a88e431fe80da87397",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Righteous Fury",
+        "short": "The Barbarian and the Cleric, bonded to the full: a blessed war cry runs down the chain, and every ally on it hits harder for three turns."
+      }
+    },
+    "duo:barbarian-engineer": {
+      "key": "duo:barbarian-engineer",
+      "id": "description-duo-barbarian-engineer",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:01b115a4e8bcd2838a14368c59547ae6d5f29efbf234668daf88ad7c11cc2c1f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Wrecking Charge",
+        "short": "The Barbarian and the Engineer, bonded to the full: a rigged charge goes off behind the Barbarian's swing and blasts every trapped foe far back down the timeline."
+      }
+    },
+    "duo:barbarian-knight": {
+      "key": "duo:barbarian-knight",
+      "id": "description-duo-barbarian-knight",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:aeaa750c684a51858a58fd0ca62cd3fd535be4a7e2392b6d2379dd04b0008083",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Shield and Axe",
+        "short": "The Barbarian and the Knight, bonded to the full: one guards and one swings, and the follow-up lands nearly as hard as a full blow on every trapped foe."
+      }
+    },
+    "duo:barbarian-redmage": {
+      "key": "duo:barbarian-redmage",
+      "id": "description-duo-barbarian-redmage",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2fb4682b8f7c52395935ab59e4d3e7b6a29856fdb8c99d5dcf28efba9c0e29a9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Wildfire Cleave",
+        "short": "The Barbarian and the Red Mage, bonded to the full: a burning axe spins through every trapped foe and leaves most of them on fire."
+      }
+    },
+    "duo:barbarian-sage": {
+      "key": "duo:barbarian-sage",
+      "id": "description-duo-barbarian-sage",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3332ae595de070edb5e97dbdd4bd5d33b09fe02f9050dc15708ea4df3c219d3f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Fated Blow",
+        "short": "The Barbarian and the Sage, bonded to the full: the Sage reads the opening and the Barbarian takes it: the attacker's blows are far likelier to crit."
+      }
+    },
+    "duo:cleric-engineer": {
+      "key": "duo:cleric-engineer",
+      "id": "description-duo-cleric-engineer",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bf736541f8423df1e95e829175fa45472d25db5249ddd3616b41339f7b2e9415",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Purge Protocol",
+        "short": "The Cleric and the Engineer, bonded to the full: a sanctified antidote mist washes every debuff off the whole party."
+      }
+    },
+    "duo:cleric-redmage": {
+      "key": "duo:cleric-redmage",
+      "id": "description-duo-cleric-redmage",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b444ac02b6c9136a8d10e36d3da05815aafcc30331ca06610243c1ef24276af0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Votive Flame",
+        "short": "The Cleric and the Red Mage, bonded to the full: a prayer kindles the Red Mage's focus, and the mana meter fills twice as fast as from either alone."
+      }
+    },
+    "duo:cleric-sage": {
+      "key": "duo:cleric-sage",
+      "id": "description-duo-cleric-sage",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:936b08e5fd2f7f4065c39695e73c66ea723ea833d16ce2cd20d9504acdafe351",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Twin Psalm",
+        "short": "The Cleric and the Sage, bonded to the full: two healers sing as one, and the whole party keeps mending for six ticks."
+      }
+    },
+    "duo:engineer-knight": {
+      "key": "duo:engineer-knight",
+      "id": "description-duo-engineer-knight",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7d777c08d31ad69b96992ee64d9bfb13053375c8b3b40e70265018bc89ed67a6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Bulwark Protocol",
+        "short": "The Engineer and the Knight, bonded to the full: the Knight's guard, rebuilt by the Engineer, shields the whole party at once."
+      }
+    },
+    "duo:engineer-sage": {
+      "key": "duo:engineer-sage",
+      "id": "description-duo-engineer-sage",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:95aa86f3fbb7941ddaccc4090a0d81b2c036bd55a1c04817f789062802763ba6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Overclock Hymn",
+        "short": "The Engineer and the Sage, bonded to the full: a tuned engine and a quickening chant push everyone on the chain two seconds sooner."
+      }
+    },
     "duo:knight-cleric": {
       "key": "duo:knight-cleric",
       "id": "description-duo-knight-cleric",
@@ -4950,6 +5090,62 @@
       "payload": {
         "name": "Sworn Light",
         "short": "The Knight and the Cleric, bonded to the full: the Cleric's support mends everyone on the chain, and the Knight answers in kind."
+      }
+    },
+    "duo:knight-sage": {
+      "key": "duo:knight-sage",
+      "id": "description-duo-knight-sage",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:506544598ec8e7195a201d941a690898a8728b6b02ebaff0bae50217da518dce",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Starlit Aegis",
+        "short": "The Knight and the Sage, bonded to the full: a vow and a spell together ward everyone on the chain against blows for two turns."
+      }
+    },
+    "duo:redmage-engineer": {
+      "key": "duo:redmage-engineer",
+      "id": "description-duo-redmage-engineer",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:815a8ead6bc8bd5fa5c081ee8033cce6730504b4c7d53dabe9bc56ff23ad1513",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Cryo Lock",
+        "short": "The Red Mage and the Engineer, bonded to the full: frost spell and coolant line together freeze most of the trapped foes where they stand."
+      }
+    },
+    "duo:redmage-knight": {
+      "key": "duo:redmage-knight",
+      "id": "description-duo-redmage-knight",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b30d687a5703d1009b600dd11b394231afc7c5d8c5abdfd0815f58ea05164b0a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Blinding Brand",
+        "short": "The Red Mage and the Knight, bonded to the full: a flare off the Knight's shield, lit by the Red Mage, blinds nearly every trapped foe."
+      }
+    },
+    "duo:redmage-sage": {
+      "key": "duo:redmage-sage",
+      "id": "description-duo-redmage-sage",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:77210553e56c9ae5f307b3c71b12d8a7a8231ede07bd589ea5318fa3f27768f0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Starfall",
+        "short": "The Red Mage and the Sage, bonded to the full: the two casters loose a damaging spell at full power, free, on every trapped foe."
       }
     },
     "faction:ember": {

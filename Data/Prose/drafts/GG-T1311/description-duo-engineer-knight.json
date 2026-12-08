@@ -1,0 +1,14 @@
+{
+  "schema": "prose-text/1",
+  "id": "description-duo-engineer-knight",
+  "universe": "gridgame",
+  "kind": "description",
+  "key": "duo:engineer-knight",
+  "about": [],
+  "version": 1,
+  "status": "draft",
+  "payload": {
+    "name": "Bulwark Protocol",
+    "short": "The Engineer and the Knight, bonded to the full: the Knight's guard, rebuilt by the Engineer, shields the whole party at once."
+  }
+}

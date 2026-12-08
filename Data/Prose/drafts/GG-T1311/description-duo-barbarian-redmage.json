@@ -1,0 +1,14 @@
+{
+  "schema": "prose-text/1",
+  "id": "description-duo-barbarian-redmage",
+  "universe": "gridgame",
+  "kind": "description",
+  "key": "duo:barbarian-redmage",
+  "about": [],
+  "version": 1,
+  "status": "draft",
+  "payload": {
+    "name": "Wildfire Cleave",
+    "short": "The Barbarian and the Red Mage, bonded to the full: a burning axe spins through every trapped foe and leaves most of them on fire."
+  }
+}

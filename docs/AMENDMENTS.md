@@ -2110,3 +2110,10 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
 - **Not built here:** the board look, the callout and the Info text (GG-T2442), and authored sites in stages.json.
 - *Why:* owner, 2026-12-04: "besides traps, bombs, walls there should also be leylines and 'places of power' to help
   boost abilities by parking oneself on them or moving an enemy off of them."
+
+## 2026-12-07 — Duo supports for the core cast: words in Prose (GG-T1311)
+
+- **Duo labels and lines live in Prose, not `duos.json`:** GG-T1311 asked for the labels to stay in JSON, but the Duo
+  engine (GG-T1310) reads each duo's words from the Prose description `duo:<id>` (`name` is the label, `short` the
+  line), so the 15 core-cast duos ship as seeds in `Content/Text/descriptions.json` with drafts in
+  `Data/Prose/drafts/GG-T1311`. *Why:* follow what the engine does; every player-facing word goes through Prose.

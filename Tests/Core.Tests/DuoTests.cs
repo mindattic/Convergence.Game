@@ -103,5 +103,25 @@ namespace Convergence.Tests
                 Assert.That(d.Text, Is.Not.Null.And.Not.Empty, d.Id);
             }
         }
+
+        private static readonly string[] CoreCast = { "barbarian", "cleric", "redmage", "engineer", "knight", "sage" };
+
+        /// <summary>GG-T1311 (§25.20): one validated Duo for each of the 15 core-cast pairs, no two alike.</summary>
+        [Test]
+        public void Every_core_cast_pair_has_one_validated_duo()
+        {
+            Assert.That(ContentLoader.Validate(Real).Where(p => p.StartsWith("duo")), Is.Empty);
+            for (int i = 0; i < CoreCast.Length; i++)
+                for (int j = i + 1; j < CoreCast.Length; j++)
+                {
+                    var s = Real.DuoSupport(CoreCast[i], CoreCast[j], DuoDef.TopTier);
+                    Assert.That(s, Is.Not.Null, $"{CoreCast[i]} + {CoreCast[j]}");
+                    Assert.That(s, Is.Not.SameAs(Real.Classes[CoreCast[i]].Support).And.Not.SameAs(Real.Classes[CoreCast[j]].Support));
+                }
+            var core = Real.Duos.Where(d => d.Pair.All(CoreCast.Contains)).ToList();
+            Assert.That(core, Has.Count.EqualTo(15));
+            Assert.That(core.Select(d => d.Support.Label).Distinct().Count(), Is.EqualTo(15), "labels");
+            Assert.That(core.Select(d => $"{d.Support.Effect}|{d.Support.Buff}|{d.Support.Target}").Distinct().Count(), Is.EqualTo(15), "effects");
+        }
     }
 }

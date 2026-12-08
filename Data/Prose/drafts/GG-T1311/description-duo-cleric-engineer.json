@@ -1,0 +1,14 @@
+{
+  "schema": "prose-text/1",
+  "id": "description-duo-cleric-engineer",
+  "universe": "gridgame",
+  "kind": "description",
+  "key": "duo:cleric-engineer",
+  "about": [],
+  "version": 1,
+  "status": "draft",
+  "payload": {
+    "name": "Purge Protocol",
+    "short": "The Cleric and the Engineer, bonded to the full: a sanctified antidote mist washes every debuff off the whole party."
+  }
+}

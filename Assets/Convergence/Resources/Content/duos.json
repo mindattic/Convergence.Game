@@ -4,5 +4,89 @@
     "Pair": ["knight", "cleric"],
     "Tier": 5,
     "Support": { "Effect": "Heal", "Magnitude": 0.15, "Target": "Chain", "Range": 3, "Projectile": "GodRays", "Motion": "Straight", "Sfx": "battle.heal" }
+  },
+  {
+    "Id": "barbarian-cleric",
+    "Pair": ["barbarian", "cleric"],
+    "Tier": 5,
+    "Support": { "Effect": "Buff", "Magnitude": 0, "Target": "Chain", "Range": 3, "Buff": "empowered", "Projectile": "GoldBuff", "Motion": "Straight", "Sfx": "battle.warcry" }
+  },
+  {
+    "Id": "barbarian-redmage",
+    "Pair": ["barbarian", "redmage"],
+    "Tier": 5,
+    "Support": { "Effect": "Volley", "Magnitude": 0.7, "Target": "Attacker", "Range": 2, "Buff": "burning", "Chance": 0.6, "Projectile": "FlamingTwist", "Motion": "Spin", "Sfx": "element.fire" }
+  },
+  {
+    "Id": "barbarian-engineer",
+    "Pair": ["barbarian", "engineer"],
+    "Tier": 5,
+    "Support": { "Effect": "Pushback", "Magnitude": 1.5, "Target": "Attacker", "Range": 2, "Projectile": "PuffyExplosion", "Motion": "Arc", "Sfx": "battle.explosion" }
+  },
+  {
+    "Id": "barbarian-knight",
+    "Pair": ["barbarian", "knight"],
+    "Tier": 5,
+    "Support": { "Effect": "Strike", "Magnitude": 0.9, "Target": "Attacker", "Range": 2, "Projectile": "BlueSword4X", "Motion": "Straight", "Sfx": "battle.clang" }
+  },
+  {
+    "Id": "barbarian-sage",
+    "Pair": ["barbarian", "sage"],
+    "Tier": 5,
+    "Support": { "Effect": "Crit", "Magnitude": 0.45, "Target": "Attacker", "Range": 3, "Projectile": "GoldSparkle", "Motion": "Straight", "Sfx": "battle.crit" }
+  },
+  {
+    "Id": "cleric-redmage",
+    "Pair": ["cleric", "redmage"],
+    "Tier": 5,
+    "Support": { "Effect": "Mana", "Magnitude": 60, "Target": "Attacker", "Range": 3, "Projectile": "BlueGlow", "Motion": "Arc", "Sfx": "battle.orb" }
+  },
+  {
+    "Id": "cleric-engineer",
+    "Pair": ["cleric", "engineer"],
+    "Tier": 5,
+    "Support": { "Effect": "Cleanse", "Magnitude": 0, "Target": "Party", "Range": 3, "Projectile": "AntidoteSparkle", "Motion": "Straight", "Sfx": "status.bubble" }
+  },
+  {
+    "Id": "cleric-sage",
+    "Pair": ["cleric", "sage"],
+    "Tier": 5,
+    "Support": { "Effect": "Buff", "Magnitude": 0, "Target": "Party", "Range": 3, "Buff": "regen", "Projectile": "HealAura", "Motion": "Arc", "Sfx": "battle.heal" }
+  },
+  {
+    "Id": "redmage-engineer",
+    "Pair": ["redmage", "engineer"],
+    "Tier": 5,
+    "Support": { "Effect": "Status", "Magnitude": 0.6, "Target": "Attacker", "Range": 2, "Buff": "frozen", "Projectile": "IcyWind", "Motion": "Straight", "Sfx": "element.ice" }
+  },
+  {
+    "Id": "redmage-knight",
+    "Pair": ["redmage", "knight"],
+    "Tier": 5,
+    "Support": { "Effect": "Status", "Magnitude": 0.85, "Target": "Attacker", "Range": 2, "Buff": "blinded", "Projectile": "RayBlast", "Motion": "Straight", "Sfx": "element.arcane" }
+  },
+  {
+    "Id": "redmage-sage",
+    "Pair": ["redmage", "sage"],
+    "Tier": 5,
+    "Support": { "Effect": "Cast", "Magnitude": 1.0, "Target": "Attacker", "Range": 3, "Projectile": "StarSparkle", "Motion": "Arc", "Sfx": "battle.cast" }
+  },
+  {
+    "Id": "engineer-knight",
+    "Pair": ["engineer", "knight"],
+    "Tier": 5,
+    "Support": { "Effect": "Buff", "Magnitude": 0, "Target": "Party", "Range": 2, "Buff": "protection", "Projectile": "HexShield", "Motion": "Straight", "Sfx": "battle.powerup" }
+  },
+  {
+    "Id": "engineer-sage",
+    "Pair": ["engineer", "sage"],
+    "Tier": 5,
+    "Support": { "Effect": "Haste", "Magnitude": 2.0, "Target": "Chain", "Range": 3, "Projectile": "PinkSpark", "Motion": "Spin", "Sfx": "battle.whoosh" }
+  },
+  {
+    "Id": "knight-sage",
+    "Pair": ["knight", "sage"],
+    "Tier": 5,
+    "Support": { "Effect": "Buff", "Magnitude": 0, "Target": "Chain", "Range": 3, "Buff": "ward", "Projectile": "BlueYellowSword", "Motion": "Arc", "Sfx": "battle.channel" }
   }
 ]

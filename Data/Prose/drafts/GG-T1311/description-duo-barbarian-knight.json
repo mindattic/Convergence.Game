@@ -1,0 +1,14 @@
+{
+  "schema": "prose-text/1",
+  "id": "description-duo-barbarian-knight",
+  "universe": "gridgame",
+  "kind": "description",
+  "key": "duo:barbarian-knight",
+  "about": [],
+  "version": 1,
+  "status": "draft",
+  "payload": {
+    "name": "Shield and Axe",
+    "short": "The Barbarian and the Knight, bonded to the full: one guards and one swings, and the follow-up lands nearly as hard as a full blow on every trapped foe."
+  }
+}

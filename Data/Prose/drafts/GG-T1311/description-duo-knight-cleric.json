@@ -1,0 +1,14 @@
+{
+  "schema": "prose-text/1",
+  "id": "description-duo-knight-cleric",
+  "universe": "gridgame",
+  "kind": "description",
+  "key": "duo:knight-cleric",
+  "about": [],
+  "version": 1,
+  "status": "draft",
+  "payload": {
+    "name": "Sworn Light",
+    "short": "The Knight and the Cleric, bonded to the full: the Cleric's support mends everyone on the chain, and the Knight answers in kind."
+  }
+}

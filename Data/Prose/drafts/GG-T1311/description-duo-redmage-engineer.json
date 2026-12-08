@@ -1,0 +1,14 @@
+{
+  "schema": "prose-text/1",
+  "id": "description-duo-redmage-engineer",
+  "universe": "gridgame",
+  "kind": "description",
+  "key": "duo:redmage-engineer",
+  "about": [],
+  "version": 1,
+  "status": "draft",
+  "payload": {
+    "name": "Cryo Lock",
+    "short": "The Red Mage and the Engineer, bonded to the full: frost spell and coolant line together freeze most of the trapped foes where they stand."
+  }
+}

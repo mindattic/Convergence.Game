@@ -1,0 +1,14 @@
+{
+  "schema": "prose-text/1",
+  "id": "description-duo-barbarian-cleric",
+  "universe": "gridgame",
+  "kind": "description",
+  "key": "duo:barbarian-cleric",
+  "about": [],
+  "version": 1,
+  "status": "draft",
+  "payload": {
+    "name": "Righteous Fury",
+    "short": "The Barbarian and the Cleric, bonded to the full: a blessed war cry runs down the chain, and every ally on it hits harder for three turns."
+  }
+}

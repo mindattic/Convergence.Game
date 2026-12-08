@@ -1,0 +1,14 @@
+{
+  "schema": "prose-text/1",
+  "id": "description-duo-knight-sage",
+  "universe": "gridgame",
+  "kind": "description",
+  "key": "duo:knight-sage",
+  "about": [],
+  "version": 1,
+  "status": "draft",
+  "payload": {
+    "name": "Starlit Aegis",
+    "short": "The Knight and the Sage, bonded to the full: a vow and a spell together ward everyone on the chain against blows for two turns."
+  }
+}

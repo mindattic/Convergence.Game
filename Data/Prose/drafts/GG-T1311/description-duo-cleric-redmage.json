@@ -1,0 +1,14 @@
+{
+  "schema": "prose-text/1",
+  "id": "description-duo-cleric-redmage",
+  "universe": "gridgame",
+  "kind": "description",
+  "key": "duo:cleric-redmage",
+  "about": [],
+  "version": 1,
+  "status": "draft",
+  "payload": {
+    "name": "Votive Flame",
+    "short": "The Cleric and the Red Mage, bonded to the full: a prayer kindles the Red Mage's focus, and the mana meter fills twice as fast as from either alone."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "prose-text/1",
+  "id": "description-duo-redmage-knight",
+  "universe": "gridgame",
+  "kind": "description",
+  "key": "duo:redmage-knight",
+  "about": [],
+  "version": 1,
+  "status": "draft",
+  "payload": {
+    "name": "Blinding Brand",
+    "short": "The Red Mage and the Knight, bonded to the full: a flare off the Knight's shield, lit by the Red Mage, blinds nearly every trapped foe."
+  }
+}

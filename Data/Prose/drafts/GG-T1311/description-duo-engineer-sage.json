@@ -1,0 +1,14 @@
+{
+  "schema": "prose-text/1",
+  "id": "description-duo-engineer-sage",
+  "universe": "gridgame",
+  "kind": "description",
+  "key": "duo:engineer-sage",
+  "about": [],
+  "version": 1,
+  "status": "draft",
+  "payload": {
+    "name": "Overclock Hymn",
+    "short": "The Engineer and the Sage, bonded to the full: a tuned engine and a quickening chant push everyone on the chain two seconds sooner."
+  }
+}

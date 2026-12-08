@@ -1,0 +1,14 @@
+{
+  "schema": "prose-text/1",
+  "id": "description-duo-barbarian-sage",
+  "universe": "gridgame",
+  "kind": "description",
+  "key": "duo:barbarian-sage",
+  "about": [],
+  "version": 1,
+  "status": "draft",
+  "payload": {
+    "name": "Fated Blow",
+    "short": "The Barbarian and the Sage, bonded to the full: the Sage reads the opening and the Barbarian takes it: the attacker's blows are far likelier to crit."
+  }
+}
