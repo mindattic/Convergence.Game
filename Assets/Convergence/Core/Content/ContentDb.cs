@@ -195,6 +195,9 @@ namespace Convergence.Core.Content
         /// <summary>GG-T570: a Camp shop keeper's barks by occasion ("aetherist/refine", <see cref="DialogueDef.ShopBarks"/>),
         /// the lines of the Prose bark <c>bark:shop/&lt;npc&gt;/&lt;occasion&gt;</c>; a missing text is one placeholder line.</summary>
         public readonly Dictionary<string, List<string>> ShopBarks = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
+        /// <summary>GG-T1461: the Commander's battle advice by kind (<see cref="ProseText.AdviceKinds"/>), the lines of the Prose
+        /// bark <c>bark:commander/advice/&lt;kind&gt;</c>; a missing text is one placeholder line.</summary>
+        public readonly Dictionary<string, List<string>> AdviceBarks = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
         /// <summary>GG-T374: each campaign region's and stage's description (Prose "place:&lt;theme|stage&gt;"), by theme or stage id.</summary>
         public readonly Dictionary<string, string> PlaceBlurbs = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         /// <summary>GG-T374: each hero faction's description (Prose "faction:&lt;id&gt;"), by faction id.</summary>

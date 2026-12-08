@@ -112,6 +112,7 @@ namespace Convergence.Core.Content
             }
             foreach (var npc in DialogueDef.Npcs) k["npc:" + npc] = "description";
             foreach (var b in DialogueDef.ShopBarks) k["bark:shop/" + b] = "bark"; // GG-T570
+            foreach (var a in AdviceKinds) k[AdviceKey + a] = "bark"; // GG-T1461
             foreach (var key in DescribedKeys(db).Values) k[key] = "description"; // GG-T374
             k[CommanderKey] = "description"; // GG-T1591
             foreach (var r in db.RegionRuleOrder) k["rule:" + r.Id] = "description"; // GG-T359: payload name + short
@@ -156,6 +157,13 @@ namespace Convergence.Core.Content
         /// <summary>GG-T1591: the Commander's description key (tools/prose_keys.py description_keys); story beats speak
         /// as $commander.</summary>
         public const string CommanderKey = CharacterKey + "commander";
+        /// <summary>GG-T1461: prefix of the Commander's battle advice barks, "bark:commander/advice/&lt;kind&gt;" (§9.2.1).</summary>
+        public const string AdviceKey = "bark:commander/advice/";
+        /// <summary>GG-T1461: the advice kinds (tools/prose_keys.py COMMANDER_ADVICE): move (a positioning move, no pincer
+        /// yet), pincer (a pincer is reachable), skill (a spell or skill to use), guard (nothing good to do), tip (set up a trap).</summary>
+        public static readonly string[] AdviceKinds = { "move", "pincer", "skill", "guard", "tip" };
+        /// <summary>GG-T1461: the tokens an advice line may use, filled by the battle HUD: {hero} and {ability}.</summary>
+        public static readonly string[] AdviceTokens = { "hero", "ability" };
 
         /// <summary>GG-T936: prefix of a Codex entry's body key, "codex:&lt;kind&gt;/&lt;id&gt;" (<see cref="CodexDef.TextKey"/>).</summary>
         public const string CodexKey = "codex:";
@@ -245,7 +253,8 @@ namespace Convergence.Core.Content
                 foreach (var t in kv.Value.Payload?.DescendantsAndSelf().OfType<JValue>() ?? Enumerable.Empty<JValue>())
                     if (t.Type == JTokenType.String)
                         foreach (System.Text.RegularExpressions.Match m in TokenPattern.Matches((string)t))
-                            if (m.Groups[1].Value != CommanderToken && !IsPronounToken(m.Groups[1].Value))
+                            if (m.Groups[1].Value != CommanderToken && !IsPronounToken(m.Groups[1].Value)
+                                && !(kv.Key.StartsWith(AdviceKey, StringComparison.Ordinal) && Array.IndexOf(AdviceTokens, m.Groups[1].Value) >= 0))
                                 db.TextProblems.Add($"text {kv.Key}: unknown token {m.Value} (only {{{CommanderToken}}} and the pronoun tokens are filled in)");
 
             foreach (var kv in texts)
@@ -389,6 +398,7 @@ namespace Convergence.Core.Content
                 string key = "bark:shop/" + b; // GG-T570: the Aetherist's refinery lines
                 db.ShopBarks[b] = Lines(Get(key, "bark"), key);
             }
+            foreach (var a in AdviceKinds) db.AdviceBarks[a] = Lines(Get(AdviceKey + a, "bark"), AdviceKey + a); // GG-T1461
             foreach (var kv in DescribedKeys(db))
             {
                 // GG-T374: places, factions and the caravan crew; a missing key shows the placeholder like any other.

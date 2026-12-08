@@ -1053,3 +1053,14 @@
 .window-color-swatch { margin-left: var(--space-16); }
 .window-slider-row { padding-left: var(--space-16); }
 .window-slider-track { margin-left: var(--space-12); margin-right: var(--space-12); }
+
+/* ── Commander card (GG-T1461, §9.2.1): the battle advice line and Ask, in the description panel ── */
+.commander-card {
+    flex-shrink: 0;
+    margin-bottom: var(--space-8);
+    padding-left: var(--space-12);
+    border-left-width: 3px;
+    border-left-color: var(--color-gold);
+}
+.commander-card__head { flex-direction: row; align-items: center; }
+.commander-card__line { white-space: normal; margin-top: var(--space-4); }

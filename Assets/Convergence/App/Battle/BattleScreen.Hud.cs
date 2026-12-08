@@ -558,7 +558,7 @@ namespace Convergence.App
                 if (ab != null) { AbilityInfo(caster, TargetingSlot, ab); return; }
             }
             if (TapMoving && State.UnitById(tapMoveHeroId) is Unit mover) { TapMoveCard(mover); return; }
-            if (advice != null) PanelLine(panel, advice, "small gold", "advice");
+            CommanderCard(panel);
             // A slot read without aiming (a hold, or a tap on one that can't aim) stays in the panel until a unit is read or
             // another hero is selected (GG-T1823).
             if (panelUnitId >= 0 || readSlotHero != SelectedHeroId) readSlot = -1;

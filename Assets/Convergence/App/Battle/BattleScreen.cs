@@ -509,16 +509,17 @@ namespace Convergence.App
             }
             else if (timerLabel != null) timerLabel.text = "";
             if (roundLabel != null) roundLabel.style.visibility = string.IsNullOrEmpty(timerLabel?.text) ? Visibility.Visible : Visibility.Hidden;
-            if (advice != null && battleTime - adviceAt > AdviceSeconds) DropAdvice();
+            if (advice != null && battleTime - adviceAt > AdviceSeconds) FadeAdvice();
 
             TickBoardInspect();
             if (TutorialActive && !LessonWaiting && CurrentLesson.DoneOnInspect && InspectCard.IsOpen && (!CoachOn || (!Coach.Active && coachPopupFor == TutorialStep))) NextLesson();
             TickCoach();
             TickPickupCues();
 
-            if (!AutoPlay && CanCommand() && !pressing && TargetingSlot < 0 && HintsEnabled && !Coach.Active)
+            if (!AutoPlay && CanCommand() && !pressing && TargetingSlot < 0 && !Coach.Active)
             {
-                idle += dt;
+                // GG-T1461: past the hint gate the idle hint stays off, but an asked line keeps its card.
+                if (HintsEnabled) idle += dt;
                 if (idle > (TutorialDemoMove ? 0.8f : HintDelay) && !hintShown) ShowHint();
             }
             else ClearHint();
@@ -651,17 +652,17 @@ namespace Convergence.App
                 {
                     SelectHero(caster.Id);
                     if (abilitiesButton != null) App.StartCoroutine(Tween.Pop(abilitiesButton, 1.12f, 0.35f));
-                    Advise(PanelCopy(PanelState.HintUse, caster.Name, ab));
+                    Advise(CommanderLine("skill", PanelCopy(PanelState.HintUse, caster.Name, ab), caster.Name, ab));
                 }
                 return;
             }
-            if (decision is ShieldCommand) { Advise(PanelCopy(PanelState.HintGuard)); return; }
+            if (decision is ShieldCommand) { Advise(CommanderLine("guard", PanelCopy(PanelState.HintGuard))); return; }
             var cmd = decision as MoveCommand;
             if (cmd == null || cmd.Path.Count == 0) return;
             var pv = BattleEngine.PreviewMove(State, cmd.HeroId, cmd.Path);
             // The Moving lesson promises a glowing path even when no pincer is reachable yet (the opening board of
             // the first battle): demo the bot's best positioning move instead of falling back to a bare tip.
-            if (pv.Pincers.Count == 0 && !TutorialDemoMove) { Advise(PanelCopy(PanelState.HintTrap)); return; }
+            if (pv.Pincers.Count == 0 && !TutorialDemoMove) { Advise(CommanderLine("tip", PanelCopy(PanelState.HintTrap))); return; }
             var hero = State.UnitById(cmd.HeroId);
             var dest = cmd.Path[cmd.Path.Count - 1];
             board.ClearMarks();
@@ -672,7 +673,7 @@ namespace Convergence.App
             var route = new List<Vector2> { BoardView.CenterOf(hero.Pos) };
             foreach (var step in cmd.Path) route.Add(BoardView.CenterOf(step));
             board.Lines.PathArrow(route, ShapeStyle.Indicator);
-            Advise(PanelCopy(PanelState.HintDrag, hero.Name));
+            Advise(CommanderLine(pv.Pincers.Count > 0 ? "pincer" : "move", PanelCopy(PanelState.HintDrag, hero.Name), hero.Name));
         }
 
         private void ClearHint()
@@ -686,9 +687,11 @@ namespace Convergence.App
             if (TargetingSlot < 0 && !dragging) board.ClearMarks();
         }
 
-        /// <summary>Puts a hint's or tip's words in the description panel (§9.2.1), never over the board.</summary>
+        /// <summary>Puts a hint's or tip's words on the Commander card in the description panel (§9.2.1), never over the board;
+        /// the card fades in with a soft cue.</summary>
         private void Advise(string text)
         {
+            if (advice != text) { adviceFresh = true; App.Audio.Sfx("ui.select", 0.5f, 1.25f); }
             advice = text;
             adviceAt = battleTime;
             NoteShown(text);

@@ -47,6 +47,9 @@
     bark          bark:surprise/<stageId>/<wave>   bark-surprise-<stageId>-<wave>       stages.json Waves[wave].SurpriseLine
     bark          bark:shop/<npcId>/<occasion>     bark-shop-<npcId>-<occasion>         SHOP_BARKS (GG-T570: the Aetherist's
                                                                                         refinery; DialogueDef.ShopBarks)
+    bark          bark:commander/advice/<kind> bark-commander-advice-<kind>         COMMANDER_ADVICE (GG-T1461: the battle
+                                                                                        advice card; ProseText.AdviceKinds;
+                                                                                        lines may use {hero} and {ability})
     description   codex:<kind>/<id>                description-codex-<kind>-<id>        codex.json Key "<kind>:<id>" (GG-T936: a
                                                                                         Codex entry's body, payload "long"; OPTIONAL,
                                                                                         the entry falls back to its record's words)
@@ -94,6 +97,9 @@ COMMANDER = "commander"
 # GG-T570: a Camp shop keeper's bark occasions, "<npcId>/<occasion>" -> key bark:shop/<npcId>/<occasion>. Mirrors the
 # game's DialogueDef.ShopBarks.
 SHOP_BARKS = ("aetherist/greet", "aetherist/refine", "aetherist/short", "aetherist/leave")
+
+# GG-T1461: the Commander's battle advice kinds -> key bark:commander/advice/<kind>. Mirrors ProseText.AdviceKinds.
+COMMANDER_ADVICE = ("move", "pincer", "skill", "guard", "tip")
 
 # Choice tags the game's dialogue logic keys on (prose.config.json "tags"):
 #   right-answer  the answer the game rewards: a wanderer reply that wins its exchange in the game of wits (Wit +1,
@@ -257,6 +263,8 @@ def game_keys(content: dict) -> dict:
         keys["npc:" + npc] = "description"
     for b in SHOP_BARKS:  # GG-T570
         keys["bark:shop/" + b] = "bark"
+    for a in COMMANDER_ADVICE:  # GG-T1461
+        keys["bark:commander/advice/" + a] = "bark"
     for key in description_keys(content).values():  # GG-T374: places, factions, crew
         keys[key] = "description"
     for r in content.get("regionrules") or []:  # GG-T359: a region rule's name and description

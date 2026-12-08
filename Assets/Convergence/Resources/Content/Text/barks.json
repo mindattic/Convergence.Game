@@ -352,6 +352,111 @@
         ]
       }
     },
+    "bark:commander/advice/guard": {
+      "key": "bark:commander/advice/guard",
+      "id": "bark-commander-advice-guard",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:96c1b618417ed817e2e57d4b745720779d21a76d84dd7396f13073466086e3ba",
+      "about": [
+        "character-commander"
+      ],
+      "speakers": [],
+      "payload": {
+        "speaker": "character-commander",
+        "context": "battle advice: nothing helps, guard",
+        "lines": [
+          "Nothing good here. Guard and wait.",
+          "Hold. Press GUARD this turn.",
+          "No opening yet. Guard up."
+        ]
+      }
+    },
+    "bark:commander/advice/move": {
+      "key": "bark:commander/advice/move",
+      "id": "bark-commander-advice-move",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:eaf27476bb1da80440550b082a242645f3d0378d9160288fd9fa23dd32096159",
+      "about": [
+        "character-commander"
+      ],
+      "speakers": [],
+      "payload": {
+        "speaker": "character-commander",
+        "context": "battle advice: a positioning move, no trap yet",
+        "lines": [
+          "{hero}, take the glowing tile.",
+          "{hero}, step up to the gold tile.",
+          "{hero}, move there and set the next trap."
+        ]
+      }
+    },
+    "bark:commander/advice/pincer": {
+      "key": "bark:commander/advice/pincer",
+      "id": "bark-commander-advice-pincer",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fb308de302bc3a4a8c93c2c09d2283182227e300736cf18b9f8414f9414316e7",
+      "about": [
+        "character-commander"
+      ],
+      "speakers": [],
+      "payload": {
+        "speaker": "character-commander",
+        "context": "battle advice: a move that traps a foe",
+        "lines": [
+          "{hero}, to the glowing tile. Trap that foe.",
+          "{hero}, close the gap. Pin it between you.",
+          "{hero}, take the gold tile and catch them in the middle."
+        ]
+      }
+    },
+    "bark:commander/advice/skill": {
+      "key": "bark:commander/advice/skill",
+      "id": "bark-commander-advice-skill",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f97d796e4b65563ab3f58a88566fd246fa088c16e606251e89a5ad59d33d4f47",
+      "about": [
+        "character-commander"
+      ],
+      "speakers": [],
+      "payload": {
+        "speaker": "character-commander",
+        "context": "battle advice: use an ability",
+        "lines": [
+          "{hero}, use {ability}.",
+          "{hero}, now. {ability}.",
+          "{hero}, open your abilities. {ability} is ready."
+        ]
+      }
+    },
+    "bark:commander/advice/tip": {
+      "key": "bark:commander/advice/tip",
+      "id": "bark-commander-advice-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7bffd8a6a840b47b9201f071763b108234ec6b0a7de32a8718b293fec477c90f",
+      "about": [
+        "character-commander"
+      ],
+      "speakers": [],
+      "payload": {
+        "speaker": "character-commander",
+        "context": "battle advice: how to trap",
+        "lines": [
+          "Trap a foe between two heroes.",
+          "Two heroes, one foe in the middle. That's the trap.",
+          "Line up a hero on each side of a foe."
+        ]
+      }
+    },
     "bark:commander/order/focus": {
       "key": "bark:commander/order/focus",
       "id": "bark-commander-order-focus",
