@@ -46,8 +46,8 @@ or bank details.
   contents as above) is stored in your iCloud under [Apple's privacy policy](https://www.apple.com/legal/privacy/).
   The game has no sign-in of its own for this; with iCloud off it does nothing. We cannot read it.
 - **How it is used.** Uploads happen after you save (at most about once a minute and when you leave the game). When a
-  cloud copy is newer than the one on the device, the game asks before replacing anything. Deleting a save in the game
-  does not delete its cloud copy; remove it from your Play Games or iCloud storage (see "Your choices").
+  cloud copy is newer than the one on the device, the game asks before replacing anything. Deleting a single save in the game
+  does not delete its cloud copy; to erase cloud copies too, use Settings > Data > Delete all game data (see "Your choices").
 
 ## Transfer save code
 
@@ -96,9 +96,11 @@ when approved.
 ## Your choices and rights
 
 Because we don't collect personal data, there is nothing for us to access, correct, export or delete on our side.
-You can delete game data on the device by deleting save slots in the game or uninstalling the app (and removing it
-from your device backups). To delete cloud copies, use Google Play Games (delete the game's saved data or your Play
-Games data) or, on iOS, Settings > [your name] > iCloud > Manage Account Storage > Convergence. Purchase history is kept by Google or Apple; refunds and purchase records are handled through them.
+To erase everything the game keeps, use Settings > Data > **Delete all game data** in the game: it deletes every profile,
+save slot and setting on the device, the account wallet, and every slot's cloud copy (Google Play Games or iCloud).
+Deleting a single save slot removes only that slot on the device; uninstalling removes the device data but not cloud
+copies or device backups. You can also remove cloud copies yourself through Google Play Games (delete the game's saved
+data or your Play Games data) or, on iOS, Settings > [your name] > iCloud > Manage Account Storage > Convergence. Purchase history is kept by Google or Apple; refunds and purchase records are handled through them.
 If you have questions, or believe we hold data about you, contact [privacy contact email].
 
 ## Changes

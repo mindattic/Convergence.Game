@@ -31,11 +31,11 @@ developer.
 **Is all of the user data collected by your app encrypted in transit?** Yes (Google Play Billing and Unity endpoints
 use HTTPS/TLS).
 
-**Do you provide a way for users to request that their data be deleted?** We hold no user data on our side. Local data
-goes away when save slots are deleted or the app is uninstalled; Saved Games copies are held by Google and the user
-deletes them in Google Play Games (the privacy policy says how). Answer **"No"** unless Play requires a deletion
-mechanism for the declared types; if it does, give the privacy contact email from the privacy policy (placeholder,
-GG-T1558) as the request channel.
+**Do you provide a way for users to request that their data be deleted?** We hold no user data on our side, but the game
+has an in-app way: Settings > Data > **Delete all game data** erases every profile, save slot and setting on the device
+and every slot's Saved Games copy (GG-T1544, GG-T1580). Answer **"Yes"** (in-app deletion). If Play asks for a web
+deletion link, point to the support page's "Deleting your data" section and give the privacy contact email from the
+privacy policy (placeholder, GG-T1558) as the request channel.
 
 ### Data types (only if answering "Yes" above)
 
