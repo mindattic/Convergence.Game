@@ -130,15 +130,16 @@ namespace Convergence.App
                 card.style.flexGrow = 1; card.style.flexShrink = 0; card.style.flexBasis = cardW;
                 Ui.Margin(card, Space.TargetHalfGap, Space.S16, Space.TargetHalfGap, Space.TargetHalfGap);
                 Ui.Pad(card, Space.S8, Space.S8, Space.S8, Space.S8);
-                var thumb = Ui.Thumb(id, card, Kit.Thumb);
-                // GG-T2408: the level is a number on a dark plate hung off the thumb's top-left corner (the New badge
-                // takes the bottom-right), so the face stays clear; "Lv 4" at the one text size covered most of it.
-                var lv = Ui.Badge(Progression.Level(h).ToString(), thumb, "gold");
+                // GG-T2408: the level sits beside the thumb, not on it, so the face stays clear (a corner plate still
+                // covered a quarter of it); the New badge keeps the thumb's bottom-right.
+                var face = Ui.El(null, card);
+                face.style.flexDirection = FlexDirection.Row;
+                face.style.alignItems = Align.Center;
+                var thumb = Ui.Thumb(id, face, Kit.Thumb);
+                var lv = Ui.Badge(Progression.Level(h).ToString(), face, "gold");
                 lv.name = "hero-level";
                 lv.style.backgroundColor = Palette.Ink;
-                lv.style.position = Position.Absolute;
-                lv.style.left = lv.style.top = -Space.S8;
-                thumb.style.overflow = Overflow.Visible; // the art clips in its own thumb-clip box
+                Ui.Margin(lv, left: Space.S8);
                 if (NextAbility.Ready(C, S, id)) RowIcon.Badge(thumb, RowKind.New);
                 var name = Ui.Caption(C.TryClass(id)?.Name ?? id, card, inParty ? "t-heavy" : "t-heavy dim");
                 Ui.Margin(name, top: Space.S8);
