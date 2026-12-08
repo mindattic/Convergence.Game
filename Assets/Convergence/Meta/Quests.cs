@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
+using Convergence.Core.World;
 
 namespace Convergence.Meta
 {
@@ -32,8 +33,9 @@ namespace Convergence.Meta
         public static bool Active(SaveData s, string id) => id != null && s.Quests.Active.ContainsKey(id);
         public static bool Done(SaveData s, string id) => id != null && s.Quests.Done.Contains(id);
 
-        /// <summary>How far along it is, out of <see cref="Goal"/>. Bring, Flag, Recruit, ReachLevel and LearnSkill read the
-        /// save live (a hero already recruited, levelled or taught counts the moment the quest is taken).</summary>
+        /// <summary>How far along it is, out of <see cref="Goal"/>. Bring, Flag, Recruit, ReachLevel, LearnSkill and PayGold
+        /// read the save live (a hero already recruited, levelled or taught, or gold already in the purse, counts the moment
+        /// the quest is taken).</summary>
         public static int Progress(SaveData s, QuestDef q)
         {
             if (s.Quests.Done.Contains(q.Id)) return Goal(q);
@@ -47,6 +49,7 @@ namespace Convergence.Meta
                     return Math.Min(Goal(q), Heroes(s, o.Hero).Select(Progression.Level).DefaultIfEmpty(0).Max());
                 case QuestObjectiveKind.LearnSkill:
                     return Heroes(s, o.Hero).Any(h => h.Known.Contains(o.Id, StringComparer.OrdinalIgnoreCase)) ? 1 : 0;
+                case QuestObjectiveKind.PayGold: return Math.Min(Goal(q), Math.Max(0, s.Gold));
                 default: return s.Quests.Active.TryGetValue(q.Id, out var n) ? Math.Min(Goal(q), n) : 0;
             }
         }
@@ -64,6 +67,7 @@ namespace Convergence.Meta
                 case QuestObjectiveKind.DefeatFamily:
                 case QuestObjectiveKind.Bring:
                 case QuestObjectiveKind.ReachLevel:
+                case QuestObjectiveKind.PayGold:
                     return Math.Max(1, q.Objective.Count);
                 default: return 1;
             }
@@ -98,12 +102,15 @@ namespace Convergence.Meta
         }
 
         /// <summary>Progress from one finished stage battle (victories only, like the bounty board). Returns a note per
-        /// quest it moved ("Quest — Wolves at the Wells: 4/6") for the results screen.</summary>
+        /// quest it moved ("Quest — Wolves at the Wells: 4/6") for the results screen. GG-T1755: a won library Defend battle
+        /// while the caravan stands on the objective's node holds it; a won library WildBoss battle that felled one of the
+        /// objective's family slays the boss.</summary>
         public static List<string> RecordBattle(ContentDb c, SaveData s, BattleState battle)
         {
             var notes = new List<string>();
             if (battle == null || battle.Phase != BattlePhase.Victory) return notes;
             var own = battle.Units.Where(u => u.IsHero && !u.IsGuest && !u.IsVisitor).ToList();
+            var kind = LibraryKind(c, battle.Stage?.Id);
             foreach (var q in c.QuestOrder)
             {
                 if (!s.Quests.Active.TryGetValue(q.Id, out var have) || IsReady(c, s, q)) continue;
@@ -118,9 +125,51 @@ namespace Convergence.Meta
                 else if (o.Kind == QuestObjectiveKind.ClearStage && string.Equals(battle.Stage.Id, o.Id, StringComparison.OrdinalIgnoreCase)
                          && (o.MaxHeroes <= 0 || own.Count <= o.MaxHeroes) && (!o.NoneFallen || own.All(u => u.Alive)))
                     next = 1;
+                else if (o.Kind == QuestObjectiveKind.Defend && kind == BattleKind.Defend && AtNode(s, o)) next = 1;
+                else if (o.Kind == QuestObjectiveKind.SlayBoss && kind == BattleKind.WildBoss
+                         && battle.Results.Kills.Any(k => k.Value > 0 && string.Equals(c.TryClass(k.Key)?.DropTable, o.Id, StringComparison.OrdinalIgnoreCase)))
+                    next = 1;
                 if (next == have) continue;
                 s.Quests.Active[q.Id] = next;
                 notes.Add(next >= Goal(q) ? $"{q.Name}: ready to hand in!" : $"{q.Name}: {next}/{Goal(q)}");
+            }
+            return notes;
+        }
+
+        /// <summary>The library kind of a battle's stage (<see cref="LibraryBattles.IdPrefix"/> + the library battle's id), or
+        /// null for an authored stage.</summary>
+        private static BattleKind? LibraryKind(ContentDb c, string stageId)
+        {
+            if (!LibraryBattles.IsStage(stageId)) return null;
+            var id = stageId.Substring(LibraryBattles.IdPrefix.Length);
+            return c.Battles.Find(b => b != null && string.Equals(b.Id, id, StringComparison.OrdinalIgnoreCase))?.Kind;
+        }
+
+        private static bool AtNode(SaveData s, QuestObjective o, string regionId = null, string nodeId = null) =>
+            string.Equals(regionId ?? s.World?.RegionId, o.Region, StringComparison.OrdinalIgnoreCase)
+            && string.Equals(nodeId ?? s.World?.NodeId, o.Id, StringComparison.OrdinalIgnoreCase);
+
+        /// <summary>The caravan dug at a map node (GG-T1755): every active Treasure quest on that node is found. Returns a note
+        /// per quest it moved, like <see cref="RecordBattle"/>.</summary>
+        public static List<string> RecordDig(ContentDb c, SaveData s, string regionId, string nodeId) =>
+            RecordNode(c, s, QuestObjectiveKind.Treasure, regionId, nodeId);
+
+        /// <summary>The caravan arrived at a map node (GG-T1755): every active Escort quest bound there whose guest is still
+        /// with you (not in <see cref="SaveData.LostGuests"/>) is delivered.</summary>
+        public static List<string> RecordArrival(ContentDb c, SaveData s, string regionId, string nodeId) =>
+            RecordNode(c, s, QuestObjectiveKind.Escort, regionId, nodeId);
+
+        private static List<string> RecordNode(ContentDb c, SaveData s, QuestObjectiveKind kind, string regionId, string nodeId)
+        {
+            var notes = new List<string>();
+            if (regionId == null || nodeId == null) return notes;
+            foreach (var q in c.QuestOrder)
+            {
+                var o = q.Objective;
+                if (o?.Kind != kind || !s.Quests.Active.TryGetValue(q.Id, out var have) || have >= Goal(q) || !AtNode(s, o, regionId, nodeId)) continue;
+                if (kind == QuestObjectiveKind.Escort && (o.Hero == null || s.LostGuests.Contains(o.Hero))) continue;
+                s.Quests.Active[q.Id] = 1;
+                notes.Add($"{q.Name}: ready to hand in!");
             }
             return notes;
         }
@@ -133,6 +182,7 @@ namespace Convergence.Meta
             if (q == null || !s.Quests.Active.ContainsKey(q.Id)) return Result.Fail("Not under way");
             if (!IsReady(c, s, q)) return Result.Fail("Not finished yet");
             if (q.Objective.Kind == QuestObjectiveKind.Bring) s.AddItem(q.Objective.Id, -Goal(q));
+            if (q.Objective.Kind == QuestObjectiveKind.PayGold) s.Gold -= Goal(q);
             var paid = new List<string>();
             if (q.RewardGold > 0) { s.Gold += q.RewardGold; s.LifetimeCoins += q.RewardGold; paid.Add($"{q.RewardGold}g"); }
             if (q.RewardItem != null)
@@ -176,6 +226,15 @@ namespace Convergence.Meta
                 case QuestObjectiveKind.Recruit: return $"Recruit {c.TryClass(o.Id)?.Name ?? o.Id}";
                 case QuestObjectiveKind.ReachLevel: return $"{HeroName(c, o.Hero)} reaches Lv {Goal(q)}";
                 case QuestObjectiveKind.LearnSkill: return $"{HeroName(c, o.Hero)} learns {c.TryAbility(o.Id)?.Name ?? o.Id}";
+                case QuestObjectiveKind.PayGold: return $"Pay {Goal(q)}g";
+                case QuestObjectiveKind.Defend: return $"Defend {NodeName(c, o)}";
+                case QuestObjectiveKind.SlayBoss:
+                {
+                    var fam = QuestCatalog.FamilyClasses(c, o.Id);
+                    return $"Slay the Wild {(fam.Count > 0 ? fam[0].Name : o.Id)}";
+                }
+                case QuestObjectiveKind.Treasure: return $"Dig at {NodeName(c, o)}";
+                case QuestObjectiveKind.Escort: return $"Escort {HeroName(c, o.Hero)} to {NodeName(c, o)}";
                 default:
                 {
                     var line = $"Clear {c.TryStage(o.Id)?.Name ?? o.Id}";
@@ -199,6 +258,8 @@ namespace Convergence.Meta
             if (q.RewardFlag != null) parts.Add("a new conversation");
             return string.Join(" + ", parts);
         }
+
+        private static string NodeName(ContentDb c, QuestObjective o) => c.Node(o.Region, o.Id)?.Name ?? o.Id;
 
         private static string HeroName(ContentDb c, string hero) => hero == null ? "Any hero" : c.TryClass(hero)?.Name ?? hero;
 

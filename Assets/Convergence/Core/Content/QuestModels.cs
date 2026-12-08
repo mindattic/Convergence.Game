@@ -1,24 +1,30 @@
 using System;
 using System.Collections.Generic;
+using Convergence.Core.World;
 
 namespace Convergence.Core.Content
 {
     /// <summary>What an optional side quest asks for (§22.11, GG-T237) — only things the save already tracks. GG-T434 added
-    /// <see cref="DefeatFamily"/>, <see cref="Recruit"/>, <see cref="ReachLevel"/> and <see cref="LearnSkill"/>.</summary>
-    public enum QuestObjectiveKind { ClearStage, Defeat, Bring, Flag, DefeatFamily, Recruit, ReachLevel, LearnSkill }
+    /// <see cref="DefeatFamily"/>, <see cref="Recruit"/>, <see cref="ReachLevel"/> and <see cref="LearnSkill"/>; GG-T1755 the side-story
+    /// kinds <see cref="PayGold"/>, <see cref="Defend"/>, <see cref="SlayBoss"/>, <see cref="Treasure"/> and <see cref="Escort"/>.</summary>
+    public enum QuestObjectiveKind { ClearStage, Defeat, Bring, Flag, DefeatFamily, Recruit, ReachLevel, LearnSkill, PayGold, Defend, SlayBoss, Treasure, Escort }
 
     public sealed class QuestObjective
     {
         public QuestObjectiveKind Kind;
         /// <summary>ClearStage: the stage id. Defeat: the enemy class id. Bring: the item id. Flag: the save flag.
         /// DefeatFamily: the enemy family (the drop table its classes share, e.g. "slime"). Recruit: the hero class.
-        /// ReachLevel: unused (see <see cref="Hero"/>). LearnSkill: the ability id.</summary>
+        /// ReachLevel: unused (see <see cref="Hero"/>). LearnSkill: the ability id. PayGold: unused. Defend: a Settlement node
+        /// of <see cref="Region"/>. SlayBoss: the enemy family of a Wild boss. Treasure, Escort: a node of <see cref="Region"/>.</summary>
         public string Id;
         /// <summary>Defeat/DefeatFamily: foes to fell (after accepting). Bring: items handed over (consumed on turn-in).
-        /// ReachLevel: the level to reach. Default 1.</summary>
+        /// ReachLevel: the level to reach. PayGold: the gold paid on turn-in. Default 1.</summary>
         public int Count = 1;
-        /// <summary>ReachLevel/LearnSkill only (GG-T434): the hero class that must do it; null = any hero in the roster.</summary>
+        /// <summary>ReachLevel/LearnSkill only (GG-T434): the hero class that must do it; null = any hero in the roster.
+        /// Escort (GG-T1755): the hero class travelling with the caravan as a guest, required.</summary>
         public string Hero;
+        /// <summary>Defend, Treasure and Escort only (GG-T1755): the world region (world.json) whose node <see cref="Id"/> names.</summary>
+        public string Region;
         /// <summary>ClearStage only: win with at most this many heroes of your own in the fight (0 = any).</summary>
         public int MaxHeroes;
         /// <summary>ClearStage only: every hero of your own must be standing at the victory.</summary>
@@ -110,8 +116,24 @@ namespace Convergence.Core.Content
                     case QuestObjectiveKind.LearnSkill:
                         if (db.TryAbility(o.Id) == null) p.Add($"{w}: unknown skill '{o.Id}'");
                         break;
+                    case QuestObjectiveKind.PayGold:
+                        if (o.Id != null) p.Add($"{w}: PayGold names its amount in Count, not Id");
+                        break;
+                    case QuestObjectiveKind.Defend:
+                        if (db.Node(o.Region, o.Id) is NodeDef n && n.Kind != NodeKind.Settlement) p.Add($"{w}: Defend needs a Settlement node, '{o.Id}' is a {n.Kind}");
+                        break;
+                    case QuestObjectiveKind.SlayBoss:
+                        if (FamilyClasses(db, o.Id).Count == 0) p.Add($"{w}: unknown enemy family '{o.Id}'");
+                        else if (!db.Battles.Exists(b => b?.Kind == BattleKind.WildBoss && Fields(db, b.Stage, o.Id))) p.Add($"{w}: no Wild boss battle fields the '{o.Id}' family");
+                        break;
+                    case QuestObjectiveKind.Escort:
+                        if (o.Hero == null) p.Add($"{w}: Escort needs the guest hero in Hero");
+                        break;
                 }
-                if (o.Hero != null && o.Kind != QuestObjectiveKind.ReachLevel && o.Kind != QuestObjectiveKind.LearnSkill) p.Add($"{w}: Hero only fits a ReachLevel or LearnSkill objective");
+                bool atNode = o.Kind == QuestObjectiveKind.Defend || o.Kind == QuestObjectiveKind.Treasure || o.Kind == QuestObjectiveKind.Escort;
+                if (atNode && db.Node(o.Region, o.Id) == null) p.Add($"{w}: unknown node '{o.Id}' in region '{o.Region}'");
+                if (!atNode && o.Region != null) p.Add($"{w}: Region only fits a Defend, Treasure or Escort objective");
+                if (o.Hero != null && o.Kind != QuestObjectiveKind.ReachLevel && o.Kind != QuestObjectiveKind.LearnSkill && o.Kind != QuestObjectiveKind.Escort) p.Add($"{w}: Hero only fits a ReachLevel, LearnSkill or Escort objective");
                 if (o.Hero != null && db.TryClass(o.Hero)?.Team != Team.Hero) p.Add($"{w}: unknown hero '{o.Hero}'");
                 if (o.Kind != QuestObjectiveKind.ClearStage && (o.MaxHeroes != 0 || o.NoneFallen)) p.Add($"{w}: MaxHeroes/NoneFallen only fit a ClearStage objective");
                 if (q.RewardItem != null && db.TryItem(q.RewardItem) == null) p.Add($"{w}: unknown reward item '{q.RewardItem}'");
@@ -131,6 +153,17 @@ namespace Convergence.Core.Content
                 if (c.Team == Team.Enemy && string.Equals(c.DropTable, family, StringComparison.OrdinalIgnoreCase)) list.Add(c);
             list.Sort((a, b) => string.CompareOrdinal(a.Id, b.Id));
             return list;
+        }
+
+        /// <summary>Does a battle's stage field a foe of <paramref name="family"/> in any wave?</summary>
+        public static bool Fields(ContentDb db, StageDef stage, string family)
+        {
+            if (stage?.Waves == null) return false;
+            foreach (var wave in stage.Waves)
+                if (wave?.Enemies != null)
+                    foreach (var e in wave.Enemies)
+                        if (e != null && string.Equals(db.TryClass(e.Class)?.DropTable, family, StringComparison.OrdinalIgnoreCase)) return true;
+            return false;
         }
 
         /// <summary>Does walking <paramref name="q"/>'s <see cref="QuestDef.Requires"/> links come back to a quest already seen?</summary>
