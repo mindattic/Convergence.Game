@@ -371,9 +371,12 @@ window.StoreReadiness = {
       "area": "iOS",
       "item": "Review guidelines, incl. loot-box odds",
       "status": "partial",
-      "evidence": "Odds shown before purchase for the Diamond summon (`Meta/DiamondSummon.cs` `Odds`, GG-T503 closed); no full guideline walk yet; the Summon slice must keep the odds disclosure",
+      "evidence": "Odds shown before purchase for the Diamond summon (`Meta/DiamondSummon.cs` `Odds`, GG-T503 closed); banner pulls, the Rates list and every pull confirm repeat them (`SummonScreen.cs`); the full walk is [ReviewCompliance](ReviewCompliance.md) (GG-T1534), whose gaps are GG-T2446 (hidden Developer section), GG-T2447 (unsold products registered), GG-T2448, GG-T2449",
       "gaps": [
-        "GG-T1534"
+        "GG-T2446",
+        "GG-T2447",
+        "GG-T2448",
+        "GG-T2449"
       ],
       "recheck": [
         "GG-T1289"
@@ -526,9 +529,9 @@ window.StoreReadiness = {
       "area": "Shared",
       "item": "App size",
       "status": "done",
-      "evidence": "RELEASE_BUILD 'Size budget' (GG-T499): 163 MB of Play's 200 MB compressed download (`bundletool get-size total`); GG-T1513 turns it into a gate that fails over 190 MB",
+      "evidence": "GG-T2434: the game's data is an install-time asset pack (Unity split application binary); base module 46 MB of Play's 200 MB, total download 197 MB; `tools/release.ps1` fails a base module over 190 MB",
       "gaps": [
-        "GG-T1513"
+        "GG-T2434"
       ],
       "recheck": [
         "GG-T1289"
