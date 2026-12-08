@@ -1763,6 +1763,20 @@
         ]
       }
     },
+    "glossary:prone": {
+      "key": "glossary:prone",
+      "id": "glossary-prone",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5b5d8407456390663cc68d1e4f0a840d933a1027e347a045b55771fa2d3e0c2b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "Prone",
+        "definition": "Flat and face down until its next action: no foe can target it, catch it in an area or pincer it, and it ends or supports no pincer itself. Friends' heals still reach it, and it can still be shoved, pulled or swapped."
+      }
+    },
     "glossary:protection": {
       "key": "glossary:protection",
       "id": "glossary-protection",
