@@ -47,7 +47,8 @@ namespace Convergence.App
 
             var col = Ui.El("fill col", root);
             col.style.backgroundColor = Palette.Scene.MapHaze;
-            Ui.Header(region != null ? Title(region.Id) : "Map", () => App.Router.Back(), col, out var bar);
+            // GG-T2093: the title is the region's own name, as it is lettered on the land.
+            Ui.Header(region != null ? WorldMapLabels.RegionName(c, region) ?? Title(region.Id) : "Map", () => App.Router.Back(), col, out var bar);
             if (region == null) { Ui.Para("No map yet.", Ui.PageBody(col)); return; }
             // GG-T2053: the legend explains every marker on the map.
             RowIcon.IconButton("Legend", RowKind.Document, () => WorldMapMarkers.ShowLegend(), "btn--small", bar).name = "worldmap-legend-open";
@@ -71,18 +72,20 @@ namespace Convergence.App
             // GG-T1722: the open roads and the you-are-here pin, at a constant screen width and size.
             WorldMapMarks.Add(map, region, App.Save);
             BuildNodes(map, region);
-            // GG-T1731: the location card floats over the map's right side; tapping a node fills it, Close empties it.
+            // GG-T1731: the location card floats over the map; tapping a node fills it, Close empties it. GG-T2093: it spans
+            // the content column at the bottom, in the thumb zone (DESIGN_SYSTEM §5), on the page body's gutter and gap.
             card = new VisualElement { name = "worldmap-card", pickingMode = PickingMode.Ignore };
             card.style.position = Position.Absolute;
-            card.style.right = Space.S16; card.style.bottom = Space.S16;
-            card.style.width = Length.Percent(46);
-            card.style.maxWidth = 560;
+            card.style.left = card.style.right = Fit.Inset + Kit.Gutter - Space.S8;
+            card.style.bottom = Kit.Gap - Space.S8;
             col.Add(card);
-            // GG-T2078: the objective line floats over the map's top-left; a tap shows its target here.
+            // GG-T2078: the objective line floats over the map's top-left; a tap shows its target here. GG-T2093: on the same
+            // gutter and gap, as wide as its text up to the content column, so a short objective leaves the map clear.
             var hud = new VisualElement { name = "worldmap-objective", pickingMode = PickingMode.Ignore };
             hud.style.position = Position.Absolute;
-            hud.style.left = Space.S16; hud.style.top = Space.S16;
-            hud.style.maxWidth = Length.Percent(46);
+            hud.style.left = hud.style.right = Fit.Inset + Kit.Gutter - Space.S8;
+            hud.style.top = Kit.Gap - Space.S8;
+            hud.style.alignItems = Align.FlexStart;
             stage.Add(hud);
             ObjectiveLine.Add(hud, o => ShowObjective(view, o));
             if (region.TryNode(focus) is NodeDef target) Focus(view, target);
@@ -263,13 +266,14 @@ namespace Convergence.App
 
             var panel = Ui.Panel(card, null, false, "worldmap-card-panel");
             var art = new VisualElement { name = "worldmap-card-art", pickingMode = PickingMode.Ignore };
-            art.style.height = 180;
+            art.style.height = Convergence.App.Size.RegionStrip; // the kit's backdrop band over a card, as on Stage select
             art.style.backgroundImage = new StyleBackground(Art.Background(IllustrationTheme(c, n, region)));
             art.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Cover);
             Ui.Margin(art, bottom: Space.S8);
             panel.Add(art);
             Ui.Heading(LocationName(n, stage), panel, "gold").name = "worldmap-card-name";
-            Ui.Caption(KindLabel(n.Kind), panel, "dim").name = "worldmap-card-kind";
+            // GG-T2093: the kind is a chip led by the icon its node wears in the legend, never text alone.
+            Ui.Chip(KindLabel(n.Kind), panel, tone: "dim", name: "worldmap-card-kind", tex: Art.UiIcon(KindIconId(n.Kind)));
             if (!string.IsNullOrWhiteSpace(n.Lore)) Ui.Para(n.Lore.Trim(), panel).name = "worldmap-card-lore";
 
             bool can = false;
@@ -282,7 +286,7 @@ namespace Convergence.App
                 string rating = Challenge(recommended, PartyLevel(s));
                 Ui.Field("Challenge", $"{rating} · Lv {recommended}", panel, rating == "Hard" ? "bad" : rating == "Easy" ? "good" : null, "worldmap-card-challenge");
                 can = s == null || index < 0 || Progression.IsStageUnlocked(c, s, index);
-                if (!can) why = "Locked";
+                if (!can) why = LockedReason(s, stages, index);
                 else if (s != null && s.Party.Count == 0) { can = false; why = "Put someone in the party first."; }
             }
 
@@ -317,7 +321,8 @@ namespace Convergence.App
             if (stage == null) return;
             if (!can && !string.IsNullOrEmpty(why)) Ui.Para(why, mid, "bad").name = "worldmap-card-why";
             string stageId = stage.Id;
-            var enter = RowIcon.IconButton("Enter", RowKind.Enter, () => StageLauncher.Launch(stageId, false), "btn--primary", foot);
+            // GG-T2093: one primary button on the card (POL-C7): Enter yields it to Meet or Hand in when one is here.
+            var enter = RowIcon.IconButton("Enter", RowKind.Enter, () => StageLauncher.Launch(stageId, false), foot.Q(className: "btn--primary") == null ? "btn--primary" : null, foot);
             enter.name = "worldmap-card-enter";
             Ui.SetEnabled(enter, can);
         }
@@ -376,8 +381,19 @@ namespace Convergence.App
         public static string LocationName(NodeDef n, StageDef stage) =>
             !string.IsNullOrWhiteSpace(n?.Name) ? n.Name : !string.IsNullOrWhiteSpace(stage?.Name) ? stage.Name : n?.Id ?? "";
 
-        /// <summary>The kind line in capitals (FORTRESS, SETTLEMENT, RUIN, CAMP…); a stage node is a BATTLEGROUND.</summary>
-        public static string KindLabel(NodeKind k) => k == NodeKind.Stage ? "BATTLEGROUND" : k.ToString().ToUpperInvariant();
+        /// <summary>The kind as the card says it, sentence case (COPY_STYLE §3): Settlement, Ruin, Camp…; a stage node is a
+        /// Battleground.</summary>
+        public static string KindLabel(NodeKind k) => k == NodeKind.Stage ? "Battleground" : k.ToString();
+
+        /// <summary>The kind's map icon id (<see cref="Art.UiIcon"/>, docs/ICONS.md): map-stage, map-settlement, map-camp…</summary>
+        public static string KindIconId(NodeKind k) => "map-" + k.ToString().ToLowerInvariant();
+
+        /// <summary>Why a stage's Enter is closed (COPY_STYLE §9: say what unlocks it, never "Locked" alone): the stage before
+        /// it when that is still to clear, else the slice's closed road.</summary>
+        public static string LockedReason(SaveData s, System.Collections.Generic.IReadOnlyList<StageDef> stages, int index) =>
+            s != null && stages != null && index > 0 && index < stages.Count && !Progression.IsStageUnlocked(s, index)
+                ? $"Unlocks after {stages[index - 1].Name}."
+                : Convergence.Core.World.Roadsigns.SliceClosedReason + ".";
 
         /// <summary>Easy / Medium / Hard: the stage's recommended level against the party's (two or more levels under is
         /// Easy, two or more over is Hard).</summary>

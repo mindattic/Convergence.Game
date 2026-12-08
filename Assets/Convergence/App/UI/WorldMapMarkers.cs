@@ -23,8 +23,8 @@ namespace Convergence.App
     {
         /// <summary>How far up and left of its node's centre a marker row ends, in art pixels.</summary>
         public const float Offset = 8f;
-        /// <summary>A badge's rim around its icon and its ring, in UI points.</summary>
-        public const float Rim = 3f, Ring = 2f;
+        /// <summary>A badge's rim around its icon and its ring, in UI points (the kit's line sizes).</summary>
+        public const float Rim = Size.Hairline, Ring = Size.Underline;
 
         /// <summary>The legend's entries, in the order it lists them: the icon id (<see cref="Art.UiIcon"/>), the name and
         /// the line under it.</summary>
@@ -110,18 +110,25 @@ namespace Convergence.App
             return badge;
         }
 
-        /// <summary>Opens the legend sheet: each marker's icon, name and what it means.</summary>
+        /// <summary>Opens the legend sheet (DESIGN_SYSTEM §4, GG-T2093): the title and the Close button on one header row, as
+        /// on the kit's other sheets, then each marker's badge as it stands on the map, its name and what it means.</summary>
         public static VisualElement ShowLegend()
         {
             var sheet = Ui.Sheet("worldmap-legend");
-            Ui.Heading("Map Legend", sheet);
+            var head = Ui.El("row", sheet);
+            head.name = "worldmap-legend-head";
+            head.style.alignItems = Align.Center;
+            head.style.flexShrink = 0;
+            var title = Ui.Heading("Map Legend", head, "grow");
+            title.style.flexShrink = 1; title.style.minWidth = 0;
+            Ui.IconButton(RowKind.Close, () => Ui.CloseSheet(sheet), head).name = "worldmap-legend-close";
             var list = Ui.List(sheet);
             foreach (var e in Legend)
             {
                 var row = Ui.El("row", list);
                 row.name = "worldmap-legend-" + e.kind.ToString().ToLowerInvariant();
                 row.style.alignItems = Align.Center;
-                Ui.Margin(row, bottom: Space.S8);
+                Ui.Margin(row, bottom: Kit.Gap);
                 var badge = Badge(e.kind, row);
                 Ui.Margin(badge, right: Space.S16);
                 var text = Ui.El("col grow", row);
@@ -129,8 +136,6 @@ namespace Convergence.App
                 Ui.Name(e.name, text);
                 Ui.Para(e.line, text, "dim").style.whiteSpace = WhiteSpace.Normal;
             }
-            var foot = Ui.Footer(sheet, "worldmap-legend-footer");
-            RowIcon.IconButton("Close", RowKind.Close, () => Ui.CloseSheet(sheet), "btn--small", foot).name = "worldmap-legend-close";
             return sheet;
         }
 

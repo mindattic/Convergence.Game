@@ -23,6 +23,9 @@ namespace Convergence.App
             var line = Ui.Window(null, parent);
             line.name = Name;
             line.style.flexShrink = 0;
+            // GG-T2093: the line is a tap target (R7), so it is never shorter than one, whatever the text size.
+            line.style.minHeight = Kit.Row;
+            line.style.justifyContent = Justify.Center;
             Ui.Caption("Objective", line, "gold").name = "objective-label";
             Ui.Para(o.Text, line).name = "objective-text";
             Ui.Tappable(line, () => (onTap ?? ShowTarget)(o), "ui.select");
