@@ -337,6 +337,8 @@ only Xcode on a Mac can compile, sign, archive and upload it. What the export se
 | Version | `CFBundleShortVersionString` = `version.txt`; `CFBundleVersion` (build number) = the commit count, like the Play version code | App Store Connect refuses an upload whose build number isn't higher than the last one for that version; `GG_IOS_BUILD_NUMBER=<n>` forces one (shallow clones stop the build, as on Android) |
 | Signing | automatic signing for `GG_IOS_TEAM_ID` when that environment variable is set; otherwise none (pick the team in Xcode) | the team id is not a secret, but the build puts the project's own signing settings and build number back afterwards so `ProjectSettings.asset` never records a team |
 | Release / development | release; `-Dev` (or `GG_IOS_DEV=1`) exports a development build | |
+| Privacy manifest | `Plugins/iOS/PrivacyInfo.xcprivacy`, copied into the app target by `Editor/IosPrivacyCompliance` (Unity also merges it into UnityFramework's) | App Store Connect rejects uploads without required-reason declarations (GG-T1532; what it declares: `docs/legal/app-privacy-labels.md`) |
+| Export compliance | `ITSAppUsesNonExemptEncryption = false` in Info.plist (`Editor/IosPrivacyCompliance`) | only exempt crypto (OS HTTPS, SHA-256 hashing), so no per-upload question; the export **fails** if it links AdSupport or AppTrackingTransparency or declares `NSUserTrackingUsageDescription`, since the game does not track |
 
 The first export is slow (the project switches to iOS and re-imports textures; IL2CPP converts the game to C++), as
 with Android; the next Windows build switches back.
@@ -378,8 +380,9 @@ breaks against GG-T479's epic (GG-T477).
 4. Scheme destination **Any iOS Device (arm64)**, then **Product > Archive**. The Organizer opens with the archive.
 5. **Distribute App > App Store Connect > Upload** (keep "Upload your app's symbols" on so crash reports in Xcode's
    Organizer and App Store Connect are readable). Processing takes 5-30 minutes; you get an email.
-6. **TestFlight**: the build appears under the app's TestFlight tab. Answer the export-compliance question (the game
-   uses only Apple's standard HTTPS: "None of the algorithms mentioned above"), add yourself as an internal tester, and
+6. **TestFlight**: the build appears under the app's TestFlight tab. The export-compliance question is answered by the
+   Info.plist (`ITSAppUsesNonExemptEncryption = false`); if App Store Connect still asks, the answer is "None of the
+   algorithms mentioned above". Add yourself as an internal tester, and
    install through the TestFlight app on the iPhone. Test a sandbox purchase there.
 7. **App Store submission**: App Privacy answers (the "nutrition label": declare what the game actually sends; today
    the error log stays on the device, so revisit this if a crash service is added (GG-T484), and keep it consistent

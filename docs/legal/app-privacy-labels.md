@@ -62,8 +62,16 @@ update `privacy-policy.md` and `play-data-safety.md` in the same change. If the 
 - **Tracking:** "No" for every question; do not add `NSUserTrackingUsageDescription`.
 - **Age rating and kids:** see [age-ratings.md](age-ratings.md): target 13+, not the Kids category. The Kids category
   would forbid third-party analytics and require checking Unity IAP's diagnostics.
-- **Export compliance:** the game uses only HTTPS from the OS and Unity; answer per the standard exemption [owner to confirm
-  in App Store Connect].
-- **Privacy manifest (`PrivacyInfo.xcprivacy`):** Apple requires the app and its third-party SDKs (Unity, Unity IAP) to
-  declare required-reason API use and collected data types; check that the exported Xcode project carries Unity's
-  manifests and that the declared data types match the table above.
+- **Export compliance:** the game uses only HTTPS from the OS and Unity, and SHA-256 hashing (save codes, the wallet),
+  both exempt. The export sets `ITSAppUsesNonExemptEncryption = false` in Info.plist (`Editor/IosPrivacyCompliance`,
+  GG-T1532), so App Store Connect does not ask per upload.
+- **Privacy manifest (`PrivacyInfo.xcprivacy`):** the game's own is `Assets/Convergence/Plugins/iOS/PrivacyInfo.xcprivacy`
+  (GG-T1532): `NSPrivacyTracking` false, no tracking domains, Purchase history (App functionality) and Other
+  diagnostic data (Analytics), both not linked and not tracking, as in the table above, and the required-reason
+  APIs the game's code reaches: file timestamps (C617.1, save-slot times), UserDefaults (CA92.1, PlayerPrefs), system
+  boot time (35F9.1, elapsed-time timers and seeds) and disk space (E174.1). Unity's UnityFramework, Unity IAP and
+  Services Core carry their own. Change this file with the table above.
+- **Unity IAP identifiers (found by GG-T1532):** Unity IAP 5.4.4 reads the IDFV for its purchase events
+  (`PlayerData.CreatePlayerIdentityAsync`) and the IDFA only with an ads intent, which the game never grants (no ATT
+  prompt). If those events reach Unity (Unity Dashboard settings for the project), Identifiers > Device ID is
+  collected by the SDK and belongs in the table above and in the manifest [owner to confirm with the IAP check].
