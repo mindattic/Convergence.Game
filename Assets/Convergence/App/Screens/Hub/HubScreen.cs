@@ -48,9 +48,13 @@ namespace Convergence.App
             var bg = Ui.El("fill", root);
             // GG-T2469: a theme with road plates shows the road going by (moving only on the road); any other keeps its backdrop.
             string theme = ThemeFor(c, s);
-            if (!ScrollingBackdrop.Show(bg, theme, TravelRules.OnTheRoad(s))) LivingBackdrop.Show(bg, theme, 2);
-            bg.style.unityBackgroundImageTintColor = Palette.Backdrop.Hub; // the hub pages' tint: gold and captions on the backdrop keep 4.5:1 (GG-T2085)
-            CosmeticLooks.DressBackdrop(bg, Palette.Backdrop.Hub);
+            bool onRoadPlates = ScrollingBackdrop.Show(bg, theme, TravelRules.OnTheRoad(s));
+            if (!onRoadPlates) LivingBackdrop.Show(bg, theme, 2);
+            // The hub pages' tint: gold and captions on the backdrop keep 4.5:1 (GG-T2085). GG-T2473: a road gets the lighter
+            // Backdrop.Road, the painted land being the point of it; the text over it sits on its own dark edge and drop.
+            var wash = onRoadPlates ? Palette.Backdrop.Road : Palette.Backdrop.Hub;
+            bg.style.unityBackgroundImageTintColor = wash;
+            CosmeticLooks.DressBackdrop(bg, wash);
 
             var frame = Ui.El("fill col", root);
             var col = Ui.El("col grow", frame);
@@ -89,7 +93,7 @@ namespace Convergence.App
                 var thumb = Ui.Thumb(id, ring, Size.Thumb);
                 thumb.style.position = Position.Absolute;
                 thumb.style.left = thumb.style.top = Space.S16;
-                ring.Add(new HpRing(hp / (float)u.MaxHp));
+                ring.Add(new HpRing(hp / (float)u.MaxHp, thumb, Space.S16));
                 Ui.Caption($"Lv {u.Level}", slot, "gold");
                 MercenaryCamp.Tag(s, id, slot);
                 Ui.Tappable(slot, () => App.Router.Push(new StatusScreen(id)), "ui.select");
@@ -295,11 +299,14 @@ namespace Convergence.App
             return "On the road · " + (n == 0 ? "wounds carry" : $"{n} mana carried · wounds carry");
         }
 
-        /// <summary>GG-T1962: the party strip's HP ring around a thumbnail: a pewter track and an arc for the HP left,
-        /// good, warn or bad by how much is left (the arc's length carries it too, never colour alone).</summary>
+        /// <summary>GG-T1962: the party strip's HP ring around a thumbnail: a pewter track and a run for the HP left,
+        /// good, warn or bad by how much is left (the run's length carries it too, never colour alone). GG-T2474: the
+        /// ring is the thumbnail's own rounded square, not a circle: its corner is the thumbnail's corner offset by the
+        /// gap between them (Radius.Offset), so the two outlines are parallel at any size. The run starts at the top
+        /// centre and goes clockwise.</summary>
         private sealed class HpRing : VisualElement
         {
-            public HpRing(float frac)
+            public HpRing(float frac, VisualElement thumb, float margin)
             {
                 frac = Mathf.Clamp01(frac);
                 pickingMode = PickingMode.Ignore;
@@ -309,12 +316,18 @@ namespace Convergence.App
                 {
                     var r = contentRect;
                     var st = ShapeStyle.Small.Thick(Size.Track);
-                    float radius = Mathf.Min(r.width, r.height) / 2f - st.Width / 2f - st.Outline;
-                    if (radius <= 0f) return;
-                    Shapes.Ring(ctx.painter2D, r.center, radius, st.Tint(Palette.PewterDark));
+                    float inset = st.Width / 2f + st.Outline;
+                    var line = new Rect(r.x + inset, r.y + inset, r.width - 2f * inset, r.height - 2f * inset);
+                    if (line.width <= 0f || line.height <= 0f) return;
+                    float corner = thumb.resolvedStyle.borderTopLeftRadius;
+                    float radius = Mathf.Min(Radius.Offset(float.IsNaN(corner) ? Radius.R16 : corner, margin - inset), Mathf.Min(line.width, line.height) / 2f);
+                    Shapes.RoundedRect(ctx.painter2D, line, radius, st.Tint(Palette.PewterDark));
                     if (frac <= 0f) return;
                     var tone = frac > 0.5f ? Palette.Good : frac > 0.25f ? Palette.Warn : Palette.Bad;
-                    Shapes.Ring(ctx.painter2D, r.center, radius, st.Tint(tone), -90f, 360f * frac);
+                    if (frac >= 1f) { Shapes.RoundedRect(ctx.painter2D, line, radius, st.Tint(tone)); return; }
+                    // RoundedRect measures from the end of the top-left corner: the top centre is half the top's straight run on.
+                    float top = line.width - 2f * radius, total = 2f * top + 2f * (line.height - 2f * radius) + 2f * Mathf.PI * radius;
+                    Shapes.RoundedRect(ctx.painter2D, line, radius, st.Tint(tone), start: top / 2f / total, portion: frac);
                 };
             }
         }

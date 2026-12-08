@@ -46,7 +46,10 @@ namespace Convergence.App
             Glow = new VisualElement { pickingMode = PickingMode.Ignore };
             Glow.style.position = Position.Absolute;
             Glow.style.left = Glow.style.top = Glow.style.right = Glow.style.bottom = -Size.GlowRing;
-            float gr = tile * 0.4f + 5f;
+            // GG-T2474: one corner rule. The card's corner comes from its side; the glow outside it and the keyline and
+            // rings inside it are that same curve offset by their gap, so they stay parallel at any tile size.
+            cardRadius = Radius.Card(tile - 2f * CardInset);
+            float gr = Radius.Offset(cardRadius, CardInset + Size.GlowRing);
             Glow.style.borderTopLeftRadius = Glow.style.borderTopRightRadius = Glow.style.borderBottomLeftRadius = Glow.style.borderBottomRightRadius = gr;
             Glow.style.borderTopWidth = Glow.style.borderBottomWidth = Glow.style.borderLeftWidth = Glow.style.borderRightWidth = 5f;
             Glow.style.opacity = 0f;
@@ -57,8 +60,9 @@ namespace Convergence.App
             Frame = new VisualElement { pickingMode = PickingMode.Ignore };
             Frame.AddToClassList("unit-frame");
             Frame.style.position = Position.Absolute;
-            Frame.style.left = Frame.style.top = Space.S8;
-            Frame.style.right = Frame.style.bottom = Space.S8;
+            Frame.style.left = Frame.style.top = CardInset;
+            Frame.style.right = Frame.style.bottom = CardInset;
+            Round(Frame, cardRadius);
             Frame.style.backgroundImage = new StyleBackground(App.Art.Window);
             Root.Add(Frame);
 
@@ -81,6 +85,7 @@ namespace Convergence.App
             // Team keyline just inside the white border, so heroes, foes and bosses still read apart.
             Keyline = new VisualElement { name = "keyline", pickingMode = PickingMode.Ignore };
             Keyline.AddToClassList("unit-keyline");
+            Round(Keyline, Radius.Offset(cardRadius, -CardBorder));
             Frame.Add(Keyline);
             SetTeamLook(u);
             if (u.IsHero && !u.IsCorpse) CosmeticLooks.DressEquippedFrame(Frame); // GG-T1458: the equipped unit frame, outside the keyline and rings
@@ -380,10 +385,19 @@ namespace Convergence.App
         {
             var r = new VisualElement { name = name, pickingMode = PickingMode.Ignore };
             r.AddToClassList("unit-keyline");
+            Round(r, Radius.Offset(cardRadius, -CardBorder));
             r.style.display = DisplayStyle.None;
             Frame.Add(r);
             return r;
         }
+
+        /// <summary>GG-T2474: how far a unit's card sits inside its cell, and its frame's border (.unit-frame). The
+        /// keyline and the rings lie on the frame's inner edge, so their corner is the card's less the border.</summary>
+        public const float CardInset = Space.S8, CardBorder = 4f;
+        private readonly float cardRadius;
+
+        internal static void Round(VisualElement e, float radius) =>
+            e.style.borderTopLeftRadius = e.style.borderTopRightRadius = e.style.borderBottomLeftRadius = e.style.borderBottomRightRadius = radius;
 
         /// <summary>GG-T2443: shows <paramref name="ring"/> (one of this card's outlines) in <paramref name="c"/>, or hides it.</summary>
         public static void SetRing(VisualElement ring, Color? c, float width)
@@ -853,11 +867,13 @@ namespace Convergence.App
         private readonly Dictionary<int, VisualElement> cues = new Dictionary<int, VisualElement>();
         private VisualElement selectionCue;
 
-        private VisualElement NewCue(string name, float radius)
+        /// <summary>A cue drawn <paramref name="inset"/> inside its cell. GG-T2474: its corner is the unit card's, offset
+        /// by how far outside the card it runs, so the cue and the card it surrounds are parallel curves.</summary>
+        private VisualElement NewCue(string name, float inset)
         {
             var c = new VisualElement { name = name, pickingMode = PickingMode.Ignore };
             c.style.position = Position.Absolute;
-            c.style.borderTopLeftRadius = c.style.borderTopRightRadius = c.style.borderBottomLeftRadius = c.style.borderBottomRightRadius = radius;
+            UnitView.Round(c, Radius.Offset(Radius.Card(Tile - 2f * UnitView.CardInset), UnitView.CardInset - inset));
             CueLayer.Add(c);
             return c;
         }
@@ -873,7 +889,7 @@ namespace Convergence.App
         /// <summary>Glow a unit's footprint: <paramref name="fill"/> tints the tile, <paramref name="border"/> rings it.</summary>
         public void SetCue(int unitId, Coord at, int w, int h, Color fill, Color border, float borderWidth)
         {
-            if (!cues.TryGetValue(unitId, out var c)) cues[unitId] = c = NewCue("cue-" + unitId, 18);
+            if (!cues.TryGetValue(unitId, out var c)) cues[unitId] = c = NewCue("cue-" + unitId, 6f);
             Frame(c, at, w, h, 6f, 0f, border);
             c.style.backgroundColor = fill;
             c.style.display = DisplayStyle.Flex;
@@ -883,7 +899,7 @@ namespace Convergence.App
         /// <summary>The selection outline (GG-T288; null hides it), on the tile edge outside the approach cue.</summary>
         public void SetSelection(Coord? at, int w, int h, Color c)
         {
-            if (selectionCue == null) selectionCue = NewCue("cue-selected", 12);
+            if (selectionCue == null) selectionCue = NewCue("cue-selected", 0f);
             if (!at.HasValue) { selectionCue.style.display = DisplayStyle.None; return; }
             Frame(selectionCue, at.Value, w, h, 0f, 5f, c);
             selectionCue.style.display = DisplayStyle.Flex;
@@ -914,7 +930,7 @@ namespace Convergence.App
         /// </summary>
         public void SetActiveHero(Coord? at, int w, int h, Color c)
         {
-            if (activeHeroCue == null) activeHeroCue = NewCue("cue-active-hero", 16);
+            if (activeHeroCue == null) activeHeroCue = NewCue("cue-active-hero", -5f);
             if (!at.HasValue) { activeHeroCue.style.display = DisplayStyle.None; return; }
             Frame(activeHeroCue, at.Value, w, h, -5f, 4f, c);
             activeHeroCue.style.display = DisplayStyle.Flex;

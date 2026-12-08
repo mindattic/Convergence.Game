@@ -395,6 +395,8 @@ namespace Convergence.App
             public static readonly Color Battle = new Color(0.78f, 0.78f, 0.86f);
             public static readonly Color Credits = new Color(0.25f, 0.25f, 0.32f);
             public static readonly Color Hub = new Color(0.45f, 0.5f, 0.7f);
+            /// <summary>GG-T2473: the hub over a scrolling road plate, lighter than Hub so the land reads.</summary>
+            public static readonly Color Road = new Color(0.74f, 0.77f, 0.88f);
             public static readonly Color Mercenary = new Color(0.4f, 0.42f, 0.55f);
             public static readonly Color Results = new Color(0.45f, 0.45f, 0.55f);
         }
@@ -700,6 +702,19 @@ namespace Convergence.App
     {
         public const float R2 = 2, R3 = 3, R4 = 4, R5 = 5, R6 = 6, R7 = 7, R8 = 8, R10 = 10, R12 = 12, R14 = 14, R16 = 16, R17 = 17,
             R18 = 18, R20 = 20, R22 = 22, R26 = 26, R28 = 28, Pill = 999;
+
+        /// <summary>GG-T2474: an actor tile's corner as a share of its side (the .thumb frame's 16 on its 150), so the
+        /// tile keeps one shape at any size.</summary>
+        public const float CardShare = 16f / 150f;
+
+        /// <summary>The corner radius of an actor tile <paramref name="side"/> wide.</summary>
+        public static float Card(float side) => UnityEngine.Mathf.Round(UnityEngine.Mathf.Max(0f, side) * CardShare);
+
+        /// <summary>The corner of a curve running parallel to one of radius <paramref name="r"/>,
+        /// <paramref name="gap"/> outside it (negative: inside). An outline, ring or keyline around a tile takes its
+        /// radius from this and nothing else, so the two curves share a centre and the gap between them is the same all
+        /// the way round the corner.</summary>
+        public static float Offset(float r, float gap) => UnityEngine.Mathf.Max(0f, r + gap);
     }
 
     /// <summary>Named element sizes in design px (POL-C1). Design px already scale uniformly to every resolution

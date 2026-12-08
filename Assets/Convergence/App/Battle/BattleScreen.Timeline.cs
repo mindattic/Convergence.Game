@@ -274,7 +274,7 @@ namespace Convergence.App
             var socket = DiamondPart(timelineSlot, "tl-socket", SlotSide + 12f, SlotSpan);
             socket.style.backgroundColor = Palette.Ink.WithA(0.7f);
             SetBorder(socket, Radius.R8, 3f, Palette.Gold.WithA(0.9f));
-            slotSel = SelectionRing(timelineSlot, SlotSide + 26f, SlotSpan);
+            slotSel = SelectionRing(timelineSlot, SlotSide, Radius.R8, 13f, SlotSpan);
             slotFrame = DiamondPart(timelineSlot, "tl-frame", SlotSide, SlotSpan);
             slotFrame.style.backgroundColor = Palette.Ink;
             slotFrame.style.overflow = Overflow.Hidden;
@@ -297,10 +297,13 @@ namespace Convergence.App
         }
 
         /// <summary>The white selection ring behind a diamond (GG-T288), shown while its owner is the selected unit.</summary>
-        private static VisualElement SelectionRing(VisualElement host, float side, float span)
+        /// GG-T2474: it runs <paramref name="gap"/> outside a diamond <paramref name="side"/> wide with corners of
+        /// <paramref name="radius"/>, and takes that corner offset by the gap, so the two outlines are parallel.
+        private static VisualElement SelectionRing(VisualElement host, float side, float radius, float gap, float span)
         {
-            var ring = DiamondPart(host, "tl-sel", side, span);
-            SetBorder(ring, Radius.R6, 4f, Palette.White);
+            var ring = DiamondPart(host, "tl-sel", side + 2f * gap, span);
+            ring.userData = Radius.Offset(radius, gap);
+            SetBorder(ring, (float)ring.userData, 4f, Palette.White);
             ring.style.display = DisplayStyle.None;
             return ring;
         }
@@ -310,7 +313,7 @@ namespace Convergence.App
         {
             bool picked = tapArrowFrom == host;
             ring.style.display = picked || selected ? DisplayStyle.Flex : DisplayStyle.None;
-            SetBorder(ring, Radius.R6, 4f, picked ? Palette.Gold : Palette.White);
+            SetBorder(ring, ring.userData is float r ? r : Radius.R6, 4f, picked ? Palette.Gold : Palette.White);
         }
 
         /// <summary>The unit the panel shows: an inspected foe (or ally) if any, else the selected hero.</summary>
@@ -579,7 +582,7 @@ namespace Convergence.App
             icon.style.flexShrink = 0;
             icon.style.width = icon.style.height = IconSpan;
             icon.style.top = TrackY - IconSpan / 2f; // centred on the line
-            iconPulseParts[e.Id] = (Halo(icon, IconSpan), SelectionRing(icon, IconSide + 16f, IconSpan));
+            iconPulseParts[e.Id] = (Halo(icon, IconSpan), SelectionRing(icon, IconSide, Radius.R5, 8f, IconSpan));
             var frame = DiamondPart(icon, "tl-frame", IconSide, IconSpan);
             frame.style.backgroundColor = Palette.Ink; // opaque, so the track never shows through
             frame.style.overflow = Overflow.Hidden;
