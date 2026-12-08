@@ -29,9 +29,9 @@
   "Road": {
     "Themes": {
       "greenvalley": {
-        "Placeholder": true,
+        "Placeholder": false,
         "Plates": [
-          { "Image": "Roads/tithe-moors-far-00", "Speed": 0.02 },
+          { "Image": "Roads/tithe-moors-far-00", "Speed": 0.04 },
           { "Image": "Roads/tithe-moors-mid-00", "Speed": 0.05 },
           { "Image": "Roads/tithe-moors-near-00", "Speed": 0.1 }
         ]
