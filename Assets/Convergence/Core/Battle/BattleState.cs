@@ -387,6 +387,10 @@ namespace Convergence.Core.Battle
 
         public bool IsBlock(Coord c) => Blocks.Contains(c);
 
+        /// <summary>Places of power and leylines (§14.26, GG-T2441), set once at setup (<see cref="PowerSites.Spawn"/>).
+        /// Immutable during a battle, so clones share it.</summary>
+        public List<PowerSiteDef> PowerSites = new List<PowerSiteDef>();
+
         /// <summary>Region rules in play (GG-T359): painted tiles, anchors, flags. A blocking tile state is a block too.</summary>
         public RegionState Region = new RegionState();
 

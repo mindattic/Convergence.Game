@@ -291,6 +291,7 @@ namespace Convergence.Core.Rules
                 // Clever foes shove the Power Amplifier away before the party can line up an amplified pincer.
                 var mode = TargetingOf(enemy);
                 if (!wounded && s.Amplifier.HasValue && c == s.Amplifier.Value && (mode == Targeting.Weakest || mode == Targeting.Threat)) score += 4f;
+                if (!wounded) score += PowerSites.StandValue(s, enemy, c); // §14.26 (GG-T2441): foes park on power sites too
                 if (!wounded && seeksPincer && WouldFormPincer(s, enemy)) score += 50f;
                 if (!wounded && WouldSupportAllyPincer(s, enemy)) score += 25f;
                 enemy.Pos = original;
@@ -421,7 +422,7 @@ namespace Convergence.Core.Rules
             // already behind, so the caster moves or shoots instead and saves the charge for when the party hastes.
             var drain = s.Content.TryBuff(ability.ApplyBuff);
             if (drain != null && drain.Tempo < 0 && s.NetTempo < 0) return null;
-            var target = PickFrom(s, enemy, heroes);
+            var target = ShoveOffTarget(s, enemy, ability, heroes) ?? PickFrom(s, enemy, heroes); // §14.26 (GG-T2441)
             var plan = new ChargePlan { Target = target, Ability = ability, Shape = enemy.Def.ChargeShape };
             if (plan.Shape == ChargeShape.Line)
             {
@@ -430,6 +431,29 @@ namespace Convergence.Core.Rules
                 if (plan.Line.Count == 0) plan.Shape = ChargeShape.Single; // edge-pinned: fall back
             }
             return plan;
+        }
+
+        /// <summary>§14.26 (GG-T2441): a foe whose charge knocks back or pulls aims it at the hero the move would take off a
+        /// power site (the most lost, then the lower id), from where the foe stands now. A taunt and a prone hero count as
+        /// in <see cref="PickFrom"/>; an Erratic foe keeps its whim. Null = no such hero, so the personality picks.</summary>
+        public static Unit ShoveOffTarget(BattleState s, Unit enemy, AbilityDef a, List<Unit> heroes)
+        {
+            if (s.PowerSites.Count == 0 || a == null || (a.Knockback <= 0 && a.Pull <= 0) || heroes == null) return null;
+            if (TargetingOf(enemy) == Targeting.Erratic) return null;
+            var pool = heroes.FindAll(h => !h.IsProne);
+            var taunters = pool.FindAll(h => h.IsTaunting);
+            if (taunters.Count > 0) pool = taunters;
+            Unit best = null; float bestValue = 0f;
+            foreach (var h in pool)
+            {
+                int dx = h.Pos.X - enemy.Pos.X, dy = h.Pos.Y - enemy.Pos.Y;
+                var away = Math.Abs(dx) >= Math.Abs(dy) ? new Coord(Math.Sign(dx), 0) : new Coord(0, Math.Sign(dy));
+                float v = a.Knockback > 0
+                    ? PowerSites.ShoveOffValue(s, h, away, a.Knockback)
+                    : PowerSites.ShoveOffValue(s, h, new Coord(-away.X, -away.Y), a.Pull, enemy);
+                if (v > bestValue || (v > 0f && v == bestValue && h.Id < best.Id)) { best = h; bestValue = v; }
+            }
+            return best;
         }
 
         /// <summary>GG-T894: how far (Manhattan) a foe lobs a glob from where it stands.</summary>

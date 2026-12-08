@@ -3964,6 +3964,34 @@ Firewalls, landmines and slime globs the party lays need tiles that know which s
 - **Balance is unmeasured** (no soak), pending the owner's `/test`.
 - *(Tests: `IronbarkGolemTests`, `HeavyTests` list; written, not run.)*
 
+### 14.26 Leylines and places of power (GG-T2432, rules GG-T2441)
+
+**Added 2026-12-07 (owner, 2026-12-04: "besides traps, bombs, walls there should also be leylines and 'places of power' to help boost abilities by parking oneself on them or moving an enemy off of them").** A **power site** is a fixed set of board tiles that boosts the abilities of whoever stands on it, hero or foe. Sites are set once at battle setup (`PowerSites.Spawn` into `BattleState.PowerSites`) and stay for every wave; nothing in a battle creates, moves or removes one. They sit under units, traps, bombs and painted region tiles ([§14.20](#1420-region-rules-added-2026-11-08-owner-direction-gg-t359)) without changing any of those rules: a site never blocks a step, a shove or a pincer line.
+
+- **Place of power** (`PowerSiteKind.Place`): one tile or a 2x2. A Skill or Spell cast by a unit standing on it deals and heals **+25%** (`PowerPlaceBonus`).
+- **Leyline** (`PowerSiteKind.Leyline`): two or more tiles joined edge to edge, joining places or crossing the board. A cast from it gains **+10%** (`PowerLeylineBonus`). A place outranks a leyline on a shared tile; the bonuses never add.
+- **School:** a site may name a damage type (`PowerSiteDef.School`). An ability of that type cast from it gains **+15%** more (`PowerSchoolBonus`): +40% on a matching place, +25% on a matching leyline.
+- **Leyline pincer:** a pincer whose two attackers both stand on the same leyline (each where it formed; an afterimage end at its afterimage) deals **+20%** on both ends' blows (`PowerLeylinePincerBonus`), added to the attacker's own pincer bonus and the cohesion bonus. A place of power does nothing for plain blows.
+
+| `BattleConfig` | Value | Meaning |
+|---|---|---|
+| `PowerPlaceBonus` | 0.25 | ability damage and healing cast from a place of power |
+| `PowerLeylineBonus` | 0.10 | the same from a leyline |
+| `PowerSchoolBonus` | 0.15 | added when the ability's damage type is the site's school |
+| `PowerLeylinePincerBonus` | 0.20 | pincer blows with both ends on one leyline |
+| `PowerSiteChance` | 0.25 | a campaign battle with no authored site rolls one place of power |
+| `PowerSiteRollMinRow` / `PowerSiteRollMaxRow` | 2 / 5 | the rows a rolled place may land on (between the two starts) |
+
+- **Who draws on a site.** The unit's footprint decides (`PowerSites.Under`): a 2x2 boss touching a site with any tile draws on it, the strongest it touches. A body, bone pile, egg or burrowed unit draws nothing. Where the unit stands **when the ability resolves** counts: a cast-time spell queued on a site and resolved off it gets nothing, and the reverse.
+- **What is boosted.** Damage and healing of a Skill or Spell (`BattleRunner.PowerBoost`, applied in `ResolveAbility` beside caster power, and to a foe's direct charge in `TrampleVictims`). An Item gains nothing, nor does an ability that neither harms nor heals (a buff, a teleport); durations, knockback distance, mana and cooldowns are unchanged. So shoving or pulling a foe caster **off** its site before its charge lands takes the boost away.
+- **Events.** A boost emits `PowerBoostEvent` before the boosted hits: the unit, the ability, the site's kind, school and index in `BattleState.PowerSites`, the percent, `SchoolMatch`; for a leyline pincer `Pincer` is set and `PartnerId` is the other end. One event per cast (or per pincer), however many targets. The view's callout and the log read it (GG-T2442).
+- **Spawn.** A stage authors sites in `StageDef.PowerSites` (stages.json: `Kind`, optional `School`, `Tiles`). At setup a tile off the board or under a block is dropped, and a site with no tile left is dropped. A stage with **none** authored, in a campaign battle (`BattleSetup.PowerSiteRoll`, set by `BattleFactory` for every battle but the Crucible and the drills), rolls `PowerSiteChance`: on a hit, one single-tile place of power on a random walkable tile of rows 2-5 that carries no painted region tile, no board item and no trap, with a school drawn evenly from the damage types plus "none". The roll uses its own stream of the battle seed, so a replay places it the same and no other roll moves. A hand-built setup (tests, previews) leaves the roll off.
+- **Content check** (`ContentLoader.Validate`, `StageValidator.ValidatePowerSites`): a site needs tiles; every tile on the board, off the stage's blocks, listed once, and in no other site of the same kind (a leyline may cross a place); a place is one tile or a 2x2; a leyline is two or more tiles joined edge to edge.
+- **HeroBot.** A move scores `PowerSites.StandValue` for each party member it leaves on a site and loses it for each it takes off one (place **3**, leyline **1.5**: about a third of a pincer, so a pincer still wins), and the reverse for a foe the drag swaps off or onto one (`HeroBot.PowerSiteValue`). A Knockback or Pull adds `PowerSites.ShoveOffValue`: what the foe loses by leaving its site, less what it lands on, walked tile by tile as the shove would go.
+- **Foes.** `EnemyPlanner.PlanStep` adds the same `StandValue` to a tile unless the foe is wounded and fleeing, so a foe prefers to stand on a site when it costs little, and a pincer (+50) or supporting one (+25) still outbids it. A foe whose charge knocks back or pulls (`charge_ram_smash`, `charge_floor_shove`, `charge_gale_shriek`, `charge_hook_line`) aims it at the hero the move would take off a site (`EnemyPlanner.ShoveOffTarget`: the most lost, then the lower id); a taunt and Prone still apply, and an Erratic foe keeps its whim.
+- **Not yet:** nothing draws a site on the board, calls out the boost or explains it in Info (GG-T2442); no stage authors a site, so today they only appear by the roll; a raging bull's rush (§14.18) is not boosted; HeroBot values standing on a site but does not walk to one in order to cast from it. **Balance is unmeasured** (no soak), pending the owner's `/test`.
+- *(Tests: `PowerSiteTests`; written, not run.)*
+
 ## 15. Save
 
 ### 15.1 Data model

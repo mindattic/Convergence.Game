@@ -242,6 +242,21 @@ namespace Convergence.Core.Battle
         /// <summary>A hero pincer whose two attackers are bonded deals this much more damage per cohesion tier
         /// (<see cref="BattleSetup.Cohesion"/>).</summary>
         public const float PincerDamagePerCohesionTier = 0.03f;
+
+        // ── Places of power and leylines (§14.26, GG-T2441) ─────────────────────────
+        /// <summary>A skill or spell cast by a unit standing on a place of power deals and heals this much more.</summary>
+        public const float PowerPlaceBonus = 0.25f;
+        /// <summary>…on a leyline, this much more (weaker than a place).</summary>
+        public const float PowerLeylineBonus = 0.10f;
+        /// <summary>…plus this when the ability's damage type is the site's school.</summary>
+        public const float PowerSchoolBonus = 0.15f;
+        /// <summary>A pincer whose two attackers both stand on the same leyline: both ends' blows deal this much more.</summary>
+        public const float PowerLeylinePincerBonus = 0.20f;
+        /// <summary>A campaign battle on a stage with no authored sites rolls one place of power this often…</summary>
+        public const float PowerSiteChance = 0.25f;
+        /// <summary>…on a free tile of these rows (the no-man's-land between the starts), inclusive.</summary>
+        public const int PowerSiteRollMinRow = 2;
+        public const int PowerSiteRollMaxRow = 5;
         /// <summary>GG-T1309: from this cohesion tier with the attacker it would support, a supporter reaches
         /// <see cref="BondedReachBonus"/> tiles further along the chain (<see cref="Rules.PincerDetector.FindSupporters"/>).</summary>
         public const int BondedReachTier = 3;

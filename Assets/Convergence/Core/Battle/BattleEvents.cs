@@ -944,4 +944,15 @@ namespace Convergence.Core.Battle
         public int EntryId; public string EventId; public string RuleId; public List<Coord> Tiles = new List<Coord>(); public bool Rearmed;
         public override string ToString() => $"HazardLanded {EventId} #{EntryId}";
     }
+
+    /// <summary>§14.26 (GG-T2441): a power site boosted <see cref="UnitId"/>'s action: its ability (<see cref="AbilityId"/>)
+    /// cast from a place of power or a leyline, or, <see cref="Pincer"/>, its pincer blows with both ends on one leyline
+    /// (<see cref="PartnerId"/> the other end). <see cref="Percent"/> is the bonus; <see cref="SchoolMatch"/> when the
+    /// ability's type is the site's school. Emitted before the boosted hits, for the callout and the log.</summary>
+    public sealed class PowerBoostEvent : BattleEvent
+    {
+        public int UnitId; public int PartnerId = -1; public string AbilityId; public PowerSiteKind Kind; public DamageType? School;
+        public int SiteIndex; public int Percent; public bool SchoolMatch; public bool Pincer;
+        public override string ToString() => $"PowerBoost {UnitId} {Kind} +{Percent}%{(Pincer ? " pincer" : "")}";
+    }
 }

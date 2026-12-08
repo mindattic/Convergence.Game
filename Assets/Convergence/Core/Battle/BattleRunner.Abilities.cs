@@ -314,6 +314,7 @@ namespace Convergence.Core.Battle
             foreach (var t in targets) resolved.Targets.Add(t.Id);
             Emit(resolved);
             if (targets.Count == 0) { if (a.RuleEffects.Count == 0) Announce("Missed!", caster.Id); return; } // a board-only ability (GG-T359) misses nobody
+            float power = 1f + PowerBoost(caster, a); // §14.26 (GG-T2441): cast from a place of power or a leyline
 
             // A beneficial buff on a foe-targeting ability is the caster's own (War Stomp/Battle Cry taunt, Opening Jab
             // empowers the next strike), granted once per cast however many foes are caught (GG-T266).
@@ -351,7 +352,7 @@ namespace Convergence.Core.Battle
                 {
                     bool wet = a.DamageType == DamageType.Lightning && t.HasBuff("wet");
                     int dmg = Formulas.SpellDamage(a, t, wet);
-                    if (a.Kind != AbilityKind.Item) dmg = (int)Math.Round(dmg * Formulas.CasterPower(a, caster) * caster.OutgoingDamageMultiplier);
+                    if (a.Kind != AbilityKind.Item) dmg = (int)Math.Round(dmg * Formulas.CasterPower(a, caster) * caster.OutgoingDamageMultiplier * power);
                     if (a.BonusVsTag != null && t.Def.HasTag(a.BonusVsTag)) dmg = (int)Math.Round(dmg * a.BonusMultiplier);
                     if (payoff) dmg = (int)Math.Round(dmg * a.BonusVsBuffsMultiplier);
                     // Blind cuts the crit chance with the accuracy, as for a blow (GG-T566); same single draw.
@@ -395,7 +396,7 @@ namespace Convergence.Core.Battle
                 {
                     var mended = friend ? t : a.Filter == TargetFilter.EnemyOnly ? caster : null;
                     if (mended != null && mended.Alive)
-                        Heal(mended, a.Kind == AbilityKind.Item ? a.BaseHeal : Math.Max(1, (int)Math.Round(a.BaseHeal * Formulas.HealPower(caster))), caster);
+                        Heal(mended, a.Kind == AbilityKind.Item ? a.BaseHeal : Math.Max(1, (int)Math.Round(a.BaseHeal * Formulas.HealPower(caster) * power)), caster);
                 }
 
                 if (a.HastenU > 0f && t.Alive) Hasten(t, a.HastenU, a.Id, a.TempoTurns);
@@ -748,6 +749,7 @@ namespace Convergence.Core.Battle
         private void TrampleVictims(Unit caster, AbilityDef a, List<Unit> victims)
         {
             bool landed = false;
+            float power = 1f + PowerBoost(caster, a, charge: true); // §14.26 (GG-T2441): a charge loosed from a power site
             foreach (var v in victims)
             {
                 if (!v.Alive) continue;
@@ -762,6 +764,7 @@ namespace Convergence.Core.Battle
                     continue;
                 }
                 int dmg = roll.Damage + (roll.Hit == HitKind.Miss ? 0 : Formulas.SpellDamage(a, v, false));
+                if (power > 1f) dmg = (int)Math.Round(dmg * power);
                 Damage(v, dmg, caster, roll.Hit, a.DamageType);
                 if (roll.Hit != HitKind.Miss) landed = true;
                 if (roll.Hit == HitKind.Miss && v.Alive && Triggers.Foes(v, caster))

@@ -24,6 +24,7 @@ namespace Convergence.Core.Content
                     if (wd.AfterPlateClangs <= 0 && wd.AfterTurns <= 0) p.Add($"stage {s.Id}: Withdraw needs AfterPlateClangs or AfterTurns (GG-T2070)");
                     if (string.IsNullOrWhiteSpace(wd.Line)) p.Add($"stage {s.Id}: Withdraw needs a Commander Line (GG-T2070)");
                 }
+            foreach (var s in db.Stages.Values) ValidatePowerSites(s, p);
             foreach (var s in db.Stages.Values)
                 foreach (var w in s.Waves)
                 {
@@ -77,6 +78,54 @@ namespace Convergence.Core.Content
             }
             foreach (var t in db.Campaign.Themes)
                 if (t.OrbFindChance < 0f || t.OrbFindChance > 1f) p.Add($"theme {t.Id}: OrbFindChance {t.OrbFindChance} outside 0..1 (GG-T677)");
+        }
+
+        /// <summary>§14.26 (GG-T2441): a place of power is one tile or a 2x2; a leyline is two or more tiles joined edge to
+        /// edge; every tile on the board, off the stage's blocks, and in no other site of the same kind.</summary>
+        private static void ValidatePowerSites(StageDef s, List<string> p)
+        {
+            var taken = new Dictionary<Coord, PowerSiteKind>();
+            int i = 0;
+            foreach (var site in s.PowerSites ?? new List<PowerSiteDef>())
+            {
+                string where = $"stage {s.Id} power site {i++}";
+                if (site == null || site.Tiles == null || site.Tiles.Count == 0) { p.Add($"{where}: needs Tiles"); continue; }
+                var tiles = new HashSet<Coord>();
+                foreach (var c in site.Tiles)
+                {
+                    if (!Battle.BattleState.InBounds(c)) p.Add($"{where}: tile {c} is off the board");
+                    if (s.Blocks != null && s.Blocks.Contains(c)) p.Add($"{where}: tile {c} is under a block");
+                    if (!tiles.Add(c)) p.Add($"{where}: tile {c} listed twice");
+                    if (taken.TryGetValue(c, out var k) && k == site.Kind) p.Add($"{where}: tile {c} already belongs to another {k}");
+                    taken[c] = site.Kind;
+                }
+                if (site.Kind == PowerSiteKind.Place)
+                {
+                    bool square = false;
+                    if (tiles.Count == 4)
+                    {
+                        int minX = int.MaxValue, minY = int.MaxValue;
+                        foreach (var c in tiles) { minX = Math.Min(minX, c.X); minY = Math.Min(minY, c.Y); }
+                        square = tiles.Contains(new Coord(minX, minY)) && tiles.Contains(new Coord(minX + 1, minY))
+                            && tiles.Contains(new Coord(minX, minY + 1)) && tiles.Contains(new Coord(minX + 1, minY + 1));
+                    }
+                    if (tiles.Count != 1 && !square) p.Add($"{where}: a place of power is one tile or a 2x2");
+                }
+                else
+                {
+                    if (tiles.Count < 2) p.Add($"{where}: a leyline needs two or more tiles");
+                    var seen = new HashSet<Coord>();
+                    var queue = new Queue<Coord>();
+                    foreach (var c in tiles) { queue.Enqueue(c); seen.Add(c); break; }
+                    while (queue.Count > 0)
+                    {
+                        var c = queue.Dequeue();
+                        foreach (var n in new[] { new Coord(c.X + 1, c.Y), new Coord(c.X - 1, c.Y), new Coord(c.X, c.Y + 1), new Coord(c.X, c.Y - 1) })
+                            if (tiles.Contains(n) && seen.Add(n)) queue.Enqueue(n);
+                    }
+                    if (seen.Count != tiles.Count) p.Add($"{where}: a leyline's tiles must join edge to edge");
+                }
+            }
         }
     }
 }

@@ -29,6 +29,7 @@ namespace Convergence.Core.Battle
             S.Purse = Math.Max(0, setup.Purse);
             S.WandererSpec = setup.Wanderer;
             S.Bounties = setup.Bounties == null ? new List<BountyMark>() : setup.Bounties.ConvertAll(b => b.Clone()); // GG-T431
+            S.PowerSites = PowerSites.Spawn(S, setup.PowerSiteRoll); // §14.26 (GG-T2441): before anyone stands anywhere
             int i = 0;
             foreach (var spec in setup.Party)
             {

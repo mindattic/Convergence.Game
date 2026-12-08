@@ -67,6 +67,7 @@ namespace Convergence.Meta
                 // Rested and the Mana Casks.
                 StartMana = (crucible || drill ? 0 : TravelRules.StartMana(s) + CampRestService.WellRestedMana(s)) + (int)CaravanUpgrades.Value(c, s, "mana_casks"),
                 TurnMode = TurnModeSetting.Resolve(s, profileTurnMode), // §2.13 (GG-T773): the save's lock, else the profile's
+                PowerSiteRoll = !crucible && !drill, // §14.26 (GG-T2441): a campaign battle may roll a place of power
             };
             foreach (var h in s.Roster) setup.ExcludedGuests.Add(h.ClassId);
             foreach (var g in s.LostGuests) if (Permadeath.IsLost(s, g)) setup.ExcludedGuests.Add(g);

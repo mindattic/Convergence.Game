@@ -504,6 +504,7 @@ namespace Convergence.Core.Bot
                 else score += 2f * (p.SupportersA.Count + p.SupportersB.Count);
             }
             score += AmplifierValue(s, pv);
+            score += PowerSiteValue(s, pv, hero); // §14.26 (GG-T2441): park on a site, knock a foe off one
             // Pickups along the path (§13.3.1): a free item is worth a detour (GG-T2423: more than any small positional
             // term, less than a pincer), more so a tonic for a hurt hero; one on a dangerous tile is worth half.
             foreach (var step in pv.StepsTaken)
@@ -556,6 +557,21 @@ namespace Convergence.Core.Bot
 
         /// <summary>Base score of collecting one pickup on the way (GG-T2423: enough to out-weigh a free move's positional terms).</summary>
         private const float PickupWorth = 8f;
+
+        /// <summary>§14.26 (GG-T2441): what a move does to who stands on a power site: a party member ending on one (or
+        /// leaving one) gains (or loses) its <see cref="PowerSites.StandValue"/>, a foe swapped or shoved off one the reverse.</summary>
+        public static float PowerSiteValue(BattleState s, MovePreview pv, Unit hero)
+        {
+            if (s.PowerSites.Count == 0) return 0f;
+            float v = 0f;
+            foreach (var u in s.Units)
+            {
+                if (!u.Alive || u.IsNeutral || !pv.Positions.TryGetValue(u.Id, out var to) || to == u.Pos) continue;
+                float gain = PowerSites.StandValue(s, u, to) - PowerSites.StandValue(s, u, u.Pos);
+                v += u.Team == hero.Team ? gain : -gain;
+            }
+            return v;
+        }
 
         /// <summary>
         /// GG-T2423 (§1.2.6): the Power Amplifier is used by a hero pincer attacker whose footprint ends cardinally beside
@@ -818,6 +834,7 @@ namespace Convergence.Core.Bot
                         var d = new Coord(t.Pos.X - caster.Pos.X, t.Pos.Y - caster.Pos.Y);
                         var dir = Math.Abs(d.X) >= Math.Abs(d.Y) ? new Coord(Math.Sign(d.X), 0) : new Coord(0, Math.Sign(d.Y));
                         score += 12f * RegionBoard.ShoveFloorValue(s, t, dir, a.Knockback);
+                        score += PowerSites.ShoveOffValue(s, t, dir, a.Knockback); // §14.26: off its place of power
                     }
                     if (a.Pull > 0 && !t.IsHeavy && !t.IsRooted)
                     {
@@ -825,6 +842,7 @@ namespace Convergence.Core.Bot
                         int px = caster.Pos.X - t.Pos.X, py = caster.Pos.Y - t.Pos.Y;
                         var pdir = Math.Abs(px) >= Math.Abs(py) ? new Coord(Math.Sign(px), 0) : new Coord(0, Math.Sign(py));
                         score += 12f * RegionBoard.ShoveFloorValue(s, t, pdir, a.Pull, caster); // GG-T368: drag a foe into a hole
+                        score += PowerSites.ShoveOffValue(s, t, pdir, a.Pull, caster); // §14.26: off its place of power
                     }
                     // GG-T891/GG-T920: a Heavy or Rooted foe won't trade places. GG-T865: a swap is worth the hazard or pincer
                     // it drops the foe into (Shadow Swap does nothing else, so it's never cast for its own sake).

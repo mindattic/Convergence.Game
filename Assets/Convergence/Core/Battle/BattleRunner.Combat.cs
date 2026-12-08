@@ -325,6 +325,7 @@ namespace Convergence.Core.Battle
             var followUps = new List<PincerFollowUp>();
             PincerPhaseBegin(PincerPhase.Blows, chainIndex);
             pincerFollowUps = followUps;
+            float leyline = LeylinePincerBonus(p); // §14.26 (GG-T2441): both ends on one leyline
             try
             {
                 for (int end = 0; end < 2; end++)
@@ -334,7 +335,7 @@ namespace Convergence.Core.Battle
                     // GG-T867: the Speedster strikes from its afterimage too (its plate side is the afterimage's), and its
                     // weapon wears once however many ends it holds.
                     strikeFromAfterimage = p.IsAfterimageEnd(end == 0) ? (end == 0 ? p.AAfterimage : p.BAfterimage) : null;
-                    float mult = 1f + attacker.PincerDamageBonus + bondTier * BattleConfig.PincerDamagePerCohesionTier;
+                    float mult = 1f + attacker.PincerDamageBonus + bondTier * BattleConfig.PincerDamagePerCohesionTier + leyline;
                     bool shatters = attacker.IsHero && attacker.WeaponId != null && attacker.WeaponDurability == 1;
                     if (shatters) mult *= BattleConfig.ShatterTargetMultiplier;
                     foreach (var target in p.Opponents)

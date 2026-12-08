@@ -2089,3 +2089,24 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
   token. *Why:* `CommandCodec` and `BattleRecorder` store every command as a JSON object; a token would be the only one.
 - **A Regroup swap that can't happen refuses the order and keeps the charge;** `RegroupSwaps` is not a setting (an order
   swaps one pair). *Why:* "a refused one changes nothing"; a second swap per order has no design behind it yet.
+
+## 2026-12-07 — Leylines and places of power: the rules (owner direction, GG-T2432, GG-T2441)
+
+- **New:** BIBLE §14.26. Fixed board tiles that boost the abilities of whoever stands on them, heroes and foes alike:
+  a place of power (one tile or a 2x2) and a weaker leyline (a joined run of tiles). Numbers are in `BattleConfig`
+  (`Power*`) for the owner to tune.
+- **Decisions the owner left open, taken here:**
+  - **What the boost is:** more ability damage and healing (place +25%, leyline +10%), plus +15% when the ability's
+    damage type is the site's school. No mana refund: mana is one shared party pool, so a refund would pay the whole
+    party for one hero's tile.
+  - **Plain blows:** a place of power does nothing for a pincer strike or a foe's basic attack. The one bonus for blows
+    is the leyline pincer (+20% when both ends stand on the same leyline), as the owner's note asked.
+  - **When it is read:** where the caster stands as the ability resolves, so knocking a charging foe off its site
+    before the charge lands removes the boost.
+  - **Spawn:** authored per stage (`StageDef.PowerSites`); a campaign battle on a stage with none rolls one single-tile
+    place of power 25% of the time on a free tile of rows 2-5. The Crucible and the drills never roll.
+  - **Fixed for the battle:** nothing creates, moves or destroys a site yet.
+  - **Bots:** standing on a place is worth 3 and on a leyline 1.5 to both sides, below any pincer.
+- **Not built here:** the board look, the callout and the Info text (GG-T2442), and authored sites in stages.json.
+- *Why:* owner, 2026-12-04: "besides traps, bombs, walls there should also be leylines and 'places of power' to help
+  boost abilities by parking oneself on them or moving an enemy off of them."
