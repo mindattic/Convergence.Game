@@ -47,8 +47,10 @@ namespace Convergence.App
 
             var col = Ui.El("fill col", root);
             col.style.backgroundColor = Palette.Scene.MapHaze;
-            Ui.Header(region != null ? Title(region.Id) : "Map", () => App.Router.Back(), col, out _);
+            Ui.Header(region != null ? Title(region.Id) : "Map", () => App.Router.Back(), col, out var bar);
             if (region == null) { Ui.Para("No map yet.", Ui.PageBody(col)); return; }
+            // GG-T2053: the legend explains every marker on the map.
+            RowIcon.IconButton("Legend", RowKind.Document, () => WorldMapMarkers.ShowLegend(), "btn--small", bar).name = "worldmap-legend-open";
 
             // GG-T1729: the stage frames the viewport so the weather overlay sits over it in screen space.
             var stage = new VisualElement { name = "worldmap-stage" };
@@ -87,6 +89,8 @@ namespace Convergence.App
             sky.AddGrade(map, whole);
             // GG-T1725: name plates, roadsigns and waystone glints, over the grade so they stay legible at night.
             WorldMapLabels.AddMarks(map, region, App.Content, App.Save, App.Settings.ReduceMotion);
+            // GG-T2053: what to look for (services, camps, bounties), over the grade too.
+            WorldMapMarkers.Place(map, region, WorldMapMarkers.Derive(region, App.Content, App.Save));
             var w = App.Save?.World;
             sky.Show(w != null ? WorldSaveAdapter.Clock(w) : new Convergence.Core.World.WorldClock(), w?.WildSeed ?? 0, region.Id);
             // The ground beyond the art wears the hour's grade too, so the graded art meets it without a seam.
