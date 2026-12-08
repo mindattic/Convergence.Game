@@ -303,7 +303,7 @@ namespace Convergence.App
             public static readonly Color DimHero = new Color(0.02f, 0.03f, 0.08f);
             public static readonly Color DimFoe = new Color(0.12f, 0.0f, 0.02f);
             public static readonly Color Shove = new Color(1f, 0.6f, 0.4f);
-            public static readonly Color AmpRing = new Color(1f, 0.8f, 0.3f);
+            public static readonly Color AmpRing = new Color(1f, 0.97f, 0.86f); // GG-T2436: near-white on the dark track, apart from the gold diamond
             public static readonly Color FoeTurn = new Color(1f, 0.6f, 0.5f);
             public static readonly Color FoeCast = new Color(1f, 0.7f, 0.65f);
             public static readonly Color GoldBurst = new Color(1f, 0.88f, 0.5f);

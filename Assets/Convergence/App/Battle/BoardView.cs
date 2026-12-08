@@ -755,7 +755,7 @@ namespace Convergence.App
         }
 
         /// <summary>The ring's box, in tiles: its diamond runs just outside the pulsing diamond's tips.</summary>
-        private const float AmpRingSize = 0.9f;
+        private const float AmpRingSize = 1.04f; // GG-T2436: a clear gap past the pulsing diamond's tips
 
         private void DrawAmpRing(MeshGenerationContext ctx)
         {
@@ -763,12 +763,12 @@ namespace Convergence.App
             var c = ampRing.contentRect.center;
             float h = ampRing.contentRect.width / 2f - 4f;
             var v = new[] { c + new Vector2(0f, -h), c + new Vector2(h, 0f), c + new Vector2(0f, h), c + new Vector2(-h, 0f) };
-            Shapes.Line(p, v, ShapeStyle.Indicator.Thick(8f).Tint(Palette.Ink.WithA(0.8f)), closed: true);
+            Shapes.Line(p, v, ShapeStyle.Indicator.Thick(14f).Tint(Palette.Ink.WithA(0.85f)), closed: true);
             if (ampCharge <= 0f) return;
             var run = new List<Vector2> { v[0] };
             float rem = ampCharge * 4f;
             for (int i = 0; i < 4 && rem > 0f; i++, rem -= 1f) run.Add(Vector2.Lerp(v[i], v[(i + 1) % 4], Mathf.Min(1f, rem)));
-            Shapes.Line(p, run, ShapeStyle.Indicator.Thick(8f).Tint(Palette.Vfx.AmpRing));
+            Shapes.Line(p, run, ShapeStyle.Indicator.Thick(9f).Tint(Palette.Vfx.AmpRing));
         }
 
         /// <summary>Board-space rect around every tile of a group (a pincer's attackers + opponents), slightly outside the frames.</summary>
