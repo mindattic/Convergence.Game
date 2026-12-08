@@ -10,6 +10,10 @@ namespace Convergence.Meta
     /// <summary>Where a quest stands for this save (§22.11, GG-T237).</summary>
     public enum QuestState { Locked, Available, Active, Ready, Done }
 
+    /// <summary>What a quest marks on the region map (GG-T2055): its giver while it is on offer, where its objective is
+    /// worked while it is under way, and the giver again once it is ready to hand in.</summary>
+    public enum QuestMark { Giver, Target, TurnIn }
+
     /// <summary>
     /// Optional side quests (§22.11, GG-T237): offered by Camp conversations (dialogue <c>StartQuest</c>), tracked in the
     /// journal, progressed by battles (<see cref="RecordBattle"/>, next to the bounty in <c>BattleFactory.Commit</c>) and
@@ -174,13 +178,100 @@ namespace Convergence.Meta
             return notes;
         }
 
-        /// <summary>Hands a finished quest in: Bring items are given over, then gold, item, skill points (each active-party
+        private static bool Same(string a, string b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
+
+        /// <summary>GG-T2055: does the quest name a giver node that is on the map?</summary>
+        public static bool HasGiverNode(ContentDb c, QuestDef q) => q?.GiverNode != null && c?.Node(q.GiverRegion, q.GiverNode) != null;
+
+        /// <summary>GG-T2055: can the quest be handed in where the caravan stands? Always for a quest with no giver node
+        /// (a companion, a Camp NPC) or a save not on the overworld yet; else only at the giver's node.</summary>
+        public static bool AtGiver(ContentDb c, SaveData s, QuestDef q) =>
+            !HasGiverNode(c, q) || s?.World?.RegionId == null || (Same(s.World.RegionId, q.GiverRegion) && Same(s.World.NodeId, q.GiverNode));
+
+        /// <summary>The giver node's name ("The Hamlet of Tithe"), or null for a quest with none.</summary>
+        public static string GiverPlace(ContentDb c, QuestDef q)
+        {
+            if (!HasGiverNode(c, q)) return null;
+            var n = c.Node(q.GiverRegion, q.GiverNode);
+            return string.IsNullOrWhiteSpace(n.Name) ? n.Id : n.Name;
+        }
+
+        /// <summary>GG-T2055: the nodes of a region where the quest's objective is worked, in node order: the objective's own
+        /// node (Defend, Treasure, Escort), the node holding its stage (ClearStage), or every stage node that fields its foe
+        /// (Defeat) or a foe of its family (DefeatFamily). Empty for an objective with no place (Bring, Recruit, a roaming
+        /// Wild boss).</summary>
+        public static List<string> TargetNodes(ContentDb c, QuestDef q, string regionId)
+        {
+            var list = new List<string>();
+            var o = q?.Objective;
+            var r = regionId == null ? null : c?.Region(regionId);
+            if (o == null || r?.Nodes == null) return list;
+            foreach (var n in r.Nodes)
+            {
+                if (n == null || string.IsNullOrEmpty(n.Id)) continue;
+                var stage = string.IsNullOrEmpty(n.StageId) ? null : c.TryStage(n.StageId);
+                bool hit = false;
+                switch (o.Kind)
+                {
+                    case QuestObjectiveKind.Defend:
+                    case QuestObjectiveKind.Treasure:
+                    case QuestObjectiveKind.Escort: hit = Same(r.Id, o.Region) && Same(n.Id, o.Id); break;
+                    case QuestObjectiveKind.ClearStage: hit = stage != null && Same(stage.Id, o.Id); break;
+                    case QuestObjectiveKind.DefeatFamily: hit = QuestCatalog.Fields(c, stage, o.Id); break;
+                    case QuestObjectiveKind.Defeat:
+                        hit = stage?.Waves != null && stage.Waves.Any(wv => wv?.Enemies != null && wv.Enemies.Any(e => e != null && Same(e.Class, o.Id)));
+                        break;
+                }
+                if (hit) list.Add(n.Id);
+            }
+            return list;
+        }
+
+        /// <summary>GG-T2055: every quest mark on a region's map, as (node id, mark, quest) in quest order: the giver of each
+        /// quest on offer, the target nodes of each quest under way, and the giver of each quest ready to hand in.</summary>
+        public static List<(string node, QuestMark mark, QuestDef quest)> MapMarks(ContentDb c, SaveData s, string regionId)
+        {
+            var list = new List<(string, QuestMark, QuestDef)>();
+            if (c == null || s?.Quests == null || regionId == null) return list;
+            foreach (var q in c.QuestOrder)
+            {
+                var st = State(c, s, q);
+                bool here = HasGiverNode(c, q) && Same(q.GiverRegion, regionId);
+                if (st == QuestState.Available && here) list.Add((q.GiverNode, QuestMark.Giver, q));
+                else if (st == QuestState.Ready && here) list.Add((q.GiverNode, QuestMark.TurnIn, q));
+                else if (st == QuestState.Active)
+                    foreach (var node in TargetNodes(c, q, regionId)) list.Add((node, QuestMark.Target, q));
+            }
+            return list;
+        }
+
+        /// <summary>GG-T2055: where "Show on map" takes a quest, or null when it has no place: a quest under way goes to its
+        /// first target node (the caravan's region first, then any region), every other quest, and one with no target on
+        /// any map, to its giver.</summary>
+        public static (string region, string node)? MapSpot(ContentDb c, SaveData s, QuestDef q)
+        {
+            if (c == null || q == null) return null;
+            if (s != null && State(c, s, q) == QuestState.Active && c.World?.Regions != null)
+            {
+                var regions = c.World.Regions.Where(r => r != null).OrderBy(r => Same(r.Id, s.World?.RegionId) ? 0 : 1);
+                foreach (var r in regions)
+                {
+                    var nodes = TargetNodes(c, q, r.Id);
+                    if (nodes.Count > 0) return (r.Id, nodes[0]);
+                }
+            }
+            if (HasGiverNode(c, q)) return (q.GiverRegion, q.GiverNode);
+            return null;
+        }
+
+        /// <summary>Hands a finished quest in, at its giver's node when it names one (GG-T2055): Bring items are given over, then gold, item, skill points (each active-party
         /// hero) and the follow-up flag are paid.</summary>
         public static Result TurnIn(ContentDb c, SaveData s, string id)
         {
             var q = c.TryQuest(id);
             if (q == null || !s.Quests.Active.ContainsKey(q.Id)) return Result.Fail("Not under way");
             if (!IsReady(c, s, q)) return Result.Fail("Not finished yet");
+            if (!AtGiver(c, s, q)) return Result.Fail($"Hand it in at {GiverPlace(c, q)}"); // GG-T2055
             if (q.Objective.Kind == QuestObjectiveKind.Bring) s.AddItem(q.Objective.Id, -Goal(q));
             if (q.Objective.Kind == QuestObjectiveKind.PayGold) s.Gold -= Goal(q);
             var paid = new List<string>();

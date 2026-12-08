@@ -8,14 +8,14 @@ using UnityEngine.UIElements;
 namespace Convergence.App
 {
     /// <summary>What a map marker points out (GG-T2053, BIBLE §28.3).</summary>
-    public enum MapMarker { QuestGiver, QuestTurnIn, Bounty, Services, Waystone, Roadsign, Camp }
+    public enum MapMarker { QuestGiver, QuestTurnIn, Bounty, Services, Waystone, Roadsign, Camp, QuestTarget }
 
     /// <summary>
     /// GG-T2053 (BIBLE §28.3): the region map's markers for what to look for, and the legend that explains them. A marker
     /// is a small round badge holding its UI icon, standing up and left of its node; a node with several shows them in a
     /// row. Settlements carry Services, camps Camp, and a stage a hunted bounty roams the bounty skull (<see cref="Derive"/>);
     /// a waystone's glint and a roadsign's board are <see cref="WorldMapLabels"/>' and the legend explains them too.
-    /// Quest givers and turn-ins are placed by whoever knows them with <see cref="Add"/>. Like the plates, a badge sits at
+    /// Quest givers, targets and turn-ins come from <c>Quests.MapMarks</c> (GG-T2055); others are placed with <see cref="Add"/>. Like the plates, a badge sits at
     /// a zero-size art-pixel anchor that <see cref="WorldMapScreen"/> moves with the art's scale, keeps its own screen
     /// size, and takes no tap, so the node pin under it stays tappable.
     /// </summary>
@@ -32,6 +32,7 @@ namespace Convergence.App
         {
             (MapMarker.QuestGiver, "map-quest", "Quest giver", "Someone here has a job for you."),
             (MapMarker.QuestTurnIn, "chrome-confirm", "Quest turn-in", "Come back here to finish a quest and take your reward."),
+            (MapMarker.QuestTarget, "map-stage", "Quest target", "A quest you have taken is worked here."),
             (MapMarker.Bounty, "map-bounty", "Bounty", "A target you are hunting roams here."),
             (MapMarker.Services, "map-settlement", "Settlement", "Traders and crafters. Their services open while you are camped."),
             (MapMarker.Waystone, "map-waystone", "Waystone glint", "A Mana Waystone only you can see. Wake it for a safe circle."),
@@ -61,6 +62,10 @@ namespace Convergence.App
                     && Bounties.OnStage(content, save, n.StageId).Count > 0)
                     list.Add((n.Id, MapMarker.Bounty));
             }
+            // GG-T2055: each quest's giver while it is on offer, its targets while under way, its turn-in once ready.
+            if (content != null && save != null)
+                foreach (var (node, mark, _) in Quests.MapMarks(content, save, region.Id))
+                    list.Add((node, mark == QuestMark.Giver ? MapMarker.QuestGiver : mark == QuestMark.TurnIn ? MapMarker.QuestTurnIn : MapMarker.QuestTarget));
             return list;
         }
 

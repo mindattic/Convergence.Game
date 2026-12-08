@@ -39,6 +39,11 @@ namespace Convergence.Core.Content
         public string Name;
         /// <summary>Who hands it out, as the journal shows it ("Innkeeper").</summary>
         public string Giver;
+        /// <summary>GG-T2055: where the giver stands on the map, a world.json region and a node of it; both null = no place
+        /// (a companion or a Camp NPC). The map marks it while the quest is on offer and again when it is ready, and a quest
+        /// with a giver node is handed in there (<c>Quests.AtGiver</c>). The target needs no field: it is the objective's
+        /// node, stage, foe or family (<c>Quests.TargetNodes</c>).</summary>
+        public string GiverRegion, GiverNode;
         /// <summary>The campaign theme it belongs to (journal grouping and backdrop).</summary>
         public string Theme;
         /// <summary>Offered only once this stage is cleared; null = from the start.</summary>
@@ -84,6 +89,7 @@ namespace Convergence.Core.Content
                     if (db.TryQuest(q.Requires) == null) p.Add($"{w}: requires unknown quest '{q.Requires}'");
                     else if (InCycle(db, q)) p.Add($"{w}: its Requires chain loops back on itself");
                 }
+                if ((q.GiverRegion != null || q.GiverNode != null) && db.Node(q.GiverRegion, q.GiverNode) == null) p.Add($"{w}: unknown giver node '{q.GiverNode}' in region '{q.GiverRegion}'");
                 if (q.RewardHero != null && db.TryClass(q.RewardHero)?.Team != Team.Hero) p.Add($"{w}: RewardHero needs a hero class, has '{q.RewardHero}'");
                 var o = q.Objective;
                 if (o == null) { p.Add($"{w}: needs an Objective"); continue; }
