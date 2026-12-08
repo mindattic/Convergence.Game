@@ -24,6 +24,8 @@ namespace Convergence.Core.Content
         /// <summary>GG-T670: the Aetherain, the occasional fall of aether dust from that wake.</summary>
         public AetherainDef Aetherain = new AetherainDef();
         public ParallaxDef Parallax = new ParallaxDef();
+        /// <summary>GG-T2469: the road plates that scroll behind the Camp hub while the party travels.</summary>
+        public RoadDef Road = new RoadDef();
         /// <summary>GG-T1950: opacity 0-1 of the dark backing behind the battle board in every region, so the grid lines
         /// and the tokens read over the art (UX review X6: about 35%). A region's own <see cref="SkyRegionDef.BoardScrim"/>
         /// only ever darkens it further.</summary>
@@ -153,6 +155,7 @@ namespace Convergence.Core.Content
                 r.Debris?.Validate(s, $"sky: region '{kv.Key}' Debris", p);
                 if (r.DebrisAngle >= 360f) p.Add($"sky: region '{kv.Key}' DebrisAngle {r.DebrisAngle} must be below 360 (below 0 means 'the default')");
             }
+            s.Road?.Validate(db, p);
             foreach (var kv in db.BackdropLayers)
                 if (kv.Value != null && kv.Value.Sky && (kv.Value.SkyBottom <= 0f || kv.Value.SkyBottom > 1f))
                     p.Add($"backdroplayers: '{kv.Key}' SkyBottom {kv.Value.SkyBottom} must be in (0, 1]");
@@ -345,6 +348,112 @@ namespace Convergence.Core.Content
         public float ShardsFar = 0.4f;
         public float ShardsNear = 0.8f;
         public float Foreground = 1f;
+    }
+
+    /// <summary>GG-T2469 (BIBLE 25.9.1): the road going by behind the Camp hub. A theme's plates are listed far to near;
+    /// each is one image, 4096x2048, whose left and right edges match, under Resources/Roads. The plates slide left
+    /// while the party is on the road and hold still when it is camped or Reduce Motion is on.</summary>
+    public sealed class RoadDef
+    {
+        public const int MaxPlates = 3;
+        /// <summary>Every plate's Resources key starts with this (not Backgrounds/, which holds 1:2 portraits only).</summary>
+        public const string Folder = "Roads/";
+        /// <summary>How many <see cref="PlaceholderColors"/> the stand-in plates need: sky top, sky bottom, far hills,
+        /// middle hills, near hills, the stand-in mark (stripes and post caps).</summary>
+        public const int PlaceholderColorCount = 6;
+
+        /// <summary>Per campaign theme id; a theme with no entry uses its base theme's (cityruins2 uses cityruins), and
+        /// one with neither has no scrolling road.</summary>
+        public Dictionary<string, RoadThemeDef> Themes = new Dictionary<string, RoadThemeDef>();
+        public RoadBumpDef Bump = new RoadBumpDef();
+        public List<string> PlaceholderColors = new List<string> { "#8FA8C8", "#D8C9A8", "#6F8A6A", "#4F6B4C", "#33492F", "#E0389A" };
+
+        public RoadThemeDef For(string theme)
+        {
+            if (string.IsNullOrEmpty(theme) || Themes == null) return null;
+            string baseTheme = Backdrops.BaseTheme(theme);
+            RoadThemeDef fallback = null;
+            foreach (var kv in Themes)
+            {
+                if (string.Equals(kv.Key, theme, StringComparison.OrdinalIgnoreCase)) return kv.Value;
+                if (string.Equals(kv.Key, baseTheme, StringComparison.OrdinalIgnoreCase)) fallback = kv.Value;
+            }
+            return fallback;
+        }
+
+        public void Validate(ContentDb db, List<string> p)
+        {
+            SkyDef.ValidateColors(PlaceholderColors, "sky: Road PlaceholderColors", p);
+            if (PlaceholderColors != null && PlaceholderColors.Count != PlaceholderColorCount)
+                p.Add($"sky: Road PlaceholderColors needs exactly {PlaceholderColorCount} colours");
+            var b = Bump;
+            if (b == null) p.Add("sky: Road Bump is null");
+            else
+            {
+                if (b.Height < 0f || b.Height > 0.02f) p.Add($"sky: Road Bump Height {b.Height} must be in [0, 0.02] (0 turns it off)");
+                if (b.MinSeconds < 1f || b.MaxSeconds <= b.MinSeconds) p.Add("sky: Road Bump MinSeconds must be at least 1 and MaxSeconds larger (never a fixed beat)");
+                if (b.RiseSeconds <= 0f || b.SettleSeconds <= 0f || b.RiseSeconds + b.SettleSeconds >= b.MinSeconds)
+                    p.Add("sky: Road Bump RiseSeconds and SettleSeconds must be > 0 and together shorter than MinSeconds");
+                if (b.Overshoot < 0f || b.Overshoot > 1f) p.Add($"sky: Road Bump Overshoot {b.Overshoot} must be in [0, 1]");
+                if (b.FarShare < 0f || b.FarShare > 1f) p.Add($"sky: Road Bump FarShare {b.FarShare} must be in [0, 1]");
+            }
+            if (Themes == null) return;
+            foreach (var kv in Themes)
+            {
+                string w = $"sky: Road theme '{kv.Key}'";
+                if (!db.Campaign.Themes.Exists(t => string.Equals(t.Id, kv.Key, StringComparison.OrdinalIgnoreCase)))
+                    p.Add($"{w} is not a campaign theme");
+                var plates = kv.Value?.Plates;
+                if (plates == null || plates.Count == 0 || plates.Count > MaxPlates) { p.Add($"{w} needs 1 to {MaxPlates} Plates, far to near"); continue; }
+                float last = 0f;
+                foreach (var pl in plates)
+                {
+                    string img = pl?.Image ?? "";
+                    int n = img.Length;
+                    bool named = img.StartsWith(Folder, StringComparison.Ordinal) && n > Folder.Length + 3 && img[n - 3] == '-'
+                        && char.IsDigit(img[n - 2]) && char.IsDigit(img[n - 1]) && img == img.ToLowerInvariant();
+                    if (!named) p.Add($"{w} plate Image '{img}' must be {Folder}<words>-<two digits>, lower case, no extension");
+                    float speed = pl?.Speed ?? 0f;
+                    if (speed <= 0f || speed > 1f) p.Add($"{w} plate '{img}' Speed {speed} must be in (0, 1] screen heights a second");
+                    if (speed < last) p.Add($"{w} plate '{img}' is slower than the plate behind it (list plates far to near)");
+                    last = speed;
+                }
+            }
+        }
+    }
+
+    /// <summary>One theme's road plates, far to near (the first is the opaque back plate; nearer ones have alpha).</summary>
+    public sealed class RoadThemeDef
+    {
+        /// <summary>True while the theme has no art: with none of its plate files present, code-painted stand-in plates
+        /// are shown in their place while the party is on the road. Real art, once present, is always used.</summary>
+        public bool Placeholder;
+        public List<RoadPlateDef> Plates = new List<RoadPlateDef>();
+    }
+
+    public sealed class RoadPlateDef
+    {
+        /// <summary>Resources key, e.g. Roads/tithe-moors-far-00.</summary>
+        public string Image;
+        /// <summary>How fast the plate slides, in screen heights a second (a plate is two screen heights wide).</summary>
+        public float Speed;
+    }
+
+    /// <summary>GG-T2469 (owner: "a little bump in every once in a while like a wheel running over a rock"): the jolt the
+    /// moving road takes at random moments.</summary>
+    public sealed class RoadBumpDef
+    {
+        /// <summary>Shortest and longest wait between jolts, seconds; each wait is a fresh random pick between them.</summary>
+        public float MinSeconds = 6f;
+        public float MaxSeconds = 14f;
+        /// <summary>How far up the nearest plate jolts, as a share of the screen's height.</summary>
+        public float Height = 0.004f;
+        public float RiseSeconds = 0.07f;
+        public float SettleSeconds = 0.25f;
+        /// <summary>How far past level it dips while settling, as a share of Height.</summary>
+        public float Overshoot = 0.25f;
+        /// <summary>The share of the jolt the farthest plate takes (the nearest takes all of it).</summary>
+        public float FarShare = 0.4f;
     }
 
     /// <summary>One backdrop's split (tools/split_backdrops.py): whether it has a sky layer and how far down it reaches.</summary>

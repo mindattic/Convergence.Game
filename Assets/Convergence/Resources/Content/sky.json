@@ -26,6 +26,20 @@
     "MinSize": 0.004, "MaxSize": 0.009,
     "Colors": ["#5D64A3", "#5D64A3", "#6D6EA9", "#A096C7", "#B2A4D2", "#9D6492", "#974B72"], "Opacity": 0.85
   },
+  "Road": {
+    "Themes": {
+      "greenvalley": {
+        "Placeholder": true,
+        "Plates": [
+          { "Image": "Roads/tithe-moors-far-00", "Speed": 0.02 },
+          { "Image": "Roads/tithe-moors-mid-00", "Speed": 0.05 },
+          { "Image": "Roads/tithe-moors-near-00", "Speed": 0.1 }
+        ]
+      }
+    },
+    "Bump": { "MinSeconds": 6, "MaxSeconds": 14, "Height": 0.004, "RiseSeconds": 0.07, "SettleSeconds": 0.25, "Overshoot": 0.25, "FarShare": 0.4 },
+    "PlaceholderColors": ["#8FA8C8", "#D8C9A8", "#6F8A6A", "#4F6B4C", "#33492F", "#E0389A"]
+  },
   "Parallax": {
     "Amplitude": 0.012, "Seconds": 36,
     "Depths": { "Sky": 0.12, "Moon": 0.18, "Somnolith": 0.3, "ShardsFar": 0.4, "ShardsNear": 0.8, "Foreground": 1 },
