@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Convergence.Core.Content;
@@ -65,9 +66,15 @@ namespace Convergence.Meta
             return points > 0 ? points.ToString() : "";
         }
 
-        // Hooks for later features (a free daily summon, new stock, a new stage); nothing to say yet.
+        // Hooks for later features (a free daily summon, a new stage); nothing to say yet.
         private static string CampaignBadge(ContentDb c, SaveData s) => "";
         private static string SummonBadge(ContentDb c, SaveData s) => "";
-        private static string ShopBadge(ContentDb c, SaveData s) => "";
+
+        /// <summary>The season pass rewards ready to claim (<see cref="SeasonPass.Claimable"/>, GG-T1463).</summary>
+        private static string ShopBadge(ContentDb c, SaveData s)
+        {
+            int n = SeasonPass.Claimable(c, s, DiamondExchange.Wallet, DateTime.UtcNow);
+            return n > 0 ? n.ToString() : "";
+        }
     }
 }

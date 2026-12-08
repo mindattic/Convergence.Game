@@ -140,6 +140,24 @@ namespace Convergence.Meta
             return r;
         }
 
+        /// <summary>How many rewards could be claimed now (<see cref="CantClaim"/> is null), without syncing the save: a pass
+        /// still on an older season has none. The Shop tab's badge and the hub's pass row (GG-T1463).</summary>
+        public static int Claimable(ContentDb c, SaveData s, AccountWallet w, DateTime utc)
+        {
+            var season = Current(c, utc);
+            if (season == null || s?.Pass == null || !string.Equals(s.Pass.Season, season.Id, StringComparison.OrdinalIgnoreCase)) return 0;
+            bool premium = IsPremium(w, season);
+            int n = 0, reached = Tier(season, s.Pass.Xp);
+            for (int tier = 1; tier <= reached; tier++)
+                foreach (PassTrack track in new[] { PassTrack.Free, PassTrack.Premium })
+                {
+                    var r = Reward(season, tier, track);
+                    if (r == null || Claimed(s, tier, track) || (track == PassTrack.Premium && !premium)) continue;
+                    if (string.IsNullOrEmpty(r.Cosmetic) || w != null) n++;
+                }
+            return n;
+        }
+
         /// <summary>Claims every reward that can be claimed now, free track first, tier by tier; returns how many.</summary>
         public static int ClaimAll(ContentDb c, SaveData s, AccountWallet w, DateTime utc)
         {

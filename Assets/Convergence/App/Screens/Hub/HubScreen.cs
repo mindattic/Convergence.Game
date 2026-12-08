@@ -120,6 +120,20 @@ namespace Convergence.App
                 CaravanScreen.BarkLine(c, s, gossip);
             }
 
+            // Season pass row (GG-T1463): once the Shop is open and a season runs, its tier and the rewards ready to claim.
+            var season = SeasonPass.Current(c, DateTime.UtcNow);
+            if (season != null && CampMenu.GroupOpen(dests, CampGroup.Shop))
+            {
+                int ready = SeasonPass.Claimable(c, s, DiamondExchange.Wallet, DateTime.UtcNow);
+                int tier = s.Pass != null && string.Equals(s.Pass.Season, season.Id, StringComparison.OrdinalIgnoreCase) ? SeasonPass.Tier(season, s.Pass.Xp) : 0;
+                var card = Ui.Window(null, page);
+                var row = Ui.MenuRow("Season Pass", ready > 0 ? $"! {ready} to claim" : $"Tier {tier}/{season.Tiers.Count}", () => App.Router.Push(new SeasonPassScreen()), card);
+                row.name = "camp-season-pass";
+                var icon = row.KindIcon(RowKind.Quest);
+                if (ready > 0) RowIcon.Badge(icon, RowKind.New);
+                row.AddToClassList("menu-row--compact");
+            }
+
             // Crucible card (§22.10): endless waves; closed mid-expedition or before its milestone, it shrinks to one compact
             // disabled row whose value says why (GG-T2413).
             var crucible = Dest(CampMenu.Crucible);

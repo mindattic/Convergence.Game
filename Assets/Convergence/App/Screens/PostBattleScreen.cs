@@ -256,6 +256,7 @@ namespace Convergence.App
             var row = Ui.El("row", w);
             Tile(row, Art.UiIcon("cur-gold"), "+" + Ui.Gold(report.Gold), "Gold", "gold", "results-gold");
             if (report.XpEach > 0) Tile(row, Art.UiIcon("cur-xp"), $"+{report.XpEach}", "XP each", null, "results-xp");
+            if (report.PassXp > 0) Tile(row, Art.UiIcon("cur-xp"), $"+{report.PassXp}", "Pass XP", "gold", "results-pass-xp");
             if (comboTile)
                 Tile(row, Art.UiIcon("battle-perform"), $"{report.BestComboRank} · {report.BestComboScore}", "Best combo",
                     report.BestComboRank >= Convergence.Core.Battle.ComboRank.S ? "gold" : "good", "results-best-combo");
@@ -337,6 +338,7 @@ namespace Convergence.App
             Ui.MenuRow("Best haul", Ui.Gold(report.CrucibleBestGold), null, list).WithKindIcon(RowKind.Crucible).name = "crucible-best-gold";
             TicketsRow(list);
             Ui.MenuRow("Experience", $"+{report.XpEach} each", null, list).WithKindIcon(RowKind.Hero, Art.UiIcon("cur-xp")).name = "crucible-xp";
+            if (report.PassXp > 0) Ui.MenuRow("Season Pass", $"+{report.PassXp} XP", null, list).WithKindIcon(RowKind.Quest).name = "crucible-pass-xp";
             NextAbilityRows(c, list);
             TurnsRow(list);
             RevealItems(report.Items, c, list);
