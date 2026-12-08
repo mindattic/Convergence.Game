@@ -4938,6 +4938,20 @@
         "long": "Still Here. In the Choir's Cathedral the Hierarch falls, and the skim ends. But the Somnolith is still in the sky, and it is still coming closer."
       }
     },
+    "duo:knight-cleric": {
+      "key": "duo:knight-cleric",
+      "id": "description-duo-knight-cleric",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bc595c98b32e4ccf927126892d791c39cc78860ec3e5ec4b471fccd886503083",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Sworn Light",
+        "short": "The Knight and the Cleric, bonded to the full: the Cleric's support mends everyone on the chain, and the Knight answers in kind."
+      }
+    },
     "faction:ember": {
       "key": "faction:ember",
       "id": "description-faction-ember",

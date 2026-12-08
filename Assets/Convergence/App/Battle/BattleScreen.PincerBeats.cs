@@ -252,7 +252,7 @@ namespace Convergence.App
                 if (targets.Count == 0) Text.Show(ViewCenter(sup), CombatTextKind.Support, text, 0f, c);
                 yield break;
             }
-            var def = Convergence.Core.Rules.PincerDetector.SupportOf(sup);
+            var def = SupportDefOf(sup);
             var ability = sa.Effect == SupportEffect.Cast ? App.Content.TryAbility(sa.AbilityId) : null;
             var style = ability != null ? StyleForAbility(ability)
                 : sa.Effect == SupportEffect.Status && sa.BuffId != null ? StatusStyle(sa.BuffId) ?? FallbackStyle

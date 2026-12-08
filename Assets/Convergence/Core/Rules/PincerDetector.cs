@@ -122,6 +122,12 @@ namespace Convergence.Core.Rules
         /// <summary>The support action a unit performs (§1.2.3, GG-T187): its class's, else the default 50% strike.</summary>
         public static SupportDef SupportOf(Unit u) => u?.Def?.Support ?? SupportDef.Default;
 
+        /// <summary>The support <paramref name="sup"/> performs for <paramref name="attacker"/> (GG-T1310, §1.2.3): the
+        /// Duo's (<see cref="ContentDb.DuoSupport"/>) when their cohesion <paramref name="bondTier"/> reaches its tier,
+        /// else its class's own. Who may support at all still reads the class's (<see cref="FindSupporters"/>).</summary>
+        public static SupportDef SupportOf(ContentDb c, Unit sup, Unit attacker, int bondTier) =>
+            (bondTier > 0 ? c?.DuoSupport(sup?.Def?.Id, attacker?.Def?.Id, bondTier) : null) ?? SupportOf(sup);
+
         /// <summary>
         /// Supporters (§1.2.3, GG-T187): every living ally (not the partner) connected to <paramref name="attacker"/> by an
         /// uninterrupted cardinal chain of allies — any gap breaks it — whose distance along that chain (1 = adjacent) is

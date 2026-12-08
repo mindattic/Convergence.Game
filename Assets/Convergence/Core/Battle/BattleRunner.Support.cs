@@ -37,7 +37,7 @@ namespace Convergence.Core.Battle
             int bondTier = CohesionTier(sup, attacker);
             float bonus = Math.Min(SupportDef.MaxCritBonus, Math.Max(0f, def.Magnitude * BondedSupportScale(bondTier)));
             attacker.SupportCritBonus += bonus;
-            var ev = new SupportActionEvent { SupporterId = sup.Id, AttackerId = attacker.Id, Effect = def.Effect, Label = def.DisplayLabel, Amount = bonus, BondTier = bondTier };
+            var ev = new SupportActionEvent { SupporterId = sup.Id, AttackerId = attacker.Id, Effect = def.Effect, Label = SupportLabel(sup, def), Amount = bonus, BondTier = bondTier };
             ev.Targets.Add(attacker.Id);
             Emit(ev);
             CreditPair(sup, attacker);
@@ -45,17 +45,18 @@ namespace Convergence.Core.Battle
 
         /// <summary>
         /// One pincer phase's supporters (GG-T833): each living supporter whose support belongs to this phase
-        /// (<see cref="IsPrepSupport"/>) performs it, then its OnPincerAsSupporter triggers fire.
+        /// (<see cref="IsPrepSupport"/>) performs it, then its OnPincerAsSupporter triggers fire. A supporter bonded to its
+        /// attacker as a Duo (GG-T1310) performs the Duo's support instead (<see cref="PincerDetector.SupportOf(ContentDb, Unit, Unit, int)"/>).
         /// </summary>
         private void PerformSupports(Pincer p, List<Unit> supporters, Team team, bool prep, Dictionary<Unit, float> push)
         {
             foreach (var sup in supporters)
             {
                 if (!sup.Alive || S.IsOver) continue;
-                var def = PincerDetector.SupportOf(sup);
+                var def = PincerDetector.SupportOf(C, sup, p.AttackerOf(sup), CohesionTier(sup, p.AttackerOf(sup)));
                 if (IsPrepSupport(def) != prep) continue;
                 if (def.Effect == SupportEffect.Crit) LendSupportCrit(p, sup, def);
-                else PerformSupport(p, sup, team, push);
+                else PerformSupport(p, sup, def, team, push);
                 if (sup.Alive) Fire(TriggerOn.OnPincerAsSupporter, sup, new TriggerContext { Target = p.AttackerOf(sup) });
             }
         }
@@ -66,9 +67,8 @@ namespace Convergence.Core.Battle
         /// its kit, a status or a shove on the trapped opponents. Pushback is collected into <paramref name="push"/> so the
         /// pincer pushes each foe once. Crit is handled by <see cref="LendSupportCrit"/>.
         /// </summary>
-        private void PerformSupport(Pincer p, Unit sup, Team team, Dictionary<Unit, float> push)
+        private void PerformSupport(Pincer p, Unit sup, SupportDef def, Team team, Dictionary<Unit, float> push)
         {
-            var def = PincerDetector.SupportOf(sup);
             var attacker = p.AttackerOf(sup);
             int bondTier = CohesionTier(sup, attacker);
             float mag = def.Magnitude * BondedSupportScale(bondTier);
@@ -90,7 +90,7 @@ namespace Convergence.Core.Battle
             }
             var ev = new SupportActionEvent
             {
-                SupporterId = sup.Id, AttackerId = attacker.Id, Effect = def.Effect, Label = def.DisplayLabel,
+                SupporterId = sup.Id, AttackerId = attacker.Id, Effect = def.Effect, Label = SupportLabel(sup, def),
                 AbilityId = spell?.Id, BuffId = def.Effect == SupportEffect.Status || def.Effect == SupportEffect.Volley ? def.Buff : null, Amount = mag,
                 BondTier = bondTier,
             };
@@ -160,6 +160,10 @@ namespace Convergence.Core.Battle
                     break;
             }
         }
+
+        /// <summary>The cut-in's words: the support's label, or "Duo: &lt;Label&gt;" when it is a Duo's (GG-T1310).</summary>
+        private static string SupportLabel(Unit sup, SupportDef def) =>
+            ReferenceEquals(def, PincerDetector.SupportOf(sup)) ? def.DisplayLabel : DuoDef.CutInLabel(def);
 
         /// <summary>§25.20 (GG-T1309): a supporter bonded to its attacker at <see cref="BattleConfig.BondedSupportTier"/>+ supports harder.</summary>
         private static float BondedSupportScale(int bondTier) =>

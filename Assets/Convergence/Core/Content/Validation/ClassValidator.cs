@@ -67,7 +67,6 @@ namespace Convergence.Core.Content
 
         internal static void ValidateSupports(ContentDb db, List<string> p)
         {
-            void NeedBuff(string id, string where) { if (id != null && !db.Buffs.ContainsKey(id)) p.Add($"{where}: unknown buff '{id}'"); }
             foreach (var c in db.Classes.Values)
             {
                 if (c.Team == Team.Hero && (c.Role == null || !HeroRoles.Contains(c.Role))) p.Add($"class {c.Id}: hero needs a Role (Tank/Healer/Mage/Striker/Support/Ranged), has '{c.Role}'");
@@ -75,20 +74,7 @@ namespace Convergence.Core.Content
                 // tamed into the party's chains, so every enemy class brings its own support (no silent default strike).
                 if (c.Team == Team.Enemy && c.Support == null) p.Add($"class {c.Id}: an enemy needs its own Support (every monster supports a pincer)");
                 // GG-T187 (§1.2.3): a class's support action must be playable.
-                if (c.Support != null)
-                {
-                    // Reach 0 would read as unlimited to PincerDetector yet "reach 1" on the card: at least 1.
-                    if (c.Support.Range < 1) p.Add($"class {c.Id}: support range must be at least 1");
-                    if (c.Support.Magnitude < 0f) p.Add($"class {c.Id}: support magnitude can't be negative");
-                    if (c.Support.Effect == SupportEffect.Buff)
-                    {
-                        if (string.IsNullOrEmpty(c.Support.Buff)) p.Add($"class {c.Id}: a Buff support needs a Buff id");
-                        else NeedBuff(c.Support.Buff, $"class {c.Id} support");
-                    }
-                    if ((c.Support.Effect == SupportEffect.Heal || c.Support.Effect == SupportEffect.Haste || c.Support.Effect == SupportEffect.Mana) && c.Support.Magnitude <= 0f)
-                        p.Add($"class {c.Id}: a {c.Support.Effect} support needs a positive magnitude");
-                    ValidateSupport(db, c, p); // GG-T298: Crit / Cast / Status / Pushback, Haste in seconds
-                }
+                if (c.Support != null) CheckSupport(db, c.Support, c.Team, new[] { c }, $"class {c.Id}", p);
             }
         }
 
@@ -115,13 +101,26 @@ namespace Convergence.Core.Content
                 }
         }
 
-        /// <summary>GG-T298 (§1.2.3): the widened support effects stay in their sane ranges, and the generated "As a
-        /// Supporter" sentence only uses glossary terms.</summary>
-        private static void ValidateSupport(ContentDb db, ClassDef c, List<string> p)
+        /// <summary>
+        /// The checks every <see cref="SupportDef"/> gets (§1.2.3), a class's own or a Duo's (GG-T1310): it must be playable
+        /// (GG-T187), the widened effects stay in their sane ranges (GG-T298), and the generated "As a Supporter" sentence
+        /// only uses glossary terms. <paramref name="casters"/> are the classes that may perform it (a Cast needs a damaging
+        /// spell in each kit); <paramref name="who"/> starts each problem ("class knight", "duo x").
+        /// </summary>
+        internal static void CheckSupport(ContentDb db, SupportDef s, Team team, IList<ClassDef> casters, string who, List<string> p)
         {
-            var s = c.Support;
+            // Reach 0 would read as unlimited to PincerDetector yet "reach 1" on the card: at least 1.
+            if (s.Range < 1) p.Add($"{who}: support range must be at least 1");
+            if (s.Magnitude < 0f) p.Add($"{who}: support magnitude can't be negative");
+            if (s.Effect == SupportEffect.Buff)
+            {
+                if (string.IsNullOrEmpty(s.Buff)) p.Add($"{who}: a Buff support needs a Buff id");
+                else if (!db.Buffs.ContainsKey(s.Buff)) p.Add($"{who} support: unknown buff '{s.Buff}'");
+            }
+            if ((s.Effect == SupportEffect.Heal || s.Effect == SupportEffect.Haste || s.Effect == SupportEffect.Mana) && s.Magnitude <= 0f)
+                p.Add($"{who}: a {s.Effect} support needs a positive magnitude");
             float m = s.Magnitude;
-            string w = $"class {c.Id} support";
+            string w = $"{who} support";
             switch (s.Effect)
             {
                 case SupportEffect.Haste:
@@ -132,10 +131,13 @@ namespace Convergence.Core.Content
                     break;
                 case SupportEffect.Cast:
                     if (!(m > 0f && m <= SupportDef.MaxCastPower)) p.Add($"{w}: Cast power {m} outside (0, {SupportDef.MaxCastPower}]");
-                    bool any = false;
-                    foreach (var id in c.Abilities)
-                        if (db.TryAbility(id) is AbilityDef a && a.Kind == AbilityKind.Spell && a.BaseDamage > 0 && a.Filter != TargetFilter.AllyOnly) any = true;
-                    if (!any) p.Add($"{w}: a Cast support needs a damaging spell in the class kit");
+                    foreach (var c in casters)
+                    {
+                        bool any = false;
+                        foreach (var id in c.Abilities)
+                            if (db.TryAbility(id) is AbilityDef a && a.Kind == AbilityKind.Spell && a.BaseDamage > 0 && a.Filter != TargetFilter.AllyOnly) any = true;
+                        if (!any) p.Add($"{w}: a Cast support needs a damaging spell in the class kit{(casters.Count > 1 ? " of " + c.Id : "")}");
+                    }
                     break;
                 case SupportEffect.Status:
                     if (!(m > 0f && m <= 1f)) p.Add($"{w}: Status chance {m} outside (0, 1]");
@@ -159,7 +161,7 @@ namespace Convergence.Core.Content
                     break;
                 case SupportEffect.Mana:
                     // GG-T307: the mana meter is the party's; an enemy supporter would charge nothing.
-                    if (c.Team != Team.Hero) p.Add($"{w}: a Mana support is hero-only (enemy {c.Id} would do nothing)");
+                    if (team != Team.Hero) p.Add($"{w}: a Mana support is hero-only (an enemy would do nothing)");
                     break;
             }
             if (s.Chance != 0f && s.Effect != SupportEffect.Volley) p.Add($"{w}: Chance is only read by a Volley support");

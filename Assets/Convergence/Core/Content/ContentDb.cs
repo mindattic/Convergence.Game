@@ -150,6 +150,18 @@ namespace Convergence.Core.Content
         public readonly Dictionary<string, OrderDef> Orders = new Dictionary<string, OrderDef>(StringComparer.OrdinalIgnoreCase);
         public OrderDef TryOrder(string id) => id != null && Orders.TryGetValue(id, out var o) ? o : null;
 
+        /// <summary>duos.json (§1.2.3, GG-T1310): the Duo supports, in file order.</summary>
+        public readonly List<DuoDef> Duos = new List<DuoDef>();
+
+        /// <summary>The Duo support classes <paramref name="a"/> and <paramref name="b"/> perform together at cohesion
+        /// <paramref name="tier"/>, or null (no duo names them, or their bond is not there yet).</summary>
+        public SupportDef DuoSupport(string a, string b, int tier)
+        {
+            foreach (var d in Duos)
+                if (d.Support != null && tier >= d.Tier && d.Names(a, b)) return d.Support;
+            return null;
+        }
+
         /// <summary>regionrules.json (GG-T359), in file order, and by id; their tile states and events by id (ids are
         /// shared across rules), each with the rule that owns it.</summary>
         public readonly List<RegionRuleDef> RegionRuleOrder = new List<RegionRuleDef>();

@@ -46,6 +46,7 @@ namespace Convergence.Core.Content
             ["stages"] = new[] { "*/Waves/*/SurpriseLine" },
             ["regionrules"] = new[] { "*/Name", "*/Description" },
             ["orders"] = new[] { "*/Name", "*/Text", "*/Barks" },
+            ["duos"] = new[] { "*/Support/Label", "*/Text" },
         };
 
         /// <summary>The choice tag a conversation puts on the answer the game's logic rewards: a wanderer reply that wins the
@@ -121,6 +122,7 @@ namespace Convergence.Core.Content
                 k[OrderDef.TextKey(o.Id)] = "description";
                 k[OrderDef.BarkKey(o.Id)] = "bark";
             }
+            foreach (var d in db.Duos) if (!string.IsNullOrWhiteSpace(d.Id)) k[DuoDef.TextKey(d.Id)] = "description"; // GG-T1310: label + short
             foreach (var s in db.StageOrder)
                 for (int w = 0; w < s.Waves.Count; w++)
                     if (!string.IsNullOrEmpty(s.Waves[w].SurpriseSpeaker)) k[$"bark:surprise/{s.Id}/{w}"] = "bark";
@@ -429,6 +431,17 @@ namespace Convergence.Core.Content
                 o.Name = Need(p, "name", key);
                 o.Text = Need(p, "short", key);
                 o.Barks = Lines(Get(bk, "bark"), bk);
+            }
+            foreach (var d in db.Duos)
+            {
+                // GG-T1310: a Duo support's label (the cut-in reads "Duo: <Label>") and its line are its Prose description.
+                if (string.IsNullOrWhiteSpace(d.Id)) continue;
+                string key = DuoDef.TextKey(d.Id);
+                Leftover(d.Support?.Label, $"duos.json {d.Id} Support Label");
+                Leftover(d.Text, $"duos.json {d.Id} Text");
+                var p = Get(key, "description");
+                if (d.Support != null) d.Support.Label = Need(p, "name", key);
+                d.Text = Need(p, "short", key);
             }
             foreach (var s in db.StageOrder)
                 for (int w = 0; w < s.Waves.Count; w++)

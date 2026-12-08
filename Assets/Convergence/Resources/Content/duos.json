@@ -1,0 +1,8 @@
+[
+  {
+    "Id": "knight-cleric",
+    "Pair": ["knight", "cleric"],
+    "Tier": 5,
+    "Support": { "Effect": "Heal", "Magnitude": 0.15, "Target": "Chain", "Range": 3, "Projectile": "GodRays", "Motion": "Straight", "Sfx": "battle.heal" }
+  }
+]

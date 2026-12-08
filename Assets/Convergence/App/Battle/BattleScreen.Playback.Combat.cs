@@ -26,10 +26,14 @@ namespace Convergence.App
 
         /// <summary>GG-T187 (§1.2.3): a supporter performs its class's support action — its cut-in card carries the action's
         /// name and the action floats over it; the effect's own beats (heal, buff, haste, mana, strikes) follow.</summary>
+        /// <summary>GG-T1310: the support event now playing, so its throws and cue read a Duo's look (<see cref="SupportDefOf"/>).</summary>
+        private SupportActionEvent playingSupport;
+
         private IEnumerator SupportAnim(SupportActionEvent sa)
         {
             var sup = State.UnitById(sa.SupporterId);
             if (sup == null || !board.Units.TryGetValue(sup.Id, out var sv)) yield break;
+            playingSupport = sa;
             string label = string.IsNullOrEmpty(sa.Label) ? sa.Effect.ToString() : sa.Label;
             // §25.20 (GG-T1309): a bonded supporter's card names its bond.
             SupporterPop(sup, sup.Team, sa.BondTier > 0 ? $"{label.ToUpperInvariant()} · BOND {sa.BondTier}" : label.ToUpperInvariant());
@@ -84,10 +88,20 @@ namespace Convergence.App
             }
         }
 
-        /// <summary>GG-T915: the supporter's own <c>SupportDef.Sfx</c> when its class sets one, else the effect's cue.</summary>
-        private static string SupportCue(Unit sup, SupportEffect e)
+        /// <summary>GG-T1310: the <c>SupportDef</c> whose look <paramref name="sup"/>'s support plays with: the Duo's when the
+        /// support now playing is one (its pair bonded to the Duo's tier), else its class's own.</summary>
+        private SupportDef SupportDefOf(Unit sup)
         {
-            string own = Convergence.Core.Rules.PincerDetector.SupportOf(sup).Sfx;
+            var sa = playingSupport;
+            return sa != null && sup != null && sa.SupporterId == sup.Id
+                ? Convergence.Core.Rules.PincerDetector.SupportOf(App.Content, sup, State.UnitById(sa.AttackerId), sa.BondTier)
+                : Convergence.Core.Rules.PincerDetector.SupportOf(sup);
+        }
+
+        /// <summary>GG-T915: the supporter's own <c>SupportDef.Sfx</c> (a Duo's, GG-T1310) when it sets one, else the effect's cue.</summary>
+        private string SupportCue(Unit sup, SupportEffect e)
+        {
+            string own = SupportDefOf(sup).Sfx;
             return string.IsNullOrEmpty(own) ? SupportSfx(e) : own;
         }
 
@@ -125,7 +139,7 @@ namespace Convergence.App
         /// </summary>
         private IEnumerator ThrownAnim(Unit a, Unit t)
         {
-            var def = Convergence.Core.Rules.PincerDetector.SupportOf(a);
+            var def = SupportDefOf(a);
             var c = SupportColor(SupportEffect.Volley);
             Vector2 from = ViewCenter(a), to = ViewCenter(t);
             App.Audio.Sfx(SupportCue(a, SupportEffect.Volley), 0.7f, 1.2f);
