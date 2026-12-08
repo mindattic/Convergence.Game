@@ -26,6 +26,8 @@ namespace Convergence.Core.Content
         public ParallaxDef Parallax = new ParallaxDef();
         /// <summary>GG-T2469: the road plates that scroll behind the Camp hub while the party travels.</summary>
         public RoadDef Road = new RoadDef();
+        /// <summary>GG-T2475: the separate clouds that drift over the world map.</summary>
+        public MapCloudsDef MapClouds = new MapCloudsDef();
         /// <summary>GG-T1950: opacity 0-1 of the dark backing behind the battle board in every region, so the grid lines
         /// and the tokens read over the art (UX review X6: about 35%). A region's own <see cref="SkyRegionDef.BoardScrim"/>
         /// only ever darkens it further.</summary>
@@ -156,6 +158,7 @@ namespace Convergence.Core.Content
                 if (r.DebrisAngle >= 360f) p.Add($"sky: region '{kv.Key}' DebrisAngle {r.DebrisAngle} must be below 360 (below 0 means 'the default')");
             }
             s.Road?.Validate(db, p);
+            s.MapClouds?.Validate(p);
             foreach (var kv in db.BackdropLayers)
                 if (kv.Value != null && kv.Value.Sky && (kv.Value.SkyBottom <= 0f || kv.Value.SkyBottom > 1f))
                     p.Add($"backdroplayers: '{kv.Key}' SkyBottom {kv.Value.SkyBottom} must be in (0, 1]");
@@ -300,6 +303,45 @@ namespace Convergence.Core.Content
         /// picks one (repeat a colour to weight it).</summary>
         public List<string> Colors = new List<string> { "#5D64A3", "#5D64A3", "#A096C7", "#B2A4D2", "#9D6492", "#974B72" };
         public float Opacity = 0.85f;
+    }
+
+    /// <summary>GG-T2475: the world map's cloud cover: separate clouds with clear map between them, each a soft puff
+    /// with its shadow on the land, drifting slowly across the region (<c>WorldMapSky</c>). Placed from the world seed and
+    /// the region, so the same world shows the same sky. Cosmetic; they sit under the markers and take no taps.</summary>
+    public sealed class MapCloudsDef
+    {
+        public const int MaxCount = 40;
+        /// <summary>The most land the clouds may cover at full cover (Count clouds of MaxSize), as a share of a square map.</summary>
+        public const float MaxCover = 0.45f;
+        /// <summary>Clouds over the map under a fully covered sky (storm, fog); 0 turns them off.</summary>
+        public int Count = 12;
+        /// <summary>Clouds left under the clearest sky. The weather's cloud cover picks a number between the two.</summary>
+        public int MinCount = 3;
+        /// <summary>A cloud's width as a share of the map's shorter side.</summary>
+        public float MinSize = 0.14f;
+        public float MaxSize = 0.26f;
+        /// <summary>Opacity 0-1 of the cloud itself.</summary>
+        public float Opacity = 0.5f;
+        /// <summary>Opacity 0-1 of the shadow it casts on the land.</summary>
+        public float ShadowOpacity = 0.28f;
+        /// <summary>How far the shadow falls down and right of its cloud, as a share of the map's shorter side.</summary>
+        public float ShadowOffset = 0.025f;
+        /// <summary>Real seconds the average cloud takes to cross the map on its own (the world clock moves them too);
+        /// 0 leaves them to the world clock alone.</summary>
+        public float DriftSeconds = 260f;
+
+        public void Validate(List<string> p)
+        {
+            if (Count < 0 || Count > MaxCount) p.Add($"sky: MapClouds Count {Count} must be in [0, {MaxCount}]");
+            if (MinCount < 0 || MinCount > Count) p.Add($"sky: MapClouds MinCount {MinCount} must be in [0, Count]");
+            if (MinSize <= 0f || MaxSize < MinSize || MaxSize > 0.6f) p.Add("sky: MapClouds MinSize must be > 0 and MaxSize in [MinSize, 0.6]");
+            if (Count * MaxSize * MaxSize * 0.5f > MaxCover)
+                p.Add($"sky: MapClouds Count x MaxSize is too much cloud (the map must show between them): Count * MaxSize^2 / 2 must be at most {MaxCover}");
+            if (Opacity < 0f || Opacity > 0.85f) p.Add($"sky: MapClouds Opacity {Opacity} must be in [0, 0.85] (the land reads through a cloud)");
+            if (ShadowOpacity < 0f || ShadowOpacity > 0.6f) p.Add($"sky: MapClouds ShadowOpacity {ShadowOpacity} must be in [0, 0.6]");
+            if (ShadowOffset < 0f || ShadowOffset > MinSize * 0.25f) p.Add($"sky: MapClouds ShadowOffset {ShadowOffset} must be in [0, MinSize / 4]");
+            if (DriftSeconds < 0f || (DriftSeconds > 0f && DriftSeconds < 30f)) p.Add($"sky: MapClouds DriftSeconds {DriftSeconds} must be 0 (off) or at least 30 (a slow drift)");
+        }
     }
 
     /// <summary>Fragments of the Somnolith dragged slowly across the sky (cosmetic, not deterministic).</summary>

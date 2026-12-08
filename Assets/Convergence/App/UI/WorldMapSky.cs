@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using Convergence.Core.Content;
 using Convergence.Core.World;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -8,9 +10,11 @@ namespace Convergence.App
     /// <summary>
     /// GG-T1729 (BIBLE §28): the world map's sky. Three things drawn over the region's relief art:
     /// <list type="bullet">
-    /// <item><b>Cloud shadows</b> in art space: a tileable soft-noise layer whose cover follows
-    /// <see cref="WorldWeather.CloudCoverage"/>, drifting by <see cref="WorldWeather.CloudOffset"/> plus a slow real-time roll
-    /// (still under Reduce Motion). They sit under the edge haze, so they fade out with the land.</item>
+    /// <item><b>Clouds</b> in art space (GG-T2475): separate clouds, each a soft puff with its shadow on the land and
+    /// clear map between them, tuned by <see cref="MapCloudsDef"/>. How many show follows
+    /// <see cref="WorldWeather.CloudCoverage"/>; they drift by <see cref="WorldWeather.CloudOffset"/> plus a slow real-time
+    /// roll (still under Reduce Motion), placed from the world seed and the region. They sit under the edge haze, so
+    /// they fade out with the land.</item>
     /// <item><b>The day/night grade</b> in art space over the haze: the period's <see cref="ColorGrade"/> as a shade
     /// (brightness) and a tint veil (the period's tint at its strength), so night is the jRPG purple, never black. UI Toolkit
     /// has no per-element colour matrix, so hue, saturation and contrast are not applied; <see cref="Graded"/> gives the same
@@ -18,24 +22,40 @@ namespace Convergence.App
     /// <item><b>Weather</b> in screen space over the viewport: rain or storm streaks, snowflakes, a mist or fog veil, an
     /// overcast gloom, all graded for the hour.</item>
     /// </list>
-    /// Markers and the route line go above <see cref="ArtTop"/>, so neither the clouds nor the weather ever hide them.
+    /// Markers and the route line go above <see cref="ArtTop"/>, so neither the clouds nor the weather ever hide them,
+    /// and no sky layer takes a tap.
     /// </summary>
     public sealed class WorldMapSky
     {
-        /// <summary>One cloud-noise tile spans this many art pixels.</summary>
-        public const float CloudTileArt = 640f;
-        /// <summary>How far the clouds roll on their own per real second, in art pixels (the world clock adds the rest).</summary>
-        public const float CloudRollPerSecond = 7f;
+        /// <summary>How many cloud shapes there are; each cloud wears one.</summary>
+        public const int PuffShapes = 4;
+        /// <summary>A cloud's height as a share of its width.</summary>
+        public const float PuffAspect = 0.625f;
+        /// <summary>How many times the average cloud crosses the map in one turn of <see cref="WorldWeather.CloudOffset"/>.</summary>
+        public const int CloudLaps = 4;
 
         private const int CloudTexSize = 128;
         private static Texture2D cloudNoise, rainTex, snowTex;
+        private static readonly Texture2D[] puffs = new Texture2D[PuffShapes];
         private static float[] noiseField;
+
+        private sealed class Cloud
+        {
+            public VisualElement Element;
+            public float Start, Y, Width;
+            public int Laps;
+        }
 
         private readonly VisualElement clouds, shade, tint, weather, veil, fall, drift;
         private readonly bool reduceMotion;
+        private readonly MapCloudsDef cloudDef;
+        private readonly List<Cloud> cloudList = new List<Cloud>();
+        private Rect cloudArt;
+        private int cloudSeed;
+        private string cloudRegion;
         private WorldWeather sky;
         private ColorGrade grade = ColorGrade.Neutral;
-        private float k = 1f, roll, fallX, fallY, driftX, lastTime = -1f;
+        private float roll, fallX, fallY, driftX, lastTime = -1f;
         private int cloudCover = -1;
 
         /// <summary>The layer markers and the route line belong above: the last art-space element the sky adds.</summary>
@@ -48,9 +68,11 @@ namespace Convergence.App
         public WeatherKind Weather => sky?.Kind ?? WeatherKind.Clear;
 
         /// <param name="stage">The element framing the viewport; the weather overlay fills it.</param>
-        public WorldMapSky(VisualElement stage, bool reduceMotion)
+        /// <param name="cloudDef">The cloud tuning from Content/sky.json (<see cref="SkyDef.MapClouds"/>).</param>
+        public WorldMapSky(VisualElement stage, bool reduceMotion, MapCloudsDef cloudDef = null)
         {
             this.reduceMotion = reduceMotion;
+            this.cloudDef = cloudDef ?? new MapCloudsDef();
             clouds = Layer("worldmap-clouds");
             shade = Layer("worldmap-shade");
             tint = Layer("worldmap-tint");
@@ -63,9 +85,7 @@ namespace Convergence.App
             fall = Layer("worldmap-weather-fall", weather, fill: true);
             stage.Add(weather);
 
-            clouds.style.backgroundImage = CloudNoise;
-            clouds.style.backgroundRepeat = new BackgroundRepeat(Repeat.Repeat, Repeat.Repeat);
-            clouds.style.unityBackgroundImageTintColor = Palette.Scene.MapCloudShadow;
+            clouds.style.overflow = Overflow.Hidden;
             shade.style.backgroundColor = Color.black;
             drift.style.backgroundImage = CloudNoise;
             drift.style.backgroundRepeat = new BackgroundRepeat(Repeat.Repeat, Repeat.Repeat);
@@ -74,8 +94,13 @@ namespace Convergence.App
             if (!reduceMotion) stage.schedule.Execute(Tick).Every(33);
         }
 
-        /// <summary>Adds the cloud-shadow layer to <paramref name="art"/> over <paramref name="artRect"/> (call before the haze).</summary>
-        public void AddClouds(VisualElement art, Rect artRect) => Attach(art, clouds, artRect);
+        /// <summary>Adds the cloud layer to <paramref name="art"/> over <paramref name="artRect"/> (call before the haze).</summary>
+        public void AddClouds(VisualElement art, Rect artRect)
+        {
+            cloudArt = artRect;
+            cloudRegion = null;
+            Attach(art, clouds, artRect);
+        }
 
         /// <summary>Adds the grade layers to <paramref name="art"/> over <paramref name="artRect"/> (call after the haze).</summary>
         public void AddGrade(VisualElement art, Rect artRect)
@@ -102,8 +127,79 @@ namespace Convergence.App
                 cloudCover = cover;
                 RefreshCloudAlpha(cover / 20f);
             }
+            if (cloudRegion != sky.RegionId || cloudSeed != seed) BuildClouds(seed, sky.RegionId);
+            float showing = CloudsShowing(cloudDef, sky.CloudCoverage);
+            for (int i = 0; i < cloudList.Count; i++)
+            {
+                float a = Mathf.Clamp01(showing - i);
+                cloudList[i].Element.style.opacity = a;
+                cloudList[i].Element.style.display = a > 0f ? DisplayStyle.Flex : DisplayStyle.None;
+            }
             ShowWeather(sky.Kind);
             Place();
+        }
+
+        /// <summary>How many clouds show under a sky <paramref name="coverage"/> covered (0 clear .. 1 full); the
+        /// fraction is the next cloud fading in.</summary>
+        public static float CloudsShowing(MapCloudsDef def, float coverage) =>
+            Mathf.Lerp(Mathf.Min(def.MinCount, def.Count), def.Count, Mathf.Clamp01(coverage));
+
+        /// <summary>Lays out the region's clouds from the world seed: each on its own row band so they stay apart,
+        /// spread along the map, with its own size, shape and pace. The first ones are the ones a clear sky keeps.</summary>
+        private void BuildClouds(int seed, string regionId)
+        {
+            cloudSeed = seed;
+            cloudRegion = regionId;
+            clouds.Clear();
+            cloudList.Clear();
+            int n = Mathf.Clamp(cloudDef.Count, 0, MapCloudsDef.MaxCount);
+            if (n == 0 || cloudArt.width <= 0f || cloudArt.height <= 0f) return;
+
+            int h = seed;
+            foreach (char ch in regionId ?? "") h = unchecked(h * 31 + ch);
+            var rng = new System.Random(unchecked(h * 486187739 + 2475));
+            var rows = new int[n];
+            for (int i = 0; i < n; i++) rows[i] = i;
+            for (int i = n - 1; i > 0; i--)
+            {
+                int j = rng.Next(i + 1);
+                (rows[i], rows[j]) = (rows[j], rows[i]);
+            }
+
+            float side = Mathf.Min(cloudArt.width, cloudArt.height);
+            float shadow = side * cloudDef.ShadowOffset;
+            Color body = Palette.Scene.MapMist, under = Palette.Scene.MapCloudShadow;
+            body.a = Mathf.Clamp01(cloudDef.Opacity);
+            under.a = Mathf.Clamp01(cloudDef.ShadowOpacity);
+            float start = (float)rng.NextDouble();
+            for (int i = 0; i < n; i++)
+            {
+                float w = side * Mathf.Lerp(cloudDef.MinSize, cloudDef.MaxSize, (float)rng.NextDouble());
+                float ht = w * PuffAspect;
+                var tex = Puff(rng.Next(PuffShapes));
+                var c = new Cloud
+                {
+                    Element = Layer("worldmap-cloud", clouds),
+                    Width = w,
+                    Start = Mathf.Repeat(start + i * 0.618034f, 1f),
+                    Y = (rows[i] + (float)rng.NextDouble()) / n * Mathf.Max(0f, cloudArt.height - ht),
+                    Laps = CloudLaps - 1 + rng.Next(3),
+                };
+                c.Element.usageHints = UsageHints.DynamicTransform;
+                c.Element.style.left = 0;
+                c.Element.style.top = Length.Percent(c.Y / cloudArt.height * 100f);
+                c.Element.style.width = Length.Percent(w / cloudArt.width * 100f);
+                c.Element.style.height = Length.Percent(ht / cloudArt.height * 100f);
+
+                var s = Layer("worldmap-cloud-shadow", c.Element, fill: true);
+                s.style.backgroundImage = tex;
+                s.style.unityBackgroundImageTintColor = under;
+                s.style.translate = new Translate(Length.Percent(shadow / w * 100f), Length.Percent(shadow / ht * 100f));
+                var b = Layer("worldmap-cloud-body", c.Element, fill: true);
+                b.style.backgroundImage = tex;
+                b.style.unityBackgroundImageTintColor = body;
+                cloudList.Add(c);
+            }
         }
 
         /// <summary>A flat colour as the grade layers leave it: scaled by the brightness, then the tint mixed in.</summary>
@@ -113,15 +209,6 @@ namespace Convergence.App
             var shaded = new Color(c.r * b, c.g * b, c.b * b, c.a);
             var t = new Color(g.TintR, g.TintG, g.TintB, c.a);
             return Color.Lerp(shaded, t, s);
-        }
-
-        /// <summary>UI points per art pixel, from the screen's native-resolution sizing.</summary>
-        public void SetScale(float pointsPerArtPixel)
-        {
-            k = pointsPerArtPixel > 0f ? pointsPerArtPixel : 1f;
-            float tile = CloudTileArt * k;
-            clouds.style.backgroundSize = new BackgroundSize(new Length(tile), new Length(tile));
-            Place();
         }
 
         // --- weather -------------------------------------------------------------------------------------------------
@@ -172,7 +259,7 @@ namespace Convergence.App
             float now = Time.realtimeSinceStartup;
             float dt = lastTime < 0f ? 0f : Mathf.Min(now - lastTime, 0.25f);
             lastTime = now;
-            roll += dt * CloudRollPerSecond;
+            if (cloudDef.DriftSeconds > 0f) roll += dt / cloudDef.DriftSeconds;
             switch (Weather)
             {
                 case WeatherKind.Rain: fallX -= 140f * dt; fallY += 520f * dt; break;
@@ -185,11 +272,13 @@ namespace Convergence.App
 
         private void Place()
         {
-            float tile = CloudTileArt * k;
-            float worldShift = (sky?.CloudOffset ?? 0f) * CloudTileArt * 4f;
-            float x = Mathf.Repeat((worldShift + roll) * k, tile), y = Mathf.Repeat((worldShift + roll) * 0.35f * k, tile);
-            clouds.style.backgroundPositionX = new BackgroundPosition(BackgroundPositionKeyword.Left, new Length(x));
-            clouds.style.backgroundPositionY = new BackgroundPosition(BackgroundPositionKeyword.Top, new Length(y));
+            float offset = sky?.CloudOffset ?? 0f;
+            foreach (var c in cloudList)
+            {
+                float travel = cloudArt.width + c.Width * 1.5f;
+                float lap = Mathf.Repeat(c.Start + offset * c.Laps + roll * c.Laps / CloudLaps, 1f);
+                c.Element.style.translate = new Translate(Length.Percent((lap * travel - c.Width * 1.25f) / c.Width * 100f), 0);
+            }
 
             float ft = fall.userData is float f ? f : 96f;
             fall.style.backgroundPositionX = new BackgroundPosition(BackgroundPositionKeyword.Left, new Length(Mathf.Repeat(fallX, ft)));
@@ -280,6 +369,46 @@ namespace Convergence.App
         }
 
         private static float Smooth(float t) => t * t * (3f - 2f * t);
+
+        /// <summary>A cloud shape's opacity (0..1) at a point of its sprite, <paramref name="u"/> across and
+        /// <paramref name="v"/> down, both in widths (so v runs 0..<see cref="PuffAspect"/>): a few overlapping soft
+        /// lobes along a flat base, their edges broken by the noise field; clear at the sprite's edges.</summary>
+        public static float PuffAlpha(int shape, float u, float v)
+        {
+            var rng = new System.Random(2475 + shape * 101);
+            int lobes = 5 + rng.Next(3);
+            float field = 0f;
+            for (int i = 0; i < lobes; i++)
+            {
+                float cx = 0.26f + 0.48f * (i + (float)rng.NextDouble()) / lobes;
+                float r = 0.12f + 0.09f * (float)rng.NextDouble();
+                float cy = 0.38f - r * 0.5f + 0.05f * (float)rng.NextDouble();
+                float dx = u - cx, dy = (v - cy) * 1.25f;
+                float d = 1f - (dx * dx + dy * dy) / (r * r);
+                if (d > 0f) field += d * d;
+            }
+            float n = CloudDensity((int)(u * CloudTexSize) + shape * 37, (int)(v * CloudTexSize) + shape * 53);
+            return Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.12f, 0.6f, field * (0.6f + 0.8f * n)));
+        }
+
+        private static Texture2D Puff(int shape)
+        {
+            shape = ((shape % PuffShapes) + PuffShapes) % PuffShapes;
+            if (puffs[shape] != null) return puffs[shape];
+            const int w = 128;
+            int h = Mathf.RoundToInt(w * PuffAspect);
+            var t = new Texture2D(w, h, TextureFormat.RGBA32, false)
+            {
+                name = "worldmap-cloud-" + shape, wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.DontSave, filterMode = FilterMode.Bilinear,
+            };
+            var px = new Color32[w * h];
+            for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
+                px[(h - 1 - y) * w + x] = new Color32(255, 255, 255, (byte)Mathf.RoundToInt(PuffAlpha(shape, (x + 0.5f) / w, (y + 0.5f) / w) * 255f));
+            t.SetPixels32(px);
+            t.Apply();
+            return puffs[shape] = t;
+        }
 
         private static Texture2D CloudNoise => cloudNoise != null ? cloudNoise : cloudNoise = NewTex("worldmap-clouds", CloudTexSize, true);
 

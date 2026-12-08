@@ -62,7 +62,7 @@ namespace Convergence.App
             stage.Add(view);
             map = new VisualElement { name = "worldmap-art", pickingMode = PickingMode.Position };
             view.Add(map);
-            sky = new WorldMapSky(stage, App.Settings.ReduceMotion);
+            sky = new WorldMapSky(stage, App.Settings.ReduceMotion, App.Content?.Sky?.MapClouds);
             var whole = new Rect(0, 0, region.Width, region.Height);
             BuildTiles(map, region);
             sky.AddClouds(map, whole);
@@ -129,7 +129,6 @@ namespace Convergence.App
         {
             if (map == null || region == null) return;
             float k = PointsPerArtPixel(map.scaledPixelsPerPoint);
-            sky?.SetScale(k);
             float w = region.Width * k, h = region.Height * k;
             if (Mathf.Approximately(map.resolvedStyle.width, w) && Mathf.Approximately(map.resolvedStyle.height, h)) return;
             map.style.width = w;
