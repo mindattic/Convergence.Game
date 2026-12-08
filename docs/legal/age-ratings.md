@@ -4,6 +4,8 @@
 >
 > **Amended 2026-11-29 (GG-T2254):** the game is Convergence: Fall of Somnolith (GG-T2195); the codename GridGame is retired.
 
+> **Amended 2026-12-08 (GG-T2449):** the Summon slice (banners, x10 pulls, Summon Tickets, the starter pack) and the spending controls (age band, monthly limit, parental gate) are now covered below, and the Apple section follows Apple's 2025 age-rating form. The owner still has to walk that form in App Store Connect and confirm the recorded answers.
+
 > **DRAFT for the owner's review (GG-T472, 2026-11-20; refreshed GG-T1540, 2026-11-27).** Suggested answers for Google Play's IARC questionnaire
 > (Play Console > App content > Content ratings) and Apple's age-rating questions (App Store Connect > App
 > Information > Age Rating). They describe the game as built at the commit that adds this file; re-check after any
@@ -22,7 +24,8 @@
 - **Gambling:** no real-money gambling and no simulated casino games. **But see randomised paid items below.**
 - **User interaction:** none: no chat, no user-generated content shared with others, no online play. The optional cloud save (Google Play Games, iCloud) and the copyable Transfer save code move only the player's own save; no other player sees it.
 - **Location sharing / personal info:** none.
-- **Digital purchases:** yes, Mana Shards (consumable in-app purchases, US$1 to US$25).
+- **Digital purchases:** yes: Mana Shards (consumable in-app purchases, US$1 to US$25) and the one-time Starter pack (300 Shards, 5 Summon Tickets, a profile frame; `StoreCatalog` `starter_pack`, limit one per account).
+- **Spending controls:** the game asks an age band (Under 13, 13 to 17, 18 or older) before the first purchase and applies a monthly spending limit (default US$20 for under-13s, US$50 for 13 to 17, none for adults; the player can change it in Settings > Spending limit). Under-13s also meet a parental gate before each purchase (`AccountWallet` `SpendLimits`, `DiamondStoreScreen` `SpendGate`).
 - **Ads:** none.
 
 ## Google Play (IARC) answers
@@ -38,48 +41,47 @@
 | Crude humour | No |
 | Gambling: real money | No |
 | Gambling: simulated | No |
-| **Randomised items purchasable with real money or in-game currency bought with real money (loot boxes)** | **Yes**: the Shard summon (100 Mana Shards) brings a random hero; a lucky craft (50 Shards) raises a random Masterwork chance. Shards can be bought with real money (and also earned / exchanged for gold). The odds of both are shown in-game before purchase (see below). |
+| **Randomised items purchasable with real money or in-game currency bought with real money (loot boxes)** | **Yes**: banner summons (`Meta/Gacha.cs`) bring a random hero from the Standard banner or a featured banner (a featured banner answers `FeaturedShare` 0.5 of its pulls with its featured heroes, the rest as a Standard pull). One pull costs 100 Mana Shards or 1 Summon Ticket; a x10 pull is ten of those at once. Summon Tickets are earned in play (spare-Echo fragments, wins, the first Summon Circle visit) and also bought: the Starter pack sells 5 with 300 Shards. A lucky craft (50 Shards) raises a random Masterwork chance. Shards can be bought with real money (and also earned / exchanged for gold). Odds are shown before every purchase (see below), and paid pulls are refused in blocked countries (`Meta/LootBoxPolicy.cs`: Belgium and the Netherlands by default). |
 | Users interact / exchange content | No (cloud save and the Transfer save code are the player's own data) |
 | Shares location | No |
 | Digital purchases | Yes |
 | Unrestricted internet | No |
 
 Expected outcome: roughly **PEGI 7 / ESRB Everyone 10+ / USK 6**, with the "In-Game Purchases (Includes Random
-Items)" descriptor because of the summon.
+Items)" descriptor because of the summon. **Australia:** IARC rates games with paid random items **M** there (from 22 September 2024), so expect M in the Australian result whatever the other bands; this is the loot-box rule, not a content issue, and it is accepted.
 
 ## Apple App Store answers
 
-| Item | Answer |
+Apple replaced the age-rating form in 2025: the bands are now **4+, 9+, 13+, 16+ and 18+**, and it adds questions on
+in-app controls, capabilities and age assurance. These answers follow the new form's sections. **[Owner: re-walk the form in App Store Connect > App Information > Age Rating, check each answer below against the live wording, and note any difference here. Keep the expected 9+ only if the form still gives it.]**
+
+| Section / item | Answer |
 |---|---|
-| Cartoon or Fantasy Violence | **Frequent/Intense** (combat is the core loop, and Apple's scale counts frequency; this answer still rates 9+) |
-| Realistic Violence | None |
-| Prolonged Graphic or Sadistic Realistic Violence | None |
-| Profanity or Crude Humor | None |
-| Mature/Suggestive Themes | None |
-| Horror/Fear Themes | Infrequent/Mild |
-| Medical/Treatment Information | None |
-| Alcohol, Tobacco, or Drug Use or References | None [confirm] |
-| Simulated Gambling | None |
-| Sexual Content or Nudity | None |
-| Graphic Sexual Content and Nudity | None |
-| Contests | None |
-| Unrestricted Web Access | No |
-| User-Generated Content / messaging | No |
-| In-App Controls (parental) | Not applicable |
-| Loot boxes (the newer age-rating form asks about them) | Yes |
+| **In-App Controls: Parental Controls** | **Yes**: the game has a parental gate before every purchase for under-13s and a per-month spending limit (Settings > Spending limit) set from the age band asked before the first purchase. |
+| **In-App Controls: Age Assurance** | **No** verified age assurance: the age band is self-declared, with no ID or facial check. [Confirm against the form's wording.] |
+| **Capabilities: Unrestricted Web Access** | No |
+| **Capabilities: User-Generated Content / Messaging and Chat** | No (cloud save and the Transfer save code are the player's own data) |
+| **Capabilities: Advertising** | No (no ads) |
+| Mature Themes: Profanity or Crude Humor | None |
+| Mature Themes: Horror/Fear Themes | Infrequent/Mild |
+| Mature Themes: Alcohol, Tobacco, or Drug Use or References | None [confirm] |
+| Medical or Wellness: Medical/Treatment Information, Health or Wellness Topics | None |
+| Sexuality or Nudity: Mature/Suggestive Themes, Sexual Content or Nudity, Graphic Sexual Content and Nudity | None |
+| Violence: Cartoon or Fantasy Violence | **Frequent/Intense** (combat is the core loop, and Apple's scale counts frequency; this answer still rates 9+) |
+| Violence: Realistic Violence, Prolonged Graphic or Sadistic Realistic Violence, Guns or Other Weapons | None (stylised swords and spells only) |
+| Chance-Based Activities: Loot Boxes | **Yes**: banner summons (Standard and featured, x1 and x10) priced in Shards or Summon Tickets, with Tickets also sold in the Starter pack; odds shown on the Summon screen, in the Rates list and in every pull confirm; blocked in Belgium and the Netherlands. |
+| Chance-Based Activities: Simulated Gambling, Contests, Gambling | None |
 
 Expected outcome: **9+** (cartoon/fantasy violence). The loot-box answer adds a notice but doesn't by itself raise
-the age band.
-
+the age band; the parental-controls answer does not change the band. If the live form puts frequent fantasy violence
+or loot boxes in 13+, record that here and update the target audience below.
 ## Odds disclosure (done, GG-T503)
 
 Both stores require games that sell randomised items for real money, or for currency bought with real money, to
 **disclose the odds before purchase** (App Store Review Guideline 3.1.1; Google Play Payments policy, "Loot boxes").
 The game now shows them, computed by the same code that makes the roll (BIBLE §25.18.1):
 
-- **Shard summon:** one hero from the wanderer pool (the unowned heroes with no other way in), each **equally
-  likely**. The Summon Circle shows "Each of these N heroes: 1 in N (x%)" next to the Draw button, an **Odds** button
-  opens the full list of heroes with each one's chance, and the purchase confirm repeats the odds.
+- **Banner summons:** the Standard banner draws one hero from the wanderer pool, each **equally likely**; a featured banner answers its featured share (`FeaturedShare`, 0.5) with its featured heroes and the rest as a Standard pull. The Summon screen (`App/Screens/Summon/SummonScreen.cs`) shows the odds line under the banner, a **Rates** list gives every hero's chance, and the purchase confirm (for one pull or ten, in Shards or Summon Tickets) repeats the odds. A Summon Ticket is one pull on a banner that accepts them; Tickets bought in the Starter pack carry the same odds.
 - **Lucky craft:** the Blacksmith's lucky-craft window shows the Masterwork chance without and with the Shards (base
   chance + `Crafting.LuckyChanceBonus` 40 points, capped at `Crafting.LuckyMaxChance` 75%), and the purchase confirm
   repeats both percentages.
