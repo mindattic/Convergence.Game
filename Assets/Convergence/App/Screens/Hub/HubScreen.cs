@@ -27,6 +27,7 @@ namespace Convergence.App
             var bg = Ui.El("fill", root);
             LivingBackdrop.Show(bg, ThemeFor(c, s), 2);
             bg.style.unityBackgroundImageTintColor = Palette.Backdrop.Hub; // the hub pages' tint: gold and captions on the backdrop keep 4.5:1 (GG-T2085)
+            CosmeticLooks.DressBackdrop(bg, Palette.Backdrop.Hub);
 
             var frame = Ui.El("fill col", root);
             var col = Ui.El("col grow", frame);

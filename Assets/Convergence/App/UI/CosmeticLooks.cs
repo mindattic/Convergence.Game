@@ -64,6 +64,69 @@ namespace Convergence.App
             return string.Join(" · ", parts);
         }
 
+        /// <summary>The USS class of a hub backdrop cosmetic's layer.</summary>
+        public const string BackdropClass = "cosmetic-backdrop";
+
+        private static bool backdropDrawn;
+        private static string drawnBackdrop;
+        private static readonly Dictionary<string, Texture2D> backdrops = new Dictionary<string, Texture2D>();
+
+        /// <summary>Covers the hub's backdrop art in <paramref name="bg"/> with the equipped Backdrop cosmetic, if one is
+        /// owned and equipped: its gradient, with its texture over it, tinted <paramref name="tint"/> like the art. When the
+        /// equipped backdrop differs from the one last drawn, the new look cross-fades in over the old one (the art when
+        /// either is none) over <see cref="Timing.Dramatic"/>; Reduce motion swaps at once.</summary>
+        public static void DressBackdrop(VisualElement bg, Color tint)
+        {
+            if (bg == null) return;
+            var now = Equipped(CosmeticKind.Backdrop);
+            if (now?.Gradient == null) now = null;
+            var was = backdropDrawn && drawnBackdrop != now?.Id ? Of(drawnBackdrop) : null;
+            bool fade = backdropDrawn && drawnBackdrop != now?.Id && GameApp.I?.Settings?.ReduceMotion != true;
+            backdropDrawn = true;
+            drawnBackdrop = now?.Id;
+            if (now == null && (!fade || was?.Gradient == null)) return;
+            bg.AddToClassList(LivingBackdrop.RootClass);
+            var under = fade && was?.Gradient != null ? BackdropLayer(bg, was, tint) : null;
+            var over = now != null ? BackdropLayer(bg, now, tint) : null;
+            if (!fade) return;
+            var fading = over ?? under;
+            float from = over != null ? 0f : 1f, to = 1f - from, start = -1f;
+            fading.style.opacity = from;
+            IVisualElementScheduledItem step = null;
+            step = fading.schedule.Execute(() =>
+            {
+                if (start < 0f) start = Tween.Clock;
+                float k = Mathf.Clamp01((Tween.Clock - start) / Timing.Dramatic);
+                fading.style.opacity = Mathf.Lerp(from, to, Mathf.SmoothStep(0f, 1f, k));
+                if (k < 1f) return;
+                step?.Pause();
+                if (over != null) under?.RemoveFromHierarchy();
+                else fading.RemoveFromHierarchy();
+            }).Every(33);
+        }
+
+        private static VisualElement BackdropLayer(VisualElement bg, CosmeticDef c, Color tint)
+        {
+            var theme = new WindowThemeDef { Gradient = c.Gradient, Texture = c.Texture };
+            if (!backdrops.TryGetValue(c.Id, out var tex) || tex == null)
+            {
+                tex = WindowThemes.NewTexture(128, 256, "cosmetic-backdrop");
+                WindowThemes.Paint(tex, theme);
+                backdrops[c.Id] = tex;
+            }
+            var layer = new VisualElement { name = BackdropClass + "-" + c.Id, pickingMode = PickingMode.Ignore };
+            layer.AddToClassList(BackdropClass);
+            layer.style.position = Position.Absolute;
+            layer.style.left = layer.style.top = layer.style.right = layer.style.bottom = Space.S0;
+            layer.style.backgroundImage = new StyleBackground(tex);
+            layer.style.unityBackgroundImageTintColor = tint;
+            WindowThemes.DressWith(layer, theme);
+            var grain = layer.Q(className: WindowThemes.OverlayClass);
+            if (grain != null) grain.style.unityBackgroundImageTintColor = new Color(tint.r, tint.g, tint.b, grain.style.unityBackgroundImageTintColor.value.a);
+            bg.Add(layer);
+            return layer;
+        }
+
         /// <summary>Draws the equipped frame cosmetic on <paramref name="frame"/> (a .unit-frame or .thumb), if one is equipped.</summary>
         public static void DressEquippedFrame(VisualElement frame) => DressFrame(frame, Equipped(CosmeticKind.Frame));
 
