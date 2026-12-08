@@ -116,6 +116,25 @@ an event with its own cue), PlayerControlEvent (input reopens), TileConflictEven
 Battle input: press `ui.click`, drag start `battle.pickup`, path steps `battle.move` / `battle.dash`, preview
 `battle.slide`, out of time `ui.error`, select `ui.select`, confirm `ui.confirm`, cancel `ui.cancel`.
 
+## Caravan travel bed (GG-T2470)
+
+Two cues that do not go through `Audio.Sfx`. Both are on the SFX bus: the SFX volume setting, the master volume, the
+mute-when-unfocused setting and the cut-in / dialogue duck all apply.
+
+| Cue | File | Format | Wants | Plays on |
+|---|---|---|---|---|
+| `camp.travel` | `Assets/Convergence/Resources/Audio/Sfx/camp-travel-00.ogg` | OGG, mono, 44.1 kHz, a **seamless loop** (no fade at either end), a few seconds or longer | horse and cattle hooves at a walk, rolling wheels, the odd creak; quiet, it sits under the music | `Audio.TravelLoop(bool)`: loops on its own source behind the Camp hub while the caravan is on the road (`TravelRules.OnTheRoad`) and the hub is the shown screen. Fades in and out over `Audio.TravelFadeSeconds`; level `Audio.TravelLevel` (0.35) |
+| `camp.bump` | `Assets/Convergence/Resources/Audio/Sfx/camp-bump-00.ogg` | OGG, mono, 44.1 kHz, one-shot, under half a second | a wheel dropping off a stone: a short soft thump with a little wood creak | `Audio.TravelBump()`: one shot at the moment the scrolling backdrop jolts (GG-T2469), only while the travel bed is on; level `Audio.BumpLevel` (0.5) |
+
+**Both are placeholders today: neither file exists.** Until a file is there, `Audio` plays a stand-in it synthesizes
+at runtime with `AudioClip.Create` (`Audio.TravelPlaceholder`): for the bed a 4.8 s loop of three animals walking out
+of step, a low wheel rumble and one creak, built from seeded noise and parts that repeat exactly over the loop so the
+loop point is clean; for the bump a falling thump, a settle knock, a gravel scuff and a short creak. Drop the real
+file at the path above and it plays instead, with no code change; then delete the matching maker in
+`Audio.TravelPlaceholder`. `Convergence.Studio/tools/make_sfx.py` fades each cue's tail, so the loop needs its own
+seamless export there. `tools/check_assets.py` asks for files only for literal `Sfx("...")` calls, so it does not ask
+for these two.
+
 ## Camp, menus and meta
 
 | Event | Cue | Wants (GG-T464) |
