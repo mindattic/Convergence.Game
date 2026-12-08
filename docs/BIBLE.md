@@ -5604,9 +5604,24 @@ road plates slide steadily left behind the hub, far plates slower than near ones
 living backdrop (the staged sky of GG-T576) exactly as before; a theme with road plates shows them in its place.
 
 Now and then, at a random moment 6 to 14 seconds after the last and never on a beat, the moving road takes a small
-quick jolt, like a wheel running over a rock: up about 0.4% of the screen's height over 70 ms, then back down over
-250 ms with one small dip past level. The nearest plate takes the whole jolt, the farthest 40% of it. Nothing jolts
-while the plates hold still. `ScrollingBackdrop.Bumped` is raised as each jolt starts, for the travel sound to follow.
+quick jolt, like a wheel running over a rock: up about 1.2% of the screen's height over 70 ms, then back down over
+250 ms with one small dip past level (**amended 2026-12-08, GG-T2473**: was 0.4%, which the owner could barely see).
+The nearest plate takes the whole jolt, the farthest 60% of it; a theme with one plate takes the whole jolt. Nothing
+jolts while the plates hold still. `ScrollingBackdrop.Bumped` is raised as each jolt starts, for the travel sound to
+follow.
+
+Tint (GG-T2473). Over road plates the hub washes its backdrop with `Palette.Backdrop.Road`, lighter than the
+`Palette.Backdrop.Hub` every other hub backdrop keeps, so the painted land reads as land.
+
+**One corner rule for actor tiles and their outlines (GG-T2474, owner 2026-12-08: "make sure the actor tiles match the
+selection outline, so they are mathematically perfect and scalable").** An actor tile's corner is a fixed share of its
+side (`Radius.Card`: 16 on 150, the `.thumb` frame), so the tile is the same shape at any size. Anything drawn around
+or inside a tile (selection outline, turn and approach rings, team keyline, glow, HP ring) takes its corner from
+`Radius.Offset(tile corner, gap)`: the tile's corner plus the distance it runs outside the tile, or minus the distance
+inside. The two curves then share a centre and the gap between them is equal all the way round; no outline carries a
+corner radius of its own. This holds for the battle unit card and its keyline, rings and glow, the board's approach,
+selection and active-hero cues, the timeline diamonds' selection rings, and the hub party strip, whose HP ring is a
+rounded square around the thumbnail (it was a circle), filling clockwise from the top centre.
 
 Art contract. One plate is one image, 4096x2048 pixels (2:1), whose left and right edges match so it tiles side by
 side; top and bottom need not. It is drawn at the full screen height, so every screen from 9:23 to 3:4 sees a window
