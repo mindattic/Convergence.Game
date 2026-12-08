@@ -74,7 +74,20 @@ namespace Convergence.EditorTools
                 }
                 PlayerSettings.SetPlatformIcons(android, kind, icons);
             }
-            Debug.Log("[Build] app icon applied (GG-T486)");
+
+            // GG-T1533: iOS (App, Spotlight, Settings, Notification, Marketing) gets the alpha-free copies from
+            // tools/make_ios_icons.py, since the App Store rejects an icon with alpha; a size without its own file
+            // takes the 1024.
+            var ios = UnityEditor.Build.NamedBuildTarget.iOS;
+            foreach (var kind in PlayerSettings.GetSupportedIconKinds(ios))
+            {
+                var icons = PlayerSettings.GetPlatformIcons(ios, kind);
+                foreach (var icon in icons)
+                    icon.SetTexture(AssetDatabase.LoadAssetAtPath<Texture2D>($"{AppIconFolder}app-icon-ios-{icon.width}-00.png")
+                        ?? Load("app-icon-ios-1024-00"));
+                PlayerSettings.SetPlatformIcons(ios, kind, icons);
+            }
+            Debug.Log("[Build] app icon applied (GG-T486, GG-T1533)");
         }
 
         private static bool CommandLine(string flag) => System.Array.IndexOf(System.Environment.GetCommandLineArgs(), flag) >= 0;
@@ -342,6 +355,30 @@ namespace Convergence.EditorTools
         /// <summary>Minimum iOS (GG-T724, BIBLE 26.3: iPhone 13 / A15 and newer flagships).</summary>
         public const string IosMinimumVersion = "17.0";
 
+        /// <summary>Width of the iOS launch screen logo as a percent of the screen's width (GG-T1533).</summary>
+        public const float IosLaunchLogoFillPct = 50f;
+
+        /// <summary>GG-T1533: the iOS launch screen matches the Android 12 splash (GG-T1519): the logo
+        /// (app-icon-adaptive-fore-432-00.png) centred on the boot colour (PlayerSettings.SplashScreen.backgroundColor,
+        /// #1F1F20) instead of Unity's default. The background colour and fill percent are only settable through the
+        /// serialized PlayerSettings.</summary>
+        private static void ApplyIosLaunchScreen()
+        {
+            var logo = AssetDatabase.LoadAssetAtPath<Texture2D>(SplashIconSource);
+            if (logo == null) Debug.LogWarning("[Build] iOS launch screen: missing " + SplashIconSource);
+            PlayerSettings.iOS.SetiPhoneLaunchScreenType(iOSLaunchScreenType.ImageAndBackgroundRelative);
+            PlayerSettings.iOS.SetLaunchScreenImage(logo, iOSLaunchScreenImageType.iPhonePortraitImage);
+            var so = new SerializedObject(Unsupported.GetSerializedAssetInterfaceSingleton("PlayerSettings"));
+            var color = so.FindProperty("iOSLaunchScreenBackgroundColor");
+            var fill = so.FindProperty("iOSLaunchScreenFillPct");
+            if (color == null || fill == null)
+                throw new UnityEditor.Build.BuildFailedException("[Build] iOS: can't set the launch screen (iOSLaunchScreenBackgroundColor or iOSLaunchScreenFillPct not found)");
+            color.colorValue = PlayerSettings.SplashScreen.backgroundColor;
+            fill.floatValue = IosLaunchLogoFillPct;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            Debug.Log($"[Build] iOS launch screen: logo at {IosLaunchLogoFillPct}% on #{ColorUtility.ToHtmlStringRGB(PlayerSettings.SplashScreen.backgroundColor)}");
+        }
+
         /// <summary>
         /// GG-T479: exports the iOS player as an Xcode project folder (Build/iOS, Unity-iPhone.xcodeproj). Windows can
         /// export it; only Xcode on a Mac compiles, signs, archives and uploads it (docs/RELEASE_BUILD.md, "iOS").
@@ -368,6 +405,7 @@ namespace Convergence.EditorTools
             PlayerSettings.iOS.deferSystemGesturesMode = UnityEngine.iOS.SystemGestureDeferMode.BottomEdge;
             PlayerSettings.iOS.hideHomeButton = false;
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
+            ApplyIosLaunchScreen();
 
             string oldBuild = PlayerSettings.iOS.buildNumber;
             string oldTeam = PlayerSettings.iOS.appleDeveloperTeamID;

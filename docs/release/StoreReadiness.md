@@ -9,7 +9,7 @@ Status: **done** (in the repo, verified by reading it), **partial** (started, a 
 (nothing yet), **owner** (only the owner can do it: an account, a console, a device or a decision). Every row that is
 not done names its ticket; "Re-check after" names the sibling slice of GG-T1256 that can change the answer.
 
-Today: 52 rows, 12 missing, 19 partial, 11 owner, 10 done.
+Today: 52 rows, 6 missing, 21 partial, 11 owner, 14 done.
 
 ## Android (Google Play)
 
@@ -49,8 +49,8 @@ Today: 52 rows, 12 missing, 19 partial, 11 owner, 10 done.
 | I8 | TestFlight | **owner** | No build uploaded yet | GG-T1538 | - |
 | I9 | Privacy manifest (PrivacyInfo.xcprivacy) | **done** | `Assets/Convergence/Plugins/iOS/PrivacyInfo.xcprivacy` (GG-T1532): no tracking, no tracking domains, Purchase history and Other diagnostic data (not linked, no tracking) as in `docs/legal/app-privacy-labels.md`, and the required-reason APIs the game's own code reaches (file timestamps C617.1, UserDefaults CA92.1, system boot time 35F9.1, disk space E174.1); `Editor/IosPrivacyCompliance` puts it in the app target, Unity merges it into UnityFramework's; Unity IAP and Services Core ship their own. Unchecked until the first export is processed on a Mac (I14) | GG-T1532 | GG-T1289 |
 | I10 | Export compliance (ITSAppUsesNonExemptEncryption) | **done** | `Editor/IosPrivacyCompliance` writes `ITSAppUsesNonExemptEncryption = false` into the exported Info.plist (GG-T1532): the game's only cryptography is SHA-256 hashing (`Meta/SaveTransfer`, `Meta/AccountWallet`) and the OS's HTTPS, both exempt, so App Store Connect stops asking per upload | GG-T1532 | - |
-| I11 | App icon without alpha | **missing** | `Assets/Convergence/AppIcon/app-icon-00.png` is 1024x1024 RGBA and is the default icon for iOS (`ApplyAppIcons`); the App Store rejects a marketing icon with alpha | GG-T1533 | - |
-| I12 | Launch screen | **missing** | `ProjectSettings.asset` `iOSLaunchScreenType: 0` (Unity's default); nothing set from `BuildIOS` | GG-T1533 | - |
+| I11 | App icon without alpha | **done** | `tools/make_ios_icons.py` flattens the RGBA master onto its background into RGB `Assets/Convergence/AppIcon/app-icon-ios-SIZE-00.png` (20 to 1024); `ApplyAppIcons` assigns them to every iOS icon kind (GG-T1533) | - | - |
+| I12 | Launch screen | **done** | `BuildIOS` (`ApplyIosLaunchScreen`) sets the image-and-background launch screen: the adaptive foreground logo at 50% width on #1F1F20, as on Android (GG-T1533) | - | - |
 | I13 | Review guidelines, incl. loot-box odds | **partial** | Odds shown before purchase for the Diamond summon (`Meta/DiamondSummon.cs` `Odds`, GG-T503 closed); banner pulls, the Rates list and every pull confirm repeat them (`SummonScreen.cs`); the full walk is [ReviewCompliance](ReviewCompliance.md) (GG-T1534), whose gaps are GG-T2446 (hidden Developer section), GG-T2447 (unsold products registered), GG-T2448, GG-T2449 | GG-T2446, GG-T2447, GG-T2448, GG-T2449 | GG-T1289 |
 | I14 | Xcode project compiles, archives, passes processing | **owner** | `BuildIOS` exports `Build/iOS` from Windows; nothing has compiled it on a Mac yet | GG-T479, GG-T1128 | - |
 | I15 | App Store submission | **owner** | Privacy, age rating, accessibility labels, screenshots, review notes | GG-T1539 | - |
@@ -69,7 +69,7 @@ Today: 52 rows, 12 missing, 19 partial, 11 owner, 10 done.
 | S7 | Accessibility | **partial** | Settings > Accessibility in `App/Screens/Settings/SettingsScreen.cs` (Text size GG-T495, colorblind palette, reduce motion); no Accessibility Nutrition Labels answers | GG-T1553, GG-T1539 | - |
 | S8 | Performance, battery and thermal on target and low-end devices | **partial** | No idle frame-rate drop (no `OnDemandRendering`), no thermal response (`com.unity.modules.adaptiveperformance` is in the manifest but unused), no on-device profile recorded | GG-T481, GG-T1202, GG-T1547, GG-T1548, GG-T1123 | - |
 | S9 | App size | **done** | GG-T2434: the game's data is an install-time asset pack (Unity split application binary); base module 46 MB of Play's 200 MB, total download 197 MB; `tools/release.ps1` fails a base module over 190 MB | GG-T2434 | GG-T1289 |
-| S10 | Icons and splash per platform | **partial** | Android icons done (A17); Android 12 splash (A16), iOS icon (I11) and launch screen (I12) open | GG-T1519, GG-T1533 | - |
+| S10 | Icons and splash per platform | **partial** | Android icons done (A17); iOS icon (I11) and launch screen (I12) done; Android 12 splash (A16) open | GG-T1519 | - |
 | S11 | Offline behaviour and interruptions | **partial** | The game plays offline; boot, Shard Store, cloud-save offer/Restore and Play Games sign-in are not audited with no network or a captive portal | GG-T1549 | GG-T1258 |
 | S12 | Versioning | **partial** | `version.txt` = `1` becomes `bundleVersion`; build numbers are the commit count (`ConvergenceBuild.AndroidVersionCode`, iOS `buildNumber`); no semantic version or release notes | GG-T1512 | - |
 | S13 | Release pipeline | **partial** | `tools/build.ps1` builds each platform; no one-command release with gates and no scripted upload | GG-T1513, GG-T1514 | - |

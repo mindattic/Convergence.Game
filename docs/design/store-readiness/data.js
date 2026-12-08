@@ -326,19 +326,21 @@ window.StoreReadiness = {
       "id": "I9",
       "area": "iOS",
       "item": "Privacy manifest (PrivacyInfo.xcprivacy)",
-      "status": "missing",
-      "evidence": "No `.xcprivacy` under `Assets/`; Unity's engine manifest does not cover the game's code or `GGICloud.mm`",
+      "status": "done",
+      "evidence": "`Assets/Convergence/Plugins/iOS/PrivacyInfo.xcprivacy` (GG-T1532): no tracking, no tracking domains, Purchase history and Other diagnostic data (not linked, no tracking) as in `docs/legal/app-privacy-labels.md`, and the required-reason APIs the game's own code reaches (file timestamps C617.1, UserDefaults CA92.1, system boot time 35F9.1, disk space E174.1); `Editor/IosPrivacyCompliance` puts it in the app target, Unity merges it into UnityFramework's; Unity IAP and Services Core ship their own. Unchecked until the first export is processed on a Mac (I14)",
       "gaps": [
         "GG-T1532"
       ],
-      "recheck": []
+      "recheck": [
+        "GG-T1289"
+      ]
     },
     {
       "id": "I10",
       "area": "iOS",
       "item": "Export compliance (ITSAppUsesNonExemptEncryption)",
-      "status": "missing",
-      "evidence": "Not set in the exported Info.plist, so App Store Connect asks on every upload",
+      "status": "done",
+      "evidence": "`Editor/IosPrivacyCompliance` writes `ITSAppUsesNonExemptEncryption = false` into the exported Info.plist (GG-T1532): the game's only cryptography is SHA-256 hashing (`Meta/SaveTransfer`, `Meta/AccountWallet`) and the OS's HTTPS, both exempt, so App Store Connect stops asking per upload",
       "gaps": [
         "GG-T1532"
       ],
@@ -348,22 +350,18 @@ window.StoreReadiness = {
       "id": "I11",
       "area": "iOS",
       "item": "App icon without alpha",
-      "status": "missing",
-      "evidence": "`Assets/Convergence/AppIcon/app-icon-00.png` is 1024x1024 RGBA and is the default icon for iOS (`ApplyAppIcons`); the App Store rejects a marketing icon with alpha",
-      "gaps": [
-        "GG-T1533"
-      ],
+      "status": "done",
+      "evidence": "`tools/make_ios_icons.py` flattens the RGBA master onto its background into RGB `Assets/Convergence/AppIcon/app-icon-ios-SIZE-00.png` (20 to 1024); `ApplyAppIcons` assigns them to every iOS icon kind (GG-T1533)",
+      "gaps": [],
       "recheck": []
     },
     {
       "id": "I12",
       "area": "iOS",
       "item": "Launch screen",
-      "status": "missing",
-      "evidence": "`ProjectSettings.asset` `iOSLaunchScreenType: 0` (Unity's default); nothing set from `BuildIOS`",
-      "gaps": [
-        "GG-T1533"
-      ],
+      "status": "done",
+      "evidence": "`BuildIOS` (`ApplyIosLaunchScreen`) sets the image-and-background launch screen: the adaptive foreground logo at 50% width on #1F1F20, as on Android (GG-T1533)",
+      "gaps": [],
       "recheck": []
     },
     {
@@ -542,10 +540,9 @@ window.StoreReadiness = {
       "area": "Shared",
       "item": "Icons and splash per platform",
       "status": "partial",
-      "evidence": "Android icons done (A17); Android 12 splash (A16), iOS icon (I11) and launch screen (I12) open",
+      "evidence": "Android icons done (A17); iOS icon (I11) and launch screen (I12) done; Android 12 splash (A16) open",
       "gaps": [
-        "GG-T1519",
-        "GG-T1533"
+        "GG-T1519"
       ],
       "recheck": []
     },
