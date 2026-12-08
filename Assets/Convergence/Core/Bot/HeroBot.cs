@@ -38,6 +38,14 @@ namespace Convergence.Core.Bot
         /// <summary>A/B knob for balance soaks: a TimelineAware bot that still plans the board but ignores the bar.</summary>
         public bool IgnoreBar;
         private bool ReadsBar => TimelineAware && !IgnoreBar;
+        /// <summary>§9.2.2 (GG-T1467): the bot spends the wave's order charge when one of its rules fires (<see cref="PickOrder"/>).
+        /// Off by default, so soaks and balance baselines play as before.</summary>
+        public bool UseOrders;
+        /// <summary>The wave the bot last tried an order in (battle, wave, clock): one try a wave, so a refused Regroup
+        /// (which spends nothing) is not asked for again and again.</summary>
+        private StageDef orderStage;
+        private int orderWave = -1;
+        private long orderClock = -1;
 
         /// <summary>Smart bot: where each hero last moved from, so it never shuttles a hero back and forth (GG-T292).</summary>
         private readonly Dictionary<int, Coord> cameFrom = new Dictionary<int, Coord>();
@@ -100,7 +108,7 @@ namespace Convergence.Core.Bot
         {
             var cmd = Decide(s, false);
             if (cmd is MoveCommand m && s.UnitById(m.HeroId) is Unit mover) cameFrom[m.HeroId] = mover.Pos;
-            lockouts = lockedOut ? lockouts + 1 : cmd is ShieldCommand ? lockouts : 0;
+            lockouts = lockedOut ? lockouts + 1 : cmd is ShieldCommand || cmd is OrderCommand ? lockouts : 0;
             return cmd;
         }
 
@@ -130,7 +138,11 @@ namespace Convergence.Core.Bot
             // A recruitable whose every term is met (GG-T132) is worth more than any swing: talk it round first.
             if (!movesOnly && Recruitment.ReadyTalk(s) is TalkCommand talk) return talk;
             // GG-T311: no hero's action fits the gap — the party has to give the window up.
-            if (BattleEngine.TooLittleTime(s)) return movesOnly ? null : new ShieldCommand();
+            if (BattleEngine.TooLittleTime(s))
+            {
+                if (movesOnly) return null;
+                return (BattleCommand)PickOrder(s, null, 0) ?? new ShieldCommand();
+            }
             var heroes = s.LivingList(Team.Hero);
             bool lone = EnemyPlanner.LoneHero(s);
             var candidates = new List<(BattleCommand cmd, float score)>();
@@ -138,6 +150,7 @@ namespace Convergence.Core.Bot
             var displacement = new List<(int index, float bonus)>();
             bool pincerAvailable = false;
             HashSet<int> realPincers = null; // GG-T1087: candidate indices that land a real pincer (never charged the round save)
+            var pincerFoes = new HashSet<int>(); // GG-T1467: real foes some drag this window pincers (Focus picks among them)
             // GG-T188/GG-T311 (§2.0): picking a hero up starts the clock and the bot drags like a human — its think time,
             // the pickup, then DragSecondsPerTile a tile — so a path longer than the window is cut where the time runs out
             // (forced drop), and a gap too short for pickup + think + one tile offers no drag at all.
@@ -167,7 +180,14 @@ namespace Convergence.Core.Bot
                     if (window > 0f) held = Math.Min(held, window);
                     float score = ScoreMove(s, pv, h);
                     if (ReadsBar) score += MoveTimeValue(s, pv, h, held);
-                    if (HasRealPincer(s, pv)) { pincerAvailable = true; (realPincers ??= new HashSet<int>()).Add(candidates.Count); }
+                    if (HasRealPincer(s, pv))
+                    {
+                        pincerAvailable = true;
+                        (realPincers ??= new HashSet<int>()).Add(candidates.Count);
+                        foreach (var p in pv.Pincers)
+                            foreach (var o in p.Opponents)
+                                if (!o.IsCorpse && !BattleEngine.IsArmored(s, o)) pincerFoes.Add(o.Id);
+                    }
                     float push = lone ? 0f : DisplacementScore(s, pv, h, TimelineAware);
                     if (push > 0f) displacement.Add((candidates.Count, push));
                     candidates.Add((new MoveCommand { HeroId = h.Id, Path = new List<Coord>(pv.StepsTaken), HeldSeconds = held }, score));
@@ -221,6 +241,9 @@ namespace Convergence.Core.Bot
                 foreach (var (index, bonus) in displacement)
                     candidates[index] = (candidates[index].cmd, candidates[index].score + bonus);
 
+            // §9.2.2 (GG-T1467): an order is a free action, so it goes out first and the next ask picks the move or spell.
+            if (!movesOnly && PickOrder(s, pincerFoes, lone ? 0 : maxSteps) is OrderCommand order) return order;
+
             if (TimelineAware && !lone) SaveForPincers(s, candidates, realPincers);
 
             lockedOut = candidates.Count == 0 && !movesOnly;
@@ -243,6 +266,74 @@ namespace Convergence.Core.Bot
             if (!movesOnly && mayGuard && best < BattleConfig.BotGuardBelowScore && (lone || rng.Chance(BattleConfig.BotGuardChance))) return RoundGuard(s);
             if (SkillLevel < 99.9f) return SkillWeightedPick(candidates, best);
             return bestList[rng.Range(0, bestList.Count)];
+        }
+
+        /// <summary>
+        /// §9.2.2 (GG-T1467): the order to issue now, or null. Only with <see cref="UseOrders"/>, one try a wave, and only an
+        /// order <see cref="BattleEngine.LegalOrders"/> lists (so a charge is left). The rules, in order: Rally when a foe acts
+        /// within one hero action and no pincer is ready; Hold when a foe's next blow would down a hero and no pincer (the
+        /// bot's kill) is ready; Focus on the lowest-HP foe this window's pincers trap; Regroup two heroes when, swapped, one
+        /// of them can walk a pincer that no drag this window lands. <paramref name="pincerFoes"/>: the real foes this
+        /// window's drags pincer; <paramref name="maxSteps"/>: the drag that fits the gap (0: no Regroup).
+        /// </summary>
+        private OrderCommand PickOrder(BattleState s, HashSet<int> pincerFoes, int maxSteps)
+        {
+            if (!UseOrders || (s.Stage == orderStage && s.Wave == orderWave && s.Clock >= orderClock)) return null;
+            var legal = BattleEngine.LegalOrders(s);
+            if (legal.Count == 0) return null;
+            bool pincerReady = pincerFoes != null && pincerFoes.Count > 0;
+            OrderCommand pick = null;
+            if (pincerReady)
+            {
+                Unit target = null;
+                foreach (var id in pincerFoes)
+                    if (s.UnitById(id) is Unit f && f.Alive
+                        && (target == null || f.Hp < target.Hp || (f.Hp == target.Hp && f.Id < target.Id))) target = f;
+                if (target != null && target.Id != s.FocusId)
+                    pick = legal.Find(o => o.OrderId == "focus" && o.Targets[0] == target.Id);
+            }
+            else
+            {
+                var foes = s.LivingList(Team.Enemy);
+                if (foes.Exists(f => f.OnBoard && BattleEngine.ActionsUntilTurn(s, f.Id) == 0)) pick = legal.Find(o => o.OrderId == "rally");
+                if (pick == null && foes.Exists(f => WouldDownAHero(s, f))) pick = legal.Find(o => o.OrderId == "hold");
+                if (pick == null && maxSteps > 0) pick = RegroupOrder(s, legal, maxSteps);
+            }
+            if (pick != null) { orderStage = s.Stage; orderWave = s.Wave; orderClock = s.Clock; }
+            return pick;
+        }
+
+        /// <summary>GG-T1467: can foe <paramref name="f"/>'s next blow down a hero it reaches (its expected damage at least the
+        /// hero's HP)?</summary>
+        private static bool WouldDownAHero(BattleState s, Unit f)
+        {
+            if (!f.OnBoard || f.IsCorpse || f.IsNeutral || f.IsImmobile || f.IsRemains || f.IsEgg) return false;
+            foreach (var h in s.LivingList(Team.Hero))
+                if (h.OnBoard && Threatens(s, f, h) && Formulas.ExpectedPhysical(f, h, f.OutgoingDamageMultiplier) >= h.Hp) return true;
+            return false;
+        }
+
+        /// <summary>GG-T1467: the first legal Regroup after which one of the two swapped heroes can walk a pincer
+        /// (<see cref="PincerPlanner.Plan"/> finds a completing walk within <paramref name="maxSteps"/>). Pure: it moves the
+        /// two heroes' <c>Pos</c> to look and puts them back.</summary>
+        private static OrderCommand RegroupOrder(BattleState s, List<OrderCommand> legal, int maxSteps)
+        {
+            int steps = Math.Min(maxSteps, PincerPlanner.MaxSearchSteps);
+            foreach (var o in legal)
+            {
+                if (o.OrderId != "regroup") continue;
+                Unit a = s.UnitById(o.Targets[0]), b = s.UnitById(o.Targets[1]);
+                if (a.IsRooted || b.IsRooted || a.WontBudge || b.WontBudge) continue;
+                Coord pa = a.Pos, pb = b.Pos;
+                a.Pos = pb; b.Pos = pa;
+                try
+                {
+                    if (PincerPlanner.Plan(s, a, steps).Kind == PincerPlanKind.Complete
+                        || PincerPlanner.Plan(s, b, steps).Kind == PincerPlanKind.Complete) return o;
+                }
+                finally { a.Pos = pa; b.Pos = pb; }
+            }
+            return null;
         }
 
         /// <summary>GG-T798: voluntary Guards the bot takes mid-round before it must spend an unmoved hero.</summary>
