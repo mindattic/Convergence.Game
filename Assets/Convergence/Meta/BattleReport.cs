@@ -46,6 +46,8 @@ namespace Convergence.Meta
         public int DustEarned;
         /// <summary>Summon Tickets this battle earned (a first clear, a chapter's end, every fifth win; GG-T1607); 0 for none.</summary>
         public int TicketsEarned;
+        /// <summary>Season pass XP this battle earned (GG-T1462, <see cref="SeasonPass.XpFor"/>); 0 for none or no season.</summary>
+        public int PassXp;
         /// <summary>GG-T1927 (§3.1.0): the party mana pool's points when the battle ended (GG-T676 settles them at the end of
         /// a won stage).</summary>
         public int ManaLeft;

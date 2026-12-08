@@ -24,7 +24,7 @@ namespace Convergence.Meta
 
     public sealed class SaveData
     {
-        public const int CurrentVersion = 31;
+        public const int CurrentVersion = 32;
 
         public int Version = CurrentVersion;
         public string Name = "Lightbearer";
@@ -157,6 +157,8 @@ namespace Convergence.Meta
         /// <summary>GG-T1778: the overworld (<see cref="WorldSave"/>, BIBLE §28.13). Save v26: an older save starts camped at
         /// its furthest cleared stage's node.</summary>
         public WorldSave World = new WorldSave();
+        /// <summary>GG-T1462: the season pass (<see cref="SeasonPass"/>). Save v32: an older save starts with no pass XP.</summary>
+        public PassSave Pass = new PassSave();
         // Settings no longer live in a save slot (GG-T99): they belong to the player profile's settings.json
         // (PlayerProfiles.cs). An older slot's "Settings" block is ignored on load; LegacySaveMigration reads it once.
 

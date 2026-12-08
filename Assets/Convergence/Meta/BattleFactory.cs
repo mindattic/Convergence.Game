@@ -105,7 +105,12 @@ namespace Convergence.Meta
             // Gold paid to a recruitable mid-battle (GG-T132) left the purse at that moment, whatever the outcome.
             if (battle.Results.CoinsSpent > 0) s.Gold = Math.Max(0, s.Gold - battle.Results.CoinsSpent);
             Mercenaries.CountBattle(s); // every contract loses a battle, fought in or not (GG-T233)
-            if (Crucible.IsStage(battle.Stage.Id)) return Crucible.Commit(c, s, battle);
+            if (Crucible.IsStage(battle.Stage.Id))
+            {
+                var run = Crucible.Commit(c, s, battle);
+                run.PassXp = SeasonPass.AfterBattle(c, s, run, DateTime.UtcNow); // GG-T1462
+                return run;
+            }
             var r = battle.Results;
             var rep = new BattleReport
             {
@@ -170,6 +175,7 @@ namespace Convergence.Meta
                 rep.FirstClear = s.ClearedStages.Add(battle.Stage.Id);
                 if (rep.FirstClear && index >= 0) rep.TicketsEarned += SummonTickets.AfterFirstClear(c, s, battle.Stage.Id); // GG-T1422
                 rep.TicketsEarned += SummonTickets.AfterWin(s) + SummonTickets.DailyFirstWin(s, DateTime.UtcNow);
+                rep.PassXp = SeasonPass.AfterBattle(c, s, rep, DateTime.UtcNow); // GG-T1462
                 // GG-T623: a slow, repeatable trickle of Aetherite Dust on every victory, paid out before the Aetherist
                 // joins the caravan just as gold is — it simply has nowhere to refine until then.
                 rep.DustEarned = DustEconomy.DustPerVictory + (rep.FirstClear ? DustEconomy.FirstClearDustBonus : 0);

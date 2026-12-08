@@ -1,0 +1,43 @@
+[
+  {
+    "Id": "s1",
+    "Name": "Season 1: First Light",
+    "ProductId": "season_pass_s1",
+    "PremiumShards": 500,
+    "XpPerWin": 100,
+    "XpFirstClear": 100,
+    "XpPerCrucibleWave": 25,
+    "Tiers": [
+      { "Xp": 400, "Free": { "Gold": 160 }, "Premium": { "Gold": 320 } },
+      { "Xp": 800, "Free": { "Item": "mat_leather", "Count": 3 }, "Premium": { "Tickets": 1 } },
+      { "Xp": 1200, "Free": { "Gold": 180 }, "Premium": { "Gold": 360 } },
+      { "Xp": 1600, "Free": { "Item": "mat_cloth", "Count": 3 }, "Premium": { "Item": "mat_essence_frost", "Count": 5 } },
+      { "Xp": 2000, "Free": { "Tickets": 1 }, "Premium": { "Shards": 30 } },
+      { "Xp": 2400, "Free": { "Item": "mat_wood_plank", "Count": 3 }, "Premium": { "Tickets": 1 } },
+      { "Xp": 2800, "Free": { "Gold": 220 }, "Premium": { "Gold": 440 } },
+      { "Xp": 3200, "Free": { "Item": "mat_arcane_dust", "Count": 3 }, "Premium": { "Item": "mat_essence_spark", "Count": 5 } },
+      { "Xp": 3600, "Free": { "Gold": 240 }, "Premium": { "Gold": 480 } },
+      { "Xp": 4000, "Free": { "Tickets": 1 }, "Premium": { "Cosmetic": "frame_gilt" } },
+      { "Xp": 4400, "Free": { "Gold": 260 }, "Premium": { "Gold": 520 } },
+      { "Xp": 4800, "Free": { "Item": "mat_leather", "Count": 3 }, "Premium": { "Item": "mat_essence_shadow", "Count": 5 } },
+      { "Xp": 5200, "Free": { "Gold": 280 }, "Premium": { "Gold": 560 } },
+      { "Xp": 5600, "Free": { "Item": "mat_cloth", "Count": 3 }, "Premium": { "Tickets": 1 } },
+      { "Xp": 6000, "Free": { "Tickets": 1 }, "Premium": { "Shards": 30 } },
+      { "Xp": 6400, "Free": { "Item": "mat_wood_plank", "Count": 3 }, "Premium": { "Item": "mat_enchanted_feather", "Count": 5 } },
+      { "Xp": 6800, "Free": { "Gold": 320 }, "Premium": { "Gold": 640 } },
+      { "Xp": 7200, "Free": { "Item": "mat_arcane_dust", "Count": 3 }, "Premium": { "Tickets": 1 } },
+      { "Xp": 7600, "Free": { "Gold": 340 }, "Premium": { "Gold": 680 } },
+      { "Xp": 8000, "Free": { "Tickets": 1 }, "Premium": { "Cosmetic": "theme_sunforge" } },
+      { "Xp": 8400, "Free": { "Gold": 360 }, "Premium": { "Gold": 720 } },
+      { "Xp": 8800, "Free": { "Item": "mat_leather", "Count": 3 }, "Premium": { "Tickets": 1 } },
+      { "Xp": 9200, "Free": { "Gold": 380 }, "Premium": { "Gold": 760 } },
+      { "Xp": 9600, "Free": { "Item": "mat_cloth", "Count": 3 }, "Premium": { "Item": "mat_essence_frost", "Count": 5 } },
+      { "Xp": 10000, "Free": { "Tickets": 1 }, "Premium": { "Shards": 30 } },
+      { "Xp": 10400, "Free": { "Item": "mat_wood_plank", "Count": 3 }, "Premium": { "Tickets": 1 } },
+      { "Xp": 10800, "Free": { "Gold": 420 }, "Premium": { "Gold": 840 } },
+      { "Xp": 11200, "Free": { "Item": "mat_arcane_dust", "Count": 3 }, "Premium": { "Item": "mat_essence_spark", "Count": 5 } },
+      { "Xp": 11600, "Free": { "Gold": 440 }, "Premium": { "Gold": 880 } },
+      { "Xp": 12000, "Free": { "Tickets": 1 }, "Premium": { "Cosmetic": "backdrop_marble" } }
+    ]
+  }
+]

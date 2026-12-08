@@ -373,6 +373,11 @@ namespace Convergence.Meta
             // GG-T1917: each hero's Abilities sheet arrangement. An older save's heroes get an empty one (the default tree);
             // any version, a hand-edited one is tidied.
             if (s.Version < 31) s.Version = 31;
+            // GG-T1462: the season pass. An older save has earned no pass XP and claimed nothing.
+            if (s.Version < 32) s.Version = 32;
+            s.Pass ??= new PassSave();
+            s.Pass.ClaimedFree ??= new HashSet<int>();
+            s.Pass.ClaimedPremium ??= new HashSet<int>();
             foreach (var h in s.Roster)
             {
                 if (h == null) continue;

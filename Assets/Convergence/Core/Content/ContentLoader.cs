@@ -60,6 +60,9 @@ namespace Convergence.Core.Content
             var banners = ReadList<BannerDef>(readText, "banners"); // GG-T1418
             AddAll(db.Banners, banners, x => x.Id);
             db.BannerOrder.AddRange(banners);
+            var seasons = ReadList<SeasonDef>(readText, "seasons"); // GG-T1462
+            AddAll(db.Seasons, seasons, x => x.Id);
+            db.SeasonOrder.AddRange(seasons);
             AddAll(db.Enchants, ReadList<EnchantDef>(readText, "enchants"), c => c.Id);
             var armorEnchants = ReadList<ArmorEnchantDef>(readText, "armorenchants");
             AddAll(db.ArmorEnchants, armorEnchants, x => x.Id);
@@ -265,6 +268,7 @@ namespace Convergence.Core.Content
             EncounterCatalog.Validate(db, p);
             MercenaryContent.Validate(db, p);
             BannerContent.Validate(db, p); // GG-T1418
+            SeasonContent.Validate(db, p); // GG-T1462
             WandererContent.ValidateFactions(db, p);
             WorldContent.Validate(db, db.World, p); // GG-T1666
             BattleLibrary.Validate(db, p); // GG-T1709

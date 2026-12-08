@@ -27,6 +27,9 @@ namespace Convergence.Core.Content
         public readonly List<BannerDef> BannerOrder = new List<BannerDef>();
         public readonly Dictionary<string, BannerDef> Banners = new Dictionary<string, BannerDef>(StringComparer.OrdinalIgnoreCase);
         public BannerDef TryBanner(string id) => id != null && Banners.TryGetValue(id, out var b) ? b : null;
+        /// <summary>seasons.json (GG-T1462): the season pass seasons, in file order, and by id.</summary>
+        public readonly List<SeasonDef> SeasonOrder = new List<SeasonDef>();
+        public readonly Dictionary<string, SeasonDef> Seasons = new Dictionary<string, SeasonDef>(StringComparer.OrdinalIgnoreCase);
         public readonly Dictionary<string, EnchantDef> Enchants = new Dictionary<string, EnchantDef>(StringComparer.OrdinalIgnoreCase);
         /// <summary>armorenchants.json (GG-T179): passive-granting armor enchants, in file order, and by id.</summary>
         public readonly List<ArmorEnchantDef> ArmorEnchantOrder = new List<ArmorEnchantDef>();
