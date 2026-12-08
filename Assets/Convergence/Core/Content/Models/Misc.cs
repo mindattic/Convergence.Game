@@ -36,8 +36,12 @@ namespace Convergence.Core.Content
     /// factions.json faction id, or null (the generic one), picked like a Wanderer talk.
     /// Prologue (GG-T2066, docs/STORY_SLICE.md) plays on a prologue onboarding step: <see cref="DialogueTrigger.Id"/> is one of
     /// <see cref="DialogueDef.PrologueSteps"/>, and a Drill step names its drill (1-3) in <see cref="DialogueTrigger.Level"/>.
-    /// A step may have several (its conversation and its barks), played in file order.</summary>
-    public enum DialogueTriggerKind { ThemeStart, StageCleared, Talk, Recruit, LevelReached, StageStart, Wanderer, Trust, Cohesion, Founding, Joined, Prologue }
+    /// A step may have several (its conversation and its barks), played in file order.
+    /// Meeting (GG-T1756, §28.11) starts a hero's side story: played from the location card of <see cref="DialogueTrigger.Node"/>
+    /// on the <see cref="DialogueTrigger.Region"/> map (a region the hero's faction roams) while <see cref="DialogueTrigger.Id"/>,
+    /// the hero class, is not owned; "$hero" is that hero. It offers (StartQuest) the first quest of a chain that ends in
+    /// RewardHero = the hero, and stays at the node until that quest is taken.</summary>
+    public enum DialogueTriggerKind { ThemeStart, StageCleared, Talk, Recruit, LevelReached, StageStart, Wanderer, Trust, Cohesion, Founding, Joined, Prologue, Meeting }
 
     public sealed class DialogueTrigger
     {
@@ -45,8 +49,10 @@ namespace Convergence.Core.Content
         /// <summary>ThemeStart: the theme id. StageCleared: the stage id. Talk: who it's with — a hero class id,
         /// "party" (any party member; speaker class "$with" is them) or "npc:&lt;id&gt;" (a joined Camp NPC).
         /// Trust / Cohesion: the hero class id (Cohesion: the pair's first hero). Joined: a hero class id, a faction id or null.
-        /// Prologue: the onboarding step (<see cref="DialogueDef.PrologueSteps"/>).</summary>
+        /// Prologue: the onboarding step (<see cref="DialogueDef.PrologueSteps"/>). Meeting: the hero class met.</summary>
         public string Id;
+        /// <summary>Meeting only (GG-T1756): the world.json region, and the node of it, where the hero is met.</summary>
+        public string Region, Node;
         /// <summary>Cohesion only: the pair's second hero class id.</summary>
         public string Other;
         /// <summary>LevelReached: the hero level (2+) that fires it. Trust / Cohesion: the bond tier (1-5) that opens it.

@@ -90,6 +90,21 @@ namespace Convergence.Core.Content
                     if (trigger.Id != null && !IsHero(trigger.Id) && !db.Factions.Exists(f => string.Equals(f.Id, trigger.Id, StringComparison.OrdinalIgnoreCase)))
                         p.Add($"{w}: Joined needs a hero class, a faction or no Id, has '{trigger.Id}'");
                     break;
+                case DialogueTriggerKind.Meeting:
+                    // GG-T1756: a hero's side story starts at their node on a region map their faction roams.
+                    if (!IsHero(trigger.Id)) { p.Add($"{w}: Meeting needs a hero class Id, has '{trigger.Id}'"); break; }
+                    if (db.Node(trigger.Region, trigger.Node) == null) p.Add($"{w}: unknown Meeting node '{trigger.Node}' in region '{trigger.Region}'");
+                    else if (!(db.FactionOf(trigger.Id)?.Regions?.Exists(r => string.Equals(r, trigger.Region, StringComparison.OrdinalIgnoreCase)) ?? false))
+                        p.Add($"{w}: Meeting region '{trigger.Region}' isn't one {trigger.Id}'s faction roams");
+                    bool story = false;
+                    foreach (var e in d.AllEffects())
+                        if (e?.Type == DialogueEffectType.StartQuest && db.TryQuest(e.Id) is QuestDef q)
+                        {
+                            var chain = QuestCatalog.Chain(db, q);
+                            story |= chain[0] == q && string.Equals(chain[chain.Count - 1].RewardHero, trigger.Id, StringComparison.OrdinalIgnoreCase);
+                        }
+                    if (!story) p.Add($"{w}: a Meeting needs a StartQuest of the first quest of a chain ending in RewardHero '{trigger.Id}'");
+                    break;
                 case DialogueTriggerKind.Prologue:
                     // GG-T2066: a prologue onboarding step; a Drill names its drill.
                     if (Array.IndexOf(DialogueDef.PrologueSteps, trigger.Id) < 0) p.Add($"{w}: Prologue needs a step ({string.Join(", ", DialogueDef.PrologueSteps)}), has '{trigger.Id}'");
@@ -97,6 +112,7 @@ namespace Convergence.Core.Content
                         p.Add($"{w}: Prologue {trigger.Id} needs {(trigger.Id == "Drill" ? $"a drill Level of 1-{DialogueDef.PrologueDrills}" : "no Level")}, has {trigger.Level}");
                     break;
             }
+            if (trigger.Kind != DialogueTriggerKind.Meeting && (trigger.Region != null || trigger.Node != null)) p.Add($"{w}: Region and Node only fit a Meeting trigger");
             bool bondScene = trigger.Kind == DialogueTriggerKind.Trust || trigger.Kind == DialogueTriggerKind.Cohesion;
             if (d.Crawl != null)
             {
@@ -107,7 +123,7 @@ namespace Convergence.Core.Content
             bool talkWithHero = (trigger.Kind == DialogueTriggerKind.Talk || trigger.Kind == DialogueTriggerKind.Recruit) && trigger.Id != null && !trigger.Id.StartsWith(NpcFlagPrefix)
                 || trigger.Kind == DialogueTriggerKind.Wanderer || bondScene;
             bool wanderer = trigger.Kind == DialogueTriggerKind.Wanderer;
-            bool bindsHero = wanderer || trigger.Kind == DialogueTriggerKind.Joined || IsGenericCohesion(d);
+            bool bindsHero = wanderer || trigger.Kind == DialogueTriggerKind.Joined || trigger.Kind == DialogueTriggerKind.Meeting || IsGenericCohesion(d);
             bool joinsHero = false;
             foreach (var e in d.AllEffects()) joinsHero |= e?.Type == DialogueEffectType.JoinHero;
 
@@ -215,7 +231,7 @@ namespace Convergence.Core.Content
                 if (s.Class == "$lead" || s.Class == CommanderToken || s.Class == TrustedToken || PartySlot(s.Class) > 0) { }
                 else if (s.Class != null && s.Class.StartsWith(PartyTokenPrefix, StringComparison.Ordinal)) p.Add($"{w} speaker {s.Id}: '{s.Class}' needs a party slot 1-{MaxPartySlots}");
                 else if (s.Class == "$with") { if (!talkWithHero) p.Add($"{w} speaker {s.Id}: \"$with\" only fits a Talk with a party member"); }
-                else if (s.Class == "$hero") { if (!bindsHero) p.Add($"{w} speaker {s.Id}: \"$hero\" only fits a Wanderer talk, a Joined scene or a generic Cohesion scene"); }
+                else if (s.Class == "$hero") { if (!bindsHero) p.Add($"{w} speaker {s.Id}: \"$hero\" only fits a Wanderer talk, a Joined scene, a Meeting or a generic Cohesion scene"); }
                 else if (s.Class == "$recruit") { if (!joinsHero) p.Add($"{w} speaker {s.Id}: \"$recruit\" needs a JoinHero effect in this dialogue"); }
                 else if (s.Class != null) { if (db.TryClass(s.Class) == null) p.Add($"{w} speaker {s.Id}: unknown class '{s.Class}'"); }
                 else if (string.IsNullOrEmpty(s.Portrait) || string.IsNullOrEmpty(s.Name)) p.Add($"{w} speaker {s.Id}: needs a Class, or a Name and a Portrait");

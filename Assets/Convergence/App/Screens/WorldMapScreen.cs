@@ -91,6 +91,8 @@ namespace Convergence.App
             WorldMapLabels.AddMarks(map, region, App.Content, App.Save, App.Settings.ReduceMotion);
             // GG-T2053: what to look for (services, camps, bounties), over the grade too.
             WorldMapMarkers.Place(map, region, WorldMapMarkers.Derive(region, App.Content, App.Save));
+            // GG-T1756: a hero waiting to be met marks their node like a quest giver.
+            foreach (var m in SideStories.Meetings(App.Content, App.Save, region.Id)) WorldMapMarkers.Add(map, region, m.Trigger.Node, MapMarker.QuestGiver);
             var w = App.Save?.World;
             sky.Show(w != null ? WorldSaveAdapter.Clock(w) : new Convergence.Core.World.WorldClock(), w?.WildSeed ?? 0, region.Id);
             // The ground beyond the art wears the hour's grade too, so the graded art meets it without a seam.
@@ -273,6 +275,15 @@ namespace Convergence.App
             RowIcon.IconButton("Close", RowKind.Close, CloseCard, "btn--small", foot).name = "worldmap-card-close";
             var mid = Ui.El("col grow", foot);
             mid.style.flexShrink = 1; mid.style.minWidth = 0;
+            if (SideStories.Meeting(c, s, region?.Id, n.Id) is DialogueDef meet)
+            {
+                // GG-T1756: the hero waiting here; meeting them starts their side story, then the map comes back.
+                RowIcon.IconButton($"Meet {c.TryClass(meet.Trigger.Id)?.Name ?? meet.Trigger.Id}", RowKind.Talk, () =>
+                {
+                    CloseCard();
+                    App.Router.Push(DialogueScreen.ForRunner(SideStories.Begin(c, s, meet), () => null));
+                }, "btn--primary", foot).name = "worldmap-card-meet";
+            }
             if (stage == null) return;
             if (!can && !string.IsNullOrEmpty(why)) Ui.Para(why, mid, "bad").name = "worldmap-card-why";
             string stageId = stage.Id;
