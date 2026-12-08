@@ -16,6 +16,7 @@ namespace Convergence.App
         public readonly VisualElement Frame;
         public readonly VisualElement Art;
         public readonly VisualElement Keyline;
+        public readonly VisualElement CueRing, TurnRing, SelectRing;
         public readonly VisualElement Hp;
         public readonly VisualElement HpFill;
         public readonly VisualElement Buffs;
@@ -82,6 +83,9 @@ namespace Convergence.App
             Keyline.AddToClassList("unit-keyline");
             Frame.Add(Keyline);
             SetTeamLook(u);
+            // GG-T2443: the approach, turn and selection outlines sit on the card itself, in front of the art, the keyline's
+            // own shape, so they lift, float and flip with it instead of hanging behind it at the cell.
+            CueRing = NewRing("ring-cue"); TurnRing = NewRing("ring-turn"); SelectRing = NewRing("ring-selected");
 
             Hp = new VisualElement { pickingMode = PickingMode.Ignore };
             Hp.AddToClassList("gauge");
@@ -371,6 +375,26 @@ namespace Convergence.App
         }
 
         /// <summary>Raises everything but the plate and the float shadow by the float and selection lifts.</summary>
+        private VisualElement NewRing(string name)
+        {
+            var r = new VisualElement { name = name, pickingMode = PickingMode.Ignore };
+            r.AddToClassList("unit-keyline");
+            r.style.display = DisplayStyle.None;
+            Frame.Add(r);
+            return r;
+        }
+
+        /// <summary>GG-T2443: shows <paramref name="ring"/> (one of this card's outlines) in <paramref name="c"/>, or hides it.</summary>
+        public static void SetRing(VisualElement ring, Color? c, float width)
+        {
+            if (ring == null) return;
+            if (!c.HasValue || width <= 0f) { ring.style.display = DisplayStyle.None; return; }
+            // created in order cue, turn, selected: the selection always reads on top
+            ring.style.borderTopWidth = ring.style.borderBottomWidth = ring.style.borderLeftWidth = ring.style.borderRightWidth = width;
+            ring.style.borderTopColor = ring.style.borderBottomColor = ring.style.borderLeftColor = ring.style.borderRightColor = c.Value;
+            ring.style.display = DisplayStyle.Flex;
+        }
+
         private void Pose()
         {
             for (int i = 0; i < Root.hierarchy.childCount; i++)
@@ -849,9 +873,10 @@ namespace Convergence.App
         public void SetCue(int unitId, Coord at, int w, int h, Color fill, Color border, float borderWidth)
         {
             if (!cues.TryGetValue(unitId, out var c)) cues[unitId] = c = NewCue("cue-" + unitId, 18);
-            Frame(c, at, w, h, 6f, borderWidth, border);
+            Frame(c, at, w, h, 6f, 0f, border);
             c.style.backgroundColor = fill;
             c.style.display = DisplayStyle.Flex;
+            if (Units.TryGetValue(unitId, out var v)) UnitView.SetRing(v.CueRing, border, borderWidth);
         }
 
         /// <summary>The selection outline (GG-T288; null hides it), on the tile edge outside the approach cue.</summary>
@@ -864,6 +889,23 @@ namespace Convergence.App
         }
 
         private VisualElement activeHeroCue;
+        private int selectedRingUnit = -1, turnRingUnit = -1;
+
+        /// <summary>GG-T2443: the selected unit's white outline, on its card (-1 clears it).</summary>
+        public void SelectUnit(int unitId, Color c)
+        {
+            if (selectedRingUnit != unitId && Units.TryGetValue(selectedRingUnit, out var old)) UnitView.SetRing(old.SelectRing, null, 0f);
+            selectedRingUnit = unitId;
+            if (Units.TryGetValue(unitId, out var v)) UnitView.SetRing(v.SelectRing, c, 6f);
+        }
+
+        /// <summary>GG-T2443: the active hero's turn outline, on its card (-1 clears it).</summary>
+        public void SetActiveHeroUnit(int unitId, Color c)
+        {
+            if (turnRingUnit != unitId && Units.TryGetValue(turnRingUnit, out var old)) UnitView.SetRing(old.TurnRing, null, 0f);
+            turnRingUnit = unitId;
+            if (Units.TryGetValue(unitId, out var v)) UnitView.SetRing(v.TurnRing, c, 6f);
+        }
 
         /// <summary>
         /// The active hero's outline (GG-T1110, TurnMode.HeroTimeline; null hides it): a ring just outside the tile edge, so
@@ -881,7 +923,11 @@ namespace Convergence.App
         public void HideCues(ICollection<int> keep)
         {
             foreach (var kv in cues)
-                if (!keep.Contains(kv.Key)) kv.Value.style.display = DisplayStyle.None;
+                if (!keep.Contains(kv.Key))
+                {
+                    kv.Value.style.display = DisplayStyle.None;
+                    if (Units.TryGetValue(kv.Key, out var v)) UnitView.SetRing(v.CueRing, null, 0f);
+                }
         }
 
         // ── Pickups (§13.3.1): a bobbing, glowing token on its tile; a ring shows how long until it fades ──
