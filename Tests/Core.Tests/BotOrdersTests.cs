@@ -37,6 +37,23 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void With_no_orders_to_give_UseOrders_leaves_the_bots_play_unchanged()
+        {
+            var (off, _) = Battle(Mini(), Stage(("wolf", 2, 2), ("wolf", 4, 2)), ("knight", 2, 5), ("cleric", 4, 4));
+            var (on, _) = Battle(Mini(), Stage(("wolf", 2, 2), ("wolf", 4, 2)), ("knight", 2, 5), ("cleric", 4, 4));
+            var plain = new HeroBot(7) { TimelineAware = true };
+            var ordering = new HeroBot(7) { TimelineAware = true, UseOrders = true };
+            for (int i = 0; i < 40 && off.Phase == BattlePhase.PlayerInput && on.Phase == BattlePhase.PlayerInput; i++)
+            {
+                var a = plain.Decide(off);
+                var b = ordering.Decide(on);
+                Assert.That(CommandCodec.ToJson(b), Is.EqualTo(CommandCodec.ToJson(a)), "decision " + i);
+                BattleEngine.Apply(off, a);
+                BattleEngine.Apply(on, b);
+            }
+        }
+
+        [Test]
         public void A_bot_with_UseOrders_issues_only_legal_orders_and_at_most_one_a_wave()
         {
             var (s, _) = Battle(WithOrders(), Stage(("wolf", 2, 2), ("wolf", 4, 2)), ("knight", 2, 5), ("cleric", 4, 4));
