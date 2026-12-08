@@ -345,6 +345,15 @@ namespace Convergence.Core.Battle
         /// icon by one tempo step (<see cref="BattleEngine.EnemyTempoMultiplier"/>), capped at BattleConfig.RallyMaxStacks,
         /// so a lock of too-short gaps always opens; the next hero action resets it.</summary>
         public int Rally;
+        /// <summary>§9.2.2 (GG-T1465): orders issued in wave <see cref="OrdersSpentWave"/>. Charges come back with each wave, so
+        /// a wave other than that one has all of <see cref="BattleConfig.OrderChargesPerWave"/>.</summary>
+        public int OrdersSpent;
+        public int OrdersSpentWave = -1;
+        /// <summary>Orders the party may still issue this wave.</summary>
+        public int OrderCharges => OrdersSpentWave == Wave ? System.Math.Max(0, BattleConfig.OrderChargesPerWave - OrdersSpent) : BattleConfig.OrderChargesPerWave;
+        /// <summary>The foe the Focus order marked (-1: none) and the party turns its mark has left.</summary>
+        public int FocusId = -1;
+        public int FocusTurnsLeft;
 
         public int NetTempo
         {

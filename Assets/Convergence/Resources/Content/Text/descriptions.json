@@ -24566,6 +24566,62 @@
         "short": "A Lantern Road trader who follows the caravan; sells to everyone, informs on no one."
       }
     },
+    "order:focus": {
+      "key": "order:focus",
+      "id": "description-order-focus",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b881f5e988f51ada9e76e1ec2ceda5337ad0f75e6259b90d30de1deaab4c3474",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Focus",
+        "short": "Mark one foe: pincers on it hit harder for two turns, or until it falls. Free: no orbs, no time. One order a wave."
+      }
+    },
+    "order:hold": {
+      "key": "order:hold",
+      "id": "description-order-hold",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6a6acb5f54ecf8ea050c4959703c6cfcc4d48a1d362a0cc9b70574ebd11c273c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Hold",
+        "short": "Every hero takes less damage until the party's next turn. Free: no orbs, no time, no turn given up. One order a wave."
+      }
+    },
+    "order:rally": {
+      "key": "order:rally",
+      "id": "description-order-rally",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:df4f56d9d8cef3cfadab538e3d1fd399080cd84f86a14d674d90c2f01b8539da",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Rally",
+        "short": "Every foe's turn comes a step slower for two turns. Free: no orbs, no time. One order a wave."
+      }
+    },
+    "order:regroup": {
+      "key": "order:regroup",
+      "id": "description-order-regroup",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d9ec3e2560327a6e7493909370c9cd6e4749d580caf4b154256548534dff9c00",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Regroup",
+        "short": "Two heroes trade places at once, wherever they stand. Free: no orbs, no time. One order a wave."
+      }
+    },
     "place:bloom": {
       "key": "place:bloom",
       "id": "description-place-bloom",

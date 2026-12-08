@@ -45,6 +45,7 @@ namespace Convergence.Core.Content
             ["mercenaries"] = new[] { "*/Pitch", "*/Renewal" },
             ["stages"] = new[] { "*/Waves/*/SurpriseLine" },
             ["regionrules"] = new[] { "*/Name", "*/Description" },
+            ["orders"] = new[] { "*/Name", "*/Text", "*/Barks" },
         };
 
         /// <summary>The choice tag a conversation puts on the answer the game's logic rewards: a wanderer reply that wins the
@@ -114,6 +115,11 @@ namespace Convergence.Core.Content
             foreach (var key in DescribedKeys(db).Values) k[key] = "description"; // GG-T374
             k[CommanderKey] = "description"; // GG-T1591
             foreach (var r in db.RegionRuleOrder) k["rule:" + r.Id] = "description"; // GG-T359: payload name + short
+            foreach (var o in db.OrderOrder) // GG-T1465: an order's name + short, and the Commander's lines issuing it
+            {
+                k[OrderDef.TextKey(o.Id)] = "description";
+                k[OrderDef.BarkKey(o.Id)] = "bark";
+            }
             foreach (var s in db.StageOrder)
                 for (int w = 0; w < s.Waves.Count; w++)
                     if (!string.IsNullOrEmpty(s.Waves[w].SurpriseSpeaker)) k[$"bark:surprise/{s.Id}/{w}"] = "bark";
@@ -401,6 +407,18 @@ namespace Convergence.Core.Content
                 var p = Get(key, "description");
                 r.Name = Need(p, "name", key);
                 r.Description = Need(p, "short", key);
+            }
+            foreach (var o in db.OrderOrder)
+            {
+                // GG-T1465: an order's name and tooltip are its Prose description ("name", "short"); its barks the Commander's lines.
+                string key = OrderDef.TextKey(o.Id), bk = OrderDef.BarkKey(o.Id);
+                Leftover(o.Name, $"orders.json {o.Id} Name");
+                Leftover(o.Text, $"orders.json {o.Id} Text");
+                if (o.Barks.Count > 0) Leftover(o.Barks, $"orders.json {o.Id} Barks");
+                var p = Get(key, "description");
+                o.Name = Need(p, "name", key);
+                o.Text = Need(p, "short", key);
+                o.Barks = Lines(Get(bk, "bark"), bk);
             }
             foreach (var s in db.StageOrder)
                 for (int w = 0; w < s.Waves.Count; w++)

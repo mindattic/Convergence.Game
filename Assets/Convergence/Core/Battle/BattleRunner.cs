@@ -51,6 +51,7 @@ namespace Convergence.Core.Battle
             // GG-T542: a tutorial set-up is no one's action: no time passes, no turn is spent.
             if (cmd is TutorialSceneCommand scene) { DoScene(scene); EnforceTileInvariant(nameof(TutorialSceneCommand)); return; }
             if (cmd is DevCheatCommand dev) { DoDevCheat(dev); EnforceTileInvariant(nameof(DevCheatCommand)); return; } // GG-T1938
+            if (cmd is OrderCommand order) { DoOrder(order); EnforceTileInvariant(nameof(OrderCommand)); return; } // §9.2.2 (GG-T1465): free, no clock
 
             // GG-T1083 (§2.13.3): under HeroTimeline only the hero whose own icon arrived may act.
             if (S.UnitById(BattleEngine.CommandHeroId(cmd)) is Unit waiting && TurnRules.NotThisHerosTurn(S, waiting))
@@ -512,6 +513,7 @@ namespace Convergence.Core.Battle
             // since a halted icon never reaches its own turn boundary.
             foreach (var e in S.LivingList(Team.Enemy)) TickTurnBuffs(e, true);
             TickTempo();
+            TickFocus(); // §9.2.2 (GG-T1465)
             FadeAfterimages(); // GG-T867: each afterimage lasts until its Speedster's next turn
             // The party's new turn begins: hero trigger cooldowns tick, TurnStart and OnSurrounded fire (GG-T296).
             foreach (var h in S.LivingList(Team.Hero))

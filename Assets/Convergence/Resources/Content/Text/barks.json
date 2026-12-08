@@ -352,6 +352,74 @@
         ]
       }
     },
+    "bark:commander/order/focus": {
+      "key": "bark:commander/order/focus",
+      "id": "bark-commander-order-focus",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5cabdf439e146f0551d28595df49e2875265f0dd1af1ae54bd929058aab8d59a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "lines": [
+          "Focus! Everything on that one!",
+          "That one. Bring it down.",
+          "Focus fire. Close the line on it."
+        ]
+      }
+    },
+    "bark:commander/order/hold": {
+      "key": "bark:commander/order/hold",
+      "id": "bark-commander-order-hold",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:446f2fac8f32c5239813644f27dc603400d0d26918c43213dde04c85a2cf1f80",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "lines": [
+          "Hold! Shields up, hold the line!",
+          "Brace. Let it break on you.",
+          "Hold your ground. Nobody falls here."
+        ]
+      }
+    },
+    "bark:commander/order/rally": {
+      "key": "bark:commander/order/rally",
+      "id": "bark-commander-order-rally",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:62710f5de062ee28312dc73942087a6bc7c35f2d1022337bba99bb50d9973d22",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "lines": [
+          "Rally! On me, all of you!",
+          "Steady now. We set the pace, not them.",
+          "Rally! Make them wait for it."
+        ]
+      }
+    },
+    "bark:commander/order/regroup": {
+      "key": "bark:commander/order/regroup",
+      "id": "bark-commander-order-regroup",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3956e35f7a756fd696776b4408ee3ded63e536b478cf81efb0c378662855c6d6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "lines": [
+          "Regroup! Swap, now!",
+          "Change places. Trust me.",
+          "Regroup. You two, switch."
+        ]
+      }
+    },
     "bark:merc/courier/pitch": {
       "key": "bark:merc/courier/pitch",
       "id": "bark-merc-courier-pitch",

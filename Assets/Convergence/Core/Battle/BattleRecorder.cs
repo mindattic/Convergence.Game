@@ -279,6 +279,7 @@ namespace Convergence.Core.Battle
                 case TalkCommand t: return new JObject { ["type"] = "talk", ["hero"] = t.HeroId, ["target"] = t.TargetId };
                 case TutorialSceneCommand sc: return new JObject { ["type"] = "scene", ["scene"] = sc.Scene };
                 case DevCheatCommand dc: return new JObject { ["type"] = "dev", ["cheat"] = dc.Cheat.ToString() };
+                case OrderCommand oc: return CommandCodec.Order(oc); // GG-T1465
                 default: return new JObject { ["type"] = cmd?.GetType().Name ?? "none" };
             }
         }

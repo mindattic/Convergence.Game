@@ -340,7 +340,7 @@ namespace Convergence.Core.Battle
                     foreach (var target in p.Opponents)
                     {
                         if (!target.Alive || !attacker.Alive || wardedThisPincer.Contains(target)) continue;
-                        Strike(attacker, target, mult, BlowKind.Pincer); // its OnAttack (Double Attack) is queued in followUps
+                        Strike(attacker, target, mult * FocusMultiplier(target), BlowKind.Pincer); // its OnAttack (Double Attack) is queued in followUps
                         if (target.Alive) TryWeaponPincerBuff(attacker, target);
                     }
                     if (end == 1 && p.A == p.B) continue;

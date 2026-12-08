@@ -422,5 +422,21 @@ namespace Convergence.Core.Battle
         public const float StallRealSecondsCap = 900f;
         /// <summary>…or that has sat this many real seconds with no action taken and nothing animating.</summary>
         public const float StallIdleSecondsCap = 75f;
+
+        // ── The Commander's orders (§9.2.2, GG-T1465): first-pass numbers, the owner's to retune ──────────
+        /// <summary>The most orders orders.json may hold: the HUD's row has this many buttons.</summary>
+        public const int MaxOrders = 4;
+        /// <summary>Order charges the party gets at each wave's start (the first included); an unspent one does not carry over.</summary>
+        public static int OrderChargesPerWave = 1;
+        /// <summary>Rally: a party tempo effect of this many steps (slowing every enemy icon)…</summary>
+        public static int RallyTempo = 1;
+        /// <summary>…for this many party turns.</summary>
+        public static int RallyTurns = 2;
+        /// <summary>Hold: every hero gains Protection for this many turns.</summary>
+        public static int HoldTurns = 1;
+        /// <summary>Focus: a pincer blow on the marked foe deals this much more…</summary>
+        public static float FocusBonus = 0.25f;
+        /// <summary>…for this many party turns, the current one counting (the mark also ends when the foe dies).</summary>
+        public static int FocusTurns = 2;
     }
 }

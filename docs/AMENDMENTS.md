@@ -2079,3 +2079,13 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
   - **The Info modal and inspect card:** a hero shows [Prone] among its statuses; a face-down foe shows only "?".
 - *Why:* owner, 2026-12-04: "certain moves like 'Prone' make a character unattackable, because their tile is flipped for
   that round; it's a stealth move."
+
+## 2026-12-07 — The Commander's orders in Core: Prose keys and a JSON command (GG-T1465)
+
+- **Order words are `order:<id>` descriptions,** payload `name` + `short`, not a `text:order/<id>` key: Content/Text has
+  no "text" kind, and a region rule already carries its name and blurb this way. The Commander's lines are the barks
+  `bark:commander/order/<id>` as specced. *Why:* one text kind per shape keeps Prose's kit and the join unchanged.
+- **An order encodes as JSON** (`{"type":"order","order":"<id>","targets":[ids]}`), not the specced `O<orderId>[:<unit>...]`
+  token. *Why:* `CommandCodec` and `BattleRecorder` store every command as a JSON object; a token would be the only one.
+- **A Regroup swap that can't happen refuses the order and keeps the charge;** `RegroupSwaps` is not a setting (an order
+  swaps one pair). *Why:* "a refused one changes nothing"; a second swap per order has no design behind it yet.

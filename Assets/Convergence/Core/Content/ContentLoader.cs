@@ -99,6 +99,9 @@ namespace Convergence.Core.Content
             AddAll(db.ArmorSets, sets, x => x.Id);
             db.ArmorSetOrder.AddRange(sets);
             db.GlossaryOrder.AddRange(ReadList<GlossaryEntry>(readText, "glossary"));
+            var orders = ReadList<OrderDef>(readText, "orders"); // GG-T1465
+            AddAll(db.Orders, orders, x => x.Id);
+            db.OrderOrder.AddRange(orders);
             RegionRuleCatalog.Index(db, ReadList<RegionRuleDef>(readText, "regionrules")); // GG-T359
             // GG-T936: the Codex's entries; a key listed twice keeps the first, Validate reports the clash.
             foreach (var e in ReadList<CodexDef>(readText, "codex"))
@@ -277,6 +280,7 @@ namespace Convergence.Core.Content
             Glossary.Validate(db, p);
             Glossary.ValidateKeywords(db, p); // GG-T907
             CodexValidator.Validate(db, p); // GG-T936
+            OrderValidator.Validate(db, p); // GG-T1465
             p.AddRange(db.TextProblems); // GG-T355: every key resolves, no story text in gameplay JSON, right-answer tags
             return p;
         }

@@ -43,6 +43,9 @@ namespace Convergence.Core.Battle
                 case DevCheatCommand dc:
                     o = new JObject { ["type"] = "dev", ["cheat"] = dc.Cheat.ToString() };
                     break;
+                case OrderCommand oc:
+                    o = Order(oc);
+                    break;
                 default:
                     throw new NotSupportedException("No codec for command " + cmd.GetType().Name);
             }
@@ -78,11 +81,24 @@ namespace Convergence.Core.Battle
                 case "dev":
                     cmd = new DevCheatCommand { Cheat = (DevCheat)Enum.Parse(typeof(DevCheat), (string)o["cheat"]) };
                     break;
+                case "order":
+                    var targets = new List<int>();
+                    if (o["targets"] is JArray ids) foreach (var id in ids) targets.Add((int)id);
+                    cmd = new OrderCommand { OrderId = (string)o["order"], Targets = targets };
+                    break;
                 default:
                     throw new NotSupportedException("Unknown command type " + (string)o["type"]);
             }
             cmd.Player = new PlayerId((int?)o["player"] ?? 0);
             return cmd;
+        }
+
+        /// <summary>§9.2.2 (GG-T1465): an order as its id and, when it names any, its target unit ids.</summary>
+        public static JObject Order(OrderCommand oc)
+        {
+            var o = new JObject { ["type"] = "order", ["order"] = oc.OrderId };
+            if (oc.Targets.Count > 0) o["targets"] = new JArray(oc.Targets);
+            return o;
         }
 
         /// <summary>GG-T2141: a PickMulti's picks under "targets", written only when there are any, so a single pick encodes

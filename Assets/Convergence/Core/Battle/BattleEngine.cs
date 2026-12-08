@@ -95,6 +95,57 @@ namespace Convergence.Core.Battle
             return h == null || h.Owner == cmd.Player;
         }
 
+        // ── The Commander's orders (§9.2.2, GG-T1465) ─────────────────────────────────────────────────
+
+        /// <summary>Why <paramref name="cmd"/> can't be issued now, or null when it can: an order orders.json holds, while the
+        /// player holds control (<see cref="TurnRules.OrdersAllowed"/>), with a charge left this wave, aimed as its
+        /// <see cref="OrderDef.Target"/> says (one living foe on the board, or two different heroes the player commands).</summary>
+        public static string OrderRefusal(BattleState s, OrderCommand cmd)
+        {
+            var def = s.Content.TryOrder(cmd?.OrderId);
+            if (def == null) return "Unknown order";
+            if (!TurnRules.OrdersAllowed(s)) return "Not now";
+            if (s.OrderCharges <= 0) return "Used. Back next wave.";
+            var t = cmd.Targets;
+            switch (def.Target)
+            {
+                case OrderTarget.None:
+                    return t.Count == 0 ? null : "Takes no target";
+                case OrderTarget.Foe:
+                    return t.Count == 1 && s.UnitById(t[0]) is Unit foe && foe.Alive && foe.OnBoard && foe.Team == Team.Enemy ? null : "Choose a foe";
+                case OrderTarget.HeroPair:
+                    return t.Count == 2 && t[0] != t[1] && OrderHero(s, t[0]) && OrderHero(s, t[1]) ? null : "Choose two heroes";
+                default:
+                    return "Unknown order";
+            }
+        }
+
+        private static bool OrderHero(BattleState s, int id) =>
+            s.UnitById(id) is Unit h && h.IsHero && h.Alive && h.OnBoard && !h.IsIndependent;
+
+        /// <summary>Every order the party could issue now with every target it could name (empty with no charge left): the
+        /// HUD's lit buttons and targets, and the bot's choices.</summary>
+        public static List<OrderCommand> LegalOrders(BattleState s)
+        {
+            var list = new List<OrderCommand>();
+            if (!TurnRules.OrdersAllowed(s) || s.OrderCharges <= 0) return list;
+            foreach (var def in s.Content.OrderOrder)
+            {
+                if (def.Target == OrderTarget.None) list.Add(new OrderCommand { OrderId = def.Id });
+                else if (def.Target == OrderTarget.Foe)
+                {
+                    foreach (var u in s.Units)
+                        if (u.Alive && u.OnBoard && u.Team == Team.Enemy) list.Add(new OrderCommand { OrderId = def.Id, Targets = { u.Id } });
+                }
+                else
+                    for (int i = 0; i < s.Units.Count; i++)
+                        for (int j = i + 1; j < s.Units.Count; j++)
+                            if (OrderHero(s, s.Units[i].Id) && OrderHero(s, s.Units[j].Id))
+                                list.Add(new OrderCommand { OrderId = def.Id, Targets = { s.Units[i].Id, s.Units[j].Id } });
+            }
+            return list;
+        }
+
         public static bool CanMove(BattleState s, int heroId)
         {
             var h = s.UnitById(heroId);

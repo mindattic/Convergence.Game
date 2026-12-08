@@ -464,6 +464,35 @@ namespace Convergence.Core.Battle
         public override string ToString() => $"AbilityRefused {CasterId} ({Reason})";
     }
 
+    /// <summary>§9.2.2 (GG-T1465): the Commander issued an order (its charge spent); the events its effect makes follow.
+    /// <see cref="Targets"/> are the foe or the two heroes it names, empty for a no-target order.</summary>
+    public sealed class OrderIssuedEvent : BattleEvent
+    {
+        public string OrderId; public List<int> Targets = new List<int>(); public int ChargesLeft;
+        public override string ToString() => $"OrderIssued {OrderId} [{string.Join(",", Targets)}] left={ChargesLeft}";
+    }
+
+    /// <summary>§9.2.2 (GG-T1465): an order was refused (no charge, a bad target, not the player's control); nothing changed.</summary>
+    public sealed class OrderRefusedEvent : BattleEvent
+    {
+        public string OrderId; public string Reason;
+        public override string ToString() => $"OrderRefused {OrderId} ({Reason})";
+    }
+
+    /// <summary>§9.2.2 (GG-T1465): the Focus order marked a foe: a pincer blow on it deals more for <see cref="Turns"/> party turns.</summary>
+    public sealed class FocusMarkedEvent : BattleEvent
+    {
+        public int UnitId; public int Turns;
+        public override string ToString() => $"FocusMarked {UnitId} {Turns}";
+    }
+
+    /// <summary>§9.2.2 (GG-T1465): the Focus mark is gone (it ran out, its foe fell, or another foe was marked).</summary>
+    public sealed class FocusClearedEvent : BattleEvent
+    {
+        public int UnitId;
+        public override string ToString() => $"FocusCleared {UnitId}";
+    }
+
     public sealed class ItemUsedEvent : BattleEvent
     {
         public int UserId; public string ItemId; public int ChargesLeft;

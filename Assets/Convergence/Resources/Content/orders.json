@@ -1,0 +1,6 @@
+[
+  { "Id": "rally", "Target": "None", "Icon": "order_rally" },
+  { "Id": "hold", "Target": "None", "Icon": "order_hold" },
+  { "Id": "focus", "Target": "Foe", "Icon": "order_focus" },
+  { "Id": "regroup", "Target": "HeroPair", "Icon": "order_regroup" }
+]

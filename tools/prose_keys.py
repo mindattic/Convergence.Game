@@ -36,7 +36,11 @@
                                                                                         speaks story beats as $commander)
     quest         quest:<questId>                  quest-<questId>                      quests.json Name/Giver/Summary/TurnIn
     glossary      glossary:<glossaryId>            glossary-<glossaryId>                glossary.json Term/Aliases/Text
+    description   order:<orderId>                  description-order-<orderId>          orders.json Name/Text (GG-T1465: the
+                                                                                        Commander's order, payload name + short)
     bark          bark:caravan/<upgradeId>         bark-caravan-<upgradeId>             caravan.json Barks (the wagon's crew)
+    bark          bark:commander/order/<orderId>   bark-commander-order-<orderId>       orders.json Barks (GG-T1465: the
+                                                                                        Commander's lines issuing it)
     bark          bark:merc/<classId>/pitch        bark-merc-<classId>-pitch            mercenaries.json Pitch
     bark          bark:merc/<classId>/renewal      bark-merc-<classId>-renewal          mercenaries.json Renewal
     bark          bark:bossphase/<classId>/<n>     bark-bossphase-<classId>-<n>         classes.json BossPhases[n].Announce
@@ -153,7 +157,7 @@ def load_content(content_dir: str = CONTENT_DIR) -> dict:
     (campaign: an empty object), so a partial fixture still loads."""
     out = {}
     for name in ("classes", "factions", "campaign", "stages", "dialogues", "quests", "glossary", "caravan",
-                 "mercenaries", "items", "armorsets", "skilltrees", "regionrules", "codex", "world"):
+                 "mercenaries", "items", "armorsets", "skilltrees", "regionrules", "codex", "world", "orders"):
         path = os.path.join(content_dir, name + ".json")
         if os.path.isfile(path):
             out[name] = load(path)
@@ -258,6 +262,10 @@ def game_keys(content: dict) -> dict:
     for r in content.get("regionrules") or []:  # GG-T359: a region rule's name and description
         if isinstance(r, dict) and r.get("Id"):
             keys["rule:" + r["Id"]] = "description"
+    for o in content.get("orders") or []:  # GG-T1465: an order's name and tooltip, and the Commander's lines issuing it
+        if isinstance(o, dict) and o.get("Id"):
+            keys["order:" + o["Id"]] = "description"
+            keys["bark:commander/order/" + o["Id"]] = "bark"
     for s in content.get("stages") or []:
         for w, wave in enumerate(s.get("Waves") or []):
             if s.get("Id") and isinstance(wave, dict) and (wave.get("SurpriseSpeaker") or wave.get("SurpriseLine")):

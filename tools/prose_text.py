@@ -67,6 +67,7 @@ NARRATIVE = {
     "mercenaries": [("*", "Pitch"), ("*", "Renewal")],
     "stages": [("*", "Waves", "*", "SurpriseLine")],
     "regionrules": [("*", "Name"), ("*", "Description")],  # GG-T359: rule:<id> (payload name + short)
+    "orders": [("*", "Name"), ("*", "Text"), ("*", "Barks")],  # GG-T1465: order:<id> (name + short), bark:commander/order/<id>
 }
 
 
@@ -236,6 +237,15 @@ def hydrate(content: dict, texts: dict) -> dict:
         p = pay("rule:" + r.get("Id", "")) if isinstance(r, dict) else None
         if p is not None:
             r["Name"], r["Description"] = p.get("name"), p.get("short")
+    for o in content.get("orders") or []:  # GG-T1465
+        if not isinstance(o, dict):
+            continue
+        p = pay("order:" + o.get("Id", ""))
+        if p is not None:
+            o["Name"], o["Text"] = p.get("name"), p.get("short")
+        p = pay("bark:commander/order/" + o.get("Id", ""))
+        if p is not None:
+            o["Barks"] = list(p.get("lines") or [])
     for e in content.get("codex") or []:  # GG-T936: a Codex body is optional; no text leaves Body unset
         p = pay(K.codex_text_key(e.get("Key") or "")) if isinstance(e, dict) and e.get("Key") else None
         if p is not None:

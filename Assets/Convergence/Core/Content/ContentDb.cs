@@ -142,6 +142,11 @@ namespace Convergence.Core.Content
         /// <summary>The entry a bracketed <c>[term]</c> names, or null.</summary>
         public GlossaryEntry TryTerm(string term) => term != null && GlossaryIndex.TryGetValue(term.Trim(), out var g) ? g : null;
 
+        /// <summary>orders.json (§9.2.2, GG-T1465): the Commander's orders, in file order (the HUD's order), and by id.</summary>
+        public readonly List<OrderDef> OrderOrder = new List<OrderDef>();
+        public readonly Dictionary<string, OrderDef> Orders = new Dictionary<string, OrderDef>(StringComparer.OrdinalIgnoreCase);
+        public OrderDef TryOrder(string id) => id != null && Orders.TryGetValue(id, out var o) ? o : null;
+
         /// <summary>regionrules.json (GG-T359), in file order, and by id; their tile states and events by id (ids are
         /// shared across rules), each with the rule that owns it.</summary>
         public readonly List<RegionRuleDef> RegionRuleOrder = new List<RegionRuleDef>();
