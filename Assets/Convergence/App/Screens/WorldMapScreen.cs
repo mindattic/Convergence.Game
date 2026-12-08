@@ -89,10 +89,8 @@ namespace Convergence.App
             sky.AddGrade(map, whole);
             // GG-T1725: name plates, roadsigns and waystone glints, over the grade so they stay legible at night.
             WorldMapLabels.AddMarks(map, region, App.Content, App.Save, App.Settings.ReduceMotion);
-            // GG-T2053: what to look for (services, camps, bounties), over the grade too.
-            WorldMapMarkers.Place(map, region, WorldMapMarkers.Derive(region, App.Content, App.Save));
-            // GG-T1756: a hero waiting to be met marks their node like a quest giver.
-            foreach (var m in SideStories.Meetings(App.Content, App.Save, region.Id)) WorldMapMarkers.Add(map, region, m.Trigger.Node, MapMarker.QuestGiver);
+            // GG-T2053: what to look for (services, camps, bounties, quests), over the grade too.
+            PlaceMarkers();
             var w = App.Save?.World;
             sky.Show(w != null ? WorldSaveAdapter.Clock(w) : new Convergence.Core.World.WorldClock(), w?.WildSeed ?? 0, region.Id);
             // The ground beyond the art wears the hour's grade too, so the graded art meets it without a seam.
@@ -102,6 +100,23 @@ namespace Convergence.App
             // Native resolution: the art's pixels map 1:1 onto the device's, whatever the panel's scaling.
             map.RegisterCallback<AttachToPanelEvent>(_ => Size());
             view.RegisterCallback<GeometryChangedEvent>(_ => Size());
+        }
+
+        /// <summary>The derived markers (GG-T2053) and, like a quest giver, each hero waiting to be met (GG-T1756).</summary>
+        private void PlaceMarkers()
+        {
+            WorldMapMarkers.Place(map, region, WorldMapMarkers.Derive(region, App.Content, App.Save));
+            foreach (var m in SideStories.Meetings(App.Content, App.Save, region.Id)) WorldMapMarkers.Add(map, region, m.Trigger.Node, MapMarker.QuestGiver);
+        }
+
+        /// <summary>GG-T2452: after a hand-in the quest badges are taken down and stood again from the save, so the turn-in
+        /// mark goes and the next quest of the chain shows its giver.</summary>
+        private void RefreshQuestMarkers()
+        {
+            if (map == null || region == null) return;
+            foreach (var kind in new[] { MapMarker.QuestGiver, MapMarker.QuestTarget, MapMarker.QuestTurnIn })
+                foreach (var b in map.Query("worldmap-marker-" + kind.ToString().ToLowerInvariant()).ToList()) b.RemoveFromHierarchy();
+            PlaceMarkers();
         }
 
         /// <summary>UI points per art pixel: one art pixel on one device pixel.</summary>
@@ -284,12 +299,39 @@ namespace Convergence.App
                     App.Router.Push(DialogueScreen.ForRunner(SideStories.Begin(c, s, meet), () => null));
                 }, "btn--primary", foot).name = "worldmap-card-meet";
             }
+            // GG-T2452: quests ready to hand in whose giver stands here. Each gets a line; Hand in pays the first, and the
+            // card comes back with the next. Away from the node the line says to come here (Quests.AtGiver).
+            QuestDef ready = null;
+            foreach (var (node, mark, quest) in Quests.MapMarks(c, s, region?.Id))
+            {
+                if (mark != QuestMark.TurnIn || !string.Equals(node, n.Id, StringComparison.OrdinalIgnoreCase)) continue;
+                bool here = Quests.AtGiver(c, s, quest);
+                Ui.Para(here ? $"{quest.Name} is ready. Reward: {Quests.RewardText(c, quest)}" : $"{quest.Name} is ready. Hand it in when the caravan is here.", panel, "good").name = "worldmap-card-quest-" + quest.Id;
+                if (here && ready == null) ready = quest;
+            }
+            if (ready != null)
+            {
+                var q = ready;
+                RowIcon.IconButton("Hand in", RowKind.Quest, () => HandIn(n, q), "btn--primary", foot, confirmTap: true).name = "worldmap-card-turnin";
+            }
             if (stage == null) return;
             if (!can && !string.IsNullOrEmpty(why)) Ui.Para(why, mid, "bad").name = "worldmap-card-why";
             string stageId = stage.Id;
             var enter = RowIcon.IconButton("Enter", RowKind.Enter, () => StageLauncher.Launch(stageId, false), "btn--primary", foot);
             enter.name = "worldmap-card-enter";
             Ui.SetEnabled(enter, can);
+        }
+
+        /// <summary>GG-T2452: hands <paramref name="q"/> in at its giver's node (<see cref="Quests.TurnIn"/>): the reward
+        /// toast and fanfare as in the journal, then the node's card and the quest badges are rebuilt from the save.</summary>
+        private void HandIn(NodeDef n, QuestDef q)
+        {
+            var r = Quests.TurnIn(App.Content, App.Save, q.Id);
+            App.Toast(r.Message, 2.6f);
+            App.Audio.Sfx(r.Ok ? "story.quest_complete" : "ui.error");
+            if (r.Ok) App.Persist();
+            RefreshQuestMarkers();
+            ShowCard(n);
         }
 
         /// <summary>GG-T2078: the objective's node on this map gets its card and is centred; one elsewhere opens its own map.</summary>
