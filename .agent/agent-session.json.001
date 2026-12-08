@@ -1,7 +1,7 @@
 ﻿{
     "protocolVersion":  "1.2",
-    "code":  "fresh-moles",
-    "updatedAt":  "2026-11-23T20:22:15.2052592Z",
+    "code":  "epic-robins",
+    "updatedAt":  "2026-11-24T21:26:04.3645143Z",
     "savedBy":  "shampoo1232@mindattic.com",
     "repo":  {
                  "name":  "GridGame.Unity",
@@ -10,10 +10,10 @@
                  "mainRepo":  "D:\\Projects\\MindAttic\\GridGame.Unity",
                  "branch":  "main"
              },
-    "task":  "Ran /allocate on GridGame.Unity: worked approved leaf tickets via subagents until the owner said stop spawning instances (RAM low); /allocate is now off.",
-    "decisions":  "Owner approved all 43 proposed tickets, then 21 owner-bound or device-bound ones were set back to proposed (GG-T276/T596 balance targets + soak OK; GG-T648 Morrow names; GG-T678 Manapunk verdict; GG-T474; GG-T573; GG-T277/T498/T577/T578; GG-T406; GG-T608 Play Console id; GG-T462/T463/T471/T492/T488/T479; GG-T481/T466). GG-T168 auto-closed after its tasks GG-T590..T593 landed, so it never got its mockup review. GG-T613 (repo/folder rename) runs only when no agent is working in the checkout. GG-T706: valid aspect range 9:23..9:16, anything outside is letterboxed at the nearest valid shape inside an animated blue mystic fog (BIBLE 26.3), which reverses GG-T398. Owner: no new game-player instances without permission.",
-    "state":  "Landed: GG-T695, T693, T692, T689, T690, T656, T700 (unbuilt), T701, T620, T621, T702, T622 (covered by T702), T590, T591, T592, T593, T703 (stale build, no change), T706 (831dcc2f, not seen on screen), T704 partial f7f166ef (stages 6-10), T476 partial 739883ff (stages 1-5), T698 eded80c7 (default aspect only). Open: GG-T273/T705/T698 need one full-aspect polish pass (about 10 players, never completed: port collisions); GG-T707 needs tablet fog screenshots (scratch player built at D:\\Projects\\MindAttic.worktrees\\.scratch\\GG-T707\\player, cap.py ready; uncommitted -buildOutput change in Assets/GridGame/Editor/GridGameBuild.cs); GG-T710 resumes the playthrough at Swamp II (native UnityPlayer crash at battle start, dumps in R:/Temp/MindAttic/GridGame/Crashes); GG-T699 waits on T698+T706; new GG-T708 (Talents stat-point buttons edge 12 px vs 24) and GG-T709 (Mercenaries text run-on). Orphan GridGame PID 23848 cannot be killed. GridGame.App/Meta csproj files are stale (BotStatSpend.cs, MysticFog.cs) until Unity regenerates them.",
-    "next":  "Ask the owner before launching game players. Then: one solo full-aspect polish pass on a free port to settle GG-T273/T705/T698; run GG-T707 cap.py one aspect at a time; GG-T710 starting with the Swamp II crash; GG-T708 and GG-T709; GG-T613 rename while the checkout is idle. Get owner answers on the parked decision tickets.",
+    "task":  "GridGame.Unity /allocate loop plus the skill-hex design: the skill hexagon (six stats VIT STR AGI SPD WIS INT, six family wedges Martial Brawn Shadow Wild Brains Grace, a lattice of abilities ringed by stat passives, heroes as starting paths) becomes the template for every hero. Epic GG-T1015.",
+    "decisions":  "Owner signed off on the skill hexagon page exactly as drawn, colours included. Stamina is eliminated; Luck leaves hero identity. 66-hero roster: cut Basher, Operative, Technician, Tinkerer; one new Wild druid-brawler (WIS2 STR1 SPD1). Golden rule: every artifact is also saved as a self-contained html/css/js page under docs/design/\u003cname\u003e/ (added to MINDATTIC_AGENT.md and memory). Old family-tree tickets GG-T954, T956-T959 parked as superseded by skill-hex. Commit rule for agents: temp index on a pinned origin/main SHA, never from the shared checkout.",
+    "state":  "Landed: design pages docs/design/family-wheel, stat-hexagon, skill-hexagon (artifacts AJfvczkh..., PZzLEhJX..., PyBk3i2j...). Canonical board Assets/GridGame/Resources/Content/skillhex.json (817 nodes: 249 abilities, 546 passives, 22 open; 65 placed heroes, 4 cut, 1 new), schema docs/design/skill-hexagon/skillhex.schema.json, PLAN.md, GAPS.md, SIGNATURES.md, tools/skillhex (validate, sync, regenerate), page editor (bf40ab76), ContentDb.SkillHex loader and ValidateSkillHex (6cdf698c). Earlier this session: battle-feel epic, Codex, keyword text, coach lessons, Ironbark golems, Drifter Float, family-tree engine GG-T977..T980, ability alias migration. /allocate is off.",
+    "next":  "Turn /allocate on to run approved GG-T1023 (SkillHex runtime) and GG-T1051 (editor follow-ups: GAPS link, Copy JSON, README). Owner decisions in GG-T1025 gate stats, progression, saves and roster tickets (SP economy, Luck, stat growth, healing stat INT vs WIS, cut-class conversions, new Wild hero, open slots, signatures). Still waiting on owner: run the soaks (GG-T790 turn modes, GG-T921, GG-T276), merge audit approval (GG-T974), XP wall pick (GG-T474).",
     "queued":  [
 
                ],
