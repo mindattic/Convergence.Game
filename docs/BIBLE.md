@@ -4828,6 +4828,7 @@ tuning class. Player-facing names come from one place in code (`ShardText` for t
 - **Crucible card** (`camp-crucible`, `locked-crucible` with its hint when closed; §22.10).
 - **Tile grid** (`camp-tiles`, `.kit-pillar` of `.kit-tile`): one tile per remaining `CampMenu` destination (Heroes, Summon, Merchant and the rest) plus the **Craft** and **Journal** group tiles below, each with icon or keeper portrait, label, value or lock hint, a New badge, and a padlock when closed. A tile is named for its old row (`camp-<row>` open, `locked-<row>` closed) so tips and harness flows keep resolving; a closed tile toasts its hint. The hub's corners are fixed (GG-T1845): the hamburger (`menu`) top-left and the gold, shards and tickets strip top-right (`camp-corners`). The hamburger opens a Menu window with **Settings** (`camp-settings`), **Save & Quit** (`camp-save-&-quit`, which asks "Save and return to the title?" before `ToTitle`) and Resume, so neither sits in the tile grid and the whole hub fits one screen.
 - **Caravan line** (`camp-gossip`): once the Caravan station is open, a rotating one-line crew bark under the tiles (§25.12.1).
+- **Travel bed** (GG-T2470, owner 2026-12-08: *"the sound of horse and cattle hooves and rolling wheels to sell the feel of a caravan"*): while the caravan is on the road (`TravelRules.OnTheRoad`) and the Camp hub is the shown screen, a quiet loop of hooves and rolling wheels plays under the music (`Audio.TravelLoop`, cue `camp.travel`). It fades in when the hub shows and fades out on leaving the hub (a battle, the map, any other screen) and on making camp; it never starts or stops hard. Each time the scrolling backdrop jolts over a stone (GG-T2469), a soft thump with a little wood creak plays with it (`Audio.TravelBump`, cue `camp.bump`), only while the bed is on. Both are on the SFX bus: the SFX volume, the master volume and the cut-in / dialogue duck apply. **Placeholder sound:** neither `camp-travel-00.ogg` nor `camp-bump-00.ogg` exists yet, so both are synthesized at runtime until the files are added ([SFX.md](SFX.md)).
 
 Each sub-screen is a `HubPage` with a header (back, title, gold) over a themed backdrop; Back returns to Camp. Every successful action toasts, plays a cue, persists and refreshes (`HubPage.Done`). Design: `docs/design/hub-navigation/`.
 
@@ -5595,6 +5596,31 @@ Every Camp screen follows the same skeleton — header (‹ back, title, gold), 
 
 ✅ Done — this section's old "deliberately not yet" is resolved by §25.0 (**Amended 2026-10-09**).
 
+#### 25.9.1 The road going by (added 2026-12-08, owner request, GG-T2469)
+
+While the party is on the road (`TravelRules.OnTheRoad`), the Camp hub's backdrop is the road going by: the theme's
+road plates slide steadily left behind the hub, far plates slower than near ones, with no visible join
+(`ScrollingBackdrop`). Camped, or with Reduce Motion on, the plates hold still. A theme with no road plates keeps its
+living backdrop (the staged sky of GG-T576) exactly as before; a theme with road plates shows them in its place.
+
+Now and then, at a random moment 6 to 14 seconds after the last and never on a beat, the moving road takes a small
+quick jolt, like a wheel running over a rock: up about 0.4% of the screen's height over 70 ms, then back down over
+250 ms with one small dip past level. The nearest plate takes the whole jolt, the farthest 40% of it. Nothing jolts
+while the plates hold still. `ScrollingBackdrop.Bumped` is raised as each jolt starts, for the travel sound to follow.
+
+Art contract. One plate is one image, 4096x2048 pixels (2:1), whose left and right edges match so it tiles side by
+side; top and bottom need not. It is drawn at the full screen height, so every screen from 9:23 to 3:4 sees a window
+onto it and the whole height is always visible. A theme has one to three plates, listed far to near: the far plate is
+opaque (JPG or PNG) and carries the sky; a mid and a near plate are PNGs, transparent wherever the plates behind
+should show. One plate alone is enough. Files go in `Assets/Convergence/Resources/Roads/` (not `Backgrounds/`, which
+holds 1:2 portraits only), named `<region>-far-00`, `<region>-mid-00`, `<region>-near-00` (the Tithe Moors:
+`tithe-moors-far-00`), each with a texture `.meta` whose max size is 4096 on every platform, mipmaps off.
+
+Which plates a theme has, and how fast each slides (in screen heights a second), is `Road.Themes` in
+`Content/sky.json`; the jolt's timing and height is `Road.Bump` beside it. A theme marked `Placeholder` whose files
+are all absent shows stand-in plates painted in code (rolling hills, a row of posts, a striped band along the top)
+while on the road only, so the camped hub keeps its painted backdrop until real art arrives. The Tithe Moors
+(`greenvalley`) is marked so today. Once any of a theme's files exists, only real files are drawn.
 ### 25.10 Summon Circle
 
 `SummonScreen` / `Meta.Summon`: recruit a hero class for gold — deliberate, not a pull. ~~Pool (`summon.json`): GreenNinja, RedNinja, Pugilist, Ronin, Sellsword, Thief, Vampire.~~ **Amended 2026-11-27 (GG-T1416, GG-T1597):** the pool is every hero class whose `ClassDef.Acquire` is `Summon` (`Summon.Pool`, `Summon.Ids`; `CanRecruit` refuses any other); `summon.json` and `ContentDb.Summon` are gone. `ContentLoader.Validate` requires `Acquire` on every hero class and refuses `Summon` on a cut class. ~~Price **250 + 250 × recruits so far**.~~ **Amended 2026-11-05 (owner, GG-T232):** a paywall hook ([§25.18](#2518-rested-and-the-paywall-hooks-gg-t232)) — `Paywall.Cost(Summon)` (flat, ~~**800 g** since GG-T427~~ **1,500 g** since GG-T448) and the hero arrives when a `Paywall.Duration(Summon)` (1 s) summoning job finishes (`Summon.BeginRecruit` → `Paywall.Finish`); bots and tests keep the instant `Summon.Recruit` at the same price. `summon.json`'s `BasePrice`/`PriceStep` are gone. Owned classes show "Joined"; unaffordable rows are disabled. **Amended 2026-10-09:** a recruit **arrives at the roster's average TotalXp** (so it is not stranded at level 1) and **joins the party automatically when there is room**. *(Test: `Full_loop_battle_commit_then_every_vendor`.)*

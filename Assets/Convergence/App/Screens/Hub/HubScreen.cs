@@ -18,14 +18,37 @@ namespace Convergence.App
         /// <summary>The bottom nav shows on the hub root too, Home lit (BIBLE §11.3, GG-T1963).</summary>
         public override bool ShowsNav => true;
 
+        // Caravan travel bed (GG-T2470): on while this is the shown screen and the caravan is on the road. Build runs it
+        // too, because making camp (Rest) refreshes the hub in place rather than changing screen. The router calls
+        // OnHidden only when a screen leaves the stack, so a screen pushed over the hub (a battle, a station) is seen
+        // through Router.Changed instead.
+        private bool shown;
+        public override void OnShown() { SetShown(true); }
+        public override void OnHidden() { SetShown(false); }
+        private void OnScreenChanged(GameScreen top) { if (top != this) SetShown(false); }
+        private void SetShown(bool on)
+        {
+            shown = on;
+            App.Router.Changed -= OnScreenChanged;
+            if (on) App.Router.Changed += OnScreenChanged;
+            ScrollingBackdrop.Bumped -= OnRoadBump; // the backdrop's jolt (GG-T2469) and its thump land together
+            if (on) ScrollingBackdrop.Bumped += OnRoadBump;
+            SyncTravelLoop();
+        }
+        private static void OnRoadBump() => App.Audio.TravelBump();
+        private void SyncTravelLoop() => App.Audio.TravelLoop(shown && App.Save != null && TravelRules.OnTheRoad(App.Save));
+
         protected override void Build(VisualElement root)
         {
             var c = App.Content; var s = App.Save;
+            SyncTravelLoop();
             // Paywall jobs left running when the app closed land now (§25.18), unless one is playing out on screen.
             if (App.Overlay.Q(TimedJobView.VeilName) == null)
                 foreach (var done in Paywall.FinishReady(c, s, DateTime.UtcNow)) { App.Toast(done.Message ?? "Done"); App.Persist(); }
             var bg = Ui.El("fill", root);
-            LivingBackdrop.Show(bg, ThemeFor(c, s), 2);
+            // GG-T2469: a theme with road plates shows the road going by (moving only on the road); any other keeps its backdrop.
+            string theme = ThemeFor(c, s);
+            if (!ScrollingBackdrop.Show(bg, theme, TravelRules.OnTheRoad(s))) LivingBackdrop.Show(bg, theme, 2);
             bg.style.unityBackgroundImageTintColor = Palette.Backdrop.Hub; // the hub pages' tint: gold and captions on the backdrop keep 4.5:1 (GG-T2085)
             CosmeticLooks.DressBackdrop(bg, Palette.Backdrop.Hub);
 
