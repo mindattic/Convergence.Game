@@ -391,6 +391,7 @@ namespace Convergence.App
             board.SyncAmplifier(State.Amplifier);
             board.SetAmpCharge(State.AmplifierCharge);
             board.SyncPickups(State);
+            ShowFocusMark(State.FocusId);
             SyncTimeline(null);
             SyncBar();
             SyncPanel();

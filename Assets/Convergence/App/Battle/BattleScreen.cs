@@ -254,6 +254,7 @@ namespace Convergence.App
         {
             DropRefusal();
             ClearTapMove();
+            CancelOrderAim();
             if (!CanCommand()) { TapSlotCard(slot); return; } // GG-T450: looking is free, even mid-playback
             var hero = State.UnitById(SelectedHeroId);
             if (hero == null) return;
@@ -308,6 +309,7 @@ namespace Convergence.App
 
         public void CancelTargeting()
         {
+            CancelOrderAim();
             if (TargetingSlot < 0) return;
             TargetingSlot = -1;
             PendingTarget = null;

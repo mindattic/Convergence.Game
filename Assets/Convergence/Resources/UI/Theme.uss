@@ -1066,3 +1066,13 @@
 }
 .commander-card__head { flex-direction: row; align-items: center; }
 .commander-card__line { white-space: normal; margin-top: var(--space-4); }
+/* GG-T1466 (§9.2.2): the Commander's orders in the card head beside Ask; the head wraps them under the name on a narrow phone. */
+.commander-card__head { flex-wrap: wrap; }
+.orders-row { flex-direction: row; align-items: center; margin-left: var(--space-8); }
+.order-btn { width: var(--size-target); padding: 0; margin-right: var(--space-4); }
+.order-btn--aiming { border-color: var(--color-gold); background-color: var(--color-card-selected); }
+.order-pips { flex-direction: row; align-items: center; margin-left: var(--space-4); }
+.order-pip { width: 16px; height: 16px; margin-right: var(--space-4); border-radius: 8px; border-width: 2px; border-color: var(--color-pip-rim); background-color: var(--color-well); }
+.order-pip--full { background-color: var(--color-gold); }
+/* The Focus mark: a red ring on the marked foe's frame. */
+.focus-mark { position: absolute; left: 4px; top: 4px; right: 4px; bottom: 4px; border-width: 6px; border-radius: 24px; border-color: var(--color-bad); }

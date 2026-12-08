@@ -2090,6 +2090,16 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
 - **A Regroup swap that can't happen refuses the order and keeps the charge;** `RegroupSwaps` is not a setting (an order
   swaps one pair). *Why:* "a refused one changes nothing"; a second swap per order has no design behind it yet.
 
+## 2026-12-07 — The Commander's orders HUD: drills and stand-in art (GG-T1466)
+
+- **A drill gives orders only when it teaches the `orders` lesson,** not "drill 5": the drill lists became three
+  Tutorial drills and six Prologue battles, and no lesson teaches orders yet, so no drill offers them for now
+  (`TurnRules.OrdersOffered`, checked by `OrdersAllowed`). *Why:* the rule's intent (a charge only where orders are
+  taught) no longer has a fixed drill number to point at.
+- **Order buttons use stand-in UI icons** (rally `battle-turn-start`, hold `battle-guard`, focus
+  `battle-region-target-cell`, regroup `battle-weapon-swap`) until the `order_<id>` art exists, and the order cues share
+  existing sound files. *Why:* the HUD ships before its art.
+
 ## 2026-12-07 — Leylines and places of power: the rules (owner direction, GG-T2432, GG-T2441)
 
 - **New:** BIBLE §14.26. Fixed board tiles that boost the abilities of whoever stands on them, heroes and foes alike:

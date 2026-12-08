@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Convergence.Core.Rules;
+using Convergence.Core.Content;
 
 namespace Convergence.Core.Battle
 {
@@ -459,8 +460,15 @@ namespace Convergence.Core.Battle
         }
 
         /// <summary>§9.2.2 (GG-T1465): the Commander may issue an order whenever the player holds control, in every mode (the
-        /// charge and the target are the order's own checks, <see cref="BattleEngine.OrderRefusal"/>).</summary>
-        public static bool OrdersAllowed(BattleState s) => s.Phase == BattlePhase.PlayerInput;
+        /// charge and the target are the order's own checks, <see cref="BattleEngine.OrderRefusal"/>), on a stage that offers them.</summary>
+        public static bool OrdersAllowed(BattleState s) => s.Phase == BattlePhase.PlayerInput && OrdersOffered(s.Stage);
+
+        /// <summary>The drill lesson that teaches orders (§9.2.2, GG-T1466).</summary>
+        public const string OrdersLesson = "orders";
+
+        /// <summary>§9.2.2 (GG-T1466): every stage offers orders except a drill (a stage with lessons) that does not teach them.</summary>
+        public static bool OrdersOffered(StageDef stage) =>
+            stage?.Lessons == null || stage.Lessons.Count == 0 || stage.Lessons.Exists(l => l.Id == OrdersLesson);
 
         /// <summary>A unit joining the hero side mid-battle (tamed, a wanderer) or leaving it (a tame wears off) starts
         /// with no action spent. PartyWindow: its acted-this-window mark is cleared.</summary>

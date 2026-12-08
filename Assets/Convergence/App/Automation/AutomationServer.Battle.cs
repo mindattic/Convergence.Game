@@ -178,6 +178,7 @@ namespace Convergence.App.Automation
                     {
                         case "shield": cmd = new ShieldCommand(); break;
                         case "move": cmd = new MoveCommand { HeroId = (int)F(q["hero"]), Path = ParseTiles(q["path"]) }; break;
+                        case "order": cmd = new OrderCommand { OrderId = q["id"], Targets = (q["targets"] ?? "").Split(new[] { ',' }, System.StringSplitOptions.RemoveEmptyEntries).Select(t => (int)F(t)).ToList() }; break; // GG-T1466: id=<order> targets=<unit>[,<unit>]
                         case "use": cmd = new UseSlotCommand { HeroId = (int)F(q["hero"]), Slot = (int)F(q["slot"]), Target = new Coord((int)F(q["x"]), (int)F(q["y"])), Targets = q["targets"] != null ? ParseTiles(q["targets"]) : new List<Coord>() }; break;
                     }
                     if (cmd == null) return new { error = "bad type" };

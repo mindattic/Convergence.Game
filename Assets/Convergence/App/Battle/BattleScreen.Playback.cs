@@ -206,6 +206,10 @@ namespace Convergence.App
                 case PushedBackEvent pb: return PushAnim(pb);
                 case HastenedEvent hs: return HastenAnim(hs);
                 case TempoChangedEvent tc: return TempoAnim(tc);
+                case OrderIssuedEvent oi: return OrderIssuedAnim(oi); // §9.2.2 (GG-T1466): BattleScreen.Orders.cs
+                case OrderRefusedEvent orf: return OrderRefusedAnim(orf);
+                case FocusMarkedEvent fm: return FocusMarkedAnim(fm);
+                case FocusClearedEvent fcl: return FocusClearedAnim(fcl);
                 case TurnStartedEvent ts: FlushTallies(); return TurnAnim(ts);
                 case TurnSkippedEvent sk: App.Audio.Sfx(sk.Reason == "asleep" ? "status.sleep" : "ui.cancel", sk.Reason == "asleep" ? 0.8f : 0.5f); return FloatText(sk.UnitId, CombatTextKind.StatusTick, sk.Reason == "asleep" ? "Zzz" : "Skipped", 0.35f);
 

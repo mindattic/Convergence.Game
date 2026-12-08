@@ -204,6 +204,7 @@ namespace Convergence.App
             if (pauseVeil != null) { closePause?.Invoke(); return false; }
             if (AbilitiesOpen) { SheetBack(); return false; }
             if (TargetingSlot >= 0) { CancelByPlayer(); return false; }
+            if (OrderAiming) { CancelOrderByPlayer(); return false; }
             if (TapMoving) { CancelTapMove(); return false; }
             OpenMenu();
             return false;

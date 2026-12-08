@@ -23,7 +23,7 @@ namespace Convergence.App
         private VisualElement commanderCard;
 
         /// <summary>Ask is offered whenever the player holds control (not on Auto, not while aiming or tap-moving).</summary>
-        private bool CanAsk => !AutoPlay && CanCommand() && TargetingSlot < 0 && !TapMoving && !Coach.Active;
+        private bool CanAsk => !AutoPlay && CanCommand() && TargetingSlot < 0 && !TapMoving && !Coach.Active && !OrderAiming;
 
         /// <summary>A line of the <paramref name="kind"/> advice bark, never the last one shown, with {hero} and {ability}
         /// filled; <paramref name="fallback"/> while the bark has no text yet.</summary>
@@ -38,12 +38,13 @@ namespace Convergence.App
             return Commander.Fill(lines[i], App.Save, App.Profile?.Name).Replace("{hero}", hero ?? "").Replace("{ability}", ability?.Name ?? "");
         }
 
-        /// <summary>The card at the top of the panel: the Commander's name and Ask, then the advice line when there is one.</summary>
+        /// <summary>The card at the top of the panel: the Commander's name, Ask and the orders row (GG-T1466), then the advice line
+        /// or the order being aimed when there is one.</summary>
         private void CommanderCard(VisualElement page)
         {
-            bool ask = CanAsk;
+            bool ask = CanAsk, orders = OrdersShown;
             commanderCard = null;
-            if (advice == null && !ask) return;
+            if (advice == null && !ask && !orders) return;
             var card = Ui.El("commander-card", page);
             card.name = "commander-card";
             var head = Ui.El("commander-card__head", card);
@@ -59,6 +60,7 @@ namespace Convergence.App
                     b.schedule.Execute(() => Ui.SetEnabled(b, true)).StartingIn((long)(wait * 1000f));
                 }
             }
+            if (orders) OrdersRow(head, card);
             if (advice != null)
             {
                 var line = Ui.Text(advice, "small gold commander-card__line", card);

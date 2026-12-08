@@ -236,6 +236,13 @@ namespace Convergence.App
             switch (key)
             {
                 case "ui.back": return CueFile("ui.click");
+                case "battle.order.rally": return CueFile("battle.warcry"); // §9.2.2 (GG-T1466): the Commander's orders share files
+                case "battle.order.hold": return CueFile("battle.clang");
+                case "battle.order.focus": return CueFile("battle.taunt");
+                case "battle.order.regroup": return CueFile("battle.whoosh");
+                case "battle.order.refused": return CueFile("ui.error");
+                case "battle.focus.mark": return CueFile("battle.pincer");
+                case "battle.focus.clear": return CueFile("battle.fizzle");
                 case "battle.move": return AssetNames.File(MoveStem, Random.Range(0, MoveVariants));
                 case "battle.hit": return GenericHit();
                 default:

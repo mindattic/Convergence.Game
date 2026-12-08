@@ -35,6 +35,7 @@ namespace Convergence.App
             DropRefusal();
             if (examining) { if (!pressing && !dragging && !OffBoard(evt.localPosition)) ExamineTile(board.TileAt(evt.localPosition)); return; }
             if (!CanCommand() || pressing) return;
+            if (orderAim != null) { if (!OffBoard(evt.localPosition)) OrderTap(board.TileAt(evt.localPosition)); return; } // §9.2.2: an order's target
             activePointerId = evt.pointerId;
             var tile = board.TileAt(evt.localPosition);
             var unit = State.UnitAt(tile);
