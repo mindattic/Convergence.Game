@@ -15,6 +15,8 @@ namespace Convergence.App
     /// scale, so the road never thins to a hair or swells to a band, and the caravan is always plain to find.
     /// The road is every open road of the region (no RevealedBy, or opened by a woken waystone or a cleared stage, or
     /// already drawn in the save); the pin stands where the caravan is, along its route when travelling, else at its node.
+    /// GG-T1726: with a party, the pin is the party marker, the party's portraits in a small cluster on a stem (no travel
+    /// line); with none it is the plain teardrop.
     /// Neither takes a tap: node pins under and over them stay tappable.
     /// </summary>
     public static class WorldMapMarks
@@ -23,6 +25,11 @@ namespace Convergence.App
         public const float RoadCasing = 7f, RoadCore = 3.5f;
         /// <summary>The pin's head radius and the tip-to-head-centre height, in screen points.</summary>
         public const float PinRadius = 11f, PinHeight = 28f;
+        /// <summary>GG-T1726: the party marker's portrait side, how far each portrait tucks under the one before, the
+        /// gold plate's rim and ink border, a portrait's ink ring, and the stem from the plate down to the point, in
+        /// screen points; at most <see cref="MaxFaces"/> portraits.</summary>
+        public const float FaceSize = 26f, FaceOverlap = 9f, PlateRim = 3f, PlateBorder = 2f, FaceBorder = 1.5f, StemHeight = 12f;
+        public const int MaxFaces = 6;
 
         public static readonly Color RoadCasingColor = new Color(0.16f, 0.11f, 0.06f, 0.55f);
         public static readonly Color RoadCoreColor = new Color(0.93f, 0.84f, 0.62f, 0.85f);
@@ -44,10 +51,91 @@ namespace Convergence.App
             map.Insert(under, road);
             var at = here ? Caravan(region, w) : null;
             if (at == null) return;
-            var pin = new Layer("worldmap-here", region, (p, k, s) => PaintPin(p, new Vector2(at.X * k, at.Y * k), s));
+            var faces = Faces(save);
+            var pin = new Layer("worldmap-here", region, faces.Count > 0
+                ? (Action<Painter2D, float, float>)((p, k, s) => PaintStem(p, new Vector2(at.X * k, at.Y * k), s))
+                : (p, k, s) => PaintPin(p, new Vector2(at.X * k, at.Y * k), s));
             map.Add(pin);
+            var party = faces.Count > 0 ? PartyPin(map, at, faces) : null;
             // Later layers (node pins, the sky's grade) are added after this call; lift the pin over them once built.
-            pin.schedule.Execute(() => pin.BringToFront());
+            pin.schedule.Execute(() =>
+            {
+                pin.BringToFront();
+                party?.BringToFront();
+            });
+        }
+
+        /// <summary>GG-T1726: the party's class ids for the pin's portrait cluster, in party order, at most
+        /// <see cref="MaxFaces"/>.</summary>
+        public static List<string> Faces(SaveData save)
+        {
+            var list = new List<string>();
+            if (save?.Party == null) return list;
+            foreach (var id in save.Party)
+            {
+                if (list.Count >= MaxFaces) break;
+                if (!string.IsNullOrEmpty(id) && save.Hero(id) != null) list.Add(id);
+            }
+            return list;
+        }
+
+        /// <summary>GG-T1726 (BIBLE §28.3): the party marker, the party's portraits overlapping in a small gold plate
+        /// standing on the stem over the caravan's point. A zero-size anchor at the point (the screen moves it with the
+        /// art's scale) holds a zero-size scaler that undoes the world scale, so the cluster stays one size on screen.</summary>
+        private static VisualElement PartyPin(VisualElement map, WorldPoint at, List<string> faces)
+        {
+            var anchor = new VisualElement { name = "worldmap-party", pickingMode = PickingMode.Ignore, userData = new Rect(at.X, at.Y, 0f, 0f) };
+            anchor.style.position = Position.Absolute;
+            anchor.style.left = at.X; anchor.style.top = at.Y;
+            anchor.style.width = 0; anchor.style.height = 0;
+            anchor.style.overflow = Overflow.Visible;
+            var scaler = new VisualElement { pickingMode = PickingMode.Ignore };
+            scaler.style.position = Position.Absolute;
+            scaler.style.left = 0; scaler.style.top = 0;
+            scaler.style.width = 0; scaler.style.height = 0;
+            scaler.style.transformOrigin = new TransformOrigin(0, 0);
+            anchor.Add(scaler);
+            var plate = new VisualElement { name = "worldmap-party-plate", pickingMode = PickingMode.Ignore };
+            plate.style.position = Position.Absolute;
+            plate.style.left = 0; plate.style.top = -StemHeight;
+            plate.style.translate = new Translate(Length.Percent(-50), Length.Percent(-100));
+            plate.style.flexDirection = FlexDirection.Row;
+            plate.style.flexShrink = 0;
+            plate.style.backgroundColor = Palette.Gold;
+            Border(plate, PlateBorder, FaceSize / 2f + PlateRim + PlateBorder);
+            plate.style.paddingLeft = plate.style.paddingRight = plate.style.paddingTop = plate.style.paddingBottom = PlateRim;
+            scaler.Add(plate);
+            for (int i = 0; i < faces.Count; i++)
+            {
+                var face = new VisualElement { name = "worldmap-party-face", pickingMode = PickingMode.Ignore };
+                face.style.width = face.style.height = FaceSize;
+                face.style.flexShrink = 0;
+                face.style.backgroundColor = Palette.Ink;
+                if (i > 0) face.style.marginLeft = -FaceOverlap;
+                Ui.PortraitThumb(face, faces[i]);
+                Border(face, FaceBorder, FaceSize / 2f);
+                plate.Add(face);
+            }
+            float last = -1f;
+            void Fit()
+            {
+                var m = anchor.worldTransform;
+                float s = new Vector2(m.m00, m.m10).magnitude;
+                if (s <= 1e-4f || Mathf.Approximately(s, last)) return;
+                last = s;
+                scaler.style.scale = new Scale(new Vector3(1f / s, 1f / s, 1f));
+            }
+            anchor.RegisterCallback<GeometryChangedEvent>(_ => Fit());
+            anchor.schedule.Execute(Fit).Every(200);
+            map.Add(anchor);
+            return anchor;
+        }
+
+        private static void Border(VisualElement e, float width, float radius)
+        {
+            e.style.borderTopWidth = e.style.borderBottomWidth = e.style.borderLeftWidth = e.style.borderRightWidth = width;
+            e.style.borderTopColor = e.style.borderBottomColor = e.style.borderLeftColor = e.style.borderRightColor = Palette.Ink;
+            e.style.borderTopLeftRadius = e.style.borderTopRightRadius = e.style.borderBottomLeftRadius = e.style.borderBottomRightRadius = radius;
         }
 
         /// <summary>The polylines of the region's open roads, in art pixels: an edge with no points runs straight
@@ -142,6 +230,28 @@ namespace Convergence.App
             p.BeginPath();
             p.Arc(c, r * 0.4f, Angle.Degrees(0f), Angle.Degrees(360f));
             p.Fill();
+        }
+
+        /// <summary>GG-T1726: the party marker's shadow and stem, a short ink-outlined gold wedge from the plate down to
+        /// <paramref name="tip"/>.</summary>
+        private static void PaintStem(Painter2D p, Vector2 tip, float s)
+        {
+            float h = Local(StemHeight + PlateBorder, s), half = Local(5f, s);
+            p.fillColor = new Color(0f, 0f, 0f, 0.35f);
+            p.BeginPath();
+            p.Arc(tip, Local(4f, s), Angle.Degrees(0f), Angle.Degrees(360f));
+            p.Fill();
+            p.BeginPath();
+            p.MoveTo(tip);
+            p.LineTo(tip + new Vector2(half, -h));
+            p.LineTo(tip + new Vector2(-half, -h));
+            p.ClosePath();
+            p.fillColor = Palette.Gold;
+            p.Fill();
+            p.strokeColor = Palette.Ink;
+            p.lineWidth = Local(2f, s);
+            p.lineJoin = LineJoin.Round;
+            p.Stroke();
         }
 
         /// <summary>A full-size, untappable layer over the art that repaints when its size or world scale changes.</summary>

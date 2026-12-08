@@ -6350,6 +6350,7 @@ Status: **Proposed**, owner-approved 2026-11-27, epic GG-T1652. Design only; not
 
 - **Navigate** picks a destination; the route preview is a soft glowing line along the valleys. The party marker is the party's portraits in a small cluster on a pin (no caravan sprite).
 - **The route line and the markers are constant on screen:** drawn in screen space at one width and size whatever the scroll, so it's always clear where the caravan is. When a group is out hunting there are two markers, the caravan and the hunting party's portrait cluster, joined by a faint line back to camp.
+- **Built (GG-T1726), on the decorative map (no travel, owner 2026-11-29):** `WorldMapMarks` stands the party marker at the caravan's node: the active party's portraits (up to six, in party order) overlapping in a small ink-ringed gold plate on a short stem whose tip is the point, held at one on-screen size whatever the art's scale. No travel line is drawn. With no party it falls back to the plain gold teardrop pin (GG-T1722).
 - **The day dial** sits at the top. The world clock runs dawn, day, dusk, night; travel is **slower at night**, and travel **stops at dusk** with the prompt to set up camp.
 - **Interrupt** stops now and camps on the spot.
 - `Core/World/Travel` advances the marker along the splines; seeded like `Wanderers.SeedFor`.
