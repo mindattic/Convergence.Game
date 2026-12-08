@@ -165,6 +165,9 @@ def measure(device, name, method, png):
         texts.append({"text": t["t"], "rect": [t["x"], t["y"], t["w"], t["h"]], "size": u.both(t["size"]),
                       "large": t["large"], "covered": hidden,
                       "clip": t.get("clipped", 0), "cover": t.get("covered", 0), "alpha": t["color"][3],
+                      # GG-T2094 (tools/labelaudit.py): the whole string, the label's and its control's classes, how it fits
+                      "raw": t.get("raw"), "cls": t.get("cls"), "host": t.get("host"), "marquee": t.get("marquee"),
+                      "wrap": t.get("wrap"),
                       "contrast": None if hidden else sample_contrast(img, sb, t)})
     sizes = [t["size"]["px"] for t in texts]
     ratios = [t["contrast"] for t in texts if t["contrast"]]
@@ -210,6 +213,9 @@ def measure(device, name, method, png):
         },
         "polish": {"counts": counts, "findings": findings, "fill": pol.get("fill"), "panes": pol.get("panes")},
         "layoutProblems": lay.get("problems") or [],
+        # GG-T2094: pictures small enough to be icons and every control with its label and icon; None from a player built
+        # before the dump carried them.
+        "icons": pol.get("icons"), "controls": pol.get("controls"),
     }
     out["layout"] = uilayout.check(out)
     return out

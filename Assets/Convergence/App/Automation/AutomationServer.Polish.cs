@@ -125,6 +125,9 @@ namespace Convergence.App.Automation
                     color = new[] { Round3(c.r), Round3(c.g), Round3(c.b), Round3(c.a * Opacity(t)) },
                     fading = Opacity(t) > 0.02f && Opacity(t) < 0.98f,
                     large = size >= 54f || (isHeavy && size >= 42f),
+                    // GG-T2094 (tools/labelaudit.py): the whole string (t is cut at 40), what kind of label it is (its own
+                    // classes and those of the control it sits in) and how it is fitted.
+                    raw = Whole(t.text), cls = Classes(t), host = Classes(HostOf(t)), marquee, wrap,
                 });
             }
 
@@ -259,8 +262,45 @@ namespace Convergence.App.Automation
                 .Where(p => p.rect[2] >= 1 && p.rect[3] >= 1)
                 .ToList();
 
+            // GG-T2094: every small picture on screen (an icon, a thumbnail, a marker) with the label it stands beside, and
+            // every control with its label and the picture inside it, so tools/labelaudit.py can list icons per screen and
+            // find a control with no icon, one icon under two meanings and one label under two icons.
+            var icons = new List<object>();
+            foreach (var e in stage.Query<VisualElement>().ToList())
+            {
+                string src = PictureOf(e);
+                if (src == null || !Shown(e) || InBackdrop(e)) continue;
+                var r = D(e.worldBound);
+                if (r.width < 8 || r.height < 8 || r.width > MaxIcon || r.height > MaxIcon) continue;
+                var vis = TappableBound(e);
+                if (vis.width < 1 || vis.height < 1) continue;
+                var host = HostOf(e);
+                bool self = e is Button || e.ClassListContains("pressable");
+                icons.Add(new
+                {
+                    src, x = Mathf.Round(r.x), y = Mathf.Round(r.y), w = Mathf.Round(r.width), h = Mathf.Round(r.height),
+                    cls = Classes(e), host = Classes(self ? e : host), self,
+                    label = LabelOf(self ? e : host ?? e.parent),
+                });
+            }
+            var controls = new List<object>();
+            foreach (var (e, _) in targets)
+            {
+                if (!visibleOf.TryGetValue(e, out var r)) continue;
+                controls.Add(new
+                {
+                    label = LabelOf(e), x = Mathf.Round(r.x), y = Mathf.Round(r.y), w = Mathf.Round(r.width), h = Mathf.Round(r.height),
+                    cls = Classes(e), button = e is Button,
+                    icon = e.Query<VisualElement>().ToList().Where(c => c != e && Shown(c) && c.worldBound.width * k <= MaxIcon && c.worldBound.height * k <= MaxIcon)
+                        .Select(PictureOf).FirstOrDefault(s => s != null),
+                    own = PictureOf(e),
+                });
+            }
+
             return new
             {
+                icons,
+                controls,
                 fill,
                 panes,
                 screen = app.Router.Current?.Id,
@@ -368,6 +408,45 @@ namespace Convergence.App.Automation
                 return wb.xMin < pb.xMin - 2 || wb.xMax > pb.xMax + 2 || wb.yMin < pb.yMin - 2 || wb.yMax > pb.yMax + 2;
             }
             return false;
+        }
+
+        /// <summary>GG-T2094: the largest picture, in design px a side, the label audit lists as an icon (nav icons are 72,
+        /// hero thumbnails and map markers a little more).</summary>
+        private const float MaxIcon = 200f;
+
+        private static string Whole(string s)
+        {
+            s = (s ?? "").Replace('\n', ' ');
+            return s.Length > 240 ? s.Substring(0, 240) : s;
+        }
+
+        private static string Classes(VisualElement e) => e == null ? null : string.Join(" ", e.GetClasses().Take(8));
+
+        /// <summary>The control (a Button or a pressable) <paramref name="e"/> sits inside, or null.</summary>
+        private static VisualElement HostOf(VisualElement e)
+        {
+            for (var p = e.parent; p != null; p = p.parent)
+                if (p is Button || p.ClassListContains("pressable")) return p;
+            return null;
+        }
+
+        /// <summary>The first shown, non-empty text in <paramref name="e"/> (itself included), whole; null when it has none.</summary>
+        private static string LabelOf(VisualElement e)
+        {
+            if (e == null) return null;
+            if (e is TextElement own && !string.IsNullOrWhiteSpace(own.text)) return Whole(own.text);
+            var label = e.Query<TextElement>().ToList().FirstOrDefault(x => !string.IsNullOrWhiteSpace(x.text) && Shown(x));
+            return label != null ? Whole(label.text) : null;
+        }
+
+        /// <summary>The name of the picture <paramref name="e"/> draws as its background, or null.</summary>
+        private static string PictureOf(VisualElement e)
+        {
+            var bg = e.resolvedStyle.backgroundImage;
+            if (bg.texture != null) return bg.texture.name;
+            if (bg.sprite != null) return bg.sprite.name;
+            if (bg.vectorImage != null) return bg.vectorImage.name;
+            return bg.renderTexture != null ? bg.renderTexture.name : null;
         }
 
         private static string TargetName(VisualElement e)

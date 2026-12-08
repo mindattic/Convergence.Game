@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Convergence Label and Icon Audit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Label and Icon Audit</h1>
+    <p class="sub">Every visible label and icon, per screen and per device shape, checked against <a href="../../COPY_STYLE.md">docs/COPY_STYLE.md</a> and <a href="../../ICONS.md">docs/ICONS.md</a> (GG-T2094). Made by <code>python tools/labelaudit.py</code> from the layout dump of the <a href="../ui-audit/index.html">UI audit</a> captures.</p>
+    <p class="sub" id="stamp"></p>
+  </header>
+
+  <section>
+    <h2>Checks</h2>
+    <p class="note">Pick a check to filter the screens below. A check marked "not run" needs a capture taken with the current dev player.</p>
+    <div class="cards" id="rules"></div>
+  </section>
+
+  <section>
+    <h2>Shapes</h2>
+    <div class="tablewrap"><table><thead><tr><th>Shape</th><th>Device</th><th>Captured</th><th class="n">Screens</th><th class="n">Labels</th><th class="n">Findings</th><th>Classes</th><th>Icons</th></tr></thead><tbody id="shapes"></tbody></table></div>
+    <p class="note" id="shapeNote"></p>
+  </section>
+
+  <section>
+    <h2>Screens</h2>
+    <div class="filters">
+      <label>Check <select id="fRule"></select></label>
+      <label>Shape <select id="fShape"></select></label>
+      <label>Search <input id="fText" type="search" placeholder="label, icon or screen" autocomplete="off"></label>
+      <label class="check"><input id="fOnly" type="checkbox" checked> Only screens with findings</label>
+    </div>
+    <p class="note" id="count"></p>
+    <div id="screens"></div>
+  </section>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
