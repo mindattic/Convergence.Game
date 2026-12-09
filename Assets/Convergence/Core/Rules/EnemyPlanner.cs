@@ -415,14 +415,16 @@ namespace Convergence.Core.Rules
             {
                 var echoable = new List<Unit>();
                 foreach (var h in heroes) if (Echo.For(s, enemy, h) != null) echoable.Add(h);
-                if (echoable.Count == 0) return null;
-                return new ChargePlan { Target = PickFrom(s, enemy, echoable), Ability = ability, Shape = ChargeShape.Single };
+                var echoTarget = PickFrom(s, enemy, echoable);
+                if (echoTarget == null) return null; // GG-T2573: every hero with a move is prone
+                return new ChargePlan { Target = echoTarget, Ability = ability, Shape = ChargeShape.Single };
             }
             // Tempo drains (Temporal Drag, GG-T275) are timed against the party's tempo: wasted while the party is
             // already behind, so the caster moves or shoots instead and saves the charge for when the party hastes.
             var drain = s.Content.TryBuff(ability.ApplyBuff);
             if (drain != null && drain.Tempo < 0 && s.NetTempo < 0) return null;
             var target = ShoveOffTarget(s, enemy, ability, heroes) ?? PickFrom(s, enemy, heroes); // §14.26 (GG-T2441)
+            if (target == null) return null; // GG-T2573: every hero is prone, so no charge: act normally
             var plan = new ChargePlan { Target = target, Ability = ability, Shape = enemy.Def.ChargeShape };
             if (plan.Shape == ChargeShape.Line)
             {

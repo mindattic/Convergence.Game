@@ -726,13 +726,14 @@ namespace Convergence.Core.Battle
                     // the charge there; whoever stands beyond it is spared.
                     if (RegionBoard.StopsCharge(S, tile)) { wall = tile; break; }
                     var u = S.UnitAt(tile);
-                    if (u != null && u.IsHero && !victims.Contains(u)) victims.Add(u);
+                    // GG-T2573: a prone hero is face down; the charge runs over it, neither hitting it nor stopping.
+                    if (u != null && u.IsHero && !u.IsProne && !victims.Contains(u)) victims.Add(u);
                 }
             }
             else
             {
                 var t = S.UnitById(cast.TargetUnitId);
-                if (t != null && t.Alive) victims.Add(t);
+                if (t != null && t.Alive && !t.IsProne) victims.Add(t);
             }
             var resolved = new AbilityResolvedEvent { CasterId = caster.Id, AbilityId = a.Id, Anchor = cast.TargetTile };
             if (cast.LineTiles != null)

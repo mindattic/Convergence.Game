@@ -602,7 +602,7 @@ namespace Convergence.Core.Battle
                 if (u != null)
                 {
                     if (!u.IsHero || !u.Alive) break; // a Heavy foe, a crewmate, a corpse: it pulls up short
-                    victims.Add(u);
+                    if (!u.IsProne) victims.Add(u); // GG-T2573: a prone hero is knocked aside (or stops the bull) untrampled
                     if (RushAside(u, dir) == null) // it can't be knocked aside: trampled, and the bull stops
                     {
                         if (AnchorStance.BracedBy(S, u, caster) != null) Announce("Braced!", u.Id); // GG-T882: held by an Anchor Stance
