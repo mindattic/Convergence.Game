@@ -6675,13 +6675,13 @@ Status: **Approved in direction** (owner, 2026-12-09, GG-T2485); epic GG-T2481, 
 **The loop in one paragraph.** The game pad is one horizontal map. The caravan travels a route from waypoint to waypoint, west to east. While it travels, the heroes break off as a faster party to hunt and grind (random encounters, ingredients, mini bosses), then rejoin. Settlements on the route have bulletin boards where quests are picked up. Fog of war covers the east and lifts as the caravan reaches new land, so the map, its waypoints and the story unfold at a leisurely pace.
 
 #### 28.15.1 The route and the wagon train (GG-T2482, GG-T2483)
-*Stub.* One horizontal route per region, west to east; the caravan moves only along it between waypoints.
+*Stub.* One horizontal route per region, west to east; the caravan moves only along it between waypoints. **Amended 2026-12-09 (owner, GG-T2590):** the road between two waypoints is never a straight line. It is **circuitous**: worked out from the land by an algorithm that threads the wagons through canyons, along and across fjords and rivers, over fords and passes, and around what they cannot cross. The caravan's icon and the heroes' icon both follow the land this way, never cutting across a cliff or open water. Because the wagons wind slowly, the trek from A to B takes a while, and that wait is the free party's time (28.15.3).
 
 #### 28.15.2 Fog of war lifts eastward
 *Stub.* Fog covers what the caravan has not reached; arrival at a waypoint uncovers it and the land around it. No world clock drives it.
 
 #### 28.15.3 The free party (GG-T2498)
-*Stub.* The heroes leave the caravan as a faster marker to roam, hunt and grind, and return to it.
+*Stub.* The heroes leave the caravan as a faster marker to roam, hunt and grind, and return to it. **Amended 2026-12-09 (owner, GG-T2590):** this is what the heroes do **while the caravan makes the road trek from A to B**: they go adventuring (hunts, board quests, dungeons, ruins) and meet the wagons again further along the road. Their own path also obeys the land (28.15.1), but a light party can take ways wagons cannot, such as goat paths, rope bridges and shallow fords, so it moves faster and can reach places off the caravan's road.
 
 #### 28.15.4 Waypoints and stages revealed by arrival (GG-T2523)
 *Stub.*
