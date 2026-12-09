@@ -294,7 +294,7 @@ namespace Convergence.App
             if (Forging.IsGuidedArmor(c, s, r) && Forging.SuitedWearer(c, s, result) is HeroSave wearer)
                 Ui.Para($"First armor: the {c.TryClass(wearer.ClassId)?.Name ?? wearer.ClassId} wears it", need, "gold");
             string verb = r.Station == CraftStation.Alchemy ? "Brew" : r.Station == CraftStation.Enchant ? "Enchant" : "Craft";
-            var btn = RowIcon.IconButton(verb, RowKind.Confirm, () =>
+            var btn = RowIcon.IconButton(verb, RowKind.Confirm, () => UpgradeGuard(c, s, r, () =>
             {
                 // The guided first forge (GG-T177) and first armor (GG-T178) also equip what they make on the hero it suits.
                 var res = Forging.Forge(c, s, r);
@@ -302,7 +302,7 @@ namespace Convergence.App
                 GameApp.I.Audio.Sfx(res.Ok ? "ui.buy" : "ui.error");
                 if (res.Ok) GameApp.I.Persist();
                 page.Refresh();
-            }, "btn--primary", Ui.Actions(w));
+            }), "btn--primary", Ui.Actions(w));
             btn.name = "craft";
             Ui.SetEnabled(btn, !locked && Crafting.HasInputs(s, r) && s.Gold >= r.Gold);
             LuckyCraftUi.Section(w, c, s, r, !locked && Crafting.HasInputs(s, r) && s.Gold >= r.Gold, page.Refresh);
@@ -318,16 +318,26 @@ namespace Convergence.App
                     int have = s.Count(ic.Item);
                     RowIcon.HaveLine(have >= ic.Count, $"{it?.Name ?? ic.Item} ×{ic.Count}   (have {have})", pneed);
                 }
-                var pbtn = RowIcon.IconButton($"{verb} {greater.Name}", RowKind.Confirm, () =>
+                var pbtn = RowIcon.IconButton($"{verb} {greater.Name}", RowKind.Confirm, () => UpgradeGuard(c, s, r, () =>
                 {
                     var res = Crafting.Craft(c, s, r, potency: true);
                     GameApp.I.Toast(res.Message);
                     GameApp.I.Audio.Sfx(res.Ok ? "ui.buy" : "ui.error");
                     if (res.Ok) GameApp.I.Persist();
                     page.Refresh();
-                }, null, Ui.Actions(w));
+                }), null, Ui.Actions(w));
                 Ui.SetEnabled(pbtn, !locked && Crafting.HasPotencyInputs(s, r) && s.Gold >= r.Gold);
             }
+        }
+
+        /// <summary>GG-T2584: an upgrade that would use up the only copies of its base item, all enchanted or
+        /// Masterwork, asks first instead of silently throwing that work away.</summary>
+        internal static void UpgradeGuard(ContentDb c, SaveData s, RecipeDef r, Action go)
+        {
+            var loss = Crafting.UpgradeLoss(s, r);
+            if (loss == null) { go(); return; }
+            var name = c.TryItem(r.BaseItem)?.Name ?? r.BaseItem;
+            Confirm.Show($"This uses up your {name}, and its {loss} is lost. Upgrade anyway?", "Upgrade", go);
         }
 
         private void SalvageList(VisualElement list, VisualElement detail)

@@ -4723,7 +4723,7 @@ BonusVsTag, BonusMultiplier, Resistances{type→mult}, SoldByVendor, Icon
 
 ### 24.6 Crafting recipes
 
-`RecipeDef` (`recipes.json`): station, inputs, gold, optional `BaseItem` consumed, result. `Crafting.Craft` checks gold, inputs, base item and result stack room atomically.
+`RecipeDef` (`recipes.json`): station, inputs, gold, optional `BaseItem` consumed, result. `Crafting.Craft` checks gold, inputs, base item and result stack room atomically. **Amended 2026-12-09 (GG-T2584):** the base item leaves the bag like any other copy (fresh first, an enchanted copy last); when every copy is enchanted or Masterwork, the Forge (and the lucky-craft confirm) says which finish will be lost and asks before upgrading (`Crafting.UpgradeLoss`).
 
 | Station | Count | Where |
 |---|---|---|

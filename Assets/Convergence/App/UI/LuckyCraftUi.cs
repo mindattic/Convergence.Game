@@ -45,7 +45,7 @@ namespace Convergence.App
                 if (!Crafting.CanLucky(c, s, r)) { DiamondStores.OfferStore(DiamondExchange.CanPay(s, Crafting.LuckyDiamondCost, r.Gold).Message); return; }
                 var (qd, qg) = DiamondExchange.Quote(s, Crafting.LuckyDiamondCost);
                 string pay = qg == 0 ? ShardText.Of(qd) : qd == 0 ? Ui.Gold(qg) : $"{ShardText.Of(qd)} and {Ui.Gold(qg)}";
-                Confirm.Show($"Pay {pay} for a lucky craft? Masterwork chance {OddsText.Percent(withDiamond)} (without the {ShardText.ShortPlural} {OddsText.Percent(plain)}).", "Lucky craft", () =>
+                Confirm.Show($"Pay {pay} for a lucky craft? Masterwork chance {OddsText.Percent(withDiamond)} (without the {ShardText.ShortPlural} {OddsText.Percent(plain)}).{(Crafting.UpgradeLoss(s, r) is string loss ? $" This uses up your {c.TryItem(r.BaseItem)?.Name ?? r.BaseItem}, and its {loss} is lost." : "")}", "Lucky craft", () =>
                 {
                     var res = Forging.Forge(c, s, r, lucky: true);
                     if (res.Ok) GameApp.I.Persist();
