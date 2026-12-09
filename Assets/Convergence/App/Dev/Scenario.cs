@@ -50,6 +50,13 @@ namespace Convergence.App.Dev
         /// <summary>GG-T2078: an <see cref="Convergence.Meta.OnboardingStep"/> name ("Shop", "Bridge") the save stands at
         /// instead of a finished onboarding, so Camp shows that prologue step's objective line.</summary>
         public string Onboarding;
+        /// <summary>GG-T2593: quests the save stands at, as quest id → "taken" (under way, nothing done), "ready" (its goal met,
+        /// waiting to be handed in), "done" (handed in) or a number (progress so far), written to
+        /// <see cref="Convergence.Meta.SaveData.Quests"/> so the world map shows their target and turn-in markers.</summary>
+        public Dictionary<string, JToken> Quests;
+        /// <summary>GG-T2593: where the caravan stands, "&lt;region&gt;:&lt;node&gt;" or a node of the caravan's region: camped
+        /// there with the party, the waypoints before it visited, so a ready quest can be handed in at its giver's node.</summary>
+        public string At;
 
         public static ScenarioDef Parse(string json) =>
             JsonConvert.DeserializeObject<ScenarioDef>(json) ?? new ScenarioDef();
