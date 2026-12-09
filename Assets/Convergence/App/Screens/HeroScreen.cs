@@ -86,7 +86,9 @@ namespace Convergence.App
         protected override void BuildBody(VisualElement body)
         {
             Active.Prepare();
+            var was = HeroId;
             HeroId = Hero?.ClassId;
+            if (was != null && was != HeroId) foreach (var t in tabs) t.OnHeroChanged(); // the picked hero is gone
             Ui.Tabs(TabNames, tab, i => { tab = i; Refresh(); }, body).name = "hero-tabs";
             if (Active.ShowsPicker && Hero != null) Picker(body);
             Active.BuildBody(body);

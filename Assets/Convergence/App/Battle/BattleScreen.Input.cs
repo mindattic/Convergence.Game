@@ -34,7 +34,7 @@ namespace Convergence.App
             DropAdvice();
             DropRefusal();
             if (examining) { if (!pressing && !dragging && !OffBoard(evt.localPosition)) ExamineTile(board.TileAt(evt.localPosition)); return; }
-            if (!CanCommand() || pressing) return;
+            if (!CanCommand() || pressing || activePointerId >= 0) return; // a second finger never starts a press over the first's
             if (orderAim != null) { if (!OffBoard(evt.localPosition)) OrderTap(board.TileAt(evt.localPosition)); return; } // §9.2.2: an order's target
             activePointerId = evt.pointerId;
             var tile = board.TileAt(evt.localPosition);
@@ -60,12 +60,10 @@ namespace Convergence.App
                 return;
             }
 
-            if (unit != null)
-            {
-                BeginBoardInspect(unit);
-                // The release must come back here even off the board, or the hold timer opens a card after the lift.
-                board.Root.CapturePointer(evt.pointerId);
-            }
+            if (unit == null) { activePointerId = -1; return; } // nothing captured, so no release may be owed to this press
+            BeginBoardInspect(unit);
+            // The release must come back here even off the board, or the hold timer opens a card after the lift.
+            board.Root.CapturePointer(evt.pointerId);
             if (unit != null && unit.IsIndependent) { panelUnitId = unit.Id; SyncPanel(); ShowBanner(unit.Wanderer ? $"{unit.Name} is a wanderer: they fight on their own. Pincer beside them or heal them to earn their trust" : $"{unit.Name} is tamed: it fights on its own"); return; } // GG-T303, GG-T342
             if (unit != null && unit.IsHero)
             {
@@ -88,6 +86,7 @@ namespace Convergence.App
                     return;
                 }
                 pressing = true;
+                tapMovePress = null;
                 dragHeroId = unit.Id;
                 pressPos = evt.localPosition;
                 dragTile = unit.Pos;
@@ -134,6 +133,8 @@ namespace Convergence.App
         private void HandlePointerPosition(Vector2 local)
         {
             if (!pressing) return; // the press was reset (a rebuild, a drop): a late simulated step must not pick the hero up again
+            // Mid-playback (other than the bot's own drag), mid-aim or with the hero's view gone, a press never becomes a drag.
+            if ((playing && !simulatingDrag) || TargetingSlot >= 0 || !board.Units.ContainsKey(dragHeroId)) return;
             if (!dragging)
             {
                 if ((local - pressPos).magnitude < DragThreshold) return;
@@ -259,6 +260,26 @@ namespace Convergence.App
                 else CommitDrag();
             }
             pressing = false;
+        }
+
+        /// <summary>The press lost its pointer capture with no release (a system gesture, palm rejection): nothing was
+        /// dropped, so the drag goes back where it started and the hold and press end. A release clears activePointerId
+        /// before it lets go, so the capture loss it causes is skipped.</summary>
+        private void OnPointerCaptureOut(PointerCaptureOutEvent evt)
+        {
+            if (evt.pointerId != activePointerId) return;
+            CancelPress();
+            if (TargetingSlot >= 0) RedrawTargeting();
+        }
+
+        /// <summary>Drops whatever the finger was doing with no command: a drag snaps back, a hold card closes.</summary>
+        private void CancelPress()
+        {
+            AbortDrag();
+            EndBoardInspect();
+            pressing = false;
+            tapMovePress = null;
+            activePointerId = -1;
         }
 
         private void BeginDrag()
@@ -705,7 +726,7 @@ namespace Convergence.App
         {
             if (!dragging) return;
             // Commit() refuses while paused / ended / mid-playback: snap back instead of tweening to a tile it won't take.
-            if (playing || ended || State.IsOver || Paused || awayOnSettings) { AbortDrag(); return; }
+            if (playing || ended || State.IsOver || Paused || awayOnSettings || examining) { AbortDrag(); return; }
             // GG-T539: a coached move lands only on its marked tile (a lost pointer capture puts the hero back instead).
             if (CoachRail && dragTile != CoachDest) { CancelDrag(); return; }
             if (CoachRail) coachMoveDone = true;

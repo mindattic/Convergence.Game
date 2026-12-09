@@ -225,6 +225,10 @@ namespace Convergence.App
         public void Commit(BattleCommand cmd, bool skipMovePrefix = false, BattleCommand perfectCmd = null)
         {
             if (!CanCommand()) return;
+            // A command from another finger (Guard, a confirm) ends a press still live: it may not become a drag later.
+            pressing = false;
+            activePointerId = -1;
+            EndBoardInspect();
             ClearTapMove();
             bool wasTargeting = TargetingSlot >= 0;
             CancelTargeting();

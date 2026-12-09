@@ -230,6 +230,7 @@ namespace Convergence.App
             // ever catches a screen change that left one stranded) it must not outlive that screen, or
             // it silently blocks every future click with no error anywhere (see Confirm.DismissStale).
             Confirm.DismissStale();
+            InspectCard.Hide(); // a sticky inspect card belongs to the screen being left too
             // During a transition nothing is dropped: before its own mutation lands, the change queues
             // behind it (so Push(A) then Push(B) mid-fade leaves A under B, as it would without the fade);
             // after it, the change applies and mounts at once, still under the fade.

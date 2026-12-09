@@ -365,6 +365,8 @@ The game is a **deterministic pure-C# simulation** (`Convergence.Core`) with a *
 
 The player drags a hero **one tile at a time, cardinal only**. The UI turns the finger position into cardinal steps (`BattleScreen.ExtendPath`: dominant axis first; if that step is blocked, try the other axis once, else hold position) and the committed `MoveCommand.Path` is a list of one-tile steps.
 
+One finger owns a board press (GG-T2578): a second finger can't start another press, steer it or end it. A press that loses its pointer capture with no release (a system gesture, palm rejection) is a cancel, not a drop: the hero goes back with no time spent and a hold card closes. A command from elsewhere (Guard, a Confirm) ends any live press that hasn't become a drag, and no press becomes a drag during playback or an aim; a drop while examining snaps back.
+
 When a step enters a tile **already occupied** by any actor (ally **or** enemy):
 - The dragging hero takes that tile.
 - The occupant is moved to the tile the dragging hero **just left**.
@@ -6246,7 +6248,7 @@ Owner: "measure things in agnostic units" and "all overflow should be avoided wh
 ### 26.8 App lifecycle on phones (GG-T480)
 
 - **Leaving the app** (home button, app switcher, an incoming call: `OnApplicationPause(true)`) writes the save first, because Android may kill a backgrounded app without warning. The battle itself is not saved: a battle the OS kills is lost and the save is where it was before the stage (the battle only commits on victory, defeat or retreat).
-- **Losing focus** (the notification shade, a system dialog: `OnApplicationFocus(false)`) and leaving both hold the game: the current screen gets `GameScreen.OnAppSuspended`, which opens the battle's pause menu (§GG-T126 pause: the clock, playback and sounds stop), and `AudioListener.pause` holds the music and every ringing effect mid-clip. Coming back brings the sound back; the battle waits on its pause menu for **Resume**.
+- **Losing focus** (the notification shade, a system dialog: `OnApplicationFocus(false)`) and leaving both hold the game: the current screen gets `GameScreen.OnAppSuspended`, which opens the battle's pause menu (§GG-T126 pause: the clock, playback and sounds stop; a held drag snaps back and a hold card closes, GG-T2578), and `AudioListener.pause` holds the music and every ringing effect mid-clip. Coming back brings the sound back; the battle waits on its pause menu for **Resume**.
 - Only phones do this. The desktop build keeps running unfocused (the harness drives it in the background) unless it is started with `-pauseOnFocusLoss`.
 - **Quitting** writes the save (`OnApplicationQuit`).
 - **Android's back button** (and back gesture) arrives as the Escape key and does what Escape does: the screen's `OnBack`, then the router's Back. With nothing to go back to (the Title, the Camp) it asks "Quit the game? Your progress is saved."; Back again cancels the question.

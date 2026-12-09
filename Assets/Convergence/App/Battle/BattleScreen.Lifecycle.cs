@@ -58,6 +58,9 @@ namespace Convergence.App
             ReleaseStageArt(); // GG-T1205
             if (pauseVeil != null) { pauseVeil.RemoveFromHierarchy(); pauseVeil = null; ResumeBattle(); }
             CloseAbilities(false);
+            StopRoutine(ref playRoutine);
+            StopRoutine(ref dragRoutine);
+            InspectCard.Hide();
             awayOnSettings = false;
             Tween.Instant = false; // GG-T1967: a playback cut short never leaves the next screen instant
             // The billboard lives on the Overlay too; without this, each battle left one behind (lines from the
@@ -152,7 +155,7 @@ namespace Convergence.App
             board.Root.RegisterCallback<PointerDownEvent>(OnPointerDown);
             board.Root.RegisterCallback<PointerMoveEvent>(OnPointerMove);
             board.Root.RegisterCallback<PointerUpEvent>(OnPointerUp);
-            board.Root.RegisterCallback<PointerCaptureOutEvent>(_ => { if (dragging) CommitDrag(); pressing = false; });
+            board.Root.RegisterCallback<PointerCaptureOutEvent>(OnPointerCaptureOut);
 
             BuildAnnouncementBand(shake);
             BuildAbilityBar(shake);
@@ -255,8 +258,14 @@ namespace Convergence.App
         }
 
         /// <summary>GG-T480: the phone went to the background (a call, the home button, the notification shade) — the
-        /// battle stops on its pause menu, so coming back finds it exactly where it was, waiting for "Resume".</summary>
-        public override void OnAppSuspended() => OpenMenu();
+        /// battle stops on its pause menu, so coming back finds it exactly where it was, waiting for "Resume".
+        /// The finger left with the app: its drag snaps back and its hold card closes (the bot's own drag holds, paused).</summary>
+        public override void OnAppSuspended()
+        {
+            if (!simulatingDrag) CancelPress();
+            InspectCard.Hide();
+            OpenMenu();
+        }
 
         private void OpenMenu()
         {
