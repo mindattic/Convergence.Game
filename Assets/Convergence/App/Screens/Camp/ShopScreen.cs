@@ -76,7 +76,7 @@ namespace Convergence.App
                     Ui.Section(Shop.Sections[section], list).name = "shop-section-" + Shop.Sections[section].ToLowerInvariant();
                 }
                 cart.TryGetValue(item.Id, out var q);
-                int price = selling ? Shop.SellPrice(item) : item.BaseCost;
+                int price = selling ? Shop.SellValue(S, item, 1) : item.BaseCost;
                 int max = selling ? S.Count(item.Id) : Shop.MaxBuy(S, item);
                 // The value is the price, with "own 2" in small type under it once you have some (GG-T454). GG-T515: one
                 // line "250 G · own 15" was wide enough, beside the −/0/+ counter, to squeeze names onto three hyphenated
@@ -106,7 +106,7 @@ namespace Convergence.App
                     Ui.Note(fit, list, upgrade ? "good" : "dim").name = "shop-fit-" + item.Id;
             }
             var fr = Ui.Footer(body, "shop-footer");
-            int total = Shop.CartTotal(C, cart, selling);
+            int total = Shop.CartTotal(C, cart, selling, S);
             Ui.Heading(selling ? $"Receive: {Ui.Gold(total)}" : $"Pay: {Ui.Gold(total)}", fr, "grow " + (!selling && total > S.Gold ? "bad" : "gold"));
             var commit = RowIcon.IconButton(selling ? "Sell" : "Buy", RowKind.Confirm, () =>
             {
@@ -138,7 +138,7 @@ namespace Convergence.App
             foreach (var o in offers)
             {
                 var offer = o;
-                var row = ItemUi.Row(offer.Item, Ui.Gold(offer.Price), () => { bargainSelected = offer.Item.Id; Refresh(); }, list);
+                var row = ItemUi.Row(offer.Item, offer.Sold ? "Sold" : Ui.Gold(offer.Price), () => { bargainSelected = offer.Item.Id; Refresh(); }, list);
                 if (bargainSelected == offer.Item.Id) Ui.Select(row);
             }
             var sel = offers.FirstOrDefault(o => o.Item.Id == bargainSelected);
@@ -153,12 +153,12 @@ namespace Convergence.App
             Ui.Gauge((float)offer.Durability / offer.Item.Durability, w, 320);
             Ui.Para("Used gear: cheap now, but it can shatter mid-battle before you get a chance to repair it.", w, "warn");
             bool owned = S.Count(offer.Item.Id) >= offer.Item.MaxStack;
-            var btn = RowIcon.IconButton(owned ? "Already owned" : $"Buy for {Ui.Gold(offer.Price)}", RowKind.Confirm, () =>
+            var btn = RowIcon.IconButton(offer.Sold ? "Sold" : owned ? "Already owned" : $"Buy for {Ui.Gold(offer.Price)}", RowKind.Confirm, () =>
             {
                 bargainSelected = null;
                 Done(Bargains.Buy(C, S, offer.Item.Id));
             }, "btn--primary", Ui.Actions(w));
-            Ui.SetEnabled(btn, !owned && S.Gold >= offer.Price);
+            Ui.SetEnabled(btn, !offer.Sold && !owned && S.Gold >= offer.Price);
         }
     }
 }

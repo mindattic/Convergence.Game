@@ -153,7 +153,7 @@ namespace Convergence.Meta
                     if (merchant && (owned == null || MetaHeuristics.Score(owned) <= current))
                     {
                         var bargain = Bargains.Shelf(c, s)
-                            .Where(o => Equipment.Fits(c, h, o.Item, slot) && o.Price <= s.Gold / 2 && o.Durability >= o.Item.Durability * MinSafeBargainDurabilityFraction)
+                            .Where(o => !o.Sold && Equipment.Fits(c, h, o.Item, slot) && o.Price <= s.Gold / 2 && o.Durability >= o.Item.Durability * MinSafeBargainDurabilityFraction)
                             .OrderByDescending(o => MetaHeuristics.Score(o.Item)).FirstOrDefault();
                         if (bargain != null && MetaHeuristics.Score(bargain.Item) > current)
                         {

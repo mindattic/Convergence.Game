@@ -47,36 +47,78 @@ namespace Convergence.Meta
 
         public static int MaxBuy(SaveData s, ItemDef i) => Math.Max(0, i.MaxStack - s.Count(i.Id));
 
-        public static int CartTotal(ContentDb c, Dictionary<string, int> cart, bool selling) =>
-            cart.Sum(kv => { var i = c.TryItem(kv.Key); return i == null ? 0 : kv.Value * (selling ? SellPrice(i) : i.BaseCost); });
-
-        public static Result Buy(ContentDb c, SaveData s, Dictionary<string, int> cart)
+        /// <summary>GG-T2570: what a worn copy (§24.5) with <paramref name="durability"/> left fetches: its share of
+        /// <see cref="SellPrice"/>, at least 1. A factory-fresh copy, or gear without durability, fetches the full price.</summary>
+        public static int WornSellPrice(ItemDef i, int durability)
         {
-            int total = CartTotal(c, cart, false);
-            if (total <= 0) return Result.Fail("Nothing to buy");
-            if (total > s.Gold) return Result.Fail("Not enough gold");
+            int unit = SellPrice(i);
+            if (unit <= 0 || i.Durability <= 0 || durability >= i.Durability) return unit;
+            return Math.Max(1, (int)((long)unit * Math.Max(0, durability) / i.Durability));
+        }
+
+        /// <summary>GG-T2570: the gold <paramref name="n"/> bag copies of <paramref name="i"/> fetch. The bag keeps its least-worn
+        /// copies (<see cref="SaveData.AddItem"/>), so fresh copies leave first, then the most-worn, each at <see cref="WornSellPrice"/>.</summary>
+        public static int SellValue(SaveData s, ItemDef i, int n)
+        {
+            if (i == null || n <= 0) return 0;
+            int unit = SellPrice(i);
+            if (s == null || i.Durability <= 0 || !s.Worn.TryGetValue(i.Id, out var worn) || worn.Count == 0) return n * unit;
+            int wornLeaving = Math.Min(n, Math.Max(0, worn.Count - (s.Count(i.Id) - n)));
+            var leaving = worn.OrderBy(w => w.Enchant != null).ThenBy(w => w.Durability).Take(wornLeaving);
+            return (n - wornLeaving) * unit + leaving.Sum(w => WornSellPrice(i, w.Durability));
+        }
+
+        /// <summary>GG-T2570: a cart keyed by each item's own id, so "potion" and "Potion" (one item, <see cref="ContentDb.TryItem"/>)
+        /// count together; null when a key names no item or a quantity is negative.</summary>
+        private static Dictionary<ItemDef, int> Lines(ContentDb c, Dictionary<string, int> cart)
+        {
+            var lines = new Dictionary<ItemDef, int>();
             foreach (var kv in cart)
             {
                 var i = c.TryItem(kv.Key);
-                if (i != null && kv.Value > 0 && !VendorTiers.OnShelf(c, s, i))
+                if (i == null || kv.Value < 0) return null;
+                lines.TryGetValue(i, out var q);
+                lines[i] = q + kv.Value;
+            }
+            return lines;
+        }
+
+        /// <summary>The cart's price: <see cref="ItemDef.BaseCost"/> each to buy, <see cref="SellValue"/> to sell (worn copies at their
+        /// durability share, GG-T2570).</summary>
+        public static int CartTotal(ContentDb c, Dictionary<string, int> cart, bool selling, SaveData s = null) =>
+            Lines(c, cart)?.Sum(kv => selling ? SellValue(s, kv.Key, kv.Value) : kv.Value * kv.Key.BaseCost) ?? 0;
+
+        public static Result Buy(ContentDb c, SaveData s, Dictionary<string, int> cart)
+        {
+            var lines = Lines(c, cart);
+            if (lines == null) return Result.Fail("The Merchant doesn't sell that");
+            int total = CartTotal(c, cart, false, s);
+            if (total <= 0) return Result.Fail("Nothing to buy");
+            if (total > s.Gold) return Result.Fail("Not enough gold");
+            foreach (var kv in lines)
+            {
+                var i = kv.Key;
+                if (kv.Value > 0 && !VendorTiers.OnShelf(c, s, i))
                     return Result.Fail($"{i.Name} isn't in stock yet ({VendorTiers.OpensHint(c, VendorTiers.ShopTier(i))})");
-                if (i == null || kv.Value < 0 || kv.Value > MaxBuy(s, i)) return Result.Fail($"Can't carry more {i?.Name}");
+                if (kv.Value > MaxBuy(s, i)) return Result.Fail($"Can't carry more {i.Name}");
             }
             s.Gold -= total;
-            foreach (var kv in cart) { s.AddItem(kv.Key, kv.Value); if (kv.Value > 0) s.ShopBought?.Add(kv.Key); }
+            foreach (var kv in lines) { s.AddItem(kv.Key.Id, kv.Value); if (kv.Value > 0) s.ShopBought?.Add(kv.Key.Id); }
             return Result.Success($"Bought for {total}g");
         }
 
         public static Result Sell(ContentDb c, SaveData s, Dictionary<string, int> cart)
         {
-            foreach (var kv in cart)
+            var lines = Lines(c, cart);
+            if (lines == null) return Result.Fail("You don't have that many");
+            foreach (var kv in lines)
             {
-                if (kv.Value < 0 || kv.Value > s.Count(kv.Key)) return Result.Fail("You don't have that many");
-                if (kv.Value > 0 && !CanSell(c.TryItem(kv.Key))) return Result.Fail($"The Merchant won't buy {c.TryItem(kv.Key)?.Name ?? kv.Key}");
+                if (kv.Value > s.Count(kv.Key.Id)) return Result.Fail("You don't have that many");
+                if (kv.Value > 0 && !CanSell(kv.Key)) return Result.Fail($"The Merchant won't buy {kv.Key.Name}");
             }
-            int total = CartTotal(c, cart, true);
+            int total = CartTotal(c, cart, true, s);
             if (total <= 0) return Result.Fail("Nothing to sell");
-            foreach (var kv in cart) s.AddItem(kv.Key, -kv.Value);
+            foreach (var kv in lines) s.AddItem(kv.Key.Id, -kv.Value);
             s.Gold += total;
             return Result.Success($"Sold for {total}g");
         }

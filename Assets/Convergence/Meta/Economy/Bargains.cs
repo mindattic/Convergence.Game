@@ -16,6 +16,8 @@ namespace Convergence.Meta
         public int Price;
         /// <summary>Starting durability the piece carries if bought (10-40% of <see cref="ItemDef.Durability"/>).</summary>
         public int Durability;
+        /// <summary>Already bought this rotation (<see cref="SaveData.BargainsBought"/>): shown as sold, can't be bought again (GG-T2570).</summary>
+        public bool Sold;
     }
 
     /// <summary>
@@ -52,11 +54,14 @@ namespace Convergence.Meta
                 remaining.RemoveAt(pick);
                 float priceFrac = MinPriceFraction + (float)rng.NextDouble() * (MaxPriceFraction - MinPriceFraction);
                 float durFrac = MinDurabilityFraction + (float)rng.NextDouble() * (MaxDurabilityFraction - MinDurabilityFraction);
+                int durability = Math.Max(1, (int)Math.Round(item.Durability * durFrac));
                 offers.Add(new BargainOffer
                 {
                     Item = item,
-                    Price = Math.Max(1, (int)Math.Round(item.BaseCost * priceFrac)),
-                    Durability = Math.Max(1, (int)Math.Round(item.Durability * durFrac)),
+                    // GG-T2570: never at or below what the Merchant pays back for the worn piece, so buy-and-sell can't mint gold.
+                    Price = Math.Max(Math.Max(1, (int)Math.Round(item.BaseCost * priceFrac)), Shop.WornSellPrice(item, durability) + 1),
+                    Durability = durability,
+                    Sold = s.BargainsBought?.Contains(item.Id) ?? false,
                 });
             }
             return offers;
@@ -66,17 +71,23 @@ namespace Convergence.Meta
         {
             var offer = Shelf(c, s).FirstOrDefault(o => o.Item.Id == itemId);
             if (offer == null) return Result.Fail("Not on the shelf");
+            if (offer.Sold) return Result.Fail("Already sold");
             if (s.Count(itemId) >= offer.Item.MaxStack) return Result.Fail("Can't carry more");
             if (s.Gold < offer.Price) return Result.Fail("Not enough gold");
             s.Gold -= offer.Price;
             s.AddItem(itemId, 1);
+            (s.BargainsBought ??= new HashSet<string>()).Add(offer.Item.Id);
             // Marks the copy as worn on arrival so equipping it pulls this rolled durability, not factory-fresh.
             if (!s.Worn.TryGetValue(itemId, out var list)) s.Worn[itemId] = list = new List<WornGear>();
             list.Add(new WornGear { Durability = offer.Durability, Repairs = 0 });
             return Result.Success($"Bought worn {offer.Item.Name} for {offer.Price}g");
         }
 
-        /// <summary>Turns the shelf over. Called once per finished battle, win or lose (<see cref="BattleFactory.Commit"/>).</summary>
-        public static void Rotate(SaveData s) => s.BargainRotation++;
+        /// <summary>Turns the shelf over, restocking every offer. Called once per finished battle, win or lose (<see cref="BattleFactory.Commit"/>).</summary>
+        public static void Rotate(SaveData s)
+        {
+            s.BargainRotation++;
+            s.BargainsBought?.Clear();
+        }
     }
 }

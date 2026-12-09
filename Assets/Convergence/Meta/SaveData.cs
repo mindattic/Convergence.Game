@@ -80,6 +80,9 @@ namespace Convergence.Meta
         /// <summary>Advances once per finished battle; seeds the Merchant's "Used / Bargain" shelf so it
         /// turns over on every return to camp but replays identically from the same save (GG-T38).</summary>
         public int BargainRotation;
+        /// <summary>GG-T2570: this rotation's Bargain offers already bought (item ids). Each offer sells once per rotation;
+        /// <see cref="Bargains.Rotate"/> empties it. Older saves load it empty.</summary>
+        public HashSet<string> BargainsBought = new HashSet<string>();
         /// <summary>Chests opened so far (GG-T301): seeds each chest's roll, so a save replays its chests identically.</summary>
         public int ChestsOpened;
         /// <summary>Themes whose campaign milestone reward has been paid (GG-T301, <see cref="ThemeDef.MilestoneReward"/>).</summary>
