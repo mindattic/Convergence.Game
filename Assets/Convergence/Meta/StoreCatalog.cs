@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Convergence.Core.Content;
 
 namespace Convergence.Meta
 {
@@ -83,6 +84,17 @@ namespace Convergence.Meta
 
         public static StoreProduct Of(string productId) =>
             string.IsNullOrEmpty(productId) ? null : Products.FirstOrDefault(p => p.Id == productId);
+
+        /// <summary>The products 1.0 sells for real money (GG-T1445, GG-T2447): the Shard packs and every product a real-money
+        /// offer in offers.json names, in catalogue order. The season pass and the cosmetic bundles stay in the catalogue
+        /// but are never registered with a store or offered for money.</summary>
+        public static List<StoreProduct> OnSale(ContentDb c)
+        {
+            var offered = new HashSet<string>(c?.OfferOrder.Where(Offers.ForMoney).Select(o => o.ProductId) ?? Enumerable.Empty<string>());
+            return Products.Where(p => DiamondStore.IsPack(p.Id) || offered.Contains(p.Id)).ToList();
+        }
+
+        public static bool Sells(ContentDb c, string productId) => OnSale(c).Any(p => p.Id == productId);
 
         /// <summary>How many of <paramref name="p"/> this wallet bought, refunds excluded.</summary>
         public static int Bought(AccountWallet w, StoreProduct p) =>

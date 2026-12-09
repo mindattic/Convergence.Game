@@ -79,7 +79,7 @@ namespace Convergence.App
         {
             var panel = Ui.Panel(body, "Premium Track", false, "pass-premium");
             Ui.Para("Unlock the premium reward on every tier, including the ones you've already reached.", panel);
-            var product = StoreCatalog.Of(season.ProductId);
+            var product = StoreCatalog.Sells(C, season.ProductId) ? StoreCatalog.Of(season.ProductId) : null;
             var store = DiamondStores.Current;
             var act = Ui.Actions(panel);
             if (product != null)
@@ -206,7 +206,7 @@ namespace Convergence.App
         {
             var w = DiamondExchange.Wallet;
             var store = DiamondStores.Current;
-            var product = StoreCatalog.Of(season.ProductId);
+            var product = StoreCatalog.Sells(C, season.ProductId) ? StoreCatalog.Of(season.ProductId) : null;
             if (DiamondStores.InFlight != null || product == null) return;
             if (!store.Connected) { Answer(PurchaseResult.Of(PurchaseKind.Unavailable, store.Status, product.Id)); return; }
             if (SpendLimits.NeedsAge(w)) { SpendGate.AskAge(w, () => BuyWithMoney(season)); return; }

@@ -182,8 +182,11 @@ namespace Convergence.App
 
         private void FetchProducts()
         {
-            productsFailed = false;
-            store.FetchProducts(StoreCatalog.Products.Select(p => new ProductDefinition(p.Id,
+            // GG-T2447: only what 1.0 sells, read from offers.json, so wait (retrying) until the content has loaded.
+            var content = GameApp.I?.Content;
+            productsFailed = content == null;
+            if (content == null) return;
+            store.FetchProducts(StoreCatalog.OnSale(content).Select(p => new ProductDefinition(p.Id,
                 p.Type == Convergence.Meta.ProductType.NonConsumable ? UnityEngine.Purchasing.ProductType.NonConsumable : UnityEngine.Purchasing.ProductType.Consumable)).ToList());
         }
 
