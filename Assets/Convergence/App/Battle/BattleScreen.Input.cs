@@ -657,10 +657,12 @@ namespace Convergence.App
                     if (u.Id != heroId && shove.IsShoved(u.Id) && board.Units.TryGetValue(u.Id, out var sv))
                         App.StartCoroutine(Tween.Pop(sv.Root, 1.1f, 0.2f));
             }
+            string power = PowerSiteNote(pv, heroId, shove); // GG-T2442
             if (pv.Pincers.Count == 0)
             {
                 int foes = shove.Displaced.Count(d => d.IsEnemy);
-                ShowBanner(foes > 0 ? (foes > 1 ? $"Shoving {foes} foes" : "Shoving a foe") : "");
+                string move = foes > 0 ? (foes > 1 ? $"Shoving {foes} foes" : "Shoving a foe") : "";
+                ShowBanner(power.Length == 0 ? move : move.Length == 0 ? power : move + " · " + power);
                 return;
             }
             string banner = pv.Pincers.Count > 1 ? $"PINCER ×{pv.Pincers.Count}!" : "PINCER!";
@@ -674,9 +676,35 @@ namespace Convergence.App
                 if (p.A.IsHero && p.A.WeaponId != null && p.A.WeaponDurability == 1) { shatterer = p.A; break; }
                 if (p.B.IsHero && p.B.WeaponId != null && p.B.WeaponDurability == 1) { shatterer = p.B; break; }
             }
+            if (power.Length > 0) banner += " · " + power;
             if (shatterer != null)
                 banner += $"  This pincer will shatter your {App.Content.TryItem(shatterer.WeaponId)?.Name ?? "weapon"}!";
             ShowBanner(banner);
+        }
+
+        /// <summary>GG-T2442 (BIBLE §14.26): what the drop does with power sites, for the drag banner: a leyline pincer's
+        /// bonus, the dragged hero landing on a site, a foe shoved off one. "" when the drop touches none.</summary>
+        private string PowerSiteNote(MovePreview pv, int heroId, ShovePreview shove)
+        {
+            if (State.PowerSites.Count == 0) return "";
+            foreach (var p in pv.Pincers)
+            {
+                if (!pv.Positions.TryGetValue(p.A.Id, out var a) || !pv.Positions.TryGetValue(p.B.Id, out var b)) continue;
+                if (PowerSites.SharedLeyline(State, p.A, a, p.B, b) != null)
+                    return $"Leyline pincer +{Mathf.RoundToInt(BattleConfig.PowerLeylinePincerBonus * 100f)}%";
+            }
+            var hero = State.UnitById(heroId);
+            if (hero != null && pv.Positions.TryGetValue(heroId, out var at) && PowerSites.Under(State, hero, at) is PowerSiteDef site)
+            {
+                int pct = Mathf.RoundToInt((site.Kind == PowerSiteKind.Place ? BattleConfig.PowerPlaceBonus : BattleConfig.PowerLeylineBonus) * 100f);
+                return $"{(site.Kind == PowerSiteKind.Place ? "Place of power" : "Leyline")}: skills and spells +{pct}%";
+            }
+            foreach (var d in shove.Displaced)
+            {
+                if (!d.IsEnemy || !(State.UnitById(d.UnitId) is Unit foe)) continue;
+                if (PowerSites.StandValue(State, foe, d.From) > PowerSites.StandValue(State, foe, d.To)) return $"Knocks the {foe.Name} off its power site";
+            }
+            return "";
         }
 
         /// <summary>GG-T190: a displaced actor's ghost tile plus an arrow to where the drop leaves it (amber for a foe, blue for a hero).</summary>

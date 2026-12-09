@@ -248,6 +248,10 @@ namespace Convergence.App
                 case AfterimageLeftEvent al: return AfterimageLeftAnim(al); // GG-T867: the Speedster's dash and its afterimage
                 case AfterimageFadedEvent af: return AfterimageFadedAnim(af);
                 case BoonStolenEvent bs: return SwipeAnim(bs); // GG-T866: Swipe Boon's snatch
+                case PowerBoostEvent pb: // GG-T2442 (BIBLE §14.26): the boost called out on the caster (both ends of a leyline pincer)
+                    App.Audio.Sfx("battle.powerup", 0.6f);
+                    if (pb.Pincer && pb.PartnerId >= 0) App.StartCoroutine(FloatText(pb.PartnerId, CombatTextKind.Buff, $"Leyline +{pb.Percent}%", 0.2f));
+                    return FloatText(pb.UnitId, CombatTextKind.Buff, pb.Pincer ? $"Leyline +{pb.Percent}%" : $"{(pb.Kind == PowerSiteKind.Place ? "Power" : "Leyline")} +{pb.Percent}%", 0.25f);
                 case TrapPlacedEvent tp: board.SyncTraps(State); App.Audio.Sfx("battle.trap"); return FloatText(tp.ById, CombatTextKind.Debuff, "Snare!", 0.3f);
                 case TrapTriggeredEvent tt: board.SyncTraps(State); App.Audio.Sfx("battle.trap"); return FloatText(tt.UnitId, CombatTextKind.Debuff, "Trap!", 0.25f);
                 case TrapClearedEvent tc: board.SyncTraps(State); App.Audio.Sfx("battle.trap"); return FloatText(tc.ById, CombatTextKind.Support, tc.Into == null ? "Cleared!" : "Changed!", 0.25f); // GG-T371

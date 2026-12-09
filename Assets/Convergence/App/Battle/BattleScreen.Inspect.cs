@@ -250,7 +250,7 @@ namespace Convergence.App
         }
 
         /// <summary>An examine tap on the board: the unit there (its sheet, gated by the Bestiary), else a pickup, else a
-        /// queued hazard aimed at the tile, else the region mark painted on it.</summary>
+        /// queued hazard aimed at the tile, else the region mark painted on it, else a power site (GG-T2442).</summary>
         private void ExamineTile(Coord tile)
         {
             examineNote = null;
@@ -272,6 +272,8 @@ namespace Convergence.App
                 examineCard = b => BuildHazardCard(b, he);
             else if (RegionBoard.Sees(mark, Team.Hero))
                 examineCard = b => MarkCard(b, mark);
+            else if (PowerSites.At(State, tile) is PowerSiteDef site) // GG-T2442
+                examineCard = b => PowerSiteCard(b, site);
             else examineNote = "Nothing here: an empty tile.";
             App.Audio.Sfx("ui.click");
             SyncPanel();

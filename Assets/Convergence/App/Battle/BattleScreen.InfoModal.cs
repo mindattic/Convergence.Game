@@ -19,7 +19,7 @@ namespace Convergence.App
     /// </summary>
     public sealed partial class BattleScreen
     {
-        private enum InfoKind { None, Unit, Pickup, Amp, Hazard, Mark }
+        private enum InfoKind { None, Unit, Pickup, Amp, Hazard, Mark, PowerSite }
 
         private InfoKind infoKind;
         /// <summary>The picked unit's or pickup's id.</summary>
@@ -45,6 +45,7 @@ namespace Convergence.App
             infoTile = tile;
             if (HazardAt(tile) != null) infoKind = InfoKind.Hazard;
             else if (RegionBoard.Sees(State.Region?.At(tile), Team.Hero)) infoKind = InfoKind.Mark;
+            else if (PowerSites.At(State, tile) != null) infoKind = InfoKind.PowerSite; // GG-T2442
         }
 
         private TimelineEntry HazardAt(Coord tile) =>
@@ -71,6 +72,9 @@ namespace Convergence.App
                 case InfoKind.Mark:
                     var mark = State.Region?.At(infoTile);
                     return RegionBoard.Sees(mark, Team.Hero) ? b => MarkCard(b, mark) : (Func<VisualElement, bool>)null;
+                case InfoKind.PowerSite:
+                    var site = PowerSites.At(State, infoTile);
+                    return site == null ? null : (Func<VisualElement, bool>)(b => PowerSiteCard(b, site));
             }
             return null;
         }
@@ -145,6 +149,29 @@ namespace Convergence.App
                 hp.style.marginBottom = Space.S16;
             }
             return UnitSheet(body, u);
+        }
+
+        /// <summary>GG-T2442 (BIBLE §14.26): a place of power or a leyline explained from its own numbers and school, and who
+        /// stands on it now.</summary>
+        private bool PowerSiteCard(VisualElement body, PowerSiteDef site)
+        {
+            if (site == null) return false;
+            bool place = site.Kind == PowerSiteKind.Place;
+            int pct = Mathf.RoundToInt((place ? BattleConfig.PowerPlaceBonus : BattleConfig.PowerLeylineBonus) * 100f);
+            int school = Mathf.RoundToInt(BattleConfig.PowerSchoolBonus * 100f);
+            string schoolName = site.School is DamageType t ? t.ToString() : null;
+            var bullets = new List<string>
+            {
+                $"A skill or spell cast by whoever stands on it, hero or foe, deals and heals +{pct}%. Items, buffs and moves gain nothing.",
+                schoolName != null ? $"A {schoolName} ability gains +{school}% more here (+{pct + school}% in all)." : "It favours no school: every skill and spell gains the same.",
+                "Where the caster stands when the ability lands counts: shove or pull a foe off it before its spell resolves and the boost is gone.",
+            };
+            if (!place) bullets.Add($"A pincer whose two attackers both stand on this leyline hits +{Mathf.RoundToInt(BattleConfig.PowerLeylinePincerBonus * 100f)}% harder.");
+            if (place) bullets.Add("Where a leyline crosses it, the place's bonus counts; the two never add.");
+            var on = State.Units.Where(u => u.Alive && u.OnBoard && PowerSites.Under(State, u) == site).Select(u => u.Name).ToList();
+            string now = on.Count == 0 ? "Nobody stands on it." : $"On it now: {string.Join(", ", on)}.";
+            return InspectCard.Explain(body, null, place ? "Place of power" : "Leyline", schoolName != null ? $"Power site · {schoolName}" : "Power site",
+                BoardView.PowerSiteColor(site), $"Skills and spells cast from it +{pct}%. {now}", bullets);
         }
 
         /// <summary>The Power Amplifier explained (§1.2.6), its rule from its own numbers and its charge left (GG-T2424).</summary>

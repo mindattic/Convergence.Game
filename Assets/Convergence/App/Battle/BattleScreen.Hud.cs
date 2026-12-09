@@ -385,6 +385,7 @@ namespace Convergence.App
                 else v.SetGlow(Palette.White, 0f);
             }
             board.SyncTraps(State);
+            board.SyncPowerSites(State); // GG-T2442
             board.SyncRegion(State); // GG-T359
             board.SyncBlocks(State.Blocks);
             board.SyncAmplifier(State.Amplifier);

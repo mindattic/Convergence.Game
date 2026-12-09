@@ -3,6 +3,7 @@ using System.Linq;
 using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
+using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -108,6 +109,7 @@ namespace Convergence.App
                 });
                 return;
             }
+            if (StartPowerSiteLesson(s)) return; // GG-T2442
             if (State.Amplifier is Coord amp && Coach.Pending(s, "battle-amplifier"))
                 RunSystem("battle-amplifier", "Power Amplifier",
                     $"Pincer with an attacker beside the glowing diamond: the whole attack deals ×{BattleConfig.AmplifierDamageMultiplier:0.##} damage and fills the party's mana bar. Its ring shows the charge left. Walk into it to shove it into place.",
@@ -115,6 +117,22 @@ namespace Convergence.App
                     {
                         new CoachStep { Caption = "Pincer from a tile beside the Amplifier (tap it).", Area = () => State.Amplifier is Coord a ? TileRect(a) : null, Info = true, Valid = () => State.Amplifier.HasValue },
                     });
+        }
+
+        /// <summary>GG-T2442: the first battle with a power site on the board, a one-time hint on it.</summary>
+        private bool StartPowerSiteLesson(SaveData s)
+        {
+            if (State.PowerSites.Count == 0 || !Coach.Pending(s, "battle-power-site")) return false;
+            var site = State.PowerSites[0];
+            var tile = site.Tiles[0];
+            int pct = Mathf.RoundToInt(BattleConfig.PowerPlaceBonus * 100f), ley = Mathf.RoundToInt(BattleConfig.PowerLeylineBonus * 100f);
+            RunSystem("battle-power-site", site.Kind == PowerSiteKind.Place ? "Place of power" : "Leyline",
+                $"Stand on a glowing ring and your skills and spells hit and heal +{pct}% (a leyline's band, +{ley}%). Foes use them too: shove one off before its spell lands.",
+                new List<CoachStep>
+                {
+                    new CoachStep { Caption = "A power site: cast from here for more (tap it).", Area = () => TileRect(tile), Info = true, Valid = () => State.PowerSites.Count > 0 },
+                });
+            return true;
         }
 
         private Rect? PickupTileRect(int pickupId) => State.Pickups.FirstOrDefault(x => x.Id == pickupId) is Pickup p ? TileRect(p.At) : null;

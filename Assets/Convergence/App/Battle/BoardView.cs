@@ -545,6 +545,8 @@ namespace Convergence.App
             TileLayer = Layer("tiles");
             // GG-T1950: the grid over the tile art, a light core on a dark keyline so it holds 3:1 on every theme's art.
             GridLayer = Layer("grid");
+            // GG-T2442 (BIBLE §14.26): places of power and leylines, on the ground under everything that stands on it.
+            SitesLayer = Layer("power-sites");
             // Under the units: the streak trails behind the moving token (GG-T219).
             Trail = new TrailLayer { name = "trail" };
             Trail.style.position = Position.Absolute;
@@ -589,6 +591,8 @@ namespace Convergence.App
         }
 
         public readonly VisualElement GridLayer;
+        /// <summary>GG-T2442: the power sites' ground marks (<see cref="SyncPowerSites"/>), between the grid and the units.</summary>
+        public readonly VisualElement SitesLayer;
         private bool? gridOn, gridHeld;
 
         /// <summary>GG-T2429: Settings → Board grid. <paramref name="on"/> draws the full grid over the checkerboard tiles;
@@ -1021,6 +1025,35 @@ namespace Convergence.App
                 trapMarks.Add(e);
             }
         }
+
+        private string sitesKey;
+
+        /// <summary>GG-T2442 (BIBLE §14.26): a place of power as a glowing rune ring on its tile (one ring over a 2x2), a
+        /// leyline as a flowing band through its tiles' centres, each tinted by its school (gold with none). Sites never
+        /// change in a battle, so the marks are rebuilt only when the set does. Reduce Motion holds the glow steady.</summary>
+        public void SyncPowerSites(BattleState s)
+        {
+            var sites = s?.PowerSites;
+            string key = "";
+            if (sites != null) foreach (var site in sites) { key += site.Kind + ":" + site.School + ":"; foreach (var c in site.Tiles) key += c + ","; key += ";"; }
+            if (key == sitesKey) return;
+            sitesKey = key;
+            SitesLayer.Clear();
+            if (sites == null || sites.Count == 0) return;
+            bool calm = GameApp.I?.Settings?.ReduceMotion == true;
+            for (int i = 0; i < sites.Count; i++)
+            {
+                var site = sites[i];
+                var mark = new PowerSiteMark(site, PowerSiteColor(site)) { name = "power-site-" + i, pickingMode = PickingMode.Ignore };
+                mark.style.position = Position.Absolute;
+                mark.style.left = mark.style.top = mark.style.right = mark.style.bottom = Space.S0;
+                SitesLayer.Add(mark);
+                if (!calm) mark.schedule.Execute(() => { mark.Pulse = 0.5f + 0.5f * Mathf.Sin(Tween.Clock * 2.2f); mark.MarkDirtyRepaint(); }).Every(50);
+            }
+        }
+
+        /// <summary>A site's tint: its school's element colour, gold when it has none.</summary>
+        public static Color PowerSiteColor(PowerSiteDef site) => site?.School is DamageType t ? Palette.Element(t) : Palette.Gold;
 
         private readonly List<VisualElement> regionMarks = new List<VisualElement>();
         private readonly HashSet<string> regionSeen = new HashSet<string>();

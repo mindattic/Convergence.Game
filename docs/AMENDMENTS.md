@@ -2136,6 +2136,10 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
 
 - **Enchanter's Wagon 700 / 1,600 G -> 250 / 350 G:** at the old prices a level paid back only after 23 / 53 Master armor enchants (30 G saved each). Armor (40 / 150 G) and weapon enchant (60-250 G) prices are in band against stage pay at her stage-10 join and did not move (BIBLE §25.3.4, `EnchantBalanceTests`).
 
+## 2026-12-09 — Power sites drawn and explained (GG-T2442, part of GG-T2432)
+
+- **Places of power and leylines on the board:** a rune ring for a place, a glowing band for a leyline, tinted by school; the drag banner, a boost callout, an Info card and a first-sight coach hint name the bonus (BIBLE §14.26). The numbers are the GG-T2441 rules' own; balance is still unmeasured.
+
 ## 2026-12-09 — The resting chip's diamond comes back (GG-T2444)
 
 - **Four faces in a diamond:** owner, 2026-12-07: bring back the four icons arranged in a diamond from when the timeline was on top. The resting chip's row of three faces becomes the old tray's lattice (left, top, bottom, right on a dark diamond socket) beside its "Back in" line; past four, the line leads with "+N" (BIBLE resting chip).
