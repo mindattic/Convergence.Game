@@ -118,7 +118,7 @@ Every tappable goes through `Ui.Pressable`, which sinks it and plays the `ui.pre
 - **Default**: at rest.
 - **Pressed** (`.is-pressed`, while the finger is down): the control sinks. Buttons drop onto their lip; rows and cards scale to 95 to 98.5 % and darken.
 - **Selected-pressed** (`.menu-row--selected`, `.tap--selected`; GG-T1923, GG-T1942): after the first tap of a select-then-confirm control. A darker inset well (black at 0.38), a 3-px frame in the frame colour with a dark top edge, a 3-px sink at 98.5 %. A button stays sunk on its lip with a dark top edge. One thing is selected per screen.
-- **Disabled** (`.menu-row--disabled`, `.btn--disabled`): a menu row's text and icon at 0.6 opacity (still 4.5:1). A button of any variant (normal, primary, danger, small, icon) is not faded: it takes one muted face with a dim rim and full-opacity text, and loses its lip, so it sits flat with no elevation (the non-colour cue, GG-T2162). It does not sink, and a tap toasts the reason when there is one.
+- **Disabled** (`.menu-row--disabled`, `.btn--disabled`): a menu row's text and icon at 0.65 opacity (still 4.5:1, a Rare name included, GG-T2227). A button of any variant (normal, primary, danger, small, icon) is not faded: it takes one muted face with a dim rim and full-opacity text, and loses its lip, so it sits flat with no elevation (the non-colour cue, GG-T2162). It does not sink, and a tap toasts the reason when there is one.
 
   | Theme | Face | Text | Text contrast |
   |---|---|---|---|
@@ -195,7 +195,7 @@ Every caravan vendor opens the same screen: the vendor in full portrait in the b
 
 **States**
 - Rows follow R3: nothing selected on arrival; the first tap selects (pressed in, `ui.select`) and swaps the speech line to the row's caption; a tap on the selected row confirms (`ui.confirm`). Exit is a row like the others; the header's Back is a single tap, as on every page.
-- Talk with an unseen topic carries a `Ui.Badge("New")` at the row's right, replacing today's "Talk!" label (`HubPage`'s header button, which this row replaces). Talk with no topic is a disabled row (0.6 opacity): it does not select, and a tap toasts "Nothing new to say." The menu keeps its shape every visit.
+- Talk with an unseen topic carries a `Ui.Badge("New")` at the row's right, replacing today's "Talk!" label (`HubPage`'s header button, which this row replaces). Talk with no topic is a disabled row (0.65 opacity): it does not select, and a tap toasts "Nothing new to say." The menu keeps its shape every visit.
 - A screen opened from a row is today's station screen, without the tabs that became rows; its Back returns to the vendor menu. The portrait stays behind it under the `.veil` tint, so the list still reads against a 0.94 pane.
 - Motion: the portrait fades in over `Timing.Standard` on arrival; the menu and speech window use the ordinary screen fade. Reduce Motion changes nothing here.
 

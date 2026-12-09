@@ -43,14 +43,13 @@ namespace Convergence.App
             var greet = ShopBark(C, "aetherist/greet");
             if (greet != null) Ui.Para(greet, bal, "dim");
 
-            if (refining) RefinePanel(body, dust, maxRefine);
-            else BuyPanel(body, maxBuy);
+            var action = refining ? RefinePanel(body, dust, maxRefine) : BuyPanel(body, maxBuy);
 
             Ui.Note($"{DustEconomy.DustPerShard} {DustEconomy.DustName} refines into 1 {ShardText.Short}. {DustEconomy.DustName} costs {DustEconomy.GoldPerDust} G a piece here — " +
-                $"buying {ShardText.Plural} outright at the {ShardText.Store} is the better rate; Dust is the free-play path, earned in battle.", body);
+                $"buying {ShardText.Plural} outright at the {ShardText.Store} is the better rate; Dust is the free-play path, earned in battle.", action);
         }
 
-        private void BuyPanel(VisualElement body, int maxBuy)
+        private VisualElement BuyPanel(VisualElement body, int maxBuy)
         {
             var buy =Ui.Panel(body, "Buy Dust with gold", false, "aetherist-buy-panel");
             var pick = Ui.Actions(buy);
@@ -66,9 +65,10 @@ namespace Convergence.App
             var buyBtn = RowIcon.IconButton($"Buy {buyAmount:N0} {DustEconomy.DustName}", RowKind.Confirm, () => Done(DustEconomy.Buy(C, S, buyAmount), true, "ui.buy"), "btn--primary", buy);
             buyBtn.name = "aetherist-buy";
             Ui.SetEnabled(buyBtn, buyAmount <= maxBuy);
+            return buy;
         }
 
-        private void RefinePanel(VisualElement body, int dust, int maxRefine)
+        private VisualElement RefinePanel(VisualElement body, int dust, int maxRefine)
         {
             var refine =Ui.Panel(body, "Refine into " + ShardText.Plural, false, "aetherist-refine-panel");
             var rpick = Ui.Actions(refine);
@@ -92,6 +92,7 @@ namespace Convergence.App
             }, "btn--primary", refine);
             refineBtn.name = "aetherist-refine";
             Ui.SetEnabled(refineBtn, refineAmount <= maxRefine);
+            return refine;
         }
 
         /// <summary>A random line for this shop occasion, or null with nothing authored for it yet.</summary>

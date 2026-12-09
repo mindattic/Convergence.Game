@@ -294,9 +294,9 @@
    (non-text contrast over 3:1 on every window, so it never reads by colour alone) and a small sink. A tap on it confirms. */
 .menu-row--selected { background-color: var(--color-well); border-color: var(--color-frame); border-top-color: var(--color-well-edge); translate: 0 3px; scale: 0.985 0.985; }
 /* GG-T495: a locked row greys its name, value and icon, not the whole row, so the hint under it ("Joins when gear
-   wears below 60%") stays readable dim text (4.9:1) instead of dim at 42% opacity (1.8:1). GG-T1864: 0.6, not 0.45, so a grey label that still informs (the shop's "More stock after ..." row) clears 4.5:1, not 3.76. */
+   wears below 60%") stays readable dim text (4.9:1) instead of dim at 42% opacity (1.8:1). GG-T1864: 0.6, not 0.45, so a grey label that still informs (the shop's "More stock after ..." row) clears 4.5:1, not 3.76. GG-T2227: 0.65, so a locked Rare name (the Alchemist's Shadow Mana) clears it too, not 4.4. */
 .menu-row--disabled .menu-label, .menu-row--disabled .menu-value, .menu-row--disabled .menu-icon,
-.menu-row--disabled .marquee { opacity: 0.6; }
+.menu-row--disabled .marquee { opacity: 0.65; }
 .no-cursor .menu-cursor { display: none; }
 .menu-cursor { width: 56px; height: 56px; margin-right: var(--space-8); opacity: 0; background-size: contain; flex-shrink: 0; }
 .menu-row--selected > .menu-cursor { opacity: 1; }
@@ -446,6 +446,8 @@
 .tabs { flex-direction: row; margin: var(--space-8) var(--space-8) 0 var(--space-8); padding: 0 var(--space-12); flex-shrink: 0; } /* edge = tab margin 12 + 12 = gap 24 (POL-C8) */
 .tab {
     flex-grow: 1;
+    flex-shrink: 1;
+    min-width: var(--size-target); /* a strip of many tabs (the Shop's six sections) shrinks its labels to fit (R5) instead of running off the edge, each still a full target (R7) */
     height: var(--size-target);
     margin: 0 var(--space-12);
     border-width: 4px 4px 0 4px;
@@ -579,7 +581,7 @@
    message rather than a line over a dead band (GG-T654: Bounties/Quests on a save with none). */
 .list--fill .unity-scroll-view__content-container > .kit-empty { flex-grow: 1; }
 /* GG-T1883: a list with nothing in it (Ui.EmptyState) is a compact window as tall as its message and next action. */
-.window--empty { flex-grow: 0; flex-shrink: 0; }
+.window--empty { flex-grow: 0; flex-shrink: 0; flex-basis: auto; min-height: 0; } /* undoes .window--scroller's zero basis and 160 floor */
 .window--empty > .list { flex-grow: 0; }
 .kit-empty-state { padding: var(--space-8) 0; }
 .kit-empty-state__line { flex-direction: row; align-items: center; padding: 0 var(--space-12); }

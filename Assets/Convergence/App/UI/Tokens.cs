@@ -832,10 +832,11 @@ namespace Convergence.App
         }
     }
 
-    /// <summary>GG-T1863: opacity of a row or card that is shown but not actionable. 0.6 keeps the dimmest rarity tint (Uncommon green) at 4.5:1 or better on black; 0.55 gave 4.28:1.</summary>
+    /// <summary>GG-T1863: opacity of a row or card that is shown but not actionable. 0.65 keeps every rarity tint at 4.5:1 or
+    /// better on a pane; 0.6 left Rare blue at 4.4:1 (GG-T2227), 0.55 Uncommon green at 4.28:1.</summary>
     public static class Dim
     {
-        public const float Row = 0.6f;
+        public const float Row = 0.65f;
         /// <summary>GG-T2429: the board grid's opacity while a hero is held with Settings → Board grid off: faint, just enough
         /// to read the drop tiles.</summary>
         public const float GridHeld = 0.35f;
