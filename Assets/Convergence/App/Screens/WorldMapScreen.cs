@@ -31,6 +31,9 @@ namespace Convergence.App
         private readonly string focus;
         private VisualElement map;
         private VisualElement card;
+        /// <summary>GG-T2594: the node <see cref="Focus"/> holds centred until the player touches the map, and its view.</summary>
+        private VisualElement focusHit;
+        private PanZoomView focusView;
         private RegionDef region;
         /// <summary>GG-T2513: the region's computed paths (null with no cost grid), built off the first frame; the caravan's
         /// point along them; and the trip still ahead of it while travelling, which the map shows when no card is open.</summary>
@@ -420,20 +423,37 @@ namespace Convergence.App
         }
 
         /// <summary>Opens <paramref name="n"/>'s card and pans it to the viewport's centre once the map has laid it out.</summary>
+        // GG-T2594: a centre made on the map's first layout was undone by the view's own first fit (pan back to the corner)
+        // and by the map's resize to native resolution, so the node stayed off screen behind its card. The focus is now
+        // held and re-applied on every layout change of the view, the map and the node until the player first touches
+        // the map, and once more a frame later.
         private void Focus(PanZoomView view, NodeDef n)
         {
             ShowCard(n);
-            var hit = map?.Q("worldmap-node-" + n.Id);
-            if (hit == null) return;
-            if (!float.IsNaN(hit.layout.width) && hit.layout.width > 0f) { view.CenterOn(hit); return; }
-            EventCallback<GeometryChangedEvent> once = null;
-            once = _ =>
+            focusHit = map?.Q("worldmap-node-" + n.Id);
+            if (focusHit == null || view == null) return;
+            if (focusView != view)
             {
-                if (float.IsNaN(hit.layout.width) || hit.layout.width <= 0f) return;
-                hit.UnregisterCallback(once);
-                view.CenterOn(hit);
-            };
-            hit.RegisterCallback(once);
+                focusView = view;
+                EventCallback<GeometryChangedEvent> again = _ => Recenter();
+                view.RegisterCallback(again);
+                map.RegisterCallback(again);
+                view.RegisterCallback<PointerDownEvent>(_ => focusHit = null, TrickleDown.TrickleDown);
+                view.RegisterCallback<WheelEvent>(_ => focusHit = null, TrickleDown.TrickleDown);
+            }
+            focusHit.RegisterCallback<GeometryChangedEvent>(_ => Recenter());
+            Recenter();
+            view.schedule.Execute(Recenter);
+        }
+
+        /// <summary>GG-T2594: centres the held focus node, once it and the view are laid out.</summary>
+        private void Recenter()
+        {
+            var hit = focusHit;
+            if (hit == null || focusView == null) return;
+            if (float.IsNaN(hit.layout.width) || hit.layout.width <= 0f) return;
+            if (float.IsNaN(focusView.layout.width) || focusView.layout.width <= 0f) return;
+            focusView.CenterOn(hit);
         }
 
         private void CloseCard()
