@@ -47,7 +47,9 @@ namespace Convergence.Meta
     /// <summary>
     /// Every real-money product (GG-T1446/GG-T1447, docs/design/monetization): the Shard packs at the flat rate, the starter
     /// offer, the season pass and the cosmetic bundles. <see cref="AccountWallets.Grant"/> pays each transaction out from
-    /// here exactly once. Offer, pass and cosmetic prices are placeholders until the owner sets them (GG-T1445).
+    /// here exactly once. Offer, pass and cosmetic prices are placeholders until the owner sets them (GG-T1445). A product a
+    /// real-money offer sells (the starter pack) takes its contents from that offer in offers.json (<see cref="UseOffers"/>,
+    /// GG-T2580), so the Shop and the purchase never disagree.
     /// </summary>
     public static class StoreCatalog
     {
@@ -58,8 +60,7 @@ namespace Convergence.Meta
         {
             new StoreProduct
             {
-                Id = StarterPackId, Name = "Starter pack", Type = ProductType.Consumable, Cents = 299,
-                Shards = 300, Tickets = 5, Cosmetics = new[] { "frame_starter" }, AccountLimit = 1,
+                Id = StarterPackId, Name = "Starter pack", Type = ProductType.Consumable, Cents = 299, AccountLimit = 1,
             },
             new StoreProduct
             {
@@ -81,6 +82,21 @@ namespace Convergence.Meta
                 Cosmetics = new[] { "backdrop_dusk", "backdrop_starfield" },
             },
         }).ToArray();
+
+        /// <summary>GG-T2580: pays every product a real-money offer in <paramref name="c"/> sells (Shard packs aside, which
+        /// grant their pack) the offer's Shards, Tickets and cosmetics. Called once content loads, before any purchase is
+        /// granted; <see cref="Offers.Validate"/> reports an offer naming no product.</summary>
+        public static void UseOffers(ContentDb c)
+        {
+            foreach (var o in c?.OfferOrder.Where(Offers.ForMoney) ?? Enumerable.Empty<OfferDef>())
+            {
+                var p = Of(o.ProductId);
+                if (p == null || DiamondStore.IsPack(p.Id)) continue;
+                p.Shards = Math.Max(0, o.Shards);
+                p.Tickets = Math.Max(0, o.Tickets);
+                p.Cosmetics = (o.Cosmetics ?? new List<string>()).Where(x => !string.IsNullOrEmpty(x)).ToArray();
+            }
+        }
 
         public static StoreProduct Of(string productId) =>
             string.IsNullOrEmpty(productId) ? null : Products.FirstOrDefault(p => p.Id == productId);

@@ -13,6 +13,10 @@ namespace Convergence.Tests
 
         private static StoreProduct P(string id) => StoreCatalog.Of(id);
 
+        /// <summary>The starter pack's contents come from offers.json (GG-T2580), as at boot.</summary>
+        [OneTimeSetUp]
+        public void UseOffers() => StoreCatalog.UseOffers(TestKit.Real);
+
         [Test]
         public void Every_shard_pack_is_in_the_catalogue_and_ids_are_unique()
         {

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using static Convergence.Core.Content.ContentLoader;
 
 namespace Convergence.Core.Content
@@ -37,6 +38,10 @@ namespace Convergence.Core.Content
                 if (r.Starter && (r.Station != CraftStation.Forge || r.BaseItem != null || r.Tier > 1 || r.Gold != 0 || r.ResultCount != 1
                                   || (db.Items.TryGetValue(r.Result ?? "", out var made) && made.Slot != EquipmentSlot.Weapon)))
                     p.Add($"recipe {r.Id}: a Starter recipe is an Apprentice Forge recipe for one weapon that costs no gold");
+                // GG-T2580: a recipe never pays gold back, takes at least one of each input and makes at least one.
+                if (r.Gold < 0) p.Add($"recipe {r.Id}: Gold {r.Gold} can't be negative");
+                if (r.ResultCount < 1) p.Add($"recipe {r.Id}: ResultCount {r.ResultCount} must be at least 1");
+                if (r.Inputs.Concat(r.PotencyInputs).Any(ic => ic.Count < 1)) p.Add($"recipe {r.Id}: every input Count must be at least 1");
             }
             // GG-T432 (§25.12.2): a facility is a caravan upgrade whose levels name and gate a rising material tier.
             foreach (var u in db.Caravan.Values)
@@ -56,7 +61,16 @@ namespace Convergence.Core.Content
                 }
             }
             foreach (var d in db.DropTables.Values)
-                foreach (var e in d.Entries) NeedItem(e.Item, $"droptable {d.Id}");
+            {
+                // GG-T2580: coins and counts are ranges that run upward from zero, and a Chance is a probability.
+                if (d.CoinsMin < 0 || d.CoinsMin > d.CoinsMax) p.Add($"droptable {d.Id}: CoinsMin {d.CoinsMin}..CoinsMax {d.CoinsMax} is not a range from 0");
+                foreach (var e in d.Entries)
+                {
+                    NeedItem(e.Item, $"droptable {d.Id}");
+                    if (!(e.Chance >= 0f && e.Chance <= 1f)) p.Add($"droptable {d.Id} '{e.Item}': Chance {e.Chance} outside 0..1");
+                    if (e.Min < 1 || e.Min > e.Max) p.Add($"droptable {d.Id} '{e.Item}': Min {e.Min}..Max {e.Max} is not a range from 1");
+                }
+            }
         }
     }
 }

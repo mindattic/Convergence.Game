@@ -26,8 +26,10 @@ namespace Convergence.Core.Content
                 }
             foreach (var s in db.Stages.Values) ValidatePowerSites(s, p);
             foreach (var s in db.Stages.Values)
-                foreach (var w in s.Waves)
+                for (int i = 0; i < s.Waves.Count; i++)
                 {
+                    var w = s.Waves[i];
+                    if (w.Enemies.Count == 0) p.Add($"stage {s.Id} wave {i + 1}: has no foes (GG-T2580)");
                     foreach (var e in w.Enemies) NeedClass(e.Class, $"stage {s.Id}");
                     foreach (var g in w.Guests) NeedClass(g.Class, $"stage {s.Id} guest");
                     foreach (var r in w.Recruitables) RecruitableDef.Validate(db, r, $"stage {s.Id} recruitable", p);
