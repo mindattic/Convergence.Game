@@ -193,6 +193,12 @@ def main():
     if not arg:
         ap.error("give a preset, a target or --spec")
     name = re.sub(r"[^A-Za-z0-9_-]+", "-", os.path.splitext(os.path.basename(arg))[0] if a.spec else arg).strip("-")
+    # GG-T2591: the built player looks for presets beside its own data folder (Build/Windows), not the project
+    # root, so hand it the preset's absolute path when tools/scenarios/<name>.json exists.
+    if not a.spec:
+        preset = os.path.join(ROOT, "tools", "scenarios", arg if arg.lower().endswith(".json") else arg + ".json")
+        if os.path.isfile(preset):
+            arg = preset
 
     ensure_build(a.build)
     refuse_or_replace(a.replace)

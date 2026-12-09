@@ -125,10 +125,27 @@ namespace Convergence.App.Dev
             var arg = presetOrPath.Trim();
             if (arg.StartsWith("{")) return ScenarioDef.Parse(arg);
             if (File.Exists(arg)) return ScenarioDef.Parse(File.ReadAllText(arg));
-            var root = Directory.GetParent(Application.dataPath)?.FullName;
-            var preset = root == null ? null : Path.Combine(root, "tools", "scenarios", arg.EndsWith(".json", StringComparison.OrdinalIgnoreCase) ? arg : arg + ".json");
-            if (preset != null && File.Exists(preset)) return ScenarioDef.Parse(File.ReadAllText(preset));
+            var file = arg.EndsWith(".json", StringComparison.OrdinalIgnoreCase) ? arg : arg + ".json";
+            foreach (var root in PresetRoots())
+            {
+                var preset = Path.Combine(root, "tools", "scenarios", file);
+                if (File.Exists(preset)) return ScenarioDef.Parse(File.ReadAllText(preset));
+            }
             return ScenarioDef.ForTarget(arg);
+        }
+
+        /// <summary>GG-T2591: where tools/scenarios may sit - the project root in the editor, the working directory
+        /// (tools/scenario.py starts the player from the project root), then each folder above the player's data folder
+        /// (a built player lives in Build/Windows, two levels under the root).</summary>
+        static IEnumerable<string> PresetRoots()
+        {
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            string cwd = null;
+            try { cwd = Directory.GetCurrentDirectory(); } catch (Exception) { }
+            if (cwd != null && seen.Add(cwd)) yield return cwd;
+            var dir = Directory.GetParent(Application.dataPath);
+            for (var i = 0; dir != null && i < 4; i++, dir = dir.Parent)
+                if (seen.Add(dir.FullName)) yield return dir.FullName;
         }
     }
 
