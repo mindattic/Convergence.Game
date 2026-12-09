@@ -297,6 +297,18 @@ namespace Convergence.Meta
             return dur;
         }
 
+        /// <summary>GG-T2585: true when every material in <paramref name="yield"/> fits under its MaxStack, so salvage
+        /// never pushes a stack past its cap (the same rule as a craft's result, "Can't carry more").</summary>
+        private static bool RoomFor(ContentDb c, SaveData s, List<ItemCount> yield)
+        {
+            foreach (var g in yield.GroupBy(ic => ic.Item))
+            {
+                var it = c.TryItem(g.Key);
+                if (it != null && it.MaxStack > 0 && s.Count(g.Key) + g.Sum(ic => ic.Count) > it.MaxStack) return false;
+            }
+            return true;
+        }
+
         /// <summary>Salvages one bag copy of <paramref name="itemId"/> — the worst (most-worn) tracked copy first.</summary>
         public static Result Salvage(ContentDb c, SaveData s, string itemId)
         {
@@ -305,6 +317,7 @@ namespace Convergence.Meta
             // Peek first: a failed salvage must not consume the copy's tracked wear (it would silently turn fresh).
             var yield = CaravanUpgrades.LedgerYield(c, s, SalvageYield(c, item, PeekWorstDurability(s, item)));
             if (yield.Count == 0) return Result.Fail("Can't be salvaged");
+            if (!RoomFor(c, s, yield)) return Result.Fail("Can't carry more"); // GG-T2585
             TakeWorstDurability(s, item);
             s.AddItem(itemId, -1);
             foreach (var ic in yield) s.AddItem(ic.Item, ic.Count);
@@ -322,6 +335,7 @@ namespace Convergence.Meta
             int durability = slot == EquipmentSlot.Weapon ? h.WeaponDurability : h.Armor.TryGetValue(slot, out var ap) ? ap.Durability : 0;
             var yield = CaravanUpgrades.LedgerYield(c, s, SalvageYield(c, item, durability));
             if (yield.Count == 0) return Result.Fail("Can't be salvaged");
+            if (!RoomFor(c, s, yield)) return Result.Fail("Can't carry more"); // GG-T2585
             switch (slot)
             {
                 case EquipmentSlot.Weapon: h.WeaponId = null; h.WeaponDurability = 0; h.WeaponRepairs = 0; h.WeaponMastery = 1f; break;
@@ -353,6 +367,7 @@ namespace Convergence.Meta
             if (item == null || s.BrokenCount(itemId) < 1) return Result.Fail("Nothing to salvage");
             var yield = CaravanUpgrades.LedgerYield(c, s, SalvageYield(c, item, 0));
             if (yield.Count == 0) return Result.Fail("Can't be salvaged");
+            if (!RoomFor(c, s, yield)) return Result.Fail("Can't carry more"); // GG-T2585
             s.AddBroken(itemId, -1);
             foreach (var ic in yield) s.AddItem(ic.Item, ic.Count);
             StationProgress.Gain(s, StationKind.Blacksmith, SalvageXp);
