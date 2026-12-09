@@ -408,6 +408,8 @@ namespace Convergence.Core.Content
         /// one with neither has no scrolling road.</summary>
         public Dictionary<string, RoadThemeDef> Themes = new Dictionary<string, RoadThemeDef>();
         public RoadBumpDef Bump = new RoadBumpDef();
+        /// <summary>GG-T2477: the ride between jolts: the road's own roughness and the wagon's sway.</summary>
+        public RoadRideDef Ride = new RoadRideDef();
         public List<string> PlaceholderColors = new List<string> { "#8FA8C8", "#D8C9A8", "#6F8A6A", "#4F6B4C", "#33492F", "#E0389A" };
 
         public RoadThemeDef For(string theme)
@@ -438,6 +440,18 @@ namespace Convergence.Core.Content
                     p.Add("sky: Road Bump RiseSeconds and SettleSeconds must be > 0 and together shorter than MinSeconds");
                 if (b.Overshoot < 0f || b.Overshoot > 1f) p.Add($"sky: Road Bump Overshoot {b.Overshoot} must be in [0, 1]");
                 if (b.FarShare < 0f || b.FarShare > 1f) p.Add($"sky: Road Bump FarShare {b.FarShare} must be in [0, 1]");
+            }
+            var r = Ride;
+            if (r == null) p.Add("sky: Road Ride is null");
+            else
+            {
+                if (r.Roughness < 0f || r.Roughness > 0.01f) p.Add($"sky: Road Ride Roughness {r.Roughness} must be in [0, 0.01] (0 turns the constant bumping off)");
+                if (r.SwayDegrees < 0f || r.SwayDegrees > 1.5f) p.Add($"sky: Road Ride SwayDegrees {r.SwayDegrees} must be in [0, 1.5] (0 turns the sway off)");
+                if (r.BaseHz < 0.1f || r.BaseHz > 4f) p.Add($"sky: Road Ride BaseHz {r.BaseHz} must be in [0.1, 4]");
+                if (r.Octaves < 1 || r.Octaves > 6) p.Add($"sky: Road Ride Octaves {r.Octaves} must be in [1, 6]");
+                if (r.SpringHz < 0.5f || r.SpringHz > 8f) p.Add($"sky: Road Ride SpringHz {r.SpringHz} must be in [0.5, 8]");
+                if (r.Damping < 0.05f || r.Damping > 1f) p.Add($"sky: Road Ride Damping {r.Damping} must be in [0.05, 1]");
+                if (r.JoltSway < 0f || r.JoltSway > 3f) p.Add($"sky: Road Ride JoltSway {r.JoltSway} must be in [0, 3]");
             }
             if (Themes == null) return;
             foreach (var kv in Themes)
@@ -483,6 +497,24 @@ namespace Convergence.Core.Content
 
     /// <summary>GG-T2469 (owner: "a little bump in every once in a while like a wheel running over a rock"): the jolt the
     /// moving road takes at random moments.</summary>
+    public sealed class RoadRideDef
+    {
+        /// <summary>How far the constant small bumping moves the road at its largest, as a share of the screen's height.</summary>
+        public float Roughness = 0.0025f;
+        /// <summary>The wagon's largest lean from the road alone, degrees either way about the screen's centre.</summary>
+        public float SwayDegrees = 0.35f;
+        /// <summary>The road profile's longest undulation, cycles per second of travel; each octave above it is twice as
+        /// fast and half as high (a 1/f amplitude fall-off, the measured shape of a worn road).</summary>
+        public float BaseHz = 0.7f;
+        public int Octaves = 4;
+        /// <summary>The wagon body on its springs: how fast it answers the road (its natural frequency), and how quickly
+        /// it stops bouncing (damping ratio; 1 never overshoots).</summary>
+        public float SpringHz = 2.2f;
+        public float Damping = 0.35f;
+        /// <summary>How hard a jolt tips the wagon to one side, as a multiple of SwayDegrees (the rock is under one wheel).</summary>
+        public float JoltSway = 1.5f;
+    }
+
     public sealed class RoadBumpDef
     {
         /// <summary>Shortest and longest wait between jolts, seconds; each wait is a fresh random pick between them.</summary>

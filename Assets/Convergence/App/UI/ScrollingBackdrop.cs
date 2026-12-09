@@ -12,6 +12,10 @@ namespace Convergence.App
     /// its own speed (far plates slower than near ones), wrapping by one tile so the join never shows. Camped, or with
     /// Reduce Motion on, the plates hold still.
     ///
+    /// GG-T2477: the moving road never rides dead level. The ground under the wheels is a road profile (fractal noise
+    /// with a 1/f fall-off), which the wagon body follows on a damped spring: a constant small bumping, and a slight
+    /// lean about the screen's centre as the two wheel tracks differ (Road.Ride).
+    ///
     /// Now and then, never on a beat, the moving plates take a small quick jolt upward and settle back with one small
     /// overshoot, like a wheel running over a rock (Road.Bump; near plates more than far ones). <see cref="Bumped"/>
     /// is raised as each jolt starts so sound can follow it. Nothing jolts while the plates hold still.
@@ -32,9 +36,12 @@ namespace Convergence.App
         /// <summary>Raised as a jolt starts (the wheel meets the rock), only while the road is moving on screen.</summary>
         public static event System.Action Bumped;
 
-        private readonly VisualElement bg;
+        private readonly VisualElement bg, rig;
         private readonly RoadBumpDef bump;
-        private float pad, nextBump = -1f, bumpAt = -1f;
+        private readonly RoadRideDef ride;
+        private float pad, padX, nextBump = -1f, bumpAt = -1f;
+        // GG-T2477: the wagon body on its springs: heave (share of the full jolt pad) and roll (degrees), each with its speed.
+        private float heave, heaveV, roll, rollV, joltSide = 1f, lastTick = -1f;
         private readonly List<Plate> plates = new List<Plate>();
         private readonly bool still;
         private Color tint = Palette.White;
@@ -63,13 +70,18 @@ namespace Convergence.App
                     found.Add(new Plate { Tex = Placeholder(road, i, def.Plates.Count), Speed = def.Plates[i].Speed });
             }
             bool reduce = app.Settings != null && app.Settings.ReduceMotion;
-            new ScrollingBackdrop(bg, found, !onRoad || reduce, road.Bump);
+            new ScrollingBackdrop(bg, found, !onRoad || reduce, road.Bump, road.Ride);
             return true;
         }
 
-        private ScrollingBackdrop(VisualElement bg, List<Plate> found, bool still, RoadBumpDef bump)
+        private ScrollingBackdrop(VisualElement bg, List<Plate> found, bool still, RoadBumpDef bump, RoadRideDef ride)
         {
             this.bg = bg; this.still = still; this.bump = !still && bump != null && bump.Height > 0f ? bump : null;
+            this.ride = !still && ride != null && (ride.Roughness > 0f || ride.SwayDegrees > 0f) ? ride : null;
+            // The plates stand in one rig, larger than the screen by the ride's reach, so the whole road can lean as one.
+            rig = new VisualElement { name = "road-rig", pickingMode = PickingMode.Ignore, usageHints = UsageHints.DynamicTransform };
+            rig.style.position = Position.Absolute;
+            bg.Insert(0, rig);
             plates.AddRange(found);
             foreach (var p in plates) p.Aspect = (float)p.Tex.width / p.Tex.height;
             bg.AddToClassList(LivingBackdrop.RootClass);
@@ -86,14 +98,21 @@ namespace Convergence.App
             w = bg.resolvedStyle.width; h = bg.resolvedStyle.height;
             if (float.IsNaN(w) || float.IsNaN(h) || w <= 0f || h <= 0f) return;
             // Taller than the screen by the jolt both ways, so a jolt never shows the plate's top or bottom edge.
-            pad = bump != null ? Mathf.Ceil(bump.Height * h) : 0f;
-            float tall = h + 2f * pad;
+            // The body can swing past the road's own reach while it settles, so the travel allows twice it; the lean
+            // lifts a corner by the half-diagonal times its sine, and the rig is that much larger all round.
+            float reach = (bump != null ? bump.Height : 0f) + (ride != null ? ride.Roughness : 0f);
+            float lean = ride != null ? ride.SwayDegrees * (1f + ride.JoltSway) * 1.5f : 0f;
+            float turn = Mathf.Ceil(Mathf.Sin(lean * Mathf.Deg2Rad) * 0.5f * Mathf.Sqrt(w * w + h * h));
+            travel = Mathf.Ceil(2f * reach * h);
+            pad = travel + turn; padX = turn;
+            float tall = h + 2f * pad, wide = w + 2f * padX;
+            rig.style.left = -padX; rig.style.top = -pad; rig.style.width = wide; rig.style.height = tall;
             int at = 0;
             foreach (var p in plates)
             {
                 // Whole pixels, and each copy one pixel wider than the step, so no hairline opens between copies.
                 p.Step = Mathf.Max(1f, Mathf.Round(tall * p.Aspect));
-                int need = Mathf.CeilToInt(w / p.Step) + 1;
+                int need = Mathf.CeilToInt(wide / p.Step) + 1;
                 while (p.Copies.Count < need)
                 {
                     var e = new VisualElement { pickingMode = PickingMode.Ignore, usageHints = UsageHints.DynamicTransform };
@@ -101,15 +120,15 @@ namespace Convergence.App
                     e.style.backgroundImage = new StyleBackground(p.Tex);
                     e.style.backgroundSize = new BackgroundSize(Length.Percent(100), Length.Percent(100));
                     e.style.unityBackgroundImageTintColor = tint;
-                    // Under anything added to the backdrop since (the hub's cosmetic backdrop), in plate order.
-                    bg.Insert(at + p.Copies.Count, e);
+                    // In plate order inside the rig, which sits under anything added to the backdrop since.
+                    rig.Insert(at + p.Copies.Count, e);
                     p.Copies.Add(e);
                 }
                 for (int i = 0; i < p.Copies.Count; i++)
                 {
                     var e = p.Copies[i];
                     e.style.display = i < need ? DisplayStyle.Flex : DisplayStyle.None;
-                    e.style.left = 0f; e.style.top = -pad;
+                    e.style.left = 0f; e.style.top = 0f;
                     e.style.width = p.Step + 1f; e.style.height = tall;
                 }
                 at += p.Copies.Count;
@@ -129,15 +148,76 @@ namespace Convergence.App
             }
             // The app's own clock, not this screen's, so the road carries on where it was when the hub is rebuilt.
             float t = still ? 0f : Time.realtimeSinceStartup;
-            float jolt = Jolt(t) * pad;
+            float y0 = Ride(t);
+            rig.style.rotate = new Rotate(roll);
             for (int n = 0; n < plates.Count; n++)
             {
                 var p = plates[n];
                 float off = Mathf.Repeat(t * p.Speed * h, p.Step);
                 // The nearest plate takes the whole jolt, the farthest FarShare of it.
-                float y = -jolt * (plates.Count <= 1 || bump == null ? 1f : Mathf.Lerp(bump.FarShare, 1f, n / (plates.Count - 1f)));
+                float y = -y0 * (plates.Count <= 1 || bump == null ? 1f : Mathf.Lerp(bump.FarShare, 1f, n / (plates.Count - 1f)));
                 for (int i = 0; i < p.Copies.Count; i++)
                     p.Copies[i].style.translate = new Translate(i * p.Step - off, y);
+            }
+        }
+
+        private float travel;
+
+        /// <summary>GG-T2477: the wagon's ride at time <paramref name="t"/>: how far up the road stands, in pixels,
+        /// and (in <see cref="roll"/>) how far the wagon leans. The ground under each wheel track is a road profile
+        /// (<see cref="Profile"/>), the two tracks different, plus the rock of a jolt under one wheel. The body does not
+        /// follow the ground directly: it rides a damped spring toward the tracks' mean height (heave) and toward
+        /// their difference (roll), so it lags a little, overshoots and settles, as a sprung cart does.</summary>
+        private float Ride(float t)
+        {
+            float dt = lastTick < 0f ? 0f : Mathf.Min(t - lastTick, 0.1f);
+            lastTick = t;
+            float jolt = Jolt(t);
+            float left = 0f, right = 0f;
+            if (ride != null)
+            {
+                float x = t * ride.BaseHz;
+                left = Profile(x, ride.Octaves, 17); right = Profile(x, ride.Octaves, 4099);
+            }
+            float rough = ride != null ? ride.Roughness * h : 0f, rock = bump != null ? jolt * bump.Height * h : 0f;
+            float wantHeave = (left + right) * 0.5f * rough; // the rock itself is felt at once, on top of the sprung ride
+            float wantRoll = ride != null ? ride.SwayDegrees * ((left - right) * 0.5f + joltSide * jolt * ride.JoltSway) : 0f;
+            if (ride == null) { heave = 0f; roll = 0f; return rock; }
+            // Semi-implicit Euler in steps of at most 1/120 s, stable for any spring the content allows.
+            float om = 2f * Mathf.PI * ride.SpringHz, k = om * om, c = 2f * ride.Damping * om;
+            for (float rest = dt; rest > 0f; rest -= 1f / 120f)
+            {
+                float s = Mathf.Min(rest, 1f / 120f);
+                heaveV += (k * (wantHeave - heave) - c * heaveV) * s; heave += heaveV * s;
+                rollV += (k * (wantRoll - roll) - c * rollV) * s; roll += rollV * s;
+            }
+            return Mathf.Clamp(heave + rock, -travel, travel);
+        }
+
+        /// <summary>The road's height at <paramref name="x"/>, -1..1: fractal value noise, each octave twice as fast and
+        /// half as high as the last. That 1/f amplitude fall-off (power falling with the square of the frequency) is the
+        /// shape road-roughness standards measure on a worn track: long slow swells with ever smaller, faster ripples on
+        /// them. Smooth (quintic between lattice points), repeatable for a <paramref name="seed"/>, never periodic.</summary>
+        public static float Profile(float x, int octaves, int seed)
+        {
+            float sum = 0f, norm = 0f, amp = 1f;
+            for (int o = 0; o < octaves; o++, x *= 2f, amp *= 0.5f)
+            {
+                int i = Mathf.FloorToInt(x);
+                float f = x - i, u = f * f * f * (f * (f * 6f - 15f) + 10f);
+                sum += amp * Mathf.Lerp(Lattice(i, seed + o * 101), Lattice(i + 1, seed + o * 101), u);
+                norm += amp;
+            }
+            return norm > 0f ? sum / norm : 0f;
+        }
+
+        private static float Lattice(int i, int seed)
+        {
+            unchecked
+            {
+                uint n = (uint)(i * 374761393 + seed * 668265263);
+                n = (n ^ (n >> 13)) * 1274126177u; n ^= n >> 16;
+                return (n & 0xFFFFFF) / (float)0x7FFFFF - 1f;
             }
         }
 
@@ -151,6 +231,7 @@ namespace Convergence.App
             if (t >= nextBump)
             {
                 bumpAt = t;
+                joltSide = Random.value < 0.5f ? -1f : 1f; // which wheel meets the rock
                 nextBump = t + bump.RiseSeconds + bump.SettleSeconds + Random.Range(bump.MinSeconds, bump.MaxSeconds);
                 Bumped?.Invoke();
             }

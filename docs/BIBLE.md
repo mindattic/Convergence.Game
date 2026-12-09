@@ -5610,6 +5610,18 @@ The nearest plate takes the whole jolt, the farthest 60% of it; a theme with one
 jolts while the plates hold still. `ScrollingBackdrop.Bumped` is raised as each jolt starts, for the travel sound to
 follow.
 
+The ride between jolts (GG-T2477, owner 2026-12-08: "the bumping can be constant and small then a large jump...
+simulates a well tread road... a very slight rocking around the Z axis like a wagon swaying"). The moving road never
+rides dead level. The ground under each of the wagon's two wheel tracks is a road profile: fractal noise whose every
+octave is twice as fast and half as high as the last, the 1/f fall-off that road-roughness standards (ISO 8608)
+measure on a worn track, so long slow swells carry ever smaller, faster ripples and never repeat. The wagon body
+follows that ground on a damped spring (2.2 Hz, damping 0.35), so it lags, overshoots and settles. The mean of the
+two tracks moves the road up and down by at most about 0.25% of the screen's height, all the time; their difference
+leans the whole road about the screen's centre by up to about 0.35 degrees either way. The large jolt above is felt
+at once on top of this, and tips the wagon toward the wheel that met the rock (a random side) before the spring
+rights it. The plates stand in one rig a little larger than the screen, so no edge shows at any lean. All of it is
+still while the plates are still (camped, or Reduce Motion). Tuning: `Road.Ride` in `sky.json`.
+
 Tint (GG-T2473). Over road plates the hub washes its backdrop with `Palette.Backdrop.Road`, lighter than the
 `Palette.Backdrop.Hub` every other hub backdrop keeps, so the painted land reads as land.
 
