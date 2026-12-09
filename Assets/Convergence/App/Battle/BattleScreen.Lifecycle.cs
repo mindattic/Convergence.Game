@@ -171,11 +171,17 @@ namespace Convergence.App
             if (!firstBuild) return;
             playRoutine = App.StartCoroutine(Play(initial, false));
             if (CommandLine.Has("-autobattle") || DemoMode.Active || TestMode.Active) AutoPlay = true;
-            else if (TutorialStep < 0 && !practice && App.Save != null && App.Save.Flags.Add("hint:inspect"))
+            else if (TutorialStep < 0 && !practice && App.Save != null && !App.Save.Flags.Contains(Coach.InspectHintFlag))
             {
-                // GG-T252: a player who skipped the tutorial still learns the gesture once.
-                App.Persist();
-                panel.schedule.Execute(() => Advise(PanelCopy(PanelState.InfoTip))).StartingIn(2500);
+                // GG-T252: a player who skipped the tutorial still learns the gesture once. The flag is spent only when the
+                // tip really shows (GG-T2582): left, paused or under a coach lesson by then, it waits for the next battle.
+                panel.schedule.Execute(() =>
+                {
+                    if (App.Router == null || !ReferenceEquals(App.Router.Current, this) || awayOnSettings || Paused || Coach.Active) return;
+                    if (App.Save == null || !App.Save.Flags.Add(Coach.InspectHintFlag)) return;
+                    App.Persist();
+                    Advise(PanelCopy(PanelState.InfoTip));
+                }).StartingIn(2500);
             }
             CaptureUnity.Raise("battle-start", new CaptureData { ["stage"] = State.Stage.Id });
         }

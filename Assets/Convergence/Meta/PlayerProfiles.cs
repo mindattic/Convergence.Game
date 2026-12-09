@@ -62,6 +62,10 @@ namespace Convergence.Meta
             public const string FirstRunDone = "firstRunDone";
             /// <summary>GG-T1645: this profile pressed To Camp after the last drill on some slot; Start Campaign then defaults to Skip.</summary>
             public const string DrillsFinished = "drillsFinished";
+            /// <summary>Settings → About → Share crash reports (GG-T1543); missing = off.</summary>
+            public const string ShareCrashReports = "shareCrashReports";
+            /// <summary>The equipped cosmetics (GG-T1456): {"&lt;CosmeticKind&gt;": "&lt;cosmetic id&gt;"}; missing = none equipped.</summary>
+            public const string Cosmetics = "cosmetics";
         }
 
         /// <summary>The most design px Display → Thumb margin may keep clear (GG-T1222).</summary>
@@ -154,6 +158,12 @@ namespace Convergence.Meta
             d.UiScale = ClampUiScale(g.GetInt(Keys.UiScale, d.UiScale));
             d.FirstRunDone = g.GetBool(Keys.FirstRunDone, hasSaves);
             d.DrillsFinished = g.GetBool(Keys.DrillsFinished, d.DrillsFinished);
+            d.ShareCrashReports = g.GetBool(Keys.ShareCrashReports, d.ShareCrashReports);
+            var worn = g.GetObject(Keys.Cosmetics);
+            if (worn != null)
+                foreach (var kv in worn)
+                    if (!string.IsNullOrEmpty(kv.Key) && worn.GetString(kv.Key, null) is string id && id.Length > 0)
+                        d.Cosmetics[kv.Key] = id;
             // GG-T309: {"level": 1..10}. A file from before it still holds the §22.9 preset: map it once (it is
             // rewritten as a level on the next save); a missing block is a new profile, at the default 10.
             var diff = g.GetObject(Keys.Difficulty);
@@ -204,6 +214,11 @@ namespace Convergence.Meta
             g.Set(Keys.UiScale, ClampUiScale(s.UiScale));
             g.Set(Keys.FirstRunDone, s.FirstRunDone);
             g.Set(Keys.DrillsFinished, s.DrillsFinished);
+            g.Set(Keys.ShareCrashReports, s.ShareCrashReports);
+            var worn = new JsonObject();
+            foreach (var kv in s.Cosmetics ?? new Dictionary<string, string>())
+                if (!string.IsNullOrEmpty(kv.Key) && !string.IsNullOrEmpty(kv.Value)) worn.Set(kv.Key, kv.Value);
+            g.Set(Keys.Cosmetics, worn);
             var themes = new JsonArray();
             foreach (var t in s.CustomThemes ?? new List<WindowThemeDef>())
                 if (t != null) themes.Add(JsonObject.Parse(t.ToJson()));

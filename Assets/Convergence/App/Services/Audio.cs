@@ -380,6 +380,7 @@ namespace Convergence.App
             foreach (var s in sfx) if (!s.isPlaying && !held.Contains(s)) { src = s; break; }
             if (src == null) foreach (var s in sfx) if (!held.Contains(s)) { src = s; break; }
             if (src == null) return;
+            if (src.isPlaying) src.Stop(); // a stolen source: its ringing one-shots would jump to the new pitch (GG-T2582)
             src.pitch = pitch;
             src.PlayOneShot(c, volume * vol);
         }

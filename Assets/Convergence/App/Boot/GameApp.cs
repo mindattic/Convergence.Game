@@ -130,7 +130,7 @@ namespace Convergence.App
             // a release player without -enableDebugOptions undoes what they set (mute, run-in-background) so it ignores debug flags like every other one (GG-T566).
             if (!CommandLine.DebugOptionsAllowed)
             {
-                global::Unity.Shared.Core.Profiles.SessionMuted = false;
+                SessionAudio.Discard();
                 Application.runInBackground = false;
             }
             QualitySettings.vSyncCount = 0;

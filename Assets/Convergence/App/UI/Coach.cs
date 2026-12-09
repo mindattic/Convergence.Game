@@ -131,11 +131,15 @@ namespace Convergence.App
         public static bool Pending(SaveData s, string id) => !Suppressed && !Off(s) && !Seen(s, id) && !Active;
         public static void MarkSeen(SaveData s, string id) { if (s != null && id != null) s.Flags.Add(SeenPrefix + id); }
 
-        /// <summary>Settings › How to play › Replay tutorials: every lesson, the first battle's and Camp's, shows again.</summary>
+        /// <summary>The battle's one-time "hold a unit to inspect it" tip has shown on this save (GG-T252).</summary>
+        public const string InspectHintFlag = "hint:inspect";
+
+        /// <summary>Settings › How to play › Replay tutorials: every lesson, the first battle's and Camp's, shows again,
+        /// and so does the inspect tip (GG-T2582).</summary>
         public static void ResetAll(SaveData s)
         {
             if (s == null) return;
-            s.Flags.RemoveWhere(f => f.StartsWith(SeenPrefix) || f == OffFlag);
+            s.Flags.RemoveWhere(f => f.StartsWith(SeenPrefix) || f == OffFlag || f == InspectHintFlag);
             s.TutorialDone = false;
             CampTips.ResetAll(s);
         }

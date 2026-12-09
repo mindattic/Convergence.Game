@@ -29,5 +29,15 @@ namespace Convergence.App
             }
             return Muted;
         }
+
+        // GG-T2582: a release player without debug options discards the session mute (GameApp.Awake); the listener
+        // Apply zeroed comes back to full with it.
+        public static void Discard()
+        {
+            Profiles.SessionMuted = false;
+            if (!Muted) return;
+            Muted = false;
+            AudioListener.volume = 1f;
+        }
     }
 }
