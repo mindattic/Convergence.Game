@@ -39,7 +39,7 @@ namespace Convergence.App
                 case PanelState.HintDrag: return $"Drag {hero} to the glowing tile";
                 case PanelState.HintTrap: return "Trap a foe between two heroes";
                 case PanelState.InfoTip: return "Tap Info, then tap anything to read it";
-                case PanelState.RestingChip: return n > 0 ? $"+{n} · back in {extra}s" : $"Back in {extra}s"; // GG-T2428: n = faces past the chip's three
+                case PanelState.RestingChip: return n > 0 ? $"+{n} · back in {extra}s" : $"Back in {extra}s"; // GG-T2428: n = faces past the chip's four (GG-T2444)
                 case PanelState.Resting: return "Resting after acting: each rejoins the timeline when its time runs out";
                 case PanelState.RestingRow: return $"{hero} · back in {extra}s";
                 case PanelState.Vanished: return "Hidden in the smoke: off the board, out of reach, and back on a free tile when your next turn starts";

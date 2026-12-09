@@ -10,14 +10,19 @@ namespace Convergence.App
     /// GG-T1954 (UX review #12): the recovery tray at the timeline's right end, collapsed to one kit chip. Recovering icons
     /// hide inside it (BattleScreen.Timeline places them); a tap lists who rests and when each returns. GG-T2428 (owner: "+1
     /// resting" meant nothing): the chip shows the resting actors' faded faces, soonest back first, and when the first one
-    /// rejoins the bar ("Back in 2.4s"), so it reads as "these come back" at a glance.
+    /// rejoins the bar ("Back in 2.4s"), so it reads as "these come back" at a glance. GG-T2444 (owner 2026-12-07): the
+    /// faces sit in the old top-timeline tray's diamond lattice again, four small diamonds (left soonest back, then top,
+    /// bottom, right) on one dark diamond socket, with the line beside them.
     /// </summary>
     public sealed partial class BattleScreen
     {
-        /// <summary>Faces the chip shows before the rest wait in its tap card.</summary>
-        private const int RestingFacesMax = 3;
+        /// <summary>Faces the chip shows (the lattice's four slots) before the rest wait in its tap card.</summary>
+        private const int RestingFacesMax = 4;
         private VisualElement trayHost, restingChip, restingFaces;
-        private Label restingLabel, restingMore;
+        private Label restingLabel;
+        /// <summary>GG-T2444: the side of one lattice diamond (design px), set when the chip is built.</summary>
+        private float restingCell;
+        private const float Sqrt2Rest = 1.41421356f;
         private int restingShown = -1;
         private string restingKey = "";
 
@@ -42,28 +47,72 @@ namespace Convergence.App
             restingChip.style.maxWidth = TrayW;
             restingChip.style.height = Kit.Row; // as tall as the tray's row, never taller when its line wraps
             restingChip.style.flexShrink = 1; // beside the GG-T2160 vanished marker it narrows
-            // GG-T2428: faces above, one line of words under them. Side by side, three faces left the label about one
-            // character wide in the tray's width, so it wrapped a letter per line down the stage edge.
-            restingChip.style.flexDirection = FlexDirection.Column;
+            // GG-T2444: the diamond lattice at the left, one line of words beside it. The lattice is about a quarter of
+            // the tray's width, so the line keeps room (GG-T2428's three faces in a row had left it a letter wide).
+            restingChip.style.flexDirection = FlexDirection.Row;
             restingChip.style.justifyContent = Justify.Center;
             restingChip.style.alignItems = Align.Center;
             restingLabel = restingChip.Q<Label>();
             restingLabel.style.whiteSpace = WhiteSpace.NoWrap; // one line; a large type scale ends it with an ellipsis
             restingLabel.style.overflow = Overflow.Hidden;
             restingLabel.style.textOverflow = TextOverflow.Ellipsis;
-            restingLabel.style.unityTextAlign = TextAnchor.MiddleCenter;
-            restingLabel.style.maxWidth = Length.Percent(100);
+            restingLabel.style.unityTextAlign = TextAnchor.MiddleLeft;
+            restingLabel.style.flexShrink = 1;
             restingLabel.style.fontSize = TypeScale.Caption; // the faces carry who; the line only says when
             restingChip.style.paddingLeft = restingChip.style.paddingRight = Space.S8;
+            // GG-T2444: four diamonds of side a tile one diamond of side 2a, whose box is 2a * sqrt 2 square; it fits the row.
+            restingCell = Mathf.Min(Size.IconS * 0.55f, (Kit.Row - 2f * Space.S4) / (2f * Sqrt2Rest));
+            float box = 2f * restingCell * Sqrt2Rest;
             restingFaces = new VisualElement { name = "tl-resting-faces", pickingMode = PickingMode.Ignore };
-            restingFaces.style.flexDirection = FlexDirection.Row;
+            restingFaces.style.width = restingFaces.style.height = box;
             restingFaces.style.flexShrink = 0;
-            restingFaces.style.marginBottom = Space.S4;
+            restingFaces.style.marginRight = Space.S8;
             restingChip.Insert(0, restingFaces);
         }
 
+        /// <summary>GG-T2444: the lattice's dark socket, one diamond under the four slots, as the old top tray drew it.</summary>
+        private void AddRestingSocket()
+        {
+            float side = 2f * restingCell, box = side * Sqrt2Rest;
+            var socket = new VisualElement { name = "tl-resting-socket", pickingMode = PickingMode.Ignore };
+            socket.style.position = Position.Absolute;
+            socket.style.width = socket.style.height = side;
+            socket.style.left = socket.style.top = (box - side) / 2f;
+            socket.style.rotate = new Rotate(45f);
+            socket.style.backgroundColor = Palette.Ink.WithA(0.45f);
+            socket.style.borderTopWidth = socket.style.borderBottomWidth = socket.style.borderLeftWidth = socket.style.borderRightWidth = 1f;
+            socket.style.borderTopColor = socket.style.borderBottomColor = socket.style.borderLeftColor = socket.style.borderRightColor = Palette.TextDim.WithA(0.45f);
+            restingFaces.Add(socket);
+        }
+
+        /// <summary>GG-T2444: lattice slot <paramref name="i"/> (0 left, the soonest back; 1 top; 2 bottom; 3 right): a
+        /// diamond of side <see cref="restingCell"/> whose upright face is clipped to it, faded while it rests.</summary>
+        private VisualElement AddRestingFace(Unit u, int i)
+        {
+            float a = restingCell, h = a / Sqrt2Rest, mid = a * Sqrt2Rest; // half a slot's diagonal; the lattice's centre
+            var (dx, dy) = i switch { 0 => (-h, 0f), 1 => (0f, -h), 2 => (0f, h), _ => (h, 0f) };
+            var slot = new VisualElement { name = "tl-resting-" + u.Id, pickingMode = PickingMode.Ignore };
+            slot.style.position = Position.Absolute;
+            slot.style.width = slot.style.height = a;
+            slot.style.left = mid + dx - a / 2f;
+            slot.style.top = mid + dy - a / 2f;
+            slot.style.rotate = new Rotate(45f);
+            slot.style.overflow = Overflow.Hidden;
+            slot.style.opacity = Dim.Row; // faded: off the bar for now
+            slot.style.borderTopWidth = slot.style.borderBottomWidth = slot.style.borderLeftWidth = slot.style.borderRightWidth = 1f;
+            slot.style.borderTopColor = slot.style.borderBottomColor = slot.style.borderLeftColor = slot.style.borderRightColor = Palette.TextDim;
+            restingFaces.Add(slot);
+            float fill = a * Sqrt2Rest; // the upright face covers the whole diamond
+            var face = Ui.Thumb(u.Def.Id, slot, fill);
+            face.pickingMode = PickingMode.Ignore;
+            face.style.position = Position.Absolute;
+            face.style.left = face.style.top = (a - fill) / 2f;
+            face.style.rotate = new Rotate(-45f);
+            return slot;
+        }
+
         /// <summary>Brings the chip up to date with <paramref name="tray"/> (the resting entries, soonest back first): up to
-        /// <see cref="RestingFacesMax"/> faded faces, overlapped like the vanished marker's, and the first one's time back.</summary>
+        /// <see cref="RestingFacesMax"/> faded faces in the diamond lattice, and the first one's time back.</summary>
         private void SyncRestingChip(System.Collections.Generic.List<TimelineEntry> tray)
         {
             if (trayHost == null || State == null) return;
@@ -77,31 +126,15 @@ namespace Convergence.App
                 SyncTrayHost();
             }
             if (shown.Count == 0) return;
-            restingLabel.text = PanelCopy(PanelState.RestingChip, n: 0, extra: time);
             int more = shown.Count - Mathf.Min(shown.Count, RestingFacesMax);
-            if (restingMore == null)
-            {
-                restingMore = new Label { name = "tl-resting-more", pickingMode = PickingMode.Ignore };
-                restingMore.AddToClassList("kit-text");
-                restingMore.style.fontSize = TypeScale.Caption;
-                restingMore.style.marginLeft = Space.S4;
-                restingMore.style.unityTextAlign = TextAnchor.MiddleLeft;
-            }
-            restingMore.text = more > 0 ? $"+{more}" : "";
+            restingLabel.text = PanelCopy(PanelState.RestingChip, n: more, extra: time); // GG-T2444: "+N · back in" past the four
             string key = string.Join(",", shown.Take(RestingFacesMax).Select(e => e.OwnerId));
             if (key == restingKey) return; // the faces rebuild only when who leads the tray changes, not as the seconds tick
             restingKey = key;
             restingFaces.Clear();
+            AddRestingSocket();
             for (int i = 0; i < shown.Count && i < RestingFacesMax; i++)
-            {
-                var u = State.UnitById(shown[i].OwnerId);
-                var face = Ui.Thumb(u.Def.Id, restingFaces, Size.IconS);
-                face.name = "tl-resting-" + u.Id;
-                face.pickingMode = PickingMode.Ignore;
-                face.style.opacity = Dim.Row; // faded: off the bar for now
-                if (i > 0) face.style.marginLeft = -Size.IconS / 3f;
-            }
-            restingFaces.Add(restingMore); // GG-T2428: "+N" beside the faces, past the chip's three
+                AddRestingFace(State.UnitById(shown[i].OwnerId), i);
         }
 
         /// <summary>The tray shows while anyone rests or a hero is in the smoke (GG-T2160).</summary>
