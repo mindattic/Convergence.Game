@@ -32,6 +32,7 @@ namespace Convergence.Core.Battle
             int hpBefore = hero.Hp;
             int tilesBefore = S.Region.Tiles.Count; // GG-T1249
             int eventsBefore = ev.Count;
+            int waveBefore = S.Wave;
             // GG-T188 (§2.0): a hold that ran the whole turn window was a forced drop — the turn ends either way.
             bool timeUp = BattleEngine.IsTimeUp(S, m.HeldSeconds);
             Emit(new ActionBeganEvent { ActorId = hero.Id, Label = "Move" });
@@ -54,6 +55,8 @@ namespace Convergence.Core.Battle
 
             S.PendingTimeBankSeconds = Math.Max(0f, Math.Min(BattleConfig.DragTimerSeconds, m.TimeLeftSeconds));
             if (CheckEnd()) return true; // a trap can kill the last hero
+            // GG-T2574: the walk cleared the wave, so the pincers it formed were on foes that are gone, not the new wave.
+            if (S.Wave != waveBefore) return true;
             ResolvePincers(Team.Hero, hero);
             CheckEnd();
             return true;

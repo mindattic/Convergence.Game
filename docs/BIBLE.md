@@ -899,7 +899,7 @@ Owner 2026-11-05: hero haste "slows enemy motion down the timeline, thus you are
   - **Cleansing gives it back** (*added 2026-11-05, GG-T275*): when a tempo buff is removed from the **last** hero carrying it (a cleanse, a cure), its tempo effect lifts with it (`BattleRunner.DropBuffTempo`). Expiry still follows the tempo effect's own turn count.
   - Haste on an enemy still slides its own icon (§2.7.1) and doesn't touch tempo.
 - **Per cast.** One cast is one effect, however many allies an area haste touches.
-- **Timing.** Effects count down at the party's turn boundary (`ReturnControl`), and skip the boundary of the command that applied them, so "2 turns" means the next two turns.
+- **Timing.** Effects count down at the party's turn boundary (`ReturnControl`), and skip the boundary of the command that applied them, so "2 turns" means the next two turns. **Amended 2026-12-09 (GG-T2574):** a Turns buff's tempo counts the same boundaries as the buff itself (no skip unless the buff halts the timeline), so it lifts the moment the buff expires rather than one party turn later.
 - **Seen and heard.** `TempoChangedEvent` updates a "Tempo +2" / "Tempo −1" readout above the timeline's left end. The track tints cool (Haste) while foes are slowed and red while the party is, with a rising or falling cue and a feed line giving the multiplier. The InspectCard of a haste ability states the tempo it grants.
 - *(Tests: `TempoTests`.)*
 

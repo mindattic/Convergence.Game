@@ -1051,8 +1051,13 @@ namespace Convergence.Core.Battle
             ComboStatus(u, def, sourceId); // §1.2.8
             // GG-T1102 (§2.13.3): under HeroTimeline a hero's own icon already feels the buff (TimelineSpeedMultiplier),
             // so it doesn't move party tempo too, which would count it twice.
+            // GG-T2574: a Turns buff's tempo counts the same boundaries as the buff (which skips the applying one only
+            // when it halts), so the two end together.
             if (u.IsCommandable && def.Tempo != 0 && !TurnRules.IsHeroIcon(S, u))
-                AddTempo("buff:" + def.Id, def.Tempo, def.Unit == DurationUnit.Turns ? duration : BattleConfig.DefaultTempoTurns);
+            {
+                bool turns = def.Unit == DurationUnit.Turns;
+                AddTempo("buff:" + def.Id, def.Tempo, turns ? duration : BattleConfig.DefaultTempoTurns, !turns || def.HaltsTimeline);
+            }
             Fire(TriggerOn.OnStatusGained, u, new TriggerContext { Status = def.Id });
         }
 
@@ -1110,10 +1115,10 @@ namespace Convergence.Core.Battle
         /// <summary>Sources already counted this command: one multi-target cast is one tempo effect, not one per target.</summary>
         private readonly HashSet<string> tempoThisCommand = new HashSet<string>();
 
-        private void AddTempo(string source, int amount, int turns)
+        private void AddTempo(string source, int amount, int turns, bool fresh = true)
         {
             if (amount == 0 || !tempoThisCommand.Add(source)) return;
-            S.Tempo.Add(new TempoEffect { Source = source, Amount = amount, TurnsLeft = Math.Max(1, turns) });
+            S.Tempo.Add(new TempoEffect { Source = source, Amount = amount, TurnsLeft = Math.Max(1, turns), Fresh = fresh });
             EmitTempo(source);
         }
 
