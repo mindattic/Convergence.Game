@@ -6466,6 +6466,12 @@ Status: **Proposed**, owner-approved 2026-11-27, epic GG-T1652. Design only; not
 
 ~~**28 (old). No Overworld.** There is no world map. Stage navigation is the Adventure list ([§22.3](#223-adventure--the-stage-list)). **Confirmed 2026-10-20 (owner, GG-T115):** permanent, not contingent on GridGameCaravan's traversal prototype picking a demo — the earlier pitch for a navigable overworld and terrain gates (design-draft-overworld-and-dialogue.md §2/§2.1, withdrawn; the draft is deleted in GG-T341, git keeps it) is not coming back. The journey is understood without one: the party is travelling, and the story is told by text crawls ([§27](#27-story-crawl-no-dialog)) and dialogue ([§27.1](#271-dialogue-gg-t117)). GridGameCaravan, the traversal lab that would have fed this, is spun off as its own project ("TownWalker"), not a Gaiden prototype.~~ **Amended 2026-11-27 (owner, GG-T1655):** *"the overworld is the only thing that makes this thing make sense."* The GG-T115 ruling is reversed. The caravan travels a simple overworld map, the Commander decides where it goes, and everything else (campaign stages, recruiting, bounties, bosses, treasure, grinding) happens at places on that map. The map **is** campaign advancement.
 
+**Amended 2026-12-09 (owner, GG-T2485, epic GG-T2481): the caravan route is back in.** The 2026-11-29 "decorative map (no travel)" ruling is reversed for travel and fog of war. In the owner's words: *the game pad should just be a horizontal map where the caravan sets up travel to various points, with heroes breaking off during travel to hunt and grind enemies, and complete quests picked up at settlement bulletin boards; the game progresses at a leisurely pace, unveiling more of the map and its waypoints as you uncover the east and the fog of war dissipates.* And: *side quests are generated intermittently, and some story lines are pre-crafted to tell emotionally satisfying stories.* What that keeps and drops in this section:
+- **In:** point-to-point caravan travel along a route that runs west to east (one horizontal strip; progress is pushing east), waypoints that open as the caravan reaches them, the party breaking off to roam, hunt and grind, settlements with bulletin boards, and fog of war (§28.7, its first bullet) lifting as the caravan uncovers the land.
+- **Still out** (the 2026-11-29 Never list, unchanged, SPEC §2.2): the world clock and elapsed time, day and night, weather simulation, the danger pulse and roaming threats (§28.14). §28.7's clock, weather and day/night bullets and all of §28.14 stay unbuilt.
+- **Pace:** gentle, no hard stalls (§28.6 holds).
+- The design of the new loop is §28.15; where it and an older sub-section disagree, §28.15 wins.
+
 ### 28.1 Region maps
 
 - **The art is the owner's painted relief map**, one per region (15 regions, one per `ThemeDef.Id`), shown as-is at native resolution, never upscaled. Shaded relief in the Solasta travel-screen style, not contour parchment: green lowlands, ochre and brown uplands, dark gorges, rivers as thin lines in their valleys, settlements as small clusters of roofs. Region, road and area names ("Copperhead Road", "Duchy of …") are lore lettered on the land, never borders. Starter maps: relief/mountains, the swamp (Arkgrave / Drowned Arks) and the moors (Tithe Moors, region 1).
@@ -6485,7 +6491,7 @@ Status: **Proposed**, owner-approved 2026-11-27, epic GG-T1652. Design only; not
 
 - **Navigate** picks a destination; the route preview is a soft glowing line along the valleys. The party marker is the party's portraits in a small cluster on a pin (no caravan sprite).
 - **The route line and the markers are constant on screen:** drawn in screen space at one width and size whatever the scroll, so it's always clear where the caravan is. When a group is out hunting there are two markers, the caravan and the hunting party's portrait cluster, joined by a faint line back to camp.
-- **Built (GG-T1726), on the decorative map (no travel, owner 2026-11-29):** `WorldMapMarks` stands the party marker at the caravan's node: the active party's portraits (up to six, in party order) overlapping in a small ink-ringed gold plate on a short stem whose tip is the point, held at one on-screen size whatever the art's scale. No travel line is drawn. With no party it falls back to the plain gold teardrop pin (GG-T1722).
+- **Built (GG-T1726), on the decorative map (no travel, owner 2026-11-29):** `WorldMapMarks` stands the party marker at the caravan's node: the active party's portraits (up to six, in party order) overlapping in a small ink-ringed gold plate on a short stem whose tip is the point, held at one on-screen size whatever the art's scale. No travel line is drawn. With no party it falls back to the plain gold teardrop pin (GG-T1722). *(The "no travel" of this entry is superseded by the 2026-12-09 amendment at the head of §28; travel returns through §28.15.)*
 - **Map markers and legend (built, GG-T2053):** `WorldMapMarkers` stands small round badges (the UI icon on a dark plate in a gold ring, one screen size) up and left of a node: **Services** on each settlement, **Camp** on each camp, the **bounty skull** on each stage a hunted bounty roams; **quest giver** and **quest turn-in** badges are placed by the quests that name them (`WorldMapMarkers.Add(map, region, nodeId, MapMarker.QuestGiver)`, GG-T2055). The waystone glint and the roadsign board stay GG-T1725's. The header's **Legend** button opens a sheet listing each marker's icon, name and one line on what it means.
 - **The day dial** sits at the top. The world clock runs dawn, day, dusk, night; travel is **slower at night**, and travel **stops at dusk** with the prompt to set up camp.
 - **Interrupt** stops now and camps on the spot.
@@ -6654,6 +6660,36 @@ The reward has to make the choice worth it, so it grows with the tier and is sho
 - **Travel loop:** each `Travel.Advance` step hands the same minutes to `Threats.Step` (in sub-steps of at most 10 minutes) and then to `DangerState.Rise`; a contact stops travel the way an ambush does.
 - **Save:** `WorldSave` gains a list of live threats per region and the roster cooldowns (slain-at day). The field is additive and empty on old saves, which get a fresh top-up at the next dawn, so no migration step is needed beyond the v26 one.
 - **Tests (Core):** spawn determinism and spawns only outside circles; wander stays within its leash; a patrol follows its edges; a chase starts inside `Sense`, gives up on time, distance or a safe circle; no threat ever enters a circle; contact fires even across a long step; Prowler contact resets the gauge; `Difficulty` tier push per `ThreatTier`; the pulse curve (zero beyond range, max of gauge and threat, the in-circle cap, fog ignored).
+
+### 28.15 The caravan route and the free party
+
+Status: **Approved in direction** (owner, 2026-12-09, GG-T2485); epic GG-T2481, nothing built yet. Each sub-section below is a stub its feature fills when built. The open questions Q2..Q20 are on GG-T2481; until the owner answers one, the task touching it builds the stated default behind one named constant. Milestone and priority band: **to be named by the owner** (RELEASE §5).
+
+**The loop in one paragraph.** The game pad is one horizontal map. The caravan travels a route from waypoint to waypoint, west to east. While it travels, the heroes break off as a faster party to hunt and grind (random encounters, ingredients, mini bosses), then rejoin. Settlements on the route have bulletin boards where quests are picked up. Fog of war covers the east and lifts as the caravan reaches new land, so the map, its waypoints and the story unfold at a leisurely pace.
+
+#### 28.15.1 The route and the wagon train (GG-T2482, GG-T2483)
+*Stub.* One horizontal route per region, west to east; the caravan moves only along it between waypoints.
+
+#### 28.15.2 Fog of war lifts eastward
+*Stub.* Fog covers what the caravan has not reached; arrival at a waypoint uncovers it and the land around it. No world clock drives it.
+
+#### 28.15.3 The free party (GG-T2498)
+*Stub.* The heroes leave the caravan as a faster marker to roam, hunt and grind, and return to it.
+
+#### 28.15.4 Waypoints and stages revealed by arrival (GG-T2523)
+*Stub.*
+
+#### 28.15.5 Away from the caravan (GG-T2533)
+*Stub.* No healing, repair or trade away from the caravan; no hard stalls (§28.6).
+
+#### 28.15.6 Random encounters on the way (GG-T2540)
+*Stub.*
+
+#### 28.15.7 Bulletin boards: generated side quests and crafted story lines (GG-T2549)
+*Stub.* Settlements carry a bulletin board. Two kinds of quest are posted there: **side quests generated now and then** (from templates, seeded, so the board stays fresh without authoring each one) and **pre-crafted story lines** (hand-written, Prose-sourced, several steps long, written to land emotionally). A story line is never generated.
+
+#### 28.15.8 Settlements restock on arrival (GG-T2559)
+*Stub.*
 
 ## 29. Open Design Questions
 

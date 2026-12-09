@@ -29,16 +29,18 @@ Commander's advice and orders, the Enchantress, and look-only cosmetics with a s
 - The pincer battle: board, slide, pincers, act-advanced timeline, cast lane, party mana, abilities, statuses, gear wear.
 - The caravan hub: stations, heroes, talents and skill board, recruitment, side quests, bounties, Crucible, Codex.
 - The campaign: themes and stages, crawls, story beats, the war council of advisors, final choice and endings, New Game+.
-- A decorative world map: region art with tappable nodes that open existing stages and library battles.
+- The caravan route (owner 2026-12-09, GG-T2481): one horizontal map the caravan travels west to east between
+  waypoints; heroes break off to hunt and grind; settlements post generated side quests and hand-crafted story lines on
+  bulletin boards; fog of war lifts as the east is uncovered (BIBLE §28.15).
 - Trust and cohesion between the Commander and heroes, and between heroes.
 - Monetization under fair-play rules: Summon with disclosed odds, Shard packs, a starter pack, later cosmetics and a
   season pass that never sell power.
 - Release on Google Play, then the App Store; cloud save on both.
 
 ### 2.2 Never in the product
-- **Travel on the map.** No point-to-point travel, elapsed time, day/night or weather simulation, danger pulse, fog of
-  war, roaming threats, or camp/settlement state (owner 2026-11-29: the Terra Battle 2 failure mode; GG-T1727, T1728,
-  T1730, T1734, T1735, T2004, T2054, T2056). The map is a front layer over the stage list, which never retires (GG-T2006).
+- **A world clock on the map.** No elapsed time, day/night or weather simulation, danger pulse or roaming threats
+  (owner 2026-11-29: the Terra Battle 2 failure mode; GG-T1727, T1728, T1730, T1734, T1735, T2004, T2054, T2056).
+  Point-to-point caravan travel, settlements and fog of war came back in on 2026-12-09 (owner, GG-T2485; §2.1).
 - **Night and weather in battle** (GG-T1715): it needed the day/night system above.
 - **Real-time play, multiplayer, roguelike runs, permadeath, deck-building** (BIBLE §3).
 - **Turn-mode experiments** (GG-T762, T819..T822): the PartyWindow timeline is the game.
@@ -383,3 +385,4 @@ Open tickets filed after the last spec pass, listed under their parent until the
 | 2026-11-30 | Specification written from README, BIBLE, RELEASE_SCOPE, the charter, the commit log and the ticket history. Travel on the map moved to the Never list (owner 2026-11-29). iOS, cloud save, Duo supports, the Commander in battle, the Enchantress and cosmetics, all deferred by the 2026-11-27 reset, placed in MS-105 and MS-106. | MAT-T361 |
 | 2026-11-30 | MAT-T462 single-source pass: 8 renamed (E9 to an outcome, E6, E8, E11, the moors map, cool-and-frugal, crash reporting, its task), 2 buckets dissolved (E10 Convergence identity, an epic inside an epic; E9's mixed slice split into The Tithe Moors end to end and the new E15 Finished look and sound on every phone GG-T2343), 7 requires added (1 cross-repo: GG-T1546 requires Telemetry M.TELE-T30; 3 cross-milestone), 1 platform re-point (crash reporting through MindAttic.Telemetry); GG-T1484 closed as built; priorities re-stamped 1000 to 400 for MS-27 | MAT-T471 |
 | 2026-11-30 | MAT-T478 spec drift repaired: 12 open tickets filed after the spec listed in section 4 | MAT-T478 |
+| 2026-12-09 | Caravan travel, settlements with bulletin boards and fog of war moved from the Never list into the product (owner 2026-12-09, epic GG-T2481); the world clock, day/night, weather, the danger pulse and roaming threats stay out. Milestone to be named. | GG-T2485 |

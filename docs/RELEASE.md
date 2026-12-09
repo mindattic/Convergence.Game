@@ -57,8 +57,10 @@ Each line is also a `tickets milestone check`.
 
 ## 5. Out of scope (not before this milestone)
 The whole product, including what comes after this milestone, is in [SPEC.md](SPEC.md); permanent rejections are its
-§2.2 **Never in the product** list (travel on the map, turn-mode experiments, soaks and the nightly, taming, gambits,
-monster meat, the dialogue graph page, the trailer). Deferred here, planned in later milestones:
+§2.2 **Never in the product** list (a world clock on the map, turn-mode experiments, soaks and the nightly, taming,
+gambits, monster meat, the dialogue graph page, the trailer). Deferred here, planned in later milestones:
+- **The caravan route and the free party** (epic GG-T2481, owner 2026-12-09, BIBLE §28.15): in the product; the owner
+  has not yet named its milestone or priority band, so it waits outside section 4 until then.
 - **The rest of the world** (more regions, battles for every region, hero side stories): MS-104, Convergence 1.1.
 - **iOS and the App Store, cloud save** (GG-T1482, GG-T500): MS-105, Convergence 1.2.
 - **Duo supports** (GG-T1280), **the Commander in battle** (GG-T1453), **the Enchantress** (switch stays off until
