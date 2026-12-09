@@ -57,6 +57,7 @@ namespace Convergence.App
                 return;
             }
             var h = Hero;
+            Abilities.PadBar(h); // GG-T2576: a short bar reads as empty slots, never past its end
             int unlocked = Progression.UnlockedSlots(S);
             var barW = Ui.Panel(body, "Battle bar", false, "abilities-bar");
             var bar = Ui.El("row", barW);

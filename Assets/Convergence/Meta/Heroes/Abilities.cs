@@ -153,13 +153,22 @@ namespace Convergence.Meta
             unmet == null || unmet.Count == 0 ? null
                 : $"needs {string.Join(", ", unmet.Select(u => $"{u.Abbrev} {u.Min:0}"))} (have {string.Join(", ", unmet.Select(u => $"{u.Have:0}"))})";
 
+        /// <summary>GG-T2576: fills a missing or short battle bar out to <see cref="Progression.MaxBarSlots"/> empty slots,
+        /// so every slot index is safe to read and write.</summary>
+        public static void PadBar(HeroSave h)
+        {
+            if (h == null) return;
+            if (h.Bar == null) h.Bar = new System.Collections.Generic.List<string>();
+            while (h.Bar.Count < Progression.MaxBarSlots) h.Bar.Add(null);
+        }
+
         /// <summary>Reorder the bar (owner direction 2026-10-11: organise your abilities): swap two unlocked slots.</summary>
         public static Result Swap(SaveData s, HeroSave h, int a, int b)
         {
             int unlocked = Progression.UnlockedSlots(s);
             if (a < 0 || b < 0 || a >= unlocked || b >= unlocked) return Result.Fail("Slot locked");
             if (a == b) return Result.Fail("Same slot");
-            while (h.Bar.Count < Progression.MaxBarSlots) h.Bar.Add(null);
+            PadBar(h);
             var t = h.Bar[a]; h.Bar[a] = h.Bar[b]; h.Bar[b] = t;
             return Result.Success("Moved");
         }
@@ -169,6 +178,8 @@ namespace Convergence.Meta
             if (slot < 0 || slot >= Progression.MaxBarSlots) return Result.Fail("No such slot");
             if (h != null && h.Domesticated && entry != null) return Result.Fail("A tamed monster fights on instinct"); // GG-T303: no bar
             if (slot >= Progression.UnlockedSlots(s)) return Result.Fail("Slot locked");
+            if (h == null) return Result.Fail("No hero");
+            PadBar(h); // GG-T2576: a short (trimmed or old) bar is filled out before a slot is written
             if (entry != null)
             {
                 if (entry.StartsWith("item:"))

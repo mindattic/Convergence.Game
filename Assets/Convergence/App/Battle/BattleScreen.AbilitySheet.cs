@@ -182,6 +182,7 @@ namespace Convergence.App
                 if (hero == null || full || n.Count > nodes.Count) { hero = u; nodes = n; }
                 if (full) break;
             }
+            if (hero == null) return false; // GG-T2576: no commandable unit to open the sheet for
             if (nodes.Count < path.Count) Debug.LogWarning($"[Scenario] abilities: no '{path[nodes.Count]}' in {hero.Def?.Id}'s sheet");
             SelectHero(hero.Id);
             OpenAbilities();

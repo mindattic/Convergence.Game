@@ -151,6 +151,7 @@ namespace Convergence.App
                 {
                     var j = SkillHexProgress.Join(C, h);
                     if (!j.Ok) { Done(j); return; }
+                    App.Persist(); // GG-T2576: the join is kept even if the route buy below fails
                 }
                 Done(SkillHexProgress.BuyRoute(C, h, target));
             }, "btn--primary btn--small", foot, confirmTap: false);
