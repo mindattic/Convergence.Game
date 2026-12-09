@@ -103,6 +103,26 @@ namespace Convergence.Tests
             Assert.That(OnWater(g, r.Points[0]), Is.False);
         }
 
+        /// <summary>GG-T2511: the moors' shipped grid covers the art, and the line from the vault to the Pilgrim Stone, the
+        /// whole region west to east, keeps off the water and is never shorter than the crow's line.</summary>
+        [Test]
+        public void The_moors_grid_covers_the_art_and_routes_west_to_east()
+        {
+            var region = TestKit.Real.World.Regions.First(r => r.Id == "greenvalley");
+            Assert.That(region.Cost, Is.Not.Null.And.Not.Empty);
+            var path = System.IO.Path.Combine(TestKit.RepoRoot, "Assets", "Convergence", "Resources", region.Cost + ".bytes");
+            var g = TerrainGrid.FromBytes(System.IO.File.ReadAllBytes(path), region.CostCell);
+            Assert.That(g.CoverageProblem(region), Is.Null);
+            var a = region.TryNode("vault");
+            var b = region.TryNode("pilgrim-stone");
+            var roads = region.Edges.Where(e => e.Points.Count > 0).Select(e => (IList<WorldPoint>)e.Points);
+            var r = TravelLine.Find(g, P(a.X, a.Y), P(b.X, b.Y), roads);
+            Assert.That(r, Is.Not.Null, "the moors are crossable from end to end");
+            Assert.That(r.Points.Any(p => OnWater(g, p)), Is.False);
+            double crow = System.Math.Sqrt((b.X - a.X) * (b.X - a.X) + (b.Y - a.Y) * (b.Y - a.Y));
+            Assert.That(r.Length, Is.GreaterThanOrEqualTo(crow * 0.99));
+        }
+
         [Test]
         public void The_grid_round_trips_its_bytes_and_checks_the_cell()
         {

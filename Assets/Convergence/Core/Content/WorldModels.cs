@@ -35,6 +35,11 @@ namespace Convergence.Core.Content
         public int Tiles;
         /// <summary>GG-T1725: where the region's name is lettered across the land, in art pixels; null is the art's centre.</summary>
         public WorldPoint NameAt;
+        /// <summary>GG-T2511: Resources path (no extension) of the region's travel cost grid, a TextAsset of
+        /// <c>TerrainGrid.ToBytes</c> written by <c>tools/world_map.py grid</c>; null is a region with no computed paths yet.</summary>
+        public string Cost;
+        /// <summary>The cost grid's cell in art pixels; the loaded grid must say the same (<c>TerrainGrid.FromBytes</c>).</summary>
+        public int CostCell;
         public List<NodeDef> Nodes = new List<NodeDef>();
         public List<EdgeDef> Edges = new List<EdgeDef>();
         public List<RoadsignDef> Roadsigns = new List<RoadsignDef>();
@@ -141,6 +146,8 @@ namespace Convergence.Core.Content
                 if (string.IsNullOrWhiteSpace(r.Art)) p.Add($"{w}: needs an Art path");
                 if (r.Width <= 0 || r.Height <= 0) p.Add($"{w}: Width and Height must be positive, has {r.Width}x{r.Height}");
                 if (r.Tiles <= 0) p.Add($"{w}: Tiles must be positive, has {r.Tiles}");
+                if (!string.IsNullOrWhiteSpace(r.Cost) && r.CostCell <= 0) p.Add($"{w}: names a Cost grid but its CostCell is {r.CostCell}");
+                if (string.IsNullOrWhiteSpace(r.Cost) && r.CostCell != 0) p.Add($"{w}: has a CostCell but no Cost grid");
                 ValidateNodes(db, r, w, p);
                 ValidateEdges(db, r, w, p);
                 ValidateRoadsigns(db, world, r, w, p);

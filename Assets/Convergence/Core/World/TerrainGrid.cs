@@ -78,6 +78,18 @@ namespace Convergence.Core.World
         /// <summary>The art-pixel centre of a cell.</summary>
         public WorldPoint Centre(int x, int y) => new WorldPoint { X = (x + 0.5f) * Cell, Y = (y + 0.5f) * Cell };
 
+        /// <summary>GG-T2511: null when this grid covers <paramref name="region"/>'s art exactly (its cells reach the art's
+        /// right and bottom edges, the last one partly past them), else what is wrong, for the content check.</summary>
+        public string CoverageProblem(RegionDef region)
+        {
+            if (region == null) return "no region";
+            if (region.CostCell > 0 && region.CostCell != Cell) return $"region {region.Id} says cell {region.CostCell} but its grid has {Cell}";
+            int wantW = (region.Width + Cell - 1) / Cell, wantH = (region.Height + Cell - 1) / Cell;
+            if (Width != wantW || Height != wantH)
+                return $"region {region.Id}'s art is {region.Width}x{region.Height} px, which needs {wantW}x{wantH} cells of {Cell} px; its grid has {Width}x{Height}";
+            return null;
+        }
+
         /// <summary>
         /// The bytes layout, little-endian: "TGRD", int32 version (1), int32 width, int32 height, int32 cell, then
         /// width x height float32 costs row by row from the top (infinity for water), then int32 crossing count and per

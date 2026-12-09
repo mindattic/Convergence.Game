@@ -6,6 +6,8 @@
    "Width": 1600,
    "Height": 901,
    "Tiles": 4,
+   "Cost": "WorldMap/greenvalley/cost",
+   "CostCell": 4,
    "NameAt": {
     "X": 820,
     "Y": 330

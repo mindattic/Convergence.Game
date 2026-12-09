@@ -786,6 +786,39 @@ def cmd_crossings(args):
     return 0
 
 
+def write_terrain_grid(path, cost, cell, crossings):
+    """GG-T2511: the cost grid and its crossings as the game reads them (Core/World/TerrainGrid.FromBytes, "TGRD" v1):
+    little-endian "TGRD", int32 version 1, width, height, cell, then width x height float32 costs row by row from the
+    top (inf = water), then int32 crossing count and per crossing int32 ax, ay, bx, by (cells) and float32 cost."""
+    import struct
+    h, w = cost.shape
+    grid = np.where(np.isnan(cost), np.inf, cost).astype("<f4")
+    usable = [k for k in crossings
+              if max(abs(k["cell_a"][0] - k["cell_b"][0]), abs(k["cell_a"][1] - k["cell_b"][1])) > 1
+              and np.isfinite(cost[k["cell_a"][1], k["cell_a"][0]]) and np.isfinite(cost[k["cell_b"][1], k["cell_b"][0]])]
+    with open(path, "wb") as f:
+        f.write(b"TGRD")
+        f.write(struct.pack("<4i", 1, w, h, cell))
+        f.write(grid.tobytes(order="C"))
+        f.write(struct.pack("<i", len(usable)))
+        for k in usable:
+            f.write(struct.pack("<4if", k["cell_a"][0], k["cell_a"][1], k["cell_b"][0], k["cell_b"][1], float(k["cost"])))
+    return len(usable)
+
+
+def cmd_grid(args):
+    image = Path(args.image)
+    g = cost_grid(image, args.region, args.k, args.cell)
+    crossings, _, _ = crossing_candidates(g)
+    out = Path(args.out) if args.out else Path("Assets/Convergence/Resources/WorldMap") / args.region / "cost.bytes"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    n = write_terrain_grid(out, g["cost"], g["cell"], crossings)
+    h, w = g["cost"].shape
+    print("grid %dx%d (cell %d px), %.2f%% water, %d crossings" % (w, h, g["cell"], 100.0 * np.isinf(g["cost"]).mean(), n))
+    print("wrote %s; world.json's region names it as Cost \"WorldMap/%s/cost\", CostCell %d" % (out, args.region, g["cell"]))
+    return 0
+
+
 # ---------------------------------------------------------------- routes
 
 ROAD_DISCOUNT = 0.5      # cost multiplier on cells an earlier route already uses, so routes share roads and bridges
@@ -1745,6 +1778,13 @@ def main(argv=None):
     c.add_argument("--cell", type=int, help="working-grid cell in px (default: the palette entry's cell, else %d)" % CELL)
     c.add_argument("--out", help="output directory (default: the image's directory)")
     c.set_defaults(func=cmd_cost)
+    c = sub.add_parser("grid", help="write the travel-cost grid and its crossings as the game's cost.bytes (GG-T2511)")
+    c.add_argument("image")
+    c.add_argument("--region", required=True, help="region id in world_map_palettes.json")
+    c.add_argument("--k", type=int, help="cluster count (default: the palette entry's k)")
+    c.add_argument("--cell", type=int, help="working-grid cell in px (default: the palette entry's cell, else %d)" % CELL)
+    c.add_argument("--out", help="output file (default Assets/Convergence/Resources/WorldMap/<region>/cost.bytes)")
+    c.set_defaults(func=cmd_grid)
     c = sub.add_parser("crossings", help="bridge/causeway candidates over the cost grid's water, with a debug overlay")
     c.add_argument("image")
     c.add_argument("--region", required=True, help="region id in world_map_palettes.json")
