@@ -1,0 +1,6 @@
+{
+  "target": "screen:enchant",
+  "progress": "swamp-02",
+  "allFeatures": true,
+  "bag": { "mat_arcane_dust": 1, "mat_frog_gland": 2 }
+}

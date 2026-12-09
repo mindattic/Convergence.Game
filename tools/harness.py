@@ -1201,6 +1201,36 @@ def _goto(screen):
     return call("state")["screen"] == screen
 
 
+def _enchantress_via_page():
+    """GG-T2461: the real path to the Enchant screen (GG-T2226): the Camp row (hub-enchantress, inside the Craft group
+    on a grouped menu) opens her vendor page ("enchant"), whose Enchant row (vendor-enchant) opens the Enchant screen
+    ("enchantress"). Falls back to jumping to the vendor page when the Camp row isn't on screen. True on arrival."""
+    if call("state")["screen"] != "hub":
+        call("goto", screen="hub"); time.sleep(0.8)
+    try:
+        call("click", name="hub-enchantress"); time.sleep(0.9)
+    except Exception:
+        pass
+    if call("state")["screen"] != "enchant":
+        _goto("enchant")
+    call("click", name="vendor-enchant"); time.sleep(0.9)
+    return call("state")["screen"] == "enchantress"
+
+
+def _weapons_tip_once(fails):
+    """GG-T2458: after the first armor enchant the Weapons tab shows its one-time tip; opening it again doesn't."""
+    call("click", name="tab-weapons"); time.sleep(0.6)
+    if not _await_lesson("camp-enchantress-weapons", timeout=6):
+        fails.append("no Weapons tab tip after the first enchant")
+        return
+    shot("weapons-tip")
+    _follow_one("camp-enchantress-weapons", "weapons")
+    call("click", name="tab-armor"); time.sleep(0.5)
+    call("click", name="tab-weapons"); time.sleep(0.6)
+    if _await_lesson("camp-enchantress-weapons", timeout=2.5):
+        fails.append("the Weapons tab tip came back a second time")
+
+
 def fullloop(run="fullloop", battles=4, speed=3):
     """GG-T136: one fresh save through every system in order, asserting each hands off to the next: New Game
     (real UI) -> accept a bounty -> story beats + several battles on autoplay -> back to camp -> sell a drop ->
@@ -1677,7 +1707,10 @@ def coachcamp(run="coachcamp", capture=True):
             if call("state")["screen"] != "hub":
                 call("goto", screen="hub"); time.sleep(0.8)
                 met += [i for i in coach_follow("hub", settle=1.0) if i not in met]
-            _goto(station)
+            if station == "enchantress":
+                _enchantress_via_page()  # GG-T2461: Camp row -> her vendor page -> Enchant
+            else:
+                _goto(station)
             if not _await_lesson(want, timeout=8):
                 fails.append(f"{station}: no {want} lesson")
                 shot(f"miss-{want}")
@@ -2658,7 +2691,8 @@ def firstenchant(run="firstenchant"):
     if not fe or fe["enchant"] != "ae_regeneration" or fe["hero"] != "barbarian" or fe["piece"] != "eq_wayfarer_legs" or not fe["ready"]:
         fails.append(f"first enchant should be ready Regeneration on the Barbarian's trousers: {fe}")
     call("back"); time.sleep(0.6)
-    _goto("enchantress")
+    if not _enchantress_via_page():
+        fails.append("the Enchantress's vendor page didn't open the Enchant screen")
     _await_lesson("camp-enchantress", timeout=8)
     shot("01-enchant-tip")
     if not call("names", prefix="camp-tip-card"):
@@ -2681,6 +2715,7 @@ def firstenchant(run="firstenchant"):
         fails.append(f"the first enchant cost gold ({gold} -> {after['Gold']})")
     if after.get("firstEnchant"):
         fails.append("first enchant still pending after enchanting")
+    _weapons_tip_once(fails)
     errs = [l[:300] for l in call("logs") if l.startswith(("Error", "Exception")) and "first mouse" not in l]
     if errs:
         fails.append(f"log errors {errs[:3]}")
@@ -2708,7 +2743,7 @@ def firstskill(run="firstskill"):
     _follow_one("camp-blacksmith-forge", "forge")
     _follow_one("camp-blacksmith-armor", "armor")
     call("back"); time.sleep(0.6)
-    _goto("enchantress")
+    _enchantress_via_page()
     _follow_one("camp-enchantress", "enchant")
     call("back"); time.sleep(0.6)
     camp = call("camp")
