@@ -32,8 +32,9 @@ namespace Convergence.App
             int shards = DiamondExchange.Have(S);
             int maxBuy = DustEconomy.MaxBuy(C, S);
             int maxRefine = DustEconomy.MaxRefine(C, S);
-            buyAmount = Math.Max(1, buyAmount);
-            refineAmount = Math.Max(1, refineAmount);
+            // GG-T2577: after a buy or refine the steppers come back within the new maximum, not above it.
+            buyAmount = Math.Max(1, Math.Min(buyAmount, Math.Max(1, maxBuy)));
+            refineAmount = Math.Max(1, Math.Min(refineAmount, Math.Max(1, maxRefine)));
 
             var bal = Ui.Panel(body, null, false, "aetherist-balance");
             var wallet = Ui.Actions(bal);
@@ -84,14 +85,20 @@ namespace Convergence.App
                 dust >= refineAmount * DustEconomy.DustPerShard ? null : "bad", "aetherist-refine-quote");
             var refineBtn = RowIcon.IconButton($"Refine {ShardText.ShortOf(refineAmount)}", RowKind.Confirm, () =>
             {
-                string occasion = dust < maxRefine * DustEconomy.DustPerShard ? "aetherist/short" : "aetherist/refine";
+                // GG-T2577: short of Dust, the Aetherist says so ("Not enough dust...") instead of the button doing nothing.
+                if (dust < refineAmount * DustEconomy.DustPerShard)
+                {
+                    GameApp.I?.Audio?.Sfx("ui.error");
+                    App.Toast(ShopBark(C, "aetherist/short") ?? $"Not enough {DustEconomy.DustName}.", 2.6f);
+                    return;
+                }
                 var r = DustEconomy.Refine(C, S, refineAmount);
-                var bark = r.Ok ? ShopBark(C, occasion) : null;
+                var bark = r.Ok ? ShopBark(C, "aetherist/refine") : null;
                 Done(r, true, "ui.diamond");
                 if (bark != null) App.Toast(bark, 2.6f);
             }, "btn--primary", refine);
             refineBtn.name = "aetherist-refine";
-            Ui.SetEnabled(refineBtn, refineAmount <= maxRefine);
+            Ui.SetEnabled(refineBtn, refineAmount <= maxRefine || dust < refineAmount * DustEconomy.DustPerShard);
             return refine;
         }
 
