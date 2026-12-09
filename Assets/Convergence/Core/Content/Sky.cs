@@ -440,6 +440,9 @@ namespace Convergence.Core.Content
                     p.Add("sky: Road Bump RiseSeconds and SettleSeconds must be > 0 and together shorter than MinSeconds");
                 if (b.Overshoot < 0f || b.Overshoot > 1f) p.Add($"sky: Road Bump Overshoot {b.Overshoot} must be in [0, 1]");
                 if (b.FarShare < 0f || b.FarShare > 1f) p.Add($"sky: Road Bump FarShare {b.FarShare} must be in [0, 1]");
+                if (b.MinShare <= 0f || b.MinShare > 1f) p.Add($"sky: Road Bump MinShare {b.MinShare} must be in (0, 1]");
+                if (b.Skew < 1f || b.Skew > 6f) p.Add($"sky: Road Bump Skew {b.Skew} must be in [1, 6]");
+                if (b.SoundShare < 0f || b.SoundShare > 1f) p.Add($"sky: Road Bump SoundShare {b.SoundShare} must be in [0, 1]");
             }
             var r = Ride;
             if (r == null) p.Add("sky: Road Ride is null");
@@ -452,6 +455,9 @@ namespace Convergence.Core.Content
                 if (r.SpringHz < 0.5f || r.SpringHz > 8f) p.Add($"sky: Road Ride SpringHz {r.SpringHz} must be in [0.5, 8]");
                 if (r.Damping < 0.05f || r.Damping > 1f) p.Add($"sky: Road Ride Damping {r.Damping} must be in [0.05, 1]");
                 if (r.JoltSway < 0f || r.JoltSway > 3f) p.Add($"sky: Road Ride JoltSway {r.JoltSway} must be in [0, 3]");
+                if (r.SlopeDegrees < 0f || r.SlopeDegrees > 5f) p.Add($"sky: Road Ride SlopeDegrees {r.SlopeDegrees} must be in [0, 5] (0 turns hills off)");
+                if (r.SlopeSeconds < 3f) p.Add($"sky: Road Ride SlopeSeconds {r.SlopeSeconds} must be at least 3");
+                if (r.SlopeLevel < 0f || r.SlopeLevel > 0.9f) p.Add($"sky: Road Ride SlopeLevel {r.SlopeLevel} must be in [0, 0.9]");
             }
             if (Themes == null) return;
             foreach (var kv in Themes)
@@ -513,6 +519,13 @@ namespace Convergence.Core.Content
         public float Damping = 0.35f;
         /// <summary>How hard a jolt tips the wagon to one side, as a multiple of SwayDegrees (the rock is under one wheel).</summary>
         public float JoltSway = 1.5f;
+        /// <summary>GG-T2479: the lie of the land. The road tips at most this many degrees either way (up a hill, down
+        /// one); 0 turns hills off.</summary>
+        public float SlopeDegrees = 2.5f;
+        /// <summary>About how long one stretch (a climb, a level, a descent) lasts, seconds.</summary>
+        public float SlopeSeconds = 12f;
+        /// <summary>How much of the way is level ground, 0..0.9: the slope profile reads as flat until it passes this.</summary>
+        public float SlopeLevel = 0.3f;
     }
 
     public sealed class RoadBumpDef
@@ -528,6 +541,13 @@ namespace Convergence.Core.Content
         public float Overshoot = 0.25f;
         /// <summary>The share of the jolt the farthest plate takes (the nearest takes all of it).</summary>
         public float FarShare = 0.4f;
+        /// <summary>GG-T2478: every jolt has its own size, MinShare..1 of Height: MinShare + (1 - MinShare) * u^Skew for
+        /// a random u in 0..1. A Skew above 1 makes most jolts small and the full one rare (at 2.5, half of them are
+        /// under a fifth of the way from the smallest to the largest); 1 spreads them evenly.</summary>
+        public float MinShare = 0.15f;
+        public float Skew = 2.5f;
+        /// <summary>Only a jolt at least this share of Height raises the bump sound.</summary>
+        public float SoundShare = 0.45f;
     }
 
     /// <summary>One backdrop's split (tools/split_backdrops.py): whether it has a sky layer and how far down it reaches.</summary>

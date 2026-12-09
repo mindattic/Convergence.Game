@@ -5610,6 +5610,18 @@ The nearest plate takes the whole jolt, the farthest 60% of it; a theme with one
 jolts while the plates hold still. `ScrollingBackdrop.Bumped` is raised as each jolt starts, for the travel sound to
 follow.
 
+**Amended 2026-12-08 (GG-T2478, owner: "a little too extreme on the high end... a range of bumps not just one huge
+jolt every X seconds"):** jolts come 1.5 to 7 seconds apart and each has its own size, drawn as
+`MinShare + (1 - MinShare) * u^Skew` of the full height for a random u (`MinShare` 0.15, `Skew` 2.5): most are small,
+about one in four passes half size, and the full jolt is rare. The full height is 0.8% of the screen's (was 1.2%).
+Only a jolt of at least `SoundShare` (0.45) raises `Bumped` and its sound.
+
+Hills (GG-T2479, owner 2026-12-08: "the screen should tip a bit by rotating around Z... up a hill, even out, down a
+hill; with secondary swaying of the wagon, and bumps and jolts"). Under everything else the whole road slowly tips
+with the lie of the land: at most 2.5 degrees either way, each climb, level or descent lasting about 12 seconds, from
+a slow road profile of its own that reads as level ground about a third of the time. The sway, the constant bumping
+and the jolts all ride on top of it. Tuning: `Road.Ride.SlopeDegrees`, `SlopeSeconds`, `SlopeLevel`.
+
 The ride between jolts (GG-T2477, owner 2026-12-08: "the bumping can be constant and small then a large jump...
 simulates a well tread road... a very slight rocking around the Z axis like a wagon swaying"). The moving road never
 rides dead level. The ground under each of the wagon's two wheel tracks is a road profile: fractal noise whose every

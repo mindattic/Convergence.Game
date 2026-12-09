@@ -33,7 +33,7 @@ namespace Convergence.App
             public float Step;
         }
 
-        /// <summary>Raised as a jolt starts (the wheel meets the rock), only while the road is moving on screen.</summary>
+        /// <summary>Raised as a jolt large enough to hear starts (the wheel meets the rock; Bump.SoundShare), only while the road is moving on screen.</summary>
         public static event System.Action Bumped;
 
         private readonly VisualElement bg, rig;
@@ -41,7 +41,7 @@ namespace Convergence.App
         private readonly RoadRideDef ride;
         private float pad, padX, nextBump = -1f, bumpAt = -1f;
         // GG-T2477: the wagon body on its springs: heave (share of the full jolt pad) and roll (degrees), each with its speed.
-        private float heave, heaveV, roll, rollV, joltSide = 1f, lastTick = -1f;
+        private float heave, heaveV, roll, rollV, joltSide = 1f, joltSize = 1f, lastTick = -1f;
         private readonly List<Plate> plates = new List<Plate>();
         private readonly bool still;
         private Color tint = Palette.White;
@@ -77,7 +77,7 @@ namespace Convergence.App
         private ScrollingBackdrop(VisualElement bg, List<Plate> found, bool still, RoadBumpDef bump, RoadRideDef ride)
         {
             this.bg = bg; this.still = still; this.bump = !still && bump != null && bump.Height > 0f ? bump : null;
-            this.ride = !still && ride != null && (ride.Roughness > 0f || ride.SwayDegrees > 0f) ? ride : null;
+            this.ride = !still && ride != null && (ride.Roughness > 0f || ride.SwayDegrees > 0f || ride.SlopeDegrees > 0f) ? ride : null;
             // The plates stand in one rig, larger than the screen by the ride's reach, so the whole road can lean as one.
             rig = new VisualElement { name = "road-rig", pickingMode = PickingMode.Ignore, usageHints = UsageHints.DynamicTransform };
             rig.style.position = Position.Absolute;
@@ -101,7 +101,7 @@ namespace Convergence.App
             // The body can swing past the road's own reach while it settles, so the travel allows twice it; the lean
             // lifts a corner by the half-diagonal times its sine, and the rig is that much larger all round.
             float reach = (bump != null ? bump.Height : 0f) + (ride != null ? ride.Roughness : 0f);
-            float lean = ride != null ? ride.SwayDegrees * (1f + ride.JoltSway) * 1.5f : 0f;
+            float lean = ride != null ? ride.SwayDegrees * (1f + ride.JoltSway) * 1.5f + ride.SlopeDegrees : 0f;
             float turn = Mathf.Ceil(Mathf.Sin(lean * Mathf.Deg2Rad) * 0.5f * Mathf.Sqrt(w * w + h * h));
             travel = Mathf.Ceil(2f * reach * h);
             pad = travel + turn; padX = turn;
@@ -149,7 +149,7 @@ namespace Convergence.App
             // The app's own clock, not this screen's, so the road carries on where it was when the hub is rebuilt.
             float t = still ? 0f : Time.realtimeSinceStartup;
             float y0 = Ride(t);
-            rig.style.rotate = new Rotate(roll);
+            rig.style.rotate = new Rotate(roll + Slope(t));
             for (int n = 0; n < plates.Count; n++)
             {
                 var p = plates[n];
@@ -162,6 +162,17 @@ namespace Convergence.App
         }
 
         private float travel;
+
+        /// <summary>GG-T2479: the lie of the land at time <paramref name="t"/>, degrees: negative climbing (the road
+        /// ahead, to the right, stands higher), positive descending, 0 on the level. A slow road profile of its own,
+        /// flat until it passes Ride.SlopeLevel and eased from there to the full SlopeDegrees, so the way goes up a
+        /// hill, evens out and goes down one, never a steady seesaw. The sway and the jolts ride on top of it.</summary>
+        private float Slope(float t)
+        {
+            if (ride == null || ride.SlopeDegrees <= 0f) return 0f;
+            float p = Mathf.Clamp(Profile(t / ride.SlopeSeconds, 2, 9001) * 1.6f, -1f, 1f);
+            return -Mathf.Sign(p) * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(ride.SlopeLevel, 1f, Mathf.Abs(p))) * ride.SlopeDegrees;
+        }
 
         /// <summary>GG-T2477: the wagon's ride at time <paramref name="t"/>: how far up the road stands, in pixels,
         /// and (in <see cref="roll"/>) how far the wagon leans. The ground under each wheel track is a road profile
@@ -232,10 +243,17 @@ namespace Convergence.App
             {
                 bumpAt = t;
                 joltSide = Random.value < 0.5f ? -1f : 1f; // which wheel meets the rock
+                // GG-T2478: every rock its own size, most of them small, the full jolt rare (Bump.MinShare, Skew).
+                joltSize = Mathf.Lerp(bump.MinShare, 1f, Mathf.Pow(Random.value, bump.Skew));
                 nextBump = t + bump.RiseSeconds + bump.SettleSeconds + Random.Range(bump.MinSeconds, bump.MaxSeconds);
-                Bumped?.Invoke();
+                if (joltSize >= bump.SoundShare) Bumped?.Invoke();
             }
             if (bumpAt < 0f) return 0f;
+            return joltSize * JoltShape(t);
+        }
+
+        private float JoltShape(float t)
+        {
             float since = t - bumpAt;
             if (since < bump.RiseSeconds) return Mathf.SmoothStep(0f, 1f, since / bump.RiseSeconds);
             float u = (since - bump.RiseSeconds) / bump.SettleSeconds;
