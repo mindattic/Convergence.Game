@@ -454,6 +454,9 @@ namespace Convergence.Core.Battle
                 if (roll.Dodged) Emit(new DodgedEvent { UnitId = target.Id, AttackerId = attacker.Id });
                 else Damage(target, roll.Damage, attacker, roll.Hit, DamageType.Physical);
                 // GG-T2587: a guarded blow lands on the guardian, so its on-hit effects and the direct-attack trigger do too.
+                // GG-T2588: only a guardian on the target's own side counts; a nested redirect inside this blow's damage
+                // (a reflect onto a guarded ally of the attacker) must not pull the blow's effects onto the attacker's side.
+                if (guardTook != null && !Triggers.Foes(guardTook, attacker)) guardTook = null;
                 var taker = guardTook ?? target;
                 if (guardTook != null) before = guardTookHpBefore;
                 guardTook = null;
