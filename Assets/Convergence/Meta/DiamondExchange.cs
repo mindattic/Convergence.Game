@@ -79,8 +79,11 @@ namespace Convergence.Meta
             WalletDirty = true;
         }
 
-        /// <summary>Gold worth of <paramref name="diamonds"/> Diamonds at the exchange rate.</summary>
-        public static int GoldFor(int diamonds) => Math.Max(0, diamonds) * GoldPerDiamond;
+        /// <summary>Gold worth of <paramref name="diamonds"/> Diamonds at the exchange rate, held at int.MaxValue rather than
+        /// overflowing (GG-T2571: a moved save's Room is about int.MaxValue).</summary>
+        public static int GoldFor(int diamonds) => (int)Math.Min(int.MaxValue, GoldForLong(diamonds));
+
+        private static long GoldForLong(int diamonds) => (long)Math.Max(0, diamonds) * GoldPerDiamond;
 
         /// <summary>What paying <paramref name="price"/> Diamonds would take from this save: Diamonds first, then the
         /// shortfall in gold. Doesn't check that the gold is there (see <see cref="CanPay"/>).</summary>
@@ -96,10 +99,11 @@ namespace Convergence.Meta
         public static Result CanPay(SaveData s, int price, int keepGold = 0)
         {
             if (s == null) return Result.Fail("No save");
-            var (_, gold) = Quote(s, price);
-            if (gold > 0 && s.Gold - Math.Max(0, keepGold) < gold)
+            price = Math.Max(0, price);
+            int short_ = price - Math.Min(Have(s), price);
+            long gold = GoldForLong(short_);
+            if (gold > 0 && (long)s.Gold - Math.Max(0, keepGold) < gold)
             {
-                int short_ = price - Have(s);
                 return Result.Fail($"Not enough {ShardText.Plural}: {short_:N0} more, or {gold:N0} G to exchange");
             }
             return Result.Success();
@@ -138,9 +142,9 @@ namespace Convergence.Meta
             if (s == null) return Result.Fail("No save");
             if (diamonds <= 0) return Result.Fail("Pick an amount");
             if (Room(c, s) < diamonds) return Result.Fail($"Can't hold that many {ShardText.Plural}");
-            int gold = GoldFor(diamonds);
-            if (s.Gold < gold) return Result.Fail($"Not enough gold: {gold:N0} G for {ShardText.Of(diamonds)}");
-            s.Gold -= gold;
+            long gold = GoldForLong(diamonds);
+            if (diamonds > MaxBuy(c, s)) return Result.Fail($"Not enough gold: {gold:N0} G for {ShardText.Of(diamonds)}");
+            s.Gold -= (int)gold;
             Add(s, diamonds);
             return Result.Success($"Exchanged {gold:N0} G for {ShardText.Of(diamonds)}.");
         }

@@ -64,11 +64,13 @@ namespace Convergence.Meta
         }
 
         /// <summary>A battle won: <see cref="PerDailyFirstWin"/> for the first win of <paramref name="utcNow"/>'s UTC day
-        /// (<see cref="SummonState.FirstWinDay"/>, GG-T1607); returns the Tickets it earned.</summary>
+        /// (<see cref="SummonState.FirstWinDay"/>, GG-T1607); returns the Tickets it earned. Pays only on a day after the last
+        /// one paid and never moves that day back (GG-T2571), so setting the device clock back and forth pays nothing more: a
+        /// clock that ran ahead only took a later day's Ticket early, and the next pays once real time passes that day.</summary>
         public static int DailyFirstWin(SaveData s, DateTime utcNow)
         {
             s.Summon ??= new SummonState();
-            if (s.Summon.FirstWinDay == utcNow.Date) return 0;
+            if (utcNow.Date <= s.Summon.FirstWinDay) return 0;
             s.Summon.FirstWinDay = utcNow.Date;
             Earn(s, PerDailyFirstWin);
             return PerDailyFirstWin;
