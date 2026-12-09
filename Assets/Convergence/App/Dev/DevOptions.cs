@@ -9,6 +9,8 @@ namespace Convergence.App.Dev
     /// Android-style) unlocks Settings &gt; Developer; its Cheats switch then adds the pause menu's cheat rows and a DEV
     /// badge in the corner. Both live in this device's PlayerPrefs, never in a save, and both start off. Owner-walkthrough
     /// tools such as the feedback Note button (GG-T1939) show while <see cref="Enabled"/>.
+    /// GG-T2446: the store builds (the Play bundle and the release iOS export) compile with <see cref="StoreDefine"/>, where
+    /// <see cref="Available"/> is false: the taps do nothing and nothing here reads as unlocked, whatever PlayerPrefs hold.
     /// </summary>
     public static class DevOptions
     {
@@ -27,7 +29,15 @@ namespace Convergence.App.Dev
         private static float lastTap = -10f;
         private static VisualElement stage, badge;
 
-        public static bool Unlocked => PlayerPrefs.GetInt(UnlockedKey, 0) == 1;
+        /// <summary>The scripting define ConvergenceBuild sets on store builds only.</summary>
+        public const string StoreDefine = "CONVERGENCE_STORE";
+#if CONVERGENCE_STORE
+        public static readonly bool Available = false;
+#else
+        public static readonly bool Available = true;
+#endif
+
+        public static bool Unlocked => Available && PlayerPrefs.GetInt(UnlockedKey, 0) == 1;
         /// <summary>Developer options are on (unlocked); GG-T1939's name for <see cref="Unlocked"/>.</summary>
         public static bool Enabled => Unlocked;
         public static bool Cheats => Unlocked && PlayerPrefs.GetInt(CheatsKey, 0) == 1;
@@ -42,6 +52,7 @@ namespace Convergence.App.Dev
         /// <summary>One tap on a version line; the seventh in a row unlocks the Developer section.</summary>
         public static void TapVersion()
         {
+            if (!Available) return;
             float now = Time.unscaledTime;
             if (now - lastTap > TapGapSeconds) taps = 0;
             lastTap = now;
@@ -71,6 +82,7 @@ namespace Convergence.App.Dev
         /// <summary>Makes the version line <paramref name="label"/> count taps toward the unlock.</summary>
         public static void CountTaps(VisualElement label)
         {
+            if (!Available) return;
             label.pickingMode = PickingMode.Position;
             label.RegisterCallback<ClickEvent>(_ => TapVersion());
         }

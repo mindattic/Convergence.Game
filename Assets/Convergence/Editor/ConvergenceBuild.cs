@@ -231,7 +231,7 @@ namespace Convergence.EditorTools
                         : $"[Build] Android: GG_ANDROID_KEYSTORE '{store}' doesn't exist — the bundle is DEBUG-signed (docs/RELEASE_BUILD.md)");
                 }
                 Debug.Log($"[Build] Android: version {PlayerSettings.bundleVersion} ({PlayerSettings.Android.bundleVersionCode})");
-                Build(BuildTarget.Android, "Build/AndroidRelease/Convergence.aab", false, exitWhenDone: false);
+                Build(BuildTarget.Android, "Build/AndroidRelease/Convergence.aab", false, exitWhenDone: false, store: true);
             }
             finally
             {
@@ -426,7 +426,7 @@ namespace Convergence.EditorTools
                 }
                 else Debug.Log("[Build] iOS: no GG_IOS_TEAM_ID; pick the team in Xcode (Signing & Capabilities)");
                 Debug.Log($"[Build] iOS: {IosBundleId} version {PlayerSettings.bundleVersion} ({PlayerSettings.iOS.buildNumber}), iOS {IosMinimumVersion}+, iPhone only");
-                Build(BuildTarget.iOS, "Build/iOS", dev, exitWhenDone: false);
+                Build(BuildTarget.iOS, "Build/iOS", dev, exitWhenDone: false, store: !dev);
             }
             finally
             {
@@ -497,7 +497,9 @@ namespace Convergence.EditorTools
 
         private static BuildResult lastResult = BuildResult.Unknown;
 
-        private static void Build(BuildTarget target, string output, bool development, bool exitWhenDone = true)
+        /// <param name="store">GG-T2446: a store build (Play bundle, release iOS export), compiled with
+        /// <see cref="Convergence.App.Dev.DevOptions.StoreDefine"/> so Settings &gt; Developer can't be unlocked.</param>
+        private static void Build(BuildTarget target, string output, bool development, bool exitWhenDone = true, bool store = false)
         {
             SyncProse();
             EnsureScene();
@@ -508,7 +510,9 @@ namespace Convergence.EditorTools
                 locationPathName = output,
                 target = target,
                 options = development ? BuildOptions.Development | BuildOptions.AllowDebugging : BuildOptions.None,
+                extraScriptingDefines = store ? new[] { Convergence.App.Dev.DevOptions.StoreDefine } : null,
             };
+            if (store) Debug.Log("[Build] store build: Developer options compiled out (GG-T2446)");
             var report = BuildPipeline.BuildPlayer(options);
             var s = report.summary;
             Debug.Log($"[Build] {s.result} {target} → {output} size={s.totalSize} errors={s.totalErrors} warnings={s.totalWarnings} time={s.totalTime}");
