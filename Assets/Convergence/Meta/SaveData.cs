@@ -24,7 +24,7 @@ namespace Convergence.Meta
 
     public sealed class SaveData
     {
-        public const int CurrentVersion = 32;
+        public const int CurrentVersion = 33;
 
         public int Version = CurrentVersion;
         public string Name = "Lightbearer";

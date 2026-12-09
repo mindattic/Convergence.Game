@@ -385,6 +385,10 @@ namespace Convergence.Meta
             if (s.Version < 31) s.Version = 31;
             // GG-T1462: the season pass. An older save has earned no pass XP and claimed nothing.
             if (s.Version < 32) s.Version = 32;
+            // GG-T2490: the caravan's route. An older save is placed on its region's route (below, after PlaceAtFrontier),
+            // at the furthest cleared stage's waypoint with every waypoint before it visited and the party with it.
+            bool beforeRoute = s.Version < 33;
+            if (s.Version < 33) s.Version = 33;
             s.Pass ??= new PassSave();
             s.Pass.ClaimedFree ??= new HashSet<int>();
             s.Pass.ClaimedPremium ??= new HashSet<int>();
@@ -438,6 +442,7 @@ namespace Convergence.Meta
             if (c != null && beforeVendorTiers) VendorTiers.Grandfather(c, s);
             if (c != null && beforeDrills && s.TutorialDone) Drills.MarkAllCleared(c, s);
             if (c != null && beforeWorld) WorldSaveAdapter.PlaceAtFrontier(s, c);
+            if (c != null && beforeRoute) WorldSaveAdapter.PlaceOnRoute(s, c);
             DrainExpedition(s); // after PlaceAtFrontier, which camps the caravan
             // GG-T923: every load catches the Codex up with what the save shows (idempotent); only the v16 back-fill marks it read.
             Codex.Sync(c, s, markRead: beforeCodex);

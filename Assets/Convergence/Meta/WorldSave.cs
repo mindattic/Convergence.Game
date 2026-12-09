@@ -39,6 +39,12 @@ namespace Convergence.Meta
         public Dictionary<string, int> HuntCounts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
         /// <summary>Seeds the Wild events.</summary>
         public int WildSeed;
+        /// <summary>GG-T2490 (save v33, BIBLE 28.15.3): the hero party's place. With the caravan, <see cref="PartyAway"/> is
+        /// false and the party stands at <see cref="NodeId"/>; away, it stands at <see cref="PartyNodeId"/> if that is set,
+        /// else at (<see cref="PartyX"/>, <see cref="PartyY"/>) in art pixels.</summary>
+        public bool PartyAway;
+        public string PartyNodeId;
+        public float PartyX, PartyY;
 
         /// <summary>Fills in any collection a hand-edited or partial save left null.</summary>
         public void FillNulls()
@@ -54,6 +60,7 @@ namespace Convergence.Meta
                 r.GuardiansCleared ??= new List<string>();
                 r.DustSince ??= new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
                 r.RevealedEdges ??= new List<string>();
+                r.Visited ??= new List<string>();
             }
         }
     }
@@ -86,5 +93,7 @@ namespace Convergence.Meta
         public Dictionary<string, double> DustSince = new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
         /// <summary>Edges drawn on the map, as "A-B" keys.</summary>
         public List<string> RevealedEdges = new List<string>();
+        /// <summary>GG-T2490 (save v33): the route's waypoints the caravan has reached, in the order reached.</summary>
+        public List<string> Visited = new List<string>();
     }
 }

@@ -333,6 +333,7 @@ namespace Convergence.App
                 s.World.NodeId = Hamlet;
                 s.World.Route = new List<string>();
                 s.World.Distance = 0;
+                WorldSaveAdapter.PlaceOnRoute(s, c); // GG-T2490: Tithe is a waypoint; the vault and the bridge before it are visited
             }
             TravelRules.MakeCamp(s);
         }

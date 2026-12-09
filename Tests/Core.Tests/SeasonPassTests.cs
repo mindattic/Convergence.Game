@@ -147,7 +147,7 @@ namespace Convergence.Tests
         {
             var s = new SaveData { Version = 31, Pass = null };
             SaveMigrations.Migrate(s);
-            Assert.That(s.Version, Is.EqualTo(32));
+            Assert.That(s.Version, Is.EqualTo(SaveData.CurrentVersion));
             Assert.That(s.Pass, Is.Not.Null);
             Assert.That(s.Pass.Xp, Is.EqualTo(0));
             Assert.That(s.Pass.ClaimedFree, Is.Empty);

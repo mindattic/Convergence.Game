@@ -148,6 +148,66 @@ namespace Convergence.Meta
             w.Distance = travel.DistanceTravelled;
         }
 
+        /// <summary>GG-T2490: the caravan's place on its region's route: standing at <see cref="WorldSave.NodeId"/> (a leg in
+        /// progress is never saved: leaving mid-leg lands it at the next waypoint), with the region's visited waypoints. Null
+        /// when the caravan is not in <paramref name="region"/> or not on its route.</summary>
+        public static RouteProgress Progress(WorldSave w, RegionDef region)
+        {
+            if (w == null || region == null || !string.Equals(w.RegionId, region.Id, StringComparison.OrdinalIgnoreCase)) return null;
+            int at = region.WaypointIndex(w.NodeId);
+            if (at < 0) return null;
+            var p = new RouteProgress { WaypointIndex = at };
+            if (w.Regions != null && w.Regions.TryGetValue(region.Id, out var r) && r?.Visited != null)
+                foreach (var id in r.Visited) if (id != null) p.Visited.Add(id);
+            p.Visited.Add(w.NodeId);
+            return p;
+        }
+
+        /// <summary>Writes <paramref name="p"/> back: the caravan's node, and the region's visited waypoints in route order.</summary>
+        public static void Store(WorldSave w, RegionDef region, RouteProgress p)
+        {
+            if (w == null || region == null || p == null) return;
+            var node = CaravanRoute.Current(region, p);
+            if (node == null) return;
+            w.RegionId = region.Id;
+            w.NodeId = node;
+            w.Route = new List<string>();
+            w.Distance = 0;
+            w.Regions ??= new Dictionary<string, RegionSave>(StringComparer.OrdinalIgnoreCase);
+            if (!w.Regions.TryGetValue(region.Id, out var r) || r == null) w.Regions[region.Id] = r = new RegionSave();
+            r.Visited = new List<string>();
+            foreach (var id in region.Route) if (p.Visited.Contains(id)) r.Visited.Add(id);
+            if (!w.PartyAway) w.PartyNodeId = node;
+        }
+
+        /// <summary>GG-T2490 (save v33, and the prologue's camp): puts the caravan on its region's route. A caravan already at a
+        /// waypoint stays there; one at a place off the route moves to the furthest waypoint whose stage is cleared, else the
+        /// route's start. Every waypoint up to it is visited and the party is with the caravan. A save not on a map, or in a
+        /// region with no route, is left as it is.</summary>
+        public static void PlaceOnRoute(SaveData s, ContentDb c)
+        {
+            var w = s?.World;
+            var region = c?.Region(w?.RegionId);
+            if (w == null || region?.Start == null) return;
+            string node = region.IsWaypoint(w.NodeId) ? w.NodeId : null;
+            if (node == null)
+            {
+                node = region.Start;
+                foreach (var id in region.Route)
+                {
+                    var n = region.TryNode(id);
+                    if (n != null && n.Kind == NodeKind.Stage && n.StageId != null && s.ClearedStages.Contains(n.StageId)) node = id;
+                }
+            }
+            var p = CaravanRoute.At(region, node);
+            if (w.Regions != null && w.Regions.TryGetValue(region.Id, out var r) && r?.Visited != null)
+                foreach (var id in r.Visited) if (region.IsWaypoint(id)) p.Visited.Add(id);
+            w.PartyAway = false;
+            w.PartyNodeId = node;
+            w.PartyX = w.PartyY = 0;
+            Store(w, region, p);
+        }
+
         /// <summary>Save v26: an older save starts camped at the node of its furthest cleared stage in campaign order; with
         /// none cleared, or no world.json node for that stage, it is not on the overworld yet (RegionId null).</summary>
         public static void PlaceAtFrontier(SaveData s, ContentDb c)

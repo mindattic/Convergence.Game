@@ -279,6 +279,10 @@ namespace Convergence.Tests
                 WellRestedUntil = 2400,
                 Camp = new CampSave { X = 11.5, Y = 22.25, Radius = 64, Seed = 9 },
                 WildSeed = 1234,
+                PartyAway = true,
+                PartyNodeId = "tithe-barn",
+                PartyX = 3.5f,
+                PartyY = 4.25f,
             };
             w.Regions["greenvalley"] = new RegionSave
             {
@@ -290,6 +294,7 @@ namespace Convergence.Tests
                 GuardiansCleared = new List<string> { "stone1", "stone2" },
                 DustSince = new Dictionary<string, double> { ["stone1"] = 480.5 },
                 RevealedEdges = new List<string> { "mill-ford" },
+                Visited = new List<string> { "mill", "ford" },
             };
             w.HuntCounts["greenvalley"] = 3;
 
@@ -327,6 +332,39 @@ namespace Convergence.Tests
             Assert.That(r.GuardiansCleared, Is.EqualTo(new[] { "stone1", "stone2" }));
             Assert.That(r.DustSince["stone1"], Is.EqualTo(480.5));
             Assert.That(r.RevealedEdges, Is.EqualTo(new[] { "mill-ford" }));
+            Assert.That(r.Visited, Is.EqualTo(new[] { "mill", "ford" }));
+            Assert.That(back.PartyAway, Is.True);
+            Assert.That(back.PartyNodeId, Is.EqualTo("tithe-barn"));
+            Assert.That(back.PartyX, Is.EqualTo(3.5f));
+            Assert.That(back.PartyY, Is.EqualTo(4.25f));
+        }
+
+        /// <summary>GG-T2490 (save v33): an older save camped at a stage is put on the route there, with every waypoint up to
+        /// it visited and the party with the caravan; one camped off the route goes to its furthest cleared stage's waypoint.</summary>
+        [Test]
+        public void A_v32_save_is_placed_on_its_route()
+        {
+            var c = TestKit.Real;
+            var s = Progression.NewGame(c, "Route");
+            s.Version = 32;
+            s.World.RegionId = "greenvalley";
+            s.World.NodeId = "moors-1";
+            SaveMigrations.Migrate(s, c);
+            Assert.That(s.Version, Is.EqualTo(SaveData.CurrentVersion));
+            Assert.That(s.World.NodeId, Is.EqualTo("moors-1"));
+            Assert.That(s.World.Regions["greenvalley"].Visited, Is.EqualTo(new[] { "vault", "tithe-bridge", "tithe", "moors-1" }));
+            Assert.That(s.World.PartyAway, Is.False);
+            Assert.That(s.World.PartyNodeId, Is.EqualTo("moors-1"));
+
+            s = Progression.NewGame(c, "Off");
+            s.Version = 32;
+            s.World.RegionId = "greenvalley";
+            s.World.NodeId = "tithe-barn";
+            s.ClearedStages.Add("greenvalley-01");
+            SaveMigrations.Migrate(s, c);
+            Assert.That(s.World.NodeId, Is.EqualTo("moors-1"));
+            var p = WorldSaveAdapter.Progress(s.World, c.Region("greenvalley"));
+            Assert.That(CaravanRoute.Next(c.Region("greenvalley"), p), Is.EqualTo("drovers-rest"));
         }
 
         [Test]
