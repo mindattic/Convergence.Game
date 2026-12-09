@@ -16,7 +16,7 @@ namespace Convergence.App
     /// adds drifting cloud shadows, the hour's day/night grade and the region's weather. Nodes, roadsigns, markers
     /// and the route line come later (GG-T1725 on).
     /// </summary>
-    public sealed class WorldMapScreen : GameScreen
+    public sealed partial class WorldMapScreen : GameScreen
     {
         public override string Id => "worldmap";
 
@@ -59,6 +59,9 @@ namespace Convergence.App
             if (region == null) { Ui.Para("No map yet.", Ui.PageBody(col)); return; }
             // GG-T2053: the legend explains every marker on the map.
             RowIcon.IconButton("Legend", RowKind.Document, () => WorldMapMarkers.ShowLegend(), "btn--small", bar).name = "worldmap-legend-open";
+            // GG-T2492: Move on, when the caravan is on this map's route.
+            if (region.Route != null && region.Route.Count >= 2 && RouteHere() != null)
+                RowIcon.IconButton("Move on", RowKind.Enter, MoveOn, "btn--small", bar).name = "worldmap-moveon";
 
             // GG-T1729: the stage frames the viewport so the weather overlay sits over it in screen space.
             var stage = new VisualElement { name = "worldmap-stage" };
@@ -97,6 +100,8 @@ namespace Convergence.App
             ObjectiveLine.Add(hud, o => ShowObjective(view, o));
             if (region.TryNode(focus) is NodeDef target) Focus(view, target);
             sky.AddGrade(map, whole);
+            // GG-T2491: the wagon train and the route's A and B ends, over the grade.
+            WorldMapCaravan.Add(map, region, App.Save);
             // GG-T1725: name plates, roadsigns and waystone glints, over the grade so they stay legible at night.
             WorldMapLabels.AddMarks(map, region, App.Content, App.Save, App.Settings.ReduceMotion);
             // GG-T2053: what to look for (services, camps, bounties, quests), over the grade too.
@@ -111,6 +116,7 @@ namespace Convergence.App
             // GG-T2513: the winding paths are computed after the map's first frame (BIBLE 30's budgets).
             map.schedule.Execute(StartPaths).ExecuteLater(50);
             map.RegisterCallback<AttachToPanelEvent>(_ => Size());
+            map.RegisterCallback<DetachFromPanelEvent>(_ => FinishMoveOnLeave());
             view.RegisterCallback<GeometryChangedEvent>(_ => Size());
         }
 
@@ -311,7 +317,7 @@ namespace Convergence.App
         /// Challenge rating; Enter opens the node's stage through <see cref="StageLauncher"/> once it is unlocked.</summary>
         private void ShowCard(NodeDef n)
         {
-            if (card == null) return;
+            if (card == null || moving) return; // GG-T2492: input is held while the wagons roll
             card.Clear();
             card.pickingMode = PickingMode.Position;
             var c = App.Content;
@@ -372,6 +378,15 @@ namespace Convergence.App
             {
                 var q = ready;
                 RowIcon.IconButton("Hand in", RowKind.Quest, () => HandIn(n, q), "btn--primary", foot, confirmTap: true).name = "worldmap-card-turnin";
+            }
+            // GG-T2492: the next waypoint's card offers Move on (primary when nothing else here is).
+            var route = RouteHere();
+            if (route != null && string.Equals(CaravanRoute.Next(region, route), n.Id, StringComparison.OrdinalIgnoreCase))
+            {
+                var go = RowIcon.IconButton("Move on", RowKind.Enter, MoveOn, foot.Q(className: "btn--primary") == null ? "btn--primary" : null, foot);
+                go.name = "worldmap-card-moveon";
+                var blocked = MoveOnBlocked(route);
+                if (blocked != null) Ui.Para(blocked, mid, "dim").name = "worldmap-card-moveon-why";
             }
             if (stage == null) return;
             if (!can && !string.IsNullOrEmpty(why)) Ui.Para(why, mid, "bad").name = "worldmap-card-why";

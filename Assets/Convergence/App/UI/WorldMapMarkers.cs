@@ -136,6 +136,11 @@ namespace Convergence.App
                 Ui.Name(e.name, text);
                 Ui.Para(e.line, text, "dim").style.whiteSpace = WhiteSpace.Normal;
             }
+            // GG-T2491: the wagon train and the route's ends are drawn on the land, not badges.
+            var caravan = Ui.El("col grow", list);
+            caravan.name = "worldmap-legend-caravan";
+            Ui.Name("Caravan", caravan);
+            Ui.Para("The wagon train. It travels the road from the open gold ring (A) to the filled one (B), one stop at a time. Move on sends it to the next stop.", caravan, "dim").style.whiteSpace = WhiteSpace.Normal;
             return sheet;
         }
 
