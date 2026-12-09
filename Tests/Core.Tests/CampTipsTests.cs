@@ -151,7 +151,8 @@ namespace Convergence.Tests
         [Test]
         public void The_training_tip_walks_the_first_skill_after_the_first_enchant()
         {
-            Features.Enchanter = true; // this walks the chain with the Enchanter on (GG-T436 hides it for release)
+            bool was = Features.Enchanter;
+            Features.Enchanter = true; // this walks the chain with the Enchanter on
             try
             {
                 var c = TestKit.Real;
@@ -169,7 +170,7 @@ namespace Convergence.Tests
                 Assert.That(Training.Teach(c, s).Ok, Is.True);
                 Assert.That(CampTips.Resolve(c, s, tip), Is.SameAs(tip), "after the first skill the tip reads as written");
             }
-            finally { Features.Enchanter = false; }
+            finally { Features.Enchanter = was; }
         }
 
         [Test]

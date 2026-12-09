@@ -37,11 +37,12 @@ namespace Convergence.Meta
         /// offer can come up. A save that already tamed something keeps it.</summary>
         public static bool Taming = false;
 
-        /// <summary>The Enchantress's station: armor and weapon enchants (§24.6, GG-T119). Off for release (owner 2026-11-19,
-        /// GG-T436: "enough things going on without introducing slotting gems and enchantments on day one"). Her Camp row is
-        /// hidden and the onboarding chain skips its enchant step (step 7, Training, follows the first armor instead).
-        /// Recipes, content and enchants a save already bound stay. Plans: docs/plans/enchanting-and-gems.md.</summary>
-        public static bool Enchanter = false;
+        /// <summary>The Enchantress's station: armor and weapon enchants (§24.6, GG-T119). On again (GG-T2285, GG-T2457):
+        /// her Camp row, the Enchanter's Wagon and the onboarding enchant step are back (it was off for the first release,
+        /// GG-T436, owner 2026-11-19). Off, her row is hidden, the Caravan doesn't sell the Wagon and the onboarding chain
+        /// skips the enchant step (step 7, Training, follows the first armor). Gems stay parked:
+        /// docs/plans/enchanting-and-gems.md.</summary>
+        public static bool Enchanter = true;
         public const string TamerClass = "monstertamer", TamingItem = "dog_whistle";
 
         /// <summary>The Diamond Store's Camp row and its real-money packs (§25.18.1, GG-T455). Off: no Camp row and no packs;
@@ -58,7 +59,7 @@ namespace Convergence.Meta
         public static bool Offers(string id) => Taming || (id != TamerClass && id != TamingItem);
 
         /// <summary>Whether the Caravan sells this upgrade (GG-T448): the Enchanter's Wagon discounts armor enchants, so
-        /// while the Enchanter is left out it would be gold spent on nothing.</summary>
+        /// it is only offered while the Enchanter is on (<see cref="Enchanter"/>).</summary>
         public static bool OffersCaravan(string id) => Enchanter || id != CaravanUpgrades.EnchanterWagon;
 
         /// <summary>Turns every switch on (the `-allfeatures` launch flag, for sweeps and the owner's review).</summary>

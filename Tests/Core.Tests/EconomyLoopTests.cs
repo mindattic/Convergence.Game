@@ -213,18 +213,37 @@ namespace Convergence.Tests
             Assert.That(barb.Armor[EquipmentSlot.Legs].Enchant, Is.EqualTo("ae_poison_ward"));
         }
 
-        /// <summary>GG-T436: with the Enchanter hidden for release, the enchant step is skipped and step 7 (the guided first
-        /// skill) follows the first armor instead, so the onboarding chain never stalls on a station nobody can open.</summary>
+        /// <summary>GG-T2457: the Enchanter is on again, so the enchant step is back in the chain: step 7 (the guided first
+        /// skill) waits for the first enchant, not just the first armor.</summary>
         [Test]
-        public void With_the_enchanter_hidden_the_first_skill_follows_the_first_armor()
+        public void With_the_enchanter_on_the_first_skill_waits_for_the_first_enchant()
         {
-            Assert.That(Features.Enchanter, Is.False, "hidden for release");
+            Assert.That(Features.Enchanter, Is.True, "on again (GG-T2285)");
             var s = Progression.NewGame(C, "T");
-            Assert.That(Training.Step(s), Is.False, "no armor yet");
             s.Flags.Add(Forging.FirstForgeFlag);
             s.Flags.Add(Forging.FirstArmorFlag);
-            Assert.That(Training.Step(s), Is.True, "no enchant needed");
-            Assert.That(Training.First(C, s), Is.Not.Null);
+            Assert.That(Training.Step(s), Is.False, "the first enchant comes first");
+            s.Flags.Add(ArmorEnchanting.FirstEnchantFlag);
+            Assert.That(Training.Step(s), Is.True, "then the first skill");
+        }
+
+        /// <summary>GG-T436: with the Enchanter switched off, the enchant step is skipped and step 7 (the guided first
+        /// skill) follows the first armor instead, so the onboarding chain never stalls on a station nobody can open.</summary>
+        [Test]
+        public void With_the_enchanter_off_the_first_skill_follows_the_first_armor()
+        {
+            bool was = Features.Enchanter;
+            Features.Enchanter = false;
+            try
+            {
+                var s = Progression.NewGame(C, "T");
+                Assert.That(Training.Step(s), Is.False, "no armor yet");
+                s.Flags.Add(Forging.FirstForgeFlag);
+                s.Flags.Add(Forging.FirstArmorFlag);
+                Assert.That(Training.Step(s), Is.True, "no enchant needed");
+                Assert.That(Training.First(C, s), Is.Not.Null);
+            }
+            finally { Features.Enchanter = was; }
         }
 
         /// <summary>GG-T180 (§25.0.9): after the first armor enchant, the guided first skill is free, lands in the first empty
@@ -233,7 +252,8 @@ namespace Convergence.Tests
         [Test]
         public void The_first_skill_after_the_first_enchant_is_free_and_goes_on_the_bar()
         {
-            Features.Enchanter = true; // this walks the chain with the Enchanter on (GG-T436 hides it for release)
+            bool was = Features.Enchanter;
+            Features.Enchanter = true; // this walks the chain with the Enchanter on
             try
             {
                 var s = Progression.NewGame(C, "T");
@@ -259,7 +279,7 @@ namespace Convergence.Tests
                 Assert.That(Training.Step(s), Is.False, "the onboarding chain is complete");
                 Assert.That(Training.Teach(C, s).Ok, Is.False, "only the first skill is taught free");
             }
-            finally { Features.Enchanter = false; }
+            finally { Features.Enchanter = was; }
         }
 
         /// <summary>GG-T178: an Apprentice set piece every starting hero can wear takes only first-theme drops, so the

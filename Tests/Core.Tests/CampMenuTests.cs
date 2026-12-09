@@ -87,6 +87,16 @@ namespace Convergence.Tests
             finally { Features.Enchanter = was; }
         }
 
+        /// <summary>GG-T2457: the Enchanter is on again, so Camp lists the Enchantress once and the Caravan offers the
+        /// Enchanter's Wagon.</summary>
+        [Test]
+        public void The_enchantress_is_back_with_her_wagon()
+        {
+            Assert.That(Features.Enchanter, Is.True);
+            Assert.That(CampMenu.Build(TestKit.Real, Fresh(), new SettingsSave()).Count(d => d.Id == CampMenu.Enchantress), Is.EqualTo(1));
+            Assert.That(Features.OffersCaravan(CaravanUpgrades.EnchanterWagon), Is.True);
+        }
+
         [Test]
         public void Crucible_record_reads_endless_until_the_first_run()
         {

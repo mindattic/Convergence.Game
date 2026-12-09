@@ -1,6 +1,6 @@
 # Plan: enchanting and gem slotting after launch
 
-Status: plan, parked for after release (owner 2026-11-19, GG-T436). Nothing here is started.
+Status: enchanting picked up by GG-T2285 (the Enchantress is back on, GG-T2457); gems still parked (owner 2026-11-19, GG-T436).
 
 Bring the Enchantress back as a post-launch update: armor and weapon enchants (the 600 weapon-enchant recipes stay in
 the content, owner: "I like that there are 600 recipes") plus a gem-slotting layer, introduced once players know the

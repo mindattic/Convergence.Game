@@ -2127,3 +2127,7 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
   engine (GG-T1310) reads each duo's words from the Prose description `duo:<id>` (`name` is the label, `short` the
   line), so the 15 core-cast duos ship as seeds in `Content/Text/descriptions.json` with drafts in
   `Data/Prose/drafts/GG-T1311`. *Why:* follow what the engine does; every player-facing word goes through Prose.
+
+## 2026-12-09 — The Enchantress is back on (GG-T2457, part of GG-T2285)
+
+- **`Features.Enchanter = true`:** her Camp row, the Enchanter's Wagon and the onboarding enchant step return (BIBLE §25.3.4, RELEASE_SCOPE row). Reverses the GG-T436 release cut for enchanting only; gems stay parked. Old saves keep the BIBLE order (first armor, first enchant, first skill); no new gate was added.

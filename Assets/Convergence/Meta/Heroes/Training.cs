@@ -39,8 +39,10 @@ namespace Convergence.Meta
         public static bool FirstDone(SaveData s) => s == null || s.TestMode || s.NewGamePlus > 0 || s.Flags.Contains(FirstSkillFlag);
 
         /// <summary>Step 7 is the current onboarding step: the first armor enchant is done (§25.0.8) and the first skill isn't.
-        /// With the Enchanter hidden (<see cref="Features.Enchanter"/>, GG-T436) the enchant step is skipped and step 7
-        /// follows the first armor (step 5) instead, so the chain never stalls on a station the player can't open.
+        /// With the Enchanter on (<see cref="Features.Enchanter"/>, back on in GG-T2457) step 7 waits for the first enchant
+        /// (first armor, then first enchant, then first skill: §25.0.8/§25.0.9); switched off (as GG-T436 shipped it), the
+        /// enchant step is skipped and step 7 follows the first armor (step 5), so the chain never stalls on a station the
+        /// player can't open.
         /// GG-T2373: the prologue's Learn step (<see cref="OnboardingStep.Learn"/>) is step 7 too, for Sunder on the Barbarian.</summary>
         public static bool Step(SaveData s) => !FirstDone(s) && (Prologue(s) ||
             (Features.Enchanter ? s.Flags.Contains(ArmorEnchanting.FirstEnchantFlag) : Forging.ArmorDone(s)));
