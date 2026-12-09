@@ -52,10 +52,12 @@ SCENARIO_SCREENS = [
 # The state "screen" each scenario capture must land on: Camp is the Hub screen, and until an overworld map screen exists
 # the overworld preset lands there too.
 LANDS_ON = {"battle": "battle", "battle-boss": "battle", "overworld": "hub", "camp": "hub", "skill-hex": "talents",
-            "overlay-dialogue": "dialogue", "overlay-coach": "blacksmith", "overlay-inspect": "status",
-            "overlay-confirm": "hub", "overlay-toast": "hub"}
-# GG-T2150: the overlay goto targets and the element each must show in the shot.
-OVERLAYS = {"overlay-dialogue": "dlg-box", "overlay-coach": "coach-card", "overlay-inspect": "inspect-card",
+            "overlay-dialogue": "dialogue", "overlay-dialogue-vendor": "dialogue", "overlay-dialogue-beat": "dialogue",
+            "overlay-coach": "blacksmith", "overlay-inspect": "status", "overlay-confirm": "hub", "overlay-toast": "hub"}
+# GG-T2150: the overlay goto targets and the element each must show in the shot (GG-T2231: a hero's, a vendor's and a
+# story beat's conversation).
+OVERLAYS = {"overlay-dialogue": "dlg-box", "overlay-dialogue-vendor": "dlg-box", "overlay-dialogue-beat": "dlg-box",
+            "overlay-coach": "coach-card", "overlay-inspect": "inspect-card",
             "overlay-confirm": "confirm-veil", "overlay-toast": "toast"}
 # Screens that move or animate on their own get longer to settle; an overlay opens only after its host's fade.
 SLOW = {"battle", "battle-boss", "overworld", "camp", "splash", "summon", "levelup"} | set(OVERLAYS)

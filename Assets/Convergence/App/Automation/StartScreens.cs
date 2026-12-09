@@ -98,6 +98,10 @@ namespace Convergence.App.Automation
                 // taken away when the host leaves: the dialogue box with its first line typed out, the coach card, the
                 // Inspect card, a confirm and a toast.
                 case "overlay-dialogue": if (DevGoto) screen = PreviewDialogue(app); break;
+                case "overlay-dialogue-vendor": if (DevGoto) screen = PreviewContentDialogue(app, d => d.Trigger?.Kind == DialogueTriggerKind.Talk
+                    && d.Trigger.Id.StartsWith(ContentLoader.NpcFlagPrefix)); break; // GG-T2231: a vendor's Talk
+                case "overlay-dialogue-beat": if (DevGoto) screen = PreviewContentDialogue(app, d => d.Trigger != null
+                    && (d.Trigger.Kind == DialogueTriggerKind.StageStart || d.Trigger.Kind == DialogueTriggerKind.ThemeStart || d.Trigger.Kind == DialogueTriggerKind.StageCleared)); break; // GG-T2231: a story beat
                 case "overlay-coach": if (DevGoto) screen = OverOn(new BlacksmithScreen(), PreviewCoach); break;
                 case "overlay-inspect": if (DevGoto) screen = OverOn(new StatusScreen(hero), s => PreviewInspect(app, s, hero)); break;
                 case "overlay-confirm": if (DevGoto) screen = OverOn(new HubScreen(), _ => Confirm.Show("Return to the title? Your progress is saved.", "Title", null)); break;
@@ -144,6 +148,16 @@ namespace Convergence.App.Automation
             def.Speakers.Add(new DialogueSpeaker { Id = "b", Class = b });
             def.Nodes.Add(new DialogueNode { Id = "n1", Speaker = "a", Text = "The road bends west past the mill. If the bridge still stands, we reach the next camp before dark.", Next = "n2" });
             def.Nodes.Add(new DialogueNode { Id = "n2", Speaker = "b", Text = "Then we keep moving." });
+            var screen = new DialogueScreen(def, () => new HubScreen());
+            return OverOn(screen, s => ((DialogueScreen)s).FinishLine());
+        }
+
+        /// <summary>The first authored conversation <paramref name="pick"/> takes that this save can cast, its first line
+        /// finished, over the hub.</summary>
+        private static GameScreen PreviewContentDialogue(GameApp app, Func<DialogueDef, bool> pick)
+        {
+            var def = app.Content.DialogueOrder.FirstOrDefault(d => pick(d) && Convergence.Meta.DialogueRunner.CanBind(app.Save, d));
+            if (def == null) return null;
             var screen = new DialogueScreen(def, () => new HubScreen());
             return OverOn(screen, s => ((DialogueScreen)s).FinishLine());
         }
