@@ -450,8 +450,13 @@ namespace Convergence.Core.Battle
             if (!(roll.Hit != HitKind.Miss && PlateAbsorbs(target, attacker, roll.Damage)))
             {
                 int before = target.Hp;
+                guardTook = null;
                 if (roll.Dodged) Emit(new DodgedEvent { UnitId = target.Id, AttackerId = attacker.Id });
                 else Damage(target, roll.Damage, attacker, roll.Hit, DamageType.Physical);
+                // GG-T2587: a guarded blow lands on the guardian, so its on-hit effects and the direct-attack trigger do too.
+                var taker = guardTook ?? target;
+                if (guardTook != null) before = guardTookHpBefore;
+                guardTook = null;
                 if (roll.Hit == HitKind.Critical && attacker.IsHero) EarnMana(BattleConfig.CritCharge, attacker.Id, "critical");
                 // A crit landed through Blind (its crit chance was cut with its accuracy) is a Clutch (GG-T566).
                 if (roll.Hit == HitKind.Critical && attacker.IsHero && attacker.IsBlinded) Clutch(attacker, ClutchKind.BlindCrit);
@@ -462,11 +467,11 @@ namespace Convergence.Core.Battle
                 else
                 {
                     landed = !roll.Dodged;
-                    int dealt = before - target.Hp;
-                    if (attacker.Alive) Fire(TriggerOn.OnLandedHit, attacker, new TriggerContext { Target = target, Damage = dealt, Blow = kind, StrikeMultiplier = mult, Type = DamageType.Physical });
-                    AfterLandedHit(attacker, target);
-                    if (target.Alive && attacker.Alive && Triggers.Foes(target, attacker) && target.IsAdjacentTo(attacker))
-                        Fire(TriggerOn.OnAttackedDirect, target, new TriggerContext { Attacker = attacker, Damage = dealt, Blow = kind, Type = DamageType.Physical });
+                    int dealt = before - taker.Hp;
+                    if (attacker.Alive) Fire(TriggerOn.OnLandedHit, attacker, new TriggerContext { Target = taker, Damage = dealt, Blow = kind, StrikeMultiplier = mult, Type = DamageType.Physical });
+                    AfterLandedHit(attacker, taker);
+                    if (taker.Alive && attacker.Alive && Triggers.Foes(taker, attacker) && taker.IsAdjacentTo(attacker))
+                        Fire(TriggerOn.OnAttackedDirect, taker, new TriggerContext { Attacker = attacker, Damage = dealt, Blow = kind, Type = DamageType.Physical });
                 }
             }
             if (!followUp && kind == BlowKind.Pincer && pincerFollowUps != null && attacker.Alive && target.Alive)

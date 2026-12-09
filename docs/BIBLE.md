@@ -897,7 +897,7 @@ Owner 2026-11-05: hero haste "slows enemy motion down the timeline, thus you are
 - **What it does.** Every turn icon not on the hero team advances at its normal rate × `TempoStep^(−net)` (`TempoStep` 1.25), clamped to **×0.5–×2** (`TempoMin/MaxMultiplier`), so neither side ever freezes or runs away. Net +1 is ×0.8, +2 ×0.64, −1 ×1.25. `BattleEngine.TimelineScale` applies it everywhere an icon's rate is read: the clock, `TicksUntilTurn`, the countdown badges (§2.10), the held-turn window (§2.0) and the icon glide.
 - **Sources.**
   - A haste (`HastenU`) landing on a hero (an ability, Fade Step's landing, a pickup) adds `max(1, round(HastenU / 0.15))` points for `AbilityDef.TempoTurns` (default `DefaultTempoTurns`, 2). Quicken 0.30 is +2; Relay, Follow-through and Fade Step are +1.
-  - A buff with `BuffDef.Tempo ≠ 0` applied **to a hero** adds that many points for its duration. `slowed` carries −1, so a Slow cast on the party (the Chronomancer's Temporal Drag, §14.10) cancels haste and then speeds the foes up.
+  - A buff with `BuffDef.Tempo ≠ 0` applied **to a hero** adds that many points for its duration. `slowed` carries −1, so a Slow cast on the party (the Chronomancer's Temporal Drag, §14.10) cancels haste and then speeds the foes up. *Amended 2026-12-09 (GG-T2587):* refreshing or upgrading the buff on a hero that already carries it replaces that copy's tempo effect instead of adding a second one.
   - **Cleansing gives it back** (*added 2026-11-05, GG-T275*): when a tempo buff is removed from the **last** hero carrying it (a cleanse, a cure), its tempo effect lifts with it (`BattleRunner.DropBuffTempo`). Expiry still follows the tempo effect's own turn count.
   - Haste on an enemy still slides its own icon (§2.7.1) and doesn't touch tempo.
 - **Per cast.** One cast is one effect, however many allies an area haste touches.
@@ -2237,7 +2237,7 @@ POLISH G4/G5 ("every ability earns its slot", "no dead or dominant abilities") r
 | `regen` | Buff | 6 Ticks | heals 4 HP per tick (`HealPerTick`); the Buff support and the Healer kits lay it | - |
 | `taunting` | Buff | 2 Turns | `Taunts`: foes prefer the bearer; incoming damage x0.75 (a Tank's Self-Buff support, [section 1.2.3](#123-supporters)) | - |
 | `blurred` | Buff | 2 Turns | `EvasionBonus` +15 (added to gear Evasion, capped by `Formulas.EvasionCap`, [section 13](#13-combat-resolution)) | - |
-| `guarded` | Buff | 2 Turns | `Intercepts` (GG-T533): remembers who applied it (`BuffInstance.SourceId`); a foe's blow on the bearer is taken by that guardian instead while it is alive, mobile and within `BattleConfig.GuardReach` (2) tiles, announced "Guarded!", and the buff is spent (`BattleRunner.Guardian`, `Damage`) | spent: "intercepted" |
+| `guarded` | Buff | 2 Turns | `Intercepts` (GG-T533): remembers who applied it (`BuffInstance.SourceId`); a foe's blow on the bearer is taken by that guardian instead while it is alive, mobile and within `BattleConfig.GuardReach` (2) tiles, announced "Guarded!", and the buff is spent (`BattleRunner.Guardian`, `Damage`). GG-T2587: the blow's riders follow it to the guardian: the attacker's on-hit buff, its lifesteal (which counts the guardian's loss) and `OnAttackedDirect` (if the guardian stands adjacent); the protected unit gets none of them | spent: "intercepted" |
 | `raging` | Buff | 3 Turns, Refresh | `Rages` (GG-T897): outgoing damage x1.3; the bearer is Heavy, unpushable and unafraid (it drowns an existing [Frightened], `Unit.IsRaging`); the Herd's rage ([section 14.18](#1418-the-herd-minotaurs-added-2026-11-07-owner-art-gg-t339)) | - |
 | `anchored` | Buff | until the bearer's next action | `Roots` + `Heavy` + `Braces` (GG-T882, the Warden's Anchor Stance): `EndsOnAction`, so it is lifted ("acted") as the bearer's next command starts and never counted down; every ally cardinally beside it is braced against shoves, pulls, hooks and swaps (`AnchorStance`) | lifted: "acted" |
 | `prone` | Buff | until the bearer's next action | `Hides` + `EndsOnAction` (GG-T2440, Prone): the bearer's tile is face down; no foe's ability picks it or catches it in an area, no enemy targets it, no pincer traps it (a prone foe breaks the line), and it is no pincer end or supporter itself; it can still be shoved, pulled or swapped | lifted: "acted" |
@@ -2785,7 +2785,7 @@ All in `Core/Rules/Formulas.cs` (ported from the old `Formulas` with engine type
 evasion = clamp( min(25, 0.2·AGI + 0.1·LCK) + Σ buff EvasionBonus + Σ gear EvasionBonus , 0, 40 )
 ```
 
-A level-1 hero sits near 3.6 (AGI 12, LCK 12), a ninja near 5, a level-30 skirmisher near 9–12; buffs and gear lift it, never past 40. It takes the **top `evasion` points off the attacker's hit band** on the same single Rng draw (`roll ≤ crit% → Critical; ≤ hit% → Normal; else Miss`, then a would-be hit with `roll > hit% − evasion` is **dodged**), so a seed replays identically wherever Evasion doesn't bite. A dodge deals nothing, emits `DodgedEvent` (a "Dodge!" float, a sidestep and a whoosh) instead of the 0-damage Miss, and fires `OnDodge` for the defender.
+A level-1 hero sits near 3.6 (AGI 12, LCK 12), a ninja near 5, a level-30 skirmisher near 9–12; buffs and gear lift it, never past 40. It takes the **top `evasion` points off the attacker's hit band** on the same single Rng draw (`roll ≤ crit% → Critical; ≤ hit% → Normal; else Miss`, then a would-be hit with `roll > max(5, hit% − evasion)` is **dodged**; *amended 2026-12-09, GG-T2587:* the dodge band never takes the final hit chance below the 5% floor), so a seed replays identically wherever Evasion doesn't bite. A dodge deals nothing, emits `DodgedEvent` (a "Dodge!" float, a sidestep and a whoosh) instead of the 0-damage Miss, and fires `OnDodge` for the defender.
 
 - **Dodgeable:** enemy melee swings and shots, counterstrikes (Counter Attack, Evasive Riposte) and charged enemy spells (`Formulas.Magic`, §13.1.5).
 - **Never dodged:** pincer blows, supporter blows and the follow-ups riding them (the pincer is the game's core payoff), and hero spells/skills, which already never miss (§13.1.2).
@@ -2806,7 +2806,7 @@ crit% = clamp(8 + 0.4·LCK, 0, 50) × Blind accuracy (×0.5)
                                           (hit before crit, GG-T566: a crit only lands on a hit, so crit% above hit%
                                            never bypasses Blind or the level shift — effective crit = min(crit%, hit%))
 clutch = a hero's Critical landed while Blind is a Clutch! (§13.4.1): flash, "Clutch!", +ClutchCharge
-dodge = a non-pincer, non-supporter would-be hit with roll > hit% − defender Evasion (§13.1.0)
+dodge = a non-pincer, non-supporter would-be hit with roll > max(5, hit% − defender Evasion) (§13.1.0)
 dmg   = max(1, floor(var × (crit ? 1.6 : 1) × 1.07^(Δlevel) × multiplier))
 dmg   = max(1, floor(dmg × incoming multiplier))     (immune if physical resistance ≤ 0)
 ```

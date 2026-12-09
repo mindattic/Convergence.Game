@@ -121,6 +121,7 @@ namespace Convergence.Core.Battle
             FollowCarriers(); // GG-T874: a carried bomb keeps up with however its carrier moved since
             if (S.Region.Tiles.Count > 0) TickTileSight(); // GG-T843: fresh marks with VisibleSeconds hide from the other side
             if (S.Region.Tiles.Count > 0) TickRegionTiles(); // GG-T359: painted tiles with a lifetime fade
+            if (!S.IsOver) CheckEnd(); // GG-T2587: a fading tile's OnExpire can kill
             if (S.IsOver) return;
 
             ResolveArrivals(stopAtHero, ref enemyTurnResolved, ref heroTurn);

@@ -157,7 +157,8 @@ namespace Convergence.Core.Rules
             // Hit before crit (GG-T566): the hit band is checked first, so Blind/level penalties can't be bypassed by a
             // crit chance above the hit chance; a crit only happens on a roll that already hit (crit is effectively min(crit, hit)).
             HitKind kind = roll > hit ? HitKind.Miss : roll <= crit ? HitKind.Critical : HitKind.Normal;
-            if (kind != HitKind.Miss && dodgeable && roll > hit - Evasion(defender))
+            // GG-T2587: the dodge band never takes the final hit chance below the 5% floor.
+            if (kind != HitKind.Miss && dodgeable && roll > Math.Max(5f, hit - Evasion(defender)))
             {
                 dodged = true;
                 return HitKind.Miss;

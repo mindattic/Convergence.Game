@@ -680,6 +680,8 @@ namespace Convergence.Core.Battle
                 RemoveBuffsWhere(target, b => b.Def.Intercepts, "intercepted");
                 Announce("Guarded!", guardian.Id);
                 CreditPair(guardian, target);
+                guardTook = guardian;
+                guardTookHpBefore = guardian.Hp;
                 Damage(guardian, amount, source, hit, type, "Guarded");
                 return;
             }
@@ -764,6 +766,11 @@ namespace Convergence.Core.Battle
             if (g == null || g == target || g == source || !g.Alive || g.IsImmobile || g.Team != target.Team) return null;
             return g.DistanceTo(target) <= BattleConfig.GuardReach ? g : null;
         }
+
+        /// <summary>GG-T2587: the guardian that took the last redirected blow (the last link of a guard chain) and its HP
+        /// before it, so <see cref="Strike"/> rides its on-hit effects on the unit that was really hit. Strike clears it.</summary>
+        private Unit guardTook;
+        private int guardTookHpBefore;
 
         /// <summary>Enemies whose death burst is still to go off (resolved after the blow that killed them).</summary>
         private readonly List<Unit> DeathBurstPending = new List<Unit>();
@@ -1025,6 +1032,7 @@ namespace Convergence.Core.Battle
             if (def.Cancels != null && def.Cancels.Count > 0) // GG-T667: the newest of a mutually exclusive pair wins
                 RemoveBuffsWhere(u, b => def.Cancels.Exists(c => string.Equals(c, b.Def.Id, StringComparison.OrdinalIgnoreCase)), "cancelled by " + def.Id);
             var existing = u.Buffs.Find(b => b.Def.Id == def.Id);
+            bool replaced = existing != null && def.Stacking != BuffStacking.Stack;
             if (existing != null)
             {
                 switch (def.Stacking)
@@ -1056,7 +1064,14 @@ namespace Convergence.Core.Battle
             if (u.IsCommandable && def.Tempo != 0 && !TurnRules.IsHeroIcon(S, u))
             {
                 bool turns = def.Unit == DurationUnit.Turns;
-                AddTempo("buff:" + def.Id, def.Tempo, turns ? duration : BattleConfig.DefaultTempoTurns, !turns || def.HaltsTimeline);
+                string source = "buff:" + def.Id;
+                // GG-T2587: a refresh or upgrade on the same hero replaces the tempo that hero's earlier copy added.
+                if (replaced && !tempoThisCommand.Contains(source))
+                {
+                    int old = S.Tempo.FindIndex(t => t.Source == source);
+                    if (old >= 0) S.Tempo.RemoveAt(old);
+                }
+                AddTempo(source, def.Tempo, turns ? duration : BattleConfig.DefaultTempoTurns, !turns || def.HaltsTimeline);
             }
             Fire(TriggerOn.OnStatusGained, u, new TriggerContext { Status = def.Id });
         }
