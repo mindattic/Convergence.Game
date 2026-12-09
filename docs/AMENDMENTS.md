@@ -2131,3 +2131,7 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
 ## 2026-12-09 — The Enchantress is back on (GG-T2457, part of GG-T2285)
 
 - **`Features.Enchanter = true`:** her Camp row, the Enchanter's Wagon and the onboarding enchant step return (BIBLE §25.3.4, RELEASE_SCOPE row). Reverses the GG-T436 release cut for enchanting only; gems stay parked. Old saves keep the BIBLE order (first armor, first enchant, first skill); no new gate was added.
+
+## 2026-12-09 — Enchant prices checked; the Enchanter's Wagon is cheaper (GG-T2459)
+
+- **Enchanter's Wagon 700 / 1,600 G -> 250 / 350 G:** at the old prices a level paid back only after 23 / 53 Master armor enchants (30 G saved each). Armor (40 / 150 G) and weapon enchant (60-250 G) prices are in band against stage pay at her stage-10 join and did not move (BIBLE §25.3.4, `EnchantBalanceTests`).

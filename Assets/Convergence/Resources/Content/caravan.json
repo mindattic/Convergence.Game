@@ -113,12 +113,12 @@
     "CrewRole": "rune apprentice",
     "Levels": [
       {
-        "Cost": 700,
+        "Cost": 250,
         "Value": 0.2,
         "Text": "Armor enchants −20% gold"
       },
       {
-        "Cost": 1600,
+        "Cost": 350,
         "Value": 0.4,
         "Text": "Armor enchants −40% gold"
       }
