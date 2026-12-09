@@ -123,6 +123,27 @@ namespace Convergence.Tests
             Assert.That(r.Length, Is.GreaterThanOrEqualTo(crow * 0.99));
         }
 
+        /// <summary>GG-T2513: a trip through the moors' waypoints is one joined line, and the caravan's share of the way
+        /// lands on it: the start at 0, the end at 1, and the road ahead shrinks as it goes.</summary>
+        [Test]
+        public void Route_paths_join_a_trip_and_place_the_caravan_along_it()
+        {
+            var region = TestKit.Real.World.Regions.First(r => r.Id == "greenvalley");
+            var path = System.IO.Path.Combine(TestKit.RepoRoot, "Assets", "Convergence", "Resources", region.Cost + ".bytes");
+            var paths = new Convergence.Meta.RoutePaths(region, TerrainGrid.FromBytes(System.IO.File.ReadAllBytes(path), region.CostCell));
+            var trip = paths.Trip(new[] { "vault", "tithe-bridge", "tithe" });
+            Assert.That(trip, Is.Not.Null);
+            var vault = region.TryNode("vault");
+            var tithe = region.TryNode("tithe");
+            Assert.That(trip[0].X, Is.EqualTo(vault.X).Within(0.01f));
+            Assert.That(trip[trip.Length - 1].X, Is.EqualTo(tithe.X).Within(0.01f));
+            Assert.That(Convergence.Meta.RoutePaths.PointAt(trip, 1).Y, Is.EqualTo(tithe.Y).Within(0.01f));
+            float whole = Convergence.Meta.RoutePaths.LengthOf(trip);
+            float half = Convergence.Meta.RoutePaths.LengthOf(Convergence.Meta.RoutePaths.Ahead(trip, 0.5));
+            Assert.That(half, Is.EqualTo(whole / 2).Within(whole * 0.01f));
+            Assert.That(paths.Leg("vault", "tithe-bridge"), Is.SameAs(paths.Leg("vault", "tithe-bridge")), "legs are cached");
+        }
+
         [Test]
         public void The_grid_round_trips_its_bytes_and_checks_the_cell()
         {

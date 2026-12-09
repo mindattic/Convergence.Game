@@ -1,5 +1,6 @@
 using System;
 using Convergence.Core.Content;
+using Convergence.Core.World;
 using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -31,6 +32,12 @@ namespace Convergence.App
         private VisualElement map;
         private VisualElement card;
         private RegionDef region;
+        /// <summary>GG-T2513: the region's computed paths (null with no cost grid), built off the first frame; the caravan's
+        /// point along them; and the trip still ahead of it while travelling, which the map shows when no card is open.</summary>
+        private RoutePaths paths;
+        private bool pathsTried;
+        private WorldPoint caravanAt;
+        private WorldPoint[] tripAhead;
 
         /// <summary>A node's hit area on the map, in art pixels (its pin is drawn smaller inside it).</summary>
         public const float NodeHit = 56f;
@@ -101,8 +108,56 @@ namespace Convergence.App
             col.style.backgroundColor = ground;
             view.style.backgroundColor = ground;
             // Native resolution: the art's pixels map 1:1 onto the device's, whatever the panel's scaling.
+            // GG-T2513: the winding paths are computed after the map's first frame (BIBLE 30's budgets).
+            map.schedule.Execute(StartPaths).ExecuteLater(50);
             map.RegisterCallback<AttachToPanelEvent>(_ => Size());
             view.RegisterCallback<GeometryChangedEvent>(_ => Size());
+        }
+
+        /// <summary>The region's paths, built once on first use; null when the region has no cost grid.</summary>
+        private RoutePaths Paths()
+        {
+            if (!pathsTried && region != null)
+            {
+                pathsTried = true;
+                paths = WorldMapPaths.For(region, App.Save);
+            }
+            return paths;
+        }
+
+        /// <summary>GG-T2513 (BIBLE 28.15.1): while the caravan is on the road, it stands at its share of the way along the
+        /// computed line (through the canyons, along the rivers to their crossings), and the dots show the road ahead.</summary>
+        private void StartPaths()
+        {
+            var w = App.Save?.World;
+            if (w == null || region == null || !string.Equals(w.RegionId, region.Id, StringComparison.OrdinalIgnoreCase)) return;
+            caravanAt = WorldMapMarks.Caravan(region, w);
+            if (w.Route == null || w.Route.Count < 2 || Paths() == null) return;
+            var travel = WorldSaveAdapter.Travel(w, region);
+            var trip = paths.Trip(w.Route);
+            if (travel == null || trip == null) return;
+            double share = travel.TotalLength > 0 ? travel.DistanceTravelled / travel.TotalLength : 0;
+            caravanAt = RoutePaths.PointAt(trip, share);
+            WorldMapMarks.MovePin(map, caravanAt);
+            tripAhead = RoutePaths.Ahead(trip, share);
+            if (card == null || card.childCount == 0) WorldMapPaths.ShowWay(map, region, tripAhead);
+        }
+
+        /// <summary>GG-T2513: the way from the caravan to <paramref name="n"/>, winding with the land, dotted on the map;
+        /// computed a frame after the card opens so the tap answers at once.</summary>
+        private void ShowWayTo(NodeDef n)
+        {
+            var w = App.Save?.World;
+            if (map == null || n == null || w == null || !string.Equals(w.RegionId, region?.Id, StringComparison.OrdinalIgnoreCase)) return;
+            map.schedule.Execute(() =>
+            {
+                if (card == null || card.childCount == 0 || Paths() == null) return;
+                bool onRoad = w.Route != null && w.Route.Count >= 2;
+                if (!onRoad && string.Equals(w.NodeId, n.Id, StringComparison.OrdinalIgnoreCase)) { WorldMapPaths.ClearWay(map); return; }
+                var at = caravanAt ?? WorldMapMarks.Caravan(region, w);
+                var line = onRoad || region.TryNode(w.NodeId) == null ? paths.From(at, n.Id)?.Points : paths.Leg(w.NodeId, n.Id)?.Points;
+                WorldMapPaths.ShowWay(map, region, line);
+            });
         }
 
         /// <summary>The derived markers (GG-T2053) and, like a quest giver, each hero waiting to be met (GG-T1756).</summary>
@@ -264,6 +319,7 @@ namespace Convergence.App
             var stage = n.Kind == NodeKind.Stage ? c?.TryStage(n.StageId) : null;
 
             var panel = Ui.Panel(card, null, false, "worldmap-card-panel");
+            ShowWayTo(n);
             var art = new VisualElement { name = "worldmap-card-art", pickingMode = PickingMode.Ignore };
             art.style.height = Convergence.App.Size.RegionStrip; // the kit's backdrop band over a card, as on Stage select
             art.style.backgroundImage = new StyleBackground(Art.Background(IllustrationTheme(c, n, region)));
@@ -370,6 +426,9 @@ namespace Convergence.App
             if (card == null) return;
             card.Clear();
             card.pickingMode = PickingMode.Ignore;
+            // GG-T2513: back to the trip ahead while travelling, else no way.
+            if (tripAhead != null) WorldMapPaths.ShowWay(map, region, tripAhead);
+            else WorldMapPaths.ClearWay(map);
         }
 
         /// <summary>The card's art: the backdrop of the stage's region for a battle, else of the map's own region.</summary>

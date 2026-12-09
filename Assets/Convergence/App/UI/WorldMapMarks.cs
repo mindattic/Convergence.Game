@@ -52,9 +52,11 @@ namespace Convergence.App
             var at = here ? Caravan(region, w) : null;
             if (at == null) return;
             var faces = Faces(save);
+            // GG-T2513: the point lives in a holder so MovePin can walk it along a computed line later.
+            var held = new PinAt { At = at };
             var pin = new Layer("worldmap-here", region, faces.Count > 0
-                ? (Action<Painter2D, float, float>)((p, k, s) => PaintStem(p, new Vector2(at.X * k, at.Y * k), s))
-                : (p, k, s) => PaintPin(p, new Vector2(at.X * k, at.Y * k), s));
+                ? (Action<Painter2D, float, float>)((p, k, s) => PaintStem(p, new Vector2(held.At.X * k, held.At.Y * k), s))
+                : (p, k, s) => PaintPin(p, new Vector2(held.At.X * k, held.At.Y * k), s)) { userData = held };
             map.Add(pin);
             var party = faces.Count > 0 ? PartyPin(map, at, faces) : null;
             // Later layers (node pins, the sky's grade) are added after this call; lift the pin over them once built.
@@ -63,6 +65,28 @@ namespace Convergence.App
                 pin.BringToFront();
                 party?.BringToFront();
             });
+        }
+
+        /// <summary>The pin's point, in art pixels; held so it can move.</summary>
+        private sealed class PinAt { public WorldPoint At; }
+
+        /// <summary>GG-T2513: stands the you-are-here pin and the party's portraits at <paramref name="at"/> (art pixels),
+        /// such as the caravan's place along the computed line rather than along the authored road.</summary>
+        public static void MovePin(VisualElement map, WorldPoint at)
+        {
+            if (map == null || at == null) return;
+            if (map.Q("worldmap-here") is VisualElement pin && pin.userData is PinAt held)
+            {
+                held.At = at;
+                pin.MarkDirtyRepaint();
+            }
+            if (map.Q("worldmap-party") is VisualElement party)
+            {
+                float k = WorldMapScreen.PointsPerArtPixel(map.scaledPixelsPerPoint);
+                party.userData = new Rect(at.X, at.Y, 0f, 0f);
+                party.style.left = at.X * k;
+                party.style.top = at.Y * k;
+            }
         }
 
         /// <summary>GG-T1726: the party's class ids for the pin's portrait cluster, in party order, at most
@@ -255,7 +279,7 @@ namespace Convergence.App
         }
 
         /// <summary>A full-size, untappable layer over the art that repaints when its size or world scale changes.</summary>
-        private sealed class Layer : VisualElement
+        internal sealed class Layer : VisualElement
         {
             private readonly RegionDef region;
             private readonly Action<Painter2D, float, float> paint;
