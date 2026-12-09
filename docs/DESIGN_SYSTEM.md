@@ -83,7 +83,6 @@ Grouped code colours (GG-T2139), each at the exact value its call sites drew bef
 | Stage frame | 12 | 10 |
 | Button, tab top corners, card, thumbnail | 8 | 16 (button) |
 | Menu row, role badge, scrollbar | 6 | 6, 10 |
-| Lab clamp, conduit | square | none |
 
 Radii are tokens (GG-T2047): Theme.uss `--radius-N` and Tokens.cs `Radius.RN`, steps 3, 6, 8, 10, 12, 14, 16, 17, 18, 22; POL-C1 counts a literal `border-*-radius` in Theme.uss as a failure.
 
@@ -110,7 +109,7 @@ Pressing lowers a control by one level: the lip shrinks to 2 px and the face mov
 - **Easing** (`Ease`): Out, InOut, Back (overshoot on release), Snap (fast settle), Arc (0 to 1 to 0). No linear UI motion (POL-E2).
 - **Press**: sink in 0.06 s ease-out, release in 0.14 s ease-out-back (`.pressable`). The first visible response lands inside 100 ms (POL-D3).
 - **Screen change**: a 0.2 s fade through black (`Timing.ScreenFade`, `ScreenRouter`).
-- **Reduce Motion** removes shakes, the thumbnail wobble (`ThumbWobble`), the conduit flicker and the marquee scroll (an ellipsis instead). Never more than 3 flashes a second (POL-E7).
+- **Reduce Motion** removes shakes, the thumbnail wobble (`ThumbWobble`) and the marquee scroll (an ellipsis instead). Never more than 3 flashes a second (POL-E7).
 
 ## 3. Components and their states
 

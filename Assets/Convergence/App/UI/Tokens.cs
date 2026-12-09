@@ -67,9 +67,6 @@ namespace Convergence.App
         public static readonly Color PlateRim = new Color(0.42f, 0.46f, 0.62f);
         /// <summary>The Somnolith's rock: the base texture's average colour (104, 92, 132) x 0.5.</summary>
         public static readonly Color SomnolithRock = new Color(0x34 / 255f, 0x2E / 255f, 0x42 / 255f);
-        // The conduit's glass always holds a dim charge of mana (it reads as a mana line even between pulses).
-        public static readonly Color ConduitGlass = new Color(0x2D / 255f, 0x34 / 255f, 0x6C / 255f, 0.9f);
-        public static readonly Color ConduitMana = new Color(0x9C / 255f, 0xB2 / 255f, 0xE2 / 255f, 0.95f);
 
         // Teams
         public static readonly Color Hero = new Color(0.47f, 0.67f, 1f);
@@ -739,9 +736,6 @@ namespace Convergence.App
         // GG-T673: the mana trails a mote leaves on its way to the spell bars. TrailSwing/TrailLift bound the bezier control
         // point's random sideways and upward offset.
         public const float TrailSpark = 22, TrailSwing = 120, TrailLift = 160;
-        // GG-T678: Manapunk window hardware. A corner clamp's arm length and bar thickness and its bolt head; the edge
-        // conduit's tube width, and the shortest window that gets a conduit at all.
-        public const float ClampArm = 44, ClampBar = 6, ClampBolt = 14, Conduit = 8, ConduitMinHeight = 220;
         // Controls and table columns (POL-C2: a tap target is at least 132×132)
         public const float Plate = 92, Target = 132, Cell = 170, Slot = 196, Card = 300,
             ColumnS = 70, Column = 90, ColumnL = 100, Label = 180;
@@ -855,9 +849,6 @@ namespace Convergence.App
         public const float TrailSparkEvery = 0.03f, TrailSparkLife = 0.35f;
         /// <summary>The screen change's fade through black (ScreenRouter; Theme.uss .fade runs 0.22 s, so the screen swaps under full black).</summary>
         public const float ScreenFade = 0.2f;
-        /// <summary>GG-T761: a Manapunk conduit's Quake light style steps ConduitStep seconds a letter (10 Hz), and the
-        /// tube idles a random ConduitIdleMin..ConduitIdleMax seconds between bursts of power.</summary>
-        public const float ConduitStep = 0.1f, ConduitIdleMin = 2.5f, ConduitIdleMax = 9f;
         /// <summary>TestMode pacing: a beat before camp runs, and the time a camp result stays readable.</summary>
         public const float TestModeSettle = 1f, TestModeRead = 1.5f;
     }
