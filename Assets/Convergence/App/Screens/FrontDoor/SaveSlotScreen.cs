@@ -13,15 +13,9 @@ namespace Convergence.App
     public sealed class SaveSlotScreen : GameScreen
     {
         private readonly bool newGame;
-        /// <summary>New Game's turn-mode choice (§2.13, GG-T774): null follows the profile setting, a mode locks the save
-        /// to it (<see cref="TurnModeSetting.Lock"/>). Only <see cref="TurnModes.Available"/> modes are offered.</summary>
-        private readonly TurnMode? turnModeLock;
-        /// <summary>Whether Start Campaign's More options fold (the turn-mode row) is open.</summary>
-        private readonly bool moreOptions;
         /// <summary>A Load waiting on <see cref="CloudSaves.BeforeLoad"/>: another tap, on any slot, loads nothing more.</summary>
         private bool loading;
-        public SaveSlotScreen(bool newGame, TurnMode? turnModeLock = null, bool moreOptions = false)
-        { this.newGame = newGame; this.turnModeLock = turnModeLock; this.moreOptions = moreOptions; }
+        public SaveSlotScreen(bool newGame) { this.newGame = newGame; }
         public override string Id => newGame ? "newgame" : "load";
 
         /// <summary>The Main Menu's Start Campaign (GG-T1358): with every slot empty (none saved, none damaged) the
@@ -30,7 +24,7 @@ namespace Convergence.App
         {
             for (int i = 0; i < SaveStore.Slots; i++)
                 if (App.Saves.Exists(i)) { App.Router.Push(new SaveSlotScreen(true)); return; }
-            Start(0, null);
+            Start(0);
         }
 
         protected override void Build(VisualElement root)
@@ -59,7 +53,6 @@ namespace Convergence.App
                     Ui.Note($"{s.Roster.Count} heroes · {TimeSpan.FromSeconds(s.PlaySeconds):h\\:mm} played · {s.UpdatedUtc.ToLocalTime():yyyy-MM-dd HH:mm}", w); // GG-T566: explicit under the invariant culture
                 }
             }
-            if (newGame) MoreOptions(w);
             // GG-T608: on a new device (or after a reinstall) the empty slots fill from the Play Games cloud.
             if (!newGame && App.Cloud.Available)
             {
@@ -70,46 +63,6 @@ namespace Convergence.App
         }
 
         public override void OnShown() => loading = false; // a cloud offer dismissed by a screen change never answered
-
-        /// <summary>GG-T1358: the turn-mode row, folded under a More options row that opens and closes it.</summary>
-        private void MoreOptions(VisualElement w)
-        {
-            VisualElement fold = null;
-            Label value = null;
-            void Set(bool open)
-            {
-                fold.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
-                if (value != null) value.text = open ? "Hide" : "Show";
-            }
-            var row = Ui.MenuRow("More options", "", () => Set(fold.style.display == DisplayStyle.None), w);
-            row.name = "newgame-more-options";
-            row.KindIcon(RowKind.Settings);
-            value = row.Q<Label>("value");
-            fold = Ui.El("col", w);
-            TurnModeChoice(fold);
-            Set(moreOptions);
-        }
-
-        /// <summary>Start Campaign's turn mode (§2.13, GG-T774): "Settings" (the save follows Settings → Turn mode) or one
-        /// built mode the save keeps for good. Tapping cycles Settings, then each of <see cref="TurnModes.Available"/>.</summary>
-        private void TurnModeChoice(VisualElement w)
-        {
-            var c = App.Content;
-            var profile = App.Settings?.TurnMode ?? TurnMode.PartyWindow;
-            if (!TurnModes.IsBuilt(profile)) profile = TurnModes.Available[0];
-            TurnMode? locked = turnModeLock is TurnMode m && TurnModes.IsBuilt(m) ? m : (TurnMode?)null;
-            TurnMode? next = locked == null ? TurnModes.Available[0]
-                : TurnModes.Next(locked.Value) == TurnModes.Available[0] ? (TurnMode?)null : TurnModes.Next(locked.Value);
-            string value = locked == null ? $"Settings ({TurnModes.Name(c, profile)})" : TurnModes.Name(c, locked.Value);
-            var row = Ui.MenuRow("Turn mode", value, () => App.Router.Replace(new SaveSlotScreen(true, next, true)), w);
-            row.name = "newgame-turn-mode";
-            row.KindIcon(RowKind.Settings);
-            var shown = locked ?? profile;
-            var note = Ui.Note(TurnModes.Describe(c, shown) + (locked == null
-                ? " Follows your Settings; change it there any time."
-                : " Locked: this save plays it until you change Settings → Turn mode."), w);
-            note.name = "newgame-turn-mode-text";
-        }
 
         private void RestoreFromCloud()
         {
@@ -139,26 +92,25 @@ namespace Convergence.App
             }
             if (existing != null)
             {
-                Confirm.Show($"Overwrite slot {slot + 1}?", "Overwrite", () => Start(slot, turnModeLock));
+                Confirm.Show($"Overwrite slot {slot + 1}?", "Overwrite", () => Start(slot));
                 return;
             }
             if (damaged)
             {
-                Confirm.Show($"Slot {slot + 1}'s save can't be read. Starting a new campaign here replaces it for good, along with anything it held. Overwrite it?", "Overwrite", () => Start(slot, turnModeLock));
+                Confirm.Show($"Slot {slot + 1}'s save can't be read. Starting a new campaign here replaces it for good, along with anything it held. Overwrite it?", "Overwrite", () => Start(slot));
                 return;
             }
-            Start(slot, turnModeLock);
+            Start(slot);
         }
 
         /// <summary>A new campaign in <paramref name="slot"/>: the team pick (CharacterSelect, then each hero's look in the
         /// VariantPicker) is the team slice's step, then <see cref="StoryBeats.NewCampaign"/>. The save is named for the
         /// Commander.</summary>
-        private static void Start(int slot, TurnMode? turnModeLock)
+        private static void Start(int slot)
         {
             App.Router.Push(new CharacterSelectScreen(party =>
             {
                 App.Save = Progression.NewGame(App.Content, Commander.Name(null, App.Profile?.Name), party);
-                TurnModeSetting.Lock(App.Save, turnModeLock is TurnMode m && TurnModes.IsBuilt(m) ? m : (TurnMode?)null); // §2.13 (GG-T774)
                 App.Slot = slot;
                 App.MoveToWallet(-1, App.Save); // GG-T702: a new game spends from the account wallet from its first Shard
                 App.ApplySettings();

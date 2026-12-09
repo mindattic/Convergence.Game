@@ -4,15 +4,19 @@ using Convergence.Core.Content;
 namespace Convergence.Core.Battle
 {
     /// <summary>
-    /// The turn modes a player may pick (bible §2.13, GG-T774): Settings' "Turn mode" row and New Game's lock offer only
-    /// <see cref="Available"/>. A mode whose rules aren't built yet throws in <see cref="TurnRules"/>, so it is not listed;
-    /// each mode's feature ticket appends it here (and its <c>glossary:turn_mode_*</c> entry) when it lands. A mode's name
-    /// and one-line explanation are its glossary entry (Content/glossary.json, words in Content/Text via the Prose tools).
+    /// The turn modes a battle may be played in (bible §2.13). Since GG-T2445 (owner 2026-12-07) that is Mode A alone; the
+    /// Settings and New Game pickers are gone, and <see cref="TurnModeSetting.Resolve"/> turns any retired mode into
+    /// <see cref="Default"/>. A mode's name and one-line explanation are its glossary entry (Content/glossary.json).
     /// </summary>
     public static class TurnModes
     {
-        /// <summary>The modes that are built, in the order the pickers cycle them. PartyWindow first (the default).</summary>
-        public static readonly IReadOnlyList<TurnMode> Available = new[] { TurnMode.PartyWindow, TurnMode.AnyHeroEveryTurn, TurnMode.UnmovedThisRound, TurnMode.HeroTimeline }; // GG-T787: §2.13.1; GG-T1091: §2.13.2; GG-T814: §2.13.3
+        /// <summary>The one mode the game plays (owner 2026-12-07, GG-T2445): Mode A, any hero every turn. PartyWindow,
+        /// UnmovedThisRound and HeroTimeline are retired from play; their rules stay in <see cref="TurnRules"/> only so
+        /// recorded battles and the core tests still replay.</summary>
+        public const TurnMode Default = TurnMode.AnyHeroEveryTurn;
+
+        /// <summary>The modes a battle may be played in: only <see cref="Default"/> since GG-T2445 (the pickers are gone).</summary>
+        public static readonly IReadOnlyList<TurnMode> Available = new[] { Default };
 
         /// <summary>Whether <paramref name="mode"/> can be played and picked (the one check the pickers use).</summary>
         public static bool IsBuilt(TurnMode mode)

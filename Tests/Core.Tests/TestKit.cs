@@ -50,7 +50,7 @@ namespace Convergence.Tests
 
         /// <summary>
         /// GG-T777 (bible §2.13): the turn mode every bot soak plays — CONVERGENCE_TURN_MODE names a <see cref="TurnMode"/>
-        /// (any case); unset is <see cref="TurnMode.PartyWindow"/>, today's rule. An unknown or not-yet-built mode throws
+        /// (any case); unset is <see cref="TurnModes.Default"/>, the one mode the game plays (GG-T2445). An unknown or not-yet-built mode throws
         /// (<see cref="TurnModeSetting.TryParseBuilt"/>) so a typo never silently measures PartyWindow.
         /// </summary>
         public static TurnMode SoakTurnMode
@@ -58,7 +58,7 @@ namespace Convergence.Tests
             get
             {
                 var v = TestKit.Env("CONVERGENCE_TURN_MODE");
-                if (string.IsNullOrWhiteSpace(v)) return TurnMode.PartyWindow;
+                if (string.IsNullOrWhiteSpace(v)) return TurnModes.Default;
                 if (!TurnModeSetting.TryParseBuilt(v, out var mode, out var error)) throw new ArgumentException("CONVERGENCE_TURN_MODE: " + error);
                 return mode;
             }

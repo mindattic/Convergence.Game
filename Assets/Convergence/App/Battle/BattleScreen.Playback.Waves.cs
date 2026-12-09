@@ -306,7 +306,6 @@ namespace Convergence.App
             foreach (var u in State.Units)
             {
                 if (!u.IsHero || !board.Units.TryGetValue(u.Id, out var v) || v.Dead) continue;
-                v.SetActed(false);
                 if (!ReduceMotion) App.StartCoroutine(Tween.Pop(v.Root, 1.08f, Timing.Quick));
             }
             SyncRound();

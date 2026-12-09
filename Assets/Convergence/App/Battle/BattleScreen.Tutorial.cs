@@ -31,17 +31,6 @@ namespace Convergence.App
             /// <summary>The lesson image (Resources/Tutorial/&lt;Id&gt;.png) and its save flag.</summary>
             public string Id;
             public string Title, Text, Example;
-            /// <summary>GG-T788 (§2.13.1): the lesson's text when the party's turn is one hero's one action
-            /// (<see cref="TurnRules.OneHeroPerTurn"/>), for a lesson whose <see cref="Text"/> assumes every hero acts each turn.</summary>
-            public string TextOneHero;
-            /// <summary>GG-T1095 (§2.13.2): the lesson's text when the battle keeps rounds (<see cref="TurnRules.HasRounds"/>),
-            /// for a lesson whose <see cref="TextOneHero"/> lets the same hero act again; wins over <see cref="TextOneHero"/>.</summary>
-            public string TextRound;
-            /// <summary>GG-T815 (§2.13.3): the lesson's text when heroes ride the timeline on their own icons
-            /// (<see cref="TurnRules.HeroesOnTimeline"/>); wins over <see cref="TextRound"/> and <see cref="TextOneHero"/>.</summary>
-            public string TextHeroTimeline;
-            /// <summary>GG-T815: the popup's lines under HeroTimeline, for a lesson whose <see cref="Short"/> would mislead there.</summary>
-            public string ShortHeroTimeline;
             /// <summary>The popup's one or two lines (GG-T539); the description panel keeps the longer <see cref="Text"/>.</summary>
             public string Short;
             /// <summary>The wave (0-based) the lesson needs on the board: the drill's (<see cref="StageLessonDef.Wave"/>).</summary>
@@ -102,10 +91,7 @@ namespace Convergence.App
                 Marks = b => b.MoveMarks(b.FindMove(pv => ShovePincers(b.State, b.findHero, pv)), "Drag the {0} through the foe along the dotted line: it slides into line and the drop pincers it.") },
             new Lesson { Id = "hold", Title = "Take your time", Patience = 3, Waits = true,
                 Short = "Commander, lifting one of us starts the clock. Changed your mind? Drop us off the board, or back on our own tile, to cancel for free.",
-                Text = "Commander, the moment you lift one of us the clock starts: the bar under that hero drains until the next enemy reaches the left edge, then we drop where we stand. Each of us acts once before that enemy does, sharing the time — what one of us leaves, the next can use, and pushing the enemy back buys more. Changed your mind? Drop us back on our own tile, or off the board, to cancel — no time spent.",
-                TextOneHero = "Commander, the moment you lift one of us the clock starts: the bar under that hero drains until the next enemy reaches the left edge, then we drop where we stand. Each turn you send one of us — any of us, the same one again if you like — and that action is the party's whole turn; pushing the enemy back buys more time. Changed your mind? Drop us back on our own tile, or off the board, to cancel — no time spent.",
-                TextRound = "Commander, the moment you lift one of us the clock starts: the bar under that hero drains until the next enemy reaches the left edge, then we drop where we stand. Each turn you send one of us who hasn't moved this round, and that action is the party's whole turn; once all of us have moved, a new round frees us all. Pushing the enemy back buys more time. Changed your mind? Drop us back on our own tile, or off the board, to cancel — no time spent.",
-                TextHeroTimeline = "Commander, each of us has our own icon on the timeline, and only the one whose icon reached the left edge can act: that one action is its whole turn. Lifting that hero starts the clock: the bar under it drains until the next icon, a foe's or another hero's, reaches the left edge, then it drops where it stands. Pushing a foe back buys more time. Changed your mind? Drop it back on its own tile, or off the board, to cancel — no time spent.",
+                Text = "Commander, the moment you lift one of us the clock starts: the bar under that hero drains until the next enemy reaches the left edge, then we drop where we stand. Each turn you send one of us — any of us, the same one again if you like — and that action is the party's whole turn; pushing the enemy back buys more time. Changed your mind? Drop us back on our own tile, or off the board, to cancel — no time spent.",
                 Example = "Example: lift one of us, then drag off the board and let go.",
                 Done = (b, c, e) => c is MoveCommand,
                 Marks = b => b.CancelMarks() },
@@ -135,7 +121,6 @@ namespace Convergence.App
                 Marks = b => b.BuffMarks() },
             new Lesson { Id = "timeline", Title = "Watch the timeline", Patience = 3,
                 Short = "Commander, time moves only when you give an order. Icons flow left, and whoever reaches the left edge acts. Speed decides who gets there first.",
-                TextHeroTimeline = "Commander, time moves only when you give an order. Each of us and every foe has an icon that flows left; whoever reaches the left edge acts, and one of our icons arriving makes it that hero's turn. Speed sets where each icon enters. Spells ride the bar from their cast time. Pincers and Pushback skills shove a foe back anywhere on the bar. GUARD gives up the acting hero's turn, shielded.",
                 Text = "Commander, time moves only when you give an order. Icons flow left; whoever reaches the left edge acts. The big diamond on the left shows who is next, ringed gold on the bar and on the board, and a foe glows (icon and tile alike) in its last 3 seconds. Spells ride the bar from their cast time. Pincers and Pushback skills shove a foe back anywhere on the bar. GUARD skips ahead with all of us shielded.",
                 Example = "Example: pincer the gold-ringed foe before it reaches the left edge.",
                 Done = (b, c, e) => e.Exists(x => x is PushedBackEvent),
@@ -149,8 +134,6 @@ namespace Convergence.App
             new Lesson { Id = "guard", Title = "Guard us", Patience = 2,
                 Short = "Commander, GUARD defends and adds mana: time skips to the next enemy with all of us shielded, and the time we don't use fills our mana bar. Call it when there's no good move or no time.",
                 Text = "Commander, GUARD gives up what is left of our turn: the clock skips to the next enemy turn with all of us shielded. Call it when there is no good move, or when the gap before the next enemy is too short for any action. The turn time we leave unused flows into our mana bar.",
-                ShortHeroTimeline = "Commander, GUARD defends and adds mana: the acting hero is shielded, the clock runs on to the next hero's icon, and the time we don't use fills our mana bar. Call it when there's no good move or no time.",
-                TextHeroTimeline = "Commander, GUARD gives up the acting hero's turn: that hero is shielded and the clock runs on to the next hero's icon, foes acting on the way. Call it when there is no good move, or when the gap before the next icon is too short for any action. The turn time we leave unused flows into our mana bar.",
                 Example = "Example: tap GUARD at the bottom right.",
                 Done = (b, c, e) => c is ShieldCommand,
                 Marks = b => b.GuardMarks() },
@@ -267,15 +250,11 @@ namespace Convergence.App
 
         private void NextLesson() => AdvanceTutorial(TutorialStep + 1);
 
-        /// <summary>GG-T788 (§2.13.1): a lesson's full text for this battle's turn mode, as <see cref="TurnRules"/> says it is.
-        /// GG-T1095 (§2.13.2): under rounds, <see cref="Lesson.TextRound"/> first. GG-T815 (§2.13.3): under HeroTimeline,
-        /// <see cref="Lesson.TextHeroTimeline"/> before either (the other lessons' marks already go through MayAct/CanMove,
-        /// which only the active hero passes, so a lesson simply waits for a hero whose turn it is).</summary>
+        /// <summary>A lesson's full text. GG-T2445: the per-mode variants are gone with the retired turn modes; every lesson
+        /// is written for Mode A (§2.13.1), one action by any hero per party turn.</summary>
         private string LessonText(Lesson l)
         {
-            if (l.TextHeroTimeline != null && TurnRules.HeroesOnTimeline(State)) return l.TextHeroTimeline; // GG-T815 (§2.13.3)
-            if (l.TextRound != null && TurnRules.HasRounds(State)) return l.TextRound;
-            return l.TextOneHero != null && TurnRules.OneHeroPerTurn(State) ? l.TextOneHero : l.Text;
+            return l.Text; // GG-T2445: Mode A is the only turn mode, so each lesson has one text
         }
 
         private void TutorialAfterCommit(BattleCommand cmd, List<BattleEvent> events)
@@ -472,7 +451,7 @@ namespace Convergence.App
                 Id = "battle-" + l.Id,
                 Kicker = $"{DrillLabel()}Lesson {step + 1} of {Lessons.Length}",
                 Title = l.Title,
-                Text = (l.ShortHeroTimeline != null && TurnRules.HeroesOnTimeline(State) ? l.ShortHeroTimeline : l.Short) ?? LessonText(l), // GG-T815
+                Text = l.Short ?? LessonText(l),
                 Image = "Tutorial/" + l.Id,
                 Steps = marks,
                 SkipPopup = popupDone,
@@ -564,9 +543,7 @@ namespace Convergence.App
             if (StartRematchLesson(s)) return;
             if (Coach.Pending(s, "battle-guard") && BattleEngine.TooLittleTime(State))
             {
-                RunSystem("battle-guard", "Guard", TurnRules.HeroesOnTimeline(State) // GG-T815 (§2.13.3): Guard shields only the acting hero
-                    ? "Too little time for this hero to act before the next icon. GUARD gives its turn up, shielded, and the time left fills the mana bar."
-                    : "Too little time for any hero to act before the next enemy. GUARD gives the turn up with every hero shielded, and the time left fills the mana bar.", GuardMarks());
+                RunSystem("battle-guard", "Guard", "Too little time for any hero to act before the next enemy. GUARD gives the turn up with every hero shielded, and the time left fills the mana bar.", GuardMarks());
                 return;
             }
             if (StartPotionLesson()) return;

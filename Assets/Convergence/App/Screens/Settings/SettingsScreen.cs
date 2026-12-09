@@ -45,29 +45,6 @@ namespace Convergence.App
             Ui.Note(DifficultyTable.Describe(level) + " Applies from the next battle.", parent).name = "difficulty-text";
         }
 
-        /// <summary>The turn mode (§2.13, GG-T774): the profile's <see cref="SettingsSave.TurnMode"/>, cycled like Battle
-        /// speed through <see cref="TurnModes.Available"/> (only modes that are built), then one line explaining it. A save
-        /// New Game locked to a mode keeps playing that one, and the line says so; changing the mode here releases that lock
-        /// so the save follows Settings again (GG-T1216: switching modes to test them is never blocked).</summary>
-        private void TurnModeControl(SettingsSave st, VisualElement parent)
-        {
-            var c = App.Content;
-            var mode = TurnModes.IsBuilt(st.TurnMode) ? st.TurnMode : TurnModes.Available[0];
-            var row = Ui.MenuRow("Turn mode", TurnModes.Name(c, mode), () =>
-            {
-                st.TurnMode = TurnModes.Next(mode);
-                App.SaveSettings();
-                if (App.Save?.TurnModeLock != null) { TurnModeSetting.Lock(App.Save, null); App.Persist(); }
-                Refresh();
-            }, parent);
-            row.name = "settings-turn-mode";
-            row.KindIcon(RowKind.NewGamePlus);
-            string text = TurnModes.Describe(c, mode);
-            if (App.Save?.TurnModeLock is TurnMode locked)
-                text += $" This save is locked to {TurnModes.Name(c, locked)} until you change it here.";
-            Ui.Note(text, parent).name = "settings-turn-mode-text";
-        }
-
         /// <summary>A parent passed the gate this visit, so the limit cycles freely until Settings closes.</summary>
         private bool limitUnlocked;
 
@@ -276,9 +253,7 @@ namespace Convergence.App
                     m => m == 0 ? "OFF" : $"{m} px", v => st.ThumbMargin = v, "settings-thumb-margin");
             CycleInt(RowKind.Scale, "UI scale", GameSettings.ClampUiScale(st.UiScale), new[] { 80, 90, 100 }, s => $"{s}%", v => st.UiScale = v, "settings-ui-scale");
 
-            // GG-T1968 (UX review): Turn mode stays an experiment until GG-T821 picks a mode; still reachable from the title (GG-T1216).
-            Section("Experimental");
-            TurnModeControl(st, w); // GG-T774 (§2.13)
+            // GG-T2445: the Experimental section and its Turn mode row are gone; the game plays Mode A only (§2.13).
 
             Section("Data");
             // GG-T607 (§15.2): move a slot to another device as a copyable code, no cloud account needed.

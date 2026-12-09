@@ -38,7 +38,7 @@ namespace Convergence.Meta
         /// </summary>
         /// <remarks><paramref name="turnMode"/> (§2.13, GG-T773) is the mode the caller resolved (<see cref="TurnModeSetting.Resolve"/>;
         /// an endless encounter's throwaway save never locks one), PartyWindow by default so a seed replays as before.</remarks>
-        public static BattleSetup Build(ContentDb db, int seed, TurnMode turnMode = TurnMode.PartyWindow)
+        public static BattleSetup Build(ContentDb db, int seed, TurnMode turnMode = TurnModes.Default)
         {
             Prune(db);
             var stage = EncounterGenerator.Generate(db, seed);

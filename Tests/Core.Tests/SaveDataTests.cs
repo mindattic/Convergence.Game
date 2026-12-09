@@ -143,10 +143,10 @@ namespace Convergence.Tests
             Assert.That(s.Hero("cleric"), Is.Null);
         }
 
-        /// <summary>GG-T773 (§2.13): a save from before turn-mode locks (v14, no TurnModeLock field) loads unlocked, so its
-        /// battles play the profile's mode: PartyWindow by default, the only rule it was ever played under.</summary>
+        /// <summary>GG-T773: a save from before turn-mode locks (v14, no TurnModeLock field) loads unlocked, and since
+        /// GG-T2445 its battles play Mode A, the only mode left.</summary>
         [Test]
-        public void A_v14_save_without_a_turn_mode_loads_unlocked_as_PartyWindow()
+        public void A_v14_save_without_a_turn_mode_loads_unlocked_and_plays_Mode_A()
         {
             var json = JObject.Parse(SaveFiles.Serialize(NewSave()));
             json.Remove(nameof(SaveData.TurnModeLock));
@@ -154,10 +154,10 @@ namespace Convergence.Tests
             var back = SaveMigrations.Migrate(SaveFiles.Deserialize(json.ToString()));
             Assert.That(back.Version, Is.EqualTo(SaveData.CurrentVersion));
             Assert.That(back.TurnModeLock, Is.Null);
-            Assert.That(TurnModeSetting.Resolve(back, new SettingsSave()), Is.EqualTo(TurnMode.PartyWindow));
+            Assert.That(TurnModeSetting.Resolve(back, new SettingsSave()), Is.EqualTo(TurnMode.AnyHeroEveryTurn));
         }
 
-        /// <summary>GG-T773: New Game's lock survives a save round trip, and Lock(null) unlocks.</summary>
+        /// <summary>GG-T773: a lock still round-trips and Lock(null) unlocks, so an old locked save still loads.</summary>
         [Test]
         public void A_turn_mode_lock_round_trips_and_can_be_cleared()
         {
@@ -171,31 +171,30 @@ namespace Convergence.Tests
             Assert.That(back.TurnModeLock, Is.Null, "a mode the enum doesn't know never locks a save");
         }
 
-        /// <summary>GG-T773: the one resolver: the save's lock wins, else the profile's setting, and BattleFactory.Build
-        /// feeds it to BattleSetup.TurnMode.</summary>
+        /// <summary>GG-T2445 (owner 2026-12-07): every battle plays Mode A. A retired mode in a save's lock, the profile or
+        /// a caller's argument resolves to Mode A, and BattleFactory.Build and EndlessEncounter.Build default to it.</summary>
         [Test]
-        public void The_save_lock_wins_over_the_profile_setting_and_reaches_the_battle_setup()
+        public void Every_battle_plays_Mode_A_whatever_an_old_save_or_profile_says()
         {
+            Assert.That(TurnModes.Available, Is.EqualTo(new[] { TurnMode.AnyHeroEveryTurn }));
             var unlocked = NewSave();
-            Assert.That(TurnModeSetting.Resolve(unlocked, TurnMode.HeroTimeline), Is.EqualTo(TurnMode.HeroTimeline));
-            Assert.That(TurnModeSetting.Resolve(null, TurnMode.AnyHeroEveryTurn), Is.EqualTo(TurnMode.AnyHeroEveryTurn));
-            Assert.That(TurnModeSetting.Resolve(unlocked, (SettingsSave)null), Is.EqualTo(TurnMode.PartyWindow));
-            var locked = NewSave();
-            TurnModeSetting.Lock(locked, TurnMode.AnyHeroEveryTurn);
-            Assert.That(TurnModeSetting.Resolve(locked, TurnMode.HeroTimeline), Is.EqualTo(TurnMode.AnyHeroEveryTurn));
+            foreach (var retired in new[] { TurnMode.PartyWindow, TurnMode.UnmovedThisRound, TurnMode.HeroTimeline })
+            {
+                Assert.That(TurnModeSetting.Resolve(unlocked, retired), Is.EqualTo(TurnMode.AnyHeroEveryTurn), retired + " from the profile");
+                var locked = NewSave();
+                TurnModeSetting.Lock(locked, retired);
+                Assert.That(TurnModeSetting.Resolve(locked, TurnMode.AnyHeroEveryTurn), Is.EqualTo(TurnMode.AnyHeroEveryTurn), retired + " from a save lock");
+                Assert.That(TurnModeSetting.TryParseBuilt(retired.ToString(), out _, out _), Is.False, retired + " can't be launched");
+            }
+            Assert.That(TurnModeSetting.Resolve(unlocked, (SettingsSave)null), Is.EqualTo(TurnMode.AnyHeroEveryTurn));
+            Assert.That(TurnModeSetting.Parse(null), Is.EqualTo(TurnMode.AnyHeroEveryTurn));
 
             var c = TestKit.Real;
             var stage = c.CampaignStages()[0].Id;
             var save = Progression.NewGame(c, "Turns");
-            Assert.That(BattleFactory.Build(c, save, stage, 1).TurnMode, Is.EqualTo(TurnMode.PartyWindow));
-            Assert.That(BattleFactory.Build(c, save, stage, 1, profileTurnMode: TurnMode.HeroTimeline).TurnMode, Is.EqualTo(TurnMode.HeroTimeline));
-            TurnModeSetting.Lock(save, TurnMode.UnmovedThisRound);
-            Assert.That(BattleFactory.Build(c, save, stage, 1, profileTurnMode: TurnMode.HeroTimeline).TurnMode, Is.EqualTo(TurnMode.UnmovedThisRound));
-            try
-            {
-                Assert.That(EndlessEncounter.Build(c, 1).TurnMode, Is.EqualTo(TurnMode.PartyWindow));
-                Assert.That(EndlessEncounter.Build(c, 1, TurnModeSetting.Resolve(null, TurnMode.HeroTimeline)).TurnMode, Is.EqualTo(TurnMode.HeroTimeline));
-            }
+            Assert.That(BattleFactory.Build(c, save, stage, 1).TurnMode, Is.EqualTo(TurnMode.AnyHeroEveryTurn));
+            Assert.That(BattleFactory.Build(c, save, stage, 1, profileTurnMode: TurnMode.HeroTimeline).TurnMode, Is.EqualTo(TurnMode.AnyHeroEveryTurn));
+            try { Assert.That(EndlessEncounter.Build(c, 1).TurnMode, Is.EqualTo(TurnMode.AnyHeroEveryTurn)); }
             finally { EndlessEncounter.Prune(c); }
         }
 

@@ -42,7 +42,7 @@ namespace Convergence.Meta
             public const string Difficulty = "difficulty";
             /// <summary>Settings → Text size (GG-T495): 100, 115 or 130 (percent).</summary>
             public const string TextScale = "textScale";
-            /// <summary>The turn mode (§2.13, GG-T773): a <see cref="Convergence.Core.Battle.TurnMode"/> name, default PartyWindow.</summary>
+            /// <summary>The turn mode (§2.13, GG-T773): a <see cref="Convergence.Core.Battle.TurnMode"/> name, default Mode A (AnyHeroEveryTurn, GG-T2445).</summary>
             public const string TurnMode = "turnMode";
             /// <summary>Graphics and Sound (GG-T1221): see the matching <see cref="SettingsSave"/> fields.</summary>
             public const string QualityLevel = "qualityLevel";
@@ -143,7 +143,7 @@ namespace Convergence.Meta
             d.TextScale = ClampTextScale(g.GetInt(Keys.TextScale, d.TextScale));
             d.CustomThemes = ReadCustomThemes(g.GetArray(Keys.CustomThemes));
             d.ThemeTones = ReadThemeTones(g.GetObject(Keys.ThemeTones));
-            d.TurnMode = TurnModeSetting.Parse(g.GetString(Keys.TurnMode, null)); // GG-T773: missing/unknown = PartyWindow
+            d.TurnMode = TurnModeSetting.Parse(g.GetString(Keys.TurnMode, null)); // GG-T773: missing/unknown = TurnModes.Default (Mode A, GG-T2445)
             d.QualityLevel = Math.Max(-1, g.GetInt(Keys.QualityLevel, d.QualityLevel));
             d.FrameRateCap = ClampFrameRateCap(g.GetInt(Keys.FrameRateCap, d.FrameRateCap));
             d.VSync = g.GetBool(Keys.VSync, d.VSync);

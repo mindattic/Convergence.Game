@@ -243,10 +243,9 @@ namespace Convergence.Tests
             var s = Progression.NewGame(c, "Cru");
             int seed = Crucible.SeedFor(s);
             var st = Crucible.Generate(c, s, seed);
-            Assert.That(BattleFactory.Build(c, s, st, seed).TurnMode, Is.EqualTo(TurnMode.PartyWindow));
-            Assert.That(BattleFactory.Build(c, s, st, seed, profileTurnMode: TurnMode.AnyHeroEveryTurn).TurnMode, Is.EqualTo(TurnMode.AnyHeroEveryTurn));
+            Assert.That(BattleFactory.Build(c, s, st, seed).TurnMode, Is.EqualTo(TurnMode.AnyHeroEveryTurn));
             TurnModeSetting.Lock(s, TurnMode.PartyWindow);
-            Assert.That(BattleFactory.Build(c, s, st, seed, profileTurnMode: TurnMode.AnyHeroEveryTurn).TurnMode, Is.EqualTo(TurnMode.PartyWindow), "the save's lock wins");
+            Assert.That(BattleFactory.Build(c, s, st, seed).TurnMode, Is.EqualTo(TurnMode.AnyHeroEveryTurn), "GG-T2445: a retired lock plays Mode A");
             Assert.That(Crucible.SeedFor(s), Is.EqualTo(seed), "the mode never moves the seed");
         }
 

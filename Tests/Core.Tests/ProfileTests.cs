@@ -231,12 +231,12 @@ namespace Convergence.Tests
             Assert.That(stored.Common.MuteMusic, Is.False);
         }
 
-        /// <summary>GG-T773 (§2.13): turnMode in settings.json, PartyWindow when missing or unknown, written by name.</summary>
+        /// <summary>GG-T773: turnMode in settings.json, Mode A (GG-T2445) when missing or unknown, written by name.</summary>
         [Test]
-        public void Turn_mode_is_a_profile_setting_defaulting_to_PartyWindow()
+        public void Turn_mode_is_a_profile_setting_defaulting_to_Mode_A()
         {
             var session = new ProfileSession(store, "Alice");
-            Assert.That(session.Settings.TurnMode, Is.EqualTo(TurnMode.PartyWindow), "a new profile plays the default");
+            Assert.That(session.Settings.TurnMode, Is.EqualTo(TurnMode.AnyHeroEveryTurn), "a new profile plays the default");
             session.Settings.TurnMode = TurnMode.AnyHeroEveryTurn;
             session.SaveSettings();
             var ps = ProfileSettings.Load(store.Get("Alice").SettingsPath);
@@ -244,9 +244,9 @@ namespace Convergence.Tests
             Assert.That(GameSettings.Read(ps).TurnMode, Is.EqualTo(TurnMode.AnyHeroEveryTurn));
 
             ps.Game.Set(GameSettings.Keys.TurnMode, "NoSuchMode");
-            Assert.That(GameSettings.Read(ps).TurnMode, Is.EqualTo(TurnMode.PartyWindow), "an unknown name reads as the default");
+            Assert.That(GameSettings.Read(ps).TurnMode, Is.EqualTo(TurnMode.AnyHeroEveryTurn), "an unknown name reads as the default");
             ps.Game.Remove(GameSettings.Keys.TurnMode);
-            Assert.That(GameSettings.Read(ps).TurnMode, Is.EqualTo(TurnMode.PartyWindow), "a settings.json from before GG-T773");
+            Assert.That(GameSettings.Read(ps).TurnMode, Is.EqualTo(TurnMode.AnyHeroEveryTurn), "a settings.json from before GG-T773");
         }
 
         [Test]

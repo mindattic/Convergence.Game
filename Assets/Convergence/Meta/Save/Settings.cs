@@ -57,9 +57,10 @@ namespace Convergence.Meta
         public int TextScale = 100;
         /// <summary>The difficulty dial 1..10 (§22.9, GG-T309), 10 by default; applies from the next battle.</summary>
         public DifficultySettings Difficulty = new DifficultySettings();
-        /// <summary>The turn mode (§2.13, GG-T773): <c>turnMode</c> in settings.json, <see cref="TurnMode.PartyWindow"/> by
-        /// default. A save's <see cref="SaveData.TurnModeLock"/> overrides it (<see cref="TurnModeSetting.Resolve"/>).</summary>
-        public TurnMode TurnMode = TurnMode.PartyWindow;
+        /// <summary>The turn mode (§2.13, GG-T773): <c>turnMode</c> in settings.json. Since GG-T2445 the game plays only
+        /// <see cref="TurnModes.Default"/> (Mode A); an older value still loads but <see cref="TurnModeSetting.Resolve"/>
+        /// plays Mode A whatever it says.</summary>
+        public TurnMode TurnMode = TurnModes.Default;
         /// <summary>Graphics → Quality (GG-T1221): a QualitySettings level index; -1 (default) leaves the project's own level.</summary>
         public int QualityLevel = -1;
         /// <summary>Display → Frame rate (GG-T2102): 60 (default) or 120 where the display supports it; anything else reads as 60.</summary>
@@ -107,16 +108,17 @@ namespace Convergence.Meta
         public static TurnMode? LaunchOverride;
 
         /// <summary>The mode a battle on <paramref name="save"/> plays: its lock, else <paramref name="profile"/>.
-        /// A value the enum doesn't know (a hand edit) reads as <see cref="TurnMode.PartyWindow"/>.</summary>
+        /// A mode that is not <see cref="TurnModes.IsBuilt"/> (a retired one from an old save or profile, GG-T2445, or a
+        /// hand edit) reads as <see cref="TurnModes.Default"/>, so every battle plays Mode A.</summary>
         public static TurnMode Resolve(SaveData save, TurnMode profile)
         {
             var mode = save?.TurnModeLock ?? LaunchOverride ?? profile;
-            return Enum.IsDefined(typeof(TurnMode), mode) ? mode : TurnMode.PartyWindow;
+            return TurnModes.IsBuilt(mode) ? mode : TurnModes.Default;
         }
 
         /// <summary>The mode a battle on <paramref name="save"/> plays under <paramref name="settings"/> (null = the defaults).</summary>
         public static TurnMode Resolve(SaveData save, SettingsSave settings) =>
-            Resolve(save, settings?.TurnMode ?? TurnMode.PartyWindow);
+            Resolve(save, settings?.TurnMode ?? TurnModes.Default);
 
         /// <summary>New Game's choice (GG-T773): locks <paramref name="save"/> to <paramref name="mode"/>, or unlocks it
         /// (null) so it follows the profile setting.</summary>
@@ -140,7 +142,7 @@ namespace Convergence.Meta
             }
             if (!TurnModes.IsBuilt(m))
             {
-                error = $"turn mode {m} is not built yet (built: {BuiltNames()})";
+                error = $"turn mode {m} is retired (GG-T2445; the game plays: {BuiltNames()})";
                 return false;
             }
             mode = m;
@@ -154,10 +156,10 @@ namespace Convergence.Meta
             return string.Join(", ", names);
         }
 
-        /// <summary>The mode a settings.json value names; missing or unknown reads as <see cref="TurnMode.PartyWindow"/>.</summary>
+        /// <summary>The mode a settings.json value names; missing or unknown reads as <see cref="TurnModes.Default"/>.</summary>
         public static TurnMode Parse(string name) =>
             !string.IsNullOrEmpty(name) && !int.TryParse(name, out _) && Enum.TryParse(name, false, out TurnMode m) && Enum.IsDefined(typeof(TurnMode), m)
-                ? m : TurnMode.PartyWindow;
+                ? m : TurnModes.Default;
     }
 
     /// <summary>

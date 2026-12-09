@@ -2136,6 +2136,10 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
 
 - **Enchanter's Wagon 700 / 1,600 G -> 250 / 350 G:** at the old prices a level paid back only after 23 / 53 Master armor enchants (30 G saved each). Armor (40 / 150 G) and weapon enchant (60-250 G) prices are in band against stage pay at her stage-10 join and did not move (BIBLE §25.3.4, `EnchantBalanceTests`).
 
+## 2026-12-09 — Mode A is the only turn mode (GG-T2445)
+
+- **PartyWindow, UnmovedThisRound and HeroTimeline retired from play:** owner, 2026-12-07: no more "Knight has acted this turn"; on your turn you may move any of your heroes. The Turn mode rows in Settings and Start Campaign, the ✓ acted mark, the per-mode tutorial texts and the per-hero banner are gone; any old save lock or profile value plays Mode A (BIBLE §2.13). The retired rules stay in `TurnRules` for replays and tests.
+
 ## 2026-12-09 — The caravan route is back in (GG-T2485, epic GG-T2481)
 
 - **Travel on the map and fog of war return:** owner, 2026-12-09: the game pad is one horizontal map the caravan travels west to east between waypoints; heroes break off to hunt and grind; settlements post quests on bulletin boards, some generated now and then, some hand-crafted story lines; fog of war lifts as the east is uncovered. Reverses the 2026-11-29 "decorative map (no travel)" ruling for travel, settlements and fog (SPEC §2.1 and §2.2, BIBLE §28 head and §28.15). The world clock, day and night, weather, the danger pulse and roaming threats stay on the Never list. Milestone and band are still the owner's to name.

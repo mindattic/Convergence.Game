@@ -39,7 +39,7 @@ namespace Convergence.Meta
         }
 
         public static BattleSetup Build(ContentDb c, SaveData s, string stageId, int seed, int difficulty = DifficultyTable.Neutral,
-            TurnMode profileTurnMode = TurnMode.PartyWindow) =>
+            TurnMode profileTurnMode = TurnModes.Default) =>
             Build(c, s, c.Stage(stageId), seed, difficulty, profileTurnMode);
 
         /// <summary>A battle for this save. <paramref name="difficulty"/> is the profile's dial 1..10 (GG-T309; the app passes
@@ -47,7 +47,7 @@ namespace Convergence.Meta
         /// <paramref name="profileTurnMode"/> is the profile's turn mode (§2.13, GG-T773; the app passes <c>Settings.TurnMode</c>);
         /// the save's lock wins over it (<see cref="TurnModeSetting.Resolve"/>).</summary>
         public static BattleSetup Build(ContentDb c, SaveData s, StageDef stage, int seed, int difficulty = DifficultyTable.Neutral,
-            TurnMode profileTurnMode = TurnMode.PartyWindow)
+            TurnMode profileTurnMode = TurnModes.Default)
         {
             Mercenaries.Settle(c, s); // a spent contract never fights an unpaid battle (GG-T233)
             bool crucible = Crucible.IsStage(stage.Id);

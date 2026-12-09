@@ -4764,7 +4764,7 @@
     "Music": "Battle",
     "IsTest": false,
     "Seed": 13152,
-    "Intro": "Commander, the clock runs only while you hold one of us. Each of us acts once.",
+    "Intro": "Commander, the clock runs only while you hold one of us. Each turn, send any one of us.",
     "Lessons": [
       { "Id": "hold", "Wave": 0 },
       { "Id": "guard", "Wave": 0 }
@@ -4878,7 +4878,7 @@
     "Music": "Battle",
     "IsTest": false,
     "Seed": 13162,
-    "Intro": "Wolves in the heather, Commander! The clock runs now, but only while you hold one of us. Each of us acts once.",
+    "Intro": "Wolves in the heather, Commander! The clock runs now, but only while you hold one of us. Each turn, send any one of us.",
     "Lessons": [
       { "Id": "hold", "Wave": 0 },
       { "Id": "guard", "Wave": 0 }
