@@ -29,15 +29,24 @@ namespace Convergence.Meta
             set => country = string.IsNullOrWhiteSpace(value) ? null : value.Trim().ToUpperInvariant();
         }
 
-        /// <summary>Paid random items are sold in <see cref="Country"/>: it is unknown or not <see cref="Blocked"/>.</summary>
-        public static bool PaidAllowed => country == null || !Blocked.Contains(country);
+        /// <summary>GG-T2450: the store's own country is still awaited (a release iOS build before StoreKit answers; the
+        /// device region may not be the storefront's), so paid random items wait until it lands. Pulls paid wholly in
+        /// earned Tickets stay allowed. Set and cleared by the app's storefront lookup; false everywhere else.</summary>
+        public static bool AwaitingStore;
+
+        /// <summary>Paid random items are sold in <see cref="Country"/>: the store's answer isn't still awaited
+        /// (<see cref="AwaitingStore"/>), and the country is unknown or not <see cref="Blocked"/>.</summary>
+        public static bool PaidAllowed => !AwaitingStore && (country == null || !Blocked.Contains(country));
 
         /// <summary>Why paid pulls are off, for the Summon screen and a refused pull.</summary>
-        public static string OffLine =>
-            $"Paid summons aren't sold in your store's country ({country}). Pulls here take only {TicketText.Plural} earned in play.";
+        public static string OffLine => AwaitingStore
+            ? $"Paid summons open once your store connects. Pulls paid with {TicketText.Plural} earned in play work now."
+            : $"Paid summons aren't sold in your store's country ({country}). Pulls here take only {TicketText.Plural} earned in play.";
 
         /// <summary>Why the lucky craft is off, for the Forge and a refused craft.</summary>
-        public static string LuckyOffLine => $"The lucky craft isn't sold in your store's country ({country}).";
+        public static string LuckyOffLine => AwaitingStore
+            ? "The lucky craft opens once your store connects."
+            : $"The lucky craft isn't sold in your store's country ({country}).";
 
         /// <summary>A x<paramref name="count"/> pull on <paramref name="banner"/>: allowed where paid pulls are, else only
         /// when earned Tickets pay for every pull in it (they are spent before bought ones, <see cref="SummonTickets.Spend"/>).</summary>

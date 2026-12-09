@@ -15,6 +15,7 @@ namespace Convergence.Tests
         public void Reset()
         {
             LootBoxPolicy.Country = null;
+            LootBoxPolicy.AwaitingStore = false;
             DiamondExchange.Wallet = null;
         }
 
@@ -76,6 +77,29 @@ namespace Convergence.Tests
             Assert.That(LootBoxPolicy.AllowsLuckyCraft().Ok, Is.False);
             LootBoxPolicy.Country = "DE";
             Assert.That(LootBoxPolicy.AllowsLuckyCraft().Ok, Is.True);
+        }
+
+        /// <summary>GG-T2450: while the store's country is awaited (iOS before StoreKit answers), paid random items wait
+        /// even in an allowed device region; earned Tickets still pull; the store's answer decides from then on.</summary>
+        [Test]
+        public void While_the_store_country_is_awaited_paid_random_items_wait_and_earned_Tickets_still_pull()
+        {
+            LootBoxPolicy.Country = "US";
+            LootBoxPolicy.AwaitingStore = true;
+            var banner = Banner;
+            var paid = Funded("LB3", 0, 100000);
+            Assert.That(LootBoxPolicy.PaidAllowed, Is.False);
+            var r = LootBoxPolicy.Allows(paid, banner, 1);
+            Assert.That(r.Ok, Is.False);
+            Assert.That(r.Message, Does.Contain("once your store connects"));
+            Assert.That(LootBoxPolicy.AllowsLuckyCraft().Ok, Is.False);
+            var earned = Funded("LB4", banner.PullTickets, 0);
+            Assert.That(LootBoxPolicy.Allows(earned, banner, 1).Ok, Is.True);
+
+            LootBoxPolicy.Country = "BE"; // the App Store's answer
+            LootBoxPolicy.AwaitingStore = false;
+            Assert.That(LootBoxPolicy.Allows(paid, banner, 1).Ok, Is.False);
+            Assert.That(LootBoxPolicy.OffLine, Does.Contain("(BE)"));
         }
     }
 }

@@ -16,7 +16,8 @@ namespace Convergence.App
     /// (where the real store sells) resolve one; editor, development, desktop and WebGL builds leave it unknown.
     /// Android asks Google Play Billing itself (its own BillingClient, so it works with the Diamond store off) and falls
     /// back to the device region; iOS starts from the device region and takes the App Store storefront once
-    /// <see cref="UnityIapDiamondStore"/> connects.
+    /// <see cref="UnityIapDiamondStore"/> connects. GG-T2450: until then iOS holds paid random items off
+    /// (<see cref="LootBoxPolicy.AwaitingStore"/>); a storefront lookup that fails keeps them off for the session.
     /// </summary>
     public static class StorefrontCountry
     {
@@ -31,6 +32,7 @@ namespace Convergence.App
             var alpha2 = Alpha2(code);
             if (alpha2 == null) { Debug.LogError($"[CommandLine] -storefront ignored: '{code}' is not an ISO 3166-1 country code"); return; }
             Source = "override";
+            LootBoxPolicy.AwaitingStore = false;
             LootBoxPolicy.Country = alpha2;
             Debug.Log("[Storefront] country " + alpha2 + " (override)");
         }
@@ -45,6 +47,9 @@ namespace Convergence.App
             main = SynchronizationContext.Current;
 #if GG_IAP
             if (Application.platform == RuntimePlatform.Android) { QueryPlay(); return; }
+            // GG-T2450: on iOS the device region stands in only until the App Store storefront lands, and paid random
+            // items wait for that answer (a blocked storefront must never sell one on the device region's word).
+            if (Application.platform == RuntimePlatform.IPhonePlayer && Features.DiamondStore) LootBoxPolicy.AwaitingStore = true;
 #endif
             Set(DeviceRegion(), "device");
         }
@@ -57,6 +62,7 @@ namespace Convergence.App
             if (source == "device" && Source != null && Source != "device") return;
             Source = source;
             LootBoxPolicy.Country = alpha2;
+            if (source != "device") LootBoxPolicy.AwaitingStore = false; // GG-T2450: the store answered
             Debug.Log($"[Storefront] country {alpha2} ({source})");
         }
 

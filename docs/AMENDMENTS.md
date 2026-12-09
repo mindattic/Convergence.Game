@@ -2136,6 +2136,10 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
 
 - **Enchanter's Wagon 700 / 1,600 G -> 250 / 350 G:** at the old prices a level paid back only after 23 / 53 Master armor enchants (30 G saved each). Armor (40 / 150 G) and weapon enchant (60-250 G) prices are in band against stage pay at her stage-10 join and did not move (BIBLE §25.3.4, `EnchantBalanceTests`).
 
+## 2026-12-09 — iOS paid pulls wait for the App Store's country (GG-T2450)
+
+- **Unknown-until-store on iOS:** a release iOS build with the Diamond store on no longer judges loot-box rules by the device region while StoreKit connects; Shard pulls, wallet-Ticket pulls and the lucky craft wait for the storefront (`LootBoxPolicy.AwaitingStore`), earned-Ticket pulls do not (BIBLE §25.10.4). *Why:* the device region can differ from the storefront in both directions.
+
 ## 2026-12-09 — Power sites drawn and explained (GG-T2442, part of GG-T2432)
 
 - **Places of power and leylines on the board:** a rune ring for a place, a glowing band for a leyline, tinted by school; the drag banner, a boost callout, an Info card and a first-sight coach hint name the bonus (BIBLE §14.26). The numbers are the GG-T2441 rules' own; balance is still unmeasured.
