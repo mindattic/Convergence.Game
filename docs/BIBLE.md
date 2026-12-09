@@ -5622,6 +5622,9 @@ hill; with secondary swaying of the wagon, and bumps and jolts"). Under everythi
 with the lie of the land: at most 2.5 degrees either way, each climb, level or descent lasting about 12 seconds, from
 a slow road profile of its own that reads as level ground about a third of the time. The sway, the constant bumping
 and the jolts all ride on top of it. Tuning: `Road.Ride.SlopeDegrees`, `SlopeSeconds`, `SlopeLevel`.
+The pace follows the hills (GG-T2529, owner: "slow it down a bit when its going up hill and speed it up a bit when its going
+down hill"): at the steepest climb the road goes by 25% slower, at the steepest descent 25% faster, in proportion
+between (`Road.Ride.SlopePace`).
 
 The ride between jolts (GG-T2477, owner 2026-12-08: "the bumping can be constant and small then a large jump...
 simulates a well tread road... a very slight rocking around the Z axis like a wagon swaying"). The moving road never

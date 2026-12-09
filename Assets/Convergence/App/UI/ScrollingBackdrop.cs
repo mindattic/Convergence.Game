@@ -148,12 +148,21 @@ namespace Convergence.App
             }
             // The app's own clock, not this screen's, so the road carries on where it was when the hub is rebuilt.
             float t = still ? 0f : Time.realtimeSinceStartup;
-            float y0 = Ride(t);
-            rig.style.rotate = new Rotate(roll + Slope(t));
+            float y0 = Ride(t), slope = Slope(t);
+            rig.style.rotate = new Rotate(roll + slope);
+            // GG-T2529: the way travelled, in seconds at the level pace. A climb goes by slower and a descent faster
+            // (Ride.SlopePace at the steepest), so it is summed tick by tick; app-wide, so the road carries on where it
+            // was when the hub is rebuilt.
+            if (!still)
+            {
+                float pace = ride != null && ride.SlopeDegrees > 0f ? 1f + ride.SlopePace * slope / ride.SlopeDegrees : 1f;
+                if (wayClock >= 0f) way += Mathf.Min(t - wayClock, 0.1f) * pace;
+                wayClock = t;
+            }
             for (int n = 0; n < plates.Count; n++)
             {
                 var p = plates[n];
-                float off = Mathf.Repeat(t * p.Speed * h, p.Step);
+                float off = Mathf.Repeat((still ? 0f : way) * p.Speed * h, p.Step);
                 // The nearest plate takes the whole jolt, the farthest FarShare of it.
                 float y = -y0 * (plates.Count <= 1 || bump == null ? 1f : Mathf.Lerp(bump.FarShare, 1f, n / (plates.Count - 1f)));
                 for (int i = 0; i < p.Copies.Count; i++)
@@ -162,6 +171,7 @@ namespace Convergence.App
         }
 
         private float travel;
+        private static float way, wayClock = -1f;
 
         /// <summary>GG-T2479: the lie of the land at time <paramref name="t"/>, degrees: negative climbing (the road
         /// ahead, to the right, stands higher), positive descending, 0 on the level. A slow road profile of its own,

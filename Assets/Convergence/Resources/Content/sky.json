@@ -38,7 +38,7 @@
       }
     },
     "Bump": { "MinSeconds": 1.5, "MaxSeconds": 7, "Height": 0.008, "RiseSeconds": 0.07, "SettleSeconds": 0.25, "Overshoot": 0.25, "FarShare": 0.6, "MinShare": 0.15, "Skew": 2.5, "SoundShare": 0.45 },
-    "Ride": { "Roughness": 0.0025, "SwayDegrees": 0.35, "BaseHz": 0.7, "Octaves": 4, "SpringHz": 2.2, "Damping": 0.35, "JoltSway": 1.5, "SlopeDegrees": 2.5, "SlopeSeconds": 12, "SlopeLevel": 0.3 },
+    "Ride": { "Roughness": 0.0025, "SwayDegrees": 0.35, "BaseHz": 0.7, "Octaves": 4, "SpringHz": 2.2, "Damping": 0.35, "JoltSway": 1.5, "SlopeDegrees": 2.5, "SlopeSeconds": 12, "SlopeLevel": 0.3, "SlopePace": 0.25 },
     "PlaceholderColors": ["#8FA8C8", "#D8C9A8", "#6F8A6A", "#4F6B4C", "#33492F", "#E0389A"]
   },
   "MapClouds": {

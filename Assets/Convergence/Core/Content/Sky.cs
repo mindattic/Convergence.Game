@@ -457,6 +457,7 @@ namespace Convergence.Core.Content
                 if (r.JoltSway < 0f || r.JoltSway > 3f) p.Add($"sky: Road Ride JoltSway {r.JoltSway} must be in [0, 3]");
                 if (r.SlopeDegrees < 0f || r.SlopeDegrees > 5f) p.Add($"sky: Road Ride SlopeDegrees {r.SlopeDegrees} must be in [0, 5] (0 turns hills off)");
                 if (r.SlopeSeconds < 3f) p.Add($"sky: Road Ride SlopeSeconds {r.SlopeSeconds} must be at least 3");
+                if (r.SlopePace < 0f || r.SlopePace > 0.6f) p.Add($"sky: Road Ride SlopePace {r.SlopePace} must be in [0, 0.6]");
                 if (r.SlopeLevel < 0f || r.SlopeLevel > 0.9f) p.Add($"sky: Road Ride SlopeLevel {r.SlopeLevel} must be in [0, 0.9]");
             }
             if (Themes == null) return;
@@ -526,6 +527,9 @@ namespace Convergence.Core.Content
         public float SlopeSeconds = 12f;
         /// <summary>How much of the way is level ground, 0..0.9: the slope profile reads as flat until it passes this.</summary>
         public float SlopeLevel = 0.3f;
+        /// <summary>GG-T2529: how much the hills change the pace, 0..0.6: at the steepest climb the road goes by this share
+        /// slower, at the steepest descent this share faster. 0 keeps a steady pace.</summary>
+        public float SlopePace = 0.25f;
     }
 
     public sealed class RoadBumpDef
