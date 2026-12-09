@@ -197,6 +197,8 @@ namespace Convergence.Meta
             var k = Contract(s, classId);
             if (k == null) return Result.Fail("No such contract");
             Depart(c, s, k);
+            // GG-T2586: the player chose this, so Camp doesn't later announce "their contract is up".
+            s.Mercenaries.Departed.RemoveAll(id => string.Equals(id, k.ClassId, StringComparison.OrdinalIgnoreCase));
             return Result.Success($"{c.Class(classId).Name} parts ways with the caravan");
         }
 
@@ -221,7 +223,10 @@ namespace Convergence.Meta
                 if (Equipment.Equipped(h, slot) != null) Equipment.Unequip(c, s, h, slot);
             s.Roster.Remove(h);
             s.Party.RemoveAll(id => string.Equals(id, k.ClassId, StringComparison.OrdinalIgnoreCase));
-            if (s.Party.Count == 0 && s.Roster.Count > 0) s.Party.Add(s.Roster[0].ClassId);
+            // GG-T2586: the seat they leave goes to the first benched hero, so a departure never shrinks the party
+            // while someone waits in reserve.
+            var bench = s.Roster.FirstOrDefault(r => !s.Party.Any(id => string.Equals(id, r.ClassId, StringComparison.OrdinalIgnoreCase)));
+            if (bench != null && s.Party.Count < Progression.MaxPartySize) s.Party.Add(bench.ClassId);
             s.Mercenaries.Departed.Add(h.ClassId);
         }
 
