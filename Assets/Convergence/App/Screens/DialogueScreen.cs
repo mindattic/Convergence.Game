@@ -327,7 +327,11 @@ namespace Convergence.App
             s.Plate.style.scale = new Scale(Vector2.one * (calm ? 1f : Mathf.Lerp(0.9f, 1.06f, lit)));
             s.Plate.style.translate = new Translate(0, calm ? 0f : Mathf.Lerp(8f, 0f, lit));
             var dimBg = Palette.Ink.WithA(0.92f);
-            var litBg = Color.Lerp(accent, Palette.Black, 0.3f); litBg.a = 0.98f;
+            // GG-T2579: the lit plate is the speaker's colour taken darker until the white name on it reads at 4.5:1
+            // (with a little margin for the plate's 2% see-through); a light accent like the Knight's went only to 4.3:1.
+            var litBg = Color.Lerp(accent, Palette.Black, 0.3f); litBg.a = 1f;
+            for (int i = 0; i < 20 && Palette.Contrast(litBg, Palette.White) < 4.7f; i++) litBg = Color.Lerp(litBg, Palette.Black, 0.08f);
+            litBg.a = 0.98f;
             s.Plate.style.backgroundColor = Color.Lerp(dimBg, litBg, lit);
             var border = Color.Lerp(Palette.PlateRim, Color.Lerp(accent, Palette.White, 0.55f), lit);
             s.Plate.style.borderTopColor = s.Plate.style.borderBottomColor = s.Plate.style.borderLeftColor = s.Plate.style.borderRightColor = border;
