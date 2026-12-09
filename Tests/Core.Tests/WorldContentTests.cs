@@ -28,6 +28,8 @@ namespace Convergence.Tests
         {
             Id = id, Art = "Maps/" + id, Width = 1000, Height = 800, Tiles = 256,
             Nodes = { N("a", 100, 100), N("b", 300, 100, NodeKind.Stage), N("w", 200, 300, NodeKind.Waystone) },
+            // GG-T2487: every region of two or more nodes has a route; it ends at "a", where the tests' signs stand.
+            Route = { "w", "b", "a" },
         };
 
         private static RegionDef Valid()
@@ -74,6 +76,40 @@ namespace Convergence.Tests
             Assert.That(stone, Is.Not.Null);
             Assert.That(stone.Kind, Is.EqualTo(NodeKind.Waystone));
             Assert.That(stone.Radius, Is.GreaterThan(0));
+        }
+
+        /// <summary>GG-T2487: the moors' route runs vault to Pilgrim Stone through every stage in order.</summary>
+        [Test]
+        public void The_moors_route_runs_from_the_vault_to_the_pilgrim_stone()
+        {
+            var r = Real.Region("greenvalley");
+            Assert.That(r.Start, Is.EqualTo("vault"));
+            Assert.That(r.End, Is.EqualTo("pilgrim-stone"));
+            Assert.That(r.WaypointIndex("moors-1"), Is.LessThan(r.WaypointIndex("moors-2")));
+            Assert.That(r.IsWaypoint("tithe-barn"), Is.False, "a wilderness place, off the route");
+        }
+
+        [Test]
+        public void A_route_is_checked()
+        {
+            var r = Valid();
+            r.Route = new List<string> { "a" };
+            Fails(Check(r), "at least two waypoints");
+            r = Valid();
+            r.Route = new List<string> { "a", "nope" };
+            Fails(Check(r), "is not a node of the region");
+            r = Valid();
+            r.Route = new List<string> { "a", "w", "a" };
+            Fails(Check(r), "repeats");
+            r = Valid();
+            r.Route = new List<string> { "w", "a" };
+            Fails(Check(r), "is not on the Route");
+            r = Valid();
+            r.Route = new List<string>();
+            Fails(Check(r), "needs a Route");
+            r = Valid();
+            r.Roadsigns.Add(new RoadsignDef { Id = "on", X = 10, Y = 10, Node = "b", Leads = "t2", Arrives = "x" });
+            Fails(Check(r), "not the Route's end");
         }
 
         [Test]

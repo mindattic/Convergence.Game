@@ -8,6 +8,17 @@
    "Tiles": 4,
    "Cost": "WorldMap/greenvalley/cost",
    "CostCell": 4,
+   "Route": [
+    "vault",
+    "tithe-bridge",
+    "tithe",
+    "moors-1",
+    "drovers-rest",
+    "shepherds-stone",
+    "moors-2",
+    "moors-3",
+    "pilgrim-stone"
+   ],
    "NameAt": {
     "X": 820,
     "Y": 330

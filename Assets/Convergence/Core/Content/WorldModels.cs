@@ -40,11 +40,31 @@ namespace Convergence.Core.Content
         public string Cost;
         /// <summary>The cost grid's cell in art pixels; the loaded grid must say the same (<c>TerrainGrid.FromBytes</c>).</summary>
         public int CostCell;
+        /// <summary>GG-T2487 (BIBLE 28.15.1): the caravan's route, its waypoints' node ids in order from the start (A) to the
+        /// end (B). The caravan moves only along it, one waypoint at a time; a leg needs no authored road (it is crossed
+        /// cross-country). Nodes not on it are wilderness places the heroes reach on their own.</summary>
+        public List<string> Route = new List<string>();
         public List<NodeDef> Nodes = new List<NodeDef>();
         public List<EdgeDef> Edges = new List<EdgeDef>();
         public List<RoadsignDef> Roadsigns = new List<RoadsignDef>();
 
         public NodeDef TryNode(string id) => id == null ? null : Nodes.Find(n => n != null && string.Equals(n.Id, id, StringComparison.OrdinalIgnoreCase));
+        /// <summary>The node's place on <see cref="Route"/>, or -1 when it is not a waypoint.</summary>
+        public int WaypointIndex(string nodeId)
+        {
+            if (nodeId == null || Route == null) return -1;
+            for (int i = 0; i < Route.Count; i++) if (string.Equals(Route[i], nodeId, StringComparison.OrdinalIgnoreCase)) return i;
+            return -1;
+        }
+
+        public bool IsWaypoint(string nodeId) => WaypointIndex(nodeId) >= 0;
+
+        /// <summary>The route's first waypoint (A), or null with no route.</summary>
+        public string Start => Route != null && Route.Count > 0 ? Route[0] : null;
+
+        /// <summary>The route's last waypoint (B), or null with no route.</summary>
+        public string End => Route != null && Route.Count > 0 ? Route[Route.Count - 1] : null;
+
         public RoadsignDef TryRoadsign(string id) => id == null ? null : Roadsigns.Find(r => r != null && string.Equals(r.Id, id, StringComparison.OrdinalIgnoreCase));
     }
 
@@ -151,6 +171,50 @@ namespace Convergence.Core.Content
                 ValidateNodes(db, r, w, p);
                 ValidateEdges(db, r, w, p);
                 ValidateRoadsigns(db, world, r, w, p);
+                ValidateRoute(db, r, w, p);
+            }
+        }
+
+        /// <summary>GG-T2487: ids are nodes, none repeats, at least two; every Stage node is on it and the stages come in
+        /// campaign order; a roadsign leading on (to a later campaign region) stands at the last waypoint; a region of two or
+        /// more nodes has one.</summary>
+        private static void ValidateRoute(ContentDb db, RegionDef r, string w, List<string> p)
+        {
+            var route = r.Route ?? new List<string>();
+            if (route.Count == 0)
+            {
+                if (r.Nodes.Count >= 2) p.Add($"{w}: a region of {r.Nodes.Count} nodes needs a Route");
+                return;
+            }
+            if (route.Count < 2) p.Add($"{w}: a Route needs at least two waypoints");
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var id in route)
+            {
+                if (r.TryNode(id) == null) p.Add($"{w}: Route waypoint '{id}' is not a node of the region");
+                else if (!seen.Add(id)) p.Add($"{w}: Route waypoint '{id}' repeats");
+            }
+            var stages = db.CampaignStages();
+            int lastStage = -1;
+            foreach (var n in r.Nodes)
+            {
+                if (n == null || n.Kind != NodeKind.Stage) continue;
+                if (!r.IsWaypoint(n.Id)) p.Add($"{w}: Stage node {n.Id} is not on the Route");
+            }
+            foreach (var id in route)
+            {
+                var n = r.TryNode(id);
+                if (n == null || n.Kind != NodeKind.Stage) continue;
+                int at = stages.FindIndex(s => Is(s?.Id, n.StageId));
+                if (at < 0) continue;
+                if (at < lastStage) p.Add($"{w}: Route reaches stage {n.StageId} after a later one; stages must come in campaign order");
+                lastStage = Math.Max(lastStage, at);
+            }
+            int here = db.Campaign.Themes.FindIndex(t => Is(t?.Id, r.Id));
+            foreach (var s in r.Roadsigns)
+            {
+                if (s == null) continue;
+                int there = db.Campaign.Themes.FindIndex(t => Is(t?.Id, s.Leads));
+                if (here >= 0 && there > here && !Is(s.Node, r.End)) p.Add($"{w}: roadsign {s.Id} leads on to {s.Leads} but stands at {s.Node}, not the Route's end {r.End}");
             }
         }
 
