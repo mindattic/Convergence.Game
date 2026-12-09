@@ -134,7 +134,8 @@ namespace Convergence.App
             if (Mercenaries.Walked(S, m.Class)) { Ui.Para("Walked off. Back after the next battle.", sh, "bad"); return; }
 
             // A segment picks a length (a pick is not an action); Hire names its price and is the one commit.
-            var terms = m.Terms.OrderBy(x => x).ToArray();
+            var terms = m.Terms?.OrderBy(x => x).ToArray() ?? System.Array.Empty<int>();
+            if (terms.Length == 0) { Ui.Para("No contract on offer.", sh, "bad"); return; } // content validation flags it; the sheet still opens
             if (!terms.Contains(chosenTerm))
                 chosenTerm = terms.Where(t => S.Gold >= Mercenaries.Price(C, S, m.Class, t)).DefaultIfEmpty(terms[0]).First();
             Button hire = null;

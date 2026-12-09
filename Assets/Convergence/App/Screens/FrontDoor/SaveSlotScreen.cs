@@ -18,6 +18,8 @@ namespace Convergence.App
         private readonly TurnMode? turnModeLock;
         /// <summary>Whether Start Campaign's More options fold (the turn-mode row) is open.</summary>
         private readonly bool moreOptions;
+        /// <summary>A Load waiting on <see cref="CloudSaves.BeforeLoad"/>: another tap, on any slot, loads nothing more.</summary>
+        private bool loading;
         public SaveSlotScreen(bool newGame, TurnMode? turnModeLock = null, bool moreOptions = false)
         { this.newGame = newGame; this.turnModeLock = turnModeLock; this.moreOptions = moreOptions; }
         public override string Id => newGame ? "newgame" : "load";
@@ -66,6 +68,8 @@ namespace Convergence.App
                 restore.KindIcon(RowKind.Save);
             }
         }
+
+        public override void OnShown() => loading = false; // a cloud offer dismissed by a screen change never answered
 
         /// <summary>GG-T1358: the turn-mode row, folded under a More options row that opens and closes it.</summary>
         private void MoreOptions(VisualElement w)
@@ -121,9 +125,11 @@ namespace Convergence.App
         {
             if (!newGame)
             {
-                if (existing == null) return;
+                if (existing == null || loading) return;
+                loading = true;
                 App.Cloud.BeforeLoad(App, slot, existing, chosen =>
                 {
+                    loading = false;
                     App.MoveToWallet(slot, chosen); // GG-T702
                     App.Save = chosen; App.Slot = slot;
                     App.ApplySettings();

@@ -114,6 +114,8 @@ namespace Convergence.App
 
         private readonly List<VisualElement> staged = new List<VisualElement>();
         private bool entered;
+        /// <summary>A Continue waiting on <see cref="CloudSaves.BeforeLoad"/>: a second tap loads nothing more.</summary>
+        private bool loading;
 
         private void Stage(VisualElement e)
         {
@@ -123,6 +125,7 @@ namespace Convergence.App
 
         public override void OnShown()
         {
+            loading = false; // a cloud offer dismissed by a screen change never answered
             if (entered) return;
             entered = true;
             if (!Tween.Calm) App.StartCoroutine(Entrance(staged.ToList()));
@@ -148,12 +151,15 @@ namespace Convergence.App
 
         private void Continue(int slot)
         {
+            if (loading) return;
             Debug.Log($"[Title] continue slot {slot}");
             var s = App.Saves.Load(slot, App.Content);
             if (s == null) { App.Toast("That save can't be read. Try another slot."); return; }
+            loading = true;
             // GG-T608: a newer cloud copy of this slot is offered first (no-op without a signed-in cloud).
             App.Cloud.BeforeLoad(App, slot, s, chosen =>
             {
+                loading = false;
                 App.MoveToWallet(slot, chosen); // GG-T702: every load (a cloud copy too) moves into the account wallet
                 App.Save = chosen; App.Slot = slot;
                 App.ApplySettings();

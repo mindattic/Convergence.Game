@@ -445,7 +445,10 @@ namespace Convergence.App
         /// <summary>Modal overlays that play out on their own or need their own answer: while one is up, Back must not
         /// navigate the screen beneath it (a finishing Rested refill would then launch a battle from the wrong screen).</summary>
         private static readonly string[] BackBlockingOverlays =
-            { TimedJobView.VeilName, VariantPicker.VeilName, "lucky-reveal", "summon-reveal" };
+            { TimedJobView.VeilName, VariantPicker.VeilName, "lucky-reveal", "summon-reveal", ErasingVeil };
+
+        /// <summary>Over every screen while Delete all game data waits on the cloud (GG-T2575).</summary>
+        private const string ErasingVeil = "erasing-data";
 
         /// <summary>True when an overlay took the Back press: a Confirm question is answered Cancel; a paywall job, a
         /// reveal, the look picker or a coach lesson (outside the battle, whose Back opens Pause) swallow it.</summary>
@@ -769,6 +772,10 @@ namespace Convergence.App
         {
             var store = Profile?.Store;
             if (store == null) { done?.Invoke(false); return; }
+            // GG-T2575: from here no save is loaded, so nothing may navigate (Back would rebuild the hub on a null save)
+            // until the title screen replaces the stack; the veil takes every tap and Back until then.
+            var veil = Overlay != null ? Ui.El("fill veil", Overlay) : null;
+            if (veil != null) { veil.name = ErasingVeil; veil.pickingMode = PickingMode.Position; }
             Save = null; Slot = -1;
             DiamondExchange.WalletDirty = false;
             var names = new List<string>(store.List());
@@ -780,6 +787,7 @@ namespace Convergence.App
                 if (WalletStore != null) DiamondExchange.Wallet = WalletStore.Load(WalletLogin);
                 DiamondExchange.WalletDirty = false;
                 Router.ResetTo(new TitleScreen());
+                veil?.RemoveFromHierarchy(); // the router's fade covers the way to the title from here
                 Debug.Log($"[Profiles] deleted all game data: {names.Count} profiles, {cloudFailed} cloud deletes failed, local {(local ? "erased" : "partly left")}");
                 done?.Invoke(local && cloudFailed == 0);
             }

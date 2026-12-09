@@ -235,65 +235,82 @@ namespace Convergence.App
             // after it, the change applies and mounts at once, still under the fade.
             if (busy)
             {
-                if (applied) { mutate(); MountTop(); }
+                if (applied) { Apply(mutate); MountTop(); }
                 else queued.Enqueue(mutate);
                 return;
             }
             GameApp.I.StartCoroutine(Transition(mutate));
         }
 
+        /// <summary>GG-T2575: a stack change that throws is logged and the stack is left as it got; the transition goes on.</summary>
+        private static void Apply(Action mutate)
+        {
+            try { mutate(); }
+            catch (Exception e) { Debug.LogException(e); }
+        }
+
         private IEnumerator Transition(Action mutate)
         {
             busy = true;
             applied = false;
-            bool hasScreen = host.childCount > 0;
-            if (hasScreen)
+            // GG-T2575: whatever throws on the way, the fade lifts and the router takes input again, or the app is dead.
+            try
             {
-                fade.AddToClassList("fade--on");
-                fade.pickingMode = PickingMode.Position;
-                yield return new WaitForSecondsRealtime(Timing.ScreenFade);
-            }
-            // Apply this change, then every change queued while the fade was going on, in call order,
-            // and mount only the resulting top screen once.
-            mutate();
-            // GG-T1205: the screen about to show gets its Prepare (the battle's stage load) with the old screen
-            // unmounted, so what only it drew can be unloaded; changes queued meanwhile apply after, and a new top
-            // screen they leave is prepared in turn.
-            while (true)
-            {
-                while (queued.Count > 0) queued.Dequeue()();
-                var top = Current;
-                if (top == null || top.Prepared) break;
-                top.Prepared = true;
-                IEnumerator prep;
-                try { prep = top.Prepare(SetProgress); }
-                catch (Exception e) { Debug.LogException(e); prep = null; }
-                if (prep == null) continue;
-                host.Clear();
-                fade.AddToClassList("fade--on");
-                fade.pickingMode = PickingMode.Position;
-                SetProgress(0f);
-                Preparing = true;
+                bool hasScreen = host.childCount > 0;
+                if (hasScreen)
+                {
+                    fade.AddToClassList("fade--on");
+                    fade.pickingMode = PickingMode.Position;
+                    yield return new WaitForSecondsRealtime(Timing.ScreenFade);
+                }
+                // Apply this change, then every change queued while the fade was going on, in call order,
+                // and mount only the resulting top screen once.
+                Apply(mutate);
+                // GG-T1205: the screen about to show gets its Prepare (the battle's stage load) with the old screen
+                // unmounted, so what only it drew can be unloaded; changes queued meanwhile apply after, and a new top
+                // screen they leave is prepared in turn.
                 while (true)
                 {
-                    object step;
-                    try
+                    while (queued.Count > 0) Apply(queued.Dequeue());
+                    var top = Current;
+                    if (top == null || top.Prepared) break;
+                    top.Prepared = true;
+                    IEnumerator prep;
+                    try { prep = top.Prepare(SetProgress); }
+                    catch (Exception e) { Debug.LogException(e); prep = null; }
+                    if (prep == null) continue;
+                    host.Clear();
+                    fade.AddToClassList("fade--on");
+                    fade.pickingMode = PickingMode.Position;
+                    SetProgress(0f);
+                    Preparing = true;
+                    while (true)
                     {
-                        if (!prep.MoveNext()) break;
-                        step = prep.Current;
+                        object step;
+                        try
+                        {
+                            if (!prep.MoveNext()) break;
+                            step = prep.Current;
+                        }
+                        catch (Exception e) { Debug.LogException(e); break; } // a failed load still mounts the screen
+                        yield return step;
                     }
-                    catch (Exception e) { Debug.LogException(e); break; } // a failed load still mounts the screen
-                    yield return step;
+                    Preparing = false;
                 }
-                Preparing = false;
+                if (loading != null) loading.style.display = DisplayStyle.None;
+                applied = true;
+                MountTop();
+                yield return null;
             }
-            if (loading != null) loading.style.display = DisplayStyle.None;
-            applied = true;
-            MountTop();
-            yield return null;
-            fade.RemoveFromClassList("fade--on");
-            fade.pickingMode = PickingMode.Ignore;
-            busy = false;
+            finally
+            {
+                Preparing = false;
+                queued.Clear(); // only left over when the transition broke off; none of them may land later, out of turn
+                if (loading != null) loading.style.display = DisplayStyle.None;
+                fade.RemoveFromClassList("fade--on");
+                fade.pickingMode = PickingMode.Ignore;
+                busy = false;
+            }
             if (resizedInTransition)
             {
                 resizedInTransition = false;
@@ -337,21 +354,37 @@ namespace Convergence.App
         {
             host.Clear();
             resizedInTransition = false; // the screen mounted now is built for the stage as it is
-            var top = Current;
             var old = mounted;
             mounted = null;
-            if (top == null) { Art.FocusScreenScope(0); TextureResidency.Sweep(old, host.panel?.visualTree); return; }
-            // GG-T1206: what the mounted screen loads belongs to its own Screen token, or to no token at all (the battle's
-            // stays Stage), never to a screen it covers.
-            if (!top.HoldsScreenArt) Art.FocusScreenScope(0);
-            else if (top.ArtToken == 0) top.ArtToken = Art.OpenScreenScope();
-            else Art.FocusScreenScope(top.ArtToken);
-            host.Add(mounted = top.Mount());
-            // GG-T2104: the replaced screen's heavy textures (backdrops, a region's map tiles) that nothing live still
-            // draws are unloaded now, behind the fade, so one region of tiles and the shown backdrops stay resident.
-            if (old != mounted) TextureResidency.Sweep(old, host.panel?.visualTree ?? host);
-            if (top.Music != null) GameApp.I.Audio.Music(top.Music);
-            top.OnShown();
+            GameScreen top;
+            while (true)
+            {
+                top = Current;
+                if (top == null) { Art.FocusScreenScope(0); TextureResidency.Sweep(old, host.panel?.visualTree); return; }
+                try
+                {
+                    // GG-T1206: what the mounted screen loads belongs to its own Screen token, or to no token at all (the
+                    // battle's stays Stage), never to a screen it covers.
+                    if (!top.HoldsScreenArt) Art.FocusScreenScope(0);
+                    else if (top.ArtToken == 0) top.ArtToken = Art.OpenScreenScope();
+                    else Art.FocusScreenScope(top.ArtToken);
+                    host.Add(mounted = top.Mount());
+                    // GG-T2104: the replaced screen's heavy textures (backdrops, a region's map tiles) that nothing live
+                    // still draws are unloaded now, behind the fade, so one region of tiles and the shown backdrops stay resident.
+                    if (old != mounted) TextureResidency.Sweep(old, host.panel?.visualTree ?? host);
+                    if (top.Music != null) GameApp.I.Audio.Music(top.Music);
+                    top.OnShown();
+                    break;
+                }
+                catch (Exception e) { Debug.LogException(e); }
+                // GG-T2575: a screen that fails to build or show leaves the stack and the one under it shows instead; one
+                // that was alone gives way to the title screen, so the app is never left on a dead page.
+                host.Clear();
+                mounted = null;
+                stack.Pop();
+                try { Leave(top); } catch (Exception e) { Debug.LogException(e); }
+                if (stack.Count == 0 && !(top is TitleScreen)) stack.Push(new TitleScreen());
+            }
             Changed?.Invoke(top);
         }
     }
