@@ -10,12 +10,14 @@ namespace Convergence.Meta
     {
         /// <summary>GG-T1790: travel replaced expeditions. A save loaded mid-expedition is on the road with the orbs it
         /// carried, as <see cref="BattleConfig.ManaPointsPerOrb"/> points each (GG-T1927; wounds stay as saved); the legacy
-        /// <see cref="SaveData.Expedition"/> is then cleared. Any version.</summary>
+        /// <see cref="SaveData.Expedition"/> is then cleared. Any version. The orbs add to whatever mana the road already
+        /// carries: every build that moved an expedition's orbs onto the road also cleared the expedition, so the two never
+        /// hold the same orbs, and a save holding both keeps both (GG-T2572).</summary>
         public static void DrainExpedition(SaveData s)
         {
             if (s.Expedition == null) return;
             s.World ??= new WorldSave();
-            s.World.CarriedMana = Math.Max(0, s.Expedition.CarriedOrbs) * BattleConfig.ManaPointsPerOrb;
+            s.World.CarriedMana = Math.Max(0, s.World.CarriedMana) + Math.Max(0, s.Expedition.CarriedOrbs) * BattleConfig.ManaPointsPerOrb;
             s.World.Camped = false;
             s.Expedition = null;
         }
@@ -127,6 +129,10 @@ namespace Convergence.Meta
             if (s.Version > SaveData.CurrentVersion) throw new SaveTooNewException(s.Version);
             // GG-T52's gear gate shipped while saves were v4: only a save that old can hold gear its hero was never gated on.
             bool beforeGearGate = s.Version <= GearGateShippedAtVersion;
+            // Any version: a null roster entry (a hand-edited or damaged save) is dropped, as DropRetiredHeroes does, so no
+            // step below can throw on it and send the slot to its backup (GG-T2572).
+            s.Roster ??= new List<HeroSave>();
+            s.Roster.RemoveAll(h => h == null);
             // v1 is the first shape.
             if (s.Version < 2)
             {
@@ -164,7 +170,11 @@ namespace Convergence.Meta
             s.SeenGear ??= new HashSet<string>();
             s.Rested ??= new RestedSave();
             s.Jobs ??= new List<PaywallJob>();
-            foreach (var h in s.Roster) while (h.Bar.Count < 5) h.Bar.Add(null);
+            foreach (var h in s.Roster)
+            {
+                h.Bar ??= new List<string>();
+                while (h.Bar.Count < 5) h.Bar.Add(null);
+            }
             // GG-T290: the Scan ability was retired (the Bestiary now learns from defeats), so it leaves every
             // hero's known list and ability bar. Idempotent.
             foreach (var h in s.Roster)
@@ -362,7 +372,7 @@ namespace Convergence.Meta
             // ManaPointsPerOrb points each.
             if (s.Version < 29)
             {
-                s.World.CarriedMana = Math.Max(0, s.World.CarriedOrbs ?? 0) * BattleConfig.ManaPointsPerOrb;
+                s.World.CarriedMana = Math.Max(0, s.World.CarriedMana) + Math.Max(0, s.World.CarriedOrbs ?? 0) * BattleConfig.ManaPointsPerOrb;
                 s.Version = 29;
             }
             s.World.CarriedOrbs = null;
@@ -436,7 +446,7 @@ namespace Convergence.Meta
                 {
                     if (h == null) continue;
                     GrandfatherGearProficiency(c, h, h.WeaponId);
-                    foreach (var piece in h.Armor.Values) GrandfatherGearProficiency(c, h, piece.ItemId);
+                    foreach (var piece in h.Armor.Values) GrandfatherGearProficiency(c, h, piece?.ItemId);
                 }
             return s;
         }
