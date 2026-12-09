@@ -241,20 +241,42 @@ namespace Convergence.Meta
             return item == null ? new List<ItemCount>() : SalvageYield(c, item, PeekWorstDurability(s, item));
         }
 
+        /// <summary>GG-T2583: which bag copy salvage eats: the most-worn plain tracked copy, else a factory-fresh one,
+        /// else the most-worn Masterwork, and an enchanted copy only when nothing else is left (the same "best kept
+        /// last" rule as selling and <see cref="SaveData.AddItem"/>). Returns the <see cref="SaveData.Worn"/> index,
+        /// or -1 for a fresh copy.</summary>
+        private static int WorstCopy(SaveData s, ItemDef item)
+        {
+            if (!s.Worn.TryGetValue(item.Id, out var worn) || worn.Count == 0) return -1;
+            int Pick(System.Func<WornGear, bool> ok)
+            {
+                int idx = -1;
+                for (int i = 0; i < worn.Count; i++)
+                    if (ok(worn[i]) && (idx < 0 || worn[i].Durability < worn[idx].Durability)) idx = i;
+                return idx;
+            }
+            int plain = Pick(w => w.Enchant == null && w.Mastery <= 1f);
+            if (plain >= 0) return plain;
+            if (s.Count(item.Id) > worn.Count) return -1;
+            int master = Pick(w => w.Enchant == null);
+            return master >= 0 ? master : Pick(w => true);
+        }
+
         private static int PeekWorstDurability(SaveData s, ItemDef item)
         {
             if (item.Durability <= 0) return item.Durability;
-            return s.Worn.TryGetValue(item.Id, out var worn) && worn.Count > 0 ? worn.Min(w => w.Durability) : item.Durability;
+            int i = WorstCopy(s, item);
+            return i < 0 ? item.Durability : s.Worn[item.Id][i].Durability;
         }
 
-        /// <summary>Removes and returns the durability of the bag's single worst tracked copy, or the full
-        /// durability if every copy is factory-fresh (so salvaging always eats the junkiest piece first).</summary>
+        /// <summary>Removes and returns the durability of the copy <see cref="WorstCopy"/> picks (full durability
+        /// for a fresh copy, whose removal is left to the caller's <c>AddItem(-1)</c>).</summary>
         private static int TakeWorstDurability(SaveData s, ItemDef item)
         {
             if (item.Durability <= 0) return item.Durability;
-            if (!s.Worn.TryGetValue(item.Id, out var worn) || worn.Count == 0) return item.Durability;
-            int idx = 0;
-            for (int i = 1; i < worn.Count; i++) if (worn[i].Durability < worn[idx].Durability) idx = i;
+            int idx = WorstCopy(s, item);
+            if (idx < 0) return item.Durability;
+            var worn = s.Worn[item.Id];
             int dur = worn[idx].Durability;
             worn.RemoveAt(idx);
             if (worn.Count == 0) s.Worn.Remove(item.Id);
