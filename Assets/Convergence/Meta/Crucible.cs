@@ -222,10 +222,10 @@ namespace Convergence.Meta
             // GG-T945 (§2.13.1): records are kept per turn mode, since wave counts across modes aren't comparable.
             var mode = TurnRules.RecordMode(battle);
             rep.CrucibleMode = mode;
-            int bestBefore = s.Crucible.BestFor(mode);
+            int bestBefore = s.Crucible.BestAny(); // GG-T2589: tickets count every mode's record, so none pays twice
             rep.CrucibleNewBest = s.Crucible.Record(mode, rep.CrucibleWaves, rep.Gold);
             rep.CrucibleBest = s.Crucible.BestFor(mode);
-            rep.TicketsEarned += SummonTickets.AfterCrucibleBest(s, bestBefore, rep.CrucibleBest); // GG-T1607
+            rep.TicketsEarned += SummonTickets.AfterCrucibleBest(s, bestBefore, s.Crucible.BestAny()); // GG-T1607
             rep.CrucibleBestGold = s.Crucible.BestGoldFor(mode);
 
             rep.NewSlots = Progression.UnlockedSlots(s) - slotsBefore;

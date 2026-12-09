@@ -284,6 +284,23 @@ namespace Convergence.Tests
             Assert.That(s.Crucible.BestFor(TurnMode.UnmovedThisRound), Is.EqualTo(0), "a mode never run has no record");
         }
 
+        /// <summary>GG-T2589: a record set under the retired PartyWindow mode still counts for the Crucible's Summon
+        /// Tickets, so a Mode A run (GG-T2445) pays only for waves past it, never again from 0.</summary>
+        [Test]
+        public void Crucible_tickets_count_a_retired_modes_record()
+        {
+            var s = Progression.NewGame(Real, "Cru");
+            s.Crucible.Record(TurnMode.PartyWindow, 20, 0);
+            int before = s.Crucible.BestAny();
+            Assert.That(s.Crucible.Record(TurnMode.AnyHeroEveryTurn, 10, 0), Is.True, "Mode A's own record");
+            Assert.That(s.Crucible.BestFor(TurnMode.AnyHeroEveryTurn), Is.EqualTo(10));
+            Assert.That(s.Crucible.BestAny(), Is.EqualTo(20));
+            Assert.That(SummonTickets.AfterCrucibleBest(s, before, s.Crucible.BestAny()), Is.EqualTo(0), "waves 5..10 were paid under PartyWindow");
+            before = s.Crucible.BestAny();
+            s.Crucible.Record(TurnMode.AnyHeroEveryTurn, 25, 0);
+            Assert.That(SummonTickets.AfterCrucibleBest(s, before, s.Crucible.BestAny()), Is.EqualTo(1), "only the 25-wave milestone is new");
+        }
+
         /// <summary>GG-T945: the per-mode records survive the save JSON, keyed by mode name, and a save without them (every
         /// save before GG-T945) loads and reads its record unchanged.</summary>
         [Test]

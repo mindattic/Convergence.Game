@@ -50,6 +50,16 @@ namespace Convergence.Meta
         public int BestFor(TurnMode mode) =>
             mode == TurnMode.PartyWindow ? Best : ByMode != null && ByMode.TryGetValue(mode, out var r) ? r.Best : 0;
 
+        /// <summary>GG-T2589: the best waves survived in any mode. Summon Tickets for a Crucible best are paid against
+        /// this, so a record set under a retired mode (GG-T2445) is never paid a second time from 0 in Mode A. A method,
+        /// not a property, so the save JSON never carries it.</summary>
+        public int BestAny()
+        {
+            int best = Best;
+            if (ByMode != null) foreach (var r in ByMode.Values) if (r != null && r.Best > best) best = r.Best;
+            return best;
+        }
+
         /// <summary>The richest haul of <paramref name="mode"/>'s runs (0 before the first).</summary>
         public int BestGoldFor(TurnMode mode) =>
             mode == TurnMode.PartyWindow ? BestGold : ByMode != null && ByMode.TryGetValue(mode, out var r) ? r.BestGold : 0;
