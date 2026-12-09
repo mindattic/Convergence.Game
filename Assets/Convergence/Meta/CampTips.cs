@@ -44,6 +44,10 @@ namespace Convergence.Meta
             new CampTip { Station = "enchantress", Title = "The Enchantress",
                 Text = "Bind a rune into a piece of worn armor to give its wearer a lasting passive. Pick a piece and an enchant, then Enchant.",
                 Target = ArmorEnchanting.PieceRowPrefix },
+            // GG-T2458: the Weapons tab, once, after the first armor enchant (CampTips.EnchantWeaponsTipStation).
+            new CampTip { Station = EnchantWeaponsTipStation, Title = "Weapon Enchants",
+                Text = "A weapon enchant remakes a weapon in an element such as Flame or Frost, so its hits strike with it. Stronger enchants open as the Alchemist's rank rises.",
+                Target = RecipeRowPrefix },
             new CampTip { Station = "abilities", Title = "Training",
                 Text = "Learn new skills and spells here, then set them on a hero's bar so they can use them in battle.",
                 Target = null },
@@ -84,6 +88,8 @@ namespace Convergence.Meta
             if (tip.Station == Forging.TipStation) return ResolveForge(c, s, tip);
             if (tip.Station == Forging.ArmorTipStation) return ResolveArmor(c, s, tip);
             if (tip.Station == "enchantress") return ResolveEnchantress(c, s, tip);
+            // GG-T2458: the weapons tip waits until the first armor enchant is behind the player.
+            if (tip.Station == EnchantWeaponsTipStation) return ArmorEnchanting.FirstDone(s) ? tip : null;
             if (tip.Station == Training.TipStation) return ResolveTraining(c, s, tip);
             if (tip.Station != "blacksmith") return tip;
             var worn = Repair.MostWorn(c, s);
@@ -225,6 +231,8 @@ namespace Convergence.Meta
 
         /// <summary>Recipe stations' Brew/Craft button and recipe-row name prefix.</summary>
         public const string CraftButton = "craft", RecipeRowPrefix = "recipe-";
+        /// <summary>GG-T2458: the Enchant screen's Weapons tab tip station.</summary>
+        public const string EnchantWeaponsTipStation = "enchantress-weapons";
 
         public static void MarkSeen(SaveData s, string station) { if (s != null && station != null) s.SeenCampTips.Add(station); }
 

@@ -173,6 +173,37 @@ namespace Convergence.Tests
             finally { Features.Enchanter = was; }
         }
 
+        /// <summary>GG-T2458: the Weapons tab tip resolves only after the first armor enchant, and only once.</summary>
+        [Test]
+        public void The_weapon_enchant_tip_waits_for_the_first_enchant_and_shows_once()
+        {
+            var c = TestKit.Real;
+            var s = Progression.NewGame(c, "T");
+            var tip = CampTips.Pending(s, CampTips.EnchantWeaponsTipStation);
+            Assert.That(tip, Is.Not.Null);
+            Assert.That(CampTips.Resolve(c, s, tip), Is.Null, "not before the first armor enchant");
+            s.Flags.Add(ArmorEnchanting.FirstEnchantFlag);
+            var ready = CampTips.Resolve(c, s, tip);
+            Assert.That(ready, Is.Not.Null);
+            Assert.That(ready.Target, Is.EqualTo(CampTips.RecipeRowPrefix));
+            CampTips.MarkSeen(s, CampTips.EnchantWeaponsTipStation);
+            Assert.That(CampTips.Pending(s, CampTips.EnchantWeaponsTipStation), Is.Null, "shown once");
+        }
+
+        /// <summary>GG-T2458: with the Enchanter on, her armor tip still walks the first enchant (it points at a piece or
+        /// an enchant, never the weapons tip's recipe rows).</summary>
+        [Test]
+        public void The_enchantress_armor_tip_still_walks_the_first_enchant()
+        {
+            Assert.That(Features.Enchanter, Is.True);
+            var c = TestKit.Real;
+            var s = Progression.NewGame(c, "T");
+            var tip = CampTips.Resolve(c, s, CampTips.Pending(s, "enchantress"));
+            Assert.That(tip, Is.Not.Null);
+            Assert.That(tip.Station, Is.EqualTo("enchantress"));
+            Assert.That(tip.Target, Is.Not.EqualTo(CampTips.RecipeRowPrefix));
+        }
+
         [Test]
         public void Every_tip_has_one_station_a_title_and_a_sentence()
         {

@@ -5021,6 +5021,8 @@ The armor-set recipes (GG-T182's twenty named sets, `armorsets.json`) **open at 
 
 ### 25.0.8 Onboarding step 6: enchant armor for passives (GG-T179)
 
+**Amended 2026-12-09 (GG-T2458): the walk on today's screens.** Camp row **Enchantress** opens her vendor page (`EnchantressPage`, no tip of its own, like the Blacksmith's and Alchemist's pages, whose guided steps also wait on their station screens); its **Enchant** row opens `EnchantressScreen`, whose Armor tab preselects the piece and enchant `ArmorEnchanting.First` picks while the `enchantress` tip rings Enchant; the free first rune sets `onboard:first-enchant`.
+
 Alongside the six weapon-only elemental enchants (`enchants.json`, which turn a weapon into its "(Element)" variant), the Enchantress binds **armor enchants** (`armorenchants.json`, `ArmorEnchantDef`: `Id`, `Name`, `Passive`, `Inputs`, `Gold`, `Tier`) into a worn armor piece (Head/Torso/Legs/Gloves/Boots). Each grants a real `Passive` ability (abilities.json) to the wearer in battle while the piece is intact:
 
 | Enchant | Passive | Effect | Tier | Cost |
@@ -5226,6 +5228,8 @@ meaningful but optional share for facilities and summons. A piece repaired over 
 ### 25.3.4 Enchantress (GG-T119)
 
 **Amended 2026-12, GG-T2285 (GG-T2457): back on.** `Features.Enchanter` is true again: her Camp row, the Enchanter's Wagon (Caravan) and the onboarding enchant step (§25.0.8: first armor, then first enchant, then the first skill) return. Off, as GG-T436 shipped her for the first release, the row is hidden, the Wagon isn't sold and Training follows the first armor. Gems stay parked (docs/plans/enchanting-and-gems.md).
+
+**Amended 2026-12-09 (GG-T2458): the Weapons tab tip.** The first time the Weapons tab opens after the first armor enchant, a one-time camp tip (`enchantress-weapons`, "Weapon Enchants") points at the weapon-enchant recipes: an enchant remakes a weapon in an element so its hits strike with it, and stronger enchants open with the Alchemist's rank. Before the first enchant it waits (unseen); like every camp tip it is skipped for bot saves and replays from How to play.
 
 `EnchantressScreen` (hub row **Enchantress**, once she joins, §25.0.1): the Enchant recipes that used to be the Alchemist's second tab, with the same recipe list and detail. She has no recipe ladder of her own to climb (a ladder that only enchanting fed could never leave Apprentice), so her recipes still unlock with the **Alchemist's** station level (§24.6.1) and enchant crafts still feed it; her header reads "Unlocks with the Alchemist: …". **Amended 2026-10-27 (GG-T179):** her station has two tabs — **Armor** (first; the armor enchants of §25.0.8) and **Weapons** (the elemental Enchant recipes above). **Amended 2026-11-17 (GG-T215):** every weapon enchant used to be Master tier and a flat 150 G regardless of the weapon (RELEASE_SCOPE watch-list: 600 recipes, no price spread, nothing enchantable before the Alchemist was maxed); each of the 600 (100 base weapons × 6 elements) is now tiered and priced off the base weapon's own `Rarity` — Common/Uncommon Apprentice at 60/90 G, Rare Journeyman at 130 G, Epic/Legendary Master at 180/250 G — so a starter weapon enchants from the first launch and price climbs with the weapon being enchanted, not just a flat tax.
 

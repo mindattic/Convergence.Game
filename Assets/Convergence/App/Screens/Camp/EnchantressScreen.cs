@@ -37,6 +37,9 @@ namespace Convergence.App
         protected override string Backdrop => "swamp";
         protected override string Subtitle => "Unlocks with the Alchemist: " + StationProgress.HeaderText(S, StationKind.Alchemist);
         protected override bool SubtitleInBody => true;
+        /// <summary>GG-T2458: the Armor tab keeps her first-enchant lesson; the Weapons tab has its own one-time tip, which
+        /// only resolves once the first armor enchant is done (<see cref="CampTips.Resolve"/>).</summary>
+        protected override string TipStation => tab == 1 ? CampTips.EnchantWeaponsTipStation : Id;
 
         protected override void BuildBody(VisualElement body)
         {
