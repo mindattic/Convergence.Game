@@ -124,11 +124,18 @@ namespace Convergence.App
             return DialogueScreen.HasPortrait(id) ? id : null;
         }
 
-        /// <summary>Opens the giver's conversation: an NPC's Talk topic, else the Talk list (the party has no one voice).</summary>
+        /// <summary>Opens the giver's conversation: for a quest still to take, the NPC's offer of it (GG-T2592), else the
+        /// NPC's Talk topic, else the Talk list (the party has no one voice).</summary>
         private void Talk(QuestDef q)
         {
             var id = GiverId(q);
-            var topic = System.Array.IndexOf(DialogueDef.Npcs, id) >= 0 ? DialogueRunner.TalkTopic(C, S, ContentLoader.NpcFlagPrefix + id) : null;
+            DialogueDef topic = null;
+            if (System.Array.IndexOf(DialogueDef.Npcs, id) >= 0)
+            {
+                string partner = ContentLoader.NpcFlagPrefix + id;
+                if (Quests.State(C, S, q) == QuestState.Available) topic = DialogueRunner.QuestOffer(C, S, partner, q.Id);
+                topic ??= DialogueRunner.TalkTopic(C, S, partner);
+            }
             App.Router.Push(topic != null ? new DialogueScreen(topic, (string)null, (GameScreen)null) : (GameScreen)new TalkScreen());
         }
 

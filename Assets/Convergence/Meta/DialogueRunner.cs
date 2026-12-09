@@ -577,6 +577,25 @@ namespace Convergence.Meta
             return options.Select(x => x.d).FirstOrDefault();
         }
 
+        /// <summary>GG-T2592: the Talk conversation with <paramref name="partner"/> that offers (StartQuest) the quest
+        /// <paramref name="questId"/>, or null: written for that partner, its conditions holding and its tokens bindable, a
+        /// Once one not yet seen; unseen before seen, file order otherwise. The journal's Talk on a quest still to take opens
+        /// this rather than <see cref="TalkTopic"/>, which may pick the giver's small talk instead.</summary>
+        public static DialogueDef QuestOffer(ContentDb c, SaveData s, string partner, string questId)
+        {
+            if (partner == null || questId == null) return null;
+            return c.DialogueOrder.Where(d => d.Trigger?.Kind == DialogueTriggerKind.Talk
+                    && string.Equals(d.Trigger.Id, partner, StringComparison.OrdinalIgnoreCase)
+                    && d.AllEffects().Any(e => e?.Type == DialogueEffectType.StartQuest && string.Equals(e.Id, questId, StringComparison.OrdinalIgnoreCase))
+                    && !(d.Once && s.SeenDialogues.Contains(d.Id))
+                    && All(c, s, d.Conditions)
+                    && CanBind(s, d))
+                .Select((d, i) => (d, i))
+                .OrderBy(x => s.SeenDialogues.Contains(x.d.Id) ? 1 : 0)
+                .ThenBy(x => x.i)
+                .Select(x => x.d).FirstOrDefault();
+        }
+
         /// <summary>GG-T1298 (§27.1): the bond scenes Camp's Talk row offers, in file order: each unseen Trust scene whose hero
         /// is in the party and each unseen Cohesion scene whose pair both are, its conditions holding ("$with" is the trigger
         /// Id) and its tokens bindable. A scene is <see cref="BondScene.Unlocked"/> once the hero's Trust tier (the pair's

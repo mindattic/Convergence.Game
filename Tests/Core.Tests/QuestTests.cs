@@ -227,6 +227,21 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void The_journals_talk_on_a_quest_still_to_take_opens_the_givers_offer_of_it()
+        {
+            // GG-T2592: TalkTopic may pick the Innkeeper's small talk; QuestOffer finds the conversation that offers the quest.
+            var s = NewSave();
+            s.ClearedStages.Add("greenvalley-01");
+            s.ClearedStages.Add("greenvalley-02");
+            CampNpcs.JoinAll(s);
+            Assert.That(Quests.State(Real, s, Real.TryQuest("q_moor_slimes")), Is.EqualTo(QuestState.Available));
+            var offer = DialogueRunner.QuestOffer(Real, s, "npc:innkeeper", "q_moor_slimes");
+            Assert.That(offer?.Id, Is.EqualTo("quest_offer_moor_slimes"));
+            Assert.That(DialogueRunner.QuestOffer(Real, s, "npc:innkeeper", "q_moor_harpies"), Is.Null, "the next step isn't offered yet");
+            Assert.That(DialogueRunner.QuestOffer(Real, s, "npc:blacksmith", "q_moor_slimes"), Is.Null, "only the giver offers it");
+        }
+
+        [Test]
         public void Recruit_level_and_skill_objectives_read_the_roster_live()
         {
             var s = NewSave();
