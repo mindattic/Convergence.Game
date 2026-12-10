@@ -171,16 +171,18 @@ namespace Convergence.Tests
         public void Chapter_crawls_follow_the_outlines_region_boundaries()
         {
             var chapters = Real.Campaign.Chapters;
-            Assert.That(chapters.Select(c => c.Id), Is.EqualTo(new[] { "ch01", "ch02", "ch03", "ch04", "ch05", "ch06", "ch07", "ch08" }));
-            Assert.That(chapters.Select(c => c.Stage), Is.EqualTo(new[] { "greenvalley-03", "desert-03", "swamp-03", "still-03",
-                "cathedral-03", "bloom-03", "swamp-05", "cave-05" }), "GG-T1480: STORY_OUTLINE.md §2");
+            // GG-T2803: the 8-region campaign keeps 7 chapters (ch06 dropped), each on the last stage of a region, in
+            // campaign.json order; none on the Ending's stage (cathedral-03 closes cityruins, the finale itself).
+            Assert.That(chapters.Select(c => c.Id), Is.EqualTo(new[] { "ch05", "ch01", "ch02", "ch07", "ch08", "ch03", "ch04" }));
+            Assert.That(chapters.Select(c => c.Stage), Is.EqualTo(new[] { "greenvalley-10", "bloom-10", "lanternroad-10",
+                "swamp-05", "desert-05", "morrowsshadow-03", "cave-05" }), "GG-T2780: chapters at the 8 regions' boundaries");
             foreach (var ch in chapters)
             {
                 var region = Real.ThemeOf(ch.Stage);
                 Assert.That(region.Stages.Last(), Is.EqualTo(ch.Stage), ch.Id + " closes a region");
                 Assert.That(ch.Crawl, Is.Not.Null.And.Not.Empty);
             }
-            Assert.That(chapters.Single(c => c.Stage == Real.Campaign.Ending.Stage).Id, Is.EqualTo("ch05"), "the one chapter held past the credits");
+            Assert.That(chapters.Any(c => c.Stage == Real.Campaign.Ending.Stage), Is.False, "no chapter on the Ending's stage");
         }
 
         [Test]
