@@ -36,6 +36,8 @@ namespace Convergence.Meta
         public List<(string classId, int fromLevel, int toLevel)> LevelUps = new List<(string, int, int)>();
         /// <summary>GG-T2685 (§34.7): the heroes who took a true wound (knocked out at the battle's end).</summary>
         public List<string> TrueWounded = new List<string>();
+        /// <summary>GG-T2858: the clutch plays paid this battle (hero class, move), +<see cref="Formulas.ClutchPlaySkillPoints"/> SP each.</summary>
+        public List<(string classId, ClutchPlay play)> ClutchPlays = new List<(string, ClutchPlay)>();
         public bool FirstClear;
         public string UnlockedStage;
         public int NewSlots;

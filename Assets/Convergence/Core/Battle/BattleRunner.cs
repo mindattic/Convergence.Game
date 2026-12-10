@@ -32,9 +32,17 @@ namespace Convergence.Core.Battle
         private void Emit(BattleEvent e)
         {
             if (PreviewOnly) return;
-            if (e is BattleEndedEvent) CloseCombo(); // §1.2.8: the combo window closes with the battle
+            if (e is BattleEndedEvent) { CloseCombo(); ObserveClutchPlays(e); } // §1.2.8: the combo window closes with the battle
             ev.Add(e);
             if (!(e is ComboChangedEvent) && !(e is ComboEndedEvent)) ObserveCombo(e);
+            if (!(e is BattleEndedEvent) && !(e is ClutchPlayEvent)) ObserveClutchPlays(e);
+        }
+
+        /// <summary>GG-T2858: clutch plays, seen from the events themselves (a BattleEndedEvent's before it is added).</summary>
+        private ClutchPlayTracker clutchPlays;
+        private void ObserveClutchPlays(BattleEvent e)
+        {
+            foreach (var p in (clutchPlays ??= new ClutchPlayTracker(S)).Observe(e)) Emit(p);
         }
 
         private void Announce(string text, int unitId = -1) => Emit(new AnnounceEvent { Text = text, UnitId = unitId });

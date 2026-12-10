@@ -159,6 +159,9 @@ namespace Convergence.Core.Battle
         /// <summary>GG-T2686 (§34.7.1): hero class → true wounds taken from tagged enemy skills this battle (no knock-out);
         /// the meta layer adds them to the hero on commit, beside the knock-out wound.</summary>
         public Dictionary<string, int> TrueWounds = new Dictionary<string, int>();
+        /// <summary>GG-T2858: the clutch plays earned this battle (hero class, move), already capped at
+        /// <see cref="Convergence.Core.Rules.Formulas.ClutchPlaysPerBattle"/>; the meta layer pays each one's skill point.</summary>
+        public List<(string HeroClass, ClutchPlay Play)> ClutchPlays = new List<(string, ClutchPlay)>();
 
         private static Dictionary<string, List<string>> CloneListMap(Dictionary<string, List<string>> map)
         {
@@ -185,6 +188,7 @@ namespace Convergence.Core.Battle
                 ComboSupporterPoints = new Dictionary<string, int>(ComboSupporterPoints),
                 PairCredits = new Dictionary<string, int>(PairCredits),
                 TrueWounds = new Dictionary<string, int>(TrueWounds),
+                ClutchPlays = new List<(string, ClutchPlay)>(ClutchPlays),
                 Items = new Dictionary<string, int>(Items),
                 Kills = new Dictionary<string, int>(Kills),
                 Seen = new HashSet<string>(Seen),

@@ -451,6 +451,48 @@ namespace Convergence.Core.Battle
         public override string ToString() => $"Clutch {CasterId} ({Kind})";
     }
 
+    /// <summary>GG-T2858 (GG-T2829 b): a clutch play, the rare turn-saving move that pays its hero a skill point at battle end
+    /// (<see cref="Convergence.Core.Rules.Formulas.ClutchPlays"/> lists each with why). Distinct from the LCK
+    /// <see cref="ClutchKind"/> Clutch!, which pays mana in the moment. Append only: replays store the name, saves never.</summary>
+    public enum ClutchPlay
+    {
+        /// <summary>A hero lands the killing blow while another hero stands below <see cref="Convergence.Core.Rules.Formulas.ClutchPlayRescueHpFraction"/> of max HP.</summary>
+        Rescue,
+        /// <summary>The battle is won with exactly one hero of a party of two or more still standing.</summary>
+        LoneVictor,
+        /// <summary>A hero's critical hit kills the last foe and wins the battle.</summary>
+        CritFinale,
+        /// <summary>A blow that would take a hero from full HP to zero is blocked (a Substitution decoy or a Resolve save).</summary>
+        Brink,
+    }
+
+    /// <summary>GG-T2858: each <see cref="ClutchPlay"/>'s stable id and its glossary entry (<c>clutch_play_&lt;id&gt;</c>,
+    /// words from Prose).</summary>
+    public static class ClutchPlays
+    {
+        public static string Id(ClutchPlay p)
+        {
+            switch (p)
+            {
+                case ClutchPlay.Rescue: return "rescue";
+                case ClutchPlay.LoneVictor: return "lone_victor";
+                case ClutchPlay.CritFinale: return "crit_finale";
+                case ClutchPlay.Brink: return "brink";
+                default: return p.ToString().ToLowerInvariant();
+            }
+        }
+
+        public static string GlossaryId(ClutchPlay p) => "clutch_play_" + Id(p);
+    }
+
+    /// <summary>GG-T2858: <see cref="UnitId"/>'s clutch play was recorded (within the per-battle cap); the meta layer pays its
+    /// <see cref="SkillPoints"/> at commit. Playback toasts "Clutch play! +1 SP" with a tap-tip naming the move.</summary>
+    public sealed class ClutchPlayEvent : BattleEvent
+    {
+        public int UnitId; public ClutchPlay Play; public int SkillPoints;
+        public override string ToString() => $"ClutchPlay {UnitId} {Play} +{SkillPoints}SP";
+    }
+
     public sealed class AbilityResolvedEvent : BattleEvent
     {
         public int CasterId; public string AbilityId; public Coord Anchor; public List<int> Targets = new List<int>();

@@ -364,6 +364,25 @@ namespace Convergence.Core.Rules
             return total;
         }
 
+        /// <summary>GG-T2858 (GG-T2829 b): skill points one clutch play pays its hero at battle end. One, against a level L
+        /// paying L and a passive node costing 4: a felt bonus that never out-earns levelling.</summary>
+        public const int ClutchPlaySkillPoints = 1;
+        /// <summary>GG-T2858: clutch plays paid per battle, and each move at most once. Three of the four moves can land in one
+        /// heroic battle (3 SP, most of a passive node); the cap keeps a long multi-wave stage from becoming an SP farm.</summary>
+        public const int ClutchPlaysPerBattle = 3;
+        /// <summary>GG-T2858: an ally below this share of max HP is "about to fall" for <see cref="ClutchPlay.Rescue"/>.</summary>
+        public const float ClutchPlayRescueHpFraction = 0.10f;
+
+        /// <summary>GG-T2858: the clutch plays and why each pays a skill point (detected by ClutchPlayTracker from the battle's
+        /// own events, recorded in BattleResults.ClutchPlays, paid by Meta's BattleFactory.Commit).</summary>
+        public static readonly IReadOnlyList<(ClutchPlay Play, string Why)> ClutchPlays = new[]
+        {
+            (ClutchPlay.Rescue, "a finishing blow while an ally is under 10% HP: the turn that pulls a teammate back from the edge"),
+            (ClutchPlay.LoneVictor, "winning with one hero standing from a party of two or more: the battle carried on one pair of shoulders"),
+            (ClutchPlay.CritFinale, "a critical hit that kills the last foe: the luck and the timing both landed when it mattered most"),
+            (ClutchPlay.Brink, "blocking a blow that would take a hero from full HP to zero (Substitution or Resolve): survival that no healer bought"),
+        };
+
         /// <summary>Stat points earned per level past 1 (GG-T591, from GG-T168): a free point the player puts into any of the
         /// 8 stats. Its own pool, apart from skill points (BIBLE §15.1 GG-T591 amendment); no milestone bonus.</summary>
         public const int StatPointsPerLevel = 1;

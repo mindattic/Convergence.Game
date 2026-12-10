@@ -100,6 +100,19 @@ namespace Convergence.Meta
             return setup;
         }
 
+        /// <summary>GG-T2858 (GG-T2829 b): pays each recorded clutch play's skill point to the hero who made it (the battle core
+        /// already capped them at <see cref="Formulas.ClutchPlaysPerBattle"/>) and lists them on the report.</summary>
+        public static void PayClutchPlays(SaveData s, BattleState battle, BattleReport rep)
+        {
+            foreach (var (heroClass, play) in battle.Results.ClutchPlays)
+            {
+                var h = s.Hero(heroClass);
+                if (h == null) continue;
+                h.SkillPoints += Formulas.ClutchPlaySkillPoints;
+                rep.ClutchPlays.Add((heroClass, play));
+            }
+        }
+
         /// <summary>Commits a finished battle into the save (XP, gold, loot, wounds, durability, kills, bestiary, unlocks).</summary>
         public static BattleReport Commit(ContentDb c, SaveData s, BattleState battle)
         {
@@ -146,6 +159,8 @@ namespace Convergence.Meta
             // GG-T2685 (§34.7, §34.4.3): every hero down at the end takes a true wound, a wipe's included; before the HP lines
             // below so the retreat floor reads the lowered max. A scripted withdrawal costs nothing.
             if (!rep.Withdrawn) rep.TrueWounded = TrueWoundRules.AfterBattle(s, battle);
+            PayClutchPlays(s, battle, rep); // GG-T2858: whatever the outcome; the in-battle toast already promised it
+
 
             if (rep.Victory)
             {
