@@ -32,16 +32,16 @@ namespace Convergence.App.Dev
             {
                 ["abilities"] = (screen, path) => screen is BattleScreen b && b.OpenAbilitiesAt(path),
                 ["info"] = (screen, _) => screen is BattleScreen b && b.OpenExamine(),
-                // GG-T2612: "scroll:0.8" scrolls a region list (GG-T2843: or road) to that share of its range (shots of the scroll-driven road).
+                // GG-T2612: "scroll:0.8" scrolls a region road (GG-T2843) to that share of its range (shots of the scroll-driven road).
                 ["scroll"] = (screen, path) => path.Count > 0
                     && float.TryParse(path[0], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var share)
-                    && (screen is RegionScreen r ? r.ScrollToShare(share) : screen is RegionTravelScreen t && t.ScrollToShare(share)),
-                // GG-T2734: "rename:<text>" shows <text> as the opened region entry's name (a long one, for marquee shots);
-                // GG-T2843: on the road, the open major's bar.
+                    && screen is RegionTravelScreen t && t.ScrollToShare(share),
+                // GG-T2734: "rename:<text>" shows <text> as the road's open major bar name (a long one, for marquee shots; GG-T2843).
                 ["rename"] = (screen, path) => path.Count > 0
-                    && (screen is RegionScreen r ? r.RenameEntry(string.Join("/", path)) : screen is RegionTravelScreen t && t.RenameMajor(string.Join("/", path))),
-                // GG-T2747: "camp" taps a region list's "Make camp" row (a kit spent, the party rested, home to the camped hub).
-                ["camp"] = (screen, _) => screen is RegionScreen r && r.DevMakeCamp(),
+                    && screen is RegionTravelScreen t && t.RenameMajor(string.Join("/", path)),
+                // GG-T2747: "camp" makes camp where the party stands on the road (a kit spent, the party rested, home to the camped
+                // hub); GG-T2845: the road's bar-sheet Make camp path.
+                ["camp"] = (screen, _) => screen is RegionTravelScreen t && t.DevMakeCamp(),
                 // GG-T2758: "win" ends the battle as a victory (DevWin) once its intro has played; "win:trust" first fills the
                 // wanderer's trust gauge, so a held request (ScenarioDef.Requests) hands its item over on the results screen.
                 // GG-T2762: "callout" pins the wanderer's arrival line (a request hero's ask) once the intro has played.

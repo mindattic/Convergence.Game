@@ -5,7 +5,7 @@ using UnityEngine.UIElements;
 
 namespace Convergence.App
 {
-    /// <summary>GG-T2844: a revealed major bar's sheet, carrying what <see cref="RegionScreen"/>'s row showed. A battle: its
+    /// <summary>GG-T2844: a revealed major bar's sheet, carrying what the old region list's row showed. A battle: its
     /// level and waves (or Replay once cleared), its farmable drops (<see cref="RegionScreen.StageDrops"/>), any open request
     /// tied to it, and Enter (<see cref="StageConfirmScreen"/>) once reached. A settlement: Arrive the first time, Rest after
     /// (<see cref="RegionScreen.Rested(Result, System.Func{GameScreen})"/>). A camp placed at the bar: Rest there free; standing
@@ -95,6 +95,24 @@ namespace Convergence.App
                     : "Arrive at the settlement: the party rests to full and it becomes this region's checkpoint."), true);
             }
             CampButton(m, reached, here, region, foot);
+        }
+
+        /// <summary>GG-T2747/GG-T2845 (scenario <c>open: "camp"</c>, shots only): the bar sheet's Make camp, taken where the
+        /// party stands (<see cref="Checkpoints.StandingOn"/>): a Camp Kit spent, the party rested, home to the camped hub.
+        /// False until the road is built, or when there is no kit or that spot can't take a camp (a settlement, a camp
+        /// already there).</summary>
+        public bool DevMakeCamp()
+        {
+            var region = Region;
+            if (scroll == null || region == null || CampKits.Count(S) <= 0) return false;
+            int index = Checkpoints.StandingOn(C, S, region);
+            if (index < 0 || index >= region.Entries.Count) return false;
+            var at = region.Entries[index];
+            if (at == null || at.Kind == EntryKind.Settlement || Checkpoints.HasCamp(S, region.Id, Progression.EntryKey(at))) return false;
+            string rid = region.Id, key = Progression.EntryKey(at);
+            CloseBarSheet();
+            RegionScreen.Rested(Checkpoints.MakeCamp(C, S, rid, index), () => new RegionTravelScreen(rid, key));
+            return true;
         }
 
         /// <summary>The bar's camp control: Rest at a camp placed there (free), or Make camp on a passed battle the party stands

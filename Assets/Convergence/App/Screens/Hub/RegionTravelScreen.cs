@@ -15,7 +15,7 @@ namespace Convergence.App
     /// <see cref="RoadDot.Bend"/>: visited dots in the accent colour, the party's spot pinned and scrolled to the middle.
     /// Every bar, dot, icon and badge explains itself on tap or long-press. Tapping a dot opens its sheet (GG-T2821,
     /// RegionTravelScreen.Dots.cs); tapping a revealed bar opens its sheet (GG-T2844, RegionTravelScreen.Bars.cs) with
-    /// <see cref="RegionScreen"/>'s row info and actions: a reached battle enters <see cref="StageConfirmScreen"/>, a
+    /// the old region list's row info and actions (that list retired, GG-T2845): a reached battle enters <see cref="StageConfirmScreen"/>, a
     /// settlement arrives or rests. Back goes to the region before this one, when there is one.
     /// </summary>
     public sealed partial class RegionTravelScreen : HubPage
@@ -27,7 +27,7 @@ namespace Convergence.App
         public RegionTravelScreen(string regionId, string focusKey = null) { this.regionId = regionId; this.focusKey = focusKey; }
 
         /// <summary>GG-T2843: the Journey tab's page, so "region" (harness, scenarios, tap-tip audit) names it; the old
-        /// list is "region-list".</summary>
+        /// list ("region-list") is retired (GG-T2845).</summary>
         public override string Id => "region";
         protected override string Title => Region?.Name ?? "Journey";
         protected override string Backdrop => Region?.Id ?? HubScreen.ThemeFor(C, S);
@@ -35,7 +35,7 @@ namespace Convergence.App
         private ThemeDef Region => Progression.Region(C, regionId);
 
         /// <summary>GG-T2843: where a battle's results return to: its region's road scrolled to the stage's bar. Null when no
-        /// region lists the stage. <paramref name="advance"/> (a win) is kept for the callers of <see cref="RegionScreen.After"/>:
+        /// region lists the stage. <paramref name="advance"/> (a win) is kept for the callers of <see cref="RegionScreen.After"/>, which forwards here:
         /// the road itself shows the way on past a won bar.</summary>
         public static System.Func<GameScreen> After(ContentDb c, string stageId, bool advance)
         {
@@ -76,7 +76,7 @@ namespace Convergence.App
             return false;
         }
 
-        /// <summary>Road plates scrolled with the road (as <see cref="RegionScreen"/>); the region's painted backdrop without them.</summary>
+        /// <summary>Road plates scrolled with the road (as the old region list did); the region's painted backdrop without them.</summary>
         protected override void PaintBackdrop(VisualElement bg)
         {
             road = ScrollingBackdrop.ShowScrolled(bg, Backdrop);
@@ -181,7 +181,7 @@ namespace Convergence.App
             return bar;
         }
 
-        /// <summary>GG-T2843: a reached bar's action, as <see cref="RegionScreen"/>'s rows: a battle to its confirm page, a
+        /// <summary>GG-T2843: a reached bar's action, as the old region list's rows were: a battle to its confirm page, a
         /// settlement arrived at the first time (<see cref="Checkpoints.Arrive"/>), rested at after (<see cref="Checkpoints.Rest"/>).
         /// Null otherwise (GG-T2844: the bar sheet then shows no action).</summary>
         private System.Action BarTap(RoadMajor m, bool reached)

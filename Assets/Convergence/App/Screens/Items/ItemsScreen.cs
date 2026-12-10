@@ -142,7 +142,7 @@ namespace Convergence.App
                     // From a region page's own drop icon the road re-opens at the entry instead of stacking a second one
                     // (GG-T2843: the road, RegionTravelScreen, scrolled to the stage's bar).
                     var top = app.Router.Stack.FirstOrDefault();
-                    if (top is RegionScreen || top is RegionTravelScreen) app.Router.Replace(new RegionTravelScreen(rid, focus));
+                    if (top is RegionTravelScreen) app.Router.Replace(new RegionTravelScreen(rid, focus));
                     else app.Router.Push(new RegionTravelScreen(rid, focus));
                 }, w);
                 row.name = "farm-" + st.Id;
