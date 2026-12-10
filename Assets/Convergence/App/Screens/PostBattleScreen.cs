@@ -189,7 +189,7 @@ namespace Convergence.App
             // its end lands on the region list scrolled past it; else it fights the next stage as above.
             var nextBeat = !ending && report.Victory ? RegionScreen.NextBeat(c, App.Save, stageId) : null;
             string nextId = !ending && report.Victory && nextBeat == null ? RegionScreen.NextStageEntry(c, App.Save, stageId) ?? NextBattle(c, stageId) : null;
-            var home = RegionTravelScreen.After(c, stageId, report.Victory); // GG-T2843: the road, at the stage's bar
+            var home = RegionTravelScreen.After(c, stageId, report); // GG-T2843: the road, at the stage's bar; GG-T2821: a road fight settles and returns to its dot
             bool toCamp = onRoad && !ending;
             bool canRetry = !report.Victory && c.TryStage(stageId) != null; // a pruned generated stage can't be retried
             onContinue = () =>

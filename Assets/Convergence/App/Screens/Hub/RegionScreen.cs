@@ -392,7 +392,8 @@ namespace Convergence.App
         /// comes back scrolled to the entry after it (GG-T2609). A Cutscene (no content yet) or a beat whose content is gone stays inert.</summary>
         /// <remarks>GG-T2732: static so the results' Next entry can play a beat entry directly; <paramref name="show"/>
         /// puts the beat's first screen up (the list replaces itself; the results land it over Camp).</remarks>
-        public static System.Action BeatPlay(ContentDb c, ThemeDef region, int index, bool seen, System.Action<GameScreen> show)
+        public static System.Action BeatPlay(ContentDb c, ThemeDef region, int index, bool seen, System.Action<GameScreen> show,
+            System.Func<GameScreen> back = null)
         {
             var e = region.Entries[index];
             string rid = region.Id;
@@ -403,7 +404,7 @@ namespace Convergence.App
                 if (mark != null) app.Save.SeenCrawls.Add(mark);
                 Progression.MarkSeen(app.Content, app.Save, rid, index);
                 app.Persist();
-                return new RegionScreen(rid, index + 1); // GG-T2843: still the list, also from the road's story dots; GG-T2821 returns to the road
+                return back?.Invoke() ?? new RegionScreen(rid, index + 1); // GG-T2821: the road's story dots pass the road back
             }
             switch (e.Kind)
             {

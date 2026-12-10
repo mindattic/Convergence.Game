@@ -18,7 +18,7 @@ namespace Convergence.App
     /// settlement arrives or rests as <see cref="RegionScreen"/>'s row did; a revealed story dot plays its beat
     /// (<see cref="RegionScreen.BeatPlay"/>). Back goes to the region before this one, when there is one.
     /// </summary>
-    public sealed class RegionTravelScreen : HubPage
+    public sealed partial class RegionTravelScreen : HubPage
     {
         private readonly string regionId;
         private readonly string focusKey;
@@ -94,6 +94,7 @@ namespace Convergence.App
             body.Add(scroll);
             road?.Follow(scroll);
             if (region == null) { Ui.Empty("That region is gone.", scroll); return; }
+            ShowArrivalNote(); // GG-T2821: a payout or a road fight's spoils, once back on the road
 
             var model = RegionRoad.Build(C, S, region.Id);
             var st = RegionRoad.State(S, region.Id);
@@ -196,17 +197,6 @@ namespace Convergence.App
                 () => new RegionTravelScreen(rid, key));
         }
 
-        /// <summary>GG-T2843: a revealed story dot plays its beat (<see cref="RegionScreen.BeatPlay"/>; its end still lands on
-        /// the region list until GG-T2821). Null (the placeholder toast) for any other dot.</summary>
-        private System.Action DotTap(RoadDot d, bool revealed)
-        {
-            var region = Region;
-            if (!revealed || d.Kind != RoadDotKind.Story || d.Entry == null || region == null) return null;
-            int index = region.Entries.IndexOf(d.Entry);
-            if (index < 0) return null;
-            return RegionScreen.BeatPlay(C, region, index, Progression.IsSeen(S, d.Entry), screen => App.Router.Replace(screen));
-        }
-
         private void DrawChain(RegionRoad model, RoadChain chain, RoadSave st, int atPos, VisualElement parent, Dictionary<string, VisualElement> byKey)
         {
             if (chain == null || chain.Dots.Count == 0) return;
@@ -227,7 +217,7 @@ namespace Convergence.App
             bool revealed = RegionRoad.Revealed(d.Index, partyIndex, visited);
             float tap = Kit.Row / 2f;
 
-            var dot = new Button(DotTap(d, revealed) ?? (() => App.Toast(revealed ? DotName(d) : "An unexplored spot"))) { text = "", name = "travel-dot-" + d.Id };
+            var dot = new Button(() => OpenDotSheet(d, revealed)) { text = "", name = "travel-dot-" + d.Id };
             dot.AddToClassList("travel-dot");
             dot.style.width = dot.style.height = tap;
             dot.style.left = Length.Percent(50f + d.Bend * BendPct);
