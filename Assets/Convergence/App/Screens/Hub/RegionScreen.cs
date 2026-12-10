@@ -28,6 +28,33 @@ namespace Convergence.App
 
         private ThemeDef Region => Progression.Region(C, regionId);
 
+        /// <summary>GG-T2612: the region's road plates, moving as the list scrolls; null when the region has none.</summary>
+        private ScrollingBackdrop road;
+        private ScrollView listScroll;
+        /// <summary>GG-T2612: the list window's opacity over road plates, enough of the land to read it moving, enough panel to read the rows.</summary>
+        private const float ListPanelAlpha = 0.6f;
+
+        /// <summary>GG-T2612: a region with road plates shows them behind its list, scroll-driven (far plates slower than
+        /// near, still under Reduce Motion) under the lighter road wash, as Camp's road does; any other keeps its painted backdrop.</summary>
+        protected override void PaintBackdrop(VisualElement bg)
+        {
+            road = ScrollingBackdrop.ShowScrolled(bg, Backdrop);
+            if (road == null) { base.PaintBackdrop(bg); return; }
+            bg.style.unityBackgroundImageTintColor = Palette.Backdrop.Road;
+        }
+
+        /// <summary>GG-T2612 (scenario <c>open: "scroll:&lt;share&gt;"</c>): scrolls the list to <paramref name="share"/> of
+        /// its scroll range (0 top, 1 bottom). False until the list has laid out and has somewhere to scroll.</summary>
+        public bool ScrollToShare(float share)
+        {
+            var sv = listScroll;
+            if (sv == null) return false;
+            float range = sv.contentContainer.layout.height - sv.contentViewport.layout.height;
+            if (float.IsNaN(range) || range <= 0f) return false;
+            sv.scrollOffset = new UnityEngine.Vector2(sv.scrollOffset.x, UnityEngine.Mathf.Clamp01(share) * range);
+            return true;
+        }
+
         /// <summary>The region the next entry is in: the region of <see cref="HubScreen.NextStage"/>, else the last open one.</summary>
         public static ThemeDef NextRegion(ContentDb c, SaveData s)
         {
@@ -71,6 +98,11 @@ namespace Convergence.App
             var list = Ui.ListPanel(body, null, out var scroll, "region-list");
             // GG-T2719: a touch list with no PC scrollbar, whose track took a gutter off every row once the list overflowed.
             scroll.verticalScrollerVisibility = ScrollerVisibility.Hidden;
+            listScroll = scroll;
+            road?.Follow(scroll);
+            // GG-T2612 (GG-T2727): over road plates the list's window is see-through enough to show the land going by;
+            // its rows keep their own text colours and the road wash keeps the plates dim behind them.
+            if (road != null && body.Q("region-list") is VisualElement win) win.style.unityBackgroundImageTintColor = new UnityEngine.Color(1f, 1f, 1f, ListPanelAlpha);
             if (region == null) { Ui.Empty("That region is gone.", list); return; }
 
             var all = Row("All regions", "", () => App.Router.Push(new StageSelectScreen()), list, true);

@@ -22,6 +22,12 @@ namespace Convergence.App
     ///
     /// A theme with no road entry, or whose art is missing and is not marked Placeholder, is not drawn here at all:
     /// <see cref="Show"/> returns false and the caller keeps the <see cref="LivingBackdrop"/>.
+    ///
+    /// GG-T2612: a second, scroll-driven mode (<see cref="ShowScrolled"/>, the region list): the plates do not move with
+    /// time but with a ScrollView's vertical offset (<see cref="Follow"/>), each plate by <see cref="ScrollPace"/> times its
+    /// Speed of every pixel scrolled, so far plates go by slower than near ones and the same wrap hides the join. No ride,
+    /// slope or jolts: the land moves only as the player scrolls. With Reduce Motion on the plates hold still. The plate set
+    /// can be changed in place (<see cref="Swap"/>), so a list that crosses into another region can change its land.
     /// </summary>
     public sealed class ScrollingBackdrop
     {
@@ -36,9 +42,16 @@ namespace Convergence.App
         /// <summary>Raised as a jolt large enough to hear starts (the wheel meets the rock; Bump.SoundShare), only while the road is moving on screen.</summary>
         public static event System.Action Bumped;
 
+        /// <summary>GG-T2612: in the scroll-driven mode, how many pixels a plate of Speed 1 slides per pixel scrolled
+        /// (the Tithe Moors' near plate, Speed 0.1, slides half the distance the list does; its far plate, 0.04, a fifth),
+        /// so the land drifts behind the rows instead of racing them.</summary>
+        public const float ScrollPace = 5f;
+
         private readonly VisualElement bg, rig;
         private readonly RoadBumpDef bump;
         private readonly RoadRideDef ride;
+        private readonly bool scrolled;
+        private float scrollY;
         private float pad, padX, nextBump = -1f, bumpAt = -1f;
         // GG-T2477: the wagon body on its springs: heave (share of the full jolt pad) and roll (degrees), each with its speed.
         private float heave, heaveV, roll, rollV, joltSide = 1f, joltSize = 1f, lastTick = -1f;
@@ -52,10 +65,54 @@ namespace Convergence.App
         /// tint after this as for <see cref="LivingBackdrop.Show"/>; the plates pick it up.</summary>
         public static bool Show(VisualElement bg, string theme, bool onRoad)
         {
+            var found = Load(theme, onRoad, out var road);
+            if (found == null) return false;
+            new ScrollingBackdrop(bg, found, !onRoad || ReduceMotion, road.Bump, road.Ride, false);
+            return true;
+        }
+
+        /// <summary>GG-T2612: paints <paramref name="bg"/> with <paramref name="theme"/>'s road plates in the scroll-driven
+        /// mode and returns the backdrop (hook it to the list with <see cref="Follow"/>), or null having touched nothing
+        /// when the theme has none to show (a Placeholder road shows its stand-in, as on the road).</summary>
+        public static ScrollingBackdrop ShowScrolled(VisualElement bg, string theme)
+        {
+            var found = Load(theme, true, out _);
+            return found == null ? null : new ScrollingBackdrop(bg, found, ReduceMotion, null, null, true);
+        }
+
+        /// <summary>GG-T2612: the plates follow <paramref name="scroll"/>'s vertical offset from now on.</summary>
+        public void Follow(ScrollView scroll)
+        {
+            if (scroll == null || !scrolled) return;
+            scrollY = scroll.scrollOffset.y;
+            scroll.verticalScroller.valueChanged += v => { scrollY = v; Tick(); };
+            Tick();
+        }
+
+        /// <summary>GG-T2612: swaps in <paramref name="theme"/>'s plates in place (a list crossing into another region, GG-T2728),
+        /// keeping the mode, the scroll and the tint. False, leaving the current plates, when that theme has none to show.</summary>
+        public bool Swap(string theme)
+        {
+            var found = Load(theme, true, out _);
+            if (found == null) return false;
+            foreach (var p in plates) foreach (var e in p.Copies) e.RemoveFromHierarchy();
+            plates.Clear();
+            plates.AddRange(found);
+            foreach (var p in plates) p.Aspect = (float)p.Tex.width / p.Tex.height;
+            Layout();
+            return true;
+        }
+
+        private static bool ReduceMotion => GameApp.I != null && GameApp.I.Settings != null && GameApp.I.Settings.ReduceMotion;
+
+        /// <summary><paramref name="theme"/>'s plates with their art (or, for a Placeholder road shown while
+        /// <paramref name="onRoad"/>, the stand-in), or null when it has none to show.</summary>
+        private static List<Plate> Load(string theme, bool onRoad, out RoadDef road)
+        {
             var app = GameApp.I;
-            var road = app != null && app.Content != null && app.Content.Sky != null ? app.Content.Sky.Road : null;
+            road = app != null && app.Content != null && app.Content.Sky != null ? app.Content.Sky.Road : null;
             var def = road != null ? road.For(theme) : null;
-            if (def == null || def.Plates == null || def.Plates.Count == 0) return false;
+            if (def == null || def.Plates == null || def.Plates.Count == 0) return null;
             var found = new List<Plate>();
             foreach (var p in def.Plates)
             {
@@ -65,18 +122,16 @@ namespace Convergence.App
             if (found.Count == 0)
             {
                 // No art yet: the stand-in shows only while travelling, so the camped hub keeps its painted backdrop.
-                if (!def.Placeholder || !onRoad) return false;
+                if (!def.Placeholder || !onRoad) return null;
                 for (int i = 0; i < def.Plates.Count; i++)
                     found.Add(new Plate { Tex = Placeholder(road, i, def.Plates.Count), Speed = def.Plates[i].Speed });
             }
-            bool reduce = app.Settings != null && app.Settings.ReduceMotion;
-            new ScrollingBackdrop(bg, found, !onRoad || reduce, road.Bump, road.Ride);
-            return true;
+            return found;
         }
 
-        private ScrollingBackdrop(VisualElement bg, List<Plate> found, bool still, RoadBumpDef bump, RoadRideDef ride)
+        private ScrollingBackdrop(VisualElement bg, List<Plate> found, bool still, RoadBumpDef bump, RoadRideDef ride, bool scrolled)
         {
-            this.bg = bg; this.still = still; this.bump = !still && bump != null && bump.Height > 0f ? bump : null;
+            this.bg = bg; this.still = still; this.scrolled = scrolled; this.bump = !still && bump != null && bump.Height > 0f ? bump : null;
             this.ride = !still && ride != null && (ride.Roughness > 0f || ride.SwayDegrees > 0f || ride.SlopeDegrees > 0f) ? ride : null;
             // The plates stand in one rig, larger than the screen by the ride's reach, so the whole road can lean as one.
             rig = new VisualElement { name = "road-rig", pickingMode = PickingMode.Ignore, usageHints = UsageHints.DynamicTransform };
@@ -88,7 +143,8 @@ namespace Convergence.App
             bg.style.backgroundImage = StyleKeyword.None;
             bg.style.overflow = Overflow.Hidden;
             bg.RegisterCallback<GeometryChangedEvent>(_ => Layout());
-            if (!still) bg.schedule.Execute(Tick).Every(33);
+            // The scroll-driven mode moves only when its list scrolls (Follow), so it runs no clock.
+            if (!still && !scrolled) bg.schedule.Execute(Tick).Every(33);
         }
 
         /// <summary>Each plate is as tall as the screen and as wide as its aspect makes it; enough copies stand side by
@@ -139,7 +195,7 @@ namespace Convergence.App
         private void Tick()
         {
             if (w <= 0f) return;
-            if (!still && bg.panel != null) IdleFrameRate.Stir();
+            if (!still && !scrolled && bg.panel != null) IdleFrameRate.Stir();
             var t2 = bg.resolvedStyle.unityBackgroundImageTintColor;
             if (t2 != tint)
             {
@@ -147,13 +203,13 @@ namespace Convergence.App
                 foreach (var p in plates) foreach (var e in p.Copies) e.style.unityBackgroundImageTintColor = tint;
             }
             // The app's own clock, not this screen's, so the road carries on where it was when the hub is rebuilt.
-            float t = still ? 0f : Time.realtimeSinceStartup;
+            float t = still || scrolled ? 0f : Time.realtimeSinceStartup;
             float y0 = Ride(t), slope = Slope(t);
             rig.style.rotate = new Rotate(roll + slope);
             // GG-T2529: the way travelled, in seconds at the level pace. A climb goes by slower and a descent faster
             // (Ride.SlopePace at the steepest), so it is summed tick by tick; app-wide, so the road carries on where it
             // was when the hub is rebuilt.
-            if (!still)
+            if (!still && !scrolled)
             {
                 float pace = ride != null && ride.SlopeDegrees > 0f ? 1f + ride.SlopePace * slope / ride.SlopeDegrees : 1f;
                 if (wayClock >= 0f) way += Mathf.Min(t - wayClock, 0.1f) * pace;
@@ -162,7 +218,9 @@ namespace Convergence.App
             for (int n = 0; n < plates.Count; n++)
             {
                 var p = plates[n];
-                float off = Mathf.Repeat((still ? 0f : way) * p.Speed * h, p.Step);
+                // GG-T2612: scroll-driven, the way is the list's offset (ScrollPace pixels per pixel at Speed 1), not time.
+                float run = still ? 0f : scrolled ? scrollY * ScrollPace : way * h;
+                float off = Mathf.Repeat(run * p.Speed, p.Step);
                 // The nearest plate takes the whole jolt, the farthest FarShare of it.
                 float y = -y0 * (plates.Count <= 1 || bump == null ? 1f : Mathf.Lerp(bump.FarShare, 1f, n / (plates.Count - 1f)));
                 for (int i = 0; i < p.Copies.Count; i++)

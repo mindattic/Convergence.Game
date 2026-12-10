@@ -32,9 +32,7 @@ namespace Convergence.App
 
         protected override void Build(VisualElement root)
         {
-            var bg = Ui.El("fill", root);
-            LivingBackdrop.Show(bg, Backdrop, 1);
-            bg.style.unityBackgroundImageTintColor = Palette.Backdrop.Hub;
+            PaintBackdrop(Ui.El("fill", root));
             var col = Ui.El("fill col", root);
             // GG-T1335: a page more than one step from the hub also gets Home, back to the hub in one fade.
             var header = Ui.Header(Title, () => App.Router.Back(), col, out CurrencyBar, SubtitleInBody ? null : Subtitle,
@@ -59,6 +57,14 @@ namespace Convergence.App
             // Summon spends both Shards and Tickets and shows its balances here only (GG-T2418), so it keeps both chips at zero.
             Ui.Currencies(CurrencyBar, App.Save, ShardsTap, talk, this is DiamondStoreScreen || this is SummonScreen, this is SummonScreen);
             CampTipOverlay.ShowIfPending(this, TipStation);
+        }
+
+        /// <summary>Paints the page's full-screen backdrop element: <see cref="Backdrop"/>'s painted art under the hub wash.
+        /// A page with a backdrop of its own (the region list's road plates, GG-T2612) overrides it.</summary>
+        protected virtual void PaintBackdrop(VisualElement bg)
+        {
+            LivingBackdrop.Show(bg, Backdrop, 1);
+            bg.style.unityBackgroundImageTintColor = Palette.Backdrop.Hub;
         }
 
         /// <summary>Home and the bottom nav show on the hub's trail; the Shard Store (GG-T1871) also shows them with no hub under it.</summary>

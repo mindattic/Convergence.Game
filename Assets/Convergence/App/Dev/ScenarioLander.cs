@@ -32,6 +32,10 @@ namespace Convergence.App.Dev
             {
                 ["abilities"] = (screen, path) => screen is BattleScreen b && b.OpenAbilitiesAt(path),
                 ["info"] = (screen, _) => screen is BattleScreen b && b.OpenExamine(),
+                // GG-T2612: "scroll:0.8" scrolls a region list to that share of its range (shots of the scroll-driven road).
+                ["scroll"] = (screen, path) => screen is RegionScreen r && path.Count > 0
+                    && float.TryParse(path[0], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var share)
+                    && r.ScrollToShare(share),
             };
 
         public static ScenarioResult Land(ScenarioDef def)
