@@ -362,7 +362,8 @@ namespace Convergence.App
             }
         }
 
-        /// <summary>Plays a cue. Rapid repeats of the same cue are thinned so chains don't clip into noise.</summary>
+        /// <summary>Plays a cue: a random variant of its files, with a little pitch and gain jitter. Rapid repeats of the
+        /// same cue are thinned so chains don't clip into noise.</summary>
         public void Sfx(string key, float volume = 1f, float pitch = 1f)
         {
             if (string.IsNullOrEmpty(key)) return;
@@ -381,9 +382,16 @@ namespace Convergence.App
             if (src == null) foreach (var s in sfx) if (!held.Contains(s)) { src = s; break; }
             if (src == null) return;
             if (src.isPlaying) src.Stop(); // a stolen source: its ringing one-shots would jump to the new pitch (GG-T2582)
-            src.pitch = pitch;
-            src.PlayOneShot(c, volume * vol);
+            // GG-T2908: every play varies a little, so repeats of one cue never sound machine-identical: ±5% pitch on
+            // top of the caller's, ±2 dB gain.
+            src.pitch = pitch * Random.Range(1f - PitchJitter, 1f + PitchJitter);
+            src.PlayOneShot(c, volume * vol * Mathf.Pow(10f, Random.Range(-GainJitterDb, GainJitterDb) / 20f));
         }
+
+        /// <summary>Per-play pitch spread of <see cref="Sfx"/>, as a fraction of the caller's pitch (GG-T2908).</summary>
+        public const float PitchJitter = 0.05f;
+        /// <summary>Per-play gain spread of <see cref="Sfx"/>, in dB either way (GG-T2908).</summary>
+        public const float GainJitterDb = 2f;
 
         private readonly HashSet<AudioSource> held = new HashSet<AudioSource>();
 
@@ -437,76 +445,78 @@ namespace Convergence.App
         public static string Canonical(string key) => Aliases.TryGetValue(key, out var k) ? k : key;
 
         /// <summary>Taxonomy key → file, by the asset naming rule (GG-T561/GG-T562, <see cref="AssetNames"/>): the key's
-        /// words joined by hyphens plus a two-digit variant from -00 (battle.dash → battle-dash-00,
-        /// battle.crucible_wave → battle-crucible-wave-00), except the random-pick pools (battle.move, battle.hit,
-        /// battle.hit.&lt;type&gt;), whose variant number is the pick, and the cues that share a file. Keep game code
-        /// speaking in cues, not filenames.</summary>
+        /// words joined by hyphens (battle.crucible_wave → battle-crucible-wave) plus a two-digit variant. Every cue is a
+        /// random-pick pool (GG-T2908): it plays a random <c>&lt;stem&gt;-NN</c> that exists (see <see cref="Pick"/>),
+        /// so a tools/sfx_import.py import of more variants needs no code change. The exceptions are cues that share
+        /// another cue's files and typed hits (battle.hit.&lt;type&gt;), which fall back to the generic hits. Keep game
+        /// code speaking in cues, not filenames.</summary>
         private string Cue(string key)
         {
             switch (key)
             {
-                case "ui.back": return CueFile("ui.click");
-                case "battle.order.rally": return CueFile("battle.warcry"); // §9.2.2 (GG-T1466): the Commander's orders share files
-                case "battle.order.hold": return CueFile("battle.clang");
-                case "battle.order.focus": return CueFile("battle.taunt");
-                case "battle.order.regroup": return CueFile("battle.whoosh");
-                case "battle.order.refused": return CueFile("ui.error");
-                case "battle.focus.mark": return CueFile("battle.pincer");
-                case "battle.focus.clear": return CueFile("battle.fizzle");
-                case "battle.slosh": return "alchemist-slosh-00"; // GG-T2891: the existing alchemist/slime files
-                case "battle.squish": return "slime-squish-00";
-                case "battle.vomit": return "slime-vomit-00";
-                case "battle.move": return AssetNames.File(MoveStem, Random.Range(0, MoveVariants));
-                case "battle.hit": return GenericHit();
+                case "ui.back": return Pick(StemOf("ui.click"));
+                case "battle.order.rally": return Pick(StemOf("battle.warcry")); // §9.2.2 (GG-T1466): the Commander's orders share files
+                case "battle.order.hold": return Pick(StemOf("battle.clang"));
+                case "battle.order.focus": return Pick(StemOf("battle.taunt"));
+                case "battle.order.regroup": return Pick(StemOf("battle.whoosh"));
+                case "battle.order.refused": return Pick(StemOf("ui.error"));
+                case "battle.focus.mark": return Pick(StemOf("battle.pincer"));
+                case "battle.focus.clear": return Pick(StemOf("battle.fizzle"));
+                case "battle.slosh": return Pick(AssetNames.Stem("alchemist", "slosh")); // GG-T2891: the existing alchemist/slime files
+                case "battle.squish": return Pick(AssetNames.Stem("slime", "squish"));
+                case "battle.vomit": return Pick(AssetNames.Stem("slime", "vomit"));
                 default:
-                    if (key.StartsWith(HitPrefix)) return TypedHit(key.Substring(HitPrefix.Length));
-                    return CueFile(key); // every other cue has its own file, variant 00 (Convergence.Studio/tools/make_sfx.py)
+                    if (key.StartsWith(HitPrefix))
+                    {
+                        var typed = Pool(AssetNames.Stem("battle", "hit", key.Substring(HitPrefix.Length)));
+                        // GG-T556: a type with no files yet plays the generic hits, so no hit goes silent before its assets land.
+                        return typed.Count == 0 ? Pick(HitStem) : typed[Random.Range(0, typed.Count)];
+                    }
+                    return Pick(StemOf(key));
             }
         }
 
-        private readonly Dictionary<string, string> cueFiles = new Dictionary<string, string>();
+        private readonly Dictionary<string, string> cueStems = new Dictionary<string, string>();
 
-        /// <summary>A cue's own file: <c>AssetNames.File(AssetNames.Stem(key's dot-separated words))</c>, cached.</summary>
-        private string CueFile(string key)
+        /// <summary>A cue's own stem: <c>AssetNames.Stem(key's dot-separated words)</c>, cached.</summary>
+        private string StemOf(string key)
         {
-            if (!cueFiles.TryGetValue(key, out var f)) cueFiles[key] = f = FileOf(key);
-            return f;
+            if (!cueStems.TryGetValue(key, out var s)) cueStems[key] = s = AssetNames.Stem(key.Split('.'));
+            return s;
         }
 
         /// <summary>battle.crucible_wave → battle-crucible-wave-00 (variant 00 unless given).</summary>
         public static string FileOf(string key, int variant = AssetNames.DefaultVariant) =>
             AssetNames.File(AssetNames.Stem(key.Split('.')), variant);
 
-        // ── Random-pick pools: separate sounds, one drawn at random each time; the variant number is the pick ──
-        private static readonly string MoveStem = AssetNames.Stem("battle", "move"), HitStem = AssetNames.Stem("battle", "hit");
-        /// <summary>battle-move-00 .. -05 (footsteps) and battle-hit-00 .. -06 (the generic hits).</summary>
-        public const int MoveVariants = 6, HitVariants = 7;
-
-        // ── Attack-type hits (GG-T556): "battle.hit.<type>" plays a random battle-hit-<type>-NN that exists ──
+        // ── Variant pools (GG-T2908, generalised from GG-T556's typed hits): every stem's -00, -01, ... that exist ──
+        private static readonly string HitStem = AssetNames.Stem("battle", "hit");
+        /// <summary>Highest variant looked for per stem, exclusive (&lt;stem&gt;-00 .. -15).</summary>
+        public const int MaxVariants = 16;
         /// <summary>Cue prefix for a typed hit; the types and their file names are Content/attacktypes.json.</summary>
         public const string HitPrefix = "battle.hit.";
-        /// <summary>Highest variant looked for per type, exclusive (battle-hit-&lt;type&gt;-00 .. -15).</summary>
-        private const int MaxHitVariants = 16;
-        private readonly Dictionary<string, List<string>> hitPools = new Dictionary<string, List<string>>();
+        private readonly Dictionary<string, List<string>> pools = new Dictionary<string, List<string>>();
 
-        private static string GenericHit() => AssetNames.File(HitStem, Random.Range(0, HitVariants));
-
-        /// <summary>A random existing battle-hit-&lt;type&gt;-NN; the generic pool while the type has no files yet,
-        /// so no hit goes silent before its assets land.</summary>
-        private string TypedHit(string type)
+        /// <summary>The files of a stem's variants that exist, probed once and cached: -00 upward, stopping at the first
+        /// missing number (tools/sfx_import.py writes them contiguous), at most <see cref="MaxVariants"/>.</summary>
+        private List<string> Pool(string stem)
         {
-            if (!hitPools.TryGetValue(type, out var pool))
+            if (pools.TryGetValue(stem, out var pool)) return pool;
+            pool = new List<string>();
+            for (int n = 0; n < MaxVariants; n++)
             {
-                pool = new List<string>();
-                var stem = AssetNames.Stem("battle", "hit", type);
-                for (int n = 0; n < MaxHitVariants; n++)
-                {
-                    var name = AssetNames.File(stem, n);
-                    if (Clip("Audio/Sfx/" + name) != null) pool.Add(name);
-                }
-                hitPools[type] = pool;
+                var name = AssetNames.File(stem, n);
+                if (Clip("Audio/Sfx/" + name) == null) break;
+                pool.Add(name);
             }
-            return pool.Count == 0 ? GenericHit() : pool[Random.Range(0, pool.Count)];
+            return pools[stem] = pool;
+        }
+
+        /// <summary>A random existing variant of the stem; its -00 file when none exists (that load then fails quietly).</summary>
+        private string Pick(string stem)
+        {
+            var pool = Pool(stem);
+            return pool.Count == 0 ? AssetNames.File(stem, AssetNames.DefaultVariant) : pool[Random.Range(0, pool.Count)];
         }
     }
 }
