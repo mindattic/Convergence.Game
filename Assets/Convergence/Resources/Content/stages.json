@@ -1749,7 +1749,7 @@
   {
     "Id": "still-01",
     "Name": "The Still I",
-    "Theme": "still",
+    "Theme": "cave",
     "Background": null,
     "Music": "Battle",
     "IsTest": false,
@@ -1867,7 +1867,7 @@
   {
     "Id": "still-02",
     "Name": "The Still II",
-    "Theme": "still",
+    "Theme": "cave",
     "Background": null,
     "Music": "Battle",
     "IsTest": false,
@@ -1992,7 +1992,7 @@
       "landmines"
     ],
     "Name": "The Still III",
-    "Theme": "still",
+    "Theme": "cave",
     "Background": null,
     "Music": "Battle",
     "IsTest": false,
@@ -2441,7 +2441,7 @@
   {
     "Id": "cathedral-01",
     "Name": "The Choir's Cathedral I",
-    "Theme": "cathedral",
+    "Theme": "cityruins",
     "Background": null,
     "Music": "Battle",
     "IsTest": false,
@@ -2544,7 +2544,7 @@
       "crackingfloor"
     ],
     "Name": "The Choir's Cathedral II",
-    "Theme": "cathedral",
+    "Theme": "cityruins",
     "Background": null,
     "Music": "Battle",
     "IsTest": false,
@@ -2648,7 +2648,7 @@
   {
     "Id": "cathedral-03",
     "Name": "The Choir's Cathedral III",
-    "Theme": "cathedral",
+    "Theme": "cityruins",
     "Background": null,
     "Music": "Battle",
     "IsTest": false,
@@ -3467,8 +3467,11 @@
   },
   {
     "Id": "greenvalley-04",
+    "Rules": [
+      "holds-barricades"
+    ],
     "Name": "The Free Holds I",
-    "Theme": "greenvalley2",
+    "Theme": "greenvalley",
     "Background": null,
     "Music": "Battle",
     "IsTest": false,
@@ -3558,8 +3561,11 @@
   },
   {
     "Id": "greenvalley-05",
+    "Rules": [
+      "holds-barricades"
+    ],
     "Name": "The Free Holds II",
-    "Theme": "greenvalley2",
+    "Theme": "greenvalley",
     "Background": null,
     "Music": "Battle",
     "IsTest": false,
@@ -3655,8 +3661,11 @@
   },
   {
     "Id": "desert-04",
+    "Rules": [
+      "shardfall-strikes"
+    ],
     "Name": "Deep Shardfall I",
-    "Theme": "desert2",
+    "Theme": "desert",
     "Background": null,
     "Music": "Battle",
     "IsTest": false,
@@ -3746,8 +3755,11 @@
   },
   {
     "Id": "desert-05",
+    "Rules": [
+      "shardfall-strikes"
+    ],
     "Name": "Deep Shardfall II",
-    "Theme": "desert2",
+    "Theme": "desert",
     "Background": null,
     "Music": "Battle",
     "IsTest": false,
@@ -3843,8 +3855,11 @@
   },
   {
     "Id": "swamp-04",
+    "Rules": [
+      "rising-tide"
+    ],
     "Name": "The Drowned Arks I",
-    "Theme": "swamp2",
+    "Theme": "swamp",
     "Background": null,
     "Music": "Battle",
     "IsTest": false,
@@ -3934,8 +3949,11 @@
   },
   {
     "Id": "swamp-05",
+    "Rules": [
+      "rising-tide"
+    ],
     "Name": "The Drowned Arks II",
-    "Theme": "swamp2",
+    "Theme": "swamp",
     "Background": null,
     "Music": "Battle",
     "IsTest": false,
@@ -4031,8 +4049,11 @@
   },
   {
     "Id": "cave-04",
+    "Rules": [
+      "anchor-pull"
+    ],
     "Name": "Under the Anchors I",
-    "Theme": "cave2",
+    "Theme": "cave",
     "Background": null,
     "Music": "Battle",
     "IsTest": false,
@@ -4122,8 +4143,11 @@
   },
   {
     "Id": "cave-05",
+    "Rules": [
+      "anchor-pull"
+    ],
     "Name": "Under the Anchors II",
-    "Theme": "cave2",
+    "Theme": "cave",
     "Background": null,
     "Music": "Battle",
     "IsTest": false,
@@ -4219,8 +4243,11 @@
   },
   {
     "Id": "cityruins-04",
+    "Rules": [
+      "crackingfloor"
+    ],
     "Name": "The Underspire I",
-    "Theme": "cityruins2",
+    "Theme": "cityruins",
     "Background": null,
     "Music": "Battle",
     "IsTest": false,
@@ -4310,8 +4337,11 @@
   },
   {
     "Id": "cityruins-05",
+    "Rules": [
+      "crackingfloor"
+    ],
     "Name": "The Underspire II",
-    "Theme": "cityruins2",
+    "Theme": "cityruins",
     "Background": null,
     "Music": "Battle",
     "IsTest": false,

@@ -815,7 +815,7 @@
   {
     "Id": "still_party_talk",
     "Title": "What the tanks hold",
-    "Trigger": { "Kind": "ThemeStart", "Id": "still" },
+    "Trigger": { "Kind": "StageStart", "Id": "still-01" },
     "Speakers": [
       { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" },
       { "Id": "trusted", "Class": "$trusted" },
@@ -937,7 +937,7 @@
   {
     "Id": "cathedral_party_talk",
     "Title": "The organ",
-    "Trigger": { "Kind": "ThemeStart", "Id": "cathedral" },
+    "Trigger": { "Kind": "StageStart", "Id": "cathedral-01" },
     "Speakers": [
       { "Id": "trusted", "Class": "$trusted" },
       { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" }
@@ -978,7 +978,7 @@
   {
     "Id": "greenvalley2_party_talk",
     "Title": "Where the rain missed",
-    "Trigger": { "Kind": "ThemeStart", "Id": "greenvalley2" },
+    "Trigger": { "Kind": "StageStart", "Id": "greenvalley-04" },
     "Speakers": [
       { "Id": "commander", "Class": "$commander" },
       { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" },
@@ -993,7 +993,7 @@
   {
     "Id": "desert2_party_talk",
     "Title": "Marching north",
-    "Trigger": { "Kind": "ThemeStart", "Id": "desert2" },
+    "Trigger": { "Kind": "StageStart", "Id": "desert-04" },
     "Speakers": [
       { "Id": "aetherist", "Name": "Manasmith", "Portrait": "aetherist-00" }
     ],
@@ -1005,7 +1005,7 @@
   {
     "Id": "swamp2_party_talk",
     "Title": "Passage offered",
-    "Trigger": { "Kind": "ThemeStart", "Id": "swamp2" },
+    "Trigger": { "Kind": "StageStart", "Id": "swamp-04" },
     "Speakers": [
       { "Id": "commander", "Class": "$commander" },
       { "Id": "enchantress", "Name": "Enchantress", "Portrait": "whitewitch" }
@@ -1018,7 +1018,7 @@
   {
     "Id": "cave2_party_talk",
     "Title": "Older than the arches",
-    "Trigger": { "Kind": "ThemeStart", "Id": "cave2" },
+    "Trigger": { "Kind": "StageStart", "Id": "cave-04" },
     "Speakers": [
       { "Id": "commander", "Class": "$commander" },
       { "Id": "smith", "Name": "Blacksmith", "Portrait": "tinkerer" }
@@ -1031,7 +1031,7 @@
   {
     "Id": "cityruins2_party_talk",
     "Title": "Everyone wants the spire",
-    "Trigger": { "Kind": "ThemeStart", "Id": "cityruins2" },
+    "Trigger": { "Kind": "StageStart", "Id": "cityruins-04" },
     "Speakers": [
       { "Id": "innkeeper", "Name": "Innkeeper", "Portrait": "pandagirl" }
     ],
