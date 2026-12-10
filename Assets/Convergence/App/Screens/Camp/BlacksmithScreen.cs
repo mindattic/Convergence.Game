@@ -387,15 +387,17 @@ namespace Convergence.App
         }
 
         /// <summary>GG-T2783: a picked salvage row in the detail pane: what it breaks into and a Salvage commit (it replaced
-        /// a modal confirm) whose OK breaks it.</summary>
-        private static void ShowSalvage(VisualElement w, string name, string yields, bool can, Action salvage)
+        /// a modal confirm) whose OK breaks it. GG-T2785: the Repair tab's "Salvage instead" row reuses it, with its own
+        /// note (the repair price it beats) and spend line.</summary>
+        private static void ShowSalvage(VisualElement w, string name, string yields, bool can, Action salvage, string note = null, string line = null)
         {
             w.Clear();
             Ui.Heading(name, w);
             Ui.Para($"Breaks into {yields}.", w, "dim");
+            if (note != null) Ui.Para(note, w, "dim");
             var b = RowIcon.IconButton("Salvage", RowKind.Confirm, salvage, "btn--primary", Ui.Actions(w));
             b.name = "salvage";
-            Ui.Commit(b, () => $"Salvage {name} into {yields}", always: true);
+            Ui.Commit(b, () => line ?? $"Salvage {name} into {yields}", always: true);
             Ui.SetEnabled(b, can);
         }
 
@@ -422,6 +424,9 @@ namespace Convergence.App
             all.name = RepairAllButton;
             Ui.Commit(all, () => Spend(dueCost, $"repairs on {due.Count} piece{(due.Count == 1 ? "" : "s")}", "Repair")); // GG-T2783
             Ui.SetEnabled(all, due.Any(p => Repair.Cost(C, S, p) <= S.Gold));
+            // GG-T2785: a picked "Salvage instead" row shows here, under Repair all, so that button stays put.
+            var salvagePane = new VisualElement { name = "smith-salvage-instead" };
+            detail.Add(salvagePane);
             bool any = false;
             int sound = 0, worn = 0;
             foreach (var p in Repair.Pieces(C, S))
@@ -440,7 +445,7 @@ namespace Convergence.App
                 if (p.Mastery > 1f) RowIcon.Prefix(row.Q<Label>("label"), "cur-masterwork");
                 if (bad) row.Q<Label>("value").AddToClassList("warn");
                 if (cost > 0) RepairPriceNote(list, p);
-                if (bad && salvage) SalvageInsteadRow(list, p.Hero, p.Slot, p.Item, p.Durability, cost);
+                if (bad && salvage) SalvageInsteadRow(list, salvagePane, p.Hero, p.Slot, p.Item, p.Durability, cost);
             }
             string soundText = $"All gear sound ({sound} piece{(sound == 1 ? "" : "s")} at full durability)";
             if (worn > 0 && sound > 0) Ui.Note(soundText, list);
@@ -470,14 +475,15 @@ namespace Convergence.App
         }
 
         /// <summary>The "repair is a ripoff — salvage it instead" offer, shown right under an uneconomical
-        /// repair row so both outcomes (repair cost vs. salvage yield) sit side by side (GG-T42).</summary>
-        private void SalvageInsteadRow(VisualElement list, HeroSave hero, EquipmentSlot slot, ItemDef item, int durability, int repairCost)
+        /// repair row so both outcomes (repair cost vs. salvage yield) sit side by side (GG-T42). GG-T2785: tapping it shows
+        /// the piece and its parts in the detail pane with a Salvage commit (always), like the Salvage tab, not a modal.</summary>
+        private void SalvageInsteadRow(VisualElement list, VisualElement pane, HeroSave hero, EquipmentSlot slot, ItemDef item, int durability, int repairCost)
         {
             var yield = Crafting.SalvageYield(C, item, durability);
             string y = yield.Count == 0 ? "—" : string.Join(", ", yield.Select(ic => $"{C.TryItem(ic.Item)?.Name}×{ic.Count}"));
             var row = Ui.MenuRow("Salvage instead", y, () =>
-                Confirm.Show($"Repair costs {Ui.Gold(repairCost)}. Scrap the {item.Name} instead for {y}? This destroys it.", "Salvage",
-                    () => Done(Crafting.SalvageEquipped(C, S, hero, slot))), list);
+                ShowSalvage(pane, item.Name, y, yield.Count > 0, () => Done(Crafting.SalvageEquipped(C, S, hero, slot)),
+                    $"Repair costs {Ui.Gold(repairCost)}. Salvaging destroys it.", $"Destroy {item.Name} for {y}"), list);
             row.KindIcon(RowKind.Item, Art.ItemIcon(item.Id)); // GG-T746 (§26.7): the piece it scraps
             row.AddToClassList("kit-note"); // a sub-row of the repair above, indented under its label
             row.Q<Label>("value").AddToClassList("dim");
