@@ -6,25 +6,25 @@ namespace Convergence.Core.Content
 {
     /// <summary>What an optional side quest asks for (§22.11, GG-T237) — only things the save already tracks. GG-T434 added
     /// <see cref="DefeatFamily"/>, <see cref="Recruit"/>, <see cref="ReachLevel"/> and <see cref="LearnSkill"/>; GG-T1755 the side-story
-    /// kinds <see cref="PayGold"/>, <see cref="Defend"/>, <see cref="SlayBoss"/>, <see cref="Treasure"/> and <see cref="Escort"/>.</summary>
-    public enum QuestObjectiveKind { ClearStage, Defeat, Bring, Flag, DefeatFamily, Recruit, ReachLevel, LearnSkill, PayGold, Defend, SlayBoss, Treasure, Escort }
+    /// kind <see cref="PayGold"/>. GG-T2752 dropped the map-node kinds (Defend, SlayBoss, Treasure, Escort): quests are worked at
+    /// campaign Stage entries (<see cref="QuestObjective.Stage"/>) and handed in at camp.</summary>
+    public enum QuestObjectiveKind { ClearStage, Defeat, Bring, Flag, DefeatFamily, Recruit, ReachLevel, LearnSkill, PayGold }
 
     public sealed class QuestObjective
     {
         public QuestObjectiveKind Kind;
         /// <summary>ClearStage: the stage id. Defeat: the enemy class id. Bring: the item id. Flag: the save flag.
         /// DefeatFamily: the enemy family (the drop table its classes share, e.g. "slime"). Recruit: the hero class.
-        /// ReachLevel: unused (see <see cref="Hero"/>). LearnSkill: the ability id. PayGold: unused. Defend: a Settlement node
-        /// of <see cref="Region"/>. SlayBoss: the enemy family of a Wild boss. Treasure, Escort: a node of <see cref="Region"/>.</summary>
+        /// ReachLevel: unused (see <see cref="Hero"/>). LearnSkill: the ability id. PayGold: unused.</summary>
         public string Id;
         /// <summary>Defeat/DefeatFamily: foes to fell (after accepting). Bring: items handed over (consumed on turn-in).
         /// ReachLevel: the level to reach. PayGold: the gold paid on turn-in. Default 1.</summary>
         public int Count = 1;
-        /// <summary>ReachLevel/LearnSkill only (GG-T434): the hero class that must do it; null = any hero in the roster.
-        /// Escort (GG-T1755): the hero class travelling with the caravan as a guest, required.</summary>
+        /// <summary>ReachLevel/LearnSkill only (GG-T434): the hero class that must do it; null = any hero in the roster.</summary>
         public string Hero;
-        /// <summary>Defend, Treasure and Escort only (GG-T1755): the world region (world.json) whose node <see cref="Id"/> names.</summary>
-        public string Region;
+        /// <summary>Defeat/DefeatFamily only (GG-T2752): a campaign Stage entry id (campaign.json theme Entries); kills count
+        /// only in that stage's battles. Null = anywhere.</summary>
+        public string Stage;
         /// <summary>ClearStage only: win with at most this many heroes of your own in the fight (0 = any).</summary>
         public int MaxHeroes;
         /// <summary>ClearStage only: every hero of your own must be standing at the victory.</summary>
@@ -39,11 +39,6 @@ namespace Convergence.Core.Content
         public string Name;
         /// <summary>Who hands it out, as the journal shows it ("Innkeeper").</summary>
         public string Giver;
-        /// <summary>GG-T2055: where the giver stands on the map, a world.json region and a node of it; both null = no place
-        /// (a companion or a Camp NPC). The map marks it while the quest is on offer and again when it is ready, and a quest
-        /// with a giver node is handed in there (<c>Quests.AtGiver</c>). The target needs no field: it is the objective's
-        /// node, stage, foe or family (<c>Quests.TargetNodes</c>).</summary>
-        public string GiverRegion, GiverNode;
         /// <summary>The campaign theme it belongs to (journal grouping and backdrop).</summary>
         public string Theme;
         /// <summary>Offered only once this stage is cleared; null = from the start.</summary>
@@ -89,7 +84,6 @@ namespace Convergence.Core.Content
                     if (db.TryQuest(q.Requires) == null) p.Add($"{w}: requires unknown quest '{q.Requires}'");
                     else if (InCycle(db, q)) p.Add($"{w}: its Requires chain loops back on itself");
                 }
-                if ((q.GiverRegion != null || q.GiverNode != null) && db.Node(q.GiverRegion, q.GiverNode) == null) p.Add($"{w}: unknown giver node '{q.GiverNode}' in region '{q.GiverRegion}'");
                 if (q.RewardHero != null && db.TryClass(q.RewardHero)?.Team != Team.Hero) p.Add($"{w}: RewardHero needs a hero class, has '{q.RewardHero}'");
                 var o = q.Objective;
                 if (o == null) { p.Add($"{w}: needs an Objective"); continue; }
@@ -98,6 +92,7 @@ namespace Convergence.Core.Content
                 {
                     case QuestObjectiveKind.ClearStage:
                         if (o.Id == null || !db.Stages.ContainsKey(o.Id)) p.Add($"{w}: unknown stage '{o.Id}'");
+                        else if (!IsStageEntry(db, o.Id)) p.Add($"{w}: stage '{o.Id}' is not a Stage entry of any campaign region");
                         if (o.MaxHeroes < 0) p.Add($"{w}: MaxHeroes can't be negative");
                         break;
                     case QuestObjectiveKind.Defeat:
@@ -125,21 +120,15 @@ namespace Convergence.Core.Content
                     case QuestObjectiveKind.PayGold:
                         if (o.Id != null) p.Add($"{w}: PayGold names its amount in Count, not Id");
                         break;
-                    case QuestObjectiveKind.Defend:
-                        if (db.Node(o.Region, o.Id) is NodeDef n && n.Kind != NodeKind.Settlement) p.Add($"{w}: Defend needs a Settlement node, '{o.Id}' is a {n.Kind}");
-                        break;
-                    case QuestObjectiveKind.SlayBoss:
-                        if (FamilyClasses(db, o.Id).Count == 0) p.Add($"{w}: unknown enemy family '{o.Id}'");
-                        else if (!db.Battles.Exists(b => b?.Kind == BattleKind.WildBoss && Fields(db, b.Stage, o.Id))) p.Add($"{w}: no Wild boss battle fields the '{o.Id}' family");
-                        break;
-                    case QuestObjectiveKind.Escort:
-                        if (o.Hero == null) p.Add($"{w}: Escort needs the guest hero in Hero");
-                        break;
                 }
-                bool atNode = o.Kind == QuestObjectiveKind.Defend || o.Kind == QuestObjectiveKind.Treasure || o.Kind == QuestObjectiveKind.Escort;
-                if (atNode && db.Node(o.Region, o.Id) == null) p.Add($"{w}: unknown node '{o.Id}' in region '{o.Region}'");
-                if (!atNode && o.Region != null) p.Add($"{w}: Region only fits a Defend, Treasure or Escort objective");
-                if (o.Hero != null && o.Kind != QuestObjectiveKind.ReachLevel && o.Kind != QuestObjectiveKind.LearnSkill && o.Kind != QuestObjectiveKind.Escort) p.Add($"{w}: Hero only fits a ReachLevel, LearnSkill or Escort objective");
+                if (o.Stage != null)
+                {
+                    if (o.Kind != QuestObjectiveKind.Defeat && o.Kind != QuestObjectiveKind.DefeatFamily) p.Add($"{w}: Stage only fits a Defeat or DefeatFamily objective");
+                    else if (!IsStageEntry(db, o.Stage)) p.Add($"{w}: stage '{o.Stage}' is not a Stage entry of any campaign region");
+                    else if (o.Kind == QuestObjectiveKind.DefeatFamily ? !Fields(db, db.TryStage(o.Stage), o.Id) : !FieldsClass(db.TryStage(o.Stage), o.Id))
+                        p.Add($"{w}: stage '{o.Stage}' never fields '{o.Id}'");
+                }
+                if (o.Hero != null && o.Kind != QuestObjectiveKind.ReachLevel && o.Kind != QuestObjectiveKind.LearnSkill) p.Add($"{w}: Hero only fits a ReachLevel or LearnSkill objective");
                 if (o.Hero != null && db.TryClass(o.Hero)?.Team != Team.Hero) p.Add($"{w}: unknown hero '{o.Hero}'");
                 if (o.Kind != QuestObjectiveKind.ClearStage && (o.MaxHeroes != 0 || o.NoneFallen)) p.Add($"{w}: MaxHeroes/NoneFallen only fit a ClearStage objective");
                 if (q.RewardItem != null && db.TryItem(q.RewardItem) == null) p.Add($"{w}: unknown reward item '{q.RewardItem}'");
@@ -169,6 +158,26 @@ namespace Convergence.Core.Content
                 if (wave?.Enemies != null)
                     foreach (var e in wave.Enemies)
                         if (e != null && string.Equals(db.TryClass(e.Class)?.DropTable, family, StringComparison.OrdinalIgnoreCase)) return true;
+            return false;
+        }
+
+        /// <summary>GG-T2752: is <paramref name="stageId"/> a Stage entry of some campaign.json theme's Entries?</summary>
+        public static bool IsStageEntry(ContentDb db, string stageId)
+        {
+            if (string.IsNullOrEmpty(stageId) || db?.Campaign?.Themes == null) return false;
+            foreach (var t in db.Campaign.Themes)
+                if (t?.Entries != null && t.Entries.Exists(e => e != null && e.Kind == EntryKind.Stage && string.Equals(e.Id, stageId, StringComparison.OrdinalIgnoreCase))) return true;
+            return false;
+        }
+
+        /// <summary>Does a stage field the enemy class <paramref name="classId"/> in any wave?</summary>
+        public static bool FieldsClass(StageDef stage, string classId)
+        {
+            if (stage?.Waves == null) return false;
+            foreach (var wave in stage.Waves)
+                if (wave?.Enemies != null)
+                    foreach (var e in wave.Enemies)
+                        if (e != null && string.Equals(e.Class, classId, StringComparison.OrdinalIgnoreCase)) return true;
             return false;
         }
 

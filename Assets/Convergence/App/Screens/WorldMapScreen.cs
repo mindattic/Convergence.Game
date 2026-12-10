@@ -367,21 +367,6 @@ namespace Convergence.App
                     App.Router.Push(DialogueScreen.ForRunner(SideStories.Begin(c, s, meet), () => null));
                 }, "btn--primary", foot).name = "worldmap-card-meet";
             }
-            // GG-T2452: quests ready to hand in whose giver stands here. Each gets a line; Hand in pays the first, and the
-            // card comes back with the next. Away from the node the line says to come here (Quests.AtGiver).
-            QuestDef ready = null;
-            foreach (var (node, mark, quest) in Quests.MapMarks(c, s, region?.Id))
-            {
-                if (mark != QuestMark.TurnIn || !string.Equals(node, n.Id, StringComparison.OrdinalIgnoreCase)) continue;
-                bool here = Quests.AtGiver(c, s, quest);
-                Ui.Para(here ? $"{quest.Name} is ready. Reward: {Quests.RewardText(c, quest)}" : $"{quest.Name} is ready. Hand it in when the caravan is here.", panel, "good").name = "worldmap-card-quest-" + quest.Id;
-                if (here && ready == null) ready = quest;
-            }
-            if (ready != null)
-            {
-                var q = ready;
-                RowIcon.IconButton("Hand in", RowKind.Quest, () => HandIn(n, q), "btn--primary", foot, confirmTap: true).name = "worldmap-card-turnin";
-            }
             // GG-T2492: the next waypoint's card offers Move on (primary when nothing else here is).
             var route = RouteHere();
             if (route != null && string.Equals(CaravanRoute.Next(region, route), n.Id, StringComparison.OrdinalIgnoreCase))
@@ -398,18 +383,6 @@ namespace Convergence.App
             var enter = RowIcon.IconButton("Enter", RowKind.Enter, () => StageLauncher.Launch(stageId, false), foot.Q(className: "btn--primary") == null ? "btn--primary" : null, foot);
             enter.name = "worldmap-card-enter";
             Ui.SetEnabled(enter, can);
-        }
-
-        /// <summary>GG-T2452: hands <paramref name="q"/> in at its giver's node (<see cref="Quests.TurnIn"/>): the reward
-        /// toast and fanfare as in the journal, then the node's card and the quest badges are rebuilt from the save.</summary>
-        private void HandIn(NodeDef n, QuestDef q)
-        {
-            var r = Quests.TurnIn(App.Content, App.Save, q.Id);
-            App.Toast(r.Message, 2.6f);
-            App.Audio.Sfx(r.Ok ? "story.quest_complete" : "ui.error");
-            if (r.Ok) App.Persist();
-            RefreshQuestMarkers();
-            ShowCard(n);
         }
 
         /// <summary>GG-T2078: the objective's node on this map gets its card and is centred; one elsewhere opens its own map.</summary>

@@ -1,7 +1,7 @@
 [
   {
     "Id": "q_wells_wolves", "Name": "Wolves at the Wells", "Giver": "Innkeeper", "Theme": "greenvalley", "Unlock": "greenvalley-01",
-    "Objective": { "Kind": "Defeat", "Id": "wolf00", "Count": 5 },
+    "Objective": { "Kind": "Defeat", "Stage": "greenvalley-03", "Id": "wolf00", "Count": 5 },
     "RewardGold": 250, "RewardItem": "hi_potion"
   },
   {
@@ -65,18 +65,18 @@
     "RewardGold": 800, "RewardItem": "x_potion", "RewardSkillPoints": 1, "RewardTickets": 1
   },
   {
-    "Id": "q_moor_slimes", "GiverRegion": "greenvalley", "GiverNode": "tithe", "Name": "Slime in the Cellar", "Giver": "Innkeeper", "Theme": "greenvalley", "Unlock": "greenvalley-01",
-    "Objective": { "Kind": "DefeatFamily", "Id": "slime", "Count": 6 },
+    "Id": "q_moor_slimes", "Name": "Slime in the Cellar", "Giver": "Innkeeper", "Theme": "greenvalley", "Unlock": "greenvalley-01",
+    "Objective": { "Kind": "DefeatFamily", "Stage": "greenvalley-02", "Id": "slime", "Count": 6 },
     "RewardGold": 220, "RewardItem": "healing_potion_basic", "RewardItemCount": 3
   },
   {
-    "Id": "q_moor_harpies", "GiverRegion": "greenvalley", "GiverNode": "tithe", "Name": "Harpies over the Wells", "Giver": "Innkeeper", "Theme": "greenvalley", "Unlock": "greenvalley-02", "Requires": "q_moor_slimes",
-    "Objective": { "Kind": "DefeatFamily", "Id": "harpy", "Count": 4 },
+    "Id": "q_moor_harpies", "Name": "Harpies over the Wells", "Giver": "Innkeeper", "Theme": "greenvalley", "Unlock": "greenvalley-02", "Requires": "q_moor_slimes",
+    "Objective": { "Kind": "DefeatFamily", "Stage": "greenvalley-02", "Id": "harpy", "Count": 4 },
     "RewardGold": 260, "RewardItem": "antidote", "RewardItemCount": 2
   },
   {
-    "Id": "q_moor_werewolf", "GiverRegion": "greenvalley", "GiverNode": "tithe", "Name": "The Beast of the Moors", "Giver": "Innkeeper", "Theme": "greenvalley", "Unlock": "greenvalley-02", "Requires": "q_moor_harpies",
-    "Objective": { "Kind": "Defeat", "Id": "werewolf00", "Count": 1 },
+    "Id": "q_moor_werewolf", "Name": "The Beast of the Moors", "Giver": "Innkeeper", "Theme": "greenvalley", "Unlock": "greenvalley-02", "Requires": "q_moor_harpies",
+    "Objective": { "Kind": "Defeat", "Stage": "greenvalley-02", "Id": "werewolf00", "Count": 1 },
     "RewardGold": 320, "RewardSkillPoints": 1, "RewardTickets": 1
   },
   {

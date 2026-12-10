@@ -15,7 +15,7 @@ namespace Convergence.App
     /// is a small round badge holding its UI icon, standing up and left of its node; a node with several shows them in a
     /// row. Settlements carry Services, camps Camp, and a stage a hunted bounty roams the bounty skull (<see cref="Derive"/>);
     /// a waystone's glint and a roadsign's board are <see cref="WorldMapLabels"/>' and the legend explains them too.
-    /// Quest givers, targets and turn-ins come from <c>Quests.MapMarks</c> (GG-T2055); others are placed with <see cref="Add"/>. Like the plates, a badge sits at
+    /// Side-story meetings mark their givers (GG-T2752 dropped the quest map marks); others are placed with <see cref="Add"/>. Like the plates, a badge sits at
     /// a zero-size art-pixel anchor that <see cref="WorldMapScreen"/> moves with the art's scale, keeps its own screen
     /// size, and takes no tap, so the node pin under it stays tappable.
     /// </summary>
@@ -62,10 +62,6 @@ namespace Convergence.App
                     && Bounties.OnStage(content, save, n.StageId).Count > 0)
                     list.Add((n.Id, MapMarker.Bounty));
             }
-            // GG-T2055: each quest's giver while it is on offer, its targets while under way, its turn-in once ready.
-            if (content != null && save != null)
-                foreach (var (node, mark, _) in Quests.MapMarks(content, save, region.Id))
-                    list.Add((node, mark == QuestMark.Giver ? MapMarker.QuestGiver : mark == QuestMark.TurnIn ? MapMarker.QuestTurnIn : MapMarker.QuestTarget));
             return list;
         }
 

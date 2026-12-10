@@ -31,7 +31,7 @@ namespace Convergence.App
             var all = C.QuestOrder;
             Section("Ready to hand in!", all.Where(q => Quests.State(C, S, q) == QuestState.Ready), (q, card) =>
             {
-                if (!Quests.AtGiver(C, S, q)) return; // GG-T2055: handed in at the giver's node; the card says where
+                if (TravelRules.OnTheRoad(S)) return; // GG-T2752: handed in at camp; the card says so
                 var b = RowIcon.IconButton("Hand in", RowKind.Quest, () => TurnIn(q), "btn--primary btn--small", card, confirmTap: true);
                 b.name = "quest-turnin-" + q.Id;
             });
@@ -73,16 +73,9 @@ namespace Convergence.App
                 Ui.Para(q.Summary, col);
                 Ui.Para(st == QuestState.Done ? Quests.Describe(C, q) : $"{Quests.Describe(C, q)}  {Quests.Progress(S, q)}/{Quests.Goal(q)}", col, st == QuestState.Ready ? "good" : "gold");
                 Ui.Para("Reward: " + Quests.RewardText(C, q), col, "dim");
-                if (st == QuestState.Ready && !Quests.AtGiver(C, S, q)) Ui.Para($"Hand it in at {Quests.GiverPlace(C, q)}.", col, "good").name = "quest-turnin-at-" + q.Id;
+                if (st == QuestState.Ready && TravelRules.OnTheRoad(S)) Ui.Para("Hand it in at camp.", col, "good").name = "quest-turnin-at-" + q.Id;
             }
             var actions = Ui.Actions(col);
-            // GG-T2055: the giver's node, or where the objective is worked, centred on the region map with its card open.
-            var spot = st == QuestState.Done ? null : Quests.MapSpot(C, S, q);
-            if (spot.HasValue)
-            {
-                string spotRegion = spot.Value.region, spotNode = spot.Value.node;
-                RowIcon.IconButton("Show on map", RowKind.Enter, () => App.Router.Push(new WorldMapScreen(spotRegion, spotNode)), "btn--small", actions).name = "quest-map-" + q.Id;
-            }
             if (canTalk) RowIcon.IconButton("Talk", RowKind.Talk, () => Talk(q), "btn--small", actions).name = "quest-talk-" + q.Id;
             else
             {

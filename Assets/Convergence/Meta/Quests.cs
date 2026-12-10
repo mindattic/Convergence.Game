@@ -10,14 +10,10 @@ namespace Convergence.Meta
     /// <summary>Where a quest stands for this save (§22.11, GG-T237).</summary>
     public enum QuestState { Locked, Available, Active, Ready, Done }
 
-    /// <summary>What a quest marks on the region map (GG-T2055): its giver while it is on offer, where its objective is
-    /// worked while it is under way, and the giver again once it is ready to hand in.</summary>
-    public enum QuestMark { Giver, Target, TurnIn }
-
     /// <summary>
     /// Optional side quests (§22.11, GG-T237): offered by Camp conversations (dialogue <c>StartQuest</c>), tracked in the
     /// journal, progressed by battles (<see cref="RecordBattle"/>, next to the bounty in <c>BattleFactory.Commit</c>) and
-    /// handed in from Camp. Separate from the bounty board: any number may run at once and none ever gates the campaign.
+    /// handed in at camp (GG-T2752). Separate from the bounty board: any number may run at once and none ever gates the campaign.
     /// </summary>
     public static class Quests
     {
@@ -106,20 +102,19 @@ namespace Convergence.Meta
         }
 
         /// <summary>Progress from one finished stage battle (victories only, like the bounty board). Returns a note per
-        /// quest it moved ("Quest — Wolves at the Wells: 4/6") for the results screen. GG-T1755: a won library Defend battle
-        /// while the caravan stands on the objective's node holds it; a won library WildBoss battle that felled one of the
-        /// objective's family slays the boss.</summary>
+        /// quest it moved ("Quest — Wolves at the Wells: 4/6") for the results screen. GG-T2752: a Defeat/DefeatFamily objective
+        /// pinned to a <see cref="QuestObjective.Stage"/> counts only that stage's kills.</summary>
         public static List<string> RecordBattle(ContentDb c, SaveData s, BattleState battle)
         {
             var notes = new List<string>();
             if (battle == null || battle.Phase != BattlePhase.Victory) return notes;
             var own = battle.Units.Where(u => u.IsHero && !u.IsGuest && !u.IsVisitor).ToList();
-            var kind = LibraryKind(c, battle.Stage?.Id);
             foreach (var q in c.QuestOrder)
             {
                 if (!s.Quests.Active.TryGetValue(q.Id, out var have) || IsReady(c, s, q)) continue;
                 var o = q.Objective;
                 int next = have;
+                if (o.Stage != null && !Same(o.Stage, battle.Stage?.Id)) continue;
                 if (o.Kind == QuestObjectiveKind.Defeat && battle.Results.Kills.TryGetValue(o.Id, out var n)) next = Math.Min(Goal(q), have + n);
                 else if (o.Kind == QuestObjectiveKind.DefeatFamily)
                 {
@@ -129,10 +124,6 @@ namespace Convergence.Meta
                 else if (o.Kind == QuestObjectiveKind.ClearStage && string.Equals(battle.Stage.Id, o.Id, StringComparison.OrdinalIgnoreCase)
                          && (o.MaxHeroes <= 0 || own.Count <= o.MaxHeroes) && (!o.NoneFallen || own.All(u => u.Alive)))
                     next = 1;
-                else if (o.Kind == QuestObjectiveKind.Defend && kind == BattleKind.Defend && AtNode(s, o)) next = 1;
-                else if (o.Kind == QuestObjectiveKind.SlayBoss && kind == BattleKind.WildBoss
-                         && battle.Results.Kills.Any(k => k.Value > 0 && string.Equals(c.TryClass(k.Key)?.DropTable, o.Id, StringComparison.OrdinalIgnoreCase)))
-                    next = 1;
                 if (next == have) continue;
                 s.Quests.Active[q.Id] = next;
                 notes.Add(next >= Goal(q) ? $"{q.Name}: ready to hand in!" : $"{q.Name}: {next}/{Goal(q)}");
@@ -140,138 +131,45 @@ namespace Convergence.Meta
             return notes;
         }
 
-        /// <summary>The library kind of a battle's stage (<see cref="LibraryBattles.IdPrefix"/> + the library battle's id), or
-        /// null for an authored stage.</summary>
-        private static BattleKind? LibraryKind(ContentDb c, string stageId)
-        {
-            if (!LibraryBattles.IsStage(stageId)) return null;
-            var id = stageId.Substring(LibraryBattles.IdPrefix.Length);
-            return c.Battles.Find(b => b != null && string.Equals(b.Id, id, StringComparison.OrdinalIgnoreCase))?.Kind;
-        }
-
-        private static bool AtNode(SaveData s, QuestObjective o, string regionId = null, string nodeId = null) =>
-            string.Equals(regionId ?? s.World?.RegionId, o.Region, StringComparison.OrdinalIgnoreCase)
-            && string.Equals(nodeId ?? s.World?.NodeId, o.Id, StringComparison.OrdinalIgnoreCase);
-
-        /// <summary>The caravan dug at a map node (GG-T1755): every active Treasure quest on that node is found. Returns a note
-        /// per quest it moved, like <see cref="RecordBattle"/>.</summary>
-        public static List<string> RecordDig(ContentDb c, SaveData s, string regionId, string nodeId) =>
-            RecordNode(c, s, QuestObjectiveKind.Treasure, regionId, nodeId);
-
-        /// <summary>The caravan arrived at a map node (GG-T1755): every active Escort quest bound there whose guest is still
-        /// with you (not in <see cref="SaveData.LostGuests"/>) is delivered.</summary>
-        public static List<string> RecordArrival(ContentDb c, SaveData s, string regionId, string nodeId) =>
-            RecordNode(c, s, QuestObjectiveKind.Escort, regionId, nodeId);
-
-        private static List<string> RecordNode(ContentDb c, SaveData s, QuestObjectiveKind kind, string regionId, string nodeId)
-        {
-            var notes = new List<string>();
-            if (regionId == null || nodeId == null) return notes;
-            foreach (var q in c.QuestOrder)
-            {
-                var o = q.Objective;
-                if (o?.Kind != kind || !s.Quests.Active.TryGetValue(q.Id, out var have) || have >= Goal(q) || !AtNode(s, o, regionId, nodeId)) continue;
-                if (kind == QuestObjectiveKind.Escort && (o.Hero == null || s.LostGuests.Contains(o.Hero))) continue;
-                s.Quests.Active[q.Id] = 1;
-                notes.Add($"{q.Name}: ready to hand in!");
-            }
-            return notes;
-        }
-
         private static bool Same(string a, string b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
 
-        /// <summary>GG-T2055: does the quest name a giver node that is on the map?</summary>
-        public static bool HasGiverNode(ContentDb c, QuestDef q) => q?.GiverNode != null && c?.Node(q.GiverRegion, q.GiverNode) != null;
-
-        /// <summary>GG-T2055: can the quest be handed in where the caravan stands? Always for a quest with no giver node
-        /// (a companion, a Camp NPC) or a save not on the overworld yet; else only at the giver's node.</summary>
-        public static bool AtGiver(ContentDb c, SaveData s, QuestDef q) =>
-            !HasGiverNode(c, q) || s?.World?.RegionId == null || (Same(s.World.RegionId, q.GiverRegion) && Same(s.World.NodeId, q.GiverNode));
-
-        /// <summary>The giver node's name ("The Hamlet of Tithe"), or null for a quest with none.</summary>
-        public static string GiverPlace(ContentDb c, QuestDef q)
+        /// <summary>GG-T2752: where a quest's objective is worked, as (theme id, stage id) campaign Stage entries in campaign
+        /// order: its pinned <see cref="QuestObjective.Stage"/>, its ClearStage stage, or every Stage entry fielding its foe
+        /// (Defeat) or a foe of its family (DefeatFamily). Empty for an objective with no place (Bring, Recruit, ...).</summary>
+        public static List<(string themeId, string stageId)> TargetEntries(ContentDb c, QuestDef q)
         {
-            if (!HasGiverNode(c, q)) return null;
-            var n = c.Node(q.GiverRegion, q.GiverNode);
-            return string.IsNullOrWhiteSpace(n.Name) ? n.Id : n.Name;
-        }
-
-        /// <summary>GG-T2055: the nodes of a region where the quest's objective is worked, in node order: the objective's own
-        /// node (Defend, Treasure, Escort), the node holding its stage (ClearStage), or every stage node that fields its foe
-        /// (Defeat) or a foe of its family (DefeatFamily). Empty for an objective with no place (Bring, Recruit, a roaming
-        /// Wild boss).</summary>
-        public static List<string> TargetNodes(ContentDb c, QuestDef q, string regionId)
-        {
-            var list = new List<string>();
+            var list = new List<(string, string)>();
             var o = q?.Objective;
-            var r = regionId == null ? null : c?.Region(regionId);
-            if (o == null || r?.Nodes == null) return list;
-            foreach (var n in r.Nodes)
+            if (o == null || c?.Campaign?.Themes == null) return list;
+            foreach (var t in c.Campaign.Themes)
             {
-                if (n == null || string.IsNullOrEmpty(n.Id)) continue;
-                var stage = string.IsNullOrEmpty(n.StageId) ? null : c.TryStage(n.StageId);
-                bool hit = false;
-                switch (o.Kind)
+                if (t?.Entries == null) continue;
+                foreach (var e in t.Entries)
                 {
-                    case QuestObjectiveKind.Defend:
-                    case QuestObjectiveKind.Treasure:
-                    case QuestObjectiveKind.Escort: hit = Same(r.Id, o.Region) && Same(n.Id, o.Id); break;
-                    case QuestObjectiveKind.ClearStage: hit = stage != null && Same(stage.Id, o.Id); break;
-                    case QuestObjectiveKind.DefeatFamily: hit = QuestCatalog.Fields(c, stage, o.Id); break;
-                    case QuestObjectiveKind.Defeat:
-                        hit = stage?.Waves != null && stage.Waves.Any(wv => wv?.Enemies != null && wv.Enemies.Any(e => e != null && Same(e.Class, o.Id)));
-                        break;
+                    if (e == null || e.Kind != EntryKind.Stage || string.IsNullOrEmpty(e.Id)) continue;
+                    bool hit;
+                    if (o.Stage != null) hit = (o.Kind == QuestObjectiveKind.Defeat || o.Kind == QuestObjectiveKind.DefeatFamily) && Same(e.Id, o.Stage);
+                    else switch (o.Kind)
+                    {
+                        case QuestObjectiveKind.ClearStage: hit = Same(e.Id, o.Id); break;
+                        case QuestObjectiveKind.DefeatFamily: hit = QuestCatalog.Fields(c, c.TryStage(e.Id), o.Id); break;
+                        case QuestObjectiveKind.Defeat: hit = QuestCatalog.FieldsClass(c.TryStage(e.Id), o.Id); break;
+                        default: hit = false; break;
+                    }
+                    if (hit) list.Add((t.Id, e.Id));
                 }
-                if (hit) list.Add(n.Id);
             }
             return list;
         }
 
-        /// <summary>GG-T2055: every quest mark on a region's map, as (node id, mark, quest) in quest order: the giver of each
-        /// quest on offer, the target nodes of each quest under way, and the giver of each quest ready to hand in.</summary>
-        public static List<(string node, QuestMark mark, QuestDef quest)> MapMarks(ContentDb c, SaveData s, string regionId)
-        {
-            var list = new List<(string, QuestMark, QuestDef)>();
-            if (c == null || s?.Quests == null || regionId == null) return list;
-            foreach (var q in c.QuestOrder)
-            {
-                var st = State(c, s, q);
-                bool here = HasGiverNode(c, q) && Same(q.GiverRegion, regionId);
-                if (st == QuestState.Available && here) list.Add((q.GiverNode, QuestMark.Giver, q));
-                else if (st == QuestState.Ready && here) list.Add((q.GiverNode, QuestMark.TurnIn, q));
-                else if (st == QuestState.Active)
-                    foreach (var node in TargetNodes(c, q, regionId)) list.Add((node, QuestMark.Target, q));
-            }
-            return list;
-        }
-
-        /// <summary>GG-T2055: where "Show on map" takes a quest, or null when it has no place: a quest under way goes to its
-        /// first target node (the caravan's region first, then any region), every other quest, and one with no target on
-        /// any map, to its giver.</summary>
-        public static (string region, string node)? MapSpot(ContentDb c, SaveData s, QuestDef q)
-        {
-            if (c == null || q == null) return null;
-            if (s != null && State(c, s, q) == QuestState.Active && c.World?.Regions != null)
-            {
-                var regions = c.World.Regions.Where(r => r != null).OrderBy(r => Same(r.Id, s.World?.RegionId) ? 0 : 1);
-                foreach (var r in regions)
-                {
-                    var nodes = TargetNodes(c, q, r.Id);
-                    if (nodes.Count > 0) return (r.Id, nodes[0]);
-                }
-            }
-            if (HasGiverNode(c, q)) return (q.GiverRegion, q.GiverNode);
-            return null;
-        }
-
-        /// <summary>Hands a finished quest in, at its giver's node when it names one (GG-T2055): Bring items are given over, then gold, item, skill points (each active-party
+        /// <summary>Hands a finished quest in, only at camp (GG-T2752, not on the road): Bring items are given over, then gold, item, skill points (each active-party
         /// hero) and the follow-up flag are paid.</summary>
         public static Result TurnIn(ContentDb c, SaveData s, string id)
         {
             var q = c.TryQuest(id);
             if (q == null || !s.Quests.Active.ContainsKey(q.Id)) return Result.Fail("Not under way");
             if (!IsReady(c, s, q)) return Result.Fail("Not finished yet");
-            if (!AtGiver(c, s, q)) return Result.Fail($"Hand it in at {GiverPlace(c, q)}"); // GG-T2055
+            if (TravelRules.OnTheRoad(s)) return Result.Fail("Hand it in at camp"); // GG-T2752
             if (q.Objective.Kind == QuestObjectiveKind.Bring) s.AddItem(q.Objective.Id, -Goal(q));
             if (q.Objective.Kind == QuestObjectiveKind.PayGold) s.Gold -= Goal(q);
             var paid = new List<string>();
@@ -318,14 +216,6 @@ namespace Convergence.Meta
                 case QuestObjectiveKind.ReachLevel: return $"{HeroName(c, o.Hero)} reaches Lv {Goal(q)}";
                 case QuestObjectiveKind.LearnSkill: return $"{HeroName(c, o.Hero)} learns {c.TryAbility(o.Id)?.Name ?? o.Id}";
                 case QuestObjectiveKind.PayGold: return $"Pay {Goal(q)}g";
-                case QuestObjectiveKind.Defend: return $"Defend {NodeName(c, o)}";
-                case QuestObjectiveKind.SlayBoss:
-                {
-                    var fam = QuestCatalog.FamilyClasses(c, o.Id);
-                    return $"Slay the Wild {(fam.Count > 0 ? fam[0].Name : o.Id)}";
-                }
-                case QuestObjectiveKind.Treasure: return $"Dig at {NodeName(c, o)}";
-                case QuestObjectiveKind.Escort: return $"Escort {HeroName(c, o.Hero)} to {NodeName(c, o)}";
                 default:
                 {
                     var line = $"Clear {c.TryStage(o.Id)?.Name ?? o.Id}";
@@ -349,8 +239,6 @@ namespace Convergence.Meta
             if (q.RewardFlag != null) parts.Add("a new conversation");
             return string.Join(" + ", parts);
         }
-
-        private static string NodeName(ContentDb c, QuestObjective o) => c.Node(o.Region, o.Id)?.Name ?? o.Id;
 
         private static string HeroName(ContentDb c, string hero) => hero == null ? "Any hero" : c.TryClass(hero)?.Name ?? hero;
 

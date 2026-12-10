@@ -11,7 +11,7 @@ namespace Convergence.App
     /// GG-T2492 (BIBLE 28.15.1): Move on. The wagon train sets out for the next waypoint on its route and rolls along the
     /// leg's computed path (through the canyons, along the rivers to their crossings, GG-T2513) over a few seconds, the
     /// road ahead dotted and shrinking behind it, with the travel bed playing; on arrival the save records it
-    /// (<see cref="CaravanRoute.Arrive"/>, <see cref="WorldSaveAdapter.Store"/>, <see cref="Quests.RecordArrival"/>) and the
+    /// (<see cref="CaravanRoute.Arrive"/>, <see cref="WorldSaveAdapter.Store"/>) and the
     /// new waypoint's card opens. Refused, in words, by <see cref="CaravanRoute.CanAdvance"/>. Under Reduce Motion it
     /// arrives at once. Input is held while it moves; leaving the map mid-leg lands the caravan at the waypoint.
     /// </summary>
@@ -94,7 +94,6 @@ namespace Convergence.App
             var s = App.Save;
             CaravanRoute.Arrive(region, p);
             WorldSaveAdapter.Store(s.World, region, p);
-            Quests.RecordArrival(c, s, region.Id, to);
             App.Persist();
             var n = region.TryNode(to);
             if (n == null) return;
