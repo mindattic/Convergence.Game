@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
@@ -426,6 +427,10 @@ namespace Convergence.Meta
                 s.Version = 38;
             }
             s.Requests ??= new Dictionary<string, RequestSave>(StringComparer.OrdinalIgnoreCase);
+            // GG-T2782: the 15 themes folded into 8 regions. An older save's retired region ids move to the region that absorbed
+            // them and its furthest clear is re-read under the new order (below, after Notes.Clear, before any step reads it).
+            bool beforeRegionFold = s.Version < 39;
+            if (s.Version < 39) s.Version = 39;
             s.SeenEntries ??= new HashSet<string>();
             s.RegionReach ??= new Dictionary<string, string>();
             s.Pass ??= new PassSave();
@@ -466,6 +471,7 @@ namespace Convergence.Meta
             // Only for saves from before the gate (beforeGearGate): on a newer save it would re-grant, free, a proficiency
             // the Inn's Respec just refunded while the gear stayed on.
             Notes.Clear();
+            if (beforeRegionFold) FoldRetiredRegions(s, c);
             if (c != null)
             {
                 int merged = ResolveAbilityAliases(s, c.AbilityAliases);
@@ -511,6 +517,85 @@ namespace Convergence.Meta
                 for (int i = 0; i < f - 1; i++)
                     if (Progression.IsBeat(region.Entries[i])) s.SeenEntries.Add(Progression.EntryKey(region.Entries[i]));
                 if (!s.RegionReach.ContainsKey(region.Id)) s.RegionReach[region.Id] = Progression.EntryKey(region.Entries[f - 1]);
+            }
+        }
+
+        /// <summary>GG-T2782: the theme ids retired when the 15-theme campaign folded into 8 regions, each to the region that
+        /// absorbed its stages (stage ids did not change).</summary>
+        public static readonly IReadOnlyDictionary<string, string> RetiredRegions = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["greenvalley2"] = "greenvalley", ["swamp2"] = "swamp", ["desert2"] = "desert",
+            ["cave2"] = "cave", ["still"] = "cave", ["cityruins2"] = "cityruins", ["cathedral"] = "cityruins",
+        };
+
+        /// <summary>GG-T2782 (save v39): an older save lands in the 8-region campaign. Every retired region id it holds
+        /// (<see cref="RetiredRegions"/>) moves to the absorbing region: the "region:&lt;id&gt;" marks in SeenCrawls and
+        /// CampKitsEarned, the region crawl's entry key in SeenEntries, Codex places, Camps, RegionCheckpoint (the absorbing
+        /// region's own is kept), the legacy expedition's theme and the overworld region. A merged region's
+        /// <see cref="SaveData.RegionReach"/> takes the furthest of its keys under the new entry order, counting a region with no
+        /// stored reach at its derived frontier, so the fold never locks what was open. With content,
+        /// <see cref="SaveData.HighestClearedStage"/> (a campaign index from the old order) is re-read as the furthest cleared
+        /// stage id under the new order, never carried. Idempotent.</summary>
+        public static void FoldRetiredRegions(SaveData s, ContentDb c)
+        {
+            if (s == null) return;
+            string To(string id) => id != null && RetiredRegions.TryGetValue(id, out var to) ? to : null;
+            void Rekey(HashSet<string> set, string prefix)
+            {
+                if (set == null) return;
+                foreach (var kv in RetiredRegions)
+                    if (set.Remove(prefix + kv.Key)) set.Add(prefix + kv.Value);
+            }
+            Rekey(s.SeenCrawls, "region:");
+            Rekey(s.CampKitsEarned, "region:");
+            Rekey(s.SeenEntries, EntryKind.Crawl + ":region/");
+            foreach (var kv in RetiredRegions)
+            {
+                string from = CodexKinds.Key(CodexKinds.Place, kv.Key), into = CodexKinds.Key(CodexKinds.Place, kv.Value);
+                if (s.Codex != null && s.Codex.Remove(from)) s.Codex.Add(into);
+                if (s.CodexRead != null && s.CodexRead.Remove(from)) s.CodexRead.Add(into);
+            }
+            if (s.Camps != null)
+            {
+                foreach (var camp in s.Camps) if (camp != null && To(camp.Region) is string to) camp.Region = to;
+                var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                s.Camps.RemoveAll(camp => camp == null || !seen.Add(camp.Region + "|" + camp.After));
+            }
+            if (s.RegionCheckpoint != null)
+                foreach (var kv in RetiredRegions)
+                    if (s.RegionCheckpoint.TryGetValue(kv.Key, out var at))
+                    {
+                        s.RegionCheckpoint.Remove(kv.Key);
+                        if (!s.RegionCheckpoint.ContainsKey(kv.Value)) s.RegionCheckpoint[kv.Value] = at;
+                    }
+            if (s.Expedition != null && To(s.Expedition.ThemeId) is string exp) s.Expedition.ThemeId = exp;
+            if (s.World != null && To(s.World.RegionId) is string wr) s.World.RegionId = wr;
+            if (c == null) return;
+            // The furthest clear under the new order, from the set of cleared ids (the old index ordered the old 15 themes).
+            var stages = c.CampaignStages();
+            int highest = -1;
+            for (int i = 0; i < stages.Count; i++)
+                if (s.ClearedStages != null && s.ClearedStages.Contains(stages[i].Id)) highest = i;
+            if (highest != s.HighestClearedStage) Notes.Add($"furthest clear re-read under the 8-region order: {s.HighestClearedStage} -> {highest} (GG-T2782)");
+            s.HighestClearedStage = highest;
+            if (s.RegionReach == null) return;
+            var cleared = Progression.EverCleared(c, s);
+            foreach (var group in RetiredRegions.GroupBy(kv => kv.Value, StringComparer.OrdinalIgnoreCase))
+            {
+                var keys = new List<string>();
+                foreach (var kv in group)
+                    if (s.RegionReach.TryGetValue(kv.Key, out var k)) { keys.Add(k); s.RegionReach.Remove(kv.Key); }
+                if (keys.Count == 0) continue;
+                var region = Progression.Region(c, group.Key);
+                if (region == null) continue;
+                // An entry index reached (-1 = the start); a region with no stored reach stands at its derived frontier.
+                int Index(string k) => string.IsNullOrEmpty(k) ? -1 : region.Entries.FindIndex(e => Progression.EntryKey(e) == k) is int at && at >= 0 ? at : int.MinValue;
+                bool own = s.RegionReach.TryGetValue(region.Id, out var ownKey);
+                int best = own ? Index(ownKey) : Progression.DerivedFrontier(region, cleared) - 1;
+                string bestKey = own ? ownKey : null;
+                foreach (var k in keys)
+                    if (Index(k) is int i && i != int.MinValue && i > best) { best = i; bestKey = k; }
+                if (bestKey != null) s.RegionReach[region.Id] = bestKey;
             }
         }
 
