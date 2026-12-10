@@ -457,8 +457,10 @@ namespace Convergence.App
             el.RegisterCallback<ClickEvent>(ev => { ev.StopPropagation(); InspectCard.ShowTerm(el, entry); });
         }
 
-        /// <summary>GG-T2626: the items a stage's wave enemies can drop (their classes' drop tables, chance above 0), each once,
-        /// in wave and table order. The per-item test is <see cref="RequestCatalog.Drops"/>.</summary>
+        /// <summary>GG-T2626/GG-T2772: the crafting materials and quest items a stage's wave enemies can drop (their classes'
+        /// drop tables, chance above 0), each once, most likely first (its best chance across the tables; ties keep wave and
+        /// table order). Gear, consumables and currency rolls are left out: the strip is for what is worth farming.
+        /// The per-item test for "Where to farm" is <see cref="RequestCatalog.Drops"/>.</summary>
         public static List<string> StageDrops(ContentDb c, StageDef st)
         {
             var ids = new List<string>();
@@ -470,16 +472,23 @@ namespace Convergence.App
                         var table = en == null ? null : c.TryClass(en.Class)?.DropTable;
                         if (table == null || !c.DropTables.TryGetValue(table, out var dt) || dt?.Entries == null) continue;
                         foreach (var de in dt.Entries)
-                            if (de != null && de.Chance > 0f && c.TryItem(de.Item) != null && !ids.Contains(de.Item)) ids.Add(de.Item);
+                        {
+                            if (de == null || de.Chance <= 0f) continue;
+                            var it = c.TryItem(de.Item);
+                            if (it == null || (it.Type != ItemType.CraftingMaterial && it.Type != ItemType.QuestItem)) continue;
+                            if (!best.TryGetValue(de.Item, out var prev)) ids.Add(de.Item);
+                            if (de.Chance > prev) best[de.Item] = de.Chance;
+                        }
                     }
-            return ids;
+            return ids.OrderByDescending(id => best[id]).ToList();
         }
 
         /// <summary>Most drop icons a row's strip shows before "+n" (mobile: one compact line).</summary>
-        private const int DropIcons = 4;
+        private const int DropIcons = 3;
+            var best = new Dictionary<string, float>();
 
         /// <summary>GG-T2626: under an open stage row, one compact line of what it drops: "Drops" (tap: the glossary term),
-        /// then up to <see cref="DropIcons"/> item icons, each tap-tipping its item card, and "+n" for the rest (tap: their
+        /// then up to <see cref="DropIcons"/> material icons (GG-T2772), each tap-tipping its item card, and "+n" only for further materials (tap: their
         /// names). Tap-tips only, no hover (mobile).</summary>
         private void DropsStrip(StageDef st, VisualElement list)
         {
@@ -492,7 +501,7 @@ namespace Convergence.App
             var cap = Ui.Caption("Drops", strip, "dim");
             cap.style.marginRight = Space.S8;
             Tip(cap, "drops");
-            int shown = ids.Count > DropIcons ? DropIcons - 1 : ids.Count;
+            int shown = System.Math.Min(ids.Count, DropIcons);
             for (int k = 0; k < shown; k++)
             {
                 var it = C.TryItem(ids[k]);
