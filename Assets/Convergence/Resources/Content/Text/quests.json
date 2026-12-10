@@ -407,7 +407,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:46d1a99272977210cdcbbd7e5a835e3eb0fb9a1f60fe161dfa879605d303eba0",
+      "hash": "sha256:ef292a2447db4cc66c8bf574644781d4181b36d38234bb017d08e2ab163281c9",
       "about": [
         "character-innkeeper",
         "place-greenvalley"
@@ -415,9 +415,9 @@
       "speakers": [],
       "payload": {
         "title": "Harpies over the Wells",
-        "brief": "Harpies nest over the wells and steal anything shiny. Drive off four so the water carriers can work.",
+        "brief": "Harpies nest over the wells and steal anything shiny. Drive off two so the water carriers can work.",
         "giver": "character-innkeeper",
-        "complete": "Four fewer harpies. The wells are quiet again."
+        "complete": "Two fewer harpies. The wells are quiet again."
       }
     },
     "quest:q_moor_slimes": {
@@ -426,7 +426,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:5636575a210c6e4a5e765aff20d85e27401287b7ad87dc29cc6aad6b87d13751",
+      "hash": "sha256:f75449e81051e609682b4212b056c639c624472cdd8afaffb56805bae90d91e0",
       "about": [
         "character-innkeeper",
         "place-greenvalley"
@@ -434,9 +434,9 @@
       "speakers": [],
       "payload": {
         "title": "Slime in the Cellar",
-        "brief": "Something's living in the innkeeper's cellar and eating the stores. Clear out six slimes.",
+        "brief": "Something's living in the innkeeper's cellar and eating the stores. Clear out two slimes.",
         "giver": "character-innkeeper",
-        "complete": "Six slimes gone. The cheese did not survive."
+        "complete": "Two slimes gone. The cheese did not survive."
       }
     },
     "quest:q_moor_werewolf": {

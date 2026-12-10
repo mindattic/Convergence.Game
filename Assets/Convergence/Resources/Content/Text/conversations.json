@@ -9223,7 +9223,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:9845e57ccfde58af21e7a7f0187b256d5e20c05b2c981a39c4264a852de69c25",
+      "hash": "sha256:eda20afe939996da0e5dd33f9b815fd76359f86d76b76146f6a803cdfc1d7b35",
       "about": [
         "character-innkeeper"
       ],
@@ -9237,7 +9237,7 @@
           {
             "id": "ask",
             "speaker": "character-innkeeper",
-            "line": "Harpies are nesting over the wells and stealing anything shiny. Four of them gone, and the water carriers can breathe again.",
+            "line": "Harpies are nesting over the wells and stealing anything shiny. Two of them gone, and the water carriers can breathe again.",
             "choices": [
               {
                 "text": "We'll deal with them.",
@@ -9252,7 +9252,7 @@
           {
             "id": "yes",
             "speaker": "character-innkeeper",
-            "line": "Four. Mind your rings."
+            "line": "Two. Mind your rings."
           },
           {
             "id": "no",
@@ -9268,7 +9268,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:7984cf767f598613d0a78ea0042a77fc9ba7e0483972c6d37cd2fb82a1d42af5",
+      "hash": "sha256:6ca5a2bac5df4ba5814bf7bfde1c7000dc6a9bf9539eb24785f932c0e999cca6",
       "about": [
         "character-innkeeper"
       ],
@@ -9282,7 +9282,7 @@
           {
             "id": "ask",
             "speaker": "character-innkeeper",
-            "line": "Something's living in the cellar, and it's eating the cheese. Six slimes, at least. I'd go myself, but I like my boots.",
+            "line": "Something's living in the cellar, and it's eating the cheese. Two slimes, at least. I'd go myself, but I like my boots.",
             "choices": [
               {
                 "text": "We'll clear it.",
@@ -9297,7 +9297,7 @@
           {
             "id": "yes",
             "speaker": "character-innkeeper",
-            "line": "Six. And save the cheese if you can."
+            "line": "Two. And save the cheese if you can."
           },
           {
             "id": "no",
@@ -9706,7 +9706,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b788346f68b60201b22f496e685ade1fcabc561b49b3fb45ee2632e12bac0f1f",
+      "hash": "sha256:04f2bdc4f79899a863b26471e2afa4fafc812a26a5b5d7fe258d45eec0701f14",
       "about": [
         "character-innkeeper"
       ],
@@ -9735,7 +9735,7 @@
           {
             "id": "yes",
             "speaker": "character-innkeeper",
-            "line": "Five. Bring the barrels back full."
+            "line": "One. Bring the barrels back full."
           },
           {
             "id": "no",
