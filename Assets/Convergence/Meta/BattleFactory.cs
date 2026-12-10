@@ -213,12 +213,14 @@ namespace Convergence.Meta
             }
             else if (rep.Escaped)
             {
-                // Escaping keeps wounds (no defeat reset) and grants nothing.
+                // Escaping keeps wounds (no defeat reset) and grants nothing. GG-T2617 (§34.3.4): like a retreat it keeps the
+                // CampKits.RetreatFloor, so running away is never a soft lock.
                 foreach (var u in battle.Units.Where(u => u.IsHero && !u.IsVisitor))
                 {
                     var h = s.Hero(u.Def.Id);
                     if (h != null) h.Hp = u.Alive ? (u.Hp >= u.MaxHp ? 0 : u.Hp) : 1;
                 }
+                CampKits.ApplyRetreatFloor(c, s);
             }
             else if (rep.Retreated)
             {
@@ -247,7 +249,7 @@ namespace Convergence.Meta
             }
             else
             {
-                foreach (var id in s.Party) { var h = s.Hero(id); if (h != null) h.Hp = 0; } // defeat = retry at full (§22.2)
+                foreach (var id in s.Party) { var h = s.Hero(id); if (h != null) h.Hp = 0; } // GG-T2617 (owner, §34.4.3): a wipe is the one loss that heals to full, back at the checkpoint; the lost progress is its cost
                 var wipeRegion = c.ThemeOf(battle.Stage.Id); // GG-T2744 (§34.4): a wipe falls back to the region's checkpoint, healed
                 if (wipeRegion != null) Checkpoints.Wipe(c, s, wipeRegion.Id);
                 GrantHardWonXp(s, battle, r, rep);

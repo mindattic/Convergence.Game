@@ -301,7 +301,7 @@ namespace Convergence.App
             if (max > 0) Tile(row, Art.UiIcon("stat-hp"), $"{Ui.Count(hp)}/{Ui.Count(max)}", "Party HP", hp < max ? "warn" : "good", "travel-hp");
             Tile(row, Art.UiIcon("stat-mana"), Ui.Count(report.CarriedMana), "Mana", report.CarriedMana > 0 ? null : "dim", "travel-orbs");
             if (report.MedicHealed > 0) Tile(row, Art.UiIcon("station-caravan"), $"+{report.MedicHealed} HP", "Medic Wagon", "good", "travel-medic");
-            Ui.Para("Wounds carry to the next battle until the Inn or the Medic Wagon heals them.", w, "dim").style.whiteSpace = WhiteSpace.Normal;
+            Ui.Para("Wounds carry to the next battle until you camp or reach a settlement.", w, "dim").style.whiteSpace = WhiteSpace.Normal;
         }
 
         /// <summary>A summary tile: the icon over the value (heavy, <paramref name="tone"/>) over a dim caption; tiles share

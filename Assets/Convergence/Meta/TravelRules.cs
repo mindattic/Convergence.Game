@@ -50,7 +50,8 @@ namespace Convergence.Meta
         public static int StartMana(SaveData s) => OnTheRoad(s) ? Math.Max(0, s.CarriedMana) : 0;
 
         /// <summary>After a battle (wounds are already written by the commit): a win has the Medic Wagon patch the party,
-        /// camped or not (GG-T2058: wounds carry from battle to battle until the Inn or the wagon heals them). On the road a
+        /// camped or not (GG-T2058). GG-T2617 (§34.3.2): nothing here heals to full; wounds carry from stage to stage until a
+        /// camp or settlement rest (<see cref="Checkpoints"/>, <see cref="CampKits.MakeCamp"/>). On the road a
         /// win also carries the pool's <paramref name="manaLeft"/> points on, and any other ending falls back to camp with no
         /// mana. Returns the points now carried (0 at camp) and, through <paramref name="medicHealed"/>, the HP the wagon
         /// gave.</summary>
@@ -69,14 +70,20 @@ namespace Convergence.Meta
     }
 
     /// <summary>GG-T1785: the Medic Wagon's wagon medic patches up a share of each party hero's missing HP after every battle
-    /// won, on the road or not (GG-T2058). The share is the upgrade level's Value, clamped to 0..1 (caravan.json "medic_wagon").</summary>
+    /// won, on the road or not (GG-T2058). The share is the upgrade level's Value, clamped to 0..1 (caravan.json "medic_wagon").
+    /// GG-T2617 (§34.3.2): it is a partial patch, never a rest: it lifts no hero above <see cref="Ceiling"/> of max HP, so only
+    /// a camp or settlement brings the party back to full.</summary>
     public static class MedicWagon
     {
+        /// <summary>GG-T2617: the share of max HP the patch stops at. Half keeps the badly hurt in the fight without
+        /// replacing camping; a hero already at or above it gets nothing.</summary>
+        public const float Ceiling = 0.5f;
+
         public static float Share(ContentDb c, SaveData s) =>
             Math.Max(0f, Math.Min(1f, CaravanUpgrades.Value(c, s, CaravanUpgrades.MedicWagon)));
 
-        /// <summary>Heals each wounded, standing party hero by the share of their missing HP (rounded up); a hero brought to
-        /// full reads Hp 0, as everywhere in the save. Returns the total HP healed.</summary>
+        /// <summary>Heals each wounded, standing party hero by the share of their missing HP (rounded up), up to
+        /// <see cref="Ceiling"/> of max HP; a full hero reads Hp 0, as everywhere in the save. Returns the total HP healed.</summary>
         public static int Patch(ContentDb c, SaveData s)
         {
             float share = Share(c, s);
@@ -89,10 +96,11 @@ namespace Convergence.Meta
                 int max = Progression.Preview(c, h).MaxHp;
                 int missing = max - h.Hp;
                 if (missing <= 0) { h.Hp = 0; continue; }
-                int heal = Math.Min(missing, (int)Math.Ceiling(missing * share));
+                int cap = Math.Min(max - 1, (int)Math.Floor(max * Ceiling));
+                if (h.Hp >= cap) continue;
+                int heal = Math.Min(cap - h.Hp, (int)Math.Ceiling(missing * share));
                 healed += heal;
                 h.Hp += heal;
-                if (h.Hp >= max) h.Hp = 0;
             }
             return healed;
         }

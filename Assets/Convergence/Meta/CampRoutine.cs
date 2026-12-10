@@ -113,7 +113,13 @@ namespace Convergence.Meta
                 }
             }
             Phase("repair");
-            if (inn && s.Roster.Any(h => Inn.MissingHp(c, s, h) > 0)) Note(CampRestService.Rest(s, out _));
+            // GG-T2617 (§34.3): the free hub rest heals only at a camp; on the road it must make camp first, spending a Camp
+            // Kit (CampKits.MakeCamp), the same rule as the hub's Rest. With no kit the party fights on wounded.
+            if (inn && s.Roster.Any(h => Inn.MissingHp(c, s, h) > 0))
+            {
+                var camp = TravelRules.OnTheRoad(s) ? CampKits.MakeCamp(s) : Result.Success("");
+                Note(camp.Ok ? CampRestService.Rest(s, out _) : camp);
+            }
             Phase("inn");
 
             // The Bounty Board is the player's own hunt (GG-T431): the routine never takes, hunts or claims a bounty.
