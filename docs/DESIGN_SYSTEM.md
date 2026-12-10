@@ -23,6 +23,7 @@ The theme is **Manapunk** (§11.5): smoked-glass panes, pewter rails, one mana-b
 | R7 | **Touch targets are at least 132 × 132 design px** (44 pt on the reference phone), and at least 48 dp on Android and 44 pt on iOS on every screen (GG-T2144: `TapTarget` grows them on narrow logical widths), with at least 24 px between neighbours. | POLISH POL-C2, POL-C3; §26.7 | `Size.Target`, `TapTarget`, `--size-target`, `Kit.Row`, `Space.TargetHalfGap` |
 | R8 | **30-px text floor.** No text is drawn below 30 design px, and the live floor rises further on small or low-dpi screens (12 screen px or 9 dp). All GUI text is one size, `TypeScale.Base` (40 to 56 px). Emphasis is weight and colour, never size. | §26.6 (GG-T770, GG-T1878), POL-A2 | `TypeFloor.ShrinkMin` = 30, `TypeFloor.ShrinkFloor`, `GuiType` |
 | R9 | **Hero thumbnails; full art only on tap.** Every small actor image is the baked 320-px thumbnail. The full 1024 portrait appears only in reveals and cut-ins, and when the player taps a thumbnail. Conversations show the speaker's thumbnail as a portrait tile (§3.2, owner GG-T2198). Two named exceptions: the vendor menu's keeper stands in full portrait behind the menu (§3.1), and a summon banner's featured heroes fill its window's spare height (Recruit > Summon, GG-T2418). | §12.1 (GG-T713, GG-T1804) | `Ui.Thumb`, `Ui.PortraitThumb`, `Art.Thumb`, `ArtPreview.Open` |
+| R10 | **Every control inside the safe area; veils and art edge to edge.** No button, tab, label or value sits under a notch, Dynamic Island, punch-hole camera or home bar. Back (or Close) goes top-left, the primary action (Save, Confirm, the commit button) right or centre-right. Veils, backdrops and full art still bleed to every edge. | §5.1 (owner, GG-T2832; GG-T2833) | `Ui.SafeArea`, `GameApp.SafeTop`/`SafeBottom`/`SafeLeft`/`SafeRight`, `GameApp.SafeAreaChanged`, `GameScreen.BleedBackdrops` |
 
 ## 2. Tokens
 
@@ -244,7 +245,7 @@ Reduce Motion keeps the fades and drops the slide, the scale and the wobble.
 
 ## 4. Sheets and modals
 
-All of them sit on `GameApp.I.Overlay` above a `.veil` (#05050C at 0.72) that swallows taps, kept the topmost Overlay child. Back or Escape closes the top one.
+All of them sit on `GameApp.I.Overlay` above a `.veil` (#05050C at 0.72) that swallows taps, kept the topmost Overlay child. Back or Escape closes the top one. The veil covers the whole screen, cutouts included; the window, sheet or controls on it stand inside the safe area (R10, §5.1).
 
 | Surface | Builder | Shape | Dismiss | Confirm rule |
 |---|---|---|---|---|
@@ -252,7 +253,7 @@ All of them sit on `GameApp.I.Overlay` above a `.veil` (#05050C at 0.72) that sw
 | Confirm dialog | `Confirm.Show(question, yes, onYes, onNo)` (built on `Ui.Modal`) | a centred window 76 % wide: the question as a heading, actions right-aligned (Cancel, then Yes) | Cancel, Back, a second Back | single tap: the dialog is the confirm |
 | Bottom sheet | `Ui.Sheet(name, onClose, full, heightPct)`, `Ui.CloseSheet`; the Abilities sheet (`BattleScreen.AbilitySheet`, GG-T1914, GG-T1920) | full width, rising from the thumb zone. Header with the hero thumbnail, name, HP and Close; tabs; a breadcrumb (`Abilities › Ninjutsu › Smokebomb`). The board stays visible behind it | Close, Back, a tap on the veil | rows are select-then-confirm; the commit button (Perform, Cast, Use) is single |
 | Inspect card | `InspectCard.Attach(e, build)`, `InspectCard.Tap` | a floating card beside its anchor | lift the finger, tap elsewhere | press and hold inspects anything (POL-D1) |
-| Art preview | `ArtPreview.Open(classId)` | the full 1024 portrait over the veil | a tap anywhere, Back | n/a (R9) |
+| Art preview | `ArtPreview.Open(classId)` | the full 1024 portrait over the veil; Back top-left and −/+ zoom top-right in a `Ui.SafeArea` layer | the Back button, Android Back, Escape | n/a (R9) |
 | Toast | `Ui.Toast(text, seconds)` (`GameApp.Toast` forwards) | a small pane in the one toast lane: home is the band just under the header (`Size.ToastTop` below the safe top, same place on every screen, out of the thumb zone, GG-T2156); when a tab, button or other tappable (`.pressable`), the battle board (`#board`, every tile) or another toast is in that band, it takes the nearest free band, so it never covers a control; among free bands it prefers one over no text (pane headers, labels), else the one over the least text, so background art before words (GG-T2415). Codex unlocks wait out a battle and show after it; a seeded (scenario) save's entries start read, so it toasts none. Taps pass through; it drops in and lifts out over `Timing` (fade only under Reduce Motion). A page that grants something on arrival names it inline instead (the Summon starter Tickets under the wallet) | times out (1.8 s) | n/a |
 | Pause menu | hamburger, then `OpenMenu` | a sheet of menu rows | Resume, Back | rows are select-then-confirm |
 
@@ -265,6 +266,15 @@ The stage is in design px and scales uniformly: at least 1170 × 2532 (`GameApp.
 - **Columns**: one content column, `Fit.Column`, with a 24-px gutter (`Fit.Edge`) on each side. Inside it, a 4-column grid with 24-px gutters is the default for card grids, and the battle action row's three cells share the width evenly. Grids keep even gutters (POL-C8).
 - **Vertical bands, top to bottom**: safe top, header or top bar (150), the toast band (toasts only, over the body's top, GG-T2156), body (flex), footer (132, optional), nav (132), safe bottom.
 - **Thumb zone**: primary actions sit in the **bottom 45 %** of the safe stage (POL-C4). Lists anchor to the lower half (GG-T1853). The commit button, the footer, the nav, the battle action row and the timeline (GG-T2118) live there. The top-left corner (hamburger, Back) is the hard-to-reach corner on purpose: those taps are deliberate, not frequent.
+
+### 5.1 Safe area and cutouts (GG-T2832, GG-T2833)
+
+Owner (GG-T2832): *"need to make sure all controls respect phone cutouts ... so mostly just Back button on left and Save button on center right for most things"*.
+
+- **Every control inside the safe area.** A button, tab, chip, label or value never sits under the notch, the Dynamic Island, a punch-hole camera or the home bar. The insets are `GameApp.SafeTop`, `SafeBottom`, `SafeLeft` and `SafeRight` in design px (left and right are 0 on a portrait phone; they matter in landscape and on the iPad frame); `GameApp.SafeAreaChanged` fires when any of them changes (rotation, the Thumb margin, the automation `safearea` endpoint).
+- **Back or Close top-left, primary action right.** Back (or Close on an overlay) takes the top-left corner (R2); the primary action, Save, Confirm or the commit button, sits right or centre-right, in the thumb zone when it is frequent (§5, POL-C4). Secondary controls (zoom, filters) go top-right.
+- **Veils, backdrops and full art go edge to edge.** A `.veil`, a screen backdrop (`GameScreen.BleedBackdrops`) or a full portrait fills the whole screen, cutouts included; only what can be tapped or read is inset.
+- **`Ui.SafeArea(el, extra)`** (Ui.Overlays.cs) pads an element by the four insets plus `extra`, re-pads it on `SafeAreaChanged` and stops listening once it leaves the panel. Put an overlay's controls in such a layer; the veil itself stays full-size (`Ui.Modal` pads its veil, not shrinks it, so the window stands inside the insets); `ArtPreview` keeps Back (`art-close`) top-left and −/+ top-right in an inset layer (`Space.S16` extra). Screens already get this from the inset screen root (the Commit bar sits on it), and `Ui.Sheet` and toasts offset by `SafeTop`/`SafeBottom` themselves; a new full-screen overlay uses `Ui.SafeArea`.
 
 Per device shape, from `tools/devices.json` (the representative device of each shape; the reference device, `iphone15pro`, is in `iphone-island-393`). "132 px is" and "30 px is" convert design px into the device's own pt or dp.
 
@@ -304,6 +314,7 @@ Per device shape, from `tools/devices.json` (the representative device of each s
 | Show heroes as their thumbnail and open the full art on tap | Show a shrunken 1024 portrait in a list or on a card | R9 |
 | Keep one primary button per screen, in the thumb zone | Stack three price buttons on every row; float the commit button at the top | POL-C4, POL-C7 |
 | Take every colour, space and duration from a token | Write `new Color(…)`, `12px` or `0.3f` in a screen | POL-A1, B1, C1, E1 |
+| Put an overlay's controls in a `Ui.SafeArea` layer: Back top-left, the primary action right; let the veil run edge to edge | Place a button under a notch, island or home bar, or inset the veil or backdrop and leave a bare strip | R10 (GG-T2833) |
 | Pin the footer above the nav; let toasts drop from under the header | Let a footer sit under the nav, or a toast sit over the thumb zone's actions | REVIEW §2.3, GG-T2156 |
 
 ## 7. What the UX review asks of the kit
