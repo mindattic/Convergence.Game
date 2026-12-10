@@ -883,6 +883,31 @@ TAPTIP_SCREENS = ("hub", "region", "worldmap", "party", "status", "equip", "item
                   "manasmith", "enchant", "caravan", "bounties", "quests", "bestiary", "results")
 
 
+def _road_nodes(prefix):
+    """GG-T2854: the road's tappable nodes under prefix (travel-dot-<id> dots, travel-major-<key> bars), not the sheet
+    parts (travel-dot-sheet*, travel-dot-go/-play/-fight/-camp) or the '?' badge (travel-dot-mystery)."""
+    skip = {"travel-dot-go", "travel-dot-play", "travel-dot-fight", "travel-dot-camp"}
+    return [n for n in (call("names", prefix=prefix) or [])
+            if "-sheet" not in n and not n.endswith("-mystery") and n not in skip]
+
+
+def _road_walk(audit):
+    """GG-T2854: 'goto region' lands on the region road (RegionTravelScreen), not the old RegionScreen row list. Audits
+    the road, then taps its first dot and its first bar so the dot sheet and the bar sheet are audited too, closing
+    each sheet after."""
+    audit("region")
+    for kind, prefix in (("dot", "travel-dot-"), ("bar", "travel-major-")):
+        nodes = _road_nodes(prefix)
+        if not nodes:
+            print(f"region-{kind}: no {prefix}* node shown")
+            continue
+        call("click", name=nodes[0]); time.sleep(0.6)
+        audit(f"region-{kind}")
+        close = f"travel-{kind}-sheet-close"
+        if call("names", prefix=close):
+            call("click", name=close); time.sleep(0.4)
+
+
 def taptip(run="taptip", screens=TAPTIP_SCREENS, battle=True):
     """GG-T2766: the tap-tip audit. Walks each screen (and a battle) and prints the icons, badges, chips, gauges and
     resource lines that no Ui.TapTip explains (the automation route taptipaudit, Dev.TapTipAudit). The per-screen
@@ -900,7 +925,10 @@ def taptip(run="taptip", screens=TAPTIP_SCREENS, battle=True):
             print(f"  {g.get('Class')}: {g.get('Name') or '-'} {repr(g.get('Text') or '')} [{g.get('Path')}]")
     for sc in screens:
         call("goto", screen=sc); time.sleep(0.6)
-        audit(sc)
+        if sc == "region":
+            _road_walk(audit)
+        else:
+            audit(sc)
         call("back")
     if battle:
         call("battle")
@@ -940,7 +968,10 @@ def insets(run="insets", screens=TAPTIP_SCREENS, capture=True):
                 print(f"  {g.get('Band')} +{g.get('Over', 0):.0f}: {g.get('Name') or '-'} {repr(g.get('Text') or '')} [{g.get('Path')}]")
         for sc in screens:
             call("goto", screen=sc); time.sleep(0.6)
-            audit(sc, {"hub": "hub", "shop": "merchant", "party": "commit"}.get(sc))
+            if sc == "region":
+                _road_walk(lambda name: audit(name, name if name != "region" else None))
+            else:
+                audit(sc, {"hub": "hub", "shop": "merchant", "party": "commit"}.get(sc))
             call("back")
         call("battle")
         if _wait_screen("battle", 8):
