@@ -138,6 +138,22 @@ namespace Convergence.App
                 devSheetOn = null;
                 scroll.schedule.Execute(() => OpenSheetAt(open)).StartingIn(100);
             }
+            CampCoach.OnRoad(this); // GG-T2883: the one-time road lesson
+        }
+
+        /// <summary>GG-T2883 (the road lesson, <see cref="CampCoach.OnRoad"/>): the region this road draws.</summary>
+        public string RegionId => regionId;
+        /// <summary>GG-T2883: a bar's sheet / a dot's sheet is open; the party is mid-walk.</summary>
+        public bool BarSheetOpen => barSheet != null;
+        public bool DotSheetOpen => dotSheet != null;
+        public bool Walking => walking;
+
+        /// <summary>GG-T2883: scrolls the road so stop <paramref name="key"/> (a dot id or major key) is in view, so a coach
+        /// box around it sits on screen.</summary>
+        public void ScrollToStop(string key)
+        {
+            if (scroll == null || stops == null || string.IsNullOrEmpty(key) || !stops.TryGetValue(key, out var e) || e == null) return;
+            scroll.ScrollTo(e);
         }
 
         /// <summary>The index of the first major not yet passed (<see cref="Progression.IsPassed"/> at its checkpoint anchor);

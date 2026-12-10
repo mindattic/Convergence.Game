@@ -109,7 +109,7 @@ namespace Convergence.App
             {
                 Id = AdventureLesson, Kicker = "Camp", Title = "Journey",
                 Text = (first != null ? $"The campaign starts at {first}. " : "") +
-                       "Journey, in the bar at the bottom, opens the map of stages; Fight marches straight to the next one.",
+                       "Journey, in the bar at the bottom, opens the road: its battles and towns in order, with spots to explore between them. Fight marches straight to the next battle.",
                 Image = "Tutorial/" + AdventureLesson,
                 Steps = TapSteps(s, row),
                 Finished = _ => { if (GameApp.I.Save == s) FinishHubIntro(s); },
@@ -131,7 +131,7 @@ namespace Convergence.App
                 Coach.Run(new CoachLesson
                 {
                     Id = StoneLesson, Kicker = "Camp", Title = "The stone wakes",
-                    Text = "The ward is broken and the waystone wakes. Its circle now shows on the map: inside it the caravan is safe from danger. " +
+                    Text = "The ward is broken and the waystone wakes. Inside its circle the caravan is safe from danger. " +
                            "Every stone you wake eases the Somnolith, and it shrinks a little in the sky.",
                     Image = "Tutorial/" + StoneLesson,
                 });
@@ -194,6 +194,111 @@ namespace Convergence.App
                     Image = "Tutorial/" + CodexLesson,
                     Steps = TapSteps(s, "camp-codex"),
                 });
+        }
+
+        /// <summary>GG-T2883: the road lesson's id (its save flag is "lesson:road").</summary>
+        public const string RoadLesson = "road";
+
+        /// <summary>The one poller per road build: a rebuild replaces it.</summary>
+        private static IVisualElementScheduledItem roadPoller;
+
+        /// <summary>GG-T2883: the first time a road shows once the onboarding is done, a one-time lesson boxes the next stop's
+        /// bar (<see cref="Objectives.NextStop"/>) and, when the party stands where a Camp Kit can make camp, that spot and then
+        /// its Make camp / Camp here button. Waits for an open sheet, a note or a walk to end, and for any other lesson.</summary>
+        public static void OnRoad(RegionTravelScreen road)
+        {
+            roadPoller?.Pause();
+            roadPoller = null;
+            var s = GameApp.I.Save;
+            if (s == null || road?.Root == null || Coach.Suppressed || Coach.Off(s) || Coach.Seen(s, RoadLesson)) return;
+            int tries = 0;
+            IVisualElementScheduledItem item = null;
+            roadPoller = item = road.Root.schedule.Execute(() =>
+            {
+                if (GameApp.I.Save != s || GameApp.I.Router.Current != road || road.Root.panel == null || ++tries > 40) { item.Pause(); return; }
+                if (Coach.Active || road.Walking || GameApp.I.Overlay.Q(Ui.ModalVeil) != null) return;
+                item.Pause();
+                if (!Onboarding.IsDone(s) || !Coach.Pending(s, RoadLesson)) return;
+                Coach.Run(RoadLessonFor(road, s));
+            }).StartingIn(150).Every(100);
+        }
+
+        /// <summary>An element on a road sheet (sheets live on the Overlay, outside the screens CampTipOverlay.Find reads).</summary>
+        private static VisualElement InSheet(string name) =>
+            GameApp.I.Overlay.Q(name) is VisualElement e && e.resolvedStyle.display != DisplayStyle.None && e.worldBound.height > 0 ? e : null;
+
+        private static CoachLesson RoadLessonFor(RegionTravelScreen road, SaveData s)
+        {
+            var c = GameApp.I.Content;
+            string rid = road.RegionId;
+            var region = Progression.Region(c, rid);
+            var model = RegionRoad.Build(c, s, rid);
+            var st = RegionRoad.State(s, rid);
+            bool OnRoad() => GameApp.I.Router.Current == road;
+            var steps = new List<CoachStep>();
+
+            var next = Objectives.NextStop(c, s);
+            if (next?.RoadKey != null && string.Equals(next.RegionId, rid, System.StringComparison.OrdinalIgnoreCase))
+            {
+                string bar = "travel-major-" + next.RoadKey, key = next.RoadKey;
+                steps.Add(new CoachStep
+                {
+                    Caption = $"Next stop: {next.Text}. Tap its bar any time to see what waits there and travel to it.",
+                    Element = () => OnRoad() ? CampTipOverlay.Find(bar) : null,
+                    Enter = () => road.ScrollToStop(key), Info = true,
+                });
+            }
+
+            bool camp = false;
+            if (region != null && CampKits.Count(s) > 0 && !string.IsNullOrEmpty(st.At))
+            {
+                string at = st.At;
+                var m = model.Majors.FirstOrDefault(x => x != null && string.Equals(x.Key, at, System.StringComparison.OrdinalIgnoreCase));
+                int index = m?.Entry == null ? -1 : region.Entries.IndexOf(m.Entry);
+                var d = m == null ? model.Dot(at) : null;
+                if (m != null && m.Kind == RoadNodeKind.Battle && m.Camp == null && index >= 0 && Progression.IsPassed(c, s, region, index))
+                {
+                    camp = true;
+                    string bar = "travel-major-" + m.Key;
+                    steps.Add(new CoachStep
+                    {
+                        Caption = "Your party stands here. Tap this battle.",
+                        Element = () => OnRoad() ? CampTipOverlay.Find(bar) : null,
+                        Enter = () => road.ScrollToStop(at), Done = () => road.BarSheetOpen,
+                    });
+                    steps.Add(new CoachStep
+                    {
+                        Caption = "Make camp spends a Camp Kit: the party rests to full, and a wipe brings you back here.",
+                        Element = () => road.BarSheetOpen ? InSheet("travel-bar-camp") : null, Info = true,
+                    });
+                }
+                else if (d != null && d.CanCamp && !d.HasCamp && !string.Equals(st.Camp ?? "", d.Id, System.StringComparison.OrdinalIgnoreCase)
+                         && !string.Equals(st.Checkpoint ?? "", d.Id, System.StringComparison.OrdinalIgnoreCase))
+                {
+                    camp = true;
+                    string dot = "travel-dot-" + d.Id;
+                    steps.Add(new CoachStep
+                    {
+                        Caption = "Your party stands here. Tap this spot.",
+                        Element = () => OnRoad() ? CampTipOverlay.Find(dot) : null,
+                        Enter = () => road.ScrollToStop(at), Done = () => road.DotSheetOpen,
+                    });
+                    steps.Add(new CoachStep
+                    {
+                        Caption = "Camp here spends a Camp Kit: the party rests to full, and a wipe brings you back here.",
+                        Element = () => road.DotSheetOpen ? InSheet("travel-dot-camp") : null, Info = true,
+                    });
+                }
+            }
+
+            return new CoachLesson
+            {
+                Id = RoadLesson, Kicker = "Journey", Title = "The road",
+                Text = "The road runs top to bottom. The dark bars are its battles and towns; the dots between them are spots to explore. Tap any of them to see what's there and travel to it." +
+                       (camp ? " You carry a Camp Kit: make camp where you stand to rest, and a wipe brings you back there." : ""),
+                Image = "Tutorial/" + RoadLesson,
+                Steps = steps,
+            };
         }
 
         /// <summary>GG-T1616: the taps that reach a hub destination. A Craft or Journal member (GG-T1613) sits inside its
