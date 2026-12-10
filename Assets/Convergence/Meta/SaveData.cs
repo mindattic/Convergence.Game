@@ -30,6 +30,24 @@ namespace Convergence.Meta
         public string After = "";
     }
 
+    /// <summary>GG-T2817 (§34.4): the party's place on one region's road (<see cref="RegionRoad"/>), beside
+    /// <see cref="SaveData.RegionReach"/> (which the entry screens still read). Ids are <see cref="RegionRoad"/> position ids: a
+    /// major's <see cref="RoadMajor.Key"/> or a dot's <see cref="RoadDot.Id"/>; "" is the region's start.</summary>
+    public sealed class RoadSave
+    {
+        /// <summary>Where the party stands: a major key or a dot id; "" = the region's start (before its first position).</summary>
+        public string At = "";
+        /// <summary>Dots ever stepped on (Gather and Grind dots stay revisitable; their payouts are not stored here).</summary>
+        public HashSet<string> Visited = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        /// <summary>Set-piece dots ever won: they no longer gate the road.</summary>
+        public HashSet<string> Won = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        /// <summary>The dot a Camp Kit made camp on (a mini waypoint); null = none. Resting there again is free.</summary>
+        public string Camp;
+        /// <summary>The latest road checkpoint (a Settlement reached, a set piece won, a camp made): a wipe returns the party
+        /// here. null = none yet: the region's checkpoint entry (<see cref="SaveData.RegionCheckpoint"/>), else its start.</summary>
+        public string Checkpoint;
+    }
+
     /// <summary>GG-T2621: one request's progress (<see cref="SaveData.Requests"/>).</summary>
     public sealed class RequestSave
     {
@@ -42,7 +60,7 @@ namespace Convergence.Meta
 
     public sealed class SaveData
     {
-        public const int CurrentVersion = 39;
+        public const int CurrentVersion = 40;
 
         public int Version = CurrentVersion;
         public string Name = "Lightbearer";
@@ -84,6 +102,10 @@ namespace Convergence.Meta
         /// <summary>GG-T2675 (§34.4): per region, the <see cref="Progression.EntryKey"/> of the camp or settlement last rested
         /// at, the checkpoint a wipe falls back to. A region with none falls back to its start. An older save simply has none.</summary>
         public Dictionary<string, string> RegionCheckpoint = new Dictionary<string, string>();
+        /// <summary>GG-T2817 (§34.4): per region id, the party's road state (<see cref="RoadSave"/>): position, visited dots,
+        /// won set pieces, camp dot, latest checkpoint. A region with none stands at its start. Save v40: an older save stands
+        /// at its frontier major (<see cref="SaveMigrations.PlaceOnRoads"/>).</summary>
+        public Dictionary<string, RoadSave> Roads = new Dictionary<string, RoadSave>(StringComparer.OrdinalIgnoreCase);
 
         public List<HeroSave> Roster = new List<HeroSave>();
         public List<string> Party = new List<string>();

@@ -431,6 +431,18 @@ namespace Convergence.Meta
             // them and its furthest clear is re-read under the new order (below, after Notes.Clear, before any step reads it).
             bool beforeRegionFold = s.Version < 39;
             if (s.Version < 39) s.Version = 39;
+            // GG-T2817: road state per region. An older save stands at each region's frontier major (below, after the
+            // region fold and entry placement); any version: null pieces are filled.
+            bool beforeRoads = s.Version < 40;
+            if (s.Version < 40) s.Version = 40;
+            s.Roads ??= new Dictionary<string, RoadSave>(StringComparer.OrdinalIgnoreCase);
+            foreach (var key in s.Roads.Where(kv => kv.Value == null).Select(kv => kv.Key).ToList()) s.Roads.Remove(key);
+            foreach (var road in s.Roads.Values)
+            {
+                road.At ??= "";
+                road.Visited ??= new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                road.Won ??= new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            }
             s.SeenEntries ??= new HashSet<string>();
             s.RegionReach ??= new Dictionary<string, string>();
             s.Pass ??= new PassSave();
@@ -489,6 +501,7 @@ namespace Convergence.Meta
             if (c != null && beforeWorld) WorldSaveAdapter.PlaceAtFrontier(s, c);
             if (c != null && beforeRoute) WorldSaveAdapter.PlaceOnRoute(s, c);
             if (c != null && beforeEntries) PlaceOnEntries(s, c);
+            if (c != null && beforeRoads) PlaceOnRoads(s, c);
             DrainExpedition(s); // after PlaceAtFrontier, which camps the caravan
             // GG-T923: every load catches the Codex up with what the save shows (idempotent); only the v16 back-fill marks it read.
             Codex.Sync(c, s, markRead: beforeCodex);
@@ -517,6 +530,48 @@ namespace Convergence.Meta
                 for (int i = 0; i < f - 1; i++)
                     if (Progression.IsBeat(region.Entries[i])) s.SeenEntries.Add(Progression.EntryKey(region.Entries[i]));
                 if (!s.RegionReach.ContainsKey(region.Id)) s.RegionReach[region.Id] = Progression.EntryKey(region.Entries[f - 1]);
+            }
+        }
+
+        /// <summary>GG-T2817 (save v40): places an older save on the region roads (<see cref="RegionRoad"/>), so no one is
+        /// blocked. Each open region with progress (a stored <see cref="SaveData.RegionReach"/> or a cleared stage) stands on
+        /// its frontier major: the last major whose entry is at or above <see cref="Progression.Frontier"/>. Every dot on the
+        /// chains before that major is visited and every set piece on them won; a story dot whose entry is passed is visited
+        /// too. A region already holding road state is left alone. Idempotent.</summary>
+        public static void PlaceOnRoads(SaveData s, ContentDb c)
+        {
+            if (s == null || c?.Campaign?.Themes == null) return;
+            s.Roads ??= new Dictionary<string, RoadSave>(StringComparer.OrdinalIgnoreCase);
+            var cleared = Progression.EverCleared(c, s);
+            foreach (var region in c.Campaign.Themes)
+            {
+                if (region == null || region.Id == null || s.Roads.ContainsKey(region.Id)) continue;
+                if (!s.RegionReach.ContainsKey(region.Id) && Progression.DerivedFrontier(region, cleared) == 0) continue;
+                if (!Progression.IsRegionOpen(c, s, region)) continue;
+                int f = Progression.Frontier(c, s, region);
+                var road = RegionRoad.Build(c, s, region.Id);
+                var r = new RoadSave();
+                int m = -1;
+                for (int i = 0; i < road.Majors.Count; i++)
+                    if (Checkpoints.Anchor(region, road.Majors[i].Entry) is int a && a >= 0 && a <= f) m = i;
+                void Walked(RoadChain chain)
+                {
+                    foreach (var d in chain.Dots)
+                    {
+                        r.Visited.Add(d.Id);
+                        if (d.Kind == RoadDotKind.SetPiece) r.Won.Add(d.Id);
+                    }
+                }
+                if (m >= 0)
+                {
+                    r.At = road.Majors[m].Key;
+                    Walked(road.Approach);
+                    for (int k = 0; k < m && k < road.Chains.Count; k++) Walked(road.Chains[k]);
+                }
+                foreach (var chain in road.AllChains)
+                    foreach (var d in chain.Dots)
+                        if (d.Kind == RoadDotKind.Story && Checkpoints.Anchor(region, d.Entry) is int at && at >= 0 && at < f) r.Visited.Add(d.Id);
+                s.Roads[region.Id] = r;
             }
         }
 
