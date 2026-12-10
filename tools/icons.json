@@ -365,7 +365,7 @@
    "sleep"
   ],
   "slow": [
-   "lorc/snail",
+   "lorc/turtle",
    "earth"
   ],
   "quicken": [
@@ -373,15 +373,15 @@
    "gold"
   ],
   "silence": [
-   "lorc/silence",
+   "delapouite/silenced",
    "pink"
   ],
   "heal": [
-   "delapouite/healing",
+   "delapouite/caduceus",
    "heal"
   ],
   "mass_heal": [
-   "lorc/aura",
+   "lorc/glowing-hands",
    "heal"
   ],
   "antidote": [
@@ -401,7 +401,7 @@
    "steel"
   ],
   "steal": [
-   "darkzaitzev/robber-hand",
+   "lorc/grab",
    "gold"
   ],
   "mug": [
@@ -573,7 +573,7 @@
    "heal"
   ],
   "whiteninja_moonlit": [
-   "lorc/feather",
+   "lorc/moon",
    "sleep"
   ],
   "whitewitch_ward": [
@@ -629,7 +629,7 @@
    "teal"
   ],
   "dervish_whirl": [
-   "lorc/aura",
+   "lorc/whirlwind",
    "steel"
   ],
   "engineer_overclock": [
@@ -649,7 +649,7 @@
    "iron"
   ],
   "wildchild_howl": [
-   "lorc/wolf-howl",
+   "lorc/sonic-screech",
    "green"
   ],
   "redninja_flamefang": [
@@ -757,7 +757,7 @@
    "gold"
   ],
   "speedster_blitz": [
-   "lorc/sprint",
+   "delapouite/running-shoe",
    "spark"
   ],
   "streetfighter_dirtytrick": [
@@ -861,27 +861,27 @@
    "heal"
   ],
   "primalpack_challenge": [
-   "lorc/wolf-howl",
+   "lorc/beast-eye",
    "crimson"
   ],
   "primalpack_rally": [
-   "lorc/crown",
+   "delapouite/trumpet-flag",
    "gold"
   ],
   "primalpack_denmother": [
-   "lorc/checked-shield",
+   "delapouite/bear-head",
    "steel"
   ],
   "tempoweave_shortcut": [
-   "lorc/fist",
+   "delapouite/path-distance",
    "bronze"
   ],
   "tempoweave_stumble": [
-   "lorc/quake-stomp",
+   "delapouite/banana-peel",
    "earth"
   ],
   "tempoweave_swap": [
-   "lorc/teleport",
+   "lorc/trade",
    "arcane"
   ],
   "fieldeng_mine": [
@@ -1065,7 +1065,7 @@
    "gold"
   ],
   "disengage": [
-   "delapouite/night-sleep",
+   "delapouite/walk",
    "sleep"
   ],
   "feint": [
@@ -1089,15 +1089,15 @@
    "arcane"
   ],
   "ranged_quickshot": [
-   "delapouite/bow-arrow",
+   "lorc/supersonic-arrow",
    "wood"
   ],
   "ranged_calledshot": [
-   "delapouite/bow-arrow",
+   "lorc/arrow-scope",
    "bronze"
   ],
   "ranged_suppressingfire": [
-   "lorc/grenade",
+   "lorc/striking-arrows",
    "rust"
   ],
   "hexsniper_piercingshot": [
@@ -1141,11 +1141,11 @@
    "earth"
   ],
   "trapper_pitfall_volley": [
-   "lorc/quake-stomp",
+   "delapouite/hole",
    "earth"
   ],
   "trapper_snare_net": [
-   "lorc/snail",
+   "lorc/fishing-net",
    "poison"
   ],
   "skirmisher_covering_volley": [
@@ -1153,7 +1153,7 @@
    "rust"
   ],
   "skirmisher_retreat_shot": [
-   "lorc/sprint",
+   "lorc/high-shot",
    "teal"
   ],
   "skirmisher_rapid_barrage": [
@@ -1217,7 +1217,7 @@
    "arcane"
   ],
   "pinning_shot": [
-   "lorc/thrown-spear",
+   "lorc/arrowed",
    "steel"
   ],
   "tame": [
@@ -1229,7 +1229,7 @@
    "silver"
   ],
   "pack_leader": [
-   "lorc/wolf-head",
+   "lorc/werewolf",
    "gold"
   ],
   "beast_sense": [
@@ -1341,7 +1341,7 @@
    "bronze"
   ],
   "set_spear": [
-   "lorc/thrown-spear",
+   "lorc/barbed-spear",
    "steel"
   ],
   "rattle": [
@@ -1701,11 +1701,11 @@
    "jade"
   ],
   "whiteninja_substitution": [
-   "delapouite/log",
+   "delapouite/wood-pile",
    "wood"
   ],
   "bluelion_intimidate": [
-   "lorc/shouting",
+   "lorc/lion",
    "steel"
   ],
   "machinist_barricade": [
@@ -1721,7 +1721,7 @@
    "steel"
   ],
   "wildchild_bramblesnare": [
-   "lorc/thorny-vine",
+   "lorc/thorn-helix",
    "moss"
   ],
   "blackninja_smoke_vanish": [
@@ -1733,7 +1733,7 @@
    "shadow"
   ],
   "lancer_polevault": [
-   "lorc/spear-hook",
+   "delapouite/jump-across",
    "steel"
   ],
   "ripper_flay": [
@@ -1741,7 +1741,7 @@
    "crimson"
   ],
   "hex_shot": [
-   "lorc/heavy-arrow",
+   "lorc/burning-eye",
    "shadow"
   ],
   "ninja_fang": [
@@ -1761,7 +1761,7 @@
    "rust"
   ],
   "druidbrawler_rootbreaker": [
-   "lorc/thorny-vine",
+   "lorc/root-tip",
    "green"
   ],
   "speedster_afterimage": [
@@ -1789,7 +1789,7 @@
    "shadow"
   ],
   "hexstalker_flare_shot": [
-   "lorc/charged-arrow",
+   "lorc/flaming-arrow",
    "fire"
   ],
   "herd_rage": [
