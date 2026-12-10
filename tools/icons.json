@@ -357,11 +357,11 @@
    "spark"
   ],
   "poison": [
-   "lorc/poison-gas",
+   "lorc/snake-bite",
    "poison"
   ],
   "sleep": [
-   "delapouite/night-sleep",
+   "lorc/sleepy",
    "sleep"
   ],
   "slow": [
@@ -697,7 +697,7 @@
    "crimson"
   ],
   "thief_snatch": [
-   "darkzaitzev/robber-hand",
+   "delapouite/hand-grip",
    "shadow"
   ],
   "barbarian_reckless": [
@@ -957,7 +957,7 @@
    "steel"
   ],
   "skirmisher_blindside": [
-   "darkzaitzev/robber-hand",
+   "delapouite/blindfold",
    "shadow"
   ],
   "skirmisher_hitandrun": [
@@ -965,7 +965,7 @@
    "shadow"
   ],
   "skirmisher_runningriot": [
-   "lorc/boots",
+   "lorc/dodging",
    "gold"
   ],
   "combobrawler_openingjab": [
@@ -997,35 +997,35 @@
    "earth"
   ],
   "duelist_exploit_opening": [
-   "lorc/sword-clash",
+   "lorc/pierced-heart",
    "silver"
   ],
   "duelist_cut_the_casting_hand": [
-   "lorc/sword-wound",
+   "lorc/cut-palm",
    "crimson"
   ],
   "shadowstep_fade_step": [
-   "lorc/ghost",
+   "lorc/hidden",
    "shadow"
   ],
   "shadowstep_smoke_veil": [
-   "lorc/cowled",
+   "lorc/hood",
    "shadow"
   ],
   "shadowstep_vanishing_cut": [
-   "lorc/dripping-blade",
+   "lorc/curvy-knife",
    "shadow"
   ],
   "opportunist_exploit": [
-   "lorc/magnifying-glass",
+   "delapouite/achilles-heel",
    "silver"
   ],
   "opportunist_chain_the_opening": [
-   "lorc/linked-rings",
+   "lorc/crossed-chains",
    "silver"
   ],
   "opportunist_collect_the_debt": [
-   "sbed/regeneration",
+   "delapouite/receive-money",
    "heal"
   ],
   "brawler_guard_break": [
@@ -1045,11 +1045,11 @@
    "heal"
   ],
   "sprint": [
-   "delapouite/metal-boot",
+   "lorc/fast-arrow",
    "gold"
   ],
   "opportunist": [
-   "lorc/magnifying-glass",
+   "lorc/backstab",
    "silver"
   ],
   "guard_stance": [
@@ -1069,7 +1069,7 @@
    "sleep"
   ],
   "feint": [
-   "lorc/fist",
+   "delapouite/carnival-mask",
    "bronze"
   ],
   "bolster": [
@@ -1133,7 +1133,7 @@
    "steel"
   ],
   "marksman_execution_shot": [
-   "lorc/crossed-bones",
+   "lorc/headshot",
    "crimson"
   ],
   "trapper_binding_shot": [
@@ -1189,7 +1189,7 @@
    "crimson"
   ],
   "undertow": [
-   "lorc/droplets",
+   "lorc/big-wave",
    "water"
   ],
   "drench": [
@@ -1197,7 +1197,7 @@
    "water"
   ],
   "flame_lance": [
-   "carl-olsen/flame",
+   "lorc/fire-ray",
    "fire"
   ],
   "grappling_hook": [
@@ -1205,7 +1205,7 @@
    "iron"
   ],
   "meditate": [
-   "lorc/aura",
+   "lorc/enlightenment",
    "gold"
   ],
   "shove": [
@@ -1257,7 +1257,7 @@
    "steel"
   ],
   "catch_breath": [
-   "lorc/meditation",
+   "delapouite/tired-eye",
    "teal"
   ],
   "blur": [
@@ -1305,7 +1305,7 @@
    "crimson"
   ],
   "venom_edge": [
-   "lorc/dripping-blade",
+   "lorc/dripping-knife",
    "poison"
   ],
   "ember_edge": [
@@ -1325,15 +1325,15 @@
    "shadow"
   ],
   "dirty_fighting": [
-   "lorc/powder",
+   "lorc/dust-cloud",
    "sand"
   ],
   "vanish": [
-   "darkzaitzev/smoke-bomb",
+   "delapouite/invisible",
    "shadow"
   ],
   "bloodlust": [
-   "skoll/fangs",
+   "lorc/bleeding-eye",
    "crimson"
   ],
   "counterpunch": [
@@ -1697,7 +1697,7 @@
    "gray"
   ],
   "monk_redirectflow": [
-   "lorc/divert",
+   "lorc/return-arrow",
    "jade"
   ],
   "whiteninja_substitution": [
@@ -1725,7 +1725,7 @@
    "moss"
   ],
   "blackninja_smoke_vanish": [
-   "darkzaitzev/smoke-bomb",
+   "lorc/smoking-orb",
    "shadow"
   ],
   "assassain_shadow_swap": [
@@ -1745,11 +1745,11 @@
    "shadow"
   ],
   "ninja_fang": [
-   "skoll/fangs",
+   "lorc/shuriken",
    "steel"
   ],
   "ninja_edge": [
-   "lorc/dripping-blade",
+   "lorc/blade-fall",
    "eclipse"
   ],
   "barbarian_earthsplitter": [
@@ -1765,7 +1765,7 @@
    "green"
   ],
   "speedster_afterimage": [
-   "lorc/ghost-ally",
+   "lorc/shadow-follower",
    "ghost"
   ],
   "engineer_buried_charge": [
