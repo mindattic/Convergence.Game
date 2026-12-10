@@ -68,6 +68,9 @@ namespace Convergence.Meta
         public bool AfterWipe;
         /// <summary>GG-T2846: the road fight under way (null = none); resumed or settled on load.</summary>
         public RoadFightSave Fight;
+        /// <summary>GG-T2885: prologue stops passed on this road (greenvalley's approach), by dot id ("Stage:prologue-vault",
+        /// "Cutscene:prologue-learn-sunder"; <see cref="RegionRoad.PassPrologue"/>). Additive: save v41 kept.</summary>
+        public HashSet<string> Prologue = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
     }
 
     /// <summary>GG-T2621: one request's progress (<see cref="SaveData.Requests"/>).</summary>

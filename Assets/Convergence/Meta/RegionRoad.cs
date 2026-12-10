@@ -12,8 +12,8 @@ namespace Convergence.Meta
     /// <summary>What a small stop (dot) between two major events holds (GG-T2804 owner sketch and refinement 2).
     /// Gather = a rare ingredient (mushrooms, biome materials); Grind = an XP spot; SetPiece = a fixed hand-made battle
     /// that must be won to pass and, once won, is a checkpoint; Story = a Dialogue, Cutscene or Crawl entry, played on
-    /// walking onto it (GG-T2826).</summary>
-    public enum RoadDotKind { Empty, Treasure, Gather, Grind, SideQuest, SetPiece, Story }
+    /// walking onto it (GG-T2826). Stage = a campaign.json Prologue battle on greenvalley's approach (GG-T2885).</summary>
+    public enum RoadDotKind { Empty, Treasure, Gather, Grind, SideQuest, SetPiece, Story, Stage }
 
     /// <summary>The kind of foe a dot's terrain leans an encounter toward (GG-T2819 draws the fight): Beasts in the wilds
     /// (forest, fen, cave), Brigands where people live or pass (farmstead, bridge, street), Restless at old places (ruin,
@@ -78,9 +78,12 @@ namespace Convergence.Meta
         public RoadEncounterBias EncounterBias;
         /// <summary>Layout bend in [-1, 1]: negative left of the road's centre, positive right, so the chain winds.</summary>
         public float Bend;
+        /// <summary>GG-T2885: a Prologue stop on greenvalley's approach (<see cref="RegionRoad.AddPrologue"/>): a Stage dot or
+        /// one of its beat dots (Learn Sunder, Learn Bolt, the Stone).</summary>
+        public bool Prologue;
 
-        /// <summary>The caravan can camp here (a mini waypoint, costs a Camp Kit): any dot but a set-piece battle.</summary>
-        public bool CanCamp => Kind != RoadDotKind.SetPiece;
+        /// <summary>The caravan can camp here (a mini waypoint, costs a Camp Kit): any dot but a set-piece or prologue battle.</summary>
+        public bool CanCamp => Kind != RoadDotKind.SetPiece && Kind != RoadDotKind.Stage;
 
         /// <summary>A placed camp stands on this dot.</summary>
         public bool HasCamp => Camp != null;
@@ -218,7 +221,84 @@ namespace Convergence.Meta
         public static RegionRoad Build(ContentDb c, SaveData s, string regionId)
         {
             var region = Progression.Region(c, regionId);
-            return Build(regionId, region == null ? new List<EntryDef>() : Checkpoints.Entries(c, s, region));
+            var road = Build(regionId, region == null ? new List<EntryDef>() : Checkpoints.Entries(c, s, region));
+            if (region != null && string.Equals(region.Id, PrologueRegion, StringComparison.OrdinalIgnoreCase))
+            {
+                var stages = c.Campaign?.Prologue;
+                if (stages != null) road.AddPrologue(PrologueEntries(stages.ConvertAll(id => c.TryStage(id) != null ? id : null)));
+            }
+            return road;
+        }
+
+        // ---- GG-T2885 (GG-T2882 part 1): the Prologue chain on greenvalley's approach ----
+
+        /// <summary>The region whose approach holds campaign.json's Prologue (the Tithe Moors).</summary>
+        public const string PrologueRegion = "greenvalley";
+
+        /// <summary>Ids of the prologue's beat dots (Cutscene entries, keyed "Cutscene:&lt;id&gt;"): the Learn Sunder scene
+        /// before the bridge rematch, then the Learn Bolt and Stone (Glint) scenes before the ward.</summary>
+        public const string LearnSunderBeat = "prologue-learn-sunder", LearnBoltBeat = "prologue-learn-bolt", StoneBeat = "prologue-stone";
+
+        /// <summary>Indices into campaign.json's Prologue list the beats come before (StoryBeats' RematchBattle, WardBattle).</summary>
+        public const int PrologueRematch = 4, PrologueWard = 5;
+
+        /// <summary>The prologue's stops in play order: each Prologue stage as a Stage entry (a null or empty id is skipped but
+        /// keeps its place), the Learn Sunder beat before stage <see cref="PrologueRematch"/>, the Learn Bolt and Stone beats
+        /// before stage <see cref="PrologueWard"/>. Pure.</summary>
+        public static List<EntryDef> PrologueEntries(IList<string> stages)
+        {
+            var list = new List<EntryDef>();
+            if (stages == null) return list;
+            for (int i = 0; i < stages.Count; i++)
+            {
+                if (i == PrologueRematch) list.Add(new EntryDef { Kind = EntryKind.Cutscene, Id = LearnSunderBeat });
+                if (i == PrologueWard)
+                {
+                    list.Add(new EntryDef { Kind = EntryKind.Cutscene, Id = LearnBoltBeat });
+                    list.Add(new EntryDef { Kind = EntryKind.Cutscene, Id = StoneBeat });
+                }
+                if (!string.IsNullOrEmpty(stages[i])) list.Add(new EntryDef { Kind = EntryKind.Stage, Id = stages[i] });
+            }
+            return list;
+        }
+
+        /// <summary>Puts <paramref name="prologue"/> (<see cref="PrologueEntries"/>) at the head of <see cref="Approach"/>,
+        /// ahead of the region's own opening beats and its first major: a Stage entry as a <see cref="RoadDotKind.Stage"/> dot,
+        /// a beat as a Story dot, each marked <see cref="RoadDot.Prologue"/> and keyed by its entry key ("Stage:prologue-vault")
+        /// so a RoadKey can name it. None blocks yet (the ward gate is GG-T2887); approach indices are renumbered.</summary>
+        public void AddPrologue(IList<EntryDef> prologue)
+        {
+            if (prologue == null || prologue.Count == 0) return;
+            var dots = new List<RoadDot>();
+            foreach (var e in prologue)
+            {
+                if (e == null) continue;
+                var d = StoryDot(RegionId, e, dots.Count);
+                if (e.Kind == EntryKind.Stage) d.Kind = RoadDotKind.Stage;
+                d.Prologue = true;
+                dots.Add(d);
+            }
+            Approach.Dots.InsertRange(0, dots);
+            for (int i = 0; i < Approach.Dots.Count; i++) Approach.Dots[i].Index = i;
+        }
+
+        /// <summary>Records prologue stop <paramref name="key"/> (a <see cref="RoadDot.Prologue"/> dot id) passed in
+        /// greenvalley's <see cref="RoadSave.Prologue"/>.</summary>
+        public static void PassPrologue(SaveData s, string key)
+        {
+            if (s == null || string.IsNullOrEmpty(key)) return;
+            State(s, PrologueRegion).Prologue.Add(key);
+        }
+
+        /// <summary>Prologue stop <paramref name="key"/> is passed: recorded (<see cref="PassPrologue"/>), or for a Stage stop
+        /// its drill cleared (<see cref="Drills.IsCleared"/>), or the save's onboarding is finished.</summary>
+        public static bool ProloguePassed(SaveData s, string key)
+        {
+            if (s == null || string.IsNullOrEmpty(key)) return false;
+            if (s.Onboarding?.Step == OnboardingStep.Done) return true;
+            if (s.Roads != null && s.Roads.TryGetValue(PrologueRegion, out var st) && st?.Prologue != null && st.Prologue.Contains(key)) return true;
+            const string stage = "Stage:";
+            return key.StartsWith(stage, StringComparison.OrdinalIgnoreCase) && Drills.IsCleared(s, key.Substring(stage.Length));
         }
 
         /// <summary>The road over <paramref name="entries"/> (a region's merged list, in order). Pure and deterministic.</summary>
@@ -449,7 +529,7 @@ namespace Convergence.Meta
         public static bool CanPass(RoadDot dot, Func<string, bool> won)
         {
             if (dot == null) return false;
-            bool gate = dot.Kind == RoadDotKind.SetPiece || (dot.Kind == RoadDotKind.Story && dot.Blocking);
+            bool gate = dot.Kind == RoadDotKind.SetPiece || ((dot.Kind == RoadDotKind.Story || dot.Kind == RoadDotKind.Stage) && dot.Blocking);
             return !gate || (won != null && won(dot.Id));
         }
 
@@ -486,7 +566,7 @@ namespace Convergence.Meta
         /// <see cref="RevisitEncounterChance"/> after.</summary>
         public static double EncounterChance(RoadDot dot, bool firstVisit, bool rightAfterWipe)
         {
-            if (dot == null || !dot.EncounterCapable || dot.Kind == RoadDotKind.SetPiece || dot.Kind == RoadDotKind.Story || rightAfterWipe) return 0;
+            if (dot == null || !dot.EncounterCapable || dot.Kind == RoadDotKind.SetPiece || dot.Kind == RoadDotKind.Story || dot.Kind == RoadDotKind.Stage || rightAfterWipe) return 0;
             return firstVisit ? FirstVisitEncounterChance : RevisitEncounterChance;
         }
 

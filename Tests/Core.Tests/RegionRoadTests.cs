@@ -35,7 +35,7 @@ namespace Convergence.Tests
                 var majors = entries.Where(e => RegionRoad.IsMajor(e.Kind)).ToList();
                 Assert.That(road.Majors.Select(m => m.Entry), Is.EqualTo(majors), region.Id);
                 Assert.That(road.Chains.Count, Is.EqualTo(System.Math.Max(0, majors.Count - 1)), region.Id);
-                var story = road.AllChains.SelectMany(ch => ch.Dots).Where(d => d.Kind == RoadDotKind.Story).Select(d => d.Entry);
+                var story = road.AllChains.SelectMany(ch => ch.Dots).Where(d => d.Kind == RoadDotKind.Story && !d.Prologue).Select(d => d.Entry);
                 Assert.That(story, Is.EqualTo(entries.Where(e => !RegionRoad.IsMajor(e.Kind) && e.Kind != EntryKind.Camp)), region.Id + " beats in order");
                 for (int i = 0; i < road.Chains.Count; i++)
                 {
@@ -273,6 +273,81 @@ namespace Convergence.Tests
 
         private static List<string> Ids(RegionRoad r) =>
             r.AllChains.SelectMany(ch => ch.Dots).Select(d => d.Id + "/" + d.Kind + "/" + d.EncounterCapable + "/" + d.Bend + "/" + d.Terrain + "/" + d.Mystery).ToList();
+
+        // GG-T2885: campaign.json's Prologue on greenvalley's approach.
+
+        [Test]
+        public void Greenvalley_ApproachOpensWithThePrologueInOrder_AheadOfItsFirstStage()
+        {
+            var c = TestKit.Real;
+            var s = new SaveData();
+            var road = RegionRoad.Build(c, s, RegionRoad.PrologueRegion);
+            var prologue = road.Approach.Dots.TakeWhile(d => d.Prologue).Select(d => d.Id).ToList();
+            var p = c.Campaign.Prologue;
+            Assert.That(prologue, Is.EqualTo(new[]
+            {
+                "Stage:" + p[0], "Stage:" + p[1], "Stage:" + p[2], "Stage:" + p[3],
+                "Cutscene:" + RegionRoad.LearnSunderBeat, "Stage:" + p[4],
+                "Cutscene:" + RegionRoad.LearnBoltBeat, "Cutscene:" + RegionRoad.StoneBeat, "Stage:" + p[5],
+            }));
+            Assert.That(p[0], Is.EqualTo("prologue-vault"));
+            Assert.That(p[5], Is.EqualTo("prologue-ward"));
+            Assert.That(road.Approach.Dots.Skip(prologue.Count).Any(d => d.Prologue), Is.False, "the prologue is one run at the head");
+            Assert.That(road.Majors[0].Key, Is.EqualTo("Stage:greenvalley-01"));
+            Assert.That(road.Approach.To, Is.SameAs(road.Majors[0]));
+            var positions = road.Positions();
+            Assert.That(road.PositionIndex("Stage:prologue-ward"), Is.LessThan(road.PositionIndex("Stage:greenvalley-01")));
+            Assert.That(positions.Take(prologue.Count), Is.EqualTo(prologue));
+            for (int i = 0; i < road.Approach.Dots.Count; i++) Assert.That(road.Approach.Dots[i].Index, Is.EqualTo(i));
+            foreach (var d in road.Approach.Dots.Take(prologue.Count))
+            {
+                Assert.That(d.Kind, Is.EqualTo(d.Id.StartsWith("Stage:") ? RoadDotKind.Stage : RoadDotKind.Story), d.Id);
+                Assert.That(road.Dot(d.Id), Is.SameAs(d), "a RoadKey can name it");
+                Assert.That(RegionRoad.EncounterChance(d, true, false), Is.Zero);
+            }
+            Assert.That(road.Approach.Dots.Select(d => d.Id), Is.Unique);
+        }
+
+        [Test]
+        public void OtherRegions_HaveNoPrologueStops()
+        {
+            var c = TestKit.Real;
+            var s = new SaveData();
+            foreach (var region in c.Campaign.Themes.Where(t => t.Id != RegionRoad.PrologueRegion))
+                Assert.That(RegionRoad.Build(c, s, region.Id).AllChains.SelectMany(ch => ch.Dots).Any(d => d.Prologue), Is.False, region.Id);
+        }
+
+        [Test]
+        public void PrologueEntries_PlaceTheBeatsBeforeTheRematchAndTheWard()
+        {
+            var e = RegionRoad.PrologueEntries(new[] { "a", "b", "c", "d", "e", "f" });
+            Assert.That(e.Select(x => x.Kind + ":" + x.Id), Is.EqualTo(new[]
+            {
+                "Stage:a", "Stage:b", "Stage:c", "Stage:d", "Cutscene:" + RegionRoad.LearnSunderBeat, "Stage:e",
+                "Cutscene:" + RegionRoad.LearnBoltBeat, "Cutscene:" + RegionRoad.StoneBeat, "Stage:f",
+            }));
+            Assert.That(RegionRoad.PrologueEntries(new[] { "a", null, "c" }).Select(x => x.Id), Is.EqualTo(new[] { "a", "c" }));
+            Assert.That(RegionRoad.PrologueEntries(null), Is.Empty);
+        }
+
+        [Test]
+        public void ProloguePassed_RoundTripsThroughTheSave()
+        {
+            var c = TestKit.Real;
+            var s = new SaveData { Onboarding = new OnboardingSave { Step = OnboardingStep.Learn } };
+            Assert.That(RegionRoad.ProloguePassed(s, "Cutscene:" + RegionRoad.LearnSunderBeat), Is.False);
+            RegionRoad.PassPrologue(s, "Stage:prologue-vault");
+            RegionRoad.PassPrologue(s, "Cutscene:" + RegionRoad.LearnSunderBeat);
+            var back = Newtonsoft.Json.JsonConvert.DeserializeObject<SaveData>(Newtonsoft.Json.JsonConvert.SerializeObject(s));
+            Assert.That(back.Version, Is.EqualTo(SaveData.CurrentVersion));
+            Assert.That(RegionRoad.ProloguePassed(back, "Stage:prologue-vault"), Is.True);
+            Assert.That(RegionRoad.ProloguePassed(back, "Cutscene:" + RegionRoad.LearnSunderBeat), Is.True);
+            Assert.That(RegionRoad.ProloguePassed(back, "Stage:prologue-ward"), Is.False);
+            Assert.That(RegionRoad.State(back, RegionRoad.PrologueRegion).Prologue.Contains("STAGE:PROLOGUE-VAULT"), Is.True, "case-folded");
+            back.Onboarding.Step = OnboardingStep.Done;
+            Assert.That(RegionRoad.ProloguePassed(back, "Stage:prologue-ward"), Is.True, "a finished onboarding passed them all");
+            Assert.That(RegionRoad.Build(c, back, RegionRoad.PrologueRegion).Approach.Dots.Where(d => d.Prologue).All(d => RegionRoad.CanPass(d, null)), Is.True);
+        }
 
         private static string Describe(RegionRoad r) =>
             string.Join(";", r.Majors.Select(m => m.ToString())) + "|" + string.Join(";", Ids(r));
