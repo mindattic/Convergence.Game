@@ -22,14 +22,6 @@ What it was going to be:
 
 Where it lives: epic GG-T2481 (caravan route and free-roaming heroes) and its children, GG-T1941, GG-T2275, GG-T1763 to GG-T1768, GG-T2007, GG-T2055 and GG-T2057, all closed won't-do on 2026-12-09. The map code and data are removed from this game under GG-T2656. Recover them from git history before that removal (for example commit a56c52f7).
 
-## The skill hex board
-
-*Shelved 2026-12-09 (owner, GG-T2705).* Too big for what a hero can buy (about 50 skill points by the end of the main story, around 6% of the board) and too heavy for a phone played in short sessions. Per-class growth tracks replace it.
-
-What it is: one shared hex lattice of radius 16 (817 nodes: 546 stat passives, 222 abilities, 49 open slots) that every hero walks, in six stat families. Each class starts on its own path. Each node costs 1 skill point. It has a route planner, a pan and zoom view, and a bot that spends points.
-
-Where it lives: BIBLE §25.6.7, `Assets/Convergence/Resources/Content/skillhex.json`, `Core/Rules/SkillHex.cs`, `App/Screens/SkillHexTab.cs`, `App/UI/SkillHexView.cs` and `tools/skillhex/`. GG-T2705 keeps it in the repo, unused.
-
 ## Cosmetic microtransactions: themed characters and alternate art styles
 
 *Shelved 2026-12-10 (owner, GG-T2855).* This game is a one-time $4.99 purchase with a free Prologue demo: no Diamonds, no real-money summoning, no in-app purchases. Owner: *"that way I don't have to do the diamond summon bullshit that people hate; all the microtransactions can come in the sequel with like Christmas themed characters or art in another art style."*
