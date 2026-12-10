@@ -8280,6 +8280,7 @@
  },
  {
   "Id": "charge_soulfire",
+  "TrueWound": true,
   "Name": "Soulfire",
   "Description": "Charges, then drops magenta soulfire on a hero: 6 Dark to it and every hero in the 3×3 around it, with a [good] chance to set each one [Burning]. Spread out, or [Interrupt] the charge.",
   "Kind": "Spell",
@@ -8383,6 +8384,7 @@
  },
  {
   "Id": "charge_hellfire",
+  "TrueWound": true,
   "Name": "Hellfire",
   "Description": "Charges, then calls blood-light down in a cross on a hero: 6 Fire to it and every hero on the four tiles beside it, and each one hit is set [Burning]. Spread out, or [Interrupt] the charge.",
   "Kind": "Spell",
@@ -9738,6 +9740,7 @@
   "HastenU": 0.0,
   "BaseHeal": 0,
   "Id": "charge_hook_line",
+  "TrueWound": true,
   "RecoverSeconds": 1.0,
   "Name": "Hook Line",
   "Description": "Hooks a hero and hauls them two tiles out of formation.",

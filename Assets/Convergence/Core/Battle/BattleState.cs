@@ -156,6 +156,9 @@ namespace Convergence.Core.Battle
         /// ordinal, as Meta's Bonds.PairKey): +1 per hero pincer both were part of and +1 each time one healed, shielded,
         /// buffed, revived or Guarded the other. Raw counts; the meta layer applies the per-battle cap.</summary>
         public Dictionary<string, int> PairCredits = new Dictionary<string, int>();
+        /// <summary>GG-T2686 (§34.7.1): hero class → true wounds taken from tagged enemy skills this battle (no knock-out);
+        /// the meta layer adds them to the hero on commit, beside the knock-out wound.</summary>
+        public Dictionary<string, int> TrueWounds = new Dictionary<string, int>();
 
         private static Dictionary<string, List<string>> CloneListMap(Dictionary<string, List<string>> map)
         {
@@ -181,6 +184,7 @@ namespace Convergence.Core.Battle
                 ComboAttackerPoints = new Dictionary<string, int>(ComboAttackerPoints),
                 ComboSupporterPoints = new Dictionary<string, int>(ComboSupporterPoints),
                 PairCredits = new Dictionary<string, int>(PairCredits),
+                TrueWounds = new Dictionary<string, int>(TrueWounds),
                 Items = new Dictionary<string, int>(Items),
                 Kills = new Dictionary<string, int>(Kills),
                 Seen = new HashSet<string>(Seen),
@@ -192,6 +196,31 @@ namespace Convergence.Core.Battle
                 BrokenWeapons = CloneListMap(BrokenWeapons),
                 BrokenArmors = CloneListMap(BrokenArmors),
             };
+        }
+    }
+
+    /// <summary>GG-T2686 (BIBLE §34.7.1): true wounds from enemy skills tagged <see cref="AbilityDef.TrueWound"/>. A tagged
+    /// hit that takes HP off one of the party's own heroes (not a guest or a visitor) and leaves it standing marks a wound
+    /// in <see cref="BattleResults.TrueWounds"/>; a blow that knocks it out is the knock-out's wound instead. Deterministic
+    /// (no Rng), so a replay marks the same wounds.</summary>
+    public static class SkillWounds
+    {
+        /// <summary>Skill wounds a hero can take in one battle (owner-delegated call, GG-T2686): one, so a long fight
+        /// against a bleeder can't floor a hero by itself; a knock-out in the same battle still adds its own.</summary>
+        public const int PerBattle = 1;
+
+        /// <summary>Marks a wound on <paramref name="t"/> when <paramref name="a"/>'s hit from <paramref name="caster"/>
+        /// took HP off it (<paramref name="hpBefore"/> is its HP before the hit) and it stands. True when it took one.</summary>
+        public static bool Take(BattleState s, Unit caster, AbilityDef a, Unit t, int hpBefore)
+        {
+            if (s == null || a == null || !a.TrueWound || t == null || caster == null) return false;
+            if (!t.IsHero || t.IsGuest || t.IsVisitor || !t.Alive || t.Hp >= hpBefore) return false;
+            if (caster.Team == t.Team) return false;
+            var id = t.Def.Id;
+            s.Results.TrueWounds.TryGetValue(id, out var n);
+            if (n >= PerBattle) return false;
+            s.Results.TrueWounds[id] = n + 1;
+            return true;
         }
     }
 

@@ -28,6 +28,14 @@ namespace Convergence.Core.Content
                         p.Add($"ability {a.Id}: BonusVsBuffsMultiplier needs BaseDamage (GG-T1220)");
                 }
                 if (!(a.CastStagger >= 0f)) p.Add($"ability {a.Id}: CastStagger {a.CastStagger}s can't be negative (GG-T879)");
+                if (a.TrueWound) // GG-T2686 (§34.7.1): an enemy's damaging Skill or Spell, never one a hero can use
+                {
+                    if ((a.Kind != AbilityKind.Skill && a.Kind != AbilityKind.Spell) || a.BaseDamage <= 0)
+                        p.Add($"ability {a.Id}: TrueWound needs a damaging Skill or Spell (GG-T2686)");
+                    foreach (var cl in db.Classes.Values)
+                        if (cl.Team == Team.Hero && cl.Abilities != null && cl.Abilities.Contains(a.Id))
+                            p.Add($"ability {a.Id}: TrueWound is for enemy skills, but hero class {cl.Id} has it (GG-T2686)");
+                }
                 if (a.ShattersPlate && (a.Kind == AbilityKind.Passive || a.Kind == AbilityKind.Reactive || a.Filter == TargetFilter.AllyOnly || a.Filter == TargetFilter.EmptyOnly))
                     p.Add($"ability {a.Id}: ShattersPlate is a Skill, Spell or Item that can pick a foe (GG-T2069)");
                 if (a.OnlyVsTag != null && !System.Linq.Enumerable.Any(db.Classes.Values, c => c.Team == Team.Enemy && c.HasTag(a.OnlyVsTag)))

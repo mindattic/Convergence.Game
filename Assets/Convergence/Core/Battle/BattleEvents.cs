@@ -588,6 +588,13 @@ namespace Convergence.Core.Battle
         public override string ToString() => $"AfterimageFaded {UnitId}@{At} {Reason}";
     }
 
+    /// <summary>GG-T2686 (§34.7.1): a tagged enemy skill gave a hero a true wound without knocking it out.</summary>
+    public sealed class TrueWoundEvent : BattleEvent
+    {
+        public int UnitId; public int ById = -1; public string AbilityId;
+        public override string ToString() => $"TrueWound {UnitId} by {ById} ({AbilityId})";
+    }
+
     public sealed class AnnounceEvent : BattleEvent
     {
         public string Text; public int UnitId = -1;

@@ -328,6 +328,11 @@ namespace Convergence.Core.Content
         /// <summary>GG-T2069 (§13.5): hitting a foe that wears an armor plate shatters the plate outright from any side,
         /// unyielding or not (a <c>PlateShatteredEvent</c>, then its <c>PlateBrokenEvent</c>), and the hit lands on the body.</summary>
         public bool ShattersPlate;
+        /// <summary>GG-T2686 (BIBLE §34.7.1): an enemy's bleed, curse or boss blow. A hit of it that takes HP off one of the
+        /// party's own heroes and leaves it standing gives that hero a true wound (<see cref="Battle.SkillWounds"/>), at most
+        /// <see cref="Battle.SkillWounds.PerBattle"/> per hero a battle; a knock-out still wounds as well. No Rng draw.
+        /// An enemy Skill or Spell that deals damage only.</summary>
+        public bool TrueWound;
         public string Icon;
         public string CastVfx;
         public string ProjectileVfx;

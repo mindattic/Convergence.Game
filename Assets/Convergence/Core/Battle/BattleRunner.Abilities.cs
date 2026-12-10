@@ -371,7 +371,9 @@ namespace Convergence.Core.Battle
                             ApplyBuff(t, rend, rend.Duration, caster.Id);
                         continue;
                     }
+                    int hpBefore = t.Hp;
                     Damage(t, dmg, caster, crit ? HitKind.Critical : HitKind.Normal, a.DamageType, wet ? "Shock!" : null);
+                    SkillWound(caster, a, t, hpBefore); // GG-T2686 (§34.7.1)
                     // GG-T673: a hero's skill striking a foe earns mana (spells don't, so mana never feeds itself).
                     if (dmg > 0 && caster.IsHero && t.Team == Team.Enemy && a.Kind == AbilityKind.Skill && BattleConfig.StrikeCharge > 0)
                         EarnMana(BattleConfig.StrikeCharge, caster.Id, "strike");
@@ -426,6 +428,13 @@ namespace Convergence.Core.Battle
             // GG-T337: Aether Pour (the Sister's since the Aetherist hero was retired, GG-T570) pours aether in — an orb grant riding a heal lands once it has reached someone.
             if (a.PoursOrbs && !S.IsOver) GrantOrbs(a.GrantsOrbs, caster.Id, "aether");
             if (a.StepBack > 0 && caster.Alive && !S.IsOver) StepAway(caster, a.StepBack);
+        }
+
+        /// <summary>GG-T2686 (§34.7.1): a tagged enemy skill's hit that left a hero standing gives it a true wound.</summary>
+        private void SkillWound(Unit caster, AbilityDef a, Unit t, int hpBefore)
+        {
+            if (SkillWounds.Take(S, caster, a, t, hpBefore))
+                Emit(new TrueWoundEvent { UnitId = t.Id, ById = caster.Id, AbilityId = a.Id });
         }
 
         /// <summary>GG-T388: note the Active ability a unit just used and where it aimed it, for an Echo to repeat.</summary>
@@ -766,8 +775,9 @@ namespace Convergence.Core.Battle
                 }
                 int dmg = roll.Damage + (roll.Hit == HitKind.Miss ? 0 : Formulas.SpellDamage(a, v, false));
                 if (power > 1f) dmg = (int)Math.Round(dmg * power);
+                int hpBefore = v.Hp;
                 Damage(v, dmg, caster, roll.Hit, a.DamageType);
-                if (roll.Hit != HitKind.Miss) landed = true;
+                if (roll.Hit != HitKind.Miss) { landed = true; SkillWound(caster, a, v, hpBefore); } // GG-T2686 (§34.7.1)
                 if (roll.Hit == HitKind.Miss && v.Alive && Triggers.Foes(v, caster))
                     Fire(TriggerOn.OnDodge, v, new TriggerContext { Attacker = caster, Type = a.DamageType });
                 var buff = C.TryBuff(a.ApplyBuff);

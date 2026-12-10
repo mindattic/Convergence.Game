@@ -90,5 +90,49 @@ namespace Convergence.Tests
             Assert.That(s.Version, Is.EqualTo(SaveData.CurrentVersion));
             Assert.That(s.Roster[0].TrueWounds, Is.EqualTo(0));
         }
+
+        /// <summary>GG-T2686 (§34.7.1): a tagged enemy skill's hit that leaves the hero standing marks one true wound
+        /// (one per battle), which Commit adds to the hero; an untagged skill's hit marks none.</summary>
+        static (SaveData s, HeroSave hero, BattleState st, Unit unit, Unit foe) Hit(ContentDb c, string name, string ability)
+        {
+            var s = Veterans(c, name);
+            var hero = s.Hero(s.Party[0]);
+            TravelRules.SetOut(s);
+            var st = BattleEngine.Create(c, BattleFactory.Build(c, s, c.Campaign.Themes[0].Stages[0], 7), new List<BattleEvent>());
+            var unit = st.Units.First(u => u.IsHero && u.Def.Id == hero.ClassId);
+            var foe = st.Units.First(u => u.Team == Team.Enemy);
+            var a = c.Ability(ability);
+            int before = unit.Hp;
+            unit.Hp = before - 1;
+            SkillWounds.Take(st, foe, a, unit, before);
+            unit.Hp = before - 2;
+            SkillWounds.Take(st, foe, a, unit, before - 1); // a second tagged hit the same battle adds nothing
+            return (s, hero, st, unit, foe);
+        }
+
+        [Test]
+        public void A_tagged_enemy_skill_gives_a_true_wound_without_a_knock_out()
+        {
+            var c = Real;
+            Assert.That(c.Ability("charge_hook_line").TrueWound, Is.True);
+            var (s, hero, st, unit, _) = Hit(c, "Wound5", "charge_hook_line");
+            Assert.That(unit.Alive, Is.True);
+            st.Phase = BattlePhase.Victory;
+            var rep = BattleFactory.Commit(c, s, st);
+            Assert.That(rep.TrueWounded, Does.Contain(hero.ClassId));
+            Assert.That(hero.TrueWounds, Is.EqualTo(SkillWounds.PerBattle));
+        }
+
+        [Test]
+        public void An_untagged_enemy_skill_gives_no_true_wound()
+        {
+            var c = Real;
+            Assert.That(c.Ability("charge_bull_rush").TrueWound, Is.False);
+            var (s, hero, st, _, _) = Hit(c, "Wound6", "charge_bull_rush");
+            st.Phase = BattlePhase.Victory;
+            var rep = BattleFactory.Commit(c, s, st);
+            Assert.That(rep.TrueWounded, Does.Not.Contain(hero.ClassId));
+            Assert.That(hero.TrueWounds, Is.EqualTo(0));
+        }
     }
 }

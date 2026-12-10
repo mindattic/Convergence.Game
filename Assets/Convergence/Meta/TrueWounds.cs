@@ -36,13 +36,20 @@ namespace Convergence.Meta
         }
 
         /// <summary>A finished battle: every one of the save's own heroes down at its end (a guest or wanderer isn't the
-        /// save's) takes a true wound. Returns the class ids wounded.</summary>
+        /// save's) takes a true wound, and each wound a tagged enemy skill gave (GG-T2686, §34.7.1,
+        /// <see cref="BattleResults.TrueWounds"/>) is added too, so a hero both cut and knocked out takes two (capped at
+        /// <see cref="MaxCount"/>). Returns the class ids wounded, each once.</summary>
         public static List<string> AfterBattle(SaveData s, BattleState battle)
         {
             var hurt = new List<string>();
             if (s == null || battle == null) return hurt;
             foreach (var u in battle.Units.Where(u => u.IsHero && !u.IsVisitor && !u.IsGuest && !u.Alive))
                 if (Wound(s.Hero(u.Def.Id))) hurt.Add(u.Def.Id);
+            var skill = battle.Results?.TrueWounds;
+            if (skill != null)
+                foreach (var kv in skill.OrderBy(kv => kv.Key, StringComparer.Ordinal))
+                    for (int i = 0; i < kv.Value; i++)
+                        if (Wound(s.Hero(kv.Key)) && !hurt.Contains(kv.Key)) hurt.Add(kv.Key);
             return hurt;
         }
 
