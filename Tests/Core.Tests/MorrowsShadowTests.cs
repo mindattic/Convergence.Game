@@ -8,13 +8,22 @@ using static Convergence.Tests.TestKit;
 
 namespace Convergence.Tests
 {
-    /// <summary>Morrow's Shadow (GG-T348, BIBLE §22.3.4, STORY.md §5): the final postgame chapter, from the owner's ten
+    /// <summary>Morrow's Shadow (GG-T348, BIBLE §22.3.4, STORY.md §5): the Ashfells, the campaign's sixth region
+    /// (docs/REGIONS.md), between the Ember Reach and the Hoarfrost, from the owner's ten
     /// landscapes of a colossal moon over cracked plains with floating rocks. Where Morrow hangs lowest and its pull lifts
     /// stone: the Nearing made visible. Void Sentinels, the Ember (Infernalists, Hellspawn) and moon-changed Wild; the
     /// Demon Lord stands in as its boss until the owner makes a unique one.</summary>
     public class MorrowsShadowTests
     {
+        /// <summary>The hand-crafted Morrow's Shadow stages the dark and roster checks cover.</summary>
         private static readonly string[] Stages = { "morrowsshadow-01", "morrowsshadow-02", "morrowsshadow-03" };
+
+        /// <summary>The region's campaign order: the Demon Lord's stage (morrowsshadow-03) comes last.</summary>
+        private static readonly string[] RegionStages =
+        {
+            "morrowsshadow-01", "morrowsshadow-02", "morrowsshadow-04", "morrowsshadow-05", "morrowsshadow-06",
+            "morrowsshadow-07", "morrowsshadow-08", "morrowsshadow-09", "morrowsshadow-10", "morrowsshadow-03",
+        };
 
         private static bool OnDisk(string resourceKey) =>
             File.Exists(Path.Combine(RepoRoot, "Assets", "Convergence", "Resources", resourceKey.Replace('/', Path.DirectorySeparatorChar) + ".jpg"))
@@ -75,32 +84,31 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void Morrows_shadow_is_the_last_chapter_of_the_campaign_and_validates()
+        public void The_ashfells_is_the_sixth_region_ten_stages_long_and_validates()
         {
             var db = Real;
-            var themes = db.Campaign.Themes;
-            Assert.That(themes.Last().Id, Is.EqualTo("morrowsshadow"), "the final postgame chapter");
-            Assert.That(themes[themes.Count - 2].Id, Is.EqualTo("cave2"), "after Under the Anchors (GG-T357: the postgame in story order)");
+            var ids = db.Campaign.Themes.Select(t => t.Id).ToList();
+            Assert.That(ids.IndexOf("morrowsshadow"), Is.EqualTo(5), "the sixth region of docs/REGIONS.md");
+            Assert.That(ids[4], Is.EqualTo("desert"), "right after the Ember Reach");
+            Assert.That(ids[6], Is.EqualTo("cave"), "right before the Hoarfrost");
 
-            var t = themes.Last();
-            Assert.That(t.Name, Is.EqualTo("Morrow's Shadow"));
+            var t = db.Campaign.Themes.Single(x => x.Id == "morrowsshadow");
+            Assert.That(t.Name, Is.EqualTo("The Ashfells"));
             Assert.That(t.Backgrounds, Is.EqualTo("morrows-shadow"));
-            Assert.That(db.Campaign.Chapters.Last().Stage, Is.EqualTo("cave-05"), "GG-T1480: the last chapter opens Morrow's Shadow");
             Assert.That(t.MilestoneReward, Is.EqualTo("chest_gilded"));
-            Assert.That(t.Stages, Is.EqualTo(Stages));
+            Assert.That(t.Stages, Is.EqualTo(RegionStages), "ten stages, the Demon Lord's (morrowsshadow-03) last");
+            Assert.That(db.Campaign.Chapters.Single(c => c.Id == "ch03").Stage, Is.EqualTo("morrowsshadow-03"), "the chapter crawl follows the region's last stage");
+
+            foreach (var id in RegionStages)
+            {
+                var st = db.Stages[id];
+                Assert.That(st.Theme, Is.EqualTo("morrowsshadow"), id);
+                Assert.That(st.Waves, Has.Count.EqualTo(5), id);
+                Assert.That(st.Waves.SelectMany(w => w.Enemies).All(e => e.RuleBreak == RuleBreak.None), $"{id}: rule-breakers are main finales only");
+            }
 
             var problems = ContentLoader.Validate(db, PortraitOnDisk).Where(p => p.Contains("morrowsshadow")).ToList();
             Assert.That(problems, Is.Empty, string.Join("\n", problems));
-
-            var save = Progression.NewGame(db, "T");
-            Assert.That(Stages.Select(id => Progression.StageRecommendedLevel(db, save, db.Stages[id])), Is.EqualTo(new[] { 38, 39, 40 }),
-                "the top of the postgame curve (GG-T357: past Under the Anchors' 36-37)");
-            var order = db.CampaignStages().Select(s => s.Id).ToList();
-            Assert.That(order.Skip(order.Count - 3), Is.EqualTo(Stages), "appended at the end, so no save index shifts");
-
-            var levels = db.ArmorSetOrder.ToDictionary(s => s.Id, s => s.Level);
-            Assert.That(levels["dreadwyrm"], Is.EqualTo(order.Count), "the top set tracks the whole campaign");
-            Assert.That((levels["templar"], levels["reaper"], levels["sanguine"]), Is.EqualTo((25, 30, 35)));
         }
 
         [Test]
@@ -111,8 +119,6 @@ namespace Convergence.Tests
             {
                 var st = db.Stages[id];
                 Assert.That(st.Theme, Is.EqualTo("morrowsshadow"), id);
-                Assert.That(st.Name, Does.StartWith("Morrow's Shadow"), id);
-                Assert.That(st.LevelOverride, Is.Not.Null, $"{id} is postgame");
                 Assert.That(st.Waves, Has.Count.EqualTo(5), id);
                 Assert.That(st.Blocks, Is.Not.Empty, $"{id}: fallen moon-rock as blocks");
                 foreach (var e in st.Waves.SelectMany(w => w.Enemies))
