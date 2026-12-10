@@ -421,7 +421,7 @@
    "arcane"
   ],
   "chrono_rewind": [
-   "delapouite/backward-time",
+   "lorc/empty-hourglass",
    "eclipse"
   ],
   "charge_fireball": [
@@ -1113,7 +1113,7 @@
    "poison"
   ],
   "hexstalker_fadingshot": [
-   "lorc/feather",
+   "lorc/broadhead-arrow",
    "jade"
   ],
   "marksman_deadeye_shot": [
@@ -1133,7 +1133,7 @@
    "arcane"
   ],
   "marksman_piercing_volley": [
-   "delapouite/dart",
+   "lorc/arrow-cluster",
    "steel"
   ],
   "marksman_execution_shot": [
@@ -1141,7 +1141,7 @@
    "crimson"
   ],
   "trapper_binding_shot": [
-   "lorc/spear-hook",
+   "delapouite/rope-coil",
    "earth"
   ],
   "trapper_pitfall_volley": [
@@ -1153,7 +1153,7 @@
    "poison"
   ],
   "skirmisher_covering_volley": [
-   "lorc/grenade",
+   "lorc/arrows-shield",
    "rust"
   ],
   "skirmisher_retreat_shot": [
@@ -1161,23 +1161,23 @@
    "teal"
   ],
   "skirmisher_rapid_barrage": [
-   "lorc/thunderball",
+   "lorc/missile-swarm",
    "spark"
   ],
   "heavy_armor_proficiency": [
-   "lorc/breastplate",
+   "lorc/lamellar",
    "steel"
   ],
   "martial_weapons_proficiency": [
-   "lorc/crossed-swords",
+   "lorc/sword-array",
    "iron"
   ],
   "arcane_focus_proficiency": [
-   "lorc/rune-stone",
+   "lorc/orb-direction",
    "arcane"
   ],
   "hinder": [
-   "lorc/snail",
+   "lorc/spider-web",
    "arcane"
   ],
   "stasis": [
@@ -1229,7 +1229,7 @@
    "moss"
   ],
   "dog_whistle_call": [
-   "lorc/wolf-howl",
+   "delapouite/whistle",
    "silver"
   ],
   "pack_leader": [
@@ -1245,7 +1245,7 @@
    "coral"
   ],
   "herald_rebloom": [
-   "lorc/feather",
+   "lorc/lotus-flower",
    "moss"
   ],
   "aetherist_aetherpour": [
@@ -1445,11 +1445,11 @@
    "teal"
   ],
   "charge_tithe_draught": [
-   "lorc/round-bottom-flask",
+   "lorc/drink-me",
    "holy"
   ],
   "hierarch_open_reservoir": [
-   "lorc/vortex",
+   "delapouite/water-tank",
    "water"
   ],
   "talon_rake": [
@@ -1457,23 +1457,23 @@
    "coral"
   ],
   "charge_gale_shriek": [
-   "lorc/tornado",
+   "lorc/wind-hole",
    "silver"
   ],
   "jammer_darts": [
-   "delapouite/dart",
+   "lorc/thrown-daggers",
    "spark"
   ],
   "charge_void_beam": [
-   "lorc/beams-aura",
+   "lorc/laser-blast",
    "void"
   ],
   "void_core": [
-   "lorc/vortex",
+   "lorc/orbital",
    "void"
   ],
   "charge_soulfire": [
-   "lorc/fire-ring",
+   "lorc/burning-embers",
    "teal"
   ],
   "lich_soul_harvest": [
@@ -1485,7 +1485,7 @@
    "fire"
   ],
   "charge_hellfire": [
-   "carl-olsen/flame",
+   "lorc/fire-zone",
    "crimson"
   ],
   "charge_blood_rite": [
@@ -1501,7 +1501,7 @@
    "steel"
   ],
   "charge_aegis_field": [
-   "lorc/magic-shield",
+   "lorc/bolt-shield",
    "holy"
   ],
   "charge_aether_siphon": [
@@ -1517,39 +1517,39 @@
    "ice"
   ],
   "oathbound": [
-   "lorc/linked-rings",
+   "lorc/chained-heart",
    "gold"
   ],
   "charge_ember_vigil": [
-   "lorc/candle-light",
+   "lorc/burning-book",
    "fire"
   ],
   "charge_tithe_hymn": [
-   "lorc/winged-emblem",
+   "lorc/lyre",
    "holy"
   ],
   "charge_psalm_of_certainty": [
-   "lorc/scroll-unfurled",
+   "lorc/book-aura",
    "holy"
   ],
   "charge_absolution": [
-   "lorc/sun",
+   "lorc/angel-wings",
    "holy"
   ],
   "herd_stampede": [
-   "lorc/bull-horns",
+   "delapouite/bison",
    "earth"
   ],
   "stampede_rush": [
-   "lorc/bull-horns",
+   "delapouite/horseshoe",
    "rust"
   ],
   "charge_feed_the_herd": [
-   "lorc/bull-horns",
+   "lorc/wheat",
    "heal"
   ],
   "charge_bull_rush": [
-   "lorc/bull-horns",
+   "lorc/bull",
    "crimson"
   ],
   "brass_knuckles": [
@@ -1557,11 +1557,11 @@
    "bronze"
   ],
   "bloodscent": [
-   "lorc/wolf-head",
+   "delapouite/nose-side",
    "crimson"
   ],
   "charge_red_tide": [
-   "lorc/droplets",
+   "lorc/wave-crest",
    "crimson"
   ],
   "searing_scales": [
@@ -1569,23 +1569,23 @@
    "fire"
   ],
   "flask_fire_burst": [
-   "lorc/round-bottom-flask",
+   "lorc/fire-bottle",
    "fire"
   ],
   "flask_frost_burst": [
-   "lorc/round-bottom-flask",
+   "lorc/corked-tube",
    "ice"
   ],
   "flask_storm_burst": [
-   "lorc/round-bottom-flask",
+   "lorc/bottled-bolt",
    "spark"
   ],
   "flask_venom_burst": [
-   "lorc/round-bottom-flask",
+   "lorc/bottle-vapors",
    "poison"
   ],
   "flask_holy_burst": [
-   "lorc/round-bottom-flask",
+   "lorc/square-bottle",
    "holy"
   ],
   "flask_shadow_burst": [
@@ -1797,7 +1797,7 @@
    "fire"
   ],
   "herd_rage": [
-   "lorc/bull-horns",
+   "lorc/minotaur",
    "crimson"
   ],
   "herd_rage_kin": [
