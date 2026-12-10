@@ -12,6 +12,7 @@ Self-play harness: launches the development player with the automation endpoint 
     python tools/harness.py a11y [RUN] [--nocapture] [key=value ...]  # GG-T495: settings/camp/merchant/results/battle, e.g. textsize=130
     python tools/harness.py insets [RUN] [--nocapture] [SCREEN ...]  # GG-T2836: every screen, a battle and a Coach lesson with faked top/bottom and left/right insets (portrait, landscape); fails on any visible button overlapping an inset band; shoots a notch-inset set
     python tools/harness.py taptip [SCREEN ...]  # GG-T2766: per-screen icons/badges/gauges with no tap-tip
+    python tools/harness.py marquee [RUN] [PRESET]  # GG-T2815: a long stage name (scenario moors-long-name) must be a marquee host wider than its box; PASS/FAIL
     python tools/harness.py variants [RUN] [--nocapture]  # GG-T532: new game -> the Warden's female/male picker -> male Warden at Camp -> Change look, recorded
     python tools/harness.py vendortiers [RUN] [--nocapture]  # GG-T538: fresh Merchant shelf, next-tier rows at the Forge and Alchemist, recorded
     python tools/harness.py fullloop [N]     # GG-T136: new game -> bounty -> N battles -> sell/forge/brew/enchant -> claim
@@ -953,6 +954,64 @@ def insets(run="insets", screens=TAPTIP_SCREENS, capture=True):
     print("total:", total, json.dumps({k: len(v) for k, v in report.items() if v}))
     print("INSETS OK" if not total else f"INSETS FAIL: {total} button(s) in an inset band")
     return report
+
+
+# GG-T2815: the marquee check. The scenario's "rename:" puts this over-long name on the opened region entry.
+MARQUEE_PRESET = "moors-long-name"
+MARQUEE_TEXT = "Drowned Tithe Barns"
+
+
+def _num_fields(s):
+    """The numbers in a Unity Rect/Vector2 ToString ("(x:0.00, y:0.00, width:120.00, height:30.00)", "(412.50, 30.00)")."""
+    return [float(v) for v in re.findall(r"-?\d+(?:\.\d+)?", s or "")]
+
+
+def marquee(run="marquee", preset=MARQUEE_PRESET, needle=MARQUEE_TEXT, timeout=90):
+    """GG-T2815: the marquee guard. Launches straight into a scenario with a long stage name on the region list
+    (tools/scenarios/moors-long-name.json), reads that label through the automation route textinfo and checks it
+    carries Marquee.HostClass ("marquee-host") and that its text's measured width exceeds its content box (so the
+    marquee is really the thing keeping it whole). Prints MARQUEE PASS/FAIL; returns True on pass."""
+    failures = []
+    try:
+        launch(run, extra=("-scenario", preset), fresh=True)
+        end = time.time() + timeout
+        st = {}
+        while time.time() < end:
+            try:
+                st = call("state")
+            except Exception:
+                st = {}
+            if st.get("screen") == "region" and not st.get("transitioning"):
+                break
+            time.sleep(0.5)
+        else:
+            failures.append(f"scenario {preset} never reached region (screen {st.get('screen')})")
+        host = None
+        rows = []
+        if not failures:
+            end = time.time() + 10  # TextFit runs its pass a frame or so after layout
+            while time.time() < end:
+                rows = call("textinfo", text=needle) or []
+                host = next((r for r in rows if "marquee-host" in (r.get("classes") or "").split()), None)
+                if host:
+                    break
+                time.sleep(0.5)
+            if not rows:
+                failures.append(f"no text element shows {needle!r}")
+            elif not host:
+                failures.append(f"{needle!r} label lacks the marquee-host class: {[r.get('classes') for r in rows]}")
+        if host:
+            content = _num_fields(host.get("content"))
+            need = _num_fields(host.get("need"))
+            box_w = content[2] if len(content) >= 4 else 0.0
+            text_w = need[0] if need else 0.0
+            print(f"marquee host {host.get('type')} [{host.get('classes')}] text {text_w:.1f}px, content box {box_w:.1f}px")
+            if not text_w > box_w:
+                failures.append(f"text width {text_w:.1f} does not exceed its content box {box_w:.1f}")
+    finally:
+        _stop_player()
+    print("MARQUEE PASS" if not failures else "MARQUEE FAIL", *failures, sep="\n  ")
+    return not failures
 
 
 def a11y(run="a11y", capture=True, settings=()):
@@ -4550,6 +4609,10 @@ def _dispatch(cmd):
         names = [a for a in rest if a not in known]
         rep = insets(names[0] if names else "insets", screens=scr or TAPTIP_SCREENS, capture="--nocapture" not in sys.argv)
         sys.exit(1 if any(rep.values()) else 0)
+    elif cmd == "marquee":
+        # marquee [RUN] [PRESET]  (GG-T2815): exits 1 unless the long stage name's label is a marquee host that overflows
+        rest = sys.argv[2:]
+        sys.exit(0 if marquee(rest[0] if rest else "marquee", preset=rest[1] if len(rest) > 1 else MARQUEE_PRESET) else 1)
     elif cmd == "a11y":
         # a11y [RUN] [--nocapture] [key=value ...]  (GG-T495, e.g. textsize=130 reducemotion=1 colorblind=1)
         rest = [a for a in sys.argv[2:] if a != "--nocapture"]
