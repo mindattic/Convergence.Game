@@ -359,11 +359,15 @@ namespace Convergence.App
         }
 
         /// <summary>Home goes back to the hub; every other tab opens its page one step above a fresh hub, so Back from it
-        /// lands on the hub. Nothing happens while a timed paywall job plays out (<see cref="ScreenRouter.Home"/>).</summary>
+        /// lands on the hub. GG-T2746: on the road (<see cref="TravelRules.OnTheRoad"/>) the hub is shut, so the region list
+        /// goes under the tab's page and Back from it lands there. Nothing happens while a timed paywall job plays out
+        /// (<see cref="ScreenRouter.Home"/>).</summary>
         private static void NavGo(GameApp app, string id)
         {
             var dest = NavDestination(app.Save, id);
-            if (app.Router.Home() && dest != null) app.Router.Push(dest);
+            if (!app.Router.Home()) return;
+            if (TravelRules.OnTheRoad(app.Save) && id != CampMenu.Campaign) app.Router.Push(CampaignPage(app.Content, app.Save));
+            if (dest != null) app.Router.Push(dest);
         }
 
         /// <summary>The page a Camp destination (a <see cref="CampMenu"/> id) opens, shared by the nav tabs and the hub's
@@ -384,7 +388,8 @@ namespace Convergence.App
                     var gear = AutoEquip.FirstNew(GameApp.I.Content, s);
                     return gear != null ? new EquipScreen(gear.Value.Hero.ClassId) : (GameScreen)new StatusScreen(lead);
                 case CampMenu.Summon: return !CampUnlocks.SummonOpen(s) && Mercenaries.Open(s) ? new MercenaryScreen() : (GameScreen)new SummonScreen();
-                case CampMenu.Shop: return CampUnlocks.NpcOpen(s, CampNpcs.Merchant) ? new MerchantPage() : (GameScreen)new ShopHubScreen();
+                case CampMenu.Shop: // GG-T2746: the Merchant trades at camp; on the road the Shop tab opens the Shop hub
+                    return CampUnlocks.NpcOpen(s, CampNpcs.Merchant) && !TravelRules.OnTheRoad(s) ? new MerchantPage() : (GameScreen)new ShopHubScreen();
                 case CampMenu.Diamonds: return new DiamondStoreScreen();
                 case CampMenu.Respec: return new RespecScreen();
                 case CampMenu.Mercenaries: return new MercenaryScreen();

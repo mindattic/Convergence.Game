@@ -44,6 +44,10 @@ namespace Convergence.Meta
             Caravan = "caravan", Talk = "talk", Quests = "quests", Bounties = "bounties", Bestiary = "bestiary",
             Codex = "codex", Settings = "settings", NewGamePlus = "newgameplus", Quit = "quit";
 
+        /// <summary>GG-T2746: why a vendor, a crafting keeper or the hub is shut while the caravan is on the road
+        /// (<see cref="TravelRules.OnTheRoad"/>); a camp or settlement rest opens them.</summary>
+        public const string CampHint = "Make camp to visit";
+
         /// <summary>GG-T1786: the Rest row's value: "Set up camp" on the road, else the Food on hand, and "no meal" when it
         /// can't feed the party tonight (rest still heals; only Well Rested needs the meal).</summary>
         public static string RestValue(SaveData s)
@@ -63,8 +67,14 @@ namespace Convergence.Meta
                 list.Add(d);
                 return d;
             }
-            void Keeper(string id, string label, CampGroup group, string npc) =>
-                Add(id, label, group, CampUnlocks.NpcOpen(s, npc), CampUnlocks.JoinHint(c, npc), npc: npc);
+            // GG-T2746 (§34.3.1): vendors and crafting wait for camp; a keeper who has joined reads CampHint on the road.
+            bool road = TravelRules.OnTheRoad(s);
+            void Keeper(string id, string label, CampGroup group, string npc, bool campOnly = false)
+            {
+                bool joined = CampUnlocks.NpcOpen(s, npc);
+                if (joined && campOnly && road) Add(id, label, group, false, CampHint, npc: npc);
+                else Add(id, label, group, joined, CampUnlocks.JoinHint(c, npc), npc: npc);
+            }
 
             Add(Campaign, "Journey", CampGroup.Campaign, value: $"Stage {Math.Min(s.HighestClearedStage + 2, c.CampaignStages().Count)}");
             if (Features.Crucible)
@@ -94,20 +104,21 @@ namespace Convergence.Meta
 
             Add(Summon, "Summon Circle", CampGroup.Summon, CampUnlocks.SummonOpen(s), CampUnlocks.StationHint(c, CampUnlocks.Summon));
 
-            Keeper(Shop, "Merchant", CampGroup.Shop, CampNpcs.Merchant);
+            Keeper(Shop, "Merchant", CampGroup.Shop, CampNpcs.Merchant, true);
             if (Features.DiamondStore)
                 Add(Diamonds, ShardText.Store, CampGroup.Shop, CampUnlocks.DiamondStoreOpen(s), CampUnlocks.StationHint(c, CampUnlocks.Summon),
                     $"{Count(DiamondExchange.Have(s))} {ShardText.ShortPlural}");
 
             Add(Items, "Items", CampGroup.Craft);
-            Keeper(Blacksmith, "Blacksmith", CampGroup.Craft, CampNpcs.Blacksmith);
-            Keeper(Alchemist, "Alchemist", CampGroup.Craft, CampNpcs.Alchemist);
-            Keeper(Aetherist, "Manasmith", CampGroup.Craft, CampNpcs.Aetherist);
-            if (Features.Enchanter) Keeper(Enchantress, "Enchantress", CampGroup.Craft, CampNpcs.Enchantress);
+            Keeper(Blacksmith, "Blacksmith", CampGroup.Craft, CampNpcs.Blacksmith, true);
+            Keeper(Alchemist, "Alchemist", CampGroup.Craft, CampNpcs.Alchemist, true);
+            Keeper(Aetherist, "Manasmith", CampGroup.Craft, CampNpcs.Aetherist, true);
+            if (Features.Enchanter) Keeper(Enchantress, "Enchantress", CampGroup.Craft, CampNpcs.Enchantress, true);
             if (Features.Caravan)
             {
                 int levels = c.Caravan.Keys.Sum(k => CaravanUpgrades.Level(s, k));
-                Add(Caravan, "Caravan", CampGroup.Craft, CampUnlocks.CaravanOpen(s), CampUnlocks.StationHint(c, CampUnlocks.Caravan), levels > 0 ? $"{levels} upgrades" : "");
+                bool built = CampUnlocks.CaravanOpen(s);
+                Add(Caravan, "Caravan", CampGroup.Craft, built && !road, built ? CampHint : CampUnlocks.StationHint(c, CampUnlocks.Caravan), levels > 0 ? $"{levels} upgrades" : "");
             }
 
             if (c.QuestOrder.Any(q => Convergence.Meta.Quests.State(c, s, q) != QuestState.Locked))

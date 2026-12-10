@@ -32,7 +32,10 @@ namespace Convergence.Meta
             var menu = CampMenu.Build(c, s, settings);
             return new List<NavTab>
             {
-                new NavTab { Id = Home, Label = "Home", Badge = HomeBadge(menu) },
+                // GG-T2746: the caravan hub opens at a camp or settlement; on the road Home is locked with why.
+                TravelRules.OnTheRoad(s)
+                    ? new NavTab { Id = Home, Label = "Home", Open = false, Hint = CampMenu.CampHint }
+                    : new NavTab { Id = Home, Label = "Home", Badge = HomeBadge(menu) },
                 new NavTab { Id = CampMenu.Campaign, Label = "Journey", Badge = CampaignBadge(c, s) },
                 new NavTab { Id = CampMenu.Heroes, Label = "Heroes", Badge = HeroesBadge(c, s) },
                 Group(menu, CampMenu.Summon, "Recruit", CampGroup.Summon, SummonBadge(c, s)),

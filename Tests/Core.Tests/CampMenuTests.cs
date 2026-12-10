@@ -97,6 +97,46 @@ namespace Convergence.Tests
             Assert.That(Features.OffersCaravan(CaravanUpgrades.EnchanterWagon), Is.True);
         }
 
+        /// <summary>GG-T2746: on the road the Merchant and the Craft keepers are shut with the make-camp hint (Items stays
+        /// open); camped, they open again.</summary>
+        [Test]
+        public void On_the_road_vendors_and_crafting_wait_for_camp()
+        {
+            var c = TestKit.Real;
+            var s = new SaveData { TestMode = true, HighestClearedStage = -1 };
+            s.Camped = false;
+            Assert.That(TravelRules.OnTheRoad(s), Is.True);
+            var menu = CampMenu.Build(c, s, new SettingsSave());
+            var shut = new[] { CampMenu.Shop, CampMenu.Blacksmith, CampMenu.Alchemist, CampMenu.Aetherist, CampMenu.Enchantress, CampMenu.Caravan };
+            foreach (var id in shut.Where(id => menu.Any(d => d.Id == id)))
+            {
+                Assert.That(Find(menu, id).Open, Is.False, id);
+                Assert.That(Find(menu, id).Hint, Is.EqualTo(CampMenu.CampHint), id);
+            }
+            Assert.That(Find(menu, CampMenu.Items).Open, Is.True);
+            Assert.That(CampMenu.GroupOpen(menu, CampGroup.Craft), Is.True, "Items keeps the Craft group open");
+
+            s.Camped = true;
+            menu = CampMenu.Build(c, s, new SettingsSave());
+            foreach (var id in shut.Where(id => menu.Any(d => d.Id == id)))
+                Assert.That(Find(menu, id).Open, Is.True, id);
+        }
+
+        /// <summary>GG-T2746: the nav's Home tab is locked with the make-camp hint on the road and open at camp.</summary>
+        [Test]
+        public void The_home_tab_locks_on_the_road()
+        {
+            var c = TestKit.Real;
+            var s = new SaveData { TestMode = true, HighestClearedStage = -1 };
+            s.Camped = false;
+            var home = NavBadges.Tabs(c, s, new SettingsSave()).Single(t => t.Id == NavBadges.Home);
+            Assert.That(home.Open, Is.False);
+            Assert.That(home.Hint, Is.EqualTo(CampMenu.CampHint));
+            Assert.That(home.Badge, Is.Empty);
+            s.Camped = true;
+            Assert.That(NavBadges.Tabs(c, s, new SettingsSave()).Single(t => t.Id == NavBadges.Home).Open, Is.True);
+        }
+
         [Test]
         public void Crucible_record_reads_endless_until_the_first_run()
         {

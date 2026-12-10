@@ -42,6 +42,15 @@ namespace Convergence.App
             base.Build(root);
         }
 
+        /// <summary>GG-T2746: on the road the hub is shut, so Back from a list that sits on the hub asks to save and go to
+        /// the Title instead of popping to it (as the hub's own Back does); camped, it pops to the hub as before.</summary>
+        public override bool OnBack()
+        {
+            if (!TravelRules.OnTheRoad(S) || !(App.Router.Stack.Skip(1).FirstOrDefault() is HubScreen)) return true;
+            Confirm.Show("Save & return to title?", "Title", HubScreen.ToTitle);
+            return false;
+        }
+
         /// <summary>GG-T2612: the region's road plates, moving as the list scrolls; null when the region has none.</summary>
         private ScrollingBackdrop road;
         private ScrollView listScroll;
