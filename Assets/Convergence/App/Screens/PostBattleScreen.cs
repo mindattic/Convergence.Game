@@ -172,7 +172,10 @@ namespace Convergence.App
             // Continue. Automation names: "continue" (the exit), "next", "retry".
             // GG-T2610: Continue lands on the region list (scrolled past the stage won, else at it); Next entry fights the
             // region's next stage (its beats play on the way in), else the campaign's next.
-            string nextId = !ending && report.Victory ? RegionScreen.NextStageEntry(c, App.Save, stageId) ?? NextBattle(c, stageId) : null;
+            // GG-T2732: when the entry right after the stage is an open beat (talk, crawl), Next entry plays it directly and
+            // its end lands on the region list scrolled past it; else it fights the next stage as above.
+            var nextBeat = !ending && report.Victory ? RegionScreen.NextBeat(c, App.Save, stageId) : null;
+            string nextId = !ending && report.Victory && nextBeat == null ? RegionScreen.NextStageEntry(c, App.Save, stageId) ?? NextBattle(c, stageId) : null;
             var home = RegionScreen.After(c, stageId, report.Victory);
             bool toCamp = onRoad && !ending;
             bool canRetry = !report.Victory && c.TryStage(stageId) != null; // a pruned generated stage can't be retried
@@ -181,12 +184,20 @@ namespace Convergence.App
                 if (toCamp) { TravelRules.MakeCamp(App.Save); App.Persist(); }
                 StoryBeats.AfterResults(report.Victory, stageId, home);
             };
-            bool exitPrimary = nextId == null && !canRetry;
+            bool exitPrimary = nextId == null && nextBeat == null && !canRetry;
             if (!report.Victory && !report.Retreated && !report.Escaped && report.LastHits.Count > 0) LastHitsBlock(c, col);
             var footer = Ui.Footer(col, "results-footer");
             var cont = FooterButton(ending || home != null ? "Continue" : "To Camp", ending || home != null ? RowKind.Enter : RowKind.Station, () => { if (continued) return; continued = true; onContinue(); }, exitPrimary, footer);
             cont.name = "continue";
             if (nextId != null) FooterButton("Next entry", RowKind.Enter, () => StageLauncher.Launch(nextId, true), true, footer).name = "next";
+            else if (nextBeat != null)
+                FooterButton("Next entry", RowKind.Enter, () =>
+                {
+                    if (continued) return;
+                    continued = true;
+                    if (toCamp) { TravelRules.MakeCamp(App.Save); App.Persist(); } // the beat ends on the region list over Camp, as Continue does
+                    nextBeat();
+                }, true, footer).name = "next";
             // GG-T749: named "retry" (tools/playthrough_sim.py looks for that name).
             if (canRetry) FooterButton("Retry", RowKind.NewGamePlus, () => StageLauncher.Launch(stageId, true), true, footer).name = "retry";
 
