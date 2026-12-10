@@ -463,8 +463,8 @@ namespace Convergence.App
             label.style.marginRight = Space.S16;
             var g = Ui.Gauge(u.TrustNeeded <= 0 ? 0f : Mathf.Clamp01(u.Trust / (float)u.TrustNeeded), row, 220);
             g.name = "inspect-trust-gauge";
-            string note = u.TrustFull ? "[Trust] full: if they're standing at victory, say what they want to hear and they join you."
-                : $"A [Wanderer]: fights on its own. Each hero [Pincer] it's part of earns {Convergence.Core.Battle.BattleConfig.TrustPerPincer} [Trust], each heal {Convergence.Core.Battle.BattleConfig.TrustPerHeal}.";
+            string note = u.TrustFull ? "[Trust] full: if they're still standing at victory, they join you."
+                : $"A [Wanderer]: fights on its own; full [Trust] at victory and they join you. Each hero [Pincer] it's part of earns {Convergence.Core.Battle.BattleConfig.TrustPerPincer} [Trust], each heal {Convergence.Core.Battle.BattleConfig.TrustPerHeal}.";
             var t = GlossaryText.Create(note, "t-caption", box, false);
             t.style.marginTop = Space.S8;
         }

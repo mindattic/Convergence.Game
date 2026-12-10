@@ -15,15 +15,16 @@ namespace Convergence.Meta
     /// then you have a follower — another party member."
     ///
     /// <para>The roll: a campaign battle the player launches may hold one wanderer — a random hero the player doesn't own —
-    /// seeded from the stage, the save's creation time and the battle seed, so a battle replays the same roll. Only the
-    /// player's own launches roll (BattleScreen calls <see cref="Apply"/>); the bots' balance runs, the dotnet soaks, Test
-    /// Mode and the Crucible never do.</para>
+    /// seeded by <see cref="SeedFor"/> from the save's creation time, the stage id and the battle seed. Every campaign stage
+    /// rolls, the region stage entries included (<see cref="ContentDb.CampaignStages"/> derives from
+    /// <see cref="ThemeDef.Entries"/>), and so does every replay of a cleared stage: the battle seed is
+    /// Environment.TickCount at each launch, so each replay is a fresh roll, while one launch (same seed, same stage)
+    /// always rolls the same. Only the player's own launches roll (BattleScreen calls <see cref="Apply"/>); the bots'
+    /// balance runs, the dotnet soaks, Test Mode and the Crucible never do.</para>
     ///
-    /// <para>The understanding (GG-T387, the owner's "game of wits"), deterministic, no dice: the talk is
-    /// <see cref="DialogueDef.WitsExchanges"/> exchanges, each a question from the wanderer and three replies from the
-    /// companion that win the point (+1), stay neutral (0) or lose it (-1). The trust earned in battle sets the starting
-    /// standing (<see cref="StartStanding"/>: more trust, more slack; a companion of <b>their own faction</b> adds one), and
-    /// they join when the final standing reaches <see cref="Threshold"/> (<see cref="Joins"/>).</para>
+    /// <para>Joining (GG-T2712, retires the GG-T387 talk): no conversation. A wanderer still standing at a victory with its
+    /// trust gauge full (Trust &gt;= TrustNeeded) joins the caravan there and then (<see cref="Settle"/>); below full they
+    /// go back to the pool, nothing recorded.</para>
     /// </summary>
     public static class Wanderers
     {
@@ -90,74 +91,27 @@ namespace Convergence.Meta
 
         // ── after the battle ────────────────────────────────────────────────────────
 
-        /// <summary>A wanderer still standing at a victory, waiting to talk (<see cref="BattleReport.WandererOffer"/>).</summary>
-        public sealed class Offer
+        /// <summary>What became of the battle's wanderer, onto <paramref name="rep"/> (BattleFactory.Commit): its trust
+        /// (<see cref="BattleReport.WandererTrust"/> of <see cref="BattleReport.WandererTrustNeeded"/>) and, standing at a
+        /// victory with full trust, unowned, it joins the roster exactly like a freed guest — at its battle level and wounds,
+        /// with the Rapport seed, no talk (<see cref="BattleReport.WandererJoined"/>). Anything less (fallen, a defeat, trust
+        /// short of full) sends them back to the road: nothing recorded, still in the <see cref="Pool"/>.</summary>
+        public static void Settle(ContentDb c, SaveData s, BattleState battle, BattleReport rep)
         {
-            public string ClassId;
-            public int Level, Hp, MaxHp, Trust, TrustNeeded;
-        }
-
-        /// <summary>The offer a finished battle makes: the wanderer standing on the hero side at a victory, unowned.</summary>
-        public static Offer OfferFrom(SaveData s, BattleState battle)
-        {
-            if (battle == null || battle.Phase != BattlePhase.Victory || battle.Wanderer == null || s.Hero(battle.Wanderer) != null) return null;
+            if (battle?.Wanderer == null || rep == null) return;
+            rep.Wanderer = battle.Wanderer;
             var u = battle.Units.FirstOrDefault(x => x.Wanderer && x.Def.Id == battle.Wanderer);
-            if (u == null || !u.Alive || !u.IsHero) return null;
-            return new Offer { ClassId = u.Def.Id, Level = u.Level, Hp = u.Hp, MaxHp = u.MaxHp, Trust = u.Trust, TrustNeeded = u.TrustNeeded };
+            if (u == null) return;
+            rep.WandererTrust = u.Trust;
+            rep.WandererTrustNeeded = u.TrustNeeded;
+            if (battle.Phase != BattlePhase.Victory || !u.Alive || !u.IsHero || s.Hero(u.Def.Id) != null) return;
+            if (u.Trust < u.TrustNeeded) return;
+            BattleFactory.JoinRoster(c, s, u.Def.Id, u.Level, u.Hp, u.MaxHp, JoinRoute.Rapport);
+            rep.WandererJoined = true;
         }
 
-        public enum TrustTier { Low, Half, Full }
-
-        public static TrustTier Tier(int trust, int needed) =>
-            needed <= 0 || trust >= needed ? TrustTier.Full : trust * 2 >= needed ? TrustTier.Half : TrustTier.Low;
-
-        /// <summary>The companion is from the wanderer's own STORY.md faction (factions.json).</summary>
-        public static bool Fits(ContentDb c, string wanderer, string companion)
-        {
-            var f = c.FactionOf(wanderer);
-            return f != null && companion != null && c.FactionOf(companion) == f;
-        }
-
-        // ── the game of wits (GG-T387) ──────────────────────────────────────────────
-
-        /// <summary>The standing the wanderer must be at, once the last exchange is done, to join.</summary>
-        public const int Threshold = 4;
-        /// <summary>A companion of their own faction starts one higher.</summary>
-        public const int KinBonus = 1;
-        /// <summary>The meter's top: the best start plus a point won in every exchange.</summary>
-        public const int MaxStanding = 3 + KinBonus + DialogueDef.WitsExchanges;
-
-        /// <summary>The standing trust alone gives (Low 0, Half 2, Full 3): more trust, more slack.</summary>
-        public static int TrustStanding(TrustTier tier) => tier == TrustTier.Full ? 3 : tier == TrustTier.Half ? 2 : 0;
-
-        /// <summary>Where the talk starts. Against <see cref="Threshold"/>: full trust must come out one point ahead (a kin
-        /// companion: just not behind), half trust two (kin: one), too little trust can't get there (kin: every point).</summary>
-        public static int StartStanding(TrustTier tier, bool fits) => TrustStanding(tier) + (fits ? KinBonus : 0);
-
-        public static int StartStanding(ContentDb c, Offer o, string companion) =>
-            o == null ? 0 : StartStanding(Tier(o.Trust, o.TrustNeeded), Fits(c, o.ClassId, companion));
-
-        /// <summary>The whole understanding rule: the final standing reaches <see cref="Threshold"/>.</summary>
-        public static bool Joins(int standing) => standing >= Threshold;
-
-        /// <summary>Whether a talk with <paramref name="companion"/> that nets <paramref name="net"/> points over its exchanges
-        /// (wins minus losses) wins them over.</summary>
-        public static bool Judge(ContentDb c, Offer o, string companion, int net) => o != null && Joins(StartStanding(c, o, companion) + net);
-
-        /// <summary>What a talk with <paramref name="companion"/> (null: anyone) needs, before anything is said (the results
-        /// screen's hint).</summary>
-        public static string Outlook(ContentDb c, Offer o, string companion)
-        {
-            int need = Threshold - StartStanding(c, o, companion);
-            var f = c.FactionOf(o.ClassId);
-            string kin = f == null ? "" : Fits(c, o.ClassId, companion) ? $" One of their own ({f.Name}) starts a point ahead." : $" One of {f.Name} would start a point ahead.";
-            if (need > DialogueDef.WitsExchanges) return "Too little trust: no talk will win them over this time." + kin;
-            if (need <= 0) return "They trust you: just don't lose more points than you win." + kin;
-            if (need == DialogueDef.WitsExchanges) return "A game of wits: win every exchange to win them over." + kin;
-            return $"A game of wits: come out {need} point{(need == 1 ? "" : "s")} ahead to win them over." + kin;
-        }
-
-        /// <summary>The conversation for <paramref name="classId"/>: one written for that hero, else their faction's, else the generic one.</summary>
+        /// <summary>The conversation written for <paramref name="classId"/>: one for that hero, else their faction's, else the
+        /// generic one (the talk content GG-T387 wrote; joining no longer runs it, GG-T2712).</summary>
         public static DialogueDef Scene(ContentDb c, string classId)
         {
             var all = c.DialogueOrder.Where(d => d.Trigger?.Kind == DialogueTriggerKind.Wanderer).ToList();
@@ -167,61 +121,8 @@ namespace Convergence.Meta
                 ?? all.FirstOrDefault(d => d.Trigger.Id == null);
         }
 
-        /// <summary>A runner for the talk: "$hero" is the wanderer, "$with" the chosen companion. Its
-        /// <see cref="DialogueRunner.Wits"/> meter starts where trust and the companion put it and moves with each reply;
-        /// when the talk reaches <see cref="DialogueDef.OutcomeNext"/> the standing is judged, a joiner joins, and the scene
-        /// goes to its <see cref="DialogueDef.JoinNode"/> or <see cref="DialogueDef.PartNode"/>.</summary>
-        public static DialogueRunner Begin(ContentDb c, SaveData s, Offer o, string companion)
-        {
-            var def = Scene(c, o.ClassId);
-            if (def == null) return null;
-            var run = new DialogueRunner(c, s, def, companion, o.ClassId)
-            {
-                Wits = new WitsMeter(StartStanding(c, o, companion), Threshold, MaxStanding),
-            };
-            run.Outcome = r =>
-            {
-                bool joins = Joins(r.Wits.Standing) && s.Hero(o.ClassId) == null;
-                if (joins) r.Log.Add(Join(c, s, o));
-                return joins ? DialogueDef.JoinNode : DialogueDef.PartNode;
-            };
-            return run;
-        }
-
-        /// <summary>Headless talk (tests; a bot never meets a wanderer): at every exchange picks the reply whose
-        /// <see cref="DialogueChoice.Wit"/> is <paramref name="wit"/> (+1 win, 0 neutral, -1 lose). Returns whether they joined.</summary>
-        public static bool Converse(ContentDb c, SaveData s, Offer o, string companion, int wit) =>
-            Converse(c, s, o, companion, Enumerable.Repeat(wit, DialogueDef.WitsExchanges).ToArray());
-
-        /// <summary>Headless talk with one <see cref="DialogueChoice.Wit"/> per exchange, in order (a missing one is neutral).</summary>
-        public static bool Converse(ContentDb c, SaveData s, Offer o, string companion, IReadOnlyList<int> wits)
-        {
-            var run = Begin(c, s, o, companion);
-            if (run == null) return false;
-            int exchange = 0;
-            for (int guard = 0; !run.Finished && guard < 200; guard++)
-            {
-                if (run.Advance()) continue;
-                int want = exchange < wits.Count ? wits[exchange] : 0;
-                exchange++;
-                int pick = run.Choices.FindIndex(ch => ch.Wit == want);
-                run.Choose(pick < 0 ? 0 : pick);
-            }
-            return s.Hero(o.ClassId) != null;
-        }
-
         /// <summary>The index of the reply that wins the point in each of <paramref name="def"/>'s exchanges, in order.</summary>
         public static List<int> RightAnswers(DialogueDef def) =>
             def == null ? new List<int>() : def.Nodes.Where(n => n != null && n.Choices.Count > 0).Select(n => n.Choices.FindIndex(ch => ch != null && ch.Wit > 0)).ToList();
-
-        /// <summary>They join exactly like a freed guest: the roster, the party if there's room, at their battle level. One won
-        /// over by rapport (Trust met) arrives with the Rapport seed, else the Hire one.</summary>
-        public static string Join(ContentDb c, SaveData s, Offer o)
-        {
-            var route = o.Trust >= o.TrustNeeded ? JoinRoute.Rapport : JoinRoute.Hire;
-            bool party = BattleFactory.JoinRoster(c, s, o.ClassId, o.Level, o.Hp, o.MaxHp, route);
-            var name = c.Class(o.ClassId).Name;
-            return party ? $"{name} joins the caravan" : $"{name} joins the caravan (in reserve)";
-        }
     }
 }

@@ -84,8 +84,10 @@ namespace Convergence.Meta
         public List<RecordedHit> LastHits = new List<RecordedHit>();
         /// <summary>The wanderer this battle held (GG-T342), whatever became of them; null = none.</summary>
         public string Wanderer;
-        /// <summary>The wanderer standing at this victory, waiting to talk (the results screen's conversation); null = none.</summary>
-        public Wanderers.Offer WandererOffer;
+        /// <summary>GG-T2712: the wanderer stood at this victory with full trust and joined the caravan (Wanderers.Settle).</summary>
+        public bool WandererJoined;
+        /// <summary>The wanderer's trust at battle's end, of <see cref="WandererTrustNeeded"/> (the results screen's gauge).</summary>
+        public int WandererTrust, WandererTrustNeeded;
         // Crucible (§22.10)
         public bool Crucible;
         /// <summary>Waves fully cleared before the party fell or left.</summary>

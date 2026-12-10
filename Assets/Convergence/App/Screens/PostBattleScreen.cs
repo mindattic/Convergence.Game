@@ -111,7 +111,7 @@ namespace Convergence.App
                     ar.Q<Label>("label").AddToClassList("good");
                 }
                 foreach (var offer in report.TameOffers) TameOfferBlock(offer, c, list); // GG-T303
-                if (report.WandererOffer != null) WandererBlock(report.WandererOffer, c, list); // GG-T342
+                if (report.WandererJoined) WandererRow(report, c, list, true); // GG-T342, GG-T2712
                 RevealItems(report.Items, c, list, true);
                 if (report.AutoSold > 0) Ui.MenuRow("Stack full, extras sold", SoldCount(report.AutoSold), null, list).KindIcon(RowKind.Shop);
                 // GG-T623, GG-T676, GG-T1927: the mana left in the pool settles into Dust; the row says how much came from there.
@@ -156,9 +156,10 @@ namespace Convergence.App
             // A guest down at the end isn't lost (GG-T114): they'll be met on this stage again.
             foreach (var g in report.GuestsFell)
                 Ui.MenuRow($"{c.Class(g).Name} fell in battle", "Will return", null, list).WithKindIcon(RowKind.Hero, g).Q<Label>("label").AddToClassList("dim");
-            // A wanderer who fell (or saw a defeat) goes back to the road: still out there to be met again (GG-T342).
-            if (report.Wanderer != null && report.WandererOffer == null && App.Save.Hero(report.Wanderer) == null && c.TryClass(report.Wanderer) != null)
-                Ui.MenuRow($"The wandering {c.Class(report.Wanderer).Name} goes on their way", "May be met again", null, list).WithKindIcon(RowKind.Hero, report.Wanderer).Q<Label>("label").AddToClassList("dim");
+            // A wanderer who fell, saw a defeat or didn't trust the party fully goes back to the road: still out there to be
+            // met again (GG-T342, GG-T2712).
+            if (report.Wanderer != null && !report.WandererJoined && App.Save.Hero(report.Wanderer) == null && c.TryClass(report.Wanderer) != null)
+                WandererRow(report, c, list, false);
             foreach (var g in report.GuestsLost) // permadeath only (a future Ironman mode), never in the normal game
                 Ui.MenuRow($"{c.Class(g).Name} fell in battle", "Gone for good", null, list).WithKindIcon(RowKind.Hero, g).Q<Label>("label").AddToClassList("bad");
 
@@ -791,71 +792,21 @@ namespace Convergence.App
             reveals.Add(App.StartCoroutine(RevealRow(box, 0.2f)));
         }
 
-        /// <summary>The wanderer's talk (GG-T342), once per results screen: true once it has been played.</summary>
-        private bool wandererTalked;
-
-        /// <summary>A wanderer standing at the victory (§25.11.2, GG-T342): their trust, the rule in one line, and a button per
-        /// party member — the one the player picks talks with them (Wanderers.Begin). The talk plays as a dialogue on top
-        /// and comes back here, which then says whether they joined or went their way. Leaving without talking lets them go.</summary>
-        private void WandererBlock(Wanderers.Offer offer, ContentDb c, VisualElement list)
+        /// <summary>The wanderer's row (§25.11.2, GG-T342, GG-T2712): joined at full trust, or going on their way, each
+        /// beside the trust gauge they ended the battle with.</summary>
+        private static void WandererRow(BattleReport report, ContentDb c, VisualElement list, bool joined)
         {
-            var def = c.TryClass(offer.ClassId);
-            if (def == null) return;
-            var box = Ui.El("row", list);
-            box.name = "wanderer-offer";
-            box.style.alignItems = Align.FlexStart;
-            Ui.Margin(box, top: Space.S8, bottom: Space.S8);
-            Ui.Margin(Ui.Thumb(def.Id, box, 96), right: Space.S16);
-            var text = Ui.El("col", box);
-            text.style.flexGrow = 1; text.style.flexShrink = 1;
-            if (wandererTalked)
-            {
-                bool joined = App.Save.Hero(def.Id) != null;
-                Ui.Heading(joined ? $"{def.Name} joins the caravan." : $"{def.Name} goes their own way.", text, joined ? "good" : "dim").style.whiteSpace = WhiteSpace.Normal;
-                if (!joined) Ui.Para("Back to the road. You may meet them again.", text, "dim");
-                return;
-            }
-            var head = Ui.Heading($"The wandering {def.Name} lingers to talk.", text);
-            head.style.whiteSpace = WhiteSpace.Normal;
-            head.style.color = Palette.Wanderer;
-            var trust = Ui.El("row", text);
-            trust.style.alignItems = Align.Center;
-            Ui.Margin(Ui.Caption($"Trust {offer.Trust}/{offer.TrustNeeded}", trust), right: Space.S16);
-            Ui.Gauge(offer.TrustNeeded <= 0 ? 1f : Mathf.Clamp01(offer.Trust / (float)offer.TrustNeeded), trust, 220).name = "wanderer-trust";
-            var faction = c.FactionOf(def.Id);
-            var factionBlurb = ContentDb.Blurb(c.FactionBlurbs, faction?.Id); // GG-T374: Prose "faction:<id>"
-            if (!string.IsNullOrEmpty(factionBlurb))
-            {
-                Ui.Para(factionBlurb, text, "dim").name = "wanderer-faction";
-            }
-            Ui.Para(Wanderers.Outlook(c, offer, null), text, "dim").name = "wanderer-outlook";
-            Ui.Margin(Ui.Para("Who talks with them?", text), top: Space.S8);
-            var buttons = Ui.El("row", text);
-            buttons.style.flexWrap = Wrap.Wrap;
-            foreach (var id in App.Save.Party)
-            {
-                var h = App.Save.Hero(id);
-                var hd = c.TryClass(id);
-                if (h == null || hd == null || h.Domesticated || id == def.Id) continue; // a tamed beast doesn't talk
-                string who = id;
-                bool kin = Wanderers.Fits(c, def.Id, who);
-                var b = RowIcon.IconButton(kin && faction != null ? $"{hd.Name} ({faction.Name})" : hd.Name, RowKind.Talk, () => Talk(offer, who), kin ? "btn--primary btn--small" : "btn--small", buttons);
-                b.name = "wanderer-talk-" + who;
-                Ui.Margin(b, top: Space.S8, right: Space.S8);
-            }
-            box.style.opacity = 0f;
-            reveals.Add(App.StartCoroutine(RevealRow(box, 0.25f)));
-        }
-
-        /// <summary><paramref name="companion"/> talks with the wanderer: the dialogue plays on top; its ending is the rule's.</summary>
-        private void Talk(Wanderers.Offer offer, string companion)
-        {
-            if (wandererTalked) return;
-            var run = Wanderers.Begin(App.Content, App.Save, offer, companion);
-            if (run == null) { App.Audio.Sfx("ui.error"); return; }
-            wandererTalked = true;
-            App.Audio.Sfx("ui.confirm");
-            App.Router.Push(DialogueScreen.ForRunner(run, null));
+            var name = c.Class(report.Wanderer).Name;
+            var row = joined
+                ? Ui.MenuRow($"{name} joins the caravan", "Won by trust", null, list).WithKindIcon(RowKind.Hero, report.Wanderer)
+                : Ui.MenuRow($"The wandering {name} goes on their way", "May be met again", null, list).WithKindIcon(RowKind.Hero, report.Wanderer);
+            row.name = joined ? "results-wanderer-joined" : "results-wanderer-parted";
+            row.Q<Label>("label").AddToClassList(joined ? "good" : "dim");
+            float frac = report.WandererTrustNeeded <= 0 ? 1f : Mathf.Clamp01(report.WandererTrust / (float)report.WandererTrustNeeded);
+            var gauge = Ui.Gauge(frac, row, 120);
+            gauge.name = "wanderer-trust";
+            gauge.tooltip = $"Trust {report.WandererTrust}/{report.WandererTrustNeeded}";
+            Ui.Margin(gauge, left: Space.S8);
         }
 
         private IEnumerator RevealRow(VisualElement row, float delay)

@@ -256,10 +256,9 @@ namespace Convergence.Meta
                 JoinRoster(c, s, g.Def.Id, g.Level, g.Hp, g.MaxHp, JoinRoute.Hire);
                 rep.GuestsJoined.Add(g.Def.Id);
             }
-            // A wanderer (GG-T342) doesn't join on its own: standing at a victory it waits to talk on the results screen;
-            // down at the end it's simply gone back to the road — nothing recorded, still in the pool.
-            rep.Wanderer = battle.Wanderer;
-            rep.WandererOffer = Wanderers.OfferFrom(s, battle);
+            // A wanderer (GG-T342, GG-T2712): standing at a victory with full trust it joins, no talk; anything less sends it
+            // back to the road — nothing recorded, still in the pool.
+            Wanderers.Settle(c, s, battle, rep);
             rep.BountyProgress = Bounties.RecordBattle(c, s, battle); // GG-T431: a marked target that fell is slain, whatever the ending
             // GG-T1790 (§28): on the road a win carries the party mana pool's points on and the Medic Wagon patches wounds; a
             // loss camps.
