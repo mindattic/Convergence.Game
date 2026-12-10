@@ -115,6 +115,26 @@ namespace Convergence.Meta
             }
         }
 
+        /// <summary>GG-T2859 (GG-T2829 c): whether a replayed clear of <paramref name="stageId"/> fought on <paramref name="seed"/>
+        /// finds a skill point (<see cref="Formulas.ReplaySkillFindChance"/>). Its own Rng off the battle seed and the stage,
+        /// so it never shifts the battle's stream and the same battle always rolls the same.</summary>
+        public static bool RollReplaySkillFind(int seed, string stageId)
+        {
+            int hash = 17;
+            foreach (char ch in stageId ?? "") hash = unchecked(hash * 31 + char.ToLowerInvariant(ch));
+            return new Rng(unchecked(seed * 7919 + 15485863 + hash)).Chance(Formulas.ReplaySkillFindChance);
+        }
+
+        /// <summary>GG-T2859: a replay's skill find, <see cref="Formulas.FoundSkillPoints"/> to each of <paramref name="heroClasses"/>
+        /// on the save when <see cref="RollReplaySkillFind"/> hits; recorded on <see cref="BattleReport.SkillFindEach"/>.</summary>
+        public static void PayReplaySkillFind(SaveData s, int seed, string stageId, IEnumerable<string> heroClasses, BattleReport rep)
+        {
+            if (!RollReplaySkillFind(seed, stageId)) return;
+            rep.SkillFindEach = Formulas.FoundSkillPoints;
+            foreach (var id in heroClasses)
+                if (s.Hero(id) is HeroSave h) h.SkillPoints += Formulas.FoundSkillPoints;
+        }
+
         /// <summary>Commits a finished battle into the save (XP, gold, loot, wounds, durability, kills, bestiary, unlocks).</summary>
         public static BattleReport Commit(ContentDb c, SaveData s, BattleState battle)
         {
@@ -195,6 +215,7 @@ namespace Convergence.Meta
 
                 int index = c.CampaignStages().FindIndex(x => x.Id == battle.Stage.Id);
                 rep.FirstClear = s.ClearedStages.Add(battle.Stage.Id);
+                if (!rep.FirstClear) PayReplaySkillFind(s, battle.Seed, battle.Stage.Id, heroes.Select(u => u.Def.Id), rep); // GG-T2859
                 Progression.ClearStage(c, s, battle.Stage.Id); // GG-T2607: the entry below opens
                 if (rep.FirstClear && index >= 0) rep.TicketsEarned += SummonTickets.AfterFirstClear(c, s, battle.Stage.Id); // GG-T1422
                 rep.TicketsEarned += SummonTickets.AfterWin(s) + SummonTickets.DailyFirstWin(s, DateTime.UtcNow);

@@ -150,6 +150,8 @@ namespace Convergence.Meta
         {
             public int Gold;
             public readonly Dictionary<string, int> Items = new Dictionary<string, int>();
+            /// <summary>GG-T2859: skill points the chest held for each party hero (<see cref="Convergence.Core.Rules.Formulas.ChestSkillFindChance"/>); 0 for none.</summary>
+            public int SkillPoints;
         }
 
         public static Haul Roll(ContentDb c, DropTableDef t, Rng rng)
@@ -179,11 +181,19 @@ namespace Convergence.Meta
             var rng = new Rng(unchecked(s.ChestsOpened * 7919 + 104729 + StableHash(itemId)));
             s.ChestsOpened++;
             haul = Roll(c, table, rng);
+            // GG-T2859 (GG-T2829 c): a rare skill find, rolled after the haul on the same seeded stream so the haul is unchanged.
+            if (rng.Chance(Convergence.Core.Rules.Formulas.ChestSkillFindChance))
+            {
+                haul.SkillPoints = Convergence.Core.Rules.Formulas.FoundSkillPoints;
+                foreach (var hid in s.Party)
+                    if (s.Hero(hid) is HeroSave h) h.SkillPoints += haul.SkillPoints;
+            }
             s.Gold += haul.Gold;
             var rep = new BattleReport();
             BattleFactory.GrantItems(c, s, rep, haul.Items);
             var names = haul.Items.Select(kv => (c.TryItem(kv.Key)?.Name ?? kv.Key) + (kv.Value > 1 ? $" ×{kv.Value}" : "")).ToList();
             if (haul.Gold > 0) names.Insert(0, $"{haul.Gold} G");
+            if (haul.SkillPoints > 0) names.Add($"a skill find: +{haul.SkillPoints} SP each");
             return Result.Success($"{item.Name}: " + string.Join(", ", names));
         }
 

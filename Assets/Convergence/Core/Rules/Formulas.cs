@@ -370,6 +370,22 @@ namespace Convergence.Core.Rules
         /// <summary>GG-T2858: clutch plays paid per battle, and each move at most once. Three of the four moves can land in one
         /// heroic battle (3 SP, most of a passive node); the cap keeps a long multi-wave stage from becoming an SP farm.</summary>
         public const int ClutchPlaysPerBattle = 3;
+        /// <summary>GG-T2859 (GG-T2829 c): skill points one found skill point pays each hero it reaches (a chest's or a replay's
+        /// find, like a road dot's, Meta's RoadStops.SkillFindPoints). One: a pleasant surprise, never income.</summary>
+        public const int FoundSkillPoints = 1;
+        /// <summary>GG-T2859: chance an opened chest (a chest_* item from a drop table) also holds a skill find, rolled on the
+        /// chest's own seeded roll (SaveData.ChestsOpened) after its haul, so the haul itself is unchanged. Why 5%: chests
+        /// drop at about 1.5% a foe, roughly one or two a 10-stage region, so this is about 0.05-0.1 SP a hero a region,
+        /// a rare "oh nice" next to the road's finds (RoadStops.SkillFindChance 0.1 on ~15-20 eligible dots, about 1.5-2 SP
+        /// a region) and against levelling's hundreds (L(L+1)/2 - 1 by level L).</summary>
+        public const float ChestSkillFindChance = 0.05f;
+        /// <summary>GG-T2859: chance a replayed clear (a won stage already cleared) finds a skill point for each hero who
+        /// fought, seeded from the battle's own seed and stage (BattleFactory.RollReplaySkillFind) so a replay of the same
+        /// battle rolls the same. Why 3%: replays are unbounded, so the rate must stay low enough that grinding a stage is
+        /// never the way to buy nodes: ten replays in a region average 0.3 SP a hero, a 4-SP passive node takes about 130
+        /// replays, while one level past 10 pays more than 10. Below the Camp Kit replay drop (12.5%), which is a resource
+        /// spent constantly; a skill point is permanent.</summary>
+        public const float ReplaySkillFindChance = 0.03f;
         /// <summary>GG-T2858: an ally below this share of max HP is "about to fall" for <see cref="ClutchPlay.Rescue"/>.</summary>
         public const float ClutchPlayRescueHpFraction = 0.10f;
 

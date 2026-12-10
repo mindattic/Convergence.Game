@@ -168,6 +168,14 @@ namespace Convergence.App
                 cr.Q<Label>("label")?.AddToClassList("gold");
                 Ui.TapTip(cr, gid, acts: false);
             }
+            // GG-T2859 (GG-T2829 c): a replayed clear's rare skill find, beside the clutch plays; tap explains skill points.
+            if (report.SkillFindEach > 0)
+            {
+                var sf = Ui.MenuRow("Skill find", $"+{report.SkillFindEach} SP each", null, list).WithKindIcon(RowKind.Hero);
+                sf.name = "results-skill-find";
+                sf.Q<Label>("label")?.AddToClassList("gold");
+                Ui.TapTip(sf, "skill-points", acts: false);
+            }
             // GG-T2748 (§34.7): each hero who took a true wound this battle, and what it cost; the row explains itself on tap.
             foreach (var w in report.TrueWounded)
             {

@@ -38,6 +38,9 @@ namespace Convergence.Meta
         public List<string> TrueWounded = new List<string>();
         /// <summary>GG-T2858: the clutch plays paid this battle (hero class, move), +<see cref="Formulas.ClutchPlaySkillPoints"/> SP each.</summary>
         public List<(string classId, ClutchPlay play)> ClutchPlays = new List<(string, ClutchPlay)>();
+        /// <summary>GG-T2859: skill points a replayed clear found for each hero who fought (<see cref="Formulas.ReplaySkillFindChance"/>);
+        /// 0 for none (always 0 on a first clear or short of victory).</summary>
+        public int SkillFindEach;
         public bool FirstClear;
         public string UnlockedStage;
         public int NewSlots;
