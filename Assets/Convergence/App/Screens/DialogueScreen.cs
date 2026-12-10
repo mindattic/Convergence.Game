@@ -41,9 +41,6 @@ namespace Convergence.App
         private float typed;
         private int shownLines, shownLog;
         private bool done;
-        /// <summary>A wanderer talk's game-of-wits meter (GG-T387): one pip per point of standing, the joining mark ringed.</summary>
-        private VisualElement[] witsPips;
-        private Label witsCaption;
         /// <summary>Where bond chips (GG-T1297) stack while they show.</summary>
         private VisualElement bondChips;
 
@@ -90,8 +87,8 @@ namespace Convergence.App
             nextFactory = next;
         }
 
-        /// <summary>Plays a runner already set up by the meta layer (GG-T342: a wanderer talk, whose
-        /// <see cref="DialogueRunner.Outcome"/> decides how it ends), then goes to whatever <paramref name="next"/> builds.</summary>
+        /// <summary>Plays a runner already set up by the meta layer (a Joined scene, a bond scene, a Meeting), then goes to
+        /// whatever <paramref name="next"/> builds.</summary>
         public static DialogueScreen ForRunner(DialogueRunner runner, Func<GameScreen> next) =>
             new DialogueScreen(next, runner.Def, runner.With) { run = runner };
 
@@ -135,8 +132,6 @@ namespace Convergence.App
             var skip = RowIcon.IconButton("Skip", RowKind.Enter, SkipAhead, "btn--small", root);
             skip.name = "dlg-skip";
             skip.style.position = Position.Absolute; skip.style.right = Space.S24; skip.style.top = Space.S24;
-
-            BuildWits(root);
 
             bondChips = Ui.El(null, root);
             bondChips.name = "dlg-bonds";
@@ -546,83 +541,11 @@ namespace Convergence.App
         private void Choose(int index)
         {
             if (done) return;
-            int before = run.Wits?.Standing ?? 0;
             var r = run.Choose(index);
             if (!r.Ok) { App.Audio.Sfx("ui.error"); return; }
-            if (run.Wits != null) MoveWits(before);
-            else App.Audio.Sfx("ui.confirm");
+            App.Audio.Sfx("ui.confirm");
             App.Persist();
             ShowNew();
-        }
-
-        // ── the game of wits (GG-T387) ──────────────────────────────────────────────
-
-        /// <summary>The standing meter over a wanderer talk: a pip per point up to <see cref="WitsMeter.Max"/>, filled up to
-        /// the standing, the joining mark (<see cref="WitsMeter.Threshold"/>) ringed in gold. Nothing for other dialogues.</summary>
-        private void BuildWits(VisualElement root)
-        {
-            witsPips = null; witsCaption = null;
-            var w = run.Wits;
-            if (w == null) return;
-            var panel = Ui.El(null, root);
-            panel.name = "dlg-wits";
-            panel.pickingMode = PickingMode.Ignore;
-            panel.style.position = Position.Absolute;
-            panel.style.left = panel.style.right = Fit.Inset + Fit.Edge; panel.style.top = Fit.H(5.9f);
-            panel.style.alignItems = Align.Center;
-            var row = Ui.El("dlg-wits-row", panel);
-            row.pickingMode = PickingMode.Ignore;
-            row.style.backgroundColor = Palette.Ink.WithA(0.72f);
-            SetRadius(row, Radius.R28);
-            Ui.Text("Standing", "small dlg-wits-name", row);
-            witsPips = new VisualElement[w.Max];
-            for (int i = 0; i < w.Max; i++)
-            {
-                var pip = new VisualElement { pickingMode = PickingMode.Ignore, name = "dlg-wits-pip-" + (i + 1) };
-                pip.AddToClassList("dlg-wits-pip");
-                pip.style.width = pip.style.height = Size.IconS;
-                SetRadius(pip, Radius.R20);
-                SetBorder(pip, i + 1 == w.Threshold ? 5 : 3);
-                var edge = i + 1 == w.Threshold ? Palette.Gold : Palette.TextDim;
-                pip.style.borderTopColor = pip.style.borderBottomColor = pip.style.borderLeftColor = pip.style.borderRightColor = edge;
-                pip.style.backgroundColor = PipColor(w, i, w.Standing);
-                row.Add(pip);
-                witsPips[i] = pip;
-            }
-            witsCaption = Ui.Text(WitsCaption(w, 0, false), "small dlg-wits-caption", panel);
-            witsCaption.name = "dlg-wits-caption";
-        }
-
-        /// <summary>Pip <paramref name="i"/> (0-based) at <paramref name="standing"/>: lit in the wanderer's rose below the
-        /// joining mark, in gold from it on; dark when not reached.</summary>
-        private static Color PipColor(WitsMeter w, int i, int standing) =>
-            i + 1 > standing ? Palette.Ink.WithA(0.85f) : i + 1 >= w.Threshold ? Palette.Gold : Palette.Wanderer;
-
-        private static string WitsCaption(WitsMeter w, int move, bool after)
-        {
-            string head = !after ? "" : move > 0 ? "Point won! " : move < 0 ? "Point lost. " : "Even. ";
-            int need = w.Threshold - w.Standing;
-            return head + (need <= 0 ? "They'd join you now." : $"{need} more to win them over.");
-        }
-
-        /// <summary>A reply has landed: the meter steps to the new standing over a beat (the pip that changes swells and
-        /// recolours), with a cue for a point won, an even reply or a point lost (Law 5).</summary>
-        private void MoveWits(int before)
-        {
-            var w = run.Wits;
-            int after = w.Standing, move = after - before;
-            App.Audio.Sfx(move > 0 ? "battle.powerup" : move < 0 ? "status.debuff" : "ui.click");
-            if (witsPips == null) return;
-            if (witsCaption != null) witsCaption.text = WitsCaption(w, move, true);
-            int at = Mathf.Clamp((move >= 0 ? after : before) - 1, 0, witsPips.Length - 1);
-            var pip = witsPips[at];
-            var from = PipColor(w, at, before);
-            var to = PipColor(w, at, after);
-            App.StartCoroutine(Tween.Run(Timing.Quick * 2f, k =>
-            {
-                pip.style.scale = new Scale(Vector2.one * (1f + 0.4f * Ease.Arc(k)));
-                pip.style.backgroundColor = Color.Lerp(from, to, k);
-            }, Tween.EaseOut));
         }
 
         // ── bond chips (GG-T1297) ───────────────────────────────────────────────────
