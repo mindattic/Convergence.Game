@@ -23,7 +23,8 @@ namespace Convergence.Core.Content
         /// <summary>ReachLevel/LearnSkill only (GG-T434): the hero class that must do it; null = any hero in the roster.</summary>
         public string Hero;
         /// <summary>Defeat/DefeatFamily only (GG-T2752): a campaign Stage entry id (campaign.json theme Entries); kills count
-        /// only in that stage's battles. Null = anywhere.</summary>
+        /// only in that stage's battles. Null = anywhere. GG-T2753: <see cref="Count"/> may not exceed what one clear of the
+        /// stage fields (<see cref="QuestCatalog.FieldedCount"/>), so no quest forces replays.</summary>
         public string Stage;
         /// <summary>ClearStage only: win with at most this many heroes of your own in the fight (0 = any).</summary>
         public int MaxHeroes;
@@ -127,6 +128,8 @@ namespace Convergence.Core.Content
                     else if (!IsStageEntry(db, o.Stage)) p.Add($"{w}: stage '{o.Stage}' is not a Stage entry of any campaign region");
                     else if (o.Kind == QuestObjectiveKind.DefeatFamily ? !Fields(db, db.TryStage(o.Stage), o.Id) : !FieldsClass(db.TryStage(o.Stage), o.Id))
                         p.Add($"{w}: stage '{o.Stage}' never fields '{o.Id}'");
+                    else if (o.Count > FieldedCount(db, db.TryStage(o.Stage), o)) // GG-T2753: one clear must do, no replays
+                        p.Add($"{w}: Count {o.Count} is more than the {FieldedCount(db, db.TryStage(o.Stage), o)} '{o.Id}' one clear of '{o.Stage}' fields");
                 }
                 if (o.Hero != null && o.Kind != QuestObjectiveKind.ReachLevel && o.Kind != QuestObjectiveKind.LearnSkill) p.Add($"{w}: Hero only fits a ReachLevel or LearnSkill objective");
                 if (o.Hero != null && db.TryClass(o.Hero)?.Team != Team.Hero) p.Add($"{w}: unknown hero '{o.Hero}'");
@@ -179,6 +182,26 @@ namespace Convergence.Core.Content
                     foreach (var e in wave.Enemies)
                         if (e != null && string.Equals(e.Class, classId, StringComparison.OrdinalIgnoreCase)) return true;
             return false;
+        }
+
+        /// <summary>GG-T2753: how many foes one clear of <paramref name="stage"/> fields that a Defeat (the class <see cref="QuestObjective.Id"/>)
+        /// or DefeatFamily (a class of the family <see cref="QuestObjective.Id"/>) objective counts, over every wave. 0 for other kinds.</summary>
+        public static int FieldedCount(ContentDb db, StageDef stage, QuestObjective o)
+        {
+            if (stage?.Waves == null || o == null || string.IsNullOrEmpty(o.Id)) return 0;
+            if (o.Kind != QuestObjectiveKind.Defeat && o.Kind != QuestObjectiveKind.DefeatFamily) return 0;
+            int n = 0;
+            foreach (var wave in stage.Waves)
+                if (wave?.Enemies != null)
+                    foreach (var e in wave.Enemies)
+                    {
+                        if (e == null) continue;
+                        bool hit = o.Kind == QuestObjectiveKind.Defeat
+                            ? string.Equals(e.Class, o.Id, StringComparison.OrdinalIgnoreCase)
+                            : string.Equals(db.TryClass(e.Class)?.DropTable, o.Id, StringComparison.OrdinalIgnoreCase);
+                        if (hit) n++;
+                    }
+            return n;
         }
 
         /// <summary>Does walking <paramref name="q"/>'s <see cref="QuestDef.Requires"/> links come back to a quest already seen?</summary>

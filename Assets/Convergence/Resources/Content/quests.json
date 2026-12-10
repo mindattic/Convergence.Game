@@ -1,7 +1,7 @@
 [
   {
     "Id": "q_wells_wolves", "Name": "Wolves at the Wells", "Giver": "Innkeeper", "Theme": "greenvalley", "Unlock": "greenvalley-01",
-    "Objective": { "Kind": "Defeat", "Stage": "greenvalley-03", "Id": "wolf00", "Count": 5 },
+    "Objective": { "Kind": "Defeat", "Stage": "greenvalley-03", "Id": "wolf00", "Count": 1 },
     "RewardGold": 250, "RewardItem": "hi_potion"
   },
   {
@@ -66,12 +66,12 @@
   },
   {
     "Id": "q_moor_slimes", "Name": "Slime in the Cellar", "Giver": "Innkeeper", "Theme": "greenvalley", "Unlock": "greenvalley-01",
-    "Objective": { "Kind": "DefeatFamily", "Stage": "greenvalley-02", "Id": "slime", "Count": 6 },
+    "Objective": { "Kind": "DefeatFamily", "Stage": "greenvalley-02", "Id": "slime", "Count": 2 },
     "RewardGold": 220, "RewardItem": "healing_potion_basic", "RewardItemCount": 3
   },
   {
     "Id": "q_moor_harpies", "Name": "Harpies over the Wells", "Giver": "Innkeeper", "Theme": "greenvalley", "Unlock": "greenvalley-02", "Requires": "q_moor_slimes",
-    "Objective": { "Kind": "DefeatFamily", "Stage": "greenvalley-02", "Id": "harpy", "Count": 4 },
+    "Objective": { "Kind": "DefeatFamily", "Stage": "greenvalley-02", "Id": "harpy", "Count": 2 },
     "RewardGold": 260, "RewardItem": "antidote", "RewardItemCount": 2
   },
   {
