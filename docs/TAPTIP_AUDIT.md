@@ -70,6 +70,19 @@ Static totals: 97 constructions, 23 wirings, about 78 gaps.
 
 ### Heroes, items and shops (GG-T2769)
 
+**Done in GG-T2769 (shared, so every screen below gains it):** `RowIcon.Line` and `RowIcon.Prefix` tap-tip their set
+icon through `RowIcon.TermFor` (a long-press when a button, menu row or tappable card is around it): the stat icons
+(STR...LCK via the existing terms, HP), Level, XP, Skill points, Masterwork, Gold, Mana Shards, Summon Tickets and
+Enchanted. That covers StatusTab's stat column and HP/Level/XP/Skill-point lines, PartyTab's level and HP lines,
+EquipTab's stat compare and enchant line, SkillHexTab and TalentScreens' skill-point lines, and every Masterwork
+star (Blacksmith, Items, Status). The currency chips on ShopHub (Shards, Tickets), the Aetherist wallet (Mana Dust,
+Shards) and the lucky-craft Shard count are tipped too. New seed terms: `hp`, `level`, `xp`, `skill-points`,
+`masterwork`, `enchanted`. Left for the split-off: element chips (`Ui.ElementChips`, needs element terms), rarity
+(ItemsScreen caption, needs a rarity term), durability gauge (ShopScreen bargain), Trust gauge/pips (BondsUi, needs a
+bonds Trust term: `trust` is the Wanderer's), gold/material have-lines in the crafting stations, HeroScreen's level and
+New badges, VendorPage's New badge, and the Summon screen. Lock and tick icons (`chrome-locked`, `chrome-cleared`) and
+the ability-tree tool chips (Pin, destinations) need no tip.
+
 | File | Targets | Tips | Gap | What |
 |---|---|---|---|---|
 | Screens/Camp/BlacksmithScreen.cs | 8 | 0 | 8 | chip 1, icon-line 7 (costs, odds) |

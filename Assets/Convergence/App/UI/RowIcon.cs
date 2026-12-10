@@ -348,8 +348,50 @@ namespace Convergence.App
         public static VisualElement Line(string id, VisualElement parent)
         {
             var row = Ui.El("icon-line", parent);
-            row.Add(SetIcon(id, InlineClass));
+            row.Add(Tip(SetIcon(id, InlineClass), id, Acts(parent)));
             return row;
+        }
+
+        /// <summary>GG-T2769: the glossary key a stat, currency or item-kind set icon explains (<see cref="Ui.TapTip{T}(T, string, bool?)"/>),
+        /// or null for an icon that names nothing to explain (a lock, a tick, a slot).</summary>
+        public static string TermFor(string iconId)
+        {
+            switch (iconId)
+            {
+                case "stat-strength": return "str";
+                case "stat-vitality": return "vit";
+                case "stat-agility": return "agi";
+                case "stat-speed": return "spd";
+                case "stat-intelligence": return "int";
+                case "stat-wisdom": return "wis";
+                case "stat-luck": return "lck";
+                case "stat-hp": return "hp";
+                case "stat-level": return "level";
+                case "cur-xp": return "xp";
+                case "cur-skill-points": return "skill-points";
+                case "cur-masterwork": return "masterwork";
+                case "cur-gold": return "gold";
+                case "cur-shards": return "aetherite_shard";
+                case "cur-summon-tickets": return "summon_ticket";
+                case "itemcat-enchanted": return "enchanted";
+                default: return null;
+            }
+        }
+
+        /// <summary>GG-T2769: tap-tips set icon <paramref name="icon"/> with <see cref="TermFor"/>'s term, if any; a
+        /// long-press when the row around it already acts on a tap.</summary>
+        private static VisualElement Tip(VisualElement icon, string id, bool acts)
+        {
+            var key = TermFor(id);
+            return key == null ? icon : Ui.TapTip(icon, key, acts);
+        }
+
+        /// <summary>True when <paramref name="e"/> or an ancestor takes taps (a button or a menu row).</summary>
+        private static bool Acts(VisualElement e)
+        {
+            for (var x = e; x != null; x = x.parent)
+                if (x is Button || x.ClassListContains("menu-row") || x.ClassListContains("card-tap")) return true;
+            return false;
         }
 
         /// <summary>Puts set icon <paramref name="id"/> at <see cref="Size.IconInline"/> just before
@@ -358,7 +400,7 @@ namespace Convergence.App
         {
             var icon = SetIcon(id, InlineClass);
             if (label.ClassListContains("menu-value")) { icon.AddToClassList("icon-inline--value"); label.style.marginLeft = Space.S0; }
-            label.parent.Insert(label.parent.IndexOf(label), icon);
+            label.parent.Insert(label.parent.IndexOf(label), Tip(icon, id, Acts(label.parent)));
             return label;
         }
 

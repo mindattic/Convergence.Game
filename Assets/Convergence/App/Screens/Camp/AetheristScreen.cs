@@ -39,8 +39,8 @@ namespace Convergence.App
             var bal = Ui.Panel(body, null, false, "aetherist-balance");
             var wallet = Ui.Actions(bal);
             wallet.name = "aetherist-wallet";
-            Ui.Chip($"{DustEconomy.DustName}: {Ui.Count(dust)}", wallet, RowKind.Station, name: "aetherist-dust-count");
-            Ui.Chip($"{ShardText.ShortPlural}: {Ui.Count(shards)}", wallet, RowKind.Diamond, tone: "gold", name: "aetherist-shard-count");
+            Ui.TapTip(Ui.Chip($"{DustEconomy.DustName}: {Ui.Count(dust)}", wallet, RowKind.Station, name: "aetherist-dust-count"), "mana_dust", acts: false); // GG-T2769
+            Ui.TapTip(Ui.Chip($"{ShardText.ShortPlural}: {Ui.Count(shards)}", wallet, RowKind.Diamond, tone: "gold", name: "aetherist-shard-count"), "aetherite_shard", acts: false);
             var greet = ShopBark(C, "aetherist/greet");
             if (greet != null) Ui.Para(greet, bal, "dim");
 

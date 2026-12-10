@@ -1020,5 +1020,35 @@
     "Id": "well-rested",
     "Term": "Well Rested",
     "Aliases": []
+  },
+  {
+    "Id": "hp",
+    "Term": "HP",
+    "Aliases": ["Hit points"]
+  },
+  {
+    "Id": "level",
+    "Term": "Level",
+    "Aliases": ["Lv"]
+  },
+  {
+    "Id": "xp",
+    "Term": "XP",
+    "Aliases": ["Experience"]
+  },
+  {
+    "Id": "skill-points",
+    "Term": "Skill points",
+    "Aliases": ["Skill point"]
+  },
+  {
+    "Id": "masterwork",
+    "Term": "Masterwork",
+    "Aliases": []
+  },
+  {
+    "Id": "enchanted",
+    "Term": "Enchanted",
+    "Aliases": ["Enchantment"]
   }
 ]

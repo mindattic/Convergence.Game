@@ -440,42 +440,6 @@
         ]
       }
     },
-    "glossary:well-rested": {
-      "key": "glossary:well-rested",
-      "id": "glossary-well-rested",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:4664e03d8183c7b343089c294c3fe60a2ec6a3c0b210409ff6e142f46e45f4f3",
-      "about": [
-        "concept-well-rested"
-      ],
-      "speakers": [],
-      "payload": {
-        "term": "Well Rested",
-        "definition": "What a night at a settlement's Inn gives the party, until the next nightfall: every battle starts with 100 extra mana in the party pool. Resting at a camp heals but never leaves the party Well Rested.",
-        "aliases": []
-      }
-    },
-    "glossary:true-wound": {
-      "key": "glossary:true-wound",
-      "id": "glossary-true-wound",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:3633267910029b17b01571100f10e1aee8afcf6756814a64646ba6d5df64b39f",
-      "about": [
-        "concept-true-wound"
-      ],
-      "speakers": [],
-      "payload": {
-        "term": "True wound",
-        "definition": "A lasting hurt a hero takes when knocked out in battle. Each one cuts that hero's max HP by 20%, stacking down to 40%. Camping heals HP only up to the lowered max; only resting at a settlement heals true wounds.",
-        "aliases": [
-          "True wounds"
-        ]
-      }
-    },
     "glossary:camp-kit": {
       "key": "glossary:camp-kit",
       "id": "glossary-camp-kit",
@@ -998,6 +962,25 @@
         ]
       }
     },
+    "glossary:enchanted": {
+      "key": "glossary:enchanted",
+      "id": "glossary-enchanted",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:087ebb34025f637de359a84eb9a2d4e549267943820a3021bdaa95f199d10b1f",
+      "about": [
+        "concept-enchanted"
+      ],
+      "speakers": [],
+      "payload": {
+        "term": "Enchanted",
+        "definition": "A piece of gear carrying a rune from the Enchantress: its passive works in battle while the piece is worn and intact. One enchant a piece; a new one replaces it.",
+        "aliases": [
+          "Enchantment"
+        ]
+      }
+    },
     "glossary:engineer": {
       "key": "glossary:engineer",
       "id": "glossary-engineer",
@@ -1424,6 +1407,25 @@
         ]
       }
     },
+    "glossary:hp": {
+      "key": "glossary:hp",
+      "id": "glossary-hp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9ede4a32546838d7225ad9692e98be04fe3a0e514d420475ea08a85813ff2eee",
+      "about": [
+        "concept-hp"
+      ],
+      "speakers": [],
+      "payload": {
+        "term": "HP",
+        "definition": "A hero's health. At zero the hero is knocked out; resting at camp or an Inn fills it again.",
+        "aliases": [
+          "Hit points"
+        ]
+      }
+    },
     "glossary:int": {
       "key": "glossary:int",
       "id": "glossary-int",
@@ -1498,6 +1500,25 @@
         "definition": "LCK. Critical hits, accuracy, steals and the rare Clutch.",
         "aliases": [
           "LCK"
+        ]
+      }
+    },
+    "glossary:level": {
+      "key": "glossary:level",
+      "id": "glossary-level",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:28061ea7891e255b3bb2a45c4eda15f50bc0731f0a1c3f062e84e9bb023db693",
+      "about": [
+        "concept-level"
+      ],
+      "speakers": [],
+      "payload": {
+        "term": "Level",
+        "definition": "How far a hero has grown. Each level raises their stats and pays a skill point and a stat point.",
+        "aliases": [
+          "Lv"
         ]
       }
     },
@@ -1631,6 +1652,23 @@
         "aliases": [
           "Mana Orbs"
         ]
+      }
+    },
+    "glossary:masterwork": {
+      "key": "glossary:masterwork",
+      "id": "glossary-masterwork",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b633d4c115b929877bb5fe5577e23636f40db26a7bb0f6c3f31964a73a66c6db",
+      "about": [
+        "concept-masterwork"
+      ],
+      "speakers": [],
+      "payload": {
+        "term": "Masterwork",
+        "definition": "A Forge craft or upgrade can come out Masterwork (marked with a star): 10 to 20% more stats and 25% more durability. Party Luck and a better Blacksmith raise the chance.",
+        "aliases": []
       }
     },
     "glossary:mauler": {
@@ -2220,6 +2258,25 @@
         ]
       }
     },
+    "glossary:skill-points": {
+      "key": "glossary:skill-points",
+      "id": "glossary-skill-points",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:43e0cca7608944c2d351b20a26bcb62d38cef46c232c645115a27709e92ee2de",
+      "about": [
+        "concept-skill-points"
+      ],
+      "speakers": [],
+      "payload": {
+        "term": "Skill points",
+        "definition": "Earned with each level and from quests and bounties. Spend them on a hero's skill tree.",
+        "aliases": [
+          "Skill point"
+        ]
+      }
+    },
     "glossary:skill_board": {
       "key": "glossary:skill_board",
       "id": "glossary-skill-board",
@@ -2631,6 +2688,25 @@
         ]
       }
     },
+    "glossary:true-wound": {
+      "key": "glossary:true-wound",
+      "id": "glossary-true-wound",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3633267910029b17b01571100f10e1aee8afcf6756814a64646ba6d5df64b39f",
+      "about": [
+        "concept-true-wound"
+      ],
+      "speakers": [],
+      "payload": {
+        "term": "True wound",
+        "definition": "A lasting hurt a hero takes when knocked out in battle. Each one cuts that hero's max HP by 20%, stacking down to 40%. Camping heals HP only up to the lowered max; only resting at a settlement heals true wounds.",
+        "aliases": [
+          "True wounds"
+        ]
+      }
+    },
     "glossary:trust": {
       "key": "glossary:trust",
       "id": "glossary-trust",
@@ -2830,6 +2906,23 @@
         "definition": "Heated: the next Ice hit turns to Steam instead of freezing."
       }
     },
+    "glossary:well-rested": {
+      "key": "glossary:well-rested",
+      "id": "glossary-well-rested",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4664e03d8183c7b343089c294c3fe60a2ec6a3c0b210409ff6e142f46e45f4f3",
+      "about": [
+        "concept-well-rested"
+      ],
+      "speakers": [],
+      "payload": {
+        "term": "Well Rested",
+        "definition": "What a night at a settlement's Inn gives the party, until the next nightfall: every battle starts with 100 extra mana in the party pool. Resting at a camp heals but never leaves the party Well Rested.",
+        "aliases": []
+      }
+    },
     "glossary:wet": {
       "key": "glossary:wet",
       "id": "glossary-wet",
@@ -2867,6 +2960,25 @@
         "definition": "WIS. Raises healing, resists spells and statuses, and holds a cast together when hit.",
         "aliases": [
           "WIS"
+        ]
+      }
+    },
+    "glossary:xp": {
+      "key": "glossary:xp",
+      "id": "glossary-xp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1713ec4c911a534eda08001d7e09a65e14c3ed071f45fab1871887751aea1bb0",
+      "about": [
+        "concept-xp"
+      ],
+      "speakers": [],
+      "payload": {
+        "term": "XP",
+        "definition": "Earned by winning battles. Enough of it raises a hero's level.",
+        "aliases": [
+          "Experience"
         ]
       }
     }

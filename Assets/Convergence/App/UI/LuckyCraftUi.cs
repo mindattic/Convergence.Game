@@ -19,7 +19,7 @@ namespace Convergence.App
             var box = Ui.El("col", w);
             box.name = "lucky-craft";
             box.style.marginTop = Space.S16;
-            Ui.Chip($"{ShardText.ShortPlural}: {Ui.Count(DiamondExchange.Have(s))}", box, RowKind.Diamond, tone: "gold", name: "lucky-shards");
+            Ui.TapTip(Ui.Chip($"{ShardText.ShortPlural}: {Ui.Count(DiamondExchange.Have(s))}", box, RowKind.Diamond, tone: "gold", name: "lucky-shards"), "aetherite_shard", acts: false); // GG-T2769
 
             // GG-T455: the old 600 g one-Diamond job is retired; Diamonds come from the store's gold exchange.
             var buy = RowIcon.IconButton(ShardText.Store, RowKind.Diamond, DiamondStores.Open, "btn--small", box); // GG-T745

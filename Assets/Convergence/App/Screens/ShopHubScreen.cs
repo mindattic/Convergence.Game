@@ -84,8 +84,8 @@ namespace Convergence.App
         {
             var chips = Ui.Actions(card);
             chips.name = "offer-contents-" + o.Id;
-            if (o.Shards > 0) Ui.Chip(ShardText.Of(o.Shards), chips, RowKind.Diamond, tone: "gold");
-            if (o.Tickets > 0) Ui.Chip(TicketText.Of(o.Tickets), chips, RowKind.Summon);
+            if (o.Shards > 0) Ui.TapTip(Ui.Chip(ShardText.Of(o.Shards), chips, RowKind.Diamond, tone: "gold"), "aetherite_shard", acts: false); // GG-T2769
+            if (o.Tickets > 0) Ui.TapTip(Ui.Chip(TicketText.Of(o.Tickets), chips, RowKind.Summon), "summon_ticket", acts: false);
             int looks = o.Cosmetics?.Count ?? 0;
             if (looks > 0) Ui.Chip(looks == 1 ? "1 cosmetic" : $"{looks} cosmetics", chips, RowKind.Item);
         }
