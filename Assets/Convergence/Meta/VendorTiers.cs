@@ -26,8 +26,8 @@ namespace Convergence.Meta
         // ── Tuning ────────────────────────────────────────────────────────────────────────────────────────────────
 
         /// <summary>Progress tier N (1-based) opens on the clear of this campaign stage; tier 1 is open from the start. Each
-        /// is a region's last stage, so a region's goods arrive as the party reaches it: 2 the Lantern Road, 3 the Shardfall,
-        /// 4 the Arkgrave, 5 the Anchor Wastes, 6 the Still and Halcyon, 7 the Cathedral and the Bloom, 8 the postgame.</summary>
+        /// is a region's third stage: 2 the Tithe Moors, 3 the Lantern Road, 4 the Ember Reach, 5 the Arkgrave, 6 the Hoarfrost,
+        /// 7 Halcyon, 8 the Reddenwood.</summary>
         public static readonly string[] OpensAfter =
         {
             null, "greenvalley-03", "lanternroad-03", "desert-03", "swamp-03", "cave-03", "cityruins-03", "bloom-03",

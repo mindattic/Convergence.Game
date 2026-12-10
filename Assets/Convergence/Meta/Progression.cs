@@ -26,8 +26,8 @@ namespace Convergence.Meta
         public const int StartingGold = 200;
         /// <summary>
         /// The party cap (§25.14). Owner 2026-11-06 (GG-T291): six — "two attackers and two supporters for each
-        /// attacker". Slots fill at the story beats (GG-T118): the 4th after the first stage, the 5th at The
-        /// Shardfall, the 6th at The Anchor Wastes; later recruits, guests and summons wait in reserve when it's full.
+        /// attacker". Slots fill at the story beats (GG-T118): the 4th after the first stage, the 5th at the
+        /// start of the Ember Reach, the 6th at the start of the Hoarfrost; later recruits, guests and summons wait in reserve when it's full.
         /// </summary>
         public const int MaxPartySize = 6;
         public const int MaxBarSlots = 5;

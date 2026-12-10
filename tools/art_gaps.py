@@ -32,7 +32,7 @@ MAX_PER_SET = 32  # Backdrops.MaxPerTheme
 
 
 def base_theme(theme):
-    """Backdrops.BaseTheme: trailing digits dropped (greenvalley2 -> greenvalley)."""
+    """Backdrops.BaseTheme: trailing digits dropped, so a numbered id falls back to its base set."""
     t = (theme or "").rstrip("0123456789")
     return t or theme
 

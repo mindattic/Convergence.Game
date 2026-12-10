@@ -12,8 +12,7 @@ Entities (ids are the game's, stable and type-prefixed; a rename changes `name`,
                      an enemy is found-in each campaign theme whose stages field it; a boss guards its finale stage
     faction-<id>     every faction in factions.json (the hero factions)
     place-<theme>    every campaign theme (chapter order, main or postgame); road-to the next theme in campaign
-                     order, contains its stages, a postgame region extends the main region its stages belong to,
-                     and ADJACENCY's stated facts (the Still foot-of Halcyon, the Cathedral top-of it)
+                     order, contains its stages, and a postgame region extends the main region its stages belong to
     place-<stage>    every campaign stage, part-of its theme (test stages are left out)
     character-<id>   the camp NPCs (innkeeper, blacksmith, alchemist, enchantress, merchant) and the caravan crew
     character-commander  the Commander, the player (GG-T1591): speaker $commander, art the commander portraits
@@ -102,15 +101,6 @@ COMMANDER_SUMMARY = "The Commander: the player, who leads the caravan and speaks
 COMMANDER_PORTRAITS = ["commander-00", "commander-male-00"]
 
 
-# Spatial facts the campaign states (theme id -> [(relation, theme id)]): the Still stands at the foot of Halcyon's
-# spire, where the beams come down; the Choir's Cathedral stands at its top; the Underspire lies beneath Halcyon.
-ADJACENCY = {
-    "still": [("foot-of", "cityruins")],
-    "cathedral": [("top-of", "cityruins")],
-    "cityruins2": [("beneath", "cityruins")],
-}
-
-
 def first_paragraph(text: str) -> str:
     return (text or "").strip().split("\n\n", 1)[0].strip()
 
@@ -167,7 +157,7 @@ def build(content: dict) -> dict:
             main = False
     # Travel geography: road-to along the campaign order (main route, then on into the postgame), contains from a
     # region to its stages, extends from a postgame region to the main region its stages belong to (stages.json
-    # Theme), and the few spatial facts the campaign states outright (ADJACENCY).
+    # Theme). (GG-T2800: the Still's stages sit inside the Hoarfrost now, the Cathedral's and Underspire's inside Halcyon.)
     by_theme = {e["id"]: e for e in entities}
     for prev, nxt in zip(themes, themes[1:]):
         by_theme[K.place_entity(prev["Id"])].setdefault("relations", []).append(
@@ -182,9 +172,6 @@ def build(content: dict) -> dict:
         for h in homes:
             if h in theme_ids:
                 ent.setdefault("relations", []).append({"to": K.place_entity(h), "kind": "extends"})
-        for kind, other in ADJACENCY.get(t["Id"], ()):
-            if other in theme_ids:
-                ent.setdefault("relations", []).append({"to": K.place_entity(other), "kind": kind})
     for t in themes:
         for i, sid in enumerate(K.theme_stage_ids(t)):
             s = stages.get(sid)

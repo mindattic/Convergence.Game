@@ -90,7 +90,7 @@ for n, pr in rows:
     elif n == 11:
         head("Portraits for mannequin or copied-file classes")
         out.append(f"{n}. File `Assets/Convergence/Resources/Portraits/templar-04.png` (replaces a byte copy of templar-03; no JSON change)\n\n       {text}\n")
-fol.append("- Backdrops: add `\"Backgrounds\": \"drowned-arks\"` / `deep-shardfall` / `under-the-anchors` to themes `swamp2` / `desert2` / `cave2` in campaign.json, or name the files `swamp2-00.jpg` etc.")
+fol.append("- Backdrops: a new set goes on one stage as `\"Background\": \"<set>\"` in stages.json (as still-NN / cathedral-NN do), or on a whole region as `\"Backgrounds\"` on its theme in campaign.json.")
 fol.append("- Bosses (3-9) and bounties (12-22): code or content change needed first (portrait override field); not covered here.")
 open(os.path.join(ROOT, "docs", "ART_BATCH.md"), "w", encoding="utf-8", newline="\n").write("\n".join(out + fol) + "\n")
 print(len(rows), "prompts")

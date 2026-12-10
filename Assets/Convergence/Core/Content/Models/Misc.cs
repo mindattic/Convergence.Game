@@ -142,7 +142,7 @@ namespace Convergence.Core.Content
     public sealed class DialogueDef
     {
         /// <summary>Camp NPC ids a JoinNpc effect / NpcJoined condition / "npc:" Talk may name (GG-T119 gates services on them).
-        /// GG-T570: the Aetherist (the retired hero class, now the keeper of the Aetherite refinery) joins at The Shardfall II.</summary>
+        /// GG-T570: the Aetherist (the retired hero class, now the keeper of the Aetherite refinery) joins after the Ember Reach's desert-02.</summary>
         public static readonly string[] Npcs = { "blacksmith", "alchemist", "enchantress", "merchant", "innkeeper", "aetherist" };
         /// <summary>GG-T570: a Camp shop keeper's bark occasions, "&lt;npc&gt;/&lt;occasion&gt;". Each is the Prose bark
         /// <c>bark:shop/&lt;npc&gt;/&lt;occasion&gt;</c> (its lines, one said at a time), joined into
