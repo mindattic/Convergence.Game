@@ -1,0 +1,72 @@
+# SFX import mapping for tools/sfx_import.py (GG-T2902).
+#
+#   cue:                      # the game's cue key; files are <stem>-NN.ogg (battle.clang -> battle-clang-00.ogg)
+#     class: impact           # one of `classes` below: loudness target and max length
+#     variants: 6             # how many <stem>-NN to make (at most 16; the game picks one at random each play)
+#     files: [Pack/Dir/a.wav] # exact sources, relative to the library (or absolute); taken first, in order
+#     query: [sword clash]    # filename keywords: all words of one query must start a word of the file's path
+#     exclude: [loop, whoosh] # drop files whose path matches any of these
+#     pack: sonniss-gdc       # output subfolder in MindAttic.Assets/Sfx and the SOURCES.md pack (default below)
+#     max: 1.5  lufs: -14     # per-cue overrides of the class
+#
+# Library files never enter this repo: output goes to the private MindAttic.Assets repo.
+
+defaults:
+  library: R:/Desktop/Assets/Sonniss
+  pack: sonniss-gdc
+  licence: "Sonniss GDC Game Audio Bundle licence: royalty-free, commercial use, no attribution; not to be redistributed as a sound library"
+  quality: 4          # OGG Vorbis -q:a
+  class: impact
+
+# Loudness per class (integrated LUFS, BS.1770 / EBU R128; ungated for clips under 400 ms) and the max length in
+# seconds. The current synthesized set sits at -16 LUFS (tools/loudness.py SFX_TARGET); UI sits under it so clicks
+# never compete with battle, impacts over it so a hit lands. floor_db: what counts as silence, in dB under the peak.
+classes:
+  ui:       {lufs: -22, max: 0.6, peak: -3.0}
+  impact:   {lufs: -14, max: 1.2}
+  weapon:   {lufs: -16, max: 1.0}
+  creature: {lufs: -16, max: 2.0}
+  voice:    {lufs: -17, max: 1.5}
+  spell:    {lufs: -16, max: 2.5}
+  stinger:  {lufs: -16, max: 4.0}
+  ambience: {lufs: -26, max: 30.0, trim: false}
+
+cues:
+  # ── Weapons and hits ──
+  battle.clang:          {class: impact, variants: 6, query: [sword clash, sword hit metal, blade clash], exclude: [whoosh, loop]}
+  battle.whoosh:         {class: weapon, variants: 6, query: [sword whoosh, swoosh, weapon swing], exclude: [loop]}
+  battle.hit.slash:      {class: impact, variants: 6, query: [sword slash, blade cut, slash flesh], exclude: [whoosh, loop]}
+  battle.hit.pierce:     {class: impact, variants: 6, query: [stab, spear hit, dagger stab], exclude: [loop]}
+  battle.hit.blunt:      {class: impact, variants: 6, query: [punch, mace hit, club hit, body hit], exclude: [loop]}
+  battle.hit.slam:       {class: impact, variants: 4, query: [heavy impact, body fall, ground slam], exclude: [loop]}
+  battle.hit.claw:       {class: impact, variants: 4, query: [claw, scratch flesh, rip flesh], exclude: [loop]}
+  battle.hit.bite:       {class: creature, variants: 4, query: [bite, chomp, jaw snap], exclude: [loop, food, apple]}
+  battle.hit.sting:      {class: impact, variants: 3, query: [sting, insect stab, needle], exclude: [loop]}
+  battle.hit.lash:       {class: impact, variants: 3, query: [whip crack, whip hit, tentacle slap], exclude: [loop]}
+  battle.hit.projectile: {class: impact, variants: 4, query: [arrow impact, arrow hit, bolt impact], exclude: [loop]}
+  battle.hit.magic:      {class: spell, max: 1.2, variants: 4, query: [magic impact, magic hit, spell impact], exclude: [loop]}
+  battle.miss:           {class: weapon, variants: 4, query: [arrow whoosh, swing miss, whoosh light], exclude: [loop]}
+  battle.crit:           {class: impact, variants: 3, query: [critical hit, heavy hit, bone break], exclude: [loop]}
+  battle.shatter:        {class: impact, variants: 3, query: [shield break, armor break, glass shatter], exclude: [loop]}
+
+  # ── Creatures and voices ──
+  battle.death:          {class: voice, variants: 6, query: [death scream, monster death, creature death], exclude: [loop]}
+  battle.warcry:         {class: voice, variants: 4, query: [battle cry, war cry, male shout], exclude: [loop]}
+  battle.taunt:          {class: creature, variants: 4, query: [growl, snarl, monster roar], exclude: [loop]}
+
+  # ── Spells and elements ──
+  battle.cast:           {class: spell, variants: 4, query: [spell cast, magic cast], exclude: [loop]}
+  battle.heal:           {class: spell, variants: 3, query: [heal, healing spell, magic chime], exclude: [loop]}
+  element.fire:          {class: spell, variants: 4, query: [fire spell, fireball, fire whoosh], exclude: [loop, ambience]}
+  element.ice:           {class: spell, variants: 4, query: [ice spell, freeze, ice crack], exclude: [loop]}
+  element.lightning:     {class: spell, variants: 4, query: [lightning, electric zap, thunder strike], exclude: [loop, ambience, rain]}
+  element.poison:        {class: spell, variants: 3, query: [poison, acid hiss, bubbling goo], exclude: [loop]}
+  element.water:         {class: spell, variants: 3, query: [water splash, splash], exclude: [loop, ambience, rain]}
+
+  # ── Ambience (no code plays it yet: a hub/village bed is its own ticket) ──
+  ambience.village:      {class: ambience, variants: 2, query: [village ambience, town ambience, marketplace ambience, medieval village]}
+
+  # ── UI ──
+  ui.click:              {class: ui, variants: 3, query: [ui click, button click, interface click], exclude: [loop]}
+  ui.confirm:            {class: ui, variants: 2, query: [ui confirm, interface confirm, ui accept], exclude: [loop]}
+  ui.error:              {class: ui, variants: 2, query: [ui error, interface error, ui deny], exclude: [loop]}
