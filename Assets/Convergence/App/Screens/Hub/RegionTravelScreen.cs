@@ -13,10 +13,10 @@ namespace Convergence.App
     /// one-line marquee name; the next one past the party: <see cref="RegionRoad.HiddenMajorLabel"/>, dimmed), then the chain
     /// leaving it while the party has reached it. A dot is a small circle bent left or right of centre by
     /// <see cref="RoadDot.Bend"/>: visited dots in the accent colour, the party's spot pinned and scrolled to the middle.
-    /// Every bar, dot, icon and badge explains itself on tap or long-press. Tapping a bar or dot names it for now (the real
-    /// sheet is GG-T2821), except a revealed, reached bar (GG-T2843): a battle opens <see cref="StageConfirmScreen"/>, a
-    /// settlement arrives or rests as <see cref="RegionScreen"/>'s row did; a revealed story dot plays its beat
-    /// (<see cref="RegionScreen.BeatPlay"/>). Back goes to the region before this one, when there is one.
+    /// Every bar, dot, icon and badge explains itself on tap or long-press. Tapping a dot opens its sheet (GG-T2821,
+    /// RegionTravelScreen.Dots.cs); tapping a revealed bar opens its sheet (GG-T2844, RegionTravelScreen.Bars.cs) with
+    /// <see cref="RegionScreen"/>'s row info and actions: a reached battle enters <see cref="StageConfirmScreen"/>, a
+    /// settlement arrives or rests. Back goes to the region before this one, when there is one.
     /// </summary>
     public sealed partial class RegionTravelScreen : HubPage
     {
@@ -152,7 +152,9 @@ namespace Convergence.App
         {
             bool revealed = RegionRoad.MajorRevealed(index, progress);
             string name = revealed ? MajorName(m) : RegionRoad.HiddenMajorLabel;
-            var bar = new Button(BarTap(m, revealed && index <= progress) ?? (() => App.Toast(revealed ? name : "Something lies ahead"))) { text = "", name = "travel-major-" + m.Key };
+            // GG-T2844: a revealed bar opens its sheet (RegionTravelScreen.Bars.cs); a hidden one only says something lies ahead.
+            bool reached = index <= progress;
+            var bar = new Button(revealed ? () => OpenBarSheet(m, reached) : (System.Action)(() => App.Toast("Something lies ahead"))) { text = "", name = "travel-major-" + m.Key };
             bar.AddToClassList("travel-bar");
             if (string.Equals(st.At, m.Key, System.StringComparison.OrdinalIgnoreCase)) bar.AddToClassList("travel-bar--current");
             bar.style.minHeight = Kit.Row;
@@ -181,7 +183,7 @@ namespace Convergence.App
 
         /// <summary>GG-T2843: a reached bar's action, as <see cref="RegionScreen"/>'s rows: a battle to its confirm page, a
         /// settlement arrived at the first time (<see cref="Checkpoints.Arrive"/>), rested at after (<see cref="Checkpoints.Rest"/>).
-        /// Null (the placeholder toast) otherwise.</summary>
+        /// Null otherwise (GG-T2844: the bar sheet then shows no action).</summary>
         private System.Action BarTap(RoadMajor m, bool reached)
         {
             var region = Region;
