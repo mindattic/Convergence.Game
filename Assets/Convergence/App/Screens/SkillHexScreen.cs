@@ -13,21 +13,30 @@ namespace Convergence.App
     /// The header carries the hero's portrait, name and level with prev/next over the roster (party first, as the Heroes
     /// picker orders it), the unspent skill points and, while camped, Respec on the right. The board fills the rest in a
     /// <see cref="SkillHexView"/> host (pan and pinch-zoom); tapping a node previews <see cref="SkillHexBoard.CheapestRoute"/>
-    /// to it and the panel under the board explains it, with Buy route (<see cref="SkillHexProgress.BuyRoute"/>, joining the
-    /// board first, free, when the hero has not yet). Back returns to wherever it was pushed from. Keeps the id "talents" so
-    /// `-start talents` and the harness's goto land here. During onboarding step 7 the guided first skill heads the board.
+    /// to it (from what is owned plus what is already planned) and the panel under the board shows its full card, with Add to
+    /// list / Remove in its foot. GG-T2871: the list is the hero's <see cref="SkillHexCart"/>, kept per hero for the session
+    /// (not saved) and re-routed on every build; its nodes wear the view's planned ring. The tray under the detail panel
+    /// counts the list and its total SP, has a row per wanted node (tap re-reads it, x takes it off) and Clear, and on the
+    /// right a Buy all commit that joins the board first (free) when the hero has not yet, then spends the plan in order
+    /// (<see cref="SkillHexProgress.BuyPlan"/>); over budget it greys and says how short. Back returns to wherever it was
+    /// pushed from. Keeps the id "talents" so `-start talents` and the harness's goto land here. During onboarding step 7
+    /// the guided first skill heads the board.
     /// </summary>
     public class SkillHexScreen : HubPage
     {
         /// <summary>The board's floor in design px: on the shortest stages the detail window gives way first (GG-T1113).</summary>
         private const float BoardMinHeight = 280f;
-        /// <summary>The detail window's floor in design px: room for the node's name and the pinned Buy route row (GG-T1113).</summary>
+        /// <summary>The detail window's floor in design px: room for the node's name and the pinned Add to list row (GG-T1113).</summary>
         private const float DetailMinHeight = 150f;
+        /// <summary>The tray's list window cap in design px: about three rows before it scrolls, so the board keeps its room.</summary>
+        private const float CartListMaxHeight = 132f;
+        /// <summary>GG-T2871: each hero's shopping list for this session, by class id. Not saved: a list is a plan, not progress.</summary>
+        private static readonly Dictionary<string, SkillHexCart> Carts = new Dictionary<string, SkillHexCart>();
         private readonly PanZoomState zoom = new PanZoomState();
         private (int Q, int R)? selected;
         internal string HeroId;
 
-        /// <param name="boardNode">Opens with this node tapped, its route previewed and Buy route ready (GG-T1404: a Learn button's next ability).</param>
+        /// <param name="boardNode">Opens with this node tapped, its route previewed and Add to list ready (GG-T1404: a Learn button's next ability).</param>
         public SkillHexScreen(string heroId = null, (int Q, int R)? boardNode = null)
         {
             HeroId = heroId;
@@ -71,6 +80,8 @@ namespace Convergence.App
             if (NextAbility.MarkSeen(C, h)) App.Persist();
             var owned = HeroBoard.Owned(C, h).Nodes;
             var start = board.StartOf(h.ClassId);
+            var cart = CartOf(h);
+            cart.Reroute(board, owned); // a purchase, respec or route change since the last build
 
             Header(h, board, owned, body);
             var plan = Training.First(C, S);
@@ -87,6 +98,7 @@ namespace Convergence.App
             view.SetFrontier(SkillHexProgress.Frontier(C, h)); // GG-T2852: every point buyable next
             view.Wearer = C.TryClass(h.ClassId);
             view.SetSelected(selected);
+            view.SetPlanned(cart.Plan()); // GG-T2871: the list's nodes wear the broken gold ring
 
             var detail = Ui.DetailPanel(body, "hex-detail");
             var detailWindow = body.Q("hex-detail");
@@ -94,7 +106,7 @@ namespace Convergence.App
             detailWindow.style.overflow = Overflow.Hidden;
             var scroll = detailWindow.Q<ScrollView>();
             if (scroll != null) { scroll.style.flexGrow = 1; scroll.style.flexShrink = 1; scroll.style.minHeight = 0; }
-            // The Buy route row sits under the scroll, outside it, so a long route never scrolls it off the stage.
+            // The Add to list / Remove row sits under the scroll, outside it, so a long card never scrolls it off the stage.
             var foot = Ui.El("kit-footer", detailWindow);
             foot.name = "hex-foot";
             foot.style.flexShrink = 0;
@@ -102,25 +114,133 @@ namespace Convergence.App
             {
                 detail.Clear();
                 foot.Clear();
-                var route = pt.HasValue ? board.CheapestRoute(owned, pt.Value) : null;
+                var route = RouteTo(board, owned, cart, pt);
                 view.SetPreview(route);
-                Detail(board, h, owned, pt, route, detail, foot);
+                Detail(board, h, owned, cart, pt, route, detail, foot);
                 foot.style.display = foot.childCount > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             }
-            view.HoverChanged += pt =>
-            {
-                var at = pt ?? selected;
-                view.SetPreview(at.HasValue ? board.CheapestRoute(owned, at.Value) : null);
-            };
-            // GG-T1971: select, then confirm with Buy route.
-            view.Tapped += pt =>
+            view.HoverChanged += pt => view.SetPreview(RouteTo(board, owned, cart, pt ?? selected));
+            // GG-T1971: select, then Add to list; the tray's Buy all spends the list.
+            void Select((int Q, int R)? pt)
             {
                 if (!pt.Equals(selected)) GameApp.I?.Audio?.Sfx("ui.select");
                 selected = pt;
                 view.SetSelected(pt);
                 Show(pt);
-            };
+            }
+            view.Tapped += pt => Select(pt);
             Show(selected);
+            Tray(board, h, owned, cart, body, pt => Select(pt));
+        }
+
+        private static SkillHexCart CartOf(HeroSave h)
+        {
+            if (!Carts.TryGetValue(h.ClassId, out var cart)) Carts[h.ClassId] = cart = new SkillHexCart();
+            return cart;
+        }
+
+        /// <summary>The route a tap on <paramref name="pt"/> would plan: its list group when it is on the list, else the
+        /// cheapest route from what is owned plus what is planned (what Add to list would add). Null: nothing to show.</summary>
+        private static List<(int Q, int R)> RouteTo(SkillHexBoard board, IReadOnlyCollection<(int Q, int R)> owned, SkillHexCart cart, (int Q, int R)? pt)
+        {
+            if (!pt.HasValue) return null;
+            var group = cart.GroupOf(pt.Value);
+            if (group != null) return group.Nodes.ToList();
+            var have = new HashSet<(int Q, int R)>(owned);
+            have.UnionWith(cart.Plan());
+            return board.CheapestRoute(have, pt.Value);
+        }
+
+        /// <summary>GG-T2871: the shopping list's tray under the detail panel. The screens root already sits inside the
+        /// safe area's top and bottom (GameApp.ApplySafeArea), so the tray, last in the body, rests on the thumb edge; only
+        /// the side insets are padded here. Count and total SP, one row per wanted node (tap selects it, x takes it off),
+        /// Clear, and Buy all on the right.</summary>
+        private void Tray(SkillHexBoard board, HeroSave h, IReadOnlyCollection<(int Q, int R)> owned, SkillHexCart cart,
+            VisualElement body, System.Action<(int Q, int R)?> select)
+        {
+            var tray = Ui.Panel(body, null, false, "hex-cart");
+            tray.style.flexShrink = 0;
+            void Sides() { tray.style.marginLeft = GameApp.SafeLeft; tray.style.marginRight = GameApp.SafeRight; }
+            Sides();
+            tray.RegisterCallback<AttachToPanelEvent>(_ => GameApp.SafeAreaChanged += Sides);
+            tray.RegisterCallback<DetachFromPanelEvent>(_ => GameApp.SafeAreaChanged -= Sides);
+
+            int total = cart.Cost(board, owned);
+            int nodes = cart.Plan().Count;
+            int shortBy = cart.Shortfall(board, owned, h.SkillPoints);
+            bool CartCard(VisualElement b) => InspectCard.Explain(b, null, "Shopping list", $"{cart.Count} wanted · {nodes} node{(nodes == 1 ? "" : "s")} · {total} SP",
+                Palette.Gold, "Plan several nodes, then buy them in one go. Each wanted node brings the cheapest route to it from what you own and what is already on the list.",
+                new[] { "Tap a node on the board, then Add to list.", "Tap a row to read that node again; x takes it (and nothing else you still need) off.", "Buy all spends the whole list in order. The list lasts this session and is not saved." });
+
+            var top = Ui.El("row", tray);
+            top.style.alignItems = Align.Center;
+            var sum = Ui.Caption(cart.IsEmpty ? "List empty: tap a node, then Add to list"
+                : $"{cart.Count} on the list · {nodes} node{(nodes == 1 ? "" : "s")} · {total} SP" + (shortBy > 0 ? $" · short {shortBy} SP" : ""),
+                top, shortBy > 0 ? "bad" : cart.IsEmpty ? "dim" : "gold");
+            sum.name = "hex-cart-sum";
+            sum.style.whiteSpace = WhiteSpace.NoWrap;
+            sum.style.flexGrow = 1; sum.style.flexShrink = 1; sum.style.minWidth = 0;
+            Ui.Marquee(sum);
+            Ui.TapTip(sum, CartCard, acts: false);
+            if (cart.IsEmpty) return;
+
+            var clear = RowIcon.IconButton("Clear", RowKind.Close, () => { cart.Clear(); Done(Result.Success("List cleared"), false, "ui.select"); }, "btn--small", top, false);
+            clear.name = "hex-cart-clear";
+            clear.style.marginLeft = Space.S8;
+            Ui.TapTip(clear, b => InspectCard.Explain(b, null, "Clear the list", $"{cart.Count} wanted · {total} SP", Palette.TextDim,
+                "Empties the shopping list. Nothing is spent and nothing you own changes.", Enumerable.Empty<string>()), acts: true);
+
+            // Thumb reach: Buy all is the tray's rightmost control.
+            var buy = RowIcon.IconButton($"Buy all · {total} SP", RowKind.Confirm, () =>
+            {
+                if (h.HexNodes == null || h.HexNodes.Count == 0)
+                {
+                    var j = SkillHexProgress.Join(C, h);
+                    if (!j.Ok) { Done(j); return; }
+                    App.Persist(); // GG-T2576: the join is kept even if the buy below fails
+                }
+                var r = SkillHexProgress.BuyPlan(C, h, cart.Plan());
+                cart.Reroute(board, HeroBoard.Owned(C, h).Nodes); // bought nodes drop off; what's left still connects
+                Done(r);
+            }, "btn--primary btn--small", top);
+            buy.name = "hex-cart-buy";
+            buy.style.marginLeft = Space.S8;
+            Ui.Commit(buy, () => $"Spend {total} SP for {nodes} node{(nodes == 1 ? "" : "s")} on the list");
+            Ui.SetEnabled(buy, shortBy == 0);
+            Ui.TapTip(buy, b => InspectCard.Explain(b, null, "Buy all", $"{total} SP · you have {h.SkillPoints}", shortBy > 0 ? Palette.Bad : Palette.Gold,
+                "Buys every node on the list in order, all or nothing.",
+                shortBy > 0 ? new[] { $"Short {shortBy} SP: take something off the list or earn more (1 SP a level, clutch plays, finds)." } : Enumerable.Empty<string>()), acts: true);
+
+            var list = new ScrollView(ScrollViewMode.Vertical);
+            list.name = "hex-cart-list";
+            list.style.maxHeight = CartListMaxHeight;
+            list.style.marginTop = Space.S4;
+            tray.Add(list);
+            foreach (var g in cart.Groups)
+            {
+                var target = g.Target;
+                var row = Ui.El("row", list);
+                row.name = "hex-cart-row";
+                row.style.alignItems = Align.Center;
+                string name = NodeName(board.Node(target));
+                int cost = SkillHexCart.Cost(board, g);
+                var label = Ui.Caption($"{name} · {g.Nodes.Count} node{(g.Nodes.Count == 1 ? "" : "s")} · {cost} SP", row, target.Equals(selected) ? "gold" : null);
+                label.style.whiteSpace = WhiteSpace.NoWrap;
+                label.style.flexGrow = 1; label.style.flexShrink = 1; label.style.minWidth = 0;
+                Ui.Marquee(label);
+                label.AddManipulator(new Clickable(() => select(target)));
+                Ui.TapTip(label, b => InspectCard.Explain(b, null, name, $"{g.Nodes.Count} node{(g.Nodes.Count == 1 ? "" : "s")} · {cost} SP", Palette.Gold,
+                    "On the list with the route to it. Tap to read it again on the board.",
+                    g.Nodes.Where(p => !p.Equals(target)).Select(p => "On the way: " + NodeName(board.Node(p)))), acts: true);
+                var x = RowIcon.IconButton("", RowKind.Close, () =>
+                {
+                    cart.Remove(board, owned, target);
+                    Done(Result.Success($"{name} taken off the list"), false, "ui.select");
+                }, "btn--small", row, false);
+                x.name = "hex-cart-remove";
+                Ui.TapTip(x, b => InspectCard.Explain(b, null, "Take off the list", name, Palette.TextDim,
+                    "Removes this node and its route; later picks re-route so the list still connects.", Enumerable.Empty<string>()), acts: true);
+            }
         }
 
         /// <summary>The hero switcher (prev, portrait, name and level, next), the unspent skill points and Respec on the right.</summary>
@@ -193,13 +313,14 @@ namespace Convergence.App
             btn.name = CampTips.CraftButton;
         }
 
-        /// <summary>What the shown node is, the route to it (SP, stats, abilities) and, for the tapped node, Buy route.</summary>
-        private void Detail(SkillHexBoard board, HeroSave h, IReadOnlyCollection<(int Q, int R)> owned, (int Q, int R)? pt,
+        /// <summary>What the shown node is, the route to it (SP, stats, abilities) and, for the tapped node, Add to list
+        /// (or Remove when it is already on the list).</summary>
+        private void Detail(SkillHexBoard board, HeroSave h, IReadOnlyCollection<(int Q, int R)> owned, SkillHexCart cart, (int Q, int R)? pt,
             List<(int Q, int R)> route, VisualElement w, VisualElement foot)
         {
             if (!pt.HasValue)
             {
-                Ui.Para("Tap a node to see the cheapest route to it, then tap Buy route.", w, "dim");
+                Ui.Para("Tap a node to see the cheapest route to it, then Add to list and Buy all.", w, "dim");
                 return;
             }
             var node = board.Node(pt.Value);
@@ -212,6 +333,9 @@ namespace Convergence.App
             if (route == null) { if (node == null || node.Kind != SkillHexNodeKind.Open) Ui.Para("Can't reach that.", w, "dim"); return; }
             if (route.Count == 0) { Ui.Para("Owned", w, "good").name = "hex-owned"; return; }
 
+            var group = cart.GroupOf(pt.Value);
+            if (group != null && !group.Target.Equals(pt.Value))
+                Ui.Para("On the list, on the way to " + NodeName(board.Node(group.Target)) + ".", w, "gold").name = "hex-cart-onway";
             int cost = board.SpCost(route, owned);
             Ui.Para($"Route: {route.Count} node{(route.Count == 1 ? "" : "s")} · {cost} SP (you have {h.SkillPoints})", w, h.SkillPoints >= cost ? null : "bad").name = "hex-route-cost";
             var gains = StatLine(board.StatTotals(route));
@@ -222,21 +346,39 @@ namespace Convergence.App
             bool isSelected = pt.Equals(selected);
             Ui.El("grow", foot);
             var target = pt.Value;
-            var buy = RowIcon.IconButton($"Buy route · {cost} SP", RowKind.Confirm, () =>
-            {
-                if (h.HexNodes == null || h.HexNodes.Count == 0)
-                {
-                    var j = SkillHexProgress.Join(C, h);
-                    if (!j.Ok) { Done(j); return; }
-                    App.Persist(); // GG-T2576: the join is kept even if the route buy below fails
-                }
-                Done(SkillHexProgress.BuyRoute(C, h, target));
-            }, "btn--primary btn--small", foot);
-            buy.name = "hex-buy";
-            // GG-T2852: a commit — the OK bar says the whole route's SP before it is spent.
             string toName = NodeName(node);
-            Ui.Commit(buy, () => $"Spend {cost} SP for {route.Count} node{(route.Count == 1 ? "" : "s")} to {toName}");
-            Ui.SetEnabled(buy, isSelected && h.SkillPoints >= cost);
+            // GG-T2871: the foot plans, the tray's Buy all spends. Neither spends SP, so neither is a commit.
+            if (group != null)
+            {
+                string groupName = NodeName(board.Node(group.Target));
+                var remove = RowIcon.IconButton("Remove", RowKind.Close, () =>
+                {
+                    cart.Remove(board, owned, target);
+                    Done(Result.Success($"{groupName} taken off the list"), false, "ui.select");
+                }, "btn--small", foot, false);
+                remove.name = "hex-cart-take";
+                Ui.SetEnabled(remove, isSelected);
+                Ui.TapTip(remove, b => InspectCard.Explain(b, null, "Remove", groupName, Palette.TextDim,
+                    $"Takes {groupName} and its route ({group.Nodes.Count} node{(group.Nodes.Count == 1 ? "" : "s")}) off the list; later picks re-route so the list still connects.",
+                    Enumerable.Empty<string>()), acts: true);
+                return;
+            }
+            var add = RowIcon.IconButton($"Add to list · {cost} SP", RowKind.Confirm, () =>
+            {
+                var r = cart.Add(board, owned, target);
+                if (r.Ok)
+                {
+                    var on = cart.GroupOf(target)?.Nodes.Where(p => !p.Equals(target)).Select(p => NodeName(board.Node(p)))
+                        .GroupBy(n => n).Select(n => n.Count() > 1 ? $"{n.Key} ×{n.Count()}" : n.Key).ToList();
+                    r = Result.Success(on == null || on.Count == 0 ? $"{toName} added to the list" : $"{toName} added, with {string.Join(", ", on)} on the way");
+                }
+                Done(r, false, "ui.select");
+            }, "btn--primary btn--small", foot, false);
+            add.name = "hex-cart-add";
+            Ui.SetEnabled(add, isSelected);
+            Ui.TapTip(add, b => InspectCard.Explain(b, null, "Add to list", $"{route.Count} node{(route.Count == 1 ? "" : "s")} · {cost} SP", Palette.Gold,
+                $"Plans {toName} with the cheapest route to it. Nothing is spent until Buy all.",
+                route.Where(p => !p.Equals(target)).Select(p => "On the way: " + NodeName(board.Node(p)))), acts: true);
         }
 
         /// <summary>A passive node's stats, one per line with what each does (GG-T1803).</summary>
