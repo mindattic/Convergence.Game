@@ -482,6 +482,22 @@
         ]
       }
     },
+    "glossary:cleared": {
+      "key": "glossary:cleared",
+      "id": "glossary-cleared",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:413275f8a86ebb490ada78643d25de0d458e66424836069e7e2164177455c861",
+      "about": [
+        "concept-cleared"
+      ],
+      "speakers": [],
+      "payload": {
+        "term": "Cleared",
+        "definition": "A stage you have won at least once. Replay it any time; clearing it is what opens the entry after it, and clearing a region's last entry opens the next region."
+      }
+    },
     "glossary:cleaver": {
       "key": "glossary:cleaver",
       "id": "glossary-cleaver",
@@ -869,6 +885,25 @@
         "definition": "Steals health or power from a foe.",
         "aliases": [
           "Drains"
+        ]
+      }
+    },
+    "glossary:drops": {
+      "key": "glossary:drops",
+      "id": "glossary-drops",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4a2336c4dbe982d8de7d874d486ee8e7413b3708d3de73f333b3243bcccbe6fa",
+      "about": [
+        "concept-drops"
+      ],
+      "speakers": [],
+      "payload": {
+        "term": "Drops",
+        "definition": "Items the foes in a stage can leave behind when defeated (up to three are named on the stage's row).",
+        "aliases": [
+          "Drop"
         ]
       }
     },
@@ -1580,6 +1615,22 @@
         ]
       }
     },
+    "glossary:new": {
+      "key": "glossary:new",
+      "id": "glossary-new",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:90863061c9c84e397779f2ea76b3827514cb76ab71042ec84f3ae0abc063cbe0",
+      "about": [
+        "concept-new"
+      ],
+      "speakers": [],
+      "payload": {
+        "term": "New",
+        "definition": "A stage that is open to play but not cleared yet: the next thing to fight. Its level shows in gold."
+      }
+    },
     "glossary:oil": {
       "key": "glossary:oil",
       "id": "glossary-oil",
@@ -1864,6 +1915,25 @@
       "payload": {
         "term": "Reactive",
         "definition": "Goes off by itself when something happens (being hit, an ally falling): no slot, no mana, no turn."
+      }
+    },
+    "glossary:recommended-level": {
+      "key": "glossary:recommended-level",
+      "id": "glossary-recommended-level",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fe1af52ec55ee293e769d45a9b8c2b62fcdc19babab51a7b7dfdfbd78c416e9c",
+      "about": [
+        "concept-recommended-level"
+      ],
+      "speakers": [],
+      "payload": {
+        "term": "Recommended level",
+        "definition": "The hero level a stage is tuned for, shown as Lv on its row. Below it the fight runs harder; above it, easier.",
+        "aliases": [
+          "Recommended Lv"
+        ]
       }
     },
     "glossary:red_tide": {

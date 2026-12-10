@@ -987,5 +987,23 @@
     "Id": "skill_board",
     "Term": "Talents",
     "Aliases": ["Skill Board", "Skill Boards"]
+  },
+  {
+    "Id": "recommended-level",
+    "Term": "Recommended level",
+    "Aliases": ["Recommended Lv"]
+  },
+  {
+    "Id": "cleared",
+    "Term": "Cleared"
+  },
+  {
+    "Id": "new",
+    "Term": "New"
+  },
+  {
+    "Id": "drops",
+    "Term": "Drops",
+    "Aliases": ["Drop"]
   }
 ]

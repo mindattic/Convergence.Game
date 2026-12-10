@@ -133,7 +133,8 @@ namespace Convergence.App
         }
 
         /// <summary>The tap-tip hook (GG-T2708): an informational icon or badge explains itself on tap when the glossary
-        /// has <c>glossary:&lt;term&gt;</c>; until those entries exist it stays inert and the tap falls through to its row.</summary>
+        /// has <c>glossary:&lt;term&gt;</c> (recommended-level, cleared, new, drops: GG-T2720); a term with no entry stays inert
+        /// and the tap falls through to its row.</summary>
         private void Tip(VisualElement el, string term)
         {
             if (el == null) return;
