@@ -398,6 +398,65 @@ namespace Convergence.App
             app.Router.Push(new BattleScreen(battle.Stage.Id));
         }
 
+        /// <summary>GG-T2824 (scenario <c>open: "road:N[/camp][/sheet]"</c>, shots only): sets this road's state directly
+        /// (no payouts, fights or beats): the party on the <paramref name="dots"/>th dot (1-based, walking order) before the
+        /// first major not yet passed (0 = the region's start), every dot before it visited; <paramref name="camp"/> makes
+        /// the dot before it (else it) the road's camp and checkpoint; <paramref name="sheet"/> opens the next position's
+        /// sheet (the preview of where the party would go). Rebuilds the road on the party. False until the road is built.</summary>
+        public bool DevStandOn(int dots, bool camp, bool sheet)
+        {
+            var region = Region;
+            if (scroll == null || region == null) return false;
+            var road = RegionRoad.Build(C, S, region.Id);
+            var st = RegionRoad.State(S, region.Id);
+            var positions = road.Positions();
+            int progress = PartyProgress(road, region);
+            int limit = road.Majors.Count > 0 ? road.PositionIndex(road.Majors[progress].Key) : positions.Count;
+            var reachable = positions.Take(Mathf.Max(0, limit)).Where(p => road.Dot(p) != null).ToList();
+            int n = Mathf.Clamp(dots, 0, reachable.Count);
+            st.Visited.Clear();
+            st.Camp = null;
+            st.Checkpoint = null;
+            for (int i = 0; i < n; i++) st.Visited.Add(reachable[i]);
+            st.At = n > 0 ? reachable[n - 1] : "";
+            st.Steps = n;
+            if (camp && n > 0)
+            {
+                var spot = road.Dot(reachable[Mathf.Max(0, n - 2)]);
+                if (spot != null && !spot.CanCamp) spot = road.Dot(reachable[n - 1]);
+                if (spot != null && spot.CanCamp) st.Camp = st.Checkpoint = spot.Id;
+            }
+            string rid = region.Id, at = st.At;
+            int next = road.PositionIndex(at) + 1;
+            string nextId = next >= 0 && next < positions.Count ? positions[next] : null;
+            App.Router.Replace(new RegionTravelScreen(rid, string.IsNullOrEmpty(at) ? nextId : at) { devSheetOn = sheet ? nextId : null });
+            return true;
+        }
+
+        /// <summary>GG-T2824: a position whose sheet opens once the road is built (<see cref="DevStandOn"/>'s sheet).</summary>
+        private string devSheetOn;
+
+        /// <summary>Opens the sheet of position <paramref name="id"/> as a tap on it would (a dot or a revealed bar).</summary>
+        private void OpenSheetAt(string id)
+        {
+            var region = Region;
+            if (region == null || string.IsNullOrEmpty(id)) return;
+            var road = RegionRoad.Build(C, S, region.Id);
+            var dot = road.Dot(id);
+            if (dot != null)
+            {
+                var st = RegionRoad.State(S, region.Id);
+                int start = road.PositionIndex(dot.Id) - dot.Index;
+                int atPos = road.PositionIndex(st.At);
+                int partyIndex = atPos < start - 1 || start < 0 ? int.MinValue / 2 : atPos - start;
+                OpenDotSheet(dot, RegionRoad.Revealed(dot.Index, partyIndex, st.Visited.Contains(dot.Id)));
+                return;
+            }
+            int m = road.Majors.FindIndex(x => string.Equals(x.Key, id, System.StringComparison.OrdinalIgnoreCase));
+            int progress = PartyProgress(road, region);
+            if (m >= 0 && RegionRoad.MajorRevealed(m, progress)) OpenBarSheet(road.Majors[m], m <= progress);
+        }
+
         /// <summary>One line for what an arrival paid, or null for nothing.</summary>
         private string PayoutText(RoadPayout p)
         {

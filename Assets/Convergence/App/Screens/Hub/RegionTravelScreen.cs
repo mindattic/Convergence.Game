@@ -131,6 +131,12 @@ namespace Convergence.App
                 scroll.contentContainer.RegisterCallback<GeometryChangedEvent>(Centre);
             }
             if (renamedTo != null) RenameMajor(renamedTo); // a scenario's long name survives a rebuild
+            if (devSheetOn != null) // GG-T2824: a scenario's preview sheet, once the road is laid out
+            {
+                var open = devSheetOn;
+                devSheetOn = null;
+                scroll.schedule.Execute(() => OpenSheetAt(open)).StartingIn(100);
+            }
         }
 
         /// <summary>The index of the first major not yet passed (<see cref="Progression.IsPassed"/> at its checkpoint anchor);
@@ -238,6 +244,14 @@ namespace Convergence.App
                 Ui.TapTip(pin, Term("You are here", "Where your party stands on this road."));
             }
             Ui.TapTip(dot, revealed ? KindTerm(d.Kind) : Term("Unexplored", "A spot on the road you haven't seen yet. Walk closer to make it out."), true);
+            if (d.HasCamp || string.Equals(st.Camp ?? "", d.Id, System.StringComparison.OrdinalIgnoreCase))
+            {
+                // GG-T2824: the road's camp (a Camp Kit's, or a placed camp's) marked on its dot
+                dot.AddToClassList("travel-dot--camp");
+                var tent = RowIcon.SetIcon(RowIcon.IconId(RowKind.Home), "travel-dot__camp");
+                dot.Add(tent);
+                Ui.TapTip(tent, Term("Camp", "Your camp on this road: rest here for free, and a wipe brings you back here."));
+            }
 
             if (!revealed) return dot;
             if (d.Kind == RoadDotKind.Story)

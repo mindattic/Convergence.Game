@@ -1095,5 +1095,6 @@
 .travel-dot--current .travel-dot__base { width: 75%; height: 55%; border-color: rgb(255, 140, 26); border-width: 4px; }
 .travel-dot__pin { position: absolute; width: 36px; height: 48px; bottom: 70%; left: 50%; translate: -50% 0; border-top-left-radius: 50%; border-top-right-radius: 50%; border-bottom-left-radius: 50%; border-bottom-right-radius: 0; rotate: 45deg; background-color: rgb(255, 140, 26); border-width: 3px; border-color: rgba(255, 210, 150, 0.9); }
 .travel-dot__story { position: absolute; width: 50%; height: 50%; -unity-background-scale-mode: scale-to-fit; }
+.travel-dot__camp { position: absolute; left: -10px; bottom: -10px; width: 32px; height: 32px; -unity-background-scale-mode: scale-to-fit; }
 .travel-dot__mystery { position: absolute; right: -8px; top: -8px; font-size: 32px; -unity-font-style: bold; color: var(--color-gold); white-space: nowrap; }
 .travel-dot__terrain { position: absolute; top: 50%; translate: 0 -50%; width: 56px; height: 56px; -unity-background-scale-mode: scale-to-fit; }

@@ -42,6 +42,12 @@ namespace Convergence.App.Dev
                 // GG-T2747: "camp" makes camp where the party stands on the road (a kit spent, the party rested, home to the camped
                 // hub); GG-T2845: the road's bar-sheet Make camp path.
                 ["camp"] = (screen, _) => screen is RegionTravelScreen t && t.DevMakeCamp(),
+                // GG-T2824: "road:N[/camp][/sheet]" stands the party on the road's Nth reachable dot (0 = the start), the dots
+                // before it visited; "camp" camps on the dot behind it, "sheet" opens the next position's sheet (its preview).
+                ["road"] = (screen, path) => screen is RegionTravelScreen t
+                    && t.DevStandOn(path.Count > 0 && int.TryParse(path[0], out var n) ? n : 0,
+                        path.Skip(1).Any(p => string.Equals(p, "camp", StringComparison.OrdinalIgnoreCase)),
+                        path.Skip(1).Any(p => string.Equals(p, "sheet", StringComparison.OrdinalIgnoreCase))),
                 // GG-T2758: "win" ends the battle as a victory (DevWin) once its intro has played; "win:trust" first fills the
                 // wanderer's trust gauge, so a held request (ScenarioDef.Requests) hands its item over on the results screen.
                 // GG-T2762: "callout" pins the wanderer's arrival line (a request hero's ask) once the intro has played.

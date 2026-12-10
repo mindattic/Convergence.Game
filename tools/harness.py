@@ -136,9 +136,14 @@ def tile(x, y):
 
 
 def enter_stage(text, confirm_wait=0.8):
-    """GG-T726: a stage row opens StageConfirmScreen (GG-T723); tap the row, then its Enter button (stage-enter) to start the battle."""
+    """GG-T726: a stage opens StageConfirmScreen (GG-T723), then its Enter button (stage-enter) starts the battle.
+    GG-T2824: on the region road (RegionTravelScreen) the stage is a bar (travel-major-<key>): its tap opens the bar sheet,
+    whose Enter/Replay (travel-bar-enter) pushes the confirm page."""
     r = call("clicktext", text=text)
     time.sleep(confirm_wait)
+    if call("names", prefix="travel-bar-enter"):
+        call("click", name="travel-bar-enter")
+        time.sleep(confirm_wait)
     if call("names", prefix="stage-enter"):
         call("click", name="stage-enter")
     return r
