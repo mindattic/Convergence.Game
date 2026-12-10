@@ -204,7 +204,7 @@ namespace Convergence.App
             if (!RestedPool.Exempt(s) && RestedPool.Points(s, DateTime.UtcNow) < RestedPool.Max) RestedGate.PanelIn(campaign, Refresh);
             // The card's one filled button closes it, lowest on the body, so it sits in the thumb zone (GG-T2085).
             // GG-T1739: while a region map places the next stage, Continue opens that map (its node card enters the stage).
-            bool fight = next != null && Ui.MapRegion(c, s) == null;
+            bool fight = next != null && RegionScreen.NextRegion(c, s) == null; // GG-T2608: Continue opens the region list
             var cont = RowIcon.IconButton(fight ? "Fight" : adv?.Label ?? "Journey", fight ? RowKind.Enter : RowKind.Place, () =>
             {
                 if (fight) StageLauncher.Launch(next, false);

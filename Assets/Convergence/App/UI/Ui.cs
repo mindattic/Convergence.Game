@@ -350,7 +350,7 @@ namespace Convergence.App
             }
             switch (above)
             {
-                case StageSelectScreen _: case StageConfirmScreen _: case WorldMapScreen _: return CampMenu.Campaign;
+                case StageSelectScreen _: case StageConfirmScreen _: case WorldMapScreen _: case RegionScreen _: return CampMenu.Campaign;
                 case HeroScreen _: case ItemsScreen _: case RespecScreen _: return CampMenu.Heroes; // Status, Abilities, Party; the bag and the respec are the hero's own gear and talents
                 case SummonScreen _: case SummonHistoryScreen _: case MercenaryScreen _: return CampMenu.Summon;
                 case ShopHubScreen _: case MerchantPage _: case ShopScreen _: case DiamondStoreScreen _: case SeasonPassScreen _: return CampMenu.Shop;
@@ -409,8 +409,9 @@ namespace Convergence.App
         /// flow as before. Stage select while no map places that stage (or nothing is left to fight).</summary>
         internal static GameScreen CampaignPage(ContentDb c, SaveData s)
         {
-            var region = MapRegion(c, s);
-            return region != null ? new WorldMapScreen(region.Id) : (GameScreen)new StageSelectScreen();
+            // GG-T2608 (§34.2): the region stage list of the next entry replaces the region map.
+            var region = RegionScreen.NextRegion(c, s);
+            return region != null ? new RegionScreen(region.Id) : (GameScreen)new StageSelectScreen();
         }
 
         /// <summary>The region map that places the next stage, or null (GG-T1739).</summary>
