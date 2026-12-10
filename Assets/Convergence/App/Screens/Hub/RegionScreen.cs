@@ -479,13 +479,13 @@ namespace Convergence.App
                             if (!best.TryGetValue(de.Item, out var prev)) ids.Add(de.Item);
                             if (de.Chance > prev) best[de.Item] = de.Chance;
                         }
+            var best = new Dictionary<string, float>();
                     }
             return ids.OrderByDescending(id => best[id]).ToList();
         }
 
         /// <summary>Most drop icons a row's strip shows before "+n" (mobile: one compact line).</summary>
         private const int DropIcons = 3;
-            var best = new Dictionary<string, float>();
 
         /// <summary>GG-T2626: under an open stage row, one compact line of what it drops: "Drops" (tap: the glossary term),
         /// then up to <see cref="DropIcons"/> material icons (GG-T2772), each tap-tipping its item card, and "+n" only for further materials (tap: their
