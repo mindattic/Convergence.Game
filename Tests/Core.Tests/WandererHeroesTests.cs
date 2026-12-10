@@ -48,9 +48,6 @@ namespace Convergence.Tests
             Assert.That(Summon.Ids(c), Does.Not.Contain(id));
             Assert.That(c.Mercenaries.Select(m => m.Class), Does.Not.Contain(id));
             Assert.That(c.FactionOf(id)?.Id, Is.EqualTo(faction), "its faction-mates bridge half trust");
-            var scene = Wanderers.Scene(c, id);
-            Assert.That(scene, Is.Not.Null);
-            Assert.That(Wanderers.RightAnswers(scene), Has.Count.EqualTo(DialogueDef.WitsExchanges).And.All.InRange(0, 2));
         }
 
         private static void AssertQuiz(string id)

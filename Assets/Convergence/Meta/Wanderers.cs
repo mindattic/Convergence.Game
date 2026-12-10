@@ -109,20 +109,5 @@ namespace Convergence.Meta
             BattleFactory.JoinRoster(c, s, u.Def.Id, u.Level, u.Hp, u.MaxHp, JoinRoute.Rapport);
             rep.WandererJoined = true;
         }
-
-        /// <summary>The conversation written for <paramref name="classId"/>: one for that hero, else their faction's, else the
-        /// generic one (the talk content GG-T387 wrote; joining no longer runs it, GG-T2712).</summary>
-        public static DialogueDef Scene(ContentDb c, string classId)
-        {
-            var all = c.DialogueOrder.Where(d => d.Trigger?.Kind == DialogueTriggerKind.Wanderer).ToList();
-            var faction = c.FactionOf(classId)?.Id;
-            return all.FirstOrDefault(d => string.Equals(d.Trigger.Id, classId, StringComparison.OrdinalIgnoreCase))
-                ?? (faction == null ? null : all.FirstOrDefault(d => string.Equals(d.Trigger.Id, faction, StringComparison.OrdinalIgnoreCase)))
-                ?? all.FirstOrDefault(d => d.Trigger.Id == null);
-        }
-
-        /// <summary>The index of the reply that wins the point in each of <paramref name="def"/>'s exchanges, in order.</summary>
-        public static List<int> RightAnswers(DialogueDef def) =>
-            def == null ? new List<int>() : def.Nodes.Where(n => n != null && n.Choices.Count > 0).Select(n => n.Choices.FindIndex(ch => ch != null && ch.Wit > 0)).ToList();
     }
 }

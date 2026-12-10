@@ -254,20 +254,14 @@ namespace Convergence.Tests
         // ── content ─────────────────────────────────────────────────────────────────
 
         [Test]
-        public void Every_pool_hero_has_a_faction_and_every_faction_a_talk()
+        public void Every_pool_hero_has_a_faction()
         {
             var c = Real; var s = Progression.NewGame(c, "W9");
             foreach (var id in Wanderers.Pool(c, s))
             {
                 Assert.That(c.FactionOf(id), Is.Not.Null, id);
-                var scene = Wanderers.Scene(c, id);
-                Assert.That(scene, Is.Not.Null, id);
-                Assert.That(Wanderers.RightAnswers(scene), Has.Count.EqualTo(DialogueDef.WitsExchanges).And.All.InRange(0, 2), scene.Id);
             }
-            foreach (var f in c.Factions)
-                Assert.That(c.DialogueOrder.Any(d => d.Trigger.Kind == DialogueTriggerKind.Wanderer && d.Trigger.Id == f.Id), Is.True, f.Id);
-            Assert.That(c.DialogueOrder.Any(d => d.Trigger.Kind == DialogueTriggerKind.Wanderer && d.Trigger.Id == null), Is.True, "a generic talk");
-            Assert.That(ContentLoader.Validate(c, null).Where(p => p.Contains("wanderer_") || p.Contains("faction")), Is.Empty);
+            Assert.That(ContentLoader.Validate(c, null).Where(p => p.Contains("faction")), Is.Empty);
         }
 
         private static ContentDb FactionDb()

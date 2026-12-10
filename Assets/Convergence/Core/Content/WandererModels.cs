@@ -3,10 +3,9 @@ using System.Collections.Generic;
 
 namespace Convergence.Core.Content
 {
-    /// <summary>A STORY.md faction (factions.json, GG-T342) and the hero classes who belong to it. A wanderer talked to by a
-    /// companion of their own faction is easier to win over (Meta <c>Wanderers.Judge</c>), and a faction's Wanderer talk
-    /// (<see cref="DialogueTriggerKind.Wanderer"/> with this <see cref="Id"/>) speaks for every hero in it without a scene
-    /// of their own.</summary>
+    /// <summary>A STORY.md faction (factions.json, GG-T342) and the hero classes who belong to it; a faction's Joined
+    /// scene (<see cref="DialogueTriggerKind.Joined"/> with this <see cref="Id"/>) speaks for every hero in it without a
+    /// scene of their own.</summary>
     public sealed class FactionDef
     {
         public string Id;
@@ -48,44 +47,5 @@ namespace Convergence.Core.Content
                 }
             }
         }
-
-        /// <summary>A Wanderer talk's shape (GG-T342; the game of wits since GG-T387): Id is a hero class, a faction or none;
-        /// no effects (the rule, not the script, decides); exactly <see cref="DialogueDef.WitsExchanges"/> questions, each
-        /// with three unconditional replies that all go on to the same node, one per <see cref="DialogueChoice.Wit"/> (+1, 0,
-        /// -1); a node that goes on to <see cref="DialogueDef.OutcomeNext"/>; and a <see cref="DialogueDef.JoinNode"/> and a
-        /// <see cref="DialogueDef.PartNode"/> that end it.</summary>
-        public static void ValidateDialogue(ContentDb db, DialogueDef d, List<string> p)
-        {
-            string w = $"dialogue {d.Id}";
-            var id = d.Trigger?.Id;
-            if (id != null && db.TryClass(id)?.Team != Team.Hero && !db.Factions.Exists(f => string.Equals(f.Id, id, StringComparison.OrdinalIgnoreCase)))
-                p.Add($"{w}: Wanderer needs a hero class, a faction or no Id, has '{id}'");
-            if (d.AllEffects().GetEnumerator().MoveNext()) p.Add($"{w}: a Wanderer talk can't have effects (the understanding rule decides)");
-            var asks = d.Nodes.FindAll(n => n != null && n.Choices.Count > 0);
-            if (asks.Count != DialogueDef.WitsExchanges) p.Add($"{w}: a Wanderer talk needs {DialogueDef.WitsExchanges} exchanges (questions), has {asks.Count}");
-            foreach (var ask in asks)
-            {
-                string aw = $"{w} node {ask.Id}";
-                if (ask.Choices.Count != 3) { p.Add($"{aw}: an exchange needs three replies, has {ask.Choices.Count}"); continue; }
-                foreach (int wit in new[] { 1, 0, -1 })
-                {
-                    int n = ask.Choices.FindAll(ch => ch != null && ch.Wit == wit).Count;
-                    if (n != 1) p.Add($"{aw}: an exchange needs exactly one reply with Wit {wit:+0;-0;0}, has {n}");
-                }
-                if (ask.Choices.Exists(ch => ch != null && (ch.Wit < -1 || ch.Wit > 1))) p.Add($"{aw}: a reply's Wit is +1, 0 or -1");
-                if (ask.Choices.Exists(ch => ch != null && ch.Conditions.Count > 0)) p.Add($"{aw}: the replies can't be conditional");
-                var next = ask.Choices[0]?.Next;
-                if (next == null || ask.Choices.Exists(ch => ch == null || !Is(ch.Next, next))) p.Add($"{aw}: every reply must go on to the same node (the standing, not the script, keeps score)");
-            }
-            if (!d.Nodes.Exists(n => n != null && Is(n.Next, DialogueDef.OutcomeNext))) p.Add($"{w}: a node must go on to \"{DialogueDef.OutcomeNext}\"");
-            foreach (var end in new[] { DialogueDef.JoinNode, DialogueDef.PartNode })
-            {
-                var n = d.Nodes.Find(x => Is(x?.Id, end));
-                if (n == null) p.Add($"{w}: needs a '{end}' node");
-                else if (n.Next != null || n.Choices.Count > 0) p.Add($"{w}: '{end}' must end the talk");
-            }
-        }
-
-        private static bool Is(string a, string b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
     }
 }

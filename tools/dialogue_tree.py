@@ -32,7 +32,6 @@ The format (indentation is two spaces; '#' starts a comment line):
       * A reply -> right                  a choice: label, then where it goes (no arrow ends the dialogue)
         if: TrustAtLeast $with 20         a condition for offering it
         do: GrantSkillPoint $with         an effect of taking it
-        wit: 1                            Wanderer talks only
 
 A condition or effect is `Type [Id] [Other] [Amount] [role=Role]`: the first word is Id, a second Other (the pair's
 second hero for AddCohesion / CohesionAtLeast), an integer Amount. Words are the game's (DialogueRunner, ContentModels);
@@ -63,7 +62,7 @@ UNIVERSE = os.path.join("Data", "Prose", "gridgame.universe.json")
 DRAFTS = os.path.join("Data", "Prose", "drafts", "dialogue")
 
 # ContentModels.cs: DialogueTriggerKind, DialogueConditionType, DialogueEffectType.
-TRIGGERS = {"ThemeStart", "StageCleared", "Talk", "Recruit", "LevelReached", "StageStart", "Wanderer",
+TRIGGERS = {"ThemeStart", "StageCleared", "Talk", "Recruit", "LevelReached", "StageStart",
             "Trust", "Cohesion", "Founding", "Joined", "Prologue"}
 # ContentModels.cs: DialogueDef.PrologueSteps, PrologueDrills (GG-T2066).
 PROLOGUE_STEPS = {"Wake", "Drill", "Crawl", "Travel", "Tithe", "Bridge", "Camp", "Rematch", "Glint", "Waystone"}
@@ -73,7 +72,6 @@ EFFECTS = {"SetFlag", "ClearFlag", "GrantGold", "GrantItem", "RecruitHero", "Joi
            "StartQuest", "OpenStation", "AddTrust", "AddCohesion"}
 # Effects that would pay again on every lap of a loop (Trust, cohesion and skill points pay once per save).
 FARMABLE = {"GrantGold", "GrantItem"}
-OUTCOME, JOIN, PART = "$outcome", "join", "part"  # DialogueDef.OutcomeNext / JoinNode / PartNode
 MAX_PATHS = 20000
 
 
@@ -185,18 +183,16 @@ def parse(text: str, path: str = "<tree>") -> dict:
             continue
         if node is None:
             raise TreeError(f"{where}: indented line outside a node")
-        if choice is not None and indent > 2 and (s.startswith("if:") or s.startswith("do:") or s.startswith("wit:")):
+        if choice is not None and indent > 2 and (s.startswith("if:") or s.startswith("do:")):
             if s.startswith("if:"):
                 choice["Conditions"].append(parse_op(s[3:], CONDITIONS, where))
-            elif s.startswith("do:"):
-                choice["Effects"].append(parse_op(s[3:], EFFECTS, where))
             else:
-                choice["Wit"] = int(s[4:])
+                choice["Effects"].append(parse_op(s[3:], EFFECTS, where))
             continue
         choice = None
         if s.startswith("* ") or s == "*":
             label, arrow, nxt = s[1:].strip().rpartition("->") if "->" in s else (s[1:].strip(), "", "")
-            choice = {"Next": nxt.strip() or None, "Wit": 0, "Conditions": [], "Effects": []}
+            choice = {"Next": nxt.strip() or None, "Conditions": [], "Effects": []}
             node["Choices"].append(choice)
             labels[node["Id"]].append(label.strip())
         elif s.startswith("->"):
@@ -239,8 +235,6 @@ def clean(d: dict) -> dict:
                 x = {}
                 if c.get("Next"):
                     x["Next"] = c["Next"]
-                if c.get("Wit") or d["Trigger"].get("Kind") == "Wanderer" and "Wit" in c:
-                    x["Wit"] = c.get("Wit") or 0
                 if c.get("Conditions"):
                     x["Conditions"] = [op(o) for o in c["Conditions"]]
                 if c.get("Effects"):
@@ -318,7 +312,7 @@ def merge_entry(text: str, entry: dict) -> str:
 def _targets(n: dict) -> list:
     out = [n["Next"]] if n.get("Next") else []
     out += [c["Next"] for c in n.get("Choices") or [] if c.get("Next")]
-    return [t for x in out for t in ((JOIN, PART) if x == OUTCOME else (x,))]
+    return out
 
 
 def _sccs(nodes: dict) -> list:
@@ -396,8 +390,7 @@ def ranges(d: dict) -> tuple:
                 totals.append(a)
                 paths[0] += 1
             else:
-                for t in ((JOIN, PART) if nxt == OUTCOME else (nxt,)):
-                    walk(t, seen, a)
+                walk(nxt, seen, a)
 
     if start:
         walk(start, frozenset(), {})
@@ -621,8 +614,6 @@ def decompile(d: dict, texts: dict) -> str:
             out.append("  * " + " ".join(x for x in (label, f"-> {c['Next']}" if c.get("Next") else "") if x))
             out += [f"    if: {_op_text(o)}" for o in c.get("Conditions") or []]
             out += [f"    do: {_op_text(o)}" for o in c.get("Effects") or []]
-            if "Wit" in c:
-                out.append(f"    wit: {c['Wit']}")
     return "\n".join(out) + "\n"
 
 

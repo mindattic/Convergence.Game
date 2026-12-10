@@ -104,8 +104,7 @@ SHOP_BARKS = ("aetherist/greet", "aetherist/refine", "aetherist/short", "aetheri
 COMMANDER_ADVICE = ("move", "pincer", "skill", "guard", "tip")
 
 # Choice tags the game's dialogue logic keys on (prose.config.json "tags"):
-#   right-answer  the answer the game rewards: a wanderer reply that wins its exchange in the game of wits (Wit +1,
-#                 Wanderers.RightAnswers, GG-T387) or the Advice-quiz answer that earns a skill point (GrantSkillPoint).
+#   right-answer  the answer the game rewards: the Advice-quiz answer that earns a skill point (GrantSkillPoint).
 #   conditional   a choice shown only when its gameplay Conditions hold (gold, a flag, the roster).
 TAGS = ("right-answer", "conditional")
 

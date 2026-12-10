@@ -49,8 +49,8 @@ namespace Convergence.Core.Content
             ["duos"] = new[] { "*/Support/Label", "*/Text" },
         };
 
-        /// <summary>The choice tag a conversation puts on the answer the game's logic rewards: a wanderer reply that wins the
-        /// point in the game of wits (<see cref="DialogueChoice.Wit"/> +1, <c>Wanderers.RightAnswers</c>, GG-T387) or the Advice-quiz answer that grants a skill point.</summary>
+        /// <summary>The choice tag a conversation puts on the answer the game's logic rewards: the Advice-quiz answer that
+        /// grants a skill point.</summary>
         public const string RightAnswerTag = "right-answer";
 
         /// <summary>What a key with no text shows: visible on screen, never a crash (the problem is reported too).</summary>
@@ -557,12 +557,10 @@ namespace Convergence.Core.Content
             else leftover(d.Crawl, $"dialogues.json {d.Id} Crawl (and no HasCrawl marker)");
         }
 
-        /// <summary>Whether the game's logic rewards this answer (what the <see cref="RightAnswerTag"/> must mark): the
-        /// wanderer reply that wins its exchange (<see cref="DialogueChoice.Wit"/> &gt; 0, GG-T387), or an answer that grants a
-        /// skill point.</summary>
+        /// <summary>Whether the game's logic rewards this answer (what the <see cref="RightAnswerTag"/> must mark): an
+        /// answer that grants a skill point.</summary>
         public static bool RewardsRightAnswer(DialogueChoice ch)
         {
-            if (ch.Wit > 0) return true;
             foreach (var e in ch.Effects) if (e?.Type == DialogueEffectType.GrantSkillPoint) return true;
             return false;
         }

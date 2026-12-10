@@ -93,7 +93,6 @@ node ask hero                         Id Speaker
   * A reply -> right                  a choice: label, then where it goes (no arrow ends the dialogue)
     if: TrustAtLeast $with 20         a condition for offering it
     do: GrantSkillPoint $with         an effect of taking it
-    wit: 1                            Wanderer talks only
 ```
 
 Indentation is two spaces; `#` starts a comment line. A condition or effect is `Type [Id] [Other] [Amount] [role=Role]`:
@@ -101,7 +100,7 @@ the first word is `Id`, a second is `Other` (the pair's second hero for `AddCohe
 is `Amount`. The words are the game's (`DialogueRunner`, `ContentModels`; BIBLE 27.1). A node's text and a choice's label
 go to Prose, never to `dialogues.json`.
 
-Trigger kinds: `ThemeStart`, `StageCleared`, `Talk`, `Recruit`, `LevelReached`, `StageStart`, `Wanderer`, and the bond
+Trigger kinds: `ThemeStart`, `StageCleared`, `Talk`, `Recruit`, `LevelReached`, `StageStart`, and the bond
 and roster kinds `Trust` (`Id` hero, tier in `level=`, GG-T1298), `Cohesion` (`Id` and `Other`, tier in `level=`,
 GG-T1298), `Founding` (no `Id`), `Joined` (`Id` a hero class or faction, or none; binds `$hero`, GG-T1593) and
 `Prologue` (`Id` a prologue onboarding step from `DialogueDef.PrologueSteps`, a drill's number in `level=`, GG-T2066;
@@ -159,9 +158,8 @@ back onto its own records. Triggers, conditions, effects, speaker classes and po
 Speakers are `$placeholders` (`$hero`, `$with`, `$lead`, `$recruit`) or entity ids (`class-<id>`, `character-<npc>`).
 Choice **tags** carry the meaning the game's logic keys on:
 
-- `right-answer`: a wanderer reply that wins its exchange in the game of wits (`Wit` +1, `Wanderers.RightAnswers`,
-  GG-T387), or the Advice-quiz answer that grants a skill
-  point.
+- `right-answer`: the Advice-quiz answer that grants a skill point (the game of wits and its wanderer talks are gone,
+  GG-T2750).
 - `conditional`: a choice the game shows only when its Conditions hold.
 
 ## Entities
@@ -276,7 +274,7 @@ Every build ships the latest **published** Prose text.
 4. **Validation** (`ContentLoader.Validate`, via the join): every key resolves; no orphan text; no story text in gameplay
    JSON (a field put back is reported and Prose's text wins); conversation shape agrees (nodes, choice count, each
    choice's `next`); the `right-answer` tag sits exactly on the answers the game rewards (`ProseText.RewardsRightAnswer`:
-   a wanderer reply with `Wit` +1, which is `Wanderers.RightAnswers`, or a choice that grants a skill point).
+   a choice that grants a skill point).
    *(Tests: `TextSourcingTests` (C#) and `TextSourcingTests` in `tools/test_prose_apply.py`; written, run when the owner
    asks.)*
 5. **New content gets a key, its words go to Prose.** A new record's key exists as soon as the record does; until its

@@ -126,10 +126,10 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void Right_answer_tags_match_the_wanderer_and_quiz_logic()
+        public void Right_answer_tags_match_the_quiz_logic()
         {
             var texts = (JObject)JObject.Parse(Read("Text/conversations"))["texts"];
-            int wanderers = 0, quizzes = 0;
+            int quizzes = 0;
             foreach (var d in Real.DialogueOrder)
             {
                 var t = texts["dialogue:" + d.Id] as JObject;
@@ -143,17 +143,10 @@ namespace Convergence.Tests
                     var rewarded = n.Choices.Select((c, i) => (c, i)).Where(x => ProseText.RewardsRightAnswer(x.c)).Select(x => x.i).ToList();
                     Assert.That(Tagged(n), Is.EqualTo(rewarded), $"{d.Id} node {n.Id}: right-answer tags");
                 }
-                if (d.Trigger.Kind == DialogueTriggerKind.Wanderer)
-                {
-                    wanderers++;
-                    var asks = d.Nodes.Where(n => n.Choices.Count > 0).ToList();
-                    Assert.That(asks.SelectMany(Tagged).ToList(), Is.EqualTo(Wanderers.RightAnswers(d)), $"{d.Id}: the tags mark Wanderers.RightAnswers (GG-T387)");
-                }
                 if (d.AllEffects().Any(e => e.Type == DialogueEffectType.GrantSkillPoint)
                     && d.Nodes.Any(n => n.Choices.Any(c => c.Effects.Any(e => e.Type == DialogueEffectType.GrantSkillPoint))))
                     quizzes++;
             }
-            Assert.That(wanderers, Is.GreaterThan(0), "wanderer talks are checked");
             Assert.That(quizzes, Is.GreaterThan(0), "Advice quizzes are checked");
         }
 
@@ -228,7 +221,7 @@ namespace Convergence.Tests
         [Test]
         public void An_orphan_text_and_a_moved_right_answer_are_reported()
         {
-            var wanderer = Real.DialogueOrder.First(d => d.Trigger.Kind == DialogueTriggerKind.Wanderer);
+            var quiz = Real.DialogueOrder.First(d => d.Nodes.Any(n => n.Choices.Any(ProseText.RewardsRightAnswer)));
             var db = ContentLoader.Load(name =>
             {
                 var raw = Read(name);
@@ -243,7 +236,7 @@ namespace Convergence.Tests
                 if (name == "Text/conversations")
                 {
                     var doc = JObject.Parse(raw);
-                    foreach (var n in (JArray)doc["texts"]["dialogue:" + wanderer.Id]["payload"]["nodes"])
+                    foreach (var n in (JArray)doc["texts"]["dialogue:" + quiz.Id]["payload"]["nodes"])
                         foreach (var c in (n["choices"] as JArray) ?? new JArray()) ((JObject)c).Remove("tags");
                     return doc.ToString();
                 }
@@ -251,7 +244,7 @@ namespace Convergence.Tests
             });
             var p = ContentLoader.Validate(db);
             Assert.That(p, Has.Some.Contains("class:no_such_class").And.Some.Contains("orphan"));
-            Assert.That(p, Has.Some.Contains("dialogue:" + wanderer.Id).And.Some.Contains("right-answer"));
+            Assert.That(p, Has.Some.Contains("dialogue:" + quiz.Id).And.Some.Contains("right-answer"));
         }
 
         [Test]

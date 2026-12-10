@@ -18,13 +18,6 @@ namespace Convergence.Core.Content
     /// LevelReached (GG-T231) fires once any roster hero is at <see cref="DialogueTrigger.Level"/> or above — on the way back
     /// to Camp after the battle that did it, or at the next launch. StageStart (GG-T231) fires on launching the stage
     /// <see cref="DialogueTrigger.Id"/> (a boss's introduction).
-    /// Wanderer (GG-T342; replaces the GG-T236 Rescue scene) is the talk with a wanderer standing at a victory, played from
-    /// the results screen: "$hero" is the wanderer, "$with" the party member the player chose to talk, and
-    /// <see cref="DialogueTrigger.Id"/> is the wanderer's hero class, a factions.json faction id, or null (the generic one).
-    /// GG-T387 (the owner's "game of wits"): it is a contest of <see cref="DialogueDef.WitsExchanges"/> exchanges, each a
-    /// question from the wanderer with three replies for the companion, one per <see cref="DialogueChoice.Wit"/> (+1 wins
-    /// the point, 0 is neutral, -1 loses it); a later node goes on to <see cref="DialogueDef.OutcomeNext"/>, where the meta
-    /// layer's rule (the standing) picks <see cref="DialogueDef.JoinNode"/> or <see cref="DialogueDef.PartNode"/>.
     /// Trust and Cohesion (GG-T1298, §27.1) are bond scenes in Camp's Talk row: Trust is the hero
     /// <see cref="DialogueTrigger.Id"/>'s, offered while they're in the party and open once their Trust tier reaches
     /// <see cref="DialogueTrigger.Level"/>; Cohesion is the pair Id + <see cref="DialogueTrigger.Other"/>, offered while both
@@ -33,7 +26,7 @@ namespace Convergence.Core.Content
     /// Founding (GG-T1318) plays once, after the opening crawl, with the starting party ("$party:N"); no Id.
     /// Joined (GG-T1318) is a hero's first talk at Camp after joining by a non-story route (a hero not in
     /// SaveData.MetHeroes): "$hero" is the joined hero, and <see cref="DialogueTrigger.Id"/> is their hero class, a
-    /// factions.json faction id, or null (the generic one), picked like a Wanderer talk.
+    /// factions.json faction id, or null (the generic one): the hero's own, else their faction's, else the generic one.
     /// Prologue (GG-T2066, docs/STORY_SLICE.md) plays on a prologue onboarding step: <see cref="DialogueTrigger.Id"/> is one of
     /// <see cref="DialogueDef.PrologueSteps"/>, and a Drill step names its drill (1-3) in <see cref="DialogueTrigger.Level"/>.
     /// A step may have several (its conversation and its barks), played in file order.
@@ -41,7 +34,7 @@ namespace Convergence.Core.Content
     /// on the <see cref="DialogueTrigger.Region"/> map (a region the hero's faction roams) while <see cref="DialogueTrigger.Id"/>,
     /// the hero class, is not owned; "$hero" is that hero. It offers (StartQuest) the first quest of a chain that ends in
     /// RewardHero = the hero, and stays at the node until that quest is taken.</summary>
-    public enum DialogueTriggerKind { ThemeStart, StageCleared, Talk, Recruit, LevelReached, StageStart, Wanderer, Trust, Cohesion, Founding, Joined, Prologue, Meeting }
+    public enum DialogueTriggerKind { ThemeStart, StageCleared, Talk, Recruit, LevelReached, StageStart, Trust, Cohesion, Founding, Joined, Prologue, Meeting }
 
     public sealed class DialogueTrigger
     {
@@ -126,9 +119,6 @@ namespace Convergence.Core.Content
     public sealed class DialogueChoice
     {
         public string Label;
-        /// <summary>Wanderer talks only (GG-T387, the game of wits): what this reply does to the standing: +1 wins the
-        /// point, 0 is neutral, -1 loses it. Every exchange offers one of each. 0 everywhere else.</summary>
-        public int Wit;
         /// <summary>Node id to go to; null ends the dialogue.</summary>
         public string Next;
         /// <summary>All must hold for the choice to be offered.</summary>
@@ -165,12 +155,6 @@ namespace Convergence.Core.Content
         public static readonly string[] PrologueSteps = { "Wake", "Drill", "Crawl", "Travel", "Tithe", "Bridge", "Camp", "Rematch", "Glint", "Waystone" };
         /// <summary>GG-T2066: the prologue's tutorial drills, the Level a Prologue Drill dialogue may name.</summary>
         public const int PrologueDrills = 3;
-
-        /// <summary>Wanderer talks (GG-T342): the two endings the <see cref="OutcomeNext"/> marker resolves to.</summary>
-        public const string JoinNode = "join", PartNode = "part", OutcomeNext = "$outcome";
-        /// <summary>Wanderer talks (GG-T387): the exchanges in the game of wits (questions, each with a win, a neutral and
-        /// a losing reply).</summary>
-        public const int WitsExchanges = 3;
 
         public string Id;
         /// <summary>Talk row label (Talk dialogues); also a debugging name.</summary>
