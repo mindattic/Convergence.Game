@@ -18,7 +18,7 @@ The theme is **Manapunk** (§11.5): smoked-glass panes, pewter rails, one mana-b
 | R2 | **Sub-pages keep Back top-left** and have no hamburger. Home (the house) sits after Back only when the page is more than one page above the hub. | §9.0 (GG-T1904), §11.3 (GG-T1335) | `Ui.Header(title, onBack, …, onHome)` |
 | R3 | **Select, then confirm, shown pressed in.** A first tap selects (`ui.select`); a tap on the selected thing runs it (`ui.confirm`). The selected state is a darker inset well, a bright 3-px frame with a dark top edge and a 3-px sink at 98.5 %, never colour alone. Nothing starts selected on touch. | §11.5 (GG-T1923, GG-T1942) | `Ui.MenuRow`, `Ui.ConfirmTap`, `Ui.Tappable(…, confirmTap: true)`, `Ui.Button(…, confirmTap: true)`; `.menu-row--selected`, `.tap--selected` |
 | R4 | **No hand cursor anywhere.** No platform shows a pointing hand in menus; rows, notes and labels sit flush with no gutter for one, and keyboard/gamepad focus shows as the selected row's pressed-in well. | §11.5 (GG-T1923, GG-T2763) | `Ui.MenuRow`, `Ui.SelectFirst`, `Kit.Indent` (8 px) |
-| R5 | **No truncation.** Text shrinks to fit (down to the 30-px floor), then wraps, hyphenating cleanly, or for a single line becomes a marquee. No ellipsis except under Reduce Motion, no clipped glyph, no word broken by hand. | §26.6 (GG-T305, GG-T711) | `TextFit`, `Marquee`, `LineBreaker` (automatic on every label) |
+| R5 | **No truncation; single-line text never wraps or cuts, it marquees.** Text shrinks to fit (down to the 30-px floor); then a paragraph wraps, hyphenating cleanly, and a single line (`white-space: nowrap`) becomes a marquee: scroll to the last letter, hold 1 s, blink 3 times, snap back to the left (GG-T2805). No ellipsis ever (Reduce Motion holds the line still, left-aligned), no clipped glyph, no word broken by hand. `white-space: normal` is only for long-form text on the `MarqueeSourceScanTests` allowlist. | §26.6 (GG-T305, GG-T711, GG-T2805) | `TextFit`, `Marquee`, `LineBreaker` (automatic on every label); `MarqueeSourceScanTests` (GG-T2814) |
 | R6 | **Every arrow is a filled, outlined shape**: a Bezier curve or an orthogonal path (right angles, rounded corners), with the head part of the same outline. No stroked lines, no double strokes, no font arrows. | §11.6 (GG-T735 to GG-T737), §9.0 (GG-T2118) | `Shapes.Arrow`, `Shapes.BezierArrow`, `Shapes.OrthoArrow`, `Shapes.OrthoPathArrow`, `Shapes.DashedArrow` |
 | R7 | **Touch targets are at least 132 × 132 design px** (44 pt on the reference phone), and at least 48 dp on Android and 44 pt on iOS on every screen (GG-T2144: `TapTarget` grows them on narrow logical widths), with at least 24 px between neighbours. | POLISH POL-C2, POL-C3; §26.7 | `Size.Target`, `TapTarget`, `--size-target`, `Kit.Row`, `Space.TargetHalfGap` |
 | R8 | **30-px text floor.** No text is drawn below 30 design px, and the live floor rises further on small or low-dpi screens (12 screen px or 9 dp). All GUI text is one size, `TypeScale.Base` (40 to 56 px). Emphasis is weight and colour, never size. | §26.6 (GG-T770, GG-T1878), POL-A2 | `TypeFloor.ShrinkMin` = 30, `TypeFloor.ShrinkFloor`, `GuiType` |
@@ -109,7 +109,7 @@ Pressing lowers a control by one level: the lip shrinks to 2 px and the face mov
 - **Easing** (`Ease`): Out, InOut, Back (overshoot on release), Snap (fast settle), Arc (0 to 1 to 0). No linear UI motion (POL-E2).
 - **Press**: sink in 0.06 s ease-out, release in 0.14 s ease-out-back (`.pressable`). The first visible response lands inside 100 ms (POL-D3).
 - **Screen change**: a 0.2 s fade through black (`Timing.ScreenFade`, `ScreenRouter`).
-- **Reduce Motion** removes shakes, the thumbnail wobble (`ThumbWobble`) and the marquee scroll (an ellipsis instead). Never more than 3 flashes a second (POL-E7).
+- **Reduce Motion** removes shakes, the thumbnail wobble (`ThumbWobble`) and the marquee scroll (the line holds still, left-aligned; never an ellipsis, never a wrap, GG-T2805). Never more than 3 flashes a second (POL-E7).
 
 ## 3. Components and their states
 
@@ -157,7 +157,7 @@ Every tappable goes through `Ui.Pressable`, which sinks it and plays the `ui.pre
 | Gauge | `Ui.Gauge`, `Ui.SetGauge` | `.gauge` | n/a | a glass tube in a pewter sleeve; never colour alone |
 | Thumbnail | `Ui.Thumb(id, parent, size, thumbOnly)`, `Ui.PortraitThumb` | `.thumb` | a tap opens `ArtPreview` | the baked 320-px thumb up to 200 px; full art only on tap (R9) |
 | Role badge | `Ui.RoleBadge` | `.role-badge` | n/a | role-colour rim plus a letter, never colour alone |
-| Marquee | `Ui.Marquee` (automatic through `TextFit`) | `.marquee` | n/a | the one-line overflow fallback (R5) |
+| Marquee | `Ui.Marquee` (automatic through `TextFit`) | `.marquee` | n/a | every one-line (`nowrap`) text that overflows after shrinking: 90 px/s scroll, 1 s hold, 3 blinks, snap left; held still under Reduce Motion (R5, GG-T2805) |
 | Vendor menu (proposed, §3.1) | GG-T2222 builds it | GG-T2222 names them | **yes**, every row | a keeper's full portrait behind a speech window and at most five menu rows: Buy, Sell, services, Talk, Exit |
 | Dialogue tile (proposed, §3.2) | `Ui.Thumb(id, box, Ui.ThumbMaxSize)` in `DialogueScreen` (GG-T2230) | `.thumb`, `dlg-tile` | no (a tap opens `ArtPreview`) | the talker's 200-px thumbnail inside the dialogue box on their side; the Commander never has one |
 
@@ -297,6 +297,7 @@ Per device shape, from `tools/devices.json` (the representative device of each s
 | Select on the first tap and run on the second; show the selection pressed in | Run an action on the first tap of a list row; mark the selection by colour or glow alone | R3 |
 | Lead each row with its kind icon at the left edge | Leave a cursor gutter on a phone, or show the pointing hand | R4 |
 | Let text shrink, then wrap, then marquee | Cut text with an ellipsis, clip a value at the edge, or break a word by hand | R5 |
+| Keep a one-liner `white-space: nowrap` so it marquees; allowlist a paragraph's `white-space: normal` in `MarqueeSourceScanTests` with its reason | Set `text-overflow: ellipsis`, `-unity-text-overflow-position` or `TextOverflow.Ellipsis`, or wrap a name, label or value with `WhiteSpace.Normal` | R5 (GG-T2814) |
 | Draw arrows with `Shapes`: filled, outlined, Bezier or orthogonal | Stroke a line twice, use a font arrow, or draw a bare stroked line | R6 |
 | Make every tappable 132 × 132 with 24 px between | Ship a 20-px talent node or a text link as a tap target | R7 |
 | Use `TypeScale.Base` and change weight or colour for emphasis | Use a smaller size for meta, or anything under 30 px | R8 |
