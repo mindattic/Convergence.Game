@@ -80,9 +80,11 @@ namespace Convergence.App.Automation
                     screen = colon < 0 ? new WorldMapScreen(rest) : new WorldMapScreen(rest.Substring(0, colon), rest.Substring(colon + 1));
                     break;
                 }
-                // GG-T2719: a region's entry list, the next region's or "region:<theme>" (scenario screen:region:greenvalley).
-                case "region": screen = RegionScreen.NextRegion(app.Content, app.Save) is ThemeDef next ? new RegionScreen(next.Id) : null; break;
-                case string rg when rg != null && rg.StartsWith("region:", StringComparison.Ordinal): screen = new RegionScreen(rg.Substring(7)); break;
+                // GG-T2719: a region's page, the next region's or "region:<theme>" (scenario screen:region:greenvalley).
+                // GG-T2843: that is the road (RegionTravelScreen); "regionlist:<theme>" keeps the old entry list (RegionScreen).
+                case "region": screen = RegionScreen.NextRegion(app.Content, app.Save) is ThemeDef next ? new RegionTravelScreen(next.Id) : null; break;
+                case string rg when rg != null && rg.StartsWith("region:", StringComparison.Ordinal): screen = new RegionTravelScreen(rg.Substring(7)); break;
+                case string rl when rl != null && rl.StartsWith("regionlist:", StringComparison.Ordinal): screen = new RegionScreen(rl.Substring(11)); break;
                 // GG-T2049: the dev-only kit gallery; a release player reaches it only after unlocking Settings > Developer.
                 case "components": if (DevGoto) screen = new ComponentGalleryScreen(); break;
                 case "drill-picker": screen = new DrillPickerScreen(); break; // GG-T2152: Settings > Play a drill

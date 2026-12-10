@@ -108,8 +108,8 @@ namespace Convergence.App
         }
 
         /// <summary>GG-T2626: for an item some campaign stage's foes drop (<see cref="RequestCatalog.Drops"/>), "Where to
-        /// farm" lists the cleared stages that drop it in campaign order, each a row opening its region list at that entry
-        /// (<see cref="RegionScreen"/> focusAt); none cleared yet reads "Not found yet". An item no stage drops shows nothing.</summary>
+        /// farm" lists the cleared stages that drop it in campaign order, each a row opening its region's road at that stage
+        /// (<see cref="RegionTravelScreen"/> at the stage's bar, GG-T2843); none cleared yet reads "Not found yet". An item no stage drops shows nothing.</summary>
         public static void WhereToFarm(VisualElement w, ItemDef i, ContentDb c)
         {
             var app = GameApp.I;
@@ -135,13 +135,15 @@ namespace Convergence.App
             foreach (var (region, at, st, name) in spots)
             {
                 string rid = region.Id;
-                int focus = at;
+                string focus = Progression.EntryKey(region.Entries[at]);
                 var row = Ui.MenuRow(name, region.Name, () =>
                 {
                     InspectCard.Hide();
-                    // From a region list's own drop icon the list re-opens at the entry instead of stacking a second one.
-                    if (app.Router.Stack.FirstOrDefault() is RegionScreen) app.Router.Replace(new RegionScreen(rid, focus));
-                    else app.Router.Push(new RegionScreen(rid, focus));
+                    // From a region page's own drop icon the road re-opens at the entry instead of stacking a second one
+                    // (GG-T2843: the road, RegionTravelScreen, scrolled to the stage's bar).
+                    var top = app.Router.Stack.FirstOrDefault();
+                    if (top is RegionScreen || top is RegionTravelScreen) app.Router.Replace(new RegionTravelScreen(rid, focus));
+                    else app.Router.Push(new RegionTravelScreen(rid, focus));
                 }, w);
                 row.name = "farm-" + st.Id;
                 row.AddToClassList("menu-row--compact");

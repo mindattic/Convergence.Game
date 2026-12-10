@@ -22,7 +22,9 @@ namespace Convergence.App
         /// the region's frontier.</param>
         public RegionScreen(string regionId, int? focusAt = null) { this.regionId = regionId; this.focusAt = focusAt; }
 
-        public override string Id => "region";
+        /// <summary>GG-T2843: "region" is the road (<see cref="RegionTravelScreen"/>) now; this list is "region-list"
+        /// (StartScreens "regionlist:&lt;id&gt;").</summary>
+        public override string Id => "region-list";
         protected override string Title => Region?.Name ?? "Journey";
         protected override string Backdrop => Region?.Id ?? HubScreen.ThemeFor(C, S);
 
@@ -364,12 +366,16 @@ namespace Convergence.App
         /// <summary>After a camp or settlement rest: a refusal toasts why; a rest saves, says so and opens the caravan hub
         /// for that visit (GG-T2618, §34.3.1: the caravan is reached from the list at a camp or settlement). The hub's
         /// Break camp brings the list back. <paramref name="rid"/> and <paramref name="focus"/> are kept for callers.</summary>
-        private void Rested(Result r, string rid, int focus)
+        private void Rested(Result r, string rid, int focus) => Rested(r, () => new RegionScreen(rid, focus));
+
+        /// <summary>GG-T2843: <see cref="Rested(Result, string, int)"/> for any page (the road's settlement bar too):
+        /// <paramref name="back"/> is what replaces it when there is no hub to go home to.</summary>
+        internal static void Rested(Result r, System.Func<GameScreen> back)
         {
             if (!r.Ok) { App.Toast(r.Message ?? "Can't rest here"); App.Audio.Sfx("ui.error"); return; }
             App.Persist();
             App.Toast(r.Message ?? "The party is fully rested");
-            if (!App.Router.Home()) App.Router.Replace(new RegionScreen(rid, focus));
+            if (!App.Router.Home()) App.Router.Replace(back());
         }
 
         /// <summary>A tap-tip from a term defined in code (no glossary entry yet).</summary>
@@ -397,7 +403,7 @@ namespace Convergence.App
                 if (mark != null) app.Save.SeenCrawls.Add(mark);
                 Progression.MarkSeen(app.Content, app.Save, rid, index);
                 app.Persist();
-                return new RegionScreen(rid, index + 1);
+                return new RegionScreen(rid, index + 1); // GG-T2843: still the list, also from the road's story dots; GG-T2821 returns to the road
             }
             switch (e.Kind)
             {

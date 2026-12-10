@@ -1,5 +1,5 @@
 {
-  "target": "screen:region:greenvalley",
+  "target": "screen:regionlist:greenvalley",
   "progress": 2,
   "open": "camp"
 }

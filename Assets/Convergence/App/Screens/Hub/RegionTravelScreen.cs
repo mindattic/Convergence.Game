@@ -14,7 +14,9 @@ namespace Convergence.App
     /// leaving it while the party has reached it. A dot is a small circle bent left or right of centre by
     /// <see cref="RoadDot.Bend"/>: visited dots in the accent colour, the party's spot pinned and scrolled to the middle.
     /// Every bar, dot, icon and badge explains itself on tap or long-press. Tapping a bar or dot names it for now (the real
-    /// sheet is GG-T2821); routing to this page is GG-T2843. Back goes to the region before this one, when there is one.
+    /// sheet is GG-T2821), except a revealed, reached bar (GG-T2843): a battle opens <see cref="StageConfirmScreen"/>, a
+    /// settlement arrives or rests as <see cref="RegionScreen"/>'s row did; a revealed story dot plays its beat
+    /// (<see cref="RegionScreen.BeatPlay"/>). Back goes to the region before this one, when there is one.
     /// </summary>
     public sealed class RegionTravelScreen : HubPage
     {
@@ -24,11 +26,25 @@ namespace Convergence.App
         /// <param name="focusKey">A position id (dot id or major key) to open scrolled to; null opens on the party's spot.</param>
         public RegionTravelScreen(string regionId, string focusKey = null) { this.regionId = regionId; this.focusKey = focusKey; }
 
-        public override string Id => "region-travel";
+        /// <summary>GG-T2843: the Journey tab's page, so "region" (harness, scenarios, tap-tip audit) names it; the old
+        /// list is "region-list".</summary>
+        public override string Id => "region";
         protected override string Title => Region?.Name ?? "Journey";
         protected override string Backdrop => Region?.Id ?? HubScreen.ThemeFor(C, S);
 
         private ThemeDef Region => Progression.Region(C, regionId);
+
+        /// <summary>GG-T2843: where a battle's results return to: its region's road scrolled to the stage's bar. Null when no
+        /// region lists the stage. <paramref name="advance"/> (a win) is kept for the callers of <see cref="RegionScreen.After"/>:
+        /// the road itself shows the way on past a won bar.</summary>
+        public static System.Func<GameScreen> After(ContentDb c, string stageId, bool advance)
+        {
+            var region = stageId == null ? null : c?.ThemeOf(stageId);
+            var e = region?.Entries.FirstOrDefault(x => x != null && x.Kind == EntryKind.Stage && x.Id == stageId);
+            if (e == null) return null;
+            string rid = region.Id, key = Progression.EntryKey(e);
+            return () => new RegionTravelScreen(rid, key);
+        }
 
         /// <summary>Share of the dot row's width a full bend moves a dot off centre (each side).</summary>
         private const float BendPct = 35f;
@@ -135,7 +151,7 @@ namespace Convergence.App
         {
             bool revealed = RegionRoad.MajorRevealed(index, progress);
             string name = revealed ? MajorName(m) : RegionRoad.HiddenMajorLabel;
-            var bar = new Button(() => App.Toast(revealed ? name : "Something lies ahead")) { text = "", name = "travel-major-" + m.Key };
+            var bar = new Button(BarTap(m, revealed && index <= progress) ?? (() => App.Toast(revealed ? name : "Something lies ahead"))) { text = "", name = "travel-major-" + m.Key };
             bar.AddToClassList("travel-bar");
             if (string.Equals(st.At, m.Key, System.StringComparison.OrdinalIgnoreCase)) bar.AddToClassList("travel-bar--current");
             bar.style.minHeight = Kit.Row;
@@ -162,6 +178,35 @@ namespace Convergence.App
             return bar;
         }
 
+        /// <summary>GG-T2843: a reached bar's action, as <see cref="RegionScreen"/>'s rows: a battle to its confirm page, a
+        /// settlement arrived at the first time (<see cref="Checkpoints.Arrive"/>), rested at after (<see cref="Checkpoints.Rest"/>).
+        /// Null (the placeholder toast) otherwise.</summary>
+        private System.Action BarTap(RoadMajor m, bool reached)
+        {
+            var region = Region;
+            var e = m.Entry;
+            if (!reached || region == null || e == null) return null;
+            string rid = region.Id, key = m.Key;
+            if (m.Kind == RoadNodeKind.Battle)
+                return C.TryStage(e.Id) is StageDef st ? () => App.Router.Push(new StageConfirmScreen(st.Id)) : (System.Action)null;
+            if (m.Kind != RoadNodeKind.Settlement) return null;
+            int index = region.Entries.IndexOf(e);
+            if (index < 0) return null;
+            return () => RegionScreen.Rested(Progression.IsSeen(S, e) ? Checkpoints.Rest(C, S, rid, e) : Checkpoints.Arrive(C, S, rid, index),
+                () => new RegionTravelScreen(rid, key));
+        }
+
+        /// <summary>GG-T2843: a revealed story dot plays its beat (<see cref="RegionScreen.BeatPlay"/>; its end still lands on
+        /// the region list until GG-T2821). Null (the placeholder toast) for any other dot.</summary>
+        private System.Action DotTap(RoadDot d, bool revealed)
+        {
+            var region = Region;
+            if (!revealed || d.Kind != RoadDotKind.Story || d.Entry == null || region == null) return null;
+            int index = region.Entries.IndexOf(d.Entry);
+            if (index < 0) return null;
+            return RegionScreen.BeatPlay(C, region, index, Progression.IsSeen(S, d.Entry), screen => App.Router.Replace(screen));
+        }
+
         private void DrawChain(RegionRoad model, RoadChain chain, RoadSave st, int atPos, VisualElement parent, Dictionary<string, VisualElement> byKey)
         {
             if (chain == null || chain.Dots.Count == 0) return;
@@ -182,7 +227,7 @@ namespace Convergence.App
             bool revealed = RegionRoad.Revealed(d.Index, partyIndex, visited);
             float tap = Kit.Row / 2f;
 
-            var dot = new Button(() => App.Toast(revealed ? DotName(d) : "An unexplored spot")) { text = "", name = "travel-dot-" + d.Id };
+            var dot = new Button(DotTap(d, revealed) ?? (() => App.Toast(revealed ? DotName(d) : "An unexplored spot"))) { text = "", name = "travel-dot-" + d.Id };
             dot.AddToClassList("travel-dot");
             dot.style.width = dot.style.height = tap;
             dot.style.left = Length.Percent(50f + d.Bend * BendPct);

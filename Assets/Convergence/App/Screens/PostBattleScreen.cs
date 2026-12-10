@@ -189,7 +189,7 @@ namespace Convergence.App
             // its end lands on the region list scrolled past it; else it fights the next stage as above.
             var nextBeat = !ending && report.Victory ? RegionScreen.NextBeat(c, App.Save, stageId) : null;
             string nextId = !ending && report.Victory && nextBeat == null ? RegionScreen.NextStageEntry(c, App.Save, stageId) ?? NextBattle(c, stageId) : null;
-            var home = RegionScreen.After(c, stageId, report.Victory);
+            var home = RegionTravelScreen.After(c, stageId, report.Victory); // GG-T2843: the road, at the stage's bar
             bool toCamp = onRoad && !ending;
             bool canRetry = !report.Victory && c.TryStage(stageId) != null; // a pruned generated stage can't be retried
             onContinue = () =>
@@ -400,7 +400,7 @@ namespace Convergence.App
             TurnsRow(list);
 
             Ui.El("grow", col);
-            onContinue = () => StoryBeats.AfterResults(true, stageId, RegionScreen.After(c, stageId, true)); // GG-T2610
+            onContinue = () => StoryBeats.AfterResults(true, stageId, RegionTravelScreen.After(c, stageId, true)); // GG-T2610, GG-T2843
             FooterButton("Continue", RowKind.Enter, () => { if (continued) return; continued = true; onContinue(); }, true, Ui.Footer(col, "results-footer")).name = "continue";
             Ui.El("", col).style.height = Kit.Gap;
             if (TestMode.Active) root.schedule.Execute(() => TestMode.AfterBattle(report, stageId)).ExecuteLater(1500);
