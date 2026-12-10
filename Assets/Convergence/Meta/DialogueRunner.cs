@@ -510,9 +510,14 @@ namespace Convergence.Meta
         private static DialogueDef NextBeat(ContentDb c, SaveData s, string stageId)
         {
             var theme = c.ThemeOf(stageId);
+            var listed = ListedBeats(c);
+            int stageAt = theme == null ? -1 : theme.Entries.FindIndex(e => e != null && e.Kind == EntryKind.Stage && string.Equals(e.Id, stageId, StringComparison.OrdinalIgnoreCase));
             foreach (var d in c.DialogueOrder)
             {
                 if (d.Trigger == null || s.SeenDialogues.Contains(d.Id) || !All(c, s, d.Conditions) || !CanBind(s, d)) continue;
+                // GG-T2609: a beat a region lists as its own entry plays from that row; a launch plays it only on the way,
+                // when its entry stands above the launched stage's in the same region, so it never fires out of order or twice.
+                if (d.Id != null && listed.TryGetValue(d.Id, out var at) && !(at.region == theme && stageAt >= 0 && at.index < stageAt)) continue;
                 bool fires = d.Trigger.Kind == DialogueTriggerKind.ThemeStart && theme != null && string.Equals(d.Trigger.Id, theme.Id, StringComparison.OrdinalIgnoreCase)
                     || d.Trigger.Kind == DialogueTriggerKind.StageCleared && s.ClearedStages.Contains(d.Trigger.Id)
                     || d.Trigger.Kind == DialogueTriggerKind.LevelReached && LevelReached(s, d.Trigger.Level)
@@ -520,6 +525,21 @@ namespace Convergence.Meta
                 if (fires) return d;
             }
             return null;
+        }
+
+        /// <summary>GG-T2609: every dialogue a region lists as a Dialogue entry, with that region and the entry's index.</summary>
+        private static Dictionary<string, (ThemeDef region, int index)> ListedBeats(ContentDb c)
+        {
+            var map = new Dictionary<string, (ThemeDef, int)>(StringComparer.OrdinalIgnoreCase);
+            var themes = c?.Campaign?.Themes;
+            if (themes == null) return map;
+            foreach (var t in themes)
+            {
+                if (t == null) continue;
+                for (int i = 0; i < t.Entries.Count; i++)
+                    if (t.Entries[i] is EntryDef e && e.Kind == EntryKind.Dialogue && e.Id != null && !map.ContainsKey(e.Id)) map[e.Id] = (t, i);
+            }
+            return map;
         }
 
         /// <summary>True once any roster hero is at <paramref name="level"/> or above (GG-T231).</summary>

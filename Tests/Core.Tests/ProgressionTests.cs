@@ -52,6 +52,28 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void The_entry_after_a_beat_stays_locked_until_the_beat_is_seen()
+        {
+            // GG-T2609: a beat row played to its end (RegionScreen's MarkSeen) is what unlocks the entry below it.
+            var c = Real;
+            var s = Progression.NewGame(c, "Unlock");
+            var r = c.Campaign.Themes.First(t => t.Entries.Count > 1 && t.Entries.Take(t.Entries.Count - 1).Any(Progression.IsBeat));
+            int beat = 0;
+            for (; beat < r.Entries.Count - 1; beat++)
+            {
+                var e = r.Entries[beat];
+                if (Progression.IsBeat(e) && !Progression.IsSeen(s, e)) break;
+                if (e.Kind == EntryKind.Stage) Win(c, s, r, beat);
+            }
+            Assume.That(beat, Is.LessThan(r.Entries.Count - 1), "an unseen beat with an entry below it");
+            Assert.That(Progression.IsEntryOpen(c, s, r, beat), Is.True, "the beat's row is open");
+            Assert.That(Progression.IsEntryOpen(c, s, r, beat + 1), Is.False, "the entry below an unseen beat is locked");
+            Progression.MarkSeen(c, s, r.Id, beat);
+            Assert.That(Progression.IsSeen(s, r.Entries[beat]), Is.True);
+            Assert.That(Progression.IsEntryOpen(c, s, r, beat + 1), Is.True, "seeing the beat unlocks the next entry");
+        }
+
+        [Test]
         public void The_next_region_opens_when_the_last_entry_is_cleared()
         {
             var c = Real;

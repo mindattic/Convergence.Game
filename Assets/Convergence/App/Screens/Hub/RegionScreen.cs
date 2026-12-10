@@ -17,7 +17,10 @@ namespace Convergence.App
     public sealed class RegionScreen : HubPage
     {
         private readonly string regionId;
-        public RegionScreen(string regionId) { this.regionId = regionId; }
+        private readonly int? focusAt;
+        /// <param name="focusAt">GG-T2609: the entry to open scrolled to (the one after a beat just played); null opens at
+        /// the region's frontier.</param>
+        public RegionScreen(string regionId, int? focusAt = null) { this.regionId = regionId; this.focusAt = focusAt; }
 
         public override string Id => "region";
         protected override string Title => Region?.Name ?? "Journey";
@@ -52,6 +55,7 @@ namespace Convergence.App
             var stages = C.CampaignStages();
             bool open = Progression.IsRegionOpen(C, S, region);
             int frontier = open ? Progression.Frontier(C, S, region) : -1;
+            int start = focusAt ?? frontier;
             VisualElement focus = null;
             int lockedStages = 0, lockedBeats = 0;
             for (int i = 0; i < region.Entries.Count; i++)
@@ -65,7 +69,7 @@ namespace Convergence.App
                     continue;
                 }
                 var row = e.Kind == EntryKind.Stage ? StageRow(region, e, stages, list) : BeatRow(region, i, list);
-                if (row != null && focus == null && i >= frontier) focus = row;
+                if (row != null && focus == null && i >= start) focus = row;
             }
             if (lockedStages + lockedBeats > 0)
             {
@@ -77,7 +81,7 @@ namespace Convergence.App
             foreach (var r in list.Children())
                 if (r.ClassListContains("menu-row")) r.style.flexGrow = 0f;
             Ui.SelectFirst(list);
-            // Opens scrolled to the frontier entry: the next thing to play.
+            // Opens scrolled to the frontier entry (or, back from a beat, the entry after it): the next thing to play.
             if (focus != null)
             {
                 Ui.Select(focus);
@@ -129,7 +133,7 @@ namespace Convergence.App
         /// <summary>GG-T2718: an open beat row plays (or replays) its beat in this page's place: a Dialogue entry its
         /// conversation (its own crawl first, <see cref="StoryBeats.Play"/>), a Crawl entry its chapter or region-entry crawl.
         /// When it ends, <see cref="Progression.MarkSeen"/> records it (opening the entry below) and the region's list
-        /// comes back. A Cutscene (no content yet) or a beat whose content is gone stays inert.</summary>
+        /// comes back scrolled to the entry after it (GG-T2609). A Cutscene (no content yet) or a beat whose content is gone stays inert.</summary>
         private System.Action BeatPlay(ThemeDef region, int index, bool seen)
         {
             var e = region.Entries[index];
@@ -140,7 +144,7 @@ namespace Convergence.App
                 if (mark != null) S.SeenCrawls.Add(mark);
                 Progression.MarkSeen(App.Content, App.Save, rid, index);
                 App.Persist();
-                return new RegionScreen(rid);
+                return new RegionScreen(rid, index + 1);
             }
             switch (e.Kind)
             {
