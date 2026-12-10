@@ -30,23 +30,38 @@ namespace Convergence.App
         /// (<see cref="InspectCard.ShowTerm"/>) and goes no further. Never on hover, and no pointing-hand cursor
         /// (BIBLE R4). Marks the element <see cref="TapTipClass"/>.</summary>
         public static T TapTip<T>(T el, Func<GlossaryEntry> entry, bool? acts = null) where T : VisualElement
+            => entry == null ? el : TapTip(el, body => InspectCard.Term(body, SafeEntry(entry)), acts);
+
+        /// <summary>GG-T2768: the same wrapper for an element whose card is richer than a glossary term (a live status
+        /// effect with its turns left, a battle tray's list): <paramref name="card"/> fills the card's body each time it
+        /// opens and returns false when there is nothing to show. Tap or long-press as for a term (<paramref name="acts"/>).</summary>
+        public static T TapTip<T>(T el, Func<VisualElement, bool> card, bool? acts = null) where T : VisualElement
         {
-            if (el == null || entry == null) return el;
+            if (el == null || card == null) return el;
             el.AddToClassList(TapTipClass);
             if (el.pickingMode == PickingMode.Ignore) el.pickingMode = PickingMode.Position;
             bool holdOnly = acts ?? el is Button;
             if (holdOnly)
             {
-                InspectCard.Attach(el, body => InspectCard.Term(body, SafeEntry(entry)));
+                InspectCard.Attach(el, card);
                 return el;
             }
             el.RegisterCallback<ClickEvent>(ev =>
             {
                 // The tap reads the element; it never also acts on the row or button around it.
                 ev.StopPropagation();
-                InspectCard.ShowTerm(el, SafeEntry(entry));
+                InspectCard.Tap(el, card);
             });
             return el;
+        }
+
+        /// <summary>GG-T2768: <paramref name="e"/> with a live line (the stacks, turns or points it stands at now) under its
+        /// definition, for a <see cref="TapTip{T}(T, Func{GlossaryEntry}, bool?)"/> whose card must show current numbers.
+        /// Null when <paramref name="e"/> is.</summary>
+        public static GlossaryEntry WithLive(GlossaryEntry e, string live)
+        {
+            if (e == null || string.IsNullOrEmpty(live)) return e;
+            return new GlossaryEntry { Id = e.Id, Term = e.Term, Aliases = e.Aliases, LinkKind = e.LinkKind, LinkId = e.LinkId, Text = e.Text + " " + live };
         }
 
         private static GlossaryEntry SafeEntry(Func<GlossaryEntry> entry)

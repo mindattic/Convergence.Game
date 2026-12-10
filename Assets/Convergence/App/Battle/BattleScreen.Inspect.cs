@@ -87,10 +87,12 @@ namespace Convergence.App
             return owner != null && InspectCard.Unit(body, State, owner, Knowledge(owner));
         }
 
-        private void AttachStatusInspect(VisualElement pip, BuffDef d, int remaining)
+        /// <summary>GG-T2768: a status pip in the panel tap-tips its effect (<see cref="Ui.TapTip{T}(T, Func{VisualElement, bool}, bool?)"/>)
+        /// with the turns it has left read when the card opens, not when the panel was drawn.</summary>
+        private void AttachStatusInspect(VisualElement pip, int unitId, BuffDef d, int remaining)
         {
-            pip.pickingMode = PickingMode.Position;
-            InspectCard.Attach(pip, body => InspectCard.Buff(body, d, remaining), tap: true); // GG-T450
+            Ui.TapTip(pip, body => InspectCard.Buff(body, d,
+                State?.UnitById(unitId)?.Buffs.Find(b => b.Def == d)?.Remaining ?? remaining), acts: false);
         }
 
         // ── Holding a unit on the board ─────────────────────────────────────────

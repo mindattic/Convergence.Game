@@ -647,13 +647,13 @@ namespace Convergence.App
             }
             // What the flashing status slot on the tile means, one line per effect.
             var statusTurn = State.TurnEntryOf(u.Id);
-            if (statusTurn != null && statusTurn.StunTicks > 0) StatusRow(col, "stunned", "!", Palette.Gold, "Stunned", "knocked back on the timeline — its turn icon is held");
+            if (statusTurn != null && statusTurn.StunTicks > 0) Ui.TapTip(StatusRow(col, "stunned", "!", Palette.Gold, "Stunned", "knocked back on the timeline — its turn icon is held"), "stun", acts: false); // GG-T2768
             foreach (var b in u.Buffs)
             {
                 var pip = StatusRow(col, b.Def.Id, string.IsNullOrEmpty(b.Def.Letter) ? b.Def.Name.Substring(0, 1) : b.Def.Letter,
                     Art.HexColor(b.Def.Color, b.Def.Kind == BuffKind.Buff ? Palette.Mana : Palette.Vfx.Debuff),
                     b.Def.Name, $"{Ui.BuffEffect(b.Def)} ({b.Remaining} {(b.Def.Unit == Convergence.Core.Content.DurationUnit.Turns ? "turns" : "s")} left)");
-                AttachStatusInspect(pip, b.Def, b.Remaining);
+                AttachStatusInspect(pip, u.Id, b.Def, b.Remaining);
             }
         }
 

@@ -55,6 +55,13 @@ Static totals: 97 constructions, 23 wirings, about 78 gaps.
 
 ### Battle (GG-T2768)
 
+**Done in GG-T2768:** `Ui.TapTip` gains a card overload (`Func<VisualElement, bool>`, for cards richer than a term) and
+`Ui.WithLive` (a term with a live line). The battle panel's status pips now go through it (the buff card, its turns left
+read when it opens), and the Stunned row tips `stun`. Left for the split-off: the HP gauge in the info modal, the order
+pips (needs an order-charges term), the party mana bar (live `mana_bar`), the resting and vanished tray chips, enemy
+intent chips (kept unpickable over the board: the hero's hold card explains them) and BoardView's status pip (the
+unit hold card lists statuses).
+
 | File | Targets | Tips | Gap | What |
 |---|---|---|---|---|
 | Battle/BattleScreen.EnemyIntent.cs | 2 | 0 | 2 | chip 2 (intent, KO odds) |
