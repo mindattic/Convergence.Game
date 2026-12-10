@@ -32,14 +32,18 @@ namespace Convergence.Tests
             {
                 var entries = Checkpoints.Entries(c, s, region);
                 var road = RegionRoad.Build(c, s, region.Id);
-                Assert.That(road.Majors.Select(m => m.Entry), Is.EqualTo(entries), region.Id);
-                Assert.That(road.Chains.Count, Is.EqualTo(System.Math.Max(0, entries.Count - 1)), region.Id);
+                var majors = entries.Where(e => RegionRoad.IsMajor(e.Kind)).ToList();
+                Assert.That(road.Majors.Select(m => m.Entry), Is.EqualTo(majors), region.Id);
+                Assert.That(road.Chains.Count, Is.EqualTo(System.Math.Max(0, majors.Count - 1)), region.Id);
+                var story = road.AllChains.SelectMany(ch => ch.Dots).Where(d => d.Kind == RoadDotKind.Story).Select(d => d.Entry);
+                Assert.That(story, Is.EqualTo(entries.Where(e => !RegionRoad.IsMajor(e.Kind) && e.Kind != EntryKind.Camp)), region.Id + " beats in order");
                 for (int i = 0; i < road.Chains.Count; i++)
                 {
                     var ch = road.Chains[i];
                     Assert.That(ch.From, Is.SameAs(road.Majors[i]));
                     Assert.That(ch.To, Is.SameAs(road.Majors[i + 1]));
-                    Assert.That(ch.Dots.Count, Is.InRange(RegionRoad.MinDots, RegionRoad.MaxDots), region.Id + " " + ch.FromKey);
+                    Assert.That(ch.FromKey, Is.EqualTo(road.Majors[i].Key));
+                    Assert.That(ch.Dots.Count(d => d.Kind != RoadDotKind.Story), Is.InRange(RegionRoad.MinDots, RegionRoad.MaxDots), region.Id + " " + ch.FromKey);
                     Assert.That(ch.Dots.Count(d => d.Kind == RoadDotKind.SetPiece), Is.LessThanOrEqualTo(1));
                     Assert.That(ch.Dots[0].Kind, Is.Not.EqualTo(RoadDotKind.SetPiece));
                     foreach (var d in ch.Dots)
@@ -50,7 +54,7 @@ namespace Convergence.Tests
                         else Assert.That(d.CanCamp, Is.True);
                     }
                 }
-                var ids = road.Chains.SelectMany(ch => ch.Dots).Select(d => d.Id).ToList();
+                var ids = road.AllChains.SelectMany(ch => ch.Dots).Select(d => d.Id).ToList();
                 Assert.That(ids, Is.Unique, region.Id);
             }
         }
@@ -71,7 +75,7 @@ namespace Convergence.Tests
         public void RealRoads_UseEveryDotKind_AndSomeEncounters()
         {
             var c = TestKit.Real;
-            var dots = c.Campaign.Themes.SelectMany(r => RegionRoad.Build(c, new SaveData(), r.Id).Chains).SelectMany(ch => ch.Dots).ToList();
+            var dots = c.Campaign.Themes.SelectMany(r => RegionRoad.Build(c, new SaveData(), r.Id).AllChains).SelectMany(ch => ch.Dots).ToList();
             foreach (RoadDotKind k in System.Enum.GetValues(typeof(RoadDotKind)))
                 Assert.That(dots.Any(d => d.Kind == k), Is.True, k.ToString());
             Assert.That(dots.Any(d => d.EncounterCapable), Is.True);
@@ -84,21 +88,35 @@ namespace Convergence.Tests
         {
             Assert.That(RegionRoad.NodeKind(EntryKind.Stage), Is.EqualTo(RoadNodeKind.Battle));
             Assert.That(RegionRoad.NodeKind(EntryKind.Settlement), Is.EqualTo(RoadNodeKind.Settlement));
-            Assert.That(RegionRoad.NodeKind(EntryKind.Camp), Is.EqualTo(RoadNodeKind.Campsite));
-            Assert.That(RegionRoad.NodeKind(EntryKind.Dialogue), Is.EqualTo(RoadNodeKind.Conversation));
-            Assert.That(RegionRoad.NodeKind(EntryKind.Crawl), Is.EqualTo(RoadNodeKind.Conversation));
-            Assert.That(RegionRoad.NodeKind(EntryKind.Cutscene), Is.EqualTo(RoadNodeKind.Conversation));
+            Assert.That(RegionRoad.NodeKind(EntryKind.Camp), Is.Null);
+            Assert.That(RegionRoad.NodeKind(EntryKind.Dialogue), Is.Null);
+            Assert.That(RegionRoad.NodeKind(EntryKind.Crawl), Is.Null);
+            Assert.That(RegionRoad.NodeKind(EntryKind.Cutscene), Is.Null);
 
             var road = RegionRoad.Build(Db(), new SaveData(), "t1");
             Assert.That(road.Majors.Select(m => m.Kind), Is.EqualTo(new[]
-                { RoadNodeKind.Battle, RoadNodeKind.Conversation, RoadNodeKind.Battle, RoadNodeKind.Settlement, RoadNodeKind.Battle }));
+                { RoadNodeKind.Battle, RoadNodeKind.Battle, RoadNodeKind.Settlement, RoadNodeKind.Battle }));
+            Assert.That(road.Majors.Select(m => m.EntryIndex), Is.EqualTo(new[] { 0, 2, 3, 4 }));
             Assert.That(road.Majors[0].Waves, Is.EqualTo(ThemeDef.StageWaves));
-            Assert.That(road.Majors[1].Waves, Is.EqualTo(0));
-            Assert.That(road.Majors[3].IsCheckpoint, Is.True);
+            Assert.That(road.Majors[2].Waves, Is.EqualTo(0));
+            Assert.That(road.Majors[2].IsCheckpoint, Is.True);
             Assert.That(road.Majors[0].IsCheckpoint, Is.False);
             Assert.That(road.Chains[0].Dots[0].Id, Is.EqualTo("Stage:s1~0"));
             Assert.That(road.Dot("Stage:s1~0"), Is.SameAs(road.Chains[0].Dots[0]));
-            Assert.That(road.ChainOf("Settlement:town~1"), Is.SameAs(road.Chains[3]));
+            Assert.That(road.ChainOf("Settlement:town~1"), Is.SameAs(road.Chains[2]));
+            // The dialogue between s1 and s2 is the last dot of the chain into s2, its id its entry key.
+            var talk = road.Chains[0].Dots.Last();
+            Assert.That(talk.Kind, Is.EqualTo(RoadDotKind.Story));
+            Assert.That(talk.Id, Is.EqualTo("Dialogue:talk"));
+            Assert.That(talk.EntryKey, Is.EqualTo("Dialogue:talk"));
+            Assert.That(talk.Blocking, Is.False);
+            Assert.That(talk.EncounterCapable, Is.False);
+            Assert.That(talk.CanCamp, Is.True);
+            Assert.That(road.Dot("Dialogue:talk"), Is.SameAs(talk));
+            Assert.That(RegionRoad.CanPass(talk, null), Is.True, "a non-blocking beat never holds the party");
+            Assert.That(RegionRoad.CanPass(new RoadDot { Kind = RoadDotKind.Story, Blocking = true, Id = "Dialogue:x" }, null), Is.False);
+            Assert.That(road.Chains[0].Dots.Take(road.Chains[0].Dots.Count - 1).Select(d => d.Id),
+                Is.EqualTo(RegionRoad.Dots("t1", "Stage:s1").Select(d => d.Id)), "a beat never renumbers the generated dots");
             Assert.That(road.Dot("nope~0"), Is.Null);
         }
 
@@ -124,13 +142,14 @@ namespace Convergence.Tests
             s.Camps.Add(new PlacedCamp { Region = "t1", After = "Stage:s2" });
             var camped = RegionRoad.Build(c, s, "t1");
 
-            Assert.That(camped.Majors.Count, Is.EqualTo(bare.Majors.Count + 2));
-            Assert.That(camped.Majors[0].Kind, Is.EqualTo(RoadNodeKind.Campsite));
+            Assert.That(camped.Majors.Count, Is.EqualTo(bare.Majors.Count), "a camp is never a bar");
+            Assert.That(camped.Majors[0].Camp, Is.Not.Null, "start camp with no approach beats marks the first major");
             Assert.That(camped.Majors[0].IsCheckpoint, Is.True);
-            Assert.That(camped.Chains[0].Dots, Is.Empty, "start camp to the first entry");
-            int campAt = camped.Majors.FindIndex(m => m.Kind == RoadNodeKind.Campsite && m.Entry.Id == "Stage:s2");
-            Assert.That(camped.Chains[campAt - 1].Dots, Is.Empty, "entry to the camp right after it");
-            Assert.That(camped.Chains[campAt].FromKey, Is.EqualTo("Stage:s2"));
+            var campDot = camped.Chains[1].Dots[0];
+            Assert.That(camped.Chains[1].FromKey, Is.EqualTo("Stage:s2"));
+            Assert.That(campDot.HasCamp, Is.True, "a camp after a major marks the first dot leaving it");
+            Assert.That(campDot.IsCheckpoint(false), Is.True);
+            Assert.That(camped.AllChains.SelectMany(ch => ch.Dots).Count(d => d.HasCamp), Is.EqualTo(1));
             Assert.That(Ids(camped), Is.EqualTo(Ids(bare)));
         }
 
@@ -204,7 +223,7 @@ namespace Convergence.Tests
             foreach (var region in c.Campaign.Themes)
             {
                 Assert.That(RegionRoad.TerrainsOf(region.Id), Is.Not.SameAs(RegionRoad.TerrainsOf("nowhere")), region.Id + " has its own biome list");
-                foreach (var d in RegionRoad.Build(c, new SaveData(), region.Id).Chains.SelectMany(ch => ch.Dots))
+                foreach (var d in RegionRoad.Build(c, new SaveData(), region.Id).AllChains.SelectMany(ch => ch.Dots))
                 {
                     Assert.That(RegionRoad.TerrainsOf(region.Id), Does.Contain(d.Terrain), region.Id);
                     Assert.That(d.EncounterBias, Is.EqualTo(RegionRoad.BiasOf(d.Terrain)));
@@ -226,6 +245,20 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void MajorRevealed_ReachedAndOpen_NextHidden()
+        {
+            Assert.That(RegionRoad.MajorRevealed(0, 0), Is.True, "the current open one");
+            Assert.That(RegionRoad.MajorRevealed(1, 0), Is.False);
+            Assert.That(RegionRoad.MajorHidden(1, 0), Is.True, "the next shows as ???");
+            Assert.That(RegionRoad.MajorHidden(2, 0), Is.False, "further ones aren't drawn");
+            Assert.That(RegionRoad.MajorRevealed(0, 3), Is.True, "reached stays revealed");
+            Assert.That(RegionRoad.MajorRevealed(0, -1), Is.False);
+            Assert.That(RegionRoad.MajorHidden(0, -1), Is.True);
+            Assert.That(RegionRoad.MajorRevealed(-1, 2), Is.False);
+            Assert.That(RegionRoad.HiddenMajorLabel, Is.EqualTo("???"));
+        }
+
+        [Test]
         public void Revealed_VisitedOrTwoAhead()
         {
             Assert.That(RegionRoad.Revealed(0, -1, false), Is.True);
@@ -239,7 +272,7 @@ namespace Convergence.Tests
         }
 
         private static List<string> Ids(RegionRoad r) =>
-            r.Chains.SelectMany(ch => ch.Dots).Select(d => d.Id + "/" + d.Kind + "/" + d.EncounterCapable + "/" + d.Bend + "/" + d.Terrain + "/" + d.Mystery).ToList();
+            r.AllChains.SelectMany(ch => ch.Dots).Select(d => d.Id + "/" + d.Kind + "/" + d.EncounterCapable + "/" + d.Bend + "/" + d.Terrain + "/" + d.Mystery).ToList();
 
         private static string Describe(RegionRoad r) =>
             string.Join(";", r.Majors.Select(m => m.ToString())) + "|" + string.Join(";", Ids(r));

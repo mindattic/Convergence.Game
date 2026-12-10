@@ -4,52 +4,75 @@ using Convergence.Core.Content;
 
 namespace Convergence.Meta
 {
-    /// <summary>A major event on a region's road: one campaign entry, drawn as a screen-wide button (GG-T2804).</summary>
-    public enum RoadNodeKind { Battle, Settlement, Campsite, Conversation }
+    /// <summary>A major event on a region's road, drawn as a screen-wide bar: only a Battle (a campaign stage) or a
+    /// Settlement (GG-T2804 owner rules, GG-T2826). Story beats sit on dots (<see cref="RoadDotKind.Story"/>) and a camp
+    /// marks a dot (<see cref="RoadDot.Camp"/>).</summary>
+    public enum RoadNodeKind { Battle, Settlement }
 
     /// <summary>What a small stop (dot) between two major events holds (GG-T2804 owner sketch and refinement 2).
     /// Gather = a rare ingredient (mushrooms, biome materials); Grind = an XP spot; SetPiece = a fixed hand-made battle
-    /// that must be won to pass and, once won, is a checkpoint.</summary>
-    public enum RoadDotKind { Empty, Treasure, Gather, Grind, SideQuest, SetPiece }
+    /// that must be won to pass and, once won, is a checkpoint; Story = a Dialogue, Cutscene or Crawl entry, played on
+    /// walking onto it (GG-T2826).</summary>
+    public enum RoadDotKind { Empty, Treasure, Gather, Grind, SideQuest, SetPiece, Story }
 
     /// <summary>The kind of foe a dot's terrain leans an encounter toward (GG-T2819 draws the fight): Beasts in the wilds
     /// (forest, fen, cave), Brigands where people live or pass (farmstead, bridge, street), Restless at old places (ruin,
     /// shrine, standing stones), Mixed where anything comes to drink (ford, oasis).</summary>
     public enum RoadEncounterBias { Mixed, Beasts, Brigands, Restless }
 
-    /// <summary>A major event: one entry of <see cref="Checkpoints.Entries"/>, in order.</summary>
+    /// <summary>A major event: one Stage or Settlement entry of <see cref="Checkpoints.Entries"/>, in order.</summary>
     public sealed class RoadMajor
     {
-        /// <summary>Its index in the merged entry list the road was built from (camps included).</summary>
+        /// <summary>Its index in <see cref="RegionRoad.Majors"/> (what <see cref="RegionRoad.MajorRevealed"/> takes).</summary>
         public int Index;
+        /// <summary>Its index in the merged entry list the road was built from (beats and camps included).</summary>
+        public int EntryIndex;
         public EntryDef Entry;
         /// <summary><see cref="Progression.EntryKey"/> of <see cref="Entry"/>.</summary>
         public string Key;
         public RoadNodeKind Kind;
-        /// <summary>A Battle is a campaign stage of this many waves; 0 for any other kind.</summary>
+        /// <summary>A Battle is a campaign stage of this many waves; 0 for a Settlement.</summary>
         public int Waves;
+        /// <summary>The placed camp marked here, or null: only when the camp has no dot to mark (a camp right after the last
+        /// major with no story after it, or at the start of a region whose first entry is a major).</summary>
+        public EntryDef Camp;
 
-        /// <summary>Reaching a Settlement is an automatic checkpoint; a Campsite is the camp checkpoint already placed.</summary>
-        public bool IsCheckpoint => Kind == RoadNodeKind.Settlement || Kind == RoadNodeKind.Campsite;
+        /// <summary>Reaching a Settlement is an automatic checkpoint; so is a camp placed here.</summary>
+        public bool IsCheckpoint => Kind == RoadNodeKind.Settlement || Camp != null;
 
-        public override string ToString() => $"{Kind} {Key}";
+        public override string ToString() => $"{Kind} {Key}{(Camp != null ? " (camp)" : "")}";
     }
 
     /// <summary>A small stop on the chain between two major events.</summary>
     public sealed class RoadDot
     {
-        /// <summary>Stable id "&lt;fromKey&gt;~&lt;index&gt;": fromKey is the content entry the chain leaves (see
-        /// <see cref="RoadChain.FromKey"/>), so a camp placed or removed never renames a dot. Save keys visited/won dots by it.</summary>
+        /// <summary>Stable id. A generated dot's is "&lt;fromKey&gt;~&lt;index&gt;": fromKey is the key of the major the chain
+        /// leaves (<see cref="RoadChain.FromKey"/>), so a camp placed or a beat added never renames it. A Story dot's is its
+        /// entry's key (<see cref="EntryKey"/>, "Dialogue:x"), which never holds '~' and never equals a major's key, so story
+        /// dots take no generated number. Save keys visited/won dots by it.</summary>
         public string Id;
-        /// <summary>Its position in its chain, 0 = the dot right after the major it leaves.</summary>
+        /// <summary>Its position in its chain, 0 = the dot right after the major it leaves. Generated dots come first (their
+        /// Index is their id number), then the chain's story dots in entry order.</summary>
         public int Index;
         public RoadDotKind Kind;
-        /// <summary>This dot may roll a random encounter (<see cref="RegionRoad.EncounterChance"/>); a SetPiece never does.</summary>
+        /// <summary>A Story dot's entry (Dialogue, Cutscene or Crawl), played on walking onto it; null for any other dot.</summary>
+        public EntryDef Entry;
+        /// <summary><see cref="Progression.EntryKey"/> of <see cref="Entry"/>; null for a non-story dot.</summary>
+        public string EntryKey;
+        /// <summary>A Story dot whose entry blocks the road (<see cref="RegionRoad.BlocksRoad"/>): it must be played before the
+        /// party can walk past it. False for every dot today.</summary>
+        public bool Blocking;
+        /// <summary>The placed camp (a <see cref="EntryKind.Camp"/> entry) marked on this dot, or null. Camping itself is any
+        /// dot the party chooses (<see cref="CanCamp"/>); this only marks where one stands.</summary>
+        public EntryDef Camp;
+        /// <summary>This dot may roll a random encounter (<see cref="RegionRoad.EncounterChance"/>); a SetPiece or Story dot
+        /// never does.</summary>
         public bool EncounterCapable;
         /// <summary>The place icon drawn on the dot's base circle (forest, ford, farmstead, ruin...), from the region's biome
         /// list (<see cref="RegionRoad.TerrainsOf"/>).</summary>
         public string Terrain;
-        /// <summary>A '?' badge: a mystery or side-quest dot. Every SideQuest is one; some other dots are too.</summary>
+        /// <summary>A '?' badge: a mystery or side-quest dot. Every SideQuest is one; some other dots are too (never a
+        /// SetPiece or Story dot).</summary>
         public bool Mystery;
         /// <summary>What an encounter here leans toward, from <see cref="Terrain"/> (<see cref="RegionRoad.BiasOf"/>).</summary>
         public RoadEncounterBias EncounterBias;
@@ -59,28 +82,37 @@ namespace Convergence.Meta
         /// <summary>The caravan can camp here (a mini waypoint, costs a Camp Kit): any dot but a set-piece battle.</summary>
         public bool CanCamp => Kind != RoadDotKind.SetPiece;
 
-        /// <summary>A set-piece battle, once won, locks in progress: a wipe after it returns the party here.</summary>
-        public bool IsCheckpoint(bool won) => Kind == RoadDotKind.SetPiece && won;
+        /// <summary>A placed camp stands on this dot.</summary>
+        public bool HasCamp => Camp != null;
 
-        public override string ToString() => $"{Id} {Kind} {Terrain}{(Mystery ? " ?" : "")}{(EncounterCapable ? " (encounter)" : "")}";
+        /// <summary>A set-piece battle, once won, locks in progress: a wipe after it returns the party here. So does a camp
+        /// placed on the dot.</summary>
+        public bool IsCheckpoint(bool won) => (Kind == RoadDotKind.SetPiece && won) || Camp != null;
+
+        public override string ToString() => $"{Id} {Kind} {Terrain}{(Mystery ? " ?" : "")}{(EncounterCapable ? " (encounter)" : "")}{(Camp != null ? " (camp)" : "")}";
     }
 
     /// <summary>The winding chain of dots that leads from one major event to the next.</summary>
     public sealed class RoadChain
     {
-        /// <summary>The major this chain leaves (<see cref="RegionRoad.Majors"/>[i]) and the one it leads to ([i + 1]).</summary>
+        /// <summary>The major this chain leaves (<see cref="RegionRoad.Majors"/>[i]) and the one it leads to ([i + 1]). The
+        /// region's <see cref="RegionRoad.Approach"/> has no From; its <see cref="RegionRoad.Trail"/> no To.</summary>
         public RoadMajor From, To;
-        /// <summary>Key of the last content (non-camp) entry at or before <see cref="From"/>: the dots' seed and id prefix.</summary>
+        /// <summary>Key of <see cref="From"/> ("" for the approach): the generated dots' seed and id prefix.</summary>
         public string FromKey;
-        /// <summary>Empty when the chain only reaches a camp placed right after its entry, or leaves one at the region's start.</summary>
+        /// <summary>Generated dots (<see cref="RegionRoad.MinDots"/>-<see cref="RegionRoad.MaxDots"/> between two majors, none
+        /// on the approach or trail), then the story dots of the beats that come before <see cref="To"/>.</summary>
         public List<RoadDot> Dots = new List<RoadDot>();
     }
 
-    /// <summary>GG-T2816 (GG-T2804): a region's road, derived from <see cref="Checkpoints.Entries"/>. Major nodes are the
-    /// entries in order (Battle stage with waves, Settlement, Campsite, Conversation by <see cref="EntryKind"/>); each is
-    /// joined to the next by a chain of <see cref="MinDots"/>-<see cref="MaxDots"/> small stops generated deterministically
-    /// from a stable hash of the region id and the leaving entry's key (never <c>string.GetHashCode</c>, which varies per
-    /// process). Rules as pure functions: walking a chain to its end unlocks the next major (<see cref="UnlocksNext"/>), a
+    /// <summary>GG-T2816 (GG-T2804): a region's road, derived from <see cref="Checkpoints.Entries"/>. Major nodes (bars) are
+    /// its Stage entries (Battle, with waves) and Settlements, in order (GG-T2826); each is joined to the next by a chain of
+    /// <see cref="MinDots"/>-<see cref="MaxDots"/> small stops generated deterministically from a stable hash of the region
+    /// id and the leaving major's key (never <c>string.GetHashCode</c>, which varies per process). Every Dialogue, Cutscene
+    /// and Crawl entry is a Story dot on the chain into the major it comes before in entry order (beats before the first
+    /// major on <see cref="Approach"/>, beats after the last on <see cref="Trail"/>); a placed camp marks the dot it stands
+    /// on (<see cref="RoadDot.Camp"/>). Which majors show is <see cref="MajorRevealed"/>.
+    /// Rules as pure functions: walking a chain to its end unlocks the next major (<see cref="UnlocksNext"/>), a
     /// SetPiece dot must be won to pass (<see cref="CanEnter"/>), and encounters are occasional (<see cref="EncounterChance"/>)
     /// so back-and-forth travel stays cheap (play-anywhere pillar). Plain data, no save state yet (GG-T2817 keys it by dot id).</summary>
     public sealed class RegionRoad
@@ -157,11 +189,30 @@ namespace Convergence.Meta
         public static RoadEncounterBias BiasOf(string terrain) =>
             terrain != null && Biases.TryGetValue(terrain, out var b) ? b : RoadEncounterBias.Mixed;
 
+        /// <summary>A major the party hasn't opened yet shows this instead of its name, its type hidden (owner rule).</summary>
+        public const string HiddenMajorLabel = "???";
+
         public string RegionId;
+        /// <summary>The bars: the region's Stage and Settlement entries in order.</summary>
         public List<RoadMajor> Majors = new List<RoadMajor>();
-        /// <summary>Chains[i] joins Majors[i] to Majors[i + 1] (one fewer than the majors). The first major has no chain before
-        /// it: entering a region opens it straight away.</summary>
+        /// <summary>Chains[i] joins Majors[i] to Majors[i + 1] (one fewer than the majors).</summary>
         public List<RoadChain> Chains = new List<RoadChain>();
+        /// <summary>The story dots before the first major (From null, To = Majors[0], or null with no majors). Never
+        /// generated dots: entering a region walks its opening beats, then the first major is open.</summary>
+        public RoadChain Approach = new RoadChain { FromKey = "" };
+        /// <summary>The story dots after the last major (From = the last major, To null), e.g. a region's closing crawl.</summary>
+        public RoadChain Trail = new RoadChain { FromKey = "" };
+
+        /// <summary>Every chain in walking order: <see cref="Approach"/>, <see cref="Chains"/>, <see cref="Trail"/>.</summary>
+        public IEnumerable<RoadChain> AllChains
+        {
+            get
+            {
+                yield return Approach;
+                foreach (var ch in Chains) yield return ch;
+                yield return Trail;
+            }
+        }
 
         /// <summary>The road of region <paramref name="regionId"/> as the player sees it (camps merged); empty when unknown.</summary>
         public static RegionRoad Build(ContentDb c, SaveData s, string regionId)
@@ -175,54 +226,111 @@ namespace Convergence.Meta
         {
             var road = new RegionRoad { RegionId = regionId ?? "" };
             if (entries == null) return road;
-            foreach (var e in entries)
+            var beats = new List<EntryDef>();
+            var camps = new List<EntryDef>();
+            for (int at = 0; at < entries.Count; at++)
             {
+                var e = entries[at];
                 if (e == null) continue;
-                road.Majors.Add(new RoadMajor
+                if (e.Kind == EntryKind.Camp) { camps.Add(e); continue; }
+                if (!IsMajor(e.Kind)) { beats.Add(e); continue; }
+                var major = new RoadMajor
                 {
                     Index = road.Majors.Count,
+                    EntryIndex = at,
                     Entry = e,
                     Key = Progression.EntryKey(e),
-                    Kind = NodeKind(e.Kind),
+                    Kind = e.Kind == EntryKind.Stage ? RoadNodeKind.Battle : RoadNodeKind.Settlement,
                     Waves = e.Kind == EntryKind.Stage ? ThemeDef.StageWaves : 0,
-                });
+                };
+                RoadChain into;
+                if (road.Majors.Count == 0) into = road.Approach;
+                else
+                {
+                    var from = road.Majors[road.Majors.Count - 1];
+                    // Generated from the leaving major's key alone, so the beats between two majors never renumber its dots.
+                    into = new RoadChain { From = from, FromKey = from.Key, Dots = Dots(road.RegionId, from.Key) };
+                    road.Chains.Add(into);
+                }
+                into.To = major;
+                AddStoryDots(road.RegionId, into, beats);
+                road.Majors.Add(major);
             }
-            string contentKey = "";
-            for (int i = 0; i + 1 < road.Majors.Count; i++)
+            if (road.Majors.Count == 0) AddStoryDots(road.RegionId, road.Approach, beats);
+            else
             {
-                var from = road.Majors[i];
-                var to = road.Majors[i + 1];
-                if (from.Entry.Kind != EntryKind.Camp) contentKey = from.Key;
-                var chain = new RoadChain { From = from, To = to, FromKey = contentKey };
-                // The dots belong to the stretch between two content entries; a camp merged into it sits right after the entry
-                // it follows, so the chain into a camp (or out of a start camp) is empty and the dots stay on the leg after it.
-                if (to.Entry.Kind != EntryKind.Camp && contentKey.Length > 0)
-                    chain.Dots = Dots(road.RegionId, contentKey);
-                road.Chains.Add(chain);
+                var last = road.Majors[road.Majors.Count - 1];
+                road.Trail.From = last;
+                road.Trail.FromKey = last.Key;
+                AddStoryDots(road.RegionId, road.Trail, beats);
             }
+            foreach (var camp in camps) road.PlaceCamp(camp);
             return road;
         }
 
-        /// <summary>The major event shown for an entry kind: a Stage is a Battle, a Settlement a Settlement, a Camp a
-        /// Campsite, and every story beat (Dialogue, Crawl, Cutscene) a Conversation.</summary>
-        public static RoadNodeKind NodeKind(EntryKind k)
+        private static void AddStoryDots(string regionId, RoadChain chain, List<EntryDef> beats)
+        {
+            foreach (var e in beats) chain.Dots.Add(StoryDot(regionId, e, chain.Dots.Count));
+            beats.Clear();
+        }
+
+        /// <summary>A placed camp (its Id the key of the entry it follows, "" = the region's start) marks the first dot after
+        /// that entry: a story dot's own dot, or the first dot of the chain leaving a major (never a set piece: those are
+        /// never first). With no dot there, it marks the major itself (or, at the start, the first major).</summary>
+        private void PlaceCamp(EntryDef camp)
+        {
+            string after = camp.Id ?? "";
+            if (after.Length == 0)
+            {
+                if (Approach.Dots.Count > 0) Mark(Approach.Dots[0], camp);
+                else if (Majors.Count > 0 && Majors[0].Camp == null) Majors[0].Camp = camp;
+                return;
+            }
+            int m = Majors.FindIndex(x => string.Equals(x.Key, after, StringComparison.OrdinalIgnoreCase));
+            if (m >= 0)
+            {
+                var leaving = m < Chains.Count ? Chains[m] : Trail;
+                if (leaving.Dots.Count > 0) Mark(leaving.Dots[0], camp);
+                else if (Majors[m].Camp == null) Majors[m].Camp = camp;
+                return;
+            }
+            var story = Dot(after);
+            if (story != null) Mark(story, camp);
+        }
+
+        private static void Mark(RoadDot d, EntryDef camp)
+        {
+            if (d.Camp == null) d.Camp = camp;
+        }
+
+        /// <summary>A bar on the road: a Stage (Battle) or a Settlement. Dialogue, Cutscene and Crawl are story dots; a Camp
+        /// marks a dot.</summary>
+        public static bool IsMajor(EntryKind k) => k == EntryKind.Stage || k == EntryKind.Settlement;
+
+        /// <summary>The bar shown for an entry kind: a Stage is a Battle, a Settlement a Settlement; null for any other kind
+        /// (not a major).</summary>
+        public static RoadNodeKind? NodeKind(EntryKind k)
         {
             switch (k)
             {
                 case EntryKind.Stage: return RoadNodeKind.Battle;
                 case EntryKind.Settlement: return RoadNodeKind.Settlement;
-                case EntryKind.Camp: return RoadNodeKind.Campsite;
-                default: return RoadNodeKind.Conversation;
+                default: return null;
             }
         }
 
-        /// <summary>Dot id for the <paramref name="index"/>th dot after content entry <paramref name="fromKey"/>.</summary>
+        /// <summary>The story entry <paramref name="e"/> blocks the road: its dot must be played before walking past it. No
+        /// entry does today: beats play on the way and never gate a stage (<see cref="Progression.IsStageEntryOpen"/>), so a
+        /// Story dot is walked through; this is the one place a blocking beat would be declared.</summary>
+        public static bool BlocksRoad(EntryDef e) => false;
+
+        /// <summary>Dot id for the <paramref name="index"/>th generated dot after the major keyed <paramref name="fromKey"/>.</summary>
         public static string DotId(string fromKey, int index) => (fromKey ?? "") + "~" + index;
 
-        /// <summary>The dot with <paramref name="id"/>, or null.</summary>
+        /// <summary>The dot with <paramref name="id"/> on any chain (approach and trail included), or null.</summary>
         public RoadDot Dot(string id)
         {
-            foreach (var ch in Chains)
+            foreach (var ch in AllChains)
                 foreach (var d in ch.Dots)
                     if (string.Equals(d.Id, id, StringComparison.OrdinalIgnoreCase)) return d;
             return null;
@@ -231,13 +339,37 @@ namespace Convergence.Meta
         /// <summary>The chain that holds the dot with <paramref name="id"/>, or null.</summary>
         public RoadChain ChainOf(string id)
         {
-            foreach (var ch in Chains)
+            foreach (var ch in AllChains)
                 foreach (var d in ch.Dots)
                     if (string.Equals(d.Id, id, StringComparison.OrdinalIgnoreCase)) return ch;
             return null;
         }
 
-        /// <summary>The chain of dots after the content entry keyed <paramref name="fromKey"/>, generated alone. Deterministic
+        /// <summary>The Story dot for beat <paramref name="e"/> at chain position <paramref name="index"/>: id = its entry key,
+        /// terrain and bend seeded by the region id and that key alone, so its look never depends on where it lands.</summary>
+        public static RoadDot StoryDot(string regionId, EntryDef e, int index)
+        {
+            string key = Progression.EntryKey(e) ?? "";
+            var rng = new Random(Seed(regionId, key));
+            int side = rng.Next(2) == 0 ? -1 : 1;
+            float bend = side * (MinBend + (1f - MinBend) * (float)rng.NextDouble());
+            var terrains = TerrainsOf(regionId);
+            string terrain = terrains[rng.Next(terrains.Count)];
+            return new RoadDot
+            {
+                Id = key,
+                Index = index,
+                Kind = RoadDotKind.Story,
+                Entry = e,
+                EntryKey = key,
+                Blocking = BlocksRoad(e),
+                Bend = bend,
+                Terrain = terrain,
+                EncounterBias = BiasOf(terrain),
+            };
+        }
+
+        /// <summary>The generated dots after the major keyed <paramref name="fromKey"/>, alone (no story dots). Deterministic
         /// from <paramref name="regionId"/> and <paramref name="fromKey"/>.</summary>
         public static List<RoadDot> Dots(string regionId, string fromKey)
         {
@@ -311,9 +443,26 @@ namespace Convergence.Meta
             return true;
         }
 
-        /// <summary>The party can walk on past <paramref name="dot"/>: anything but an unwon set piece.</summary>
-        public static bool CanPass(RoadDot dot, Func<string, bool> won) =>
-            dot != null && (dot.Kind != RoadDotKind.SetPiece || (won != null && won(dot.Id)));
+        /// <summary>The party can walk on past <paramref name="dot"/>: anything but an unwon set piece or an unplayed blocking
+        /// story dot (<paramref name="won"/> answers both by dot id: a set piece won, a story dot played). A story dot that
+        /// doesn't block plays on arrival and never holds the party.</summary>
+        public static bool CanPass(RoadDot dot, Func<string, bool> won)
+        {
+            if (dot == null) return false;
+            bool gate = dot.Kind == RoadDotKind.SetPiece || (dot.Kind == RoadDotKind.Story && dot.Blocking);
+            return !gate || (won != null && won(dot.Id));
+        }
+
+        /// <summary>Major <paramref name="majorIndex"/> (into <see cref="Majors"/>) shows its name and type: it is reached or
+        /// cleared, or it is the current open one. <paramref name="partyProgress"/> is the index of the current open major
+        /// (every major before it reached; -1 = none open yet, still on the <see cref="Approach"/>).</summary>
+        public static bool MajorRevealed(int majorIndex, int partyProgress) =>
+            majorIndex >= 0 && majorIndex <= partyProgress;
+
+        /// <summary>Major <paramref name="majorIndex"/> is the next one past the current open major: drawn as a bar reading
+        /// <see cref="HiddenMajorLabel"/>, its type hidden. Majors beyond it aren't drawn yet.</summary>
+        public static bool MajorHidden(int majorIndex, int partyProgress) =>
+            majorIndex >= 0 && majorIndex == partyProgress + 1;
 
         /// <summary>Walking <paramref name="chain"/> to its end unlocks its next major: its last dot is reached
         /// (<paramref name="furthest"/>) and every set piece on it is won. A chain with no dots unlocks straight away.</summary>
@@ -337,7 +486,7 @@ namespace Convergence.Meta
         /// <see cref="RevisitEncounterChance"/> after.</summary>
         public static double EncounterChance(RoadDot dot, bool firstVisit, bool rightAfterWipe)
         {
-            if (dot == null || !dot.EncounterCapable || dot.Kind == RoadDotKind.SetPiece || rightAfterWipe) return 0;
+            if (dot == null || !dot.EncounterCapable || dot.Kind == RoadDotKind.SetPiece || dot.Kind == RoadDotKind.Story || rightAfterWipe) return 0;
             return firstVisit ? FirstVisitEncounterChance : RevisitEncounterChance;
         }
 
