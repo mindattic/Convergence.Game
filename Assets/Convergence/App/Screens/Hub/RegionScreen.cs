@@ -38,6 +38,8 @@ namespace Convergence.App
         {
             var region = Region;
             var list = Ui.ListPanel(body, null, out var scroll, "region-list");
+            // GG-T2719: a touch list with no PC scrollbar, whose track took a gutter off every row once the list overflowed.
+            scroll.verticalScrollerVisibility = ScrollerVisibility.Hidden;
             if (region == null) { Ui.Empty("That region is gone.", list); return; }
 
             var all = Row("All regions", "", () => App.Router.Push(new StageSelectScreen()), list, true);
