@@ -1060,6 +1060,8 @@ namespace Convergence.App
         private static TestCycle current;
         private static int losses;
         private static bool learned;
+        /// <summary>The last road walk ended in a wipe: the next walk's first arrival passes rightAfterWipe (GG-T2850).</summary>
+        private static bool wiped;
 
         public static void Start()
         {
@@ -1121,6 +1123,24 @@ namespace Convergence.App
             string stageId = TestLoop.PickStage(c, s, losses);
             if (stageId == null) { Debug.LogError("[TestMode] no launchable stage"); return; }
             current = TestCycle.Begin(c, s, stageId, Completed + 1);
+            // GG-T2850: walk the road to the stage first (headless bot road fights); a farm pick replays from the list.
+            if (TestLoop.Walks(c, s, stageId, losses))
+            {
+                var walk = TestLoop.Walk(c, s, stageId, seed: current.Number, rightAfterWipe: wiped);
+                wiped = walk.Wiped;
+                foreach (var line in walk.Log) Debug.Log($"[TestMode] cycle {current.Number} {line}");
+                if (walk.Lost)
+                {
+                    // A lost road fight counts as a loss (PickStage's step-back counter) and ends the cycle without the stage.
+                    losses++;
+                    current.Battle(c, s, new BattleReport());
+                    Debug.Log($"[TestMode] cycle {current.Number} road to {stageId} lost{(walk.Wiped ? " (wiped)" : "")} after {walk.Steps} steps, {walk.Fights} fights | losses {losses} | stage not launched");
+                    GoToCamp(runRoutine: true);
+                    return;
+                }
+                // A blocked road (not Arrived, not Lost) still launches from the list, so the loop never stalls.
+                if (!walk.Arrived) Debug.LogWarning($"[TestMode] cycle {current.Number} road to {stageId} stopped short after {walk.Steps} steps; launching from the list");
+            }
             Debug.Log($"[TestMode] cycle {current.Number} launch {stageId} | party Lv {current.PartyLevel} | enemy Lv {current.EnemyMin}-{current.EnemyMax}");
             StageLauncher.Launch(stageId, false);
         }
