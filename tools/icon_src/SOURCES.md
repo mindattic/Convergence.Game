@@ -68,6 +68,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - delapouite/gloves
 - delapouite/greek-temple
 - delapouite/guards
+- delapouite/half-body-crawling
 - delapouite/hamburger-menu
 - delapouite/hand-bag
 - delapouite/hand-bandage
@@ -89,6 +90,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - delapouite/ice-spell-cast
 - delapouite/info
 - delapouite/invisible
+- delapouite/jester-hat
 - delapouite/jump-across
 - delapouite/katana
 - delapouite/kneeling
@@ -114,6 +116,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - delapouite/pitchfork
 - delapouite/plain-arrow
 - delapouite/position-marker
+- delapouite/powder-bag
 - delapouite/progression
 - delapouite/push
 - delapouite/receive-money
@@ -156,6 +159,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - delapouite/thumb-up
 - delapouite/ticket
 - delapouite/tired-eye
+- delapouite/toolbox
 - delapouite/totem
 - delapouite/trumpet-flag
 - delapouite/tv
@@ -169,6 +173,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - delapouite/war-axe
 - delapouite/warhammer
 - delapouite/wax-tablet
+- delapouite/weight
 - delapouite/winged-scepter
 - delapouite/wood-club
 - delapouite/wood-pile
@@ -214,11 +219,13 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/broadsword
 - lorc/broken-shield
 - lorc/broken-skull
+- lorc/bubbling-flask
 - lorc/bull-horns
 - lorc/burning-eye
 - lorc/campfire
 - lorc/candle-flame
 - lorc/candle-light
+- lorc/candle-skull
 - lorc/candlebright
 - lorc/cannon
 - lorc/carnivore-mouth
@@ -246,6 +253,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/crystal-bars
 - lorc/crystal-cluster
 - lorc/crystal-growth
+- lorc/crystal-shine
 - lorc/crystal-wand
 - lorc/crystalize
 - lorc/cursed-star
@@ -264,6 +272,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/droplets
 - lorc/dust-cloud
 - lorc/earth-crack
+- lorc/earth-spit
 - lorc/echo-ripples
 - lorc/energy-shield
 - lorc/enlightenment
@@ -371,6 +380,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/poison-bottle
 - lorc/poison-gas
 - lorc/portal
+- lorc/potion-ball
 - lorc/powder
 - lorc/power-lightning
 - lorc/prayer
@@ -382,6 +392,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/quill-ink
 - lorc/ragged-wound
 - lorc/rally-the-troops
+- lorc/ram
 - lorc/raven
 - lorc/return-arrow
 - lorc/robe

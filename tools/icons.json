@@ -317,6 +317,10 @@
   "anchored": [
    "lorc/anchor",
    "iron"
+  ],
+  "prone": [
+   "delapouite/half-body-crawling",
+   "earth"
   ]
  },
  "ability": {
@@ -1585,19 +1589,19 @@
    "holy"
   ],
   "flask_shadow_burst": [
-   "lorc/round-bottom-flask",
+   "lorc/potion-ball",
    "shadow"
   ],
   "flask_arcane_burst": [
-   "lorc/round-bottom-flask",
+   "lorc/bubbling-flask",
    "arcane"
   ],
   "purifying_salts_use": [
-   "lorc/powder",
+   "delapouite/powder-bag",
    "silver"
   ],
   "disarm_kit_use": [
-   "lorc/cog",
+   "delapouite/toolbox",
    "bronze"
   ],
   "charge_raise_barricade": [
@@ -1605,15 +1609,15 @@
    "wood"
   ],
   "charge_ram_smash": [
-   "lorc/hammer-drop",
+   "lorc/ram",
    "iron"
   ],
   "charge_call_shards": [
-   "lorc/shatter",
+   "lorc/crystal-shine",
    "arcane"
   ],
   "charge_drag_anchor": [
-   "lorc/anchor",
+   "delapouite/weight",
    "iron"
   ],
   "charge_hook_line": [
@@ -1625,11 +1629,11 @@
    "holy"
   ],
   "charge_floor_shove": [
-   "lorc/quake-stomp",
+   "lorc/earth-spit",
    "earth"
   ],
   "charge_snuff_lights": [
-   "lorc/candle-light",
+   "lorc/candle-skull",
    "shadow"
   ],
   "echo_encore": [
@@ -1641,7 +1645,7 @@
    "silver"
   ],
   "charge_mockingecho_mock": [
-   "lorc/mirror-mirror",
+   "delapouite/jester-hat",
    "shadow"
   ],
   "warden_stand_guard": [
@@ -1803,6 +1807,10 @@
   "warden_anchorstance": [
    "lorc/steeltoe-boots",
    "iron"
+  ],
+  "prone": [
+   "delapouite/half-body-crawling",
+   "earth"
   ]
  },
  "item": {
