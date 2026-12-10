@@ -40,18 +40,27 @@ namespace Convergence.App
                 return;
             }
 
+            // GG-T2783: the price and odds (GG-T503) are a commit now, not a modal: its OK bar says what it spends and the
+            // odds; only an upgrade that throws away enchanted or Masterwork work still asks (UpgradeGuard). Short of
+            // Diamonds and gold it isn't a commit: a tap offers the store.
+            bool canPay = Crafting.CanLucky(c, s, r);
             var lucky = RowIcon.IconButton($"Lucky craft · {DiamondExchange.Label(Crafting.LuckyDiamondCost)} · ★ {OddsText.Percent(withDiamond)}", RowKind.Confirm, () =>
             {
                 if (!Crafting.CanLucky(c, s, r)) { DiamondStores.OfferStore(DiamondExchange.CanPay(s, Crafting.LuckyDiamondCost, r.Gold).Message); return; }
-                var (qd, qg) = DiamondExchange.Quote(s, Crafting.LuckyDiamondCost);
-                string pay = qg == 0 ? ShardText.Of(qd) : qd == 0 ? Ui.Gold(qg) : $"{ShardText.Of(qd)} and {Ui.Gold(qg)}";
-                Confirm.Show($"Pay {pay} for a lucky craft? Masterwork chance {OddsText.Percent(withDiamond)} (without the {ShardText.ShortPlural} {OddsText.Percent(plain)}).{(Crafting.UpgradeLoss(s, r) is string loss ? $" This uses up your {c.TryItem(r.BaseItem)?.Name ?? r.BaseItem}, and its {loss} is lost." : "")}", "Lucky craft", () =>
+                BlacksmithScreen.UpgradeGuard(c, s, r, () =>
                 {
                     var res = Forging.Forge(c, s, r, lucky: true);
                     if (res.Ok) GameApp.I.Persist();
                     Reveal(res, refresh);
                 });
-            }, null, box, confirmTap: false); // GG-T745: led by the Confirm emblem
+            }, null, box, confirmTap: canPay); // GG-T745: led by the Confirm emblem
+            if (canPay)
+                Ui.Commit(lucky, () =>
+                {
+                    var (qd, qg) = DiamondExchange.Quote(s, Crafting.LuckyDiamondCost);
+                    string pay = qg == 0 ? ShardText.Of(qd) : qd == 0 ? Ui.Gold(qg) : $"{ShardText.Of(qd)} and {Ui.Gold(qg)}";
+                    return $"Spend {pay} for a lucky {result.Name}: Masterwork {OddsText.Percent(withDiamond)} (without {OddsText.Percent(plain)})";
+                }, always: true);
             lucky.name = "lucky-craft-btn";
             lucky.style.marginTop = Space.S8;
             // Short of Diamonds and gold it stays tappable and offers the store; it's disabled only when the craft itself isn't.

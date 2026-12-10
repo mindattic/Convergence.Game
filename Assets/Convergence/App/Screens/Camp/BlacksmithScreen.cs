@@ -71,7 +71,7 @@ namespace Convergence.App
             // GG-T432 (§25.12.2): the station's next facility level, bought right here (also a card on the Caravan screen).
             if (Facilities.Next(c, s, station) is CaravanLevel nextFacility)
             {
-                var build = Ui.MenuRow($"Build {nextFacility.Name}", Ui.Gold(nextFacility.Cost), () => ConfirmFacility(c, s, station, page), list);
+                var build = Ui.MenuRow($"Build {nextFacility.Name}", Ui.Gold(nextFacility.Cost), () => ShowFacility(detail, c, s, station, page), list); // GG-T2783: its Build commits in the detail
                 build.name = "facility-build";
                 build.KindIcon(RowKind.Station); // GG-T746 (§26.7)
             }
@@ -210,25 +210,49 @@ namespace Convergence.App
         private static string InputSummary(ContentDb c, RecipeDef r) =>
             string.Join(" + ", r.Inputs.Select(ic => c.TryItem(ic.Item)?.Name ?? ic.Item));
 
-        /// <summary>Asks, then builds the station's next facility level (GG-T432): a coin cue, then the forge's clang or
-        /// the still's glug as the new equipment goes in.</summary>
-        private static void ConfirmFacility(ContentDb c, SaveData s, CraftStation station, HubPage page)
+        /// <summary>GG-T2783: what a commit spends ("Spend 120 G for Iron Sword"), or just the verb when it costs no gold.</summary>
+        internal static string Spend(int gold, string what, string verb) => gold > 0 ? $"Spend {Ui.Gold(gold)} for {what}" : $"{verb} {what}";
+
+        /// <summary>The station's next facility level in the detail pane (GG-T432), with its Build button.</summary>
+        private static void ShowFacility(VisualElement w, ContentDb c, SaveData s, CraftStation station, HubPage page)
+        {
+            w.Clear();
+            var next = Facilities.Next(c, s, station);
+            if (next == null) return;
+            Ui.Heading(next.Name, w);
+            Ui.Para($"{next.Text}.", w, "dim");
+            RowIcon.HaveLine(s.Gold >= next.Cost, Ui.Gold(next.Cost), w);
+            FacilityButton(w, c, s, station, page, "facility-build-detail");
+        }
+
+        /// <summary>The Build button for the station's next facility level: a commit (GG-T2783, it replaced a modal
+        /// confirm) whose OK builds it.</summary>
+        private static void FacilityButton(VisualElement w, ContentDb c, SaveData s, CraftStation station, HubPage page, string name)
+        {
+            var next = Facilities.Next(c, s, station);
+            if (next == null) return;
+            var b = RowIcon.IconButton($"Build {next.Name} · {Ui.Gold(next.Cost)}", RowKind.Confirm, () => BuildFacility(c, s, station, page), "btn--small", Ui.Actions(w));
+            b.name = name;
+            Ui.Commit(b, () => Spend(next.Cost, $"the {next.Name}", "Build"), always: true);
+            Ui.SetEnabled(b, s.Gold >= next.Cost);
+        }
+
+        /// <summary>Builds the station's next facility level (GG-T432): a coin cue, then the forge's clang or the still's
+        /// glug as the new equipment goes in.</summary>
+        private static void BuildFacility(ContentDb c, SaveData s, CraftStation station, HubPage page)
         {
             var next = Facilities.Next(c, s, station);
             if (next == null) return;
             if (s.Gold < next.Cost) { GameApp.I.Toast($"{next.Name} costs {Ui.Gold(next.Cost)}"); GameApp.I.Audio.Sfx("ui.error"); return; }
-            Confirm.Show($"Build the {next.Name} for {Ui.Gold(next.Cost)}? {next.Text}.", "Build", () =>
+            var res = Facilities.Build(c, s, station);
+            GameApp.I.Toast(res.Message);
+            GameApp.I.Audio.Sfx(res.Ok ? "ui.buy" : "ui.error");
+            if (res.Ok)
             {
-                var res = Facilities.Build(c, s, station);
-                GameApp.I.Toast(res.Message);
-                GameApp.I.Audio.Sfx(res.Ok ? "ui.buy" : "ui.error");
-                if (res.Ok)
-                {
-                    GameApp.I.Audio.Sfx(station == CraftStation.Forge ? "battle.clang" : "battle.glug");
-                    GameApp.I.Persist();
-                }
-                page.Refresh();
-            });
+                GameApp.I.Audio.Sfx(station == CraftStation.Forge ? "battle.clang" : "battle.glug");
+                GameApp.I.Persist();
+            }
+            page.Refresh();
         }
 
         internal static void ShowRecipe(VisualElement w, ContentDb c, SaveData s, RecipeDef r, HubPage page)
@@ -265,12 +289,7 @@ namespace Convergence.App
             {
                 // GG-T432: shown locked, never hidden — the facility that works this material is named, with its price.
                 Ui.Para($"Needs {Facilities.NeededName(c, r)} (you have the {Facilities.Current(c, s, r.Station)})", RowIcon.Line("chrome-locked", w), "bad");
-                if (Facilities.Next(c, s, r.Station) is CaravanLevel next)
-                {
-                    var b = RowIcon.IconButton($"Build {next.Name} · {Ui.Gold(next.Cost)}", RowKind.Confirm, () => ConfirmFacility(c, s, r.Station, page), "btn--small", Ui.Actions(w), confirmTap: false);
-                    b.name = "facility-build-detail";
-                    Ui.SetEnabled(b, s.Gold >= next.Cost);
-                }
+                FacilityButton(w, c, s, r.Station, page, "facility-build-detail");
             }
             Ui.Section("Needs", w);
             var need = w;
@@ -304,6 +323,7 @@ namespace Convergence.App
                 page.Refresh();
             }), "btn--primary", Ui.Actions(w));
             btn.name = "craft";
+            Ui.Commit(btn, () => Spend(Forging.IsGuided(s, r) ? 0 : r.Gold, result.Name, verb)); // GG-T2783
             Ui.SetEnabled(btn, !locked && Crafting.HasInputs(s, r) && s.Gold >= r.Gold);
             LuckyCraftUi.Section(w, c, s, r, !locked && Crafting.HasInputs(s, r) && s.Gold >= r.Gold, page.Refresh);
 
@@ -326,6 +346,7 @@ namespace Convergence.App
                     if (res.Ok) GameApp.I.Persist();
                     page.Refresh();
                 }), null, Ui.Actions(w));
+                Ui.Commit(pbtn, () => Spend(r.Gold, greater.Name, verb)); // GG-T2783
                 Ui.SetEnabled(pbtn, !locked && Crafting.HasPotencyInputs(s, r) && s.Gold >= r.Gold);
             }
         }
@@ -351,7 +372,7 @@ namespace Convergence.App
                 var item = it;
                 var yield = Crafting.SalvagePreview(C, S, item.Id);
                 string y = yield.Count == 0 ? "—" : string.Join(", ", yield.Select(ic => $"{C.TryItem(ic.Item)?.Name}×{ic.Count}"));
-                ItemUi.Row(item, $"×{S.Count(item.Id)}", () => Confirm.Show($"Salvage {item.Name} into {y}?", "Salvage", () => Done(Crafting.Salvage(C, S, item.Id))), list, yield.Count > 0, Equipment.IsMasterwork(S, item.Id));
+                ItemUi.Row(item, $"×{S.Count(item.Id)}", () => ShowSalvage(detail, item.Name, y, yield.Count > 0, () => Done(Crafting.Salvage(C, S, item.Id))), list, yield.Count > 0, Equipment.IsMasterwork(S, item.Id));
             }
             foreach (var it in broken)
             {
@@ -359,10 +380,23 @@ namespace Convergence.App
                 var yield = Crafting.SalvageBrokenPreview(C, S, item.Id);
                 string y = yield.Count == 0 ? "—" : string.Join(", ", yield.Select(ic => $"{C.TryItem(ic.Item)?.Name}×{ic.Count}"));
                 var row = Ui.MenuRow($"Broken {item.Name}", $"×{S.BrokenCount(item.Id)}",
-                    () => Confirm.Show($"Salvage Broken {item.Name} into {y}?", "Salvage", () => Done(Crafting.SalvageBroken(C, S, item.Id))), list, null, yield.Count > 0);
+                    () => ShowSalvage(detail, $"Broken {item.Name}", y, yield.Count > 0, () => Done(Crafting.SalvageBroken(C, S, item.Id))), list, null, yield.Count > 0);
                 row.KindIcon(RowKind.Item, Art.ItemIcon(item.Id)); // GG-T717
                 row.Q<Label>("label").AddToClassList("dim");
             }
+        }
+
+        /// <summary>GG-T2783: a picked salvage row in the detail pane: what it breaks into and a Salvage commit (it replaced
+        /// a modal confirm) whose OK breaks it.</summary>
+        private static void ShowSalvage(VisualElement w, string name, string yields, bool can, Action salvage)
+        {
+            w.Clear();
+            Ui.Heading(name, w);
+            Ui.Para($"Breaks into {yields}.", w, "dim");
+            var b = RowIcon.IconButton("Salvage", RowKind.Confirm, salvage, "btn--primary", Ui.Actions(w));
+            b.name = "salvage";
+            Ui.Commit(b, () => $"Salvage {name} into {yields}", always: true);
+            Ui.SetEnabled(b, can);
         }
 
         /// <summary>The Repair tab's Repair all button (GG-T544). Not "repair-…": the Blacksmith's tip rings the first
@@ -386,6 +420,7 @@ namespace Convergence.App
             var all = RowIcon.IconButton(due.Count == 0 ? "Nothing needs repair yet" : $"Repair all ({due.Count}) · {Ui.Gold(dueCost)}", RowKind.Confirm,
                 () => Done(Repair.RepairAll(C, S), cue: "camp.repair"), "btn--primary", Ui.Actions(detail));
             all.name = RepairAllButton;
+            Ui.Commit(all, () => Spend(dueCost, $"repairs on {due.Count} piece{(due.Count == 1 ? "" : "s")}", "Repair")); // GG-T2783
             Ui.SetEnabled(all, due.Any(p => Repair.Cost(C, S, p) <= S.Gold));
             bool any = false;
             int sound = 0, worn = 0;

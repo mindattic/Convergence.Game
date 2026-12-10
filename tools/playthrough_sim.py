@@ -279,8 +279,11 @@ def build_facilities(econ, decisions):
                 time.sleep(0.6)
                 continue
             time.sleep(0.5)
-            if call("names", prefix="confirm-"):
-                call("clicktext", text="Build")
+            # GG-T2783: the row shows the facility; its Build button is a commit whose OK builds it.
+            call("click", name="facility-build-detail")
+            time.sleep(0.4)
+            if call("names", prefix="commit-ok"):
+                call("click", name="commit-ok")
                 time.sleep(0.8)
             decisions.append(f"build {c['next']['Name']} cost {cost}: gold {g}->{call('economy')['Gold']}")
             call("back")

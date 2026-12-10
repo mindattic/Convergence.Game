@@ -65,6 +65,7 @@ namespace Convergence.App
             Ui.Field("Costs", Ui.Gold(DustEconomy.GoldFor(buyAmount)), buy, S.Gold >= DustEconomy.GoldFor(buyAmount) ? null : "bad", "aetherist-buy-quote");
             var buyBtn = RowIcon.IconButton($"Buy {buyAmount:N0} {DustEconomy.DustName}", RowKind.Confirm, () => Done(DustEconomy.Buy(C, S, buyAmount), true, "ui.buy"), "btn--primary", buy);
             buyBtn.name = "aetherist-buy";
+            Ui.Commit(buyBtn, () => $"Spend {Ui.Gold(DustEconomy.GoldFor(buyAmount))} for {buyAmount:N0} {DustEconomy.DustName}"); // GG-T2783
             Ui.SetEnabled(buyBtn, buyAmount <= maxBuy);
             return buy;
         }
@@ -98,6 +99,7 @@ namespace Convergence.App
                 if (bark != null) App.Toast(bark, 2.6f);
             }, "btn--primary", refine);
             refineBtn.name = "aetherist-refine";
+            Ui.Commit(refineBtn, () => $"Spend {refineAmount * DustEconomy.DustPerShard:N0} {DustEconomy.DustName} for {ShardText.Of(refineAmount)}"); // GG-T2783
             Ui.SetEnabled(refineBtn, refineAmount <= maxRefine || dust < refineAmount * DustEconomy.DustPerShard);
             return refine;
         }

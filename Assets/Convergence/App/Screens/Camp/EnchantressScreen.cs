@@ -175,6 +175,7 @@ namespace Convergence.App
                 Done(r);
             }, "btn--primary", Ui.Actions(w));
             btn.name = CampTips.CraftButton;
+            Ui.Commit(btn, () => BlacksmithScreen.Spend(ArmorEnchanting.Gold(C, S, enchant), $"{enchant?.Name} on {piece?.Item?.Name}", "Enchant")); // GG-T2783
             Ui.SetEnabled(btn, enchant != null && Ready(enchant));
             Typography.Watch(w);
 

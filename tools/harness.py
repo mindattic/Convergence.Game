@@ -3111,7 +3111,7 @@ def storyarc(run="storyarc", capture=True):
     ok["diamond_bought"] = (save().get("inventory") or {}).get("mat_diamond", 0) == 100
     call("back"); time.sleep(0.6)
     call("click", name="lucky-craft-btn"); time.sleep(0.6)
-    call("click", name="confirm-yes")  # GG-T503: the price and odds are confirmed before paying
+    call("click", name="commit-ok")  # GG-T503/GG-T2783: the price and odds are confirmed on the OK bar before paying
     time.sleep(0.6); shot("19-lucky-reveal"); time.sleep(3.0)
     ok["diamond_spent_on_lucky_craft"] = (save().get("inventory") or {}).get("mat_diamond", 0) == 100 - lucky_cost
     shot("20-after-lucky")
