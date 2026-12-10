@@ -493,5 +493,108 @@ namespace Convergence.Meta
         /// <summary>A roll in [0, 1) springs an encounter on <paramref name="dot"/> (see <see cref="EncounterChance"/>).</summary>
         public static bool RollsEncounter(RoadDot dot, bool firstVisit, bool rightAfterWipe, double roll) =>
             roll < EncounterChance(dot, firstVisit, rightAfterWipe);
+
+        // GG-T2838: travel. A position id is a major's Key or a dot's Id; "" (or null) is the region's start.
+
+        /// <summary>Every position id in walking order: the <see cref="Approach"/> dots, then each major followed by the chain
+        /// leaving it (<see cref="Chains"/>[i]; the last major's is <see cref="Trail"/>).</summary>
+        public List<string> Positions()
+        {
+            var list = new List<string>();
+            foreach (var d in Approach.Dots) list.Add(d.Id);
+            for (int i = 0; i < Majors.Count; i++)
+            {
+                list.Add(Majors[i].Key);
+                var leaving = i < Majors.Count - 1 ? (i < Chains.Count ? Chains[i] : null) : Trail;
+                if (leaving != null) foreach (var d in leaving.Dots) list.Add(d.Id);
+            }
+            if (Majors.Count == 0) foreach (var d in Trail.Dots) list.Add(d.Id);
+            return list;
+        }
+
+        /// <summary>Where <paramref name="id"/> stands in <see cref="Positions"/>: -1 for the start (""/null), -2 when unknown.</summary>
+        public int PositionIndex(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return -1;
+            int i = Positions().FindIndex(p => string.Equals(p, id, StringComparison.OrdinalIgnoreCase));
+            return i >= 0 ? i : -2;
+        }
+
+        /// <summary>The major keyed <paramref name="key"/>, or null.</summary>
+        public RoadMajor Major(string key) =>
+            string.IsNullOrEmpty(key) ? null : Majors.Find(m => string.Equals(m.Key, key, StringComparison.OrdinalIgnoreCase));
+
+        /// <summary>The party may step from <paramref name="from"/> to <paramref name="to"/>: adjacent positions only; back is
+        /// always open; forward needs the spot it leaves passable: the start always, a dot by <see cref="CanPass"/>
+        /// (<paramref name="won"/> by dot id), a Settlement always, a Battle once <paramref name="majorPassed"/> (by key) says
+        /// so. Pure.</summary>
+        public bool CanMove(string from, string to, Func<string, bool> won, Func<string, bool> majorPassed)
+        {
+            int f = PositionIndex(from), t = PositionIndex(to);
+            if (f < -1 || t < -1 || Math.Abs(f - t) != 1) return false;
+            if (t < f) return true;
+            if (f == -1) return true;
+            var dot = Dot(from);
+            if (dot != null) return CanPass(dot, won);
+            var major = Major(from);
+            if (major == null) return false;
+            return major.Kind == RoadNodeKind.Settlement || (majorPassed != null && majorPassed(major.Key));
+        }
+
+        /// <summary>The party's road state in <paramref name="regionId"/> (<see cref="SaveData.Roads"/>), created at the start
+        /// when it has none.</summary>
+        public static RoadSave State(SaveData s, string regionId)
+        {
+            s.Roads ??= new Dictionary<string, RoadSave>(StringComparer.OrdinalIgnoreCase);
+            if (!s.Roads.TryGetValue(regionId ?? "", out var st) || st == null) s.Roads[regionId ?? ""] = st = new RoadSave();
+            return st;
+        }
+
+        /// <summary>Steps the party to <paramref name="to"/> on region <paramref name="regionId"/>'s road (an unknown saved spot
+        /// counts as the start; <see cref="CanMove"/> with <see cref="RoadSave.Won"/> and a Battle passed when its content entry
+        /// <see cref="Progression.IsPassed"/>). Records the spot and the dot visited. Stepping forward onto a Settlement past
+        /// the current checkpoint (<see cref="RoadSave.Checkpoint"/>, else the region's <see cref="SaveData.RegionCheckpoint"/>,
+        /// else one not yet passed) arrives there (<see cref="Checkpoints.Arrive"/>), so walking back never relocks.</summary>
+        public static Result Move(ContentDb c, SaveData s, string regionId, string to)
+        {
+            var region = Progression.Region(c, regionId);
+            if (s == null || region == null) return Result.Fail("No road here");
+            var road = Build(c, s, regionId);
+            var st = State(s, region.Id);
+            string from = road.PositionIndex(st.At) == -2 ? "" : st.At;
+            if (!road.CanMove(from, to, id => st.Won.Contains(id),
+                    key => road.Major(key) is RoadMajor m && Progression.IsPassed(c, s, region, Checkpoints.Anchor(region, m.Entry))))
+                return Result.Fail("The road is closed that way");
+
+            var positions = road.Positions();
+            int f = road.PositionIndex(from), t = road.PositionIndex(to);
+            st.At = t < 0 ? "" : positions[t];
+            var dot = road.Dot(st.At);
+            if (dot != null) st.Visited.Add(dot.Id);
+
+            var major = road.Major(st.At);
+            if (t > f && major != null && major.Kind == RoadNodeKind.Settlement)
+            {
+                int anchor = Checkpoints.Anchor(region, major.Entry);
+                bool past;
+                if (st.Checkpoint != null) past = t > road.PositionIndex(st.Checkpoint);
+                else if (s.RegionCheckpoint.TryGetValue(region.Id, out var key) && !string.IsNullOrEmpty(key))
+                {
+                    int cp = road.PositionIndex(key);
+                    past = cp != -2 ? t > cp : anchor > Checkpoints.CheckpointAnchor(c, s, region); // a camp key: by content order
+                }
+                else past = !Progression.IsPassed(c, s, region, anchor);
+                if (past)
+                {
+                    var arrived = Checkpoints.Arrive(c, s, region.Id, anchor);
+                    if (arrived.Ok)
+                    {
+                        st.Checkpoint = major.Key;
+                        return arrived;
+                    }
+                }
+            }
+            return Result.Success("");
+        }
     }
 }
