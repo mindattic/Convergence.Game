@@ -8,13 +8,18 @@ using static Convergence.Tests.TestKit;
 
 namespace Convergence.Tests
 {
-    /// <summary>The Bloom (GG-T347, BIBLE §22.3.4, STORY.md §5): a new postgame chapter from the owner's eight
-    /// red-blossom-over-white-ruins landscapes, the first chapter after the ending. Where the Hierarch's stolen aether came
+    /// <summary>The Bloom (GG-T347, BIBLE §22.3.4, STORY.md §5): the Reddenwood, the campaign's second region
+    /// (docs/REGIONS.md), from the owner's eight red-blossom-over-white-ruins landscapes. Where the Hierarch's stolen aether came
     /// down, the Bloom grows over broken Concord stone; Redline harvest it, the last Red Seal wardens and the Bulwark burn
     /// it, and moss golems and moon-changed Wild guard it.</summary>
     public class BloomTests
     {
+        /// <summary>The hand-crafted Bloom stages the roster checks cover.</summary>
         private static readonly string[] Stages = { "bloom-01", "bloom-02", "bloom-03" };
+
+        /// <summary>The region's campaign order: the warden's stage (bloom-03) sits after bloom-07.</summary>
+        private static readonly string[] RegionStages =
+            { "bloom-01", "bloom-02", "bloom-04", "bloom-05", "bloom-06", "bloom-07", "bloom-03", "bloom-08", "bloom-09", "bloom-10" };
 
         private static bool OnDisk(string resourceKey) =>
             File.Exists(Path.Combine(RepoRoot, "Assets", "Convergence", "Resources", resourceKey.Replace('/', Path.DirectorySeparatorChar) + ".jpg"))
@@ -29,30 +34,30 @@ namespace Convergence.Tests
             || cls.StartsWith("wolf") || cls.StartsWith("werewolf");
 
         [Test]
-        public void The_bloom_opens_the_postgame_right_after_the_ending_and_validates()
+        public void The_reddenwood_is_the_second_region_ten_stages_long_and_validates()
         {
             var db = Real;
             var ids = db.Campaign.Themes.Select(t => t.Id).ToList();
-            Assert.That(ids.IndexOf("bloom"), Is.EqualTo(ids.IndexOf("cathedral") + 1), "the first chapter after the finale");
-            Assert.That(ids.IndexOf("greenvalley2"), Is.EqualTo(ids.IndexOf("bloom") + 1), "the old postgame follows it");
-            Assert.That(db.Campaign.Ending.Stage, Is.EqualTo("cathedral-03"), "the ending still follows the Hierarch");
+            Assert.That(ids.IndexOf("bloom"), Is.EqualTo(1), "the second region of docs/REGIONS.md");
+            Assert.That(ids[0], Is.EqualTo("greenvalley"), "right after the green valley");
 
             var bloom = db.Campaign.Themes.Single(t => t.Id == "bloom");
-            Assert.That(bloom.Name, Is.EqualTo("The Bloom"));
+            Assert.That(bloom.Name, Is.EqualTo("The Reddenwood"));
             Assert.That(bloom.Backgrounds, Is.EqualTo("bloom"));
-            Assert.That(db.Campaign.Chapters.Any(c => c.Stage == "bloom-03"), "GG-T1480: a chapter crawl follows the Bloom's last stage");
-            Assert.That(bloom.MilestoneReward, Is.EqualTo("chest_gilded"), "a postgame chapter's milestone");
-            Assert.That(bloom.Stages, Is.EqualTo(Stages));
+            Assert.That(bloom.MilestoneReward, Is.EqualTo("chest_gilded"));
+            Assert.That(bloom.Stages, Is.EqualTo(RegionStages), "ten stages, the red seal's warden (bloom-03) after bloom-07");
+            Assert.That(db.Campaign.Chapters.Single(c => c.Id == "ch01").Stage, Is.EqualTo("bloom-10"), "the chapter crawl follows the region's last stage");
+
+            foreach (var id in RegionStages)
+            {
+                var st = db.Stages[id];
+                Assert.That(st.Theme, Is.EqualTo("bloom"), id);
+                Assert.That(st.Waves, Has.Count.EqualTo(5), id);
+                Assert.That(st.Waves.SelectMany(w => w.Enemies).All(e => e.RuleBreak == RuleBreak.None), $"{id}: rule-breakers are main finales only");
+            }
 
             var problems = ContentLoader.Validate(db, PortraitOnDisk).Where(p => p.Contains("bloom")).ToList();
             Assert.That(problems, Is.Empty, string.Join("\n", problems));
-
-            var save = Progression.NewGame(db, "T");
-            Assert.That(Stages.Select(id => Progression.StageRecommendedLevel(db, save, db.Stages[id])), Is.EqualTo(new[] { 25, 26, 27 }),
-                "past the Cathedral's 22-24");
-            Assert.That(Stages.All(id => db.Stages[id].LevelOverride != null), "postgame: a LevelOverride keeps it out of the main campaign");
-            var order = db.CampaignStages().Select(s => s.Id).ToList();
-            Assert.That(order.IndexOf("bloom-01"), Is.EqualTo(SaveMigrations.BloomInsertedAt));
         }
 
         [Test]
@@ -63,7 +68,6 @@ namespace Convergence.Tests
             {
                 var st = db.Stages[id];
                 Assert.That(st.Theme, Is.EqualTo("bloom"), id);
-                Assert.That(st.Name, Does.StartWith("The Bloom"), id);
                 Assert.That(st.Waves, Has.Count.EqualTo(5), id);
                 Assert.That(st.Blocks, Is.Not.Empty, $"{id}: broken white stone as blocks");
                 foreach (var e in st.Waves.SelectMany(w => w.Enemies))
@@ -91,32 +95,6 @@ namespace Convergence.Tests
             Assert.That(set.Count, Is.EqualTo(8), "bloom-00 .. bloom-07");
             Assert.That(Backdrops.Resolve("bloom", 9, s => Backdrops.Probe(s, OnDisk), t => Backdrops.SetOf(Real, t)), Is.EqualTo("Backgrounds/bloom-01"));
             Assert.That(File.Exists(Path.Combine(RepoRoot, "Assets", "Convergence", "Resources", "Tiles", "bloom-00.png")), "the Bloom's board tile");
-        }
-
-        [Test]
-        public void A_save_from_before_the_bloom_keeps_its_frontier_and_armor_sets_follow()
-        {
-            var db = Real;
-            var order = db.CampaignStages().Select(s => s.Id).ToList();
-
-            var postgame = new SaveData { Version = 7, HighestClearedStage = 25 }; // v7 index 25 = The Moors Beyond the Stills II
-            SaveMigrations.Migrate(postgame);
-            Assert.That(postgame.Version, Is.EqualTo(SaveData.CurrentVersion));
-            Assert.That(order[postgame.HighestClearedStage], Is.EqualTo("greenvalley-05"), "the same stage is still its furthest clear");
-            Assert.That(Progression.IsStageUnlocked(postgame, order.IndexOf("bloom-03")), Is.True, "the Bloom opens behind it");
-
-            var finale = new SaveData { Version = 7, HighestClearedStage = 23 }; // the Cathedral III, the finale, cleared
-            SaveMigrations.Migrate(finale);
-            Assert.That(order[finale.HighestClearedStage], Is.EqualTo("cathedral-03"));
-            Assert.That(order[finale.HighestClearedStage + 1], Is.EqualTo("bloom-01"), "next up is the Bloom");
-
-            var older = new SaveData { Version = 6, HighestClearedStage = 22 }; // v6 index 22 = The Moors Beyond the Stills II, through both shifts
-            SaveMigrations.Migrate(older);
-            Assert.That(order[older.HighestClearedStage], Is.EqualTo("greenvalley-05"));
-
-            var levels = db.ArmorSetOrder.ToDictionary(s => s.Id, s => s.Level);
-            Assert.That(levels["templar"], Is.EqualTo(25), "sets below stay put");
-            Assert.That(levels["dreadwyrm"], Is.EqualTo(order.Count), "the top set tracks the whole campaign");
         }
     }
 }
