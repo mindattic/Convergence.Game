@@ -1,5 +1,5 @@
 # Builds a player. Windows default: the development player (with the automation endpoint compiled in).
-#   pwsh tools/build.ps1 [-Release] [-Target|-Platform Windows|Android|iOS|WebGL] [-Dev] [-SkipProse]
+#   pwsh tools/build.ps1 [-Release] [-Target|-Platform Windows|Android|iOS|WebGL] [-Dev] [-SkipProse] [-SkipPrivateAssets]
 # Android (GG-T478, docs/RELEASE_BUILD.md): the Google Play bundle Build/AndroidRelease/Convergence.aab (IL2CPP, ARM64,
 # version code = commit count), signed with the upload key named in the git-ignored android-signing.env (or GG_ANDROID_*
 # environment variables), debug-signed when there is none. -Dev instead builds the emulator APK
@@ -8,17 +8,26 @@
 # uploads it. GG_IOS_TEAM_ID in the environment turns on automatic signing for that team. -Dev: a development export.
 # GG-T355: first pulls the latest published story text from Prose into Content/Text (tools/prose-sync.ps1); with the
 # Hub offline it warns and builds with the committed snapshot. -SkipProse (or GG_SKIP_PROSE=1) skips the pull.
+# GG-T2906: then copies the private MindAttic.Assets repo's game-ready SFX and music into the git-ignored part of
+# Resources/Audio (tools/private-assets.ps1) and stops if that checkout is missing. -SkipPrivateAssets (or
+# GG_SKIP_PRIVATE_ASSETS=1) builds with the tracked placeholder audio only.
 param(
     [switch]$Release,
     [Alias("Platform")]
     [ValidateSet("Windows", "Android", "iOS", "WebGL")]
     [string]$Target = "Windows",
     [switch]$Dev,
-    [switch]$SkipProse
+    [switch]$SkipProse,
+    [switch]$SkipPrivateAssets
 )
 & "$PSScriptRoot/prose-sync.ps1" -Skip:$SkipProse
 # The Unity-side pre-build hook (ConvergenceBuild.SyncProse) sees this and does not pull a second time.
 $env:GG_PROSE_SYNCED = "1"
+
+& "$PSScriptRoot/private-assets.ps1" -Skip:$SkipPrivateAssets
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+# ConvergenceBuild.SyncPrivateAssets sees this and does not copy a second time.
+$env:GG_PRIVATE_ASSETS_SYNCED = "1"
 
 if ($Target -eq "Android" -and -not $Dev) {
     # Signing secrets live only in this git-ignored file or the environment; they reach Unity as environment variables

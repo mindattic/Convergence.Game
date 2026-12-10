@@ -495,6 +495,49 @@ namespace Convergence.EditorTools
             catch (Exception e) { Debug.LogWarning("[Build] Prose sync failed (" + e.Message + "); committed Content/Text snapshot"); }
         }
 
+        /// <summary>GG-T2906: true once this editor session copied the private assets for the build in progress.</summary>
+        internal static bool PrivateAssetsSynced;
+
+        /// <summary>
+        /// GG-T2906: copy the private MindAttic.Assets repo's game-ready SFX and music into the git-ignored part of
+        /// Resources/Audio (tools/private-assets.ps1) so a build ships them while the public repo never holds them.
+        /// Fails the build when that checkout is missing. Skipped with -skipPrivateAssets on the command line or
+        /// GG_SKIP_PRIVATE_ASSETS=1 (tracked placeholder audio only), and when tools/build.ps1 already ran it
+        /// (GG_PRIVATE_ASSETS_SYNCED=1).
+        /// </summary>
+        public static void SyncPrivateAssets()
+        {
+            if (PrivateAssetsSynced) return;
+            PrivateAssetsSynced = true;
+            if (CommandLine("-skipPrivateAssets") || Environment.GetEnvironmentVariable("GG_SKIP_PRIVATE_ASSETS") == "1")
+            {
+                Debug.Log("[Build] private assets skipped: tracked placeholder audio only");
+                return;
+            }
+            if (Environment.GetEnvironmentVariable("GG_PRIVATE_ASSETS_SYNCED") == "1") return;
+            var script = Path.GetFullPath("tools/private-assets.ps1");
+            if (!File.Exists(script)) throw new UnityEditor.Build.BuildFailedException("[Build] no tools/private-assets.ps1");
+            var psi = new System.Diagnostics.ProcessStartInfo("powershell",
+                $"-NoProfile -ExecutionPolicy Bypass -File \"{script}\"")
+            {
+                UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true,
+                CreateNoWindow = true, WorkingDirectory = Path.GetFullPath("."),
+            };
+            using var p = System.Diagnostics.Process.Start(psi);
+            var stdout = p.StandardOutput.ReadToEndAsync();
+            var stderr = p.StandardError.ReadToEndAsync();
+            if (!p.WaitForExit(10 * 60 * 1000))
+            {
+                try { p.Kill(); } catch { /* already gone */ }
+                throw new UnityEditor.Build.BuildFailedException("[Build] private assets copy timed out");
+            }
+            var output = stdout.Result + stderr.Result;
+            if (p.ExitCode != 0)
+                throw new UnityEditor.Build.BuildFailedException("[Build] private assets copy failed (set GG_SKIP_PRIVATE_ASSETS=1 to build without them):\n" + output);
+            Debug.Log("[Build] private assets:\n" + output);
+            AssetDatabase.Refresh();
+        }
+
         private static BuildResult lastResult = BuildResult.Unknown;
 
         /// <param name="store">GG-T2446: a store build (Play bundle, release iOS export), compiled with
@@ -502,6 +545,7 @@ namespace Convergence.EditorTools
         private static void Build(BuildTarget target, string output, bool development, bool exitWhenDone = true, bool store = false)
         {
             SyncProse();
+            SyncPrivateAssets();
             EnsureScene();
             Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(output)) ?? ".");
             var options = new BuildPlayerOptions
@@ -607,13 +651,18 @@ namespace Convergence.EditorTools
     }
 
     /// <summary>
-    /// GG-T355: a build started any other way (File > Build) still pulls Prose text first. Builds through
+    /// GG-T355: a build started any other way (File > Build) still pulls Prose text (and, GG-T2906, copies the
+    /// private assets) first. Builds through
     /// <see cref="ConvergenceBuild"/> have already synced, so this does nothing for them.
     /// </summary>
     public sealed class ConvergenceProsePreBuild : UnityEditor.Build.IPreprocessBuildWithReport
     {
         public int callbackOrder => -100;
-        public void OnPreprocessBuild(BuildReport report) => ConvergenceBuild.SyncProse();
+        public void OnPreprocessBuild(BuildReport report)
+        {
+            ConvergenceBuild.SyncProse();
+            ConvergenceBuild.SyncPrivateAssets(); // GG-T2906
+        }
     }
 
     /// <summary>Import settings by folder so no asset ever needs hand-tuning in the Inspector.</summary>

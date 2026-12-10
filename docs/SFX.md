@@ -12,6 +12,18 @@ variant `-00`, the asset naming rule (GG-T561/GG-T562, `Core/Content/AssetNames`
 `battle-hit-00..06`); `ui.back` shares `ui-click-00`. Every file is synthesized by `Convergence.Studio/tools/make_sfx.py` (MindAttic's own, normalised to
 −16 LUFS, ≤ −1 dBTP). Groups: `ui.*`, `battle.*`, `element.*`, `status.*`, `story.*`, and since GG-T465 `camp.*`.
 
+**Private library sounds (GG-T2906).** Licensed library SFX (Sonniss GDC bundles and the like) may ship inside the
+game but not sit in this public repo. `tools/sfx_import.py` (GG-T2902) processes them into the private repo
+`MindAttic.Assets` (`Sfx/<pack>/<stem>-NN.ogg`, Git LFS, `SOURCES.md` per pack), cloned next to this one. Every build
+copies them in first: `tools/build.ps1` and the Unity build hook (`ConvergenceBuild.SyncPrivateAssets`, also on
+File > Build) run `tools/private-assets.ps1`, which copies `Sfx/**/*.ogg` flat into `Resources/Audio/Sfx/` and writes
+a self-ignoring `.gitignore` there listing exactly the copied files and their `.meta`s, so git never sees them. A
+name the repo already tracks (a synthesized placeholder) wins and the private copy is skipped with a warning: `git rm`
+the placeholder to switch that cue over. Files dropped from MindAttic.Assets are deleted on the next run. Without the
+checkout the build stops with instructions; `-SkipPrivateAssets` / `GG_SKIP_PRIVATE_ASSETS=1` builds on the tracked
+placeholders only, `MINDATTIC_ASSETS` points elsewhere, `-DryRun` lists what would change. Run it by hand
+(`pwsh tools/private-assets.ps1`) to hear new imports in the editor.
+
 ## New cues (GG-T465)
 
 | Cue | Sound | Plays on |

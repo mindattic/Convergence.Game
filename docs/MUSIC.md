@@ -25,6 +25,10 @@ track already imported (`tools/music_sources.json`); an existing track is never 
 It then prints the playlists to list the track in. Add its name to the region's `Music` list (or `HubMusic`,
 or a `MomentMusic` list). Once a region has four of its own, its `MusicBorrow` list stops being used.
 
+Tracks may also live in the private `MindAttic.Assets` repo's `Music/` (GG-T2906): every build copies them flat
+into `Resources/Audio/Music/`, git-ignored there, by `tools/private-assets.ps1` (details in [SFX.md](SFX.md),
+"Private library sounds"). The tracks committed here stay as they are.
+
 ## The first 19 tracks (2026-11-20)
 
 Analysed with ffmpeg + numpy (tempo, key, loudness, dynamics, brightness, bass weight, energy arc) and
