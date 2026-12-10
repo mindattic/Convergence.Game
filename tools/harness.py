@@ -3045,12 +3045,12 @@ def storyarc(run="storyarc", capture=True):
     ok["gv1_forced_win"] = (call("devwin") or {}).get("ok") is True
     time.sleep(1.5); _skip_levelups(st())
     _wait_screen("postbattle", 6); time.sleep(0.8); shot("06-gv1-results")
-    ok["wanderer_on_results"] = any("lingers to talk" in str(t).lower() for t in call("texts"))
-    talk = sorted(call("names", prefix="wanderer-talk-") or [])
-    if talk:
-        call("click", name=talk[0]); time.sleep(1.5)
-        _drain_story(seen, "06b-wanderer-talk"); time.sleep(1.0); shot("06c-gv1-results-after-talk")
-    ok["wanderer_conversation"] = any(str(d).startswith("wanderer_") for d in save().get("seen", []))
+    # GG-T2751: the wits talk is gone (GG-T2712/GG-T2713); the results show one wanderer row, joined at full trust or
+    # going on their way, beside its trust gauge (PostBattleScreen.WandererRow, BIBLE 25.11.2).
+    joined = bool(call("names", prefix="results-wanderer-joined"))
+    parted = bool(call("names", prefix="results-wanderer-parted"))
+    ok["wanderer_on_results"] = (joined or parted) and bool(call("names", prefix="wanderer-trust"))
+    ok["wanderer_outcome_row"] = joined != parted
     call("click", name="continue"); time.sleep(1.5)
     before = len(seen)
     _drain_story(seen, "07-after-gv1")
