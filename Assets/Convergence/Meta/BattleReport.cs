@@ -92,6 +92,9 @@ namespace Convergence.Meta
         public bool WandererJoined;
         /// <summary>The wanderer's trust at battle's end, of <see cref="WandererTrustNeeded"/> (the results screen's gauge).</summary>
         public int WandererTrust, WandererTrustNeeded;
+        /// <summary>GG-T2756: the wanderer is a request's hero (GG-T2621) who didn't join: the item id they asked for, to be
+        /// brought back to this stage. Null otherwise.</summary>
+        public string WandererAsked;
         // Crucible (§22.10)
         public bool Crucible;
         /// <summary>Waves fully cleared before the party fell or left.</summary>

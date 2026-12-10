@@ -46,9 +46,13 @@ namespace Convergence.Meta
             // A stage still holding an authored guest or recruitable the player hasn't won keeps that meeting to itself; once
             // they've joined, a hunt there (GG-T388) can meet a wanderer like anywhere else.
             if (stage.Waves.Any(w => (w.Guests?.Any(g => s.Hero(g.Class) == null) ?? false) || (w.Recruitables?.Any(r => s.Hero(r.Class) == null) ?? false))) return null;
+            // GG-T2756: a request (GG-T2621) met here fields its hero, every time it's due (no chance roll), from the first wave.
+            var req = Requests.At(c, s, stage.Id);
+            if (req != null && c.TryClass(req.Hero) != null) return new WandererSpec { Class = req.Hero, Wave = 0 };
             var rng = new Random(SeedFor(s, stage.Id, battleSeed));
             if (rng.NextDouble() >= Chance) return null;
-            var pool = Local(c, Pool(c, s), stage.Id);
+            // A hero with a request not yet joined is met only at its entry, never as a random wanderer on the road.
+            var pool = Local(c, Pool(c, s).Where(id => !RequestHero(c, s, id)).ToList(), stage.Id);
             if (pool.Count == 0) return null;
             // Early in the stage, so there's a real fight to earn their trust in.
             return new WandererSpec { Class = pool[rng.Next(pool.Count)], Wave = rng.Next(Math.Min(2, stage.Waves.Count)) };
@@ -78,6 +82,14 @@ namespace Convergence.Meta
             return local.Count > 0 ? local : pool;
         }
 
+        /// <summary>GG-T2756: <paramref name="classId"/> is the hero of a request (GG-T2621) not yet joined.</summary>
+        public static bool RequestHero(ContentDb c, SaveData s, string classId)
+        {
+            foreach (var r in c.Requests)
+                if (r != null && string.Equals(r.Hero, classId, StringComparison.OrdinalIgnoreCase) && Requests.State(s, r) != RequestState.Joined) return true;
+            return false;
+        }
+
         public static int SeedFor(SaveData s, string stageId, int battleSeed)
         {
             unchecked
@@ -104,10 +116,39 @@ namespace Convergence.Meta
             if (u == null) return;
             rep.WandererTrust = u.Trust;
             rep.WandererTrustNeeded = u.TrustNeeded;
-            if (battle.Phase != BattlePhase.Victory || !u.Alive || !u.IsHero || s.Hero(u.Def.Id) != null) return;
+            bool won = battle.Phase == BattlePhase.Victory && u.Alive && u.IsHero && s.Hero(u.Def.Id) == null;
+            // GG-T2756: a request's hero (GG-T2621) asks at the first meeting and never joins then, even at full trust; met
+            // again with the item held, a full-trust victory hands it over and they join. Short of that they ask again.
+            var req = RequestFor(c, battle);
+            if (req != null)
+            {
+                var st = Requests.State(s, req);
+                if (st == RequestState.Joined) return;
+                if (st == RequestState.NotMet) { Requests.Meet(s, req); rep.WandererAsked = req.Item; return; }
+                if (st == RequestState.Held && won && Requests.HandOver(s, req, battle.Stage.Id, u.Trust, u.TrustNeeded))
+                {
+                    BattleFactory.JoinRoster(c, s, u.Def.Id, u.Level, u.Hp, u.MaxHp, JoinRoute.Rapport);
+                    rep.WandererJoined = true;
+                    return;
+                }
+                rep.WandererAsked = req.Item;
+                return;
+            }
+            if (!won) return;
             if (u.Trust < u.TrustNeeded) return;
             BattleFactory.JoinRoster(c, s, u.Def.Id, u.Level, u.Hp, u.MaxHp, JoinRoute.Rapport);
             rep.WandererJoined = true;
+        }
+
+        /// <summary>The request (GG-T2621) whose hero is this battle's wanderer at its entry stage, if any.</summary>
+        private static RequestDef RequestFor(ContentDb c, BattleState battle)
+        {
+            var stageId = battle.Stage?.Id;
+            if (c == null || stageId == null) return null;
+            foreach (var r in c.Requests)
+                if (r != null && string.Equals(r.Hero, battle.Wanderer, StringComparison.OrdinalIgnoreCase)
+                    && string.Equals(r.Entry, stageId, StringComparison.OrdinalIgnoreCase)) return r;
+            return null;
         }
     }
 }

@@ -834,6 +834,24 @@ namespace Convergence.App
             gauge.name = "wanderer-trust";
             gauge.tooltip = $"Trust {report.WandererTrust}/{report.WandererTrustNeeded}";
             Ui.Margin(gauge, left: Space.S8);
+            // GG-T2756: a request's hero (GG-T2621) who didn't join says what they asked for; the row taps to the details.
+            if (!joined && report.WandererAsked != null)
+            {
+                var item = c.TryItem(report.WandererAsked)?.Name ?? report.WandererAsked;
+                row.Q<Label>("label").text = $"{name} asked for {item} — bring it back here";
+                row.pickingMode = PickingMode.Position;
+                row.RegisterCallback<ClickEvent>(ev =>
+                {
+                    ev.StopPropagation();
+                    InspectCard.ShowTerm(row, new GlossaryEntry
+                    {
+                        Id = "request",
+                        Term = $"{name}'s request",
+                        Text = $"{name} wants {item}. Find it later on the road, then come back to this stage with it: win here with "
+                            + $"{name} standing and their trust full, hand it over and they join the caravan.",
+                    });
+                });
+            }
         }
 
         private IEnumerator RevealRow(VisualElement row, float delay)
