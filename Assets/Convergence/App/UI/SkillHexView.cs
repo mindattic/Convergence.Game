@@ -63,6 +63,7 @@ namespace Convergence.App
         private HashSet<(int Q, int R)> bought = new HashSet<(int, int)>();
         private HashSet<(int Q, int R)> preview = new HashSet<(int, int)>();
         private HashSet<(int Q, int R)> frontier = new HashSet<(int, int)>();
+        private HashSet<(int Q, int R)> planned = new HashSet<(int, int)>();
         private (int Q, int R)? selected;
 
         // GG-T2852: node art as child elements in board space, so they pan and zoom with the drawn board. Built once.
@@ -298,6 +299,18 @@ namespace Convergence.App
             MarkDirtyRepaint();
         }
 
+        /// <summary>GG-T2861: the nodes on the hero's shopping list (<see cref="SkillHexCart.Plan"/>), drawn with a dashed
+        /// gold ring of their own, wider than the frontier's, so a planned node reads apart from one merely buyable; null or
+        /// empty clears it.</summary>
+        public void SetPlanned(IEnumerable<(int Q, int R)> points)
+        {
+            planned = new HashSet<(int, int)>(points ?? Array.Empty<(int, int)>());
+            MarkDirtyRepaint();
+        }
+
+        /// <summary>Whether <paramref name="pt"/> is on the shopping list.</summary>
+        public bool IsPlanned((int Q, int R) pt) => planned.Contains(pt);
+
         /// <summary>Whether <paramref name="pt"/> is marked buyable next.</summary>
         public bool OnFrontier((int Q, int R) pt) => frontier.Contains(pt);
 
@@ -469,6 +482,20 @@ namespace Convergence.App
                     var kind = Board.Node(pt)?.Kind;
                     float r = kind == SkillHexNodeKind.Ability ? AbilityRadius + 3.5f : kind == SkillHexNodeKind.Passive ? PassiveRadius + 3f : 6f;
                     Shapes.Ring(p, PositionOf(pt), r, fr);
+                }
+            }
+
+            // GG-T2861: planned nodes (the shopping list) in a broken gold ring, outside the frontier's ring.
+            if (planned.Count > 0)
+            {
+                var pl = new ShapeStyle { Width = 2.5f, Fill = WithAlpha(Palette.Gold, 0.95f) };
+                foreach (var pt in planned)
+                {
+                    if (!Board.Contains(pt)) continue;
+                    var kind = Board.Node(pt)?.Kind;
+                    float r = kind == SkillHexNodeKind.Ability ? AbilityRadius + 7f : kind == SkillHexNodeKind.Passive ? PassiveRadius + 6f : 9f;
+                    var at = PositionOf(pt);
+                    for (int i = 0; i < 4; i++) Shapes.Ring(p, at, r, pl, i * 90f + 15f, 60f);
                 }
             }
 

@@ -93,6 +93,32 @@ namespace Convergence.Meta
             return Result.Success($"Bought {route.Count} node{(route.Count == 1 ? "" : "s")}");
         }
 
+        /// <summary>GG-T2861: buys a <see cref="SkillHexCart"/>'s plan node by node, in its order, when the hero can pay for
+        /// all of it and every node connects to one owned or bought before it; nothing changes otherwise.</summary>
+        public static Result BuyPlan(ContentDb c, HeroSave h, IReadOnlyList<(int Q, int R)> plan)
+        {
+            var board = Board(c);
+            if (board == null || h == null) return Result.Fail("No skill hexagon");
+            if (plan == null || plan.Count == 0) return Result.Fail("The list is empty");
+            var owned = Owned(h);
+            if (owned.Count == 0) return Result.Fail("Not on the board yet");
+            var todo = plan.Where(pt => !owned.Owns(pt)).Distinct().ToList();
+            if (todo.Count == 0) return Result.Fail("Already owned");
+            if (!SkillHexCart.ValidOrder(board, owned.Nodes, todo)) return Result.Fail("The list no longer connects");
+            int cost = board.SpCost(todo, owned.Nodes);
+            if (h.SkillPoints < cost) return Result.Fail($"Needs {cost} skill points ({h.SkillPoints} now)");
+            var learned = new List<string>();
+            foreach (var pt in todo)
+            {
+                var r = Buy(c, h, pt);
+                if (!r.Ok) return r;
+                var n = board.Node(pt);
+                if (n != null && n.Kind == SkillHexNodeKind.Ability) learned.Add(c.TryAbility(n.Ability)?.Name ?? n.Ability);
+            }
+            return Result.Success($"Bought {todo.Count} node{(todo.Count == 1 ? "" : "s")} for {cost} SP" +
+                (learned.Count > 0 ? " · learned " + string.Join(", ", learned) : ""));
+        }
+
         // The Inn's Respec on the skill board (§25.6.3, GG-T53 → GG-T1088): same cost model as the retired talent respec.
         public const int RespecBaseGold = 100;
         public const int RespecGoldPerLevel = 50;
