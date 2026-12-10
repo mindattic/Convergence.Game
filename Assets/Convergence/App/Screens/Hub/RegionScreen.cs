@@ -152,9 +152,19 @@ namespace Convergence.App
             int start = focusAt ?? frontier;
             VisualElement focus = null;
             int lockedStages = 0, lockedBeats = 0;
-            for (int i = 0; i < region.Entries.Count; i++)
+            // GG-T2745 (§34.4): the list as the player sees it, camps placed in play merged in (Checkpoints.Entries). The
+            // content index i counts only the region's own entries, so Progression lookups stay on ThemeDef.Entries.
+            int standing = open ? Checkpoints.StandingOn(C, S, region) : -2;
+            int i = -1;
+            foreach (var e in Checkpoints.Entries(C, S, region))
             {
-                var e = region.Entries[i];
+                if (e != null && e.Kind == EntryKind.Camp)
+                {
+                    int anchor = Checkpoints.Anchor(region, e);
+                    if (anchor >= -1 && anchor < frontier) CampRow(region, e, anchor, list);
+                    continue;
+                }
+                i++;
                 if (e == null) continue;
                 bool reachable = e.Kind == EntryKind.Stage ? Progression.IsStageEntryOpen(C, S, region, i) : Progression.IsEntryOpen(C, S, region, i);
                 if (!reachable && i > frontier)
@@ -162,8 +172,11 @@ namespace Convergence.App
                     if (e.Kind == EntryKind.Stage) lockedStages++; else lockedBeats++;
                     continue;
                 }
-                var row = e.Kind == EntryKind.Stage ? StageRow(region, e, stages, list) : BeatRow(region, i, list);
+                var row = e.Kind == EntryKind.Stage ? StageRow(region, e, stages, list)
+                    : e.Kind == EntryKind.Settlement ? SettlementRow(region, i, list)
+                    : BeatRow(region, i, list);
                 if (row != null && focus == null && i >= start) focus = row;
+                if (i == standing) MakeCampRow(region, i, list);
             }
             if (lockedStages + lockedBeats > 0)
             {
@@ -223,6 +236,89 @@ namespace Convergence.App
             row.name = "entry-beat-" + e.Id;
             RowIcon.Badge(row.KindIcon(kind), seen ? RowKind.Cleared : RowKind.New);
             return row;
+        }
+
+        /// <summary>GG-T2745 (§34.4): a Camping entry the party has passed: tapping it rests there for free
+        /// (<see cref="Checkpoints.Rest"/>: every hero to max HP, the camp becomes the region's checkpoint, entries past the
+        /// next one lock again), then the list comes back scrolled to the entry after it.</summary>
+        private VisualElement CampRow(ThemeDef region, EntryDef e, int anchor, VisualElement list)
+        {
+            string rid = region.Id;
+            bool checkpoint = S.RegionCheckpoint.TryGetValue(rid, out var key) && key == Progression.EntryKey(e);
+            var row = Row("Camp", checkpoint ? "Checkpoint · Rest" : "Rest", () => Rested(Checkpoints.Rest(C, S, rid, e), rid, anchor + 1), list, true);
+            row.name = "entry-camp-" + (string.IsNullOrEmpty(e.Id) ? "start" : e.Id);
+            Tip(row.KindIcon(RowKind.Home), "camp-kit");
+            Tip(row.Q<Label>("value"), "camp-kit");
+            return row;
+        }
+
+        /// <summary>GG-T2745 (§34.4): the "Make camp" offer right after the entry the party stands on
+        /// (<see cref="Checkpoints.StandingOn"/>), when no camp is there yet and it isn't a settlement (a natural camp):
+        /// <see cref="Checkpoints.MakeCamp"/> spends a Camp Kit, rests the party and makes the camp the checkpoint. With no
+        /// kit the row stays, dimmed, saying why.</summary>
+        private void MakeCampRow(ThemeDef region, int standing, VisualElement list)
+        {
+            if (standing < 0 || standing >= region.Entries.Count) return;
+            var at = region.Entries[standing];
+            if (at == null || at.Kind == EntryKind.Settlement || Checkpoints.HasCamp(S, region.Id, Progression.EntryKey(at))) return;
+            string rid = region.Id;
+            bool kit = CampKits.Count(S) > 0;
+            var row = Row("Make camp", kit ? "1 Camp Kit" : "No Camp Kit", () => Rested(Checkpoints.MakeCamp(C, S, rid, standing), rid, standing + 1), list, kit);
+            row.name = "region-make-camp";
+            Tip(row.KindIcon(RowKind.Home), "camp-kit");
+            Tip(row.Q<Label>("value"), "camp-kit");
+        }
+
+        /// <summary>GG-T2745 (§34.4, §34.5): a Settlement entry, named from settlements.json (placeholder until its Prose
+        /// name lands). The first tap arrives (<see cref="Checkpoints.Arrive"/>: seen, rested, the checkpoint); later taps
+        /// rest there again for free (<see cref="Checkpoints.Rest"/>).</summary>
+        private VisualElement SettlementRow(ThemeDef region, int index, VisualElement list)
+        {
+            var e = region.Entries[index];
+            string rid = region.Id;
+            bool seen = Progression.IsSeen(S, e);
+            var row = Row(e.Name ?? SettlementName(e.Id), seen ? "Rest" : "Arrive", () =>
+                Rested(seen ? Checkpoints.Rest(C, S, rid, e) : Checkpoints.Arrive(C, S, rid, index), rid, index + 1), list, true);
+            row.name = "entry-settlement-" + e.Id;
+            var icon = row.KindIcon(RowKind.Station);
+            RowIcon.Badge(icon, seen ? RowKind.Cleared : RowKind.New);
+            CodeTip(icon, SettlementTip);
+            CodeTip(row.Q<Label>("value"), SettlementTip);
+            return row;
+        }
+
+        /// <summary>A settlement's shown name: its settlements.json Name once Prose has joined it, else its id read as words.</summary>
+        private string SettlementName(string id)
+        {
+            if (id != null && C.Settlements.TryGetValue(id, out var sd) && !string.IsNullOrEmpty(sd.Name) && !sd.Name.StartsWith(SettlementDef.KeyPrefix))
+                return sd.Name;
+            if (string.IsNullOrEmpty(id)) return "Settlement";
+            var words = id.Replace('-', ' ').Replace('_', ' ');
+            return char.ToUpperInvariant(words[0]) + words.Substring(1);
+        }
+
+        private static readonly GlossaryEntry SettlementTip = new GlossaryEntry
+        {
+            Id = "settlement", Term = "Settlement",
+            Text = "A town on the road. Reaching it rests the party to full and makes it this region's checkpoint; resting here again is free.",
+        };
+
+        /// <summary>After a camp or settlement rest: a refusal toasts why; a rest saves, says so and brings the list back
+        /// scrolled to <paramref name="focus"/>.</summary>
+        private void Rested(Result r, string rid, int focus)
+        {
+            if (!r.Ok) { App.Toast(r.Message ?? "Can't rest here"); App.Audio.Sfx("ui.error"); return; }
+            App.Persist();
+            App.Toast(r.Message ?? "The party is fully rested");
+            App.Router.Replace(new RegionScreen(rid, focus));
+        }
+
+        /// <summary>A tap-tip from a term defined in code (no glossary entry yet).</summary>
+        private static void CodeTip(VisualElement el, GlossaryEntry entry)
+        {
+            if (el == null) return;
+            el.pickingMode = PickingMode.Position;
+            el.RegisterCallback<ClickEvent>(ev => { ev.StopPropagation(); InspectCard.ShowTerm(el, entry); });
         }
 
         /// <summary>GG-T2718: an open beat row plays (or replays) its beat in this page's place: a Dialogue entry its

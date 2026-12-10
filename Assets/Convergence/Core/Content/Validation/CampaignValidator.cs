@@ -34,6 +34,8 @@ namespace Convergence.Core.Content
                     var e = t.Entries[i];
                     string w = $"theme {t.Id} entry {i + 1}";
                     if (e == null) { p.Add($"{w}: null entry"); continue; }
+                    // GG-T2745 (§34.4): camps exist only in the save (SaveData.Camps, merged by Checkpoints.Entries).
+                    if (e.Kind == EntryKind.Camp) { p.Add($"{w}: a Camping entry is placed in play, never listed in campaign.json"); continue; }
                     if (e.Kind == EntryKind.Stage && e.Id == null) continue; // StageValidator: "a null entry in Stages"
                     if (string.IsNullOrWhiteSpace(e.Id)) { p.Add($"{w}: needs an Id"); continue; }
                     w = $"theme {t.Id} entry {e.Kind} '{e.Id}'";
