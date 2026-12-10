@@ -92,7 +92,7 @@ namespace Convergence.App
             for (int i = f + dir; ; i += dir)
             {
                 string next = i < 0 ? "" : positions[i];
-                if (!road.CanMove(prev, next, id => st.Won.Contains(id),
+                if (!road.CanMove(prev, next, road.Passed(S),
                         key => road.Major(key) is RoadMajor m && Progression.IsPassed(C, S, region, Checkpoints.Anchor(region, m.Entry))))
                     return null;
                 path.Add(next);

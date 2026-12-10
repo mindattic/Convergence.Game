@@ -285,12 +285,6 @@ namespace Convergence.App
         /// <summary>GG-T2373: the Learn lesson's id (its save flag is "lesson:camp-sunder").</summary>
         private const string SunderLesson = "camp-sunder";
 
-        /// <summary>GG-T2378: world.json's region and Waystone node the ward battle wakes.</summary>
-        private const string PrologueRegion = "greenvalley", WardStone = "ward-stone";
-
-        /// <summary>GG-T2385: world.json's node for the hamlet of Tithe, where a skipped prologue leaves the caravan camped.</summary>
-        private const string Hamlet = "tithe";
-
         /// <summary>GG-T2381: the Stone step's lesson (save flag "lesson:camp-bolt"): the Collector's chest, its Tome of
         /// Bolt, and the Red Mage who reads it.</summary>
         private const string BoltLesson = "camp-bolt", BoltChest = "chest_tithe", BoltTome = "tome_bolt", BoltHero = "redmage", BoltSkill = "bolt";
@@ -303,8 +297,9 @@ namespace Convergence.App
 
         /// <summary>GG-T2383: Start Campaign's Skip, or Skip tutorial during a prologue step: the prologue's outcome without
         /// playing it. The Red Mage joins, the Barbarian knows Sunder and the Red Mage Bolt, two Healing Potions are in the
-        /// bag and on a bar, the Medic Wagon is granted, every prologue battle is cleared, the ward stone wakes and the
-        /// onboarding is done; Camp opens, camped. First-time lessons stay on.</summary>
+        /// bag and on a bar, the Medic Wagon is granted, every prologue battle is cleared, the onboarding is done and (GG-T2887)
+        /// every prologue stop on greenvalley's road is passed, its waystone woken and the party standing there, past them
+        /// (<see cref="RegionRoad.SkipPrologue"/>); Camp opens, camped. First-time lessons stay on.</summary>
         public static GameScreen SkipPrologue()
         {
             var app = GameApp.I;
@@ -330,27 +325,11 @@ namespace Convergence.App
             s.ClearedDrills ??= new HashSet<string>();
             foreach (var id in c.Campaign?.Prologue ?? new List<string>())
                 if (id != null) s.ClearedDrills.Add(id);
-            WakeWardStone(c, s);
             Onboarding.Finish(s);
-            CampAtHamlet(c, s);
+            RegionRoad.SkipPrologue(c, s);
+            TravelRules.MakeCamp(s);
             app.Persist();
             return new HubScreen();
-        }
-
-        /// <summary>GG-T2385: places the caravan camped at the hamlet of Tithe on the prologue's region map; without that
-        /// node in world.json it just makes camp where it is.</summary>
-        private static void CampAtHamlet(ContentDb c, SaveData s)
-        {
-            var region = c.Region(PrologueRegion);
-            if (region?.TryNode(Hamlet) != null && s.World != null)
-            {
-                s.World.RegionId = region.Id;
-                s.World.NodeId = Hamlet;
-                s.World.Route = new List<string>();
-                s.World.Distance = 0;
-                WorldSaveAdapter.PlaceOnRoute(s, c); // GG-T2490: Tithe is a waypoint; the vault and the bridge before it are visited
-            }
-            TravelRules.MakeCamp(s);
         }
 
         /// <summary>Prologue step <paramref name="i"/>, its checkpoint written as it starts: its Prologue scenes, one after
@@ -511,25 +490,10 @@ namespace Convergence.App
                     return PrologueAt(on ? OnboardingStep.Withdraw : OnboardingStep.Bridge);
                 case RematchBattle: return PrologueAt(OnboardingStep.Stone);
                 case WardBattle:
-                    WakeWardStone(app.Content, app.Save);
+                    RegionRoad.WakeStone(app.Content, app.Save); // GG-T2887: the road's waystone, not world.json's node
                     return PrologueStep(PrologueSteps.Length);
                 default: return new HubScreen();
             }
-        }
-
-        /// <summary>GG-T2378: the ward won clears the prologue waystone's guardian and wakes the stone, its Dust clock
-        /// starting at the world clock's minute. Nothing happens when world.json has no such stone.</summary>
-        private static void WakeWardStone(ContentDb c, SaveData s)
-        {
-            var region = c.Region(PrologueRegion);
-            if (region?.TryNode(WardStone) == null || s.World == null) return;
-            var r = WorldSaveAdapter.Region(s.World, region.Id);
-            var stones = WorldSaveAdapter.Waystones(r, region);
-            var dust = WorldSaveAdapter.Dust(r, stones);
-            stones.ClearGuardian(WardStone);
-            if (!dust.Wake(WardStone, WardStone, WorldSaveAdapter.Clock(s.World).Minutes)) return;
-            WorldSaveAdapter.Store(r, stones);
-            WorldSaveAdapter.Store(r, dust);
         }
 
         private static GameScreen PrologueAt(OnboardingStep step) => PrologueStep(Array.IndexOf(PrologueSteps, step));

@@ -346,7 +346,9 @@ namespace Convergence.Tests
             Assert.That(RegionRoad.State(back, RegionRoad.PrologueRegion).Prologue.Contains("STAGE:PROLOGUE-VAULT"), Is.True, "case-folded");
             back.Onboarding.Step = OnboardingStep.Done;
             Assert.That(RegionRoad.ProloguePassed(back, "Stage:prologue-ward"), Is.True, "a finished onboarding passed them all");
-            Assert.That(RegionRoad.Build(c, back, RegionRoad.PrologueRegion).Approach.Dots.Where(d => d.Prologue).All(d => RegionRoad.CanPass(d, null)), Is.True);
+            var road = RegionRoad.Build(c, back, RegionRoad.PrologueRegion);
+            Assert.That(road.Approach.Dots.Where(d => d.Prologue).All(d => RegionRoad.CanPass(d, road.Passed(back))), Is.True);
+            Assert.That(road.Approach.Dots.Where(d => d.Prologue).Any(d => RegionRoad.CanPass(d, null)), Is.False, "GG-T2887: an unpassed stop blocks");
         }
 
         private static string Describe(RegionRoad r) =>

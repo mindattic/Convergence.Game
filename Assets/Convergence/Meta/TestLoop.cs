@@ -179,7 +179,7 @@ namespace Convergence.Meta
 
                 int i = f + dir;
                 string next = i < 0 ? "" : road.Positions()[i];
-                if (!road.CanMove(from, next, id => st.Won.Contains(id),
+                if (!road.CanMove(from, next, road.Passed(s),
                         key => road.Major(key) is RoadMajor m && Progression.IsPassed(c, s, region, Checkpoints.Anchor(region, m.Entry))))
                 {
                     walk.Log.Add($"[Road] the road is closed from {(from.Length == 0 ? "the start" : from)} to {next}");

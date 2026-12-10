@@ -81,9 +81,13 @@ namespace Convergence.Meta
         /// <summary>GG-T2885: a Prologue stop on greenvalley's approach (<see cref="RegionRoad.AddPrologue"/>): a Stage dot or
         /// one of its beat dots (Learn Sunder, Learn Bolt, the Stone).</summary>
         public bool Prologue;
+        /// <summary>GG-T2887: the prologue's ward stop, its road waystone: the ward won wakes it (<see cref="RegionRoad.WakeStone"/>)
+        /// into the road's camp and checkpoint, so resting there again is free and a wipe returns the party there.</summary>
+        public bool Waystone;
 
-        /// <summary>The caravan can camp here (a mini waypoint, costs a Camp Kit): any dot but a set-piece or prologue battle.</summary>
-        public bool CanCamp => Kind != RoadDotKind.SetPiece && Kind != RoadDotKind.Stage;
+        /// <summary>The caravan can camp here (a mini waypoint, costs a Camp Kit): any dot but a set-piece or prologue battle;
+        /// the prologue's waystone (the ward) always.</summary>
+        public bool CanCamp => Waystone || (Kind != RoadDotKind.SetPiece && Kind != RoadDotKind.Stage);
 
         /// <summary>A placed camp stands on this dot.</summary>
         public bool HasCamp => Camp != null;
@@ -265,17 +269,23 @@ namespace Convergence.Meta
         /// <summary>Puts <paramref name="prologue"/> (<see cref="PrologueEntries"/>) at the head of <see cref="Approach"/>,
         /// ahead of the region's own opening beats and its first major: a Stage entry as a <see cref="RoadDotKind.Stage"/> dot,
         /// a beat as a Story dot, each marked <see cref="RoadDot.Prologue"/> and keyed by its entry key ("Stage:prologue-vault")
-        /// so a RoadKey can name it. None blocks yet (the ward gate is GG-T2887); approach indices are renumbered.</summary>
+        /// so a RoadKey can name it. GG-T2887: each blocks until passed (<see cref="Passed"/>), so the road can't be walked past
+        /// the stop the prologue waits on; the Stage after the Stone beat (the ward) is the <see cref="RoadDot.Waystone"/>.
+        /// Approach indices are renumbered.</summary>
         public void AddPrologue(IList<EntryDef> prologue)
         {
             if (prologue == null || prologue.Count == 0) return;
             var dots = new List<RoadDot>();
+            bool afterStone = false;
             foreach (var e in prologue)
             {
                 if (e == null) continue;
                 var d = StoryDot(RegionId, e, dots.Count);
                 if (e.Kind == EntryKind.Stage) d.Kind = RoadDotKind.Stage;
                 d.Prologue = true;
+                d.Blocking = true;
+                if (afterStone && e.Kind == EntryKind.Stage) { d.Waystone = true; afterStone = false; }
+                if (e.Kind == EntryKind.Cutscene && string.Equals(e.Id, StoneBeat, StringComparison.OrdinalIgnoreCase)) afterStone = true;
                 dots.Add(d);
             }
             Approach.Dots.InsertRange(0, dots);
@@ -299,6 +309,53 @@ namespace Convergence.Meta
             if (s.Roads != null && s.Roads.TryGetValue(PrologueRegion, out var st) && st?.Prologue != null && st.Prologue.Contains(key)) return true;
             const string stage = "Stage:";
             return key.StartsWith(stage, StringComparison.OrdinalIgnoreCase) && Drills.IsCleared(s, key.Substring(stage.Length));
+        }
+
+        /// <summary>GG-T2887: the <c>won</c> answer for <see cref="CanPass"/> / <see cref="CanMove"/> on this road for
+        /// <paramref name="s"/>: a set piece won (<see cref="RoadSave.Won"/>), or a prologue stop passed
+        /// (<see cref="ProloguePassed"/>, so a finished onboarding never traps a save behind one).</summary>
+        public Func<string, bool> Passed(SaveData s)
+        {
+            if (s == null) return id => false;
+            var st = State(s, RegionId);
+            return id => st.Won.Contains(id) || (Dot(id) is RoadDot d && d.Prologue && ProloguePassed(s, id));
+        }
+
+        /// <summary>GG-T2887: greenvalley's road waystone (the ward stop), or null when the road has none.</summary>
+        public RoadDot Waystone() => Approach.Dots.Find(d => d.Waystone);
+
+        /// <summary>GG-T2887: the ward won wakes the prologue's road waystone: the stop passed and visited, and it becomes the
+        /// road's camp and checkpoint (re-resting there is free; a wipe returns the party there fully healed). False when
+        /// greenvalley's road has no waystone.</summary>
+        public static bool WakeStone(ContentDb c, SaveData s)
+        {
+            if (s == null || Progression.Region(c, PrologueRegion) == null) return false;
+            var stone = Build(c, s, PrologueRegion).Waystone();
+            if (stone == null) return false;
+            var st = State(s, PrologueRegion);
+            PassPrologue(s, stone.Id);
+            st.Visited.Add(stone.Id);
+            st.Camp = st.Checkpoint = stone.Id;
+            return true;
+        }
+
+        /// <summary>GG-T2887: a skipped prologue on greenvalley's road: every prologue stop passed and visited, the waystone
+        /// woken (<see cref="WakeStone"/>), and the party standing on the road past them, at the waystone (else the last
+        /// prologue stop).</summary>
+        public static void SkipPrologue(ContentDb c, SaveData s)
+        {
+            if (s == null || Progression.Region(c, PrologueRegion) == null) return;
+            var road = Build(c, s, PrologueRegion);
+            var stops = road.Approach.Dots.FindAll(d => d.Prologue);
+            if (stops.Count == 0) return;
+            var st = State(s, PrologueRegion);
+            foreach (var d in stops)
+            {
+                PassPrologue(s, d.Id);
+                st.Visited.Add(d.Id);
+            }
+            WakeStone(c, s);
+            st.At = (road.Waystone() ?? stops[stops.Count - 1]).Id;
         }
 
         /// <summary>The road over <paramref name="entries"/> (a region's merged list, in order). Pure and deterministic.</summary>
@@ -642,7 +699,7 @@ namespace Convergence.Meta
             var road = Build(c, s, regionId);
             var st = State(s, region.Id);
             string from = road.PositionIndex(st.At) == -2 ? "" : st.At;
-            if (!road.CanMove(from, to, id => st.Won.Contains(id),
+            if (!road.CanMove(from, to, road.Passed(s),
                     key => road.Major(key) is RoadMajor m && Progression.IsPassed(c, s, region, Checkpoints.Anchor(region, m.Entry))))
                 return Result.Fail("The road is closed that way");
 
