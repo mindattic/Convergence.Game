@@ -12,21 +12,27 @@ namespace Convergence.App
     /// every such element each pass and calls <see cref="Check"/>; nothing needs to opt in. The element keeps its text and
     /// its layout exactly (its own glyphs are drawn invisibly via a leading &lt;alpha=#01&gt;), and an absolute, clipping
     /// overlay laid over its content box (a sibling: a TextElement with a child loses its text measure) draws the same
-    /// text in the same font, size, colour and shadow, following its visibility and opacity. That copy
-    /// waits at the left, scrolls smoothly until the end is in view, flashes three times, snaps back to the left-most
-    /// position and starts again — only while the text overflows; text that fits is static and untouched. Pause-aware
-    /// (Tween.Dt) but not sped up by Battle speed, so it always reads at the same pace. Reduce Motion: an ellipsis instead.
+    /// text in the same font, size, colour and shadow, following its visibility and opacity.
+    /// GG-T2810 (owner, GG-T2805: "scrolls until all letters are visible, waits one second, then blinks three times, then
+    /// starts over from left alignment... it never wraps around"): the copy starts left-aligned (<see cref="HoldStart"/>),
+    /// scrolls left at a steady <see cref="ScrollSpeed"/> px/s until its last letter shows, holds <see cref="HoldEnd"/> s,
+    /// blinks <see cref="Flashes"/> times, snaps back to the left and repeats — only while the text overflows; text that fits
+    /// is static and untouched. Pause-aware (Tween.Dt) but not sped up by Battle speed, so it always reads at the same pace.
+    /// The cycle pauses where it is while its host is offscreen (off the panel, display: none, zero-sized, outside the
+    /// panel or outside its ScrollView's viewport) and resumes from there when it is back. Reduce Motion: the copy holds
+    /// still, left-aligned, in the same clipping overlay: no scroll, no ellipsis, no wrap (one-line text stays one line).
     /// </summary>
     public static class Marquee
     {
         /// <summary>The clipping overlay box (the layout audit treats text inside it as handled).</summary>
         public const string BoxClass = "marquee";
-        /// <summary>An element whose overflowing line is being handled by a marquee (or, with Reduce Motion, an ellipsis).</summary>
+        /// <summary>An element whose overflowing line is being handled by a marquee (with Reduce Motion, held still at the left).</summary>
         public const string HostClass = "marquee-host";
 
-        /// <summary>Design px per second: about the story crawl's reading speed.</summary>
+        /// <summary>Design px per second, steady (no easing): about the story crawl's reading speed.</summary>
         public const float ScrollSpeed = 90f;
-        public const float HoldStart = 1.2f, HoldEnd = 0.3f, FlashHalf = 0.16f, FlashLow = 0.2f, AfterFlash = 0.2f;
+        /// <summary>Seconds left-aligned before scrolling, at the end before blinking (owner: one second), and blink timing.</summary>
+        public const float HoldStart = 1.2f, HoldEnd = 1.0f, FlashHalf = 0.16f, FlashLow = 0.2f, AfterFlash = 0.2f;
         public const int Flashes = 3;
 
         // Alpha 1/255, not 0: fully transparent glyphs are dropped from the text's measured size, which collapsed the
@@ -40,8 +46,9 @@ namespace Convergence.App
             public Label Inner;
             public string Source;
             public string Hidden;
-            public bool Wrapped;
             public bool Running;
+            public bool ScrollerKnown;
+            public ScrollView Scroller;
             public bool ShadowMoved;
             public TextShadow Shadow;
         }
@@ -102,11 +109,10 @@ namespace Convergence.App
                 states.Add(e, st);
                 e.AddToClassList(HostClass);
             }
-            if (ReduceMotion) { ToWrapped(e, st, source); return; }
-            if (st.Wrapped) { UndoWrapped(e); st.Wrapped = false; }
             Show(e, st, source);
             Sync(e, st);
-            if (!st.Running && GameApp.I != null) GameApp.I.StartCoroutine(Loop(e, st));
+            // Reduce Motion: the overlay stays, held still and left-aligned (Loop resets it as it stops); never wrapped.
+            if (!st.Running && !ReduceMotion && GameApp.I != null) GameApp.I.StartCoroutine(Loop(e, st));
         }
 
         private static void Show(TextElement e, State st, string source)
@@ -127,6 +133,7 @@ namespace Convergence.App
                 s.paddingLeft = s.paddingRight = s.paddingTop = s.paddingBottom = Space.S0;
                 s.unityTextAlign = TextAnchor.MiddleLeft;
                 st.Clip.Add(st.Inner);
+                st.ScrollerKnown = false;
                 // A sibling, not a child: a TextElement with any child loses its text measure (Yoga) and collapses.
                 // Last in the parent, so it draws over the element and shifts no other sibling's index.
                 e.parent.Add(st.Clip);
@@ -214,20 +221,6 @@ namespace Convergence.App
             }
         }
 
-        private static void ToWrapped(TextElement e, State st, string source)
-        {
-            if (st.Clip != null) RemoveOverlay(e, st, true);
-            if (st.Wrapped) return;
-            st.Wrapped = true;
-            st.Source = source;
-            e.style.whiteSpace = WhiteSpace.Normal; // owner: text is never cut with '...'; reduced motion wraps it instead of scrolling
-        }
-
-        private static void UndoWrapped(TextElement e)
-        {
-            e.style.whiteSpace = WhiteSpace.NoWrap;
-        }
-
         private static void RemoveOverlay(TextElement e, State st, bool restoreText)
         {
             e.UnregisterCallback<ChangeEvent<string>>(OnTextChanged);
@@ -243,8 +236,6 @@ namespace Convergence.App
         private static void Drop(TextElement e, State st, bool restoreText)
         {
             RemoveOverlay(e, st, restoreText);
-            if (st.Wrapped) UndoWrapped(e);
-            st.Wrapped = false;
             e.RemoveFromClassList(HostClass);
             states.Remove(e);
         }
@@ -252,14 +243,39 @@ namespace Convergence.App
         private static void SetQuietly(TextElement e, string text) => ((INotifyValueChanged<string>)e).SetValueWithoutNotify(text);
 
         private static bool Alive(TextElement e, State st, Label inner) =>
-            e.panel != null && st.Clip != null && st.Inner == inner && !st.Wrapped && st.Clip.parent == e.parent;
+            e.panel != null && st.Clip != null && st.Inner == inner && !ReduceMotion && st.Clip.parent == e.parent;
 
-        private static IEnumerator Hold(TextElement e, State st, float seconds)
+        /// <summary>
+        /// True while the host can't be seen: display: none (its own or an ancestor's, which leaves it zero-sized), outside
+        /// the panel, or outside its nearest ScrollView's viewport. The ScrollView is looked up once per overlay.
+        /// </summary>
+        private static bool Offscreen(TextElement e, State st)
         {
-            for (float t = 0f; t < seconds && st.Clip != null; t += Tween.Dt) { Place(e, st); IdleFrameRate.Stir(); yield return null; }
+            if (e.panel == null || e.resolvedStyle.display == DisplayStyle.None) return true;
+            var b = e.worldBound;
+            if (float.IsNaN(b.width) || float.IsNaN(b.height) || b.width <= 0f || b.height <= 0f) return true;
+            var root = e.panel.visualTree;
+            if (root != null && !b.Overlaps(root.worldBound)) return true;
+            if (!st.ScrollerKnown) { st.Scroller = e.GetFirstAncestorOfType<ScrollView>(); st.ScrollerKnown = true; }
+            var view = st.Scroller?.contentViewport;
+            return view != null && view.panel != null && !b.Overlaps(view.worldBound);
         }
 
-        /// <summary>Wait at the left → scroll to the end → flash ×3 → snap back to the left → again.</summary>
+        /// <summary>Waits <paramref name="seconds"/> of on-screen time (offscreen frames don't count).</summary>
+        private static IEnumerator Hold(TextElement e, State st, Label inner, float seconds)
+        {
+            for (float t = 0f; t < seconds && Alive(e, st, inner); )
+            {
+                if (!Offscreen(e, st)) { Place(e, st); IdleFrameRate.Stir(); t += Tween.Dt; }
+                yield return null;
+            }
+        }
+
+        /// <summary>
+        /// Left-aligned → scroll left at <see cref="ScrollSpeed"/> until the last letter shows → hold
+        /// <see cref="HoldEnd"/> → blink ×<see cref="Flashes"/> → snap back to the left → again. Every phase stands
+        /// still (no time passes, no frame is stirred) while the host is <see cref="Offscreen"/>, and goes on from there.
+        /// </summary>
         private static IEnumerator Loop(TextElement e, State st)
         {
             st.Running = true;
@@ -268,29 +284,42 @@ namespace Convergence.App
             {
                 inner.style.translate = new Translate(0, 0);
                 inner.style.opacity = 1f;
-                yield return Hold(e, st, HoldStart);
+                yield return Hold(e, st, inner, HoldStart);
                 if (!Alive(e, st, inner)) break;
                 float over = inner.layout.width - st.Clip.layout.width;
                 if (float.IsNaN(over) || over <= 1f) continue;
-                float dur = Mathf.Max(Timing.Dramatic, over / ScrollSpeed);
-                for (float t = 0f; t < dur && Alive(e, st, inner); t += Tween.Dt)
+                for (float x = 0f; x < over && Alive(e, st, inner); )
                 {
-                    inner.style.translate = new Translate(-over * Tween.EaseInOut(t / dur), 0);
-                    Place(e, st);
-                    IdleFrameRate.Stir();
+                    if (!Offscreen(e, st))
+                    {
+                        x = Mathf.Min(over, x + ScrollSpeed * Tween.Dt);
+                        inner.style.translate = new Translate(-x, 0);
+                        Place(e, st);
+                        IdleFrameRate.Stir();
+                    }
                     yield return null;
                 }
                 if (!Alive(e, st, inner)) break;
                 inner.style.translate = new Translate(-over, 0);
-                yield return Hold(e, st, HoldEnd);
+                yield return Hold(e, st, inner, HoldEnd);
                 for (int i = 0; i < Flashes && Alive(e, st, inner); i++)
                 {
-                    for (float t = 0f; t < FlashHalf; t += Tween.Dt) { inner.style.opacity = Mathf.Lerp(1f, FlashLow, t / FlashHalf); IdleFrameRate.Stir(); yield return null; }
-                    for (float t = 0f; t < FlashHalf; t += Tween.Dt) { inner.style.opacity = Mathf.Lerp(FlashLow, 1f, t / FlashHalf); IdleFrameRate.Stir(); yield return null; }
+                    for (float t = 0f; t < 2f * FlashHalf && Alive(e, st, inner); )
+                    {
+                        if (!Offscreen(e, st))
+                        {
+                            t += Tween.Dt;
+                            float k = Mathf.Clamp01(t / FlashHalf);
+                            inner.style.opacity = t < FlashHalf ? Mathf.Lerp(1f, FlashLow, k) : Mathf.Lerp(FlashLow, 1f, Mathf.Clamp01((t - FlashHalf) / FlashHalf));
+                            IdleFrameRate.Stir();
+                        }
+                        yield return null;
+                    }
                     inner.style.opacity = 1f;
                 }
-                yield return Hold(e, st, AfterFlash);
+                yield return Hold(e, st, inner, AfterFlash);
             }
+            // Stopped (or Reduce Motion): left-aligned and fully shown.
             if (inner != null) { inner.style.translate = new Translate(0, 0); inner.style.opacity = 1f; }
             // The element left its parent (or the panel) without the overlay: take the overlay away too.
             if (st.Clip != null && st.Inner == inner && (e.panel == null || st.Clip.parent != e.parent)) RemoveOverlay(e, st, false);

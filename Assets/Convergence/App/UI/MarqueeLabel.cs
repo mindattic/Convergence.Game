@@ -4,10 +4,11 @@ namespace Convergence.App
 {
     /// <summary>
     /// GG-T2611 — a one-line name that never wraps or shrinks: text wider than its box is the shared <see cref="Marquee"/>
-    /// (holds at the left, scrolls left at a steady 90 px/s until the end shows, flashes three times, pauses, snaps back
-    /// and starts over); text that fits stays still. Unlike other one-line text it keeps its own type size (no
-    /// shrink-to-fit, <see cref="TextFit.NoFitClass"/>), so every row of a list reads at one size, and with Reduce Motion
-    /// it wraps onto a second line like every other marquee (GG-T1902: text is never cut with an ellipsis; GG-T2735). Used for every entry name on <see cref="RegionScreen"/> rows.
+    /// (GG-T2810: starts left-aligned, scrolls left at a steady 90 px/s until the last letter shows, holds one second,
+    /// blinks three times, snaps back to the left and starts over; paused while offscreen); text that fits stays still.
+    /// Unlike other one-line text it keeps its own type size (no shrink-to-fit, <see cref="TextFit.NoFitClass"/>), so every
+    /// row of a list reads at one size. With Reduce Motion it holds still, left-aligned and clipped, like every other
+    /// marquee: never wrapped, never cut with an ellipsis (GG-T1902). Used for every entry name on <see cref="RegionScreen"/> rows.
     /// </summary>
     public class MarqueeLabel : Label
     {

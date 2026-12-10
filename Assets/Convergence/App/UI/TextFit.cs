@@ -15,7 +15,9 @@ namespace Convergence.App
     /// <see cref="Hyphenation"/> point. When the engine's own greedy wrap is already clean the text is left untouched;
     /// otherwise the label gets explicit line breaks, re-laid when its width, font size, the setting or its text changes
     /// (a text must hold still for one pass first, so a typewriter is never re-flowed mid-line).</item>
-    /// <item>Single-line text (white-space: nowrap) that is wider than its box becomes a <see cref="Marquee"/>.</item>
+    /// <item>Single-line text (white-space: nowrap) that is wider than its box becomes a <see cref="Marquee"/> (GG-T2810: the
+    /// owner's cycle, held still at the left with Reduce Motion). A one-line text never falls back to wrapping: only text
+    /// that is white-space: normal by its own style is ever wrapped or re-laid here.</item>
     /// <item>A word in a GlossaryText row (GG-T300) wider than the row becomes a wrapped label, so it hyphenates too.</item>
     /// </list>
     /// </summary>
@@ -89,8 +91,9 @@ namespace Convergence.App
             if (rs.display == DisplayStyle.None) return;
             float w = t.contentRect.width;
             if (float.IsNaN(w) || w <= 1f) return;
+            // GG-T2810: the element's own white-space decides; a nowrap text is never switched to wrapping as a fallback.
             bool wrapped = rs.whiteSpace == WhiteSpace.Normal;
-            // GG-T711: shrink to fit first; wrap (or, on one line, marquee / ellipsis) only below the floor.
+            // GG-T711: shrink to fit first; wrap (or, on one line, the marquee) only below the floor.
             var glossary = GlossaryBox(t);
             if (glossary == null && Shrink(t, w, rs.fontSize, wrapped, out bool settled))
             {
@@ -106,7 +109,7 @@ namespace Convergence.App
         // important it should always try scaling text to fit content before it gives up and wraps"). Shrink to fit:
         // a text whose words don't fit its box on one line takes a smaller font (inline style.fontSize), down to
         // TypeFloor.ShrinkFloor; only when even the floor is too wide does it go back to its own size and wrap (wrapped
-        // text) or marquee / ellipsize (one-line text). Paragraphs never shrink (see IsParagraph).
+        // text) or marquee (one-line text: never wrapped, never ellipsized, GG-T2810). Paragraphs never shrink (see IsParagraph).
         // ---------------------------------------------------------------------------------------------------------
 
         /// <summary>Opt-out class: text that must wrap at its own size by design (lore, dialogue, a long description).</summary>
