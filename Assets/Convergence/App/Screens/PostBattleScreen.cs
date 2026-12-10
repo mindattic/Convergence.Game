@@ -156,6 +156,16 @@ namespace Convergence.App
                 ComboRows(c, list, !(report.Retreated && comboTile));
             }
 
+            // GG-T2748 (§34.7): each hero who took a true wound this battle, and what it cost; the row explains itself on tap.
+            foreach (var w in report.TrueWounded)
+            {
+                var wh = App.Save.Hero(w);
+                if (wh == null || c.TryClass(w) == null) continue;
+                var wr = Ui.MenuRow($"{c.Class(w).Name} took a true wound", $"max HP {TrueWoundUi.Badge(wh.TrueWounds)} · a settlement heals it", null, list).WithKindIcon(RowKind.Hero, w);
+                wr.name = "results-true-wound";
+                wr.Q<Label>("label").AddToClassList("bad");
+                TrueWoundUi.Tip(wr, c, wh, Progression.Preview(c, wh).MaxHp);
+            }
             // A guest down at the end isn't lost (GG-T114): they'll be met on this stage again.
             foreach (var g in report.GuestsFell)
                 Ui.MenuRow($"{c.Class(g).Name} fell in battle", "Will return", null, list).WithKindIcon(RowKind.Hero, g).Q<Label>("label").AddToClassList("dim");

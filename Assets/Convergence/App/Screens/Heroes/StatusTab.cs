@@ -49,8 +49,11 @@ namespace Convergence.App
             Ui.RoleBadge(Ui.RoleOf(h, def), stats).style.alignSelf = Align.FlexStart;
             Ui.Para(Ui.RoleBlurb(Ui.RoleOf(h, def)), stats, "dim");
             GlossaryText.Create(Convergence.Core.Rules.SupportText.Describe(C, def.Support), "kit-text gold", stats).name = "hero-support"; // GG-T298
-            Ui.Heading($"HP  {hp} / {u.MaxHp}", RowIcon.Line("stat-hp", stats));
-            Ui.Gauge(hp / (float)u.MaxHp, stats);
+            var hpLine = RowIcon.Line("stat-hp", stats);
+            Ui.Heading($"HP  {hp} / {u.MaxHp}", hpLine);
+            // GG-T2748 (§34.7): a wounded hero's HP carries a "−20%" pip and the bar a dark end segment; either explains on tap.
+            TrueWoundUi.Pip(hpLine, C, h, u.MaxHp);
+            TrueWoundUi.Gauge(stats, C, h, hp, u.MaxHp);
             var (lvl, into) = Convergence.Core.Rules.Formulas.LevelFromTotalXp(h.TotalXp);
             Ui.Heading($"Level {lvl}", RowIcon.Line("stat-level", stats), "gold");
             Ui.Caption($"Next: {Convergence.Core.Rules.Formulas.XpToNext(lvl) - into} XP", RowIcon.Line("cur-xp", stats), "dim");

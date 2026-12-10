@@ -1010,5 +1010,10 @@
     "Id": "camp-kit",
     "Term": "Camp Kit",
     "Aliases": ["Camp Kits"]
+  },
+  {
+    "Id": "true-wound",
+    "Term": "True wound",
+    "Aliases": ["True wounds"]
   }
 ]

@@ -50,7 +50,9 @@ namespace Convergence.App
             var lv = RowIcon.Line("stat-level", facts);
             Ui.Caption($"Lv {u.Level}", lv);
             Ui.Margin(lv, right: Space.S24);
-            Ui.Caption($"HP {u.MaxHp}", RowIcon.Line("stat-hp", facts));
+            var hpLine = RowIcon.Line("stat-hp", facts);
+            Ui.Caption($"HP {u.MaxHp}", hpLine);
+            TrueWoundUi.Pip(hpLine, C, h, u.MaxHp); // GG-T2748 (§34.7): the wound pip, its own tap (not the card's)
             GlossaryText.Create(Glossary.LimitTerms(C.Class(h.ClassId).Card, linked), "kit-text dim", col);
             if (active) PartyBoards.Row(C, S, h, col); // GG-T1891: the bar and a tap-through to the board, in place of the mini boards
             card.AddToClassList("card-tap");

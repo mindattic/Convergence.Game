@@ -440,6 +440,25 @@
         ]
       }
     },
+    "glossary:true-wound": {
+      "key": "glossary:true-wound",
+      "id": "glossary-true-wound",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3633267910029b17b01571100f10e1aee8afcf6756814a64646ba6d5df64b39f",
+      "about": [
+        "concept-true-wound"
+      ],
+      "speakers": [],
+      "payload": {
+        "term": "True wound",
+        "definition": "A lasting hurt a hero takes when knocked out in battle. Each one cuts that hero's max HP by 20%, stacking down to 40%. Camping heals HP only up to the lowered max; only resting at a settlement heals true wounds.",
+        "aliases": [
+          "True wounds"
+        ]
+      }
+    },
     "glossary:camp-kit": {
       "key": "glossary:camp-kit",
       "id": "glossary-camp-kit",
