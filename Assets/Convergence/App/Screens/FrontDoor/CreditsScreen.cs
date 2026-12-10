@@ -49,7 +49,7 @@ namespace Convergence.App
             roll.style.position = Position.Absolute;
             roll.style.left = roll.style.right = Fit.Inset + Space.S96;
             var title = Ui.Display(GameApp.Title, roll, "shadow gold", false);
-            title.style.whiteSpace = WhiteSpace.Normal;
+            title.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             title.style.unityTextAlign = TextAnchor.MiddleCenter;
             title.style.marginBottom = Space.S96;
             var text = Resources.Load<TextAsset>("Credits")?.text ?? $"{GameApp.Title} by MindAttic";

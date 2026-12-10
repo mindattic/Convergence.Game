@@ -143,7 +143,7 @@ namespace Convergence.App
             var title = Ui.Text(joining ? $"{name} joins you" : name, "h1 shadow gold", w);
             Fonts.UseDisplay(title);
             title.style.unityTextAlign = TextAnchor.MiddleCenter;
-            title.style.whiteSpace = WhiteSpace.Normal;
+            title.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             var hint = Ui.Para("Choose a look. Same skills, same story.", w, "dim");
             hint.name = "variant-hint";
             hint.style.unityTextAlign = TextAnchor.MiddleCenter;

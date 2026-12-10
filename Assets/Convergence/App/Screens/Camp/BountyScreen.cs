@@ -51,7 +51,7 @@ namespace Convergence.App
             // GG-T1881: the poster's one action sits on its right edge beside the name, not on a row of its own.
             var acts = Ui.El("row", col);
             var title = Ui.Name(b.Name, acts);
-            title.style.flexShrink = 1; title.style.minWidth = 0; title.style.whiteSpace = WhiteSpace.Normal;
+            title.style.flexShrink = 1; title.style.minWidth = 0; title.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             Ui.El("grow", acts);
             Ui.Caption($"{target?.Name ?? b.TargetClass} · tougher variant", col, "dim");
             Ui.Para(Bounties.Clue(C, b), col, "gold");

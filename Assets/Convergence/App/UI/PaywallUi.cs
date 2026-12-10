@@ -155,7 +155,7 @@ namespace Convergence.App
             // it offers the store.
             var dp = Ui.Caption(DiamondExchange.Label(RestedPool.DiamondRefillPrice), w, "dim");
             dp.name = "rested-refill-diamond-price";
-            dp.style.whiteSpace = WhiteSpace.Normal;
+            dp.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             dp.style.marginTop = Space.S16;
             var db = RowIcon.IconButton("Refill", RowKind.Diamond, () => DiamondRefill(refresh), "btn--small", w);
             db.name = "rested-refill-diamond";

@@ -70,7 +70,7 @@ namespace Convergence.App
             var stage = BannerArt(w, b);
             var odds = Ui.Name(RatesLine(b, Gacha.Odds(C, S, b)) + ".", w, "gold");
             odds.name = "summon-odds";
-            odds.style.whiteSpace = WhiteSpace.Normal;
+            odds.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             var closes = Gacha.Closes(C, b, DateTime.UtcNow);
             var ends = Ui.Caption(closes is DateTime at ? "Ends in " + Left(at - DateTime.UtcNow) : "Always open", w, "gold");
             ends.name = "summon-ends";

@@ -62,7 +62,7 @@ namespace Convergence.App
             veil = w.parent;
             Ui.Caption(kicker, w, "gold");
             var head = Ui.Heading(title, w);
-            head.style.whiteSpace = WhiteSpace.Normal;
+            head.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             Ui.Text(text, "kit-text", w).style.whiteSpace = WhiteSpace.Normal;
             var row = Ui.ModalActions(w);
             RowIcon.IconButton(ok, okKind, a, "btn--primary", row).name = "notice-ok";

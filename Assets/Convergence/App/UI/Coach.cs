@@ -232,7 +232,7 @@ namespace Convergence.App
             Ui.Caption(lesson.Kicker, card, "gold").name = "coach-kicker";
             var title = Ui.Heading(lesson.Title ?? "", card);
             title.name = "coach-title";
-            title.style.whiteSpace = WhiteSpace.Normal;
+            title.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             var tex = Resources.Load<Texture2D>(ImageKey(lesson.Image ?? "Tutorial/" + lesson.Id));
             if (tex != null)
             {

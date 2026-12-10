@@ -129,7 +129,7 @@ namespace Convergence.App
             bool isAbility = node != null && node.Kind == SkillHexNodeKind.Ability && C.TryAbility(node.Ability) != null;
             // GG-T1803: an ability node explains the whole skill with the battle's own card; the card carries the name.
             if (isAbility) InspectCard.Ability(w, C.TryAbility(node.Ability), null, C.TryClass(h.ClassId));
-            else Ui.Heading(NodeName(node), w).style.whiteSpace = WhiteSpace.Normal;
+            else Ui.Heading(NodeName(node), w).style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             if (node != null && node.Kind == SkillHexNodeKind.Passive) Explain(node, w);
             else if (node != null && node.Kind == SkillHexNodeKind.Open) Ui.Para("An open slot: it adds nothing, but the trail runs through it to the nodes beyond.", w, "dim");
             if (route == null) { if (node == null || node.Kind != SkillHexNodeKind.Open) Ui.Para("Can't reach that.", w, "dim"); return; }

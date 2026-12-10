@@ -330,7 +330,7 @@ namespace Convergence.App
             if (icon != null) img.style.backgroundImage = new StyleBackground(icon);
             var v = Ui.Name(value, t, tone);
             v.name = "value";
-            v.style.whiteSpace = WhiteSpace.Normal;
+            v.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             v.style.unityTextAlign = TextAnchor.MiddleCenter;
             Ui.Caption(caption, t, "dim");
         }
@@ -666,7 +666,7 @@ namespace Convergence.App
                 text.style.flexGrow = 1; text.style.flexShrink = 1;
                 Ui.Margin(text, left: Space.S8);
                 string what = ids.Length == 2 ? $"{Name(ids[0])} & {Name(ids[1])}" : $"{Name(ids[0])}'s Trust";
-                Ui.Name($"{what} +{b.After - b.Before}", text, up ? "gold" : null).style.whiteSpace = WhiteSpace.Normal;
+                Ui.Name($"{what} +{b.After - b.Before}", text, up ? "gold" : null).style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
                 if (up) Ui.Caption($"Tier {Bonds.Tier(b.After)}", text, "gold");
                 row.style.opacity = 0f;
                 shown.Add((row, up));
@@ -735,7 +735,7 @@ namespace Convergence.App
                 var label = Ui.Caption($"{it.Name} ×{n}", cell);
                 label.name = "loot-name";
                 label.AddToClassList(Ui.RarityClass(it.Rarity));
-                label.style.whiteSpace = WhiteSpace.Normal;
+                label.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
                 label.style.unityTextAlign = TextAnchor.MiddleCenter;
                 Ui.Pressable(cell);
                 var shown = it;
@@ -787,7 +787,7 @@ namespace Convergence.App
             Ui.Margin(Ui.Thumb(def.Id, box, 96), right: Space.S16);
             var text = Ui.El("col", box);
             text.style.flexGrow = 1; text.style.flexShrink = 1;
-            Ui.Heading($"{def.Name} wants to join you", text, "good").style.whiteSpace = WhiteSpace.Normal;
+            Ui.Heading($"{def.Name} wants to join you", text, "good").style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             Ui.Para($"Lv {offer.Level} · fights on its own with the Pincer keyword. No gear or skills; grows slowly (max Lv {Domestication.LevelCap}).", text, "dim");
             var buttons = Ui.Actions(text);
             void Show(string msg, bool good)

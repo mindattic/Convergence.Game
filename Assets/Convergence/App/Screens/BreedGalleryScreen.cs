@@ -28,6 +28,7 @@ namespace Convergence.App
             title.style.color = Palette.White;
             title.style.fontSize = TypeScale.Base;
             title.style.marginBottom = Space.S8;
+            title.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             root.Add(title);
 
             var head = Row();
@@ -70,7 +71,7 @@ namespace Convergence.App
             l.style.flexGrow = 1;
             l.style.flexBasis = 0;
             l.style.unityTextAlign = TextAnchor.MiddleCenter;
-            l.style.whiteSpace = WhiteSpace.Normal;
+            l.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             return l;
         }
     }

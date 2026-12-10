@@ -215,8 +215,8 @@ namespace Convergence.App
             WindowThemes.DressWith(tile, t);
             var l = Ui.Text(t.Name, "small window-tile-label", tile);
             l.style.unityTextAlign = TextAnchor.MiddleCenter;
-            l.style.whiteSpace = WhiteSpace.Normal;
-            l.style.alignSelf = Align.Stretch; // wraps against the tile's width, not its own shrink-wrapped one
+            l.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
+            l.style.alignSelf = Align.Stretch; // spans the tile's width, not its own shrink-wrapped one
             // A dark plate under white text: the swatch behind the name runs from near-white to saturated, so no one text colour clears 4.5:1 on all of them.
             l.style.color = Palette.White;
             l.style.backgroundColor = Palette.Ink.WithA(0.8f);
@@ -597,8 +597,8 @@ namespace Convergence.App
             chip.style.borderTopLeftRadius = chip.style.borderTopRightRadius = chip.style.borderBottomLeftRadius = chip.style.borderBottomRightRadius = Space.S16;
             var l = Ui.Text(label, "small", chip);
             l.style.unityTextAlign = TextAnchor.MiddleCenter;
-            l.style.whiteSpace = WhiteSpace.Normal;
-            l.style.alignSelf = Align.Stretch; // wraps against the tile's width, not its own shrink-wrapped one
+            l.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
+            l.style.alignSelf = Align.Stretch; // spans the chip's width, not its own shrink-wrapped one
             var hex = Ui.Text("", "small", chip);
             void Show() { chip.style.backgroundColor = WindowThemes.Hex(get(), Palette.Gray); hex.text = get(); }
             Show();

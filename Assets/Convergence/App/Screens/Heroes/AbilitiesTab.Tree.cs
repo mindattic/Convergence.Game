@@ -74,7 +74,7 @@ namespace Convergence.App
             who.style.flexShrink = 1;
             who.style.minWidth = 0;
             Ui.Name(C.TryClass(h.ClassId)?.Name ?? h.ClassId, who);
-            Ui.Caption("Their Abilities sheet in battle", who, "dim").style.whiteSpace = WhiteSpace.Normal;
+            Ui.Caption("Their Abilities sheet in battle", who, "dim").style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             Ui.IconButton(RowKind.Close, () => CloseTree(true), head).name = "abtree-close";
 
             Ui.Tabs(ActionTree.Tabs, treeTab, i => { treeTab = i; picked = target = null; RenderTree(); }, sh).name = "abtree-tabs";
@@ -201,14 +201,14 @@ namespace Convergence.App
             return row;
         }
 
-        /// <summary>A folder: its full name (wrapping, never cut), and how many moves it holds.</summary>
+        /// <summary>A folder: its full name (one line, the shared Marquee scrolls it, never cut), and how many moves it holds.</summary>
         private void TreeFolder(VisualElement list, ActionNode f)
         {
             var row = TreeRow(list, pickedFolder && picked == f.Name, () => Pick(f.Name, true));
             row.name = "abtree-folder-" + Slug(f.Name);
             Ui.Margin(row.KindIcon(RowKind.Menu), right: Space.S16);
             var name = Ui.Text(f.Name, "kit-text grow", row);
-            name.style.whiteSpace = WhiteSpace.Normal;
+            name.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             name.style.flexShrink = 1;
             Ui.Caption(f.Children.Count == 1 ? "1 move" : $"{f.Children.Count} moves", row, "dim");
         }
@@ -221,7 +221,7 @@ namespace Convergence.App
             if (inFolder) Ui.Margin(row, left: Space.S48);
             Ui.Margin(row.KindIcon(RowKind.Ability, EntryIcon(h.Bar[m.Slot])), right: Space.S16);
             var name = Ui.Text(m.Name, "kit-text grow", row);
-            name.style.whiteSpace = WhiteSpace.Normal;
+            name.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             name.style.flexShrink = 1;
             if (pinned) Ui.Caption("Pinned", row, "gold");
         }
@@ -250,7 +250,7 @@ namespace Convergence.App
             var field = Ui.Input("abtree-name", from, w, ActionLayout.MaxName);
             var note = Ui.Note("", w);
             note.name = "abtree-name-note";
-            note.style.whiteSpace = WhiteSpace.Normal;
+            note.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             var row = Ui.ModalActions(w);
             RowIcon.IconButton("Cancel", RowKind.Close, cancel, null, row).name = "abtree-name-cancel";
             var ok = RowIcon.IconButton(from == null ? "Make" : "Rename", RowKind.Confirm, () =>
