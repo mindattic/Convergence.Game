@@ -549,6 +549,10 @@
 .kit-footer { flex-direction: row; align-items: center; }
 .kit-footer > .btn { margin-top: 0; margin-bottom: 0; }
 .kit-footer--end { justify-content: flex-end; }
+/* GG-T2764: the commit OK bar, along the foot of the screen root (inside the safe area), and the choice it confirms framed. */
+.commit-bar { position: absolute; left: 0; right: 0; bottom: 0; flex-direction: row; align-items: center; padding: 16px 24px; background-color: var(--color-panel); border-top-width: 3px; border-color: var(--color-frame); }
+.commit-bar > .btn { margin-top: 0; margin-bottom: 0; margin-left: 16px; }
+.btn.tap--selected { border-left-color: var(--color-frame); border-right-color: var(--color-frame); border-bottom-color: var(--color-frame); }
 .kit-gate { margin-top: var(--space-16); }
 .icon-gap { margin-right: var(--space-16); }
 .tab-icon { margin-right: var(--space-8); }

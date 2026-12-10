@@ -128,11 +128,11 @@ namespace Convergence.App
         public static Button Button(string text, Action onClick, string classes = null, VisualElement parent = null, bool confirmTap = false)
         {
             var b = new Button { text = text };
+            void Run() { GameApp.I?.Audio?.Sfx(confirmTap ? "ui.confirm" : "ui.click"); onClick?.Invoke(); }
             b.clickable.clickedWithEventInfo += evt =>
             {
-                if (confirmTap && !ConfirmTap(b, evt)) return;
-                GameApp.I?.Audio?.Sfx(confirmTap ? "ui.confirm" : "ui.click");
-                onClick?.Invoke();
+                if (confirmTap && !ConfirmTap(b, evt, Run)) return;
+                Run();
             };
             b.AddToClassList("btn");
             Fonts.UseHeavy(b);
@@ -182,9 +182,9 @@ namespace Convergence.App
             {
                 try
                 {
-                    if (confirmTap && !ConfirmTap(e, click)) return;
-                    if (sfx != null) GameApp.I?.Audio?.Sfx(sfx);
-                    onClick?.Invoke();
+                    void Run() { if (sfx != null) GameApp.I?.Audio?.Sfx(sfx); onClick?.Invoke(); }
+                    if (confirmTap && !ConfirmTap(e, click, Run)) return;
+                    Run();
                 }
                 catch (Exception ex) { Debug.LogException(ex); }
             });
@@ -723,16 +723,19 @@ namespace Convergence.App
         /// a tap on it while it isn't selected selects it (it shows pressed in, <c>.tap--selected</c>, with <c>ui.select</c>)
         /// and returns false; a tap on the selected one returns true, so the caller runs it. One card or button is selected
         /// at a time across the screen. A mouse click (and an automation tap, a mouse event) or a keyboard submit returns
-        /// true at once.</summary>
-        public static bool ConfirmTap(VisualElement e, EventBase evt)
+        /// true at once. GG-T2764: given <paramref name="run"/>, the first tap also raises the thumb-reach OK bar
+        /// (<see cref="Commit"/>) whose OK runs it; a commit marked <c>always</c> asks for OK on a mouse click and a keyboard
+        /// submit too (it replaced a modal confirm).</summary>
+        public static bool ConfirmTap(VisualElement e, EventBase evt, Action run = null)
         {
-            bool now = !(evt is IPointerEvent p) || IsMouse(p.pointerType) || tapSelected == e;
-            tapSelected?.RemoveFromClassList("tap--selected");
-            tapSelected = null;
+            bool always = run != null && CommitAlways(e);
+            bool now = tapSelected == e || (!always && (!(evt is IPointerEvent p) || IsMouse(p.pointerType)));
+            ClearCommit();
             if (now) return true;
             tapSelected = e;
             e.AddToClassList("tap--selected");
             GameApp.I?.Audio?.Sfx("ui.select");
+            if (run != null) ShowCommitBar(e, run, !(evt is IPointerEvent));
             return false;
         }
 

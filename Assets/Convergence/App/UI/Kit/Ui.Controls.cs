@@ -136,5 +136,84 @@ namespace Convergence.App
             parent?.Add(f);
             return f;
         }
+
+        // ── Commit: highlight + thumb-reach OK (GG-T2764) ─────────────────────────────────────────────────────────────
+
+        private sealed class CommitInfo { public Func<string> Spend; public bool Always; }
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<VisualElement, CommitInfo> commits =
+            new System.Runtime.CompilerServices.ConditionalWeakTable<VisualElement, CommitInfo>();
+        private static VisualElement commitBar;
+
+        /// <summary>GG-T2764: marks a select-then-confirm choice (<see cref="Button"/> or <see cref="Tappable{T}"/> with
+        /// <c>confirmTap</c>, every <see cref="RowKind.Confirm"/> button) as one that commits something: buy, sell, craft,
+        /// spend currency, summon, upgrade, discard. Its first tap highlights it (pressed in, <c>.tap--selected</c>) and
+        /// raises the OK bar at the foot of the screen, inside the safe area where the thumb rests; OK (or a second tap on
+        /// the choice) runs it, the bar's cross or a tap on another choice drops it. <paramref name="spend"/> says what OK
+        /// will spend ("Spend 120 G for Iron Sword"): the bar shows it and holding OK explains it. <paramref name="always"/>
+        /// asks for OK on a mouse click and a keyboard submit too (for a choice whose modal confirm this replaced); without
+        /// it a mouse click runs at once as before (GG-T1942). Navigation-only rows stay one tap: don't mark them.</summary>
+        public static T Commit<T>(T choice, Func<string> spend, bool always = false) where T : VisualElement
+        {
+            if (choice == null) return null;
+            commits.Remove(choice);
+            commits.Add(choice, new CommitInfo { Spend = spend, Always = always });
+            return choice;
+        }
+
+        private static bool CommitAlways(VisualElement e) => e != null && commits.TryGetValue(e, out var c) && c.Always;
+
+        private static string CommitSpend(VisualElement e)
+        {
+            if (e == null || !commits.TryGetValue(e, out var c) || c.Spend == null) return null;
+            try { return c.Spend(); } catch (Exception ex) { Debug.LogException(ex); return null; }
+        }
+
+        /// <summary>Drops the highlighted choice and its OK bar, if any.</summary>
+        public static void ClearCommit()
+        {
+            if (tapSelected != null)
+            {
+                tapSelected.RemoveFromClassList("tap--selected");
+                tapSelected.UnregisterCallback<DetachFromPanelEvent>(CommitDetached);
+            }
+            tapSelected = null;
+            commitBar?.RemoveFromHierarchy();
+            commitBar = null;
+        }
+
+        private static void CommitDetached(DetachFromPanelEvent _) => ClearCommit();
+
+        /// <summary>The OK bar for <paramref name="choice"/>: on its screen's root (which the router keeps inside the
+        /// safe area, §26.5), along the bottom edge. <paramref name="focus"/> puts keyboard focus on OK.</summary>
+        private static void ShowCommitBar(VisualElement choice, Action run, bool focus)
+        {
+            var root = choice.parent;
+            while (root != null && !(root.name != null && root.name.StartsWith("screen-"))) root = root.parent;
+            root ??= GameApp.I?.Router?.Current?.Root;
+            if (root == null) return;
+            string spend = CommitSpend(choice);
+            var bar = El("commit-bar", root);
+            bar.name = "commit-bar";
+            bar.pickingMode = PickingMode.Position;
+            var text = Text(string.IsNullOrEmpty(spend) ? "Tap OK to confirm." : spend, "kit-text commit-bar__spend grow", bar);
+            text.name = "commit-spend";
+            text.style.whiteSpace = WhiteSpace.Normal;
+            var cancel = IconButton(RowKind.Close, ClearCommit, bar, Size.IconButton, "btn--small");
+            cancel.name = "commit-cancel";
+            var ok = RowIcon.IconButton("OK", RowKind.Confirm, () =>
+            {
+                bool live = choice.panel != null && choice.enabledInHierarchy && !choice.ClassListContains("btn--disabled");
+                ClearCommit();
+                if (live) run?.Invoke();
+                else GameApp.I?.Audio?.Sfx("ui.error");
+            }, "btn--primary", bar, confirmTap: false);
+            ok.name = "commit-ok";
+            // The tap-tip: holding OK says what it will spend, and OK does nothing on that release.
+            InspectCard.Attach(ok, body => InspectCard.Explain(body, null, "OK", "Confirm", Palette.Term,
+                string.IsNullOrEmpty(spend) ? "Confirms your choice." : spend, Array.Empty<string>()));
+            choice.RegisterCallback<DetachFromPanelEvent>(CommitDetached);
+            commitBar = bar;
+            if (focus) ok.Focus();
+        }
     }
 }

@@ -115,6 +115,9 @@ namespace Convergence.App
                 Done(r);
             }, "btn--primary", fr);
             commit.name = "shop-commit";
+            int pieces = cart.Values.Sum();
+            string what = cart.Count == 1 ? $"{C.TryItem(cart.Keys.First())?.Name ?? "item"}{(pieces > 1 ? $" ×{pieces}" : "")}" : $"{pieces} items";
+            Ui.Commit(commit, () => selling ? $"Sell {what} for {Ui.Gold(total)}" : $"Spend {Ui.Gold(total)} for {what}"); // GG-T2764
             Ui.SetEnabled(commit, total > 0 && (selling || total <= S.Gold));
         }
 
@@ -158,6 +161,7 @@ namespace Convergence.App
                 bargainSelected = null;
                 Done(Bargains.Buy(C, S, offer.Item.Id));
             }, "btn--primary", Ui.Actions(w));
+            Ui.Commit(btn, () => $"Spend {Ui.Gold(offer.Price)} for {offer.Item.Name}"); // GG-T2764
             Ui.SetEnabled(btn, !offer.Sold && !owned && S.Gold >= offer.Price);
         }
     }
