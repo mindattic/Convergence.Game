@@ -138,13 +138,18 @@ namespace Convergence.App
         /// <c>.pressable</c>), the battle board or another live toast is in that band, it takes the nearest free band instead,
         /// so it never covers a control, and it steers clear of text where a band allows (<see cref="LaneTop"/>).
         /// It lets taps through, and drops in and lifts out over time (a fade only under Reduce Motion).</summary>
-        public static void Toast(string text, float seconds = 1.8f) => GameApp.I.StartCoroutine(ToastRoutine(text, seconds));
+        public static void Toast(string text, float seconds = 1.8f) => GameApp.I.StartCoroutine(ToastRoutine(text, seconds, null));
 
-        private static IEnumerator ToastRoutine(string text, float seconds)
+        /// <summary>GG-T2865: a toast that explains itself: a tap on it opens the glossary card for <paramref name="glossaryKey"/>
+        /// (<see cref="TapTip{T}(T, string, bool?)"/>). No entry: a plain toast.</summary>
+        public static void Toast(string text, float seconds, string glossaryKey) => GameApp.I.StartCoroutine(ToastRoutine(text, seconds, glossaryKey));
+
+        private static IEnumerator ToastRoutine(string text, float seconds, string glossaryKey)
         {
             var t = Text(text, "toast shadow", GameApp.I.Overlay);
             t.name = "toast";
             t.pickingMode = PickingMode.Ignore;
+            if (glossaryKey != null) TapTip(t, glossaryKey);
             float home = GameApp.SafeTop + Size.ToastTop;
             var lifted = new Translate(0, Tween.Calm ? 0f : -Kit.Gap);
             t.style.top = home;

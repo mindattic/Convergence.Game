@@ -304,6 +304,23 @@ namespace Convergence.App
             }
         }
 
+        /// <summary>GG-T2865: a clutch play (<see cref="ClutchPlayEvent"/>, GG-T2858) toasts "Hero: Clutch play! +1 SP" without
+        /// holding up the beat (like the combo sting); a tap on the toast opens the move's glossary card
+        /// (<see cref="ClutchPlays.GlossaryId"/>). Not "CLUTCH!", which is the LCK <see cref="ClutchEvent"/> mana bonus. The
+        /// toast's own lift is dropped under Reduce Motion (Tween.Calm); the hero's token pops only with motion on. None in a Drill
+        /// or the Crucible, whose commits pay no clutch plays (BattleFactory.PayClutchPlays).</summary>
+        private IEnumerator ClutchPlayAnim(ClutchPlayEvent e)
+        {
+            if (InCrucible || Drills.IsDrill(State.Stage)) return null; // GG-T2865: these commits pay no clutch plays
+            var u = State.UnitById(e.UnitId);
+            string text = $"Clutch play! +{e.SkillPoints} SP";
+            if (u != null && !string.IsNullOrEmpty(u.Name)) text = u.Name + ": " + text;
+            App.Audio.Sfx("battle.powerup", 0.6f, 1.2f);
+            Ui.Toast(text, 3f, ClutchPlays.GlossaryId(e.Play));
+            if (!ReduceMotion && board != null && board.Units.TryGetValue(e.UnitId, out var v)) App.StartCoroutine(Tween.Pop(v.Root, 1.15f, Timing.Emphasis));
+            return null;
+        }
+
         private IEnumerator AbilityAnim(AbilityResolvedEvent ar)
         {
             var a = BattleEngine.ResolveAbilityId(App.Content, ar.AbilityId);

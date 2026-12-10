@@ -101,7 +101,9 @@ namespace Convergence.Meta
         }
 
         /// <summary>GG-T2858 (GG-T2829 b): pays each recorded clutch play's skill point to the hero who made it (the battle core
-        /// already capped them at <see cref="Formulas.ClutchPlaysPerBattle"/>) and lists them on the report.</summary>
+        /// already capped them at <see cref="Formulas.ClutchPlaysPerBattle"/>) and lists them on the report. GG-T2865: Drill and
+        /// Crucible commits return before this, on purpose: a Drill is practice with no rewards, and the Crucible is hidden at
+        /// release (§22.10); their playback shows no clutch-play toast either.</summary>
         public static void PayClutchPlays(SaveData s, BattleState battle, BattleReport rep)
         {
             foreach (var (heroClass, play) in battle.Results.ClutchPlays)

@@ -718,6 +718,62 @@
         "definition": "A hero interrupts a foe's charge in its final half second before it lands: a [Clutch]."
       }
     },
+    "glossary:clutch_play_brink": {
+      "key": "glossary:clutch_play_brink",
+      "id": "glossary-clutch-play-brink",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b3112d2223bd467a2c97d42dabdc584b0f7493c5d3f5e9c2ce30ce76496e5ae8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "Clutch Play: Brink",
+        "definition": "A blow that would take a hero from full HP to zero is blocked by Substitution or Resolve: survival that no healer bought. Pays that hero 1 skill point at the battle's end."
+      }
+    },
+    "glossary:clutch_play_crit_finale": {
+      "key": "glossary:clutch_play_crit_finale",
+      "id": "glossary-clutch-play-crit-finale",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0a65fc58c2f7e0b762a81a5d13e223cf0d78b4d151abeeb33fed8aadadd0f3a9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "Clutch Play: Crit Finale",
+        "definition": "A hero's critical hit kills the last foe: the luck and the timing both landed when it mattered most. Pays that hero 1 skill point at the battle's end."
+      }
+    },
+    "glossary:clutch_play_lone_victor": {
+      "key": "glossary:clutch_play_lone_victor",
+      "id": "glossary-clutch-play-lone-victor",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e7c4b594c2da6f607011e4498f090b5d8c37e8e9a292aa957b1883b04425d38c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "Clutch Play: Lone Victor",
+        "definition": "The battle is won with one hero standing from a party of two or more: the battle carried on one pair of shoulders. Pays that hero 1 skill point at the battle's end."
+      }
+    },
+    "glossary:clutch_play_rescue": {
+      "key": "glossary:clutch_play_rescue",
+      "id": "glossary-clutch-play-rescue",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:59568afe54f981bcc5746bfc0faa10873e93c831758314ddcbb4df5cd8e7b5b6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "Clutch Play: Rescue",
+        "definition": "A hero lands a finishing blow while an ally is under 10% HP: the turn that pulls a teammate back from the edge. Pays that hero 1 skill point at the battle's end."
+      }
+    },
     "glossary:clutch_resolve": {
       "key": "glossary:clutch_resolve",
       "id": "glossary-clutch-resolve",

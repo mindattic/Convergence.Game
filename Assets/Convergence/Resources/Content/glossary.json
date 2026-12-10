@@ -824,6 +824,22 @@
     "Term": "Clutch: Resolve"
   },
   {
+    "Id": "clutch_play_rescue",
+    "Term": "Clutch Play: Rescue"
+  },
+  {
+    "Id": "clutch_play_lone_victor",
+    "Term": "Clutch Play: Lone Victor"
+  },
+  {
+    "Id": "clutch_play_crit_finale",
+    "Term": "Clutch Play: Crit Finale"
+  },
+  {
+    "Id": "clutch_play_brink",
+    "Term": "Clutch Play: Brink"
+  },
+  {
     "Id": "aetherite_shard",
     "Term": "Mana Shard",
     "Aliases": [

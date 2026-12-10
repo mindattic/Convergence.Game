@@ -156,6 +156,18 @@ namespace Convergence.App
                 ComboRows(c, list, !(report.Retreated && comboTile));
             }
 
+            // GG-T2865 (GG-T2858): each clutch play paid this battle, one row each, whatever the outcome; tap names the move.
+            foreach (var (cpHero, play) in report.ClutchPlays)
+            {
+                if (c.TryClass(cpHero) == null) continue;
+                string gid = Convergence.Core.Battle.ClutchPlays.GlossaryId(play);
+                string term = c.TryTerm(gid)?.Term;
+                string move = string.IsNullOrEmpty(term) ? play.ToString() : term.StartsWith("Clutch Play: ", System.StringComparison.Ordinal) ? term.Substring(13) : term;
+                var cr = Ui.MenuRow($"{c.Class(cpHero).Name}: Clutch play", $"{move} · +{Convergence.Core.Rules.Formulas.ClutchPlaySkillPoints} SP", null, list).WithKindIcon(RowKind.Hero, cpHero);
+                cr.name = "results-clutch-play";
+                cr.Q<Label>("label")?.AddToClassList("gold");
+                Ui.TapTip(cr, gid, acts: false);
+            }
             // GG-T2748 (§34.7): each hero who took a true wound this battle, and what it cost; the row explains itself on tap.
             foreach (var w in report.TrueWounded)
             {
