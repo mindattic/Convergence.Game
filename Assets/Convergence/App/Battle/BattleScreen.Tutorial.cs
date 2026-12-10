@@ -305,7 +305,7 @@ namespace Convergence.App
             col.style.flexShrink = 1;
             var title = Ui.Text($"{DrillLabel()}Lesson {TutorialStep + 1} of {Lessons.Length} · {l.Title}", "small gold", col);
             title.name = "tutorial-title";
-            title.style.whiteSpace = WhiteSpace.Normal; // GG-T2404 (R5): the long drill · lesson · title line wraps, never clips
+            title.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: the drill · lesson · title header is one line; the shared Marquee scrolls it, never wraps or clips
             if (LessonWaiting)
             {
                 var w = Ui.Text($"Next lesson arrives in wave {l.Wave + 1}. Keep fighting — clear this wave!", "tiny", col);

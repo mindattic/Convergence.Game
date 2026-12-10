@@ -429,11 +429,11 @@ namespace Convergence.App
             var col = Ui.El("col grow", row);
             col.style.flexShrink = 1;
             var name = Ui.Text(move.Name, "small", col);
-            name.style.whiteSpace = WhiteSpace.Normal;
+            name.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: one line, the shared Marquee scrolls any overflow
             var state = Ui.Text(MoveReadiness(hero, slot, a, status), ready ? "small gold" : status == SlotStatus.Unaffordable ? "small warn" : "small dim", col);
-            state.style.whiteSpace = WhiteSpace.Normal;
+            state.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: one line, the shared Marquee scrolls any overflow
             var sum = Ui.Text(TargetText.How(a), "tiny dim", col);
-            sum.style.whiteSpace = WhiteSpace.Normal;
+            sum.style.whiteSpace = WhiteSpace.Normal; // GG-T2812: the targeting how-to is long-form, it wraps
             if (!ready) { face.style.opacity = 0.55f; name.style.opacity = 0.7f; }
             row.RegisterCallback<PointerEnterEvent>(_ => HighlightMove(hero, slot));
             Ui.Tappable(row, () => { HighlightMove(hero, slot); sheetPath.Add(move); RenderSheet(); });
@@ -469,8 +469,8 @@ namespace Convergence.App
             face.style.marginRight = Space.S16;
             var col = Ui.El("col grow", top);
             col.style.flexShrink = 1;
-            Ui.Text(ActionTree.MoveName(State, hero, slot, a), "h2", col).style.whiteSpace = WhiteSpace.Normal;
-            Ui.Text(MoveReadiness(hero, slot, a, status), ready ? "small gold" : "small warn", col).style.whiteSpace = WhiteSpace.Normal;
+            Ui.Text(ActionTree.MoveName(State, hero, slot, a), "h2", col).style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: name and readiness are one line each; the Marquee scrolls overflow
+            Ui.Text(MoveReadiness(hero, slot, a, status), ready ? "small gold" : "small warn", col).style.whiteSpace = WhiteSpace.NoWrap;
             InspectCard.Ability(body, a, state: SlotState(hero, slot, a));
 
             var foot = Ui.El("row", sheet);

@@ -54,9 +54,8 @@ namespace Convergence.App
             restingChip.style.justifyContent = Justify.Center;
             restingChip.style.alignItems = Align.Center;
             restingLabel = restingChip.Q<Label>();
-            restingLabel.style.whiteSpace = WhiteSpace.NoWrap; // one line; a large type scale ends it with an ellipsis
+            restingLabel.style.whiteSpace = WhiteSpace.NoWrap; // one line; at a large type scale the shared Marquee scrolls it (GG-T2812: no ellipsis)
             restingLabel.style.overflow = Overflow.Hidden;
-            restingLabel.style.textOverflow = TextOverflow.Ellipsis;
             restingLabel.style.unityTextAlign = TextAnchor.MiddleLeft;
             restingLabel.style.flexShrink = 1;
             restingLabel.style.fontSize = TypeScale.Caption; // the faces carry who; the line only says when
@@ -178,7 +177,7 @@ namespace Convergence.App
                 t.pickingMode = PickingMode.Ignore;
                 t.style.marginRight = Space.S8;
                 var line = Ui.Text(PanelCopy(PanelState.RestingRow, u.Name, extra: $"{secs:0.0}"), "small", row);
-                line.style.whiteSpace = WhiteSpace.Normal;
+                line.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: one line, the shared Marquee scrolls any overflow
                 line.style.flexShrink = 1;
             }
             return true;

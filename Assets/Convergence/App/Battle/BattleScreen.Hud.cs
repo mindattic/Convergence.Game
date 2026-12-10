@@ -640,7 +640,7 @@ namespace Convergence.App
                 {
                     var mind = Ui.Text($"{EnemyPlanner.DescribeBrain(u.Def.Brain)} · {EnemyPlanner.Describe(EnemyPlanner.TargetingOf(u)).ToLowerInvariant()}", "tiny dim", col);
                     mind.name = "enemy-brain";
-                    mind.style.whiteSpace = WhiteSpace.Normal;
+                    mind.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: one line, the shared Marquee scrolls any overflow
                 }
                 if (u.HasPlate) { var pl = Ui.Text($"Armor plate {u.PlateHp}/{u.PlateMax} on its {SideName(u.Facing)} — strike from the sides, break it head-on, or use spells", "tiny", col); pl.style.whiteSpace = WhiteSpace.Normal; pl.style.color = Palette.Info; }
                 if (u.IsCorpse) { var co = Ui.Text($"The body of a {App.Content.TryClass(u.CorpseOf)?.Name ?? "foe"} — blocks the tile, rots in {u.DecayIn} actions", "tiny dim", col); co.style.whiteSpace = WhiteSpace.Normal; }
@@ -663,7 +663,7 @@ namespace Convergence.App
         {
             var idle = Ui.Text(text, "small gold", panel);
             idle.name = "idle-prompt";
-            idle.style.whiteSpace = WhiteSpace.Normal;
+            idle.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: one line, the shared Marquee scrolls any overflow
             idle.style.marginBottom = Space.S8;
         }
 
@@ -694,7 +694,7 @@ namespace Convergence.App
             {
                 var ask = Ui.Text(AimPrompt(a), "small gold", col);
                 ask.name = "aim-prompt";
-                ask.style.whiteSpace = WhiteSpace.Normal;
+                ask.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: one line, the shared Marquee scrolls any overflow
                 // GG-T1921: Cancel goes back to the move's page in the Abilities sheet.
                 var back = RowIcon.IconButton("Cancel", RowKind.Close, CancelByPlayer, "btn--small", col);
                 back.name = "aim-cancel";
@@ -710,7 +710,7 @@ namespace Convergence.App
                 if (a.Mode == TargetMode.PickMulti) who += $" ({multiPicks.Count}/{a.MaxPicks})"; // GG-T2141: the pick counter
                 var summary = Ui.Text(who, "small", col);
                 summary.name = "confirm-summary";
-                summary.style.whiteSpace = WhiteSpace.Normal;
+                summary.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: one line, the shared Marquee scrolls any overflow
                 OutcomeLines(col, a);
                 // Cancel left, Cast right (L7), on their own row under the outcome so it keeps the full width.
                 var btns = Ui.El("row", col);

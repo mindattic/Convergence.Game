@@ -129,7 +129,7 @@ namespace Convergence.App
             var line = Ui.Text($"Next hit: {amount} damage from {foe}{ko}", "t-caption bad", body);
             line.name = "sheet-intent";
             line.style.marginTop = Space.S8;
-            line.style.whiteSpace = WhiteSpace.Normal;
+            line.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: one line, the shared Marquee scrolls any overflow
         }
 
         /// <summary>The arrow's control points in board space, bowed above the chord like the tap arrow; false when either

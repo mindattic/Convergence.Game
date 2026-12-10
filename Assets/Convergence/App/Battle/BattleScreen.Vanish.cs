@@ -191,7 +191,7 @@ namespace Convergence.App
                 t.pickingMode = PickingMode.Ignore;
                 t.style.marginRight = Space.S8;
                 var line = Ui.Text(PanelCopy(PanelState.VanishedRow, u.Name), "small", row);
-                line.style.whiteSpace = WhiteSpace.Normal;
+                line.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: one line, the shared Marquee scrolls any overflow
                 line.style.flexShrink = 1;
             }
             return true;

@@ -136,7 +136,7 @@ namespace Convergence.App
             string what = pincers > 1 ? $" · PINCER ×{pincers}" : pincers == 1 ? " · PINCER" : "";
             var summary = Ui.Text(PanelCopy(PanelState.TapMove, hero.Name, n: tiles, extra: what), "small gold", col);
             summary.name = "move-confirm-summary";
-            summary.style.whiteSpace = WhiteSpace.Normal;
+            summary.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: one line, the shared Marquee scrolls any overflow
             PincerOutcome(col, hero);
             // Cancel left, Move right (L7), as the ability confirm card.
             var btns = Ui.El("row", col);

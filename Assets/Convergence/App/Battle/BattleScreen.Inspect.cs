@@ -153,7 +153,7 @@ namespace Convergence.App
                     : price > 0 ? $"spell · costs {price} mana · bar {ShownPool}" : "spell";
                 var t = Ui.Text($"{name} — {when}", "t-caption", row);
                 t.style.flexShrink = 1;
-                t.style.whiteSpace = WhiteSpace.Normal;
+                t.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: one line, the shared Marquee scrolls any overflow
             }
             return true;
         }
@@ -300,7 +300,7 @@ namespace Convergence.App
         {
             var head = Ui.Text(PanelCopy(examineCard == null ? PanelState.Examine : PanelState.ExamineCard), "small gold", panel);
             head.name = "examine-prompt";
-            head.style.whiteSpace = WhiteSpace.Normal;
+            head.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: one line, the shared Marquee scrolls any overflow
             head.style.marginBottom = Space.S8;
             if (examineCard != null)
             {
