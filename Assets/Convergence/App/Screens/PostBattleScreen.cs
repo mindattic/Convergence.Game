@@ -170,20 +170,23 @@ namespace Convergence.App
             // battle stays on the road. GG-T513: one primary, on the right; To Camp steps back to a plain button beside it.
             // Every exit to camp reads "To Camp" (COPY_STYLE §4); only the ending's exit, which plays the closing, reads
             // Continue. Automation names: "continue" (the exit), "next", "retry".
-            string nextId = !ending && report.Victory ? NextBattle(c, stageId) : null;
+            // GG-T2610: Continue lands on the region list (scrolled past the stage won, else at it); Next entry fights the
+            // region's next stage (its beats play on the way in), else the campaign's next.
+            string nextId = !ending && report.Victory ? RegionScreen.NextStageEntry(c, App.Save, stageId) ?? NextBattle(c, stageId) : null;
+            var home = RegionScreen.After(c, stageId, report.Victory);
             bool toCamp = onRoad && !ending;
             bool canRetry = !report.Victory && c.TryStage(stageId) != null; // a pruned generated stage can't be retried
             onContinue = () =>
             {
                 if (toCamp) { TravelRules.MakeCamp(App.Save); App.Persist(); }
-                StoryBeats.AfterResults(report.Victory, stageId);
+                StoryBeats.AfterResults(report.Victory, stageId, home);
             };
             bool exitPrimary = nextId == null && !canRetry;
             if (!report.Victory && !report.Retreated && !report.Escaped && report.LastHits.Count > 0) LastHitsBlock(c, col);
             var footer = Ui.Footer(col, "results-footer");
-            var cont = FooterButton(ending ? "Continue" : "To Camp", ending ? RowKind.Enter : RowKind.Station, () => { if (continued) return; continued = true; onContinue(); }, exitPrimary, footer);
+            var cont = FooterButton(ending || home != null ? "Continue" : "To Camp", ending || home != null ? RowKind.Enter : RowKind.Station, () => { if (continued) return; continued = true; onContinue(); }, exitPrimary, footer);
             cont.name = "continue";
-            if (nextId != null) FooterButton("Next battle", RowKind.Enter, () => StageLauncher.Launch(nextId, true), true, footer).name = "next";
+            if (nextId != null) FooterButton("Next entry", RowKind.Enter, () => StageLauncher.Launch(nextId, true), true, footer).name = "next";
             // GG-T749: named "retry" (tools/playthrough_sim.py looks for that name).
             if (canRetry) FooterButton("Retry", RowKind.NewGamePlus, () => StageLauncher.Launch(stageId, true), true, footer).name = "retry";
 
@@ -370,7 +373,7 @@ namespace Convergence.App
             TurnsRow(list);
 
             Ui.El("grow", col);
-            onContinue = () => StoryBeats.AfterResults(true, stageId);
+            onContinue = () => StoryBeats.AfterResults(true, stageId, RegionScreen.After(c, stageId, true)); // GG-T2610
             FooterButton("Continue", RowKind.Enter, () => { if (continued) return; continued = true; onContinue(); }, true, Ui.Footer(col, "results-footer")).name = "continue";
             Ui.El("", col).style.height = Kit.Gap;
             if (TestMode.Active) root.schedule.Execute(() => TestMode.AfterBattle(report, stageId)).ExecuteLater(1500);

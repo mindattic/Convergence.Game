@@ -26,11 +26,15 @@ namespace Convergence.App
 
         /// <summary>Camp, after any level interlude that's due (one after another, each chosen when the last ends), then
         /// any Joined scene (GG-T1594).</summary>
-        public static GameScreen Camp()
+        public static GameScreen Camp() => Camp(null);
+
+        /// <summary>GG-T2610: <see cref="Camp()"/> ending at <paramref name="home"/> (the region list after a battle) in
+        /// place of Camp; null is Camp.</summary>
+        private static GameScreen Camp(Func<GameScreen> home)
         {
             var app = GameApp.I;
             var beat = DialogueRunner.PendingInterlude(app.Content, app.Save);
-            return beat == null ? JoinedThenCamp() : Play(beat, Camp, null);
+            return beat == null ? JoinedThenCamp(home) : Play(beat, () => Camp(home), null);
         }
 
         /// <summary>GG-T386: <paramref name="next"/>, preceded by the chapter crawl that is due (if any), which is marked
@@ -48,7 +52,8 @@ namespace Convergence.App
         /// <summary>The results screen's Continue: the ending if this victory earned it; else the chapter crawl this
         /// victory earned (GG-T386), then any vendor join beat (GG-T537), then Camp; else Camp via any interlude. A level interlude due with a chapter waits for
         /// the next launch or results screen, so two scrolls never play back to back.</summary>
-        public static void AfterResults(bool victory, string stageId)
+        /// <remarks>GG-T2610: <paramref name="home"/> (the region list) takes Camp's place at the end, over Camp on the stack.</remarks>
+        public static void AfterResults(bool victory, string stageId, Func<GameScreen> home = null)
         {
             var app = GameApp.I;
             // GG-T2268: the last story battle asks the final choice, which plays its ending and the credits.
@@ -81,11 +86,21 @@ namespace Convergence.App
             // chapter's scroll (same stop) or alone.
             var ch = Story.ChapterDue(app.Content, app.Save);
             var region = victory ? Story.RegionDue(app.Content, app.Save, Story.RegionOpenedBy(app.Content, stageId)?.Id) : null;
-            if (ch == null && region == null) { app.Router.ResetTo(Camp()); return; }
+            if (ch == null && region == null) { Land(Camp(home), home != null); return; }
             if (ch != null) Story.MarkChapterSeen(app.Content, app.Save, ch);
             if (region != null) Story.MarkRegionSeen(app.Save, region);
             app.Persist();
-            app.Router.ResetTo(Scroll(ch, region, null, VendorsThenCamp()));
+            Land(Scroll(ch, region, null, VendorsThenCamp(home)), home != null);
+        }
+
+        /// <summary>GG-T2610: the stack reset to <paramref name="s"/>, over Camp when <paramref name="onHub"/> (so Back from
+        /// the region list it ends at goes to Camp, as from the Journey tab).</summary>
+        public static void Land(GameScreen s, bool onHub)
+        {
+            var app = GameApp.I;
+            if (!onHub || s is HubScreen) { app.Router.ResetTo(s); return; }
+            app.Router.ResetTo(new HubScreen());
+            app.Router.Push(s);
         }
 
         /// <summary>GG-T1478: the region-entry crawl due on a launch into <paramref name="region"/>, as one scroll with the
@@ -120,21 +135,21 @@ namespace Convergence.App
         }
 
         /// <summary>GG-T537: Camp, after every vendor join beat that's due (one after another), then any Joined scene (GG-T1594).</summary>
-        private static GameScreen VendorsThenCamp()
+        private static GameScreen VendorsThenCamp(Func<GameScreen> home)
         {
             var app = GameApp.I;
             var beat = DialogueRunner.PendingVendorBeat(app.Content, app.Save);
-            return beat == null ? JoinedThenCamp() : Play(beat, VendorsThenCamp, null);
+            return beat == null ? JoinedThenCamp(home) : Play(beat, () => VendorsThenCamp(home), null);
         }
 
         /// <summary>GG-T1594: Camp, after a Joined scene for each new hero who hasn't been greeted (one after another, each
         /// chosen when the last ends). Reached from the results screen's Continue, so the VariantPicker has already asked
         /// each joiner's look on the results screen.</summary>
-        private static GameScreen JoinedThenCamp()
+        private static GameScreen JoinedThenCamp(Func<GameScreen> home)
         {
             var app = GameApp.I;
             var joined = DialogueRunner.PendingJoined(app.Content, app.Save);
-            return joined == null ? (GameScreen)new HubScreen() : DialogueScreen.ForRunner(joined.Begin(app.Content, app.Save), JoinedThenCamp);
+            return joined == null ? home?.Invoke() ?? new HubScreen() : DialogueScreen.ForRunner(joined.Begin(app.Content, app.Save), () => JoinedThenCamp(home));
         }
 
         /// <summary>The onboarding after the team pick (SaveSlotScreen.Start), in order: each step returns its screen,

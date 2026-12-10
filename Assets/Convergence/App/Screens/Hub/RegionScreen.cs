@@ -37,6 +37,34 @@ namespace Convergence.App
             return c?.Campaign?.Themes.LastOrDefault(r => r != null && r.Entries.Count > 0 && Progression.IsRegionOpen(c, s, r));
         }
 
+        /// <summary>GG-T2610: where a battle's results return to: its region's list scrolled to the entry after the stage
+        /// (<paramref name="advance"/>, a win) or to the stage itself (a defeat or retreat). Null when no region lists it.</summary>
+        public static System.Func<GameScreen> After(ContentDb c, string stageId, bool advance)
+        {
+            var region = stageId == null ? null : c?.ThemeOf(stageId);
+            int at = region == null ? -1 : region.Entries.FindIndex(e => e != null && e.Kind == EntryKind.Stage && e.Id == stageId);
+            if (at < 0) return null;
+            string rid = region.Id;
+            int focus = advance ? at + 1 : at;
+            return () => new RegionScreen(rid, focus);
+        }
+
+        /// <summary>GG-T2610: the results' Next entry: the stage entry right after <paramref name="stageId"/> in its region
+        /// (past any beats, which play on the way in), when it can be fought; null otherwise.</summary>
+        public static string NextStageEntry(ContentDb c, SaveData s, string stageId)
+        {
+            var region = stageId == null ? null : c?.ThemeOf(stageId);
+            int at = region == null ? -1 : region.Entries.FindIndex(e => e != null && e.Kind == EntryKind.Stage && e.Id == stageId);
+            if (at < 0) return null;
+            for (int j = at + 1; j < region.Entries.Count; j++)
+            {
+                var e = region.Entries[j];
+                if (e == null || e.Kind != EntryKind.Stage) continue;
+                return c.TryStage(e.Id) != null && Progression.IsStageEntryOpen(c, s, region, j) ? e.Id : null;
+            }
+            return null;
+        }
+
         protected override void BuildBody(VisualElement body)
         {
             var region = Region;
