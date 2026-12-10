@@ -393,11 +393,11 @@
    "fire"
   ],
   "shock_wave": [
-   "lorc/quake-stomp",
+   "lorc/sonic-boom",
    "earth"
   ],
   "cross_hit": [
-   "lorc/crossed-swords",
+   "lorc/crossed-claws",
    "steel"
   ],
   "steal": [
@@ -489,7 +489,7 @@
    "green"
   ],
   "shield_bash": [
-   "delapouite/shield-bash",
+   "delapouite/shield-opposition",
    "silver"
   ],
   "grenade_blast": [
@@ -529,7 +529,7 @@
    "iron"
   ],
   "shieldmaiden_valkyrie": [
-   "lorc/winged-emblem",
+   "lorc/winged-sword",
    "gold"
   ],
   "tank_juggernaut": [
@@ -569,7 +569,7 @@
    "arcane"
   ],
   "sister_benediction": [
-   "zeromancer/heart-plus",
+   "lorc/prayer",
    "heal"
   ],
   "whiteninja_moonlit": [
@@ -589,7 +589,7 @@
    "ice"
   ],
   "harbinger_omen": [
-   "lorc/crossed-bones",
+   "lorc/raven",
    "arcane"
   ],
   "poison_ward": [
@@ -597,7 +597,7 @@
    "poison"
   ],
   "steadfast": [
-   "lorc/checked-shield",
+   "lorc/stone-tower",
    "steel"
   ],
   "thorns": [
@@ -777,7 +777,7 @@
    "shadow"
   ],
   "aegisguard_sacred_challenge": [
-   "lorc/winged-emblem",
+   "delapouite/gauntlet",
    "holy"
   ],
   "aegisguard_judgment_of_warding": [
@@ -785,11 +785,11 @@
    "holy"
   ],
   "aegisguard_hands_of_mercy": [
-   "lorc/beams-aura",
+   "lorc/heart-inside",
    "holy"
   ],
   "juggernaut_war_stomp": [
-   "lorc/wolf-howl",
+   "lorc/stomp",
    "crimson"
   ],
   "juggernaut_unstoppable_momentum": [
@@ -813,7 +813,7 @@
    "silver"
   ],
   "deathguard_mana_siphon": [
-   "lorc/magnet",
+   "lorc/spiral-bloom",
    "steel"
   ],
   "deathguard_venomous_grip": [
@@ -821,7 +821,7 @@
    "steel"
   ],
   "deathguard_dark_communion": [
-   "delapouite/healing",
+   "lorc/chalice-drops",
    "heal"
   ],
   "aegiswardens_preemptiveward": [
@@ -833,7 +833,7 @@
    "holy"
   ],
   "aegiswardens_sanctuaryrite": [
-   "lorc/beams-aura",
+   "delapouite/greek-temple",
    "holy"
   ],
   "hexmenders_thornedhex": [
@@ -885,15 +885,15 @@
    "arcane"
   ],
   "fieldeng_mine": [
-   "lorc/grenade",
+   "lorc/mine-explosion",
    "spark"
   ],
   "fieldeng_patch": [
-   "lorc/crossed-swords",
+   "lorc/hammer-nails",
    "steel"
   ],
   "fieldeng_overdrive": [
-   "lorc/cog",
+   "lorc/power-lightning",
    "gold"
   ],
   "hexweaver_festeringmark": [
@@ -921,7 +921,7 @@
    "gold"
   ],
   "fieldcaster_trapline": [
-   "lorc/fist",
+   "lorc/wolf-trap",
    "bronze"
   ],
   "fieldcaster_wardgrid": [
@@ -981,15 +981,15 @@
    "gold"
   ],
   "attrition_bloodletting": [
-   "skoll/fangs",
+   "lorc/ragged-wound",
    "heal"
   ],
   "attrition_dreadaura": [
-   "lorc/beams-aura",
+   "lorc/terror",
    "holy"
   ],
   "attrition_soulfeast": [
-   "delapouite/healing",
+   "lorc/spectre",
    "heal"
   ],
   "duelist_riposte_thrust": [
@@ -1117,7 +1117,7 @@
    "bronze"
   ],
   "warden_runeward": [
-   "lorc/rune-stone",
+   "lorc/ankh",
    "arcane"
   ],
   "warden_spellshield": [
@@ -1125,7 +1125,7 @@
    "arcane"
   ],
   "warden_barrier": [
-   "lorc/checked-shield",
+   "lorc/shieldcomb",
    "arcane"
   ],
   "marksman_piercing_volley": [
@@ -1177,7 +1177,7 @@
    "arcane"
   ],
   "stasis": [
-   "lorc/frozen-orb",
+   "lorc/frozen-block",
    "arcane"
   ],
   "haste_field": [
@@ -1185,7 +1185,7 @@
    "gold"
   ],
   "drain_life": [
-   "delapouite/vampire-dracula",
+   "lorc/bleeding-heart",
    "crimson"
   ],
   "undertow": [
@@ -1237,7 +1237,7 @@
    "leather"
   ],
   "herald_lifegift": [
-   "zeromancer/heart-plus",
+   "lorc/sprout",
    "coral"
   ],
   "herald_rebloom": [
@@ -1245,7 +1245,7 @@
    "moss"
   ],
   "aetherist_aetherpour": [
-   "lorc/droplets",
+   "lorc/fizzing-flask",
    "teal"
   ],
   "tactician_countermarch": [
@@ -1277,7 +1277,7 @@
    "steel"
   ],
   "shield_wall": [
-   "lorc/checked-shield",
+   "lorc/bordered-shield",
    "iron"
   ],
   "unbowed": [
@@ -1285,7 +1285,7 @@
    "bronze"
   ],
   "grudge": [
-   "lorc/screaming",
+   "lorc/sharp-smile",
    "crimson"
   ],
   "battle_hardened": [
@@ -1293,7 +1293,7 @@
    "iron"
   ],
   "dark_retribution": [
-   "lorc/death-zone",
+   "lorc/evil-fork",
    "shadow"
   ],
   "grim_resolve": [
@@ -1365,7 +1365,7 @@
    "arcane"
   ],
   "blood_price": [
-   "lorc/chained-heart",
+   "lorc/bloody-stash",
    "crimson"
   ],
   "arcane_insight": [
@@ -1685,7 +1685,7 @@
    "rust"
   ],
   "darktemplar_gravitywell": [
-   "lorc/vortex",
+   "lorc/black-hole-bolas",
    "void"
   ],
   "drifter_float": [
@@ -1709,11 +1709,11 @@
    "steel"
   ],
   "machinist_barricade": [
-   "delapouite/barricade",
+   "delapouite/brick-wall",
    "iron"
   ],
   "technician_emp": [
-   "lorc/thunderball",
+   "lorc/lightning-frequency",
    "spark"
   ],
   "tinkerer_magnetize": [
@@ -1781,7 +1781,7 @@
    "bronze"
   ],
   "operative_timebomb": [
-   "lorc/sands-of-time",
+   "lorc/time-bomb",
    "fire"
   ],
   "blackwitch_curselink": [
