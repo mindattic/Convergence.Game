@@ -29,6 +29,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - delapouite/bo
 - delapouite/boomerang
 - delapouite/bow-arrow
+- delapouite/boxing-ring
 - delapouite/brass-knuckles
 - delapouite/brick-wall
 - delapouite/caduceus
@@ -42,6 +43,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - delapouite/chest-armor
 - delapouite/clockwise-rotation
 - delapouite/coins-pile
+- delapouite/contract
 - delapouite/crosshair
 - delapouite/crystal-earrings
 - delapouite/dart
@@ -84,6 +86,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - delapouite/heart-earrings
 - delapouite/heart-necklace
 - delapouite/herbs-bundle
+- delapouite/high-kick
 - delapouite/high-punch
 - delapouite/hole
 - delapouite/holy-water
@@ -120,7 +123,9 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - delapouite/plain-arrow
 - delapouite/position-marker
 - delapouite/powder-bag
+- delapouite/prism
 - delapouite/progression
+- delapouite/punching-bag
 - delapouite/push
 - delapouite/receive-money
 - delapouite/resize
@@ -130,6 +135,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - delapouite/rope-coil
 - delapouite/round-star
 - delapouite/running-shoe
+- delapouite/samurai-helmet
 - delapouite/save
 - delapouite/scroll-quill
 - delapouite/shaking-hands
@@ -162,6 +168,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - delapouite/swords-power
 - delapouite/thumb-up
 - delapouite/ticket
+- delapouite/tiger-head
 - delapouite/tired-eye
 - delapouite/toolbox
 - delapouite/totem
@@ -186,6 +193,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - faithtoken/ore
 - felbrigg/dodge
 - lorc/anchor
+- lorc/angel-outfit
 - lorc/angel-wings
 - lorc/ankh
 - lorc/anvil
@@ -202,6 +210,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/back-forth
 - lorc/backstab
 - lorc/bandage-roll
+- lorc/barbed-arrow
 - lorc/barbed-spear
 - lorc/barbute
 - lorc/bat-wing
@@ -227,6 +236,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/bottle-vapors
 - lorc/bottled-bolt
 - lorc/bowie-knife
+- lorc/boxing-glove
 - lorc/brain
 - lorc/breastplate
 - lorc/broadhead-arrow
@@ -239,6 +249,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/burning-book
 - lorc/burning-embers
 - lorc/burning-eye
+- lorc/burning-passion
 - lorc/campfire
 - lorc/candle-flame
 - lorc/candle-skull
@@ -259,6 +270,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/cowled
 - lorc/cracked-glass
 - lorc/cracked-shield
+- lorc/crescent-blade
 - lorc/cross-mark
 - lorc/crossed-axes
 - lorc/crossed-bones
@@ -280,10 +292,13 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/cut-diamond
 - lorc/cut-palm
 - lorc/cycle
+- lorc/decapitation
 - lorc/dervish-swords
+- lorc/despair
 - lorc/diamond-hard
 - lorc/divert
 - lorc/dodging
+- lorc/dove
 - lorc/drink-me
 - lorc/dripping-blade
 - lorc/dripping-knife
@@ -296,6 +311,8 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/empty-hourglass
 - lorc/energy-shield
 - lorc/enlightenment
+- lorc/envelope
+- lorc/evil-book
 - lorc/evil-fork
 - lorc/evil-moon
 - lorc/fairy-wand
@@ -303,6 +320,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/feather
 - lorc/fire-bottle
 - lorc/fire-bowl
+- lorc/fire-breath
 - lorc/fire-ray
 - lorc/fire-ring
 - lorc/fire-zone
@@ -321,6 +339,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/frozen-orb
 - lorc/fulguro-punch
 - lorc/gas-mask
+- lorc/gears
 - lorc/gem-necklace
 - lorc/gem-pendant
 - lorc/gems
@@ -330,9 +349,12 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/glowing-hands
 - lorc/goo-skull
 - lorc/grab
+- lorc/grapple
+- lorc/grasping-claws
 - lorc/grenade
 - lorc/groundbreaker
 - lorc/guarded-tower
+- lorc/halberd
 - lorc/hammer-drop
 - lorc/hammer-nails
 - lorc/hand
@@ -344,6 +366,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/heart-drop
 - lorc/heart-inside
 - lorc/heart-organ
+- lorc/heart-tower
 - lorc/heavy-arrow
 - lorc/hidden
 - lorc/high-shot
@@ -353,6 +376,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/hourglass
 - lorc/hunting-horn
 - lorc/ice-bolt
+- lorc/icicles-aura
 - lorc/interdiction
 - lorc/lamellar
 - lorc/land-mine
@@ -367,6 +391,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/lightning-helix
 - lorc/lightning-shield
 - lorc/lightning-tear
+- lorc/lightning-trio
 - lorc/linked-rings
 - lorc/lion
 - lorc/locked-chest
@@ -390,14 +415,18 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/minotaur
 - lorc/mirror-mirror
 - lorc/missile-swarm
+- lorc/molecule
 - lorc/molotov
 - lorc/moon
 - lorc/muscle-up
 - lorc/nailed-foot
+- lorc/night-sky
+- lorc/ninja-mask
 - lorc/open-book
 - lorc/orb-direction
 - lorc/orbital
 - lorc/ouroboros
+- lorc/owl
 - lorc/padlock
 - lorc/palm
 - lorc/papers
@@ -415,7 +444,6 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/power-lightning
 - lorc/prayer
 - lorc/processor
-- lorc/punch
 - lorc/punch-blast
 - lorc/quake-stomp
 - lorc/quick-slash
@@ -432,6 +460,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/rune-stone
 - lorc/rune-sword
 - lorc/saber-slash
+- lorc/sacrificial-dagger
 - lorc/sands-of-time
 - lorc/scorpion-tail
 - lorc/screaming
@@ -450,11 +479,14 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/shouting
 - lorc/shuriken
 - lorc/silence
+- lorc/skull-crack
 - lorc/skull-crossed-bones
 - lorc/sleepy
+- lorc/sly
 - lorc/small-fire
 - lorc/smoking-orb
 - lorc/snail
+- lorc/snake
 - lorc/snake-bite
 - lorc/snatch
 - lorc/snowflake-1
@@ -462,13 +494,16 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/sonic-boom
 - lorc/sonic-screech
 - lorc/sonic-shout
+- lorc/spanner
 - lorc/spark-spirit
+- lorc/sparkling-sabre
 - lorc/spear-hook
 - lorc/spectre
 - lorc/spider-web
 - lorc/spiked-mace
 - lorc/spiked-shell
 - lorc/spinning-blades
+- lorc/spinning-sword
 - lorc/spiral-bloom
 - lorc/split-cross
 - lorc/sprint
@@ -487,6 +522,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/sunbeams
 - lorc/sundial
 - lorc/supersonic-arrow
+- lorc/surrounded-shield
 - lorc/swap-bag
 - lorc/sword-array
 - lorc/sword-clash
@@ -528,6 +564,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/winged-emblem
 - lorc/winged-sword
 - lorc/wingfoot
+- lorc/witch-flight
 - lorc/wizard-staff
 - lorc/wolf-head
 - lorc/wolf-howl

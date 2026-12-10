@@ -545,19 +545,19 @@
    "crimson"
   ],
   "jadeknight_resolve": [
-   "sbed/regeneration",
+   "lorc/heart-tower",
    "jade"
   ],
   "darktemplar_rite": [
-   "lorc/ghost",
+   "lorc/evil-book",
    "shadow"
   ],
   "alchemist_transmute": [
-   "lorc/round-bottom-flask",
+   "lorc/molecule",
    "poison"
   ],
   "cleric_grace": [
-   "delapouite/shield-bash",
+   "lorc/angel-outfit",
    "heal"
   ],
   "doctor_triage": [
@@ -565,11 +565,11 @@
    "heal"
   ],
   "monk_peace": [
-   "sbed/regeneration",
+   "lorc/dove",
    "sleep"
   ],
   "sage_insight": [
-   "lorc/silence",
+   "lorc/owl",
    "arcane"
   ],
   "sister_benediction": [
@@ -581,7 +581,7 @@
    "sleep"
   ],
   "whitewitch_ward": [
-   "lorc/beams-aura",
+   "lorc/witch-flight",
    "arcane"
   ],
   "blackwitch_shadowbolt": [
@@ -617,19 +617,19 @@
    "spark"
   ],
   "redmage_fury": [
-   "lorc/crossed-swords",
+   "lorc/burning-passion",
    "fire"
   ],
   "ritualist_bloodrite": [
-   "lorc/poison-bottle",
+   "lorc/sacrificial-dagger",
    "poison"
   ],
   "bluelion_roar": [
-   "lorc/wolf-howl",
+   "delapouite/tiger-head",
    "gold"
   ],
   "courier_relay": [
-   "lorc/sprint",
+   "lorc/envelope",
    "teal"
   ],
   "dervish_whirl": [
@@ -645,11 +645,11 @@
    "iron"
   ],
   "technician_diagnostic": [
-   "lorc/magnifying-glass",
+   "lorc/gears",
    "spark"
   ],
   "tinkerer_juryrig": [
-   "lorc/crystal-cluster",
+   "lorc/spanner",
    "iron"
   ],
   "wildchild_howl": [
@@ -657,27 +657,27 @@
    "green"
   ],
   "redninja_flamefang": [
-   "skoll/fangs",
+   "lorc/fire-breath",
    "fire"
   ],
   "blueninja_frostfang": [
-   "skoll/fangs",
+   "lorc/icicles-aura",
    "ice"
   ],
   "greenninja_venomfang": [
-   "skoll/fangs",
+   "lorc/snake",
    "poison"
   ],
   "yellowninja_shockfang": [
-   "skoll/fangs",
+   "lorc/lightning-trio",
    "spark"
   ],
   "blackninja_shadowfang": [
-   "skoll/fangs",
+   "lorc/ninja-mask",
    "shadow"
   ],
   "chromaninja_prismfang": [
-   "skoll/fangs",
+   "delapouite/prism",
    "silver"
   ],
   "assassain_killingblow": [
@@ -685,11 +685,11 @@
    "crimson"
   ],
   "nighthunter_nightstalk": [
-   "lorc/wolf-head",
+   "lorc/night-sky",
    "shadow"
   ],
   "odachi_iaijutsu": [
-   "lorc/sword-wound",
+   "lorc/crescent-blade",
    "steel"
   ],
   "ripper_rend": [
@@ -697,7 +697,7 @@
    "crimson"
   ],
   "slasher_flurry": [
-   "lorc/crossed-swords",
+   "lorc/spinning-sword",
    "crimson"
   ],
   "thief_snatch": [
@@ -709,11 +709,11 @@
    "rust"
   ],
   "basher_skullcrack": [
-   "lorc/fist",
+   "lorc/skull-crack",
    "iron"
   ],
   "bruiser_haymaker": [
-   "lorc/punch",
+   "lorc/boxing-glove",
    "crimson"
   ],
   "duelist_riposte": [
@@ -725,11 +725,11 @@
    "steel"
   ],
   "fighter_combo": [
-   "lorc/fist",
+   "delapouite/high-kick",
    "gold"
   ],
   "lancer_chargeline": [
-   "lorc/spear-hook",
+   "lorc/halberd",
    "steel"
   ],
   "martialartist_palm": [
@@ -741,11 +741,11 @@
    "green"
   ],
   "prizefighter_knockout": [
-   "lorc/punch",
+   "delapouite/boxing-ring",
    "gold"
   ],
   "pugilist_jabcross": [
-   "lorc/fist",
+   "delapouite/punching-bag",
    "crimson"
   ],
   "raider_plunder": [
@@ -753,11 +753,11 @@
    "bronze"
   ],
   "ronin_masterless": [
-   "lorc/broadsword",
+   "delapouite/samurai-helmet",
    "gray"
   ],
   "sellsword_contract": [
-   "lorc/crossed-swords",
+   "delapouite/contract",
    "gold"
   ],
   "speedster_blitz": [
@@ -765,19 +765,19 @@
    "spark"
   ],
   "streetfighter_dirtytrick": [
-   "lorc/powder",
+   "lorc/sly",
    "earth"
   ],
   "striker_finishingblow": [
-   "lorc/sword-clash",
+   "lorc/decapitation",
    "crimson"
   ],
   "swordmaster_perfectcut": [
-   "lorc/broadsword",
+   "lorc/sparkling-sabre",
    "gold"
   ],
   "vampire_enervate": [
-   "delapouite/vampire-dracula",
+   "lorc/despair",
    "shadow"
   ],
   "aegisguard_sacred_challenge": [
@@ -821,7 +821,7 @@
    "steel"
   ],
   "deathguard_venomous_grip": [
-   "lorc/checked-shield",
+   "lorc/grasping-claws",
    "steel"
   ],
   "deathguard_dark_communion": [
@@ -929,7 +929,7 @@
    "bronze"
   ],
   "fieldcaster_wardgrid": [
-   "lorc/beams-aura",
+   "lorc/surrounded-shield",
    "holy"
   ],
   "fieldcaster_resupplydrone": [
@@ -1105,11 +1105,11 @@
    "rust"
   ],
   "hexsniper_piercingshot": [
-   "delapouite/dart",
+   "lorc/barbed-arrow",
    "shadow"
   ],
   "hexwarden_snareshot": [
-   "lorc/poison-bottle",
+   "lorc/grapple",
    "poison"
   ],
   "hexstalker_fadingshot": [
