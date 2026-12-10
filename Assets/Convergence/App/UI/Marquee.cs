@@ -220,11 +220,14 @@ namespace Convergence.App
             if (st.Wrapped) return;
             st.Wrapped = true;
             st.Source = source;
+            // GG-T2611: a MarqueeLabel (a list's entry name) stays one line, still, with an ellipsis instead.
+            if (e is MarqueeLabel) { e.AddToClassList(MarqueeLabel.StillClass); return; }
             e.style.whiteSpace = WhiteSpace.Normal; // owner: text is never cut with '...'; reduced motion wraps it instead of scrolling
         }
 
         private static void UndoWrapped(TextElement e)
         {
+            if (e is MarqueeLabel) { e.RemoveFromClassList(MarqueeLabel.StillClass); return; }
             e.style.whiteSpace = WhiteSpace.NoWrap;
         }
 

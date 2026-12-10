@@ -247,6 +247,8 @@ namespace Convergence.App
         {
             var row = Ui.MenuRow(label, value, onClick, list, null, enabled);
             row.Q(className: "menu-cursor")?.RemoveFromHierarchy();
+            // GG-T2611: the entry name is one line at its own size; a long one scrolls (MarqueeLabel), never wraps.
+            MarqueeLabel.Replace(row.Q<Label>("label"));
             row.style.minHeight = Kit.Row;
             return row;
         }
