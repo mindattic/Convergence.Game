@@ -15,7 +15,8 @@ namespace Convergence.App
     /// Draws a <see cref="SkillHexBoard"/> (ContentDb.SkillHex) with <c>generateVisualContent</c>, the way
     /// docs/design/skill-hexagon/app.js render() draws it: the hexagon of radius <see cref="BoardRadius"/> px with a corner
     /// pointing up, six faint stat wedges, the lattice links (ability spokes brighter), passives as small diamonds in their
-    /// stat's colour, abilities as circles coloured by their wedge, Open slots as faint rings. The hero's trail sits on
+    /// stat's colour, abilities as circles coloured by their wedge holding the ability's icon, passives holding their stat's glyph (GG-T2852),
+    /// Open slots as faint rings; the frontier (buyable next) ringed in accent; a long-press on any node opens its tap-tip card. The hero's trail sits on
     /// top: the Start path in hot, bought nodes in accent, a preview route in fg.
     /// It lives inside a <see cref="PanZoomView"/> (<see cref="Host"/>); a screen that rebuilds keeps one
     /// <see cref="PanZoomState"/> field and hands it to every new host so the pan and zoom survive the rebuild.
@@ -61,7 +62,25 @@ namespace Convergence.App
         private HashSet<(int Q, int R)> start = new HashSet<(int, int)>();
         private HashSet<(int Q, int R)> bought = new HashSet<(int, int)>();
         private HashSet<(int Q, int R)> preview = new HashSet<(int, int)>();
+        private HashSet<(int Q, int R)> frontier = new HashSet<(int, int)>();
         private (int Q, int R)? selected;
+
+        // GG-T2852: node art as child elements in board space, so they pan and zoom with the drawn board. Built once.
+        private readonly Dictionary<(int Q, int R), Image> icons = new Dictionary<(int Q, int R), Image>();
+        private PanZoomView host;
+        private (int Q, int R)? pressedAt;
+        private Vector2 pressPan;
+        private float pressScale;
+
+        /// <summary>Ability circle radius (owned a little bigger): wide enough to hold the ability's icon.</summary>
+        public const float AbilityRadius = 12f;
+        private const float AbilityIconSize = 18f;
+        /// <summary>Passive diamond half-diagonal: wide enough to hold its stat glyph.</summary>
+        public const float PassiveRadius = 7f;
+        private const float PassiveGlyphSize = 9f;
+
+        /// <summary>The class whose ability cards the tap-tips show (its weapon and stats fill the numbers); may be null.</summary>
+        public ClassDef Wearer { get; set; }
 
         public SkillHexView(SkillHexBoard board)
         {
@@ -100,6 +119,102 @@ namespace Convergence.App
                 var pt = HitTest(e.localPosition);
                 if (pt.HasValue) Tapped?.Invoke(pt.Value);
             });
+
+            // GG-T2852: every node explains itself. A tap already selects, so the card opens on a long-press on the node
+            // under the press; a press that turned into a pan or pinch shows nothing.
+            RegisterCallback<PointerDownEvent>(e =>
+            {
+                pressedAt = HitTest(e.localPosition);
+                pressPan = host != null ? host.Pan : Vector2.zero;
+                pressScale = host != null ? host.Scale : 1f;
+            }, TrickleDown.TrickleDown);
+            Ui.TapTip(this, NodeTip, acts: true);
+            AddIcons();
+        }
+
+        /// <summary>GG-T2852: each ability slot's icon inside its circle and each stat passive's stat glyph inside its
+        /// diamond (<see cref="HeroIcons.Stat"/>), as unpickable child images placed at the node in board space.</summary>
+        private void AddIcons()
+        {
+            var content = GameApp.I?.Content;
+            if (content == null) return;
+            foreach (var pt in points)
+            {
+                var node = Board.Node(pt);
+                if (node == null) continue;
+                Texture2D tex = null;
+                float size = 0f;
+                if (node.Kind == SkillHexNodeKind.Ability)
+                {
+                    tex = Art.AbilityIcon(content.TryAbility(node.Ability));
+                    size = AbilityIconSize;
+                }
+                else if (node.Kind == SkillHexNodeKind.Passive && node.Stats != null)
+                {
+                    foreach (var kv in node.Stats)
+                    {
+                        var id = HeroIcons.Stat(kv.Key);
+                        if (id != null) tex = Art.UiIcon(id);
+                        break;
+                    }
+                    size = PassiveGlyphSize;
+                }
+                if (tex == null) continue;
+                var pos = PositionOf(pt);
+                var img = new Image { image = tex, scaleMode = ScaleMode.ScaleToFit, pickingMode = PickingMode.Ignore };
+                img.name = node.Kind == SkillHexNodeKind.Ability ? "skill-hex-icon" : "skill-hex-glyph";
+                img.style.position = Position.Absolute;
+                img.style.left = pos.x - size / 2f;
+                img.style.top = pos.y - size / 2f;
+                img.style.width = size;
+                img.style.height = size;
+                Add(img);
+                icons[pt] = img;
+            }
+            DimIcons();
+        }
+
+        /// <summary>Unowned nodes' art sits back; owned nodes' art is full strength.</summary>
+        private void DimIcons()
+        {
+            foreach (var kv in icons) kv.Value.style.opacity = Owns(kv.Key) ? 1f : 0.55f;
+        }
+
+        /// <summary>The long-press card for the node under the press: the ability's own card, or the passive's stats.</summary>
+        private bool NodeTip(VisualElement body)
+        {
+            if (!pressedAt.HasValue) return false;
+            if (host != null && ((host.Pan - pressPan).sqrMagnitude > 1f || !Mathf.Approximately(host.Scale, pressScale))) return false;
+            var node = Board.Node(pressedAt.Value);
+            var content = GameApp.I?.Content;
+            if (node == null || content == null) return false;
+            switch (node.Kind)
+            {
+                case SkillHexNodeKind.Ability:
+                {
+                    var ab = content.TryAbility(node.Ability);
+                    return ab != null && InspectCard.Ability(body, ab, null, Wearer);
+                }
+                case SkillHexNodeKind.Passive:
+                {
+                    var stats = node.Stats ?? new Dictionary<string, int>();
+                    var parts = new List<string>();
+                    foreach (var kv in stats) parts.Add($"{kv.Key} {(kv.Value >= 0 ? "+" : "")}{kv.Value}");
+                    Ui.Heading("Passive · " + string.Join(" · ", parts), body);
+                    Ui.Para("It permanently raises these stats while owned.", body, "dim");
+                    foreach (var kv in stats)
+                    {
+                        var term = content.TryTerm(kv.Key);
+                        string val = $"{(kv.Value >= 0 ? "+" : "")}{kv.Value}";
+                        GlossaryText.Create(term != null ? $"[{kv.Key}] {val} — {term.Text}" : $"{kv.Key} {val}", "kit-text", body, false);
+                    }
+                    return true;
+                }
+                default:
+                    Ui.Heading("Open slot", body);
+                    Ui.Para("It adds nothing, but the trail runs through it to the nodes beyond.", body, "dim");
+                    return true;
+            }
         }
 
         /// <summary>A PanZoomView over a new view of <paramref name="board"/>. Pass the screen's long-lived
@@ -108,6 +223,7 @@ namespace Convergence.App
         {
             var host = new PanZoomView(state) { MinScale = 0.25f };
             view = new SkillHexView(board);
+            view.host = host;
             host.Add(view);
             view.AddCornerLabels(host);
             return host;
@@ -170,8 +286,20 @@ namespace Convergence.App
             start = new HashSet<(int, int)>(startPath ?? Array.Empty<(int, int)>());
             bought = new HashSet<(int, int)>(boughtNodes ?? Array.Empty<(int, int)>());
             bought.ExceptWith(start);
+            DimIcons();
             MarkDirtyRepaint();
         }
+
+        /// <summary>GG-T2852: every point the hero can buy next (<see cref="SkillHexProgress.Frontier"/>), ringed in accent
+        /// so the board shows where the trail can grow; null or empty clears it.</summary>
+        public void SetFrontier(IEnumerable<(int Q, int R)> points)
+        {
+            frontier = new HashSet<(int, int)>(points ?? Array.Empty<(int, int)>());
+            MarkDirtyRepaint();
+        }
+
+        /// <summary>Whether <paramref name="pt"/> is marked buyable next.</summary>
+        public bool OnFrontier((int Q, int R) pt) => frontier.Contains(pt);
 
         /// <summary>A route the player is looking at (e.g. <see cref="SkillHexBoard.CheapestRoute"/> to the hovered node),
         /// drawn in fg; null or empty clears it.</summary>
@@ -298,8 +426,8 @@ namespace Convergence.App
             if (pressed)
             {
                 var at = PositionOf(selected.Value);
-                Shapes.Dot(p, at, 13f, new ShapeStyle { Fill = Palette.Black.WithA(0.55f) });
-                Shapes.Ring(p, at, 12f, new ShapeStyle { Width = 3f, Fill = Palette.Black.WithA(0.7f) }, 180f, 180f);
+                Shapes.Dot(p, at, AbilityRadius + 5f, new ShapeStyle { Fill = Palette.Black.WithA(0.55f) });
+                Shapes.Ring(p, at, AbilityRadius + 4f, new ShapeStyle { Width = 3f, Fill = Palette.Black.WithA(0.7f) }, 180f, 180f);
             }
 
             // Nodes.
@@ -315,11 +443,11 @@ namespace Convergence.App
                     {
                         var col = AbilityColor(pos);
                         var s = new ShapeStyle { Fill = own ? col : PanelColor, Line = inPreview ? Fg : col, Outline = own ? 2.5f : 2f };
-                        Shapes.Dot(p, pos, own ? 8f : 6.5f, s);
+                        Shapes.Dot(p, pos, own ? AbilityRadius + 1f : AbilityRadius, s);
                         break;
                     }
                     case SkillHexNodeKind.Passive:
-                        DrawDiamond(p, pos, 2.6f * Mathf.Sqrt(2f), PassiveColor(node), own, inPreview);
+                        DrawDiamond(p, pos, PassiveRadius, PassiveColor(node), own, inPreview);
                         break;
                     default: // Open slot (or a slot the file left without a kind): a faint ring.
                     {
@@ -331,11 +459,24 @@ namespace Convergence.App
                 }
             }
 
+            // GG-T2852: the frontier (buyable next) ringed in accent just outside each node.
+            if (frontier.Count > 0)
+            {
+                var fr = new ShapeStyle { Width = 2f, Fill = WithAlpha(Accent, 0.85f) };
+                foreach (var pt in frontier)
+                {
+                    if (!Board.Contains(pt)) continue;
+                    var kind = Board.Node(pt)?.Kind;
+                    float r = kind == SkillHexNodeKind.Ability ? AbilityRadius + 3.5f : kind == SkillHexNodeKind.Passive ? PassiveRadius + 3f : 6f;
+                    Shapes.Ring(p, PositionOf(pt), r, fr);
+                }
+            }
+
             // Selection in hot, set down a little into its well; hover in faint fg.
             if (pressed)
-                Shapes.Ring(p, PositionOf(selected.Value) + new Vector2(0f, 1.5f), 13f, new ShapeStyle { Width = 2f, Fill = Hot });
+                Shapes.Ring(p, PositionOf(selected.Value) + new Vector2(0f, 1.5f), AbilityRadius + 5f, new ShapeStyle { Width = 2f, Fill = Hot });
             if (Hovered.HasValue && !Hovered.Equals(selected))
-                Shapes.Ring(p, PositionOf(Hovered.Value), 11f, new ShapeStyle { Width = 1.5f, Fill = WithAlpha(Fg, 0.6f) });
+                Shapes.Ring(p, PositionOf(Hovered.Value), AbilityRadius + 3f, new ShapeStyle { Width = 1.5f, Fill = WithAlpha(Fg, 0.6f) });
         }
 
         private void StrokeLinks(Painter2D p, bool abilitySpokes, Color color)

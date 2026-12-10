@@ -84,6 +84,8 @@ namespace Convergence.App
             frame.style.minHeight = BoardMinHeight;
             frame.style.flexGrow = 1;
             view.SetOwned(start, owned);
+            view.SetFrontier(SkillHexProgress.Frontier(C, h)); // GG-T2852: every point buyable next
+            view.Wearer = C.TryClass(h.ClassId);
             view.SetSelected(selected);
 
             var detail = Ui.DetailPanel(body, "hex-detail");
@@ -229,8 +231,11 @@ namespace Convergence.App
                     App.Persist(); // GG-T2576: the join is kept even if the route buy below fails
                 }
                 Done(SkillHexProgress.BuyRoute(C, h, target));
-            }, "btn--primary btn--small", foot, confirmTap: false);
+            }, "btn--primary btn--small", foot);
             buy.name = "hex-buy";
+            // GG-T2852: a commit — the OK bar says the whole route's SP before it is spent.
+            string toName = NodeName(node);
+            Ui.Commit(buy, () => $"Spend {cost} SP for {route.Count} node{(route.Count == 1 ? "" : "s")} to {toName}");
             Ui.SetEnabled(buy, isSelected && h.SkillPoints >= cost);
         }
 
