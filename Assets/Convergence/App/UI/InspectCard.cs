@@ -351,7 +351,8 @@ namespace Convergence.App
             var row = Ui.El("row", body);
             row.style.alignItems = Align.Center;
             var col = Art.HexColor(d.Color, d.Kind == BuffKind.Buff ? Palette.Mana : Palette.Vfx.Debuff);
-            var pip = Ui.StatusPip(d.Id, string.IsNullOrEmpty(d.Letter) ? d.Name.Substring(0, 1) : d.Letter, col, 72, row);
+            var pip = Ui.NoTip(Ui.StatusPip(d.Id, string.IsNullOrEmpty(d.Letter) ? d.Name.Substring(0, 1) : d.Letter, col, 72, row),
+                "the card's own header: the name, kind and effect lines beside and under it explain it (GG-T2789)");
             pip.style.marginRight = Space.S16;
             var c = Ui.El("col grow", row);
             Line(c, d.Name, "t-h3 t-heavy");
@@ -432,7 +433,8 @@ namespace Convergence.App
                 var r = Ui.El("row", body);
                 r.style.marginTop = Space.S8;
                 var col = Art.HexColor(b.Def.Color, b.Def.Kind == BuffKind.Buff ? Palette.Mana : Palette.Vfx.Debuff);
-                var pip = Ui.StatusPip(b.Def.Id, string.IsNullOrEmpty(b.Def.Letter) ? b.Def.Name.Substring(0, 1) : b.Def.Letter, col, 40, r);
+                var pip = Ui.NoTip(Ui.StatusPip(b.Def.Id, string.IsNullOrEmpty(b.Def.Letter) ? b.Def.Name.Substring(0, 1) : b.Def.Letter, col, 40, r),
+                    "the line beside it names the status as a glossary term and says what it does (GG-T2789)");
                 pip.style.marginRight = Space.S8;
                 var t = GlossaryText.Create($"{TermOf(b.Def.Name)} — {Ui.BuffEffect(b.Def)}{(b.Def.EndsOnAction ? "" : $" ({b.Remaining} left)")}", "t-caption", r, false);
                 t.style.flexShrink = 1;
@@ -461,7 +463,8 @@ namespace Convergence.App
             row.style.alignItems = Align.Center;
             var label = Line(row, $"Bond {u.Bond}/{u.BondNeeded}", "t-body", Palette.Tamed);
             label.style.marginRight = Space.S16;
-            var g = Ui.Gauge(u.BondNeeded <= 0 ? 0f : Mathf.Clamp01(u.Bond / (float)u.BondNeeded), row, 220);
+            var g = Ui.NoTip(Ui.Gauge(u.BondNeeded <= 0 ? 0f : Mathf.Clamp01(u.Bond / (float)u.BondNeeded), row, 220),
+                "inside the card already: the Bond label and the note under it explain the gauge (GG-T2789)");
             g.name = "inspect-bond-gauge";
             string note = u.Bonded ? "Bond full: it stays for this battle and asks to join you at victory."
                 : $"[Tamed] for {u.TameTurnsLeft} more of its turns. Each turn it fights for you fills its bond.";
@@ -479,7 +482,8 @@ namespace Convergence.App
             row.style.alignItems = Align.Center;
             var label = Line(row, $"Trust {u.Trust}/{u.TrustNeeded}", "t-body", Palette.Wanderer);
             label.style.marginRight = Space.S16;
-            var g = Ui.Gauge(u.TrustNeeded <= 0 ? 0f : Mathf.Clamp01(u.Trust / (float)u.TrustNeeded), row, 220);
+            var g = Ui.NoTip(Ui.Gauge(u.TrustNeeded <= 0 ? 0f : Mathf.Clamp01(u.Trust / (float)u.TrustNeeded), row, 220),
+                "inside the card already: the Trust label and the note under it explain the gauge (GG-T2789)");
             g.name = "inspect-trust-gauge";
             string note = u.TrustFull ? "[Trust] full: if they're still standing at victory, they join you."
                 : $"A [Wanderer]: fights on its own; full [Trust] at victory and they join you. Each hero [Pincer] it's part of earns {Convergence.Core.Battle.BattleConfig.TrustPerPincer} [Trust], each heal {Convergence.Core.Battle.BattleConfig.TrustPerHeal}.";

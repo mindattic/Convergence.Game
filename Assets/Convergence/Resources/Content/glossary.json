@@ -1200,5 +1200,10 @@
     "Id": "place-ruin",
     "Term": "Ruin",
     "Aliases": []
+  },
+  {
+    "Id": "cosmetic",
+    "Term": "Cosmetic",
+    "Aliases": ["Cosmetics"]
   }
 ]

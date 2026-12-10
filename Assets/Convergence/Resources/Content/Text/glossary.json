@@ -788,6 +788,20 @@
         "definition": "Bends the fight with statuses and the timeline more than raw damage."
       }
     },
+    "glossary:cosmetic": {
+      "key": "glossary:cosmetic",
+      "id": "glossary-cosmetic",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5b2aa1799451959bf22dc9e1c06f410046906368ab895963ea78254053487a9a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "Cosmetic",
+        "definition": "A look: a unit frame, a window theme or a hub backdrop. It changes how things appear, never how anyone fights. Equip or take one off in the Shop's Cosmetics tab, or the Wardrobe in Settings."
+      }
+    },
     "glossary:countermarch": {
       "key": "glossary:countermarch",
       "id": "glossary-countermarch",

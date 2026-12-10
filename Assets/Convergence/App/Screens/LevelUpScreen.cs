@@ -93,7 +93,7 @@ namespace Convergence.App
             Ui.Margin(Ui.RoleBadge(def.Role, info), bottom: Space.S8);
             levelLabel = Ui.Heading($"Lv {from}", info, "shadow gold");
             levelLabel.name = "levelup-level";
-            xpBar = Ui.ProgressBar(0f, info, null, "levelup-xp");
+            xpBar = Ui.TapTip(Ui.ProgressBar(0f, info, null, "levelup-xp"), "xp"); // GG-T2789
             xpBar.style.alignSelf = Align.Stretch;
             Ui.Margin(xpBar, top: Space.S8);
 

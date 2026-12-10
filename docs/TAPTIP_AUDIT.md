@@ -31,11 +31,14 @@ reason)` marker in code (`App/UI/Kit/Ui.TapTip.cs`), one per deliberate exceptio
 | `BattleScreen.EnemyIntent.IntentChip` (intent damage, KO odds) | unpickable over the board so a board tap is never swallowed; the threatened hero's hold card names the hit |
 | `BoardView.ShowStatus` (the unit's status pip) | same; the unit hold card lists each status with its turns left |
 | `PaywallUi.Run` (the job gauge) | a paid job's transient progress bar under its own label |
+| `InspectCard.Buff`, `InspectCard.Unit` (status pips) | inside the card that is itself the explanation: the name, kind and effect lines beside them (GG-T2789) |
+| `InspectCard.TameSection`, `TrustSection` (Bond/Trust gauges) | same: the Bond/Trust label and the note under each gauge (GG-T2789) |
 
-Not yet gated (no audited screen shows them; see the split-off ticket): `InspectCard`'s status pips and Bond/Trust
-gauges (inside the card that is itself the explanation), `Ui.RoleBadge` (Party, Status, StageConfirm, LevelUp: needs a
-role tip), the LevelUp XP bar, the PostBattle wanderer Trust gauge (still a hover `tooltip`), the ShopHub cosmetics chip.
-A static source-scan test (Tests/Core.Tests) for new untipped constructions is also left for that ticket.
+Tipped by GG-T2789: `Ui.RoleBadge` explains itself everywhere (`Ui.RoleEntry`: the role's glossary term when Prose has
+one, else `Ui.RoleBlurb`; long-press on Party cards and the Mercenary board rows, whose tap acts), the LevelUp XP bar
+(`xp`), the PostBattle wanderer Trust gauge (`trust` plus "Ended at N / M.", replacing its hover `tooltip`), the ShopHub
+offer cosmetics chip (new seeded term `cosmetic`). Still open (split-off ticket): the static source-scan test
+(Tests/Core.Tests) for new untipped constructions with its reasoned allowlist, and a live `harness taptip` run.
 
 ## How to re-run it
 

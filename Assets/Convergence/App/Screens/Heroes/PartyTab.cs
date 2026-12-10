@@ -43,7 +43,7 @@ namespace Convergence.App
             CosmeticLooks.DressEquippedFrame(card.Q(className: "thumb")); // GG-T1458
             var nameRow = Ui.El("row", col);
             Ui.Name(C.Class(h.ClassId).Name, nameRow);
-            Ui.RoleBadge(Ui.RoleOf(h, C.Class(h.ClassId)), nameRow);
+            Ui.RoleBadge(Ui.RoleOf(h, C.Class(h.ClassId)), nameRow, acts: true); // the card toggles party membership (GG-T2789)
             MercenaryCamp.Tag(S, h.ClassId, nameRow);
             var facts = Ui.El("row", col);
             facts.name = "party-facts";

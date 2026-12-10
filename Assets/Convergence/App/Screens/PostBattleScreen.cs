@@ -835,7 +835,8 @@ namespace Convergence.App
             float frac = report.WandererTrustNeeded <= 0 ? 1f : Mathf.Clamp01(report.WandererTrust / (float)report.WandererTrustNeeded);
             var gauge = Ui.Gauge(frac, row, 120);
             gauge.name = "wanderer-trust";
-            gauge.tooltip = $"Trust {report.WandererTrust}/{report.WandererTrustNeeded}";
+            // GG-T2789: the gauge explains itself on a tap (the trust term plus where it ended), not on hover.
+            Ui.TapTip(gauge, () => Ui.WithLive(c.TryTerm("trust"), $"Ended at {report.WandererTrust} / {report.WandererTrustNeeded}."));
             Ui.Margin(gauge, left: Space.S8);
             // GG-T2622: a request's hero joined by the hand-over: the row says what changed hands, led by the item.
             if (joined && report.WandererGave != null)

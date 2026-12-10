@@ -985,15 +985,29 @@ namespace Convergence.App
             }
         }
 
-        /// <summary>A coloured pill naming a hero's role, at the one GUI size (GG-T770).</summary>
-        public static Label RoleBadge(string role, VisualElement parent)
+        /// <summary>A coloured pill naming a hero's role, at the one GUI size (GG-T770). GG-T2789: it explains itself
+        /// (<see cref="RoleEntry"/>); pass <paramref name="acts"/> true when it sits in a card whose tap already does
+        /// something, so the card opens on a long-press instead.</summary>
+        public static Label RoleBadge(string role, VisualElement parent, bool? acts = null)
         {
             var c = RoleColor(role);
             var l = Text((role ?? "").ToUpperInvariant(), "role-badge", parent);
             l.style.fontSize = TypeScale.Base;
             l.style.color = c;
             l.style.borderTopColor = l.style.borderBottomColor = l.style.borderLeftColor = l.style.borderRightColor = c;
-            return l;
+            var entry = RoleEntry(role);
+            return entry == null ? l : TapTip(l, entry, acts);
+        }
+
+        /// <summary>GG-T2789: the card a role badge opens: the role's glossary term when Prose has one (striker, healer,
+        /// tamed), else <see cref="RoleBlurb"/>. Null for an unknown role.</summary>
+        public static GlossaryEntry RoleEntry(string role)
+        {
+            if (string.IsNullOrEmpty(role)) return null;
+            var term = GameApp.I?.Content?.TryTerm(role.ToLowerInvariant());
+            if (term != null) return term;
+            string blurb = RoleBlurb(role);
+            return blurb.Length == 0 ? null : new GlossaryEntry { Id = "role-" + role.ToLowerInvariant(), Term = role, Text = blurb };
         }
 
         public static string StatLine(Stats s) =>

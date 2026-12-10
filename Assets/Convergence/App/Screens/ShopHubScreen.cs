@@ -87,7 +87,7 @@ namespace Convergence.App
             if (o.Shards > 0) Ui.TapTip(Ui.Chip(ShardText.Of(o.Shards), chips, RowKind.Diamond, tone: "gold"), "aetherite_shard", acts: false); // GG-T2769
             if (o.Tickets > 0) Ui.TapTip(Ui.Chip(TicketText.Of(o.Tickets), chips, RowKind.Summon), "summon_ticket", acts: false);
             int looks = o.Cosmetics?.Count ?? 0;
-            if (looks > 0) Ui.Chip(looks == 1 ? "1 cosmetic" : $"{looks} cosmetics", chips, RowKind.Item);
+            if (looks > 0) Ui.TapTip(Ui.Chip(looks == 1 ? "1 cosmetic" : $"{looks} cosmetics", chips, RowKind.Item), "cosmetic", acts: false); // GG-T2789
         }
 
         private static string Contents(OfferDef o)

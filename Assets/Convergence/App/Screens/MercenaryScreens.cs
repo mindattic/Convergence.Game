@@ -52,7 +52,7 @@ namespace Convergence.App
                 var def = C.Class(m.Class);
                 var top = Row(list, m.Class, "merc-offer-" + m.Class, out var col);
                 Ui.Name(def.Name, top);
-                Ui.RoleBadge(def.Role, top).AddToClassList("merc-role");
+                Ui.RoleBadge(def.Role, top, acts: true).AddToClassList("merc-role"); // the row opens the hire sheet (GG-T2789)
                 Ui.Caption(ShortLine(m), col, Mercenaries.Walked(S, m.Class) ? "bad" : "dim");
                 Ui.Tappable(col.parent, () => OpenSheet(merc), "ui.select");
             }
