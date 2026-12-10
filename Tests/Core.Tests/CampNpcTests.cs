@@ -80,33 +80,50 @@ namespace Convergence.Tests
                 Assert.That(DialogueRunner.TalkTopic(Real, s, ContentLoader.NpcFlagPrefix + npc), Is.Not.Null, $"nothing to say to the {npc}");
         }
 
-        /// <summary>GG-T537 (owner): every Camp vendor joins on a story beat of the campaign, clearing a stage, one at a time:
-        /// the Merchant at the wake, the Blacksmith after The Tithe Moors I, the Innkeeper and the Alchemist after The Tithe
-        /// Moors II (GG-T2348) and the Enchantress after The Arkgrave I. Played in order: each launch's pending beats, the clear, then the join beats on the way to Camp.</summary>
+        /// <summary>GG-T537 (owner): every Camp vendor joins on a story beat of the campaign, one at a time: the Merchant
+        /// at the wake, then each other keeper at its join beat's own region entry (GG-T2741: the Blacksmith's after The
+        /// Tithe Moors I, the Innkeeper's and the Alchemist's after The Tithe Moors II, the Aetherist's after The Shardfall
+        /// II, the Enchantress's after The Arkgrave I). Played in list order, region by region: each Dialogue entry is played,
+        /// each Stage gets its launch's pending beats and its clear; no vendor joins on a launch or on a clear.</summary>
         [Test]
-        public void Playing_the_campaign_in_order_meets_each_vendor_after_its_stage()
+        public void Playing_the_campaign_in_order_meets_each_vendor_at_its_entry()
         {
             var c = Real;
             var s = Progression.NewGame(c, "T");
             var met = new Dictionary<string, string>();
             var wake = CampUnlocks.WakeNpcs(c);
-            foreach (var stage in c.CampaignStages())
+            foreach (var region in c.Campaign.Themes)
             {
-                DialogueRunner.PlayPendingBeatsHeadless(c, s, stage.Id);
-                foreach (var n in wake) if (CampNpcs.Joined(s, n) && !met.ContainsKey(n)) met[n] = "wake";
-                foreach (var n in Npcs) Assert.That(CampNpcs.Joined(s, n) && !met.ContainsKey(n), Is.False, $"{n} joined before {stage.Id} was cleared, off its beat");
-                s.ClearedStages.Add(stage.Id);
-                for (var d = DialogueRunner.PendingVendorBeat(c, s); d != null; d = DialogueRunner.PendingVendorBeat(c, s))
-                    DialogueRunner.PlayHeadless(c, s, d);
-                foreach (var n in Npcs) if (CampNpcs.Joined(s, n) && !met.ContainsKey(n)) met[n] = stage.Id;
+                if (region == null) continue;
+                foreach (var e in region.Entries)
+                {
+                    if (e?.Id == null) continue;
+                    if (e.Kind == EntryKind.Dialogue)
+                    {
+                        if (!c.Dialogues.TryGetValue(e.Id, out var d) || s.SeenDialogues.Contains(d.Id) || !DialogueRunner.CanBind(s, d)) continue;
+                        DialogueRunner.PlayHeadless(c, s, d);
+                        foreach (var n in Npcs) if (CampNpcs.Joined(s, n) && !met.ContainsKey(n)) met[n] = e.Id;
+                    }
+                    else if (e.Kind == EntryKind.Stage && c.TryStage(e.Id) != null)
+                    {
+                        DialogueRunner.PlayPendingBeatsHeadless(c, s, e.Id);
+                        foreach (var n in wake) if (CampNpcs.Joined(s, n) && !met.ContainsKey(n)) met[n] = "wake";
+                        foreach (var n in Npcs) Assert.That(CampNpcs.Joined(s, n) && !met.ContainsKey(n), Is.False, $"{n} joined on the launch of {e.Id}, off its entry");
+                        s.ClearedStages.Add(e.Id);
+                        Assert.That(DialogueRunner.PendingVendorBeat(c, s), Is.Null, $"GG-T2741: no vendor beat auto-plays on clearing {e.Id}");
+                        foreach (var n in Npcs) Assert.That(CampNpcs.Joined(s, n) && !met.ContainsKey(n), Is.False, $"{n} joined on clearing {e.Id}, off its entry");
+                    }
+                }
             }
             Assert.That(met.Keys, Is.EquivalentTo(Npcs), "someone is never met");
             Assert.That(met[CampNpcs.Merchant], Is.EqualTo("wake"), "GG-T2210: she finds the Commander waking");
-            Assert.That(met[CampNpcs.Innkeeper], Is.EqualTo("greenvalley-02"));
-            Assert.That(met[CampNpcs.Blacksmith], Is.EqualTo("greenvalley-01"));
-            Assert.That(met[CampNpcs.Alchemist], Is.EqualTo("greenvalley-02"));
-            Assert.That(met[CampNpcs.Enchantress], Is.EqualTo("swamp-01"));
-            Assert.That(met[CampNpcs.Aetherist], Is.EqualTo("desert-02")); // GG-T570: the refinery, at The Shardfall II
+            foreach (var n in Npcs.Except(wake))
+                Assert.That(met[n], Is.EqualTo(CampUnlocks.JoinBeat(c, n).Id), $"the {n} joins at its own entry");
+            Assert.That(met[CampNpcs.Blacksmith], Is.EqualTo("greenvalley_smith"));
+            Assert.That(met[CampNpcs.Innkeeper], Is.EqualTo("greenvalley_after_first"));
+            Assert.That(met[CampNpcs.Alchemist], Is.EqualTo("desert_alchemist"));
+            Assert.That(met[CampNpcs.Aetherist], Is.EqualTo("desert_aetherist")); // GG-T570: the refinery, after The Shardfall II
+            Assert.That(met[CampNpcs.Enchantress], Is.EqualTo("swamp_enchantress"));
         }
 
         /// <summary>GG-T570: a save that had met every other keeper before the Aetherist existed keeps its veteran Camp.</summary>
@@ -144,8 +161,8 @@ namespace Convergence.Tests
             }
         }
 
-        /// <summary>GG-T537: the Enchantress joins after The Arkgrave I, armor forged or not, and hands over an Arcane Dust
-        /// toward the first enchant.</summary>
+        /// <summary>GG-T537: the Enchantress joins at her entry after The Arkgrave I (GG-T2741: not on its clear), armor
+        /// forged or not, and hands over an Arcane Dust toward the first enchant.</summary>
         [Test]
         public void The_enchantress_joins_after_the_arkgrave_i()
         {
@@ -156,11 +173,12 @@ namespace Convergence.Tests
             Assert.That(CampNpcs.Joined(s, CampNpcs.Enchantress), Is.False, "not before The Arkgrave I is cleared");
             int dust = s.Count("mat_arcane_dust");
             s.ClearedStages.Add("swamp-01");
-            Assert.That(DialogueRunner.PendingInterlude(c, s)?.Id, Is.EqualTo("swamp_enchantress"), "her scene plays on the way to Camp");
-            DialogueRunner.PlayHeadless(c, s, DialogueRunner.PendingInterlude(c, s));
+            Assert.That(DialogueRunner.PendingInterlude(c, s), Is.Null, "GG-T2741: her scene plays from its region entry, not on the clear");
+            Assert.That(DialogueRunner.PendingVendorBeat(c, s), Is.Null);
+            DialogueRunner.PlayHeadless(c, s, c.Dialogues["swamp_enchantress"]);
             Assert.That(CampNpcs.Joined(s, CampNpcs.Enchantress), Is.True);
             Assert.That(s.Count("mat_arcane_dust"), Is.EqualTo(dust + 1), "she brings an Arcane Dust");
-            Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Enchantress), Is.EqualTo("Joins after The Arkgrave I"));
+            Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Enchantress), Is.EqualTo("Joins at A voice in the fog"));
         }
 
         /// <summary>Gives the lead a weapon worn to <paramref name="fraction"/> of its max, as battles would.</summary>
@@ -173,8 +191,8 @@ namespace Convergence.Tests
             return Repair.MostWorn(c, s);
         }
 
-        /// <summary>GG-T2348 (supersedes GG-T537): the Blacksmith joins after The Tithe Moors I, whatever
-        /// the party's gear looks like. Worn gear alone no longer brings him.</summary>
+        /// <summary>GG-T2348 (supersedes GG-T537): the Blacksmith joins at his entry after The Tithe Moors I (GG-T2741: the
+        /// clear itself brings nobody), whatever the party's gear looks like. Worn gear alone no longer brings him.</summary>
         [Test]
         public void The_blacksmith_joins_after_the_tithe_moors_i_not_on_worn_gear()
         {
@@ -184,34 +202,36 @@ namespace Convergence.Tests
             DialogueRunner.PlayPendingBeatsHeadless(c, s, "greenvalley-01");
             Assert.That(CampNpcs.Joined(s, CampNpcs.Blacksmith), Is.False, "worn gear is not his beat");
             s.ClearedStages.Add("greenvalley-01");
-            Assert.That(CampUnlocks.Arrivals(c, s, "greenvalley-01"), Does.Contain("Blacksmith joins the caravan"), "the results screen says so");
-            Assert.That(DialogueRunner.PendingInterlude(c, s)?.Id, Is.EqualTo("greenvalley_smith"));
-            var log = DialogueRunner.PlayHeadless(c, s, DialogueRunner.PendingInterlude(c, s));
+            Assert.That(CampUnlocks.Arrivals(c, s, "greenvalley-01"), Is.Empty, "GG-T2741: the results screen promises nobody; his entry is next");
+            Assert.That(DialogueRunner.PendingInterlude(c, s), Is.Null, "no auto-play on the clear");
+            Assert.That(CampNpcs.Joined(s, CampNpcs.Blacksmith), Is.False);
+            var log = DialogueRunner.PlayHeadless(c, s, c.Dialogues["greenvalley_smith"]);
             Assert.That(CampNpcs.Joined(s, CampNpcs.Blacksmith), Is.True);
             Assert.That(log, Does.Contain("Blacksmith joins the caravan"), "named bare, like every archetype");
-            Assert.That(CampUnlocks.Arrivals(c, s, "greenvalley-01"), Is.Empty, "told once");
-            Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Blacksmith), Is.EqualTo("Joins after The Tithe Moors I"));
+            Assert.That(CampUnlocks.Arrivals(c, s, "greenvalley-01"), Is.Empty);
+            Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Blacksmith), Is.EqualTo("Joins at A smith who said no"));
         }
 
-        /// <summary>GG-T2348: the Alchemist joins after The Tithe Moors II with nothing looted, and hands over an Empty
-        /// Bottle toward the guided first brew (section 25.0.5).</summary>
+        /// <summary>GG-T2348: the Alchemist joins at his entry after The Tithe Moors II (GG-T2741) with nothing looted, and
+        /// hands over an Empty Bottle toward the guided first brew (section 25.0.5).</summary>
         [Test]
         public void The_alchemist_joins_after_the_tithe_moors_ii_with_a_bottle()
         {
             var c = Real;
             var s = Progression.NewGame(c, "T");
             s.ClearedStages.Add("greenvalley-02");
-            for (var d = DialogueRunner.PendingVendorBeat(c, s); d != null; d = DialogueRunner.PendingVendorBeat(c, s))
-                DialogueRunner.PlayHeadless(c, s, d);
+            Assert.That(DialogueRunner.PendingVendorBeat(c, s), Is.Null, "GG-T2741: his scene plays from its region entry");
+            DialogueRunner.PlayHeadless(c, s, c.Dialogues["desert_alchemist"]);
             Assert.That(CampNpcs.Joined(s, CampNpcs.Alchemist), Is.True);
             Assert.That(s.Count(ContentLoader.EmptyBottle), Is.EqualTo(1), "he hands over the first bottle");
             Assert.That(CampUnlocks.SmithWorkshopOpen(s), Is.True, "and the Blacksmith's workshop opens with him");
-            Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Alchemist), Is.EqualTo("Joins after The Tithe Moors II"));
+            Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Alchemist), Is.EqualTo("Joins at A splice-cutter"));
         }
 
-        /// <summary>GG-T537: a save from before vendors joined on stage clears gets every vendor whose stage it has cleared
-        /// on load, with those scenes taken as told; a current save past a beat gets the vendor too and still sees the
-        /// scene; nobody met under the old triggers leaves.</summary>
+        /// <summary>GG-T537: a save from before vendors joined on stage clears gets every vendor whose entry it is past on
+        /// load, with those scenes taken as told; GG-T2741: a current save past a beat's region entry (a later stage
+        /// cleared) gets the vendor too, while one whose entry still lies ahead waits for it; nobody met under the old
+        /// triggers leaves.</summary>
         [Test]
         public void Saves_past_a_vendor_beat_get_the_vendor_on_load()
         {
@@ -231,8 +251,10 @@ namespace Convergence.Tests
             Assert.That(CampNpcs.Joined(current, CampNpcs.Merchant), Is.True, "GG-T2210: every save is past the wake");
             current.ClearedStages.Add("greenvalley-01"); current.ClearedStages.Add("greenvalley-02"); current.HighestClearedStage = 1;
             SaveMigrations.Migrate(current, Real);
-            Assert.That(CampNpcs.Joined(current, CampNpcs.Innkeeper), Is.True);
-            Assert.That(DialogueRunner.PendingVendorBeat(Real, current)?.Id, Is.EqualTo("greenvalley_smith"), "a current save still gets the scene");
+            Assert.That(CampNpcs.Joined(current, CampNpcs.Blacksmith), Is.True, "past his entry: The Tithe Moors II is cleared");
+            Assert.That(CampNpcs.Joined(current, CampNpcs.Innkeeper), Is.False, "her entry waits until The Tithe Moors III is cleared or it is played");
+            Assert.That(CampNpcs.Joined(current, CampNpcs.Alchemist), Is.False, "his too");
+            Assert.That(DialogueRunner.PendingVendorBeat(Real, current), Is.Null, "GG-T2741: no scene auto-plays; the entries hold them");
         }
 
         [Test]

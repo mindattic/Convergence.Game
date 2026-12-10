@@ -274,6 +274,8 @@ namespace Convergence.Tests
             s.ClearedStages.Add("greenvalley-01");
             Assert.That(DialogueRunner.PendingBeat(Real, s, "greenvalley-02")?.Id, Is.EqualTo("greenvalley_recruit_mage"), "the story recruit comes first (GG-T118)");
             s.SeenDialogues.Add("greenvalley_recruit_mage");
+            Assert.That(DialogueRunner.PendingBeat(Real, s, "greenvalley-02")?.Id, Is.EqualTo("greenvalley_smith"), "GG-T2741: the Blacksmith's entry stands above greenvalley-02, so it plays on the way");
+            s.SeenDialogues.Add("greenvalley_smith");
             Assert.That(DialogueRunner.PendingBeat(Real, s, "greenvalley-02"), Is.Null, "the Innkeeper's beat is the next clear (GG-T537)");
             s.ClearedStages.Add("greenvalley-02");
             Assert.That(DialogueRunner.PendingBeat(Real, s, "greenvalley-03")?.Id, Is.EqualTo("greenvalley_after_first"));
