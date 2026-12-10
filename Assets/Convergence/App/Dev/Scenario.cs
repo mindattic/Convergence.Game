@@ -57,6 +57,10 @@ namespace Convergence.App.Dev
         /// <summary>GG-T2593: where the caravan stands, "&lt;region&gt;:&lt;node&gt;" or a node of the caravan's region: camped
         /// there with the party, the waypoints before it visited, so a ready quest can be handed in at its giver's node.</summary>
         public string At;
+        /// <summary>GG-T2758 (shots only, never shipped content): requests (<see cref="Convergence.Core.Content.RequestDef"/>)
+        /// put into the in-memory ContentDb for this scenario (requests.json ships []), each standing where
+        /// <see cref="ScenarioRequest.State"/> says, so the region badges, the battle callout and the results hand-over show.</summary>
+        public List<ScenarioRequest> Requests;
 
         public static ScenarioDef Parse(string json) =>
             JsonConvert.DeserializeObject<ScenarioDef>(json) ?? new ScenarioDef();
@@ -73,6 +77,14 @@ namespace Convergence.App.Dev
         internal static int? Int(JToken t) =>
             t != null && (t.Type == JTokenType.Integer || t.Type == JTokenType.Float) ? (int?)t.Value<int>()
             : t != null && t.Type == JTokenType.String && int.TryParse((string)t, out var n) ? n : (int?)null;
+    }
+
+    /// <summary>GG-T2758: a <see cref="ScenarioDef.Requests"/> entry: the request's fields and its <see cref="State"/>,
+    /// "notmet", "met", "held" (met, one of the item in the bag: the default) or "joined".</summary>
+    public sealed class ScenarioRequest
+    {
+        public string Id, Hero, Entry, Item, Source;
+        public string State;
     }
 
     /// <summary>GG-T2129: a parsed <see cref="ScenarioDef.Open"/>: the opener's name before the colon (lowercase) and the

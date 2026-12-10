@@ -257,6 +257,7 @@ namespace Convergence.App.Dev
             }
             PlaceCaravan(c, s, def.At);
             SetQuests(c, s, def.Quests);
+            SetRequests(c, s, def.Requests);
             // GG-T2415: the seeded progress is the save's past, not a discovery: its Codex entries are unlocked and read, so
             // the first look or battle doesn't toast "122 new Codex entries".
             Codex.Sync(c, s);
@@ -363,6 +364,30 @@ namespace Convergence.App.Dev
             w.PartyNodeId = node.Id;
             w.PartyX = w.PartyY = 0;
             if (region.IsWaypoint(node.Id)) WorldSaveAdapter.PlaceOnRoute(s, c);
+        }
+
+        /// <summary>GG-T2758 (shots only): <see cref="ScenarioDef.Requests"/> into the in-memory ContentDb (replacing one with the
+        /// same id) and the save: "met" meets the hero, "held" (the default) also puts one of the item in the bag, "joined"
+        /// marks it done; "notmet" leaves the save alone.</summary>
+        private static void SetRequests(ContentDb c, SaveData s, List<ScenarioRequest> requests)
+        {
+            if (requests == null) return;
+            foreach (var sr in requests)
+            {
+                if (sr == null) continue;
+                if (c.TryClass(sr.Hero)?.Team != Team.Hero) throw new ArgumentException($"requests: '{sr.Hero}' is not a hero class");
+                var item = c.TryItem(sr.Item) ?? throw new ArgumentException($"requests: unknown item '{sr.Item}'");
+                var r = new RequestDef { Id = string.IsNullOrWhiteSpace(sr.Id) ? "scenario-" + sr.Hero : sr.Id, Hero = sr.Hero, Entry = sr.Entry, Item = item.Id, Source = sr.Source };
+                c.Requests.RemoveAll(x => string.Equals(x?.Id, r.Id, StringComparison.OrdinalIgnoreCase));
+                c.Requests.Add(r);
+                var state = string.IsNullOrWhiteSpace(sr.State) ? "held" : sr.State.Trim().ToLowerInvariant();
+                if (state == "notmet") continue;
+                if (state != "met" && state != "held" && state != "joined")
+                    throw new ArgumentException($"requests: '{r.Id}' wants notmet, met, held or joined, not '{sr.State}'");
+                Requests.Meet(s, r);
+                if (state == "held" && s.Count(r.Item) == 0) s.AddItem(r.Item, 1);
+                if (state == "joined") s.Requests[r.Id].Joined = true;
+            }
         }
 
         /// <summary>GG-T2593: <see cref="ScenarioDef.Quests"/>, each quest taken, ready, done or at a count. "ready" meets the

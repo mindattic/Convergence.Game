@@ -6,7 +6,8 @@ GG-T1802: show the owner a spot in the game without playing to it.
 A preset is tools/scenarios/<name>.json; a target is first-boss, boss:N, boss:<class>, final-boss, stage:<id>,
 region:<theme>, screen:<id> or overworld. --spec runs a spec file instead. A spec's "open" (GG-T2129) opens a state on
 the landed screen with no taps: "abilities:consumables", "abilities:spells/fire", "info", "scroll:<share>" or "rename:<text>" (a region entry shown
-with a long name, for marquee shots: GG-T2734) (ScenarioLander.Openers). The player is launched detached on a throwaway
+with a long name, for marquee shots: GG-T2734) or "win:trust" (fill the wanderer's trust, then win: GG-T2758)
+(ScenarioLander.Openers). A spec's "requests" puts test-only requests into content (request-* presets). The player is launched detached on a throwaway
 "Scenario" profile, sized like the device with its safe area and camera cutout / screen corners (GG-T2119) applied,
 and left open. --device takes any device id in
 tools/devices.json or a shape id (its representative device).

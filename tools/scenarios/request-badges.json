@@ -1,0 +1,5 @@
+{
+  "target": "screen:region:greenvalley",
+  "progress": 2,
+  "requests": [{ "id": "scenario-paladin", "hero": "paladin", "entry": "greenvalley-01", "item": "mat_troll_hide", "source": "greenvalley-02", "state": "held" }]
+}

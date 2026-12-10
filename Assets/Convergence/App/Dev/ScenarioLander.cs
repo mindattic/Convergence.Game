@@ -38,6 +38,9 @@ namespace Convergence.App.Dev
                     && r.ScrollToShare(share),
                 // GG-T2734: "rename:<text>" shows <text> as the opened region entry's name (a long one, for marquee shots).
                 ["rename"] = (screen, path) => screen is RegionScreen r && path.Count > 0 && r.RenameEntry(string.Join("/", path)),
+                // GG-T2758: "win" ends the battle as a victory (DevWin) once its intro has played; "win:trust" first fills the
+                // wanderer's trust gauge, so a held request (ScenarioDef.Requests) hands its item over on the results screen.
+                ["win"] = (screen, path) => screen is BattleScreen b && (path.Count == 0 || !string.Equals(path[0], "trust", StringComparison.OrdinalIgnoreCase) || b.DevFillTrust()) && b.DevWin(),
             };
 
         public static ScenarioResult Land(ScenarioDef def)

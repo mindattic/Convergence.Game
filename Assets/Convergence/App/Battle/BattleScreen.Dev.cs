@@ -17,6 +17,17 @@ namespace Convergence.App
         /// <summary>Orbs Fill mana pours in: more than any meter holds, so every spell meter tops out.</summary>
         private const int DevFillOrbs = 999;
 
+        /// <summary>GG-T2758 (scenario <c>open: "win:trust"</c>): fills the standing wanderer's trust gauge. False while no
+        /// wanderer stands on the board yet.</summary>
+        public bool DevFillTrust()
+        {
+            var w = State?.Units.Find(u => u.Wanderer && u.Alive && u.IsHero);
+            if (w == null || w.TrustNeeded <= 0) return false;
+            w.Trust = w.TrustNeeded;
+            SyncAll();
+            return true;
+        }
+
         private void DevCheatRows(VisualElement w, Action close)
         {
             Ui.Section("Developer", w).name = "pause-dev";
