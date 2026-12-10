@@ -3129,7 +3129,7 @@ def storyarc(run="storyarc", capture=True):
     _goto("summon"); time.sleep(0.8); shot("15-summon")
     roster0 = len(save().get("roster") or [])
     gold0 = save().get("Gold", 0)
-    call("clicktext", text="Recruit"); time.sleep(0.5); call("click", name="confirm-yes"); time.sleep(0.4)
+    call("clicktext", text="Recruit"); time.sleep(0.5); call("click", name="commit-ok"); time.sleep(0.4)  # GG-T2784: the OK bar, not a modal
     shot("16-summoning"); time.sleep(2.0)
     ok["summon_timed_paid"] = len(save().get("roster") or []) == roster0 + 1 and save().get("Gold", 0) < gold0  # the tuned 1,500 g (GG-T448)
     call("back"); time.sleep(0.6)

@@ -133,6 +133,9 @@ namespace Convergence.App
         {
             var (tickets, shards) = Gacha.Price(S, b, count);
             string pay = PayText(tickets, shards);
+            // GG-T2784: a payable pull is a commit, not a modal: its OK bar names the price, the banner and the rates. One it
+            // can't pay isn't a commit: a tap refuses (or offers the store when short of Shards) before any bar.
+            bool canPull = Gacha.CanPull(C, S, b, count).Ok;
             var btn = RowIcon.IconButton($"×{count} · {ShortPay(tickets, shards)}", RowKind.Confirm, () =>
             {
                 var can = Gacha.CanPull(C, S, b, count);
@@ -142,8 +145,10 @@ namespace Convergence.App
                     else { App.Toast(can.Message); App.Audio.Sfx("ui.error"); }
                     return;
                 }
-                Confirm.Show($"Pay {pay} for {(count == 1 ? "a pull" : $"{count} pulls")} on {b.Name}? {RatesLine(b, Gacha.Odds(C, S, b))}.", "Summon", () => Pull(b, count));
-            }, classes, row, confirmTap: false);
+                Pull(b, count);
+            }, classes, row, confirmTap: canPull);
+            if (canPull)
+                Ui.Commit(btn, () => $"Pay {pay} for {(count == 1 ? "a pull" : $"{count} pulls")} on {b.Name}. {RatesLine(b, Gacha.Odds(C, S, b))}", always: true);
             btn.style.flexGrow = 1; btn.style.flexShrink = 1; btn.style.flexBasis = 0; // the footer's buttons share its width
             Ui.SetEnabled(btn,!busy && !S.TestMode && Gacha.Pool(C, S, b).Count > 0 && LootBoxPolicy.Allows(S, b, count).Ok);
             return btn;
@@ -283,9 +288,11 @@ namespace Convergence.App
                 bool owned = S.Hero(d.Id) != null;
                 Ui.Card(list, d.Id, d.Name, out var col);
                 GlossaryText.Create(d.Card ?? d.Description ?? "", "kit-text dim", col);
-                var b = RowIcon.IconButton(owned ? "Joined" : "Recruit", RowKind.Confirm, () => Confirm.Show($"Summon {def.Name} for {Ui.Gold(price)}?", "Summon", () =>
-                    TimedJobView.Begin(now => (Summon.BeginRecruit(C, S, def.Id, now, out var job), job), $"Summoning {def.Name}", _ => VariantPicker.ShowPending(Refresh))), "btn--small", Ui.Actions(col), confirmTap: false); // GG-T532: then pick their look
-                Ui.SetEnabled(b, !owned && !busy && S.Gold >= price);
+                bool canRecruit = !owned && !busy && S.Gold >= price;
+                var b = RowIcon.IconButton(owned ? "Joined" : "Recruit", RowKind.Confirm, () =>
+                    TimedJobView.Begin(now => (Summon.BeginRecruit(C, S, def.Id, now, out var job), job), $"Summoning {def.Name}", _ => VariantPicker.ShowPending(Refresh)), "btn--small", Ui.Actions(col), confirmTap: canRecruit); // GG-T532: then pick their look
+                if (canRecruit) Ui.Commit(b, () => $"Pay {Ui.Gold(price)} to summon {def.Name}", always: true); // GG-T2784: the OK bar, not a modal
+                Ui.SetEnabled(b, canRecruit);
             }
         }
     }
