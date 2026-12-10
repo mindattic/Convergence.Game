@@ -21,6 +21,8 @@ namespace Convergence.App
         public readonly HashSet<string> Statuses = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         /// <summary>The stage's theme: its board tile and backdrop set.</summary>
         public string Theme;
+        /// <summary>GG-T2798: the stage's own backdrop set (<c>StageDef.Background</c>), tried before <see cref="Theme"/>'s.</summary>
+        public string Background;
         /// <summary>GG-T1211: the indexes into <see cref="Theme"/>'s backdrop set the stage shows (Art wraps each over the
         /// set's own count): 0 (the theme's first image, the pre-battle screens') and the battle's own pick,
         /// <see cref="BattleBackdropIndex"/>. The battle keeps one backdrop for all its waves.</summary>
@@ -65,6 +67,7 @@ namespace Convergence.App
             if (stage != null)
             {
                 set.Theme = stage.Theme;
+                set.Background = stage.Background;
                 set.BackdropIndexes.Add(0);
                 set.BackdropIndexes.Add(BattleBackdropIndex(stage.Id));
                 // GG-T1211: the region rules it plays under (its theme's, then its own): the foes their SpawnUnit
@@ -195,7 +198,7 @@ namespace Convergence.App
             var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach (var i in BackdropIndexes)
             {
-                var key = Backdrops.Resolve(Theme, i, Art.BackgroundSet, x => Backdrops.SetOf(db, x));
+                var key = Backdrops.Resolve(Theme, i, Art.BackgroundSet, x => Backdrops.SetOf(db, x), Background);
                 if (!string.IsNullOrEmpty(key) && seen.Add(key)) yield return key;
             }
         }

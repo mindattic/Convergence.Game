@@ -66,9 +66,16 @@ namespace Convergence.Core.Content
 
         /// <summary>The resource key for <paramref name="theme"/>'s <paramref name="index"/>th backdrop, wrapped over its
         /// set's own count (negative indices wrap too). <paramref name="probe"/> answers a set's images (cache it —
-        /// <see cref="Probe"/> probes); <paramref name="setOf"/> maps a theme to its set name (null = the theme id).</summary>
-        public static string Resolve(string theme, int index, Func<string, BackdropSet> probe, Func<string, string> setOf = null)
+        /// <see cref="Probe"/> probes); <paramref name="setOf"/> maps a theme to its set name (null = the theme id).
+        /// GG-T2798: <paramref name="stageSet"/> (a stage's own <c>StageDef.Background</c> set, e.g. a folded stage's
+        /// <c>"underspire"</c>) is tried first; with no images it falls back to the theme's set as before.</summary>
+        public static string Resolve(string theme, int index, Func<string, BackdropSet> probe, Func<string, string> setOf = null, string stageSet = null)
         {
+            if (!string.IsNullOrEmpty(stageSet))
+            {
+                var own = probe(stageSet);
+                if (own.Count > 0) return Key(own, ((index % own.Count) + own.Count) % own.Count);
+            }
             setOf ??= x => x;
             theme = string.IsNullOrEmpty(theme) ? DefaultTheme : theme;
             foreach (var candidate in new[] { theme, BaseTheme(theme), DefaultTheme })

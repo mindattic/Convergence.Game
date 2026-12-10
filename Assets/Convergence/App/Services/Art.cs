@@ -292,7 +292,7 @@ namespace Convergence.App
                     var indexes = set.BackdropIndexes.Count > 0 ? (IEnumerable<int>)set.BackdropIndexes : new[] { 0 };
                     foreach (var i in indexes)
                     {
-                        var key = BackgroundKey(set.Theme, i);
+                        var key = BackgroundKey(set.Theme, i, set.Background);
                         if (!string.IsNullOrEmpty(key) && Exists(key)) Load(key);
                     }
                 }
@@ -612,10 +612,10 @@ namespace Convergence.App
 
         /// <summary>A theme's <paramref name="index"/>th backdrop from its campaign <c>Backgrounds</c> set (else the theme id),
         /// wrapped over the set's own count; a postgame theme with no art of its own borrows its base theme's
-        /// (<see cref="Backdrops.Resolve"/>).</summary>
-        public static Texture2D Background(string theme, int index = 0)
+        /// (<see cref="Backdrops.Resolve"/>). GG-T2798: a stage's own <paramref name="stageSet"/> is tried first.</summary>
+        public static Texture2D Background(string theme, int index = 0, string stageSet = null)
         {
-            string key = BackgroundKey(theme, index);
+            string key = BackgroundKey(theme, index, stageSet);
             var t = string.IsNullOrEmpty(key) ? null : Resources.Load<Texture2D>(key);
             if (t != null && !cache.ContainsKey(key)) NoteStageLoad(key); // GG-T1207: Preload caches the stage's backdrops
             return t != null ? t : Load(Backdrops.Fallback);
@@ -623,10 +623,10 @@ namespace Convergence.App
 
         /// <summary>The resource key <see cref="Background"/> loads (GG-T576: <see cref="LivingBackdrop"/> reads the
         /// backdrop's split from it).</summary>
-        public static string BackgroundKey(string theme, int index = 0)
+        public static string BackgroundKey(string theme, int index = 0, string stageSet = null)
         {
             var content = GameApp.I != null ? GameApp.I.Content : null;
-            return Backdrops.Resolve(theme, index, BackgroundSet, x => Backdrops.SetOf(content, x));
+            return Backdrops.Resolve(theme, index, BackgroundSet, x => Backdrops.SetOf(content, x), stageSet);
         }
 
         // ── Generated pieces ────────────────────────────────────────────────────────

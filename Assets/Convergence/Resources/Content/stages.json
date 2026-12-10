@@ -1750,7 +1750,7 @@
     "Id": "still-01",
     "Name": "The Still I",
     "Theme": "cave",
-    "Background": null,
+    "Background": "still",
     "Music": "Battle",
     "IsTest": false,
     "Blocks": [
@@ -1868,7 +1868,7 @@
     "Id": "still-02",
     "Name": "The Still II",
     "Theme": "cave",
-    "Background": null,
+    "Background": "still",
     "Music": "Battle",
     "IsTest": false,
     "Blocks": [
@@ -1993,7 +1993,7 @@
     ],
     "Name": "The Still III",
     "Theme": "cave",
-    "Background": null,
+    "Background": "still",
     "Music": "Battle",
     "IsTest": false,
     "Blocks": [
@@ -2442,7 +2442,7 @@
     "Id": "cathedral-01",
     "Name": "The Choir's Cathedral I",
     "Theme": "cityruins",
-    "Background": null,
+    "Background": "cathedral",
     "Music": "Battle",
     "IsTest": false,
     "Blocks": [
@@ -2545,7 +2545,7 @@
     ],
     "Name": "The Choir's Cathedral II",
     "Theme": "cityruins",
-    "Background": null,
+    "Background": "cathedral",
     "Music": "Battle",
     "IsTest": false,
     "Blocks": [
@@ -2649,7 +2649,7 @@
     "Id": "cathedral-03",
     "Name": "The Choir's Cathedral III",
     "Theme": "cityruins",
-    "Background": null,
+    "Background": "cathedral",
     "Music": "Battle",
     "IsTest": false,
     "Blocks": [
@@ -3472,7 +3472,7 @@
     ],
     "Name": "The Free Holds I",
     "Theme": "greenvalley",
-    "Background": null,
+    "Background": "free-holds",
     "Music": "Battle",
     "IsTest": false,
     "Waves": [
@@ -3566,7 +3566,7 @@
     ],
     "Name": "The Free Holds II",
     "Theme": "greenvalley",
-    "Background": null,
+    "Background": "free-holds",
     "Music": "Battle",
     "IsTest": false,
     "Waves": [
@@ -4248,7 +4248,7 @@
     ],
     "Name": "The Underspire I",
     "Theme": "cityruins",
-    "Background": null,
+    "Background": "underspire",
     "Music": "Battle",
     "IsTest": false,
     "Waves": [
@@ -4342,7 +4342,7 @@
     ],
     "Name": "The Underspire II",
     "Theme": "cityruins",
-    "Background": null,
+    "Background": "underspire",
     "Music": "Battle",
     "IsTest": false,
     "Waves": [

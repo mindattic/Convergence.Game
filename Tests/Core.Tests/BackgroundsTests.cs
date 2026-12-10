@@ -20,39 +20,49 @@ namespace Convergence.Tests
             File.Exists(Path.Combine(RepoRoot, "Assets", "Convergence", "Resources", resourceKey.Replace('/', Path.DirectorySeparatorChar) + ".jpg"))
             || File.Exists(Path.Combine(RepoRoot, "Assets", "Convergence", "Resources", resourceKey.Replace('/', Path.DirectorySeparatorChar) + ".png"));
 
-        /// <summary>Theme id → (set, image count, source size). The first five are the GridGame2026 biomes (Moors,
-        /// RedThorns, ElectricWasteland, UnderTheBridge, CyberNecropolis less its two byte-identical duplicates).</summary>
+        /// <summary>Theme id → (set, image count, source size): the eight campaign regions. The GridGame2026 biomes
+        /// (Moors, RedThorns, ElectricWasteland, UnderTheBridge, CyberNecropolis less its two byte-identical duplicates)
+        /// and the owner's own landscapes.</summary>
         private static readonly Dictionary<string, (string set, int count, int w, int h)> Expected = new Dictionary<string, (string, int, int, int)>
         {
             ["greenvalley"] = ("tithe-moors", 5, 1536, 3072),
+            ["bloom"] = ("bloom", 8, 768, 1536), // GG-T347
             ["lanternroad"] = ("lantern-road", 4, 768, 1536), // GG-T345: the owner's four lantern-road landscapes, native size
-            ["desert"] = ("shardfall", 5, 1536, 3072),
             ["swamp"] = ("arkgrave", 5, 1536, 3072),
+            ["desert"] = ("shardfall", 5, 1536, 3072),
+            ["morrowsshadow"] = ("morrows-shadow", 10, 768, 1536), // GG-T348
             ["cave"] = ("anchor-wastes", 4, 1536, 3072),
-            ["still"] = ("still", 6, 768, 1536),
             ["cityruins"] = ("halcyon", 14, 1536, 3072),
-            ["cathedral"] = ("cathedral", 4, 768, 1536), // GG-T350: the owner's four cathedral landscapes, native size
-            ["bloom"] = ("bloom", 8, 768, 1536), // GG-T347: a new postgame chapter (no trailing digit, so it is its own base theme)
-            ["morrowsshadow"] = ("morrows-shadow", 10, 768, 1536), // GG-T348: the final postgame chapter, its own base theme too
         };
 
-        /// <summary>Postgame themes (GG-T346/T349) that show a region set of their own instead of borrowing their base
-        /// theme's: theme id → (set, image count, source size).</summary>
-        private static readonly Dictionary<string, (string set, int count, int w, int h)> OwnPostgame = new Dictionary<string, (string, int, int, int)>
+        private static readonly (string, int, int, int) FreeHolds = ("free-holds", 7, 768, 1536); // GG-T346: seven Free Holds landscapes
+        private static readonly (string, int, int, int) Underspire = ("underspire", 9, 768, 1536); // GG-T349: nine underspire night-market landscapes
+        private static readonly (string, int, int, int) Still = ("still", 6, 768, 1536);
+        private static readonly (string, int, int, int) Cathedral = ("cathedral", 4, 768, 1536); // GG-T350: four cathedral landscapes
+
+        /// <summary>GG-T2798 (decided in GG-T2781): the folded stages keep the art of the theme they were folded from
+        /// through their own <c>StageDef.Background</c> set: stage id → (set, image count, source size). The folded
+        /// swamp/desert/cave-04/05 never had a set of their own and show their region's.</summary>
+        private static readonly Dictionary<string, (string set, int count, int w, int h)> StageSets = new Dictionary<string, (string, int, int, int)>
         {
-            ["greenvalley2"] = ("free-holds", 7, 768, 1536), // GG-T346: the owner's seven Free Holds landscapes, native size
-            ["cityruins2"] = ("underspire", 9, 768, 1536), // GG-T349: the owner's nine underspire night-market landscapes, native size
+            ["greenvalley-04"] = FreeHolds, ["greenvalley-05"] = FreeHolds,
+            ["cityruins-04"] = Underspire, ["cityruins-05"] = Underspire,
+            ["still-01"] = Still, ["still-02"] = Still, ["still-03"] = Still,
+            ["cathedral-01"] = Cathedral, ["cathedral-02"] = Cathedral, ["cathedral-03"] = Cathedral,
         };
 
-        private static IEnumerable<(string set, int count, int w, int h)> AllSets => Expected.Values.Concat(OwnPostgame.Values);
+        private static IEnumerable<(string set, int count, int w, int h)> AllSets => Expected.Values.Concat(StageSets.Values).Distinct();
 
         private static IEnumerable<ThemeDef> MainThemes => Real.Campaign.Themes.Where(t => Backdrops.BaseTheme(t.Id) == t.Id);
 
-        private static void AssertSet(ThemeDef t, (string set, int count, int w, int h) e)
+        private static BackdropSet Probe(string set) => Backdrops.Probe(set, OnDisk);
+
+        private static string SetOf(string theme) => Backdrops.SetOf(Real, theme);
+
+        private static void AssertSet((string set, int count, int w, int h) e)
         {
             var (set, count, w, h) = e;
-            Assert.That(t.Backgrounds, Is.EqualTo(set), $"{t.Id} names its region's set");
-            var s = Backdrops.Probe(t.Backgrounds, OnDisk);
+            var s = Probe(set);
             Assert.That(s.Count, Is.EqualTo(count).And.AtLeast(4), $"{set}: every image the art gives it");
             for (int i = 0; i < s.Count; i++)
             {
@@ -68,37 +78,31 @@ namespace Convergence.Tests
         public void Every_main_theme_names_a_region_set_of_at_least_four_backgrounds_at_full_size()
         {
             Assert.That(MainThemes.Select(t => t.Id), Is.EquivalentTo(Expected.Keys));
-            foreach (var t in MainThemes) AssertSet(t, Expected[t.Id]);
-        }
-
-        [Test]
-        public void A_postgame_theme_with_its_own_landscapes_names_its_region_set()
-        {
-            foreach (var kv in OwnPostgame)
+            foreach (var t in MainThemes)
             {
-                var t = Real.Campaign.Themes.Single(x => x.Id == kv.Key);
-                Assert.That(Backdrops.BaseTheme(t.Id), Is.Not.EqualTo(t.Id), $"{t.Id} is a postgame theme");
-                AssertSet(t, kv.Value);
-                foreach (var id in t.Stages)
-                    Assert.That(Real.Stages[id].Theme, Is.EqualTo(t.Id), $"{id}: the battle backdrop reads the stage's theme, so it names the postgame theme");
-                Assert.That(Backdrops.Resolve(t.Id, kv.Value.count, s => Backdrops.Probe(s, OnDisk), x => Backdrops.SetOf(Real, x)),
-                    Is.EqualTo($"Backgrounds/{kv.Value.set}-00"), $"{t.Id}: wraps over its own set");
-            }
-        }
-
-        [Test]
-        public void A_postgame_theme_shows_its_base_themes_set()
-        {
-            BackdropSet Probe(string set) => Backdrops.Probe(set, OnDisk);
-            string SetOf(string theme) => Backdrops.SetOf(Real, theme);
-            foreach (var t in Real.Campaign.Themes.Where(t => Backdrops.BaseTheme(t.Id) != t.Id && !OwnPostgame.ContainsKey(t.Id)))
-            {
-                var set = Expected[Backdrops.BaseTheme(t.Id)].set;
-                for (int i = 0; i < 6; i++)
-                    Assert.That(Backdrops.Resolve(t.Id, i, Probe, SetOf), Does.StartWith($"Backgrounds/{set}-"), t.Id);
+                Assert.That(t.Backgrounds, Is.EqualTo(Expected[t.Id].set), $"{t.Id} names its region's set");
+                AssertSet(Expected[t.Id]);
             }
             Assert.That(Backdrops.Resolve("greenvalley", 4, Probe, SetOf), Is.EqualTo("Backgrounds/tithe-moors-04"), "all five, not four");
             Assert.That(Backdrops.Resolve("cityruins", 13, Probe, SetOf), Is.EqualTo("Backgrounds/halcyon-13"));
+        }
+
+        [Test]
+        public void A_folded_stage_shows_its_own_set_before_its_regions()
+        {
+            Assert.That(Real.Stages.Values.Where(st => !string.IsNullOrEmpty(st.Background)).Select(st => st.Id), Is.EquivalentTo(StageSets.Keys),
+                "only the folded stages with landscapes of their own name a set");
+            foreach (var kv in StageSets)
+            {
+                var st = Real.Stages[kv.Key];
+                Assert.That(st.Background, Is.EqualTo(kv.Value.set), $"{kv.Key} names its old set");
+                AssertSet(kv.Value);
+                for (int i = 0; i < kv.Value.count; i++)
+                    Assert.That(Backdrops.Resolve(st.Theme, i, Probe, SetOf, st.Background), Is.EqualTo(Backdrops.Key(kv.Value.set, i)), $"{kv.Key}: its own set first");
+                Assert.That(Backdrops.Resolve(st.Theme, kv.Value.count, Probe, SetOf, st.Background), Is.EqualTo($"Backgrounds/{kv.Value.set}-00"), $"{kv.Key}: wraps over its own set");
+                Assert.That(Backdrops.Resolve(st.Theme, 0, Probe, SetOf), Does.StartWith($"Backgrounds/{Expected[st.Theme].set}-"), $"{kv.Key}: no stage set, the region's");
+            }
+            Assert.That(Backdrops.Resolve("swamp", 1, Probe, SetOf, "no-such-set"), Is.EqualTo("Backgrounds/arkgrave-01"), "a stage set with no images falls back to the theme's");
         }
 
         [Test]

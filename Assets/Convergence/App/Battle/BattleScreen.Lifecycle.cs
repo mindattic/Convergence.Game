@@ -127,7 +127,7 @@ namespace Convergence.App
             }
 
             var bg = Ui.El("fill", root);
-            LivingBackdrop.Show(bg, State.Stage.Theme, StageTextureSet.BattleBackdropIndex(stageId)); // Art wraps it over the theme's own count (GG-T344); staged sky (GG-T576)
+            LivingBackdrop.Show(bg, State.Stage.Theme, StageTextureSet.BattleBackdropIndex(stageId), State.Stage.Background); // Art wraps it over the theme's own count (GG-T344); staged sky (GG-T576)
             bg.style.unityBackgroundImageTintColor = Palette.Backdrop.Battle;
             shake = Ui.El("fill", root);
 

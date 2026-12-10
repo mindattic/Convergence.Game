@@ -104,7 +104,7 @@ namespace Convergence.App
             foreach (var i in set.Items) Add(s => s.Items.Add(i));
             foreach (var st in set.Statuses) Add(s => s.Statuses.Add(st));
             if (!string.IsNullOrEmpty(set.Theme))
-                Add(s => { s.Theme = set.Theme; foreach (var b in set.BackdropIndexes) s.BackdropIndexes.Add(b); });
+                Add(s => { s.Theme = set.Theme; s.Background = set.Background; foreach (var b in set.BackdropIndexes) s.BackdropIndexes.Add(b); });
             return parts;
         }
     }

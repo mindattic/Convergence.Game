@@ -34,12 +34,12 @@ namespace Convergence.App
 
         /// <summary>Paints <paramref name="bg"/> (a full-screen element) with <paramref name="theme"/>'s
         /// <paramref name="index"/>th backdrop: living when it is split, the flat image otherwise. Set the element's
-        /// tint after this as before; the layers pick it up.</summary>
-        public static void Show(VisualElement bg, string theme, int index = 0)
+        /// tint after this as before; the layers pick it up. GG-T2798: a stage's own <paramref name="stageSet"/> is tried first.</summary>
+        public static void Show(VisualElement bg, string theme, int index = 0, string stageSet = null)
         {
             var app = GameApp.I;
-            var key = Art.BackgroundKey(theme, index);
-            var tex = Art.Background(theme, index);
+            var key = Art.BackgroundKey(theme, index, stageSet);
+            var tex = Art.Background(theme, index, stageSet);
             var content = app != null ? app.Content : null;
             var stem = key.Substring(key.LastIndexOf('/') + 1);
             Texture2D skyTex = null;
