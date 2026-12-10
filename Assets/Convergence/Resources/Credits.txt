@@ -24,7 +24,7 @@ Built with Unity.
 
 ICONS
 Status, ability, item and interface icons are pixel-art renditions of silhouettes from game-icons.net
-(https://game-icons.net) by Lorc, Delapouite, Carl Olsen, Zeromancer, Skoll, sbed, darkzaitzev, faithtoken
+(https://game-icons.net) by Lorc, Delapouite, Carl Olsen, Zeromancer, Skoll, sbed, darkzaitzev, faithtoken, Caro Asercion, Felbrigg
 and contributors, licensed CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
 
 MENU CURSOR

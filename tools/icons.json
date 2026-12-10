@@ -321,15 +321,15 @@
  },
  "ability": {
   "slasher_rending_slash": [
-   "lorc/whip",
+   "lorc/serrated-slash",
    "rust"
   ],
   "streetfighter_sucker_punch": [
-   "lorc/punch",
+   "delapouite/knocked-out-stars",
    "leather"
   ],
   "swordmaster_pinning_thrust": [
-   "lorc/dripping-blade",
+   "lorc/nailed-foot",
    "silver"
   ],
   "fighter_bell_ringer": [
@@ -337,7 +337,7 @@
    "gold"
   ],
   "myrmidon_shield_rush": [
-   "lorc/shield-reflect",
+   "delapouite/spiked-shield",
    "bronze"
   ],
   "odachi_long_draw": [
@@ -369,7 +369,7 @@
    "earth"
   ],
   "quicken": [
-   "lorc/sprint",
+   "lorc/stopwatch",
    "gold"
   ],
   "silence": [
@@ -405,11 +405,11 @@
    "gold"
   ],
   "mug": [
-   "lorc/punch",
+   "delapouite/hand-bag",
    "crimson"
   ],
   "teleport": [
-   "lorc/teleport",
+   "lorc/portal",
    "arcane"
   ],
   "charge_temporal_drag": [
@@ -449,7 +449,7 @@
    "crimson"
   ],
   "regen": [
-   "sbed/regeneration",
+   "sbed/health-increase",
    "heal"
   ],
   "rejuvenate": [
@@ -497,19 +497,19 @@
    "iron"
   ],
   "taunt": [
-   "lorc/shouting",
+   "delapouite/angry-eyes",
    "crimson"
   ],
   "war_cry": [
-   "lorc/screaming",
+   "lorc/sonic-shout",
    "gold"
   ],
   "cleave": [
-   "lorc/axe-swing",
+   "lorc/battered-axe",
    "steel"
   ],
   "knight_oath": [
-   "lorc/checked-shield",
+   "lorc/body-swapping",
    "silver"
   ],
   "paladin_bulwark": [
@@ -521,7 +521,7 @@
    "steel"
   ],
   "vanguard_bulwark": [
-   "delapouite/barricade",
+   "delapouite/stone-wall",
    "steel"
   ],
   "myrmidon_phalanx": [
@@ -701,7 +701,7 @@
    "shadow"
   ],
   "barbarian_reckless": [
-   "lorc/axe-swing",
+   "lorc/crossed-axes",
    "rust"
   ],
   "basher_skullcrack": [
@@ -713,11 +713,11 @@
    "crimson"
   ],
   "duelist_riposte": [
-   "lorc/sword-clash",
+   "lorc/saber-slash",
    "silver"
   ],
   "fencer_fleche": [
-   "lorc/broadsword",
+   "lorc/piercing-sword",
    "steel"
   ],
   "fighter_combo": [
@@ -729,11 +729,11 @@
    "steel"
   ],
   "martialartist_palm": [
-   "lorc/fist",
+   "lorc/palm",
    "earth"
   ],
   "pandagirl_slam": [
-   "lorc/punch",
+   "delapouite/bamboo",
    "green"
   ],
   "prizefighter_knockout": [
@@ -745,7 +745,7 @@
    "crimson"
   ],
   "raider_plunder": [
-   "darkzaitzev/robber-hand",
+   "delapouite/coins-pile",
    "bronze"
   ],
   "ronin_masterless": [
@@ -793,23 +793,23 @@
    "crimson"
   ],
   "juggernaut_unstoppable_momentum": [
-   "lorc/beams-aura",
+   "lorc/boot-stomp",
    "holy"
   ],
   "juggernaut_overrun": [
-   "lorc/fist",
+   "delapouite/charging-bull",
    "bronze"
   ],
   "warlord_battle_cry": [
-   "lorc/rally-the-troops",
+   "caro-asercion/warlord-helmet",
    "crimson"
   ],
   "warlord_rally_point": [
-   "lorc/crown",
+   "delapouite/knight-banner",
    "gold"
   ],
   "warlord_marked_for_warband": [
-   "lorc/magnifying-glass",
+   "delapouite/eye-target",
    "silver"
   ],
   "deathguard_mana_siphon": [
@@ -849,15 +849,15 @@
    "heal"
   ],
   "skirmishmenders_guardiansrush": [
-   "lorc/magic-shield",
+   "delapouite/healing-shield",
    "heal"
   ],
   "skirmishmenders_flowingcurrent": [
-   "lorc/droplets",
+   "lorc/waves",
    "heal"
   ],
   "skirmishmenders_coveringwithdrawal": [
-   "delapouite/backward-time",
+   "delapouite/hand-bandage",
    "heal"
   ],
   "primalpack_challenge": [
@@ -897,16 +897,16 @@
    "gold"
   ],
   "hexweaver_festeringmark": [
-   "lorc/bleeding-wound",
+   "lorc/goo-skull",
    "poison"
   ],
   "hexweaver_curseoffate": [
-   "lorc/ghost",
+   "lorc/cursed-star",
    "shadow"
   ],
   "hexweaver_bloodharvest": [
-   "delapouite/healing",
-   "heal"
+   "skoll/blood",
+   "crimson"
   ],
   "spellblade_quickstrike": [
    "delapouite/swords-power",
@@ -933,15 +933,15 @@
    "heal"
   ],
   "berserker_wildswing": [
-   "lorc/checked-shield",
+   "lorc/spinning-blades",
    "steel"
   ],
   "berserker_skullrattle": [
-   "lorc/skull-crack",
+   "lorc/broken-skull",
    "steel"
   ],
   "berserker_lastmanswinging": [
-   "lorc/crossed-swords",
+   "lorc/dervish-swords",
    "steel"
   ],
   "duelist_probingthrust": [
@@ -949,7 +949,7 @@
    "steel"
   ],
   "duelist_guardstance": [
-   "lorc/checked-shield",
+   "delapouite/fencer",
    "steel"
   ],
   "duelist_decisivecut": [
@@ -961,7 +961,7 @@
    "shadow"
   ],
   "skirmisher_hitandrun": [
-   "darkzaitzev/smoke-bomb",
+   "darkzaitzev/running-ninja",
    "shadow"
   ],
   "skirmisher_runningriot": [
@@ -969,15 +969,15 @@
    "gold"
   ],
   "combobrawler_openingjab": [
-   "lorc/pointing",
+   "skoll/fist",
    "silver"
   ],
   "combobrawler_onetwoflurry": [
-   "lorc/fist",
+   "lorc/fulguro-punch",
    "silver"
   ],
   "combobrawler_knockoutcombo": [
-   "lorc/punch",
+   "lorc/punch-blast",
    "gold"
   ],
   "attrition_bloodletting": [
@@ -993,7 +993,7 @@
    "heal"
   ],
   "duelist_riposte_thrust": [
-   "lorc/snail",
+   "lorc/foot-trip",
    "earth"
   ],
   "duelist_exploit_opening": [
@@ -1029,19 +1029,19 @@
    "heal"
   ],
   "brawler_guard_break": [
-   "lorc/broken-shield",
+   "lorc/cracked-shield",
    "steel"
   ],
   "brawler_wide_cleave": [
-   "lorc/axe-swing",
+   "delapouite/sharp-axe",
    "arcane"
   ],
   "brawler_second_wind": [
-   "delapouite/sparkles",
+   "delapouite/lungs",
    "gold"
   ],
   "second_wind": [
-   "delapouite/healing",
+   "delapouite/heart-battery",
    "heal"
   ],
   "sprint": [
@@ -1053,7 +1053,7 @@
    "silver"
   ],
   "guard_stance": [
-   "lorc/checked-shield",
+   "delapouite/roman-shield",
    "steel"
   ],
   "adrenaline_rush": [
@@ -1061,7 +1061,7 @@
    "gold"
   ],
   "focus_breath": [
-   "delapouite/sparkles",
+   "lorc/lotus",
    "gold"
   ],
   "disengage": [
@@ -1073,15 +1073,15 @@
    "bronze"
   ],
   "bolster": [
-   "lorc/wolf-howl",
+   "delapouite/heart-armor",
    "crimson"
   ],
   "shake_it_off": [
-   "delapouite/sparkles",
+   "lorc/pill",
    "gold"
   ],
   "last_stand": [
-   "delapouite/sparkles",
+   "delapouite/kneeling",
    "gold"
   ],
   "pressure_point": [
@@ -1201,7 +1201,7 @@
    "fire"
   ],
   "grappling_hook": [
-   "lorc/spear-hook",
+   "lorc/harpoon-chain",
    "iron"
   ],
   "meditate": [
@@ -1209,7 +1209,7 @@
    "gold"
   ],
   "shove": [
-   "delapouite/shield-bash",
+   "delapouite/push",
    "steel"
   ],
   "disrupt": [
@@ -1253,7 +1253,7 @@
    "steel"
   ],
   "evasive_riposte": [
-   "lorc/divert",
+   "felbrigg/dodge",
    "steel"
   ],
   "catch_breath": [
@@ -1261,7 +1261,7 @@
    "teal"
   ],
   "blur": [
-   "lorc/sprint",
+   "lorc/two-shadows",
    "silver"
   ],
   "vampires_kiss": [
@@ -1269,11 +1269,11 @@
    "crimson"
   ],
   "blood_feast": [
-   "lorc/bleeding-wound",
+   "lorc/marrow-drain",
    "crimson"
   ],
   "guard_counter": [
-   "lorc/sword-clash",
+   "delapouite/shield-impact",
    "steel"
   ],
   "shield_wall": [
@@ -1281,7 +1281,7 @@
    "iron"
   ],
   "unbowed": [
-   "lorc/rally-the-troops",
+   "lorc/thor-fist",
    "bronze"
   ],
   "grudge": [
@@ -1289,7 +1289,7 @@
    "crimson"
   ],
   "battle_hardened": [
-   "lorc/breastplate",
+   "lorc/layered-armor",
    "iron"
   ],
   "dark_retribution": [
@@ -1297,11 +1297,11 @@
    "shadow"
   ],
   "grim_resolve": [
-   "lorc/skull-crack",
+   "delapouite/arm-bandage",
    "bone"
   ],
   "blood_rage": [
-   "lorc/shouting",
+   "delapouite/enrage",
    "crimson"
   ],
   "venom_edge": [
@@ -1337,7 +1337,7 @@
    "crimson"
   ],
   "counterpunch": [
-   "lorc/punch",
+   "delapouite/high-punch",
    "bronze"
   ],
   "set_spear": [
@@ -1349,7 +1349,7 @@
    "bone"
   ],
   "mending_touch": [
-   "lorc/chained-heart",
+   "lorc/bandage-roll",
    "heal"
   ],
   "inner_calm": [
@@ -1645,23 +1645,23 @@
    "shadow"
   ],
   "warden_stand_guard": [
-   "lorc/magic-shield",
+   "delapouite/guards",
    "teal"
   ],
   "warden_reveille": [
-   "lorc/bull-horns",
+   "lorc/hunting-horn",
    "gold"
   ],
   "warden_lantern": [
-   "lorc/lantern-flame",
+   "lorc/lantern",
    "teal"
   ],
   "warden_full_light": [
-   "lorc/sun",
+   "lorc/candlebright",
    "holy"
   ],
   "warden_last_watch": [
-   "lorc/candle-light",
+   "lorc/guarded-tower",
    "gold"
   ],
   "choir_rune": [
@@ -1693,7 +1693,7 @@
    "teal"
   ],
   "thief_swipeboon": [
-   "darkzaitzev/robber-hand",
+   "lorc/snatch",
    "gray"
   ],
   "monk_redirectflow": [
@@ -1753,11 +1753,11 @@
    "eclipse"
   ],
   "barbarian_earthsplitter": [
-   "lorc/quake-stomp",
+   "lorc/groundbreaker",
    "earth"
   ],
   "sunder": [
-   "lorc/broken-shield",
+   "delapouite/armor-downgrade",
    "rust"
   ],
   "druidbrawler_rootbreaker": [
@@ -1801,7 +1801,7 @@
    "crimson"
   ],
   "warden_anchorstance": [
-   "lorc/anchor",
+   "lorc/steeltoe-boots",
    "iron"
   ]
  },
