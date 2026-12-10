@@ -435,7 +435,7 @@ namespace Convergence.App
 
         /// <summary>The banner's Rest. GG-T2740 (§34.3): on the road it places a camp first (<see cref="CampKits.MakeCamp"/>,
         /// spending a kit; refused with none); at a camp already made it is free. Then the party eats and sleeps
-        /// (<see cref="CampRestService"/>: the meal and Well Rested).</summary>
+        /// (<see cref="CampRestService"/>: the meal; no Well Rested, that is a settlement Inn's).</summary>
         private void Rest()
         {
             var s = App.Save;

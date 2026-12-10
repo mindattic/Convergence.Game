@@ -99,6 +99,8 @@ namespace Convergence.Tests
             Assert.That(s.Roster.All(h => h.Hp == 0), Is.True);
             Assert.That(s.Gold, Is.EqualTo(gold));
             Assert.That(outcome.Ate, Is.True);
+            Assert.That(outcome.WellRested, Is.False);
+            Assert.That(CampRestService.WellRestedMana(s), Is.EqualTo(0));
         }
 
         [Test]
@@ -112,7 +114,7 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void Camp_rest_without_food_heals_but_gives_no_well_rested()
+        public void Camp_rest_never_gives_well_rested_with_or_without_food()
         {
             var s = Camped();
             s.World.Food = 0;

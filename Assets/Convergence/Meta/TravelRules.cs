@@ -108,7 +108,8 @@ namespace Convergence.Meta
 
     /// <summary>GG-T1785: camp rest, which replaces the Inn's gold heal: the party eats the meal if Food allows
     /// (<see cref="CampRest.Eat"/>) and sleeps to morning (<see cref="CampRest.Sleep"/>); the whole roster wakes at full HP for
-    /// free. Well Rested only comes with the meal and a full night's sleep. GG-T2350: the hamlet Inn rests the party
+    /// free. GG-T2743 (owner rule 2026-12-09): camp rest never grants Well Rested (only a night at a settlement Inn does) and
+    /// never touches true wounds. GG-T2350: the hamlet Inn rests the party
     /// without making camp, so a caravan on the road stays on it.</summary>
     public static class CampRestService
     {
@@ -134,11 +135,14 @@ namespace Convergence.Meta
             var night = WorldSaveAdapter.Night(s.World);
             var clock = WorldSaveAdapter.Clock(s.World, time);
             outcome.Ate = night.AteMeal || CampRest.Eat(night, s.Party.Count, config);
-            outcome.WellRested = CampRest.Sleep(night, clock, config);
+            long keep = night.WellRestedUntil;
+            CampRest.Sleep(night, clock, config);
+            night.WellRestedUntil = keep; // GG-T2743: camp sleep grants no Well Rested; an Inn's still lasts to its nightfall
+            outcome.WellRested = false;
             WorldSaveAdapter.Store(s.World, night);
             WorldSaveAdapter.Store(s.World, clock);
             foreach (var h in s.Roster) h.Hp = 0;
-            return Result.Success(outcome.WellRested ? "The party wakes Well Rested" : "The party is fully rested");
+            return Result.Success("The party is fully rested");
         }
     }
 }

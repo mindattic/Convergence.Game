@@ -49,7 +49,7 @@ namespace Convergence.Meta
         public const string CampHint = "Make camp to visit";
 
         /// <summary>GG-T1786: the Rest row's value: "Set up camp" on the road, else the Food on hand, and "no meal" when it
-        /// can't feed the party tonight (rest still heals; only Well Rested needs the meal).</summary>
+        /// can't feed the party tonight (rest still heals).</summary>
         public static string RestValue(SaveData s)
         {
             if (TravelRules.OnTheRoad(s)) return "Set up camp";
