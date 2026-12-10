@@ -452,6 +452,10 @@ namespace Convergence.Meta
                     }
                 s.Version = 41;
             }
+            // GG-T2634: the world map gave way to the road. An older save's map position (below, after PlaceOnRoads) moves
+            // onto entry progress and its road: never back, floored at the region's start.
+            bool beforeWorldToRoad = s.Version < 42;
+            if (s.Version < 42) s.Version = 42;
             s.Roads ??= new Dictionary<string, RoadSave>(StringComparer.OrdinalIgnoreCase);
             foreach (var key in s.Roads.Where(kv => kv.Value == null).Select(kv => kv.Key).ToList()) s.Roads.Remove(key);
             foreach (var road in s.Roads.Values)
@@ -521,6 +525,7 @@ namespace Convergence.Meta
             if (c != null && beforeRoute) WorldSaveAdapter.PlaceOnRoute(s, c);
             if (c != null && beforeEntries) PlaceOnEntries(s, c);
             if (c != null && beforeRoads) PlaceOnRoads(s, c);
+            if (c != null && beforeWorldToRoad) MapWorldToRoad(s, c);
             DrainExpedition(s); // after PlaceAtFrontier, which camps the caravan
             // GG-T923: every load catches the Codex up with what the save shows (idempotent); only the v16 back-fill marks it read.
             Codex.Sync(c, s, markRead: beforeCodex);
@@ -620,6 +625,63 @@ namespace Convergence.Meta
                 // GG-T2839: the region's checkpoint entry is the road's checkpoint (a wipe returns there).
                 if (s.RegionCheckpoint.TryGetValue(region.Id, out var cpKey)) r.Checkpoint = Checkpoints.RoadPosition(road, cpKey);
                 s.Roads[region.Id] = r;
+            }
+        }
+
+        /// <summary>GG-T2634 (save v42): the old world map's place moves onto the road. In each map region, the waypoints the
+        /// caravan visited (and the node it stands at) are walked in route order, stopping at the first stage node behind a
+        /// stage never cleared (the old route held the caravan there), so a map position never opens what its clears did not
+        /// earn. The furthest stage node so reached opens its entry (<see cref="SaveData.RegionReach"/>, only ever moved
+        /// forward); in the caravan's own region the road's position moves up to that stage's major, the chains before it
+        /// walked. A map with no stage reached (or a node off the route) leaves the region at its own frontier, the region's
+        /// start at the least. Revealed edges and fog are not progress (the road reveals its next major itself). Idempotent.</summary>
+        public static void MapWorldToRoad(SaveData s, ContentDb c)
+        {
+            var w = s?.World;
+            if (w == null || c?.Campaign?.Themes == null || c.World?.Regions == null) return;
+            var cleared = Progression.EverCleared(c, s);
+            var keys = new List<string>();
+            if (w.Regions != null) keys.AddRange(w.Regions.Keys);
+            if (w.RegionId != null && !keys.Contains(w.RegionId, StringComparer.OrdinalIgnoreCase)) keys.Add(w.RegionId);
+            foreach (var key in keys)
+            {
+                var map = c.Region(key) ?? (RetiredRegions.TryGetValue(key, out var into) ? c.Region(into) : null);
+                if (map?.Route == null) continue;
+                var visited = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                if (w.Regions != null && w.Regions.TryGetValue(key, out var rs) && rs?.Visited != null)
+                    foreach (var id in rs.Visited) if (id != null) visited.Add(id);
+                bool here = string.Equals(w.RegionId, key, StringComparison.OrdinalIgnoreCase);
+                if (here && w.NodeId != null) visited.Add(w.NodeId);
+                string reached = null;
+                foreach (var id in map.Route)
+                {
+                    if (!visited.Contains(id)) continue;
+                    var n = map.TryNode(id);
+                    if (n == null || n.Kind != NodeKind.Stage || string.IsNullOrEmpty(n.StageId)) continue;
+                    reached = n.StageId;
+                    if (!cleared.Contains(n.StageId)) break;
+                }
+                if (reached == null) continue;
+                var region = c.Campaign.Themes.Find(t => t?.Entries != null && t.Entries.Exists(e => e != null && e.Kind == EntryKind.Stage && string.Equals(e.Id, reached, StringComparison.OrdinalIgnoreCase)));
+                if (region == null || !Progression.IsRegionOpen(c, s, region)) continue;
+                int stage = region.Entries.FindIndex(e => e != null && e.Kind == EntryKind.Stage && string.Equals(e.Id, reached, StringComparison.OrdinalIgnoreCase));
+                if (Progression.Frontier(c, s, region) < stage)
+                    s.RegionReach[region.Id] = stage > 0 ? Progression.EntryKey(region.Entries[stage - 1]) : "";
+                if (!here) continue;
+                var road = RegionRoad.Build(c, s, region.Id);
+                int m = road.Majors.FindIndex(x => string.Equals(x.Key, Progression.EntryKey(region.Entries[stage]), StringComparison.OrdinalIgnoreCase));
+                if (m < 0) continue;
+                if (!s.Roads.TryGetValue(region.Id, out var r) || r == null) s.Roads[region.Id] = r = new RoadSave();
+                int now = road.Majors.FindIndex(x => string.Equals(x.Key, r.At, StringComparison.OrdinalIgnoreCase));
+                if (now < 0 && road.ChainOf(r.At) is RoadChain on && on.From != null) now = on.From.Index;
+                if (now >= m) continue;
+                r.At = road.Majors[m].Key;
+                foreach (var chain in new[] { road.Approach }.Concat(road.Chains.Take(m)))
+                    foreach (var d in chain.Dots)
+                    {
+                        r.Visited.Add(d.Id);
+                        if (d.Kind == RoadDotKind.SetPiece) r.Won.Add(d.Id);
+                    }
             }
         }
 
