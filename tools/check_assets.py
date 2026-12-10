@@ -1,7 +1,8 @@
 """Fails if any sound cue or music track the code references has no bundled file (no silent events),
 an ability, item or status has no pixel icon, or an art asset breaks the art standard outright
-(docs/POLISH.md section H). Softer art-standard misses are printed as warnings and scored by tools/polish.py."""
-import glob, json, os, re, sys
+(docs/POLISH.md section H). Softer art-standard misses are printed as warnings and scored by tools/polish.py.
+Ability icons must also be unique: no shared SVG, no byte-identical PNG, none missing for a skill-hex ability (GG-T2870)."""
+import glob, hashlib, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import asset_names  # noqa: E402
@@ -104,6 +105,26 @@ def art_findings():
     return out
 
 
+def ability_icon_uniqueness():
+    """GG-T2870: every ability reads as its own silhouette. Fails when a skillhex.json ability (a node's Ability or a
+    hero's Signature) has no AbilityIcons PNG, when two tools/icons.json "ability" entries share an SVG ref, or when
+    two AbilityIcons PNGs are byte-identical. No allowlist: give the newcomer its own game-icons.net SVG."""
+    out = []
+    hexd = json.load(open(os.path.join(RESD, "Content", "skillhex.json"), encoding="utf-8-sig"))
+    hex_ids = {n["Ability"] for n in hexd["Nodes"] if n.get("Ability")} | {h["Signature"] for h in hexd["Heroes"] if h.get("Signature")}
+    out += [f"icon:AbilityIcons/{asset_names.of(i)} for skillhex ability {i} (run Convergence.Studio/tools/make_icons.py)"
+            for i in sorted(hex_ids) if not os.path.exists(os.path.join(RESD, "AbilityIcons", asset_names.of(i) + ".png"))]
+    by_svg = {}
+    for aid, spec in json.load(open(os.path.join(ROOT, "tools", "icons.json"), encoding="utf-8"))["ability"].items():
+        by_svg.setdefault(spec[0], []).append(aid)
+    out += [f"shared ability SVG {ref}: {', '.join(sorted(ids))} (tools/icons.json)" for ref, ids in sorted(by_svg.items()) if len(ids) > 1]
+    by_hash = {}
+    for f in sorted(glob.glob(os.path.join(RESD, "AbilityIcons", "*.png"))):
+        by_hash.setdefault(hashlib.sha256(open(f, "rb").read()).hexdigest(), []).append(os.path.basename(f))
+    out += [f"identical AbilityIcons PNGs: {', '.join(names)}" for names in by_hash.values() if len(names) > 1]
+    return out
+
+
 def main():
     code = "".join(open(p, encoding="utf-8", errors="replace").read() for p in glob.glob(os.path.join(ROOT, "Assets", "Convergence", "App", "**", "*.cs"), recursive=True))
     cues = set(re.findall(r'Sfx\("([^"]+)"', code))
@@ -125,6 +146,7 @@ def main():
     def _ids(name): return [x["Id"] for x in json.load(open(os.path.join(RESD, "Content", name), encoding="utf-8"))]
     for folder, ids in (("AbilityIcons", _ids("abilities.json")), ("ItemIcons", _ids("items.json")), ("StatusIcons", _ids("buffs.json") + ["stunned"])):
         missing += [f"icon:{folder}/{asset_names.of(i)} (run Convergence.Studio/tools/make_icons.py)" for i in ids if not os.path.exists(os.path.join(RESD, folder, asset_names.of(i) + ".png"))]
+    missing += ability_icon_uniqueness()
     # GG-T2050: every UI chrome concept in the tools/icons.json "ui" group (docs/ICONS.md) has its Resources/UI/Icons art;
     # the pk_* field pickups stay in Resources/UI.
     ui = json.load(open(os.path.join(ROOT, "tools", "icons.json"), encoding="utf-8"))["ui"]

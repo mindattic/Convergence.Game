@@ -6,6 +6,8 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 
 - carl-olsen/crossbow
 - carl-olsen/flame
+- caro-asercion/boar
+- caro-asercion/deer-head
 - caro-asercion/warlord-helmet
 - darkzaitzev/running-ninja
 - darkzaitzev/smoke-bomb
@@ -32,6 +34,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - delapouite/boxing-ring
 - delapouite/brass-knuckles
 - delapouite/brick-wall
+- delapouite/buffalo-head
 - delapouite/caduceus
 - delapouite/caravan
 - delapouite/carnival-mask
@@ -40,6 +43,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - delapouite/chakram
 - delapouite/charging-bull
 - delapouite/check-mark
+- delapouite/chest
 - delapouite/chest-armor
 - delapouite/clockwise-rotation
 - delapouite/coins-pile
@@ -229,11 +233,13 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/bleeding-heart
 - lorc/bleeding-wound
 - lorc/bloody-stash
+- lorc/boar-tusks
 - lorc/body-swapping
 - lorc/bolas
 - lorc/bolt-shield
 - lorc/book-aura
 - lorc/book-cover
+- lorc/book-storm
 - lorc/boot-stomp
 - lorc/boots
 - lorc/bordered-shield
@@ -286,6 +292,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/crossed-sabres
 - lorc/crossed-slashes
 - lorc/crossed-swords
+- lorc/crown
 - lorc/crystal-ball
 - lorc/crystal-bars
 - lorc/crystal-cluster
@@ -294,7 +301,6 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/crystal-wand
 - lorc/crystalize
 - lorc/cursed-star
-- lorc/crown
 - lorc/curvy-knife
 - lorc/cut-diamond
 - lorc/cut-palm
@@ -387,6 +393,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/holy-grail
 - lorc/holy-symbol
 - lorc/hood
+- lorc/horn-internal
 - lorc/hourglass
 - lorc/hunting-horn
 - lorc/ice-bolt

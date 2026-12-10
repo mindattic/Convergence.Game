@@ -2130,6 +2130,26 @@
    "delapouite/vampire-dracula",
    "crimson"
   ],
+  "mat_deer_hide": [
+   "caro-asercion/deer-head",
+   "leather"
+  ],
+  "mat_boar_hide": [
+   "caro-asercion/boar",
+   "earth"
+  ],
+  "mat_boar_tusk": [
+   "lorc/boar-tusks",
+   "bone"
+  ],
+  "mat_buffalo_hide": [
+   "delapouite/buffalo-head",
+   "sand"
+  ],
+  "mat_buffalo_horn": [
+   "lorc/horn-internal",
+   "bone"
+  ],
   "scroll_recipe_sword_tempering": [
    "lorc/scroll-unfurled",
    "iron"
@@ -2782,6 +2802,10 @@
    "lorc/book-cover",
    "gold"
   ],
+  "tome_bolt": [
+   "lorc/book-storm",
+   "spark"
+  ],
   "chest_wooden": [
    "lorc/locked-chest",
    "wood"
@@ -2793,6 +2817,10 @@
   "chest_gilded": [
    "lorc/locked-chest",
    "gold"
+  ],
+  "chest_tithe": [
+   "delapouite/chest",
+   "wine"
   ],
   "flask_fire": [
    "lorc/round-bottom-flask",
