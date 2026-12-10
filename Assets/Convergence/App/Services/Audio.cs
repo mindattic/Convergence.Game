@@ -453,6 +453,9 @@ namespace Convergence.App
                 case "battle.order.refused": return CueFile("ui.error");
                 case "battle.focus.mark": return CueFile("battle.pincer");
                 case "battle.focus.clear": return CueFile("battle.fizzle");
+                case "battle.slosh": return "alchemist-slosh-00"; // GG-T2891: the existing alchemist/slime files
+                case "battle.squish": return "slime-squish-00";
+                case "battle.vomit": return "slime-vomit-00";
                 case "battle.move": return AssetNames.File(MoveStem, Random.Range(0, MoveVariants));
                 case "battle.hit": return GenericHit();
                 default:

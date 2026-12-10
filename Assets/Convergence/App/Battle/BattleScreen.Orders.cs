@@ -197,7 +197,7 @@ namespace Convergence.App
         {
             var def = App.Content.TryOrder(oi.OrderId);
             string name = def?.Name ?? oi.OrderId;
-            App.Audio.Sfx("battle.order." + oi.OrderId);
+            App.Audio.Sfx($"battle.order.{oi.OrderId}"); // rally/hold/focus/regroup, mapped in Audio.Cue
             var touched = new List<int>(oi.Targets);
             if (touched.Count == 0)
                 foreach (var u in State.Units)

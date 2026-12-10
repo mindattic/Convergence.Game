@@ -1,7 +1,8 @@
 """Fails if any sound cue or music track the code references has no bundled file (no silent events),
 an ability, item or status has no pixel icon, or an art asset breaks the art standard outright
 (docs/POLISH.md section H). Softer art-standard misses are printed as warnings and scored by tools/polish.py.
-Ability icons must also be unique: no shared SVG, no byte-identical PNG, none missing for a skill-hex ability (GG-T2870)."""
+Ability icons must also be unique: no shared SVG, no byte-identical PNG, none missing for a skill-hex ability (GG-T2870).
+Needs Pillow: run it as `py -3.12 tools/check_assets.py` (the python -I 3.13 has no Pillow)."""
 import glob, hashlib, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -13,7 +14,13 @@ SFX = os.path.join(RESD, "Audio", "Sfx")
 MUSIC = os.path.join(RESD, "Audio", "Music")
 # Cue key -> file, as App/Services/Audio.Cue resolves it (GG-T254, GG-T562): the key's words joined by hyphens plus
 # variant -00 (battle.crucible_wave -> battle-crucible-wave-00), except these (the random-pick pools always have -00).
-SPECIAL = {"ui.back": "ui-click-00", "battle.move": "battle-move-00", "battle.hit": "battle-hit-00"}
+SPECIAL = {"ui.back": "ui-click-00", "battle.move": "battle-move-00", "battle.hit": "battle-hit-00",
+           # Audio.Cue shares files between cues (GG-T2891)
+           "battle.order.rally": "battle-warcry-00", "battle.order.hold": "battle-clang-00",
+           "battle.order.focus": "battle-taunt-00", "battle.order.regroup": "battle-whoosh-00",
+           "battle.order.refused": "ui-error-00", "battle.focus.mark": "battle-pincer-00",
+           "battle.focus.clear": "battle-fizzle-00", "battle.slosh": "alchemist-slosh-00",
+           "battle.squish": "slime-squish-00", "battle.vomit": "slime-vomit-00"}
 
 
 def cue_file(cue):
@@ -47,7 +54,10 @@ BACKDROP_MEAN = (0.25, 0.50) # POL-H3: mean luminance band shared by every backd
 
 def art_findings():
     """[(rule, subject, ok, detail, hard)] for every portrait, icon and backdrop."""
-    from PIL import Image, ImageStat
+    try:
+        from PIL import Image, ImageStat
+    except ImportError:
+        sys.exit("check_assets needs Pillow: run it with py -3.12 tools/check_assets.py (python 3.13 lacks it)")
     out = []
     pdir = os.path.join(RESD, "Portraits")
     for f in sorted(glob.glob(os.path.join(pdir, "*.png"))):
