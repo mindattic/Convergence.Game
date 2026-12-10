@@ -124,11 +124,29 @@ namespace Convergence.App
             }
             else if (globalRoot != null)
             {
-                globalDown = _ => { closedFor = shownFor; closedAt = Time.realtimeSinceStartup; Hide(); };
+                globalDown = ev => { if (OnCardRow(ev.target as VisualElement)) return; closedFor = shownFor; closedAt = Time.realtimeSinceStartup; Hide(); };
                 globalRoot.RegisterCallback(globalDown, TrickleDown.TrickleDown);
             }
             app.Audio?.Sfx("ui.select", 0.5f);
             return true;
+        }
+
+        /// <summary>GG-T2626: a press on a row inside the open tapped card (an item's Where to farm entry) is that row's
+        /// own tap: the card stays for its click, which closes it as it acts.</summary>
+        private static bool OnCardRow(VisualElement t)
+        {
+            for (var e = t; e != null && card != null; e = e.parent)
+            {
+                if (e == card) return false;
+                if (e.ClassListContains("menu-row") && IsIn(e, card)) return true;
+            }
+            return false;
+        }
+
+        private static bool IsIn(VisualElement e, VisualElement root)
+        {
+            for (var p = e; p != null; p = p.parent) if (p == root) return true;
+            return false;
         }
 
         private static void Place(GeometryChangedEvent _)
@@ -514,6 +532,7 @@ namespace Convergence.App
             var head = Header(body, Art.ItemIcon(it.Id), it.Name, $"{it.Rarity} {Words(it.Type.ToString())}", Palette.Gold);
             head.Q<Label>()?.AddToClassList(Ui.RarityClass(it.Rarity));
             if (!string.IsNullOrEmpty(it.Description)) { var d = GlossaryText.Create(it.Description, "t-body", body, false); d.style.marginTop = Space.S16; }
+            ItemUi.WhereToFarm(body, it, GameApp.I?.Content); // GG-T2626
             return true;
         }
     }

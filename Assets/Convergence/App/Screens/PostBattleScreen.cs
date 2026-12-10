@@ -213,6 +213,9 @@ namespace Convergence.App
                 }, true, footer).name = "next";
             // GG-T749: named "retry" (tools/playthrough_sim.py looks for that name).
             if (canRetry) FooterButton("Retry", RowKind.NewGamePlus, () => StageLauncher.Launch(stageId, true), true, footer).name = "retry";
+            // GG-T2626: a won region stage can be fought again at once for its drops (a replay, GG-T2625); never primary.
+            bool canReplay = report.Victory && !ending && !report.Escaped && home != null && c.TryStage(stageId) != null;
+            if (canReplay) FooterButton("Replay", RowKind.NewGamePlus, () => { if (continued) return; continued = true; StageLauncher.Launch(stageId, true); }, false, footer).name = "replay";
 
             Ui.El("", col).style.height = Kit.Gap;
             if (TestMode.Active) root.schedule.Execute(() => TestMode.AfterBattle(report, stageId)).ExecuteLater(1500);

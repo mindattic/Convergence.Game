@@ -104,6 +104,49 @@ namespace Convergence.App
                 Ui.Section($"{set.Name} set · {set.Weight} · Lv {set.Level}", w);
                 foreach (var b in set.Bonuses) Ui.Para($"{b.Pieces} pieces: {ArmorSets.Describe(b)}", w, "dim");
             }
+            WhereToFarm(w, i, c);
+        }
+
+        /// <summary>GG-T2626: for an item some campaign stage's foes drop (<see cref="RequestCatalog.Drops"/>), "Where to
+        /// farm" lists the cleared stages that drop it in campaign order, each a row opening its region list at that entry
+        /// (<see cref="RegionScreen"/> focusAt); none cleared yet reads "Not found yet". An item no stage drops shows nothing.</summary>
+        public static void WhereToFarm(VisualElement w, ItemDef i, ContentDb c)
+        {
+            var app = GameApp.I;
+            var s = app?.Save;
+            if (i == null || s == null || c?.Campaign?.Themes == null) return;
+            bool anywhere = false;
+            var spots = new List<(ThemeDef region, int at, StageDef st, string name)>();
+            foreach (var t in c.Campaign.Themes)
+            {
+                if (t?.Entries == null) continue;
+                for (int j = 0; j < t.Entries.Count; j++)
+                {
+                    var e = t.Entries[j];
+                    var st = e != null && e.Kind == EntryKind.Stage ? c.TryStage(e.Id) : null;
+                    if (st == null || !RequestCatalog.Drops(c, st, i.Id)) continue;
+                    anywhere = true;
+                    if (s.ClearedStages.Contains(st.Id) && !spots.Exists(x => x.st.Id == st.Id)) spots.Add((t, j, st, e.Name ?? st.Name));
+                }
+            }
+            if (!anywhere) return;
+            Ui.Section("Where to farm", w);
+            if (spots.Count == 0) { Ui.Para("Not found yet", w, "dim").name = "farm-none"; return; }
+            foreach (var (region, at, st, name) in spots)
+            {
+                string rid = region.Id;
+                int focus = at;
+                var row = Ui.MenuRow(name, region.Name, () =>
+                {
+                    InspectCard.Hide();
+                    // From a region list's own drop icon the list re-opens at the entry instead of stacking a second one.
+                    if (app.Router.Stack.FirstOrDefault() is RegionScreen) app.Router.Replace(new RegionScreen(rid, focus));
+                    else app.Router.Push(new RegionScreen(rid, focus));
+                }, w);
+                row.name = "farm-" + st.Id;
+                row.AddToClassList("menu-row--compact");
+                row.KindIcon(RowKind.Stage, rid);
+            }
         }
 
         /// <summary>Armor set progress lines (GG-T182): "Wayfarer's set 2/5" (or "2/5 → 3/5" for an Equip preview)

@@ -216,7 +216,8 @@ namespace Convergence.App
             bool cleared = S.ClearedStages.Contains(st.Id);
             bool can = Progression.IsStageUnlocked(C, S, index);
             int level = st.LevelOverride ?? Progression.RecommendedLevel(index);
-            string value = $"Lv {level} · {st.Waves.Count} waves";
+            // GG-T2626: a cleared stage reads as a replay (full XP, gold and drops again, GG-T2625); the tap is the same.
+            string value = cleared ? $"Replay · Lv {level}" : $"Lv {level} · {st.Waves.Count} waves";
             var row = Row(e.Name ?? st.Name, value, () => App.Router.Push(new StageConfirmScreen(st.Id)), list, can);
             row.name = "entry-stage-" + st.Id;
             var icon = row.KindIcon(RowKind.Stage, region.Id);
@@ -225,8 +226,7 @@ namespace Convergence.App
             Tip(row.Q<Label>("value"), "recommended-level");
             if (!cleared && can) row.Q<Label>("value")?.AddToClassList("gold");
             RequestBadges(st.Id, row);
-            var drops = DropsHint(st);
-            if (can && drops.Length > 0) Tip(Ui.Note($"Drops: {drops}", list), "drops");
+            if (can) DropsStrip(st, list);
             return row;
         }
 
@@ -457,11 +457,60 @@ namespace Convergence.App
             el.RegisterCallback<ClickEvent>(ev => { ev.StopPropagation(); InspectCard.ShowTerm(el, entry); });
         }
 
-        private string DropsHint(StageDef st)
+        /// <summary>GG-T2626: the items a stage's wave enemies can drop (their classes' drop tables, chance above 0), each once,
+        /// in wave and table order. The per-item test is <see cref="RequestCatalog.Drops"/>.</summary>
+        public static List<string> StageDrops(ContentDb c, StageDef st)
         {
-            var names = st.Waves.SelectMany(w => w.Enemies).Select(en => C.TryClass(en.Class)?.DropTable).Where(t => t != null && C.DropTables.ContainsKey(t))
-                .SelectMany(t => C.DropTables[t].Entries).Select(en => C.TryItem(en.Item)?.Name).Where(n => n != null).Distinct().Take(3);
-            return string.Join(", ", names);
+            var ids = new List<string>();
+            if (c == null || st?.Waves == null) return ids;
+            foreach (var w in st.Waves)
+                if (w?.Enemies != null)
+                    foreach (var en in w.Enemies)
+                    {
+                        var table = en == null ? null : c.TryClass(en.Class)?.DropTable;
+                        if (table == null || !c.DropTables.TryGetValue(table, out var dt) || dt?.Entries == null) continue;
+                        foreach (var de in dt.Entries)
+                            if (de != null && de.Chance > 0f && c.TryItem(de.Item) != null && !ids.Contains(de.Item)) ids.Add(de.Item);
+                    }
+            return ids;
+        }
+
+        /// <summary>Most drop icons a row's strip shows before "+n" (mobile: one compact line).</summary>
+        private const int DropIcons = 4;
+
+        /// <summary>GG-T2626: under an open stage row, one compact line of what it drops: "Drops" (tap: the glossary term),
+        /// then up to <see cref="DropIcons"/> item icons, each tap-tipping its item card, and "+n" for the rest (tap: their
+        /// names). Tap-tips only, no hover (mobile).</summary>
+        private void DropsStrip(StageDef st, VisualElement list)
+        {
+            var ids = StageDrops(C, st);
+            if (ids.Count == 0) return;
+            var strip = Ui.El("row", list);
+            strip.name = "drops-" + st.Id;
+            strip.style.paddingLeft = Kit.Indent;
+            strip.style.marginBottom = Space.S8;
+            var cap = Ui.Caption("Drops", strip, "dim");
+            cap.style.marginRight = Space.S8;
+            Tip(cap, "drops");
+            int shown = ids.Count > DropIcons ? DropIcons - 1 : ids.Count;
+            for (int k = 0; k < shown; k++)
+            {
+                var it = C.TryItem(ids[k]);
+                var ic = Ui.El(null, strip);
+                ic.name = "drop-" + it.Id;
+                ic.style.width = Size.Icon; ic.style.height = Size.Icon;
+                ic.style.marginRight = Space.S8;
+                ic.style.backgroundImage = Art.ItemIcon(it.Id) ?? Art.UiIcon(RowIcon.IconId(RowKind.Item));
+                ic.pickingMode = PickingMode.Position;
+                ic.RegisterCallback<ClickEvent>(ev => { ev.StopPropagation(); InspectCard.Tap(ic, b => InspectCard.Item(b, it)); });
+            }
+            if (shown < ids.Count)
+            {
+                var rest = ids.Skip(shown).Select(id => C.TryItem(id).Name).ToList();
+                var more = Ui.Caption($"+{rest.Count}", strip, "dim");
+                more.name = "drops-more";
+                CodeTip(more, new GlossaryEntry { Id = "drops", Term = "Also drops", Text = string.Join(", ", rest) + "." });
+            }
         }
     }
 }
