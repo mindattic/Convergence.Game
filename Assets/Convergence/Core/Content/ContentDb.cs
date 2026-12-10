@@ -118,6 +118,8 @@ namespace Convergence.Core.Content
         }
         public FactionDef FactionOf(string classId) => classId == null ? null : Factions.Find(f => f.Heroes.Exists(h => string.Equals(h, classId, StringComparison.OrdinalIgnoreCase)));
         public readonly Dictionary<string, CaravanUpgradeDef> Caravan = new Dictionary<string, CaravanUpgradeDef>(StringComparer.OrdinalIgnoreCase);
+        /// <summary>GG-T2678: settlements.json (§34.5), by id.</summary>
+        public readonly Dictionary<string, SettlementDef> Settlements = new Dictionary<string, SettlementDef>(StringComparer.OrdinalIgnoreCase);
         public readonly Dictionary<string, SkillTreeDef> SkillTrees = new Dictionary<string, SkillTreeDef>(StringComparer.OrdinalIgnoreCase);
         /// <summary>dialogues.json in file order (§27.1, GG-T117) — the first matching beat wins, so order matters.</summary>
         public readonly List<DialogueDef> DialogueOrder = new List<DialogueDef>();

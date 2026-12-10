@@ -49,6 +49,8 @@ namespace Convergence.Core.Content
                         case EntryKind.Crawl:
                             if (!CrawlResolves(db, e.Id)) p.Add($"{w}: unknown crawl (a chapter id, or region/<themeId> of a theme with HasCrawl)");
                             break;
+                        case EntryKind.Settlement: // GG-T2678: SettlementValidator checks the id and the region
+                            break;
                         default:
                             p.Add($"{w}: no {e.Kind} content exists yet");
                             break;
@@ -61,7 +63,7 @@ namespace Convergence.Core.Content
             }
         }
 
-        private static bool CrawlResolves(ContentDb db, string id)
+        internal static bool CrawlResolves(ContentDb db, string id)
         {
             const string region = "region/";
             if (id.StartsWith(region, StringComparison.OrdinalIgnoreCase))

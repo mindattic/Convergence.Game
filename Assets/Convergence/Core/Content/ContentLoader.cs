@@ -90,6 +90,7 @@ namespace Convergence.Core.Content
             db.World = ReadOne<WorldDef>(readText, "world"); // GG-T1667: optional; null skips its checks
             BattleLibrary.Load(db, readText); // GG-T1709
             AddAll(db.Caravan, ReadList<CaravanUpgradeDef>(readText, "caravan"), x => x.Id);
+            AddAll(db.Settlements, ReadList<SettlementDef>(readText, "settlements"), x => x.Id); // GG-T2678
             AddAll(db.Pickups, ReadList<PickupDef>(readText, "pickups"), x => x.Id);
             AddAll(db.SkillTrees, ReadList<SkillTreeDef>(readText, "skilltrees"), x => x.Id);
             var dialogues = ReadList<DialogueDef>(readText, "dialogues");
@@ -290,6 +291,7 @@ namespace Convergence.Core.Content
             CodexValidator.Validate(db, p); // GG-T936
             OrderValidator.Validate(db, p); // GG-T1465
             DuoValidator.Validate(db, p); // GG-T1310
+            SettlementValidator.Validate(db, p); // GG-T2678
             p.AddRange(db.TextProblems); // GG-T355: every key resolves, no story text in gameplay JSON, right-answer tags
             return p;
         }

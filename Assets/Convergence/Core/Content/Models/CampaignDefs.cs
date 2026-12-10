@@ -50,7 +50,7 @@ namespace Convergence.Core.Content
     }
 
     /// <summary>What a region stage-list entry is (§34.2.2, GG-T2606).</summary>
-    public enum EntryKind { Stage, Dialogue, Crawl, Cutscene }
+    public enum EntryKind { Stage, Dialogue, Crawl, Cutscene, Settlement }
 
     /// <summary>One entry of a region's stage list (§34.2, GG-T2606), in <see cref="ThemeDef.Entries"/>.</summary>
     public sealed class EntryDef
@@ -59,7 +59,7 @@ namespace Convergence.Core.Content
         public EntryKind Kind;
         /// <summary>Stage: a stage id. Dialogue: a dialogue id. Crawl: a chapter crawl's id (<c>ch01</c>) or
         /// <c>region/&lt;themeId&gt;</c> for a region's entry crawl (<see cref="ThemeDef.HasCrawl"/>). Cutscene: no content
-        /// type yet. A new campaign stage's id is <c>&lt;regionId&gt;-sNN</c> (<see cref="ThemeDef.NewStageId"/>), never the
+        /// type yet. Settlement: a settlements.json id (GG-T2678). A new campaign stage's id is <c>&lt;regionId&gt;-sNN</c> (<see cref="ThemeDef.NewStageId"/>), never the
         /// older <c>greenvalley-04</c> style, so the two can't collide.</summary>
         public string Id;
         /// <summary>The entry button's label; null shows the target's own name (stage Name, dialogue Title, crawl Title).</summary>
