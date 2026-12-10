@@ -49,8 +49,10 @@ namespace Convergence.Core.Content
         public ItemRarity? Rarity;
     }
 
-    /// <summary>What a region stage-list entry is (§34.2.2, GG-T2606).</summary>
-    public enum EntryKind { Stage, Dialogue, Crawl, Cutscene, Settlement }
+    /// <summary>What a region stage-list entry is (§34.2.2, GG-T2606). GG-T2675 (§34.4): a Camp entry is never listed in
+    /// campaign.json; it is a camp the player placed (SaveData.Camps), merged into the region's view by Meta's
+    /// Checkpoints.Entries, its Id the EntryKey of the entry it follows ("" = the region's start).</summary>
+    public enum EntryKind { Stage, Dialogue, Crawl, Cutscene, Settlement, Camp }
 
     /// <summary>One entry of a region's stage list (§34.2, GG-T2606), in <see cref="ThemeDef.Entries"/>.</summary>
     public sealed class EntryDef

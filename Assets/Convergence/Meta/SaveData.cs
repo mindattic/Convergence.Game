@@ -22,6 +22,14 @@ namespace Convergence.Meta
         public int Coins;
     }
 
+    /// <summary>GG-T2675 (§34.4): a camp placed on a region's list (<see cref="SaveData.Camps"/>).</summary>
+    public sealed class PlacedCamp
+    {
+        public string Region;
+        /// <summary>The <see cref="Progression.EntryKey"/> of the entry the camp follows; "" = the region's start.</summary>
+        public string After = "";
+    }
+
     public sealed class SaveData
     {
         public const int CurrentVersion = 36;
@@ -59,6 +67,13 @@ namespace Convergence.Meta
         /// <see cref="ClearedStages"/> and <see cref="SeenEntries"/>. A region with no value reads its frontier from what it ever
         /// cleared. Save v34: an older save keeps its place (<see cref="SaveMigrations.PlaceOnEntries"/>).</summary>
         public Dictionary<string, string> RegionReach = new Dictionary<string, string>();
+        /// <summary>GG-T2675 (§34.4): camps placed, each a region and the <see cref="Progression.EntryKey"/> of the entry it
+        /// follows; <see cref="Checkpoints.Entries"/> merges them into the region's list as Camping entries. Kept through
+        /// resets. An older save simply has none.</summary>
+        public List<PlacedCamp> Camps = new List<PlacedCamp>();
+        /// <summary>GG-T2675 (§34.4): per region, the <see cref="Progression.EntryKey"/> of the camp or settlement last rested
+        /// at, the checkpoint a wipe falls back to. A region with none falls back to its start. An older save simply has none.</summary>
+        public Dictionary<string, string> RegionCheckpoint = new Dictionary<string, string>();
 
         public List<HeroSave> Roster = new List<HeroSave>();
         public List<string> Party = new List<string>();

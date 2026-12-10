@@ -1,0 +1,102 @@
+using System.Collections.Generic;
+using System.Linq;
+using Convergence.Core.Content;
+using Convergence.Meta;
+using NUnit.Framework;
+
+namespace Convergence.Tests
+{
+    /// <summary>GG-T2675 (§34.4): camps and settlements are checkpoints (Meta/Checkpoints.cs).</summary>
+    public class CheckpointTests
+    {
+        // s1..s5 (0-4), the settlement (5), s6..s8 (6-8).
+        private static ContentDb Db()
+        {
+            var db = new ContentDb();
+            var t = new ThemeDef { Id = "t1", Name = "T1" };
+            for (int i = 1; i <= 5; i++) t.Entries.Add(new EntryDef { Kind = EntryKind.Stage, Id = "s" + i });
+            t.Entries.Add(new EntryDef { Kind = EntryKind.Settlement, Id = "town" });
+            for (int i = 6; i <= 8; i++) t.Entries.Add(new EntryDef { Kind = EntryKind.Stage, Id = "s" + i });
+            db.Campaign.Themes.Add(t);
+            return db;
+        }
+
+        private static SaveData Save()
+        {
+            var s = new SaveData { Gold = 120, Recruits = 2, CampKitCount = 2 };
+            s.Roster.Add(new HeroSave { ClassId = "knight", TotalXp = 900, Hp = 7 });
+            s.Roster.Add(new HeroSave { ClassId = "cleric", TotalXp = 400, Hp = 3 });
+            s.Party.AddRange(new[] { "knight", "cleric" });
+            s.Inventory["ore"] = 4;
+            s.Quests.Active["lost_cart"] = 1;
+            return s;
+        }
+
+        private static void Pass(ContentDb c, SaveData s, ThemeDef r, int through)
+        {
+            for (int i = 0; i <= through; i++)
+                if (r.Entries[i].Kind == EntryKind.Stage) { s.ClearedStages.Add(r.Entries[i].Id); Progression.ClearStage(c, s, r.Entries[i].Id); }
+                else Progression.MarkSeen(c, s, r.Id, i);
+        }
+
+        [Test]
+        public void Resting_at_the_settlement_after_three_more_opens_only_the_first_of_them()
+        {
+            var c = Db(); var s = Save(); var r = c.Campaign.Themes[0];
+            Pass(c, s, r, 8);
+            Assert.That(Checkpoints.Rest(c, s, r.Id, r.Entries[5]).Ok, Is.True);
+            Assert.That(Progression.IsStageEntryOpen(c, s, r, 6), Is.True, "the first of the 3 opens");
+            Assert.That(Progression.IsStageEntryOpen(c, s, r, 7), Is.False);
+            Assert.That(Progression.IsStageEntryOpen(c, s, r, 8), Is.False);
+            Assert.That(s.RegionCheckpoint[r.Id], Is.EqualTo("Settlement:town"));
+            Assert.That(s.Roster.All(h => h.Hp == 0), "every hero at max HP");
+        }
+
+        [Test]
+        public void A_reset_keeps_everything_but_the_unlocks_past_it()
+        {
+            var c = Db(); var s = Save(); var r = c.Campaign.Themes[0];
+            Pass(c, s, r, 8);
+            Checkpoints.Rest(c, s, r.Id, r.Entries[5]);
+            Checkpoints.Wipe(c, s, r.Id);
+            Assert.That(s.Gold, Is.EqualTo(120));
+            Assert.That(s.Recruits, Is.EqualTo(2));
+            Assert.That(s.Roster.Select(h => h.TotalXp), Is.EqualTo(new[] { 900, 400 }));
+            Assert.That(s.Party, Is.EqualTo(new[] { "knight", "cleric" }));
+            Assert.That(s.Count("ore"), Is.EqualTo(4));
+            Assert.That(s.Quests.Active["lost_cart"], Is.EqualTo(1));
+            Assert.That(s.ClearedStages, Does.Contain("s8"), "ever-cleared is kept");
+            Assert.That(Progression.IsStageEntryOpen(c, s, r, 6), Is.True);
+            Assert.That(Progression.IsStageEntryOpen(c, s, r, 7), Is.False);
+        }
+
+        [Test]
+        public void A_camp_placed_just_before_the_settlement_is_listed_and_rests()
+        {
+            var c = Db(); var s = Save(); var r = c.Campaign.Themes[0];
+            Pass(c, s, r, 4);
+            Assert.That(Checkpoints.StandingOn(c, s, r), Is.EqualTo(4));
+            var made = Checkpoints.MakeCamp(c, s, r.Id, 4);
+            Assert.That(made.Ok, Is.True, made.Message);
+            Assert.That(s.CampKitCount, Is.EqualTo(1), "placing a camp spends a kit");
+            var view = Checkpoints.Entries(c, s, r);
+            Assert.That(view[5].Kind, Is.EqualTo(EntryKind.Camp));
+            Assert.That(view[6].Kind, Is.EqualTo(EntryKind.Settlement));
+            Assert.That(Checkpoints.MakeCamp(c, s, r.Id, 4).Ok, Is.True);
+            Assert.That(s.CampKitCount, Is.EqualTo(1), "resting again at a placed camp is free");
+            Assert.That(Checkpoints.Arrive(c, s, r.Id, 5).Ok, Is.True);
+            Assert.That(s.RegionCheckpoint[r.Id], Is.EqualTo("Settlement:town"), "the settlement is the new checkpoint");
+        }
+
+        [Test]
+        public void Before_any_camp_a_wipe_falls_back_to_the_region_start()
+        {
+            var c = Db(); var s = Save(); var r = c.Campaign.Themes[0];
+            Pass(c, s, r, 3);
+            Checkpoints.Wipe(c, s, r.Id);
+            Assert.That(Progression.IsStageEntryOpen(c, s, r, 0), Is.True);
+            Assert.That(Progression.IsStageEntryOpen(c, s, r, 1), Is.False);
+            Assert.That(s.Roster.All(h => h.Hp == 0));
+        }
+    }
+}

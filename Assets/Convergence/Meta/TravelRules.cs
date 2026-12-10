@@ -34,6 +34,17 @@ namespace Convergence.Meta
             s.CarriedMana = 0;
         }
 
+        /// <summary>GG-T2675 (§34.4): makes camp on a region's list after content entry <paramref name="entry"/> (the one the
+        /// party stands on; -1 = the region's start): off the road, and a Camping entry placed there
+        /// (<see cref="Checkpoints.Place"/>) unless one already is. Returns whether a new camp was placed. The kit and the
+        /// rest are <see cref="Checkpoints.MakeCamp"/>'s.</summary>
+        public static bool MakeCamp(ContentDb c, SaveData s, string regionId, int entry)
+        {
+            if (s == null) return false;
+            MakeCamp(s);
+            return Checkpoints.Place(c, s, regionId, entry);
+        }
+
         /// <summary>Points of mana the next battle starts with: the party pool the last win on the road ended with (§3.1.0);
         /// none at camp.</summary>
         public static int StartMana(SaveData s) => OnTheRoad(s) ? Math.Max(0, s.CarriedMana) : 0;
