@@ -72,5 +72,34 @@ namespace Convergence.Tests
             Assert.That(RoadBattles.Springs("r", dot, 3, true, rightAfterWipe: true), Is.False);
             Assert.That(RoadBattles.FamilyOf("wolf03"), Is.EqualTo("wolf"));
         }
+
+        [Test]
+        public void A_fight_under_way_and_a_wipe_survive_a_save_round_trip()
+        {
+            var s = new SaveData();
+            var st = RegionRoad.State(s, "r");
+            st.AfterWipe = true;
+            RoadBattles.Begin(s, new RoadBattle { RegionId = "r", DotId = "r~3", FirstVisit = true, AfterWipe = true });
+            var back = SaveFiles.Deserialize(SaveFiles.Serialize(s));
+            var b = back.Roads["r"];
+            Assert.That(b.AfterWipe, Is.True);
+            Assert.That(b.Fight, Is.Not.Null);
+            Assert.That(b.Fight.DotId, Is.EqualTo("r~3"));
+            Assert.That(b.Fight.SetPiece, Is.False);
+            Assert.That(b.Fight.FirstVisit && b.Fight.AfterWipe, Is.True);
+
+            RoadBattles.End(back, new RoadBattle { RegionId = "r" });
+            Assert.That(SaveFiles.Deserialize(SaveFiles.Serialize(back)).Roads["r"].Fight, Is.Null);
+        }
+
+        [Test]
+        public void Resume_with_no_fight_or_content_gone_is_null_and_clears_the_record()
+        {
+            var s = new SaveData();
+            Assert.That(RoadBattles.Resume(new ContentDb(), s, "r"), Is.Null);
+            RoadBattles.Begin(s, new RoadBattle { RegionId = "r", DotId = "gone", SetPiece = true });
+            Assert.That(RoadBattles.Resume(new ContentDb(), s, "r"), Is.Null);
+            Assert.That(RegionRoad.State(s, "r").Fight, Is.Null);
+        }
     }
 }

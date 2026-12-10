@@ -101,6 +101,7 @@ namespace Convergence.App
 
             var model = RegionRoad.Build(C, S, region.Id);
             var st = RegionRoad.State(S, region.Id);
+            if (st.Fight != null && pending == null) body.schedule.Execute(ResumeFight); // GG-T2846
             int progress = PartyProgress(model, region);
             int atPos = model.PositionIndex(st.At);
             var byKey = stops = new Dictionary<string, VisualElement>(System.StringComparer.OrdinalIgnoreCase);

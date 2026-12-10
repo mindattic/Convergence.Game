@@ -27,8 +27,6 @@ namespace Convergence.App
         private static string arrivalNote;
         /// <summary>The last settled fight (stage id and where its results go), so a results rebuild settles only once.</summary>
         private static (string stage, System.Func<GameScreen> home) settled;
-        /// <summary>Regions whose last road fight wiped the party: the next arrival there passes rightAfterWipe.</summary>
-        private static readonly HashSet<string> wiped = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
 
         private VisualElement dotSheet;
 
@@ -56,8 +54,9 @@ namespace Convergence.App
             {
                 RoadBattles.Retreat(c, s, b); // unregisters the stage
                 Checkpoints.Wipe(c, s, b.RegionId);
-                wiped.Add(b.RegionId);
+                RegionRoad.State(s, b.RegionId).AfterWipe = true; // GG-T2846: saved, not static
             }
+            RoadBattles.End(s, b);
             app.Persist();
             arrivalNote = lines.Count > 0 ? string.Join("\n", lines) : null;
             string rid = b.RegionId, focus = RegionRoad.State(s, rid).At;
@@ -266,10 +265,12 @@ namespace Convergence.App
             if (!string.IsNullOrEmpty(moved.Message)) notes.Add(moved.Message);
             if (d == null) return new Arrival();
             var pay = RoadStops.Reach(C, S, rid, d.Id);
-            bool afterWipe = wiped.Remove(rid);
+            bool afterWipe = st.AfterWipe; // GG-T2846: kept on the save so a restart still remembers the wipe
+            st.AfterWipe = false;
             RoadBattle battle = d.Kind == RoadDotKind.SetPiece
                 ? (st.Won.Contains(d.Id) ? null : RoadBattles.SetPiece(C, S, rid, d.Id))
                 : RoadBattles.Encounter(C, S, rid, d.Id, firstVisit, afterWipe);
+            if (battle != null) { battle.FirstVisit = firstVisit; battle.AfterWipe = afterWipe; }
             if (pay != null && (end || !(pay.Taken || pay.Regrowing)) && PayoutText(pay) is string note && note.Length > 0) notes.Add(note);
             return new Arrival
             {
@@ -384,6 +385,18 @@ namespace Convergence.App
             scroll.scrollOffset = new Vector2(scroll.scrollOffset.x, Mathf.Clamp(y - view / 2f, 0f, Mathf.Max(0f, range)));
         }
 
+        /// <summary>GG-T2846: the app was closed mid-fight (the save holds a fight, nothing is pending in memory): rebuilds it
+        /// and launches it again (the Stamina was spent when it first launched, so no gate).</summary>
+        private void ResumeFight()
+        {
+            if (pending != null || Region == null || TestMode.Active) return;
+            var b = RoadBattles.Resume(C, S, Region.Id);
+            if (b?.Stage == null) { App.Persist(); return; }
+            pending = b;
+            settled = default;
+            App.Router.Push(new BattleScreen(b.Stage.Id));
+        }
+
         /// <summary>Launches road fight <paramref name="battle"/> over the road (Stamina-gated as library battles are).</summary>
         private static void Fight(RoadBattle battle)
         {
@@ -394,6 +407,7 @@ namespace Convergence.App
             TravelRules.SetOut(app.Save);
             pending = battle;
             settled = default;
+            RoadBattles.Begin(app.Save, battle); // GG-T2846: a restart mid-fight resumes it
             app.Persist();
             app.Router.Push(new BattleScreen(battle.Stage.Id));
         }

@@ -23,6 +23,8 @@ namespace Convergence.Meta
         public List<ItemCount> Materials = new List<ItemCount>();
         /// <summary>Where a retreat steps the party back to on the road ("" = the region's start).</summary>
         public string RetreatTo = "";
+        /// <summary>GG-T2846: the arrival inputs that sprang it (saved with the fight so a reload rebuilds it).</summary>
+        public bool FirstVisit, AfterWipe;
     }
 
     /// <summary>
@@ -189,6 +191,33 @@ namespace Convergence.Meta
             c == null || region == null || dot == null ? null
                 : Pick(c.Battles, region.Id, SetPieceKinds, 0, 0, RegionFamilies(c, region), dot.EncounterBias, c.TryClass,
                     RoadStops.Roll(region.Id, dot.Id, "setpiece"));
+
+        /// <summary>GG-T2846: records <paramref name="b"/> as the road's fight under way (<see cref="RoadSave.Fight"/>).</summary>
+        public static void Begin(SaveData s, RoadBattle b)
+        {
+            if (s == null || b == null) return;
+            RegionRoad.State(s, b.RegionId).Fight = new RoadFightSave { DotId = b.DotId, SetPiece = b.SetPiece, FirstVisit = b.FirstVisit, AfterWipe = b.AfterWipe };
+        }
+
+        /// <summary>GG-T2846: the fight under way on <paramref name="regionId"/>'s road, rebuilt from the save (null, and the
+        /// record cleared, when there is none or the content no longer yields it). Its stage is registered again.</summary>
+        public static RoadBattle Resume(ContentDb c, SaveData s, string regionId)
+        {
+            if (s == null || regionId == null || !s.Roads.TryGetValue(regionId, out var st) || st?.Fight == null) return null;
+            var f = st.Fight;
+            var b = f.SetPiece ? SetPiece(c, s, regionId, f.DotId) : Encounter(c, s, regionId, f.DotId, f.FirstVisit, f.AfterWipe);
+            if (b == null) { st.Fight = null; return null; }
+            b.FirstVisit = f.FirstVisit;
+            b.AfterWipe = f.AfterWipe;
+            return b;
+        }
+
+        /// <summary>GG-T2846: the fight is settled: clears <see cref="RoadSave.Fight"/> (a wipe also sets
+        /// <see cref="RoadSave.AfterWipe"/>, see <see cref="Checkpoints.Wipe"/>'s caller).</summary>
+        public static void End(SaveData s, RoadBattle b)
+        {
+            if (s != null && b != null) RegionRoad.State(s, b.RegionId).Fight = null;
+        }
 
         /// <summary>Commit hook for a won road fight: pays its biome materials; a set piece is also won on the road and becomes
         /// its checkpoint (<see cref="Checkpoints.WinSetPiece"/>, no heal). Returns the materials paid.</summary>

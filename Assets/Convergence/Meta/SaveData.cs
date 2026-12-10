@@ -30,6 +30,16 @@ namespace Convergence.Meta
         public string After = "";
     }
 
+    /// <summary>GG-T2846: a road fight launched but not yet settled, kept on <see cref="RoadSave.Fight"/> so closing the app
+    /// mid-fight loses nothing: on load <see cref="RoadBattles.Resume"/> rebuilds the same battle (its rolls are deterministic).</summary>
+    public sealed class RoadFightSave
+    {
+        public string DotId = "";
+        public bool SetPiece;
+        /// <summary>The arrival that sprang it was the dot's first visit / right after a wipe (an encounter's inputs).</summary>
+        public bool FirstVisit, AfterWipe;
+    }
+
     /// <summary>GG-T2817 (§34.4): the party's place on one region's road (<see cref="RegionRoad"/>), beside
     /// <see cref="SaveData.RegionReach"/> (which the entry screens still read). Ids are <see cref="RegionRoad"/> position ids: a
     /// major's <see cref="RoadMajor.Key"/> or a dot's <see cref="RoadDot.Id"/>; "" is the region's start.</summary>
@@ -54,6 +64,10 @@ namespace Convergence.Meta
         public int Steps;
         /// <summary>GG-T2818: each Gather or Grind dot's <see cref="Steps"/> when it last paid.</summary>
         public Dictionary<string, int> Harvested = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        /// <summary>GG-T2846: the last road fight on this road wiped the party: the next arrival passes rightAfterWipe.</summary>
+        public bool AfterWipe;
+        /// <summary>GG-T2846: the road fight under way (null = none); resumed or settled on load.</summary>
+        public RoadFightSave Fight;
     }
 
     /// <summary>GG-T2621: one request's progress (<see cref="SaveData.Requests"/>).</summary>
