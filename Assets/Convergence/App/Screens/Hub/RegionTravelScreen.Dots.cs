@@ -1,7 +1,9 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Convergence.Core.Content;
 using Convergence.Meta;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Convergence.App
@@ -74,13 +76,30 @@ namespace Convergence.App
             arrivalNote = null;
         }
 
-        /// <summary>The party may step from where it stands onto <paramref name="to"/> (as <see cref="RegionRoad.Move"/> checks).</summary>
-        private bool CanStep(RegionRoad road, ThemeDef region, string to)
+        /// <summary>GG-T2822: the stops from where the party stands to <paramref name="to"/> (a dot id or major key), in walking
+        /// order and ending on it, each step legal in turn by <see cref="RegionRoad.CanMove"/> (as <see cref="RegionRoad.Move"/>
+        /// checks): a walk never passes an unwon set piece, an unplayed blocking story dot or an unpassed battle. Null when the
+        /// party already stands there or can't reach it.</summary>
+        private List<string> WalkPath(RegionRoad road, ThemeDef region, string to)
         {
             var st = RegionRoad.State(S, region.Id);
             string from = road.PositionIndex(st.At) == -2 ? "" : st.At;
-            return road.CanMove(from, to, id => st.Won.Contains(id),
-                key => road.Major(key) is RoadMajor m && Progression.IsPassed(C, S, region, Checkpoints.Anchor(region, m.Entry)));
+            int f = road.PositionIndex(from), t = road.PositionIndex(to);
+            if (t < 0 || t == f) return null;
+            var positions = road.Positions();
+            int dir = t > f ? 1 : -1;
+            var path = new List<string>();
+            string prev = from;
+            for (int i = f + dir; ; i += dir)
+            {
+                string next = i < 0 ? "" : positions[i];
+                if (!road.CanMove(prev, next, id => st.Won.Contains(id),
+                        key => road.Major(key) is RoadMajor m && Progression.IsPassed(C, S, region, Checkpoints.Anchor(region, m.Entry))))
+                    return null;
+                path.Add(next);
+                if (i == t) return path;
+                prev = next;
+            }
         }
 
         private void CloseDotSheet()
@@ -124,11 +143,11 @@ namespace Convergence.App
                 Ui.Caption("Already taken.", sh, "dim");
 
             var foot = Ui.El("kit-footer", sh);
-            if (!here && CanStep(road, region, d.Id))
+            if (!here && WalkPath(road, region, d.Id) != null)
             {
-                var go = RowIcon.IconButton("Travel here", RowKind.Enter, () => { CloseDotSheet(); Travel(d); }, "btn--primary", foot);
+                var go = RowIcon.IconButton("Travel here", RowKind.Enter, () => { CloseDotSheet(); Walk(d.Id); }, "btn--primary", foot);
                 go.name = "travel-dot-go";
-                Ui.TapTip(go, Term("Travel here", "Walk to this spot. Whatever is here pays out, and a fight may spring on the way."), true);
+                Ui.TapTip(go, Term("Travel here", "Walk to this spot, stop by stop. Each spot on the way pays out, and a fight may spring at any of them. Tap the screen to skip the walk."), true);
             }
             if (revealed && d.Kind == RoadDotKind.Story && d.Entry != null)
             {
@@ -171,39 +190,198 @@ namespace Convergence.App
             }
         }
 
-        /// <summary>Walks the party onto dot <paramref name="d"/> and runs what the arrival brings (see the class summary).</summary>
-        private void Travel(RoadDot d)
+        /// <summary>What arriving at one stop of a walk brought. <see cref="Halt"/> ends the walk there.</summary>
+        private sealed class Arrival
+        {
+            public bool Failed, Story;
+            public RoadBattle Battle;
+            public DialogueDef Meeting;
+            public bool Halt => Failed || Story || Battle != null || Meeting != null;
+        }
+
+        /// <summary>GG-T2822: seconds the marker takes from one stop to the next (short: play-anywhere).</summary>
+        private const float StrideSeconds = 0.35f;
+
+        /// <summary>A walk is under way: the sheets and Back wait for it.</summary>
+        private bool walking;
+        /// <summary>The player tapped (or pressed Back) during the walk: the rest of it runs without the animation.</summary>
+        private bool skipWalk;
+
+        /// <summary>GG-T2822: walks the party to <paramref name="to"/> (a dot id or major key) stop by stop along
+        /// <see cref="WalkPath"/>: the marker slides from stop to stop while the road (and its plates) scroll to keep it
+        /// centred, and every stop on the way is arrived at in full (<see cref="ArriveAt"/>: the move, its payout, its
+        /// encounter roll). A fight, a meeting or an unplayed story beat stops the walk on that spot. A tap anywhere skips the
+        /// animation (the stops still roll); Reduce Motion (and the harness) walks it at once.</summary>
+        private void Walk(string to)
         {
             var region = Region;
-            if (region == null) return;
+            if (region == null || walking) return;
+            var path = WalkPath(RegionRoad.Build(C, S, region.Id), region, to);
+            if (path == null) { App.Toast("The road is closed that way"); App.Audio.Sfx("ui.error"); return; }
+            bool animate = !App.Settings.ReduceMotion && !Tween.Instant && !TestMode.Active && scroll?.panel != null && stops != null;
+            // With nothing to animate the routine never yields, so it runs through here and now.
+            App.StartCoroutine(WalkRoutine(region, path, animate));
+        }
+
+        private IEnumerator WalkRoutine(ThemeDef region, List<string> path, bool animate)
+        {
+            walking = true;
+            skipWalk = false;
+            string at = RegionRoad.State(S, region.Id).At ?? "";
+            VisualElement veil = null, walker = null;
+            if (animate)
+            {
+                veil = WalkVeil();
+                walker = Walker(at);
+            }
+            var notes = new List<string>();
+            Arrival last = null;
+            for (int i = 0; i < path.Count; i++)
+            {
+                string next = path[i];
+                if (walker != null && !skipWalk) yield return Stride(walker, at, next);
+                last = ArriveAt(region, next, notes, i == path.Count - 1);
+                if (last.Failed) break;
+                at = next;
+                if (last.Halt) break;
+            }
+            veil?.RemoveFromHierarchy();
+            walker?.RemoveFromHierarchy();
+            walking = false;
+            EndWalk(region, at, last, notes);
+        }
+
+        /// <summary>Arrives at stop <paramref name="id"/> as a single step always did (GG-T2821): note the first visit,
+        /// <see cref="RegionRoad.Move"/> (a settlement past the checkpoint arrives on its own), then on a dot
+        /// <see cref="RoadStops.Reach"/> and <see cref="RoadBattles.SetPiece"/> or <see cref="RoadBattles.Encounter"/>. Lines
+        /// worth showing go on <paramref name="notes"/>; a spot already picked clean says so only at the walk's end.</summary>
+        private Arrival ArriveAt(ThemeDef region, string id, List<string> notes, bool end)
+        {
             string rid = region.Id;
             var st = RegionRoad.State(S, rid);
-            bool firstVisit = !st.Visited.Contains(d.Id);
-            var moved = RegionRoad.Move(C, S, rid, d.Id);
-            if (!moved.Ok) { App.Toast(moved.Message ?? "The road is closed that way"); App.Audio.Sfx("ui.error"); return; }
+            var d = RegionRoad.Build(C, S, rid).Dot(id);
+            bool firstVisit = d != null && !st.Visited.Contains(d.Id);
+            var moved = RegionRoad.Move(C, S, rid, id);
+            if (!moved.Ok) { App.Toast(moved.Message ?? "The road is closed that way"); App.Audio.Sfx("ui.error"); return new Arrival { Failed = true }; }
+            if (!string.IsNullOrEmpty(moved.Message)) notes.Add(moved.Message);
+            if (d == null) return new Arrival();
             var pay = RoadStops.Reach(C, S, rid, d.Id);
             bool afterWipe = wiped.Remove(rid);
             RoadBattle battle = d.Kind == RoadDotKind.SetPiece
                 ? (st.Won.Contains(d.Id) ? null : RoadBattles.SetPiece(C, S, rid, d.Id))
                 : RoadBattles.Encounter(C, S, rid, d.Id, firstVisit, afterWipe);
+            if (pay != null && (end || !(pay.Taken || pay.Regrowing)) && PayoutText(pay) is string note && note.Length > 0) notes.Add(note);
+            return new Arrival
+            {
+                Battle = battle,
+                Meeting = battle == null ? pay?.Meeting : null,
+                Story = battle == null && pay?.Meeting == null && d.Kind == RoadDotKind.Story && d.Entry != null
+                    && !Progression.IsSeen(S, d.Entry) && region.Entries.IndexOf(d.Entry) >= 0,
+            };
+        }
+
+        /// <summary>The walk is over at <paramref name="at"/>: the road redrawn there, then what stopped it (a fight, a
+        /// meeting, a story beat), the walk's finds toasted (held over a fight, as before).</summary>
+        private void EndWalk(ThemeDef region, string at, Arrival last, List<string> notes)
+        {
+            string rid = region.Id;
             App.Persist();
-            string note = PayoutText(pay);
-            App.Router.Replace(new RegionTravelScreen(rid, d.Id));
-            if (battle != null)
+            string note = notes.Count > 0 ? string.Join("\n", notes) : null;
+            App.Router.Replace(new RegionTravelScreen(rid, string.IsNullOrEmpty(at) ? null : at));
+            if (last?.Battle != null)
             {
                 pendingNote = note;
-                if (!battle.SetPiece) App.Toast("Ambush!");
-                Fight(battle);
+                if (!last.Battle.SetPiece) App.Toast("Ambush!");
+                Fight(last.Battle);
                 return;
             }
             if (!string.IsNullOrEmpty(note)) App.Toast(note);
-            if (pay.Meeting != null) { App.Router.Replace(StoryBeats.Play(pay.Meeting, () => new RegionTravelScreen(rid, d.Id), rid)); return; }
-            if (d.Kind == RoadDotKind.Story && d.Entry != null && !Progression.IsSeen(S, d.Entry))
+            if (last?.Meeting != null) { App.Router.Replace(StoryBeats.Play(last.Meeting, () => new RegionTravelScreen(rid, at), rid)); return; }
+            if (last != null && last.Story && RegionRoad.Build(C, S, rid).Dot(at) is RoadDot d)
             {
                 int index = region.Entries.IndexOf(d.Entry);
                 var play = index < 0 ? null : RegionScreen.BeatPlay(C, region, index, false, screen => App.Router.Replace(screen), () => new RegionTravelScreen(rid, d.Id));
                 play?.Invoke();
             }
+        }
+
+        /// <summary>A clear cover over the whole page while the party walks: a tap on it skips the rest of the animation, and
+        /// nothing under it (sheets, tabs, the header) can be pressed mid-walk.</summary>
+        private VisualElement WalkVeil()
+        {
+            var veil = new VisualElement { name = "travel-walk-veil", pickingMode = PickingMode.Position };
+            veil.style.position = Position.Absolute;
+            veil.style.left = veil.style.top = veil.style.right = veil.style.bottom = 0;
+            veil.RegisterCallback<PointerDownEvent>(e => { skipWalk = true; e.StopPropagation(); });
+            scroll.panel.visualTree.Add(veil);
+            return veil;
+        }
+
+        /// <summary>The party's marker for the walk, a pin over a dot-sized spot laid over the road at <paramref name="at"/>;
+        /// the pin drawn on the party's dot hides while it walks.</summary>
+        private VisualElement Walker(string at)
+        {
+            var root = scroll.contentContainer;
+            foreach (var p in root.Query(className: "travel-dot__pin").ToList()) p.style.visibility = Visibility.Hidden;
+            float size = Kit.Row / 2f;
+            var walker = new VisualElement { name = "travel-walker", pickingMode = PickingMode.Ignore, usageHints = UsageHints.DynamicTransform };
+            walker.style.position = Position.Absolute;
+            walker.style.width = walker.style.height = size;
+            walker.style.left = walker.style.top = 0;
+            var pin = Ui.El("travel-dot__pin", walker);
+            pin.pickingMode = PickingMode.Ignore;
+            root.Add(walker);
+            if (Spot(at) is Vector2 p0) Place(walker, p0);
+            return walker;
+        }
+
+        /// <summary>Where stop <paramref name="id"/> is drawn, in the road's content space (its centre); the start ("") is
+        /// the road's top. Null when it isn't drawn.</summary>
+        private Vector2? Spot(string id)
+        {
+            var root = scroll.contentContainer;
+            if (string.IsNullOrEmpty(id)) return new Vector2(root.layout.width / 2f, 0f);
+            if (stops == null || !stops.TryGetValue(id, out var el) || el?.panel == null) return null;
+            var c = el.worldBound.center - root.worldBound.position;
+            return float.IsNaN(c.x) || float.IsNaN(c.y) ? (Vector2?)null : c;
+        }
+
+        private static void Place(VisualElement walker, Vector2 p)
+        {
+            float half = walker.resolvedStyle.width / 2f;
+            if (float.IsNaN(half)) half = Kit.Row / 4f;
+            walker.style.translate = new Translate(p.x - half, p.y - half);
+        }
+
+        /// <summary>Slides the marker from stop <paramref name="from"/> to <paramref name="to"/> in <see cref="StrideSeconds"/>,
+        /// scrolling the road to keep it centred (the road plates follow the scroll, so the land goes by); a tap ends the
+        /// slide at once.</summary>
+        private IEnumerator Stride(VisualElement walker, string from, string to)
+        {
+            var b = Spot(to);
+            if (b == null) yield break;
+            var a = Spot(from) ?? b.Value;
+            float t = 0f;
+            while (true)
+            {
+                float k = skipWalk ? 1f : Mathf.Clamp01(t / StrideSeconds);
+                var p = Vector2.Lerp(a, b.Value, Tween.EaseInOut(k));
+                Place(walker, p);
+                CentreOn(p.y);
+                if (k >= 1f) yield break;
+                IdleFrameRate.Stir();
+                yield return null;
+                t += Tween.Dt;
+            }
+        }
+
+        /// <summary>Scrolls the road so content height <paramref name="y"/> sits mid-screen (clamped to the road's range).</summary>
+        private void CentreOn(float y)
+        {
+            float view = scroll.contentViewport.layout.height;
+            float range = scroll.contentContainer.layout.height - view;
+            if (float.IsNaN(view) || float.IsNaN(range)) return;
+            scroll.scrollOffset = new Vector2(scroll.scrollOffset.x, Mathf.Clamp(y - view / 2f, 0f, Mathf.Max(0f, range)));
         }
 
         /// <summary>Launches road fight <paramref name="battle"/> over the road (Stamina-gated as library battles are).</summary>

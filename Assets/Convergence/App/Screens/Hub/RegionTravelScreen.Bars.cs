@@ -70,9 +70,9 @@ namespace Convergence.App
             if (m.Camp != null) Ui.TapTip(Line("A camp is made here.", sh), Term("Camp", "Your camp on this road: rest here for free, and a wipe brings you back here."));
 
             var foot = Ui.El("kit-footer", sh);
-            if (!here && CanStep(road, region, key))
+            if (!here && WalkPath(road, region, key) != null)
             {
-                var go = RowIcon.IconButton("Travel here", RowKind.Enter, () => { CloseBarSheet(); TravelToMajor(m); }, "btn--primary", foot);
+                var go = RowIcon.IconButton("Travel here", RowKind.Enter, () => { CloseBarSheet(); Walk(m.Key); }, "btn--primary", foot);
                 go.name = "travel-bar-go";
                 Ui.TapTip(go, Term("Travel here", "Walk on to this spot of the road."), true);
             }
@@ -241,20 +241,6 @@ namespace Convergence.App
             if (!string.IsNullOrEmpty(tone)) l.AddToClassList(tone);
             parent.Add(l);
             return l;
-        }
-
-        /// <summary>Walks the party onto major <paramref name="m"/> (<see cref="RegionRoad.Move"/>: a settlement past the
-        /// checkpoint arrives on its own) and redraws the road there.</summary>
-        private void TravelToMajor(RoadMajor m)
-        {
-            var region = Region;
-            if (region == null) return;
-            string rid = region.Id;
-            var moved = RegionRoad.Move(C, S, rid, m.Key);
-            if (!moved.Ok) { App.Toast(moved.Message ?? "The road is closed that way"); App.Audio.Sfx("ui.error"); return; }
-            App.Persist();
-            App.Router.Replace(new RegionTravelScreen(rid, m.Key));
-            if (!string.IsNullOrEmpty(moved.Message)) App.Toast(moved.Message);
         }
     }
 }

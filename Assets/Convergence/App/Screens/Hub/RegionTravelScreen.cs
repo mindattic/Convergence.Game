@@ -52,6 +52,8 @@ namespace Convergence.App
         private ScrollingBackdrop road;
         private ScrollView scroll;
         private string renamedTo;
+        /// <summary>Each drawn stop (dot id or major key) to its element: where the walk's marker goes (GG-T2822).</summary>
+        private Dictionary<string, VisualElement> stops;
 
         /// <summary>The region before this one in the campaign (with entries), or null: where Back goes.</summary>
         private ThemeDef PreviousRegion
@@ -70,6 +72,7 @@ namespace Convergence.App
         /// <summary>The header's back steps to the previous region's road; the first region pops as usual.</summary>
         public override bool OnBack()
         {
+            if (walking) { skipWalk = true; return false; } // GG-T2822: Back mid-walk only skips the animation
             var prev = PreviousRegion;
             if (prev == null) return true;
             App.Router.Replace(new RegionTravelScreen(prev.Id));
@@ -100,7 +103,7 @@ namespace Convergence.App
             var st = RegionRoad.State(S, region.Id);
             int progress = PartyProgress(model, region);
             int atPos = model.PositionIndex(st.At);
-            var byKey = new Dictionary<string, VisualElement>(System.StringComparer.OrdinalIgnoreCase);
+            var byKey = stops = new Dictionary<string, VisualElement>(System.StringComparer.OrdinalIgnoreCase);
 
             DrawChain(model, model.Approach, st, atPos, scroll, byKey);
             for (int i = 0; i < model.Majors.Count && i <= progress + 1; i++)
