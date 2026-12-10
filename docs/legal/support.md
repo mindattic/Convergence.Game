@@ -4,7 +4,7 @@
 > with the same values as [privacy-policy.md](privacy-policy.md) and [terms.md](terms.md). Published, with those two,
 > as the self-contained page in `docs/design/legal-pages/` at the URLs in `Assets/Convergence/Meta/StoreLinks.cs`.
 
-**App:** Convergence: Fall of Somnolith (Android package and iOS bundle id both `com.mindattic.convergence`)
+**App:** Convergence: Descent of Somnolith (Android package and iOS bundle id both `com.mindattic.convergence`)
 **Developer:** MindAttic, [legal entity name, address, country]
 **Contact:** [support email, owner decision GG-T1558]
 

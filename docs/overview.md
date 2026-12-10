@@ -1,6 +1,6 @@
 # Convergence.Game
 
-**Convergence: Fall of Somnolith**, a portrait-mobile tactics RPG in Unity 6: Terra Battle pincer combat on a Grandia II-style timeline that only moves when you act, plus a Final Fantasy-style camp, all on a deterministic engine-free battle core.
+**Convergence: Descent of Somnolith**, a portrait-mobile tactics RPG in Unity 6: Terra Battle pincer combat on a Grandia II-style timeline that only moves when you act, plus a Final Fantasy-style camp, all on a deterministic engine-free battle core.
 
 [![Unity](https://img.shields.io/badge/Unity-6000.4.3f1-black)](../ProjectSettings/ProjectVersion.txt) [![C#](https://img.shields.io/badge/language-C%23-239120)](../Assets/Convergence) [![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20Android%20%7C%20WebGL-blue)](../tools/build.ps1) [![Tests](https://img.shields.io/badge/tests-880%20passing-brightgreen)](../Tests/Core.Tests) [![Status](https://img.shields.io/badge/status-in%20development-orange)](BIBLE.md)
 

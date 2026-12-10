@@ -28,7 +28,7 @@ Today: 52 rows, 6 missing, 21 partial, 11 owner, 14 done.
 | A11 | Store icon 512x512 | **done** | `Assets/Convergence/AppIcon/app-icon-store-00.png` (512x512 PNG; Play accepts 32-bit with alpha) | - | - |
 | A12 | Feature graphic 1024x500 | **missing** | No feature graphic in the repo | GG-T1521 | - |
 | A13 | Phone screenshots | **partial** | `docs/store/screenshots/1080x1920/` (8 shots) predate the hub UX, front door and Summon slices | GG-T1522 | GG-T1258, GG-T1289 |
-| A14 | Listing copy (name, short and full description) | **partial** | `docs/STORE_LISTING.md` has the copy and measured limits; the name is chosen: Convergence: Fall of Somnolith (GG-T2195) | GG-T1523, GG-T573, GG-T1530 | GG-T1258, GG-T1270, GG-T1289 |
+| A14 | Listing copy (name, short and full description) | **partial** | `docs/STORE_LISTING.md` has the copy and measured limits; the name is chosen: Convergence: Descent of Somnolith (GG-T2195) | GG-T1523, GG-T573, GG-T1530 | GG-T1258, GG-T1270, GG-T1289 |
 | A15 | Internal and closed testing (12 testers x 14 days) | **owner** | Nothing uploaded yet; new personal developer accounts must run a closed test with 12+ opted-in testers for 14 days before applying for production | GG-T1526, GG-T1527, GG-T1123 | - |
 | A16 | Android 12+ system splash | **missing** | Unity's splash is off (`EnsureScene`: `SplashScreen.show = false`), so the OS shows its default splash on every cold start | GG-T1519 | - |
 | A17 | Adaptive icon | **done** | GG-T486 (closed): `ConvergenceBuild.ApplyAppIcons` fills every legacy, round and adaptive slot from `Assets/Convergence/AppIcon/` | - | - |
@@ -75,7 +75,7 @@ Today: 52 rows, 6 missing, 21 partial, 11 owner, 14 done.
 | S13 | Release pipeline | **partial** | `tools/build.ps1` builds each platform; no one-command release with gates and no scripted upload | GG-T1513, GG-T1514 | - |
 | S14 | Support contact | **partial** | Support page written (`docs/legal/support.md`: contact, purchases and refunds, cloud save, Transfer save, deleting data) and its URL is `StoreLinks.Support`; the support email is still the owner's (`docs/STORE_LISTING.md` 7b); Settings > About links it (GG-T1543) | GG-T1541, GG-T1542, GG-T1543 | GG-T1258 |
 | S15 | Stale `Editor/GaidenBuild.cs` duplicate | **missing** | `Assets/Convergence/Editor/GaidenBuild.cs` still exists beside `ConvergenceBuild.cs` (a second AssetPostprocessor and Prose pre-build hook) | GG-T1511 | - |
-| S16 | Game name | **owner** | Chosen: Convergence: Fall of Somnolith (GG-T2195); app name and docs say it (GG-T2249, GG-T2254); trademark search and package id (GG-T2239) remain | GG-T573 | - |
+| S16 | Game name | **owner** | Chosen: Convergence: Descent of Somnolith (GG-T2195); app name and docs say it (GG-T2249, GG-T2254); trademark search and package id (GG-T2239) remain | GG-T573 | - |
 | S17 | Story text published from Prose | **owner** | The slice's crawls, descriptions and barks wait for the owner's approval in Prose | GG-T1520 | GG-T1270 |
 
 ## Legal pages hosting (GG-T1542, checked 2026-12-07)

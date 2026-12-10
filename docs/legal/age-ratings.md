@@ -2,7 +2,7 @@
 
 > **GG-T694 (2026-11-23):** the working title dropped "Gaiden"; this document now says GridGame throughout.
 >
-> **Amended 2026-11-29 (GG-T2254):** the game is Convergence: Fall of Somnolith (GG-T2195); the codename GridGame is retired.
+> **Amended 2026-11-29 (GG-T2254):** the game is Convergence: Descent of Somnolith (GG-T2195); the codename GridGame is retired.
 
 > **Amended 2026-12-08 (GG-T2449):** the Summon slice (banners, x10 pulls, Summon Tickets, the starter pack) and the spending controls (age band, monthly limit, parental gate) are now covered below, and the Apple section follows Apple's 2025 age-rating form. The owner still has to walk that form in App Store Connect and confirm the recorded answers.
 

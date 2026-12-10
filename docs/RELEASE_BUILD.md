@@ -18,13 +18,13 @@ pulling the latest from Prose first.
 
 ## Product name (GG-T2195)
 
-The shipping title is **Convergence: Fall of Somnolith** ("Convergence" is the series name). Unity's `productName` is
+The shipping title is **Convergence: Descent of Somnolith** ("Convergence" is the series name). Unity's `productName` is
 "Convergence" too (GG-T2249; "GridGame" was the internal codename, now retired). Where each name shows:
 
 | Where | Shows | Set by |
 |---|---|---|
-| Store name field (Play, App Store) | Convergence: Fall of Somnolith (30, the limit) | entered by hand from [STORE_LISTING.md](STORE_LISTING.md) |
-| Title screen, credits, About | CONVERGENCE wordmark over "Fall of Somnolith"; the full title in credits and About | `GameApp.Series` / `Subtitle` / `Title` |
+| Store name field (Play, App Store) | Convergence: Descent of Somnolith (30, the limit) | entered by hand from [STORE_LISTING.md](STORE_LISTING.md) |
+| Title screen, credits, About | CONVERGENCE wordmark over "Descent of Somnolith"; the full title in credits and About | `GameApp.Series` / `Subtitle` / `Title` |
 | Android launcher label | Convergence | `ConvergenceBuild.ApplyAndroidLabel` rewrites `app_name` in the generated Gradle project |
 | iOS home-screen name | Convergence | `ICloudEntitlements.SetDisplayName` writes `CFBundleDisplayName` into the exported Info.plist |
 | Windows window title, iOS `CFBundleName` | Convergence | `productName` |

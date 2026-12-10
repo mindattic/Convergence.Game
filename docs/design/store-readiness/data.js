@@ -162,7 +162,7 @@ window.StoreReadiness = {
       "area": "Android",
       "item": "Listing copy (name, short and full description)",
       "status": "partial",
-      "evidence": "`docs/STORE_LISTING.md` has the copy and measured limits; the name is chosen: Convergence: Fall of Somnolith (GG-T2195)",
+      "evidence": "`docs/STORE_LISTING.md` has the copy and measured limits; the name is chosen: Convergence: Descent of Somnolith (GG-T2195)",
       "gaps": [
         "GG-T1523",
         "GG-T573",
@@ -613,7 +613,7 @@ window.StoreReadiness = {
       "area": "Shared",
       "item": "Game name",
       "status": "owner",
-      "evidence": "Chosen: Convergence: Fall of Somnolith (GG-T2195); app name and docs say it (GG-T2249, GG-T2254); trademark search and package id (GG-T2239) remain",
+      "evidence": "Chosen: Convergence: Descent of Somnolith (GG-T2195); app name and docs say it (GG-T2249, GG-T2254); trademark search and package id (GG-T2239) remain",
       "gaps": [
         "GG-T573"
       ],

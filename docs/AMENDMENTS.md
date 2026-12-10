@@ -15,6 +15,9 @@ updated: 2026-10-09
 > **Amended 2026-11-29 (GG-T2254):** the codename "GridGame" is retired; the game is **Convergence: Fall of Somnolith**
 > (GG-T2195, epic GG-T2198). Dated entries below keep the name they were written with.
 >
+> **Amended 2026-12-10 (GG-T2907):** the owner retitled the game **Convergence: Descent of Somnolith** (CDOS): $4.99
+> one-time, with a free 20-30 minute vertical-slice demo (docs/DEMO.md). Older entries keep "Fall of Somnolith".
+>
 > **Retired lore (GG-T946):** entries below that name the Pale Concord, the Somnolith or aether are historical and superseded by GG-T577 (no Concord) and GG-T675 (the Manalith, mana). They are kept as written, not rewritten.
 > Every deliberate deviation of Convergence from the GridGame2026 `docs/BIBLE.md`, one bullet
 > each, with rationale. The [BIBLE](BIBLE.md) marks each inline as **Amended 2026-10-09:**. Items

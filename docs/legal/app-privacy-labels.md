@@ -10,7 +10,7 @@
 
 | Area | iOS build behaviour |
 |---|---|
-| App record | Name **Convergence: Fall of Somnolith**, bundle id `com.mindattic.convergence` (same as the Play package; `ConvergenceBuild.IosBundleId`). |
+| App record | Name **Convergence: Descent of Somnolith**, bundle id `com.mindattic.convergence` (same as the Play package; `ConvergenceBuild.IosBundleId`). |
 | Accounts / sign-in | None. The iCloud save has no in-game sign-in; it uses the device's iCloud account. |
 | Ads / tracking | None. No ad SDK, no IDFA, no App Tracking Transparency prompt. |
 | Analytics / crash reporting | None of ours at present. Crash-reporting choice O_C2 is open (see "If a crash service is adopted"). Unity Analytics and Cloud Diagnostics are off. MindAttic.Telemetry and MindAttic.Media.Capture are inert in release builds. |

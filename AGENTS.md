@@ -3,7 +3,7 @@
 Read the shared protocol at ..\mindattic-agent-standard\AGENTS.md, then this file, then docs/BIBLE.md.
 
 ## What this is
-Convergence: Fall of Somnolith, the first Convergence game ("GridGame" was the codename, retired by
+Convergence: Descent of Somnolith, the first Convergence game ("GridGame" was the codename, retired by
 epic GG-T2198; the game lives in `Assets/Convergence/`, moved from `Assets/GridGame/` by GG-T2257; the repo was GridGame.Unity until
 GG-T2258; the GG ticket prefix is unchanged).
 A clean rebuild of GridGame2026 (Terra Battle pincer combat + Grandia II timeline + FF-style camp).

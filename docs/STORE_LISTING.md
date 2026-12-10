@@ -11,8 +11,8 @@ Character counts were measured with Python `len()` on the exact strings below. R
 
 ## 1. App name
 
-**The name is chosen (owner, 2026-11-29, GG-T2195): `Convergence: Fall of Somnolith`** (30 characters, exactly the store
-limit). "Convergence" is the series name, "Fall of Somnolith" this entry's subtitle. Enter the full title in the store
+**The name is chosen (owner, 2026-11-29, GG-T2195): `Convergence: Descent of Somnolith`** (30 characters, exactly the store
+limit). "Convergence" is the series name, "Descent of Somnolith" this entry's subtitle. Enter the full title in the store
 name field on both stores; the phone's home-screen label is the short form **Convergence** (11). "GridGame" was the
 internal codename, now retired: `productName` is Convergence too (GG-T2249); company `MindAttic` is unchanged and the
 package is `com.mindattic.convergence` (was `com.mindattic.gridgame` until GG-T2250); neither is shown to players in the store (see [RELEASE_BUILD.md](RELEASE_BUILD.md) "Product name"). No copy in
@@ -29,7 +29,7 @@ The candidates considered before the choice (kept for the record):
 | **Under Morrow** | 12 | No exact match. A "Morrow" survival RPG on Steam and an "Overmorrow" listing exist | It was the retired story's title. Morrow is still current data (Morrow's Shadow), but the name is *pending the story pass* |
 | **Pincer Moon: Tactics** | 20 | As Pincer Moon | Spells out the genre where the store shows only the name |
 
-The earlier recommendation was **Pincer Moon**; the owner chose Convergence: Fall of Somnolith instead.
+The earlier recommendation was **Pincer Moon**; the owner chose Convergence: Descent of Somnolith instead.
 
 ## 2. Subtitle (App Store, max 30)
 
@@ -167,7 +167,7 @@ picks the host (docs/release/StoreReadiness.md, "Legal pages hosting"); fetch ea
 
 | Field | Limit | Used |
 |---|---|---|
-| App name | 30 | 30 (Convergence: Fall of Somnolith, GG-T2195) |
+| App name | 30 | 30 (Convergence: Descent of Somnolith, GG-T2195) |
 | Subtitle (App Store) | 30 | 30 |
 | Short description (Play) | 80 | 77 |
 | Promotional text (App Store) | 170 | 151 |

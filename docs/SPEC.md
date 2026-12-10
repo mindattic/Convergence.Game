@@ -14,7 +14,7 @@ status: living
 In [docs/ECOSYSTEM.md](../../docs/ECOSYSTEM.md) terms, Convergence is one of the studio's **games**: it owns no
 platform concern and builds on the platform repos in §6.
 
-*Convergence: Fall of Somnolith* is a portrait-mobile tactics RPG for phone players: Terra Battle pincer combat on a
+*Convergence: Descent of Somnolith* is a portrait-mobile tactics RPG for phone players: Terra Battle pincer combat on a
 Grandia II-style timeline that only moves when you act, a Final Fantasy-style caravan hub, and a story told by a war
 council of caravan advisors while the Somnolith, the thing in the sky the world runs on, converges with the earth. It
 is built in Unity 6 on a deterministic, engine-free C# battle core, with every story string sourced from Prose.

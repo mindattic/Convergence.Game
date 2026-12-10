@@ -9,7 +9,7 @@ updated: 2026-10-21
 
 # Convergence — Project Bible
 
-> **Naming history.** The game is **Convergence: Fall of Somnolith**, the first entry in the series "Convergence"
+> **Naming history.** The game is **Convergence: Descent of Somnolith**, the first entry in the series "Convergence"
 > (owner, GG-T2195). It was built under the working titles "GridGame Gaiden" and then "GridGame" (GG-T694 dropped
 > "Gaiden", 2026-11-23); GG-T2194 (2026-11-29) named the shipping title and called "GridGame" the internal dev codename.
 > **Amended 2026-11-29 (GG-T2254):** the codename is retired (epic GG-T2198) and this bible says Convergence. "GridGame"

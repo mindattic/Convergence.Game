@@ -22,7 +22,7 @@ namespace Convergence.App
         /// (set at build time, docs/RELEASE_BUILD.md "Product name"). ProjectSettings' productName is also "Convergence"
         /// (no subtitle: on Windows it names the save folder and PlayerPrefs key, GG-T2249).</summary>
         public const string Series = "Convergence";
-        public const string Subtitle = "Fall of Somnolith";
+        public const string Subtitle = "Descent of Somnolith";
         public const string Title = Series + ": " + Subtitle;
 
         /// <summary>The minimum stage: every screen is laid out to fit at least this (19.5:9 portrait).</summary>

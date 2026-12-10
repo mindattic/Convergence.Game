@@ -10,7 +10,7 @@
 
 ## 1. The game
 
-Convergence: Fall of Somnolith ("the Game") is a single-player game licensed, not sold, to you for personal, non-commercial use on
+Convergence: Descent of Somnolith ("the Game") is a single-player game licensed, not sold, to you for personal, non-commercial use on
 devices you own or control, under these terms and the terms of the store you got it from (Google Play's Terms of
 Service or Apple's Licensed Application End User License Agreement, which also apply). If these terms conflict with
 the store's mandatory terms, the store's terms win.

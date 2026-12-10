@@ -1,9 +1,9 @@
 {
   "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
-  "name": "Convergence: Fall of Somnolith",
+  "name": "Convergence: Descent of Somnolith",
   "kind": "game",
   "tagline": "Tactics where position is the only weapon.",
-  "summary": "Convergence: Fall of Somnolith is a portrait-mobile tactics RPG in Unity 6: Terra Battle-style pincer combat on a Grandia II-style timeline that only moves when you act, plus a Final Fantasy-style camp, all on a deterministic, engine-free battle core.",
+  "summary": "Convergence: Descent of Somnolith is a portrait-mobile tactics RPG in Unity 6: Terra Battle-style pincer combat on a Grandia II-style timeline that only moves when you act, plus a Final Fantasy-style camp, all on a deterministic, engine-free battle core.",
   "pitchTitle": "Every drop asks one question: does it finish a line?",
   "pitch": [
     "In Convergence, moving never deals damage. You drag a hero across a 6 by 8 board one tile at a time, anyone in the way slides into the tile you just left, and you strike by trapping enemies in an unbroken straight line between two heroes. Chains, supporters and 2 by 2 bosses that need a pincer as wide as they are turn every drag into a small puzzle.",

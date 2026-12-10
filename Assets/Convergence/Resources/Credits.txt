@@ -1,8 +1,8 @@
-CONVERGENCE: FALL OF SOMNOLITH
+CONVERGENCE: DESCENT OF SOMNOLITH
 A MindAttic game — design, code and direction by Ryan DeBraal.
 
 CHARACTER & WORLD ART
-Original illustrations created for Convergence: Fall of Somnolith (MindAttic).
+Original illustrations created for Convergence: Descent of Somnolith (MindAttic).
 
 MUSIC
 "Teller of the Tales", "Minstrel Guild", "Crusade", "Heroic Age", "Heartbreaking"
