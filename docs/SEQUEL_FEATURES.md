@@ -29,3 +29,13 @@ Where it lives: epic GG-T2481 (caravan route and free-roaming heroes) and its ch
 What it is: one shared hex lattice of radius 16 (817 nodes: 546 stat passives, 222 abilities, 49 open slots) that every hero walks, in six stat families. Each class starts on its own path. Each node costs 1 skill point. It has a route planner, a pan and zoom view, and a bot that spends points.
 
 Where it lives: BIBLE §25.6.7, `Assets/Convergence/Resources/Content/skillhex.json`, `Core/Rules/SkillHex.cs`, `App/Screens/SkillHexTab.cs`, `App/UI/SkillHexView.cs` and `tools/skillhex/`. GG-T2705 keeps it in the repo, unused.
+
+## Cosmetic microtransactions: themed characters and alternate art styles
+
+*Shelved 2026-12-10 (owner, GG-T2855).* This game is a one-time $4.99 purchase with a free Prologue demo: no Diamonds, no real-money summoning, no in-app purchases. Owner: *"that way I don't have to do the diamond summon bullshit that people hate; all the microtransactions can come in the sequel with like Christmas themed characters or art in another art style."*
+
+What it would be in a sequel:
+- Optional, cosmetic-only purchases: seasonal or themed characters (e.g. Christmas) and alternate art-style sets for the cast.
+- Built on a swappable-art system in which every character's primary artwork can be replaced by another set. All the art is generated, so new sets are cheap to make.
+
+What carries forward from this game: the look and art swapping that exists here (wardrobe, variant picker, cosmetic looks) stays in this game, unlocked through play and gold rather than money, so a sequel has the system ready. The Diamond store, IAP, season pass and paywall code being removed by GG-T2855 is in git history (`App/Services/UnityIapDiamondStore.cs`, `App/Screens/DiamondStoreScreen.cs`, `Meta/Offers.cs`, `Meta/SeasonPass.cs`, `Meta/Paywall.cs`, BIBLE §25.18 / §25.18.1).
