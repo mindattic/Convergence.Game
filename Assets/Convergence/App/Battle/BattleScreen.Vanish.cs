@@ -109,6 +109,7 @@ namespace Convergence.App
             vanishedShown.Clear();
             vanishedKey = "";
             vanishedChip = Ui.Chip("", tray, onClick: TapVanishedMarker, name: "tl-vanished");
+            vanishedChip.AddToClassList(Ui.TapTipClass); // GG-T2787: its own tap already opens VanishedCard
             vanishedChip.style.marginLeft = vanishedChip.style.marginTop = vanishedChip.style.marginBottom = Space.S0;
             vanishedChip.style.marginRight = Space.S8;
             vanishedChip.style.paddingLeft = vanishedChip.style.paddingRight = Space.S16;

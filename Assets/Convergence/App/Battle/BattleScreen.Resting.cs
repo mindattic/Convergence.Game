@@ -43,6 +43,7 @@ namespace Convergence.App
             frame.Add(trayHost);
             BuildVanishedMarker(trayHost);
             restingChip = Ui.Chip("", trayHost, onClick: TapRestingChip, name: "tl-resting");
+            restingChip.AddToClassList(Ui.TapTipClass); // GG-T2787: its own tap already opens RestingCard
             restingChip.style.marginLeft = restingChip.style.marginRight = restingChip.style.marginTop = restingChip.style.marginBottom = Space.S0;
             restingChip.style.maxWidth = TrayW;
             restingChip.style.height = Kit.Row; // as tall as the tray's row, never taller when its line wraps

@@ -62,6 +62,8 @@ namespace Convergence.App
             }
             var pips = Ui.El("order-pips", row);
             pips.name = "order-charges";
+            Ui.TapTip(pips, () => Ui.WithLive(App.Content.TryTerm("order-charges"),
+                $"Now: {State?.OrderCharges ?? 0} / {BattleConfig.OrderChargesPerWave}.")); // GG-T2787
             for (int i = 0; i < BattleConfig.OrderChargesPerWave; i++) Ui.El(i < charges ? "order-pip order-pip--full" : "order-pip", pips);
             if (orderAim != null)
             {

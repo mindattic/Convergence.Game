@@ -1943,6 +1943,20 @@
         ]
       }
     },
+    "glossary:order-charges": {
+      "key": "glossary:order-charges",
+      "id": "glossary-order-charges",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:289c802485678d49676b3ce25cc4c60d4169a41bba350889298244c422eb1928",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "Order charges",
+        "definition": "How many Commander orders you can still give this wave. Each order spends one; they come back when the next wave begins."
+      }
+    },
     "glossary:passive": {
       "key": "glossary:passive",
       "id": "glossary-passive",

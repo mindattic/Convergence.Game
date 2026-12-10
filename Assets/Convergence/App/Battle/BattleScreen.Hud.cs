@@ -269,6 +269,8 @@ namespace Convergence.App
             partyManaBar.style.position = Position.Absolute;
             partyManaBar.style.left = partyManaBar.style.right = partyManaBar.style.top = partyManaBar.style.bottom = Space.S0;
             strip.Add(partyManaBar);
+            // GG-T2787: a tap on the bar reads its term with the pool it holds now.
+            Ui.TapTip(partyManaBar, () => Ui.WithLive(App.Content.TryTerm("mana_bar"), $"Now: {ShownPool} / {BattleConfig.PartyManaCapacity}."));
             var bar = abilityBar = Ui.El("row", root);
             bar.name = "abilitybar";
             bar.style.position = Position.Absolute;

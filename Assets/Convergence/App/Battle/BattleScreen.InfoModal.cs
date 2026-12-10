@@ -146,6 +146,7 @@ namespace Convergence.App
                 if (blurb.Length > 0) Ui.Para(blurb, body, "dim");
                 var hp = Ui.Gauge(u.MaxHp <= 0 ? 0f : Mathf.Clamp01(u.Hp / (float)u.MaxHp), body);
                 hp.name = "info-hp-gauge";
+                Ui.TapTip(hp, () => Ui.WithLive(App.Content.TryTerm("hp"), $"Now: {u.Hp} / {u.MaxHp}.")); // GG-T2787
                 hp.style.marginBottom = Space.S16;
             }
             return UnitSheet(body, u);

@@ -62,15 +62,24 @@ pips (needs an order-charges term), the party mana bar (live `mana_bar`), the re
 intent chips (kept unpickable over the board: the hero's hold card explains them) and BoardView's status pip (the
 unit hold card lists statuses).
 
+**Done in GG-T2787:** the info modal's HP gauge tips `hp` with the unit's HP now, the Commander order pips tip the new
+seed term `order-charges` with the charges left this wave, and the party mana bar tips `mana_bar` with the pool it
+holds now. The resting and vanished tray chips already open their own cards on a tap (RestingCard, VanishedCard; the
+panel in Examine mode), so they are marked `Ui.TapTipClass` rather than wrapped (the vanished pip sits inside its chip).
+Decision (owner delegates): enemy intent chips and BoardView's status pip stay unpickable over the board, so a board
+tap (select, move, target) is never swallowed; the unit's hold card covers them: `InspectCard.Unit` lists each status
+with its turns left, and a threatened hero's sheet names the incoming hit in words (`IntentSheetLine`: "Next hit: N
+damage from Foe", with KO odds), so no `intent` term was needed. Battle has no open gaps left.
+
 | File | Targets | Tips | Gap | What |
 |---|---|---|---|---|
-| Battle/BattleScreen.EnemyIntent.cs | 2 | 0 | 2 | chip 2 (intent, KO odds) |
-| Battle/BattleScreen.Vanish.cs | 2 | 0 | 2 | chip 1, pip 1 |
-| Battle/BattleScreen.InfoModal.cs | 1 | 0 | 1 | gauge 1 |
-| Battle/BattleScreen.Orders.cs | 1 | 0 | 1 | order pips |
-| Battle/BattleScreen.Resting.cs | 1 | 0 | 1 | chip 1 |
-| Battle/BoardView.cs | 1 | 0 | 1 | status pip |
-| Battle/BattleScreen.Hud.cs | 1 | 1 | 0 | pip 1 |
+| Battle/BattleScreen.EnemyIntent.cs | 2 | 2 | 0 | chip 2 (intent, KO odds): hero hold card |
+| Battle/BattleScreen.Vanish.cs | 2 | 2 | 0 | chip 1, pip 1 (own card) |
+| Battle/BattleScreen.InfoModal.cs | 1 | 1 | 0 | gauge 1 |
+| Battle/BattleScreen.Orders.cs | 1 | 1 | 0 | order pips |
+| Battle/BattleScreen.Resting.cs | 1 | 1 | 0 | chip 1 (own card) |
+| Battle/BoardView.cs | 1 | 1 | 0 | status pip: unit hold card |
+| Battle/BattleScreen.Hud.cs | 2 | 2 | 0 | pip 1, mana bar 1 |
 | Battle/BattleScreen.Timeline.cs | 1 | 1 | 0 | pip 1 |
 | Screens/PostBattleScreen.cs | 3 | 3 | 0 | badge 1, gauge 1, icon-line 1 |
 | Screens/LevelUpScreen.cs | 1 | 0 | 1 | gauge 1 |
