@@ -113,13 +113,9 @@ namespace Convergence.Meta
                 }
             }
             Phase("repair");
-            // GG-T2617 (§34.3): the free hub rest heals only at a camp; on the road it must make camp first, spending a Camp
-            // Kit (CampKits.MakeCamp), the same rule as the hub's Rest. With no kit the party fights on wounded.
-            if (inn && s.Roster.Any(h => Inn.MissingHp(c, s, h) > 0))
-            {
-                var camp = TravelRules.OnTheRoad(s) ? CampKits.MakeCamp(s) : Result.Success("");
-                Note(camp.Ok ? CampRestService.Rest(s, out _) : camp);
-            }
+            // GG-T2619 (§34.3, §34.4): rest the way a careful player does (see RestStep): free rests first, a Camp Kit only
+            // when the party needs it.
+            if (inn && s.Roster.Any(h => Inn.MissingHp(c, s, h) > 0)) Note(RestStep(c, s));
             Phase("inn");
 
             // The Bounty Board is the player's own hunt (GG-T431): the routine never takes, hunts or claims a bounty.
@@ -216,6 +212,44 @@ namespace Convergence.Meta
             Phase("facilities");
             return log;
         }
+
+        /// <summary>GG-T2619: on the road a Camp Kit is spent only when some party hero is below this share of max HP.</summary>
+        public const float CampBelowFraction = 0.5f;
+
+        /// <summary>GG-T2619: the bot's rest (§34.3-34.5). Camped: the free hub rest (a night at the Inn when camped at a
+        /// settlement, Well Rested). On the road, walking the travelled region's list (<see cref="TestLoop.TravelRegion"/>):
+        /// a settlement where the party stands or next on the list is a free rest that also heals true wounds
+        /// (<see cref="Checkpoints.Arrive"/> / <see cref="Checkpoints.Rest"/>); a camp already placed where it stands is a free
+        /// rest; only then is a Camp Kit spent (<see cref="Checkpoints.MakeCamp"/>), and only when the party needs it (a hero
+        /// below <see cref="CampBelowFraction"/> of max HP). Otherwise the party fights on wounded.</summary>
+        public static Result RestStep(ContentDb c, SaveData s)
+        {
+            var region = TestLoop.TravelRegion(c, s);
+            if (!TravelRules.OnTheRoad(s))
+            {
+                var settlement = Checkpoints.SettlementHere(c, s, region);
+                return settlement != null ? Checkpoints.Rest(c, s, region.Id, settlement) : CampRestService.Rest(s, out _);
+            }
+            int standing = region == null ? -1 : Checkpoints.StandingOn(c, s, region);
+            if (region != null)
+            {
+                for (int i = System.Math.Max(0, standing); i <= standing + 1 && i < region.Entries.Count; i++)
+                {
+                    var e = region.Entries[i];
+                    if (e == null || e.Kind != EntryKind.Settlement || !Progression.IsEntryOpen(c, s, region, i)) continue;
+                    var r = Progression.IsSeen(s, e) ? Checkpoints.Rest(c, s, region.Id, e) : Checkpoints.Arrive(c, s, region.Id, i);
+                    if (r.Ok) return Result.Success("Rested at a settlement: the party is fully rested and Well Rested");
+                }
+                string after = standing < 0 ? "" : Progression.EntryKey(region.Entries[standing]);
+                if (Checkpoints.HasCamp(s, region.Id, after)) return Checkpoints.MakeCamp(c, s, region.Id, standing);
+            }
+            if (CampKits.Count(s) <= 0 || !NeedsCamp(c, s)) return Result.Fail("The party fights on");
+            return region != null ? Checkpoints.MakeCamp(c, s, region.Id, standing) : CampKits.MakeCamp(s);
+        }
+
+        /// <summary>GG-T2619: some party hero is below <see cref="CampBelowFraction"/> of max HP (0 in the save is full).</summary>
+        private static bool NeedsCamp(ContentDb c, SaveData s) => s.Party.Select(s.Hero).Any(h =>
+            h != null && h.Hp > 0 && h.Hp < Progression.Preview(c, h).MaxHp * CampBelowFraction);
 
         /// <summary>Copies of each counter consumable the routine keeps for the next stage (GG-T371).</summary>
         public const int CounterStock = 1;

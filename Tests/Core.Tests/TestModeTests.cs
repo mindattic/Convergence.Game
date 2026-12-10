@@ -79,16 +79,19 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void Stage_pick_follows_the_highest_unlocked_theme_and_steps_back_on_a_wall()
+        public void Stage_pick_walks_the_region_lists_and_farms_a_cleared_stage_on_a_wall()
         {
             var c = Real; var s = TestLoop.NewSave(c);
             var themes = c.Campaign.Themes;
             Assert.That(TestLoop.PickStage(c, s), Is.EqualTo(themes[0].Stages[0]));
-            // Clear the first theme: the next theme's battle 1 becomes the pick.
+            // Clear the first region: the next region's first stage becomes the pick.
             s.HighestClearedStage = themes[0].Stages.Count - 1;
             Assert.That(TestLoop.PickStage(c, s), Is.EqualTo(themes[1].Stages[0]));
-            Assert.That(TestLoop.PickStage(c, s, TestLoop.LossesBeforeStepBack), Is.EqualTo(themes[0].Stages[0]));
-            Assert.That(TestLoop.PickStage(c, s, 100), Is.EqualTo(themes[0].Stages[0]), "never steps back past the first theme");
+            // GG-T2619: stuck, it replays the furthest cleared stage, then further back, then retries the next stage.
+            int L = TestLoop.LossesBeforeStepBack;
+            Assert.That(TestLoop.PickStage(c, s, L), Is.EqualTo(themes[0].Stages[themes[0].Stages.Count - 1]));
+            Assert.That(TestLoop.PickStage(c, s, 2 * L), Is.EqualTo(themes[0].Stages[themes[0].Stages.Count - 2]));
+            Assert.That(TestLoop.PickStage(c, s, (TestLoop.MaxFarmStepBack + 1) * L), Is.EqualTo(themes[1].Stages[0]), "the farm cycle retries the wall");
         }
 
         /// <summary>GG-T100: the owner's Test Mode bar includes "learn abilities". Over a 10-cycle run the starting

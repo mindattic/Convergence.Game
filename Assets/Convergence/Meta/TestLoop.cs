@@ -21,8 +21,13 @@ namespace Convergence.Meta
     public static class TestLoop
     {
         public const string SaveName = "Test Mode";
-        /// <summary>Losses in a row on the highest unlocked expedition before stepping back one theme to grind.</summary>
+        /// <summary>Losses in a row on the next stage before the loop counts as stuck and replays a cleared stage to farm
+        /// (GG-T2619): XP, gold, materials and the rare Camp Kit replay drop (<see cref="CampKits.ReplayDropChance"/>).</summary>
         public const int LossesBeforeStepBack = 3;
+        /// <summary>GG-T2619: while stuck, each further <see cref="LossesBeforeStepBack"/> losses replays one cleared stage
+        /// further back, up to this many, then tries the next stage again; the cycle repeats, so a wall never parks the loop
+        /// on a replay forever (any win resets the count).</summary>
+        public const int MaxFarmStepBack = 3;
 
         /// <summary>A throwaway save (the app keeps it on slot -1, which Persist never writes): the default small
         /// starting party (GG-T118; story recruits join headlessly in <see cref="TestCycle.Begin"/>), the tutorial
@@ -41,18 +46,59 @@ namespace Convergence.Meta
             return s;
         }
 
-        /// <summary>The next stage to launch from camp: battle 1 of the highest unlocked theme, stepping back one theme per
-        /// <see cref="LossesBeforeStepBack"/> consecutive losses so a wall never stalls the loop.</summary>
+        /// <summary>The next stage to launch from camp (GG-T2619, §34.2): the region lists walked in order, the furthest open
+        /// region's first launchable Stage entry at or past its frontier (beats on the way play headlessly in
+        /// <see cref="TestCycle.Begin"/>). When stuck, <see cref="LossesBeforeStepBack"/> losses in a row, it replays the
+        /// furthest cleared stage to farm, stepping one cleared stage further back per further block of losses up to
+        /// <see cref="MaxFarmStepBack"/>, then retries the next stage (see <see cref="MaxFarmStepBack"/>).</summary>
         public static string PickStage(ContentDb c, SaveData s, int consecutiveLosses = 0)
         {
             var stages = c.CampaignStages();
-            var unlocked = c.Campaign.Themes
-                .Select(t => (theme: t, first: t.Stages.Count > 0 ? stages.FindIndex(x => x.Id == t.Stages[0]) : -1))
-                .Where(x => x.first >= 0 && Progression.IsStageUnlocked(c, s, x.first))
-                .OrderBy(x => x.first).Select(x => x.theme).ToList();
-            if (unlocked.Count == 0) return stages.FirstOrDefault()?.Id;
-            int back = Math.Min(unlocked.Count - 1, Math.Max(0, consecutiveLosses) / LossesBeforeStepBack);
-            return unlocked[unlocked.Count - 1 - back].Stages[0];
+            string next = NextStage(c, s);
+            int block = Math.Max(0, consecutiveLosses) / LossesBeforeStepBack;
+            if (block == 0) return next ?? stages.FirstOrDefault()?.Id;
+            int back = (block - 1) % (MaxFarmStepBack + 1);
+            if (back == MaxFarmStepBack && next != null) return next;
+            var cleared = Progression.EverCleared(c, s);
+            var farm = stages.Select((st, i) => (st, i))
+                .Where(x => x.st.Id != next && cleared.Contains(x.st.Id) && Progression.IsStageUnlocked(c, s, x.i))
+                .Select(x => x.st.Id).ToList();
+            if (farm.Count == 0) return next ?? stages.FirstOrDefault()?.Id;
+            return farm[farm.Count - 1 - Math.Min(back, farm.Count - 1)];
+        }
+
+        /// <summary>GG-T2619: the next stage on the region lists: of the open regions, furthest first, the first Stage entry at or
+        /// past the region's frontier that can be launched now (<see cref="Progression.IsStageUnlocked(ContentDb, SaveData, int)"/>),
+        /// so a checkpoint reset walks the list again from the checkpoint. Null when every list is done.</summary>
+        public static string NextStage(ContentDb c, SaveData s)
+        {
+            var stages = c.CampaignStages();
+            var themes = c.Campaign?.Themes;
+            if (themes == null) return null;
+            for (int r = themes.Count - 1; r >= 0; r--)
+            {
+                var region = themes[r];
+                if (region == null || region.Entries.Count == 0 || !Progression.IsRegionOpen(c, s, region)) continue;
+                for (int i = Math.Max(0, Progression.Frontier(c, s, region)); i < region.Entries.Count; i++)
+                {
+                    var e = region.Entries[i];
+                    if (e == null || e.Kind != EntryKind.Stage) continue;
+                    int at = stages.FindIndex(x => string.Equals(x.Id, e.Id, StringComparison.OrdinalIgnoreCase));
+                    if (at >= 0 && Progression.IsStageUnlocked(c, s, at)) return e.Id;
+                    break;
+                }
+            }
+            return null;
+        }
+
+        /// <summary>GG-T2619: the region the party travels: the next stage's (<see cref="NextStage"/>), else the furthest open
+        /// region with a list.</summary>
+        public static ThemeDef TravelRegion(ContentDb c, SaveData s)
+        {
+            var next = NextStage(c, s);
+            var t = next == null ? null : c.ThemeOf(next);
+            if (t != null && t.Entries.Count > 0) return t;
+            return c?.Campaign?.Themes.LastOrDefault(r => r != null && r.Entries.Count > 0 && Progression.IsRegionOpen(c, s, r));
         }
 
         /// <summary>The level range the stage's enemies will spawn at for this save — the same
