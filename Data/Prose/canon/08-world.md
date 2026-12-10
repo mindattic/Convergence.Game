@@ -8,12 +8,13 @@ Practical test for any text: *would this line still make sense if the Somnolith 
 
 ## Geography: one long road east
 
-*(Proposed.)* The known world is a long land between a cold northern sea and a range of southern mountains, crossed west to east by **the Long Road**, the oldest trade road anyone knows of. The caravan's route is the Long Road and its branches.
+*(Proposed; the eight regions and their order are adopted, docs/REGIONS.md, GG-T2774. Amended 2026-12-10, GG-T2808.)* The known world is a long land between a cold northern sea and a range of southern mountains, crossed west to east by **the Long Road**, the oldest trade road anyone knows of. The caravan's route is the Long Road, and it runs through eight lands, each its own country with its own people, trade and quarrels (GG-REGIONS). The game's road ends at the Convergence, in Halcyon; the world goes on past it.
 
-- **The west** is old, settled and quiet: the Tithe Moors, the hill holds, sheep country, stone villages, market towns. Weather comes off the western sea.
-- **The middle** is gorge, river and fen: the Lantern Road's passes, the Arkgrave's wet country, the great river that drains them.
-- **The east** is harder and stranger: the Shardfall's red deserts, the Anchor Wastes' cold, Halcyon's dead city, and beyond them lands that few westerners have seen.
-- **The Somnolith rises in the east.** It sits low over the eastern horizon as seen from the moors, and climbs higher the further east you travel. That is why it looks bigger on the road east (the sky step in GG-REGIONS) and why the east is called "under the Stone" in the west. Going east is going toward it, and toward what the fog of war hides on the map.
+- **The west** is old, settled and quiet. **The Tithe Moors**: sheep country, stone villages, barrows and standing stones, the Free Holds' walled hill-forts. **Tithe** is an Ark-salvage town: the moors are scarred with **the Ladders**, the scorch-arcs where Halcyon's Arks tried to rise and fell back, and the village lives on what it digs out of them, in rivalry with other salvage crews. Then **the Reddenwood**, an old red-leaved forest over the Road Builders' ruins, worked by woodcutters and charcoal burners. Weather comes off the western sea.
+- **The middle** is mountain, river and fen. **The Lantern Road** climbs through the sword-schools' passes to Sevenfold Gate; the far side comes down into the great river and **the Arkgrave**, the fen where Halcyon's Arks lie grounded among towns older than they are.
+- **The east** is hotter, then colder, then built. **The Ember Reach** is red desert and canyon, the Ember's kingdom around Cinderhall; **the Ashfells** are volcanic highland, black glass and mines; **the Hoarfrost** is tundra under Halcyon's blue arches, where the herding clans winter; and **Halcyon** is the old empire's city, still lived in, from the Underspire's night markets up to the Choir's Cathedral. Beyond it lie lands that few westerners have seen.
+- **The road flows.** No border is a wall: each land's last stretch already looks like the next, and the next still carries a little of the last.
+- **The Somnolith rises in the east.** It sits low over the eastern horizon as seen from the moors and stands higher the further east you travel, the way a mountain grows as you walk toward it. It hangs over every land alike; no land is named for it, and the eastern lands are no more about it than the western ones. Going east is going toward what the fog of war hides on the map.
 - **Beyond the map:** the southern mountains hide **the Sunward Kingdoms**, rich lowland realms that send traders and envoys up the passes; across the northern sea lie **the Grey Isles**, fishing and whaling folk who trade amber and oil at the coast. Neither is on the caravan's road; both are felt through trade, rumour and refugees.
 
 ## Peoples and realms
@@ -24,7 +25,7 @@ Practical test for any text: *would this line still make sense if the Somnolith 
 |---|---|---|---|
 | **The Free Holds** | a league of hold-lords bound by old oaths, who elect a **High Seat** for life | **Harrowmere**, a lake fortress | succession: the High Seat is old, two houses want the chair, and a third is buying votes with wool money |
 | **The Lantern Road** | the **Lantern Council**, the heads of the sword-schools and shrines, who keep the road and its tolls | **Sevenfold Gate**, the pass town | the tolls: the schools grow rich keeping the road open, and the merchants who pay them want a say |
-| **The Underspire** | a trading city run by its **guild-gangs**; whoever holds the market tolls holds the city | **the Spire Market** | territory and the old taps, fought over street by street |
+| **The Underspire** | the under-city of Halcyon, run by its **guild-gangs**; whoever holds the market tolls holds the city | **the Spire Market** | territory and the old taps, fought over street by street |
 | **The Fen-dark** | no rulers: **kin-circles**, each led by its eldest woman, who meet at the solstice moots | moving moot-grounds among the grounded Arks | who may take a Choir runaway in, and who must give one back |
 | **The Ember** | a warrior kingdom under a **Flame-Throne** won by trial | **Cinderhall**, by the red rivers | whether to trade with the west or raid it; the Infernalists are its heretics, not its rulers |
 | **The Wild** | nomad **clans** following the herds, bound by marriage, not law | none: the clans meet at the great fairs | grazing rights, and the young who leave for the towns |
