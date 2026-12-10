@@ -15,6 +15,25 @@ namespace Convergence.App
         /// <summary>The name every modal and sheet veil carries.</summary>
         public const string ModalVeil = "confirm-veil";
 
+        /// <summary>Pads <paramref name="el"/> by the safe-area insets (<see cref="GameApp.SafeTop"/> etc.) plus
+        /// <paramref name="extra"/>, and re-pads it whenever they change; stops listening once it leaves the panel. Put an
+        /// overlay's controls in such an element and leave its veil / backdrop full-screen (GG-T2833).</summary>
+        public static T SafeArea<T>(T el, float extra = 0f) where T : VisualElement
+        {
+            void Apply()
+            {
+                el.style.paddingTop = GameApp.SafeTop + extra;
+                el.style.paddingBottom = GameApp.SafeBottom + extra;
+                el.style.paddingLeft = GameApp.SafeLeft + extra;
+                el.style.paddingRight = GameApp.SafeRight + extra;
+            }
+            Apply();
+            el.RegisterCallback<AttachToPanelEvent>(_ => { Apply(); GameApp.SafeAreaChanged += Apply; });
+            el.RegisterCallback<DetachFromPanelEvent>(_ => GameApp.SafeAreaChanged -= Apply);
+            if (el.panel != null) GameApp.SafeAreaChanged += Apply;
+            return el;
+        }
+
         /// <summary>A modal window's share of the stage width.</summary>
         public const float ModalWidthPct = 76f;
 
@@ -31,6 +50,7 @@ namespace Convergence.App
             var veil = El("fill veil col center", app.Overlay);
             veil.name = ModalVeil;
             veil.pickingMode = PickingMode.Position;
+            SafeArea(veil); // the veil stays full-screen; the window stands inside the insets
             var w = Panel(veil, null, false, name);
             w.style.width = Length.Percent(ModalWidthPct);
             if (title != null) Heading(title, w); // one line (.kit-heading is nowrap): shrinks, then marquees (GG-T2811)

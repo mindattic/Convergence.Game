@@ -42,6 +42,11 @@ namespace Convergence.App
         /// <summary>Design px of the stage covered by the device's notch / home bar (§26.5).</summary>
         public static float SafeTop { get; private set; }
         public static float SafeBottom { get; private set; }
+        /// <summary>Left / right insets in stage px (a landscape notch); 0 on a portrait phone (GG-T2833).</summary>
+        public static float SafeLeft { get; private set; }
+        public static float SafeRight { get; private set; }
+        /// <summary>Raised when any of the four insets changed (rotation, Thumb margin, the safearea endpoint); <see cref="Ui.SafeArea"/> listens.</summary>
+        public static event Action SafeAreaChanged;
         /// <summary>Raised after the stage is re-fit to a new screen: a new resolution, safe area or density (a Fold folding
         /// or unfolding, a Flip, a window or harness resize, GG-T2028), a new stage size or new insets.</summary>
         public static event Action StageResized;
@@ -402,9 +407,14 @@ namespace Convergence.App
             float safeTop = (Screen.height - safe.yMax) * k, safeBottom = logicalH - safe.yMin * k - thumbMargin;
             var screens = Stage.Q("screens");
             float top = Mathf.Round(Mathf.Max(0f, safeTop - stageTop)), bottom = Mathf.Round(Mathf.Max(0f, stageBottom - safeBottom));
-            bool changed = top != SafeTop || bottom != SafeBottom;
+            float stageLeft = (logicalW - StageWidth) / 2f, stageRight = stageLeft + StageWidth, kx = logicalW / Screen.width;
+            float left = Mathf.Round(Mathf.Max(0f, safe.xMin * kx - stageLeft)), right = Mathf.Round(Mathf.Max(0f, stageRight - safe.xMax * kx));
+            bool changed = top != SafeTop || bottom != SafeBottom || left != SafeLeft || right != SafeRight;
             SafeTop = top;
             SafeBottom = bottom;
+            SafeLeft = left;
+            SafeRight = right;
+            if (changed) SafeAreaChanged?.Invoke();
             screens.style.top = SafeTop;
             screens.style.bottom = SafeBottom;
             return changed;

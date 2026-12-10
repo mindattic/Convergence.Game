@@ -58,12 +58,19 @@ namespace Convergence.App
                 view.ZoomTo(view.Scale > 1.05f ? 1f : DoubleTapZoom);
             });
 
-            var bar = Ui.El("row", veil);
-            bar.style.position = Position.Absolute;
-            bar.style.right = Space.S16; bar.style.top = Space.S16;
+            // Controls live in an inset layer so the Dynamic Island / home bar never cover them (GG-T2833); the veil stays full-screen.
+            var layer = Ui.SafeArea(Ui.El(null, veil), Space.S16);
+            layer.style.position = Position.Absolute;
+            layer.style.left = layer.style.top = layer.style.right = layer.style.bottom = Space.S0;
+            layer.pickingMode = PickingMode.Ignore;
+            layer.style.flexDirection = FlexDirection.Row;
+            layer.style.justifyContent = Justify.SpaceBetween;
+            layer.style.alignItems = Align.FlexStart;
+            var back = RowIcon.IconButton("Back", RowKind.Close, () => Close(), "btn--small", layer);
+            back.name = "art-close";
+            var bar = Ui.El("row", layer);
             Ui.Button("-", () => view.ZoomTo(view.Scale / ButtonStep), "btn--small", bar).name = "art-zoom-out";
             Ui.Button("+", () => view.ZoomTo(view.Scale * ButtonStep), "btn--small", bar).name = "art-zoom-in";
-            RowIcon.IconButton("Close", RowKind.Close, () => Close(), "btn--small", bar).name = "art-close";
         }
 
         /// <summary>Closes the preview if it is up (Back and Escape); true when it was.</summary>
