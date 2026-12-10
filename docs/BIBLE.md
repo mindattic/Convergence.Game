@@ -258,6 +258,7 @@ Definition of done for a feature (also the per-story DoD in [`USER_STORIES.md`](
 5. **Glyph check green** ([GG-LAW-11](#GG-LAW-11)).
 6. **One commit at the end** — verify-then-checkpoint, no mid-phase commits.
 7. **Polish doesn't regress** — for visible or balance-affecting work, the polish pass ([`POLISH.md`](POLISH.md)) scores no dimension below the baseline ([GG-LAW-14](#GG-LAW-14)).
+8. **New UI ships tipped (GG-T2770, from the GG-T2708 audit)** — every icon, stat, badge, gauge, resource and keyword the player sees explains itself through `Ui.TapTip` (a tap; a long-press where the tap already acts; never hover, no pointing-hand cursor). A deliberate exception is marked `Ui.NoTip(el, reason)` (class `no-tip`) with what explains it instead, and listed in [`TAPTIP_AUDIT.md`](TAPTIP_AUDIT.md). The gate is `python tools/harness.py taptip` (dev player, the route `taptipaudit`, `App/Dev/TapTipAudit.cs`): it exits 1 while any audited screen shows a tracked element with neither.
 
 A story is ✅ only when 1–7 hold; otherwise 🟡/⬜ ([GG-LAW-12](#GG-LAW-12)).
 

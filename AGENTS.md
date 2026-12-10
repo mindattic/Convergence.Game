@@ -24,6 +24,9 @@ D:\Projects\MindAttic\GridGame2026 is the frozen design reference — read it, n
 6. **The bible is the brief.** Gameplay changes update docs/BIBLE.md (+ docs/AMENDMENTS.md for deviations)
    and docs/USER_STORIES.md statuses. If a request contradicts the bible, say so and ask.
 7. Commit at verified milestones only; end messages with the session attribution lines.
+8. **New UI ships tipped** (BIBLE §8 item 8, GG-T2770). Every icon, stat, badge, gauge, resource or keyword shown to the
+   player gets `Ui.TapTip` (tap, or long-press where the tap acts; never hover). A deliberate exception uses
+   `Ui.NoTip(el, reason)` and a line in docs/TAPTIP_AUDIT.md. Gate: `python tools/harness.py taptip` exits 1 on any gap.
 
 ## Map
 - `Core/Battle/BattleRunner*.cs` — the rules (setup, movement/pincers, abilities, timeline, enemy turns)

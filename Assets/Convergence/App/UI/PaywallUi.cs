@@ -34,7 +34,7 @@ namespace Convergence.App
             var w = Ui.Modal(label, null, "paywall-window");
             var veil = w.parent;
             veil.name = VeilName;
-            var gauge = Ui.Gauge(0f, w);
+            var gauge = Ui.NoTip(Ui.Gauge(0f, w), "a paid job's transient progress bar under its own label"); // GG-T2770
             gauge.style.width = Length.Percent(100);
             gauge.name = "paywall-gauge";
             var left = Ui.Caption("", w, "dim");

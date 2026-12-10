@@ -454,7 +454,7 @@ namespace Convergence.App
             Buffs.Clear();
             if (statuses.Count == 0) return;
             var (icon, letter, color, _) = statuses[statusBeat % statuses.Count];
-            var pip = Ui.StatusPip(icon, letter, color, 50);
+            var pip = Ui.NoTip(Ui.StatusPip(icon, letter, color, 50), "board stays tappable: the unit hold card lists each status"); // GG-T2770
             pip.name = "statuspip-" + Id;
             Buffs.Add(pip);
         }

@@ -8,7 +8,7 @@ namespace Convergence.App.Dev
     /// <summary>
     /// GG-T2766 (GG-T2708): walks the open screen for the elements a player may want explained (icons, stats, badges,
     /// gauges, resource chips, named by their existing USS classes) and lists those not wired by <see cref="Ui.TapTip"/>
-    /// (no <see cref="Ui.TapTipClass"/> on them or on an ancestor). The automation server's <c>taptipaudit</c> route and
+    /// (no <see cref="Ui.TapTipClass"/> on them or on an ancestor; a deliberate exception carries <see cref="Ui.NoTipClass"/>). The automation server's <c>taptipaudit</c> route and
     /// <c>tools/harness.py taptip</c> call it; docs/TAPTIP_AUDIT.md holds the per-screen gap list.
     /// </summary>
     public static class TapTipAudit
@@ -65,7 +65,7 @@ namespace Convergence.App.Dev
         private static bool Covered(VisualElement e)
         {
             for (var p = e; p != null; p = p.parent)
-                if (p.ClassListContains(Ui.TapTipClass)) return true;
+                if (p.ClassListContains(Ui.TapTipClass) || p.ClassListContains(Ui.NoTipClass)) return true;
             return false;
         }
 

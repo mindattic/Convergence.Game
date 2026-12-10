@@ -11,6 +11,18 @@ namespace Convergence.App
         /// carries, so the dev audit (<c>Dev.TapTipAudit</c>, docs/TAPTIP_AUDIT.md) can tell explained icons from bare ones.</summary>
         public const string TapTipClass = "tappable-tip";
 
+        /// <summary>GG-T2770: the class a deliberate tap-tip exception carries (<see cref="NoTip{T}"/>). The audit
+        /// (<c>Dev.TapTipAudit</c>, <c>tools/harness.py taptip</c>) treats it as covered; docs/TAPTIP_AUDIT.md lists each use.</summary>
+        public const string NoTipClass = "no-tip";
+
+        /// <summary>GG-T2770: marks <paramref name="el"/> as shown without a tap-tip on purpose, so the tap-tip gate passes
+        /// it. <paramref name="reason"/> says why (what explains it instead) and is the code's record of the exception.</summary>
+        public static T NoTip<T>(T el, string reason) where T : VisualElement
+        {
+            el?.AddToClassList(NoTipClass);
+            return el;
+        }
+
         /// <summary>GG-T2766 (GG-T2708's one entry point): <paramref name="el"/> explains itself with the glossary card for
         /// <paramref name="glossaryKey"/> (<see cref="ContentDb.TryTerm"/>). No entry: the element stays inert and unmarked.</summary>
         public static T TapTip<T>(T el, string glossaryKey, bool? acts = null) where T : VisualElement

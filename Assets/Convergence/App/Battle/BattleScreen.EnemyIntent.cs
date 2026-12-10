@@ -115,6 +115,7 @@ namespace Convergence.App
         {
             chip.style.borderLeftColor = chip.style.borderRightColor = chip.style.borderTopColor = chip.style.borderBottomColor = Palette.TeamFoe;
             chip.pickingMode = PickingMode.Ignore;
+            Ui.NoTip(chip, "unpickable over the board so a board tap is never swallowed: the threatened hero's hold card names the hit"); // GG-T2770
             foreach (var l in chip.Query<Label>().ToList()) Fonts.UseHeavy(l);
         }
 

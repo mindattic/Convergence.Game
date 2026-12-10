@@ -900,7 +900,11 @@ def taptip(run="taptip", screens=TAPTIP_SCREENS, battle=True):
         if _wait_screen("battle", 8):
             time.sleep(2.5)
             audit("battle")
-    print("total:", sum(len(v) for v in report.values()), json.dumps({k: len(v) for k, v in report.items()}))
+    total = sum(len(v) for v in report.values())
+    print("total:", total, json.dumps({k: len(v) for k, v in report.items()}))
+    # GG-T2770: the gate. Any shown audited element with neither Ui.TapTip nor Ui.NoTip (a deliberate, reasoned
+    # exception) fails the run.
+    print("TAPTIP OK" if not total else f"TAPTIP FAIL: {total} untipped element(s)")
     return report
 
 
@@ -4488,7 +4492,9 @@ def _dispatch(cmd):
         sys.exit(0 if refold(rest[0] if rest else "refold", device=device) else 1)
     elif cmd == "taptip":
         # taptip [SCREEN ...]  (GG-T2766): list the elements each screen shows with no tap-tip
-        taptip(screens=tuple(sys.argv[2:]) or TAPTIP_SCREENS)
+        # GG-T2770: exits 1 while any gap remains (Ui.NoTip marks the deliberate exceptions)
+        rep = taptip(screens=tuple(sys.argv[2:]) or TAPTIP_SCREENS)
+        sys.exit(1 if any(rep.values()) else 0)
     elif cmd == "a11y":
         # a11y [RUN] [--nocapture] [key=value ...]  (GG-T495, e.g. textsize=130 reducemotion=1 colorblind=1)
         rest = [a for a in sys.argv[2:] if a != "--nocapture"]

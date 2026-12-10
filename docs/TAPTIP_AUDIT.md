@@ -18,6 +18,25 @@ Migrated as proof: `HubScreen.TermTip` (Well Rested on the banner and the Inn li
 (the true-wound pip and the post-battle wound row). The rest moves over in GG-T2767 (hub/region), GG-T2768 (battle)
 and GG-T2769 (heroes/items/shop), using the gap list below.
 
+## The gate and the exceptions (GG-T2770)
+
+`python tools/harness.py taptip [SCREEN ...]` is a gate: it prints `TAPTIP OK` and exits 0 only when no audited screen
+(and the battle) shows a tracked element with neither `Ui.TapTip` (`tappable-tip`) nor `Ui.NoTip` (`no-tip`) on it or an
+ancestor; otherwise `TAPTIP FAIL: N` and exit 1. It runs on a dev player (it needs the Unity player, so it is not part
+of `tools/test.ps1`); run it before closing any ticket that adds or changes UI. The allowlist is the `Ui.NoTip(el,
+reason)` marker in code (`App/UI/Kit/Ui.TapTip.cs`), one per deliberate exception, each listed here:
+
+| Where | Why no tip |
+|---|---|
+| `BattleScreen.EnemyIntent.IntentChip` (intent damage, KO odds) | unpickable over the board so a board tap is never swallowed; the threatened hero's hold card names the hit |
+| `BoardView.ShowStatus` (the unit's status pip) | same; the unit hold card lists each status with its turns left |
+| `PaywallUi.Run` (the job gauge) | a paid job's transient progress bar under its own label |
+
+Not yet gated (no audited screen shows them; see the split-off ticket): `InspectCard`'s status pips and Bond/Trust
+gauges (inside the card that is itself the explanation), `Ui.RoleBadge` (Party, Status, StageConfirm, LevelUp: needs a
+role tip), the LevelUp XP bar, the PostBattle wanderer Trust gauge (still a hover `tooltip`), the ShopHub cosmetics chip.
+A static source-scan test (Tests/Core.Tests) for new untipped constructions is also left for that ticket.
+
 ## How to re-run it
 
 - **Live (the real gap list):** `python tools/harness.py taptip [SCREEN ...]` walks each screen (default: hub, region,
