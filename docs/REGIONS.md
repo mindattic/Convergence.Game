@@ -23,6 +23,8 @@ Status: **Adopted design**, owner direction 2026-12-09 (GG-T2728; this table is 
 6. **One ending.** No postgame: the six postgame regions are folded in, and the last region ends in the Convergence
    (GG-T2721).
 7. **Level band:** about +5 levels over each region's 10 stages; the game ends near level 40.
+   Every campaign stage in stages.json carries an explicit `LevelOverride` = region start + (list position / 2), so a
+   region climbs its band two stages per level, e.g. 1,1,2,2,3,3,4,4,5,5 (GG-T2915); `Progression.RecommendedLevel(index)` is not used.
 8. **Stage ids are stable** (ids are not names). Every existing stage id is kept and placed in a region below, out of
    numeric order where needed; new stages continue each theme's numbering. Names come from Prose (GG-T2716).
 
