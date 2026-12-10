@@ -43,7 +43,7 @@ namespace Convergence.App.Automation
                 case "status": screen = new StatusScreen(hero); break;
                 case "equip": screen = new EquipScreen(hero); break;
                 case "abilities": screen = new AbilitiesScreen(hero); break;
-                case "talents": screen = new SkillTreeScreen(hero); break;
+                case "talents": screen = new SkillHexScreen(hero); break; // GG-T2851: the skill hexagon page
                 case "respec": screen = new RespecScreen(); break;
                 case "party": screen = new PartyScreen(); break;
                 case "shop": screen = new ShopScreen(); break;

@@ -223,7 +223,7 @@ namespace Convergence.App
         {
             string hero = c.TryClass(h.ClassId)?.Name ?? h.ClassId;
             string id = h.ClassId;
-            bool OnAbilities() => GameApp.I.Router.Current is HeroScreen hs && (hs.Id == "abilities" || hs.Id == "talents");
+            bool OnAbilities() => GameApp.I.Router.Current is HeroScreen hs && hs.Id == "abilities" || GameApp.I.Router.Current is SkillHexScreen;
             return new CoachLesson
             {
                 Id = BoardLesson, Kicker = "Camp", Title = "Skill points",
@@ -236,9 +236,9 @@ namespace Convergence.App
                         Done = () => GameApp.I.Router.Current is HeroScreen },
                     new CoachStep { Caption = "Tap Abilities.", Element = () => CampTipOverlay.Find("tab-abilities"), Done = OnAbilities },
                     new CoachStep { Caption = $"Tap the {hero}.", Element = () => CampTipOverlay.Find("hero-pick-" + id),
-                        Done = () => OnAbilities() && GameApp.I.Router.Current is HeroScreen hs && hs.HeroId == id },
-                    new CoachStep { Caption = "Tap Talents.", Element = () => CampTipOverlay.Find("tab-talents"),
-                        Done = () => GameApp.I.Router.Current is HeroScreen hs && hs.Id == "talents" },
+                        Done = () => GameApp.I.Router.Current is HeroScreen hs && hs.Id == "abilities" && hs.HeroId == id || GameApp.I.Router.Current is SkillHexScreen sx && sx.HeroId == id },
+                    new CoachStep { Caption = "Tap Skill Hex.", Element = () => CampTipOverlay.Find("abilities-skillhex"),
+                        Done = () => GameApp.I.Router.Current is SkillHexScreen },
                     new CoachStep { Caption = "Tap a node next to your trail to see its route and cost, then Buy route.",
                         Element = () => CampTipOverlay.Find("hex-board"), Info = true },
                 },

@@ -477,7 +477,7 @@ namespace Convergence.App
                 return next();
             }
             CampTips.MarkSeen(s, Training.TipStation); // this lesson is the training tip
-            var screen = new HeroScreen(HeroScreen.AbilitiesTabIndex, plan.Hero.ClassId, AbilitiesTab.TalentsSub);
+            var screen = new SkillHexScreen(plan.Hero.ClassId); // GG-T2851: the guided lesson heads the skill hexagon page
             string hero = app.Content.TryClass(plan.Hero.ClassId)?.Name ?? plan.Hero.ClassId;
             bool Learned() => app.Save != s || s.Hero(Training.LearnHero)?.Known.Contains(Training.LearnSkill) == true;
             int tries = 0;
