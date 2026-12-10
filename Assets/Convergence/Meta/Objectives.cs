@@ -14,7 +14,8 @@ namespace Convergence.Meta
         /// <summary>The tracked quest the line follows, once the prologue is over; null during it.</summary>
         public string QuestId;
         /// <summary>GG-T2633: the road stop (<see cref="Progression.EntryKey"/> of a major) the line names on region
-        /// <see cref="RegionId"/>'s road; a tap opens that road at it. Null for a quest or prologue line.</summary>
+        /// <see cref="RegionId"/>'s road; a tap opens that road at it. GG-T2888: a prologue line names its next prologue
+        /// stop (a <see cref="RoadDot.Prologue"/> dot id) on greenvalley's road. Null for a quest line.</summary>
         public string RoadKey;
     }
 
@@ -32,7 +33,7 @@ namespace Convergence.Meta
         {
             if (s == null) return null;
             var step = Onboarding.Next(s, c).Step;
-            if (step != OnboardingStep.Done) return Prologue(c, step);
+            if (step != OnboardingStep.Done) return Prologue(c, s, step);
             // GG-T2633: a quest ready to hand in first, then the next stop on the road, then the quest under way.
             var t = Tracked(c, s);
             if (t?.QuestId != null && c.TryQuest(t.QuestId) is QuestDef q && Quests.IsReady(c, s, q)) return t;
@@ -64,8 +65,11 @@ namespace Convergence.Meta
             return null;
         }
 
-        /// <summary>The prologue step's line, or null for a step outside the prologue (the old crawl, drills and Camp intro).</summary>
-        public static Objective Prologue(ContentDb c, OnboardingStep step)
+        /// <summary>The prologue step's line, or null for a step outside the prologue (the old crawl, drills and Camp intro).
+        /// GG-T2888: a step played on greenvalley's road names the stop it waits on next
+        /// (<see cref="RegionRoad.NextPrologueStop"/>) as <see cref="Objective.RoadKey"/>, so a tap opens the road at it; a
+        /// step played off the road (Wake, Crawl, Hamlet, Shop, Equip, Withdraw) keeps its line with no place to show.</summary>
+        public static Objective Prologue(ContentDb c, SaveData s, OnboardingStep step)
         {
             bool prologue = c?.Campaign?.Prologue != null && c.Campaign.Prologue.Count > 0;
             switch (step)
@@ -75,16 +79,47 @@ namespace Convergence.Meta
                 case OnboardingStep.HubIntro:
                 case OnboardingStep.Done:
                     return null;
-                case OnboardingStep.Shop: return At(c, "Buy a Healing Potion", Hamlet);
-                case OnboardingStep.Equip: return At(c, "Equip the Healing Potion", Hamlet);
+                case OnboardingStep.Shop: return new Objective { Text = "Buy a Healing Potion" };
+                case OnboardingStep.Equip: return new Objective { Text = "Equip the Healing Potion" };
+                case OnboardingStep.Withdraw: return new Objective { Text = "Cross the Tithe Bridge" };
+                case OnboardingStep.FirstFight:
+                case OnboardingStep.Road:
                 case OnboardingStep.Bridge:
-                case OnboardingStep.Withdraw: return At(c, "Cross the Tithe Bridge", Bridge);
-                case OnboardingStep.Learn: return At(c, "Learn Sunder", Hamlet);
-                case OnboardingStep.Rematch: return At(c, "Face the Collector at the bridge", Bridge);
-                case OnboardingStep.Stone: return At(c, "Wake the Sleeping Stone", WardStone);
-                default: return At(c, "Reach the hamlet", Hamlet); // Wake, FirstFight, Crawl, Road, Hamlet
+                case OnboardingStep.Learn:
+                case OnboardingStep.Rematch:
+                case OnboardingStep.Stone:
+                    return OnRoad(c, s, step);
+                default: return new Objective { Text = "Reach the hamlet" }; // Wake, Crawl, Hamlet
             }
         }
+
+        /// <summary>GG-T2888: a road step's line, pointing at its next unpassed stop on greenvalley's road. A battle with
+        /// no authored line (the vault, the ambush) reads as its stage's name, as <see cref="NextStop"/> names a battle.</summary>
+        private static Objective OnRoad(ContentDb c, SaveData s, OnboardingStep step)
+        {
+            string key = RegionRoad.NextPrologueStop(c, s, step);
+            string text;
+            switch (step)
+            {
+                case OnboardingStep.Bridge: text = "Cross the Tithe Bridge"; break;
+                case OnboardingStep.Learn: text = "Learn Sunder"; break;
+                case OnboardingStep.Rematch: text = "Face the Collector at the bridge"; break;
+                case OnboardingStep.Stone:
+                    text = key != null && key.Equals(LearnBoltKey, StringComparison.OrdinalIgnoreCase) ? "Learn Bolt" : "Wake the Sleeping Stone";
+                    break;
+                default:
+                    const string stage = "Stage:";
+                    string name = key != null && key.StartsWith(stage, StringComparison.OrdinalIgnoreCase)
+                        ? c?.TryStage(key.Substring(stage.Length))?.Name : null;
+                    text = !string.IsNullOrWhiteSpace(name) ? name.Trim() : step == OnboardingStep.FirstFight ? "Wake in the vault" : "Reach the hamlet";
+                    break;
+            }
+            var o = new Objective { Text = text };
+            if (key != null) { o.RegionId = RegionRoad.PrologueRegion; o.RoadKey = key; }
+            return o;
+        }
+
+        private static readonly string LearnBoltKey = "Cutscene:" + RegionRoad.LearnBoltBeat;
 
         /// <summary>The tracked quest's line: "Hand in" once it is ready, else its name with progress when it counts more
         /// than one. A Clear-stage quest points at the node holding that stage.</summary>
@@ -106,13 +141,6 @@ namespace Convergence.Meta
                     o.RegionId = r.Id; o.NodeId = n.Id;
                     break;
                 }
-            return o;
-        }
-
-        private static Objective At(ContentDb c, string text, string node)
-        {
-            var o = new Objective { Text = text };
-            if (c?.Node(PrologueRegion, node) != null) { o.RegionId = PrologueRegion; o.NodeId = node; }
             return o;
         }
     }

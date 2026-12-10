@@ -387,30 +387,10 @@ namespace Convergence.App
 
         // ---- GG-T2886 (GG-T2882 part 2): the prologue played at its stops on greenvalley's road ----
 
-        /// <summary>Step <paramref name="step"/>'s stops on greenvalley's road (RegionRoad.AddPrologue dot ids), in walking
-        /// order: the vault, the ambush, the bridge skirmish then fight, the Learn Sunder beat, the rematch, and the Learn Bolt
-        /// beat, Stone beat and ward. Only stops the road holds; empty for a step played off the road (or with no road).</summary>
-        private static List<string> StepStops(ContentDb c, SaveData s, OnboardingStep step)
-        {
-            var keys = new List<string>();
-            string Stage(int n) => PrologueStage(c, n) is StageDef st ? Progression.EntryKey(new EntryDef { Kind = EntryKind.Stage, Id = st.Id }) : null;
-            string Beat(string id) => Progression.EntryKey(new EntryDef { Kind = EntryKind.Cutscene, Id = id });
-            switch (step)
-            {
-                case OnboardingStep.FirstFight: keys.Add(Stage(VaultBattle)); break;
-                case OnboardingStep.Road: keys.Add(Stage(AmbushBattle)); break;
-                case OnboardingStep.Bridge: keys.Add(Stage(SkirmishBattle)); keys.Add(Stage(BridgeBattle)); break;
-                case OnboardingStep.Learn: keys.Add(Beat(RegionRoad.LearnSunderBeat)); break;
-                case OnboardingStep.Rematch: keys.Add(Stage(RematchBattle)); break;
-                case OnboardingStep.Stone:
-                    keys.Add(Beat(RegionRoad.LearnBoltBeat)); keys.Add(Beat(RegionRoad.StoneBeat)); keys.Add(Stage(WardBattle)); break;
-                default: return keys;
-            }
-            if (c?.Region(RegionRoad.PrologueRegion) == null) return new List<string>();
-            var road = RegionRoad.Build(c, s, RegionRoad.PrologueRegion);
-            keys.RemoveAll(k => k == null || road.Dot(k)?.Prologue != true);
-            return keys;
-        }
+        /// <summary>Step <paramref name="step"/>'s stops on greenvalley's road, in walking order
+        /// (<see cref="RegionRoad.PrologueStepStops"/>, GG-T2888 shares it with the objective line).</summary>
+        private static List<string> StepStops(ContentDb c, SaveData s, OnboardingStep step) =>
+            RegionRoad.PrologueStepStops(c, s, step);
 
         /// <summary>The save's prologue step index, or -1 outside the prologue.</summary>
         private static int CurrentStep(ContentDb c, SaveData s) =>

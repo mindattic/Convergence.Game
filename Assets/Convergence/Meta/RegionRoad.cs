@@ -292,6 +292,39 @@ namespace Convergence.Meta
             for (int i = 0; i < Approach.Dots.Count; i++) Approach.Dots[i].Index = i;
         }
 
+        /// <summary>GG-T2886/GG-T2888: prologue step <paramref name="step"/>'s stops on greenvalley's road (<see cref="AddPrologue"/>
+        /// dot ids), in walking order: the vault, the ambush, the bridge skirmish then fight, the Learn Sunder beat, the rematch,
+        /// and the Learn Bolt beat, Stone beat and ward. Only stops the road holds; empty for a step played off the road (Wake,
+        /// Crawl, Hamlet, Shop, Equip, Withdraw) or with no road.</summary>
+        public static List<string> PrologueStepStops(ContentDb c, SaveData s, OnboardingStep step)
+        {
+            var keys = new List<string>();
+            var order = c?.Campaign?.Prologue;
+            string Stage(int n) => order != null && n < order.Count && c.TryStage(order[n]) is StageDef st
+                ? Progression.EntryKey(new EntryDef { Kind = EntryKind.Stage, Id = st.Id }) : null;
+            string Beat(string id) => Progression.EntryKey(new EntryDef { Kind = EntryKind.Cutscene, Id = id });
+            switch (step)
+            {
+                case OnboardingStep.FirstFight: keys.Add(Stage(0)); break;
+                case OnboardingStep.Road: keys.Add(Stage(1)); break;
+                case OnboardingStep.Bridge: keys.Add(Stage(2)); keys.Add(Stage(3)); break;
+                case OnboardingStep.Learn: keys.Add(Beat(LearnSunderBeat)); break;
+                case OnboardingStep.Rematch: keys.Add(Stage(PrologueRematch)); break;
+                case OnboardingStep.Stone:
+                    keys.Add(Beat(LearnBoltBeat)); keys.Add(Beat(StoneBeat)); keys.Add(Stage(PrologueWard)); break;
+                default: return keys;
+            }
+            if (Progression.Region(c, PrologueRegion) == null) return new List<string>();
+            var road = Build(c, s, PrologueRegion);
+            keys.RemoveAll(k => k == null || road.Dot(k)?.Prologue != true);
+            return keys;
+        }
+
+        /// <summary>GG-T2888: the stop prologue step <paramref name="step"/> waits on next: its first stop
+        /// (<see cref="PrologueStepStops"/>) not yet passed; null when it has none left (or none on the road).</summary>
+        public static string NextPrologueStop(ContentDb c, SaveData s, OnboardingStep step) =>
+            PrologueStepStops(c, s, step).Find(k => !ProloguePassed(s, k));
+
         /// <summary>Records prologue stop <paramref name="key"/> (a <see cref="RoadDot.Prologue"/> dot id) passed in
         /// greenvalley's <see cref="RoadSave.Prologue"/>.</summary>
         public static void PassPrologue(SaveData s, string key)
