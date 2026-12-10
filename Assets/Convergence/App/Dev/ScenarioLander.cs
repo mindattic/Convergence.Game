@@ -40,6 +40,8 @@ namespace Convergence.App.Dev
                 ["rename"] = (screen, path) => screen is RegionScreen r && path.Count > 0 && r.RenameEntry(string.Join("/", path)),
                 // GG-T2758: "win" ends the battle as a victory (DevWin) once its intro has played; "win:trust" first fills the
                 // wanderer's trust gauge, so a held request (ScenarioDef.Requests) hands its item over on the results screen.
+                // GG-T2762: "callout" pins the wanderer's arrival line (a request hero's ask) once the intro has played.
+                ["callout"] = (screen, _) => screen is BattleScreen b && b.DevCallout(),
                 ["win"] = (screen, path) => screen is BattleScreen b && (path.Count == 0 || !string.Equals(path[0], "trust", StringComparison.OrdinalIgnoreCase) || b.DevFillTrust()) && b.DevWin(),
             };
 

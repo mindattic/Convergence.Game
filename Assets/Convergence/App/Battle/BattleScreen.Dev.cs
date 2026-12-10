@@ -28,6 +28,20 @@ namespace Convergence.App
             return true;
         }
 
+        /// <summary>GG-T2762 (scenario <c>open: "callout"</c>): once the intro has played out, says the standing wanderer's
+        /// arrival line (<see cref="Callout"/>) again and pins it, so a shot catches what is otherwise a 1.6 s billboard that
+        /// plays before the scenario's screenshot. False while no wanderer stands or the turn is still playing.</summary>
+        public bool DevCallout()
+        {
+            if (!CanCommand()) return false;
+            var w = State?.Units.Find(u => u.Wanderer && u.Alive && u.IsHero);
+            if (w == null) return false;
+            Billboard(Callout(w), null, Palette.Wanderer);
+            var rows = BillboardRows(billboard);
+            if (rows.Count > 0) rows[rows.Count - 1].userData = new object(); // RetireBillboardRow's token no longer matches
+            return true;
+        }
+
         private void DevCheatRows(VisualElement w, Action close)
         {
             Ui.Section("Developer", w).name = "pause-dev";
