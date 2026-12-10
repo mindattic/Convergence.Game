@@ -47,10 +47,18 @@ def load(name):
 CLASSES = {c["Id"]: c for c in load("classes")}
 GROUPS = {g["Id"]: g for g in load("encounters")}
 STAGES = {s["Id"]: s for s in load("stages")}
+def theme_stage_ids(t) -> list:
+    """A campaign theme's stage ids in order: its Entries whose Kind is Stage (GG-T2606), or the older Stages list."""
+    entries = t.get("Entries")
+    if entries is not None:
+        return [e["Id"] for e in entries if isinstance(e, dict) and e.get("Kind") == "Stage" and e.get("Id")]
+    return list(t.get("Stages") or t.get("stages") or [])
+
+
 with open(os.path.join(CONTENT, "campaign.json"), encoding="utf-8") as _f:
     THEMES = json.load(_f)["Themes"]
-CAMPAIGN = [sid for t in THEMES for sid in t["Stages"]]
-REGION_OF = {sid: t["Id"] for t in THEMES for sid in t["Stages"]}
+CAMPAIGN = [sid for t in THEMES for sid in theme_stage_ids(t)]
+REGION_OF = {sid: t["Id"] for t in THEMES for sid in theme_stage_ids(t)}
 
 
 def csround(x):

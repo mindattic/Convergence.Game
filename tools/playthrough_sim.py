@@ -51,12 +51,20 @@ ROOT = H.ROOT
 LOG = os.path.join(ROOT, "artifacts", RUN, "play.jsonl")
 CONTENT = os.path.join(ROOT, "Assets", "Convergence", "Resources", "Content")
 
+def theme_stage_ids(t) -> list:
+    """A campaign theme's stage ids in order: its Entries whose Kind is Stage (GG-T2606), or the older Stages list."""
+    entries = t.get("Entries")
+    if entries is not None:
+        return [e["Id"] for e in entries if isinstance(e, dict) and e.get("Kind") == "Stage" and e.get("Id")]
+    return list(t.get("Stages") or t.get("stages") or [])
+
+
 _campaign = json.load(open(os.path.join(CONTENT, "campaign.json"), encoding="utf-8"))
 _themes = _campaign["Themes"]
-THEME_OF = {sid: (t.get("Id") or t.get("id")) for t in _themes for sid in (t.get("Stages") or t.get("stages"))}
+THEME_OF = {sid: (t.get("Id") or t.get("id")) for t in _themes for sid in theme_stage_ids(t)}
 # The game's own play order (ContentDb.CampaignStages: themes in order, stages in order) -- the index
 # HighestClearedStage counts in. stages.json also holds test and synthetic stages, so its file order isn't it.
-STAGE_IDS = [sid for t in _themes for sid in (t.get("Stages") or t.get("stages"))]
+STAGE_IDS = [sid for t in _themes for sid in theme_stage_ids(t)]
 
 
 def log(kind, **kw):

@@ -250,10 +250,18 @@ def uicheck():
     return {"ok": r.returncode == 0, "tail": (r.stdout + r.stderr).strip().splitlines()[-3:], "report": rep if summary else None}
 
 
+def theme_stage_ids(t) -> list:
+    """A campaign theme's stage ids in order: its Entries whose Kind is Stage (GG-T2606), or the older Stages list."""
+    entries = t.get("Entries")
+    if entries is not None:
+        return [e["Id"] for e in entries if isinstance(e, dict) and e.get("Kind") == "Stage" and e.get("Id")]
+    return list(t.get("Stages") or t.get("stages") or [])
+
+
 def campaign_order():
     try:
         camp = json.load(open(os.path.join(ROOT, "Assets", "Convergence", "Resources", "Content", "campaign.json"), encoding="utf-8"))
-        return [sid for t in camp["Themes"] for sid in t["Stages"]]
+        return [sid for t in camp["Themes"] for sid in theme_stage_ids(t)]
     except Exception:
         return []
 

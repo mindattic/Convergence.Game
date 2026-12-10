@@ -78,6 +78,14 @@ def md5(path):
         return hashlib.md5(f.read()).hexdigest()
 
 
+def theme_stage_ids(t) -> list:
+    """A campaign theme's stage ids in order: its Entries whose Kind is Stage (GG-T2606), or the older Stages list."""
+    entries = t.get("Entries")
+    if entries is not None:
+        return [e["Id"] for e in entries if isinstance(e, dict) and e.get("Kind") == "Stage" and e.get("Id")]
+    return list(t.get("Stages") or t.get("stages") or [])
+
+
 def report(root):
     r = Res(root)
     classes_list = r.load("classes")
@@ -90,7 +98,7 @@ def report(root):
     # Campaign order: stage numbers 1..N, the main campaign ends at Ending.Stage.
     order, stage_theme = [], {}
     for t in camp.get("Themes", []):
-        for sid in t.get("Stages", []):
+        for sid in theme_stage_ids(t):
             order.append(sid)
             stage_theme[sid] = t["Id"]
     ending = (camp.get("Ending") or {}).get("Stage")

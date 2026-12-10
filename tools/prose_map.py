@@ -161,9 +161,9 @@ def build(content: dict) -> dict:
             "summary": t.get("Blurb") or first_paragraph(t.get("Crawl")), "details": details,
             "tags": ["region", "main" if main else "postgame"],
         })
-        for sid in t.get("Stages") or []:
+        for sid in K.theme_stage_ids(t):
             stage_theme[sid] = t["Id"]
-        if camp.get("Ending", {}).get("Stage") in (t.get("Stages") or []):
+        if camp.get("Ending", {}).get("Stage") in K.theme_stage_ids(t):
             main = False
     # Travel geography: road-to along the campaign order (main route, then on into the postgame), contains from a
     # region to its stages, extends from a postgame region to the main region its stages belong to (stages.json
@@ -175,10 +175,10 @@ def build(content: dict) -> dict:
     theme_ids = {t["Id"] for t in themes}
     for t in themes:
         ent = by_theme[K.place_entity(t["Id"])]
-        for sid in t.get("Stages") or []:
+        for sid in K.theme_stage_ids(t):
             if sid in stages and not stages[sid].get("IsTest"):
                 ent.setdefault("relations", []).append({"to": K.place_entity(sid), "kind": "contains"})
-        homes = sorted({stages[s].get("Theme") for s in t.get("Stages") or [] if s in stages} - {t["Id"], None})
+        homes = sorted({stages[s].get("Theme") for s in K.theme_stage_ids(t) if s in stages} - {t["Id"], None})
         for h in homes:
             if h in theme_ids:
                 ent.setdefault("relations", []).append({"to": K.place_entity(h), "kind": "extends"})
@@ -186,7 +186,7 @@ def build(content: dict) -> dict:
             if other in theme_ids:
                 ent.setdefault("relations", []).append({"to": K.place_entity(other), "kind": kind})
     for t in themes:
-        for i, sid in enumerate(t.get("Stages") or []):
+        for i, sid in enumerate(K.theme_stage_ids(t)):
             s = stages.get(sid)
             if not s or s.get("IsTest"):
                 continue

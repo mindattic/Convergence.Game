@@ -28,6 +28,14 @@ DIALOGUES = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.
                                         "Assets", "Convergence", "Resources", "Content", "dialogues.json"), encoding="utf-8"))
 
 
+def theme_stage_ids(t) -> list:
+    """A campaign theme's stage ids in order: its Entries whose Kind is Stage (GG-T2606), or the older Stages list."""
+    entries = t.get("Entries")
+    if entries is not None:
+        return [e["Id"] for e in entries if isinstance(e, dict) and e.get("Kind") == "Stage" and e.get("Id")]
+    return list(t.get("Stages") or t.get("stages") or [])
+
+
 def check(name, ok, detail=""):
     results.append({"check": name, "ok": bool(ok), "detail": detail})
     print(("PASS " if ok else "FAIL ") + name + (f" — {detail}" if detail and not ok else ""))
@@ -237,7 +245,7 @@ def main():
         check("tutorial shows the suggested move right away", bool(h.call("banner").get("hint")))
 
         # GG-T456/GG-T546: a stage draws its track from its region's playlist (Music, topped up from MusicBorrow).
-        theme = next((t for t in CAMPAIGN.get("Themes", []) if "greenvalley-01" in t.get("Stages", [])), {})
+        theme = next((t for t in CAMPAIGN.get("Themes", []) if "greenvalley-01" in theme_stage_ids(t)), {})
         track = h.call("music")["track"]
         check("battle music", track in theme.get("Music", []) + theme.get("MusicBorrow", []), f"{track} not in {theme.get('Id')}'s playlist")
 

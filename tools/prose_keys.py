@@ -304,14 +304,22 @@ def game_keys(content: dict) -> dict:
     return keys
 
 
+def theme_stage_ids(t) -> list:
+    """A campaign theme's stage ids in order: its Entries whose Kind is Stage (GG-T2606), or the older Stages list."""
+    entries = t.get("Entries")
+    if entries is not None:
+        return [e["Id"] for e in entries if isinstance(e, dict) and e.get("Kind") == "Stage" and e.get("Id")]
+    return list(t.get("Stages") or t.get("stages") or [])
+
+
 def campaign_stage_ids(content: dict) -> list:
-    """(theme id, stage id) for every campaign stage the mapper emits as a place: in a theme's Stages, defined in
+    """(theme id, stage id) for every campaign stage the mapper emits as a place: in a theme's Stage entries, defined in
     stages.json, not a test stage. Campaign order."""
     camp = content.get("campaign") or {}
     stages = {s["Id"]: s for s in content.get("stages") or [] if isinstance(s, dict) and s.get("Id")}
     out = []
     for t in (camp.get("Themes") or []) if isinstance(camp, dict) else []:
-        for sid in t.get("Stages") or []:
+        for sid in theme_stage_ids(t):
             if t.get("Id") and sid in stages and not stages[sid].get("IsTest"):
                 out.append((t["Id"], sid))
     return out
