@@ -24,7 +24,7 @@ namespace Convergence.Meta
 
     public sealed class SaveData
     {
-        public const int CurrentVersion = 35;
+        public const int CurrentVersion = 36;
 
         public int Version = CurrentVersion;
         public string Name = "Lightbearer";
@@ -169,6 +169,14 @@ namespace Convergence.Meta
         /// <summary>GG-T1778: the overworld (<see cref="WorldSave"/>, BIBLE §28.13). Save v26: an older save starts camped at
         /// its furthest cleared stage's node.</summary>
         public WorldSave World = new WorldSave();
+        /// <summary>At camp, off the road (<see cref="TravelRules.OnTheRoad"/>). GG-T1790: a new game starts at camp.
+        /// GG-T2739: held here rather than on <see cref="World"/> so it outlives the world save; save v36 moves an older
+        /// save's <see cref="WorldSave.Camped"/> here.</summary>
+        public bool Camped = true;
+        /// <summary>GG-T1785, GG-T1927: the party mana pool's points after the last battle won on the road (§3.1.0); they start
+        /// the next battle while the caravan stays on the road (<see cref="TravelRules.StartMana"/>). 0 at camp. GG-T2739: save
+        /// v36 moves an older save's <see cref="WorldSave.CarriedMana"/> here.</summary>
+        public int CarriedMana;
         /// <summary>GG-T2616 (§34.3): Camp Kits held, 0..<see cref="CampKits.Cap"/>. Placing a new camp spends one
         /// (<see cref="CampKits.MakeCamp"/>). Save v35: an older save starts with <see cref="CampKits.MigratedStart"/>.</summary>
         public int CampKitCount;

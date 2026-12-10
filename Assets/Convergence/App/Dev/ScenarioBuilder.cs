@@ -52,7 +52,7 @@ namespace Convergence.App.Dev
             gold = Save.Gold,
             food = Save.World.Food,
             onTheRoad = TravelRules.OnTheRoad(Save),
-            carriedMana = Save.World.CarriedMana,
+            carriedMana = Save.CarriedMana,
         };
     }
 
@@ -244,7 +244,7 @@ namespace Convergence.App.Dev
             if (def.OnTheRoad ?? true)
             {
                 TravelRules.SetOut(s);
-                s.World.CarriedMana = Math.Max(0, def.CarriedOrbs ?? 0) * BattleConfig.ManaPointsPerOrb;
+                s.CarriedMana = Math.Max(0, def.CarriedOrbs ?? 0) * BattleConfig.ManaPointsPerOrb;
             }
             else TravelRules.MakeCamp(s);
             if (!string.IsNullOrWhiteSpace(def.Onboarding))

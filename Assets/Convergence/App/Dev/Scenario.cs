@@ -27,7 +27,7 @@ namespace Convergence.App.Dev
         public int? Food;
         public bool? OnTheRoad;
         /// <summary>Whole orbs of mana carried on the road; each is <see cref="Convergence.Core.Battle.BattleConfig.ManaPointsPerOrb"/>
-        /// points of <see cref="Convergence.Meta.WorldSave.CarriedMana"/> (GG-T1927).</summary>
+        /// points of <see cref="Convergence.Meta.SaveData.CarriedMana"/> (GG-T1927).</summary>
         public int? CarriedOrbs;
         /// <summary>Every Camp NPC joined, so every station is open.</summary>
         public bool AllFeatures;

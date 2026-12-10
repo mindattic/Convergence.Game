@@ -204,20 +204,20 @@ namespace Convergence.Tests
         public void A_win_on_the_road_carries_its_mana_and_wounds_into_the_next_battle_with_rest_closed()
         {
             var c = Real; var s = Progression.NewGame(c, "Ex");
-            Assert.That(s.World.Camped, Is.True, "a new game starts at camp");
+            Assert.That(s.Camped, Is.True, "a new game starts at camp");
             var theme = c.Campaign.Themes[0];
             var b1 = Fight(c, s, theme.Stages[0], true);
             GrantMana(b1, 4);
             var rep = BattleFactory.Commit(c, s, b1);
             Assert.That(TravelRules.OnTheRoad(s), Is.True);
-            Assert.That(s.World.CarriedMana, Is.EqualTo(b1.PartyMana));
+            Assert.That(s.CarriedMana, Is.EqualTo(b1.PartyMana));
             Assert.That(rep.CarriedMana, Is.EqualTo(b1.PartyMana));
             Assert.That(rep.OrbDust, Is.EqualTo(0), "carried mana settles at the battle that keeps it");
             s.Roster[0].Hp = 1;
             Assert.That(CampRestService.Rest(s, out _).Ok, Is.False, "no camp rest on the road");
             Assert.That(s.Roster[0].Hp, Is.EqualTo(1), "wounds stay on the road");
             var setup = BattleFactory.Build(c, s, theme.Stages[1], 3);
-            Assert.That(setup.StartMana, Is.EqualTo(s.World.CarriedMana));
+            Assert.That(setup.StartMana, Is.EqualTo(s.CarriedMana));
             var b2 = BattleEngine.Create(c, setup, new List<BattleEvent>());
             Assert.That(b2.PartyMana >= System.Math.Min(setup.StartMana, BattleConfig.PartyManaCapacity), Is.True, "carried mana seeds the next battle's pool");
         }
@@ -232,8 +232,8 @@ namespace Convergence.Tests
             BattleFactory.Commit(c, s, b1);
             Assume.That(TravelRules.OnTheRoad(s), Is.True);
             var lost = BattleFactory.Commit(c, s, Fight(c, s, theme.Stages[1], false));
-            Assert.That(s.World.Camped, Is.True);
-            Assert.That(s.World.CarriedMana, Is.EqualTo(0));
+            Assert.That(s.Camped, Is.True);
+            Assert.That(s.CarriedMana, Is.EqualTo(0));
             Assert.That(lost.CarriedMana, Is.EqualTo(0));
             Assert.That(BattleFactory.Build(c, s, theme.Stages[0], 3).StartMana, Is.EqualTo(0));
         }
@@ -308,7 +308,7 @@ namespace Convergence.Tests
             b2.Phase = BattlePhase.Retreated;
             var rep = BattleFactory.Commit(c, s, b2);
 
-            Assert.That(s.World.Camped, Is.True);
+            Assert.That(s.Camped, Is.True);
             int expectedKeep = (int)System.Math.Floor(60 * BattleConfig.RetreatKeepFraction);
             Assert.That(s.Gold, Is.EqualTo(goldAfterBattle1 + expectedKeep));
         }

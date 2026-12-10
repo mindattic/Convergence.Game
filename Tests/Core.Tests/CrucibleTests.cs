@@ -348,7 +348,7 @@ namespace Convergence.Tests
             Assert.That(s.HighestClearedStage, Is.EqualTo(1));
             Assert.That(s.ClearedStages, Is.EquivalentTo(cleared));
             Assert.That(s.LastStage, Is.EqualTo(c.CampaignStages()[1].Id));
-            Assert.That(s.World.Camped, Is.True);
+            Assert.That(s.Camped, Is.True);
             Assert.That(Progression.UnlockedSlots(s), Is.EqualTo(slots));
             Assert.That(s.SeenCrawls, Is.EquivalentTo(crawls));
             Assert.That(s.Roster.Count, Is.EqualTo(roster));

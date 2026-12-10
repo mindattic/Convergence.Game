@@ -5,7 +5,7 @@ using Convergence.Core.World;
 namespace Convergence.Meta
 {
     /// <summary>GG-T1785 (BIBLE §28, GG-T1705): travel replaces expeditions. The caravan is on the road whenever it is not
-    /// camped (<see cref="WorldSave.Camped"/>); launching a battle from camp sets out. A win on the road carries the party
+    /// camped (<see cref="SaveData.Camped"/>); launching a battle from camp sets out. A win on the road carries the party
     /// mana pool's points into the next battle and wounds stay; a loss falls back to camp with no mana. Camp rest (<see cref="CampRestService"/>)
     /// heals the whole roster for free, and the Medic Wagon (<see cref="MedicWagon"/>) patches wounds after each win (GG-T2058).
     /// Wired in GG-T1790: BattleFactory.Build/Commit, the Inn (camp rest) and the launcher; GG-T1786 retired the Expeditions
@@ -16,27 +16,27 @@ namespace Convergence.Meta
     /// whether it is retired. Its data stays in place, unused by travel.</summary>
     public static class TravelRules
     {
-        public static bool OnTheRoad(SaveData s) => s?.World != null && !s.World.Camped;
+        public static bool OnTheRoad(SaveData s) => s?.World != null && !s.Camped;
 
         /// <summary>A battle launched from camp sets out: the caravan is on the road from then on.</summary>
         public static void SetOut(SaveData s)
         {
-            if (s?.World == null || !s.World.Camped) return;
-            s.World.Camped = false;
-            s.World.CarriedMana = 0;
+            if (s?.World == null || !s.Camped) return;
+            s.Camped = false;
+            s.CarriedMana = 0;
         }
 
         /// <summary>Makes camp: off the road, nothing carried.</summary>
         public static void MakeCamp(SaveData s)
         {
-            if (s?.World == null) return;
-            s.World.Camped = true;
-            s.World.CarriedMana = 0;
+            if (s == null) return;
+            s.Camped = true;
+            s.CarriedMana = 0;
         }
 
         /// <summary>Points of mana the next battle starts with: the party pool the last win on the road ended with (§3.1.0);
         /// none at camp.</summary>
-        public static int StartMana(SaveData s) => OnTheRoad(s) ? Math.Max(0, s.World.CarriedMana) : 0;
+        public static int StartMana(SaveData s) => OnTheRoad(s) ? Math.Max(0, s.CarriedMana) : 0;
 
         /// <summary>After a battle (wounds are already written by the commit): a win has the Medic Wagon patch the party,
         /// camped or not (GG-T2058: wounds carry from battle to battle until the Inn or the wagon heals them). On the road a
@@ -52,8 +52,8 @@ namespace Convergence.Meta
                 MakeCamp(s);
                 return 0;
             }
-            s.World.CarriedMana = Math.Max(0, manaLeft);
-            return s.World.CarriedMana;
+            s.CarriedMana = Math.Max(0, manaLeft);
+            return s.CarriedMana;
         }
     }
 

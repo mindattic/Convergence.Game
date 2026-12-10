@@ -364,10 +364,10 @@ namespace Convergence.Tests
         {
             var c = Real; var s = Progression.NewGame(c, "OT");
             var stage = c.Campaign.Themes[0].Stages[0];
-            s.World.CarriedMana = 450; // a stale count at camp never seeds a battle
+            s.CarriedMana = 450; // a stale count at camp never seeds a battle
             Assert.That(BattleFactory.Build(c, s, stage, 1).StartMana, Is.EqualTo(0));
             TravelRules.SetOut(s);
-            s.World.CarriedMana = 450;
+            s.CarriedMana = 450;
             Assert.That(BattleFactory.Build(c, s, stage, 1).StartMana, Is.EqualTo(450));
         }
 
@@ -377,11 +377,11 @@ namespace Convergence.Tests
             // GG-T1786: the results screen's To Camp (and the Rest row) make camp through TravelRules.MakeCamp.
             var c = Real; var s = Progression.NewGame(c, "AB");
             TravelRules.SetOut(s);
-            s.World.CarriedMana = 300;
+            s.CarriedMana = 300;
             TravelRules.MakeCamp(s);
-            Assert.That(s.World.Camped, Is.True);
+            Assert.That(s.Camped, Is.True);
             Assert.That(TravelRules.StartMana(s), Is.EqualTo(0));
-            Assert.That(s.World.CarriedMana, Is.EqualTo(0));
+            Assert.That(s.CarriedMana, Is.EqualTo(0));
         }
 
         [Test]
@@ -395,7 +395,7 @@ namespace Convergence.Tests
             var rep = BattleFactory.Commit(c, s, st);
             Assert.That(rep.ManaLeft, Is.EqualTo(st.PartyMana));
             Assert.That(rep.CarriedMana, Is.EqualTo(st.PartyMana));
-            Assert.That(s.World.CarriedMana, Is.EqualTo(st.PartyMana));
+            Assert.That(s.CarriedMana, Is.EqualTo(st.PartyMana));
             Assert.That(rep.MedicHealed, Is.GreaterThanOrEqualTo(0));
         }
 

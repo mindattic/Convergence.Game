@@ -14,7 +14,7 @@ namespace Convergence.Tests
         static SaveData Camped()
         {
             var s = Progression.NewGame(Real, "Travel");
-            s.World.Camped = true;
+            s.Camped = true;
             return s;
         }
 
@@ -43,7 +43,7 @@ namespace Convergence.Tests
             var h = Wound(s, 5);
             int carried = TravelRules.AfterBattle(Real, s, victory: true, manaLeft: 340, out _);
             Assert.That(carried, Is.EqualTo(340));
-            Assert.That(s.World.CarriedMana, Is.EqualTo(340));
+            Assert.That(s.CarriedMana, Is.EqualTo(340));
             Assert.That(TravelRules.StartMana(s), Is.EqualTo(340));
             Assert.That(TravelRules.OnTheRoad(s), Is.True);
             Assert.That(h.Hp, Is.EqualTo(5), "no Medic Wagon: the wound stays");
@@ -74,8 +74,8 @@ namespace Convergence.Tests
             TravelRules.AfterBattle(Real, s, true, 400, out _);
             int carried = TravelRules.AfterBattle(Real, s, victory: false, manaLeft: 200, out _);
             Assert.That(carried, Is.EqualTo(0));
-            Assert.That(s.World.Camped, Is.True);
-            Assert.That(s.World.CarriedMana, Is.EqualTo(0));
+            Assert.That(s.Camped, Is.True);
+            Assert.That(s.CarriedMana, Is.EqualTo(0));
             Assert.That(TravelRules.StartMana(s), Is.EqualTo(0));
         }
 
@@ -84,8 +84,8 @@ namespace Convergence.Tests
         {
             var s = Camped();
             Assert.That(TravelRules.AfterBattle(Real, s, true, 300, out _), Is.EqualTo(0));
-            Assert.That(s.World.Camped, Is.True);
-            Assert.That(s.World.CarriedMana, Is.EqualTo(0));
+            Assert.That(s.Camped, Is.True);
+            Assert.That(s.CarriedMana, Is.EqualTo(0));
         }
 
         [Test]

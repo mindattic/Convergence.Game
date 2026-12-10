@@ -17,8 +17,8 @@ namespace Convergence.Meta
         {
             if (s.Expedition == null) return;
             s.World ??= new WorldSave();
-            s.World.CarriedMana = Math.Max(0, s.World.CarriedMana) + Math.Max(0, s.Expedition.CarriedOrbs) * BattleConfig.ManaPointsPerOrb;
-            s.World.Camped = false;
+            s.CarriedMana = Math.Max(0, s.CarriedMana) + Math.Max(0, s.Expedition.CarriedOrbs) * BattleConfig.ManaPointsPerOrb;
+            s.Camped = false;
             s.Expedition = null;
         }
 
@@ -357,11 +357,21 @@ namespace Convergence.Meta
             if (s.Version < 26) s.Version = 26;
             s.World ??= new WorldSave();
             s.World.FillNulls();
+            // GG-T2739: the camped/on-the-road state and carried mana live on the save, not the world save. An older save's
+            // legacy WorldSave values move over first, so the steps below see them; the legacy fields are never written again.
+            bool beforeTravelOnSave = s.Version < 36;
+            if (beforeTravelOnSave)
+            {
+                if (s.World.Camped is bool legacyCamped) s.Camped = legacyCamped;
+                if (s.World.CarriedMana is int legacyMana) s.CarriedMana = legacyMana;
+            }
+            s.World.Camped = null;
+            s.World.CarriedMana = null;
             // GG-T1790: travel. Before it the caravan was only ever away on an expedition (drained below), so an older save
             // (a v26 one may hold the old Camped=false default) is at camp.
             if (s.Version < 27)
             {
-                s.World.Camped = true;
+                s.Camped = true;
                 s.Version = 27;
             }
             // GG-T1811: Mana Orbs retired as progression. An older save's owned orbs and carried Broken Mana Orbs are paid
@@ -372,7 +382,7 @@ namespace Convergence.Meta
             // ManaPointsPerOrb points each.
             if (s.Version < 29)
             {
-                s.World.CarriedMana = Math.Max(0, s.World.CarriedMana) + Math.Max(0, s.World.CarriedOrbs ?? 0) * BattleConfig.ManaPointsPerOrb;
+                s.CarriedMana = Math.Max(0, s.CarriedMana) + Math.Max(0, s.World.CarriedOrbs ?? 0) * BattleConfig.ManaPointsPerOrb;
                 s.Version = 29;
             }
             s.World.CarriedOrbs = null;
@@ -401,6 +411,7 @@ namespace Convergence.Meta
                 s.Version = 35;
             }
             s.CampKitCount = Math.Max(0, Math.Min(CampKits.Cap, s.CampKitCount));
+            if (beforeTravelOnSave) s.Version = 36; // GG-T2739: moved above, before the v27 step
             s.SeenEntries ??= new HashSet<string>();
             s.RegionReach ??= new Dictionary<string, string>();
             s.Pass ??= new PassSave();

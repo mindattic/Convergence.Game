@@ -224,7 +224,7 @@ namespace Convergence.Meta
                 if (node == null) continue;
                 w.RegionId = region.Id;
                 w.NodeId = node.Id;
-                w.Camped = true;
+                s.Camped = true;
                 w.Route = new List<string>();
                 w.Distance = 0;
                 return;

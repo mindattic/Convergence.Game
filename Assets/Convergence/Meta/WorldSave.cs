@@ -15,12 +15,13 @@ namespace Convergence.Meta
         public List<string> Route = new List<string>();
         /// <summary>How far along <see cref="Route"/> the caravan has come, in art pixels.</summary>
         public double Distance;
-        /// <summary>At camp, off the road (<see cref="TravelRules.OnTheRoad"/>). GG-T1790: a new game starts at camp.</summary>
-        public bool Camped = true;
-        /// <summary>GG-T1785, GG-T1927: the party mana pool's points after the last battle won on the road (§3.1.0); they start
-        /// the next battle while the caravan stays on the road (<see cref="TravelRules.StartMana"/>). 0 at camp.</summary>
-        public int CarriedMana;
-        /// <summary>Legacy (save v28 and older): carried whole orbs. Save v29 turns them into <see cref="CarriedMana"/> at
+        /// <summary>Legacy (save v35 and older): at camp. GG-T2739: save v36 moves it to <see cref="SaveData.Camped"/> and
+        /// clears this, so it is never written.</summary>
+        public bool? Camped;
+        /// <summary>Legacy (save v35 and older): mana points carried on the road. GG-T2739: save v36 moves them to
+        /// <see cref="SaveData.CarriedMana"/> and clears this, so it is never written.</summary>
+        public int? CarriedMana;
+        /// <summary>Legacy (save v28 and older): carried whole orbs. Save v29 turns them into <see cref="SaveData.CarriedMana"/> at
         /// <see cref="Convergence.Core.Battle.BattleConfig.ManaPointsPerOrb"/> points each and clears this, so it is never written.</summary>
         public int? CarriedOrbs;
         /// <summary><see cref="Convergence.Core.World.WorldClock.Minutes"/>.</summary>

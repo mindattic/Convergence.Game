@@ -134,7 +134,7 @@ namespace Convergence.Meta
         public static bool CanRepairHere(ContentDb c, SaveData s)
         {
             var w = s?.World;
-            if (w == null || w.Camped) return true;
+            if (w == null || s.Camped) return true;
             if (w.Route != null && w.Route.Count > 0) return false;
             var kind = c?.Node(w.RegionId, w.NodeId)?.Kind;
             return kind == NodeKind.Settlement || kind == NodeKind.Camp;

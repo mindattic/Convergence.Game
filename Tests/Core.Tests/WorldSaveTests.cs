@@ -113,7 +113,7 @@ namespace Convergence.Tests
             SaveMigrations.Migrate(s, db);
             Assert.That(s.World.RegionId, Is.EqualTo("synthetic"));
             Assert.That(s.World.NodeId, Is.EqualTo("frontier"));
-            Assert.That(s.World.Camped, Is.True);
+            Assert.That(s.Camped, Is.True);
             Assert.That(s.World.Route, Is.Empty);
             Assert.That(s.World.Distance, Is.EqualTo(0));
         }
@@ -180,8 +180,8 @@ namespace Convergence.Tests
         [Test]
         public void A_new_world_starts_at_camp()
         {
-            Assert.That(new WorldSave().Camped, Is.True);
-            Assert.That(new SaveData().World.Camped, Is.True);
+            Assert.That(new SaveData().Camped, Is.True);
+            Assert.That(new WorldSave().Camped, Is.Null, "GG-T2739: the legacy field is never set on a new world");
             Assert.That(TravelRules.OnTheRoad(new SaveData()), Is.False);
         }
 
@@ -194,8 +194,8 @@ namespace Convergence.Tests
             SaveMigrations.Migrate(s, db);
             Assert.That(s.Expedition, Is.Null);
             Assert.That(s.World.NodeId, Is.EqualTo("frontier"), "placed at the frontier first");
-            Assert.That(s.World.Camped, Is.False, "the drain runs after PlaceAtFrontier camps it");
-            Assert.That(s.World.CarriedMana, Is.EqualTo(300), "each legacy orb is 100 points");
+            Assert.That(s.Camped, Is.False, "the drain runs after PlaceAtFrontier camps it");
+            Assert.That(s.CarriedMana, Is.EqualTo(300), "each legacy orb is 100 points");
             Assert.That(TravelRules.StartMana(s), Is.EqualTo(300));
         }
 
@@ -207,14 +207,15 @@ namespace Convergence.Tests
             SaveMigrations.Migrate(away);
             Assert.That(away.Version, Is.EqualTo(SaveData.CurrentVersion));
             Assert.That(away.Expedition, Is.Null);
-            Assert.That(away.World.Camped, Is.False);
-            Assert.That(away.World.CarriedMana, Is.EqualTo(200));
+            Assert.That(away.Camped, Is.False);
+            Assert.That(away.CarriedMana, Is.EqualTo(200));
+            Assert.That(away.World.Camped, Is.Null);
 
             var home = new SaveData { Version = 26 };
             home.World.Camped = false; // the old WorldSave default
             SaveMigrations.Migrate(home);
-            Assert.That(home.World.Camped, Is.True);
-            Assert.That(home.World.CarriedMana, Is.EqualTo(0));
+            Assert.That(home.Camped, Is.True);
+            Assert.That(home.CarriedMana, Is.EqualTo(0));
         }
 
         [Test]
@@ -222,10 +223,10 @@ namespace Convergence.Tests
         {
             var s = new SaveData();
             TravelRules.SetOut(s);
-            s.World.CarriedMana = 437;
+            s.CarriedMana = 437;
             var back = SaveMigrations.Migrate(JsonConvert.DeserializeObject<SaveData>(JsonConvert.SerializeObject(s)));
-            Assert.That(back.World.Camped, Is.False);
-            Assert.That(back.World.CarriedMana, Is.EqualTo(437), "a current save's points are not scaled again");
+            Assert.That(back.Camped, Is.False);
+            Assert.That(back.CarriedMana, Is.EqualTo(437), "a current save's points are not scaled again");
             Assert.That(back.Expedition, Is.Null);
         }
 
@@ -239,15 +240,15 @@ namespace Convergence.Tests
             Assume.That(json, Does.Contain("\"CarriedOrbs\": 4"));
             var back = SaveMigrations.Migrate(SaveFiles.Deserialize(json));
             Assert.That(back.Version, Is.EqualTo(SaveData.CurrentVersion));
-            Assert.That(back.World.Camped, Is.False);
-            Assert.That(back.World.CarriedMana, Is.EqualTo(400));
+            Assert.That(back.Camped, Is.False);
+            Assert.That(back.CarriedMana, Is.EqualTo(400));
             Assert.That(TravelRules.StartMana(back), Is.EqualTo(400));
             Assert.That(back.World.CarriedOrbs, Is.Null);
             Assert.That(SaveFiles.Serialize(back), Does.Not.Contain("CarriedOrbs"));
 
             var none = new SaveData { Version = 28 };
             SaveMigrations.Migrate(none);
-            Assert.That(none.World.CarriedMana, Is.EqualTo(0));
+            Assert.That(none.CarriedMana, Is.EqualTo(0));
         }
 
         [Test]
@@ -255,8 +256,31 @@ namespace Convergence.Tests
         {
             var s = new SaveData { Expedition = new ExpeditionSave { CarriedOrbs = -5 } };
             SaveMigrations.DrainExpedition(s);
-            Assert.That(s.World.CarriedMana, Is.EqualTo(0));
-            Assert.That(s.World.Camped, Is.False);
+            Assert.That(s.CarriedMana, Is.EqualTo(0));
+            Assert.That(s.Camped, Is.False);
+        }
+
+        [Test]
+        public void A_v35_save_moves_its_travel_state_off_the_world_save()
+        {
+            // GG-T2739: save v36 moves WorldSave.Camped/CarriedMana onto SaveData and stops writing the old fields.
+            var road = new SaveData { Version = 35 };
+            road.World.Camped = false;
+            road.World.CarriedMana = 250;
+            var back = SaveMigrations.Migrate(SaveFiles.Deserialize(SaveFiles.Serialize(road)));
+            Assert.That(back.Version, Is.EqualTo(SaveData.CurrentVersion));
+            Assert.That(back.Camped, Is.False);
+            Assert.That(back.CarriedMana, Is.EqualTo(250));
+            Assert.That(TravelRules.StartMana(back), Is.EqualTo(250));
+            Assert.That(back.World.Camped, Is.Null);
+            Assert.That(back.World.CarriedMana, Is.Null);
+
+            var camp = new SaveData { Version = 35 };
+            camp.World.Camped = true;
+            camp.World.CarriedMana = 0;
+            var home = SaveMigrations.Migrate(SaveFiles.Deserialize(SaveFiles.Serialize(camp)));
+            Assert.That(home.Camped, Is.True);
+            Assert.That(home.CarriedMana, Is.EqualTo(0));
         }
 
         // ── JSON ──
@@ -270,7 +294,6 @@ namespace Convergence.Tests
                 NodeId = "mill",
                 Route = new List<string> { "mill", "ford", "keep" },
                 Distance = 12.5,
-                Camped = true,
                 ClockMinutes = 98765,
                 Danger = new DangerSave { Level = 0.75, Seed = 42, Travelled = 330.25, Epoch = 3 },
                 Food = 4,
@@ -305,7 +328,6 @@ namespace Convergence.Tests
             Assert.That(back.NodeId, Is.EqualTo("mill"));
             Assert.That(back.Route, Is.EqualTo(new[] { "mill", "ford", "keep" }));
             Assert.That(back.Distance, Is.EqualTo(12.5));
-            Assert.That(back.Camped, Is.True);
             Assert.That(back.ClockMinutes, Is.EqualTo(98765));
             Assert.That(back.Danger.Level, Is.EqualTo(0.75));
             Assert.That(back.Danger.Seed, Is.EqualTo(42));
