@@ -575,8 +575,8 @@ namespace Convergence.App
             return Store(path, Resources.Load<Texture2D>(path));
         }
 
-        /// <summary>A theme's board tile: <c>Tiles/&lt;theme&gt;-00</c>, else its base theme's (a postgame theme with its own
-        /// stages, like <c>greenvalley2</c>, keeps the moors' tile, GG-T346), else the plain tile.</summary>
+        /// <summary>A theme's board tile: <c>Tiles/&lt;theme&gt;-00</c>, else its base theme's (<see cref="Backdrops.BaseTheme"/>),
+        /// else the plain tile.</summary>
         public static Texture2D BoardTile(string theme)
         {
             foreach (var t in new[] { theme, Backdrops.BaseTheme(theme) })

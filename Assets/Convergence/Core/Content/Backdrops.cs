@@ -17,7 +17,7 @@ namespace Convergence.Core.Content
     /// (<c>Backgrounds/tithe-moors-00.jpg</c> … <c>tithe-moors-04.jpg</c>), at the art's original resolution. A campaign
     /// theme names its set (<c>ThemeDef.Backgrounds</c>, e.g. <c>"tithe-moors"</c>); otherwise the set is the theme id. A
     /// set has as many images as the art gives it, and an index wraps over that count. A theme with no set borrows its
-    /// base theme's (a postgame theme like <c>cave2</c> shows <c>cave</c>'s), then the default theme's, then
+    /// base theme's (a numbered variant id like <c>cave9</c> would show <c>cave</c>'s), then the default theme's, then
     /// <see cref="Fallback"/>. Pure: the App passes a Resources probe, the tests a file probe.
     /// </summary>
     public static class Backdrops
@@ -45,7 +45,9 @@ namespace Convergence.Core.Content
             return new BackdropSet(set, n);
         }
 
-        /// <summary>A postgame theme's art theme: trailing digits dropped ("greenvalley2" → "greenvalley").</summary>
+        /// <summary>A numbered variant id's art theme: trailing digits dropped ("cave9" → "cave"). GG-T2781: the old
+        /// postgame themes that used it (greenvalley2, cityruins2, swamp2, desert2, cave2) are retired; every campaign
+        /// theme is now its own base theme.</summary>
         public static string BaseTheme(string theme)
         {
             if (string.IsNullOrEmpty(theme)) return theme;

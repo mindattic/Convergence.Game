@@ -32,8 +32,8 @@ namespace Convergence.Core.Content
         /// and the tokens read over the art (UX review X6: about 35%). A region's own <see cref="SkyRegionDef.BoardScrim"/>
         /// only ever darkens it further.</summary>
         public float BoardScrim;
-        /// <summary>The Somnolith per campaign theme id (it grows as the campaign goes on; Morrow's Shadow is the
-        /// largest). A theme with no entry uses its base theme's (cityruins2 → cityruins), then <see cref="Somnolith"/>.</summary>
+        /// <summary>The Somnolith per campaign theme id (it grows as the road goes east; Halcyon, the end of the road, is
+        /// the largest). A theme with no entry uses its base theme's (<see cref="Backdrops.BaseTheme"/>), then <see cref="Somnolith"/>.</summary>
         public Dictionary<string, SkyRegionDef> Regions = new Dictionary<string, SkyRegionDef>(StringComparer.OrdinalIgnoreCase);
 
         /// <summary>ContentLoader's ObjectCreationHandling.Replace swaps in a case-sensitive Dictionary, so re-key
@@ -404,7 +404,7 @@ namespace Convergence.Core.Content
         /// middle hills, near hills, the stand-in mark (stripes and post caps).</summary>
         public const int PlaceholderColorCount = 6;
 
-        /// <summary>Per campaign theme id; a theme with no entry uses its base theme's (cityruins2 uses cityruins), and
+        /// <summary>Per campaign theme id; a theme with no entry uses its base theme's (<see cref="Backdrops.BaseTheme"/>), and
         /// one with neither has no scrolling road.</summary>
         public Dictionary<string, RoadThemeDef> Themes = new Dictionary<string, RoadThemeDef>();
         public RoadBumpDef Bump = new RoadBumpDef();
