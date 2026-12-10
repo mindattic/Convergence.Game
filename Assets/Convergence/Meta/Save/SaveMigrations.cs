@@ -419,6 +419,13 @@ namespace Convergence.Meta
                 s.Version = 37;
             }
             foreach (var h in s.Roster) if (h != null) h.TrueWounds = Math.Max(0, Math.Min(TrueWoundRules.MaxCount, h.TrueWounds));
+            // GG-T2621: requests. An older save has met no one.
+            if (s.Version < 38)
+            {
+                s.Requests = new Dictionary<string, RequestSave>(StringComparer.OrdinalIgnoreCase);
+                s.Version = 38;
+            }
+            s.Requests ??= new Dictionary<string, RequestSave>(StringComparer.OrdinalIgnoreCase);
             s.SeenEntries ??= new HashSet<string>();
             s.RegionReach ??= new Dictionary<string, string>();
             s.Pass ??= new PassSave();

@@ -67,6 +67,9 @@ namespace Convergence.Core.Content
         public Func<string, bool> HasBreedMask;
         /// <summary>factions.json (GG-T342): the STORY.md factions and the hero classes in each, in file order.</summary>
         public readonly List<FactionDef> Factions = new List<FactionDef>();
+        /// <summary>requests.json (GG-T2621): heroes met at a Stage entry who ask for an item found later, in file order.</summary>
+        public readonly List<RequestDef> Requests = new List<RequestDef>();
+        public RequestDef TryRequest(string id) => id == null ? null : Requests.Find(r => string.Equals(r?.Id, id, StringComparison.OrdinalIgnoreCase));
         /// <summary>The faction a hero class belongs to, or null.</summary>
         /// <summary>families.json (GG-T971, BIBLE §25.6.6): the hero families, in file order.</summary>
         public readonly List<FamilyDef> Families = new List<FamilyDef>();

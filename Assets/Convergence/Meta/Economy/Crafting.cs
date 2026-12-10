@@ -53,8 +53,9 @@ namespace Convergence.Meta
 
         private static bool HasInputs(SaveData s, RecipeDef r, List<ItemCount> inputs)
         {
-            foreach (var ic in inputs) if (s.Count(ic.Item) < ic.Count) return false;
-            if (r.BaseItem != null && s.Count(r.BaseItem) < 1) return false;
+            // GG-T2621: an open request's item is held back (Requests.Spare).
+            foreach (var ic in inputs) if (Requests.Spare(s, ic.Item) < ic.Count) return false;
+            if (r.BaseItem != null && Requests.Spare(s, r.BaseItem) < 1) return false;
             return true;
         }
 

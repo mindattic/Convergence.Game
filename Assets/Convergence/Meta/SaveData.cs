@@ -30,9 +30,19 @@ namespace Convergence.Meta
         public string After = "";
     }
 
+    /// <summary>GG-T2621: one request's progress (<see cref="SaveData.Requests"/>).</summary>
+    public sealed class RequestSave
+    {
+        /// <summary>The item asked for, copied from the <see cref="RequestDef"/> at the meeting so crafting can hold it back
+        /// without the content.</summary>
+        public string Item;
+        /// <summary>The hero took the item and joined: the request is done.</summary>
+        public bool Joined;
+    }
+
     public sealed class SaveData
     {
-        public const int CurrentVersion = 37;
+        public const int CurrentVersion = 38;
 
         public int Version = CurrentVersion;
         public string Name = "Lightbearer";
@@ -96,6 +106,10 @@ namespace Convergence.Meta
         /// <summary>GG-T538: Forge and Alchemy recipes this save has made. One stays in its station's list whatever its
         /// progress tier (<see cref="VendorTiers.RecipeOpen"/>).</summary>
         public HashSet<string> CraftedRecipes = new HashSet<string>();
+        /// <summary>GG-T2621: requests (<see cref="RequestDef"/>) under way, by request id: present once the hero has been met
+        /// at its entry. While one is open its item is held back from crafting (<see cref="Convergence.Meta.Requests.Reserved"/>). Save v38:
+        /// an older save has met no one.</summary>
+        public Dictionary<string, RequestSave> Requests = new Dictionary<string, RequestSave>(StringComparer.OrdinalIgnoreCase);
         /// <summary>Spare equipment that has been used: item id → its worn copies (per-instance durability, US-246).</summary>
         public Dictionary<string, List<WornGear>> Worn = new Dictionary<string, List<WornGear>>();
         /// <summary>Shattered/broken gear kept as salvage fodder instead of lost outright: item id → count of

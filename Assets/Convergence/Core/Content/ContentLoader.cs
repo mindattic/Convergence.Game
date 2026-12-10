@@ -80,6 +80,7 @@ namespace Convergence.Core.Content
             db.Elements = elements ?? new ElementTableDef();
             db.Mercenaries.AddRange(ReadList<MercenaryDef>(readText, "mercenaries"));
             db.Factions.AddRange(ReadList<FactionDef>(readText, "factions"));
+            db.Requests.AddRange(ReadList<RequestDef>(readText, "requests")); // GG-T2621
             var breeds = ReadList<BreedDef>(readText, "breeds"); // GG-T1774
             AddAll(db.Breeds, breeds, x => x.Id);
             db.BreedOrder.AddRange(breeds);
@@ -281,6 +282,7 @@ namespace Convergence.Core.Content
             ValidateAbilityAliases(db, p); // GG-T973
             ValidateSkillHex(db, p); // GG-T1022
             QuestCatalog.Validate(db, p);
+            RequestCatalog.Validate(db, p); // GG-T2621
             RewardCatalog.Validate(db, p); // Tomes, Chests, campaign milestones (GG-T301)
             VfxStyleSheet.Validate(db, p);
             VfxCatalog.Validate(db, p);
