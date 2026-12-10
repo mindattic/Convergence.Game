@@ -4228,6 +4228,8 @@ PostBattle — gold, items, unlocks, bounty ════════════
 - **Stage = waves.** Clearing a wave spawns the next immediately inside the same action; clearing the last wave is victory.
 - **Reward beat.** `BattleFactory.Commit` writes XP, gold, items, kills, unlocks and slain bounty targets, then the save is persisted and `PostBattleScreen.RouteFrom` opens `LevelUpScreen` first if anyone leveled, else `PostBattleScreen` directly.
 - ~~**No Overworld** ([§28](#28-the-overworld)).~~ **Amended 2026-11-27 (owner, GG-T1655):** the caravan travels an overworld map between battles; camp, hunting and the Wilds happen on it ([§28](#28-the-overworld), proposed).
+
+**Amended 2026-12-09 (owner, GG-T2597, recorded by GG-T2600): the stage list replaces the overworld map; see [§34](#34-the-stage-list-the-canon-loop). The macro loop is now: Title > Region stage list (a vertical list of Stage, story beat, Camping and settlement entries) > Battle (5 waves) > LevelUp > PostBattle > back to the list > continue down; a camp (a Camp Kit, §34.3) or settlement opens the caravan hub (heal, buy, craft) and sets a checkpoint (§34.4). The Camp (HubScreen) of the diagram above is reached from the list, not between every battle. The overworld map of the 2026-11-27 and 2026-12-09 notes is superseded.**
 - **Test Mode loop (GG-T93):** `-testmode` runs this same loop with the bot at every seat — Camp → Battle → LevelUp → PostBattle → **Camp, where `CampRoutine` spends before every launch** — skipping Title/CharacterSelect/StoryCrawl/tutorial, on a party-scaled save whose enemy level tracks the party's level (see [§6](#GG-§6)).
 
 ### 22.1 Per-transition state contract
@@ -4256,6 +4258,8 @@ PostBattle — gold, items, unlocks, bounty ════════════
 - **The Crucible is the exception** (*Amended 2026-10-19*): a wipe, Leave or escape there keeps the whole haul and all XP, party restored to full ([§22.10](#2210-the-crucible)).
 
 ### 22.3 Adventure — the stage list
+
+**Amended 2026-12-09 (owner, GG-T2597, recorded by GG-T2600): the stage list replaces the overworld map; see [§34](#34-the-stage-list-the-canon-loop). The stage list is the region screen's vertical entry list: 20 battle stages of exactly 5 waves per region, entries unlocking in order, regions in order, cleared stages replayable, and a level band of about +5 per region (§34.2). The 2026-11-27 map note below is superseded, and 'newest first' with the teaser row, `RecommendedLevel(i) = i + 1` and 3 stages per theme give way to §34.2. The map text below is history.**
 
 **Amended 2026-11-27 (owner, GG-T1656): the map replaces the Adventure list.** The stage list, order, waves and levels below still hold, but the stages become **places on the region maps** ([§28.1](#281-region-maps), [§28.2](#282-the-authored-node-graph)): the caravan travels to a stage's node and Enter starts it ([§28.3](#283-travel)), and "Stage N" captions give way to location names ([§28.9](#289-battles-a-library-and-the-difficulty-factors)). ~~Stage navigation is the Adventure list.~~ **Proposed until the epic's tasks build it** (epic GG-T1652): the text below is the live behaviour until then.
 
@@ -4857,6 +4861,8 @@ Each sub-screen is a `HubPage` with a header (back, title, gold) over a themed b
 **Amended 2026-10-19 (owner, GG-T119):** the service rows — **Merchant**, **Blacksmith**, **Alchemist**, **Enchantress** (new, §25.3.4) and **Inn** — appear only once that Camp NPC has joined the caravan (§25.0.1); **Talk** (§27.1) sits after Party. A new save's Camp has none of them.
 
 ### 25.0.1 Camp NPCs join along the way (GG-T119)
+
+**Amended 2026-12-09 (owner, GG-T2597, recorded by GG-T2600): the stage list replaces the overworld map; see [§34](#34-the-stage-list-the-canon-loop). The caravan is home and its vendors are main cast who join at list entries (§34.6). **The Cook** is a new main-cast member (a big jolly man; party-wide meals, no minigame; GG-T2699); Sorrel Ashby is not the cook and her role is left open for the owner. Well Rested comes only from a settlement Inn (§34.5), never from a camp or the caravan.**
 
 The Merchant, Blacksmith, Alchemist, Enchantress and Innkeeper are people the party meets on the journey, not fixtures of the camp. Each joins at a story beat (§27.1) through a dialogue `JoinNpc` effect, which sets the save flag `npc:<id>` (`CampNpcs.Joined`); until then their Camp service is hidden. Every NPC also has a Camp **Talk** dialogue — from Camp's Talk row, and from a **Talk** button in the header of their own station (`HubPage.Npc`).
 
@@ -5618,6 +5624,8 @@ Every Camp screen follows the same skeleton — header (‹ back, title, gold), 
 
 #### 25.9.1 The road going by (added 2026-12-08, owner request, GG-T2469)
 
+**Amended 2026-12-09 (owner, GG-T2597, recorded by GG-T2600): the stage list replaces the overworld map; see [§34](#34-the-stage-list-the-canon-loop). The road plates now scroll behind each region's stage list as it is scrolled (§34.2.6), not only behind the hub.**
+
 While the party is on the road (`TravelRules.OnTheRoad`), the Camp hub's backdrop is the road going by: the theme's
 road plates slide steadily left behind the hub, far plates slower than near ones, with no visible join
 (`ScrollingBackdrop`). Camped, or with Reduce Motion on, the plates hold still. A theme with no road plates keeps its
@@ -5801,6 +5809,8 @@ Fire Emblem's talk on the real grid: some heroes aren't handed over — they hav
 - Open (§6.1 of the draft): permanence — today a talked-round recruit joins the roster exactly like a guest.
 
 #### 25.11.2 Random rescues (added 2026-11-05, owner: "the random character recruitment for saving them", GG-T236)
+
+**Amended 2026-12-09 (owner, GG-T2597, recorded by GG-T2600): the stage list replaces the overworld map; see [§34](#34-the-stage-list-the-canon-loop). Recruitment happens in stage battles: a wanderer's Trust bar, and request heroes who want an item from a later stage (§34.8). The side-story chains of §28.11 are superseded with §28.**
 
 **Amended 2026-11-27 (owner, GG-T1656): the wits quiz is replaced by hero side stories** ([§28.11](#2811-hero-side-stories-replace-the-wits-quiz)). A hero is met as a Wild hero icon in their own faction's regions and recruited through a short side-story quest chain ending in `RewardHero`; the in-battle wanderer and Rapport stay. The GG-T387 game of wits and the older one-question talk below are superseded, and `WitsExchanges`, `Wanderers.Judge/Threshold/Outlook`, the PostBattle talk block, the eight `wanderer_*` talks and the quiz rules in `WandererContent.ValidateDialogue` go once the side stories are built. **Proposed until the epic's tasks build it** (epic GG-T1652): the text below is the live behaviour until then.
 
@@ -6469,6 +6479,8 @@ Owner, 2026-11-29: *"reactivate the ancient machines, each guarded by a monstrou
 
 ## 28. The Overworld
 
+**Amended 2026-12-09 (owner, GG-T2597, recorded by GG-T2600): the stage list replaces the overworld map; see [§34](#34-the-stage-list-the-canon-loop). **All of §28 is superseded** by the stage list: the caravan route, travel, fog of war, waypoints, roaming threats and the map screen are removed (§34.9). Its history is kept below.**
+
 Status: **Proposed**, owner-approved 2026-11-27, epic GG-T1652. Design only; nothing here is built yet. The Adventure list ([§22.3](#223-adventure--the-stage-list)) stays the live stage navigation until the map screen lands; the amendments to §22.3/§22.5, the Inn, §25.11.2 and §22.11 follow in GG-T1656.
 
 ~~**28 (old). No Overworld.** There is no world map. Stage navigation is the Adventure list ([§22.3](#223-adventure--the-stage-list)). **Confirmed 2026-10-20 (owner, GG-T115):** permanent, not contingent on GridGameCaravan's traversal prototype picking a demo — the earlier pitch for a navigable overworld and terrain gates (design-draft-overworld-and-dialogue.md §2/§2.1, withdrawn; the draft is deleted in GG-T341, git keeps it) is not coming back. The journey is understood without one: the party is travelling, and the story is told by text crawls ([§27](#27-story-crawl-no-dialog)) and dialogue ([§27.1](#271-dialogue-gg-t117)). GridGameCaravan, the traversal lab that would have fed this, is spun off as its own project ("TownWalker"), not a Gaiden prototype.~~ **Amended 2026-11-27 (owner, GG-T1655):** *"the overworld is the only thing that makes this thing make sense."* The GG-T115 ruling is reversed. The caravan travels a simple overworld map, the Commander decides where it goes, and everything else (campaign stages, recruiting, bounties, bosses, treasure, grinding) happens at places on that map. The map **is** campaign advancement.
@@ -6727,6 +6739,8 @@ Resolve a question → write the answer into the right section → delete it her
    whether these should also get original names.
 
 ### 29.4 Overworld threats
+
+**Amended 2026-12-09 (owner, GG-T2597, recorded by GG-T2600): the stage list replaces the overworld map; see [§34](#34-the-stage-list-the-canon-loop). Roaming threats and the danger pulse are superseded with §28; the answers below are history.**
 **Answered 2026-11-27 (owner, GG-T1788; written into [§28.4](#284-danger-and-ambushes) and [§28.14](#2814-roaming-threats-and-the-danger-pulse)):**
 9. **Forced fights** — answered: roamers don't start fights; random encounters (the region's foes plus the odd surprise, 1 to 5 waves) can happen anywhere outside a safe circle and are inevitable at a full pulse; a Prowler catching you counts as one (§28.14.3).
 10. **Bounties on the map** — answered: yes, a hunted bounty becomes a named roamer.
@@ -6830,3 +6844,65 @@ changes its page on the next build and nothing has to be copied by hand.
   body text missing). GG-T627 renders pages; GG-T628 fills the gaps and the system/currency registries.*
 
 — end of document —
+
+
+## 34. The stage list: the canon loop {#GG-§34}
+
+Status: **Proposed**, owner direction 2026-12-09 (GG-T2597, GG-T2598, GG-T2668; recorded by GG-T2600). This is the canon game loop. Where it disagrees with an older section, it wins; the sections it amends carry an **Amended 2026-12-09** note pointing here. Design only: later GG-T2597 tasks build it and cite these numbers.
+
+### 34.1 The first principle: play anywhere, no minigames
+1. **The game is played in short, idle moments** ("on the toilet"). No twitch or split-second decisions; the player makes the right move when ready. Every entry is quick to start, safe to put down at any moment, and resumes where it left off.
+2. **The only action is grabbing a hero and dragging them into position.** The drag and its timer (§2.9; the timer starts only on the grab) stay. Everything else is selecting buttons and making decisions; nothing else is timed.
+3. **No minigames.** Casting a spell or any skill, cooking, forging, recruiting: choose it and it happens. No quick-time events, tracing or timing input.
+
+### 34.2 The region stage list
+1. **The overworld map is gone.** A region screen is a **vertical scrolling list of screen-wide entry buttons**. The list carries a linear story. (Owner: an overworld is what killed Terra Battle 2; people wanted to battle.)
+2. **An entry is** a **Stage** (one battle of exactly **5 waves**), a **story beat** (conversation, screen crawl, cutscene), a **Camping entry** (§34.5) or a **settlement** (§34.6).
+3. **Every region has 20 battle stages.** Beats, camps and settlements are extra entries between them; they never take a stage's place.
+4. **Order:** entries unlock in order down the list; regions unlock in order. Every entry stays revisitable.
+5. **Replay:** any cleared stage can be replayed at any time to grind XP or farm materials. Light side quests come only from revisiting entries and from quests (take one in a town, solve it several stages later, return).
+6. **Backdrop:** each region has a scrolling regional background, driven by the scrolling wagon backdrop code (§25.9.1, `ScrollingBackdrop`) as the list scrolls. Reduce Motion holds it still.
+7. **Marquee names:** an entry name too long for its button scrolls; at the end it **flashes 3 times**, then starts over. Reduce Motion shows the full name wrapped instead.
+8. **Encounters:** each battle is a well-built mix of the region's enemies; difficulty rises steadily across the 20 stages and wave to wave.
+9. **Level band:** each region has a fixed level band, about **+5 levels over its 20 stages**, so the main story ends near level 50 and the postgame climbs past it. (This replaces `RecommendedLevel(i) = i + 1` of §22.3.)
+10. **The loop:** fight, continue down the list, camp when earned (§34.4). Quests, travel and anything that assumed map travel point at stages and entries.
+
+### 34.3 Earned camps
+1. Setting up camp costs a **Camp Kit**, a rare earned resource. The caravan is reached from the list at a camp or settlement, not between every battle.
+2. **HP and wounds carry from stage to stage** until a rest, so the party can't fight every battle at full health.
+3. **Earning:** one Camp Kit on clearing every **5th stage** of a region (4 per region); a **free camp on entering a new region**; a **rare Camp Kit drop on replays**. **Hold at most 3.** The count shows on the list header.
+4. **Never a soft lock:** the free camp at region start; a party wipe returns to the last camp, healed (§34.4); a retreat keeps the **25% HP floor**; replays can drop kits.
+5. **Resting again at a Camping entry already placed is free;** only placing a new camp spends a kit. Settlements are always free to rest in.
+6. Choosing when to camp is a decision: the next entry may be a settlement, and a kit spent just before it is wasted.
+
+### 34.4 Camps are checkpoints
+1. Placing a camp adds a **Camping entry** to the list where the party stopped. It is a bonfire: a save point the player chooses.
+2. **Resting at a camp or settlement re-locks every entry after it except the very next one.** Example: clear 5 stages, reach a settlement, fight 3 more and barely survive, rest at the settlement: those 3 stages lock again except the first.
+3. **A party wipe** returns the party to the last camp, **fully healed**, with the same reset. The 25% HP floor applies only to a voluntary retreat. A wipe's knock-outs give true wounds as usual (§34.7).
+4. Before any camp in a region, the region's first entry (its free camp) is the checkpoint. A wipe or reset **never re-locks across regions.**
+5. Through a reset the player **keeps everything**: XP, levels, party (recruits included), gold, items, materials and quest progress. Only entry unlocks past the camp are lost.
+
+### 34.5 Settlements: Camp++
+1. A settlement is a list entry that stands **between stages** (never in place of one), a natural camp: reaching it rests, sets a checkpoint and re-locks what follows (§34.4). Spacing and counts per region are set by the Settlements tasks (GG-T2678).
+2. It holds **NPCs, quest givers** (quests send you forward to a later stage or back to a cleared one), conversations and crawls.
+3. An **Inn**: **Well Rested comes only from spending the night at an Inn in a settlement**, never from a camp or the caravan. It lasts a few stages (tune in the build).
+4. **Regional restocks:** a new town brings new herbs, ore and goods for the caravan's vendors.
+5. **The hub grows:** at a settlement the caravan keeps all its own vendors and adds the settlement's own vendors, each with stock found only there.
+6. **It heals true wounds** (§34.7), which a camp does not.
+
+### 34.6 The caravan is home
+The caravan is the party's home. Its vendors (Merchant, Blacksmith, Alchemist, Enchantress, Innkeeper...) are main cast who **join over the story at list entries** (§25.0.1.1) and each unlocks a service (sales; repair and forging; potions...). Services draw on what settlements restocked.
+**The Cook** (owner 2026-12-09, GG-T2699) is a new main-cast member: a big, jolly man. The party gives him its Meat and dropped food; ingredients bought in town add special effects; he cooks and the whole party eats the meal for a **party-wide buff** (for the next few stages). Pick ingredients, cook, done: no minigame (§34.1). **Malnourished:** go too long without a meal that everyone eats and the whole party gets the Malnourished debuff, a mild stat penalty on every hero, cleared by eating a meal. Default (tunable): it sets in after about 5 battle stages since the last meal. It can't soft-lock: plain Meat or dropped food always make a basic meal and towns always sell basic ingredients. He joins at a list entry like the other vendors. **Sorrel Ashby is not the cook;** her role (e.g. keeper of Tithe's settlement Inn, §25.0.1.1) is left open for the owner.
+
+### 34.7 True wounds
+1. A hero gets a **true wound** when knocked out in battle, and **certain enemy skills** (bleeds, curses, boss blows; the list is set per enemy in §14) inflict one without a knock-out.
+2. Each wound cuts that hero's **max HP by about 20%**, stacking, with a floor (tune in build). Camps heal HP only up to the lowered max. **Only a settlement heals true wounds.**
+3. A wipe's knock-outs wound as usual.
+
+### 34.8 Recruits in stages
+1. **Wanderers:** a neutral hero may appear in a stage battle. Doing moves with or beside them fills their **Trust bar**; a full bar convinces them to join. (Re-points §25.11.1 and §25.11.2 from map travel and camp NPCs to stages.)
+2. **Request heroes:** a hero met in a stage asks for an item that comes from a **later stage**. The player returns, meets the hero again, earns their trust and hands the item over, and the hero joins. Further variants fit the same loop.
+3. Recruits survive resets (§34.4.5).
+
+### 34.9 What this removes
+WorldMapScreen and everything that existed only for the map: paths, cost grid, route, markers, location cards, the map tooling and scenarios, and §28 (superseded). Quests, the caravan and regions are reworked onto entries, not dropped (GG-T2627, GG-T2656).
