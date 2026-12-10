@@ -248,6 +248,8 @@ namespace Convergence.Meta
             else
             {
                 foreach (var id in s.Party) { var h = s.Hero(id); if (h != null) h.Hp = 0; } // defeat = retry at full (§22.2)
+                var wipeRegion = c.ThemeOf(battle.Stage.Id); // GG-T2744 (§34.4): a wipe falls back to the region's checkpoint, healed
+                if (wipeRegion != null) Checkpoints.Wipe(c, s, wipeRegion.Id);
                 GrantHardWonXp(s, battle, r, rep);
             }
             // Guests: standing at a victory (a revived guest counts) → they join the caravan. Down at the end → they're

@@ -434,7 +434,11 @@ namespace Convergence.App
             bool placing = TravelRules.OnTheRoad(s);
             if (placing)
             {
-                var k = CampKits.MakeCamp(s);
+                // GG-T2744 (§34.4): the camp is a checkpoint placed after the entry the party stands on in its region
+                // (Checkpoints.MakeCamp: a new camp spends a kit, one already there is a free rest).
+                var c = App.Content;
+                var region = RegionScreen.NextRegion(c, s);
+                var k = region != null ? Checkpoints.MakeCamp(c, s, region.Id, Checkpoints.StandingOn(c, s, region)) : CampKits.MakeCamp(s);
                 if (!k.Ok) { App.Toast(NoKitLine, 3.5f); App.Audio.Sfx("ui.error"); return; }
             }
             var r = CampRestService.Rest(s, out _);
