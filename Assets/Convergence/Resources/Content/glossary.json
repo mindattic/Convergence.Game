@@ -1167,6 +1167,16 @@
     "Aliases": []
   },
   {
+    "Id": "bestiary-new",
+    "Term": "Newly met",
+    "Aliases": []
+  },
+  {
+    "Id": "recipe-ready",
+    "Term": "Ready to make",
+    "Aliases": []
+  },
+  {
     "Id": "pass-xp",
     "Term": "Season Pass XP",
     "Aliases": []

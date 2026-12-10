@@ -142,7 +142,7 @@ namespace Convergence.App
         /// <summary>The "Brew" / "Craft" / "Enchant" chip at the end of a recipe row the player can make right now (GG-T2021):
         /// the kit chip with the Ready icon, its label and rim in the bright Good green, well over 4.5:1 (GG-T1863).</summary>
         internal static void ReadyChip(VisualElement row, string verb) =>
-            Ui.Chip(verb, row, RowKind.Cleared, tone: "good", name: "recipe-chip").AddToClassList("kit-chip--good");
+            Ui.TapTip(Ui.Chip(verb, row, RowKind.Cleared, tone: "good", name: "recipe-chip"), "recipe-ready", acts: true).AddToClassList("kit-chip--good"); // GG-T2791: the row acts, so a long-press
 
         /// <summary>GG-T538 (§25.0.10): the next tier, shown locked at the foot of the list. Up to
         /// <see cref="VendorTiers.PreviewRows"/> recipes from the next rank (a locked "Journeyman") and from the next progress tier

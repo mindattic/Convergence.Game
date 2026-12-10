@@ -47,7 +47,7 @@ namespace Convergence.App
                     var entry = S.Bestiary[e.Id];
                     var t = Ui.Thumb(e.Id, box, 160, thumbOnly: true); // GG-T1210: 100+ cards, baked thumbs only
                     t.name = "beast-" + e.Id;
-                    if (isNew != null && isNew(e.Id)) RowIcon.Badge(t, RowKind.New);
+                    if (isNew != null && isNew(e.Id)) RowIcon.Badge(t, RowKind.New, "bestiary-new", acts: true); // GG-T2791
                     t.AddToClassList("card-tap");
                     Ui.Tappable(t, () => { selected = def.Id; Show(detail, def, entry); RowIcon.ClearBadge(t); onPick?.Invoke(def.Id); });
                 }

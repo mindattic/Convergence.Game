@@ -64,9 +64,11 @@ namespace Convergence.App
         {
             int n = h?.TrueWounds ?? 0;
             float frac = maxHp > 0 ? hp / (float)maxHp : 0f;
-            if (n <= 0) return Ui.Gauge(frac, parent);
+            if (n <= 0) // GG-T2791: an unwounded hero's bar still says what it is, with the HP it stands at
+                return Ui.TapTip(Ui.Gauge(frac, parent), () => Ui.WithLive(c?.TryTerm("hp"), $"{hp} / {maxHp}."), acts: false);
             float scale = TrueWoundRules.Scale(n);
             var g = Ui.Gauge(frac * scale, parent);
+            TrueWoundUi.Tip(g, c, h, maxHp); // the dark segment is unpickable: the bar's tap covers it
             g.style.overflow = Overflow.Hidden;
             var seg = new VisualElement { name = "true-wound-segment", pickingMode = PickingMode.Ignore };
             seg.style.position = Position.Absolute;
@@ -74,7 +76,6 @@ namespace Convergence.App
             seg.style.width = Length.Percent((1f - scale) * 100f);
             seg.style.backgroundColor = new Color(0.22f, 0.05f, 0.06f, 0.9f);
             g.Add(seg);
-            Tip(g, c, h, maxHp);
             return g;
         }
     }

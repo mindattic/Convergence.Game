@@ -976,6 +976,7 @@ namespace Convergence.App
                     badge = Ui.StatusPip(status.Value.icon, status.Value.letter, status.Value.color, 40, timelineIcons);
                     badge.name = "tl-status-" + e.Id;
                     badge.AddToClassList("tl-status");
+                    Ui.NoTip(badge, "unpickable over the timeline: the turn icon's own tap card names the status"); // GG-T2791
                     badge.style.position = Position.Absolute;
                 }
                 float sc = iconScaleNow.TryGetValue(e.Id, out var isc) ? isc : 1f, off = (IconSpan / 2f - 14f) * sc - 20f;

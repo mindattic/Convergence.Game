@@ -221,7 +221,7 @@ namespace Convergence.App
             var row = Row(e.Name ?? st.Name, value, () => App.Router.Push(new StageConfirmScreen(st.Id)), list, can);
             row.name = "entry-stage-" + st.Id;
             var icon = row.KindIcon(RowKind.Stage, region.Id);
-            RowIcon.Badge(icon, cleared ? RowKind.Cleared : can ? RowKind.New : RowKind.Locked);
+            RowIcon.Badge(icon, cleared ? RowKind.Cleared : can ? RowKind.New : RowKind.Locked, cleared ? "cleared" : can ? "new" : "locked"); // GG-T2791
             Tip(icon, cleared ? "cleared" : can ? "new" : "locked"); // GG-T2767: a locked stage says so
             Tip(row.Q<Label>("value"), "recommended-level");
             if (!cleared && can) row.Q<Label>("value")?.AddToClassList("gold");
@@ -324,7 +324,7 @@ namespace Convergence.App
                 Rested(seen ? Checkpoints.Rest(C, S, rid, e) : Checkpoints.Arrive(C, S, rid, index), rid, index + 1), list, true);
             row.name = "entry-settlement-" + e.Id;
             var icon = row.KindIcon(RowKind.Station);
-            RowIcon.Badge(icon, seen ? RowKind.Cleared : RowKind.New);
+            RowIcon.Badge(icon, seen ? RowKind.Cleared : RowKind.New, seen ? "beat-seen" : "beat-new"); // GG-T2791
             CodeTip(icon, SettlementTip);
             CodeTip(row.Q<Label>("value"), SettlementTip);
             return row;

@@ -311,6 +311,20 @@
         "definition": "You have played this scene. Tap the row to see it again."
       }
     },
+    "glossary:bestiary-new": {
+      "key": "glossary:bestiary-new",
+      "id": "glossary-bestiary-new",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:120cb0c069533d13dadd2f43e7de15c77576aa7b3579d19970fe1ee784a8d1be",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "Newly met",
+        "definition": "A foe you have met in battle but not yet looked up here. Tap its card to read it; the badge clears once you have."
+      }
+    },
     "glossary:blinded": {
       "key": "glossary:blinded",
       "id": "glossary-blinded",
@@ -2429,6 +2443,20 @@
       "payload": {
         "term": "Reactive",
         "definition": "Goes off by itself when something happens (being hit, an ally falling): no slot, no mana, no turn."
+      }
+    },
+    "glossary:recipe-ready": {
+      "key": "glossary:recipe-ready",
+      "id": "glossary-recipe-ready",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5de35cdfb13d8f9f4bfedbf7224db4d97295bca207cdf0fb34cc0c6ff8c7f5e1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "Ready to make",
+        "definition": "You have everything this recipe needs, so you can make it now. Tap the row to see it and make it."
       }
     },
     "glossary:recommended-level": {
