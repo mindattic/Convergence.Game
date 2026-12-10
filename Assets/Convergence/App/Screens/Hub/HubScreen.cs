@@ -178,6 +178,8 @@ namespace Convergence.App
                 CaravanScreen.BarkLine(c, s, gossip);
             }
 
+            if (!road) CastWindow(page, dests); // GG-T2684: camped, the caravan is home and its vendors are its cast
+
             // Season pass row (GG-T1463): once the Shop is open and a season runs, its tier and the rewards ready to claim.
             var season = SeasonPass.Current(c, DateTime.UtcNow);
             if (season != null && CampMenu.GroupOpen(dests, CampGroup.Shop))
@@ -365,6 +367,69 @@ namespace Convergence.App
                     float top = line.width - 2f * radius, total = 2f * top + 2f * (line.height - 2f * radius) + 2f * Mathf.PI * radius;
                     Shapes.RoundedRect(ctx.painter2D, line, radius, st.Tint(tone), start: top / 2f / total, portion: frac);
                 };
+            }
+        }
+
+        /// <summary>GG-T2684: the vendors who travel with the caravan, in hub order: (destination id, role, the service
+        /// they unlock). A UI label each; the keeper's own blurb (Prose <c>npc:&lt;id&gt;</c>) is the card's long-press.</summary>
+        internal static readonly (string Dest, string Role, string Service)[] Cast =
+        {
+            (CampMenu.Shop, "Lantern Road trader", "Buy and sell"),
+            (CampMenu.Blacksmith, "Free Hold armourer", "Forge and mend"),
+            (CampMenu.Alchemist, "Splice-cutter", "Brew potions"),
+            (CampMenu.Aetherist, "Choir defector", "Refine shards"),
+            (CampMenu.Enchantress, "Choir runaway", "Enchant gear"),
+        };
+
+        /// <summary>GG-T2684: the camped hub's caravan window: a cast card per vendor (portrait, name, role, service) that
+        /// opens their page once joined; a vendor not yet met is a dark silhouette reading "Joins at &lt;entry&gt;".</summary>
+        private static void CastWindow(VisualElement page, List<CampDestination> dests)
+        {
+            var c = App.Content;
+            var w = Ui.Window(null, page);
+            w.name = "camp-cast";
+            w.style.flexShrink = 0;
+            Ui.Section("The caravan", w);
+            var grid = Ui.El("row", w);
+            grid.style.flexWrap = Wrap.Wrap;
+            foreach (var (destId, role, service) in Cast)
+            {
+                var d = dests.FirstOrDefault(x => x.Id == destId);
+                if (d == null || d.Npc == null) continue;
+                bool joined = CampUnlocks.NpcOpen(App.Save, d.Npc);
+                var card = Ui.El("row", grid);
+                card.name = (joined ? "cast-" : "cast-unmet-") + d.Npc;
+                card.style.width = Length.Percent(50);
+                card.style.alignItems = Align.Center;
+                card.style.paddingTop = card.style.paddingBottom = Space.S8;
+                var thumb = Ui.Thumb(d.Npc + "-00", card, Size.Thumb);
+                thumb.style.flexShrink = 0;
+                thumb.style.marginRight = Space.S16;
+                var art = thumb.Q(Ui.ThumbArt);
+                if (!joined && art != null) art.style.unityBackgroundImageTintColor = Palette.Grey(0f);
+                var text = Ui.El("col", card);
+                text.style.flexGrow = 1; text.style.flexShrink = 1; text.style.minWidth = 0;
+                Ui.Heading(joined ? d.Label : "???", text);
+                if (joined)
+                {
+                    Ui.Caption(role, text, "dim");
+                    Ui.Caption(d.Open ? service : d.Hint, text, "gold");
+                    string id = d.Id, npc = d.Npc, label = d.Label;
+                    Ui.Tappable(card, () =>
+                    {
+                        if (!d.Open) { App.Toast(d.Hint); return; }
+                        var dest = Ui.NavDestination(App.Save, id);
+                        if (dest != null) App.Router.PushOrReturn(dest);
+                    }, "ui.select");
+                    if (c.NpcBlurbs.TryGetValue(npc, out var blurb))
+                        Ui.TapTip(card, new GlossaryEntry { Id = "npc:" + npc, Term = label, Text = blurb }, acts: true);
+                }
+                else
+                {
+                    Ui.Caption(CampUnlocks.JoinHint(c, d.Npc), text, "dim");
+                    string hint = CampUnlocks.JoinHint(c, d.Npc);
+                    Ui.Tappable(card, () => App.Toast(hint), "ui.error");
+                }
             }
         }
 

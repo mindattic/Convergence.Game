@@ -25,7 +25,9 @@ namespace Convergence.App
         {
             var grid = Ui.El("kit-pillar", body);
             grid.name = "camp-group-tiles";
-            foreach (var d in CampMenu.In(CampMenu.Build(C, S, App.Settings), group)) HubScreen.Tile(grid, d);
+            // GG-T2684: no service row without its cast member; a keeper not yet met waits as a silhouette on the hub.
+            foreach (var d in CampMenu.In(CampMenu.Build(C, S, App.Settings), group))
+                if (d.Npc == null || CampUnlocks.NpcOpen(S, d.Npc)) HubScreen.Tile(grid, d);
         }
     }
 }
