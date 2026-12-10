@@ -10,7 +10,7 @@ namespace Convergence.App
     /// GG-T2608 (BIBLE §34.2): one region's stage list, a vertical scroll of screen-wide entry buttons in
     /// <see cref="ThemeDef.Entries"/> order. A stage row shows its cleared badge, recommended level, waves and drop hint
     /// and goes through <see cref="StageConfirmScreen"/> (then <see cref="StageLauncher"/>) as Stage select did; a beat row
-    /// (talk, crawl, cutscene) shows its kind's icon; every entry past the region's <see cref="Progression.Frontier"/>
+    /// (talk, crawl, cutscene) shows its kind's icon and plays its beat on tap (GG-T2718); every entry past the region's <see cref="Progression.Frontier"/>
     /// collapses into one locked teaser row. The list opens scrolled to the frontier entry. "All regions" opens Stage
     /// select's region step. Phone-first (§34): no cursor gutter, sizes from Tokens.
     /// </summary>
@@ -64,7 +64,7 @@ namespace Convergence.App
                     if (e.Kind == EntryKind.Stage) lockedStages++; else lockedBeats++;
                     continue;
                 }
-                var row = e.Kind == EntryKind.Stage ? StageRow(region, e, stages, list) : BeatRow(region, e, list);
+                var row = e.Kind == EntryKind.Stage ? StageRow(region, e, stages, list) : BeatRow(region, i, list);
                 if (row != null && focus == null && i >= frontier) focus = row;
             }
             if (lockedStages + lockedBeats > 0)
@@ -108,22 +108,75 @@ namespace Convergence.App
             return row;
         }
 
-        private VisualElement BeatRow(ThemeDef region, EntryDef e, VisualElement list)
+        private VisualElement BeatRow(ThemeDef region, int index, VisualElement list)
         {
+            var e = region.Entries[index];
             string name = e.Name;
             RowKind kind;
             switch (e.Kind)
             {
                 case EntryKind.Dialogue: kind = RowKind.Talk; name ??= C.Dialogues.TryGetValue(e.Id ?? "", out var d) ? d.Title : null; break;
-                case EntryKind.Crawl: kind = RowKind.Lore; break;
+                case EntryKind.Crawl: kind = RowKind.Lore; name ??= CrawlTitle(e.Id); break;
                 default: kind = RowKind.Document; break;
             }
             bool seen = Progression.IsSeen(S, e);
-            var row = Row(name ?? region.Name, seen ? "Seen" : "", null, list, true);
+            var row = Row(name ?? region.Name, seen ? "Seen" : "", BeatPlay(region, index, seen), list, true);
             row.name = "entry-beat-" + e.Id;
             RowIcon.Badge(row.KindIcon(kind), seen ? RowKind.Cleared : RowKind.New);
             return row;
         }
+
+        /// <summary>GG-T2718: an open beat row plays (or replays) its beat in this page's place: a Dialogue entry its
+        /// conversation (its own crawl first, <see cref="StoryBeats.Play"/>), a Crawl entry its chapter or region-entry crawl.
+        /// When it ends, <see cref="Progression.MarkSeen"/> records it (opening the entry below) and the region's list
+        /// comes back. A Cutscene (no content yet) or a beat whose content is gone stays inert.</summary>
+        private System.Action BeatPlay(ThemeDef region, int index, bool seen)
+        {
+            var e = region.Entries[index];
+            string rid = region.Id;
+            string mark = null; // a crawl's own seen-mark, recorded with the entry once it ends
+            GameScreen Done()
+            {
+                if (mark != null) S.SeenCrawls.Add(mark);
+                Progression.MarkSeen(App.Content, App.Save, rid, index);
+                App.Persist();
+                return new RegionScreen(rid);
+            }
+            switch (e.Kind)
+            {
+                case EntryKind.Dialogue:
+                    if (e.Id == null || !C.Dialogues.TryGetValue(e.Id, out var beat)) return null;
+                    return () => App.Router.Replace(StoryBeats.Play(beat, Done, rid));
+                case EntryKind.Crawl:
+                    var crawl = Crawl(e.Id, out mark);
+                    if (crawl == null) return null;
+                    return () => App.Router.Replace(new StoryCrawlScreen(crawl, Done, !seen));
+                default: return null;
+            }
+        }
+
+        /// <summary>A Crawl entry's crawl: a chapter's (<c>ch01</c>), or <c>region/&lt;themeId&gt;</c> for that region's
+        /// entry crawl; <paramref name="mark"/> is what <see cref="SaveData.SeenCrawls"/> records once it plays. Null when
+        /// it resolves to nothing.</summary>
+        private CrawlDef Crawl(string id, out string mark)
+        {
+            mark = null;
+            if (string.IsNullOrEmpty(id)) return null;
+            const string prefix = "region/";
+            if (id.StartsWith(prefix, System.StringComparison.OrdinalIgnoreCase))
+            {
+                var t = Progression.Region(C, id.Substring(prefix.Length));
+                if (t == null || string.IsNullOrEmpty(t.Crawl)) return null;
+                mark = t.SeenMark;
+                return new CrawlDef { Title = t.Name, Crawl = t.Crawl, Backdrop = t.Id };
+            }
+            var ch = C.Campaign?.Chapters.Find(x => x != null && string.Equals(x.Id, id, System.StringComparison.OrdinalIgnoreCase));
+            if (ch == null) return null;
+            mark = ch.SeenMark;
+            return ch;
+        }
+
+        private string CrawlTitle(string id) => Crawl(id, out _)?.Title;
 
         /// <summary>A screen-wide entry button: a <see cref="Ui.MenuRow"/> without the PC cursor or its gutter (GG-T2711).</summary>
         private static VisualElement Row(string label, string value, System.Action onClick, VisualElement list, bool enabled)
