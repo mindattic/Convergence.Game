@@ -370,6 +370,16 @@ namespace Convergence.App
             Onboarding.Begin(app.Save, step);
             app.Persist();
             Func<GameScreen> next = () => PrologueStep(i + 1);
+            var stops = StepStops(c, app.Save, step);
+            if (stops.Count > 0)
+            {
+                // GG-T2886: the step happens at its stops on greenvalley's road: the road opens at the next one, and walking
+                // onto it plays it (PrologueStop); standing on it already (a resume, a lost fight) plays it straight away.
+                string stop = stops.FirstOrDefault(k => !RegionRoad.ProloguePassed(app.Save, k));
+                if (stop == null) return next();
+                return string.Equals(RegionRoad.State(app.Save, RegionRoad.PrologueRegion).At, stop, StringComparison.OrdinalIgnoreCase)
+                    ? PlayStop(i, stop) : new RegionTravelScreen(RegionRoad.PrologueRegion, stop);
+            }
             switch (step)
             {
                 case OnboardingStep.FirstFight:
@@ -396,6 +406,91 @@ namespace Convergence.App
             }
         }
 
+        // ---- GG-T2886 (GG-T2882 part 2): the prologue played at its stops on greenvalley's road ----
+
+        /// <summary>Step <paramref name="step"/>'s stops on greenvalley's road (RegionRoad.AddPrologue dot ids), in walking
+        /// order: the vault, the ambush, the bridge skirmish then fight, the Learn Sunder beat, the rematch, and the Learn Bolt
+        /// beat, Stone beat and ward. Only stops the road holds; empty for a step played off the road (or with no road).</summary>
+        private static List<string> StepStops(ContentDb c, SaveData s, OnboardingStep step)
+        {
+            var keys = new List<string>();
+            string Stage(int n) => PrologueStage(c, n) is StageDef st ? Progression.EntryKey(new EntryDef { Kind = EntryKind.Stage, Id = st.Id }) : null;
+            string Beat(string id) => Progression.EntryKey(new EntryDef { Kind = EntryKind.Cutscene, Id = id });
+            switch (step)
+            {
+                case OnboardingStep.FirstFight: keys.Add(Stage(VaultBattle)); break;
+                case OnboardingStep.Road: keys.Add(Stage(AmbushBattle)); break;
+                case OnboardingStep.Bridge: keys.Add(Stage(SkirmishBattle)); keys.Add(Stage(BridgeBattle)); break;
+                case OnboardingStep.Learn: keys.Add(Beat(RegionRoad.LearnSunderBeat)); break;
+                case OnboardingStep.Rematch: keys.Add(Stage(RematchBattle)); break;
+                case OnboardingStep.Stone:
+                    keys.Add(Beat(RegionRoad.LearnBoltBeat)); keys.Add(Beat(RegionRoad.StoneBeat)); keys.Add(Stage(WardBattle)); break;
+                default: return keys;
+            }
+            if (c?.Region(RegionRoad.PrologueRegion) == null) return new List<string>();
+            var road = RegionRoad.Build(c, s, RegionRoad.PrologueRegion);
+            keys.RemoveAll(k => k == null || road.Dot(k)?.Prologue != true);
+            return keys;
+        }
+
+        /// <summary>The save's prologue step index, or -1 outside the prologue.</summary>
+        private static int CurrentStep(ContentDb c, SaveData s) =>
+            InPrologue(c, s) ? Array.IndexOf(PrologueSteps, s.Onboarding.Step) : -1;
+
+        /// <summary>GG-T2886: <paramref name="key"/> (a prologue dot id) is the stop the prologue waits on next.</summary>
+        public static bool IsPrologueStop(string key)
+        {
+            var app = GameApp.I;
+            int i = CurrentStep(app.Content, app.Save);
+            if (i < 0 || string.IsNullOrEmpty(key)) return false;
+            string stop = StepStops(app.Content, app.Save, PrologueSteps[i]).FirstOrDefault(k => !RegionRoad.ProloguePassed(app.Save, k));
+            return string.Equals(stop, key, StringComparison.OrdinalIgnoreCase);
+        }
+
+        /// <summary>GG-T2886: the party stepped onto prologue stop <paramref name="key"/> (RegionTravelScreen's arrival): its
+        /// scenes and battle when it is the stop the prologue waits on, else the road back at that spot.</summary>
+        public static GameScreen PrologueStop(string key)
+        {
+            var app = GameApp.I;
+            return IsPrologueStop(key) ? PlayStop(CurrentStep(app.Content, app.Save), key) : new RegionTravelScreen(RegionRoad.PrologueRegion, key);
+        }
+
+        /// <summary>Plays stop <paramref name="key"/> of prologue step <paramref name="i"/>: its Prologue scenes then its battle
+        /// (whose results card carries on via <see cref="AfterPrologueBattle"/>), or its lesson. A stop with no battle is
+        /// marked passed as it ends, then the step carries on (the road at its next stop, or the next step).</summary>
+        private static GameScreen PlayStop(int i, string key)
+        {
+            var app = GameApp.I;
+            var c = app.Content;
+            var step = PrologueSteps[i];
+            Func<GameScreen> passed = () =>
+            {
+                RegionRoad.PassPrologue(app.Save, key);
+                app.Persist();
+                return PrologueStep(i);
+            };
+            bool Is(string beat) => string.Equals(key, Progression.EntryKey(new EntryDef { Kind = EntryKind.Cutscene, Id = beat }), StringComparison.OrdinalIgnoreCase);
+            bool IsStage(int n) => PrologueStage(c, n) is StageDef st
+                && string.Equals(key, Progression.EntryKey(new EntryDef { Kind = EntryKind.Stage, Id = st.Id }), StringComparison.OrdinalIgnoreCase);
+            switch (step)
+            {
+                case OnboardingStep.FirstFight: return Scenes(step, () => PrologueBattle(VaultBattle, passed), null, 1);
+                case OnboardingStep.Road: return Scenes(step, () => PrologueBattle(AmbushBattle, passed), null);
+                case OnboardingStep.Bridge: return Scenes(step, () => PrologueBattle(IsStage(SkirmishBattle) ? SkirmishBattle : BridgeBattle, passed), null);
+                case OnboardingStep.Learn: return Scenes(step, () => LearnSunder(passed), null);
+                case OnboardingStep.Rematch: return Scenes(step, () => PrologueBattle(RematchBattle, passed), null);
+                case OnboardingStep.Stone:
+                    if (Is(RegionRoad.LearnBoltBeat)) return LearnBolt(passed);
+                    if (Is(RegionRoad.StoneBeat)) return Scenes("Glint", () => Scenes(step, passed, null), null);
+                    return PrologueBattle(WardBattle, passed);
+                default: return passed();
+            }
+        }
+
+        /// <summary>GG-T2886: marks prologue battle <paramref name="stageId"/>'s road stop passed.</summary>
+        private static void PassStage(SaveData s, string stageId) =>
+            RegionRoad.PassPrologue(s, Progression.EntryKey(new EntryDef { Kind = EntryKind.Stage, Id = stageId }));
+
         /// <summary>GG-T2355: a Prologue battle's results card Next: the next step's screen. The skirmish leads on to the
         /// bridge fight; that fight, withdrawn from (or won), to the Withdraw checkpoint; the ward, won, finishes the
         /// onboarding. A stage outside the Prologue goes to Camp.</summary>
@@ -404,13 +499,16 @@ namespace Convergence.App
             var app = GameApp.I;
             var order = app.Content.Campaign?.Prologue;
             int n = order == null ? -1 : order.FindIndex(id => string.Equals(id, stageId, StringComparison.OrdinalIgnoreCase));
+            // GG-T2886: a stop the story moves on from is passed on the road (the bridge fight only once withdrawn from or won).
+            bool on = n >= 0 && (n != BridgeBattle || withdrawn || Drills.IsCleared(app.Save, stageId));
+            if (on) { PassStage(app.Save, stageId); app.Persist(); }
             switch (n)
             {
                 case VaultBattle: return PrologueAt(OnboardingStep.Crawl);
                 case AmbushBattle: return PrologueAt(OnboardingStep.Hamlet);
                 case SkirmishBattle: return PrologueAt(OnboardingStep.Bridge);
                 case BridgeBattle:
-                    return PrologueAt(withdrawn || Drills.IsCleared(app.Save, stageId) ? OnboardingStep.Withdraw : OnboardingStep.Bridge);
+                    return PrologueAt(on ? OnboardingStep.Withdraw : OnboardingStep.Bridge);
                 case RematchBattle: return PrologueAt(OnboardingStep.Stone);
                 case WardBattle:
                     WakeWardStone(app.Content, app.Save);

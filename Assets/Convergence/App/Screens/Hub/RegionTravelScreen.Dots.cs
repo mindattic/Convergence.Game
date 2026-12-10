@@ -160,6 +160,13 @@ namespace Convergence.App
                     Ui.TapTip(b, Term("Play", "Play what happens here (again, once seen)."), true);
                 }
             }
+            if (here && d.Prologue && StoryBeats.IsPrologueStop(d.Id)) // GG-T2886: the prologue waits on this stop
+            {
+                var go = RowIcon.IconButton(d.Kind == RoadDotKind.Stage ? "Fight" : "Play", d.Kind == RoadDotKind.Stage ? RowKind.Enter : RowKind.Lore,
+                    () => { CloseDotSheet(); App.Router.Replace(StoryBeats.PrologueStop(d.Id)); }, "btn--primary", foot);
+                go.name = "travel-dot-prologue";
+                Ui.TapTip(go, KindTerm(d.Kind), true);
+            }
             if (here && d.Kind == RoadDotKind.SetPiece && !st.Won.Contains(d.Id))
             {
                 var fight = RowIcon.IconButton("Fight", RowKind.Enter, () =>
@@ -195,7 +202,9 @@ namespace Convergence.App
             public bool Failed, Story;
             public RoadBattle Battle;
             public DialogueDef Meeting;
-            public bool Halt => Failed || Story || Battle != null || Meeting != null;
+            /// <summary>GG-T2886: the unpassed prologue stop arrived at (its dot id), played as the walk ends.</summary>
+            public string Prologue;
+            public bool Halt => Failed || Story || Battle != null || Meeting != null || Prologue != null;
         }
 
         /// <summary>GG-T2822: seconds the marker takes from one stop to the next (short: play-anywhere).</summary>
@@ -264,6 +273,7 @@ namespace Convergence.App
             if (!moved.Ok) { App.Toast(moved.Message ?? "The road is closed that way"); App.Audio.Sfx("ui.error"); return new Arrival { Failed = true }; }
             if (!string.IsNullOrEmpty(moved.Message)) notes.Add(moved.Message);
             if (d == null) return new Arrival();
+            if (d.Prologue && !RegionRoad.ProloguePassed(S, d.Id)) return new Arrival { Prologue = d.Id }; // GG-T2886
             var pay = RoadStops.Reach(C, S, rid, d.Id);
             bool afterWipe = st.AfterWipe; // GG-T2846: kept on the save so a restart still remembers the wipe
             st.AfterWipe = false;
@@ -297,6 +307,7 @@ namespace Convergence.App
                 return;
             }
             if (!string.IsNullOrEmpty(note)) App.Toast(note);
+            if (last?.Prologue != null) { App.Router.Replace(StoryBeats.PrologueStop(last.Prologue)); return; } // GG-T2886
             if (last?.Meeting != null) { App.Router.Replace(StoryBeats.Play(last.Meeting, () => new RegionTravelScreen(rid, at), rid)); return; }
             if (last != null && last.Story && RegionRoad.Build(C, S, rid).Dot(at) is RoadDot d)
             {

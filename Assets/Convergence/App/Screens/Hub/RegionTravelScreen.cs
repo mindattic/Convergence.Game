@@ -303,8 +303,9 @@ namespace Convergence.App
             return char.ToUpperInvariant(s[0]) + s.Substring(1);
         }
 
-        private string DotName(RoadDot d) => d.Kind == RoadDotKind.Story && d.Entry != null && !string.IsNullOrEmpty(d.Entry.Name)
-            ? d.Entry.Name : KindTerm(d.Kind).Term;
+        private string DotName(RoadDot d) => d.Kind == RoadDotKind.Stage && d.Entry != null && C.TryStage(d.Entry.Id) is StageDef stage && !string.IsNullOrEmpty(stage.Name)
+            ? stage.Name // GG-T2886: a prologue battle reads as its stage
+            : d.Kind == RoadDotKind.Story && d.Entry != null && !string.IsNullOrEmpty(d.Entry.Name) ? d.Entry.Name : KindTerm(d.Kind).Term;
 
         private static GlossaryEntry Term(string term, string text) => new GlossaryEntry { Id = "road-" + term.ToLowerInvariant().Replace(' ', '-'), Term = term, Text = text };
 
@@ -319,6 +320,7 @@ namespace Convergence.App
                 case RoadDotKind.SideQuest: return Term("Side road", "Someone or something here may need your help.");
                 case RoadDotKind.SetPiece: return Term("Set battle", "A fight that blocks the road. Win it to pass; a win is a checkpoint.");
                 case RoadDotKind.Story: return Term("Story", "Something happens here on the way.");
+                case RoadDotKind.Stage: return Term("Battle", "A battle on the way. Step onto it to fight it; the story moves on once it is won."); // GG-T2886
                 default: return Term("Road", "A quiet stretch of road.");
             }
         }
