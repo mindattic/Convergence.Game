@@ -1,31 +1,31 @@
 [
   {
     "Id": "street", "Name": "the Street",
-    "Regions": [ "cityruins", "cityruins2", "still", "cathedral" ],
+    "Regions": [ "cityruins" ],
     "Heroes": [ "courier", "engineer", "technician", "speedster", "basher", "slasher", "fencer", "streetfighter", "striker", "fighter",
       "prizefighter", "pugilist", "thief", "chromaninja", "yellowninja", "machinist", "tinkerer", "ripper", "raider", "lancer",
       "duelist", "assassain", "operative", "nighthunter" ]
   },
   {
     "Id": "holds", "Name": "the Free Holds",
-    "Regions": [ "greenvalley", "greenvalley2", "cave" ],
+    "Regions": [ "greenvalley", "cave" ],
     "Heroes": [ "knight", "paladin", "defender", "shieldmaiden", "tank", "jadeknight", "myrmidon", "warchief", "barbarian", "bruiser", "tactician" ]
   },
   {
     "Id": "lantern", "Name": "the Lantern Road",
-    "Regions": [ "lanternroad", "desert", "desert2" ],
+    "Regions": [ "lanternroad", "desert" ],
     "Heroes": [ "ronin", "odachi", "swordmaster", "sellsword", "monk", "martialartist", "drifter", "dervish", "blackninja", "blueninja",
       "greenninja", "redninja", "whiteninja", "pandagirl", "sage", "warden" ]
   },
   {
     "Id": "fendark", "Name": "the Fen-dark",
-    "Regions": [ "swamp", "swamp2" ],
+    "Regions": [ "swamp" ],
     "Heroes": [ "blackwitch", "whitewitch", "ritualist", "hexwarden", "hexsniper", "hexstalker", "harbinger", "redmage", "alchemist",
       "doctor", "sister", "cleric", "vampire" ]
   },
   {
     "Id": "ember", "Name": "the Ember",
-    "Regions": [ "cave2", "morrowsshadow" ],
+    "Regions": [ "morrowsshadow" ],
     "Heroes": [ "darktemplar" ]
   },
   {

@@ -4522,19 +4522,6 @@
         "long": "Where the Hierarch's reservoir broke and the Somnolith's substance came down and took root: red life in a white ruin, the first sign that what is coming is not only death. Nobody has held it since the Cathedral fell. Redline cuts the blossom to sell, Bulwark holdouts and the Choir's last Templars come to burn it, and moss grown over Halcyon's dead stands up to guard it, all in the numbers of a place left alone. The Somnolith is a third larger here than over Halcyon. The wild children and beast tamers of the Wild live out here."
       }
     },
-    "codex:place/cathedral": {
-      "key": "codex:place/cathedral",
-      "id": "description-codex-place-cathedral",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:4a865c7ca5cacb75036db17e455211ea5f0bfe4c383efab24099c83795b2d27d",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "long": "The Choir's seat at the top of Halcyon's spire, where the tithe is sung up to keep the Somnolith asleep. The Lullaby takes more mana than the Somnolith needs, and the surplus fills the Cathedral organ's pipes: the reservoir the Hierarch drinks from. It is the worst of the road because the Choir's whole force fights here at once, the Bulwark, the Kiln Guard, its Templars and its singers, on a floor that gives way above the pipes, under a Somnolith larger than it has ever hung. The spire was Halcyon's before it was the Choir's: near the Commander its sealed doors answer, and the organ's pipes stir in a way the Hierarch has never heard."
-      }
-    },
     "codex:place/cave": {
       "key": "codex:place/cave",
       "id": "description-codex-place-cave",
@@ -4546,19 +4533,6 @@
       "speakers": [],
       "payload": {
         "long": "A waste crossed by Halcyon's great arches, the Anchors. They are not supports but taps: each one draws mana down from the Somnolith, and the draw is the pull that brings it closer. The Watch, Halcyon's Anchor guard, still stands at every arch long after it should have died, and the Kiln Guard's porcelain knights walk among them. The cold breeds its own: cyclopes, trolls, yetis and ice maulers. It is worse than the Arkgrave because the ground itself turns on the party: ice that slides a hero past where they meant to stop, and a floor that cracks and is gone. Near the Commander an arch wakes and hums louder, and the Watch's wraith knights salute."
-      }
-    },
-    "codex:place/cave2": {
-      "key": "codex:place/cave2",
-      "id": "description-codex-place-cave2",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:731880b79a6b812fb4907d689b76f1bde2591ceb9bd70e25ce1c52c63bbc8e35",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "long": "Beneath Halcyon's arches, where the Anchors draw on the Somnolith. The Ember march here to open every tap and drag it down. Only Halcyon's mana can open or close the Anchors, so every side wants the Commander. Chain wardens and hook throwers drag their foes out of line, and when an Anchor heaves, everything near it is pulled one step closer, so a pincer closes or breaks by the heave, not by the heroes."
       }
     },
     "codex:place/cityruins": {
@@ -4574,19 +4548,6 @@
         "long": "The dead towers of Halcyon under a sky gone pink. Halcyon stopped the Somnolith, sang the first Lullaby, and fell 1,200 years ago. Its archives ran on mana, so when the city went dark its memory went dark with it. It is worse than the Still because mana is thinnest here: ghosts, phantoms and the Hollow have almost nothing of their own, mocking echoes turn the party's own moves back on it, and the Kiln Guard holds the stair to the Cathedral. Near the Commander a dead archive wakes for a moment and shows the stopping, the feeding and the fall, and among the commanders who chose to feed the Lullaby is a face the Commander knows."
       }
     },
-    "codex:place/cityruins2": {
-      "key": "codex:place/cityruins2",
-      "id": "description-codex-place-cityruins2",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:47ecb3f2b3289e1fc8607f62f3908a60464386fb9684e04691bddb9af04c8b00",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "long": "The neon city under Halcyon's ruins, home of the Street and of gangs like Redline and the Herd. It keeps its lights on with mana drawn off Halcyon's old taps, and so keeps pulling the Somnolith closer. Burrowers and pit lurkers live in the hollows under its streets, and shovers push whoever they can toward the holes. The floor cracks under every fight here and does not mend."
-      }
-    },
     "codex:place/desert": {
       "key": "codex:place/desert",
       "id": "description-codex-place-desert",
@@ -4600,19 +4561,6 @@
         "long": "The waste where the first great pieces of the Somnolith's shell came down. The Choir mines it with Red Seal walkers in mecha armour. The Ember drink from its red rivers and want the rest of the Somnolith down. It is worse than the road because things fell with the shell: sandmaws rise from under the dig, and the Ember's hellspawn leave the ground burning, the first hazard that punishes a party for standing still. The Somnolith hangs larger here than over the moors. Half-buried Halcyon machinery, the tech gremlins' old nests and the shells of prototype walkers, flickers awake as the Commander passes, and the shard-glass under it is not stone."
       }
     },
-    "codex:place/desert2": {
-      "key": "codex:place/desert2",
-      "id": "description-codex-place-desert2",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:a87abfda97178f0b974bf8c8271b8912f7681cd84ed969f17b03ffdf5c522f35",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "long": "The deep Shardfall, where the Somnolith's shed shell lies thickest and is still falling. It is the Ember's heartland: their shard callers bring the strikes down on purpose, and crystal brutes and shard skitterers came down with the shell. The Captain is here too, still collecting. A strike lands where the timeline says it will, on friend and foe alike, so the party has to read it and can learn to use it. From here the Ember march on the Anchors."
-      }
-    },
     "codex:place/greenvalley": {
       "key": "codex:place/greenvalley",
       "id": "description-codex-place-greenvalley",
@@ -4624,19 +4572,6 @@
       "speakers": [],
       "payload": {
         "long": "Moor and hill country of the Free Holds, where the Choir's white collectors come once a year to take the tithe of mana. In Saltmoss, on tithe day, a handful of present-day people stole the Choir's white tithe caravan and ran, and the Commander, brought back 1,200 years late, ran with them. The Somnolith is still a speck over the moors, so the danger is ordinary: wolves, frogs and slimes under strain, and the Captain's soldiers on the caravan's trail. The slimes teach the first lesson of the road: a monster can change the floor, and fire answers it. Halcyon tech wakes here for the first time in twelve centuries: a dead lantern relights in the Commander's hand, and the Mana Orbs the party fights with come alive because the Commander is near."
-      }
-    },
-    "codex:place/greenvalley2": {
-      "key": "codex:place/greenvalley2",
-      "id": "description-codex-place-greenvalley2",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:867211365dedd01fbf17e4291730e26d9d0c18f555fba2bf1d2a599d013d6ab8",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "long": "The Free Holds themselves: castles, keeps and villages that paid the Choir's tithe for centuries and lived under a Somnolith they worshipped and feared without understanding it. With the Hierarch gone, every hold has walled itself in and trades with whoever comes, and every claimant to the empty spire comes here first. The Captain is still collecting, and sold a knight's oath to do it. The holds fight a siege the old way: wrights throw up fresh walls every wave, splitting any line that tries to close around a foe."
       }
     },
     "codex:place/lanternroad": {
@@ -4665,19 +4600,6 @@
         "long": "The region named for tomorrow's shadow, out past the last road. Here the Somnolith fills the sky, its crystals close enough to count, with the Moon a small, steady disc beside it. Its pull lifts the ground and thins the light, so anything more than two tiles from a hero is lost in the dark. What lives here thrives in it: dusk stalkers, lamp snuffers, gloom menders, dusk mimics, and the Ember at their most numerous. The Anchors still hold. At the end of this road the Commander decides what happens next."
       }
     },
-    "codex:place/still": {
-      "key": "codex:place/still",
-      "id": "description-codex-place-still",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:406c4cd6785cc2f59b1f4b23de5ec3ea5266a7578f93602e6e5083499ae2a1c5",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "long": "Halcyon's sleep-vault at the foot of the spire, under an oculus that frames the Somnolith. The Commander lay dead here through the night Halcyon fell, and when the tithe ran through its tanks the Still brought them back. No one else came out. The Choir holds it now and fills its tanks with the tithe on its way up to the Cathedral. It is worse than the Anchor Wastes because the foes are what the tithe leaves behind: the Hollow, who paid too much, and Halcyon's chromed failures, guarded by the Bulwark, who fight with ordnance and bury mines where the party has to step. The vault's doors and tanks know the Commander, and open for them as they did once before."
-      }
-    },
     "codex:place/swamp": {
       "key": "codex:place/swamp",
       "id": "description-codex-place-swamp",
@@ -4689,19 +4611,6 @@
       "speakers": [],
       "payload": {
         "long": "A fen where Halcyon's Arks lie grounded, far inland. They were ships, built to escape the Somnolith's pull, and the tides threw them here the night Halcyon fell. The witches and healers of the Fen-dark live among the wrecks. It is worse than the Shardfall because the fen does not burn, it keeps: lurkers, marsh shamblers, tree golems and the dead it has held on to, a lich among the hulls and a swamp mistress with her coven, and every fight wears the party down in the wet. An Ark door that has not moved since Halcyon fell opens for the Commander, and the Choir hears of it."
-      }
-    },
-    "codex:place/swamp2": {
-      "key": "codex:place/swamp2",
-      "id": "description-codex-place-swamp2",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:c709743035df3b23af23d3d9e8e7861ec32c3811baaa7d5026d9572abec1bcc1",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "long": "More of Halcyon's Arks, the ships it built to run from the Somnolith's pull, thrown inland the night Halcyon fell and now going under as the fen rises. Storm callers ride the flood, bloat drowners come up out of it, and the hags and the Swamp Mistress keep the wrecks. The tide comes in on a clock: rows of the field flood, anyone standing wet is slowed and shocked, and there is less ground every wave."
       }
     },
     "codex:story/chapter/ch01": {
@@ -4767,19 +4676,6 @@
       "speakers": [],
       "payload": {
         "long": "What Came Down. After the Hierarch, the crew go into the Bloom, where pieces of the Somnolith came down and took root: red blossom and moss over the Choir's broken white pillars, and the Wild living among them. The Red Seal's last wardens burn it. What is coming is not only death."
-      }
-    },
-    "codex:story/chapter/ch06": {
-      "key": "codex:story/chapter/ch06",
-      "id": "description-codex-story-chapter-ch06",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:d620e43128f8d8bde6ea9a4af40c4d54e9ecb1a88b7e1e3376920d7c19d85516",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "long": "Claimants to the Spire. With the spire empty, everyone wants it: the walled-up Free Holds, the Herd Boss in the Underspire's neon markets, what is left of the Choir. The Underspire still draws on Halcyon's taps, the Captain is still collecting, and the Arkgrave is flooding. Every claimant asks the price of the Commander."
       }
     },
     "codex:story/chapter/ch07": {
@@ -24892,21 +24788,6 @@
         "short": "The heart of the Bloom, under the broken pillars of the reservoir. The Choir's last Templars hold it as if the Cathedral still stood, and they would rather burn it than let anyone else have it."
       }
     },
-    "place:cathedral": {
-      "key": "place:cathedral",
-      "id": "description-place-cathedral",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:e9a27f83a36bac25facffdc7db757197606da9a901645b2bc0cce66de7a02b64",
-      "about": [
-        "place-cathedral"
-      ],
-      "speakers": [],
-      "payload": {
-        "short": "At the top of Halcyon's spire stands the Choir's cathedral: rose windows, pews by the hundred, a window high in the vault that shows the sky, and an organ of mana pipes glowing cold cyan. The Choir's whole force is here, and the Hierarch drinks from the organ."
-      }
-    },
     "place:cathedral-01": {
       "key": "place:cathedral-01",
       "id": "description-place-cathedral-01",
@@ -25042,21 +24923,6 @@
         "short": "The root of an Anchor, where the Ember's hulks strain at the chains to tear the tap open. Ice and stone from the Wastes have followed them down, and every heave pulls the fight closer together."
       }
     },
-    "place:cave2": {
-      "key": "place:cave2",
-      "id": "description-place-cave2",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:6aac2f8f5b62517f4e4f8dc76122a548cc1ec9cae441a35146d97453057e9fb3",
-      "about": [
-        "place-cave2"
-      ],
-      "speakers": [],
-      "payload": {
-        "short": "The arches were built on something. Under them the chains run down into the dark, and the Ember have come to pull every one of them open."
-      }
-    },
     "place:cityruins": {
       "key": "place:cityruins",
       "id": "description-place-cityruins",
@@ -25147,21 +25013,6 @@
         "short": "The lowest level of the Underspire, where what is left of the Choir still sings over the taps and minotaurs hold the stairs. The floor here has more holes than stone."
       }
     },
-    "place:cityruins2": {
-      "key": "place:cityruins2",
-      "id": "description-place-cityruins2",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:323713fbd1087ce9c733a0e28430a851042fdab32dd088dce61ed8a7200de814",
-      "about": [
-        "place-cityruins2"
-      ],
-      "speakers": [],
-      "payload": {
-        "short": "Halcyon without a Hierarch is a city holding its breath. Under the spire, the neon markets still run on the old taps, and the floor they stand on is giving way."
-      }
-    },
     "place:desert": {
       "key": "place:desert",
       "id": "description-place-desert",
@@ -25250,21 +25101,6 @@
       "speakers": [],
       "payload": {
         "short": "The crater at the heart of the Shardfall, where the biggest pieces came down. Halcyon's old war machines wake in the glass, and the Captain holds the richest seam."
-      }
-    },
-    "place:desert2": {
-      "key": "place:desert2",
-      "id": "description-place-desert2",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:0ea78f5cf261bb659a3f890f271a2df2a14bd9d4909cebf77ae32b42e78e1537",
-      "about": [
-        "place-desert2"
-      ],
-      "speakers": [],
-      "payload": {
-        "short": "With the Choir's collectors gone, nobody is digging in the Shardfall anymore. Nobody is guarding it either, and the shell is still coming down."
       }
     },
     "place:greenvalley": {
@@ -25549,21 +25385,6 @@
         "short": "Standing stones on a bare hill a short walk from the vault. Under them sleeps the moors' Ward-Engine, its own guardian. Only the Commander sees the glint on the hilltop."
       }
     },
-    "place:greenvalley2": {
-      "key": "place:greenvalley2",
-      "id": "description-place-greenvalley2",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:f79c75933ca1a20004611d29bae2c8fdf18edf3cbdda666fb127d85912038707",
-      "about": [
-        "place-greenvalley2"
-      ],
-      "speakers": [],
-      "payload": {
-        "short": "Walled hill-forts over gold grass, every gate barred. The Holds have stopped paying the tithe, and the Captain has come to collect it in person."
-      }
-    },
     "place:lanternroad": {
       "key": "place:lanternroad",
       "id": "description-place-lanternroad",
@@ -25700,21 +25521,6 @@
         "short": "The lowest ground under the Somnolith, where its crystals can be counted one by one. The Ember's Demon Lord holds it, and past this battle there is no more road, only the choice."
       }
     },
-    "place:still": {
-      "key": "place:still",
-      "id": "description-place-still",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:fda6f79340bbf015814eb71d708ef0d06d2981966435ab4370134e26dab12f4e",
-      "about": [
-        "place-still"
-      ],
-      "speakers": [],
-      "payload": {
-        "short": "Follow the beams south off the ice and they all come down in one place: a white dome at the foot of Halcyon's spire, bigger than any hold, clean as a plate. The Hollow wait in its queues, and the Bulwark has mined its floors."
-      }
-    },
     "place:still-01": {
       "key": "place:still-01",
       "id": "description-place-still-01",
@@ -25848,21 +25654,6 @@
       "speakers": [],
       "payload": {
         "short": "The greatest Ark in the fen, half under water, with the Swamp Mistress still at its helm. The tide fills it row by row, and nothing that lives here minds getting wet."
-      }
-    },
-    "place:swamp2": {
-      "key": "place:swamp2",
-      "id": "description-place-swamp2",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:b1509bcda6e43bdda970b7939c1e33f94027b349d227a77b57088c044080d084",
-      "about": [
-        "place-swamp2"
-      ],
-      "speakers": [],
-      "payload": {
-        "short": "The Arkgrave again, with the water coming up. The fen is rising over Halcyon's wrecks, and every turn of the tide takes another row of solid ground."
       }
     },
     "rule:anchor-pull": {

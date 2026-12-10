@@ -114,28 +114,6 @@
         ]
       }
     },
-    "crawl:chapter/ch06": {
-      "key": "crawl:chapter/ch06",
-      "id": "crawl-chapter-ch06",
-      "guid": "01a1e747-74a7-7129-8d7e-b2fa09ad89c4",
-      "version": 4,
-      "source": "prose",
-      "hash": "sha256:95e616fd77a2a8a36606da23ca846c8195678384b6a16761c70dca8c2945b844",
-      "about": [
-        "place-cityruins-04",
-        "place-cityruins2"
-      ],
-      "speakers": [],
-      "payload": {
-        "title": "Claimants to the Spire",
-        "paragraphs": [
-          "The Free Holds are free of the Captain. Their gates are open again.",
-          "The Underspire is the Street's home: neon night markets in the rain, cables overhead and the white spire behind them, empty at the top. Down here, three claimants want it. The Herd Boss and his bull-spliced kids. What's left of the Choir, still singing to nobody. And Redline, masked and red, with the Murder on black wings above them. The floor of the Underspire is breaking under all of them.",
-          "Under the quarrel sits a bigger question, and the Somnolith keeps asking it, a little larger every night. The Arks were built to leave. Should anyone go? Or do you stand?",
-          "Past the markets, the Arkgrave is flooding, and the Swamp Mistress rises with the tide. Out in Deep Shardfall the pieces are still falling, and the Captain's militia are still at the dig."
-        ]
-      }
-    },
     "crawl:chapter/ch07": {
       "key": "crawl:chapter/ch07",
       "id": "crawl-chapter-ch07",
@@ -433,25 +411,6 @@
         ]
       }
     },
-    "crawl:region/cathedral": {
-      "key": "crawl:region/cathedral",
-      "id": "crawl-region-cathedral",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:6be14bf6d1c857c9f78b688e6f9db605f33a684c888d26efba7def088961cf3c",
-      "about": [
-        "place-cathedral"
-      ],
-      "speakers": [],
-      "payload": {
-        "title": "The Choir's Cathedral",
-        "paragraphs": [
-          "At the top of the spire the Choir sings the tithe up into the sky, and takes more than the Somnolith needs. The rest fills the organ's pipes, and the Hierarch drinks from them.",
-          "The Somnolith has never hung so large over anyone's head. The Choir's whole force is waiting, every order of it at once, and the floor above the pipes is already giving way. The spire was Halcyon's before it was theirs. Some of its doors still know you."
-        ]
-      }
-    },
     "crawl:region/cave": {
       "key": "crawl:region/cave",
       "id": "crawl-region-cave",
@@ -468,25 +427,6 @@
         "paragraphs": [
           "North of the last hold the world turns white, and the Anchors stand across it: arches bigger than mountains, humming so low you feel it in your teeth. They are not holding anything up. They are drawing mana down, and the Somnolith follows the draw.",
           "It hangs larger every day you walk toward it. The Watch still stands at every arch, long past the time it should have died, and the cold breeds its own. The ice will slide you past where you meant to stop, and the floor will crack, and then it is gone."
-        ]
-      }
-    },
-    "crawl:region/cave2": {
-      "key": "crawl:region/cave2",
-      "id": "crawl-region-cave2",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:ffec7685827cb1a8fdee18bb14d12077b76e56eae8f5dc46cf99f6ed00b7706f",
-      "about": [
-        "place-cave2"
-      ],
-      "speakers": [],
-      "payload": {
-        "title": "Under the Anchors",
-        "paragraphs": [
-          "The arches were built on something. Under the Anchors the chains run down into the dark, and the Ember have come to pull every one of them open and bring the Somnolith down. Only Halcyon's mana can open or close them. Only you have any left.",
-          "When an Anchor heaves, everything near it is dragged a step closer, friend and foe. Chain wardens and hook throwers pull you out of line between heaves. A pincer here closes or breaks by the field, not by your heroes."
         ]
       }
     },
@@ -509,25 +449,6 @@
         ]
       }
     },
-    "crawl:region/cityruins2": {
-      "key": "crawl:region/cityruins2",
-      "id": "crawl-region-cityruins2",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:0e2afa3c2c7867b4af5821a74630e84cd5d0d5f327d96ea530b1bda5bb0c580b",
-      "about": [
-        "place-cityruins2"
-      ],
-      "speakers": [],
-      "payload": {
-        "title": "The Underspire",
-        "paragraphs": [
-          "Under the spire, Halcyon is holding its breath. The neon markets of the Underspire still run, on the old taps, and every light kept burning down here draws the Somnolith a little closer.",
-          "Burrowers and pit lurkers live in the hollows beneath the streets. Shovers push whoever they can toward the holes. The floor cracks under every fight and does not mend. The Street will make you an offer. Count the tiles you are standing on first."
-        ]
-      }
-    },
     "crawl:region/desert": {
       "key": "crawl:region/desert",
       "id": "crawl-region-desert",
@@ -547,25 +468,6 @@
         ]
       }
     },
-    "crawl:region/desert2": {
-      "key": "crawl:region/desert2",
-      "id": "crawl-region-desert2",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:048053305dd936698a357c65bd43a9527e7b902f0e644c1319bf279bd050d3e6",
-      "about": [
-        "place-desert2"
-      ],
-      "speakers": [],
-      "payload": {
-        "title": "Deep Shardfall",
-        "paragraphs": [
-          "Nobody digs in the deep Shardfall anymore, and nobody guards it. The shell lies thickest here, and the Somnolith is still shedding it. The Ember have made this their heartland, and the Captain has followed the money.",
-          "The shard callers bring the strikes down on purpose. A piece of sky lands where the timeline says it will, on friend and foe alike. Read it and get clear. Read it well and you can stand them under it."
-        ]
-      }
-    },
     "crawl:region/greenvalley": {
       "key": "crawl:region/greenvalley",
       "id": "crawl-region-greenvalley",
@@ -582,25 +484,6 @@
         "paragraphs": [
           "Saltmoss is behind you, and the Choir's white caravan rattles under your crew. Ahead the moors roll grey and green, stone wall after stone wall, and every hold you pass has paid the tithe for longer than it has kept records.",
           "Overhead the Somnolith is only a speck, a little larger than the old folk remember. Out here the danger is still the ordinary kind: things gone hungry under it, and the Captain's men on your trail. Stand in the slime and it holds you. Fire lets you go."
-        ]
-      }
-    },
-    "crawl:region/greenvalley2": {
-      "key": "crawl:region/greenvalley2",
-      "id": "crawl-region-greenvalley2",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:8d1a1cd78d5086a1129a224485799a525a0823e1f2e42e12aa4dcb08e63f9205",
-      "about": [
-        "place-greenvalley2"
-      ],
-      "speakers": [],
-      "payload": {
-        "title": "The Free Holds",
-        "paragraphs": [
-          "The gold hills again, and every gate barred. With the Hierarch gone, the Free Holds have stopped paying the tithe and started building walls. Everyone who wants the empty spire comes here first. So does the Captain, still collecting.",
-          "The Somnolith hangs larger over the holds than it did over the moors where you started. The wrights throw up fresh walls every wave, and a wall between you and a foe is a pincer you do not get to close. Break them, or go around."
         ]
       }
     },
@@ -642,25 +525,6 @@
         ]
       }
     },
-    "crawl:region/still": {
-      "key": "crawl:region/still",
-      "id": "crawl-region-still",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:da1421d33873c84232430ced77c06e843ff24b282dcded37053d1671ad4a6a23",
-      "about": [
-        "place-still"
-      ],
-      "speakers": [],
-      "payload": {
-        "title": "The Still",
-        "paragraphs": [
-          "Every beam off the ice comes down in one place: a white dome at the foot of Halcyon's spire, and above it an oculus that frames the Somnolith like a painting. This is the Still. You died here the night the city fell, and here the tithe brought you back. No one else came out.",
-          "The Choir fills its tanks with the tithe now. The Hollow stand in its queues, the ones who paid too much, and the Bulwark has mined the floors you have to cross. Choose every step. Some of them are wrong."
-        ]
-      }
-    },
     "crawl:region/swamp": {
       "key": "crawl:region/swamp",
       "id": "crawl-region-swamp",
@@ -677,25 +541,6 @@
         "paragraphs": [
           "The road west drops into warm fog, and out of it rise the ribs of ships the size of towns. Halcyon built them to outrun the Somnolith's pull. The tide brought them here instead, the night the city fell, and they never sailed again.",
           "Nothing burns in the fen. It keeps. Lurkers, shamblers and the dead it has held on to wait among the hulls, and no single fight here is the one that ends you. It is the wet, and the next fight, and the one after that."
-        ]
-      }
-    },
-    "crawl:region/swamp2": {
-      "key": "crawl:region/swamp2",
-      "id": "crawl-region-swamp2",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:d2c3862745e6230dde3f6ce8b940de46d0057350d0a7fc09c99765e19f5f4b5f",
-      "about": [
-        "place-swamp2"
-      ],
-      "speakers": [],
-      "payload": {
-        "title": "The Drowned Arks",
-        "paragraphs": [
-          "The Arkgrave again, and the fen is rising. The ships Halcyon built to run from the Somnolith are going under at last, row by row, under a sky it fills more of every night.",
-          "The tide comes in on a clock. Whoever stands in the water is slowed and shocked, and storm callers ride the flood while drowners come up out of it. There is less ground every wave. Spend it well."
         ]
       }
     }
