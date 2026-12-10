@@ -353,7 +353,7 @@
    "ice"
   ],
   "bolt": [
-   "lorc/focused-lightning",
+   "lorc/lightning-arc",
    "spark"
   ],
   "poison": [
@@ -421,7 +421,7 @@
    "eclipse"
   ],
   "charge_fireball": [
-   "carl-olsen/flame",
+   "delapouite/fire-spell-cast",
    "fire"
   ],
   "charge_ice": [
@@ -557,7 +557,7 @@
    "heal"
   ],
   "doctor_triage": [
-   "delapouite/health-potion",
+   "delapouite/stethoscope",
    "heal"
   ],
   "monk_peace": [
@@ -581,11 +581,11 @@
    "arcane"
   ],
   "blackwitch_shadowbolt": [
-   "lorc/ghost",
+   "lorc/shadow-grasp",
    "arcane"
   ],
   "drifter_frostnova": [
-   "lorc/frozen-orb",
+   "delapouite/ice-spell-cast",
    "ice"
   ],
   "harbinger_omen": [
@@ -593,7 +593,7 @@
    "arcane"
   ],
   "poison_ward": [
-   "lorc/checked-shield",
+   "lorc/gas-mask",
    "poison"
   ],
   "steadfast": [
@@ -633,11 +633,11 @@
    "steel"
   ],
   "engineer_overclock": [
-   "lorc/rune-stone",
+   "lorc/processor",
    "spark"
   ],
   "machinist_turret": [
-   "lorc/grenade",
+   "lorc/cannon",
    "iron"
   ],
   "technician_diagnostic": [
@@ -825,11 +825,11 @@
    "heal"
   ],
   "aegiswardens_preemptiveward": [
-   "lorc/magic-shield",
+   "lorc/shield-echoes",
    "holy"
   ],
   "aegiswardens_cleansingvigil": [
-   "delapouite/holy-water",
+   "lorc/candle-flame",
    "holy"
   ],
   "aegiswardens_sanctuaryrite": [
@@ -837,15 +837,15 @@
    "holy"
   ],
   "hexmenders_thornedhex": [
-   "lorc/thorny-vine",
+   "lorc/thorny-tentacle",
    "heal"
   ],
   "hexmenders_harmintohope": [
-   "lorc/death-zone",
+   "lorc/glass-heart",
    "heal"
   ],
   "hexmenders_mirrorcurse": [
-   "lorc/mirror-mirror",
+   "lorc/cracked-glass",
    "heal"
   ],
   "skirmishmenders_guardiansrush": [
@@ -909,15 +909,15 @@
    "crimson"
   ],
   "spellblade_quickstrike": [
-   "delapouite/swords-power",
+   "lorc/quick-slash",
    "steel"
   ],
   "spellblade_overchannel": [
-   "lorc/magnifying-glass",
+   "lorc/rune-sword",
    "silver"
   ],
   "spellblade_followthrough": [
-   "lorc/sprint",
+   "lorc/crossed-slashes",
    "gold"
   ],
   "fieldcaster_trapline": [
@@ -929,7 +929,7 @@
    "holy"
   ],
   "fieldcaster_resupplydrone": [
-   "delapouite/healing",
+   "delapouite/delivery-drone",
    "heal"
   ],
   "berserker_wildswing": [
@@ -1121,7 +1121,7 @@
    "arcane"
   ],
   "warden_spellshield": [
-   "lorc/shield-reflect",
+   "lorc/energy-shield",
    "arcane"
   ],
   "warden_barrier": [
@@ -1181,7 +1181,7 @@
    "arcane"
   ],
   "haste_field": [
-   "lorc/tornado",
+   "lorc/time-trap",
    "gold"
   ],
   "drain_life": [
@@ -1193,7 +1193,7 @@
    "water"
   ],
   "drench": [
-   "lorc/drop",
+   "lorc/water-splash",
    "water"
   ],
   "flame_lance": [
@@ -1213,7 +1213,7 @@
    "steel"
   ],
   "disrupt": [
-   "lorc/silence",
+   "lorc/interdiction",
    "arcane"
   ],
   "pinning_shot": [
@@ -1221,7 +1221,7 @@
    "steel"
   ],
   "tame": [
-   "lorc/wolf-head",
+   "delapouite/sitting-dog",
    "moss"
   ],
   "dog_whistle_call": [
@@ -1233,7 +1233,7 @@
    "gold"
   ],
   "beast_sense": [
-   "skoll/fangs",
+   "delapouite/sniffing-dog",
    "leather"
   ],
   "herald_lifegift": [
@@ -1249,7 +1249,7 @@
    "teal"
   ],
   "tactician_countermarch": [
-   "delapouite/backward-time",
+   "delapouite/boomerang",
    "steel"
   ],
   "evasive_riposte": [
@@ -1265,7 +1265,7 @@
    "silver"
   ],
   "vampires_kiss": [
-   "delapouite/vampire-dracula",
+   "lorc/heart-drop",
    "crimson"
   ],
   "blood_feast": [
@@ -1361,7 +1361,7 @@
    "holy"
   ],
   "arcane_harvest": [
-   "lorc/crystal-growth",
+   "lorc/crystalize",
    "arcane"
   ],
   "blood_price": [
@@ -1369,7 +1369,7 @@
    "crimson"
   ],
   "arcane_insight": [
-   "lorc/crystal-ball",
+   "lorc/light-bulb",
    "arcane"
   ],
   "pure_spirit": [
@@ -1385,11 +1385,11 @@
    "spark"
   ],
   "keep_away": [
-   "lorc/spiked-shell",
+   "lorc/hand",
    "earth"
   ],
   "self_repair": [
-   "lorc/cog",
+   "lorc/auto-repair",
    "steel"
   ],
   "vengeance": [
@@ -1633,11 +1633,11 @@
    "shadow"
   ],
   "echo_encore": [
-   "lorc/mirror-mirror",
+   "lorc/echo-ripples",
    "teal"
   ],
   "echo_mirrorskin": [
-   "lorc/shield-reflect",
+   "lorc/shield-bounces",
    "silver"
   ],
   "charge_mockingecho_mock": [
@@ -1689,7 +1689,7 @@
    "void"
   ],
   "drifter_float": [
-   "lorc/feather",
+   "lorc/floating-crystal",
    "teal"
   ],
   "thief_swipeboon": [
@@ -1717,7 +1717,7 @@
    "spark"
   ],
   "tinkerer_magnetize": [
-   "lorc/magnet",
+   "lorc/magnet-blast",
    "steel"
   ],
   "wildchild_bramblesnare": [
@@ -1769,15 +1769,15 @@
    "ghost"
   ],
   "engineer_buried_charge": [
-   "lorc/powder",
+   "lorc/land-mine",
    "bronze"
   ],
   "firewall": [
-   "lorc/fire-ring",
+   "delapouite/firewall",
    "fire"
   ],
   "alchemist_oilflask": [
-   "lorc/round-bottom-flask",
+   "lorc/molotov",
    "bronze"
   ],
   "operative_timebomb": [
@@ -1785,7 +1785,7 @@
    "fire"
   ],
   "blackwitch_curselink": [
-   "lorc/chained-heart",
+   "lorc/manacles",
    "shadow"
   ],
   "hexstalker_flare_shot": [
