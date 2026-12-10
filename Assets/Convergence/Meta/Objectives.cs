@@ -13,6 +13,9 @@ namespace Convergence.Meta
         public string RegionId, NodeId;
         /// <summary>The tracked quest the line follows, once the prologue is over; null during it.</summary>
         public string QuestId;
+        /// <summary>GG-T2633: the road stop (<see cref="Progression.EntryKey"/> of a major) the line names on region
+        /// <see cref="RegionId"/>'s road; a tap opens that road at it. Null for a quest or prologue line.</summary>
+        public string RoadKey;
     }
 
     /// <summary>
@@ -30,7 +33,35 @@ namespace Convergence.Meta
             if (s == null) return null;
             var step = Onboarding.Next(s, c).Step;
             if (step != OnboardingStep.Done) return Prologue(c, step);
-            return Tracked(c, s);
+            // GG-T2633: a quest ready to hand in first, then the next stop on the road, then the quest under way.
+            var t = Tracked(c, s);
+            if (t?.QuestId != null && c.TryQuest(t.QuestId) is QuestDef q && Quests.IsReady(c, s, q)) return t;
+            return NextStop(c, s) ?? t;
+        }
+
+        /// <summary>GG-T2633: the next stop on the road: the first open region's first major (battle or settlement) not yet
+        /// passed, named as its road bar is ("Reach" for a settlement). Null when every major is passed.</summary>
+        public static Objective NextStop(ContentDb c, SaveData s)
+        {
+            var themes = c?.Campaign?.Themes;
+            if (themes == null || s == null) return null;
+            foreach (var region in themes)
+            {
+                if (region == null || region.Entries.Count == 0 || !Progression.IsRegionOpen(c, s, region)) continue;
+                var road = RegionRoad.Build(c, s, region.Id);
+                foreach (var m in road.Majors)
+                {
+                    if (m?.Entry == null || Progression.IsPassed(c, s, region, Checkpoints.Anchor(region, m.Entry))) continue;
+                    string name = !string.IsNullOrEmpty(m.Entry.Name) ? m.Entry.Name
+                        : m.Kind == RoadNodeKind.Battle ? c.TryStage(m.Entry.Id)?.Name ?? m.Entry.Id : m.Entry.Id;
+                    return new Objective
+                    {
+                        Text = m.Kind == RoadNodeKind.Settlement ? "Reach " + name : name,
+                        RegionId = region.Id, RoadKey = m.Key,
+                    };
+                }
+            }
+            return null;
         }
 
         /// <summary>The prologue step's line, or null for a step outside the prologue (the old crawl, drills and Camp intro).</summary>

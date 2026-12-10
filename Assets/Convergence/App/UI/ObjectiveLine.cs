@@ -37,6 +37,8 @@ namespace Convergence.App
         {
             var app = GameApp.I;
             if (o == null || app == null) return;
+            // GG-T2633: a road stop opens its region's road at that bar.
+            if (o.RoadKey != null && o.RegionId != null) { app.Router.PushOrReturn(new RegionTravelScreen(o.RegionId, o.RoadKey)); return; }
             if (o.NodeId == null && o.QuestId != null) { app.Router.PushOrReturn(new QuestScreen()); return; }
             app.Router.PushOrReturn(new WorldMapScreen(o.RegionId, o.NodeId));
         }
