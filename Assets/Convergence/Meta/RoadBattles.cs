@@ -1,0 +1,279 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Convergence.Core;
+using Convergence.Core.Content;
+using Convergence.Core.World;
+
+namespace Convergence.Meta
+{
+    /// <summary>GG-T2819: one road fight, built and registered by <see cref="RoadBattles"/>.</summary>
+    public sealed class RoadBattle
+    {
+        public string RegionId;
+        public string DotId;
+        /// <summary>A set piece (one fixed hand-made battle per dot) rather than a random encounter.</summary>
+        public bool SetPiece;
+        /// <summary>The library battle it was drawn from.</summary>
+        public LibraryBattle Source;
+        /// <summary>The registered stage (in <see cref="ContentDb.Stages"/>, id <see cref="LibraryBattles.IdPrefix"/>road-...):
+        /// launch it like any library stage.</summary>
+        public StageDef Stage;
+        /// <summary>Biome materials a win pays (<see cref="RoadBattles.Won"/>); decided up front so a reload pays the same.</summary>
+        public List<ItemCount> Materials = new List<ItemCount>();
+        /// <summary>Where a retreat steps the party back to on the road ("" = the region's start).</summary>
+        public string RetreatTo = "";
+    }
+
+    /// <summary>
+    /// GG-T2819 (GG-T2804 owner rules): the fights on a region's road. A random encounter springs on an encounter-capable dot
+    /// at <see cref="RegionRoad.EncounterChance"/>, rolled deterministically per (dot, arrival) so a reload never rerolls;
+    /// it draws a short (1-2 wave) Ambush, Hunt or GameAnimals battle from the region's library battles
+    /// (Content/battles/&lt;region&gt;), kept to the region's enemy families and weighted toward the dot's
+    /// <see cref="RoadEncounterBias"/> (Beasts = Beast-tagged foes, Brigands = Humanoid, Restless = Undead). A win pays biome
+    /// materials; a retreat is allowed (the battle's own partial loss, <see cref="Core.Battle.BattleConfig.RetreatKeepFraction"/>,
+    /// plus no materials and one road step back). A SetPiece dot always fights the same hand-made Guardian, WildBoss or Defend
+    /// battle at its authored waves; its win marks the dot won and makes it the road checkpoint
+    /// (<see cref="Checkpoints.WinSetPiece"/>), no heal.
+    /// App hookup (GG-T2821): after <see cref="RegionRoad.Move"/> + <see cref="RoadStops.Reach"/> onto a dot, call
+    /// <see cref="Encounter"/> (or <see cref="SetPiece"/> on a SetPiece dot), launch <see cref="RoadBattle.Stage"/>, and on the
+    /// battle's end call <see cref="Won"/> or <see cref="Retreat"/>, then return to the road screen.
+    /// </summary>
+    public static class RoadBattles
+    {
+        /// <summary>Kinds a random road encounter draws from.</summary>
+        public static readonly BattleKind[] EncounterKinds = { BattleKind.Ambush, BattleKind.Hunt, BattleKind.GameAnimals };
+        /// <summary>Kinds a set piece draws from (hand-made set fights).</summary>
+        public static readonly BattleKind[] SetPieceKinds = { BattleKind.Guardian, BattleKind.WildBoss, BattleKind.Defend };
+
+        /// <summary>Most waves a random encounter keeps (owner rule: short fights).</summary>
+        public const int MaxEncounterWaves = 2;
+        /// <summary>Odds a random encounter is cut to a single wave.</summary>
+        public const double OneWaveChance = 0.4;
+        /// <summary>Extra pick weight a battle gets when every foe matches the dot's bias (scaled by the share that does).</summary>
+        public const double BiasWeight = 4.0;
+        /// <summary>Biome material stacks a win pays: one per wave fought, each <see cref="MaterialMin"/>..<see cref="MaterialMax"/>.</summary>
+        public const int MaterialMin = 1, MaterialMax = 2;
+
+        public const string StagePrefix = LibraryBattles.IdPrefix + "road-";
+
+        /// <summary>The class tag a bias leans toward; null for Mixed.</summary>
+        public static string BiasTag(RoadEncounterBias bias) => bias switch
+        {
+            RoadEncounterBias.Beasts => "Beast",
+            RoadEncounterBias.Brigands => "Humanoid",
+            RoadEncounterBias.Restless => "Undead",
+            _ => null,
+        };
+
+        /// <summary>A foe class's family: its id without the trailing variant digits (wolf00 = wolf).</summary>
+        public static string FamilyOf(string classId) => classId?.TrimEnd('0', '1', '2', '3', '4', '5', '6', '7', '8', '9');
+
+        /// <summary>The enemy families of <paramref name="region"/>'s story stages.</summary>
+        public static HashSet<string> RegionFamilies(ContentDb c, ThemeDef region)
+        {
+            var set = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            if (c == null || region == null) return set;
+            foreach (var e in region.Entries)
+            {
+                if (e == null || e.Kind != EntryKind.Stage || e.Id == null || !c.Stages.TryGetValue(e.Id, out var stage) || stage == null) continue;
+                foreach (var f in Foes(stage)) set.Add(FamilyOf(f));
+            }
+            return set;
+        }
+
+        /// <summary>The deterministic roll in [0, 1) for an arrival: <paramref name="visit"/> is the road's arrival count
+        /// (<see cref="RoadSave.Steps"/>), so the same arrival always rolls the same.</summary>
+        public static double EncounterRoll(string regionId, string dotId, int visit) =>
+            RoadStops.Roll(regionId, dotId, "encounter@" + visit);
+
+        /// <summary>A random encounter springs on <paramref name="dot"/> at this arrival. Pure.</summary>
+        public static bool Springs(string regionId, RoadDot dot, int visit, bool firstVisit, bool rightAfterWipe) =>
+            dot != null && RegionRoad.RollsEncounter(dot, firstVisit, rightAfterWipe, EncounterRoll(regionId, dot.Id, visit));
+
+        /// <summary>Picks a battle from <paramref name="library"/>: <paramref name="regionId"/>'s battles of
+        /// <paramref name="kinds"/> (any region when it has none), tiers <paramref name="tierMin"/>..<paramref name="tierMax"/>
+        /// widened a tier each way up to <see cref="BattlePicker.MaxWiden"/> (no tier limit when both are 0 or less), kept to
+        /// <paramref name="families"/> when any fit, then weighted toward <paramref name="bias"/> and drawn by
+        /// <paramref name="roll"/> in [0, 1). Deterministic; null when none. Pure.</summary>
+        public static LibraryBattle Pick(IReadOnlyList<LibraryBattle> library, string regionId, IReadOnlyCollection<BattleKind> kinds,
+            int tierMin, int tierMax, ISet<string> families, RoadEncounterBias bias, Func<string, ClassDef> classOf, double roll)
+        {
+            if (library == null || library.Count == 0 || kinds == null) return null;
+            var ofKind = library.Where(b => b?.Stage != null && b.Id != null && kinds.Contains(b.Kind)).ToList();
+            var here = ofKind.Where(b => string.Equals(b.Region, regionId, StringComparison.OrdinalIgnoreCase)).ToList();
+            var pool = here.Count > 0 ? here : ofKind;
+            if (pool.Count == 0) return null;
+
+            if (tierMin > 0 || tierMax > 0)
+            {
+                List<LibraryBattle> band = null;
+                for (int widen = 0; widen <= BattlePicker.MaxWiden && (band == null || band.Count == 0); widen++)
+                    band = pool.Where(b => b.Tier >= tierMin - widen && b.Tier <= tierMax + widen).ToList();
+                if (band != null && band.Count > 0) pool = band;
+            }
+            if (families != null && families.Count > 0)
+            {
+                var fit = pool.Where(b => Foes(b.Stage).All(f => families.Contains(FamilyOf(f)))).ToList();
+                if (fit.Count > 0) pool = fit;
+            }
+            pool.Sort((a, b) => string.CompareOrdinal(a.Id, b.Id));
+
+            string tag = BiasTag(bias);
+            var weights = pool.Select(b => 1.0 + (tag == null ? 0 : BiasWeight * Share(b.Stage, tag, classOf))).ToList();
+            double total = weights.Sum(), at = Math.Max(0, Math.Min(0.999999, roll)) * total;
+            for (int i = 0; i < pool.Count; i++)
+            {
+                at -= weights[i];
+                if (at < 0) return pool[i];
+            }
+            return pool[pool.Count - 1];
+        }
+
+        /// <summary>Rolls a random encounter for the party's arrival on <paramref name="dotId"/> (call after
+        /// <see cref="RoadStops.Reach"/>, which counts the arrival). <paramref name="firstVisit"/>: the dot had not been visited
+        /// before this arrival (the caller notes it before <see cref="RegionRoad.Move"/>). Null when none springs or the
+        /// library has nothing to draw; otherwise the battle, its stage registered.</summary>
+        public static RoadBattle Encounter(ContentDb c, SaveData s, string regionId, string dotId, bool firstVisit, bool rightAfterWipe)
+        {
+            var region = Progression.Region(c, regionId);
+            if (s == null || region == null) return null;
+            var road = RegionRoad.Build(c, s, region.Id);
+            var dot = road.Dot(dotId);
+            var st = RegionRoad.State(s, region.Id);
+            int visit = st.Steps;
+            if (!Springs(region.Id, dot, visit, firstVisit, rightAfterWipe)) return null;
+
+            var diff = Difficulty.Evaluate(LibraryBattles.Input(c, s, BattleKind.Ambush, region.Id));
+            string key = dot.Id + "@" + visit;
+            var src = Pick(c.Battles, region.Id, EncounterKinds, diff.TierMin, diff.TierMax, RegionFamilies(c, region),
+                dot.EncounterBias, c.TryClass, RoadStops.Roll(region.Id, key, "battle"));
+            if (src == null) return null;
+
+            int seed = RegionRoad.Seed(region.Id, key);
+            var picked = new PickedBattle { Battle = src, LevelOffset = diff.LevelOffset, EliteChance = diff.EliteChance };
+            var stage = LibraryBattles.Build(picked, Math.Max(1, Progression.PartyLevel(s)), seed);
+            int waves = RoadStops.Roll(region.Id, key, "waves") < OneWaveChance ? 1 : MaxEncounterWaves;
+            if (stage.Waves.Count > waves) stage.Waves.RemoveRange(waves, stage.Waves.Count - waves);
+
+            var b = new RoadBattle { RegionId = region.Id, DotId = dot.Id, Source = src, RetreatTo = Behind(road, dot.Id) };
+            b.Stage = Register(c, stage, src);
+            Materials(c, region, key, Math.Max(1, stage.Waves.Count), b.Materials);
+            return b;
+        }
+
+        /// <summary>The set piece on <paramref name="dotId"/>: the same hand-made battle every visit (drawn once by the dot's
+        /// id), at its authored waves, no elites. Null when the dot isn't a set piece or the library has none.</summary>
+        public static RoadBattle SetPiece(ContentDb c, SaveData s, string regionId, string dotId)
+        {
+            var region = Progression.Region(c, regionId);
+            if (s == null || region == null) return null;
+            var road = RegionRoad.Build(c, s, region.Id);
+            var dot = road.Dot(dotId);
+            if (dot == null || dot.Kind != RoadDotKind.SetPiece) return null;
+
+            var src = PickSetPiece(c, region, dot);
+            if (src == null) return null;
+            var picked = new PickedBattle { Battle = src, LevelOffset = 0, EliteChance = 0 };
+            var stage = LibraryBattles.Build(picked, Math.Max(1, Progression.PartyLevel(s)), RegionRoad.Seed(region.Id, dot.Id + "#setpiece"));
+
+            var b = new RoadBattle { RegionId = region.Id, DotId = dot.Id, SetPiece = true, Source = src, RetreatTo = Behind(road, dot.Id) };
+            b.Stage = Register(c, stage, src);
+            Materials(c, region, dot.Id + "#setpiece", Math.Max(1, stage.Waves.Count), b.Materials);
+            return b;
+        }
+
+        /// <summary>The library battle a set-piece dot always fights (no tier band: the dot's pick must not drift with the
+        /// party's level). Pure but for the content.</summary>
+        public static LibraryBattle PickSetPiece(ContentDb c, ThemeDef region, RoadDot dot) =>
+            c == null || region == null || dot == null ? null
+                : Pick(c.Battles, region.Id, SetPieceKinds, 0, 0, RegionFamilies(c, region), dot.EncounterBias, c.TryClass,
+                    RoadStops.Roll(region.Id, dot.Id, "setpiece"));
+
+        /// <summary>Commit hook for a won road fight: pays its biome materials; a set piece is also won on the road and becomes
+        /// its checkpoint (<see cref="Checkpoints.WinSetPiece"/>, no heal). Returns the materials paid.</summary>
+        public static List<ItemCount> Won(ContentDb c, SaveData s, RoadBattle b)
+        {
+            var paid = new List<ItemCount>();
+            if (s == null || b == null) return paid;
+            foreach (var m in b.Materials)
+            {
+                if (m?.Item == null || m.Count <= 0) continue;
+                s.AddItem(m.Item, m.Count);
+                paid.Add(new ItemCount { Item = m.Item, Count = m.Count });
+            }
+            if (b.SetPiece) Checkpoints.WinSetPiece(c, s, b.RegionId, b.DotId);
+            Unregister(c, b);
+            return paid;
+        }
+
+        /// <summary>Commit hook for a retreat (the battle's own partial loss already applied by BattleFactory): no materials,
+        /// a set piece stays unwon, and the party steps one place back along the road (<see cref="RoadBattle.RetreatTo"/>).</summary>
+        public static Result Retreat(ContentDb c, SaveData s, RoadBattle b)
+        {
+            if (s == null || b == null) return Result.Fail("No road fight");
+            var st = RegionRoad.State(s, b.RegionId);
+            st.At = b.RetreatTo ?? "";
+            Unregister(c, b);
+            return Result.Success("");
+        }
+
+        private static StageDef Register(ContentDb c, StageDef stage, LibraryBattle src)
+        {
+            stage.Id = StagePrefix + src.Id;
+            foreach (var old in c.Stages.Keys.Where(LibraryBattles.IsStage).ToList()) c.Stages.Remove(old);
+            c.Stages[stage.Id] = stage;
+            return stage;
+        }
+
+        private static void Unregister(ContentDb c, RoadBattle b)
+        {
+            if (c != null && b?.Stage?.Id != null) c.Stages.Remove(b.Stage.Id);
+        }
+
+        /// <summary>The road position just before <paramref name="dotId"/> ("" = the start).</summary>
+        private static string Behind(RegionRoad road, string dotId)
+        {
+            int i = road.PositionIndex(dotId);
+            return i > 0 ? road.Positions()[i - 1] : "";
+        }
+
+        private static void Materials(ContentDb c, ThemeDef region, string key, int stacks, List<ItemCount> into)
+        {
+            var materials = SettlementValidator.RegionMaterials(c, region).OrderBy(m => m, StringComparer.OrdinalIgnoreCase).ToList();
+            if (materials.Count == 0) return;
+            for (int i = 0; i < stacks; i++)
+            {
+                string item = materials[Index(RoadStops.Roll(region.Id, key, "mat" + i), materials.Count)];
+                int n = MaterialMin + Index(RoadStops.Roll(region.Id, key, "matn" + i), MaterialMax - MaterialMin + 1);
+                var have = into.Find(m => m.Item == item);
+                if (have != null) have.Count += n;
+                else into.Add(new ItemCount { Item = item, Count = n });
+            }
+        }
+
+        private static int Index(double roll, int count) => count <= 0 ? 0 : Math.Min(count - 1, (int)(roll * count));
+
+        private static IEnumerable<string> Foes(StageDef stage)
+        {
+            if (stage?.Waves == null) yield break;
+            foreach (var w in stage.Waves)
+                if (w?.Enemies != null)
+                    foreach (var e in w.Enemies)
+                        if (e?.Class != null) yield return e.Class;
+        }
+
+        /// <summary>The share of <paramref name="stage"/>'s foes whose class carries <paramref name="tag"/>.</summary>
+        private static double Share(StageDef stage, string tag, Func<string, ClassDef> classOf)
+        {
+            int all = 0, hit = 0;
+            foreach (var f in Foes(stage))
+            {
+                all++;
+                var tags = classOf?.Invoke(f)?.Tags;
+                if (tags != null && tags.Any(t => string.Equals(t, tag, StringComparison.OrdinalIgnoreCase))) hit++;
+            }
+            return all == 0 ? 0 : (double)hit / all;
+        }
+    }
+}
