@@ -1050,5 +1050,60 @@
     "Id": "enchanted",
     "Term": "Enchanted",
     "Aliases": ["Enchantment"]
+  },
+  {
+    "Id": "element-physical",
+    "Term": "Physical",
+    "Aliases": ["Physical damage"]
+  },
+  {
+    "Id": "element-fire",
+    "Term": "Fire",
+    "Aliases": ["Fire damage"]
+  },
+  {
+    "Id": "element-ice",
+    "Term": "Ice",
+    "Aliases": ["Ice damage"]
+  },
+  {
+    "Id": "element-lightning",
+    "Term": "Lightning",
+    "Aliases": ["Lightning damage"]
+  },
+  {
+    "Id": "element-poison",
+    "Term": "Poison damage",
+    "Aliases": []
+  },
+  {
+    "Id": "element-holy",
+    "Term": "Holy",
+    "Aliases": ["Holy damage"]
+  },
+  {
+    "Id": "element-dark",
+    "Term": "Dark",
+    "Aliases": ["Dark damage"]
+  },
+  {
+    "Id": "element-arcane",
+    "Term": "Arcane",
+    "Aliases": ["Arcane damage"]
+  },
+  {
+    "Id": "rarity",
+    "Term": "Rarity",
+    "Aliases": []
+  },
+  {
+    "Id": "durability",
+    "Term": "Durability",
+    "Aliases": []
+  },
+  {
+    "Id": "hero-trust",
+    "Term": "Hero Trust",
+    "Aliases": []
   }
 ]

@@ -217,10 +217,10 @@ namespace Convergence.App
             foreach (var ic in enchant.Inputs)
             {
                 int have = S.Count(ic.Item);
-                RowIcon.HaveLine(have >= ic.Count, $"{C.TryItem(ic.Item)?.Name ?? ic.Item} ×{ic.Count}   (have {have})", detail);
+                RowIcon.HaveLine(have >= ic.Count, $"{C.TryItem(ic.Item)?.Name ?? ic.Item} ×{ic.Count}   (have {have})", detail, C.TryItem(ic.Item));
             }
             int gold = ArmorEnchanting.Gold(C, S, enchant);
-            RowIcon.HaveLine(S.Gold >= gold, Ui.Gold(gold) + (gold == 0 && enchant.Gold > 0 ? "  (first rune free)" : gold > 0 && gold < enchant.Gold ? "  (Enchanter's Wagon)" : ""), detail);
+            RowIcon.HaveLine(S.Gold >= gold, Ui.Gold(gold) + (gold == 0 && enchant.Gold > 0 ? "  (first rune free)" : gold > 0 && gold < enchant.Gold ? "  (Enchanter's Wagon)" : ""), detail, "gold");
             if (!ArmorEnchanting.IsUnlocked(S, enchant))
                 Ui.Para($"Requires {StationProgress.TierName(enchant.Tier)} (alchemist is {StationProgress.LevelName(S, StationKind.Alchemist)})", RowIcon.Line("chrome-locked", detail), "bad");
             var old = C.TryArmorEnchant(piece.Piece.Enchant);

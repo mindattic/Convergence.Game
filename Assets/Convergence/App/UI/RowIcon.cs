@@ -408,6 +408,19 @@ namespace Convergence.App
         public static Label HaveLine(bool ok, string text, VisualElement parent) =>
             Ui.Para(text, Line(ok ? "chrome-cleared" : "chrome-close", parent), ok ? "good" : "bad");
 
+        /// <summary>GG-T2786: <see cref="HaveLine(bool, string, VisualElement)"/> whose text tap-tips glossary term
+        /// <paramref name="term"/> (a gold cost: <c>gold</c>).</summary>
+        public static Label HaveLine(bool ok, string text, VisualElement parent, string term) =>
+            Ui.TapTip(HaveLine(ok, text, parent), term);
+
+        /// <summary>GG-T2786: <see cref="HaveLine(bool, string, VisualElement)"/> for a material, whose text tap-tips
+        /// <paramref name="item"/>'s card (<see cref="InspectCard.Item"/>); a plain line when the item is unknown.</summary>
+        public static Label HaveLine(bool ok, string text, VisualElement parent, Convergence.Core.Content.ItemDef item)
+        {
+            var line = HaveLine(ok, text, parent);
+            return item == null ? line : Ui.TapTip(line, body => InspectCard.Item(body, item));
+        }
+
         private static VisualElement Fallback(RowKind kind)
         {
             var e = SetIcon(IconId(kind));

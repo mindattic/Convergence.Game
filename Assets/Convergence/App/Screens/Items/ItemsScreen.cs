@@ -92,7 +92,7 @@ namespace Convergence.App
             // The kit's detail pane (GG-T454): heading + one caption of meta, then body sentences.
             var top = Ui.El("row", w);
             Ui.Heading(i.Name, top, "grow " + Ui.RarityClass(i.Rarity));
-            Ui.Caption($"{i.Rarity} {TypeLabel(i)}", top, "dim");
+            Ui.TapTip(Ui.Caption($"{i.Rarity} {TypeLabel(i)}", top, "dim"), "rarity"); // GG-T2786
             GlossaryText.Create(string.IsNullOrEmpty(i.Description) ? "—" : i.Description, "kit-text", w);
             var st = StatsText(i);
             if (st.Length > 0) GlossaryText.Create(st, "kit-text gold", w);

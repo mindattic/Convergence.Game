@@ -221,7 +221,7 @@ namespace Convergence.App
             if (next == null) return;
             Ui.Heading(next.Name, w);
             Ui.Para($"{next.Text}.", w, "dim");
-            RowIcon.HaveLine(s.Gold >= next.Cost, Ui.Gold(next.Cost), w);
+            RowIcon.HaveLine(s.Gold >= next.Cost, Ui.Gold(next.Cost), w, "gold");
             FacilityButton(w, c, s, station, page, "facility-build-detail");
         }
 
@@ -267,13 +267,13 @@ namespace Convergence.App
                 {
                     var b = c.TryItem(r.BaseItem);
                     int have = s.Count(r.BaseItem);
-                    RowIcon.HaveLine(have >= 1, $"{b?.Name ?? r.BaseItem} ×1   (have {have})", undiscoveredNeed);
+                    RowIcon.HaveLine(have >= 1, $"{b?.Name ?? r.BaseItem} ×1   (have {have})", undiscoveredNeed, b);
                 }
                 foreach (var ic in r.Inputs)
                 {
                     var it = c.TryItem(ic.Item);
                     int have = s.Count(ic.Item);
-                    RowIcon.HaveLine(have >= ic.Count, $"{it?.Name ?? ic.Item} ×{ic.Count}   (have {have})", undiscoveredNeed);
+                    RowIcon.HaveLine(have >= ic.Count, $"{it?.Name ?? ic.Item} ×{ic.Count}   (have {have})", undiscoveredNeed, it);
                 }
                 return;
             }
@@ -297,15 +297,15 @@ namespace Convergence.App
             {
                 var b = c.TryItem(r.BaseItem);
                 int have = s.Count(r.BaseItem);
-                RowIcon.HaveLine(have >= 1, $"{b?.Name ?? r.BaseItem} ×1   (have {have})", need);
+                RowIcon.HaveLine(have >= 1, $"{b?.Name ?? r.BaseItem} ×1   (have {have})", need, b);
             }
             foreach (var ic in r.Inputs)
             {
                 var it = c.TryItem(ic.Item);
                 int have = s.Count(ic.Item);
-                RowIcon.HaveLine(have >= ic.Count, $"{it?.Name ?? ic.Item} ×{ic.Count}   (have {have})", need);
+                RowIcon.HaveLine(have >= ic.Count, $"{it?.Name ?? ic.Item} ×{ic.Count}   (have {have})", need, it);
             }
-            RowIcon.HaveLine(s.Gold >= r.Gold, Ui.Gold(r.Gold), need);
+            RowIcon.HaveLine(s.Gold >= r.Gold, Ui.Gold(r.Gold), need, "gold");
             if (r.Station == CraftStation.Forge)
                 Ui.Para($"{OddsText.Percent(Crafting.MasterworkChance(c, s))} chance of a Masterwork result", RowIcon.Line("cur-masterwork", need), "gold");
             if (Forging.IsGuided(s, r) && Forging.SuitedHero(c, s, result) is HeroSave suited)
@@ -336,7 +336,7 @@ namespace Convergence.App
                 {
                     var it = c.TryItem(ic.Item);
                     int have = s.Count(ic.Item);
-                    RowIcon.HaveLine(have >= ic.Count, $"{it?.Name ?? ic.Item} ×{ic.Count}   (have {have})", pneed);
+                    RowIcon.HaveLine(have >= ic.Count, $"{it?.Name ?? ic.Item} ×{ic.Count}   (have {have})", pneed, it);
                 }
                 var pbtn = RowIcon.IconButton($"{verb} {greater.Name}", RowKind.Confirm, () => UpgradeGuard(c, s, r, () =>
                 {

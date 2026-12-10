@@ -90,6 +90,15 @@ bonds Trust term: `trust` is the Wanderer's), gold/material have-lines in the cr
 New badges, VendorPage's New badge, and the Summon screen. Lock and tick icons (`chrome-locked`, `chrome-cleared`) and
 the ability-tree tool chips (Pin, destinations) need no tip.
 
+**Done in GG-T2786:** `Ui.ElementChips` tips each chip with its element (`element-physical` ... `element-arcane`;
+Poison's is `element-poison`, termed "Poison damage" so it never takes the Poisoned status's `Poison` alias), the
+ItemsScreen detail caption tips `rarity`, the ShopScreen bargain's durability caption and gauge tip `durability`,
+BondsUi's Trust tier line, pips and meter tip `hero-trust` with the hero's tier and Trust now, and the crafting
+stations' have-lines tip (`RowIcon.HaveLine` overloads): gold lines tip `gold`, material lines open the item's card
+(Blacksmith build/craft/potency/undiscovered, Enchantress). New seed terms: the eight `element-*`, `rarity`,
+`durability`, `hero-trust`. Still open (split off): HeroScreen's level and New badges, VendorPage's New badge (both
+"New"s need their own terms: glossary `new` is a stage's), and the Summon screen's header balances.
+
 | File | Targets | Tips | Gap | What |
 |---|---|---|---|---|
 | Screens/Camp/BlacksmithScreen.cs | 8 | 0 | 8 | chip 1, icon-line 7 (costs, odds) |

@@ -926,6 +926,171 @@
         ]
       }
     },
+    "glossary:durability": {
+      "key": "glossary:durability",
+      "id": "glossary-durability",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6c622bc4fe6aa3c56550301fd81302601f72f2501fd044cafb1cfa6f4eada3cf",
+      "about": [
+        "concept-durability"
+      ],
+      "speakers": [],
+      "payload": {
+        "term": "Durability",
+        "definition": "How much wear a piece has left. Battles wear it down; at zero it shatters and is gone, so repair it at the Blacksmith first."
+      }
+    },
+    "glossary:element-arcane": {
+      "key": "glossary:element-arcane",
+      "id": "glossary-element-arcane",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3a303d63b7bce7a0aca6ef1f8ff87bf8edd9d00e1938d0cf618b532722b1c22f",
+      "about": [
+        "concept-element-arcane"
+      ],
+      "speakers": [],
+      "payload": {
+        "term": "Arcane",
+        "definition": "Raw magic that few things resist. A foe weak to Arcane takes more of it, one that resists takes less.",
+        "aliases": [
+          "Arcane damage"
+        ]
+      }
+    },
+    "glossary:element-dark": {
+      "key": "glossary:element-dark",
+      "id": "glossary-element-dark",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:de3c9fecea0a12617a7b53aa226fac4ae694c6bc5d1aea1e59e2e58ee734003d",
+      "about": [
+        "concept-element-dark"
+      ],
+      "speakers": [],
+      "payload": {
+        "term": "Dark",
+        "definition": "Damage by shadow and curse. A foe weak to Dark takes more of it, one that resists takes less, and an immune one takes none.",
+        "aliases": [
+          "Dark damage"
+        ]
+      }
+    },
+    "glossary:element-fire": {
+      "key": "glossary:element-fire",
+      "id": "glossary-element-fire",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6f3079b9452e2e44b292459f58d1f9de1b4c90fffb076b43ffc2aaec4104794e",
+      "about": [
+        "concept-element-fire"
+      ],
+      "speakers": [],
+      "payload": {
+        "term": "Fire",
+        "definition": "Damage by flame. A foe weak to Fire takes more of it, one that resists takes less, and an immune one takes none.",
+        "aliases": [
+          "Fire damage"
+        ]
+      }
+    },
+    "glossary:element-holy": {
+      "key": "glossary:element-holy",
+      "id": "glossary-element-holy",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:31f5520d9fe7a6785e6e4624e56e0cee5028e5a3b5cec42273c63a74d6df3754",
+      "about": [
+        "concept-element-holy"
+      ],
+      "speakers": [],
+      "payload": {
+        "term": "Holy",
+        "definition": "Damage by sacred light, hardest on the dead and the dark. A foe weak to Holy takes more of it, one that resists takes less.",
+        "aliases": [
+          "Holy damage"
+        ]
+      }
+    },
+    "glossary:element-ice": {
+      "key": "glossary:element-ice",
+      "id": "glossary-element-ice",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c6218b5bad7966f81ffd38b6348191e483029c948d39375bea507e12afd5f993",
+      "about": [
+        "concept-element-ice"
+      ],
+      "speakers": [],
+      "payload": {
+        "term": "Ice",
+        "definition": "Damage by frost. A foe weak to Ice takes more of it, one that resists takes less, and an immune one takes none.",
+        "aliases": [
+          "Ice damage"
+        ]
+      }
+    },
+    "glossary:element-lightning": {
+      "key": "glossary:element-lightning",
+      "id": "glossary-element-lightning",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3a4f8d9b3ace331aaa660386b9d1ddfd9e775f248e70923ae76d2f0857078fb9",
+      "about": [
+        "concept-element-lightning"
+      ],
+      "speakers": [],
+      "payload": {
+        "term": "Lightning",
+        "definition": "Damage by storm and spark. A foe weak to Lightning takes more of it, one that resists takes less, and an immune one takes none.",
+        "aliases": [
+          "Lightning damage"
+        ]
+      }
+    },
+    "glossary:element-physical": {
+      "key": "glossary:element-physical",
+      "id": "glossary-element-physical",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0cac90cc97a66b7f64c7c8952538b8199ff33b23c2a71846ae2179ff5626f4dd",
+      "about": [
+        "concept-element-physical"
+      ],
+      "speakers": [],
+      "payload": {
+        "term": "Physical",
+        "definition": "Plain weapon and fist damage. Most foes take it at full strength; armor and Defense are what blunt it.",
+        "aliases": [
+          "Physical damage"
+        ]
+      }
+    },
+    "glossary:element-poison": {
+      "key": "glossary:element-poison",
+      "id": "glossary-element-poison",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:71f9d96c1518b95ab2d5aa59767999cbed5394a4f45b6b680d6180f76e8061ad",
+      "about": [
+        "concept-element-poison"
+      ],
+      "speakers": [],
+      "payload": {
+        "term": "Poison damage",
+        "definition": "Damage by venom and rot, apart from the Poisoned status it can leave behind. A foe weak to it takes more, one that resists takes less, and an immune one takes none."
+      }
+    },
     "glossary:ember_vigil": {
       "key": "glossary:ember_vigil",
       "id": "glossary-ember-vigil",
@@ -1388,6 +1553,22 @@
       "payload": {
         "term": "Hellfire",
         "definition": "An Infernalist Pyromancer's charge: fire on one hero and the four tiles beside it, which [Burns] each one hit. Spread out, or [Interrupt] it."
+      }
+    },
+    "glossary:hero-trust": {
+      "key": "glossary:hero-trust",
+      "id": "glossary-hero-trust",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ea8fe0afd408a446734c53c8c62106e2f64b5247acc1143358da3387df9fe936",
+      "about": [
+        "concept-hero-trust"
+      ],
+      "speakers": [],
+      "payload": {
+        "term": "Hero Trust",
+        "definition": "How far a hero trusts you, 0 to 100: won battles and the choices you make in talks raise or lower it. Each tier adds crit and evasion in battle, and higher tiers bring Trust scenes and Resolve, surviving one lethal blow a battle."
       }
     },
     "glossary:hidden": {
@@ -1992,6 +2173,22 @@
           "Rage",
           "Rages"
         ]
+      }
+    },
+    "glossary:rarity": {
+      "key": "glossary:rarity",
+      "id": "glossary-rarity",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f6fe048e58a6d5a4671a8850ad5709b2a6c7eb250e5bebc67dd2d9ffa5c7ebdd",
+      "about": [
+        "concept-rarity"
+      ],
+      "speakers": [],
+      "payload": {
+        "term": "Rarity",
+        "definition": "How rare a piece is, from Common up. Rarer gear carries bigger stats and passives, and sells and salvages for more."
       }
     },
     "glossary:reactive": {

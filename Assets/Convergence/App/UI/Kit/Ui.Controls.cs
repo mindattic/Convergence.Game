@@ -57,7 +57,9 @@ namespace Convergence.App
             row.name = "element-chips";
             row.style.flexWrap = Wrap.Wrap;
             foreach (var p in parts)
-                Chip(char.ToUpperInvariant(p.Text[0]) + p.Text.Substring(1), row, tone: "dim", tex: Art.UiIcon(RowIcon.ElementId(p.Type)));
+                // GG-T2786: each chip explains its element (element-fire ... element-poison; not the Poisoned status).
+                TapTip(Chip(char.ToUpperInvariant(p.Text[0]) + p.Text.Substring(1), row, tone: "dim", tex: Art.UiIcon(RowIcon.ElementId(p.Type))),
+                    "element-" + p.Type.ToString().ToLowerInvariant());
             return row;
         }
 

@@ -152,8 +152,8 @@ namespace Convergence.App
         private void ShowBargain(VisualElement w, BargainOffer offer)
         {
             ItemUi.Detail(w, offer.Item, C);
-            Ui.Caption($"Durability {offer.Durability}/{offer.Item.Durability}", w, "dim");
-            Ui.Gauge((float)offer.Durability / offer.Item.Durability, w, 320);
+            Ui.TapTip(Ui.Caption($"Durability {offer.Durability}/{offer.Item.Durability}", w, "dim"), "durability"); // GG-T2786
+            Ui.TapTip(Ui.Gauge((float)offer.Durability / offer.Item.Durability, w, 320), "durability");
             Ui.Para("Used gear: cheap now, but it can shatter mid-battle before you get a chance to repair it.", w, "warn");
             bool owned = S.Count(offer.Item.Id) >= offer.Item.MaxStack;
             var btn = RowIcon.IconButton(offer.Sold ? "Sold" : owned ? "Already owned" : $"Buy for {Ui.Gold(offer.Price)}", RowKind.Confirm, () =>

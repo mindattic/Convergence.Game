@@ -29,7 +29,11 @@ namespace Convergence.App
             head.style.alignItems = Align.Center;
             Ui.Caption($"Tier {tier}  ·  {trust} / {BondsConfig.Max}", head, "gold").style.marginRight = Space.S16;
             TierPips(tier, head);
-            var meter = Ui.Gauge(trust / (float)BondsConfig.Max, block).Q("fill");
+            // GG-T2786: the tier line, pips and meter explain a hero's Trust (hero-trust; glossary 'trust' is a Wanderer's).
+            var trustTerm = GameApp.I?.Content?.TryTerm("hero-trust");
+            Ui.TapTip(head, Ui.WithLive(trustTerm, $"Now: tier {tier}, {trust} / {BondsConfig.Max} Trust."));
+            var gauge = Ui.TapTip(Ui.Gauge(trust / (float)BondsConfig.Max, block), Ui.WithLive(trustTerm, $"Now: tier {tier}, {trust} / {BondsConfig.Max} Trust."));
+            var meter = gauge.Q("fill");
             meter.RemoveFromClassList("gauge-fill--mid"); meter.RemoveFromClassList("gauge-fill--low"); // low Trust is not a warning
             Ui.Para(NextTrustPayoff(tier), block, "dim").name = "status-trust-next";
 
