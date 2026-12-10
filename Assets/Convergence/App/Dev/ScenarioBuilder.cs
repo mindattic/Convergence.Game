@@ -163,14 +163,14 @@ namespace Convergence.App.Dev
                 }
                 case "screen":
                 {
-                    var camp = Camp(CampUnlocks.CaravanAfter);
+                    var camp = Camp(CampUnlocks.StagesBeforeStation(c, CampUnlocks.Caravan));
                     camp.Kind = ScenarioKind.Screen;
                     camp.Screen = arg;
                     return camp;
                 }
                 case "overworld":
                 case "camp":
-                    return Camp(CampUnlocks.CaravanAfter);
+                    return Camp(CampUnlocks.StagesBeforeStation(c, CampUnlocks.Caravan));
                 default:
                     throw new ArgumentException($"unknown scenario target '{target}'");
             }

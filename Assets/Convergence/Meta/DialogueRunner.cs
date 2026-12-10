@@ -373,7 +373,7 @@ namespace Convergence.Meta
             {
                 case DialogueEffectType.SetFlag: s.Flags.Add(e.Id); return null;
                 case DialogueEffectType.ClearFlag:
-                    if (!e.Id.StartsWith(ContentLoader.NpcFlagPrefix) && !e.Id.StartsWith(SkillPointFlagPrefix) && !e.Id.StartsWith(ContentLoader.PairSceneFlagPrefix)) s.Flags.Remove(e.Id);
+                    if (!e.Id.StartsWith(ContentLoader.NpcFlagPrefix) && !e.Id.StartsWith(SkillPointFlagPrefix) && !e.Id.StartsWith(ContentLoader.PairSceneFlagPrefix) && !e.Id.StartsWith(CampUnlocks.StationFlagPrefix)) s.Flags.Remove(e.Id);
                     return null;
                 case DialogueEffectType.GrantSkillPoint: return GrantSkillPoint(c, s, e, dialogueId, with);
                 case DialogueEffectType.GrantGold:
@@ -400,6 +400,7 @@ namespace Convergence.Meta
                     // Named bare, like every archetype (canon, 2026-11-21): "Blacksmith joins the caravan".
                     return s.Flags.Add(ContentLoader.NpcFlagPrefix + e.Id) ? $"{Npc(e.Id)} joins the caravan" : null;
                 case DialogueEffectType.OpenStation:
+                    s.Flags.Add(CampUnlocks.StationFlagPrefix + e.Id); // GG-T2741: the station opens on this beat
                     return $"{CampUnlocks.StationName(e.Id)} opens at Camp!";
                 case DialogueEffectType.JoinHero:
                     return JoinStoryHero(c, s, Summon.StoryPick(c, s, e.Id, e.Role));
@@ -512,12 +513,17 @@ namespace Convergence.Meta
             var theme = c.ThemeOf(stageId);
             var listed = ListedBeats(c);
             int stageAt = theme == null ? -1 : theme.Entries.FindIndex(e => e != null && e.Kind == EntryKind.Stage && string.Equals(e.Id, stageId, StringComparison.OrdinalIgnoreCase));
+            var themes = c.Campaign?.Themes;
+            int themeAt = theme == null || themes == null ? -1 : themes.IndexOf(theme);
             foreach (var d in c.DialogueOrder)
             {
                 if (d.Trigger == null || s.SeenDialogues.Contains(d.Id) || !All(c, s, d.Conditions) || !CanBind(s, d)) continue;
                 // GG-T2609: a beat a region lists as its own entry plays from that row; a launch plays it only on the way,
                 // when its entry stands above the launched stage's in the same region, so it never fires out of order or twice.
-                if (d.Id != null && listed.TryGetValue(d.Id, out var at) && !(at.region == theme && stageAt >= 0 && at.index < stageAt)) continue;
+                // GG-T2741: or when its entry sits in an earlier region (a beat after its region's last stage, like Bounties).
+                if (d.Id != null && listed.TryGetValue(d.Id, out var at)
+                    && !(at.region == theme && stageAt >= 0 && at.index < stageAt)
+                    && !(themeAt >= 0 && themes.IndexOf(at.region) is int regionAt && regionAt >= 0 && regionAt < themeAt)) continue;
                 bool fires = d.Trigger.Kind == DialogueTriggerKind.ThemeStart && theme != null && string.Equals(d.Trigger.Id, theme.Id, StringComparison.OrdinalIgnoreCase)
                     || d.Trigger.Kind == DialogueTriggerKind.StageCleared && s.ClearedStages.Contains(d.Trigger.Id)
                     || d.Trigger.Kind == DialogueTriggerKind.LevelReached && LevelReached(s, d.Trigger.Level)
@@ -528,7 +534,7 @@ namespace Convergence.Meta
         }
 
         /// <summary>GG-T2609: every dialogue a region lists as a Dialogue entry, with that region and the entry's index.</summary>
-        private static Dictionary<string, (ThemeDef region, int index)> ListedBeats(ContentDb c)
+        public static Dictionary<string, (ThemeDef region, int index)> ListedBeats(ContentDb c)
         {
             var map = new Dictionary<string, (ThemeDef, int)>(StringComparer.OrdinalIgnoreCase);
             var themes = c?.Campaign?.Themes;
@@ -553,15 +559,18 @@ namespace Convergence.Meta
         {
             if (s == null || s.TestMode) return null;
             return c.DialogueOrder.FirstOrDefault(d => d.Trigger != null && !s.SeenDialogues.Contains(d.Id) && All(c, s, d.Conditions) && CanBind(s, d)
-                && (d.Trigger.Kind == DialogueTriggerKind.LevelReached && LevelReached(s, d.Trigger.Level) || VendorBeatDue(s, d)));
+                && (d.Trigger.Kind == DialogueTriggerKind.LevelReached && LevelReached(s, d.Trigger.Level) || VendorBeatDue(c, s, d)));
         }
 
         /// <summary>GG-T537: the first vendor join beat due on the way to Camp (its stage cleared, not yet played), or null.
         /// Never on a Test Mode save.</summary>
         public static DialogueDef PendingVendorBeat(ContentDb c, SaveData s) =>
-            s == null || s.TestMode ? null : c.DialogueOrder.FirstOrDefault(d => !s.SeenDialogues.Contains(d.Id) && All(c, s, d.Conditions) && CanBind(s, d) && VendorBeatDue(s, d));
+            s == null || s.TestMode ? null : c.DialogueOrder.FirstOrDefault(d => !s.SeenDialogues.Contains(d.Id) && All(c, s, d.Conditions) && CanBind(s, d) && VendorBeatDue(c, s, d));
 
-        private static bool VendorBeatDue(SaveData s, DialogueDef d) => IsVendorBeat(d) && s.ClearedStages.Contains(d.Trigger.Id);
+        /// <summary>GG-T2741: a vendor beat a region lists as its own entry is never due on a stage clear: it plays from
+        /// that entry (or on the way, <see cref="NextBeat"/>). An unlisted one is due once its stage is cleared.</summary>
+        private static bool VendorBeatDue(ContentDb c, SaveData s, DialogueDef d) => IsVendorBeat(d) && s.ClearedStages.Contains(d.Trigger.Id)
+            && !(d.Id != null && ListedBeats(c).ContainsKey(d.Id));
 
         /// <summary>GG-T537: a Camp vendor's join beat: a StageCleared story beat with a JoinNpc or OpenStation effect.</summary>
         public static bool IsVendorBeat(DialogueDef d) => d?.Trigger?.Kind == DialogueTriggerKind.StageCleared

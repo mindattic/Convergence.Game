@@ -74,7 +74,7 @@ namespace Convergence.Meta
                     bool canLaunch = Convergence.Meta.Crucible.CanLaunch(c, s, out var why);
                     Add(Crucible, "Crucible", CampGroup.Crucible, canLaunch, why, canLaunch ? CrucibleRecord(s, TurnModeSetting.Resolve(s, settings)) : "");
                 }
-                else Add(Crucible, "Crucible", CampGroup.Crucible, false, CampUnlocks.MilestoneHint(c, CampUnlocks.CrucibleAfter));
+                else Add(Crucible, "Crucible", CampGroup.Crucible, false, CampUnlocks.StationHint(c, CampUnlocks.Crucible));
             }
 
             int partyPoints = s.Party.Select(s.Hero).Where(h => h != null).Sum(h => h.SkillPoints);
@@ -92,11 +92,11 @@ namespace Convergence.Meta
             }
             else Keeper(Inn, "Inn", CampGroup.Heroes, CampNpcs.Innkeeper);
 
-            Add(Summon, "Summon Circle", CampGroup.Summon, CampUnlocks.SummonOpen(s), CampUnlocks.MilestoneHint(c, CampUnlocks.SummonAfter));
+            Add(Summon, "Summon Circle", CampGroup.Summon, CampUnlocks.SummonOpen(s), CampUnlocks.StationHint(c, CampUnlocks.Summon));
 
             Keeper(Shop, "Merchant", CampGroup.Shop, CampNpcs.Merchant);
             if (Features.DiamondStore)
-                Add(Diamonds, ShardText.Store, CampGroup.Shop, CampUnlocks.DiamondStoreOpen(s), CampUnlocks.MilestoneHint(c, CampUnlocks.SummonAfter),
+                Add(Diamonds, ShardText.Store, CampGroup.Shop, CampUnlocks.DiamondStoreOpen(s), CampUnlocks.StationHint(c, CampUnlocks.Summon),
                     $"{Count(DiamondExchange.Have(s))} {ShardText.ShortPlural}");
 
             Add(Items, "Items", CampGroup.Craft);
@@ -107,7 +107,7 @@ namespace Convergence.Meta
             if (Features.Caravan)
             {
                 int levels = c.Caravan.Keys.Sum(k => CaravanUpgrades.Level(s, k));
-                Add(Caravan, "Caravan", CampGroup.Craft, CampUnlocks.CaravanOpen(s), CampUnlocks.MilestoneHint(c, CampUnlocks.CaravanAfter), levels > 0 ? $"{levels} upgrades" : "");
+                Add(Caravan, "Caravan", CampGroup.Craft, CampUnlocks.CaravanOpen(s), CampUnlocks.StationHint(c, CampUnlocks.Caravan), levels > 0 ? $"{levels} upgrades" : "");
             }
 
             if (c.QuestOrder.Any(q => Convergence.Meta.Quests.State(c, s, q) != QuestState.Locked))
@@ -116,9 +116,9 @@ namespace Convergence.Meta
                 Add(Quests, "Quests", CampGroup.Journal, value: ready > 0 ? $"! {ready} to hand in" : $"{s.Quests.Active.Count} under way", badge: ready > 0);
             }
             if (Features.Bounties)
-                Add(Bounties, "Bounties", CampGroup.Journal, CampUnlocks.BountiesOpen(s), CampUnlocks.MilestoneHint(c, CampUnlocks.BountiesAfter),
+                Add(Bounties, "Bounties", CampGroup.Journal, CampUnlocks.BountiesOpen(s), CampUnlocks.StationHint(c, CampUnlocks.Bounties),
                     s.Bounty.Slain.Count > 0 ? $"☠ {s.Bounty.Slain.Count} to collect" : s.Bounty.Taken.Count > 0 ? $"Hunting {s.Bounty.Taken.Count}" : "", s.Bounty.Slain.Count > 0);
-            Add(Mercenaries, "Mercenaries", CampGroup.Summon, Convergence.Meta.Mercenaries.Open(s), CampUnlocks.MilestoneHint(c, CampUnlocks.BountiesAfter),
+            Add(Mercenaries, "Mercenaries", CampGroup.Summon, Convergence.Meta.Mercenaries.Open(s), CampUnlocks.StationHint(c, CampUnlocks.Bounties),
                 s.Mercenaries.Contracts.Count > 0 ? $"{s.Mercenaries.Contracts.Count} hired" : "");
             int newTalks = DialogueRunner.NewTalkCount(c, s);
             Add(Talk, "Talk", CampGroup.Journal, value: newTalks > 0 ? $"{newTalks} new" : "", badge: newTalks > 0);

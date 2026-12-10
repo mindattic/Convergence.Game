@@ -14,16 +14,15 @@ namespace Convergence.Meta
     /// </summary>
     public static class CampUnlocks
     {
-        /// <summary>Campaign stages that must be cleared before each keeperless station opens (GG-T537): the Summon Circle
-        /// (and the Diamond Store) after The Lantern Road II, Bounties (and the Mercenaries) after The Lantern Road III, the
-        /// Crucible after The Shardfall I, the Caravan after The Arkgrave II. Each has an OpenStation beat on that stage
-        /// (dialogues.json), which <c>CampUnlocksTests</c> holds to these numbers.</summary>
-        public const int SummonAfter = 5, BountiesAfter = 6, CrucibleAfter = 7, CaravanAfter = 11;
+        /// <summary>GG-T2741: save-flag prefix a keeperless station's OpenStation beat sets ("station:summon") when it plays
+        /// from its region entry; ClearFlag can't touch it, like "npc:".</summary>
+        public const string StationFlagPrefix = "station:";
 
         /// <summary>The OpenStation ids (<see cref="DialogueDef.Stations"/>).</summary>
         public const string Summon = "summon", Bounties = "bounties", Crucible = "crucible", Caravan = "caravan";
 
-        private static int Cleared(SaveData s) => s.HighestClearedStage + 1;
+        /// <summary>GG-T2741: true once the station's OpenStation beat has played (its flag is set).</summary>
+        public static bool StationFlag(SaveData s, string station) => s?.Flags != null && s.Flags.Contains(StationFlagPrefix + station);
         /// <summary>A save that has already graduated the whole onboarding chain: Test Mode, New Game+, or every Camp
         /// NPC already joined (the v4 migration's "they'd been using every service already" — <see
         /// cref="SaveMigrations.Migrate"/> — and the balance sim's no-story yardstick, GG-T199). Such a save never saw the
@@ -32,11 +31,11 @@ namespace Convergence.Meta
 
         public static bool NpcOpen(SaveData s, string npc) => s != null && (CampNpcs.Joined(s, npc) || s.TestMode);
 
-        public static bool BountiesOpen(SaveData s) => s != null && (Veteran(s) || Cleared(s) >= BountiesAfter || (s.Bounty != null && (s.Bounty.Used || s.Bounty.Taken.Count > 0 || s.Bounty.Claimed.Count > 0)));
-        public static bool SummonOpen(SaveData s) => s != null && (Veteran(s) || Cleared(s) >= SummonAfter || s.Recruits > 0);
-        public static bool CrucibleOpen(SaveData s) => s != null && (Veteran(s) || Cleared(s) >= CrucibleAfter || (s.Crucible?.Runs ?? 0) > 0);
+        public static bool BountiesOpen(SaveData s) => s != null && (Veteran(s) || StationFlag(s, Bounties) || (s.Bounty != null && (s.Bounty.Used || s.Bounty.Taken.Count > 0 || s.Bounty.Claimed.Count > 0)));
+        public static bool SummonOpen(SaveData s) => s != null && (Veteran(s) || StationFlag(s, Summon) || s.Recruits > 0);
+        public static bool CrucibleOpen(SaveData s) => s != null && (Veteran(s) || StationFlag(s, Crucible) || (s.Crucible?.Runs ?? 0) > 0);
         // GG-T432: a facility level is bought at its own station, so building one doesn't open the Caravan row early.
-        public static bool CaravanOpen(SaveData s) => s != null && (Veteran(s) || Cleared(s) >= CaravanAfter || (s.Caravan?.Where(kv => !Facilities.IsFacilityId(kv.Key)).Sum(kv => kv.Value) ?? 0) > 0);
+        public static bool CaravanOpen(SaveData s) => s != null && (Veteran(s) || StationFlag(s, Caravan) || (s.Caravan?.Where(kv => !Facilities.IsFacilityId(kv.Key)).Sum(kv => kv.Value) ?? 0) > 0);
         /// <summary>GG-T537: the Diamond Store's Camp row opens with the Summon Circle (a Diamond's first use is a summon), or
         /// once the save has bought anything with real money. A paywall prompt short of Diamonds still offers the store.</summary>
         public static bool DiamondStoreOpen(SaveData s) => s != null && (SummonOpen(s) || (s.Purchases?.Granted?.Count ?? 0) > 0
@@ -47,11 +46,84 @@ namespace Convergence.Meta
         /// has joined (GG-T177 hands it the first forge). Old saves joined everyone (v4 migration), so they keep it.</summary>
         public static bool SmithWorkshopOpen(SaveData s) => s != null && (Veteran(s) || CampNpcs.Joined(s, CampNpcs.Alchemist));
 
-        /// <summary>The locked workshop tab's hint: "Opens when the Alchemist joins, after The Tithe Moors II".</summary>
+        /// <summary>The locked workshop tab's hint: "Opens when the Alchemist joins at &lt;entry name&gt;" (GG-T2741: the
+        /// region entry her join beat plays from), or ", after &lt;stage&gt;" for an unlisted beat.</summary>
         public static string SmithWorkshopHint(ContentDb c)
         {
-            var stage = c?.TryStage(JoinStage(c, CampNpcs.Alchemist));
+            var beat = JoinBeat(c, CampNpcs.Alchemist);
+            var entry = EntryName(c, beat);
+            if (entry != null) return "Opens when the Alchemist joins at " + entry;
+            var stage = c?.TryStage(beat?.Trigger.Id);
             return "Opens when the Alchemist joins" + (stage != null ? ", after " + stage.Name : "");
+        }
+
+        /// <summary>GG-T2741: the beat that opens a keeperless station (a vendor beat with its OpenStation effect), or null.</summary>
+        public static DialogueDef StationBeat(ContentDb c, string station) =>
+            c?.DialogueOrder.FirstOrDefault(d => DialogueRunner.IsVendorBeat(d) && d.AllEffects().Any(e => e?.Type == DialogueEffectType.OpenStation && e.Id == station));
+
+        /// <summary>GG-T2741: the name of the region entry a listed beat plays from (the entry's Name, else the dialogue's
+        /// Title), or null when no region lists it.</summary>
+        public static string EntryName(ContentDb c, DialogueDef d)
+        {
+            if (c == null || d?.Id == null || !DialogueRunner.ListedBeats(c).TryGetValue(d.Id, out var at)) return null;
+            return at.region.Entries[at.index].Name ?? d.Title ?? d.Id;
+        }
+
+        /// <summary>GG-T2741: "Opens at &lt;entry name&gt;": the region entry whose beat opens the station (or "Opens after
+        /// &lt;stage&gt;" for an unlisted beat).</summary>
+        public static string StationHint(ContentDb c, string station)
+        {
+            var beat = StationBeat(c, station);
+            var entry = EntryName(c, beat);
+            if (entry != null) return "Opens at " + entry;
+            var stage = c?.TryStage(beat?.Trigger.Id);
+            return stage != null ? "Opens after " + stage.Name : "Opens later on the road";
+        }
+
+        /// <summary>GG-T2741: how many campaign stages stand above the entry that opens <paramref name="station"/> (all of
+        /// them when no region lists it), e.g. for a dev scenario that wants every station open.</summary>
+        public static int StagesBeforeStation(ContentDb c, string station)
+        {
+            var beat = StationBeat(c, station);
+            var stages = c.CampaignStages();
+            if (beat?.Id == null || !DialogueRunner.ListedBeats(c).TryGetValue(beat.Id, out var at)) return stages.Count;
+            int n = 0;
+            foreach (var t in c.Campaign.Themes)
+            {
+                if (t == null) continue;
+                if (t == at.region) return n + t.Entries.Take(at.index).Count(e => e != null && e.Kind == EntryKind.Stage && c.TryStage(e.Id) != null);
+                n += t.Stages.Count(id => c.TryStage(id) != null);
+            }
+            return n;
+        }
+
+        /// <summary>GG-T2741: true once the save is past the region entry that lists <paramref name="d"/>: the beat has been
+        /// seen, or some campaign stage after the entry (later in its region, or in a later region) was ever cleared. False
+        /// for a beat no region lists.</summary>
+        public static bool PastEntry(ContentDb c, SaveData s, DialogueDef d)
+        {
+            if (c == null || s == null || d?.Id == null || !DialogueRunner.ListedBeats(c).TryGetValue(d.Id, out var at)) return false;
+            if (s.SeenDialogues != null && s.SeenDialogues.Contains(d.Id)) return true;
+            var stages = c.CampaignStages();
+            bool Cleared(string id)
+            {
+                if (id == null) return false;
+                if (s.ClearedStages != null && s.ClearedStages.Contains(id)) return true;
+                int i = stages.FindIndex(st => string.Equals(st.Id, id, System.StringComparison.OrdinalIgnoreCase));
+                return i >= 0 && i <= s.HighestClearedStage;
+            }
+            bool after = false;
+            foreach (var t in c.Campaign.Themes)
+            {
+                if (t == null) continue;
+                for (int i = 0; i < t.Entries.Count; i++)
+                {
+                    if (t == at.region && i == at.index) { after = true; continue; }
+                    var e = t.Entries[i];
+                    if (after && e != null && e.Kind == EntryKind.Stage && Cleared(e.Id)) return true;
+                }
+            }
+            return false;
         }
 
         /// <summary>"Opens after &lt;stage&gt;": the stage whose clear opens a keeperless station.</summary>
@@ -97,10 +169,13 @@ namespace Convergence.Meta
         /// <summary>The stage whose clear brings <paramref name="npc"/> (its join beat's stage), or null.</summary>
         public static string JoinStage(ContentDb c, string npc) => JoinBeat(c, npc)?.Trigger.Id;
 
-        /// <summary>"Joins after The Tithe Moors III": read from the story beat whose JoinNpc recruits this keeper, so the
-        /// hint follows the content.</summary>
+        /// <summary>"Joins at &lt;entry name&gt;" (GG-T2741: the region entry the keeper's join beat plays from), or "Joins
+        /// after The Tithe Moors III" for an unlisted beat: read from the story beat whose JoinNpc recruits this keeper, so
+        /// the hint follows the content.</summary>
         public static string JoinHint(ContentDb c, string npc)
         {
+            var entry = EntryName(c, JoinBeat(c, npc));
+            if (entry != null) return "Joins at " + entry;
             var stage = c.TryStage(JoinStage(c, npc));
             return stage == null ? "Joins later on the road" : "Joins after " + stage.Name;
         }
@@ -114,7 +189,8 @@ namespace Convergence.Meta
             if (c == null || s == null || stageId == null || Veteran(s)) return list;
             foreach (var d in c.DialogueOrder)
             {
-                if (!DialogueRunner.IsVendorBeat(d) || s.SeenDialogues.Contains(d.Id)
+                // GG-T2741: a beat a region lists plays from its own entry, not on this clear.
+                if (!DialogueRunner.IsVendorBeat(d) || s.SeenDialogues.Contains(d.Id) || EntryName(c, d) != null
                     || !string.Equals(d.Trigger.Id, stageId, System.StringComparison.OrdinalIgnoreCase)) continue;
                 foreach (var e in d.AllEffects().Where(e => e != null).GroupBy(e => (e.Type, e.Id)).Select(g => g.First()))
                 {

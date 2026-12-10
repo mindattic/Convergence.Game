@@ -39,7 +39,7 @@ namespace Convergence.Tests
             Assert.That(smith.Npc, Is.EqualTo(CampNpcs.Blacksmith));
             var summon = Find(menu, CampMenu.Summon);
             Assert.That(summon.Open, Is.False);
-            Assert.That(summon.Hint, Is.EqualTo(CampUnlocks.MilestoneHint(c, CampUnlocks.SummonAfter)));
+            Assert.That(summon.Hint, Is.EqualTo(CampUnlocks.StationHint(c, CampUnlocks.Summon)));
             Assert.That(Find(menu, CampMenu.Campaign).Open, Is.True);
             Assert.That(Find(menu, CampMenu.Settings).Open, Is.True);
         }
@@ -52,8 +52,8 @@ namespace Convergence.Tests
             var menu = CampMenu.Build(c, s, new SettingsSave());
             Assert.That(CampMenu.GroupOpen(menu, CampGroup.Craft), Is.True, "Items is always open");
             Assert.That(CampMenu.GroupOpen(menu, CampGroup.Summon), Is.False);
-            Assert.That(CampMenu.GroupHint(menu, CampGroup.Summon), Is.EqualTo(CampUnlocks.MilestoneHint(c, CampUnlocks.SummonAfter)));
-            s.HighestClearedStage = CampUnlocks.SummonAfter - 1;
+            Assert.That(CampMenu.GroupHint(menu, CampGroup.Summon), Is.EqualTo(CampUnlocks.StationHint(c, CampUnlocks.Summon)));
+            s.Flags.Add(CampUnlocks.StationFlagPrefix + CampUnlocks.Summon); // GG-T2741: its entry's beat played
             menu = CampMenu.Build(c, s, new SettingsSave());
             Assert.That(CampMenu.GroupOpen(menu, CampGroup.Summon), Is.True);
             Assert.That(CampMenu.GroupHint(menu, CampGroup.Summon), Is.Empty);

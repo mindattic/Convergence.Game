@@ -985,7 +985,9 @@ namespace Convergence.Meta
         /// the beat (made before vendors joined on stage clears, or one that skipped the scene) gets the vendor on load, never
         /// locked out. Nobody is ever removed: a vendor met earlier under the old triggers stays. <paramref name="markTold"/>
         /// (a save from before GG-T537) also takes every vendor beat it is past as told, so the scenes don't all play at
-        /// the next Camp. Idempotent; never throws.</summary>
+        /// the next Camp. GG-T2741: a beat a region lists as its own entry goes by that entry instead: a save past it (the
+        /// beat seen, or any campaign stage after the entry cleared) gets its keepers and its station ("station:&lt;id&gt;");
+        /// an unlisted beat keeps the stage-clear rule. Idempotent; never throws.</summary>
         public static void EnsureVendors(SaveData s, ContentDb c, bool markTold)
         {
             if (s == null || c == null) return;
@@ -1000,11 +1002,23 @@ namespace Convergence.Meta
                 {
                     if (!DialogueRunner.IsVendorBeat(d)) continue;
                     string stage = d.Trigger.Id;
-                    int at = stages.FindIndex(st => string.Equals(st.Id, stage, StringComparison.OrdinalIgnoreCase));
-                    if (!(s.ClearedStages != null && s.ClearedStages.Contains(stage)) && !(at >= 0 && at <= s.HighestClearedStage)) continue;
+                    if (CampUnlocks.EntryName(c, d) is string entry)
+                    {
+                        if (!CampUnlocks.PastEntry(c, s, d)) continue;
+                        stage = entry;
+                    }
+                    else
+                    {
+                        int at = stages.FindIndex(st => string.Equals(st.Id, stage, StringComparison.OrdinalIgnoreCase));
+                        if (!(s.ClearedStages != null && s.ClearedStages.Contains(stage)) && !(at >= 0 && at <= s.HighestClearedStage)) continue;
+                    }
                     foreach (var e in d.AllEffects())
+                    {
                         if (e?.Type == DialogueEffectType.JoinNpc && s.Flags.Add(ContentLoader.NpcFlagPrefix + e.Id))
                             Notes.Add($"{DialogueRunner.Npc(e.Id)} joined (the save is past {stage}, GG-T537)");
+                        else if (e?.Type == DialogueEffectType.OpenStation && s.Flags.Add(CampUnlocks.StationFlagPrefix + e.Id))
+                            Notes.Add($"{CampUnlocks.StationName(e.Id)} opened (the save is past {stage}, GG-T2741)");
+                    }
                     if (markTold) s.SeenDialogues.Add(d.Id);
                 }
             }

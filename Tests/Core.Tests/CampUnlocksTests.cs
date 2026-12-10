@@ -22,37 +22,39 @@ namespace Convergence.Tests
             Assert.That(CampUnlocks.DiamondStoreOpen(s), Is.False);
         }
 
-        /// <summary>GG-T537: one at a time: the Summon Circle (with the Diamond Store), then Bounties, then the Crucible,
-        /// then the Caravan, each on its own stage clear.</summary>
+        /// <summary>GG-T537/GG-T2741: one at a time: the Summon Circle (with the Diamond Store), then Bounties, then the
+        /// Crucible, then the Caravan, each as its region entry's beat plays.</summary>
         [Test]
-        public void Milestone_stations_open_as_stages_are_cleared()
+        public void Milestone_stations_open_as_their_beats_play()
         {
             var s = Fresh();
-            s.HighestClearedStage = CampUnlocks.SummonAfter - 1;
+            void Play(string station) => DialogueRunner.PlayHeadless(TestKit.Real, s, CampUnlocks.StationBeat(TestKit.Real, station));
+            Play(CampUnlocks.Summon);
             Assert.That(CampUnlocks.SummonOpen(s) && CampUnlocks.DiamondStoreOpen(s), Is.True);
             Assert.That(CampUnlocks.BountiesOpen(s), Is.False);
-            s.HighestClearedStage = CampUnlocks.BountiesAfter - 1;
+            Play(CampUnlocks.Bounties);
             Assert.That(CampUnlocks.BountiesOpen(s), Is.True);
             Assert.That(CampUnlocks.CrucibleOpen(s), Is.False);
-            s.HighestClearedStage = CampUnlocks.CrucibleAfter - 1;
+            Play(CampUnlocks.Crucible);
             Assert.That(CampUnlocks.CrucibleOpen(s), Is.True);
             Assert.That(CampUnlocks.CaravanOpen(s), Is.False);
-            s.HighestClearedStage = CampUnlocks.CaravanAfter - 1;
+            Play(CampUnlocks.Caravan);
             Assert.That(CampUnlocks.CaravanOpen(s), Is.True);
         }
 
-        /// <summary>GG-T537: each keeperless station's story beat (its OpenStation effect) sits on the very stage whose clear
-        /// opens it, so the scene, the results line and the Camp row agree.</summary>
+        /// <summary>GG-T2741: each keeperless station's beat (its OpenStation effect) is a region entry, right after the stage
+        /// its trigger names, so the scene, the hint and the Camp row agree.</summary>
         [Test]
-        public void Each_station_beat_is_on_the_stage_that_opens_it()
+        public void Each_station_beat_is_a_region_entry_after_its_stage()
         {
             var c = TestKit.Real;
             var stages = c.CampaignStages();
-            foreach (var (station, after) in new[] { (CampUnlocks.Summon, CampUnlocks.SummonAfter), (CampUnlocks.Bounties, CampUnlocks.BountiesAfter),
-                                                     (CampUnlocks.Crucible, CampUnlocks.CrucibleAfter), (CampUnlocks.Caravan, CampUnlocks.CaravanAfter) })
+            foreach (var (station, above) in new[] { (CampUnlocks.Summon, 5), (CampUnlocks.Bounties, 6), (CampUnlocks.Crucible, 7), (CampUnlocks.Caravan, 11) })
             {
-                var beat = c.DialogueOrder.Single(d => DialogueRunner.IsVendorBeat(d) && d.AllEffects().Any(e => e.Type == DialogueEffectType.OpenStation && e.Id == station));
-                Assert.That(beat.Trigger.Id, Is.EqualTo(stages[after - 1].Id), station);
+                var beat = CampUnlocks.StationBeat(c, station);
+                Assert.That(CampUnlocks.EntryName(c, beat), Is.EqualTo(beat.Title), station + " is listed in campaign.json");
+                Assert.That(CampUnlocks.StagesBeforeStation(c, station), Is.EqualTo(above), station);
+                Assert.That(beat.Trigger.Id, Is.EqualTo(stages[above - 1].Id), station);
             }
         }
 
@@ -99,12 +101,12 @@ namespace Convergence.Tests
         {
             var c = TestKit.Real;
             Assert.That(CampUnlocks.WakeNpcs(c), Is.EqualTo(new[] { CampNpcs.Merchant }), "GG-T2210: the Merchant is there at the wake");
-            Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Innkeeper), Is.EqualTo("Joins after The Tithe Moors II"));
-            Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Blacksmith), Is.EqualTo("Joins after The Tithe Moors I"));
-            Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Alchemist), Is.EqualTo("Joins after The Tithe Moors II"));
+            Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Innkeeper), Is.EqualTo("Joins at The innkeeper catches up"));
+            Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Blacksmith), Is.EqualTo("Joins at A smith who said no"));
+            Assert.That(CampUnlocks.JoinHint(c, CampNpcs.Alchemist), Is.EqualTo("Joins at A splice-cutter"));
             foreach (var npc in CampNpcs.All.Except(CampUnlocks.WakeNpcs(c)))
-                Assert.That(CampUnlocks.JoinHint(c, npc), Does.StartWith("Joins after "), npc + " has no stage-clear join beat");
-            Assert.That(CampUnlocks.SmithWorkshopHint(c), Is.EqualTo("Opens when the Alchemist joins, after The Tithe Moors II"));
+                Assert.That(CampUnlocks.JoinHint(c, npc), Does.StartWith("Joins at "), npc + " has no region-entry join beat");
+            Assert.That(CampUnlocks.SmithWorkshopHint(c), Is.EqualTo("Opens when the Alchemist joins at A splice-cutter"));
         }
 
         [Test]
@@ -121,12 +123,11 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void Milestone_hints_name_a_real_stage()
+        public void Station_hints_name_their_region_entry()
         {
             var c = TestKit.Real;
-            var stages = c.CampaignStages();
-            Assert.That(CampUnlocks.MilestoneHint(c, CampUnlocks.BountiesAfter), Is.EqualTo("Opens after " + stages[CampUnlocks.BountiesAfter - 1].Name));
-            Assert.That(CampUnlocks.MilestoneHint(c, CampUnlocks.SummonAfter), Is.EqualTo("Opens after The Lantern Road II"));
+            Assert.That(CampUnlocks.StationHint(c, CampUnlocks.Bounties), Is.EqualTo("Opens at Names on the board"));
+            Assert.That(CampUnlocks.StationHint(c, CampUnlocks.Summon), Is.EqualTo("Opens at A calling circle"));
         }
     }
 }

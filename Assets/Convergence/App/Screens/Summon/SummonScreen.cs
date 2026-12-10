@@ -29,7 +29,7 @@ namespace Convergence.App
         internal static void RecruitTabs(VisualElement body, int active)
         {
             var app = GameApp.I;
-            Func<int, string> hint = i => CampUnlocks.MilestoneHint(app.Content, i == 0 ? CampUnlocks.SummonAfter : CampUnlocks.BountiesAfter);
+            Func<int, string> hint = i => CampUnlocks.StationHint(app.Content, i == 0 ? CampUnlocks.Summon : CampUnlocks.Bounties);
             Ui.Tabs(new[] { "Summon", "Mercenaries" }, active, i => { if (i != active) app.Router.Replace(i == 0 ? new SummonScreen() : (GameScreen)new MercenaryScreen()); }, body,
                 i => i == 0 ? !CampUnlocks.SummonOpen(app.Save) : !Mercenaries.Open(app.Save), i => app.Toast(hint(i))).name = "recruit-tabs";
         }
