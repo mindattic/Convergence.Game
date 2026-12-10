@@ -1110,5 +1110,15 @@
     "Id": "order-charges",
     "Term": "Order charges",
     "Aliases": []
+  },
+  {
+    "Id": "new-ability",
+    "Term": "New ability ready",
+    "Aliases": []
+  },
+  {
+    "Id": "vendor-new",
+    "Term": "New to talk about",
+    "Aliases": []
   }
 ]

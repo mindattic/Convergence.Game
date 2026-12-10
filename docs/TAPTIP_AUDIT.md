@@ -108,12 +108,18 @@ stations' have-lines tip (`RowIcon.HaveLine` overloads): gold lines tip `gold`, 
 `durability`, `hero-trust`. Still open (split off): HeroScreen's level and New badges, VendorPage's New badge (both
 "New"s need their own terms: glossary `new` is a stage's), and the Summon screen's header balances.
 
+**Done in GG-T2788:** HeroScreen's hero cards tip the level badge (`level`) and the New badge (`new-ability`, shown
+while `NextAbility.Ready`), both on a long-press since the card's tap picks the hero; VendorPage's New badge on Talk
+tips `vendor-new` (a long-press: the row acts). The header's currency strip (`Ui.Currencies`, so the Summon screen and
+every other header) tips its balances: the Tickets chip `summon_ticket` on a tap, the Shards button `aetherite_shard`
+(a long-press when its tap opens the Shard Store). New seed terms: `new-ability`, `vendor-new`. Nothing left open here.
+
 | File | Targets | Tips | Gap | What |
 |---|---|---|---|---|
 | Screens/Camp/BlacksmithScreen.cs | 8 | 0 | 8 | chip 1, icon-line 7 (costs, odds) |
 | Screens/Heroes/StatusTab.cs | 8 | 2 | 6 | gauge 1, icon-line 7 (stats) |
 | Screens/Camp/EnchantressScreen.cs | 3 | 0 | 3 | icon-line 3 |
-| Screens/HeroScreen.cs | 3 | 0 | 3 | badge 2, icon-line 1 |
+| Screens/HeroScreen.cs | 3 | 2 | 1 | badge 2 (tipped, GG-T2788), icon-line 1 |
 | Screens/ShopHubScreen.cs | 3 | 0 | 3 | chip 3 |
 | Screens/Camp/AetheristScreen.cs | 2 | 0 | 2 | chip 2 (shard wallet) |
 | Screens/Heroes/AbilitiesTab.Tree.cs | 2 | 0 | 2 | chip 2 |
@@ -123,7 +129,7 @@ stations' have-lines tip (`RowIcon.HaveLine` overloads): gold lines tip `gold`, 
 | Screens/Heroes/PartyTab.cs | 2 | 1 | 1 | icon-line 2 |
 | Screens/Items/ItemsScreen.cs | 2 | 1 | 1 | icon-line 2 |
 | Screens/Camp/ShopScreen.cs | 1 | 0 | 1 | gauge 1 |
-| Screens/Camp/VendorPage.cs | 1 | 0 | 1 | badge 1 |
+| Screens/Camp/VendorPage.cs | 1 | 1 | 0 | badge 1 (tipped, GG-T2788) |
 | Screens/TalentScreens.cs | 1 | 0 | 1 | icon-line 1 |
 | UI/LuckyCraftUi.cs | 1 | 0 | 1 | chip 1 |
 | Screens/Heroes/AbilitiesTab.cs | 1 | 5 | 0 | icon-line 1 |

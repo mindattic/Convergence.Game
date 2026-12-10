@@ -1905,6 +1905,20 @@
         "definition": "A stage that is open to play but not cleared yet: the next thing to fight. Its level shows in gold."
       }
     },
+    "glossary:new-ability": {
+      "key": "glossary:new-ability",
+      "id": "glossary-new-ability",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0fa720ac158bbdbff61b9a7254eb927a06ff3909462840958498ae89fa894234",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "New ability ready",
+        "definition": "This hero has banked enough skill points to reach the next ability on their Board. Open the hero's Board to spend them; the badge clears once you have looked."
+      }
+    },
     "glossary:oil": {
       "key": "glossary:oil",
       "id": "glossary-oil",
@@ -3007,6 +3021,20 @@
         "aliases": [
           "Turret"
         ]
+      }
+    },
+    "glossary:vendor-new": {
+      "key": "glossary:vendor-new",
+      "id": "glossary-vendor-new",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:03f27c6a1489af3e53c747baec584f73d2ecbc809bdfd28aa6a20c5f399b9533",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "New to talk about",
+        "definition": "The keeper has something you haven't heard yet. Choose Talk to hear it; the badge clears once you have heard it."
       }
     },
     "glossary:vit": {

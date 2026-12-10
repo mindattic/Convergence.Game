@@ -248,6 +248,7 @@ namespace Convergence.App
                 shards.name = "header-shards";
                 shards.tooltip = ShardText.Store;
                 if (onShards == null) shards.pickingMode = PickingMode.Ignore;
+                TapTip(shards, "aetherite_shard", acts: onShards != null); // GG-T2788: a long-press when the tap opens the store
                 chips.Add((shards, shards.Q<Label>(), Count(DiamondExchange.Have(s)), Count(DiamondExchange.Have(s)), $"{ShardText.ShortPlural} {Count(DiamondExchange.Have(s))}"));
             }
             if (SummonTickets.Have(s) > 0 || showZeroTickets)
@@ -256,6 +257,7 @@ namespace Convergence.App
                 var tickets = RowIcon.IconButton($"{Count(t)} Ticket{(t == 1 ? "" : "s")}", RowKind.New, null, "btn--small", bar, tex: Art.UiIcon("cur-summon-tickets"));
                 tickets.name = "header-tickets";
                 tickets.pickingMode = PickingMode.Ignore;
+                TapTip(tickets, "summon_ticket", acts: false); // GG-T2788: the chip does nothing else, so a tap tips it
                 chips.Add((tickets, tickets.Q<Label>(), $"{Count(t)} Ticket{(t == 1 ? "" : "s")}", Count(t), $"{Count(t)} Ticket{(t == 1 ? "" : "s")}"));
             }
             var more = RowIcon.IconButton($"+{chips.Count}", RowKind.Menu, null, "btn--small", bar);

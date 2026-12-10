@@ -137,7 +137,7 @@ namespace Convergence.App
                 var row = Ui.MenuRow(d.Label, "", () => Run(d, topic), menu, null, d.Enabled);
                 row.name = "vendor-" + d.Id;
                 row.KindIcon(KindOf(d));
-                if (d.New) Ui.Badge("New", row);
+                if (d.New) Ui.TapTip(Ui.Badge("New", row), "vendor-new", acts: true); // GG-T2788: its own term (glossary "new" is a stage's); the row acts, so a long-press
                 // After the row's own select-then-confirm: the speech line follows the selection; a dimmed row never stays selected.
                 row.RegisterCallback<ClickEvent>(_ =>
                 {
