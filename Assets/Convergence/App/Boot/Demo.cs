@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using Convergence.Core.Content;
+using Convergence.Meta;
 using UnityEngine;
 
 namespace Convergence.App
@@ -21,6 +23,54 @@ namespace Convergence.App
 
         /// <summary>True in a demo build, or a development player started with <c>-demo</c> (CommandLine ignores it in a release build).</summary>
         public static bool Active => Compiled || CommandLine.Has("-demo");
+
+        /// <summary>GG-T2920: the running segment's preset (demo.json), or null between segments (title, cards, buy page).
+        /// The runner (GG-T2916) sets it as it launches a segment and clears it after; while the demo is active, every
+        /// system the preset's <see cref="DemoPresetDef.Opens"/> does not name stays shut.</summary>
+        public static DemoPresetDef Preset
+        {
+            get => preset;
+            set
+            {
+                preset = value;
+                DemoGate.Allows = Active ? (System.Func<DemoSystem, bool>)Allows : null;
+            }
+        }
+        private static DemoPresetDef preset;
+
+        /// <summary>GG-T2920 (DEMO.md section 4): may <paramref name="system"/> open now? Always outside the demo; in it,
+        /// only what the running segment opens (nothing between segments).</summary>
+        public static bool Allows(DemoSystem system) => !Active || (preset != null && preset.Allows(system));
+
+        /// <summary>GG-T2920: the demo system a screen belongs to, or null for screens the demo never gates (battle,
+        /// heroes, settings, the runner's own). <paramref name="never"/>: a screen no segment opens (the world list,
+        /// Crucible, caravan, bounties).</summary>
+        public static DemoSystem? SystemOf(GameScreen screen, out bool never)
+        {
+            never = false;
+            switch (screen)
+            {
+                case RegionTravelScreen _: return DemoSystem.Road;
+                case ShopScreen _: case ShopHubScreen _: case MerchantPage _: case DiamondStoreScreen _: return DemoSystem.Shop;
+                case BlacksmithScreen _: case BlacksmithPage _: case AlchemistScreen _: case AlchemistPage _:
+                case AetheristScreen _: case AetheristPage _: case EnchantressScreen _: case EnchantressPage _:
+                    return DemoSystem.Forge;
+                case SkillHexScreen _: return DemoSystem.SkillHex;
+                case SummonScreen _: case SummonHistoryScreen _: case MercenaryScreen _: return DemoSystem.Summon;
+                case CampGroupScreen _: return DemoSystem.Camp;
+                case WorldMapScreen _: case StageSelectScreen _: case CrucibleScreen _: case CaravanScreen _: case BountyScreen _:
+                    never = true; return null;
+                default: return null;
+            }
+        }
+
+        /// <summary>GG-T2920: true when the demo keeps <paramref name="screen"/> shut right now; the router refuses it.</summary>
+        public static bool Refuses(GameScreen screen)
+        {
+            if (!Active || screen == null) return false;
+            var system = SystemOf(screen, out bool never);
+            return never || (system.HasValue && !Allows(system.Value));
+        }
 
         /// <summary>The full game's one-time price, shown on the buy page (memory: premium, $4.99, no IAP).</summary>
         public const string Price = "$4.99";

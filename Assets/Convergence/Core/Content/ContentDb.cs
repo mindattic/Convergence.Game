@@ -83,6 +83,9 @@ namespace Convergence.Core.Content
         /// <summary>world.json (GG-T1666, BIBLE §28): the overworld's region maps. Optional: null when the file is absent,
         /// and then its checks are skipped.</summary>
         public WorldDef World;
+        /// <summary>demo.json (GG-T2918): the demo build's per-segment preset saves, in play order. Empty when the file is
+        /// absent; <see cref="ContentLoader.Validate"/> checks them (GG-T2920).</summary>
+        public readonly List<DemoPresetDef> DemoPresets = new List<DemoPresetDef>();
         /// <summary>The battle library (GG-T1709, BIBLE §28.9): every battle of battles/index.json's files, in file order.</summary>
         public readonly List<World.LibraryBattle> Battles = new List<World.LibraryBattle>();
         public RegionDef Region(string id) => World?.TryRegion(id);

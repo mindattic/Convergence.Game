@@ -140,6 +140,7 @@ namespace Convergence.Meta
             Add(Settings, "Settings", CampGroup.System);
             if (Progression.CanStartNewGamePlus(c, s)) Add(NewGamePlus, $"New Game+ {s.NewGamePlus + 1}", CampGroup.System);
             Add(Quit, "Save & Quit", CampGroup.System);
+            DemoGate.Apply(list); // GG-T2920: the demo shuts the rows its running segment does not open
             return list;
         }
 

@@ -89,6 +89,7 @@ namespace Convergence.Core.Content
             db.Families.AddRange(ReadList<FamilyDef>(readText, "families"));
             db.SkillHex = ReadOne<SkillHexDef>(readText, "skillhex"); // GG-T1022: optional; null skips its checks
             db.World = ReadOne<WorldDef>(readText, "world"); // GG-T1667: optional; null skips its checks
+            db.DemoPresets.AddRange(DemoPresets.Load(readText)); // GG-T2920: optional; empty skips its checks
             BattleLibrary.Load(db, readText); // GG-T1709
             AddAll(db.Caravan, ReadList<CaravanUpgradeDef>(readText, "caravan"), x => x.Id);
             AddAll(db.Settlements, ReadList<SettlementDef>(readText, "settlements"), x => x.Id); // GG-T2678
@@ -294,6 +295,7 @@ namespace Convergence.Core.Content
             OrderValidator.Validate(db, p); // GG-T1465
             DuoValidator.Validate(db, p); // GG-T1310
             SettlementValidator.Validate(db, p); // GG-T2678
+            p.AddRange(DemoPresets.Validate(db, db.DemoPresets)); // GG-T2920: demo.json's ids, band levels and numbers
             p.AddRange(db.TextProblems); // GG-T355: every key resolves, no story text in gameplay JSON, right-answer tags
             return p;
         }

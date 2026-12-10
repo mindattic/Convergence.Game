@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -130,8 +131,17 @@ namespace Convergence.App
             };
         }
 
-        public void Push(GameScreen s) => Go(() => stack.Push(s));
-        public void Replace(GameScreen s) => Go(() => { if (stack.Count > 0) Leave(stack.Pop()); stack.Push(s); });
+        public void Push(GameScreen s) { if (!DemoRefused(s)) Go(() => stack.Push(s)); }
+        public void Replace(GameScreen s) { if (!DemoRefused(s)) Go(() => { if (stack.Count > 0) Leave(stack.Pop()); stack.Push(s); }); }
+
+        /// <summary>GG-T2920 (DEMO.md section 4): in the demo, a screen the running segment does not open is refused with a
+        /// toast, whichever entry point asked for it (Camp row, vendor page, quest link, coach).</summary>
+        private static bool DemoRefused(GameScreen s)
+        {
+            if (!Demo.Refuses(s)) return false;
+            Ui.Toast(DemoGate.Hint);
+            return true;
+        }
         public void ResetTo(GameScreen s) => Go(() => { while (stack.Count > 0) Leave(stack.Pop()); stack.Push(s); });
 
         /// <summary>GG-T1335: back to the hub root in one fade, the stack left as just <see cref="HubScreen"/>. Refused
@@ -147,6 +157,7 @@ namespace Convergence.App
         /// fade, so the stack never holds two copies (the Shard Store from a currency strip over the Shard Store).</summary>
         public void PushOrReturn(GameScreen s)
         {
+            if (DemoRefused(s)) return;
             foreach (var on in stack)
             {
                 if (on.GetType() != s.GetType() || on.Id != s.Id) continue;
