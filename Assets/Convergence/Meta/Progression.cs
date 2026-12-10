@@ -157,16 +157,170 @@ namespace Convergence.Meta
             return Math.Min(MaxBarSlots, n);
         }
 
+        /// <summary>The legacy campaign-index rule (no content to read entries from): everything up to the stage after the
+        /// furthest cleared. The content overload answers from region entries (GG-T2607).</summary>
         public static bool IsStageUnlocked(SaveData s, int campaignIndex) => campaignIndex <= s.HighestClearedStage + 1;
 
-        /// <summary>GG-T2345: <see cref="IsStageUnlocked(SaveData,int)"/>, and with <see cref="Features.Slice"/> on nothing
-        /// past campaign.json's <c>SliceEnding.Stage</c>: the slice closes the regions past the moors.</summary>
+        /// <summary>GG-T2607 (§34.2): the stage's region entry is open (<see cref="IsStageEntryOpen"/>); a stage in no region
+        /// falls back to the campaign-index rule. GG-T2345: with <see cref="Features.Slice"/> on, nothing past campaign.json's
+        /// <c>SliceEnding.Stage</c>: the slice closes the regions past the moors.</summary>
         public static bool IsStageUnlocked(ContentDb c, SaveData s, int campaignIndex)
         {
-            if (!IsStageUnlocked(s, campaignIndex)) return false;
+            var stages = c.CampaignStages();
+            if (campaignIndex < 0 || campaignIndex >= stages.Count) return IsStageUnlocked(s, campaignIndex);
+            var region = c.ThemeOf(stages[campaignIndex].Id);
+            int at = region == null ? -1 : region.Entries.FindIndex(e => e != null && e.Kind == EntryKind.Stage && string.Equals(e.Id, stages[campaignIndex].Id, StringComparison.OrdinalIgnoreCase));
+            if (at < 0 ? !IsStageUnlocked(s, campaignIndex) : !IsStageEntryOpen(c, s, region, at)) return false;
             if (!Features.Slice) return true;
             int last = SliceLastStage(c);
             return last < 0 || campaignIndex <= last;
+        }
+
+        // ── Entry progression (§34.2, §34.4, GG-T2607) ──
+        // What is open now (SaveData.RegionReach, a frontier a checkpoint reset moves back) is kept apart from what was ever
+        // cleared or seen (ClearedStages, HighestClearedStage, SeenEntries/SeenDialogues/SeenCrawls), which first-clear
+        // rewards, quest credit and region unlocks read, so a reset never takes those away.
+
+        /// <summary>An entry's key in <see cref="SaveData.SeenEntries"/> and <see cref="SaveData.RegionReach"/>: "Kind:Id".</summary>
+        public static string EntryKey(EntryDef e) => e == null ? null : e.Kind + ":" + e.Id;
+
+        /// <summary>A story beat: any entry that is not a battle stage.</summary>
+        public static bool IsBeat(EntryDef e) => e != null && e.Kind != EntryKind.Stage;
+
+        public static ThemeDef Region(ContentDb c, string regionId) =>
+            regionId == null ? null : c?.Campaign?.Themes.Find(t => t != null && string.Equals(t.Id, regionId, StringComparison.OrdinalIgnoreCase));
+
+        /// <summary>Stage ids ever cleared: <see cref="SaveData.ClearedStages"/> and every campaign stage up to
+        /// <see cref="SaveData.HighestClearedStage"/>.</summary>
+        public static HashSet<string> EverCleared(ContentDb c, SaveData s)
+        {
+            var set = new HashSet<string>(s.ClearedStages, StringComparer.OrdinalIgnoreCase);
+            var all = c.CampaignStages();
+            for (int i = 0; i <= s.HighestClearedStage && i < all.Count; i++) set.Add(all[i].Id);
+            return set;
+        }
+
+        /// <summary>A beat ever seen: in <see cref="SaveData.SeenEntries"/>, or its dialogue or crawl already played.</summary>
+        public static bool IsSeen(SaveData s, EntryDef e)
+        {
+            if (e == null) return false;
+            if (s.SeenEntries.Contains(EntryKey(e))) return true;
+            switch (e.Kind)
+            {
+                case EntryKind.Dialogue: return s.SeenDialogues.Contains(e.Id);
+                case EntryKind.Crawl:
+                    return e.Id != null && s.SeenCrawls.Contains(e.Id.StartsWith("region/", StringComparison.Ordinal) ? "region:" + e.Id.Substring(7) : "chapter:" + e.Id);
+                default: return false;
+            }
+        }
+
+        private static bool EverDone(SaveData s, HashSet<string> cleared, EntryDef e) =>
+            e != null && (e.Kind == EntryKind.Stage ? e.Id != null && cleared.Contains(e.Id) : IsSeen(s, e));
+
+        /// <summary>The frontier a region with no <see cref="SaveData.RegionReach"/> reads from what it ever cleared: the entry
+        /// after its furthest cleared stage (0 = only the first entry open).</summary>
+        public static int DerivedFrontier(ThemeDef region, HashSet<string> cleared)
+        {
+            for (int i = region.Entries.Count - 1; i >= 0; i--)
+                if (region.Entries[i] is EntryDef e && e.Kind == EntryKind.Stage && e.Id != null && cleared.Contains(e.Id)) return i + 1;
+            return 0;
+        }
+
+        /// <summary>The furthest open entry of a region (Entries.Count = every entry open): the stored reach (else
+        /// <see cref="DerivedFrontier"/>), then past every beat already seen, since a seen beat opens the entry below it.</summary>
+        public static int Frontier(ContentDb c, SaveData s, ThemeDef region) => Frontier(s, region, EverCleared(c, s));
+
+        private static int Frontier(SaveData s, ThemeDef region, HashSet<string> cleared)
+        {
+            int f = -1;
+            if (s.RegionReach.TryGetValue(region.Id, out var key))
+                f = string.IsNullOrEmpty(key) ? 0 : region.Entries.FindIndex(e => EntryKey(e) == key) is int at && at >= 0 ? at + 1 : -1;
+            if (f < 0) f = DerivedFrontier(region, cleared);
+            while (f < region.Entries.Count && IsBeat(region.Entries[f]) && IsSeen(s, region.Entries[f])) f++;
+            return f;
+        }
+
+        /// <summary>Region n+1 opens when region n's last entry is ever cleared (or, a beat, seen); trailing beats after the
+        /// last stage play on the way, so its last stage cleared is enough. Ever-based: a reset never re-locks across regions
+        /// (§34.4.4). The first region is always open; a region with no entries passes.</summary>
+        public static bool IsRegionOpen(ContentDb c, SaveData s, ThemeDef region) => IsRegionOpen(c, s, region, EverCleared(c, s));
+
+        private static bool IsRegionOpen(ContentDb c, SaveData s, ThemeDef region, HashSet<string> cleared)
+        {
+            var themes = c.Campaign.Themes;
+            int k = themes.IndexOf(region);
+            for (int i = k - 1; i >= 0; i--)
+            {
+                var prev = themes[i];
+                if (prev == null || prev.Entries.Count == 0) continue;
+                return RegionDone(s, prev, cleared);
+            }
+            return true;
+        }
+
+        private static bool RegionDone(SaveData s, ThemeDef region, HashSet<string> cleared)
+        {
+            var list = region.Entries;
+            if (EverDone(s, cleared, list[list.Count - 1])) return true;
+            int lastStage = list.FindLastIndex(e => e != null && e.Kind == EntryKind.Stage);
+            return lastStage >= 0 && cleared.Contains(list[lastStage].Id ?? "");
+        }
+
+        /// <summary>An entry is open when its region is open and it is at or above the region's <see cref="Frontier"/>.</summary>
+        public static bool IsEntryOpen(ContentDb c, SaveData s, ThemeDef region, int entry)
+        {
+            if (region == null || entry < 0 || entry >= region.Entries.Count) return false;
+            var cleared = EverCleared(c, s);
+            return IsRegionOpen(c, s, region, cleared) && entry <= Frontier(s, region, cleared);
+        }
+
+        /// <summary>A stage entry can be fought: its region is open and only beats stand between the frontier and it (they
+        /// play on the way into the stage, as its ThemeStart/StageStart dialogues did before the list screen).</summary>
+        public static bool IsStageEntryOpen(ContentDb c, SaveData s, ThemeDef region, int entry)
+        {
+            if (region == null || entry < 0 || entry >= region.Entries.Count) return false;
+            var cleared = EverCleared(c, s);
+            if (!IsRegionOpen(c, s, region, cleared)) return false;
+            for (int i = Frontier(s, region, cleared); i < entry; i++) if (!IsBeat(region.Entries[i])) return false;
+            return true;
+        }
+
+        /// <summary>Moves a region's reach forward to <paramref name="entry"/> (never back): the entries through the one after
+        /// it are open.</summary>
+        private static void Reach(ContentDb c, SaveData s, ThemeDef region, int entry)
+        {
+            if (region == null || entry < 0 || entry >= region.Entries.Count) return;
+            if (Frontier(c, s, region) >= entry + 1) return;
+            s.RegionReach[region.Id] = EntryKey(region.Entries[entry]);
+        }
+
+        /// <summary>A stage won (call after <see cref="SaveData.ClearedStages"/> records it): the entry below it opens.</summary>
+        public static void ClearStage(ContentDb c, SaveData s, string stageId)
+        {
+            var region = c.ThemeOf(stageId);
+            if (region == null) return;
+            Reach(c, s, region, region.Entries.FindIndex(e => e != null && e.Kind == EntryKind.Stage && string.Equals(e.Id, stageId, StringComparison.OrdinalIgnoreCase)));
+        }
+
+        /// <summary>A beat played to its end: recorded ever-seen in <see cref="SaveData.SeenEntries"/>, and the entry below it opens.</summary>
+        public static void MarkSeen(ContentDb c, SaveData s, string regionId, int entry)
+        {
+            var region = Region(c, regionId);
+            if (region == null || entry < 0 || entry >= region.Entries.Count) return;
+            s.SeenEntries.Add(EntryKey(region.Entries[entry]));
+            Reach(c, s, region, entry);
+        }
+
+        /// <summary>A checkpoint reset (§34.4: a rest at a camp or settlement, or a wipe back to it) at
+        /// <paramref name="entry"/> of <paramref name="regionId"/>: every entry after it locks again except the very next
+        /// one. -1 locks all but the region's first entry. It only ever moves the frontier back, only in that region, and
+        /// keeps everything ever cleared or seen.</summary>
+        public static void Relock(ContentDb c, SaveData s, string regionId, int entry)
+        {
+            var region = Region(c, regionId);
+            if (region == null || entry < -1 || entry >= region.Entries.Count) return;
+            if (Frontier(c, s, region) <= entry + 1) return;
+            s.RegionReach[region.Id] = entry < 0 ? "" : EntryKey(region.Entries[entry]);
         }
 
         /// <summary>The campaign index of campaign.json's <c>SliceEnding.Stage</c>, or -1 when there is none.</summary>
@@ -226,6 +380,8 @@ namespace Convergence.Meta
             s.NewGamePlus++;
             s.HighestClearedStage = -1;
             s.ClearedStages.Clear();
+            s.RegionReach.Clear(); // GG-T2607
+            s.SeenEntries.Clear();
             s.SeenCrawls.Clear();
             s.SeenDialogues.Clear(); // story beats replay with the crawls; flags (joined NPCs) carry over
             s.Flags.Remove(Story.EndingFlag);

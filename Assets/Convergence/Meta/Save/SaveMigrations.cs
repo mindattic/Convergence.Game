@@ -389,6 +389,12 @@ namespace Convergence.Meta
             // at the furthest cleared stage's waypoint with every waypoint before it visited and the party with it.
             bool beforeRoute = s.Version < 33;
             if (s.Version < 33) s.Version = 33;
+            // GG-T2607: entry progression. An older save keeps its place: each region's frontier and passed beats are read from
+            // HighestClearedStage/ClearedStages (below, after Notes.Clear).
+            bool beforeEntries = s.Version < 34;
+            if (s.Version < 34) s.Version = 34;
+            s.SeenEntries ??= new HashSet<string>();
+            s.RegionReach ??= new Dictionary<string, string>();
             s.Pass ??= new PassSave();
             s.Pass.ClaimedFree ??= new HashSet<int>();
             s.Pass.ClaimedPremium ??= new HashSet<int>();
@@ -443,6 +449,7 @@ namespace Convergence.Meta
             if (c != null && beforeDrills && s.TutorialDone) Drills.MarkAllCleared(c, s);
             if (c != null && beforeWorld) WorldSaveAdapter.PlaceAtFrontier(s, c);
             if (c != null && beforeRoute) WorldSaveAdapter.PlaceOnRoute(s, c);
+            if (c != null && beforeEntries) PlaceOnEntries(s, c);
             DrainExpedition(s); // after PlaceAtFrontier, which camps the caravan
             // GG-T923: every load catches the Codex up with what the save shows (idempotent); only the v16 back-fill marks it read.
             Codex.Sync(c, s, markRead: beforeCodex);
@@ -454,6 +461,24 @@ namespace Convergence.Meta
                     foreach (var piece in h.Armor.Values) GrandfatherGearProficiency(c, h, piece?.ItemId);
                 }
             return s;
+        }
+
+        /// <summary>GG-T2607 (save v34): places an older save on the region entry lists. Each region with a cleared stage
+        /// (<see cref="SaveData.ClearedStages"/>, or at or below <see cref="SaveData.HighestClearedStage"/>) is reached through
+        /// its furthest cleared stage, so the entry after it is open, and every beat above that stage counts as seen. Regions
+        /// past the furthest clear stay unset (their frontier reads from clears). Idempotent.</summary>
+        public static void PlaceOnEntries(SaveData s, ContentDb c)
+        {
+            var cleared = Progression.EverCleared(c, s);
+            foreach (var region in c.Campaign.Themes)
+            {
+                if (region == null || region.Id == null) continue;
+                int f = Progression.DerivedFrontier(region, cleared);
+                if (f == 0) continue;
+                for (int i = 0; i < f - 1; i++)
+                    if (Progression.IsBeat(region.Entries[i])) s.SeenEntries.Add(Progression.EntryKey(region.Entries[i]));
+                if (!s.RegionReach.ContainsKey(region.Id)) s.RegionReach[region.Id] = Progression.EntryKey(region.Entries[f - 1]);
+            }
         }
 
         /// <summary>What the last <see cref="Migrate"/> did that the player should hear about (e.g. a retired hero leaving,

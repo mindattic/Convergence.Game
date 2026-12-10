@@ -23,6 +23,7 @@ namespace Convergence.App.Dev
             int idx = c.CampaignStages().FindIndex(x => x.Id == stageId);
             if (idx < 0) return null;
             s.HighestClearedStage = Math.Max(s.HighestClearedStage, idx - 1);
+            s.RegionReach.Clear(); // GG-T2607: every region reads its frontier from what it cleared
             TravelRules.MakeCamp(s);
             return s.HighestClearedStage;
         }

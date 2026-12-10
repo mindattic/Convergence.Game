@@ -174,6 +174,7 @@ namespace Convergence.Meta
 
                 int index = c.CampaignStages().FindIndex(x => x.Id == battle.Stage.Id);
                 rep.FirstClear = s.ClearedStages.Add(battle.Stage.Id);
+                Progression.ClearStage(c, s, battle.Stage.Id); // GG-T2607: the entry below opens
                 if (rep.FirstClear && index >= 0) rep.TicketsEarned += SummonTickets.AfterFirstClear(c, s, battle.Stage.Id); // GG-T1422
                 rep.TicketsEarned += SummonTickets.AfterWin(s) + SummonTickets.DailyFirstWin(s, DateTime.UtcNow);
                 rep.PassXp = SeasonPass.AfterBattle(c, s, rep, DateTime.UtcNow); // GG-T1462
@@ -201,6 +202,7 @@ namespace Convergence.Meta
                 foreach (var id in s.Party) { var h = s.Hero(id); if (h != null) h.Hp = 0; }
                 int index = c.CampaignStages().FindIndex(x => x.Id == battle.Stage.Id);
                 rep.FirstClear = s.ClearedStages.Add(battle.Stage.Id);
+                Progression.ClearStage(c, s, battle.Stage.Id); // GG-T2607: the entry below opens
                 if (index > s.HighestClearedStage)
                 {
                     s.HighestClearedStage = index;

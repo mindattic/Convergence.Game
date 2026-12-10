@@ -277,10 +277,15 @@ namespace Convergence.App
             Ui.Select(settings);
         }
 
-        /// <summary>The stage Continue launches: the first uncleared campaign stage. Travel (§28, GG-T1786) has no fixed
-        /// battle order inside a region, so a stage mid-region is fought directly once it is unlocked.</summary>
-        internal static string NextStage(ContentDb c, SaveData s) =>
-            c.CampaignStages().FirstOrDefault(st => !s.ClearedStages.Contains(st.Id))?.Id;
+        /// <summary>The stage Continue launches (GG-T2607, §34.2): the first open stage entry not yet cleared, read from the
+        /// region entries in order; failing that, the first uncleared campaign stage.</summary>
+        internal static string NextStage(ContentDb c, SaveData s)
+        {
+            var stages = c.CampaignStages();
+            for (int i = 0; i < stages.Count; i++)
+                if (!s.ClearedStages.Contains(stages[i].Id) && Progression.IsStageUnlocked(c, s, i)) return stages[i].Id;
+            return stages.FirstOrDefault(st => !s.ClearedStages.Contains(st.Id))?.Id;
+        }
 
         /// <summary>GG-T1786: "On the road · N mana carried": the caravan has set out and has not made camp.</summary>
         internal static string TravelLine(SaveData s)

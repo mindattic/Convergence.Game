@@ -24,7 +24,7 @@ namespace Convergence.Meta
 
     public sealed class SaveData
     {
-        public const int CurrentVersion = 33;
+        public const int CurrentVersion = 34;
 
         public int Version = CurrentVersion;
         public string Name = "Lightbearer";
@@ -50,6 +50,15 @@ namespace Convergence.Meta
         /// <summary>Dialogue ids played to the end: story beats never replay; Talk dialogues marked Once don't either.</summary>
         public HashSet<string> SeenDialogues = new HashSet<string>();
         public string LastStage;
+        /// <summary>GG-T2607 (§34.2): story-beat entries (Dialogue, Crawl, Cutscene) seen, by <see cref="Progression.EntryKey"/>.
+        /// Ever-seen: a checkpoint reset never empties it (only New Game+ does).</summary>
+        public HashSet<string> SeenEntries = new HashSet<string>();
+        /// <summary>GG-T2607 (§34.4): what is open now, per region: region id → the <see cref="Progression.EntryKey"/> of the
+        /// furthest entry passed this run ("" = none; entries open through the one after it). A camp or settlement rest or a
+        /// wipe moves it back (<see cref="Progression.Relock"/>); what was ever cleared or seen is kept apart, in
+        /// <see cref="ClearedStages"/> and <see cref="SeenEntries"/>. A region with no value reads its frontier from what it ever
+        /// cleared. Save v34: an older save keeps its place (<see cref="SaveMigrations.PlaceOnEntries"/>).</summary>
+        public Dictionary<string, string> RegionReach = new Dictionary<string, string>();
 
         public List<HeroSave> Roster = new List<HeroSave>();
         public List<string> Party = new List<string>();
