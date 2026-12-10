@@ -97,7 +97,7 @@ namespace Convergence.App
         private int uiScale = 100, thumbMargin, lastUiScale = 100, lastThumbMargin;
         /// <summary>A faked notch / gesture bar in screen px (top, bottom), from <c>-safeArea</c> or the automation
         /// <c>safearea</c> endpoint (GG-T483); null = the device's own <see cref="Screen.safeArea"/>.</summary>
-        private Vector2? fakeInsets;
+        private Vector4? fakeInsets; // top, bottom, left, right (GG-T2836 added left/right)
         private bool fakeInsetsParsed;
         private float playClock;
 
@@ -377,23 +377,27 @@ namespace Convergence.App
                 if (!string.IsNullOrEmpty(ov))
                 {
                     var parts = ov.Split(',');
-                    if (parts.Length == 2 && float.TryParse(parts[0], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var t)
-                        && float.TryParse(parts[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var b))
-                        fakeInsets = new Vector2(Mathf.Max(0f, t), Mathf.Max(0f, b));
+                    // top,bottom or top,bottom,left,right (GG-T2836).
+                    var v = new float[4];
+                    bool ok = parts.Length == 2 || parts.Length == 4;
+                    for (int i = 0; ok && i < parts.Length; i++)
+                        ok = float.TryParse(parts[i], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out v[i]);
+                    if (ok) fakeInsets = new Vector4(Mathf.Max(0f, v[0]), Mathf.Max(0f, v[1]), Mathf.Max(0f, v[2]), Mathf.Max(0f, v[3]));
                 }
             }
-            if (fakeInsets is Vector2 f)
-                return new Rect(0, f.y, Screen.width, Mathf.Max(1f, Screen.height - f.x - f.y));
+            if (fakeInsets is Vector4 f)
+                return new Rect(f.z, f.y, Mathf.Max(1f, Screen.width - f.z - f.w), Mathf.Max(1f, Screen.height - f.x - f.y));
             return Screen.safeArea;
         }
 
         /// <summary>Fakes a notch of <paramref name="topPx"/> and a gesture bar of <paramref name="bottomPx"/> (window px), or
         /// goes back to the device's own safe area when both are negative (automation <c>safearea</c>, GG-T483). Applies on
         /// the next frame.</summary>
-        public void FakeSafeArea(float topPx, float bottomPx)
+        public void FakeSafeArea(float topPx, float bottomPx, float leftPx = 0f, float rightPx = 0f)
         {
             fakeInsetsParsed = true;
-            fakeInsets = topPx < 0f && bottomPx < 0f ? (Vector2?)null : new Vector2(Mathf.Max(0f, topPx), Mathf.Max(0f, bottomPx));
+            fakeInsets = topPx < 0f && bottomPx < 0f ? (Vector4?)null
+                : new Vector4(Mathf.Max(0f, topPx), Mathf.Max(0f, bottomPx), Mathf.Max(0f, leftPx), Mathf.Max(0f, rightPx));
         }
 
         /// <summary>Insets the screens where the safe area (notch / home bar) overlaps the stage (bible §26.5). Each screen's

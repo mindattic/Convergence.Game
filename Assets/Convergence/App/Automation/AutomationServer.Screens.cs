@@ -104,16 +104,16 @@ namespace Convergence.App.Automation
                     // ref= (top=90&bottom=48&ref=2400 is a 1080x2400 phone's, scaled to this window); clear=1 goes back to
                     // the device's own. Applies on the next frame; with no arguments, reports the insets in force.
                     if (q["clear"] == "1") app.FakeSafeArea(-1f, -1f);
-                    else if (q["top"] != null || q["bottom"] != null)
+                    else if (q["top"] != null || q["bottom"] != null || q["left"] != null || q["right"] != null)
                     {
                         float scale = q["ref"] != null ? Screen.height / Mathf.Max(1f, F(q["ref"], Screen.height)) : 1f;
-                        app.FakeSafeArea(F(q["top"]) * scale, F(q["bottom"]) * scale);
-                        return new { ok = true, applies = "next frame", topPx = F(q["top"]) * scale, bottomPx = F(q["bottom"]) * scale };
+                        app.FakeSafeArea(F(q["top"]) * scale, F(q["bottom"]) * scale, F(q["left"]) * scale, F(q["right"]) * scale); // left/right: GG-T2836
+                        return new { ok = true, applies = "next frame", topPx = F(q["top"]) * scale, bottomPx = F(q["bottom"]) * scale, leftPx = F(q["left"]) * scale, rightPx = F(q["right"]) * scale };
                     }
                     var screensBox = app.Stage.Q("screens")?.layout ?? default;
                     return new
                     {
-                        safeTop = GameApp.SafeTop, safeBottom = GameApp.SafeBottom, design = new[] { GameApp.StageWidth, GameApp.StageHeight },
+                        safeTop = GameApp.SafeTop, safeBottom = GameApp.SafeBottom, safeLeft = GameApp.SafeLeft, safeRight = GameApp.SafeRight, design = new[] { GameApp.StageWidth, GameApp.StageHeight },
                         screens = new[] { screensBox.y, screensBox.height }, device = Screen.safeArea.ToString(), screen = new[] { Screen.width, Screen.height },
                     };
                 }
@@ -166,7 +166,7 @@ namespace Convergence.App.Automation
             {
                 ok = Screen.width == w && Screen.height == h, relaid = GameApp.Relayouts > relayoutsBefore, relayouts = GameApp.Relayouts,
                 screen = new[] { Screen.width, Screen.height }, design = new[] { GameApp.StageWidth, GameApp.StageHeight },
-                safeTop = GameApp.SafeTop, safeBottom = GameApp.SafeBottom,
+                safeTop = GameApp.SafeTop, safeBottom = GameApp.SafeBottom, safeLeft = GameApp.SafeLeft, safeRight = GameApp.SafeRight,
                 framed = app.Document.rootVisualElement.Q("stage-frame")?.ClassListContains("hidden") == false,
                 current = app.Router.Current?.Id,
             });

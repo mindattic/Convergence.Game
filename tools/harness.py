@@ -10,6 +10,7 @@ Self-play harness: launches the development player with the automation endpoint 
     python tools/harness.py safeareas [RUN] [--nocapture] [--device DEVICE] [key=value ...]  # GG-T483: fake notch + gesture bar at 9:23 and 3:4 (--device: each device's own shape and safe area); title/camp/merchant/results/battle
     python tools/harness.py refold [RUN] [--device DEVICE]  # GG-T2028: one player at a Fold cover, hub, resize to the Fold main and back; each shape must re-lay out live
     python tools/harness.py a11y [RUN] [--nocapture] [key=value ...]  # GG-T495: settings/camp/merchant/results/battle, e.g. textsize=130
+    python tools/harness.py insets [RUN] [--nocapture] [SCREEN ...]  # GG-T2836: every screen, a battle and a Coach lesson with faked top/bottom and left/right insets (portrait, landscape); fails on any visible button overlapping an inset band; shoots a notch-inset set
     python tools/harness.py taptip [SCREEN ...]  # GG-T2766: per-screen icons/badges/gauges with no tap-tip
     python tools/harness.py variants [RUN] [--nocapture]  # GG-T532: new game -> the Warden's female/male picker -> male Warden at Camp -> Change look, recorded
     python tools/harness.py vendortiers [RUN] [--nocapture]  # GG-T538: fresh Merchant shelf, next-tier rows at the Forge and Alchemist, recorded
@@ -905,6 +906,52 @@ def taptip(run="taptip", screens=TAPTIP_SCREENS, battle=True):
     # GG-T2770: the gate. Any shown audited element with neither Ui.TapTip nor Ui.NoTip (a deliberate, reasoned
     # exception) fails the run.
     print("TAPTIP OK" if not total else f"TAPTIP FAIL: {total} untipped element(s)")
+    return report
+
+# GG-T2836: faked insets in window px at 1200 tall: a notch + gesture bar, and in landscape a side cutout both sides.
+INSET_SHAPES = (("portrait", 585, 1266, (90, 48, 0, 0)), ("landscape", 1266, 585, (24, 20, 60, 60)))
+
+
+def insets(run="insets", screens=TAPTIP_SCREENS, capture=True):
+    """GG-T2836: the inset guard. For each shape in INSET_SHAPES launches with -safeArea top,bottom,left,right, walks every
+    screen, a battle and a Coach lesson (tutorial-01) and asks the automation route insetaudit (Dev.InsetAudit) for each
+    shown Button whose worldBound overlaps an inset band. With capture, shoots Camp, the Merchant and a modal-bearing
+    screen per shape (the notch inset visible) as <shape>-<tag>. Exit 1 on any hit."""
+    report = {}
+    for label, w, h, ins in INSET_SHAPES:
+        launch(f"{run}/{label}", width=w, height=h, fresh=True, extra=("-safeArea", ",".join(str(v) for v in ins)))
+        _wait_screen("title"); time.sleep(0.8)
+        call("newgame", slot=0); time.sleep(1.2)
+        print(f"{label}: insets t/b/l/r = {call('safearea')}")
+        def audit(name, tag=None):
+            time.sleep(1.0)
+            if capture and tag:
+                shot(f"{label}-{tag}")
+            r = call("insetaudit")
+            report[f"{label}/{name}"] = r.get("hits") or []
+            print(f"{label}/{name}: {r.get('count')} hit(s)")
+            for g in report[f"{label}/{name}"][:30]:
+                print(f"  {g.get('Band')} +{g.get('Over', 0):.0f}: {g.get('Name') or '-'} {repr(g.get('Text') or '')} [{g.get('Path')}]")
+        for sc in screens:
+            call("goto", screen=sc); time.sleep(0.6)
+            audit(sc, {"hub": "hub", "shop": "merchant", "party": "commit"}.get(sc))
+            call("back")
+        call("battle")
+        if _wait_screen("battle", 8):
+            time.sleep(2.5)
+            audit("battle", "battle")
+        try:  # a Coach lesson: the tooltip clamp and caption/popup re-pad
+            call("launch", stage="tutorial-01")
+            for i in range(4):
+                time.sleep(2.0)
+                if call("coach").get("active") is False:
+                    continue
+                audit(f"coach{i}", f"coach{i}")
+        except Exception as e:
+            print(f"{label}: coach lesson not walked ({e})")
+    total = sum(len(v) for v in report.values())
+    print("total:", total, json.dumps({k: len(v) for k, v in report.items() if v}))
+    print("INSETS OK" if not total else f"INSETS FAIL: {total} button(s) in an inset band")
     return report
 
 
@@ -4494,6 +4541,14 @@ def _dispatch(cmd):
         # taptip [SCREEN ...]  (GG-T2766): list the elements each screen shows with no tap-tip
         # GG-T2770: exits 1 while any gap remains (Ui.NoTip marks the deliberate exceptions)
         rep = taptip(screens=tuple(sys.argv[2:]) or TAPTIP_SCREENS)
+        sys.exit(1 if any(rep.values()) else 0)
+    elif cmd == "insets":
+        # insets [RUN] [--nocapture] [SCREEN ...]  (GG-T2836): exits 1 while any button sits in an inset band
+        rest = [a for a in sys.argv[2:] if a != "--nocapture"]
+        known = set(TAPTIP_SCREENS)
+        scr = tuple(a for a in rest if a in known)
+        names = [a for a in rest if a not in known]
+        rep = insets(names[0] if names else "insets", screens=scr or TAPTIP_SCREENS, capture="--nocapture" not in sys.argv)
         sys.exit(1 if any(rep.values()) else 0)
     elif cmd == "a11y":
         # a11y [RUN] [--nocapture] [key=value ...]  (GG-T495, e.g. textsize=130 reducemotion=1 colorblind=1)

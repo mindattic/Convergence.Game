@@ -69,6 +69,11 @@ namespace Convergence.App.Automation
                     var gaps = Dev.TapTipAudit.Scan(app.Stage);
                     return new { screen = app.Router.Current?.Id, count = gaps.Count, gaps };
                 }
+                case "insetaudit": // GG-T2836: visible buttons whose worldBound overlaps a safe-area inset band
+                {
+                    var hits = Dev.InsetAudit.Scan(app.Stage);
+                    return new { screen = app.Router.Current?.Id, insets = new[] { GameApp.SafeTop, GameApp.SafeBottom, GameApp.SafeLeft, GameApp.SafeRight }, count = hits.Count, hits };
+                }
                 case "textinfo":
                 {
                     // GG-T305 diagnostics: how each text element containing `text` is laid out and fitted.
