@@ -17,6 +17,11 @@ namespace Convergence.Meta
         /// <see cref="RegionId"/>'s road; a tap opens that road at it. GG-T2888: a prologue line names its next prologue
         /// stop (a <see cref="RoadDot.Prologue"/> dot id) on greenvalley's road. Null for a quest line.</summary>
         public string RoadKey;
+        /// <summary>GG-T2890: what a tap on a line with no place to show says instead (where and how to do it); null uses
+        /// <see cref="DefaultHint"/>.</summary>
+        public string Hint;
+
+        public const string DefaultHint = "Your next step. Look for it on this screen.";
     }
 
     /// <summary>
@@ -79,9 +84,9 @@ namespace Convergence.Meta
                 case OnboardingStep.HubIntro:
                 case OnboardingStep.Done:
                     return null;
-                case OnboardingStep.Shop: return new Objective { Text = "Buy a Healing Potion" };
-                case OnboardingStep.Equip: return new Objective { Text = "Equip the Healing Potion" };
-                case OnboardingStep.Withdraw: return new Objective { Text = "Cross the Tithe Bridge" };
+                case OnboardingStep.Shop: return new Objective { Text = "Buy a Healing Potion", Hint = "Open the hamlet's shop and buy one Healing Potion." };
+                case OnboardingStep.Equip: return new Objective { Text = "Equip the Healing Potion", Hint = "Open a hero and put the Healing Potion in an item slot." };
+                case OnboardingStep.Withdraw: return new Objective { Text = "Cross the Tithe Bridge", Hint = "Leave the hamlet and take the road to the Tithe Bridge." };
                 case OnboardingStep.FirstFight:
                 case OnboardingStep.Road:
                 case OnboardingStep.Bridge:
@@ -89,7 +94,7 @@ namespace Convergence.Meta
                 case OnboardingStep.Rematch:
                 case OnboardingStep.Stone:
                     return OnRoad(c, s, step);
-                default: return new Objective { Text = "Reach the hamlet" }; // Wake, Crawl, Hamlet
+                default: return new Objective { Text = "Reach the hamlet", Hint = "Keep going: the hamlet of Tithe is the next stop." }; // Wake, Crawl, Hamlet
             }
         }
 
