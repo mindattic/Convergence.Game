@@ -393,6 +393,14 @@ namespace Convergence.Meta
             // HighestClearedStage/ClearedStages (below, after Notes.Clear).
             bool beforeEntries = s.Version < 34;
             if (s.Version < 34) s.Version = 34;
+            // GG-T2616 (§34.3): Camp Kits. An older save starts with CampKits.MigratedStart.
+            s.CampKitsEarned ??= new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            if (s.Version < 35)
+            {
+                s.CampKitCount = CampKits.MigratedStart;
+                s.Version = 35;
+            }
+            s.CampKitCount = Math.Max(0, Math.Min(CampKits.Cap, s.CampKitCount));
             s.SeenEntries ??= new HashSet<string>();
             s.RegionReach ??= new Dictionary<string, string>();
             s.Pass ??= new PassSave();

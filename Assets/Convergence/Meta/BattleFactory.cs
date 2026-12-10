@@ -191,6 +191,7 @@ namespace Convergence.Meta
                     if (index + 1 < list.Count) rep.UnlockedStage = list[index + 1].Name;
                 }
                 rep.QuestProgress = Quests.RecordBattle(c, s, battle);
+                rep.CampKitsEarned = CampKits.AfterVictory(c, s, battle.Stage.Id, rep.FirstClear); // GG-T2616 (§34.3)
                 var milestone = Milestones.Pay(c, s, rep, battle.Stage.Id); // a theme's first full clear teaches (GG-T301)
                 ManaOrbs.AfterVictory(c, s, rep, battle.Stage.Id, milestone); // GG-T1811: milestone Shards, Halcyon find Dust
                 rep.TameOffers.AddRange(Domestication.Offers(c, s, battle)); // a fully bonded tamed monster asks to join (GG-T303)
@@ -223,8 +224,14 @@ namespace Convergence.Meta
             {
                 // FFIV-style partial loss (owner direction 2026-10-11): a voluntary retreat keeps a
                 // fraction of this fight's uncommitted gold/loot plus hard-won XP — better than a wipe,
-                // but not free. Still resets to full HP like a Defeat (you fall back and recover).
-                foreach (var id in s.Party) { var h = s.Hero(id); if (h != null) h.Hp = 0; }
+                // but not free. GG-T2616 (§34.3.4): wounds stay, with a floor of CampKits.RetreatFloor of max HP, so the
+                // party can always go on without a Camp Kit.
+                foreach (var u in battle.Units.Where(u => u.IsHero && !u.IsVisitor))
+                {
+                    var h = s.Hero(u.Def.Id);
+                    if (h != null) h.Hp = u.Alive ? (u.Hp >= u.MaxHp ? 0 : u.Hp) : 1;
+                }
+                CampKits.ApplyRetreatFloor(c, s);
                 int keepCoins = (int)Math.Floor(r.Coins * BattleConfig.RetreatKeepFraction);
                 rep.Gold = keepCoins;
                 s.Gold += keepCoins;

@@ -6877,6 +6877,7 @@ The Tithing and the Somnolith are part of the world, not the whole of it (AMENDM
 4. **Never a soft lock:** the free camp at region start; a party wipe returns to the last camp, healed (§34.4); a retreat keeps the **25% HP floor**; replays can drop kits.
 5. **Resting again at a Camping entry already placed is free;** only placing a new camp spends a kit. Settlements are always free to rest in.
 6. Choosing when to camp is a decision: the next entry may be a settlement, and a kit spent just before it is wasted.
+7. **Numbers (GG-T2616, owner rules 2026-12-09, recorded by the build):** with 10 stages a region (GG-T2728) the milestone kit comes on the first clear of the 5th and 10th stage (2 a region, plus the free kit on entering it, paid with the region's first win). **Replay drop chance 12.5%** (about one kit per eight replays: rare enough that grinding for kits is slow, common enough that a stuck party finds one). **A save from before v35 starts with 1 kit,** so a returning player can camp once at once without a free hand-out of the cap. Making camp heals HP only: true wounds and Well Rested stay settlement-only. A retreat keeps wounds with a **25% max-HP floor**; a wipe falls back to camp at full HP at no kit cost. Code: `Meta/CampSupplies.cs` (`CampKits`).
 
 ### 34.4 Camps are checkpoints
 1. Placing a camp adds a **Camping entry** to the list where the party stopped. It is a bonfire: a save point the player chooses.

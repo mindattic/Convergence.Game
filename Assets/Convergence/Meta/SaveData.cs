@@ -24,7 +24,7 @@ namespace Convergence.Meta
 
     public sealed class SaveData
     {
-        public const int CurrentVersion = 34;
+        public const int CurrentVersion = 35;
 
         public int Version = CurrentVersion;
         public string Name = "Lightbearer";
@@ -169,6 +169,14 @@ namespace Convergence.Meta
         /// <summary>GG-T1778: the overworld (<see cref="WorldSave"/>, BIBLE §28.13). Save v26: an older save starts camped at
         /// its furthest cleared stage's node.</summary>
         public WorldSave World = new WorldSave();
+        /// <summary>GG-T2616 (§34.3): Camp Kits held, 0..<see cref="CampKits.Cap"/>. Placing a new camp spends one
+        /// (<see cref="CampKits.MakeCamp"/>). Save v35: an older save starts with <see cref="CampKits.MigratedStart"/>.</summary>
+        public int CampKitCount;
+        /// <summary>GG-T2616: Camp Kit earns already paid, by key ("region:&lt;id&gt;", "milestone:&lt;stage&gt;"), so a
+        /// replay or a checkpoint reset never pays one twice.</summary>
+        public HashSet<string> CampKitsEarned = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        /// <summary>GG-T2616: replay drop rolls made so far: seeds each roll, so a save replays its drops identically.</summary>
+        public int CampKitRolls;
         /// <summary>GG-T1462: the season pass (<see cref="SeasonPass"/>). Save v32: an older save starts with no pass XP.</summary>
         public PassSave Pass = new PassSave();
         // Settings no longer live in a save slot (GG-T99): they belong to the player profile's settings.json
