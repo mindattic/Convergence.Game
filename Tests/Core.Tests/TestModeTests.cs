@@ -148,5 +148,151 @@ namespace Convergence.Tests
             Assert.That(lines.Last().PartyLevelAfter, Is.GreaterThan(lines.First().PartyLevel), "the party levels over the run");
             Assert.That(lines.Last().EnemyMax, Is.GreaterThan(lines.First().EnemyMax), "enemy level climbs with it");
         }
+
+        // ── GG-T2849: TestLoop.Walk, the bot's road walk to the next stage's major ──
+        // s1 (cleared), s2 (the walk's target), s3: the chain leaving s1 holds a set piece and opens on a campable dot.
+        private static string _walkRegion;
+
+        private static string WalkRegion()
+        {
+            if (_walkRegion != null) return _walkRegion;
+            for (int i = 0; i < 1000; i++)
+            {
+                var dots = RegionRoad.Dots("tw" + i, "Stage:s1");
+                if (dots.Count > 1 && dots[0].CanCamp && dots.Any(d => d.Kind == RoadDotKind.SetPiece)) return _walkRegion = "tw" + i;
+            }
+            Assert.Fail("no region id gives a campable first dot and a set piece after s1");
+            return null;
+        }
+
+        /// <summary>Mini content with one region of three stages and a road library of a single set piece (a Guardian; no
+        /// encounter kinds, so only the set piece fights).</summary>
+        private static ContentDb WalkDb()
+        {
+            var db = Mini();
+            var t = new ThemeDef { Id = WalkRegion(), Name = "TW" };
+            foreach (var id in new[] { "s1", "s2", "s3" })
+            {
+                t.Entries.Add(new EntryDef { Kind = EntryKind.Stage, Id = id });
+                db.Stages[id] = new StageDef { Id = id, Theme = WalkRegion() };
+            }
+            db.Campaign.Themes.Add(t);
+            var guardian = new StageDef();
+            var w = new WaveDef();
+            w.Enemies.Add(new SpawnDef { Class = "wolf", Level = 1 });
+            guardian.Waves.Add(w);
+            db.Battles.Add(new Convergence.Core.World.LibraryBattle
+            {
+                Id = "tw-guardian", Kind = Convergence.Core.World.BattleKind.Guardian, Region = WalkRegion(), Tier = 1, Stage = guardian,
+            });
+            return db;
+        }
+
+        /// <summary>A one-knight party standing on s1's major, s1 cleared and its road checkpoint there.</summary>
+        private static SaveData WalkSave(ContentDb c)
+        {
+            var s = new SaveData { Gold = 50 };
+            s.Roster.Add(new HeroSave { ClassId = "knight", TotalXp = 300 });
+            s.Party.Add("knight");
+            s.ClearedStages.Add("s1");
+            Progression.ClearStage(c, s, "s1");
+            var st = RegionRoad.State(s, WalkRegion());
+            st.At = "Stage:s1";
+            st.Checkpoint = "Stage:s1";
+            return s;
+        }
+
+        [Test]
+        public void Walk_gets_past_a_won_set_piece_to_the_next_major()
+        {
+            var c = WalkDb(); var s = WalkSave(c);
+            Assert.That(TestLoop.NextStage(c, s), Is.EqualTo("s2"));
+            Assert.That(TestLoop.Walks(c, s, "s2", 0), Is.True);
+            var piece = RegionRoad.Build(c, s, WalkRegion()).Chains[0].Dots.First(d => d.Kind == RoadDotKind.SetPiece);
+            int fought = 0;
+
+            var walk = TestLoop.Walk(c, s, "s2", b => { fought++; Assert.That(b.SetPiece, Is.True); return new BattleReport { Victory = true }; });
+
+            TestContext.Out.WriteLine(walk.ToString());
+            Assert.That(walk.Arrived, Is.True, walk.ToString());
+            Assert.That(walk.Lost, Is.False);
+            Assert.That(walk.RegionId, Is.EqualTo(WalkRegion()));
+            Assert.That(walk.Fights, Is.EqualTo(fought).And.GreaterThanOrEqualTo(1));
+            Assert.That(walk.Steps, Is.GreaterThan(1));
+            var st = RegionRoad.State(s, WalkRegion());
+            Assert.That(st.Won, Does.Contain(piece.Id), "the set piece is won on the road");
+            Assert.That(st.At, Is.EqualTo("Stage:s2"), "the party stands on the next major");
+            Assert.That(c.Stages.Keys.Any(k => k.StartsWith(RoadBattles.StagePrefix)), Is.False, "the road fight's stage is unregistered");
+        }
+
+        [Test]
+        public void Walk_camps_on_a_dot_with_a_Camp_Kit_when_a_hero_is_under_half_HP()
+        {
+            var c = WalkDb(); var s = WalkSave(c);
+            s.CampKitCount = 1;
+            s.Roster[0].Hp = 1; // 0 is full in the save: 1 HP is well under half
+            Assert.That(CampRoutine.NeedsCamp(c, s), Is.True);
+            var first = RegionRoad.Build(c, s, WalkRegion()).Chains[0].Dots[0];
+
+            var walk = TestLoop.Walk(c, s, "s2", b => new BattleReport { Victory = true });
+
+            TestContext.Out.WriteLine(walk.ToString());
+            Assert.That(walk.Arrived, Is.True, walk.ToString());
+            Assert.That(walk.Log.Any(l => l.StartsWith($"[Road] camp at {first.Id}")), Is.True, "it camps on the first campable dot");
+            Assert.That(CampKits.Count(s), Is.EqualTo(0), "the Camp Kit is spent");
+            Assert.That(s.Roster[0].Hp, Is.EqualTo(0), "fully healed");
+            Assert.That(CampRoutine.NeedsCamp(c, s), Is.False);
+            var st = RegionRoad.State(s, WalkRegion());
+            Assert.That(st.Camp, Is.EqualTo(first.Id));
+            Assert.That(walk.Log.Count(l => l.StartsWith("[Road] camp at")), Is.EqualTo(1), "one camp is enough");
+        }
+
+        [Test]
+        public void Walk_does_not_camp_without_a_Camp_Kit()
+        {
+            var c = WalkDb(); var s = WalkSave(c);
+            s.CampKitCount = 0;
+            s.Roster[0].Hp = 1;
+
+            var walk = TestLoop.Walk(c, s, "s2", b => new BattleReport { Victory = true });
+
+            Assert.That(walk.Arrived, Is.True, walk.ToString());
+            Assert.That(walk.Log.Any(l => l.StartsWith("[Road] camp at")), Is.False);
+            Assert.That(s.Roster[0].Hp, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void Walk_never_stalls_when_a_set_piece_keeps_winning_and_the_loop_steps_back_to_farm()
+        {
+            var c = WalkDb(); var s = WalkSave(c);
+            int losses = 0;
+            bool wiped = false;
+            for (int i = 0; i < TestLoop.LossesBeforeStepBack; i++)
+            {
+                string pick = TestLoop.PickStage(c, s, losses);
+                Assert.That(pick, Is.EqualTo("s2"), $"walk {i}: still the next stage");
+                Assert.That(TestLoop.Walks(c, s, pick, losses), Is.True);
+                var walk = TestLoop.Walk(c, s, pick, b => new BattleReport(), maxSteps: 50, rightAfterWipe: wiped);
+                TestContext.Out.WriteLine(walk.ToString());
+                Assert.That(walk.Arrived, Is.False, walk.ToString());
+                Assert.That(walk.Lost, Is.True);
+                Assert.That(walk.Wiped, Is.True, "a defeat wipes the party");
+                Assert.That(walk.Fights, Is.EqualTo(1));
+                Assert.That(walk.Steps, Is.LessThanOrEqualTo(50));
+                Assert.That(RegionRoad.State(s, WalkRegion()).At, Is.EqualTo("Stage:s1"), "back on the checkpoint");
+                wiped = walk.Wiped;
+                losses++;
+            }
+
+            string farm = TestLoop.PickStage(c, s, losses);
+            Assert.That(farm, Is.EqualTo("s1"), "after LossesBeforeStepBack losses the loop replays a cleared stage");
+            Assert.That(TestLoop.Walks(c, s, farm, losses), Is.False, "a farm pick launches from the list, no walk");
+
+            // A bounded walk stops at its step cap instead of running on.
+            var capped = TestLoop.Walk(c, s, "s2", b => new BattleReport { Victory = true }, maxSteps: 1);
+            Assert.That(capped.Arrived, Is.False);
+            Assert.That(capped.Steps, Is.EqualTo(1));
+            Assert.That(capped.Log.Last(), Does.Contain("gave up after 1 steps"));
+        }
     }
 }
