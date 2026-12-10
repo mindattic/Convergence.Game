@@ -104,7 +104,10 @@
         { "Kind": "Crawl", "Id": "region/greenvalley" },
         { "Kind": "Dialogue", "Id": "greenvalley_party_talk" },
         { "Kind": "Stage", "Id": "greenvalley-01" },
+        { "Kind": "Dialogue", "Id": "greenvalley_smith" },
         { "Kind": "Stage", "Id": "greenvalley-02" },
+        { "Kind": "Dialogue", "Id": "greenvalley_after_first" },
+        { "Kind": "Dialogue", "Id": "desert_alchemist" },
         { "Kind": "Dialogue", "Id": "boss_intro_greenvalley" },
         { "Kind": "Stage", "Id": "greenvalley-03" },
         { "Kind": "Crawl", "Id": "ch01" }
@@ -124,8 +127,10 @@
         { "Kind": "Dialogue", "Id": "lanternroad_party_talk" },
         { "Kind": "Stage", "Id": "lanternroad-01" },
         { "Kind": "Stage", "Id": "lanternroad-02" },
+        { "Kind": "Dialogue", "Id": "lanternroad_summon_circle" },
         { "Kind": "Dialogue", "Id": "boss_intro_lanternroad" },
-        { "Kind": "Stage", "Id": "lanternroad-03" }
+        { "Kind": "Stage", "Id": "lanternroad-03" },
+        { "Kind": "Dialogue", "Id": "lanternroad_bounties" }
       ]
     },
     {
@@ -142,7 +147,9 @@
         { "Kind": "Dialogue", "Id": "desert_recruit_support" },
         { "Kind": "Dialogue", "Id": "desert_party_talk" },
         { "Kind": "Stage", "Id": "desert-01" },
+        { "Kind": "Dialogue", "Id": "desert_crucible" },
         { "Kind": "Stage", "Id": "desert-02" },
+        { "Kind": "Dialogue", "Id": "desert_aetherist" },
         { "Kind": "Dialogue", "Id": "boss_intro_desert" },
         { "Kind": "Stage", "Id": "desert-03" },
         { "Kind": "Crawl", "Id": "ch02" }
@@ -161,7 +168,9 @@
         { "Kind": "Crawl", "Id": "region/swamp" },
         { "Kind": "Dialogue", "Id": "swamp_party_talk" },
         { "Kind": "Stage", "Id": "swamp-01" },
+        { "Kind": "Dialogue", "Id": "swamp_enchantress" },
         { "Kind": "Stage", "Id": "swamp-02" },
+        { "Kind": "Dialogue", "Id": "swamp_caravan" },
         { "Kind": "Dialogue", "Id": "boss_intro_swamp" },
         { "Kind": "Stage", "Id": "swamp-03" },
         { "Kind": "Crawl", "Id": "ch03" }
