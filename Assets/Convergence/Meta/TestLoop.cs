@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Convergence.Core.Battle;
+using Convergence.Core.Bot;
 using Convergence.Core.Content;
 
 namespace Convergence.Meta
@@ -101,6 +102,134 @@ namespace Convergence.Meta
             return c?.Campaign?.Themes.LastOrDefault(r => r != null && r.Entries.Count > 0 && Progression.IsRegionOpen(c, s, r));
         }
 
+        /// <summary>GG-T2848: whether the loop walks the road to <paramref name="stageId"/> (<see cref="Walk"/>) before launching
+        /// it. A farm pick (<see cref="PickStage"/> while stuck: a block of <see cref="LossesBeforeStepBack"/> losses and a
+        /// stage other than <see cref="NextStage"/>) replays from the list and skips the walk; a lost road fight
+        /// (<see cref="RoadWalk.Lost"/>) counts as one of those losses.</summary>
+        public static bool Walks(ContentDb c, SaveData s, string stageId, int consecutiveLosses)
+        {
+            int block = Math.Max(0, consecutiveLosses) / LossesBeforeStepBack;
+            return block == 0 || string.Equals(stageId, NextStage(c, s), StringComparison.OrdinalIgnoreCase);
+        }
+
+        /// <summary>GG-T2848: walks the party along <see cref="TravelRegion"/>'s <see cref="RegionRoad"/> toward the Battle
+        /// major whose entry is <paramref name="stageId"/>, one <see cref="RegionRoad.CanMove"/>-legal step at a time, each
+        /// arrival in the App's order (RegionTravelScreen's ArriveAt and After): note the first visit, <see cref="RegionRoad.Move"/>,
+        /// <see cref="RoadStops.Reach"/>, then <see cref="RoadBattles.SetPiece"/> (unwon) or <see cref="RoadBattles.Encounter"/>,
+        /// <paramref name="fight"/> it, and settle it: a win <see cref="RoadBattles.Won"/>, a retreat, escape or withdrawal
+        /// <see cref="RoadBattles.Retreat"/>, a wipe Retreat plus <see cref="Checkpoints.Wipe"/> (the next arrival, in the next
+        /// call, passes <paramref name="rightAfterWipe"/> from <see cref="RoadWalk.Wiped"/>). Before each forward step a party
+        /// with a hero below <see cref="CampRoutine.CampBelowFraction"/> of max HP, a Camp Kit and a campable dot underfoot
+        /// makes camp there (<see cref="Checkpoints.MakeCampOnDot"/>) and sets out again. Stops on arrival, a blocked step,
+        /// any fight not won, or <paramref name="maxSteps"/> steps, so it never stalls. A stage not on the road arrives at once.
+        /// The default fight is the headless bot (<see cref="BotRunner.Play"/> with a <see cref="HeroBot"/>, committed by
+        /// <see cref="BattleFactory.Commit"/>).</summary>
+        public static RoadWalk Walk(ContentDb c, SaveData s, string stageId, Func<RoadBattle, BattleReport> fight = null, int maxSteps = 200,
+            int seed = 1, bool rightAfterWipe = false)
+        {
+            var walk = new RoadWalk { StageId = stageId };
+            var region = TravelRegion(c, s);
+            if (c == null || s == null || region == null || string.IsNullOrEmpty(stageId))
+            {
+                walk.Arrived = true;
+                walk.Log.Add("[Road] no road to walk");
+                return walk;
+            }
+            string rid = region.Id;
+            var target = RegionRoad.Build(c, s, rid).Majors.FirstOrDefault(m =>
+                m.Kind == RoadNodeKind.Battle && string.Equals(m.Entry?.Id, stageId, StringComparison.OrdinalIgnoreCase));
+            if (target == null)
+            {
+                walk.Arrived = true;
+                walk.Log.Add($"[Road] {stageId} is not on {rid}'s road: launched from the list");
+                return walk;
+            }
+            walk.RegionId = rid;
+            int fightSeed = seed;
+            fight ??= b =>
+            {
+                int n = fightSeed++;
+                var st = BotRunner.Play(c, BattleFactory.Build(c, s, b.Stage.Id, n), new HeroBot(n), 900);
+                return BattleFactory.Commit(c, s, st);
+            };
+
+            while (true)
+            {
+                var road = RegionRoad.Build(c, s, rid);
+                var st = RegionRoad.State(s, rid);
+                string from = road.PositionIndex(st.At) == -2 ? "" : st.At ?? "";
+                int f = road.PositionIndex(from), t = road.PositionIndex(target.Key);
+                if (t < 0) { walk.Log.Add($"[Road] {target.Key} has no place on the road"); return walk; }
+                if (f == t)
+                {
+                    walk.Arrived = true;
+                    walk.Log.Add($"[Road] arrived at {target.Key} in {walk.Steps} step(s)");
+                    return walk;
+                }
+                if (walk.Steps >= maxSteps) { walk.Log.Add($"[Road] gave up after {maxSteps} steps"); return walk; }
+                int dir = t > f ? 1 : -1;
+
+                // Camp before stepping on, when the party needs it and the dot underfoot allows it.
+                if (dir > 0 && road.Dot(from) is RoadDot here && here.CanCamp && CampKits.Count(s) > 0 && CampRoutine.NeedsCamp(c, s))
+                {
+                    var camped = Checkpoints.MakeCampOnDot(c, s, rid, here.Id);
+                    walk.Log.Add($"[Road] camp at {here.Id}: {camped.Message}");
+                    if (camped.Ok) TravelRules.SetOut(s);
+                }
+
+                int i = f + dir;
+                string next = i < 0 ? "" : road.Positions()[i];
+                if (!road.CanMove(from, next, id => st.Won.Contains(id),
+                        key => road.Major(key) is RoadMajor m && Progression.IsPassed(c, s, region, Checkpoints.Anchor(region, m.Entry))))
+                {
+                    walk.Log.Add($"[Road] the road is closed from {(from.Length == 0 ? "the start" : from)} to {next}");
+                    return walk;
+                }
+
+                // One arrival, as RegionTravelScreen.ArriveAt.
+                var d = road.Dot(next);
+                bool firstVisit = d != null && !st.Visited.Contains(d.Id);
+                var moved = RegionRoad.Move(c, s, rid, next);
+                if (!moved.Ok) { walk.Log.Add($"[Road] {moved.Message ?? "the road is closed"} at {next}"); return walk; }
+                walk.Steps++;
+                if (!string.IsNullOrEmpty(moved.Message)) walk.Log.Add($"[Road] {next}: {moved.Message}");
+                if (d == null) continue;
+                var pay = RoadStops.Reach(c, s, rid, d.Id);
+                if (pay != null && !pay.IsEmpty) walk.Log.Add($"[Road] {d.Id} {d.Kind}: +{pay.Gold} gold, {pay.Items.Count} item(s), +{pay.XpEach} XP each");
+                bool afterWipe = rightAfterWipe;
+                rightAfterWipe = false;
+                var battle = d.Kind == RoadDotKind.SetPiece
+                    ? (st.Won.Contains(d.Id) ? null : RoadBattles.SetPiece(c, s, rid, d.Id))
+                    : RoadBattles.Encounter(c, s, rid, d.Id, firstVisit, afterWipe);
+                if (battle == null) continue;
+
+                // The fight and its settlement, as RegionTravelScreen.After.
+                var report = fight(battle) ?? new BattleReport();
+                walk.Fights++;
+                string kind = battle.SetPiece ? "set piece" : "encounter";
+                if (report.Victory)
+                {
+                    var mats = RoadBattles.Won(c, s, battle);
+                    walk.Log.Add($"[Road] {kind} at {d.Id}: VICTORY, {mats.Sum(m => m.Count)} material(s)");
+                    continue;
+                }
+                walk.Lost = true;
+                if (report.Retreated || report.Escaped || report.Withdrawn)
+                {
+                    RoadBattles.Retreat(c, s, battle);
+                    walk.Log.Add($"[Road] {kind} at {d.Id}: retreated");
+                }
+                else
+                {
+                    RoadBattles.Retreat(c, s, battle); // unregisters the stage
+                    Checkpoints.Wipe(c, s, rid);
+                    walk.Wiped = true;
+                    walk.Log.Add($"[Road] {kind} at {d.Id}: DEFEAT, back to the checkpoint");
+                }
+                return walk;
+            }
+        }
+
         /// <summary>The level range the stage's enemies will spawn at for this save — the same
         /// max(authored, recommended) + NG+ rule BattleRunner.Setup applies.</summary>
         public static (int min, int max) EnemyLevels(ContentDb c, SaveData s, string stageId)
@@ -123,6 +252,25 @@ namespace Convergence.Meta
         /// <summary>Crafting materials in a battle's loot.</summary>
         public static Dictionary<string, int> Materials(ContentDb c, BattleReport r) =>
             r.Items.Where(kv => c.TryItem(kv.Key)?.Type == ItemType.CraftingMaterial).ToDictionary(kv => kv.Key, kv => kv.Value);
+    }
+
+    /// <summary>GG-T2848: how <see cref="TestLoop.Walk"/> went.</summary>
+    public sealed class RoadWalk
+    {
+        public string StageId;
+        public string RegionId;
+        /// <summary>The party stands on the stage's major (or the stage isn't on the road): launch it.</summary>
+        public bool Arrived;
+        /// <summary>A road fight was not won (a retreat, escape, withdrawal or wipe): the walk stopped there, and it counts as
+        /// a loss toward <see cref="TestLoop.LossesBeforeStepBack"/>.</summary>
+        public bool Lost;
+        /// <summary>The lost fight wiped the party back to the checkpoint: pass it as the next walk's rightAfterWipe.</summary>
+        public bool Wiped;
+        public int Steps;
+        public int Fights;
+        public List<string> Log = new List<string>();
+
+        public override string ToString() => string.Join("\n", Log);
     }
 
     /// <summary>One cycle's facts, gathered as the loop passes each step, rendered as one log line.</summary>

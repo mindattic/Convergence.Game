@@ -220,7 +220,8 @@ namespace Convergence.Meta
         /// settlement, Well Rested). On the road, walking the travelled region's list (<see cref="TestLoop.TravelRegion"/>):
         /// a settlement where the party stands or next on the list is a free rest that also heals true wounds
         /// (<see cref="Checkpoints.Arrive"/> / <see cref="Checkpoints.Rest"/>); a camp already placed where it stands is a free
-        /// rest; only then is a Camp Kit spent (<see cref="Checkpoints.MakeCamp"/>), and only when the party needs it (a hero
+        /// rest; only then is a Camp Kit spent (<see cref="Checkpoints.MakeCamp"/>; standing on a road dot of that region,
+        /// <see cref="Checkpoints.MakeCampOnDot"/> there instead, GG-T2848), and only when the party needs it (a hero
         /// below <see cref="CampBelowFraction"/> of max HP). Otherwise the party fights on wounded.</summary>
         public static Result RestStep(ContentDb c, SaveData s)
         {
@@ -240,6 +241,16 @@ namespace Convergence.Meta
                     var r = Progression.IsSeen(s, e) ? Checkpoints.Rest(c, s, region.Id, e) : Checkpoints.Arrive(c, s, region.Id, i);
                     if (r.Ok) return Result.Success("Rested at a settlement: the party is fully rested and Well Rested");
                 }
+                // GG-T2848: standing on a road dot, camp on that dot (free where a camp, checkpoint or camp entry already is).
+                var road = RegionRoad.Build(c, s, region.Id);
+                var st = RegionRoad.State(s, region.Id);
+                if (road.Dot(st.At ?? "") is RoadDot dot)
+                {
+                    bool free = string.Equals(st.Camp ?? "", dot.Id, System.StringComparison.OrdinalIgnoreCase)
+                        || string.Equals(st.Checkpoint ?? "", dot.Id, System.StringComparison.OrdinalIgnoreCase) || dot.HasCamp;
+                    if (free || (dot.CanCamp && CampKits.Count(s) > 0 && NeedsCamp(c, s))) return Checkpoints.MakeCampOnDot(c, s, region.Id, dot.Id);
+                    return Result.Fail("The party fights on");
+                }
                 string after = standing < 0 ? "" : Progression.EntryKey(region.Entries[standing]);
                 if (Checkpoints.HasCamp(s, region.Id, after)) return Checkpoints.MakeCamp(c, s, region.Id, standing);
             }
@@ -248,7 +259,7 @@ namespace Convergence.Meta
         }
 
         /// <summary>GG-T2619: some party hero is below <see cref="CampBelowFraction"/> of max HP (0 in the save is full).</summary>
-        private static bool NeedsCamp(ContentDb c, SaveData s) => s.Party.Select(s.Hero).Any(h =>
+        public static bool NeedsCamp(ContentDb c, SaveData s) => s.Party.Select(s.Hero).Any(h =>
             h != null && h.Hp > 0 && h.Hp < Progression.Preview(c, h).MaxHp * CampBelowFraction);
 
         /// <summary>Copies of each counter consumable the routine keeps for the next stage (GG-T371).</summary>
