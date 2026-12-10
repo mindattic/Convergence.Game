@@ -17,6 +17,56 @@ namespace Convergence.Core.Content
             ValidateCrawl(db, db.Campaign.SliceEnding, "campaign SliceEnding", true, p); // GG-T2344
             ValidateEndings(db, p);
             ValidateChapters(db, p);
+            ValidateEntries(db, p);
+        }
+
+        /// <summary>GG-T2606 (§34.2): every region list entry has an id that resolves for its kind, no entry is listed twice
+        /// in the campaign, and every campaign stage has exactly <see cref="ThemeDef.StageWaves"/> waves. An unknown stage id
+        /// and a stage in two regions are StageValidator's to report (it walks <see cref="ThemeDef.Stages"/>).</summary>
+        internal static void ValidateEntries(ContentDb db, List<string> p)
+        {
+            var seen = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var t in db.Campaign.Themes)
+            {
+                if (t == null) continue;
+                for (int i = 0; i < t.Entries.Count; i++)
+                {
+                    var e = t.Entries[i];
+                    string w = $"theme {t.Id} entry {i + 1}";
+                    if (e == null) { p.Add($"{w}: null entry"); continue; }
+                    if (e.Kind == EntryKind.Stage && e.Id == null) continue; // StageValidator: "a null entry in Stages"
+                    if (string.IsNullOrWhiteSpace(e.Id)) { p.Add($"{w}: needs an Id"); continue; }
+                    w = $"theme {t.Id} entry {e.Kind} '{e.Id}'";
+                    switch (e.Kind)
+                    {
+                        case EntryKind.Stage:
+                            if (db.Stages.TryGetValue(e.Id, out var st) && st.Waves.Count != ThemeDef.StageWaves)
+                                p.Add($"{w}: a campaign stage has exactly {ThemeDef.StageWaves} waves, has {st.Waves.Count}");
+                            break;
+                        case EntryKind.Dialogue:
+                            if (!db.Dialogues.ContainsKey(e.Id)) p.Add($"{w}: unknown dialogue");
+                            break;
+                        case EntryKind.Crawl:
+                            if (!CrawlResolves(db, e.Id)) p.Add($"{w}: unknown crawl (a chapter id, or region/<themeId> of a theme with HasCrawl)");
+                            break;
+                        default:
+                            p.Add($"{w}: no {e.Kind} content exists yet");
+                            break;
+                    }
+                    if (e.Kind == EntryKind.Stage) continue; // a stage in two regions is reported by StageValidator
+                    string key = e.Kind + "|" + e.Id;
+                    if (seen.TryGetValue(key, out var first)) p.Add($"{w}: listed twice (first in theme {first})");
+                    else seen[key] = t.Id;
+                }
+            }
+        }
+
+        private static bool CrawlResolves(ContentDb db, string id)
+        {
+            const string region = "region/";
+            if (id.StartsWith(region, StringComparison.OrdinalIgnoreCase))
+                return db.Campaign.Themes.Exists(t => t != null && t.HasCrawl && string.Equals(ThemeDef.RegionCrawlEntry(t.Id), id, StringComparison.OrdinalIgnoreCase));
+            return db.Campaign.Chapters.Exists(ch => ch != null && string.Equals(ch.Id, id, StringComparison.OrdinalIgnoreCase));
         }
 
         /// <summary>GG-T2268: the final choice's endings each have an id, a title, text and the one shared stage.</summary>

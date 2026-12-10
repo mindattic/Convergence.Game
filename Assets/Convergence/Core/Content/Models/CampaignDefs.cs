@@ -49,11 +49,41 @@ namespace Convergence.Core.Content
         public ItemRarity? Rarity;
     }
 
+    /// <summary>What a region stage-list entry is (§34.2.2, GG-T2606).</summary>
+    public enum EntryKind { Stage, Dialogue, Crawl, Cutscene }
+
+    /// <summary>One entry of a region's stage list (§34.2, GG-T2606), in <see cref="ThemeDef.Entries"/>.</summary>
+    public sealed class EntryDef
+    {
+        /// <summary>A Stage entry is a stage of exactly <see cref="ThemeDef.StageWaves"/> waves; a Dialogue entry a story beat.</summary>
+        public EntryKind Kind;
+        /// <summary>Stage: a stage id. Dialogue: a dialogue id. Crawl: a chapter crawl's id (<c>ch01</c>) or
+        /// <c>region/&lt;themeId&gt;</c> for a region's entry crawl (<see cref="ThemeDef.HasCrawl"/>). Cutscene: no content
+        /// type yet. A new campaign stage's id is <c>&lt;regionId&gt;-sNN</c> (<see cref="ThemeDef.NewStageId"/>), never the
+        /// older <c>greenvalley-04</c> style, so the two can't collide.</summary>
+        public string Id;
+        /// <summary>The entry button's label; null shows the target's own name (stage Name, dialogue Title, crawl Title).</summary>
+        public string Name;
+
+        public override string ToString() => $"{Kind} {Id}";
+    }
+
     public sealed class ThemeDef
     {
         public string Id;
         public string Name;
-        public List<string> Stages = new List<string>();
+        /// <summary>GG-T2606 (§34.2): the region's stage list, in order: its stages and the story beats between them.</summary>
+        public List<EntryDef> Entries = new List<EntryDef>();
+        /// <summary>The region's stages in list order: a live view of its <see cref="EntryKind.Stage"/> entries, so callers
+        /// that predate <see cref="Entries"/> still work (Add appends a Stage entry; setting one renames that entry).</summary>
+        [Newtonsoft.Json.JsonIgnore] public ThemeStages Stages => new ThemeStages(this);
+
+        /// <summary>A campaign stage has exactly this many waves (§34.2.2).</summary>
+        public const int StageWaves = 5;
+        /// <summary>The id of a new campaign stage of a region: <c>&lt;regionId&gt;-sNN</c>, numbered from 01 (GG-T2606).</summary>
+        public static string NewStageId(string regionId, int n) => $"{regionId}-s{n:00}";
+        /// <summary>A region entry crawl's <see cref="EntryDef.Id"/>.</summary>
+        public static string RegionCrawlEntry(string id) => "region/" + id;
         /// <summary>Campaign milestone (GG-T301): an item granted once, the first time the theme's last stage is won
         /// (a Tome, so a story beat can teach a passive). Null = none.</summary>
         public string MilestoneReward;
@@ -86,6 +116,57 @@ namespace Convergence.Core.Content
 
         /// <summary>What <c>SaveData.SeenCrawls</c> records once the region-entry crawl has played (GG-T1478).</summary>
         public string SeenMark => "region:" + Id;
+    }
+
+    /// <summary>The Stage entries of a <see cref="ThemeDef"/>, as a list of stage ids (GG-T2606).</summary>
+    public sealed class ThemeStages : IList<string>, IReadOnlyList<string>
+    {
+        private readonly ThemeDef theme;
+        internal ThemeStages(ThemeDef theme) { this.theme = theme; }
+
+        private IEnumerable<EntryDef> StageEntries()
+        {
+            foreach (var e in theme.Entries)
+                if (e != null && e.Kind == EntryKind.Stage) yield return e;
+        }
+
+        private EntryDef At(int index)
+        {
+            if (index >= 0)
+                foreach (var e in StageEntries())
+                    if (index-- == 0) return e;
+            throw new System.ArgumentOutOfRangeException(nameof(index));
+        }
+
+        public int Count { get { int n = 0; foreach (var _ in StageEntries()) n++; return n; } }
+        public bool IsReadOnly => false;
+        public string this[int index] { get => At(index).Id; set => At(index).Id = value; }
+        public void Add(string id) => theme.Entries.Add(new EntryDef { Kind = EntryKind.Stage, Id = id });
+        public bool Contains(string id) => IndexOf(id) >= 0;
+        public int IndexOf(string id)
+        {
+            int i = 0;
+            foreach (var e in StageEntries()) { if (e.Id == id) return i; i++; }
+            return -1;
+        }
+        public void CopyTo(string[] array, int at) { foreach (var id in this) array[at++] = id; }
+        public IEnumerator<string> GetEnumerator() { foreach (var e in StageEntries()) yield return e.Id; }
+        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
+
+        public void Insert(int index, string id)
+        {
+            int at = index == Count ? theme.Entries.Count : theme.Entries.IndexOf(At(index));
+            theme.Entries.Insert(at, new EntryDef { Kind = EntryKind.Stage, Id = id });
+        }
+        public void RemoveAt(int index) => theme.Entries.Remove(At(index));
+        public bool Remove(string id)
+        {
+            int i = IndexOf(id);
+            if (i < 0) return false;
+            RemoveAt(i);
+            return true;
+        }
+        public void Clear() => theme.Entries.RemoveAll(e => e != null && e.Kind == EntryKind.Stage);
     }
 
     public sealed class CampaignDef

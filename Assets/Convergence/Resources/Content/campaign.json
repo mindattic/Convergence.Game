@@ -100,10 +100,14 @@
       "MilestoneOrb": true,
       "Name": "The Tithe Moors",
       "Backgrounds": "tithe-moors",
-      "Stages": [
-        "greenvalley-01",
-        "greenvalley-02",
-        "greenvalley-03"
+      "Entries": [
+        { "Kind": "Crawl", "Id": "region/greenvalley" },
+        { "Kind": "Dialogue", "Id": "greenvalley_party_talk" },
+        { "Kind": "Stage", "Id": "greenvalley-01" },
+        { "Kind": "Stage", "Id": "greenvalley-02" },
+        { "Kind": "Dialogue", "Id": "boss_intro_greenvalley" },
+        { "Kind": "Stage", "Id": "greenvalley-03" },
+        { "Kind": "Crawl", "Id": "ch01" }
       ]
     },
     {
@@ -115,10 +119,13 @@
       "MilestoneOrb": true,
       "Name": "The Lantern Road",
       "Backgrounds": "lantern-road",
-      "Stages": [
-        "lanternroad-01",
-        "lanternroad-02",
-        "lanternroad-03"
+      "Entries": [
+        { "Kind": "Crawl", "Id": "region/lanternroad" },
+        { "Kind": "Dialogue", "Id": "lanternroad_party_talk" },
+        { "Kind": "Stage", "Id": "lanternroad-01" },
+        { "Kind": "Stage", "Id": "lanternroad-02" },
+        { "Kind": "Dialogue", "Id": "boss_intro_lanternroad" },
+        { "Kind": "Stage", "Id": "lanternroad-03" }
       ]
     },
     {
@@ -130,10 +137,15 @@
       "MilestoneOrb": true,
       "Name": "The Shardfall",
       "Backgrounds": "shardfall",
-      "Stages": [
-        "desert-01",
-        "desert-02",
-        "desert-03"
+      "Entries": [
+        { "Kind": "Crawl", "Id": "region/desert" },
+        { "Kind": "Dialogue", "Id": "desert_recruit_support" },
+        { "Kind": "Dialogue", "Id": "desert_party_talk" },
+        { "Kind": "Stage", "Id": "desert-01" },
+        { "Kind": "Stage", "Id": "desert-02" },
+        { "Kind": "Dialogue", "Id": "boss_intro_desert" },
+        { "Kind": "Stage", "Id": "desert-03" },
+        { "Kind": "Crawl", "Id": "ch02" }
       ]
     },
     {
@@ -145,10 +157,14 @@
       "MilestoneOrb": true,
       "Name": "The Arkgrave",
       "Backgrounds": "arkgrave",
-      "Stages": [
-        "swamp-01",
-        "swamp-02",
-        "swamp-03"
+      "Entries": [
+        { "Kind": "Crawl", "Id": "region/swamp" },
+        { "Kind": "Dialogue", "Id": "swamp_party_talk" },
+        { "Kind": "Stage", "Id": "swamp-01" },
+        { "Kind": "Stage", "Id": "swamp-02" },
+        { "Kind": "Dialogue", "Id": "boss_intro_swamp" },
+        { "Kind": "Stage", "Id": "swamp-03" },
+        { "Kind": "Crawl", "Id": "ch03" }
       ]
     },
     {
@@ -160,10 +176,14 @@
       "MilestoneOrb": true,
       "Name": "The Anchor Wastes",
       "Backgrounds": "anchor-wastes",
-      "Stages": [
-        "cave-01",
-        "cave-02",
-        "cave-03"
+      "Entries": [
+        { "Kind": "Crawl", "Id": "region/cave" },
+        { "Kind": "Dialogue", "Id": "cave_recruit_tank" },
+        { "Kind": "Dialogue", "Id": "cave_party_talk" },
+        { "Kind": "Stage", "Id": "cave-01" },
+        { "Kind": "Stage", "Id": "cave-02" },
+        { "Kind": "Dialogue", "Id": "boss_intro_cave" },
+        { "Kind": "Stage", "Id": "cave-03" }
       ]
     },
     {
@@ -175,10 +195,14 @@
       "MilestoneOrb": true,
       "Name": "The Still",
       "Backgrounds": "still",
-      "Stages": [
-        "still-01",
-        "still-02",
-        "still-03"
+      "Entries": [
+        { "Kind": "Crawl", "Id": "region/still" },
+        { "Kind": "Dialogue", "Id": "still_party_talk" },
+        { "Kind": "Stage", "Id": "still-01" },
+        { "Kind": "Stage", "Id": "still-02" },
+        { "Kind": "Dialogue", "Id": "boss_intro_still" },
+        { "Kind": "Stage", "Id": "still-03" },
+        { "Kind": "Crawl", "Id": "ch04" }
       ]
     },
     {
@@ -191,10 +215,14 @@
       "OrbFindChance": 0.25,
       "Name": "Halcyon",
       "Backgrounds": "halcyon",
-      "Stages": [
-        "cityruins-01",
-        "cityruins-02",
-        "cityruins-03"
+      "Entries": [
+        { "Kind": "Crawl", "Id": "region/cityruins" },
+        { "Kind": "Dialogue", "Id": "cityruins_recruit_healer" },
+        { "Kind": "Dialogue", "Id": "cityruins_party_talk" },
+        { "Kind": "Stage", "Id": "cityruins-01" },
+        { "Kind": "Stage", "Id": "cityruins-02" },
+        { "Kind": "Dialogue", "Id": "boss_intro_cityruins" },
+        { "Kind": "Stage", "Id": "cityruins-03" }
       ]
     },
     {
@@ -206,10 +234,14 @@
       "MilestoneOrb": true,
       "Name": "The Choir's Cathedral",
       "Backgrounds": "cathedral",
-      "Stages": [
-        "cathedral-01",
-        "cathedral-02",
-        "cathedral-03"
+      "Entries": [
+        { "Kind": "Crawl", "Id": "region/cathedral" },
+        { "Kind": "Dialogue", "Id": "cathedral_party_talk" },
+        { "Kind": "Stage", "Id": "cathedral-01" },
+        { "Kind": "Stage", "Id": "cathedral-02" },
+        { "Kind": "Dialogue", "Id": "boss_intro_cathedral" },
+        { "Kind": "Stage", "Id": "cathedral-03" },
+        { "Kind": "Crawl", "Id": "ch05" }
       ]
     },
     {
@@ -221,10 +253,13 @@
       "MilestoneOrb": true,
       "Name": "The Bloom",
       "Backgrounds": "bloom",
-      "Stages": [
-        "bloom-01",
-        "bloom-02",
-        "bloom-03"
+      "Entries": [
+        { "Kind": "Crawl", "Id": "region/bloom" },
+        { "Kind": "Dialogue", "Id": "bloom_party_talk" },
+        { "Kind": "Stage", "Id": "bloom-01" },
+        { "Kind": "Stage", "Id": "bloom-02" },
+        { "Kind": "Stage", "Id": "bloom-03" },
+        { "Kind": "Crawl", "Id": "ch06" }
       ]
     },
     {
@@ -235,9 +270,11 @@
       "MilestoneReward": "chest_gilded",
       "Name": "The Free Holds",
       "Backgrounds": "free-holds",
-      "Stages": [
-        "greenvalley-04",
-        "greenvalley-05"
+      "Entries": [
+        { "Kind": "Crawl", "Id": "region/greenvalley2" },
+        { "Kind": "Dialogue", "Id": "greenvalley2_party_talk" },
+        { "Kind": "Stage", "Id": "greenvalley-04" },
+        { "Kind": "Stage", "Id": "greenvalley-05" }
       ],
       "Rules": [
         "holds-barricades"
@@ -253,9 +290,11 @@
       "OrbFindChance": 0.25,
       "Name": "The Underspire",
       "Backgrounds": "underspire",
-      "Stages": [
-        "cityruins-04",
-        "cityruins-05"
+      "Entries": [
+        { "Kind": "Crawl", "Id": "region/cityruins2" },
+        { "Kind": "Dialogue", "Id": "cityruins2_party_talk" },
+        { "Kind": "Stage", "Id": "cityruins-04" },
+        { "Kind": "Stage", "Id": "cityruins-05" }
       ],
       "Rules": [
         "crackingfloor"
@@ -268,9 +307,12 @@
       "MusicBorrow": ["arkgrave-march-00", "grounded-arks-00", "the-final-signal-00", "winters-edge-00"],
       "MilestoneReward": "chest_gilded",
       "Name": "The Drowned Arks",
-      "Stages": [
-        "swamp-04",
-        "swamp-05"
+      "Entries": [
+        { "Kind": "Crawl", "Id": "region/swamp2" },
+        { "Kind": "Dialogue", "Id": "swamp2_party_talk" },
+        { "Kind": "Stage", "Id": "swamp-04" },
+        { "Kind": "Stage", "Id": "swamp-05" },
+        { "Kind": "Crawl", "Id": "ch07" }
       ],
       "Rules": [
         "rising-tide"
@@ -283,9 +325,11 @@
       "MusicBorrow": ["shardfall-00", "glass-dunes-00", "anchor-pulse-00", "lanterns-rising-00"],
       "MilestoneReward": "chest_gilded",
       "Name": "Deep Shardfall",
-      "Stages": [
-        "desert-04",
-        "desert-05"
+      "Entries": [
+        { "Kind": "Crawl", "Id": "region/desert2" },
+        { "Kind": "Dialogue", "Id": "desert2_party_talk" },
+        { "Kind": "Stage", "Id": "desert-04" },
+        { "Kind": "Stage", "Id": "desert-05" }
       ],
       "Rules": [
         "shardfall-strikes"
@@ -298,9 +342,12 @@
       "MusicBorrow": ["anchor-pulse-00", "over-the-pass-00", "shardfall-00", "neon-breakbeat-00"],
       "MilestoneReward": "chest_gilded",
       "Name": "Under the Anchors",
-      "Stages": [
-        "cave-04",
-        "cave-05"
+      "Entries": [
+        { "Kind": "Crawl", "Id": "region/cave2" },
+        { "Kind": "Dialogue", "Id": "cave2_party_talk" },
+        { "Kind": "Stage", "Id": "cave-04" },
+        { "Kind": "Stage", "Id": "cave-05" },
+        { "Kind": "Crawl", "Id": "ch08" }
       ],
       "Rules": [
         "anchor-pull"
@@ -315,10 +362,13 @@
       "MilestoneOrb": true,
       "Name": "Morrow's Shadow",
       "Backgrounds": "morrows-shadow",
-      "Stages": [
-        "morrowsshadow-01",
-        "morrowsshadow-02",
-        "morrowsshadow-03"
+      "Entries": [
+        { "Kind": "Crawl", "Id": "region/morrowsshadow" },
+        { "Kind": "Dialogue", "Id": "morrowsshadow_party_talk" },
+        { "Kind": "Stage", "Id": "morrowsshadow-01" },
+        { "Kind": "Stage", "Id": "morrowsshadow-02" },
+        { "Kind": "Dialogue", "Id": "council_morrowsshadow" },
+        { "Kind": "Stage", "Id": "morrowsshadow-03" }
       ],
       "Rules": [
         "morrows-dark"

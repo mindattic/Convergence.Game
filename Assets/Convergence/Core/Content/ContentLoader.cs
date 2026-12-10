@@ -201,6 +201,9 @@ namespace Convergence.Core.Content
         /// (<see cref="SkillHexContent.Validate"/>); skipped when the board is absent.</summary>
         public static void ValidateSkillHex(ContentDb db, List<string> p) => SkillHexContent.Validate(db, db.SkillHex, p);
 
+        /// <summary>GG-T2606: the region stage-list entries (<see cref="ThemeDef.Entries"/>), part of <see cref="Validate"/>.</summary>
+        public static void ValidateEntries(ContentDb db, List<string> p) => CampaignValidator.ValidateEntries(db, p);
+
         /// <summary>A wave that names a group (GG-T184) gets the group's foes, formation and level; Validate reports a bad id.</summary>
         internal static void ResolveGroups(ContentDb db, StageDef st, string where)
         {
