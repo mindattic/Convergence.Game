@@ -239,7 +239,6 @@ namespace Convergence.App
 
             var root = Document.rootVisualElement;
             root.styleSheets.Add(Resources.Load<StyleSheet>("UI/Theme"));
-            root.EnableInClassList("no-cursor", !Ui.ShowsCursor); // GG-T1923: touch menus reserve no cursor gutter
             root.style.backgroundColor = Palette.Black;
             Fonts.UseBody(root);
 

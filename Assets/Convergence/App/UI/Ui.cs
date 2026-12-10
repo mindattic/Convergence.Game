@@ -667,22 +667,13 @@ namespace Convergence.App
         /// would print "1.250" or a narrow no-break space the game font may not have.</summary>
         public static string Count(int n) => n.ToString("N0", System.Globalization.CultureInfo.InvariantCulture);
 
-        /// <summary>Whether menus show the pointing-hand cursor: PC builds and the editor only. A phone, tablet or
-        /// touch browser has no cursor and no gutter for one (GG-T1923).</summary>
-        public static bool ShowsCursor => !Application.isMobilePlatform;
-
-        /// <summary>FF-style menu row: optional cursor hand (PC only, <see cref="ShowsCursor"/>), optional icon, label,
-        /// right-aligned value. Select-then-confirm (GG-T1923): a tap on a row that isn't selected selects it (it shows
+        /// <summary>FF-style menu row: optional icon, label, right-aligned value, flush left: no pointing-hand cursor and
+        /// no gutter for one on any platform (GG-T2763); the selected row's pressed-in well is the focus mark. Select-then-confirm (GG-T1923): a tap on a row that isn't selected selects it (it shows
         /// pressed in); a tap on the selected row runs it. A mouse selects by hovering, so its click runs the row at once
         /// (automation taps are mouse events too).</summary>
         public static VisualElement MenuRow(string label, string value, Action onClick, VisualElement parent, Texture2D icon = null, bool enabled = true)
         {
             var row = El("menu-row", parent);
-            if (ShowsCursor)
-            {
-                var cur = El("menu-cursor", row);
-                cur.style.backgroundImage = new StyleBackground(Art.Cursor);
-            }
             if (icon != null)
             {
                 var ic = El("menu-icon", row);
@@ -752,11 +743,12 @@ namespace Convergence.App
             row.AddToClassList("menu-row--selected");
         }
 
-        /// <summary>Put the cursor on the first enabled row of a menu container. Without a cursor (touch) nothing starts
-        /// selected, so a first tap always selects rather than runs the row (GG-T1923).</summary>
+        /// <summary>Select the first enabled row of a menu container, so keyboard or gamepad focus starts there and shows
+        /// as the selected row's pressed-in well (GG-T2763: no hand cursor). On touch (phone, tablet, touch browser)
+        /// nothing starts selected, so a first tap always selects rather than runs the row (GG-T1923).</summary>
         public static void SelectFirst(VisualElement menu)
         {
-            if (!ShowsCursor) return;
+            if (Application.isMobilePlatform) return;
             foreach (var c in menu.Children())
                 if (c.ClassListContains("menu-row") && !c.ClassListContains("menu-row--disabled")) { Select(c); return; }
         }

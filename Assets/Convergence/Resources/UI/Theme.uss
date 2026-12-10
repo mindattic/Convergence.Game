@@ -59,7 +59,6 @@
     --size-icon: 64px;
     --size-icon-nav: 72px;
     --row-fill-max: 264px; /* two targets: the tallest a short list's row grows to fill its panel (GG-T654) */
-    --kit-note-actions: 60px; /* Kit.Indent (72) less a button's 12-px margin: a row's buttons under its label */
     --space-16: 16px;
     --space-24: 24px;
     --space-32: 32px;
@@ -278,7 +277,7 @@
 .pip, .text-ink, .depth-none { -unity-text-outline-width: 0; text-shadow: 0 0 0 var(--color-clear); }
 .text-ink { color: var(--color-ink); }
 
-/* ── Menu rows (cursor hand on PC only) ──────────────────────────────────── */
+/* ── Menu rows (flush left: no cursor hand on any platform, GG-T2763) ──────── */
 .menu-row {
     flex-direction: row;
     align-items: center;
@@ -297,9 +296,6 @@
    wears below 60%") stays readable dim text (4.9:1) instead of dim at 42% opacity (1.8:1). GG-T1864: 0.6, not 0.45, so a grey label that still informs (the shop's "More stock after ..." row) clears 4.5:1, not 3.76. GG-T2227: 0.65, so a locked Rare name (the Alchemist's Shadow Mana) clears it too, not 4.4. */
 .menu-row--disabled .menu-label, .menu-row--disabled .menu-value, .menu-row--disabled .menu-icon,
 .menu-row--disabled .marquee { opacity: 0.65; }
-.no-cursor .menu-cursor { display: none; }
-.menu-cursor { width: 56px; height: 56px; margin-right: var(--space-8); opacity: 0; background-size: contain; flex-shrink: 0; }
-.menu-row--selected > .menu-cursor { opacity: 1; }
 .menu-label { flex-grow: 1; font-size: var(--type-base); flex-shrink: 1; min-width: 0; white-space: normal; }
 /* A long value (a locked station's "Opens after …" hint) wraps rather than clipping or squeezing the label. */
 .menu-value { font-size: var(--type-base); -unity-text-align: middle-right; margin-left: var(--space-16); flex-shrink: 1; white-space: normal; }
@@ -309,7 +305,6 @@
 /* GG-T760: the Equip slot list's shorter rows; the tap target stays above 88px. Text keeps the one GUI size (GG-T770). */
 .menu-row--compact { min-height: var(--size-target); margin: var(--space-12) 0; padding-top: var(--space-4); padding-bottom: var(--space-4); }
 .menu-row--compact .menu-icon { width: var(--size-icon-button); height: var(--size-icon-button); margin-right: var(--space-12); }
-.menu-row--compact .menu-cursor { width: 44px; height: 44px; }
 .menu-icon { width: var(--size-icon); height: var(--size-icon); margin-right: var(--space-16); background-size: contain; }
 /* A set icon in text (RowIcon.Line / Prefix, docs/ICONS.md): inline size, then its label, which wraps and is never cut. */
 .icon-inline { width: var(--size-icon-inline); height: var(--size-icon-inline); flex-shrink: 0; margin-right: var(--space-8); background-size: contain; }
@@ -520,8 +515,7 @@
 .kit-caption { font-size: var(--type-base); }
 .kit-section { font-size: var(--type-base); color: var(--color-gold); margin: var(--space-16) 0 var(--space-4) 0; }
 .kit-section--first { margin-top: 0; }
-.kit-note { margin: 0 0 var(--space-8) 72px; } /* Kit.Indent: under the row label */
-.no-cursor .kit-note { margin-left: var(--space-8); } /* GG-T1923: no cursor gutter on touch */
+.kit-note { margin: 0 0 var(--space-8) var(--space-8); } /* Kit.Indent: under the row label, no cursor gutter (GG-T2763) */
 /* A read-only fact (Status gear, a bestiary entry, a Crucible rule): caption label in a fixed column, body value. */
 .diamond-amount-box { align-self: stretch; -unity-text-align: middle-center; margin: var(--space-8) var(--space-12); padding: var(--space-8) var(--space-12); min-height: var(--size-target); background-color: var(--color-ink); border-width: 3px; border-color: var(--color-frame); border-radius: var(--radius-12); }
 /* Shared count stepper (GG-T1880): the value plain body text at least two digits wide, growing with Text size (GG-T495), between
@@ -567,8 +561,7 @@
 .merc-tag { margin-left: var(--space-8); }
 /* A row of buttons inside a window or card (hire terms, use-on-hero): they wrap, 24 px apart. */
 .kit-actions { flex-direction: row; flex-wrap: wrap; align-items: center; margin: var(--space-4) 0 0 0; padding: 0 var(--space-12); } /* row padding + each button's 12-px margin: edge = gap = 24 from the text column (GG-T662) */
-.kit-actions.kit-note { margin-left: var(--kit-note-actions); padding-left: 0; }
-.no-cursor .kit-actions.kit-note { margin-left: 0; }
+.kit-actions.kit-note { margin-left: 0; padding-left: 0; }
 /* GG-T654: a ListPanel's content is at least its viewport tall (Ui.FillViewport sets it) and its rows share the spare
    height, each at most two targets tall. Descendant, not child: Unity's ScrollView wraps the viewport in a
    content-and-vertical-scroll container, so a `> viewport` selector never matched. Cards don't grow: a portrait card

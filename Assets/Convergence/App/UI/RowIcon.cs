@@ -136,8 +136,8 @@ namespace Convergence.App
     /// <summary>
     /// The leading kind icon of every tappable row, card, button and list entry (BIBLE §26.7, GG-T714). One call:
     /// <c>row.KindIcon(RowKind.Item, Art.ItemIcon(id))</c> (or <c>RowIcon.KindIcon(row, kind, tex)</c>, or the id form
-    /// <c>row.KindIcon(RowKind.Place, themeId)</c> that finds the art itself) puts a <c>menu-icon</c> right after the row's
-    /// <c>menu-cursor</c> (first child when it has none), replacing an icon already there. With no art for the kind it
+    /// <c>row.KindIcon(RowKind.Place, themeId)</c> that finds the art itself) puts a <c>menu-icon</c> first in the row,
+    /// replacing an icon already there (in its place). With no art for the kind it
     /// shows that kind's icon from the menu set (<see cref="IconId"/>), so a row is never bare text.
     /// <para>Size: the kit's <c>.menu-icon</c> (64 design px, <see cref="Size.Icon"/>, 16 px before the label), fixed:
     /// it never shrinks, and the label's shrink-to-fit (GG-T711, <see cref="TextFit"/>) fits the width left over.</para>
@@ -379,14 +379,10 @@ namespace Convergence.App
             icon.pickingMode = PickingMode.Ignore;
             icon.style.flexShrink = 0f; // fixed width: the label fits what's left (GG-T711)
             icon.userData = kind;
-            int at = 0, i = 0;
+            int at = 0;
             VisualElement old = null;
             foreach (var c in row.Children())
-            {
-                if (c.ClassListContains("menu-cursor")) at = i + 1;
-                else if (old == null && c.ClassListContains("menu-icon")) old = c;
-                i++;
-            }
+                if (c.ClassListContains("menu-icon")) { old = c; break; }
             if (old != null) { at = row.IndexOf(old); old.RemoveFromHierarchy(); }
             row.Insert(Mathf.Min(at, row.childCount), icon);
             return icon;
