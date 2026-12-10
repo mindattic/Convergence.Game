@@ -6861,6 +6861,8 @@ Status: **Proposed**, owner direction 2026-12-09 (GG-T2597, GG-T2598, GG-T2668; 
 The Tithing and the Somnolith are part of the world, not the whole of it (AMENDMENTS 2026-12-09, GG-T2590; `Data/Prose/canon/08-world.md`). Regions, settlements, their NPCs, vendors, inns, foods and quests are places and people of that wider world with their own cultures and traditions. The stage list, the settlements and the Cook are not centred on Tithe or the Somnolith. Life goes on (owner: *the entire history of the world isn't everyone looking at the sky wondering when the Somnolith is going to fall*): settlements, NPCs and quests are mostly about ordinary life (trade, harvests, feuds, weddings, festivals, rivalries, local politics, crime, craft), with the Somnolith one background presence among many.
 
 ### 34.2 The region stage list
+**Amended 2026-12-10 (GG-T2728):** eight regions, one per biome, each of exactly **10** battle stages; the region table, order, level bands and stage ids are in `docs/REGIONS.md`, which wins over the 20-stage numbers below until GG-T2776 rewrites this section.
+
 1. **The overworld map is gone.** A region screen is a **vertical scrolling list of screen-wide entry buttons**. The list carries a linear story. (Owner: an overworld is what killed Terra Battle 2; people wanted to battle.)
 2. **An entry is** a **Stage** (one battle of exactly **5 waves**), a **story beat** (conversation, screen crawl, cutscene), a **Camping entry** (§34.5) or a **settlement** (§34.6).
 3. **Every region has 20 battle stages.** Beats, camps and settlements are extra entries between them; they never take a stage's place.
