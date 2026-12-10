@@ -38,6 +38,8 @@ namespace Convergence.App.Dev
                     && r.ScrollToShare(share),
                 // GG-T2734: "rename:<text>" shows <text> as the opened region entry's name (a long one, for marquee shots).
                 ["rename"] = (screen, path) => screen is RegionScreen r && path.Count > 0 && r.RenameEntry(string.Join("/", path)),
+                // GG-T2747: "camp" taps a region list's "Make camp" row (a kit spent, the party rested, home to the camped hub).
+                ["camp"] = (screen, _) => screen is RegionScreen r && r.DevMakeCamp(),
                 // GG-T2758: "win" ends the battle as a victory (DevWin) once its intro has played; "win:trust" first fills the
                 // wanderer's trust gauge, so a held request (ScenarioDef.Requests) hands its item over on the results screen.
                 // GG-T2762: "callout" pins the wanderer's arrival line (a request hero's ask) once the intro has played.

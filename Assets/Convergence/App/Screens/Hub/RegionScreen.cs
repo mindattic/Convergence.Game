@@ -96,6 +96,19 @@ namespace Convergence.App
             return true;
         }
 
+        private System.Action makeCamp;
+
+        /// <summary>GG-T2747 (scenario <c>open: "camp"</c>, shots only): taps the "Make camp" row, as the player would
+        /// (<see cref="Checkpoints.MakeCamp"/>, then home to the camped hub). False until the row is there with a kit.</summary>
+        public bool DevMakeCamp()
+        {
+            var tap = makeCamp;
+            if (tap == null) return false;
+            makeCamp = null;
+            tap();
+            return true;
+        }
+
         /// <summary>The region the next entry is in: the region of <see cref="HubScreen.NextStage"/>, else the last open one.</summary>
         public static ThemeDef NextRegion(ContentDb c, SaveData s)
         {
@@ -306,7 +319,9 @@ namespace Convergence.App
             if (at == null || at.Kind == EntryKind.Settlement || Checkpoints.HasCamp(S, region.Id, Progression.EntryKey(at))) return;
             string rid = region.Id;
             bool kit = CampKits.Count(S) > 0;
-            var row = Row("Make camp", kit ? "1 Camp Kit" : "No Camp Kit", () => Rested(Checkpoints.MakeCamp(C, S, rid, standing), rid, standing + 1), list, kit);
+            System.Action tap = () => Rested(Checkpoints.MakeCamp(C, S, rid, standing), rid, standing + 1);
+            var row = Row("Make camp", kit ? "1 Camp Kit" : "No Camp Kit", tap, list, kit);
+            makeCamp = kit ? tap : null;
             row.name = "region-make-camp";
             Tip(row.KindIcon(RowKind.Home), "camp-kit");
             Tip(row.Q<Label>("value"), "camp-kit");
@@ -438,7 +453,6 @@ namespace Convergence.App
         private static VisualElement Row(string label, string value, System.Action onClick, VisualElement list, bool enabled)
         {
             var row = Ui.MenuRow(label, value, onClick, list, null, enabled);
-            row.Q(className: "menu-cursor")?.RemoveFromHierarchy();
             // GG-T2611: the entry name is one line at its own size; a long one scrolls (MarqueeLabel), never wraps.
             MarqueeLabel.Replace(row.Q<Label>("label"));
             row.style.minHeight = Kit.Row;
@@ -464,6 +478,7 @@ namespace Convergence.App
         public static List<string> StageDrops(ContentDb c, StageDef st)
         {
             var ids = new List<string>();
+            var best = new Dictionary<string, float>();
             if (c == null || st?.Waves == null) return ids;
             foreach (var w in st.Waves)
                 if (w?.Enemies != null)
@@ -479,7 +494,6 @@ namespace Convergence.App
                             if (!best.TryGetValue(de.Item, out var prev)) ids.Add(de.Item);
                             if (de.Chance > prev) best[de.Item] = de.Chance;
                         }
-            var best = new Dictionary<string, float>();
                     }
             return ids.OrderByDescending(id => best[id]).ToList();
         }
