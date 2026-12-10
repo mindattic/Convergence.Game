@@ -1,5 +1,5 @@
 # Builds a player. Windows default: the development player (with the automation endpoint compiled in).
-#   pwsh tools/build.ps1 [-Release] [-Target|-Platform Windows|Android|iOS|WebGL] [-Dev] [-SkipProse] [-SkipPrivateAssets]
+#   pwsh tools/build.ps1 [-Release] [-Target|-Platform Windows|Android|iOS|WebGL] [-Dev] [-SkipProse] [-SkipPrivateAssets] [-Demo]
 # Android (GG-T478, docs/RELEASE_BUILD.md): the Google Play bundle Build/AndroidRelease/Convergence.aab (IL2CPP, ARM64,
 # version code = commit count), signed with the upload key named in the git-ignored android-signing.env (or GG_ANDROID_*
 # environment variables), debug-signed when there is none. -Dev instead builds the emulator APK
@@ -18,8 +18,11 @@ param(
     [string]$Target = "Windows",
     [switch]$Dev,
     [switch]$SkipProse,
-    [switch]$SkipPrivateAssets
+    [switch]$SkipPrivateAssets,
+    # GG-T2913: the free demo build (docs/DEMO.md): ConvergenceBuild adds the CONVERGENCE_DEMO define.
+    [switch]$Demo
 )
+$env:GG_DEMO = if ($Demo) { "1" } else { "" }
 & "$PSScriptRoot/prose-sync.ps1" -Skip:$SkipProse
 # The Unity-side pre-build hook (ConvergenceBuild.SyncProse) sees this and does not pull a second time.
 $env:GG_PROSE_SYNCED = "1"

@@ -540,6 +540,18 @@ namespace Convergence.EditorTools
 
         private static BuildResult lastResult = BuildResult.Unknown;
 
+        /// <summary>GG-T2913: the free demo (docs/DEMO.md), from <c>-demo</c> on the Unity command line or GG_DEMO=1
+        /// (tools/build.ps1 -Demo).</summary>
+        private static bool DemoBuild => CommandLine("-demo") || Environment.GetEnvironmentVariable("GG_DEMO") == "1";
+
+        private static string[] Defines(bool store)
+        {
+            var d = new System.Collections.Generic.List<string>();
+            if (store) d.Add(Convergence.App.Dev.DevOptions.StoreDefine);
+            if (DemoBuild) d.Add(Convergence.App.Demo.Define);
+            return d.Count > 0 ? d.ToArray() : null;
+        }
+
         /// <param name="store">GG-T2446: a store build (Play bundle, release iOS export), compiled with
         /// <see cref="Convergence.App.Dev.DevOptions.StoreDefine"/> so Settings &gt; Developer can't be unlocked.</param>
         private static void Build(BuildTarget target, string output, bool development, bool exitWhenDone = true, bool store = false)
@@ -554,9 +566,10 @@ namespace Convergence.EditorTools
                 locationPathName = output,
                 target = target,
                 options = development ? BuildOptions.Development | BuildOptions.AllowDebugging : BuildOptions.None,
-                extraScriptingDefines = store ? new[] { Convergence.App.Dev.DevOptions.StoreDefine } : null,
+                extraScriptingDefines = Defines(store),
             };
             if (store) Debug.Log("[Build] store build: Developer options compiled out (GG-T2446)");
+            if (DemoBuild) Debug.Log("[Build] demo build: " + Convergence.App.Demo.Define + " (GG-T2913, docs/DEMO.md)");
             var report = BuildPipeline.BuildPlayer(options);
             var s = report.summary;
             Debug.Log($"[Build] {s.result} {target} → {output} size={s.totalSize} errors={s.totalErrors} warnings={s.totalWarnings} time={s.totalTime}");
