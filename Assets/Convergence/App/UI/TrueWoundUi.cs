@@ -43,8 +43,7 @@ namespace Convergence.App
         public static void Tip(VisualElement el, ContentDb c, HeroSave h, int maxHp)
         {
             if (el == null || h == null) return;
-            el.pickingMode = PickingMode.Position;
-            el.RegisterCallback<ClickEvent>(ev => { ev.StopPropagation(); InspectCard.ShowTerm(el, Entry(c, h, maxHp)); });
+            Ui.TapTip(el, () => Entry(c, h, maxHp), acts: false); // GG-T2766
         }
 
         /// <summary>The pip after an HP line: "−20%" in the bad tone, tappable. Null when the hero has no wounds.</summary>

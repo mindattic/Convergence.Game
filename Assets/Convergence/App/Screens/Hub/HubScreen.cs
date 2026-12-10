@@ -457,13 +457,7 @@ namespace Convergence.App
         }
 
         /// <summary>GG-T2771: a tap on <paramref name="el"/> opens the glossary card for <paramref name="term"/> (none: inert).</summary>
-        private static void TermTip(VisualElement el, string term)
-        {
-            var entry = el != null ? App.Content?.TryTerm(term) : null;
-            if (entry == null) return;
-            el.pickingMode = PickingMode.Position;
-            el.RegisterCallback<ClickEvent>(ev => { ev.StopPropagation(); InspectCard.ShowTerm(el, entry); });
-        }
+        private static void TermTip(VisualElement el, string term) => Ui.TapTip(el, term, acts: false); // GG-T2766
 
         /// <summary>The banner's Rest. GG-T2740 (§34.3): on the road it places a camp first (<see cref="CampKits.MakeCamp"/>,
         /// spending a kit; refused with none); at a camp already made it is free. Then the party eats and sleeps

@@ -1,0 +1,101 @@
+# Tap-tip audit (GG-T2766, for GG-T2708)
+
+Every icon, stat, badge, gauge and resource a player sees should explain itself on a tap (or a long-press where the
+tap already acts), never on hover. This file lists, per screen, where that is still missing.
+
+## The one entry point
+
+`Ui.TapTip(el, glossaryKey | GlossaryEntry | Func<GlossaryEntry>, acts: bool?)` (`App/UI/Kit/Ui.TapTip.cs`):
+
+- opens the glossary card (`InspectCard.Term`) for the entry; a `Func` is read when the card opens, so live numbers stay current;
+- a plain tap opens it sticky (`InspectCard.ShowTerm`) and the tap goes no further; when the element's tap already
+  acts (`acts: true`, or unset and the element is a `Button`) it opens on a long-press instead (`InspectCard.Attach`)
+  and that press doesn't also act;
+- never on hover, no pointing-hand cursor;
+- marks the element with the `tappable-tip` class (`Ui.TapTipClass`); an unknown glossary key leaves it inert and unmarked.
+
+Migrated as proof: `HubScreen.TermTip` (Well Rested on the banner and the Inn line) and `TrueWoundUi.Tip`
+(the true-wound pip and the post-battle wound row). The rest moves over in GG-T2767 (hub/region), GG-T2768 (battle)
+and GG-T2769 (heroes/items/shop), using the gap list below.
+
+## How to re-run it
+
+- **Live (the real gap list):** `python tools/harness.py taptip [SCREEN ...]` walks each screen (default: hub, region,
+  worldmap, party, status, equip, items, shop, smith, alchemy, manasmith, enchant, caravan, bounties, quests, bestiary,
+  results, then a battle) and prints every shown element carrying one of the audited classes (`kit-chip` but not
+  `kit-chip--tap`, `kit-badge`, `role-badge`, `gauge` / `kit-progress`, `icon-line`, `icon-inline` outside a button or
+  menu row, `order-pips`, `kind-icon__badge`, `true-wound-pip`) with no `tappable-tip` on it or an ancestor. The route is
+  `taptipaudit` (dev builds only); the walker is `App/Dev/TapTipAudit.cs`.
+- **Static (how this table was produced):** the player was not run for this ticket (memory budget). The table below
+  comes from a grep of `Assets/Convergence/App/**.cs` (comments stripped; Dev, Tests and Automation skipped): per file,
+  the count of target constructions (`Ui.Chip`, `Ui.Badge`, `RowIcon.Badge`, `"role-badge"`, `WorldMapMarkers.Badge`,
+  `Ui.Gauge`, `Ui.ProgressBar`, `TrueWoundUi.Gauge`, `RowIcon.Line`, `RowIcon.Prefix`, `Ui.StatusPip`, `"order-pips"`,
+  `"pip"`) against the count of tip wirings (`Ui.TapTip`, `InspectCard.Attach/ShowTerm/Tap`, `TermTip`,
+  `TrueWoundUi.Tip/Pip`). Gap = constructions minus wirings, floored at 0, so it is an estimate: a wiring may cover a
+  different element, and one construction in a loop is many on screen. Re-run the live audit before closing a migration ticket.
+
+Static totals: 97 constructions, 23 wirings, about 78 gaps.
+
+## Gaps by screen (static estimate)
+
+### Hub and region (GG-T2767)
+
+| File | Targets | Tips | Gap | What |
+|---|---|---|---|---|
+| Screens/Hub/StageSelectScreen.cs | 5 | 0 | 5 | badge 3, icon-line 2 |
+| Screens/Hub/HubScreen.cs | 5 | 4 | 1 | badge 5 |
+| Screens/Hub/RegionScreen.cs | 4 | 3 | 1 | badge 3, icon-line 1 |
+| Screens/Hub/StageConfirmScreen.cs | 1 | 0 | 1 | badge 1 |
+| Screens/WorldMapScreen.cs | 1 | 0 | 1 | chip 1 |
+| Screens/CodexScreen.cs | 3 | 0 | 3 | badge 3 |
+| Screens/DialogueScreen.cs | 1 | 0 | 1 | badge 1 |
+| Screens/TalkPartnerScreen.cs | 2 | 0 | 2 | badge 2 |
+| Screens/SeasonPassScreen.cs | 1 | 0 | 1 | gauge 1 |
+| Screens/Camp/BestiaryScreen.cs | 1 | 1 | 0 | badge 1 |
+
+### Battle (GG-T2768)
+
+| File | Targets | Tips | Gap | What |
+|---|---|---|---|---|
+| Battle/BattleScreen.EnemyIntent.cs | 2 | 0 | 2 | chip 2 (intent, KO odds) |
+| Battle/BattleScreen.Vanish.cs | 2 | 0 | 2 | chip 1, pip 1 |
+| Battle/BattleScreen.InfoModal.cs | 1 | 0 | 1 | gauge 1 |
+| Battle/BattleScreen.Orders.cs | 1 | 0 | 1 | order pips |
+| Battle/BattleScreen.Resting.cs | 1 | 0 | 1 | chip 1 |
+| Battle/BoardView.cs | 1 | 0 | 1 | status pip |
+| Battle/BattleScreen.Hud.cs | 1 | 1 | 0 | pip 1 |
+| Battle/BattleScreen.Timeline.cs | 1 | 1 | 0 | pip 1 |
+| Screens/PostBattleScreen.cs | 3 | 3 | 0 | badge 1, gauge 1, icon-line 1 |
+| Screens/LevelUpScreen.cs | 1 | 0 | 1 | gauge 1 |
+
+### Heroes, items and shops (GG-T2769)
+
+| File | Targets | Tips | Gap | What |
+|---|---|---|---|---|
+| Screens/Camp/BlacksmithScreen.cs | 8 | 0 | 8 | chip 1, icon-line 7 (costs, odds) |
+| Screens/Heroes/StatusTab.cs | 8 | 2 | 6 | gauge 1, icon-line 7 (stats) |
+| Screens/Camp/EnchantressScreen.cs | 3 | 0 | 3 | icon-line 3 |
+| Screens/HeroScreen.cs | 3 | 0 | 3 | badge 2, icon-line 1 |
+| Screens/ShopHubScreen.cs | 3 | 0 | 3 | chip 3 |
+| Screens/Camp/AetheristScreen.cs | 2 | 0 | 2 | chip 2 (shard wallet) |
+| Screens/Heroes/AbilitiesTab.Tree.cs | 2 | 0 | 2 | chip 2 |
+| Screens/Heroes/BondsUi.cs | 2 | 0 | 2 | gauge 1, pip 1 |
+| Screens/Heroes/EquipTab.cs | 2 | 0 | 2 | icon-line 2 |
+| Screens/SkillHexTab.cs | 2 | 0 | 2 | icon-line 2 |
+| Screens/Heroes/PartyTab.cs | 2 | 1 | 1 | icon-line 2 |
+| Screens/Items/ItemsScreen.cs | 2 | 1 | 1 | icon-line 2 |
+| Screens/Camp/ShopScreen.cs | 1 | 0 | 1 | gauge 1 |
+| Screens/Camp/VendorPage.cs | 1 | 0 | 1 | badge 1 |
+| Screens/TalentScreens.cs | 1 | 0 | 1 | icon-line 1 |
+| UI/LuckyCraftUi.cs | 1 | 0 | 1 | chip 1 |
+| Screens/Heroes/AbilitiesTab.cs | 1 | 5 | 0 | icon-line 1 |
+
+### Shared helpers (fix once, every screen gains it)
+
+| File | Targets | Tips | Gap | What |
+|---|---|---|---|---|
+| UI/Ui.cs | 5 | 0 | 5 | badge 3, status pip 2 (the helpers themselves) |
+| UI/InspectCard.cs | 4 | 0 | 4 | gauge 2, pip 2 (inside the card: no tip needed) |
+| UI/PaywallUi.cs | 2 | 0 | 2 | gauge 2 |
+| UI/ThemeChrome.cs | 2 | 0 | 2 | role-badge (styling sweep only: no tip needed) |
+| UI/TrueWoundUi.cs | 2 | 1 | 1 | gauge 2 |

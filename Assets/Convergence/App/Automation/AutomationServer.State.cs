@@ -64,6 +64,11 @@ namespace Convergence.App.Automation
                     return new { x = tl.x, y = tl.y, w = br.x - tl.x, h = br.y - tl.y, visible = e.resolvedStyle.display != DisplayStyle.None };
                 }
                 case "layout": return LayoutAudit();
+                case "taptipaudit": // GG-T2766: the open screen's icons/stats/badges/gauges with no Ui.TapTip
+                {
+                    var gaps = Dev.TapTipAudit.Scan(app.Stage);
+                    return new { screen = app.Router.Current?.Id, count = gaps.Count, gaps };
+                }
                 case "textinfo":
                 {
                     // GG-T305 diagnostics: how each text element containing `text` is laid out and fitted.

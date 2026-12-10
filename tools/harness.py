@@ -10,6 +10,7 @@ Self-play harness: launches the development player with the automation endpoint 
     python tools/harness.py safeareas [RUN] [--nocapture] [--device DEVICE] [key=value ...]  # GG-T483: fake notch + gesture bar at 9:23 and 3:4 (--device: each device's own shape and safe area); title/camp/merchant/results/battle
     python tools/harness.py refold [RUN] [--device DEVICE]  # GG-T2028: one player at a Fold cover, hub, resize to the Fold main and back; each shape must re-lay out live
     python tools/harness.py a11y [RUN] [--nocapture] [key=value ...]  # GG-T495: settings/camp/merchant/results/battle, e.g. textsize=130
+    python tools/harness.py taptip [SCREEN ...]  # GG-T2766: per-screen icons/badges/gauges with no tap-tip
     python tools/harness.py variants [RUN] [--nocapture]  # GG-T532: new game -> the Warden's female/male picker -> male Warden at Camp -> Change look, recorded
     python tools/harness.py vendortiers [RUN] [--nocapture]  # GG-T538: fresh Merchant shelf, next-tier rows at the Forge and Alchemist, recorded
     python tools/harness.py fullloop [N]     # GG-T136: new game -> bounty -> N battles -> sell/forge/brew/enchant -> claim
@@ -869,6 +870,38 @@ def refold(run="refold", device="galaxyzfold6cover", height=1200):
     print(json.dumps(report, indent=1))
     print("FAILURES:" if failures else "REFOLD OK", *failures, sep="\n  ")
     return not failures
+
+
+TAPTIP_SCREENS = ("hub", "region", "worldmap", "party", "status", "equip", "items", "shop", "smith", "alchemy",
+                  "manasmith", "enchant", "caravan", "bounties", "quests", "bestiary", "results")
+
+
+def taptip(run="taptip", screens=TAPTIP_SCREENS, battle=True):
+    """GG-T2766: the tap-tip audit. Walks each screen (and a battle) and prints the icons, badges, chips, gauges and
+    resource lines that no Ui.TapTip explains (the automation route taptipaudit, Dev.TapTipAudit). The per-screen
+    gap list it prints is what docs/TAPTIP_AUDIT.md records."""
+    launch(run, fresh=True)
+    _wait_screen("title"); time.sleep(0.8)
+    call("newgame", slot=0); time.sleep(1.2)
+    report = {}
+    def audit(name):
+        time.sleep(1.0)
+        r = call("taptipaudit")
+        report[name] = r.get("gaps") or []
+        print(f"{name}: {r.get('count')} gap(s)")
+        for g in report[name][:40]:
+            print(f"  {g.get('Class')}: {g.get('Name') or '-'} {repr(g.get('Text') or '')} [{g.get('Path')}]")
+    for sc in screens:
+        call("goto", screen=sc); time.sleep(0.6)
+        audit(sc)
+        call("back")
+    if battle:
+        call("battle")
+        if _wait_screen("battle", 8):
+            time.sleep(2.5)
+            audit("battle")
+    print("total:", sum(len(v) for v in report.values()), json.dumps({k: len(v) for k, v in report.items()}))
+    return report
 
 
 def a11y(run="a11y", capture=True, settings=()):
@@ -4453,6 +4486,9 @@ def _dispatch(cmd):
             device = rest[i + 1] if i + 1 < len(rest) else sys.exit("--device needs a device id")
             del rest[i:i + 2]
         sys.exit(0 if refold(rest[0] if rest else "refold", device=device) else 1)
+    elif cmd == "taptip":
+        # taptip [SCREEN ...]  (GG-T2766): list the elements each screen shows with no tap-tip
+        taptip(screens=tuple(sys.argv[2:]) or TAPTIP_SCREENS)
     elif cmd == "a11y":
         # a11y [RUN] [--nocapture] [key=value ...]  (GG-T495, e.g. textsize=130 reducemotion=1 colorblind=1)
         rest = [a for a in sys.argv[2:] if a != "--nocapture"]
