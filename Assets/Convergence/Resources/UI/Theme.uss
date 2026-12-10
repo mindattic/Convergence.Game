@@ -304,9 +304,8 @@
 /* A long value (a locked station's "Opens after …" hint) wraps rather than clipping or squeezing the label. */
 .menu-value { font-size: var(--type-base); -unity-text-align: middle-right; margin-left: var(--space-16); flex-shrink: 1; white-space: normal; }
 /* GG-T2611: MarqueeLabel (RegionScreen entry names): one line at its own size; wider than its box it scrolls (Marquee.cs),
-   with Reduce Motion it stays still and ends in an ellipsis. */
+   with Reduce Motion it wraps onto a second line like every other marquee (GG-T1902, GG-T2735). */
 .marquee-label { white-space: nowrap; flex-grow: 1; flex-shrink: 1; min-width: 0; }
-.marquee-label--still { overflow: hidden; text-overflow: ellipsis; }
 /* GG-T760: the Equip slot list's shorter rows; the tap target stays above 88px. Text keeps the one GUI size (GG-T770). */
 .menu-row--compact { min-height: var(--size-target); margin: var(--space-12) 0; padding-top: var(--space-4); padding-bottom: var(--space-4); }
 .menu-row--compact .menu-icon { width: var(--size-icon-button); height: var(--size-icon-button); margin-right: var(--space-12); }
