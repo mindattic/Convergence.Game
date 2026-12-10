@@ -429,27 +429,27 @@
    "fire"
   ],
   "charge_ice": [
-   "lorc/frozen-orb",
+   "lorc/icebergs",
    "ice"
   ],
   "charge_thunder": [
-   "lorc/thunderball",
+   "lorc/lightning-storm",
    "spark"
   ],
   "charge_smite": [
-   "lorc/beams-aura",
+   "lorc/ringed-beam",
    "holy"
   ],
   "double_attack": [
-   "lorc/sword-clash",
+   "lorc/wave-strike",
    "steel"
   ],
   "counter_attack": [
-   "lorc/shield-reflect",
+   "lorc/sword-break",
    "silver"
   ],
   "enrage": [
-   "lorc/screaming",
+   "lorc/totem-head",
    "crimson"
   ],
   "regen": [
@@ -461,7 +461,7 @@
    "heal"
   ],
   "charge_howl": [
-   "lorc/wolf-head",
+   "lorc/moon-claws",
    "silver"
   ],
   "charge_rally": [
@@ -473,23 +473,23 @@
    "heal"
   ],
   "charge_miasma": [
-   "lorc/poison-gas",
+   "lorc/death-zone",
    "poison"
   ],
   "lifesteal": [
-   "delapouite/vampire-dracula",
+   "lorc/heartburn",
    "crimson"
   ],
   "tough_hide": [
-   "delapouite/animal-hide",
+   "delapouite/leather-armor",
    "earth"
   ],
   "berserk": [
-   "lorc/fist",
+   "lorc/wolverine-claws",
    "crimson"
   ],
   "regenerate": [
-   "sbed/regeneration",
+   "lorc/life-in-the-balance",
    "green"
   ],
   "shield_bash": [
@@ -497,7 +497,7 @@
    "silver"
   ],
   "grenade_blast": [
-   "lorc/grenade",
+   "lorc/cluster-bomb",
    "iron"
   ],
   "taunt": [
@@ -517,11 +517,11 @@
    "silver"
   ],
   "paladin_bulwark": [
-   "lorc/beams-aura",
+   "delapouite/templar-shield",
    "holy"
   ],
   "defender_wall": [
-   "delapouite/shield-bash",
+   "lorc/castle",
    "steel"
   ],
   "vanguard_bulwark": [
@@ -529,7 +529,7 @@
    "steel"
   ],
   "myrmidon_phalanx": [
-   "lorc/spear-hook",
+   "delapouite/spartan-helmet",
    "iron"
   ],
   "shieldmaiden_valkyrie": [
@@ -537,11 +537,11 @@
    "gold"
   ],
   "tank_juggernaut": [
-   "lorc/quake-stomp",
+   "delapouite/battle-mech",
    "earth"
   ],
   "warchief_banner": [
-   "lorc/shouting",
+   "delapouite/flag-objective",
    "crimson"
   ],
   "jadeknight_resolve": [
@@ -609,7 +609,7 @@
    "green"
   ],
   "mana_siphon": [
-   "lorc/aura",
+   "lorc/vortex",
    "water"
   ],
   "operative_shock": [
@@ -1313,19 +1313,19 @@
    "poison"
   ],
   "ember_edge": [
-   "lorc/dripping-blade",
+   "lorc/flaming-trident",
    "fire"
   ],
   "static_edge": [
-   "lorc/dripping-blade",
+   "lorc/zeus-sword",
    "spark"
   ],
   "rime_edge": [
-   "lorc/dripping-blade",
+   "lorc/ice-spear",
    "ice"
   ],
   "shadow_edge": [
-   "lorc/dripping-blade",
+   "lorc/broad-dagger",
    "shadow"
   ],
   "dirty_fighting": [
@@ -1381,7 +1381,7 @@
    "holy"
   ],
   "chill_aura": [
-   "lorc/aura",
+   "lorc/snowing",
    "ice"
   ],
   "shock_plating": [
@@ -1401,23 +1401,23 @@
    "crimson"
   ],
   "toxic_skin": [
-   "delapouite/slime",
+   "lorc/acid-blob",
    "poison"
   ],
   "infernal_hide": [
-   "delapouite/animal-hide",
+   "lorc/fire-shield",
    "fire"
   ],
   "frostborn": [
-   "lorc/snowflake-2",
+   "lorc/ice-cube",
    "ice"
   ],
   "ethereal": [
-   "lorc/ghost",
+   "lorc/haunting",
    "void"
   ],
   "mirror_plating": [
-   "lorc/mirror-mirror",
+   "lorc/edged-shield",
    "silver"
   ],
   "serpents_retort": [
@@ -1425,15 +1425,15 @@
    "jade"
   ],
   "gelatinous": [
-   "delapouite/slime",
+   "lorc/gooey-daemon",
    "green"
   ],
   "carrion_feast": [
-   "lorc/crossed-bones",
+   "lorc/vulture",
    "moss"
   ],
   "rotting_bite": [
-   "skoll/fangs",
+   "lorc/maggot",
    "moss"
   ],
   "spiteful_hex": [
@@ -1441,7 +1441,7 @@
    "shadow"
   ],
   "time_slip": [
-   "delapouite/backward-time",
+   "delapouite/time-synchronization",
    "teal"
   ],
   "charge_tithe_draught": [
@@ -1669,23 +1669,23 @@
    "gold"
   ],
   "choir_rune": [
-   "lorc/rune-stone",
+   "lorc/music-spell",
    "arcane"
   ],
   "scorpion_burrow": [
-   "skoll/fangs",
+   "lorc/scorpion",
    "sand"
   ],
   "charge_slime_glob": [
-   "delapouite/slime",
+   "lorc/goo-explosion",
    "green"
   ],
   "sapper_buried_charge": [
-   "lorc/grenade",
+   "lorc/unlit-bomb",
    "iron"
   ],
   "gremlin_sabotage": [
-   "lorc/cog",
+   "lorc/imp-laugh",
    "rust"
   ],
   "darktemplar_gravitywell": [

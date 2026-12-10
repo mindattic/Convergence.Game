@@ -16,11 +16,11 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - delapouite/anticlockwise-rotation
 - delapouite/arm-bandage
 - delapouite/armor-downgrade
-- delapouite/backward-time
 - delapouite/bamboo
 - delapouite/banana-peel
 - delapouite/barricade
 - delapouite/barrier
+- delapouite/battle-mech
 - delapouite/bear-head
 - delapouite/bed
 - delapouite/biceps
@@ -64,6 +64,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - delapouite/fencer
 - delapouite/fire-spell-cast
 - delapouite/firewall
+- delapouite/flag-objective
 - delapouite/flail
 - delapouite/flanged-mace
 - delapouite/gauntlet
@@ -102,6 +103,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - delapouite/knight-banner
 - delapouite/knocked-out-stars
 - delapouite/lasso
+- delapouite/leather-armor
 - delapouite/leg-armor
 - delapouite/level-end-flag
 - delapouite/log
@@ -140,7 +142,6 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - delapouite/scroll-quill
 - delapouite/shaking-hands
 - delapouite/sharp-axe
-- delapouite/shield-bash
 - delapouite/shield-impact
 - delapouite/shield-opposition
 - delapouite/shop
@@ -155,6 +156,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - delapouite/sniffing-dog
 - delapouite/sound-on
 - delapouite/sparkles
+- delapouite/spartan-helmet
 - delapouite/speaker
 - delapouite/speaker-off
 - delapouite/speedometer
@@ -166,9 +168,11 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - delapouite/stone-pile
 - delapouite/stone-wall
 - delapouite/swords-power
+- delapouite/templar-shield
 - delapouite/thumb-up
 - delapouite/ticket
 - delapouite/tiger-head
+- delapouite/time-synchronization
 - delapouite/tired-eye
 - delapouite/toolbox
 - delapouite/totem
@@ -192,6 +196,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - delapouite/wood-pile
 - faithtoken/ore
 - felbrigg/dodge
+- lorc/acid-blob
 - lorc/anchor
 - lorc/angel-outfit
 - lorc/angel-wings
@@ -216,7 +221,6 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/bat-wing
 - lorc/battered-axe
 - lorc/battle-axe
-- lorc/beams-aura
 - lorc/beast-eye
 - lorc/big-wave
 - lorc/black-hole-bolas
@@ -239,6 +243,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/boxing-glove
 - lorc/brain
 - lorc/breastplate
+- lorc/broad-dagger
 - lorc/broadhead-arrow
 - lorc/broadsword
 - lorc/broken-shield
@@ -256,6 +261,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/candlebright
 - lorc/cannon
 - lorc/carnivore-mouth
+- lorc/castle
 - lorc/chained-heart
 - lorc/chalice-drops
 - lorc/charged-arrow
@@ -263,6 +269,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/circle-sparks
 - lorc/claw-slashes
 - lorc/clover
+- lorc/cluster-bomb
 - lorc/cog
 - lorc/compass
 - lorc/conversation
@@ -292,6 +299,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/cut-diamond
 - lorc/cut-palm
 - lorc/cycle
+- lorc/death-zone
 - lorc/decapitation
 - lorc/dervish-swords
 - lorc/despair
@@ -300,7 +308,6 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/dodging
 - lorc/dove
 - lorc/drink-me
-- lorc/dripping-blade
 - lorc/dripping-knife
 - lorc/drop
 - lorc/droplets
@@ -308,6 +315,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/earth-crack
 - lorc/earth-spit
 - lorc/echo-ripples
+- lorc/edged-shield
 - lorc/empty-hourglass
 - lorc/energy-shield
 - lorc/enlightenment
@@ -323,6 +331,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/fire-breath
 - lorc/fire-ray
 - lorc/fire-ring
+- lorc/fire-shield
 - lorc/fire-zone
 - lorc/fireball
 - lorc/fishing-hook
@@ -330,6 +339,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/fist
 - lorc/fizzing-flask
 - lorc/flaming-arrow
+- lorc/flaming-trident
 - lorc/floating-crystal
 - lorc/flying-flag
 - lorc/focused-lightning
@@ -347,7 +357,9 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/ghost-ally
 - lorc/glass-heart
 - lorc/glowing-hands
+- lorc/goo-explosion
 - lorc/goo-skull
+- lorc/gooey-daemon
 - lorc/grab
 - lorc/grapple
 - lorc/grasping-claws
@@ -360,6 +372,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/hand
 - lorc/harpoon-chain
 - lorc/harpy
+- lorc/haunting
 - lorc/hazard-sign
 - lorc/headshot
 - lorc/heart-bottle
@@ -367,6 +380,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/heart-inside
 - lorc/heart-organ
 - lorc/heart-tower
+- lorc/heartburn
 - lorc/heavy-arrow
 - lorc/hidden
 - lorc/high-shot
@@ -376,7 +390,11 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/hourglass
 - lorc/hunting-horn
 - lorc/ice-bolt
+- lorc/ice-cube
+- lorc/ice-spear
+- lorc/icebergs
 - lorc/icicles-aura
+- lorc/imp-laugh
 - lorc/interdiction
 - lorc/lamellar
 - lorc/land-mine
@@ -385,11 +403,13 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/laser-blast
 - lorc/layered-armor
 - lorc/leather-vest
+- lorc/life-in-the-balance
 - lorc/light-bulb
 - lorc/lightning-arc
 - lorc/lightning-frequency
 - lorc/lightning-helix
 - lorc/lightning-shield
+- lorc/lightning-storm
 - lorc/lightning-tear
 - lorc/lightning-trio
 - lorc/linked-rings
@@ -398,6 +418,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/lotus
 - lorc/lotus-flower
 - lorc/lyre
+- lorc/maggot
 - lorc/magic-palm
 - lorc/magic-portal
 - lorc/magic-shield
@@ -413,12 +434,13 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/meteor-impact
 - lorc/mine-explosion
 - lorc/minotaur
-- lorc/mirror-mirror
 - lorc/missile-swarm
 - lorc/molecule
 - lorc/molotov
 - lorc/moon
+- lorc/moon-claws
 - lorc/muscle-up
+- lorc/music-spell
 - lorc/nailed-foot
 - lorc/night-sky
 - lorc/ninja-mask
@@ -445,7 +467,6 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/prayer
 - lorc/processor
 - lorc/punch-blast
-- lorc/quake-stomp
 - lorc/quick-slash
 - lorc/quill-ink
 - lorc/ragged-wound
@@ -453,6 +474,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/ram
 - lorc/raven
 - lorc/return-arrow
+- lorc/ringed-beam
 - lorc/robe
 - lorc/root-tip
 - lorc/round-bottom-flask
@@ -462,6 +484,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/saber-slash
 - lorc/sacrificial-dagger
 - lorc/sands-of-time
+- lorc/scorpion
 - lorc/scorpion-tail
 - lorc/screaming
 - lorc/scroll-unfurled
@@ -491,6 +514,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/snatch
 - lorc/snowflake-1
 - lorc/snowflake-2
+- lorc/snowing
 - lorc/sonic-boom
 - lorc/sonic-screech
 - lorc/sonic-shout
@@ -525,6 +549,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/surrounded-shield
 - lorc/swap-bag
 - lorc/sword-array
+- lorc/sword-break
 - lorc/sword-clash
 - lorc/sword-slice
 - lorc/sword-spin
@@ -546,14 +571,19 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/time-trap
 - lorc/tombstone
 - lorc/tornado
+- lorc/totem-head
 - lorc/trade
 - lorc/trident
 - lorc/turtle
 - lorc/two-shadows
+- lorc/unlit-bomb
 - lorc/vile-fluid
 - lorc/visored-helm
+- lorc/vortex
+- lorc/vulture
 - lorc/water-splash
 - lorc/wave-crest
+- lorc/wave-strike
 - lorc/waves
 - lorc/werewolf
 - lorc/wheat
@@ -569,8 +599,9 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/wolf-head
 - lorc/wolf-howl
 - lorc/wolf-trap
+- lorc/wolverine-claws
+- lorc/zeus-sword
 - sbed/health-increase
-- sbed/regeneration
 - sbed/vial
 - skoll/blood
 - skoll/fangs
