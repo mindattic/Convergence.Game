@@ -18,7 +18,7 @@
     {"Id": "brains", "Name": "Brains", "From": "WIS", "To": "INT"},
     {"Id": "grace", "Name": "Grace", "From": "INT", "To": "VIT"}
   ],
-  "Costs": {"Passive": 1, "Ability": 1, "PlannerPassThroughAbility": 4},
+  "Costs": {"Passive": 4, "Ability": 10, "PlannerPassThroughAbility": 16},
   "Nodes": [
     {"Q": -16, "R": 0, "Kind": "Passive", "Stats": {"SPD": 2}},
     {"Q": -16, "R": 1, "Kind": "Passive", "Stats": {"SPD": 2}},

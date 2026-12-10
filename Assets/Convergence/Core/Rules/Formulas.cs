@@ -346,22 +346,21 @@ namespace Convergence.Core.Rules
             return total;
         }
 
-        /// <summary>Skill points earned per level (GG-T49), plus a bonus every milestone level.</summary>
-        public const int SkillPointsPerLevel = 1;
-        public const int SkillPointMilestoneInterval = 5;
-        public const int SkillPointMilestoneBonus = 1;
+        /// <summary>Skill points for reaching <paramref name="level"/> (GG-T2857, from GG-T2829): reaching level L pays L, so a
+        /// hero has earned L(L+1)/2 - 1 by level L (54 at 10, 209 at 20, 464 at 30, 819 at 40), sized against the skill
+        /// hexagon's node prices (skillhex.json Costs; reach table on <see cref="SkillHexBoard.Price"/>). The old flat 1 a level
+        /// plus 1 every 5th level (GG-T49) is gone, milestone bonus included: with the payout already growing every level a
+        /// +1 every fifth level is noise (about 1% of the total by 40), and a level-up worth a little more than the last one
+        /// is the steady reward the milestone was standing in for. Level 1 and below pay nothing.</summary>
+        public static int SkillPointsForLevel(int level) => level > 1 ? level : 0;
 
         /// <summary>Skill points earned crossing from <paramref name="fromLevel"/> to <paramref name="toLevel"/>
-        /// (exclusive/inclusive) — summed per level so a multi-level jump (a big XP grant, a guest or recruit
-        /// arriving above level 1) still hits every milestone along the way.</summary>
+        /// (exclusive/inclusive): <see cref="SkillPointsForLevel"/> summed over every level crossed, so a multi-level jump (a
+        /// big XP grant, a guest or recruit arriving above level 1) pays the same as levelling one at a time.</summary>
         public static int SkillPointsForLevelUp(int fromLevel, int toLevel)
         {
             int total = 0;
-            for (int l = fromLevel + 1; l <= toLevel; l++)
-            {
-                total += SkillPointsPerLevel;
-                if (l % SkillPointMilestoneInterval == 0) total += SkillPointMilestoneBonus;
-            }
+            for (int l = fromLevel + 1; l <= toLevel; l++) total += SkillPointsForLevel(l);
             return total;
         }
 

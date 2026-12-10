@@ -130,6 +130,8 @@ namespace Convergence.Meta
             if (s.Version > SaveData.CurrentVersion) throw new SaveTooNewException(s.Version);
             // GG-T52's gear gate shipped while saves were v4: only a save that old can hold gear its hero was never gated on.
             bool beforeGearGate = s.Version <= GearGateShippedAtVersion;
+            // GG-T2857: a save from before v2 gets its v2 skill-point backfill at today's income already, so the v41 top-up skips it.
+            bool backfilledAtV2 = s.Version < 2;
             // Any version: a null roster entry (a hand-edited or damaged save) is dropped, as DropRetiredHeroes does, so no
             // step below can throw on it and send the slot to its backup (GG-T2572).
             s.Roster ??= new List<HeroSave>();
@@ -435,6 +437,21 @@ namespace Convergence.Meta
             // region fold and entry placement); any version: null pieces are filled.
             bool beforeRoads = s.Version < 40;
             if (s.Version < 40) s.Version = 40;
+            // GG-T2857: skill-point income became L for reaching level L (was 1 a level plus 1 every 5th) and board nodes got
+            // dearer (were 1 SP each). An older save's heroes get the income they missed (here) and pay the new price for the
+            // nodes they already bought (RepriceBoardNodes, below, once content is at hand), so each stands where it would
+            // had the new economy always been in place and a respec can't refund more than was paid.
+            bool beforeSpIncome = s.Version < 41;
+            if (s.Version < 41)
+            {
+                if (!backfilledAtV2)
+                    foreach (var h in s.Roster)
+                    {
+                        int level = Formulas.LevelFromTotalXp(h.TotalXp).level;
+                        h.SkillPoints += Formulas.SkillPointsForLevelUp(1, level) - LegacySkillPointsForLevelUp(1, level);
+                    }
+                s.Version = 41;
+            }
             s.Roads ??= new Dictionary<string, RoadSave>(StringComparer.OrdinalIgnoreCase);
             foreach (var key in s.Roads.Where(kv => kv.Value == null).Select(kv => kv.Key).ToList()) s.Roads.Remove(key);
             foreach (var road in s.Roads.Values)
@@ -493,6 +510,8 @@ namespace Convergence.Meta
             if (c != null) ConvertCutHeroes(s, c);
             ReleaseLead(s);
             if (c != null && beforeBoard) PlaceOnBoard(s, c);
+            // PlaceOnBoard (pre-v19 saves) already spent at today's prices, so only a board joined before v41 is repriced.
+            if (c != null && beforeSpIncome && !beforeBoard) RepriceBoardNodes(s, c);
             if (c != null) EnsureVendors(s, c, beforeStoryVendors);
             JoinNewKeepers(s);
             if (c != null && beforeOrbRetire) RetireOwnedOrbs(s, c);
@@ -513,6 +532,33 @@ namespace Convergence.Meta
                     foreach (var piece in h.Armor.Values) GrandfatherGearProficiency(c, h, piece?.ItemId);
                 }
             return s;
+        }
+
+        /// <summary>GG-T2857: skill points the GG-T49 income paid crossing levels (1 a level plus 1 every 5th), kept only so
+        /// the v41 migration can top a hero up by the difference.</summary>
+        public static int LegacySkillPointsForLevelUp(int fromLevel, int toLevel)
+        {
+            int total = 0;
+            for (int l = fromLevel + 1; l <= toLevel; l++) total += l % 5 == 0 ? 2 : 1;
+            return total;
+        }
+
+        /// <summary>SP every skill-hexagon node cost before GG-T2857 (skillhex.json Costs were 1 and 1).</summary>
+        public const int LegacyNodePrice = 1;
+
+        /// <summary>GG-T2857 (save v41): each hero pays the difference between today's price and the old 1 SP for every node it
+        /// bought (owned, off its class Start path: what a respec would refund), out of its banked SP and never below 0.
+        /// The migration runs it once, after the income top-up.</summary>
+        public static void RepriceBoardNodes(SaveData s, ContentDb c)
+        {
+            var board = SkillHexProgress.Board(c);
+            if (board == null) return;
+            foreach (var h in s.Roster)
+            {
+                if (h == null) continue;
+                int extra = SkillHexProgress.Refundable(c, h).Sum(pt => board.Price(pt) - LegacyNodePrice);
+                if (extra > 0) h.SkillPoints = Math.Max(0, h.SkillPoints - extra);
+            }
         }
 
         /// <summary>GG-T2607 (save v34): places an older save on the region entry lists. Each region with a cleared stage

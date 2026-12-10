@@ -100,7 +100,15 @@ namespace Convergence.Core.Rules
             return result.OrderBy(p => p).ToList();
         }
 
-        /// <summary>SP to take one node: <see cref="SkillHexCostsDef.Passive"/> or <see cref="SkillHexCostsDef.Ability"/>.</summary>
+        /// <summary>SP to take one node: <see cref="SkillHexCostsDef.Passive"/> or <see cref="SkillHexCostsDef.Ability"/>. The one
+        /// source of truth for a node's price: buying, routes (<see cref="SpCost"/>), the Inn's respec refund and the bots all
+        /// read it.
+        /// GG-T2857 balance (skillhex.json Costs: passive 4, ability 10, against <see cref="Formulas.SkillPointsForLevel"/>
+        /// paying L for level L): a wedge holds ~90 passives and ~37 abilities, ~600 SP past a Start path. Filling the home
+        /// wedge first, cheapest step next, a hero reaches (nodes owned, Start path included, home wedge / outside it):
+        /// L10 (54 SP) ~25-35 of ~125 home; L20 (209 SP) ~65-75 home; L30 (464 SP) ~100-115 home;
+        /// L40 (819 SP) the whole home wedge plus ~10-70 nodes into its neighbours.
+        /// A flat 1 SP a node would have bought all 769 takeable nodes by L40.</summary>
         public int Price((int Q, int R) pt)
         {
             var n = Node(pt);

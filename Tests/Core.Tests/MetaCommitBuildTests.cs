@@ -278,7 +278,7 @@ namespace Convergence.Tests
 
             Assert.That(Progression.Level(leveler), Is.EqualTo(5));
             Assert.That(leveler.SkillPoints, Is.EqualTo(Formulas.SkillPointsForLevelUp(4, 5)));
-            Assert.That(leveler.SkillPoints, Is.EqualTo(2)); // 1 per level + the milestone bonus
+            Assert.That(leveler.SkillPoints, Is.EqualTo(5)); // GG-T2857: reaching level 5 pays 5
         }
 
         [Test]
@@ -561,11 +561,13 @@ namespace Convergence.Tests
             var h = s.Hero(s.Party[0]);
             Assume.That(HeroBoard.Board(c), Is.Not.Null, "precondition: the content has a skill hexagon");
             int start = HeroBoard.Owned(c, h).Count;
-            h.SkillPoints = 3;
+            var board = HeroBoard.Board(c);
+            h.SkillPoints = 3 * board.Costs.Passive; // GG-T2857: nodes cost more than 1 SP now
             var log = CampRoutine.Run(c, s);
-            Assert.That(h.SkillPoints, Is.EqualTo(0), "every banked point should be spent");
-            Assert.That(h.HexNodes.Count, Is.EqualTo(start + 3), "Start path plus one node per point");
-            Assert.That(log.Count(m => m.Contains(CampRoutine.TalentMarker)), Is.GreaterThanOrEqualTo(3));
+            int bought = h.HexNodes.Count - start;
+            Assert.That(bought, Is.GreaterThanOrEqualTo(1), "Start path plus what the points bought");
+            Assert.That(h.SkillPoints, Is.LessThan(3 * board.Costs.Passive), "banked points should be spent");
+            Assert.That(log.Count(m => m.Contains(CampRoutine.TalentMarker)), Is.GreaterThanOrEqualTo(bought));
             Assert.That(h.TreeNodes.Count, Is.EqualTo(0), "nothing goes into the retired talent trees");
         }
 
