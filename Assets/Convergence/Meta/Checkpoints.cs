@@ -121,7 +121,102 @@ namespace Convergence.Meta
             TravelRules.MakeCamp(s);
             s.RegionCheckpoint[region.Id] = Progression.EntryKey(at);
             Progression.Relock(c, s, region.Id, anchor);
+            // GG-T2839: the road follows the rest: the party stands on the rested entry's spot, now the road's checkpoint.
+            if (RoadPosition(RegionRoad.Build(c, s, region.Id), Progression.EntryKey(at)) is string pos)
+            {
+                var st = RegionRoad.State(s, region.Id);
+                st.At = pos;
+                st.Checkpoint = pos;
+            }
             return Result.Success("The party is fully rested");
+        }
+
+        // GG-T2839: road checkpoints. A won set piece (no heal), a camp made on a dot, a Settlement reached and an entry camp
+        // rested at all set RoadSave.Checkpoint; a wipe returns the party there fully healed.
+
+        /// <summary>The road position (<see cref="RegionRoad.Positions"/>) of a checkpoint entry key: a Camping key
+        /// ("Camp:&lt;after&gt;") is the dot or major that camp marks (<see cref="RoadDot.Camp"/>, <see cref="RoadMajor.Camp"/>);
+        /// any other key (a Settlement's) is the position of that id. null when the road has no such spot.</summary>
+        public static string RoadPosition(RegionRoad road, string entryKey)
+        {
+            if (road == null || string.IsNullOrEmpty(entryKey)) return null;
+            const string camp = "Camp:";
+            if (entryKey.StartsWith(camp, StringComparison.OrdinalIgnoreCase))
+            {
+                string after = entryKey.Substring(camp.Length);
+                foreach (var ch in road.AllChains)
+                    foreach (var d in ch.Dots)
+                        if (d.Camp != null && Same(d.Camp.Id ?? "", after)) return d.Id;
+                var m = road.Majors.Find(x => x.Camp != null && Same(x.Camp.Id ?? "", after));
+                return m?.Key;
+            }
+            return road.PositionIndex(entryKey) >= 0 ? road.Positions()[road.PositionIndex(entryKey)] : null;
+        }
+
+        /// <summary>The content index (for <see cref="Progression.Relock"/>) a road position checkpoints at: a Settlement, its
+        /// entry; a Battle with a camp on it, that camp's <see cref="Anchor"/>; a story dot, its entry; a generated dot, the
+        /// entry of the major its chain leaves (-1 on the approach). -1 for the start or an unknown spot.</summary>
+        public static int RoadAnchor(ThemeDef region, RegionRoad road, string id)
+        {
+            if (region == null || road == null || string.IsNullOrEmpty(id)) return -1;
+            int at;
+            var major = road.Major(id);
+            if (major != null)
+                at = major.Kind == RoadNodeKind.Battle && major.Camp != null ? Anchor(region, major.Camp) : Anchor(region, major.Entry);
+            else if (road.Dot(id) is RoadDot dot)
+            {
+                if (dot.Kind == RoadDotKind.Story && dot.Entry != null) at = Anchor(region, dot.Entry);
+                else
+                {
+                    var chain = road.ChainOf(dot.Id);
+                    at = chain?.From == null ? -1 : Anchor(region, chain.From.Entry);
+                }
+            }
+            else return -1;
+            return at < -1 ? -1 : at;
+        }
+
+        /// <summary>A set piece won on dot <paramref name="dotId"/>: it is won and visited and becomes the road's checkpoint.
+        /// No heal (owner rule): the party walks on with its wounds.</summary>
+        public static Result WinSetPiece(ContentDb c, SaveData s, string regionId, string dotId)
+        {
+            var region = Progression.Region(c, regionId);
+            if (s == null || region == null) return Result.Fail("No road here");
+            var dot = RegionRoad.Build(c, s, region.Id).Dot(dotId);
+            if (dot == null || dot.Kind != RoadDotKind.SetPiece) return Result.Fail("No set piece here");
+            var st = RegionRoad.State(s, region.Id);
+            st.Won.Add(dot.Id);
+            st.Visited.Add(dot.Id);
+            st.Checkpoint = dot.Id;
+            return Result.Success("");
+        }
+
+        /// <summary>Makes camp on the road dot <paramref name="dotId"/>, where the party must stand. Free when the dot is the
+        /// road's camp or checkpoint already, or an entry camp marks it; otherwise the dot must allow it
+        /// (<see cref="RoadDot.CanCamp"/>, never a set piece) and a Camp Kit is spent, the dot becoming the road's camp
+        /// (<see cref="RoadSave.Camp"/>). Then every hero to max HP, off the road, the dot is the checkpoint and the region
+        /// re-locks after it (<see cref="RoadAnchor"/>). Never Well Rested (settlement Inn only).</summary>
+        public static Result MakeCampOnDot(ContentDb c, SaveData s, string regionId, string dotId)
+        {
+            var region = Progression.Region(c, regionId);
+            if (s == null || region == null) return Result.Fail("Nowhere to camp");
+            var road = RegionRoad.Build(c, s, region.Id);
+            var dot = road.Dot(dotId);
+            var st = RegionRoad.State(s, region.Id);
+            if (dot == null || !Same(st.At ?? "", dot.Id)) return Result.Fail("Camp only where the party stands");
+            bool free = Same(st.Camp ?? "", dot.Id) || Same(st.Checkpoint ?? "", dot.Id) || dot.HasCamp;
+            if (!free)
+            {
+                if (!dot.CanCamp) return Result.Fail("No room to camp here");
+                if (CampKits.Count(s) <= 0) return Result.Fail("No Camp Kit");
+                s.CampKitCount = CampKits.Count(s) - 1;
+                st.Camp = dot.Id;
+            }
+            HealAll(s);
+            TravelRules.MakeCamp(s);
+            st.Checkpoint = dot.Id;
+            Progression.Relock(c, s, region.Id, RoadAnchor(region, road, dot.Id));
+            return Result.Success(free ? "The party rests at camp" : "Camp made: the party is fully rested");
         }
 
         /// <summary>GG-T2771: the Settlement entry the party is camped at in <paramref name="region"/> (off the road, the region's
@@ -160,15 +255,26 @@ namespace Convergence.Meta
             return at < -1 ? -1 : at;
         }
 
-        /// <summary>A party wipe in <paramref name="regionId"/>: back to the region's checkpoint, every hero fully healed, with
-        /// the same re-lock. Only that region moves back.</summary>
+        /// <summary>A party wipe in <paramref name="regionId"/>: back to the latest checkpoint, every hero fully healed, with
+        /// the same re-lock. Only that region moves back. GG-T2839: the road's checkpoint (<see cref="RoadSave.Checkpoint"/>)
+        /// when it is still on the road, else the region's checkpoint entry's spot (<see cref="RoadPosition"/>), else the
+        /// start; the party stands there. A spot that is the region's checkpoint entry's re-locks as before
+        /// (<see cref="CheckpointAnchor"/>); any other (a won set piece, a dot camp) at its <see cref="RoadAnchor"/>.</summary>
         public static void Wipe(ContentDb c, SaveData s, string regionId)
         {
             var region = Progression.Region(c, regionId);
             if (s == null || region == null) return;
             HealAll(s);
             TravelRules.MakeCamp(s);
-            Progression.Relock(c, s, region.Id, CheckpointAnchor(c, s, region));
+            var road = RegionRoad.Build(c, s, region.Id);
+            var st = RegionRoad.State(s, region.Id);
+            string legacy = s.RegionCheckpoint.TryGetValue(region.Id, out var key) ? RoadPosition(road, key) : null;
+            string pos = !string.IsNullOrEmpty(st.Checkpoint) && road.PositionIndex(st.Checkpoint) >= 0
+                ? road.Positions()[road.PositionIndex(st.Checkpoint)]
+                : legacy;
+            st.At = pos ?? "";
+            Progression.Relock(c, s, region.Id,
+                pos == null || (legacy != null && Same(pos, legacy)) ? CheckpointAnchor(c, s, region) : RoadAnchor(region, road, pos));
         }
 
         /// <summary>Every hero on the roster to max HP (0 is full in the save).</summary>

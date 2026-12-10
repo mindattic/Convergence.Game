@@ -571,6 +571,8 @@ namespace Convergence.Meta
                 foreach (var chain in road.AllChains)
                     foreach (var d in chain.Dots)
                         if (d.Kind == RoadDotKind.Story && Checkpoints.Anchor(region, d.Entry) is int at && at >= 0 && at < f) r.Visited.Add(d.Id);
+                // GG-T2839: the region's checkpoint entry is the road's checkpoint (a wipe returns there).
+                if (s.RegionCheckpoint.TryGetValue(region.Id, out var cpKey)) r.Checkpoint = Checkpoints.RoadPosition(road, cpKey);
                 s.Roads[region.Id] = r;
             }
         }
