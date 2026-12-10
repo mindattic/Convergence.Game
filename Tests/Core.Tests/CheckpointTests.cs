@@ -53,6 +53,33 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void Arriving_at_a_settlement_is_a_night_at_its_inn_and_leaves_the_party_well_rested()
+        {
+            // GG-T2771 (§34.5): Well Rested comes from a settlement's Inn.
+            var c = Db(); var s = Save(); var r = c.Campaign.Themes[0];
+            Pass(c, s, r, 4);
+            Assert.That(CampRestService.WellRestedMana(s), Is.EqualTo(0));
+            long before = s.World.ClockMinutes;
+            Assert.That(Checkpoints.Arrive(c, s, r.Id, 5).Ok, Is.True);
+            Assert.That(CampRestService.WellRestedMana(s), Is.GreaterThan(0), "the Inn's night grants Well Rested");
+            Assert.That(s.World.ClockMinutes, Is.GreaterThan(before), "the party sleeps to morning");
+            Assert.That(Checkpoints.SettlementHere(c, s, r), Is.SameAs(r.Entries[5]), "camped at the settlement");
+        }
+
+        [Test]
+        public void Resting_at_a_camp_never_leaves_the_party_well_rested()
+        {
+            // GG-T2743 / GG-T2771: camp rest heals but grants no Well Rested.
+            var c = Db(); var s = Save(); var r = c.Campaign.Themes[0];
+            Pass(c, s, r, 2);
+            Assert.That(Checkpoints.MakeCamp(c, s, r.Id, 2).Ok, Is.True);
+            Assert.That(CampRestService.Rest(s, out var outcome).Ok, Is.True);
+            Assert.That(outcome.WellRested, Is.False);
+            Assert.That(CampRestService.WellRestedMana(s), Is.EqualTo(0));
+            Assert.That(Checkpoints.SettlementHere(c, s, r), Is.Null, "a camp is no settlement");
+        }
+
+        [Test]
         public void A_reset_keeps_everything_but_the_unlocks_past_it()
         {
             var c = Db(); var s = Save(); var r = c.Campaign.Themes[0];

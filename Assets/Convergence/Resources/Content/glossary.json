@@ -1015,5 +1015,10 @@
     "Id": "true-wound",
     "Term": "True wound",
     "Aliases": ["True wounds"]
+  },
+  {
+    "Id": "well-rested",
+    "Term": "Well Rested",
+    "Aliases": []
   }
 ]

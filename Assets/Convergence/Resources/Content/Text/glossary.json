@@ -440,6 +440,23 @@
         ]
       }
     },
+    "glossary:well-rested": {
+      "key": "glossary:well-rested",
+      "id": "glossary-well-rested",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4664e03d8183c7b343089c294c3fe60a2ec6a3c0b210409ff6e142f46e45f4f3",
+      "about": [
+        "concept-well-rested"
+      ],
+      "speakers": [],
+      "payload": {
+        "term": "Well Rested",
+        "definition": "What a night at a settlement's Inn gives the party, until the next nightfall: every battle starts with 100 extra mana in the party pool. Resting at a camp heals but never leaves the party Well Rested.",
+        "aliases": []
+      }
+    },
     "glossary:true-wound": {
       "key": "glossary:true-wound",
       "id": "glossary-true-wound",

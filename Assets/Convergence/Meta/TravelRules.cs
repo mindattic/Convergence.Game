@@ -128,6 +128,20 @@ namespace Convergence.Meta
             return rested ? Math.Max(0, (config ?? new CampRestConfig()).WellRestedMana) : 0;
         }
 
+        /// <summary>GG-T2771 (§34.5): a night at a settlement Inn (<see cref="CampRest.InnNight"/>): the clock runs to morning
+        /// and the party is Well Rested until the next nightfall. <see cref="Checkpoints.Rest"/> runs it at a Settlement entry;
+        /// camp rest (<see cref="Rest"/>) never does. Returns whether it was granted (false with no world).</summary>
+        public static bool InnNight(SaveData s, WorldTimeConfig time = null, CampRestConfig config = null)
+        {
+            if (s?.World == null) return false;
+            var night = WorldSaveAdapter.Night(s.World);
+            var clock = WorldSaveAdapter.Clock(s.World, time);
+            CampRest.InnNight(night, clock, config);
+            WorldSaveAdapter.Store(s.World, night);
+            WorldSaveAdapter.Store(s.World, clock);
+            return true;
+        }
+
         public static Result Rest(SaveData s, out Outcome outcome, WorldTimeConfig time = null, CampRestConfig config = null)
         {
             outcome = new Outcome();

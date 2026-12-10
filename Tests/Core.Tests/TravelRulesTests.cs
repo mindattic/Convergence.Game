@@ -126,6 +126,21 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void A_night_at_a_settlement_inn_gives_well_rested_until_nightfall_and_camp_keeps_it()
+        {
+            // GG-T2771 (§34.5): the Inn grants Well Rested with no Food spent; a later camp rest keeps it, never grants it.
+            var s = Camped();
+            s.World.Food = 0;
+            Assert.That(CampRestService.InnNight(s), Is.True);
+            Assert.That(CampRestService.WellRestedMana(s), Is.EqualTo(100));
+            Assert.That(s.World.Food, Is.EqualTo(0));
+            long until = s.World.WellRestedUntil;
+            Assert.That(CampRestService.Rest(s, out var outcome).Ok, Is.True);
+            Assert.That(outcome.WellRested, Is.False);
+            Assert.That(s.World.WellRestedUntil, Is.EqualTo(until), "camp sleep neither grants nor extends it");
+        }
+
+        [Test]
         public void Medic_wagon_patches_a_share_of_missing_hp_after_a_win_on_the_road()
         {
             var s = Camped();

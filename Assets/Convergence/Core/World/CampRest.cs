@@ -74,6 +74,17 @@ namespace Convergence.Core.World
             return granted;
         }
 
+        /// <summary>GG-T2771 (§34.5): a night at a settlement Inn. The Inn serves the meal (no Food spent) and a proper bed, so
+        /// the party sleeps to morning (<see cref="Sleep"/>) and is always Well Rested until the next nightfall, however late
+        /// it turned in. Camp rest never calls this (GG-T2743).</summary>
+        public static void InnNight(CampNight state, WorldClock clock, CampRestConfig config = null)
+        {
+            config = config ?? new CampRestConfig();
+            state.AteMeal = true;
+            Sleep(state, clock, config);
+            state.WellRestedUntil = NextStartOf(clock, config.NightfallPeriod);
+        }
+
         /// <summary>Camp is broken after only <paramref name="minutesSlept"/> minutes: the clock moves on, the meal is gone
         /// and nothing is gained.</summary>
         public static void BreakCampEarly(CampNight state, WorldClock clock, int minutesSlept = 0)

@@ -15,7 +15,8 @@ namespace Convergence.Meta
     /// (the free camp on entering it: only the first entry stays open), and a wipe (<see cref="Wipe"/>) falls back to the
     /// region's checkpoint fully healed with the same re-lock, never across regions. A camp or a wipe heals HP only, up to the
     /// max HP true wounds leave (GG-T2685, <see cref="TrueWoundRules"/>); a settlement's rest also clears every true wound.
-    /// Well Rested stays settlement-Inn only (§34.5), outside this class.</summary>
+    /// Well Rested is settlement-Inn only (§34.5): a settlement's rest is a night at its Inn (GG-T2771,
+    /// <see cref="CampRestService.InnNight"/>); a camp's never grants it.</summary>
     public static class Checkpoints
     {
         /// <summary>A Camping entry for the merged view: <paramref name="after"/> is the followed entry's
@@ -117,11 +118,28 @@ namespace Convergence.Meta
                     return Result.Fail("Rest only at a camp or a settlement");
             }
             HealAll(s);
-            if (at.Kind == EntryKind.Settlement) TrueWoundRules.HealAll(s); // GG-T2685 (§34.5.6, §34.7): only a settlement heals true wounds
+            if (at.Kind == EntryKind.Settlement)
+            {
+                TrueWoundRules.HealAll(s); // GG-T2685 (§34.5.6, §34.7): only a settlement heals true wounds
+                CampRestService.InnNight(s); // GG-T2771 (§34.5): a night at the settlement Inn leaves the party Well Rested
+            }
             TravelRules.MakeCamp(s);
             s.RegionCheckpoint[region.Id] = Progression.EntryKey(at);
             Progression.Relock(c, s, region.Id, anchor);
             return Result.Success("The party is fully rested");
+        }
+
+        /// <summary>GG-T2771: the Settlement entry the party is camped at in <paramref name="region"/> (off the road, the region's
+        /// checkpoint is that settlement and it is the entry the party stands on), else null: there the hub's rest is a night
+        /// at its Inn (<see cref="Rest"/>).</summary>
+        public static EntryDef SettlementHere(ContentDb c, SaveData s, ThemeDef region)
+        {
+            if (s == null || region == null || TravelRules.OnTheRoad(s)) return null;
+            if (!s.RegionCheckpoint.TryGetValue(region.Id, out var key)) return null;
+            int at = StandingOn(c, s, region);
+            if (at < 0 || at >= region.Entries.Count) return null;
+            var e = region.Entries[at];
+            return e != null && e.Kind == EntryKind.Settlement && Same(Progression.EntryKey(e), key) ? e : null;
         }
 
         /// <summary>Reaching a Settlement entry: it is seen (the entry below opens) and the party rests there, making it the

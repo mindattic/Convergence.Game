@@ -133,7 +133,9 @@ namespace Convergence.App
             mode.style.flexGrow = 1; mode.style.flexShrink = 1; mode.style.minWidth = 0;
             if (inn != null && inn.Open)
             {
-                var rest = RowIcon.IconButton(road ? "Set up camp" : "Rest", RowKind.Station, Rest, "btn--small", modeRow, true, Art.UiIcon("hub-inn"));
+                // GG-T2771 (§34.5): camped at a settlement the rest is a night at its Inn, which leaves the party Well Rested.
+                bool innHere = !road && SettlementHere(c, s) != null;
+                var rest = RowIcon.IconButton(road ? "Set up camp" : innHere ? "Rest at the Inn" : "Rest", RowKind.Station, Rest, "btn--small", modeRow, true, Art.UiIcon("hub-inn"));
                 rest.name = "camp-inn";
                 rest.style.marginLeft = Space.S16;
                 // GG-T2740 (§34.3): setting up camp on the road spends a Camp Kit; with none the button is dimmed (no tap,
@@ -145,6 +147,20 @@ namespace Convergence.App
                 }
             }
             if (inn != null && !inn.Open && !string.IsNullOrEmpty(inn.Hint)) Ui.Note(inn.Hint, banner).name = "locked-inn";
+            // GG-T2771: while Well Rested the banner says so; a tap opens the glossary:well-rested card.
+            bool wellRested = s.World != null && CampRestService.WellRestedMana(s) > 0;
+            if (wellRested)
+            {
+                var rested = Ui.Note("Well Rested until nightfall", banner);
+                rested.name = "camp-well-rested";
+                TermTip(rested, "well-rested");
+            }
+            else if (inn != null && inn.Open && !road && SettlementHere(c, s) != null)
+            {
+                var innTip = Ui.Note("A night at the Inn leaves the party Well Rested", banner);
+                innTip.name = "camp-inn-tip";
+                TermTip(innTip, "well-rested");
+            }
             // GG-T2618 (§34.3.1): camped, the visit ends with Break camp: the caravan takes the road and the region list opens.
             if (!road && s.World != null && RegionScreen.NextRegion(c, s) != null)
             {
@@ -433,6 +449,22 @@ namespace Convergence.App
         internal const string NoKitLine = "No Camp Kit, so you can't set up camp out here. You get one the first time you enter a region, " +
             "one for clearing every 5th stage of a region, and sometimes one from replaying a stage you've cleared.";
 
+        /// <summary>GG-T2771: the Settlement entry the party is camped at in the region it travels, else null.</summary>
+        private static EntryDef SettlementHere(ContentDb c, SaveData s)
+        {
+            var region = RegionScreen.NextRegion(c, s);
+            return region != null ? Checkpoints.SettlementHere(c, s, region) : null;
+        }
+
+        /// <summary>GG-T2771: a tap on <paramref name="el"/> opens the glossary card for <paramref name="term"/> (none: inert).</summary>
+        private static void TermTip(VisualElement el, string term)
+        {
+            var entry = el != null ? App.Content?.TryTerm(term) : null;
+            if (entry == null) return;
+            el.pickingMode = PickingMode.Position;
+            el.RegisterCallback<ClickEvent>(ev => { ev.StopPropagation(); InspectCard.ShowTerm(el, entry); });
+        }
+
         /// <summary>The banner's Rest. GG-T2740 (§34.3): on the road it places a camp first (<see cref="CampKits.MakeCamp"/>,
         /// spending a kit; refused with none); at a camp already made it is free. Then the party eats and sleeps
         /// (<see cref="CampRestService"/>: the meal; no Well Rested, that is a settlement Inn's).</summary>
@@ -449,7 +481,12 @@ namespace Convergence.App
                 var k = region != null ? Checkpoints.MakeCamp(c, s, region.Id, Checkpoints.StandingOn(c, s, region)) : CampKits.MakeCamp(s);
                 if (!k.Ok) { App.Toast(NoKitLine, 3.5f); App.Audio.Sfx("ui.error"); return; }
             }
-            var r = CampRestService.Rest(s, out _);
+            // GG-T2771 (§34.5): camped at a settlement, the rest is a night at its Inn (Checkpoints.Rest: Well Rested too).
+            var settlement = placing ? null : SettlementHere(App.Content, s);
+            var r = settlement != null
+                ? Checkpoints.Rest(App.Content, s, RegionScreen.NextRegion(App.Content, s).Id, settlement)
+                : CampRestService.Rest(s, out _);
+            if (settlement != null && r.Ok) r = Result.Success("A night at the Inn: the party is fully rested and Well Rested");
             int left = CampKits.Count(s);
             App.Toast(placing && r.Ok ? $"Camp made ({left} Camp Kit{(left == 1 ? "" : "s")} left). {r.Message}" : r.Message);
             App.Audio.Sfx(r.Ok ? "battle.heal" : "ui.error");
