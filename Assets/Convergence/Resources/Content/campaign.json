@@ -28,7 +28,7 @@
   "Chapters": [
     {
       "Id": "ch05",
-      "Title": "What Came Down",
+      "Title": "Into the Reddenwood",
       "Stage": "greenvalley-10",
       "Backdrop": "bloom"
     },
@@ -46,19 +46,19 @@
     },
     {
       "Id": "ch07",
-      "Title": "The March on the Anchors",
+      "Title": "Into the Ember Reach",
       "Stage": "swamp-05",
       "Backdrop": "desert"
     },
     {
       "Id": "ch08",
-      "Title": "Morrow Holds",
+      "Title": "Into the Ashfells",
       "Stage": "desert-05",
       "Backdrop": "morrowsshadow"
     },
     {
       "Id": "ch03",
-      "Title": "Where the Beams Go",
+      "Title": "Into the Hoarfrost",
       "Stage": "morrowsshadow-03",
       "Backdrop": "cave"
     },

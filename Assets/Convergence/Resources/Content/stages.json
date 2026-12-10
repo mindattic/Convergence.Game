@@ -586,7 +586,7 @@
   },
   {
     "Id": "lanternroad-03",
-    "Name": "The Lantern Road III",
+    "Name": "The Lantern Road VIII",
     "Theme": "lanternroad",
     "Background": null,
     "Music": "Battle",
@@ -699,7 +699,7 @@
   },
   {
     "Id": "desert-01",
-    "Name": "The Shardfall I",
+    "Name": "The Ember Reach I",
     "Theme": "desert",
     "Background": null,
     "Music": "Battle",
@@ -801,7 +801,7 @@
   },
   {
     "Id": "desert-02",
-    "Name": "The Shardfall II",
+    "Name": "The Ember Reach II",
     "Theme": "desert",
     "Background": null,
     "Music": "Battle",
@@ -932,7 +932,7 @@
     "Rules": [
       "firetrail"
     ],
-    "Name": "The Shardfall III",
+    "Name": "The Ember Reach V",
     "Theme": "desert",
     "Background": null,
     "Music": "Battle",
@@ -1256,7 +1256,7 @@
   },
   {
     "Id": "swamp-03",
-    "Name": "The Arkgrave III",
+    "Name": "The Arkgrave V",
     "Theme": "swamp",
     "Background": null,
     "Music": "Battle",
@@ -1381,7 +1381,7 @@
   },
   {
     "Id": "cave-01",
-    "Name": "The Anchor Wastes I",
+    "Name": "The Hoarfrost I",
     "Theme": "cave",
     "Background": null,
     "Music": "Battle",
@@ -1496,7 +1496,7 @@
     "Rules": [
       "icetrail"
     ],
-    "Name": "The Anchor Wastes II",
+    "Name": "The Hoarfrost II",
     "Theme": "cave",
     "Background": null,
     "Music": "Battle",
@@ -1625,7 +1625,7 @@
     "Rules": [
       "crackingfloor"
     ],
-    "Name": "The Anchor Wastes III",
+    "Name": "The Hoarfrost III",
     "Theme": "cave",
     "Background": null,
     "Music": "Battle",
@@ -1748,7 +1748,7 @@
   },
   {
     "Id": "still-01",
-    "Name": "The Still I",
+    "Name": "The Hoarfrost IV",
     "Theme": "cave",
     "Background": "still",
     "Music": "Battle",
@@ -1866,7 +1866,7 @@
   },
   {
     "Id": "still-02",
-    "Name": "The Still II",
+    "Name": "The Hoarfrost V",
     "Theme": "cave",
     "Background": "still",
     "Music": "Battle",
@@ -1991,7 +1991,7 @@
     "Rules": [
       "landmines"
     ],
-    "Name": "The Still III",
+    "Name": "The Hoarfrost VI",
     "Theme": "cave",
     "Background": "still",
     "Music": "Battle",
@@ -2440,7 +2440,7 @@
   },
   {
     "Id": "cathedral-01",
-    "Name": "The Choir's Cathedral I",
+    "Name": "Halcyon VIII",
     "Theme": "cityruins",
     "Background": "cathedral",
     "Music": "Battle",
@@ -2543,7 +2543,7 @@
     "Rules": [
       "crackingfloor"
     ],
-    "Name": "The Choir's Cathedral II",
+    "Name": "Halcyon IX",
     "Theme": "cityruins",
     "Background": "cathedral",
     "Music": "Battle",
@@ -2647,7 +2647,7 @@
   },
   {
     "Id": "cathedral-03",
-    "Name": "The Choir's Cathedral III",
+    "Name": "Halcyon X",
     "Theme": "cityruins",
     "Background": "cathedral",
     "Music": "Battle",
@@ -2758,7 +2758,7 @@
   },
   {
     "Id": "bloom-01",
-    "Name": "The Bloom I",
+    "Name": "The Reddenwood I",
     "Theme": "bloom",
     "Background": null,
     "Music": "Battle",
@@ -2867,7 +2867,7 @@
   },
   {
     "Id": "bloom-02",
-    "Name": "The Bloom II",
+    "Name": "The Reddenwood II",
     "Theme": "bloom",
     "Background": null,
     "Music": "Battle",
@@ -2972,7 +2972,7 @@
   },
   {
     "Id": "bloom-03",
-    "Name": "The Bloom III",
+    "Name": "The Reddenwood VII",
     "Theme": "bloom",
     "Background": null,
     "Music": "Battle",
@@ -3470,7 +3470,7 @@
     "Rules": [
       "holds-barricades"
     ],
-    "Name": "The Free Holds I",
+    "Name": "The Tithe Moors IV",
     "Theme": "greenvalley",
     "Background": "free-holds",
     "Music": "Battle",
@@ -3564,7 +3564,7 @@
     "Rules": [
       "holds-barricades"
     ],
-    "Name": "The Free Holds II",
+    "Name": "The Tithe Moors V",
     "Theme": "greenvalley",
     "Background": "free-holds",
     "Music": "Battle",
@@ -3664,7 +3664,7 @@
     "Rules": [
       "shardfall-strikes"
     ],
-    "Name": "Deep Shardfall I",
+    "Name": "The Ember Reach VIII",
     "Theme": "desert",
     "Background": null,
     "Music": "Battle",
@@ -3758,7 +3758,7 @@
     "Rules": [
       "shardfall-strikes"
     ],
-    "Name": "Deep Shardfall II",
+    "Name": "The Ember Reach X",
     "Theme": "desert",
     "Background": null,
     "Music": "Battle",
@@ -3858,7 +3858,7 @@
     "Rules": [
       "rising-tide"
     ],
-    "Name": "The Drowned Arks I",
+    "Name": "The Arkgrave VIII",
     "Theme": "swamp",
     "Background": null,
     "Music": "Battle",
@@ -3952,7 +3952,7 @@
     "Rules": [
       "rising-tide"
     ],
-    "Name": "The Drowned Arks II",
+    "Name": "The Arkgrave X",
     "Theme": "swamp",
     "Background": null,
     "Music": "Battle",
@@ -4052,7 +4052,7 @@
     "Rules": [
       "anchor-pull"
     ],
-    "Name": "Under the Anchors I",
+    "Name": "The Hoarfrost VIII",
     "Theme": "cave",
     "Background": null,
     "Music": "Battle",
@@ -4146,7 +4146,7 @@
     "Rules": [
       "anchor-pull"
     ],
-    "Name": "Under the Anchors II",
+    "Name": "The Hoarfrost X",
     "Theme": "cave",
     "Background": null,
     "Music": "Battle",
@@ -4246,7 +4246,7 @@
     "Rules": [
       "crackingfloor"
     ],
-    "Name": "The Underspire I",
+    "Name": "Halcyon IV",
     "Theme": "cityruins",
     "Background": "underspire",
     "Music": "Battle",
@@ -4340,7 +4340,7 @@
     "Rules": [
       "crackingfloor"
     ],
-    "Name": "The Underspire II",
+    "Name": "Halcyon V",
     "Theme": "cityruins",
     "Background": "underspire",
     "Music": "Battle",
@@ -4437,7 +4437,7 @@
   },
   {
     "Id": "morrowsshadow-01",
-    "Name": "Morrow's Shadow I",
+    "Name": "The Ashfells I",
     "Theme": "morrowsshadow",
     "Background": null,
     "Music": "Battle",
@@ -4538,7 +4538,7 @@
   },
   {
     "Id": "morrowsshadow-02",
-    "Name": "Morrow's Shadow II",
+    "Name": "The Ashfells II",
     "Theme": "morrowsshadow",
     "Background": null,
     "Music": "Battle",
@@ -4639,7 +4639,7 @@
   },
   {
     "Id": "morrowsshadow-03",
-    "Name": "Morrow's Shadow III",
+    "Name": "The Ashfells X",
     "Theme": "morrowsshadow",
     "Background": null,
     "Music": "Battle",
@@ -5643,7 +5643,7 @@
   },
   {
     "Id": "bloom-04",
-    "Name": "The Reddenwood IV",
+    "Name": "The Reddenwood III",
     "Theme": "bloom",
     "Background": null,
     "Music": "Battle",
@@ -5770,7 +5770,7 @@
   },
   {
     "Id": "bloom-05",
-    "Name": "The Reddenwood V",
+    "Name": "The Reddenwood IV",
     "Theme": "bloom",
     "Background": null,
     "Music": "Battle",
@@ -5897,7 +5897,7 @@
   },
   {
     "Id": "bloom-06",
-    "Name": "The Reddenwood VI",
+    "Name": "The Reddenwood V",
     "Theme": "bloom",
     "Background": null,
     "Music": "Battle",
@@ -6024,7 +6024,7 @@
   },
   {
     "Id": "bloom-07",
-    "Name": "The Reddenwood VII",
+    "Name": "The Reddenwood VI",
     "Theme": "bloom",
     "Background": null,
     "Music": "Battle",
@@ -6532,7 +6532,7 @@
   },
   {
     "Id": "lanternroad-04",
-    "Name": "The Lantern Road IV",
+    "Name": "The Lantern Road III",
     "Theme": "lanternroad",
     "Background": null,
     "Music": "Battle",
@@ -6659,7 +6659,7 @@
   },
   {
     "Id": "lanternroad-05",
-    "Name": "The Lantern Road V",
+    "Name": "The Lantern Road IV",
     "Theme": "lanternroad",
     "Background": null,
     "Music": "Battle",
@@ -6786,7 +6786,7 @@
   },
   {
     "Id": "lanternroad-06",
-    "Name": "The Lantern Road VI",
+    "Name": "The Lantern Road V",
     "Theme": "lanternroad",
     "Background": null,
     "Music": "Battle",
@@ -6913,7 +6913,7 @@
   },
   {
     "Id": "lanternroad-07",
-    "Name": "The Lantern Road VII",
+    "Name": "The Lantern Road VI",
     "Theme": "lanternroad",
     "Background": null,
     "Music": "Battle",
@@ -7040,7 +7040,7 @@
   },
   {
     "Id": "lanternroad-08",
-    "Name": "The Lantern Road VIII",
+    "Name": "The Lantern Road VII",
     "Theme": "lanternroad",
     "Background": null,
     "Music": "Battle",
@@ -7421,7 +7421,7 @@
   },
   {
     "Id": "swamp-06",
-    "Name": "The Arkgrave VI",
+    "Name": "The Arkgrave III",
     "Theme": "swamp",
     "Background": null,
     "Music": "Battle",
@@ -7548,7 +7548,7 @@
   },
   {
     "Id": "swamp-07",
-    "Name": "The Arkgrave VII",
+    "Name": "The Arkgrave IV",
     "Theme": "swamp",
     "Background": null,
     "Music": "Battle",
@@ -7675,7 +7675,7 @@
   },
   {
     "Id": "swamp-08",
-    "Name": "The Arkgrave VIII",
+    "Name": "The Arkgrave VI",
     "Theme": "swamp",
     "Background": null,
     "Music": "Battle",
@@ -7802,7 +7802,7 @@
   },
   {
     "Id": "swamp-09",
-    "Name": "The Arkgrave IX",
+    "Name": "The Arkgrave VII",
     "Theme": "swamp",
     "Background": null,
     "Music": "Battle",
@@ -7929,7 +7929,7 @@
   },
   {
     "Id": "swamp-10",
-    "Name": "The Arkgrave X",
+    "Name": "The Arkgrave IX",
     "Theme": "swamp",
     "Background": null,
     "Music": "Battle",
@@ -8056,7 +8056,7 @@
   },
   {
     "Id": "desert-06",
-    "Name": "The Ember Reach VI",
+    "Name": "The Ember Reach III",
     "Theme": "desert",
     "Background": null,
     "Music": "Battle",
@@ -8183,7 +8183,7 @@
   },
   {
     "Id": "desert-07",
-    "Name": "The Ember Reach VII",
+    "Name": "The Ember Reach IV",
     "Theme": "desert",
     "Background": null,
     "Music": "Battle",
@@ -8310,7 +8310,7 @@
   },
   {
     "Id": "desert-08",
-    "Name": "The Ember Reach VIII",
+    "Name": "The Ember Reach VI",
     "Theme": "desert",
     "Background": null,
     "Music": "Battle",
@@ -8437,7 +8437,7 @@
   },
   {
     "Id": "desert-09",
-    "Name": "The Ember Reach IX",
+    "Name": "The Ember Reach VII",
     "Theme": "desert",
     "Background": null,
     "Music": "Battle",
@@ -8564,7 +8564,7 @@
   },
   {
     "Id": "desert-10",
-    "Name": "The Ember Reach X",
+    "Name": "The Ember Reach IX",
     "Theme": "desert",
     "Background": null,
     "Music": "Battle",
@@ -8691,7 +8691,7 @@
   },
   {
     "Id": "morrowsshadow-04",
-    "Name": "The Ashfells IV",
+    "Name": "The Ashfells III",
     "Theme": "morrowsshadow",
     "Background": null,
     "Music": "Battle",
@@ -8818,7 +8818,7 @@
   },
   {
     "Id": "morrowsshadow-05",
-    "Name": "The Ashfells V",
+    "Name": "The Ashfells IV",
     "Theme": "morrowsshadow",
     "Background": null,
     "Music": "Battle",
@@ -8945,7 +8945,7 @@
   },
   {
     "Id": "morrowsshadow-06",
-    "Name": "The Ashfells VI",
+    "Name": "The Ashfells V",
     "Theme": "morrowsshadow",
     "Background": null,
     "Music": "Battle",
@@ -9072,7 +9072,7 @@
   },
   {
     "Id": "morrowsshadow-07",
-    "Name": "The Ashfells VII",
+    "Name": "The Ashfells VI",
     "Theme": "morrowsshadow",
     "Background": null,
     "Music": "Battle",
@@ -9199,7 +9199,7 @@
   },
   {
     "Id": "morrowsshadow-08",
-    "Name": "The Ashfells VIII",
+    "Name": "The Ashfells VII",
     "Theme": "morrowsshadow",
     "Background": null,
     "Music": "Battle",
@@ -9326,7 +9326,7 @@
   },
   {
     "Id": "morrowsshadow-09",
-    "Name": "The Ashfells IX",
+    "Name": "The Ashfells VIII",
     "Theme": "morrowsshadow",
     "Background": null,
     "Music": "Battle",
@@ -9453,7 +9453,7 @@
   },
   {
     "Id": "morrowsshadow-10",
-    "Name": "The Ashfells X",
+    "Name": "The Ashfells IX",
     "Theme": "morrowsshadow",
     "Background": null,
     "Music": "Battle",
@@ -9580,7 +9580,7 @@
   },
   {
     "Id": "cave-06",
-    "Name": "The Hoarfrost VI",
+    "Name": "The Hoarfrost VII",
     "Theme": "cave",
     "Background": null,
     "Music": "Battle",
@@ -9707,7 +9707,7 @@
   },
   {
     "Id": "cave-07",
-    "Name": "The Hoarfrost VII",
+    "Name": "The Hoarfrost IX",
     "Theme": "cave",
     "Background": null,
     "Music": "Battle",
