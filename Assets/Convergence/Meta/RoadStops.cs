@@ -1,0 +1,222 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
+
+namespace Convergence.Meta
+{
+    /// <summary>GG-T2818: what one dot paid when the party reached it (<see cref="RoadStops.Reach"/>), for the UI to show.
+    /// Everything here is already applied to the save.</summary>
+    public sealed class RoadPayout
+    {
+        public string DotId;
+        /// <summary>The dot's kind; <see cref="RoadDotKind.Empty"/> when it gave nothing this time (an empty dot, a SideQuest
+        /// with nothing on offer, a region with no drop tables).</summary>
+        public RoadDotKind Kind;
+        public int Gold;
+        public List<ItemCount> Items = new List<ItemCount>();
+        /// <summary>XP each party hero got (a Grind dot).</summary>
+        public int XpEach;
+        /// <summary>(class id, level before, level after) for each hero the XP levelled up.</summary>
+        public List<(string hero, int from, int to)> LevelUps = new List<(string, int, int)>();
+        /// <summary>Skill points each party hero found (a rare find, <see cref="RoadStops.SkillFindChance"/>).</summary>
+        public int SkillPoints;
+        /// <summary>A SideQuest dot's offer: a side-story meeting of the region (played with <see cref="SideStories.Begin"/>)...</summary>
+        public DialogueDef Meeting;
+        /// <summary>...or a request of the region whose hero is not met yet (met at its stage, <see cref="Requests.At"/>).</summary>
+        public RequestDef Request;
+        /// <summary>A Gather or Grind dot picked clean: it regrows after <see cref="RoadStops.RegrowSteps"/> more arrivals.</summary>
+        public bool Regrowing;
+        /// <summary>A Treasure or SideQuest dot whose one payout was already taken.</summary>
+        public bool Taken;
+
+        public bool IsEmpty => Gold == 0 && Items.Count == 0 && XpEach == 0 && SkillPoints == 0 && Meeting == null && Request == null;
+    }
+
+    /// <summary>
+    /// GG-T2818: what each road dot (<see cref="RoadDot"/>) gives when the party steps onto it. Every roll is deterministic
+    /// per dot (a hash of the region, the dot id and what is rolled), so reloading never rerolls.
+    /// <list type="bullet">
+    /// <item>Treasure (once): gold and one item from one of the region's drop tables (its stages' foes').</item>
+    /// <item>Gather (repeatable): 1-2 of one of the region's crafting materials (<see cref="SettlementValidator.RegionMaterials"/>).</item>
+    /// <item>Grind (repeatable): <see cref="GrindXp"/> XP to each party hero.</item>
+    /// <item>SideQuest (once): offers a side-story meeting or an unmet request of the region; none on offer = Empty, and
+    /// the dot can offer one on a later visit.</item>
+    /// <item>Story, SetPiece: nothing here (the entry plays; the battle pays, GG-T2819). Empty: nothing.</item>
+    /// </list>
+    /// Repeat rule (owner, GG-T2804): Gather and Grind pay on every visit after a light cooldown: a dot that paid regrows
+    /// once the party has arrived at <see cref="RegrowSteps"/> dots on this road since (<see cref="RoadSave.Steps"/>). Why
+    /// steps, not time: the play-anywhere pillar wants no clock to wait out, and shuttling between two neighbouring dots
+    /// pays only every other step, so walking on (other dots, fresh dots) always beats camping one dot and no single dot is
+    /// the farm. Skill finds (owner, GG-T2829 owns the rates): a Treasure, a SideQuest offer or a Mystery dot rolls once,
+    /// on its first payout, for a rare <see cref="SkillFindPoints"/> skill point to each party hero.
+    /// </summary>
+    public static class RoadStops
+    {
+        /// <summary>A chest beats one foe's purse: the table's coin roll times this.</summary>
+        public const int TreasureCoinMultiplier = 3;
+        /// <summary>The least gold a Treasure gives (also what one gives in a region with no drop tables).</summary>
+        public const int TreasureMinGold = 25;
+        public const int GatherMin = 1, GatherMax = 2;
+        /// <summary>Small next to a battle's XP: a top-up on the way, not a level.</summary>
+        public const int GrindXp = 20;
+        /// <summary>Dot arrivals on the same road before a Gather or Grind dot pays again.</summary>
+        public const int RegrowSteps = 4;
+        /// <summary>Chance a Treasure, a SideQuest offer or a Mystery dot holds a skill find (rolled once per dot).</summary>
+        public const double SkillFindChance = 0.1;
+        public const int SkillFindPoints = 1;
+
+        /// <summary>The party arrives at dot <paramref name="dotId"/> of <paramref name="regionId"/>'s road (call it after a
+        /// successful <see cref="RegionRoad.Move"/> onto a dot): pays what it holds and records it. Not a dot = an empty payout.</summary>
+        public static RoadPayout Reach(ContentDb c, SaveData s, string regionId, string dotId)
+        {
+            var region = Progression.Region(c, regionId);
+            if (s == null || region == null) return new RoadPayout { DotId = dotId };
+            var dot = RegionRoad.Build(c, s, region.Id).Dot(dotId);
+            return dot == null ? new RoadPayout { DotId = dotId } : Pay(c, s, region, dot);
+        }
+
+        /// <summary><see cref="Reach"/> for a dot already in hand.</summary>
+        public static RoadPayout Pay(ContentDb c, SaveData s, ThemeDef region, RoadDot dot)
+        {
+            var p = new RoadPayout { DotId = dot?.Id, Kind = RoadDotKind.Empty };
+            if (c == null || s == null || region == null || dot?.Id == null) return p;
+            var st = RegionRoad.State(s, region.Id);
+            st.Paid ??= new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            st.Harvested ??= new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            int step = ++st.Steps;
+            bool firstPayout = !st.Paid.Contains(dot.Id);
+            bool canFind = false;
+
+            switch (dot.Kind)
+            {
+                case RoadDotKind.Treasure:
+                    if (!firstPayout) { p.Taken = true; return p; }
+                    p.Kind = RoadDotKind.Treasure;
+                    Treasure(c, region, dot, p);
+                    s.Gold += p.Gold;
+                    foreach (var it in p.Items) s.AddItem(it.Item, it.Count);
+                    st.Paid.Add(dot.Id);
+                    canFind = true;
+                    break;
+
+                case RoadDotKind.SideQuest:
+                    if (!firstPayout) { p.Taken = true; return p; }
+                    if (!Offer(c, s, region, dot, p)) break; // nothing on offer: Empty, try again on a later visit
+                    p.Kind = RoadDotKind.SideQuest;
+                    st.Paid.Add(dot.Id);
+                    canFind = true;
+                    break;
+
+                case RoadDotKind.Gather:
+                case RoadDotKind.Grind:
+                    if (st.Harvested.TryGetValue(dot.Id, out int last) && step - last < RegrowSteps) { p.Regrowing = true; break; }
+                    bool paid = dot.Kind == RoadDotKind.Gather ? Gather(c, s, region, dot, last, p) : Grind(s, p);
+                    if (paid)
+                    {
+                        p.Kind = dot.Kind;
+                        st.Harvested[dot.Id] = step;
+                    }
+                    break;
+            }
+
+            // A Mystery dot's find is its one-time payout (Gather and Grind ones keep their repeat harvests).
+            if (dot.Mystery && dot.Kind != RoadDotKind.Story && dot.Kind != RoadDotKind.SetPiece && firstPayout)
+            {
+                st.Paid.Add(dot.Id);
+                canFind = true;
+            }
+            if (canFind && firstPayout && Roll(region.Id, dot.Id, "skill") < SkillFindChance)
+            {
+                p.SkillPoints = SkillFindPoints;
+                foreach (var hid in s.Party)
+                    if (s.Hero(hid) is HeroSave h) h.SkillPoints += SkillFindPoints;
+            }
+            return p;
+        }
+
+        /// <summary>A deterministic roll in [0, 1) for <paramref name="what"/> at <paramref name="dotId"/>.</summary>
+        public static double Roll(string regionId, string dotId, string what) =>
+            RegionRoad.Seed(regionId, (dotId ?? "") + "#" + what) / 2147483648.0;
+
+        private static int Pick(string regionId, string dotId, string what, int count) =>
+            count <= 0 ? 0 : Math.Min(count - 1, (int)(Roll(regionId, dotId, what) * count));
+
+        /// <summary>The region's drop tables (its stages' foes'), in id order.</summary>
+        public static List<DropTableDef> RegionTables(ContentDb c, ThemeDef region)
+        {
+            var ids = new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var e in region.Entries)
+            {
+                if (e == null || e.Kind != EntryKind.Stage || e.Id == null || !c.Stages.TryGetValue(e.Id, out var stage)) continue;
+                foreach (var wave in stage.Waves)
+                    foreach (var en in wave.Enemies)
+                        if (en != null && c.TryClass(en.Class)?.DropTable is string t && c.DropTables.ContainsKey(t)) ids.Add(t);
+            }
+            return ids.Select(id => c.DropTables[id]).ToList();
+        }
+
+        private static void Treasure(ContentDb c, ThemeDef region, RoadDot dot, RoadPayout p)
+        {
+            var tables = RegionTables(c, region);
+            if (tables.Count == 0) { p.Gold = TreasureMinGold; return; }
+            var table = tables[Pick(region.Id, dot.Id, "table", tables.Count)];
+            int lo = Math.Max(0, table.CoinsMin), hi = Math.Max(lo, table.CoinsMax);
+            p.Gold = Math.Max(TreasureMinGold, (lo + Pick(region.Id, dot.Id, "coins", hi - lo + 1)) * TreasureCoinMultiplier);
+            var items = table.Entries.Where(e => e?.Item != null && c.Items.ContainsKey(e.Item)).ToList();
+            if (items.Count == 0) return;
+            var de = items[Pick(region.Id, dot.Id, "item", items.Count)];
+            int min = Math.Max(1, de.Min), max = Math.Max(min, de.Max);
+            p.Items.Add(new ItemCount { Item = de.Item, Count = min + Pick(region.Id, dot.Id, "count", max - min + 1) });
+        }
+
+        /// <summary>One of the region's materials; <paramref name="harvest"/> (the step it last paid) varies each regrowth.</summary>
+        private static bool Gather(ContentDb c, SaveData s, ThemeDef region, RoadDot dot, int harvest, RoadPayout p)
+        {
+            var materials = SettlementValidator.RegionMaterials(c, region).OrderBy(m => m, StringComparer.OrdinalIgnoreCase).ToList();
+            if (materials.Count == 0) return false;
+            string salt = "gather" + harvest;
+            string item = materials[Pick(region.Id, dot.Id, salt, materials.Count)];
+            int n = GatherMin + Pick(region.Id, dot.Id, salt + "n", GatherMax - GatherMin + 1);
+            s.AddItem(item, n);
+            p.Items.Add(new ItemCount { Item = item, Count = n });
+            return true;
+        }
+
+        private static bool Grind(SaveData s, RoadPayout p)
+        {
+            bool any = false;
+            foreach (var hid in s.Party)
+            {
+                var h = s.Hero(hid);
+                if (h == null) continue;
+                any = true;
+                int before = Progression.Level(h);
+                h.TotalXp += Domestication.XpFor(h, GrindXp);
+                int after = Progression.Level(h);
+                if (after > before) p.LevelUps.Add((h.ClassId, before, after));
+                h.SkillPoints += Formulas.SkillPointsForLevelUp(before, after);
+            }
+            if (any) p.XpEach = GrindXp;
+            return any;
+        }
+
+        /// <summary>What a SideQuest dot can offer now: the region's side-story meetings, then its requests whose hero is
+        /// not owned and not met yet (a request's stage is one of the region's).</summary>
+        private static bool Offer(ContentDb c, SaveData s, ThemeDef region, RoadDot dot, RoadPayout p)
+        {
+            var meetings = SideStories.Meetings(c, s, region.Id);
+            var stages = new HashSet<string>(region.Entries.Where(e => e?.Kind == EntryKind.Stage && e.Id != null).Select(e => e.Id),
+                StringComparer.OrdinalIgnoreCase);
+            var requests = c.Requests.Where(r => r?.Id != null && r.Entry != null && stages.Contains(r.Entry)
+                && Requests.State(s, r) == RequestState.NotMet && s.Hero(r.Hero) == null).ToList();
+            int n = meetings.Count + requests.Count;
+            if (n == 0) return false;
+            int i = Pick(region.Id, dot.Id, "offer", n);
+            if (i < meetings.Count) p.Meeting = meetings[i];
+            else p.Request = requests[i - meetings.Count];
+            return true;
+        }
+    }
+}

@@ -46,6 +46,14 @@ namespace Convergence.Meta
         /// <summary>The latest road checkpoint (a Settlement reached, a set piece won, a camp made): a wipe returns the party
         /// here. null = none yet: the region's checkpoint entry (<see cref="SaveData.RegionCheckpoint"/>), else its start.</summary>
         public string Checkpoint;
+        /// <summary>GG-T2818: dots whose one-time payout is taken (<see cref="RoadStops"/>): a Treasure opened, a SideQuest
+        /// offered, a Mystery dot's skill find rolled. Gather and Grind keep paying (see <see cref="Harvested"/>).</summary>
+        public HashSet<string> Paid = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        /// <summary>GG-T2818: dot arrivals on this road so far (<see cref="RoadStops.Reach"/>): the clock Gather and Grind
+        /// dots regrow by.</summary>
+        public int Steps;
+        /// <summary>GG-T2818: each Gather or Grind dot's <see cref="Steps"/> when it last paid.</summary>
+        public Dictionary<string, int> Harvested = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
     }
 
     /// <summary>GG-T2621: one request's progress (<see cref="SaveData.Requests"/>).</summary>
