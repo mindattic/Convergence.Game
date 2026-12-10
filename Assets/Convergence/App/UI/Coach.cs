@@ -226,6 +226,8 @@ namespace Convergence.App
             veil.style.justifyContent = Justify.Center;
             veil.style.paddingTop = GameApp.SafeTop + Space.S48;
             veil.style.paddingBottom = GameApp.SafeBottom + Space.S48;
+            veil.style.paddingLeft = GameApp.SafeLeft;
+            veil.style.paddingRight = GameApp.SafeRight;
             layer.Add(veil);
             card = Ui.Panel(veil, null, false, lesson.CardName);
             Fit.Center(card);
@@ -360,7 +362,8 @@ namespace Convergence.App
             caption.AddToClassList("window--compact");
             caption.pickingMode = PickingMode.Position;
             caption.style.position = Position.Absolute;
-            caption.style.left = caption.style.right = Fit.Inset + Fit.Edge;
+            caption.style.left = Fit.Inset + Fit.Edge + GameApp.SafeLeft;
+            caption.style.right = Fit.Inset + Fit.Edge + GameApp.SafeRight; // GG-T2835: inside the side insets
             var row = Ui.El("row", caption);
             row.style.alignItems = Align.Center;
             captionText = Ui.Para(s.Caption ?? "", row);

@@ -283,6 +283,7 @@ namespace Convergence.App
             var veil = pauseVeil = Ui.El("fill veil col center", overlay);
             veil.name = "pause-veil";
             veil.pickingMode = PickingMode.Position;
+            Ui.SafeArea(veil); // GG-T2835
             PauseBattle();
             var w = Ui.Window("Paused", veil);
             w.style.width = Length.Percent(72);

@@ -135,6 +135,7 @@ namespace Convergence.App
             var veil = Ui.El("fill veil col center", app.Overlay);
             veil.name = VeilName;
             veil.pickingMode = PickingMode.Position;
+            Ui.SafeArea(veil); // GG-T2835
             veil.style.backgroundColor = Palette.Ink.WithA(0.9f);
             veil.style.opacity = 0f;
             var w = Ui.Window(null, veil);

@@ -296,6 +296,7 @@ namespace Convergence.App
             var veil = Ui.El("fill veil col center", App.Overlay);
             veil.name = "camp-menu-veil";
             veil.pickingMode = PickingMode.Position;
+            Ui.SafeArea(veil); // GG-T2835
             var w = Ui.Window("Menu", veil);
             w.style.width = Length.Percent(72);
             void Close() => veil.RemoveFromHierarchy();

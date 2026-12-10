@@ -81,6 +81,7 @@ namespace Convergence.App
             var veil = Ui.El("fill veil col center", app.Overlay);
             veil.name = "lucky-reveal";
             veil.pickingMode = PickingMode.Position;
+            Ui.SafeArea(veil); // GG-T2835
             var gem = Ui.El(null, veil);
             gem.style.width = gem.style.height = Size.Gem;
             var tex = Art.ItemIcon(Crafting.DiamondId);

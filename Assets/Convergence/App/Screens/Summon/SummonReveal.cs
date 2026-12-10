@@ -44,7 +44,8 @@ namespace Convergence.App
                 skip = Ui.Button("Skip", () => Summary(), "btn--small", veil);
                 skip.name = "summon-reveal-skip";
                 skip.style.position = Position.Absolute;
-                skip.style.top = skip.style.right = Space.S24;
+                skip.style.top = GameApp.SafeTop + Space.S24; // GG-T2835: inside the insets
+                skip.style.right = GameApp.SafeRight + Space.S24;
                 skip.RegisterCallback<ClickEvent>(e => e.StopPropagation());
             }
 

@@ -191,6 +191,7 @@ namespace Convergence.App
             var def = App.Content.TryClass(speakerClassId);
             var veil = Ui.El("fill veil col center", App.Overlay);
             veil.pickingMode = PickingMode.Position;
+            Ui.SafeArea(veil); // GG-T2835
             veil.style.backgroundColor = Palette.Vfx.Void.WithA(0.7f);
 
             var row = Ui.El("row", veil);
