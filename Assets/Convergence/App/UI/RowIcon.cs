@@ -350,7 +350,8 @@ namespace Convergence.App
         public const string InlineClass = "icon-inline";
 
         /// <summary>A small row in <paramref name="parent"/> that starts with set icon <paramref name="id"/> at
-        /// <see cref="Size.IconInline"/>; the caller adds the label to it, which wraps beside the icon.</summary>
+        /// <see cref="Size.IconInline"/>; the caller adds the label to it, one line beside the icon (shrinks, then
+        /// marquees, GG-T2811); a paragraph (<c>kit-text</c>) added to it still wraps.</summary>
         public static VisualElement Line(string id, VisualElement parent)
         {
             var row = Ui.El("icon-line", parent);

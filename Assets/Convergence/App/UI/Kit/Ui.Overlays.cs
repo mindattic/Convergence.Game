@@ -33,7 +33,7 @@ namespace Convergence.App
             veil.pickingMode = PickingMode.Position;
             var w = Panel(veil, null, false, name);
             w.style.width = Length.Percent(ModalWidthPct);
-            if (title != null) Heading(title, w).style.whiteSpace = WhiteSpace.Normal;
+            if (title != null) Heading(title, w); // one line (.kit-heading is nowrap): shrinks, then marquees (GG-T2811)
             veil.userData = onCancel ?? (Action)(() => veil.RemoveFromHierarchy());
             if (animate && !Tween.Calm) { veil.style.opacity = 0f; app.StartCoroutine(Tween.Fade(veil, 0f, 1f, Timing.Quick)); }
             return w;

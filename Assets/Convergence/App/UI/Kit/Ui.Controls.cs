@@ -199,7 +199,7 @@ namespace Convergence.App
             bar.pickingMode = PickingMode.Position;
             var text = Text(string.IsNullOrEmpty(spend) ? "Tap OK to confirm." : spend, "kit-text commit-bar__spend grow", bar);
             text.name = "commit-spend";
-            text.style.whiteSpace = WhiteSpace.Normal;
+            text.style.whiteSpace = WhiteSpace.NoWrap; // one line: shrinks, then marquees (GG-T2811)
             var cancel = IconButton(RowKind.Close, ClearCommit, bar, Size.IconButton, "btn--small");
             cancel.name = "commit-cancel";
             var ok = RowIcon.IconButton("OK", RowKind.Confirm, () =>

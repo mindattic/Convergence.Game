@@ -296,9 +296,9 @@
    wears below 60%") stays readable dim text (4.9:1) instead of dim at 42% opacity (1.8:1). GG-T1864: 0.6, not 0.45, so a grey label that still informs (the shop's "More stock after ..." row) clears 4.5:1, not 3.76. GG-T2227: 0.65, so a locked Rare name (the Alchemist's Shadow Mana) clears it too, not 4.4. */
 .menu-row--disabled .menu-label, .menu-row--disabled .menu-value, .menu-row--disabled .menu-icon,
 .menu-row--disabled .marquee { opacity: 0.65; }
-.menu-label { flex-grow: 1; font-size: var(--type-base); flex-shrink: 1; min-width: 0; white-space: normal; }
+.menu-label { flex-grow: 1; font-size: var(--type-base); flex-shrink: 1; min-width: 0; white-space: nowrap; }
 /* A long value (a locked station's "Opens after …" hint) wraps rather than clipping or squeezing the label. */
-.menu-value { font-size: var(--type-base); -unity-text-align: middle-right; margin-left: var(--space-16); flex-shrink: 1; white-space: normal; }
+.menu-value { font-size: var(--type-base); -unity-text-align: middle-right; margin-left: var(--space-16); flex-shrink: 1; white-space: nowrap; }
 /* GG-T2611: MarqueeLabel (RegionScreen entry names): one line at its own size; wider than its box it scrolls (Marquee.cs),
    with Reduce Motion it wraps onto a second line like every other marquee (GG-T1902, GG-T2735). */
 .marquee-label { white-space: nowrap; flex-grow: 1; flex-shrink: 1; min-width: 0; }
@@ -310,7 +310,9 @@
 .icon-inline { width: var(--size-icon-inline); height: var(--size-icon-inline); flex-shrink: 0; margin-right: var(--space-8); background-size: contain; }
 .icon-inline--value { margin-left: var(--space-16); }
 .icon-line { flex-direction: row; align-items: center; }
-.icon-line > Label { flex-grow: 1; flex-shrink: 1; white-space: normal; }
+.icon-line > Label { flex-grow: 1; flex-shrink: 1; min-width: 0; white-space: nowrap; }
+/* GG-T2811: a paragraph set beside an icon (a lock reason, a set bonus) is long-form and keeps wrapping. */
+.icon-line > .kit-text { white-space: normal; }
 
 /* ── Buttons ─────────────────────────────────────────────────────────────── */
 /* Every button stands on a darker lip (the thick bottom border). Pressing sinks it onto the lip. */
@@ -328,6 +330,8 @@
     color: var(--color-white);
     font-size: var(--type-base);
     -unity-text-align: middle-center;
+    /* GG-T2811: button text is one line: TextFit shrinks it, then marquees it (never wraps, never ellipsizes). */
+    white-space: nowrap;
 }
 .btn:hover { background-color: var(--color-btn-hover); }
 .btn--primary { background-color: var(--color-btn-primary); border-color: var(--color-btn-primary-rim); border-bottom-color: var(--color-btn-primary-lip); }
@@ -430,14 +434,14 @@
 .kit-tile { flex-grow: 1; flex-basis: 30%; min-width: 0; min-height: 160px; padding: var(--space-8) var(--space-4); margin: var(--space-12); align-items: center; justify-content: center; border-top-width: 6px; border-color: var(--color-clear); background-color: var(--color-chrome); } /* a chrome pane, so its label reads over any backdrop (GG-T2085) */
 .kit-tile > .menu-icon { width: var(--size-icon); height: var(--size-icon); margin: 0; } /* row role, docs/ICONS.md (GG-T2085) */
 .kit-tile-label { font-size: var(--type-base); -unity-text-align: middle-center; color: var(--color-label); max-width: 100%; }
-.kit-tile-value { font-size: var(--type-base); -unity-text-align: middle-center; color: var(--color-label); max-width: 100%; white-space: normal; }
+.kit-tile-value { font-size: var(--type-base); -unity-text-align: middle-center; color: var(--color-label); max-width: 100%; white-space: nowrap; }
 .kit-tile.is-pressed { border-color: var(--color-mana); background-color: var(--color-mana-tint); }
 .kit-tile--locked > .menu-icon { opacity: 0.6; } /* the padlock marks it; the label keeps its contrast (GG-T2085) */
 /* GG-T1972: the Equip tab's slot grid, four thumbnails a row; names wrap, never cut off */
 .equip-grid { justify-content: center; } /* GG-T2416: 11 slots read 4/4/3 with the short last row centred, no hole */
 .equip-cell { flex-basis: 25%; flex-grow: 0; flex-shrink: 0; } /* one column of the grid; its tile fills it, so a row's tiles share one height */
 .equip-tile { flex-basis: auto; height: auto; min-height: 160px; padding: var(--space-8) var(--space-4); justify-content: flex-start; }
-.equip-tile > .kit-tile-label, .equip-tile > .kit-tile-value { white-space: normal; }
+.equip-tile > .kit-tile-label, .equip-tile > .kit-tile-value { white-space: nowrap; }
 .equip-tile--selected { border-color: var(--color-mana); background-color: var(--color-well); translate: 0 3px; scale: 0.985 0.985; }
 
 /* ── Tabs ────────────────────────────────────────────────────────────────── */
@@ -509,8 +513,8 @@
    One look for every menu: four type sizes (title 60 in the header, heading 48, body 40, caption 30), windows 24 px from
    the edge and 16 apart, 132-px rows 24 apart, notes indented to the row label. Screens use Ui's kit builders, which put
    these classes on; a screen never sets its own font size, padding or margin. */
-.kit-heading { font-size: var(--type-base); color: var(--color-white); }
-.kit-name { font-size: var(--type-base); color: var(--color-white); }
+.kit-heading { font-size: var(--type-base); color: var(--color-white); white-space: nowrap; }
+.kit-name { font-size: var(--type-base); color: var(--color-white); white-space: nowrap; }
 .kit-text { font-size: var(--type-base); white-space: normal; }
 .kit-caption { font-size: var(--type-base); }
 .kit-section { font-size: var(--type-base); color: var(--color-gold); margin: var(--space-16) 0 var(--space-4) 0; }
@@ -527,7 +531,7 @@
 .diamond-step { flex-grow: 1; flex-shrink: 1; min-width: 0; padding: 0 var(--space-4); }
 .kit-field { flex-direction: row; align-items: center; margin: var(--space-4) 0; }
 .kit-field__label { width: 220px; flex-shrink: 0; font-size: var(--type-base); color: var(--color-dim); }
-.kit-field__value { flex-grow: 1; flex-shrink: 1; min-width: 0; font-size: var(--type-base); white-space: normal; }
+.kit-field__value { flex-grow: 1; flex-shrink: 1; min-width: 0; font-size: var(--type-base); white-space: nowrap; }
 .kit-empty { font-size: var(--type-base); color: var(--color-dim); white-space: normal; -unity-text-align: middle-center; padding: var(--space-24); }
 /* A text box (Ui.Input, GG-T2089): an ink well in a frame rim, a full target tall; multiline wraps from the top left. */
 .kit-input { font-size: var(--type-base); margin: var(--space-8) 0; min-height: var(--size-target); }
@@ -584,7 +588,7 @@
 .kit-empty-state__line > .kit-text { flex-grow: 1; flex-shrink: 1; }
 /* GG-T2048: the kit's chip, badge, segmented control, progress bar and sheet (DESIGN_SYSTEM §3, §4). A chip or segment
    that is selected shows pressed in (R3): the dark well, a dark top edge, sunk. */
-.kit-badge { min-width: 44px; padding: 0 var(--space-8); border-radius: var(--radius-22); background-color: var(--color-alert); color: var(--color-white); font-size: var(--type-base); -unity-text-align: middle-center; }
+.kit-badge { min-width: 44px; padding: 0 var(--space-8); border-radius: var(--radius-22); background-color: var(--color-alert); color: var(--color-white); font-size: var(--type-base); -unity-text-align: middle-center; white-space: nowrap; }
 .kit-chip { flex-direction: row; align-items: center; align-self: flex-start; padding: var(--space-4) var(--space-16); margin: var(--space-4); border-radius: var(--radius-22); border-width: 2px; border-color: var(--color-frame); background-color: var(--color-badge); }
 .kit-chip__label { font-size: var(--type-base); white-space: nowrap; }
 .kit-chip--tap { min-height: var(--size-target); margin: var(--space-12); padding: 0 var(--space-24); }
@@ -596,11 +600,11 @@
 /* GG-T2222: the vendor menu sits one gutter (24) above the safe bottom: the page body's 8 plus this 16. */
 .vendor-menu { margin-bottom: var(--space-16); }
 .kit-segmented { flex-direction: row; flex-wrap: nowrap; align-items: stretch; padding: 0 var(--space-12); }
-.kit-segment { flex-grow: 1; flex-shrink: 1; flex-basis: 0; padding: 0 var(--space-16); white-space: normal; }
+.kit-segment { flex-grow: 1; flex-shrink: 1; flex-basis: 0; padding: 0 var(--space-16); white-space: nowrap; }
 .kit-segment--selected { border-bottom-width: 3px; border-top-color: var(--color-well-edge); translate: 0 6px; background-color: var(--color-btn-pressed); }
 .kit-progress { flex-direction: row; align-items: center; }
 .kit-progress__gauge { flex-grow: 1; }
-.kit-progress__label { margin-left: var(--space-16); }
+.kit-progress__label { margin-left: var(--space-16); white-space: nowrap; }
 
 /* ── Portrait card ───────────────────────────────────────────────────────── */
 .card {
