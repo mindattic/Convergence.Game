@@ -321,7 +321,8 @@ namespace Convergence.App
                 var icon = t.KindIcon(NavKind(tab.Id), Art.UiIcon("nav-" + tab.Id));
                 if (!tab.Open) RowIcon.Badge(icon, RowKind.Locked, "locked", acts: true); // GG-T2767
                 Marquee(Text(tab.Label, "kit-navtab-label", t));
-                if (!string.IsNullOrEmpty(tab.Badge)) Badge(tab.Badge, t, "kit-navtab-badge").name = "nav-badge";
+                // GG-T2792: the "!" only flags news on the tab's screen, whose own New badges tip; the tab's tap goes there.
+                if (!string.IsNullOrEmpty(tab.Badge)) NoTip(Badge(tab.Badge, t, "kit-navtab-badge"), "flags news on the tab's screen, whose New badges explain it").name = "nav-badge";
                 string id = tab.Id, hint = tab.Hint;
                 if (tab.Open) Tappable(t, () => NavGo(app, id));
                 else Tappable(t, () => app.Toast(hint), "ui.error");

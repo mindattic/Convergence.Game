@@ -95,6 +95,7 @@ namespace Convergence.App
 
             Hp = new VisualElement { pickingMode = PickingMode.Ignore };
             Hp.AddToClassList("gauge");
+            Ui.NoTip(Hp, "board stays tappable: the unit hold card shows its HP"); // GG-T2792
             Hp.style.position = Position.Absolute;
             Hp.style.left = Space.S16; Hp.style.right = Space.S16; Hp.style.bottom = Space.S8; Hp.style.height = Size.HpBar;
             HpFill = new VisualElement { name = "fill" };

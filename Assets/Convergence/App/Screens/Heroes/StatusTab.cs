@@ -108,7 +108,7 @@ namespace Convergence.App
                 if (passive != null)
                 {
                     field.Q<Label>("value").style.flexGrow = 0f;
-                    var mark = RowIcon.SetIcon("itemcat-enchanted", RowIcon.InlineClass);
+                    var mark = Ui.TapTip(RowIcon.SetIcon("itemcat-enchanted", RowIcon.InlineClass), "enchanted"); // GG-T2792
                     Ui.Margin(mark, left: Space.S16);
                     field.Add(mark);
                     Ui.Text(passive.Name, "kit-field__value " + tone, field);

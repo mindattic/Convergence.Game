@@ -355,7 +355,8 @@ namespace Convergence.App
         {
             var row = Ui.El("icon-line", parent);
             row.Add(Tip(SetIcon(id, InlineClass), id, Acts(parent)));
-            return row;
+            // GG-T2792: the line's explanation is its leading icon (tipped, or NoTip when it names nothing).
+            return Ui.NoTip(row, "its leading icon carries the tap-tip");
         }
 
         /// <summary>GG-T2769: the glossary key a stat, currency or item-kind set icon explains (<see cref="Ui.TapTip{T}(T, string, bool?)"/>),
@@ -390,7 +391,8 @@ namespace Convergence.App
         private static VisualElement Tip(VisualElement icon, string id, bool acts)
         {
             var key = TermFor(id);
-            return key == null ? icon : Ui.TapTip(icon, key, acts);
+            // GG-T2792: a lock, tick or slot icon names nothing; the label beside it says what it is.
+            return key == null ? Ui.NoTip(icon, "names nothing to explain (a lock, a tick, a slot): its label says it") : Ui.TapTip(icon, key, acts);
         }
 
         /// <summary>True when <paramref name="e"/> or an ancestor takes taps (a button or a menu row).</summary>

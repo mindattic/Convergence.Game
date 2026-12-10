@@ -33,12 +33,33 @@ reason)` marker in code (`App/UI/Kit/Ui.TapTip.cs`), one per deliberate exceptio
 | `PaywallUi.Run` (the job gauge) | a paid job's transient progress bar under its own label |
 | `InspectCard.Buff`, `InspectCard.Unit` (status pips) | inside the card that is itself the explanation: the name, kind and effect lines beside them (GG-T2789) |
 | `InspectCard.TameSection`, `TrustSection` (Bond/Trust gauges) | same: the Bond/Trust label and the note under each gauge (GG-T2789) |
+| `BattleScreen.Timeline` (the `tl-status` pip) | unpickable over the timeline: the turn icon's own tap card names the status (GG-T2791) |
+| `BoardView` (the unit card's HP gauge) | unpickable over the board so a board tap is never swallowed; the unit hold card shows its HP (GG-T2792) |
+| `Ui.NavBar` (the tab's `!` badge) | only flags news on the tab's screen, whose own New badges tip; the tab's tap goes there (GG-T2792) |
+| `WorldMapLabels.Sign` (the roadsign icon) | map decoration, unpickable so the map pans; the sign's board names where the road goes (GG-T2792) |
+| `RowIcon.Line` (the `icon-line` row) | its leading icon carries the tip (GG-T2792) |
+| `RowIcon` icons with no `TermFor` term (lock, tick, equipment slot) | name nothing to explain; the label beside them says what they are (GG-T2792) |
 
 Tipped by GG-T2789: `Ui.RoleBadge` explains itself everywhere (`Ui.RoleEntry`: the role's glossary term when Prose has
 one, else `Ui.RoleBlurb`; long-press on Party cards and the Mercenary board rows, whose tap acts), the LevelUp XP bar
 (`xp`), the PostBattle wanderer Trust gauge (`trust` plus "Ended at N / M.", replacing its hover `tooltip`), the ShopHub
-offer cosmetics chip (new seeded term `cosmetic`). Still open (split-off ticket): the static source-scan test
-(Tests/Core.Tests) for new untipped constructions with its reasoned allowlist, and a live `harness taptip` run.
+offer cosmetics chip (new seeded term `cosmetic`).
+
+**Done in GG-T2791:** the static source-scan test `Tests/Core.Tests/TapTipSourceScanTests.cs` flags any tracked
+construction in App (a non-button `Ui.Chip`, `Ui.Badge`/`Gauge`/`ProgressBar`/`StatusPip`, a term-less `RowIcon.Badge`,
+`order-pips`, `kind-icon__badge`, `true-wound-pip`) with no `TapTip`/`NoTip` in the same statement or the few lines
+after it. Its allowlist names each site tipped another way, with the reason: `IntentChip` (NoTips both intent chips),
+the Hud `StatusRow`, the vanished pip (inside its own tapped chip); an allowlist entry no site uses fails too. Wired at
+the same time: the Timeline `tl-status` pip (NoTip), the Bestiary New badge (`bestiary-new`) and the Blacksmith
+ReadyChip (`recipe-ready`, both new seeded terms), RegionScreen's stage and settlement badges (`cleared`/`new`/`locked`,
+beat badges `beat-seen`/`beat-new`) and `TrueWoundUi.Gauge`'s unwounded HP bar (`hp` with a live line).
+
+**Live gate, GG-T2792:** the first full `python tools/harness.py taptip` run (dev player built from main) found 52
+untipped elements: the nav tab `!` badge on 12 screens, the world-map roadsign icon, every `icon-line` row (Party
+facts, Status HP/Level/XP/Skill points and stat column, Equip compare: their icons were tipped, the rows were not), 11
+term-less icons on Status (equipment slot prefixes, proficiency ticks) and the 5 unit HP gauges on the board. Fixed
+with the `NoTip` exceptions listed in the table above, plus the Status enchanted-gear mark tipping `enchanted`. The
+re-run printed `TAPTIP OK`: 0 gaps on all 17 screens and the battle.
 
 ## How to re-run it
 

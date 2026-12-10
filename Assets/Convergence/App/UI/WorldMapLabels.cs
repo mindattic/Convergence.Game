@@ -268,6 +268,7 @@ namespace Convergence.App
             face.style.alignItems = Align.Center;
             var icon = RowIcon.SetIcon(WorldMapMarkers.Icon(MapMarker.Roadsign), RowIcon.InlineClass);
             icon.name = "worldmap-roadsign-icon";
+            Ui.NoTip(icon, "map decoration, unpickable so the map pans; the sign's board names where the road goes"); // GG-T2792
             icon.style.marginRight = Space.S4;
             if (!readable) icon.style.opacity = 0.6f;
             face.Add(icon);
