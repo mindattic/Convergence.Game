@@ -274,6 +274,12 @@ namespace Convergence.Meta
             return IsRegionOpen(c, s, region, cleared) && entry <= Frontier(s, region, cleared);
         }
 
+        /// <summary>The entry at <paramref name="entry"/> has been passed (-1, the region's start, always has): its region is
+        /// open and the entry is above the <see cref="Frontier"/>, so the one below it is open. A camp after it can be placed or
+        /// rested at, and a Battle major on the road (<see cref="RegionRoad.CanMove"/>) can be walked past.</summary>
+        public static bool IsPassed(ContentDb c, SaveData s, ThemeDef region, int entry) =>
+            entry == -1 || (region != null && entry >= 0 && entry < region.Entries.Count && IsRegionOpen(c, s, region) && entry < Frontier(c, s, region));
+
         /// <summary>A stage entry can be fought: its region is open and only beats stand between the frontier and it (they
         /// play on the way into the stage, as its ThemeStart/StageStart dialogues did before the list screen).</summary>
         public static bool IsStageEntryOpen(ContentDb c, SaveData s, ThemeDef region, int entry)

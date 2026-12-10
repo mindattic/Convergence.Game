@@ -60,17 +60,12 @@ namespace Convergence.Meta
         public static int StandingOn(ContentDb c, SaveData s, ThemeDef region) =>
             region == null ? -1 : Math.Min(Progression.Frontier(c, s, region), region.Entries.Count) - 1;
 
-        /// <summary>The entry at <paramref name="entry"/> has been passed (-1, the region's start, always has): a camp after it
-        /// can be placed or rested at.</summary>
-        private static bool Passed(ContentDb c, SaveData s, ThemeDef region, int entry) =>
-            entry == -1 || (entry >= 0 && entry < region.Entries.Count && Progression.IsRegionOpen(c, s, region) && entry < Progression.Frontier(c, s, region));
-
         /// <summary>Places a Camping entry after content entry <paramref name="entry"/> (-1 = the region's start), which must
         /// already be passed. Returns true when a new camp was placed; false when one is already there or it can't be.</summary>
         public static bool Place(ContentDb c, SaveData s, string regionId, int entry)
         {
             var region = Progression.Region(c, regionId);
-            if (s == null || region == null || !Passed(c, s, region, entry)) return false;
+            if (s == null || region == null || !Progression.IsPassed(c, s, region, entry)) return false;
             string after = entry < 0 ? "" : Progression.EntryKey(region.Entries[entry]);
             if (HasCamp(s, region.Id, after)) return false;
             s.Camps.Add(new PlacedCamp { Region = region.Id, After = after });
@@ -84,7 +79,7 @@ namespace Convergence.Meta
         {
             var region = Progression.Region(c, regionId);
             if (s == null || region == null) return Result.Fail("Nowhere to camp");
-            if (!Passed(c, s, region, entry)) return Result.Fail("Camp only where the party has reached");
+            if (!Progression.IsPassed(c, s, region, entry)) return Result.Fail("Camp only where the party has reached");
             string after = entry < 0 ? "" : Progression.EntryKey(region.Entries[entry]);
             bool placed = !HasCamp(s, region.Id, after);
             if (placed)
@@ -109,7 +104,7 @@ namespace Convergence.Meta
             {
                 case EntryKind.Camp:
                     if (anchor < -1 || !HasCamp(s, region.Id, at.Id)) return Result.Fail("No camp here");
-                    if (!Passed(c, s, region, anchor)) return Result.Fail("That camp is past the party");
+                    if (!Progression.IsPassed(c, s, region, anchor)) return Result.Fail("That camp is past the party");
                     break;
                 case EntryKind.Settlement:
                     if (anchor < 0 || !Progression.IsEntryOpen(c, s, region, anchor)) return Result.Fail("The party hasn't reached it");
