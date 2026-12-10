@@ -10,7 +10,8 @@ using static Convergence.Tests.TestKit;
 namespace Convergence.Tests
 {
     /// <summary>The Choir's Cathedral (GG-T350, BIBLE §22.3.3, STORY.md §5): the main campaign's finale at the top of
-    /// Halcyon's spire, built from four landscapes the owner made. The organ is the Hierarch's reservoir and the Choir
+    /// Halcyon's spire, built from four landscapes the owner made; its stages (cathedral-01..03) are folded into Halcyon
+    /// (<c>cityruins</c>) by the 8-region campaign (GG-T2780). The organ is the Hierarch's reservoir and the Choir
     /// sings the tithe up into it; the Hierarch is its own enemy class now, no longer the playable Vampire.</summary>
     public class CathedralTests
     {
@@ -25,34 +26,28 @@ namespace Convergence.Tests
             cls == "hierarch" || cls.StartsWith("cultist") || cls.StartsWith("heavytrooper") || cls.StartsWith("ceramicknight") || cls.StartsWith("templar") || cls.StartsWith("cyberzombie");
 
         [Test]
-        public void The_cathedral_follows_halcyon_as_the_last_main_chapter_and_validates()
+        public void The_cathedral_stages_end_halcyon_and_the_campaign_and_validate()
         {
             var db = Real;
-            var ids = db.Campaign.Themes.Select(t => t.Id).ToList();
-            Assert.That(ids.IndexOf("cathedral"), Is.EqualTo(ids.IndexOf("cityruins") + 1));
-            Assert.That(ids.IndexOf("bloom"), Is.EqualTo(ids.IndexOf("cathedral") + 1), "the postgame starts after it (GG-T347: with The Bloom)");
-            var cathedral = db.Campaign.Themes.Single(t => t.Id == "cathedral");
-            Assert.That(cathedral.Name, Is.EqualTo("The Choir's Cathedral"));
-            Assert.That(cathedral.MilestoneReward, Is.Not.Null);
-            Assert.That(cathedral.Stages, Is.EqualTo(new[] { "cathedral-01", "cathedral-02", "cathedral-03" }));
+            var stages = new[] { "cathedral-01", "cathedral-02", "cathedral-03" };
+            var halcyon = db.Campaign.Themes.Single(t => t.Id == "cityruins");
+            Assert.That(halcyon.Stages.Skip(halcyon.Stages.Count - 3), Is.EqualTo(stages), "folded into Halcyon, last (GG-T2780)");
+            Assert.That(db.Campaign.Themes.Last().Id, Is.EqualTo("cityruins"), "Halcyon is the end of the road");
+            Assert.That(db.Campaign.Ending.Stage, Is.EqualTo("cathedral-03"));
 
             var problems = ContentLoader.Validate(db, PortraitOnDisk).Where(p => p.Contains("cathedral") || p.Contains("hierarch") || p.Contains("organ")).ToList();
             Assert.That(problems, Is.Empty, string.Join("\n", problems));
 
-            var save = Progression.NewGame(db, "T");
-            int Level(string id) => Progression.StageRecommendedLevel(db, save, db.Stages[id]);
-            Assert.That(cathedral.Stages.Select(Level), Is.EqualTo(new[] { 22, 23, 24 }), "right after Halcyon (19-21)");
-            Assert.That(Level("cityruins-03"), Is.EqualTo(21), "nothing before it moves");
-            foreach (var id in cathedral.Stages)
+            foreach (var id in stages)
             {
                 var st = db.Stages[id];
-                Assert.That(st.Theme, Is.EqualTo("cathedral"), id);
+                Assert.That(st.Theme, Is.EqualTo("cityruins"), id);
                 Assert.That(st.LevelOverride, Is.Null, $"{id} is main campaign");
                 Assert.That(st.Waves, Has.Count.EqualTo(5), id);
                 foreach (var e in st.Waves.SelectMany(w => w.Enemies))
                     Assert.That(CathedralFoe(e.Class), $"{id}: {e.Class} is the Choir or the Concord");
             }
-            var classes = cathedral.Stages.SelectMany(id => db.Stages[id].Waves).SelectMany(w => w.Enemies).Select(e => e.Class).ToList();
+            var classes = stages.SelectMany(id => db.Stages[id].Waves).SelectMany(w => w.Enemies).Select(e => e.Class).ToList();
             Assert.That(classes, Does.Contain("cultist01").And.Contain("cultist02").And.Contain("cultist03"), "the whole Choir");
             Assert.That(classes.Any(c => c.StartsWith("heavytrooper")) && classes.Any(c => c.StartsWith("ceramicknight")) && classes.Any(c => c.StartsWith("templar")),
                 "the Bulwark, the Kiln Guard and the Red Seal");
@@ -105,8 +100,8 @@ namespace Convergence.Tests
             Assert.That((intro.Trigger.Kind, intro.Trigger.Id), Is.EqualTo((DialogueTriggerKind.StageStart, "cathedral-03")));
             Assert.That(intro.Speakers.Single(s => s.Id == "boss").Portrait, Is.EqualTo("mannequin"), "the Hierarch speaks with the placeholder art");
             var talk = db.DialogueOrder.Single(d => d.Id == "cathedral_party_talk");
-            Assert.That((talk.Trigger.Kind, talk.Trigger.Id), Is.EqualTo((DialogueTriggerKind.ThemeStart, "cathedral")));
-            Assert.That(db.QuestOrder.Any(q => q.Theme == "cathedral"), "a side quest like every main theme");
+            Assert.That((talk.Trigger.Kind, talk.Trigger.Id), Is.EqualTo((DialogueTriggerKind.StageStart, "cathedral-01")), "GG-T2780: retriggered on the folded stages' first");
+            Assert.That(db.QuestOrder.Any(q => q.Unlock == "cathedral-01"), "the cathedral still opens a side quest");
         }
 
         [Test]
@@ -130,33 +125,6 @@ namespace Convergence.Tests
             Assert.That(Backdrops.SetOf(Real, "cathedral"), Is.EqualTo("cathedral"));
             Assert.That(Backdrops.Resolve("cathedral", 5, s => Backdrops.Probe(s, OnDisk), t => Backdrops.SetOf(Real, t)), Is.EqualTo("Backgrounds/cathedral-01"));
             Assert.That(File.Exists(Path.Combine(RepoRoot, "Assets", "Convergence", "Resources", "Tiles", "cathedral-00.png")), "the cathedral's board tile");
-        }
-
-        [Test]
-        public void A_save_from_before_the_cathedral_keeps_its_frontier_and_armor_sets_follow()
-        {
-            var db = Real;
-            var order = db.CampaignStages().Select(s => s.Id).ToList();
-            Assert.That(order.IndexOf("cathedral-01"), Is.EqualTo(SaveMigrations.CathedralInsertedAt));
-
-            var postgame = new SaveData { Version = 6, HighestClearedStage = 22 }; // v6 index 22 = The Moors Beyond the Stills II
-            SaveMigrations.Migrate(postgame);
-            Assert.That(postgame.Version, Is.EqualTo(SaveData.CurrentVersion));
-            Assert.That(order[postgame.HighestClearedStage], Is.EqualTo("greenvalley-05"), "the same stage is still its furthest clear");
-            Assert.That(Progression.IsStageUnlocked(postgame, order.IndexOf("cathedral-03")), Is.True, "the cathedral opens behind it");
-
-            var halcyon = new SaveData { Version = 6, HighestClearedStage = 20 }; // Halcyon III, the old finale, cleared
-            SaveMigrations.Migrate(halcyon);
-            Assert.That(order[halcyon.HighestClearedStage], Is.EqualTo("cityruins-03"));
-            Assert.That(order[halcyon.HighestClearedStage + 1], Is.EqualTo("cathedral-01"), "next up is the cathedral");
-
-            var older = new SaveData { Version = 4, HighestClearedStage = 13 }; // v4 index 13 = Halcyon II, through every shift
-            SaveMigrations.Migrate(older);
-            Assert.That(order[older.HighestClearedStage], Is.EqualTo("cityruins-02"));
-
-            var levels = db.ArmorSetOrder.ToDictionary(s => s.Id, s => s.Level);
-            Assert.That(levels["wispweave"], Is.EqualTo(22), "sets below the cathedral stay put");
-            Assert.That(levels["dreadwyrm"], Is.EqualTo(order.Count), "the top set tracks the whole campaign");
         }
     }
 }

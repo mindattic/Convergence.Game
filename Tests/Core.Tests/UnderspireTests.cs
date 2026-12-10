@@ -1,4 +1,3 @@
-using System.IO;
 using System.Linq;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
@@ -9,18 +8,11 @@ using static Convergence.Tests.TestKit;
 namespace Convergence.Tests
 {
     /// <summary>The Street markets (GG-T349, BIBLE §22.3.4, STORY.md §5): the owner's nine neon underspire night-market
-    /// landscapes become the backgrounds of the postgame chapter "The Underspire" (<c>cityruins2</c>). Its two stages are
-    /// re-cast as the Street's home turf: Redline, the Murder, the Herd, the Chromed Hollow and the Choir, everyone who wants
+    /// landscapes once backed the Underspire; its two stages, cityruins-04/05, are folded into Halcyon (<c>cityruins</c>) by
+    /// the 8-region campaign (GG-T2780) and stay the Street's home turf: Redline, the Murder, the Herd, the Chromed Hollow and the Choir, everyone who wants
     /// the spire now the Hierarch is gone.</summary>
     public class UnderspireTests
     {
-        private static bool OnDisk(string resourceKey) =>
-            File.Exists(Path.Combine(RepoRoot, "Assets", "Convergence", "Resources", resourceKey.Replace('/', Path.DirectorySeparatorChar) + ".jpg"))
-            || File.Exists(Path.Combine(RepoRoot, "Assets", "Convergence", "Resources", resourceKey.Replace('/', Path.DirectorySeparatorChar) + ".png"));
-
-        private static bool PortraitOnDisk(string id) =>
-            File.Exists(Path.Combine(RepoRoot, "Assets", "Convergence", "Resources", "Portraits", id + ".png"));
-
         /// <summary>The Street (Redline, the Murder, the Herd), the Concord's Chromed Hollow and the Choir.</summary>
         private static bool UnderspireFoe(string cls) =>
             cls.StartsWith("ganger") || cls.StartsWith("harpy") || cls.StartsWith("minotaur") || cls.StartsWith("cyberzombie") || cls.StartsWith("cultist")
@@ -29,37 +21,18 @@ namespace Convergence.Tests
         private static readonly string[] UnderspireMonsters = { "spireburrower", "pitlurker", "spireshover" };
 
         [Test]
-        public void The_underspire_shows_the_street_markets()
-        {
-            var db = Real;
-            var t = db.Campaign.Themes.Single(x => x.Id == "cityruins2");
-            Assert.That(t.Name, Is.EqualTo("The Underspire"));
-            Assert.That(t.Backgrounds, Is.EqualTo("underspire"));
-            Assert.That(t.Stages, Is.EqualTo(new[] { "cityruins-04", "cityruins-05" }));
-
-            var set = Backdrops.Probe("underspire", OnDisk);
-            Assert.That(set.Count, Is.EqualTo(9), "underspire-00 .. underspire-08");
-            Assert.That(Backdrops.Resolve("cityruins2", 10, s => Backdrops.Probe(s, OnDisk), x => Backdrops.SetOf(db, x)), Is.EqualTo("Backgrounds/underspire-01"));
-            Assert.That(Backdrops.Resolve("cityruins", 0, s => Backdrops.Probe(s, OnDisk), x => Backdrops.SetOf(db, x)), Is.EqualTo("Backgrounds/halcyon-00"), "Halcyon keeps its own");
-
-            var problems = ContentLoader.Validate(db, PortraitOnDisk).Where(p => p.Contains("cityruins2") || p.Contains("cityruins-04") || p.Contains("cityruins-05")).ToList();
-            Assert.That(problems, Is.Empty, string.Join("\n", problems));
-        }
-
-        [Test]
         public void Its_stages_are_the_street_the_hollow_and_the_choir()
         {
             var db = Real;
             var all = new[] { "cityruins-04", "cityruins-05" }.SelectMany(id => db.Stages[id].Waves).SelectMany(w => w.Enemies).Select(e => e.Class).ToList();
-            var levels = new[] { 30, 31 }; // GG-T357: after the Free Holds' 28-29 on the postgame curve (was 15)
+            var levels = new[] { 30, 31 }; // GG-T357 (was 15)
             var ids = new[] { "cityruins-04", "cityruins-05" };
             for (int i = 0; i < ids.Length; i++)
             {
                 var id = ids[i];
                 var st = db.Stages[id];
-                Assert.That(st.Theme, Is.EqualTo("cityruins2"), $"{id}: the battle shows the underspire's backdrop");
-                Assert.That(st.Name, Does.StartWith("The Underspire"), id);
-                Assert.That(st.LevelOverride, Is.EqualTo(levels[i]), $"{id}: the postgame level curve");
+                Assert.That(st.Theme, Is.EqualTo("cityruins"), $"{id}: a Halcyon stage (GG-T2780)");
+                Assert.That(st.LevelOverride, Is.EqualTo(levels[i]), id);
                 Assert.That(st.Waves, Has.Count.EqualTo(5), id);
                 foreach (var e in st.Waves.SelectMany(w => w.Enemies))
                 {
@@ -74,7 +47,7 @@ namespace Convergence.Tests
                 "everyone who wants the spire: the Herd Boss, the Choir and Redline");
 
             var talk = db.DialogueOrder.Single(d => d.Id == "cityruins2_party_talk");
-            Assert.That((talk.Trigger.Kind, talk.Trigger.Id), Is.EqualTo((DialogueTriggerKind.ThemeStart, "cityruins2")));
+            Assert.That((talk.Trigger.Kind, talk.Trigger.Id), Is.EqualTo((DialogueTriggerKind.StageStart, "cityruins-04")));
         }
 
         [Test]

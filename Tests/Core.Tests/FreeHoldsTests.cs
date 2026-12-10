@@ -1,4 +1,3 @@
-using System.IO;
 using System.Linq;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
@@ -8,50 +7,23 @@ using static Convergence.Tests.TestKit;
 
 namespace Convergence.Tests
 {
-    /// <summary>The Free Holds (GG-T346, BIBLE §22.3.4, STORY.md §5): the owner's seven walled hill-fort landscapes become
-    /// the backgrounds of the postgame chapter "The Moors Beyond the Stills" (<c>greenvalley2</c>). Its two stages are
-    /// re-skinned, not rebuilt: militia behind the palisades, the Captain's people, Redline, and holds whose Hollow never
-    /// got their aether back.</summary>
+    /// <summary>The Free Holds (GG-T346, BIBLE §22.3.4, STORY.md §5): greenvalley-04/05, folded into the Tithe Moors
+    /// (<c>greenvalley</c>) by the 8-region campaign (GG-T2780): militia behind the palisades, the Captain's people,
+    /// Redline, and holds whose Hollow never got their aether back.</summary>
     public class FreeHoldsTests
     {
-        private static bool OnDisk(string resourceKey) =>
-            File.Exists(Path.Combine(RepoRoot, "Assets", "Convergence", "Resources", resourceKey.Replace('/', Path.DirectorySeparatorChar) + ".jpg"))
-            || File.Exists(Path.Combine(RepoRoot, "Assets", "Convergence", "Resources", resourceKey.Replace('/', Path.DirectorySeparatorChar) + ".png"));
-
-        private static bool PortraitOnDisk(string id) =>
-            File.Exists(Path.Combine(RepoRoot, "Assets", "Convergence", "Resources", "Portraits", id + ".png"));
-
-        [Test]
-        public void The_moors_beyond_the_stills_show_the_free_holds()
-        {
-            var db = Real;
-            var t = db.Campaign.Themes.Single(x => x.Id == "greenvalley2");
-            Assert.That(t.Name, Is.EqualTo("The Free Holds")); // GG-T386: the region its art shows
-            Assert.That(t.Backgrounds, Is.EqualTo("free-holds"));
-            Assert.That(t.Stages, Is.EqualTo(new[] { "greenvalley-04", "greenvalley-05" }), "the existing stages, re-skinned");
-
-            var set = Backdrops.Probe("free-holds", OnDisk);
-            Assert.That(set.Count, Is.EqualTo(7), "free-holds-00 .. free-holds-06");
-            Assert.That(Backdrops.Resolve("greenvalley2", 9, s => Backdrops.Probe(s, OnDisk), x => Backdrops.SetOf(db, x)), Is.EqualTo("Backgrounds/free-holds-02"));
-            Assert.That(Backdrops.Resolve("greenvalley", 0, s => Backdrops.Probe(s, OnDisk), x => Backdrops.SetOf(db, x)), Is.EqualTo("Backgrounds/tithe-moors-00"), "the Tithe Moors keep theirs");
-
-            var problems = ContentLoader.Validate(db, PortraitOnDisk).Where(p => p.Contains("greenvalley2") || p.Contains("greenvalley-04") || p.Contains("greenvalley-05")).ToList();
-            Assert.That(problems, Is.Empty, string.Join("\n", problems));
-        }
-
         [Test]
         public void Its_stages_are_the_free_holds_militia_redline_and_the_hollow()
         {
             var db = Real;
-            var levels = new[] { 28, 29 }; // GG-T357: right after the Bloom's 25-27 on the postgame curve (was 15)
+            var levels = new[] { 28, 29 }; // GG-T357 (was 15)
             var ids = new[] { "greenvalley-04", "greenvalley-05" };
             for (int i = 0; i < ids.Length; i++)
             {
                 var id = ids[i];
                 var st = db.Stages[id];
-                Assert.That(st.Theme, Is.EqualTo("greenvalley2"), $"{id}: the battle shows the Free Holds' backdrop");
-                Assert.That(st.Name, Does.StartWith("The Free Holds"), id);
-                Assert.That(st.LevelOverride, Is.EqualTo(levels[i]), $"{id}: the postgame level curve");
+                Assert.That(st.Theme, Is.EqualTo("greenvalley"), $"{id}: a Tithe Moors stage (GG-T2780)");
+                Assert.That(st.LevelOverride, Is.EqualTo(levels[i]), id);
                 Assert.That(st.Waves, Has.Count.EqualTo(5), id);
                 var classes = st.Waves.SelectMany(w => w.Enemies).Select(e => e.Class).ToList();
                 Assert.That(classes.Count(c => c.StartsWith("soldier")), Is.GreaterThanOrEqualTo(4), $"{id}: hold militia");
@@ -63,8 +35,8 @@ namespace Convergence.Tests
             Assert.That(db.Stages["greenvalley-05"].Waves.Last().Enemies.Select(e => e.Class), Does.Contain("captain"), "the Captain's people, and the Captain");
 
             var talk = db.DialogueOrder.Single(d => d.Id == "greenvalley2_party_talk");
-            Assert.That((talk.Trigger.Kind, talk.Trigger.Id), Is.EqualTo((DialogueTriggerKind.ThemeStart, "greenvalley2")));
-            Assert.That(db.ThemeOf("greenvalley-04").Id, Is.EqualTo("greenvalley2"));
+            Assert.That((talk.Trigger.Kind, talk.Trigger.Id), Is.EqualTo((DialogueTriggerKind.StageStart, "greenvalley-04")));
+            Assert.That(db.ThemeOf("greenvalley-04").Id, Is.EqualTo("greenvalley"));
         }
 
         [Test]
