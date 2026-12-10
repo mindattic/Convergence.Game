@@ -6902,6 +6902,7 @@ The caravan is the party's home. Its vendors (Merchant, Blacksmith, Alchemist, E
 1. A hero gets a **true wound** when knocked out in battle, and **certain enemy skills** (bleeds, curses, boss blows; the list is set per enemy in §14) inflict one without a knock-out.
 2. Each wound cuts that hero's **max HP by about 20%**, stacking, with a floor (tune in build). Camps heal HP only up to the lowered max. **Only a settlement heals true wounds.**
 3. A wipe's knock-outs wound as usual.
+4. **Numbers (GG-T2685, built):** a hero down when a battle ends (win, escape, retreat or wipe; not a scripted withdrawal) takes one wound. Each takes **20% of base max HP**, stacking, to a **floor of 40%** (three wounds), so a battered hero still has enough HP to reach the next settlement. A camp rest, a wipe, a level-up and the 25% retreat floor and Medic Wagon ceiling all work from the lowered max. Resting at or reaching a settlement clears every wound. A save from before v37 starts with none. Code: `Meta/TrueWounds.cs` (`TrueWoundRules`, `HeroSave.TrueWounds`, `HeroSpec.MaxHpScale`). Enemy-skill wounds (item 1) are still to come. *(Tests: `TrueWoundTests`.)*
 
 ### 34.8 Recruits in stages
 1. **Wanderers:** a neutral hero may appear in a stage battle. Doing moves with or beside them fills their **Trust bar**; a full bar convinces them to join. (Re-points §25.11.1 and §25.11.2 from map travel and camp NPCs to stages.)

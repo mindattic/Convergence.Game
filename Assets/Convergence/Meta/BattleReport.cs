@@ -34,6 +34,8 @@ namespace Convergence.Meta
         public int Difficulty;
         public Dictionary<string, int> Items = new Dictionary<string, int>();
         public List<(string classId, int fromLevel, int toLevel)> LevelUps = new List<(string, int, int)>();
+        /// <summary>GG-T2685 (§34.7): the heroes who took a true wound (knocked out at the battle's end).</summary>
+        public List<string> TrueWounded = new List<string>();
         public bool FirstClear;
         public string UnlockedStage;
         public int NewSlots;

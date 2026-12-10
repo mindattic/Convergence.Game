@@ -152,6 +152,7 @@ namespace Convergence.Core.Battle
                 if (b.StartsProtected && !startProtected.Contains(u.Id)) startProtected.Add(u.Id);
             }
             u.MaxHp = Formulas.MaxHp(u.Effective, u.Level);
+            if (spec.MaxHpScale > 0f && spec.MaxHpScale < 1f) u.MaxHp = Math.Max(1, (int)Math.Round(u.MaxHp * spec.MaxHpScale)); // GG-T2685: true wounds (§34.7)
             u.Hp = spec.Hp > 0 ? Math.Min(spec.Hp, u.MaxHp) : u.MaxHp;
             if (spec.Passives != null)
                 foreach (var id in spec.Passives)

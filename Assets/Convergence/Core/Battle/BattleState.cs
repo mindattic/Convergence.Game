@@ -43,6 +43,9 @@ namespace Convergence.Core.Battle
         public Stats StatBonus;
         /// <summary>GG-T1581: the hero's Trust tier from the save (0 = none or no Trust).</summary>
         public int TrustTier;
+        /// <summary>GG-T2685 (BIBLE §34.7): the share of max HP the hero's true wounds leave (1 = unwounded). The meta layer
+        /// sets it from <c>HeroSave.TrueWounds</c>; the battle's max HP is scaled by it (at least 1).</summary>
+        public float MaxHpScale = 1f;
     }
 
     /// <summary>One equipped armor piece carried from the save into a battle (§24.2, GG-T89).</summary>

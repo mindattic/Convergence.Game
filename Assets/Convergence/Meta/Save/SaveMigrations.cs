@@ -412,6 +412,13 @@ namespace Convergence.Meta
             }
             s.CampKitCount = Math.Max(0, Math.Min(CampKits.Cap, s.CampKitCount));
             if (beforeTravelOnSave) s.Version = 36; // GG-T2739: moved above, before the v27 step
+            // GG-T2685 (§34.7): true wounds. An older save starts with none; any version: a count out of range is clamped.
+            if (s.Version < 37)
+            {
+                foreach (var h in s.Roster) if (h != null) h.TrueWounds = 0;
+                s.Version = 37;
+            }
+            foreach (var h in s.Roster) if (h != null) h.TrueWounds = Math.Max(0, Math.Min(TrueWoundRules.MaxCount, h.TrueWounds));
             s.SeenEntries ??= new HashSet<string>();
             s.RegionReach ??= new Dictionary<string, string>();
             s.Pass ??= new PassSave();

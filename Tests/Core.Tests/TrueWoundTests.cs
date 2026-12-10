@@ -1,0 +1,94 @@
+using System.Collections.Generic;
+using System.Linq;
+using Convergence.Core.Battle;
+using Convergence.Core.Content;
+using Convergence.Core.Rules;
+using Convergence.Meta;
+using NUnit.Framework;
+using static Convergence.Tests.TestKit;
+
+namespace Convergence.Tests
+{
+    /// <summary>GG-T2685 (BIBLE §34.7): a knock-out gives a true wound; each cuts max HP by 20%, stacking to the 40% floor;
+    /// a camp heals only to the lowered max; a settlement clears them; an older save starts with none.</summary>
+    public class TrueWoundTests
+    {
+        static SaveData Veterans(ContentDb c, string name)
+        {
+            var s = Progression.NewGame(c, name);
+            s.Caravan.Remove(CaravanUpgrades.MedicWagon);
+            foreach (var id in s.Party) { var h = s.Hero(id); h.TotalXp = Formulas.TotalXpForLevel(30); h.Hp = 0; }
+            return s;
+        }
+
+        [Test]
+        public void A_knocked_out_hero_takes_a_true_wound_that_lowers_max_hp()
+        {
+            var c = Real;
+            var s = Veterans(c, "Wound1");
+            var hero = s.Hero(s.Party[0]);
+            int baseMax = Progression.Preview(c, hero).MaxHp;
+            TravelRules.SetOut(s);
+            var st = BattleEngine.Create(c, BattleFactory.Build(c, s, c.Campaign.Themes[0].Stages[0], 7), new List<BattleEvent>());
+            st.Units.First(u => u.IsHero && u.Def.Id == hero.ClassId).Hp = 0;
+            st.Phase = BattlePhase.Victory;
+            var rep = BattleFactory.Commit(c, s, st);
+            Assert.That(rep.TrueWounded, Does.Contain(hero.ClassId));
+            Assert.That(hero.TrueWounds, Is.EqualTo(1));
+            Assert.That(Progression.Preview(c, hero).MaxHp, Is.EqualTo(System.Math.Max(1, (int)System.Math.Round(baseMax * 0.8f))).Within(1));
+        }
+
+        [Test]
+        public void Wounds_stack_down_to_the_floor()
+        {
+            Assert.That(TrueWoundRules.Scale(1), Is.EqualTo(0.8f).Within(1e-4));
+            Assert.That(TrueWoundRules.Scale(2), Is.EqualTo(0.6f).Within(1e-4));
+            Assert.That(TrueWoundRules.Scale(3), Is.EqualTo(TrueWoundRules.Floor).Within(1e-4));
+            var h = new HeroSave();
+            for (int i = 0; i < 6; i++) TrueWoundRules.Wound(h);
+            Assert.That(h.TrueWounds, Is.EqualTo(TrueWoundRules.MaxCount));
+            Assert.That(TrueWoundRules.Scale(h), Is.EqualTo(TrueWoundRules.Floor).Within(1e-4));
+        }
+
+        [Test]
+        public void Camp_heals_only_to_the_lowered_max_and_a_settlement_clears_wounds()
+        {
+            var c = Real;
+            var s = Veterans(c, "Wound2");
+            var hero = s.Hero(s.Party[0]);
+            int baseMax = Progression.Preview(c, hero).MaxHp;
+            hero.TrueWounds = 2;
+            hero.Hp = 5;
+            s.CampKitCount = 1;
+            Assert.That(CampKits.MakeCamp(s).Ok, Is.True);
+            Assert.That(hero.Hp, Is.EqualTo(0), "camp heals to full");
+            int lowered = Progression.Preview(c, hero).MaxHp;
+            Assert.That(lowered, Is.LessThan(baseMax));
+            Assert.That(hero.TrueWounds, Is.EqualTo(2), "a camp leaves true wounds");
+            var battle = BattleEngine.Create(c, BattleFactory.Build(c, s, c.Campaign.Themes[0].Stages[0], 7), new List<BattleEvent>());
+            var u = battle.Units.First(x => x.IsHero && x.Def.Id == hero.ClassId);
+            Assert.That(u.Hp, Is.EqualTo(u.MaxHp));
+            Assert.That(u.MaxHp, Is.EqualTo(lowered), "full is the lowered max");
+
+            var region = c.Campaign.Themes[0];
+            int town = region.Entries.FindIndex(e => e.Kind == EntryKind.Settlement);
+            Assume.That(town, Is.GreaterThanOrEqualTo(0), "the first region holds a settlement");
+            for (int i = 0; i < town; i++)
+                if (region.Entries[i].Kind == EntryKind.Stage) { s.ClearedStages.Add(region.Entries[i].Id); Progression.ClearStage(c, s, region.Entries[i].Id); }
+                else Progression.MarkSeen(c, s, region.Id, i);
+            Assert.That(Checkpoints.Arrive(c, s, region.Id, town).Ok, Is.True);
+            Assert.That(hero.TrueWounds, Is.EqualTo(0), "a settlement heals true wounds");
+            Assert.That(Progression.Preview(c, hero).MaxHp, Is.EqualTo(baseMax));
+        }
+
+        [Test]
+        public void An_older_save_starts_with_no_wounds()
+        {
+            var s = new SaveData { Version = 36 };
+            s.Roster.Add(new HeroSave { ClassId = "knight", TrueWounds = 2 });
+            SaveMigrations.Migrate(s);
+            Assert.That(s.Version, Is.EqualTo(SaveData.CurrentVersion));
+            Assert.That(s.Roster[0].TrueWounds, Is.EqualTo(0));
+        }
+    }
+}

@@ -13,8 +13,9 @@ namespace Convergence.Meta
     /// there (<see cref="Arrive"/>). Owner rules (§34.3.5, §34.4.4): resting again at a camp already placed, or at a
     /// settlement, is free; only placing a new camp spends a Camp Kit. Before any camp in a region its start is the checkpoint
     /// (the free camp on entering it: only the first entry stays open), and a wipe (<see cref="Wipe"/>) falls back to the
-    /// region's checkpoint fully healed with the same re-lock, never across regions. Healing here is HP only: true wounds and
-    /// Well Rested stay settlement-Inn only (§34.5), outside this class.</summary>
+    /// region's checkpoint fully healed with the same re-lock, never across regions. A camp or a wipe heals HP only, up to the
+    /// max HP true wounds leave (GG-T2685, <see cref="TrueWoundRules"/>); a settlement's rest also clears every true wound.
+    /// Well Rested stays settlement-Inn only (§34.5), outside this class.</summary>
     public static class Checkpoints
     {
         /// <summary>A Camping entry for the merged view: <paramref name="after"/> is the followed entry's
@@ -116,6 +117,7 @@ namespace Convergence.Meta
                     return Result.Fail("Rest only at a camp or a settlement");
             }
             HealAll(s);
+            if (at.Kind == EntryKind.Settlement) TrueWoundRules.HealAll(s); // GG-T2685 (§34.5.6, §34.7): only a settlement heals true wounds
             TravelRules.MakeCamp(s);
             s.RegionCheckpoint[region.Id] = Progression.EntryKey(at);
             Progression.Relock(c, s, region.Id, anchor);

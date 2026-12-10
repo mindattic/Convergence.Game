@@ -35,6 +35,7 @@ namespace Convergence.Meta
             var boardStats = HeroBoard.BoardStats(c, h); // owned skill hexagon passives (GG-T1057; was StatPoints picks, GG-T591)
             if (!HeroBoard.IsZero(boardStats)) spec.StatBonus = boardStats;
             if (s != null) spec.TrustTier = Bonds.HasTrust(s, h.ClassId) ? Bonds.TrustTier(s, h.ClassId) : 0;
+            spec.MaxHpScale = TrueWoundRules.Scale(h); // GG-T2685 (§34.7): every max-HP reader (battle, Preview) sees the lowered max
             return spec;
         }
 
@@ -142,6 +143,9 @@ namespace Convergence.Meta
 
             if (!rep.Withdrawn) foreach (var kv in r.ItemsConsumed) s.AddItem(kv.Key, -kv.Value); // GG-T2070: a scripted withdrawal costs nothing
             foreach (var id in r.Seen) Entry(s, id).Seen = true;
+            // GG-T2685 (§34.7, §34.4.3): every hero down at the end takes a true wound, a wipe's included; before the HP lines
+            // below so the retreat floor reads the lowered max. A scripted withdrawal costs nothing.
+            if (!rep.Withdrawn) rep.TrueWounded = TrueWoundRules.AfterBattle(s, battle);
 
             if (rep.Victory)
             {
