@@ -136,6 +136,13 @@ namespace Convergence.App
                 var rest = RowIcon.IconButton(road ? "Set up camp" : "Rest", RowKind.Station, Rest, "btn--small", modeRow, true, Art.UiIcon("hub-inn"));
                 rest.name = "camp-inn";
                 rest.style.marginLeft = Space.S16;
+                // GG-T2740 (§34.3): setting up camp on the road spends a Camp Kit; with none the button is dimmed (no tap,
+                // no hand) and a plain line under the banner says why and how to get one.
+                if (road && CampKits.Count(s) <= 0)
+                {
+                    Ui.SetEnabled(rest, false);
+                    Ui.Note(NoKitLine, banner).name = "camp-no-kit";
+                }
             }
             if (inn != null && !inn.Open && !string.IsNullOrEmpty(inn.Hint)) Ui.Note(inn.Hint, banner).name = "locked-inn";
             ObjectiveLine.Add(page); // GG-T2078: the one thing to do next; a tap shows it on the map
@@ -414,10 +421,25 @@ namespace Convergence.App
             }
         }
 
+        /// <summary>GG-T2740: why Set up camp is refused on the road with no Camp Kit, in plain words.</summary>
+        internal const string NoKitLine = "No Camp Kit, so you can't set up camp out here. You get one the first time you enter a region, " +
+            "one for clearing every 5th stage of a region, and sometimes one from replaying a stage you've cleared.";
+
+        /// <summary>The banner's Rest. GG-T2740 (§34.3): on the road it places a camp first (<see cref="CampKits.MakeCamp"/>,
+        /// spending a kit; refused with none); at a camp already made it is free. Then the party eats and sleeps
+        /// (<see cref="CampRestService"/>: the meal and Well Rested).</summary>
         private void Rest()
         {
-            var r = CampRestService.Rest(App.Save, out _);
-            App.Toast(r.Message);
+            var s = App.Save;
+            bool placing = TravelRules.OnTheRoad(s);
+            if (placing)
+            {
+                var k = CampKits.MakeCamp(s);
+                if (!k.Ok) { App.Toast(NoKitLine, 3.5f); App.Audio.Sfx("ui.error"); return; }
+            }
+            var r = CampRestService.Rest(s, out _);
+            int left = CampKits.Count(s);
+            App.Toast(placing && r.Ok ? $"Camp made ({left} Camp Kit{(left == 1 ? "" : "s")} left). {r.Message}" : r.Message);
             App.Audio.Sfx(r.Ok ? "battle.heal" : "ui.error");
             if (r.Ok) { App.Persist(); Refresh(); }
         }

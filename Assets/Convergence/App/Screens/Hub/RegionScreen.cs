@@ -28,6 +28,20 @@ namespace Convergence.App
 
         private ThemeDef Region => Progression.Region(C, regionId);
 
+        /// <summary>GG-T2740 (§34.3.3): the header names the Camp Kits held, under the region's name.</summary>
+        protected override string Subtitle => $"Camp Kits {CampKits.Count(S)}/{CampKits.Cap}";
+        protected override string SubtitleName => "region-camp-kits";
+
+        /// <summary>GG-T2740 (§34.3): opening an open region the first time pays its free Camp Kit (<see cref="CampKits.EnterRegion"/>),
+        /// before the header reads the count; the region's first win still pays it to a save that never opened the list.</summary>
+        protected override void Build(VisualElement root)
+        {
+            var region = Region;
+            int gained = region != null && Progression.IsRegionOpen(C, S, region) ? CampKits.EnterRegion(S, region.Id) : 0;
+            if (gained > 0) { App.Persist(); App.Toast($"Camp Kit found on entering {region.Name}"); }
+            base.Build(root);
+        }
+
         /// <summary>GG-T2612: the region's road plates, moving as the list scrolls; null when the region has none.</summary>
         private ScrollingBackdrop road;
         private ScrollView listScroll;
@@ -121,6 +135,8 @@ namespace Convergence.App
             // GG-T2612 (GG-T2727): over road plates the list's window is see-through enough to show the land going by;
             // its rows keep their own text colours and the road wash keeps the plates dim behind them.
             if (road != null && body.Q("region-list") is VisualElement win) win.style.unityBackgroundImageTintColor = new UnityEngine.Color(1f, 1f, 1f, ListPanelAlpha);
+            // GG-T2740: the header's kit count explains itself on tap (glossary:camp-kit).
+            Tip(body.parent?.Q<Label>("region-camp-kits"), "camp-kit");
             if (region == null) { Ui.Empty("That region is gone.", list); return; }
 
             var all = Row("All regions", "", () => App.Router.Push(new StageSelectScreen()), list, true);

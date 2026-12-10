@@ -440,6 +440,25 @@
         ]
       }
     },
+    "glossary:camp-kit": {
+      "key": "glossary:camp-kit",
+      "id": "glossary-camp-kit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:df5c5a0a6b515ecf20e53449a543fcc9ae16aef909290e982bd2e88a5aa21a1b",
+      "about": [
+        "concept-camp-kit"
+      ],
+      "speakers": [],
+      "payload": {
+        "term": "Camp Kit",
+        "definition": "What it takes to set up camp on the road. Setting up camp spends one and fully heals the party; resting again at a camp already made is free. You get one the first time you enter a region, one for clearing every 5th stage of a region, and now and then one from replaying a stage you've cleared. You can hold up to 3.",
+        "aliases": [
+          "Camp Kits"
+        ]
+      }
+    },
     "glossary:cast_time": {
       "key": "glossary:cast_time",
       "id": "glossary-cast-time",
