@@ -1,0 +1,282 @@
+using System.Collections.Generic;
+using System.Linq;
+using Convergence.Core.Content;
+using Convergence.Meta;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace Convergence.App
+{
+    /// <summary>
+    /// GG-T2842 (GG-T2820's mockup): one region's road drawn top to bottom in <see cref="RegionRoad.Positions"/> order over
+    /// its scrolling road plates. The Approach dots, then each major as a full-width dark bar (revealed: its type icon and
+    /// one-line marquee name; the next one past the party: <see cref="RegionRoad.HiddenMajorLabel"/>, dimmed), then the chain
+    /// leaving it while the party has reached it. A dot is a small circle bent left or right of centre by
+    /// <see cref="RoadDot.Bend"/>: visited dots in the accent colour, the party's spot pinned and scrolled to the middle.
+    /// Every bar, dot, icon and badge explains itself on tap or long-press. Tapping a bar or dot names it for now (the real
+    /// sheet is GG-T2821); routing to this page is GG-T2843. Back goes to the region before this one, when there is one.
+    /// </summary>
+    public sealed class RegionTravelScreen : HubPage
+    {
+        private readonly string regionId;
+        private readonly string focusKey;
+
+        /// <param name="focusKey">A position id (dot id or major key) to open scrolled to; null opens on the party's spot.</param>
+        public RegionTravelScreen(string regionId, string focusKey = null) { this.regionId = regionId; this.focusKey = focusKey; }
+
+        public override string Id => "region-travel";
+        protected override string Title => Region?.Name ?? "Journey";
+        protected override string Backdrop => Region?.Id ?? HubScreen.ThemeFor(C, S);
+
+        private ThemeDef Region => Progression.Region(C, regionId);
+
+        /// <summary>Share of the dot row's width a full bend moves a dot off centre (each side).</summary>
+        private const float BendPct = 35f;
+
+        private ScrollingBackdrop road;
+        private ScrollView scroll;
+        private string renamedTo;
+
+        /// <summary>The region before this one in the campaign (with entries), or null: where Back goes.</summary>
+        private ThemeDef PreviousRegion
+        {
+            get
+            {
+                var themes = C?.Campaign?.Themes;
+                if (themes == null) return null;
+                int at = themes.FindIndex(t => t != null && string.Equals(t.Id, regionId, System.StringComparison.OrdinalIgnoreCase));
+                for (int i = at - 1; i >= 0; i--)
+                    if (themes[i] != null && themes[i].Entries.Count > 0) return themes[i];
+                return null;
+            }
+        }
+
+        /// <summary>The header's back steps to the previous region's road; the first region pops as usual.</summary>
+        public override bool OnBack()
+        {
+            var prev = PreviousRegion;
+            if (prev == null) return true;
+            App.Router.Replace(new RegionTravelScreen(prev.Id));
+            return false;
+        }
+
+        /// <summary>Road plates scrolled with the road (as <see cref="RegionScreen"/>); the region's painted backdrop without them.</summary>
+        protected override void PaintBackdrop(VisualElement bg)
+        {
+            road = ScrollingBackdrop.ShowScrolled(bg, Backdrop);
+            if (road == null) { base.PaintBackdrop(bg); return; }
+            bg.style.unityBackgroundImageTintColor = Palette.Backdrop.Road;
+        }
+
+        protected override void BuildBody(VisualElement body)
+        {
+            var region = Region;
+            scroll = new ScrollView(ScrollViewMode.Vertical) { name = "travel-scroll" };
+            scroll.AddToClassList("travel-scroll");
+            scroll.verticalScrollerVisibility = ScrollerVisibility.Hidden;
+            scroll.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
+            body.Add(scroll);
+            road?.Follow(scroll);
+            if (region == null) { Ui.Empty("That region is gone.", scroll); return; }
+
+            var model = RegionRoad.Build(C, S, region.Id);
+            var st = RegionRoad.State(S, region.Id);
+            int progress = PartyProgress(model, region);
+            int atPos = model.PositionIndex(st.At);
+            var byKey = new Dictionary<string, VisualElement>(System.StringComparer.OrdinalIgnoreCase);
+
+            DrawChain(model, model.Approach, st, atPos, scroll, byKey);
+            for (int i = 0; i < model.Majors.Count && i <= progress + 1; i++)
+            {
+                var m = model.Majors[i];
+                byKey[m.Key] = Bar(m, i, progress, st, scroll);
+                if (i > progress) continue;
+                var leaving = i < model.Majors.Count - 1 ? (i < model.Chains.Count ? model.Chains[i] : null) : model.Trail;
+                if (leaving != null) DrawChain(model, leaving, st, atPos, scroll, byKey);
+            }
+
+            VisualElement target = null;
+            if (!string.IsNullOrEmpty(focusKey)) byKey.TryGetValue(focusKey, out target);
+            if (target == null && !string.IsNullOrEmpty(st.At)) byKey.TryGetValue(st.At, out target);
+            if (target != null)
+            {
+                void Centre(GeometryChangedEvent _)
+                {
+                    scroll.contentContainer.UnregisterCallback<GeometryChangedEvent>(Centre);
+                    float y = target.worldBound.center.y - scroll.contentContainer.worldBound.y - scroll.contentViewport.layout.height / 2f;
+                    float range = scroll.contentContainer.layout.height - scroll.contentViewport.layout.height;
+                    if (float.IsNaN(y) || float.IsNaN(range)) return;
+                    scroll.scrollOffset = new Vector2(scroll.scrollOffset.x, Mathf.Clamp(y, 0f, Mathf.Max(0f, range)));
+                }
+                scroll.contentContainer.RegisterCallback<GeometryChangedEvent>(Centre);
+            }
+            if (renamedTo != null) RenameMajor(renamedTo); // a scenario's long name survives a rebuild
+        }
+
+        /// <summary>The index of the first major not yet passed (<see cref="Progression.IsPassed"/> at its checkpoint anchor);
+        /// all passed: the last.</summary>
+        private int PartyProgress(RegionRoad model, ThemeDef region)
+        {
+            for (int i = 0; i < model.Majors.Count; i++)
+                if (!Progression.IsPassed(C, S, region, Checkpoints.Anchor(region, model.Majors[i].Entry))) return i;
+            return model.Majors.Count - 1;
+        }
+
+        private string MajorName(RoadMajor m)
+        {
+            var e = m.Entry;
+            if (e == null) return m.Key;
+            if (!string.IsNullOrEmpty(e.Name)) return e.Name;
+            if (m.Kind == RoadNodeKind.Battle) return C.TryStage(e.Id)?.Name ?? e.Id;
+            return e.Id;
+        }
+
+        private VisualElement Bar(RoadMajor m, int index, int progress, RoadSave st, VisualElement parent)
+        {
+            bool revealed = RegionRoad.MajorRevealed(index, progress);
+            string name = revealed ? MajorName(m) : RegionRoad.HiddenMajorLabel;
+            var bar = new Button(() => App.Toast(revealed ? name : "Something lies ahead")) { text = "", name = "travel-major-" + m.Key };
+            bar.AddToClassList("travel-bar");
+            if (string.Equals(st.At, m.Key, System.StringComparison.OrdinalIgnoreCase)) bar.AddToClassList("travel-bar--current");
+            bar.style.minHeight = Kit.Row;
+            bar.style.marginLeft = bar.style.marginRight = Space.S16;
+            parent.Add(bar);
+            var title = new MarqueeLabel(name) { name = "label" };
+            title.AddToClassList("travel-bar__title");
+            bar.Add(title);
+            if (revealed)
+            {
+                var kind = m.Kind == RoadNodeKind.Settlement ? RowKind.Station : RowKind.Stage;
+                var icon = bar.KindIcon(kind, Region?.Id);
+                Ui.TapTip(icon, Term(m.Kind == RoadNodeKind.Settlement ? "Settlement" : "Battle",
+                    m.Kind == RoadNodeKind.Settlement
+                        ? "A settlement on the road: rest, trade and talk. Reaching one is a checkpoint."
+                        : "A battle on the road. Win it to walk on past."), false);
+                Ui.TapTip(bar, Term(name, m.Kind == RoadNodeKind.Settlement ? "A settlement on this road." : "A battle on this road."), true);
+            }
+            else
+            {
+                bar.AddToClassList("travel-bar--hidden");
+                Ui.TapTip(bar, Term("What lies ahead", "Somewhere further down the road. Walk on to find out what waits there."), true);
+            }
+            return bar;
+        }
+
+        private void DrawChain(RegionRoad model, RoadChain chain, RoadSave st, int atPos, VisualElement parent, Dictionary<string, VisualElement> byKey)
+        {
+            if (chain == null || chain.Dots.Count == 0) return;
+            int start = model.PositionIndex(chain.Dots[0].Id);
+            int partyIndex = atPos < start - 1 || start < 0 ? int.MinValue / 2 : atPos - start;
+            foreach (var d in chain.Dots)
+                byKey[d.Id] = DotRow(d, partyIndex, st, parent);
+        }
+
+        private VisualElement DotRow(RoadDot d, int partyIndex, RoadSave st, VisualElement parent)
+        {
+            var row = Ui.El("travel-dot-row", parent);
+            row.style.height = Kit.Row * 0.75f;
+            row.pickingMode = PickingMode.Ignore;
+
+            bool visited = st.Visited.Contains(d.Id);
+            bool current = string.Equals(st.At, d.Id, System.StringComparison.OrdinalIgnoreCase);
+            bool revealed = RegionRoad.Revealed(d.Index, partyIndex, visited);
+            float tap = Kit.Row / 2f;
+
+            var dot = new Button(() => App.Toast(revealed ? DotName(d) : "An unexplored spot")) { text = "", name = "travel-dot-" + d.Id };
+            dot.AddToClassList("travel-dot");
+            dot.style.width = dot.style.height = tap;
+            dot.style.left = Length.Percent(50f + d.Bend * BendPct);
+            dot.style.marginLeft = -tap / 2f;
+            row.Add(dot);
+            var circle = Ui.El("travel-dot__base", dot);
+            circle.pickingMode = PickingMode.Ignore;
+            circle.AddToClassList(visited ? "travel-dot__base--visited" : "travel-dot__base--unvisited");
+            if (current)
+            {
+                dot.AddToClassList("travel-dot--current");
+                var pin = Ui.El("travel-dot__pin", dot);
+                Ui.TapTip(pin, Term("You are here", "Where your party stands on this road."));
+            }
+            Ui.TapTip(dot, revealed ? KindTerm(d.Kind) : Term("Unexplored", "A spot on the road you haven't seen yet. Walk closer to make it out."), true);
+
+            if (!revealed) return dot;
+            if (d.Kind == RoadDotKind.Story)
+            {
+                var story = RowIcon.SetIcon(RowIcon.IconId(RowKind.Lore), "travel-dot__story");
+                dot.Add(story);
+                Ui.TapTip(story, KindTerm(RoadDotKind.Story));
+            }
+            var tex = string.IsNullOrEmpty(d.Terrain) ? null : Art.UiIcon("terrain-" + d.Terrain);
+            if (tex != null)
+            {
+                var terrain = Ui.El("travel-dot__terrain", row);
+                terrain.style.backgroundImage = new StyleBackground(tex);
+                terrain.style.left = Length.Percent(50f + d.Bend * BendPct);
+                terrain.style.marginLeft = tap / 2f + Space.S8;
+                Ui.TapTip(terrain, Term(Pretty(d.Terrain), $"The road runs through {Pretty(d.Terrain).ToLowerInvariant()} here."));
+            }
+            if (d.Mystery)
+            {
+                var badge = new Label("?") { name = "travel-dot-mystery" };
+                badge.AddToClassList("travel-dot__mystery");
+                dot.Add(badge);
+                Ui.TapTip(badge, Term("Mystery", "Something unusual is here. Step on it to find out what."));
+            }
+            return dot;
+        }
+
+        private static string Pretty(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return "";
+            var s = id.Replace('-', ' ').Replace('_', ' ');
+            return char.ToUpperInvariant(s[0]) + s.Substring(1);
+        }
+
+        private string DotName(RoadDot d) => d.Kind == RoadDotKind.Story && d.Entry != null && !string.IsNullOrEmpty(d.Entry.Name)
+            ? d.Entry.Name : KindTerm(d.Kind).Term;
+
+        private static GlossaryEntry Term(string term, string text) => new GlossaryEntry { Id = "road-" + term.ToLowerInvariant().Replace(' ', '-'), Term = term, Text = text };
+
+        /// <summary>The road glossary card for a dot kind (code-defined until the Prose glossary carries them).</summary>
+        private static GlossaryEntry KindTerm(RoadDotKind kind)
+        {
+            switch (kind)
+            {
+                case RoadDotKind.Treasure: return Term("Treasure", "Something worth taking lies here. It can be found once.");
+                case RoadDotKind.Gather: return Term("Gathering spot", "Materials grow here. It gives again after a few steps elsewhere.");
+                case RoadDotKind.Grind: return Term("Training ground", "A place to sharpen your party. It pays experience again after a few steps elsewhere.");
+                case RoadDotKind.SideQuest: return Term("Side road", "Someone or something here may need your help.");
+                case RoadDotKind.SetPiece: return Term("Set battle", "A fight that blocks the road. Win it to pass; a win is a checkpoint.");
+                case RoadDotKind.Story: return Term("Story", "Something happens here on the way.");
+                default: return Term("Road", "A quiet stretch of road.");
+            }
+        }
+
+        /// <summary>Scenario hook: scrolls the road to <paramref name="share"/> of its range (0 top, 1 bottom). False until
+        /// laid out with somewhere to scroll.</summary>
+        public bool ScrollToShare(float share)
+        {
+            var sv = scroll;
+            if (sv == null) return false;
+            float range = sv.contentContainer.layout.height - sv.contentViewport.layout.height;
+            if (float.IsNaN(range) || range <= 0f) return false;
+            sv.scrollOffset = new Vector2(sv.scrollOffset.x, Mathf.Clamp01(share) * range);
+            return true;
+        }
+
+        /// <summary>Scenario hook (shots only): shows <paramref name="text"/> as the name of the current open major's bar
+        /// (else the first bar), so a long name can be shot scrolling. Changes only the label. False until the bars exist.</summary>
+        public bool RenameMajor(string text)
+        {
+            var root = scroll?.contentContainer;
+            if (root == null || string.IsNullOrEmpty(text)) return false;
+            var bars = root.Query(className: "travel-bar").ToList().Where(b => !b.ClassListContains("travel-bar--hidden")).ToList();
+            var bar = bars.LastOrDefault() ?? root.Q(className: "travel-bar");
+            var label = bar?.Q<MarqueeLabel>("label");
+            if (label == null) return false;
+            label.text = text;
+            renamedTo = text;
+            return true;
+        }
+    }
+}

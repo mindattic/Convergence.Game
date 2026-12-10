@@ -1078,3 +1078,22 @@
 .order-pip--full { background-color: var(--color-gold); }
 /* The Focus mark: a red ring on the marked foe's frame. */
 .focus-mark { position: absolute; left: 4px; top: 4px; right: 4px; bottom: 4px; border-width: 6px; border-radius: 24px; border-color: var(--color-bad); }
+
+/* GG-T2842: region travel (RegionTravelScreen): the road top to bottom over the plates, no list panel behind it. */
+.travel-scroll { flex-grow: 1; background-color: rgba(0, 0, 0, 0); }
+.travel-bar { flex-direction: row; align-items: center; justify-content: flex-start; flex-shrink: 0; margin-top: 8px; margin-bottom: 8px; padding-left: 16px; padding-right: 16px; border-radius: 12px; border-width: 0; background-color: rgba(14, 14, 18, 0.88); overflow: hidden; }
+.travel-bar .menu-icon { margin-right: 16px; }
+.travel-bar__title { white-space: nowrap; -unity-text-align: middle-left; color: var(--color-text); -unity-font-style: bold; }
+.travel-bar--hidden { opacity: 0.6; }
+.travel-bar--hidden .travel-bar__title { color: var(--color-gold); }
+.travel-bar--current { border-width: 3px; border-color: rgb(255, 140, 26); }
+.travel-dot-row { position: relative; flex-shrink: 0; width: 100%; }
+.travel-dot { position: absolute; top: 50%; translate: 0 -50%; padding: 0; margin: 0; border-width: 0; background-color: rgba(0, 0, 0, 0); align-items: center; justify-content: center; overflow: visible; }
+.travel-dot__base { width: 60%; height: 45%; border-radius: 50%; border-width: 2px; border-color: rgba(14, 14, 18, 0.9); }
+.travel-dot__base--unvisited { background-color: var(--color-white); }
+.travel-dot__base--visited { background-color: var(--color-gold); }
+.travel-dot--current .travel-dot__base { width: 75%; height: 55%; border-color: rgb(255, 140, 26); border-width: 4px; }
+.travel-dot__pin { position: absolute; width: 36px; height: 48px; bottom: 70%; left: 50%; translate: -50% 0; border-top-left-radius: 50%; border-top-right-radius: 50%; border-bottom-left-radius: 50%; border-bottom-right-radius: 0; rotate: 45deg; background-color: rgb(255, 140, 26); border-width: 3px; border-color: rgba(255, 210, 150, 0.9); }
+.travel-dot__story { position: absolute; width: 50%; height: 50%; -unity-background-scale-mode: scale-to-fit; }
+.travel-dot__mystery { position: absolute; right: -8px; top: -8px; font-size: 32px; -unity-font-style: bold; color: var(--color-gold); white-space: nowrap; }
+.travel-dot__terrain { position: absolute; top: 50%; translate: 0 -50%; width: 56px; height: 56px; -unity-background-scale-mode: scale-to-fit; }
