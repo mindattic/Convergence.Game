@@ -303,14 +303,15 @@ namespace Convergence.App
             Text = "A town on the road. Reaching it rests the party to full and makes it this region's checkpoint; resting here again is free.",
         };
 
-        /// <summary>After a camp or settlement rest: a refusal toasts why; a rest saves, says so and brings the list back
-        /// scrolled to <paramref name="focus"/>.</summary>
+        /// <summary>After a camp or settlement rest: a refusal toasts why; a rest saves, says so and opens the caravan hub
+        /// for that visit (GG-T2618, §34.3.1: the caravan is reached from the list at a camp or settlement). The hub's
+        /// Break camp brings the list back. <paramref name="rid"/> and <paramref name="focus"/> are kept for callers.</summary>
         private void Rested(Result r, string rid, int focus)
         {
             if (!r.Ok) { App.Toast(r.Message ?? "Can't rest here"); App.Audio.Sfx("ui.error"); return; }
             App.Persist();
             App.Toast(r.Message ?? "The party is fully rested");
-            App.Router.Replace(new RegionScreen(rid, focus));
+            if (!App.Router.Home()) App.Router.Replace(new RegionScreen(rid, focus));
         }
 
         /// <summary>A tap-tip from a term defined in code (no glossary entry yet).</summary>

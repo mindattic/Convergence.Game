@@ -145,6 +145,13 @@ namespace Convergence.App
                 }
             }
             if (inn != null && !inn.Open && !string.IsNullOrEmpty(inn.Hint)) Ui.Note(inn.Hint, banner).name = "locked-inn";
+            // GG-T2618 (§34.3.1): camped, the visit ends with Break camp: the caravan takes the road and the region list opens.
+            if (!road && s.World != null && RegionScreen.NextRegion(c, s) != null)
+            {
+                var brk = RowIcon.IconButton("Break camp", RowKind.Place, BreakCamp, "btn--small", modeRow, true, Art.UiIcon("hub-stage-select"));
+                brk.name = "camp-break";
+                brk.style.marginLeft = Space.S16;
+            }
             ObjectiveLine.Add(page); // GG-T2078: the one thing to do next; a tap shows it on the map
 
             // GG-T75 (§25.12.1): once the Caravan station is open, a rotating one-line crew bark at the top of the body.
@@ -305,7 +312,8 @@ namespace Convergence.App
         /// on Talents (GG-T2085).</summary>
         internal static string ModeLine(SaveData s, int wounded, bool innOpen, bool respecOpen)
         {
-            if (!TravelRules.OnTheRoad(s)) return respecOpen ? "Camped · Respec heroes on Talents" : "Camped";
+            // GG-T2618: camped names the visit's way out; existing callers read the "Camped" lead.
+            if (!TravelRules.OnTheRoad(s)) return respecOpen ? "Camped · Respec heroes on Talents" : "Camped · Break camp to take the road";
             if (wounded > 0) return $"On the road · {wounded} {(wounded == 1 ? "hero" : "heroes")} wounded" + (innOpen ? " · Set up camp to heal" : "");
             int n = TravelRules.StartMana(s);
             return "On the road · " + (n == 0 ? "wounds carry" : $"{n} mana carried · wounds carry");
@@ -446,6 +454,16 @@ namespace Convergence.App
             App.Toast(placing && r.Ok ? $"Camp made ({left} Camp Kit{(left == 1 ? "" : "s")} left). {r.Message}" : r.Message);
             App.Audio.Sfx(r.Ok ? "battle.heal" : "ui.error");
             if (r.Ok) { App.Persist(); Refresh(); }
+        }
+
+        /// <summary>GG-T2618: ends the camp visit: the caravan sets out (<see cref="TravelRules.SetOut"/>) and the region list
+        /// opens over a fresh hub.</summary>
+        private void BreakCamp()
+        {
+            TravelRules.SetOut(App.Save);
+            App.Persist();
+            App.Audio.Sfx("ui.select");
+            if (App.Router.Home()) App.Router.Push(Ui.CampaignPage(App.Content, App.Save));
         }
 
         /// <summary>GG-T1335: Back at the hub root asks before it saves and goes to the Title; a second Back answers Cancel.</summary>
