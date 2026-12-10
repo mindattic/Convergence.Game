@@ -55,6 +55,24 @@ namespace Convergence.App
             return true;
         }
 
+        private string renamedTo;
+
+        /// <summary>GG-T2734 (scenario <c>open: "rename:&lt;text&gt;"</c>, shots only): shows <paramref name="text"/> as the name
+        /// of the entry the list opened on (else its first entry), so a name long enough to overflow its row can be shot
+        /// scrolling, flashing, or wrapped under Reduce Motion. Changes only the label on screen. False until the rows exist.</summary>
+        public bool RenameEntry(string text)
+        {
+            var list = listScroll?.contentContainer;
+            if (list == null || string.IsNullOrEmpty(text)) return false;
+            var rows = list.Query(className: "menu-row").ToList()
+                .Where(r => r.name != "region-picker" && r.name != "region-locked" && r.Q<MarqueeLabel>("label") != null).ToList();
+            var row = rows.FirstOrDefault(r => r.ClassListContains("menu-row--selected")) ?? rows.FirstOrDefault();
+            if (row == null) return false;
+            row.Q<MarqueeLabel>("label").text = text;
+            renamedTo = text;
+            return true;
+        }
+
         /// <summary>The region the next entry is in: the region of <see cref="HubScreen.NextStage"/>, else the last open one.</summary>
         public static ThemeDef NextRegion(ContentDb c, SaveData s)
         {
@@ -149,6 +167,7 @@ namespace Convergence.App
                 void Scroll(GeometryChangedEvent _) { scroll.contentContainer.UnregisterCallback<GeometryChangedEvent>(Scroll); scroll.ScrollTo(target); }
                 scroll.contentContainer.RegisterCallback<GeometryChangedEvent>(Scroll);
             }
+            if (renamedTo != null) RenameEntry(renamedTo); // GG-T2734: a scenario's long name survives a rebuild (safe area, text size)
         }
 
         private VisualElement StageRow(ThemeDef region, EntryDef e, List<StageDef> stages, VisualElement list)

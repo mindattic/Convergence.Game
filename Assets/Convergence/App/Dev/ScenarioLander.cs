@@ -36,6 +36,8 @@ namespace Convergence.App.Dev
                 ["scroll"] = (screen, path) => screen is RegionScreen r && path.Count > 0
                     && float.TryParse(path[0], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var share)
                     && r.ScrollToShare(share),
+                // GG-T2734: "rename:<text>" shows <text> as the opened region entry's name (a long one, for marquee shots).
+                ["rename"] = (screen, path) => screen is RegionScreen r && path.Count > 0 && r.RenameEntry(string.Join("/", path)),
             };
 
         public static ScenarioResult Land(ScenarioDef def)
