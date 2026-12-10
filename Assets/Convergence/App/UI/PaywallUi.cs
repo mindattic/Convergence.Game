@@ -139,7 +139,7 @@ namespace Convergence.App
             Ui.Caption("Stamina", w, "dim");
             // "Unlimited" is wider than "10/10": one step smaller, and it scrolls if the window is narrower still (GG-T395).
             Ui.Marquee(Ui.Text(RestedPool.Exempt(s) ? "Unlimited" : $"{pts}/{RestedPool.Max}", "kit-name num", w), false);
-            Ui.Gauge(RestedPool.Exempt(s) ? 1f : pts / (float)RestedPool.Max, w);
+            Ui.TapTip(Ui.Gauge(RestedPool.Exempt(s) ? 1f : pts / (float)RestedPool.Max, w), "rested", acts: false); // GG-T2767
             if (RestedPool.Exempt(s) || pts >= RestedPool.Max) return;
             var next = RestedPool.NextIn(s, now);
             Ui.Caption($"+1 in {(int)next.TotalMinutes}:{next.Seconds:00}", w, "dim");

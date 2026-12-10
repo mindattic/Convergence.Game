@@ -42,7 +42,7 @@ namespace Convergence.App
                 var icon = row.KindIcon(RowKind.Talk);
                 if (fresh)
                 {
-                    RowIcon.Badge(icon, RowKind.New);
+                    RowIcon.Badge(icon, RowKind.New, "talk-new"); // GG-T2767
                     row.Q<Label>("value").AddToClassList("gold");
                 }
             }
@@ -65,7 +65,7 @@ namespace Convergence.App
             var row = Ui.MenuRow(title, value, () => App.Router.Push(DialogueScreen.ForRunner(b.Begin(c, App.Save), null)), list, null, b.Unlocked);
             row.name = "talk-scene-" + b.Def.Id + (generic ? "-" + Bonds.PairKey(b.With, b.Other) : "");
             RowIcon.Badge(trust && hero != null ? row.KindIcon(RowKind.Hero, DialogueScreen.HasPortrait(hero) ? hero : null) : row.KindIcon(RowKind.Talk),
-                b.Unlocked ? RowKind.New : RowKind.Locked);
+                b.Unlocked ? RowKind.New : RowKind.Locked, b.Unlocked ? "talk-new" : "locked"); // GG-T2767
             if (b.Unlocked) row.Q<Label>("value")?.AddToClassList("gold");
         }
     }

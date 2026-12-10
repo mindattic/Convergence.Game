@@ -90,7 +90,7 @@ namespace Convergence.App
                 var row = Ui.MenuRow(e.Title, "", () => Read(id, detail), list);
                 row.name = "codex-" + id;
                 var icon = EntryKindIcon(row, t.Kind, id);
-                if (Codex.IsNew(S, t.Kind, id)) RowIcon.Badge(icon, RowKind.New);
+                if (Codex.IsNew(S, t.Kind, id)) RowIcon.Badge(icon, RowKind.New, "codex-new"); // GG-T2767
                 rowIcons[id] = icon;
             }
             if (open == 0) Ui.Empty(t.OpenEnded ? "Nothing found yet." : "Nothing here yet. Keep exploring.", list);
@@ -137,7 +137,7 @@ namespace Convergence.App
         private void UpdateTabBadge(int i)
         {
             if (tabIcons == null || i < 0 || i >= tabIcons.Length || tabIcons[i] == null) return;
-            if (Codex.NewCount(S, Tabs[i].Kind) > 0) RowIcon.Badge(tabIcons[i], RowKind.New);
+            if (Codex.NewCount(S, Tabs[i].Kind) > 0) RowIcon.Badge(tabIcons[i], RowKind.New, "codex-new", acts: true); // GG-T2767
             else RowIcon.ClearBadge(tabIcons[i]);
         }
 
@@ -250,7 +250,7 @@ namespace Convergence.App
                 var link = Ui.MenuRow(C.CodexEntry(rk, rid).Title, KindName(rk), () => Jump(kind, target), w);
                 link.name = "codex-link-" + rk + "-" + rid;
                 var icon = EntryKindIcon(link, rk, rid);
-                if (Codex.IsNew(S, rk, rid)) RowIcon.Badge(icon, RowKind.New);
+                if (Codex.IsNew(S, rk, rid)) RowIcon.Badge(icon, RowKind.New, "codex-new"); // GG-T2767
             }
         }
 

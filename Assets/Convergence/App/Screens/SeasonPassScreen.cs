@@ -66,7 +66,7 @@ namespace Convergence.App
                 fill = (xp - from) / (float)Math.Max(1, to - from);
                 label = $"{Ui.Count(xp - from)}/{Ui.Count(to - from)} XP";
             }
-            var bar = Ui.ProgressBar(shownFill, panel, label, "pass-xp");
+            var bar = Ui.TapTip(Ui.ProgressBar(shownFill, panel, label, "pass-xp"), "pass-xp", acts: false); // GG-T2767
             float start = shownFill;
             shownFill = fill;
             if (!Mathf.Approximately(start, fill))

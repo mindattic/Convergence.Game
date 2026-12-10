@@ -210,6 +210,12 @@ namespace Convergence.App
             return b;
         }
 
+        /// <summary>GG-T2767: <see cref="Badge(VisualElement, RowKind)"/> whose badge tap-tips glossary term
+        /// <paramref name="term"/> (<see cref="Ui.TapTip{T}(T, string, bool?)"/>): a long-press when the row, tile or
+        /// button around it already acts on a tap (<paramref name="acts"/>; unset: worked out from its ancestors).</summary>
+        public static VisualElement Badge(VisualElement icon, RowKind badge, string term, bool? acts = null) =>
+            Ui.TapTip(Badge(icon, badge), term, acts ?? Acts(icon));
+
         /// <summary>The hamburger's share of its button (GG-T1910): the glyph spans this much of the 132 px target.</summary>
         public const float HamburgerFrac = 0.6f;
 
@@ -374,6 +380,7 @@ namespace Convergence.App
                 case "cur-shards": return "aetherite_shard";
                 case "cur-summon-tickets": return "summon_ticket";
                 case "itemcat-enchanted": return "enchanted";
+                case "map-bounty": return "bounty"; // GG-T2767: a hunted target roams here
                 default: return null;
             }
         }

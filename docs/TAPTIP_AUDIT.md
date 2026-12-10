@@ -53,6 +53,15 @@ Static totals: 97 constructions, 23 wirings, about 78 gaps.
 | Screens/SeasonPassScreen.cs | 1 | 0 | 1 | gauge 1 |
 | Screens/Camp/BestiaryScreen.cs | 1 | 1 | 0 | badge 1 |
 
+*Done (GG-T2767):* every row above is wired. `RowIcon.Badge(icon, kind, term, acts?)` tips a Cleared/New/Locked badge
+(long-press under a row, tile or tab that acts): StageSelect region badges (`region-cleared`/`region-new`) and stage
+badges (`cleared`/`new`/`locked`), the bounty prefix (`RowIcon.TermFor("map-bounty")` = `bounty`); Hub tiles, group
+buttons and the Season Pass row (`locked`/`camp-new`); Region stage icon now says `locked` when locked, beat badges
+(`beat-new`/`beat-seen`); StageConfirm (`cleared`/`new`); Codex rows, links and tabs (`codex-new`); Dialogue and
+TalkPartner (`talk-new`/`locked`); WorldMap card kind chip (`place-battleground` ... `place-ruin`; Pass has no term);
+SeasonPass XP bar (`pass-xp`). Shared helpers: `Ui` nav tab Locked badge (`locked`), PaywallUi Stamina gauge
+(`rested`); the paywall job gauge is a transient progress bar (no tip needed).
+
 ### Battle (GG-T2768)
 
 **Done in GG-T2768:** `Ui.TapTip` gains a card overload (`Func<VisualElement, bool>`, for cards richer than a term) and

@@ -1120,5 +1120,85 @@
     "Id": "vendor-new",
     "Term": "New to talk about",
     "Aliases": []
+  },
+  {
+    "Id": "locked",
+    "Term": "Locked",
+    "Aliases": []
+  },
+  {
+    "Id": "region-cleared",
+    "Term": "Region cleared",
+    "Aliases": []
+  },
+  {
+    "Id": "region-new",
+    "Term": "Stages to win",
+    "Aliases": []
+  },
+  {
+    "Id": "bounty",
+    "Term": "Bounty",
+    "Aliases": []
+  },
+  {
+    "Id": "beat-new",
+    "Term": "New on the road",
+    "Aliases": []
+  },
+  {
+    "Id": "beat-seen",
+    "Term": "Seen",
+    "Aliases": []
+  },
+  {
+    "Id": "codex-new",
+    "Term": "Unread",
+    "Aliases": []
+  },
+  {
+    "Id": "talk-new",
+    "Term": "New to talk about",
+    "Aliases": []
+  },
+  {
+    "Id": "camp-new",
+    "Term": "Something new",
+    "Aliases": []
+  },
+  {
+    "Id": "pass-xp",
+    "Term": "Season Pass XP",
+    "Aliases": []
+  },
+  {
+    "Id": "place-battleground",
+    "Term": "Battleground",
+    "Aliases": []
+  },
+  {
+    "Id": "place-settlement",
+    "Term": "Settlement",
+    "Aliases": []
+  },
+  {
+    "Id": "place-waystone",
+    "Term": "Waystone",
+    "Aliases": []
+  },
+  {
+    "Id": "place-camp",
+    "Term": "Camp site",
+    "Aliases": []
+  },
+  {
+    "Id": "place-bridge",
+    "Term": "Bridge",
+    "Aliases": []
+  },
+  {
+    "Id": "place-ruin",
+    "Term": "Ruin",
+    "Aliases": []
   }
 ]

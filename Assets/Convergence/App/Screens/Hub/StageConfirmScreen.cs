@@ -45,7 +45,7 @@ namespace Convergence.App
             titles.style.flexShrink = 1; titles.style.minWidth = 0;
             Ui.Heading(st.Name, titles, "gold").name = "stage-confirm-name";
             if (theme != null) Ui.Caption(theme.Name, titles, "dim");
-            RowIcon.Badge(top.KindIcon(RowKind.Stage, theme?.Id), cleared ? RowKind.Cleared : RowKind.New);
+            RowIcon.Badge(top.KindIcon(RowKind.Stage, theme?.Id), cleared ? RowKind.Cleared : RowKind.New, cleared ? "cleared" : "new"); // GG-T2767
             if (theme != null && k >= 0) Ui.Field("Battle", $"{k + 1} of {theme.Stages.Count}", info);
             Ui.Field("Waves", st.Waves.Count.ToString(), info);
             // The level BattleFactory.Build fights it at (a postgame stage's LevelOverride, else the curve; GG-T70).

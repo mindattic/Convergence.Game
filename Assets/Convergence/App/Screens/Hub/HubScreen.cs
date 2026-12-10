@@ -188,7 +188,7 @@ namespace Convergence.App
                 var row = Ui.MenuRow("Season Pass", ready > 0 ? $"! {ready} to claim" : $"Tier {tier}/{season.Tiers.Count}", () => App.Router.Push(new SeasonPassScreen()), card);
                 row.name = "camp-season-pass";
                 var icon = row.KindIcon(RowKind.Quest);
-                if (ready > 0) RowIcon.Badge(icon, RowKind.New);
+                if (ready > 0) RowIcon.Badge(icon, RowKind.New, "camp-new"); // GG-T2767
                 row.AddToClassList("menu-row--compact");
             }
 
@@ -379,8 +379,9 @@ namespace Convergence.App
             tile.name = TileName(d);
             tile.EnableInClassList("kit-tile--locked", !d.Open);
             var icon = d.Id != CampMenu.Shop && d.Npc != null ? tile.KindIcon(RowKind.Keeper, d.Npc + "-00") : tile.KindIcon(TileKind(d.Id), Art.UiIcon(TileIcon(d.Id)));
-            if (!d.Open) RowIcon.Badge(icon, RowKind.Locked);
-            else if (d.Badge) RowIcon.Badge(icon, RowKind.New);
+            // GG-T2767: the tile opens its place on a tap, so its badge explains itself on a long-press.
+            if (!d.Open) RowIcon.Badge(icon, RowKind.Locked, "locked", acts: true);
+            else if (d.Badge) RowIcon.Badge(icon, RowKind.New, "camp-new", acts: true);
             Ui.Marquee(Ui.Text(d.Label, "kit-tile-label", tile));
             if (!string.IsNullOrEmpty(d.Value)) Ui.Text(d.Value, "kit-tile-value", tile).name = "value";
             else if (!d.Open && !string.IsNullOrEmpty(d.Hint)) Ui.Text(d.Hint, "kit-tile-value", tile).name = "hint";
@@ -406,8 +407,8 @@ namespace Convergence.App
             b.style.marginLeft = after ? Kit.Gap : Space.S0;
             b.style.marginRight = b.style.marginTop = b.style.marginBottom = Space.S0;
             var icon = b.Q(className: RowIcon.Class);
-            if (!open) RowIcon.Badge(icon, RowKind.Locked);
-            else if (CampMenu.GroupBadge(dests, group)) RowIcon.Badge(icon, RowKind.New);
+            if (!open) RowIcon.Badge(icon, RowKind.Locked, "locked", acts: true); // GG-T2767
+            else if (CampMenu.GroupBadge(dests, group)) RowIcon.Badge(icon, RowKind.New, "camp-new", acts: true);
             return b;
         }
 

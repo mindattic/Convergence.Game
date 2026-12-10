@@ -106,7 +106,8 @@ namespace Convergence.App
                 row.name = "expedition-" + theme.Id;
                 if (hunted) RowIcon.Prefix(row.Q<Label>("value"), "map-bounty");
                 // GG-T715: the region's board tile leads the row, badged Cleared (every stage won) or New (one still to win).
-                RowIcon.Badge(row.KindIcon(RowKind.Place, theme.Id), cleared == theme.Stages.Count ? RowKind.Cleared : RowKind.New);
+                bool all = cleared == theme.Stages.Count;
+                RowIcon.Badge(row.KindIcon(RowKind.Place, theme.Id), all ? RowKind.Cleared : RowKind.New, all ? "region-cleared" : "region-new"); // GG-T2767
                 if (cleared < theme.Stages.Count) row.Q<Label>("value")?.AddToClassList("gold");
                 if (next != null) Ui.Note($"Next: {next.Name}", list).name = "region-next-" + theme.Id;
             }
@@ -133,7 +134,7 @@ namespace Convergence.App
             string status = done ? "Completed" : $"{theme.Stages.Count} battles";
             var head = Ui.MenuRow(theme.Name, status, null, list, null, true);
             var headIcon = head.KindIcon(RowKind.Place, theme.Id);
-            if (done) RowIcon.Badge(headIcon, RowKind.Cleared);
+            if (done) RowIcon.Badge(headIcon, RowKind.Cleared, "region-cleared"); // GG-T2767
             head.Q<Label>("label").AddToClassList("gold");
             head.name = "region-head-" + theme.Id;
             // GG-T374: the region's description (Prose "place:<theme>"), under its header.
@@ -157,7 +158,8 @@ namespace Convergence.App
                 if (hunted) RowIcon.Prefix(row.Q<Label>("value"), "map-bounty");
                 // GG-T715: the region's tile leads every stage, badged Cleared / New / Locked (was a star, open star or
                 // diamond in the text); an enterable stage ends in the Enter arrow so it reads as a way in, not a line of text.
-                RowIcon.Badge(row.KindIcon(RowKind.Stage, theme.Id), cleared ? RowKind.Cleared : can ? RowKind.New : RowKind.Locked);
+                RowIcon.Badge(row.KindIcon(RowKind.Stage, theme.Id), cleared ? RowKind.Cleared : can ? RowKind.New : RowKind.Locked,
+                    cleared ? "cleared" : can ? "new" : "locked"); // GG-T2767
                 if (can) EnterMark(row);
                 if (!cleared && can) row.Q<Label>("value")?.AddToClassList("gold");
                 if (CaravanUpgrades.Level(S, "scouts") > 0)

@@ -283,6 +283,34 @@
         ]
       }
     },
+    "glossary:beat-new": {
+      "key": "glossary:beat-new",
+      "id": "glossary-beat-new",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2620e2b8555e3eae21e5804da089efa659b6d645c37cba22aaea57a6b49dc1ae",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "New on the road",
+        "definition": "A scene on the road you haven't seen yet. Tap the row to play it; the way on opens once you have."
+      }
+    },
+    "glossary:beat-seen": {
+      "key": "glossary:beat-seen",
+      "id": "glossary-beat-seen",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6c0891e82370d6c2976265f7e8bdcf75e174d78a0b523874ae7e625e00f21f1d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "Seen",
+        "definition": "You have played this scene. Tap the row to see it again."
+      }
+    },
     "glossary:blinded": {
       "key": "glossary:blinded",
       "id": "glossary-blinded",
@@ -353,6 +381,20 @@
           "Blur",
           "Blurs"
         ]
+      }
+    },
+    "glossary:bounty": {
+      "key": "glossary:bounty",
+      "id": "glossary-bounty",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8ba17f7bd68d66c079945bdcf24aa94c0bb0c669e8b68728b7f2b5dd1c55792d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "Bounty",
+        "definition": "A target you are hunting roams here. Bounties are taken at the Bounty Board in Camp."
       }
     },
     "glossary:brawler": {
@@ -457,6 +499,20 @@
         "aliases": [
           "Camp Kits"
         ]
+      }
+    },
+    "glossary:camp-new": {
+      "key": "glossary:camp-new",
+      "id": "glossary-camp-new",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:322505282b8641983150354a260763a68d1836cc925dda2d95fb609765ec89d2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "Something new",
+        "definition": "Something here is waiting for you: a reward to claim, new stock, or someone with news. Open it to see; the badge clears once you have looked."
       }
     },
     "glossary:cast_time": {
@@ -660,6 +716,20 @@
       "payload": {
         "term": "Clutch: Resolve",
         "definition": "A hero with full Trust in the Commander takes a blow that would fell them and holds on at 1 HP instead, once per battle: a [Clutch]."
+      }
+    },
+    "glossary:codex-new": {
+      "key": "glossary:codex-new",
+      "id": "glossary-codex-new",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e9c3c0e09a05b6bcbbedbf6aa043c4bd48533d0e056a68f0cdee2df14a50fd1c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "Unread",
+        "definition": "Something new in the Codex you haven't read yet. Open it to read; the badge clears once you have."
       }
     },
     "glossary:combo": {
@@ -1754,6 +1824,20 @@
         "definition": "Bound to another foe by a Curse Link for 2 turns: half of any harm dealt to one echoes to the other. The echo never echoes back, and the link breaks when either falls."
       }
     },
+    "glossary:locked": {
+      "key": "glossary:locked",
+      "id": "glossary-locked",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:97a2eac48d7aa8ca7bd7096940f7f98c252d51d8ec48cfed6d3b0e5e7312fd24",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "Locked",
+        "definition": "Not open yet. Its row says what opens it: an earlier stage to clear, a step further in the story, or more Trust or Cohesion between heroes."
+      }
+    },
     "glossary:magic": {
       "key": "glossary:magic",
       "id": "glossary-magic",
@@ -1971,6 +2055,20 @@
         "definition": "How many Commander orders you can still give this wave. Each order spends one; they come back when the next wave begins."
       }
     },
+    "glossary:pass-xp": {
+      "key": "glossary:pass-xp",
+      "id": "glossary-pass-xp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6a1c8ad0418641beeea497a48879dcc41d241a3528991e633f5080c98b88978f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "Season Pass XP",
+        "definition": "Your progress toward the Season Pass's next tier. Each tier you reach opens a reward to claim on this page."
+      }
+    },
     "glossary:passive": {
       "key": "glossary:passive",
       "id": "glossary-passive",
@@ -2059,6 +2157,90 @@
           "Pincers",
           "Pincered"
         ]
+      }
+    },
+    "glossary:place-battleground": {
+      "key": "glossary:place-battleground",
+      "id": "glossary-place-battleground",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:498577f8c5eee68894d5a3b09a490aaac6703b416d423d596b17d1d379f98ebd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "Battleground",
+        "definition": "A place on the road where a battle waits. Travel here to fight it."
+      }
+    },
+    "glossary:place-bridge": {
+      "key": "glossary:place-bridge",
+      "id": "glossary-place-bridge",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dba60872aa19604b33e70d521c789bddfa958adea949078e6b4123528f8d882f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "Bridge",
+        "definition": "A crossing on the road between places."
+      }
+    },
+    "glossary:place-camp": {
+      "key": "glossary:place-camp",
+      "id": "glossary-place-camp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e0b1612d94784ee476ca6f7a62d59a9f937f0c76386ba3b4893f537172fb891d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "Camp site",
+        "definition": "A place to set up camp, eat and rest until morning."
+      }
+    },
+    "glossary:place-ruin": {
+      "key": "glossary:place-ruin",
+      "id": "glossary-place-ruin",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dc6f6d6c8969753ba2b5318269106e4c1ddd82c6e74606dea5709989b3bca623",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "Ruin",
+        "definition": "Old stones left beside the road. Read the card to learn what stood here."
+      }
+    },
+    "glossary:place-settlement": {
+      "key": "glossary:place-settlement",
+      "id": "glossary-place-settlement",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fcfa4987929a510e86b4d2b2dd943c676eb9e3bb67ebd10ed8bd97fb5182a39e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "Settlement",
+        "definition": "A town on the road: traders and crafters, and an Inn to rest at. Their services open while you are camped."
+      }
+    },
+    "glossary:place-waystone": {
+      "key": "glossary:place-waystone",
+      "id": "glossary-place-waystone",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8674ec07565800d4afc416d5eb337f82d89ea4771654fcbc3e58fc3633e49dd3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "Waystone",
+        "definition": "A Mana Waystone only you can see. Wake it for a safe circle to rest in."
       }
     },
     "glossary:poisoned": {
@@ -2322,6 +2504,34 @@
         "aliases": [
           "Regenerating"
         ]
+      }
+    },
+    "glossary:region-cleared": {
+      "key": "glossary:region-cleared",
+      "id": "glossary-region-cleared",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7acf6e8208d0b934c592fbe0679b4f6eb8182716879c164e33a7e0c69d9788df",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "Region cleared",
+        "definition": "Every stage in this region is won. Replay any of them for full XP, gold and drops again."
+      }
+    },
+    "glossary:region-new": {
+      "key": "glossary:region-new",
+      "id": "glossary-region-new",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:925ae68070c88849b996c33207a3f24ace5b7a421a76e40dc5fc5a6a283ebefb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "Stages to win",
+        "definition": "This region still holds a stage you haven't won. Its next one shows under the row."
       }
     },
     "glossary:rested": {
@@ -2786,6 +2996,20 @@
       "payload": {
         "term": "surrounded",
         "definition": "With foes on two or more of the four tiles around it."
+      }
+    },
+    "glossary:talk-new": {
+      "key": "glossary:talk-new",
+      "id": "glossary-talk-new",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4b37645738a19e0c337313acbd2e72ab46c5a1bb4e8d4594dd3cfc0b9d1ebca2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "term": "New to talk about",
+        "definition": "A conversation you haven't heard yet. Choose it to listen; the badge clears once you have."
       }
     },
     "glossary:tamed": {

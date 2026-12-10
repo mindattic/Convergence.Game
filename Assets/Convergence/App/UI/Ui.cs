@@ -319,7 +319,7 @@ namespace Convergence.App
                 t.EnableInClassList("kit-navtab--active", tab.Id == lit);
                 t.EnableInClassList("kit-navtab--locked", !tab.Open);
                 var icon = t.KindIcon(NavKind(tab.Id), Art.UiIcon("nav-" + tab.Id));
-                if (!tab.Open) RowIcon.Badge(icon, RowKind.Locked);
+                if (!tab.Open) RowIcon.Badge(icon, RowKind.Locked, "locked", acts: true); // GG-T2767
                 Marquee(Text(tab.Label, "kit-navtab-label", t));
                 if (!string.IsNullOrEmpty(tab.Badge)) Badge(tab.Badge, t, "kit-navtab-badge").name = "nav-badge";
                 string id = tab.Id, hint = tab.Hint;

@@ -222,7 +222,7 @@ namespace Convergence.App
             row.name = "entry-stage-" + st.Id;
             var icon = row.KindIcon(RowKind.Stage, region.Id);
             RowIcon.Badge(icon, cleared ? RowKind.Cleared : can ? RowKind.New : RowKind.Locked);
-            Tip(icon, cleared ? "cleared" : "new");
+            Tip(icon, cleared ? "cleared" : can ? "new" : "locked"); // GG-T2767: a locked stage says so
             Tip(row.Q<Label>("value"), "recommended-level");
             if (!cleared && can) row.Q<Label>("value")?.AddToClassList("gold");
             RequestBadges(st.Id, row);
@@ -277,7 +277,7 @@ namespace Convergence.App
             bool seen = Progression.IsSeen(S, e);
             var row = Row(name ?? region.Name, seen ? "Seen" : "", BeatPlay(C, region, index, seen, screen => App.Router.Replace(screen)), list, true);
             row.name = "entry-beat-" + e.Id;
-            RowIcon.Badge(row.KindIcon(kind), seen ? RowKind.Cleared : RowKind.New);
+            RowIcon.Badge(row.KindIcon(kind), seen ? RowKind.Cleared : RowKind.New, seen ? "beat-seen" : "beat-new"); // GG-T2767
             return row;
         }
 

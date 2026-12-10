@@ -337,7 +337,9 @@ namespace Convergence.App
             panel.Add(art);
             Ui.Heading(LocationName(n, stage), panel, "gold").name = "worldmap-card-name";
             // GG-T2093: the kind is a chip led by the icon its node wears in the legend, never text alone.
-            Ui.Chip(KindLabel(n.Kind), panel, tone: "dim", name: "worldmap-card-kind", tex: Art.UiIcon(KindIconId(n.Kind)));
+            // GG-T2767: a tap on the chip says what this kind of place is (place-<kind>; none for an unseeded kind).
+            Ui.TapTip(Ui.Chip(KindLabel(n.Kind), panel, tone: "dim", name: "worldmap-card-kind", tex: Art.UiIcon(KindIconId(n.Kind))),
+                "place-" + KindLabel(n.Kind).ToLowerInvariant(), acts: false);
             if (!string.IsNullOrWhiteSpace(n.Lore)) Ui.Para(n.Lore.Trim(), panel).name = "worldmap-card-lore";
 
             bool can = false;

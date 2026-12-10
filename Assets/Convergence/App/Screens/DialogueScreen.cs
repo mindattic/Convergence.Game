@@ -660,7 +660,7 @@ namespace Convergence.App
                 row.name = "talk-" + (npc ? npcId : who);
                 if (fresh > 0)
                 {
-                    RowIcon.Badge(icon, RowKind.New);
+                    RowIcon.Badge(icon, RowKind.New, "talk-new"); // GG-T2767
                     row.Q<Label>("value").AddToClassList("gold");
                 }
             }
