@@ -224,9 +224,43 @@ namespace Convergence.App
             Tip(icon, cleared ? "cleared" : "new");
             Tip(row.Q<Label>("value"), "recommended-level");
             if (!cleared && can) row.Q<Label>("value")?.AddToClassList("gold");
+            RequestBadges(st.Id, row);
             var drops = DropsHint(st);
             if (can && drops.Length > 0) Tip(Ui.Note($"Drops: {drops}", list), "drops");
             return row;
+        }
+
+        /// <summary>GG-T2622: while a request (GG-T2621) is open (met, not joined) its meeting entry and the entry its item
+        /// drops from each carry the quest icon before the row's value; a tap names the hero and the item (mobile: tap-tip,
+        /// no hover).</summary>
+        private void RequestBadges(string stageId, VisualElement row)
+        {
+            var value = row.Q<Label>("value");
+            if (value == null) return;
+            foreach (var r in C.Requests)
+            {
+                if (r == null) continue;
+                bool entry = string.Equals(r.Entry, stageId, System.StringComparison.OrdinalIgnoreCase);
+                bool source = string.Equals(r.Source, stageId, System.StringComparison.OrdinalIgnoreCase);
+                if (!entry && !source) continue;
+                var st = Requests.State(S, r);
+                if (st == RequestState.NotMet || st == RequestState.Joined) continue;
+                string hero = C.TryClass(r.Hero)?.Name ?? r.Hero, item = C.TryItem(r.Item)?.Name ?? r.Item;
+                RowIcon.Prefix(value, RowIcon.IconId(RowKind.Quest));
+                var icon = value.parent[value.parent.IndexOf(value) - 1];
+                icon.name = entry ? "request-entry" : "request-source";
+                CodeTip(icon, new GlossaryEntry
+                {
+                    Id = "request",
+                    Term = $"{hero}'s request",
+                    Text = entry
+                        ? (st == RequestState.Held
+                            ? $"You carry {item}. {hero} waits here: win with {hero} standing and their trust full to hand it over, and they join."
+                            : $"{hero} waits here for {item}. Find it further on the road, then bring it back.")
+                        : $"{item} drops here. {hero} asked for it: carry it back to where you met them.",
+                });
+                return;
+            }
         }
 
         private VisualElement BeatRow(ThemeDef region, int index, VisualElement list)

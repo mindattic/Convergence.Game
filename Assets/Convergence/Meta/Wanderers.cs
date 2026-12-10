@@ -129,6 +129,7 @@ namespace Convergence.Meta
                 {
                     BattleFactory.JoinRoster(c, s, u.Def.Id, u.Level, u.Hp, u.MaxHp, JoinRoute.Rapport);
                     rep.WandererJoined = true;
+                    rep.WandererGave = req.Item; // GG-T2622: the results row plays the hand-over
                     return;
                 }
                 rep.WandererAsked = req.Item;
@@ -141,12 +142,15 @@ namespace Convergence.Meta
         }
 
         /// <summary>The request (GG-T2621) whose hero is this battle's wanderer at its entry stage, if any.</summary>
-        private static RequestDef RequestFor(ContentDb c, BattleState battle)
+        private static RequestDef RequestFor(ContentDb c, BattleState battle) => RequestFor(c, battle?.Stage?.Id, battle?.Wanderer);
+
+        /// <summary>GG-T2622: the request whose hero <paramref name="wanderer"/> is met at <paramref name="stageId"/>, if any
+        /// (the battle's callout says what they want).</summary>
+        public static RequestDef RequestFor(ContentDb c, string stageId, string wanderer)
         {
-            var stageId = battle.Stage?.Id;
-            if (c == null || stageId == null) return null;
+            if (c == null || stageId == null || wanderer == null) return null;
             foreach (var r in c.Requests)
-                if (r != null && string.Equals(r.Hero, battle.Wanderer, StringComparison.OrdinalIgnoreCase)
+                if (r != null && string.Equals(r.Hero, wanderer, StringComparison.OrdinalIgnoreCase)
                     && string.Equals(r.Entry, stageId, StringComparison.OrdinalIgnoreCase)) return r;
             return null;
         }

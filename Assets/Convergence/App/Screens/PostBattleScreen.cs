@@ -834,6 +834,15 @@ namespace Convergence.App
             gauge.name = "wanderer-trust";
             gauge.tooltip = $"Trust {report.WandererTrust}/{report.WandererTrustNeeded}";
             Ui.Margin(gauge, left: Space.S8);
+            // GG-T2622: a request's hero joined by the hand-over: the row says what changed hands, led by the item.
+            if (joined && report.WandererGave != null)
+            {
+                var given = c.TryItem(report.WandererGave)?.Name ?? report.WandererGave;
+                row.Q<Label>("label").text = $"Handed over {given} — {name} joins";
+                row.AddToClassList("wanderer-handover"); // still results-wanderer-joined for the harness (wanderer_outcome_row)
+                RowIcon.Prefix(row.Q<Label>("label"), RowIcon.IconId(RowKind.Item));
+                GameApp.I.Audio.Sfx("battle.pickup", 0.7f);
+            }
             // GG-T2756: a request's hero (GG-T2621) who didn't join says what they asked for; the row taps to the details.
             if (!joined && report.WandererAsked != null)
             {

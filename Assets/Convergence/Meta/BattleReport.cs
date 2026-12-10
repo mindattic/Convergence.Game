@@ -95,6 +95,8 @@ namespace Convergence.Meta
         /// <summary>GG-T2756: the wanderer is a request's hero (GG-T2621) who didn't join: the item id they asked for, to be
         /// brought back to this stage. Null otherwise.</summary>
         public string WandererAsked;
+        /// <summary>GG-T2622: the wanderer joined by a request's hand-over: the item id they were given. Null otherwise.</summary>
+        public string WandererGave;
         // Crucible (§22.10)
         public bool Crucible;
         /// <summary>Waves fully cleared before the party fell or left.</summary>
