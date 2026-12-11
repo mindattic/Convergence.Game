@@ -76,6 +76,16 @@ namespace Convergence.App
                 if (st == QuestState.Ready && TravelRules.OnTheRoad(S)) Ui.Para("Hand it in at camp.", col, "good").name = "quest-turnin-at-" + q.Id;
             }
             var actions = Ui.Actions(col);
+            // GG-T2632: Go to opens the road at the quest's place: its giver's settlement for an offer or a hand-in, else its target
+            if (st != QuestState.Done && Quests.GoTo(C, S, q) is var at && at != null)
+            {
+                string rid = at.Value.themeId, key = at.Value.key;
+                var go = RowIcon.IconButton("Go to", RowKind.Enter, () => App.Router.Push(new RegionTravelScreen(rid, key)), "btn--small", actions);
+                go.name = "quest-goto-" + q.Id;
+                Ui.TapTip(go, new GlossaryEntry { Id = "quest-goto", Term = "Go to", Text = st == QuestState.Ready || st == QuestState.Available
+                    ? "Opens the road at the settlement where this quest's giver waits."
+                    : "Opens the road at the stop where this quest is worked." }, true);
+            }
             if (canTalk) RowIcon.IconButton("Talk", RowKind.Talk, () => Talk(q), "btn--small", actions).name = "quest-talk-" + q.Id;
             else
             {

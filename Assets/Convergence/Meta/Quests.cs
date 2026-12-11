@@ -162,6 +162,69 @@ namespace Convergence.Meta
             return list;
         }
 
+        /// <summary>GG-T2632: where quest <paramref name="q"/>'s giver stands on the road: the first Settlement entry (campaign
+        /// order) whose <see cref="SettlementDef.QuestGivers"/> offer it, as (theme id, <see cref="Progression.EntryKey"/>).
+        /// Null when no settlement offers it (a companion's or the caravan's quest).</summary>
+        public static (string themeId, string key)? GiverAt(ContentDb c, QuestDef q)
+        {
+            if (q == null || c?.Campaign?.Themes == null) return null;
+            foreach (var t in c.Campaign.Themes)
+            {
+                if (t?.Entries == null) continue;
+                foreach (var e in t.Entries)
+                    if (e != null && e.Kind == EntryKind.Settlement && e.Id != null && c.Settlements.TryGetValue(e.Id, out var town)
+                        && town?.QuestGivers != null && town.QuestGivers.Any(x => Same(x, q.Id)))
+                        return (t.Id, Progression.EntryKey(e));
+            }
+            return null;
+        }
+
+        /// <summary>GG-T2632: where a quest's Go to opens the road: a ready (or not yet taken) quest at its giver's settlement
+        /// (<see cref="GiverAt"/>); one under way at its first target entry (<see cref="TargetEntries"/>) in a region already
+        /// open, else its first target. Null for a done quest or one with no place on the road.</summary>
+        public static (string themeId, string key)? GoTo(ContentDb c, SaveData s, QuestDef q)
+        {
+            if (q == null || c == null || s == null) return null;
+            switch (State(c, s, q))
+            {
+                case QuestState.Ready:
+                case QuestState.Available: return GiverAt(c, q);
+                case QuestState.Active:
+                    var targets = TargetEntries(c, q);
+                    if (targets.Count == 0) return null;
+                    var open = targets.FirstOrDefault(x => Progression.Region(c, x.themeId) is ThemeDef r && Progression.IsRegionOpen(c, s, r));
+                    var at = open.themeId != null ? open : targets[0];
+                    return (at.themeId, EntryKind.Stage + ":" + at.stageId);
+                default: return null;
+            }
+        }
+
+        /// <summary>GG-T2632: the road badges of region <paramref name="regionId"/>: each major key (<see cref="Progression.EntryKey"/>)
+        /// to the quests marked there, in quests.json order: a quest under way at each of its target entries, a ready quest
+        /// at its giver's settlement (HandIn true).</summary>
+        public static Dictionary<string, List<(QuestDef quest, bool handIn)>> RoadMarks(ContentDb c, SaveData s, string regionId)
+        {
+            var marks = new Dictionary<string, List<(QuestDef, bool)>>(StringComparer.OrdinalIgnoreCase);
+            if (c == null || s == null || regionId == null) return marks;
+            void Mark(string key, QuestDef q, bool handIn)
+            {
+                if (!marks.TryGetValue(key, out var list)) marks[key] = list = new List<(QuestDef, bool)>();
+                if (!list.Any(x => x.Item1 == q)) list.Add((q, handIn));
+            }
+            foreach (var q in c.QuestOrder)
+            {
+                var st = State(c, s, q);
+                if (st == QuestState.Ready)
+                {
+                    if (GiverAt(c, q) is var g && g != null && Same(g.Value.themeId, regionId)) Mark(g.Value.key, q, true);
+                }
+                else if (st == QuestState.Active)
+                    foreach (var (themeId, stageId) in TargetEntries(c, q))
+                        if (Same(themeId, regionId)) Mark(EntryKind.Stage + ":" + stageId, q, false);
+            }
+            return marks;
+        }
+
         /// <summary>Hands a finished quest in, only at camp (GG-T2752, not on the road): Bring items are given over, then gold, item, skill points (each active-party
         /// hero) and the follow-up flag are paid.</summary>
         public static Result TurnIn(ContentDb c, SaveData s, string id)

@@ -32,8 +32,8 @@ namespace Convergence.App
             return line;
         }
 
-        /// <summary>The world map at the target node, card open; a quest with no node opens the journal instead; a line with no
-        /// place to show toasts its <see cref="Objective.Hint"/>.</summary>
+        /// <summary>The road at the line's stop (GG-T2632: a quest's <see cref="Quests.GoTo"/>), else its region's road; a quest
+        /// with no place opens the journal instead; a line with no place to show toasts its <see cref="Objective.Hint"/>.</summary>
         public static void ShowTarget(Objective o)
         {
             var app = GameApp.I;
@@ -44,7 +44,7 @@ namespace Convergence.App
             // GG-T2888: a prologue step played off the road (the hamlet, its shop) has no place to show: no dead map tap.
             // GG-T2890: every tap answers, so it says where and how instead.
             if (o.RegionId == null) { Ui.Toast(o.Hint ?? Objective.DefaultHint, 3f); return; }
-            app.Router.PushOrReturn(new WorldMapScreen(o.RegionId, o.NodeId));
+            app.Router.PushOrReturn(new RegionTravelScreen(o.RegionId)); // GG-T2632: the road, not the old map
         }
     }
 }

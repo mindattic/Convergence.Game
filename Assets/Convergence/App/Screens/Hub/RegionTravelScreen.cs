@@ -61,6 +61,8 @@ namespace Convergence.App
         /// <summary>GG-T2970: the drawn stops in road order, for the path line through them.</summary>
         private List<VisualElement> stopOrder;
         private VisualElement pathLine;
+        /// <summary>GG-T2632: each major key to the quests marked there (<see cref="Quests.RoadMarks"/>).</summary>
+        private Dictionary<string, List<(QuestDef quest, bool handIn)>> questMarks;
 
         /// <summary>The region before this one in the campaign (with entries), or null: where Back goes.</summary>
         private ThemeDef PreviousRegion
@@ -114,6 +116,7 @@ namespace Convergence.App
             ShowArrivalNote(); // GG-T2821: a payout or a road fight's spoils, once back on the road
 
             var model = RegionRoad.Build(C, S, region.Id);
+            questMarks = Quests.RoadMarks(C, S, region.Id); // GG-T2632
             var st = RegionRoad.State(S, region.Id);
             if (st.Fight != null && pending == null) body.schedule.Execute(ResumeFight); // GG-T2846
             int progress = PartyProgress(model, region);
@@ -298,6 +301,19 @@ namespace Convergence.App
                         : (place == "lair" ? "The lair of this region's strongest foe: a hand-built battle of five waves. Win it to walk on past."
                             : "A hand-built battle of five waves" + (string.IsNullOrEmpty(placeName) ? "" : " at a " + placeName.ToLowerInvariant()) + ". Win it to walk on past.")), false);
                 Ui.TapTip(bar, Term(name, m.Kind == RoadNodeKind.Settlement ? "A settlement on this road." : "A battle on this road."), true);
+                if (questMarks != null && questMarks.TryGetValue(m.Key, out var quests) && quests.Count > 0)
+                {
+                    // GG-T2632: a quest worked here, or a ready one to hand in at this settlement
+                    bool handIn = quests.Any(x => x.handIn);
+                    var badge = RowIcon.SetIcon("map-quest", "travel-bar__quest");
+                    badge.name = "travel-quest";
+                    if (handIn) badge.AddToClassList("travel-bar__quest--ready");
+                    bar.Add(badge);
+                    string names = string.Join(", ", quests.Select(x => x.quest.Name));
+                    Ui.TapTip(badge, Term(handIn ? "Quest to hand in" : "Quest", handIn
+                        ? $"Hand in here: {names}."
+                        : $"Worked here: {names}."));
+                }
                 if (m.Camp != null)
                 {
                     // GG-T2960: a camp made on this bar

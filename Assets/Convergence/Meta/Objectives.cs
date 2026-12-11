@@ -15,7 +15,8 @@ namespace Convergence.Meta
         public string QuestId;
         /// <summary>GG-T2633: the road stop (<see cref="Progression.EntryKey"/> of a major) the line names on region
         /// <see cref="RegionId"/>'s road; a tap opens that road at it. GG-T2888: a prologue line names its next prologue
-        /// stop (a <see cref="RoadDot.Prologue"/> dot id) on greenvalley's road. Null for a quest line.</summary>
+        /// stop (a <see cref="RoadDot.Prologue"/> dot id) on greenvalley's road. GG-T2632: a quest line names its
+        /// <see cref="Quests.GoTo"/> (a ready quest's giver, else its target entry); null when the quest has no place on the road.</summary>
         public string RoadKey;
         /// <summary>GG-T2890: what a tap on a line with no place to show says instead (where and how to do it); null uses
         /// <see cref="DefaultHint"/>.</summary>
@@ -127,7 +128,8 @@ namespace Convergence.Meta
         private static readonly string LearnBoltKey = "Cutscene:" + RegionRoad.LearnBoltBeat;
 
         /// <summary>The tracked quest's line: "Hand in" once it is ready, else its name with progress when it counts more
-        /// than one. A Clear-stage quest points at the node holding that stage.</summary>
+        /// than one. GG-T2632: it points at <see cref="Quests.GoTo"/> on the road (<see cref="Objective.RoadKey"/>); a
+        /// Clear-stage quest also names the world.json node holding that stage.</summary>
         public static Objective Tracked(ContentDb c, SaveData s)
         {
             if (c == null || s?.Quests == null) return null;
@@ -138,12 +140,13 @@ namespace Convergence.Meta
             int goal = Quests.Goal(q);
             string text = Quests.IsReady(c, s, q) ? $"Hand in {name}" : goal > 1 ? $"{name} ({Quests.Progress(s, q)}/{goal})" : name;
             var o = new Objective { Text = text, QuestId = q.Id };
+            if (Quests.GoTo(c, s, q) is var at && at != null) { o.RegionId = at.Value.themeId; o.RoadKey = at.Value.key; }
             if (q.Objective?.Kind == QuestObjectiveKind.ClearStage && q.Objective.Id != null && c.World != null)
                 foreach (var r in c.World.Regions)
                 {
                     var n = r?.Nodes.Find(x => x != null && string.Equals(x.StageId, q.Objective.Id, StringComparison.OrdinalIgnoreCase));
                     if (n == null) continue;
-                    o.RegionId = r.Id; o.NodeId = n.Id;
+                    o.RegionId ??= r.Id; o.NodeId = n.Id;
                     break;
                 }
             return o;

@@ -1085,6 +1085,8 @@
 .travel-bar { flex-direction: row; align-items: center; justify-content: center; flex-shrink: 0; margin: 0; padding: 0; border-radius: 50%; border-width: 4px; border-color: rgba(235, 225, 200, 0.85); background-color: rgba(14, 14, 18, 0.92); overflow: visible; }
 .travel-bar--town { border-color: var(--color-gold); background-color: rgba(52, 36, 16, 0.94); }
 .travel-bar .menu-icon { margin: 0; }
+.travel-bar__quest { position: absolute; right: -12px; top: -12px; width: 40px; height: 40px; -unity-background-scale-mode: scale-to-fit; }
+.travel-bar__quest--ready { -unity-background-image-tint-color: rgb(120, 230, 120); }
 .travel-bar__place { width: 62%; height: 62%; -unity-background-scale-mode: scale-to-fit; }
 .travel-bar__title { position: absolute; top: 100%; margin-top: 8px; left: 50%; translate: -50% 0; white-space: nowrap; overflow: hidden; -unity-text-align: middle-center; color: var(--color-text); -unity-font-style: bold; -unity-text-outline-width: 1px; -unity-text-outline-color: rgba(0, 0, 0, 0.9); }
 .travel-bar--hidden { opacity: 0.6; }
