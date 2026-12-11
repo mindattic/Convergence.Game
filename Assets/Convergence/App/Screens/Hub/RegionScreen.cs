@@ -106,7 +106,7 @@ namespace Convergence.App
         /// <summary>A Crawl entry's crawl: a chapter's (<c>ch01</c>), or <c>region/&lt;themeId&gt;</c> for that region's
         /// entry crawl; <paramref name="mark"/> is what <see cref="SaveData.SeenCrawls"/> records once it plays. Null when
         /// it resolves to nothing.</summary>
-        private static CrawlDef Crawl(ContentDb c, string id, out string mark)
+        internal static CrawlDef Crawl(ContentDb c, string id, out string mark)
         {
             mark = null;
             if (string.IsNullOrEmpty(id)) return null;

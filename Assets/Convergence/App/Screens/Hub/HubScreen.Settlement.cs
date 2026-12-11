@@ -56,9 +56,40 @@ namespace Convergence.App
             }
             if (rows == 0) Ui.Note("No one here has anything to say right now.", w).name = "settlement-quiet";
 
+            // GG-T2962: replay the settlement's arrival crawl
+            var crawl = SettlementCrawl(c, town, out var mark);
+            if (crawl != null)
+            {
+                var replay = Ui.MenuRow(crawl.Title ?? name, "Replay", () => PlaySettlementCrawl(crawl, mark, false), w);
+                replay.name = "settlement-crawl";
+                replay.AddToClassList("menu-row--compact");
+                Ui.TapTip(replay.KindIcon(RowKind.Lore), new GlossaryEntry { Id = "settlement-crawl", Term = "Arrival story",
+                    Text = "The story told when the party first reached this settlement. Tap to hear it again." }, acts: false);
+            }
+
             // The Inn and the settlement's own vendors fill this (later tasks).
             var services = Ui.El("col", w);
             services.name = "settlement-services";
+        }
+
+        /// <summary>GG-T2962: <paramref name="town"/>'s arrival crawl (<see cref="SettlementDef.Crawl"/>, resolved as a Crawl
+        /// entry is), with the <see cref="SaveData.SeenCrawls"/> mark it records; null when it has none.</summary>
+        internal static CrawlDef SettlementCrawl(ContentDb c, SettlementDef town, out string mark)
+        {
+            mark = null;
+            return string.IsNullOrEmpty(town?.Crawl) ? null : RegionScreen.Crawl(c, town.Crawl, out mark);
+        }
+
+        /// <summary>GG-T2962: plays a settlement's crawl, then lands on the camped hub as the only screen (no second
+        /// <see cref="HubScreen"/> stacked), recording its seen mark.</summary>
+        internal static void PlaySettlementCrawl(CrawlDef crawl, string mark, bool firstViewing)
+        {
+            var app = GameApp.I;
+            app.Router.ResetTo(new StoryCrawlScreen(crawl, () =>
+            {
+                if (mark != null && app.Save.SeenCrawls.Add(mark)) app.Persist();
+                return new HubScreen();
+            }, firstViewing));
         }
 
         /// <summary>The conversation offering quest <paramref name="q"/>: its giver's offer as a caravan NPC ("npc:&lt;id&gt;"),

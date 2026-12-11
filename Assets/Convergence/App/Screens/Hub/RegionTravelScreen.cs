@@ -241,8 +241,21 @@ namespace Convergence.App
             if (m.Kind != RoadNodeKind.Settlement) return null;
             int index = region.Entries.IndexOf(e);
             if (index < 0) return null;
-            return () => RegionScreen.Rested(Progression.IsSeen(S, e) ? Checkpoints.Rest(C, S, rid, e) : Checkpoints.Arrive(C, S, rid, index),
-                () => new RegionTravelScreen(rid, key));
+            return () =>
+            {
+                bool first = !Progression.IsSeen(S, e);
+                var r = first ? Checkpoints.Arrive(C, S, rid, index) : Checkpoints.Rest(C, S, rid, e);
+                // GG-T2962: the first arrival plays the settlement's crawl before the camped hub
+                if (first && r.Ok && e.Id != null && C.Settlements.TryGetValue(e.Id, out var town)
+                    && HubScreen.SettlementCrawl(C, town, out var mark) is CrawlDef crawl && (mark == null || !S.SeenCrawls.Contains(mark)))
+                {
+                    App.Persist();
+                    App.Toast(r.Message ?? "The party is fully rested");
+                    HubScreen.PlaySettlementCrawl(crawl, mark, true);
+                    return;
+                }
+                RegionScreen.Rested(r, () => new RegionTravelScreen(rid, key));
+            };
         }
 
         private void DrawChain(RegionRoad model, RoadChain chain, RoadSave st, int atPos, VisualElement parent, Dictionary<string, VisualElement> byKey)
