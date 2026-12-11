@@ -1,0 +1,252 @@
+{
+  "Id": "cdos-demo",
+  "Open": "crawl:story/cdos-demo/cold-open",
+  "Chapters": [
+    {
+      "Id": "ch1-moors",
+      "Region": "greenvalley",
+      "Start": "greenvalley-04",
+      "Exit": "greenvalley-04",
+      "Card": "crawl:story/cdos-demo/ch1-moors",
+      "Preset": {
+        "Level": 2,
+        "Party": [
+          {
+            "Class": "knight",
+            "Weapon": "eq_sword_rusty",
+            "ArmorSet": "wayfarer"
+          },
+          {
+            "Class": "barbarian",
+            "Weapon": "eq_hatchet_hand",
+            "ArmorSet": "wayfarer"
+          },
+          {
+            "Class": "cleric",
+            "Weapon": "eq_staff_quarter",
+            "ArmorSet": "wayfarer"
+          }
+        ],
+        "Gold": 200,
+        "Bag": {
+          "healing_potion_basic": 1
+        }
+      },
+      "Opens": [
+        "Road",
+        "Battle"
+      ]
+    },
+    {
+      "Id": "ch2-reddenwood",
+      "Region": "bloom",
+      "Start": "bloom-05",
+      "Exit": "bloom-05",
+      "Card": "crawl:story/cdos-demo/ch2-reddenwood",
+      "Preset": {
+        "Level": 7,
+        "Party": [
+          {
+            "Class": "knight",
+            "Weapon": "eq_sword_iron",
+            "ArmorSet": "gutterscrap"
+          },
+          {
+            "Class": "barbarian",
+            "Weapon": "eq_spear_militia",
+            "ArmorSet": "gutterscrap"
+          },
+          {
+            "Class": "cleric",
+            "Weapon": "eq_club_oak",
+            "ArmorSet": "gutterscrap"
+          },
+          {
+            "Class": "thief",
+            "ArmorSet": "gutterscrap"
+          }
+        ],
+        "Gold": 600,
+        "Bag": {
+          "mat_iron_ore": 6
+        },
+        "Recipes": [
+          "recipe_sword_iron"
+        ]
+      },
+      "Opens": [
+        "Road",
+        "Battle",
+        "Settlement",
+        "Inn",
+        "Shop",
+        "Forge"
+      ]
+    },
+    {
+      "Id": "ch3-lanternroad",
+      "Region": "lanternroad",
+      "Start": "lanternroad-03",
+      "Exit": "lanternroad-03",
+      "Card": "crawl:story/cdos-demo/ch3-lanternroad",
+      "Preset": {
+        "Level": 14,
+        "Party": [
+          {
+            "Class": "ronin",
+            "Weapon": "eq_katana_iron_ench_flame",
+            "ArmorSet": "heartwood"
+          },
+          {
+            "Class": "warden",
+            "Weapon": "eq_halberd_soldier",
+            "ArmorSet": "bonewarden"
+          },
+          {
+            "Class": "redmage",
+            "Weapon": "eq_tome_ritual",
+            "ArmorSet": "heartwood"
+          }
+        ],
+        "Gold": 1500,
+        "SkillPoints": 0
+      },
+      "Opens": [
+        "Road",
+        "Battle",
+        "SkillHex",
+        "Summon"
+      ]
+    },
+    {
+      "Id": "ch4-arkgrave",
+      "Region": "swamp",
+      "Start": "swamp-06",
+      "Exit": "swamp-06",
+      "Card": "crawl:story/cdos-demo/ch4-arkgrave",
+      "Preset": {
+        "Level": 17,
+        "Party": [
+          {
+            "Class": "warden",
+            "Weapon": "eq_halberd_soldier",
+            "ArmorSet": "onikin",
+            "TrueWounds": 1
+          },
+          {
+            "Class": "blackwitch",
+            "Weapon": "eq_skullstaff_grave",
+            "ArmorSet": "onikin"
+          },
+          {
+            "Class": "thief",
+            "Weapon": "eq_knife_bandit",
+            "ArmorSet": "onikin"
+          },
+          {
+            "Class": "cleric",
+            "Weapon": "eq_staff_pilgrim",
+            "ArmorSet": "onikin"
+          }
+        ],
+        "Gold": 0,
+        "CampKits": 1,
+        "Food": 2,
+        "HpPercent": 55
+      },
+      "Opens": [
+        "Road",
+        "Battle",
+        "Camp"
+      ]
+    },
+    {
+      "Id": "ch5-emberreach",
+      "Region": "desert",
+      "Start": "desert-05",
+      "Exit": "desert-05",
+      "Card": "crawl:story/cdos-demo/ch5-emberreach",
+      "Preset": {
+        "Level": 25,
+        "Party": [
+          {
+            "Class": "darktemplar",
+            "Weapon": "eq_sword_flame",
+            "ArmorSet": "templar"
+          },
+          {
+            "Class": "barbarian",
+            "Weapon": "eq_sword_shadow",
+            "ArmorSet": "wispweave"
+          },
+          {
+            "Class": "cleric",
+            "Weapon": "eq_lantern_seraph",
+            "ArmorSet": "wispweave"
+          },
+          {
+            "Class": "redmage",
+            "Weapon": "eq_tome_ash",
+            "ArmorSet": "wispweave"
+          }
+        ],
+        "Gold": 0,
+        "Bag": {
+          "hi_potion": 2
+        },
+        "FullOrbs": true
+      },
+      "Opens": [
+        "Road",
+        "Battle"
+      ]
+    },
+    {
+      "Id": "ch6-halcyon",
+      "Region": "cityruins",
+      "Start": "cityruins-04",
+      "Exit": "cityruins-04",
+      "Card": "crawl:story/cdos-demo/ch6-halcyon",
+      "Preset": {
+        "Level": 37,
+        "Party": [
+          {
+            "Class": "courier",
+            "Weapon": "eq_chakram_eclipse",
+            "ArmorSet": "sanguine",
+            "ArmorEnchant": "ae_regeneration"
+          },
+          {
+            "Class": "streetfighter",
+            "Weapon": "eq_katana_moonlit",
+            "ArmorSet": "sanguine",
+            "ArmorEnchant": "ae_thorns"
+          },
+          {
+            "Class": "redmage",
+            "Weapon": "eq_orb_dragoneye",
+            "ArmorSet": "sanguine",
+            "ArmorEnchant": "ae_regeneration"
+          },
+          {
+            "Class": "cleric",
+            "Weapon": "eq_staff_worldroot",
+            "ArmorSet": "sanguine",
+            "ArmorEnchant": "ae_poison_ward"
+          }
+        ],
+        "Gold": 0,
+        "FullBar": true
+      },
+      "Opens": [
+        "Road",
+        "Battle"
+      ]
+    }
+  ],
+  "End": {
+    "Action": "BuyPage",
+    "Card": "crawl:story/cdos-demo/last-card"
+  },
+  "CarryOver": []
+}

@@ -1,0 +1,249 @@
+using System;
+using System.Collections.Generic;
+using Newtonsoft.Json;
+
+namespace Convergence.Core.Content
+{
+    /// <summary>GG-T2918/GG-T2929: a screen or system a storyline chapter may open. A chapter whose
+    /// <see cref="ChapterDef.Opens"/> is empty opens everything; otherwise what it does not list stays shut for that
+    /// chapter (Camp, the world list, other regions).</summary>
+    public enum StorySystem { Road, Battle, Settlement, Inn, Shop, Forge, SkillHex, Summon, Camp }
+
+    /// <summary>What happens after a storyline's last chapter: the demo's buy page, the credits, or the next storyline.</summary>
+    public enum StoryEndAction { BuyPage, Credits, Next }
+
+    /// <summary>One party hero of a chapter preset: its class, its weapon (null: an empty slot, e.g. a forge target), the
+    /// armor set worn in every slot the set covers, an optional armor enchant on each piece, and true wounds.</summary>
+    public sealed class StoryHeroDef
+    {
+        public string Class;
+        public string Weapon;
+        public string ArmorSet;
+        public string ArmorEnchant;
+        public int TrueWounds;
+    }
+
+    /// <summary>A chapter's preset save (GG-T2918's demo presets, folded in): the runner builds a fresh save from it.
+    /// <see cref="Level"/> is the start stage's REGIONS.md band level (its <c>LevelOverride</c>, GG-T2915).</summary>
+    public sealed class StoryPresetDef
+    {
+        public int Level;
+        public List<StoryHeroDef> Party = new List<StoryHeroDef>();
+        public int Gold;
+        /// <summary>Item id to count, into the bag.</summary>
+        public Dictionary<string, int> Bag = new Dictionary<string, int>();
+        /// <summary>Recipes already open (e.g. the town's forge recipe).</summary>
+        public List<string> Recipes = new List<string>();
+        /// <summary>Skill points each hero starts with.</summary>
+        public int SkillPoints;
+        public int CampKits;
+        public int Food;
+        /// <summary>The party's HP as a percent of max; 100 unless the chapter starts hurt.</summary>
+        public int HpPercent = 100;
+        /// <summary>The orb bank starts full.</summary>
+        public bool FullOrbs;
+        /// <summary>Every ability slot is filled so the late kit shows.</summary>
+        public bool FullBar;
+    }
+
+    /// <summary>One chapter of a storyline: a run through one campaign region (a campaign.json theme) from
+    /// <see cref="Start"/> to the win at <see cref="Exit"/>.</summary>
+    public sealed class ChapterDef
+    {
+        public string Id;
+        /// <summary>A campaign.json theme id.</summary>
+        public string Region;
+        /// <summary>A stage in the region's Entries; null = the region's first stage entry.</summary>
+        public string Start;
+        /// <summary>The stage whose win ends the chapter; null = the region's last stage entry.</summary>
+        public string Exit;
+        /// <summary>The crawl key of the card before the chapter (optional).</summary>
+        public string Card;
+        /// <summary>A preset save to start from (optional; null carries the running save).</summary>
+        public StoryPresetDef Preset;
+        /// <summary>The systems the chapter opens; empty = everything.</summary>
+        public List<StorySystem> Opens = new List<StorySystem>();
+
+        public bool Allows(StorySystem system) => Opens == null || Opens.Count == 0 || Opens.Contains(system);
+    }
+
+    /// <summary>How a storyline ends.</summary>
+    public sealed class StoryEndDef
+    {
+        public StoryEndAction Action;
+        /// <summary>The crawl key of the last card (optional).</summary>
+        public string Card;
+        /// <summary><see cref="StoryEndAction.Next"/>: the storyline that follows.</summary>
+        public string Next;
+    }
+
+    /// <summary>GG-T2929: a storyline (Resources/Content/storylines/&lt;id&gt;.json): an opening crawl, chapters in play
+    /// order, an end, and the flags that carry over into what follows (e.g. PioneerPack).</summary>
+    public sealed class StorylineDef
+    {
+        public string Id;
+        /// <summary>The opening crawl key (optional).</summary>
+        public string Open;
+        public List<ChapterDef> Chapters = new List<ChapterDef>();
+        public StoryEndDef End = new StoryEndDef();
+        public List<string> CarryOver = new List<string>();
+
+        public ChapterDef TryChapter(string id) =>
+            id == null ? null : Chapters.Find(c => c != null && string.Equals(c.Id, id, StringComparison.OrdinalIgnoreCase));
+
+        /// <summary>Every crawl key the storyline names (opening, chapter cards, last card), nulls skipped.</summary>
+        public IEnumerable<string> CrawlKeys()
+        {
+            if (!string.IsNullOrWhiteSpace(Open)) yield return Open;
+            foreach (var c in Chapters)
+                if (!string.IsNullOrWhiteSpace(c?.Card)) yield return c.Card;
+            if (!string.IsNullOrWhiteSpace(End?.Card)) yield return End.Card;
+        }
+    }
+
+    /// <summary>GG-T2929: reads storylines/index.json and each file it names, and checks them against the content.
+    /// Engine-free; the text source is injected like <see cref="ContentLoader.Load"/>'s. Resources cannot list a folder,
+    /// so the index names the files (as battles/index does).</summary>
+    public static class Storylines
+    {
+        public const string Folder = "storylines";
+        public const string IndexFile = Folder + "/index";
+        /// <summary>A storyline's own crawl keys: "crawl:story/&lt;storylineId&gt;/&lt;name&gt;" (optional until authored).</summary>
+        public const string KeyPrefix = "crawl:story/";
+
+        public static string Key(string storylineId, string name) => KeyPrefix + storylineId + "/" + name;
+
+        public static void Load(ContentDb db, Func<string, string> readText)
+        {
+            foreach (var file in ContentLoader.ReadList<string>(readText, IndexFile))
+            {
+                if (string.IsNullOrWhiteSpace(file)) { db.LoadProblems.Add($"{IndexFile}.json: an empty entry"); continue; }
+                var name = $"{Folder}/{file}";
+                var text = readText(name);
+                if (string.IsNullOrWhiteSpace(text)) { db.LoadProblems.Add($"{IndexFile}.json: '{file}' is missing or empty"); continue; }
+                StorylineDef s;
+                try { s = JsonConvert.DeserializeObject<StorylineDef>(text, ContentLoader.Settings); }
+                catch (Exception e) { throw new FormatException($"Content file '{name}.json' is invalid: {e.Message}", e); }
+                if (s == null) { db.LoadProblems.Add($"{name}.json: empty storyline"); continue; }
+                if (!string.Equals(s.Id, file, StringComparison.OrdinalIgnoreCase)) db.LoadProblems.Add($"storyline {s.Id}: its file is {name}.json");
+                if (string.IsNullOrWhiteSpace(s.Id) || db.Storylines.ContainsKey(s.Id)) { db.LoadProblems.Add($"{name}.json: empty or repeated storyline id '{s.Id}'"); continue; }
+                db.Storylines[s.Id] = s;
+                db.StorylineOrder.Add(s);
+            }
+        }
+
+        /// <summary>The region's stage entries, in order (empty for an unknown region).</summary>
+        public static List<string> RegionStages(ContentDb db, string region)
+        {
+            var list = new List<string>();
+            var theme = db.Campaign?.Themes?.Find(t => t != null && string.Equals(t.Id, region, StringComparison.OrdinalIgnoreCase));
+            if (theme?.Entries == null) return list;
+            foreach (var e in theme.Entries)
+                if (e != null && e.Kind == EntryKind.Stage && !string.IsNullOrWhiteSpace(e.Id)) list.Add(e.Id);
+            return list;
+        }
+
+        /// <summary>The chapter's start stage: its <see cref="ChapterDef.Start"/>, else its region's first stage entry.</summary>
+        public static string StartStage(ContentDb db, ChapterDef c)
+        {
+            if (c == null) return null;
+            if (c.Start != null) return c.Start;
+            var s = RegionStages(db, c.Region);
+            return s.Count > 0 ? s[0] : null;
+        }
+
+        /// <summary>The chapter's exit stage: its <see cref="ChapterDef.Exit"/>, else its region's last stage entry.</summary>
+        public static string ExitStage(ContentDb db, ChapterDef c)
+        {
+            if (c == null) return null;
+            if (c.Exit != null) return c.Exit;
+            var s = RegionStages(db, c.Region);
+            return s.Count > 0 ? s[s.Count - 1] : null;
+        }
+
+        /// <summary>Every id resolves, chapters sit in their regions in order, presets match the start stage's band, crawl
+        /// keys are real or storyline-owned, and the numbers are sane.</summary>
+        public static void Validate(ContentDb db, List<string> problems)
+        {
+            if (db.StorylineOrder.Count == 0) return;
+            var keys = ProseText.Keys(db);
+            foreach (var s in db.StorylineOrder)
+            {
+                string at = $"storyline {s.Id}";
+                foreach (var key in s.CrawlKeys()) CheckCrawl(s, key, keys, at, problems);
+                if (s.Chapters == null || s.Chapters.Count == 0) problems.Add($"{at}: no chapters");
+                var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                foreach (var c in s.Chapters ?? new List<ChapterDef>())
+                {
+                    if (c == null) { problems.Add($"{at}: a null chapter"); continue; }
+                    if (string.IsNullOrWhiteSpace(c.Id) || !seen.Add(c.Id)) problems.Add($"{at}: empty or repeated chapter id '{c.Id}'");
+                    ValidateChapter(db, c, $"{at} chapter {c.Id}", problems);
+                }
+                var end = s.End ?? new StoryEndDef();
+                if (end.Action == StoryEndAction.Next)
+                {
+                    if (string.IsNullOrWhiteSpace(end.Next) || !db.Storylines.ContainsKey(end.Next)) problems.Add($"{at}: End.Next '{end.Next}' is not a storyline");
+                }
+                else if (end.Next != null) problems.Add($"{at}: End.Next is set but End.Action is {end.Action}");
+                foreach (var f in s.CarryOver ?? new List<string>())
+                    if (string.IsNullOrWhiteSpace(f)) problems.Add($"{at}: an empty CarryOver flag");
+            }
+        }
+
+        private static void CheckCrawl(StorylineDef s, string key, Dictionary<string, string> keys, string at, List<string> problems)
+        {
+            if (!key.StartsWith("crawl:", StringComparison.Ordinal)) { problems.Add($"{at}: '{key}' is not a crawl key"); return; }
+            string own = KeyPrefix + s.Id + "/";
+            if (key.StartsWith(KeyPrefix, StringComparison.Ordinal))
+            {
+                if (key.StartsWith(own, StringComparison.Ordinal) && key.Length > own.Length) return;
+            }
+            else if (keys.TryGetValue(key, out var kind) && kind == "crawl") return;
+            problems.Add($"{at}: crawl key '{key}' is neither an existing crawl nor one of its own ({KeyPrefix}{s.Id}/<name>)");
+        }
+
+        private static void ValidateChapter(ContentDb db, ChapterDef c, string at, List<string> problems)
+        {
+            var stages = RegionStages(db, c.Region);
+            if (!db.Campaign.Themes.Exists(t => t != null && string.Equals(t.Id, c.Region, StringComparison.OrdinalIgnoreCase)))
+                problems.Add($"{at}: Region '{c.Region}' is not a theme");
+            else
+            {
+                int start = c.Start == null ? 0 : stages.FindIndex(x => string.Equals(x, c.Start, StringComparison.OrdinalIgnoreCase));
+                int exit = c.Exit == null ? stages.Count - 1 : stages.FindIndex(x => string.Equals(x, c.Exit, StringComparison.OrdinalIgnoreCase));
+                if (stages.Count == 0) problems.Add($"{at}: region '{c.Region}' has no stage entries");
+                if (c.Start != null && start < 0) problems.Add($"{at}: Start '{c.Start}' is not a stage entry of {c.Region}");
+                if (c.Exit != null && exit < 0) problems.Add($"{at}: Exit '{c.Exit}' is not a stage entry of {c.Region}");
+                if (start >= 0 && exit >= 0 && exit < start) problems.Add($"{at}: Exit '{c.Exit}' comes before Start '{c.Start}' in {c.Region}");
+            }
+            if (c.Opens != null && c.Opens.Count > 0 && !c.Opens.Contains(StorySystem.Battle)) problems.Add($"{at}: opens no battle");
+            if (c.Preset != null) ValidatePreset(db, c.Preset, StartStage(db, c), at, problems);
+        }
+
+        private static void ValidatePreset(ContentDb db, StoryPresetDef p, string startStage, string at, List<string> problems)
+        {
+            if (startStage != null && db.Stages.TryGetValue(startStage, out var stage) && stage.LevelOverride.HasValue && stage.LevelOverride.Value != p.Level)
+                problems.Add($"{at}: preset level {p.Level} is not start stage {startStage}'s band level {stage.LevelOverride.Value}");
+            if (startStage != null && !db.Stages.ContainsKey(startStage)) problems.Add($"{at}: unknown start stage '{startStage}'");
+            if (p.Level < 1) problems.Add($"{at}: level {p.Level} below 1");
+            if (p.Party == null || p.Party.Count == 0 || p.Party.Count > 4) problems.Add($"{at}: party must hold 1-4 heroes");
+            foreach (var h in p.Party ?? new List<StoryHeroDef>())
+            {
+                if (db.TryClass(h?.Class) == null) { problems.Add($"{at}: unknown class '{h?.Class}'"); continue; }
+                if (h.Weapon != null && db.TryItem(h.Weapon) == null) problems.Add($"{at} {h.Class}: unknown weapon '{h.Weapon}'");
+                if (h.ArmorSet != null && !db.ArmorSets.ContainsKey(h.ArmorSet)) problems.Add($"{at} {h.Class}: unknown armor set '{h.ArmorSet}'");
+                if (h.ArmorEnchant != null && db.TryArmorEnchant(h.ArmorEnchant) == null) problems.Add($"{at} {h.Class}: unknown armor enchant '{h.ArmorEnchant}'");
+                if (h.TrueWounds < 0) problems.Add($"{at} {h.Class}: negative true wounds");
+            }
+            foreach (var kv in p.Bag ?? new Dictionary<string, int>())
+            {
+                if (db.TryItem(kv.Key) == null) problems.Add($"{at}: unknown bag item '{kv.Key}'");
+                if (kv.Value < 1) problems.Add($"{at}: bag item '{kv.Key}' count below 1");
+            }
+            foreach (var r in p.Recipes ?? new List<string>())
+                if (db.TryRecipe(r) == null) problems.Add($"{at}: unknown recipe '{r}'");
+            if (p.Gold < 0 || p.SkillPoints < 0 || p.CampKits < 0 || p.Food < 0) problems.Add($"{at}: negative gold, skill points, camp kits or food");
+            if (p.HpPercent < 1 || p.HpPercent > 100) problems.Add($"{at}: HpPercent {p.HpPercent} outside 1-100");
+        }
+    }
+}

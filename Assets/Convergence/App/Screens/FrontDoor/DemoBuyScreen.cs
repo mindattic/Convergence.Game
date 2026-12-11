@@ -7,8 +7,7 @@ namespace Convergence.App
 {
     /// <summary>
     /// GG-T2917: the seam the demo's chapter select reads its chapters through, so the screen never walks
-    /// <see cref="Demo.Segments"/> itself: when storylines move to one shared format (GG-T2923, storylines/cdos-demo.json)
-    /// only <see cref="Source"/> changes. <see cref="Play"/> is the runner's (GG-T2916): it launches a chapter from its
+    /// <see cref="Demo.Segments"/> itself: <see cref="Source"/> reads the demo storyline (GG-T2929, storylines/cdos-demo.json). <see cref="Play"/> is the runner's (GG-T2916): it launches a chapter from its
     /// preset; until it is set, the chapter rows show but stay shut.
     /// </summary>
     public static class DemoChapters
@@ -19,8 +18,8 @@ namespace Convergence.App
             public int Number;
         }
 
-        /// <summary>The chapters in play order. Today: <see cref="Demo.Segments"/>.</summary>
-        public static Func<IReadOnlyList<Chapter>> Source = FromSegments;
+        /// <summary>The chapters in play order: the demo storyline's (<see cref="Demo.Storyline"/>, GG-T2929).</summary>
+        public static Func<IReadOnlyList<Chapter>> Source = FromStoryline;
 
         /// <summary>Launches a chapter (the demo runner, GG-T2916). Null: nothing can launch one yet.</summary>
         public static Action<Chapter> Play;
@@ -34,13 +33,15 @@ namespace Convergence.App
 
         public static IReadOnlyList<Chapter> All => Source?.Invoke() ?? Array.Empty<Chapter>();
 
-        private static IReadOnlyList<Chapter> FromSegments()
+        private static IReadOnlyList<Chapter> FromStoryline()
         {
             var list = new List<Chapter>();
-            for (int i = 0; i < Demo.Segments.Count; i++)
+            var chapters = Demo.Segments;
+            for (int i = 0; i < chapters.Count; i++)
             {
-                var s = Demo.Segments[i];
-                list.Add(new Chapter { Id = s.Id, Stage = s.Stage, Theme = s.Theme, CardKey = s.CardKey, Number = i + 1 });
+                var c = chapters[i];
+                if (c == null) continue;
+                list.Add(new Chapter { Id = c.Id, Stage = Storylines.StartStage(App.Content, c), Theme = c.Region, CardKey = c.Card, Number = i + 1 });
             }
             return list;
         }

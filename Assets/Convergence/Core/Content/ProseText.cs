@@ -136,6 +136,9 @@ namespace Convergence.Core.Content
             }
             foreach (var e in db.CodexOrder) if (!string.IsNullOrWhiteSpace(e?.Key)) k[CodexDef.TextKey(e.Key.Trim())] = "description"; // GG-T936 (optional)
             foreach (var (region, node) in WorldNodes(db)) k[NodePlaceKey(region.Id, node.Id)] = "description"; // GG-T2137 (optional)
+            foreach (var s in db.StorylineOrder) // GG-T2929: a storyline's own crawls (optional until authored)
+                foreach (var key in s.CrawlKeys())
+                    if (key.StartsWith(Storylines.KeyPrefix, StringComparison.Ordinal)) k[key] = "crawl";
             return k;
         }
 
@@ -170,9 +173,11 @@ namespace Convergence.Core.Content
         /// <summary>GG-T936: prefix of a Codex entry's body key, "codex:&lt;kind&gt;/&lt;id&gt;" (<see cref="CodexDef.TextKey"/>).</summary>
         public const string CodexKey = "codex:";
 
-        /// <summary>GG-T936: a key whose text may not exist yet (a Codex body, which falls back to the record's own words):
+        /// <summary>GG-T936: a key whose text may not exist yet (a Codex body, which falls back to the record's own words; a
+        /// storyline's own crawl, GG-T2929):
         /// missing it is not a problem. tools/prose_keys.py is_optional mirrors it.</summary>
-        public static bool IsOptional(string key) => key != null && (key.StartsWith(CodexKey, StringComparison.Ordinal) || IsNodePlaceKey(key));
+        public static bool IsOptional(string key) => key != null && (key.StartsWith(CodexKey, StringComparison.Ordinal) || IsNodePlaceKey(key)
+            || key.StartsWith(Storylines.KeyPrefix, StringComparison.Ordinal)); // GG-T2929: storyline crawls until authored
 
         /// <summary>GG-T2137: a world map node's location-card text key, "place:&lt;regionId&gt;/&lt;nodeId&gt;" (payload "name" and
         /// "short"; tools/prose_keys.py node_place_key). Optional: with no text, or only the seed, the card keeps world.json's

@@ -113,7 +113,7 @@ _SLUG_BAD = re.compile(r"[^a-z0-9]+")
 
 # GG-T936: keys whose text may not exist yet (a Codex body falls back to its record's own words). Mirrors the game's
 # ProseText.IsOptional: game_keys lists them (so an applied text is not an orphan), but a missing one is not reported.
-OPTIONAL_PREFIXES = ("codex:",)
+OPTIONAL_PREFIXES = ("codex:", "crawl:story/")  # GG-T2929: storyline-owned crawls until authored
 
 
 def is_optional(key: str) -> bool:
@@ -170,6 +170,14 @@ def load_content(content_dir: str = CONTENT_DIR) -> dict:
             out[name] = load(path)
         else:
             out[name] = {} if name in ("campaign", "world") else []
+    # GG-T2929: storylines/index.json names each storylines/<id>.json (ContentDb.StorylineOrder)
+    out["storylines"] = []
+    index = os.path.join(content_dir, "storylines", "index.json")
+    if os.path.isfile(index):
+        for sid in load(index) or []:
+            path = os.path.join(content_dir, "storylines", sid + ".json")
+            if sid and os.path.isfile(path):
+                out["storylines"].append(load(path))
     return out
 
 
@@ -298,6 +306,13 @@ def game_keys(content: dict) -> dict:
     for e in content.get("codex") or []:  # GG-T936: optional Codex bodies
         if isinstance(e, dict) and (e.get("Key") or "").strip():
             keys[codex_text_key(e["Key"])] = "description"
+    for s in content.get("storylines") or []:  # GG-T2929: a storyline's own crawls (ProseText.Keys)
+        if not isinstance(s, dict):
+            continue
+        cards = [s.get("Open"), (s.get("End") or {}).get("Card")] + [c.get("Card") for c in s.get("Chapters") or [] if isinstance(c, dict)]
+        for key in cards:
+            if key and key.startswith("crawl:story/"):
+                keys[key] = "crawl"
     for rid, n in world_nodes(content):  # GG-T2137: optional location-card texts
         keys[node_place_key(rid, n["Id"])] = "description"
     return keys
