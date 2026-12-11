@@ -106,6 +106,42 @@ namespace Convergence.Core.Content
         public static readonly string[] StatIds = { "VIT", "STR", "AGI", "SPD", "WIS", "INT" };
         public const int RecipePoints = 4;
 
+        /// <summary>GG-T2968: past this share of the centre's barycentric weight a point belongs to no corner (SkillHexView's
+        /// AbilityColor paints it neutral).</summary>
+        public const float CentreWeight = 0.8f;
+
+        /// <summary>GG-T2968: the corner stat a lattice point leans to, the same geometry SkillHexView colours ability circles
+        /// by: the point's wedge (corner k to k+1, clockwise from the top), then whichever of its two corners has the larger
+        /// barycentric weight. Null near the centre (<see cref="CentreWeight"/>) or when the board has no six stats.</summary>
+        public static string HomeStat(SkillHexDef hex, int q, int r)
+        {
+            var stats = hex?.Stats;
+            if (stats == null || stats.Count != 6 || hex.Radius < 1) return null;
+            // SkillHexView.PositionOf: x = Q + R/2, y = R·√3/2, turned so a corner points up: v = (y, -x) in screen axes.
+            double vx = r * Math.Sqrt(3) / 2.0, vy = -(q + r / 2.0);
+            double ang = (Math.Atan2(vy, vx) * 180.0 / Math.PI + 90.0 + 360.0) % 360.0;
+            int k = (int)Math.Floor(ang / 60.0) % 6;
+            double aRad = (-90.0 + 60.0 * k) * Math.PI / 180.0, bRad = (-90.0 + 60.0 * (k + 1)) * Math.PI / 180.0;
+            double cax = Math.Cos(aRad), cay = Math.Sin(aRad), cbx = Math.Cos(bRad), cby = Math.Sin(bRad);
+            double det = cax * cby - cay * cbx, x = vx / hex.Radius, y = vy / hex.Radius;
+            double wa = Math.Max(0, (x * cby - y * cbx) / det), wb = Math.Max(0, (cax * y - cay * x) / det);
+            if (Math.Max(0, 1 - wa - wb) > CentreWeight) return null;
+            return stats[wa >= wb ? k : (k + 1) % 6]?.Id;
+        }
+
+        /// <summary>GG-T2968: sets every placed ability's <see cref="AbilityDef.PowerStat"/> to its <see cref="HomeStat"/>
+        /// (and clears it everywhere else), so a move in the INT wedge hits with INT, one in the STR wedge with STR.</summary>
+        public static void AssignPowerStats(ContentDb db)
+        {
+            foreach (var a in db.Abilities.Values) if (a != null) a.PowerStat = null;
+            var hex = db.SkillHex;
+            if (hex?.Nodes == null) return;
+            foreach (var n in hex.Nodes)
+                if (n != null && n.Kind == SkillHexNodeKind.Ability && !string.IsNullOrEmpty(n.Ability)
+                    && db.Abilities.TryGetValue(n.Ability, out var a) && a != null)
+                    a.PowerStat = HomeStat(hex, n.Q, n.R);
+        }
+
         public static void Validate(ContentDb db, SkillHexDef hex, List<string> p)
         {
             if (hex == null) return;

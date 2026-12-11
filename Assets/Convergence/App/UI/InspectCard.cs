@@ -270,7 +270,8 @@ namespace Convergence.App
             if (meter != null) { var m = Line(head, meter, "t-caption", a.Kind == AbilityKind.Spell ? Palette.Mana : Palette.Gold); m.name = "ability-state"; }
 
             var does = new List<string>();
-            if (a.BaseDamage > 0) does.Add($"<color=#{ColorUtility.ToHtmlStringRGB(Palette.ElementText(a.DamageType))}>{a.BaseDamage} {a.DamageType} damage</color> (before stats)");
+            if (a.BaseDamage > 0) does.Add($"<color=#{ColorUtility.ToHtmlStringRGB(Palette.ElementText(a.DamageType))}>{a.BaseDamage} {a.DamageType} damage</color> (before stats)"
+                + (a.Kind == AbilityKind.Item ? "" : $"; hits harder with {Convergence.Core.Rules.Formulas.PowerStatId(a)}")); // GG-T2968: its Skill Hex wedge's stat
             if (a.BaseHeal > 0) does.Add(a.Revives ? $"Revives a fallen ally with {a.BaseHeal} HP" : $"Heals {a.BaseHeal} (before stats)");
             if (!string.IsNullOrEmpty(a.ApplyBuff) && GameApp.I?.Content?.TryBuff(a.ApplyBuff) is BuffDef bd)
                 does.Add($"{(a.ApplyBuffChance < 1f ? $"{Mathf.RoundToInt(a.ApplyBuffChance * 100)}% to apply" : "Applies")} {TermOf(bd.Name)}: {Ui.BuffEffect(bd)}");

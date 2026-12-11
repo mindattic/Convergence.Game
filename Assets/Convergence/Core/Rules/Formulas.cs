@@ -269,15 +269,40 @@ namespace Convergence.Core.Rules
         }
 
         /// <summary>
-        /// Role identity (§13.1.5): a hero's spell lands harder the higher its INT (physical skills: STR), and its heals
+        /// Role identity (§13.1.5): a hero's move lands harder the higher the stat of the Skill Hex wedge corner it sits in
+        /// (GG-T2968, <see cref="PowerStatId"/>: an INT-wedge move with INT, a STR-wedge move with STR; off the board, INT
+        /// for spells and STR for physical skills), and its heals
         /// mend more the higher its INT too (<see cref="HealPower"/>) — so a Red Mage's Fireball outclasses a Fighter's. 12 is par; ±3.5% per point.
         /// </summary>
         public static float CasterPower(AbilityDef a, Unit caster)
         {
             if (caster == null || !caster.IsHero || a == null) return 1f;
             var s = caster.Effective;
-            float stat = a.DamageType == DamageType.Physical ? s.Strength : s.Intelligence;
+            float stat = PowerStatValue(a, s);
             return Clamp(1f + (stat - 12f) * BattleConfig.CasterPowerPerPoint, BattleConfig.CasterPowerMin, BattleConfig.CasterPowerMax);
+        }
+
+        /// <summary>GG-T2968: the stat id an ability's power scales with: its Skill Hex home corner
+        /// (<see cref="AbilityDef.PowerStat"/>), else STR for Physical and INT for every other damage type.</summary>
+        public static string PowerStatId(AbilityDef a) =>
+            !string.IsNullOrEmpty(a?.PowerStat) ? a.PowerStat : a != null && a.DamageType == DamageType.Physical ? "STR" : "INT";
+
+        /// <summary>GG-T2968: the caster's value of <see cref="PowerStatId"/>.</summary>
+        public static float PowerStatValue(AbilityDef a, Stats s) => StatById(s, PowerStatId(a));
+
+        /// <summary>A Skill Hex stat id's value on <paramref name="s"/> (VIT/STR/AGI/SPD/WIS/INT); 0 for an unknown id.</summary>
+        public static float StatById(Stats s, string id)
+        {
+            switch (id)
+            {
+                case "VIT": return s.Vitality;
+                case "STR": return s.Strength;
+                case "AGI": return s.Agility;
+                case "SPD": return s.Speed;
+                case "WIS": return s.Wisdom;
+                case "INT": return s.Intelligence;
+                default: return 0f;
+            }
         }
 
         /// <summary>How much harder a hero's heals mend: INT drives healing (GG-T1025, owner: healing moved off WIS onto INT).

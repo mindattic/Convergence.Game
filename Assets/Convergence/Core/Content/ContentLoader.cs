@@ -88,6 +88,7 @@ namespace Convergence.Core.Content
             db.FamiliesFileMissing = string.IsNullOrWhiteSpace(families);
             db.Families.AddRange(ReadList<FamilyDef>(readText, "families"));
             db.SkillHex = ReadOne<SkillHexDef>(readText, "skillhex"); // GG-T1022: optional; null skips its checks
+            SkillHexContent.AssignPowerStats(db); // GG-T2968: each hex ability scales with its wedge's corner stat
             db.World = ReadOne<WorldDef>(readText, "world"); // GG-T1667: optional; null skips its checks
             Storylines.Load(db, readText); // GG-T2929: optional; empty skips its checks
             BattleLibrary.Load(db, readText); // GG-T1709
