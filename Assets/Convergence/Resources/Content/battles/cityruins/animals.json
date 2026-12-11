@@ -17,7 +17,7 @@
               "DelayTicks": 0
             },
             {
-              "Class": "capling00",
+              "Class": "capling03",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -60,7 +60,7 @@
               "DelayTicks": 0
             },
             {
-              "Class": "capling00",
+              "Class": "capling03",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -89,7 +89,7 @@
               "DelayTicks": 0
             },
             {
-              "Class": "fox00",
+              "Class": "fox03",
               "Level": 1,
               "X": -1,
               "Y": -1,

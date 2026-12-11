@@ -17,14 +17,14 @@
               "DelayTicks": 0
             },
             {
-              "Class": "wildgoat00",
+              "Class": "wildgoat04",
               "Level": 1,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "wildgoat00",
+              "Class": "wildgoat05",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -53,7 +53,7 @@
               "DelayTicks": 0
             },
             {
-              "Class": "wildgoat00",
+              "Class": "wildgoat06",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -82,14 +82,14 @@
               "DelayTicks": 0
             },
             {
-              "Class": "snowhare00",
+              "Class": "snowhare03",
               "Level": 1,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "snowhare00",
+              "Class": "snowhare05",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -147,7 +147,7 @@
               "DelayTicks": 0
             },
             {
-              "Class": "elk00",
+              "Class": "elk03",
               "Level": 1,
               "X": -1,
               "Y": -1,

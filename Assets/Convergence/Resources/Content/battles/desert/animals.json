@@ -17,7 +17,7 @@
               "DelayTicks": 0
             },
             {
-              "Class": "coyote00",
+              "Class": "coyote03",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -28,7 +28,7 @@
         {
           "Enemies": [
             {
-              "Class": "coyote00",
+              "Class": "coyote04",
               "Level": 1,
               "X": -1,
               "Y": -1,

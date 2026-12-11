@@ -17,21 +17,21 @@
               "DelayTicks": 0
             },
             {
-              "Class": "rabbit00",
+              "Class": "rabbit03",
               "Level": 1,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "rabbit00",
+              "Class": "rabbit04",
               "Level": 1,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "rabbit00",
+              "Class": "rabbit05",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -49,14 +49,14 @@
               "DelayTicks": 0
             },
             {
-              "Class": "rabbit00",
+              "Class": "rabbit03",
               "Level": 1,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "rabbit00",
+              "Class": "rabbit04",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -85,7 +85,7 @@
         {
           "Enemies": [
             {
-              "Class": "rabbit00",
+              "Class": "rabbit05",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -99,14 +99,14 @@
               "DelayTicks": 0
             },
             {
-              "Class": "rabbit00",
+              "Class": "rabbit03",
               "Level": 1,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "rabbit01",
+              "Class": "rabbit06",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -124,14 +124,14 @@
               "DelayTicks": 0
             },
             {
-              "Class": "rabbit00",
+              "Class": "rabbit04",
               "Level": 1,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "rabbit00",
+              "Class": "rabbit05",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -160,14 +160,14 @@
               "DelayTicks": 0
             },
             {
-              "Class": "squirrel00",
+              "Class": "squirrel03",
               "Level": 1,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "squirrel00",
+              "Class": "squirrel04",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -203,21 +203,21 @@
               "DelayTicks": 0
             },
             {
-              "Class": "squirrel00",
+              "Class": "squirrel03",
               "Level": 1,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "squirrel00",
+              "Class": "squirrel04",
               "Level": 1,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "squirrel01",
+              "Class": "squirrel05",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -264,7 +264,7 @@
               "DelayTicks": 0
             },
             {
-              "Class": "boar00",
+              "Class": "boar03",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -405,7 +405,7 @@
               "DelayTicks": 0
             },
             {
-              "Class": "fox00",
+              "Class": "fox03",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -485,7 +485,7 @@
               "DelayTicks": 0
             },
             {
-              "Class": "badger00",
+              "Class": "badger03",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -514,7 +514,7 @@
               "DelayTicks": 0
             },
             {
-              "Class": "grouse00",
+              "Class": "grouse03",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -550,7 +550,7 @@
               "DelayTicks": 0
             },
             {
-              "Class": "grouse00",
+              "Class": "grouse03",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -579,21 +579,21 @@
               "DelayTicks": 0
             },
             {
-              "Class": "pheasant00",
+              "Class": "pheasant06",
               "Level": 1,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "pheasant00",
+              "Class": "pheasant07",
               "Level": 1,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "pheasant00",
+              "Class": "pheasant08",
               "Level": 1,
               "X": -1,
               "Y": -1,

@@ -28,21 +28,21 @@
         {
           "Enemies": [
             {
-              "Class": "fox00",
+              "Class": "fox03",
               "Level": 1,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "fox00",
+              "Class": "fox04",
               "Level": 1,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "fox01",
+              "Class": "fox05",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -151,7 +151,7 @@
               "DelayTicks": 0
             },
             {
-              "Class": "badger00",
+              "Class": "badger03",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -176,7 +176,7 @@
               "DelayTicks": 0
             },
             {
-              "Class": "badger00",
+              "Class": "badger03",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -227,7 +227,7 @@
               "DelayTicks": 0
             },
             {
-              "Class": "wildgoat00",
+              "Class": "wildgoat04",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -256,7 +256,7 @@
         {
           "Enemies": [
             {
-              "Class": "wildgoat00",
+              "Class": "wildgoat05",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -303,7 +303,7 @@
               "DelayTicks": 0
             },
             {
-              "Class": "grouse00",
+              "Class": "grouse03",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -368,14 +368,14 @@
               "DelayTicks": 0
             },
             {
-              "Class": "snowhare00",
+              "Class": "snowhare03",
               "Level": 1,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "snowhare00",
+              "Class": "snowhare05",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -411,7 +411,7 @@
               "DelayTicks": 0
             },
             {
-              "Class": "snowhare00",
+              "Class": "snowhare03",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -440,7 +440,7 @@
               "DelayTicks": 0
             },
             {
-              "Class": "coyote00",
+              "Class": "coyote03",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -476,7 +476,7 @@
               "DelayTicks": 0
             },
             {
-              "Class": "coyote00",
+              "Class": "coyote04",
               "Level": 1,
               "X": -1,
               "Y": -1,
