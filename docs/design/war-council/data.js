@@ -6,7 +6,7 @@ window.COUNCIL_DATA = {
     { at: "2", label: "Tithe Moors II" },
     { at: "3", label: "Tithe Moors III" },
     { at: "4", label: "Lantern Road I" },
-    { at: "8", label: "Shardfall II" },
+    { at: "8", label: "Ember Reach II" },
     { at: "10", label: "Arkgrave I" }
   ],
   cast: [
@@ -41,7 +41,7 @@ window.COUNCIL_DATA = {
       stage: "4", beat: "desert_alchemist",
       joins: "The Lantern Road I, with a first bottle.",
       why: "She cuts cures at a lantern shrine and supplies Nell's potions. Nell is down to her last bottle, so the caravan comes to restock.",
-      link: "Waystone dust spoils before she can use it. Only a Shardfall refiner can make it keep, and she writes ahead to one.",
+      link: "Waystone dust spoils before she can use it. Only an Ember Reach refiner can make it keep, and she writes ahead to one.",
       knows: "Mana in bodies: everyone's runs thin from the tithe, and the Commander's is whole.",
       wontSay: "The Commander's light gets brighter as the Somnolith gets closer.",
       payoff: "She has no idea what that means, and neither does anyone else yet.",
@@ -52,7 +52,7 @@ window.COUNCIL_DATA = {
     {
       id: "aetherist", name: "Quint Halder", role: "Manasmith", trade: "Mana Dust into Shards", tint: "#7590c8",
       stage: "8", beat: "desert_aetherist",
-      joins: "The Shardfall II.",
+      joins: "The Ember Reach II.",
       why: "He refined in the Choir's shard mines for twenty years and walked out. Now he sifts dust for whoever pays, and the caravan's waystone dust is cleaner than any he has sifted.",
       link: "For years his best shards have gone into the Arkgrave fog, bought with Halcyon coin. He wants to know who still has it.",
       knows: "The mines' tallies: the Choir sends far more mana up the spire than any Lullaby could need.",

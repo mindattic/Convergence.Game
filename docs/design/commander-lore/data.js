@@ -19,31 +19,31 @@ window.CommanderLore = {
   regions: [
     ["The Tithe Moors", "1-3", 0.10, "slimetrail (stage II)", "slimes, wolves, frogs, goblin thugs, soldiers, the Captain", "The Somnolith is a speck; the dangers are hungry creatures and the Captain's men."],
     ["The Lantern Road", "4-6", 0.12, "none", "oni, bats, wolves, razor gangers, flying monkeys", "Foes arrive faster and from the side; the danger is distance, not mana."],
-    ["The Shardfall", "7-9", 0.14, "firetrail (stage III)", "scorpions, vultures, sandmaws, mecha armour, tech gremlins, infernalists", "The first shell pieces fell here; burning ground punishes standing still."],
+    ["The Ember Reach", "7-9", 0.14, "firetrail (stage III)", "scorpions, vultures, sandmaws, mecha armour, tech gremlins, infernalists", "The first shell pieces fell here; burning ground punishes standing still."],
     ["The Arkgrave", "10-12", 0.16, "none", "lurkers, marsh shamblers, frogs, toads, tree golems, a lich", "Halcyon's grounded Arks rot in the fen; attrition in the wet."],
-    ["The Anchor Wastes", "13-15", 0.18, "icetrail (II), crackingfloor (III)", "goblin thugs, skelepedes, cyclopes, trolls, yetis, ice maulers, wraith knights, a void sentinel", "The arches are taps; ice slips and the floor runs out."],
+    ["The Hoarfrost", "13-15", 0.18, "icetrail (II), crackingfloor (III)", "goblin thugs, skelepedes, cyclopes, trolls, yetis, ice maulers, wraith knights, a void sentinel", "The arches are taps; ice slips and the floor runs out."],
     ["The Still", "16-18", 0.20, "landmines (stage III)", "the Hollow, Bulwark heavy troopers, cyber-zombies, cultists", "The Choir's tithe vault; the Bulwark fights with ordnance."],
     ["Halcyon", "19-21", 0.23, "none", "the Hollow, ghosts, phantoms, mocking echoes, Templars, cyber-zombies, minotaurs", "Mana is thinnest here; mocking echoes turn the party's moves back on it."],
     ["The Choir's Cathedral", "22-24", 0.26, "crackingfloor (stage II)", "cultists, cyber-zombies, heavy troopers, Kiln Guard, Templars", "The organ is the reservoir; the Choir's whole force on a floor that gives way."],
     ["The Bloom", "25-27", 0.30, "none", "gangers, heavy troopers, tree golems, Templars", "The Somnolith's substance took root; foes in the numbers of a place left alone."],
     ["The Free Holds", "28-29", 0.34, "holds-barricades", "hold wrights, marksmen, rams, soldiers, the Captain", "A siege: barricades split pincer lines until broken under fire."],
     ["The Underspire", "30-31", 0.38, "crackingfloor", "spire burrowers, pit lurkers, spire shovers, gangers, minotaurs, cultists, harpies", "Still drawing on the taps; foes dig and shove on a failing floor."],
-    ["The Drowned Arks", "32-33", 0.42, "rising-tide", "storm callers, tide striders, bloat drowners, hags, ironbark golems, lurkers", "Three rows flood on the timeline; the board shrinks every wave."],
-    ["Deep Shardfall", "34-35", 0.46, "shardfall-strikes", "shard callers, crystal brutes, shard skitterers, the Captain, scorpions, sandmaws", "40-damage strikes land on friend and foe alike."],
+    ["The drowned Arks", "32-33", 0.42, "rising-tide", "storm callers, tide striders, bloat drowners, hags, ironbark golems, lurkers", "Three rows flood on the timeline; the board shrinks every wave."],
+    ["the deep Ember Reach", "34-35", 0.46, "shardfall-strikes", "shard callers, crystal brutes, shard skitterers, the Captain, scorpions, sandmaws", "40-damage strikes land on friend and foe alike."],
     ["Under the Anchors", "36-37", 0.50, "anchor-pull", "chain wardens, hook throwers, anchor hulks, ice maulers, the Watch", "A heave drags every unit within three tiles one tile in."],
-    ["Morrow's Shadow", "38-40", 0.78, "morrows-dark", "void sentinels, dusk stalkers, lamp snuffers, gloom menders, dusk mimics, hellspawn, werewolves", "The Somnolith fills the sky; foes beyond two tiles are hidden."]
+    ["the Ashfells", "38-40", 0.78, "morrows-dark", "void sentinels, dusk stalkers, lamp snuffers, gloom menders, dusk mimics, hellspawn, werewolves", "The Somnolith fills the sky; foes beyond two tiles are hidden."]
   ],
   chapters: [
     ["Prologue", "Tithe Day", "new campaign", "The Tithe Moors", "Why does Halcyon's tech wake for this stranger?", "the Merchant, the Innkeeper", "Gains a crew and the orbs; has nothing else."],
-    ["ch01", "Over the Pass", "Tithe Moors III (3)", "Lantern Road, Shardfall", "The oldest art has no Somnolith; some of what fell is its body.", "a Lantern Road sage, the Alchemist, the Blacksmith, an Ember deserter", "Learns their mana is not like anyone else's."],
-    ["ch02", "The Grounded Arks", "Shardfall III (9)", "Arkgrave", "Halcyon's Arks were thrown inland; Halcyon tried to run.", "the Enchantress, the Fen-dark", "An Ark door opens for them; the Choir starts hunting the Commander."],
-    ["ch03", "Where the Beams Go", "Arkgrave III (12)", "Anchor Wastes, the Still", "The arches are taps; the Still's tanks hold more tithe than the Lullaby needs.", "the Watch, a Street engineer, the Innkeeper", "Their life was paid for with other people's."],
+    ["ch01", "Over the Pass", "Tithe Moors III (3)", "Lantern Road, Ember Reach", "The oldest art has no Somnolith; some of what fell is its body.", "a Lantern Road sage, the Alchemist, the Blacksmith, an Ember deserter", "Learns their mana is not like anyone else's."],
+    ["ch02", "The Grounded Arks", "Ember Reach III (9)", "Arkgrave", "Halcyon's Arks were thrown inland; Halcyon tried to run.", "the Enchantress, the Fen-dark", "An Ark door opens for them; the Choir starts hunting the Commander."],
+    ["ch03", "Where the Beams Go", "Arkgrave III (12)", "Hoarfrost, the Still", "The arches are taps; the Still's tanks hold more tithe than the Lullaby needs.", "the Watch, a Street engineer, the Innkeeper", "Their life was paid for with other people's."],
     ["ch04", "The Spire Stair", "the Still III (18)", "Halcyon, Cathedral", "The mana in everyone is the Somnolith's; the Hierarch drinks the skim.", "a Fen-dark witch, a Choir runaway, the Hierarch", "Sees their own face among the commanders who fed the Lullaby."],
     ["Ending", "Still Here", "Cathedral III (24)", "(postgame opens)", "The Hierarch falls, but the Somnolith is still coming.", "the whole Camp", "Has broken what their people built, and kept the crew."],
-    ["ch05", "What Came Down", "the ending (24)", "The Bloom", "Where its substance took root, things grow.", "the Herald, the Wild", "Finds a place where their being here costs no one."],
-    ["ch06", "Claimants to the Spire", "Bloom III (27)", "Free Holds, Underspire, Drowned Arks", "Everyone wants the empty spire.", "a Free Holds knight, a Street runner, the Merchant", "Learns they are now the prize."],
-    ["ch07", "The March on the Anchors", "Drowned Arks II (33)", "Deep Shardfall, Under the Anchors", "The Ember march to open every tap.", "the Ember deserter, the Watch's last captain", "Gains the Anchors; every ending runs through them."],
-    ["ch08", "Morrow Holds", "Under the Anchors II (37)", "Morrow's Shadow", "The Anchors hold, and the choice is the player's.", "the Camp keepers", "Has every piece they will get, and chooses."],
-    ["Final", "(one per ending)", "Morrow's Shadow III (40)", "the chosen ending", "Keep it asleep, cut the lines, or let it come.", "the Commander", "The last of Halcyon's people to decide for the world."]
+    ["ch05", "What Came Down", "the ending (24)", "The Reddenwood", "Where its substance took root, things grow.", "the Herald, the Wild", "Finds a place where their being here costs no one."],
+    ["ch06", "Claimants to the Spire", "Reddenwood III (27)", "Free Holds, Underspire, drowned Arks", "Everyone wants the empty spire.", "a Free Holds knight, a Street runner, the Merchant", "Learns they are now the prize."],
+    ["ch07", "The March on the Anchors", "drowned Arks II (33)", "the deep Ember Reach, Under the Anchors", "The Ember march to open every tap.", "the Ember deserter, the Watch's last captain", "Gains the Anchors; every ending runs through them."],
+    ["ch08", "Morrow Holds", "Under the Anchors II (37)", "the Ashfells", "The Anchors hold, and the choice is the player's.", "the Camp keepers", "Has every piece they will get, and chooses."],
+    ["Final", "(one per ending)", "the Ashfells III (40)", "the chosen ending", "Keep it asleep, cut the lines, or let it come.", "the Commander", "The last of Halcyon's people to decide for the world."]
   ]
 };
