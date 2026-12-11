@@ -81,6 +81,11 @@ Static totals: 97 constructions, 23 wirings, about 78 gaps.
 
 ## Gaps by screen (static estimate)
 
+*Historical (re-checked 2026-12-10):* the Gap columns below are the estimate taken **before** each wiring ticket; every
+table's *Done* note records the fix. A static re-check found every badge on the Hub and region rows tipped through
+`RowIcon.Badge(..., term)` (StageSelect 3, StageConfirm 1, Codex 3, Dialogue 1, TalkPartner 2; RegionScreen no longer
+shows badges). The live gate is `tools/harness.py taptip` (exits 1 on any untipped audited element).
+
 ### Hub and region (GG-T2767)
 
 | File | Targets | Tips | Gap | What |
