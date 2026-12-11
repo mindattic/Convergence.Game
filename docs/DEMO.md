@@ -6,6 +6,10 @@ the value of the $4.99 full game instead of spoiling it. It ends on a per-platfo
 words are GG-T2914 (Prose). Owner delegates design calls: each decision below says why. Every name in *italics* marked
 "(proposal)" is a new Prose entity for the owner to approve (list at the end); nothing here is final lore.
 
+**Data:** the demo is the storyline `cdos-demo` (`Resources/Content/storylines/cdos-demo.json`, GG-T2929): each segment
+below is a chapter with one stage, a preset save and the systems it opens. The format it shares with the full game and
+sequels is [STORYLINES.md](STORYLINES.md).
+
 ## 1. What the demo is
 
 - **A parallel story, not a cut of the main one.** The full game follows the Commander east after the waking. The demo

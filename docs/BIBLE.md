@@ -149,6 +149,7 @@ Convergence is **NOT**:
 | `traps.json` | 1 `TrapDef` (`venom_snare`: 6 dmg + Poisoned, lay chance 0.45) |
 | `bounties.json` | 12 `BountyDef`s — a titled marked variant of an enemy class, its stage and wave, an optional rule-break trait, item reward, optional skill points (GG-T431) |
 | `enchants.json` | 6 `EnchantDef`s (Flame/Frost/Spark/Shadow/Poison/Holy, the last 2 added 2026-10-13) — reference data; the actual enchant crafts are `Station: Enchant` recipes |
+| `storylines/` | `index.json` (storyline ids, in order) and one `StorylineDef` per `<id>.json` (GG-T2929): the demo `cdos-demo`, the full game `cdos` (GG-T2925) and any sequel on one format - opening crawl, chapters (a region from a start to an exit stage, optional preset save, the systems it opens), end action (buy page, credits, next storyline) and carry-over flags. The format, the crawl:story/<id>/<name> keys and the sequel recipe: [STORYLINES.md](STORYLINES.md) |
 
 ### 4.5 The command → event contract
 
