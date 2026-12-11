@@ -133,6 +133,7 @@ namespace Convergence.App
                 }
                 scroll.contentContainer.RegisterCallback<GeometryChangedEvent>(Centre);
             }
+            NextRegionButton(region, scroll); // GG-T2984: the way on, open once the boss falls
             if (renamedTo != null) RenameMajor(renamedTo); // a scenario's long name survives a rebuild
             if (devSheetOn != null) // GG-T2824: a scenario's preview sheet, once the road is laid out
             {
@@ -317,6 +318,27 @@ namespace Convergence.App
             var pin = Ui.El("travel-dot__pin", button);
             pin.pickingMode = PickingMode.Position;
             Ui.TapTip(pin, Term("You are here", "Where your party stands on this road."));
+        }
+
+        /// <summary>GG-T2984: the list's last button: the next region's road, locked (with what opens it) until this region's
+        /// boss is beaten. None after the campaign's last region.</summary>
+        private void NextRegionButton(ThemeDef region, VisualElement parent)
+        {
+            var next = Progression.NextRegion(C, region);
+            if (next == null) return;
+            bool open = Progression.IsRegionOpen(C, S, next);
+            string nid = next.Id;
+            var b = new Button(open ? () => App.Router.Replace(new RegionTravelScreen(nid)) : (System.Action)(() => App.Toast("Beat this region's boss first"))) { text = "", name = "travel-next-region" };
+            b.AddToClassList("travel-bar");
+            if (!open) b.AddToClassList("travel-bar--hidden");
+            b.style.minHeight = Kit.Row * 1.25f;
+            parent.Add(b);
+            var icon = b.KindIcon(open ? RowKind.Enter : RowKind.Locked, next.Id);
+            Ui.TapTip(icon, Term(open ? "Open" : "Locked", open ? "This region's road is open." : "Beat this region's boss to open the next region."), false);
+            var title = new MarqueeLabel((open ? "On to " : "Beyond: ") + (next.Name ?? next.Id)) { name = "label" };
+            title.AddToClassList("travel-bar__title");
+            b.Add(title);
+            Ui.TapTip(b, Term(next.Name ?? "Next region", open ? "Travel on to the next region's road." : "The next region. It opens when this region's boss is beaten."), true);
         }
 
         /// <summary>GG-T2843: a reached bar's action, as the old region list's rows were: a battle to its confirm page, a

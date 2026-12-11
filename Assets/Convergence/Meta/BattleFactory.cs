@@ -235,6 +235,7 @@ namespace Convergence.Meta
                     var list = c.CampaignStages();
                     if (index + 1 < list.Count) rep.UnlockedStage = list[index + 1].Name;
                 }
+                rep.UnlockedRegion = rep.FirstClear ? Progression.RegionOpenedBy(c, battle.Stage.Id)?.Name : null; // GG-T2984
                 rep.QuestProgress = Quests.RecordBattle(c, s, battle);
                 if (c.ThemeOf(battle.Stage.Id) is ThemeDef wonIn
                     && wonIn.Entries.Find(e => e != null && e.Kind == EntryKind.Stage && e.Id == battle.Stage.Id) is EntryDef wonAt)

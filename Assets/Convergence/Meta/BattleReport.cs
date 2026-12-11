@@ -43,6 +43,8 @@ namespace Convergence.Meta
         public int SkillFindEach;
         public bool FirstClear;
         public string UnlockedStage;
+        /// <summary>GG-T2984: the region this win opened (its boss beaten for the first time), by name; null when none.</summary>
+        public string UnlockedRegion;
         public int NewSlots;
         public string BountyProgress;
         /// <summary>Side quests this victory moved (§22.11, GG-T237), one line each.</summary>

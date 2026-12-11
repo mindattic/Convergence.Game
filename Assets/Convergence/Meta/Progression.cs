@@ -254,6 +254,27 @@ namespace Convergence.Meta
             return true;
         }
 
+        /// <summary>GG-T2984: the region after <paramref name="region"/> in the campaign (one with entries), or null.</summary>
+        public static ThemeDef NextRegion(ContentDb c, ThemeDef region)
+        {
+            var themes = c?.CampaignRegions();
+            int k = themes == null || region == null ? -1 : themes.IndexOf(region);
+            if (k < 0) return null;
+            for (int i = k + 1; i < themes.Count; i++)
+                if (themes[i] != null && themes[i].Entries.Count > 0) return themes[i];
+            return null;
+        }
+
+        /// <summary>GG-T2984: the region a win of <paramref name="stageId"/> opens: the next region when the stage is its
+        /// region's boss (the last Stage entry), else null.</summary>
+        public static ThemeDef RegionOpenedBy(ContentDb c, string stageId)
+        {
+            var region = stageId == null ? null : c?.ThemeOf(stageId);
+            if (region == null) return null;
+            var boss = region.Entries.LastOrDefault(e => e != null && e.Kind == EntryKind.Stage);
+            return boss != null && string.Equals(boss.Id, stageId, StringComparison.OrdinalIgnoreCase) ? NextRegion(c, region) : null;
+        }
+
         private static bool RegionDone(SaveData s, ThemeDef region, HashSet<string> cleared)
         {
             var list = region.Entries;

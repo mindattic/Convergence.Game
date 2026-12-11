@@ -99,6 +99,13 @@ namespace Convergence.App
                 if (report.Milestone != null) // GG-T301: a theme's first full clear
                     Ui.MenuRow($"{report.Milestone} cleared", "Milestone: " + (c.TryItem(report.MilestoneItem)?.Name ?? report.MilestoneItem), null, list).WithKindIcon(RowKind.Item, Art.ItemIcon(report.MilestoneItem)).name = "results-milestone";
                 if (report.UnlockedStage != null) Ui.MenuRow("New stage unlocked", report.UnlockedStage, null, list).WithKindIcon(RowKind.Stage).Q<Label>("value").AddToClassList("gold");
+                if (report.UnlockedRegion != null) // GG-T2984: the boss fell, the next region opens
+                {
+                    var opened = Ui.MenuRow("New region open", report.UnlockedRegion, null, list).WithKindIcon(RowKind.Stage);
+                    opened.name = "result-region-open";
+                    opened.Q<Label>("value").AddToClassList("gold");
+                    Ui.TapTip(opened, new GlossaryEntry { Id = "region-open", Term = "New region", Text = "You beat this region's boss: the next region's road is open. Walk on from the end of this one." });
+                }
                 if (report.CampKitsEarned > 0) // GG-T2740 (§34.3): a milestone, the region's free kit or a replay drop
                     Ui.MenuRow(report.CampKitsEarned == 1 ? "Camp Kit found" : $"{report.CampKitsEarned} Camp Kits found", $"{CampKits.Count(App.Save)} of {CampKits.Cap} held", null, list)
                         .WithKindIcon(RowKind.Station, Art.UiIcon("hub-inn")).name = "results-camp-kit";
