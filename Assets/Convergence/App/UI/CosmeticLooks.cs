@@ -61,6 +61,7 @@ namespace Convergence.App
             if (c.Has(Cosmetics.Shards)) parts.Add(ShardText.ShortOf(c.ShardPrice ?? 0));
             if (c.Has(Cosmetics.Pass)) parts.Add($"Season pass tier {c.PassTier}");
             if (c.Has(Cosmetics.Offer)) parts.Add("Shop offers");
+            if (c.Has(Cosmetics.Pioneer)) parts.Add("Finish the demo, then start the full game"); // GG-T2938: the Pioneer Pack
             return string.Join(" · ", parts);
         }
 

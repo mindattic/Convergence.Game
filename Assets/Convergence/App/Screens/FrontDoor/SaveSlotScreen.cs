@@ -86,7 +86,8 @@ namespace Convergence.App
                     App.MoveToWallet(slot, chosen); // GG-T702
                     App.Save = chosen; App.Slot = slot;
                     App.ApplySettings();
-                    App.Router.ResetTo(StoryBeats.Resume() ?? new HubScreen());
+                    // GG-T2938: a Pioneer Pack still waiting is claimed into the loaded campaign before its road.
+                    PioneerCardScreen.ShowIfDue(() => App.Router.ResetTo(StoryBeats.Resume() ?? new HubScreen()));
                 });
                 return;
             }
@@ -115,8 +116,10 @@ namespace Convergence.App
                 App.MoveToWallet(-1, App.Save); // GG-T702: a new game spends from the account wallet from its first Shard
                 App.ApplySettings();
                 App.Persist();
-                // GG-T532: the party picks its looks before the story starts.
-                VariantPicker.ShowPending(() => AskDrills(() => App.Router.ResetTo(StoryBeats.NewCampaign())));
+                // GG-T532: the party picks its looks before the story starts. GG-T2938: a finished demo's Pioneer Pack
+                // is claimed and thanked for first (never in the demo).
+                PioneerCardScreen.ShowIfDue(() =>
+                    VariantPicker.ShowPending(() => AskDrills(() => App.Router.ResetTo(StoryBeats.NewCampaign()))));
             }));
         }
 

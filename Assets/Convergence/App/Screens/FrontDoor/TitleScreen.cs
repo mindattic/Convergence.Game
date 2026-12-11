@@ -163,7 +163,8 @@ namespace Convergence.App
                 App.MoveToWallet(slot, chosen); // GG-T702: every load (a cloud copy too) moves into the account wallet
                 App.Save = chosen; App.Slot = slot;
                 App.ApplySettings();
-                App.Router.ResetTo(StoryBeats.Resume() ?? StoryBeats.WithChapter(new HubScreen())); // GG-T1480: e.g. ch05, held past the ending's credits
+                // GG-T2938: a Pioneer Pack still waiting is claimed into the continued campaign first.
+                PioneerCardScreen.ShowIfDue(() => App.Router.ResetTo(StoryBeats.Resume() ?? StoryBeats.WithChapter(new HubScreen()))); // GG-T1480: e.g. ch05, held past the ending's credits
             });
         }
     }
