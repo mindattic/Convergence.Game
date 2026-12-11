@@ -280,12 +280,23 @@ namespace Convergence.App
             bar.Add(title);
             if (revealed)
             {
-                var kind = m.Kind == RoadNodeKind.Settlement ? RowKind.Station : RowKind.Stage;
-                var icon = bar.KindIcon(kind, Region?.Id);
-                Ui.TapTip(icon, Term(m.Kind == RoadNodeKind.Settlement ? "Settlement" : "Battle",
+                // GG-T2973: the node names its place (a town, a cave, a keep...), its icon drawn large in the circle
+                string place = RoadPlaces.Of(Region, m.Entry);
+                var placeTex = string.IsNullOrEmpty(place) ? null : Art.UiIcon("place-" + place);
+                VisualElement icon;
+                if (placeTex != null)
+                {
+                    icon = Ui.El("travel-bar__place", bar);
+                    icon.name = "travel-place";
+                    icon.style.backgroundImage = new StyleBackground(placeTex);
+                }
+                else icon = bar.KindIcon(m.Kind == RoadNodeKind.Settlement ? RowKind.Station : RowKind.Stage, Region?.Id);
+                string placeName = RoadPlaces.Name(place);
+                Ui.TapTip(icon, Term(m.Kind == RoadNodeKind.Settlement ? "Settlement" : string.IsNullOrEmpty(placeName) ? "Battle" : placeName,
                     m.Kind == RoadNodeKind.Settlement
                         ? "A settlement on the road: rest, trade and talk. Reaching one is a checkpoint."
-                        : "A battle on the road. Win it to walk on past."), false);
+                        : (place == "lair" ? "The lair of this region's strongest foe: a hand-built battle of five waves. Win it to walk on past."
+                            : "A hand-built battle of five waves" + (string.IsNullOrEmpty(placeName) ? "" : " at a " + placeName.ToLowerInvariant()) + ". Win it to walk on past.")), false);
                 Ui.TapTip(bar, Term(name, m.Kind == RoadNodeKind.Settlement ? "A settlement on this road." : "A battle on this road."), true);
                 if (m.Camp != null)
                 {

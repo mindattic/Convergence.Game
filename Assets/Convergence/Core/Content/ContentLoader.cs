@@ -283,6 +283,7 @@ namespace Convergence.Core.Content
             FamilyContent.Validate(db, p); // GG-T971
             ValidateAbilityAliases(db, p); // GG-T973
             ValidateSkillHex(db, p); // GG-T1022
+            RoadPlaces.Validate(db, p); // GG-T2973
             QuestCatalog.Validate(db, p);
             RequestCatalog.Validate(db, p); // GG-T2621
             RewardCatalog.Validate(db, p); // Tomes, Chests, campaign milestones (GG-T301)

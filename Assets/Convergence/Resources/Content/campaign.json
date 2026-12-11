@@ -290,10 +290,10 @@
         { "Kind": "Stage", "Id": "cityruins-06" },
         { "Kind": "Stage", "Id": "cityruins-07" },
         { "Kind": "Dialogue", "Id": "cathedral_party_talk" },
-        { "Kind": "Stage", "Id": "cathedral-01" },
-        { "Kind": "Stage", "Id": "cathedral-02" },
+        { "Kind": "Stage", "Id": "cathedral-01", "Place": "shrine" },
+        { "Kind": "Stage", "Id": "cathedral-02", "Place": "shrine" },
         { "Kind": "Dialogue", "Id": "boss_intro_cathedral" },
-        { "Kind": "Stage", "Id": "cathedral-03" }
+        { "Kind": "Stage", "Id": "cathedral-03", "Place": "shrine" }
       ]
     }
   ]

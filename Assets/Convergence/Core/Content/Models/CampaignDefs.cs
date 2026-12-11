@@ -66,6 +66,10 @@ namespace Convergence.Core.Content
         public string Id;
         /// <summary>The entry button's label; null shows the target's own name (stage Name, dialogue Title, crawl Title).</summary>
         public string Name;
+        /// <summary>GG-T2973: what kind of place a Stage or Settlement entry is on the road map (one of
+        /// <see cref="RoadPlaces.Known"/>: cave, keep, ruin, shrine...), drawn as its large node's icon. Null: the
+        /// region's default (<see cref="RoadPlaces.Of"/>).</summary>
+        public string Place;
 
         public override string ToString() => $"{Kind} {Id}";
     }

@@ -3611,6 +3611,206 @@
   "cell_sleep": [
    "delapouite/night-sleep",
    "sleep"
+  ],
+  "terrain_plain": [
+   "delapouite/grass",
+   "green"
+  ],
+  "terrain_moor": [
+   "delapouite/high-grass",
+   "moss"
+  ],
+  "terrain_farmstead": [
+   "delapouite/barn",
+   "wood"
+  ],
+  "terrain_standing_stones": [
+   "delapouite/menhir",
+   "gray"
+  ],
+  "terrain_ford": [
+   "delapouite/river",
+   "water"
+  ],
+  "terrain_copse": [
+   "lorc/pine-tree",
+   "jade"
+  ],
+  "terrain_ruin": [
+   "delapouite/ancient-ruins",
+   "sand"
+  ],
+  "terrain_forest": [
+   "delapouite/forest",
+   "green"
+  ],
+  "terrain_grove": [
+   "lorc/oak",
+   "moss"
+  ],
+  "terrain_hollow_tree": [
+   "lorc/dead-wood",
+   "wood"
+  ],
+  "terrain_woodcutter_hut": [
+   "delapouite/wood-cabin",
+   "wood"
+  ],
+  "terrain_pass": [
+   "delapouite/mountain-road",
+   "gray"
+  ],
+  "terrain_ledge": [
+   "delapouite/cliff-crossing",
+   "earth"
+  ],
+  "terrain_shrine": [
+   "delapouite/shinto-shrine",
+   "crimson"
+  ],
+  "terrain_cave_mouth": [
+   "delapouite/cave-entrance",
+   "earth"
+  ],
+  "terrain_waystation": [
+   "delapouite/direction-signs",
+   "wood"
+  ],
+  "terrain_bridge": [
+   "delapouite/stone-bridge",
+   "gray"
+  ],
+  "terrain_fen": [
+   "delapouite/swamp",
+   "poison"
+  ],
+  "terrain_reedbed": [
+   "delapouite/reed",
+   "moss"
+  ],
+  "terrain_stilt_house": [
+   "delapouite/hut",
+   "leather"
+  ],
+  "terrain_dunes": [
+   "delapouite/desert",
+   "sand"
+  ],
+  "terrain_canyon": [
+   "lorc/mountains",
+   "rust"
+  ],
+  "terrain_oasis": [
+   "delapouite/oasis",
+   "teal"
+  ],
+  "terrain_ashfield": [
+   "delapouite/burning-forest",
+   "ash"
+  ],
+  "terrain_lava_flow": [
+   "lorc/fire-wave",
+   "fire"
+  ],
+  "terrain_vent": [
+   "delapouite/steam",
+   "ash"
+  ],
+  "terrain_snowfield": [
+   "lorc/snowflake-1",
+   "ice"
+  ],
+  "terrain_ice_cave": [
+   "lorc/ice-cube",
+   "ice"
+  ],
+  "terrain_frozen_lake": [
+   "delapouite/ice-skate",
+   "moon"
+  ],
+  "terrain_hut": [
+   "delapouite/hut",
+   "wood"
+  ],
+  "terrain_street": [
+   "delapouite/street-light",
+   "pewter"
+  ],
+  "terrain_plaza": [
+   "delapouite/water-fountain",
+   "water"
+  ],
+  "terrain_house": [
+   "delapouite/family-house",
+   "bronze"
+  ],
+  "terrain_sewer": [
+   "delapouite/rat",
+   "void"
+  ],
+  "terrain_tower": [
+   "delapouite/watchtower",
+   "steel"
+  ],
+  "place_town": [
+   "delapouite/village",
+   "gold"
+  ],
+  "place_cave": [
+   "delapouite/cave-entrance",
+   "earth"
+  ],
+  "place_keep": [
+   "delapouite/castle",
+   "steel"
+  ],
+  "place_ruin": [
+   "delapouite/ancient-ruins",
+   "sand"
+  ],
+  "place_shrine": [
+   "delapouite/greek-temple",
+   "holy"
+  ],
+  "place_tower": [
+   "delapouite/watchtower",
+   "steel"
+  ],
+  "place_mine": [
+   "delapouite/mine-wagon",
+   "iron"
+  ],
+  "place_graveyard": [
+   "delapouite/graveyard",
+   "ghost"
+  ],
+  "place_camp": [
+   "delapouite/camping-tent",
+   "leather"
+  ],
+  "place_lair": [
+   "lorc/dragon-head",
+   "crimson"
+  ],
+  "place_field": [
+   "lorc/crossed-swords",
+   "silver"
+  ],
+  "place_volcano": [
+   "lorc/volcano",
+   "fire"
+  ],
+  "place_forest": [
+   "delapouite/forest",
+   "green"
+  ],
+  "place_bridge": [
+   "delapouite/stone-bridge",
+   "gray"
+  ],
+  "place_swamp": [
+   "delapouite/swamp",
+   "poison"
   ]
  },
  "weapon_palette": {
