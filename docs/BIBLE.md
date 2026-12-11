@@ -6518,6 +6518,7 @@ Status: **Proposed**, owner-approved 2026-11-27, epic GG-T1652. Design only; not
 - **The world's shape is a mystery.** There is no world overview map.
 - **Map tool and cost grid (GG-T1668, GG-T2511): deleted (GG-T2660).** The painting reader, its palettes and the per-region cost grids went with the map screens (GG-T2659) and `TerrainGrid` (GG-T2662).
 - **Map-only wilds systems: deleted (GG-T2663).** `Danger` (`DangerState`), `Predators`, `SafeZones`, `WildEvents`, `CampSite` and `WeatherEffects` had no caller outside the deleted map. The road game's pieces stay: `LibraryBattles`, `BattlePicker`, `Difficulty` and `Resources/Content/battles` (`RoadBattles`), `TravelRules`, `CampRest`, `WorldClock`, `WorldTimeConfig` and `ColorGrade` (camp rest, Well Rested, the inn night), `WorldWeather` (its `WeatherKind` is `Difficulty`'s input), `WaystoneDust` and `Waystones` (`LivingBackdrop` sizes the hub's Somnolith with `WaystoneDust.SomnolithSize`).
+- **World data: deleted (GG-T2664).** `world.json`, `WorldModels` (`WorldDef`, `RegionDef`, `NodeDef`, `EdgeDef`, `RoadsignDef`), `ContentDb.World`, `Waystones`, `tools/world_check` and the `place:<region>/<node>` keys are gone. A Clear-stage quest finds its region from the campaign theme listing the stage; the Bestiary's region foes come from that region's library battles; a Meeting trigger names only a campaign region. `WaystoneDust` keeps only `SomnolithSize` (the hub backdrop).
 
 ### 28.2 The authored node graph
 
