@@ -69,6 +69,10 @@ namespace Convergence.Meta
 
         /// <summary>The party arrives at dot <paramref name="dotId"/> of <paramref name="regionId"/>'s road (call it after a
         /// successful <see cref="RegionRoad.Move"/> onto a dot): pays what it holds and records it. Not a dot = an empty payout.</summary>
+        /// <summary>GG-T2974: the chance a plain space, on its first payout, turns up a wandering hero or a side-story meeting
+        /// (what a SideQuest space always offers, <see cref="Offer"/>).</summary>
+        public const double WandererChance = 0.12;
+
         public static RoadPayout Reach(ContentDb c, SaveData s, string regionId, string dotId)
         {
             var region = Progression.Region(c, regionId);
@@ -107,6 +111,13 @@ namespace Convergence.Meta
                     p.Kind = RoadDotKind.SideQuest;
                     st.Paid.Add(dot.Id);
                     canFind = true;
+                    break;
+
+                case RoadDotKind.Empty:
+                    // GG-T2974: a quiet space may, once, turn up someone on the road: a wandering hero or a side story
+                    if (!firstPayout || Roll(region.Id, dot.Id, "wanderer") >= WandererChance || !Offer(c, s, region, dot, p)) break;
+                    p.Kind = RoadDotKind.SideQuest;
+                    st.Paid.Add(dot.Id);
                     break;
 
                 case RoadDotKind.Gather:

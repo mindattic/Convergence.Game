@@ -99,7 +99,8 @@ namespace Convergence.Meta
         /// <paramref name="families"/> when any fit, then weighted toward <paramref name="bias"/> and drawn by
         /// <paramref name="roll"/> in [0, 1). Deterministic; null when none. Pure.</summary>
         public static LibraryBattle Pick(IReadOnlyList<LibraryBattle> library, string regionId, IReadOnlyCollection<BattleKind> kinds,
-            int tierMin, int tierMax, ISet<string> families, RoadEncounterBias bias, Func<string, ClassDef> classOf, double roll)
+            int tierMin, int tierMax, ISet<string> families, RoadEncounterBias bias, Func<string, ClassDef> classOf, double roll,
+            Func<StageDef, bool> wanted = null)
         {
             if (library == null || library.Count == 0 || kinds == null) return null;
             var ofKind = library.Where(b => b?.Stage != null && b.Id != null && kinds.Contains(b.Kind)).ToList();
@@ -122,7 +123,8 @@ namespace Convergence.Meta
             pool.Sort((a, b) => string.CompareOrdinal(a.Id, b.Id));
 
             string tag = BiasTag(bias);
-            var weights = pool.Select(b => 1.0 + (tag == null ? 0 : BiasWeight * Share(b.Stage, tag, classOf))).ToList();
+            var weights = pool.Select(b => (1.0 + (tag == null ? 0 : BiasWeight * Share(b.Stage, tag, classOf)))
+                * (wanted != null && wanted(b.Stage) ? 1.0 + QuestFoeWeight : 1.0)).ToList(); // GG-T2974
             double total = weights.Sum(), at = Math.Max(0, Math.Min(0.999999, roll)) * total;
             for (int i = 0; i < pool.Count; i++)
             {
@@ -136,6 +138,23 @@ namespace Convergence.Meta
         /// <see cref="RoadStops.Reach"/>, which counts the arrival). <paramref name="firstVisit"/>: the dot had not been visited
         /// before this arrival (the caller notes it before <see cref="RegionRoad.Move"/>). Null when none springs or the
         /// library has nothing to draw; otherwise the battle, its stage registered.</summary>
+        /// <summary>GG-T2974: how much likelier a road fight is drawn when it fields a foe a taken quest asks for.</summary>
+        public const double QuestFoeWeight = 3.0;
+
+        /// <summary>GG-T2974: whether a stage fields a foe a taken, unfinished Defeat or DefeatFamily quest still wants and that
+        /// a road fight counts for (not pinned to one stage); null when no such quest is under way.</summary>
+        public static Func<StageDef, bool> QuestFoes(ContentDb c, SaveData s)
+        {
+            if (c == null || s?.Quests == null) return null;
+            var wants = c.QuestOrder.Where(q => q?.Objective != null && q.Objective.Stage == null && q.Objective.Id != null
+                    && (q.Objective.Kind == QuestObjectiveKind.Defeat || q.Objective.Kind == QuestObjectiveKind.DefeatFamily)
+                    && Quests.State(c, s, q) == QuestState.Active)
+                .Select(q => q.Objective).ToList();
+            if (wants.Count == 0) return null;
+            return stage => stage != null && wants.Any(o => o.Kind == QuestObjectiveKind.Defeat
+                ? QuestCatalog.FieldsClass(stage, o.Id) : QuestCatalog.Fields(c, stage, o.Id));
+        }
+
         public static RoadBattle Encounter(ContentDb c, SaveData s, string regionId, string dotId, bool firstVisit, bool rightAfterWipe)
         {
             var region = Progression.Region(c, regionId);
@@ -149,7 +168,7 @@ namespace Convergence.Meta
             var diff = Difficulty.Evaluate(LibraryBattles.Input(c, s, BattleKind.Ambush, region.Id));
             string key = dot.Id + "@" + visit;
             var src = Pick(c.Battles, region.Id, EncounterKinds, diff.TierMin, diff.TierMax, RegionFamilies(c, region),
-                dot.EncounterBias, c.TryClass, RoadStops.Roll(region.Id, key, "battle"));
+                dot.EncounterBias, c.TryClass, RoadStops.Roll(region.Id, key, "battle"), QuestFoes(c, s));
             if (src == null) return null;
 
             int seed = RegionRoad.Seed(region.Id, key);

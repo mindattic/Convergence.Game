@@ -391,7 +391,10 @@ namespace Convergence.App
             if (last?.Battle != null)
             {
                 pendingNote = note;
-                if (!last.Battle.SetPiece) App.Toast("Ambush!");
+                if (!last.Battle.SetPiece)
+                    App.Toast(RoadBattles.QuestFoes(C, S)?.Invoke(last.Battle.Stage) == true
+                        ? "Ambush! These are foes a quest of yours asks for." // GG-T2974
+                        : "Ambush!");
                 Fight(last.Battle);
                 return;
             }
