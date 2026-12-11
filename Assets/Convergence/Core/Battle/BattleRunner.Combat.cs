@@ -417,6 +417,10 @@ namespace Convergence.Core.Battle
         /// may apply the wielder's weapon's signature buff to the target, e.g. Flamebrand's Burn.</summary>
         private void TryWeaponPincerBuff(Unit attacker, Unit target)
         {
+            // GG-T2983: a meal's strike buff (Chili Pepper Cake's Burning) rides the hero's landed pincer blows
+            if (attacker.IsHero && attacker.Meal?.StrikeBuff != null && S.Rng.Chance(attacker.Meal.StrikeBuffChance)
+                && C.TryBuff(attacker.Meal.StrikeBuff) is BuffDef fed)
+                ApplyBuff(target, fed, fed.Duration);
             if (!attacker.IsHero || attacker.WeaponId == null) return;
             var weapon = C.TryItem(attacker.WeaponId);
             if (weapon?.PincerApplyBuff == null || !S.Rng.Chance(weapon.PincerApplyBuffChance)) return;

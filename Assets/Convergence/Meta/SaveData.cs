@@ -242,6 +242,13 @@ namespace Convergence.Meta
         /// <summary>GG-T2680 (§34.5.3): stages of Well Rested left, set by a night at a settlement Inn
         /// (<see cref="CampRestService.InnNight"/>) and counted down per stage fought (<see cref="CampRestService.AfterStage"/>).</summary>
         public int WellRested;
+        /// <summary>GG-T2983 (<see cref="Meals"/>): the meal the party eats at its next rest; the one it is fed on (null =
+        /// none) and for how many more battles; battles fought since it last ate (Malnourished at
+        /// <see cref="Meals.MalnourishedAfter"/>).</summary>
+        public string Meal = Meals.Default;
+        public string FedOn;
+        public int FedBattles;
+        public int Hungry;
         /// <summary>Hunts taken per region, keyed by region id (<see cref="LibraryBattles"/>).</summary>
         public Dictionary<string, int> HuntCounts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
         /// <summary>At camp, off the road (<see cref="TravelRules.OnTheRoad"/>). GG-T1790: a new game starts at camp.</summary>

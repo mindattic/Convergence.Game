@@ -80,6 +80,9 @@ namespace Convergence.Core.Content
         /// when the file is absent (test fixtures, tools), and then its checks are skipped. Nothing in the game reads it
         /// yet (GG-T1023).</summary>
         public SkillHexDef SkillHex;
+        /// <summary>GG-T2983: the meals a rest can serve (meals.json), by id and in file order.</summary>
+        public Dictionary<string, MealDef> Meals = new Dictionary<string, MealDef>(StringComparer.OrdinalIgnoreCase);
+        public List<MealDef> MealOrder = new List<MealDef>();
         /// <summary>GG-T2982: the names a quiet road space may go by, per terrain ("moor" → "Peaceful Moor", ...;
         /// roadspots.json, optional).</summary>
         public Dictionary<string, List<string>> RoadSpots = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);

@@ -119,6 +119,8 @@ namespace Convergence.Core.Battle
         /// set as the pincer forms, cleared once its attackers have struck.</summary>
         public float SupportCritBonus;
         public int RegenPerTurn;
+        /// <summary>GG-T2983: the meal the hero fights fed on (null = none); its strike buff rides each landed blow.</summary>
+        public Convergence.Core.Content.MealDef Meal;
         public Dictionary<DamageType, float> GearResist = new Dictionary<DamageType, float>();
         /// <summary>Armor set bonus tiers currently folded into GearStats/GearResist/PincerDamageBonus/RegenPerTurn
         /// (GG-T182) — kept so a piece breaking mid-battle can take back exactly the tiers it switches off.</summary>

@@ -81,6 +81,9 @@ namespace Convergence.Meta
         public int CampKitsEarned;
         /// <summary>GG-T2680 (§34.5.3): stages of Well Rested left after this one; -1 when the party fought it not Well Rested.</summary>
         public int WellRestedLeft = -1;
+        /// <summary>GG-T2983: this battle left the party Malnourished (it went <see cref="Meals.MalnourishedAfter"/> battles
+        /// without a meal).</summary>
+        public bool Malnourished;
         /// <summary>GG-T1790: HP the Medic Wagon patched up after this win (<see cref="MedicWagon"/>; GG-T2058: on the road or not).</summary>
         public int MedicHealed;
         // Guests (§25.11)

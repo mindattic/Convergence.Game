@@ -120,6 +120,14 @@ namespace Convergence.Core.Battle
                     u.GearResist[kv.Key] = cur * kv.Value;
                 }
             }
+            if (spec.Meal != null) // GG-T2983: what the hero ate at the last rest
+            {
+                u.Meal = spec.Meal;
+                u.RegenPerTurn += spec.Meal.RegenPerTurn;
+                if (spec.Meal.Resistances != null)
+                    foreach (var kv in spec.Meal.Resistances)
+                        u.GearResist[kv.Key] = (u.GearResist.TryGetValue(kv.Key, out var had) ? had : 1f) * kv.Value;
+            }
             var weapon = C.TryItem(spec.WeaponId);
             if (weapon != null)
             {

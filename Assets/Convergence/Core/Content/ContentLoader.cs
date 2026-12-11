@@ -91,6 +91,8 @@ namespace Convergence.Core.Content
             SkillHexContent.AssignPowerStats(db); // GG-T2968: each hex ability scales with its wedge's corner stat
             if (ReadOne<Dictionary<string, List<string>>>(readText, "roadspots") is Dictionary<string, List<string>> spots) // GG-T2982
                 foreach (var kv in spots) if (kv.Value != null && kv.Value.Count > 0) db.RoadSpots[kv.Key] = kv.Value;
+            foreach (var meal in ReadList<MealDef>(readText, "meals")) // GG-T2983
+                if (meal?.Id != null && !db.Meals.ContainsKey(meal.Id)) { db.Meals[meal.Id] = meal; db.MealOrder.Add(meal); }
             db.World = ReadOne<WorldDef>(readText, "world"); // GG-T1667: optional; null skips its checks
             Storylines.Load(db, readText); // GG-T2929: optional; empty skips its checks
             BattleLibrary.Load(db, readText); // GG-T1709

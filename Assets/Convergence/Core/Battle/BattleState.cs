@@ -46,6 +46,8 @@ namespace Convergence.Core.Battle
         /// <summary>GG-T2685 (BIBLE §34.7): the share of max HP the hero's true wounds leave (1 = unwounded). The meta layer
         /// sets it from <c>HeroSave.TrueWounds</c>; the battle's max HP is scaled by it (at least 1).</summary>
         public float MaxHpScale = 1f;
+        /// <summary>GG-T2983: the meal the hero is fed on (null = none): its resistances, regen and strike buff.</summary>
+        public MealDef Meal;
     }
 
     /// <summary>One equipped armor piece carried from the save into a battle (§24.2, GG-T89).</summary>

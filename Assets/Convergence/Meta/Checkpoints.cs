@@ -117,7 +117,7 @@ namespace Convergence.Meta
                 default:
                     return Result.Fail("Rest only at a camp or a settlement");
             }
-            HealAll(s);
+            HealAll(s, eat: at.Kind != EntryKind.Settlement); // an Inn serves its own meal (CampRestService.InnNight)
             string healed = null;
             if (at.Kind == EntryKind.Settlement)
             {
@@ -316,8 +316,11 @@ namespace Convergence.Meta
             Math.Min(Progression.Frontier(c, s, region) + 1, region.Entries.Count);
 
         /// <summary>Every hero on the roster to max HP (0 is full in the save).</summary>
-        private static void HealAll(SaveData s)
+        private static void HealAll(SaveData s, bool eat = true)
         {
+            // GG-T2983: a camp rest feeds the party its chosen meal when the Food allows
+            int cost = Convergence.Core.World.CampRest.MealCost(s.Party.Count);
+            if (eat && s.Food >= cost) { s.Food -= cost; Meals.Ate(s); }
             foreach (var h in s.Roster) if (h != null) h.Hp = 0;
             // GG-T2980: a rest at a camp or settlement brings every road's foes back to their starting odds
             foreach (var road in s.Roads.Values) road?.Quelled?.Clear();

@@ -147,6 +147,7 @@ namespace Convergence.App
                 }
             }
             if (inn != null && !inn.Open && !string.IsNullOrEmpty(inn.Hint)) Ui.Note(inn.Hint, banner).name = "locked-inn";
+            MealLine(c, s, banner); // GG-T2983
             // GG-T2771: while Well Rested the banner says so; a tap opens the glossary:well-rested card.
             bool wellRested = CampRestService.WellRestedMana(s) > 0;
             if (wellRested)
@@ -588,5 +589,43 @@ namespace Convergence.App
             var st = list[Mathf.Clamp(s.HighestClearedStage + 1, 0, list.Count - 1)];
             return st.Theme ?? "greenvalley";
         }
-    }
+    
+        /// <summary>GG-T2983: the banner's meal line: what the party will eat at its next rest (a tap picks another), what it
+        /// is fed on now, and Malnourished when it has gone too long without.</summary>
+        private void MealLine(ContentDb c, SaveData s, VisualElement banner)
+        {
+            if (c == null || s == null || c.MealOrder.Count == 0) return;
+            var fed = Meals.Fed(c, s);
+            var chosen = Meals.Chosen(c, s);
+            string text = Meals.Malnourished(s) ? $"Malnourished · next meal: {chosen?.Name}"
+                : fed != null ? $"Fed: {fed.Name} ({s.FedBattles} battle{(s.FedBattles == 1 ? "" : "s")}) · next: {chosen?.Name}"
+                : $"Next meal: {chosen?.Name}";
+            var line = new Button(() => MealSheet(c, s)) { text = text, name = "camp-meal" };
+            line.AddToClassList("btn");
+            if (Meals.Malnourished(s)) line.AddToClassList("warn");
+            banner.Add(line);
+            Ui.TapTip(line, new GlossaryEntry { Id = "meal", Term = "Meals", Text = $"The party eats its chosen meal at each rest with Food (an Inn feeds it free). A meal's edge lasts {Meals.FedBattles} battles; {Meals.MalnourishedAfter} battles without one leaves the party Malnourished (-2 to every stat). Tap to choose the next meal." }, true);
+        }
+
+        /// <summary>GG-T2983: picks the meal for the next rest.</summary>
+        private void MealSheet(ContentDb c, SaveData s)
+        {
+            var sheet = Ui.Sheet("camp-meal-sheet");
+            Ui.Para("Choose the next meal", sheet, "heading");
+            foreach (var m in c.MealOrder)
+            {
+                string id = m.Id;
+                bool picked = string.Equals(Meals.Chosen(c, s)?.Id, id, System.StringComparison.OrdinalIgnoreCase);
+                var row = Ui.MenuRow(m.Name, picked ? "Chosen" : m.Effect, () =>
+                {
+                    Meals.Choose(s, id);
+                    App.Persist();
+                    Ui.CloseSheet(sheet);
+                    App.Router.Replace(new HubScreen());
+                }, sheet);
+                row.name = "camp-meal-" + id;
+                Ui.TapTip(row, new GlossaryEntry { Id = "meal-" + id, Term = m.Name, Text = m.Effect + $". Eaten at the next rest; lasts {Meals.FedBattles} battles." }, true);
+            }
+        }
+}
 }

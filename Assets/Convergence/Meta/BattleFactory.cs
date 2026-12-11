@@ -36,6 +36,7 @@ namespace Convergence.Meta
             if (!HeroBoard.IsZero(boardStats)) spec.StatBonus = boardStats;
             if (s != null) spec.TrustTier = Bonds.HasTrust(s, h.ClassId) ? Bonds.TrustTier(s, h.ClassId) : 0;
             spec.MaxHpScale = TrueWoundRules.Scale(h); // GG-T2685 (§34.7): every max-HP reader (battle, Preview) sees the lowered max
+            Meals.Apply(c, s, spec); // GG-T2983: fed on the last rest's meal, or Malnourished
             return spec;
         }
 
@@ -173,6 +174,9 @@ namespace Convergence.Meta
             // GG-T2680 (§34.5.3): Well Rested was in this battle (Build); it lasts a number of stages fought, whatever the
             // outcome, counted here before a wipe's checkpoint can rest anywhere.
             if (s.WellRested > 0) rep.WellRestedLeft = CampRestService.AfterStage(s);
+            bool wasHungry = Meals.Malnourished(s);
+            Meals.AfterBattle(s); // GG-T2983
+            rep.Malnourished = Meals.Malnourished(s) && !wasHungry;
             // GG-T852: the top supporter, ties to the lower class id so it is deterministic.
             foreach (var kv in r.ComboSupporterPoints.OrderBy(kv => kv.Key, StringComparer.Ordinal))
                 if (kv.Value > rep.TopSupporterPoints) { rep.TopSupporter = kv.Key; rep.TopSupporterPoints = kv.Value; }

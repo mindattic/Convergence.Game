@@ -346,6 +346,13 @@ namespace Convergence.App
                     "Well Rested", report.WellRestedLeft > 0 ? "good" : "dim", "travel-well-rested");
                 Ui.TapTip(row.Q("travel-well-rested"), "well-rested", acts: false);
             }
+            if (report.Malnourished) // GG-T2983
+            {
+                var hungry = Ui.Para("The party is Malnourished: every stat is lower until it eats at a camp or an Inn.", w, "warn");
+                hungry.name = "travel-malnourished";
+                hungry.style.whiteSpace = WhiteSpace.Normal;
+                Ui.TapTip(hungry, new GlossaryEntry { Id = "malnourished", Term = "Malnourished", Text = $"{Meals.MalnourishedAfter} battles without a meal: every hero fights with -2 to each stat. Rest at a camp with Food, or at an Inn, to eat." });
+            }
             Ui.Para("Wounds carry to the next battle until you camp or reach a settlement.", w, "dim").style.whiteSpace = WhiteSpace.Normal;
         }
 

@@ -1,0 +1,71 @@
+[
+  {
+    "Id": "camp_stew",
+    "Name": "Camp Stew",
+    "Effect": "+1 Vitality",
+    "Stats": {
+      "Vitality": 1
+    }
+  },
+  {
+    "Id": "chili_pepper_cake",
+    "Name": "Chili Pepper Cake",
+    "Effect": "Blows may set foes Burning",
+    "StrikeBuff": "burning",
+    "StrikeBuffChance": 0.3
+  },
+  {
+    "Id": "bitterroot_broth",
+    "Name": "Bitterroot Broth",
+    "Effect": "Poison hurts half as much",
+    "Resistances": {
+      "Poison": 0.5
+    }
+  },
+  {
+    "Id": "oat_porridge",
+    "Name": "Warm Oat Porridge",
+    "Effect": "Ice hurts 40% less",
+    "Resistances": {
+      "Ice": 0.6
+    }
+  },
+  {
+    "Id": "honey_bread",
+    "Name": "Honey Bread",
+    "Effect": "Heal 2 HP each turn",
+    "RegenPerTurn": 2
+  },
+  {
+    "Id": "hunters_skewers",
+    "Name": "Hunter's Skewers",
+    "Effect": "+2 Strength",
+    "Stats": {
+      "Strength": 2
+    }
+  },
+  {
+    "Id": "sage_tea_cakes",
+    "Name": "Sage Tea Cakes",
+    "Effect": "+2 Intelligence, +1 Wisdom",
+    "Stats": {
+      "Intelligence": 2,
+      "Wisdom": 1
+    }
+  },
+  {
+    "Id": "viper_jerky",
+    "Name": "Viper Jerky",
+    "Effect": "Blows may Poison foes",
+    "StrikeBuff": "poisoned",
+    "StrikeBuffChance": 0.3
+  },
+  {
+    "Id": "ember_tea",
+    "Name": "Ember Tea",
+    "Effect": "Fire hurts 40% less",
+    "Resistances": {
+      "Fire": 0.6
+    }
+  }
+]
