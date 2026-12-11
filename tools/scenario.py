@@ -4,7 +4,7 @@ GG-T1802: show the owner a spot in the game without playing to it.
     python tools/scenario.py <preset|target> [--spec file.json] [--device iphone15pro|<device>|<shape>] [--replace] [--build] [--no-show]
 
 A preset is tools/scenarios/<name>.json; a target is first-boss, boss:N, boss:<class>, final-boss, stage:<id>,
-region:<theme>, screen:<id> or overworld. --spec runs a spec file instead. A spec's "open" (GG-T2129) opens a state on
+region:<theme>[:<entry>] (that region's list at the entry), screen:<id> or camp. --spec runs a spec file instead. A spec's "open" (GG-T2129) opens a state on
 the landed screen with no taps: "abilities:consumables", "abilities:spells/fire", "info", "scroll:<share>" or "rename:<text>" (a region entry shown
 with a long name, for marquee shots: GG-T2734) or "win:trust" (fill the wanderer's trust, then win: GG-T2758; "camp" taps a region list's Make camp row, landing on the camped hub: GG-T2747)
 (ScenarioLander.Openers). A spec's "requests" puts test-only requests into content (request-* presets). The player is launched detached on a throwaway
@@ -120,7 +120,9 @@ def read_summary(log, timeout=60):
 
 def describe(s):
     t = s["target"]
-    if t.get("screen"):
+    if t.get("region"):
+        what = f"region {t['region']} at {t.get('entry')}"
+    elif t.get("screen"):
         what = f"screen {t['screen']}"
     elif t.get("stage"):
         what = f"{t['kind']} {t['stage']}" + (f" wave {t['wave']}" if t.get("wave") else "")
@@ -135,7 +137,7 @@ def describe(s):
         f"gear:    {gear}",
         f"cleared: {s['cleared']} stages",
         f"caravan: {caravan}",
-        f"gold:    {s['gold']}   food: {s['food']}" + ("   on the road" if s.get("onTheRoad") else ""),
+        f"gold:    {s['gold']}   food: {s['food']}   camp kits: {s.get('campSupplies', 0)}" + ("   camped" if s.get("camped") else "   on the road"),
     ])
 
 

@@ -15,7 +15,7 @@ namespace Convergence.App.Dev
     /// and once it has actually landed (the Router.Changed wait <c>DemoMode.BeginRun</c> uses) the target opens: a battle
     /// on a synthetic stage that starts at the target wave (the automation <c>randombattle</c> technique), the real
     /// stage through <see cref="StageLauncher"/> with RealLaunch, a <see cref="Automation.StartScreens"/> screen, or the
-    /// Hub itself for Camp on the road (until an overworld map screen exists). GG-T2129: then <see cref="ScenarioDef.Open"/>
+    /// Hub itself for Camp, or (GG-T2635) a region's list scrolled to an entry. GG-T2129: then <see cref="ScenarioDef.Open"/>
     /// opens its state on that screen through <see cref="Openers"/>.
     /// </summary>
     public static class ScenarioLander
@@ -71,7 +71,8 @@ namespace Convergence.App.Dev
             {
                 if (shown is not HubScreen) return;
                 app.Router.Changed -= OnShown;
-                if (t.Kind == ScenarioKind.Screen && Automation.StartScreens.TryGet(t.Screen, out var screen)) app.Router.Push(screen);
+                if (t.Kind == ScenarioKind.Screen && t.Region != null) app.Router.Push(new RegionTravelScreen(t.Region, t.Entry)); // GG-T2635
+                else if (t.Kind == ScenarioKind.Screen && Automation.StartScreens.TryGet(t.Screen, out var screen)) app.Router.Push(screen);
                 else if (t.Kind == ScenarioKind.Battle && t.Drill) app.Router.Push(new BattleScreen(t.StageId));
                 else if (t.Kind == ScenarioKind.Battle && def.RealLaunch) StageLauncher.Launch(t.StageId, false);
                 else if (t.Kind == ScenarioKind.Battle) app.Router.Push(new BattleScreen(Synthesize(app.Content, app.Save, t, def.FullStage)));

@@ -81,7 +81,7 @@ namespace Convergence.App.Tests
         [Test]
         public void No_story_beat_is_left_pending_before_the_target()
         {
-            foreach (var target in new[] { "first-boss", "overworld", "final-boss" })
+            foreach (var target in new[] { "first-boss", "camp", "final-boss" })
             {
                 var r = ScenarioBuilder.Build(C, ScenarioDef.ForTarget(target));
                 Assert.That(r.Save.TestMode, Is.False, target);

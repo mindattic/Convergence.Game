@@ -1,6 +1,6 @@
 {
   "target": "camp",
   "gear": "none",
-  "onTheRoad": false,
+  "camped": true,
   "bag": { "eq_armor_chain": 1 }
 }

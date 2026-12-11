@@ -25,6 +25,8 @@ namespace Convergence.App.Dev
         public bool Drill;
         public string BossClass;
         public string Screen;
+        /// <summary>GG-T2635: a region list target's region and the entry key it opens scrolled to (Screen "region:&lt;theme&gt;").</summary>
+        public string Region, Entry;
     }
 
     /// <summary>What <see cref="ScenarioBuilder.Build"/> made: the save and how each gap was filled.</summary>
@@ -38,7 +40,7 @@ namespace Convergence.App.Dev
 
         public object Summary(ContentDb c) => new
         {
-            target = new { kind = Target.Kind.ToString(), stage = Target.StageId, stageIndex = Target.StageIndex, wave = Target.Wave, boss = Target.BossClass, screen = Target.Screen },
+            target = new { kind = Target.Kind.ToString(), stage = Target.StageId, stageIndex = Target.StageIndex, wave = Target.Wave, boss = Target.BossClass, screen = Target.Screen, region = Target.Region, entry = Target.Entry },
             level = Level,
             party = Save.Party.Select(id => new { hero = id, level = Progression.Level(Save.Hero(id)) }).ToList(),
             reserve = Save.Roster.Where(h => !Save.Party.Contains(h.ClassId)).Select(h => h.ClassId).ToList(),
@@ -51,7 +53,8 @@ namespace Convergence.App.Dev
             caravanOpen = CampUnlocks.CaravanOpen(Save),
             gold = Save.Gold,
             food = Save.Food,
-            onTheRoad = TravelRules.OnTheRoad(Save),
+            camped = Save.Camped,
+            campSupplies = CampKits.Count(Save),
             carriedMana = Save.CarriedMana,
         };
     }
@@ -107,7 +110,7 @@ namespace Convergence.App.Dev
         public static ScenarioTarget Resolve(ContentDb c, string target)
         {
             var stages = c.CampaignStages();
-            string t = string.IsNullOrWhiteSpace(target) ? "overworld" : target.Trim();
+            string t = string.IsNullOrWhiteSpace(target) ? "camp" : target.Trim();
             int colon = t.IndexOf(':');
             string head = (colon < 0 ? t : t.Substring(0, colon)).ToLowerInvariant();
             string arg = colon < 0 ? null : t.Substring(colon + 1).Trim();
@@ -157,9 +160,24 @@ namespace Convergence.App.Dev
                 }
                 case "region":
                 {
-                    var theme = c.Campaign.Themes.FirstOrDefault(x => string.Equals(x.Id, arg, StringComparison.OrdinalIgnoreCase) && x.Stages.Count > 0);
-                    if (theme == null) throw new ArgumentException($"no campaign region '{arg}'");
-                    return Camp(stages.FindIndex(x => x.Id == theme.Stages[0]));
+                    // GG-T2635: "region:<theme>[:<entry>]" - the region's list scrolled to the entry (a stage id or an entry
+                    // key, Kind:Id), every campaign stage before it cleared; no entry is the region's first stage.
+                    int sep = arg?.IndexOf(':') ?? -1;
+                    string rid = sep < 0 ? arg : arg.Substring(0, sep), entry = sep < 0 ? null : arg.Substring(sep + 1).Trim();
+                    var theme = c.Campaign.Themes.FirstOrDefault(x => string.Equals(x.Id, rid, StringComparison.OrdinalIgnoreCase) && x.Stages.Count > 0);
+                    if (theme == null) throw new ArgumentException($"no campaign region '{rid}'");
+                    int at = string.IsNullOrEmpty(entry) ? theme.Entries.FindIndex(e => e != null && e.Kind == EntryKind.Stage)
+                        : theme.Entries.FindIndex(e => e != null && (string.Equals(Progression.EntryKey(e), entry, StringComparison.OrdinalIgnoreCase)
+                            || string.Equals(e.Id, entry, StringComparison.OrdinalIgnoreCase)));
+                    if (at < 0) throw new ArgumentException(string.IsNullOrEmpty(entry) ? $"region '{theme.Id}' lists no stage" : $"region '{theme.Id}' has no entry '{entry}'");
+                    // The stage the entry stands at: itself, else the next stage entry after it, else the region's last.
+                    string stage = theme.Entries.Skip(at).FirstOrDefault(e => e != null && e.Kind == EntryKind.Stage)?.Id ?? theme.Stages.Last();
+                    var camp = Camp(stages.FindIndex(x => string.Equals(x.Id, stage, StringComparison.OrdinalIgnoreCase)));
+                    camp.Kind = ScenarioKind.Screen;
+                    camp.Region = theme.Id;
+                    camp.Entry = Progression.EntryKey(theme.Entries[at]);
+                    camp.Screen = "region:" + theme.Id;
+                    return camp;
                 }
                 case "screen":
                 {
@@ -168,7 +186,6 @@ namespace Convergence.App.Dev
                     camp.Screen = arg;
                     return camp;
                 }
-                case "overworld":
                 case "camp":
                     return Camp(CampUnlocks.StagesBeforeStation(c, CampUnlocks.Caravan));
                 default:
@@ -241,12 +258,13 @@ namespace Convergence.App.Dev
             FillCaravan(c, s, def.Caravan, cleared, stages.Count);
 
             if (def.Food is int food) s.Food = Math.Max(0, food);
-            if (def.OnTheRoad ?? true)
+            if (!(def.Camped ?? false))
             {
                 TravelRules.SetOut(s);
                 s.CarriedMana = Math.Max(0, def.CarriedOrbs ?? 0) * BattleConfig.ManaPointsPerOrb;
             }
             else TravelRules.MakeCamp(s);
+            if (def.CampSupplies is int kits) s.CampKitCount = Math.Max(0, Math.Min(CampKits.Cap, kits));
             if (!string.IsNullOrWhiteSpace(def.Onboarding))
             {
                 if (!Enum.TryParse(def.Onboarding.Trim(), true, out OnboardingStep step) || !Enum.IsDefined(typeof(OnboardingStep), step))

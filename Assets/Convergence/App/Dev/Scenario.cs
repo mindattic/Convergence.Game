@@ -14,7 +14,9 @@ namespace Convergence.App.Dev
     public sealed class ScenarioDef
     {
         /// <summary>"first-boss", "boss:N" (1-based), "boss:&lt;classId&gt;", "final-boss", "stage:&lt;id&gt;",
-        /// "region:&lt;theme&gt;", "screen:&lt;StartScreens id&gt;" or "overworld" (the default).</summary>
+        /// "region:&lt;theme&gt;" or "region:&lt;theme&gt;:&lt;entry&gt;" (GG-T2635: that region's list, scrolled to the entry, a stage id
+        /// or entry key, every stage before it cleared; the first stage by default), "screen:&lt;StartScreens id&gt;" (screen:region:&lt;theme&gt;
+        /// is the region list as the save stands) or "camp" (the default: the hub).</summary>
         public string Target;
         public string Name;
         /// <summary>Class ids for the party; the default is the starting trio plus the story recruits due by then.</summary>
@@ -25,7 +27,11 @@ namespace Convergence.App.Dev
         public JToken Caravan;
         public JToken Gold;
         public int? Food;
-        public bool? OnTheRoad;
+        /// <summary>GG-T2635: the party sits at camp (the caravan hub) instead of standing on the road (the default).</summary>
+        public bool? Camped;
+        /// <summary>GG-T2635: Camp Kits held (<see cref="Convergence.Meta.SaveData.CampKitCount"/>, capped by
+        /// <see cref="Convergence.Meta.CampKits.Cap"/>); left out, the save holds what its progress earned.</summary>
+        public int? CampSupplies;
         /// <summary>Whole orbs of mana carried on the road; each is <see cref="Convergence.Core.Battle.BattleConfig.ManaPointsPerOrb"/>
         /// points of <see cref="Convergence.Meta.SaveData.CarriedMana"/> (GG-T1927).</summary>
         public int? CarriedOrbs;
