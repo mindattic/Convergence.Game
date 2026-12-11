@@ -122,6 +122,10 @@ namespace Convergence.Meta
         /// with a hero below <see cref="CampRoutine.CampBelowFraction"/> of max HP, a Camp Kit and a campable dot underfoot
         /// makes camp there (<see cref="Checkpoints.MakeCampOnDot"/>) and sets out again. Stops on arrival, a blocked step,
         /// any fight not won, or <paramref name="maxSteps"/> steps, so it never stalls. A stage not on the road arrives at once.
+        /// GG-T2988: once per walk, a party whose true wounds reach <see cref="CampRoutine.WoundsBeforeSettlement"/> detours to
+        /// the nearest open settlement on the road (behind or ahead), rests there (<see cref="Checkpoints.Arrive"/> or
+        /// <see cref="Checkpoints.Rest"/>, unless <see cref="RegionRoad.Move"/> already arrived), runs
+        /// <see cref="CampRoutine.SettlementStep"/>, sets out and goes on to the stage; it never camps right before a settlement.
         /// The default fight is the headless bot (<see cref="BotRunner.Play"/> with a <see cref="HeroBot"/>, committed by
         /// <see cref="BattleFactory.Commit"/>).</summary>
         public static RoadWalk Walk(ContentDb c, SaveData s, string stageId, Func<RoadBattle, BattleReport> fight = null, int maxSteps = 200,
@@ -153,13 +157,47 @@ namespace Convergence.Meta
                 return BattleFactory.Commit(c, s, st);
             };
 
+            RoadMajor town = null;      // GG-T2988: the settlement this walk detours to, while it heads there
+            bool triedTown = false;     // once per walk, so a closed or useless settlement never loops
+            bool restedOnMove = false;  // RegionRoad.Move already arrived (and rested) at the settlement
             while (true)
             {
                 var road = RegionRoad.Build(c, s, rid);
                 var st = RegionRoad.State(s, rid);
                 string from = road.PositionIndex(st.At) == -2 ? "" : st.At ?? "";
-                int f = road.PositionIndex(from), t = road.PositionIndex(target.Key);
-                if (t < 0) { walk.Log.Add($"[Road] {target.Key} has no place on the road"); return walk; }
+                int f = road.PositionIndex(from);
+                // GG-T2988: true wounds stacked past CampRoutine.WoundsBeforeSettlement: the nearest open settlement (behind or
+                // ahead) becomes the goal; the party rests there, does its settlement errands, sets out and goes on to the stage.
+                if (!triedTown && CampRoutine.NeedsSettlement(s))
+                {
+                    triedTown = true;
+                    town = road.Majors
+                        .Where(m => m.Kind == RoadNodeKind.Settlement && road.PositionIndex(m.Key) >= 0
+                            && Progression.IsEntryOpen(c, s, region, Checkpoints.Anchor(region, m.Entry)))
+                        .OrderBy(m => Math.Abs(road.PositionIndex(m.Key) - f)).FirstOrDefault();
+                    if (town != null) walk.Log.Add($"[Road] wounds stacked: heading to {town.Key} to rest");
+                }
+                if (town != null && road.PositionIndex(town.Key) == f)
+                {
+                    int anchor = Checkpoints.Anchor(region, town.Entry);
+                    var rested = restedOnMove ? Result.Success("rested on arrival")
+                        : Progression.IsSeen(s, town.Entry) ? Checkpoints.Rest(c, s, rid, town.Entry) : Checkpoints.Arrive(c, s, rid, anchor);
+                    walk.Log.Add($"[Road] settlement {town.Key}: {(rested.Ok ? "rested" : rested.Message)}");
+                    if (rested.Ok)
+                        CampRoutine.SettlementStep(c, s, r => { if (r.Ok && !string.IsNullOrEmpty(r.Message)) walk.Log.Add($"[Road] {town.Key}: {r.Message}"); });
+                    TravelRules.SetOut(s);
+                    town = null;
+                    restedOnMove = false;
+                    // A rest relocks the entries past the settlement (Progression.Relock): aim at the stage still to be won.
+                    var nextStage = NextStage(c, s);
+                    var again = RegionRoad.Build(c, s, rid).Majors.FirstOrDefault(m => m.Kind == RoadNodeKind.Battle
+                        && string.Equals(m.Entry?.Id, nextStage ?? stageId, StringComparison.OrdinalIgnoreCase));
+                    if (again != null) target = again;
+                    continue;
+                }
+                string goal = town?.Key ?? target.Key;
+                int t = road.PositionIndex(goal);
+                if (t < 0) { walk.Log.Add($"[Road] {goal} has no place on the road"); return walk; }
                 if (f == t)
                 {
                     walk.Arrived = true;
@@ -170,7 +208,10 @@ namespace Convergence.Meta
                 int dir = t > f ? 1 : -1;
 
                 // Camp before stepping on, when the party needs it and the dot underfoot allows it.
-                if (dir > 0 && road.Dot(from) is RoadDot here && here.CanCamp && CampKits.Count(s) > 0 && CampRoutine.NeedsCamp(c, s))
+                // GG-T2988: never on the spot right before a settlement (the party walks on and rests there), nor on the way to one.
+                bool settlementNext = f + 1 < road.Positions().Count && road.Major(road.Positions()[f + 1])?.Kind == RoadNodeKind.Settlement;
+                if (dir > 0 && town == null && !settlementNext && road.Dot(from) is RoadDot here && here.CanCamp && CampKits.Count(s) > 0
+                    && CampRoutine.NeedsCamp(c, s))
                 {
                     var camped = Checkpoints.MakeCampOnDot(c, s, rid, here.Id);
                     walk.Log.Add($"[Road] camp at {here.Id}: {camped.Message}");
@@ -192,6 +233,8 @@ namespace Convergence.Meta
                 if (!moved.Ok) { walk.Log.Add($"[Road] {moved.Message ?? "the road is closed"} at {next}"); return walk; }
                 walk.Steps++;
                 if (!string.IsNullOrEmpty(moved.Message)) walk.Log.Add($"[Road] {next}: {moved.Message}");
+                if (town != null && string.Equals(next, town.Key, StringComparison.OrdinalIgnoreCase) && !string.IsNullOrEmpty(moved.Message))
+                    restedOnMove = true;
                 if (d == null) continue;
                 var pay = RoadStops.Reach(c, s, rid, d.Id);
                 if (pay != null && !pay.IsEmpty) walk.Log.Add($"[Road] {d.Id} {d.Kind}: +{pay.Gold} gold, {pay.Items.Count} item(s), +{pay.XpEach} XP each");
