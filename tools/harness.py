@@ -1164,10 +1164,11 @@ def _perf_settle(want, timeout=30):
     return st
 
 
-def _perf_worldmap(run, cx, scroll_seconds):
-    """GG-T2104: Profiler totals per step of a map visit (the camp, the first region's map scrolled, another region's
-    map, back to the camp) with the heavy textures resident at each; checked against PERF_BUDGET and the residency rule
-    (after a region swap only that region's tiles are resident; back at the camp none are)."""
+def _perf_region_list(run, cx, scroll_seconds):
+    """GG-T2952 (replaces GG-T2104's world-map visit): Profiler totals per step of a region-list visit (the region-list
+    preset's list scrolled up and down, another region's list, back to the camp) with the heavy textures resident at each;
+    checked against PERF_BUDGET, the peak texture memory and the rule that back at the camp no more is resident than on
+    the list."""
     steps = {}
 
     def snap(name):
@@ -1176,44 +1177,37 @@ def _perf_worldmap(run, cx, scroll_seconds):
                        "mono_heap_mb": p.get("mono_heap_mb"), "texture_residency": p.get("texture_residency")}
         return p
 
-    snap("camp")
-    call("goto", screen="worldmap:greenvalley")
-    _perf_settle(("worldmap",))
+    snap("region-list")
     call("perf", reset=1)
-    end = time.time() + scroll_seconds / 2
+    end = time.time() + scroll_seconds
     swipes = 0
     while time.time() < end:
-        a, b = (cx + 300, cx - 300) if swipes % 2 == 0 else (cx - 300, cx + 300)
-        call("drag", path=f"{a},1200;{(a + b) // 2},1150;{b},1100", step=0.25)
+        a, b = (1700, 900) if swipes % 2 == 0 else (900, 1700)
+        call("drag", path=f"{cx},{a};{cx},{(a + b) // 2};{cx},{b}", step=0.25)
         swipes += 1
-    scroll = snap("worldmap-greenvalley")
-    shot(run + "-worldmap")
-    call("goto", screen="worldmap:swamp")
-    _perf_settle(("worldmap",))
-    snap("worldmap-swamp")
-    call("back")
-    _perf_settle(("worldmap",))
-    call("back")
+    scroll = snap("region-list-scrolled")
+    shot(run + "-region-list")
+    call("goto", screen="region:swamp")
+    _perf_settle(("region",))
+    snap("region-list-swamp")
+    call("goto", screen="hub")
     _perf_settle(("hub",))
     snap("camp-after")
     res = lambda k: (steps[k].get("texture_residency") or {})
-    tiles_one_region = (res("worldmap-swamp").get("unloaded_last") or 0) > 0
     peak = max((v.get("texture_mb") or 0) for v in steps.values())
     verdict = _perf_verdict(scroll)
     verdict["texture_mb_peak"] = {"measured": peak, "budget": PERF_BUDGET["texture_mb"], "ok": peak <= PERF_BUDGET["texture_mb"]}
-    verdict["one_region_resident"] = {"measured": res("worldmap-swamp").get("unloaded_last"), "budget": "> 0 unloaded on region swap",
-                                      "ok": tiles_one_region}
     back = res("camp-after").get("heavy_resident_mb", 0)
-    verdict["camp_after_not_above_map"] = {"measured": back, "budget": res("worldmap-greenvalley").get("heavy_resident_mb"),
-                                           "ok": back <= (res("worldmap-greenvalley").get("heavy_resident_mb") or 0)}
-    return {"preset": "overworld", "swipes": swipes, "perf": scroll, "steps": steps, "verdict": verdict}
+    verdict["camp_after_not_above_list"] = {"measured": back, "budget": res("region-list-scrolled").get("heavy_resident_mb"),
+                                            "ok": back <= (res("region-list-scrolled").get("heavy_resident_mb") or 0)}
+    return {"preset": "region-list", "swipes": swipes, "perf": scroll, "steps": steps, "verdict": verdict}
 
 
 def perf(run="perf", device=devices.DEFAULT, battle_seconds=40, scroll_seconds=20, out=None):
-    """GG-T2101: one battle (first-boss, autoplay), one camp scroll and (GG-T2104) a world-map visit with a region swap
-    (the overworld scenario) at a device shape, each measured through the automation perf window,
+    """GG-T2101: one battle (first-boss, autoplay) and (GG-T2952) a region-list visit with a scroll and a region swap
+    (the region-list scenario) at a device shape, each measured through the automation perf window,
     checked against PERF_BUDGET and written as one JSON record (docs/perf/records/ by default)."""
-    record = {"ticket": "GG-T2101 / GG-T2104", "device": device, "device_px": list(devices.screen(device)[:2]),
+    record = {"ticket": "GG-T2101 / GG-T2952", "device": device, "device_px": list(devices.screen(device)[:2]),
               "when": time.strftime("%Y-%m-%dT%H:%M:%S"), "host": "Windows dev player (a desktop proxy, not the phone)",
               "budget": PERF_BUDGET, "flows": {}}
 
@@ -1231,26 +1225,11 @@ def perf(run="perf", device=devices.DEFAULT, battle_seconds=40, scroll_seconds=2
     record["flows"]["battle"] = {"preset": "first-boss", "perf": p, "verdict": _perf_verdict(p)}
     _stop_player()
 
-    st = _perf_launch(run + "-map", "overworld", device, ("hub",))
+    # GG-T2952: the region's list (in place of the world map and the camp scroll): scrolled, another region's list,
+    # then back to the camp, with the texture memory and TextureResidency's heavy-texture figures at each step.
+    _perf_launch(run + "-region-list", "region-list", device, ("region",))
     time.sleep(2.0)
-    call("perf", reset=1)
-    cx = 540
-    end = time.time() + scroll_seconds
-    swipes = 0
-    while time.time() < end:
-        a, b = (1700, 900) if swipes % 2 == 0 else (900, 1700)
-        call("drag", path=f"{cx},{a};{cx},{(a + b) // 2};{cx},{b}", step=0.25)
-        swipes += 1
-    p = call("perf")
-    shot(run + "-map")
-    record["flows"]["map"] = {"preset": "overworld", "screen": st.get("screen"), "swipes": swipes, "perf": p,
-                              "verdict": _perf_verdict(p),
-                              "note": "the camp list scroll"}
-
-    # GG-T2104: the world map at native resolution, then another region, then back to the camp: the texture memory and
-    # TextureResidency's heavy-texture figures at each step show one region of tiles resident at a time and the
-    # backdrops unloading on screen change.
-    record["flows"]["worldmap"] = _perf_worldmap(run, cx, scroll_seconds)
+    record["flows"]["region-list"] = _perf_region_list(run, 540, scroll_seconds)
     _stop_player()
 
     record["cold_start"] = {"measured": cold, "budget": PERF_BUDGET["cold_start_s"],

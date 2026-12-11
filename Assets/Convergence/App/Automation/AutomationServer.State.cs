@@ -301,6 +301,18 @@ namespace Convergence.App.Automation
                 ["slot"] = app.Save != null ? app.Slot : -1, // GG-T116: which of the profile's slots is loaded (0-based)
             };
             if (app.Save != null)
+            {
+                // GG-T2952: where the party stands on the lists: the region it travels, the entry it stands on
+                // (Checkpoints.StandingOn, -1 = the region's start), whether it sits at camp, and the Camp Kits it holds.
+                var standRegion = RegionScreen.NextRegion(app.Content, app.Save);
+                int standAt = Checkpoints.StandingOn(app.Content, app.Save, standRegion);
+                dump["region"] = standRegion?.Id;
+                dump["entry"] = standAt;
+                dump["entryId"] = standRegion != null && standAt >= 0 && standAt < standRegion.Entries.Count ? Progression.EntryKey(standRegion.Entries[standAt]) : null;
+                dump["camped"] = app.Save.Camped;
+                dump["camps"] = CampKits.Count(app.Save);
+            }
+            if (app.Save != null)
                 dump["save"] = new { app.Save.Gold, app.Save.HighestClearedStage, party = app.Save.Party, inventory = app.Save.Inventory, levels = app.Save.Roster.ToDictionary(h => h.ClassId, Progression.Level), xp = app.Save.Roster.ToDictionary(h => h.ClassId, h => h.TotalXp), hp = app.Save.Roster.ToDictionary(h => h.ClassId, h => h.Hp), crucible = new { app.Save.Crucible.Best, app.Save.Crucible.Runs, app.Save.Crucible.TotalWaves }, onTheRoad = TravelRules.OnTheRoad(app.Save), carriedMana = TravelRules.StartMana(app.Save),
                     // GG-T241: story arc checks (seen beats, the ending flag, Rested, the roster, mercenary contracts).
                     seen = app.Save.SeenDialogues, flags = app.Save.Flags, rested = app.Save.Rested.Points,

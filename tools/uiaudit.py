@@ -5,7 +5,7 @@ GG-T1837: capture every screen for the screen-by-screen UI audit (docs/research/
 
 Walks the StartScreens ids (Assets/Convergence/App/Automation/StartScreens.cs, plus the results screens and the kit's
 overlays: dialogue box, coach card, Inspect card, confirm and toast, each opened over its host, GG-T2150) with `goto`, then
-the scenario-only spots (battle, boss, overworld, camp on the road, skill hex, summon, caravan) with the in-session
+the scenario-only spots (battle, boss, region list, camp on the road, skill hex, summon, caravan) with the in-session
 `scenario` endpoint, one player at a time at the device's size and safe area, with its camera cutout and screen corners
 drawn over the UI (tools/scenario.py, GG-T2119), so the captures show what the hardware hides. Per screen it writes
 docs/design/ui-audit/captures/<device>/<screen>.png and an entry in that folder's facts.json: tap targets and text sizes
@@ -43,15 +43,15 @@ HOME_SPEC = {"target": "screen:hub", "allFeatures": True, "level": 20, "gold": 5
 SCENARIO_SCREENS = [
     ("battle", "camp-midgame"),
     ("battle-boss", "first-boss"),
-    ("overworld", "overworld"),
+    ("region-list", "region-list"),
     ("camp", "greenvalley-start"),
     ("skill-hex", "skill-hex"),
     ("summon", "summon"),
     ("caravan", "caravan"),
 ]
-# The state "screen" each scenario capture must land on: Camp is the Hub screen, and until an overworld map screen exists
-# the overworld preset lands there too.
-LANDS_ON = {"battle": "battle", "battle-boss": "battle", "overworld": "hub", "camp": "hub", "skill-hex": "talents",
+# The state "screen" each scenario capture must land on: Camp is the Hub screen; GG-T2952: the region-list preset lands
+# on the region's list (RegionTravelScreen, id "region") in place of the retired overworld capture.
+LANDS_ON = {"battle": "battle", "battle-boss": "battle", "region-list": "region", "camp": "hub", "skill-hex": "talents",
             "overlay-dialogue": "dialogue", "overlay-dialogue-vendor": "dialogue", "overlay-dialogue-beat": "dialogue",
             "overlay-coach": "blacksmith", "overlay-inspect": "status", "overlay-confirm": "hub", "overlay-toast": "hub"}
 # GG-T2150: the overlay goto targets and the element each must show in the shot (GG-T2231: a hero's, a vendor's and a
@@ -60,7 +60,7 @@ OVERLAYS = {"overlay-dialogue": "dlg-box", "overlay-dialogue-vendor": "dlg-box",
             "overlay-coach": "coach-card", "overlay-inspect": "inspect-card",
             "overlay-confirm": "confirm-veil", "overlay-toast": "toast"}
 # Screens that move or animate on their own get longer to settle; an overlay opens only after its host's fade.
-SLOW = {"battle", "battle-boss", "overworld", "camp", "splash", "summon", "levelup"} | set(OVERLAYS)
+SLOW = {"battle", "battle-boss", "region-list", "camp", "splash", "summon", "levelup"} | set(OVERLAYS)
 # Screens known to scroll past the viewport, shown as multi-page in --dry-run. Every screen is paged at capture time if its
 # scroll view overflows; this list only tells the dry run where to expect it.
 TALL = {"components", "settings", "codex"}

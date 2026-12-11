@@ -1,5 +1,5 @@
 {
-  "target": "screen:worldmap:greenvalley:tithe",
+  "target": "screen:region:greenvalley",
   "progress": 2,
   "quests": {
     "q_moor_slimes": "ready",
