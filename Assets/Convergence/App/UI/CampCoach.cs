@@ -249,7 +249,7 @@ namespace Convergence.App
                     });
                     steps.Add(new CoachStep
                     {
-                        Caption = "Make camp spends a Camp Kit: the party rests to full, and a wipe brings you back here.",
+                        Caption = "Make camp spends a Camp Kit: the party rests to full and eats.",
                         Element = () => road.BarSheetOpen ? InSheet("travel-bar-camp") : null, Info = true,
                     });
                 }
@@ -266,7 +266,7 @@ namespace Convergence.App
                     });
                     steps.Add(new CoachStep
                     {
-                        Caption = "Camp here spends a Camp Kit: the party rests to full, and a wipe brings you back here.",
+                        Caption = "Camp here spends a Camp Kit: the party rests to full and eats.",
                         Element = () => road.DotSheetOpen ? InSheet("travel-dot-camp") : null, Info = true,
                     });
                 }
@@ -276,7 +276,7 @@ namespace Convergence.App
             {
                 Id = RoadLesson, Kicker = "Journey", Title = "The road",
                 Text = "The road runs top to bottom. The dark bars are its battles and towns; the dots between them are spots to explore. Tap any of them to see what's there and travel to it." +
-                       (camp ? " You carry a Camp Kit: make camp where you stand to rest, and a wipe brings you back there." : ""),
+                       (camp ? " You carry a Camp Kit: make camp where you stand to rest and eat." : ""),
                 Image = "Tutorial/" + RoadLesson,
                 Steps = steps,
             };

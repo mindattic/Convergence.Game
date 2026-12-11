@@ -294,8 +294,8 @@ namespace Convergence.Meta
             }
             else
             {
-                foreach (var id in s.Party) { var h = s.Hero(id); if (h != null) h.Hp = 0; } // GG-T2617 (owner, §34.4.3): a wipe is the one loss that heals to full, back at the checkpoint; the lost progress is its cost
-                var wipeRegion = c.ThemeOf(battle.Stage.Id); // GG-T2744 (§34.4): a wipe falls back to the region's checkpoint, healed
+                // GG-T2981 (owner): a wipe costs only this fight: HP stays as the save held it when the fight began, nothing relocks
+                var wipeRegion = c.ThemeOf(battle.Stage.Id);
                 if (wipeRegion != null) Checkpoints.Wipe(c, s, wipeRegion.Id);
                 GrantHardWonXp(s, battle, r, rep);
             }

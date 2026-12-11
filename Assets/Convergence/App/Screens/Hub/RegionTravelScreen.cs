@@ -117,9 +117,6 @@ namespace Convergence.App
                 var leaving = i < model.Majors.Count - 1 ? (i < model.Chains.Count ? model.Chains[i] : null) : model.Trail;
                 if (leaving != null) DrawChain(model, leaving, st, atPos, scroll, byKey);
             }
-            // GG-T2960: the spot a wipe brings the party back to, marked with a waystone
-            string checkpoint = Checkpoints.RoadCheckpoint(C, S, region, model);
-            if (!string.IsNullOrEmpty(checkpoint) && byKey.TryGetValue(checkpoint, out var checkpointAt)) MarkCheckpoint(checkpointAt);
 
             VisualElement target = null;
             if (!string.IsNullOrEmpty(focusKey)) byKey.TryGetValue(focusKey, out target);
@@ -232,15 +229,6 @@ namespace Convergence.App
             if (!string.IsNullOrEmpty(e.Name)) return e.Name;
             if (m.Kind == RoadNodeKind.Battle) return C.TryStage(e.Id)?.Name ?? e.Id;
             return e.Id;
-        }
-
-        /// <summary>GG-T2960: badges the road's checkpoint (a dot or a bar) with a waystone.</summary>
-        private void MarkCheckpoint(VisualElement at)
-        {
-            var stone = RowIcon.SetIcon("map-waystone", "travel-space__badge");
-            stone.name = "travel-checkpoint";
-            at.Add(stone);
-            Ui.TapTip(stone, Term("Checkpoint", "Checkpoint: a wipe brings you back here, every hero healed to full."));
         }
 
         private VisualElement Bar(RoadMajor m, int index, int progress, int count, RoadSave st, VisualElement parent)

@@ -67,7 +67,7 @@ namespace Convergence.App
                 Ui.TapTip(line, Term("Settlement", "A town on the road. Reaching it rests the party to full and makes it this region's checkpoint; resting here again is free."));
             }
             if (here) Ui.TapTip(Line("Your party stands here.", sh, "gold"), Term("You are here", "Where your party stands on this road."));
-            if (m.Camp != null) Ui.TapTip(Line("A camp is made here.", sh), Term("Camp", "Your camp on this road: rest here for free, and a wipe brings you back here."));
+            if (m.Camp != null) Ui.TapTip(Line("A camp is made here.", sh), Term("Camp", "Your camp on this road: rest and eat here for free."));
 
             var foot = Ui.El("kit-footer", sh);
             if (!here && OneStep(road, region, key)) // GG-T2972: one space at a time
@@ -164,7 +164,7 @@ namespace Convergence.App
             make.name = "travel-bar-camp";
             Ui.Commit(make, () => $"Spend 1 Camp Kit (you have {kits})", always: true);
             Ui.SetEnabled(make, kits > 0);
-            Ui.TapTip(make, Term("Make camp", "Spend a Camp Kit to make camp here: the party rests to full and a wipe brings you back here."), true);
+            Ui.TapTip(make, Term("Make camp", "Spend a Camp Kit to make camp here: the party rests to full, eats, and is Well Rested."), true);
         }
 
         /// <summary>A battle's row info: level and waves (Replay once cleared), its drops and any open request.</summary>

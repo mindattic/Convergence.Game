@@ -279,26 +279,22 @@ namespace Convergence.Meta
             return at < -1 ? -1 : at;
         }
 
-        /// <summary>A party wipe in <paramref name="regionId"/>: back to the latest checkpoint, every hero fully healed, with
-        /// the same re-lock. Only that region moves back. GG-T2839: the road's checkpoint (<see cref="RoadSave.Checkpoint"/>)
-        /// when it is still on the road, else the region's checkpoint entry's spot (<see cref="RoadPosition"/>), else the
-        /// start; the party stands there. A spot that is the region's checkpoint entry's re-locks as before
-        /// (<see cref="CheckpointAnchor"/>); any other (a won set piece, a dot camp) at its <see cref="RoadAnchor"/>.</summary>
+        /// <summary>GG-T2981 (owner, GG-T2978: "everything is saved after a battle is won so you never lose any more progression
+        /// than what you had at the beginning of a fight"): a party wipe in <paramref name="regionId"/> costs only that fight.
+        /// Nothing is relocked and the party is not sent back to a camp; its HP stays what the save held when the fight began
+        /// (a fight writes HP only when it is won or left), and heroes down at the end still take their true wounds. A party
+        /// that fell on a stage's own space steps back one space, so the stage is fought again by walking onto it.</summary>
         public static void Wipe(ContentDb c, SaveData s, string regionId)
         {
             var region = Progression.Region(c, regionId);
             if (s == null || region == null) return;
-            HealAll(s);
-            TravelRules.MakeCamp(s);
             var road = RegionRoad.Build(c, s, region.Id);
             var st = RegionRoad.State(s, region.Id);
-            string legacy = s.RegionCheckpoint.TryGetValue(region.Id, out var key) ? RoadPosition(road, key) : null;
-            string pos = !string.IsNullOrEmpty(st.Checkpoint) && road.PositionIndex(st.Checkpoint) >= 0
-                ? road.Positions()[road.PositionIndex(st.Checkpoint)]
-                : legacy;
-            st.At = pos ?? "";
-            Progression.Relock(c, s, region.Id,
-                pos == null || (legacy != null && Same(pos, legacy)) ? CheckpointAnchor(c, s, region) : RoadAnchor(region, road, pos));
+            if (road.Major(st.At) is RoadMajor m && m.Kind == RoadNodeKind.Battle)
+            {
+                int i = road.PositionIndex(st.At);
+                st.At = i > 0 ? road.Positions()[i - 1] : "";
+            }
         }
 
         /// <summary>GG-T2677: how many of the region's entries a rest anchored at content index <paramref name="anchor"/>

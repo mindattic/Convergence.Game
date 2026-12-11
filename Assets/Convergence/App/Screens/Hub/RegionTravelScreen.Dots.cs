@@ -80,25 +80,9 @@ namespace Convergence.App
             return settled.home;
         }
 
-        /// <summary>GG-T2961: after a wipe, where the party woke (its camp, a settlement by name, or the road's start) and
-        /// that it is fully healed with the road past it to walk again.</summary>
-        private static string WokeLine(ContentDb c, SaveData s, string regionId)
-        {
-            string at = s == null ? null : RegionRoad.State(s, regionId).At;
-            if (string.IsNullOrEmpty(at))
-                return "The party fell and woke at the road's start, fully healed. The road ahead is yours to walk again.";
-            var road = RegionRoad.Build(c, s, regionId);
-            var major = road?.Majors.FirstOrDefault(m => m != null && string.Equals(m.Key, at, System.StringComparison.OrdinalIgnoreCase));
-            string where = "at camp";
-            if (major != null && major.Kind == RoadNodeKind.Settlement && major.Entry != null)
-            {
-                string name = !string.IsNullOrEmpty(major.Entry.Name) ? major.Entry.Name
-                    : c.Settlements.TryGetValue(major.Entry.Id ?? "", out var town) && !string.IsNullOrEmpty(town?.Name) ? town.Name
-                    : null;
-                where = name != null ? "in " + name : "in town";
-            }
-            return "The party fell and woke " + where + ", fully healed. The road past it is yours to walk again.";
-        }
+        /// <summary>GG-T2981: after a wipe, where the party stands: back where it was before the fight, nothing else lost.</summary>
+        private static string WokeLine(ContentDb c, SaveData s, string regionId) =>
+            "The party fell back to where it stood before the fight. Only that fight is lost: everything before it is kept.";
 
         private static string Items(ContentDb c, IEnumerable<ItemCount> items) =>
             string.Join(", ", items.Where(i => i?.Item != null).Select(i => $"{i.Count} {c.TryItem(i.Item)?.Name ?? i.Item}"));
@@ -281,7 +265,7 @@ namespace Convergence.App
                 string locks = relock <= 0 ? "" : relock == 1 ? " · 1 stop past it locks again" : $" · {relock} stops past it lock again";
                 Ui.Commit(camp, () => (free ? "Camp here again: free" : $"Spend 1 Camp Kit (you have {kits})") + locks, always: true);
                 Ui.SetEnabled(camp, free || kits > 0);
-                Ui.TapTip(camp, Term("Camp here", "Spend a Camp Kit to make camp on this spot: the party rests to full and a wipe brings you back here. Buying, crafting and forging stay at camp."), true);
+                Ui.TapTip(camp, Term("Camp here", "Spend a Camp Kit to make camp on this spot: the party rests to full and eats. Buying, crafting and forging stay at camp."), true);
             }
         }
 
