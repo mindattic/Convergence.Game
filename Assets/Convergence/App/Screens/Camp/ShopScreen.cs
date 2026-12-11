@@ -10,7 +10,8 @@ using UnityEngine.UIElements;
 
 namespace Convergence.App
 {
-    /// <summary>The Merchant's Buy or Sell list, opened from his vendor menu (<see cref="MerchantPage"/>, GG-T2223).</summary>
+    /// <summary>The Merchant's Buy or Sell list, opened from his vendor menu (<see cref="MerchantPage"/>, GG-T2223); GG-T2682: or a
+    /// settlement vendor's Buy list (<see cref="SettlementVendorPage"/>), its own shelf only.</summary>
     public sealed class ShopScreen : HubPage
     {
         /// <summary>The Bargain shelf's place in <see cref="buyCategory"/>: the first of Buy's sections (§3.1).</summary>
@@ -23,16 +24,20 @@ namespace Convergence.App
         private ScrollView cartScroll;
         private float keepScroll;
 
-        public ShopScreen(bool selling = false) { this.selling = selling; }
+        /// <summary>GG-T2682: the settlement vendor whose shelf this is, or null: the Merchant's.</summary>
+        private readonly SettlementVendorDef vendor;
 
-        public override string Id => selling ? "shop-sell" : "shop";
+        public ShopScreen(bool selling = false) { this.selling = selling; }
+        public ShopScreen(SettlementVendorDef vendor) { this.vendor = vendor; }
+
+        public override string Id => vendor != null ? "shop-settlement" : selling ? "shop-sell" : "shop";
         protected override string Title => selling ? "Sell" : "Buy";
 
         protected override void BuildBody(VisualElement body)
         {
             // GG-T538 (§25.0.10): the shelf grows with progress; a fresh Merchant shows the first stock tier only.
-            var items = selling ? Shop.Sellable(C, S) : Shop.Stock(C, S).Where(i => Features.Offers(i.Id)).ToList();
-            if (!selling)
+            var items = selling ? Shop.Sellable(C, S) : vendor != null ? SettlementShop.Stock(C, vendor) : Shop.Stock(C, S).Where(i => Features.Offers(i.Id)).ToList();
+            if (!selling && vendor == null)
             {
                 // GG-T1161 (§25.1): one category at a time (about 110 rows in one list was a wall); the first non-empty one
                 // opens. GG-T2223: the Bargain shelf is the first section, ahead of the stock.
@@ -55,7 +60,7 @@ namespace Convergence.App
             var sv = cartScroll;
             if (restore > 0f) sv.RegisterCallback<GeometryChangedEvent>(_ => { if (restore > 0f) { sv.scrollOffset = new Vector2(0f, restore); restore = 0f; } });
             var cart = selling ? sellCart : buyCart;
-            if (!selling && Shop.NextStock(C, S) is var next && next.tier > 0)
+            if (!selling && vendor == null && Shop.NextStock(C, S) is var next && next.tier > 0)
             {
                 // The next stock tier, signposted at the head of the list: "More stock after The Lantern Road III · +14 items".
                 string when = VendorTiers.OpensHint(C, next.tier);
@@ -110,7 +115,7 @@ namespace Convergence.App
             Ui.Heading(selling ? $"Receive: {Ui.Gold(total)}" : $"Pay: {Ui.Gold(total)}", fr, "grow " + (!selling && total > S.Gold ? "bad" : "gold"));
             var commit = RowIcon.IconButton(selling ? "Sell" : "Buy", RowKind.Confirm, () =>
             {
-                var r = selling ? Shop.Sell(C, S, cart) : Shop.Buy(C, S, cart);
+                var r = selling ? Shop.Sell(C, S, cart) : vendor != null ? SettlementShop.Buy(C, S, vendor, cart) : Shop.Buy(C, S, cart);
                 if (r.Ok) cart.Clear();
                 Done(r);
             }, "btn--primary", fr);

@@ -9,7 +9,7 @@ namespace Convergence.App
     /// <summary>GG-T2679 (§34.5): the camped hub grown for a settlement. Camped at a Settlement entry
     /// (<see cref="SettlementHere"/>) the hub keeps the caravan's cast and adds this section: the settlement's NPCs to talk
     /// to (<see cref="SettlementDef.Npcs"/>) and its quest givers' offers (<see cref="DialogueRunner.QuestOffer"/>). The
-    /// services host (<c>settlement-services</c>) is where the Inn and the settlement's own vendors go (later tasks).
+    /// services host (<c>settlement-services</c>) holds the Inn and the settlement's own vendors (GG-T2682, <see cref="SettlementVendorPage"/>).
     /// Break camp here returns to the road on the stop after the settlement (<see cref="NextStopAfter"/>).</summary>
     public sealed partial class HubScreen
     {
@@ -67,9 +67,22 @@ namespace Convergence.App
                     Text = "The story told when the party first reached this settlement. Tap to hear it again." }, acts: false);
             }
 
-            // The Inn and the settlement's own vendors fill this (later tasks).
+            // The Inn and the settlement's own vendors fill this. GG-T2682: each vendor sells wares found only here; the
+            // section (and they) are gone once the caravan leaves, what was bought stays in the bag.
             var services = Ui.El("col", w);
             services.name = "settlement-services";
+            foreach (var v in town.Vendors)
+            {
+                if (v == null || string.IsNullOrEmpty(v.Id)) continue;
+                var vendor = v;
+                string label = SettlementShop.Name(vendor);
+                int wares = SettlementShop.Stock(c, vendor).Count;
+                var row = Ui.MenuRow(label, wares == 1 ? "1 ware" : $"{wares} wares", () => App.Router.Push(new SettlementVendorPage(town, vendor)), services);
+                row.name = "settlement-vendor-" + vendor.Id;
+                row.AddToClassList("menu-row--compact");
+                Ui.TapTip(row.KindIcon(RowKind.Shop), new GlossaryEntry { Id = "settlement-vendor", Term = "Settlement vendor",
+                    Text = $"{label} trades only in {name}: what they sell is found nowhere else on the road. They stay here when the caravan moves on." }, acts: false);
+            }
         }
 
         /// <summary>GG-T2962: <paramref name="town"/>'s arrival crawl (<see cref="SettlementDef.Crawl"/>, resolved as a Crawl
