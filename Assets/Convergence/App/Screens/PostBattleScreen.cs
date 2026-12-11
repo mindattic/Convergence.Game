@@ -333,6 +333,12 @@ namespace Convergence.App
             if (max > 0) Tile(row, Art.UiIcon("stat-hp"), $"{Ui.Count(hp)}/{Ui.Count(max)}", "Party HP", hp < max ? "warn" : "good", "travel-hp");
             Tile(row, Art.UiIcon("stat-mana"), Ui.Count(report.CarriedMana), "Mana", report.CarriedMana > 0 ? null : "dim", "travel-orbs");
             if (report.MedicHealed > 0) Tile(row, Art.UiIcon("station-caravan"), $"+{report.MedicHealed} HP", "Medic Wagon", "good", "travel-medic");
+            if (report.WellRestedLeft >= 0) // GG-T2680: this stage spent one; what's left of a night at an Inn
+            {
+                Tile(row, Art.UiIcon("hub-inn"), report.WellRestedLeft > 0 ? $"{report.WellRestedLeft} left" : "Spent",
+                    "Well Rested", report.WellRestedLeft > 0 ? "good" : "dim", "travel-well-rested");
+                Ui.TapTip(row.Q("travel-well-rested"), "well-rested", acts: false);
+            }
             Ui.Para("Wounds carry to the next battle until you camp or reach a settlement.", w, "dim").style.whiteSpace = WhiteSpace.Normal;
         }
 
