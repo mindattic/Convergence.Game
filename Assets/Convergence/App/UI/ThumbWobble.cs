@@ -14,18 +14,17 @@ namespace Convergence.App
     /// of the visible side, well inside the margin, so no edge ever shows. Each thumb has its own random phase, so a grid
     /// doesn't sway in lockstep. One shared ticker drives every attached thumb (the hub and bestiary show 100+ at once):
     /// an element joins the list when it attaches to a panel and leaves when it detaches, and the ticker stops when the
-    /// list is empty. Reduce Motion: every thumb rests at exactly the owner's framing.
+    /// list is empty. Reduce Motion: every thumb rests at exactly the owner's framing. GG-T2991: the drift itself is
+    /// <see cref="Convergence.Core.Rules.HandheldSway"/>, a noise-driven damped oscillator (the postural-sway model),
+    /// not fixed sines: smooth, mean-reverting, bounded, never repeating, the same at any frame rate.
     /// </summary>
     public static class ThumbWobble
     {
         /// <summary>Largest drift on each axis, as a fraction of the visible (host) side; below <see cref="Ui.ThumbMargin"/>.</summary>
         public const float Amplitude = 0.035f;
-        /// <summary>Seconds per slow sway on each axis (two incommensurate sines each, so the path never visibly repeats).</summary>
-        public const float PeriodX = 7.3f, PeriodY = 9.7f;
-
         private sealed class State
         {
-            public float PhaseX, PhaseY;
+            public Convergence.Core.Rules.HandheldSway Sway;
             public bool On;
             public bool Listed;
         }
@@ -47,7 +46,7 @@ namespace Convergence.App
             if (art == null) return;
             if (!states.TryGetValue(art, out var st))
             {
-                st = new State { PhaseX = Random.value * Mathf.PI * 2f, PhaseY = Random.value * Mathf.PI * 2f };
+                st = new State { Sway = new Convergence.Core.Rules.HandheldSway(Random.Range(int.MinValue, int.MaxValue)) };
                 states.Add(art, st);
                 art.RegisterCallback<AttachToPanelEvent>(OnAttach);
                 art.RegisterCallback<DetachFromPanelEvent>(OnDetach);
@@ -95,16 +94,6 @@ namespace Convergence.App
             live.Remove(e);
         }
 
-        /// <summary>The drift of a thumb with these phases at <paramref name="t"/> seconds, in units of
-        /// <see cref="Amplitude"/> (each axis within [-1, 1]).</summary>
-        public static Vector2 Offset(float t, float phaseX, float phaseY)
-        {
-            const float tau = Mathf.PI * 2f;
-            float x = 0.65f * Mathf.Sin(t * tau / PeriodX + phaseX) + 0.35f * Mathf.Sin(t * tau / (PeriodX * 0.41f) + phaseY * 1.7f);
-            float y = 0.65f * Mathf.Sin(t * tau / PeriodY + phaseY) + 0.35f * Mathf.Sin(t * tau / (PeriodY * 0.37f) + phaseX * 1.3f);
-            return new Vector2(x, y);
-        }
-
         private static IEnumerator Tick()
         {
             while (live.Count > 0)
@@ -121,7 +110,7 @@ namespace Convergence.App
                 else
                 {
                     calmApplied = false;
-                    float t = Time.unscaledTime;
+                    float dt = Time.unscaledDeltaTime;
                     for (int i = live.Count - 1; i >= 0; i--)
                     {
                         var e = live[i];
@@ -135,8 +124,8 @@ namespace Convergence.App
                         // The visible box is the art's parent (the clip, inset 0 in the host).
                         var box = e.parent != null ? e.parent.layout : e.layout;
                         if (float.IsNaN(box.width) || box.width <= 0f) continue;
-                        var o = Offset(t, st.PhaseX, st.PhaseY);
-                        e.style.translate = new Translate(o.x * Amplitude * box.width, o.y * Amplitude * box.height);
+                        st.Sway.Advance(dt);
+                        e.style.translate = new Translate((float)st.Sway.X * Amplitude * box.width, (float)st.Sway.Y * Amplitude * box.height);
                     }
                 }
                 yield return null;
