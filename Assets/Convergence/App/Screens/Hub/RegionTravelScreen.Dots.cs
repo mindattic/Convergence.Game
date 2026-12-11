@@ -341,19 +341,26 @@ namespace Convergence.App
             string rid = region.Id;
             var st = RegionRoad.State(S, rid);
             var d = RegionRoad.Build(C, S, rid).Dot(id);
-            bool firstVisit = d != null && !st.Visited.Contains(d.Id);
             var moved = RegionRoad.Move(C, S, rid, id);
             if (!moved.Ok) { App.Toast(moved.Message ?? "The road is closed that way"); App.Audio.Sfx("ui.error"); return new Arrival { Failed = true }; }
             if (!string.IsNullOrEmpty(moved.Message)) notes.Add(moved.Message);
-            if (d == null) return new Arrival();
+            if (d == null)
+            {
+                // GG-T2980: passing a won stage's space may spring an ambush too
+                bool wiped = st.AfterWipe;
+                st.AfterWipe = false;
+                var ambush = RoadBattles.Encounter(C, S, rid, id, wiped);
+                if (ambush != null) ambush.AfterWipe = wiped;
+                return new Arrival { Battle = ambush };
+            }
             if (d.Prologue && !RegionRoad.ProloguePassed(S, d.Id)) return new Arrival { Prologue = d.Id }; // GG-T2886
             var pay = RoadStops.Reach(C, S, rid, d.Id);
             bool afterWipe = st.AfterWipe; // GG-T2846: kept on the save so a restart still remembers the wipe
             st.AfterWipe = false;
             RoadBattle battle = d.Kind == RoadDotKind.SetPiece
                 ? (st.Won.Contains(d.Id) ? null : RoadBattles.SetPiece(C, S, rid, d.Id))
-                : RoadBattles.Encounter(C, S, rid, d.Id, firstVisit, afterWipe);
-            if (battle != null) { battle.FirstVisit = firstVisit; battle.AfterWipe = afterWipe; }
+                : RoadBattles.Encounter(C, S, rid, d.Id, afterWipe);
+            if (battle != null) battle.AfterWipe = afterWipe;
             if (pay != null && (end || !(pay.Taken || pay.Regrowing)) && PayoutText(pay) is string note && note.Length > 0) notes.Add(note);
             return new Arrival
             {

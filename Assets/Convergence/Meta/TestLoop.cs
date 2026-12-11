@@ -188,7 +188,6 @@ namespace Convergence.Meta
 
                 // One arrival, as RegionTravelScreen.ArriveAt.
                 var d = road.Dot(next);
-                bool firstVisit = d != null && !st.Visited.Contains(d.Id);
                 var moved = RegionRoad.Move(c, s, rid, next);
                 if (!moved.Ok) { walk.Log.Add($"[Road] {moved.Message ?? "the road is closed"} at {next}"); return walk; }
                 walk.Steps++;
@@ -200,7 +199,7 @@ namespace Convergence.Meta
                 rightAfterWipe = false;
                 var battle = d.Kind == RoadDotKind.SetPiece
                     ? (st.Won.Contains(d.Id) ? null : RoadBattles.SetPiece(c, s, rid, d.Id))
-                    : RoadBattles.Encounter(c, s, rid, d.Id, firstVisit, afterWipe);
+                    : RoadBattles.Encounter(c, s, rid, d.Id, afterWipe);
                 if (battle == null) continue;
 
                 // The fight and its settlement, as RegionTravelScreen.After.

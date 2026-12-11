@@ -236,6 +236,9 @@ namespace Convergence.Meta
                     if (index + 1 < list.Count) rep.UnlockedStage = list[index + 1].Name;
                 }
                 rep.QuestProgress = Quests.RecordBattle(c, s, battle);
+                if (c.ThemeOf(battle.Stage.Id) is ThemeDef wonIn
+                    && wonIn.Entries.Find(e => e != null && e.Kind == EntryKind.Stage && e.Id == battle.Stage.Id) is EntryDef wonAt)
+                    RegionRoad.State(s, wonIn.Id).Quelled.Add(Progression.EntryKey(wonAt)); // GG-T2980: beaten here, rare until a rest
                 rep.CampKitsEarned = CampKits.AfterVictory(c, s, battle.Stage.Id, rep.FirstClear); // GG-T2616 (§34.3)
                 var milestone = Milestones.Pay(c, s, rep, battle.Stage.Id); // a theme's first full clear teaches (GG-T301)
                 ManaOrbs.AfterVictory(c, s, rep, battle.Stage.Id, milestone); // GG-T1811: milestone Shards, Halcyon find Dust

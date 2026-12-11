@@ -139,9 +139,11 @@ namespace Convergence.Meta
         /// <summary>Chance a non-set-piece dot can hold a random encounter: occasional, not on every step (owner sketch).</summary>
         public const double EncounterDotChance = 0.3;
 
-        /// <summary>Encounter odds on an encounter-capable dot: low on first visit, lower when walking back over it, and zero on
-        /// the dot right after a wipe (no ambush while recovering).</summary>
-        public const double FirstVisitEncounterChance = 0.25, RevisitEncounterChance = 0.08;
+        /// <summary>GG-T2980 (owner: "each time you pass through there is a chance of being ambushed, though it starts very low
+        /// since you just defeated them, and everything resets once you rest"): the odds on every pass of a wild space, of a
+        /// won stage's space, and of either where the party beat foes since its last rest (<see cref="RoadSave.Quelled"/>);
+        /// zero on the arrival right after a wipe.</summary>
+        public const double AmbushChance = 0.25, StageAmbushChance = 0.15, QuelledAmbushChance = 0.04;
 
         /// <summary>Most a dot bends from the road's centre is 1; the least, so a bend always reads as a turn.</summary>
         public const float MinBend = 0.35f;
@@ -651,18 +653,18 @@ namespace Convergence.Meta
         public static bool Revealed(int dotIndex, int partyIndex, bool visited) =>
             visited || (dotIndex >= partyIndex && dotIndex <= partyIndex + RevealAhead);
 
-        /// <summary>Odds a random encounter springs when the party steps onto <paramref name="dot"/>: zero unless the dot is
-        /// encounter-capable, zero on the dot right after a wipe, <see cref="FirstVisitEncounterChance"/> the first time,
-        /// <see cref="RevisitEncounterChance"/> after.</summary>
-        public static double EncounterChance(RoadDot dot, bool firstVisit, bool rightAfterWipe)
+        /// <summary>GG-T2980: odds an ambush springs when the party passes or stops on <paramref name="dot"/>: zero unless it
+        /// is a wild (encounter-capable) space, zero right after a wipe, <see cref="QuelledAmbushChance"/> where the party beat
+        /// foes since its last rest, else <see cref="AmbushChance"/>.</summary>
+        public static double EncounterChance(RoadDot dot, bool quelled, bool rightAfterWipe)
         {
             if (dot == null || !dot.EncounterCapable || dot.Kind == RoadDotKind.SetPiece || dot.Kind == RoadDotKind.Story || dot.Kind == RoadDotKind.Stage || rightAfterWipe) return 0;
-            return firstVisit ? FirstVisitEncounterChance : RevisitEncounterChance;
+            return quelled ? QuelledAmbushChance : AmbushChance;
         }
 
-        /// <summary>A roll in [0, 1) springs an encounter on <paramref name="dot"/> (see <see cref="EncounterChance"/>).</summary>
-        public static bool RollsEncounter(RoadDot dot, bool firstVisit, bool rightAfterWipe, double roll) =>
-            roll < EncounterChance(dot, firstVisit, rightAfterWipe);
+        /// <summary>GG-T2980: the same for a stage's space: only once it is won (an unwon stage is fought, not ambushed).</summary>
+        public static double StageEncounterChance(bool passed, bool quelled, bool rightAfterWipe) =>
+            !passed || rightAfterWipe ? 0 : quelled ? QuelledAmbushChance : StageAmbushChance;
 
         // GG-T2838: travel. A position id is a major's Key or a dot's Id; "" (or null) is the region's start.
 

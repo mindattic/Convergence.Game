@@ -24,7 +24,7 @@ namespace Convergence.Meta
         /// <summary>Where a retreat steps the party back to on the road ("" = the region's start).</summary>
         public string RetreatTo = "";
         /// <summary>GG-T2846: the arrival inputs that sprang it (saved with the fight so a reload rebuilds it).</summary>
-        public bool FirstVisit, AfterWipe;
+        public bool AfterWipe;
     }
 
     /// <summary>
@@ -89,9 +89,6 @@ namespace Convergence.Meta
         public static double EncounterRoll(string regionId, string dotId, int visit) =>
             RoadStops.Roll(regionId, dotId, "encounter@" + visit);
 
-        /// <summary>A random encounter springs on <paramref name="dot"/> at this arrival. Pure.</summary>
-        public static bool Springs(string regionId, RoadDot dot, int visit, bool firstVisit, bool rightAfterWipe) =>
-            dot != null && RegionRoad.RollsEncounter(dot, firstVisit, rightAfterWipe, EncounterRoll(regionId, dot.Id, visit));
 
         /// <summary>Picks a battle from <paramref name="library"/>: <paramref name="regionId"/>'s battles of
         /// <paramref name="kinds"/> (any region when it has none), tiers <paramref name="tierMin"/>..<paramref name="tierMax"/>
@@ -155,15 +152,23 @@ namespace Convergence.Meta
                 ? QuestCatalog.FieldsClass(stage, o.Id) : QuestCatalog.Fields(c, stage, o.Id));
         }
 
-        public static RoadBattle Encounter(ContentDb c, SaveData s, string regionId, string dotId, bool firstVisit, bool rightAfterWipe)
+        public static RoadBattle Encounter(ContentDb c, SaveData s, string regionId, string dotId, bool rightAfterWipe)
         {
             var region = Progression.Region(c, regionId);
-            if (s == null || region == null) return null;
+            if (s == null || region == null || string.IsNullOrEmpty(dotId)) return null;
             var road = RegionRoad.Build(c, s, region.Id);
-            var dot = road.Dot(dotId);
             var st = RegionRoad.State(s, region.Id);
             int visit = st.Steps;
-            if (!Springs(region.Id, dot, visit, firstVisit, rightAfterWipe)) return null;
+            // GG-T2980: a wild space or a won stage's space, rarer where the party beat foes since its last rest
+            var at = road.Dot(dotId);
+            var major = at == null ? road.Major(dotId) : null;
+            bool quelled = st.Quelled.Contains(dotId);
+            double chance = at != null ? RegionRoad.EncounterChance(at, quelled, rightAfterWipe)
+                : major != null && major.Kind == RoadNodeKind.Battle
+                    ? RegionRoad.StageEncounterChance(Progression.IsPassed(c, s, region, Checkpoints.Anchor(region, major.Entry)), quelled, rightAfterWipe)
+                    : 0;
+            if (!(EncounterRoll(region.Id, dotId, visit) < chance)) return null;
+            var dot = at ?? new RoadDot { Id = dotId, EncounterBias = RoadEncounterBias.Mixed };
 
             var diff = Difficulty.Evaluate(LibraryBattles.Input(c, s, BattleKind.Ambush, region.Id));
             string key = dot.Id + "@" + visit;
@@ -215,7 +220,7 @@ namespace Convergence.Meta
         public static void Begin(SaveData s, RoadBattle b)
         {
             if (s == null || b == null) return;
-            RegionRoad.State(s, b.RegionId).Fight = new RoadFightSave { DotId = b.DotId, SetPiece = b.SetPiece, FirstVisit = b.FirstVisit, AfterWipe = b.AfterWipe };
+            RegionRoad.State(s, b.RegionId).Fight = new RoadFightSave { DotId = b.DotId, SetPiece = b.SetPiece, AfterWipe = b.AfterWipe };
         }
 
         /// <summary>GG-T2846: the fight under way on <paramref name="regionId"/>'s road, rebuilt from the save (null, and the
@@ -224,9 +229,8 @@ namespace Convergence.Meta
         {
             if (s == null || regionId == null || !s.Roads.TryGetValue(regionId, out var st) || st?.Fight == null) return null;
             var f = st.Fight;
-            var b = f.SetPiece ? SetPiece(c, s, regionId, f.DotId) : Encounter(c, s, regionId, f.DotId, f.FirstVisit, f.AfterWipe);
+            var b = f.SetPiece ? SetPiece(c, s, regionId, f.DotId) : Encounter(c, s, regionId, f.DotId, f.AfterWipe);
             if (b == null) { st.Fight = null; return null; }
-            b.FirstVisit = f.FirstVisit;
             b.AfterWipe = f.AfterWipe;
             return b;
         }
@@ -251,6 +255,7 @@ namespace Convergence.Meta
                 paid.Add(new ItemCount { Item = m.Item, Count = m.Count });
             }
             if (b.SetPiece) Checkpoints.WinSetPiece(c, s, b.RegionId, b.DotId);
+            if (!string.IsNullOrEmpty(b.DotId)) RegionRoad.State(s, b.RegionId).Quelled.Add(b.DotId); // GG-T2980: beaten here, rare until a rest
             Unregister(c, b);
             return paid;
         }

@@ -24,8 +24,8 @@ namespace Convergence.Meta
     {
         public string DotId = "";
         public bool SetPiece;
-        /// <summary>The arrival that sprang it was the dot's first visit / right after a wipe (an encounter's inputs).</summary>
-        public bool FirstVisit, AfterWipe;
+        /// <summary>The arrival that sprang it was right after a wipe (an encounter's input).</summary>
+        public bool AfterWipe;
     }
 
     /// <summary>GG-T2817 (§34.4): the party's place on one region's road (<see cref="RegionRoad"/>), beside
@@ -59,6 +59,9 @@ namespace Convergence.Meta
         /// <summary>GG-T2885: prologue stops passed on this road (greenvalley's approach), by dot id ("Stage:prologue-vault",
         /// "Cutscene:prologue-learn-sunder"; <see cref="RegionRoad.PassPrologue"/>). Additive: save v41 kept.</summary>
         public HashSet<string> Prologue = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        /// <summary>GG-T2980 (owner): spaces (dot ids, stage keys) where the party beat foes since its last rest: an ambush
+        /// there is rare (<see cref="RegionRoad.QuelledAmbushChance"/>) until a rest at a camp or settlement clears them all.</summary>
+        public HashSet<string> Quelled = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
     }
 
     /// <summary>GG-T2621: one request's progress (<see cref="SaveData.Requests"/>).</summary>

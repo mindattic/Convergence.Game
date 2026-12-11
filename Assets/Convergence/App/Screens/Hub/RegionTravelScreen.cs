@@ -375,10 +375,12 @@ namespace Convergence.App
 
             var icon = Ui.El("travel-space__icon", row);
             icon.name = "travel-space-icon";
-            var tex = revealed && !string.IsNullOrEmpty(d.Terrain) ? Art.UiIcon("terrain-" + d.Terrain) : null;
+            // owner: every button leads with an icon of its land (grassland, forest, rocks, a ruin...), unexplored ones too
+            var tex = (string.IsNullOrEmpty(d.Terrain) ? null : Art.UiIcon("terrain-" + d.Terrain))
+                ?? Art.UiIcon("place-" + (RoadPlaces.Of(Region, null) ?? "field"));
             if (tex != null) icon.style.backgroundImage = new StyleBackground(tex);
-            Ui.TapTip(icon, revealed && !string.IsNullOrEmpty(d.Terrain)
-                ? Term(Pretty(d.Terrain), $"The road runs through {Pretty(d.Terrain).ToLowerInvariant()} here.")
+            Ui.TapTip(icon, !string.IsNullOrEmpty(d.Terrain)
+                ? Term(Pretty(d.Terrain), $"The road runs through {Pretty(d.Terrain).ToLowerInvariant()} here." + (revealed ? "" : " What waits there you can't make out yet."))
                 : Term("Unexplored", "A space you haven't seen yet. Walk closer to make it out."));
             var title = new MarqueeLabel(revealed ? SpaceName(d) : "Unexplored") { name = "label" };
             title.AddToClassList("travel-space__title");
