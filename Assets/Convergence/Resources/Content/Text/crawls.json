@@ -470,6 +470,148 @@
         ]
       }
     },
+    "crawl:story/cdos-demo/ch1-moors": {
+      "key": "crawl:story/cdos-demo/ch1-moors",
+      "id": "crawl-story-cdos-demo-ch1-moors",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0db306cd561e0037fa7d2233ee982518b290ea6df21c30fbe3acbd2b14904b07",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "title": "Lambing Fair: the Tithe Moors",
+        "paragraphs": [
+          "Lambing Fair. The Tithe Moors.",
+          "A House Tallow marching song: \"We hold the gate for the High Seat's man, and the High Seat's man holds the Choir's hand. When the Red Seal comes for a second share, ask the sergeant whose gate is there.\"",
+          "The inquisitor read the Edict at the hold gate at noon. The Red Seal came for the doubled tithe at dusk, and the hold's militia would not open. Sergeant Bram Tallow had until dark to decide which side of the gate he stood on."
+        ]
+      }
+    },
+    "crawl:story/cdos-demo/ch2-reddenwood": {
+      "key": "crawl:story/cdos-demo/ch2-reddenwood",
+      "id": "crawl-story-cdos-demo-ch2-reddenwood",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d8856061fa131b2b0ebc122c8bdfe242a2f996ff9e23bba2ee1492c6455677ad",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "title": "Reaping: the Reddenwood",
+        "paragraphs": [
+          "Reaping. The Reddenwood.",
+          "From a letter to the Lettered House at Harrowmere, never delivered: \"The charcoal-burners hold their fair as if nothing has changed. The inquisitor came in with the caravan and asked, very politely, for every rubbing with the old script on it. He pays well. Then he burns them in the square.\"",
+          "\"I have forty rubbings of the Road Builders' milestones sewn into my coat. If this reaches you, I have not sold them. Wenna.\""
+        ]
+      }
+    },
+    "crawl:story/cdos-demo/ch3-lanternroad": {
+      "key": "crawl:story/cdos-demo/ch3-lanternroad",
+      "id": "crawl-story-cdos-demo-ch3-lanternroad",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:43f29790b11aaa501ac892368b659838a8b082316ebde97cdeb1d87613b8a001",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "title": "First Snow: the Lantern Road",
+        "paragraphs": [
+          "First snow on the passes. The Lantern Road.",
+          "From a caravan trader's letter home: \"We are stuck at Sevenfold Gate. The Choir wants its soldiers through the pass without paying the toll. Half the Lantern Council says take the Choir's silver and wave them on. The other half says the road was never the Choir's to cross for nothing.\"",
+          "\"The Third Lantern's school voted to close the gate, and a student of theirs, Daisuke, carried the vote up the stair in the snow. The old mask is walking the peak again. Nobody here thinks that is chance. I am buying pickles while they are cheap.\""
+        ]
+      }
+    },
+    "crawl:story/cdos-demo/ch4-arkgrave": {
+      "key": "crawl:story/cdos-demo/ch4-arkgrave",
+      "id": "crawl-story-cdos-demo-ch4-arkgrave",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fd04619166f4dcd97b4277b09cdbc848c41b01601f75233dcac513ee8496e7e0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "title": "The Solstice Moot: the Arkgrave",
+        "paragraphs": [
+          "The solstice moot. The Arkgrave.",
+          "As the kin-circles tell it by the water: \"A girl in a torn white robe came down the reed path on the shortest day and asked for the guest law. The inquisitor came the next morning and asked for her back.\"",
+          "\"The circles argued on the deck of a grounded Ark until the tide turned, and voted to keep her. A vote is not a wall. The Choir's people came into the reeds that night, and Marra Wray took the girl deeper, where the hulls are thick and the camps are cold.\""
+        ]
+      }
+    },
+    "crawl:story/cdos-demo/ch5-emberreach": {
+      "key": "crawl:story/cdos-demo/ch5-emberreach",
+      "id": "crawl-story-cdos-demo-ch5-emberreach",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8bcdf5598f00c597e8a49cb124922910fa5fa57ce32f56b8126e270fdfa1b8d7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "title": "Hearthnight: the Ember Reach",
+        "paragraphs": [
+          "Hearthnight. The Ember Reach.",
+          "A tract nailed up in Cinderhall: \"The Choir doubles its tithe to hold up a stone that wants to fall. Let it fall. March west, put out the Choir's lamps, and let the sky come home.\"",
+          "On Hearthnight, when the Ember name their dead, Cinderhall asks the Flame-Throne whether to march west against the Choir, and the throne answers by trial. Ysolt Cinderborn has entered the pit to win it and say no. The beast in the pit has not lost in nine years."
+        ]
+      }
+    },
+    "crawl:story/cdos-demo/ch6-halcyon": {
+      "key": "crawl:story/cdos-demo/ch6-halcyon",
+      "id": "crawl-story-cdos-demo-ch6-halcyon",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4ea1d91231519c9025642b19e21e75cca7072c9ca3600d8df41c981e4aeb8d65",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "title": "Stoneset: Halcyon",
+        "paragraphs": [
+          "Stoneset, the last night of the year. Halcyon.",
+          "The Choir's chronicle, its last entry of the year: \"The Edict read in the Spire Market at the eighth bell. The Bulwark closed the old taps as ordered. Some disorder in the lower streets. Rain.\"",
+          "The disorder was the whole Underspire. The Edict's last copy was meant for the fire. Pip Redline, a courier, stole it to show every gang the Hierarch's seal on it. Tonight, while the Stone is down, the city chooses."
+        ]
+      }
+    },
+    "crawl:story/cdos-demo/cold-open": {
+      "key": "crawl:story/cdos-demo/cold-open",
+      "id": "crawl-story-cdos-demo-cold-open",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3b4fb62b453693ce7cbda9ba09ebec1c858519367b99c8321baed659169b1945",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "title": "The Last Year",
+        "paragraphs": [
+          "This is the last year before the waking.",
+          "The Somnolith hangs lower over the east than anyone's grandmother remembers. The Choir says the people have grown mean with their tithe, and that a thin tithe lets the Stone fall.",
+          "So the Choir doubles it. An inquisitor carries the sealed Edict of the Fuller Tithe east with the spring caravan, to read it aloud in every land on the Long Road. This is what each land did when it arrived."
+        ]
+      }
+    },
+    "crawl:story/cdos-demo/last-card": {
+      "key": "crawl:story/cdos-demo/last-card",
+      "id": "crawl-story-cdos-demo-last-card",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f2b85c0e8ff9fdc584700078d6b0352ac7d1d0bc9fa5153f6ea0a4ce674673c2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "title": "Stoneset",
+        "paragraphs": [
+          "Far to the west, on the moors, something old opened its eyes."
+        ]
+      }
+    },
     "crawl:story/cdos/pioneer": {
       "key": "crawl:story/cdos/pioneer",
       "id": "crawl-story-cdos-pioneer",
