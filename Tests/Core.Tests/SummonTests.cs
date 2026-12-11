@@ -205,8 +205,8 @@ namespace Convergence.Tests
         public void A_first_clear_pays_one_and_a_chapter_stage_five_more()
         {
             var s = WithDiamonds("T2", 0);
-            var chapter = Real.Campaign.Chapters.First(ch => ch?.Stage != null).Stage;
-            var plain = Real.CampaignStages().Select(x => x.Id).First(id => Real.Campaign.Chapters.All(ch => ch?.Stage != id));
+            var chapter = Storylines.ChapterCrawls(Real).First().Stage;
+            var plain = Real.CampaignStages().Select(x => x.Id).First(id => !Storylines.EndsChapter(Real, id));
             Assert.That(SummonTickets.AfterFirstClear(Real, s, plain), Is.EqualTo(SummonTickets.PerFirstClear));
             Assert.That(SummonTickets.AfterFirstClear(Real, s, chapter), Is.EqualTo(SummonTickets.PerFirstClear + SummonTickets.PerChapter));
             Assert.That(s.Summon.Tickets, Is.EqualTo(2 * SummonTickets.PerFirstClear + SummonTickets.PerChapter));

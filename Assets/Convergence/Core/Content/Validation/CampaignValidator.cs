@@ -48,6 +48,15 @@ namespace Convergence.Core.Content
                             break;
                         case EntryKind.Crawl:
                             if (!CrawlResolves(db, e.Id)) p.Add($"{w}: unknown crawl (a chapter id, or region/<themeId> of a theme with HasCrawl)");
+                            else if (db.FullGame != null && !e.Id.StartsWith("region/", StringComparison.OrdinalIgnoreCase))
+                            {
+                                // GG-T2932: a chapter crawl entry is the road's replay point for the crawl the full game plays
+                                // after its stage, so it sits right after that stage.
+                                string after = Storylines.ChapterCrawlStage(db, e.Id);
+                                var prev = i > 0 ? t.Entries[i - 1] : null;
+                                if (after == null || prev == null || prev.Kind != EntryKind.Stage || !string.Equals(prev.Id, after, StringComparison.OrdinalIgnoreCase))
+                                    p.Add($"{w}: a chapter crawl entry sits right after the stage that plays it ('{after}')");
+                            }
                             break;
                         case EntryKind.Settlement: // GG-T2678: SettlementValidator checks the id and the region
                             break;
@@ -72,14 +81,13 @@ namespace Convergence.Core.Content
         }
 
         /// <summary>GG-T231: a campaign crawl (Opening/Ending) is optional, but one that exists needs text and a known
-        /// backdrop theme. Neither names a Stage: the full game storyline says when each plays (GG-T2933, GG-T2934).</summary>
+        /// backdrop theme. The full game storyline says when each plays (GG-T2933, GG-T2934).</summary>
         private static void ValidateCrawl(ContentDb db, CrawlDef crawl, string w, List<string> p)
         {
             if (crawl == null) return;
             if (string.IsNullOrWhiteSpace(crawl.Title)) p.Add($"{w}: needs a Title");
             if (string.IsNullOrWhiteSpace(crawl.Crawl)) p.Add($"{w}: needs Crawl text");
             if (crawl.Backdrop != null && !db.Campaign.Themes.Exists(t => string.Equals(t.Id, crawl.Backdrop, StringComparison.OrdinalIgnoreCase))) p.Add($"{w}: unknown backdrop theme '{crawl.Backdrop}'");
-            if (crawl.Stage != null) p.Add($"{w}: only a chapter names a Stage");
         }
 
         /// <summary>GG-T1363: the Opening is paged (at least one page, each with a known backdrop theme and words under
@@ -104,17 +112,16 @@ namespace Convergence.Core.Content
                 if (ch?.Pages.Count > 0) p.Add($"campaign chapter '{ch.Id}': only the Opening has Pages");
         }
 
-        /// <summary>GG-T386, GG-T1480: the chapter crawls. Each has an id, a title, text and a known backdrop, and follows a
-        /// campaign stage that closes a region (its theme's last stage, STORY_OUTLINE.md §2), in campaign order, one chapter
-        /// to a stage. A chapter on the Ending's stage waits for the next arrival at Camp after the credits.</summary>
+        /// <summary>GG-T386, GG-T1480, GG-T2932: the chapter crawls. Each has an id, a title, text and a known backdrop. When
+        /// the full game storyline is loaded, each is the card of exactly one of its chapters and so plays after the previous
+        /// chapter's exit stage (<see cref="Storylines.ChapterCrawls"/>): the last stage of a region (STORY_OUTLINE.md §2),
+        /// in campaign order, one chapter to a stage.</summary>
         private static void ValidateChapters(ContentDb db, List<string> p)
         {
             var stages = db.CampaignStages();
             var index = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
             for (int i = 0; i < stages.Count; i++) index[stages[i].Id] = i;
             var ids = new HashSet<string>(StringComparer.Ordinal);
-            var byStage = new Dictionary<int, string>();
-            int last = -1;
             foreach (var ch in db.Campaign.Chapters)
             {
                 string w = $"campaign chapter '{ch?.Id}'";
@@ -126,11 +133,22 @@ namespace Convergence.Core.Content
                 if (string.IsNullOrWhiteSpace(ch.Crawl)) p.Add($"{w}: needs Crawl text");
                 if (ch.Backdrop != null && !db.Campaign.Themes.Exists(t => string.Equals(t.Id, ch.Backdrop, StringComparison.OrdinalIgnoreCase)))
                     p.Add($"{w}: unknown backdrop theme '{ch.Backdrop}'");
-                if (ch.Stage == null || !index.TryGetValue(ch.Stage, out int i)) { p.Add($"{w}: needs a campaign Stage, has '{ch.Stage}'"); continue; }
-                var region = db.ThemeOf(ch.Stage);
-                if (region == null || !string.Equals(region.Stages[region.Stages.Count - 1], ch.Stage, StringComparison.OrdinalIgnoreCase))
-                    p.Add($"{w}: follows '{ch.Stage}', which is not the last stage of its region");
-                if (byStage.TryGetValue(i, out var other)) p.Add($"{w}: '{ch.Stage}' already has chapter '{other}'");
+            }
+            if (db.FullGame == null) return; // a content fixture: no storyline places the chapters
+            var crawls = Storylines.ChapterCrawls(db);
+            foreach (var ch in db.Campaign.Chapters)
+                if (ch != null && crawls.FindAll(x => ReferenceEquals(x.Crawl, ch)).Count != 1)
+                    p.Add($"campaign chapter '{ch.Id}': must be the card of exactly one full game chapter after the first");
+            var byStage = new Dictionary<int, string>();
+            int last = -1;
+            foreach (var (ch, stage) in crawls)
+            {
+                string w = $"campaign chapter '{ch.Id}'";
+                if (!index.TryGetValue(stage, out int i)) { p.Add($"{w}: follows '{stage}', which is not a campaign stage"); continue; }
+                var region = db.ThemeOf(stage);
+                if (region == null || !string.Equals(region.Stages[region.Stages.Count - 1], stage, StringComparison.OrdinalIgnoreCase))
+                    p.Add($"{w}: follows '{stage}', which is not the last stage of its region");
+                if (byStage.TryGetValue(i, out var other)) p.Add($"{w}: '{stage}' already has chapter '{other}'");
                 else byStage[i] = ch.Id;
                 if (i <= last) p.Add($"{w}: out of campaign order");
                 last = Math.Max(last, i);

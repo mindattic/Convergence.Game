@@ -16,7 +16,7 @@ namespace Convergence.Tests
             db.Stages["s1"] = new StageDef { Id = "s1", Name = "S1" };
             for (int i = 0; i < waves; i++) db.Stages["s1"].Waves.Add(new WaveDef());
             db.Campaign.Themes.Add(new ThemeDef { Id = "t1", Name = "T1", HasCrawl = true });
-            db.Campaign.Chapters.Add(new CrawlDef { Id = "ch01", Title = "C", Stage = "s1" });
+            db.Campaign.Chapters.Add(new CrawlDef { Id = "ch01", Title = "C" });
             return db;
         }
 

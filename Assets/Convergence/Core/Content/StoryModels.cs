@@ -6,8 +6,8 @@ namespace Convergence.Core.Content
     /// A story crawl (§27): campaign.json's <c>Opening</c> (GG-T1363: played once at the start of a new campaign, in
     /// <see cref="Pages"/>), its <c>Ending</c> (played after the first victory over the full game storyline's last exit
     /// stage, <c>Story.EndingStage</c>, then the rolling credits, then the Title) and its <c>Chapters</c> (GG-T386,
-    /// GG-T1480: region-aligned, each played once after the first victory over <see cref="Stage"/>, the last stage of a
-    /// region). The words are Prose's.
+    /// GG-T1480, GG-T2932: each the card of a full game storyline chapter, played once after the first victory over the
+    /// previous chapter's exit stage, the last stage of a region; <c>Storylines.ChapterCrawls</c>). The words are Prose's.
     /// </summary>
     public sealed class CrawlDef
     {
@@ -18,10 +18,6 @@ namespace Convergence.Core.Content
         public string Crawl;
         /// <summary>Theme id whose art sits behind the text.</summary>
         public string Backdrop;
-        /// <summary>Chapters only: the campaign stage whose first victory plays it. The Opening and Ending name none (the
-        /// full game storyline places them, GG-T2933, GG-T2934).</summary>
-        public string Stage;
-
         /// <summary>The Opening only (GG-T1363): its pages in order, each with its own backdrop; page n's words are the Prose
         /// key <c>crawl:opening/&lt;n&gt;</c> (<see cref="OpeningKey"/>, 1-based). The Opening's <see cref="Crawl"/> is the
         /// pages' text joined, for a screen that scrolls rather than pages.</summary>

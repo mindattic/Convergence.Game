@@ -46,7 +46,7 @@ namespace Convergence.Tests
             Assert.That(bloom.Backgrounds, Is.EqualTo("bloom"));
             Assert.That(bloom.MilestoneReward, Is.EqualTo("chest_gilded"));
             Assert.That(bloom.Stages, Is.EqualTo(RegionStages), "ten stages, the red seal's warden (bloom-03) after bloom-07");
-            Assert.That(db.Campaign.Chapters.Single(c => c.Id == "ch01").Stage, Is.EqualTo("bloom-10"), "the chapter crawl follows the region's last stage");
+            Assert.That(Storylines.ChapterCrawlStage(db, "ch01"), Is.EqualTo("bloom-10"), "the chapter crawl follows the region's last stage");
 
             foreach (var id in RegionStages)
             {

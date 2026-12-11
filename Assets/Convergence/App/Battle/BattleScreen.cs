@@ -46,7 +46,7 @@ namespace Convergence.App
             if (!boss) return;
             bossMusic = true;
             var camp = App.Content.Campaign;
-            string track = camp?.Ending?.Stage == stageId ? App.Playlist.Moment(camp, MusicPlaylist.FinalBoss) : null;
+            string track = global::Convergence.Meta.Story.EndingStage(App.Content) == stageId ? App.Playlist.Moment(camp, MusicPlaylist.FinalBoss) : null;
             track ??= App.Playlist.Moment(camp, MusicPlaylist.Boss);
             if (track == null) return;
             music = track;

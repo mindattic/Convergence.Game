@@ -143,33 +143,34 @@ namespace Convergence.Tests
         [Test]
         public void Chapter_crawls_follow_the_outlines_region_boundaries()
         {
-            var chapters = Real.Campaign.Chapters;
-            // GG-T2803: the 8-region campaign keeps 7 chapters (ch06 dropped), each on the last stage of a region, in
-            // campaign.json order; none on the Ending's stage (cathedral-03 closes cityruins, the finale itself).
+            var chapters = Storylines.ChapterCrawls(Real).Select(x => x.Crawl).ToList();
+            string StageOf(CrawlDef c) => Storylines.ChapterCrawlStage(Real, c.Id);
+            // GG-T2803: the 8-region campaign keeps 7 chapters (ch06 dropped), each on the last stage of a region, in the
+            // full game storyline's order; none on the Ending's stage (cathedral-03 closes cityruins, the finale itself).
             Assert.That(chapters.Select(c => c.Id), Is.EqualTo(new[] { "ch05", "ch01", "ch02", "ch07", "ch08", "ch03", "ch04" }));
-            Assert.That(chapters.Select(c => c.Stage), Is.EqualTo(new[] { "greenvalley-10", "bloom-10", "lanternroad-10",
+            Assert.That(chapters.Select(StageOf), Is.EqualTo(new[] { "greenvalley-10", "bloom-10", "lanternroad-10",
                 "swamp-05", "desert-05", "morrowsshadow-03", "cave-05" }), "GG-T2780: chapters at the 8 regions' boundaries");
             foreach (var ch in chapters)
             {
-                var region = Real.ThemeOf(ch.Stage);
-                Assert.That(region.Stages.Last(), Is.EqualTo(ch.Stage), ch.Id + " closes a region");
+                var region = Real.ThemeOf(StageOf(ch));
+                Assert.That(region.Stages.Last(), Is.EqualTo(StageOf(ch)), ch.Id + " closes a region");
                 Assert.That(ch.Crawl, Is.Not.Null.And.Not.Empty);
             }
-            Assert.That(chapters.Any(c => c.Stage == Story.EndingStage(Real)), Is.False, "no chapter on the Ending's stage");
+            Assert.That(chapters.Any(c => StageOf(c) == Story.EndingStage(Real)), Is.False, "no chapter on the Ending's stage");
         }
 
         [Test]
         public void A_chapter_crawl_plays_once_and_skips_earlier_unseen_ones()
         {
-            var chapters = Real.Campaign.Chapters;
+            var chapters = Storylines.ChapterCrawls(Real);
             var s = new SaveData();
             Assert.That(Story.ChapterDue(Real, s), Is.Null);
             s.ClearedStages.Add(chapters[0].Stage);
-            Assert.That(Story.ChapterDue(Real, s), Is.SameAs(chapters[0]));
+            Assert.That(Story.ChapterDue(Real, s), Is.SameAs(chapters[0].Crawl));
             s.ClearedStages.Add(chapters[1].Stage);
             s.ClearedStages.Add(chapters[2].Stage);
             var due = Story.ChapterDue(Real, s);
-            Assert.That(due, Is.SameAs(chapters[2]), "a save that skipped ahead sees only the latest");
+            Assert.That(due, Is.SameAs(chapters[2].Crawl), "a save that skipped ahead sees only the latest");
             Story.MarkChapterSeen(Real, s, due);
             Assert.That(Story.ChapterDue(Real, s), Is.Null, "earlier chapters are marked seen with it");
             var bot = new SaveData { TestMode = true };
@@ -184,13 +185,8 @@ namespace Convergence.Tests
             db.Campaign.Opening = new CrawlDef { Title = "P", Crawl = "x", Backdrop = "vale", Pages = { new CrawlPage { Backdrop = "vale", Text = "x" } } };
             db.Campaign.Ending = new CrawlDef { Title = "E", Crawl = "y" };
             Assert.That(Problems(db), Is.Empty);
-            db.Campaign.Ending.Stage = "s1";
             db.Campaign.Opening.Backdrop = "mars";
-            db.Campaign.Opening.Stage = "s1";
-            var p = Problems(db);
-            Assert.That(p, Has.Some.Contains("campaign Ending: only a chapter names a Stage"));
-            Assert.That(p, Has.Some.Contains("unknown backdrop theme"));
-            Assert.That(p, Has.Some.Contains("campaign Opening: only a chapter names a Stage"));
+            Assert.That(Problems(db), Has.Some.Contains("unknown backdrop theme"));
         }
     }
 }

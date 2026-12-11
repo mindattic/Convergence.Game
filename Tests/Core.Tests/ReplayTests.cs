@@ -124,13 +124,13 @@ namespace Convergence.Tests
         {
             var c = Real;
             var s = Veterans(c, "Replay4");
-            var chapter = c.Campaign.Chapters.First(ch => ch?.Stage != null && c.TryStage(ch.Stage) != null);
-            BattleFactory.Commit(c, s, Win(c, s, chapter.Stage, 1));
+            var (chapter, stage) = Storylines.ChapterCrawls(c).First(x => c.TryStage(x.Stage) != null);
+            BattleFactory.Commit(c, s, Win(c, s, stage, 1));
             s.Camped = true;
             Assert.That(Story.ChapterDue(c, s), Is.SameAs(chapter), "the first clear makes the chapter due");
             Story.MarkChapterSeen(c, s, chapter);
 
-            BattleFactory.Commit(c, s, Win(c, s, chapter.Stage, 2));
+            BattleFactory.Commit(c, s, Win(c, s, stage, 2));
             Assert.That(Story.ChapterDue(c, s), Is.Not.SameAs(chapter), "a replay never brings the crawl back");
         }
 

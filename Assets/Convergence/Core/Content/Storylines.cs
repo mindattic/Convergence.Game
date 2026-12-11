@@ -161,6 +161,44 @@ namespace Convergence.Core.Content
             return s.Count > 0 ? s[s.Count - 1] : null;
         }
 
+        /// <summary>GG-T2932: the chapter crawls the full game (<see cref="ContentDb.FullGame"/>) plays, in chapter order, each
+        /// with the stage whose first victory plays it: a chapter's <see cref="ChapterDef.Card"/> naming a campaign chapter
+        /// crawl (<c>crawl:chapter/&lt;id&gt;</c>) plays after the previous chapter's exit stage (<see cref="ExitStage"/>).
+        /// Empty without the full game (a content fixture).</summary>
+        public static List<(CrawlDef Crawl, string Stage)> ChapterCrawls(ContentDb db)
+        {
+            var list = new List<(CrawlDef Crawl, string Stage)>();
+            var chapters = db?.FullGame?.Chapters;
+            if (chapters == null) return list;
+            for (int i = 1; i < chapters.Count; i++)
+            {
+                var card = chapters[i]?.Card;
+                if (card == null || !card.StartsWith("crawl:chapter/", StringComparison.Ordinal)) continue;
+                var crawl = db.CrawlRecord(card);
+                string stage = ExitStage(db, chapters[i - 1]);
+                if (crawl != null && stage != null) list.Add((crawl, stage));
+            }
+            return list;
+        }
+
+        /// <summary>GG-T2932: the stage whose first victory plays chapter crawl <paramref name="crawlId"/> (see
+        /// <see cref="ChapterCrawls"/>), or null when no full game chapter opens with it.</summary>
+        public static string ChapterCrawlStage(ContentDb db, string crawlId)
+        {
+            foreach (var (crawl, stage) in ChapterCrawls(db))
+                if (string.Equals(crawl.Id, crawlId, StringComparison.OrdinalIgnoreCase)) return stage;
+            return null;
+        }
+
+        /// <summary>GG-T2932: true when <paramref name="stageId"/>'s first victory plays a chapter crawl.</summary>
+        public static bool EndsChapter(ContentDb db, string stageId)
+        {
+            if (stageId == null) return false;
+            foreach (var (_, stage) in ChapterCrawls(db))
+                if (string.Equals(stage, stageId, StringComparison.OrdinalIgnoreCase)) return true;
+            return false;
+        }
+
         /// <summary>Every id resolves, chapters sit in their regions in order, presets match the start stage's band, crawl
         /// keys are real or storyline-owned, and the numbers are sane.</summary>
         public static void Validate(ContentDb db, List<string> problems)
@@ -193,8 +231,8 @@ namespace Convergence.Core.Content
 
         /// <summary>GG-T2931: the full game (<see cref="ContentDb.FullGameId"/>) is the whole campaign: every campaign theme with
         /// stage entries is exactly one chapter, in a whole-region shape (Id = Region; no Start, Exit, Preset or Opens), the
-        /// storyline ends on the Credits, and each chapter after the first opens with the campaign chapter crawl played after
-        /// the previous chapter's exit stage. Nothing to check when the full game is not loaded (test fixtures).</summary>
+        /// storyline ends on the Credits, and each chapter's card is a campaign chapter crawl (none on the first chapter: it
+        /// plays after the previous chapter's exit stage, GG-T2932). Nothing to check when the full game is not loaded (test fixtures).</summary>
         private static void ValidateFullGame(ContentDb db, List<string> problems)
         {
             var s = db.FullGame;
@@ -216,15 +254,14 @@ namespace Convergence.Core.Content
                 if (t != null && RegionStages(db, t.Id).Count > 0 && !covered.Contains(t.Id))
                     problems.Add($"{at}: campaign region '{t.Id}' is not a chapter");
             if ((s.End ?? new StoryEndDef()).Action != StoryEndAction.Credits) problems.Add($"{at}: the full game must end on the Credits");
-            var crawls = db.Campaign?.Chapters ?? new List<CrawlDef>();
-            for (int i = 1; i < chapters.Count; i++)
+            for (int i = 0; i < chapters.Count; i++)
             {
-                if (chapters[i] == null || chapters[i - 1] == null) continue;
-                string exit = ExitStage(db, chapters[i - 1]);
-                var crawl = crawls.Find(k => k != null && string.Equals(k.Stage, exit, StringComparison.OrdinalIgnoreCase));
-                string want = crawl != null ? "crawl:chapter/" + crawl.Id : null;
-                if (want != null && !string.Equals(chapters[i].Card, want, StringComparison.Ordinal))
-                    problems.Add($"{at} chapter {chapters[i].Id}: its card should be '{want}' (played after {exit}), not '{chapters[i].Card}'");
+                var card = chapters[i]?.Card;
+                if (card == null) continue;
+                string cat = $"{at} chapter {chapters[i].Id}";
+                if (i == 0) problems.Add($"{cat}: the first chapter has no card (the Open plays before it)");
+                else if (!card.StartsWith("crawl:chapter/", StringComparison.Ordinal) || db.CrawlRecord(card) == null)
+                    problems.Add($"{cat}: card '{card}' is not a campaign chapter crawl");
             }
         }
 

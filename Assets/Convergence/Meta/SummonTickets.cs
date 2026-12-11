@@ -85,10 +85,11 @@ namespace Convergence.Meta
             return n;
         }
 
-        /// <summary>A campaign stage first cleared: <see cref="PerFirstClear"/>, plus <see cref="PerChapter"/> when it ends a chapter.</summary>
+        /// <summary>A campaign stage first cleared: <see cref="PerFirstClear"/>, plus <see cref="PerChapter"/> when its first victory plays a
+        /// chapter crawl (the exit stage of a full game chapter that the next chapter's card follows, GG-T2932).</summary>
         public static int AfterFirstClear(ContentDb c, SaveData s, string stageId)
         {
-            int n = PerFirstClear + (c?.Campaign?.Chapters?.Any(ch => ch?.Stage == stageId) == true ? PerChapter : 0);
+            int n = PerFirstClear + (Storylines.EndsChapter(c, stageId) ? PerChapter : 0);
             Earn(s, n);
             return n;
         }

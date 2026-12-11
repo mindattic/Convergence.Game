@@ -18,43 +18,36 @@
     {
       "Id": "ch05",
       "Title": "Into the Reddenwood",
-      "Stage": "greenvalley-10",
       "Backdrop": "bloom"
     },
     {
       "Id": "ch01",
       "Title": "Over the Pass",
-      "Stage": "bloom-10",
       "Backdrop": "lanternroad"
     },
     {
       "Id": "ch02",
       "Title": "The Grounded Arks",
-      "Stage": "lanternroad-10",
       "Backdrop": "swamp"
     },
     {
       "Id": "ch07",
       "Title": "Into the Ember Reach",
-      "Stage": "swamp-05",
       "Backdrop": "desert"
     },
     {
       "Id": "ch08",
       "Title": "Into the Ashfells",
-      "Stage": "desert-05",
       "Backdrop": "morrowsshadow"
     },
     {
       "Id": "ch03",
       "Title": "Into the Hoarfrost",
-      "Stage": "morrowsshadow-03",
       "Backdrop": "cave"
     },
     {
       "Id": "ch04",
       "Title": "The Spire Stair",
-      "Stage": "cave-05",
       "Backdrop": "cityruins"
     }
   ],

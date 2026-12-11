@@ -141,9 +141,9 @@ namespace Convergence.App.Dev
                 }
                 case "final-boss":
                 {
-                    var id = c.Campaign.Ending?.Stage;
+                    var id = global::Convergence.Meta.Story.EndingStage(c);
                     int i = stages.FindIndex(x => string.Equals(x.Id, id, StringComparison.OrdinalIgnoreCase));
-                    if (i < 0) throw new ArgumentException("campaign.json names no ending stage");
+                    if (i < 0) throw new ArgumentException("the full game storyline names no ending stage");
                     int w = BossWave(c, stages[i], out var cls);
                     return new ScenarioTarget { Kind = ScenarioKind.Battle, StageId = stages[i].Id, StageIndex = i, Wave = w, IsBoss = true, BossClass = cls };
                 }

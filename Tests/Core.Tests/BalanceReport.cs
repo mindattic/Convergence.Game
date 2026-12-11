@@ -44,10 +44,10 @@ namespace Convergence.Tests
             if (!story) CampNpcs.JoinAll(s);
             var rows = new Dictionary<string, Row>();
             var stages = c.CampaignStages();
-            // "Finished" is the main campaign, through campaign.json's Ending stage (GG-T446): the owner decided
+            // "Finished" is the main campaign, through the Ending's stage (GG-T446, Story.EndingStage): the owner decided
             // 2026-11-17 that the postgame after it is an intended grind a non-hunting bot isn't expected to finish.
             // The bot still plays on into the postgame so its rows stay measured.
-            string endingStage = c.Campaign.Ending?.Stage;
+            string endingStage = Story.EndingStage(c);
             finished = endingStage == null;
             int battleSeed = seed * 1000;
             for (int si = 0; si < stages.Count; si++)

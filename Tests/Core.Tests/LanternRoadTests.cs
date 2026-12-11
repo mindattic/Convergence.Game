@@ -32,7 +32,7 @@ namespace Convergence.Tests
             Assert.That(ids.IndexOf("desert"), Is.EqualTo(ids.IndexOf("lanternroad") + 1));
             var road = db.Campaign.Themes.Single(t => t.Id == "lanternroad");
             Assert.That(road.Name, Is.EqualTo("The Lantern Road"));
-            Assert.That(db.Campaign.Chapters.Any(c => c.Stage == "greenvalley-03"), "GG-T1480: the chapter that opens the Lantern Road follows the Tithe Moors III");
+            Assert.That(db.FullGame.Chapters.Single(c => c.Region == "lanternroad").Card, Does.StartWith("crawl:chapter/"), "GG-T1480, GG-T2932: a chapter crawl opens the Lantern Road");
             Assert.That(road.MilestoneReward, Is.Not.Null);
             Assert.That(road.Stages, Is.EqualTo(new[] { "lanternroad-01", "lanternroad-02", "lanternroad-03" }), "as many stages as the other main themes");
 

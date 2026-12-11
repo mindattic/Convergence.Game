@@ -49,24 +49,27 @@ namespace Convergence.Meta
             Codex.Unlock(s, CodexKinds.Story, "ending"); // GG-T929
         }
 
-        /// <summary>GG-T386: the chapter crawl due on this save, or null: the latest chapter whose stage the save has
-        /// cleared and which hasn't played. Never on a Test Mode save (bots never see story). Earlier unplayed chapters
-        /// are skipped, not queued (<see cref="MarkChapterSeen"/>), so a save never sees two scrolls in a row.</summary>
+        /// <summary>GG-T386, GG-T2932: the chapter crawl due on this save, or null: the latest of the full game storyline's
+        /// chapter crawls (<see cref="Storylines.ChapterCrawls"/>, each played after the previous chapter's exit stage)
+        /// whose stage the save has cleared and which hasn't played. Never on a Test Mode save (bots never see story).
+        /// Earlier unplayed chapters are skipped, not queued (<see cref="MarkChapterSeen"/>), so a save never sees two
+        /// scrolls in a row.</summary>
         public static CrawlDef ChapterDue(ContentDb c, SaveData s)
         {
             if (c == null || s == null || s.TestMode) return null;
             CrawlDef due = null;
-            foreach (var ch in c.Campaign.Chapters)
-                if (ch?.Id != null && ch.Stage != null && s.ClearedStages.Contains(ch.Stage) && !s.SeenCrawls.Contains(ch.SeenMark)) due = ch;
+            foreach (var (ch, stage) in Storylines.ChapterCrawls(c))
+                if (ch.Id != null && s.ClearedStages.Contains(stage) && !s.SeenCrawls.Contains(ch.SeenMark)) due = ch;
             return due;
         }
 
-        /// <summary>Marks <paramref name="chapter"/> and every chapter before it as played (GG-T386).</summary>
+        /// <summary>Marks <paramref name="chapter"/> and every chapter crawl before it in the full game storyline as played
+        /// (GG-T386, GG-T2932).</summary>
         public static void MarkChapterSeen(ContentDb c, SaveData s, CrawlDef chapter)
         {
-            foreach (var ch in c.Campaign.Chapters)
+            foreach (var (ch, _) in Storylines.ChapterCrawls(c))
             {
-                if (ch?.Id == null) continue;
+                if (ch.Id == null) continue;
                 s.SeenCrawls.Add(ch.SeenMark);
                 Codex.Unlock(s, CodexKinds.Story, "chapter/" + ch.Id); // GG-T929
                 if (ReferenceEquals(ch, chapter)) break;
