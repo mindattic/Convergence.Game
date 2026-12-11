@@ -265,34 +265,94 @@ namespace Convergence.Tests
         public void Walk_never_stalls_when_a_set_piece_keeps_winning_and_the_loop_steps_back_to_farm()
         {
             var c = WalkDb(); var s = WalkSave(c);
-            int losses = 0;
-            bool wiped = false;
-            for (int i = 0; i < TestLoop.LossesBeforeStepBack; i++)
-            {
-                string pick = TestLoop.PickStage(c, s, losses);
-                Assert.That(pick, Is.EqualTo("s2"), $"walk {i}: still the next stage");
-                Assert.That(TestLoop.Walks(c, s, pick, losses), Is.True);
-                var walk = TestLoop.Walk(c, s, pick, b => new BattleReport(), maxSteps: 50, rightAfterWipe: wiped);
-                TestContext.Out.WriteLine(walk.ToString());
-                Assert.That(walk.Arrived, Is.False, walk.ToString());
-                Assert.That(walk.Lost, Is.True);
-                Assert.That(walk.Wiped, Is.True, "a defeat wipes the party");
-                Assert.That(walk.Fights, Is.EqualTo(1));
-                Assert.That(walk.Steps, Is.LessThanOrEqualTo(50));
-                Assert.That(RegionRoad.State(s, WalkRegion()).At, Is.EqualTo("Stage:s1"), "back on the checkpoint");
-                wiped = walk.Wiped;
-                losses++;
-            }
+            var piece = RegionRoad.Build(c, s, WalkRegion()).Chains[0].Dots.First(d => d.Kind == RoadDotKind.SetPiece);
+            string pick = TestLoop.PickStage(c, s, 0);
+            Assert.That(pick, Is.EqualTo("s2"), "still the next stage");
+            Assert.That(TestLoop.Walks(c, s, pick, 0), Is.True);
+            var walk = TestLoop.Walk(c, s, pick, b => new BattleReport(), maxSteps: 50);
+            TestContext.Out.WriteLine(walk.ToString());
+            Assert.That(walk.Arrived, Is.False, walk.ToString());
+            Assert.That(walk.Lost, Is.True);
+            Assert.That(walk.Wiped, Is.True, "a defeat wipes the party");
+            Assert.That(walk.Fights, Is.EqualTo(1));
+            Assert.That(walk.Steps, Is.LessThanOrEqualTo(50));
+            // GG-T2981: a loss costs only that fight: the party stays where it fell (a set piece is no stage space).
+            Assert.That(RegionRoad.State(s, WalkRegion()).At, Is.EqualTo(piece.Id), "the party stands where it fell");
 
+            int losses = TestLoop.LossesBeforeStepBack;
             string farm = TestLoop.PickStage(c, s, losses);
             Assert.That(farm, Is.EqualTo("s1"), "after LossesBeforeStepBack losses the loop replays a cleared stage");
             Assert.That(TestLoop.Walks(c, s, farm, losses), Is.False, "a farm pick launches from the list, no walk");
 
             // A bounded walk stops at its step cap instead of running on.
-            var capped = TestLoop.Walk(c, s, "s2", b => new BattleReport { Victory = true }, maxSteps: 1);
+            var capped = TestLoop.Walk(c, s, "s2", b => new BattleReport { Victory = true }, maxSteps: 1, rightAfterWipe: true);
             Assert.That(capped.Arrived, Is.False);
             Assert.That(capped.Steps, Is.EqualTo(1));
             Assert.That(capped.Log.Last(), Does.Contain("gave up after 1 steps"));
+        }
+
+        // ── GG-T2990: a wounded walk detours to a settlement, rests and does its errands, then walks on ──
+        // s1 (cleared), the settlement "tw-town" (a quest giver and an herbalist), s2 (the walk's target).
+        private static ContentDb TownDb()
+        {
+            var db = WalkDb();
+            var t = db.Campaign.Themes.First(r => r.Id == WalkRegion());
+            t.Entries.Insert(1, new EntryDef { Kind = EntryKind.Settlement, Id = "tw-town" });
+            t.Entries.RemoveAt(t.Entries.Count - 1); // s1, tw-town, s2
+            db.Items["tw_salve"] = new ItemDef { Id = "tw_salve", Name = "Salve", Type = ItemType.Consumable, BaseCost = 2 };
+            var quest = new QuestDef { Id = "tw_errand", Name = "An errand", Theme = WalkRegion() };
+            db.Quests[quest.Id] = quest;
+            db.QuestOrder.Add(quest);
+            db.Settlements["tw-town"] = new SettlementDef
+            {
+                Id = "tw-town", Name = SettlementDef.NameKey("tw-town"), Region = WalkRegion(),
+                QuestGivers = { "tw_errand" },
+                Vendors = { new SettlementVendorDef { Id = "herbalist", Name = SettlementDef.VendorKey("tw-town", "herbalist"), Role = "herbalist", Inventory = { "tw_salve" } } },
+            };
+            return db;
+        }
+
+        [Test]
+        public void Walk_with_stacked_true_wounds_rests_at_the_settlement_and_does_its_errands()
+        {
+            var c = TownDb(); var s = WalkSave(c);
+            s.Roster[0].TrueWounds = CampRoutine.WoundsBeforeSettlement;
+            Assert.That(CampRoutine.NeedsSettlement(s), Is.True);
+            var town = RegionRoad.Build(c, s, WalkRegion()).Majors.FirstOrDefault(m => m.Kind == RoadNodeKind.Settlement);
+            Assert.That(town, Is.Not.Null, "the settlement is a major on the road");
+
+            var walk = TestLoop.Walk(c, s, "s2", b => new BattleReport { Victory = true });
+
+            TestContext.Out.WriteLine(walk.ToString());
+            Assert.That(walk.Log.Any(l => l.Contains($"heading to {town.Key}")), Is.True, walk.ToString());
+            Assert.That(walk.Log.Any(l => l.StartsWith($"[Road] settlement {town.Key}: rested")), Is.True, walk.ToString());
+            Assert.That(s.Roster[0].TrueWounds, Is.EqualTo(0), "only a settlement heals true wounds");
+            Assert.That(CampRoutine.NeedsSettlement(s), Is.False);
+            Assert.That(Quests.Active(s, "tw_errand"), Is.True, "the quest giver's errand is taken up");
+            Assert.That(walk.Log.Any(l => l.Contains("Quest: An errand")), Is.True, walk.ToString());
+            Assert.That(s.Count("tw_salve"), Is.EqualTo(CampRoutine.SettlementStock), "the herbalist's consumable is stocked up");
+            Assert.That(walk.Log.Any(l => l.Contains("Bought for")), Is.True, walk.ToString());
+            Assert.That(walk.Log.Any(l => l.StartsWith("[Road] camp at")), Is.False, "no camp on the way to a settlement");
+            Assert.That(TravelRules.OnTheRoad(s), Is.True, "the party set out again");
+            Assert.That(walk.Arrived, Is.True, walk.ToString());
+            Assert.That(RegionRoad.State(s, WalkRegion()).At, Is.EqualTo("Stage:s2"), "then it walks on to the stage");
+        }
+
+        [Test]
+        public void After_a_wipe_the_next_walk_carries_on_from_where_the_party_stands()
+        {
+            var c = TownDb(); var s = WalkSave(c);
+            var wiped = TestLoop.Walk(c, s, "s2", b => new BattleReport(), maxSteps: 50);
+            Assert.That(wiped.Wiped, Is.True, wiped.ToString());
+            string fell = RegionRoad.State(s, WalkRegion()).At;
+            Assert.That(fell, Is.Not.EqualTo("Stage:s1"), "a wipe no longer sends the party back to the checkpoint");
+
+            var walk = TestLoop.Walk(c, s, "s2", b => new BattleReport { Victory = true }, rightAfterWipe: true);
+
+            TestContext.Out.WriteLine(walk.ToString());
+            Assert.That(walk.Arrived, Is.True, walk.ToString());
+            int start = RegionRoad.Build(c, s, WalkRegion()).PositionIndex(fell);
+            Assert.That(start, Is.GreaterThan(RegionRoad.Build(c, s, WalkRegion()).PositionIndex("Stage:s1")), "it picks up past s1");
         }
     }
 }
