@@ -87,6 +87,15 @@ namespace Convergence.Meta
             return Result.Success($"Bought for {total}g");
         }
 
+        /// <summary>GG-T2965: the station vendor's Buy row caption (<see cref="VendorMenuSpec.BuyCaption"/>), or null while
+        /// nothing has been restocked at <paramref name="station"/>: no Buy row then.</summary>
+        public static string BuyCaption(ContentDb c, SaveData s, CraftStation station) =>
+            Stock(c, s, station).Count == 0 ? null : "Materials restocked from the settlements on the road.";
+
+        /// <summary>GG-T2965: what <paramref name="town"/> restocks, grouped per vendor in station order, for the camped hub.</summary>
+        public static List<(CraftStation Station, List<ItemDef> Items)> FromByVendor(ContentDb c, SettlementDef town) =>
+            From(c, town).GroupBy(a => a.Station).OrderBy(g => g.Key).Select(g => (g.Key, g.Select(a => a.Item).ToList())).ToList();
+
         /// <summary>"Restocked: Iron Ore for the Blacksmith; Moonpetal for the Alchemist", or null when nothing arrived.</summary>
         public static string ArrivedLine(List<(CraftStation Station, ItemDef Item)> arrived)
         {

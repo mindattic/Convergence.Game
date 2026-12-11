@@ -92,5 +92,44 @@ namespace Convergence.Tests
             Assert.That(VendorTiers.RecipeOpen(db, s, brooch), Is.False, "its other input (tier 3) isn't reachable yet");
             Assert.That(VendorTiers.RecipeOpen(db, s, crown), Is.False, "a Legendary result keeps its own rarity band");
         }
+
+        /// <summary>GG-T2965: a station vendor's Buy row is there only once its shelf holds restocked stock; the Blacksmith
+        /// with Buy, Forge, Repair, Talk and Exit stays at the menu's five rows.</summary>
+        [Test]
+        public void A_station_vendor_gets_a_Buy_row_only_once_restocked()
+        {
+            var db = Db();
+            var s = new SaveData();
+            VendorMenuSpec Smith() => new VendorMenuSpec
+            {
+                Name = "Blacksmith", BuyCaption = Restock.BuyCaption(db, s, CraftStation.Forge),
+                Services = { new VendorService { Id = "forge", Label = "Forge" }, new VendorService { Id = "repair", Label = "Repair" } },
+            };
+            VendorMenuSpec Alchemist() => new VendorMenuSpec
+            {
+                Name = "Alchemist", BuyCaption = Restock.BuyCaption(db, s, CraftStation.Alchemy),
+                Services = { new VendorService { Id = "brew", Label = "Brew" } },
+            };
+            Assert.That(VendorMenu.Build(Smith(), VendorTalk.Seen).Select(r => r.Id), Is.EqualTo(new[] { "forge", "repair", VendorMenu.Talk, VendorMenu.Exit }),
+                "nothing restocked: no Buy row");
+            Assert.That(Restock.BuyCaption(db, s, CraftStation.Enchant), Is.Null);
+
+            Restock.Visit(db, s, "millbrook");
+            var smith = VendorMenu.Build(Smith(), VendorTalk.Seen);
+            Assert.That(smith.Select(r => r.Id), Is.EqualTo(new[] { VendorMenu.Buy, "forge", "repair", VendorMenu.Talk, VendorMenu.Exit }));
+            Assert.That(smith, Has.Count.EqualTo(VendorMenu.MaxRows), "the Blacksmith stays at five rows");
+            Assert.That(VendorMenu.Build(Alchemist(), VendorTalk.Seen).First().Kind, Is.EqualTo(VendorRowKind.Buy));
+            Assert.That(Restock.BuyCaption(db, s, CraftStation.Enchant), Is.Null, "millbrook brought the Enchantress nothing");
+        }
+
+        [Test]
+        public void The_hub_names_a_settlements_restock_per_vendor()
+        {
+            var db = Db();
+            var by = Restock.FromByVendor(db, db.Settlements["millbrook"]);
+            Assert.That(by.Select(g => g.Station), Is.EqualTo(new[] { CraftStation.Forge, CraftStation.Alchemy }));
+            Assert.That(by[0].Items.Select(i => i.Name), Is.EqualTo(new[] { "Moor Ore" }));
+            Assert.That(by[1].Items.Select(i => i.Name), Is.EqualTo(new[] { "Bog Myrtle" }));
+        }
     }
 }

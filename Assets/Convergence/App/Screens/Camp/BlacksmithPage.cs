@@ -7,8 +7,9 @@ namespace Convergence.App
     /// <summary>
     /// The Blacksmith on the shared vendor screen (GG-T2224, docs/DESIGN_SYSTEM.md §3.1): Forge, Repair, Talk, Exit over
     /// his portrait. Forge opens <see cref="BlacksmithScreen"/> on Forge and Upgrade, Repair on Repair and Salvage; Back from
-    /// either returns here. He has no stock of his own yet, so there is no Buy row. Until his workshop opens (GG-T175)
-    /// Forge is dimmed and says when it arrives.
+    /// either returns here. GG-T2965: once a settlement has restocked ore for him (<see cref="Restock.Stock"/>) a Buy row
+    /// leads, opening <see cref="ShopScreen"/> on that shelf (five rows then, the most the menu holds). Until his workshop
+    /// opens (GG-T175) Forge is dimmed and says when it arrives.
     /// </summary>
     public sealed class BlacksmithPage : VendorPage
     {
@@ -32,6 +33,7 @@ namespace Convergence.App
                 return new VendorMenuSpec
                 {
                     Name = "Blacksmith",
+                    BuyCaption = Restock.BuyCaption(C, S, CraftStation.Forge),
                     Services = new List<VendorService>
                     {
                         new VendorService { Id = ForgeRow, Label = "Forge", Enabled = workshop,
@@ -44,6 +46,7 @@ namespace Convergence.App
             }
         }
 
-        protected override void Open(VendorRow row) => App.Router.Push(new BlacksmithScreen(row.Id == ForgeRow));
+        protected override void Open(VendorRow row) =>
+            App.Router.Push(row.Kind == VendorRowKind.Buy ? (GameScreen)new ShopScreen(CraftStation.Forge) : new BlacksmithScreen(row.Id == ForgeRow));
     }
 }

@@ -83,6 +83,20 @@ namespace Convergence.App
                 Ui.TapTip(row.KindIcon(RowKind.Shop), new GlossaryEntry { Id = "settlement-vendor", Term = "Settlement vendor",
                     Text = $"{label} trades only in {name}: what they sell is found nowhere else on the road. They stay here when the caravan moves on." }, acts: false);
             }
+
+            // GG-T2965: what this settlement restocked, per caravan vendor (Restock.From); the row opens that vendor's
+            // restocked shelf. Unlike the settlement's own vendors, the restock travels on with the caravan.
+            foreach (var (station, items) in Restock.FromByVendor(c, town))
+            {
+                var st = station;
+                string vendorName = Restock.VendorName(st);
+                string wares = string.Join(", ", items.Select(i => i.Name ?? i.Id));
+                var row = Ui.MenuRow(vendorName, wares, () => App.Router.Push(new ShopScreen(st)), services);
+                row.name = "settlement-restock-" + st.ToString().ToLowerInvariant();
+                row.AddToClassList("menu-row--compact");
+                Ui.TapTip(row.KindIcon(RowKind.Shop), new GlossaryEntry { Id = "settlement-restock", Term = "Restocked",
+                    Text = $"{name} restocked the {vendorName} with {wares}. The caravan keeps that stock when it moves on: buy it from the {vendorName}'s Buy row." }, acts: false);
+            }
         }
 
         /// <summary>GG-T2962: <paramref name="town"/>'s arrival crawl (<see cref="SettlementDef.Crawl"/>, resolved as a Crawl
