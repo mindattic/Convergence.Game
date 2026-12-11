@@ -49,7 +49,7 @@ namespace Convergence.Meta
         /// passed, named as its road bar is ("Reach" for a settlement). Null when every major is passed.</summary>
         public static Objective NextStop(ContentDb c, SaveData s)
         {
-            var themes = c?.Campaign?.Themes;
+            var themes = c?.CampaignRegions(); // GG-T2925: the full game storyline's chapter order
             if (themes == null || s == null) return null;
             foreach (var region in themes)
             {

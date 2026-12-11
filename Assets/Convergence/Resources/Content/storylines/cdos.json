@@ -1,0 +1,19 @@
+{
+  "Id": "cdos",
+  "Open": "crawl:opening/1",
+  "Chapters": [
+    { "Id": "greenvalley", "Region": "greenvalley" },
+    { "Id": "bloom", "Region": "bloom", "Card": "crawl:chapter/ch05" },
+    { "Id": "lanternroad", "Region": "lanternroad", "Card": "crawl:chapter/ch01" },
+    { "Id": "swamp", "Region": "swamp", "Card": "crawl:chapter/ch02" },
+    { "Id": "desert", "Region": "desert", "Card": "crawl:chapter/ch07" },
+    { "Id": "morrowsshadow", "Region": "morrowsshadow", "Card": "crawl:chapter/ch08" },
+    { "Id": "cave", "Region": "cave", "Card": "crawl:chapter/ch03" },
+    { "Id": "cityruins", "Region": "cityruins", "Card": "crawl:chapter/ch04" }
+  ],
+  "End": {
+    "Action": "Credits",
+    "Card": "crawl:ending"
+  },
+  "CarryOver": []
+}

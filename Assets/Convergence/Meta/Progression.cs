@@ -247,7 +247,7 @@ namespace Convergence.Meta
 
         private static bool IsRegionOpen(ContentDb c, SaveData s, ThemeDef region, HashSet<string> cleared)
         {
-            var themes = c.Campaign.Themes;
+            var themes = c.CampaignRegions(); // GG-T2925: the full game storyline's chapter order
             int k = themes.IndexOf(region);
             for (int i = k - 1; i >= 0; i--)
             {

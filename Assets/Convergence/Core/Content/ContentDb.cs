@@ -88,6 +88,10 @@ namespace Convergence.Core.Content
         public readonly Dictionary<string, StorylineDef> Storylines = new Dictionary<string, StorylineDef>(StringComparer.OrdinalIgnoreCase);
         public readonly List<StorylineDef> StorylineOrder = new List<StorylineDef>();
         public StorylineDef TryStoryline(string id) => id != null && Storylines.TryGetValue(id, out var s) ? s : null;
+        /// <summary>GG-T2925: the full game's storyline id. Its chapters, one per region, are the campaign's region order.</summary>
+        public const string FullGameId = "cdos";
+        /// <summary>GG-T2925: the full game as a storyline (storylines/cdos.json), or null when not loaded (test fixtures).</summary>
+        public StorylineDef FullGame => TryStoryline(FullGameId);
         /// <summary>The battle library (GG-T1709, BIBLE §28.9): every battle of battles/index.json's files, in file order.</summary>
         public readonly List<World.LibraryBattle> Battles = new List<World.LibraryBattle>();
         public RegionDef Region(string id) => World?.TryRegion(id);
@@ -346,11 +350,27 @@ namespace Convergence.Core.Content
             throw new KeyNotFoundException($"Unknown {kind} '{id}'");
         }
 
-        /// <summary>Campaign stages in play order (themes in order, stages in order).</summary>
+        /// <summary>GG-T2925: the campaign's regions in play order: the regions of the full game storyline's
+        /// (<see cref="FullGame"/>) chapters, in chapter order, each once. Without that storyline (a content fixture with no
+        /// storylines) campaign.json's theme order. Storylines.Validate requires every theme with stages to be a chapter.</summary>
+        public List<ThemeDef> CampaignRegions()
+        {
+            var game = FullGame;
+            if (game == null) return Campaign.Themes;
+            var list = new List<ThemeDef>();
+            foreach (var ch in game.Chapters)
+            {
+                var t = TryTheme(ch?.Region);
+                if (t != null && !list.Contains(t)) list.Add(t);
+            }
+            return list;
+        }
+
+        /// <summary>Campaign stages in play order (regions in <see cref="CampaignRegions"/> order, stages in order).</summary>
         public List<StageDef> CampaignStages()
         {
             var list = new List<StageDef>();
-            foreach (var t in Campaign.Themes)
+            foreach (var t in CampaignRegions())
                 foreach (var s in t.Stages)
                     if (s != null && Stages.TryGetValue(s, out var def)) list.Add(def); // a null entry is Validate's to report
             return list;
