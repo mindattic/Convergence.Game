@@ -98,6 +98,31 @@ namespace Convergence.App
             app.Router.ResetTo(Card(end.Card, after));
         }
 
+        /// <summary>GG-T2946: plays <paramref name="chapter"/> of <paramref name="storyline"/> (the running one when null):
+        /// a chapter with a preset starts from a fresh save built from it (<see cref="BuildSave"/>, named for the Commander,
+        /// kept in the current slot, setting out from camp), then the chapter's card, then the launch into its start stage
+        /// (<see cref="StageLauncher.Screen"/>: any crawl or beat still due, then the battle). The stack resets to it.</summary>
+        public static void Play(ChapterDef chapter, StorylineDef storyline = null)
+        {
+            var app = GameApp.I;
+            storyline ??= Storyline;
+            if (app == null || chapter == null) return;
+            var c = app.Content;
+            string stage = Storylines.StartStage(c, chapter);
+            var save = BuildSave(c, chapter, Commander.Name(app.Save, app.Profile?.Name));
+            if (save != null)
+            {
+                if (stage != null && c.ThemeOf(stage) != null) TravelRules.SetOut(save);
+                app.Save = save;
+                app.MoveToWallet(-1, save);
+                app.ApplySettings();
+                app.Persist();
+            }
+            Enter(storyline, chapter);
+            GameScreen next = stage == null || app.Save == null ? new HubScreen() : StageLauncher.Screen(stage);
+            app.Router.ResetTo(Card(chapter.Card, next));
+        }
+
         /// <summary>GG-T2941: a fresh save built from <paramref name="chapter"/>'s preset (null without one): the party's
         /// classes, the drills, tutorial and onboarding done, every campaign stage before the start stage cleared and the
         /// chapter and region crawls up to it seen, each hero raised to the preset's level with its weapon and armor set

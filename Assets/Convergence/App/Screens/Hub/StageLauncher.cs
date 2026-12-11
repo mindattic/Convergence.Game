@@ -28,6 +28,16 @@ namespace Convergence.App
                 if (app.Content.ThemeOf(stageId) != null) TravelRules.SetOut(app.Save); // GG-T1790: a campaign battle sets out from camp
                 app.Persist();
             }
+            var next = Screen(stageId);
+            if (replaceCurrent) app.Router.Replace(next); else app.Router.Push(next);
+        }
+
+        /// <summary>GG-T2946: the screens a launch into <paramref name="stageId"/> plays, without the Rested gate, the set-out
+        /// or the push: a region-entry or chapter crawl still due, the pending story beats, then the battle.
+        /// <see cref="Launch"/> pushes it; <see cref="StorylineRunner.Play"/> plays it after a chapter's card.</summary>
+        public static GameScreen Screen(string stageId)
+        {
+            var app = GameApp.I;
             var theme = app.Content.ThemeOf(stageId);
             // Story beats between battles (§27.1, GG-T117): play after the crawl, before the battle, once per save —
             // every one pending, one after another (GG-T119: a recruit and a Camp NPC can share a stage), each
@@ -51,7 +61,7 @@ namespace Convergence.App
                 // two scrolls never play back to back.
                 if (string.IsNullOrEmpty(beatFirst?.Crawl)) next = StoryBeats.WithChapter(next);
             }
-            if (replaceCurrent) app.Router.Replace(next); else app.Router.Push(next);
+            return next;
         }
 
         /// <summary>GG-T1711 (BIBLE 28.9): an overworld battle drawn from the library (ambush, hunt, game animals, waystone
