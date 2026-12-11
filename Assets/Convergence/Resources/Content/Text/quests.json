@@ -8,7 +8,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:798f15212c09d67a65b722e5cd0d70765e0fd565c6a6c33e3cbf6ebae84bb2e2",
+      "hash": "sha256:f20bf8199b5a4172cebb6e6229a01f1194257cad86628743e604a829578e77b9",
       "about": [
         "character-alchemist",
         "class-scorpion",
@@ -17,7 +17,7 @@
       "speakers": [],
       "payload": {
         "title": "Antivenom",
-        "brief": "The Shardfall scorpions drink from the red rivers, and the Ember changes their venom faster than the alchemist can brew. Put down four of them so this week's batch can be studied before it changes again.",
+        "brief": "The Ember Reach scorpions drink from the red rivers, and the Ember changes their venom faster than the alchemist can brew. Put down four of them so this week's batch can be studied before it changes again.",
         "giver": "character-alchemist",
         "complete": "Fresh enough. The new strain clots the old cure -- so I'll make a new cure. Take these, they're the last of the old ones that still work."
       }
@@ -103,7 +103,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:16a53643f869f2abdf1915223e17fa0b855296345c1b90ea81e97f4680b7ed19",
+      "hash": "sha256:b0c9664cf701a0af8682d6cb705642f88f5787a56fe2c860a3180ef38a940669",
       "about": [
         "character-blacksmith",
         "place-cave"
@@ -111,7 +111,7 @@
       "speakers": [],
       "payload": {
         "title": "Quenched in Frost",
-        "brief": "Steel quenched in frost-core holds an edge forever. The blacksmith needs two frost cores from the Anchor Wastes.",
+        "brief": "Steel quenched in frost-core holds an edge forever. The blacksmith needs two frost cores from the Hoarfrost.",
         "giver": "character-blacksmith",
         "complete": "Quenched and ready. That edge will outlast all of us."
       }
@@ -122,7 +122,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:146d352c0dda9d459e67d05790d20f2281e8578ab602c85264145e13f81d6889",
+      "hash": "sha256:1ea7bc91c1629c30559449e0785997ccc810a5498a6769c6169025564c8761a0",
       "about": [
         "character-blacksmith",
         "place-desert"
@@ -130,7 +130,7 @@
       "speakers": [],
       "payload": {
         "title": "Iron for the Forge",
-        "brief": "The blacksmith's forge is cold. Six iron ore from the Shardfall will get the fire going again.",
+        "brief": "The blacksmith's forge is cold. Six iron ore from the Ember Reach will get the fire going again.",
         "giver": "character-blacksmith",
         "complete": "The forge is hot again. Now the real work starts."
       }
@@ -235,15 +235,15 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:fc2a0a8a0fdaf59562a34daa90c94a30057bd1ec1516a733a0e3f34eb0084c17",
+      "hash": "sha256:7f6388b19c46ffa1351e866e0df8e55f8ba80b8c08ec4ed59735f33f59df41b7",
       "about": [
         "character-innkeeper",
         "place-bloom"
       ],
       "speakers": [],
       "payload": {
-        "title": "Heartwood of the Bloom",
-        "brief": "The Bloom grows trees where nothing should. Their heartwood burns warm for days. The innkeeper wants three pieces for the camp.",
+        "title": "Heartwood of the Reddenwood",
+        "brief": "The Reddenwood grows trees where nothing should. Their heartwood burns warm for days. The innkeeper wants three pieces for the camp.",
         "giver": "character-innkeeper",
         "complete": "Three pieces of red-grained heartwood. The camp won't be cold again."
       }
@@ -578,7 +578,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:69039af5b380f06cda27491af2ff41e2bc8bdb71008bf39a9672c89cb8efa212",
+      "hash": "sha256:ac4cf1673432366aa0b31d2324354462b622745652e3eadde2938b9349ccd895",
       "about": [
         "character-merchant",
         "class-sellsword",
@@ -587,7 +587,7 @@
       "speakers": [],
       "payload": {
         "title": "A Contract Worth Signing",
-        "brief": "The merchant knows a sellsword in the Shardfall. Hire them, and the merchant will throw something in.",
+        "brief": "The merchant knows a sellsword in the Ember Reach. Hire them, and the merchant will throw something in.",
         "giver": "character-merchant",
         "complete": "Hired and paid. One more blade on the road."
       }

@@ -491,7 +491,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:cf724f7741fc93cc7ad825472ea39b286c27004f07e8e7b1eee24a4b95ad2037",
+      "hash": "sha256:29702dc9bcda8417365eba760e45901b216ad4c75e3c57a1ea7c7718687e9cc5",
       "about": [
         "character-alchemist"
       ],
@@ -520,7 +520,7 @@
           {
             "id": "green",
             "speaker": "character-alchemist",
-            "line": "Something that cures what the Shardfall does to blood. Mostly. Ask me again next week.",
+            "line": "Something that cures what the Ember Reach does to blood. Mostly. Ask me again next week.",
             "next": "greet"
           },
           {
@@ -8288,7 +8288,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d15aa43c95945e12f02bc3cf120c03b86662d342c3ffa135cebaf121ca36b278",
+      "hash": "sha256:74e611c215784bfcb5fedc46c6d935f74d0d9b8b07b67e8406ddb19115db37e9",
       "about": [
         "character-alchemist"
       ],
@@ -8302,7 +8302,7 @@
           {
             "id": "ask",
             "speaker": "character-alchemist",
-            "line": "The Shardfall scorpions drink from the red rivers, and their venom changes faster than I can brew. Put down four so I can study a fresh batch?",
+            "line": "The Ember Reach scorpions drink from the red rivers, and their venom changes faster than I can brew. Put down four so I can study a fresh batch?",
             "choices": [
               {
                 "text": "We'll hunt them.",
@@ -8552,7 +8552,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:454e9dc549c26d09bd987793fdafdf2c4a313853d4d0b93d9a7fed427579af28",
+      "hash": "sha256:d1364f164680158623f528105f02efe77b5f4d106653fdfae6428780032229e7",
       "about": [
         "character-blacksmith"
       ],
@@ -8566,7 +8566,7 @@
           {
             "id": "ask",
             "speaker": "character-blacksmith",
-            "line": "This forge is cold, and I can't fix your gear with nothing. Six iron ore from the Shardfall would get the fire going.",
+            "line": "This forge is cold, and I can't fix your gear with nothing. Six iron ore from the Ember Reach would get the fire going.",
             "choices": [
               {
                 "text": "We'll dig some up.",
@@ -8820,7 +8820,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:e92fb494ded61eae4476cf99004dfc7d468b0eaa4008c120295e801674f89f65",
+      "hash": "sha256:c49eb3be7063ef90f4018361fd7c6b71456d242d3121bdd56dbe4e5be7a62cb4",
       "about": [
         "character-innkeeper"
       ],
@@ -8834,7 +8834,7 @@
           {
             "id": "ask",
             "speaker": "character-innkeeper",
-            "line": "The Bloom grows trees where nothing should grow. Their heartwood burns warm for days. Three pieces would keep this camp alive through anything.",
+            "line": "The Reddenwood grows trees where nothing should grow. Their heartwood burns warm for days. Three pieces would keep this camp alive through anything.",
             "choices": [
               {
                 "text": "We'll find some.",
@@ -9618,7 +9618,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:95606a9a1d6c3a2a7798a0e8dcbf1bba3e2f03bba53b6dc3ffa0d3a465d77a88",
+      "hash": "sha256:dcd09bfa345bb6421f9f0b251f5729a309ae5099a224e07d889ed0821185c6c8",
       "about": [
         "character-merchant"
       ],
@@ -9632,7 +9632,7 @@
           {
             "id": "ask",
             "speaker": "character-merchant",
-            "line": "There's a sellsword in the Shardfall who owes me a favour. Hire them, and I'll throw in something for the trouble.",
+            "line": "There's a sellsword in the Ember Reach who owes me a favour. Hire them, and I'll throw in something for the trouble.",
             "choices": [
               {
                 "text": "We'll hire them.",

@@ -2252,14 +2252,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:dbf76fadc46197884bf2ddda715e96bdcece33a8e6c3e787b530a10841b8bd80",
+      "hash": "sha256:785f8210294ed652af82a8e33154f0ce99d65be81f4fe8e2b5be7f799fb1bb3b",
       "about": [
         "class-heartwoodcolossus"
       ],
       "speakers": [],
       "payload": {
         "short": "A walking oak gone huge, roots for feet and a trunk four tiles wide, sap glowing amber in its cracks.",
-        "long": "The oldest of the Bloom's tree golems, rooted at the wood's edge. Nothing passes it that it does not allow."
+        "long": "The oldest of the Reddenwood's tree golems, rooted at the wood's edge. Nothing passes it that it does not allow."
       }
     },
     "class:heavytrooper01": {
@@ -4124,14 +4124,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b26053319160ac5aaf7d42aaf07a9eb7db5bea8bf6ef092dddc4c574606542f6",
+      "hash": "sha256:a405737c6ac5007af3a3a7ed09f43d647202867c9042ca5ccb5ccfe18fd0c39b",
       "about": [
         "class-squirrel00"
       ],
       "speakers": [],
       "payload": {
         "short": "A red squirrel clutching an acorn it will not share.",
-        "long": "The Bloom's squirrels hoard everything. They defend a cache as if it were a keep."
+        "long": "The Reddenwood's squirrels hoard everything. They defend a cache as if it were a keep."
       }
     },
     "class:squirrel01": {
@@ -4140,14 +4140,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:8a20d588e21060e20cb6f367bdb18eea072b7af2a94a06693fc4af2766464545",
+      "hash": "sha256:2c20470eb9af4efe7dfb79ee5adabe69dc04aa1cafec10adfa143fe59acde32a",
       "about": [
         "class-squirrel01"
       ],
       "speakers": [],
       "payload": {
         "short": "A grey squirrel, cheeks stuffed, tail lashing.",
-        "long": "The Bloom's squirrels hoard everything. They defend a cache as if it were a keep."
+        "long": "The Reddenwood's squirrels hoard everything. They defend a cache as if it were a keep."
       }
     },
     "class:squirrel02": {
@@ -4156,14 +4156,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b8830d449dab9608dbc707a704594df57e0a74684e4134ba66fc779068896828",
+      "hash": "sha256:095e2593db42a452836a3740c4d015bffdc4c680a6582dd514f83e5b8eff1178",
       "about": [
         "class-squirrel02"
       ],
       "speakers": [],
       "payload": {
         "short": "A black squirrel that chitters curses at anyone below.",
-        "long": "The Bloom's squirrels hoard everything. They defend a cache as if it were a keep."
+        "long": "The Reddenwood's squirrels hoard everything. They defend a cache as if it were a keep."
       }
     },
     "class:squirrel07": {
@@ -4172,14 +4172,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:e122ecbfbdcb57edccf954e52a0d150fbf0b8f3c04b84fdfc6b690180aa022a8",
+      "hash": "sha256:aa26a5bbce6f316ccd9ecefaf002632e0e58092ee92322da89ce110700b6bc98",
       "about": [
         "class-squirrel07"
       ],
       "speakers": [],
       "payload": {
         "short": "A round, well-fed grey squirrel that guards its hoard.",
-        "long": "The Bloom's squirrels hoard everything. They defend a cache as if it were a keep."
+        "long": "The Reddenwood's squirrels hoard everything. They defend a cache as if it were a keep."
       }
     },
     "class:steppinrazor00": {
@@ -5288,11 +5288,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:57bd6e228c286ee93813a80234c5e66950ef1b5cda3644ea7106e9427b945b62",
+      "hash": "sha256:4e0611cddeaf8fc1b6769ee5ea940bd0aaf91aa2a09f8adf8f99dcab923c8f50",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "Red-and-black knights of the Shardfall who drink from its red rivers. Most of them want the Somnolith down; a few don't."
+        "long": "Red-and-black knights of the Ember Reach who drink from its red rivers. Most of them want the Somnolith down; a few don't."
       }
     },
     "codex:faction/fendark": {
@@ -5353,11 +5353,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:6663b68fb546ac794f1c2d2f513ce160085653c5a685451f1138ee050fa25c76",
+      "hash": "sha256:e26a1db92cc5ddd45a3ce1bdcf729569a7e04ae9d62a8c78bd06542c7de0cf5e",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "Wild children, beast tamers and things the Bloom has touched, living out where the Somnolith's fallen substance takes root."
+        "long": "Wild children, beast tamers and things the Reddenwood has touched, living out where the Somnolith's fallen substance takes root."
       }
     },
     "codex:keyword/skill_board": {
@@ -5470,11 +5470,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:96b7720b198de3f4a8211e3880ff4f1b1a9284c1169539886e9f573058f94ca9",
+      "hash": "sha256:586fd5a56a8cff9f643ed97915c20a63d059b6625984af7d94a70b063b8f4804",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "A fen where Halcyon's Arks lie grounded, far inland. They were ships, built to escape the Somnolith's pull, and the tides threw them here the night Halcyon fell. The witches and healers of the Fen-dark live among the wrecks. It is worse than the Shardfall because the fen does not burn, it keeps: lurkers, marsh shamblers, tree golems and the dead it has held on to, a lich among the hulls and a swamp mistress with her coven, and every fight wears the party down in the wet. An Ark door that has not moved since Halcyon fell opens for the Commander, and the Choir hears of it."
+        "long": "A fen where Halcyon's Arks lie grounded, far inland. They were ships, built to escape the Somnolith's pull, and the tides threw them here the night Halcyon fell. The witches and healers of the Fen-dark live among the wrecks. It is worse than the Ember Reach because the fen does not burn, it keeps: lurkers, marsh shamblers, tree golems and the dead it has held on to, a lich among the hulls and a swamp mistress with her coven, and every fight wears the party down in the wet. An Ark door that has not moved since Halcyon fell opens for the Commander, and the Choir hears of it."
       }
     },
     "codex:story/chapter/ch01": {
@@ -5587,11 +5587,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:62c8ff70163f2059903afad5a17790485cfdcef412510ca8df226ba54719f505",
+      "hash": "sha256:ee9e1344ebe06cda91b0a4d033ae9a0395727c36c7d2ca6ae7bd4369ee369361",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "The Keeper of the Great Anchor. In the Anchor Wastes a many-eyed white cyclops keeps the great arch and lets no one near it. When it stamps, it drags whoever is close in beside it, so the party gets clear or stands ready to start the first pincer."
+        "long": "The Keeper of the Great Anchor. In the Hoarfrost a many-eyed white cyclops keeps the great arch and lets no one near it. When it stamps, it drags whoever is close in beside it, so the party gets clear or stands ready to start the first pincer."
       }
     },
     "codex:story/dialogue/boss_intro_cityruins": {
@@ -5613,11 +5613,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:a5d15001e3fa0f657b040cc607ca97a06c8c8444b76275b4234dbb13958b502c",
+      "hash": "sha256:2c373b495fe558ba55b014f79ea2f1d2e3d6ba7bf538710c4aa11b7e91f64342",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "The Walker at the Dig. In the Shardfall the Choir mines what fell from the Somnolith's shell, and a walker in mecha armour, driven for the Red Seal, guards the dig. Side blows glance off its shield wall, so the party pincers it top to bottom or keeps cracking it until the shield breaks."
+        "long": "The Walker at the Dig. In the Ember Reach the Choir mines what fell from the Somnolith's shell, and a walker in mecha armour, driven for the Red Seal, guards the dig. Side blows glance off its shield wall, so the party pincers it top to bottom or keeps cracking it until the shield breaks."
       }
     },
     "codex:story/dialogue/boss_intro_greenvalley": {
@@ -26702,12 +26702,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:2ad588fc93f469ef78e34ab990a9d9c73612d82368577169b541811f183a8544",
+      "hash": "sha256:dcc2db15e76f0798e16742cc0fc8708d11eafb01a623d7ed50f60f79396bce9f",
       "about": [],
       "speakers": [],
       "payload": {
         "name": "Fire Trail",
-        "short": "The Ember came to the Shardfall to feed the fire. Ember beasts leave burning ground behind them; it scorches whoever steps in or stands on it. Ice douses it, and it burns out on its own."
+        "short": "The Ember Reach is the Ember's own country, and its fire goes with them. Ember beasts leave burning ground behind them; it scorches whoever steps in or stands on it. Ice douses it, and it burns out on its own."
       }
     },
     "rule:firewalls": {
@@ -26758,12 +26758,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:4641c87d1ac69ddae4c3834d43d66270ea3e2a28d73f7a00f99b8d90f1514b65",
+      "hash": "sha256:c4cea8dfcd1efa75c68d5c29789abf6afb89857f0422e15d718c9f17a6f41013",
       "about": [],
       "speakers": [],
       "payload": {
         "name": "Ice Trail",
-        "short": "On the Anchor Wastes the cold breeds its own. Frost beasts leave ice in their tracks; it slows whoever steps on it, and sometimes freezes them solid. Fire melts it."
+        "short": "On the Hoarfrost the cold breeds its own. Frost beasts leave ice in their tracks; it slows whoever steps on it, and sometimes freezes them solid. Fire melts it."
       }
     },
     "rule:landmines": {
@@ -26842,12 +26842,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:5fe152c70f97a4bdb640c0828124fa913a250afeaca8d26b4e640344de04841b",
+      "hash": "sha256:5fd45c8797e9deea82b944d228d2beb8c53f52d1f4807d96beca7b560ef75771",
       "about": [],
       "speakers": [],
       "payload": {
         "name": "The Rising Tide",
-        "short": "In the Drowned Arks the water is coming up, and the danger is the clock. Each wave the water rises from the bottom row, one row at a time, and you can see each rise coming on the timeline. Anyone who starts a turn in the flood is Slowed and Wet, and lightning finds the Wet."
+        "short": "In the drowned Arks the water is coming up, and the danger is the clock. Each wave the water rises from the bottom row, one row at a time, and you can see each rise coming on the timeline. Anyone who starts a turn in the flood is Slowed and Wet, and lightning finds the Wet."
       }
     },
     "rule:shardfall-strikes": {
@@ -26856,12 +26856,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d92f3ae8ce8fbdaa00674964db9edf43582793df0217582167a56a330351741d",
+      "hash": "sha256:a25026fadd7a52fa5cce5c52f969a596a41a0a12f35b2a14a2bfad121aa848f3",
       "about": [],
       "speakers": [],
       "payload": {
         "name": "Shardfall",
-        "short": "In Deep Shardfall the Somnolith's shell is breaking. Shards fall on the party: each strike shows on the timeline and its tiles light up before it lands. Where one lands it leaves a crystal; end a turn on it for a Ward."
+        "short": "In the deep Ember Reach the Somnolith's shell is breaking. Shards fall on the party: each strike shows on the timeline and its tiles light up before it lands. Where one lands it leaves a crystal; end a turn on it for a Ward."
       }
     },
     "rule:slimeglobs": {
