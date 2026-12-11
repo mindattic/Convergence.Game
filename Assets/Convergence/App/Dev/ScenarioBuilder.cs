@@ -56,6 +56,9 @@ namespace Convergence.App.Dev
             camped = Save.Camped,
             campSupplies = CampKits.Count(Save),
             carriedMana = Save.CarriedMana,
+            checkpoints = Save.RegionCheckpoint, // GG-T2689
+            trueWounds = Save.Roster.Where(h => h.TrueWounds > 0).ToDictionary(h => h.ClassId, h => h.TrueWounds),
+            wellRested = Save.WellRested,
         };
     }
 
@@ -258,6 +261,7 @@ namespace Convergence.App.Dev
             FillCaravan(c, s, def.Caravan, cleared, stages.Count);
 
             if (def.Food is int food) s.Food = Math.Max(0, food);
+            SetCamps(c, s, def.Camps, def.Checkpoint);
             if (!(def.Camped ?? false))
             {
                 TravelRules.SetOut(s);
@@ -265,6 +269,11 @@ namespace Convergence.App.Dev
             }
             else TravelRules.MakeCamp(s);
             if (def.CampSupplies is int kits) s.CampKitCount = Math.Max(0, Math.Min(CampKits.Cap, kits));
+            if (def.WellRested is int rested) s.WellRested = Math.Max(0, rested);
+            if (def.TrueWounds != null)
+                foreach (var kv in def.TrueWounds)
+                    (s.Hero(kv.Key) ?? throw new ArgumentException($"trueWounds: '{kv.Key}' is not in the roster")).TrueWounds =
+                        Math.Max(0, Math.Min(TrueWoundRules.MaxCount, kv.Value));
             if (!string.IsNullOrWhiteSpace(def.Onboarding))
             {
                 if (!Enum.TryParse(def.Onboarding.Trim(), true, out OnboardingStep step) || !Enum.IsDefined(typeof(OnboardingStep), step))
@@ -409,6 +418,33 @@ namespace Convergence.App.Dev
                     case QuestObjectiveKind.PayGold: s.Gold = Math.Max(s.Gold, goal); break;
                 }
             }
+        }
+
+        /// <summary>GG-T2689: <see cref="ScenarioDef.Camps"/> placed (<see cref="Checkpoints.Place"/>), then a rest at
+        /// <see cref="ScenarioDef.Checkpoint"/> (placed first if missing) making it the region's and the road's checkpoint.</summary>
+        private static void SetCamps(ContentDb c, SaveData s, List<ScenarioCamp> camps, ScenarioCamp checkpoint)
+        {
+            foreach (var camp in camps ?? new List<ScenarioCamp>())
+                if (camp != null) PlaceCamp(c, s, camp, "camps");
+            if (checkpoint == null) return;
+            var after = PlaceCamp(c, s, checkpoint, "checkpoint");
+            var r = Checkpoints.Rest(c, s, checkpoint.Region, Checkpoints.CampEntry(after));
+            if (!r.Ok) throw new ArgumentException($"checkpoint: {r.Message}");
+        }
+
+        /// <summary>Places one camp; returns the entry key it follows ("" = the region's start).</summary>
+        private static string PlaceCamp(ContentDb c, SaveData s, ScenarioCamp camp, string field)
+        {
+            var region = Progression.Region(c, camp.Region) ?? throw new ArgumentException($"{field}: no campaign region '{camp.Region}'");
+            int at = string.IsNullOrWhiteSpace(camp.After) ? -1
+                : region.Entries.FindIndex(e => e != null && (string.Equals(Progression.EntryKey(e), camp.After.Trim(), StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(e.Id, camp.After.Trim(), StringComparison.OrdinalIgnoreCase)));
+            if (at < -1 || (at == -1 && !string.IsNullOrWhiteSpace(camp.After)))
+                throw new ArgumentException($"{field}: region '{region.Id}' has no entry '{camp.After}'");
+            string after = at < 0 ? "" : Progression.EntryKey(region.Entries[at]);
+            if (!Checkpoints.HasCamp(s, region.Id, after) && !Checkpoints.Place(c, s, region.Id, at))
+                throw new ArgumentException($"{field}: the party hasn't passed '{camp.After}' in '{region.Id}' (set progress past it)");
+            return after;
         }
 
         private static void FillCaravan(ContentDb c, SaveData s, Newtonsoft.Json.Linq.JToken spec, int cleared, int total)

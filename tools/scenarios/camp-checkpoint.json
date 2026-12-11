@@ -1,0 +1,7 @@
+{
+  "target": "screen:region:greenvalley",
+  "progress": 2,
+  "camped": true,
+  "camps": [{ "region": "greenvalley", "after": "greenvalley-01" }],
+  "checkpoint": { "region": "greenvalley", "after": "greenvalley-02" }
+}

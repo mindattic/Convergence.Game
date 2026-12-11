@@ -311,6 +311,11 @@ namespace Convergence.App.Automation
                 dump["entryId"] = standRegion != null && standAt >= 0 && standAt < standRegion.Entries.Count ? Progression.EntryKey(standRegion.Entries[standAt]) : null;
                 dump["camped"] = app.Save.Camped;
                 dump["camps"] = CampKits.Count(app.Save);
+                // GG-T2689: the region's last checkpoint (its entry key and the road spot a wipe returns to), true wounds, Well Rested.
+                dump["checkpoint"] = standRegion != null && app.Save.RegionCheckpoint.TryGetValue(standRegion.Id, out var cpKey) ? cpKey : null;
+                dump["roadCheckpoint"] = Checkpoints.RoadCheckpoint(app.Content, app.Save, standRegion);
+                dump["trueWounds"] = app.Save.Roster.ToDictionary(h => h.ClassId, h => h.TrueWounds);
+                dump["wellRested"] = app.Save.WellRested;
             }
             if (app.Save != null)
                 dump["save"] = new { app.Save.Gold, app.Save.HighestClearedStage, party = app.Save.Party, inventory = app.Save.Inventory, levels = app.Save.Roster.ToDictionary(h => h.ClassId, Progression.Level), xp = app.Save.Roster.ToDictionary(h => h.ClassId, h => h.TotalXp), hp = app.Save.Roster.ToDictionary(h => h.ClassId, h => h.Hp), crucible = new { app.Save.Crucible.Best, app.Save.Crucible.Runs, app.Save.Crucible.TotalWaves }, onTheRoad = TravelRules.OnTheRoad(app.Save), carriedMana = TravelRules.StartMana(app.Save),

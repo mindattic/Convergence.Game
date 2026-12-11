@@ -64,6 +64,16 @@ namespace Convergence.App.Dev
         /// put into the in-memory ContentDb for this scenario (requests.json ships []), each standing where
         /// <see cref="ScenarioRequest.State"/> says, so the region badges, the battle callout and the results hand-over show.</summary>
         public List<ScenarioRequest> Requests;
+        /// <summary>GG-T2689: Camping entries placed on region lists (<see cref="Convergence.Meta.SaveData.Camps"/>), each after
+        /// an entry the party has passed.</summary>
+        public List<ScenarioCamp> Camps;
+        /// <summary>GG-T2689: the camp the party last rested at (placed if missing), through <see cref="Convergence.Meta.Checkpoints.Rest"/>:
+        /// the region's checkpoint and the road's, the entries after it locked again; a wipe returns there.</summary>
+        public ScenarioCamp Checkpoint;
+        /// <summary>GG-T2689: true wounds per hero, class id → count (<see cref="Convergence.Meta.HeroSave.TrueWounds"/>).</summary>
+        public Dictionary<string, int> TrueWounds;
+        /// <summary>GG-T2689: Well Rested stages left (<see cref="Convergence.Meta.SaveData.WellRested"/>).</summary>
+        public int? WellRested;
 
         public static ScenarioDef Parse(string json) =>
             JsonConvert.DeserializeObject<ScenarioDef>(json) ?? new ScenarioDef();
@@ -88,6 +98,13 @@ namespace Convergence.App.Dev
     {
         public string Id, Hero, Entry, Item, Source;
         public string State;
+    }
+
+    /// <summary>GG-T2689: a camp on a region's list: <see cref="Region"/> (a campaign theme id) and <see cref="After"/>, the
+    /// entry it follows (a stage id or an entry key such as "Settlement:x"; blank = the region's start).</summary>
+    public sealed class ScenarioCamp
+    {
+        public string Region, After;
     }
 
     /// <summary>GG-T2129: a parsed <see cref="ScenarioDef.Open"/>: the opener's name before the colon (lowercase) and the

@@ -1,0 +1,7 @@
+{
+  "target": "screen:region:greenvalley",
+  "progress": 2,
+  "checkpoint": { "region": "greenvalley", "after": "greenvalley-01" },
+  "trueWounds": { "knight": 2, "cleric": 1 },
+  "wellRested": 2
+}
