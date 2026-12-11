@@ -147,7 +147,7 @@ namespace Convergence.App
         [Serializable] private sealed class TileSet { public int Width, Height; public TileDef[] Tiles; }
         [Serializable] private sealed class TileDef { public int X, Y, W, H; public string File; }
 
-        private static void BuildTiles(VisualElement map, RegionDef r)
+        internal static void BuildTiles(VisualElement map, RegionDef r)
         {
             var json = Resources.Load<TextAsset>(r.Art + "/tiles");
             var set = json != null ? JsonUtility.FromJson<TileSet>(json.text) : null;
@@ -200,7 +200,7 @@ namespace Convergence.App
             }
         }
 
-        private static VisualElement Place(VisualElement parent, string name, Rect artRect)
+        internal static VisualElement Place(VisualElement parent, string name, Rect artRect)
         {
             var e = new VisualElement { name = name, userData = artRect };
             e.style.position = Position.Absolute;

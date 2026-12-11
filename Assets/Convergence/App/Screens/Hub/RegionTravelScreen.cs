@@ -110,6 +110,7 @@ namespace Convergence.App
             strip.style.paddingLeft = strip.style.paddingRight = Space.S32;
             stopOrder = new List<VisualElement>();
             pathLine = PathLine(strip);
+            RoadRelief.Add(strip, body, C, S, region.Id); // GG-T2971: the region's map and its clouds under the road
             ShowArrivalNote(); // GG-T2821: a payout or a road fight's spoils, once back on the road
 
             var model = RegionRoad.Build(C, S, region.Id);
