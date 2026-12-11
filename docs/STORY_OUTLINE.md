@@ -52,8 +52,10 @@ the Convergence comes: the game's one ending, its outcome never shown (GG-T2721)
 One chapter per region boundary (REGIONS.md, "Chapters"): a chapter crawl plays once, after the **first victory** on a
 region's last stage (its stage 10), on the way back to Camp (or at the next launch, BIBLE §27), and opens the next
 region. Eight regions of 10 stages make 80; the game ends at Halcyon's last stage, The Choir's Cathedral III
-(`cathedral-03`), with the Ending crawl, the Convergence and the credits (trigger unchanged: `Ending.Stage` =
-`cathedral-03`).
+(`cathedral-03`), with the Ending crawl, the Convergence and the credits. Both triggers come from the `cdos` storyline
+(STORYLINES.md 7, GG-T2932, GG-T2934), not `campaign.json`: a chapter crawl is the `Card` of the chapter it opens and
+plays after the previous chapter's exit stage (`Storylines.ChapterCrawls`), and the ending plays after the last
+chapter's exit, `cathedral-03` (`Story.EndingStage`).
 
 | Slot | Title (today's, `campaign.json`) | Plays after (stage, index) | Region it opens (stages) | Engines awake after its region |
 |---|---|---|---|---|

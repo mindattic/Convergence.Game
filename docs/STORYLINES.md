@@ -187,8 +187,11 @@ builds the party and the save carries on), `Opens` empty (everything open), `End
 `Entries` (its region crawl, dialogues, settlements and stages between) keep playing inside the chapter as they do now.
 
 `campaign.json`'s chapter crawls (`Chapters`, GG-T386/GG-T1480) each play after a region's last stage and open the next
-region. That is exactly a storyline chapter's `Card`, so each one moves onto the chapter it opens, and its `Stage` field
-(always the previous chapter's exit) becomes redundant:
+region. That is exactly a storyline chapter's `Card`, so each one moves onto the chapter it opens, and its old `Stage`
+field (always the previous chapter's exit) is gone (GG-T2932): `Storylines.ChapterCrawls` pairs each chapter's
+`crawl:chapter/<id>` card with the previous chapter's exit stage (`ChapterCrawlStage` looks one up, `EndsChapter` asks
+whether a stage plays one), and `Story.ChapterDue`/`MarkChapterSeen`, the summon-ticket chapter bonus and the validator
+read that:
 
 | # | Chapter `Id` | `Region` | `Card` | Was |
 |---|---|---|---|---|
@@ -212,10 +215,19 @@ Decisions for GG-T2925 (owner delegates; each with its reason):
 - **The Prologue and Tutorial battles stay in `campaign.json`** as world data that a new game plays between `Open` and
   chapter 1; they are not in a region, so they are not a chapter. *Why:* the format's chapter is a region run, and the
   free Prologue demo (memory: Premium + Prologue) already owns those stages.
-- **`campaign.json` keeps world data only**: themes and their `Entries`, music, Tutorial, Prologue. `Opening`, `Ending`
-  and `Chapters` stay as the crawl records their keys come from until the runner reads the storyline; `SliceEnding` and
-  the retired `Endings` (BIBLE: there is no ending choice) go if nothing reads them. No back-compat (the game is
-  unreleased).
+- **`campaign.json` keeps world data only**: themes and their `Entries`, music, Tutorial, Prologue, and the crawl
+  records the storyline's keys resolve to (`ContentDb.CrawlRecord`): `Opening` (title, backdrop, pages), `Ending` and
+  each `Chapters` entry hold only `Id`/`Title`/`Backdrop`, no stage. No back-compat (the game is unreleased).
+
+As built (GG-T2932, GG-T2933, GG-T2934): the runner reads `cdos` for both bookends and every chapter crawl.
+`Story.OpeningCard` is `Open`'s record, played by `StoryBeats` after the party pick; `Story.EndingStage` is the last
+chapter's (`cityruins`) exit stage, `cathedral-03`, while `End` is `Credits`, and its first victory rolls
+`Story.EndingCard` (`End.Card`, `crawl:ending`), the rolling credits (`CreditsScreen` takes its backdrop) and Title. The
+final-boss music, `ScenarioBuilder`'s final boss and the balance report read `Story.EndingStage` too. Gone:
+`campaign.json` `Ending.Stage` and `Chapters[].Stage`, `SliceEnding` with `Features.Slice` and the slice-closed
+roadsign, the retired `Endings`, and their `crawl:ending/slice` and `crawl:ending/<id>` keys. `CampaignValidator`: no
+crawl names a `Stage` any more; only storyline chapters name stages (`Start`/`Exit`), and `ValidateFullGame` checks each
+card is a campaign chapter crawl (none on the first chapter).
 
 ## 8. Making a sequel or a side story
 
