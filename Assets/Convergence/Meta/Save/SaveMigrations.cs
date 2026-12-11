@@ -344,6 +344,7 @@ namespace Convergence.Meta
             if (s.Version < 26) s.Version = 26;
             s.World ??= new WorldSave();
             s.World.FillNulls();
+            s.HuntCounts ??= new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
             // GG-T1790: travel. Before it the caravan was only ever away on an expedition (drained below), so an older save
             // (a v26 one may hold the old Camped=false default) is at camp.
             if (s.Version < 27)

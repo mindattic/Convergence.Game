@@ -226,10 +226,20 @@ namespace Convergence.Meta
         /// <summary>GG-T1392: the onboarding step this campaign is on (<see cref="Convergence.Meta.Onboarding"/>). Save v25: an
         /// older save is Done.</summary>
         public OnboardingSave Onboarding = new OnboardingSave();
-        /// <summary>GG-T1778: the overworld (<see cref="WorldSave"/>, BIBLE §28.13).</summary>
+        /// <summary><see cref="Convergence.Core.World.WorldClock.Minutes"/> (GG-T2943: moved off the retired WorldSave).</summary>
+        public long ClockMinutes;
+        /// <summary>The camp night (<see cref="Convergence.Core.World.CampNight"/>, <see cref="TravelRules.Rest"/>): Food on
+        /// hand, whether tonight's meal is eaten, when the party lay down (-1 awake) and the minute Well Rested runs out.</summary>
+        public int Food = 10;
+        public bool AteMeal;
+        public long SleptFrom = -1;
+        public long WellRestedUntil;
+        /// <summary>Hunts taken per region, keyed by region id (<see cref="LibraryBattles"/>).</summary>
+        public Dictionary<string, int> HuntCounts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        /// <summary>GG-T1778: the old overworld (<see cref="WorldSave"/>). GG-T2943: only the world map's readers are left;
+        /// it goes once they move off it.</summary>
         public WorldSave World = new WorldSave();
-        /// <summary>At camp, off the road (<see cref="TravelRules.OnTheRoad"/>). GG-T1790: a new game starts at camp.
-        /// GG-T2739: held here rather than on <see cref="World"/> so it outlives the world save.</summary>
+        /// <summary>At camp, off the road (<see cref="TravelRules.OnTheRoad"/>). GG-T1790: a new game starts at camp.</summary>
         public bool Camped = true;
         /// <summary>GG-T1785, GG-T1927: the party mana pool's points after the last battle won on the road (§3.1.0); they start
         /// the next battle while the caravan stays on the road (<see cref="TravelRules.StartMana"/>). 0 at camp.</summary>

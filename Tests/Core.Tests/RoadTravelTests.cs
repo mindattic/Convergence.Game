@@ -151,12 +151,12 @@ namespace Convergence.Tests
             Assert.That(s.RegionCheckpoint[RegionId()], Is.EqualTo("Settlement:town"));
             Assert.That(st.Checkpoint, Is.EqualTo("Settlement:town"));
 
-            long clock = s.World.ClockMinutes;
+            long clock = s.ClockMinutes;
             var pos = road.Positions();
             int town = road.PositionIndex("Settlement:town");
             WalkTo(c, s, road, pos[town - 1]);
             WalkTo(c, s, road, "Settlement:town");
-            Assert.That(s.World.ClockMinutes, Is.EqualTo(clock), "no second night at the inn");
+            Assert.That(s.ClockMinutes, Is.EqualTo(clock), "no second night at the inn");
             Assert.That(Progression.IsPassed(c, s, c.Campaign.Themes[0], 1), Is.True, "s2 never relocked");
         }
     }

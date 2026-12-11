@@ -50,7 +50,7 @@ namespace Convergence.App.Dev
             caravan = Save.Caravan,
             caravanOpen = CampUnlocks.CaravanOpen(Save),
             gold = Save.Gold,
-            food = Save.World.Food,
+            food = Save.Food,
             onTheRoad = TravelRules.OnTheRoad(Save),
             carriedMana = Save.CarriedMana,
         };
@@ -240,7 +240,7 @@ namespace Convergence.App.Dev
                     s.AddItem((c.TryItem(kv.Key) ?? throw new ArgumentException($"bag: unknown item '{kv.Key}'")).Id, Math.Max(1, kv.Value));
             FillCaravan(c, s, def.Caravan, cleared, stages.Count);
 
-            if (def.Food is int food) s.World.Food = Math.Max(0, food);
+            if (def.Food is int food) s.Food = Math.Max(0, food);
             if (def.OnTheRoad ?? true)
             {
                 TravelRules.SetOut(s);

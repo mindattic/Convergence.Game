@@ -246,9 +246,9 @@ namespace Convergence.Tests
             CampNpcs.JoinAll(s);
             var rest = CampMenu.Build(c, s, new SettingsSave()).First(d => d.Id == CampMenu.Inn);
             Assert.That(rest.Label, Is.EqualTo("Rest"));
-            Assert.That(rest.Value, Is.EqualTo($"{s.World.Food} Food"));
+            Assert.That(rest.Value, Is.EqualTo($"{s.Food} Food"));
             Assert.That(SkillHexProgress.RespecClosed(s), Is.Null);
-            s.World.Food = 0;
+            s.Food = 0;
             Assert.That(CampMenu.RestValue(s), Does.Contain("no meal"));
             TravelRules.SetOut(s);
             Assert.That(CampMenu.Build(c, s, new SettingsSave()).First(d => d.Id == CampMenu.Inn).Value, Is.EqualTo("Set up camp"));

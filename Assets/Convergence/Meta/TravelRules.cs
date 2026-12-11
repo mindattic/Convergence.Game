@@ -16,12 +16,12 @@ namespace Convergence.Meta
     /// whether it is retired. Its data stays in place, unused by travel.</summary>
     public static class TravelRules
     {
-        public static bool OnTheRoad(SaveData s) => s?.World != null && !s.Camped;
+        public static bool OnTheRoad(SaveData s) => s != null && !s.Camped;
 
         /// <summary>A battle launched from camp sets out: the caravan is on the road from then on.</summary>
         public static void SetOut(SaveData s)
         {
-            if (s?.World == null || !s.Camped) return;
+            if (s == null || !s.Camped) return;
             s.Camped = false;
             s.CarriedMana = 0;
         }
@@ -123,8 +123,8 @@ namespace Convergence.Meta
         /// Well Rested (<see cref="CampRestConfig.WellRestedMana"/>), else 0.</summary>
         public static int WellRestedMana(SaveData s, WorldTimeConfig time = null, CampRestConfig config = null)
         {
-            if (s?.World == null) return 0;
-            bool rested = CampRest.IsWellRested(WorldSaveAdapter.Night(s.World), WorldSaveAdapter.Clock(s.World, time));
+            if (s == null) return 0;
+            bool rested = CampRest.IsWellRested(Night(s), Clock(s, time));
             return rested ? Math.Max(0, (config ?? new CampRestConfig()).WellRestedMana) : 0;
         }
 
@@ -133,28 +133,49 @@ namespace Convergence.Meta
         /// camp rest (<see cref="Rest"/>) never does. Returns whether it was granted (false with no world).</summary>
         public static bool InnNight(SaveData s, WorldTimeConfig time = null, CampRestConfig config = null)
         {
-            if (s?.World == null) return false;
-            var night = WorldSaveAdapter.Night(s.World);
-            var clock = WorldSaveAdapter.Clock(s.World, time);
+            if (s == null) return false;
+            var night = Night(s);
+            var clock = Clock(s, time);
             CampRest.InnNight(night, clock, config);
-            WorldSaveAdapter.Store(s.World, night);
-            WorldSaveAdapter.Store(s.World, clock);
+            Store(s, night);
+            s.ClockMinutes = clock.Minutes;
             return true;
+        }
+
+        /// <summary>The world clock at the save's minute. A new clock already stands at its config's StartHour, so it is
+        /// advanced only by the difference; a save that never stored a clock (0) starts at StartHour.</summary>
+        public static WorldClock Clock(SaveData s, WorldTimeConfig config = null)
+        {
+            var clock = new WorldClock(config);
+            if (s != null && s.ClockMinutes > clock.Minutes) clock.Advance(s.ClockMinutes - clock.Minutes);
+            return clock;
+        }
+
+        /// <summary>The save's camp night (GG-T2943: on SaveData, off the retired WorldSave).</summary>
+        public static CampNight Night(SaveData s) =>
+            new CampNight { Food = s.Food, AteMeal = s.AteMeal, SleptFrom = s.SleptFrom, WellRestedUntil = s.WellRestedUntil };
+
+        public static void Store(SaveData s, CampNight night)
+        {
+            s.Food = night.Food;
+            s.AteMeal = night.AteMeal;
+            s.SleptFrom = night.SleptFrom;
+            s.WellRestedUntil = night.WellRestedUntil;
         }
 
         public static Result Rest(SaveData s, out Outcome outcome, WorldTimeConfig time = null, CampRestConfig config = null)
         {
             outcome = new Outcome();
-            if (s?.World == null) return Result.Fail("Nowhere to rest");
-            var night = WorldSaveAdapter.Night(s.World);
-            var clock = WorldSaveAdapter.Clock(s.World, time);
+            if (s == null) return Result.Fail("Nowhere to rest");
+            var night = Night(s);
+            var clock = Clock(s, time);
             outcome.Ate = night.AteMeal || CampRest.Eat(night, s.Party.Count, config);
             long keep = night.WellRestedUntil;
             CampRest.Sleep(night, clock, config);
             night.WellRestedUntil = keep; // GG-T2743: camp sleep grants no Well Rested; an Inn's still lasts to its nightfall
             outcome.WellRested = false;
-            WorldSaveAdapter.Store(s.World, night);
-            WorldSaveAdapter.Store(s.World, clock);
+            Store(s, night);
+            s.ClockMinutes = clock.Minutes;
             foreach (var h in s.Roster) h.Hp = 0;
             return Result.Success("The party is fully rested");
         }

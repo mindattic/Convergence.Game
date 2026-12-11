@@ -53,8 +53,8 @@ namespace Convergence.Meta
         public static string RestValue(SaveData s)
         {
             if (TravelRules.OnTheRoad(s)) return "Set up camp";
-            int food = s.World?.Food ?? 0;
-            bool fed = s.World != null && (s.World.AteMeal || food >= Convergence.Core.World.CampRest.MealCost(s.Party.Count));
+            int food = s.Food;
+            bool fed = s.AteMeal || food >= Convergence.Core.World.CampRest.MealCost(s.Party.Count);
             return fed ? $"{food} Food" : $"{food} Food · no meal";
         }
 

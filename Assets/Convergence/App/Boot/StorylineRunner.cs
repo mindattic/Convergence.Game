@@ -154,7 +154,7 @@ namespace Convergence.App
                 if (c.TryItem(kv.Key) is ItemDef bagItem) s.AddItem(bagItem.Id, System.Math.Max(1, kv.Value));
             foreach (var r in p.Recipes ?? new List<string>()) if (!string.IsNullOrWhiteSpace(r)) s.DiscoveredRecipes.Add(r);
             if (p.CampKits > 0) CampKits.Earn(s, p.CampKits);
-            if (p.Food > 0) s.World.Food = p.Food; // GG-T2943 moves food off World; no SaveData field yet
+            if (p.Food > 0) s.Food = p.Food;
             if (p.FullOrbs)
             {
                 TravelRules.SetOut(s);

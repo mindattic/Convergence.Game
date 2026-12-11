@@ -39,13 +39,8 @@ namespace Convergence.Meta
                 PartySize = s.Party.Count(id => s.Hero(id) != null),
                 StoryProgress = Math.Max(0, s.HighestClearedStage + 1),
             };
-            var w = s.World;
-            if (w != null)
-            {
-                input.IsNight = Same(WorldSaveAdapter.Clock(w).Period?.Name, "Night");
-                input.DangerAtTrigger = (float)(w.Danger?.Level ?? 0);
-                if (regionId != null && w.HuntCounts != null && w.HuntCounts.TryGetValue(regionId, out var hunts)) input.AreaHuntCount = hunts;
-            }
+            input.IsNight = Same(CampRestService.Clock(s).Period?.Name, "Night");
+            if (regionId != null && s.HuntCounts != null && s.HuntCounts.TryGetValue(regionId, out var hunts)) input.AreaHuntCount = hunts;
             return input;
         }
 
@@ -56,9 +51,8 @@ namespace Convergence.Meta
             {
                 long t = s.CreatedUtc.Ticks;
                 int h = (int)(t ^ (t >> 32));
-                var w = s.World;
-                int hunts = w?.HuntCounts != null && regionId != null && w.HuntCounts.TryGetValue(regionId, out var n) ? n : 0;
-                return h * 31 + (int)(w?.ClockMinutes ?? 0) * 7919 + hunts * 104729 + (regionId?.GetHashCode() ?? 0) + 1;
+                int hunts = s.HuntCounts != null && regionId != null && s.HuntCounts.TryGetValue(regionId, out var n) ? n : 0;
+                return h * 31 + (int)s.ClockMinutes * 7919 + hunts * 104729 + (regionId?.GetHashCode() ?? 0) + 1;
             }
         }
 
@@ -75,11 +69,11 @@ namespace Convergence.Meta
             var stage = Build(picked, Math.Max(1, input.PartyLevel), seed);
             foreach (var old in c.Stages.Keys.Where(IsStage).ToList()) c.Stages.Remove(old);
             c.Stages[stage.Id] = stage;
-            if ((input.Kind == BattleKind.Hunt || input.Kind == BattleKind.GameAnimals) && s.World != null && regionId != null)
+            if ((input.Kind == BattleKind.Hunt || input.Kind == BattleKind.GameAnimals) && regionId != null)
             {
-                s.World.HuntCounts ??= new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-                s.World.HuntCounts.TryGetValue(regionId, out var hunts);
-                s.World.HuntCounts[regionId] = hunts + 1;
+                s.HuntCounts ??= new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+                s.HuntCounts.TryGetValue(regionId, out var hunts);
+                s.HuntCounts[regionId] = hunts + 1;
             }
             return stage;
         }

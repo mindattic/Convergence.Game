@@ -110,7 +110,7 @@ namespace Convergence.App
             // GG-T2053: what to look for (services, camps, bounties, quests), over the grade too.
             PlaceMarkers();
             var w = App.Save?.World;
-            sky.Show(w != null ? WorldSaveAdapter.Clock(w) : new Convergence.Core.World.WorldClock(), w?.WildSeed ?? 0, region.Id);
+            sky.Show(CampRestService.Clock(App.Save), w?.WildSeed ?? 0, region.Id);
             // The ground beyond the art wears the hour's grade too, so the graded art meets it without a seam.
             var ground = WorldMapSky.Graded(Palette.Scene.MapHaze, sky.Grade);
             col.style.backgroundColor = ground;

@@ -117,7 +117,7 @@ namespace Convergence.Tests
         public void Camp_rest_never_gives_well_rested_with_or_without_food()
         {
             var s = Camped();
-            s.World.Food = 0;
+            s.Food = 0;
             Wound(s);
             Assert.That(CampRestService.Rest(s, out var outcome).Ok, Is.True);
             Assert.That(outcome.Ate, Is.False);
@@ -130,14 +130,14 @@ namespace Convergence.Tests
         {
             // GG-T2771 (§34.5): the Inn grants Well Rested with no Food spent; a later camp rest keeps it, never grants it.
             var s = Camped();
-            s.World.Food = 0;
+            s.Food = 0;
             Assert.That(CampRestService.InnNight(s), Is.True);
             Assert.That(CampRestService.WellRestedMana(s), Is.EqualTo(100));
-            Assert.That(s.World.Food, Is.EqualTo(0));
-            long until = s.World.WellRestedUntil;
+            Assert.That(s.Food, Is.EqualTo(0));
+            long until = s.WellRestedUntil;
             Assert.That(CampRestService.Rest(s, out var outcome).Ok, Is.True);
             Assert.That(outcome.WellRested, Is.False);
-            Assert.That(s.World.WellRestedUntil, Is.EqualTo(until), "camp sleep neither grants nor extends it");
+            Assert.That(s.WellRestedUntil, Is.EqualTo(until), "camp sleep neither grants nor extends it");
         }
 
         [Test]

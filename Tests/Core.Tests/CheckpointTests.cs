@@ -59,10 +59,10 @@ namespace Convergence.Tests
             var c = Db(); var s = Save(); var r = c.Campaign.Themes[0];
             Pass(c, s, r, 4);
             Assert.That(CampRestService.WellRestedMana(s), Is.EqualTo(0));
-            long before = s.World.ClockMinutes;
+            long before = s.ClockMinutes;
             Assert.That(Checkpoints.Arrive(c, s, r.Id, 5).Ok, Is.True);
             Assert.That(CampRestService.WellRestedMana(s), Is.GreaterThan(0), "the Inn's night grants Well Rested");
-            Assert.That(s.World.ClockMinutes, Is.GreaterThan(before), "the party sleeps to morning");
+            Assert.That(s.ClockMinutes, Is.GreaterThan(before), "the party sleeps to morning");
             Assert.That(Checkpoints.SettlementHere(c, s, r), Is.SameAs(r.Entries[5]), "camped at the settlement");
         }
 
