@@ -30,6 +30,23 @@ namespace Convergence.Tests
             Assert.That(ex.Message, Does.Contain(s.Version.ToString()));
         }
 
+        /// <summary>GG-T2950: a save of any version but this build's, older or newer, is refused, not upgraded: Sync
+        /// throws SaveVersionException and a transfer code holding one won't import.</summary>
+        [Test]
+        public void Another_save_version_is_refused_by_sync_and_by_import()
+        {
+            foreach (int v in new[] { SaveData.CurrentVersion - 1, SaveData.CurrentVersion + 1, 42 })
+            {
+                var s = Progression.NewGame(TestKit.Real, "Other");
+                s.Version = v;
+                var ex = Assert.Throws<SaveSync.SaveVersionException>(() => SaveSync.Sync(s));
+                Assert.That(ex.Message, Does.Contain(v.ToString()));
+                Assert.That(SaveTransfer.TryImport(SaveTransfer.Pack(s), TestKit.Real, out var back, out var why), Is.False, "v" + v);
+                Assert.That(back, Is.Null);
+                Assert.That(why, Is.Not.Empty);
+            }
+        }
+
         [Test]
         public void Migrate_restores_null_sections()
         {
@@ -50,42 +67,6 @@ namespace Convergence.Tests
             var back = SaveSync.Sync(s);
             Assert.That(back.Roster[0].Bar.Count, Is.EqualTo(5));
             Assert.That(back.Roster[0].Bar[0], Is.EqualTo("attack"));
-        }
-
-        /// <summary>GG-T89: a pre-v3 save's single Armor slot becomes the new Torso slot, carrying its
-        /// durability/repairs/mastery along with it (not just the item id).</summary>
-        [Test]
-        public void Migrate_v2_drains_the_old_armor_slot_into_torso()
-        {
-            var s = NewSave();
-            s.Version = 2;
-            s.Roster[0].ArmorId = "eq_armor_leather";
-            s.Roster[0].ArmorDurability = 40;
-            s.Roster[0].ArmorRepairs = 2;
-            s.Roster[0].ArmorMastery = 1.2f;
-            var back = SaveSync.Sync(s);
-            Assert.That(back.Version, Is.EqualTo(SaveData.CurrentVersion));
-            Assert.That(back.Roster[0].Armor.ContainsKey(EquipmentSlot.Torso), Is.True);
-            var piece = back.Roster[0].Armor[EquipmentSlot.Torso];
-            Assert.That(piece.ItemId, Is.EqualTo("eq_armor_leather"));
-            Assert.That(piece.Durability, Is.EqualTo(40));
-            Assert.That(piece.Repairs, Is.EqualTo(2));
-            Assert.That(piece.Mastery, Is.EqualTo(1.2f));
-            Assert.That(back.Roster[0].ArmorId, Is.Null); // legacy field drained and cleared
-        }
-
-        /// <summary>GG-T89: a pre-v3 save's three generic Relic slots become named jewelry slots, in order
-        /// (Necklace, then Earring1, then Earring2) — a best-effort carry-over, not a category match.</summary>
-        [Test]
-        public void Migrate_v2_drains_the_old_relic_list_into_named_jewelry_slots()
-        {
-            var s = NewSave();
-            s.Version = 2;
-            s.Roster[0].Relics = new List<string> { "eq_ring_copper", "eq_amulet_iron", null };
-            var back = SaveSync.Sync(s);
-            Assert.That(back.Roster[0].Jewelry[EquipmentSlot.Necklace], Is.EqualTo("eq_ring_copper"));
-            Assert.That(back.Roster[0].Jewelry[EquipmentSlot.Earring1], Is.EqualTo("eq_amulet_iron"));
-            Assert.That(back.Roster[0].Jewelry.ContainsKey(EquipmentSlot.Earring2), Is.False);
         }
 
         [Test]
@@ -141,20 +122,6 @@ namespace Convergence.Tests
             Assert.That(s.Hero("paladin"), Is.SameAs(s.Roster[0]));
             Assert.That(s.Hero("PALADIN"), Is.SameAs(s.Roster[0]));
             Assert.That(s.Hero("cleric"), Is.Null);
-        }
-
-        /// <summary>GG-T773: a save from before turn-mode locks (v14, no TurnModeLock field) loads unlocked, and since
-        /// GG-T2445 its battles play Mode A, the only mode left.</summary>
-        [Test]
-        public void A_v14_save_without_a_turn_mode_loads_unlocked_and_plays_Mode_A()
-        {
-            var json = JObject.Parse(SaveFiles.Serialize(NewSave()));
-            json.Remove(nameof(SaveData.TurnModeLock));
-            json[nameof(SaveData.Version)] = 14;
-            var back = SaveSync.Sync(SaveFiles.Deserialize(json.ToString()));
-            Assert.That(back.Version, Is.EqualTo(SaveData.CurrentVersion));
-            Assert.That(back.TurnModeLock, Is.Null);
-            Assert.That(TurnModeSetting.Resolve(back, new SettingsSave()), Is.EqualTo(TurnMode.AnyHeroEveryTurn));
         }
 
         /// <summary>GG-T773: a lock still round-trips and Lock(null) unlocks, so an old locked save still loads.</summary>

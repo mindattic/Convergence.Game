@@ -98,22 +98,20 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void A_v19_save_migrates_with_every_bond_at_zero()
+        public void A_save_missing_its_bond_sections_loads_with_every_bond_at_zero()
         {
             var s = NewSave();
-            s.Version = 19;
             s.Trust = null;
             s.Cohesion = null;
             s.TrustTierReached = null;
             s.CohesionTierReached = null;
             s.BondChoices = null;
             var back = SaveSync.Sync(s);
-            Assert.That(back.Version, Is.EqualTo(SaveData.CurrentVersion));
             Assert.That(back.Trust, Is.Empty);
             Assert.That(back.Cohesion, Is.Empty);
             Assert.That(back.BondChoices, Is.Empty);
             Assert.That(Bonds.Trust(back, "barbarian"), Is.EqualTo(0));
-            Assert.That(SaveSync.Sync(back).Version, Is.EqualTo(SaveData.CurrentVersion));
+            Assert.That(SaveSync.Sync(back).Trust, Is.Empty);
         }
 
         // ── Battle credits (GG-T1573) ──

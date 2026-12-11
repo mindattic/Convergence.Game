@@ -143,11 +143,10 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void An_older_save_migrates_to_an_empty_pass()
+        public void A_save_without_a_pass_loads_an_empty_one()
         {
-            var s = new SaveData { Version = 31, Pass = null };
+            var s = new SaveData { Pass = null };
             SaveSync.Sync(s);
-            Assert.That(s.Version, Is.EqualTo(SaveData.CurrentVersion));
             Assert.That(s.Pass, Is.Not.Null);
             Assert.That(s.Pass.Xp, Is.EqualTo(0));
             Assert.That(s.Pass.ClaimedFree, Is.Empty);

@@ -120,9 +120,8 @@ namespace Convergence.Tests
 
         // ── saves ──
 
-        /// <summary>A v16 save (written before aliases existed) whose Warden knows abilities that were later merged.</summary>
+        /// <summary>A save whose Warden knows abilities that were later merged.</summary>
         private static SaveData OldSave() => SaveFiles.Deserialize(@"{
-  ""Version"": 16,
   ""Roster"": [ {
     ""ClassId"": ""warden"",
     ""Known"": [ ""old_fireball"", ""heal"", ""fireball"", ""old_passive"" ],

@@ -77,23 +77,6 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void A_v15_save_back_fills_the_codex_as_read()
-        {
-            var s = new SaveData();
-            s.Bestiary["slime01"] = new BestiaryEntry { Seen = true };
-            s.Flags.Add("npc:blacksmith");
-            var json = JObject.Parse(SaveFiles.Serialize(s));
-            json.Remove(nameof(SaveData.Codex));
-            json.Remove(nameof(SaveData.CodexRead));
-            json[nameof(SaveData.Version)] = 15;
-            var back = SaveSync.Sync(SaveFiles.Deserialize(json.ToString()), TestKit.Real);
-            Assert.That(back.Version, Is.EqualTo(SaveData.CurrentVersion));
-            Assert.That(Codex.IsUnlocked(back, CodexKinds.Foe, "slime01"), Is.True);
-            Assert.That(Codex.IsUnlocked(back, CodexKinds.Character, "blacksmith"), Is.True);
-            Assert.That(Codex.IsNew(back, CodexKinds.Foe, "slime01"), Is.False, "back-filled entries are taken as read");
-        }
-
-        [Test]
         public void A_current_save_round_trips_and_new_unlocks_stay_new()
         {
             var s = new SaveData();

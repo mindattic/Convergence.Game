@@ -103,16 +103,15 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void A_v30_save_migrates_to_an_empty_layout_per_hero()
+        public void A_save_without_layouts_loads_an_empty_layout_per_hero()
         {
-            var old = new SaveData { Version = 30 };
+            var old = new SaveData();
             old.Roster.Add(new HeroSave { ClassId = "barbarian" });
             var j = JObject.Parse(SaveFiles.Serialize(old));
             ((JObject)j["Roster"][0]).Remove("Actions");
             string json = j.ToString();
             Assume.That(json, Does.Not.Contain("\"Actions\""));
             var back = SaveSync.Sync(SaveFiles.Deserialize(json));
-            Assert.That(back.Version, Is.EqualTo(SaveData.CurrentVersion));
             Assert.That(back.Hero("barbarian").Actions, Is.Not.Null);
             Assert.That(back.Hero("barbarian").Actions.IsDefault(), Is.True);
         }

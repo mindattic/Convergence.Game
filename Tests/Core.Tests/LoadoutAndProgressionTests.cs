@@ -539,14 +539,6 @@ namespace Convergence.Tests
             Assert.That(HeroVariants.Of(s, "warden"), Is.EqualTo(HeroVariant.Male));
             Assert.That(HeroVariants.Of(s, "knight"), Is.EqualTo(HeroVariant.Female), "not owned");
 
-            var old = Progression.NewGame(c, "Old");
-            old.Version = 13;
-            SaveSync.Sync(old, c);
-            Assert.That(old.Version, Is.EqualTo(SaveData.CurrentVersion));
-            Assert.That(old.Roster.All(h => h.Variant == HeroVariant.Female && !h.VariantPending), Is.True);
-            SaveSync.Sync(old, c);
-            Assert.That(old.Roster.All(h => h.Variant == HeroVariant.Female && !h.VariantPending), Is.True, "idempotent");
-
             var round = SaveFiles.Deserialize(SaveFiles.Serialize(s));
             Assert.That(round.Hero("warden").Variant, Is.EqualTo(HeroVariant.Male));
             Assert.That(round.Hero("barbarian").VariantPending, Is.True);

@@ -46,24 +46,6 @@ namespace Convergence.Tests
             Assert.That(back.Roster[0].SkillPoints, Is.EqualTo(3)); // a current-version save isn't re-backfilled
         }
 
-        [Test] // GG-T49
-        public void Migrating_a_v1_save_backfills_skill_points_once_for_heroes_already_past_level_1()
-        {
-            var s = Progression.NewGame(Real, "SPMigrate");
-            var hero = s.Hero(s.Party[0]);
-            hero.TotalXp = Formulas.TotalXpForLevel(6); // already level 6 under the pre-GG-T49 save shape
-            hero.SkillPoints = 0;
-            s.Version = 1; // simulate a save written before skill points existed
-
-            var migrated = SaveSync.Sync(s);
-            int expected = Formulas.SkillPointsForLevelUp(1, 6);
-            Assert.That(migrated.Version, Is.EqualTo(SaveData.CurrentVersion));
-            Assert.That(hero.SkillPoints, Is.EqualTo(expected));
-
-            SaveSync.Sync(migrated); // re-migrating a current save must not grant the points twice
-            Assert.That(hero.SkillPoints, Is.EqualTo(expected));
-        }
-
         [Test]
         public void Full_loop_battle_commit_then_every_vendor()
         {

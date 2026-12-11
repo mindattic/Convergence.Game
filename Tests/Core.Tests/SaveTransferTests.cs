@@ -61,7 +61,7 @@ namespace Convergence.Tests
             var future = Game();
             future.Version = SaveData.CurrentVersion + 1;
             Assert.That(SaveTransfer.TryImport(SaveTransfer.Pack(future), Real, out _, out why), Is.False);
-            Assert.That(why, Does.Contain("newer version"));
+            Assert.That(why, Does.Contain("different version"));
         }
 
         [Test]

@@ -109,23 +109,8 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void An_older_save_keeps_the_facilities_its_station_skill_had_reached()
+        public void A_save_never_gets_a_free_facility_from_its_station_xp()
         {
-            var apprentice = new SaveData { Version = 9 };
-            SaveSync.Sync(apprentice);
-            Assert.That(CaravanUpgrades.Level(apprentice, CaravanUpgradeDef.ForgeFacilityId), Is.EqualTo(0));
-            Assert.That(apprentice.Version, Is.EqualTo(SaveData.CurrentVersion));
-
-            var veteran = new SaveData { Version = 9 };
-            veteran.StationXp["blacksmith"] = 200; // Journeyman
-            veteran.StationXp["alchemist"] = 9999; // Master
-            veteran.Caravan["armory"] = 2;
-            SaveSync.Sync(veteran);
-            Assert.That(CaravanUpgrades.Level(veteran, CaravanUpgradeDef.ForgeFacilityId), Is.EqualTo(1));
-            Assert.That(CaravanUpgrades.Level(veteran, CaravanUpgradeDef.AlchemyFacilityId), Is.EqualTo(2));
-            Assert.That(CaravanUpgrades.Level(veteran, "armory"), Is.EqualTo(2), "bought caravan upgrades are untouched");
-
-            // A new save at the current version never gets a free facility from its station XP.
             var fresh = new SaveData();
             fresh.StationXp["blacksmith"] = 9999;
             SaveSync.Sync(fresh);

@@ -20,27 +20,6 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void An_old_save_is_paid_once_for_its_owned_orbs_and_broken_orbs()
-        {
-            var c = Real;
-            var s = Progression.NewGame(c, "T");
-            var milestones = c.Campaign.Themes.Where(t => t.MilestoneOrb).Take(2).ToList();
-            foreach (var t in milestones) s.Milestones.Add(t.Id);
-            s.OrbFinds.Add("some_ruin_stage");
-            s.OwnedOrbs = BattleConfig.StartOwnedOrbs + milestones.Count + 1 + 1; // two milestones, a find, a restored orb
-            s.AddItem(ManaOrbs.BrokenOrbId, 2);
-            int shards = DiamondExchange.Have(s), dust = DustEconomy.Have(s);
-            s.Version = 27;
-            SaveSync.Sync(s, c);
-            Assert.That(DiamondExchange.Have(s) - shards, Is.EqualTo(milestones.Count * ManaOrbs.MilestoneShards));
-            Assert.That(DustEconomy.Have(s) - dust, Is.EqualTo(ManaOrbs.HalcyonFindDust + 3 * ManaOrbs.BrokenOrbDust));
-            Assert.That(s.Count(ManaOrbs.BrokenOrbId), Is.EqualTo(0));
-            int after = DustEconomy.Have(s);
-            SaveSync.Sync(s, c);
-            Assert.That(DustEconomy.Have(s), Is.EqualTo(after), "paid once");
-        }
-
-        [Test]
         public void A_halcyon_find_pays_dust_and_one_wearable_piece_of_gear_a_tier_above_the_ruins_shelf()
         {
             var c = Real;

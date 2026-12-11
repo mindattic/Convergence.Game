@@ -113,13 +113,11 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void A_v22_save_migrates_with_an_empty_summon_record()
+        public void A_save_without_a_summon_record_loads_an_empty_one()
         {
             var s = NewSave("G7");
-            s.Version = 22;
             s.Summon = null;
             var back = SaveSync.Sync(s);
-            Assert.That(back.Version, Is.EqualTo(SaveData.CurrentVersion));
             Assert.That(back.Summon, Is.Not.Null);
             Assert.That(back.Summon.Pulls, Is.Empty);
             Assert.That(back.Summon.History, Is.Empty);

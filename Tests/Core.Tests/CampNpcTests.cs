@@ -223,7 +223,6 @@ namespace Convergence.Tests
         public void Saves_past_a_vendor_beat_get_the_vendor_on_load()
         {
             var old = Progression.NewGame(Real, "Old");
-            old.Version = 11;
             old.Flags.Add("npc:merchant"); old.Flags.Add("npc:alchemist"); // met under the old ThemeStart/CanBrew triggers
             foreach (var id in new[] { "greenvalley-01", "greenvalley-02", "greenvalley-03" }) old.ClearedStages.Add(id);
             old.HighestClearedStage = 2;
@@ -252,14 +251,8 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void Old_saves_migrate_with_every_npc_joined_and_new_ones_keep_their_flags()
+        public void A_save_keeps_exactly_the_npcs_it_has_met()
         {
-            var old = Progression.NewGame(Real, "Old");
-            old.Version = 3;
-            SaveSync.Sync(old);
-            Assert.That(Npcs.All(n => CampNpcs.Joined(old, n)), "a v3 save was already using every service");
-            Assert.That(old.Version, Is.EqualTo(SaveData.CurrentVersion));
-
             var fresh = Progression.NewGame(Real, "New");
             fresh.Flags.Add("npc:merchant");
             SaveSync.Sync(fresh);

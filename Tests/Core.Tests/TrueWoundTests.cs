@@ -81,16 +81,6 @@ namespace Convergence.Tests
             Assert.That(Progression.Preview(c, hero).MaxHp, Is.EqualTo(baseMax));
         }
 
-        [Test]
-        public void An_older_save_starts_with_no_wounds()
-        {
-            var s = new SaveData { Version = 36 };
-            s.Roster.Add(new HeroSave { ClassId = "knight", TrueWounds = 2 });
-            SaveSync.Sync(s);
-            Assert.That(s.Version, Is.EqualTo(SaveData.CurrentVersion));
-            Assert.That(s.Roster[0].TrueWounds, Is.EqualTo(0));
-        }
-
         /// <summary>GG-T2686 (§34.7.1): a tagged enemy skill's hit that leaves the hero standing marks one true wound
         /// (one per battle), which Commit adds to the hero; an untagged skill's hit marks none.</summary>
         static (SaveData s, HeroSave hero, BattleState st, Unit unit, Unit foe) Hit(ContentDb c, string name, string ability)

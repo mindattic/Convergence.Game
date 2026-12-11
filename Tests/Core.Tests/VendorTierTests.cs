@@ -117,25 +117,6 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void An_older_save_keeps_what_it_owns_and_gets_the_tiers_its_progress_reached()
-        {
-            var c = Real;
-            var old = Progression.NewGame(c, "Old");
-            old.Version = 12;
-            old.HighestClearedStage = VendorTiers.ClearsFor(c, 3) - 1;
-            var lateItem = Shop.Stock(c).First(i => VendorTiers.ShopTier(i) >= 5 && i.MaxStack > 1);
-            old.AddItem(lateItem.Id, 1);
-            var lateRecipe = c.Recipes.Values.First(r => r.Station == CraftStation.Forge && r.BaseItem == null && VendorTiers.RecipeTier(c, r) >= 5);
-            old.AddItem(lateRecipe.Result, 1);
-            SaveSync.Sync(old, c);
-            Assert.That(old.Version, Is.EqualTo(SaveData.CurrentVersion));
-            Assert.That(VendorTiers.ProgressTier(c, old), Is.EqualTo(3));
-            Assert.That(Shop.Stock(c, old), Does.Contain(lateItem), "an owned vendor item stays on the shelf");
-            Assert.That(VendorTiers.RecipeOpen(c, old, lateRecipe), Is.True, "a recipe whose result it owns stays listed");
-            Assert.That(old.Count(lateItem.Id), Is.EqualTo(1), "nothing owned is taken away");
-        }
-
-        [Test]
         public void The_next_rank_line_counts_crafts_to_go()
         {
             var s = new SaveData();

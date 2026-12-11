@@ -153,14 +153,5 @@ namespace Convergence.Tests
             Assert.That(rep.CampKitsEarned, Is.GreaterThanOrEqualTo(1));
             Assert.That(s.CampKitsEarned, Does.Contain("region:" + region.Id));
         }
-
-        [Test]
-        public void An_older_save_is_migrated_with_the_starting_count()
-        {
-            var s = new SaveData { Version = 34, CampKitCount = 0 };
-            SaveSync.Sync(s, null);
-            Assert.That(s.Version, Is.EqualTo(SaveData.CurrentVersion));
-            Assert.That(s.CampKitCount, Is.EqualTo(CampKits.MigratedStart));
-        }
     }
 }

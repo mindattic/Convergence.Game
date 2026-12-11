@@ -215,14 +215,8 @@ namespace Convergence.Tests
         // ── save ──
 
         [Test]
-        public void A_v37_save_starts_with_no_requests()
+        public void Requests_round_trip_through_the_save()
         {
-            var old = new SaveData { Version = 37 };
-            old.Requests["r_stale"] = new RequestSave { Item = "x" };
-            var back = SaveSync.Sync(SaveFiles.Deserialize(SaveFiles.Serialize(old)));
-            Assert.That(back.Version, Is.EqualTo(SaveData.CurrentVersion));
-            Assert.That(back.Requests, Is.Not.Null.And.Empty);
-
             var cur = new SaveData();
             cur.Requests["r_kept"] = new RequestSave { Item = "x", Joined = true };
             var kept = SaveSync.Sync(SaveFiles.Deserialize(SaveFiles.Serialize(cur)));

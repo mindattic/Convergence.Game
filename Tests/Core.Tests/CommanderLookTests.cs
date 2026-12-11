@@ -44,20 +44,19 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void A_v29_save_loads_as_they_them()
+        public void A_save_without_pronouns_loads_as_they_them()
         {
-            var old = new SaveData { Version = 29 };
+            var old = new SaveData();
             string json = SaveFiles.Serialize(old).Replace("\"CommanderPronouns\": \"TheyThem\",", "");
             Assume.That(json, Does.Not.Contain("CommanderPronouns"));
             var back = SaveSync.Sync(SaveFiles.Deserialize(json));
-            Assert.That(back.Version, Is.EqualTo(SaveData.CurrentVersion));
             Assert.That(back.CommanderPronouns, Is.EqualTo(CommanderPronouns.TheyThem));
         }
 
         [Test]
-        public void An_older_saves_stale_look_field_is_ignored()
+        public void A_stale_look_field_is_ignored()
         {
-            var old = new SaveData { Version = 29 };
+            var old = new SaveData();
             string json = SaveFiles.Serialize(old).Replace("\"CommanderPronouns\": \"TheyThem\",", "\"CommanderLook\": \"Male\", \"CommanderPronouns\": \"TheyThem\",");
             var back = SaveSync.Sync(SaveFiles.Deserialize(json));
             Assert.That(back.CommanderPronouns, Is.EqualTo(CommanderPronouns.TheyThem));

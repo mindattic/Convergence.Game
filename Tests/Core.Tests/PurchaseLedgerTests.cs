@@ -99,13 +99,11 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void A_v10_save_migrates_to_an_empty_ledger()
+        public void A_save_without_a_ledger_loads_an_empty_one()
         {
             var s = Save();
-            s.Version = 10;
             s.Purchases = null;
             var back = SaveSync.Sync(s, Real);
-            Assert.That(back.Version, Is.EqualTo(SaveData.CurrentVersion));
             Assert.That(back.Purchases, Is.Not.Null);
             Assert.That(back.Purchases.Granted, Is.Empty);
         }
