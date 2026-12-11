@@ -148,6 +148,7 @@ namespace Convergence.App
             }
             if (inn != null && !inn.Open && !string.IsNullOrEmpty(inn.Hint)) Ui.Note(inn.Hint, banner).name = "locked-inn";
             MealLine(c, s, banner); // GG-T2983
+            HuntLine(c, s, banner); // GG-T2986
             // GG-T2771: while Well Rested the banner says so; a tap opens the glossary:well-rested card.
             bool wellRested = CampRestService.WellRestedMana(s) > 0;
             if (wellRested)
@@ -605,6 +606,27 @@ namespace Convergence.App
             if (Meals.Malnourished(s)) line.AddToClassList("warn");
             banner.Add(line);
             Ui.TapTip(line, new GlossaryEntry { Id = "meal", Term = "Meals", Text = $"The party eats its chosen meal at each rest with Food (an Inn feeds it free). A meal's edge lasts {Meals.FedBattles} battles; {Meals.MalnourishedAfter} battles without one leaves the party Malnourished (-2 to every stat). Tap to choose the next meal." }, true);
+        }
+
+        /// <summary>GG-T2986: Hunt, while camped: up to <see cref="Hunting.MaxFights"/> fights against the region's game for
+        /// meat (Food) and common materials, once per camp stay.</summary>
+        private void HuntLine(ContentDb c, SaveData s, VisualElement banner)
+        {
+            var region = RegionScreen.NextRegion(c, s);
+            if (TravelRules.OnTheRoad(s) || region == null) return;
+            bool can = Hunting.CanHunt(c, s, region);
+            if (!can && !s.HuntedSinceRest) return; // no game in this region
+            var hunt = new Button(() =>
+            {
+                var stage = Hunting.NextFight(c, s, region);
+                if (stage == null) { App.Toast("No game to be found here."); return; }
+                App.Persist();
+                App.Router.Push(new BattleScreen(stage.Id));
+            }) { text = can ? "Hunt" : "Hunted: rest to hunt again", name = "camp-hunt" };
+            hunt.AddToClassList("btn");
+            Ui.SetEnabled(hunt, can);
+            banner.Add(hunt);
+            Ui.TapTip(hunt, new GlossaryEntry { Id = "hunt", Term = "Hunt", Text = $"Go after the region's game: up to {Hunting.MaxFights} fights against beasts for meat and pelts, claws and other common materials. The party can carry {Hunting.CarryLimit(s)} meat back as Food; the rest is left behind. One hunt per camp stay." }, true);
         }
 
         /// <summary>GG-T2983: picks the meal for the next rest.</summary>

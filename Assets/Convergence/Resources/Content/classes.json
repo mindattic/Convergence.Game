@@ -30517,7 +30517,8 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Hopper",
-    "Remains": "corpse"
+    "Remains": "corpse",
+    "Meat": 1
   },
   {
     "Id": "rabbit01",
@@ -30586,7 +30587,8 @@
     "SnakeSegments": 0,
     "Brain": "Hopper",
     "Remains": "corpse",
-    "PortraitVariant": 1
+    "PortraitVariant": 1,
+    "Meat": 1
   },
   {
     "Id": "rabbit02",
@@ -30655,7 +30657,8 @@
     "SnakeSegments": 0,
     "Brain": "Hopper",
     "Remains": "corpse",
-    "PortraitVariant": 2
+    "PortraitVariant": 2,
+    "Meat": 2
   },
   {
     "Id": "squirrel00",
@@ -30723,7 +30726,8 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Skirmisher",
-    "Remains": "corpse"
+    "Remains": "corpse",
+    "Meat": 1
   },
   {
     "Id": "squirrel01",
@@ -30792,7 +30796,8 @@
     "SnakeSegments": 0,
     "Brain": "Skirmisher",
     "Remains": "corpse",
-    "PortraitVariant": 1
+    "PortraitVariant": 1,
+    "Meat": 1
   },
   {
     "Id": "squirrel02",
@@ -30861,7 +30866,8 @@
     "SnakeSegments": 0,
     "Brain": "Skirmisher",
     "Remains": "corpse",
-    "PortraitVariant": 2
+    "PortraitVariant": 2,
+    "Meat": 2
   },
   {
     "Id": "capling00",
@@ -30931,7 +30937,8 @@
     "Brain": "Sluggish",
     "Remains": "corpse",
     "OnHitBuff": "sleep",
-    "OnHitChance": 0.15
+    "OnHitChance": 0.15,
+    "Meat": 1
   },
   {
     "Id": "capling01",
@@ -31002,7 +31009,8 @@
     "Remains": "corpse",
     "PortraitVariant": 1,
     "OnHitBuff": "sleep",
-    "OnHitChance": 0.15
+    "OnHitChance": 0.15,
+    "Meat": 1
   },
   {
     "Id": "capling02",
@@ -31073,7 +31081,8 @@
     "Remains": "corpse",
     "PortraitVariant": 2,
     "OnHitBuff": "sleep",
-    "OnHitChance": 0.15
+    "OnHitChance": 0.15,
+    "Meat": 2
   },
   {
     "Id": "boar00",
@@ -31141,7 +31150,8 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Berserker",
-    "Remains": "corpse"
+    "Remains": "corpse",
+    "Meat": 4
   },
   {
     "Id": "boar01",
@@ -31210,7 +31220,8 @@
     "SnakeSegments": 0,
     "Brain": "Berserker",
     "Remains": "corpse",
-    "PortraitVariant": 1
+    "PortraitVariant": 1,
+    "Meat": 4
   },
   {
     "Id": "boar02",
@@ -31279,7 +31290,8 @@
     "SnakeSegments": 0,
     "Brain": "Berserker",
     "Remains": "corpse",
-    "PortraitVariant": 2
+    "PortraitVariant": 2,
+    "Meat": 5
   },
   {
     "Id": "deer00",
@@ -31347,7 +31359,8 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Flee",
-    "Remains": "corpse"
+    "Remains": "corpse",
+    "Meat": 2
   },
   {
     "Id": "deer01",
@@ -31416,7 +31429,8 @@
     "SnakeSegments": 0,
     "Brain": "Flee",
     "Remains": "corpse",
-    "PortraitVariant": 1
+    "PortraitVariant": 1,
+    "Meat": 2
   },
   {
     "Id": "deer02",
@@ -31485,7 +31499,8 @@
     "SnakeSegments": 0,
     "Brain": "Flee",
     "Remains": "corpse",
-    "PortraitVariant": 2
+    "PortraitVariant": 2,
+    "Meat": 3
   },
   {
     "Id": "fox00",
@@ -31553,7 +31568,8 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Stalker",
-    "Remains": "corpse"
+    "Remains": "corpse",
+    "Meat": 2
   },
   {
     "Id": "fox01",
@@ -31622,7 +31638,8 @@
     "SnakeSegments": 0,
     "Brain": "Stalker",
     "Remains": "corpse",
-    "PortraitVariant": 1
+    "PortraitVariant": 1,
+    "Meat": 2
   },
   {
     "Id": "fox02",
@@ -31691,7 +31708,8 @@
     "SnakeSegments": 0,
     "Brain": "Stalker",
     "Remains": "corpse",
-    "PortraitVariant": 2
+    "PortraitVariant": 2,
+    "Meat": 3
   },
   {
     "Id": "bear00",
@@ -31759,7 +31777,8 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Berserker",
-    "Remains": "corpse"
+    "Remains": "corpse",
+    "Meat": 4
   },
   {
     "Id": "bear01",
@@ -31828,7 +31847,8 @@
     "SnakeSegments": 0,
     "Brain": "Berserker",
     "Remains": "corpse",
-    "PortraitVariant": 1
+    "PortraitVariant": 1,
+    "Meat": 4
   },
   {
     "Id": "bear02",
@@ -31897,7 +31917,8 @@
     "SnakeSegments": 0,
     "Brain": "Berserker",
     "Remains": "corpse",
-    "PortraitVariant": 2
+    "PortraitVariant": 2,
+    "Meat": 5
   },
   {
     "Id": "badger00",
@@ -31965,7 +31986,8 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Guardian",
-    "Remains": "corpse"
+    "Remains": "corpse",
+    "Meat": 2
   },
   {
     "Id": "badger01",
@@ -32034,7 +32056,8 @@
     "SnakeSegments": 0,
     "Brain": "Guardian",
     "Remains": "corpse",
-    "PortraitVariant": 1
+    "PortraitVariant": 1,
+    "Meat": 2
   },
   {
     "Id": "badger02",
@@ -32103,7 +32126,8 @@
     "SnakeSegments": 0,
     "Brain": "Guardian",
     "Remains": "corpse",
-    "PortraitVariant": 2
+    "PortraitVariant": 2,
+    "Meat": 3
   },
   {
     "Id": "wildgoat00",
@@ -32171,7 +32195,8 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Hopper",
-    "Remains": "corpse"
+    "Remains": "corpse",
+    "Meat": 2
   },
   {
     "Id": "wildgoat01",
@@ -32240,7 +32265,8 @@
     "SnakeSegments": 0,
     "Brain": "Hopper",
     "Remains": "corpse",
-    "PortraitVariant": 1
+    "PortraitVariant": 1,
+    "Meat": 2
   },
   {
     "Id": "wildgoat02",
@@ -32309,7 +32335,8 @@
     "SnakeSegments": 0,
     "Brain": "Hopper",
     "Remains": "corpse",
-    "PortraitVariant": 2
+    "PortraitVariant": 2,
+    "Meat": 3
   },
   {
     "Id": "grouse00",
@@ -32377,7 +32404,8 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Flee",
-    "Remains": "corpse"
+    "Remains": "corpse",
+    "Meat": 1
   },
   {
     "Id": "grouse01",
@@ -32446,7 +32474,8 @@
     "SnakeSegments": 0,
     "Brain": "Flee",
     "Remains": "corpse",
-    "PortraitVariant": 1
+    "PortraitVariant": 1,
+    "Meat": 1
   },
   {
     "Id": "grouse02",
@@ -32515,7 +32544,8 @@
     "SnakeSegments": 0,
     "Brain": "Flee",
     "Remains": "corpse",
-    "PortraitVariant": 2
+    "PortraitVariant": 2,
+    "Meat": 2
   },
   {
     "Id": "pheasant00",
@@ -32583,7 +32613,8 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Flee",
-    "Remains": "corpse"
+    "Remains": "corpse",
+    "Meat": 1
   },
   {
     "Id": "pheasant01",
@@ -32652,7 +32683,8 @@
     "SnakeSegments": 0,
     "Brain": "Flee",
     "Remains": "corpse",
-    "PortraitVariant": 1
+    "PortraitVariant": 1,
+    "Meat": 1
   },
   {
     "Id": "pheasant02",
@@ -32721,7 +32753,8 @@
     "SnakeSegments": 0,
     "Brain": "Flee",
     "Remains": "corpse",
-    "PortraitVariant": 2
+    "PortraitVariant": 2,
+    "Meat": 2
   },
   {
     "Id": "hedgehog00",
@@ -32789,7 +32822,8 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Guardian",
-    "Remains": "corpse"
+    "Remains": "corpse",
+    "Meat": 1
   },
   {
     "Id": "hedgehog01",
@@ -32858,7 +32892,8 @@
     "SnakeSegments": 0,
     "Brain": "Guardian",
     "Remains": "corpse",
-    "PortraitVariant": 1
+    "PortraitVariant": 1,
+    "Meat": 1
   },
   {
     "Id": "hedgehog02",
@@ -32927,7 +32962,8 @@
     "SnakeSegments": 0,
     "Brain": "Guardian",
     "Remains": "corpse",
-    "PortraitVariant": 2
+    "PortraitVariant": 2,
+    "Meat": 2
   },
   {
     "Id": "snowhare00",
@@ -32995,7 +33031,8 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Hopper",
-    "Remains": "corpse"
+    "Remains": "corpse",
+    "Meat": 1
   },
   {
     "Id": "snowhare01",
@@ -33064,7 +33101,8 @@
     "SnakeSegments": 0,
     "Brain": "Hopper",
     "Remains": "corpse",
-    "PortraitVariant": 1
+    "PortraitVariant": 1,
+    "Meat": 1
   },
   {
     "Id": "snowhare02",
@@ -33133,7 +33171,8 @@
     "SnakeSegments": 0,
     "Brain": "Hopper",
     "Remains": "corpse",
-    "PortraitVariant": 2
+    "PortraitVariant": 2,
+    "Meat": 2
   },
   {
     "Id": "elk00",
@@ -33201,7 +33240,8 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Guardian",
-    "Remains": "corpse"
+    "Remains": "corpse",
+    "Meat": 4
   },
   {
     "Id": "elk01",
@@ -33270,7 +33310,8 @@
     "SnakeSegments": 0,
     "Brain": "Guardian",
     "Remains": "corpse",
-    "PortraitVariant": 1
+    "PortraitVariant": 1,
+    "Meat": 4
   },
   {
     "Id": "elk02",
@@ -33339,7 +33380,8 @@
     "SnakeSegments": 0,
     "Brain": "Guardian",
     "Remains": "corpse",
-    "PortraitVariant": 2
+    "PortraitVariant": 2,
+    "Meat": 5
   },
   {
     "Id": "coyote00",
@@ -33407,7 +33449,8 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Pack",
-    "Remains": "corpse"
+    "Remains": "corpse",
+    "Meat": 2
   },
   {
     "Id": "coyote01",
@@ -33476,7 +33519,8 @@
     "SnakeSegments": 0,
     "Brain": "Pack",
     "Remains": "corpse",
-    "PortraitVariant": 1
+    "PortraitVariant": 1,
+    "Meat": 2
   },
   {
     "Id": "coyote02",
@@ -33545,7 +33589,8 @@
     "SnakeSegments": 0,
     "Brain": "Pack",
     "Remains": "corpse",
-    "PortraitVariant": 2
+    "PortraitVariant": 2,
+    "Meat": 3
   },
   {
     "Id": "jackal00",
@@ -33613,7 +33658,8 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Pack",
-    "Remains": "corpse"
+    "Remains": "corpse",
+    "Meat": 2
   },
   {
     "Id": "jackal01",
@@ -33682,7 +33728,8 @@
     "SnakeSegments": 0,
     "Brain": "Pack",
     "Remains": "corpse",
-    "PortraitVariant": 1
+    "PortraitVariant": 1,
+    "Meat": 2
   },
   {
     "Id": "jackal02",
@@ -33751,7 +33798,8 @@
     "SnakeSegments": 0,
     "Brain": "Pack",
     "Remains": "corpse",
-    "PortraitVariant": 2
+    "PortraitVariant": 2,
+    "Meat": 3
   },
   {
     "Id": "bobcat00",
@@ -33819,7 +33867,8 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Stalker",
-    "Remains": "corpse"
+    "Remains": "corpse",
+    "Meat": 2
   },
   {
     "Id": "bobcat01",
@@ -33888,7 +33937,8 @@
     "SnakeSegments": 0,
     "Brain": "Stalker",
     "Remains": "corpse",
-    "PortraitVariant": 1
+    "PortraitVariant": 1,
+    "Meat": 2
   },
   {
     "Id": "bobcat02",
@@ -33957,7 +34007,8 @@
     "SnakeSegments": 0,
     "Brain": "Stalker",
     "Remains": "corpse",
-    "PortraitVariant": 2
+    "PortraitVariant": 2,
+    "Meat": 3
   },
   {
     "Id": "lynx00",
@@ -34025,7 +34076,8 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Stalker",
-    "Remains": "corpse"
+    "Remains": "corpse",
+    "Meat": 2
   },
   {
     "Id": "lynx01",
@@ -34094,7 +34146,8 @@
     "SnakeSegments": 0,
     "Brain": "Stalker",
     "Remains": "corpse",
-    "PortraitVariant": 1
+    "PortraitVariant": 1,
+    "Meat": 2
   },
   {
     "Id": "lynx02",
@@ -34163,7 +34216,8 @@
     "SnakeSegments": 0,
     "Brain": "Stalker",
     "Remains": "corpse",
-    "PortraitVariant": 2
+    "PortraitVariant": 2,
+    "Meat": 3
   },
   {
     "Id": "cougar00",
@@ -34231,7 +34285,8 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Stalker",
-    "Remains": "corpse"
+    "Remains": "corpse",
+    "Meat": 4
   },
   {
     "Id": "cougar01",
@@ -34300,7 +34355,8 @@
     "SnakeSegments": 0,
     "Brain": "Stalker",
     "Remains": "corpse",
-    "PortraitVariant": 1
+    "PortraitVariant": 1,
+    "Meat": 4
   },
   {
     "Id": "cougar02",
@@ -34369,7 +34425,8 @@
     "SnakeSegments": 0,
     "Brain": "Stalker",
     "Remains": "corpse",
-    "PortraitVariant": 2
+    "PortraitVariant": 2,
+    "Meat": 5
   },
   {
     "Id": "hermitcrab00",
@@ -34437,7 +34494,8 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Guardian",
-    "Remains": "corpse"
+    "Remains": "corpse",
+    "Meat": 1
   },
   {
     "Id": "hermitcrab01",
@@ -34506,7 +34564,8 @@
     "SnakeSegments": 0,
     "Brain": "Guardian",
     "Remains": "corpse",
-    "PortraitVariant": 1
+    "PortraitVariant": 1,
+    "Meat": 1
   },
   {
     "Id": "hermitcrab02",
@@ -34575,7 +34634,8 @@
     "SnakeSegments": 0,
     "Brain": "Guardian",
     "Remains": "corpse",
-    "PortraitVariant": 2
+    "PortraitVariant": 2,
+    "Meat": 2
   },
   {
     "Id": "fiddlercrab00",
@@ -34643,7 +34703,8 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Skirmisher",
-    "Remains": "corpse"
+    "Remains": "corpse",
+    "Meat": 1
   },
   {
     "Id": "fiddlercrab01",
@@ -34712,7 +34773,8 @@
     "SnakeSegments": 0,
     "Brain": "Skirmisher",
     "Remains": "corpse",
-    "PortraitVariant": 1
+    "PortraitVariant": 1,
+    "Meat": 1
   },
   {
     "Id": "fiddlercrab02",
@@ -34781,7 +34843,8 @@
     "SnakeSegments": 0,
     "Brain": "Skirmisher",
     "Remains": "corpse",
-    "PortraitVariant": 2
+    "PortraitVariant": 2,
+    "Meat": 2
   },
   {
     "Id": "axolotl00",
@@ -34849,7 +34912,8 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Sluggish",
-    "Remains": "corpse"
+    "Remains": "corpse",
+    "Meat": 1
   },
   {
     "Id": "axolotl01",
@@ -34918,7 +34982,8 @@
     "SnakeSegments": 0,
     "Brain": "Sluggish",
     "Remains": "corpse",
-    "PortraitVariant": 1
+    "PortraitVariant": 1,
+    "Meat": 1
   },
   {
     "Id": "axolotl02",
@@ -34987,7 +35052,8 @@
     "SnakeSegments": 0,
     "Brain": "Sluggish",
     "Remains": "corpse",
-    "PortraitVariant": 2
+    "PortraitVariant": 2,
+    "Meat": 2
   },
   {
     "Id": "sandlizard00",
@@ -35055,7 +35121,8 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Ambusher",
-    "Remains": "corpse"
+    "Remains": "corpse",
+    "Meat": 2
   },
   {
     "Id": "sandlizard01",
@@ -35124,7 +35191,8 @@
     "SnakeSegments": 0,
     "Brain": "Ambusher",
     "Remains": "corpse",
-    "PortraitVariant": 1
+    "PortraitVariant": 1,
+    "Meat": 2
   },
   {
     "Id": "sandlizard02",
@@ -35193,7 +35261,8 @@
     "SnakeSegments": 0,
     "Brain": "Ambusher",
     "Remains": "corpse",
-    "PortraitVariant": 2
+    "PortraitVariant": 2,
+    "Meat": 3
   },
   {
     "Id": "heron00",
@@ -35261,7 +35330,8 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Kiter",
-    "Remains": "corpse"
+    "Remains": "corpse",
+    "Meat": 2
   },
   {
     "Id": "heron01",
@@ -35330,7 +35400,8 @@
     "SnakeSegments": 0,
     "Brain": "Kiter",
     "Remains": "corpse",
-    "PortraitVariant": 1
+    "PortraitVariant": 1,
+    "Meat": 2
   },
   {
     "Id": "heron02",
@@ -35399,7 +35470,8 @@
     "SnakeSegments": 0,
     "Brain": "Kiter",
     "Remains": "corpse",
-    "PortraitVariant": 2
+    "PortraitVariant": 2,
+    "Meat": 3
   },
   {
     "Id": "adder00",
@@ -35469,7 +35541,8 @@
     "Brain": "Ambusher",
     "Remains": "corpse",
     "OnHitBuff": "poisoned",
-    "OnHitChance": 0.35
+    "OnHitChance": 0.35,
+    "Meat": 2
   },
   {
     "Id": "adder01",
@@ -35540,7 +35613,8 @@
     "Remains": "corpse",
     "PortraitVariant": 1,
     "OnHitBuff": "poisoned",
-    "OnHitChance": 0.35
+    "OnHitChance": 0.35,
+    "Meat": 2
   },
   {
     "Id": "adder02",
@@ -35611,7 +35685,8 @@
     "Remains": "corpse",
     "PortraitVariant": 2,
     "OnHitBuff": "poisoned",
-    "OnHitChance": 0.35
+    "OnHitChance": 0.35,
+    "Meat": 3
   },
   {
     "Id": "buffalo00",
@@ -35679,7 +35754,8 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Berserker",
-    "Remains": "corpse"
+    "Remains": "corpse",
+    "Meat": 4
   },
   {
     "Id": "buffalo01",
@@ -35748,7 +35824,8 @@
     "SnakeSegments": 0,
     "Brain": "Berserker",
     "Remains": "corpse",
-    "PortraitVariant": 1
+    "PortraitVariant": 1,
+    "Meat": 4
   },
   {
     "Id": "buffalo02",
@@ -35817,6 +35894,7 @@
     "SnakeSegments": 0,
     "Brain": "Berserker",
     "Remains": "corpse",
-    "PortraitVariant": 2
+    "PortraitVariant": 2,
+    "Meat": 5
   }
 ]

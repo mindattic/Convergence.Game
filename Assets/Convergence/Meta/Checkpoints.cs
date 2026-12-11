@@ -324,6 +324,7 @@ namespace Convergence.Meta
             foreach (var h in s.Roster) if (h != null) h.Hp = 0;
             // GG-T2980: a rest at a camp or settlement brings every road's foes back to their starting odds
             foreach (var road in s.Roads.Values) road?.Quelled?.Clear();
+            s.HuntedSinceRest = false; // GG-T2986: a rest makes another hunt possible
         }
     }
 }

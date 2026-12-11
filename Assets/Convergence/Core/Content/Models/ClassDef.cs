@@ -317,6 +317,8 @@ namespace Convergence.Core.Content
         public string Trap;
         /// <summary>Snake body segments grown behind this head at spawn (0 = not a snake).</summary>
         public int SnakeSegments;
+        /// <summary>GG-T2986: Food a GameAnimal yields when the party kills it on a hunt (0 = none).</summary>
+        public int Meat;
         /// <summary>Hero role (§25.13): Tank, Healer, Mage, Striker or Support — what the class is for in a party.</summary>
         public string Role;
         /// <summary>Support action (§1.2.3, GG-T187) this class performs when chained to a pincer attacker; null = the

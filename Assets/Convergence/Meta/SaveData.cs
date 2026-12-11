@@ -249,6 +249,10 @@ namespace Convergence.Meta
         public string FedOn;
         public int FedBattles;
         public int Hungry;
+        /// <summary>GG-T2986 (<see cref="Hunting"/>): the hunt under way (null = none), and whether the party has hunted since
+        /// its last rest (one hunt per camp stay).</summary>
+        public HuntSave Hunt;
+        public bool HuntedSinceRest;
         /// <summary>Hunts taken per region, keyed by region id (<see cref="LibraryBattles"/>).</summary>
         public Dictionary<string, int> HuntCounts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
         /// <summary>At camp, off the road (<see cref="TravelRules.OnTheRoad"/>). GG-T1790: a new game starts at camp.</summary>

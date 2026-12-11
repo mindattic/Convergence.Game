@@ -174,6 +174,7 @@ namespace Convergence.Meta
             // GG-T2680 (§34.5.3): Well Rested was in this battle (Build); it lasts a number of stages fought, whatever the
             // outcome, counted here before a wipe's checkpoint can rest anywhere.
             if (s.WellRested > 0) rep.WellRestedLeft = CampRestService.AfterStage(s);
+            if (Hunting.IsStage(battle.Stage.Id)) rep.HuntMeat = Hunting.AfterFight(c, s, battle); // GG-T2986
             bool wasHungry = Meals.Malnourished(s);
             Meals.AfterBattle(s); // GG-T2983
             rep.Malnourished = Meals.Malnourished(s) && !wasHungry;
