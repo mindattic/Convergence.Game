@@ -69,11 +69,11 @@ segment replayable alone from the chapter select.
 
 | # | Party (roles, as heroes by role name) | Level | Gear | Also given |
 |---|---|---|---|---|
-| 1 | the Knight, the Barbarian, the Cleric | 5 | starter weapons, the Wayfarer set | 200 g, 1 potion |
-| 2 | the Knight, the Barbarian, the Cleric, the Thief | 9 | Apprentice set pieces, one empty weapon slot to forge into | 600 g, the town's ore in the bag, the recipe open |
+| 1 | the Knight, the Barbarian, the Cleric | 2 | starter weapons, the Wayfarer set | 200 g, 1 potion |
+| 2 | the Knight, the Barbarian, the Cleric, the Thief | 7 | Apprentice set pieces, one empty weapon slot to forge into | 600 g, the town's ore in the bag, the recipe open |
 | 3 | the Ronin, the Warden, the Red Mage (the hire makes 4) | 14 | Journeyman gear, one enchant | 1,500 g (exactly one Summon), 0 SP before the find |
-| 4 | the Warden, a Fen-dark witch, the Thief, the Cleric | 18 | Journeyman gear | 1 Camp Kit, Meat and one town ingredient, party at about 55% HP with one true wound |
-| 5 | an Ember knight, the Barbarian, the Cleric, the Red Mage | 24 | Expert set, one gem | full orb bank at start, two potions |
+| 4 | the Warden, a Fen-dark witch, the Thief, the Cleric | 17 | Journeyman gear | 1 Camp Kit, Meat and one town ingredient, party at about 55% HP with one true wound |
+| 5 | an Ember knight, the Barbarian, the Cleric, the Red Mage | 25 | Expert set (gems parked) | full orb bank at start, two potions |
 | 6 | a Street courier, a Street fighter, the Red Mage, the Cleric | 37 | Master sets, enchanted | a full ability bar so the late kit shows |
 
 Exact class ids, items and numbers are GG-T2913's to fill from the content as it stands when built; the rule is one
