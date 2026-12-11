@@ -28,7 +28,7 @@ namespace Convergence.Tests
             Assert.That(beam.ApplyBuff, Is.EqualTo("silenced"));
             Assert.That(beam.RecoverSeconds, Is.GreaterThan(0f), "a heavy beam recovers longer");
             var anchorStages = db.Campaign.Themes.Where(t => t.Id == "cave").SelectMany(t => t.Stages).ToList();
-            Assert.That(anchorStages.Any(id => db.Stages[id].Waves.Any(w => w.Enemies.Any(e => e.Class == "voidsentinel"))), "placed in the Anchor Wastes");
+            Assert.That(anchorStages.Any(id => db.Stages[id].Waves.Any(w => w.Enemies.Any(e => e.Class == "voidsentinel"))), "placed in the Hoarfrost");
         }
 
         [Test]

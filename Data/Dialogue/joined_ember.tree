@@ -15,7 +15,7 @@ node walked hero
   -> rivers
 
 node signed hero
-  You fight the Choir. So do we. That's enough of an oath for the Shardfall.
+  You fight the Choir. So do we. That's enough of an oath for the Ember Reach.
   -> rivers
 
 node rivers hero
@@ -36,7 +36,7 @@ node want_truth hero
   -> cult
 
 node unsure hero
-  An honest answer. The Shardfall's full of people who decided too early. Some of them are still burning.
+  An honest answer. The Ember Reach's full of people who decided too early. Some of them are still burning.
   -> cult
 
 node lead hero
@@ -48,7 +48,7 @@ node cult hero
   -> answer
 
 node answer commander
-  Far off over the Shardfall, a red glow pulses once and fades.
+  Far off over the Ember Reach, a red glow pulses once and fades.
   * Then we stop them, and we bring your friends home if we can. -> home
     do: AddTrust $hero 8
   * You chose differently. That's what matters to me. -> chose
@@ -60,7 +60,7 @@ node home hero
   Home. I haven't heard anyone say that word kindly in years. My blade's yours, Commander.
 
 node chose hero
-  I did choose. Some nights I'm not sure I chose right. Ask me again when we've seen the Shardfall together.
+  I did choose. Some nights I'm not sure I chose right. Ask me again when we've seen the Ember Reach together.
 
 node hesitate hero
   I won't. That's the worst thing about the Ember, Commander. We never hesitate.

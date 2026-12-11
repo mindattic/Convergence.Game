@@ -61,7 +61,7 @@ namespace Convergence.Tests
             int campaignLevels = c.CampaignStages().Count;
             Assert.That(c.ArmorSetOrder.Min(s => s.Level), Is.EqualTo(1));
             Assert.That(c.ArmorSetOrder.Max(s => s.Level), Is.EqualTo(campaignLevels));
-            // GG-T357: the top set also tracks the campaign's last level (Morrow's Shadow III), not just its length.
+            // GG-T357: the top set also tracks the campaign's last level (Ashfells III), not just its length.
             var lastStage = c.CampaignStages().Last();
             Assert.That(c.ArmorSetOrder.Max(s => s.Level), Is.EqualTo(Progression.StageRecommendedLevel(c, Progression.NewGame(c, "T"), lastStage)));
             // No stretch of the campaign more than five levels long without a new set.

@@ -28,7 +28,7 @@ namespace Convergence.Tests
                 Assert.That(c.HasTag("Sentient"), Is.True, $"{id}: an order that plans its pincers");
                 Assert.That(c.DropTable, Is.EqualTo("infernalist"), id);
                 Assert.That(c.Resistances[DamageType.Fire], Is.LessThan(1f), $"{id}: born of the Ember");
-                Assert.That(shardfall.Any(s => db.Stages[s].Waves.Any(w => w.Enemies.Any(e => e.Class == id))), $"{id} marches in the Shardfall");
+                Assert.That(shardfall.Any(s => db.Stages[s].Waves.Any(w => w.Enemies.Any(e => e.Class == id))), $"{id} marches in the Ember Reach");
             }
             Assert.That(Family.Select(id => db.Classes[id].Brain).Distinct().Count(), Is.EqualTo(4), "four roles");
         }

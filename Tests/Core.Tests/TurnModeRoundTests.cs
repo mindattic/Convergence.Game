@@ -665,7 +665,7 @@ namespace Convergence.Tests
 
         private static readonly string[] Three = { "knight", "cleric", "mage" };
 
-        /// <summary>TurnModeAnyHeroTests' flood rule (the Drowned Arks' tide, §14.20.4): at BattleStart (4,6) and (4,5) are
+        /// <summary>TurnModeAnyHeroTests' flood rule (the drowned Arks' tide, §14.20.4): at BattleStart (4,6) and (4,5) are
         /// flooded, or a timed "rise" is scheduled to flood (5,7) after 6 s; a hero standing in the flood is soaked (Warm)
         /// at its TurnStart and its TurnEnd. <paramref name="summon"/>: a hero's TurnEnd in the flood also brings a goblin
         /// at (5,2), a rule summon joining mid-round.</summary>

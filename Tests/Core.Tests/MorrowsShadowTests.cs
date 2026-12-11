@@ -8,14 +8,14 @@ using static Convergence.Tests.TestKit;
 
 namespace Convergence.Tests
 {
-    /// <summary>Morrow's Shadow (GG-T348, BIBLE §22.3.4, STORY.md §5): the Ashfells, the campaign's sixth region
+    /// <summary>The Ashfells (GG-T348, BIBLE §22.3.4, STORY.md §5): the campaign's sixth region
     /// (docs/REGIONS.md), between the Ember Reach and the Hoarfrost, from the owner's ten
     /// landscapes of a colossal moon over cracked plains with floating rocks. Where Morrow hangs lowest and its pull lifts
     /// stone: the Nearing made visible. Void Sentinels, the Ember (Infernalists, Hellspawn) and moon-changed Wild; the
     /// Demon Lord stands in as its boss until the owner makes a unique one.</summary>
     public class MorrowsShadowTests
     {
-        /// <summary>The hand-crafted Morrow's Shadow stages the dark and roster checks cover.</summary>
+        /// <summary>The hand-crafted Ashfells stages the dark and roster checks cover.</summary>
         private static readonly string[] Stages = { "morrowsshadow-01", "morrowsshadow-02", "morrowsshadow-03" };
 
         /// <summary>The region's campaign order: the Demon Lord's stage (morrowsshadow-03) comes last.</summary>

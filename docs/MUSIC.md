@@ -47,16 +47,16 @@ spectrograms. `Moonlit Conflict (1)` was a byte-identical copy of `Moonlit Confl
 | shardfall-00 | Mineral Dark | shardfall-00 | D minor, flat-out, crystalline top |
 | grounded-arks-00 | Propulsive Groove | Arkgrave | steady groove |
 | arkgrave-march-00 | Propulsive Groove (1) | Arkgrave | the same groove, longer |
-| anchor-pulse-00 | Propulsive Pulse | Anchor Wastes | A minor, pulsing, builds to the end |
+| anchor-pulse-00 | Propulsive Pulse | the Hoarfrost | A minor, pulsing, builds to the end |
 | winters-edge-00 | Winter's Edge | The Still | A minor, cold, measured |
 | still-frost-00 | Winter's Edge (1) | The Still | sparser take |
 | neon-steel-rush-00 | Neon Steel Rush | Halcyon | electronic, heaviest bass in the set |
 | heartbeat-of-the-brave-00 | 勇者の鼓動 ("the brave one's heartbeat") | The Free Holds | warm, folk-heroic, nearest to the moors tracks |
 | neon-breakbeat-00 | Neon Breakbeat | The Underspire | breakbeat, short (62 s) |
 | the-final-signal-00 | 最終決戦の合図 ("signal of the final battle") | Choir's Cathedral | D minor, big, final-chapter |
-| last-stand-horn-00 | 最終決戦の合図 (1) | Morrow's Shadow | the brighter, heavier take |
+| last-stand-horn-00 | 最終決戦の合図 (1) | the Ashfells | the brighter, heavier take |
 
-Regions with no music of their own yet (they borrow): The Bloom, The Drowned Arks, Deep Shardfall, Under the
+Regions with no music of their own yet (they borrow): The Reddenwood, The drowned Arks, the deep Ember Reach, Under the
 Anchors.
 
 ## Moments (GG-T458)
@@ -89,9 +89,9 @@ own track. The boss track then stays for the rest of the stage. A Crucible run n
 
 Target: six per region (90 battle tracks) plus four to six for the Camp. Have 17 battle + 2 Camp.
 
-1. **Regions with none (8):** two each for The Bloom, The Drowned Arks, Deep Shardfall, Under the Anchors.
-2. **Regions with one (6):** one more each for Anchor Wastes, Halcyon, Choir's Cathedral, The Free Holds,
-   The Underspire, Morrow's Shadow.
+1. **Regions with none (8):** two each for The Reddenwood, The drowned Arks, the deep Ember Reach, Under the Anchors.
+2. **Regions with one (6):** one more each for the Hoarfrost, Halcyon, Choir's Cathedral, The Free Holds,
+   The Underspire, the Ashfells.
 3. **Moments (7):** title theme, regional boss, final boss (the Hierarch), Crucible arena, story/dialogue
    underscore, victory/results, defeat. Each goes straight into its `MomentMusic` list; no code change needed.
 4. **Depth:** the rest of the six per region (about 59 more) and 2–4 more Camp tracks.
@@ -102,20 +102,20 @@ Use Instrumental, and generate two takes per prompt (pick the better, or keep bo
 favour takes that end at full energy rather than with a long fade; the converter trims silence but cannot
 undo a fade.
 
-**The Bloom** (something fell from the sky and grew; alien, overgrown, uncanny)
-- *Bloom Overgrowth*: `instrumental orchestral battle music, eerie alien wonder, shimmering bell textures, detuned
+**The Reddenwood** (something fell from the sky and grew; alien, overgrown, uncanny)
+- *Reddenwood Overgrowth*: `instrumental orchestral battle music, eerie alien wonder, shimmering bell textures, detuned
   synth pads over taut string ostinato, deep taiko hits, otherworldly choir oohs, 130 bpm, tense and beautiful,
   loopable, no fade out`
 - *Spores on the Wind*: `instrumental fantasy battle theme, bioluminescent and strange, plucked harp and glassy
   synth arpeggios, pulsing low strings, tribal percussion, brass swells, D minor, 140 bpm, loopable, no fade out`
 
-**The Drowned Arks** (grounded ships sinking under a rising tide)
+**The drowned Arks** (grounded ships sinking under a rising tide)
 - *Rising Tide*: `instrumental dark nautical battle music, low brass and cello ostinato, rolling timpani like waves,
   creaking wood percussion, wordless male choir, accordion drone, 120 bpm, heavy and relentless, loopable`
 - *Hulls Under Water*: `instrumental swamp battle theme, murky and urgent, bowed double bass, muted brass stabs,
   water-drum percussion, dulcimer melody, minor key, 135 bpm, loopable, no fade out`
 
-**Deep Shardfall** (deep under the crystal desert)
+**The deep Ember Reach** (deep under the crystal desert)
 - *Crystal Depths*: `instrumental desert battle music, middle-eastern scale, oud and ney flute lead, darbuka and
   frame drums, glassy crystal chimes, heavy low strings, E phrygian, 145 bpm, intense, loopable`
 - *Shards Below*: `instrumental cavern battle theme, resonant crystal mallets, driving cello ostinato, war drums,
@@ -127,7 +127,7 @@ undo a fade.
 - *Pylon Dark*: `instrumental dark orchestral battle theme, ticking clockwork rhythm, deep brass, choir stabs,
   sub bass drone, tense minor key, 128 bpm, loopable, no fade out`
 
-**Anchor Wastes** (cold wastes, ice maulers, the Cyclops)
+**The Hoarfrost** (cold wastes, ice maulers, the Cyclops)
 - *Frozen Anchors*: `instrumental orchestral battle music, icy and driving, staccato strings, glockenspiel and
   celesta sparkle over war drums, French horn melody, A minor, 145 bpm, loopable`
 
@@ -147,7 +147,7 @@ undo a fade.
 - *Cracking Floor*: `instrumental dark electronic orchestral battle music, glitchy breakbeat drums, deep reese bass,
   staccato strings, distant bells, claustrophobic, 165 bpm, loopable`
 
-**Morrow's Shadow** (the final postgame region)
+**The Ashfells** (the final postgame region)
 - *Morrow's Edge*: `instrumental epic final-dungeon battle music, relentless strings and brass, choir, double-time
   war drums, ominous organ undertone, heroic melody breaking through, C minor, 155 bpm, loopable, no fade out`
 

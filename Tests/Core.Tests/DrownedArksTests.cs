@@ -5,7 +5,7 @@ using static Convergence.Tests.TestKit;
 
 namespace Convergence.Tests
 {
-    /// <summary>The Drowned Arks' region rule (GG-T362, BIBLE §14.20.4): a tide that rises row by row from the party's
+    /// <summary>The drowned Arks' region rule (GG-T362, BIBLE §14.20.4): a tide that rises row by row from the party's
     /// side, slows and wets whoever stands in it, and the three drowned monsters built around it.</summary>
     public class DrownedArksTests
     {

@@ -32,7 +32,7 @@ namespace Convergence.Tests
                 Assert.That(c.Remains, Is.EqualTo("gravestone"), $"{id}: the Watch rises unless its grave is smashed");
                 Assert.That(c.Resistances[DamageType.Ice], Is.LessThan(1f), $"{id}: cold");
                 Assert.That(c.Resistances[DamageType.Fire], Is.GreaterThan(1f), $"{id}: fire undoes them");
-                Assert.That(wastes.Any(s => db.Stages[s].Waves.Any(w => w.Enemies.Any(e => e.Class == id))), $"{id} guards the Anchor Wastes");
+                Assert.That(wastes.Any(s => db.Stages[s].Waves.Any(w => w.Enemies.Any(e => e.Class == id))), $"{id} guards the Hoarfrost");
             }
             Assert.That(Family.Select(id => db.Classes[id].Brain).Distinct().Count(), Is.EqualTo(3), "three roles");
             Assert.That(db.Classes["wraithknight01"].Brain, Is.EqualTo(Brain.Sentinel), "the Sentry holds its post");

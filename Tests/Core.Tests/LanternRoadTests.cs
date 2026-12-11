@@ -9,7 +9,7 @@ using static Convergence.Tests.TestKit;
 namespace Convergence.Tests
 {
     /// <summary>The Lantern Road (GG-T345, BIBLE §22.3.2, STORY.md §5): the lantern-lit pilgrim road out of the Tithe Moors
-    /// toward the Shardfall, a campaign chapter built from four landscapes the owner made. Existing units only: oni
+    /// toward the Ember Reach, a campaign chapter built from four landscapes the owner made. Existing units only: oni
     /// road-raiders, moon-changed gorge beasts and the militia on the caravan's trail; an oni with Undying at the top.</summary>
     public class LanternRoadTests
     {

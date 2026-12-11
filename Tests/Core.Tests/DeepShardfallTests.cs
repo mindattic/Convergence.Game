@@ -5,8 +5,8 @@ using static Convergence.Tests.TestKit;
 
 namespace Convergence.Tests
 {
-    /// <summary>Deep Shardfall's region rule (GG-T363, BIBLE §14.20.2): telegraphed shard strikes that leave crystals, and
-    /// the three Shardfall monsters built around them.</summary>
+    /// <summary>The deep Ember Reach's region rule (GG-T363, BIBLE §14.20.2): telegraphed shard strikes that leave crystals, and
+    /// the three Ember Reach monsters built around them.</summary>
     public class DeepShardfallTests
     {
         private static readonly string[] Stages = { "desert-04", "desert-05" };

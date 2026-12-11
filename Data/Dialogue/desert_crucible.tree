@@ -4,7 +4,7 @@ trigger: StageCleared desert-01
 speaker smith - name=Blacksmith portrait=tinkerer
 
 node a smith
-  Shardfall sand, fired with a sliver of shell. Comes out glass, and the glass remembers the heat. Stone doesn't remember. This isn't stone.
+  Ember Reach sand, fired with a sliver of shell. Comes out glass, and the glass remembers the heat. Stone doesn't remember. This isn't stone.
   -> b
 
 node b smith

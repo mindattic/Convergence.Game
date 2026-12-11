@@ -353,7 +353,7 @@ namespace Convergence.Tests
             Assert.That(turns, Is.EqualTo(left), "it rotted after as many party turns as it had left");
         }
 
-        /// <summary>Mini content plus a rule modelled on the Drowned Arks' tide (§14.20.4): at BattleStart either (4,6) is
+        /// <summary>Mini content plus a rule modelled on the drowned Arks' tide (§14.20.4): at BattleStart either (4,6) is
         /// flooded or a timed "rise" is scheduled to flood (5,7) after 6 s; a hero standing in the flood is soaked (Warm)
         /// at its TurnStart and its TurnEnd.</summary>
         private static (ContentDb db, StageDef stage) Flooded(bool timed)

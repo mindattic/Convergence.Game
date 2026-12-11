@@ -8,13 +8,13 @@ using static Convergence.Tests.TestKit;
 
 namespace Convergence.Tests
 {
-    /// <summary>The Bloom (GG-T347, BIBLE §22.3.4, STORY.md §5): the Reddenwood, the campaign's second region
+    /// <summary>The Reddenwood (GG-T347, BIBLE §22.3.4, STORY.md §5): the campaign's second region
     /// (docs/REGIONS.md), from the owner's eight red-blossom-over-white-ruins landscapes. Where the Hierarch's stolen aether came
-    /// down, the Bloom grows over broken Concord stone; Redline harvest it, the last Red Seal wardens and the Bulwark burn
+    /// down, the Reddenwood grows over broken Concord stone; Redline harvest it, the last Red Seal wardens and the Bulwark burn
     /// it, and moss golems and moon-changed Wild guard it.</summary>
     public class BloomTests
     {
-        /// <summary>The hand-crafted Bloom stages the roster checks cover.</summary>
+        /// <summary>The hand-crafted Reddenwood stages the roster checks cover.</summary>
         private static readonly string[] Stages = { "bloom-01", "bloom-02", "bloom-03" };
 
         /// <summary>The region's campaign order: the warden's stage (bloom-03) sits after bloom-07.</summary>
@@ -72,7 +72,7 @@ namespace Convergence.Tests
                 Assert.That(st.Blocks, Is.Not.Empty, $"{id}: broken white stone as blocks");
                 foreach (var e in st.Waves.SelectMany(w => w.Enemies))
                 {
-                    Assert.That(BloomFoe(e.Class), $"{id}: {e.Class} belongs in the Bloom");
+                    Assert.That(BloomFoe(e.Class), $"{id}: {e.Class} belongs in the Reddenwood");
                     Assert.That(e.RuleBreak, Is.EqualTo(RuleBreak.None), $"{id}: rule-breakers are main finales only");
                 }
             }
@@ -81,7 +81,7 @@ namespace Convergence.Tests
                 Assert.That(classes.Any(c => c.StartsWith(family)), $"the {family} family fights here");
 
             var finale = db.Stages["bloom-03"].Waves.Last().Enemies.Select(e => e.Class).ToList();
-            Assert.That(finale[0], Is.EqualTo("templar05"), "the boss: the Red Seal's last warden, come to burn the Bloom");
+            Assert.That(finale[0], Is.EqualTo("templar05"), "the boss: the Red Seal's last warden, come to burn the Reddenwood");
             Assert.That(finale.Skip(1).All(c => c.StartsWith("heavytrooper")), "with the Bulwark beside him");
 
             var talk = db.DialogueOrder.Single(d => d.Id == "bloom_party_talk");
@@ -94,7 +94,7 @@ namespace Convergence.Tests
             var set = Backdrops.Probe("bloom", OnDisk);
             Assert.That(set.Count, Is.EqualTo(8), "bloom-00 .. bloom-07");
             Assert.That(Backdrops.Resolve("bloom", 9, s => Backdrops.Probe(s, OnDisk), t => Backdrops.SetOf(Real, t)), Is.EqualTo("Backgrounds/bloom-01"));
-            Assert.That(File.Exists(Path.Combine(RepoRoot, "Assets", "Convergence", "Resources", "Tiles", "bloom-00.png")), "the Bloom's board tile");
+            Assert.That(File.Exists(Path.Combine(RepoRoot, "Assets", "Convergence", "Resources", "Tiles", "bloom-00.png")), "the Reddenwood's board tile");
         }
     }
 }

@@ -70,7 +70,7 @@ chapter's exit, `cathedral-03` (`Story.EndingStage`).
 | Ending | Still Here | Halcyon's last, `cathedral-03` (80) | (the Convergence; credits) | (8 of 8) |
 
 `campaign.json` `Chapters` follows this table, in this order (re-pointed by GG-T2775). The chapter ids are kept, so
-saves need no SeenCrawls migration; `ch06` is dropped (its regions, the Free Holds, the Underspire and the Drowned Arks,
+saves need no SeenCrawls migration; `ch06` is dropped (its regions, the Free Holds, the Underspire and the drowned Arks,
 are folded into the Tithe Moors, Halcyon and the Arkgrave). The ids no longer run in road order, and several titles
 still name the old road (see §6); titles come from Prose, so retitling needs no data change. There is no Final slot:
 the three endings and the final choice are retired for the one Convergence (GG-T2721).
@@ -292,7 +292,7 @@ Who is who, as drawn, is in canon (`05-factions.md`) and BIBLE §14.11 to §14.1
   Default: Prose retitles them to the region each opens; the ids stay.
 - **The new revelations** for the Reddenwood (Halcyon's road under the Road Builders'), the Ember Reach (Halcyon's
   war-frames) and the Ashfells (what drinking an engine makes of a thing) are planner defaults (owner delegates design
-  calls), chosen so that each region's beat is about Halcyon and its own people, not about the Somnolith. The Bloom's
+  calls), chosen so that each region's beat is about Halcyon and its own people, not about the Somnolith. The Reddenwood's
   old reveal (the Somnolith's substance taking root), the Underspire's claimants to the empty spire and the Ember's
   march to drag the Somnolith down are cut.
 - **The Demon Lord's foreshadow.** `cityruins-03` (the Kiln Captain) still has the Demon Lord arriving in its fourth

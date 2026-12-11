@@ -82,7 +82,7 @@ namespace Convergence.Tests
 
         /// <summary>GG-T537 (owner): every Camp vendor joins on a story beat of the campaign, one at a time: the Merchant
         /// at the wake, then each other keeper at its join beat's own region entry (GG-T2741: the Blacksmith's after The
-        /// Tithe Moors I, the Innkeeper's and the Alchemist's after The Tithe Moors II, the Aetherist's after The Shardfall
+        /// Tithe Moors I, the Innkeeper's and the Alchemist's after The Tithe Moors II, the Aetherist's after The Ember Reach
         /// II, the Enchantress's after The Arkgrave I). Played in list order, region by region: each Dialogue entry is played,
         /// each Stage gets its launch's pending beats and its clear; no vendor joins on a launch or on a clear.</summary>
         [Test]
@@ -122,7 +122,7 @@ namespace Convergence.Tests
             Assert.That(met[CampNpcs.Blacksmith], Is.EqualTo("greenvalley_smith"));
             Assert.That(met[CampNpcs.Innkeeper], Is.EqualTo("greenvalley_after_first"));
             Assert.That(met[CampNpcs.Alchemist], Is.EqualTo("desert_alchemist"));
-            Assert.That(met[CampNpcs.Aetherist], Is.EqualTo("desert_aetherist")); // GG-T570: the refinery, after The Shardfall II
+            Assert.That(met[CampNpcs.Aetherist], Is.EqualTo("desert_aetherist")); // GG-T570: the refinery, after The Ember Reach II
             Assert.That(met[CampNpcs.Enchantress], Is.EqualTo("swamp_enchantress"));
         }
 

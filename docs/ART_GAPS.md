@@ -93,9 +93,9 @@ so a boss look needs either its own class id or a portrait-override field (code 
 | # | Asset id | Where it shows | Now | Prompt |
 |---|---|---|---|---|
 | 3 | `oni02` boss | Stage 6, Lantern Road III finale (`Undying`) | Same art as the `oni02` filler in stages 4-5 | `oni warlord who will not die, towering masked demon in torn crimson and black kimono, cracked red oni mask, paper prayer charms burning on his arms, crouched with a great odachi, lantern light, {…}` |
-| 4 | `mechaarmor01` boss | Stage 9, Shardfall III finale (`AxisWard`) | Same art as a filler in stage 35 | `shield-walker commander, white power armour with a tower shield on each arm locked into a wall, cyan mana core in the chest, red earth dust, Choir insignia, {…}` |
+| 4 | `mechaarmor01` boss | Stage 9, Ember Reach III finale (`AxisWard`) | Same art as a filler in stage 35 | `shield-walker commander, white power armour with a tower shield on each arm locked into a wall, cyan mana core in the chest, red earth dust, Choir insignia, {…}` |
 | 5 | `swampmistress00` boss | Stage 12, Arkgrave III finale (`MireSwap`) | Same art as a filler in stage 33 | `Swamp Mistress queen, veiled marsh witch rising from black water, crown of green tendrils and lotus, dark blue gown dripping, glowing green eyes, {…}` |
-| 6 | `cyclops02` boss | Stage 15, Anchor Wastes III finale (`GravityStamp`) | Same art as a filler in stages 14 and 37 | `vat-giant patriarch, colossal one-eyed giant of white flesh with a single red eye, steel vat clamps and cyan tubes in its back, stamping the ground, pink snow, {…}` |
+| 6 | `cyclops02` boss | Stage 15, Hoarfrost III finale (`GravityStamp`) | Same art as a filler in stages 14 and 37 | `vat-giant patriarch, colossal one-eyed giant of white flesh with a single red eye, steel vat clamps and cyan tubes in its back, stamping the ground, pink snow, {…}` |
 | 7 | `chronomancer` boss | Stage 18, The Still III finale (`TwinTurn`) | Same art as a filler in stage 14 | `Chronomancer ascendant, white-robed time mage surrounded by floating brass clock wheels and cyan dials, two overlapping afterimages of himself, {…}` |
 | 8 | `ceramicknight06` boss | Stage 21, Halcyon III finale (`AxisWard`) | Same art as a filler in stage 24 | `Kiln Guard champion, porcelain knight in a long white cape with red glyphs, cracked golden kintsugi seams across its armour, great porcelain kite shield and longsword, {…}` |
 | 9 | `captain` boss | Stage 3, Tithe Moors III finale (`TwinTurn`) | Same art as a foe in stages 1, 9, 29, 34, 35. **Partly by design** (the recurring villain), so low priority | `the Captain, hold officer in dark plate under a white Choir tabard, scarred, cloak torn by moor wind, drawn sword and raised gauntlet giving an order, {…}` |
@@ -105,7 +105,7 @@ so a boss look needs either its own class id or a portrait-override field (code 
 | # | Asset id | Where it shows | Now | Prompt |
 |---|---|---|---|---|
 | 10 | `nagaegg` (Naga Egg) | Laid in battle by `naga00`, stage 11, Arkgrave II. Inspect card | `classes.json` gives it `"Portrait": "naga"`, so the egg draws as a whole naga. **Follow-up:** point it at its own file (`naga-egg-00.png`) once the art lands | `a large naga egg, leathery teal shell with dark blue scale patterns, glowing veins and a shadow coiling inside, nested in marsh reeds and gold haze, game creature portrait, {…}` |
-| 11 | `templar04` (Templar) | Stage 27 (Bloom III); `templar03` is in stages 24 and 26. Crucible Red Seal waves | `templar-04.png` is a **byte copy of `templar-03.png`**; replace the file | `Red Seal templar zealot, white robes with red cross tabard, chain hood, censer flail and tower shield, stern eyes, {…}` |
+| 11 | `templar04` (Templar) | Stage 27 (Reddenwood III); `templar03` is in stages 24 and 26. Crucible Red Seal waves | `templar-04.png` is a **byte copy of `templar-03.png`**; replace the file | `Red Seal templar zealot, white robes with red cross tabard, chain hood, censer flail and tower shield, stern eyes, {…}` |
 
 ### 1.4 Bounty targets on base art
 
@@ -213,8 +213,8 @@ theme (GG-T502), so only the art is missing. **Follow-up:** add the set name as 
 
 | # | Asset id (proposed set) | Where it shows | Now | Prompt (generate 4-6) |
 |---|---|---|---|---|
-| 23 | `drowned-arks-00..` for theme `swamp2` (The Drowned Arks) | Stages 32-33, region card, results, level-up | Borrows `arkgrave` (5 images) | `flooded graveyard of colossal wrecked ships half-sunk in dark rising water, broken masts and tangled rigging, gold haze over the flood, rain on the surface, [ … ]` |
-| 24 | `deep-shardfall-00..` for theme `desert2` (Deep Shardfall) | Stages 34-35 | Borrows `shardfall` (5 images) | `deep red canyon where giant curved bone-white horns and crystal shards jut from the earth, rivers of glowing red, shards still falling as streaks of light, [ … ]` |
+| 23 | `drowned-arks-00..` for theme `swamp2` (The drowned Arks) | Stages 32-33, region card, results, level-up | Borrows `arkgrave` (5 images) | `flooded graveyard of colossal wrecked ships half-sunk in dark rising water, broken masts and tangled rigging, gold haze over the flood, rain on the surface, [ … ]` |
+| 24 | `deep-shardfall-00..` for theme `desert2` (the deep Ember Reach) | Stages 34-35 | Borrows `shardfall` (5 images) | `deep red canyon where giant curved bone-white horns and crystal shards jut from the earth, rivers of glowing red, shards still falling as streaks of light, [ … ]` |
 | 25 | `under-the-anchors-00..` for theme `cave2` (Under the Anchors) | Stages 36-37 | Borrows `anchor-wastes` (4 images) | `beneath colossal blue stone arches, enormous rusted chains as thick as towers hanging into pink-lit snow caverns, frost, faint moonlight through the arch gaps, [ … ]` |
 
 ### 2.2 Board tiles borrowed from the base theme
@@ -226,8 +226,8 @@ Run it for these themes once a pattern is chosen; each writes `Tiles/<theme>-00.
 |---|---|---|
 | 26 | `greenvalley2` (The Free Holds) | `greenvalley-00` |
 | 27 | `cityruins2` (The Underspire) | `cityruins-00` |
-| 28 | `swamp2` (The Drowned Arks) | `swamp-00` |
-| 29 | `desert2` (Deep Shardfall) | `desert-00` |
+| 28 | `swamp2` (The drowned Arks) | `swamp-00` |
+| 29 | `desert2` (the deep Ember Reach) | `desert-00` |
 | 30 | `cave2` (Under the Anchors) | `cave-00` |
 
 ### 2.3 Region-rule foes on the mannequin
@@ -244,19 +244,19 @@ so it draws as the mannequin in battle, on the inspect card, in the Bestiary and
 | 34 | `spireburrower` (Spire Burrower) | 30 The Underspire I | `Spire Burrower, mole-like tunnelling beast with chrome digging claws and a drill snout, wet fur, neon reflections, {…}` |
 | 35 | `pitlurker` (Pit Lurker) | 30 The Underspire I | `Pit Lurker, long-limbed pale cave beast with many glowing eyes clinging to a broken floor edge, crouched to pounce, {…}` |
 | 36 | `spireshover` (Floorbreaker) | 30 The Underspire I | `Floorbreaker, hulking demolition worker in grey coveralls under the white spire, hydraulic sledge gauntlets cracking concrete, neon rain, {…}` |
-| 37 | `tidestrider` (Tidestrider) | 32 The Drowned Arks I | `Tidestrider, lean amphibious hunter beast on stilt-like legs, eel-skinned, crackling with static, water streaming off it, {…}` |
-| 38 | `stormcaller` (Stormcaller) | 32 The Drowned Arks I | `Stormcaller, scaled sea-shaman in a drowned sailor's coat, harpoon staff crackling with lightning, barnacles, {…}` |
-| 39 | `bloatdrowner` (Bloated Drowner) | 32 The Drowned Arks I | `Bloated Drowner, swollen drowned ship's hand, pale bloated skin, seaweed and barnacles, water leaking from its mouth, {…}` |
-| 40 | `shardcaller` (Shardcaller) | 34 Deep Shardfall I | `Shardcaller, Ember zealot in black robes and long red cape, arms raised calling down glowing red moon shards that orbit above, {…}` |
-| 41 | `crystalbrute` (Crystal Brute) | 34 Deep Shardfall I | `Crystal Brute, hulking construct of pale moon crystal with red veins, crystal growths sprouting where it steps, {…}` |
-| 42 | `shardskitter` (Shard Skitter) | 34 Deep Shardfall I | `Shard Skitter, quick insect beast with a carapace of jagged pale crystal shards, many thin legs, red earth dust, {…}` |
+| 37 | `tidestrider` (Tidestrider) | 32 The drowned Arks I | `Tidestrider, lean amphibious hunter beast on stilt-like legs, eel-skinned, crackling with static, water streaming off it, {…}` |
+| 38 | `stormcaller` (Stormcaller) | 32 The drowned Arks I | `Stormcaller, scaled sea-shaman in a drowned sailor's coat, harpoon staff crackling with lightning, barnacles, {…}` |
+| 39 | `bloatdrowner` (Bloated Drowner) | 32 The drowned Arks I | `Bloated Drowner, swollen drowned ship's hand, pale bloated skin, seaweed and barnacles, water leaking from its mouth, {…}` |
+| 40 | `shardcaller` (Shardcaller) | 34 The deep Ember Reach I | `Shardcaller, Ember zealot in black robes and long red cape, arms raised calling down glowing red moon shards that orbit above, {…}` |
+| 41 | `crystalbrute` (Crystal Brute) | 34 The deep Ember Reach I | `Crystal Brute, hulking construct of pale moon crystal with red veins, crystal growths sprouting where it steps, {…}` |
+| 42 | `shardskitter` (Shard Skitter) | 34 The deep Ember Reach I | `Shard Skitter, quick insect beast with a carapace of jagged pale crystal shards, many thin legs, red earth dust, {…}` |
 | 43 | `chainwarden` (Chain Warden) | 36 Under the Anchors I | `Chain Warden, grey-plated warden with a cloak of old fire, hauling a great anchor chain over one shoulder, frost on armour, {…}` |
 | 44 | `anchorhulk` (Anchor Hulk) | 36 Under the Anchors I | `Anchor Hulk, immovable construct of blue arch stone bound in rusted chains, a ship's anchor as one arm, {…}` |
 | 45 | `hookthrower` (Hookthrower) | 36 Under the Anchors I | `Hookthrower, wiry hooded figure swinging a barbed hook on a long chain, ragged grey wraps, pink snow, {…}` |
-| 46 | `lampsnuffer` (Lamp Snuffer) | 38 Morrow's Shadow I | `Lamp Snuffer, sly hooded figure with a long brass candle-snuffer pole, trailing smoke, eyes hidden, {…}` |
-| 47 | `duskstalker` (Dusk Stalker), also the bounty **The Lamp-Eater** (morrowsshadow-01) | 38 Morrow's Shadow I | `Dusk Stalker, sleek black predator beast with glowing amber eyes and lantern-like spots, low hunting crouch, {…}` (Lamp-Eater variant: `…with swallowed lanterns glowing through its ribs`) |
-| 48 | `gloommender` (Gloom Mender) | 38 Morrow's Shadow I | `Gloom Mender, veiled healer in grey-violet robes holding a dim violet lantern, half dissolved into shadow, {…}` |
-| 49 | `duskmimic` (Dusk Mimic) | 38 Morrow's Shadow I | `Dusk Mimic, shadow creature shaped like a young adventurer, featureless dark face with a borrowed smile, colours flickering like a stolen outfit, {…}` |
+| 46 | `lampsnuffer` (Lamp Snuffer) | 38 Ashfells I | `Lamp Snuffer, sly hooded figure with a long brass candle-snuffer pole, trailing smoke, eyes hidden, {…}` |
+| 47 | `duskstalker` (Dusk Stalker), also the bounty **The Lamp-Eater** (morrowsshadow-01) | 38 Ashfells I | `Dusk Stalker, sleek black predator beast with glowing amber eyes and lantern-like spots, low hunting crouch, {…}` (Lamp-Eater variant: `…with swallowed lanterns glowing through its ribs`) |
+| 48 | `gloommender` (Gloom Mender) | 38 Ashfells I | `Gloom Mender, veiled healer in grey-violet robes holding a dim violet lantern, half dissolved into shadow, {…}` |
+| 49 | `duskmimic` (Dusk Mimic) | 38 Ashfells I | `Dusk Mimic, shadow creature shaped like a young adventurer, featureless dark face with a borrowed smile, colours flickering like a stolen outfit, {…}` |
 
 ## 3. Not shipping, recorded for completeness
 

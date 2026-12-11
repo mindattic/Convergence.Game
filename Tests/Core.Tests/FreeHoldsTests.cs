@@ -27,7 +27,7 @@ namespace Convergence.Tests
                 Assert.That(st.Waves, Has.Count.EqualTo(5), id);
                 var classes = st.Waves.SelectMany(w => w.Enemies).Select(e => e.Class).ToList();
                 Assert.That(classes.Count(c => c.StartsWith("soldier")), Is.GreaterThanOrEqualTo(4), $"{id}: hold militia");
-                Assert.That(classes.Any(c => c.StartsWith("ganger")), $"{id}: Redline, selling the Bloom");
+                Assert.That(classes.Any(c => c.StartsWith("ganger")), $"{id}: Redline, selling the Reddenwood");
                 Assert.That(st.Waves.SelectMany(w => w.Enemies).All(e => e.RuleBreak == RuleBreak.None), $"{id}: rule-breakers are main finales only");
             }
             Assert.That(db.Stages["greenvalley-04"].Waves.SelectMany(w => w.Enemies).Count(e => e.Class.StartsWith("undead")), Is.EqualTo(2), // GG-T357: two-foe waves at 28
