@@ -96,6 +96,8 @@ namespace Convergence.Core.Content
         public string Intro;
         /// <summary>GG-T1958: a drill fields only the party's first N heroes (The Trap: two); null fields the whole party.</summary>
         public int? PartySize;
+        /// <summary>GG-T2993: scales the XP every foe pays (a chained road hunt's bonus, <see cref="Convergence.Meta.RoadBattles.ChainXp"/>); 1 = as usual.</summary>
+        public float XpMultiplier = 1f;
         /// <summary>GG-T2070: a scripted withdrawal (the prologue's first Tithe Collector fight): once due, the battle ends as
         /// <c>BattlePhase.Withdrawn</c>, neither won nor lost. Null = an ordinary battle.</summary>
         public WithdrawDef Withdraw;

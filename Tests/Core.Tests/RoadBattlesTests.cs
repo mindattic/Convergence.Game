@@ -1,12 +1,15 @@
 using System.Collections.Generic;
+using System.Linq;
 using Convergence.Core.Content;
 using Convergence.Core.World;
 using Convergence.Meta;
 using NUnit.Framework;
+using static Convergence.Tests.TestKit;
 
 namespace Convergence.Tests
 {
-    /// <summary>GG-T2819: road fights (RoadBattles): bias-weighted, family-kept, deterministic picks and short encounters.</summary>
+    /// <summary>GG-T2819: road fights (RoadBattles): bias-weighted, family-kept, deterministic picks and short encounters;
+    /// GG-T2993: one wave each, and chain hunting.</summary>
     public class RoadBattlesTests
     {
         private static LibraryBattle Battle(string id, BattleKind kind, string foe, int tier = 1, string region = "r")
@@ -98,6 +101,61 @@ namespace Convergence.Tests
             RoadBattles.Begin(s, new RoadBattle { RegionId = "r", DotId = "gone", SetPiece = true });
             Assert.That(RoadBattles.Resume(new ContentDb(), s, "r"), Is.Null);
             Assert.That(RegionRoad.State(s, "r").Fight, Is.Null);
+        }
+
+        // ── GG-T2993: one-wave open-world fights and chain hunting ──
+
+        [Test]
+        public void Chain_xp_rises_a_tenth_a_link_up_to_half_again()
+        {
+            Assert.That(RoadBattles.MaxEncounterWaves, Is.EqualTo(1), "every open-world fight is one wave");
+            Assert.That(RoadBattles.ChainXp(0), Is.EqualTo(1f));
+            Assert.That(RoadBattles.ChainXp(1), Is.EqualTo(1.1f).Within(1e-4));
+            Assert.That(RoadBattles.ChainXp(3), Is.EqualTo(1.3f).Within(1e-4));
+            Assert.That(RoadBattles.ChainXp(9), Is.EqualTo(1.5f).Within(1e-4), "capped");
+        }
+
+        [Test]
+        public void Keep_hunting_draws_one_wave_of_the_spots_game_at_the_chain_bonus_and_resumes_the_same_link()
+        {
+            var c = Real;
+            var region = c.Campaign.Themes.FirstOrDefault(t => c.Battles.Any(b => b?.Kind == BattleKind.GameAnimals && b.Region == t.Id));
+            Assume.That(region, Is.Not.Null, "a region with game");
+            var s = new SaveData();
+            var won = new RoadBattle { RegionId = region.Id, DotId = "spot", Visit = 4 };
+            Assert.That(RoadBattles.CanKeepHunting(c, won), Is.True);
+            Assert.That(RoadBattles.CanKeepHunting(c, new RoadBattle { RegionId = region.Id, DotId = "spot", SetPiece = true }), Is.False,
+                "a set piece is no hunting ground");
+
+            var link = RoadBattles.KeepHunting(c, s, won);
+            Assert.That(link, Is.Not.Null);
+            Assert.That(link.Chain, Is.EqualTo(1));
+            Assert.That(link.Source.Kind, Is.EqualTo(BattleKind.GameAnimals));
+            Assert.That(link.Stage.Waves.Count, Is.EqualTo(1));
+            Assert.That(link.Stage.XpMultiplier, Is.EqualTo(RoadBattles.ChainXp(1)));
+            Assert.That(RoadBattles.KeepHunting(c, s, link).Stage.XpMultiplier, Is.EqualTo(RoadBattles.ChainXp(2)));
+
+            RoadBattles.Begin(s, link);
+            var back = SaveFiles.Deserialize(SaveFiles.Serialize(s));
+            var again = RoadBattles.Resume(c, back, region.Id);
+            Assert.That(again, Is.Not.Null, "a restart mid-chain resumes the link");
+            Assert.That(again.Chain, Is.EqualTo(1));
+            Assert.That(again.Source.Id, Is.EqualTo(link.Source.Id), "the same wave");
+        }
+
+        [Test]
+        public void A_chains_meat_comes_home_as_food_up_to_the_carry_limit()
+        {
+            var s = new SaveData();
+            int food = s.Food, limit = RoadBattles.CarryLimit(s);
+            var first = new RoadBattle { RegionId = "r", DotId = "spot" };
+            RoadBattles.Won(new ContentDb(), s, first, limit - 1);
+            Assert.That(first.MeatCarried, Is.EqualTo(limit - 1));
+            var second = new RoadBattle { RegionId = "r", DotId = "spot", Chain = 1 };
+            RoadBattles.Won(new ContentDb(), s, second, 3);
+            Assert.That(second.MeatCarried, Is.EqualTo(1));
+            Assert.That(second.MeatLeft, Is.EqualTo(2), "too much to carry");
+            Assert.That(s.Food, Is.EqualTo(food + limit));
         }
     }
 }

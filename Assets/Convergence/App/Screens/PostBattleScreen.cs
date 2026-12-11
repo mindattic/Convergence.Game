@@ -213,7 +213,6 @@ namespace Convergence.App
             // region's next stage (its beats play on the way in), else the campaign's next.
             // GG-T2732: when the entry right after the stage is an open beat (talk, crawl), Next entry plays it directly and
             // its end lands on the region list scrolled past it; else it fights the next stage as above.
-            if (report.HuntMeat >= 0) { HuntFooter(c, col, list); return; } // GG-T2986
             var nextBeat = !ending && report.Victory ? RegionScreen.NextBeat(c, App.Save, stageId) : null;
             string nextId = !ending && report.Victory && nextBeat == null ? RegionScreen.NextStageEntry(c, App.Save, stageId) ?? NextBattle(c, stageId) : null;
             var home = RegionTravelScreen.After(c, stageId, report); // GG-T2843: the road, at the stage's bar; GG-T2821: a road fight settles and returns to its dot
@@ -243,6 +242,28 @@ namespace Convergence.App
             // GG-T2626: a won region stage can be fought again at once for its drops (a replay, GG-T2625); never primary.
             bool canReplay = report.Victory && !ending && !report.Escaped && home != null && c.TryStage(stageId) != null;
             if (canReplay) FooterButton("Replay", RowKind.NewGamePlus, () => { if (continued) return; continued = true; StageLauncher.Launch(stageId, true); }, false, footer).name = "replay";
+            // GG-T2993: chain hunting (Bravely Default II): a won road encounter can hunt on at the same spot, one more wave of
+            // its game, each link paying more XP; never primary (Continue back to the road is the safe exit).
+            var huntable = report.Victory ? RegionTravelScreen.Huntable(c, stageId) : null;
+            if (huntable != null)
+            {
+                int bonus = (int)System.Math.Round((RoadBattles.ChainXp(huntable.Chain + 1) - 1f) * 100f);
+                var hunt = FooterButton($"Keep hunting +{bonus}% XP", RowKind.Enter, () =>
+                {
+                    if (continued) return;
+                    if (!RegionTravelScreen.KeepHunting(c, huntable)) { App.Toast("No more game to be found here."); return; }
+                    continued = true;
+                }, false, footer);
+                hunt.name = "keep-hunting";
+                Ui.TapTip(hunt, new GlossaryEntry { Id = "keep-hunting", Term = "Keep hunting", Text = $"Stay on this spot and hunt on: one more wave of its game, no walking. Each wave in a row pays {(int)(RoadBattles.ChainXpStep * 100)}% more XP (up to +{(int)(RoadBattles.ChainXpCap * 100)}%). Wounds carry from fight to fight, and the party can carry {RoadBattles.CarryLimit(App.Save)} meat home as Food a chain." }, true);
+                if (report.Meat > 0)
+                {
+                    var meat = Ui.MenuRow("Meat", $"+{huntable.MeatCarried} Food" + (huntable.MeatLeft > 0 ? $" · {huntable.MeatLeft} left behind" : ""), null, list);
+                    meat.name = "hunt-meat";
+                    if (huntable.MeatLeft > 0) meat.Q<Label>("value").AddToClassList("warn");
+                    Ui.TapTip(meat, new GlossaryEntry { Id = "hunt-meat", Term = "Meat", Text = $"Game yields meat, carried home as Food: up to {RoadBattles.CarryLimit(App.Save)} a hunting chain ({RoadBattles.CarryPerHero} per hero). Anything over that is left behind." });
+                }
+            }
 
             Ui.El("", col).style.height = Kit.Gap;
             if (TestMode.Active) root.schedule.Execute(() => TestMode.AfterBattle(report, stageId)).ExecuteLater(1500);
@@ -295,57 +316,6 @@ namespace Convergence.App
             var l = Ui.Heading(text, col, "shadow " + (tone ?? ""));
             l.style.unityTextAlign = TextAnchor.MiddleCenter;
             return l;
-        }
-
-        /// <summary>GG-T2986: a hunt fight's results: the meat taken and carried so far against what the party can haul, and
-        /// Hunt on (another fight, up to <see cref="Hunting.MaxFights"/>) or Head back (the meat that fits comes home as
-        /// Food, the rest is left). A lost fight ends the hunt with nothing carried.</summary>
-        private void HuntFooter(ContentDb c, VisualElement col, VisualElement list)
-        {
-            var s = App.Save;
-            var hunt = s.Hunt;
-            int limit = Hunting.CarryLimit(s);
-            if (hunt == null)
-            {
-                Ui.Para("The hunt is over: the party limps back to camp with nothing.", list, "warn").style.whiteSpace = WhiteSpace.Normal;
-            }
-            else
-            {
-                var meat = Ui.MenuRow("Meat", $"+{report.HuntMeat} · {hunt.Meat} taken · carry {limit}", null, list);
-                meat.name = "hunt-meat";
-                if (hunt.Meat > limit) meat.Q<Label>("value").AddToClassList("warn");
-                Ui.TapTip(meat, new GlossaryEntry { Id = "hunt-meat", Term = "Meat", Text = $"Each beast killed on a hunt yields meat. The party can carry {limit} back ({Hunting.CarryPerHero} per hero); it becomes Food at camp, and anything over that is left behind." });
-            }
-            var footer = Ui.Footer(col, "results-footer");
-            bool more = hunt != null && hunt.Fights < Hunting.MaxFights;
-            var back = FooterButton("Head back", RowKind.Station, () =>
-            {
-                if (continued) return;
-                continued = true;
-                var (carried, left) = Hunting.HeadBack(s);
-                App.Persist();
-                if (hunt != null) App.Toast(left > 0 ? $"+{carried} Food. {left} meat left behind: too much to carry." : $"+{carried} Food from the hunt.");
-                App.Router.ResetTo(new HubScreen());
-            }, !more, footer);
-            back.name = "hunt-back";
-            Ui.TapTip(back, new GlossaryEntry { Id = "hunt-back", Term = "Head back", Text = "End the hunt: carry what meat you can back to camp as Food." }, true);
-            if (more)
-            {
-                string rid = hunt.RegionId;
-                var on = FooterButton($"Hunt on ({hunt.Fights}/{Hunting.MaxFights})", RowKind.Enter, () =>
-                {
-                    if (continued) return;
-                    var region = Progression.Region(c, rid);
-                    var next = Hunting.NextFight(c, s, region);
-                    if (next == null) return;
-                    continued = true;
-                    App.Persist();
-                    App.Router.Replace(new BattleScreen(next.Id));
-                }, true, footer);
-                on.name = "hunt-on";
-                Ui.TapTip(on, new GlossaryEntry { Id = "hunt-on", Term = "Hunt on", Text = $"Track more game: another fight, up to {Hunting.MaxFights} a hunt. More meat than you can carry is wasted." }, true);
-            }
-            Ui.El("", col).style.height = Kit.Gap;
         }
 
         /// <summary>A footer button: they share the footer's width evenly; <paramref name="primary"/> is the one primary.</summary>

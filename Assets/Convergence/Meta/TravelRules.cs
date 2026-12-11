@@ -145,7 +145,6 @@ namespace Convergence.Meta
             CampRest.InnNight(night, clock, config);
             Store(s, night);
             Meals.Ate(s); // GG-T2983: the Inn serves the chosen meal
-            s.HuntedSinceRest = false; // GG-T2986
             s.ClockMinutes = clock.Minutes;
             s.WellRested = Math.Max(0, (config ?? new CampRestConfig()).WellRestedStages);
             return true;
@@ -179,7 +178,6 @@ namespace Convergence.Meta
             var clock = Clock(s, time);
             outcome.Ate = night.AteMeal || CampRest.Eat(night, s.Party.Count, config);
             if (outcome.Ate) Meals.Ate(s); // GG-T2983: fed on the chosen meal
-            s.HuntedSinceRest = false; // GG-T2986: a rest makes another hunt possible
             CampRest.Sleep(night, clock, config); // GG-T2743/GG-T2680: camp sleep never touches SaveData.WellRested
             outcome.WellRested = false;
             Store(s, night);

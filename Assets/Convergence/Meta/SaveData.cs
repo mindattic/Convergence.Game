@@ -26,6 +26,10 @@ namespace Convergence.Meta
         public bool SetPiece;
         /// <summary>The arrival that sprang it was right after a wipe (an encounter's input).</summary>
         public bool AfterWipe;
+        /// <summary>GG-T2993: the link of a hunting chain (0 = the encounter that sprang; 1+ = Keep hunting's waves).</summary>
+        public int Chain;
+        /// <summary>GG-T2993: the road arrival the chain began on (keys its deterministic rolls).</summary>
+        public int Visit;
     }
 
     /// <summary>GG-T2817 (§34.4): the party's place on one region's road (<see cref="RegionRoad"/>), beside
@@ -56,6 +60,9 @@ namespace Convergence.Meta
         public bool AfterWipe;
         /// <summary>GG-T2846: the road fight under way (null = none); resumed or settled on load.</summary>
         public RoadFightSave Fight;
+        /// <summary>GG-T2993: meat taken home (as Food) in the hunting chain under way, against
+        /// <see cref="RoadBattles.CarryLimit"/>; a new chain starts it at 0.</summary>
+        public int ChainMeat;
         /// <summary>GG-T2885: prologue stops passed on this road (greenvalley's approach), by dot id ("Stage:prologue-vault",
         /// "Cutscene:prologue-learn-sunder"; <see cref="RegionRoad.PassPrologue"/>). Additive: save v41 kept.</summary>
         public HashSet<string> Prologue = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -249,10 +256,6 @@ namespace Convergence.Meta
         public string FedOn;
         public int FedBattles;
         public int Hungry;
-        /// <summary>GG-T2986 (<see cref="Hunting"/>): the hunt under way (null = none), and whether the party has hunted since
-        /// its last rest (one hunt per camp stay).</summary>
-        public HuntSave Hunt;
-        public bool HuntedSinceRest;
         /// <summary>Hunts taken per region, keyed by region id (<see cref="LibraryBattles"/>).</summary>
         public Dictionary<string, int> HuntCounts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
         /// <summary>At camp, off the road (<see cref="TravelRules.OnTheRoad"/>). GG-T1790: a new game starts at camp.</summary>

@@ -25,12 +25,19 @@ namespace Convergence.Meta
         public string RetreatTo = "";
         /// <summary>GG-T2846: the arrival inputs that sprang it (saved with the fight so a reload rebuilds it).</summary>
         public bool AfterWipe;
+        /// <summary>GG-T2993: the link of a hunting chain: 0 = the encounter that sprang, 1+ = a Keep hunting wave.</summary>
+        public int Chain;
+        /// <summary>GG-T2993: the road arrival the chain began on (keys its rolls).</summary>
+        public int Visit;
+        /// <summary>GG-T2993: set by <see cref="RoadBattles.Won"/>: the kills' meat carried home as Food, and what was left
+        /// behind (over <see cref="RoadBattles.CarryLimit"/>).</summary>
+        public int MeatCarried, MeatLeft;
     }
 
     /// <summary>
     /// GG-T2819 (GG-T2804 owner rules): the fights on a region's road. A random encounter springs on an encounter-capable dot
     /// at <see cref="RegionRoad.EncounterChance"/>, rolled deterministically per (dot, arrival) so a reload never rerolls;
-    /// it draws a short (1-2 wave) Ambush, Hunt or GameAnimals battle from the region's library battles
+    /// it draws a one-wave (GG-T2993) Ambush, Hunt or GameAnimals battle from the region's library battles
     /// (Content/battles/&lt;region&gt;), kept to the region's enemy families and weighted toward the dot's
     /// <see cref="RoadEncounterBias"/> (Beasts = Beast-tagged foes, Brigands = Humanoid, Restless = Undead). A win pays biome
     /// materials; a retreat is allowed (the battle's own partial loss, <see cref="Core.Battle.BattleConfig.RetreatKeepFraction"/>,
@@ -40,6 +47,11 @@ namespace Convergence.Meta
     /// App hookup (GG-T2821): after <see cref="RegionRoad.Move"/> + <see cref="RoadStops.Reach"/> onto a dot, call
     /// <see cref="Encounter"/> (or <see cref="SetPiece"/> on a SetPiece dot), launch <see cref="RoadBattle.Stage"/>, and on the
     /// battle's end call <see cref="Won"/> or <see cref="Retreat"/>, then return to the road screen.
+    /// GG-T2993 (owner 2026-12-11, chain hunting as in Bravely Default II): every open-world fight is one wave, so none is
+    /// hard. After winning a random encounter the party may <see cref="KeepHunting"/>: another single wave of game drawn
+    /// from the same spot's table (its region's GameAnimals battles, leaning to the spot's bias), each link paying a little
+    /// more XP (<see cref="ChainXp"/>), so farming needs no walking back and forth. The kills' meat comes home as Food, up
+    /// to <see cref="CarryLimit"/> a chain. Stages (the big circles) stay their authored five waves.
     /// </summary>
     public static class RoadBattles
     {
@@ -48,10 +60,21 @@ namespace Convergence.Meta
         /// <summary>Kinds a set piece draws from (hand-made set fights).</summary>
         public static readonly BattleKind[] SetPieceKinds = { BattleKind.Guardian, BattleKind.WildBoss, BattleKind.Defend };
 
-        /// <summary>Most waves a random encounter keeps (owner rule: short fights).</summary>
-        public const int MaxEncounterWaves = 2;
-        /// <summary>Odds a random encounter is cut to a single wave.</summary>
-        public const double OneWaveChance = 0.4;
+        /// <summary>Waves an open-world fight keeps (GG-T2993 owner rule: one, so none is too hard).</summary>
+        public const int MaxEncounterWaves = 1;
+        /// <summary>GG-T2993: the battle kinds a Keep hunting wave draws from (the spot's game).</summary>
+        public static readonly BattleKind[] HuntKinds = { BattleKind.GameAnimals };
+        /// <summary>GG-T2993: the XP bonus each link of a hunting chain adds, and its cap.</summary>
+        public const float ChainXpStep = 0.1f, ChainXpCap = 0.5f;
+        /// <summary>GG-T2993: meat each hero can carry home from one hunting chain.</summary>
+        public const int CarryPerHero = 4;
+
+        /// <summary>GG-T2993: the XP multiplier of chain link <paramref name="chain"/> (1 for the first fight, +10% a link,
+        /// at most +50%).</summary>
+        public static float ChainXp(int chain) => 1f + Math.Min(ChainXpCap, ChainXpStep * Math.Max(0, chain));
+
+        /// <summary>GG-T2993: the meat a hunting chain can bring home as Food.</summary>
+        public static int CarryLimit(SaveData s) => Math.Max(1, s?.Party.Count ?? 1) * CarryPerHero;
         /// <summary>Extra pick weight a battle gets when every foe matches the dot's bias (scaled by the share that does).</summary>
         public const double BiasWeight = 4.0;
         /// <summary>Biome material stacks a win pays: one per wave fought, each <see cref="MaterialMin"/>..<see cref="MaterialMax"/>.</summary>
@@ -179,12 +202,48 @@ namespace Convergence.Meta
             int seed = RegionRoad.Seed(region.Id, key);
             var picked = new PickedBattle { Battle = src, LevelOffset = diff.LevelOffset, EliteChance = diff.EliteChance };
             var stage = LibraryBattles.Build(picked, Math.Max(1, Progression.PartyLevel(s)), seed);
-            int waves = RoadStops.Roll(region.Id, key, "waves") < OneWaveChance ? 1 : MaxEncounterWaves;
-            if (stage.Waves.Count > waves) stage.Waves.RemoveRange(waves, stage.Waves.Count - waves);
+            if (stage.Waves.Count > MaxEncounterWaves) stage.Waves.RemoveRange(MaxEncounterWaves, stage.Waves.Count - MaxEncounterWaves);
 
-            var b = new RoadBattle { RegionId = region.Id, DotId = dot.Id, Source = src, RetreatTo = Behind(road, dot.Id) };
+            var b = new RoadBattle { RegionId = region.Id, DotId = dot.Id, Source = src, RetreatTo = Behind(road, dot.Id), Visit = visit };
             b.Stage = Register(c, stage, src);
             Materials(c, region, key, Math.Max(1, stage.Waves.Count), b.Materials);
+            st.ChainMeat = 0; // a new chain
+            return b;
+        }
+
+        /// <summary>GG-T2993: whether the party can hunt on after winning <paramref name="won"/>: a random encounter (not a
+        /// set piece) whose spot has game to draw.</summary>
+        public static bool CanKeepHunting(ContentDb c, RoadBattle won) =>
+            c != null && won != null && !won.SetPiece && !string.IsNullOrEmpty(won.DotId)
+            && c.Battles.Any(x => x?.Stage != null && HuntKinds.Contains(x.Kind));
+
+        /// <summary>GG-T2993: Keep hunting after winning <paramref name="won"/>: the chain's next link, one wave of game drawn
+        /// from the same spot's table (deterministic per chain link), its XP raised by <see cref="ChainXp"/>. Null when
+        /// <see cref="CanKeepHunting"/> is false.</summary>
+        public static RoadBattle KeepHunting(ContentDb c, SaveData s, RoadBattle won) =>
+            CanKeepHunting(c, won) ? Hunt(c, s, won.RegionId, won.DotId, won.Visit, won.Chain + 1) : null;
+
+        /// <summary>GG-T2993: link <paramref name="chain"/> (1+) of a hunting chain begun on arrival <paramref name="visit"/>
+        /// at <paramref name="dotId"/>: no encounter roll, one wave, game only.</summary>
+        public static RoadBattle Hunt(ContentDb c, SaveData s, string regionId, string dotId, int visit, int chain)
+        {
+            var region = Progression.Region(c, regionId);
+            if (s == null || region == null || string.IsNullOrEmpty(dotId) || chain < 1) return null;
+            var road = RegionRoad.Build(c, s, region.Id);
+            var dot = road.Dot(dotId) ?? new RoadDot { Id = dotId, EncounterBias = RoadEncounterBias.Beasts };
+            var diff = Difficulty.Evaluate(LibraryBattles.Input(c, s, BattleKind.GameAnimals, region.Id));
+            string key = dot.Id + "@" + visit + "#hunt" + chain;
+            var src = Pick(c.Battles, region.Id, HuntKinds, diff.TierMin, diff.TierMax, null, dot.EncounterBias, c.TryClass,
+                RoadStops.Roll(region.Id, key, "battle"), QuestFoes(c, s));
+            if (src == null) return null;
+            var picked = new PickedBattle { Battle = src, LevelOffset = diff.LevelOffset, EliteChance = diff.EliteChance };
+            var stage = LibraryBattles.Build(picked, Math.Max(1, Progression.PartyLevel(s)), RegionRoad.Seed(region.Id, key));
+            if (stage.Waves.Count > MaxEncounterWaves) stage.Waves.RemoveRange(MaxEncounterWaves, stage.Waves.Count - MaxEncounterWaves);
+            stage.XpMultiplier = ChainXp(chain);
+
+            var b = new RoadBattle { RegionId = region.Id, DotId = dot.Id, Source = src, RetreatTo = Behind(road, dot.Id), Visit = visit, Chain = chain };
+            b.Stage = Register(c, stage, src);
+            Materials(c, region, key, 1, b.Materials);
             return b;
         }
 
@@ -220,7 +279,7 @@ namespace Convergence.Meta
         public static void Begin(SaveData s, RoadBattle b)
         {
             if (s == null || b == null) return;
-            RegionRoad.State(s, b.RegionId).Fight = new RoadFightSave { DotId = b.DotId, SetPiece = b.SetPiece, AfterWipe = b.AfterWipe };
+            RegionRoad.State(s, b.RegionId).Fight = new RoadFightSave { DotId = b.DotId, SetPiece = b.SetPiece, AfterWipe = b.AfterWipe, Chain = b.Chain, Visit = b.Visit };
         }
 
         /// <summary>GG-T2846: the fight under way on <paramref name="regionId"/>'s road, rebuilt from the save (null, and the
@@ -229,7 +288,9 @@ namespace Convergence.Meta
         {
             if (s == null || regionId == null || !s.Roads.TryGetValue(regionId, out var st) || st?.Fight == null) return null;
             var f = st.Fight;
-            var b = f.SetPiece ? SetPiece(c, s, regionId, f.DotId) : Encounter(c, s, regionId, f.DotId, f.AfterWipe);
+            var b = f.SetPiece ? SetPiece(c, s, regionId, f.DotId)
+                : f.Chain > 0 ? Hunt(c, s, regionId, f.DotId, f.Visit, f.Chain) // GG-T2993
+                : Encounter(c, s, regionId, f.DotId, f.AfterWipe);
             if (b == null) { st.Fight = null; return null; }
             b.AfterWipe = f.AfterWipe;
             return b;
@@ -243,11 +304,22 @@ namespace Convergence.Meta
         }
 
         /// <summary>Commit hook for a won road fight: pays its biome materials; a set piece is also won on the road and becomes
-        /// its checkpoint (<see cref="Checkpoints.WinSetPiece"/>, no heal). Returns the materials paid.</summary>
-        public static List<ItemCount> Won(ContentDb c, SaveData s, RoadBattle b)
+        /// its checkpoint (<see cref="Checkpoints.WinSetPiece"/>, no heal). GG-T2993: <paramref name="meat"/> (the kills'
+        /// <see cref="ClassDef.Meat"/>, <see cref="BattleReport.Meat"/>) comes home as Food up to the chain's
+        /// <see cref="CarryLimit"/> (<see cref="RoadBattle.MeatCarried"/>, <see cref="RoadBattle.MeatLeft"/>). Returns the
+        /// materials paid.</summary>
+        public static List<ItemCount> Won(ContentDb c, SaveData s, RoadBattle b, int meat = 0)
         {
             var paid = new List<ItemCount>();
             if (s == null || b == null) return paid;
+            if (meat > 0)
+            {
+                var st = RegionRoad.State(s, b.RegionId);
+                b.MeatCarried = Math.Max(0, Math.Min(meat, CarryLimit(s) - st.ChainMeat));
+                b.MeatLeft = meat - b.MeatCarried;
+                st.ChainMeat += b.MeatCarried;
+                s.Food += b.MeatCarried;
+            }
             foreach (var m in b.Materials)
             {
                 if (m?.Item == null || m.Count <= 0) continue;

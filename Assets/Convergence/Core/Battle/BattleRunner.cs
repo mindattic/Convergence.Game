@@ -993,6 +993,7 @@ namespace Convergence.Core.Battle
             if (S.NewGamePlus > 0) loot.Coins = (int)Math.Round(loot.Coins * (1f + BattleConfig.NgPlusCoinBonus * S.NewGamePlus));
             loot.Coins = DifficultyTable.Scale(loot.Coins, dial.RewardGold, loot.Coins > 0 ? 1 : 0);
             loot.Xp = DifficultyTable.Scale(loot.Xp, dial.RewardXp, loot.Xp > 0 ? 1 : 0);
+            if (S.Stage != null && S.Stage.XpMultiplier > 0f && S.Stage.XpMultiplier != 1f) loot.Xp = (int)Math.Round(loot.Xp * S.Stage.XpMultiplier); // GG-T2993
             S.Results.Coins += loot.Coins;
             S.Results.Xp += loot.Xp;
             foreach (var ic in loot.Items) Add(S.Results.Items, ic.Item, ic.Count);

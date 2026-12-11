@@ -84,8 +84,9 @@ namespace Convergence.Meta
         /// <summary>GG-T2983: this battle left the party Malnourished (it went <see cref="Meals.MalnourishedAfter"/> battles
         /// without a meal).</summary>
         public bool Malnourished;
-        /// <summary>GG-T2986: this was a hunt fight: the meat it took (-1 = not a hunt).</summary>
-        public int HuntMeat = -1;
+        /// <summary>GG-T2993: the meat this win's kills yield (<see cref="ClassDef.Meat"/>; game animals), carried home as
+        /// Food by <see cref="RoadBattles.Won"/>.</summary>
+        public int Meat;
         /// <summary>GG-T1790: HP the Medic Wagon patched up after this win (<see cref="MedicWagon"/>; GG-T2058: on the road or not).</summary>
         public int MedicHealed;
         // Guests (§25.11)

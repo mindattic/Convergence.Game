@@ -174,7 +174,6 @@ namespace Convergence.Meta
             // GG-T2680 (§34.5.3): Well Rested was in this battle (Build); it lasts a number of stages fought, whatever the
             // outcome, counted here before a wipe's checkpoint can rest anywhere.
             if (s.WellRested > 0) rep.WellRestedLeft = CampRestService.AfterStage(s);
-            if (Hunting.IsStage(battle.Stage.Id)) rep.HuntMeat = Hunting.AfterFight(c, s, battle); // GG-T2986
             bool wasHungry = Meals.Malnourished(s);
             Meals.AfterBattle(s); // GG-T2983
             rep.Malnourished = Meals.Malnourished(s) && !wasHungry;
@@ -199,6 +198,7 @@ namespace Convergence.Meta
                 s.LifetimeCoins += r.Coins;
                 GrantItems(c, s, rep, r.Items);
                 foreach (var kv in r.Kills) Entry(s, kv.Key).Defeated += kv.Value;
+                foreach (var kv in r.Kills) if (c.TryClass(kv.Key) is ClassDef k) rep.Meat += Math.Max(0, k.Meat) * kv.Value; // GG-T2993
 
                 var heroes = battle.Units.Where(u => u.IsHero && !u.IsVisitor).ToList(); // a wild tamed beast or a wanderer isn't yours (GG-T303, GG-T342)
                 rep.XpEach = heroes.Count > 0 ? r.Xp : 0;

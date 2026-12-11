@@ -27,6 +27,8 @@ namespace Convergence.App
         private static string arrivalNote;
         /// <summary>The last settled fight (stage id and where its results go), so a results rebuild settles only once.</summary>
         private static (string stage, System.Func<GameScreen> home) settled;
+        /// <summary>GG-T2993: the road encounter just won (its stage id kept), for Keep hunting on the results screen.</summary>
+        private static RoadBattle lastWon;
 
         private VisualElement dotSheet;
 
@@ -61,8 +63,10 @@ namespace Convergence.App
             pendingNote = null;
             if (report.Victory)
             {
-                var mats = RoadBattles.Won(c, s, b);
+                var mats = RoadBattles.Won(c, s, b, report.Meat);
                 if (mats.Count > 0) lines.Add("Spoils: " + Items(c, mats));
+                if (b.MeatCarried > 0) lines.Add($"+{b.MeatCarried} Food from the game");
+                lastWon = b;
             }
             else if (report.Retreated || report.Escaped || report.Withdrawn) RoadBattles.Retreat(c, s, b);
             else
@@ -78,6 +82,23 @@ namespace Convergence.App
             string rid = b.RegionId, focus = RegionRoad.State(s, rid).At;
             settled = (stageId, () => new RegionTravelScreen(rid, string.IsNullOrEmpty(focus) ? null : focus));
             return settled.home;
+        }
+
+        /// <summary>GG-T2993: the road encounter won in <paramref name="stageId"/>'s battle (settled by <see cref="After(ContentDb, string, BattleReport)"/>)
+        /// when the party can Keep hunting from it, else null.</summary>
+        public static RoadBattle Huntable(ContentDb c, string stageId) =>
+            lastWon?.Stage?.Id == stageId && RoadBattles.CanKeepHunting(c, lastWon) ? lastWon : null;
+
+        /// <summary>GG-T2993: Keep hunting after <paramref name="won"/>: the next link's wave at the same spot, launched in
+        /// place of the results (Stamina-gated as every road fight is). False when the spot has no game left to draw.</summary>
+        public static bool KeepHunting(ContentDb c, RoadBattle won)
+        {
+            var app = GameApp.I;
+            var next = RoadBattles.KeepHunting(c, app?.Save, won);
+            if (next?.Stage == null) return false;
+            lastWon = null;
+            Fight(next, replace: true);
+            return true;
         }
 
         /// <summary>GG-T2981: after a wipe, where the party stands: back where it was before the fight, nothing else lost.</summary>
@@ -515,18 +536,19 @@ namespace Convergence.App
         }
 
         /// <summary>Launches road fight <paramref name="battle"/> over the road (Stamina-gated as library battles are).</summary>
-        private static void Fight(RoadBattle battle)
+        private static void Fight(RoadBattle battle, bool replace = false)
         {
             var app = GameApp.I;
             if (battle?.Stage == null || app.Save == null) return;
-            if (!RestedGate.Check(() => Fight(battle))) return;
+            if (!RestedGate.Check(() => Fight(battle, replace))) return;
             RestedGate.Spend();
             TravelRules.SetOut(app.Save);
             pending = battle;
             settled = default;
             RoadBattles.Begin(app.Save, battle); // GG-T2846: a restart mid-fight resumes it
             app.Persist();
-            app.Router.Push(new BattleScreen(battle.Stage.Id));
+            if (replace) app.Router.Replace(new BattleScreen(battle.Stage.Id)); // GG-T2993: Keep hunting, over the results
+            else app.Router.Push(new BattleScreen(battle.Stage.Id));
         }
 
         /// <summary>GG-T2824 (scenario <c>open: "road:N[/camp][/sheet]"</c>, shots only): sets this road's state directly

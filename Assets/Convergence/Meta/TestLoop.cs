@@ -251,7 +251,7 @@ namespace Convergence.Meta
                 string kind = battle.SetPiece ? "set piece" : "encounter";
                 if (report.Victory)
                 {
-                    var mats = RoadBattles.Won(c, s, battle);
+                    var mats = RoadBattles.Won(c, s, battle, report.Meat);
                     walk.Log.Add($"[Road] {kind} at {d.Id}: VICTORY, {mats.Sum(m => m.Count)} material(s)");
                     continue;
                 }
