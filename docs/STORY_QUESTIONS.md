@@ -4,6 +4,10 @@
 and the answers are recorded under "Decisions" below (and then in BIBLE §27 and the Prose canon, the source of truth,
 [PROSE.md](PROSE.md)). Agents only draft story text; the owner approves it in Prose.
 
+**Note (GG-T2996):** the questions below were written against the old road of 13 regions and 40 stages (the
+Shardfall, the Anchor Wastes, the Bloom, Morrow's Shadow and the rest). [REGIONS.md](REGIONS.md) replaces it with eight
+regions; read the old names through its Renames table.
+
 ## What is already decided (do not reopen unless the owner asks)
 
 From the Prose canon `Data/Prose/canon/` (05-factions, 06-arc) and BIBLE §27:
@@ -17,8 +21,10 @@ From the Prose canon `Data/Prose/canon/` (05-factions, 06-arc) and BIBLE §27:
 - Villain: the Hierarch, the Choir's human leader, who alone knows the whole truth and drinks the skim.
 - Tone: bittersweet. Keep it simple (owner, GG-T577: "its a video game so dont make it too complex").
 - Three endings, chosen by the player: keep it asleep, cut the lines, let it come.
-- Morrow stays a place name, final (owner 2026-11-23, GG-T648): Morrow's Shadow I-III, the region rule Morrow's Dark and
-  the chapter Morrow Holds. Only the moon lost the name.
+- ~~Morrow stays a place name, final (owner 2026-11-23, GG-T648): Morrow's Shadow I-III, the region rule Morrow's Dark and
+  the chapter Morrow Holds. Only the moon lost the name.~~ Superseded by the 8-region road (GG-T2728, GG-T2777,
+  [REGIONS.md](REGIONS.md)): the region is the Ashfells and its chapter Into the Ashfells; the rule Morrow's Dark is
+  re-themed in GG-T2994.
 - Retired: Pale Concord, Bright Host and its war, celestials/angels, the Herald as a Host messenger, "Morrow"/"the moon"
   for the Somnolith, heroes as sleepers, Echo class, the Longmother/spider-town premise (GG-T120), *Under Morrow*, *A War
   in Heaven*.

@@ -43,7 +43,7 @@ Status: **Adopted design**, owner direction 2026-12-09 (GG-T2728; this table is 
 
 40 existing stage ids are kept (all of them) and 40 new ones are added: 80 stages in all. The seven folded theme ids
 (`greenvalley2`, `cityruins2`, `swamp2`, `desert2`, `cave2`, `still`, `cathedral`) retire as themes; their stage ids
-live on in the region named above. Region names in bold are proposals for Prose (GG-T2777); the theme ids stay.
+live on in the region named above. Region names in bold were adopted in GG-T2777 (see Renames); the theme ids stay.
 
 **Why this order.** It is the Long Road east as `08-world.md` draws it (west: moors and holds; middle: gorge, river
 and fen; east: red desert, cold wastes, Halcyon). The Bloom moves from last to second because, as a red-blossom forest
@@ -159,20 +159,25 @@ sea; the Grey Isles and the Sunward Kingdoms stay off-map (`08-world.md`).
 - **Settlement:** the Spire Market in the Underspire.
 - **Transition in:** stages 1-2 still have snow in the streets and yetis in the outskirts.
 
-## Renames (proposals for Prose, GG-T2777)
+## Renames (GG-T2777)
 
-| Was | Becomes | Why |
-|---|---|---|
-| The Shardfall | **The Ember Reach** | named for the Somnolith's shards; the Ember's homeland is its identity |
-| Deep Shardfall | folded into the Ember Reach | named for the shards |
-| The Anchor Wastes | **The Hoarfrost** | named for Halcyon's Somnolith anchors; the cold is its identity |
-| Under the Anchors | folded into the Hoarfrost | named for the anchors |
-| Morrow's Shadow | **The Ashfells** | named for the Somnolith's shadow; the volcanoes are its identity |
-| The Bloom | **The Reddenwood** | "where the Somnolith's substance took root"; now a forest in its own right |
-| The Drowned Arks | folded into the Arkgrave | a repeat of the Arkgrave |
-| The Free Holds | folded into the Tithe Moors | the hill holds are the moors' own country |
-| The Underspire | folded into Halcyon | the city's under-streets |
-| The Still, the Choir's Cathedral | folded into the Hoarfrost and Halcyon as landmarks | interiors, not biomes |
+Status: **adopted** means the stage and chapter names (GG-T2777), seed texts (GG-T2895) and docs, tests and dialogue
+trees (GG-T2995, GG-T2996) use the new name; the Prose-applied texts carrying it are **drafted** in Prose as batch
+GG-T2777 and wait on the owner's approval (the chapter crawl bodies are GG-T2994). Theme, backdrop-set and music ids
+(`desert`, `shardfall`, `anchor-wastes`, `morrows-shadow`, `shardfall-00`, `anchor-pulse-00`) stay as ids.
+
+| Was | Becomes | Why | Status |
+|---|---|---|---|
+| The Shardfall | **The Ember Reach** | named for the Somnolith's shards; the Ember's homeland is its identity | adopted; Prose-applied texts drafted |
+| Deep Shardfall | folded into the Ember Reach | named for the shards | adopted ("the deep Ember Reach") |
+| The Anchor Wastes | **The Hoarfrost** | named for Halcyon's Somnolith anchors; the cold is its identity | adopted; Prose-applied texts drafted |
+| Under the Anchors | folded into the Hoarfrost | named for the anchors | adopted (stage names); the Anchors stay a landmark |
+| Morrow's Shadow | **The Ashfells** | named for the Somnolith's shadow; the volcanoes are its identity | adopted; Prose-applied texts drafted (rule Morrow's Dark: GG-T2994) |
+| The Bloom | **The Reddenwood** | "where the Somnolith's substance took root"; now a forest in its own right | adopted; "Bloom-touched" stays |
+| The Drowned Arks | folded into the Arkgrave | a repeat of the Arkgrave | adopted; the drowned Arks stay a landmark in the Arkgrave |
+| The Free Holds | folded into the Tithe Moors | the hill holds are the moors' own country | adopted (stage names); the Free Holds stay a landmark |
+| The Underspire | folded into Halcyon | the city's under-streets | adopted (stage names); the Underspire stays a landmark |
+| The Still, the Choir's Cathedral | folded into the Hoarfrost and Halcyon as landmarks | interiors, not biomes | adopted (stage names); both stay landmarks |
 
 Kept as they are: the Tithe Moors, the Lantern Road, the Arkgrave (Halcyon's grounded ships, not the Somnolith) and
 Halcyon (the old empire's city). Every stage, settlement and landmark name is checked against the same rule in

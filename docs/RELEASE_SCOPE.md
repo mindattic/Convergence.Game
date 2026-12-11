@@ -202,6 +202,9 @@ None of these were run (balance tools are test-gated). Each is a number to look 
 
 ## Measured: the postgame level wall (nightly 2026-11-17)
 
+Stage names in this section and the playthrough notes above are the old 40-stage road's (the Bloom, Drowned Arks,
+Deep Shardfall, Morrow's Shadow), kept as measured; [REGIONS.md](REGIONS.md) maps them to the 8-region road.
+
 The first nightly bot soak (`BalanceReport.Campaign_pacing_table`, greedy and casual bots, campaign played straight
 through) measured what the watch-list above only guessed. The main campaign is at or near 100% bot wins on every
 stage, but **no bot run finished the campaign (0/4)**: wins fall off as soon as the postgame's one-level-a-stage ramp

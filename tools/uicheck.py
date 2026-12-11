@@ -511,7 +511,7 @@ def main():
             check("2×2 boss gets the purple boss keyline", kl.get("border", "").upper().startswith("#DB66FF"), str(kl))
             h.shot("boss")
         else:
-            check("2×2 boss appears in The Anchor Wastes II", False)
+            check("2×2 boss appears in the Hoarfrost II (cave-02)", False)
 
     with section('Title flow on profiles (GG-T116): create, switch, new, continue, load'):
         h.call("autoplay", on=0)

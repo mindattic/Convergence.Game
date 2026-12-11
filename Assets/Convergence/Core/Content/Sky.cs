@@ -60,7 +60,7 @@ namespace Convergence.Core.Content
 
         /// <summary>The wake behind <paramref name="r"/>'s Somnolith: the region's own <see cref="SkyRegionDef.Debris"/>
         /// as written, else the default <see cref="Debris"/> with its Count scaled by how large the Somnolith is there
-        /// (sparse while it's far off, heavy at Morrow's Shadow).</summary>
+        /// (sparse while it's far off, heavy where it hangs closest).</summary>
         public DebrisDef DebrisFor(SkyRegionDef r)
         {
             if (r?.Debris != null) return r.Debris;

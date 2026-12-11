@@ -77,7 +77,7 @@ Each region of the main campaign ends in a boss that breaks one rule of battle. 
 YOU ARE THE COMMANDER
 (pending the story pass)
 
-You wake from the dead: a person of the Halcyon, who never lifts a blade. You lead the heroes who fight, and where you stand, forgotten Halcyon tech and the Mana Orbs wake. Two moons hang over every land: the old, familiar Moon, and beside it a misshapen second moon that grows larger the further the road goes. A white order owns the world's light. March from the storm moors, up the lantern road and through the red Shardfall, toward a white spire. A new chapter of the story opens every five stages.
+You wake from the dead: a person of the Halcyon, who never lifts a blade. You lead the heroes who fight, and where you stand, forgotten Halcyon tech and the Mana Orbs wake. Two moons hang over every land: the old, familiar Moon, and beside it a misshapen second moon that grows larger the further the road goes. A white order owns the world's light. March from the storm moors, up the lantern road and through the red Ember Reach, toward a white spire. A new chapter of the story opens every five stages.
 
 GATHER A CREW OF 69 HEROES
 
