@@ -128,7 +128,9 @@ namespace Convergence.Meta
                 st.At = pos;
                 st.Checkpoint = pos;
             }
-            return Result.Success("The party is fully rested");
+            // GG-T2681 (§34.5.4): reaching a settlement restocks its regional materials into the caravan vendors.
+            string arrived = at.Kind == EntryKind.Settlement ? Restock.ArrivedLine(Restock.Visit(c, s, at.Id)) : null;
+            return Result.Success(arrived == null ? "The party is fully rested" : "The party is fully rested. " + arrived);
         }
 
         // GG-T2839: road checkpoints. A won set piece (no heal), a camp made on a dot, a Settlement reached and an entry camp

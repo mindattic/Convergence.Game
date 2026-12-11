@@ -150,6 +150,8 @@ namespace Convergence.Meta
             foreach (var h in s.Roster)
                 if (h != null && h.Variant != HeroVariant.Female && h.Variant != HeroVariant.Male) h.Variant = HeroVariant.Female;
             s.ShopBought ??= new HashSet<string>();
+            s.Restocked ??= new Dictionary<CraftStation, HashSet<string>>();
+            s.RestockedFrom ??= new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             s.CraftedRecipes ??= new HashSet<string>();
             s.Purchases ??= new PurchaseSave();
             s.Purchases.Granted ??= new Dictionary<string, PurchaseRecord>(StringComparer.Ordinal);

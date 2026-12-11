@@ -140,6 +140,11 @@ namespace Convergence.Meta
         /// <summary>GG-T538: Merchant items this save has bought. One stays on the shelf whatever its stock tier
         /// (<see cref="VendorTiers.OnShelf"/>), so nothing a player once bought goes away.</summary>
         public HashSet<string> ShopBought = new HashSet<string>();
+        /// <summary>GG-T2681 (§34.5.4): regional materials settlements have restocked into the caravan vendors, by the station
+        /// whose vendor holds them (<see cref="Restock"/>). Kept after leaving: a restock never goes away.</summary>
+        public Dictionary<CraftStation, HashSet<string>> Restocked = new Dictionary<CraftStation, HashSet<string>>();
+        /// <summary>GG-T2681: settlement ids whose restock the caravan has taken on.</summary>
+        public HashSet<string> RestockedFrom = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         /// <summary>GG-T538: Forge and Alchemy recipes this save has made. One stays in its station's list whatever its
         /// progress tier (<see cref="VendorTiers.RecipeOpen"/>).</summary>
         public HashSet<string> CraftedRecipes = new HashSet<string>();
