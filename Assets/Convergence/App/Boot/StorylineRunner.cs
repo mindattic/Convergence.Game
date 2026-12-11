@@ -26,12 +26,40 @@ namespace Convergence.App
         public static ChapterDef Chapter { get; private set; }
 
         /// <summary>Makes <paramref name="chapter"/> of <paramref name="storyline"/> the running one (null: between chapters)
-        /// and sets the gate: in the demo, every system the chapter does not open stays shut.</summary>
+        /// and sets the gate: in the demo, every system the chapter does not open stays shut. GG-T2947: the current save
+        /// records both (<see cref="Convergence.Meta.SaveData.StorylineId"/>, <see cref="Convergence.Meta.SaveData.ChapterId"/>)
+        /// so Continue and a slot Load can <see cref="Restore"/> them.</summary>
         public static void Enter(StorylineDef storyline, ChapterDef chapter)
         {
             Storyline = storyline;
             Chapter = chapter;
             DemoGate.Allows = Demo.Active ? (System.Func<StorySystem, bool>)Allows : null;
+            var save = GameApp.I?.Save;
+            if (save == null) return;
+            save.StorylineId = storyline?.Id;
+            save.ChapterId = chapter?.Id;
+        }
+
+        /// <summary>GG-T2947: Continue and a slot Load: makes <paramref name="save"/>'s recorded storyline and chapter the
+        /// running ones again (the build's own storyline, between chapters, when it records none or an unknown one).</summary>
+        public static void Restore(Convergence.Meta.SaveData save)
+        {
+            var c = GameApp.I?.Content;
+            var storyline = c?.TryStoryline(save?.StorylineId) ?? c?.TryStoryline(BuildStorylineId);
+            var chapter = save?.ChapterId == null ? null
+                : storyline?.Chapters?.Find(ch => ch != null && string.Equals(ch.Id, save.ChapterId, System.StringComparison.OrdinalIgnoreCase));
+            Enter(storyline, chapter);
+        }
+
+        /// <summary>GG-T2947: the demo title's Play: the storyline's cold open (<see cref="StorylineDef.Open"/>), then its
+        /// first chapter (<see cref="Play"/>). With no chapters, the cold open then Camp. The stack resets to it.</summary>
+        public static void Begin(StorylineDef storyline)
+        {
+            var app = GameApp.I;
+            if (app == null || storyline == null) return;
+            var first = Chapters(storyline).FirstOrDefault(ch => ch != null);
+            var next = first == null ? new HubScreen() : Screen(first, storyline);
+            app.Router.ResetTo(Card(storyline.Open, next));
         }
 
         /// <summary>Between chapters: the storyline stays, no chapter runs (the demo then opens nothing).</summary>
@@ -95,6 +123,7 @@ namespace Convergence.App
                     after = new CreditsScreen(() => new TitleScreen());
                     break;
             }
+            app.Persist(); // GG-T2947: the save records it is between chapters
             app.Router.ResetTo(Card(end.Card, after));
         }
 
@@ -105,8 +134,16 @@ namespace Convergence.App
         public static void Play(ChapterDef chapter, StorylineDef storyline = null)
         {
             var app = GameApp.I;
-            storyline ??= Storyline;
             if (app == null || chapter == null) return;
+            app.Router.ResetTo(Screen(chapter, storyline));
+        }
+
+        /// <summary>GG-T2947: <see cref="Play"/>'s work without the reset: builds and keeps the chapter's save, makes it the
+        /// running chapter and returns its card, then the launch.</summary>
+        private static GameScreen Screen(ChapterDef chapter, StorylineDef storyline)
+        {
+            var app = GameApp.I;
+            storyline ??= Storyline;
             var c = app.Content;
             string stage = Storylines.StartStage(c, chapter);
             var save = BuildSave(c, chapter, Commander.Name(app.Save, app.Profile?.Name));
@@ -116,11 +153,11 @@ namespace Convergence.App
                 app.Save = save;
                 app.MoveToWallet(-1, save);
                 app.ApplySettings();
-                app.Persist();
             }
             Enter(storyline, chapter);
+            app.Persist();
             GameScreen next = stage == null || app.Save == null ? new HubScreen() : StageLauncher.Screen(stage);
-            app.Router.ResetTo(Card(chapter.Card, next));
+            return Card(chapter.Card, next);
         }
 
         /// <summary>GG-T2941: a fresh save built from <paramref name="chapter"/>'s preset (null without one): the party's

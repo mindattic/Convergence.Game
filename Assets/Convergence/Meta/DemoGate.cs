@@ -5,8 +5,10 @@ using Convergence.Core.Content;
 namespace Convergence.Meta
 {
     /// <summary>
-    /// GG-T2920 (docs/DEMO.md section 4): the demo build's "no access to the rest of the game", engine-free. App sets
-    /// <see cref="Allows"/> while the demo runs (Demo.Active: the running chapter's <see cref="ChapterDef.Allows"/>);
+    /// GG-T2920 (docs/DEMO.md section 4): the demo build's "no access to the rest of the game", engine-free. App's
+    /// StorylineRunner.Enter sets <see cref="Allows"/> while the demo runs (Demo.Active: the running chapter's
+    /// <see cref="ChapterDef.Allows"/>, nothing between chapters): on Play, at the storyline's End, and (GG-T2947) on
+    /// Continue and a slot Load, which restore the chapter the save records (SaveData.StorylineId/ChapterId);
     /// null in the full game, where everything stays as it is. <see cref="Apply"/> closes the Camp rows a chapter does not
     /// open; App's ScreenRouter refuses the matching screens, so every other entry point (a vendor page, a quest link, a
     /// coach) is shut by the same rule.

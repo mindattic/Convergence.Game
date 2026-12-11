@@ -60,12 +60,16 @@ namespace Convergence.App
             menu.style.width = Fit.C(TitleColumnPct); // GG-T1794
             Stage(menu);
             // GG-T738 (§26.7): each Title row leads with its kind icon.
-            var start = Ui.MenuRow("Start Campaign", "", SaveSlotScreen.StartCampaign, menu);
-            start.name = "title-start";
-            start.KindIcon(RowKind.New);
-            var load = Ui.MenuRow("Load", "", () => App.Router.Push(new SaveSlotScreen(false)), menu, null, recent >= 0 || App.Cloud.Available); // GG-T608: a new device restores from the cloud there
-            load.name = "title-load";
-            load.KindIcon(RowKind.Save);
+            if (Demo.Active) DemoRows(menu); // GG-T2947: the demo build plays its storyline, not the campaign
+            else
+            {
+                var start = Ui.MenuRow("Start Campaign", "", SaveSlotScreen.StartCampaign, menu);
+                start.name = "title-start";
+                start.KindIcon(RowKind.New);
+                var load = Ui.MenuRow("Load", "", () => App.Router.Push(new SaveSlotScreen(false)), menu, null, recent >= 0 || App.Cloud.Available); // GG-T608: a new device restores from the cloud there
+                load.name = "title-load";
+                load.KindIcon(RowKind.Save);
+            }
             // GG-T99 (§15.4): the player profile owns the settings and these three slots; switch / create / rename / delete here.
             var profile = Ui.MenuRow("Profile", Commander.ProfileLabel(App.Profile?.Name), () => App.Router.Push(new ProfileSelectScreen()), menu);
             profile.name = "title-profile";
@@ -163,9 +167,41 @@ namespace Convergence.App
                 App.MoveToWallet(slot, chosen); // GG-T702: every load (a cloud copy too) moves into the account wallet
                 App.Save = chosen; App.Slot = slot;
                 App.ApplySettings();
+                StorylineRunner.Restore(chosen); // GG-T2947: the storyline and chapter it was in
                 // GG-T2938: a Pioneer Pack still waiting is claimed into the continued campaign first.
                 PioneerCardScreen.ShowIfDue(() => App.Router.ResetTo(StoryBeats.Resume() ?? StoryBeats.WithChapter(new HubScreen()))); // GG-T1480: e.g. ch05, held past the ending's credits
             });
+        }
+
+        /// <summary>GG-T2947: the demo build's first rows: Play the demo (the runner on the demo storyline: its cold open,
+        /// then chapter 1) and The full game (the buy page). No Start Campaign or Load: the Continue card resumes the run.</summary>
+        private void DemoRows(VisualElement menu)
+        {
+            var storyline = Demo.Storyline;
+            var play = Ui.MenuRow("Play the demo", "Begin", () => StorylineRunner.Begin(storyline), menu, null, storyline != null);
+            play.name = "title-demo-play";
+            play.KindIcon(RowKind.New);
+            OneLine(play);
+            Ui.TapTip(play, new GlossaryEntry
+            {
+                Id = "title-demo-play", Term = "Play the demo",
+                Text = "Starts the demo from its opening, then chapter 1. Each chapter brings its own party and gear.",
+            }, true);
+            var buy = Ui.MenuRow("The full game", Demo.Price, () => App.Router.Push(new DemoBuyScreen()), menu);
+            buy.name = "title-demo-buy";
+            buy.KindIcon(RowKind.Codex);
+            OneLine(buy);
+            Ui.TapTip(buy, new GlossaryEntry
+            {
+                Id = "title-demo-buy", Term = "The full game",
+                Text = "What the full game adds, its one-time price and its store page. Replay a demo chapter there too.",
+            }, true);
+        }
+
+        /// <summary>A title row's labels never wrap; the shared Marquee scrolls any overflow.</summary>
+        private static void OneLine(VisualElement row)
+        {
+            foreach (var l in row.Query<Label>().ToList()) l.style.whiteSpace = WhiteSpace.NoWrap;
         }
     }
 }

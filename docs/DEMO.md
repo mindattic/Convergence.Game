@@ -96,7 +96,10 @@ and the two dark ones. A card is a checkpoint: closing the app on a card or mid-
 ## 4. Flow and rules
 
 - **Entry:** title screen "Play the demo" -> a 3-line cold open ("This is the last year before the waking...") ->
-  card 1. After the first full run, the title offers **Chapters** (replay any segment) and **Buy**.
+  card 1 (built, GG-T2947: `StorylineRunner.Begin` on `cdos-demo`; each later chapter plays through
+  `StorylineRunner.Play`). The title also offers **The full game** (the buy page, whose **Replay a chapter** replays any
+  segment) and no Start Campaign or Load. The save records the running storyline and chapter
+  (`SaveData.StorylineId`/`ChapterId`), so Continue and a slot Load put the demo's gate back on the right chapter.
 - **No access to the rest of the game:** Camp, the world list and other regions are closed; each segment opens only its
   own road chain and its own screens (shop, forge, Skill Hex, Summon, camp) as its system needs.
 - **Fail state:** a lost battle retries the battle at full HP (no wipe-back): a demo never costs progress. *Why:* the

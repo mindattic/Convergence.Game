@@ -6,24 +6,11 @@ using UnityEngine.UIElements;
 namespace Convergence.App
 {
     /// <summary>
-    /// GG-T2917: the seam the demo's chapter select reads its chapters through, so the screen never walks
-    /// <see cref="Demo.Segments"/> itself: <see cref="Source"/> reads the demo storyline (GG-T2929, storylines/cdos-demo.json). <see cref="Play"/> is the runner's (GG-T2916): it launches a chapter from its
-    /// preset; until it is set, the chapter rows show but stay shut.
+    /// GG-T2917: the buy page's words. GG-T2947: the chapter seam (Source, Chapter, Play) is gone: Replay a chapter reads
+    /// the demo storyline's chapters (<see cref="Demo.Segments"/>) and plays one through <see cref="StorylineRunner.Play"/>.
     /// </summary>
     public static class DemoChapters
     {
-        public sealed class Chapter
-        {
-            public string Id, Stage, Theme, CardKey;
-            public int Number;
-        }
-
-        /// <summary>The chapters in play order: the demo storyline's (<see cref="Demo.Storyline"/>, GG-T2929).</summary>
-        public static Func<IReadOnlyList<Chapter>> Source = FromStoryline;
-
-        /// <summary>Launches a chapter (the demo runner, GG-T2916). Null: nothing can launch one yet.</summary>
-        public static Action<Chapter> Play;
-
         /// <summary>GG-T2927: the Prose key of the buy page's words, the demo storyline's own End.Page
         /// (crawl:story/cdos-demo/buy; payload paragraphs: the waking line, then the Pioneer Pack line). Optional: with no
         /// text <see cref="Line"/> returns null and the page leaves the line out.</summary>
@@ -32,21 +19,6 @@ namespace Convergence.App
         /// <summary>GG-T2927: paragraph <c>index</c> of a storyline crawl's words from Content/Text (the Prose snapshot,
         /// <see cref="ContentDb.StoryParagraph"/>). Null: no text yet.</summary>
         public static Func<string, int, string> Line = (key, index) => GameApp.I?.Content?.StoryParagraph(key, index);
-
-        public static IReadOnlyList<Chapter> All => Source?.Invoke() ?? Array.Empty<Chapter>();
-
-        private static IReadOnlyList<Chapter> FromStoryline()
-        {
-            var list = new List<Chapter>();
-            var chapters = Demo.Segments;
-            for (int i = 0; i < chapters.Count; i++)
-            {
-                var c = chapters[i];
-                if (c == null) continue;
-                list.Add(new Chapter { Id = c.Id, Stage = Storylines.StartStage(GameApp.I?.Content, c), Theme = c.Region, CardKey = c.Card, Number = i + 1 });
-            }
-            return list;
-        }
     }
 
     /// <summary>
@@ -147,8 +119,8 @@ namespace Convergence.App
             Ui.TapTip(el, new GlossaryEntry { Id = "demo-" + term.ToLowerInvariant(), Term = term, Text = text }, false);
     }
 
-    /// <summary>GG-T2917: Replay a chapter. One row per chapter from <see cref="DemoChapters.All"/>; a row launches it
-    /// through <see cref="DemoChapters.Play"/> (the runner, GG-T2916) and stays shut while that is unset.</summary>
+    /// <summary>GG-T2917: Replay a chapter. One row per chapter of the demo storyline (<see cref="Demo.Segments"/>);
+    /// GG-T2947: a row plays it from its own preset through <see cref="StorylineRunner.Play"/>.</summary>
     public sealed class DemoChapterSelectScreen : GameScreen
     {
         public override string Id => "demo-chapters";
@@ -161,19 +133,20 @@ namespace Convergence.App
             var col = Ui.El("fill col", root);
             Ui.Header("Chapters", () => App.Router.Back(), col, out _);
             var list = Ui.ListPanel(Ui.PageBody(col), null, "demo-chapters-list");
-            var play = DemoChapters.Play;
-            foreach (var ch in DemoChapters.All)
+            var storyline = Demo.Storyline;
+            var chapters = Demo.Segments;
+            for (int i = 0; i < chapters.Count; i++)
             {
-                var land = App.Content.Campaign.Themes.Find(t => t?.Id == ch.Theme)?.Name ?? ch.Theme;
-                var c = ch;
-                var row = Ui.MenuRow($"Chapter {ch.Number}: {land}", play != null ? "Play" : "Soon",
-                    () => play?.Invoke(c), list, null, play != null);
+                var ch = chapters[i];
+                if (ch == null) continue;
+                var land = App.Content.Campaign.Themes.Find(t => t?.Id == ch.Region)?.Name ?? ch.Region;
+                int number = i + 1;
+                var row = Ui.MenuRow($"Chapter {number}: {land}", "Play", () => StorylineRunner.Play(ch, storyline), list);
                 row.name = "demo-chapter-" + ch.Id;
                 Ui.TapTip(row, new GlossaryEntry
                 {
-                    Id = "demo-chapter-" + ch.Id, Term = $"Chapter {ch.Number}: {land}",
-                    Text = play != null ? "Play this chapter from its start, with its own party and gear."
-                        : "Chapters open once the demo's story is in.",
+                    Id = "demo-chapter-" + ch.Id, Term = $"Chapter {number}: {land}",
+                    Text = "Play this chapter from its start, with its own party and gear.",
                 }, true);
             }
         }

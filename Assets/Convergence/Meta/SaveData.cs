@@ -86,6 +86,9 @@ namespace Convergence.Meta
         public DateTime CreatedUtc = DateTime.UtcNow;
         public DateTime UpdatedUtc = DateTime.UtcNow;
         public double PlaySeconds;
+        /// <summary>GG-T2947: the storyline and chapter StorylineRunner.Enter last made the running ones (null: none, or
+        /// between chapters); Continue and a slot Load put them back.</summary>
+        public string StorylineId, ChapterId;
 
         public int Gold;
         public int LifetimeCoins;
