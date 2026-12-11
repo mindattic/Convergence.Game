@@ -9,18 +9,6 @@ namespace Convergence.Meta
     /// One save slot (bible §15). Plain data, JSON-serialized by the app's save store.
     /// Bump <see cref="CurrentVersion"/> and add a step to <see cref="SaveMigrations"/> when the shape changes.
     /// </summary>
-    /// <summary>Legacy shape (GG-T1790): an expedition in progress in an older save, drained into travel on load
-    /// (<see cref="SaveMigrations.DrainExpedition"/>).</summary>
-    public sealed class ExpeditionSave
-    {
-        public string ThemeId;
-        /// <summary>Index (into the theme's stages) of the next battle.</summary>
-        public int Next;
-        /// <summary>Orbs left in the bank at the end of the last battle; they start the next one.</summary>
-        public int CarriedOrbs;
-        /// <summary>Coins earned so far on this expedition (the completion bonus is a share of it).</summary>
-        public int Coins;
-    }
 
     /// <summary>GG-T2675 (§34.4): a camp placed on a region's list (<see cref="SaveData.Camps"/>).</summary>
     public sealed class PlacedCamp
@@ -118,7 +106,7 @@ namespace Convergence.Meta
         /// furthest entry passed this run ("" = none; entries open through the one after it). A camp or settlement rest or a
         /// wipe moves it back (<see cref="Progression.Relock"/>); what was ever cleared or seen is kept apart, in
         /// <see cref="ClearedStages"/> and <see cref="SeenEntries"/>. A region with no value reads its frontier from what it ever
-        /// cleared. Save v34: an older save keeps its place (<see cref="SaveMigrations.PlaceOnEntries"/>).</summary>
+        /// cleared.</summary>
         public Dictionary<string, string> RegionReach = new Dictionary<string, string>();
         /// <summary>GG-T2675 (§34.4): camps placed, each a region and the <see cref="Progression.EntryKey"/> of the entry it
         /// follows; <see cref="Checkpoints.Entries"/> merges them into the region's list as Camping entries. Kept through
@@ -128,8 +116,7 @@ namespace Convergence.Meta
         /// at, the checkpoint a wipe falls back to. A region with none falls back to its start. An older save simply has none.</summary>
         public Dictionary<string, string> RegionCheckpoint = new Dictionary<string, string>();
         /// <summary>GG-T2817 (§34.4): per region id, the party's road state (<see cref="RoadSave"/>): position, visited dots,
-        /// won set pieces, camp dot, latest checkpoint. A region with none stands at its start. Save v40: an older save stands
-        /// at its frontier major (<see cref="SaveMigrations.PlaceOnRoads"/>).</summary>
+        /// won set pieces, camp dot, latest checkpoint. A region with none stands at its start.</summary>
         public Dictionary<string, RoadSave> Roads = new Dictionary<string, RoadSave>(StringComparer.OrdinalIgnoreCase);
 
         public List<HeroSave> Roster = new List<HeroSave>();
@@ -196,9 +183,6 @@ namespace Convergence.Meta
         /// Save v15: an older save loads unlocked (and every profile defaults to PartyWindow, the only rule it knew).</summary>
         public TurnMode? TurnModeLock;
 
-        /// <summary>Legacy (§22.5, retired by travel in GG-T1790): an expedition an older save was on. Only read by
-        /// <see cref="SaveMigrations.Migrate"/>, which drains it into <see cref="World"/> and clears it.</summary>
-        public ExpeditionSave Expedition;
         public BountySave Bounty = new BountySave();
         /// <summary>Optional side quests (§22.11, GG-T237): under way (with progress) and handed in.</summary>
         public QuestSave Quests = new QuestSave();
@@ -242,16 +226,13 @@ namespace Convergence.Meta
         /// <summary>GG-T1392: the onboarding step this campaign is on (<see cref="Convergence.Meta.Onboarding"/>). Save v25: an
         /// older save is Done.</summary>
         public OnboardingSave Onboarding = new OnboardingSave();
-        /// <summary>GG-T1778: the overworld (<see cref="WorldSave"/>, BIBLE §28.13). Save v26: an older save starts camped at
-        /// its furthest cleared stage's node.</summary>
+        /// <summary>GG-T1778: the overworld (<see cref="WorldSave"/>, BIBLE §28.13).</summary>
         public WorldSave World = new WorldSave();
         /// <summary>At camp, off the road (<see cref="TravelRules.OnTheRoad"/>). GG-T1790: a new game starts at camp.
-        /// GG-T2739: held here rather than on <see cref="World"/> so it outlives the world save; save v36 moves an older
-        /// save's <see cref="WorldSave.Camped"/> here.</summary>
+        /// GG-T2739: held here rather than on <see cref="World"/> so it outlives the world save.</summary>
         public bool Camped = true;
         /// <summary>GG-T1785, GG-T1927: the party mana pool's points after the last battle won on the road (§3.1.0); they start
-        /// the next battle while the caravan stays on the road (<see cref="TravelRules.StartMana"/>). 0 at camp. GG-T2739: save
-        /// v36 moves an older save's <see cref="WorldSave.CarriedMana"/> here.</summary>
+        /// the next battle while the caravan stays on the road (<see cref="TravelRules.StartMana"/>). 0 at camp.</summary>
         public int CarriedMana;
         /// <summary>GG-T2616 (§34.3): Camp Kits held, 0..<see cref="CampKits.Cap"/>. Placing a new camp spends one
         /// (<see cref="CampKits.MakeCamp"/>). Save v35: an older save starts with <see cref="CampKits.MigratedStart"/>.</summary>

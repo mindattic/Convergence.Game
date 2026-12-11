@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace Convergence.Meta
 {
     /// <summary>GG-T1778: the overworld part of a save (BIBLE §28.13). Plain data; <see cref="WorldSaveAdapter"/> turns it into
-    /// and out of the Convergence.Core.World types. Save v26: an older save is placed camped at its furthest cleared stage's node.</summary>
+    /// and out of the Convergence.Core.World types.</summary>
     public sealed class WorldSave
     {
         /// <summary>The region the caravan is in; null is not on the overworld yet.</summary>
@@ -15,15 +15,6 @@ namespace Convergence.Meta
         public List<string> Route = new List<string>();
         /// <summary>How far along <see cref="Route"/> the caravan has come, in art pixels.</summary>
         public double Distance;
-        /// <summary>Legacy (save v35 and older): at camp. GG-T2739: save v36 moves it to <see cref="SaveData.Camped"/> and
-        /// clears this, so it is never written.</summary>
-        public bool? Camped;
-        /// <summary>Legacy (save v35 and older): mana points carried on the road. GG-T2739: save v36 moves them to
-        /// <see cref="SaveData.CarriedMana"/> and clears this, so it is never written.</summary>
-        public int? CarriedMana;
-        /// <summary>Legacy (save v28 and older): carried whole orbs. Save v29 turns them into <see cref="SaveData.CarriedMana"/> at
-        /// <see cref="Convergence.Core.Battle.BattleConfig.ManaPointsPerOrb"/> points each and clears this, so it is never written.</summary>
-        public int? CarriedOrbs;
         /// <summary><see cref="Convergence.Core.World.WorldClock.Minutes"/>.</summary>
         public long ClockMinutes;
         public DangerSave Danger = new DangerSave();

@@ -115,26 +115,5 @@ namespace Convergence.Tests
             Progression.Relock(c, s, themes[0].Id, 0);
             Assert.That(Progression.IsRegionOpen(c, s, themes[1]), Is.True);
         }
-
-        [Test]
-        public void Migration_from_v33_keeps_the_save_in_place()
-        {
-            var c = Real;
-            var s = Progression.NewGame(c, "Old");
-            var all = c.CampaignStages();
-            s.HighestClearedStage = 4;
-            for (int i = 0; i <= 4; i++) s.ClearedStages.Add(all[i].Id);
-            s.Version = 33;
-            SaveMigrations.Migrate(s, c);
-            Assert.That(s.Version, Is.EqualTo(SaveData.CurrentVersion));
-            for (int i = 0; i <= 5; i++) Assert.That(Progression.IsStageUnlocked(c, s, i), Is.True, all[i].Id);
-            Assert.That(Progression.IsStageUnlocked(c, s, 6), Is.False);
-            SaveMigrations.PlaceOnEntries(s, c);
-            Assert.That(Progression.IsStageUnlocked(c, s, 6), Is.False, "idempotent");
-            var region = c.ThemeOf(all[4].Id);
-            Assert.That(s.RegionReach.ContainsKey(region.Id), Is.True);
-            int at = region.Entries.FindIndex(e => e.Id == all[4].Id);
-            Assert.That(region.Entries.Take(at).Where(Progression.IsBeat).All(e => Progression.IsSeen(s, e)), Is.True, "beats above are seen");
-        }
     }
 }

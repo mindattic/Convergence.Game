@@ -9,20 +9,6 @@ namespace Convergence.Meta
 {
     public static class SaveMigrations
     {
-        /// <summary>GG-T1790: travel replaced expeditions. A save loaded mid-expedition is on the road with the orbs it
-        /// carried, as <see cref="BattleConfig.ManaPointsPerOrb"/> points each (GG-T1927; wounds stay as saved); the legacy
-        /// <see cref="SaveData.Expedition"/> is then cleared. Any version. The orbs add to whatever mana the road already
-        /// carries: every build that moved an expedition's orbs onto the road also cleared the expedition, so the two never
-        /// hold the same orbs, and a save holding both keeps both (GG-T2572).</summary>
-        public static void DrainExpedition(SaveData s)
-        {
-            if (s.Expedition == null) return;
-            s.World ??= new WorldSave();
-            s.CarriedMana = Math.Max(0, s.CarriedMana) + Math.Max(0, s.Expedition.CarriedOrbs) * BattleConfig.ManaPointsPerOrb;
-            s.Camped = false;
-            s.Expedition = null;
-        }
-
         /// <summary>GG-T344: where The Still went into the campaign order, and how many stages it brought (save v5).</summary>
         public const int StillInsertedAt = 12, StillStageCount = 3;
 
@@ -355,21 +341,9 @@ namespace Convergence.Meta
                 s.Version = 25;
             }
             s.Onboarding ??= new OnboardingSave { Step = OnboardingStep.Done };
-            // GG-T1778: the overworld. An older save is placed at its frontier (below, after Notes.Clear).
-            bool beforeWorld = s.Version < 26;
             if (s.Version < 26) s.Version = 26;
             s.World ??= new WorldSave();
             s.World.FillNulls();
-            // GG-T2739: the camped/on-the-road state and carried mana live on the save, not the world save. An older save's
-            // legacy WorldSave values move over first, so the steps below see them; the legacy fields are never written again.
-            bool beforeTravelOnSave = s.Version < 36;
-            if (beforeTravelOnSave)
-            {
-                if (s.World.Camped is bool legacyCamped) s.Camped = legacyCamped;
-                if (s.World.CarriedMana is int legacyMana) s.CarriedMana = legacyMana;
-            }
-            s.World.Camped = null;
-            s.World.CarriedMana = null;
             // GG-T1790: travel. Before it the caravan was only ever away on an expedition (drained below), so an older save
             // (a v26 one may hold the old Camped=false default) is at camp.
             if (s.Version < 27)
@@ -381,14 +355,7 @@ namespace Convergence.Meta
             // out once (below, after Notes.Clear).
             bool beforeOrbRetire = s.Version < 28;
             if (s.Version < 28) s.Version = 28;
-            // GG-T1927 (§3.1.0): mana carried on the road is party pool points. An older save's carried whole orbs become
-            // ManaPointsPerOrb points each.
-            if (s.Version < 29)
-            {
-                s.CarriedMana = Math.Max(0, s.CarriedMana) + Math.Max(0, s.World.CarriedOrbs ?? 0) * BattleConfig.ManaPointsPerOrb;
-                s.Version = 29;
-            }
-            s.World.CarriedOrbs = null;
+            if (s.Version < 29) s.Version = 29;
             // GG-T2127: the Commander's pronouns. An older save is they/them (the field default); any version, a value
             // the enum doesn't know (a hand-edited or future save) reads as that. GG-T2189: the look (CommanderLook) is
             // retired with the Commander's portrait; the field is gone, and SaveFiles.Settings ignores it on an older save.
@@ -398,13 +365,6 @@ namespace Convergence.Meta
             if (s.Version < 31) s.Version = 31;
             // GG-T1462: the season pass. An older save has earned no pass XP and claimed nothing.
             if (s.Version < 32) s.Version = 32;
-            // GG-T2490: the caravan's route. An older save is placed on its region's route (below, after PlaceAtFrontier),
-            // at the furthest cleared stage's waypoint with every waypoint before it visited and the party with it.
-            bool beforeRoute = s.Version < 33;
-            if (s.Version < 33) s.Version = 33;
-            // GG-T2607: entry progression. An older save keeps its place: each region's frontier and passed beats are read from
-            // HighestClearedStage/ClearedStages (below, after Notes.Clear).
-            bool beforeEntries = s.Version < 34;
             if (s.Version < 34) s.Version = 34;
             // GG-T2616 (§34.3): Camp Kits. An older save starts with CampKits.MigratedStart.
             s.CampKitsEarned ??= new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -414,7 +374,7 @@ namespace Convergence.Meta
                 s.Version = 35;
             }
             s.CampKitCount = Math.Max(0, Math.Min(CampKits.Cap, s.CampKitCount));
-            if (beforeTravelOnSave) s.Version = 36; // GG-T2739: moved above, before the v27 step
+            if (s.Version < 36) s.Version = 36;
             // GG-T2685 (§34.7): true wounds. An older save starts with none; any version: a count out of range is clamped.
             if (s.Version < 37)
             {
@@ -433,9 +393,6 @@ namespace Convergence.Meta
             // them and its furthest clear is re-read under the new order (below, after Notes.Clear, before any step reads it).
             bool beforeRegionFold = s.Version < 39;
             if (s.Version < 39) s.Version = 39;
-            // GG-T2817: road state per region. An older save stands at each region's frontier major (below, after the
-            // region fold and entry placement); any version: null pieces are filled.
-            bool beforeRoads = s.Version < 40;
             if (s.Version < 40) s.Version = 40;
             // GG-T2857: skill-point income became L for reaching level L (was 1 a level plus 1 every 5th) and board nodes got
             // dearer (were 1 SP each). An older save's heroes get the income they missed (here) and pay the new price for the
@@ -452,9 +409,6 @@ namespace Convergence.Meta
                     }
                 s.Version = 41;
             }
-            // GG-T2634: the world map gave way to the road. An older save's map position (below, after PlaceOnRoads) moves
-            // onto entry progress and its road: never back, floored at the region's start.
-            bool beforeWorldToRoad = s.Version < 42;
             if (s.Version < 42) s.Version = 42;
             s.Roads ??= new Dictionary<string, RoadSave>(StringComparer.OrdinalIgnoreCase);
             foreach (var key in s.Roads.Where(kv => kv.Value == null).Select(kv => kv.Key).ToList()) s.Roads.Remove(key);
@@ -521,12 +475,6 @@ namespace Convergence.Meta
             if (c != null && beforeOrbRetire) RetireOwnedOrbs(s, c);
             if (c != null && beforeVendorTiers) VendorTiers.Grandfather(c, s);
             if (c != null && beforeDrills && s.TutorialDone) Drills.MarkAllCleared(c, s);
-            if (c != null && beforeWorld) WorldSaveAdapter.PlaceAtFrontier(s, c);
-            if (c != null && beforeRoute) WorldSaveAdapter.PlaceOnRoute(s, c);
-            if (c != null && beforeEntries) PlaceOnEntries(s, c);
-            if (c != null && beforeRoads) PlaceOnRoads(s, c);
-            if (c != null && beforeWorldToRoad) MapWorldToRoad(s, c);
-            DrainExpedition(s); // after PlaceAtFrontier, which camps the caravan
             // GG-T923: every load catches the Codex up with what the save shows (idempotent); only the v16 back-fill marks it read.
             Codex.Sync(c, s, markRead: beforeCodex);
             if (c != null && beforeGearGate)
@@ -566,125 +514,6 @@ namespace Convergence.Meta
             }
         }
 
-        /// <summary>GG-T2607 (save v34): places an older save on the region entry lists. Each region with a cleared stage
-        /// (<see cref="SaveData.ClearedStages"/>, or at or below <see cref="SaveData.HighestClearedStage"/>) is reached through
-        /// its furthest cleared stage, so the entry after it is open, and every beat above that stage counts as seen. Regions
-        /// past the furthest clear stay unset (their frontier reads from clears). Idempotent.</summary>
-        public static void PlaceOnEntries(SaveData s, ContentDb c)
-        {
-            var cleared = Progression.EverCleared(c, s);
-            foreach (var region in c.Campaign.Themes)
-            {
-                if (region == null || region.Id == null) continue;
-                int f = Progression.DerivedFrontier(region, cleared);
-                if (f == 0) continue;
-                for (int i = 0; i < f - 1; i++)
-                    if (Progression.IsBeat(region.Entries[i])) s.SeenEntries.Add(Progression.EntryKey(region.Entries[i]));
-                if (!s.RegionReach.ContainsKey(region.Id)) s.RegionReach[region.Id] = Progression.EntryKey(region.Entries[f - 1]);
-            }
-        }
-
-        /// <summary>GG-T2817 (save v40): places an older save on the region roads (<see cref="RegionRoad"/>), so no one is
-        /// blocked. Each open region with progress (a stored <see cref="SaveData.RegionReach"/> or a cleared stage) stands on
-        /// its frontier major: the last major whose entry is at or above <see cref="Progression.Frontier"/>. Every dot on the
-        /// chains before that major is visited and every set piece on them won; a story dot whose entry is passed is visited
-        /// too. A region already holding road state is left alone. Idempotent.</summary>
-        public static void PlaceOnRoads(SaveData s, ContentDb c)
-        {
-            if (s == null || c?.Campaign?.Themes == null) return;
-            s.Roads ??= new Dictionary<string, RoadSave>(StringComparer.OrdinalIgnoreCase);
-            var cleared = Progression.EverCleared(c, s);
-            foreach (var region in c.Campaign.Themes)
-            {
-                if (region == null || region.Id == null || s.Roads.ContainsKey(region.Id)) continue;
-                if (!s.RegionReach.ContainsKey(region.Id) && Progression.DerivedFrontier(region, cleared) == 0) continue;
-                if (!Progression.IsRegionOpen(c, s, region)) continue;
-                int f = Progression.Frontier(c, s, region);
-                var road = RegionRoad.Build(c, s, region.Id);
-                var r = new RoadSave();
-                int m = -1;
-                for (int i = 0; i < road.Majors.Count; i++)
-                    if (Checkpoints.Anchor(region, road.Majors[i].Entry) is int a && a >= 0 && a <= f) m = i;
-                void Walked(RoadChain chain)
-                {
-                    foreach (var d in chain.Dots)
-                    {
-                        r.Visited.Add(d.Id);
-                        if (d.Kind == RoadDotKind.SetPiece) r.Won.Add(d.Id);
-                    }
-                }
-                if (m >= 0)
-                {
-                    r.At = road.Majors[m].Key;
-                    Walked(road.Approach);
-                    for (int k = 0; k < m && k < road.Chains.Count; k++) Walked(road.Chains[k]);
-                }
-                foreach (var chain in road.AllChains)
-                    foreach (var d in chain.Dots)
-                        if (d.Kind == RoadDotKind.Story && Checkpoints.Anchor(region, d.Entry) is int at && at >= 0 && at < f) r.Visited.Add(d.Id);
-                // GG-T2839: the region's checkpoint entry is the road's checkpoint (a wipe returns there).
-                if (s.RegionCheckpoint.TryGetValue(region.Id, out var cpKey)) r.Checkpoint = Checkpoints.RoadPosition(road, cpKey);
-                s.Roads[region.Id] = r;
-            }
-        }
-
-        /// <summary>GG-T2634 (save v42): the old world map's place moves onto the road. In each map region, the waypoints the
-        /// caravan visited (and the node it stands at) are walked in route order, stopping at the first stage node behind a
-        /// stage never cleared (the old route held the caravan there), so a map position never opens what its clears did not
-        /// earn. The furthest stage node so reached opens its entry (<see cref="SaveData.RegionReach"/>, only ever moved
-        /// forward); in the caravan's own region the road's position moves up to that stage's major, the chains before it
-        /// walked. A map with no stage reached (or a node off the route) leaves the region at its own frontier, the region's
-        /// start at the least. Revealed edges and fog are not progress (the road reveals its next major itself). Idempotent.</summary>
-        public static void MapWorldToRoad(SaveData s, ContentDb c)
-        {
-            var w = s?.World;
-            if (w == null || c?.Campaign?.Themes == null || c.World?.Regions == null) return;
-            var cleared = Progression.EverCleared(c, s);
-            var keys = new List<string>();
-            if (w.Regions != null) keys.AddRange(w.Regions.Keys);
-            if (w.RegionId != null && !keys.Contains(w.RegionId, StringComparer.OrdinalIgnoreCase)) keys.Add(w.RegionId);
-            foreach (var key in keys)
-            {
-                var map = c.Region(key) ?? (RetiredRegions.TryGetValue(key, out var into) ? c.Region(into) : null);
-                if (map?.Route == null) continue;
-                var visited = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-                if (w.Regions != null && w.Regions.TryGetValue(key, out var rs) && rs?.Visited != null)
-                    foreach (var id in rs.Visited) if (id != null) visited.Add(id);
-                bool here = string.Equals(w.RegionId, key, StringComparison.OrdinalIgnoreCase);
-                if (here && w.NodeId != null) visited.Add(w.NodeId);
-                string reached = null;
-                foreach (var id in map.Route)
-                {
-                    if (!visited.Contains(id)) continue;
-                    var n = map.TryNode(id);
-                    if (n == null || n.Kind != NodeKind.Stage || string.IsNullOrEmpty(n.StageId)) continue;
-                    reached = n.StageId;
-                    if (!cleared.Contains(n.StageId)) break;
-                }
-                if (reached == null) continue;
-                var region = c.Campaign.Themes.Find(t => t?.Entries != null && t.Entries.Exists(e => e != null && e.Kind == EntryKind.Stage && string.Equals(e.Id, reached, StringComparison.OrdinalIgnoreCase)));
-                if (region == null || !Progression.IsRegionOpen(c, s, region)) continue;
-                int stage = region.Entries.FindIndex(e => e != null && e.Kind == EntryKind.Stage && string.Equals(e.Id, reached, StringComparison.OrdinalIgnoreCase));
-                if (Progression.Frontier(c, s, region) < stage)
-                    s.RegionReach[region.Id] = stage > 0 ? Progression.EntryKey(region.Entries[stage - 1]) : "";
-                if (!here) continue;
-                var road = RegionRoad.Build(c, s, region.Id);
-                int m = road.Majors.FindIndex(x => string.Equals(x.Key, Progression.EntryKey(region.Entries[stage]), StringComparison.OrdinalIgnoreCase));
-                if (m < 0) continue;
-                if (!s.Roads.TryGetValue(region.Id, out var r) || r == null) s.Roads[region.Id] = r = new RoadSave();
-                int now = road.Majors.FindIndex(x => string.Equals(x.Key, r.At, StringComparison.OrdinalIgnoreCase));
-                if (now < 0 && road.ChainOf(r.At) is RoadChain on && on.From != null) now = on.From.Index;
-                if (now >= m) continue;
-                r.At = road.Majors[m].Key;
-                foreach (var chain in new[] { road.Approach }.Concat(road.Chains.Take(m)))
-                    foreach (var d in chain.Dots)
-                    {
-                        r.Visited.Add(d.Id);
-                        if (d.Kind == RoadDotKind.SetPiece) r.Won.Add(d.Id);
-                    }
-            }
-        }
-
         /// <summary>GG-T2782: the theme ids retired when the 15-theme campaign folded into 8 regions, each to the region that
         /// absorbed its stages (stage ids did not change).</summary>
         public static readonly IReadOnlyDictionary<string, string> RetiredRegions = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
@@ -696,7 +525,7 @@ namespace Convergence.Meta
         /// <summary>GG-T2782 (save v39): an older save lands in the 8-region campaign. Every retired region id it holds
         /// (<see cref="RetiredRegions"/>) moves to the absorbing region: the "region:&lt;id&gt;" marks in SeenCrawls and
         /// CampKitsEarned, the region crawl's entry key in SeenEntries, Codex places, Camps, RegionCheckpoint (the absorbing
-        /// region's own is kept), the legacy expedition's theme and the overworld region. A merged region's
+        /// region's own is kept) and the overworld region. A merged region's
         /// <see cref="SaveData.RegionReach"/> takes the furthest of its keys under the new entry order, counting a region with no
         /// stored reach at its derived frontier, so the fold never locks what was open. With content,
         /// <see cref="SaveData.HighestClearedStage"/> (a campaign index from the old order) is re-read as the furthest cleared
@@ -733,7 +562,6 @@ namespace Convergence.Meta
                         s.RegionCheckpoint.Remove(kv.Key);
                         if (!s.RegionCheckpoint.ContainsKey(kv.Value)) s.RegionCheckpoint[kv.Value] = at;
                     }
-            if (s.Expedition != null && To(s.Expedition.ThemeId) is string exp) s.Expedition.ThemeId = exp;
             if (s.World != null && To(s.World.RegionId) is string wr) s.World.RegionId = wr;
             if (c == null) return;
             // The furthest clear under the new order, from the set of cleared ids (the old index ordered the old 15 themes).

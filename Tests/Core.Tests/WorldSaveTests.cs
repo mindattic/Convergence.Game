@@ -10,17 +10,9 @@ using static Convergence.Tests.TestKit;
 
 namespace Convergence.Tests
 {
-    /// <summary>GG-T1781: SaveData.World v26 (GG-T1778, BIBLE §28.13). The v25 -> v26 migration, frontier placement, the JSON
-    /// round trip of every <see cref="WorldSave"/> field and the <see cref="WorldSaveAdapter"/> round trips.</summary>
+    /// <summary>GG-T1781: SaveData.World (GG-T1778, BIBLE §28.13). The JSON round trip of every <see cref="WorldSave"/> field and the <see cref="WorldSaveAdapter"/> round trips.</summary>
     public class WorldSaveTests
     {
-        /// <summary>A private copy of the real content (TestKit.Real is shared, so never mutate it).</summary>
-        private static ContentDb Fresh() => ContentLoader.Load(name =>
-        {
-            var p = Path.Combine(ContentDir, name + ".json");
-            return File.Exists(p) ? File.ReadAllText(p) : null;
-        });
-
         static NodeDef Node(string id, float x, float y, NodeKind kind = NodeKind.Camp, string stageId = null) =>
             new NodeDef { Id = id, Kind = kind, X = x, Y = y, StageId = stageId };
 
@@ -38,38 +30,6 @@ namespace Convergence.Tests
         static RegionDef Line() => Region("test",
             new[] { Node("A", 0, 0), Node("B", 10, 0), Node("C", 10, 20), Node("D", 0, 5), Node("W", 500, 500, NodeKind.Waystone) },
             new[] { Edge("A", "B"), Edge("B", "C"), Edge("A", "D") });
-
-        static SaveData V25(int highestCleared = -1) =>
-            new SaveData { Version = 25, HighestClearedStage = highestCleared, World = null };
-
-        /// <summary>A private content copy whose world has one synthetic region holding a Stage node for campaign stage
-        /// <paramref name="stageIndex"/> (and a decoy for the stage before it).</summary>
-        static ContentDb WithFrontierRegion(int stageIndex, out string stageId)
-        {
-            var db = Fresh();
-            var stages = db.CampaignStages();
-            stageId = stages[stageIndex].Id;
-            var nodes = new List<NodeDef> { Node("camp", 0, 0), Node("frontier", 100, 100, NodeKind.Stage, stageId) };
-            if (stageIndex > 0) nodes.Add(Node("earlier", 50, 50, NodeKind.Stage, stages[stageIndex - 1].Id));
-            db.World = new WorldDef();
-            db.World.Regions.Add(Region("synthetic", nodes, new[] { Edge("camp", "frontier") }));
-            return db;
-        }
-
-        // ── migration ──
-
-        [Test]
-        public void A_v25_save_migrates_to_v26_with_a_filled_world()
-        {
-            var s = SaveMigrations.Migrate(V25());
-            Assert.That(s.Version, Is.EqualTo(SaveData.CurrentVersion));
-            Assert.That(s.World, Is.Not.Null);
-            Assert.That(s.World.Route, Is.Not.Null.And.Empty);
-            Assert.That(s.World.Danger, Is.Not.Null);
-            Assert.That(s.World.Regions, Is.Not.Null);
-            Assert.That(s.World.HuntCounts, Is.Not.Null);
-            Assert.That(s.World.RegionId, Is.Null);
-        }
 
         [Test]
         public void FillNulls_fills_every_null_collection_including_a_regions_lists()
@@ -90,197 +50,13 @@ namespace Convergence.Tests
             Assert.That(w.Regions["r"].RevealedEdges, Is.Not.Null);
         }
 
-        [Test]
-        public void A_v25_save_with_null_region_lists_is_filled_by_migration()
-        {
-            var s = V25();
-            s.World = new WorldSave { Route = null, Danger = null, HuntCounts = null };
-            s.World.Regions["r"] = new RegionSave { Woken = null, GuardiansCleared = null, DustSince = null, RevealedEdges = null };
-            SaveMigrations.Migrate(s);
-            Assert.That(s.World.Route, Is.Not.Null);
-            Assert.That(s.World.Danger, Is.Not.Null);
-            Assert.That(s.World.HuntCounts, Is.Not.Null);
-            Assert.That(s.World.Regions["r"].Woken, Is.Not.Null);
-            Assert.That(s.World.Regions["r"].DustSince, Is.Not.Null);
-        }
-
-        [Test]
-        public void An_old_save_is_camped_at_its_furthest_cleared_stage_node()
-        {
-            var db = WithFrontierRegion(2, out _);
-            var s = V25(2);
-            s.World = new WorldSave { Route = new List<string> { "x", "y" }, Distance = 7 };
-            SaveMigrations.Migrate(s, db);
-            Assert.That(s.World.RegionId, Is.EqualTo("synthetic"));
-            Assert.That(s.World.NodeId, Is.EqualTo("frontier"));
-            Assert.That(s.Camped, Is.True);
-            Assert.That(s.World.Route, Is.Empty);
-            Assert.That(s.World.Distance, Is.EqualTo(0));
-        }
-
-        [Test]
-        public void Frontier_placement_matches_the_stage_id_without_regard_to_case()
-        {
-            var db = WithFrontierRegion(1, out var stageId);
-            db.World.Regions[0].TryNode("frontier").StageId = stageId.ToUpperInvariant();
-            var s = V25(1);
-            SaveMigrations.Migrate(s, db);
-            Assert.That(s.World.NodeId, Is.EqualTo("frontier"));
-        }
-
-        [Test]
-        public void A_save_with_nothing_cleared_is_not_on_the_overworld()
-        {
-            var db = WithFrontierRegion(0, out _);
-            var s = V25(-1);
-            Assert.DoesNotThrow(() => SaveMigrations.Migrate(s, db));
-            Assert.That(s.World.RegionId, Is.Null);
-            Assert.That(s.World.NodeId, Is.Null);
-        }
-
-        [Test]
-        public void With_the_real_empty_world_an_old_save_is_not_on_the_overworld()
-        {
-            var db = Fresh();
-            Assert.That(db.CampaignStages().Count, Is.GreaterThan(0));
-            var s = V25(0);
-            Assert.DoesNotThrow(() => SaveMigrations.Migrate(s, db));
-            Assert.That(s.World.RegionId, Is.Null);
-            Assert.That(s.World.NodeId, Is.Null);
-        }
-
-        [Test]
-        public void A_frontier_past_the_campaign_or_without_a_world_is_not_on_the_overworld()
-        {
-            var db = Fresh();
-            var s = new SaveData { HighestClearedStage = db.CampaignStages().Count };
-            Assert.DoesNotThrow(() => WorldSaveAdapter.PlaceAtFrontier(s, db));
-            Assert.That(s.World.RegionId, Is.Null);
-
-            db.World = null;
-            s.HighestClearedStage = 0;
-            Assert.DoesNotThrow(() => WorldSaveAdapter.PlaceAtFrontier(s, db));
-            Assert.That(s.World.RegionId, Is.Null);
-        }
-
-        [Test]
-        public void A_v26_save_is_not_placed_again()
-        {
-            var db = WithFrontierRegion(2, out _);
-            var s = new SaveData { HighestClearedStage = 2 };
-            s.World.RegionId = "elsewhere";
-            s.World.NodeId = "somewhere";
-            SaveMigrations.Migrate(s, db);
-            Assert.That(s.World.RegionId, Is.EqualTo("elsewhere"));
-            Assert.That(s.World.NodeId, Is.EqualTo("somewhere"));
-        }
-
         // ── Travel replaces expeditions (GG-T1790) ──
 
         [Test]
         public void A_new_world_starts_at_camp()
         {
             Assert.That(new SaveData().Camped, Is.True);
-            Assert.That(new WorldSave().Camped, Is.Null, "GG-T2739: the legacy field is never set on a new world");
             Assert.That(TravelRules.OnTheRoad(new SaveData()), Is.False);
-        }
-
-        [Test]
-        public void A_save_mid_expedition_is_placed_then_drained_onto_the_road_with_its_orbs()
-        {
-            var db = WithFrontierRegion(2, out _);
-            var s = V25(2);
-            s.Expedition = new ExpeditionSave { ThemeId = "anything", Next = 1, CarriedOrbs = 3, Coins = 50 };
-            SaveMigrations.Migrate(s, db);
-            Assert.That(s.Expedition, Is.Null);
-            Assert.That(s.World.NodeId, Is.EqualTo("frontier"), "placed at the frontier first");
-            Assert.That(s.Camped, Is.False, "the drain runs after PlaceAtFrontier camps it");
-            Assert.That(s.CarriedMana, Is.EqualTo(300), "each legacy orb is 100 points");
-            Assert.That(TravelRules.StartMana(s), Is.EqualTo(300));
-        }
-
-        [Test]
-        public void A_v26_save_on_an_expedition_drains_and_one_without_loads_at_camp()
-        {
-            var away = new SaveData { Version = 26, Expedition = new ExpeditionSave { ThemeId = "t", CarriedOrbs = 2 } };
-            away.World.Camped = true;
-            SaveMigrations.Migrate(away);
-            Assert.That(away.Version, Is.EqualTo(SaveData.CurrentVersion));
-            Assert.That(away.Expedition, Is.Null);
-            Assert.That(away.Camped, Is.False);
-            Assert.That(away.CarriedMana, Is.EqualTo(200));
-            Assert.That(away.World.Camped, Is.Null);
-
-            var home = new SaveData { Version = 26 };
-            home.World.Camped = false; // the old WorldSave default
-            SaveMigrations.Migrate(home);
-            Assert.That(home.Camped, Is.True);
-            Assert.That(home.CarriedMana, Is.EqualTo(0));
-        }
-
-        [Test]
-        public void A_current_save_on_the_road_stays_on_the_road()
-        {
-            var s = new SaveData();
-            TravelRules.SetOut(s);
-            s.CarriedMana = 437;
-            var back = SaveMigrations.Migrate(JsonConvert.DeserializeObject<SaveData>(JsonConvert.SerializeObject(s)));
-            Assert.That(back.Camped, Is.False);
-            Assert.That(back.CarriedMana, Is.EqualTo(437), "a current save's points are not scaled again");
-            Assert.That(back.Expedition, Is.Null);
-        }
-
-        [Test]
-        public void A_v28_save_carrying_orbs_on_the_road_loads_them_as_points()
-        {
-            // GG-T1927: save v29 turns the carried whole orbs into pool points, 100 each, and stops writing the old field.
-            var old = new SaveData { Version = 28 };
-            old.World.Camped = false;
-            string json = SaveFiles.Serialize(old).Replace("\"Camped\": false,", "\"Camped\": false, \"CarriedOrbs\": 4,");
-            Assume.That(json, Does.Contain("\"CarriedOrbs\": 4"));
-            var back = SaveMigrations.Migrate(SaveFiles.Deserialize(json));
-            Assert.That(back.Version, Is.EqualTo(SaveData.CurrentVersion));
-            Assert.That(back.Camped, Is.False);
-            Assert.That(back.CarriedMana, Is.EqualTo(400));
-            Assert.That(TravelRules.StartMana(back), Is.EqualTo(400));
-            Assert.That(back.World.CarriedOrbs, Is.Null);
-            Assert.That(SaveFiles.Serialize(back), Does.Not.Contain("CarriedOrbs"));
-
-            var none = new SaveData { Version = 28 };
-            SaveMigrations.Migrate(none);
-            Assert.That(none.CarriedMana, Is.EqualTo(0));
-        }
-
-        [Test]
-        public void A_negative_legacy_orb_count_drains_as_none()
-        {
-            var s = new SaveData { Expedition = new ExpeditionSave { CarriedOrbs = -5 } };
-            SaveMigrations.DrainExpedition(s);
-            Assert.That(s.CarriedMana, Is.EqualTo(0));
-            Assert.That(s.Camped, Is.False);
-        }
-
-        [Test]
-        public void A_v35_save_moves_its_travel_state_off_the_world_save()
-        {
-            // GG-T2739: save v36 moves WorldSave.Camped/CarriedMana onto SaveData and stops writing the old fields.
-            var road = new SaveData { Version = 35 };
-            road.World.Camped = false;
-            road.World.CarriedMana = 250;
-            var back = SaveMigrations.Migrate(SaveFiles.Deserialize(SaveFiles.Serialize(road)));
-            Assert.That(back.Version, Is.EqualTo(SaveData.CurrentVersion));
-            Assert.That(back.Camped, Is.False);
-            Assert.That(back.CarriedMana, Is.EqualTo(250));
-            Assert.That(TravelRules.StartMana(back), Is.EqualTo(250));
-            Assert.That(back.World.Camped, Is.Null);
-            Assert.That(back.World.CarriedMana, Is.Null);
-
-            var camp = new SaveData { Version = 35 };
-            camp.World.Camped = true;
-            camp.World.CarriedMana = 0;
-            var home = SaveMigrations.Migrate(SaveFiles.Deserialize(SaveFiles.Serialize(camp)));
-            Assert.That(home.Camped, Is.True);
-            Assert.That(home.CarriedMana, Is.EqualTo(0));
         }
 
         // ── JSON ──
@@ -359,34 +135,6 @@ namespace Convergence.Tests
             Assert.That(back.PartyNodeId, Is.EqualTo("tithe-barn"));
             Assert.That(back.PartyX, Is.EqualTo(3.5f));
             Assert.That(back.PartyY, Is.EqualTo(4.25f));
-        }
-
-        /// <summary>GG-T2490 (save v33): an older save camped at a stage is put on the route there, with every waypoint up to
-        /// it visited and the party with the caravan; one camped off the route goes to its furthest cleared stage's waypoint.</summary>
-        [Test]
-        public void A_v32_save_is_placed_on_its_route()
-        {
-            var c = TestKit.Real;
-            var s = Progression.NewGame(c, "Route");
-            s.Version = 32;
-            s.World.RegionId = "greenvalley";
-            s.World.NodeId = "moors-1";
-            SaveMigrations.Migrate(s, c);
-            Assert.That(s.Version, Is.EqualTo(SaveData.CurrentVersion));
-            Assert.That(s.World.NodeId, Is.EqualTo("moors-1"));
-            Assert.That(s.World.Regions["greenvalley"].Visited, Is.EqualTo(new[] { "vault", "tithe-bridge", "tithe", "moors-1" }));
-            Assert.That(s.World.PartyAway, Is.False);
-            Assert.That(s.World.PartyNodeId, Is.EqualTo("moors-1"));
-
-            s = Progression.NewGame(c, "Off");
-            s.Version = 32;
-            s.World.RegionId = "greenvalley";
-            s.World.NodeId = "tithe-barn";
-            s.ClearedStages.Add("greenvalley-01");
-            SaveMigrations.Migrate(s, c);
-            Assert.That(s.World.NodeId, Is.EqualTo("moors-1"));
-            var p = WorldSaveAdapter.Progress(s.World, c.Region("greenvalley"));
-            Assert.That(CaravanRoute.Next(c.Region("greenvalley"), p), Is.EqualTo("drovers-rest"));
         }
 
         [Test]

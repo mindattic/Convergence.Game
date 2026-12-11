@@ -207,28 +207,5 @@ namespace Convergence.Meta
             w.PartyX = w.PartyY = 0;
             Store(w, region, p);
         }
-
-        /// <summary>Save v26: an older save starts camped at the node of its furthest cleared stage in campaign order; with
-        /// none cleared, or no world.json node for that stage, it is not on the overworld yet (RegionId null).</summary>
-        public static void PlaceAtFrontier(SaveData s, ContentDb c)
-        {
-            var w = s.World;
-            w.RegionId = null;
-            w.NodeId = null;
-            var stages = c.CampaignStages();
-            if (s.HighestClearedStage < 0 || s.HighestClearedStage >= stages.Count || c.World?.Regions == null) return;
-            string stageId = stages[s.HighestClearedStage].Id;
-            foreach (var region in c.World.Regions)
-            {
-                var node = region?.Nodes.Find(n => n != null && n.Kind == NodeKind.Stage && string.Equals(n.StageId, stageId, StringComparison.OrdinalIgnoreCase));
-                if (node == null) continue;
-                w.RegionId = region.Id;
-                w.NodeId = node.Id;
-                s.Camped = true;
-                w.Route = new List<string>();
-                w.Distance = 0;
-                return;
-            }
-        }
     }
 }
