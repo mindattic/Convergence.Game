@@ -153,6 +153,20 @@ namespace Convergence.Meta
             return road.PositionIndex(entryKey) >= 0 ? road.Positions()[road.PositionIndex(entryKey)] : null;
         }
 
+        /// <summary>GG-T2960: the road position a wipe in <paramref name="region"/> brings the party back to, as
+        /// <see cref="Wipe"/> picks it: the road's checkpoint (<see cref="RoadSave.Checkpoint"/>) while it is still on the
+        /// road, else the region checkpoint entry's spot (<see cref="RoadPosition"/>). null when there is none (the start).</summary>
+        public static string RoadCheckpoint(ContentDb c, SaveData s, ThemeDef region, RegionRoad road = null)
+        {
+            if (s == null || region == null) return null;
+            road = road ?? RegionRoad.Build(c, s, region.Id);
+            if (road == null) return null;
+            var st = RegionRoad.State(s, region.Id);
+            if (!string.IsNullOrEmpty(st.Checkpoint) && road.PositionIndex(st.Checkpoint) >= 0)
+                return road.Positions()[road.PositionIndex(st.Checkpoint)];
+            return s.RegionCheckpoint.TryGetValue(region.Id, out var key) ? RoadPosition(road, key) : null;
+        }
+
         /// <summary>The content index (for <see cref="Progression.Relock"/>) a road position checkpoints at: a Settlement, its
         /// entry; a Battle with a camp on it, that camp's <see cref="Anchor"/>; a story dot, its entry; a generated dot, the
         /// entry of the major its chain leaves (-1 on the approach). -1 for the start or an unknown spot.</summary>

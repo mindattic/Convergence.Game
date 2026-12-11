@@ -115,6 +115,9 @@ namespace Convergence.App
                 var leaving = i < model.Majors.Count - 1 ? (i < model.Chains.Count ? model.Chains[i] : null) : model.Trail;
                 if (leaving != null) DrawChain(model, leaving, st, atPos, scroll, byKey);
             }
+            // GG-T2960: the spot a wipe brings the party back to, marked with a waystone
+            string checkpoint = Checkpoints.RoadCheckpoint(C, S, region, model);
+            if (!string.IsNullOrEmpty(checkpoint) && byKey.TryGetValue(checkpoint, out var checkpointAt)) MarkCheckpoint(checkpointAt);
 
             VisualElement target = null;
             if (!string.IsNullOrEmpty(focusKey)) byKey.TryGetValue(focusKey, out target);
@@ -174,6 +177,16 @@ namespace Convergence.App
             return e.Id;
         }
 
+        /// <summary>GG-T2960: badges the road's checkpoint (a dot or a bar) with a waystone.</summary>
+        private void MarkCheckpoint(VisualElement at)
+        {
+            at.AddToClassList("travel-checkpoint");
+            var stone = RowIcon.SetIcon("map-waystone", "travel-checkpoint__icon");
+            stone.name = "travel-checkpoint";
+            at.Add(stone);
+            Ui.TapTip(stone, Term("Checkpoint", "Checkpoint: a wipe brings you back here, every hero healed to full."));
+        }
+
         private VisualElement Bar(RoadMajor m, int index, int progress, RoadSave st, VisualElement parent)
         {
             bool revealed = RegionRoad.MajorRevealed(index, progress);
@@ -198,6 +211,13 @@ namespace Convergence.App
                         ? "A settlement on the road: rest, trade and talk. Reaching one is a checkpoint."
                         : "A battle on the road. Win it to walk on past."), false);
                 Ui.TapTip(bar, Term(name, m.Kind == RoadNodeKind.Settlement ? "A settlement on this road." : "A battle on this road."), true);
+                if (m.Camp != null)
+                {
+                    // GG-T2960: a camp made on this bar
+                    var fire = RowIcon.SetIcon("map-camp", "travel-bar__camp");
+                    bar.Add(fire);
+                    Ui.TapTip(fire, Term("Camp", "Your camp on this road: rest here for free, and a wipe brings you back here."));
+                }
             }
             else
             {

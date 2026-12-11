@@ -226,7 +226,12 @@ namespace Convergence.App
                     RegionScreen.Rested(Checkpoints.MakeCampOnDot(C, S, rid, d.Id), () => new RegionTravelScreen(rid, d.Id));
                 }, null, foot, confirmTap: true);
                 camp.name = "travel-dot-camp";
-                Ui.Commit(camp, () => free ? "Camp here again: free" : $"Spend 1 Camp Kit (you have {kits})", always: true);
+                // GG-T2960: the commit line names how many stops past this camp lock again
+                var campRegion = Region;
+                int relock = campRegion == null ? 0
+                    : Checkpoints.RelockCount(C, S, campRegion, Checkpoints.RoadAnchor(campRegion, RegionRoad.Build(C, S, rid), d.Id));
+                string locks = relock <= 0 ? "" : relock == 1 ? " · 1 stop past it locks again" : $" · {relock} stops past it lock again";
+                Ui.Commit(camp, () => (free ? "Camp here again: free" : $"Spend 1 Camp Kit (you have {kits})") + locks, always: true);
                 Ui.SetEnabled(camp, free || kits > 0);
                 Ui.TapTip(camp, Term("Camp here", "Spend a Camp Kit to make camp on this spot: the party rests to full and a wipe brings you back here. Buying, crafting and forging stay at camp."), true);
             }
