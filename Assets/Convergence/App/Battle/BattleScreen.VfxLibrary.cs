@@ -29,27 +29,27 @@ namespace Convergence.App
             ["EmberBurst"] = VfxFamily.Explosion, ["IronSunder"] = VfxFamily.Explosion,
 
             ["QuickSlash"] = VfxFamily.Slash, ["SparkSlash"] = VfxFamily.Slash, ["SwiftArc"] = VfxFamily.Slash,
-            ["ArcaneEdge"] = VfxFamily.Slash,
+            ["ArcaneEdge"] = VfxFamily.Slash, ["BloodClaw"] = VfxFamily.Slash, // GG-T2977
 
             ["ToxicCloud"] = VfxFamily.Cloud, ["PoisonCloud"] = VfxFamily.Cloud, ["InkVeil"] = VfxFamily.Cloud,
-            ["GloomSigil"] = VfxFamily.Cloud, ["HexCreep"] = VfxFamily.Cloud,
+            ["GloomSigil"] = VfxFamily.Cloud, ["HexCreep"] = VfxFamily.Cloud, ["SilenceMute"] = VfxFamily.Cloud, // GG-T2977
 
             ["GoldSparkle"] = VfxFamily.Sparkle, ["PinkSpark"] = VfxFamily.Sparkle, ["PinkDust"] = VfxFamily.Sparkle,
             ["SleepDust"] = VfxFamily.Sparkle, ["IceSparkle"] = VfxFamily.Sparkle, ["AntidoteSparkle"] = VfxFamily.Sparkle,
-            ["DustKick"] = VfxFamily.Sparkle, ["GritSpark"] = VfxFamily.Sparkle,
+            ["DustKick"] = VfxFamily.Sparkle, ["GritSpark"] = VfxFamily.Sparkle, ["GreenSparkle"] = VfxFamily.Sparkle, // GG-T2977
 
             ["RayBlast"] = VfxFamily.Beam, ["GodRays"] = VfxFamily.Beam, ["ScanRays"] = VfxFamily.Beam,
             ["HolyWard"] = VfxFamily.Beam,
 
             ["BlueGlow"] = VfxFamily.Aura, ["BuffLife"] = VfxFamily.Aura, ["HealAura"] = VfxFamily.Aura,
             ["MendingPulse"] = VfxFamily.Aura, ["ShadowBloom"] = VfxFamily.Aura, ["VoidBloom"] = VfxFamily.Aura,
-            ["SlowShimmer"] = VfxFamily.Aura, ["IronGuard"] = VfxFamily.Aura, ["SteelGlint"] = VfxFamily.Aura,
+            ["SlowShimmer"] = VfxFamily.Aura, ["IronGuard"] = VfxFamily.Aura, ["SteelGlint"] = VfxFamily.Aura, ["GreenBuff"] = VfxFamily.Aura, // GG-T2977
 
             ["LightningStrike"] = VfxFamily.Strike, ["ShockBolt"] = VfxFamily.Strike, ["Flame"] = VfxFamily.Strike,
-            ["Fireball"] = VfxFamily.Strike, ["FlamingTwist"] = VfxFamily.Strike, ["AcidSplash"] = VfxFamily.Strike,
+            ["Fireball"] = VfxFamily.Strike, ["FlamingTwist"] = VfxFamily.Strike, ["AcidSplash"] = VfxFamily.Strike, ["FireRain"] = VfxFamily.Strike, // GG-T2977
 
             ["Afterimage"] = VfxFamily.Drift, ["WindStep"] = VfxFamily.Drift, ["Feather"] = VfxFamily.Drift,
-            ["AquaDrift"] = VfxFamily.Drift, ["Shuriken"] = VfxFamily.Drift, ["ShadowTwist"] = VfxFamily.Drift,
+            ["AquaDrift"] = VfxFamily.Drift, ["IcyWind"] = VfxFamily.Drift, ["RosePetal"] = VfxFamily.Drift, // GG-T2977 ["Shuriken"] = VfxFamily.Drift, ["ShadowTwist"] = VfxFamily.Drift,
             ["ShadowSigil"] = VfxFamily.Drift, ["SparkRig"] = VfxFamily.Drift, ["Bubble"] = VfxFamily.Drift,
         };
 

@@ -535,7 +535,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "Fireball",
   "LingerVfx": null,
   "Sfx": null
  },
@@ -3297,7 +3297,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "HolyWard",
   "LingerVfx": null,
   "Sfx": null,
   "SwapsPlaces": true
@@ -3330,7 +3330,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "IronGuard",
   "LingerVfx": null,
   "Sfx": null
  },
@@ -3361,7 +3361,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "HealAura",
   "LingerVfx": null,
   "Sfx": null,
   "Revives": true
@@ -3459,7 +3459,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "HealAura",
   "LingerVfx": null,
   "Sfx": null
  },
@@ -3489,7 +3489,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "PinkSpark",
   "LingerVfx": null,
   "Sfx": null,
   "AdjacentOnly": true,
@@ -3521,7 +3521,7 @@
   "Icon": null,
   "CastVfx": "WindStep",
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "BlueGlow",
   "LingerVfx": null,
   "Sfx": null,
   "AdjacentOnly": true,
@@ -3555,7 +3555,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "IronGuard",
   "LingerVfx": null,
   "Sfx": null
  },
@@ -3586,7 +3586,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "HealAura",
   "LingerVfx": null,
   "Sfx": null
  },
@@ -3657,7 +3657,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "ShadowBurst",
   "LingerVfx": null,
   "Sfx": null
  },
@@ -3687,7 +3687,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "IceSparkle",
   "LingerVfx": null,
   "Sfx": null
  },
@@ -3717,7 +3717,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "ArcaneBurst",
   "LingerVfx": null,
   "Sfx": null
  },
@@ -3751,7 +3751,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "GloomSigil",
   "LingerVfx": null,
   "Sfx": "battle.warcry"
  },
@@ -3782,7 +3782,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "IronGuard",
   "LingerVfx": null,
   "Sfx": null
  },
@@ -3812,7 +3812,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "IronGuard",
   "LingerVfx": null,
   "Sfx": null
  },
@@ -3843,7 +3843,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "SparkRig",
   "LingerVfx": null,
   "Sfx": null
  },
@@ -3874,7 +3874,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "IronGuard",
   "LingerVfx": null,
   "Sfx": null
  },
@@ -3970,7 +3970,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "IronSunder",
   "LingerVfx": null,
   "Sfx": null
  },
@@ -4036,7 +4036,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "QuickSlash",
   "LingerVfx": null,
   "Sfx": null,
   "AdjacentOnly": true,
@@ -4077,7 +4077,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "BlueGlow",
   "LingerVfx": null,
   "Sfx": null,
   "RuleEffects": [ { "Kind": "MarkTiles", "Area": "Target", "Radius": 1, "State": "smoke", "KeepMarks": true } ]
@@ -4208,7 +4208,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "QuickSlash",
   "LingerVfx": null,
   "Sfx": null,
   "AdjacentOnly": true
@@ -4239,7 +4239,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "QuickSlash",
   "LingerVfx": null,
   "Sfx": null,
   "AdjacentOnly": true
@@ -4271,7 +4271,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "IronSunder",
   "LingerVfx": null,
   "Sfx": null,
   "AdjacentOnly": true
@@ -4303,7 +4303,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "QuickSlash",
   "LingerVfx": null,
   "Sfx": null,
   "AdjacentOnly": true
@@ -4336,7 +4336,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "QuickSlash",
   "LingerVfx": null,
   "Sfx": null,
   "AdjacentOnly": true,
@@ -4368,7 +4368,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "QuickSlash",
   "LingerVfx": null,
   "Sfx": null,
   "AdjacentOnly": true,
@@ -4402,7 +4402,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "QuickSlash",
   "LingerVfx": null,
   "Sfx": null,
   "AdjacentOnly": true
@@ -4433,7 +4433,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "QuickSlash",
   "LingerVfx": null,
   "Sfx": null,
   "Pushback": 0.0,
@@ -4467,7 +4467,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "QuickSlash",
   "LingerVfx": null,
   "Sfx": null,
   "AdjacentOnly": true
@@ -4531,7 +4531,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "WindStep",
   "LingerVfx": null,
   "Sfx": null
  },
@@ -5508,7 +5508,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "PuffyExplosion",
   "LingerVfx": null,
   "Sfx": null
  },
@@ -5539,7 +5539,7 @@
   "Icon": null,
   "CastVfx": "Flame",
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "EmberBurst",
   "LingerVfx": "Flame",
   "Sfx": null
  },
@@ -5570,7 +5570,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "AcidSplash",
   "LingerVfx": null,
   "Sfx": null
  },
@@ -5601,7 +5601,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "PuffyExplosion",
   "LingerVfx": null,
   "Sfx": null
  },
@@ -6059,7 +6059,7 @@
   "Icon": null,
   "CastVfx": "BlueGlow",
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "IronGuard",
   "LingerVfx": "BlueGlow",
   "Sfx": null
  },
@@ -6340,7 +6340,7 @@
   "Icon": null,
   "CastVfx": "ToxicCloud",
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "ShadowBurst",
   "LingerVfx": "ToxicCloud",
   "Sfx": null
  },
@@ -7399,7 +7399,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "QuickSlash",
   "LingerVfx": null,
   "Sfx": null,
   "AdjacentOnly": true,
@@ -7767,7 +7767,7 @@
   "Icon": null,
   "CastVfx": "WindStep",
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "BlueGlow",
   "LingerVfx": null,
   "Sfx": null,
   "GrantsOrbs": 1
@@ -10164,7 +10164,7 @@
   "Icon": null,
   "CastVfx": null,
   "ProjectileVfx": null,
-  "ImpactVfx": null,
+  "ImpactVfx": "IronGuard",
   "LingerVfx": null,
   "Sfx": null
  },
