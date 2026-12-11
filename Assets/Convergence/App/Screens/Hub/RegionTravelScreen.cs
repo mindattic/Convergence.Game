@@ -8,17 +8,13 @@ using UnityEngine.UIElements;
 namespace Convergence.App
 {
     /// <summary>
-    /// GG-T2970 (owner, GG-T2969: the horizontal road map replaces GG-T2842's top-to-bottom list): one region's road laid
-    /// left to right in <see cref="RegionRoad.Positions"/> order on a strip the player swipes sideways, over its road plates.
-    /// The Approach spaces, then each major as a large round node (revealed: its type icon, with its one-line marquee name
-    /// under it; the next one past the party: <see cref="RegionRoad.HiddenMajorLabel"/>, dimmed), then the chain of spaces
-    /// leaving it while the party has reached it. A space is a small circle raised or lowered off the strip's middle by
-    /// <see cref="RoadDot.Bend"/>, so the path winds; one line runs through every stop in order. Visited spaces in the accent
-    /// colour, the party's spot pinned and scrolled to the middle.
-    /// Every bar, dot, icon and badge explains itself on tap or long-press. Tapping a dot opens its sheet (GG-T2821,
-    /// RegionTravelScreen.Dots.cs); tapping a revealed bar opens its sheet (GG-T2844, RegionTravelScreen.Bars.cs) with
-    /// the old region list's row info and actions (that list retired, GG-T2845): a reached battle enters <see cref="StageConfirmScreen"/>, a
-    /// settlement arrives or rests. Back goes to the region before this one, when there is one.
+    /// GG-T2979 (owner, GG-T2978: "in its most simple form, a scrolling list of buttons scrolling down until you defeat the
+    /// boss at the end"; the world map is on the backburner): one region's road as a top-to-bottom list of full-width
+    /// buttons, one per space in <see cref="RegionRoad.Positions"/> order. A space is a hand-built Stage (a major: its place
+    /// icon, name and Boss / Town / Cleared tag; the next one past the party shows <see cref="RegionRoad.HiddenMajorLabel"/>),
+    /// a wild space where foes may spring, or a quiet place to look around, camp and eat. The party's space is ringed and
+    /// scrolled to the middle; Walk on / Back a space under the list move it one space. Every button, icon and tag explains
+    /// itself on tap or long-press; tapping a space opens its sheet (RegionTravelScreen.Dots.cs / .Bars.cs).
     /// </summary>
     public sealed partial class RegionTravelScreen : HubPage
     {
@@ -48,19 +44,12 @@ namespace Convergence.App
             return () => new RegionTravelScreen(rid, key);
         }
 
-        /// <summary>Share of the strip's height a full bend moves a space off its middle (each way).</summary>
-        private const float BendPct = 28f;
-        /// <summary>GG-T2970: a space's column width and a major's, as shares of the tap row.</summary>
-        private const float DotColumn = 1.1f, MajorColumn = 2.6f, MajorNode = 1.5f;
 
         private ScrollingBackdrop road;
         private ScrollView scroll;
         private string renamedTo;
         /// <summary>Each drawn stop (dot id or major key) to its element: where the walk's marker goes (GG-T2822).</summary>
         private Dictionary<string, VisualElement> stops;
-        /// <summary>GG-T2970: the drawn stops in road order, for the path line through them.</summary>
-        private List<VisualElement> stopOrder;
-        private VisualElement pathLine;
         /// <summary>GG-T2632: each major key to the quests marked there (<see cref="Quests.RoadMarks"/>).</summary>
         private Dictionary<string, List<(QuestDef quest, bool handIn)>> questMarks;
 
@@ -99,20 +88,14 @@ namespace Convergence.App
         protected override void BuildBody(VisualElement body)
         {
             var region = Region;
-            scroll = new ScrollView(ScrollViewMode.Horizontal) { name = "travel-scroll" };
+            scroll = new ScrollView(ScrollViewMode.Vertical) { name = "travel-scroll" };
             scroll.AddToClassList("travel-scroll");
             scroll.verticalScrollerVisibility = ScrollerVisibility.Hidden;
             scroll.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
             body.Add(scroll);
             road?.Follow(scroll);
             if (region == null) { Ui.Empty("That region is gone.", scroll); return; }
-            var strip = scroll.contentContainer;
-            strip.style.flexDirection = FlexDirection.Row;
-            strip.style.height = Length.Percent(100);
-            strip.style.paddingLeft = strip.style.paddingRight = Space.S32;
-            stopOrder = new List<VisualElement>();
-            pathLine = PathLine(strip);
-            RoadRelief.Add(strip, body, C, S, region.Id); // GG-T2971: the region's map and its clouds under the road
+            scroll.contentContainer.style.paddingTop = scroll.contentContainer.style.paddingBottom = Space.S16;
             ShowArrivalNote(); // GG-T2821: a payout or a road fight's spoils, once back on the road
 
             var model = RegionRoad.Build(C, S, region.Id);
@@ -129,7 +112,7 @@ namespace Convergence.App
             for (int i = 0; i < model.Majors.Count && i <= progress + 1; i++)
             {
                 var m = model.Majors[i];
-                stopOrder.Add(byKey[m.Key] = Bar(m, i, progress, st, scroll));
+                byKey[m.Key] = Bar(m, i, progress, model.Majors.Count, st, scroll);
                 if (i > progress) continue;
                 var leaving = i < model.Majors.Count - 1 ? (i < model.Chains.Count ? model.Chains[i] : null) : model.Trail;
                 if (leaving != null) DrawChain(model, leaving, st, atPos, scroll, byKey);
@@ -146,10 +129,10 @@ namespace Convergence.App
                 void Centre(GeometryChangedEvent _)
                 {
                     scroll.contentContainer.UnregisterCallback<GeometryChangedEvent>(Centre);
-                    float x = target.worldBound.center.x - scroll.contentContainer.worldBound.x - scroll.contentViewport.layout.width / 2f;
-                    float range = scroll.contentContainer.layout.width - scroll.contentViewport.layout.width;
-                    if (float.IsNaN(x) || float.IsNaN(range)) return;
-                    scroll.scrollOffset = new Vector2(Mathf.Clamp(x, 0f, Mathf.Max(0f, range)), scroll.scrollOffset.y);
+                    float y = target.worldBound.center.y - scroll.contentContainer.worldBound.y - scroll.contentViewport.layout.height / 2f;
+                    float range = scroll.contentContainer.layout.height - scroll.contentViewport.layout.height;
+                    if (float.IsNaN(y) || float.IsNaN(range)) return;
+                    scroll.scrollOffset = new Vector2(scroll.scrollOffset.x, Mathf.Clamp(y, 0f, Mathf.Max(0f, range)));
                 }
                 scroll.contentContainer.RegisterCallback<GeometryChangedEvent>(Centre);
             }
@@ -254,80 +237,98 @@ namespace Convergence.App
         /// <summary>GG-T2960: badges the road's checkpoint (a dot or a bar) with a waystone.</summary>
         private void MarkCheckpoint(VisualElement at)
         {
-            at.AddToClassList("travel-checkpoint");
-            var stone = RowIcon.SetIcon("map-waystone", "travel-checkpoint__icon");
+            var stone = RowIcon.SetIcon("map-waystone", "travel-space__badge");
             stone.name = "travel-checkpoint";
             at.Add(stone);
             Ui.TapTip(stone, Term("Checkpoint", "Checkpoint: a wipe brings you back here, every hero healed to full."));
         }
 
-        private VisualElement Bar(RoadMajor m, int index, int progress, RoadSave st, VisualElement parent)
+        private VisualElement Bar(RoadMajor m, int index, int progress, int count, RoadSave st, VisualElement parent)
         {
             bool revealed = RegionRoad.MajorRevealed(index, progress);
             string name = revealed ? MajorName(m) : RegionRoad.HiddenMajorLabel;
-            // GG-T2844: a revealed bar opens its sheet (RegionTravelScreen.Bars.cs); a hidden one only says something lies ahead.
+            // GG-T2844: a revealed stage opens its sheet (RegionTravelScreen.Bars.cs); a hidden one only says something lies ahead.
             bool reached = index <= progress;
-            // GG-T2970: a column holding a large round node, its name on one marquee line under it
-            var column = Ui.El("travel-major", parent);
-            column.style.width = Kit.Row * MajorColumn;
-            column.pickingMode = PickingMode.Ignore;
+            bool boss = m.Kind == RoadNodeKind.Battle && index == count - 1;
             var bar = new Button(revealed ? () => OpenBarSheet(m, reached) : (System.Action)(() => App.Toast("Something lies ahead"))) { text = "", name = "travel-major-" + m.Key };
             bar.AddToClassList("travel-bar");
             if (m.Kind == RoadNodeKind.Settlement) bar.AddToClassList("travel-bar--town");
-            if (string.Equals(st.At, m.Key, System.StringComparison.OrdinalIgnoreCase)) bar.AddToClassList("travel-bar--current");
-            bar.style.width = bar.style.height = Kit.Row * MajorNode;
-            column.Add(bar);
-            var title = new MarqueeLabel(name) { name = "label" };
-            title.AddToClassList("travel-bar__title");
-            title.style.width = Kit.Row * MajorColumn - Space.S8;
-            bar.Add(title);
-            if (revealed)
-            {
-                // GG-T2973: the node names its place (a town, a cave, a keep...), its icon drawn large in the circle
-                string place = RoadPlaces.Of(Region, m.Entry);
-                var placeTex = string.IsNullOrEmpty(place) ? null : Art.UiIcon("place-" + place);
-                VisualElement icon;
-                if (placeTex != null)
-                {
-                    icon = Ui.El("travel-bar__place", bar);
-                    icon.name = "travel-place";
-                    icon.style.backgroundImage = new StyleBackground(placeTex);
-                }
-                else icon = bar.KindIcon(m.Kind == RoadNodeKind.Settlement ? RowKind.Station : RowKind.Stage, Region?.Id);
-                string placeName = RoadPlaces.Name(place);
-                Ui.TapTip(icon, Term(m.Kind == RoadNodeKind.Settlement ? "Settlement" : string.IsNullOrEmpty(placeName) ? "Battle" : placeName,
-                    m.Kind == RoadNodeKind.Settlement
-                        ? "A settlement on the road: rest, trade and talk. Reaching one is a checkpoint."
-                        : (place == "lair" ? "The lair of this region's strongest foe: a hand-built battle of five waves. Win it to walk on past."
-                            : "A hand-built battle of five waves" + (string.IsNullOrEmpty(placeName) ? "" : " at a " + placeName.ToLowerInvariant()) + ". Win it to walk on past.")), false);
-                Ui.TapTip(bar, Term(name, m.Kind == RoadNodeKind.Settlement ? "A settlement on this road." : "A battle on this road."), true);
-                if (questMarks != null && questMarks.TryGetValue(m.Key, out var quests) && quests.Count > 0)
-                {
-                    // GG-T2632: a quest worked here, or a ready one to hand in at this settlement
-                    bool handIn = quests.Any(x => x.handIn);
-                    var badge = RowIcon.SetIcon("map-quest", "travel-bar__quest");
-                    badge.name = "travel-quest";
-                    if (handIn) badge.AddToClassList("travel-bar__quest--ready");
-                    bar.Add(badge);
-                    string names = string.Join(", ", quests.Select(x => x.quest.Name));
-                    Ui.TapTip(badge, Term(handIn ? "Quest to hand in" : "Quest", handIn
-                        ? $"Hand in here: {names}."
-                        : $"Worked here: {names}."));
-                }
-                if (m.Camp != null)
-                {
-                    // GG-T2960: a camp made on this bar
-                    var fire = RowIcon.SetIcon("map-camp", "travel-bar__camp");
-                    bar.Add(fire);
-                    Ui.TapTip(fire, Term("Camp", "Your camp on this road: rest here for free, and a wipe brings you back here."));
-                }
-            }
-            else
+            if (boss) bar.AddToClassList("travel-bar--boss");
+            bool here = string.Equals(st.At, m.Key, System.StringComparison.OrdinalIgnoreCase);
+            if (here) bar.AddToClassList("travel-bar--current");
+            bar.style.minHeight = Kit.Row * 1.25f;
+            parent.Add(bar);
+            if (here) Here(bar);
+            if (!revealed)
             {
                 bar.AddToClassList("travel-bar--hidden");
+                var label = new MarqueeLabel(name) { name = "label" };
+                label.AddToClassList("travel-bar__title");
+                bar.Add(label);
                 Ui.TapTip(bar, Term("What lies ahead", "Somewhere further down the road. Walk on to find out what waits there."), true);
+                return bar;
+            }
+            // GG-T2973: the stage names its place (a town, a cave, a keep...)
+            string place = RoadPlaces.Of(Region, m.Entry);
+            var placeTex = string.IsNullOrEmpty(place) ? null : Art.UiIcon("place-" + place);
+            VisualElement icon;
+            if (placeTex != null)
+            {
+                icon = Ui.El("travel-bar__place", bar);
+                icon.name = "travel-place";
+                icon.style.backgroundImage = new StyleBackground(placeTex);
+            }
+            else icon = bar.KindIcon(m.Kind == RoadNodeKind.Settlement ? RowKind.Station : RowKind.Stage, Region?.Id);
+            string placeName = RoadPlaces.Name(place);
+            Ui.TapTip(icon, Term(m.Kind == RoadNodeKind.Settlement ? "Settlement" : string.IsNullOrEmpty(placeName) ? "Battle" : placeName,
+                m.Kind == RoadNodeKind.Settlement
+                    ? "A settlement on the road: rest, trade, eat and talk. Resting here makes you Well Rested."
+                    : "A hand-built battle of five waves" + (string.IsNullOrEmpty(placeName) ? "" : " at a " + placeName.ToLowerInvariant()) + ". Win it to walk on past."), false);
+            var title = new MarqueeLabel(name) { name = "label" };
+            title.AddToClassList("travel-bar__title");
+            bar.Add(title);
+            Ui.TapTip(bar, Term(name, m.Kind == RoadNodeKind.Settlement ? "A settlement on this road." : boss ? "This region's boss. Beat it to open the next region." : "A battle on this road."), true);
+
+            // the tag on the right: what this space is to the party now
+            bool passed = m.Kind == RoadNodeKind.Battle && Progression.IsPassed(C, S, Region, Checkpoints.Anchor(Region, m.Entry));
+            string tag = boss && !passed ? "Boss" : passed ? "Cleared" : m.Kind == RoadNodeKind.Settlement ? "Town" : reached ? "Battle" : null;
+            if (tag != null)
+            {
+                var t = Ui.Caption(tag, bar, boss && !passed ? "bad" : passed ? "good" : "gold");
+                t.AddToClassList("travel-space__tag");
+                t.name = "travel-major-tag";
+                Ui.TapTip(t, Term(tag, tag == "Boss" ? "The region's boss waits here. Beat it to open the next region."
+                    : tag == "Cleared" ? "Won. Passing through may still spring an ambush, rarely until you rest."
+                    : tag == "Town" ? "A settlement: rest, trade, eat and take quests."
+                    : "A hand-built battle of five waves."));
+            }
+            if (questMarks != null && questMarks.TryGetValue(m.Key, out var quests) && quests.Count > 0)
+            {
+                // GG-T2632: a quest worked here, or a ready one to hand in at this settlement
+                bool handIn = quests.Any(x => x.handIn);
+                var badge = RowIcon.SetIcon("map-quest", "travel-space__badge");
+                badge.name = "travel-quest";
+                if (handIn) badge.AddToClassList("travel-bar__quest--ready");
+                bar.Add(badge);
+                string names = string.Join(", ", quests.Select(x => x.quest.Name));
+                Ui.TapTip(badge, Term(handIn ? "Quest to hand in" : "Quest", handIn ? $"Hand in here: {names}." : $"Worked here: {names}."));
+            }
+            if (m.Camp != null)
+            {
+                // GG-T2960: a camp made on this stop
+                var fire = RowIcon.SetIcon("map-camp", "travel-space__badge");
+                bar.Add(fire);
+                Ui.TapTip(fire, Term("Camp", "Your camp on this road: rest and eat here for free."));
             }
             return bar;
+        }
+
+        /// <summary>The party's space: a pin at the button's left edge (hidden while the walk's own pin moves).</summary>
+        private void Here(VisualElement button)
+        {
+            var pin = Ui.El("travel-dot__pin", button);
+            pin.pickingMode = PickingMode.Position;
+            Ui.TapTip(pin, Term("You are here", "Where your party stands on this road."));
         }
 
         /// <summary>GG-T2843: a reached bar's action, as the old region list's rows were: a battle to its confirm page, a
@@ -367,73 +368,60 @@ namespace Convergence.App
             int start = model.PositionIndex(chain.Dots[0].Id);
             int partyIndex = atPos < start - 1 || start < 0 ? int.MinValue / 2 : atPos - start;
             foreach (var d in chain.Dots)
-                stopOrder?.Add(byKey[d.Id] = DotRow(d, partyIndex, st, parent));
+                byKey[d.Id] = DotRow(d, partyIndex, st, parent);
         }
 
         private VisualElement DotRow(RoadDot d, int partyIndex, RoadSave st, VisualElement parent)
         {
-            var row = Ui.El("travel-dot-row", parent); // GG-T2970: a column of the sideways strip
-            row.style.width = Kit.Row * DotColumn;
-            row.pickingMode = PickingMode.Ignore;
-
             bool visited = st.Visited.Contains(d.Id);
             bool current = string.Equals(st.At, d.Id, System.StringComparison.OrdinalIgnoreCase);
             bool revealed = RegionRoad.Revealed(d.Index, partyIndex, visited);
-            float tap = Kit.Row / 2f;
+            var row = new Button(() => OpenDotSheet(d, revealed)) { text = "", name = "travel-dot-" + d.Id };
+            row.AddToClassList("travel-space");
+            if (visited) row.AddToClassList("travel-space--visited");
+            if (current) row.AddToClassList("travel-space--current");
+            if (!revealed) row.AddToClassList("travel-space--hidden");
+            row.style.minHeight = Kit.Row;
+            parent.Add(row);
+            if (current) Here(row);
 
-            var dot = new Button(() => OpenDotSheet(d, revealed)) { text = "", name = "travel-dot-" + d.Id };
-            dot.AddToClassList("travel-dot");
-            dot.style.width = dot.style.height = tap;
-            dot.style.top = Length.Percent(50f + d.Bend * BendPct);
-            dot.style.left = Length.Percent(50f);
-            dot.style.marginLeft = -tap / 2f;
-            row.Add(dot);
-            var circle = Ui.El("travel-dot__base", dot);
-            circle.pickingMode = PickingMode.Ignore;
-            circle.AddToClassList(visited ? "travel-dot__base--visited" : "travel-dot__base--unvisited");
-            if (current)
+            var icon = Ui.El("travel-space__icon", row);
+            icon.name = "travel-space-icon";
+            var tex = revealed && !string.IsNullOrEmpty(d.Terrain) ? Art.UiIcon("terrain-" + d.Terrain) : null;
+            if (tex != null) icon.style.backgroundImage = new StyleBackground(tex);
+            Ui.TapTip(icon, revealed && !string.IsNullOrEmpty(d.Terrain)
+                ? Term(Pretty(d.Terrain), $"The road runs through {Pretty(d.Terrain).ToLowerInvariant()} here.")
+                : Term("Unexplored", "A space you haven't seen yet. Walk closer to make it out."));
+            var title = new MarqueeLabel(revealed ? SpaceName(d) : "Unexplored") { name = "label" };
+            title.AddToClassList("travel-space__title");
+            row.Add(title);
+            Ui.TapTip(row, revealed ? KindTerm(d.Kind) : Term("Unexplored", "A space you haven't seen yet. Walk closer to make it out."), true);
+            if (!revealed) return row;
+
+            void Badge(string iconId, GlossaryEntry tip, string name)
             {
-                dot.AddToClassList("travel-dot--current");
-                var pin = Ui.El("travel-dot__pin", dot);
-                Ui.TapTip(pin, Term("You are here", "Where your party stands on this road."));
+                var b = RowIcon.SetIcon(iconId, "travel-space__badge");
+                b.name = name;
+                row.Add(b);
+                Ui.TapTip(b, tip);
             }
-            Ui.TapTip(dot, revealed ? KindTerm(d.Kind) : Term("Unexplored", "A spot on the road you haven't seen yet. Walk closer to make it out."), true);
+            if (d.Kind == RoadDotKind.Story) Badge(RowIcon.IconId(RowKind.Lore), KindTerm(RoadDotKind.Story), "travel-space-story");
+            if (d.EncounterCapable) Badge("map-danger", Term("Wild", "Foes roam here: passing through may spring an ambush. Right after you beat them it is rare; a rest at a camp or settlement brings them back."), "travel-space-wild");
             if (d.HasCamp || string.Equals(st.Camp ?? "", d.Id, System.StringComparison.OrdinalIgnoreCase))
-            {
-                // GG-T2824: the road's camp (a Camp Kit's, or a placed camp's) marked on its dot
-                dot.AddToClassList("travel-dot--camp");
-                var tent = RowIcon.SetIcon(RowIcon.IconId(RowKind.Home), "travel-dot__camp");
-                dot.Add(tent);
-                Ui.TapTip(tent, Term("Camp", "Your camp on this road: rest here for free, and a wipe brings you back here."));
-            }
-
-            if (!revealed) return dot;
-            if (d.Kind == RoadDotKind.Story)
-            {
-                var story = RowIcon.SetIcon(RowIcon.IconId(RowKind.Lore), "travel-dot__story");
-                dot.Add(story);
-                Ui.TapTip(story, KindTerm(RoadDotKind.Story));
-            }
-            var tex = string.IsNullOrEmpty(d.Terrain) ? null : Art.UiIcon("terrain-" + d.Terrain);
-            if (tex != null)
-            {
-                var terrain = Ui.El("travel-dot__terrain", row);
-                terrain.style.backgroundImage = new StyleBackground(tex);
-                terrain.style.top = Length.Percent(50f + d.Bend * BendPct);
-                terrain.style.left = Length.Percent(50f);
-                terrain.style.marginLeft = -28f; // half its 56px width: centred under the space
-                terrain.style.marginTop = tap / 2f + Space.S8;
-                Ui.TapTip(terrain, Term(Pretty(d.Terrain), $"The road runs through {Pretty(d.Terrain).ToLowerInvariant()} here."));
-            }
+                Badge("map-camp", Term("Camp", "Your camp on this road: rest and eat here for free."), "travel-dot-camp-badge");
             if (d.Mystery)
             {
                 var badge = new Label("?") { name = "travel-dot-mystery" };
                 badge.AddToClassList("travel-dot__mystery");
-                dot.Add(badge);
+                row.Add(badge);
                 Ui.TapTip(badge, Term("Mystery", "Something unusual is here. Step on it to find out what."));
             }
-            return dot;
+            return row;
         }
+
+        /// <summary>A space's button label: a stage or story beat by its own name, a quiet space by its terrain, else its kind.</summary>
+        private string SpaceName(RoadDot d) =>
+            d.Kind == RoadDotKind.Empty && !string.IsNullOrEmpty(d.Terrain) ? Pretty(d.Terrain) : DotName(d);
 
         private static string Pretty(string id)
         {
@@ -464,61 +452,16 @@ namespace Convergence.App
             }
         }
 
-        /// <summary>Scenario hook: scrolls the road to <paramref name="share"/> of its range (0 the start, 1 the far end).
+        /// <summary>Scenario hook: scrolls the road to <paramref name="share"/> of its range (0 the top, 1 the bottom).
         /// False until laid out with somewhere to scroll.</summary>
         public bool ScrollToShare(float share)
         {
             var sv = scroll;
             if (sv == null) return false;
-            float range = sv.contentContainer.layout.width - sv.contentViewport.layout.width;
+            float range = sv.contentContainer.layout.height - sv.contentViewport.layout.height;
             if (float.IsNaN(range) || range <= 0f) return false;
-            sv.scrollOffset = new Vector2(Mathf.Clamp01(share) * range, sv.scrollOffset.y);
+            sv.scrollOffset = new Vector2(sv.scrollOffset.x, Mathf.Clamp01(share) * range);
             return true;
-        }
-
-        /// <summary>GG-T2970: the road's line, drawn behind the stops through each one's centre in road order (a dark edge
-        /// under a pale track; up to the party's spot in the accent colour). Redrawn whenever the strip lays out.</summary>
-        private VisualElement PathLine(VisualElement strip)
-        {
-            var line = new VisualElement { name = "travel-path", pickingMode = PickingMode.Ignore };
-            line.style.position = Position.Absolute;
-            line.style.left = line.style.top = line.style.right = line.style.bottom = 0;
-            strip.Add(line);
-            line.generateVisualContent += ctx =>
-            {
-                if (stopOrder == null || stopOrder.Count < 2) return;
-                var pts = new List<Vector2>();
-                int party = -1;
-                string at = Region == null ? null : RegionRoad.State(S, Region.Id).At;
-                foreach (var el in stopOrder)
-                {
-                    var dot = el?.panel == null ? null : el;
-                    if (dot == null) continue;
-                    var c = dot.worldBound.center - line.worldBound.position;
-                    if (float.IsNaN(c.x) || float.IsNaN(c.y)) continue;
-                    if (stops != null && at != null && stops.TryGetValue(at, out var here) && here == el) party = pts.Count;
-                    pts.Add(c);
-                }
-                if (pts.Count < 2) return;
-                var p = ctx.painter2D;
-                p.lineJoin = LineJoin.Round;
-                p.lineCap = LineCap.Round;
-                void Stroke(int from, int to, Color color, float width)
-                {
-                    if (to - from < 1) return;
-                    p.strokeColor = color;
-                    p.lineWidth = width;
-                    p.BeginPath();
-                    p.MoveTo(pts[from]);
-                    for (int i = from + 1; i <= to; i++) p.LineTo(pts[i]);
-                    p.Stroke();
-                }
-                Stroke(0, pts.Count - 1, new Color(0.05f, 0.05f, 0.07f, 0.85f), 12f);
-                Stroke(0, pts.Count - 1, new Color(0.92f, 0.88f, 0.78f, 0.55f), 6f);
-                if (party > 0) Stroke(0, party, Palette.Gold, 6f);
-            };
-            strip.RegisterCallback<GeometryChangedEvent>(_ => line.MarkDirtyRepaint());
-            return line;
         }
 
         /// <summary>Scenario hook (shots only): shows <paramref name="text"/> as the name of the current open major's bar

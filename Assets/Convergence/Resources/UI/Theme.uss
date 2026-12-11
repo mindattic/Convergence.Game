@@ -1081,30 +1081,21 @@
 
 /* GG-T2842: region travel (RegionTravelScreen): the road top to bottom over the plates, no list panel behind it. */
 .travel-scroll { flex-grow: 1; background-color: rgba(0, 0, 0, 0); }
-.travel-major { position: relative; flex-shrink: 0; height: 100%; align-items: center; justify-content: center; }
-.travel-bar { flex-direction: row; align-items: center; justify-content: center; flex-shrink: 0; margin: 0; padding: 0; border-radius: 50%; border-width: 4px; border-color: rgba(235, 225, 200, 0.85); background-color: rgba(14, 14, 18, 0.92); overflow: visible; }
+.travel-space, .travel-bar { flex-direction: row; align-items: center; flex-shrink: 0; margin: 4px 16px; padding: 0 16px 0 40px; border-radius: 12px; border-width: 2px; border-color: rgba(0, 0, 0, 0); background-color: rgba(14, 14, 18, 0.86); overflow: hidden; }
+.travel-bar { background-color: rgba(30, 24, 16, 0.94); border-color: rgba(235, 225, 200, 0.45); margin-top: 8px; margin-bottom: 8px; }
 .travel-bar--town { border-color: var(--color-gold); background-color: rgba(52, 36, 16, 0.94); }
-.travel-bar .menu-icon { margin: 0; }
-.travel-bar__quest { position: absolute; right: -12px; top: -12px; width: 40px; height: 40px; -unity-background-scale-mode: scale-to-fit; }
-.travel-bar__quest--ready { -unity-background-image-tint-color: rgb(120, 230, 120); }
-.travel-bar__place { width: 62%; height: 62%; -unity-background-scale-mode: scale-to-fit; }
-.travel-bar__title { position: absolute; top: 100%; margin-top: 8px; left: 50%; translate: -50% 0; white-space: nowrap; overflow: hidden; -unity-text-align: middle-center; color: var(--color-text); -unity-font-style: bold; -unity-text-outline-width: 1px; -unity-text-outline-color: rgba(0, 0, 0, 0.9); }
-.travel-bar--hidden { opacity: 0.6; }
+.travel-bar--boss { border-color: rgb(200, 60, 60); background-color: rgba(48, 12, 14, 0.94); }
+.travel-bar--hidden, .travel-space--hidden { opacity: 0.6; }
 .travel-bar--hidden .travel-bar__title { color: var(--color-gold); }
-.travel-bar--current { border-width: 6px; border-color: rgb(255, 140, 26); }
-.travel-dot-row { position: relative; flex-shrink: 0; height: 100%; }
-.travel-dot { position: absolute; top: 50%; translate: 0 -50%; padding: 0; margin: 0; border-width: 0; background-color: rgba(0, 0, 0, 0); align-items: center; justify-content: center; overflow: visible; }
-.travel-dot__base { width: 60%; height: 45%; border-radius: 50%; border-width: 2px; border-color: rgba(14, 14, 18, 0.9); }
-.travel-dot__base--unvisited { background-color: var(--color-white); }
-.travel-dot__base--visited { background-color: var(--color-gold); }
-.travel-dot--current .travel-dot__base { width: 75%; height: 55%; border-color: rgb(255, 140, 26); border-width: 4px; }
-.travel-dot__pin { position: absolute; width: 36px; height: 48px; bottom: 70%; left: 50%; translate: -50% 0; border-top-left-radius: 50%; border-top-right-radius: 50%; border-bottom-left-radius: 50%; border-bottom-right-radius: 0; rotate: 45deg; background-color: rgb(255, 140, 26); border-width: 3px; border-color: rgba(255, 210, 150, 0.9); }
-.travel-dot__story { position: absolute; width: 50%; height: 50%; -unity-background-scale-mode: scale-to-fit; }
-.travel-dot__camp { position: absolute; left: -10px; bottom: -10px; width: 32px; height: 32px; -unity-background-scale-mode: scale-to-fit; }
-/* GG-T2960: the road's checkpoint (waystone) and a camp made on a bar (campfire) */
-.travel-checkpoint__icon { position: absolute; width: 32px; height: 32px; -unity-background-scale-mode: scale-to-fit; }
-.travel-dot > .travel-checkpoint__icon { right: -10px; bottom: -10px; }
-.travel-bar > .travel-checkpoint__icon { right: -12px; bottom: -12px; width: 40px; height: 40px; }
-.travel-bar__camp { position: absolute; left: -12px; bottom: -12px; width: 40px; height: 40px; -unity-background-scale-mode: scale-to-fit; }
-.travel-dot__mystery { position: absolute; right: -8px; top: -8px; font-size: 32px; -unity-font-style: bold; color: var(--color-gold); white-space: nowrap; }
-.travel-dot__terrain { position: absolute; top: 50%; translate: 0 -50%; width: 56px; height: 56px; -unity-background-scale-mode: scale-to-fit; }
+.travel-space--current, .travel-bar--current { border-width: 3px; border-color: rgb(255, 140, 26); }
+.travel-space--visited .travel-space__title { color: var(--color-gold); }
+.travel-space__icon { width: 40px; height: 40px; flex-shrink: 0; margin-right: 16px; -unity-background-scale-mode: scale-to-fit; }
+.travel-bar__place { width: 56px; height: 56px; flex-shrink: 0; margin-right: 16px; -unity-background-scale-mode: scale-to-fit; }
+.travel-bar .menu-icon { margin-right: 16px; }
+.travel-space__title, .travel-bar__title { flex-grow: 1; flex-shrink: 1; min-width: 0; white-space: nowrap; overflow: hidden; -unity-text-align: middle-left; color: var(--color-text); }
+.travel-bar__title { -unity-font-style: bold; }
+.travel-space__tag { flex-shrink: 0; margin-left: 8px; white-space: nowrap; }
+.travel-space__badge { flex-shrink: 0; width: 32px; height: 32px; margin-left: 8px; -unity-background-scale-mode: scale-to-fit; }
+.travel-bar__quest--ready { -unity-background-image-tint-color: rgb(120, 230, 120); }
+.travel-dot__pin { position: absolute; width: 20px; height: 26px; left: 10px; top: 50%; translate: 0 -60%; border-top-left-radius: 50%; border-top-right-radius: 50%; border-bottom-left-radius: 50%; border-bottom-right-radius: 0; rotate: 45deg; background-color: rgb(255, 140, 26); border-width: 2px; border-color: rgba(255, 210, 150, 0.9); }
+.travel-dot__mystery { flex-shrink: 0; margin-left: 8px; font-size: 32px; -unity-font-style: bold; color: var(--color-gold); white-space: nowrap; }

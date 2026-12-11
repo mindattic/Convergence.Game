@@ -442,11 +442,11 @@ namespace Convergence.App
         }
 
         /// <summary>Where stop <paramref name="id"/> is drawn, in the road's content space (its centre); the start ("") is
-        /// the strip's left edge, halfway up. Null when it isn't drawn.</summary>
+        /// the list's top. Null when it isn't drawn.</summary>
         private Vector2? Spot(string id)
         {
             var root = scroll.contentContainer;
-            if (string.IsNullOrEmpty(id)) return new Vector2(0f, root.layout.height / 2f);
+            if (string.IsNullOrEmpty(id)) return new Vector2(root.layout.width / 2f, 0f);
             if (stops == null || !stops.TryGetValue(id, out var el) || el?.panel == null) return null;
             var c = el.worldBound.center - root.worldBound.position;
             return float.IsNaN(c.x) || float.IsNaN(c.y) ? (Vector2?)null : c;
@@ -473,7 +473,7 @@ namespace Convergence.App
                 float k = skipWalk ? 1f : Mathf.Clamp01(t / StrideSeconds);
                 var p = Vector2.Lerp(a, b.Value, Tween.EaseInOut(k));
                 Place(walker, p);
-                CentreOn(p.x);
+                CentreOn(p.y);
                 if (k >= 1f) yield break;
                 IdleFrameRate.Stir();
                 yield return null;
@@ -481,13 +481,13 @@ namespace Convergence.App
             }
         }
 
-        /// <summary>GG-T2970: scrolls the sideways road so content x <paramref name="x"/> sits mid-screen (clamped to its range).</summary>
-        private void CentreOn(float x)
+        /// <summary>Scrolls the list so content height <paramref name="y"/> sits mid-screen (clamped to its range).</summary>
+        private void CentreOn(float y)
         {
-            float view = scroll.contentViewport.layout.width;
-            float range = scroll.contentContainer.layout.width - view;
+            float view = scroll.contentViewport.layout.height;
+            float range = scroll.contentContainer.layout.height - view;
             if (float.IsNaN(view) || float.IsNaN(range)) return;
-            scroll.scrollOffset = new Vector2(Mathf.Clamp(x - view / 2f, 0f, Mathf.Max(0f, range)), scroll.scrollOffset.y);
+            scroll.scrollOffset = new Vector2(scroll.scrollOffset.x, Mathf.Clamp(y - view / 2f, 0f, Mathf.Max(0f, range)));
         }
 
         /// <summary>GG-T2846: the app was closed mid-fight (the save holds a fight, nothing is pending in memory): rebuilds it
