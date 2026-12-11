@@ -95,17 +95,17 @@
           {
             "Class": "ronin",
             "Weapon": "eq_katana_iron_ench_flame",
-            "ArmorSet": "heartwood"
+            "ArmorSet": "bramblehide"
           },
           {
             "Class": "warden",
             "Weapon": "eq_halberd_soldier",
-            "ArmorSet": "bonewarden"
+            "ArmorSet": "militia"
           },
           {
             "Class": "redmage",
             "Weapon": "eq_tome_ritual",
-            "ArmorSet": "heartwood"
+            "ArmorSet": "fenwalker"
           }
         ],
         "Gold": 1500,
@@ -177,7 +177,7 @@
           {
             "Class": "barbarian",
             "Weapon": "eq_sword_shadow",
-            "ArmorSet": "wispweave"
+            "ArmorSet": "chitinguard"
           },
           {
             "Class": "cleric",
