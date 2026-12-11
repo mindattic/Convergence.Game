@@ -68,8 +68,6 @@ namespace Convergence.Tests
         public void Encounter_roll_is_fixed_per_arrival()
         {
             Assert.That(RoadBattles.EncounterRoll("r", "x~0", 3), Is.EqualTo(RoadBattles.EncounterRoll("r", "x~0", 3)));
-            var dot = new RoadDot { Id = "x~0", Kind = RoadDotKind.Empty, EncounterCapable = true };
-            Assert.That(RoadBattles.Springs("r", dot, 3, true, rightAfterWipe: true), Is.False);
             Assert.That(RoadBattles.FamilyOf("wolf03"), Is.EqualTo("wolf"));
         }
 
@@ -79,14 +77,14 @@ namespace Convergence.Tests
             var s = new SaveData();
             var st = RegionRoad.State(s, "r");
             st.AfterWipe = true;
-            RoadBattles.Begin(s, new RoadBattle { RegionId = "r", DotId = "r~3", FirstVisit = true, AfterWipe = true });
+            RoadBattles.Begin(s, new RoadBattle { RegionId = "r", DotId = "r~3", AfterWipe = true });
             var back = SaveFiles.Deserialize(SaveFiles.Serialize(s));
             var b = back.Roads["r"];
             Assert.That(b.AfterWipe, Is.True);
             Assert.That(b.Fight, Is.Not.Null);
             Assert.That(b.Fight.DotId, Is.EqualTo("r~3"));
             Assert.That(b.Fight.SetPiece, Is.False);
-            Assert.That(b.Fight.FirstVisit && b.Fight.AfterWipe, Is.True);
+            Assert.That(b.Fight.AfterWipe, Is.True);
 
             RoadBattles.End(back, new RoadBattle { RegionId = "r" });
             Assert.That(SaveFiles.Deserialize(SaveFiles.Serialize(back)).Roads["r"].Fight, Is.Null);

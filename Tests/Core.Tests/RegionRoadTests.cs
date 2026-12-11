@@ -200,19 +200,20 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void EncounterOdds_LowFirst_LowerAfter_ZeroAfterWipe()
+        public void AmbushOdds_EveryPass_RareWhereQuelled_ZeroAfterWipe() // GG-T2980
         {
             var d = new RoadDot { Id = "k~0", Kind = RoadDotKind.Gather, EncounterCapable = true };
-            Assert.That(RegionRoad.EncounterChance(d, true, false), Is.EqualTo(RegionRoad.FirstVisitEncounterChance));
-            Assert.That(RegionRoad.EncounterChance(d, false, false), Is.EqualTo(RegionRoad.RevisitEncounterChance));
-            Assert.That(RegionRoad.RevisitEncounterChance, Is.LessThan(RegionRoad.FirstVisitEncounterChance));
-            Assert.That(RegionRoad.FirstVisitEncounterChance, Is.LessThan(0.5));
-            Assert.That(RegionRoad.EncounterChance(d, true, true), Is.EqualTo(0));
-            Assert.That(RegionRoad.EncounterChance(new RoadDot { Kind = RoadDotKind.Empty }, true, false), Is.EqualTo(0));
-            Assert.That(RegionRoad.EncounterChance(new RoadDot { Kind = RoadDotKind.SetPiece, EncounterCapable = true }, true, false), Is.EqualTo(0));
-            Assert.That(RegionRoad.RollsEncounter(d, true, false, 0.1), Is.True);
-            Assert.That(RegionRoad.RollsEncounter(d, false, false, 0.1), Is.False);
-            Assert.That(RegionRoad.RollsEncounter(d, true, true, 0.0), Is.False);
+            Assert.That(RegionRoad.EncounterChance(d, false, false), Is.EqualTo(RegionRoad.AmbushChance));
+            Assert.That(RegionRoad.EncounterChance(d, true, false), Is.EqualTo(RegionRoad.QuelledAmbushChance));
+            Assert.That(RegionRoad.QuelledAmbushChance, Is.LessThan(RegionRoad.AmbushChance));
+            Assert.That(RegionRoad.AmbushChance, Is.LessThan(0.5));
+            Assert.That(RegionRoad.EncounterChance(d, false, true), Is.EqualTo(0));
+            Assert.That(RegionRoad.EncounterChance(new RoadDot { Kind = RoadDotKind.Empty }, false, false), Is.EqualTo(0));
+            Assert.That(RegionRoad.EncounterChance(new RoadDot { Kind = RoadDotKind.SetPiece, EncounterCapable = true }, false, false), Is.EqualTo(0));
+            Assert.That(RegionRoad.StageEncounterChance(false, false, false), Is.EqualTo(0), "an unwon stage is fought, not ambushed");
+            Assert.That(RegionRoad.StageEncounterChance(true, false, false), Is.EqualTo(RegionRoad.StageAmbushChance));
+            Assert.That(RegionRoad.StageEncounterChance(true, true, false), Is.EqualTo(RegionRoad.QuelledAmbushChance));
+            Assert.That(RegionRoad.StageEncounterChance(true, false, true), Is.EqualTo(0));
         }
 
         [Test]
