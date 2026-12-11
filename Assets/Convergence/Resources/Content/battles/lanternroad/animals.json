@@ -1,0 +1,694 @@
+[
+  {
+    "Id": "lanternroad-game-fox-1",
+    "Region": "lanternroad",
+    "Kind": "GameAnimals",
+    "Tier": 1,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "fox00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "fox01",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "fox00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "fox00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "fox01",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-game-fox-2",
+    "Region": "lanternroad",
+    "Kind": "GameAnimals",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "fox02",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "fox00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-game-bear-1",
+    "Region": "lanternroad",
+    "Kind": "GameAnimals",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "bear00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "bear01",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-game-bear-2",
+    "Region": "lanternroad",
+    "Kind": "GameAnimals",
+    "Tier": 3,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "bear02",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-game-badger-1",
+    "Region": "lanternroad",
+    "Kind": "GameAnimals",
+    "Tier": 1,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "badger00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "badger00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "badger01",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "badger00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "badger00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-game-badger-2",
+    "Region": "lanternroad",
+    "Kind": "GameAnimals",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "badger02",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-game-wildgoat-1",
+    "Region": "lanternroad",
+    "Kind": "GameAnimals",
+    "Tier": 1,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "wildgoat00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wildgoat00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wildgoat01",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-game-wildgoat-2",
+    "Region": "lanternroad",
+    "Kind": "GameAnimals",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "wildgoat00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "wildgoat01",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "wildgoat02",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-game-grouse-1",
+    "Region": "lanternroad",
+    "Kind": "GameAnimals",
+    "Tier": 1,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "grouse00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "grouse00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "grouse01",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-game-grouse-2",
+    "Region": "lanternroad",
+    "Kind": "GameAnimals",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "grouse02",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "grouse00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-game-snowhare-1",
+    "Region": "lanternroad",
+    "Kind": "GameAnimals",
+    "Tier": 1,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "snowhare00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "snowhare00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "snowhare00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-game-snowhare-2",
+    "Region": "lanternroad",
+    "Kind": "GameAnimals",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "snowhare02",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "snowhare00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "snowhare00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-game-coyote-1",
+    "Region": "lanternroad",
+    "Kind": "GameAnimals",
+    "Tier": 1,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "coyote00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "coyote00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "coyote01",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-game-coyote-2",
+    "Region": "lanternroad",
+    "Kind": "GameAnimals",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "coyote02",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "coyote00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-game-bobcat-1",
+    "Region": "lanternroad",
+    "Kind": "GameAnimals",
+    "Tier": 1,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "bobcat00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "bobcat00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-game-bobcat-2",
+    "Region": "lanternroad",
+    "Kind": "GameAnimals",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "bobcat02",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-game-lynx-1",
+    "Region": "lanternroad",
+    "Kind": "GameAnimals",
+    "Tier": 1,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "lynx00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "lynx00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "lynx00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-game-lynx-2",
+    "Region": "lanternroad",
+    "Kind": "GameAnimals",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "lynx02",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-game-cougar-1",
+    "Region": "lanternroad",
+    "Kind": "GameAnimals",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "cougar01",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-game-cougar-2",
+    "Region": "lanternroad",
+    "Kind": "GameAnimals",
+    "Tier": 3,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "cougar02",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-game-buffalo-1",
+    "Region": "lanternroad",
+    "Kind": "GameAnimals",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "buffalo00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "buffalo01",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "lanternroad-game-buffalo-2",
+    "Region": "lanternroad",
+    "Kind": "GameAnimals",
+    "Tier": 3,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "buffalo02",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

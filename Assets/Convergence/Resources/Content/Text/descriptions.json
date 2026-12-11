@@ -422,6 +422,54 @@
         "short": "The caravan's outriders, who keeps the Scouts wagon."
       }
     },
+    "class:adder00": {
+      "key": "class:adder00",
+      "id": "description-class-adder00",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:67ea81947812ea17eba806ad187df87145b2d6713b20a34bc05820ec3383e079",
+      "about": [
+        "class-adder00"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A coiled adder, zigzag down its back.",
+        "long": "Adders bask on warm stones by the road. Step lightly."
+      }
+    },
+    "class:adder01": {
+      "key": "class:adder01",
+      "id": "description-class-adder01",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4e208a3313a81f522c9c266be6fa7c9c8169511c4800410fd74ff8512edcca0c",
+      "about": [
+        "class-adder01"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A green marsh viper, half in the water.",
+        "long": "Adders bask on warm stones by the road. Step lightly."
+      }
+    },
+    "class:adder02": {
+      "key": "class:adder02",
+      "id": "description-class-adder02",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2d17911f42b0b7a0aa4b7c5afbbe57c632cb38443750121acb10e487a726d0a6",
+      "about": [
+        "class-adder02"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A horned sand viper, half buried.",
+        "long": "Adders bask on warm stones by the road. Step lightly."
+      }
+    },
     "class:alchemist": {
       "key": "class:alchemist",
       "id": "description-class-alchemist",
@@ -500,6 +548,102 @@
       "payload": {
         "short": "Dressed head to foot in black, the face masked or hooded, with a single long blade carried low and ready. A lean, quiet silhouette; in poor light, only a shadow with a bright edge.",
         "long": "The Assassin settles the Underspire's quarrels that can't be settled in the open, and has never missed. Then a contract came down from the Choir with a name on it the Assassin would not cut. Now the Assassin travels with the Warden, a long way from anyone who wants that debt collected."
+      }
+    },
+    "class:axolotl00": {
+      "key": "class:axolotl00",
+      "id": "description-class-axolotl00",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:864af7829bb2cded2caa760018f2fcd4689f8750311e8595195b37d0774d591f",
+      "about": [
+        "class-axolotl00"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A pink axolotl smiling up from the shallows.",
+        "long": "Axolotls never grow up. Cut one and it grows back; the cave folk call that luck."
+      }
+    },
+    "class:axolotl01": {
+      "key": "class:axolotl01",
+      "id": "description-class-axolotl01",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:59c24464bf723cff3c8eb8bb225532ba6a1b070831ddf9ddec353d62f1c186cb",
+      "about": [
+        "class-axolotl01"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A dark speckled axolotl crawling over stones.",
+        "long": "Axolotls never grow up. Cut one and it grows back; the cave folk call that luck."
+      }
+    },
+    "class:axolotl02": {
+      "key": "class:axolotl02",
+      "id": "description-class-axolotl02",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:65a10e54a8154524351f76860b4be9f2f369e22e46de86865c2482af530f6349",
+      "about": [
+        "class-axolotl02"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A golden axolotl whose gills glow faintly.",
+        "long": "Axolotls never grow up. Cut one and it grows back; the cave folk call that luck."
+      }
+    },
+    "class:badger00": {
+      "key": "class:badger00",
+      "id": "description-class-badger00",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e31376daf6e338be2ece584823ca02a4fbeaf244d1e23fad84a5c9a4a3c4e6bc",
+      "about": [
+        "class-badger00"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A stocky badger with a striped face and a low snarl.",
+        "long": "Badgers dig under the road and do not give ground."
+      }
+    },
+    "class:badger01": {
+      "key": "class:badger01",
+      "id": "description-class-badger01",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:effe220b366eeed69d9bebb13b2b1826a5a74ec5df4c9899cdaa8c9545dab9f6",
+      "about": [
+        "class-badger01"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A honey badger that fears nothing at all.",
+        "long": "Badgers dig under the road and do not give ground."
+      }
+    },
+    "class:badger02": {
+      "key": "class:badger02",
+      "id": "description-class-badger02",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8940e6b62378ba84227905c513cf8bf394d28f229faed5b7ba3aa15bcd036310",
+      "about": [
+        "class-badger02"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A huge old badger guarding her sett.",
+        "long": "Badgers dig under the road and do not give ground."
       }
     },
     "class:barbarian": {
@@ -582,6 +726,54 @@
         "long": "Bats of the Lantern Road gorges, the Tithe Moors and Halcyon's towers. The red-eyed ones roost highest and come down only at dusk."
       }
     },
+    "class:bear00": {
+      "key": "class:bear00",
+      "id": "description-class-bear00",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:12d69be3cfbaeaab599de5b59d6be487bcc14b14ba5cc4739d11b2a1cffda106",
+      "about": [
+        "class-bear00"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A brown bear on its hind legs, roaring.",
+        "long": "Bears keep to the high woods. Leave them their berries and they may leave you your life."
+      }
+    },
+    "class:bear01": {
+      "key": "class:bear01",
+      "id": "description-class-bear01",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3ea4676bd45351a1dd6ba8039fe1d8cdcc4928705e906f4cb22b8211b3d5b7d8",
+      "about": [
+        "class-bear01"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A black bear, lean and quick for its size.",
+        "long": "Bears keep to the high woods. Leave them their berries and they may leave you your life."
+      }
+    },
+    "class:bear02": {
+      "key": "class:bear02",
+      "id": "description-class-bear02",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c72d77bce719a11159ef4744745b0da10cd20cc90a9c69473b0d8da61456a1d7",
+      "about": [
+        "class-bear02"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A silver-tipped grizzly the size of a cart.",
+        "long": "Bears keep to the high woods. Leave them their berries and they may leave you your life."
+      }
+    },
     "class:blackninja": {
       "key": "class:blackninja",
       "id": "description-class-blackninja",
@@ -662,20 +854,100 @@
         "long": "The Blue Ninja ferries pilgrims across the Lantern Road's rivers by night. The rivers run higher every year as the Somnolith comes closer, and the crossings are getting harder to make. The Blue Ninja joined the Warden to stop whatever is pulling the water."
       }
     },
-    "class:boar": {
-      "key": "class:boar",
-      "id": "description-class-boar",
+    "class:boar00": {
+      "key": "class:boar00",
+      "id": "description-class-boar00",
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:059b3c63b00bbb53440c69ddb8e86c92a60c6ff498244b7517e766d9ad307872",
+      "hash": "sha256:0fbc5dc71873c716e202a98239e3d5df22592e28746e49b0555df0bd666ac782",
       "about": [
-        "class-boar"
+        "class-boar00"
       ],
       "speakers": [],
       "payload": {
-        "short": "A bristled wild boar with yellowed tusks.",
-        "long": "Forest boar root under the oaks and charge anything that comes too close. Hunters prize the meat and respect the tusks."
+        "short": "A bristling boar, head low, tusks first.",
+        "long": "Boars root the valley verges. They do not run; they charge."
+      }
+    },
+    "class:boar01": {
+      "key": "class:boar01",
+      "id": "description-class-boar01",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c3578d8bc05690126d2ce8e73b7339cbcd4d1d384077e3ed5989d840406636c4",
+      "about": [
+        "class-boar01"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A black boar with chipped tusks and a short temper.",
+        "long": "Boars root the valley verges. They do not run; they charge."
+      }
+    },
+    "class:boar02": {
+      "key": "class:boar02",
+      "id": "description-class-boar02",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:123c596823388b0af19455815481598ddc8a264e5b32ca1b6546ccf429349a3b",
+      "about": [
+        "class-boar02"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A grey old tusker with arrowheads still in its hide.",
+        "long": "Boars root the valley verges. They do not run; they charge."
+      }
+    },
+    "class:bobcat00": {
+      "key": "class:bobcat00",
+      "id": "description-class-bobcat00",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e09ae2f1574e3374424e67f8a8864ff46b3d0b110fa251095a71809e9882779b",
+      "about": [
+        "class-bobcat00"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A spotted bobcat crouched to pounce.",
+        "long": "Bobcats hunt the edges of farms and moors, and do not back down from a dog or a hero."
+      }
+    },
+    "class:bobcat01": {
+      "key": "class:bobcat01",
+      "id": "description-class-bobcat01",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0a356532c8b29bcfc92059cd279a061230aa6043d9b9ae93db921a927998455e",
+      "about": [
+        "class-bobcat01"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A grey bobcat in its winter ruff, hissing.",
+        "long": "Bobcats hunt the edges of farms and moors, and do not back down from a dog or a hero."
+      }
+    },
+    "class:bobcat02": {
+      "key": "class:bobcat02",
+      "id": "description-class-bobcat02",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:907eac09ae9cab83e355353a3d4de35c9358a8d4531ed7b14ccc77c37129c1e9",
+      "about": [
+        "class-bobcat02"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A scarred old tom, heavy in the shoulder.",
+        "long": "Bobcats hunt the edges of farms and moors, and do not back down from a dog or a hero."
       }
     },
     "class:bonepile": {
@@ -710,20 +982,100 @@
         "long": "The Bruiser keeps the door at a Free Holds tavern, which mostly means standing in doorways until people choose to be sensible. When the tithe-wagon came for the tavern's cook, the Bruiser stood in that doorway too, and it was not enough. The Bruiser has been looking for a better doorway ever since, and found one beside the Warden."
       }
     },
-    "class:buffalo": {
-      "key": "class:buffalo",
-      "id": "description-class-buffalo",
+    "class:buffalo00": {
+      "key": "class:buffalo00",
+      "id": "description-class-buffalo00",
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:3021e15c57ff41be3d262a6842117b76e2a9dc426098147da475b0028ab19897",
+      "hash": "sha256:99d00f4e75a967c2a170ddb397a4f37e75d611c73caf058e32684dab3c9a1605",
       "about": [
-        "class-buffalo"
+        "class-buffalo00"
       ],
       "speakers": [],
       "payload": {
-        "short": "A shaggy buffalo, head low, breath steaming.",
-        "long": "Plains buffalo graze in herds and fear little. Startle one and it charges, and no shove, pull or swap will turn its bulk."
+        "short": "A shaggy buffalo, head down, dust flying.",
+        "long": "Buffalo cross the high plains in herds. Anger one and you anger them all."
+      }
+    },
+    "class:buffalo01": {
+      "key": "class:buffalo01",
+      "id": "description-class-buffalo01",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ef29756c6a83c50de1bdd076792b74143fa1ecbbe80447d414f2d4d07c9cf706",
+      "about": [
+        "class-buffalo01"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A buffalo cow standing guard over the herd.",
+        "long": "Buffalo cross the high plains in herds. Anger one and you anger them all."
+      }
+    },
+    "class:buffalo02": {
+      "key": "class:buffalo02",
+      "id": "description-class-buffalo02",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d32f697496bfa836b298df827ed047b716c168169e853352b6810469afa8b7ec",
+      "about": [
+        "class-buffalo02"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A colossal herd bull pawing the dirt.",
+        "long": "Buffalo cross the high plains in herds. Anger one and you anger them all."
+      }
+    },
+    "class:capling00": {
+      "key": "class:capling00",
+      "id": "description-class-capling00",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:307c8cb3a68ba82a7fda9d02e1e4cffc4b0c4d0750110297457c21adf0d831cd",
+      "about": [
+        "class-capling00"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A walking toadstool, red-capped and drowsy.",
+        "long": "Caplings wander where the ground is damp. Their caps are good eating, if you knock off the spores first."
+      }
+    },
+    "class:capling01": {
+      "key": "class:capling01",
+      "id": "description-class-capling01",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4a11f841e3733b2dd40eaef37ef5911dbbcaf053fd371a3aef9c5b2be552ac52",
+      "about": [
+        "class-capling01"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A shaggy inkcap that drips black ink as it shuffles.",
+        "long": "Caplings wander where the ground is damp. Their caps are good eating, if you knock off the spores first."
+      }
+    },
+    "class:capling02": {
+      "key": "class:capling02",
+      "id": "description-class-capling02",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b8c2e6bff273e700e1bc7262870205f1d4c35fa25c7497f2b759eafa216a45f5",
+      "about": [
+        "class-capling02"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "An old puffball that breathes clouds of spores.",
+        "long": "Caplings wander where the ground is damp. Their caps are good eating, if you knock off the spores first."
       }
     },
     "class:captain": {
@@ -966,6 +1318,54 @@
         "long": "A fallen body in the way. Clear it with a pincer, or wait for it to rot."
       }
     },
+    "class:cougar00": {
+      "key": "class:cougar00",
+      "id": "description-class-cougar00",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ee898b26b8a9d6615fbdf766dbfb49a7fa8eed65d1b337e452d585b59732d67d",
+      "about": [
+        "class-cougar00"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A tawny cougar crouched on a ledge.",
+        "long": "Cougars take the stragglers of a caravan. A hero alone on the pass is a straggler."
+      }
+    },
+    "class:cougar01": {
+      "key": "class:cougar01",
+      "id": "description-class-cougar01",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6a10d434a5122a6ae9f810b79ff3761b45f5a4cba94574f27b9e0db6cb76f6da",
+      "about": [
+        "class-cougar01"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A smoke-dark cougar slinking at dusk.",
+        "long": "Cougars take the stragglers of a caravan. A hero alone on the pass is a straggler."
+      }
+    },
+    "class:cougar02": {
+      "key": "class:cougar02",
+      "id": "description-class-cougar02",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a1ad0ea985f9ae8ad2b16c683496fc961e3724a1bd11b5e1f3ccb05d571f4311",
+      "about": [
+        "class-cougar02"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A scarred old queen of the high rocks.",
+        "long": "Cougars take the stragglers of a caravan. A hero alone on the pass is a straggler."
+      }
+    },
     "class:courier": {
       "key": "class:courier",
       "id": "description-class-courier",
@@ -980,6 +1380,54 @@
       "payload": {
         "short": "Cropped bleached hair, an oversized white hoodie with a bright pink pouch pocket and a big black 2 on the sleeve, black tech trousers hung with pink straps, and chunky trainers. Hands stay in the pockets until something needs carrying.",
         "long": "The Courier runs parcels across the Underspire and has lost exactly one race, which is what the 2 on the sleeve is for. Last month a delivery for the Choir turned out to be a list of names, and the Courier never handed it over. The Courier runs messages for the Warden now, and still has the list."
+      }
+    },
+    "class:coyote00": {
+      "key": "class:coyote00",
+      "id": "description-class-coyote00",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a8bdaa7d5167c3eb57a1744d2bca372b6ce2f2c8064b95510a62c22620ad6d17",
+      "about": [
+        "class-coyote00"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A lean coyote trotting the dunes' edge.",
+        "long": "Coyotes follow caravans across the sands, yipping all night, waiting for someone to fall behind."
+      }
+    },
+    "class:coyote01": {
+      "key": "class:coyote01",
+      "id": "description-class-coyote01",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:042b97982bdb08ae6226c4ca1d8f425b4948d69882a3977317b4d119ff3cee72",
+      "about": [
+        "class-coyote01"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A gaunt coyote dusted grey with ash.",
+        "long": "Coyotes follow caravans across the sands, yipping all night, waiting for someone to fall behind."
+      }
+    },
+    "class:coyote02": {
+      "key": "class:coyote02",
+      "id": "description-class-coyote02",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:18cb556eabc1c5a5a92b851306c2710b604f75004ab6e5749adceb1be8293b34",
+      "about": [
+        "class-coyote02"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A big pack leader, head back mid-howl.",
+        "long": "Coyotes follow caravans across the sands, yipping all night, waiting for someone to fall behind."
       }
     },
     "class:crystalbrute": {
@@ -1238,20 +1686,52 @@
         "long": "The Dark Templar comes from the Ember, who gather where the aether runs hottest and wear its red in their armour. The Ember worship whatever is winning, and lately they whisper that the winner is the Somnolith. The Dark Templar disagrees, and walks beside the Warden to prove it."
       }
     },
-    "class:deer": {
-      "key": "class:deer",
-      "id": "description-class-deer",
+    "class:deer00": {
+      "key": "class:deer00",
+      "id": "description-class-deer00",
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:437868ca0632236ad323f125b2f483c89be114f4a0706df143fbeed3a645b7d8",
+      "hash": "sha256:58228579bf49afc5a5d2d18a7f7588582091561dd94120815264284838de30a1",
       "about": [
-        "class-deer"
+        "class-deer00"
       ],
       "speakers": [],
       "payload": {
         "short": "A red deer, ears turned to every sound, ready to bolt.",
-        "long": "The valley's deer graze the verges of the road and run at the first footfall. A hunter who means to eat tonight must corner one before it clears the board."
+        "long": "The valley's deer graze the road's verges. A hunter must corner one before it clears the board."
+      }
+    },
+    "class:deer01": {
+      "key": "class:deer01",
+      "id": "description-class-deer01",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a6947878d951a35f56763bec00dafe22e69449cff43a331b983aaed46768ef86",
+      "about": [
+        "class-deer01"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A doe, light on her feet and gone at the first footfall.",
+        "long": "The valley's deer graze the road's verges. A hunter must corner one before it clears the board."
+      }
+    },
+    "class:deer02": {
+      "key": "class:deer02",
+      "id": "description-class-deer02",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e843ab67d8febaf4d6cd3fe9f2dadb9b85a878e53f9f187c24cd5b3e77bdcdcb",
+      "about": [
+        "class-deer02"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A royal stag crowned with a forest of antlers.",
+        "long": "The valley's deer graze the road's verges. A hunter must corner one before it clears the board."
       }
     },
     "class:defender": {
@@ -1398,6 +1878,54 @@
         "long": "A hunter in the dark; you see it once, when it dies and its eyes still burn. Met out past the last road, where the ground floats under the Somnolith."
       }
     },
+    "class:elk00": {
+      "key": "class:elk00",
+      "id": "description-class-elk00",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7c56f0d78f566d395e9082f5ce0eeebe7be831339a0caa2a56c0a785d998c3ad",
+      "about": [
+        "class-elk00"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A bull elk, snow on its back and breath like smoke.",
+        "long": "Elk herds cross the frozen lakes at dawn. A bull will not let a hunter near his cows."
+      }
+    },
+    "class:elk01": {
+      "key": "class:elk01",
+      "id": "description-class-elk01",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6581664357b47c912ccf60043dabf88de6d73a653b02e6f7a925728da893344b",
+      "about": [
+        "class-elk01"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A cow elk wading through the drifts.",
+        "long": "Elk herds cross the frozen lakes at dawn. A bull will not let a hunter near his cows."
+      }
+    },
+    "class:elk02": {
+      "key": "class:elk02",
+      "id": "description-class-elk02",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b37048c67a41ddf7bd6b4ba81a9f27a3057724f8300376aca531b23fbaf63d74",
+      "about": [
+        "class-elk02"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "An ancient elk with antlers crusted in ice.",
+        "long": "Elk herds cross the frozen lakes at dawn. A bull will not let a hunter near his cows."
+      }
+    },
     "class:engineer": {
       "key": "class:engineer",
       "id": "description-class-engineer",
@@ -1430,6 +1958,54 @@
         "long": "The Fencer is the Underspire's salon champion, fighting with blades of light for prizes and applause. Then the salons started emptying, and the people who left did not come back. The Fencer joined the Warden with the same footwork and the same flourish, because no rule says surviving has to look ugly."
       }
     },
+    "class:fiddlercrab00": {
+      "key": "class:fiddlercrab00",
+      "id": "description-class-fiddlercrab00",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:90691fc8ed716e10280135368127e20f73377073f43b8f4a670af82bc9bd60e2",
+      "about": [
+        "class-fiddlercrab00"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A fiddler crab waving its one huge claw.",
+        "long": "Fiddler crabs wave their great claws at anything that crosses the mudflats."
+      }
+    },
+    "class:fiddlercrab01": {
+      "key": "class:fiddlercrab01",
+      "id": "description-class-fiddlercrab01",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c4ad9ee7deec3605b5cef30b2505081e5944165bd67bd46a22963688b2c1940c",
+      "about": [
+        "class-fiddlercrab01"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A blue fiddler sidestepping on the mud.",
+        "long": "Fiddler crabs wave their great claws at anything that crosses the mudflats."
+      }
+    },
+    "class:fiddlercrab02": {
+      "key": "class:fiddlercrab02",
+      "id": "description-class-fiddlercrab02",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:df538256bda0322ab8eb196b9c209caa9cef66379584f90370a8eece4569675b",
+      "about": [
+        "class-fiddlercrab02"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A big fiddler whose claw has won many fights.",
+        "long": "Fiddler crabs wave their great claws at anything that crosses the mudflats."
+      }
+    },
     "class:fighter": {
       "key": "class:fighter",
       "id": "description-class-fighter",
@@ -1460,6 +2036,54 @@
       "payload": {
         "short": "A shaggy black ape on huge black bat wings, crouched on long-clawed hands, its fanged face twisted in a snarl.",
         "long": "A winged ape of the Shardfall and the Lantern Road gorges. It goes for the eyes first."
+      }
+    },
+    "class:fox00": {
+      "key": "class:fox00",
+      "id": "description-class-fox00",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5715eeb51e28c100714d8e9e421bc8b7295e270a50b6fc13f19cbbe41080dde9",
+      "about": [
+        "class-fox00"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A red fox with a sly look over its shoulder.",
+        "long": "Foxes trail travellers for scraps and bite when no one is looking."
+      }
+    },
+    "class:fox01": {
+      "key": "class:fox01",
+      "id": "description-class-fox01",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c11f21a95e9700f45b35d2c0e1f55c19f07de5cf02089f163ef8ea6eccefe2be",
+      "about": [
+        "class-fox01"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A silver fox, frost-tipped and cunning.",
+        "long": "Foxes trail travellers for scraps and bite when no one is looking."
+      }
+    },
+    "class:fox02": {
+      "key": "class:fox02",
+      "id": "description-class-fox02",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:45d4f595fe63fde57ae8a6952c69a3244997677c310f18d19db635e2a9f0a4c1",
+      "about": [
+        "class-fox02"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A grizzled old vixen who has outfoxed every trap.",
+        "long": "Foxes trail travellers for scraps and bite when no one is looking."
       }
     },
     "class:frog00": {
@@ -1750,6 +2374,54 @@
         "long": "The pack-father of the Tithe Moors. Herders say it has never once stepped aside on a road."
       }
     },
+    "class:grouse00": {
+      "key": "class:grouse00",
+      "id": "description-class-grouse00",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a3948dcf44369e6ccf010d637a58cc47b90ae507179e5703d8718a87d94c89b1",
+      "about": [
+        "class-grouse00"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A plump moor grouse that bursts up underfoot.",
+        "long": "Grouse burst from the heather in a clatter of wings. Supper, if you are quick."
+      }
+    },
+    "class:grouse01": {
+      "key": "class:grouse01",
+      "id": "description-class-grouse01",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:108ae028ef7c75be6d4417f6df9b94629cca93dc3b557e5575ee9bec56a31c54",
+      "about": [
+        "class-grouse01"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A ptarmigan, half white for the coming snow.",
+        "long": "Grouse burst from the heather in a clatter of wings. Supper, if you are quick."
+      }
+    },
+    "class:grouse02": {
+      "key": "class:grouse02",
+      "id": "description-class-grouse02",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f443bb2684ee2c2e29a80680d73735f4fec779633763edc428f3f0a379e87f30",
+      "about": [
+        "class-grouse02"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A black cock grouse, fanned and furious.",
+        "long": "Grouse burst from the heather in a clatter of wings. Supper, if you are quick."
+      }
+    },
     "class:hag00": {
       "key": "class:hag00",
       "id": "description-class-hag00",
@@ -1958,6 +2630,54 @@
         "long": "The Bulwark: the Hierarch's soldiers in white power armour, an aether pack on every back. The Siege Gunner plants its feet and puts one round through everything in a line."
       }
     },
+    "class:hedgehog00": {
+      "key": "class:hedgehog00",
+      "id": "description-class-hedgehog00",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9863c43d95252baf76797c9581fcfac6b8af04aa22e7d8d2d4b2e40dcf739782",
+      "about": [
+        "class-hedgehog00"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A hedgehog, spines up, daring you to try.",
+        "long": "Hedgehogs snuffle the hedgerows. Strike one bare-handed and you will learn why it is left alone."
+      }
+    },
+    "class:hedgehog01": {
+      "key": "class:hedgehog01",
+      "id": "description-class-hedgehog01",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c8c30a90da9598e820e4ce01f403745db5a3b39d697bcfb968a4175e423ac96e",
+      "about": [
+        "class-hedgehog01"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A pale hedgehog curled into a ball of spines.",
+        "long": "Hedgehogs snuffle the hedgerows. Strike one bare-handed and you will learn why it is left alone."
+      }
+    },
+    "class:hedgehog02": {
+      "key": "class:hedgehog02",
+      "id": "description-class-hedgehog02",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:703604078ae18e0ea4f73ec78481a0ebfa2e2839a4c719fa1bdf3676d4af3413",
+      "about": [
+        "class-hedgehog02"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A big thornback whose spines draw blood.",
+        "long": "Hedgehogs snuffle the hedgerows. Strike one bare-handed and you will learn why it is left alone."
+      }
+    },
     "class:hellspawn01": {
       "key": "class:hellspawn01",
       "id": "description-class-hellspawn01",
@@ -2036,6 +2756,102 @@
       "payload": {
         "short": "Long pale-green hair crowned with red roses, pointed ears and small coral-and-cream feathered wings. Flowing white robes layered in green and embroidered with red roses, red ribbons and sash, red shoes, and sometimes a rose-tipped wand.",
         "long": "The Herald comes from the Bloom, where red flowers grow wherever aether is given back. Every mend the Herald makes is paid for in the Herald's own aether, and flowers follow. The Choir takes and the Herald gives, and the Bloom-touched say that is all the difference in the world."
+      }
+    },
+    "class:hermitcrab00": {
+      "key": "class:hermitcrab00",
+      "id": "description-class-hermitcrab00",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:df7a61baaf2f9a47bca81f0afbb3ca6b6db7a5b023d2d63649fd64002e76bf34",
+      "about": [
+        "class-hermitcrab00"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A hermit crab peering from a borrowed shell.",
+        "long": "Hermit crabs take any shell they find. In the ruins, that means helmets and jars."
+      }
+    },
+    "class:hermitcrab01": {
+      "key": "class:hermitcrab01",
+      "id": "description-class-hermitcrab01",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:03f2c26a8a87c3502d756002c238afbae007a8c1fdb517166a57f40a14ca4a7c",
+      "about": [
+        "class-hermitcrab01"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A hermit crab that lives in a cracked jar.",
+        "long": "Hermit crabs take any shell they find. In the ruins, that means helmets and jars."
+      }
+    },
+    "class:hermitcrab02": {
+      "key": "class:hermitcrab02",
+      "id": "description-class-hermitcrab02",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:674da97c0f01b4f883db442f1e323c35c7c36739af350808a25da4f2ef334e4e",
+      "about": [
+        "class-hermitcrab02"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A big crab wearing a dead knight's helmet.",
+        "long": "Hermit crabs take any shell they find. In the ruins, that means helmets and jars."
+      }
+    },
+    "class:heron00": {
+      "key": "class:heron00",
+      "id": "description-class-heron00",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8ffca7aaeafdb967d13caf8ed7417defb36c0a639e7c349429e9f51f714872ba",
+      "about": [
+        "class-heron00"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A grey heron, beak like a dagger.",
+        "long": "Herons stand still as reeds until the moment they strike."
+      }
+    },
+    "class:heron01": {
+      "key": "class:heron01",
+      "id": "description-class-heron01",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:49118070148a494cc32ab0ca13e6d9967936ef5cc55415bd4a750dc9ce7d1593",
+      "about": [
+        "class-heron01"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A white egret stalking the shallows.",
+        "long": "Herons stand still as reeds until the moment they strike."
+      }
+    },
+    "class:heron02": {
+      "key": "class:heron02",
+      "id": "description-class-heron02",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d2968dd89ef01109e24d7d4c9a7eb2a20fffc28f8fbf5317841ab43210004331",
+      "about": [
+        "class-heron02"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A tall bog crane with a red crown and a shriek.",
+        "long": "Herons stand still as reeds until the moment they strike."
       }
     },
     "class:hexsniper": {
@@ -2278,6 +3094,54 @@
         "long": "The Arks' wardens plated their old golems against the flood. The flood left; the plate stayed."
       }
     },
+    "class:jackal00": {
+      "key": "class:jackal00",
+      "id": "description-class-jackal00",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:08df60a43174ecec7d51f21a04571c3f2e033c15c8ecac00f9a51f6df22f927c",
+      "about": [
+        "class-jackal00"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A gaunt jackal with a grin full of teeth.",
+        "long": "Jackals pick over what the desert leaves. They laugh at night when something dies."
+      }
+    },
+    "class:jackal01": {
+      "key": "class:jackal01",
+      "id": "description-class-jackal01",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ed2fa721119f82be872d321382ca479425f576ecea305ad4777e7e7b8dada272",
+      "about": [
+        "class-jackal01"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A jackal with a silver-black saddle.",
+        "long": "Jackals pick over what the desert leaves. They laugh at night when something dies."
+      }
+    },
+    "class:jackal02": {
+      "key": "class:jackal02",
+      "id": "description-class-jackal02",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bc3a3923e0d4c86e75774ce8750f0df770cae5601bf9237af65c4025c467a691",
+      "about": [
+        "class-jackal02"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A dark jackal that haunts the old tombs.",
+        "long": "Jackals pick over what the desert leaves. They laugh at night when something dies."
+      }
+    },
     "class:jadeknight": {
       "key": "class:jadeknight",
       "id": "description-class-jadeknight",
@@ -2404,6 +3268,54 @@
       "payload": {
         "short": "A teal-and-cream mottled crawler with ragged pale patches on its flanks, red fins along its spine and a ribbed red belly.",
         "long": "Lurkers crawl the shallows of the Arkgrave under the golden fog, and their bites carry poison. The pale patches are old scars from a very long life."
+      }
+    },
+    "class:lynx00": {
+      "key": "class:lynx00",
+      "id": "description-class-lynx00",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:33966eee1180329fa8da05c9aa9bd06f4745a08b81db3eaa8c496f87c7a9d6f4",
+      "about": [
+        "class-lynx00"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A tufted lynx padding over the snow.",
+        "long": "Lynx watch the passes from the rocks. You see one only when it chooses."
+      }
+    },
+    "class:lynx01": {
+      "key": "class:lynx01",
+      "id": "description-class-lynx01",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:45dfc5a7df40667e2c4145af1d43ee07f4a020df1a02debd040c5002ebdd0a0f",
+      "about": [
+        "class-lynx01"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A pale lynx almost lost against the snow.",
+        "long": "Lynx watch the passes from the rocks. You see one only when it chooses."
+      }
+    },
+    "class:lynx02": {
+      "key": "class:lynx02",
+      "id": "description-class-lynx02",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d368a55677a3f66d3309eb7439b717f8c9b723af1fb1311e05acb22bed46dccb",
+      "about": [
+        "class-lynx02"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A great old lynx with a mane-like ruff.",
+        "long": "Lynx watch the passes from the rocks. You see one only when it chooses."
       }
     },
     "class:machinist": {
@@ -2886,6 +3798,54 @@
         "long": "A girl in black who haunts Halcyon's streets. She is gone before you hear her, and she takes your voice with her."
       }
     },
+    "class:pheasant00": {
+      "key": "class:pheasant00",
+      "id": "description-class-pheasant00",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e4e40e88f25dfa44a44d50b8070fc50770ee023eaefec7391b9384d4c7c2b039",
+      "about": [
+        "class-pheasant00"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A ring-necked pheasant strutting the verge.",
+        "long": "Pheasants run before they fly, and fly only when they must."
+      }
+    },
+    "class:pheasant01": {
+      "key": "class:pheasant01",
+      "id": "description-class-pheasant01",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2ab4d92c86459ff60b82d8b12df926fc49d378461110d01593b5ceb19abf1b5f",
+      "about": [
+        "class-pheasant01"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A speckled hen pheasant, plain and wary.",
+        "long": "Pheasants run before they fly, and fly only when they must."
+      }
+    },
+    "class:pheasant02": {
+      "key": "class:pheasant02",
+      "id": "description-class-pheasant02",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5b3503ac971156ef6148ac9f1be10c10a7ce5cf41873a02da7c9ac8f3dc53475",
+      "about": [
+        "class-pheasant02"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A golden pheasant, too bright for its own good.",
+        "long": "Pheasants run before they fly, and fly only when they must."
+      }
+    },
     "class:pitlurker": {
       "key": "class:pitlurker",
       "id": "description-class-pitlurker",
@@ -3014,6 +3974,54 @@
         "long": "Violet machine-horrors that stalk the red country of the Shardfall. It looks the most finished of them, which is not a comfort."
       }
     },
+    "class:rabbit00": {
+      "key": "class:rabbit00",
+      "id": "description-class-rabbit00",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b6c19d35694d773154c78a4dfacf7f5c53c9581fd9e28baaf3c686300b18098d",
+      "about": [
+        "class-rabbit00"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A brown rabbit, ears up, one hop from gone.",
+        "long": "Moor rabbits feed at dusk by the road. Quick to bolt, quicker to kick when cornered."
+      }
+    },
+    "class:rabbit01": {
+      "key": "class:rabbit01",
+      "id": "description-class-rabbit01",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e24e5f104a1d9f16efab02b846cc9d21e842a1b4678f74ff5df2d13de8c70b63",
+      "about": [
+        "class-rabbit01"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A grey rabbit with a torn ear, older and warier than the rest.",
+        "long": "Moor rabbits feed at dusk by the road. Quick to bolt, quicker to kick when cornered."
+      }
+    },
+    "class:rabbit02": {
+      "key": "class:rabbit02",
+      "id": "description-class-rabbit02",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e55e83f4bc64bcd4931130604c275de2b7e94e3ad18983b086fea82222fac024",
+      "about": [
+        "class-rabbit02"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A hare as big as a hound, all legs and kick.",
+        "long": "Moor rabbits feed at dusk by the road. Quick to bolt, quicker to kick when cornered."
+      }
+    },
     "class:raider": {
       "key": "class:raider",
       "id": "description-class-raider",
@@ -3140,6 +4148,54 @@
       "payload": {
         "short": "Very long pale pink-white hair tied with a red ribbon, and layered white and dark teal robes crossed with red sashes and a red-tasselled collar. A tall dark staff crowned by a spiked ring, with small blue-white star sparks drifting round it.",
         "long": "The Sage keeps the shrines of the Lantern Road and has read every old chart they hold. The oldest of them show the old Moon alone, with no Somnolith anywhere in the sky. The Sage has not yet said aloud what that means, and is waiting until the Warden's crew is ready to hear it."
+      }
+    },
+    "class:sandlizard00": {
+      "key": "class:sandlizard00",
+      "id": "description-class-sandlizard00",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:25875bcd7f150851fbfd5c9b1a811552cda18cb6783bb8008de49a2a4a02e9ec",
+      "about": [
+        "class-sandlizard00"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A frilled lizard, frill flared, tail lashing.",
+        "long": "Sand lizards bury themselves to the eyes and wait for something to step close."
+      }
+    },
+    "class:sandlizard01": {
+      "key": "class:sandlizard01",
+      "id": "description-class-sandlizard01",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ca5221615fa5dc168d2f458b5ef9224d00b288e7a04b95fb89e4b430c001bbc8",
+      "about": [
+        "class-sandlizard01"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A red lizard that basks on cooling lava.",
+        "long": "Sand lizards bury themselves to the eyes and wait for something to step close."
+      }
+    },
+    "class:sandlizard02": {
+      "key": "class:sandlizard02",
+      "id": "description-class-sandlizard02",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ef09933319c18639e6ecce371b47e775034001e207b394431754e9ed08b97837",
+      "about": [
+        "class-sandlizard02"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A great monitor lizard, slow until it isn't.",
+        "long": "Sand lizards bury themselves to the eyes and wait for something to step close."
       }
     },
     "class:sandmaw": {
@@ -3382,6 +4438,54 @@
         "long": "Slimes of the Tithe Moors' wet ditches. Harmless, mostly, until there are a lot of them. This one is in a bad mood. It is hard to tell how."
       }
     },
+    "class:snowhare00": {
+      "key": "class:snowhare00",
+      "id": "description-class-snowhare00",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:95e483cde05d6d26dba54ac3e267b2d77bef21016673739b95f93797c0f890d6",
+      "about": [
+        "class-snowhare00"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A white hare, gone against the snow.",
+        "long": "In the Still, hares turn white with the snow. Only their tracks give them away."
+      }
+    },
+    "class:snowhare01": {
+      "key": "class:snowhare01",
+      "id": "description-class-snowhare01",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d301fb793f894751fd350bcc7993daeb7a915cdf8fafeec870d2574f6f498f00",
+      "about": [
+        "class-snowhare01"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A hare still in its summer brown.",
+        "long": "In the Still, hares turn white with the snow. Only their tracks give them away."
+      }
+    },
+    "class:snowhare02": {
+      "key": "class:snowhare02",
+      "id": "description-class-snowhare02",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:28ede272e7b5eeca5d80db7ba54fa5d0c0da6416e63585d3096d553b4d989f63",
+      "about": [
+        "class-snowhare02"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A frost-rimed hare with ice-blue eyes.",
+        "long": "In the Still, hares turn white with the snow. Only their tracks give them away."
+      }
+    },
     "class:soldier00": {
       "key": "class:soldier00",
       "id": "description-class-soldier00",
@@ -3492,6 +4596,54 @@
       "payload": {
         "short": "A heavyset bruiser in a quilted street jacket, iron-shod boots and padded fists, shoulders down like a wall about to move.",
         "long": "A bruiser who cracks the floor under a hero and shoves them across it. Met in the Underspire, where the floor is breaking under everyone."
+      }
+    },
+    "class:squirrel00": {
+      "key": "class:squirrel00",
+      "id": "description-class-squirrel00",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b26053319160ac5aaf7d42aaf07a9eb7db5bea8bf6ef092dddc4c574606542f6",
+      "about": [
+        "class-squirrel00"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A red squirrel clutching an acorn it will not share.",
+        "long": "The Bloom's squirrels hoard everything. They defend a cache as if it were a keep."
+      }
+    },
+    "class:squirrel01": {
+      "key": "class:squirrel01",
+      "id": "description-class-squirrel01",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8a20d588e21060e20cb6f367bdb18eea072b7af2a94a06693fc4af2766464545",
+      "about": [
+        "class-squirrel01"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A grey squirrel, cheeks stuffed, tail lashing.",
+        "long": "The Bloom's squirrels hoard everything. They defend a cache as if it were a keep."
+      }
+    },
+    "class:squirrel02": {
+      "key": "class:squirrel02",
+      "id": "description-class-squirrel02",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b8830d449dab9608dbc707a704594df57e0a74684e4134ba66fc779068896828",
+      "about": [
+        "class-squirrel02"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A black squirrel that chitters curses at anyone below.",
+        "long": "The Bloom's squirrels hoard everything. They defend a cache as if it were a keep."
       }
     },
     "class:steppinrazor00": {
@@ -4228,6 +5380,54 @@
       "payload": {
         "short": "Long locs, a red puffy bomber with black armoured plates at the shoulders, a black top and voluminous plum-purple trousers. Black clawed mechanical gauntlets and heavy armoured boots.",
         "long": "The Wild Child grew up half feral in the Bloom, where red flowers break through white stone. Walls make the Wild Child itchy, and towns make it worse. The Wild Child joined the Warden because the Bloom is spreading, and someone who understands it should be there when people start asking what it means."
+      }
+    },
+    "class:wildgoat00": {
+      "key": "class:wildgoat00",
+      "id": "description-class-wildgoat00",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:00c72609769bd8059da3a75599dce593b6e9c5199c7b507566df9d0a494bc5fb",
+      "about": [
+        "class-wildgoat00"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A shaggy goat with curled horns, sure-footed on any ledge.",
+        "long": "The pass goats leap where no hero can follow, and butt anyone who tries."
+      }
+    },
+    "class:wildgoat01": {
+      "key": "class:wildgoat01",
+      "id": "description-class-wildgoat01",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4218053c22ecdb035c7418ee5fd02556cd9afb6347e6c4081da212420453c058",
+      "about": [
+        "class-wildgoat01"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A white goat that leaps from rock to rock.",
+        "long": "The pass goats leap where no hero can follow, and butt anyone who tries."
+      }
+    },
+    "class:wildgoat02": {
+      "key": "class:wildgoat02",
+      "id": "description-class-wildgoat02",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7f2e089f88d5344a08d3675003b26ca7d3718c25d89e12b055df91bf23e72d06",
+      "about": [
+        "class-wildgoat02"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "An old ram with horns like millstones.",
+        "long": "The pass goats leap where no hero can follow, and butt anyone who tries."
       }
     },
     "class:wolf00": {
@@ -23451,6 +24651,21 @@
         "short": "A duller grain of the Somnolith's crust than a true Shard, the kind an untrained hand can shake loose in the field. Worthless on its own; the Aetherist refines a counted measure of it into one Aetherite Shard at the counter."
       }
     },
+    "item:mat_antler": {
+      "key": "item:mat_antler",
+      "id": "description-item-mat-antler",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:236c6e9bac80669f06fc517417b3e9b696c6e38f9c21f81589a62c3ca0beae84",
+      "about": [
+        "item-mat-antler"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A shed tine of antler, hard as horn."
+      }
+    },
     "item:mat_arcane_dust": {
       "key": "item:mat_arcane_dust",
       "id": "description-item-mat-arcane-dust",
@@ -23494,6 +24709,36 @@
       "speakers": [],
       "payload": {
         "short": "A leathery wing membrane, light as paper."
+      }
+    },
+    "item:mat_bear_claw": {
+      "key": "item:mat_bear_claw",
+      "id": "description-item-mat-bear-claw",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:989278880ca5917307719d95331fee3608ef4360dac090be4b08ee5ba534db91",
+      "about": [
+        "item-mat-bear-claw"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A bear's claw, long as a finger."
+      }
+    },
+    "item:mat_bear_pelt": {
+      "key": "item:mat_bear_pelt",
+      "id": "description-item-mat-bear-pelt",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f6ec012e84ef3b807c8df033058a0f778a3883583ae362b41a7fb357ef4078ad",
+      "about": [
+        "item-mat-bear-pelt"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A heavy bear pelt, warm enough to sleep in snow."
       }
     },
     "item:mat_boar_hide": {
@@ -23629,6 +24874,36 @@
       "speakers": [],
       "payload": {
         "short": "A bolt of simple fabric."
+      }
+    },
+    "item:mat_crab_claw": {
+      "key": "item:mat_crab_claw",
+      "id": "description-item-mat-crab-claw",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2b5bdadef572ab59379eacfe35deea763a2a1ac6fa0d14b32cd86d65804a9f42",
+      "about": [
+        "item-mat-crab-claw"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A crab's claw, still snapping."
+      }
+    },
+    "item:mat_crab_shell": {
+      "key": "item:mat_crab_shell",
+      "id": "description-item-mat-crab-shell",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ee59d4fb4f84fd7d18c0334a11b1ff64fb425b78f3762ca0ee0cd2c25c058a6b",
+      "about": [
+        "item-mat-crab-shell"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "An empty crab shell, light and hard."
       }
     },
     "item:mat_cracked_fang": {
@@ -23841,6 +25116,21 @@
         "short": "Mana dust concentrated into a crackle of lightning, caught in glass. Imbues weapons with quickened reflexes (+AGI, +WIS)."
       }
     },
+    "item:mat_fox_pelt": {
+      "key": "item:mat_fox_pelt",
+      "id": "description-item-mat-fox-pelt",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d9970a1258929ec787a7ce6a33b16f1089e998aca62690efd3d32efa029ffe29",
+      "about": [
+        "item-mat-fox-pelt"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A red fox pelt with the brush still on."
+      }
+    },
     "item:mat_frog_gland": {
       "key": "item:mat_frog_gland",
       "id": "description-item-mat-frog-gland",
@@ -23871,6 +25161,21 @@
         "short": "A shard of permanent ice that never melts."
       }
     },
+    "item:mat_game_feather": {
+      "key": "item:mat_game_feather",
+      "id": "description-item-mat-game-feather",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:03dd27425eb11f8449dff0b710c33f4416bacb6e255bcff00efe873bf9241cab",
+      "about": [
+        "item-mat-game-feather"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A barred feather from a game bird."
+      }
+    },
     "item:mat_ghost_ectoplasm": {
       "key": "item:mat_ghost_ectoplasm",
       "id": "description-item-mat-ghost-ectoplasm",
@@ -23884,6 +25189,21 @@
       "speakers": [],
       "payload": {
         "short": "A shimmering residue of an unrested spirit. Anchors revival magic."
+      }
+    },
+    "item:mat_goat_horn": {
+      "key": "item:mat_goat_horn",
+      "id": "description-item-mat-goat-horn",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e708be35eedd92bd23583f5410fd8303d23e8935606898866e3bf9fdbe7740b6",
+      "about": [
+        "item-mat-goat-horn"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A curled goat horn."
       }
     },
     "item:mat_goblin_ear": {
@@ -23989,6 +25309,21 @@
       "speakers": [],
       "payload": {
         "short": "Tanned animal hide."
+      }
+    },
+    "item:mat_lizard_scale": {
+      "key": "item:mat_lizard_scale",
+      "id": "description-item-mat-lizard-scale",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8d65276b092fef4e852d27cd2b805916db2935c5ae2ba6a43f83ef1fd77cca62",
+      "about": [
+        "item-mat-lizard-scale"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A tough scale off a desert lizard."
       }
     },
     "item:mat_mannequin_joint": {
@@ -24126,6 +25461,36 @@
         "short": "A gel core from a slime that molted many times over — dense with alchemical potency."
       }
     },
+    "item:mat_quill": {
+      "key": "item:mat_quill",
+      "id": "description-item-mat-quill",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:efe7a5777f225331db614e963c6155be5602c82263ad8db71cf8ade282d750ed",
+      "about": [
+        "item-mat-quill"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A hedgehog quill, sharp enough to sew with."
+      }
+    },
+    "item:mat_rabbit_pelt": {
+      "key": "item:mat_rabbit_pelt",
+      "id": "description-item-mat-rabbit-pelt",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f42831f5a745331582f26840ff2fa39791c116f1a77957a872adc73d3ad32315",
+      "about": [
+        "item-mat-rabbit-pelt"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A soft rabbit pelt, good for linings."
+      }
+    },
     "item:mat_razor_wire": {
       "key": "item:mat_razor_wire",
       "id": "description-item-mat-razor-wire",
@@ -24201,6 +25566,21 @@
         "short": "A salvaged circuit board, components still intact."
       }
     },
+    "item:mat_sharp_claw": {
+      "key": "item:mat_sharp_claw",
+      "id": "description-item-mat-sharp-claw",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0923f2c53ccf0f1fb10ffd425a99a450c7ed7e388515062660f547f127892156",
+      "about": [
+        "item-mat-sharp-claw"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A hooked claw from a beast of the road."
+      }
+    },
     "item:mat_slime_gel": {
       "key": "item:mat_slime_gel",
       "id": "description-item-mat-slime-gel",
@@ -24214,6 +25594,81 @@
       "speakers": [],
       "payload": {
         "short": "Viscous gel harvested from slimes."
+      }
+    },
+    "item:mat_small_skull": {
+      "key": "item:mat_small_skull",
+      "id": "description-item-mat-small-skull",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:11941d97b2d7f07c8bf3566d7f1a6739fd32e24b9f4b43129f1a43053a1f715f",
+      "about": [
+        "item-mat-small-skull"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A small beast's skull, picked clean."
+      }
+    },
+    "item:mat_snakeskin": {
+      "key": "item:mat_snakeskin",
+      "id": "description-item-mat-snakeskin",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cd3a54892fc18ec46201f0194a1f76f78e55abc77f1dbb59cdb5dac037c45c14",
+      "about": [
+        "item-mat-snakeskin"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A shed snakeskin, patterned and thin."
+      }
+    },
+    "item:mat_spore_cap": {
+      "key": "item:mat_spore_cap",
+      "id": "description-item-mat-spore-cap",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:82ac0794a43f6396d92fcd7f9019cb3624f33a104dddb9889b60d64c1c2d21a3",
+      "about": [
+        "item-mat-spore-cap"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A capling's cap, knocked clean of spores."
+      }
+    },
+    "item:mat_spotted_pelt": {
+      "key": "item:mat_spotted_pelt",
+      "id": "description-item-mat-spotted-pelt",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5aa0dec48839f3ae638470fa7772ba7114726e93a4c72841d74b37830d51add3",
+      "about": [
+        "item-mat-spotted-pelt"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A spotted wildcat pelt."
+      }
+    },
+    "item:mat_squirrel_tail": {
+      "key": "item:mat_squirrel_tail",
+      "id": "description-item-mat-squirrel-tail",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:79d39542ad866cd2d445af94ef7bec671457283a5f85157bef5811622b634923",
+      "about": [
+        "item-mat-squirrel-tail"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A bushy squirrel tail. Fletchers want them."
       }
     },
     "item:mat_summon_ticket": {

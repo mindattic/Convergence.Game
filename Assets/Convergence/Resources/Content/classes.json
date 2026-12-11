@@ -1850,27 +1850,77 @@
     "Id": "moorcaptain",
     "Name": "The Captain",
     "Team": "Enemy",
-    "Tags": [ "Humanoid", "Boss", "Sentient" ],
+    "Tags": [
+      "Humanoid",
+      "Boss",
+      "Sentient"
+    ],
     "Card": "Strikes twice when he ends a turn with no hero beside him: keep someone next to him. Charges Rally, [protection] for his men; at half HP he rallies at once and keeps rallying.",
     "Portrait": "captain",
     "ArtSource": "Captain",
-    "Thumbnail": { "Zoom": 2.3879, "X": 0.4937, "Y": 0.2023 },
-    "Figure": { "X": 0.3184, "Y": 0.0117, "W": 0.5088, "H": 0.9883 },
-    "Footprint": { "W": 1, "H": 1 },
-    "Support": { "Effect": "Buff", "Target": "Chain", "Range": 2, "Buff": "empowered", "Label": "Battle Cry", "Projectile": "GoldBuff", "Motion": "Straight", "Sfx": "battle.warcry" },
-    "BaseStats": { "Strength": 13, "Vitality": 15, "Agility": 12, "Speed": 15, "Intelligence": 12, "Wisdom": 12 },
-    "Growth": { "Strength": 0.75, "Vitality": 0.8, "Agility": 0.7, "Speed": 0.7, "Intelligence": 0.7, "Wisdom": 0.7 },
+    "Thumbnail": {
+      "Zoom": 2.3879,
+      "X": 0.4937,
+      "Y": 0.2023
+    },
+    "Figure": {
+      "X": 0.3184,
+      "Y": 0.0117,
+      "W": 0.5088,
+      "H": 0.9883
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Buff",
+      "Target": "Chain",
+      "Range": 2,
+      "Buff": "empowered",
+      "Label": "Battle Cry",
+      "Projectile": "GoldBuff",
+      "Motion": "Straight",
+      "Sfx": "battle.warcry"
+    },
+    "BaseStats": {
+      "Strength": 13,
+      "Vitality": 15,
+      "Agility": 12,
+      "Speed": 15,
+      "Intelligence": 12,
+      "Wisdom": 12
+    },
+    "Growth": {
+      "Strength": 0.75,
+      "Vitality": 0.8,
+      "Agility": 0.7,
+      "Speed": 0.7,
+      "Intelligence": 0.7,
+      "Wisdom": 0.7
+    },
     "Milestones": [],
     "Resistances": {},
-    "Abilities": [ "charge_rally", "vengeance" ],
+    "Abilities": [
+      "charge_rally",
+      "vengeance"
+    ],
     "DefaultLoadout": [],
     "DropTable": "soldier",
     "MoveRange": 1,
     "Targeting": "Threat",
     "XpReward": 30,
     "BossPhases": [
-      { "HpThreshold": 1.0, "PrefersCharge": false, "OnEnterAbility": null },
-      { "HpThreshold": 0.5, "PrefersCharge": true, "OnEnterAbility": "charge_rally" }
+      {
+        "HpThreshold": 1.0,
+        "PrefersCharge": false,
+        "OnEnterAbility": null
+      },
+      {
+        "HpThreshold": 0.5,
+        "PrefersCharge": true,
+        "OnEnterAbility": "charge_rally"
+      }
     ],
     "ChargeAbility": "charge_rally",
     "ChargeShape": "Single",
@@ -15347,8 +15397,17 @@
   },
   {
     "Id": "slime02",
-    "TrailRule": [ { "Kind": "MarkTiles", "Area": "Self", "State": "slime", "KeepMarks": true } ],
-    "RuleImmune": [ "slime" ],
+    "TrailRule": [
+      {
+        "Kind": "MarkTiles",
+        "Area": "Self",
+        "State": "slime",
+        "KeepMarks": true
+      }
+    ],
+    "RuleImmune": [
+      "slime"
+    ],
     "Name": "Slime",
     "Team": "Enemy",
     "Tags": [],
@@ -15464,8 +15523,17 @@
   },
   {
     "Id": "slime03",
-    "TrailRule": [ { "Kind": "MarkTiles", "Area": "Self", "State": "slime", "KeepMarks": true } ],
-    "RuleImmune": [ "slime" ],
+    "TrailRule": [
+      {
+        "Kind": "MarkTiles",
+        "Area": "Self",
+        "State": "slime",
+        "KeepMarks": true
+      }
+    ],
+    "RuleImmune": [
+      "slime"
+    ],
     "Name": "Slime",
     "Team": "Enemy",
     "Tags": [],
@@ -21935,8 +22003,17 @@
   },
   {
     "Id": "yeti",
-    "TrailRule": [ { "Kind": "MarkTiles", "Area": "Self", "State": "ice", "KeepMarks": true } ],
-    "RuleImmune": [ "ice" ],
+    "TrailRule": [
+      {
+        "Kind": "MarkTiles",
+        "Area": "Self",
+        "State": "ice",
+        "KeepMarks": true
+      }
+    ],
+    "RuleImmune": [
+      "ice"
+    ],
     "TameBond": 6,
     "Name": "Yeti",
     "Team": "Enemy",
@@ -22925,7 +23002,11 @@
     "Id": "chronomancer",
     "Name": "Chronomancer",
     "Team": "Enemy",
-    "Tags": [ "Humanoid", "Caster", "Sentient" ],
+    "Tags": [
+      "Humanoid",
+      "Caster",
+      "Sentient"
+    ],
     "Card": "Charges [Temporal Drag]: the party loses [tempo] and every foe acts sooner. [Interrupt] the charge, [cleanse] Slowed or [out-haste] it. Rewinds once when badly hurt.",
     "Portrait": "chronomancer",
     "ArtSource": "chronomancer",
@@ -22940,7 +23021,10 @@
       "W": 0.9443,
       "H": 0.9424
     },
-    "Footprint": { "W": 1, "H": 1 },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
     "Support": {
       "Effect": "Haste",
       "Magnitude": 1.0,
@@ -22951,13 +23035,30 @@
       "Motion": "Spin",
       "Sfx": "battle.channel"
     },
-    "BaseStats": { "Strength": 10, "Vitality": 8, "Agility": 12, "Speed": 15, "Intelligence": 15, "Wisdom": 13 },
-    "Growth": { "Strength": 0.6, "Vitality": 0.7, "Agility": 0.7, "Speed": 0.7, "Intelligence": 0.8, "Wisdom": 0.7 },
+    "BaseStats": {
+      "Strength": 10,
+      "Vitality": 8,
+      "Agility": 12,
+      "Speed": 15,
+      "Intelligence": 15,
+      "Wisdom": 13
+    },
+    "Growth": {
+      "Strength": 0.6,
+      "Vitality": 0.7,
+      "Agility": 0.7,
+      "Speed": 0.7,
+      "Intelligence": 0.8,
+      "Wisdom": 0.7
+    },
     "Milestones": [],
     "Resistances": {},
-    "Abilities": [ "charge_temporal_drag", "chrono_rewind",
+    "Abilities": [
+      "charge_temporal_drag",
+      "chrono_rewind",
       "time_slip",
-      "steadfast" ],
+      "steadfast"
+    ],
     "DefaultLoadout": [],
     "DropTable": "hag",
     "MoveRange": 1,
@@ -22965,7 +23066,11 @@
     "AttackRange": 3,
     "XpReward": 14,
     "BossPhases": [
-      { "HpThreshold": 0.4, "PrefersCharge": false, "OnEnterAbility": "chrono_rewind" }
+      {
+        "HpThreshold": 0.4,
+        "PrefersCharge": false,
+        "OnEnterAbility": "chrono_rewind"
+      }
     ],
     "ChargeAbility": "charge_temporal_drag",
     "ChargeShape": "Single",
@@ -22977,7 +23082,12 @@
     "Id": "hierarch",
     "Name": "The Hierarch",
     "Team": "Enemy",
-    "Tags": [ "Humanoid", "Boss", "Caster", "Sentient" ],
+    "Tags": [
+      "Humanoid",
+      "Boss",
+      "Caster",
+      "Sentient"
+    ],
     "Card": "Charges Tithe Draught, a [drain] on every hero that heals it for each one it touches. [Interrupt] the charge. At half HP the organ pours its reservoir into it. While any of its Choir still stands, it rises once.",
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
@@ -22992,7 +23102,10 @@
       "W": 1,
       "H": 1
     },
-    "Footprint": { "W": 1, "H": 1 },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
     "Support": {
       "Effect": "Status",
       "Magnitude": 0.5,
@@ -23004,116 +23117,51 @@
       "Motion": "Straight",
       "Sfx": "status.debuff"
     },
-    "BaseStats": { "Strength": 14, "Vitality": 15, "Agility": 10, "Speed": 11, "Intelligence": 14, "Wisdom": 12 },
-    "Growth": { "Strength": 0.85, "Vitality": 0.9, "Agility": 0.5, "Speed": 0.5, "Intelligence": 0.7, "Wisdom": 0.7 },
+    "BaseStats": {
+      "Strength": 14,
+      "Vitality": 15,
+      "Agility": 10,
+      "Speed": 11,
+      "Intelligence": 14,
+      "Wisdom": 12
+    },
+    "Growth": {
+      "Strength": 0.85,
+      "Vitality": 0.9,
+      "Agility": 0.5,
+      "Speed": 0.5,
+      "Intelligence": 0.7,
+      "Wisdom": 0.7
+    },
     "Milestones": [],
     "Resistances": {},
-    "Abilities": [ "charge_tithe_draught", "hierarch_open_reservoir", "vampires_kiss" ],
+    "Abilities": [
+      "charge_tithe_draught",
+      "hierarch_open_reservoir",
+      "vampires_kiss"
+    ],
     "DefaultLoadout": [],
     "DropTable": "vampire",
     "MoveRange": 1,
     "Targeting": "Weakest",
     "XpReward": 30,
     "BossPhases": [
-      { "HpThreshold": 1.0, "PrefersCharge": false, "OnEnterAbility": null },
-      { "HpThreshold": 0.5, "PrefersCharge": true, "OnEnterAbility": "hierarch_open_reservoir" }
+      {
+        "HpThreshold": 1.0,
+        "PrefersCharge": false,
+        "OnEnterAbility": null
+      },
+      {
+        "HpThreshold": 0.5,
+        "PrefersCharge": true,
+        "OnEnterAbility": "hierarch_open_reservoir"
+      }
     ],
     "ChargeAbility": "charge_tithe_draught",
     "ChargeShape": "Single",
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Hunter"
-  },
-  {
-    "Id": "deer",
-    "Name": "Deer",
-    "Team": "Enemy",
-    "Tags": [ "Beast", "GameAnimal" ],
-    "Card": "Skittish game. Bolts from any hero who comes near.",
-    "Portrait": "mannequin",
-    "ArtSource": "mannequin",
-    "Thumbnail": { "Zoom": 2.3786, "X": 0.493, "Y": 0.2102 },
-    "Figure": { "X": 0, "Y": 0, "W": 1, "H": 1 },
-    "Footprint": { "W": 1, "H": 1 },
-    "Support": { "Effect": "Crit", "Magnitude": 0.1, "Target": "Attacker", "Range": 1, "Label": "Startle", "Projectile": "DoubleClaw", "Motion": "Straight", "Sfx": "battle.crit" },
-    "BaseStats": { "Strength": 8, "Vitality": 10, "Agility": 16, "Speed": 18, "Intelligence": 6, "Wisdom": 8 },
-    "Growth": { "Strength": 0.7, "Vitality": 0.7, "Agility": 0.6, "Speed": 0.6, "Intelligence": 0.3, "Wisdom": 0.3 },
-    "Milestones": [],
-    "Resistances": {},
-    "Abilities": [],
-    "DefaultLoadout": [],
-    "DropTable": "deer",
-    "MoveRange": 2,
-    "Targeting": "Closest",
-    "XpReward": 6,
-    "BossPhases": [],
-    "ChargeAbility": null,
-    "ChargeShape": "Single",
-    "Trap": null,
-    "SnakeSegments": 0,
-    "Brain": "Flee",
-    "Remains": "corpse"
-  },
-  {
-    "Id": "buffalo",
-    "Name": "Buffalo",
-    "Team": "Enemy",
-    "Tags": [ "Beast", "GameAnimal" ],
-    "Card": "Heavy game. Lowers its horns and charges whoever is closest; nothing shoves it aside.",
-    "Portrait": "mannequin",
-    "ArtSource": "mannequin",
-    "Thumbnail": { "Zoom": 2.3786, "X": 0.493, "Y": 0.2102 },
-    "Figure": { "X": 0, "Y": 0, "W": 1, "H": 1 },
-    "Footprint": { "W": 1, "H": 1 },
-    "Support": { "Effect": "Crit", "Magnitude": 0.1, "Target": "Attacker", "Range": 1, "Label": "Startle", "Projectile": "DoubleClaw", "Motion": "Straight", "Sfx": "battle.crit" },
-    "BaseStats": { "Strength": 16, "Vitality": 20, "Agility": 6, "Speed": 8, "Intelligence": 5, "Wisdom": 6 },
-    "Growth": { "Strength": 0.7, "Vitality": 0.7, "Agility": 0.6, "Speed": 0.6, "Intelligence": 0.3, "Wisdom": 0.3 },
-    "Milestones": [],
-    "Resistances": {},
-    "Abilities": [],
-    "DefaultLoadout": [],
-    "DropTable": "buffalo",
-    "MoveRange": 1,
-    "Targeting": "Closest",
-    "XpReward": 6,
-    "BossPhases": [],
-    "ChargeAbility": null,
-    "ChargeShape": "Single",
-    "Heavy": true,
-    "Trap": null,
-    "SnakeSegments": 0,
-    "Brain": "Berserker",
-    "Remains": "corpse"
-  },
-  {
-    "Id": "boar",
-    "Name": "Boar",
-    "Team": "Enemy",
-    "Tags": [ "Beast", "GameAnimal" ],
-    "Card": "Ill-tempered game. Charges headlong at the nearest hero, tusks first.",
-    "Portrait": "mannequin",
-    "ArtSource": "mannequin",
-    "Thumbnail": { "Zoom": 2.3786, "X": 0.493, "Y": 0.2102 },
-    "Figure": { "X": 0, "Y": 0, "W": 1, "H": 1 },
-    "Footprint": { "W": 1, "H": 1 },
-    "Support": { "Effect": "Crit", "Magnitude": 0.1, "Target": "Attacker", "Range": 1, "Label": "Startle", "Projectile": "DoubleClaw", "Motion": "Straight", "Sfx": "battle.crit" },
-    "BaseStats": { "Strength": 14, "Vitality": 13, "Agility": 10, "Speed": 14, "Intelligence": 5, "Wisdom": 6 },
-    "Growth": { "Strength": 0.7, "Vitality": 0.7, "Agility": 0.6, "Speed": 0.6, "Intelligence": 0.3, "Wisdom": 0.3 },
-    "Milestones": [],
-    "Resistances": {},
-    "Abilities": [],
-    "DefaultLoadout": [],
-    "DropTable": "boar",
-    "MoveRange": 2,
-    "Targeting": "Closest",
-    "XpReward": 6,
-    "BossPhases": [],
-    "ChargeAbility": null,
-    "ChargeShape": "Single",
-    "Trap": null,
-    "SnakeSegments": 0,
-    "Brain": "Berserker",
-    "Remains": "corpse"
   },
   {
     "Id": "monstertamer",
@@ -25098,9 +25146,18 @@
   },
   {
     "Id": "heavytrooper04",
-    "TrailRule": [ { "Kind": "MarkTiles", "Area": "Self", "State": "mine", "KeepMarks": true } ],
+    "TrailRule": [
+      {
+        "Kind": "MarkTiles",
+        "Area": "Self",
+        "State": "mine",
+        "KeepMarks": true
+      }
+    ],
     "TrailEvery": 3,
-    "RuleImmune": [ "mine" ],
+    "RuleImmune": [
+      "mine"
+    ],
     "Name": "Bulwark Siege Gunner",
     "Team": "Enemy",
     "Tags": [
@@ -26668,8 +26725,17 @@
   },
   {
     "Id": "hellspawn03",
-    "TrailRule": [ { "Kind": "MarkTiles", "Area": "Self", "State": "fire", "KeepMarks": true } ],
-    "RuleImmune": [ "fire" ],
+    "TrailRule": [
+      {
+        "Kind": "MarkTiles",
+        "Area": "Self",
+        "State": "fire",
+        "KeepMarks": true
+      }
+    ],
+    "RuleImmune": [
+      "fire"
+    ],
     "Name": "Hellspawn Emberheart",
     "Team": "Enemy",
     "Tags": [
@@ -30384,5 +30450,5373 @@
     ],
     "Brain": "Guardian",
     "ArmorPlate": 30
+  },
+  {
+    "Id": "rabbit00",
+    "Name": "Rabbit",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Quick game. Hops clear of a closing pincer.",
+    "Portrait": "rabbit",
+    "ArtSource": "rabbit00",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 6,
+      "Vitality": 7,
+      "Agility": 14,
+      "Speed": 16,
+      "Intelligence": 4,
+      "Wisdom": 6
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "rabbit",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 3,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Hopper",
+    "Remains": "corpse"
+  },
+  {
+    "Id": "rabbit01",
+    "Name": "Grey Rabbit",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Quick game. Hops clear of a closing pincer.",
+    "Portrait": "rabbit",
+    "ArtSource": "rabbit01",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 6,
+      "Vitality": 7,
+      "Agility": 14,
+      "Speed": 16,
+      "Intelligence": 4,
+      "Wisdom": 6
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "rabbit",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 3,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Hopper",
+    "Remains": "corpse",
+    "PortraitVariant": 1
+  },
+  {
+    "Id": "rabbit02",
+    "Name": "Great Hare",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Quick game. Hops clear of a closing pincer.",
+    "Portrait": "rabbit",
+    "ArtSource": "rabbit02",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 8,
+      "Vitality": 9,
+      "Agility": 18,
+      "Speed": 21,
+      "Intelligence": 5,
+      "Wisdom": 8
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "rabbit",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 4,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Hopper",
+    "Remains": "corpse",
+    "PortraitVariant": 2
+  },
+  {
+    "Id": "squirrel00",
+    "Name": "Squirrel",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Darting game. Nips and dashes off.",
+    "Portrait": "squirrel",
+    "ArtSource": "squirrel00",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 6,
+      "Vitality": 7,
+      "Agility": 14,
+      "Speed": 16,
+      "Intelligence": 4,
+      "Wisdom": 6
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "squirrel",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 3,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Skirmisher",
+    "Remains": "corpse"
+  },
+  {
+    "Id": "squirrel01",
+    "Name": "Grey Squirrel",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Darting game. Nips and dashes off.",
+    "Portrait": "squirrel",
+    "ArtSource": "squirrel01",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 6,
+      "Vitality": 7,
+      "Agility": 14,
+      "Speed": 16,
+      "Intelligence": 4,
+      "Wisdom": 6
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "squirrel",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 3,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Skirmisher",
+    "Remains": "corpse",
+    "PortraitVariant": 1
+  },
+  {
+    "Id": "squirrel02",
+    "Name": "Black Squirrel",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Darting game. Nips and dashes off.",
+    "Portrait": "squirrel",
+    "ArtSource": "squirrel02",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 8,
+      "Vitality": 9,
+      "Agility": 18,
+      "Speed": 21,
+      "Intelligence": 5,
+      "Wisdom": 8
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "squirrel",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 4,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Skirmisher",
+    "Remains": "corpse",
+    "PortraitVariant": 2
+  },
+  {
+    "Id": "capling00",
+    "Name": "Capling",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Slow game. Shuffles, but bites when cornered.",
+    "Portrait": "capling",
+    "ArtSource": "capling00",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 6,
+      "Vitality": 7,
+      "Agility": 14,
+      "Speed": 16,
+      "Intelligence": 4,
+      "Wisdom": 6
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "capling",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 3,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Sluggish",
+    "Remains": "corpse",
+    "OnHitBuff": "sleep",
+    "OnHitChance": 0.15
+  },
+  {
+    "Id": "capling01",
+    "Name": "Inkcap",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Slow game. Shuffles, but bites when cornered.",
+    "Portrait": "capling",
+    "ArtSource": "capling01",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 6,
+      "Vitality": 7,
+      "Agility": 14,
+      "Speed": 16,
+      "Intelligence": 4,
+      "Wisdom": 6
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "capling",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 3,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Sluggish",
+    "Remains": "corpse",
+    "PortraitVariant": 1,
+    "OnHitBuff": "sleep",
+    "OnHitChance": 0.15
+  },
+  {
+    "Id": "capling02",
+    "Name": "Puffball Elder",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Slow game. Shuffles, but bites when cornered.",
+    "Portrait": "capling",
+    "ArtSource": "capling02",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 8,
+      "Vitality": 9,
+      "Agility": 18,
+      "Speed": 21,
+      "Intelligence": 5,
+      "Wisdom": 8
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "capling",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 4,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Sluggish",
+    "Remains": "corpse",
+    "PortraitVariant": 2,
+    "OnHitBuff": "sleep",
+    "OnHitChance": 0.15
+  },
+  {
+    "Id": "boar00",
+    "Name": "Boar",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Charging game. Goes straight for the nearest hero.",
+    "Portrait": "boar",
+    "ArtSource": "boar00",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 16,
+      "Vitality": 18,
+      "Agility": 8,
+      "Speed": 10,
+      "Intelligence": 4,
+      "Wisdom": 6
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "boar",
+    "MoveRange": 1,
+    "Targeting": "Closest",
+    "XpReward": 12,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Berserker",
+    "Remains": "corpse"
+  },
+  {
+    "Id": "boar01",
+    "Name": "Black Boar",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Charging game. Goes straight for the nearest hero.",
+    "Portrait": "boar",
+    "ArtSource": "boar01",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 16,
+      "Vitality": 18,
+      "Agility": 8,
+      "Speed": 10,
+      "Intelligence": 4,
+      "Wisdom": 6
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "boar",
+    "MoveRange": 1,
+    "Targeting": "Closest",
+    "XpReward": 12,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Berserker",
+    "Remains": "corpse",
+    "PortraitVariant": 1
+  },
+  {
+    "Id": "boar02",
+    "Name": "Old Tusker",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Charging game. Goes straight for the nearest hero.",
+    "Portrait": "boar",
+    "ArtSource": "boar02",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 21,
+      "Vitality": 23,
+      "Agility": 10,
+      "Speed": 13,
+      "Intelligence": 5,
+      "Wisdom": 8
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "boar",
+    "MoveRange": 1,
+    "Targeting": "Closest",
+    "XpReward": 18,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Berserker",
+    "Remains": "corpse",
+    "PortraitVariant": 2
+  },
+  {
+    "Id": "deer00",
+    "Name": "Deer",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Skittish game. Bolts from any hero who comes near.",
+    "Portrait": "deer",
+    "ArtSource": "deer00",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 11,
+      "Vitality": 11,
+      "Agility": 13,
+      "Speed": 14,
+      "Intelligence": 5,
+      "Wisdom": 7
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "deer",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 6,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Flee",
+    "Remains": "corpse"
+  },
+  {
+    "Id": "deer01",
+    "Name": "Doe",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Skittish game. Bolts from any hero who comes near.",
+    "Portrait": "deer",
+    "ArtSource": "deer01",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 11,
+      "Vitality": 11,
+      "Agility": 13,
+      "Speed": 14,
+      "Intelligence": 5,
+      "Wisdom": 7
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "deer",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 6,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Flee",
+    "Remains": "corpse",
+    "PortraitVariant": 1
+  },
+  {
+    "Id": "deer02",
+    "Name": "Royal Stag",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Skittish game. Bolts from any hero who comes near.",
+    "Portrait": "deer",
+    "ArtSource": "deer02",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 14,
+      "Vitality": 14,
+      "Agility": 17,
+      "Speed": 18,
+      "Intelligence": 6,
+      "Wisdom": 9
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "deer",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 9,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Flee",
+    "Remains": "corpse",
+    "PortraitVariant": 2
+  },
+  {
+    "Id": "fox00",
+    "Name": "Fox",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Sly game. Circles to strike the weak.",
+    "Portrait": "fox",
+    "ArtSource": "fox00",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 11,
+      "Vitality": 11,
+      "Agility": 13,
+      "Speed": 14,
+      "Intelligence": 5,
+      "Wisdom": 7
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "fox",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 6,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Stalker",
+    "Remains": "corpse"
+  },
+  {
+    "Id": "fox01",
+    "Name": "Silver Fox",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Sly game. Circles to strike the weak.",
+    "Portrait": "fox",
+    "ArtSource": "fox01",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 11,
+      "Vitality": 11,
+      "Agility": 13,
+      "Speed": 14,
+      "Intelligence": 5,
+      "Wisdom": 7
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "fox",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 6,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Stalker",
+    "Remains": "corpse",
+    "PortraitVariant": 1
+  },
+  {
+    "Id": "fox02",
+    "Name": "Old Vixen",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Sly game. Circles to strike the weak.",
+    "Portrait": "fox",
+    "ArtSource": "fox02",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 14,
+      "Vitality": 14,
+      "Agility": 17,
+      "Speed": 18,
+      "Intelligence": 6,
+      "Wisdom": 9
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "fox",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 9,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Stalker",
+    "Remains": "corpse",
+    "PortraitVariant": 2
+  },
+  {
+    "Id": "bear00",
+    "Name": "Bear",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Charging game. Goes straight for the nearest hero.",
+    "Portrait": "bear",
+    "ArtSource": "bear00",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 16,
+      "Vitality": 18,
+      "Agility": 8,
+      "Speed": 10,
+      "Intelligence": 4,
+      "Wisdom": 6
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "bear",
+    "MoveRange": 1,
+    "Targeting": "Closest",
+    "XpReward": 12,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Berserker",
+    "Remains": "corpse"
+  },
+  {
+    "Id": "bear01",
+    "Name": "Black Bear",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Charging game. Goes straight for the nearest hero.",
+    "Portrait": "bear",
+    "ArtSource": "bear01",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 16,
+      "Vitality": 18,
+      "Agility": 8,
+      "Speed": 10,
+      "Intelligence": 4,
+      "Wisdom": 6
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "bear",
+    "MoveRange": 1,
+    "Targeting": "Closest",
+    "XpReward": 12,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Berserker",
+    "Remains": "corpse",
+    "PortraitVariant": 1
+  },
+  {
+    "Id": "bear02",
+    "Name": "Great Grizzly",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Charging game. Goes straight for the nearest hero.",
+    "Portrait": "bear",
+    "ArtSource": "bear02",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 21,
+      "Vitality": 23,
+      "Agility": 10,
+      "Speed": 13,
+      "Intelligence": 5,
+      "Wisdom": 8
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "bear",
+    "MoveRange": 1,
+    "Targeting": "Closest",
+    "XpReward": 18,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Berserker",
+    "Remains": "corpse",
+    "PortraitVariant": 2
+  },
+  {
+    "Id": "badger00",
+    "Name": "Badger",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Stubborn game. Holds its ground and bites back.",
+    "Portrait": "badger",
+    "ArtSource": "badger00",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 11,
+      "Vitality": 11,
+      "Agility": 13,
+      "Speed": 14,
+      "Intelligence": 5,
+      "Wisdom": 7
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "badger",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 6,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Guardian",
+    "Remains": "corpse"
+  },
+  {
+    "Id": "badger01",
+    "Name": "Honey Badger",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Stubborn game. Holds its ground and bites back.",
+    "Portrait": "badger",
+    "ArtSource": "badger01",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 11,
+      "Vitality": 11,
+      "Agility": 13,
+      "Speed": 14,
+      "Intelligence": 5,
+      "Wisdom": 7
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "badger",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 6,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Guardian",
+    "Remains": "corpse",
+    "PortraitVariant": 1
+  },
+  {
+    "Id": "badger02",
+    "Name": "Sett Matriarch",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Stubborn game. Holds its ground and bites back.",
+    "Portrait": "badger",
+    "ArtSource": "badger02",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 14,
+      "Vitality": 14,
+      "Agility": 17,
+      "Speed": 18,
+      "Intelligence": 6,
+      "Wisdom": 9
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "badger",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 9,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Guardian",
+    "Remains": "corpse",
+    "PortraitVariant": 2
+  },
+  {
+    "Id": "wildgoat00",
+    "Name": "Wild Goat",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Quick game. Hops clear of a closing pincer.",
+    "Portrait": "wildgoat",
+    "ArtSource": "wildgoat00",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 11,
+      "Vitality": 11,
+      "Agility": 13,
+      "Speed": 14,
+      "Intelligence": 5,
+      "Wisdom": 7
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "wildgoat",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 6,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Hopper",
+    "Remains": "corpse"
+  },
+  {
+    "Id": "wildgoat01",
+    "Name": "White Goat",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Quick game. Hops clear of a closing pincer.",
+    "Portrait": "wildgoat",
+    "ArtSource": "wildgoat01",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 11,
+      "Vitality": 11,
+      "Agility": 13,
+      "Speed": 14,
+      "Intelligence": 5,
+      "Wisdom": 7
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "wildgoat",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 6,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Hopper",
+    "Remains": "corpse",
+    "PortraitVariant": 1
+  },
+  {
+    "Id": "wildgoat02",
+    "Name": "Ram King",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Quick game. Hops clear of a closing pincer.",
+    "Portrait": "wildgoat",
+    "ArtSource": "wildgoat02",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 14,
+      "Vitality": 14,
+      "Agility": 17,
+      "Speed": 18,
+      "Intelligence": 6,
+      "Wisdom": 9
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "wildgoat",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 9,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Hopper",
+    "Remains": "corpse",
+    "PortraitVariant": 2
+  },
+  {
+    "Id": "grouse00",
+    "Name": "Grouse",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Skittish game. Bolts from any hero who comes near.",
+    "Portrait": "grouse",
+    "ArtSource": "grouse00",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 6,
+      "Vitality": 7,
+      "Agility": 14,
+      "Speed": 16,
+      "Intelligence": 4,
+      "Wisdom": 6
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "grouse",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 3,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Flee",
+    "Remains": "corpse"
+  },
+  {
+    "Id": "grouse01",
+    "Name": "Ptarmigan",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Skittish game. Bolts from any hero who comes near.",
+    "Portrait": "grouse",
+    "ArtSource": "grouse01",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 6,
+      "Vitality": 7,
+      "Agility": 14,
+      "Speed": 16,
+      "Intelligence": 4,
+      "Wisdom": 6
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "grouse",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 3,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Flee",
+    "Remains": "corpse",
+    "PortraitVariant": 1
+  },
+  {
+    "Id": "grouse02",
+    "Name": "Cock Grouse",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Skittish game. Bolts from any hero who comes near.",
+    "Portrait": "grouse",
+    "ArtSource": "grouse02",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 8,
+      "Vitality": 9,
+      "Agility": 18,
+      "Speed": 21,
+      "Intelligence": 5,
+      "Wisdom": 8
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "grouse",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 4,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Flee",
+    "Remains": "corpse",
+    "PortraitVariant": 2
+  },
+  {
+    "Id": "pheasant00",
+    "Name": "Pheasant",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Skittish game. Bolts from any hero who comes near.",
+    "Portrait": "pheasant",
+    "ArtSource": "pheasant00",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 6,
+      "Vitality": 7,
+      "Agility": 14,
+      "Speed": 16,
+      "Intelligence": 4,
+      "Wisdom": 6
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "pheasant",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 3,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Flee",
+    "Remains": "corpse"
+  },
+  {
+    "Id": "pheasant01",
+    "Name": "Hen Pheasant",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Skittish game. Bolts from any hero who comes near.",
+    "Portrait": "pheasant",
+    "ArtSource": "pheasant01",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 6,
+      "Vitality": 7,
+      "Agility": 14,
+      "Speed": 16,
+      "Intelligence": 4,
+      "Wisdom": 6
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "pheasant",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 3,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Flee",
+    "Remains": "corpse",
+    "PortraitVariant": 1
+  },
+  {
+    "Id": "pheasant02",
+    "Name": "Golden Pheasant",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Skittish game. Bolts from any hero who comes near.",
+    "Portrait": "pheasant",
+    "ArtSource": "pheasant02",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 8,
+      "Vitality": 9,
+      "Agility": 18,
+      "Speed": 21,
+      "Intelligence": 5,
+      "Wisdom": 8
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "pheasant",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 4,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Flee",
+    "Remains": "corpse",
+    "PortraitVariant": 2
+  },
+  {
+    "Id": "hedgehog00",
+    "Name": "Hedgehog",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Stubborn game. Holds its ground and bites back.",
+    "Portrait": "hedgehog",
+    "ArtSource": "hedgehog00",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 6,
+      "Vitality": 7,
+      "Agility": 14,
+      "Speed": 16,
+      "Intelligence": 4,
+      "Wisdom": 6
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "hedgehog",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 3,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Guardian",
+    "Remains": "corpse"
+  },
+  {
+    "Id": "hedgehog01",
+    "Name": "Pale Hedgehog",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Stubborn game. Holds its ground and bites back.",
+    "Portrait": "hedgehog",
+    "ArtSource": "hedgehog01",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 6,
+      "Vitality": 7,
+      "Agility": 14,
+      "Speed": 16,
+      "Intelligence": 4,
+      "Wisdom": 6
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "hedgehog",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 3,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Guardian",
+    "Remains": "corpse",
+    "PortraitVariant": 1
+  },
+  {
+    "Id": "hedgehog02",
+    "Name": "Thornback",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Stubborn game. Holds its ground and bites back.",
+    "Portrait": "hedgehog",
+    "ArtSource": "hedgehog02",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 8,
+      "Vitality": 9,
+      "Agility": 18,
+      "Speed": 21,
+      "Intelligence": 5,
+      "Wisdom": 8
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "hedgehog",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 4,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Guardian",
+    "Remains": "corpse",
+    "PortraitVariant": 2
+  },
+  {
+    "Id": "snowhare00",
+    "Name": "Snow Hare",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Quick game. Hops clear of a closing pincer.",
+    "Portrait": "snowhare",
+    "ArtSource": "snowhare00",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 6,
+      "Vitality": 7,
+      "Agility": 14,
+      "Speed": 16,
+      "Intelligence": 4,
+      "Wisdom": 6
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "snowhare",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 3,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Hopper",
+    "Remains": "corpse"
+  },
+  {
+    "Id": "snowhare01",
+    "Name": "Brown Hare",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Quick game. Hops clear of a closing pincer.",
+    "Portrait": "snowhare",
+    "ArtSource": "snowhare01",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 6,
+      "Vitality": 7,
+      "Agility": 14,
+      "Speed": 16,
+      "Intelligence": 4,
+      "Wisdom": 6
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "snowhare",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 3,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Hopper",
+    "Remains": "corpse",
+    "PortraitVariant": 1
+  },
+  {
+    "Id": "snowhare02",
+    "Name": "Frost Hare",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Quick game. Hops clear of a closing pincer.",
+    "Portrait": "snowhare",
+    "ArtSource": "snowhare02",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 8,
+      "Vitality": 9,
+      "Agility": 18,
+      "Speed": 21,
+      "Intelligence": 5,
+      "Wisdom": 8
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "snowhare",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 4,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Hopper",
+    "Remains": "corpse",
+    "PortraitVariant": 2
+  },
+  {
+    "Id": "elk00",
+    "Name": "Elk",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Stubborn game. Holds its ground and bites back.",
+    "Portrait": "elk",
+    "ArtSource": "elk00",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 16,
+      "Vitality": 18,
+      "Agility": 8,
+      "Speed": 10,
+      "Intelligence": 4,
+      "Wisdom": 6
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "elk",
+    "MoveRange": 1,
+    "Targeting": "Closest",
+    "XpReward": 12,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Guardian",
+    "Remains": "corpse"
+  },
+  {
+    "Id": "elk01",
+    "Name": "Cow Elk",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Stubborn game. Holds its ground and bites back.",
+    "Portrait": "elk",
+    "ArtSource": "elk01",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 16,
+      "Vitality": 18,
+      "Agility": 8,
+      "Speed": 10,
+      "Intelligence": 4,
+      "Wisdom": 6
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "elk",
+    "MoveRange": 1,
+    "Targeting": "Closest",
+    "XpReward": 12,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Guardian",
+    "Remains": "corpse",
+    "PortraitVariant": 1
+  },
+  {
+    "Id": "elk02",
+    "Name": "Ice-Antler Elk",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Stubborn game. Holds its ground and bites back.",
+    "Portrait": "elk",
+    "ArtSource": "elk02",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 21,
+      "Vitality": 23,
+      "Agility": 10,
+      "Speed": 13,
+      "Intelligence": 5,
+      "Wisdom": 8
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "elk",
+    "MoveRange": 1,
+    "Targeting": "Closest",
+    "XpReward": 18,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Guardian",
+    "Remains": "corpse",
+    "PortraitVariant": 2
+  },
+  {
+    "Id": "coyote00",
+    "Name": "Coyote",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Pack game. Hunts in numbers.",
+    "Portrait": "coyote",
+    "ArtSource": "coyote00",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 11,
+      "Vitality": 11,
+      "Agility": 13,
+      "Speed": 14,
+      "Intelligence": 5,
+      "Wisdom": 7
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "coyote",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 6,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Pack",
+    "Remains": "corpse"
+  },
+  {
+    "Id": "coyote01",
+    "Name": "Ash Coyote",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Pack game. Hunts in numbers.",
+    "Portrait": "coyote",
+    "ArtSource": "coyote01",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 11,
+      "Vitality": 11,
+      "Agility": 13,
+      "Speed": 14,
+      "Intelligence": 5,
+      "Wisdom": 7
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "coyote",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 6,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Pack",
+    "Remains": "corpse",
+    "PortraitVariant": 1
+  },
+  {
+    "Id": "coyote02",
+    "Name": "Howler",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Pack game. Hunts in numbers.",
+    "Portrait": "coyote",
+    "ArtSource": "coyote02",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 14,
+      "Vitality": 14,
+      "Agility": 17,
+      "Speed": 18,
+      "Intelligence": 6,
+      "Wisdom": 9
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "coyote",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 9,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Pack",
+    "Remains": "corpse",
+    "PortraitVariant": 2
+  },
+  {
+    "Id": "jackal00",
+    "Name": "Jackal",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Pack game. Hunts in numbers.",
+    "Portrait": "jackal",
+    "ArtSource": "jackal00",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 11,
+      "Vitality": 11,
+      "Agility": 13,
+      "Speed": 14,
+      "Intelligence": 5,
+      "Wisdom": 7
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "jackal",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 6,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Pack",
+    "Remains": "corpse"
+  },
+  {
+    "Id": "jackal01",
+    "Name": "Black-backed Jackal",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Pack game. Hunts in numbers.",
+    "Portrait": "jackal",
+    "ArtSource": "jackal01",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 11,
+      "Vitality": 11,
+      "Agility": 13,
+      "Speed": 14,
+      "Intelligence": 5,
+      "Wisdom": 7
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "jackal",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 6,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Pack",
+    "Remains": "corpse",
+    "PortraitVariant": 1
+  },
+  {
+    "Id": "jackal02",
+    "Name": "Tomb Jackal",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Pack game. Hunts in numbers.",
+    "Portrait": "jackal",
+    "ArtSource": "jackal02",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 14,
+      "Vitality": 14,
+      "Agility": 17,
+      "Speed": 18,
+      "Intelligence": 6,
+      "Wisdom": 9
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "jackal",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 9,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Pack",
+    "Remains": "corpse",
+    "PortraitVariant": 2
+  },
+  {
+    "Id": "bobcat00",
+    "Name": "Bobcat",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Sly game. Circles to strike the weak.",
+    "Portrait": "bobcat",
+    "ArtSource": "bobcat00",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 11,
+      "Vitality": 11,
+      "Agility": 13,
+      "Speed": 14,
+      "Intelligence": 5,
+      "Wisdom": 7
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "bobcat",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 6,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Stalker",
+    "Remains": "corpse"
+  },
+  {
+    "Id": "bobcat01",
+    "Name": "Grey Bobcat",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Sly game. Circles to strike the weak.",
+    "Portrait": "bobcat",
+    "ArtSource": "bobcat01",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 11,
+      "Vitality": 11,
+      "Agility": 13,
+      "Speed": 14,
+      "Intelligence": 5,
+      "Wisdom": 7
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "bobcat",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 6,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Stalker",
+    "Remains": "corpse",
+    "PortraitVariant": 1
+  },
+  {
+    "Id": "bobcat02",
+    "Name": "Bobcat Tom",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Sly game. Circles to strike the weak.",
+    "Portrait": "bobcat",
+    "ArtSource": "bobcat02",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 14,
+      "Vitality": 14,
+      "Agility": 17,
+      "Speed": 18,
+      "Intelligence": 6,
+      "Wisdom": 9
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "bobcat",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 9,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Stalker",
+    "Remains": "corpse",
+    "PortraitVariant": 2
+  },
+  {
+    "Id": "lynx00",
+    "Name": "Lynx",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Sly game. Circles to strike the weak.",
+    "Portrait": "lynx",
+    "ArtSource": "lynx00",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 11,
+      "Vitality": 11,
+      "Agility": 13,
+      "Speed": 14,
+      "Intelligence": 5,
+      "Wisdom": 7
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "lynx",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 6,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Stalker",
+    "Remains": "corpse"
+  },
+  {
+    "Id": "lynx01",
+    "Name": "Snow Lynx",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Sly game. Circles to strike the weak.",
+    "Portrait": "lynx",
+    "ArtSource": "lynx01",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 11,
+      "Vitality": 11,
+      "Agility": 13,
+      "Speed": 14,
+      "Intelligence": 5,
+      "Wisdom": 7
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "lynx",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 6,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Stalker",
+    "Remains": "corpse",
+    "PortraitVariant": 1
+  },
+  {
+    "Id": "lynx02",
+    "Name": "Lynx Matriarch",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Sly game. Circles to strike the weak.",
+    "Portrait": "lynx",
+    "ArtSource": "lynx02",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 14,
+      "Vitality": 14,
+      "Agility": 17,
+      "Speed": 18,
+      "Intelligence": 6,
+      "Wisdom": 9
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "lynx",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 9,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Stalker",
+    "Remains": "corpse",
+    "PortraitVariant": 2
+  },
+  {
+    "Id": "cougar00",
+    "Name": "Cougar",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Sly game. Circles to strike the weak.",
+    "Portrait": "cougar",
+    "ArtSource": "cougar00",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 16,
+      "Vitality": 18,
+      "Agility": 8,
+      "Speed": 10,
+      "Intelligence": 4,
+      "Wisdom": 6
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "cougar",
+    "MoveRange": 1,
+    "Targeting": "Closest",
+    "XpReward": 12,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Stalker",
+    "Remains": "corpse"
+  },
+  {
+    "Id": "cougar01",
+    "Name": "Dusk Cougar",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Sly game. Circles to strike the weak.",
+    "Portrait": "cougar",
+    "ArtSource": "cougar01",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 16,
+      "Vitality": 18,
+      "Agility": 8,
+      "Speed": 10,
+      "Intelligence": 4,
+      "Wisdom": 6
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "cougar",
+    "MoveRange": 1,
+    "Targeting": "Closest",
+    "XpReward": 12,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Stalker",
+    "Remains": "corpse",
+    "PortraitVariant": 1
+  },
+  {
+    "Id": "cougar02",
+    "Name": "Mountain Queen",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Sly game. Circles to strike the weak.",
+    "Portrait": "cougar",
+    "ArtSource": "cougar02",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 21,
+      "Vitality": 23,
+      "Agility": 10,
+      "Speed": 13,
+      "Intelligence": 5,
+      "Wisdom": 8
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "cougar",
+    "MoveRange": 1,
+    "Targeting": "Closest",
+    "XpReward": 18,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Stalker",
+    "Remains": "corpse",
+    "PortraitVariant": 2
+  },
+  {
+    "Id": "hermitcrab00",
+    "Name": "Hermit Crab",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Stubborn game. Holds its ground and bites back.",
+    "Portrait": "hermitcrab",
+    "ArtSource": "hermitcrab00",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 6,
+      "Vitality": 7,
+      "Agility": 14,
+      "Speed": 16,
+      "Intelligence": 4,
+      "Wisdom": 6
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "hermitcrab",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 3,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Guardian",
+    "Remains": "corpse"
+  },
+  {
+    "Id": "hermitcrab01",
+    "Name": "Jar Crab",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Stubborn game. Holds its ground and bites back.",
+    "Portrait": "hermitcrab",
+    "ArtSource": "hermitcrab01",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 6,
+      "Vitality": 7,
+      "Agility": 14,
+      "Speed": 16,
+      "Intelligence": 4,
+      "Wisdom": 6
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "hermitcrab",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 3,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Guardian",
+    "Remains": "corpse",
+    "PortraitVariant": 1
+  },
+  {
+    "Id": "hermitcrab02",
+    "Name": "Helm Crab",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Stubborn game. Holds its ground and bites back.",
+    "Portrait": "hermitcrab",
+    "ArtSource": "hermitcrab02",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 8,
+      "Vitality": 9,
+      "Agility": 18,
+      "Speed": 21,
+      "Intelligence": 5,
+      "Wisdom": 8
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "hermitcrab",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 4,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Guardian",
+    "Remains": "corpse",
+    "PortraitVariant": 2
+  },
+  {
+    "Id": "fiddlercrab00",
+    "Name": "Fiddler Crab",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Darting game. Nips and dashes off.",
+    "Portrait": "fiddlercrab",
+    "ArtSource": "fiddlercrab00",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 6,
+      "Vitality": 7,
+      "Agility": 14,
+      "Speed": 16,
+      "Intelligence": 4,
+      "Wisdom": 6
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "fiddlercrab",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 3,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Skirmisher",
+    "Remains": "corpse"
+  },
+  {
+    "Id": "fiddlercrab01",
+    "Name": "Blue Fiddler",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Darting game. Nips and dashes off.",
+    "Portrait": "fiddlercrab",
+    "ArtSource": "fiddlercrab01",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 6,
+      "Vitality": 7,
+      "Agility": 14,
+      "Speed": 16,
+      "Intelligence": 4,
+      "Wisdom": 6
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "fiddlercrab",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 3,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Skirmisher",
+    "Remains": "corpse",
+    "PortraitVariant": 1
+  },
+  {
+    "Id": "fiddlercrab02",
+    "Name": "Fiddler King",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Darting game. Nips and dashes off.",
+    "Portrait": "fiddlercrab",
+    "ArtSource": "fiddlercrab02",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 8,
+      "Vitality": 9,
+      "Agility": 18,
+      "Speed": 21,
+      "Intelligence": 5,
+      "Wisdom": 8
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "fiddlercrab",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 4,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Skirmisher",
+    "Remains": "corpse",
+    "PortraitVariant": 2
+  },
+  {
+    "Id": "axolotl00",
+    "Name": "Axolotl",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Slow game. Shuffles, but bites when cornered.",
+    "Portrait": "axolotl",
+    "ArtSource": "axolotl00",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 6,
+      "Vitality": 7,
+      "Agility": 14,
+      "Speed": 16,
+      "Intelligence": 4,
+      "Wisdom": 6
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "axolotl",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 3,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Sluggish",
+    "Remains": "corpse"
+  },
+  {
+    "Id": "axolotl01",
+    "Name": "Wild Axolotl",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Slow game. Shuffles, but bites when cornered.",
+    "Portrait": "axolotl",
+    "ArtSource": "axolotl01",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 6,
+      "Vitality": 7,
+      "Agility": 14,
+      "Speed": 16,
+      "Intelligence": 4,
+      "Wisdom": 6
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "axolotl",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 3,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Sluggish",
+    "Remains": "corpse",
+    "PortraitVariant": 1
+  },
+  {
+    "Id": "axolotl02",
+    "Name": "Golden Axolotl",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Slow game. Shuffles, but bites when cornered.",
+    "Portrait": "axolotl",
+    "ArtSource": "axolotl02",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 8,
+      "Vitality": 9,
+      "Agility": 18,
+      "Speed": 21,
+      "Intelligence": 5,
+      "Wisdom": 8
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "axolotl",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 4,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Sluggish",
+    "Remains": "corpse",
+    "PortraitVariant": 2
+  },
+  {
+    "Id": "sandlizard00",
+    "Name": "Sand Lizard",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Lurking game. Waits, then strikes.",
+    "Portrait": "sandlizard",
+    "ArtSource": "sandlizard00",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 11,
+      "Vitality": 11,
+      "Agility": 13,
+      "Speed": 14,
+      "Intelligence": 5,
+      "Wisdom": 7
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "sandlizard",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 6,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Ambusher",
+    "Remains": "corpse"
+  },
+  {
+    "Id": "sandlizard01",
+    "Name": "Ember Lizard",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Lurking game. Waits, then strikes.",
+    "Portrait": "sandlizard",
+    "ArtSource": "sandlizard01",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 11,
+      "Vitality": 11,
+      "Agility": 13,
+      "Speed": 14,
+      "Intelligence": 5,
+      "Wisdom": 7
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "sandlizard",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 6,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Ambusher",
+    "Remains": "corpse",
+    "PortraitVariant": 1
+  },
+  {
+    "Id": "sandlizard02",
+    "Name": "Dune Monitor",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Lurking game. Waits, then strikes.",
+    "Portrait": "sandlizard",
+    "ArtSource": "sandlizard02",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 14,
+      "Vitality": 14,
+      "Agility": 17,
+      "Speed": 18,
+      "Intelligence": 6,
+      "Wisdom": 9
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "sandlizard",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 9,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Ambusher",
+    "Remains": "corpse",
+    "PortraitVariant": 2
+  },
+  {
+    "Id": "heron00",
+    "Name": "Heron",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Wary game. Keeps its distance, then stabs.",
+    "Portrait": "heron",
+    "ArtSource": "heron00",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 11,
+      "Vitality": 11,
+      "Agility": 13,
+      "Speed": 14,
+      "Intelligence": 5,
+      "Wisdom": 7
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "heron",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 6,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Kiter",
+    "Remains": "corpse"
+  },
+  {
+    "Id": "heron01",
+    "Name": "White Egret",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Wary game. Keeps its distance, then stabs.",
+    "Portrait": "heron",
+    "ArtSource": "heron01",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 11,
+      "Vitality": 11,
+      "Agility": 13,
+      "Speed": 14,
+      "Intelligence": 5,
+      "Wisdom": 7
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "heron",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 6,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Kiter",
+    "Remains": "corpse",
+    "PortraitVariant": 1
+  },
+  {
+    "Id": "heron02",
+    "Name": "Bog Crane",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Wary game. Keeps its distance, then stabs.",
+    "Portrait": "heron",
+    "ArtSource": "heron02",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 14,
+      "Vitality": 14,
+      "Agility": 17,
+      "Speed": 18,
+      "Intelligence": 6,
+      "Wisdom": 9
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "heron",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 9,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Kiter",
+    "Remains": "corpse",
+    "PortraitVariant": 2
+  },
+  {
+    "Id": "adder00",
+    "Name": "Adder",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Lurking game. Waits, then strikes.",
+    "Portrait": "adder",
+    "ArtSource": "adder00",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 11,
+      "Vitality": 11,
+      "Agility": 13,
+      "Speed": 14,
+      "Intelligence": 5,
+      "Wisdom": 7
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "adder",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 6,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Ambusher",
+    "Remains": "corpse",
+    "OnHitBuff": "poisoned",
+    "OnHitChance": 0.35
+  },
+  {
+    "Id": "adder01",
+    "Name": "Marsh Viper",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Lurking game. Waits, then strikes.",
+    "Portrait": "adder",
+    "ArtSource": "adder01",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 11,
+      "Vitality": 11,
+      "Agility": 13,
+      "Speed": 14,
+      "Intelligence": 5,
+      "Wisdom": 7
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "adder",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 6,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Ambusher",
+    "Remains": "corpse",
+    "PortraitVariant": 1,
+    "OnHitBuff": "poisoned",
+    "OnHitChance": 0.35
+  },
+  {
+    "Id": "adder02",
+    "Name": "Sand Viper",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Lurking game. Waits, then strikes.",
+    "Portrait": "adder",
+    "ArtSource": "adder02",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 14,
+      "Vitality": 14,
+      "Agility": 17,
+      "Speed": 18,
+      "Intelligence": 6,
+      "Wisdom": 9
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "adder",
+    "MoveRange": 2,
+    "Targeting": "Closest",
+    "XpReward": 9,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Ambusher",
+    "Remains": "corpse",
+    "PortraitVariant": 2,
+    "OnHitBuff": "poisoned",
+    "OnHitChance": 0.35
+  },
+  {
+    "Id": "buffalo00",
+    "Name": "Buffalo",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Charging game. Goes straight for the nearest hero.",
+    "Portrait": "buffalo",
+    "ArtSource": "buffalo00",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 16,
+      "Vitality": 18,
+      "Agility": 8,
+      "Speed": 10,
+      "Intelligence": 4,
+      "Wisdom": 6
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "buffalo",
+    "MoveRange": 1,
+    "Targeting": "Closest",
+    "XpReward": 12,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Berserker",
+    "Remains": "corpse"
+  },
+  {
+    "Id": "buffalo01",
+    "Name": "Buffalo Cow",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Charging game. Goes straight for the nearest hero.",
+    "Portrait": "buffalo",
+    "ArtSource": "buffalo01",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 16,
+      "Vitality": 18,
+      "Agility": 8,
+      "Speed": 10,
+      "Intelligence": 4,
+      "Wisdom": 6
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "buffalo",
+    "MoveRange": 1,
+    "Targeting": "Closest",
+    "XpReward": 12,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Berserker",
+    "Remains": "corpse",
+    "PortraitVariant": 1
+  },
+  {
+    "Id": "buffalo02",
+    "Name": "Herd Bull",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "GameAnimal"
+    ],
+    "Card": "Charging game. Goes straight for the nearest hero.",
+    "Portrait": "buffalo",
+    "ArtSource": "buffalo02",
+    "Thumbnail": {
+      "Zoom": 2.4,
+      "X": 0.5,
+      "Y": 0.3
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.1,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Startle",
+      "Projectile": "DoubleClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 21,
+      "Vitality": 23,
+      "Agility": 10,
+      "Speed": 13,
+      "Intelligence": 5,
+      "Wisdom": 8
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.6,
+      "Speed": 0.6,
+      "Intelligence": 0.3,
+      "Wisdom": 0.3
+    },
+    "Milestones": [],
+    "Resistances": {},
+    "Abilities": [],
+    "DefaultLoadout": [],
+    "DropTable": "buffalo",
+    "MoveRange": 1,
+    "Targeting": "Closest",
+    "XpReward": 18,
+    "BossPhases": [],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Berserker",
+    "Remains": "corpse",
+    "PortraitVariant": 2
   }
 ]

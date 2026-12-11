@@ -1,0 +1,358 @@
+[
+  {
+    "Id": "desert-game-coyote-1",
+    "Region": "desert",
+    "Kind": "GameAnimals",
+    "Tier": 1,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "coyote00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "coyote00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "coyote00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "coyote01",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "desert-game-coyote-2",
+    "Region": "desert",
+    "Kind": "GameAnimals",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "coyote02",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "desert-game-jackal-1",
+    "Region": "desert",
+    "Kind": "GameAnimals",
+    "Tier": 1,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "jackal00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "jackal00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "jackal00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "desert-game-jackal-2",
+    "Region": "desert",
+    "Kind": "GameAnimals",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "jackal02",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "jackal00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "desert-game-cougar-1",
+    "Region": "desert",
+    "Kind": "GameAnimals",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "cougar00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "cougar01",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "desert-game-cougar-2",
+    "Region": "desert",
+    "Kind": "GameAnimals",
+    "Tier": 3,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "cougar02",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "desert-game-sandlizard-1",
+    "Region": "desert",
+    "Kind": "GameAnimals",
+    "Tier": 1,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "sandlizard00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "sandlizard00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "sandlizard01",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "desert-game-sandlizard-2",
+    "Region": "desert",
+    "Kind": "GameAnimals",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "sandlizard02",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "sandlizard00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "desert-game-adder-1",
+    "Region": "desert",
+    "Kind": "GameAnimals",
+    "Tier": 1,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "adder00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "adder00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "desert-game-adder-2",
+    "Region": "desert",
+    "Kind": "GameAnimals",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "adder02",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "desert-game-buffalo-1",
+    "Region": "desert",
+    "Kind": "GameAnimals",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "buffalo00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "buffalo00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "desert-game-buffalo-2",
+    "Region": "desert",
+    "Kind": "GameAnimals",
+    "Tier": 3,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "buffalo02",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

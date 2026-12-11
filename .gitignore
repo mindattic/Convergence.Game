@@ -49,4 +49,5 @@ play-service-account*.json
 *.keystore
 *.jks
 /_male_variants/
+/_game_animals/
 /_wiki/

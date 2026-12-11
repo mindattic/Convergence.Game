@@ -1,0 +1,712 @@
+[
+  {
+    "Id": "bloom-game-rabbit-1",
+    "Region": "bloom",
+    "Kind": "GameAnimals",
+    "Tier": 1,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "rabbit00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "rabbit00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "rabbit00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "bloom-game-rabbit-2",
+    "Region": "bloom",
+    "Kind": "GameAnimals",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "rabbit02",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "rabbit00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "bloom-game-squirrel-1",
+    "Region": "bloom",
+    "Kind": "GameAnimals",
+    "Tier": 1,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "squirrel00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "squirrel00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "squirrel00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "squirrel00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "squirrel00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "squirrel00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "squirrel00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "squirrel01",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "bloom-game-squirrel-2",
+    "Region": "bloom",
+    "Kind": "GameAnimals",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "squirrel02",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "squirrel00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "bloom-game-capling-1",
+    "Region": "bloom",
+    "Kind": "GameAnimals",
+    "Tier": 1,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "capling00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "capling00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "capling00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "capling01",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "capling00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "capling00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "capling00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "capling00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "bloom-game-capling-2",
+    "Region": "bloom",
+    "Kind": "GameAnimals",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "capling02",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "capling00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "capling00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "bloom-game-boar-1",
+    "Region": "bloom",
+    "Kind": "GameAnimals",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "boar00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "boar00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "bloom-game-boar-2",
+    "Region": "bloom",
+    "Kind": "GameAnimals",
+    "Tier": 3,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "boar00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "boar00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "boar02",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "bloom-game-deer-1",
+    "Region": "bloom",
+    "Kind": "GameAnimals",
+    "Tier": 1,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "deer00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "deer01",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "bloom-game-deer-2",
+    "Region": "bloom",
+    "Kind": "GameAnimals",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "deer02",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "bloom-game-fox-1",
+    "Region": "bloom",
+    "Kind": "GameAnimals",
+    "Tier": 1,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "fox00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "fox00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "fox01",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "bloom-game-fox-2",
+    "Region": "bloom",
+    "Kind": "GameAnimals",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "fox00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "fox00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "fox02",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "fox00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "bloom-game-bear-1",
+    "Region": "bloom",
+    "Kind": "GameAnimals",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "bear00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "bear01",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        },
+        {
+          "Enemies": [
+            {
+              "Class": "bear00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "bear00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "bloom-game-bear-2",
+    "Region": "bloom",
+    "Kind": "GameAnimals",
+    "Tier": 3,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "bear02",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "bloom-game-pheasant-1",
+    "Region": "bloom",
+    "Kind": "GameAnimals",
+    "Tier": 1,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "pheasant00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "pheasant00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "pheasant00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "pheasant00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "bloom-game-pheasant-2",
+    "Region": "bloom",
+    "Kind": "GameAnimals",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "pheasant02",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "pheasant00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "pheasant00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "bloom-game-hedgehog-1",
+    "Region": "bloom",
+    "Kind": "GameAnimals",
+    "Tier": 1,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "hedgehog00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "hedgehog00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "hedgehog00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "hedgehog01",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "Id": "bloom-game-hedgehog-2",
+    "Region": "bloom",
+    "Kind": "GameAnimals",
+    "Tier": 2,
+    "Stage": {
+      "Blocks": [],
+      "Waves": [
+        {
+          "Enemies": [
+            {
+              "Class": "hedgehog02",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "hedgehog00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            },
+            {
+              "Class": "hedgehog00",
+              "Level": 1,
+              "X": -1,
+              "Y": -1,
+              "DelayTicks": 0
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

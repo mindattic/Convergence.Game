@@ -3115,6 +3115,106 @@
     ]
   },
   {
+    "Id": "rabbit",
+    "CoinsMin": 0,
+    "CoinsMax": 0,
+    "Entries": [
+      {
+        "Item": "mat_rabbit_pelt",
+        "Chance": 0.6,
+        "Min": 1,
+        "Max": 2
+      },
+      {
+        "Item": "mat_small_skull",
+        "Chance": 0.15,
+        "Min": 1,
+        "Max": 1
+      },
+      {
+        "Item": "chest_wooden",
+        "Chance": 0.01,
+        "Min": 1,
+        "Max": 1
+      }
+    ]
+  },
+  {
+    "Id": "squirrel",
+    "CoinsMin": 0,
+    "CoinsMax": 0,
+    "Entries": [
+      {
+        "Item": "mat_squirrel_tail",
+        "Chance": 0.55,
+        "Min": 1,
+        "Max": 1
+      },
+      {
+        "Item": "mat_small_skull",
+        "Chance": 0.1,
+        "Min": 1,
+        "Max": 1
+      },
+      {
+        "Item": "chest_wooden",
+        "Chance": 0.01,
+        "Min": 1,
+        "Max": 1
+      }
+    ]
+  },
+  {
+    "Id": "capling",
+    "CoinsMin": 0,
+    "CoinsMax": 0,
+    "Entries": [
+      {
+        "Item": "mat_spore_cap",
+        "Chance": 0.65,
+        "Min": 1,
+        "Max": 2
+      },
+      {
+        "Item": "chest_wooden",
+        "Chance": 0.01,
+        "Min": 1,
+        "Max": 1
+      }
+    ]
+  },
+  {
+    "Id": "boar",
+    "CoinsMin": 0,
+    "CoinsMax": 0,
+    "Entries": [
+      {
+        "Item": "mat_boar_hide",
+        "Chance": 0.55,
+        "Min": 1,
+        "Max": 2
+      },
+      {
+        "Item": "mat_boar_tusk",
+        "Chance": 0.3,
+        "Min": 1,
+        "Max": 1
+      },
+      {
+        "Item": "mat_small_skull",
+        "Chance": 0.1,
+        "Min": 1,
+        "Max": 1
+      },
+      {
+        "Item": "chest_wooden",
+        "Chance": 0.01,
+        "Min": 1,
+        "Max": 1
+      }
+    ]
+  },
+  {
     "Id": "deer",
     "CoinsMin": 0,
     "CoinsMax": 0,
@@ -3126,14 +3226,490 @@
         "Max": 2
       },
       {
-        "Item": "mat_leather",
+        "Item": "mat_antler",
         "Chance": 0.25,
         "Min": 1,
         "Max": 1
       },
       {
         "Item": "chest_wooden",
-        "Chance": 0.015,
+        "Chance": 0.01,
+        "Min": 1,
+        "Max": 1
+      }
+    ]
+  },
+  {
+    "Id": "fox",
+    "CoinsMin": 0,
+    "CoinsMax": 0,
+    "Entries": [
+      {
+        "Item": "mat_fox_pelt",
+        "Chance": 0.5,
+        "Min": 1,
+        "Max": 1
+      },
+      {
+        "Item": "mat_sharp_claw",
+        "Chance": 0.25,
+        "Min": 1,
+        "Max": 1
+      },
+      {
+        "Item": "chest_wooden",
+        "Chance": 0.01,
+        "Min": 1,
+        "Max": 1
+      }
+    ]
+  },
+  {
+    "Id": "bear",
+    "CoinsMin": 0,
+    "CoinsMax": 0,
+    "Entries": [
+      {
+        "Item": "mat_bear_pelt",
+        "Chance": 0.5,
+        "Min": 1,
+        "Max": 1
+      },
+      {
+        "Item": "mat_bear_claw",
+        "Chance": 0.35,
+        "Min": 1,
+        "Max": 2
+      },
+      {
+        "Item": "chest_wooden",
+        "Chance": 0.01,
+        "Min": 1,
+        "Max": 1
+      }
+    ]
+  },
+  {
+    "Id": "badger",
+    "CoinsMin": 0,
+    "CoinsMax": 0,
+    "Entries": [
+      {
+        "Item": "mat_sharp_claw",
+        "Chance": 0.45,
+        "Min": 1,
+        "Max": 2
+      },
+      {
+        "Item": "mat_leather",
+        "Chance": 0.3,
+        "Min": 1,
+        "Max": 1
+      },
+      {
+        "Item": "chest_wooden",
+        "Chance": 0.01,
+        "Min": 1,
+        "Max": 1
+      }
+    ]
+  },
+  {
+    "Id": "wildgoat",
+    "CoinsMin": 0,
+    "CoinsMax": 0,
+    "Entries": [
+      {
+        "Item": "mat_goat_horn",
+        "Chance": 0.4,
+        "Min": 1,
+        "Max": 1
+      },
+      {
+        "Item": "mat_leather",
+        "Chance": 0.35,
+        "Min": 1,
+        "Max": 1
+      },
+      {
+        "Item": "chest_wooden",
+        "Chance": 0.01,
+        "Min": 1,
+        "Max": 1
+      }
+    ]
+  },
+  {
+    "Id": "grouse",
+    "CoinsMin": 0,
+    "CoinsMax": 0,
+    "Entries": [
+      {
+        "Item": "mat_game_feather",
+        "Chance": 0.6,
+        "Min": 1,
+        "Max": 2
+      },
+      {
+        "Item": "chest_wooden",
+        "Chance": 0.01,
+        "Min": 1,
+        "Max": 1
+      }
+    ]
+  },
+  {
+    "Id": "pheasant",
+    "CoinsMin": 0,
+    "CoinsMax": 0,
+    "Entries": [
+      {
+        "Item": "mat_game_feather",
+        "Chance": 0.65,
+        "Min": 1,
+        "Max": 2
+      },
+      {
+        "Item": "chest_wooden",
+        "Chance": 0.01,
+        "Min": 1,
+        "Max": 1
+      }
+    ]
+  },
+  {
+    "Id": "hedgehog",
+    "CoinsMin": 0,
+    "CoinsMax": 0,
+    "Entries": [
+      {
+        "Item": "mat_quill",
+        "Chance": 0.6,
+        "Min": 1,
+        "Max": 3
+      },
+      {
+        "Item": "chest_wooden",
+        "Chance": 0.01,
+        "Min": 1,
+        "Max": 1
+      }
+    ]
+  },
+  {
+    "Id": "snowhare",
+    "CoinsMin": 0,
+    "CoinsMax": 0,
+    "Entries": [
+      {
+        "Item": "mat_rabbit_pelt",
+        "Chance": 0.55,
+        "Min": 1,
+        "Max": 2
+      },
+      {
+        "Item": "mat_small_skull",
+        "Chance": 0.1,
+        "Min": 1,
+        "Max": 1
+      },
+      {
+        "Item": "chest_wooden",
+        "Chance": 0.01,
+        "Min": 1,
+        "Max": 1
+      }
+    ]
+  },
+  {
+    "Id": "elk",
+    "CoinsMin": 0,
+    "CoinsMax": 0,
+    "Entries": [
+      {
+        "Item": "mat_antler",
+        "Chance": 0.45,
+        "Min": 1,
+        "Max": 1
+      },
+      {
+        "Item": "mat_deer_hide",
+        "Chance": 0.45,
+        "Min": 1,
+        "Max": 2
+      },
+      {
+        "Item": "chest_wooden",
+        "Chance": 0.01,
+        "Min": 1,
+        "Max": 1
+      }
+    ]
+  },
+  {
+    "Id": "coyote",
+    "CoinsMin": 0,
+    "CoinsMax": 0,
+    "Entries": [
+      {
+        "Item": "mat_sharp_claw",
+        "Chance": 0.4,
+        "Min": 1,
+        "Max": 2
+      },
+      {
+        "Item": "mat_leather",
+        "Chance": 0.3,
+        "Min": 1,
+        "Max": 1
+      },
+      {
+        "Item": "chest_wooden",
+        "Chance": 0.01,
+        "Min": 1,
+        "Max": 1
+      }
+    ]
+  },
+  {
+    "Id": "jackal",
+    "CoinsMin": 0,
+    "CoinsMax": 0,
+    "Entries": [
+      {
+        "Item": "mat_sharp_claw",
+        "Chance": 0.4,
+        "Min": 1,
+        "Max": 2
+      },
+      {
+        "Item": "mat_leather",
+        "Chance": 0.3,
+        "Min": 1,
+        "Max": 1
+      },
+      {
+        "Item": "chest_wooden",
+        "Chance": 0.01,
+        "Min": 1,
+        "Max": 1
+      }
+    ]
+  },
+  {
+    "Id": "bobcat",
+    "CoinsMin": 0,
+    "CoinsMax": 0,
+    "Entries": [
+      {
+        "Item": "mat_spotted_pelt",
+        "Chance": 0.45,
+        "Min": 1,
+        "Max": 1
+      },
+      {
+        "Item": "mat_sharp_claw",
+        "Chance": 0.35,
+        "Min": 1,
+        "Max": 2
+      },
+      {
+        "Item": "chest_wooden",
+        "Chance": 0.01,
+        "Min": 1,
+        "Max": 1
+      }
+    ]
+  },
+  {
+    "Id": "lynx",
+    "CoinsMin": 0,
+    "CoinsMax": 0,
+    "Entries": [
+      {
+        "Item": "mat_spotted_pelt",
+        "Chance": 0.5,
+        "Min": 1,
+        "Max": 1
+      },
+      {
+        "Item": "mat_sharp_claw",
+        "Chance": 0.3,
+        "Min": 1,
+        "Max": 2
+      },
+      {
+        "Item": "chest_wooden",
+        "Chance": 0.01,
+        "Min": 1,
+        "Max": 1
+      }
+    ]
+  },
+  {
+    "Id": "cougar",
+    "CoinsMin": 0,
+    "CoinsMax": 0,
+    "Entries": [
+      {
+        "Item": "mat_spotted_pelt",
+        "Chance": 0.4,
+        "Min": 1,
+        "Max": 1
+      },
+      {
+        "Item": "mat_sharp_claw",
+        "Chance": 0.45,
+        "Min": 1,
+        "Max": 2
+      },
+      {
+        "Item": "chest_wooden",
+        "Chance": 0.01,
+        "Min": 1,
+        "Max": 1
+      }
+    ]
+  },
+  {
+    "Id": "hermitcrab",
+    "CoinsMin": 0,
+    "CoinsMax": 0,
+    "Entries": [
+      {
+        "Item": "mat_crab_shell",
+        "Chance": 0.5,
+        "Min": 1,
+        "Max": 1
+      },
+      {
+        "Item": "mat_crab_claw",
+        "Chance": 0.3,
+        "Min": 1,
+        "Max": 1
+      },
+      {
+        "Item": "chest_wooden",
+        "Chance": 0.01,
+        "Min": 1,
+        "Max": 1
+      }
+    ]
+  },
+  {
+    "Id": "fiddlercrab",
+    "CoinsMin": 0,
+    "CoinsMax": 0,
+    "Entries": [
+      {
+        "Item": "mat_crab_claw",
+        "Chance": 0.5,
+        "Min": 1,
+        "Max": 1
+      },
+      {
+        "Item": "mat_crab_shell",
+        "Chance": 0.3,
+        "Min": 1,
+        "Max": 1
+      },
+      {
+        "Item": "chest_wooden",
+        "Chance": 0.01,
+        "Min": 1,
+        "Max": 1
+      }
+    ]
+  },
+  {
+    "Id": "axolotl",
+    "CoinsMin": 0,
+    "CoinsMax": 0,
+    "Entries": [
+      {
+        "Item": "mat_frog_gland",
+        "Chance": 0.5,
+        "Min": 1,
+        "Max": 1
+      },
+      {
+        "Item": "mat_swamp_ichor",
+        "Chance": 0.3,
+        "Min": 1,
+        "Max": 1
+      },
+      {
+        "Item": "chest_wooden",
+        "Chance": 0.01,
+        "Min": 1,
+        "Max": 1
+      }
+    ]
+  },
+  {
+    "Id": "sandlizard",
+    "CoinsMin": 0,
+    "CoinsMax": 0,
+    "Entries": [
+      {
+        "Item": "mat_lizard_scale",
+        "Chance": 0.55,
+        "Min": 1,
+        "Max": 2
+      },
+      {
+        "Item": "mat_small_skull",
+        "Chance": 0.1,
+        "Min": 1,
+        "Max": 1
+      },
+      {
+        "Item": "chest_wooden",
+        "Chance": 0.01,
+        "Min": 1,
+        "Max": 1
+      }
+    ]
+  },
+  {
+    "Id": "heron",
+    "CoinsMin": 0,
+    "CoinsMax": 0,
+    "Entries": [
+      {
+        "Item": "mat_game_feather",
+        "Chance": 0.6,
+        "Min": 1,
+        "Max": 2
+      },
+      {
+        "Item": "chest_wooden",
+        "Chance": 0.01,
+        "Min": 1,
+        "Max": 1
+      }
+    ]
+  },
+  {
+    "Id": "adder",
+    "CoinsMin": 0,
+    "CoinsMax": 0,
+    "Entries": [
+      {
+        "Item": "mat_snakeskin",
+        "Chance": 0.55,
+        "Min": 1,
+        "Max": 1
+      },
+      {
+        "Item": "mat_small_skull",
+        "Chance": 0.1,
+        "Min": 1,
+        "Max": 1
+      },
+      {
+        "Item": "chest_wooden",
+        "Chance": 0.01,
         "Min": 1,
         "Max": 1
       }
@@ -3157,45 +3733,8 @@
         "Max": 1
       },
       {
-        "Item": "mat_leather",
-        "Chance": 0.2,
-        "Min": 1,
-        "Max": 2
-      },
-      {
         "Item": "chest_wooden",
-        "Chance": 0.02,
-        "Min": 1,
-        "Max": 1
-      }
-    ]
-  },
-  {
-    "Id": "boar",
-    "CoinsMin": 0,
-    "CoinsMax": 0,
-    "Entries": [
-      {
-        "Item": "mat_boar_hide",
-        "Chance": 0.5,
-        "Min": 1,
-        "Max": 2
-      },
-      {
-        "Item": "mat_boar_tusk",
-        "Chance": 0.35,
-        "Min": 1,
-        "Max": 1
-      },
-      {
-        "Item": "mat_leather",
-        "Chance": 0.2,
-        "Min": 1,
-        "Max": 1
-      },
-      {
-        "Item": "chest_wooden",
-        "Chance": 0.015,
+        "Chance": 0.01,
         "Min": 1,
         "Max": 1
       }

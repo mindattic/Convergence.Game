@@ -1,4 +1,12 @@
 [
   "greenvalley/_examples",
-  "greenvalley/moors_batch1"
+  "greenvalley/moors_batch1",
+  "greenvalley/animals",
+  "bloom/animals",
+  "swamp/animals",
+  "cityruins/animals",
+  "lanternroad/animals",
+  "cave/animals",
+  "desert/animals",
+  "morrowsshadow/animals"
 ]

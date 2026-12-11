@@ -2154,14 +2154,14 @@
         {
           "Enemies": [
             {
-              "Class": "deer",
+              "Class": "deer00",
               "Level": 1,
               "X": 1,
               "Y": 1,
               "DelayTicks": 0
             },
             {
-              "Class": "deer",
+              "Class": "deer00",
               "Level": 1,
               "X": 4,
               "Y": 1,
@@ -2172,14 +2172,14 @@
         {
           "Enemies": [
             {
-              "Class": "deer",
+              "Class": "deer00",
               "Level": 1,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "deer",
+              "Class": "deer00",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -2211,7 +2211,7 @@
         {
           "Enemies": [
             {
-              "Class": "boar",
+              "Class": "boar00",
               "Level": 1,
               "X": 2,
               "Y": 1,
@@ -2222,14 +2222,14 @@
         {
           "Enemies": [
             {
-              "Class": "boar",
+              "Class": "boar00",
               "Level": 1,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "boar",
+              "Class": "boar00",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -2257,14 +2257,14 @@
         {
           "Enemies": [
             {
-              "Class": "buffalo",
+              "Class": "buffalo00",
               "Level": 2,
               "X": 2,
               "Y": 1,
               "DelayTicks": 0
             },
             {
-              "Class": "buffalo",
+              "Class": "buffalo00",
               "Level": 2,
               "X": 3,
               "Y": 1,
@@ -2275,14 +2275,14 @@
         {
           "Enemies": [
             {
-              "Class": "buffalo",
+              "Class": "buffalo00",
               "Level": 2,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "deer",
+              "Class": "deer00",
               "Level": 2,
               "X": -1,
               "Y": -1,
@@ -2305,21 +2305,21 @@
         {
           "Enemies": [
             {
-              "Class": "deer",
+              "Class": "deer00",
               "Level": 2,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "deer",
+              "Class": "deer00",
               "Level": 2,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "deer",
+              "Class": "deer00",
               "Level": 2,
               "X": -1,
               "Y": -1,
@@ -2369,14 +2369,14 @@
         {
           "Enemies": [
             {
-              "Class": "boar",
+              "Class": "boar00",
               "Level": 3,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "boar",
+              "Class": "boar00",
               "Level": 3,
               "X": -1,
               "Y": -1,
@@ -2387,14 +2387,14 @@
         {
           "Enemies": [
             {
-              "Class": "boar",
+              "Class": "boar00",
               "Level": 4,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "boar",
+              "Class": "boar00",
               "Level": 3,
               "X": -1,
               "Y": -1,
@@ -2405,7 +2405,7 @@
         {
           "Enemies": [
             {
-              "Class": "boar",
+              "Class": "boar00",
               "Level": 4,
               "X": -1,
               "Y": -1,
@@ -2428,14 +2428,14 @@
         {
           "Enemies": [
             {
-              "Class": "buffalo",
+              "Class": "buffalo00",
               "Level": 3,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "buffalo",
+              "Class": "buffalo00",
               "Level": 3,
               "X": -1,
               "Y": -1,
@@ -2446,21 +2446,21 @@
         {
           "Enemies": [
             {
-              "Class": "buffalo",
+              "Class": "buffalo00",
               "Level": 4,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "deer",
+              "Class": "deer00",
               "Level": 3,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "deer",
+              "Class": "deer00",
               "Level": 3,
               "X": -1,
               "Y": -1,
@@ -2471,7 +2471,7 @@
         {
           "Enemies": [
             {
-              "Class": "buffalo",
+              "Class": "buffalo00",
               "Level": 4,
               "X": -1,
               "Y": -1,
@@ -2503,21 +2503,21 @@
         {
           "Enemies": [
             {
-              "Class": "deer",
+              "Class": "deer00",
               "Level": 4,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "deer",
+              "Class": "deer00",
               "Level": 4,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "buffalo",
+              "Class": "buffalo00",
               "Level": 4,
               "X": -1,
               "Y": -1,
@@ -2546,14 +2546,14 @@
         {
           "Enemies": [
             {
-              "Class": "boar",
+              "Class": "boar00",
               "Level": 5,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "buffalo",
+              "Class": "buffalo00",
               "Level": 5,
               "X": -1,
               "Y": -1,
@@ -2585,14 +2585,14 @@
         {
           "Enemies": [
             {
-              "Class": "boar",
+              "Class": "boar00",
               "Level": 4,
               "X": 1,
               "Y": 1,
               "DelayTicks": 0
             },
             {
-              "Class": "boar",
+              "Class": "boar00",
               "Level": 4,
               "X": 4,
               "Y": 1,
@@ -2603,14 +2603,14 @@
         {
           "Enemies": [
             {
-              "Class": "boar",
+              "Class": "boar00",
               "Level": 4,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "boar",
+              "Class": "boar00",
               "Level": 5,
               "X": -1,
               "Y": -1,
@@ -2628,7 +2628,7 @@
               "DelayTicks": 20
             },
             {
-              "Class": "boar",
+              "Class": "boar00",
               "Level": 5,
               "X": -1,
               "Y": -1,

@@ -8,6 +8,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - carl-olsen/flame
 - caro-asercion/boar
 - caro-asercion/deer-head
+- caro-asercion/fox
 - caro-asercion/warlord-helmet
 - darkzaitzev/running-ninja
 - darkzaitzev/smoke-bomb
@@ -126,6 +127,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - delapouite/level-end-flag
 - delapouite/log
 - delapouite/lungs
+- delapouite/lynx-head
 - delapouite/magic-potion
 - delapouite/menhir
 - delapouite/metal-boot
@@ -144,12 +146,14 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - delapouite/person
 - delapouite/pitchfork
 - delapouite/plain-arrow
+- delapouite/porcupinefish
 - delapouite/position-marker
 - delapouite/powder-bag
 - delapouite/prism
 - delapouite/progression
 - delapouite/punching-bag
 - delapouite/push
+- delapouite/rabbit
 - delapouite/rat
 - delapouite/receive-money
 - delapouite/reed
@@ -186,6 +190,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - delapouite/speaker-off
 - delapouite/speedometer
 - delapouite/spiked-shield
+- delapouite/squirrel
 - delapouite/stack
 - delapouite/stars-stack
 - delapouite/steam
@@ -308,6 +313,8 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/conversation
 - lorc/corked-tube
 - lorc/cowled
+- lorc/crab
+- lorc/crab-claw
 - lorc/cracked-glass
 - lorc/cracked-shield
 - lorc/crescent-blade
@@ -451,6 +458,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/lightning-trio
 - lorc/linked-rings
 - lorc/lion
+- lorc/lizard-tongue
 - lorc/locked-chest
 - lorc/lotus
 - lorc/lotus-flower
@@ -478,6 +486,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - lorc/moon-claws
 - lorc/mountains
 - lorc/muscle-up
+- lorc/mushroom-gills
 - lorc/music-spell
 - lorc/nailed-foot
 - lorc/night-sky
