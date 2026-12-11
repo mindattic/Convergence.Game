@@ -225,7 +225,9 @@ namespace Convergence.Meta
         /// (<see cref="Checkpoints.Arrive"/> / <see cref="Checkpoints.Rest"/>); a camp already placed where it stands is a free
         /// rest; only then is a Camp Kit spent (<see cref="Checkpoints.MakeCamp"/>; standing on a road dot of that region,
         /// <see cref="Checkpoints.MakeCampOnDot"/> there instead, GG-T2848), and only when the party needs it (a hero
-        /// below <see cref="CampBelowFraction"/> of max HP). Otherwise the party fights on wounded.</summary>
+        /// below <see cref="CampBelowFraction"/> of max HP). Otherwise the party fights on wounded. GG-T2989: with
+        /// <see cref="NeedsSettlement"/> the nearest open settlement on the road is the rest, and no camp is ever made on the
+        /// spot right before a settlement (the party walks on and rests there).</summary>
         public static Result RestStep(ContentDb c, SaveData s)
         {
             var region = TestLoop.TravelRegion(c, s);
@@ -244,9 +246,29 @@ namespace Convergence.Meta
                     var r = Progression.IsSeen(s, e) ? Checkpoints.Rest(c, s, region.Id, e) : Checkpoints.Arrive(c, s, region.Id, i);
                     if (r.Ok) return Result.Success("Rested at a settlement: the party is fully rested and Well Rested");
                 }
-                // GG-T2848: standing on a road dot, camp on that dot (free where a camp, checkpoint or camp entry already is).
                 var road = RegionRoad.Build(c, s, region.Id);
                 var st = RegionRoad.State(s, region.Id);
+                var positions = road.Positions();
+                int f = road.PositionIndex(st.At ?? "");
+                // GG-T2989: true wounds stacked, the party heads for the nearest open settlement on the road and rests there.
+                if (NeedsSettlement(s))
+                {
+                    var town = road.Majors
+                        .Where(m => m.Kind == RoadNodeKind.Settlement && Progression.IsEntryOpen(c, s, region, Checkpoints.Anchor(region, m.Entry)))
+                        .OrderBy(m => System.Math.Abs(road.PositionIndex(m.Key) - f)).FirstOrDefault();
+                    if (town != null)
+                    {
+                        int at = Checkpoints.Anchor(region, town.Entry);
+                        var r = Progression.IsSeen(s, town.Entry) ? Checkpoints.Rest(c, s, region.Id, town.Entry) : Checkpoints.Arrive(c, s, region.Id, at);
+                        if (r.Ok) return Result.Success("Rested at a settlement: the party is fully rested and Well Rested");
+                    }
+                }
+                // GG-T2989: never camp on the spot right before a settlement: it is the next step, so the party walks on to rest there.
+                bool settlementNext = f >= -1
+                    ? f + 1 < positions.Count && road.Major(positions[f + 1])?.Kind == RoadNodeKind.Settlement
+                    : standing + 1 < region.Entries.Count && region.Entries[standing + 1]?.Kind == EntryKind.Settlement;
+                if (settlementNext) return Result.Fail("The settlement is the next step: the party walks on to rest there");
+                // GG-T2848: standing on a road dot, camp on that dot (free where a camp, checkpoint or camp entry already is).
                 if (road.Dot(st.At ?? "") is RoadDot dot)
                 {
                     bool free = string.Equals(st.Camp ?? "", dot.Id, System.StringComparison.OrdinalIgnoreCase)
