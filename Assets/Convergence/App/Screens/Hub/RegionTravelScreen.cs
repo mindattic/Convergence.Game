@@ -118,6 +118,7 @@ namespace Convergence.App
             int progress = PartyProgress(model, region);
             WoundFlag(model, progress, body); // GG-T2687 (§34.7): wounded heroes, and where they heal
             int atPos = model.PositionIndex(st.At);
+            StepBar(model, region, body); // GG-T2972: under the road, one space at a time
             var byKey = stops = new Dictionary<string, VisualElement>(System.StringComparer.OrdinalIgnoreCase);
 
             DrawChain(model, model.Approach, st, atPos, scroll, byKey);

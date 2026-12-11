@@ -70,12 +70,13 @@ namespace Convergence.App
             if (m.Camp != null) Ui.TapTip(Line("A camp is made here.", sh), Term("Camp", "Your camp on this road: rest here for free, and a wipe brings you back here."));
 
             var foot = Ui.El("kit-footer", sh);
-            if (!here && WalkPath(road, region, key) != null)
+            if (!here && OneStep(road, region, key)) // GG-T2972: one space at a time
             {
-                var go = RowIcon.IconButton("Travel here", RowKind.Enter, () => { CloseBarSheet(); Walk(m.Key); }, "btn--primary", foot);
+                var go = RowIcon.IconButton("Step here", RowKind.Enter, () => { CloseBarSheet(); Walk(m.Key); }, "btn--primary", foot);
                 go.name = "travel-bar-go";
-                Ui.TapTip(go, Term("Travel here", "Walk on to this spot of the road."), true);
+                Ui.TapTip(go, Term("Step here", "Step onto this stop of the road."), true);
             }
+            else if (!here && SpacesAway(road, region, key) is string far) Ui.TapTip(Line(far, sh, "dim"), Term("Walk on", "The road is walked one space at a time: use Walk on under the road."));
             var act = BarTap(m, reached);
             if (act != null && stage != null)
             {

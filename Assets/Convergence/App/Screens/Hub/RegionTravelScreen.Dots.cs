@@ -137,6 +137,53 @@ namespace Convergence.App
             }
         }
 
+        /// <summary>GG-T2972: whether <paramref name="to"/> is one legal step from where the party stands: the road is walked
+        /// one space at a time, never jumped.</summary>
+        private bool OneStep(RegionRoad road, ThemeDef region, string to) => WalkPath(road, region, to)?.Count == 1;
+
+        /// <summary>GG-T2972: the stop one space on (<paramref name="dir"/> +1) or back (-1) from the party that it may step to,
+        /// or null (the road's end, its start, or the way is shut: an unwon set piece, an unpassed battle).</summary>
+        private string NextStep(RegionRoad road, ThemeDef region, int dir)
+        {
+            var positions = road.Positions();
+            int f = road.PositionIndex(RegionRoad.State(S, region.Id).At);
+            if (f == -2) f = -1;
+            int t = f + dir;
+            if (t < 0 || t >= positions.Count) return null;
+            return OneStep(road, region, positions[t]) ? positions[t] : null;
+        }
+
+        /// <summary>GG-T2972: how far a stop is, in spaces, for a sheet that can't step there in one.</summary>
+        private string SpacesAway(RegionRoad road, ThemeDef region, string to)
+        {
+            int n = WalkPath(road, region, to)?.Count ?? 0;
+            return n > 1 ? $"{n} spaces away: walk on one space at a time to reach it." : null;
+        }
+
+        /// <summary>GG-T2972: the step controls under the road: Back a space on the left, Walk on (the primary) on the right.
+        /// Each moves the party exactly one space and arrives there in full (payout, encounter roll).</summary>
+        private void StepBar(RegionRoad road, ThemeDef region, VisualElement body)
+        {
+            var bar = Ui.El("row", body);
+            bar.name = "travel-steps";
+            bar.style.flexShrink = 0;
+            bar.style.alignItems = Align.Center;
+            bar.style.paddingLeft = bar.style.paddingRight = Space.S16;
+            bar.style.paddingBottom = Space.S8;
+            string back = NextStep(road, region, -1), on = NextStep(road, region, +1);
+            var prev = RowIcon.IconButton("Back a space", RowKind.Back, () => { if (back != null) Walk(back); }, null, bar);
+            prev.name = "travel-step-back";
+            Ui.SetEnabled(prev, back != null);
+            Ui.TapTip(prev, Term("Back a space", "Step the party one space back along the road. A space can still spring a fight."), true);
+            Ui.El("grow", bar);
+            var next = RowIcon.IconButton("Walk on", RowKind.Enter, () => { if (on != null) Walk(on); }, "btn--primary", bar);
+            next.name = "travel-step-on";
+            Ui.SetEnabled(next, on != null);
+            Ui.TapTip(next, Term("Walk on", on != null
+                ? "Step the party one space on along the road. Each space may hide a fight, a find or someone on the road."
+                : "The way on is shut for now: win the battle or set piece ahead, or this is the road's end."), true);
+        }
+
         private void CloseDotSheet()
         {
             var s = dotSheet;
@@ -178,12 +225,13 @@ namespace Convergence.App
                 Ui.Caption("Already taken.", sh, "dim");
 
             var foot = Ui.El("kit-footer", sh);
-            if (!here && WalkPath(road, region, d.Id) != null)
+            if (!here && OneStep(road, region, d.Id)) // GG-T2972: one space at a time
             {
-                var go = RowIcon.IconButton("Travel here", RowKind.Enter, () => { CloseDotSheet(); Walk(d.Id); }, "btn--primary", foot);
+                var go = RowIcon.IconButton("Step here", RowKind.Enter, () => { CloseDotSheet(); Walk(d.Id); }, "btn--primary", foot);
                 go.name = "travel-dot-go";
-                Ui.TapTip(go, Term("Travel here", "Walk to this spot, stop by stop. Each spot on the way pays out, and a fight may spring at any of them. Tap the screen to skip the walk."), true);
+                Ui.TapTip(go, Term("Step here", "Step onto this space. It pays out what it holds, and a fight may spring here."), true);
             }
+            else if (!here && SpacesAway(road, region, d.Id) is string far) Ui.Caption(far, sh, "dim").name = "travel-dot-far";
             if (revealed && d.Kind == RoadDotKind.Story && d.Entry != null)
             {
                 int index = region.Entries.IndexOf(d.Entry);
@@ -348,6 +396,8 @@ namespace Convergence.App
                 return;
             }
             if (!string.IsNullOrEmpty(note)) App.Toast(note);
+            else if (last != null && !last.Halt && RegionRoad.Build(C, S, rid).Dot(at) is RoadDot quiet && quiet.EncounterCapable)
+                App.Toast("The road is quiet here."); // GG-T2972: the space's encounter roll came up empty
             if (last?.Prologue != null) { App.Router.Replace(StoryBeats.PrologueStop(last.Prologue)); return; } // GG-T2886
             if (last?.Meeting != null) { App.Router.Replace(StoryBeats.Play(last.Meeting, () => new RegionTravelScreen(rid, at), rid)); return; }
             if (last != null && last.Story && RegionRoad.Build(C, S, rid).Dot(at) is RoadDot d)
