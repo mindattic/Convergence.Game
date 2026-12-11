@@ -117,6 +117,9 @@ namespace Convergence.Meta
             // when the party needs it.
             if (inn && s.Roster.Any(h => Inn.MissingHp(c, s, h) > 0)) Note(RestStep(c, s));
             Phase("inn");
+            // GG-T2688: camped at a settlement, use it as a player would: its quest givers, the restocks and its own vendors.
+            SettlementStep(c, s, Note);
+            Phase("settlement");
 
             // The Bounty Board is the player's own hunt (GG-T431): the routine never takes, hunts or claims a bounty.
             // GG-T301: open chests from the road, then read every Tome to a party hero with a free passive slot.
@@ -256,6 +259,42 @@ namespace Convergence.Meta
             }
             if (CampKits.Count(s) <= 0 || !NeedsCamp(c, s)) return Result.Fail("The party fights on");
             return region != null ? Checkpoints.MakeCamp(c, s, region.Id, standing) : CampKits.MakeCamp(s);
+        }
+
+        /// <summary>GG-T2688: the party heads back to a settlement once its true wounds (summed over the party) reach this.</summary>
+        public const int WoundsBeforeSettlement = 3;
+
+        /// <summary>GG-T2688: the party's true wounds have stacked past <see cref="WoundsBeforeSettlement"/>: only a settlement heals them.</summary>
+        public static bool NeedsSettlement(SaveData s) =>
+            s != null && s.Party.Select(s.Hero).Where(h => h != null).Sum(h => h.TrueWounds) >= WoundsBeforeSettlement;
+
+        /// <summary>GG-T2688: how many of each restocked material and settlement ware the bot keeps in the bag.</summary>
+        public const int SettlementStock = 3;
+
+        /// <summary>GG-T2688: camped at a settlement (<see cref="SettlementShop.Here"/>), the bot hands in every finished quest,
+        /// takes up each quest its givers offer (<see cref="SettlementDef.QuestGivers"/>), then tops up the restocked
+        /// materials (<see cref="Restock.Buy"/>) and the settlement vendors' consumables (<see cref="SettlementShop.Buy"/>) to
+        /// <see cref="SettlementStock"/> each, a line only while it costs a quarter of the purse or less. Anywhere else, nothing.</summary>
+        public static void SettlementStep(ContentDb c, SaveData s, System.Action<Result> note)
+        {
+            var region = TestLoop.TravelRegion(c, s);
+            var town = SettlementShop.Here(c, s, region);
+            if (town == null) return;
+            foreach (var q in c.QuestOrder.Where(q => Quests.State(c, s, q) == QuestState.Ready).ToList()) note(Quests.TurnIn(c, s, q.Id));
+            foreach (var qid in town.QuestGivers)
+                if (qid != null && Quests.Available(c, s, qid)) note(Quests.Start(c, s, qid));
+            foreach (var station in new[] { CraftStation.Forge, CraftStation.Alchemy, CraftStation.Enchant })
+                foreach (var item in Restock.Stock(c, s, station))
+                {
+                    int want = System.Math.Min(SettlementStock, Shop.MaxBuy(s, item)) - s.Count(item.Id);
+                    if (want > 0 && item.BaseCost * want * 4 <= s.Gold) note(Restock.Buy(c, s, station, new Dictionary<string, int> { [item.Id] = want }));
+                }
+            foreach (var vendor in SettlementShop.VendorsHere(c, s, region))
+                foreach (var item in SettlementShop.Stock(c, vendor).Where(i => i.Type == ItemType.Consumable))
+                {
+                    int want = System.Math.Min(SettlementStock, Shop.MaxBuy(s, item)) - s.Count(item.Id);
+                    if (want > 0 && item.BaseCost * want * 4 <= s.Gold) note(SettlementShop.Buy(c, s, vendor, new Dictionary<string, int> { [item.Id] = want }));
+                }
         }
 
         /// <summary>GG-T2619: some party hero is below <see cref="CampBelowFraction"/> of max HP (0 in the save is full).</summary>
