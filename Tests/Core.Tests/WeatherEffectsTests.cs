@@ -77,12 +77,9 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void Null_Weather_Hook_Is_One_And_Config_Speed_Follows_It()
+        public void Null_Weather_Hook_Is_One()
         {
             Assert.That(WeatherEffects.TravelMultiplier(null)(), Is.EqualTo(1.0));
-            var cfg = TravelConfig.Default().WithWeather(new WorldWeather(3, "lanternroad"));
-            Assert.That(cfg.WeatherMultiplier, Is.Not.Null);
-            Assert.That(cfg.SpeedAt(null), Is.EqualTo(cfg.PixelsPerMinute * cfg.WeatherMultiplier()).Within(1e-9));
         }
     }
 }

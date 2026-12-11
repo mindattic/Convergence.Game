@@ -346,11 +346,6 @@ namespace Convergence.Meta
             s.RegionReach[region.Id] = entry < 0 ? "" : EntryKey(region.Entries[entry]);
         }
 
-        /// <summary>Takes a roadsign for this save: <see cref="Convergence.Core.World.Roadsigns.Transfer"/> with the save's
-        /// cleared stages.</summary>
-        public static Convergence.Core.World.RoadsignTransfer TakeRoadsign(ContentDb c, SaveData s, RoadsignDef sign) =>
-            Convergence.Core.World.Roadsigns.Transfer(sign, c.World, s.ClearedStages.Contains);
-
         public static int RecommendedLevel(int campaignIndex) => campaignIndex + 1;
 
         /// <summary>The party's level: the average of its heroes' levels, rounded (min 1). Small and shared on

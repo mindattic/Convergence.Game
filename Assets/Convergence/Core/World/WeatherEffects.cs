@@ -50,12 +50,5 @@ namespace Convergence.Core.World
         /// <summary>A travel speed multiplier that reads the weather's current kind each call; null weather is clear, 1.</summary>
         public static Func<double> TravelMultiplier(WorldWeather weather) =>
             () => weather == null ? 1.0 : For(weather.Kind).TravelSpeedMultiplier;
-
-        /// <summary>Points the config's weather slot at this weather and returns the config.</summary>
-        public static TravelConfig WithWeather(this TravelConfig config, WorldWeather weather)
-        {
-            config.WeatherMultiplier = TravelMultiplier(weather);
-            return config;
-        }
     }
 }

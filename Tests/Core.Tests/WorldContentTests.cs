@@ -26,7 +26,7 @@ namespace Convergence.Tests
 
         private static RegionDef Region(string id = "t1") => new RegionDef
         {
-            Id = id, Art = "Maps/" + id, Width = 1000, Height = 800, Tiles = 256,
+            Id = id, Width = 1000, Height = 800,
             Nodes = { N("a", 100, 100), N("b", 300, 100, NodeKind.Stage), N("w", 200, 300, NodeKind.Waystone) },
             // GG-T2487: every region of two or more nodes has a route; it ends at "a", where the tests' signs stand.
             Route = { "w", "b", "a" },

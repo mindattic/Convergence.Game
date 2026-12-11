@@ -2,12 +2,8 @@
  "Regions": [
   {
    "Id": "greenvalley",
-   "Art": "WorldMap/greenvalley",
    "Width": 1600,
    "Height": 901,
-   "Tiles": 4,
-   "Cost": "WorldMap/greenvalley/cost",
-   "CostCell": 4,
    "Route": [
     "vault",
     "tithe-bridge",
@@ -2943,10 +2939,8 @@
   },
   {
    "Id": "lanternroad",
-   "Art": "WorldMap/mountains",
    "Width": 1600,
    "Height": 900,
-   "Tiles": 4,
    "Nodes": [
     {
      "Id": "pass-foot",

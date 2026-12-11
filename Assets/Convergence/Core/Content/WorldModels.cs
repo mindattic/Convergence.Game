@@ -27,19 +27,10 @@ namespace Convergence.Core.Content
     {
         /// <summary>A <see cref="ThemeDef.Id"/>.</summary>
         public string Id;
-        /// <summary>Resources path of the map art.</summary>
-        public string Art;
         /// <summary>The art's size in pixels.</summary>
         public int Width, Height;
-        /// <summary>Scroll tile size in pixels (the art is cut into Tiles x Tiles pieces).</summary>
-        public int Tiles;
         /// <summary>GG-T1725: where the region's name is lettered across the land, in art pixels; null is the art's centre.</summary>
         public WorldPoint NameAt;
-        /// <summary>GG-T2511: Resources path (no extension) of the region's travel cost grid, a TextAsset of
-        /// <c>TerrainGrid.ToBytes</c> written by <c>tools/world_map.py grid</c>; null is a region with no computed paths yet.</summary>
-        public string Cost;
-        /// <summary>The cost grid's cell in art pixels; the loaded grid must say the same (<c>TerrainGrid.FromBytes</c>).</summary>
-        public int CostCell;
         /// <summary>GG-T2487 (BIBLE 28.15.1): the caravan's route, its waypoints' node ids in order from the start (A) to the
         /// end (B). The caravan moves only along it, one waypoint at a time; a leg needs no authored road (it is crossed
         /// cross-country). Nodes not on it are wilderness places the heroes reach on their own.</summary>
@@ -163,11 +154,7 @@ namespace Convergence.Core.Content
                 string w = $"world region {r.Id}";
                 if (!regionIds.Add(r.Id)) p.Add($"{w}: duplicate id");
                 if (!db.Campaign.Themes.Exists(t => Is(t?.Id, r.Id))) p.Add($"{w}: not a campaign theme");
-                if (string.IsNullOrWhiteSpace(r.Art)) p.Add($"{w}: needs an Art path");
                 if (r.Width <= 0 || r.Height <= 0) p.Add($"{w}: Width and Height must be positive, has {r.Width}x{r.Height}");
-                if (r.Tiles <= 0) p.Add($"{w}: Tiles must be positive, has {r.Tiles}");
-                if (!string.IsNullOrWhiteSpace(r.Cost) && r.CostCell <= 0) p.Add($"{w}: names a Cost grid but its CostCell is {r.CostCell}");
-                if (string.IsNullOrWhiteSpace(r.Cost) && r.CostCell != 0) p.Add($"{w}: has a CostCell but no Cost grid");
                 ValidateNodes(db, r, w, p);
                 ValidateEdges(db, r, w, p);
                 ValidateRoadsigns(db, world, r, w, p);
