@@ -27,13 +27,6 @@ namespace Convergence.Meta
         /// <summary>Duplicate summons of this hero (§25.10.3, GG-T1421, <see cref="Gacha.Echo"/>), each worth
         /// <see cref="Gacha.EchoSp"/> SP, up to <see cref="Gacha.EchoCap"/>. An older save simply has none.</summary>
         public int Echoes;
-        /// <summary>Skill-tree nodes bought with points, as "treeId/nodeId" (§25.6.3, GG-T53, the retired talent trees);
-        /// the Inn's Respec clears it and refunds their cost. An older save simply has none.</summary>
-        public List<string> TreeNodes = new List<string>();
-        /// <summary>Skill points actually paid for each bought node, keyed like <see cref="TreeNodes"/> (premium included), so
-        /// Respec refunds what was paid even if the off-tree premium has since changed. A node bought before this was recorded
-        /// (an older save) has no entry and refunds its node's cost. Null-safe: may be missing.</summary>
-        public Dictionary<string, int> TreeNodeCosts;
         /// <summary>Skill hexagon nodes this hero owns, as "q,r" (GG-T1031, <see cref="SkillHexProgress"/>), bought with
         /// <see cref="SkillPoints"/>. An older save simply has none. Null-safe: may be missing.</summary>
         public List<string> HexNodes = new List<string>();
@@ -71,14 +64,6 @@ namespace Convergence.Meta
         /// <summary>Jewelry equipped in Necklace/Earring1/Earring2/Ring1/Ring2 — plain item ids, no durability
         /// (the same no-wear rule the old Relic slots had, GG-T89).</summary>
         public Dictionary<EquipmentSlot, string> Jewelry = new Dictionary<EquipmentSlot, string>();
-
-        // ── v2-and-earlier save shape, no longer read: no save is migrated (GG-T2942).
-        // Never read anywhere else — a v3+ save always has these empty/default. ──
-        public string ArmorId;
-        public int ArmorDurability;
-        public int ArmorRepairs;
-        public float ArmorMastery = 1f;
-        public List<string> Relics = new List<string> { null, null, null };
     }
 
     /// <summary>GG-T532: a hero's version, picked when they join (owner 2026-11-21: "when they finally join your party you

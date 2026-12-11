@@ -19,7 +19,7 @@ namespace Convergence.Meta
     /// and adds Masterwork chance.</item>
     /// </list>
     /// Nothing the player already has is taken away: an item they once bought stays on the shelf, a recipe they once
-    /// crafted or learned stays in the list, and an older save is grandfathered on load (<see cref="Grandfather"/>).
+    /// crafted or learned stays in the list.
     /// </summary>
     public static class VendorTiers
     {
@@ -168,30 +168,6 @@ namespace Convergence.Meta
             int crafts = (need + Crafting.CraftXp - 1) / Crafting.CraftXp;
             string what = k == StationKind.Blacksmith ? (crafts == 1 ? "forge" : "forges") + " or repairs" : crafts == 1 ? "brew" : "brews";
             return $"{StationProgress.LevelNames[lvl]} at {RankXp[lvl]} XP: {xp}/{RankXp[lvl]}, about {crafts} more {what}";
-        }
-
-        // ── Existing saves ────────────────────────────────────────────────────────────────────────────────────────
-
-        /// <summary>A save from before the tiers (v12 or older) keeps what it has: every vendor item it owns counts as bought
-        /// (it stays on the shelf), and every Forge or Alchemy recipe whose result it owns, carried or worn, counts as crafted
-        /// (it stays in the list). Tiers its progress and rank already reach need nothing: they are read live. Idempotent.</summary>
-        public static void Grandfather(ContentDb c, SaveData s)
-        {
-            if (c == null || s == null) return;
-            s.ShopBought ??= new HashSet<string>();
-            s.CraftedRecipes ??= new HashSet<string>();
-            var owned = new HashSet<string>(s.Inventory.Where(kv => kv.Value > 0).Select(kv => kv.Key), StringComparer.OrdinalIgnoreCase);
-            foreach (var h in s.Roster)
-            {
-                if (h == null) continue;
-                if (h.WeaponId != null) owned.Add(h.WeaponId);
-                if (h.Armor != null) foreach (var p in h.Armor.Values) if (p?.ItemId != null) owned.Add(p.ItemId);
-                if (h.Jewelry != null) foreach (var j in h.Jewelry.Values) if (j != null) owned.Add(j);
-            }
-            foreach (var id in owned)
-                if (c.TryItem(id) is ItemDef i && i.SoldByVendor && i.BaseCost > 0) s.ShopBought.Add(i.Id);
-            foreach (var r in c.Recipes.Values)
-                if (Gated(r) && owned.Contains(r.Result)) s.CraftedRecipes.Add(r.Id);
         }
 
         // ── Derivation (cached per content load) ──────────────────────────────────────────────────────────────────

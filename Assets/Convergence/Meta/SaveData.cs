@@ -162,13 +162,8 @@ namespace Convergence.Meta
         public int ChestsOpened;
         /// <summary>Themes whose campaign milestone reward has been paid (GG-T301, <see cref="ThemeDef.MilestoneReward"/>).</summary>
         public HashSet<string> Milestones = new HashSet<string>();
-        /// <summary>GG-T677: Mana Orbs owned while orbs were progression. Retired by GG-T1811: read only by the v28 save
-        /// migration, which pays each owned orb out once (<see cref="ManaOrbs.RetirePayout"/>).</summary>
-        public int OwnedOrbs;
         /// <summary>GG-T677: Halcyon-ruin stages whose find has been made (each holds one; <see cref="ManaOrbs.AfterVictory"/>).</summary>
         public HashSet<string> OrbFinds = new HashSet<string>();
-        /// <summary>GG-T677: Broken Mana Orbs that dropped while they could (they stopped dropping with GG-T1811).</summary>
-        public int BrokenOrbsDropped;
         /// <summary>GG-T677: orb rolls made so far: seeds each find/drop roll, so a save replays its rolls identically.</summary>
         public int OrbRolls;
         public bool TutorialDone;

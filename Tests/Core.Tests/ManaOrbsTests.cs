@@ -12,14 +12,6 @@ namespace Convergence.Tests
     public class ManaOrbsTests
     {
         [Test]
-        public void A_new_game_owns_no_orbs()
-        {
-            var c = Real;
-            var s = Progression.NewGame(c, "T");
-            Assert.That(s.OwnedOrbs, Is.EqualTo(0));
-        }
-
-        [Test]
         public void A_halcyon_find_pays_dust_and_one_wearable_piece_of_gear_a_tier_above_the_ruins_shelf()
         {
             var c = Real;

@@ -17,11 +17,8 @@ namespace Convergence.Meta
         public int Refresh;
         /// <summary>Stage battles fought since the last turnover.</summary>
         public int Battles;
-        /// <summary>The board has been used (a bounty taken, or an old kill contract held), so its Camp row never locks again.</summary>
+        /// <summary>The board has been used (a bounty taken), so its Camp row never locks again.</summary>
         public bool Used;
-        /// <summary>Retired pre-GG-T431 kill contract fields: read from old saves, then cleared by the migration.</summary>
-        public string ActiveId;
-        public int Progress;
     }
 
     public sealed class QuestSave

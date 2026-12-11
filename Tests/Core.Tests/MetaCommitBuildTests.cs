@@ -523,7 +523,7 @@ namespace Convergence.Tests
             var s = Progression.NewGame(c, "CRBargainRisky"); CampNpcs.JoinAll(s); // every Camp service open (GG-T119)
             s.BargainRotation = riskyRotation;
             s.Gold = 100000;
-            foreach (var h in s.Roster) { h.WeaponId = null; h.ArmorId = null; }
+            foreach (var h in s.Roster) h.WeaponId = null;
             CampRoutine.Run(c, s);
             Assert.That(s.Count(risky.Item.Id), Is.EqualTo(0));
         }
@@ -568,7 +568,6 @@ namespace Convergence.Tests
             Assert.That(bought, Is.GreaterThanOrEqualTo(1), "Start path plus what the points bought");
             Assert.That(h.SkillPoints, Is.LessThan(3 * board.Costs.Passive), "banked points should be spent");
             Assert.That(log.Count(m => m.Contains(CampRoutine.TalentMarker)), Is.GreaterThanOrEqualTo(bought));
-            Assert.That(h.TreeNodes.Count, Is.EqualTo(0), "nothing goes into the retired talent trees");
         }
 
         /// <summary>GG-T1047: the board spend is deterministic per seed: the same save and seed buy the same nodes.</summary>

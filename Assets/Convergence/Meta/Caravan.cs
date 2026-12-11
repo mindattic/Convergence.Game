@@ -168,20 +168,5 @@ namespace Convergence.Meta
             string now = Current(c, s, station);
             return next == null ? now : $"{now} — next: {next.Name}, {next.Cost:N0} G";
         }
-
-        /// <summary>Save v10 (GG-T432): a save from before facilities keeps roughly what its station skill had reached —
-        /// a Journeyman station gets the first facility level, a Master the second (the Alchemist's whole ladder) —
-        /// so a returning player's usual recipes don't vanish behind a paywall. Never lowers a level already bought.</summary>
-        public static void Grandfather(SaveData s)
-        {
-            if (s == null) return;
-            void Grant(string id, StationKind k)
-            {
-                int lv = StationProgress.Level(s, k) - 1;
-                if (lv > CaravanUpgrades.Level(s, id)) s.Caravan[id] = lv;
-            }
-            Grant(CaravanUpgradeDef.ForgeFacilityId, StationKind.Blacksmith);
-            Grant(CaravanUpgradeDef.AlchemyFacilityId, StationKind.Alchemist);
-        }
     }
 }

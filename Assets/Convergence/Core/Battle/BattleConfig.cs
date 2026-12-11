@@ -304,10 +304,6 @@ namespace Convergence.Core.Battle
         //    actions"; "you accumulate mana orbs by striking enemies, killing enemies, doing 'clutch' things") ─────────
         /// <summary>The most orbs a spell may cost: "just enough to show as orbs on the icon itself" (the slot's pips).</summary>
         public const int MaxSpellOrbCost = 4;
-        // ── Owned Mana Orbs: retired as progression (GG-T1811, owner answer on GG-T1805) ─────────
-        /// <summary>The orb every save owned from the start while orbs were progression; the GG-T1811 migration pays only for
-        /// owned orbs beyond it.</summary>
-        public const int StartOwnedOrbs = 1;
         /// <summary>Charge for a hero felling a real foe (not remains, eggs, corpses, snake segments or a revived foe).</summary>
         public const int KillCharge = 15;
         /// <summary>Charge per foe a hero's skill (not a spell, so mana never feeds itself) strikes for damage. Pincers keep

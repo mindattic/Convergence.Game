@@ -132,19 +132,6 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void An_old_saves_kill_contract_is_retired_and_the_board_stays_open()
-        {
-            var s = Progression.NewGame(Real, "Old");
-            s.Bounty.ActiveId = "bounty_slime_culling";
-            s.Bounty.Progress = 3;
-            var back = SaveSync.Sync(s);
-            Assert.That(back.Bounty.ActiveId, Is.Null);
-            Assert.That(back.Bounty.Progress, Is.Zero);
-            Assert.That(back.Bounty.Taken, Is.Empty);
-            Assert.That(CampUnlocks.BountiesOpen(back), Is.True);
-        }
-
-        [Test]
         public void The_camp_routine_never_works_the_board()
         {
             var s = Opened("Bot");
