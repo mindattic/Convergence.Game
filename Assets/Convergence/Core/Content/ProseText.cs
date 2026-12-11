@@ -487,7 +487,7 @@ namespace Convergence.Core.Content
                     Source = te == null ? null : te.Source ?? "prose", Hash = te?.Hash, Missing = te == null,
                 };
                 // A seed is world.json's own words copied for Prose, so only a published text replaces them (world.json
-                // stays the draft tools/world_map.py writes; a stale seed never shadows a later edit there).
+                // stays the draft; a stale seed never shadows a later edit there).
                 if (te == null || te.Source == Seed) continue;
                 node.Name = Str(te.Payload, "name") ?? node.Name;
                 node.Lore = Str(te.Payload, "short") ?? node.Lore;

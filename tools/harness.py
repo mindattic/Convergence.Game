@@ -6,7 +6,7 @@ Self-play harness: launches the development player with the automation endpoint 
     python tools/harness.py aspects          # GG-T169/T706: title/hub/battle; 9:23..9:16 fill, 10:16/2:3/3:4, 9:25 and 1:1 framed
     python tools/harness.py aspects devices  # GG-T724/T2026: the same per in-target screen shape (tools/devices.json) plus the framed fold inners
     python tools/harness.py aspects DEVICE   # GG-T2026: a device or shape id, shapes or all (tools/devices.py)
-    python tools/harness.py perf [RUN] [--device DEVICE]  # GG-T2101: one battle, one camp scroll and (GG-T2104) a world-map visit at a device shape, checked against BIBLE §30; writes docs/perf/records/<date>-<device>.json
+    python tools/harness.py perf [RUN] [--device DEVICE]  # GG-T2101: one battle and (GG-T2952) a region-list visit at a device shape, checked against BIBLE §30; writes docs/perf/records/<date>-<device>.json
     python tools/harness.py safeareas [RUN] [--nocapture] [--device DEVICE] [key=value ...]  # GG-T483: fake notch + gesture bar at 9:23 and 3:4 (--device: each device's own shape and safe area); title/camp/merchant/results/battle
     python tools/harness.py refold [RUN] [--device DEVICE]  # GG-T2028: one player at a Fold cover, hub, resize to the Fold main and back; each shape must re-lay out live
     python tools/harness.py a11y [RUN] [--nocapture] [key=value ...]  # GG-T495: settings/camp/merchant/results/battle, e.g. textsize=130
@@ -878,7 +878,7 @@ def refold(run="refold", device="galaxyzfold6cover", height=1200):
     return not failures
 
 
-TAPTIP_SCREENS = ("hub", "region", "worldmap", "party", "status", "equip", "items", "shop", "smith", "alchemy",
+TAPTIP_SCREENS = ("hub", "region", "party", "status", "equip", "items", "shop", "smith", "alchemy",
                   "manasmith", "enchant", "caravan", "bounties", "quests", "bestiary", "results")
 
 

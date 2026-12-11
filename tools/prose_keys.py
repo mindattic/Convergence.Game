@@ -56,8 +56,7 @@
     description   place:<regionId>/<nodeId>        description-place-<regionId>-<nodeId>  world.json Regions[].Nodes[] (GG-T2137: the
                                                                                         map's location card, payload "name" + "short";
                                                                                         OPTIONAL, the card falls back to the node's
-                                                                                        own Name and Lore, which tools/world_map.py
-                                                                                        drafts)
+                                                                                        own Name and Lore)
 
 Stays in the game (UI and mechanics, not story): names (class, item, ability, theme, stage, quest-board labels;
 Prose holds them as entity names, the game owns the id), ability Description and Trigger.Callout (mechanical floats),
@@ -119,7 +118,7 @@ def is_optional(key: str) -> bool:
 
 
 def node_place_key(region_id: str, node_id: str) -> str:
-    """GG-T2137: a world map node's location-card text key, 'place:<regionId>/<nodeId>' (ProseText.NodePlaceKey)."""
+    """GG-T2137: a world.json node's location-card text key, 'place:<regionId>/<nodeId>' (ProseText.NodePlaceKey)."""
     return f"place:{region_id}/{node_id}"
 
 
