@@ -116,27 +116,8 @@ namespace Convergence.App
             });
         }
 
-        /// <summary>GG-T2379: the woken-stone lesson's id (its save flag is "lesson:hub-stone") and the fight whose win wakes it.</summary>
-        public const string StoneLesson = "hub-stone", WardFight = "prologue-ward";
-
-        /// <summary>GG-T2379: Camp's first visit once the onboarding is done, after the ward win has woken the prologue waystone.</summary>
-        public static bool StonePlan(SaveData s) =>
-            s != null && Onboarding.IsDone(s) && s.ClearedDrills != null && s.ClearedDrills.Contains(WardFight)
-            && WorldSaveAdapter.WokenCount(s.World) > 0;
-
         private static void Next(SaveData s)
         {
-            if (Coach.Pending(s, StoneLesson) && StonePlan(s))
-            {
-                Coach.Run(new CoachLesson
-                {
-                    Id = StoneLesson, Kicker = "Camp", Title = "The stone wakes",
-                    Text = "The ward is broken and the waystone wakes. Inside its circle the caravan is safe from danger. " +
-                           "Every stone you wake eases the Somnolith, and it shrinks a little in the sky.",
-                    Image = "Tutorial/" + StoneLesson,
-                });
-                return;
-            }
             foreach (var st in Stations)
             {
                 if (!st.Open(s) || CampTips.Pending(s, st.Id) == null || !Coach.Pending(s, "hub-" + st.Id)) continue;

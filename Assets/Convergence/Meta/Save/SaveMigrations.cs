@@ -342,8 +342,6 @@ namespace Convergence.Meta
             }
             s.Onboarding ??= new OnboardingSave { Step = OnboardingStep.Done };
             if (s.Version < 26) s.Version = 26;
-            s.World ??= new WorldSave();
-            s.World.FillNulls();
             s.HuntCounts ??= new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
             // GG-T1790: travel. Before it the caravan was only ever away on an expedition (drained below), so an older save
             // (a v26 one may hold the old Camped=false default) is at camp.
@@ -563,7 +561,6 @@ namespace Convergence.Meta
                         s.RegionCheckpoint.Remove(kv.Key);
                         if (!s.RegionCheckpoint.ContainsKey(kv.Value)) s.RegionCheckpoint[kv.Value] = at;
                     }
-            if (s.World != null && To(s.World.RegionId) is string wr) s.World.RegionId = wr;
             if (c == null) return;
             // The furthest clear under the new order, from the set of cleared ids (the old index ordered the old 15 themes).
             var stages = c.CampaignStages();

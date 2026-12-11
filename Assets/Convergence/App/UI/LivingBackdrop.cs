@@ -113,9 +113,8 @@ namespace Convergence.App
             this.bg = bg; this.layer = layer; this.def = def; this.still = still;
             bg.AddToClassList(RootClass);
             region = def.RegionFor(theme);
-            // GG-T2379 (BIBLE 28.8): every woken waystone eases the Somnolith a step smaller.
-            var save = GameApp.I != null ? GameApp.I.Save : null;
-            somSize = Core.World.WaystoneDust.SomnolithSize(region.Size, save != null ? Meta.WorldSaveAdapter.WokenCount(save.World) : 0);
+            // GG-T2949: no save keeps woken waystones any more, so the Somnolith stands at its full size.
+            somSize = Core.World.WaystoneDust.SomnolithSize(region.Size, 0);
             aspect = (float)fgTex.width / fgTex.height;
             start = Time.realtimeSinceStartup;
             bg.style.backgroundImage = StyleKeyword.None;

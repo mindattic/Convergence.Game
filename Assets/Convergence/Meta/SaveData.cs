@@ -239,9 +239,6 @@ namespace Convergence.Meta
         public long WellRestedUntil;
         /// <summary>Hunts taken per region, keyed by region id (<see cref="LibraryBattles"/>).</summary>
         public Dictionary<string, int> HuntCounts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-        /// <summary>GG-T1778: the old overworld (<see cref="WorldSave"/>). GG-T2943: only the world map's readers are left;
-        /// it goes once they move off it.</summary>
-        public WorldSave World = new WorldSave();
         /// <summary>At camp, off the road (<see cref="TravelRules.OnTheRoad"/>). GG-T1790: a new game starts at camp.</summary>
         public bool Camped = true;
         /// <summary>GG-T1785, GG-T1927: the party mana pool's points after the last battle won on the road (§3.1.0); they start

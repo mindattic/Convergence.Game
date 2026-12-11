@@ -51,14 +51,6 @@ namespace Convergence.Meta
             }
         }
 
-        /// <summary>The paths for this save: its region progress's woken waystones and its cleared stages open roads.</summary>
-        public static RoutePaths For(RegionDef region, TerrainGrid grid, SaveData save)
-        {
-            RegionSave progress = null;
-            save?.World?.Regions?.TryGetValue(region.Id, out progress);
-            return new RoutePaths(region, grid, WorldGraph.Unlocked(progress?.Woken, save?.ClearedStages));
-        }
-
         /// <summary>The leg between two nodes; null when a node is unknown. Cached.</summary>
         public LegPath Leg(string from, string to)
         {

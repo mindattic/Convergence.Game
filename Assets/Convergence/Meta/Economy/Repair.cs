@@ -129,16 +129,9 @@ namespace Convergence.Meta
 
         public const string NotHereMessage = "Repair only while camped or at a settlement";
 
-        /// <summary>GG-T2352: gear is mended only while camped, or standing at a Settlement or Camp map node; a save not yet
-        /// on the overworld counts as camped.</summary>
-        public static bool CanRepairHere(ContentDb c, SaveData s)
-        {
-            var w = s?.World;
-            if (w == null || s.Camped) return true;
-            if (w.Route != null && w.Route.Count > 0) return false;
-            var kind = c?.Node(w.RegionId, w.NodeId)?.Kind;
-            return kind == NodeKind.Settlement || kind == NodeKind.Camp;
-        }
+        /// <summary>GG-T2352: gear is mended only while camped (GG-T2949: no save stands at a map node any more); no save
+        /// counts as camped.</summary>
+        public static bool CanRepairHere(ContentDb c, SaveData s) => s == null || s.Camped;
 
         public static Result RepairWeapon(ContentDb c, SaveData s, HeroSave h)
         {

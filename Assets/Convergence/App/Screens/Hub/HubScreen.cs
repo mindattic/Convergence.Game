@@ -148,7 +148,7 @@ namespace Convergence.App
             }
             if (inn != null && !inn.Open && !string.IsNullOrEmpty(inn.Hint)) Ui.Note(inn.Hint, banner).name = "locked-inn";
             // GG-T2771: while Well Rested the banner says so; a tap opens the glossary:well-rested card.
-            bool wellRested = s.World != null && CampRestService.WellRestedMana(s) > 0;
+            bool wellRested = CampRestService.WellRestedMana(s) > 0;
             if (wellRested)
             {
                 var rested = Ui.Note("Well Rested until nightfall", banner);
@@ -162,7 +162,7 @@ namespace Convergence.App
                 TermTip(innTip, "well-rested");
             }
             // GG-T2618 (§34.3.1): camped, the visit ends with Break camp: the caravan takes the road and the region list opens.
-            if (!road && s.World != null && RegionScreen.NextRegion(c, s) != null)
+            if (!road && RegionScreen.NextRegion(c, s) != null)
             {
                 var brk = RowIcon.IconButton("Break camp", RowKind.Place, BreakCamp, "btn--small", modeRow, true, Art.UiIcon("hub-stage-select"));
                 brk.name = "camp-break";

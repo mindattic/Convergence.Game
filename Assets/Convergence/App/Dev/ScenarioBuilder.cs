@@ -255,7 +255,6 @@ namespace Convergence.App.Dev
                 s.Onboarding.Step = step; // GG-T2078: mid-prologue, so Camp's objective line shows that step's
                 s.Onboarding.Drill = 0;
             }
-            PlaceCaravan(c, s, def.At);
             SetQuests(c, s, def.Quests);
             SetRequests(c, s, def.Requests);
             // GG-T2415: the seeded progress is the save's past, not a discovery: its Codex entries are unlocked and read, so
@@ -343,29 +342,6 @@ namespace Convergence.App.Dev
 
         /// <summary>"auto": once the Caravan is open, each upgrade at the share of its levels that the share of the campaign
         /// cleared would have paid for; "max" every level; a number that level each; "none" nothing.</summary>
-        /// <summary>GG-T2593: <see cref="ScenarioDef.At"/>, the caravan camped at a node ("region:node", or a node of the
-        /// caravan's region) with the party; on a route it goes through <see cref="WorldSaveAdapter.PlaceOnRoute"/>, so the
-        /// waypoints before it are visited.</summary>
-        private static void PlaceCaravan(ContentDb c, SaveData s, string at)
-        {
-            if (string.IsNullOrWhiteSpace(at)) return;
-            var t = at.Trim();
-            int colon = t.IndexOf(':');
-            string regionId = colon < 0 ? s.World.RegionId : t.Substring(0, colon).Trim();
-            string nodeId = colon < 0 ? t : t.Substring(colon + 1).Trim();
-            var region = c.Region(regionId) ?? throw new ArgumentException($"at: unknown region '{regionId}'");
-            var node = region.TryNode(nodeId) ?? throw new ArgumentException($"at: no node '{nodeId}' in region '{region.Id}'");
-            var w = s.World;
-            w.RegionId = region.Id;
-            w.NodeId = node.Id;
-            w.Route = new List<string>();
-            w.Distance = 0;
-            w.PartyAway = false;
-            w.PartyNodeId = node.Id;
-            w.PartyX = w.PartyY = 0;
-            if (region.IsWaypoint(node.Id)) WorldSaveAdapter.PlaceOnRoute(s, c);
-        }
-
         /// <summary>GG-T2758 (shots only): <see cref="ScenarioDef.Requests"/> into the in-memory ContentDb (replacing one with the
         /// same id) and the save: "met" meets the hero, "held" (the default) also puts one of the item in the bag, "joined"
         /// marks it done; "notmet" leaves the save alone.</summary>

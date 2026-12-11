@@ -54,9 +54,6 @@ namespace Convergence.App.Dev
         /// waiting to be handed in), "done" (handed in) or a number (progress so far), written to
         /// <see cref="Convergence.Meta.SaveData.Quests"/> so the world map shows their target and turn-in markers.</summary>
         public Dictionary<string, JToken> Quests;
-        /// <summary>GG-T2593: where the caravan stands, "&lt;region&gt;:&lt;node&gt;" or a node of the caravan's region: camped
-        /// there with the party, the waypoints before it visited, so a ready quest can be handed in at its giver's node.</summary>
-        public string At;
         /// <summary>GG-T2758 (shots only, never shipped content): requests (<see cref="Convergence.Core.Content.RequestDef"/>)
         /// put into the in-memory ContentDb for this scenario (requests.json ships []), each standing where
         /// <see cref="ScenarioRequest.State"/> says, so the region badges, the battle callout and the results hand-over show.</summary>

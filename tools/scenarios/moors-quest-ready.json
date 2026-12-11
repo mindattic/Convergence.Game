@@ -1,7 +1,6 @@
 {
   "target": "screen:worldmap:greenvalley:tithe",
   "progress": 2,
-  "at": "greenvalley:tithe",
   "quests": {
     "q_moor_slimes": "ready",
     "q_wells_wolves": "taken"
