@@ -25,7 +25,8 @@ namespace Convergence.Meta
         [JsonProperty("id")] public string Id;
         [JsonProperty("kind"), JsonConverter(typeof(StringEnumConverter))] public CosmeticKind Kind;
         [JsonProperty("name")] public string Name;
-        /// <summary>How it is got: <see cref="Cosmetics.Pass"/>, <see cref="Cosmetics.Shards"/> and/or <see cref="Cosmetics.Offer"/>.</summary>
+        /// <summary>How it is got: <see cref="Cosmetics.Pass"/>, <see cref="Cosmetics.Shards"/>, <see cref="Cosmetics.Offer"/>
+        /// and/or <see cref="Cosmetics.Pioneer"/>.</summary>
         [JsonProperty("sources")] public string[] Sources = Array.Empty<string>();
         /// <summary>The Shard price when <see cref="Cosmetics.Shards"/> is a source.</summary>
         [JsonProperty("shards", NullValueHandling = NullValueHandling.Ignore)] public int? ShardPrice;
@@ -48,8 +49,9 @@ namespace Convergence.Meta
     /// <summary>The cosmetic catalogue's parsing, validation, ownership and equipping rules (GG-T1456). Pure.</summary>
     public static class Cosmetics
     {
-        public const string Pass = "pass", Shards = "shards", Offer = "offer";
-        public static readonly string[] SourceNames = { Pass, Shards, Offer };
+        /// <summary>GG-T2936: <see cref="Pioneer"/> is granted once by <see cref="PioneerPack.Claim"/>, never sold.</summary>
+        public const string Pass = "pass", Shards = "shards", Offer = "offer", Pioneer = "pioneer";
+        public static readonly string[] SourceNames = { Pass, Shards, Offer, Pioneer };
         public const int MaxNameLength = 24;
 
         private sealed class CosmeticsFile
@@ -91,7 +93,7 @@ namespace Convergence.Meta
             if (string.IsNullOrWhiteSpace(c.Name)) p.Add("missing name");
             else if (c.Name.Length > MaxNameLength) p.Add($"name longer than {MaxNameLength}");
             if (!Enum.IsDefined(typeof(CosmeticKind), c.Kind)) p.Add($"unknown kind {c.Kind}");
-            if (c.Sources == null || c.Sources.Length == 0) p.Add("needs a source (pass, shards or offer)");
+            if (c.Sources == null || c.Sources.Length == 0) p.Add("needs a source (pass, shards, offer or pioneer)");
             else foreach (var s in c.Sources) if (!SourceNames.Contains(s)) p.Add($"source '{s}' is not one of {string.Join("/", SourceNames)}");
             if (c.Has(Shards) != (c.ShardPrice != null)) p.Add("a shards source and a shards price go together");
             if (c.ShardPrice <= 0) p.Add($"shards price {c.ShardPrice} must be positive");

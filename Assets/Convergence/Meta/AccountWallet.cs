@@ -60,6 +60,13 @@ namespace Convergence.Meta
         /// (<see cref="SpendLimits.DefaultCents"/>), <see cref="SpendLimits.NoLimit"/> is none.</summary>
         public int? MonthlyLimitCents;
 
+        /// <summary>GG-T2936: when this login first finished the demo storyline (one whose CarryOver lists
+        /// <see cref="PioneerPack.CarryOverFlag"/>), or null. Kept here, not in a save: demo chapters run on preset saves.</summary>
+        public DateTime? DemoCompletedUtc;
+
+        /// <summary>GG-T2936: whether the Pioneer Pack (<see cref="PioneerPack.Claim"/>) has been granted to this login.</summary>
+        public bool PioneerClaimed;
+
         /// <summary>Fills in anything an older or hand-edited file left out.</summary>
         public AccountWallet Normalize()
         {

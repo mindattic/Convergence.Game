@@ -1,5 +1,5 @@
 {
-  "comment": "GG-T1456: cosmetics, procedural only (no image files). Read and validated by Meta/Cosmetics.cs. kind: Frame (colors 1-3, optional glow), Theme (a themes.json-shaped theme), Backdrop (gradient, optional procedural texture). sources: pass (needs passTier), shards (needs shards price), offer (must be sold by a StoreCatalog product).",
+  "comment": "GG-T1456: cosmetics, procedural only (no image files). Read and validated by Meta/Cosmetics.cs. kind: Frame (colors 1-3, optional glow), Theme (a themes.json-shaped theme), Backdrop (gradient, optional procedural texture). sources: pass (needs passTier), shards (needs shards price), offer (must be sold by a StoreCatalog product), pioneer (GG-T2936: granted once by Meta/PioneerPack.cs to a login that finished the demo and owns the full game).",
   "cosmetics": [
     { "id": "frame_starter", "kind": "Frame", "name": "Pathfinder", "sources": ["offer"], "colors": ["#E8C872", "#9A7A2E"] },
     { "id": "frame_ember", "kind": "Frame", "name": "Ember", "sources": ["offer"], "colors": ["#FFB36B", "#E0562A", "#7A1E0E"], "glow": "#FF7A33" },
@@ -7,6 +7,7 @@
     { "id": "frame_verdant", "kind": "Frame", "name": "Verdant", "sources": ["offer"], "colors": ["#C8F08A", "#5AA83A", "#1F4A1A"] },
     { "id": "frame_silver", "kind": "Frame", "name": "Silverleaf", "sources": ["shards"], "shards": 200, "colors": ["#F2F4F8", "#8C93A3"] },
     { "id": "frame_gilt", "kind": "Frame", "name": "Gilt", "sources": ["pass"], "passTier": 10, "colors": ["#FFF0B0", "#D4A21E", "#6E4A08"], "glow": "#FFD24A" },
+    { "id": "frame_pioneer", "kind": "Frame", "name": "Pioneer", "sources": ["pioneer"], "colors": ["#F4E3C1", "#B07A3A", "#4A2E14"], "glow": "#E8B064" },
     {
       "id": "theme_aurora", "kind": "Theme", "name": "Northern Lights", "sources": ["offer"],
       "theme": {
