@@ -10,7 +10,7 @@ using UnityEngine.UIElements;
 
 namespace Convergence.App
 {
-    public sealed class HubScreen : GameScreen
+    public sealed partial class HubScreen : GameScreen
     {
         public override string Id => "hub";
         /// <summary>GG-T456: the Camp's peaceful track, redrawn after each trip to the field.</summary>
@@ -179,6 +179,7 @@ namespace Convergence.App
             }
 
             if (!road) CastWindow(page, dests); // GG-T2684: camped, the caravan is home and its vendors are its cast
+            if (!road) SettlementWindow(page, c, s); // GG-T2679: camped at a settlement, its people and offers (HubScreen.Settlement.cs)
 
             // Season pass row (GG-T1463): once the Shop is open and a season runs, its tier and the rewards ready to claim.
             var season = SeasonPass.Current(c, DateTime.UtcNow);
@@ -558,10 +559,11 @@ namespace Convergence.App
         /// opens over a fresh hub.</summary>
         private void BreakCamp()
         {
+            var (rid, nextKey) = NextStopAfter(App.Content, App.Save); // GG-T2679: leaving a settlement, the road opens on the stop after it
             TravelRules.SetOut(App.Save);
             App.Persist();
             App.Audio.Sfx("ui.select");
-            if (App.Router.Home()) App.Router.Push(Ui.CampaignPage(App.Content, App.Save));
+            if (App.Router.Home()) App.Router.Push(rid != null ? new RegionTravelScreen(rid, nextKey) : Ui.CampaignPage(App.Content, App.Save));
         }
 
         /// <summary>GG-T1335: Back at the hub root asks before it saves and goes to the Title; a second Back answers Cancel.</summary>

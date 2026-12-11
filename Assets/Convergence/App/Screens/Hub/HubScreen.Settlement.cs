@@ -1,0 +1,98 @@
+using System;
+using System.Linq;
+using Convergence.Core.Content;
+using Convergence.Meta;
+using UnityEngine.UIElements;
+
+namespace Convergence.App
+{
+    /// <summary>GG-T2679 (§34.5): the camped hub grown for a settlement. Camped at a Settlement entry
+    /// (<see cref="SettlementHere"/>) the hub keeps the caravan's cast and adds this section: the settlement's NPCs to talk
+    /// to (<see cref="SettlementDef.Npcs"/>) and its quest givers' offers (<see cref="DialogueRunner.QuestOffer"/>). The
+    /// services host (<c>settlement-services</c>) is where the Inn and the settlement's own vendors go (later tasks).
+    /// Break camp here returns to the road on the stop after the settlement (<see cref="NextStopAfter"/>).</summary>
+    public sealed partial class HubScreen
+    {
+        /// <summary>The settlement section, when the party is camped at one with a settlements.json record.</summary>
+        private static void SettlementWindow(VisualElement page, ContentDb c, SaveData s)
+        {
+            var entry = SettlementHere(c, s);
+            if (entry == null || entry.Id == null || !c.Settlements.TryGetValue(entry.Id, out var town) || town == null) return;
+            var w = Ui.Window(null, page);
+            w.name = "camp-settlement";
+            w.style.flexShrink = 0;
+            string name = SettlementName(entry, town);
+            var head = Ui.Section(name, w);
+            Ui.TapTip(head, new GlossaryEntry { Id = "settlement:" + town.Id, Term = name,
+                Text = "A settlement on the road: the party rests here, and its people have things to say and work to offer." }, acts: false);
+
+            int rows = 0;
+            foreach (var id in town.Npcs)
+            {
+                if (id == null || !c.Dialogues.TryGetValue(id, out var d) || d?.Trigger == null) continue;
+                string partner = d.Trigger.Id;
+                bool npc = partner != null && partner.StartsWith(ContentLoader.NpcFlagPrefix);
+                string who = npc ? DialogueRunner.Npc(partner.Substring(ContentLoader.NpcFlagPrefix.Length)) : c.TryClass(partner)?.Name ?? d.Title ?? partner;
+                bool open = !(d.Once && s.SeenDialogues.Contains(d.Id)) && DialogueRunner.All(c, s, d.Conditions);
+                string value = !open ? "Nothing new" : s.SeenDialogues.Contains(d.Id) ? d.Title ?? "Talk" : "New!";
+                var row = Ui.MenuRow(who, value, open ? (Action)(() => App.Router.Push(new DialogueScreen(d, npc ? null : partner, null))) : null, w, null, open);
+                row.name = "settlement-talk-" + id;
+                row.AddToClassList("menu-row--compact");
+                Ui.TapTip(row.KindIcon(RowKind.Talk), new GlossaryEntry { Id = "settlement-talk", Term = "Talk", Text = $"Talk with {who}." }, acts: false);
+                rows++;
+            }
+            foreach (var qid in town.QuestGivers)
+            {
+                var q = qid == null ? null : c.TryQuest(qid);
+                if (q == null || Quests.State(c, s, q) != QuestState.Available) continue;
+                var offer = QuestOfferIn(c, s, q);
+                if (offer == null) continue;
+                var row = Ui.MenuRow(q.Name ?? q.Id, "Offer", () => App.Router.Push(new DialogueScreen(offer, (string)null, (GameScreen)null)), w);
+                row.name = "settlement-quest-" + q.Id;
+                row.AddToClassList("menu-row--compact");
+                Ui.TapTip(row.KindIcon(RowKind.Quest), new GlossaryEntry { Id = "settlement-quest", Term = "Quest offer",
+                    Text = "Someone here has work for the party. Talk to them to hear the offer." }, acts: false);
+                rows++;
+            }
+            if (rows == 0) Ui.Note("No one here has anything to say right now.", w).name = "settlement-quiet";
+
+            // The Inn and the settlement's own vendors fill this (later tasks).
+            var services = Ui.El("col", w);
+            services.name = "settlement-services";
+        }
+
+        /// <summary>The conversation offering quest <paramref name="q"/>: its giver's offer as a caravan NPC ("npc:&lt;id&gt;"),
+        /// else as a partner named by the giver's last word.</summary>
+        private static DialogueDef QuestOfferIn(ContentDb c, SaveData s, QuestDef q)
+        {
+            var words = (q.Giver ?? "").ToLowerInvariant().Split(' ');
+            string id = words[words.Length - 1];
+            if (string.IsNullOrEmpty(id)) return null;
+            return DialogueRunner.QuestOffer(c, s, ContentLoader.NpcFlagPrefix + id, q.Id) ?? DialogueRunner.QuestOffer(c, s, id, q.Id);
+        }
+
+        /// <summary>The settlement's shown name: the entry's own Name, else its record's, else its id made readable.</summary>
+        internal static string SettlementName(EntryDef entry, SettlementDef town)
+        {
+            if (!string.IsNullOrEmpty(entry?.Name)) return entry.Name;
+            string id = town?.Id ?? entry?.Id ?? "";
+            if (id.Length == 0) return "Settlement";
+            var t = id.Replace('-', ' ').Replace('_', ' ');
+            return char.ToUpperInvariant(t[0]) + t.Substring(1);
+        }
+
+        /// <summary>The road position past the settlement the party is camped at, for Break camp to open the road on;
+        /// null when not at one (or it is the road's last stop: the road opens on the party's spot).</summary>
+        private static (string Region, string Key) NextStopAfter(ContentDb c, SaveData s)
+        {
+            var region = RegionScreen.NextRegion(c, s);
+            var entry = region != null ? Checkpoints.SettlementHere(c, s, region) : null;
+            if (entry == null) return (null, null);
+            var road = RegionRoad.Build(c, s, region.Id);
+            var positions = road?.Positions();
+            int at = road?.PositionIndex(Progression.EntryKey(entry)) ?? -2;
+            string next = positions != null && at >= 0 && at + 1 < positions.Count ? positions[at + 1] : null;
+            return (region.Id, next);
+        }
+    }
+}
