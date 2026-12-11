@@ -73,6 +73,9 @@ namespace Convergence.Core.Content
         public StoryEndAction Action;
         /// <summary>The crawl key of the last card (optional).</summary>
         public string Card;
+        /// <summary>GG-T2927: <see cref="StoryEndAction.BuyPage"/> only: the crawl key of the buy page's own words (optional;
+        /// payload paragraphs: the waking line, then the Pioneer Pack line).</summary>
+        public string Page;
         /// <summary><see cref="StoryEndAction.Next"/>: the storyline that follows.</summary>
         public string Next;
     }
@@ -91,13 +94,14 @@ namespace Convergence.Core.Content
         public ChapterDef TryChapter(string id) =>
             id == null ? null : Chapters.Find(c => c != null && string.Equals(c.Id, id, StringComparison.OrdinalIgnoreCase));
 
-        /// <summary>Every crawl key the storyline names (opening, chapter cards, last card), nulls skipped.</summary>
+        /// <summary>Every crawl key the storyline names (opening, chapter cards, last card, buy page), nulls skipped.</summary>
         public IEnumerable<string> CrawlKeys()
         {
             if (!string.IsNullOrWhiteSpace(Open)) yield return Open;
             foreach (var c in Chapters)
                 if (!string.IsNullOrWhiteSpace(c?.Card)) yield return c.Card;
             if (!string.IsNullOrWhiteSpace(End?.Card)) yield return End.Card;
+            if (!string.IsNullOrWhiteSpace(End?.Page)) yield return End.Page; // GG-T2927: the buy page's words
         }
     }
 
@@ -223,6 +227,7 @@ namespace Convergence.Core.Content
                     if (string.IsNullOrWhiteSpace(end.Next) || !db.Storylines.ContainsKey(end.Next)) problems.Add($"{at}: End.Next '{end.Next}' is not a storyline");
                 }
                 else if (end.Next != null) problems.Add($"{at}: End.Next is set but End.Action is {end.Action}");
+                if (end.Page != null && end.Action != StoryEndAction.BuyPage) problems.Add($"{at}: End.Page is set but End.Action is {end.Action}"); // GG-T2927
                 foreach (var f in s.CarryOver ?? new List<string>())
                     if (string.IsNullOrWhiteSpace(f)) problems.Add($"{at}: an empty CarryOver flag");
             }

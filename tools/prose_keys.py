@@ -302,7 +302,8 @@ def game_keys(content: dict) -> dict:
     for s in content.get("storylines") or []:  # GG-T2929: a storyline's own crawls (ProseText.Keys)
         if not isinstance(s, dict):
             continue
-        cards = [s.get("Open"), (s.get("End") or {}).get("Card")] + [c.get("Card") for c in s.get("Chapters") or [] if isinstance(c, dict)]
+        end = s.get("End") or {}
+        cards = [s.get("Open"), end.get("Card"), end.get("Page")] + [c.get("Card") for c in s.get("Chapters") or [] if isinstance(c, dict)]  # GG-T2927: Page, the buy page's words
         for key in cards:
             if key and key.startswith("crawl:story/"):
                 keys[key] = "crawl"

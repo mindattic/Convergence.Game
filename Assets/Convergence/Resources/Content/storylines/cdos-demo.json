@@ -246,7 +246,8 @@
   ],
   "End": {
     "Action": "BuyPage",
-    "Card": "crawl:story/cdos-demo/last-card"
+    "Card": "crawl:story/cdos-demo/last-card",
+    "Page": "crawl:story/cdos-demo/buy"
   },
   "CarryOver": []
 }

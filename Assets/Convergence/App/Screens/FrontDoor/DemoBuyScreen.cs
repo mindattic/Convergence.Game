@@ -24,12 +24,14 @@ namespace Convergence.App
         /// <summary>Launches a chapter (the demo runner, GG-T2916). Null: nothing can launch one yet.</summary>
         public static Action<Chapter> Play;
 
-        /// <summary>The Prose key of the buy page's words (GG-T2914 authors it; payload paragraphs: the waking line, then the
-        /// Pioneer Pack line). <see cref="Line"/> returns null until the conduit carries it, and the page leaves the line out.</summary>
-        public const string BuyKey = "crawl:demo/buy";
+        /// <summary>GG-T2927: the Prose key of the buy page's words, the demo storyline's own End.Page
+        /// (crawl:story/cdos-demo/buy; payload paragraphs: the waking line, then the Pioneer Pack line). Optional: with no
+        /// text <see cref="Line"/> returns null and the page leaves the line out.</summary>
+        public static string BuyKey => Demo.Storyline?.End?.Page ?? Storylines.Key(Demo.StorylineId, "buy");
 
-        /// <summary>The buy page's story lines from Prose (GG-T2914 wires the payload through the conduit). Null: not yet.</summary>
-        public static Func<string, int, string> Line = (key, index) => null;
+        /// <summary>GG-T2927: paragraph <c>index</c> of a storyline crawl's words from Content/Text (the Prose snapshot,
+        /// <see cref="ContentDb.StoryParagraph"/>). Null: no text yet.</summary>
+        public static Func<string, int, string> Line = (key, index) => GameApp.I?.Content?.StoryParagraph(key, index);
 
         public static IReadOnlyList<Chapter> All => Source?.Invoke() ?? Array.Empty<Chapter>();
 

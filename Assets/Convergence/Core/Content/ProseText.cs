@@ -493,6 +493,23 @@ namespace Convergence.Core.Content
                 node.Lore = Str(te.Payload, "short") ?? node.Lore;
                 if (Str(te.Payload, "short") == null) db.TextProblems.Add($"text {key}: payload has no 'short'");
             }
+            foreach (var key in keys.Keys)
+            {
+                // GG-T2927: a storyline's own crawl (e.g. the demo buy page's words) is optional: no text, no paragraphs.
+                if (!key.StartsWith(Storylines.KeyPrefix, StringComparison.Ordinal)) continue;
+                texts.TryGetValue(key, out var te);
+                if (te != null && kindOf[key] != "crawl") te = null;
+                db.Texts[key] = new TextRef
+                {
+                    Key = key, Kind = "crawl", Id = te?.Id, Guid = te?.Guid, Version = te?.Version ?? 0,
+                    Source = te == null ? null : te.Source ?? "prose", Hash = te?.Hash, Missing = te == null,
+                };
+                if (te == null) continue;
+                var paras = new List<string>();
+                if (te.Payload?["paragraphs"] is JArray pa) foreach (var x in pa) if (x.Type == JTokenType.String) paras.Add((string)x);
+                if (paras.Count == 0) db.TextProblems.Add($"text {key}: crawl has no paragraphs");
+                else db.StoryParagraphs[key] = paras;
+            }
             foreach (var m in db.Mercenaries)
             {
                 Leftover(m.Pitch, $"mercenaries.json {m.Class} Pitch");

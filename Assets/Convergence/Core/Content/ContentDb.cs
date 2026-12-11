@@ -211,6 +211,15 @@ namespace Convergence.Core.Content
         /// debugging and telemetry. Empty when no Content/Text was loaded (a hand-built fixture).</summary>
         public readonly Dictionary<string, TextRef> Texts = new Dictionary<string, TextRef>(StringComparer.Ordinal);
         public TextRef TryText(string key) => key != null && Texts.TryGetValue(key, out var t) ? t : null;
+
+        /// <summary>GG-T2927: a storyline's own crawl words (<see cref="Storylines.KeyPrefix"/> keys) by key, their payload
+        /// paragraphs in order, filled by <see cref="ProseText.Join"/> when Content/Text holds them (optional until authored).</summary>
+        public readonly Dictionary<string, List<string>> StoryParagraphs = new Dictionary<string, List<string>>(StringComparer.Ordinal);
+
+        /// <summary>GG-T2927: paragraph <paramref name="index"/> of a storyline's own crawl, or null when the key has no text
+        /// (or not that many paragraphs).</summary>
+        public string StoryParagraph(string key, int index) =>
+            key != null && index >= 0 && StoryParagraphs.TryGetValue(key, out var p) && index < p.Count ? p[index] : null;
         /// <summary>Whether Content/Text was joined onto the records (<see cref="ProseText.Join"/>).</summary>
         public bool TextJoined;
         /// <summary>What the join found wrong (missing keys, orphans, story text left in gameplay JSON, tag drift);

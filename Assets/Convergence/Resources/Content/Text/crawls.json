@@ -452,6 +452,23 @@
           "Nothing burns in the fen. It keeps. Lurkers, shamblers and the dead it has held on to wait among the hulls, and no single fight here is the one that ends you. It is the wet, and the next fight, and the one after that."
         ]
       }
+    },
+    "crawl:story/cdos-demo/buy": {
+      "key": "crawl:story/cdos-demo/buy",
+      "id": "crawl-story-cdos-demo-buy",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cf34cd9148280306f7e3d72d2ebe7be2263cc9165d51a16de798ab0ce33b9261",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "title": "The full game",
+        "paragraphs": [
+          "The waking is where the full game begins.",
+          "Finish the demo, buy the game, get the Pioneer Pack."
+        ]
+      }
     }
   }
 }
