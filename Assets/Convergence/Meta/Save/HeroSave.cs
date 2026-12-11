@@ -72,7 +72,7 @@ namespace Convergence.Meta
         /// (the same no-wear rule the old Relic slots had, GG-T89).</summary>
         public Dictionary<EquipmentSlot, string> Jewelry = new Dictionary<EquipmentSlot, string>();
 
-        // ── v2-and-earlier save shape, kept only so SaveMigrations can drain them into Armor/Jewelry above.
+        // ── v2-and-earlier save shape, no longer read: no save is migrated (GG-T2942).
         // Never read anywhere else — a v3+ save always has these empty/default. ──
         public string ArmorId;
         public int ArmorDurability;

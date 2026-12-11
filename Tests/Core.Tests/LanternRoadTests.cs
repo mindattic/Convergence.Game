@@ -85,32 +85,5 @@ namespace Convergence.Tests
             Assert.That(Backdrops.Resolve("lanternroad", 5, s => Backdrops.Probe(s, OnDisk), t => Backdrops.SetOf(Real, t)), Is.EqualTo("Backgrounds/lantern-road-01"));
             Assert.That(File.Exists(Path.Combine(RepoRoot, "Assets", "Convergence", "Resources", "Tiles", "lanternroad-00.png")), "the road's board tile");
         }
-
-        [Test]
-        public void A_save_from_before_the_lantern_road_keeps_its_frontier_and_armor_sets_follow()
-        {
-            var db = Real;
-            var order = db.CampaignStages().Select(s => s.Id).ToList();
-            Assert.That(order.IndexOf("lanternroad-01"), Is.EqualTo(SaveMigrations.LanternRoadInsertedAt));
-
-            var past = new SaveData { Version = 5, HighestClearedStage = 4 }; // v5 index 4 = Shardfall II
-            SaveMigrations.Migrate(past);
-            Assert.That(past.Version, Is.EqualTo(SaveData.CurrentVersion));
-            Assert.That(order[past.HighestClearedStage], Is.EqualTo("desert-02"), "the same stage is still its furthest clear");
-            Assert.That(Progression.IsStageUnlocked(past, order.IndexOf("lanternroad-03")), Is.True, "the road opens behind it");
-
-            var before = new SaveData { Version = 5, HighestClearedStage = 2 }; // the Tithe Moors just cleared
-            SaveMigrations.Migrate(before);
-            Assert.That(order[before.HighestClearedStage + 1], Is.EqualTo("lanternroad-01"), "next up is the Lantern Road");
-
-            var older = new SaveData { Version = 4, HighestClearedStage = 13 }; // v4 index 13 = Halcyon II, through both shifts
-            SaveMigrations.Migrate(older);
-            Assert.That(order[older.HighestClearedStage], Is.EqualTo("cityruins-02"));
-
-            var levels = db.ArmorSetOrder.ToDictionary(s => s.Id, s => s.Level);
-            Assert.That(levels["bramblehide"], Is.EqualTo(3), "sets below the road stay put");
-            Assert.That(levels["gutterscrap"], Is.EqualTo(7), "sets from the Shardfall on move three levels");
-            Assert.That(levels["dreadwyrm"], Is.EqualTo(order.Count), "the top set tracks the whole campaign");
-        }
     }
 }

@@ -206,7 +206,7 @@ namespace Convergence.Tests
         {
             var s = Progression.NewGame(Real, "Old");
             s.Mercenaries = null;
-            SaveMigrations.Migrate(s, Real);
+            SaveSync.Sync(s, Real);
             Assert.That(s.Mercenaries, Is.Not.Null);
             Assert.That(s.Mercenaries.Contracts, Is.Empty);
         }

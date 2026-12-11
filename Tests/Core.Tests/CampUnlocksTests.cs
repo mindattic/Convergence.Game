@@ -84,7 +84,7 @@ namespace Convergence.Tests
             Assert.That(CampUnlocks.NpcOpen(s, CampNpcs.Merchant), Is.True);
             Assert.That(CampUnlocks.NpcOpen(s, CampNpcs.Blacksmith), Is.False, "the Blacksmith still waits for his beat");
             var loaded = Progression.NewGame(c, "L");
-            SaveMigrations.Migrate(loaded, c);
+            SaveSync.Sync(loaded, c);
             Assert.That(CampUnlocks.NpcOpen(loaded, CampNpcs.Merchant), Is.True);
         }
 

@@ -219,13 +219,13 @@ namespace Convergence.Tests
         {
             var old = new SaveData { Version = 37 };
             old.Requests["r_stale"] = new RequestSave { Item = "x" };
-            var back = SaveMigrations.Migrate(SaveFiles.Deserialize(SaveFiles.Serialize(old)));
+            var back = SaveSync.Sync(SaveFiles.Deserialize(SaveFiles.Serialize(old)));
             Assert.That(back.Version, Is.EqualTo(SaveData.CurrentVersion));
             Assert.That(back.Requests, Is.Not.Null.And.Empty);
 
             var cur = new SaveData();
             cur.Requests["r_kept"] = new RequestSave { Item = "x", Joined = true };
-            var kept = SaveMigrations.Migrate(SaveFiles.Deserialize(SaveFiles.Serialize(cur)));
+            var kept = SaveSync.Sync(SaveFiles.Deserialize(SaveFiles.Serialize(cur)));
             Assert.That(kept.Requests.ContainsKey("r_kept"), Is.True);
             Assert.That(kept.Requests["r_kept"].Joined, Is.True);
         }

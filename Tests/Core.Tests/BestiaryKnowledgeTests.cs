@@ -98,7 +98,7 @@ namespace Convergence.Tests
         {
             var s = new SaveData { Roster = { new HeroSave { ClassId = "knight", Known = { "scan", "taunt" }, Bar = new List<string> { "taunt", "scan", null, null, null } } } };
             s.Bestiary["slime00"] = E(0, scanned: true);
-            var back = SaveMigrations.Migrate(s);
+            var back = SaveSync.Sync(s);
             Assert.That(back.Roster[0].Known, Is.EqualTo(new[] { "taunt" }));
             Assert.That(back.Roster[0].Bar, Does.Not.Contain("scan"));
             Assert.That(back.Roster[0].Bar[0], Is.EqualTo("taunt"));

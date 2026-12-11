@@ -90,7 +90,7 @@ namespace Convergence.Tests
             Bonds.AddTrust(s, "barbarian", 47);
             Bonds.AddCohesion(s, "barbarian", "cleric", 26);
             Bonds.PayChoiceOnce(s, "d", "c");
-            var back = SaveMigrations.Migrate(SaveFiles.Deserialize(SaveFiles.Serialize(s)));
+            var back = SaveSync.Sync(SaveFiles.Deserialize(SaveFiles.Serialize(s)));
             Assert.That(Bonds.Trust(back, "barbarian"), Is.EqualTo(47));
             Assert.That(Bonds.TrustTierReached(back, "barbarian"), Is.EqualTo(3));
             Assert.That(Bonds.Cohesion(back, "cleric", "barbarian"), Is.EqualTo(26));
@@ -107,13 +107,13 @@ namespace Convergence.Tests
             s.TrustTierReached = null;
             s.CohesionTierReached = null;
             s.BondChoices = null;
-            var back = SaveMigrations.Migrate(s);
+            var back = SaveSync.Sync(s);
             Assert.That(back.Version, Is.EqualTo(SaveData.CurrentVersion));
             Assert.That(back.Trust, Is.Empty);
             Assert.That(back.Cohesion, Is.Empty);
             Assert.That(back.BondChoices, Is.Empty);
             Assert.That(Bonds.Trust(back, "barbarian"), Is.EqualTo(0));
-            Assert.That(SaveMigrations.Migrate(back).Version, Is.EqualTo(SaveData.CurrentVersion));
+            Assert.That(SaveSync.Sync(back).Version, Is.EqualTo(SaveData.CurrentVersion));
         }
 
         // ── Battle credits (GG-T1573) ──

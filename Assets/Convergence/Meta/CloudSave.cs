@@ -32,7 +32,7 @@ namespace Convergence.Meta
     /// <summary>
     /// The engine-free half of cloud save (§15.2, GG-T608): one snapshot per profile slot, named
     /// <c>&lt;profile&gt;-slotN</c>, holding the slot as a <see cref="SaveTransfer"/> code (the same Pack/TryImport pair as the
-    /// transfer code, so the version check and <see cref="SaveMigrations.Migrate"/> run on every download), with
+    /// transfer code, so the version check and <see cref="SaveSync.Sync"/> run on every download), with
     /// <c>UpdatedUtc</c> and <c>PlaySeconds</c> in the snapshot metadata. The platform plugin (Play Games Saved Games on
     /// Android, the iCloud key-value store on iOS) lives in the App layer and only moves bytes; every decision is made here so the tests can check it.
     /// </summary>

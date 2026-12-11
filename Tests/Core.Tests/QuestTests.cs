@@ -289,7 +289,7 @@ namespace Convergence.Tests
         {
             var s = NewSave();
             s.Quests = null;
-            SaveMigrations.Migrate(s, Real);
+            SaveSync.Sync(s, Real);
             Assert.That(s.Quests, Is.Not.Null);
             Assert.That(Quests.ReadyCount(Real, s), Is.EqualTo(0));
         }

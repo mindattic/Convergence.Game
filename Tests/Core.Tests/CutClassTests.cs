@@ -103,7 +103,7 @@ namespace Convergence.Tests
             s.Party.Add(cut.Id);
             int level = Progression.Level(h);
 
-            SaveMigrations.ConvertCutHeroes(s, c);
+            SaveSync.ConvertCutHeroes(s, c);
 
             Assert.That(s.Hero(cut.Id), Is.Null);
             var nh = s.Hero(cut.CutInto);
@@ -115,7 +115,7 @@ namespace Convergence.Tests
             Assert.That(s.Party, Is.EqualTo(new[] { cut.CutInto }));
             Assert.That(Codex.IsUnlocked(s, CodexKinds.Character, cut.CutInto), Is.True);
 
-            SaveMigrations.ConvertCutHeroes(s, c);
+            SaveSync.ConvertCutHeroes(s, c);
             Assert.That(s.Roster, Has.Count.EqualTo(1), "idempotent");
         }
 
@@ -131,7 +131,7 @@ namespace Convergence.Tests
             s.Party.AddRange(new[] { cut.CutInto, cut.Id });
             int before = Progression.Level(into), sp = into.SkillPoints;
 
-            SaveMigrations.ConvertCutHeroes(s, c);
+            SaveSync.ConvertCutHeroes(s, c);
 
             Assert.That(s.Roster, Has.Count.EqualTo(1));
             Assert.That(s.Roster[0], Is.SameAs(into));
@@ -149,7 +149,7 @@ namespace Convergence.Tests
             var s = new SaveData();
             foreach (var d in group) { s.Roster.Add(Hero(c, d.Id, 2000)); s.Party.Add(d.Id); }
 
-            SaveMigrations.ConvertCutHeroes(s, c);
+            SaveSync.ConvertCutHeroes(s, c);
 
             Assert.That(s.Roster.Select(h => h.ClassId), Is.EqualTo(new[] { group.Key }));
             Assert.That(s.Roster[0].TotalXp, Is.EqualTo(2000 * group.Count()));
@@ -163,7 +163,7 @@ namespace Convergence.Tests
             var cut = c.Classes.Values.First(d => d.IsCut);
             var s = Progression.NewGame(c, "Cut-load");
             s.Roster.Add(Hero(c, cut.Id, 3000));
-            var migrated = SaveMigrations.Migrate(s, c);
+            var migrated = SaveSync.Sync(s, c);
             Assert.That(migrated.Hero(cut.Id), Is.Null);
             Assert.That(migrated.Hero(cut.CutInto), Is.Not.Null);
         }

@@ -146,7 +146,7 @@ namespace Convergence.Tests
         public void An_older_save_migrates_to_an_empty_pass()
         {
             var s = new SaveData { Version = 31, Pass = null };
-            SaveMigrations.Migrate(s);
+            SaveSync.Sync(s);
             Assert.That(s.Version, Is.EqualTo(SaveData.CurrentVersion));
             Assert.That(s.Pass, Is.Not.Null);
             Assert.That(s.Pass.Xp, Is.EqualTo(0));

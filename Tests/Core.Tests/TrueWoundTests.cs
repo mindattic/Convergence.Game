@@ -86,7 +86,7 @@ namespace Convergence.Tests
         {
             var s = new SaveData { Version = 36 };
             s.Roster.Add(new HeroSave { ClassId = "knight", TrueWounds = 2 });
-            SaveMigrations.Migrate(s);
+            SaveSync.Sync(s);
             Assert.That(s.Version, Is.EqualTo(SaveData.CurrentVersion));
             Assert.That(s.Roster[0].TrueWounds, Is.EqualTo(0));
         }

@@ -111,7 +111,7 @@ namespace Convergence.Tests
             ((JObject)j["Roster"][0]).Remove("Actions");
             string json = j.ToString();
             Assume.That(json, Does.Not.Contain("\"Actions\""));
-            var back = SaveMigrations.Migrate(SaveFiles.Deserialize(json));
+            var back = SaveSync.Sync(SaveFiles.Deserialize(json));
             Assert.That(back.Version, Is.EqualTo(SaveData.CurrentVersion));
             Assert.That(back.Hero("barbarian").Actions, Is.Not.Null);
             Assert.That(back.Hero("barbarian").Actions.IsDefault(), Is.True);
@@ -128,7 +128,7 @@ namespace Convergence.Tests
             h.Actions.Folders.Add(new ActionFolder { Tab = 7, Name = "Nowhere" });
             h.Actions.Folders.Add(new ActionFolder { Tab = 1, Name = new string('x', 40), Moves = null });
             s.Roster.Add(h);
-            var back = SaveMigrations.Migrate(SaveFiles.Deserialize(SaveFiles.Serialize(s))).Hero("barbarian").Actions;
+            var back = SaveSync.Sync(SaveFiles.Deserialize(SaveFiles.Serialize(s))).Hero("barbarian").Actions;
             Assert.That(back.Pins, Is.EqualTo(new[] { "ember" }));
             Assert.That(back.Folders.Select(f => f.Name), Is.EqualTo(new[] { "Ninjutsu", new string('x', ActionLayout.MaxName) }));
             Assert.That(back.Folders[0].Moves, Is.EqualTo(new[] { "slash" }));

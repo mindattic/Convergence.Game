@@ -162,7 +162,7 @@ namespace Convergence.Meta
                             if (kv.Value > 0 && c.Caravan.TryGetValue(kv.Key, out var u) && !string.IsNullOrEmpty(u.Crew)) Add(CodexKinds.Character, ProseText.Slug(u.Crew));
                 }
             }
-            catch (Exception e) { SaveMigrations.Notes.Add($"couldn't sync the Codex: {e.Message}"); }
+            catch (Exception e) { SaveSync.Notes.Add($"couldn't sync the Codex: {e.Message}"); }
             return n;
         }
     }

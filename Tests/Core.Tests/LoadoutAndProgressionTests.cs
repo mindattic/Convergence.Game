@@ -310,7 +310,7 @@ namespace Convergence.Tests
             Assert.That(Equipment.ProficiencyGate(c, cleric, sword), Is.Not.Null);
             Assert.That(Equipment.ProficiencyGate(c, cleric, plate), Is.Not.Null);
 
-            SaveMigrations.Migrate(s, c);
+            SaveSync.Sync(s, c);
 
             Assert.That(cleric.Known, Does.Contain("martial_weapons_proficiency"));
             Assert.That(cleric.Known, Does.Contain("heavy_armor_proficiency"));
@@ -323,7 +323,7 @@ namespace Convergence.Tests
         {
             var s = new SaveData();
             s.Roster.Add(new HeroSave { ClassId = "cleric", WeaponId = "eq_sword_iron" });
-            Assert.DoesNotThrow(() => SaveMigrations.Migrate(s));
+            Assert.DoesNotThrow(() => SaveSync.Sync(s));
         }
 
         // ── Abilities.Assign ──
@@ -517,11 +517,11 @@ namespace Convergence.Tests
             }
             old.Party.Add("warden");
             old.Party.Add("ghost");
-            SaveMigrations.ReleaseLead(old);
+            SaveSync.ReleaseLead(old);
             Assert.That(old.Party, Is.EqualTo(new[] { "warden", "paladin", "barbarian", "cleric", "redmage", "engineer" }));
             Assert.That(old.Hero("knight"), Is.Not.Null, "benched, not dropped");
             Assert.That(old.Roster.Count, Is.EqualTo(7));
-            SaveMigrations.ReleaseLead(old);
+            SaveSync.ReleaseLead(old);
             Assert.That(old.Party, Is.EqualTo(new[] { "warden", "paladin", "barbarian", "cleric", "redmage", "engineer" }));
         }
 
@@ -541,10 +541,10 @@ namespace Convergence.Tests
 
             var old = Progression.NewGame(c, "Old");
             old.Version = 13;
-            SaveMigrations.Migrate(old, c);
+            SaveSync.Sync(old, c);
             Assert.That(old.Version, Is.EqualTo(SaveData.CurrentVersion));
             Assert.That(old.Roster.All(h => h.Variant == HeroVariant.Female && !h.VariantPending), Is.True);
-            SaveMigrations.Migrate(old, c);
+            SaveSync.Sync(old, c);
             Assert.That(old.Roster.All(h => h.Variant == HeroVariant.Female && !h.VariantPending), Is.True, "idempotent");
 
             var round = SaveFiles.Deserialize(SaveFiles.Serialize(s));

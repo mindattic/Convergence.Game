@@ -137,7 +137,7 @@ namespace Convergence.Tests
             var s = Progression.NewGame(Real, "Old");
             s.Bounty.ActiveId = "bounty_slime_culling";
             s.Bounty.Progress = 3;
-            var back = SaveMigrations.Migrate(s);
+            var back = SaveSync.Sync(s);
             Assert.That(back.Bounty.ActiveId, Is.Null);
             Assert.That(back.Bounty.Progress, Is.Zero);
             Assert.That(back.Bounty.Taken, Is.Empty);

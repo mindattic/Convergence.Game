@@ -86,7 +86,7 @@ namespace Convergence.Tests
             json.Remove(nameof(SaveData.Codex));
             json.Remove(nameof(SaveData.CodexRead));
             json[nameof(SaveData.Version)] = 15;
-            var back = SaveMigrations.Migrate(SaveFiles.Deserialize(json.ToString()), TestKit.Real);
+            var back = SaveSync.Sync(SaveFiles.Deserialize(json.ToString()), TestKit.Real);
             Assert.That(back.Version, Is.EqualTo(SaveData.CurrentVersion));
             Assert.That(Codex.IsUnlocked(back, CodexKinds.Foe, "slime01"), Is.True);
             Assert.That(Codex.IsUnlocked(back, CodexKinds.Character, "blacksmith"), Is.True);
@@ -98,10 +98,10 @@ namespace Convergence.Tests
         {
             var s = new SaveData();
             Codex.Unlock(s, CodexKinds.Keyword, "burn");
-            var back = SaveMigrations.Migrate(SaveFiles.Deserialize(SaveFiles.Serialize(s)), TestKit.Real);
+            var back = SaveSync.Sync(SaveFiles.Deserialize(SaveFiles.Serialize(s)), TestKit.Real);
             Assert.That(Codex.IsNew(back, CodexKinds.Keyword, "burn"), Is.True);
             back.Bestiary["slime01"] = new BestiaryEntry { Seen = true };
-            back = SaveMigrations.Migrate(back, TestKit.Real);
+            back = SaveSync.Sync(back, TestKit.Real);
             Assert.That(Codex.IsNew(back, CodexKinds.Foe, "slime01"), Is.True, "only the v16 back-fill marks read");
         }
 

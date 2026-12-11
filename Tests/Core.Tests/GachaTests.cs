@@ -118,7 +118,7 @@ namespace Convergence.Tests
             var s = NewSave("G7");
             s.Version = 22;
             s.Summon = null;
-            var back = SaveMigrations.Migrate(s);
+            var back = SaveSync.Sync(s);
             Assert.That(back.Version, Is.EqualTo(SaveData.CurrentVersion));
             Assert.That(back.Summon, Is.Not.Null);
             Assert.That(back.Summon.Pulls, Is.Empty);
@@ -126,7 +126,7 @@ namespace Convergence.Tests
 
             var partial = NewSave("G7b");
             partial.Summon = new SummonState { Pulls = null, History = null };
-            var fixedUp = SaveMigrations.Migrate(partial);
+            var fixedUp = SaveSync.Sync(partial);
             Assert.That(fixedUp.Summon.Pulls, Is.Not.Null);
             Assert.That(fixedUp.Summon.History, Is.Not.Null);
         }

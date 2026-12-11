@@ -7,7 +7,7 @@ namespace Convergence.Meta
 {
     /// <summary>
     /// One save slot (bible §15). Plain data, JSON-serialized by the app's save store.
-    /// Bump <see cref="CurrentVersion"/> and add a step to <see cref="SaveMigrations"/> when the shape changes.
+    /// One shape, <see cref="CurrentVersion"/>: no save is migrated (GG-T2942); <see cref="SaveSync"/> null-fills and syncs it on load.
     /// </summary>
 
     /// <summary>GG-T2675 (§34.4): a camp placed on a region's list (<see cref="SaveData.Camps"/>).</summary>
@@ -73,7 +73,7 @@ namespace Convergence.Meta
 
     public sealed class SaveData
     {
-        public const int CurrentVersion = 42;
+        public const int CurrentVersion = 1;
 
         public int Version = CurrentVersion;
         public string Name = "Lightbearer";

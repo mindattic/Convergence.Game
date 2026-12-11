@@ -38,7 +38,7 @@ namespace Convergence.Tests
             s.Bestiary["slime00"] = new BestiaryEntry { Seen = true, Defeated = 2 };
             s.Roster[0].SkillPoints = 3;
             var json = JsonConvert.SerializeObject(s, Formatting.Indented, ContentLoader.Settings);
-            var back = SaveMigrations.Migrate(JsonConvert.DeserializeObject<SaveData>(json, ContentLoader.Settings));
+            var back = SaveSync.Sync(JsonConvert.DeserializeObject<SaveData>(json, ContentLoader.Settings));
             Assert.That(back.Gold, Is.EqualTo(s.Gold));
             Assert.That(back.ClearedStages, Does.Contain("greenvalley-01"));
             Assert.That(back.Bestiary["slime00"].Defeated, Is.EqualTo(2));
@@ -55,12 +55,12 @@ namespace Convergence.Tests
             hero.SkillPoints = 0;
             s.Version = 1; // simulate a save written before skill points existed
 
-            var migrated = SaveMigrations.Migrate(s);
+            var migrated = SaveSync.Sync(s);
             int expected = Formulas.SkillPointsForLevelUp(1, 6);
             Assert.That(migrated.Version, Is.EqualTo(SaveData.CurrentVersion));
             Assert.That(hero.SkillPoints, Is.EqualTo(expected));
 
-            SaveMigrations.Migrate(migrated); // re-migrating a current save must not grant the points twice
+            SaveSync.Sync(migrated); // re-migrating a current save must not grant the points twice
             Assert.That(hero.SkillPoints, Is.EqualTo(expected));
         }
 

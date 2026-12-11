@@ -289,7 +289,7 @@ namespace Convergence.Meta
         public const int Slots = 3;
 
         /// <summary>Saves tolerate unknown/stale properties (unlike strict content loading) so a renamed or removed field
-        /// never stops <see cref="SaveMigrations.Migrate"/> from running — including the old per-slot "Settings" block.</summary>
+        /// never stops <see cref="SaveSync.Sync"/> from running — including the old per-slot "Settings" block.</summary>
         public static readonly JsonSerializerSettings Settings = new JsonSerializerSettings
         {
             Converters = { new StringEnumConverter() },

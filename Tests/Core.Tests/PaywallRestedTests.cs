@@ -161,7 +161,7 @@ namespace Convergence.Tests
             s.Gold = Paywall.RestedRefillGoldPrice;
             Assert.That(RestedPool.BeginRefill(s, T0, out _).Ok, Is.True);
             var json = JsonConvert.SerializeObject(s, ContentLoader.Settings);
-            var back = SaveMigrations.Migrate(JsonConvert.DeserializeObject<SaveData>(json, ContentLoader.Settings));
+            var back = SaveSync.Sync(JsonConvert.DeserializeObject<SaveData>(json, ContentLoader.Settings));
             Assert.That(back.Jobs.Count, Is.EqualTo(1));
             Assert.That(back.Rested.Points, Is.EqualTo(RestedPool.Max - 3));
             var done = Paywall.FinishReady(Real, back, T0.AddMinutes(1));

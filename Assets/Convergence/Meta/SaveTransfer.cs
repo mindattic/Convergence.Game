@@ -87,8 +87,8 @@ namespace Convergence.Meta
             }
         }
 
-        /// <summary>A transfer code read back into a save, version-checked and run through <see cref="SaveMigrations.Migrate"/>
-        /// like any slot loaded from disk. False with the reason for anything unreadable, foreign or from a newer build.</summary>
+        /// <summary>A transfer code read back into a save, version-checked and run through <see cref="SaveSync.Sync"/>
+        /// like any slot loaded from disk. False with the reason for anything unreadable, foreign or of another save version.</summary>
         public static bool TryImport(string code, ContentDb content, out SaveData save, out string error, string profileName = null)
         {
             save = null;
@@ -97,9 +97,9 @@ namespace Convergence.Meta
             try { s = SaveFiles.Deserialize(json); }
             catch (Exception) { error = "That code doesn't hold a save."; return false; }
             if (s == null || s.Roster == null) { error = "That code doesn't hold a save."; return false; }
-            if (s.Version > SaveData.CurrentVersion)
-            { error = "That save was made by a newer version of the game. Update the game, then import it."; return false; }
-            try { save = SaveMigrations.Migrate(s, content, profileName); }
+            if (s.Version != SaveData.CurrentVersion)
+            { error = "That save was made by a different version of the game and can't be read by this one."; return false; }
+            try { save = SaveSync.Sync(s, content, profileName); }
             catch (Exception e) { error = "That save couldn't be read: " + e.Message; save = null; return false; }
             if (save == null) { error = "That code doesn't hold a save."; return false; }
             return true;

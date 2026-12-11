@@ -31,12 +31,12 @@ namespace Convergence.Tests
             s.AddItem(ManaOrbs.BrokenOrbId, 2);
             int shards = DiamondExchange.Have(s), dust = DustEconomy.Have(s);
             s.Version = 27;
-            SaveMigrations.Migrate(s, c);
+            SaveSync.Sync(s, c);
             Assert.That(DiamondExchange.Have(s) - shards, Is.EqualTo(milestones.Count * ManaOrbs.MilestoneShards));
             Assert.That(DustEconomy.Have(s) - dust, Is.EqualTo(ManaOrbs.HalcyonFindDust + 3 * ManaOrbs.BrokenOrbDust));
             Assert.That(s.Count(ManaOrbs.BrokenOrbId), Is.EqualTo(0));
             int after = DustEconomy.Have(s);
-            SaveMigrations.Migrate(s, c);
+            SaveSync.Sync(s, c);
             Assert.That(DustEconomy.Have(s), Is.EqualTo(after), "paid once");
         }
 

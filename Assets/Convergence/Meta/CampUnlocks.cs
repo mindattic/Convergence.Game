@@ -24,8 +24,7 @@ namespace Convergence.Meta
         /// <summary>GG-T2741: true once the station's OpenStation beat has played (its flag is set).</summary>
         public static bool StationFlag(SaveData s, string station) => s?.Flags != null && s.Flags.Contains(StationFlagPrefix + station);
         /// <summary>A save that has already graduated the whole onboarding chain: Test Mode, New Game+, or every Camp
-        /// NPC already joined (the v4 migration's "they'd been using every service already" — <see
-        /// cref="SaveMigrations.Migrate"/> — and the balance sim's no-story yardstick, GG-T199). Such a save never saw the
+        /// NPC already joined (the balance sim's no-story yardstick, GG-T199). Such a save never saw the
         /// milestone locks go up in the first place, so it doesn't see them now either.</summary>
         private static bool Veteran(SaveData s) => s.TestMode || s.NewGamePlus > 0 || CampNpcs.All.All(n => CampNpcs.Joined(s, n));
 

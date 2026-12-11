@@ -454,7 +454,7 @@ namespace Convergence.Tests
         public void Old_saves_without_dialogue_fields_migrate()
         {
             var s = NewSave(); s.Flags = null; s.SeenDialogues = null;
-            SaveMigrations.Migrate(s);
+            SaveSync.Sync(s);
             Assert.That(s.Flags, Is.Not.Null);
             Assert.That(s.SeenDialogues, Is.Not.Null);
         }

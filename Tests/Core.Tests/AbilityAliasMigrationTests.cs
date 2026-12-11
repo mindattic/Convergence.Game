@@ -145,7 +145,7 @@ namespace Convergence.Tests
         public void An_old_save_resolves_merged_ids_to_their_survivors()
         {
             var db = MergedDb(out var passive);
-            var s = SaveMigrations.Migrate(OldSave(), db);
+            var s = SaveSync.Sync(OldSave(), db);
             var h = s.Hero("warden");
             Assert.That(s.Version, Is.EqualTo(SaveData.CurrentVersion));
             // Known: rewritten in place and deduped (old_fireball became fireball, so the later fireball goes).
@@ -164,18 +164,18 @@ namespace Convergence.Tests
             Assert.That(s.Codex, Does.Contain(CodexKinds.Key(CodexKinds.Ability, "fireball")));
             Assert.That(s.Codex, Does.Not.Contain("ability:old_fireball"));
             Assert.That(s.CodexRead, Does.Contain(CodexKinds.Key(CodexKinds.Ability, "fireball")));
-            Assert.That(SaveMigrations.Notes, Has.Some.Contains("GG-T973"));
+            Assert.That(SaveSync.Notes, Has.Some.Contains("GG-T973"));
         }
 
         [Test]
         public void Resolving_is_idempotent()
         {
             var db = MergedDb(out _);
-            var s = SaveMigrations.Migrate(OldSave(), db);
+            var s = SaveSync.Sync(OldSave(), db);
             var known = s.Hero("warden").Known.ToList();
             var bar = s.Hero("warden").Bar.ToList();
-            Assert.That(SaveMigrations.ResolveAbilityAliases(s, db.AbilityAliases), Is.EqualTo(0));
-            SaveMigrations.Migrate(s, db);
+            Assert.That(SaveSync.ResolveAbilityAliases(s, db.AbilityAliases), Is.EqualTo(0));
+            SaveSync.Sync(s, db);
             Assert.That(s.Hero("warden").Known, Is.EqualTo(known));
             Assert.That(s.Hero("warden").Bar, Is.EqualTo(bar));
         }
@@ -186,7 +186,7 @@ namespace Convergence.Tests
             // A merge after v17 adds an alias without a version bump: the rewrite runs on every load.
             var s = new SaveData { Roster = { new HeroSave { ClassId = "warden", Known = { "old_heal" }, Bar = { [1] = "old_heal" } } } };
             Assert.That(s.Version, Is.EqualTo(SaveData.CurrentVersion));
-            SaveMigrations.Migrate(s, WithRows(Alias("old_heal", "heal")));
+            SaveSync.Sync(s, WithRows(Alias("old_heal", "heal")));
             var h = s.Hero("warden");
             Assert.That(h.Known, Does.Contain("heal").And.Not.Contain("old_heal"));
             Assert.That(h.Bar[1], Is.EqualTo("heal"));
@@ -195,7 +195,7 @@ namespace Convergence.Tests
         [Test]
         public void Without_content_ids_are_left_alone()
         {
-            var s = SaveMigrations.Migrate(OldSave());
+            var s = SaveSync.Sync(OldSave());
             Assert.That(s.Version, Is.EqualTo(SaveData.CurrentVersion));
             Assert.That(s.Roster[0].Known, Does.Contain("old_fireball"));
             Assert.That(s.Roster[0].Bar[0], Is.EqualTo("old_fireball"));
@@ -207,7 +207,7 @@ namespace Convergence.Tests
             var s = OldSave();
             s.Roster[0].Known.Add("scan");
             s.Roster[0].Bar[1] = "scan";
-            SaveMigrations.Migrate(s, MergedDb(out _));
+            SaveSync.Sync(s, MergedDb(out _));
             Assert.That(s.Hero("warden").Known, Does.Not.Contain("scan"));
             Assert.That(s.Hero("warden").Bar[1], Is.Null);
         }

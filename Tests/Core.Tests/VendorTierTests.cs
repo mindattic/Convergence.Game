@@ -127,7 +127,7 @@ namespace Convergence.Tests
             old.AddItem(lateItem.Id, 1);
             var lateRecipe = c.Recipes.Values.First(r => r.Station == CraftStation.Forge && r.BaseItem == null && VendorTiers.RecipeTier(c, r) >= 5);
             old.AddItem(lateRecipe.Result, 1);
-            SaveMigrations.Migrate(old, c);
+            SaveSync.Sync(old, c);
             Assert.That(old.Version, Is.EqualTo(SaveData.CurrentVersion));
             Assert.That(VendorTiers.ProgressTier(c, old), Is.EqualTo(3));
             Assert.That(Shop.Stock(c, old), Does.Contain(lateItem), "an owned vendor item stays on the shelf");

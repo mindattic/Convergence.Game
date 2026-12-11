@@ -250,7 +250,7 @@ namespace Convergence.Tests
             var r = Domestication.Accept(c, save, new Domestication.Offer { ClassId = "wolf00", Level = 4 });
             Assert.That(r.Ok, Is.True, r.Message);
             var json = JsonConvert.SerializeObject(save, Formatting.Indented, ContentLoader.Settings);
-            var back = SaveMigrations.Migrate(JsonConvert.DeserializeObject<SaveData>(json, ContentLoader.Settings));
+            var back = SaveSync.Sync(JsonConvert.DeserializeObject<SaveData>(json, ContentLoader.Settings));
             var h = back.Hero("wolf00");
             Assert.That(h, Is.Not.Null);
             Assert.That(h.Domesticated, Is.True);

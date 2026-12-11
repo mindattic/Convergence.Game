@@ -19,14 +19,14 @@ namespace Convergence.Tests
         [Test]
         public void Migrate_of_null_returns_null()
         {
-            Assert.That(SaveMigrations.Migrate(null), Is.Null);
+            Assert.That(SaveSync.Sync(null), Is.Null);
         }
 
         [Test]
         public void Migrate_rejects_a_version_newer_than_current()
         {
             var s = new SaveData { Version = SaveData.CurrentVersion + 1 };
-            var ex = Assert.Throws<InvalidOperationException>(() => SaveMigrations.Migrate(s));
+            var ex = Assert.Throws<InvalidOperationException>(() => SaveSync.Sync(s));
             Assert.That(ex.Message, Does.Contain(s.Version.ToString()));
         }
 
@@ -36,7 +36,7 @@ namespace Convergence.Tests
             var s = NewSave();
             s.Bounty = null;
             s.Worn = null;
-            var back = SaveMigrations.Migrate(s);
+            var back = SaveSync.Sync(s);
             Assert.That(back.Bounty, Is.Not.Null);
             Assert.That(back.Worn, Is.Not.Null);
             // Settings left the save for the player profile (GG-T99): see ProfileTests.
@@ -47,7 +47,7 @@ namespace Convergence.Tests
         {
             var s = NewSave();
             s.Roster[0].Bar = new List<string> { "attack" };
-            var back = SaveMigrations.Migrate(s);
+            var back = SaveSync.Sync(s);
             Assert.That(back.Roster[0].Bar.Count, Is.EqualTo(5));
             Assert.That(back.Roster[0].Bar[0], Is.EqualTo("attack"));
         }
@@ -63,7 +63,7 @@ namespace Convergence.Tests
             s.Roster[0].ArmorDurability = 40;
             s.Roster[0].ArmorRepairs = 2;
             s.Roster[0].ArmorMastery = 1.2f;
-            var back = SaveMigrations.Migrate(s);
+            var back = SaveSync.Sync(s);
             Assert.That(back.Version, Is.EqualTo(SaveData.CurrentVersion));
             Assert.That(back.Roster[0].Armor.ContainsKey(EquipmentSlot.Torso), Is.True);
             var piece = back.Roster[0].Armor[EquipmentSlot.Torso];
@@ -82,7 +82,7 @@ namespace Convergence.Tests
             var s = NewSave();
             s.Version = 2;
             s.Roster[0].Relics = new List<string> { "eq_ring_copper", "eq_amulet_iron", null };
-            var back = SaveMigrations.Migrate(s);
+            var back = SaveSync.Sync(s);
             Assert.That(back.Roster[0].Jewelry[EquipmentSlot.Necklace], Is.EqualTo("eq_ring_copper"));
             Assert.That(back.Roster[0].Jewelry[EquipmentSlot.Earring1], Is.EqualTo("eq_amulet_iron"));
             Assert.That(back.Roster[0].Jewelry.ContainsKey(EquipmentSlot.Earring2), Is.False);
@@ -151,7 +151,7 @@ namespace Convergence.Tests
             var json = JObject.Parse(SaveFiles.Serialize(NewSave()));
             json.Remove(nameof(SaveData.TurnModeLock));
             json[nameof(SaveData.Version)] = 14;
-            var back = SaveMigrations.Migrate(SaveFiles.Deserialize(json.ToString()));
+            var back = SaveSync.Sync(SaveFiles.Deserialize(json.ToString()));
             Assert.That(back.Version, Is.EqualTo(SaveData.CurrentVersion));
             Assert.That(back.TurnModeLock, Is.Null);
             Assert.That(TurnModeSetting.Resolve(back, new SettingsSave()), Is.EqualTo(TurnMode.AnyHeroEveryTurn));
@@ -163,7 +163,7 @@ namespace Convergence.Tests
         {
             var s = NewSave();
             TurnModeSetting.Lock(s, TurnMode.UnmovedThisRound);
-            var back = SaveMigrations.Migrate(SaveFiles.Deserialize(SaveFiles.Serialize(s)));
+            var back = SaveSync.Sync(SaveFiles.Deserialize(SaveFiles.Serialize(s)));
             Assert.That(back.TurnModeLock, Is.EqualTo(TurnMode.UnmovedThisRound));
             TurnModeSetting.Lock(back, null);
             Assert.That(back.TurnModeLock, Is.Null);

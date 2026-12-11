@@ -92,7 +92,7 @@ namespace Convergence.Tests
         {
             var s = Save();
             PurchaseLedger.Grant(s, "GPA.1234-5678", "diamonds_2500", When, "GooglePlay", out _);
-            var back = SaveMigrations.Migrate(SaveFiles.Deserialize(SaveFiles.Serialize(s)), Real);
+            var back = SaveSync.Sync(SaveFiles.Deserialize(SaveFiles.Serialize(s)), Real);
             Assert.That(PurchaseLedger.Has(back, "GPA.1234-5678"), Is.True);
             Assert.That(back.Purchases.Granted["GPA.1234-5678"].Diamonds, Is.EqualTo(2500));
             Assert.That(PurchaseLedger.Grant(back, "GPA.1234-5678", "diamonds_2500", When, "GooglePlay", out _), Is.EqualTo(GrantOutcome.AlreadyGranted));
@@ -104,7 +104,7 @@ namespace Convergence.Tests
             var s = Save();
             s.Version = 10;
             s.Purchases = null;
-            var back = SaveMigrations.Migrate(s, Real);
+            var back = SaveSync.Sync(s, Real);
             Assert.That(back.Version, Is.EqualTo(SaveData.CurrentVersion));
             Assert.That(back.Purchases, Is.Not.Null);
             Assert.That(back.Purchases.Granted, Is.Empty);

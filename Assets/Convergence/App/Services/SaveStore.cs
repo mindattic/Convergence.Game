@@ -21,8 +21,7 @@ namespace Convergence.App
         /// <summary>
         /// Save files get their own settings rather than reusing <see cref="ContentLoader.Settings"/>: that one's
         /// MissingMemberHandling.Error is right for strict content validation, but applied to a save it would throw
-        /// on deserialization the moment any field is renamed/removed — before SaveMigrations.Migrate ever runs,
-        /// defeating the migration path SaveData documents. Saves tolerate unknown/stale properties instead
+        /// on deserialization the moment any field is renamed/removed — before SaveSync.Sync ever runs. Saves tolerate unknown/stale properties instead
         /// (<see cref="SaveFiles.Settings"/>, shared with the engine-free tests).
         /// </summary>
         private static JsonSerializerSettings SaveSettings => SaveFiles.Settings;
@@ -61,7 +60,7 @@ namespace Convergence.App
                 var s = TryRead(p, slot, content, out var error, out var keep, out var unmigrated);
                 if (s != null) return s;
                 Debug.LogError($"[Save] slot {slot + 1} unreadable: {error}");
-                // GG-T1245: a newer-build save or a transient IO failure isn't corruption; leave every file as it is.
+                // GG-T1245/GG-T2942: a save of another version (refused, never migrated) or a transient IO failure isn't corruption; leave every file as it is.
                 if (keep) return null;
                 if (unmigrated) KeepUnmigrated(p, slot);
             }
@@ -95,14 +94,14 @@ namespace Convergence.App
                 var s = JsonConvert.DeserializeObject<SaveData>(File.ReadAllText(path), SaveSettings);
                 if (s == null) { error = "empty file"; return null; }
                 parsed = true;
-                var migrated = SaveMigrations.Migrate(s, content, ProfileName);
-                foreach (var note in SaveMigrations.Notes) Debug.LogWarning($"[Save] slot {slot + 1}: {note}"); // GG-T531
+                var migrated = SaveSync.Sync(s, content, ProfileName);
+                foreach (var note in SaveSync.Notes) Debug.LogWarning($"[Save] slot {slot + 1}: {note}"); // GG-T531
                 return migrated;
             }
             catch (Exception e)
             {
                 error = e.Message;
-                keepFiles = e is IOException || e is UnauthorizedAccessException || e is SaveMigrations.SaveTooNewException;
+                keepFiles = e is IOException || e is UnauthorizedAccessException || e is SaveSync.SaveVersionException;
                 migrationFailed = parsed && !keepFiles;
                 return null;
             }

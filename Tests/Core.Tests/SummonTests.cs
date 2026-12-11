@@ -161,7 +161,7 @@ namespace Convergence.Tests
             var s = WithDiamonds("D7", 1);
             Assert.That(DiamondSummon.Begin(Real, s, T0, out var job).Ok, Is.True);
             var json = JsonConvert.SerializeObject(s, ContentLoader.Settings);
-            var back = SaveMigrations.Migrate(JsonConvert.DeserializeObject<SaveData>(json, ContentLoader.Settings));
+            var back = SaveSync.Sync(JsonConvert.DeserializeObject<SaveData>(json, ContentLoader.Settings));
             Assert.That(back.Jobs.Single().Diamonds, Is.EqualTo(DiamondSummon.Price));
             Assert.That(Paywall.FinishReady(Real, back, T0.AddMinutes(1)).Single().Ok, Is.True);
             Assert.That(back.Hero(job.Arg), Is.Not.Null);

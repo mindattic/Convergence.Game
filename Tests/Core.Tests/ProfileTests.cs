@@ -130,7 +130,7 @@ namespace Convergence.Tests
         {
             WriteLegacySlot(0, "Ada", DateTime.UtcNow, new SettingsSave { BattleSpeed = 2f });
             LegacySaveMigration.Run(data, store);
-            var s = SaveMigrations.Migrate(SaveFiles.Deserialize(File.ReadAllText(SaveFiles.PathFor(store.Current.SavesFolder, 0))));
+            var s = SaveSync.Sync(SaveFiles.Deserialize(File.ReadAllText(SaveFiles.PathFor(store.Current.SavesFolder, 0))));
             Assert.That(s.Name, Is.EqualTo("Ada"));
             Assert.That(s.Gold, Is.EqualTo(100));
         }

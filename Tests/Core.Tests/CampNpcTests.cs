@@ -126,19 +126,6 @@ namespace Convergence.Tests
             Assert.That(met[CampNpcs.Enchantress], Is.EqualTo("swamp_enchantress"));
         }
 
-        /// <summary>GG-T570: a save that had met every other keeper before the Aetherist existed keeps its veteran Camp.</summary>
-        [Test]
-        public void A_save_that_met_every_other_keeper_meets_the_aetherist_on_load()
-        {
-            var s = Progression.NewGame(Real, "T");
-            foreach (var n in Npcs) if (n != CampNpcs.Aetherist) s.Flags.Add(ContentLoader.NpcFlagPrefix + n);
-            SaveMigrations.JoinNewKeepers(s);
-            Assert.That(CampNpcs.Joined(s, CampNpcs.Aetherist));
-            var fresh = Progression.NewGame(Real, "T");
-            SaveMigrations.JoinNewKeepers(fresh);
-            Assert.That(CampNpcs.Joined(fresh, CampNpcs.Aetherist), Is.False, "a new game still meets the Aetherist on the road");
-        }
-
         /// <summary>GG-T537: no vendor waits on an incidental trigger. Every join beat is an unconditional StageCleared beat,
         /// and no keeperless station shares a stage, so new systems arrive one at a time; GG-T2348 lets The Tithe Moors II
         /// bring the Innkeeper and the Alchemist together.</summary>
@@ -240,17 +227,17 @@ namespace Convergence.Tests
             old.Flags.Add("npc:merchant"); old.Flags.Add("npc:alchemist"); // met under the old ThemeStart/CanBrew triggers
             foreach (var id in new[] { "greenvalley-01", "greenvalley-02", "greenvalley-03" }) old.ClearedStages.Add(id);
             old.HighestClearedStage = 2;
-            SaveMigrations.Migrate(old, Real);
+            SaveSync.Sync(old, Real);
             Assert.That(Npcs.Where(n => CampNpcs.Joined(old, n)), Is.EquivalentTo(new[] { CampNpcs.Merchant, CampNpcs.Innkeeper, CampNpcs.Blacksmith, CampNpcs.Alchemist }),
                 "the Innkeeper and Blacksmith arrive; the early Alchemist stays");
             Assert.That(old.SeenDialogues, Does.Contain("greenvalley_smith").And.Contain("greenvalley_after_first"));
             Assert.That(DialogueRunner.PendingVendorBeat(Real, old), Is.Null, "no run of join scenes at the next Camp");
 
             var current = Progression.NewGame(Real, "Now");
-            SaveMigrations.Migrate(current, Real);
+            SaveSync.Sync(current, Real);
             Assert.That(CampNpcs.Joined(current, CampNpcs.Merchant), Is.True, "GG-T2210: every save is past the wake");
             current.ClearedStages.Add("greenvalley-01"); current.ClearedStages.Add("greenvalley-02"); current.HighestClearedStage = 1;
-            SaveMigrations.Migrate(current, Real);
+            SaveSync.Sync(current, Real);
             Assert.That(CampNpcs.Joined(current, CampNpcs.Blacksmith), Is.True, "past his entry: The Tithe Moors II is cleared");
             Assert.That(CampNpcs.Joined(current, CampNpcs.Innkeeper), Is.False, "her entry waits until The Tithe Moors III is cleared or it is played");
             Assert.That(CampNpcs.Joined(current, CampNpcs.Alchemist), Is.False, "his too");
@@ -269,13 +256,13 @@ namespace Convergence.Tests
         {
             var old = Progression.NewGame(Real, "Old");
             old.Version = 3;
-            SaveMigrations.Migrate(old);
+            SaveSync.Sync(old);
             Assert.That(Npcs.All(n => CampNpcs.Joined(old, n)), "a v3 save was already using every service");
             Assert.That(old.Version, Is.EqualTo(SaveData.CurrentVersion));
 
             var fresh = Progression.NewGame(Real, "New");
             fresh.Flags.Add("npc:merchant");
-            SaveMigrations.Migrate(fresh);
+            SaveSync.Sync(fresh);
             Assert.That(Npcs.Where(n => CampNpcs.Joined(fresh, n)), Is.EqualTo(new[] { CampNpcs.Merchant }), "a current save keeps exactly who it has met");
         }
 

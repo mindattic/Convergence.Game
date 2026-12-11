@@ -34,37 +34,5 @@ namespace Convergence.Tests
             int all = Real.SkillHex.Nodes.Sum(n => board.Price((n.Q, n.R)));
             Assert.That(all, Is.GreaterThan(2 * Formulas.SkillPointsForLevelUp(1, 40)), "a level-40 hero can't buy the whole board");
         }
-
-        [Test]
-        public void A_v40_hero_gets_the_missed_income_once_and_pays_the_new_price_for_bought_nodes()
-        {
-            var s = new SaveData { Version = 40 };
-            var h = new HeroSave { ClassId = "not_a_board_class", TotalXp = Formulas.TotalXpForLevel(10), SkillPoints = 3 };
-            s.Roster.Add(h);
-            var m = SaveMigrations.Migrate(SaveFiles.Deserialize(SaveFiles.Serialize(s)), Real);
-            int expected = 3 + Formulas.SkillPointsForLevelUp(1, 10) - SaveMigrations.LegacySkillPointsForLevelUp(1, 10);
-            Assert.That(m.Version, Is.EqualTo(SaveData.CurrentVersion));
-            Assert.That(m.Roster[0].SkillPoints, Is.EqualTo(expected));
-            var again = SaveMigrations.Migrate(SaveFiles.Deserialize(SaveFiles.Serialize(m)), Real);
-            Assert.That(again.Roster[0].SkillPoints, Is.EqualTo(expected), "idempotent");
-        }
-
-        [Test]
-        public void Repricing_charges_the_difference_for_bought_nodes_and_never_goes_below_0()
-        {
-            var s = Progression.NewGame(Real, "Reprice");
-            var h = s.Hero(s.Party[0]);
-            var board = SkillHexProgress.Board(Real);
-            SkillHexProgress.Join(Real, h);
-            var pt = board.Frontier(SkillHexProgress.Owned(h).Nodes).First();
-            h.SkillPoints = board.Price(pt);
-            Assume.That(SkillHexProgress.Buy(Real, h, pt).Ok, Is.True);
-            h.SkillPoints = 100;
-            SaveMigrations.RepriceBoardNodes(s, Real);
-            Assert.That(h.SkillPoints, Is.EqualTo(100 - (board.Price(pt) - SaveMigrations.LegacyNodePrice)));
-            h.SkillPoints = 0;
-            SaveMigrations.RepriceBoardNodes(s, Real);
-            Assert.That(h.SkillPoints, Is.EqualTo(0));
-        }
     }
 }

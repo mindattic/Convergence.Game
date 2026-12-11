@@ -39,7 +39,7 @@ namespace Convergence.Tests
         public void An_older_save_without_the_field_migrates_with_none_seen()
         {
             var s = new SaveData { SeenCampTips = null };
-            var back = SaveMigrations.Migrate(s);
+            var back = SaveSync.Sync(s);
             Assert.That(back.SeenCampTips, Is.Not.Null.And.Empty);
         }
 

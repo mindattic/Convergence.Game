@@ -158,7 +158,7 @@ namespace Convergence.Tests
         public void An_older_save_is_migrated_with_the_starting_count()
         {
             var s = new SaveData { Version = 34, CampKitCount = 0 };
-            SaveMigrations.Migrate(s, null);
+            SaveSync.Sync(s, null);
             Assert.That(s.Version, Is.EqualTo(SaveData.CurrentVersion));
             Assert.That(s.CampKitCount, Is.EqualTo(CampKits.MigratedStart));
         }

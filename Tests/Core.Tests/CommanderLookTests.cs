@@ -49,7 +49,7 @@ namespace Convergence.Tests
             var old = new SaveData { Version = 29 };
             string json = SaveFiles.Serialize(old).Replace("\"CommanderPronouns\": \"TheyThem\",", "");
             Assume.That(json, Does.Not.Contain("CommanderPronouns"));
-            var back = SaveMigrations.Migrate(SaveFiles.Deserialize(json));
+            var back = SaveSync.Sync(SaveFiles.Deserialize(json));
             Assert.That(back.Version, Is.EqualTo(SaveData.CurrentVersion));
             Assert.That(back.CommanderPronouns, Is.EqualTo(CommanderPronouns.TheyThem));
         }
@@ -59,7 +59,7 @@ namespace Convergence.Tests
         {
             var old = new SaveData { Version = 29 };
             string json = SaveFiles.Serialize(old).Replace("\"CommanderPronouns\": \"TheyThem\",", "\"CommanderLook\": \"Male\", \"CommanderPronouns\": \"TheyThem\",");
-            var back = SaveMigrations.Migrate(SaveFiles.Deserialize(json));
+            var back = SaveSync.Sync(SaveFiles.Deserialize(json));
             Assert.That(back.CommanderPronouns, Is.EqualTo(CommanderPronouns.TheyThem));
         }
 
@@ -67,12 +67,12 @@ namespace Convergence.Tests
         public void The_pick_round_trips_and_unknown_values_read_as_the_default()
         {
             var s = new SaveData { CommanderPronouns = CommanderPronouns.HeHim };
-            var back = SaveMigrations.Migrate(SaveFiles.Deserialize(SaveFiles.Serialize(s)));
+            var back = SaveSync.Sync(SaveFiles.Deserialize(SaveFiles.Serialize(s)));
             Assert.That(back.CommanderPronouns, Is.EqualTo(CommanderPronouns.HeHim));
 
             string odd = SaveFiles.Serialize(s).Replace("\"CommanderPronouns\": \"HeHim\"", "\"CommanderPronouns\": 9");
             Assume.That(odd, Does.Contain("\"CommanderPronouns\": 9"));
-            var fixedUp = SaveMigrations.Migrate(SaveFiles.Deserialize(odd));
+            var fixedUp = SaveSync.Sync(SaveFiles.Deserialize(odd));
             Assert.That(fixedUp.CommanderPronouns, Is.EqualTo(CommanderPronouns.TheyThem));
         }
     }
