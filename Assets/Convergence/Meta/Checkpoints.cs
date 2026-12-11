@@ -277,6 +277,24 @@ namespace Convergence.Meta
                 pos == null || (legacy != null && Same(pos, legacy)) ? CheckpointAnchor(c, s, region) : RoadAnchor(region, road, pos));
         }
 
+        /// <summary>GG-T2677: how many of the region's entries a rest anchored at content index <paramref name="anchor"/>
+        /// (<see cref="Anchor"/>) would lock again: open now, locked after its <see cref="Progression.Relock"/>. The save is
+        /// left as it was.</summary>
+        public static int RelockCount(ContentDb c, SaveData s, ThemeDef region, int anchor)
+        {
+            if (s == null || region == null || anchor < -1) return 0;
+            int before = OpenCount(c, s, region);
+            bool had = s.RegionReach.TryGetValue(region.Id, out var old);
+            Progression.Relock(c, s, region.Id, anchor);
+            int after = OpenCount(c, s, region);
+            if (had) s.RegionReach[region.Id] = old;
+            else s.RegionReach.Remove(region.Id);
+            return Math.Max(0, before - after);
+        }
+
+        private static int OpenCount(ContentDb c, SaveData s, ThemeDef region) =>
+            Math.Min(Progression.Frontier(c, s, region) + 1, region.Entries.Count);
+
         /// <summary>Every hero on the roster to max HP (0 is full in the save).</summary>
         private static void HealAll(SaveData s)
         {

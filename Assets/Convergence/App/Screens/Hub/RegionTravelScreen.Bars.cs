@@ -88,7 +88,13 @@ namespace Convergence.App
             else if (act != null && !battle)
             {
                 bool seen = Progression.IsSeen(S, e);
-                var arrive = RowIcon.IconButton(seen ? "Rest" : "Arrive", RowKind.Station, () => { CloseBarSheet(); act(); }, "btn--primary", foot);
+                // GG-T2677: a rest again asks first, naming how many stops past it lock again
+                var arrive = RowIcon.IconButton(seen ? "Rest" : "Arrive", RowKind.Station, () =>
+                {
+                    CloseBarSheet();
+                    if (seen) ConfirmRest(e, "at " + name, act);
+                    else act();
+                }, "btn--primary", foot);
                 arrive.name = "travel-bar-arrive";
                 Ui.TapTip(arrive, Term(seen ? "Rest" : "Arrive", seen
                     ? "Rest here for free: every hero to full, and this becomes the checkpoint."
@@ -115,6 +121,18 @@ namespace Convergence.App
             return true;
         }
 
+        /// <summary>GG-T2677: Rest here asks first (<see cref="Confirm"/>), naming how many stops past the rested entry lock
+        /// again (<see cref="Checkpoints.RelockCount"/>); Rest runs <paramref name="rest"/>.</summary>
+        private void ConfirmRest(EntryDef at, string where, System.Action rest)
+        {
+            var region = Region;
+            if (region == null || at == null) return;
+            int n = Checkpoints.RelockCount(C, S, region, Checkpoints.Anchor(region, at));
+            string locks = n <= 0 ? "Nothing past it locks again."
+                : n == 1 ? "1 stop past it locks again." : $"{n} stops past it lock again.";
+            Confirm.Show($"Rest {where}? Every hero heals to full and it becomes the checkpoint. {locks}", "Rest", rest);
+        }
+
         /// <summary>The bar's camp control: Rest at a camp placed there (free), or Make camp on a passed battle the party stands
         /// on (a Camp Kit, <see cref="Checkpoints.MakeCamp"/>). Settlements are camps already: none.</summary>
         private void CampButton(RoadMajor m, bool reached, bool here, ThemeDef region, VisualElement foot)
@@ -127,7 +145,7 @@ namespace Convergence.App
                 var rest = RowIcon.IconButton("Rest at camp", RowKind.Home, () =>
                 {
                     CloseBarSheet();
-                    RegionScreen.Rested(Checkpoints.Rest(C, S, rid, camp), () => new RegionTravelScreen(rid, key));
+                    ConfirmRest(camp, "at camp", () => RegionScreen.Rested(Checkpoints.Rest(C, S, rid, camp), () => new RegionTravelScreen(rid, key)));
                 }, null, foot);
                 rest.name = "travel-bar-rest";
                 Ui.TapTip(rest, Term("Rest at camp", "Rest at your camp for free: every hero to full, and it becomes the checkpoint."), true);
