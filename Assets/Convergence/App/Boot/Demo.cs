@@ -80,7 +80,7 @@ namespace Convergence.App
 
         /// <summary>The demo's storyline: its chapters (DEMO.md §3, in play order, each with its stage, region, card key and
         /// preset), its cold open (<see cref="StorylineDef.Open"/>) and its last card (<see cref="StoryEndDef.Card"/>).</summary>
-        public static StorylineDef Storyline => App.Content?.TryStoryline(StorylineId);
+        public static StorylineDef Storyline => GameApp.I?.Content?.TryStoryline(StorylineId);
 
         /// <summary>The demo's chapters in play order (empty while content is not loaded).</summary>
         public static IReadOnlyList<ChapterDef> Segments => (IReadOnlyList<ChapterDef>)Storyline?.Chapters ?? System.Array.Empty<ChapterDef>();

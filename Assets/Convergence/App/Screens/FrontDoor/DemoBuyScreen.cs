@@ -41,7 +41,7 @@ namespace Convergence.App
             {
                 var c = chapters[i];
                 if (c == null) continue;
-                list.Add(new Chapter { Id = c.Id, Stage = Storylines.StartStage(App.Content, c), Theme = c.Region, CardKey = c.Card, Number = i + 1 });
+                list.Add(new Chapter { Id = c.Id, Stage = Storylines.StartStage(GameApp.I?.Content, c), Theme = c.Region, CardKey = c.Card, Number = i + 1 });
             }
             return list;
         }
