@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Convergence.Core.Content;
+using Convergence.Core.Rules;
 using Convergence.Meta;
 
 namespace Convergence.App
@@ -95,6 +96,104 @@ namespace Convergence.App
                     break;
             }
             app.Router.ResetTo(Card(end.Card, after));
+        }
+
+        /// <summary>GG-T2941: a fresh save built from <paramref name="chapter"/>'s preset (null without one): the party's
+        /// classes, the drills, tutorial and onboarding done, every campaign stage before the start stage cleared and the
+        /// chapter and region crawls up to it seen, each hero raised to the preset's level with its weapon and armor set
+        /// worn (an optional enchant on each piece) and its true wounds, then gold, bag, recipes, skill points, Camp Kits,
+        /// food, HP, a full orb bank and a full ability bar as the preset says.</summary>
+        public static Convergence.Meta.SaveData BuildSave(ContentDb c, ChapterDef chapter, string name)
+        {
+            var p = chapter?.Preset;
+            if (c == null || p == null) return null;
+            var classes = p.Party.Where(h => h != null && c.TryClass(h.Class) != null).Select(h => h.Class).ToList();
+            var s = Progression.NewGame(c, name, classes.Take(Progression.MaxPartySize).ToList());
+            foreach (var id in classes.Skip(Progression.MaxPartySize)) Summon.Join(c, s, id);
+            s.TutorialDone = true;
+            Drills.MarkAllCleared(c, s);
+            Onboarding.Finish(s);
+
+            var stages = c.CampaignStages();
+            string start = Storylines.StartStage(c, chapter);
+            int cleared = System.Math.Max(0, stages.FindIndex(x => string.Equals(x.Id, start, System.StringComparison.OrdinalIgnoreCase)));
+            for (int i = 0; i < cleared; i++) { s.ClearedStages.Add(stages[i].Id); BestiaryRegions.RecordStage(s, stages[i]); }
+            s.HighestClearedStage = cleared - 1;
+            for (var ch = Story.ChapterDue(c, s); ch != null; ch = Story.ChapterDue(c, s)) Story.MarkChapterSeen(c, s, ch);
+            int themeIndex = c.Campaign.Themes.FindIndex(t => t != null && start != null && t.Stages.Contains(start));
+            for (int i = 0; i <= themeIndex; i++)
+                if (c.Campaign.Themes[i].HasCrawl) Story.MarkRegionSeen(s, c.Campaign.Themes[i]);
+
+            int level = System.Math.Max(1, p.Level);
+            foreach (var hd in p.Party)
+            {
+                var h = hd == null ? null : s.Hero(hd.Class);
+                if (h == null) continue;
+                RaiseTo(c, h, level);
+                h.VariantPending = false;
+                h.SkillPoints = System.Math.Max(0, p.SkillPoints);
+                if (hd.Weapon != null && c.TryItem(hd.Weapon) != null) Wear(c, s, h, EquipmentSlot.Weapon, hd.Weapon);
+                var set = hd.ArmorSet != null && c.ArmorSets.TryGetValue(hd.ArmorSet, out var a) ? a : null;
+                foreach (var piece in set?.Pieces ?? new List<string>())
+                {
+                    var item = c.TryItem(piece);
+                    if (item == null || !Wear(c, s, h, item.Slot, item.Id)) continue;
+                    if (hd.ArmorEnchant != null && h.Armor.TryGetValue(item.Slot, out var worn) && worn != null) worn.Enchant = hd.ArmorEnchant;
+                }
+                h.TrueWounds = System.Math.Max(0, hd.TrueWounds);
+                if (p.HpPercent < 100)
+                {
+                    int max = Progression.Preview(c, h).MaxHp;
+                    h.Hp = System.Math.Max(1, max * System.Math.Max(0, p.HpPercent) / 100);
+                }
+                if (p.FullBar) FillBar(c, s, h);
+            }
+
+            s.Gold = System.Math.Max(0, p.Gold);
+            foreach (var kv in p.Bag ?? new Dictionary<string, int>())
+                if (c.TryItem(kv.Key) is ItemDef bagItem) s.AddItem(bagItem.Id, System.Math.Max(1, kv.Value));
+            foreach (var r in p.Recipes ?? new List<string>()) if (!string.IsNullOrWhiteSpace(r)) s.DiscoveredRecipes.Add(r);
+            if (p.CampKits > 0) CampKits.Earn(s, p.CampKits);
+            if (p.Food > 0) s.World.Food = p.Food; // GG-T2943 moves food off World; no SaveData field yet
+            if (p.FullOrbs)
+            {
+                TravelRules.SetOut(s);
+                s.CarriedMana = Convergence.Core.Battle.BattleConfig.PartyManaCapacity;
+            }
+            Codex.Sync(c, s);
+            (s.CodexRead ??= new HashSet<string>()).UnionWith(s.Codex);
+            return s;
+        }
+
+        /// <summary>Raises a hero to <paramref name="level"/> the way leveling would (as ScenarioBuilder.RaiseTo).</summary>
+        private static void RaiseTo(ContentDb c, HeroSave h, int level)
+        {
+            int from = Progression.Level(h);
+            if (from >= level) return;
+            h.TotalXp = Formulas.TotalXpForLevel(level);
+            h.SkillPoints += Formulas.SkillPointsForLevelUp(from, level);
+            Progression.TrainTo(c, h);
+        }
+
+        /// <summary>Puts <paramref name="itemId"/> in the bag and on <paramref name="h"/>; takes it back out when it won't go on.</summary>
+        private static bool Wear(ContentDb c, Convergence.Meta.SaveData s, HeroSave h, EquipmentSlot slot, string itemId)
+        {
+            s.AddItem(itemId, 1);
+            if (Equipment.Equip(c, s, h, slot, itemId).Ok) return true;
+            s.AddItem(itemId, -1);
+            return false;
+        }
+
+        /// <summary>Every empty unlocked bar slot takes the next known ability not yet on the bar.</summary>
+        private static void FillBar(ContentDb c, Convergence.Meta.SaveData s, HeroSave h)
+        {
+            int unlocked = Progression.UnlockedSlots(s);
+            var spare = h.Known.Where(id => id != null && !h.Bar.Contains(id)).ToList();
+            for (int slot = 0, k = 0; slot < unlocked && k < spare.Count; slot++)
+            {
+                if (slot < h.Bar.Count && h.Bar[slot] != null) continue;
+                while (k < spare.Count && !Abilities.Assign(c, s, h, slot, spare[k++]).Ok) { }
+            }
         }
 
         /// <summary>The chapter ids of <paramref name="storyline"/>, in play order (empty for none).</summary>
