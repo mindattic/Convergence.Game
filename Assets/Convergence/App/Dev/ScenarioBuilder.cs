@@ -27,6 +27,9 @@ namespace Convergence.App.Dev
         public string Screen;
         /// <summary>GG-T2635: a region list target's region and the entry key it opens scrolled to (Screen "region:&lt;theme&gt;").</summary>
         public string Region, Entry;
+        /// <summary>GG-T2963: a settlement target's settlements.json id (Screen "settlement:&lt;id&gt;"): the party arrives there
+        /// (<see cref="Checkpoints.Arrive"/>), camped, and lands on the hub showing its camp-settlement section.</summary>
+        public string Settlement;
     }
 
     /// <summary>What <see cref="ScenarioBuilder.Build"/> made: the save and how each gap was filled.</summary>
@@ -182,6 +185,24 @@ namespace Convergence.App.Dev
                     camp.Screen = "region:" + theme.Id;
                     return camp;
                 }
+                case "screen" when arg != null && arg.StartsWith("settlement:", StringComparison.OrdinalIgnoreCase):
+                {
+                    // GG-T2963: "screen:settlement:<id>" - every campaign stage before the region's Settlement entry cleared,
+                    // the party arrived there, camped. HubScreen.SettlementHere finds the region through RegionScreen.NextRegion,
+                    // so the next stage must stand after the settlement in the same region.
+                    string sid = arg.Substring("settlement:".Length).Trim();
+                    var (theme, at) = FindSettlement(c, sid);
+                    if (theme == null) throw new ArgumentException($"no region lists the settlement '{sid}' (add it with the settlements field)");
+                    string stage = theme.Entries.Skip(at + 1).FirstOrDefault(e => e != null && e.Kind == EntryKind.Stage)?.Id
+                        ?? throw new ArgumentException($"settlement '{sid}' has no stage after it in region '{theme.Id}' (place it before one)");
+                    var camp = Camp(stages.FindIndex(x => string.Equals(x.Id, stage, StringComparison.OrdinalIgnoreCase)));
+                    camp.Kind = ScenarioKind.Screen;
+                    camp.Region = theme.Id;
+                    camp.Entry = Progression.EntryKey(theme.Entries[at]);
+                    camp.Screen = "settlement:" + theme.Entries[at].Id;
+                    camp.Settlement = theme.Entries[at].Id;
+                    return camp;
+                }
                 case "screen":
                 {
                     var camp = Camp(CampUnlocks.StagesBeforeStation(c, CampUnlocks.Caravan));
@@ -199,12 +220,13 @@ namespace Convergence.App.Dev
         public static ScenarioResult Build(ContentDb c, ScenarioDef def)
         {
             def = def ?? new ScenarioDef();
+            SetSettlements(c, def.Settlements); // GG-T2963: before Resolve, so a settlement target finds its entry
             var target = Resolve(c, def.Target);
             var stages = c.CampaignStages();
 
             // Progress overrides where Camp/Screen targets stand (a battle target always clears exactly what precedes it).
             int cleared = target.StageIndex;
-            if (target.Kind != ScenarioKind.Battle && !ScenarioDef.IsAuto(def.Progress))
+            if (target.Kind != ScenarioKind.Battle && target.Settlement == null && !ScenarioDef.IsAuto(def.Progress))
             {
                 if (ScenarioDef.IsWord(def.Progress, "none")) cleared = 0;
                 else if (ScenarioDef.Int(def.Progress) is int n) cleared = n;
@@ -262,7 +284,14 @@ namespace Convergence.App.Dev
 
             if (def.Food is int food) s.Food = Math.Max(0, food);
             SetCamps(c, s, def.Camps, def.Checkpoint);
-            if (!(def.Camped ?? false))
+            if (target.Settlement != null)
+            {
+                // GG-T2963: the party reaches the settlement and rests there (camped, its checkpoint, its restocks in).
+                var (theme, at) = FindSettlement(c, target.Settlement);
+                var r = Checkpoints.Arrive(c, s, theme.Id, at);
+                if (!r.Ok) throw new ArgumentException($"settlement '{target.Settlement}': {r.Message}");
+            }
+            else if (!(def.Camped ?? false))
             {
                 TravelRules.SetOut(s);
                 s.CarriedMana = Math.Max(0, def.CarriedOrbs ?? 0) * BattleConfig.ManaPointsPerOrb;
@@ -390,6 +419,54 @@ namespace Convergence.App.Dev
                 Requests.Meet(s, r);
                 if (state == "held" && s.Count(r.Item) == 0) s.AddItem(r.Item, 1);
                 if (state == "joined") s.Requests[r.Id].Joined = true;
+            }
+        }
+
+        /// <summary>GG-T2963: the region listing Settlement entry <paramref name="id"/> and the entry's index, else (null, -1).</summary>
+        private static (ThemeDef theme, int at) FindSettlement(ContentDb c, string id)
+        {
+            foreach (var t in c.Campaign.Themes)
+            {
+                int at = t == null ? -1 : t.Entries.FindIndex(e => e != null && e.Kind == EntryKind.Settlement && string.Equals(e.Id, id, StringComparison.OrdinalIgnoreCase));
+                if (at >= 0) return (t, at);
+            }
+            return (null, -1);
+        }
+
+        /// <summary>GG-T2963 (shots only, never shipped content): <see cref="ScenarioDef.Settlements"/> into the in-memory
+        /// ContentDb (settlements.json ships [] and campaign.json lists no Settlement entry): each SettlementDef replaces one of
+        /// the same id, and its Settlement entry, taken out of every region first (idempotent across re-lands), goes right
+        /// after <see cref="ScenarioSettlement.After"/> in that entry's region.</summary>
+        private static void SetSettlements(ContentDb c, List<ScenarioSettlement> settlements)
+        {
+            if (settlements == null) return;
+            foreach (var ss in settlements)
+            {
+                if (ss == null) continue;
+                if (string.IsNullOrWhiteSpace(ss.Id)) throw new ArgumentException("settlements: each needs an id");
+                if (string.IsNullOrWhiteSpace(ss.After)) throw new ArgumentException($"settlements: '{ss.Id}' needs after (a stage id or entry key)");
+                string id = ss.Id.Trim(), after = ss.After.Trim();
+                foreach (var t in c.Campaign.Themes)
+                    t?.Entries.RemoveAll(e => e != null && e.Kind == EntryKind.Settlement && string.Equals(e.Id, id, StringComparison.OrdinalIgnoreCase));
+                ThemeDef theme = null;
+                int at = -1;
+                foreach (var t in c.Campaign.Themes)
+                {
+                    if (t == null || (!string.IsNullOrWhiteSpace(ss.Region) && !string.Equals(t.Id, ss.Region.Trim(), StringComparison.OrdinalIgnoreCase))) continue;
+                    at = t.Entries.FindIndex(e => e != null && (string.Equals(Progression.EntryKey(e), after, StringComparison.OrdinalIgnoreCase)
+                        || string.Equals(e.Id, after, StringComparison.OrdinalIgnoreCase)));
+                    if (at >= 0) { theme = t; break; }
+                }
+                if (theme == null) throw new ArgumentException($"settlements: '{id}': no region has an entry '{after}'");
+                foreach (var item in (ss.Restock ?? new Dictionary<CraftStation, List<string>>()).Values.SelectMany(x => x ?? new List<string>()))
+                    if (c.TryItem(item) == null) throw new ArgumentException($"settlements: '{id}' restock: unknown item '{item}'");
+                c.Settlements[id] = new SettlementDef
+                {
+                    Id = id, Name = SettlementDef.NameKey(id), Region = theme.Id, Inn = ss.Inn ?? true,
+                    Npcs = ss.Npcs ?? new List<string>(), QuestGivers = ss.QuestGivers ?? new List<string>(),
+                    Restock = ss.Restock ?? new Dictionary<CraftStation, List<string>>(),
+                };
+                theme.Entries.Insert(at + 1, new EntryDef { Kind = EntryKind.Settlement, Id = id, Name = ss.Name });
             }
         }
 

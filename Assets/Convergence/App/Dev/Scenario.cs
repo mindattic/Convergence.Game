@@ -16,7 +16,8 @@ namespace Convergence.App.Dev
         /// <summary>"first-boss", "boss:N" (1-based), "boss:&lt;classId&gt;", "final-boss", "stage:&lt;id&gt;",
         /// "region:&lt;theme&gt;" or "region:&lt;theme&gt;:&lt;entry&gt;" (GG-T2635: that region's list, scrolled to the entry, a stage id
         /// or entry key, every stage before it cleared; the first stage by default), "screen:&lt;StartScreens id&gt;" (screen:region:&lt;theme&gt;
-        /// is the region list as the save stands) or "camp" (the default: the hub).</summary>
+        /// is the region list as the save stands; GG-T2963: screen:settlement:&lt;id&gt; is the camped hub at that Settlement entry, every
+        /// stage before it cleared) or "camp" (the default: the hub).</summary>
         public string Target;
         public string Name;
         /// <summary>Class ids for the party; the default is the starting trio plus the story recruits due by then.</summary>
@@ -64,6 +65,10 @@ namespace Convergence.App.Dev
         /// put into the in-memory ContentDb for this scenario (requests.json ships []), each standing where
         /// <see cref="ScenarioRequest.State"/> says, so the region badges, the battle callout and the results hand-over show.</summary>
         public List<ScenarioRequest> Requests;
+        /// <summary>GG-T2963 (shots only, never shipped content): settlements (<see cref="Convergence.Core.Content.SettlementDef"/>)
+        /// put into the in-memory ContentDb (settlements.json ships [], campaign.json lists no Settlement entry), each with its
+        /// Settlement entry right after <see cref="ScenarioSettlement.After"/>; a "screen:settlement:&lt;id&gt;" target lands there.</summary>
+        public List<ScenarioSettlement> Settlements;
         /// <summary>GG-T2689: Camping entries placed on region lists (<see cref="Convergence.Meta.SaveData.Camps"/>), each after
         /// an entry the party has passed.</summary>
         public List<ScenarioCamp> Camps;
@@ -98,6 +103,18 @@ namespace Convergence.App.Dev
     {
         public string Id, Hero, Entry, Item, Source;
         public string State;
+    }
+
+    /// <summary>GG-T2963: a <see cref="ScenarioDef.Settlements"/> entry: the settlement's id, <see cref="After"/> (the entry it
+    /// follows, a stage id or entry key; keep a stage of the same region after it, since the hub finds the region through the
+    /// next stage), an optional <see cref="Region"/> to search, the entry's label (<see cref="Name"/>; blank shows the id),
+    /// whether it has an Inn (default true), its Talk dialogue ids, quest ids and per-station restock materials.</summary>
+    public sealed class ScenarioSettlement
+    {
+        public string Id, Region, After, Name;
+        public bool? Inn;
+        public List<string> Npcs, QuestGivers;
+        public Dictionary<Convergence.Core.Content.CraftStation, List<string>> Restock;
     }
 
     /// <summary>GG-T2689: a camp on a region's list: <see cref="Region"/> (a campaign theme id) and <see cref="After"/>, the

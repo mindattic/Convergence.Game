@@ -1,0 +1,4 @@
+{
+  "target": "screen:settlement:scenario-hollowford",
+  "settlements": [{ "id": "scenario-hollowford", "after": "greenvalley-04", "name": "Hollowford", "inn": true, "restock": { "Forge": ["mat_troll_hide"] } }]
+}

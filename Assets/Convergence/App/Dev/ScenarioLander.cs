@@ -71,7 +71,8 @@ namespace Convergence.App.Dev
             {
                 if (shown is not HubScreen) return;
                 app.Router.Changed -= OnShown;
-                if (t.Kind == ScenarioKind.Screen && t.Region != null) app.Router.Push(new RegionTravelScreen(t.Region, t.Entry)); // GG-T2635
+                if (t.Settlement != null) { } // GG-T2963: the camped hub is the target: its camp-settlement section
+                else if (t.Kind == ScenarioKind.Screen && t.Region != null) app.Router.Push(new RegionTravelScreen(t.Region, t.Entry)); // GG-T2635
                 else if (t.Kind == ScenarioKind.Screen && Automation.StartScreens.TryGet(t.Screen, out var screen)) app.Router.Push(screen);
                 else if (t.Kind == ScenarioKind.Battle && t.Drill) app.Router.Push(new BattleScreen(t.StageId));
                 else if (t.Kind == ScenarioKind.Battle && def.RealLaunch) StageLauncher.Launch(t.StageId, false);
