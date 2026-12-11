@@ -15,5 +15,6 @@
     "Action": "Credits",
     "Card": "crawl:ending"
   },
-  "CarryOver": []
+  "CarryOver": [],
+  "Pioneer": "crawl:story/cdos/pioneer"
 }

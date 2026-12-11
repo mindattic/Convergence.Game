@@ -41,6 +41,7 @@ are strings).
 | `Chapters` | list of ChapterDef | The chapters in play order. At least one. |
 | `End` | StoryEndDef | What happens after the last chapter (section 4). |
 | `CarryOver` | list of flag ids | Flags this storyline hands on to what follows it (section 5). |
+| `Pioneer` | crawl key, optional | The Pioneer Pack thank-you words shown when the pack is claimed in this storyline; one of its own `crawl:story/<id>/` keys (section 5). `cdos` names `crawl:story/cdos/pioneer`. |
 
 ### ChapterDef
 
@@ -131,18 +132,39 @@ App/Screens/FrontDoor/DemoBuyScreen.cs) read this file.
 `CarryOver` lists flag ids (plain non-empty strings, PascalCase by convention) that this storyline hands to whatever is
 played after it: the `End.Next` storyline, or a different storyline the player starts later on the same profile (the
 full game after the demo). The validator only checks that no flag is empty; the meaning of each flag is code that reads
-it. **Not built yet:** the runner (GG-T2926) records the flags in the save when the storyline's end is reached, and the
-reader that acts on each flag belongs to the ticket that adds it.
+it. The runner (GG-T2926) acts on the flags when the storyline's end is reached; the reader of each flag belongs to the
+ticket that adds it.
 
-The first one is **`PioneerPack`** (GG-T2921): `cdos-demo` will list it (today its `CarryOver` is empty), finishing the
-demo records it with the date, and the full game, on its first launch, grants the Pioneer Pack once (a claimed flag
-stops a second grant) and shows the thank-you card. *Why flags, not copied saves:* a demo or a part one runs on preset
-saves, so its gold and gear are not the next story's to inherit; a named flag carries exactly the promise ("you finished
-the demo") and lets the reader decide what it is worth.
+### `PioneerPack` (GG-T2921, built in GG-T2936/GG-T2937)
+
+`cdos-demo` lists `PioneerPack`. What it does, all in `Meta/PioneerPack.cs`:
+
+- **Where it lives: the device wallet, not a save.** Finishing the demo calls `PioneerPack.RecordDemoCompleted`, which
+  sets `AccountWallet.DemoCompletedUtc` (the date of the first completion only; a replay changes nothing). *Why the
+  wallet:* demo chapters run on throwaway preset saves, so there is no save to carry; the wallet is per login on the
+  device and is already where paid and earned account-wide things (Shards, cosmetics, ownership) live.
+- **When it is due:** `PioneerPack.Due(wallet, demoActive)`: the demo was finished on this login, the pack is not yet
+  claimed, and the demo is not what is running. The full game shows the thank-you card (the `Pioneer` crawl,
+  `crawl:story/cdos/pioneer`, from Prose) and grants the pack.
+- **Once only:** `PioneerPack.Claim` grants it and sets `AccountWallet.PioneerClaimed`; a second claim grants nothing,
+  on any save slot. A new save slot does not get a second pack.
+- **Contents** (a static def, checked against items.json by `PioneerPack.Validate`, which content validation runs at
+  boot): 5 healing potions, 2 hi-potions, early crafting materials (iron ore 6, leather 4, cloth 4, wood plank 4, wolf
+  pelt 2), one Camp Kit (still under the Camp Kit cap), and the **Pioneer portrait frame** (`frame_pioneer`, cosmetic
+  source `pioneer`). **No gear.** Every item must be a consumable or crafting material sold by the Merchant at tier 2
+  or below (what clearing region 1 opens).
+- *Why a boost, not a skip:* the pack is a thank-you, not a shortcut. Potions and a Camp Kit soften the first hard
+  nights of attrition, the materials buy one early forge upgrade, and the frame is a visible badge; none of it is
+  power the player would not have by the end of region 1, so the full game's early balance, its first upgrades and its
+  difficulty curve stay intact for everyone, pioneer or not. Gear or gold would skip the very loop the early game
+  teaches.
+- *Why flags, not copied saves:* a demo or a part one runs on preset saves, so its gold and gear are not the next
+  story's to inherit; a named flag carries exactly the promise ("you finished the demo") and lets the reader decide
+  what it is worth.
 
 ## 6. Crawl keys and the `crawl:story/<id>/<name>` namespace
 
-Every crawl a storyline names (`Open`, each chapter's `Card`, `End.Card`) must start `crawl:` and be either:
+Every crawl a storyline names (`Open`, each chapter's `Card`, `End.Card`, `End.Page`, `Pioneer`) must start `crawl:` and be either:
 
 - **an existing crawl** that the game already defines in `ProseText.Keys` (`crawl:opening/<n>`, `crawl:chapter/<id>`,
   `crawl:region/<theme>`, `crawl:ending`, `crawl:dialogue/<id>`), so the full game reuses its campaign crawls as they

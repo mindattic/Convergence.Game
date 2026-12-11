@@ -218,6 +218,7 @@ namespace Convergence.App
             ContentProblems = ContentLoader.Validate(db, file => Art.Exists(Art.PortraitFolder + file));
             StoreCatalog.UseOffers(db);
             ContentProblems.AddRange(Offers.Validate(db)); // GG-T2580: Meta's offers.json checks (Core can't see the catalogue)
+            ContentProblems.AddRange(PioneerPack.Validate(db, CosmeticLooks.All)); // GG-T2937: pack items and frame (Meta)
             db.HasBreedMask = classId => BreedArt.ClassHasMask(db, classId); // GG-T1774: only masked art rolls a breed
             foreach (var p in ContentProblems) Debug.LogWarning("[Content] " + p);
             Debug.Log($"[GameApp] content: {db.Classes.Count} classes, {db.Abilities.Count} abilities, {db.Items.Count} items, {db.Stages.Count} stages");

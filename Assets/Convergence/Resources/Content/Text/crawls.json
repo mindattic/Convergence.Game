@@ -469,6 +469,24 @@
           "Finish the demo, buy the game, get the Pioneer Pack."
         ]
       }
+    },
+    "crawl:story/cdos/pioneer": {
+      "key": "crawl:story/cdos/pioneer",
+      "id": "crawl-story-cdos-pioneer",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0d637ddd8d451a5efec6a1a8276f90332812e8f56b562e9243cd9d17b0a2824e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "title": "The Pioneer Pack",
+        "paragraphs": [
+          "You walked the moors before the waking. Thank you for coming back for the whole road.",
+          "The Pioneer Pack is in your bag: healing potions, a few hi-potions, early forge materials and a Camp Kit. The Pioneer frame is yours for your portrait.",
+          "It will not carry you. It will get you through the first hard nights."
+        ]
+      }
     }
   }
 }

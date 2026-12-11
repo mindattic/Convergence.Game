@@ -114,6 +114,30 @@ One screen, reached after the last card and from the title:
 - *Why:* store guidelines and player trust: one clear price, the platform's own purchase flow, and a demo that ends on
   the promise of the full road rather than a paywall pop-up.
 
+### Delivery: one app or two, and how the Pioneer Pack finds the player
+
+**Mobile (Google Play, App Store): one app.** Ship the demo and the full game as the same app, free to download, with
+a one-time **$4.99 unlock** (a non-consumable purchase) on the buy page. This is the free-trial pattern Apple's App
+Review Guidelines give for non-subscription apps (3.1.1: a free trial, then a non-consumable full unlock; 2.2: demos
+and trial versions do not belong on the store as their own apps), and Google Play supports it the same way. *Why:*
+the player keeps **the same install, the same save folder and the same device wallet**, so the Pioneer Pack needs no
+transfer at all: the demo records the completion in the wallet, the unlock flips ownership in the same wallet, and
+`PioneerPack.Due` sees both on the next launch. One store page also gathers every rating and review in one place, and
+restore-purchases brings the unlock back on a new device. It is still "no in-app purchases" in spirit: one price,
+bought once, nothing consumable (state it on the store page as "Free to try, $4.99 to unlock the full game").
+
+**If the demo and full game ship as separate apps** (Steam's demo app, or a platform that requires two listings):
+- **Steam (PC):** make both builds read the **same save folder** (same company and product name, so the same
+  `persistentDataPath`), so the full game finds the demo's wallet with `DemoCompletedUtc` set. Steam demos are
+  separate app ids by design and the folder share is the only link they need.
+- **Mobile, two apps:** two apps cannot read each other's storage, so the flag must travel through **cloud save**
+  (Play Games Services saved games / iCloud) under the same store login; the wallet is already per login
+  (`AccountWalletStore.KeyOf`).
+
+*Why the one-app route is the recommendation:* it is the only one where the carry-over cannot fail (no folder naming
+to keep in step, no cloud round trip, no login mismatch), and it costs nothing extra to build; the separate-app routes
+work but each adds one more way for a pioneer to miss the pack they were promised.
+
 ## 6. New names, proposed for Prose
 
 All proposals, to be Prose entities with edges (GG-T2731 process step 3) once the owner approves:
@@ -133,6 +157,7 @@ kin-circles and guest law, the Flame-Throne trial, the Infernalists, the Spire M
 3. **The Oni and the Crystal Brute as non-Guardians.** The demo uses them as a pass terror and a trial beast. Default
    yes: their engine roles are never shown, so the full game's Guardian intros still land.
 4. **Six lands or eight.** Default six (time box and spoiler distance); the Ashfells and Hoarfrost stay dark.
-5. **Carry-over.** Default none (presets). A "your demo heroes are waiting" carry-over could lift conversion but does
+5. **Carry-over.** Decided: no heroes or gear carry over (presets); finishing the demo earns the **Pioneer Pack**
+   in the full game (STORYLINES.md 5, delivery above). Was: default none (presets). A "your demo heroes are waiting" carry-over could lift conversion but does
    not fit a parallel cast.
 6. **POV names and genders** above are placeholders for Prose.

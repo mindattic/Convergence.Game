@@ -90,11 +90,15 @@ namespace Convergence.Core.Content
         public List<ChapterDef> Chapters = new List<ChapterDef>();
         public StoryEndDef End = new StoryEndDef();
         public List<string> CarryOver = new List<string>();
+        /// <summary>GG-T2937: the crawl key of the Pioneer Pack thank-you words shown when the pack is claimed in this
+        /// storyline (optional; the full game's own, e.g. crawl:story/cdos/pioneer; payload paragraphs in order).</summary>
+        public string Pioneer;
 
         public ChapterDef TryChapter(string id) =>
             id == null ? null : Chapters.Find(c => c != null && string.Equals(c.Id, id, StringComparison.OrdinalIgnoreCase));
 
-        /// <summary>Every crawl key the storyline names (opening, chapter cards, last card, buy page), nulls skipped.</summary>
+        /// <summary>Every crawl key the storyline names (opening, chapter cards, last card, buy page, Pioneer Pack
+        /// thank-you), nulls skipped.</summary>
         public IEnumerable<string> CrawlKeys()
         {
             if (!string.IsNullOrWhiteSpace(Open)) yield return Open;
@@ -102,6 +106,7 @@ namespace Convergence.Core.Content
                 if (!string.IsNullOrWhiteSpace(c?.Card)) yield return c.Card;
             if (!string.IsNullOrWhiteSpace(End?.Card)) yield return End.Card;
             if (!string.IsNullOrWhiteSpace(End?.Page)) yield return End.Page; // GG-T2927: the buy page's words
+            if (!string.IsNullOrWhiteSpace(Pioneer)) yield return Pioneer; // GG-T2937: the Pioneer Pack thank-you
         }
     }
 
@@ -228,6 +233,8 @@ namespace Convergence.Core.Content
                 }
                 else if (end.Next != null) problems.Add($"{at}: End.Next is set but End.Action is {end.Action}");
                 if (end.Page != null && end.Action != StoryEndAction.BuyPage) problems.Add($"{at}: End.Page is set but End.Action is {end.Action}"); // GG-T2927
+                if (s.Pioneer != null && !s.Pioneer.StartsWith(Key(s.Id, ""), StringComparison.Ordinal))
+                    problems.Add($"{at}: Pioneer '{s.Pioneer}' is not one of its own crawls ({Key(s.Id, "")}<name>)"); // GG-T2937
                 foreach (var f in s.CarryOver ?? new List<string>())
                     if (string.IsNullOrWhiteSpace(f)) problems.Add($"{at}: an empty CarryOver flag");
             }

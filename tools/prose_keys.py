@@ -303,7 +303,7 @@ def game_keys(content: dict) -> dict:
         if not isinstance(s, dict):
             continue
         end = s.get("End") or {}
-        cards = [s.get("Open"), end.get("Card"), end.get("Page")] + [c.get("Card") for c in s.get("Chapters") or [] if isinstance(c, dict)]  # GG-T2927: Page, the buy page's words
+        cards = [s.get("Open"), end.get("Card"), end.get("Page"), s.get("Pioneer")] + [c.get("Card") for c in s.get("Chapters") or [] if isinstance(c, dict)]  # GG-T2927: Page, the buy page's words; GG-T2937: Pioneer, the Pioneer Pack thank-you
         for key in cards:
             if key and key.startswith("crawl:story/"):
                 keys[key] = "crawl"
