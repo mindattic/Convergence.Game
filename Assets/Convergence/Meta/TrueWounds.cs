@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Convergence.Core.Battle;
+using Convergence.Core.Content;
 
 namespace Convergence.Meta
 {
@@ -53,11 +54,29 @@ namespace Convergence.Meta
             return hurt;
         }
 
-        /// <summary>A settlement's rest: every true wound on the roster is healed.</summary>
-        public static void HealAll(SaveData s)
+        /// <summary>A settlement's rest: every true wound on the roster is healed. Returns each hero healed (class id) with
+        /// the wounds it had, in roster order (GG-T2687: the arrival names them, <see cref="HealedLine"/>).</summary>
+        public static List<(string ClassId, int Wounds)> HealAll(SaveData s)
         {
-            if (s == null) return;
-            foreach (var h in s.Roster) if (h != null) h.TrueWounds = 0;
+            var healed = new List<(string ClassId, int Wounds)>();
+            if (s == null) return healed;
+            foreach (var h in s.Roster)
+            {
+                if (h == null) continue;
+                if (h.TrueWounds > 0) healed.Add((h.ClassId, h.TrueWounds));
+                h.TrueWounds = 0;
+            }
+            return healed;
+        }
+
+        /// <summary>GG-T2687: the arrival's line naming the wounds a settlement healed ("True wounds healed: Ranger (2),
+        /// Cleric."), or null when none were.</summary>
+        public static string HealedLine(ContentDb c, List<(string ClassId, int Wounds)> healed)
+        {
+            if (healed == null || healed.Count == 0) return null;
+            var names = healed.Select(x => (c?.TryClass(x.ClassId)?.Name ?? x.ClassId) + (x.Wounds > 1 ? $" ({x.Wounds})" : ""));
+            int total = healed.Sum(x => x.Wounds);
+            return $"True wound{(total == 1 ? "" : "s")} healed: {string.Join(", ", names)}.";
         }
     }
 }

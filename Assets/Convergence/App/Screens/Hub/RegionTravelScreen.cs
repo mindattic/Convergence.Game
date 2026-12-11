@@ -103,6 +103,7 @@ namespace Convergence.App
             var st = RegionRoad.State(S, region.Id);
             if (st.Fight != null && pending == null) body.schedule.Execute(ResumeFight); // GG-T2846
             int progress = PartyProgress(model, region);
+            WoundFlag(model, progress, body); // GG-T2687 (§34.7): wounded heroes, and where they heal
             int atPos = model.PositionIndex(st.At);
             var byKey = stops = new Dictionary<string, VisualElement>(System.StringComparer.OrdinalIgnoreCase);
 
@@ -166,6 +167,61 @@ namespace Convergence.App
             for (int i = 0; i < model.Majors.Count; i++)
                 if (!Progression.IsPassed(C, S, region, Checkpoints.Anchor(region, model.Majors[i].Entry))) return i;
             return model.Majors.Count - 1;
+        }
+
+        /// <summary>GG-T2687 (§34.7): the flag at the top of the road while any hero carries a true wound: who is wounded
+        /// (each with its max-HP pip), that a settlement heals them, and the next settlement on this road (or the next
+        /// region's). One marquee line; tapping it opens the true-wound card with each hero's max HP lost.</summary>
+        private void WoundFlag(RegionRoad model, int progress, VisualElement body)
+        {
+            var hurt = S.Roster.Where(h => h != null && h.TrueWounds > 0)
+                .OrderBy(h => S.Party.Contains(h.ClassId) ? 0 : 1).ToList();
+            if (hurt.Count == 0) return;
+            RoadMajor next = null;
+            for (int i = System.Math.Max(0, progress); i < model.Majors.Count && next == null; i++)
+                if (model.Majors[i]?.Kind == RoadNodeKind.Settlement) next = model.Majors[i];
+            string town = next != null ? SettlementName(next) : null;
+            string where = town != null ? "Heals at a settlement: next is " + town : "Heals at a settlement: none left on this road";
+            string who = string.Join(", ", hurt.Select(h => $"{C.TryClass(h.ClassId)?.Name ?? h.ClassId} {TrueWoundUi.Badge(h.TrueWounds)}"));
+
+            var flag = new VisualElement { name = "travel-wounds" };
+            flag.style.flexDirection = FlexDirection.Row;
+            flag.style.alignItems = Align.Center;
+            flag.style.flexShrink = 0;
+            flag.style.overflow = Overflow.Hidden;
+            flag.style.marginLeft = flag.style.marginRight = Space.S16;
+            flag.style.marginTop = Space.S8;
+            flag.style.paddingLeft = flag.style.paddingRight = Space.S16;
+            flag.style.paddingTop = flag.style.paddingBottom = Space.S8;
+            flag.style.borderTopLeftRadius = flag.style.borderTopRightRadius = flag.style.borderBottomLeftRadius = flag.style.borderBottomRightRadius = 12;
+            flag.style.backgroundColor = new Color(0.22f, 0.05f, 0.06f, 0.9f); // TrueWoundUi's lost-HP segment
+            var line = new MarqueeLabel($"Wounded: {who} · {where}") { name = "travel-wounds-line" };
+            line.AddToClassList("kit-caption");
+            line.AddToClassList("bad");
+            flag.Add(line);
+            body.Insert(0, flag);
+            Ui.TapTip(flag, () =>
+            {
+                var lines = hurt.Select(h =>
+                {
+                    int max = Progression.Preview(C, h).MaxHp;
+                    float scale = TrueWoundRules.Scale(h);
+                    int baseMax = scale > 0f ? (int)System.Math.Round(max / scale) : max;
+                    return $"{C.TryClass(h.ClassId)?.Name ?? h.ClassId}: {h.TrueWounds} wound{(h.TrueWounds == 1 ? "" : "s")}, max HP {max} of {baseMax}.";
+                });
+                string heal = town != null ? $"Reaching {town} heals them all." : "No settlement is left on this road: the next region's heals them.";
+                return Ui.WithLive(C.TryTerm(TrueWoundUi.Term) ?? Term("True wound", "A hero knocked out takes a true wound: less max HP until a settlement heals it."),
+                    string.Join(" ", lines) + " " + heal);
+            }, false);
+        }
+
+        /// <summary>A settlement bar's name: its entry's, else its <see cref="SettlementDef"/>'s, else its id.</summary>
+        private string SettlementName(RoadMajor m)
+        {
+            var e = m?.Entry;
+            if (e == null) return null;
+            if (!string.IsNullOrEmpty(e.Name)) return e.Name;
+            return C.Settlements.TryGetValue(e.Id ?? "", out var t) && !string.IsNullOrEmpty(t?.Name) ? t.Name : e.Id;
         }
 
         private string MajorName(RoadMajor m)

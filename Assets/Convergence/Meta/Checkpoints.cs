@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Convergence.Core.Content;
 
 namespace Convergence.Meta
@@ -19,6 +20,10 @@ namespace Convergence.Meta
     /// <see cref="CampRestService.InnNight"/>); a camp's never grants it.</summary>
     public static class Checkpoints
     {
+        /// <summary>The line every rest's message starts with; a settlement's adds the wounds healed and what was restocked
+        /// after it (a settlement Inn night swaps this lead for its own, HubScreen).</summary>
+        public const string RestedLine = "The party is fully rested";
+
         /// <summary>A Camping entry for the merged view: <paramref name="after"/> is the followed entry's
         /// <see cref="Progression.EntryKey"/> ("" = the region's start).</summary>
         public static EntryDef CampEntry(string after) => new EntryDef { Kind = EntryKind.Camp, Id = after ?? "" };
@@ -113,9 +118,11 @@ namespace Convergence.Meta
                     return Result.Fail("Rest only at a camp or a settlement");
             }
             HealAll(s);
+            string healed = null;
             if (at.Kind == EntryKind.Settlement)
             {
-                TrueWoundRules.HealAll(s); // GG-T2685 (§34.5.6, §34.7): only a settlement heals true wounds
+                // GG-T2685 (§34.5.6, §34.7): only a settlement heals true wounds; GG-T2687: the arrival names them
+                healed = TrueWoundRules.HealedLine(c, TrueWoundRules.HealAll(s));
                 CampRestService.InnNight(s); // GG-T2771 (§34.5): a night at the settlement Inn leaves the party Well Rested
             }
             TravelRules.MakeCamp(s);
@@ -130,7 +137,8 @@ namespace Convergence.Meta
             }
             // GG-T2681 (§34.5.4): reaching a settlement restocks its regional materials into the caravan vendors.
             string arrived = at.Kind == EntryKind.Settlement ? Restock.ArrivedLine(Restock.Visit(c, s, at.Id)) : null;
-            return Result.Success(arrived == null ? "The party is fully rested" : "The party is fully rested. " + arrived);
+            string news = string.Join(" ", new[] { healed, arrived == null ? null : arrived.TrimEnd('.') + "." }.Where(x => x != null));
+            return Result.Success(news.Length == 0 ? RestedLine : RestedLine + ". " + news);
         }
 
         // GG-T2839: road checkpoints. A won set piece (no heal), a camp made on a dot, a Settlement reached and an entry camp

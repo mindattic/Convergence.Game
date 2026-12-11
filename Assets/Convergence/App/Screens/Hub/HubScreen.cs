@@ -548,7 +548,10 @@ namespace Convergence.App
             var r = settlement != null
                 ? Checkpoints.Rest(App.Content, s, RegionScreen.NextRegion(App.Content, s).Id, settlement)
                 : CampRestService.Rest(s, out _);
-            if (settlement != null && r.Ok) r = Result.Success("A night at the Inn: the party is fully rested and Well Rested");
+            // GG-T2687: the Inn's lead keeps what the rest said after it (the true wounds healed, what was restocked)
+            if (settlement != null && r.Ok)
+                r = Result.Success("A night at the Inn: the party is fully rested and Well Rested"
+                    + (r.Message != null && r.Message.StartsWith(Checkpoints.RestedLine) ? r.Message.Substring(Checkpoints.RestedLine.Length) : ""));
             int left = CampKits.Count(s);
             App.Toast(placing && r.Ok ? $"Camp made ({left} Camp Kit{(left == 1 ? "" : "s")} left). {r.Message}" : r.Message);
             App.Audio.Sfx(r.Ok ? "battle.heal" : "ui.error");
