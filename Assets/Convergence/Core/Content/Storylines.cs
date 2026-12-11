@@ -188,6 +188,44 @@ namespace Convergence.Core.Content
                 foreach (var f in s.CarryOver ?? new List<string>())
                     if (string.IsNullOrWhiteSpace(f)) problems.Add($"{at}: an empty CarryOver flag");
             }
+            ValidateFullGame(db, problems);
+        }
+
+        /// <summary>GG-T2931: the full game (<see cref="ContentDb.FullGameId"/>) is the whole campaign: every campaign theme with
+        /// stage entries is exactly one chapter, in a whole-region shape (Id = Region; no Start, Exit, Preset or Opens), the
+        /// storyline ends on the Credits, and each chapter after the first opens with the campaign chapter crawl played after
+        /// the previous chapter's exit stage. Nothing to check when the full game is not loaded (test fixtures).</summary>
+        private static void ValidateFullGame(ContentDb db, List<string> problems)
+        {
+            var s = db.FullGame;
+            if (s == null) return;
+            string at = $"storyline {s.Id}";
+            var chapters = s.Chapters ?? new List<ChapterDef>();
+            var covered = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var c in chapters)
+            {
+                if (c == null) continue;
+                string cat = $"{at} chapter {c.Id}";
+                if (!string.Equals(c.Id, c.Region, StringComparison.OrdinalIgnoreCase)) problems.Add($"{cat}: the full game's chapter id must be its region '{c.Region}'");
+                if (c.Start != null || c.Exit != null) problems.Add($"{cat}: the full game plays whole regions (no Start or Exit)");
+                if (c.Preset != null) problems.Add($"{cat}: the full game has no presets");
+                if (c.Opens != null && c.Opens.Count > 0) problems.Add($"{cat}: the full game opens every system (Opens must be empty)");
+                if (c.Region != null && !covered.Add(c.Region)) problems.Add($"{cat}: region '{c.Region}' is already a chapter");
+            }
+            foreach (var t in db.Campaign?.Themes ?? new List<ThemeDef>())
+                if (t != null && RegionStages(db, t.Id).Count > 0 && !covered.Contains(t.Id))
+                    problems.Add($"{at}: campaign region '{t.Id}' is not a chapter");
+            if ((s.End ?? new StoryEndDef()).Action != StoryEndAction.Credits) problems.Add($"{at}: the full game must end on the Credits");
+            var crawls = db.Campaign?.Chapters ?? new List<CrawlDef>();
+            for (int i = 1; i < chapters.Count; i++)
+            {
+                if (chapters[i] == null || chapters[i - 1] == null) continue;
+                string exit = ExitStage(db, chapters[i - 1]);
+                var crawl = crawls.Find(k => k != null && string.Equals(k.Stage, exit, StringComparison.OrdinalIgnoreCase));
+                string want = crawl != null ? "crawl:chapter/" + crawl.Id : null;
+                if (want != null && !string.Equals(chapters[i].Card, want, StringComparison.Ordinal))
+                    problems.Add($"{at} chapter {chapters[i].Id}: its card should be '{want}' (played after {exit}), not '{chapters[i].Card}'");
+            }
         }
 
         private static void CheckCrawl(StorylineDef s, string key, Dictionary<string, string> keys, string at, List<string> problems)
