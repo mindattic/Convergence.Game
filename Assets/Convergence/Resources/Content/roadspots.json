@@ -1,0 +1,184 @@
+{
+  "moor": [
+    "Peaceful Moor",
+    "Heather Rise",
+    "Windswept Moor",
+    "Curlew Flats"
+  ],
+  "farmstead": [
+    "Quiet Farmstead",
+    "Abandoned Croft",
+    "Hayfield Gate",
+    "Old Mill Yard"
+  ],
+  "standing-stones": [
+    "Halcyon Stones",
+    "The Leaning Circle",
+    "Moss-Grown Menhirs"
+  ],
+  "ford": [
+    "Shallow Ford",
+    "Willow Crossing",
+    "Stepping-Stone Ford"
+  ],
+  "copse": [
+    "Birch Copse",
+    "Shady Copse",
+    "Thrush Thicket"
+  ],
+  "ruin": [
+    "Halcyon Ruins",
+    "Fallen Watchpost",
+    "Ivy-Grown Ruins",
+    "Broken Arches"
+  ],
+  "forest": [
+    "Peaceful Glade",
+    "Green Hollow",
+    "Fernwood Path"
+  ],
+  "grove": [
+    "Sunlit Grove",
+    "Still Grove",
+    "Blossom Grove"
+  ],
+  "hollow-tree": [
+    "The Hollow Oak",
+    "Owl Tree",
+    "Great Hollow Beech"
+  ],
+  "woodcutter-hut": [
+    "Woodcutter's Hut",
+    "Empty Lodge",
+    "Sawpit Clearing"
+  ],
+  "pass": [
+    "High Pass",
+    "Quiet Saddle",
+    "Cairn Pass"
+  ],
+  "ledge": [
+    "Lookout Ledge",
+    "Eagle Ledge",
+    "Cliffside Shelf"
+  ],
+  "shrine": [
+    "Wayside Shrine",
+    "Lantern Shrine",
+    "Mossy Altar"
+  ],
+  "cave-mouth": [
+    "Cool Cave Mouth",
+    "Dripping Hollow",
+    "Bat Hollow"
+  ],
+  "waystation": [
+    "Old Waystation",
+    "Signpost Rest",
+    "Drovers' Halt"
+  ],
+  "bridge": [
+    "Stone Bridge",
+    "Rope Bridge",
+    "Mossy Span"
+  ],
+  "fen": [
+    "Misty Fen",
+    "Still Fen",
+    "Heron Fen"
+  ],
+  "reedbed": [
+    "Whispering Reeds",
+    "Reed Shallows",
+    "Bulrush Bend"
+  ],
+  "stilt-house": [
+    "Empty Stilt-House",
+    "Fisher's Stilts",
+    "Rotting Pier"
+  ],
+  "dunes": [
+    "Golden Dunes",
+    "Singing Sands",
+    "Dune Crest"
+  ],
+  "canyon": [
+    "Red Canyon",
+    "Echo Gorge",
+    "Windcut Canyon"
+  ],
+  "oasis": [
+    "Palm Oasis",
+    "Hidden Spring",
+    "Date-Palm Pool"
+  ],
+  "ashfield": [
+    "Grey Ashfield",
+    "Cinder Flats",
+    "Silent Ash"
+  ],
+  "lava-flow": [
+    "Cooling Flow",
+    "Glowing Rift",
+    "Basalt Run"
+  ],
+  "vent": [
+    "Steam Vents",
+    "Sulphur Springs",
+    "Hissing Cleft"
+  ],
+  "snowfield": [
+    "Quiet Snowfield",
+    "Drift Hollow",
+    "Starlit Snow"
+  ],
+  "ice-cave": [
+    "Blue Ice Cave",
+    "Crystal Grotto",
+    "Frozen Gallery"
+  ],
+  "frozen-lake": [
+    "Frozen Lake",
+    "Mirror Ice",
+    "Skater's Pond"
+  ],
+  "hut": [
+    "Trapper's Hut",
+    "Snowed-In Cabin",
+    "Hunter's Shelter"
+  ],
+  "street": [
+    "Empty Street",
+    "Lamplit Lane",
+    "Cobbled Row"
+  ],
+  "plaza": [
+    "Fountain Plaza",
+    "Old Market Square",
+    "Statue Court"
+  ],
+  "house": [
+    "Boarded House",
+    "Merchant's Townhouse",
+    "Roofless Home"
+  ],
+  "sewer": [
+    "Sewer Grate",
+    "Drainage Tunnel",
+    "Rat Run"
+  ],
+  "tower": [
+    "Leaning Tower",
+    "Bell Tower",
+    "Watch Tower"
+  ],
+  "plain": [
+    "Peaceful Meadow",
+    "Open Plain",
+    "Wildflower Field"
+  ],
+  "cave": [
+    "Quiet Cave",
+    "Echoing Cave"
+  ]
+}

@@ -80,6 +80,9 @@ namespace Convergence.Core.Content
         /// when the file is absent (test fixtures, tools), and then its checks are skipped. Nothing in the game reads it
         /// yet (GG-T1023).</summary>
         public SkillHexDef SkillHex;
+        /// <summary>GG-T2982: the names a quiet road space may go by, per terrain ("moor" → "Peaceful Moor", ...;
+        /// roadspots.json, optional).</summary>
+        public Dictionary<string, List<string>> RoadSpots = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
         /// <summary>world.json (GG-T1666, BIBLE §28): the overworld's region maps. Optional: null when the file is absent,
         /// and then its checks are skipped.</summary>
         public WorldDef World;

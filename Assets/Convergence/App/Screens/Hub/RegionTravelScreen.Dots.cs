@@ -191,7 +191,7 @@ namespace Convergence.App
 
             var head = Ui.El("row", sh);
             head.style.alignItems = Align.Center;
-            var title = new MarqueeLabel(revealed ? DotName(d) : "Unexplored") { name = "travel-dot-sheet-title" };
+            var title = new MarqueeLabel(revealed ? SpaceName(d) : "Unexplored") { name = "travel-dot-sheet-title" };
             title.AddToClassList("grow");
             head.Add(title);
             Ui.TapTip(title, revealed ? KindTerm(d.Kind) : Term("Unexplored", "A spot on the road you haven't seen yet. Walk closer to make it out."));
@@ -246,6 +246,27 @@ namespace Convergence.App
                 }, "btn--primary", foot);
                 fight.name = "travel-dot-fight";
                 Ui.TapTip(fight, KindTerm(RoadDotKind.SetPiece), true);
+            }
+            if (here && revealed && d.Kind == RoadDotKind.Empty) // GG-T2982: a quiet place: explore it, camp, or move on
+            {
+                bool explored = st.Paid != null && st.Paid.Contains(RoadStops.ExploredKey(d.Id));
+                var look = RowIcon.IconButton(explored ? "Explored" : "Explore", RowKind.Lore, () =>
+                {
+                    CloseDotSheet();
+                    var found = RoadStops.Explore(C, S, rid, d.Id);
+                    App.Persist();
+                    App.Toast(found.Taken ? "You've looked around here already." : PayoutText(found) ?? "Nothing to find, but the view was worth the stop.");
+                    App.Router.Replace(new RegionTravelScreen(rid, d.Id));
+                }, null, foot);
+                look.name = "travel-dot-explore";
+                Ui.SetEnabled(look, !explored);
+                Ui.TapTip(look, Term("Explore", explored ? "You've looked around here already." : "Look around this place once: maybe a small cache, maybe a lesson learned, maybe only the view."), true);
+                if (NextStep(road, region, +1) is string onward)
+                {
+                    var on = RowIcon.IconButton("Move on", RowKind.Enter, () => { CloseDotSheet(); Walk(onward); }, "btn--primary", foot);
+                    on.name = "travel-dot-move-on";
+                    Ui.TapTip(on, Term("Move on", "Leave this place be and step on to the next space."), true);
+                }
             }
             if (here && d.CanCamp)
             {

@@ -89,6 +89,8 @@ namespace Convergence.Core.Content
             db.Families.AddRange(ReadList<FamilyDef>(readText, "families"));
             db.SkillHex = ReadOne<SkillHexDef>(readText, "skillhex"); // GG-T1022: optional; null skips its checks
             SkillHexContent.AssignPowerStats(db); // GG-T2968: each hex ability scales with its wedge's corner stat
+            if (ReadOne<Dictionary<string, List<string>>>(readText, "roadspots") is Dictionary<string, List<string>> spots) // GG-T2982
+                foreach (var kv in spots) if (kv.Value != null && kv.Value.Count > 0) db.RoadSpots[kv.Key] = kv.Value;
             db.World = ReadOne<WorldDef>(readText, "world"); // GG-T1667: optional; null skips its checks
             Storylines.Load(db, readText); // GG-T2929: optional; empty skips its checks
             BattleLibrary.Load(db, readText); // GG-T1709

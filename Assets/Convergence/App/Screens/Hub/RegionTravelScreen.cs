@@ -433,7 +433,7 @@ namespace Convergence.App
 
         /// <summary>A space's button label: a stage or story beat by its own name, a quiet space by its terrain, else its kind.</summary>
         private string SpaceName(RoadDot d) =>
-            d.Kind == RoadDotKind.Empty && !string.IsNullOrEmpty(d.Terrain) ? Pretty(d.Terrain) : DotName(d);
+            d.Kind == RoadDotKind.Empty && !string.IsNullOrEmpty(d.Terrain) ? RoadStops.SpotName(C, Region?.Id, d) ?? Pretty(d.Terrain) : DotName(d);
 
         private static string Pretty(string id)
         {

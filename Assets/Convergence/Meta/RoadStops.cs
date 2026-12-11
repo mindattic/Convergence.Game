@@ -147,6 +147,52 @@ namespace Convergence.Meta
             return p;
         }
 
+        /// <summary>GG-T2982: the name a quiet space goes by: one of its terrain's names (roadspots.json), picked by the dot;
+        /// null when its terrain has none.</summary>
+        public static string SpotName(ContentDb c, string regionId, RoadDot dot)
+        {
+            if (c == null || dot?.Terrain == null || !c.RoadSpots.TryGetValue(dot.Terrain, out var names) || names.Count == 0) return null;
+            return names[Pick(regionId ?? "", dot.Id ?? "", "spot", names.Count)];
+        }
+
+        /// <summary>GG-T2982: the key in <see cref="RoadSave.Paid"/> marking a quiet space explored.</summary>
+        public static string ExploredKey(string dotId) => "explore:" + dotId;
+
+        /// <summary>GG-T2982: odds exploring a quiet space turns up a cache (coins and a region item) and a skill find; the
+        /// rest is the view.</summary>
+        public const double ExploreFindChance = 0.55, ExploreSkillChance = 0.15;
+
+        /// <summary>GG-T2982 (owner: "places you can choose to explore, set up camp or ignore and move on"): the party looks
+        /// around the quiet space it stands on, once: a small cache (<see cref="ExploreFindChance"/>), a skill find, or
+        /// only the view. <see cref="RoadPayout.Taken"/> when it was explored already.</summary>
+        public static RoadPayout Explore(ContentDb c, SaveData s, string regionId, string dotId)
+        {
+            var p = new RoadPayout { DotId = dotId, Kind = RoadDotKind.Empty };
+            var region = Progression.Region(c, regionId);
+            if (s == null || region == null || string.IsNullOrEmpty(dotId)) return p;
+            var dot = RegionRoad.Build(c, s, region.Id).Dot(dotId);
+            if (dot == null || dot.Kind != RoadDotKind.Empty) return p;
+            var st = RegionRoad.State(s, region.Id);
+            st.Paid ??= new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            if (!st.Paid.Add(ExploredKey(dot.Id))) { p.Taken = true; return p; }
+            double roll = Roll(region.Id, dot.Id, "explore");
+            if (roll < ExploreFindChance)
+            {
+                p.Kind = RoadDotKind.Treasure;
+                Treasure(c, region, dot, p);
+                p.Gold = Math.Max(1, p.Gold / 2); // a cache, not a chest
+                s.Gold += p.Gold;
+                foreach (var it in p.Items) s.AddItem(it.Item, it.Count);
+            }
+            else if (roll < ExploreFindChance + ExploreSkillChance)
+            {
+                p.SkillPoints = SkillFindPoints;
+                foreach (var hid in s.Party)
+                    if (s.Hero(hid) is HeroSave h) h.SkillPoints += SkillFindPoints;
+            }
+            return p;
+        }
+
         /// <summary>A deterministic roll in [0, 1) for <paramref name="what"/> at <paramref name="dotId"/>.</summary>
         public static double Roll(string regionId, string dotId, string what) =>
             RegionRoad.Seed(regionId, (dotId ?? "") + "#" + what) / 2147483648.0;
