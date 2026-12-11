@@ -33,7 +33,7 @@ namespace Convergence.Tests
             var halcyon = db.Campaign.Themes.Single(t => t.Id == "cityruins");
             Assert.That(halcyon.Stages.Skip(halcyon.Stages.Count - 3), Is.EqualTo(stages), "folded into Halcyon, last (GG-T2780)");
             Assert.That(db.Campaign.Themes.Last().Id, Is.EqualTo("cityruins"), "Halcyon is the end of the road");
-            Assert.That(db.Campaign.Ending.Stage, Is.EqualTo("cathedral-03"));
+            Assert.That(Story.EndingStage(db), Is.EqualTo("cathedral-03"));
 
             var problems = ContentLoader.Validate(db, PortraitOnDisk).Where(p => p.Contains("cathedral") || p.Contains("hierarch") || p.Contains("organ")).ToList();
             Assert.That(problems, Is.Empty, string.Join("\n", problems));
@@ -114,7 +114,7 @@ namespace Convergence.Tests
             Assert.That(db.Stages["cityruins-03"].Waves.SelectMany(w => w.Enemies).Select(e => e.Class), Does.Not.Contain("vampire").And.Not.Contain("hierarch"));
             var intro = db.DialogueOrder.Single(d => d.Trigger.Kind == DialogueTriggerKind.StageStart && d.Trigger.Id == "cityruins-03");
             Assert.That(intro.Speakers.Any(s => s.Class == "ceramicknight06"));
-            Assert.That(db.Campaign.Ending.Stage, Is.EqualTo("cathedral-03"));
+            Assert.That(Story.EndingStage(db), Is.EqualTo("cathedral-03"));
         }
 
         [Test]

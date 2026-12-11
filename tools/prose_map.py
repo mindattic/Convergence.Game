@@ -142,7 +142,7 @@ def build(content: dict) -> dict:
     stage_theme = {}
     main = True
     for idx, t in enumerate(themes):
-        # Postgame themes are the ones after the theme the Ending's stage closes.
+        # GG-T2934: no postgame; every region is the main campaign (the ending follows the last stage).
         details = {"kind": "region", "chapter": idx + 1, "campaign": "main" if main else "postgame"}
         if t.get("Backgrounds"):
             details["art"] = "Backgrounds/" + t["Backgrounds"]
@@ -153,8 +153,6 @@ def build(content: dict) -> dict:
         })
         for sid in K.theme_stage_ids(t):
             stage_theme[sid] = t["Id"]
-        if camp.get("Ending", {}).get("Stage") in K.theme_stage_ids(t):
-            main = False
     # Travel geography: road-to along the campaign order (main route, then on into the postgame), contains from a
     # region to its stages, extends from a postgame region to the main region its stages belong to (stages.json
     # Theme). (GG-T2800: the Still's stages sit inside the Hoarfrost now, the Cathedral's and Underspire's inside Halcyon.)

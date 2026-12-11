@@ -457,11 +457,11 @@ namespace Convergence.App
         public static string KindIconId(NodeKind k) => "map-" + k.ToString().ToLowerInvariant();
 
         /// <summary>Why a stage's Enter is closed (COPY_STYLE §9: say what unlocks it, never "Locked" alone): the stage before
-        /// it when that is still to clear, else the slice's closed road.</summary>
+        /// it when that is still to clear, else what comes before it in its region (GG-T2934: nothing closes a region any more).</summary>
         public static string LockedReason(SaveData s, System.Collections.Generic.IReadOnlyList<StageDef> stages, int index) =>
             s != null && stages != null && index > 0 && index < stages.Count && !Progression.IsStageUnlocked(s, index)
                 ? $"Unlocks after {stages[index - 1].Name}."
-                : Convergence.Core.World.Roadsigns.SliceClosedReason + ".";
+                : "Unlocks after what comes before it.";
 
         /// <summary>Easy / Medium / Hard: the stage's recommended level against the party's (two or more levels under is
         /// Easy, two or more over is Hard).</summary>

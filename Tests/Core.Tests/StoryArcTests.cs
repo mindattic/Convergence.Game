@@ -30,7 +30,7 @@ namespace Convergence.Tests
         {
             Assert.That(Real.Campaign.Opening?.Crawl, Is.Not.Null.And.Not.Empty);
             Assert.That(Real.Campaign.Ending?.Crawl, Is.Not.Null.And.Not.Empty);
-            Assert.That(Real.Campaign.Ending.Stage, Is.EqualTo("cathedral-03"), "GG-T350: the cathedral is the finale");
+            Assert.That(Story.EndingStage(Real), Is.EqualTo("cathedral-03"), "GG-T350: the cathedral is the finale");
             Assert.That(Real.Stage("cathedral-03").Waves.Last().Enemies.Any(e => e.Class == "hierarch"), "the ending follows the Hierarch's stage");
         }
 
@@ -155,7 +155,7 @@ namespace Convergence.Tests
                 Assert.That(region.Stages.Last(), Is.EqualTo(ch.Stage), ch.Id + " closes a region");
                 Assert.That(ch.Crawl, Is.Not.Null.And.Not.Empty);
             }
-            Assert.That(chapters.Any(c => c.Stage == Real.Campaign.Ending.Stage), Is.False, "no chapter on the Ending's stage");
+            Assert.That(chapters.Any(c => c.Stage == Story.EndingStage(Real)), Is.False, "no chapter on the Ending's stage");
         }
 
         [Test]
@@ -182,15 +182,15 @@ namespace Convergence.Tests
         {
             var db = Fixture(Beat(new DialogueTrigger { Kind = DialogueTriggerKind.StageStart, Id = "s1" }));
             db.Campaign.Opening = new CrawlDef { Title = "P", Crawl = "x", Backdrop = "vale", Pages = { new CrawlPage { Backdrop = "vale", Text = "x" } } };
-            db.Campaign.Ending = new CrawlDef { Title = "E", Crawl = "y", Stage = "s1" };
+            db.Campaign.Ending = new CrawlDef { Title = "E", Crawl = "y" };
             Assert.That(Problems(db), Is.Empty);
-            db.Campaign.Ending.Stage = "nope";
+            db.Campaign.Ending.Stage = "s1";
             db.Campaign.Opening.Backdrop = "mars";
             db.Campaign.Opening.Stage = "s1";
             var p = Problems(db);
-            Assert.That(p, Has.Some.Contains("campaign Ending: needs a campaign Stage"));
+            Assert.That(p, Has.Some.Contains("campaign Ending: only a chapter names a Stage"));
             Assert.That(p, Has.Some.Contains("unknown backdrop theme"));
-            Assert.That(p, Has.Some.Contains("only the Ending names a Stage"));
+            Assert.That(p, Has.Some.Contains("campaign Opening: only a chapter names a Stage"));
         }
     }
 }

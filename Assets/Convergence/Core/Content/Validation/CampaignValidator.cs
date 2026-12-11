@@ -11,9 +11,9 @@ namespace Convergence.Core.Content
         {
             SkyDef.Validate(db, p); // GG-T576
             Breeds.Validate(db, p); // GG-T1774
-            ValidateCrawl(db, db.Campaign.Opening, "campaign Opening", false, p);
+            ValidateCrawl(db, db.Campaign.Opening, "campaign Opening", p);
             ValidatePages(db, db.Campaign.Opening, "campaign Opening", p);
-            ValidateCrawl(db, db.Campaign.Ending, "campaign Ending", true, p);
+            ValidateCrawl(db, db.Campaign.Ending, "campaign Ending", p);
             ValidateChapters(db, p);
             ValidateEntries(db, p);
         }
@@ -71,16 +71,15 @@ namespace Convergence.Core.Content
             return db.Campaign.Chapters.Exists(ch => ch != null && string.Equals(ch.Id, id, StringComparison.OrdinalIgnoreCase));
         }
 
-        /// <summary>GG-T231: a campaign crawl (Opening/Ending) is optional, but one that exists needs text, a known
-        /// backdrop theme, and (the Ending) a campaign stage to follow.</summary>
-        private static void ValidateCrawl(ContentDb db, CrawlDef crawl, string w, bool needsStage, List<string> p)
+        /// <summary>GG-T231: a campaign crawl (Opening/Ending) is optional, but one that exists needs text and a known
+        /// backdrop theme. Neither names a Stage: the full game storyline says when each plays (GG-T2933, GG-T2934).</summary>
+        private static void ValidateCrawl(ContentDb db, CrawlDef crawl, string w, List<string> p)
         {
             if (crawl == null) return;
             if (string.IsNullOrWhiteSpace(crawl.Title)) p.Add($"{w}: needs a Title");
             if (string.IsNullOrWhiteSpace(crawl.Crawl)) p.Add($"{w}: needs Crawl text");
             if (crawl.Backdrop != null && !db.Campaign.Themes.Exists(t => string.Equals(t.Id, crawl.Backdrop, StringComparison.OrdinalIgnoreCase))) p.Add($"{w}: unknown backdrop theme '{crawl.Backdrop}'");
-            if (needsStage && (crawl.Stage == null || db.ThemeOf(crawl.Stage) == null)) p.Add($"{w}: needs a campaign Stage, has '{crawl.Stage}'");
-            if (!needsStage && crawl.Stage != null) p.Add($"{w}: only an ending names a Stage");
+            if (crawl.Stage != null) p.Add($"{w}: only a chapter names a Stage");
         }
 
         /// <summary>GG-T1363: the Opening is paged (at least one page, each with a known backdrop theme and words under

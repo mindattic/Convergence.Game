@@ -95,14 +95,13 @@ def report(root):
     enc = {e["Id"]: e for e in r.load("encounters")}
     themes = {t["Id"]: t for t in camp.get("Themes", [])}
 
-    # Campaign order: stage numbers 1..N, the main campaign ends at Ending.Stage.
+    # Campaign order: stage numbers 1..N. The game has no postgame: the ending follows the last stage (GG-T2934).
     order, stage_theme = [], {}
     for t in camp.get("Themes", []):
         for sid in theme_stage_ids(t):
             order.append(sid)
             stage_theme[sid] = t["Id"]
-    ending = (camp.get("Ending") or {}).get("Stage")
-    main_stages = order.index(ending) + 1 if ending in order else len(order)
+    main_stages = len(order)
 
     def stage_classes(s):
         found = collections.OrderedDict()

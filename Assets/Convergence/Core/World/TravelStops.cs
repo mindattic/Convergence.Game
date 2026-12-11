@@ -96,8 +96,6 @@ namespace Convergence.Core.World
     public static class Roadsigns
     {
         public const string LockedReason = "the Commander can't read this road yet";
-        /// <summary>A sign whose region the release slice keeps closed reads dormant (GG-T2063).</summary>
-        public const string SliceClosedReason = "The road continues";
 
         /// <summary>The region's sign standing at a node, or null.</summary>
         public static RoadsignDef At(RegionDef region, string nodeId)
@@ -108,15 +106,12 @@ namespace Convergence.Core.World
 
         /// <summary>Takes a sign: the region it leads to and the node of the sign it arrives at. A sign with a
         /// <see cref="RoadsignDef.RequiresStage"/> refuses with <see cref="LockedReason"/> until
-        /// <paramref name="stageCleared"/> says that stage is cleared; a sign into a region <paramref name="regionClosed"/>
-        /// says is closed reads dormant, <see cref="SliceClosedReason"/>, whatever is cleared. Throws when the sign's road
+        /// <paramref name="stageCleared"/> says that stage is cleared. Throws when the sign's road
         /// leads to a region or sign the world doesn't have.</summary>
-        public static RoadsignTransfer Transfer(RoadsignDef sign, WorldDef world, Func<string, bool> stageCleared, Func<string, bool> regionClosed = null)
+        public static RoadsignTransfer Transfer(RoadsignDef sign, WorldDef world, Func<string, bool> stageCleared)
         {
             if (sign == null) throw new ArgumentNullException(nameof(sign));
             if (world == null) throw new ArgumentNullException(nameof(world));
-            if (regionClosed != null && regionClosed(sign.Leads))
-                return new RoadsignTransfer { Reason = SliceClosedReason };
             if (sign.RequiresStage != null && (stageCleared == null || !stageCleared(sign.RequiresStage)))
                 return new RoadsignTransfer { Reason = LockedReason };
             var region = world.TryRegion(sign.Leads)

@@ -172,7 +172,7 @@ def hydrate(content: dict, texts: dict) -> dict:
         if cr is not None:
             d["Crawl"] = _crawl(cr)
     camp = content.get("campaign") if isinstance(content.get("campaign"), dict) else {}
-    for part, key in (("Prologue", "crawl:prologue"), ("Ending", "crawl:ending"), ("SliceEnding", "crawl:ending/slice")):
+    for part, key in (("Prologue", "crawl:prologue"), ("Ending", "crawl:ending")):
         p = pay(key)
         if p is not None and isinstance(camp.get(part), dict):
             camp[part]["Crawl"] = _crawl(p)
@@ -181,10 +181,6 @@ def hydrate(content: dict, texts: dict) -> dict:
         p = pay(f"crawl:opening/{n}") if isinstance(pg, dict) else None
         if p is not None:
             pg["Text"] = _crawl(p)
-    for e in camp.get("Endings") or []:  # GG-T2268: the final choice's endings
-        p = pay("crawl:ending/" + e.get("Id", "")) if isinstance(e, dict) else None
-        if p is not None:
-            e["Crawl"] = _crawl(p)
     for ch in camp.get("Chapters") or []:  # GG-T386: chapter crawls replaced the per-theme crawls
         p = pay("crawl:chapter/" + ch.get("Id", "")) if isinstance(ch, dict) else None
         if p is not None:
