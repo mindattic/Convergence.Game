@@ -70,16 +70,6 @@ namespace Convergence.App.Automation
                 case "settings": screen = new SettingsScreen(); break;
                 case "credits": screen = new CreditsScreen(); break;
                 case "about": screen = new AboutScreen(); break; // GG-T1330
-                // GG-T2104: the world map, the caravan's region or "worldmap:<region>" (the perf record's region swap);
-                // GG-T2593: "worldmap:<region>:<node>" centres that node with its location card open.
-                case "worldmap": screen = new WorldMapScreen(); break;
-                case string wm when wm != null && wm.StartsWith("worldmap:", StringComparison.Ordinal):
-                {
-                    var rest = wm.Substring(9);
-                    int colon = rest.IndexOf(':');
-                    screen = colon < 0 ? new WorldMapScreen(rest) : new WorldMapScreen(rest.Substring(0, colon), rest.Substring(colon + 1));
-                    break;
-                }
                 // GG-T2719: a region's page, the next region's or "region:<theme>" (scenario screen:region:greenvalley).
                 // GG-T2843: that is the road (RegionTravelScreen); GG-T2845 retired the old entry list ("regionlist:<theme>").
                 case "region": screen = RegionScreen.NextRegion(app.Content, app.Save) is ThemeDef next ? new RegionTravelScreen(next.Id) : null; break;

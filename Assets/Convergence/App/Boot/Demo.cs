@@ -40,7 +40,7 @@ namespace Convergence.App
                 case SkillHexScreen _: return StorySystem.SkillHex;
                 case SummonScreen _: case SummonHistoryScreen _: case MercenaryScreen _: return StorySystem.Summon;
                 case CampGroupScreen _: return StorySystem.Camp;
-                case WorldMapScreen _: case StageSelectScreen _: case CrucibleScreen _: case CaravanScreen _: case BountyScreen _:
+                case StageSelectScreen _: case CrucibleScreen _: case CaravanScreen _: case BountyScreen _:
                     never = true; return null;
                 default: return null;
             }

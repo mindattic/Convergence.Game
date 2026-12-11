@@ -306,7 +306,7 @@ namespace Convergence.Core.Content
     }
 
     /// <summary>GG-T2475: the world map's cloud cover: separate clouds with clear map between them, each a soft puff
-    /// with its shadow on the land, drifting slowly across the region (<c>WorldMapSky</c>). Placed from the world seed and
+    /// with its shadow on the land, drifting slowly across the region. Placed from the world seed and
     /// the region, so the same world shows the same sky. Cosmetic; they sit under the markers and take no taps.</summary>
     public sealed class MapCloudsDef
     {
