@@ -37,7 +37,22 @@ namespace Convergence.App
         {
             if (stageId != null && settled.stage == stageId && settled.home != null) return settled.home;
             var b = pending;
-            if (b?.Stage == null || b.Stage.Id != stageId || report == null) return After(c, stageId, report?.Victory ?? false);
+            if (b?.Stage == null || b.Stage.Id != stageId || report == null)
+            {
+                // GG-T2961: a wipe on a bar stage lands where the wipe put the party (RoadSave.At, set by Checkpoints.Wipe),
+                // not back at the stage's bar. The line is set when the road opens, so a Retry leaves no stray toast.
+                var region = stageId == null ? null : c?.ThemeOf(stageId);
+                if (report == null || report.Victory || report.Retreated || report.Escaped || report.Withdrawn || region == null)
+                    return After(c, stageId, report?.Victory ?? false);
+                string wiped = region.Id;
+                return () =>
+                {
+                    var save = GameApp.I?.Save;
+                    string at = save == null ? null : RegionRoad.State(save, wiped).At;
+                    arrivalNote = WokeLine(c, save, wiped);
+                    return new RegionTravelScreen(wiped, string.IsNullOrEmpty(at) ? null : at);
+                };
+            }
             pending = null;
             var app = GameApp.I;
             var s = app.Save;
@@ -55,6 +70,7 @@ namespace Convergence.App
                 RoadBattles.Retreat(c, s, b); // unregisters the stage
                 Checkpoints.Wipe(c, s, b.RegionId);
                 RegionRoad.State(s, b.RegionId).AfterWipe = true; // GG-T2846: saved, not static
+                lines.Add(WokeLine(c, s, b.RegionId));
             }
             RoadBattles.End(s, b);
             app.Persist();
@@ -62,6 +78,26 @@ namespace Convergence.App
             string rid = b.RegionId, focus = RegionRoad.State(s, rid).At;
             settled = (stageId, () => new RegionTravelScreen(rid, string.IsNullOrEmpty(focus) ? null : focus));
             return settled.home;
+        }
+
+        /// <summary>GG-T2961: after a wipe, where the party woke (its camp, a settlement by name, or the road's start) and
+        /// that it is fully healed with the road past it to walk again.</summary>
+        private static string WokeLine(ContentDb c, SaveData s, string regionId)
+        {
+            string at = s == null ? null : RegionRoad.State(s, regionId).At;
+            if (string.IsNullOrEmpty(at))
+                return "The party fell and woke at the road's start, fully healed. The road ahead is yours to walk again.";
+            var road = RegionRoad.Build(c, s, regionId);
+            var major = road?.Majors.FirstOrDefault(m => m != null && string.Equals(m.Key, at, System.StringComparison.OrdinalIgnoreCase));
+            string where = "at camp";
+            if (major != null && major.Kind == RoadNodeKind.Settlement && major.Entry != null)
+            {
+                string name = !string.IsNullOrEmpty(major.Entry.Name) ? major.Entry.Name
+                    : c.Settlements.TryGetValue(major.Entry.Id ?? "", out var town) && !string.IsNullOrEmpty(town?.Name) ? town.Name
+                    : null;
+                where = name != null ? "in " + name : "in town";
+            }
+            return "The party fell and woke " + where + ", fully healed. The road past it is yours to walk again.";
         }
 
         private static string Items(ContentDb c, IEnumerable<ItemCount> items) =>
