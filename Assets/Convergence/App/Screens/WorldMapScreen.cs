@@ -16,7 +16,7 @@ namespace Convergence.App
     /// adds drifting cloud shadows, the hour's day/night grade and the region's weather. Nodes, roadsigns, markers
     /// and the route line come later (GG-T1725 on).
     /// </summary>
-    public sealed partial class WorldMapScreen : GameScreen
+    public sealed class WorldMapScreen : GameScreen
     {
         public override string Id => "worldmap";
 
@@ -35,25 +35,19 @@ namespace Convergence.App
         private VisualElement focusHit;
         private PanZoomView focusView;
         private RegionDef region;
-        /// <summary>GG-T2513: the region's computed paths (null with no cost grid), built off the first frame; the caravan's
-        /// point along them; and the trip still ahead of it while travelling, which the map shows when no card is open.</summary>
-        private RoutePaths paths;
-        private bool pathsTried;
-        private WorldPoint caravanAt;
-        private WorldPoint[] tripAhead;
 
         /// <summary>A node's hit area on the map, in art pixels (its pin is drawn smaller inside it).</summary>
         public const float NodeHit = 56f;
         private WorldMapSky sky;
 
-        /// <summary><paramref name="regionId"/> null shows the caravan's region (<c>SaveData.World.RegionId</c>), else
-        /// the first region in world.json. <paramref name="focus"/> names a node to centre with its card open (GG-T2078).</summary>
+        /// <summary><paramref name="regionId"/> null shows the first region in world.json. <paramref name="focus"/> names a
+        /// node to centre with its card open (GG-T2078).</summary>
         public WorldMapScreen(string regionId = null, string focus = null) { this.regionId = regionId; this.focus = focus; }
 
         protected override void Build(VisualElement root)
         {
             var c = App.Content;
-            region = c?.Region(regionId ?? App.Save?.World?.RegionId) ?? (c?.World?.Regions.Count > 0 ? c.World.Regions[0] : null);
+            region = c?.Region(regionId) ?? (c?.World?.Regions.Count > 0 ? c.World.Regions[0] : null);
 
             var col = Ui.El("fill col", root);
             col.style.backgroundColor = Palette.Scene.MapHaze;
@@ -62,9 +56,6 @@ namespace Convergence.App
             if (region == null) { Ui.Para("No map yet.", Ui.PageBody(col)); return; }
             // GG-T2053: the legend explains every marker on the map.
             RowIcon.IconButton("Legend", RowKind.Document, () => WorldMapMarkers.ShowLegend(), "btn--small", bar).name = "worldmap-legend-open";
-            // GG-T2492: Move on, when the caravan is on this map's route.
-            if (region.Route != null && region.Route.Count >= 2 && RouteHere() != null)
-                RowIcon.IconButton("Move on", RowKind.Enter, MoveOn, "btn--small", bar).name = "worldmap-moveon";
 
             // GG-T1729: the stage frames the viewport so the weather overlay sits over it in screen space.
             var stage = new VisualElement { name = "worldmap-stage" };
@@ -103,70 +94,18 @@ namespace Convergence.App
             ObjectiveLine.Add(hud, o => ShowObjective(view, o));
             if (region.TryNode(focus) is NodeDef target) Focus(view, target);
             sky.AddGrade(map, whole);
-            // GG-T2491: the wagon train and the route's A and B ends, over the grade.
-            WorldMapCaravan.Add(map, region, App.Save);
             // GG-T1725: name plates, roadsigns and waystone glints, over the grade so they stay legible at night.
             WorldMapLabels.AddMarks(map, region, App.Content, App.Save, App.Settings.ReduceMotion);
             // GG-T2053: what to look for (services, camps, bounties, quests), over the grade too.
             PlaceMarkers();
-            var w = App.Save?.World;
-            sky.Show(CampRestService.Clock(App.Save), w?.WildSeed ?? 0, region.Id);
+            sky.Show(CampRestService.Clock(App.Save), 0, region.Id);
             // The ground beyond the art wears the hour's grade too, so the graded art meets it without a seam.
             var ground = WorldMapSky.Graded(Palette.Scene.MapHaze, sky.Grade);
             col.style.backgroundColor = ground;
             view.style.backgroundColor = ground;
             // Native resolution: the art's pixels map 1:1 onto the device's, whatever the panel's scaling.
-            // GG-T2513: the winding paths are computed after the map's first frame (BIBLE 30's budgets).
-            map.schedule.Execute(StartPaths).ExecuteLater(50);
             map.RegisterCallback<AttachToPanelEvent>(_ => Size());
-            map.RegisterCallback<DetachFromPanelEvent>(_ => FinishMoveOnLeave());
             view.RegisterCallback<GeometryChangedEvent>(_ => Size());
-        }
-
-        /// <summary>The region's paths, built once on first use; null when the region has no cost grid.</summary>
-        private RoutePaths Paths()
-        {
-            if (!pathsTried && region != null)
-            {
-                pathsTried = true;
-                paths = WorldMapPaths.For(region, App.Save);
-            }
-            return paths;
-        }
-
-        /// <summary>GG-T2513 (BIBLE 28.15.1): while the caravan is on the road, it stands at its share of the way along the
-        /// computed line (through the canyons, along the rivers to their crossings), and the dots show the road ahead.</summary>
-        private void StartPaths()
-        {
-            var w = App.Save?.World;
-            if (w == null || region == null || !string.Equals(w.RegionId, region.Id, StringComparison.OrdinalIgnoreCase)) return;
-            caravanAt = WorldMapMarks.Caravan(region, w);
-            if (w.Route == null || w.Route.Count < 2 || Paths() == null) return;
-            var travel = WorldSaveAdapter.Travel(w, region);
-            var trip = paths.Trip(w.Route);
-            if (travel == null || trip == null) return;
-            double share = travel.TotalLength > 0 ? travel.DistanceTravelled / travel.TotalLength : 0;
-            caravanAt = RoutePaths.PointAt(trip, share);
-            WorldMapMarks.MovePin(map, caravanAt);
-            tripAhead = RoutePaths.Ahead(trip, share);
-            if (card == null || card.childCount == 0) WorldMapPaths.ShowWay(map, region, tripAhead);
-        }
-
-        /// <summary>GG-T2513: the way from the caravan to <paramref name="n"/>, winding with the land, dotted on the map;
-        /// computed a frame after the card opens so the tap answers at once.</summary>
-        private void ShowWayTo(NodeDef n)
-        {
-            var w = App.Save?.World;
-            if (map == null || n == null || w == null || !string.Equals(w.RegionId, region?.Id, StringComparison.OrdinalIgnoreCase)) return;
-            map.schedule.Execute(() =>
-            {
-                if (card == null || card.childCount == 0 || Paths() == null) return;
-                bool onRoad = w.Route != null && w.Route.Count >= 2;
-                if (!onRoad && string.Equals(w.NodeId, n.Id, StringComparison.OrdinalIgnoreCase)) { WorldMapPaths.ClearWay(map); return; }
-                var at = caravanAt ?? WorldMapMarks.Caravan(region, w);
-                var line = onRoad || region.TryNode(w.NodeId) == null ? paths.From(at, n.Id)?.Points : paths.Leg(w.NodeId, n.Id)?.Points;
-                WorldMapPaths.ShowWay(map, region, line);
-            });
         }
 
         /// <summary>The derived markers (GG-T2053) and, like a quest giver, each hero waiting to be met (GG-T1756).</summary>
@@ -320,7 +259,7 @@ namespace Convergence.App
         /// Challenge rating; Enter opens the node's stage through <see cref="StageLauncher"/> once it is unlocked.</summary>
         private void ShowCard(NodeDef n)
         {
-            if (card == null || moving) return; // GG-T2492: input is held while the wagons roll
+            if (card == null) return;
             card.Clear();
             card.pickingMode = PickingMode.Position;
             var c = App.Content;
@@ -328,7 +267,6 @@ namespace Convergence.App
             var stage = n.Kind == NodeKind.Stage ? c?.TryStage(n.StageId) : null;
 
             var panel = Ui.Panel(card, null, false, "worldmap-card-panel");
-            ShowWayTo(n);
             var art = new VisualElement { name = "worldmap-card-art", pickingMode = PickingMode.Ignore };
             art.style.height = Convergence.App.Size.RegionStrip; // the kit's backdrop band over a card, as on Stage select
             art.style.backgroundImage = new StyleBackground(Art.Background(IllustrationTheme(c, n, region)));
@@ -368,15 +306,6 @@ namespace Convergence.App
                     CloseCard();
                     App.Router.Push(DialogueScreen.ForRunner(SideStories.Begin(c, s, meet), () => null));
                 }, "btn--primary", foot).name = "worldmap-card-meet";
-            }
-            // GG-T2492: the next waypoint's card offers Move on (primary when nothing else here is).
-            var route = RouteHere();
-            if (route != null && string.Equals(CaravanRoute.Next(region, route), n.Id, StringComparison.OrdinalIgnoreCase))
-            {
-                var go = RowIcon.IconButton("Move on", RowKind.Enter, MoveOn, foot.Q(className: "btn--primary") == null ? "btn--primary" : null, foot);
-                go.name = "worldmap-card-moveon";
-                var blocked = MoveOnBlocked(route);
-                if (blocked != null) Ui.Para(blocked, mid, "dim").name = "worldmap-card-moveon-why";
             }
             if (stage == null) return;
             if (!can && !string.IsNullOrEmpty(why)) Ui.Para(why, mid, "bad").name = "worldmap-card-why";
@@ -436,9 +365,6 @@ namespace Convergence.App
             if (card == null) return;
             card.Clear();
             card.pickingMode = PickingMode.Ignore;
-            // GG-T2513: back to the trip ahead while travelling, else no way.
-            if (tripAhead != null) WorldMapPaths.ShowWay(map, region, tripAhead);
-            else WorldMapPaths.ClearWay(map);
         }
 
         /// <summary>The card's art: the backdrop of the stage's region for a battle, else of the map's own region.</summary>

@@ -61,13 +61,11 @@ namespace Convergence.App
                 l.style.translate = new Translate(Length.Percent(-50), Length.Percent(-50));
             }
 
-            var progress = Progress(region, save);
-            var open = WorldGraph.Unlocked(progress?.Woken, save?.ClearedStages);
-            var drawn = new HashSet<string>(progress?.RevealedEdges ?? new List<string>(), StringComparer.OrdinalIgnoreCase);
+            var open = WorldGraph.Unlocked(null, save?.ClearedStages);
             foreach (var e in region.Edges)
             {
                 if (e == null || string.IsNullOrWhiteSpace(e.Name)) continue;
-                if (!open(e) && !drawn.Contains(e.A + "-" + e.B) && !drawn.Contains(e.B + "-" + e.A)) continue;
+                if (!open(e)) continue;
                 var pts = Polyline(region, e);
                 if (pts == null) continue;
                 var (mid, angle) = Midpoint(pts);
@@ -94,8 +92,7 @@ namespace Convergence.App
         public static void AddMarks(VisualElement map, RegionDef region, ContentDb content, SaveData save, bool reduceMotion)
         {
             if (map == null || region == null) return;
-            var progress = Progress(region, save);
-            var woken = new HashSet<string>(progress?.Woken ?? new List<string>(), StringComparer.OrdinalIgnoreCase);
+            var woken = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             var breathing = new List<VisualElement>();
 
             foreach (var n in region.Nodes)
@@ -290,13 +287,6 @@ namespace Convergence.App
             post.style.height = Space.S16;
             post.style.backgroundColor = SignPost;
             sign.Add(post);
-        }
-
-        private static RegionSave Progress(RegionDef region, SaveData save)
-        {
-            var w = save?.World;
-            if (w?.Regions == null) return null;
-            return w.Regions.TryGetValue(region.Id, out var r) ? r : null;
         }
 
         /// <summary>A zero-size anchor at an art-pixel point; <see cref="WorldMapScreen"/> moves it with the art's scale.</summary>
