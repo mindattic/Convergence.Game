@@ -121,15 +121,21 @@ namespace Convergence.Meta
 
         /// <summary>Points Well Rested adds to a battle's opening grant to the party mana pool (§3.1.0) while the party is
         /// Well Rested (<see cref="CampRestConfig.WellRestedMana"/>), else 0.</summary>
-        public static int WellRestedMana(SaveData s, WorldTimeConfig time = null, CampRestConfig config = null)
+        public static int WellRestedMana(SaveData s, CampRestConfig config = null) =>
+            s != null && s.WellRested > 0 ? Math.Max(0, (config ?? new CampRestConfig()).WellRestedMana) : 0;
+
+        /// <summary>GG-T2680 (§34.5.3): a stage was fought (any outcome) while Well Rested: one stage of it is spent. Returns
+        /// the stages left (0 once it runs out, or when the party was not Well Rested).</summary>
+        public static int AfterStage(SaveData s)
         {
-            if (s == null) return 0;
-            bool rested = CampRest.IsWellRested(Night(s), Clock(s, time));
-            return rested ? Math.Max(0, (config ?? new CampRestConfig()).WellRestedMana) : 0;
+            if (s == null || s.WellRested <= 0) return 0;
+            s.WellRested--;
+            return s.WellRested;
         }
 
         /// <summary>GG-T2771 (§34.5): a night at a settlement Inn (<see cref="CampRest.InnNight"/>): the clock runs to morning
-        /// and the party is Well Rested until the next nightfall. <see cref="Checkpoints.Rest"/> runs it at a Settlement entry;
+        /// and the party is Well Rested for the next <see cref="CampRestConfig.WellRestedStages"/> stages (GG-T2680; a new night
+        /// resets the count, never adds to it). <see cref="Checkpoints.Rest"/> runs it at a Settlement entry;
         /// camp rest (<see cref="Rest"/>) never does. Returns whether it was granted (false with no world).</summary>
         public static bool InnNight(SaveData s, WorldTimeConfig time = null, CampRestConfig config = null)
         {
@@ -139,6 +145,7 @@ namespace Convergence.Meta
             CampRest.InnNight(night, clock, config);
             Store(s, night);
             s.ClockMinutes = clock.Minutes;
+            s.WellRested = Math.Max(0, (config ?? new CampRestConfig()).WellRestedStages);
             return true;
         }
 
@@ -153,14 +160,13 @@ namespace Convergence.Meta
 
         /// <summary>The save's camp night (GG-T2943: on SaveData, off the retired WorldSave).</summary>
         public static CampNight Night(SaveData s) =>
-            new CampNight { Food = s.Food, AteMeal = s.AteMeal, SleptFrom = s.SleptFrom, WellRestedUntil = s.WellRestedUntil };
+            new CampNight { Food = s.Food, AteMeal = s.AteMeal, SleptFrom = s.SleptFrom };
 
         public static void Store(SaveData s, CampNight night)
         {
             s.Food = night.Food;
             s.AteMeal = night.AteMeal;
             s.SleptFrom = night.SleptFrom;
-            s.WellRestedUntil = night.WellRestedUntil;
         }
 
         public static Result Rest(SaveData s, out Outcome outcome, WorldTimeConfig time = null, CampRestConfig config = null)
@@ -170,9 +176,7 @@ namespace Convergence.Meta
             var night = Night(s);
             var clock = Clock(s, time);
             outcome.Ate = night.AteMeal || CampRest.Eat(night, s.Party.Count, config);
-            long keep = night.WellRestedUntil;
-            CampRest.Sleep(night, clock, config);
-            night.WellRestedUntil = keep; // GG-T2743: camp sleep grants no Well Rested; an Inn's still lasts to its nightfall
+            CampRest.Sleep(night, clock, config); // GG-T2743/GG-T2680: camp sleep never touches SaveData.WellRested
             outcome.WellRested = false;
             Store(s, night);
             s.ClockMinutes = clock.Minutes;

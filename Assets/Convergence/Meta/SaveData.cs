@@ -227,11 +227,13 @@ namespace Convergence.Meta
         /// <summary><see cref="Convergence.Core.World.WorldClock.Minutes"/> (GG-T2943: moved off the retired WorldSave).</summary>
         public long ClockMinutes;
         /// <summary>The camp night (<see cref="Convergence.Core.World.CampNight"/>, <see cref="TravelRules.Rest"/>): Food on
-        /// hand, whether tonight's meal is eaten, when the party lay down (-1 awake) and the minute Well Rested runs out.</summary>
+        /// hand, whether tonight's meal is eaten and when the party lay down (-1 awake).</summary>
         public int Food = 10;
         public bool AteMeal;
         public long SleptFrom = -1;
-        public long WellRestedUntil;
+        /// <summary>GG-T2680 (§34.5.3): stages of Well Rested left, set by a night at a settlement Inn
+        /// (<see cref="CampRestService.InnNight"/>) and counted down per stage fought (<see cref="CampRestService.AfterStage"/>).</summary>
+        public int WellRested;
         /// <summary>Hunts taken per region, keyed by region id (<see cref="LibraryBattles"/>).</summary>
         public Dictionary<string, int> HuntCounts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
         /// <summary>At camp, off the road (<see cref="TravelRules.OnTheRoad"/>). GG-T1790: a new game starts at camp.</summary>

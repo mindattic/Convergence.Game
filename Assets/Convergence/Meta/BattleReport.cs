@@ -77,6 +77,8 @@ namespace Convergence.Meta
         public int CarriedMana;
         /// <summary>GG-T2616: Camp Kits this battle paid (§34.3: a region entered, a milestone stage, a replay drop).</summary>
         public int CampKitsEarned;
+        /// <summary>GG-T2680 (§34.5.3): stages of Well Rested left after this one; -1 when the party fought it not Well Rested.</summary>
+        public int WellRestedLeft = -1;
         /// <summary>GG-T1790: HP the Medic Wagon patched up after this win (<see cref="MedicWagon"/>; GG-T2058: on the road or not).</summary>
         public int MedicHealed;
         // Guests (§25.11)

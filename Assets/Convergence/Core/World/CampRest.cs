@@ -17,6 +17,10 @@ namespace Convergence.Core.World
         /// <summary>Points Well Rested grants the party mana pool before wave 1 of every battle (§3.1.0).</summary>
         public int WellRestedMana = 100;
 
+        /// <summary>GG-T2680 (§34.5.3): stages a night at a settlement Inn leaves the party Well Rested for ("a few stages";
+        /// planner default 3, one short run between camps).</summary>
+        public int WellRestedStages = 3;
+
         /// <summary>Name of the period whose start is the morning a night's sleep runs to.</summary>
         public string MorningPeriod = "Day";
 

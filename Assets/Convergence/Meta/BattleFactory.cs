@@ -170,6 +170,9 @@ namespace Convergence.Meta
                 Rounds = r.Rounds,
                 HeroTurns = r.HeroTurns,
             };
+            // GG-T2680 (§34.5.3): Well Rested was in this battle (Build); it lasts a number of stages fought, whatever the
+            // outcome, counted here before a wipe's checkpoint can rest anywhere.
+            if (s.WellRested > 0) rep.WellRestedLeft = CampRestService.AfterStage(s);
             // GG-T852: the top supporter, ties to the lower class id so it is deterministic.
             foreach (var kv in r.ComboSupporterPoints.OrderBy(kv => kv.Key, StringComparer.Ordinal))
                 if (kv.Value > rep.TopSupporterPoints) { rep.TopSupporter = kv.Key; rep.TopSupporterPoints = kv.Value; }

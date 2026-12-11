@@ -151,7 +151,7 @@ namespace Convergence.App
             bool wellRested = CampRestService.WellRestedMana(s) > 0;
             if (wellRested)
             {
-                var rested = Ui.Note("Well Rested until nightfall", banner);
+                var rested = Ui.Note($"Well Rested: {s.WellRested} stage{(s.WellRested == 1 ? "" : "s")} left", banner); // GG-T2680: counted per stage fought
                 rested.name = "camp-well-rested";
                 TermTip(rested, "well-rested");
             }
