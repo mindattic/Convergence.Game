@@ -80,12 +80,14 @@ namespace Convergence.App
             return found == null ? null : new ScrollingBackdrop(bg, found, ReduceMotion, null, null, true);
         }
 
-        /// <summary>GG-T2612: the plates follow <paramref name="scroll"/>'s vertical offset from now on.</summary>
+        /// <summary>GG-T2612: the plates follow <paramref name="scroll"/>'s offset from now on: its horizontal one for a
+        /// sideways ScrollView (GG-T2970, the road map), else its vertical one.</summary>
         public void Follow(ScrollView scroll)
         {
             if (scroll == null || !scrolled) return;
-            scrollY = scroll.scrollOffset.y;
-            scroll.verticalScroller.valueChanged += v => { scrollY = v; Tick(); };
+            bool sideways = scroll.mode == ScrollViewMode.Horizontal;
+            scrollY = sideways ? scroll.scrollOffset.x : scroll.scrollOffset.y;
+            (sideways ? scroll.horizontalScroller : scroll.verticalScroller).valueChanged += v => { scrollY = v; Tick(); };
             Tick();
         }
 

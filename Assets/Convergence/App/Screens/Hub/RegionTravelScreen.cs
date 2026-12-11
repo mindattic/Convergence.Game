@@ -8,11 +8,13 @@ using UnityEngine.UIElements;
 namespace Convergence.App
 {
     /// <summary>
-    /// GG-T2842 (GG-T2820's mockup): one region's road drawn top to bottom in <see cref="RegionRoad.Positions"/> order over
-    /// its scrolling road plates. The Approach dots, then each major as a full-width dark bar (revealed: its type icon and
-    /// one-line marquee name; the next one past the party: <see cref="RegionRoad.HiddenMajorLabel"/>, dimmed), then the chain
-    /// leaving it while the party has reached it. A dot is a small circle bent left or right of centre by
-    /// <see cref="RoadDot.Bend"/>: visited dots in the accent colour, the party's spot pinned and scrolled to the middle.
+    /// GG-T2970 (owner, GG-T2969: the horizontal road map replaces GG-T2842's top-to-bottom list): one region's road laid
+    /// left to right in <see cref="RegionRoad.Positions"/> order on a strip the player swipes sideways, over its road plates.
+    /// The Approach spaces, then each major as a large round node (revealed: its type icon, with its one-line marquee name
+    /// under it; the next one past the party: <see cref="RegionRoad.HiddenMajorLabel"/>, dimmed), then the chain of spaces
+    /// leaving it while the party has reached it. A space is a small circle raised or lowered off the strip's middle by
+    /// <see cref="RoadDot.Bend"/>, so the path winds; one line runs through every stop in order. Visited spaces in the accent
+    /// colour, the party's spot pinned and scrolled to the middle.
     /// Every bar, dot, icon and badge explains itself on tap or long-press. Tapping a dot opens its sheet (GG-T2821,
     /// RegionTravelScreen.Dots.cs); tapping a revealed bar opens its sheet (GG-T2844, RegionTravelScreen.Bars.cs) with
     /// the old region list's row info and actions (that list retired, GG-T2845): a reached battle enters <see cref="StageConfirmScreen"/>, a
@@ -46,14 +48,19 @@ namespace Convergence.App
             return () => new RegionTravelScreen(rid, key);
         }
 
-        /// <summary>Share of the dot row's width a full bend moves a dot off centre (each side).</summary>
-        private const float BendPct = 35f;
+        /// <summary>Share of the strip's height a full bend moves a space off its middle (each way).</summary>
+        private const float BendPct = 28f;
+        /// <summary>GG-T2970: a space's column width and a major's, as shares of the tap row.</summary>
+        private const float DotColumn = 1.1f, MajorColumn = 2.6f, MajorNode = 1.5f;
 
         private ScrollingBackdrop road;
         private ScrollView scroll;
         private string renamedTo;
         /// <summary>Each drawn stop (dot id or major key) to its element: where the walk's marker goes (GG-T2822).</summary>
         private Dictionary<string, VisualElement> stops;
+        /// <summary>GG-T2970: the drawn stops in road order, for the path line through them.</summary>
+        private List<VisualElement> stopOrder;
+        private VisualElement pathLine;
 
         /// <summary>The region before this one in the campaign (with entries), or null: where Back goes.</summary>
         private ThemeDef PreviousRegion
@@ -90,13 +97,19 @@ namespace Convergence.App
         protected override void BuildBody(VisualElement body)
         {
             var region = Region;
-            scroll = new ScrollView(ScrollViewMode.Vertical) { name = "travel-scroll" };
+            scroll = new ScrollView(ScrollViewMode.Horizontal) { name = "travel-scroll" };
             scroll.AddToClassList("travel-scroll");
             scroll.verticalScrollerVisibility = ScrollerVisibility.Hidden;
             scroll.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
             body.Add(scroll);
             road?.Follow(scroll);
             if (region == null) { Ui.Empty("That region is gone.", scroll); return; }
+            var strip = scroll.contentContainer;
+            strip.style.flexDirection = FlexDirection.Row;
+            strip.style.height = Length.Percent(100);
+            strip.style.paddingLeft = strip.style.paddingRight = Space.S32;
+            stopOrder = new List<VisualElement>();
+            pathLine = PathLine(strip);
             ShowArrivalNote(); // GG-T2821: a payout or a road fight's spoils, once back on the road
 
             var model = RegionRoad.Build(C, S, region.Id);
@@ -111,7 +124,7 @@ namespace Convergence.App
             for (int i = 0; i < model.Majors.Count && i <= progress + 1; i++)
             {
                 var m = model.Majors[i];
-                byKey[m.Key] = Bar(m, i, progress, st, scroll);
+                stopOrder.Add(byKey[m.Key] = Bar(m, i, progress, st, scroll));
                 if (i > progress) continue;
                 var leaving = i < model.Majors.Count - 1 ? (i < model.Chains.Count ? model.Chains[i] : null) : model.Trail;
                 if (leaving != null) DrawChain(model, leaving, st, atPos, scroll, byKey);
@@ -128,10 +141,10 @@ namespace Convergence.App
                 void Centre(GeometryChangedEvent _)
                 {
                     scroll.contentContainer.UnregisterCallback<GeometryChangedEvent>(Centre);
-                    float y = target.worldBound.center.y - scroll.contentContainer.worldBound.y - scroll.contentViewport.layout.height / 2f;
-                    float range = scroll.contentContainer.layout.height - scroll.contentViewport.layout.height;
-                    if (float.IsNaN(y) || float.IsNaN(range)) return;
-                    scroll.scrollOffset = new Vector2(scroll.scrollOffset.x, Mathf.Clamp(y, 0f, Mathf.Max(0f, range)));
+                    float x = target.worldBound.center.x - scroll.contentContainer.worldBound.x - scroll.contentViewport.layout.width / 2f;
+                    float range = scroll.contentContainer.layout.width - scroll.contentViewport.layout.width;
+                    if (float.IsNaN(x) || float.IsNaN(range)) return;
+                    scroll.scrollOffset = new Vector2(Mathf.Clamp(x, 0f, Mathf.Max(0f, range)), scroll.scrollOffset.y);
                 }
                 scroll.contentContainer.RegisterCallback<GeometryChangedEvent>(Centre);
             }
@@ -249,14 +262,19 @@ namespace Convergence.App
             string name = revealed ? MajorName(m) : RegionRoad.HiddenMajorLabel;
             // GG-T2844: a revealed bar opens its sheet (RegionTravelScreen.Bars.cs); a hidden one only says something lies ahead.
             bool reached = index <= progress;
+            // GG-T2970: a column holding a large round node, its name on one marquee line under it
+            var column = Ui.El("travel-major", parent);
+            column.style.width = Kit.Row * MajorColumn;
+            column.pickingMode = PickingMode.Ignore;
             var bar = new Button(revealed ? () => OpenBarSheet(m, reached) : (System.Action)(() => App.Toast("Something lies ahead"))) { text = "", name = "travel-major-" + m.Key };
             bar.AddToClassList("travel-bar");
+            if (m.Kind == RoadNodeKind.Settlement) bar.AddToClassList("travel-bar--town");
             if (string.Equals(st.At, m.Key, System.StringComparison.OrdinalIgnoreCase)) bar.AddToClassList("travel-bar--current");
-            bar.style.minHeight = Kit.Row;
-            bar.style.marginLeft = bar.style.marginRight = Space.S16;
-            parent.Add(bar);
+            bar.style.width = bar.style.height = Kit.Row * MajorNode;
+            column.Add(bar);
             var title = new MarqueeLabel(name) { name = "label" };
             title.AddToClassList("travel-bar__title");
+            title.style.width = Kit.Row * MajorColumn - Space.S8;
             bar.Add(title);
             if (revealed)
             {
@@ -320,13 +338,13 @@ namespace Convergence.App
             int start = model.PositionIndex(chain.Dots[0].Id);
             int partyIndex = atPos < start - 1 || start < 0 ? int.MinValue / 2 : atPos - start;
             foreach (var d in chain.Dots)
-                byKey[d.Id] = DotRow(d, partyIndex, st, parent);
+                stopOrder?.Add(byKey[d.Id] = DotRow(d, partyIndex, st, parent));
         }
 
         private VisualElement DotRow(RoadDot d, int partyIndex, RoadSave st, VisualElement parent)
         {
-            var row = Ui.El("travel-dot-row", parent);
-            row.style.height = Kit.Row * 0.75f;
+            var row = Ui.El("travel-dot-row", parent); // GG-T2970: a column of the sideways strip
+            row.style.width = Kit.Row * DotColumn;
             row.pickingMode = PickingMode.Ignore;
 
             bool visited = st.Visited.Contains(d.Id);
@@ -337,7 +355,8 @@ namespace Convergence.App
             var dot = new Button(() => OpenDotSheet(d, revealed)) { text = "", name = "travel-dot-" + d.Id };
             dot.AddToClassList("travel-dot");
             dot.style.width = dot.style.height = tap;
-            dot.style.left = Length.Percent(50f + d.Bend * BendPct);
+            dot.style.top = Length.Percent(50f + d.Bend * BendPct);
+            dot.style.left = Length.Percent(50f);
             dot.style.marginLeft = -tap / 2f;
             row.Add(dot);
             var circle = Ui.El("travel-dot__base", dot);
@@ -371,8 +390,10 @@ namespace Convergence.App
             {
                 var terrain = Ui.El("travel-dot__terrain", row);
                 terrain.style.backgroundImage = new StyleBackground(tex);
-                terrain.style.left = Length.Percent(50f + d.Bend * BendPct);
-                terrain.style.marginLeft = tap / 2f + Space.S8;
+                terrain.style.top = Length.Percent(50f + d.Bend * BendPct);
+                terrain.style.left = Length.Percent(50f);
+                terrain.style.marginLeft = -28f; // half its 56px width: centred under the space
+                terrain.style.marginTop = tap / 2f + Space.S8;
                 Ui.TapTip(terrain, Term(Pretty(d.Terrain), $"The road runs through {Pretty(d.Terrain).ToLowerInvariant()} here."));
             }
             if (d.Mystery)
@@ -414,16 +435,61 @@ namespace Convergence.App
             }
         }
 
-        /// <summary>Scenario hook: scrolls the road to <paramref name="share"/> of its range (0 top, 1 bottom). False until
-        /// laid out with somewhere to scroll.</summary>
+        /// <summary>Scenario hook: scrolls the road to <paramref name="share"/> of its range (0 the start, 1 the far end).
+        /// False until laid out with somewhere to scroll.</summary>
         public bool ScrollToShare(float share)
         {
             var sv = scroll;
             if (sv == null) return false;
-            float range = sv.contentContainer.layout.height - sv.contentViewport.layout.height;
+            float range = sv.contentContainer.layout.width - sv.contentViewport.layout.width;
             if (float.IsNaN(range) || range <= 0f) return false;
-            sv.scrollOffset = new Vector2(sv.scrollOffset.x, Mathf.Clamp01(share) * range);
+            sv.scrollOffset = new Vector2(Mathf.Clamp01(share) * range, sv.scrollOffset.y);
             return true;
+        }
+
+        /// <summary>GG-T2970: the road's line, drawn behind the stops through each one's centre in road order (a dark edge
+        /// under a pale track; up to the party's spot in the accent colour). Redrawn whenever the strip lays out.</summary>
+        private VisualElement PathLine(VisualElement strip)
+        {
+            var line = new VisualElement { name = "travel-path", pickingMode = PickingMode.Ignore };
+            line.style.position = Position.Absolute;
+            line.style.left = line.style.top = line.style.right = line.style.bottom = 0;
+            strip.Add(line);
+            line.generateVisualContent += ctx =>
+            {
+                if (stopOrder == null || stopOrder.Count < 2) return;
+                var pts = new List<Vector2>();
+                int party = -1;
+                string at = Region == null ? null : RegionRoad.State(S, Region.Id).At;
+                foreach (var el in stopOrder)
+                {
+                    var dot = el?.panel == null ? null : el;
+                    if (dot == null) continue;
+                    var c = dot.worldBound.center - line.worldBound.position;
+                    if (float.IsNaN(c.x) || float.IsNaN(c.y)) continue;
+                    if (stops != null && at != null && stops.TryGetValue(at, out var here) && here == el) party = pts.Count;
+                    pts.Add(c);
+                }
+                if (pts.Count < 2) return;
+                var p = ctx.painter2D;
+                p.lineJoin = LineJoin.Round;
+                p.lineCap = LineCap.Round;
+                void Stroke(int from, int to, Color color, float width)
+                {
+                    if (to - from < 1) return;
+                    p.strokeColor = color;
+                    p.lineWidth = width;
+                    p.BeginPath();
+                    p.MoveTo(pts[from]);
+                    for (int i = from + 1; i <= to; i++) p.LineTo(pts[i]);
+                    p.Stroke();
+                }
+                Stroke(0, pts.Count - 1, new Color(0.05f, 0.05f, 0.07f, 0.85f), 12f);
+                Stroke(0, pts.Count - 1, new Color(0.92f, 0.88f, 0.78f, 0.55f), 6f);
+                if (party > 0) Stroke(0, party, Palette.Gold, 6f);
+            };
+            strip.RegisterCallback<GeometryChangedEvent>(_ => line.MarkDirtyRepaint());
+            return line;
         }
 
         /// <summary>Scenario hook (shots only): shows <paramref name="text"/> as the name of the current open major's bar
