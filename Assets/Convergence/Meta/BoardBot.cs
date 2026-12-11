@@ -82,12 +82,16 @@ namespace Convergence.Meta
 
         /// <summary>The ability node this hero should head for next, or null when every reachable ability is owned (or there
         /// is no board): the best <see cref="Value"/> per planner cost to reach it, ties by the seeded hash, then (Q, R).</summary>
-        public static (int Q, int R)? PickTarget(ContentDb c, SaveData s, HeroSave h, int seed, IReadOnlyDictionary<PartyNeed, float> needs = null)
+        /// <param name="planned">GG-T2976: nodes to treat as owned too (the Skill Hex screen's shopping list), so a second
+        /// Suggest picks past the first; null reads only what the hero owns.</param>
+        public static (int Q, int R)? PickTarget(ContentDb c, SaveData s, HeroSave h, int seed, IReadOnlyDictionary<PartyNeed, float> needs = null,
+            IEnumerable<(int Q, int R)> planned = null)
         {
             var board = HeroBoard.Board(c);
             if (board == null || h == null) return null;
             needs = needs ?? Needs(c, s);
-            var owned = HeroBoard.Owned(c, h).Nodes;
+            IReadOnlyCollection<(int Q, int R)> owned = HeroBoard.Owned(c, h).Nodes;
+            if (planned != null) owned = new HashSet<(int Q, int R)>(owned.Concat(planned));
             if (owned.Count == 0) return null;
             var wanted = Wanted(c, board, owned, needs);
             var dist = Distances(board, owned, wanted);

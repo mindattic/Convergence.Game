@@ -155,6 +155,28 @@ namespace Convergence.App
         /// safe area's top and bottom (GameApp.ApplySafeArea), so the tray, last in the body, rests on the thumb edge; only
         /// the side insets are padded here. Count and total SP, one row per wanted node (tap selects it, x takes it off),
         /// Clear, and Buy all on the right.</summary>
+        /// <summary>GG-T2976: Suggest puts the board bot's next pick for this hero on the list (<see cref="BoardBot.PickTarget"/>:
+        /// the ability that best covers what the party lacks for the SP to reach it), with its route, and shows it. It only
+        /// plans: nothing is spent until Buy all, so the player reads the pick first.</summary>
+        private void Suggest(SkillHexBoard board, HeroSave h, IReadOnlyCollection<(int Q, int R)> owned, SkillHexCart cart,
+            VisualElement row, System.Action<(int Q, int R)?> select)
+        {
+            var b = RowIcon.IconButton("Suggest", RowKind.New, () =>
+            {
+                var pick = BoardBot.PickTarget(C, S, h, 0, BoardBot.Needs(C, S), cart.Plan());
+                if (pick == null) { Done(Result.Fail("Nothing more to suggest from here"), false, "ui.error"); return; }
+                var r = cart.Add(board, owned, pick.Value);
+                select(pick.Value);
+                string name = C.TryAbility(board.Node(pick.Value)?.Ability)?.Name;
+                Done(r.Ok && name != null ? Result.Success($"Suggested {name}: {r.Message}") : r, false, "ui.select");
+            }, "btn--small", row, false);
+            b.name = "hex-suggest";
+            b.style.marginLeft = Space.S8;
+            Ui.TapTip(b, bb => InspectCard.Explain(bb, null, "Suggest", "Plans, never spends", Palette.Gold,
+                "Adds the ability that best fills what your party lacks (healing, control, area damage...) for the skill points it takes to reach, with the cheapest route to it.",
+                new[] { "Tap again for the next pick.", "Buy all spends the list; Clear empties it." }), acts: true);
+        }
+
         private void Tray(SkillHexBoard board, HeroSave h, IReadOnlyCollection<(int Q, int R)> owned, SkillHexCart cart,
             VisualElement body, System.Action<(int Q, int R)?> select)
         {
@@ -182,6 +204,7 @@ namespace Convergence.App
             sum.style.flexGrow = 1; sum.style.flexShrink = 1; sum.style.minWidth = 0;
             Ui.Marquee(sum);
             Ui.TapTip(sum, CartCard, acts: false);
+            Suggest(board, h, owned, cart, top, select);
             if (cart.IsEmpty) return;
 
             var clear = RowIcon.IconButton("Clear", RowKind.Close, () => { cart.Clear(); Done(Result.Success("List cleared"), false, "ui.select"); }, "btn--small", top, false);
