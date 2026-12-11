@@ -2,6 +2,132 @@
   "schema": "gridgame-text/1",
   "kind": "bark",
   "texts": {
+    "bark:bossphase/arkgravenaga/0": {
+      "key": "bark:bossphase/arkgravenaga/0",
+      "id": "bark-bossphase-arkgravenaga-0",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8de8489cfbc5b2b9956f4e51119f6df082646e75b6663ce2adcee3c0b016abad",
+      "about": [
+        "class-arkgravenaga"
+      ],
+      "speakers": [
+        "class-arkgravenaga"
+      ],
+      "payload": {
+        "speaker": "class-arkgravenaga",
+        "context": "boss phase announcement",
+        "lines": [
+          "Arkgrave Naga"
+        ]
+      }
+    },
+    "bark:bossphase/arkgravenaga/1": {
+      "key": "bark:bossphase/arkgravenaga/1",
+      "id": "bark-bossphase-arkgravenaga-1",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c4be970a6f4785e0c82c9f129f550d58bad6c86ac47a5c502ace037c7e34fd62",
+      "about": [
+        "class-arkgravenaga"
+      ],
+      "speakers": [
+        "class-arkgravenaga"
+      ],
+      "payload": {
+        "speaker": "class-arkgravenaga",
+        "context": "boss phase announcement",
+        "lines": [
+          "ENRAGED!"
+        ]
+      }
+    },
+    "bark:bossphase/ashfelltyrant/0": {
+      "key": "bark:bossphase/ashfelltyrant/0",
+      "id": "bark-bossphase-ashfelltyrant-0",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ff5e6bf93728f6e2842595c8acdc749f620fbd50b3b650638a31221d889b1caa",
+      "about": [
+        "class-ashfelltyrant"
+      ],
+      "speakers": [
+        "class-ashfelltyrant"
+      ],
+      "payload": {
+        "speaker": "class-ashfelltyrant",
+        "context": "boss phase announcement",
+        "lines": [
+          "Ashfell Tyrant"
+        ]
+      }
+    },
+    "bark:bossphase/ashfelltyrant/1": {
+      "key": "bark:bossphase/ashfelltyrant/1",
+      "id": "bark-bossphase-ashfelltyrant-1",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6fb37c52a51d5863fbf716603e2b5b65bdc78dcb4a30bfc4f8ed9c6b0299001d",
+      "about": [
+        "class-ashfelltyrant"
+      ],
+      "speakers": [
+        "class-ashfelltyrant"
+      ],
+      "payload": {
+        "speaker": "class-ashfelltyrant",
+        "context": "boss phase announcement",
+        "lines": [
+          "ENRAGED!"
+        ]
+      }
+    },
+    "bark:bossphase/cathedralcolossus/0": {
+      "key": "bark:bossphase/cathedralcolossus/0",
+      "id": "bark-bossphase-cathedralcolossus-0",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:32bbdfd77af3edc99aa15333f13d127482f3a80dadeba9a4374bf716fa947f51",
+      "about": [
+        "class-cathedralcolossus"
+      ],
+      "speakers": [
+        "class-cathedralcolossus"
+      ],
+      "payload": {
+        "speaker": "class-cathedralcolossus",
+        "context": "boss phase announcement",
+        "lines": [
+          "Cathedral Colossus"
+        ]
+      }
+    },
+    "bark:bossphase/cathedralcolossus/1": {
+      "key": "bark:bossphase/cathedralcolossus/1",
+      "id": "bark-bossphase-cathedralcolossus-1",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:46f5a1cf79d841dd5368c6aaa10ac2bbc8437a04bbb62585f51e1ea065486258",
+      "about": [
+        "class-cathedralcolossus"
+      ],
+      "speakers": [
+        "class-cathedralcolossus"
+      ],
+      "payload": {
+        "speaker": "class-cathedralcolossus",
+        "context": "boss phase announcement",
+        "lines": [
+          "ENRAGED!"
+        ]
+      }
+    },
     "bark:bossphase/chronomancer/0": {
       "key": "bark:bossphase/chronomancer/0",
       "id": "bark-bossphase-chronomancer-0",
@@ -65,6 +191,132 @@
         ]
       }
     },
+    "bark:bossphase/greatsandmaw/0": {
+      "key": "bark:bossphase/greatsandmaw/0",
+      "id": "bark-bossphase-greatsandmaw-0",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:86a925d3c22e867e40d7937ff317fccb52a18d80228c81a7da633c92ecba5fd0",
+      "about": [
+        "class-greatsandmaw"
+      ],
+      "speakers": [
+        "class-greatsandmaw"
+      ],
+      "payload": {
+        "speaker": "class-greatsandmaw",
+        "context": "boss phase announcement",
+        "lines": [
+          "Great Sand Maw"
+        ]
+      }
+    },
+    "bark:bossphase/greatsandmaw/1": {
+      "key": "bark:bossphase/greatsandmaw/1",
+      "id": "bark-bossphase-greatsandmaw-1",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:42892a1d808fc3aea7f26bd782e7956518a28c63baaa0c509a46c83698f0ec0a",
+      "about": [
+        "class-greatsandmaw"
+      ],
+      "speakers": [
+        "class-greatsandmaw"
+      ],
+      "payload": {
+        "speaker": "class-greatsandmaw",
+        "context": "boss phase announcement",
+        "lines": [
+          "ENRAGED!"
+        ]
+      }
+    },
+    "bark:bossphase/greymane/0": {
+      "key": "bark:bossphase/greymane/0",
+      "id": "bark-bossphase-greymane-0",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:231028a3e86243be4bc53aa54d9d335e54c32f8c083e0816f10468bdf809c5d5",
+      "about": [
+        "class-greymane"
+      ],
+      "speakers": [
+        "class-greymane"
+      ],
+      "payload": {
+        "speaker": "class-greymane",
+        "context": "boss phase announcement",
+        "lines": [
+          "Greymane"
+        ]
+      }
+    },
+    "bark:bossphase/greymane/1": {
+      "key": "bark:bossphase/greymane/1",
+      "id": "bark-bossphase-greymane-1",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7d372cf98c3d1c49be3fdcc1dd9158d08e7b80c7874cdda50d94ec3b79bf1b20",
+      "about": [
+        "class-greymane"
+      ],
+      "speakers": [
+        "class-greymane"
+      ],
+      "payload": {
+        "speaker": "class-greymane",
+        "context": "boss phase announcement",
+        "lines": [
+          "ENRAGED!"
+        ]
+      }
+    },
+    "bark:bossphase/heartwoodcolossus/0": {
+      "key": "bark:bossphase/heartwoodcolossus/0",
+      "id": "bark-bossphase-heartwoodcolossus-0",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:965c9823417f1790f5b4a52d403624144f6eca3d96854697e587d3e7f10a00f7",
+      "about": [
+        "class-heartwoodcolossus"
+      ],
+      "speakers": [
+        "class-heartwoodcolossus"
+      ],
+      "payload": {
+        "speaker": "class-heartwoodcolossus",
+        "context": "boss phase announcement",
+        "lines": [
+          "Heartwood Colossus"
+        ]
+      }
+    },
+    "bark:bossphase/heartwoodcolossus/1": {
+      "key": "bark:bossphase/heartwoodcolossus/1",
+      "id": "bark-bossphase-heartwoodcolossus-1",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:acbf8d5b20b379349204887389ec94723424cda634f3cbc1012377035763857e",
+      "about": [
+        "class-heartwoodcolossus"
+      ],
+      "speakers": [
+        "class-heartwoodcolossus"
+      ],
+      "payload": {
+        "speaker": "class-heartwoodcolossus",
+        "context": "boss phase announcement",
+        "lines": [
+          "ENRAGED!"
+        ]
+      }
+    },
     "bark:bossphase/hierarch/0": {
       "key": "bark:bossphase/hierarch/0",
       "id": "bark-bossphase-hierarch-0",
@@ -104,6 +356,48 @@
         "context": "boss phase announcement",
         "lines": [
           "The organ pours its reservoir into the Hierarch!"
+        ]
+      }
+    },
+    "bark:bossphase/hoarfrostpede/0": {
+      "key": "bark:bossphase/hoarfrostpede/0",
+      "id": "bark-bossphase-hoarfrostpede-0",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4c275067213f82ef6733dc918cf3d6d95b52b6b1c8af437c060df4d50f0770fc",
+      "about": [
+        "class-hoarfrostpede"
+      ],
+      "speakers": [
+        "class-hoarfrostpede"
+      ],
+      "payload": {
+        "speaker": "class-hoarfrostpede",
+        "context": "boss phase announcement",
+        "lines": [
+          "Hoarfrost Skelepede"
+        ]
+      }
+    },
+    "bark:bossphase/hoarfrostpede/1": {
+      "key": "bark:bossphase/hoarfrostpede/1",
+      "id": "bark-bossphase-hoarfrostpede-1",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dbf1335a5811470c4fad48a36dc0b7513b5d4e6d60451698399768afe733440d",
+      "about": [
+        "class-hoarfrostpede"
+      ],
+      "speakers": [
+        "class-hoarfrostpede"
+      ],
+      "payload": {
+        "speaker": "class-hoarfrostpede",
+        "context": "boss phase announcement",
+        "lines": [
+          "ENRAGED!"
         ]
       }
     },

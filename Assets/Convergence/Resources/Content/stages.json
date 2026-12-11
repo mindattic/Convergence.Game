@@ -2757,6 +2757,12 @@
       {
         "Enemies": [
           {
+            "Class": "cathedralcolossus",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
             "Class": "hierarch",
             "RuleBreak": "Undying",
             "Level": 1,
@@ -2765,12 +2771,6 @@
           },
           {
             "Class": "cultist01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "cultist03",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -3855,6 +3855,12 @@
       {
         "Enemies": [
           {
+            "Class": "greatsandmaw",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
             "Class": "captain",
             "Level": 1,
             "X": -1,
@@ -3862,12 +3868,6 @@
           },
           {
             "Class": "crystalbrute",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "sandmaw",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -4049,6 +4049,12 @@
       {
         "Enemies": [
           {
+            "Class": "arkgravenaga",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
             "Class": "swampmistress00",
             "Level": 1,
             "X": -1,
@@ -4056,12 +4062,6 @@
           },
           {
             "Class": "hag01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "bloatdrowner",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -4243,6 +4243,12 @@
       {
         "Enemies": [
           {
+            "Class": "hoarfrostpede",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
             "Class": "yeti",
             "Level": 1,
             "X": -1,
@@ -4250,12 +4256,6 @@
           },
           {
             "Class": "icemauler",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "chainwarden",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -4750,6 +4750,12 @@
       {
         "Enemies": [
           {
+            "Class": "ashfelltyrant",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
             "Class": "demonlord",
             "Level": 1,
             "X": -1,
@@ -4757,12 +4763,6 @@
           },
           {
             "Class": "voidsentinel",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "infernalist03",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -5637,6 +5637,12 @@
       {
         "Enemies": [
           {
+            "Class": "greymane",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
             "Class": "slime01",
             "Level": 1,
             "X": -1,
@@ -5644,18 +5650,6 @@
           },
           {
             "Class": "goblinthug00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "undead04",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "captain",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -6526,6 +6520,12 @@
       {
         "Enemies": [
           {
+            "Class": "heartwoodcolossus",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
             "Class": "templar02",
             "Level": 1,
             "X": -1,
@@ -6533,18 +6533,6 @@
           },
           {
             "Class": "phantom",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "templar03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "treegolem04",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -7415,6 +7403,12 @@
       {
         "Enemies": [
           {
+            "Class": "cyclops00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
             "Class": "oni01",
             "Level": 1,
             "X": -1,
@@ -7422,18 +7416,6 @@
           },
           {
             "Class": "harpy02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "minotaur03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "cyclops01",
             "Level": 1,
             "X": -1,
             "Y": -1

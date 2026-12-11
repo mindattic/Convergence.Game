@@ -29464,5 +29464,925 @@
       "Martial"
     ],
     "ArmorProficiency": "Heavy"
+  },
+  {
+    "Id": "greymane",
+    "TameBond": 6,
+    "Name": "Greymane",
+    "Team": "Enemy",
+    "Tags": [
+      "Beast",
+      "Humanoid",
+      "Boss"
+    ],
+    "Card": "Huge [mauler]: fills four tiles, can't be slid past; pincer it along a whole side.",
+    "Portrait": "werewolf",
+    "ArtSource": "Werewolf00",
+    "Thumbnail": {
+      "Zoom": 3.2,
+      "X": 0.18,
+      "Y": 0.23
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 0.998
+    },
+    "Crop": {
+      "X": 15,
+      "Y": 15
+    },
+    "Footprint": {
+      "W": 2,
+      "H": 2
+    },
+    "Support": {
+      "Effect": "Crit",
+      "Magnitude": 0.3,
+      "Target": "Attacker",
+      "Range": 1,
+      "Label": "Blood Frenzy",
+      "Projectile": "BloodClaw",
+      "Motion": "Straight",
+      "Sfx": "battle.crit"
+    },
+    "BaseStats": {
+      "Strength": 19,
+      "Vitality": 15,
+      "Agility": 15,
+      "Speed": 18,
+      "Intelligence": 8,
+      "Wisdom": 8
+    },
+    "Growth": {
+      "Strength": 0.95,
+      "Vitality": 0.75,
+      "Agility": 0.9,
+      "Speed": 0.85,
+      "Intelligence": 0.4,
+      "Wisdom": 0.4
+    },
+    "Milestones": [
+      {
+        "Level": 5,
+        "Growth": {
+          "Strength": 0.33,
+          "Vitality": 0.26,
+          "Agility": 0.32,
+          "Speed": 0.3,
+          "Intelligence": 0.14,
+          "Wisdom": 0.14
+        }
+      },
+      {
+        "Level": 10,
+        "Growth": {
+          "Strength": 0.43,
+          "Vitality": 0.34,
+          "Agility": 0.41,
+          "Speed": 0.38,
+          "Intelligence": 0.18,
+          "Wisdom": 0.18
+        }
+      },
+      {
+        "Level": 20,
+        "Growth": {
+          "Strength": 0.57,
+          "Vitality": 0.45,
+          "Agility": 0.54,
+          "Speed": 0.51,
+          "Intelligence": 0.24,
+          "Wisdom": 0.24
+        }
+      },
+      {
+        "Level": 40,
+        "Growth": {
+          "Strength": 0.76,
+          "Vitality": 0.6,
+          "Agility": 0.72,
+          "Speed": 0.68,
+          "Intelligence": 0.32,
+          "Wisdom": 0.32
+        }
+      }
+    ],
+    "Resistances": {},
+    "Abilities": [
+      "berserk",
+      "lifesteal"
+    ],
+    "DefaultLoadout": [],
+    "DropTable": "werewolf00",
+    "MoveRange": 1,
+    "Targeting": "Weakest",
+    "XpReward": 40,
+    "BossPhases": [
+      {
+        "HpThreshold": 1.0,
+        "PrefersCharge": false,
+        "OnEnterAbility": null
+      },
+      {
+        "HpThreshold": 0.5,
+        "PrefersCharge": false,
+        "OnEnterAbility": "enrage"
+      }
+    ],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Berserker",
+    "Remains": "corpse"
+  },
+  {
+    "Id": "heartwoodcolossus",
+    "Heavy": true,
+    "Name": "Heartwood Colossus",
+    "Team": "Enemy",
+    "Tags": [
+      "PlantBased",
+      "Mechanical",
+      "Boss"
+    ],
+    "Card": "Huge [mauler]: fills four tiles, can't be slid past; pincer it along a whole side.",
+    "Portrait": "tree-golem",
+    "PortraitVariant": 4,
+    "ArtSource": "TreeGolem04",
+    "Thumbnail": {
+      "Zoom": 0.9614,
+      "X": 0.4998,
+      "Y": 0.4998
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0,
+      "W": 1,
+      "H": 1
+    },
+    "Footprint": {
+      "W": 2,
+      "H": 2
+    },
+    "Support": {
+      "Effect": "Buff",
+      "Target": "Attacker",
+      "Range": 1,
+      "Buff": "regen",
+      "Label": "Verdant Sap",
+      "Projectile": "GreenBuff",
+      "Motion": "Arc",
+      "Sfx": "battle.glug"
+    },
+    "BaseStats": {
+      "Strength": 19,
+      "Vitality": 15,
+      "Agility": 15,
+      "Speed": 8,
+      "Intelligence": 8,
+      "Wisdom": 8
+    },
+    "Growth": {
+      "Strength": 0.95,
+      "Vitality": 0.75,
+      "Agility": 0.9,
+      "Speed": 0.85,
+      "Intelligence": 0.4,
+      "Wisdom": 0.4
+    },
+    "Milestones": [
+      {
+        "Level": 5,
+        "Growth": {
+          "Strength": 0.33,
+          "Vitality": 0.26,
+          "Agility": 0.32,
+          "Speed": 0.3,
+          "Intelligence": 0.14,
+          "Wisdom": 0.14
+        }
+      },
+      {
+        "Level": 10,
+        "Growth": {
+          "Strength": 0.43,
+          "Vitality": 0.34,
+          "Agility": 0.41,
+          "Speed": 0.38,
+          "Intelligence": 0.18,
+          "Wisdom": 0.18
+        }
+      },
+      {
+        "Level": 20,
+        "Growth": {
+          "Strength": 0.57,
+          "Vitality": 0.45,
+          "Agility": 0.54,
+          "Speed": 0.51,
+          "Intelligence": 0.24,
+          "Wisdom": 0.24
+        }
+      },
+      {
+        "Level": 40,
+        "Growth": {
+          "Strength": 0.76,
+          "Vitality": 0.6,
+          "Agility": 0.72,
+          "Speed": 0.68,
+          "Intelligence": 0.32,
+          "Wisdom": 0.32
+        }
+      }
+    ],
+    "Resistances": {
+      "Poison": 0.0
+    },
+    "Abilities": [
+      "regenerate"
+    ],
+    "DefaultLoadout": [],
+    "DropTable": "treegolem",
+    "MoveRange": 1,
+    "Targeting": "Closest",
+    "XpReward": 40,
+    "BossPhases": [
+      {
+        "HpThreshold": 1.0,
+        "PrefersCharge": false,
+        "OnEnterAbility": null
+      },
+      {
+        "HpThreshold": 0.5,
+        "PrefersCharge": false,
+        "OnEnterAbility": "enrage"
+      }
+    ],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "OnHitBuff": "rooted",
+    "OnHitChance": 1.0,
+    "OnHitTurns": 1,
+    "ImmuneBuffs": [
+      "poisoned",
+      "sleep"
+    ],
+    "Brain": "Sluggish"
+  },
+  {
+    "Id": "arkgravenaga",
+    "Name": "Arkgrave Naga",
+    "Team": "Enemy",
+    "Tags": [
+      "Aquatic",
+      "Sentient",
+      "Boss"
+    ],
+    "Card": "Segmented [coiler]: 5 armored body segments trail it and block the way; only its tail can be hurt, so cut it down from the end.",
+    "Portrait": "naga",
+    "ArtSource": "Naga00",
+    "Thumbnail": {
+      "Zoom": 1.03,
+      "X": 0.5328,
+      "Y": 0.4906
+    },
+    "Figure": {
+      "X": 0.0762,
+      "Y": 0.0254,
+      "W": 0.9238,
+      "H": 0.9326
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Status",
+      "Magnitude": 1.0,
+      "Target": "Attacker",
+      "Range": 2,
+      "Buff": "poisoned",
+      "Label": "Coil Venom",
+      "Projectile": "PoisonCloud",
+      "Motion": "Arc",
+      "Sfx": "element.poison"
+    },
+    "BaseStats": {
+      "Strength": 12,
+      "Vitality": 12,
+      "Agility": 15,
+      "Speed": 11,
+      "Intelligence": 8,
+      "Wisdom": 8
+    },
+    "Growth": {
+      "Strength": 0.95,
+      "Vitality": 0.75,
+      "Agility": 0.9,
+      "Speed": 0.85,
+      "Intelligence": 0.4,
+      "Wisdom": 0.4
+    },
+    "Milestones": [
+      {
+        "Level": 5,
+        "Growth": {
+          "Strength": 0.33,
+          "Vitality": 0.26,
+          "Agility": 0.32,
+          "Speed": 0.3,
+          "Intelligence": 0.14,
+          "Wisdom": 0.14
+        }
+      },
+      {
+        "Level": 10,
+        "Growth": {
+          "Strength": 0.43,
+          "Vitality": 0.34,
+          "Agility": 0.41,
+          "Speed": 0.38,
+          "Intelligence": 0.18,
+          "Wisdom": 0.18
+        }
+      },
+      {
+        "Level": 20,
+        "Growth": {
+          "Strength": 0.57,
+          "Vitality": 0.45,
+          "Agility": 0.54,
+          "Speed": 0.51,
+          "Intelligence": 0.24,
+          "Wisdom": 0.24
+        }
+      },
+      {
+        "Level": 40,
+        "Growth": {
+          "Strength": 0.76,
+          "Vitality": 0.6,
+          "Agility": 0.72,
+          "Speed": 0.68,
+          "Intelligence": 0.32,
+          "Wisdom": 0.32
+        }
+      }
+    ],
+    "Resistances": {},
+    "Abilities": [
+      "serpents_retort",
+      "poison_ward"
+    ],
+    "DefaultLoadout": [],
+    "DropTable": "naga00",
+    "MoveRange": 1,
+    "Targeting": "Closest",
+    "XpReward": 40,
+    "BossPhases": [
+      {
+        "HpThreshold": 1.0,
+        "PrefersCharge": false,
+        "OnEnterAbility": null
+      },
+      {
+        "HpThreshold": 0.5,
+        "PrefersCharge": false,
+        "OnEnterAbility": "enrage"
+      }
+    ],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 5,
+    "OnHitBuff": "poisoned",
+    "OnHitChance": 0.4,
+    "Brain": "Ambusher"
+  },
+  {
+    "Id": "greatsandmaw",
+    "Name": "Great Sand Maw",
+    "Team": "Enemy",
+    "Tags": [
+      "Boss"
+    ],
+    "Card": "Segmented [coiler]: 6 armored body segments trail it and block the way; only its tail can be hurt, so cut it down from the end.",
+    "Portrait": "sand-maw",
+    "ArtSource": "SandMaw",
+    "Thumbnail": {
+      "Zoom": 0.9649,
+      "X": 0.4994,
+      "Y": 0.5017
+    },
+    "Figure": {
+      "X": 0,
+      "Y": 0.0176,
+      "W": 0.999,
+      "H": 0.9668
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Status",
+      "Magnitude": 0.4,
+      "Target": "Attacker",
+      "Range": 1,
+      "Buff": "blinded",
+      "Label": "Sandblast",
+      "Projectile": "AirSlash",
+      "Motion": "Arc",
+      "Sfx": "battle.whoosh"
+    },
+    "BaseStats": {
+      "Strength": 19,
+      "Vitality": 15,
+      "Agility": 15,
+      "Speed": 11,
+      "Intelligence": 8,
+      "Wisdom": 8
+    },
+    "Growth": {
+      "Strength": 0.95,
+      "Vitality": 0.75,
+      "Agility": 0.9,
+      "Speed": 0.85,
+      "Intelligence": 0.4,
+      "Wisdom": 0.4
+    },
+    "Milestones": [
+      {
+        "Level": 5,
+        "Growth": {
+          "Strength": 0.33,
+          "Vitality": 0.26,
+          "Agility": 0.32,
+          "Speed": 0.3,
+          "Intelligence": 0.14,
+          "Wisdom": 0.14
+        }
+      },
+      {
+        "Level": 10,
+        "Growth": {
+          "Strength": 0.43,
+          "Vitality": 0.34,
+          "Agility": 0.41,
+          "Speed": 0.38,
+          "Intelligence": 0.18,
+          "Wisdom": 0.18
+        }
+      },
+      {
+        "Level": 20,
+        "Growth": {
+          "Strength": 0.57,
+          "Vitality": 0.45,
+          "Agility": 0.54,
+          "Speed": 0.51,
+          "Intelligence": 0.24,
+          "Wisdom": 0.24
+        }
+      },
+      {
+        "Level": 40,
+        "Growth": {
+          "Strength": 0.76,
+          "Vitality": 0.6,
+          "Agility": 0.72,
+          "Speed": 0.68,
+          "Intelligence": 0.32,
+          "Wisdom": 0.32
+        }
+      }
+    ],
+    "Resistances": {},
+    "Abilities": [
+      "berserk"
+    ],
+    "DefaultLoadout": [],
+    "DropTable": "sandmaw",
+    "MoveRange": 1,
+    "Targeting": "Closest",
+    "XpReward": 40,
+    "BossPhases": [
+      {
+        "HpThreshold": 1.0,
+        "PrefersCharge": false,
+        "OnEnterAbility": null
+      },
+      {
+        "HpThreshold": 0.5,
+        "PrefersCharge": false,
+        "OnEnterAbility": "enrage"
+      }
+    ],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 6,
+    "Trail": "quicksand",
+    "Brain": "Burrower"
+  },
+  {
+    "Id": "ashfelltyrant",
+    "Name": "Ashfell Tyrant",
+    "Team": "Enemy",
+    "Tags": [
+      "Humanoid",
+      "Sentient",
+      "Boss"
+    ],
+    "Card": "Huge [mauler]: fills four tiles, can't be slid past; pincer it along a whole side.",
+    "Portrait": "demon-lord",
+    "ArtSource": "DemonLord",
+    "Thumbnail": {
+      "Zoom": 2.4113,
+      "X": 0.5436,
+      "Y": 0.2073
+    },
+    "Figure": {
+      "X": 0.1611,
+      "Y": 0,
+      "W": 0.7314,
+      "H": 0.9912
+    },
+    "Footprint": {
+      "W": 2,
+      "H": 2
+    },
+    "Support": {
+      "Effect": "Status",
+      "Magnitude": 0.75,
+      "Target": "Attacker",
+      "Range": 2,
+      "Buff": "burning",
+      "Label": "Hellbrand",
+      "Projectile": "Fireball",
+      "Motion": "Arc",
+      "Sfx": "element.fire"
+    },
+    "BaseStats": {
+      "Strength": 15,
+      "Vitality": 15,
+      "Agility": 12,
+      "Speed": 11,
+      "Intelligence": 12,
+      "Wisdom": 12
+    },
+    "Growth": {
+      "Strength": 0.7,
+      "Vitality": 0.7,
+      "Agility": 0.7,
+      "Speed": 0.7,
+      "Intelligence": 0.7,
+      "Wisdom": 0.7
+    },
+    "Milestones": [
+      {
+        "Level": 5,
+        "Growth": {
+          "Strength": 0.24,
+          "Vitality": 0.24,
+          "Agility": 0.24,
+          "Speed": 0.24,
+          "Intelligence": 0.24,
+          "Wisdom": 0.24
+        }
+      },
+      {
+        "Level": 10,
+        "Growth": {
+          "Strength": 0.32,
+          "Vitality": 0.32,
+          "Agility": 0.32,
+          "Speed": 0.32,
+          "Intelligence": 0.32,
+          "Wisdom": 0.32
+        }
+      },
+      {
+        "Level": 20,
+        "Growth": {
+          "Strength": 0.42,
+          "Vitality": 0.42,
+          "Agility": 0.42,
+          "Speed": 0.42,
+          "Intelligence": 0.42,
+          "Wisdom": 0.42
+        }
+      },
+      {
+        "Level": 40,
+        "Growth": {
+          "Strength": 0.56,
+          "Vitality": 0.56,
+          "Agility": 0.56,
+          "Speed": 0.56,
+          "Intelligence": 0.56,
+          "Wisdom": 0.56
+        }
+      }
+    ],
+    "Resistances": {},
+    "Abilities": [
+      "lifesteal",
+      "charge_fireball",
+      "infernal_hide"
+    ],
+    "DefaultLoadout": [],
+    "DropTable": "demonlord",
+    "MoveRange": 1,
+    "Targeting": "Threat",
+    "XpReward": 40,
+    "BossPhases": [
+      {
+        "HpThreshold": 1.0,
+        "PrefersCharge": false,
+        "OnEnterAbility": null
+      },
+      {
+        "HpThreshold": 0.5,
+        "PrefersCharge": false,
+        "OnEnterAbility": "enrage"
+      }
+    ],
+    "ChargeAbility": "charge_fireball",
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "Brain": "Commander"
+  },
+  {
+    "Id": "hoarfrostpede",
+    "Name": "Hoarfrost Skelepede",
+    "Team": "Enemy",
+    "Tags": [
+      "Insect",
+      "Undead",
+      "Boss"
+    ],
+    "Card": "Segmented [coiler]: 6 armored body segments trail it and block the way; only its tail can be hurt, so cut it down from the end.",
+    "Portrait": "skelepede",
+    "ArtSource": "Skelepede00",
+    "Thumbnail": {
+      "Zoom": 0.9731,
+      "X": 0.4958,
+      "Y": 0.5047
+    },
+    "Figure": {
+      "X": 0.0293,
+      "Y": 0.0098,
+      "W": 0.9092,
+      "H": 0.9902
+    },
+    "Footprint": {
+      "W": 1,
+      "H": 1
+    },
+    "Support": {
+      "Effect": "Status",
+      "Magnitude": 0.35,
+      "Target": "Attacker",
+      "Range": 1,
+      "Buff": "poisoned",
+      "Label": "Rot Bite",
+      "Projectile": "ToxicCloud",
+      "Motion": "Straight",
+      "Sfx": "element.poison"
+    },
+    "BaseStats": {
+      "Strength": 18,
+      "Vitality": 19,
+      "Agility": 10,
+      "Speed": 8,
+      "Intelligence": 10,
+      "Wisdom": 12
+    },
+    "Growth": {
+      "Strength": 0.85,
+      "Vitality": 0.9,
+      "Agility": 0.5,
+      "Speed": 0.5,
+      "Intelligence": 0.55,
+      "Wisdom": 0.7
+    },
+    "Milestones": [
+      {
+        "Level": 5,
+        "Growth": {
+          "Strength": 0.3,
+          "Vitality": 0.32,
+          "Agility": 0.17,
+          "Speed": 0.17,
+          "Intelligence": 0.19,
+          "Wisdom": 0.24
+        }
+      },
+      {
+        "Level": 10,
+        "Growth": {
+          "Strength": 0.38,
+          "Vitality": 0.41,
+          "Agility": 0.23,
+          "Speed": 0.23,
+          "Intelligence": 0.25,
+          "Wisdom": 0.32
+        }
+      },
+      {
+        "Level": 20,
+        "Growth": {
+          "Strength": 0.51,
+          "Vitality": 0.54,
+          "Agility": 0.3,
+          "Speed": 0.3,
+          "Intelligence": 0.33,
+          "Wisdom": 0.42
+        }
+      },
+      {
+        "Level": 40,
+        "Growth": {
+          "Strength": 0.68,
+          "Vitality": 0.72,
+          "Agility": 0.4,
+          "Speed": 0.4,
+          "Intelligence": 0.44,
+          "Wisdom": 0.56
+        }
+      }
+    ],
+    "Resistances": {},
+    "Abilities": [
+      "poison_ward"
+    ],
+    "DefaultLoadout": [],
+    "DropTable": "skelepede",
+    "MoveRange": 1,
+    "Targeting": "Closest",
+    "XpReward": 40,
+    "BossPhases": [
+      {
+        "HpThreshold": 1.0,
+        "PrefersCharge": false,
+        "OnEnterAbility": null
+      },
+      {
+        "HpThreshold": 0.5,
+        "PrefersCharge": false,
+        "OnEnterAbility": "enrage"
+      }
+    ],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 6,
+    "OnHitBuff": "poisoned",
+    "OnHitChance": 0.5,
+    "Remains": "bonepile",
+    "Brain": "Pack"
+  },
+  {
+    "Id": "cathedralcolossus",
+    "Name": "Cathedral Colossus",
+    "Team": "Enemy",
+    "Tags": [
+      "Humanoid",
+      "Construct",
+      "Sentient",
+      "Boss"
+    ],
+    "Card": "Huge [mauler]: fills four tiles, can't be slid past; pincer it along a whole side.",
+    "Portrait": "ceramic-knight",
+    "PortraitVariant": 6,
+    "ArtSource": "CeramicKnight06",
+    "Thumbnail": {
+      "Zoom": 2.5144,
+      "X": 0.5068,
+      "Y": 0.2001
+    },
+    "Figure": {
+      "X": 0.3271,
+      "Y": 0.0264,
+      "W": 0.4893,
+      "H": 0.9463
+    },
+    "Footprint": {
+      "W": 2,
+      "H": 2
+    },
+    "Support": {
+      "Effect": "Buff",
+      "Target": "Attacker",
+      "Range": 1,
+      "Buff": "ward",
+      "Label": "Kiln Ward",
+      "Projectile": "HexShield",
+      "Motion": "Arc",
+      "Sfx": "element.fire"
+    },
+    "BaseStats": {
+      "Strength": 21,
+      "Vitality": 22,
+      "Agility": 10,
+      "Speed": 11,
+      "Intelligence": 8,
+      "Wisdom": 9
+    },
+    "Growth": {
+      "Strength": 1.05,
+      "Vitality": 1,
+      "Agility": 0.55,
+      "Speed": 0.55,
+      "Intelligence": 0.4,
+      "Wisdom": 0.45
+    },
+    "Milestones": [
+      {
+        "Level": 5,
+        "Growth": {
+          "Strength": 0.37,
+          "Vitality": 0.35,
+          "Agility": 0.19,
+          "Speed": 0.19,
+          "Intelligence": 0.14,
+          "Wisdom": 0.16
+        }
+      },
+      {
+        "Level": 10,
+        "Growth": {
+          "Strength": 0.47,
+          "Vitality": 0.45,
+          "Agility": 0.25,
+          "Speed": 0.25,
+          "Intelligence": 0.18,
+          "Wisdom": 0.2
+        }
+      },
+      {
+        "Level": 20,
+        "Growth": {
+          "Strength": 0.63,
+          "Vitality": 0.6,
+          "Agility": 0.33,
+          "Speed": 0.33,
+          "Intelligence": 0.24,
+          "Wisdom": 0.27
+        }
+      },
+      {
+        "Level": 40,
+        "Growth": {
+          "Strength": 0.84,
+          "Vitality": 0.8,
+          "Agility": 0.44,
+          "Speed": 0.44,
+          "Intelligence": 0.32,
+          "Wisdom": 0.36
+        }
+      }
+    ],
+    "Resistances": {
+      "Poison": 0.0
+    },
+    "Abilities": [
+      "tough_hide"
+    ],
+    "DefaultLoadout": [],
+    "DropTable": "ceramicknight",
+    "MoveRange": 1,
+    "Targeting": "Closest",
+    "XpReward": 40,
+    "BossPhases": [
+      {
+        "HpThreshold": 1.0,
+        "PrefersCharge": false,
+        "OnEnterAbility": null
+      },
+      {
+        "HpThreshold": 0.5,
+        "PrefersCharge": false,
+        "OnEnterAbility": "enrage"
+      }
+    ],
+    "ChargeAbility": null,
+    "ChargeShape": "Single",
+    "Trap": null,
+    "SnakeSegments": 0,
+    "ImmuneBuffs": [
+      "poisoned",
+      "sleep"
+    ],
+    "Brain": "Guardian",
+    "ArmorPlate": 30
   }
 ]

@@ -454,6 +454,38 @@
         "long": "A chained hulk the heave never moves. Met under the Anchors, where the arches are held down by old chains."
       }
     },
+    "class:arkgravenaga": {
+      "key": "class:arkgravenaga",
+      "id": "description-class-arkgravenaga",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:61c0a3e0e0437aa8098acd015e14c24bdaeac2c9af985dbefac5630c14ee6d67",
+      "about": [
+        "class-arkgravenaga"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A serpent-woman whose coils run on and on behind her, every scale crusted with bog-iron.",
+        "long": "Her armored body blocks the swamp paths. Only the end of her tail can be cut, and she guards it."
+      }
+    },
+    "class:ashfelltyrant": {
+      "key": "class:ashfelltyrant",
+      "id": "description-class-ashfelltyrant",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:27fb6e9c71a370843c320418a14fc8ba2ba1942ab8a8be63edf2fd7c4a682fa2",
+      "about": [
+        "class-ashfelltyrant"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A demon king grown vast in the ash of the Shadow, horns scraping the smoke, filling four tiles where it stands.",
+        "long": "It rules the burnt passes by sheer size. A blade cannot slip past it, only around it."
+      }
+    },
     "class:assassain": {
       "key": "class:assassain",
       "id": "description-class-assassain",
@@ -708,6 +740,22 @@
       "payload": {
         "short": "A broad man in black plate and heavy pauldrons, his face hidden by a closed great helm, a white tabard crossed with red straps over a long dark skirt, a sword at his hip.",
         "long": "The Free Holds' militia captain, who sold the holds to the Hierarch and rides after the Saltmoss runaways. He tells himself he bought his people peace. He is very good at telling himself that."
+      }
+    },
+    "class:cathedralcolossus": {
+      "key": "class:cathedralcolossus",
+      "id": "description-class-cathedralcolossus",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b1f2473c0334297f0720214adf699ca898d73f55d75e23aa74eb6213b2cd6076",
+      "about": [
+        "class-cathedralcolossus"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A ceramic knight raised to the height of a chapel, its glazed plates cracked with gold, four tiles wide.",
+        "long": "The Cathedral's last guard. It was built to fill the nave, and it does."
       }
     },
     "class:ceramicknight00": {
@@ -1654,6 +1702,22 @@
         "long": "A cracked grave marker. Break it before the dead climb back out."
       }
     },
+    "class:greatsandmaw": {
+      "key": "class:greatsandmaw",
+      "id": "description-class-greatsandmaw",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a094151f99e6a8233ad58d68ca231e8719f989675516e3c8aa711fa840844676",
+      "about": [
+        "class-greatsandmaw"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A desert worm long enough to wall off a road, a ring of teeth at its head and plated rings down its length.",
+        "long": "Its rings shrug off blades until the last of them falls. Desert caravans read the dunes for its wake."
+      }
+    },
     "class:greenninja": {
       "key": "class:greenninja",
       "id": "description-class-greenninja",
@@ -1668,6 +1732,22 @@
       "payload": {
         "short": "A fitted black suit edged and lined in neon green, a black mask over the lower face, and dark hair with a single green streak. Green-and-black ribbons trail from the shoulders and wrists like smoke, and green bands circle the boots.",
         "long": "The Green Ninja guards the mossy stairs of the Lantern Road's gorges and knows every shortcut through them. Lately the moss is dying in patches, grey where it should be green. The Green Ninja joined the Warden to find out what is draining the land, and to make it stop."
+      }
+    },
+    "class:greymane": {
+      "key": "class:greymane",
+      "id": "description-class-greymane",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:72e5f5402476dea339d78ed707e12cd28a07d5177ac868c12438a963d1136e60",
+      "about": [
+        "class-greymane"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A wolf-headed brute grown as big as a cart, its grey mane matted with moor-mud, wide enough to fill four tiles at once.",
+        "long": "The pack-father of the Tithe Moors. Herders say it has never once stepped aside on a road."
       }
     },
     "class:hag00": {
@@ -1796,6 +1876,22 @@
       "payload": {
         "short": "A girl in a lime-green beanie with long teal hair, a pink-violet jacket and black track trousers, grey wings folded behind a rig of strapped-on devices.",
         "long": "Kids with spliced black wings who fly contraband past the Hierarch's checkpoints over the moors and the Underspire. The Spotters carry jammers and pick off casters."
+      }
+    },
+    "class:heartwoodcolossus": {
+      "key": "class:heartwoodcolossus",
+      "id": "description-class-heartwoodcolossus",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dbf76fadc46197884bf2ddda715e96bdcece33a8e6c3e787b530a10841b8bd80",
+      "about": [
+        "class-heartwoodcolossus"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A walking oak gone huge, roots for feet and a trunk four tiles wide, sap glowing amber in its cracks.",
+        "long": "The oldest of the Bloom's tree golems, rooted at the wood's edge. Nothing passes it that it does not allow."
       }
     },
     "class:heavytrooper01": {
@@ -2004,6 +2100,22 @@
       "payload": {
         "short": "A towering winged figure robed in white and gold, its wings folded close and gone grey at the edges, glowing with a light it did not make.",
         "long": "The villain on the throne at the top of Halcyon's spire, who drinks the aether the holds are tithed of. The faithful call it the Hierarch. Everyone else calls it the Leech. It waits in the Choir's Cathedral."
+      }
+    },
+    "class:hoarfrostpede": {
+      "key": "class:hoarfrostpede",
+      "id": "description-class-hoarfrostpede",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dd53766d81516797870c566329320992e49967f849a813496a1c1c7bd2dcc474",
+      "about": [
+        "class-hoarfrostpede"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A frozen bone-centipede, its segments locked in ice, coiling through the cave as a moving wall.",
+        "long": "Its frosted segments are armored while the tail lives. Cut it down from the end, one segment at a time."
       }
     },
     "class:holdmarksman": {
