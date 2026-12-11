@@ -66,5 +66,31 @@ namespace Convergence.Tests
             Assert.That(s.Gold, Is.EqualTo(34));
             Assert.That(s.Count("ore"), Is.EqualTo(2));
         }
+
+        /// <summary>GG-T2966: a recipe drawing on a restocked material opens early, only at the station the material was
+        /// restocked at, and only when its other inputs are reachable at the save's progress tier.</summary>
+        [Test]
+        public void A_restocked_material_opens_its_recipes_only_at_the_right_station()
+        {
+            var db = Db();
+            db.Items["coal"] = new ItemDef { Id = "coal", Name = "Coal", Type = ItemType.CraftingMaterial, BaseCost = 3, MaxStack = 20, SoldByVendor = true, ShopTier = 1 };
+            db.Items["gem"] = new ItemDef { Id = "gem", Name = "Gem", Type = ItemType.CraftingMaterial, BaseCost = 30, MaxStack = 20, SoldByVendor = true, ShopTier = 3 };
+            foreach (var id in new[] { "blade", "tonic", "brooch", "crown" })
+                db.Items[id] = new ItemDef { Id = id, Name = id, Rarity = id == "crown" ? ItemRarity.Legendary : ItemRarity.Common };
+            RecipeDef R(string id, CraftStation st, string result, params string[] inputs) =>
+                db.Recipes[id] = new RecipeDef { Id = id, Station = st, Result = result, Inputs = inputs.Select(i => new ItemCount { Item = i }).ToList() };
+            var blade = R("r_blade", CraftStation.Forge, "blade", "ore", "coal");
+            var tonic = R("r_tonic", CraftStation.Alchemy, "tonic", "ore", "coal");
+            var brooch = R("r_brooch", CraftStation.Forge, "brooch", "ore", "gem");
+            var crown = R("r_crown", CraftStation.Forge, "crown", "ore", "coal");
+
+            var s = new SaveData();
+            Assert.That(VendorTiers.RecipeOpen(db, s, blade), Is.False, "the ore drops nowhere: closed before the restock");
+            Restock.Visit(db, s, "millbrook");
+            Assert.That(VendorTiers.RecipeOpen(db, s, blade), Is.True, "ore restocked at the Blacksmith opens the forge recipe");
+            Assert.That(VendorTiers.RecipeOpen(db, s, tonic), Is.False, "ore restocked at the Blacksmith never opens a brew");
+            Assert.That(VendorTiers.RecipeOpen(db, s, brooch), Is.False, "its other input (tier 3) isn't reachable yet");
+            Assert.That(VendorTiers.RecipeOpen(db, s, crown), Is.False, "a Legendary result keeps its own rarity band");
+        }
     }
 }

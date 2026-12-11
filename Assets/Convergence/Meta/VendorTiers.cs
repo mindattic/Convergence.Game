@@ -154,10 +154,34 @@ namespace Convergence.Meta
         public static int ItemTier(ContentDb c, string itemId) =>
             itemId != null && c != null && For(c).Items.TryGetValue(itemId, out var t) ? t : 0;
 
-        /// <summary>The recipe is in this save's list: an Enchant, or its tier is open, or the save crafted or learned it.</summary>
+        /// <summary>The recipe is in this save's list: an Enchant, or its tier is open, or the save crafted or learned it, or
+        /// a settlement restocked one of its materials at its own station (<see cref="RestockOpen"/>).</summary>
         public static bool RecipeOpen(ContentDb c, SaveData s, RecipeDef r) =>
             r != null && (!Gated(r) || RecipeTier(c, r) <= ProgressTier(c, s)
-                || (s?.CraftedRecipes?.Contains(r.Id) ?? false) || (s?.DiscoveredRecipes?.Contains(r.Id) ?? false));
+                || (s?.CraftedRecipes?.Contains(r.Id) ?? false) || (s?.DiscoveredRecipes?.Contains(r.Id) ?? false)
+                || RestockOpen(c, s, r));
+
+        /// <summary>GG-T2966 (follow-up to GG-T2681, §34.5.4): restocked stock feeds the forge and the brew. A Forge or Alchemy
+        /// recipe opens early when at least one of its inputs (or its base item) is restocked at the recipe's own station
+        /// (<see cref="Restock.Has"/>; ore restocked at the Blacksmith never opens a brew) and every other input is reachable at
+        /// the save's progress tier (<see cref="ItemTier"/>), or is itself restocked there. The result's rarity and set band
+        /// (<see cref="Floor"/>) still hold: a restock brings the material early, not a Legendary on the first road.</summary>
+        public static bool RestockOpen(ContentDb c, SaveData s, RecipeDef r)
+        {
+            if (c == null || s?.Restocked == null || r == null || !Gated(r)) return false;
+            int tier = ProgressTier(c, s);
+            if (Floor(c, r) > tier) return false;
+            bool restocked = false;
+            bool Reachable(string id)
+            {
+                if (Restock.Has(s, r.Station, id)) { restocked = true; return true; }
+                int t = ItemTier(c, id);
+                return t >= 1 && t <= tier;
+            }
+            foreach (var ic in r.Inputs) if (ic == null || !Reachable(ic.Item)) return false;
+            if (r.BaseItem != null && !Reachable(r.BaseItem)) return false;
+            return restocked;
+        }
 
         /// <summary>The station's next-rank line: "Journeyman at 150 XP: 40/150, about 8 more forges or repairs", or null at Master.</summary>
         public static string NextRankLine(SaveData s, StationKind k)
