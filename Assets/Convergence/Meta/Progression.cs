@@ -162,18 +162,14 @@ namespace Convergence.Meta
         public static bool IsStageUnlocked(SaveData s, int campaignIndex) => campaignIndex <= s.HighestClearedStage + 1;
 
         /// <summary>GG-T2607 (§34.2): the stage's region entry is open (<see cref="IsStageEntryOpen"/>); a stage in no region
-        /// falls back to the campaign-index rule. GG-T2345: with <see cref="Features.Slice"/> on, nothing past campaign.json's
-        /// <c>SliceEnding.Stage</c>: the slice closes the regions past the moors.</summary>
+        /// falls back to the campaign-index rule.</summary>
         public static bool IsStageUnlocked(ContentDb c, SaveData s, int campaignIndex)
         {
             var stages = c.CampaignStages();
             if (campaignIndex < 0 || campaignIndex >= stages.Count) return IsStageUnlocked(s, campaignIndex);
             var region = c.ThemeOf(stages[campaignIndex].Id);
             int at = region == null ? -1 : region.Entries.FindIndex(e => e != null && e.Kind == EntryKind.Stage && string.Equals(e.Id, stages[campaignIndex].Id, StringComparison.OrdinalIgnoreCase));
-            if (at < 0 ? !IsStageUnlocked(s, campaignIndex) : !IsStageEntryOpen(c, s, region, at)) return false;
-            if (!Features.Slice) return true;
-            int last = SliceLastStage(c);
-            return last < 0 || campaignIndex <= last;
+            return at < 0 ? IsStageUnlocked(s, campaignIndex) : IsStageEntryOpen(c, s, region, at);
         }
 
         // ── Entry progression (§34.2, §34.4, GG-T2607) ──
@@ -329,29 +325,10 @@ namespace Convergence.Meta
             s.RegionReach[region.Id] = entry < 0 ? "" : EntryKey(region.Entries[entry]);
         }
 
-        /// <summary>The campaign index of campaign.json's <c>SliceEnding.Stage</c>, or -1 when there is none.</summary>
-        public static int SliceLastStage(ContentDb c)
-        {
-            var id = c?.Campaign?.SliceEnding?.Stage;
-            return id == null ? -1 : c.CampaignStages().FindIndex(x => string.Equals(x.Id, id, StringComparison.OrdinalIgnoreCase));
-        }
-
-        /// <summary>GG-T2369: with <see cref="Features.Slice"/> on, a region (campaign theme) whose first stage is past
-        /// campaign.json's <c>SliceEnding.Stage</c>: its roadsign reads <see cref="Convergence.Core.World.Roadsigns.SliceClosedReason"/>.</summary>
-        public static bool IsRegionClosed(ContentDb c, string regionId)
-        {
-            if (!Features.Slice) return false;
-            int last = SliceLastStage(c);
-            var theme = c.Campaign.Themes.Find(t => t != null && string.Equals(t.Id, regionId, StringComparison.OrdinalIgnoreCase));
-            if (last < 0 || theme == null || theme.Stages.Count == 0) return false;
-            int first = c.CampaignStages().FindIndex(x => string.Equals(x.Id, theme.Stages[0], StringComparison.OrdinalIgnoreCase));
-            return first > last;
-        }
-
         /// <summary>Takes a roadsign for this save: <see cref="Convergence.Core.World.Roadsigns.Transfer"/> with the save's
-        /// cleared stages and the slice's closed regions.</summary>
+        /// cleared stages.</summary>
         public static Convergence.Core.World.RoadsignTransfer TakeRoadsign(ContentDb c, SaveData s, RoadsignDef sign) =>
-            Convergence.Core.World.Roadsigns.Transfer(sign, c.World, s.ClearedStages.Contains, r => IsRegionClosed(c, r));
+            Convergence.Core.World.Roadsigns.Transfer(sign, c.World, s.ClearedStages.Contains);
 
         public static int RecommendedLevel(int campaignIndex) => campaignIndex + 1;
 
@@ -391,8 +368,6 @@ namespace Convergence.Meta
             s.SeenCrawls.Clear();
             s.SeenDialogues.Clear(); // story beats replay with the crawls; flags (joined NPCs) carry over
             s.Flags.Remove(Story.EndingFlag);
-            s.Flags.Remove(Story.SliceEndingFlag); // GG-T2344
-            s.Flags.RemoveWhere(f => f != null && f.StartsWith(Story.ChosenEndingPrefix, StringComparison.Ordinal)); // GG-T2268: ask again
             return Result.Success($"New Game+ {s.NewGamePlus} — enemies grow stronger");
         }
 

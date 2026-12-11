@@ -56,28 +56,15 @@ namespace Convergence.App
         public static void AfterResults(bool victory, string stageId, Func<GameScreen> home = null)
         {
             var app = GameApp.I;
-            // GG-T2268: the last story battle asks the final choice, which plays its ending and the credits.
-            if (Story.FinalChoiceDue(app.Content, app.Save, victory, stageId)) { app.Router.ResetTo(new FinalChoiceScreen(stageId)); return; }
+            // GG-T2933: the full game storyline's End (Credits): its card, the credits, then the Title.
             if (Story.EndingDue(app.Content, app.Save, victory, stageId))
             {
                 Story.MarkEndingSeen(app.Save);
                 app.Persist();
-                var e = app.Content.Campaign.Ending;
-                app.Router.ResetTo(new StoryCrawlScreen(e.Title, e.Crawl, e.Backdrop ?? app.Content.ThemeOf(stageId)?.Id,
-                    new CreditsScreen(() => new TitleScreen())));
-                return;
-            }
-            // GG-T2344: the slice ending: the boss's defeat beat due now (else it would wait for the next launch), the
-            // slice crawl, the credits, then Camp.
-            if (Story.SliceEndingDue(app.Content, app.Save, victory, stageId))
-            {
-                Story.MarkSliceEndingSeen(app.Save);
-                app.Persist();
-                var e = app.Content.Campaign.SliceEnding;
-                string backdrop = e.Backdrop ?? app.Content.ThemeOf(stageId)?.Id;
-                GameScreen Crawl() => new StoryCrawlScreen(e.Title, e.Crawl, backdrop, new CreditsScreen(() => Camp()));
-                var beat = DialogueRunner.PendingBeat(app.Content, app.Save, stageId);
-                app.Router.ResetTo(beat == null ? Crawl() : Play(beat, Crawl, backdrop));
+                var e = Story.EndingCard(app.Content);
+                var credits = new CreditsScreen(() => new TitleScreen());
+                app.Router.ResetTo(e == null ? credits
+                    : new StoryCrawlScreen(e.Title, e.Crawl, e.Backdrop ?? app.Content.ThemeOf(stageId)?.Id, credits));
                 return;
             }
             // GG-T386: the chapter crawl this victory earned, then Camp. GG-T537: a vendor's join beat (no crawl of its own)
@@ -186,7 +173,7 @@ namespace Convergence.App
         private static GameScreen OpeningCrawl(Func<GameScreen> next)
         {
             var app = GameApp.I;
-            var p = app.Content.Campaign.Opening;
+            var p = Story.OpeningCard(app.Content);
             if (p == null) return next();
             Onboarding.Begin(app.Save, OnboardingStep.Crawl);
             app.Persist();
@@ -200,7 +187,7 @@ namespace Convergence.App
             var app = GameApp.I;
             var founding = DialogueRunner.PendingFounding(app.Content, app.Save);
             if (founding == null) return next();
-            string backdrop = OpeningBackdrop(app.Content.Campaign.Opening);
+            string backdrop = OpeningBackdrop(Story.OpeningCard(app.Content));
             return Play(founding, next, backdrop);
         }
 
@@ -364,7 +351,7 @@ namespace Convergence.App
                 case OnboardingStep.FirstFight:
                     return Scenes(step, () => PrologueBattle(VaultBattle, next), null, 1);
                 case OnboardingStep.Crawl: // the opening crawl, then the vault door; the Founding scene never plays here (GG-T2066 note)
-                    var p = c.Campaign.Opening;
+                    var p = Story.OpeningCard(c);
                     string backdrop = OpeningBackdrop(p);
                     GameScreen Door() => Scenes(step, next, backdrop);
                     return p == null ? Door() : new StoryCrawlScreen(p, Door);

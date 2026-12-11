@@ -5,88 +5,49 @@ using Convergence.Core.Content;
 namespace Convergence.Meta
 {
     /// <summary>
-    /// The campaign's bookends (§27, GG-T231): the prologue after a new campaign's party pick, and the ending —
-    /// crawl, rolling credits, Title — after the first victory over <c>campaign.json</c>'s <c>Ending.Stage</c>.
-    /// The postgame themes stay playable afterwards; New Game+ lets the ending play again.
+    /// The campaign's bookends (§27, GG-T231, GG-T2933): the full game storyline's (<see cref="ContentDb.FullGame"/>)
+    /// <c>Open</c> after a new campaign's party pick, and its <c>End</c> — the <c>Credits</c> action's card, rolling
+    /// credits, Title — after the first victory over the last chapter's exit stage. The game has one ending, at the
+    /// Convergence; New Game+ lets it play again.
+    /// <para>The crawl records behind the keys (title, backdrop, words) stay campaign.json's
+    /// (<see cref="ContentDb.CrawlRecord"/>).</para>
     /// </summary>
     public static class Story
     {
         /// <summary>Set once the ending has played; New Game+ clears it.</summary>
         public const string EndingFlag = "story:ending";
 
-        /// <summary>True when this result should roll the ending: a victory over the ending stage on a save that
+        /// <summary>GG-T2933: the stage whose first victory rolls the ending: the full game storyline's last chapter's exit
+        /// stage when its <c>End</c> is <see cref="StoryEndAction.Credits"/>, else null (no ending).</summary>
+        public static string EndingStage(ContentDb c)
+        {
+            var game = c?.FullGame;
+            if (game?.End == null || game.End.Action != StoryEndAction.Credits || game.Chapters.Count == 0) return null;
+            return Storylines.ExitStage(c, game.Chapters[game.Chapters.Count - 1]);
+        }
+
+        /// <summary>GG-T2933: the ending's crawl record: the full game storyline's <c>End.Card</c> (<c>crawl:ending</c>), or
+        /// null when it names none.</summary>
+        public static CrawlDef EndingCard(ContentDb c) => c?.CrawlRecord(c.FullGame?.End?.Card);
+
+        /// <summary>GG-T2933: the opening's crawl record: the full game storyline's <c>Open</c> (<c>crawl:opening/1</c>, a
+        /// paged crawl played page by page), or null when it names none.</summary>
+        public static CrawlDef OpeningCard(ContentDb c) => c?.CrawlRecord(c.FullGame?.Open);
+
+        /// <summary>True when this result should roll the ending: a victory over <see cref="EndingStage"/> on a save that
         /// hasn't seen it. Never on a Test Mode save (bots never see story).</summary>
-        public static bool EndingDue(ContentDb c, SaveData s, bool victory, string stageId) =>
-            victory && s != null && !s.TestMode && c.Campaign.Ending?.Stage != null
-            && string.Equals(c.Campaign.Ending.Stage, stageId, StringComparison.OrdinalIgnoreCase)
-            && !s.Flags.Contains(EndingFlag);
+        public static bool EndingDue(ContentDb c, SaveData s, bool victory, string stageId)
+        {
+            if (!victory || s == null || s.TestMode || s.Flags.Contains(EndingFlag)) return false;
+            var stage = EndingStage(c);
+            return stage != null && string.Equals(stage, stageId, StringComparison.OrdinalIgnoreCase);
+        }
 
         public static void MarkEndingSeen(SaveData s)
         {
             s.Flags.Add(EndingFlag);
             Codex.Unlock(s, CodexKinds.Story, "ending"); // GG-T929
         }
-
-        /// <summary>GG-T2344: set once the slice ending has played; New Game+ clears it.</summary>
-        public const string SliceEndingFlag = "story:slice-ending";
-
-        /// <summary>GG-T2344: true when this result should roll the slice ending (<see cref="Features.Slice"/> on): a victory
-        /// over <c>campaign.json</c>'s <c>SliceEnding.Stage</c> on a save that hasn't seen it. Never on a Test Mode save.</summary>
-        public static bool SliceEndingDue(ContentDb c, SaveData s, bool victory, string stageId) =>
-            Features.Slice && victory && s != null && !s.TestMode && c.Campaign.SliceEnding?.Stage != null
-            && string.Equals(c.Campaign.SliceEnding.Stage, stageId, StringComparison.OrdinalIgnoreCase)
-            && !s.Flags.Contains(SliceEndingFlag);
-
-        public static void MarkSliceEndingSeen(SaveData s) => s.Flags.Add(SliceEndingFlag);
-
-        /// <summary>GG-T2268: the chosen ending's flag is this plus its id (one at a time); New Game+ clears it.</summary>
-        public const string ChosenEndingPrefix = "story:ending/";
-
-        /// <summary>GG-T2268: the council beat the final choice echoes (<see cref="EndingRows"/>).</summary>
-        public const string CouncilBeat = "council_morrowsshadow";
-
-        /// <summary>GG-T2268: true when this result should ask the final choice: a victory over the endings' stage on a save
-        /// that hasn't chosen. Never on a Test Mode save.</summary>
-        public static bool FinalChoiceDue(ContentDb c, SaveData s, bool victory, string stageId)
-        {
-            var first = c.Campaign.Endings.Count > 0 ? c.Campaign.Endings[0] : null;
-            return victory && s != null && !s.TestMode && first?.Stage != null
-                && string.Equals(first.Stage, stageId, StringComparison.OrdinalIgnoreCase) && ChosenEnding(c, s) == null;
-        }
-
-        /// <summary>GG-T2268: the ending this save chose, or null.</summary>
-        public static CrawlDef ChosenEnding(ContentDb c, SaveData s) =>
-            s == null ? null : c.Campaign.Endings.Find(e => e?.Id != null && s.Flags.Contains(ChosenEndingPrefix + e.Id));
-
-        /// <summary>GG-T2268: records <paramref name="ending"/> as the save's choice (replacing any earlier one) and opens
-        /// its Codex entry, which outlives New Game+.</summary>
-        public static void ChooseEnding(SaveData s, CrawlDef ending)
-        {
-            s.Flags.RemoveWhere(f => f != null && f.StartsWith(ChosenEndingPrefix, StringComparison.Ordinal));
-            s.Flags.Add(ChosenEndingPrefix + ending.Id);
-            Codex.Unlock(s, CodexKinds.Story, "ending/" + ending.Id);
-        }
-
-        /// <summary>GG-T2268: the final choice as vendor menu rows (docs/DESIGN_SYSTEM.md §3.1), one per ending in campaign
-        /// order: its title, and as its caption the council's word for it, the line in <see cref="CouncilBeat"/> that names
-        /// the title ("Keep it asleep."), or empty when no line does.</summary>
-        public static List<VendorRow> EndingRows(ContentDb c)
-        {
-            var rows = new List<VendorRow>();
-            c.Dialogues.TryGetValue(CouncilBeat, out var beat);
-            foreach (var e in c.Campaign.Endings)
-            {
-                if (e?.Id == null) continue;
-                var line = Advocate(beat, e);
-                rows.Add(new VendorRow { Kind = VendorRowKind.Service, Id = e.Id, Label = e.Title, Caption = line?.Text ?? "" });
-            }
-            return rows;
-        }
-
-        /// <summary>GG-T2268: the line in the council beat that argues for <paramref name="ending"/>, or null.</summary>
-        public static DialogueNode Advocate(DialogueDef beat, CrawlDef ending) =>
-            beat == null || string.IsNullOrEmpty(ending?.Title) ? null
-                : beat.Nodes.Find(n => n?.Text != null && n.Text.IndexOf(ending.Title, StringComparison.OrdinalIgnoreCase) >= 0);
 
         /// <summary>GG-T386: the chapter crawl due on this save, or null: the latest chapter whose stage the save has
         /// cleared and which hasn't played. Never on a Test Mode save (bots never see story). Earlier unplayed chapters

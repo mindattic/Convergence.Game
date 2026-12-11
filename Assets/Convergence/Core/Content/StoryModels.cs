@@ -18,7 +18,8 @@ namespace Convergence.Core.Content
         public string Crawl;
         /// <summary>Theme id whose art sits behind the text.</summary>
         public string Backdrop;
-        /// <summary>The Ending and every chapter: the campaign stage whose first victory plays it.</summary>
+        /// <summary>Every chapter: the campaign stage whose first victory plays it (the Ending's stage is the full game
+        /// storyline's last exit, GG-T2933).</summary>
         public string Stage;
 
         /// <summary>The Opening only (GG-T1363): its pages in order, each with its own backdrop; page n's words are the Prose
@@ -31,12 +32,6 @@ namespace Convergence.Core.Content
 
         /// <summary>A chapter's Prose key (GG-T386).</summary>
         public static string ChapterKey(string id) => "crawl:chapter/" + id;
-
-        /// <summary>A final-choice ending's Prose key (GG-T2268).</summary>
-        public static string EndingKey(string id) => "crawl:ending/" + id;
-
-        /// <summary>The slice ending's Prose key (GG-T2344).</summary>
-        public static readonly string SliceEndingKey = EndingKey("slice");
 
         /// <summary>What <c>SaveData.SeenCrawls</c> records once a chapter has played (theme ids lived there before
         /// GG-T386, so chapters carry a prefix of their own).</summary>

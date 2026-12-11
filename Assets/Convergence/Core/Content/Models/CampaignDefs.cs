@@ -186,16 +186,11 @@ namespace Convergence.Core.Content
         /// <summary>GG-T2075: the prologue battles a new game plays in place of <see cref="Tutorial"/> (drills like it, never in a
         /// theme); the Tutorial drills stay in Play a drill. Empty = a new game plays the Tutorial drills.</summary>
         public List<string> Prologue = new List<string>();
-        /// <summary>GG-T231: the crawl that starts a new campaign (GG-T1363: the Opening, paged; was the Prologue), and
-        /// the one after the final boss.</summary>
+        /// <summary>GG-T231: the crawl records behind <c>crawl:opening/&lt;n&gt;</c> (GG-T1363: the Opening, paged) and
+        /// <c>crawl:ending</c>: title, backdrop and words. When they play is the full game storyline's (<c>Open</c>,
+        /// <c>End</c>; GG-T2933), so neither names a stage.</summary>
         public CrawlDef Opening;
         public CrawlDef Ending;
-        /// <summary>GG-T2344: the vertical slice's ending, after the first victory over its <see cref="CrawlDef.Stage"/> while
-        /// <c>Features.Slice</c> is on: the crawl, the credits, then Camp. Prose key <c>crawl:ending/slice</c>.</summary>
-        public CrawlDef SliceEnding;
-        /// <summary>GG-T2268: the final choice's endings, in menu order, each a crawl on the same <see cref="CrawlDef.Stage"/>
-        /// (the last story battle). Its first victory asks which one plays, then the credits.</summary>
-        public List<CrawlDef> Endings = new List<CrawlDef>();
         /// <summary>GG-T386: the chapter crawls, in campaign order, one after every fifth campaign stage (each names the
         /// stage it follows). They replace the per-theme crawls, so the player never sees two scrolls back to back.</summary>
         public List<CrawlDef> Chapters = new List<CrawlDef>();

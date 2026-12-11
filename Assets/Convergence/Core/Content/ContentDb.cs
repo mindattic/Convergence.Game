@@ -255,9 +255,20 @@ namespace Convergence.Core.Content
             if (id.StartsWith("chapter/", StringComparison.OrdinalIgnoreCase))
                 return Campaign.Chapters.Find(c => Same(c?.Id, id.Substring("chapter/".Length)));
             if (Same(id, "ending")) return Campaign.Ending;
-            if (id.StartsWith("ending/", StringComparison.OrdinalIgnoreCase)) // GG-T2268: the ending chosen
-                return Campaign.Endings.Find(e => Same(e?.Id, id.Substring("ending/".Length)));
             if (Same(id, "opening") || Same(id, "prologue")) return Campaign.Opening; // GG-T1363: the Codex's prologue is the Opening
+            return null;
+        }
+
+        /// <summary>GG-T2933: the campaign crawl record a storyline crawl key names (its title, backdrop and words):
+        /// <c>crawl:ending</c> is the Ending, <c>crawl:opening/&lt;n&gt;</c> the paged Opening (any page names the whole
+        /// crawl, which plays from page 1), <c>crawl:chapter/&lt;id&gt;</c> that chapter; else null.</summary>
+        public CrawlDef CrawlRecord(string key)
+        {
+            if (string.IsNullOrEmpty(key)) return null;
+            if (key == "crawl:ending") return Campaign.Ending;
+            if (key.StartsWith("crawl:opening/", StringComparison.Ordinal)) return Campaign.Opening;
+            if (key.StartsWith("crawl:chapter/", StringComparison.Ordinal))
+                return Campaign.Chapters.Find(c => Same(c?.Id, key.Substring("crawl:chapter/".Length)));
             return null;
         }
 

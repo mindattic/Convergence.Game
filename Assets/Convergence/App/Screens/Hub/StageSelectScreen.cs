@@ -21,8 +21,6 @@ namespace Convergence.App
         /// so you can 'hunt' existing grounds"): two steps, region then stage. Null = the region list.</summary>
         private string region;
         private bool opened;
-        /// <summary>GG-T2369: the next region when the slice keeps it closed; its roadsign reads dormant.</summary>
-        private ThemeDef dormant;
 
         protected override void BuildBody(VisualElement body)
         {
@@ -44,16 +42,14 @@ namespace Convergence.App
             // Unlocked regions, newest first; every locked one collapses into the teaser row at the bottom.
             var regions = new List<ThemeDef>();
             int locked = 0;
-            ThemeDef ahead = null;
             for (int ti = C.Campaign.Themes.Count - 1; ti >= 0; ti--)
             {
                 var theme = C.Campaign.Themes[ti];
                 int first = stages.FindIndex(x => theme.Stages.Count > 0 && x.Id == theme.Stages[0]);
                 if (first < 0) continue;
-                if (!Progression.IsStageUnlocked(C, S, first)) { locked += theme.Stages.Count; ahead = theme; continue; }
+                if (!Progression.IsStageUnlocked(C, S, first)) { locked += theme.Stages.Count; continue; }
                 regions.Add(theme);
             }
-            dormant = ahead != null && Progression.IsRegionClosed(C, ahead.Id) ? ahead : null;
             // Opens on the only region there is; with several, on the list.
             if (!opened)
             {
@@ -111,13 +107,7 @@ namespace Convergence.App
                 if (cleared < theme.Stages.Count) row.Q<Label>("value")?.AddToClassList("gold");
                 if (next != null) Ui.Note($"Next: {next.Name}", list).name = "region-next-" + theme.Id;
             }
-            if (dormant != null)
-            {
-                var sign = Ui.MenuRow(dormant.Name, Roadsigns.SliceClosedReason, null, list, null, false);
-                sign.name = "roadsign-" + dormant.Id;
-                sign.KindIcon(RowKind.Locked);
-            }
-            else if (locked > 0) Ui.MenuRow($"{locked} more stage{(locked == 1 ? "" : "s")} ahead", "Locked", null, list, null, false).KindIcon(RowKind.Locked);
+            if (locked > 0) Ui.MenuRow($"{locked} more stage{(locked == 1 ? "" : "s")} ahead", "Locked", null, list, null, false).KindIcon(RowKind.Locked);
         }
 
         /// <summary>Step two: one region's stages, each Cleared or New (a cleared one can be fought again as a hunt). Any

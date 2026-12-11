@@ -38,7 +38,7 @@ namespace Convergence.App
         private void BuildRoll(VisualElement root)
         {
             var bg = Ui.El("fill", root);
-            LivingBackdrop.Show(bg, App.Content.Campaign.Ending?.Backdrop ?? "cityruins", 3);
+            LivingBackdrop.Show(bg, Story.EndingCard(App.Content)?.Backdrop ?? "cityruins", 3);
             bg.style.unityBackgroundImageTintColor = Palette.Backdrop.Credits;
             var clip = Ui.El("fill", root);
             clip.style.overflow = Overflow.Hidden;

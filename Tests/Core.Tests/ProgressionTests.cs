@@ -127,16 +127,10 @@ namespace Convergence.Tests
             s.Version = 33;
             SaveMigrations.Migrate(s, c);
             Assert.That(s.Version, Is.EqualTo(SaveData.CurrentVersion));
-            bool slice = Features.Slice;
-            Features.Slice = false; // the slice closes everything past its last stage; this checks the entry rule alone
-            try
-            {
-                for (int i = 0; i <= 5; i++) Assert.That(Progression.IsStageUnlocked(c, s, i), Is.True, all[i].Id);
-                Assert.That(Progression.IsStageUnlocked(c, s, 6), Is.False);
-                SaveMigrations.PlaceOnEntries(s, c);
-                Assert.That(Progression.IsStageUnlocked(c, s, 6), Is.False, "idempotent");
-            }
-            finally { Features.Slice = slice; }
+            for (int i = 0; i <= 5; i++) Assert.That(Progression.IsStageUnlocked(c, s, i), Is.True, all[i].Id);
+            Assert.That(Progression.IsStageUnlocked(c, s, 6), Is.False);
+            SaveMigrations.PlaceOnEntries(s, c);
+            Assert.That(Progression.IsStageUnlocked(c, s, 6), Is.False, "idempotent");
             var region = c.ThemeOf(all[4].Id);
             Assert.That(s.RegionReach.ContainsKey(region.Id), Is.True);
             int at = region.Entries.FindIndex(e => e.Id == all[4].Id);

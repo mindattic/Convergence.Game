@@ -14,8 +14,6 @@ namespace Convergence.Core.Content
             ValidateCrawl(db, db.Campaign.Opening, "campaign Opening", false, p);
             ValidatePages(db, db.Campaign.Opening, "campaign Opening", p);
             ValidateCrawl(db, db.Campaign.Ending, "campaign Ending", true, p);
-            ValidateCrawl(db, db.Campaign.SliceEnding, "campaign SliceEnding", true, p); // GG-T2344
-            ValidateEndings(db, p);
             ValidateChapters(db, p);
             ValidateEntries(db, p);
         }
@@ -73,23 +71,6 @@ namespace Convergence.Core.Content
             return db.Campaign.Chapters.Exists(ch => ch != null && string.Equals(ch.Id, id, StringComparison.OrdinalIgnoreCase));
         }
 
-        /// <summary>GG-T2268: the final choice's endings each have an id, a title, text and the one shared stage.</summary>
-        private static void ValidateEndings(ContentDb db, List<string> p)
-        {
-            var endings = db.Campaign.Endings;
-            for (int i = 0; i < endings.Count; i++)
-            {
-                var e = endings[i];
-                string w = $"campaign Endings[{i}]";
-                if (e == null) { p.Add($"{w}: null entry"); continue; }
-                if (string.IsNullOrWhiteSpace(e.Id)) p.Add($"{w}: needs an Id");
-                else w = $"campaign ending '{e.Id}'";
-                ValidateCrawl(db, e, w, true, p);
-                if (e.Pages.Count > 0) p.Add($"{w}: only the Opening has Pages");
-                if (endings[0] != null && !string.Equals(e.Stage, endings[0].Stage, StringComparison.OrdinalIgnoreCase)) p.Add($"{w}: every ending follows the same Stage");
-            }
-        }
-
         /// <summary>GG-T231: a campaign crawl (Opening/Ending) is optional, but one that exists needs text, a known
         /// backdrop theme, and (the Ending) a campaign stage to follow.</summary>
         private static void ValidateCrawl(ContentDb db, CrawlDef crawl, string w, bool needsStage, List<string> p)
@@ -120,7 +101,6 @@ namespace Convergence.Core.Content
                 }
             }
             if (db.Campaign.Ending?.Pages.Count > 0) p.Add("campaign Ending: only the Opening has Pages");
-            if (db.Campaign.SliceEnding?.Pages.Count > 0) p.Add("campaign SliceEnding: only the Opening has Pages");
             foreach (var ch in db.Campaign.Chapters)
                 if (ch?.Pages.Count > 0) p.Add($"campaign chapter '{ch.Id}': only the Opening has Pages");
         }

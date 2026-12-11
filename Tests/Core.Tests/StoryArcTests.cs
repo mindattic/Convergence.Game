@@ -90,6 +90,9 @@ namespace Convergence.Tests
         public void The_ending_is_due_once_after_the_final_victory_and_new_game_plus_restores_it()
         {
             var s = Progression.NewGame(Real, "T");
+            Assert.That(Story.EndingStage(Real), Is.EqualTo("cathedral-03"), "GG-T2933: the cdos storyline's last chapter's exit");
+            Assert.That(Story.EndingCard(Real), Is.SameAs(Real.Campaign.Ending), "End.Card crawl:ending");
+            Assert.That(Story.OpeningCard(Real), Is.SameAs(Real.Campaign.Opening), "Open crawl:opening/1");
             Assert.That(Story.EndingDue(Real, s, false, "cathedral-03"), Is.False, "not on a defeat");
             Assert.That(Story.EndingDue(Real, s, true, "cave-03"), Is.False, "not on another stage");
             Assert.That(Story.EndingDue(Real, s, true, "cityruins-03"), Is.False, "GG-T350: Halcyon is no longer the finale");
@@ -104,36 +107,6 @@ namespace Convergence.Tests
             var t = Progression.NewGame(Real, "T");
             t.TestMode = true;
             Assert.That(Story.EndingDue(Real, t, true, "cathedral-03"), Is.False, "Test Mode never sees story");
-        }
-
-        [Test]
-        public void The_final_choice_is_asked_once_after_morrows_shadow_saves_the_ending_and_new_game_plus_asks_again()
-        {
-            var s = Progression.NewGame(Real, "T");
-            Assert.That(Real.Campaign.Endings.Select(e => e.Id), Is.EqualTo(new[] { "asleep", "cut", "come" }), "canon 06-arc, in menu order");
-            Assert.That(Story.FinalChoiceDue(Real, s, false, "morrowsshadow-03"), Is.False, "not on a defeat");
-            Assert.That(Story.FinalChoiceDue(Real, s, true, "cathedral-03"), Is.False, "the main ending's stage plays its own crawl");
-            Assert.That(Story.FinalChoiceDue(Real, s, true, "morrowsshadow-03"), Is.True);
-
-            var rows = Story.EndingRows(Real);
-            Assert.That(rows.Select(r => r.Label), Is.EqualTo(new[] { "Keep it asleep", "Cut the lines", "Let it come" }));
-            Assert.That(rows.All(r => r.Kind == VendorRowKind.Service && r.Enabled && !string.IsNullOrEmpty(r.Caption)), "each row echoes its council word");
-
-            Story.ChooseEnding(s, Real.Campaign.Endings[1]);
-            Assert.That(Story.ChosenEnding(Real, s)?.Id, Is.EqualTo("cut"));
-            Assert.That(Story.FinalChoiceDue(Real, s, true, "morrowsshadow-03"), Is.False, "asked once");
-            Assert.That(Codex.IsUnlocked(s, CodexKinds.Story, "ending/cut"));
-            Story.ChooseEnding(s, Real.Campaign.Endings[2]);
-            Assert.That(s.Flags.Count(f => f.StartsWith(Story.ChosenEndingPrefix)), Is.EqualTo(1), "one choice at a time");
-
-            s.HighestClearedStage = Real.CampaignStages().Count - 1;
-            Assert.That(Progression.StartNewGamePlus(Real, s).Ok);
-            Assert.That(Story.FinalChoiceDue(Real, s, true, "morrowsshadow-03"), Is.True, "New Game+ asks again");
-            Assert.That(Codex.IsUnlocked(s, CodexKinds.Story, "ending/come"), "the Codex keeps the ending");
-
-            var t = Progression.NewGame(Real, "T");
-            t.TestMode = true;
-            Assert.That(Story.FinalChoiceDue(Real, t, true, "morrowsshadow-03"), Is.False, "Test Mode never sees story");
         }
 
         private static ContentDb Fixture(DialogueDef d)

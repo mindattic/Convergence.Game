@@ -35,7 +35,7 @@ namespace Convergence.Core.Content
         {
             ["classes"] = new[] { "*/Description", "*/Lore", "*/BossPhases/*/Announce" },
             ["dialogues"] = new[] { "*/Crawl", "*/Nodes/*/Text", "*/Nodes/*/Choices/*/Label" },
-            ["campaign"] = new[] { "Opening/Crawl", "Opening/Pages/*/Text", "Ending/Crawl", "SliceEnding/Crawl", "Endings/*/Crawl", "Themes/*/Crawl", "Chapters/*/Crawl" },
+            ["campaign"] = new[] { "Opening/Crawl", "Opening/Pages/*/Text", "Ending/Crawl", "Themes/*/Crawl", "Chapters/*/Crawl" },
             ["quests"] = new[] { "*/Summary", "*/TurnIn" },
             ["glossary"] = new[] { "*/Text" },
             ["items"] = new[] { "*/Description" },
@@ -95,8 +95,6 @@ namespace Convergence.Core.Content
             if (db.Campaign.Opening != null)
                 for (int n = 1; n <= db.Campaign.Opening.Pages.Count; n++) k[CrawlDef.OpeningKey(n)] = "crawl"; // GG-T1363
             if (db.Campaign.Ending != null) k["crawl:ending"] = "crawl";
-            if (db.Campaign.SliceEnding != null) k[CrawlDef.SliceEndingKey] = "crawl"; // GG-T2344
-            foreach (var e in db.Campaign.Endings) if (e?.Id != null) k[CrawlDef.EndingKey(e.Id)] = "crawl"; // GG-T2268
             foreach (var ch in db.Campaign.Chapters) if (ch?.Id != null) k[CrawlDef.ChapterKey(ch.Id)] = "crawl"; // GG-T386
             foreach (var t in db.Campaign.Themes) if (t?.Id != null && t.HasCrawl) k[ThemeDef.CrawlKey(t.Id)] = "crawl"; // GG-T1478
             foreach (var c in db.Classes.Values)
@@ -351,9 +349,6 @@ namespace Convergence.Core.Content
                 op.Crawl = string.Join("\n\n", op.Pages.FindAll(x => x != null).ConvertAll(x => x.Text));
             }
             JoinCrawl(db.Campaign.Ending, "crawl:ending", "campaign.json Ending Crawl");
-            JoinCrawl(db.Campaign.SliceEnding, CrawlDef.SliceEndingKey, "campaign.json SliceEnding Crawl"); // GG-T2344
-            foreach (var e in db.Campaign.Endings) // GG-T2268: the final choice's endings
-                if (e?.Id != null) JoinCrawl(e, CrawlDef.EndingKey(e.Id), $"campaign.json ending {e.Id} Crawl");
             // GG-T386: a chapter crawl after every fifth stage replaced the per-theme crawls (crawl:<themeId>, retired).
             foreach (var ch in db.Campaign.Chapters)
                 if (ch?.Id != null) JoinCrawl(ch, CrawlDef.ChapterKey(ch.Id), $"campaign.json chapter {ch.Id} Crawl");

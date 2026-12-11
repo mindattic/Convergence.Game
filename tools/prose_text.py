@@ -57,7 +57,7 @@ SEED = "seed"
 NARRATIVE = {
     "classes": [("*", "Description"), ("*", "Lore"), ("*", "BossPhases", "*", "Announce")],
     "dialogues": [("*", "Crawl"), ("*", "Nodes", "*", "Text"), ("*", "Nodes", "*", "Choices", "*", "Label")],
-    "campaign": [("Prologue", "Crawl"), ("Opening", "Crawl"), ("Opening", "Pages", "*", "Text"), ("Ending", "Crawl"), ("SliceEnding", "Crawl"), ("Endings", "*", "Crawl"), ("Themes", "*", "Crawl"), ("Chapters", "*", "Crawl")],
+    "campaign": [("Prologue", "Crawl"), ("Opening", "Crawl"), ("Opening", "Pages", "*", "Text"), ("Ending", "Crawl"), ("Themes", "*", "Crawl"), ("Chapters", "*", "Crawl")],
     "quests": [("*", "Summary"), ("*", "TurnIn")],
     "glossary": [("*", "Text")],
     "items": [("*", "Description")],
