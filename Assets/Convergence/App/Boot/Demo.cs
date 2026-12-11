@@ -24,24 +24,6 @@ namespace Convergence.App
         /// <summary>True in a demo build, or a development player started with <c>-demo</c> (CommandLine ignores it in a release build).</summary>
         public static bool Active => Compiled || CommandLine.Has("-demo");
 
-        /// <summary>GG-T2920/GG-T2929: the running chapter of the <see cref="Storyline"/>, or null between chapters (title,
-        /// cards, buy page). The runner (GG-T2916) sets it as it launches a chapter and clears it after; while the demo is
-        /// active, every system the chapter's <see cref="ChapterDef.Opens"/> does not name stays shut.</summary>
-        public static ChapterDef Preset
-        {
-            get => preset;
-            set
-            {
-                preset = value;
-                DemoGate.Allows = Active ? (System.Func<StorySystem, bool>)Allows : null;
-            }
-        }
-        private static ChapterDef preset;
-
-        /// <summary>GG-T2920 (DEMO.md section 4): may <paramref name="system"/> open now? Always outside the demo; in it,
-        /// only what the running segment opens (nothing between segments).</summary>
-        public static bool Allows(StorySystem system) => !Active || (preset != null && preset.Allows(system));
-
         /// <summary>GG-T2920: the demo system a screen belongs to, or null for screens the demo never gates (battle,
         /// heroes, settings, the runner's own). <paramref name="never"/>: a screen no segment opens (the world list,
         /// Crucible, caravan, bounties).</summary>
@@ -69,7 +51,7 @@ namespace Convergence.App
         {
             if (!Active || screen == null) return false;
             var system = SystemOf(screen, out bool never);
-            return never || (system.HasValue && !Allows(system.Value));
+            return never || (system.HasValue && !StorylineRunner.Allows(system.Value)); // GG-T2926: the running chapter's rule
         }
 
         /// <summary>The full game's one-time price, shown on the buy page (memory: premium, $4.99, no IAP).</summary>
