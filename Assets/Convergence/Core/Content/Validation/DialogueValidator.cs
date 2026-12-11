@@ -87,9 +87,9 @@ namespace Convergence.Core.Content
                         p.Add($"{w}: Joined needs a hero class, a faction or no Id, has '{trigger.Id}'");
                     break;
                 case DialogueTriggerKind.Meeting:
-                    // GG-T1756: a hero's side story starts at their node on a region map their faction roams.
+                    // GG-T1756: a hero's side story starts on the road of a campaign region their faction roams.
                     if (!IsHero(trigger.Id)) { p.Add($"{w}: Meeting needs a hero class Id, has '{trigger.Id}'"); break; }
-                    if (db.Node(trigger.Region, trigger.Node) == null) p.Add($"{w}: unknown Meeting node '{trigger.Node}' in region '{trigger.Region}'");
+                    if (!db.Campaign.Themes.Exists(t => string.Equals(t?.Id, trigger.Region, StringComparison.OrdinalIgnoreCase))) p.Add($"{w}: unknown Meeting region '{trigger.Region}'");
                     else if (!(db.FactionOf(trigger.Id)?.Regions?.Exists(r => string.Equals(r, trigger.Region, StringComparison.OrdinalIgnoreCase)) ?? false))
                         p.Add($"{w}: Meeting region '{trigger.Region}' isn't one {trigger.Id}'s faction roams");
                     bool story = false;
@@ -108,7 +108,7 @@ namespace Convergence.Core.Content
                         p.Add($"{w}: Prologue {trigger.Id} needs {(trigger.Id == "Drill" ? $"a drill Level of 1-{DialogueDef.PrologueDrills}" : "no Level")}, has {trigger.Level}");
                     break;
             }
-            if (trigger.Kind != DialogueTriggerKind.Meeting && (trigger.Region != null || trigger.Node != null)) p.Add($"{w}: Region and Node only fit a Meeting trigger");
+            if (trigger.Kind != DialogueTriggerKind.Meeting && trigger.Region != null) p.Add($"{w}: Region only fits a Meeting trigger");
             bool bondScene = trigger.Kind == DialogueTriggerKind.Trust || trigger.Kind == DialogueTriggerKind.Cohesion;
             if (d.Crawl != null)
             {

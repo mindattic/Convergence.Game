@@ -111,7 +111,7 @@ namespace Convergence.Meta
     }
 
     /// <summary>GG-T1975: the Bestiary's regions, read from content: each campaign theme, in campaign order, holds the enemy
-    /// classes its stages spawn and its overworld roads ambush with (world.json encounter families), each foe in the first
+    /// classes its stages spawn and its road battles field (the battle library's battles of that region), each foe in the first
     /// region that fields it. Foes no region fields (summons, hatchlings, Crucible-only) close the list under a null theme.</summary>
     public static class BestiaryRegions
     {
@@ -128,9 +128,8 @@ namespace Convergence.Meta
                 var foes = new List<ClassDef>();
                 foreach (var st in t.Stages.Select(c.TryStage).Where(x => x != null))
                     foreach (var sp in st.Waves.SelectMany(w => w.Enemies)) Take(sp.Class, foes);
-                foreach (var fam in c.Region(t.Id)?.Edges.SelectMany(e => e.Encounters ?? new List<string>()) ?? Enumerable.Empty<string>())
-                    foreach (var g in EncounterCatalog.ForFamily(c, fam))
-                        foreach (var sp in g.Enemies) Take(sp.Class, foes);
+                foreach (var b in c.Battles.Where(b => b?.Stage != null && string.Equals(b.Region, t.Id, StringComparison.OrdinalIgnoreCase)))
+                    foreach (var sp in b.Stage.Waves.SelectMany(w => w.Enemies)) Take(sp.Class, foes);
                 if (foes.Count > 0) list.Add((t, foes.OrderBy(f => f.Name).ToList()));
             }
             var rest = c.Classes.Values.Where(d => d.Team == Team.Enemy && !placed.Contains(d.Id)).OrderBy(d => d.Name).ToList();

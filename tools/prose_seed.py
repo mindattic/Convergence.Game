@@ -145,12 +145,6 @@ def entity_descriptions(content: dict, known: set) -> list:
             seen.add("character:" + K.slug(u["Crew"]))
             add("character:" + K.slug(u["Crew"]), prose_map.crew_summary(u), K.character_entity(u["Crew"]))
     add("character:" + K.COMMANDER, prose_map.COMMANDER_SUMMARY, K.character_entity(K.COMMANDER))  # GG-T1591
-    for rid, n in K.world_nodes(content):  # GG-T2137: a map node's location card, from world.json's own Name and Lore
-        if n.get("Lore") or n.get("Name"):
-            eid = K.place_entity(n.get("StageId") or rid)
-            out.append(text("description", K.node_place_key(rid, n["Id"]),
-                            {"name": n.get("Name") or n["Id"], "short": n.get("Lore") or n.get("Name")},
-                            [eid] if eid in known else []))
     return out
 
 

@@ -466,7 +466,7 @@ namespace Convergence.App
                     return PrologueAt(on ? OnboardingStep.Withdraw : OnboardingStep.Bridge);
                 case RematchBattle: return PrologueAt(OnboardingStep.Stone);
                 case WardBattle:
-                    RegionRoad.WakeStone(app.Content, app.Save); // GG-T2887: the road's waystone, not world.json's node
+                    RegionRoad.WakeStone(app.Content, app.Save); // GG-T2887: the road's waystone
                     return PrologueStep(PrologueSteps.Length);
                 default: return new HubScreen();
             }

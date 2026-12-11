@@ -9,8 +9,8 @@ namespace Convergence.Meta
     public sealed class Objective
     {
         public string Text;
-        /// <summary>The world.json region and node a tap shows; null when the objective has no place on the map.</summary>
-        public string RegionId, NodeId;
+        /// <summary>The campaign region whose road a tap shows; null when the objective has no place on the road.</summary>
+        public string RegionId;
         /// <summary>The tracked quest the line follows, once the prologue is over; null during it.</summary>
         public string QuestId;
         /// <summary>GG-T2633: the road stop (<see cref="Progression.EntryKey"/> of a major) the line names on region
@@ -32,9 +32,6 @@ namespace Convergence.Meta
     /// </summary>
     public static class Objectives
     {
-        /// <summary>world.json's prologue region and its nodes (docs/STORY_SLICE.md).</summary>
-        public const string PrologueRegion = "greenvalley", Hamlet = "tithe", Bridge = "tithe-bridge", WardStone = "ward-stone";
-
         public static Objective Current(ContentDb c, SaveData s)
         {
             if (s == null) return null;
@@ -129,7 +126,7 @@ namespace Convergence.Meta
 
         /// <summary>The tracked quest's line: "Hand in" once it is ready, else its name with progress when it counts more
         /// than one. GG-T2632: it points at <see cref="Quests.GoTo"/> on the road (<see cref="Objective.RoadKey"/>); a
-        /// Clear-stage quest also names the world.json node holding that stage.</summary>
+        /// Clear-stage quest with no road stop names the campaign region holding that stage.</summary>
         public static Objective Tracked(ContentDb c, SaveData s)
         {
             if (c == null || s?.Quests == null) return null;
@@ -141,14 +138,8 @@ namespace Convergence.Meta
             string text = Quests.IsReady(c, s, q) ? $"Hand in {name}" : goal > 1 ? $"{name} ({Quests.Progress(s, q)}/{goal})" : name;
             var o = new Objective { Text = text, QuestId = q.Id };
             if (Quests.GoTo(c, s, q) is var at && at != null) { o.RegionId = at.Value.themeId; o.RoadKey = at.Value.key; }
-            if (q.Objective?.Kind == QuestObjectiveKind.ClearStage && q.Objective.Id != null && c.World != null)
-                foreach (var r in c.World.Regions)
-                {
-                    var n = r?.Nodes.Find(x => x != null && string.Equals(x.StageId, q.Objective.Id, StringComparison.OrdinalIgnoreCase));
-                    if (n == null) continue;
-                    o.RegionId ??= r.Id; o.NodeId = n.Id;
-                    break;
-                }
+            if (q.Objective?.Kind == QuestObjectiveKind.ClearStage && q.Objective.Id != null)
+                o.RegionId ??= c.Campaign.Themes.FirstOrDefault(t => t?.Stages != null && t.Stages.Any(x => string.Equals(x, q.Objective.Id, StringComparison.OrdinalIgnoreCase)))?.Id;
             return o;
         }
     }

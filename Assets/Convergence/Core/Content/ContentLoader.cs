@@ -93,7 +93,6 @@ namespace Convergence.Core.Content
                 foreach (var kv in spots) if (kv.Value != null && kv.Value.Count > 0) db.RoadSpots[kv.Key] = kv.Value;
             foreach (var meal in ReadList<MealDef>(readText, "meals")) // GG-T2983
                 if (meal?.Id != null && !db.Meals.ContainsKey(meal.Id)) { db.Meals[meal.Id] = meal; db.MealOrder.Add(meal); }
-            db.World = ReadOne<WorldDef>(readText, "world"); // GG-T1667: optional; null skips its checks
             Storylines.Load(db, readText); // GG-T2929: optional; empty skips its checks
             BattleLibrary.Load(db, readText); // GG-T1709
             AddAll(db.Caravan, ReadList<CaravanUpgradeDef>(readText, "caravan"), x => x.Id);
@@ -282,7 +281,6 @@ namespace Convergence.Core.Content
             BannerContent.Validate(db, p); // GG-T1418
             SeasonContent.Validate(db, p); // GG-T1462
             WandererContent.ValidateFactions(db, p);
-            WorldContent.Validate(db, db.World, p); // GG-T1666
             BattleLibrary.Validate(db, p); // GG-T1709
             FamilyContent.Validate(db, p); // GG-T971
             ValidateAbilityAliases(db, p); // GG-T973

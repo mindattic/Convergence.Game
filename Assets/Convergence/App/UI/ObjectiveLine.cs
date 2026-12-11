@@ -40,7 +40,7 @@ namespace Convergence.App
             if (o == null || app == null) return;
             // GG-T2633: a road stop opens its region's road at that bar.
             if (o.RoadKey != null && o.RegionId != null) { app.Router.PushOrReturn(new RegionTravelScreen(o.RegionId, o.RoadKey)); return; }
-            if (o.NodeId == null && o.QuestId != null) { app.Router.PushOrReturn(new QuestScreen()); return; }
+            if (o.RegionId == null && o.QuestId != null) { app.Router.PushOrReturn(new QuestScreen()); return; }
             // GG-T2888: a prologue step played off the road (the hamlet, its shop) has no place to show: no dead map tap.
             // GG-T2890: every tap answers, so it says where and how instead.
             if (o.RegionId == null) { Ui.Toast(o.Hint ?? Objective.DefaultHint, 3f); return; }

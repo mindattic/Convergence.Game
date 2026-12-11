@@ -6,21 +6,14 @@ using Convergence.Core.Content;
 namespace Convergence.Meta
 {
     /// <summary>
-    /// Hero side stories (§28.11, GG-T1756): a hero not yet owned waits at their node on a region map their faction roams.
-    /// The node's location card offers the <see cref="DialogueTriggerKind.Meeting"/> dialogue, which offers (StartQuest) the
+    /// Hero side stories (§28.11, GG-T1756): a hero not yet owned waits on the road of a region their faction roams.
+    /// The road's side-quest stop offers the <see cref="DialogueTriggerKind.Meeting"/> dialogue, which offers (StartQuest) the
     /// first quest of a chain ending in <see cref="QuestDef.RewardHero"/> = that hero; handing the last one in brings them.
     /// The in-battle wanderer and its Rapport stay as they are ("they've noticed you", <see cref="Wanderers"/>).
     /// </summary>
     public static class SideStories
     {
-        /// <summary>The meeting waiting at <paramref name="nodeId"/> of <paramref name="regionId"/>, or null: the first, in
-        /// file order, whose hero is neither owned nor lost, whose conditions hold ("$hero" the hero) and whose story's first
-        /// quest is still on offer (not taken, not done).</summary>
-        public static DialogueDef Meeting(ContentDb c, SaveData s, string regionId, string nodeId) =>
-            regionId == null || nodeId == null ? null
-                : Meetings(c, s, regionId).FirstOrDefault(d => string.Equals(d.Trigger.Node, nodeId, StringComparison.OrdinalIgnoreCase));
-
-        /// <summary>Every meeting waiting on <paramref name="regionId"/>'s map, in file order.</summary>
+        /// <summary>Every meeting waiting on <paramref name="regionId"/>'s road, in file order.</summary>
         public static List<DialogueDef> Meetings(ContentDb c, SaveData s, string regionId)
         {
             var list = new List<DialogueDef>();

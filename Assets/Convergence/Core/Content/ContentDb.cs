@@ -86,9 +86,6 @@ namespace Convergence.Core.Content
         /// <summary>GG-T2982: the names a quiet road space may go by, per terrain ("moor" → "Peaceful Moor", ...;
         /// roadspots.json, optional).</summary>
         public Dictionary<string, List<string>> RoadSpots = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
-        /// <summary>world.json (GG-T1666, BIBLE §28): the overworld's region maps. Optional: null when the file is absent,
-        /// and then its checks are skipped.</summary>
-        public WorldDef World;
         /// <summary>storylines/*.json (GG-T2929): each storyline by id, and in storylines/index.json order. Empty when the
         /// index is absent; <see cref="ContentLoader.Validate"/> checks them.</summary>
         public readonly Dictionary<string, StorylineDef> Storylines = new Dictionary<string, StorylineDef>(StringComparer.OrdinalIgnoreCase);
@@ -100,13 +97,6 @@ namespace Convergence.Core.Content
         public StorylineDef FullGame => TryStoryline(FullGameId);
         /// <summary>The battle library (GG-T1709, BIBLE §28.9): every battle of battles/index.json's files, in file order.</summary>
         public readonly List<World.LibraryBattle> Battles = new List<World.LibraryBattle>();
-        public RegionDef Region(string id) => World?.TryRegion(id);
-        public NodeDef Node(string regionId, string nodeId) => Region(regionId)?.TryNode(nodeId);
-        public RoadsignDef Roadsign(string regionId, string id) => Region(regionId)?.TryRoadsign(id);
-        /// <summary>The region's edges that touch the node, either end.</summary>
-        public List<EdgeDef> EdgesOf(string regionId, string nodeId) =>
-            Region(regionId)?.Edges.FindAll(e => e != null && (string.Equals(e.A, nodeId, StringComparison.OrdinalIgnoreCase) || string.Equals(e.B, nodeId, StringComparison.OrdinalIgnoreCase)))
-            ?? new List<EdgeDef>();
         public FamilyDef TryFamily(string id) => id == null ? null : Families.Find(f => f != null && string.Equals(f.Id, id, StringComparison.OrdinalIgnoreCase));
         /// <summary>The family a hero class belongs to (its <see cref="ClassDef.Family"/>), or null.</summary>
         public FamilyDef FamilyOf(string classId) => TryFamily(TryClass(classId)?.Family);

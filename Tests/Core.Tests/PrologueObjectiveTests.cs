@@ -33,7 +33,6 @@ namespace Convergence.Tests
                 Assert.That(o, Is.Not.Null, step.ToString());
                 Assert.That(o.RoadKey, Is.EqualTo(key), step.ToString());
                 Assert.That(o.RegionId, Is.EqualTo(RegionRoad.PrologueRegion), step.ToString());
-                Assert.That(o.NodeId, Is.Null, step + ": no world-map node");
                 Assert.That(road.Dot(o.RoadKey)?.Prologue, Is.True, step + ": the key is a prologue dot on the road");
                 Assert.That(string.IsNullOrWhiteSpace(o.Text), Is.False, step.ToString());
             }
@@ -86,7 +85,7 @@ namespace Convergence.Tests
                 var o = Objectives.Prologue(c, s, step);
                 Assert.That(o, Is.Not.Null, step.ToString());
                 Assert.That(string.IsNullOrWhiteSpace(o.Text), Is.False, step.ToString());
-                Assert.That(new[] { o.RegionId, o.NodeId, o.RoadKey, o.QuestId }.All(x => x == null), Is.True, step + ": no target, no dead map tap");
+                Assert.That(new[] { o.RegionId, o.RoadKey, o.QuestId }.All(x => x == null), Is.True, step + ": no target, no dead map tap");
             }
             Assert.That(Objectives.Prologue(c, s, OnboardingStep.Done), Is.Null);
         }
