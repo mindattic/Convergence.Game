@@ -24,7 +24,7 @@
               "DelayTicks": 0
             },
             {
-              "Class": "rabbit04",
+              "Class": "rabbit00",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -46,14 +46,14 @@
         {
           "Enemies": [
             {
-              "Class": "rabbit02",
+              "Class": "rabbit00",
               "Level": 1,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "rabbit05",
+              "Class": "rabbit00",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -82,14 +82,14 @@
               "DelayTicks": 0
             },
             {
-              "Class": "squirrel03",
+              "Class": "squirrel00",
               "Level": 1,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "squirrel04",
+              "Class": "squirrel00",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -107,14 +107,14 @@
         {
           "Enemies": [
             {
-              "Class": "squirrel03",
+              "Class": "squirrel00",
               "Level": 1,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "squirrel04",
+              "Class": "squirrel00",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -157,7 +157,7 @@
               "DelayTicks": 0
             },
             {
-              "Class": "squirrel03",
+              "Class": "squirrel00",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -254,7 +254,7 @@
         {
           "Enemies": [
             {
-              "Class": "capling02",
+              "Class": "capling00",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -337,7 +337,7 @@
         {
           "Enemies": [
             {
-              "Class": "boar02",
+              "Class": "boar00",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -359,14 +359,14 @@
         {
           "Enemies": [
             {
-              "Class": "deer00",
+              "Class": "grouse00",
               "Level": 1,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "deer01",
+              "Class": "grouse00",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -388,7 +388,7 @@
         {
           "Enemies": [
             {
-              "Class": "deer02",
+              "Class": "grouse03",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -417,7 +417,7 @@
               "DelayTicks": 0
             },
             {
-              "Class": "fox03",
+              "Class": "fox00",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -446,7 +446,7 @@
         {
           "Enemies": [
             {
-              "Class": "fox04",
+              "Class": "fox00",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -471,76 +471,7 @@
               "DelayTicks": 0
             },
             {
-              "Class": "fox03",
-              "Level": 1,
-              "X": -1,
-              "Y": -1,
-              "DelayTicks": 0
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "Id": "bloom-game-bear-1",
-    "Region": "bloom",
-    "Kind": "GameAnimals",
-    "Tier": 2,
-    "Stage": {
-      "Blocks": [],
-      "Waves": [
-        {
-          "Enemies": [
-            {
-              "Class": "bear00",
-              "Level": 1,
-              "X": -1,
-              "Y": -1,
-              "DelayTicks": 0
-            },
-            {
-              "Class": "bear01",
-              "Level": 1,
-              "X": -1,
-              "Y": -1,
-              "DelayTicks": 0
-            }
-          ]
-        },
-        {
-          "Enemies": [
-            {
-              "Class": "bear00",
-              "Level": 1,
-              "X": -1,
-              "Y": -1,
-              "DelayTicks": 0
-            },
-            {
-              "Class": "bear00",
-              "Level": 1,
-              "X": -1,
-              "Y": -1,
-              "DelayTicks": 0
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "Id": "bloom-game-bear-2",
-    "Region": "bloom",
-    "Kind": "GameAnimals",
-    "Tier": 3,
-    "Stage": {
-      "Blocks": [],
-      "Waves": [
-        {
-          "Enemies": [
-            {
-              "Class": "bear02",
+              "Class": "fox00",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -569,7 +500,7 @@
               "DelayTicks": 0
             },
             {
-              "Class": "pheasant06",
+              "Class": "pheasant00",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -583,7 +514,7 @@
               "DelayTicks": 0
             },
             {
-              "Class": "pheasant08",
+              "Class": "pheasant00",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -605,7 +536,7 @@
         {
           "Enemies": [
             {
-              "Class": "pheasant02",
+              "Class": "pheasant00",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -619,7 +550,7 @@
               "DelayTicks": 0
             },
             {
-              "Class": "pheasant06",
+              "Class": "pheasant00",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -641,21 +572,21 @@
         {
           "Enemies": [
             {
-              "Class": "hedgehog00",
+              "Class": "hedgehog01",
               "Level": 1,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "hedgehog00",
+              "Class": "hedgehog01",
               "Level": 1,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "hedgehog00",
+              "Class": "hedgehog01",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -691,14 +622,14 @@
               "DelayTicks": 0
             },
             {
-              "Class": "hedgehog00",
+              "Class": "hedgehog01",
               "Level": 1,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "hedgehog00",
+              "Class": "hedgehog01",
               "Level": 1,
               "X": -1,
               "Y": -1,

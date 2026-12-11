@@ -17,14 +17,14 @@
               "DelayTicks": 0
             },
             {
-              "Class": "wildgoat04",
+              "Class": "wildgoat00",
               "Level": 1,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "wildgoat05",
+              "Class": "wildgoat00",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -53,7 +53,7 @@
               "DelayTicks": 0
             },
             {
-              "Class": "wildgoat06",
+              "Class": "wildgoat00",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -111,7 +111,7 @@
         {
           "Enemies": [
             {
-              "Class": "snowhare02",
+              "Class": "snowhare00",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -169,130 +169,7 @@
         {
           "Enemies": [
             {
-              "Class": "elk02",
-              "Level": 1,
-              "X": -1,
-              "Y": -1,
-              "DelayTicks": 0
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "Id": "cave-game-lynx-1",
-    "Region": "cave",
-    "Kind": "GameAnimals",
-    "Tier": 1,
-    "Stage": {
-      "Blocks": [],
-      "Waves": [
-        {
-          "Enemies": [
-            {
-              "Class": "lynx00",
-              "Level": 1,
-              "X": -1,
-              "Y": -1,
-              "DelayTicks": 0
-            },
-            {
-              "Class": "lynx00",
-              "Level": 1,
-              "X": -1,
-              "Y": -1,
-              "DelayTicks": 0
-            },
-            {
-              "Class": "lynx01",
-              "Level": 1,
-              "X": -1,
-              "Y": -1,
-              "DelayTicks": 0
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "Id": "cave-game-lynx-2",
-    "Region": "cave",
-    "Kind": "GameAnimals",
-    "Tier": 2,
-    "Stage": {
-      "Blocks": [],
-      "Waves": [
-        {
-          "Enemies": [
-            {
-              "Class": "lynx02",
-              "Level": 1,
-              "X": -1,
-              "Y": -1,
-              "DelayTicks": 0
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "Id": "cave-game-axolotl-1",
-    "Region": "cave",
-    "Kind": "GameAnimals",
-    "Tier": 1,
-    "Stage": {
-      "Blocks": [],
-      "Waves": [
-        {
-          "Enemies": [
-            {
-              "Class": "axolotl00",
-              "Level": 1,
-              "X": -1,
-              "Y": -1,
-              "DelayTicks": 0
-            },
-            {
-              "Class": "axolotl00",
-              "Level": 1,
-              "X": -1,
-              "Y": -1,
-              "DelayTicks": 0
-            },
-            {
-              "Class": "axolotl01",
-              "Level": 1,
-              "X": -1,
-              "Y": -1,
-              "DelayTicks": 0
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "Id": "cave-game-axolotl-2",
-    "Region": "cave",
-    "Kind": "GameAnimals",
-    "Tier": 2,
-    "Stage": {
-      "Blocks": [],
-      "Waves": [
-        {
-          "Enemies": [
-            {
-              "Class": "axolotl02",
-              "Level": 1,
-              "X": -1,
-              "Y": -1,
-              "DelayTicks": 0
-            },
-            {
-              "Class": "axolotl00",
+              "Class": "elk00",
               "Level": 1,
               "X": -1,
               "Y": -1,

@@ -46,7 +46,7 @@
         {
           "Enemies": [
             {
-              "Class": "capling02",
+              "Class": "capling00",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -89,7 +89,7 @@
               "DelayTicks": 0
             },
             {
-              "Class": "fox03",
+              "Class": "fox00",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -133,14 +133,14 @@
         {
           "Enemies": [
             {
-              "Class": "hedgehog00",
+              "Class": "hedgehog01",
               "Level": 1,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "hedgehog00",
+              "Class": "hedgehog01",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -169,21 +169,21 @@
         {
           "Enemies": [
             {
-              "Class": "hedgehog00",
+              "Class": "hedgehog01",
               "Level": 1,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "hedgehog00",
+              "Class": "hedgehog01",
               "Level": 1,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "hedgehog00",
+              "Class": "hedgehog01",
               "Level": 1,
               "X": -1,
               "Y": -1,
@@ -208,151 +208,14 @@
               "DelayTicks": 0
             },
             {
-              "Class": "hedgehog00",
+              "Class": "hedgehog01",
               "Level": 1,
               "X": -1,
               "Y": -1,
               "DelayTicks": 0
             },
             {
-              "Class": "hedgehog00",
-              "Level": 1,
-              "X": -1,
-              "Y": -1,
-              "DelayTicks": 0
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "Id": "cityruins-game-hermitcrab-1",
-    "Region": "cityruins",
-    "Kind": "GameAnimals",
-    "Tier": 1,
-    "Stage": {
-      "Blocks": [],
-      "Waves": [
-        {
-          "Enemies": [
-            {
-              "Class": "hermitcrab00",
-              "Level": 1,
-              "X": -1,
-              "Y": -1,
-              "DelayTicks": 0
-            },
-            {
-              "Class": "hermitcrab00",
-              "Level": 1,
-              "X": -1,
-              "Y": -1,
-              "DelayTicks": 0
-            },
-            {
-              "Class": "hermitcrab01",
-              "Level": 1,
-              "X": -1,
-              "Y": -1,
-              "DelayTicks": 0
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "Id": "cityruins-game-hermitcrab-2",
-    "Region": "cityruins",
-    "Kind": "GameAnimals",
-    "Tier": 2,
-    "Stage": {
-      "Blocks": [],
-      "Waves": [
-        {
-          "Enemies": [
-            {
-              "Class": "hermitcrab02",
-              "Level": 1,
-              "X": -1,
-              "Y": -1,
-              "DelayTicks": 0
-            },
-            {
-              "Class": "hermitcrab00",
-              "Level": 1,
-              "X": -1,
-              "Y": -1,
-              "DelayTicks": 0
-            },
-            {
-              "Class": "hermitcrab00",
-              "Level": 1,
-              "X": -1,
-              "Y": -1,
-              "DelayTicks": 0
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "Id": "cityruins-game-adder-1",
-    "Region": "cityruins",
-    "Kind": "GameAnimals",
-    "Tier": 1,
-    "Stage": {
-      "Blocks": [],
-      "Waves": [
-        {
-          "Enemies": [
-            {
-              "Class": "adder00",
-              "Level": 1,
-              "X": -1,
-              "Y": -1,
-              "DelayTicks": 0
-            },
-            {
-              "Class": "adder00",
-              "Level": 1,
-              "X": -1,
-              "Y": -1,
-              "DelayTicks": 0
-            },
-            {
-              "Class": "adder01",
-              "Level": 1,
-              "X": -1,
-              "Y": -1,
-              "DelayTicks": 0
-            }
-          ]
-        }
-      ]
-    }
-  },
-  {
-    "Id": "cityruins-game-adder-2",
-    "Region": "cityruins",
-    "Kind": "GameAnimals",
-    "Tier": 2,
-    "Stage": {
-      "Blocks": [],
-      "Waves": [
-        {
-          "Enemies": [
-            {
-              "Class": "adder02",
-              "Level": 1,
-              "X": -1,
-              "Y": -1,
-              "DelayTicks": 0
-            },
-            {
-              "Class": "adder00",
+              "Class": "hedgehog01",
               "Level": 1,
               "X": -1,
               "Y": -1,

@@ -8,10 +8,11 @@ using static Convergence.Tests.TestKit;
 
 namespace Convergence.Tests
 {
-    /// <summary>GG-T1777: the overworld's game animals - the deer runs, the boar and the buffalo charge.</summary>
+    /// <summary>GG-T1777: the overworld's game animals - the grouse flies off, the boar charges (GG-T2987: the 50-animal
+    /// set, deer and buffalo gone).</summary>
     public class GameAnimalTests
     {
-        private static readonly string[] Animals = { "deer", "buffalo", "boar" };
+        private static readonly string[] Animals = { "grouse00", "boar00" };
 
         private static ContentDb WithAnimals()
         {
@@ -33,20 +34,19 @@ namespace Convergence.Tests
                 Assert.That(db.DropTables.ContainsKey(c.DropTable), Is.True, id);
                 Assert.That(string.IsNullOrWhiteSpace(c.Description), Is.False, id);
             }
-            Assert.That(db.Classes["deer"].Brain, Is.EqualTo(Brain.Flee));
-            Assert.That(db.Classes["boar"].Brain, Is.EqualTo(Brain.Berserker));
-            Assert.That(db.Classes["buffalo"].Brain, Is.EqualTo(Brain.Berserker));
-            Assert.That(db.Classes["buffalo"].Heavy, Is.True);
+            Assert.That(db.Classes["grouse00"].Brain, Is.EqualTo(Brain.Flee));
+            Assert.That(db.Classes["boar00"].Brain, Is.EqualTo(Brain.Berserker));
+            Assert.That(db.Classes.Values.Count(c => c.HasTag("GameAnimal")), Is.EqualTo(50), "an even 50 game animals");
             var problems = ContentLoader.Validate(db).Where(p => Animals.Any(a => p.Contains($"class {a}:") || p.Contains($"droptable {a}"))).ToList();
             Assert.That(problems, Is.Empty, string.Join("\n", problems));
             Assert.That(EnemyPlanner.DescribeBrain(Brain.Flee), Is.Not.EqualTo(EnemyPlanner.DescribeBrain(Brain.Hunter)));
         }
 
         [Test]
-        public void Deer_moves_away_from_an_adjacent_hero()
+        public void Grouse_moves_away_from_an_adjacent_hero()
         {
-            var (s, _) = Battle(WithAnimals(), Stage(("deer", 3, 3)), ("knight", 3, 4), ("cleric", 0, 7));
-            var deer = s.Units.First(u => u.Def.Id == "deer" && u.Alive);
+            var (s, _) = Battle(WithAnimals(), Stage(("grouse00", 3, 3)), ("knight", 3, 4), ("cleric", 0, 7));
+            var deer = s.Units.First(u => u.Def.Id == "grouse00" && u.Alive);
             var knight = Hero(s, "knight");
             Assert.That(deer.HpFraction, Is.EqualTo(1f), "unhurt: it runs anyway");
             Assert.That(EnemyPlanner.Retreats(s, deer), Is.True);
@@ -54,8 +54,7 @@ namespace Convergence.Tests
             Assert.That(plan.Manhattan(knight.Pos), Is.GreaterThan(1), $"planned {plan}");
         }
 
-        [TestCase("boar")]
-        [TestCase("buffalo")]
+        [TestCase("boar00")]
         public void Charging_game_moves_toward_and_holds_on_its_prey(string id)
         {
             var (s, _) = Battle(WithAnimals(), Stage((id, 3, 1)), ("knight", 3, 5), ("cleric", 0, 7));

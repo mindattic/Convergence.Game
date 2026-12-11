@@ -2142,14 +2142,6 @@
    "lorc/boar-tusks",
    "bone"
   ],
-  "mat_buffalo_hide": [
-   "delapouite/buffalo-head",
-   "sand"
-  ],
-  "mat_buffalo_horn": [
-   "lorc/horn-internal",
-   "bone"
-  ],
   "scroll_recipe_sword_tempering": [
    "lorc/scroll-unfurled",
    "iron"
@@ -2882,14 +2874,6 @@
    "lorc/claw-slashes",
    "bone"
   ],
-  "mat_bear_pelt": [
-   "delapouite/bear-head",
-   "earth"
-  ],
-  "mat_bear_claw": [
-   "lorc/claw-slashes",
-   "earth"
-  ],
   "mat_goat_horn": [
    "lorc/ram",
    "bone"
@@ -2902,29 +2886,9 @@
    "delapouite/porcupinefish",
    "bone"
   ],
-  "mat_snakeskin": [
-   "lorc/snake",
-   "jade"
-  ],
-  "mat_lizard_scale": [
-   "lorc/lizard-tongue",
-   "sand"
-  ],
   "mat_small_skull": [
    "lorc/skull-crack",
    "bone"
-  ],
-  "mat_spotted_pelt": [
-   "delapouite/lynx-head",
-   "sand"
-  ],
-  "mat_crab_shell": [
-   "lorc/crab",
-   "coral"
-  ],
-  "mat_crab_claw": [
-   "lorc/crab-claw",
-   "coral"
   ]
  },
  "ui": {
