@@ -6580,5 +6580,146 @@
         "Speaker": "osric"
       }
     ]
+  },
+  {
+    "Id": "town_blackwick_collier",
+    "Title": "Garrow the Collier",
+    "Trigger": {
+      "Kind": "Talk",
+      "Id": "town:blackwick"
+    },
+    "Speakers": [
+      {
+        "Id": "garrow",
+        "Name": "Garrow",
+        "Portrait": "warden-male-00"
+      }
+    ],
+    "Nodes": [
+      {
+        "Id": "open",
+        "Speaker": "garrow",
+        "Choices": [
+          {
+            "Next": "woods"
+          },
+          {
+            "Next": "reaping"
+          },
+          {
+            "Next": "bye"
+          }
+        ]
+      },
+      {
+        "Id": "woods",
+        "Speaker": "garrow",
+        "Next": "open"
+      },
+      {
+        "Id": "reaping",
+        "Speaker": "garrow",
+        "Next": "open"
+      },
+      {
+        "Id": "bye",
+        "Speaker": "garrow"
+      }
+    ]
+  },
+  {
+    "Id": "town_blackwick_scholar",
+    "Title": "Pell of the Lettered House",
+    "Trigger": {
+      "Kind": "Talk",
+      "Id": "town:blackwick"
+    },
+    "Speakers": [
+      {
+        "Id": "pell",
+        "Name": "Pell",
+        "Portrait": "sage-male-00"
+      }
+    ],
+    "Nodes": [
+      {
+        "Id": "open",
+        "Speaker": "pell",
+        "Choices": [
+          {
+            "Next": "templars"
+          },
+          {
+            "Next": "found"
+          },
+          {
+            "Next": "bye"
+          }
+        ]
+      },
+      {
+        "Id": "templars",
+        "Speaker": "pell",
+        "Next": "open"
+      },
+      {
+        "Id": "found",
+        "Speaker": "pell",
+        "Next": "open"
+      },
+      {
+        "Id": "bye",
+        "Speaker": "pell"
+      }
+    ]
+  },
+  {
+    "Id": "quest_offer_blackwick_kilns",
+    "Title": "Garrow the Collier",
+    "Trigger": {
+      "Kind": "Talk",
+      "Id": "town:blackwick"
+    },
+    "Conditions": [
+      {
+        "Type": "QuestAvailable",
+        "Id": "q_blackwick_kilns"
+      }
+    ],
+    "Speakers": [
+      {
+        "Id": "garrow",
+        "Name": "Garrow",
+        "Portrait": "warden-male-00"
+      }
+    ],
+    "Nodes": [
+      {
+        "Id": "ask",
+        "Speaker": "garrow",
+        "Choices": [
+          {
+            "Next": "yes",
+            "Effects": [
+              {
+                "Type": "StartQuest",
+                "Id": "q_blackwick_kilns"
+              }
+            ]
+          },
+          {
+            "Next": "no"
+          }
+        ]
+      },
+      {
+        "Id": "yes",
+        "Speaker": "garrow"
+      },
+      {
+        "Id": "no",
+        "Speaker": "garrow"
+      }
+    ]
   }
 ]

@@ -8327,6 +8327,49 @@
         ]
       }
     },
+    "dialogue:quest_offer_blackwick_kilns": {
+      "key": "dialogue:quest_offer_blackwick_kilns",
+      "id": "conversation-quest-offer-blackwick-kilns",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c4f3fbad3b5de18bd6ebc4fcd40595a1cd6f5e76e2c17255c624368420d9efa9",
+      "about": [],
+      "speakers": [
+        "$garrow"
+      ],
+      "payload": {
+        "title": "Garrow the Collier",
+        "start": "ask",
+        "nodes": [
+          {
+            "id": "ask",
+            "speaker": "$garrow",
+            "line": "Three of my kilns down the east track have gone cold, and the men who tend them won't go back. Pale things, they say, walking through the smoke. Clear three of them off and I'll pay you in coin, not charcoal.",
+            "choices": [
+              {
+                "text": "We'll go.",
+                "next": "yes"
+              },
+              {
+                "text": "Not now.",
+                "next": "no"
+              }
+            ]
+          },
+          {
+            "id": "yes",
+            "speaker": "$garrow",
+            "line": "Three. They drift where the track meets the Templars' wood. Come back with clean boots and I'll know you're lying."
+          },
+          {
+            "id": "no",
+            "speaker": "$garrow",
+            "line": "Then I'll be burning nothing this week."
+          }
+        ]
+      }
+    },
     "dialogue:quest_offer_bulwark_breaks": {
       "key": "dialogue:quest_offer_bulwark_breaks",
       "id": "conversation-quest-offer-bulwark-breaks",
@@ -15190,6 +15233,114 @@
             "id": "later",
             "speaker": "character-blacksmith",
             "line": "Back to it."
+          }
+        ]
+      }
+    },
+    "dialogue:town_blackwick_collier": {
+      "key": "dialogue:town_blackwick_collier",
+      "id": "conversation-town-blackwick-collier",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:136502426449716d18aad6d13af3907c937f4a576c3229b62c11b8ae3c1367e9",
+      "about": [],
+      "speakers": [
+        "$garrow"
+      ],
+      "payload": {
+        "title": "Garrow the Collier",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "$garrow",
+            "line": "Smell that? Good oak charcoal, burned slow under turf. Blackwick's been black to the elbows for three hundred years.",
+            "choices": [
+              {
+                "text": "What should we know about the woods?",
+                "next": "woods"
+              },
+              {
+                "text": "What's the Reaping?",
+                "next": "reaping"
+              },
+              {
+                "text": "Back to work, then.",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "woods",
+            "speaker": "$garrow",
+            "line": "The walking trees don't feel poison, so save your venom for things with blood. An honest axe works fine.",
+            "next": "open"
+          },
+          {
+            "id": "reaping",
+            "speaker": "$garrow",
+            "line": "End of harvest. We light every kiln at once and the whole wood glows red. Folk come from three valleys to drink and dance and argue.",
+            "next": "open"
+          },
+          {
+            "id": "bye",
+            "speaker": "$garrow",
+            "line": "Mind your boots on the ash."
+          }
+        ]
+      }
+    },
+    "dialogue:town_blackwick_scholar": {
+      "key": "dialogue:town_blackwick_scholar",
+      "id": "conversation-town-blackwick-scholar",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4d03002b5425e726e375c7e219ab9e08338aed5318fa4b1601722b7a01519968",
+      "about": [],
+      "speakers": [
+        "$pell"
+      ],
+      "payload": {
+        "title": "Pell of the Lettered House",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "$pell",
+            "line": "I'm digging the Road Builders' milestones, when the Templars let me. Which is not often.",
+            "choices": [
+              {
+                "text": "The Templars?",
+                "next": "templars"
+              },
+              {
+                "text": "What have you found?",
+                "next": "found"
+              },
+              {
+                "text": "Good digging.",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "templars",
+            "speaker": "$pell",
+            "line": "A forest order. They guard a chapterhouse under the oldest bridge and turn back anyone who gets close. Polite about it. Very armed.",
+            "next": "open"
+          },
+          {
+            "id": "found",
+            "speaker": "$pell",
+            "line": "A milestone every league, all the way east. Same stone, same cut. Whoever laid this road meant it to go a very long way.",
+            "next": "open"
+          },
+          {
+            "id": "bye",
+            "speaker": "$pell",
+            "line": "Mind the trenches. I've lost two students in them. Temporarily."
           }
         ]
       }

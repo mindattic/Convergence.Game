@@ -93,5 +93,52 @@
         ]
       }
     ]
+  },
+  {
+    "Id": "blackwick",
+    "Name": "settlement:blackwick",
+    "Region": "bloom",
+    "Npcs": [
+      "town_blackwick_collier",
+      "town_blackwick_scholar"
+    ],
+    "QuestGivers": [
+      "q_blackwick_kilns",
+      "q_heartwood"
+    ],
+    "Inn": true,
+    "Restock": {
+      "Enchant": [
+        "mat_phantom_wisp",
+        "mat_essence_flame"
+      ],
+      "Alchemy": [
+        "mat_essence_holy"
+      ]
+    },
+    "Vendors": [
+      {
+        "Id": "charcoal",
+        "Name": "settlement:blackwick/vendor/charcoal",
+        "Role": "chandler",
+        "Portrait": "warden-female-00",
+        "Inventory": [
+          "flame_oil",
+          "eq_hatchet_hand_ench_flame",
+          "eq_ring_ember"
+        ]
+      },
+      {
+        "Id": "bowyer",
+        "Name": "settlement:blackwick/vendor/bowyer",
+        "Role": "bowyer",
+        "Portrait": "tinkerer-male-00",
+        "Inventory": [
+          "eq_bow_hunter_plus2",
+          "eq_rod_willow_plus2",
+          "eq_ring_thorn"
+        ]
+      }
+    ]
   }
 ]

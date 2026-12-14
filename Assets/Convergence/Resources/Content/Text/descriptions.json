@@ -27312,6 +27312,50 @@
         "short": "The Operative plants a bomb on a foe and steps back. After 4 seconds it blows for 16 Fire on every tile beside its carrier and the carrier's own, heroes included, and it rides the carrier wherever it is shoved or dragged. Push the carrier into its friends first."
       }
     },
+    "settlement:blackwick": {
+      "key": "settlement:blackwick",
+      "id": "description-settlement-blackwick",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3584f5a810bdccc53f49dc84b6dd3a3e98b6df535347498312851cd5afd2a29e",
+      "about": [
+        "place-bloom"
+      ],
+      "speakers": [],
+      "payload": {
+        "name": "Blackwick",
+        "short": "The Reddenwood's charcoal-burners' market town, black to the elbows, where every kiln is lit at once for the Reaping."
+      }
+    },
+    "settlement:blackwick/vendor/bowyer": {
+      "key": "settlement:blackwick/vendor/bowyer",
+      "id": "description-settlement-blackwick-vendor-bowyer",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:061ea4ce6c293cecb175856e407e04ea404e3b2fadcdb76dd24ecfb0f99f887c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Blackwick Bowyer",
+        "short": "Red-grain bows, willow rods and thornwood rings, cut from the forest's own timber."
+      }
+    },
+    "settlement:blackwick/vendor/charcoal": {
+      "key": "settlement:blackwick/vendor/charcoal",
+      "id": "description-settlement-blackwick-vendor-charcoal",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2bdef210ed36d27bd915e7bd933b5df10da2f792c5324b387856a0273d1825ac",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Charcoal Market",
+        "short": "Flame oil, a fire-forged hand axe and an ember ring, sold off the kiln-carts."
+      }
+    },
     "settlement:harrowmere": {
       "key": "settlement:harrowmere",
       "id": "description-settlement-harrowmere",
@@ -27362,14 +27406,15 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:2c3ba4291b1226e3933e29f0e9d7b3f1471e57436753efa12adfbc848e2a3d6b",
+      "hash": "sha256:dbb138ddfd450e64e4a9400afceafaf5e6300a2be9842673ab37914267379379",
       "about": [
-        "place-greenvalley"
+        "place-greenvalley",
+        "place-tithe"
       ],
       "speakers": [],
       "payload": {
         "name": "Tithe",
-        "short": "A sheep village on the Choir's tithe lands, home of the Ashby inn."
+        "short": "A stone village on the moors that lives on the Ark metal it digs from the Ladders, home of the Ashby inn."
       }
     },
     "settlement:tithe/vendor/herbwife": {

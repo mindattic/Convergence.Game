@@ -22,6 +22,24 @@
         "complete": "Fresh enough. The new strain clots the old cure -- so I'll make a new cure. Take these, they're the last of the old ones that still work."
       }
     },
+    "quest:q_blackwick_kilns": {
+      "key": "quest:q_blackwick_kilns",
+      "id": "quest-q-blackwick-kilns",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0ed27afedaaeafd29913cc0f8406925e60bc3d5b0ac5e217de30d5e7080671f1",
+      "about": [
+        "place-bloom-07"
+      ],
+      "speakers": [],
+      "payload": {
+        "title": "Cold Kilns",
+        "brief": "Pale things walk through the smoke of Garrow's kilns on the east track, and his colliers won't go back. Clear three of them off.",
+        "giver": "$garrow",
+        "complete": "The kilns are burning again, and Blackwick's air is honest smoke."
+      }
+    },
     "quest:q_bulwark_breaks": {
       "key": "quest:q_bulwark_breaks",
       "id": "quest-q-bulwark-breaks",
@@ -160,15 +178,15 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:5457c1ddeeabac8cf5d71c2e3e2208b7e07811f551d6b187c2cf293bf42bebe3",
+      "hash": "sha256:f68827e7344b1c29141241c9b13d652450b7ead1854e930f9fdcad634152ce45",
       "about": [
-        "place-greenvalley2"
+        "place-harrowmere"
       ],
       "speakers": [],
       "payload": {
         "title": "Holds Without Masters",
-        "brief": "The holds have soldiers and no masters now, and ten of them still fight for a tithe nobody's collecting. Show them the Choir is gone.",
-        "giver": "$party",
+        "brief": "The holds have soldiers and no masters now, and ten of them still fight for the Choir's coin. Sergeant Brask of House Tallow wants them shown who they were before the tithe.",
+        "giver": "$brask",
         "complete": "Ten soldiers who'll think about what they're fighting for."
       }
     },

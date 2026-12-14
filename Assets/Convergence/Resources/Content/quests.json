@@ -163,5 +163,10 @@
     "Id": "q_free_holds", "Name": "Holds Without Masters", "Giver": "Tallow Sergeant", "Theme": "greenvalley", "Unlock": "greenvalley-04",
     "Objective": { "Kind": "DefeatFamily", "Id": "soldier", "Count": 10 },
     "RewardGold": 1000, "RewardItem": "tome_berserk"
+  },
+  {
+    "Id": "q_blackwick_kilns", "Name": "Cold Kilns", "Giver": "Collier", "Theme": "bloom", "Unlock": "bloom-06",
+    "Objective": { "Kind": "DefeatFamily", "Stage": "bloom-07", "Id": "phantom", "Count": 3 },
+    "RewardGold": 600, "RewardItem": "hi_potion", "RewardItemCount": 2
   }
 ]
