@@ -168,19 +168,19 @@
       {
         "Enemies": [
           {
-            "Class": "frog00",
+            "Class": "bat00",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "frog01",
+            "Class": "bat01",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "frog03",
+            "Class": "slime03",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -200,11 +200,23 @@
             "Level": 1,
             "X": -1,
             "Y": -1
+          },
+          {
+            "Class": "goblinthug00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
           }
         ]
       },
       {
         "Enemies": [
+          {
+            "Class": "werewolf00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
           {
             "Class": "wolf02",
             "Level": 1,
@@ -218,7 +230,7 @@
             "Y": -1
           },
           {
-            "Class": "werewolf00",
+            "Class": "wolf01",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -294,25 +306,25 @@
       {
         "Enemies": [
           {
-            "Class": "ganger03",
+            "Class": "goblinthug00",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "ganger04",
+            "Class": "goblinthug00",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "minotaur02",
+            "Class": "soldier01",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "minotaur03",
+            "Class": "soldier02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -322,19 +334,19 @@
       {
         "Enemies": [
           {
-            "Class": "skelepede00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "skelepede01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
             "Class": "undead00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "undead01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "undead02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -363,7 +375,7 @@
             "Y": -1
           },
           {
-            "Class": "toad00",
+            "Class": "wolf01",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -3519,13 +3531,19 @@
       {
         "Enemies": [
           {
-            "Class": "ganger00",
+            "Class": "ganger01",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
             "Class": "soldier01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "ganger00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -3545,6 +3563,12 @@
             "Level": 1,
             "X": -1,
             "Y": -1
+          },
+          {
+            "Class": "soldier00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
           }
         ]
       },
@@ -3561,6 +3585,12 @@
             "Level": 1,
             "X": -1,
             "Y": -1
+          },
+          {
+            "Class": "holdmarksman",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
           }
         ]
       },
@@ -3574,6 +3604,12 @@
           },
           {
             "Class": "holdram",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "holdwright",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -3655,6 +3691,12 @@
             "Level": 1,
             "X": -1,
             "Y": -1
+          },
+          {
+            "Class": "undead04",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
           }
         ]
       },
@@ -3674,6 +3716,12 @@
           },
           {
             "Class": "holdwright",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "ganger00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -5041,29 +5089,7 @@
       {
         "Enemies": [
           {
-            "Class": "slime02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "bat01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "soldier00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "wolf02",
+            "Class": "undead00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -5073,25 +5099,9 @@
             "Level": 1,
             "X": -1,
             "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "undead01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
           },
           {
-            "Class": "soldier01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "undead04",
+            "Class": "bat00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -5107,13 +5117,63 @@
             "Y": -1
           },
           {
-            "Class": "bat00",
+            "Class": "wolf01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "wolf03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "undead02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "undead04",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "goblinthug00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "bat01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "slime00",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
             "Class": "slime01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "slime02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -5129,25 +5189,25 @@
       {
         "Enemies": [
           {
-            "Class": "slime01",
+            "Class": "soldier00",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "goblinthug00",
+            "Class": "soldier01",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "wolf01",
+            "Class": "undead01",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "undead02",
+            "Class": "captain",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -5168,57 +5228,19 @@
       {
         "Enemies": [
           {
+            "Class": "bat00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "bat01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
             "Class": "wolf02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "undead01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "soldier01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "wolf00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "bat00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "bat00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "slime01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "captain",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -5234,13 +5256,13 @@
             "Y": -1
           },
           {
-            "Class": "wolf01",
+            "Class": "goblinthug00",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "undead00",
+            "Class": "slime03",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -5262,12 +5284,6 @@
             "Y": -1
           },
           {
-            "Class": "slime02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
             "Class": "undead02",
             "Level": 1,
             "X": -1,
@@ -5275,6 +5291,62 @@
           },
           {
             "Class": "soldier02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "wolf01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "wolf02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "werewolf00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "bat00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "captain",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "soldier01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "soldier03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "undead04",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -5295,7 +5367,63 @@
       {
         "Enemies": [
           {
+            "Class": "treegolem00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
             "Class": "wolf00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "slime00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "slime01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "bat01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "goblinthug00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "undead01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "undead04",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "wolf03",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -5311,85 +5439,7 @@
       {
         "Enemies": [
           {
-            "Class": "slime01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "goblinthug00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "wolf01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "wolf01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "undead00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "wolf03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "slime02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "bat01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
             "Class": "soldier00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "wolf02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "soldier00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "wolf02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -5401,7 +5451,47 @@
             "Y": -1
           },
           {
-            "Class": "soldier03",
+            "Class": "captain",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "wolf00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "treegolem00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "werewolf00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "wolf01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "wolf02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "goblinthug00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -5422,13 +5512,19 @@
       {
         "Enemies": [
           {
-            "Class": "goblinthug00",
+            "Class": "wolf00",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "wolf01",
+            "Class": "wolf02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "bat01",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -5450,7 +5546,7 @@
             "Y": -1
           },
           {
-            "Class": "bat01",
+            "Class": "slime03",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -5460,11 +5556,33 @@
       {
         "Enemies": [
           {
-            "Class": "bat01",
+            "Class": "undead00",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
+          {
+            "Class": "undead01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "undead02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "bat00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
           {
             "Class": "soldier00",
             "Level": 1,
@@ -5472,7 +5590,19 @@
             "Y": -1
           },
           {
-            "Class": "undead02",
+            "Class": "soldier01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "soldier03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "goblinthug00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -5488,47 +5618,25 @@
             "Y": -1
           },
           {
-            "Class": "undead01",
+            "Class": "werewolf00",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "soldier01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "wolf00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "soldier01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "wolf00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "soldier03",
+            "Class": "captain",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
             "Class": "undead04",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "wolf03",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -5549,13 +5657,25 @@
       {
         "Enemies": [
           {
-            "Class": "slime02",
+            "Class": "bat00",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
             "Class": "bat01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "slime01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "goblinthug00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -5577,6 +5697,12 @@
             "Y": -1
           },
           {
+            "Class": "wolf03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
             "Class": "undead01",
             "Level": 1,
             "X": -1,
@@ -5587,7 +5713,13 @@
       {
         "Enemies": [
           {
-            "Class": "undead01",
+            "Class": "treegolem00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "undead02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -5609,25 +5741,13 @@
       {
         "Enemies": [
           {
-            "Class": "werewolf00",
+            "Class": "greymane",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "bat00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "slime01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "goblinthug00",
+            "Class": "wolf00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -5637,19 +5757,32 @@
       {
         "Enemies": [
           {
-            "Class": "greymane",
+            "Class": "holdwright",
+            "RuleBreak": "AxisWard",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "slime01",
+            "Class": "holdram",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "goblinthug00",
+            "Class": "holdram",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "holdmarksman",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "captain",
             "Level": 1,
             "X": -1,
             "Y": -1
