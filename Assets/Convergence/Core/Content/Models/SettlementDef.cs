@@ -12,6 +12,9 @@ namespace Convergence.Core.Content
         public string Id;
         /// <summary>The settlement's name: a Prose key, <see cref="NameKey"/>.</summary>
         public string Name;
+        /// <summary>GG-T2730: the shown name, the "name" of <see cref="Name"/>'s Prose text, filled at load by ProseText.Join
+        /// (a placeholder when Prose has no text yet). Never authored in settlements.json.</summary>
+        public string Title;
         /// <summary>The campaign theme (region) whose list it stands in.</summary>
         public string Region;
         /// <summary>Talk dialogue ids of the settlement's NPCs.</summary>
@@ -31,6 +34,9 @@ namespace Convergence.Core.Content
         public const string KeyPrefix = "settlement:";
         /// <summary>A settlement's name key.</summary>
         public static string NameKey(string id) => KeyPrefix + id;
+        /// <summary>GG-T2730: the Prose key this settlement's name is read from: its authored <see cref="Name"/> when that is
+        /// a key, else <see cref="NameKey"/> (tools/prose_keys.py settlement_key mirrors it).</summary>
+        public string TextKey => Name != null && Name.StartsWith(KeyPrefix, StringComparison.Ordinal) ? Name : NameKey(Id);
         /// <summary>A settlement vendor's name key.</summary>
         public static string VendorKey(string id, string vendorId) => KeyPrefix + id + "/vendor/" + vendorId;
     }
@@ -41,6 +47,12 @@ namespace Convergence.Core.Content
         public string Id;
         /// <summary>A Prose key, <see cref="SettlementDef.VendorKey"/>.</summary>
         public string Name;
+        /// <summary>GG-T2730: the shown name, the "name" of the vendor's Prose text, filled at load by ProseText.Join.</summary>
+        public string Title;
+        /// <summary>GG-T2730: the Prose key the vendor's name is read from: its authored <see cref="Name"/> when that is a key,
+        /// else <see cref="SettlementDef.VendorKey"/> (tools/prose_keys.py vendor_key mirrors it).</summary>
+        public string TextKey(string settlementId) =>
+            Name != null && Name.StartsWith(SettlementDef.KeyPrefix, StringComparison.Ordinal) ? Name : SettlementDef.VendorKey(settlementId, Id);
         /// <summary>The vendor's trade (an id such as "herbalist").</summary>
         public string Role;
         /// <summary>A class id or a Portraits/ file stem; null for none.</summary>

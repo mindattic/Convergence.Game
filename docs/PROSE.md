@@ -139,6 +139,8 @@ applier tells an orphan from a text to apply.
 | description | `npc:<npcId>` | `description-npc-<id>` | the camp NPC's blurb (innkeeper, blacksmith, alchemist, enchantress, merchant) |
 | description | `place:<themeId>` | `description-place-<id>` | a campaign region (GG-T374), shown under its expedition header on the stage select; seeded from the crawl's first paragraph |
 | description | `place:<stageId>` | `description-place-<id>` | a campaign stage (in a theme's Stages, not `IsTest`); seeded "A battlefield of <region>." |
+| description | `settlement:<id>` | `description-settlement-<id>` | a settlement (settlements.json, GG-T2730): payload `name` is its shown name (`SettlementDef.Title`), `short` its blurb; the record's `Name` holds this key |
+| description | `settlement:<id>/vendor/<vendorId>` | `description-settlement-<id>-vendor-<vendorId>` | a settlement's own vendor: `name` is the vendor's shown name (`SettlementVendorDef.Title`) |
 | description | `faction:<factionId>` | `description-faction-<id>` | factions.json, every faction; shown in the post-battle wanderer box; seeded from the mapper's summary |
 | description | `character:<crew>` | `description-character-<crew>` | caravan.json `Crew`, a named character with no class or npc key; `<crew>` is the crew name slugged (its entity id without `character-`); shown on the Caravan card |
 | quest | `quest:<questId>` | `quest-<id>` | quests.json Name, Giver, Summary, TurnIn |

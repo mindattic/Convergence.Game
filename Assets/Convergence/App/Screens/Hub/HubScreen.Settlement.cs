@@ -129,10 +129,12 @@ namespace Convergence.App
             return DialogueRunner.QuestOffer(c, s, ContentLoader.NpcFlagPrefix + id, q.Id) ?? DialogueRunner.QuestOffer(c, s, id, q.Id);
         }
 
-        /// <summary>The settlement's shown name: the entry's own Name, else its record's, else its id made readable.</summary>
+        /// <summary>The settlement's shown name: the entry's own Name, else its record's Prose name (GG-T2730), else its id made
+        /// readable.</summary>
         internal static string SettlementName(EntryDef entry, SettlementDef town)
         {
             if (!string.IsNullOrEmpty(entry?.Name)) return entry.Name;
+            if (!string.IsNullOrEmpty(town?.Title)) return town.Title;
             string id = town?.Id ?? entry?.Id ?? "";
             if (id.Length == 0) return "Settlement";
             var t = id.Replace('-', ' ').Replace('_', ' ');

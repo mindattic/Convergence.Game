@@ -14,6 +14,7 @@ Entities (ids are the game's, stable and type-prefixed; a rename changes `name`,
     place-<theme>    every campaign theme (chapter order, main or postgame); road-to the next theme in campaign
                      order, contains its stages, and a postgame region extends the main region its stages belong to
     place-<stage>    every campaign stage, part-of its theme (test stages are left out)
+    place-<id>       every settlement in settlements.json, part-of its region (GG-T2730)
     character-<id>   the camp NPCs (innkeeper, blacksmith, alchemist, enchantress, merchant) and the caravan crew
     character-commander  the Commander, the player (GG-T1591): speaker $commander, art the commander portraits
 
@@ -182,6 +183,18 @@ def build(content: dict) -> dict:
                 "relations": [{"to": K.place_entity(t["Id"]), "kind": "part-of"}],
                 "tags": ["stage"],
             })
+
+    # --- settlements (GG-T2730): a place part-of its region, named by its settlement:<id> text
+    theme_ids_all = {t["Id"] for t in themes}
+    for st in content.get("settlements") or []:
+        if not isinstance(st, dict) or not st.get("Id"):
+            continue
+        ent = {"id": K.settlement_entity(st["Id"]), "type": "place", "name": st["Id"],
+               "details": {"kind": "settlement", "region": st.get("Region"), "inn": bool(st.get("Inn"))},
+               "tags": ["settlement"]}
+        if st.get("Region") in theme_ids_all:
+            ent["relations"] = [{"to": K.place_entity(st["Region"]), "kind": "part-of"}]
+        entities.append(ent)
 
     # --- where each enemy class fights, and which boss guards which stage
     found_in = {}

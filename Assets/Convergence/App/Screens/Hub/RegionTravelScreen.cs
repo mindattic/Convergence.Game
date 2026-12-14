@@ -220,7 +220,7 @@ namespace Convergence.App
             var e = m?.Entry;
             if (e == null) return null;
             if (!string.IsNullOrEmpty(e.Name)) return e.Name;
-            return C.Settlements.TryGetValue(e.Id ?? "", out var t) && !string.IsNullOrEmpty(t?.Name) ? t.Name : e.Id;
+            return HubScreen.SettlementName(null, C.Settlements.TryGetValue(e.Id ?? "", out var t) ? t : new SettlementDef { Id = e.Id }); // GG-T2730
         }
 
         private string MajorName(RoadMajor m)

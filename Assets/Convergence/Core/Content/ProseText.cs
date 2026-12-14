@@ -121,6 +121,12 @@ namespace Convergence.Core.Content
                 k[OrderDef.BarkKey(o.Id)] = "bark";
             }
             foreach (var d in db.Duos) if (!string.IsNullOrWhiteSpace(d.Id)) k[DuoDef.TextKey(d.Id)] = "description"; // GG-T1310: label + short
+            foreach (var st in db.Settlements.Values) // GG-T2730: a settlement's name and each of its vendors' (payload name + short)
+            {
+                if (string.IsNullOrWhiteSpace(st?.Id)) continue;
+                k[st.TextKey] = "description";
+                foreach (var v in st.Vendors) if (!string.IsNullOrWhiteSpace(v?.Id)) k[v.TextKey(st.Id)] = "description";
+            }
             foreach (var s in db.StageOrder)
                 for (int w = 0; w < s.Waves.Count; w++)
                     if (!string.IsNullOrEmpty(s.Waves[w].SurpriseSpeaker)) k[$"bark:surprise/{s.Id}/{w}"] = "bark";
@@ -423,6 +429,18 @@ namespace Convergence.Core.Content
                 var p = Get(key, "description");
                 if (d.Support != null) d.Support.Label = Need(p, "name", key);
                 d.Text = Need(p, "short", key);
+            }
+            foreach (var st in db.Settlements.Values)
+            {
+                // GG-T2730: a settlement's and its vendors' shown names are the "name" of their Prose descriptions; Name keeps the key.
+                if (string.IsNullOrWhiteSpace(st?.Id)) continue;
+                st.Title = Need(Get(st.TextKey, "description"), "name", st.TextKey);
+                foreach (var v in st.Vendors)
+                {
+                    if (string.IsNullOrWhiteSpace(v?.Id)) continue;
+                    string vk = v.TextKey(st.Id);
+                    v.Title = Need(Get(vk, "description"), "name", vk);
+                }
             }
             foreach (var s in db.StageOrder)
                 for (int w = 0; w < s.Waves.Count; w++)

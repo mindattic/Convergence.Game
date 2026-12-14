@@ -134,7 +134,7 @@ def load_content(content_dir: str = CONTENT_DIR) -> dict:
     (campaign: an empty object), so a partial fixture still loads."""
     out = {}
     for name in ("classes", "factions", "campaign", "stages", "dialogues", "quests", "glossary", "caravan",
-                 "mercenaries", "items", "armorsets", "skilltrees", "regionrules", "codex", "orders", "duos"):
+                 "mercenaries", "items", "armorsets", "skilltrees", "regionrules", "codex", "orders", "duos", "settlements"):
         path = os.path.join(content_dir, name + ".json")
         if os.path.isfile(path):
             out[name] = load(path)
@@ -175,6 +175,26 @@ def concept_entity(glossary_id: str) -> str:
 
 def item_entity(item_id: str) -> str:
     return "item-" + slug(item_id)
+
+
+SETTLEMENT_PREFIX = "settlement:"  # GG-T2730: SettlementDef.KeyPrefix
+
+
+def settlement_key(s: dict) -> str:
+    """A settlement's name key (SettlementDef.TextKey): its authored Name when that is a key, else settlement:<id>."""
+    name = s.get("Name") or ""
+    return name if name.startswith(SETTLEMENT_PREFIX) else SETTLEMENT_PREFIX + s["Id"]
+
+
+def vendor_key(s: dict, v: dict) -> str:
+    """A settlement vendor's name key (SettlementVendorDef.TextKey): its authored Name when that is a key, else
+    settlement:<id>/vendor/<vendorId>."""
+    name = v.get("Name") or ""
+    return name if name.startswith(SETTLEMENT_PREFIX) else f"{SETTLEMENT_PREFIX}{s['Id']}/vendor/{v['Id']}"
+
+
+def settlement_entity(settlement_id: str) -> str:
+    return "place-" + slug(settlement_id)
 
 
 def npc_id_for(name_or_id: str):
@@ -251,6 +271,12 @@ def game_keys(content: dict) -> dict:
     for d in content.get("duos") or []:  # GG-T1310: a Duo support's label and line
         if isinstance(d, dict) and d.get("Id"):
             keys["duo:" + d["Id"]] = "description"
+    for s in content.get("settlements") or []:  # GG-T2730: a settlement's name and its vendors' (name + short)
+        if isinstance(s, dict) and s.get("Id"):
+            keys[settlement_key(s)] = "description"
+            for v in s.get("Vendors") or []:
+                if isinstance(v, dict) and v.get("Id"):
+                    keys[vendor_key(s, v)] = "description"
     for s in content.get("stages") or []:
         for w, wave in enumerate(s.get("Waves") or []):
             if s.get("Id") and isinstance(wave, dict) and (wave.get("SurpriseSpeaker") or wave.get("SurpriseLine")):
@@ -314,6 +340,9 @@ def description_keys(content: dict) -> dict:
             out[place_entity(t["Id"])] = "place:" + t["Id"]
     for _, sid in campaign_stage_ids(content):
         out.setdefault(place_entity(sid), "place:" + sid)
+    for s in content.get("settlements") or []:  # GG-T2730: a settlement is a place with its own name text
+        if isinstance(s, dict) and s.get("Id"):
+            out.setdefault(settlement_entity(s["Id"]), settlement_key(s))
     for f in content.get("factions") or []:
         if isinstance(f, dict) and f.get("Id"):
             out[faction_entity(f["Id"])] = "faction:" + f["Id"]

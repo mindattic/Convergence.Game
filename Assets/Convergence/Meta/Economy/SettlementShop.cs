@@ -72,6 +72,7 @@ namespace Convergence.Meta
         public static string Name(SettlementVendorDef vendor)
         {
             if (vendor == null) return "Vendor";
+            if (!string.IsNullOrEmpty(vendor.Title)) return vendor.Title; // GG-T2730: its Prose name
             if (!string.IsNullOrEmpty(vendor.Name) && !vendor.Name.StartsWith(SettlementDef.KeyPrefix, StringComparison.Ordinal)) return vendor.Name;
             string t = (vendor.Role ?? vendor.Id ?? "").Replace('-', ' ').Replace('_', ' ').Trim();
             return t.Length == 0 ? "Vendor" : char.ToUpperInvariant(t[0]) + t.Substring(1);
