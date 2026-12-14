@@ -23,7 +23,7 @@ Per device: `captures/<device>/<screen>.png`, `facts.json` (uiaudit.py's raw mea
 ## Summary
 
 Each cell is findings (screens with any). No screen errored and none landed somewhere unexpected, except `splash`,
-which lands on create-profile in this build, and `overworld`, which lands on the hub until an overworld map screen exists.
+which lands on create-profile in this build, and `overworld`, which landed on the hub because no map screen existed (the target is retired: there is no overworld, GG-T2661).
 
 | device | shape | screens | errors | overflow | clipped | overlap | offStage | underCutout | topInset | homeIndicator | targetsUnder44pt | contrastFails | contrastUnderCutout |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|

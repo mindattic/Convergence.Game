@@ -1764,35 +1764,35 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
   (old text struck, with the amendment beside it); [§3](BIBLE.md) carries the same amendment. **Proposed**: the
   Adventure list stays the live stage navigation until the epic's tasks build the map.
 - **Today's decisions (owner, 2026-11-27):**
-  - **The map is campaign advancement.** The caravan travels a painted region map ([§28.1](BIBLE.md#281-region-maps)),
+  - **The map is campaign advancement.** The caravan travels a painted region map ([§28.1](BIBLE.md#28-the-overworld)),
     the Commander decides where; stages, recruiting, bounties, bosses, treasure and grinding are places on it
-    ([§28.2](BIBLE.md#282-the-authored-node-graph), [§28.3](BIBLE.md#283-travel)).
+    ([§28.2](BIBLE.md#28-the-overworld), [§28.3](BIBLE.md#28-the-overworld)).
   - **No services while moving.** Camp ([§25](BIBLE.md)) and its services open only once the caravan sets up camp
-    ([§28.5](BIBLE.md#285-camp-hunting-and-the-wilds)).
+    ([§28.5](BIBLE.md#28-the-overworld)).
   - **The camp circle and the Wilds.** Safe forage and hunt spots inside the circle; seeded events (a hero, a
     stronger boss, treasure) only outside it.
   - **Danger is route choice only.** A danger gauge rises along an edge, faster at night and in bad weather; at
-    full, an unavoidable ambush ([§28.4](BIBLE.md#284-danger-and-ambushes)).
+    full, an unavoidable ambush ([§28.4](BIBLE.md#28-the-overworld)).
   - **The wits quiz is dropped.** Heroes are recruited through short side-story quest chains with new objective
-    kinds PayGold, Defend, SlayBoss, Treasure and Escort ([§28.11](BIBLE.md#2811-hero-side-stories-replace-the-wits-quiz);
+    kinds PayGold, Defend, SlayBoss, Treasure and Escort ([§28.11](BIBLE.md#28-the-overworld);
     [§25.11.2](BIBLE.md#25112-random-rescues-added-2026-11-05-owner-the-random-character-recruitment-for-saving-them-gg-t236),
     [§22.11](BIBLE.md#2211-side-quests-added-2026-11-05-owner-direction-gg-t237) amended).
-  - **Camp rest replaces the Inn** ([§25.3.1](BIBLE.md#2531-inn), [§28.5](BIBLE.md#285-camp-hunting-and-the-wilds)).
+  - **Camp rest replaces the Inn** ([§25.3.1](BIBLE.md#2531-inn), [§28.5](BIBLE.md#28-the-overworld)).
   - **The Commander reads the old roads; Mana Waystones.** Only the Commander sees and wakes the dormant Halcyon
     waystones; a woken one gives a permanent safe circle, lifts fog, gathers Mana Dust and eases the Manalith
-    ([§28.8](BIBLE.md#288-mana-waystones)).
+    ([§28.8](BIBLE.md#28-the-overworld)).
   - **No zoom; roadsigns between regions.** Each region is one scrolled map at one scale with haze edges; the only
     way between regions is a roadsign at a road's far end; there is no world overview.
   - **Fog, weather, day and night.** Fog of war, drifting clouds, weather per region, a day dial, and a purple
     (not black) night that slows travel, raises danger and strengthens foes
-    ([§28.7](BIBLE.md#287-fog-of-war-clouds-weather-day-and-night)).
+    ([§28.7](BIBLE.md#28-the-overworld)).
   - **Food, sleep and Well Rested.** A meal plus a full night's sleep gives the Well Rested buff for the next day;
-    no starvation ([§28.6](BIBLE.md#286-food-meals-sleep-and-well-rested)).
+    no starvation ([§28.6](BIBLE.md#28-the-overworld)).
   - **A battle library replaces "Stage N".** Hand-crafted battles tagged by region and kind, picked by one
     `Difficulty` function; story locations keep their authored battles
-    ([§28.9](BIBLE.md#289-battles-a-library-and-the-difficulty-factors)).
+    ([§28.9](BIBLE.md#28-the-overworld)).
   - **Onboarding order.** Commander, Founding scene, the five drills, first leg of travel, camp, first waystone
-    ([§28.10](BIBLE.md#2810-new-game-onboarding-order)).
+    ([§28.10](BIBLE.md#28-the-overworld)).
 - *Why:* owner (quoted above). Amended in the bible by GG-T1655 (§3, §28) and GG-T1656 (§22.3, §22.5, §22.11,
   §25.3.1, §25.11.2).
 
@@ -1804,8 +1804,8 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
   be whole vibration library of sounds but have it off by default this is supposed to be a relaxing game not a
   bunch of vibrations; enemy encounters can be between 1-5 waves long, and it is preassembled based on common
   regional monsters"*.
-- **Was ([§28.4](BIBLE.md#284-danger-and-ambushes), [§28.9](BIBLE.md#289-battles-a-library-and-the-difficulty-factors),
-  [§28.14](BIBLE.md#2814-roaming-threats-and-the-danger-pulse), proposed by GG-T1771):** the only overworld
+- **Was ([§28.4](BIBLE.md#28-the-overworld), [§28.9](BIBLE.md#28-the-overworld),
+  [§28.14](BIBLE.md#28-the-overworld), proposed by GG-T1771):** the only overworld
   randomness was the danger gauge's ambush at full; every library battle was exactly 5 waves; a Prowler's catch
   replaced the gauge's ambush; Haptics was recommended on by default on phones.
 - **Now:**
@@ -2184,3 +2184,9 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
 - **A list, not a map:** owner, 2026-12-11 (GG-T2978): the simplest form, a scrolling list of buttons down to the region boss; the world map goes on the back burner. `RegionTravelScreen` draws one full-width button per road space (GG-T2979); the horizontal strip (GG-T2970) and its relief backdrop (GG-T2971) are deleted. *Why:* the owner wanted the loop in its most simple form so it can ship (ship first).
 - **A wipe costs only that fight:** owner, 2026-12-11 (GG-T2978, built by GG-T2981): progress is saved when a fight starts and after it is won, so a wipe heals nothing, re-locks nothing and returns to no camp. This replaces the 2026-12-10 line above ("a wipe returns the party to its last checkpoint healed") and the wipe sentences of BIBLE §34.3 and §34.4. *Why:* short interruptible sessions (play anywhere): a loss must never throw away earlier progress.
 - **Ambush on every pass:** owner, 2026-12-11 (GG-T2980): 25% on a wild space, 15% on a won stage's space, 4% where the party beat foes since its last rest, none right after a wipe; a rest clears it. Replaces the GG-T2816 plan of low odds on a first visit and lower on revisits. The full rules are BIBLE [§34.10](BIBLE.md#3410-the-travel-road).
+
+## 2026-12-14 — The overworld text leaves the BIBLE (GG-T2597, GG-T2661)
+
+- **What changed in the docs:** BIBLE section 28 (The Overworld, 28.1 to 28.15) and 29.4 (Overworld threats) are now RETIRED pointers to the stage list and travel road (section 34, 34.10). The design text is removed; git history and the dated notes in this file (2026-11-27, 2026-11-29, 2026-12-09) keep it. The notes in section 4, 11.2, 22.3, 24, 25 and 27 that cited section 28 are marked retired or re-pointed.
+- **What survived and where it is now:** the battle library and Difficulty, hero side stories and chain hunting moved to BIBLE 34.11 (written from the code as built). Camp rest and Well Rested are 34.3 and 34.5; the Crucible stays under the Caravan list; Mana Dust stays with the Manasmith.
+- **Other docs:** SPEC 2.1, RELEASE section 5, COPY_STYLE (Navigate), STORY_SLICE, SLICE_ACCEPTANCE, TAPTIP_AUDIT, ICONS, DESIGN_SYSTEM and the UI-audit baseline no longer present a map as live. docs/USER_STORIES.md is generated from the tickets database, so its overworld and caravan-route rows are superseded by closing or re-parenting their tickets, not by editing the file.

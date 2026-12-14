@@ -395,7 +395,7 @@ side-by-side (today vs. proposed, same mocks, same markup) is already on the ref
 
 With about 30 days left before wrap, the owner's direction is polish, not new systems. The overworld map was just
 scoped down to a decorative tap-node skin (GG-T1673 family), not travelable exploration, so this proposal assumes
-that simpler map rather than anything that would need to reflow around a bigger or smaller viewport.
+that simpler map rather than anything that would need to reflow around a bigger or smaller viewport. *(Amended 2026-12-14, GG-T2661: that map was deleted with the overworld; the region screen is now the travel road of BIBLE §34.10, a plain scrolling list.)*
 
 **The problem.** §5 already says "the stage scales uniformly... up to 1424 wide (9:16) or 3000 tall (about 9:23)."
 That growth is live in `GameApp.StageSizeFor`/`FitStage` (bible §26.3, GG-T706): the spare axis beyond

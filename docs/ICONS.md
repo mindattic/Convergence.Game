@@ -219,9 +219,9 @@ Role: row 64. Where: CampMenu stations; once a keeper has joined, the keeper por
 | Summon Circle | `summon` | emblem Summon | `lorc/magic-portal` | arcane |
 | Inn | `inn` | emblem Station | `delapouite/bed` | cloth |
 
-### Map markers (overworld)
+### Place icons (the old map markers)
 
-Role: row 64 on the map, inline 32 in lists. Where: NodeKind, overworld markers.
+Role: row 64 on a road space, inline 32 in lists. Where: the place icon of a Stage or Settlement space on the region's travel road (`RegionTravelScreen`, GG-T2973). They began as the overworld's map markers; the map and `NodeKind` are retired (GG-T2661).
 
 | Concept | Code id | Today | Source (game-icons.net) | Palette |
 |---|---|---|---|---|

@@ -29,9 +29,9 @@ Commander's advice and orders, the Enchantress, and look-only cosmetics with a s
 - The pincer battle: board, slide, pincers, act-advanced timeline, cast lane, party mana, abilities, statuses, gear wear.
 - The caravan hub: stations, heroes, talents and skill board, recruitment, side quests, bounties, Crucible, Codex.
 - The campaign: themes and stages, crawls, story beats, the war council of advisors, final choice and endings, New Game+.
-- The caravan route (owner 2026-12-09, GG-T2481): one horizontal map the caravan travels west to east between
-  waypoints; heroes break off to hunt and grind; settlements post generated side quests and hand-crafted story lines on
-  bulletin boards; fog of war lifts as the east is uncovered (BIBLE §28.15).
+- The region travel road (owner 2026-12-10, GG-T2804; BIBLE §34.10): each region is a scrolling list of spaces between
+  its stages and settlements, with ambushes that can be hunted on, treasure, gathering, set-piece battles and camps on the
+  way. The overworld map and the caravan route of 2026-12-09 (GG-T2481) are retired (GG-T2597, GG-T2661).
 - Trust and cohesion between the Commander and heroes, and between heroes.
 - Monetization under fair-play rules: Summon with disclosed odds, Shard packs, a starter pack, later cosmetics and a
   season pass that never sell power.

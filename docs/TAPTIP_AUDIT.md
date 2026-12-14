@@ -36,7 +36,6 @@ reason)` marker in code (`App/UI/Kit/Ui.TapTip.cs`), one per deliberate exceptio
 | `BattleScreen.Timeline` (the `tl-status` pip) | unpickable over the timeline: the turn icon's own tap card names the status (GG-T2791) |
 | `BoardView` (the unit card's HP gauge) | unpickable over the board so a board tap is never swallowed; the unit hold card shows its HP (GG-T2792) |
 | `Ui.NavBar` (the tab's `!` badge) | only flags news on the tab's screen, whose own New badges tip; the tab's tap goes there (GG-T2792) |
-| `WorldMapLabels.Sign` (the roadsign icon) | map decoration, unpickable so the map pans; the sign's board names where the road goes (GG-T2792) |
 | `RowIcon.Line` (the `icon-line` row) | its leading icon carries the tip (GG-T2792) |
 | `RowIcon` icons with no `TermFor` term (lock, tick, equipment slot) | name nothing to explain; the label beside them says what they are (GG-T2792) |
 
@@ -64,7 +63,7 @@ re-run printed `TAPTIP OK`: 0 gaps on all 17 screens and the battle.
 ## How to re-run it
 
 - **Live (the real gap list):** `python tools/harness.py taptip [SCREEN ...]` walks each screen (default: hub, region,
-  worldmap, party, status, equip, items, shop, smith, alchemy, manasmith, enchant, caravan, bounties, quests, bestiary,
+  party, status, equip, items, shop, smith, alchemy, manasmith, enchant, caravan, bounties, quests, bestiary,
   results, then a battle) and prints every shown element carrying one of the audited classes (`kit-chip` but not
   `kit-chip--tap`, `kit-badge`, `role-badge`, `gauge` / `kit-progress`, `icon-line`, `icon-inline` outside a button or
   menu row, `order-pips`, `kind-icon__badge`, `true-wound-pip`) with no `tappable-tip` on it or an ancestor. The route is
@@ -94,7 +93,7 @@ shows badges). The live gate is `tools/harness.py taptip` (exits 1 on any untipp
 | Screens/Hub/HubScreen.cs | 5 | 4 | 1 | badge 5 |
 | Screens/Hub/RegionScreen.cs | 4 | 3 | 1 | badge 3, icon-line 1 |
 | Screens/Hub/StageConfirmScreen.cs | 1 | 0 | 1 | badge 1 |
-| Screens/WorldMapScreen.cs | 1 | 0 | 1 | chip 1 |
+| Screens/WorldMapScreen.cs | 1 | 0 | 1 | chip 1 (history: the screen was deleted, GG-T2659) |
 | Screens/CodexScreen.cs | 3 | 0 | 3 | badge 3 |
 | Screens/DialogueScreen.cs | 1 | 0 | 1 | badge 1 |
 | Screens/TalkPartnerScreen.cs | 2 | 0 | 2 | badge 2 |

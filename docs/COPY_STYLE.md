@@ -72,7 +72,7 @@ One verb per job. A button starts with its verb; the exits are fixed words.
 | **Use** | Use an item from the bar or the bag | Same; Items |
 | **GUARD** | The battle Guard action | Battle action row (kept as built, see section 11) |
 | **To Camp** | Leave results for camp; on the road this sets up camp | Results footer |
-| **Navigate** | Pick a destination on the overworld map | Journey map (BIBLE §28) |
+| **Navigate** | Walk the party along a region's travel road, one space at a time | Journey road: Walk on, Back a space, Step here (BIBLE §34.10) |
 | **Set up camp** | Stop on the road and make camp | Hub mode banner, road prompts |
 | **Rest** | Sleep in camp until morning | Camp |
 | **Recruit** | Hire a mercenary; the tab that holds summons and mercenaries | Recruit tab |

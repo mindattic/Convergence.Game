@@ -19,7 +19,7 @@ Checked 2026-11-28 against main at `7318fff7`. Reference device: **iPhone 15 Pro
 ## How to see the proof
 
 - **Captures** are the uiaudit set on the iPhone 15 Pro at 160dc4b4 (GG-T2029, 2026-11-28 02:42), in `docs/design/ui-audit/captures/iphone15pro/` (see `docs/design/ui-audit/BASELINE.md`).
-- **Presets** are `tools/scenarios/<name>.json`. **Targets** (`stage:<id>`, `screen:<id>`, `overworld`) build a coherent save on the fly. Both run with `python tools/scenario.py <preset|target> --device iphone15pro` and land live at that point. Run one player at a time.
+- **Presets** are `tools/scenarios/<name>.json`. **Targets** (`stage:<id>`, `screen:<id>`; the `overworld` target is retired, GG-T2661) build a coherent save on the fly. Both run with `python tools/scenario.py <preset|target> --device iphone15pro` and land live at that point. Run one player at a time.
 - **Prologue battles** (`prologue-vault`, `prologue-ambush`, `prologue-bridge-skirmish`, `prologue-bridge-a`, `prologue-bridge-b`, `prologue-ward`) are not stages of a campaign region, so `scenario.py stage:prologue-*` refuses them. Reach them by playing a new game until the harness prologue flow (GG-T2083) captures each beat.
 - A row moves from Built to Done when a capture or a committed harness screenshot shows it on the reference device. It moves from Missing to Built when the open tickets it names land on main.
 
@@ -43,8 +43,8 @@ Checked 2026-11-28 against main at `7318fff7`. Reference device: **iPhone 15 Pro
 
 | What | Beat | Status | Proof | Landed | Open |
 |---|---|---|---|---|---|
-| **The overworld map screen and the travel rules (on the road, carried orbs, make camp)** | 7:45 The Road to Tithe | Done, with proof | [overworld.png](../design/ui-audit/captures/iphone15pro/overworld.png), preset `overworld` | GG-T1785, GG-T1786, GG-T1790 | - |
-| **The road to Tithe on the moors map: route line, day dial, danger pulse, the ambush on the edge** The ambush battle is built as prologue-ambush. The moors region in world.json and the travel tween with the dial and pulse are not. | 7:45 The Road to Tithe | Missing | new game, prologue battle 2 `prologue-ambush` | GG-T2075 | GG-T1743, GG-T1728, GG-T1724, GG-T1726, GG-T1739, GG-T1744 |
+| **The travel rules (on the road, carried orbs, make camp).** The overworld map screen it was first captured on is retired (GG-T2661); the capture is history. | 7:45 The Road to Tithe | Done, with proof | [overworld.png](../design/ui-audit/captures/iphone15pro/overworld.png) (history) | GG-T1785, GG-T1786, GG-T1790 | - |
+| **The road to Tithe: superseded 2026-12-14 (GG-T2661).** The route line, day dial, danger pulse and map edge are retired with the overworld; the prologue's ambush (`prologue-ambush`) is a Stage stop on the Tithe Moors' travel road (BIBLE §34.10 item 7). | 7:45 The Road to Tithe | Superseded | new game, prologue battle 2 `prologue-ambush` | GG-T2075 | GG-T1743, GG-T1728, GG-T1724, GG-T1726, GG-T1739, GG-T1744 |
 | **Camp at the Ford: Set up camp, the meal, eight hours, Well Rested** The capture is today's Camp screen, not the dusk Set up camp flow. | 17:45 Camp at the Ford | Missing | [camp.png](../design/ui-audit/captures/iphone15pro/camp.png) | - | GG-T1734, GG-T1736 |
 
 ### What to look for
