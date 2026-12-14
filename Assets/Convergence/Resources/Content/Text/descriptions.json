@@ -25733,13 +25733,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:f173d21a3f3a18068c8bc862d279b6e83157ffda63732a9b4508fc97aa30ed08",
+      "hash": "sha256:e156d0b3f126fc61fc400c295a8b40d23d35e85eb3f2e217a5ceada5cbf20b67",
       "about": [
         "place-bloom-01"
       ],
       "speakers": [],
       "payload": {
-        "short": "The outer terraces, where Redline cutters fill their sacks with red blossom and Bulwark troopers come to burn what they cannot hold. The moss-golems rise against them both."
+        "short": "The Reddenwood's edge, where charcoal burners work the clearings. Redline cutters steal timber, Bulwark troopers burn what they cannot hold, and the tree golems rise against them both."
       }
     },
     "place:bloom-02": {
@@ -25748,13 +25748,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:76362bd7ce6985310e67231f207d2c120f56e5eaf87ae781a747b8b7e8702ecc",
+      "hash": "sha256:4fff615764a2c70ef758a106c4bbd2c79dd385f76daa9330c9ef759ec6b5da25",
       "about": [
         "place-bloom-02"
       ],
       "speakers": [],
       "payload": {
-        "short": "Deeper in, the blossom stands shoulder high. Wolves hunt the paths the gangs have cut, and something bigger runs with them."
+        "short": "Deeper in, the red undergrowth stands shoulder high. Wolves hunt the paths the gangs have cut, and something bigger runs with them."
       }
     },
     "place:bloom-03": {
@@ -25763,13 +25763,118 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:c9da21160189644cb5cffea98aa41195e10e95a8744ecf96ce3aa3c56c30fd59",
+      "hash": "sha256:7fab8f25d67c2595d62928c84af8013f6158210b5974724041f9e36829de4933",
       "about": [
         "place-bloom-03"
       ],
       "speakers": [],
       "payload": {
-        "short": "The heart of the Bloom, under the broken pillars of the reservoir. The Choir's last Templars hold it as if the Cathedral still stood, and they would rather burn it than let anyone else have it."
+        "short": "The order's chapterhouse, built over the oldest Road Builder bridge because the ground there never freezes. The Rooted Templar holds it, grown through his own armour, and his order holds the stairs."
+      }
+    },
+    "place:bloom-04": {
+      "key": "place:bloom-04",
+      "id": "description-place-bloom-04",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3350e2f6ff7c09d5c9a8de2bd3f2bbd38197323263cd6e5b33cda05354fc8f88",
+      "about": [
+        "place-bloom-04"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "Under the canopy the light turns red and the paths narrow. Flying monkeys watch from the branches, and the Rooted Templars' first patrols walk the old milestones."
+      }
+    },
+    "place:bloom-05": {
+      "key": "place:bloom-05",
+      "id": "description-place-bloom-05",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4ff88b6a1268149e4e2552aeadf3e4dd89f9be4d278c9160cd0a663d6598255f",
+      "about": [
+        "place-bloom-05"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A Road Builder bridge over a river that left long ago, moss up to the parapets. Phantoms drift beneath it, and a great tree golem has rooted at its far end."
+      }
+    },
+    "place:bloom-06": {
+      "key": "place:bloom-06",
+      "id": "description-place-bloom-06",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:43633bbd2a53a8059820a28e51d83afef1d3e16d170f2a771c68cb87167a42dd",
+      "about": [
+        "place-bloom-06"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "Charcoal clearings, smoke hanging low between the trunks. The burners have fled, and a Templar officer has taken their kilns for a camp."
+      }
+    },
+    "place:bloom-07": {
+      "key": "place:bloom-07",
+      "id": "description-place-bloom-07",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:34a88bd2030963040e4d6a6b958419a45ad51c60b483621e8d174728bb7445e3",
+      "about": [
+        "place-bloom-07"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "The Lettered House's dig, half filled with leaves. The scholars are gone, a werewolf sleeps in the trenches, and the Templars mean to keep whatever was found."
+      }
+    },
+    "place:bloom-08": {
+      "key": "place:bloom-08",
+      "id": "description-place-bloom-08",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ae4baf74948130c2512c8286b4f1586019ac08afa0bae9d057029decaeb95b18",
+      "about": [
+        "place-bloom-08"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "The oldest red trees, whose roots have broken the old road to pieces. Golems stand in every gap, and nothing here can be seen from more than a few trunks away."
+      }
+    },
+    "place:bloom-09": {
+      "key": "place:bloom-09",
+      "id": "description-place-bloom-09",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cd8d6bffd2f99cba1e0a79094c0a7dd21e23b720b49d1f7b0edacf0645089a74",
+      "about": [
+        "place-bloom-09"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "The ground begins to climb. Pines push in among the red trees, stone stairs show through the moss, and the first oni come down from the passes to see who is coming."
+      }
+    },
+    "place:bloom-10": {
+      "key": "place:bloom-10",
+      "id": "description-place-bloom-10",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4a5feb8486eeb89812c6918077d61ba3ba2b5e5dd182d626d2e7ac9b49816c0c",
+      "about": [
+        "place-bloom-10"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "The forest's edge at the foot of the passes. The Heartwood Colossus, oldest of the tree golems, roots itself across the only path out, and harpies circle above it."
       }
     },
     "place:cathedral-01": {
@@ -25853,13 +25958,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:0808b03f9e7370fafe0ff722e1a1ca991abebae13d8554d7f3c597f85411eb93",
+      "hash": "sha256:145dfe528506118469616e8040f11cbf0e5afd4c8db195fc96215b44a7dacbd9",
       "about": [
         "place-cave-02"
       ],
       "speakers": [],
       "payload": {
-        "short": "Ice slick under the arches: a hero who steps on it slides on. Kiln Guard porcelain knights march north to the arches, and yetis come out of the drifts."
+        "short": "Under the arches, frost beasts leave ice in their tracks: it slows whoever steps on it, and sometimes freezes them solid. Kiln Guard porcelain knights march north, and yetis come out of the drifts. Fire melts the ice."
       }
     },
     "place:cave-03": {
@@ -25898,13 +26003,43 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:df332b37b9a72d8d3033d4f1714f29e5599a321a6721b1a992ccc266fe4a2ed8",
+      "hash": "sha256:e09f165c17ba090cfb2f67615fb9d393c977cdcc6329cd3cb109f819cd996573",
       "about": [
         "place-cave-05"
       ],
       "speakers": [],
       "payload": {
-        "short": "The root of an Anchor, where the Ember's hulks strain at the chains to tear the tap open. Ice and stone from the Wastes have followed them down, and every heave pulls the fight closer together."
+        "short": "The root of an Anchor, where the Ember's hulks strain at the chains to tear the tap open. Ice and stone from all over the Hoarfrost have followed them down, and every heave pulls the fight closer together."
+      }
+    },
+    "place:cave-06": {
+      "key": "place:cave-06",
+      "id": "description-place-cave-06",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cbb19cd00f3b2a6d5412061581be2a57a5cfd6875d3bf0467a1e7a834d5aedd8",
+      "about": [
+        "place-cave-06"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "The clans' winter grazing between two arches, the herds gone to shelter. The Ember's chain wardens have come to sink their anchors, and the cyclopes of the thaw walk with them."
+      }
+    },
+    "place:cave-07": {
+      "key": "place:cave-07",
+      "id": "description-place-cave-07",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f964b7e27505ceb093432678b086e48b1bd96d38aaf2eb55c774f0205d80198f",
+      "about": [
+        "place-cave-07"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "The thaw: rain on old snow, and the first lit towers of Halcyon on the horizon. The chain wardens' hulks drag at the field, and the city's first Hollow wander out along the road."
       }
     },
     "place:cityruins": {
@@ -25928,13 +26063,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:0de2301bbc338974b699e26f82379fa4cf4250b3182d1045aaa24c35ce9a972c",
+      "hash": "sha256:b0cd93a180c53d8b26bd8b929cb975798e0aeb8fbf06b10f0f3d2522dfa9a553",
       "about": [
         "place-cityruins-01"
       ],
       "speakers": [],
       "payload": {
-        "short": "The first dead towers. Ghosts and phantoms drift through the windows, and mocking echoes turn the party's own moves back on it."
+        "short": "Halcyon's outer streets: some towers lit, many dark. Ghosts and phantoms drift through the empty ones, and mocking echoes turn the party's own moves back on it."
       }
     },
     "place:cityruins-02": {
@@ -25988,13 +26123,43 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d9555bd4e15aaea8fbd99353e934f8e22a3db0f43e76c60b18fcbb11290e5ff2",
+      "hash": "sha256:fbcfc0d304322415cd9ceb0f7fa173d99943d554e60ff8660acf982b80a7fcd9",
       "about": [
         "place-cityruins-05"
       ],
       "speakers": [],
       "payload": {
-        "short": "The lowest level of the Underspire, where what is left of the Choir still sings over the taps and minotaurs hold the stairs. The floor here has more holes than stone."
+        "short": "The lowest level of the Underspire, where Choir cultists still sing over the old taps and the Herd's minotaurs hold the stairs. The floor here has more holes than stone."
+      }
+    },
+    "place:cityruins-06": {
+      "key": "place:cityruins-06",
+      "id": "description-place-cityruins-06",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:62132e667610d194b2e69fb31f145866bcc136ebd9941090d55a2e25c9402970",
+      "about": [
+        "place-cityruins-06"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "The Spire Market, stalls stacked under the cables, every one paying some gang its toll. Tech gremlins work for whoever pays most, and mannequins stand where nobody set them."
+      }
+    },
+    "place:cityruins-07": {
+      "key": "place:cityruins-07",
+      "id": "description-place-cityruins-07",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cfbdbebbbd98ac2e7f0091f06563c951f5ed260502e136e073fb94c2ba5c0eae",
+      "about": [
+        "place-cityruins-07"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "The workshops below the spire, where violet prototypes were built and never switched off. The guild-gangs fight over the scrap, and a Kiln Guard knight holds the lift to the stair."
       }
     },
     "place:desert": {
@@ -26063,13 +26228,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b3e65ddc0b66db748cbba3d948705046598894c4ad5852f6ae21199bea050f79",
+      "hash": "sha256:5e46ed3b2890753d82033bc77f8319ff5ecb614c85a45a4fe7e1b87eb405b3b5",
       "about": [
         "place-desert-04"
       ],
       "speakers": [],
       "payload": {
-        "short": "Glass dunes under a sky full of falling shell. Shard callers mark the ground for the next strike, and the Captain's soldiers dig for whatever lands."
+        "short": "Glass dunes under the canyon horns, where the rock is breaking loose. Shard callers mark the ground for the next fall and the Captain's soldiers dig for whatever lands: watch the lit tiles."
       }
     },
     "place:desert-05": {
@@ -26078,13 +26243,88 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:0bb36b2e582ee93408753290b461b91be3fe7b11756cf20ca1014a51314e262f",
+      "hash": "sha256:c5250e6bc361448ed37905c92447448e52b506dc5f2b69eda529375807ec3533",
       "about": [
         "place-desert-05"
       ],
       "speakers": [],
       "payload": {
-        "short": "The crater at the heart of the Shardfall, where the biggest pieces came down. Halcyon's old war machines wake in the glass, and the Captain holds the richest seam."
+        "short": "The great crater under the tallest horn, where the rock falls hardest. A Great Sand Maw walls off the canyon floor, and the Captain holds the richest seam behind it."
+      }
+    },
+    "place:desert-06": {
+      "key": "place:desert-06",
+      "id": "description-place-desert-06",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c33627312569e79a6a970b8cb25be29771381ecca347f69651e1fdc1e9125aef",
+      "about": [
+        "place-desert-06"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "The first canyon, red walls closing over a red river. Skelepedes nest in the overhangs, and steppin' razors sell a safe passage they do not mean to give."
+      }
+    },
+    "place:desert-07": {
+      "key": "place:desert-07",
+      "id": "description-place-desert-07",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ea060f56e54b81714255488643f17bd2e32cc7440fa9f10472cbc66156910ec2",
+      "about": [
+        "place-desert-07"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A Cinderhall trial-ground, a ring of fused glass on the canyon floor. Fighters come here to be seen by the Flame-Throne, and today they have chosen you."
+      }
+    },
+    "place:desert-08": {
+      "key": "place:desert-08",
+      "id": "description-place-desert-08",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:14b2a2ae0f5540b5ed4632cd4d46eee3f9eb58a8ac92d9b1f40b8818bacbb19a",
+      "about": [
+        "place-desert-08"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "Under the great curved horns of rock, where the canyon floor is glass. A crystal brute walks out of the stone, and the razors fight in its shadow."
+      }
+    },
+    "place:desert-09": {
+      "key": "place:desert-09",
+      "id": "description-place-desert-09",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fc99bd2e1fd80d433d27233d0bbff4b6e9dd862385f9e1093542ee6333f589c1",
+      "about": [
+        "place-desert-09"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "The fork of the red rivers below Cinderhall. Skelepedes swarm the shallows, and the old dig's walkers still patrol the banks."
+      }
+    },
+    "place:desert-10": {
+      "key": "place:desert-10",
+      "id": "description-place-desert-10",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ae1b3c0d803938e3ea6d3782ac68b8a4682f612ef685798bc08babc28f7b1fa4",
+      "about": [
+        "place-desert-10"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "The canyons blacken and the ground starts to steam. Infernalists walk out of the smoke ahead, and the walkers make one more stand."
       }
     },
     "place:greenvalley": {
@@ -26177,6 +26417,81 @@
         "short": "The high keep, where the Captain commands the holds' soldiers from behind the last wall. Every wall the wrights raise splits the field again, and it has to be broken under fire."
       }
     },
+    "place:greenvalley-06": {
+      "key": "place:greenvalley-06",
+      "id": "description-place-greenvalley-06",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2818e7b93998dfca4bff076d6bbb9aa0b8695ddb5e46b585c5731c2a90b2f6ac",
+      "about": [
+        "place-greenvalley-06"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "Past Harrowmere the road runs between barrow-mounds, and the Captain's soldiers have dug into one to wait for you. Whatever was buried under the turf did not like being woken."
+      }
+    },
+    "place:greenvalley-07": {
+      "key": "place:greenvalley-07",
+      "id": "description-place-greenvalley-07",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:df6e1865195c2ae15e1c6ac86cb467f87c735f4872fe9b916fc306bb82b54d18",
+      "about": [
+        "place-greenvalley-07"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A drovers' road walled in on both sides between two holds. The Captain's riders have caught up again, and the moor's wolves follow the noise."
+      }
+    },
+    "place:greenvalley-08": {
+      "key": "place:greenvalley-08",
+      "id": "description-place-greenvalley-08",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:02c81cef9d695bea51100398832f2564cd15f6edb2b30d2f1c80a3e20d1914c6",
+      "about": [
+        "place-greenvalley-08"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "Sheepfolds on the high moor, empty since the wolves came down. Goblin thugs have moved into the shepherds' huts, and bats into the barrows."
+      }
+    },
+    "place:greenvalley-09": {
+      "key": "place:greenvalley-09",
+      "id": "description-place-greenvalley-09",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cd6ad5be33ac4287741ef5ed166138bf9c8e24ace4e37d5738af4fd72ad33038",
+      "about": [
+        "place-greenvalley-09"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "The moor's eastern edge, where birch and red thicket first creep over the stone walls. One of the trees has started walking."
+      }
+    },
+    "place:greenvalley-10": {
+      "key": "place:greenvalley-10",
+      "id": "description-place-greenvalley-10",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:68ec86d3b660580dac16870409a085bd313c9a44ccf93fcf217767177e6042d5",
+      "about": [
+        "place-greenvalley-10"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "The last gate east, where the moors end and the woods begin. Greymane, pack-father of the moors, has made the gateway its den, and it is wide enough to fill four tiles."
+      }
+    },
     "place:lanternroad": {
       "key": "place:lanternroad",
       "id": "description-place-lanternroad",
@@ -26237,6 +26552,111 @@
         "short": "The pass at the top of the road. A masked oni and its raiders hold it and want the white wagon as their toll. The mask gets back up while its raiders stand, so cut them down first."
       }
     },
+    "place:lanternroad-04": {
+      "key": "place:lanternroad-04",
+      "id": "description-place-lanternroad-04",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b5f3cefcb76bfeb79ae46acfa96bd47ea36b9f3478a310ba0baf751cc33022c3",
+      "about": [
+        "place-lanternroad-04"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "The second terrace, where a sword-school keeps its toll gate. Harpies nest in the eaves, and the school has hired minotaurs to do the collecting."
+      }
+    },
+    "place:lanternroad-05": {
+      "key": "place:lanternroad-05",
+      "id": "description-place-lanternroad-05",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:39540ab391642a3cb8f4743399851dd16ad43d716a2cf43e2f21748501b8231b",
+      "about": [
+        "place-lanternroad-05"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A rope bridge over a gorge with no bottom anyone has seen. A cyclops waits on the far side, and the harpies like a fight with a long drop beside it."
+      }
+    },
+    "place:lanternroad-06": {
+      "key": "place:lanternroad-06",
+      "id": "description-place-lanternroad-06",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3196d7cec36bace0df61421c2c6eb951424848499277acb3979fb91b6b66f3fa",
+      "about": [
+        "place-lanternroad-06"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "Above Sevenfold Gate the stair narrows to one cart's width. A mountain troll has taken the three-lantern shrine at the bend for its lair, and the oni pay it tribute in pilgrims' goods."
+      }
+    },
+    "place:lanternroad-07": {
+      "key": "place:lanternroad-07",
+      "id": "description-place-lanternroad-07",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d9a4903bdfb7537572cc18f847784678a7a29819b14c49f9ad9895d0b2367e2a",
+      "about": [
+        "place-lanternroad-07"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "Snow on the high stair, and a wind that steals the lanterns' flames. Minotaurs block the switchbacks two abreast."
+      }
+    },
+    "place:lanternroad-08": {
+      "key": "place:lanternroad-08",
+      "id": "description-place-lanternroad-08",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:81e6e2885708c041f306fc73fa86c24f7d410bbb608721c78dc63dd7c1a6bdd1",
+      "about": [
+        "place-lanternroad-08"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "The last climb before the summit, cut into the cliff face. Cyclopes throw from the ledges above, and the troll's kin wait at the top."
+      }
+    },
+    "place:lanternroad-09": {
+      "key": "place:lanternroad-09",
+      "id": "description-place-lanternroad-09",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4991d612f75ac92354a70a39931ce7c423b7b125a24865f866944ce91602316c",
+      "about": [
+        "place-lanternroad-09"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "Down the far side of the pass and into the mist. Reeds grow at the foot of the stairs, frogs croak from the river below, and the oni chase you all the way down."
+      }
+    },
+    "place:lanternroad-10": {
+      "key": "place:lanternroad-10",
+      "id": "description-place-lanternroad-10",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:af2e37c1001f2cd5240c60d6b27d4f8c3f897826eba0b8271d7527c492739b18",
+      "about": [
+        "place-lanternroad-10"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "The last shrine above the river, its lanterns guttering in the damp. The pass's cyclopes and minotaurs make one more stand before the mist swallows the road, and something waits in the water."
+      }
+    },
     "place:morrowsshadow": {
       "key": "place:morrowsshadow",
       "id": "description-place-morrowsshadow",
@@ -26258,13 +26678,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:831c0108b12d10a19af9208fb6a07862febe0e7cf364f0e1e41c008d6b23c63e",
+      "hash": "sha256:939d5c56340457385158bc56bfd7fa8699b6494c9f21a3541078bca60611acdb",
       "about": [
         "place-morrowsshadow-01"
       ],
       "speakers": [],
       "payload": {
-        "short": "The cracked plain at the edge of the shadow. Lamp snuffers put out whatever light the party carries, and dusk stalkers wait just past where it reaches."
+        "short": "The Ashfells' edge, where red canyon turns to black glass. Lamp snuffers put out whatever light the party carries, and dusk stalkers wait just past where it reaches."
       }
     },
     "place:morrowsshadow-02": {
@@ -26273,13 +26693,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:219353b21921510cda86f6ac14c9974695df4a6e29957d83874b9202bac662e6",
+      "hash": "sha256:43400f823b2f9cc61f0e87749a9111753dbfb6ff449b28bdf834d1d8e4278ac7",
       "about": [
         "place-morrowsshadow-02"
       ],
       "speakers": [],
       "payload": {
-        "short": "Under the floating stones, where the ground has lifted away in pieces. Gloom menders keep the dark whole, and something is always moving in it."
+        "short": "The lava fields: rock floating on slow fire, ash falling like snow. Gloom menders keep the smoke thick, and something is always moving in it."
       }
     },
     "place:morrowsshadow-03": {
@@ -26288,13 +26708,118 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:cfa67f144219b7c732647a3b022e6694afdb502c492a939c1f31b467460d61f9",
+      "hash": "sha256:38426df0e9ae567ac4a4e94bd5c360d235e289e403b0f938877e11f7f0c52c15",
       "about": [
         "place-morrowsshadow-03"
       ],
       "speakers": [],
       "payload": {
-        "short": "The lowest ground under the Somnolith, where its crystals can be counted one by one. The Ember's Demon Lord holds it, and past this battle there is no more road, only the choice."
+        "short": "The deepest delve, where the miners stopped digging because the rock was too warm to touch. The Demon Lord, the oldest thing that ever fed on a Ward-Engine, holds it, and an Ashfell Tyrant fills the way in."
+      }
+    },
+    "place:morrowsshadow-04": {
+      "key": "place:morrowsshadow-04",
+      "id": "description-place-morrowsshadow-04",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:23516ffc33202897e22c71c29c16d6b75ebbdf29f3b0eb1f9f6332914a9f73ff",
+      "about": [
+        "place-morrowsshadow-04"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "The miners' road into the delves, where the Halders' kin haul sulphur under guard. Cultists of the Choir's mines meet you at the first tunnel, and wraith knights stand in the smoke."
+      }
+    },
+    "place:morrowsshadow-05": {
+      "key": "place:morrowsshadow-05",
+      "id": "description-place-morrowsshadow-05",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6f92ca5bbc7126d57d2dc8ff25a7ab0d609c8881b8642aeb04a12625e424f70e",
+      "about": [
+        "place-morrowsshadow-05"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A sulphur works abandoned when the ground grew too hot to stand on. Hellspawn wallow in the vats, and the Infernalists' scouts watch from the stacks."
+      }
+    },
+    "place:morrowsshadow-06": {
+      "key": "place:morrowsshadow-06",
+      "id": "description-place-morrowsshadow-06",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4f5b8ebb0bffc3ee90841c736fc3aa1c9e3e81d2de3c97b39f202b7a50605f27",
+      "about": [
+        "place-morrowsshadow-06"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "The Infernalists' exile camp, fires lit in a ring of black glass. They feed the waystone's warmth to their flames, and a reaper walks their line."
+      }
+    },
+    "place:morrowsshadow-07": {
+      "key": "place:morrowsshadow-07",
+      "id": "description-place-morrowsshadow-07",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ab91465ef281a91df5c3ca3d87d2a747ba7bdb3143f8fe1476fa319c4f1b1afc",
+      "about": [
+        "place-morrowsshadow-07"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A collapsed delve, its tunnels open to the sky. Wraith knights guard the way down, and the ash falls so thick you fight by the braziers' light."
+      }
+    },
+    "place:morrowsshadow-08": {
+      "key": "place:morrowsshadow-08",
+      "id": "description-place-morrowsshadow-08",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:616b9f827fc7f11cf484f8caadb66c57f343a3f71acd93bf52526e476fa2509b",
+      "about": [
+        "place-morrowsshadow-08"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "The deepest working delve, where the rock is warm enough to cook on. Void sentinels stand at the shafts, and the cultists' chanting rises from below."
+      }
+    },
+    "place:morrowsshadow-09": {
+      "key": "place:morrowsshadow-09",
+      "id": "description-place-morrowsshadow-09",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1c557f716c9ce9fd33088cc42432af0b8ae2dddff6cb81f49999d94251e7cfa5",
+      "about": [
+        "place-morrowsshadow-09"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "Lava channels older than the mines, bridged by slabs of glass. A reaper walks the crossings, and the Infernalists hold every one."
+      }
+    },
+    "place:morrowsshadow-10": {
+      "key": "place:morrowsshadow-10",
+      "id": "description-place-morrowsshadow-10",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c4da11c6894e66b1209dc74da5fedcea0ae315ea6f7c4a49f800a168f1a2a46e",
+      "about": [
+        "place-morrowsshadow-10"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "The high flanks, where snow lies on black glass and steam rises off the ice. The first ice maulers come down out of the cold, and the Infernalists make one more stand."
       }
     },
     "place:still-01": {
@@ -26430,6 +26955,81 @@
       "speakers": [],
       "payload": {
         "short": "The greatest Ark in the fen, half under water, with the Swamp Mistress still at its helm. The tide fills it row by row, and nothing that lives here minds getting wet."
+      }
+    },
+    "place:swamp-06": {
+      "key": "place:swamp-06",
+      "id": "description-place-swamp-06",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:25a0bf9549f6b51911e46d7aa35e6d3293b4a2217b0d898188172489e37db6fa",
+      "about": [
+        "place-swamp-06"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A hull lying on its side, its decks turned into walls. Hags have strung their charms from the rigging, and a ghost keeps the captain's cabin."
+      }
+    },
+    "place:swamp-07": {
+      "key": "place:swamp-07",
+      "id": "description-place-swamp-07",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fd09e6ac6ebfe36244b12a7e7e7b5dcd526f634ebb9cb421eec5fd9843f88b74",
+      "about": [
+        "place-swamp-07"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "A Fen-dark moot-ground on a grounded deck, abandoned in a hurry. The Swamp Mistress's coven has come to claim it, and the Mistress walks among them."
+      }
+    },
+    "place:swamp-08": {
+      "key": "place:swamp-08",
+      "id": "description-place-swamp-08",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:beecce6043772297e4c4c78601af8b2ab33d8f6c09ac0518f0e8038c402124fa",
+      "about": [
+        "place-swamp-08"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "Sunken streets older than the Arks, their roofs just under the water. Lurkers move through the drowned doorways, and the hags call the dead up out of the mud."
+      }
+    },
+    "place:swamp-09": {
+      "key": "place:swamp-09",
+      "id": "description-place-swamp-09",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6306b403c9e3e92f0815618fc8d3c568a27f8e824bd47c1ee27f9a87e6165c4d",
+      "about": [
+        "place-swamp-09"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "Where the fen deepens and the first Arks lie wholly under. The water is waist-high, the fog is thick, and every fight brings the next one wading in."
+      }
+    },
+    "place:swamp-10": {
+      "key": "place:swamp-10",
+      "id": "description-place-swamp-10",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f734fb55127c4a16908b62204e360913ff661e36f34906241f1e2a0d4c5cb3ca",
+      "about": [
+        "place-swamp-10"
+      ],
+      "speakers": [],
+      "payload": {
+        "short": "The fen's eastern edge, where the water drains into salt and red mud. A sand maw has come up out of the flats to hunt, and the coven follows you out of the reeds."
       }
     },
     "rule:anchor-pull": {
