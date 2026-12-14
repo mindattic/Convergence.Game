@@ -56,7 +56,11 @@
     "holdwright": "blunt", "holdram": "slam", "holdmarksman": "projectile", "shardcaller": "magic", "crystalbrute": "slam",
     "shardskitter": "claw", "chainwarden": "lash", "anchorhulk": "slam", "ironbarkgolem": "slam", "hookthrower": "pierce", "tidestrider": "pierce",
     "stormcaller": "magic", "bloatdrowner": "slam", "spireburrower": "claw", "pitlurker": "bite", "spireshover": "slam",
-    "lampsnuffer": "magic", "duskstalker": "claw", "gloommender": "magic", "duskmimic": "claw", "mockingecho": "slam"
+    "lampsnuffer": "magic", "duskstalker": "claw", "gloommender": "magic", "duskmimic": "claw", "mockingecho": "slam",
+    "greymane": "bite", "heartwoodcolossus": "slam", "arkgravenaga": "bite", "greatsandmaw": "bite", "ashfelltyrant": "slam",
+    "hoarfrostpede": "sting", "cathedralcolossus": "slam",
+    "rabbit": "bite", "squirrel": "bite", "capling": "bite", "boar": "pierce", "fox": "bite", "badger": "claw", "wildgoat": "slam",
+    "grouse": "pierce", "pheasant": "pierce", "hedgehog": "pierce", "snowhare": "bite", "elk": "slam", "coyote": "bite"
   },
   "Abilities": {
     "cleave": "slash", "ripper_flay": "slash",
