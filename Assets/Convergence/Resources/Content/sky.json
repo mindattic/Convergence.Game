@@ -35,6 +35,69 @@
           { "Image": "Roads/tithe-moors-mid-00", "Speed": 0.05 },
           { "Image": "Roads/tithe-moors-near-00", "Speed": 0.1 }
         ]
+      },
+      "bloom": {
+        "Placeholder": true,
+        "PlaceholderColors": ["#C9A6A0", "#E8CBB8", "#9E4A3C", "#7A3229", "#4E2A22", "#E0389A"],
+        "Plates": [
+          { "Image": "Roads/reddenwood-far-00", "Speed": 0.04 },
+          { "Image": "Roads/reddenwood-mid-00", "Speed": 0.05 },
+          { "Image": "Roads/reddenwood-near-00", "Speed": 0.1 }
+        ]
+      },
+      "lanternroad": {
+        "Placeholder": true,
+        "PlaceholderColors": ["#2C3550", "#6E6A8C", "#5A6878", "#3E4A5A", "#262E3A", "#E0389A"],
+        "Plates": [
+          { "Image": "Roads/lantern-road-far-00", "Speed": 0.04 },
+          { "Image": "Roads/lantern-road-mid-00", "Speed": 0.05 },
+          { "Image": "Roads/lantern-road-near-00", "Speed": 0.1 }
+        ]
+      },
+      "swamp": {
+        "Placeholder": true,
+        "PlaceholderColors": ["#B8B07A", "#D9CC92", "#6E7448", "#525A36", "#363C24", "#E0389A"],
+        "Plates": [
+          { "Image": "Roads/arkgrave-far-00", "Speed": 0.04 },
+          { "Image": "Roads/arkgrave-mid-00", "Speed": 0.05 },
+          { "Image": "Roads/arkgrave-near-00", "Speed": 0.1 }
+        ]
+      },
+      "desert": {
+        "Placeholder": true,
+        "PlaceholderColors": ["#D88A5A", "#F0C28E", "#B4553A", "#8E3E2A", "#5E2A1E", "#E0389A"],
+        "Plates": [
+          { "Image": "Roads/ember-reach-far-00", "Speed": 0.04 },
+          { "Image": "Roads/ember-reach-mid-00", "Speed": 0.05 },
+          { "Image": "Roads/ember-reach-near-00", "Speed": 0.1 }
+        ]
+      },
+      "morrowsshadow": {
+        "Placeholder": true,
+        "PlaceholderColors": ["#4A3E44", "#8A6058", "#3A3436", "#2A2628", "#1A1718", "#E0389A"],
+        "Plates": [
+          { "Image": "Roads/ashfells-far-00", "Speed": 0.04 },
+          { "Image": "Roads/ashfells-mid-00", "Speed": 0.05 },
+          { "Image": "Roads/ashfells-near-00", "Speed": 0.1 }
+        ]
+      },
+      "cave": {
+        "Placeholder": true,
+        "PlaceholderColors": ["#8FA6D8", "#F0C8D8", "#C8D4E8", "#9AAACC", "#6E7EA8", "#E0389A"],
+        "Plates": [
+          { "Image": "Roads/hoarfrost-far-00", "Speed": 0.04 },
+          { "Image": "Roads/hoarfrost-mid-00", "Speed": 0.05 },
+          { "Image": "Roads/hoarfrost-near-00", "Speed": 0.1 }
+        ]
+      },
+      "cityruins": {
+        "Placeholder": true,
+        "PlaceholderColors": ["#C8506A", "#F0A08A", "#6A5068", "#4A3A50", "#2E2638", "#E0389A"],
+        "Plates": [
+          { "Image": "Roads/halcyon-far-00", "Speed": 0.04 },
+          { "Image": "Roads/halcyon-mid-00", "Speed": 0.05 },
+          { "Image": "Roads/halcyon-near-00", "Speed": 0.1 }
+        ]
       }
     },
     "Bump": { "MinSeconds": 1.5, "MaxSeconds": 7, "Height": 0.008, "RiseSeconds": 0.07, "SettleSeconds": 0.25, "Overshoot": 0.25, "FarShare": 0.6, "MinShare": 0.15, "Skew": 2.5, "SoundShare": 0.45 },

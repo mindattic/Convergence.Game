@@ -468,13 +468,20 @@ namespace Convergence.Core.Content
                     p.Add($"{w} is not a campaign theme");
                 var plates = kv.Value?.Plates;
                 if (plates == null || plates.Count == 0 || plates.Count > MaxPlates) { p.Add($"{w} needs 1 to {MaxPlates} Plates, far to near"); continue; }
+                if (kv.Value.PlaceholderColors != null) // GG-T2613: the region's own stand-in tint
+                {
+                    SkyDef.ValidateColors(kv.Value.PlaceholderColors, $"{w} PlaceholderColors", p);
+                    if (kv.Value.PlaceholderColors.Count != PlaceholderColorCount) p.Add($"{w} PlaceholderColors needs exactly {PlaceholderColorCount} colours");
+                }
                 float last = 0f;
                 foreach (var pl in plates)
                 {
                     string img = pl?.Image ?? "";
                     int n = img.Length;
+                    // GG-T2613: the name after the folder is lower case (the folder itself is "Roads/", capital R).
+                    string stem = img.Length > Folder.Length ? img.Substring(Folder.Length) : "";
                     bool named = img.StartsWith(Folder, StringComparison.Ordinal) && n > Folder.Length + 3 && img[n - 3] == '-'
-                        && char.IsDigit(img[n - 2]) && char.IsDigit(img[n - 1]) && img == img.ToLowerInvariant();
+                        && char.IsDigit(img[n - 2]) && char.IsDigit(img[n - 1]) && stem == stem.ToLowerInvariant();
                     if (!named) p.Add($"{w} plate Image '{img}' must be {Folder}<words>-<two digits>, lower case, no extension");
                     float speed = pl?.Speed ?? 0f;
                     if (speed <= 0f || speed > 1f) p.Add($"{w} plate '{img}' Speed {speed} must be in (0, 1] screen heights a second");
@@ -492,6 +499,9 @@ namespace Convergence.Core.Content
         /// are shown in their place while the party is on the road. Real art, once present, is always used.</summary>
         public bool Placeholder;
         public List<RoadPlateDef> Plates = new List<RoadPlateDef>();
+        /// <summary>GG-T2613: this region's stand-in tint (the same six slots as <see cref="RoadDef.PlaceholderColors"/>), so
+        /// each region reads as its own land before its art exists; null uses the road-wide colours.</summary>
+        public List<string> PlaceholderColors;
     }
 
     public sealed class RoadPlateDef

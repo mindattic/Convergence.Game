@@ -83,6 +83,59 @@ namespace Convergence.App
             road = ScrollingBackdrop.ShowScrolled(bg, Backdrop);
             if (road == null) { base.PaintBackdrop(bg); return; }
             bg.style.unityBackgroundImageTintColor = Palette.Backdrop.Road;
+            // GG-T2613 (docs/REGIONS.md rule 2): the next region's land lies over this one, unseen until the list reaches the
+            // region's last stretch, where it fades in (BlendNext), so the road runs on into the next biome.
+            var next = NextRegion;
+            if (next == null) return;
+            nextLayer = new VisualElement { name = "travel-next-land", pickingMode = PickingMode.Ignore };
+            nextLayer.style.position = Position.Absolute;
+            nextLayer.style.left = nextLayer.style.right = nextLayer.style.top = nextLayer.style.bottom = 0;
+            nextLayer.style.opacity = 0f;
+            bg.Insert(1, nextLayer);
+            nextRoad = ScrollingBackdrop.ShowScrolled(nextLayer, next.Id);
+            if (nextRoad == null) { nextLayer.RemoveFromHierarchy(); nextLayer = null; }
+        }
+
+        private ScrollingBackdrop nextRoad;
+        private VisualElement nextLayer;
+        /// <summary>GG-T2613: how much of the next region shows at most, so this region still reads underneath.</summary>
+        private const float NextLandMax = 0.7f;
+        /// <summary>GG-T2613: the blend spans the region's last this-many majors (stages 9-10 of 10).</summary>
+        private const float NextLandSpan = 2f;
+
+        /// <summary>The region after this one in the campaign (with entries), or null.</summary>
+        private ThemeDef NextRegion
+        {
+            get
+            {
+                var themes = C?.Campaign?.Themes;
+                if (themes == null) return null;
+                int at = themes.FindIndex(t => t != null && string.Equals(t.Id, regionId, System.StringComparison.OrdinalIgnoreCase));
+                if (at < 0) return null;
+                for (int i = at + 1; i < themes.Count; i++)
+                    if (themes[i] != null && themes[i].Entries.Count > 0) return themes[i];
+                return null;
+            }
+        }
+
+        /// <summary>GG-T2613: sets the next region's layer from where the viewport's middle sits among the majors drawn:
+        /// nothing before the last <see cref="NextLandSpan"/> majors, rising to <see cref="NextLandMax"/> at the last.</summary>
+        private void BlendNext(RegionRoad model)
+        {
+            if (nextLayer == null || scroll == null || stops == null || model == null || model.Majors.Count == 0) return;
+            float mid = scroll.scrollOffset.y + scroll.contentViewport.layout.height / 2f;
+            float at = -1f, prevY = float.NaN;
+            for (int i = 0; i < model.Majors.Count; i++)
+            {
+                if (!stops.TryGetValue(model.Majors[i].Key, out var el) || el == null) break;
+                float y = el.layout.center.y;
+                if (float.IsNaN(y)) break;
+                if (y >= mid) { at = float.IsNaN(prevY) || y <= prevY ? i : i - 1 + (mid - prevY) / (y - prevY); break; }
+                prevY = y; at = i;
+            }
+            int last = model.Majors.Count - 1;
+            float t = Mathf.Clamp01((at - (last - NextLandSpan)) / NextLandSpan);
+            nextLayer.style.opacity = NextLandMax * t * t * (3f - 2f * t);
         }
 
         protected override void BuildBody(VisualElement body)
@@ -134,6 +187,12 @@ namespace Convergence.App
                 scroll.contentContainer.RegisterCallback<GeometryChangedEvent>(Centre);
             }
             NextRegionButton(region, scroll); // GG-T2984: the way on, open once the boss falls
+            if (nextRoad != null) // GG-T2613: the next region's land follows the list too, and fades in near its end
+            {
+                nextRoad.Follow(scroll);
+                scroll.verticalScroller.valueChanged += _ => BlendNext(model);
+                scroll.contentContainer.RegisterCallback<GeometryChangedEvent>(_ => BlendNext(model));
+            }
             if (renamedTo != null) RenameMajor(renamedTo); // a scenario's long name survives a rebuild
             if (devSheetOn != null) // GG-T2824: a scenario's preview sheet, once the road is laid out
             {

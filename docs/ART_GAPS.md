@@ -203,6 +203,26 @@ anthropomorphic`) so niji keeps them animals. Each class pins `"Portrait": "mann
 | `adder` | Adder | `Portraits/adder-00.png` | `Adder, a coiled moorland adder, zigzag back pattern, head raised, tongue flicking, full body creature concept art, natural animal anatomy, not anthropomorphic, three-quarter view, painterly anime style, loose ink linework, soft flat shading, muted palette, isolated on plain off-white background, no text, no frame --ar 1:1 --niji 5` |
 | `buffalo` | Buffalo | `Portraits/buffalo-00.png` | `Buffalo, a huge shaggy buffalo, wide horns, lowered head, dust kicked up, full body creature concept art, natural animal anatomy, not anthropomorphic, three-quarter view, painterly anime style, loose ink linework, soft flat shading, muted palette, isolated on plain off-white background, no text, no frame --ar 1:1 --niji 5` |
 
+## 1b. Road plates for every region (GG-T2613)
+
+The road behind the Journey list and the moving camp (BIBLE 25.9.1, `sky.json` `Road.Themes`): three plates per
+region, far to near, each **4096x2048**, its left and right edges matching so it tiles sideways; the far plate is opaque
+(sky and horizon), the mid and near plates have alpha. Until a region's files land it shows code-painted stand-in
+hills in its own tint (`PlaceholderColors`, marked with a pink striped band); drop the files into `Resources/Roads/`
+and set the theme's `Placeholder` to `false`. The last two stages of each region fade into the next region's plates
+on the Journey list (docs/REGIONS.md rule 2), so each region's near plate should end in land that suits the next.
+The Tithe Moors (`greenvalley`) has its plates already.
+
+| Region | Theme | Files to supply | Prompt (landscape, no people, wide tiling panorama) |
+|---|---|---|---|
+| The Reddenwood | `bloom` | `Roads/reddenwood-far-00`, `-mid-00`, `-near-00` | `old red-leaved forest over broken white Road Builder pillars and milestones, red blossom and moss, charcoal smoke between the trunks; near plate pines and stone stairs at its far end, painterly, layered parallax, {…}` |
+| The Lantern Road | `lanternroad` | `Roads/lantern-road-far-00`, `-mid-00`, `-near-00` | `stone stairs up a night gorge, torii and paper lanterns, high passes under indigo sky; mist and reeds as it descends, painterly, layered parallax, {…}` |
+| The Arkgrave | `swamp` | `Roads/arkgrave-far-00`, `-mid-00`, `-near-00` | `gold-hazed fen with wrecked sky-ship hulls and masts half sunk, reeds and black water; salt flats and red mud at its far edge, painterly, layered parallax, {…}` |
+| The Ember Reach | `desert` | `Roads/ember-reach-far-00`, `-mid-00`, `-near-00` | `red earth and red rivers through canyons of giant curved rock horns, heat shimmer; blackened steaming canyon at its far end, painterly, layered parallax, {…}` |
+| The Ashfells | `morrowsshadow` | `Roads/ashfells-far-00`, `-mid-00`, `-near-00` | `volcanic highland of black glass, lava rivers, falling ash and fumaroles, mine-heads cut into obsidian; snow on the high flanks at its far end, painterly, layered parallax, {…}` |
+| The Hoarfrost | `cave` | `Roads/hoarfrost-far-00`, `-mid-00`, `-near-00` | `colossal blue stone arches over pink-lit snow, herding-clan tents and herds, chains below; the thaw and the first lit towers at its far end, painterly, layered parallax, {…}` |
+| Halcyon | `cityruins` | `Roads/halcyon-far-00`, `-mid-00`, `-near-00` | `tech city under a pink-red sky, towers and cables, neon night markets in the rain below a white spire, painterly, layered parallax, {…}` |
+
 ## 2. Postgame (stages 25-40)
 
 ### 2.1 Regions with no backdrop set

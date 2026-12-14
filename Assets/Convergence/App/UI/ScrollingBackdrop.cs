@@ -126,7 +126,7 @@ namespace Convergence.App
                 // No art yet: the stand-in shows only while travelling, so the camped hub keeps its painted backdrop.
                 if (!def.Placeholder || !onRoad) return null;
                 for (int i = 0; i < def.Plates.Count; i++)
-                    found.Add(new Plate { Tex = Placeholder(road, i, def.Plates.Count), Speed = def.Plates[i].Speed });
+                    found.Add(new Plate { Tex = Placeholder(def.PlaceholderColors ?? road.PlaceholderColors, i, def.Plates.Count), Speed = def.Plates[i].Speed });
             }
             return found;
         }
@@ -338,17 +338,17 @@ namespace Convergence.App
         private const int PlaceW = 512, PlaceH = 256;
         /// <summary>Divides <see cref="PlaceW"/>, so the posts and the stripes meet themselves at the tile's edge.</summary>
         private const int PostEvery = 64, StripeEvery = 32;
-        private static readonly Dictionary<int, Texture2D> placeholders = new Dictionary<int, Texture2D>();
+        private static readonly Dictionary<string, Texture2D> placeholders = new Dictionary<string, Texture2D>();
 
         /// <summary>Plate <paramref name="i"/> of <paramref name="n"/> of the stand-in: the first carries the sky, every
         /// plate a line of rolling hills (lower and darker the nearer it is), the last a row of posts so the motion
         /// reads. A striped band along the top of the sky marks it as a stand-in. Every wave runs a whole number of
         /// times across the tile, so its left and right edges match.</summary>
-        private static Texture2D Placeholder(RoadDef road, int i, int n)
+        private static Texture2D Placeholder(List<string> cols, int i, int n)
         {
-            int key = n * 8 + i;
+            // GG-T2613: each region paints its own tint, so the cache keys on the colours as well as the plate.
+            string key = n + "/" + i + "/" + (cols == null ? "" : string.Join(",", cols));
             if (placeholders.TryGetValue(key, out var tex) && tex != null) return tex;
-            var cols = road.PlaceholderColors;
             Color skyTop = Pick(cols, 0), skyLow = Pick(cols, 1), mark = Pick(cols, 5);
             int depth = n <= 1 ? 2 : i * 2 / (n - 1); // 0 far, 1 mid, 2 near
             Color hill = Pick(cols, 2 + depth);
