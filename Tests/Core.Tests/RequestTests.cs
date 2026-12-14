@@ -130,6 +130,28 @@ namespace Convergence.Tests
             Assert.That(Problems(db, r), Has.Some.Contains($"'{r.Item}' already drops at '{r.Entry}', not later than entry '{r.Entry}'"));
         }
 
+        [Test]
+        public void The_real_request_heroes_are_met_early_and_want_something_from_five_entries_on()
+        {
+            // GG-T2623: one in the Tithe Moors, one in the Reddenwood (docs/REGIONS.md order).
+            var db = Fresh();
+            Assert.That(ContentLoader.Validate(db).Where(x => x.StartsWith("request ")), Is.Empty);
+            var expect = new Dictionary<string, string> { ["req_druidbrawler"] = "greenvalley", ["req_swordmaster"] = "bloom" };
+            Assert.That(db.Requests.Select(r => r.Id), Is.EquivalentTo(expect.Keys));
+            foreach (var r in db.Requests)
+            {
+                var region = db.Campaign.Themes.Single(t => t.Id == expect[r.Id]).Stages;
+                int at = region.IndexOf(r.Entry), from = region.IndexOf(r.Source);
+                Assert.That(at, Is.InRange(0, 2), $"{r.Id}: met early in the region's list");
+                Assert.That(from - at, Is.GreaterThanOrEqualTo(5), $"{r.Id}: its item drops only 5+ entries further on");
+                Assert.That(db.Stages[r.Entry].Waves.All(w => (w.Guests == null || w.Guests.Count == 0) && (w.Recruitables == null || w.Recruitables.Count == 0)),
+                    $"{r.Id}: no guest or recruitable at the entry to keep the hero away (Wanderers.Spec)");
+                Assert.That(db.DialogueOrder.Any(d => d.Trigger.Kind == DialogueTriggerKind.StageCleared && d.Trigger.Id == r.Entry
+                    && d.Speakers.Any(sp => sp.Class == r.Hero)), $"{r.Id}: the hero asks after the entry's battle");
+                Assert.That(db.DialogueOrder.Any(d => d.Trigger.Kind == DialogueTriggerKind.Joined && d.Trigger.Id == r.Hero), $"{r.Id}: and thanks you at camp");
+            }
+        }
+
         // ── state machine ──
 
         [Test]
@@ -137,6 +159,7 @@ namespace Convergence.Tests
         {
             var db = Fresh();
             var r = Valid(db);
+            db.Requests.Clear(); // GG-T2623: the real requests stay out of the way
             db.Requests.Add(r);
             var s = new SaveData();
             Assert.That(s.Hero(r.Hero), Is.Null);
@@ -175,6 +198,7 @@ namespace Convergence.Tests
         {
             var db = Fresh();
             var r = Valid(db);
+            db.Requests.Clear(); // GG-T2623: the real requests stay out of the way
             db.Requests.Add(r);
             var s = new SaveData();
             s.Roster.Add(new HeroSave { ClassId = r.Hero });

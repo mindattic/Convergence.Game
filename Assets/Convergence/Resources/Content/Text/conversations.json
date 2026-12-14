@@ -10115,6 +10115,230 @@
         ]
       }
     },
+    "dialogue:request_druidbrawler_ask": {
+      "key": "dialogue:request_druidbrawler_ask",
+      "id": "conversation-request-druidbrawler-ask",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d6f016a1017ed16dca17bfda5d77f9ab5838fa7e986cc1e066de9b72cd00f1f2",
+      "about": [
+        "class-druidbrawler",
+        "place-greenvalley-02"
+      ],
+      "speakers": [
+        "class-druidbrawler"
+      ],
+      "payload": {
+        "title": "A split staff",
+        "start": "hail",
+        "nodes": [
+          {
+            "id": "hail",
+            "speaker": "class-druidbrawler",
+            "line": "You fight like people going somewhere. East, by the look of that wagon.",
+            "next": "staff"
+          },
+          {
+            "id": "staff",
+            "speaker": "class-druidbrawler",
+            "line": "My grove gave me an oath-staff, and the cold split it. Only heartwood mends it: wood from a tree that walks.",
+            "choices": [
+              {
+                "text": "Where do walking trees grow?",
+                "next": "where"
+              },
+              {
+                "text": "Why not cut it yourself?",
+                "next": "why"
+              }
+            ]
+          },
+          {
+            "id": "where",
+            "speaker": "class-druidbrawler",
+            "line": "Further along the moors, where the copses creep down from the Reddenwood. They walk at dusk, and they don't like being followed.",
+            "next": "deal"
+          },
+          {
+            "id": "why",
+            "speaker": "class-druidbrawler",
+            "line": "A grove-sworn never strikes a tree first. It's the one rule I keep. You don't have that rule.",
+            "next": "deal"
+          },
+          {
+            "id": "deal",
+            "speaker": "class-druidbrawler",
+            "line": "Bring me one piece of heartwood. Find me here again and fight beside me. If we trust each other by the end, I'm yours."
+          }
+        ]
+      }
+    },
+    "dialogue:request_druidbrawler_joined": {
+      "key": "dialogue:request_druidbrawler_joined",
+      "id": "conversation-request-druidbrawler-joined",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c47937d2428e1348220f4748672cfd60f594cdab53e8d22e61c1e85fc8d7f3e9",
+      "about": [],
+      "speakers": [
+        "$hero"
+      ],
+      "payload": {
+        "title": "Mended",
+        "start": "wood",
+        "nodes": [
+          {
+            "id": "wood",
+            "speaker": "$hero",
+            "line": "Heartwood. Still warm, if wood can be warm. Thank you, Commander.",
+            "choices": [
+              {
+                "text": "What will you do with it?",
+                "next": "bind"
+              },
+              {
+                "text": "Welcome to the caravan.",
+                "next": "welcome"
+              }
+            ]
+          },
+          {
+            "id": "bind",
+            "speaker": "$hero",
+            "line": "Bind the split and say the grove's words over it. Then it's an oath-staff again, and I'm under oath again. To you, now.",
+            "next": "road"
+          },
+          {
+            "id": "welcome",
+            "speaker": "$hero",
+            "line": "A caravan. My grove would laugh. Fine. Roots go where the water goes.",
+            "next": "road"
+          },
+          {
+            "id": "road",
+            "speaker": "$hero",
+            "line": "Point me at whatever comes up the road. I'll hold it still for you."
+          }
+        ]
+      }
+    },
+    "dialogue:request_swordmaster_ask": {
+      "key": "dialogue:request_swordmaster_ask",
+      "id": "conversation-request-swordmaster-ask",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a46dd2993cf942688c3b190f0c829ceef1e5d6d5b40e9cbb6fc520aeb7b5be9a",
+      "about": [
+        "class-swordmaster",
+        "place-bloom-02"
+      ],
+      "speakers": [
+        "class-swordmaster"
+      ],
+      "payload": {
+        "title": "The cracked horn",
+        "start": "stance",
+        "nodes": [
+          {
+            "id": "stance",
+            "speaker": "class-swordmaster",
+            "line": "Your stance is wrong. All of you. No, don't fix it now, you'll fall over.",
+            "next": "school"
+          },
+          {
+            "id": "school",
+            "speaker": "class-swordmaster",
+            "line": "I keep a school on the Lantern Road. Every master hangs an oni's horn over its door. Mine cracked the night the tithe took my pupils.",
+            "next": "rule"
+          },
+          {
+            "id": "rule",
+            "speaker": "class-swordmaster",
+            "line": "A school with a cracked horn stays shut. I need a new one before I go home.",
+            "choices": [
+              {
+                "text": "Where do we find an oni?",
+                "next": "where"
+              },
+              {
+                "text": "Why tell us?",
+                "next": "why"
+              }
+            ]
+          },
+          {
+            "id": "where",
+            "speaker": "class-swordmaster",
+            "line": "They come down from the passes at the forest's eastern edge. Big, red, and laughs while it hits you. You'll know it.",
+            "next": "deal"
+          },
+          {
+            "id": "why",
+            "speaker": "class-swordmaster",
+            "line": "Because you're heading east, and you can still learn. Most people can't.",
+            "next": "deal"
+          },
+          {
+            "id": "deal",
+            "speaker": "class-swordmaster",
+            "line": "Bring me the horn. Meet me here again and fight beside me. If we trust each other by the end, I'll walk the rest of the road with you."
+          }
+        ]
+      }
+    },
+    "dialogue:request_swordmaster_joined": {
+      "key": "dialogue:request_swordmaster_joined",
+      "id": "conversation-request-swordmaster-joined",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:46c6358ef001856247b4656b6d5dc68943011d74874f85e1d80a6dc1df1e8296",
+      "about": [],
+      "speakers": [
+        "$hero"
+      ],
+      "payload": {
+        "title": "A horn for the door",
+        "start": "horn",
+        "nodes": [
+          {
+            "id": "horn",
+            "speaker": "$hero",
+            "line": "An oni's horn, and whole. You hit it properly for once.",
+            "choices": [
+              {
+                "text": "Will you open the school again?",
+                "next": "open"
+              },
+              {
+                "text": "You're welcome.",
+                "next": "welcome"
+              }
+            ]
+          },
+          {
+            "id": "open",
+            "speaker": "$hero",
+            "line": "When I get my pupils back. Until then the school is wherever I'm standing.",
+            "next": "east"
+          },
+          {
+            "id": "welcome",
+            "speaker": "$hero",
+            "line": "I hadn't said thank you yet. Thank you. There.",
+            "next": "east"
+          },
+          {
+            "id": "east",
+            "speaker": "$hero",
+            "line": "We walk east together. I'll correct you on the way. Feet wider."
+          }
+        ]
+      }
+    },
     "dialogue:still_party_talk": {
       "key": "dialogue:still_party_talk",
       "id": "conversation-still-party-talk",

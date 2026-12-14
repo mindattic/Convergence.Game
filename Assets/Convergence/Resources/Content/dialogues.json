@@ -7567,5 +7567,200 @@
         "Speaker": "vix"
       }
     ]
+  },
+  {
+    "Id": "request_druidbrawler_ask",
+    "Title": "A split staff",
+    "Trigger": {
+      "Kind": "StageCleared",
+      "Id": "greenvalley-02"
+    },
+    "Conditions": [
+      {
+        "Type": "RosterLacks",
+        "Id": "druidbrawler"
+      }
+    ],
+    "Speakers": [
+      {
+        "Id": "druid",
+        "Class": "druidbrawler"
+      }
+    ],
+    "Nodes": [
+      {
+        "Id": "hail",
+        "Speaker": "druid",
+        "Next": "staff"
+      },
+      {
+        "Id": "staff",
+        "Speaker": "druid",
+        "Choices": [
+          {
+            "Next": "where"
+          },
+          {
+            "Next": "why"
+          }
+        ]
+      },
+      {
+        "Id": "where",
+        "Speaker": "druid",
+        "Next": "deal"
+      },
+      {
+        "Id": "why",
+        "Speaker": "druid",
+        "Next": "deal"
+      },
+      {
+        "Id": "deal",
+        "Speaker": "druid"
+      }
+    ]
+  },
+  {
+    "Id": "request_druidbrawler_joined",
+    "Title": "Mended",
+    "Trigger": {
+      "Kind": "Joined",
+      "Id": "druidbrawler"
+    },
+    "Speakers": [
+      {
+        "Id": "hero",
+        "Class": "$hero"
+      }
+    ],
+    "Nodes": [
+      {
+        "Id": "wood",
+        "Speaker": "hero",
+        "Choices": [
+          {
+            "Next": "bind"
+          },
+          {
+            "Next": "welcome"
+          }
+        ]
+      },
+      {
+        "Id": "bind",
+        "Speaker": "hero",
+        "Next": "road"
+      },
+      {
+        "Id": "welcome",
+        "Speaker": "hero",
+        "Next": "road"
+      },
+      {
+        "Id": "road",
+        "Speaker": "hero"
+      }
+    ]
+  },
+  {
+    "Id": "request_swordmaster_ask",
+    "Title": "The cracked horn",
+    "Trigger": {
+      "Kind": "StageCleared",
+      "Id": "bloom-02"
+    },
+    "Conditions": [
+      {
+        "Type": "RosterLacks",
+        "Id": "swordmaster"
+      }
+    ],
+    "Speakers": [
+      {
+        "Id": "master",
+        "Class": "swordmaster"
+      }
+    ],
+    "Nodes": [
+      {
+        "Id": "stance",
+        "Speaker": "master",
+        "Next": "school"
+      },
+      {
+        "Id": "school",
+        "Speaker": "master",
+        "Next": "rule"
+      },
+      {
+        "Id": "rule",
+        "Speaker": "master",
+        "Choices": [
+          {
+            "Next": "where"
+          },
+          {
+            "Next": "why"
+          }
+        ]
+      },
+      {
+        "Id": "where",
+        "Speaker": "master",
+        "Next": "deal"
+      },
+      {
+        "Id": "why",
+        "Speaker": "master",
+        "Next": "deal"
+      },
+      {
+        "Id": "deal",
+        "Speaker": "master"
+      }
+    ]
+  },
+  {
+    "Id": "request_swordmaster_joined",
+    "Title": "A horn for the door",
+    "Trigger": {
+      "Kind": "Joined",
+      "Id": "swordmaster"
+    },
+    "Speakers": [
+      {
+        "Id": "hero",
+        "Class": "$hero"
+      }
+    ],
+    "Nodes": [
+      {
+        "Id": "horn",
+        "Speaker": "hero",
+        "Choices": [
+          {
+            "Next": "open"
+          },
+          {
+            "Next": "welcome"
+          }
+        ]
+      },
+      {
+        "Id": "open",
+        "Speaker": "hero",
+        "Next": "east"
+      },
+      {
+        "Id": "welcome",
+        "Speaker": "hero",
+        "Next": "east"
+      },
+      {
+        "Id": "east",
+        "Speaker": "hero"
+      }
+    ]
   }
 ]

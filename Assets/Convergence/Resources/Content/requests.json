@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "Id": "req_druidbrawler",
+    "Hero": "druidbrawler",
+    "Entry": "greenvalley-02",
+    "Item": "mat_heartwood",
+    "Source": "greenvalley-08"
+  },
+  {
+    "Id": "req_swordmaster",
+    "Hero": "swordmaster",
+    "Entry": "bloom-02",
+    "Item": "mat_oni_horn",
+    "Source": "bloom-09"
+  }
+]

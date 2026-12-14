@@ -6929,7 +6929,7 @@ The caravan is the party's home. Its vendors (Merchant, Blacksmith, Alchemist, E
 
 ### 34.8 Recruits in stages
 1. **Wanderers:** a neutral hero may appear in a stage battle. Doing moves with or beside them fills their **Trust bar**; a full bar convinces them to join. (Re-points §25.11.1 and §25.11.2 from map travel and camp NPCs to stages.)
-2. **Request heroes:** a hero met in a stage asks for an item that comes from a **later stage**. The player returns, meets the hero again, earns their trust and hands the item over, and the hero joins. Further variants fit the same loop.
+2. **Request heroes:** a hero met in a stage asks for an item that comes from a **later stage**. The player returns, meets the hero again, earns their trust and hands the item over, and the hero joins. Further variants fit the same loop. Shipped requests (`requests.json`, GG-T2623): the **Druid Brawler**, met at `greenvalley-02`, wants Heartwood (the walking trees of `greenvalley-08`) to mend a grove oath-staff; the **Sword Master**, met at `bloom-02` on the way home to the Lantern Road, wants an Oni Horn (`bloom-09`) to reopen the school. Each asks in a StageCleared scene at the entry while unowned and thanks you in a Joined scene of their own at camp. An entry stage must field no unowned guest or recruitable, or the hero never appears (`Wanderers.Spec`).
 3. Recruits survive resets (§34.4.5).
 
 ### 34.9 What this removes
