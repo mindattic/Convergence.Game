@@ -33,7 +33,8 @@
     { "Id": "raging", "Core": "#E0442B", "Glow": "#FFB3A1", "Shape": "smoke", "Motion": "rise", "Cue": "battle.cast", "Count": 8, "Size": 30, "Reach": 120, "Time": "Emphasis", "LingerEvery": 1 },
     { "Id": "linked", "Core": "#B36BFF", "Glow": "#E6D2FF", "Shape": "rune", "Motion": "pulse", "Cue": "status.debuff", "Count": 8, "Size": 16, "Reach": 130, "Time": "Standard" },
     { "Id": "floating", "Core": "#9FD3F0", "Glow": "#E0F6FF", "Shape": "mote", "Motion": "drift", "Cue": "battle.whoosh", "Count": 8, "Size": 14, "Reach": 110, "Time": "Standard" },
-    { "Id": "anchored", "Core": "#7A8FA6", "Glow": "#C2CEDB", "Shape": "rune", "Motion": "pulse", "Cue": "battle.cast", "Count": 6, "Size": 14, "Reach": 110, "Time": "Standard", "Ring": true }
+    { "Id": "anchored", "Core": "#7A8FA6", "Glow": "#C2CEDB", "Shape": "rune", "Motion": "pulse", "Cue": "battle.cast", "Count": 6, "Size": 14, "Reach": 110, "Time": "Standard", "Ring": true },
+    { "Id": "prone", "Core": "#8A7F70", "Glow": "#C9BFAF", "Shape": "smoke", "Motion": "fall", "Cue": "battle.slide", "Count": 6, "Size": 34, "Reach": 70, "Time": "Standard" }
   ],
   "Tiers": [
     { "Tier": "Minor", "Count": 0.75, "Size": 0.9, "Shake": 0, "HitStop": 0, "Prefab": null },
