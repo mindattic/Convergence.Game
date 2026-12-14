@@ -25718,13 +25718,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:30e3df100c71cfe6d92c912f91caa66a75f6de5438ff3e70a3ba1fea562c5f0a",
+      "hash": "sha256:7b8f4bb2248c9cef62696351c8c7dca6f47a018223260039b12d0f4513750369",
       "about": [
         "place-bloom"
       ],
       "speakers": [],
       "payload": {
-        "short": "Where the Hierarch's reservoir broke, the stolen mana came down hardest, and the Bloom came up through the old white stone: red blossom over broken pillars, moss in every crack. Nobody has held it since the Cathedral fell, so everything that came to feed on it is still here."
+        "short": "An old red-leaved forest grown over the Road Builders' ruins: white milestones, bridges with no river under them, moss on every pillar. Charcoal burners work its edges, and the Rooted Templars keep its heart."
       }
     },
     "place:bloom-01": {
@@ -25823,13 +25823,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:8306d8f9106eeb2a87929e54330f4caf8c4315a1f06f3a98404dd58ffd4042e9",
+      "hash": "sha256:99a4a2560e7b20ed58ccf208623442b4c13aeedce1bd41010fc6fb09195ff094",
       "about": [
         "place-cave"
       ],
       "speakers": [],
       "payload": {
-        "short": "North of the last hold the world goes white. Across the ice stand the Anchors, stone arches bigger than mountains, humming so deep you feel it in your teeth, and the Watch still guards every one."
+        "short": "Tundra under the Anchors, Halcyon's blue stone arches, humming so deep you feel it in your teeth. The herding clans winter here with their herds, and the Choir keeps its tithe vault at the Still."
       }
     },
     "place:cave-01": {
@@ -25913,13 +25913,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:680984d4ac65313867eb2b4081b586008dbf28df12b8fa5b5e3f246688892483",
+      "hash": "sha256:69fdaed2d013463b3f07618034f9b1666ae743149039b956c8eb65ea1c7aba41",
       "about": [
         "place-cityruins"
       ],
       "speakers": [],
       "payload": {
-        "short": "Out of the Still's back gate and up into Halcyon: dead towers under a pink sky, ghosts in the windows, and above them all the Hierarch's spire, drinking the beams that run north to the Anchors."
+        "short": "The old empire's city, lived in still: neon night markets in the Underspire, guild-gangs on every stair, and at the top of the white spire the Choir's Cathedral."
       }
     },
     "place:cityruins-01": {
@@ -26183,13 +26183,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:bfa7893b6cbea6cb2ca3da07fa33e7edcd5751abfffd29fbbe82f630eebf208b",
+      "hash": "sha256:1d624add953758ec4999f84195cc3134a3301332302504e54a10145f731d3f99",
       "about": [
         "place-lanternroad"
       ],
       "speakers": [],
       "payload": {
-        "short": "Out of the moors, the pilgrim road climbs into the gorges, stair after stone stair, lit by lanterns nobody admits to hanging. Here foes come fast and from the side, off the cliffs and out of the bamboo."
+        "short": "Out of the woods the pilgrim road climbs the gorges, stair after stone stair, lit by lanterns nobody admits to hanging. The sword-schools toll every stretch, and Sevenfold Gate keeps the pass."
       }
     },
     "place:lanternroad-01": {
@@ -26348,13 +26348,13 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:370cd654229fbd99f154e31a43b6d89560c299be763dd794bf15c032b4a57435",
+      "hash": "sha256:59043debfd683651d47e81930996baaf82bbda4def7c1ed1edf817b9ccfb18c1",
       "about": [
         "place-swamp"
       ],
       "speakers": [],
       "payload": {
-        "short": "The road west drops into fog, warm and golden, smelling of rot and old varnish. Out of it rise the ribs of ships the size of towns, and the fen keeps everything that dies in it."
+        "short": "Below the pass the river spreads into fog, warm and golden, smelling of rot and old varnish. Out of it rise Halcyon's grounded Arks, ships the size of towns, and the fen keeps everything that dies in it."
       }
     },
     "place:swamp-01": {

@@ -307,16 +307,16 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:35446fe96bceafd24373d08445c413caf90417616d5b1caf1c4c17776da8cd48",
+      "hash": "sha256:0c6c1feab7271d089e6180d9731661a34e25ccad8e1d2d9665bb9669b9fffe44",
       "about": [
         "place-bloom"
       ],
       "speakers": [],
       "payload": {
-        "title": "The Bloom",
+        "title": "The Reddenwood",
         "paragraphs": [
-          "The reservoir broke, and what the Hierarch stole came down: red blossom through the old white stone, moss over Halcyon's dead. The Somnolith is a third larger here than it was over Halcyon, and for the first time, under it, something grows.",
-          "Nobody has held the Bloom since the Cathedral fell, so everything that came to feed on it is still here, in the numbers of a place left alone. Redline cuts the blossom to sell. The Choir's last Templars come to burn it. The moss stands up to fight them both."
+          "The moors give way to birch, then to a forest older than any road but one. Red leaves close over the Road Builders' ruins: white milestones, a bridge with no river under it, pillars wrapped in moss. Charcoal smoke rises from the clearings, and scholars of the Lettered House dig among the roots.",
+          "There are few paths here and no long sight-lines. Tree golems stand where you took them for trees, phantoms drift between the trunks, and the Rooted Templars count every stone in the forest as their order's own. Foes come from above and from behind. Watch the timeline: whoever acts next is the one to fear."
         ]
       }
     },
@@ -326,16 +326,16 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:e53247215a46374bc47e5a2ee154d5b72e07d6a6e5a685334bf31ba9bfb58299",
+      "hash": "sha256:e37225ea221be48fb28e6776a96ed7128972042b12325f5631687f467cce5882",
       "about": [
         "place-cave"
       ],
       "speakers": [],
       "payload": {
-        "title": "The Anchor Wastes",
+        "title": "The Hoarfrost",
         "paragraphs": [
-          "North of the last hold the world turns white, and the Anchors stand across it: arches bigger than mountains, humming so low you feel it in your teeth. They are not holding anything up. They are drawing mana down, and the Somnolith follows the draw.",
-          "It hangs larger every day you walk toward it. The Watch still stands at every arch, long past the time it should have died, and the cold breeds its own. The ice will slide you past where you meant to stop, and the floor will crack, and then it is gone."
+          "The snow starts on the Ashfells' high flanks and does not stop. Ahead stand the Anchors, blue stone arches bigger than mountains, humming so low you feel it in your teeth. The herding clans winter beneath them, and the Choir keeps its tithe vault there, the Still, as white as the snow around it.",
+          "The cold breeds its own, and here the field fights too. Frost beasts leave ice that slows and freezes, cracked floors give way, the Choir's guards bury mines, and the Ember's chain wardens sink anchors that drag everyone in. On this snow the field closes pincers as often as you do. Fire melts the ice."
         ]
       }
     },
@@ -345,7 +345,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:8079b40814a054179b36e29b29a5286601f46ffd0ab34128a74b879f045c6884",
+      "hash": "sha256:4c13decae432825f5431e5692396fc5e95eaccace32b8aa52c525f2d33c5fae5",
       "about": [
         "place-cityruins"
       ],
@@ -353,8 +353,8 @@
       "payload": {
         "title": "Halcyon",
         "paragraphs": [
-          "Out of the Still's back gate the dead towers of Halcyon rise under a pink sky. You knew these streets once. They have been dark for twelve hundred years, and the city's memory went dark with them.",
-          "Mana is thinnest here, so close under the Somnolith that what lives in the towers has almost nothing of its own. Ghosts, the Hollow, and echoes that mock you by doing what you just did. Above it all the Hierarch's spire drinks."
+          "The thaw comes, then rain, then the first lit towers. Halcyon was the old empire's city, and it is lived in still: night markets under the cables of the Underspire, guild-gangs holding every street and every tap, neon over doors older than any kingdom on the road. You knew these streets once, before you slept. Nobody here remembers you.",
+          "At the top of the white spire stands the Choir's Cathedral, and the Hierarch in it. Everything between you and that door belongs to someone: the gangs, the Kiln Guard, the Herd. The streets give way under every step and every blow, so keep moving, and never stand where the cracks are widest."
         ]
       }
     },
@@ -364,16 +364,16 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d7338e702788cdd6d424da0f984b8469755425aa634b6a44f0aef9aadda7a7d4",
+      "hash": "sha256:23ed8fb5bc2e56d21be0bb544fc8359b22ad3d6f2f9245ed008f32a3f20a90f7",
       "about": [
         "place-desert"
       ],
       "speakers": [],
       "payload": {
-        "title": "The Shardfall",
+        "title": "The Ember Reach",
         "paragraphs": [
-          "Past the pass the grass gives out and the ground goes red. The first great pieces of the Somnolith's shell came down here, and the Choir's walkers still dig at them.",
-          "The Somnolith hangs a little larger now, and it did not let go of its shell alone. Things fell with it, and they move under the sand. The Ember drink from the red rivers and leave the ground burning behind them. Here, standing still is how you lose."
+          "The fen drains into salt flats, then red mud, then red stone. Rivers run red through the canyons under great curved horns of rock, and on their banks stands Cinderhall, where the Ember win the Flame-Throne by trial and argue over whether to trade with the west or raid it again.",
+          "The Ember's beasts leave the ground burning behind them, and the canyon horns shed rock on whoever stands below. Here, standing still is how you lose. Step out of the fire, and when tiles light up, something is about to land on them."
         ]
       }
     },
@@ -383,7 +383,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:6bd44a17f3399242e0c13e95203d558063b209b769d2aa4a5056047b771b8d81",
+      "hash": "sha256:20e84c512c40a47d8468efb1f78a0f7fe281987b3402bdf53248db313398b7dc",
       "about": [
         "place-greenvalley"
       ],
@@ -391,8 +391,8 @@
       "payload": {
         "title": "The Tithe Moors",
         "paragraphs": [
-          "Saltmoss is behind you, and the Choir's white caravan rattles under your crew. Ahead the moors roll grey and green, stone wall after stone wall, and every hold you pass has paid the tithe for longer than it has kept records.",
-          "Overhead the Somnolith is only a speck, a little larger than the old folk remember. Out here the danger is still the ordinary kind: things gone hungry under it, and the Captain's men on your trail. Stand in the slime and it holds you. Fire lets you go."
+          "Saltmoss is behind you, and the Choir's white caravan rattles under your crew. Ahead the moors roll grey and green, stone wall after stone wall, barrow after barrow, and every hold you pass has paid the tithe for longer than it has kept records. Past Tithe the Free Holds' hill-forts watch the road, and their lords are quarrelling over who will sit the High Seat.",
+          "This is the west, home ground, and it is still not safe. Wolves and slimes nose around the old stones, rival salvagers work the Ladders, and the Captain's men ride the tithe road behind you. Low in the east the Somnolith is a speck over the hills, as it has always been. Stand in slime and it holds you; fire lets you go. When the Holds wall off the field, wear the wall down."
         ]
       }
     },
@@ -402,7 +402,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:e4a041f4c53764d4a07584f1c3851ba5556a9d4c0acfec47602d4bb7e993ee61",
+      "hash": "sha256:8084525cfe601adf49fba95b9c155893c63a2a44319370e8afa463d1a00155ab",
       "about": [
         "place-lanternroad"
       ],
@@ -410,8 +410,8 @@
       "payload": {
         "title": "The Lantern Road",
         "paragraphs": [
-          "The moors fall away and the pilgrim road climbs: stone stairs up the gorges, lanterns hung by hands no one will name, shrines painted with skies older than anyone's grandparents.",
-          "Look up and the Somnolith has hardly moved. What makes the road harder is only the road. The oni hold the passes, and everything else comes fast and from the side, off the cliffs and out of the bamboo. Watch who moves next, or someone will move first."
+          "Out of the red woods the road climbs: stone stairs up the gorges, paper lanterns at every turn, shrines whose painted skies are older than anyone's grandparents. Each sword-school keeps its own stretch of stair and tolls whoever climbs it, and at the top Sevenfold Gate holds the pass.",
+          "Look up and the Somnolith has hardly moved. What makes this road harder is the road, and the people who own it. Oni hold the passes, harpies come off the cliffs, and ronin settle every quarrel with a blade. The stairs are narrow and the foes are big: see who moves next, and move first."
         ]
       }
     },
@@ -421,16 +421,16 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:4c24028c52b76752d3eb6dd46246ca09d4b98e4278b24b45efdff535aaf99c2d",
+      "hash": "sha256:dbad6aed68825d71a843c71749f04f994b707509a322ebbad643c1d3e823a7d8",
       "about": [
         "place-morrowsshadow"
       ],
       "speakers": [],
       "payload": {
-        "title": "Morrow's Shadow",
+        "title": "The Ashfells",
         "paragraphs": [
-          "Past the last road, the Somnolith fills the sky. You can count its crystals. The Moon hangs small and steady beside it, the way it always has, the way it did the night you first saw them both.",
-          "Its pull lifts the ground and thins the light, and anything more than two tiles from your heroes is lost in the dark. Every danger of the road is here at its worst, and none of it will be seen coming. The Anchors still hold. At the end of this road, the choice is yours."
+          "Past the red canyons the ground blackens and begins to smoke: black glass, lava running in channels older than the mines, ash coming down like grey snow. The Halders' kin dig obsidian and sulphur here, deep in debt to the Choir, and the Infernalists the Ember cast out keep their fires in the high delves.",
+          "In the smoke nothing is seen coming. A foe more than two tiles from your heroes, and away from the braziers' light, is only a question mark on the timeline until you close in. Keep your line tight and your heroes near the light."
         ]
       }
     },
@@ -440,7 +440,7 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:58e94b31de35292b71ef7680a6d231045ad2c98c527bbdb0d23c83b5d0f9118b",
+      "hash": "sha256:922553993cdbbda2dc98b0f3060e13a8677750df865c817a8884fc624c3efc7c",
       "about": [
         "place-swamp"
       ],
@@ -448,8 +448,8 @@
       "payload": {
         "title": "The Arkgrave",
         "paragraphs": [
-          "The road west drops into warm fog, and out of it rise the ribs of ships the size of towns. Halcyon built them to outrun the Somnolith's pull. The tide brought them here instead, the night the city fell, and they never sailed again.",
-          "Nothing burns in the fen. It keeps. Lurkers, shamblers and the dead it has held on to wait among the hulls, and no single fight here is the one that ends you. It is the wet, and the next fight, and the one after that."
+          "Down the far side of the pass the air turns warm and gold with fog, and out of it rise the ribs of ships the size of towns. Halcyon built its Arks to fly. They came down here instead, the night the city fell, onto towns older than they were, and now the Fen-dark hold their moots on the tilted decks.",
+          "Nothing burns in the fen. It keeps. Lurkers, shamblers and the dead it has held on to wait among the hulls, and no single fight here is the one that ends you: it is the wet, and the next fight, and the one after. Deeper in, where the Arks went under, the water rises a row at a time. Watch for it on the timeline and keep your heroes dry, because lightning finds the wet."
         ]
       }
     },
