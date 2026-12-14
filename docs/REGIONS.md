@@ -78,7 +78,7 @@ sea; the Grey Isles and the Sunward Kingdoms stay off-map (`08-world.md`).
 - **Enemies:** tree golems, werewolves, flying monkeys, phantoms and the Rooted Templars of a forest order.
 - **Guardian (stage 10):** the Rooted Templar (`templar05`, from `bloom-03`, which becomes the mid-region boss at
   stage 7; stage 10 is the region's strongest Templar battle).
-- **Settlement:** a charcoal-burners' market town (name from Prose).
+- **Settlement:** Blackwick, the charcoal-burners' market town (after stage 5; *wick* is an old word for a village, black for the charcoal).
 - **Transition:** stages 1-2 still have moor clearings and wolves; stages 8-10 climb, pines replace the red trees and
   the first harpies and stone stairs appear.
 
@@ -103,7 +103,7 @@ sea; the Grey Isles and the Sunward Kingdoms stay off-map (`08-world.md`).
 - **Enemies:** frogs, marsh shamblers, lurkers, hags, ghosts, slimes, the fen witches.
 - **Guardians:** the Swamp Mistress (`swampmistress00`, `swamp-03`) mid-region; the Drowner (`bloatdrowner`,
   `swamp-05`) is the stage-10 Guardian.
-- **Settlement:** a Fen-dark moot on a grounded Ark (name from Prose).
+- **Settlement:** Keelmoot, the Fen-dark moot-ground on a grounded Ark's keel (after stage 5).
 - **Transition:** stages 1-2 still have gorge rock and a lantern shrine; stages 8-10 the fen drains into salt flats
   and red mud; the first scorpions.
 
@@ -128,7 +128,7 @@ sea; the Grey Isles and the Sunward Kingdoms stay off-map (`08-world.md`).
   Ember's heretics, live here in exile.
 - **Enemies:** hellspawn, infernalists, reapers, wraith knights, void sentinels, cultists.
 - **Guardian (stage 10):** the Demon Lord (`demonlord`, `morrowsshadow-03`, moved to the region's last slot).
-- **Settlement:** a miners' delve town (name from Prose).
+- **Settlement:** Glassdelve, the miners' delve town cut into the black glass (after stage 5).
 - **Transition:** stages 1-2 still red canyon and scorpions; stages 9-10 snow on the high flanks, steam off ice; the
   first yetis.
 
@@ -142,7 +142,7 @@ sea; the Grey Isles and the Sunward Kingdoms stay off-map (`08-world.md`).
   Choir guards.
 - **Guardians:** the Cyclops of the Thaw (`cyclops02`, `cave-03`) and the Chronomancer (`chronomancer`, `still-03`)
   mid-region; the Chain Warden (`chainwarden`, `cave-05`) is the stage-10 Guardian.
-- **Settlement:** the clans' winter fair camp (name from Prose).
+- **Settlement:** Whitefold, the clans' winter fair camp, where the Hearthnight fair is held (after stage 5).
 - **Transition:** stages 1-2 still have fumaroles and ash on the snow; stages 9-10 the thaw, rain, and the first lit
   towers of Halcyon; the first tech gremlins.
 
