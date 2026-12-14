@@ -28,6 +28,11 @@ Status: **Adopted design**, owner direction 2026-12-09 (GG-T2728; this table is 
 8. **Stage ids are stable** (ids are not names). Every existing stage id is kept and placed in a region below, out of
    numeric order where needed; new stages continue each theme's numbering. Names come from Prose (GG-T2716).
 
+**How a region is walked (GG-T2825).** The stages below are the big stops of the region's travel road: a scrolling list of
+spaces with 3 to 6 small spaces (treasure, gather, grind, side quest, a set-piece battle, ambushes) between one stage or
+settlement and the next. The road adds no stage and no level; it is generated from the region id. Its per-biome place
+icons (`RegionRoad.TerrainsOf`) follow each region's terrain below. Rules: [BIBLE section 34.10](BIBLE.md#3410-the-travel-road).
+
 ## The table
 
 | # | Biome | Region (theme id) | Levels | Folded in | Stage ids, in list order (new ids in *italics*) |
