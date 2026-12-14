@@ -4507,7 +4507,13 @@
       {
         "Enemies": [
           {
-            "Class": "arkgravenaga",
+            "Class": "marshshambler03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "hag03",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -4619,13 +4625,13 @@
             "Y": -1
           },
           {
-            "Class": "lich",
+            "Class": "arkgravenaga",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "tidestrider",
+            "Class": "lich",
             "Level": 1,
             "X": -1,
             "Y": -1

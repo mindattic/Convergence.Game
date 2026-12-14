@@ -48,6 +48,7 @@ namespace Convergence.Tests
             // GG-T2644 (docs/REGIONS.md 4): swamp-05 is the Guardian battle, the Drowner, with the Ark's last captain beside it.
             var finale = db.Stages["swamp-05"].Waves.Last().Enemies.Select(e => e.Class).ToList();
             Assert.That(finale, Does.Contain("bloatdrowner").And.Contain("lich"));
+            Assert.That(finale, Does.Contain("arkgravenaga"), "GG-T2985: every region's last battle keeps its shaped boss, here the Naga's coils");
         }
     }
 }
