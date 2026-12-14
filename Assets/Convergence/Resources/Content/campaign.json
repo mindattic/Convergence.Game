@@ -232,6 +232,7 @@
         { "Kind": "Stage", "Id": "morrowsshadow-04" },
         { "Kind": "Stage", "Id": "morrowsshadow-05" },
         { "Kind": "Stage", "Id": "morrowsshadow-06" },
+        { "Kind": "Settlement", "Id": "glassdelve" },
         { "Kind": "Stage", "Id": "morrowsshadow-07" },
         { "Kind": "Stage", "Id": "morrowsshadow-08" },
         { "Kind": "Stage", "Id": "morrowsshadow-09" },

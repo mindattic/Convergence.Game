@@ -32,10 +32,12 @@ namespace Convergence.Tests
         private static bool PortraitOnDisk(string id) =>
             File.Exists(Path.Combine(RepoRoot, "Assets", "Convergence", "Resources", "Portraits", id + ".png"));
 
-        /// <summary>Void Sentinels, the Ember and the moon-changed Wild.</summary>
+        /// <summary>GG-T2655 (docs/REGIONS.md 6): hellspawn, infernalists, reapers, wraith knights, void sentinels and cultists
+        /// under the ash, the Ember Reach's beasts on its first stages, the Hoarfrost's yetis and ice maulers on its last.</summary>
         private static bool ShadowFoe(string cls) =>
-            cls == "voidsentinel" || cls == "demonlord" || cls.StartsWith("infernalist") || cls.StartsWith("hellspawn")
-            || cls.StartsWith("wolf") || cls.StartsWith("werewolf") || cls == "yeti" || cls == "vulture" || cls == "flyingmonkey"
+            cls == "voidsentinel" || cls == "demonlord" || cls == "ashfelltyrant" || cls.StartsWith("infernalist") || cls.StartsWith("hellspawn")
+            || cls.StartsWith("cultist") || cls.StartsWith("wraithknight") || cls == "reaper"
+            || cls == "scorpion" || cls == "sandmaw" || cls.StartsWith("skelepede") || cls == "yeti" || cls == "icemauler"
             || DarkMonsters.Contains(cls) || cls == "duskmimic"; // GG-T365, GG-T379
 
         private static readonly string[] DarkMonsters = { "lampsnuffer", "duskstalker", "gloommender" };
@@ -112,7 +114,7 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void Its_stages_are_void_sentinels_the_ember_and_the_moon_changed_ending_on_the_demon_lord()
+        public void Its_stages_are_its_own_ash_foes_ending_on_the_demon_lord_and_the_tyrant()
         {
             var db = Real;
             foreach (var id in Stages)
@@ -130,10 +132,10 @@ namespace Convergence.Tests
             var classes = Stages.SelectMany(id => db.Stages[id].Waves).SelectMany(w => w.Enemies).Select(e => e.Class).ToList();
             Assert.That(classes, Does.Contain("voidsentinel"));
             Assert.That(classes.Any(c => c.StartsWith("infernalist")) && classes.Any(c => c.StartsWith("hellspawn")), "the Ember");
-            Assert.That(classes.Any(c => c.StartsWith("wolf") || c == "yeti" || c == "werewolf00"), "the moon-changed Wild");
+            Assert.That(classes.Any(c => c == "yeti" || c == "icemauler"), "the Hoarfrost showing at the Guardian's gate");
 
             var finale = db.Stages["morrowsshadow-03"].Waves.Last().Enemies.Select(e => e.Class).ToList();
-            Assert.That(finale, Is.EqualTo(new[] { "demonlord", "voidsentinel", "infernalist03" }), "the Demon Lord, a Sentinel and a Bloodbinder");
+            Assert.That(finale, Is.EquivalentTo(new[] { "ashfelltyrant", "demonlord", "voidsentinel" }), "the Guardian: the Demon Lord with the Ashfell Tyrant");
 
             var talk = db.DialogueOrder.Single(d => d.Id == "morrowsshadow_party_talk");
             Assert.That((talk.Trigger.Kind, talk.Trigger.Id), Is.EqualTo((DialogueTriggerKind.ThemeStart, "morrowsshadow")));

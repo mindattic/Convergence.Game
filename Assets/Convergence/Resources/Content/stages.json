@@ -4739,13 +4739,13 @@
       {
         "Enemies": [
           {
-            "Class": "hellspawn01",
+            "Class": "lampsnuffer",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "duskstalker",
+            "Class": "hellspawn01",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -4755,13 +4755,57 @@
       {
         "Enemies": [
           {
-            "Class": "voidsentinel",
+            "Class": "duskstalker",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "wolf00",
+            "Class": "scorpion",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "cultist01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "hellspawn02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "sandmaw",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "gloommender",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "duskmimic",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "skelepede01",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -4777,39 +4821,13 @@
             "Y": -1
           },
           {
-            "Class": "lampsnuffer",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "werewolf00",
+            "Class": "scorpion",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "gloommender",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "infernalist04",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "duskmimic",
+            "Class": "scorpion",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -4840,53 +4858,27 @@
       {
         "Enemies": [
           {
-            "Class": "wolf01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
             "Class": "duskstalker",
             "Level": 1,
             "X": -1,
             "Y": -1
+          },
+          {
+            "Class": "sandmaw",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
           }
         ]
       },
       {
         "Enemies": [
           {
-            "Class": "infernalist03",
+            "Class": "cultist01",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
-          {
-            "Class": "hellspawn04",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "voidsentinel",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "lampsnuffer",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
           {
             "Class": "hellspawn01",
             "Level": 1,
@@ -4894,7 +4886,7 @@
             "Y": -1
           },
           {
-            "Class": "gloommender",
+            "Class": "hellspawn02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -4904,13 +4896,69 @@
       {
         "Enemies": [
           {
-            "Class": "infernalist02",
+            "Class": "lampsnuffer",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "infernalist01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "hellspawn02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "cultist01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "scorpion",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "skelepede01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "gloommender",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
             "Class": "duskmimic",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "hellspawn01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "cultist01",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -4945,13 +4993,19 @@
       {
         "Enemies": [
           {
-            "Class": "yeti",
+            "Class": "duskstalker",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "duskstalker",
+            "Class": "cultist03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "hellspawn03",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -4960,6 +5014,12 @@
       },
       {
         "Enemies": [
+          {
+            "Class": "infernalist04",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
           {
             "Class": "voidsentinel",
             "Level": 1,
@@ -4967,7 +5027,7 @@
             "Y": -1
           },
           {
-            "Class": "infernalist01",
+            "Class": "wraithknight03",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -4977,29 +5037,53 @@
       {
         "Enemies": [
           {
-            "Class": "hellspawn02",
+            "Class": "lampsnuffer",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
+          {
+            "Class": "wraithknight02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "reaper",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "icemauler",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
           {
             "Class": "gloommender",
             "Level": 1,
             "X": -1,
             "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
+          },
           {
-            "Class": "werewolf00",
+            "Class": "voidsentinel",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "lampsnuffer",
+            "Class": "hellspawn04",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "yeti",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -8949,7 +9033,7 @@
       {
         "Enemies": [
           {
-            "Class": "cultist01",
+            "Class": "cultist02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -8959,25 +9043,9 @@
             "Level": 1,
             "X": -1,
             "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "infernalist02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
           },
           {
-            "Class": "cultist02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "wraithknight01",
+            "Class": "reaper",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -8987,13 +9055,57 @@
       {
         "Enemies": [
           {
-            "Class": "wraithknight01",
+            "Class": "cultist03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "infernalist03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "infernalist04",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "duskstalker",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
             "Class": "hellspawn03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "infernalist01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "gloommender",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "hellspawn04",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -9009,47 +9121,19 @@
       {
         "Enemies": [
           {
-            "Class": "infernalist03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "cultist03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "hellspawn01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "infernalist01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "hellspawn01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "infernalist01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
             "Class": "cultist01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "hellspawn01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "infernalist02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -9082,7 +9166,35 @@
             "Y": -1
           },
           {
-            "Class": "wraithknight01",
+            "Class": "hellspawn02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "infernalist03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "duskmimic",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "infernalist04",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "reaper",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -9098,35 +9210,13 @@
             "Y": -1
           },
           {
-            "Class": "infernalist03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "cultist03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "cultist03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "hellspawn01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
             "Class": "hellspawn04",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "infernalist02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -9142,19 +9232,13 @@
             "Y": -1
           },
           {
-            "Class": "cultist01",
+            "Class": "lampsnuffer",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "hellspawn02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "infernalist02",
+            "Class": "wraithknight01",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -9164,25 +9248,25 @@
       {
         "Enemies": [
           {
-            "Class": "hellspawn02",
+            "Class": "duskstalker",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "infernalist02",
+            "Class": "gloommender",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "cultist02",
+            "Class": "hellspawn01",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "voidsentinel",
+            "Class": "wraithknight02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -9203,101 +9287,7 @@
       {
         "Enemies": [
           {
-            "Class": "infernalist03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "cultist03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "hellspawn01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "infernalist01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "cultist01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "cultist01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "hellspawn02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "infernalist04",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "infernalist02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
             "Class": "cultist02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "wraithknight01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "hellspawn03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "wraithknight01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "hellspawn03",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -9310,6 +9300,100 @@
           },
           {
             "Class": "reaper",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "cultist03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "duskstalker",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "infernalist01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "duskmimic",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "hellspawn02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "voidsentinel",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "hellspawn03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "hellspawn04",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "wraithknight01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "gloommender",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "infernalist04",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "lampsnuffer",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "wraithknight02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -9330,305 +9414,13 @@
       {
         "Enemies": [
           {
-            "Class": "infernalist01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "cultist01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "hellspawn02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "infernalist02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "cultist02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "cultist02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "wraithknight01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "wraithknight03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "hellspawn03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "infernalist03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
             "Class": "cultist03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "hellspawn01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "cultist03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "hellspawn01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "infernalist01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "wraithknight02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      }
-    ],
-    "LevelOverride": 28
-  },
-  {
-    "Id": "morrowsshadow-08",
-    "Name": "The Ashfells VII",
-    "Theme": "morrowsshadow",
-    "Background": null,
-    "Music": "Battle",
-    "IsTest": false,
-    "Waves": [
-      {
-        "Enemies": [
-          {
-            "Class": "infernalist02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "cultist02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "wraithknight01",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
             "Class": "hellspawn03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "infernalist03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "infernalist03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "cultist03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "voidsentinel",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "hellspawn01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "infernalist01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "cultist01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "hellspawn02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "cultist01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "hellspawn02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "wraithknight02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "hellspawn04",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      }
-    ],
-    "LevelOverride": 29
-  },
-  {
-    "Id": "morrowsshadow-09",
-    "Name": "The Ashfells VIII",
-    "Theme": "morrowsshadow",
-    "Background": null,
-    "Music": "Battle",
-    "IsTest": false,
-    "Waves": [
-      {
-        "Enemies": [
-          {
-            "Class": "hellspawn03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "infernalist03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "cultist03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "hellspawn01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "infernalist01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "infernalist01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "cultist01",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -9650,13 +9442,29 @@
             "Y": -1
           },
           {
-            "Class": "infernalist02",
+            "Class": "hellspawn04",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "cultist02",
+            "Class": "wraithknight03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "gloommender",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "hellspawn01",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -9678,7 +9486,90 @@
             "Y": -1
           },
           {
-            "Class": "wraithknight01",
+            "Class": "duskmimic",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "infernalist01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "wraithknight02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "cultist01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "infernalist02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "infernalist04",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "voidsentinel",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      }
+    ],
+    "LevelOverride": 28
+  },
+  {
+    "Id": "morrowsshadow-08",
+    "Name": "The Ashfells VII",
+    "Theme": "morrowsshadow",
+    "Background": null,
+    "Music": "Battle",
+    "IsTest": false,
+    "Waves": [
+      {
+        "Enemies": [
+          {
+            "Class": "cultist02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "cultist03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "hellspawn03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "cultist01",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -9690,7 +9581,224 @@
             "Y": -1
           },
           {
+            "Class": "reaper",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "duskmimic",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
             "Class": "infernalist04",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "voidsentinel",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "duskstalker",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "infernalist03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "wraithknight02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "wraithknight03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "hellspawn01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "infernalist02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "lampsnuffer",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "wraithknight01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      }
+    ],
+    "LevelOverride": 29
+  },
+  {
+    "Id": "morrowsshadow-09",
+    "Name": "The Ashfells VIII",
+    "Theme": "morrowsshadow",
+    "Background": null,
+    "Music": "Battle",
+    "IsTest": false,
+    "Waves": [
+      {
+        "Enemies": [
+          {
+            "Class": "cultist03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "infernalist03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "wraithknight03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "cultist01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "cultist02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "wraithknight01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "hellspawn01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "hellspawn02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "hellspawn03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "wraithknight02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "duskmimic",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "infernalist01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "infernalist04",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "lampsnuffer",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "duskstalker",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "hellspawn04",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "reaper",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "voidsentinel",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -9711,51 +9819,13 @@
       {
         "Enemies": [
           {
-            "Class": "hellspawn01",
+            "Class": "cultist03",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
-          {
-            "Class": "infernalist01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
           {
             "Class": "icemauler",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "hellspawn02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "infernalist02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "infernalist02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "cultist02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -9771,41 +9841,13 @@
       {
         "Enemies": [
           {
-            "Class": "icemauler",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
             "Class": "hellspawn03",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "infernalist03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "cultist03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "infernalist03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "cultist03",
+            "Class": "hellspawn04",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -9815,9 +9857,81 @@
             "Level": 1,
             "X": -1,
             "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "reaper",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "voidsentinel",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "voidsentinel",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "wraithknight03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
           },
           {
             "Class": "wraithknight03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "yeti",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "yeti",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "hellspawn04",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "hellspawn04",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "wraithknight02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "wraithknight02",
             "Level": 1,
             "X": -1,
             "Y": -1
