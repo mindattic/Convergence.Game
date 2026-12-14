@@ -16,7 +16,7 @@ namespace Convergence.Tests
         public void Its_stages_are_the_free_holds_militia_redline_and_the_hollow()
         {
             var db = Real;
-            var levels = new[] { 28, 29 }; // GG-T357 (was 15)
+            var levels = new[] { 2, 3 }; // GG-T2641: the Tithe Moors band, levels 1-5 (docs/REGIONS.md rule 7)
             var ids = new[] { "greenvalley-04", "greenvalley-05" };
             for (int i = 0; i < ids.Length; i++)
             {
@@ -30,7 +30,7 @@ namespace Convergence.Tests
                 Assert.That(classes.Any(c => c.StartsWith("ganger")), $"{id}: Redline, selling the Reddenwood");
                 Assert.That(st.Waves.SelectMany(w => w.Enemies).All(e => e.RuleBreak == RuleBreak.None), $"{id}: rule-breakers are main finales only");
             }
-            Assert.That(db.Stages["greenvalley-04"].Waves.SelectMany(w => w.Enemies).Count(e => e.Class.StartsWith("undead")), Is.EqualTo(2), // GG-T357: two-foe waves at 28
+            Assert.That(db.Stages["greenvalley-04"].Waves.SelectMany(w => w.Enemies).Count(e => e.Class.StartsWith("undead")), Is.EqualTo(2), // GG-T357, GG-T2641: two undead in the Free Holds stage
                 "a hold whose Hollow never got their aether back");
             Assert.That(db.Stages["greenvalley-05"].Waves.Last().Enemies.Select(e => e.Class), Does.Contain("captain"), "the Captain's people, and the Captain");
 

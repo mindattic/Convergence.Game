@@ -116,6 +116,7 @@
         { "Kind": "Stage", "Id": "bloom-04" },
         { "Kind": "Stage", "Id": "bloom-05" },
         { "Kind": "Stage", "Id": "bloom-06" },
+        { "Kind": "Settlement", "Id": "blackwick" },
         { "Kind": "Stage", "Id": "bloom-07" },
         { "Kind": "Stage", "Id": "bloom-03" },
         { "Kind": "Stage", "Id": "bloom-08" },

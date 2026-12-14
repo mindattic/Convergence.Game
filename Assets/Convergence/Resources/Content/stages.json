@@ -2813,13 +2813,13 @@
       {
         "Enemies": [
           {
-            "Class": "ganger00",
+            "Class": "wolf03",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "ganger03",
+            "Class": "goblinthug00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -2837,13 +2837,19 @@
       {
         "Enemies": [
           {
-            "Class": "treegolem00",
+            "Class": "wolf02",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "treegolem02",
+            "Class": "wolf03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "treegolem00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -2859,7 +2865,7 @@
             "Y": -1
           },
           {
-            "Class": "heavytrooper01",
+            "Class": "wolf02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -2869,13 +2875,19 @@
       {
         "Enemies": [
           {
-            "Class": "ganger01",
+            "Class": "werewolf00",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
             "Class": "treegolem01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "goblinthug00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -2891,7 +2903,13 @@
             "Y": -1
           },
           {
-            "Class": "heavytrooper02",
+            "Class": "treegolem00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "wolf03",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -2926,13 +2944,19 @@
       {
         "Enemies": [
           {
-            "Class": "treegolem03",
+            "Class": "goblinthug00",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "treegolem04",
+            "Class": "phantom",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "wolf02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -2942,13 +2966,19 @@
       {
         "Enemies": [
           {
-            "Class": "ganger04",
+            "Class": "treegolem00",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "ganger05",
+            "Class": "treegolem01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "wolf03",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -2964,7 +2994,13 @@
             "Y": -1
           },
           {
-            "Class": "heavytrooper03",
+            "Class": "phantom",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "goblinthug00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -2984,6 +3020,12 @@
             "Level": 1,
             "X": -1,
             "Y": -1
+          },
+          {
+            "Class": "treegolem02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
           }
         ]
       },
@@ -2996,7 +3038,13 @@
             "Y": -1
           },
           {
-            "Class": "heavytrooper04",
+            "Class": "werewolf00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "phantom",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -3031,13 +3079,41 @@
       {
         "Enemies": [
           {
-            "Class": "ganger06",
+            "Class": "werewolf00",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "ganger02",
+            "Class": "flyingmonkey",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "phantom",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "treegolem01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "treegolem03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "templar00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -3053,7 +3129,13 @@
             "Y": -1
           },
           {
-            "Class": "treegolem01",
+            "Class": "templar03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "werewolf00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -3063,29 +3145,19 @@
       {
         "Enemies": [
           {
-            "Class": "templar04",
+            "Class": "templar01",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "heavytrooper01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "ganger03",
+            "Class": "templar02",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "treegolem03",
+            "Class": "phantom",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -3101,13 +3173,13 @@
             "Y": -1
           },
           {
-            "Class": "heavytrooper02",
+            "Class": "templar04",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "heavytrooper03",
+            "Class": "treegolem06",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -6200,29 +6272,13 @@
       {
         "Enemies": [
           {
-            "Class": "templar00",
+            "Class": "phantom",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "treegolem01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "templar01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "templar01",
+            "Class": "treegolem00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -6234,7 +6290,7 @@
             "Y": -1
           },
           {
-            "Class": "templar04",
+            "Class": "werewolf00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -6272,13 +6328,29 @@
       {
         "Enemies": [
           {
-            "Class": "phantom",
+            "Class": "templar00",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "treegolem00",
+            "Class": "treegolem01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "templar01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "templar01",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -6290,7 +6362,7 @@
             "Y": -1
           },
           {
-            "Class": "werewolf00",
+            "Class": "templar04",
             "Level": 1,
             "X": -1,
             "Y": -1

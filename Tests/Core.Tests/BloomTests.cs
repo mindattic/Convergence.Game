@@ -28,10 +28,11 @@ namespace Convergence.Tests
         private static bool PortraitOnDisk(string id) =>
             File.Exists(Path.Combine(RepoRoot, "Assets", "Convergence", "Resources", "Portraits", id + ".png"));
 
-        /// <summary>Redline harvesters, Pale Concord holdouts (the Red Seal, the Bulwark), moss golems and moon-changed Wild.</summary>
+        /// <summary>GG-T2649 (docs/REGIONS.md 2): tree golems, werewolves, flying monkeys, phantoms and the Rooted Templars,
+        /// with the moors' wolves and goblins still about in its first stages.</summary>
         private static bool BloomFoe(string cls) =>
-            cls.StartsWith("ganger") || cls.StartsWith("templar") || cls.StartsWith("heavytrooper") || cls.StartsWith("treegolem")
-            || cls.StartsWith("wolf") || cls.StartsWith("werewolf");
+            cls.StartsWith("templar") || cls.StartsWith("treegolem") || cls.StartsWith("werewolf") || cls.StartsWith("phantom")
+            || cls.StartsWith("flyingmonkey") || cls.StartsWith("wolf") || cls.StartsWith("goblinthug");
 
         [Test]
         public void The_reddenwood_is_the_second_region_ten_stages_long_and_validates()
@@ -61,7 +62,7 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void Its_stages_are_harvesters_burners_and_growths_ending_on_the_red_seals_last_warden()
+        public void Its_first_stages_are_its_own_foes_and_bloom_03_ends_on_the_rooted_templar()
         {
             var db = Real;
             foreach (var id in Stages)
@@ -77,12 +78,12 @@ namespace Convergence.Tests
                 }
             }
             var classes = Stages.SelectMany(id => db.Stages[id].Waves).SelectMany(w => w.Enemies).Select(e => e.Class).ToList();
-            foreach (var family in new[] { "ganger", "templar", "heavytrooper", "treegolem" })
+            foreach (var family in new[] { "templar", "treegolem", "werewolf", "phantom" })
                 Assert.That(classes.Any(c => c.StartsWith(family)), $"the {family} family fights here");
 
             var finale = db.Stages["bloom-03"].Waves.Last().Enemies.Select(e => e.Class).ToList();
-            Assert.That(finale[0], Is.EqualTo("templar05"), "the boss: the Red Seal's last warden, come to burn the Reddenwood");
-            Assert.That(finale.Skip(1).All(c => c.StartsWith("heavytrooper")), "with the Bulwark beside him");
+            Assert.That(finale[0], Is.EqualTo("templar05"), "the mid-region boss: the Rooted Templar");
+            Assert.That(finale.Skip(1).All(BloomFoe), "with his order and the forest beside him");
 
             var talk = db.DialogueOrder.Single(d => d.Id == "bloom_party_talk");
             Assert.That((talk.Trigger.Kind, talk.Trigger.Id), Is.EqualTo((DialogueTriggerKind.ThemeStart, "bloom")));
