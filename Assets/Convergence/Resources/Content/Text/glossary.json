@@ -2204,25 +2204,6 @@
         "definition": "Waiting for the right moment rather than rushing in."
       }
     },
-    "glossary:physical": {
-      "key": "glossary:physical",
-      "id": "glossary-physical",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:9d3eca8875b0fa43a4f974ead16cddc540c92bab94dadd9702aa380dc7b724b6",
-      "about": [
-        "concept-physical"
-      ],
-      "speakers": [],
-      "payload": {
-        "term": "Physical",
-        "definition": "Weapon damage: blades, fists, claws and arrows, as opposed to fire, ice and other magic.",
-        "aliases": [
-          "Physical damage"
-        ]
-      }
-    },
     "glossary:piercing_shot": {
       "key": "glossary:piercing_shot",
       "id": "glossary-piercing-shot",
@@ -3367,11 +3348,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:03f27c6a1489af3e53c747baec584f73d2ecbc809bdfd28aa6a20c5f399b9533",
+      "hash": "sha256:4c770cec85b3124d2715170c7b6b0c969dc5b37eb865792760f02999fffe7df9",
       "about": [],
       "speakers": [],
       "payload": {
-        "term": "New to talk about",
+        "term": "New from the keeper",
         "definition": "The keeper has something you haven't heard yet. Choose Talk to hear it; the badge clears once you have heard it."
       }
     },
