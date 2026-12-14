@@ -1999,6 +1999,12 @@
         "Max": 1
       },
       {
+        "Item": "mat_essence_holy",
+        "Chance": 0.15,
+        "Min": 1,
+        "Max": 1
+      },
+      {
         "Item": "eq_sanguine_head",
         "Chance": 0.04,
         "Min": 1,

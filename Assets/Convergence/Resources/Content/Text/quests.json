@@ -327,17 +327,17 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:7e9f7cad04b6beacc66a9855e32aed35d21181e9a84f0f3a5a63c8703c034413",
+      "hash": "sha256:402e8398d7eb255b25eca8788b13d2eefb70ef37fcf6dc36646c4d232921ac3e",
       "about": [
         "character-alchemist",
-        "place-still"
+        "place-cave"
       ],
       "speakers": [],
       "payload": {
         "title": "Holy Mana for the Still",
-        "brief": "Some of the tithe in the Still's tanks has turned holy. The alchemist needs three vials of holy mana to brew something that brings people back.",
+        "brief": "Some of the tithe in the Still's tanks has turned holy. The alchemist needs two vials of holy mana to brew something that brings people back.",
         "giver": "character-alchemist",
-        "complete": "Three vials. Handle them gently; they remember who they were."
+        "complete": "Two vials. Handle them gently; they remember who they were."
       }
     },
     "quest:q_hymn_stops": {
