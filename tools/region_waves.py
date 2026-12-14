@@ -91,7 +91,9 @@ class Db:
         out = []
         for w in st.get("Waves") or []:
             foes = self.wave_foes(w)
-            out.append((foes, sum(power(self.classes.get(c), lv) for c in foes)))
+            # A spawn's Level lifts that foe above the stage's (the game fields max(spawn, stage level), BattleRunner.Setup).
+            levels = [max(lv, e.get("Level") or 1) for e in w["Enemies"] if e.get("Class")] if w.get("Enemies") is not None else [lv] * len(foes)
+            out.append((foes, sum(power(self.classes.get(c), l) for c, l in zip(foes, levels))))
         return out
 
 

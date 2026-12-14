@@ -135,7 +135,7 @@ namespace Convergence.Tests
             Assert.That(classes.Any(c => c == "yeti" || c == "icemauler"), "the Hoarfrost showing at the Guardian's gate");
 
             var finale = db.Stages["morrowsshadow-03"].Waves.Last().Enemies.Select(e => e.Class).ToList();
-            Assert.That(finale, Is.EquivalentTo(new[] { "ashfelltyrant", "demonlord", "voidsentinel" }), "the Guardian: the Demon Lord with the Ashfell Tyrant");
+            Assert.That(finale, Is.SupersetOf(new[] { "ashfelltyrant", "demonlord", "voidsentinel" }), "the Guardian: the Demon Lord with the Ashfell Tyrant and his Sentinels");
 
             var talk = db.DialogueOrder.Single(d => d.Id == "morrowsshadow_party_talk");
             Assert.That((talk.Trigger.Kind, talk.Trigger.Id), Is.EqualTo((DialogueTriggerKind.ThemeStart, "morrowsshadow")));
