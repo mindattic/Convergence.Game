@@ -1147,28 +1147,6 @@
         ]
       }
     },
-    "bark:surprise/cityruins-03/3": {
-      "key": "bark:surprise/cityruins-03/3",
-      "id": "bark-surprise-cityruins-03-3",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:61c7a0427274b4749d437c944fc93209a5821a71d7796c17be33525d66741aca",
-      "about": [
-        "class-demonlord",
-        "place-cityruins-03"
-      ],
-      "speakers": [
-        "class-demonlord"
-      ],
-      "payload": {
-        "speaker": "class-demonlord",
-        "context": "surprise wave",
-        "lines": [
-          "Your struggle amuses me. Let's end this quickly."
-        ]
-      }
-    },
     "bark:surprise/greenvalley-01/3": {
       "key": "bark:surprise/greenvalley-01/3",
       "id": "bark-surprise-greenvalley-01-3",

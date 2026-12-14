@@ -23,7 +23,7 @@ namespace Convergence.Tests
 
         /// <summary>The Choir (cultist01-03) and the Concord: the Bulwark, the Kiln Guard, the Red Seal and its Chromed Hollow.</summary>
         private static bool CathedralFoe(string cls) =>
-            cls == "hierarch" || cls.StartsWith("cultist") || cls.StartsWith("heavytrooper") || cls.StartsWith("ceramicknight") || cls.StartsWith("templar") || cls.StartsWith("cyberzombie");
+            cls == "hierarch" || cls == "cathedralcolossus" || cls.StartsWith("cultist") || cls.StartsWith("heavytrooper") || cls.StartsWith("ceramicknight") || cls.StartsWith("templar") || cls.StartsWith("cyberzombie");
 
         [Test]
         public void The_cathedral_stages_end_halcyon_and_the_campaign_and_validate()
@@ -42,7 +42,7 @@ namespace Convergence.Tests
             {
                 var st = db.Stages[id];
                 Assert.That(st.Theme, Is.EqualTo("cityruins"), id);
-                Assert.That(st.LevelOverride, Is.Null, $"{id} is main campaign");
+                Assert.That(st.LevelOverride, Is.Not.Null, $"{id}: every region stage carries its level (GG-T2640, REGIONS.md rule 7)");
                 Assert.That(st.Waves, Has.Count.EqualTo(5), id);
                 foreach (var e in st.Waves.SelectMany(w => w.Enemies))
                     Assert.That(CathedralFoe(e.Class), $"{id}: {e.Class} is the Choir or the Concord");
@@ -94,7 +94,8 @@ namespace Convergence.Tests
             var boss = finale.Enemies.Single(e => e.RuleBreak != RuleBreak.None);
             Assert.That(boss.Class, Is.EqualTo("hierarch"));
             Assert.That(boss.RuleBreak, Is.EqualTo(RuleBreak.Undying));
-            Assert.That(finale.Enemies.Where(e => e.RuleBreak == RuleBreak.None).Select(e => e.Class).All(c => c.StartsWith("cultist")),
+            // GG-T2985: the Cathedral Colossus, the region's shaped boss, stands with it.
+            Assert.That(finale.Enemies.Where(e => e.RuleBreak == RuleBreak.None && e.Class != "cathedralcolossus").Select(e => e.Class).All(c => c.StartsWith("cultist")),
                 "the Choir sings beside it: silence them and it stays down");
             var intro = db.DialogueOrder.Single(d => d.Id == "boss_intro_cathedral");
             Assert.That((intro.Trigger.Kind, intro.Trigger.Id), Is.EqualTo((DialogueTriggerKind.StageStart, "cathedral-03")));

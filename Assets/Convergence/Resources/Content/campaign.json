@@ -295,6 +295,7 @@
         { "Kind": "Dialogue", "Id": "cityruins2_party_talk" },
         { "Kind": "Stage", "Id": "cityruins-04" },
         { "Kind": "Stage", "Id": "cityruins-05" },
+        { "Kind": "Settlement", "Id": "spiremarket" },
         { "Kind": "Stage", "Id": "cityruins-06" },
         { "Kind": "Stage", "Id": "cityruins-07" },
         { "Kind": "Dialogue", "Id": "cathedral_party_talk" },

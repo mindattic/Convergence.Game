@@ -43,8 +43,8 @@ namespace Convergence.Tests
             foreach (var family in new[] { "ganger", "harpy", "minotaur", "cyberzombie", "cultist" })
                 Assert.That(all.Any(c => c.StartsWith(family)), $"the {family} family fights here");
             Assert.That(all, Does.Not.Contain("vampire").And.Not.Contain("mannequin"), "no playable hero or training dummy fielded as a foe");
-            Assert.That(db.Stages["cityruins-05"].Waves.Last().Enemies.Select(e => e.Class), Is.EquivalentTo(new[] { "minotaur01", "cultist01", "ganger06" }),
-                "everyone who wants the spire: the Herd Boss, the Choir and Redline");
+            Assert.That(db.Stages["cityruins-05"].Waves.Last().Enemies.Select(e => e.Class), Is.SupersetOf(new[] { "minotaur01", "cultist01", "ganger06" }),
+                "everyone who wants the spire: the Herd Boss (with his herd, GG-T2647), the Choir and Redline");
 
             var talk = db.DialogueOrder.Single(d => d.Id == "cityruins2_party_talk");
             Assert.That((talk.Trigger.Kind, talk.Trigger.Id), Is.EqualTo((DialogueTriggerKind.StageStart, "cityruins-04")));

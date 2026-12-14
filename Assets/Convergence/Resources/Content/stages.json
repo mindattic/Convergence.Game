@@ -2335,26 +2335,6 @@
     ],
     "Waves": [
       {
-        "Enemies": [
-          {
-            "Class": "undead00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "undead01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "ghost",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ],
         "Guests": [
           {
             "Class": "machinist",
@@ -2362,50 +2342,16 @@
             "X": 5,
             "Y": 5
           }
-        ]
-      },
-      {
+        ],
         "Enemies": [
           {
-            "Class": "templar00",
+            "Class": "icemauler",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
-          {
-            "Class": "templar01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
           {
             "Class": "phantom",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "undead02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "mockingecho",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "cyberzombie01",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -2421,13 +2367,91 @@
       {
         "Enemies": [
           {
-            "Class": "minotaur01",
+            "Class": "cyberzombie00",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "minotaur04",
+            "Class": "cyberzombie01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "reaper",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "ghost",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "mannequin",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "undead00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "heavytrooper03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "mockingecho",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "techgremlin01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "yeti",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "heavytrooper01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "undead01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "undead02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -2464,6 +2488,90 @@
       {
         "Enemies": [
           {
+            "Class": "icemauler",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "techgremlin00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "techgremlin01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "cyberzombie00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "cyberzombie01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "heavytrooper03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "ghost",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "heavytrooper01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "mockingecho",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "phantom",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "mannequin",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "reaper",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
             "Class": "undead00",
             "Level": 1,
             "X": -1,
@@ -2486,61 +2594,19 @@
             "Y": -1
           },
           {
-            "Class": "phantom",
+            "Class": "ghost",
             "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "heavytrooper02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "heavytrooper01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "heavytrooper03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "mechaarmor02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "mockingecho",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "reaper",
-            "Level": 6,
             "X": -1,
             "Y": -1
           },
           {
             "Class": "undead04",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "yeti",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -2573,18 +2639,21 @@
     ],
     "Waves": [
       {
-        "Group": "undead-flank-2"
-      },
-      {
         "Enemies": [
           {
-            "Class": "heavytrooper04",
+            "Class": "cultist03",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "bat00",
+            "Class": "cyberzombie02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "reaper",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -2600,13 +2669,13 @@
             "Y": -1
           },
           {
-            "Class": "cultist02",
+            "Class": "ghost",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "cultist03",
+            "Class": "heavytrooper02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -2616,32 +2685,70 @@
       {
         "Enemies": [
           {
-            "Class": "undead04",
+            "Class": "ceramicknight03",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "demonlord",
+            "Class": "cultist02",
             "Level": 1,
             "X": -1,
-            "Y": -1,
-            "DelayTicks": 240
+            "Y": -1
+          },
+          {
+            "Class": "undead00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
           }
-        ],
-        "SurpriseSpeaker": "demonlord"
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "ceramicknight05",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "ghost",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "undead04",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
       },
       {
         "Enemies": [
           {
             "Class": "ceramicknight06",
-            "RuleBreak": "AxisWard",
+            "Level": 1,
+            "X": -1,
+            "Y": -1,
+            "RuleBreak": "AxisWard"
+          },
+          {
+            "Class": "undead04",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "undead04",
+            "Class": "heavytrooper04",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "cultist03",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -2672,13 +2779,19 @@
       {
         "Enemies": [
           {
-            "Class": "cultist01",
+            "Class": "cyberzombie00",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "cyberzombie00",
+            "Class": "heavytrooper02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "heavytrooper03",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -2694,23 +2807,13 @@
             "Y": -1
           },
           {
-            "Class": "cyberzombie01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "templar00",
+            "Class": "cultist03",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "cyberzombie04",
+            "Class": "heavytrooper04",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -2720,7 +2823,35 @@
       {
         "Enemies": [
           {
-            "Class": "heavytrooper01",
+            "Class": "ceramicknight03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "ceramicknight05",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "cultist02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "cultist01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "cyberzombie01",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -2730,19 +2861,37 @@
             "Level": 1,
             "X": -1,
             "Y": -1
+          },
+          {
+            "Class": "templar00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
           }
         ]
       },
       {
         "Enemies": [
           {
-            "Class": "heavytrooper04",
+            "Class": "cyberzombie03",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "cultist02",
+            "Class": "heavytrooper01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "templar01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "templar03",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -2780,13 +2929,19 @@
       {
         "Enemies": [
           {
-            "Class": "cultist02",
+            "Class": "cultist03",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "cyberzombie03",
+            "Class": "heavytrooper01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "heavytrooper03",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -2796,13 +2951,41 @@
       {
         "Enemies": [
           {
-            "Class": "heavytrooper03",
+            "Class": "cultist02",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "cyberzombie00",
+            "Class": "heavytrooper02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "heavytrooper04",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "ceramicknight00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "cultist01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "cultist02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -2818,7 +3001,13 @@
             "Y": -1
           },
           {
-            "Class": "cultist01",
+            "Class": "cyberzombie00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "cyberzombie01",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -2828,29 +3017,19 @@
       {
         "Enemies": [
           {
-            "Class": "templar01",
+            "Class": "ceramicknight05",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "cyberzombie04",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "heavytrooper02",
+            "Class": "cultist02",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "cultist03",
+            "Class": "templar00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -2885,23 +3064,13 @@
       {
         "Enemies": [
           {
-            "Class": "cultist01",
+            "Class": "cyberzombie00",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
             "Class": "cyberzombie01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "ceramicknight06",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -2917,13 +3086,19 @@
       {
         "Enemies": [
           {
-            "Class": "heavytrooper04",
+            "Class": "ceramicknight00",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "cultist03",
+            "Class": "cultist01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "heavytrooper04",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -2933,13 +3108,47 @@
       {
         "Enemies": [
           {
-            "Class": "templar03",
+            "Class": "ceramicknight03",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
+            "Class": "ceramicknight05",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "heavytrooper01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
             "Class": "cyberzombie03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "heavytrooper02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "heavytrooper03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "templar00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -4701,13 +4910,19 @@
       {
         "Enemies": [
           {
-            "Class": "ganger02",
+            "Class": "cultist01",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "spireburrower",
+            "Class": "ganger00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "harpy03",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -4716,40 +4931,14 @@
       },
       {
         "Enemies": [
+          {
+            "Class": "cultist02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
           {
             "Class": "cyberzombie00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "pitlurker",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "harpy01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "spireshover",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "minotaur02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -4765,13 +4954,69 @@
       {
         "Enemies": [
           {
-            "Class": "cultist01",
+            "Class": "spireburrower",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
+            "Class": "pitlurker",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "spireshover",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "cyberzombie01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "minotaur02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "minotaur03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
             "Class": "cyberzombie02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "cyberzombie03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "cyberzombie04",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "ganger02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -4795,37 +5040,11 @@
       {
         "Enemies": [
           {
-            "Class": "cyberzombie03",
+            "Class": "cultist02",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
-          {
-            "Class": "spireshover",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "minotaur03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "spireburrower",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
           {
             "Class": "harpy03",
             "Level": 1,
@@ -4843,13 +5062,75 @@
       {
         "Enemies": [
           {
-            "Class": "cultist02",
+            "Class": "cultist03",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "cultist03",
+            "Class": "minotaur04",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "spireshover",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "spireburrower",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "pitlurker",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "spireshover",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "ganger02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "cyberzombie00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "ganger00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "harpy01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "minotaur03",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -4860,6 +5141,18 @@
         "Enemies": [
           {
             "Class": "minotaur01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "minotaur02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "minotaur03",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -10381,7 +10674,13 @@
       {
         "Enemies": [
           {
-            "Class": "cyberzombie02",
+            "Class": "heavytrooper02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "heavytrooper03",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -10397,6 +10696,12 @@
       {
         "Enemies": [
           {
+            "Class": "ceramicknight05",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
             "Class": "cyberzombie00",
             "Level": 1,
             "X": -1,
@@ -10404,34 +10709,6 @@
           },
           {
             "Class": "ganger00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "techgremlin00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "techgremlin00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "mannequin",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "ceramicknight05",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -10447,19 +10724,19 @@
             "Y": -1
           },
           {
-            "Class": "ganger02",
+            "Class": "mechaarmor02",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "techgremlin01",
+            "Class": "minotaur04",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "ganger04",
+            "Class": "purpleprototype02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -10469,13 +10746,35 @@
       {
         "Enemies": [
           {
-            "Class": "techgremlin01",
+            "Class": "ceramicknight05",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "ganger04",
+            "Class": "purpleprototype04",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "techgremlin00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "techgremlin01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "ceramicknight05",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -10487,7 +10786,13 @@
             "Y": -1
           },
           {
-            "Class": "purpleprototype02",
+            "Class": "cyberzombie03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "mannequin",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -10508,13 +10813,19 @@
       {
         "Enemies": [
           {
-            "Class": "ganger00",
+            "Class": "mechaarmor02",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "techgremlin00",
+            "Class": "purpleprototype00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "purpleprototype02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -10524,35 +10835,13 @@
       {
         "Enemies": [
           {
-            "Class": "mannequin",
+            "Class": "ceramicknight05",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "cyberzombie01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "ganger02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "ganger02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "techgremlin01",
+            "Class": "heavytrooper03",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -10568,7 +10857,35 @@
       {
         "Enemies": [
           {
-            "Class": "ganger04",
+            "Class": "cyberzombie00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "cyberzombie01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "heavytrooper02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "techgremlin00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "ceramicknight05",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -10580,13 +10897,13 @@
             "Y": -1
           },
           {
-            "Class": "purpleprototype00",
+            "Class": "minotaur04",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "cyberzombie00",
+            "Class": "techgremlin01",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -10596,25 +10913,25 @@
       {
         "Enemies": [
           {
-            "Class": "purpleprototype00",
+            "Class": "ceramicknight05",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "cyberzombie00",
+            "Class": "ceramicknight05",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "purpleprototype02",
+            "Class": "ganger00",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "ceramicknight03",
+            "Class": "ganger02",
             "Level": 1,
             "X": -1,
             "Y": -1
