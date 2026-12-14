@@ -5098,8 +5098,9 @@ gated, some are training gated, the usual". The fresh-player run (docs/FRESH_PLA
 Merchant's first visit listing about 120 rows, materials from regions not yet reached among them. Two axes, all tunables
 in one class, `Meta/VendorTiers.cs`:
 
-- **Progress tiers.** Eight tiers; tier N opens on the clear of `VendorTiers.OpensAfter[N-1]`, a region's last stage, so
-  a region's goods arrive as the party reaches it. A Merchant item carries its tier in content (`ItemDef.ShopTier` in
+- **Progress tiers.** Eight tiers; tier N opens on the clear of `VendorTiers.OpensAfter[N-1]`, the third play-order stage of region N-1
+  (amended GG-T3014: the list had kept a pre-reorder region order, so the Reddenwood opened the top tier), so region N
+  arrives at tier N and a region's goods arrive as the party reaches it. A Merchant item carries its tier in content (`ItemDef.ShopTier` in
   items.json, curated with `Convergence.Studio/tools/vendor_tiers.py --assign`; a sold crafting material joins the tier after the region
   where it first drops). A Forge, Upgrade or Alchemy recipe's tier is **derived** (`VendorTiers.RecipeTier`): the latest
   tier any of its inputs or its base item can first be had at (dropped in a campaign region, chests included; bought; or

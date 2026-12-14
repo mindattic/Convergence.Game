@@ -26,11 +26,14 @@ namespace Convergence.Meta
         // ── Tuning ────────────────────────────────────────────────────────────────────────────────────────────────
 
         /// <summary>Progress tier N (1-based) opens on the clear of this campaign stage; tier 1 is open from the start. Each
-        /// is a region's third stage: 2 the Tithe Moors, 3 the Lantern Road, 4 the Ember Reach, 5 the Arkgrave, 6 the Hoarfrost,
-        /// 7 Halcyon, 8 the Reddenwood.</summary>
+        /// is the third stage, in play order, of region N-1 (campaign.json's region order), so region N arrives at tier N:
+        /// 2 the Tithe Moors, 3 the Reddenwood, 4 the Lantern Road, 5 the Arkgrave, 6 the Ember Reach, 7 the Ashfells,
+        /// 8 the Hoarfrost (Halcyon arrives at the top tier). GG-T3014: the list had kept a region order from before the
+        /// regions were reordered, so the Reddenwood's bloom-03 (region 2) opened the top tier and every rarity's recipes.
+        /// Stage ids are not play order: these are each region's third campaign entry.</summary>
         public static readonly string[] OpensAfter =
         {
-            null, "greenvalley-03", "lanternroad-03", "desert-03", "swamp-03", "cave-03", "cityruins-03", "bloom-03",
+            null, "greenvalley-03", "bloom-04", "lanternroad-04", "swamp-06", "desert-06", "morrowsshadow-04", "cave-03",
         };
 
         /// <summary>The highest progress tier.</summary>
