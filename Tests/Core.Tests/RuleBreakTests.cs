@@ -187,6 +187,8 @@ namespace Convergence.Tests
             {
                 ["greenvalley-03"] = ("moorcaptain", RuleBreak.TwinTurn), // GG-T2062: the Captain, the slice villain
                 ["lanternroad-03"] = ("oni02", RuleBreak.Undying), // GG-T345: the mask that gets back up
+                ["greenvalley-10"] = ("holdwright", RuleBreak.AxisWard), // GG-T2641: the Holdwright of the Inner Wall, the moors' Guardian
+                ["lanternroad-10"] = ("oni02", RuleBreak.Undying), // GG-T2642: the Oni of the Pass, still not staying down, the descent's Guardian
                 ["desert-03"] = ("mechaarmor01", RuleBreak.AxisWard),
                 ["swamp-03"] = ("swampmistress00", RuleBreak.MireSwap),
                 ["cave-03"] = ("cyclops02", RuleBreak.GravityStamp),

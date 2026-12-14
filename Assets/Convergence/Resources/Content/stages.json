@@ -396,35 +396,13 @@
       {
         "Enemies": [
           {
-            "Class": "wolf00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "wolf01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
             "Class": "bat00",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "bat01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "bat02",
+            "Class": "harpy01",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -433,22 +411,34 @@
       },
       {
         "Enemies": [
+          {
+            "Class": "harpy01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "harpy01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
           {
             "Class": "oni00",
             "Level": 1,
             "X": -1,
             "Y": -1
-          },
-          {
-            "Class": "oni02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
           }
         ]
       },
       {
         "Enemies": [
+          {
+            "Class": "oni01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
           {
             "Class": "steppinrazor00",
             "Level": 1,
@@ -466,19 +456,41 @@
       {
         "Enemies": [
           {
-            "Class": "oni02",
+            "Class": "bat01",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "wolf02",
+            "Class": "oni00",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "bat00",
+            "Class": "oni00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "flyingmonkey",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "oni00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "werewolf00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -509,65 +521,87 @@
       {
         "Enemies": [
           {
+            "Class": "bat01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "harpy01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "harpy01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "oni00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "oni01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "bat00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "harpy01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "steppinrazor00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
             "Class": "flyingmonkey",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "bat02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "steppinrazor04",
+            "Class": "steppinrazor02",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
-          {
-            "Class": "steppinrazor05",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "wolf03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "oni01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "oni02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
           {
             "Class": "werewolf00",
             "Level": 1,
             "X": -1,
             "Y": -1
-          },
+          }
+        ]
+      },
+      {
+        "Enemies": [
           {
             "Class": "wolf00",
             "Level": 1,
@@ -575,23 +609,13 @@
             "Y": -1
           },
           {
-            "Class": "wolf02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "ganger05",
+            "Class": "wolf01",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "soldier00",
+            "Class": "wolf02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -622,19 +646,19 @@
       {
         "Enemies": [
           {
-            "Class": "bat01",
+            "Class": "harpy01",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "bat02",
+            "Class": "harpy03",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "flyingmonkey",
+            "Class": "oni00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -644,13 +668,19 @@
       {
         "Enemies": [
           {
-            "Class": "steppinrazor04",
+            "Class": "cyclops01",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "steppinrazor05",
+            "Class": "harpy02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "minotaur04",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -660,13 +690,19 @@
       {
         "Enemies": [
           {
-            "Class": "wolf01",
+            "Class": "cyclops02",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "werewolf00",
+            "Class": "minotaur01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "minotaur03",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -675,6 +711,12 @@
       },
       {
         "Enemies": [
+          {
+            "Class": "minotaur02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
           {
             "Class": "oni01",
             "Level": 1,
@@ -682,7 +724,7 @@
             "Y": -1
           },
           {
-            "Class": "steppinrazor02",
+            "Class": "steppinrazor04",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -699,13 +741,19 @@
             "RuleBreak": "Undying"
           },
           {
-            "Class": "steppinrazor00",
+            "Class": "steppinrazor05",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "wolf02",
+            "Class": "minotaur03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "harpy02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -6758,23 +6806,7 @@
       {
         "Enemies": [
           {
-            "Class": "harpy02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "minotaur01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "oni02",
+            "Class": "harpy01",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -6786,7 +6818,7 @@
             "Y": -1
           },
           {
-            "Class": "cyclops00",
+            "Class": "harpy03",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -6796,7 +6828,73 @@
       {
         "Enemies": [
           {
-            "Class": "cyclops00",
+            "Class": "cyclops01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "cyclops02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "harpy03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "minotaur01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "oni00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "oni01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "minotaur03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "steppinrazor04",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "steppinrazor05",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "harpy02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -6809,62 +6907,6 @@
           },
           {
             "Class": "minotaur04",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "oni00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "harpy01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "oni01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "harpy02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "oni01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "harpy02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "minotaur01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "minotaur03",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -6885,13 +6927,85 @@
       {
         "Enemies": [
           {
+            "Class": "harpy02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
             "Class": "harpy03",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "cyclops00",
+            "Class": "harpy03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "cyclops01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "harpy01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "minotaur01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "cyclops02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "minotaur04",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "oni00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "minotaur03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "mountaintroll",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "oni01",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -6907,91 +7021,13 @@
             "Y": -1
           },
           {
-            "Class": "oni00",
+            "Class": "mountaintroll",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "harpy01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "harpy01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "oni01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "cyclops02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "harpy02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "minotaur01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "oni02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "harpy03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "oni02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "harpy03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "cyclops00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "cyclops01",
+            "Class": "steppinrazor04",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -7012,7 +7048,7 @@
       {
         "Enemies": [
           {
-            "Class": "oni00",
+            "Class": "cyclops01",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -7022,13 +7058,19 @@
             "Level": 1,
             "X": -1,
             "Y": -1
+          },
+          {
+            "Class": "harpy03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
           }
         ]
       },
       {
         "Enemies": [
           {
-            "Class": "oni01",
+            "Class": "cyclops02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -7040,7 +7082,7 @@
             "Y": -1
           },
           {
-            "Class": "minotaur01",
+            "Class": "oni00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -7049,48 +7091,20 @@
       },
       {
         "Enemies": [
-          {
-            "Class": "minotaur01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "oni02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
           {
             "Class": "mountaintroll",
             "Level": 1,
             "X": -1,
             "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
+          },
           {
-            "Class": "harpy03",
+            "Class": "oni01",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "cyclops00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "minotaur02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "oni00",
+            "Class": "steppinrazor04",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -7100,19 +7114,35 @@
       {
         "Enemies": [
           {
+            "Class": "minotaur03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "minotaur04",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "steppinrazor05",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "minotaur01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
             "Class": "minotaur02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "oni00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "harpy01",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -7139,23 +7169,13 @@
       {
         "Enemies": [
           {
-            "Class": "harpy02",
+            "Class": "harpy01",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "minotaur01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "oni02",
+            "Class": "harpy02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -7165,9 +7185,25 @@
             "Level": 1,
             "X": -1,
             "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "cyclops01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
           },
           {
-            "Class": "cyclops00",
+            "Class": "cyclops02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "minotaur04",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -7177,7 +7213,29 @@
       {
         "Enemies": [
           {
-            "Class": "cyclops00",
+            "Class": "minotaur03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "oni00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "oni01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "minotaur01",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -7189,7 +7247,7 @@
             "Y": -1
           },
           {
-            "Class": "minotaur03",
+            "Class": "steppinrazor04",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -7198,12 +7256,6 @@
       },
       {
         "Enemies": [
-          {
-            "Class": "oni00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
           {
             "Class": "harpy01",
             "Level": 1,
@@ -7211,41 +7263,19 @@
             "Y": -1
           },
           {
-            "Class": "oni01",
+            "Class": "mountaintroll",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "harpy02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "oni01",
+            "Class": "mountaintroll",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "harpy02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "minotaur01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "cyclops02",
+            "Class": "steppinrazor05",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -7266,13 +7296,63 @@
       {
         "Enemies": [
           {
-            "Class": "harpy03",
+            "Class": "cyclops02",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "cyclops00",
+            "Class": "harpy01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "harpy03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "cyclops01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "harpy02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "minotaur01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "minotaur03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "oni00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "steppinrazor04",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -7288,35 +7368,13 @@
             "Y": -1
           },
           {
-            "Class": "oni00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "harpy01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "harpy01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
             "Class": "oni01",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "cyclops01",
+            "Class": "steppinrazor05",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -7326,47 +7384,13 @@
       {
         "Enemies": [
           {
-            "Class": "harpy02",
+            "Class": "minotaur02",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "minotaur01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "oni02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "harpy03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "oni02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "harpy03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "cyclops02",
+            "Class": "minotaur04",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -7393,13 +7417,41 @@
       {
         "Enemies": [
           {
-            "Class": "oni00",
+            "Class": "cyclops01",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "harpy01",
+            "Class": "harpy02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "harpy03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "cyclops02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "lurker00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "marshshambler00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -7415,13 +7467,13 @@
             "Y": -1
           },
           {
-            "Class": "harpy02",
+            "Class": "minotaur04",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "minotaur01",
+            "Class": "oni00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -7431,13 +7483,90 @@
       {
         "Enemies": [
           {
-            "Class": "minotaur01",
+            "Class": "minotaur02",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "oni02",
+            "Class": "oni01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "oni01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "minotaur02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "mountaintroll",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "mountaintroll",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      }
+    ],
+    "LevelOverride": 15
+  },
+  {
+    "Id": "lanternroad-10",
+    "Name": "The Lantern Road X",
+    "Theme": "lanternroad",
+    "Background": null,
+    "Music": "Battle",
+    "IsTest": false,
+    "Waves": [
+      {
+        "Enemies": [
+          {
+            "Class": "cyclops01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "harpy03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "lurker00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "cyclops02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "marshshambler00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -7459,35 +7588,7 @@
             "Y": -1
           },
           {
-            "Class": "cyclops00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "minotaur02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "oni00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "minotaur02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "oni00",
+            "Class": "harpy02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -7497,68 +7598,13 @@
             "Level": 1,
             "X": -1,
             "Y": -1
-          },
-          {
-            "Class": "minotaur03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      }
-    ],
-    "LevelOverride": 15
-  },
-  {
-    "Id": "lanternroad-10",
-    "Name": "The Lantern Road X",
-    "Theme": "lanternroad",
-    "Background": null,
-    "Music": "Battle",
-    "IsTest": false,
-    "Waves": [
-      {
-        "Enemies": [
-          {
-            "Class": "harpy02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "minotaur01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
           }
         ]
       },
       {
         "Enemies": [
           {
-            "Class": "lurker00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "harpy03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "cyclops00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "cyclops00",
+            "Class": "frog00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -7570,7 +7616,7 @@
             "Y": -1
           },
           {
-            "Class": "cyclops02",
+            "Class": "oni00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -7580,41 +7626,14 @@
       {
         "Enemies": [
           {
-            "Class": "lurker00",
+            "Class": "oni02",
             "Level": 1,
             "X": -1,
-            "Y": -1
+            "Y": -1,
+            "RuleBreak": "Undying"
           },
-          {
-            "Class": "harpy01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "oni01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "harpy02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
           {
             "Class": "cyclops00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "oni01",
             "Level": 1,
             "X": -1,
             "Y": -1

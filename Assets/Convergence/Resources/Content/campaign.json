@@ -142,6 +142,7 @@
         { "Kind": "Stage", "Id": "lanternroad-04" },
         { "Kind": "Stage", "Id": "lanternroad-05" },
         { "Kind": "Stage", "Id": "lanternroad-06" },
+        { "Kind": "Settlement", "Id": "sevenfold" },
         { "Kind": "Stage", "Id": "lanternroad-07" },
         { "Kind": "Stage", "Id": "lanternroad-08" },
         { "Kind": "Dialogue", "Id": "lanternroad_summon_circle" },

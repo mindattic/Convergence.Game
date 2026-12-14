@@ -21,34 +21,38 @@ namespace Convergence.Tests
             File.Exists(Path.Combine(RepoRoot, "Assets", "Convergence", "Resources", "Portraits", id + ".png"));
 
         /// <summary>Drop tables of the road's foes: the oni, the Wild of the gorges, and the militia/Redline chasing the caravan.</summary>
-        private static readonly HashSet<string> RoadFoes = new HashSet<string> { "oni", "wolf", "werewolf00", "bat", "desertflyer", "steppinrazor", "soldier", "ganger" };
+        /// <summary>GG-T2642 (docs/REGIONS.md 3): oni, harpies, mountain trolls, minotaurs, cyclopes and the sword-school ronin
+        /// (steppin razors); the Reddenwood's beasts in its first stages and the fen's frogs, lurkers and shamblers at its foot.</summary>
+        private static readonly HashSet<string> RoadFoes = new HashSet<string>
+            { "oni", "harpy", "herd", "cyclops", "mountaintroll", "steppinrazor", "wolf", "werewolf00", "bat", "desertflyer", "frog", "lurker", "marshshambler" };
+
+        private static readonly string[] RegionStages =
+            { "lanternroad-01", "lanternroad-02", "lanternroad-04", "lanternroad-05", "lanternroad-06", "lanternroad-07", "lanternroad-08", "lanternroad-03", "lanternroad-09", "lanternroad-10" };
 
         [Test]
-        public void The_lantern_road_sits_between_the_tithe_moors_and_the_shardfall_and_validates()
+        public void The_lantern_road_sits_between_the_reddenwood_and_the_arkgrave_and_validates()
         {
             var db = Real;
             var ids = db.Campaign.Themes.Select(t => t.Id).ToList();
-            Assert.That(ids.IndexOf("lanternroad"), Is.EqualTo(ids.IndexOf("greenvalley") + 1));
-            Assert.That(ids.IndexOf("desert"), Is.EqualTo(ids.IndexOf("lanternroad") + 1));
+            Assert.That(ids.IndexOf("lanternroad"), Is.EqualTo(ids.IndexOf("bloom") + 1));
+            Assert.That(ids.IndexOf("swamp"), Is.EqualTo(ids.IndexOf("lanternroad") + 1));
             var road = db.Campaign.Themes.Single(t => t.Id == "lanternroad");
             Assert.That(road.Name, Is.EqualTo("The Lantern Road"));
             Assert.That(db.FullGame.Chapters.Single(c => c.Region == "lanternroad").Card, Does.StartWith("crawl:chapter/"), "GG-T1480, GG-T2932: a chapter crawl opens the Lantern Road");
             Assert.That(road.MilestoneReward, Is.Not.Null);
-            Assert.That(road.Stages, Is.EqualTo(new[] { "lanternroad-01", "lanternroad-02", "lanternroad-03" }), "as many stages as the other main themes");
+            Assert.That(road.Stages, Is.EqualTo(RegionStages), "ten stages, the Oni of the Pass at the climb's peak (8th)");
 
             var problems = ContentLoader.Validate(db, PortraitOnDisk).Where(p => p.Contains("lanternroad") || p.Contains("masks_off")).ToList();
             Assert.That(problems, Is.Empty, string.Join("\n", problems));
 
-            var save = Progression.NewGame(db, "T");
-            int Level(string id) => Progression.StageRecommendedLevel(db, save, db.Stages[id]);
-            Assert.That(road.Stages.Select(Level), Is.EqualTo(new[] { 4, 5, 6 }), "right after the Tithe Moors (1-3)");
-            Assert.That(new[] { "desert-01", "desert-03", "swamp-03", "cave-03", "still-03", "cityruins-03" }.Select(Level),
-                Is.EqualTo(new[] { 7, 9, 12, 15, 18, 21 }), "every later chapter moves three levels");
+            int last = 0;
             foreach (var id in road.Stages)
             {
                 var st = db.Stages[id];
                 Assert.That(st.Theme, Is.EqualTo("lanternroad"), id);
-                Assert.That(st.LevelOverride, Is.Null, $"{id} is main campaign");
+                Assert.That(st.LevelOverride, Is.InRange(11, 15), $"{id}: the Lantern Road band (rule 7)");
+                Assert.That(st.LevelOverride.Value, Is.GreaterThanOrEqualTo(last), $"{id}: levels never fall");
+                last = st.LevelOverride.Value;
                 Assert.That(st.Waves, Has.Count.EqualTo(5), id);
                 foreach (var e in st.Waves.SelectMany(w => w.Enemies))
                     Assert.That(RoadFoes, Does.Contain(db.Classes[e.Class].DropTable), $"{id}: {e.Class} belongs on the road");
@@ -56,6 +60,8 @@ namespace Convergence.Tests
             var classes = road.Stages.SelectMany(id => db.Stages[id].Waves).SelectMany(w => w.Enemies).Select(e => e.Class).ToList();
             Assert.That(classes, Does.Contain("oni00").And.Contain("oni01").And.Contain("oni02"), "the oni road-raiders");
             Assert.That(classes.Any(c => c.StartsWith("steppinrazor")), "the gorge's steppin razors");
+            var guardian = db.Stages["lanternroad-10"].Waves.Last().Enemies;
+            Assert.That(guardian.Any(e => e.Class == "oni02" && e.RuleBreak == RuleBreak.Undying), "the descent's Guardian: the Oni of the Pass again");
         }
 
         [Test]
