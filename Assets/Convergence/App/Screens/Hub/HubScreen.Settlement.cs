@@ -32,10 +32,12 @@ namespace Convergence.App
                 if (id == null || !c.Dialogues.TryGetValue(id, out var d) || d?.Trigger == null) continue;
                 string partner = d.Trigger.Id;
                 bool npc = partner != null && partner.StartsWith(ContentLoader.NpcFlagPrefix);
-                string who = npc ? DialogueRunner.Npc(partner.Substring(ContentLoader.NpcFlagPrefix.Length)) : c.TryClass(partner)?.Name ?? d.Title ?? partner;
+                bool townsfolk = partner != null && partner.StartsWith(ContentLoader.TownTalkPrefix); // GG-T2999
+                string who = npc ? DialogueRunner.Npc(partner.Substring(ContentLoader.NpcFlagPrefix.Length))
+                    : townsfolk ? d.Title ?? "Townsfolk" : c.TryClass(partner)?.Name ?? d.Title ?? partner;
                 bool open = !(d.Once && s.SeenDialogues.Contains(d.Id)) && DialogueRunner.All(c, s, d.Conditions);
                 string value = !open ? "Nothing new" : s.SeenDialogues.Contains(d.Id) ? d.Title ?? "Talk" : "New!";
-                var row = Ui.MenuRow(who, value, open ? (Action)(() => App.Router.Push(new DialogueScreen(d, npc ? null : partner, null))) : null, w, null, open);
+                var row = Ui.MenuRow(who, value, open ? (Action)(() => App.Router.Push(new DialogueScreen(d, npc || townsfolk ? null : partner, null))) : null, w, null, open);
                 row.name = "settlement-talk-" + id;
                 row.AddToClassList("menu-row--compact");
                 Ui.TapTip(row.KindIcon(RowKind.Talk), new GlossaryEntry { Id = "settlement-talk", Term = "Talk", Text = $"Talk with {who}." }, acts: false);
@@ -45,7 +47,7 @@ namespace Convergence.App
             {
                 var q = qid == null ? null : c.TryQuest(qid);
                 if (q == null || Quests.State(c, s, q) != QuestState.Available) continue;
-                var offer = QuestOfferIn(c, s, q);
+                var offer = DialogueRunner.QuestOffer(c, s, ContentLoader.TownTalkPrefix + town.Id, q.Id) ?? QuestOfferIn(c, s, q); // GG-T2999: a townsperson's offer first
                 if (offer == null) continue;
                 var row = Ui.MenuRow(q.Name ?? q.Id, "Offer", () => App.Router.Push(new DialogueScreen(offer, (string)null, (GameScreen)null)), w);
                 row.name = "settlement-quest-" + q.Id;

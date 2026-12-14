@@ -6909,7 +6909,7 @@ The Tithing and the Somnolith are part of the world, not the whole of it (AMENDM
 
 ### 34.5 Settlements: Camp++
 1. A settlement is a list entry that stands **between stages** (never in place of one), a natural camp: reaching it rests, sets a checkpoint and re-locks what follows (§34.4). Spacing and counts per region are set by the Settlements tasks (GG-T2678).
-2. It holds **NPCs, quest givers** (quests send you forward to a later stage or back to a cleared one), conversations and crawls.
+2. It holds **NPCs, quest givers** (quests send you forward to a later stage or back to a cleared one), conversations and crawls. **Townsfolk (GG-T2999):** a settlement's own people are Talk dialogues triggered `town:<settlementId>` and listed in its `Npcs`; the hub names each by the dialogue's Title, camp chat never offers them, and a townsperson's Talk that starts a quest is that quest's offer at the settlement (before the quest's `Giver`).
 3. An **Inn**: **Well Rested comes only from spending the night at an Inn in a settlement**, never from a camp or the caravan. It lasts a few stages (tune in the build).
 4. **Regional restocks:** a new town brings new herbs, ore and goods for the caravan's vendors.
 5. **The hub grows:** at a settlement the caravan keeps all its own vendors and adds the settlement's own vendors, each with stock found only there.

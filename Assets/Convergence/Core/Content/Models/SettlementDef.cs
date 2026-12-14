@@ -90,6 +90,9 @@ namespace Convergence.Core.Content
                 {
                     if (d == null || !db.Dialogues.TryGetValue(d, out var dd)) p.Add($"{w} Npcs: unknown dialogue '{d}'");
                     else if (dd.Trigger?.Kind != DialogueTriggerKind.Talk) p.Add($"{w} Npcs: dialogue '{d}' is not a Talk dialogue");
+                    else if (dd.Trigger.Id != null && dd.Trigger.Id.StartsWith(ContentLoader.TownTalkPrefix, StringComparison.Ordinal)
+                        && !string.Equals(dd.Trigger.Id, ContentLoader.TownTalkPrefix + s.Id, StringComparison.OrdinalIgnoreCase))
+                        p.Add($"{w} Npcs: dialogue '{d}' is another settlement's townsperson ({dd.Trigger.Id})");
                 }
                 foreach (var q in s.QuestGivers)
                     if (q == null || !db.Quests.ContainsKey(q)) p.Add($"{w} QuestGivers: unknown quest '{q}'");

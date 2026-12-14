@@ -30,6 +30,14 @@ namespace Convergence.Core.Content
                     break;
                 case DialogueTriggerKind.Talk:
                     if (trigger.Id == "party") break;
+                    if (trigger.Id != null && trigger.Id.StartsWith(ContentLoader.TownTalkPrefix, StringComparison.Ordinal))
+                    {
+                        // GG-T2999: a settlement's townsperson; SettlementValidator checks the settlement lists it.
+                        string town = trigger.Id.Substring(ContentLoader.TownTalkPrefix.Length);
+                        if (!db.Settlements.ContainsKey(town)) p.Add($"{w}: Talk names unknown settlement '{trigger.Id}'");
+                        if (string.IsNullOrWhiteSpace(d.Title)) p.Add($"{w}: a townsfolk Talk needs a Title (the townsperson's name on the hub)");
+                        break;
+                    }
                     if (trigger.Id != null && trigger.Id.StartsWith(NpcFlagPrefix)) { if (!IsNpc(trigger.Id.Substring(NpcFlagPrefix.Length))) p.Add($"{w}: unknown Talk NPC '{trigger.Id}'"); }
                     else if (!IsHero(trigger.Id)) p.Add($"{w}: Talk needs \"party\", \"npc:<id>\" or a hero class, has '{trigger.Id}'");
                     break;

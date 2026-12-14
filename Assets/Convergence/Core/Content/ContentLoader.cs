@@ -324,6 +324,9 @@ namespace Convergence.Core.Content
         public static void ValidateTrigger(ContentDb db, AbilityDef a, List<string> p) => AbilityValidator.ValidateTrigger(db, a, p);
 
         public const string NpcFlagPrefix = "npc:";
+        /// <summary>GG-T2999: a Talk trigger "town:&lt;settlementId&gt;" is one of that settlement's townsfolk (listed in its
+        /// <see cref="SettlementDef.Npcs"/>); camp chat never offers it, and the hub names them by the dialogue's Title.</summary>
+        public const string TownTalkPrefix = "town:";
         /// <summary>GG-T1575: the speaker class of the Commander (the player); a speaker only, never a bond hero.</summary>
         public const string CommanderToken = "$commander";
         /// <summary>GG-T1575: "$party:N" is the Nth party member (1-based) when the dialogue opens.</summary>
