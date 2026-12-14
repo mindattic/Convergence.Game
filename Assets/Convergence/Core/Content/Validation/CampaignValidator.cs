@@ -70,6 +70,34 @@ namespace Convergence.Core.Content
                     else seen[key] = t.Id;
                 }
             }
+            if (db.FullGame != null) ValidateRegionShape(db, p);
+        }
+
+        /// <summary>GG-T2640 (§34.2 items 3 and 9, docs/REGIONS.md rules 3 and 7): in the full game every region lists exactly
+        /// <see cref="ThemeDef.RegionStages"/> battle stages, each with a LevelOverride, and levels never fall down a region's
+        /// list or from one region to the next. Hand-built fixtures (no full game storyline) are left alone. The wave
+        /// authoring rules (rising budgets, no repeated roster) are tools/region_waves.py check.</summary>
+        private static void ValidateRegionShape(ContentDb db, List<string> p)
+        {
+            int last = 0;
+            string lastStage = null;
+            foreach (var t in db.Campaign.Themes)
+            {
+                if (t == null) continue;
+                int n = 0;
+                foreach (var e in t.Entries)
+                {
+                    if (e?.Kind != EntryKind.Stage || e.Id == null) continue;
+                    n++;
+                    if (!db.Stages.TryGetValue(e.Id, out var st)) continue;
+                    if (!st.LevelOverride.HasValue) { p.Add($"theme {t.Id} stage '{e.Id}': a campaign stage needs a LevelOverride (its region band level)"); continue; }
+                    if (st.LevelOverride.Value < last)
+                        p.Add($"theme {t.Id} stage '{e.Id}': level {st.LevelOverride.Value} is below {lastStage}'s {last} (levels never fall down the road)");
+                    last = st.LevelOverride.Value;
+                    lastStage = e.Id;
+                }
+                if (n != ThemeDef.RegionStages) p.Add($"theme {t.Id}: lists {n} battle stages, a region has exactly {ThemeDef.RegionStages}");
+            }
         }
 
         internal static bool CrawlResolves(ContentDb db, string id)

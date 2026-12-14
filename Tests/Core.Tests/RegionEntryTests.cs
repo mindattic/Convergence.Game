@@ -28,6 +28,25 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void Real_regions_list_ten_stages_each_with_levels_that_never_fall()
+        {
+            // GG-T2640 (§34.2 items 3 and 9): ValidateRegionShape's rules, asserted on the shipped campaign.
+            int last = 0;
+            foreach (var t in Real.Campaign.Themes)
+            {
+                Assert.That(t.Stages.Count(), Is.EqualTo(ThemeDef.RegionStages), $"theme {t.Id} lists {ThemeDef.RegionStages} stages");
+                foreach (var sid in t.Stages)
+                {
+                    var st = Real.Stages[sid];
+                    Assert.That(st.LevelOverride.HasValue, $"{sid} has a LevelOverride");
+                    Assert.That(st.LevelOverride.Value, Is.GreaterThanOrEqualTo(last), $"{sid}'s level never falls down the road");
+                    last = st.LevelOverride.Value;
+                }
+            }
+            Assert.That(last, Is.EqualTo(40), "the road ends near level 40 (docs/REGIONS.md rule 7)");
+        }
+
+        [Test]
         public void Real_campaign_entries_validate_and_keep_every_stage()
         {
             var p = new List<string>();

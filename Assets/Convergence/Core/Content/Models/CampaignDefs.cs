@@ -86,6 +86,8 @@ namespace Convergence.Core.Content
 
         /// <summary>A campaign stage has exactly this many waves (§34.2.2).</summary>
         public const int StageWaves = 5;
+        /// <summary>A region lists exactly this many battle stages (§34.2.3, docs/REGIONS.md rule 3, GG-T2640).</summary>
+        public const int RegionStages = 10;
         /// <summary>The id of a new campaign stage of a region: <c>&lt;regionId&gt;-sNN</c>, numbered from 01 (GG-T2606).</summary>
         public static string NewStageId(string regionId, int n) => $"{regionId}-s{n:00}";
         /// <summary>A region entry crawl's <see cref="EntryDef.Id"/>.</summary>
