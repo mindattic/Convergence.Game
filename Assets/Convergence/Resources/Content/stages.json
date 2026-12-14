@@ -2121,7 +2121,7 @@
       {
         "Enemies": [
           {
-            "Class": "cultist02",
+            "Class": "cultist01",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -2199,7 +2199,7 @@
       {
         "Enemies": [
           {
-            "Class": "cultist02",
+            "Class": "cultist01",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -2951,7 +2951,7 @@
       {
         "Enemies": [
           {
-            "Class": "cultist02",
+            "Class": "cultist03",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -3023,7 +3023,7 @@
             "Y": -1
           },
           {
-            "Class": "cultist02",
+            "Class": "cultist03",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -3142,7 +3142,7 @@
             "Y": -1
           },
           {
-            "Class": "heavytrooper03",
+            "Class": "cultist03",
             "Level": 1,
             "X": -1,
             "Y": -1
