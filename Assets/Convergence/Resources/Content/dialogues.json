@@ -7285,5 +7285,287 @@
         "Speaker": "ulla"
       }
     ]
+  },
+  {
+    "Id": "town_glassdelve_foreman",
+    "Title": "Foreman Durst",
+    "Trigger": {
+      "Kind": "Talk",
+      "Id": "town:glassdelve"
+    },
+    "Speakers": [
+      {
+        "Id": "durst",
+        "Name": "Durst",
+        "Portrait": "engineer-male-00"
+      }
+    ],
+    "Nodes": [
+      {
+        "Id": "open",
+        "Speaker": "durst",
+        "Choices": [
+          {
+            "Next": "debt"
+          },
+          {
+            "Next": "safe"
+          },
+          {
+            "Next": "bye"
+          }
+        ]
+      },
+      {
+        "Id": "debt",
+        "Speaker": "durst",
+        "Next": "open"
+      },
+      {
+        "Id": "safe",
+        "Speaker": "durst",
+        "Next": "open"
+      },
+      {
+        "Id": "bye",
+        "Speaker": "durst"
+      }
+    ]
+  },
+  {
+    "Id": "town_glassdelve_exile",
+    "Title": "Cael the Exile",
+    "Trigger": {
+      "Kind": "Talk",
+      "Id": "town:glassdelve"
+    },
+    "Speakers": [
+      {
+        "Id": "cael",
+        "Name": "Cael",
+        "Portrait": "hexer-female-00"
+      }
+    ],
+    "Nodes": [
+      {
+        "Id": "open",
+        "Speaker": "cael",
+        "Choices": [
+          {
+            "Next": "older"
+          },
+          {
+            "Next": "here"
+          },
+          {
+            "Next": "bye"
+          }
+        ]
+      },
+      {
+        "Id": "older",
+        "Speaker": "cael",
+        "Next": "open"
+      },
+      {
+        "Id": "here",
+        "Speaker": "cael",
+        "Next": "open"
+      },
+      {
+        "Id": "bye",
+        "Speaker": "cael"
+      }
+    ]
+  },
+  {
+    "Id": "quest_offer_glassdelve_galleries",
+    "Title": "Foreman Durst",
+    "Trigger": {
+      "Kind": "Talk",
+      "Id": "town:glassdelve"
+    },
+    "Conditions": [
+      {
+        "Type": "QuestAvailable",
+        "Id": "q_glassdelve_galleries"
+      }
+    ],
+    "Speakers": [
+      {
+        "Id": "durst",
+        "Name": "Durst",
+        "Portrait": "engineer-male-00"
+      }
+    ],
+    "Nodes": [
+      {
+        "Id": "ask",
+        "Speaker": "durst",
+        "Choices": [
+          {
+            "Next": "yes",
+            "Effects": [
+              {
+                "Type": "StartQuest",
+                "Id": "q_glassdelve_galleries"
+              }
+            ]
+          },
+          {
+            "Next": "no"
+          }
+        ]
+      },
+      {
+        "Id": "yes",
+        "Speaker": "durst"
+      },
+      {
+        "Id": "no",
+        "Speaker": "durst"
+      }
+    ]
+  },
+  {
+    "Id": "town_spire_lamplighter",
+    "Title": "Vix of the Lamplighters",
+    "Trigger": {
+      "Kind": "Talk",
+      "Id": "town:spiremarket"
+    },
+    "Speakers": [
+      {
+        "Id": "vix",
+        "Name": "Vix",
+        "Portrait": "ripper-female-00"
+      }
+    ],
+    "Nodes": [
+      {
+        "Id": "open",
+        "Speaker": "vix",
+        "Choices": [
+          {
+            "Next": "gangs"
+          },
+          {
+            "Next": "taps"
+          },
+          {
+            "Next": "bye"
+          }
+        ]
+      },
+      {
+        "Id": "gangs",
+        "Speaker": "vix",
+        "Next": "open"
+      },
+      {
+        "Id": "taps",
+        "Speaker": "vix",
+        "Next": "open"
+      },
+      {
+        "Id": "bye",
+        "Speaker": "vix"
+      }
+    ]
+  },
+  {
+    "Id": "town_spire_noodles",
+    "Title": "Old Ama",
+    "Trigger": {
+      "Kind": "Talk",
+      "Id": "town:spiremarket"
+    },
+    "Speakers": [
+      {
+        "Id": "ama",
+        "Name": "Ama",
+        "Portrait": "panda-keeper-female-00"
+      }
+    ],
+    "Nodes": [
+      {
+        "Id": "open",
+        "Speaker": "ama",
+        "Choices": [
+          {
+            "Next": "choir"
+          },
+          {
+            "Next": "spire"
+          },
+          {
+            "Next": "bye"
+          }
+        ]
+      },
+      {
+        "Id": "choir",
+        "Speaker": "ama",
+        "Next": "open"
+      },
+      {
+        "Id": "spire",
+        "Speaker": "ama",
+        "Next": "open"
+      },
+      {
+        "Id": "bye",
+        "Speaker": "ama"
+      }
+    ]
+  },
+  {
+    "Id": "quest_offer_spire_tolls",
+    "Title": "Vix of the Lamplighters",
+    "Trigger": {
+      "Kind": "Talk",
+      "Id": "town:spiremarket"
+    },
+    "Conditions": [
+      {
+        "Type": "QuestAvailable",
+        "Id": "q_spire_tolls"
+      }
+    ],
+    "Speakers": [
+      {
+        "Id": "vix",
+        "Name": "Vix",
+        "Portrait": "ripper-female-00"
+      }
+    ],
+    "Nodes": [
+      {
+        "Id": "ask",
+        "Speaker": "vix",
+        "Choices": [
+          {
+            "Next": "yes",
+            "Effects": [
+              {
+                "Type": "StartQuest",
+                "Id": "q_spire_tolls"
+              }
+            ]
+          },
+          {
+            "Next": "no"
+          }
+        ]
+      },
+      {
+        "Id": "yes",
+        "Speaker": "vix"
+      },
+      {
+        "Id": "no",
+        "Speaker": "vix"
+      }
+    ]
   }
 ]

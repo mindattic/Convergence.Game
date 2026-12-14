@@ -331,5 +331,99 @@
         ]
       }
     ]
+  },
+  {
+    "Id": "glassdelve",
+    "Name": "settlement:glassdelve",
+    "Region": "morrowsshadow",
+    "Npcs": [
+      "town_glassdelve_foreman",
+      "town_glassdelve_exile"
+    ],
+    "QuestGivers": [
+      "q_glassdelve_galleries"
+    ],
+    "Inn": true,
+    "Restock": {
+      "Forge": [
+        "mat_dragon_scale"
+      ],
+      "Enchant": [
+        "mat_essence_shadow"
+      ],
+      "Alchemy": [
+        "mat_reaper_shroud"
+      ]
+    },
+    "Vendors": [
+      {
+        "Id": "glasscutter",
+        "Name": "settlement:glassdelve/vendor/glasscutter",
+        "Role": "glasscutter",
+        "Portrait": "machinist-female-00",
+        "Inventory": [
+          "eq_sword_shadow",
+          "eq_scythe_reaper"
+        ]
+      },
+      {
+        "Id": "remedies",
+        "Name": "settlement:glassdelve/vendor/remedies",
+        "Role": "healer",
+        "Portrait": "red-mage-male-00",
+        "Inventory": [
+          "tome_lifesteal",
+          "tome_thorns",
+          "eq_knife_sanguine"
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "spiremarket",
+    "Name": "settlement:spiremarket",
+    "Region": "cityruins",
+    "Npcs": [
+      "town_spire_lamplighter",
+      "town_spire_noodles"
+    ],
+    "QuestGivers": [
+      "q_spire_tolls"
+    ],
+    "Inn": true,
+    "Restock": {
+      "Forge": [
+        "mat_cyber_core"
+      ],
+      "Alchemy": [
+        "mat_vampire_fang"
+      ],
+      "Enchant": [
+        "mat_essence_holy"
+      ]
+    },
+    "Vendors": [
+      {
+        "Id": "tapwright",
+        "Name": "settlement:spiremarket/vendor/tapwright",
+        "Role": "tapwright",
+        "Portrait": "technician-male-00",
+        "Inventory": [
+          "eq_orb_neural",
+          "eq_ring_eclipse"
+        ]
+      },
+      {
+        "Id": "nightmarket",
+        "Name": "settlement:spiremarket/vendor/nightmarket",
+        "Role": "night trader",
+        "Portrait": "operative-female-00",
+        "Inventory": [
+          "tome_double_attack",
+          "tome_bolt",
+          "eq_amulet_voidlocket"
+        ]
+      }
+    ]
   }
 ]

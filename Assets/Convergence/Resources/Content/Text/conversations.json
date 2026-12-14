@@ -8810,6 +8810,49 @@
         ]
       }
     },
+    "dialogue:quest_offer_glassdelve_galleries": {
+      "key": "dialogue:quest_offer_glassdelve_galleries",
+      "id": "conversation-quest-offer-glassdelve-galleries",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2dbe55de7348ac5b3ccad0311be4c07b9e3972a46535cd98f02486f85bd23589",
+      "about": [],
+      "speakers": [
+        "$durst"
+      ],
+      "payload": {
+        "title": "Foreman Durst",
+        "start": "ask",
+        "nodes": [
+          {
+            "id": "ask",
+            "speaker": "$durst",
+            "line": "Hellspawn came up through the lower galleries last week and my crews won't go below the third level. Four of them, maybe more. Clear them and the next cart's wages are yours.",
+            "choices": [
+              {
+                "text": "We'll do it.",
+                "next": "yes"
+              },
+              {
+                "text": "Not now.",
+                "next": "no"
+              }
+            ]
+          },
+          {
+            "id": "yes",
+            "speaker": "$durst",
+            "line": "Four. Mind the low ceilings; they don't."
+          },
+          {
+            "id": "no",
+            "speaker": "$durst",
+            "line": "Then the Choir gets its cart late, and takes it out of our hides."
+          }
+        ]
+      }
+    },
     "dialogue:quest_offer_grown_not_forged": {
       "key": "dialogue:quest_offer_grown_not_forged",
       "id": "conversation-quest-offer-grown-not-forged",
@@ -9825,6 +9868,49 @@
             "id": "no",
             "speaker": "$hiro",
             "line": "Then I'll climb with a taper and hope."
+          }
+        ]
+      }
+    },
+    "dialogue:quest_offer_spire_tolls": {
+      "key": "dialogue:quest_offer_spire_tolls",
+      "id": "conversation-quest-offer-spire-tolls",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8b18540919785aec5ed984faf394ae8ba05e824078c14371587b13ac1abe74d8",
+      "about": [],
+      "speakers": [
+        "$vix"
+      ],
+      "payload": {
+        "title": "Vix of the Lamplighters",
+        "start": "ask",
+        "nodes": [
+          {
+            "id": "ask",
+            "speaker": "$vix",
+            "line": "The Copper Hands sent muscle to take our toll-gates on the night market. Five of them, armed and bored. Break them and the Lamplighters owe you. We pay our debts. Mostly in coin.",
+            "choices": [
+              {
+                "text": "We'll do it.",
+                "next": "yes"
+              },
+              {
+                "text": "Not now.",
+                "next": "no"
+              }
+            ]
+          },
+          {
+            "id": "yes",
+            "speaker": "$vix",
+            "line": "Five. Don't touch the stalls. The stalls are ours either way."
+          },
+          {
+            "id": "no",
+            "speaker": "$vix",
+            "line": "Then I'll find someone hungrier. This city's full of them."
           }
         ]
       }
@@ -15625,6 +15711,114 @@
         ]
       }
     },
+    "dialogue:town_glassdelve_exile": {
+      "key": "dialogue:town_glassdelve_exile",
+      "id": "conversation-town-glassdelve-exile",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:88ccc0ecb469c6e9bf13de41fa21a1ba2a2bbc49977147c46addc4b63b598d99",
+      "about": [],
+      "speakers": [
+        "$cael"
+      ],
+      "payload": {
+        "title": "Cael the Exile",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "$cael",
+            "line": "Don't flinch. I'm an Infernalist, not a monster. The Ember threw us out for saying the fire under the world is older than the Throne.",
+            "choices": [
+              {
+                "text": "Is it?",
+                "next": "older"
+              },
+              {
+                "text": "Why live here?",
+                "next": "here"
+              },
+              {
+                "text": "We'll leave you be.",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "older",
+            "speaker": "$cael",
+            "line": "Walk the deep galleries and feel the stone hum under your feet. Then ask me again.",
+            "next": "open"
+          },
+          {
+            "id": "here",
+            "speaker": "$cael",
+            "line": "Because nobody else wants it. And because the miners don't ask questions, as long as we heal their burns.",
+            "next": "open"
+          },
+          {
+            "id": "bye",
+            "speaker": "$cael",
+            "line": "Most people do."
+          }
+        ]
+      }
+    },
+    "dialogue:town_glassdelve_foreman": {
+      "key": "dialogue:town_glassdelve_foreman",
+      "id": "conversation-town-glassdelve-foreman",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b2dc44efa6af768898821f57f4f076cc279846402a3f462fd9d7804ce260efbb",
+      "about": [],
+      "speakers": [
+        "$durst"
+      ],
+      "payload": {
+        "title": "Foreman Durst",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "$durst",
+            "line": "Glassdelve. We cut obsidian and dig sulphur, and every third cart goes to the Choir to pay down a debt nobody remembers taking on.",
+            "choices": [
+              {
+                "text": "What debt?",
+                "next": "debt"
+              },
+              {
+                "text": "Is the delve safe?",
+                "next": "safe"
+              },
+              {
+                "text": "Dig well.",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "debt",
+            "speaker": "$durst",
+            "line": "Lamp-oil and picks, sixty years back, at a price nobody could pay. The interest is the mine. The mine is us. My grandfather signed. I'm still paying.",
+            "next": "open"
+          },
+          {
+            "id": "safe",
+            "speaker": "$durst",
+            "line": "The glass cuts, the air burns, and the ash hides anything more than two strides off. Fight close, or don't fight.",
+            "next": "open"
+          },
+          {
+            "id": "bye",
+            "speaker": "$durst",
+            "line": "We always do. Somebody else keeps it."
+          }
+        ]
+      }
+    },
     "dialogue:town_harrowmere_factor": {
       "key": "dialogue:town_harrowmere_factor",
       "id": "conversation-town-harrowmere-factor",
@@ -15945,6 +16139,114 @@
             "id": "bye",
             "speaker": "$kaede",
             "line": "Travel's never safe up here. Only tolled."
+          }
+        ]
+      }
+    },
+    "dialogue:town_spire_lamplighter": {
+      "key": "dialogue:town_spire_lamplighter",
+      "id": "conversation-town-spire-lamplighter",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3827a7bae76496c6455241e9d7888256a80abcd26d2dbbbc2ab0261d540c01c7",
+      "about": [],
+      "speakers": [
+        "$vix"
+      ],
+      "payload": {
+        "title": "Vix of the Lamplighters",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "$vix",
+            "line": "Spire Market. Lamplighters' ground, this side of the third tap. Buy what you like. Just don't buy it from the Copper Hands.",
+            "choices": [
+              {
+                "text": "Who are the Copper Hands?",
+                "next": "gangs"
+              },
+              {
+                "text": "What are the taps?",
+                "next": "taps"
+              },
+              {
+                "text": "We'll shop.",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "gangs",
+            "speaker": "$vix",
+            "line": "Another guild. Every guild's a gang if you ask the other guilds. Whoever holds the market tolls holds the city, so we hold them, street by street.",
+            "next": "open"
+          },
+          {
+            "id": "taps",
+            "speaker": "$vix",
+            "line": "Old Halcyon pipes that still run mana if you know how to open them. Neon, heat, light. The city lives on them, and we fight over every one.",
+            "next": "open"
+          },
+          {
+            "id": "bye",
+            "speaker": "$vix",
+            "line": "Good. Shop loud. The Copper Hands are listening."
+          }
+        ]
+      }
+    },
+    "dialogue:town_spire_noodles": {
+      "key": "dialogue:town_spire_noodles",
+      "id": "conversation-town-spire-noodles",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f5ca804a73c8b8509c3ca013cd459920de1bbdc6a735310f9d8cb08822e0c386",
+      "about": [],
+      "speakers": [
+        "$ama"
+      ],
+      "payload": {
+        "title": "Old Ama",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "$ama",
+            "line": "Noodles, broth, two coins. The broth is older than the gangs. Sit, sit.",
+            "choices": [
+              {
+                "text": "What's it like under the Choir?",
+                "next": "choir"
+              },
+              {
+                "text": "Is that the Cathedral up there?",
+                "next": "spire"
+              },
+              {
+                "text": "Thank you.",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "choir",
+            "speaker": "$ama",
+            "line": "The Choir has the spire. We have the street. They sing, we cook. Every year they ask for more and we have less, but the broth stays the same.",
+            "next": "open"
+          },
+          {
+            "id": "spire",
+            "speaker": "$ama",
+            "line": "The white spire. The Cathedral's at the top. On quiet nights you can hear the organ through the rain. It doesn't sound like music to me. It sounds like breathing.",
+            "next": "open"
+          },
+          {
+            "id": "bye",
+            "speaker": "$ama",
+            "line": "Come back when it rains. It always rains."
           }
         ]
       }

@@ -188,5 +188,15 @@
     "Id": "q_whitefold_herd", "Name": "The Scattered Herd", "Giver": "Herd-Mother", "Theme": "cave", "Unlock": "still-02",
     "Objective": { "Kind": "DefeatFamily", "Id": "yeti", "Count": 3 },
     "RewardGold": 1800, "RewardItem": "greater_healing_potion", "RewardItemCount": 3
+  },
+  {
+    "Id": "q_glassdelve_galleries", "Name": "The Lower Galleries", "Giver": "Foreman", "Theme": "morrowsshadow", "Unlock": "morrowsshadow-06",
+    "Objective": { "Kind": "DefeatFamily", "Id": "hellspawn", "Count": 4 },
+    "RewardGold": 1500, "RewardItem": "greater_healing_potion", "RewardItemCount": 3
+  },
+  {
+    "Id": "q_spire_tolls", "Name": "The Toll-Gates", "Giver": "Lamplighter", "Theme": "cityruins", "Unlock": "cityruins-03",
+    "Objective": { "Kind": "DefeatFamily", "Id": "ganger", "Count": 5 },
+    "RewardGold": 2500, "RewardItem": "hi_ether", "RewardItemCount": 3
   }
 ]

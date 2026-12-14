@@ -227,6 +227,24 @@
         "complete": "Bright as a lantern, the lot of them. Somnolith light, right in the gland. That's worth knowing, and worth paying for."
       }
     },
+    "quest:q_glassdelve_galleries": {
+      "key": "quest:q_glassdelve_galleries",
+      "id": "quest-q-glassdelve-galleries",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:04b663232f2f3a26e96de3b9debe31d870d6443b9eca26933f3a1eafadb9d41b",
+      "about": [
+        "place-morrowsshadow"
+      ],
+      "speakers": [],
+      "payload": {
+        "title": "The Lower Galleries",
+        "brief": "Hellspawn came up through Glassdelve's lower galleries and Foreman Durst's crews won't go below the third level. Clear out four of them.",
+        "giver": "$durst",
+        "complete": "The lower galleries are quiet again, and the crews are back below the third level."
+      }
+    },
     "quest:q_grown_not_forged": {
       "key": "quest:q_grown_not_forged",
       "id": "quest-q-grown-not-forged",
@@ -662,6 +680,24 @@
         "brief": "Harpies keep snuffing the shrine lanterns on the Lantern Road's upper stairs, and pilgrims fall in the dark. Hiro Arakawa wants four of them driven off.",
         "giver": "$hiro",
         "complete": "The upper stairs are lit again, every lantern burning on someone's ash."
+      }
+    },
+    "quest:q_spire_tolls": {
+      "key": "quest:q_spire_tolls",
+      "id": "quest-q-spire-tolls",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:03c4735918b4a2756a9173cbd357b7faa9a83d0b57735f2cbba988d98241e58b",
+      "about": [
+        "place-cityruins"
+      ],
+      "speakers": [],
+      "payload": {
+        "title": "The Toll-Gates",
+        "brief": "The Copper Hands sent muscle to take the Lamplighters' toll-gates on the Spire Market. Vix wants five of them broken.",
+        "giver": "$vix",
+        "complete": "The toll-gates are the Lamplighters' again, and Vix pays in coin, as promised."
       }
     },
     "quest:q_travel_light": {

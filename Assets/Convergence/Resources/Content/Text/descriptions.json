@@ -27400,6 +27400,50 @@
         "short": "Cinderhall steel: a sandmaw-fang knife and chitin plate cut from the canyon's beasts."
       }
     },
+    "settlement:glassdelve": {
+      "key": "settlement:glassdelve",
+      "id": "description-settlement-glassdelve",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4e61f1e4e5144a0937f8233527565b568e81aa4a0212ad8111cdd3af7eddaf59",
+      "about": [
+        "place-morrowsshadow"
+      ],
+      "speakers": [],
+      "payload": {
+        "name": "Glassdelve",
+        "short": "The Ashfells' miners' delve town, cut into the black glass, where every third cart of obsidian goes to pay the Choir."
+      }
+    },
+    "settlement:glassdelve/vendor/glasscutter": {
+      "key": "settlement:glassdelve/vendor/glasscutter",
+      "id": "description-settlement-glassdelve-vendor-glasscutter",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:aae64e190864c563317f74575e86ff3cb05fe74faec03d25cde48519f6ce0171",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Glasscutter",
+        "short": "Black-glass edges from the delve: a Shadow Blade and a Reaper's Scythe."
+      }
+    },
+    "settlement:glassdelve/vendor/remedies": {
+      "key": "settlement:glassdelve/vendor/remedies",
+      "id": "description-settlement-glassdelve-vendor-remedies",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a77de69d1d7780e3c699811523686d5ed771efeeee6074bc859bdb1a81e48e8a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Exiles' Remedies",
+        "short": "What the Infernalist exiles trade for: Tomes of Lifesteal and Thorns, and a sanguine stiletto."
+      }
+    },
     "settlement:harrowmere": {
       "key": "settlement:harrowmere",
       "id": "description-settlement-harrowmere",
@@ -27530,6 +27574,50 @@
       "payload": {
         "name": "Lanternwright",
         "short": "Shrine lanterns that see through mist, sleep darts and strong ether, from the Arakawas' workshop."
+      }
+    },
+    "settlement:spiremarket": {
+      "key": "settlement:spiremarket",
+      "id": "description-settlement-spiremarket",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ea2ad1d1259bcdd3633ba48cc12bd25d28dd216f7db429d56150fc916836c428",
+      "about": [
+        "place-cityruins"
+      ],
+      "speakers": [],
+      "payload": {
+        "name": "Spire Market",
+        "short": "The Underspire's neon night market in Halcyon's rain, held street by street by the guild-gangs who hold its tolls."
+      }
+    },
+    "settlement:spiremarket/vendor/nightmarket": {
+      "key": "settlement:spiremarket/vendor/nightmarket",
+      "id": "description-settlement-spiremarket-vendor-nightmarket",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:26b4208a1377c22ea66990a15835af78c54579587780978e2f5c5660c4a15cad",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Night Market",
+        "short": "Under-the-awning trade: Tomes of Double Attack and Bolt, and a locket full of nothing."
+      }
+    },
+    "settlement:spiremarket/vendor/tapwright": {
+      "key": "settlement:spiremarket/vendor/tapwright",
+      "id": "description-settlement-spiremarket-vendor-tapwright",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1ad2fbbe659d4c09c5391f6e7ea195d7236e1bd4ac8b5c5e29aa5d8f9d75f392",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Tapwright",
+        "short": "Halcyon salvage that still hums on tap mana: a neural orb and an eclipse band."
       }
     },
     "settlement:tithe": {
