@@ -27444,6 +27444,50 @@
         "short": "House Tallow's spare militia kit, sold to anyone fighting the Choir."
       }
     },
+    "settlement:keelmoot": {
+      "key": "settlement:keelmoot",
+      "id": "description-settlement-keelmoot",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9757318e3a8a7fd58e91081c93b36808b1113c45ed8015e3045591551d701708",
+      "about": [
+        "place-swamp"
+      ],
+      "speakers": [],
+      "payload": {
+        "name": "Keelmoot",
+        "short": "The Fen-dark moot-ground on the keel of a grounded Ark, where the kin-circles sit in judgement and the eel smoke never stops."
+      }
+    },
+    "settlement:keelmoot/vendor/binder": {
+      "key": "settlement:keelmoot/vendor/binder",
+      "id": "description-settlement-keelmoot-vendor-binder",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d11a66d582b7e428fd19af5d12ac0af2dfe8195f06cdc84d113e56f5629fbe9d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Reed Binder",
+        "short": "Fen-dark tomes bound in reed and eel-skin: Regenerate and Mana Siphon."
+      }
+    },
+    "settlement:keelmoot/vendor/hagwise": {
+      "key": "settlement:keelmoot/vendor/hagwise",
+      "id": "description-settlement-keelmoot-vendor-hagwise",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c94c3560b49fa72c8b9d863fe2a3bd3c840b11e201f8b6552246cba6023e7257",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Hag-Wise",
+        "short": "Charms bought off the fen witches, no questions asked: a hag's totem and a naga scepter."
+      }
+    },
     "settlement:sevenfold": {
       "key": "settlement:sevenfold",
       "id": "description-settlement-sevenfold",
@@ -27531,6 +27575,50 @@
       "payload": {
         "name": "Tithe Weaver",
         "short": "Moor wool cut for walking, and a shepherd's sling."
+      }
+    },
+    "settlement:whitefold": {
+      "key": "settlement:whitefold",
+      "id": "description-settlement-whitefold",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b9f0a136242c6f24b70f7cc460f4d2c13a6ab3443298db55749ea4b5f2e47df5",
+      "about": [
+        "place-cave"
+      ],
+      "speakers": [],
+      "payload": {
+        "name": "Whitefold",
+        "short": "The herding clans' winter fair camp under Halcyon's blue arches, where the dead are named aloud at Hearthnight."
+      }
+    },
+    "settlement:whitefold/vendor/fair": {
+      "key": "settlement:whitefold/vendor/fair",
+      "id": "description-settlement-whitefold-vendor-fair",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:69cb56ecbaae0bae96c7183b14481c710eaabede0d17023409441b50505f82ed",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Hearthnight Fair",
+        "short": "The winter fair's trading tents: a glacier-ice club and a Tome of Counter Attack."
+      }
+    },
+    "settlement:whitefold/vendor/furrier": {
+      "key": "settlement:whitefold/vendor/furrier",
+      "id": "description-settlement-whitefold-vendor-furrier",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7cee64043d7d30eae0ee76defdc26eac01e46ff0297d017f574eb9275cb2b3e1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Whitefold Furrier",
+        "short": "Anchorwatch furplate and helm, and a glaive with frost in its edge."
       }
     }
   }

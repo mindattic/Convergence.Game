@@ -9080,6 +9080,49 @@
         ]
       }
     },
+    "dialogue:quest_offer_keelmoot_traps": {
+      "key": "dialogue:quest_offer_keelmoot_traps",
+      "id": "conversation-quest-offer-keelmoot-traps",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d0b8ce2144f876dc939d9da5a46af1dc839e3bfcb6c9aac5613e6efb49e71f02",
+      "about": [],
+      "speakers": [
+        "$tobin"
+      ],
+      "payload": {
+        "title": "Tobin the Eel-Smoker",
+        "start": "ask",
+        "nodes": [
+          {
+            "id": "ask",
+            "speaker": "$tobin",
+            "line": "Marsh shamblers have got into my eel traps. They don't eat the eels, they just sit in the traps and rot. Four of them. Clear them out and I'll smoke you a side for the road.",
+            "choices": [
+              {
+                "text": "We'll do it.",
+                "next": "yes"
+              },
+              {
+                "text": "Not now.",
+                "next": "no"
+              }
+            ]
+          },
+          {
+            "id": "yes",
+            "speaker": "$tobin",
+            "line": "Four. Hold your breath when they burst."
+          },
+          {
+            "id": "no",
+            "speaker": "$tobin",
+            "line": "Then Keelmoot eats last year's eel, and grumbles."
+          }
+        ]
+      }
+    },
     "dialogue:quest_offer_last_rite": {
       "key": "dialogue:quest_offer_last_rite",
       "id": "conversation-quest-offer-last-rite",
@@ -9870,6 +9913,49 @@
             "id": "no",
             "speaker": "character-innkeeper",
             "line": "Then we'll ration."
+          }
+        ]
+      }
+    },
+    "dialogue:quest_offer_whitefold_herd": {
+      "key": "dialogue:quest_offer_whitefold_herd",
+      "id": "conversation-quest-offer-whitefold-herd",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:89e4912d0bcf43bd1715647ac449257ae92684f35b9d4211fa514bed8e47a00c",
+      "about": [],
+      "speakers": [
+        "$ulla"
+      ],
+      "payload": {
+        "title": "Ulla Greyhorn",
+        "start": "ask",
+        "nodes": [
+          {
+            "id": "ask",
+            "speaker": "$ulla",
+            "line": "Yetis came down off the high ice and scattered the Greyhorn herd across half the Hoarfrost. We'll round up the beasts. You deal with the yetis. Three of them.",
+            "choices": [
+              {
+                "text": "We'll do it.",
+                "next": "yes"
+              },
+              {
+                "text": "Not now.",
+                "next": "no"
+              }
+            ]
+          },
+          {
+            "id": "yes",
+            "speaker": "$ulla",
+            "line": "Three. Bring back a horn if you find one of ours out there. We'll name it at Hearthnight."
+          },
+          {
+            "id": "no",
+            "speaker": "$ulla",
+            "line": "Then we'll do it ourselves, and name more of us at Hearthnight."
           }
         ]
       }
@@ -15647,6 +15733,114 @@
         ]
       }
     },
+    "dialogue:town_keelmoot_eldest": {
+      "key": "dialogue:town_keelmoot_eldest",
+      "id": "conversation-town-keelmoot-eldest",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:40d5cf0c2c8b7879e95916de7711f70812a1e584bb98a6e71de19dea9c8c3479",
+      "about": [],
+      "speakers": [
+        "$brannagh"
+      ],
+      "payload": {
+        "title": "Eldest Brannagh",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "$brannagh",
+            "line": "You stand on a keel that sailed the sky once. Now it holds our moot. Speak softly; the circle is sitting.",
+            "choices": [
+              {
+                "text": "What does the moot decide?",
+                "next": "moot"
+              },
+              {
+                "text": "Who are the Fen-dark?",
+                "next": "fendark"
+              },
+              {
+                "text": "We'll be quiet.",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "moot",
+            "speaker": "$brannagh",
+            "line": "This winter? Whether a Choir runaway who came in on the reeds may stay. Half the circles say take her in. Half say give her back before the Choir comes looking.",
+            "next": "open"
+          },
+          {
+            "id": "fendark",
+            "speaker": "$brannagh",
+            "line": "No lords, no kings. Each kin-circle answers to its eldest woman, and the circles answer to the moot. It's slow. It's also why nobody has ever conquered us.",
+            "next": "open"
+          },
+          {
+            "id": "bye",
+            "speaker": "$brannagh",
+            "line": "Good. The water hears everything."
+          }
+        ]
+      }
+    },
+    "dialogue:town_keelmoot_smoker": {
+      "key": "dialogue:town_keelmoot_smoker",
+      "id": "conversation-town-keelmoot-smoker",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7b7a1b68601e1800aa5a28fd8c331a4983c81999e50a0bc02d82da31d1e7f57d",
+      "about": [],
+      "speakers": [
+        "$tobin"
+      ],
+      "payload": {
+        "title": "Tobin the Eel-Smoker",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "$tobin",
+            "line": "Eel? Smoked over reed and alder, three days. Best thing in the fen, and I'll fight anyone who says otherwise.",
+            "choices": [
+              {
+                "text": "What do you do with your dead?",
+                "next": "dead"
+              },
+              {
+                "text": "Any trouble in the fen?",
+                "next": "trouble"
+              },
+              {
+                "text": "Smells good.",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "dead",
+            "speaker": "$tobin",
+            "line": "We give them to the water. A boat, a lantern, the tide. Whatever's down there has been kind to them so far.",
+            "next": "open"
+          },
+          {
+            "id": "trouble",
+            "speaker": "$tobin",
+            "line": "Shamblers in the eel traps, hags in the reeds, and lurkers under any water deeper than your knee. Walk where the reeds grow thick.",
+            "next": "open"
+          },
+          {
+            "id": "bye",
+            "speaker": "$tobin",
+            "line": "It tastes better."
+          }
+        ]
+      }
+    },
     "dialogue:town_sevenfold_shrine": {
       "key": "dialogue:town_sevenfold_shrine",
       "id": "conversation-town-sevenfold-shrine",
@@ -15913,6 +16107,114 @@
             "id": "bye",
             "speaker": "$hesketh",
             "line": "Aye. They mind me back, mostly."
+          }
+        ]
+      }
+    },
+    "dialogue:town_whitefold_herder": {
+      "key": "dialogue:town_whitefold_herder",
+      "id": "conversation-town-whitefold-herder",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b38af4a2bb99d509fb6720900062fbf54d4e987f2f383b05ff49152ac39ce099",
+      "about": [],
+      "speakers": [
+        "$ulla"
+      ],
+      "payload": {
+        "title": "Ulla Greyhorn",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "$ulla",
+            "line": "Welcome to Whitefold. Every clan of the Wild winters here under the arches, with every beast it owns. Mind the herds. They won't mind you.",
+            "choices": [
+              {
+                "text": "What's Hearthnight?",
+                "next": "hearth"
+              },
+              {
+                "text": "Milk-and-blood?",
+                "next": "milk"
+              },
+              {
+                "text": "Warm fires to you.",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "hearth",
+            "speaker": "$ulla",
+            "line": "Midwinter. Every family gathers, and the dead are named aloud, every one, all night. Some families are done by midnight. Ours goes till morning.",
+            "next": "open"
+          },
+          {
+            "id": "milk",
+            "speaker": "$ulla",
+            "line": "Milk and blood from the same beast, warm, from one cup. It keeps you alive out here. You don't have to like it. You do have to drink it if it's offered.",
+            "next": "open"
+          },
+          {
+            "id": "bye",
+            "speaker": "$ulla",
+            "line": "And to yours, southerner."
+          }
+        ]
+      }
+    },
+    "dialogue:town_whitefold_trader": {
+      "key": "dialogue:town_whitefold_trader",
+      "id": "conversation-town-whitefold-trader",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:022ad026245a11746f0f73231a6a65fba658aa1af4ae95ff10942cfb768ec30c",
+      "about": [],
+      "speakers": [
+        "$kettil"
+      ],
+      "payload": {
+        "title": "Kettil the Fur-Trader",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "$kettil",
+            "line": "Furs, southerner? You'll want them. The cold up here kills slower than a yeti, but it's more patient.",
+            "choices": [
+              {
+                "text": "What's the white dome?",
+                "next": "still"
+              },
+              {
+                "text": "Where do the yetis come from?",
+                "next": "yeti"
+              },
+              {
+                "text": "Maybe later.",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "still",
+            "speaker": "$kettil",
+            "line": "The Choir's place. The Still, they call it. Carts go in full. People go in, in lines, quiet, and I've never seen one walk out. The clans won't graze within sight of it.",
+            "next": "open"
+          },
+          {
+            "id": "yeti",
+            "speaker": "$kettil",
+            "line": "The high ice, past the arches. They come down when the herds are fat. Which is now.",
+            "next": "open"
+          },
+          {
+            "id": "bye",
+            "speaker": "$kettil",
+            "line": "Later is colder."
           }
         ]
       }

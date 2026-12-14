@@ -342,6 +342,24 @@
         "complete": "Three voices out of the hymn, and the tanks did not fill any faster. It can stop. It can actually stop."
       }
     },
+    "quest:q_keelmoot_traps": {
+      "key": "quest:q_keelmoot_traps",
+      "id": "quest-q-keelmoot-traps",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:007eac9169e99912eb82ce01e8f53cbb66545011b33b31fa1946bf360cfba11b",
+      "about": [
+        "place-swamp"
+      ],
+      "speakers": [],
+      "payload": {
+        "title": "Fouled Traps",
+        "brief": "Marsh shamblers have crawled into Tobin's eel traps at Keelmoot and sit there rotting. Clear out four of them.",
+        "giver": "$tobin",
+        "complete": "The traps are clean, and Tobin is smoking a whole side of eel for the road."
+      }
+    },
     "quest:q_last_rite": {
       "key": "quest:q_last_rite",
       "id": "quest-q-last-rite",
@@ -682,6 +700,24 @@
         "brief": "The moor wolves run bold these days, and they've learned the water carriers' path to the last clean well. Thin the pack so the barrels come back full -- and the carriers come back at all.",
         "giver": "character-innkeeper",
         "complete": "The carriers made the round without a single howl behind them. Drinks are on the house -- well, these are."
+      }
+    },
+    "quest:q_whitefold_herd": {
+      "key": "quest:q_whitefold_herd",
+      "id": "quest-q-whitefold-herd",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2e6a814af7271b598dd15cf08af4ba2a659ef857e1794c1d306c4639ebd54297",
+      "about": [
+        "place-cave"
+      ],
+      "speakers": [],
+      "payload": {
+        "title": "The Scattered Herd",
+        "brief": "Yetis came down off the high ice and scattered the Greyhorn clan's herd. Ulla Greyhorn's people will round up the beasts if you deal with three of the yetis.",
+        "giver": "$ulla",
+        "complete": "The yetis are gone and the Greyhorn herd is home, every beast counted."
       }
     }
   }

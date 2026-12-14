@@ -235,5 +235,101 @@
         ]
       }
     ]
+  },
+  {
+    "Id": "keelmoot",
+    "Name": "settlement:keelmoot",
+    "Region": "swamp",
+    "Npcs": [
+      "town_keelmoot_eldest",
+      "town_keelmoot_smoker"
+    ],
+    "QuestGivers": [
+      "q_keelmoot_traps",
+      "q_lurker_ichor"
+    ],
+    "Inn": true,
+    "Restock": {
+      "Alchemy": [
+        "mat_ghost_ectoplasm"
+      ],
+      "Enchant": [
+        "mat_essence_shadow",
+        "mat_mistress_veil"
+      ],
+      "Forge": [
+        "mat_naga_scale"
+      ]
+    },
+    "Vendors": [
+      {
+        "Id": "binder",
+        "Name": "settlement:keelmoot/vendor/binder",
+        "Role": "binder",
+        "Portrait": "red-mage-female-00",
+        "Inventory": [
+          "tome_regenerate",
+          "tome_mana_siphon"
+        ]
+      },
+      {
+        "Id": "hagwise",
+        "Name": "settlement:keelmoot/vendor/hagwise",
+        "Role": "charm-seller",
+        "Portrait": "acolyte-male-00",
+        "Inventory": [
+          "eq_totem_hag",
+          "eq_scepter_naga"
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "whitefold",
+    "Name": "settlement:whitefold",
+    "Region": "cave",
+    "Npcs": [
+      "town_whitefold_herder",
+      "town_whitefold_trader"
+    ],
+    "QuestGivers": [
+      "q_whitefold_herd",
+      "q_long_cold"
+    ],
+    "Inn": true,
+    "Restock": {
+      "Forge": [
+        "mat_frost_core"
+      ],
+      "Enchant": [
+        "mat_essence_frost"
+      ],
+      "Alchemy": [
+        "mat_cyclops_eye"
+      ]
+    },
+    "Vendors": [
+      {
+        "Id": "furrier",
+        "Name": "settlement:whitefold/vendor/furrier",
+        "Role": "furrier",
+        "Portrait": "monster-tamer-male-00",
+        "Inventory": [
+          "eq_frostmaw_torso",
+          "eq_frostmaw_head",
+          "eq_glaive_frostbite"
+        ]
+      },
+      {
+        "Id": "fair",
+        "Name": "settlement:whitefold/vendor/fair",
+        "Role": "fair trader",
+        "Portrait": "engineer-female-00",
+        "Inventory": [
+          "eq_club_glacier",
+          "tome_counter_attack"
+        ]
+      }
+    ]
   }
 ]

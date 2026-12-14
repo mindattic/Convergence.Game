@@ -178,5 +178,15 @@
     "Id": "q_cinderhall_peppers", "Name": "The Pepper Terraces", "Giver": "Breadwife", "Theme": "desert", "Unlock": "desert-02",
     "Objective": { "Kind": "DefeatFamily", "Id": "skelepede", "Count": 4 },
     "RewardGold": 1200, "RewardItem": "greater_healing_potion", "RewardItemCount": 2
+  },
+  {
+    "Id": "q_keelmoot_traps", "Name": "Fouled Traps", "Giver": "Eel-Smoker", "Theme": "swamp", "Unlock": "swamp-03",
+    "Objective": { "Kind": "DefeatFamily", "Id": "marshshambler", "Count": 4 },
+    "RewardGold": 1000, "RewardItem": "hi_ether", "RewardItemCount": 2
+  },
+  {
+    "Id": "q_whitefold_herd", "Name": "The Scattered Herd", "Giver": "Herd-Mother", "Theme": "cave", "Unlock": "still-02",
+    "Objective": { "Kind": "DefeatFamily", "Id": "yeti", "Count": 3 },
+    "RewardGold": 1800, "RewardItem": "greater_healing_potion", "RewardItemCount": 3
   }
 ]

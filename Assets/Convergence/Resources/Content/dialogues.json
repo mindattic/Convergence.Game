@@ -7003,5 +7003,287 @@
         "Speaker": "oma"
       }
     ]
+  },
+  {
+    "Id": "town_keelmoot_eldest",
+    "Title": "Eldest Brannagh",
+    "Trigger": {
+      "Kind": "Talk",
+      "Id": "town:keelmoot"
+    },
+    "Speakers": [
+      {
+        "Id": "brannagh",
+        "Name": "Brannagh",
+        "Portrait": "ritualist-female-00"
+      }
+    ],
+    "Nodes": [
+      {
+        "Id": "open",
+        "Speaker": "brannagh",
+        "Choices": [
+          {
+            "Next": "moot"
+          },
+          {
+            "Next": "fendark"
+          },
+          {
+            "Next": "bye"
+          }
+        ]
+      },
+      {
+        "Id": "moot",
+        "Speaker": "brannagh",
+        "Next": "open"
+      },
+      {
+        "Id": "fendark",
+        "Speaker": "brannagh",
+        "Next": "open"
+      },
+      {
+        "Id": "bye",
+        "Speaker": "brannagh"
+      }
+    ]
+  },
+  {
+    "Id": "town_keelmoot_smoker",
+    "Title": "Tobin the Eel-Smoker",
+    "Trigger": {
+      "Kind": "Talk",
+      "Id": "town:keelmoot"
+    },
+    "Speakers": [
+      {
+        "Id": "tobin",
+        "Name": "Tobin",
+        "Portrait": "panda-keeper-male-00"
+      }
+    ],
+    "Nodes": [
+      {
+        "Id": "open",
+        "Speaker": "tobin",
+        "Choices": [
+          {
+            "Next": "dead"
+          },
+          {
+            "Next": "trouble"
+          },
+          {
+            "Next": "bye"
+          }
+        ]
+      },
+      {
+        "Id": "dead",
+        "Speaker": "tobin",
+        "Next": "open"
+      },
+      {
+        "Id": "trouble",
+        "Speaker": "tobin",
+        "Next": "open"
+      },
+      {
+        "Id": "bye",
+        "Speaker": "tobin"
+      }
+    ]
+  },
+  {
+    "Id": "quest_offer_keelmoot_traps",
+    "Title": "Tobin the Eel-Smoker",
+    "Trigger": {
+      "Kind": "Talk",
+      "Id": "town:keelmoot"
+    },
+    "Conditions": [
+      {
+        "Type": "QuestAvailable",
+        "Id": "q_keelmoot_traps"
+      }
+    ],
+    "Speakers": [
+      {
+        "Id": "tobin",
+        "Name": "Tobin",
+        "Portrait": "panda-keeper-male-00"
+      }
+    ],
+    "Nodes": [
+      {
+        "Id": "ask",
+        "Speaker": "tobin",
+        "Choices": [
+          {
+            "Next": "yes",
+            "Effects": [
+              {
+                "Type": "StartQuest",
+                "Id": "q_keelmoot_traps"
+              }
+            ]
+          },
+          {
+            "Next": "no"
+          }
+        ]
+      },
+      {
+        "Id": "yes",
+        "Speaker": "tobin"
+      },
+      {
+        "Id": "no",
+        "Speaker": "tobin"
+      }
+    ]
+  },
+  {
+    "Id": "town_whitefold_herder",
+    "Title": "Ulla Greyhorn",
+    "Trigger": {
+      "Kind": "Talk",
+      "Id": "town:whitefold"
+    },
+    "Speakers": [
+      {
+        "Id": "ulla",
+        "Name": "Ulla Greyhorn",
+        "Portrait": "war-chief-female-00"
+      }
+    ],
+    "Nodes": [
+      {
+        "Id": "open",
+        "Speaker": "ulla",
+        "Choices": [
+          {
+            "Next": "hearth"
+          },
+          {
+            "Next": "milk"
+          },
+          {
+            "Next": "bye"
+          }
+        ]
+      },
+      {
+        "Id": "hearth",
+        "Speaker": "ulla",
+        "Next": "open"
+      },
+      {
+        "Id": "milk",
+        "Speaker": "ulla",
+        "Next": "open"
+      },
+      {
+        "Id": "bye",
+        "Speaker": "ulla"
+      }
+    ]
+  },
+  {
+    "Id": "town_whitefold_trader",
+    "Title": "Kettil the Fur-Trader",
+    "Trigger": {
+      "Kind": "Talk",
+      "Id": "town:whitefold"
+    },
+    "Speakers": [
+      {
+        "Id": "kettil",
+        "Name": "Kettil",
+        "Portrait": "street-fighter-male-00"
+      }
+    ],
+    "Nodes": [
+      {
+        "Id": "open",
+        "Speaker": "kettil",
+        "Choices": [
+          {
+            "Next": "still"
+          },
+          {
+            "Next": "yeti"
+          },
+          {
+            "Next": "bye"
+          }
+        ]
+      },
+      {
+        "Id": "still",
+        "Speaker": "kettil",
+        "Next": "open"
+      },
+      {
+        "Id": "yeti",
+        "Speaker": "kettil",
+        "Next": "open"
+      },
+      {
+        "Id": "bye",
+        "Speaker": "kettil"
+      }
+    ]
+  },
+  {
+    "Id": "quest_offer_whitefold_herd",
+    "Title": "Ulla Greyhorn",
+    "Trigger": {
+      "Kind": "Talk",
+      "Id": "town:whitefold"
+    },
+    "Conditions": [
+      {
+        "Type": "QuestAvailable",
+        "Id": "q_whitefold_herd"
+      }
+    ],
+    "Speakers": [
+      {
+        "Id": "ulla",
+        "Name": "Ulla Greyhorn",
+        "Portrait": "war-chief-female-00"
+      }
+    ],
+    "Nodes": [
+      {
+        "Id": "ask",
+        "Speaker": "ulla",
+        "Choices": [
+          {
+            "Next": "yes",
+            "Effects": [
+              {
+                "Type": "StartQuest",
+                "Id": "q_whitefold_herd"
+              }
+            ]
+          },
+          {
+            "Next": "no"
+          }
+        ]
+      },
+      {
+        "Id": "yes",
+        "Speaker": "ulla"
+      },
+      {
+        "Id": "no",
+        "Speaker": "ulla"
+      }
+    ]
   }
 ]
