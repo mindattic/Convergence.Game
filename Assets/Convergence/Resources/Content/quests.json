@@ -160,7 +160,7 @@
     "RewardGold": 900, "RewardItem": "tent", "RewardItemCount": 2, "RewardSkillPoints": 1, "RewardTickets": 1
   },
   {
-    "Id": "q_free_holds", "Name": "Holds Without Masters", "Giver": "Party", "Theme": "greenvalley", "Unlock": "greenvalley-04",
+    "Id": "q_free_holds", "Name": "Holds Without Masters", "Giver": "Tallow Sergeant", "Theme": "greenvalley", "Unlock": "greenvalley-04",
     "Objective": { "Kind": "DefeatFamily", "Id": "soldier", "Count": 10 },
     "RewardGold": 1000, "RewardItem": "tome_berserk"
   }

@@ -189,7 +189,10 @@ def build(content: dict) -> dict:
     for st in content.get("settlements") or []:
         if not isinstance(st, dict) or not st.get("Id"):
             continue
+        region = next((t.get("Name") for t in themes if t["Id"] == st.get("Region")), st.get("Region") or "the road")
         ent = {"id": K.settlement_entity(st["Id"]), "type": "place", "name": st["Id"],
+               "summary": f"A settlement in {region}: the caravan rests here{', at an inn' if st.get('Inn') else ''}, "
+                          "and its people talk, trade and post work.",
                "details": {"kind": "settlement", "region": st.get("Region"), "inn": bool(st.get("Inn"))},
                "tags": ["settlement"]}
         if st.get("Region") in theme_ids_all:

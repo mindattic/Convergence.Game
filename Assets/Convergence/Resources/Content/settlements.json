@@ -1,1 +1,97 @@
-[]
+[
+  {
+    "Id": "tithe",
+    "Name": "settlement:tithe",
+    "Region": "greenvalley",
+    "Npcs": [
+      "town_tithe_ostler",
+      "town_tithe_shepherd",
+      "town_tithe_cairnkeeper"
+    ],
+    "QuestGivers": [
+      "q_moor_slimes",
+      "q_moor_harpies",
+      "q_moor_werewolf",
+      "q_wells_wolves"
+    ],
+    "Inn": true,
+    "Restock": {
+      "Alchemy": [
+        "mat_pure_slime_gel"
+      ],
+      "Forge": [
+        "mat_werewolf_fang"
+      ]
+    },
+    "Vendors": [
+      {
+        "Id": "herbwife",
+        "Name": "settlement:tithe/vendor/herbwife",
+        "Role": "herbalist",
+        "Portrait": "doctor-female-00",
+        "Inventory": [
+          "holy_water",
+          "greater_antidote",
+          "smoke_bomb"
+        ]
+      },
+      {
+        "Id": "weaver",
+        "Name": "settlement:tithe/vendor/weaver",
+        "Role": "clothier",
+        "Portrait": "courier-female-00",
+        "Inventory": [
+          "eq_wayfarer_torso",
+          "eq_wayfarer_legs",
+          "eq_sling_leather_plus1"
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "harrowmere",
+    "Name": "settlement:harrowmere",
+    "Region": "greenvalley",
+    "Npcs": [
+      "town_harrowmere_scholar",
+      "town_harrowmere_factor"
+    ],
+    "QuestGivers": [
+      "q_free_holds"
+    ],
+    "Inn": false,
+    "Restock": {
+      "Forge": [
+        "mat_troll_hide"
+      ],
+      "Enchant": [
+        "mat_enchanted_feather",
+        "mat_essence_spark"
+      ]
+    },
+    "Vendors": [
+      {
+        "Id": "quartermaster",
+        "Name": "settlement:harrowmere/vendor/quartermaster",
+        "Role": "armourer",
+        "Portrait": "shieldguard-female-00",
+        "Inventory": [
+          "eq_militia_gloves",
+          "eq_militia_legs",
+          "eq_spear_militia_plus1"
+        ]
+      },
+      {
+        "Id": "copyist",
+        "Name": "settlement:harrowmere/vendor/copyist",
+        "Role": "scribe",
+        "Portrait": "sage-male-00",
+        "Inventory": [
+          "tome_tough_hide",
+          "tome_poison_ward",
+          "ether"
+        ]
+      }
+    ]
+  }
+]

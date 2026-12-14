@@ -3442,20 +3442,20 @@
   },
   {
     "Id": "quest_offer_free_holds",
-    "Title": "Holds without masters",
-    "Trigger": { "Kind": "Talk", "Id": "party" },
+    "Title": "Sergeant Brask",
+    "Trigger": { "Kind": "Talk", "Id": "town:harrowmere" },
     "Conditions": [ { "Type": "QuestAvailable", "Id": "q_free_holds" } ],
-    "Speakers": [ { "Id": "with", "Class": "$with" } ],
+    "Speakers": [ { "Id": "brask", "Name": "Sergeant Brask", "Portrait": "shieldguard-male-00" } ],
     "Nodes": [
       {
-        "Id": "ask", "Speaker": "with",
+        "Id": "ask", "Speaker": "brask",
         "Choices": [
           { "Next": "yes", "Effects": [ { "Type": "StartQuest", "Id": "q_free_holds" } ] },
           { "Next": "no" }
         ]
       },
-      { "Id": "yes", "Speaker": "with" },
-      { "Id": "no", "Speaker": "with" }
+      { "Id": "yes", "Speaker": "brask" },
+      { "Id": "no", "Speaker": "brask" }
     ]
   },
   {
@@ -6349,6 +6349,236 @@
         ]
       },
       { "Id": "end", "Speaker": "merchant" }
+    ]
+  },
+  {
+    "Id": "town_tithe_ostler",
+    "Title": "Wat Ashby",
+    "Trigger": {
+      "Kind": "Talk",
+      "Id": "town:tithe"
+    },
+    "Speakers": [
+      {
+        "Id": "wat",
+        "Name": "Wat Ashby",
+        "Portrait": "courier-male-00"
+      }
+    ],
+    "Nodes": [
+      {
+        "Id": "open",
+        "Speaker": "wat",
+        "Choices": [
+          {
+            "Next": "rest"
+          },
+          {
+            "Next": "town"
+          },
+          {
+            "Next": "bye"
+          }
+        ]
+      },
+      {
+        "Id": "rest",
+        "Speaker": "wat",
+        "Next": "open"
+      },
+      {
+        "Id": "town",
+        "Speaker": "wat",
+        "Next": "open"
+      },
+      {
+        "Id": "bye",
+        "Speaker": "wat"
+      }
+    ]
+  },
+  {
+    "Id": "town_tithe_shepherd",
+    "Title": "Hesketh the Shepherd",
+    "Trigger": {
+      "Kind": "Talk",
+      "Id": "town:tithe"
+    },
+    "Speakers": [
+      {
+        "Id": "hesketh",
+        "Name": "Hesketh",
+        "Portrait": "monk-male-00"
+      }
+    ],
+    "Nodes": [
+      {
+        "Id": "open",
+        "Speaker": "hesketh",
+        "Choices": [
+          {
+            "Next": "why"
+          },
+          {
+            "Next": "moor"
+          },
+          {
+            "Next": "bye"
+          }
+        ]
+      },
+      {
+        "Id": "why",
+        "Speaker": "hesketh",
+        "Next": "open"
+      },
+      {
+        "Id": "moor",
+        "Speaker": "hesketh",
+        "Next": "open"
+      },
+      {
+        "Id": "bye",
+        "Speaker": "hesketh"
+      }
+    ]
+  },
+  {
+    "Id": "town_tithe_cairnkeeper",
+    "Title": "Maudlin the Cairn-Keeper",
+    "Trigger": {
+      "Kind": "Talk",
+      "Id": "town:tithe"
+    },
+    "Speakers": [
+      {
+        "Id": "maudlin",
+        "Name": "Maudlin",
+        "Portrait": "acolyte-female-00"
+      }
+    ],
+    "Nodes": [
+      {
+        "Id": "open",
+        "Speaker": "maudlin",
+        "Choices": [
+          {
+            "Next": "dead"
+          },
+          {
+            "Next": "need"
+          },
+          {
+            "Next": "bye"
+          }
+        ]
+      },
+      {
+        "Id": "dead",
+        "Speaker": "maudlin",
+        "Next": "open"
+      },
+      {
+        "Id": "need",
+        "Speaker": "maudlin",
+        "Next": "open"
+      },
+      {
+        "Id": "bye",
+        "Speaker": "maudlin"
+      }
+    ]
+  },
+  {
+    "Id": "town_harrowmere_scholar",
+    "Title": "Ines of the Lettered House",
+    "Trigger": {
+      "Kind": "Talk",
+      "Id": "town:harrowmere"
+    },
+    "Speakers": [
+      {
+        "Id": "ines",
+        "Name": "Ines",
+        "Portrait": "sage-female-00"
+      }
+    ],
+    "Nodes": [
+      {
+        "Id": "open",
+        "Speaker": "ines",
+        "Choices": [
+          {
+            "Next": "builders"
+          },
+          {
+            "Next": "east"
+          },
+          {
+            "Next": "bye"
+          }
+        ]
+      },
+      {
+        "Id": "builders",
+        "Speaker": "ines",
+        "Next": "open"
+      },
+      {
+        "Id": "east",
+        "Speaker": "ines",
+        "Next": "open"
+      },
+      {
+        "Id": "bye",
+        "Speaker": "ines"
+      }
+    ]
+  },
+  {
+    "Id": "town_harrowmere_factor",
+    "Title": "Osric the Wool Factor",
+    "Trigger": {
+      "Kind": "Talk",
+      "Id": "town:harrowmere"
+    },
+    "Speakers": [
+      {
+        "Id": "osric",
+        "Name": "Osric",
+        "Portrait": "herald-male-00"
+      }
+    ],
+    "Nodes": [
+      {
+        "Id": "open",
+        "Speaker": "osric",
+        "Choices": [
+          {
+            "Next": "vote"
+          },
+          {
+            "Next": "seat"
+          },
+          {
+            "Next": "bye"
+          }
+        ]
+      },
+      {
+        "Id": "vote",
+        "Speaker": "osric",
+        "Next": "open"
+      },
+      {
+        "Id": "seat",
+        "Speaker": "osric",
+        "Next": "open"
+      },
+      {
+        "Id": "bye",
+        "Speaker": "osric"
+      }
     ]
   }
 ]

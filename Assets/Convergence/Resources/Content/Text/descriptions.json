@@ -27311,6 +27311,94 @@
         "name": "Time Bomb",
         "short": "The Operative plants a bomb on a foe and steps back. After 4 seconds it blows for 16 Fire on every tile beside its carrier and the carrier's own, heroes included, and it rides the carrier wherever it is shoved or dragged. Push the carrier into its friends first."
       }
+    },
+    "settlement:harrowmere": {
+      "key": "settlement:harrowmere",
+      "id": "description-settlement-harrowmere",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8e975d4c76ec43460cab31879d6870ecc30dc46c1ef8c01639a86d162c4dfa35",
+      "about": [
+        "place-greenvalley"
+      ],
+      "speakers": [],
+      "payload": {
+        "name": "Harrowmere",
+        "short": "The Free Holds' lake fortress, where the High Seat sits and three houses argue over who sits next."
+      }
+    },
+    "settlement:harrowmere/vendor/copyist": {
+      "key": "settlement:harrowmere/vendor/copyist",
+      "id": "description-settlement-harrowmere-vendor-copyist",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6b487f623525ad95755b81a4e2639da0f3992d6b0e954dcd5305ff25c4f0d38f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Lettered House Copyist",
+        "short": "Copied tomes and ether from the scholars' stores."
+      }
+    },
+    "settlement:harrowmere/vendor/quartermaster": {
+      "key": "settlement:harrowmere/vendor/quartermaster",
+      "id": "description-settlement-harrowmere-vendor-quartermaster",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ebc5dcbffc22b8d12fcbddafd91218d4ba655c472c019c330d2c7e4468d6e805",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Tallow Quartermaster",
+        "short": "House Tallow's spare militia kit, sold to anyone fighting the Choir."
+      }
+    },
+    "settlement:tithe": {
+      "key": "settlement:tithe",
+      "id": "description-settlement-tithe",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2c3ba4291b1226e3933e29f0e9d7b3f1471e57436753efa12adfbc848e2a3d6b",
+      "about": [
+        "place-greenvalley"
+      ],
+      "speakers": [],
+      "payload": {
+        "name": "Tithe",
+        "short": "A sheep village on the Choir's tithe lands, home of the Ashby inn."
+      }
+    },
+    "settlement:tithe/vendor/herbwife": {
+      "key": "settlement:tithe/vendor/herbwife",
+      "id": "description-settlement-tithe-vendor-herbwife",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f4e0f10f97ed5ef2ce8d4bbd4e00603f2bc6714fc03dba1fe93b2523558f2843",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Tithe Herbwife",
+        "short": "Remedies from the moor: holy water for the barrows, antidotes, smoke."
+      }
+    },
+    "settlement:tithe/vendor/weaver": {
+      "key": "settlement:tithe/vendor/weaver",
+      "id": "description-settlement-tithe-vendor-weaver",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3e0009a167d2195c62206b50afe94d1bbb52f75fb3b21a4dadd6c66b9aecf3b3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Tithe Weaver",
+        "short": "Moor wool cut for walking, and a shepherd's sling."
+      }
     }
   }
 }

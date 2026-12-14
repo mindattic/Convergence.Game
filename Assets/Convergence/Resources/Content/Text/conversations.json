@@ -8642,39 +8642,39 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:ccbf55eba66aee385bbbb0594284d1df6917fdaacda1e3a855c4f6b50ae8074a",
+      "hash": "sha256:63b89b99093ff933497d83a4c655e983a9e2e1dfbab77f69c82a13d139a3ce3e",
       "about": [],
       "speakers": [
-        "$with"
+        "$brask"
       ],
       "payload": {
-        "title": "Holds without masters",
+        "title": "Sergeant Brask",
         "start": "ask",
         "nodes": [
           {
             "id": "ask",
-            "speaker": "$with",
-            "line": "The holds that used to pay the Captain's tithe have soldiers of their own now, and no masters. Ten of them still think they serve the Choir. Show them otherwise.",
+            "speaker": "$brask",
+            "line": "House Tallow fights for whoever holds the High Seat. Right now that's nobody, really, so some of the holds' soldiers still take the Choir's coin. Ten of them, near enough. Show them who they were before the tithe.",
             "choices": [
               {
                 "text": "We'll do it.",
                 "next": "yes"
               },
               {
-                "text": "Leave them be.",
+                "text": "Not our quarrel.",
                 "next": "no"
               }
             ]
           },
           {
             "id": "yes",
-            "speaker": "$with",
-            "line": "Ten. Remind them who they were before the tithe."
+            "speaker": "$brask",
+            "line": "Ten. Bring them home or bring them down. The Seat will remember who helped."
           },
           {
             "id": "no",
-            "speaker": "$with",
-            "line": "They'll figure it out eventually."
+            "speaker": "$brask",
+            "line": "Everyone says that. Then the Choir builds a tithe-house in their village."
           }
         ]
       }
@@ -15190,6 +15190,276 @@
             "id": "later",
             "speaker": "character-blacksmith",
             "line": "Back to it."
+          }
+        ]
+      }
+    },
+    "dialogue:town_harrowmere_factor": {
+      "key": "dialogue:town_harrowmere_factor",
+      "id": "conversation-town-harrowmere-factor",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:175a77e629ad28a59e6574635f8cea3e3baf97c96ec3060705763a0d275574f2",
+      "about": [],
+      "speakers": [
+        "$osric"
+      ],
+      "payload": {
+        "title": "Osric the Wool Factor",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "$osric",
+            "line": "Wool, friend. Drennick wool keeps the Holds warm and the High Seat's coffers full. Come to buy, or come to vote?",
+            "choices": [
+              {
+                "text": "Vote?",
+                "next": "vote"
+              },
+              {
+                "text": "Who holds the Seat now?",
+                "next": "seat"
+              },
+              {
+                "text": "Just passing.",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "vote",
+            "speaker": "$osric",
+            "line": "The old High Seat is dying. Marrow wants to keep the chair, Drennick wants to buy it, and Tallow will guard whoever ends up in it. I only sell wool. Mostly.",
+            "next": "open"
+          },
+          {
+            "id": "seat",
+            "speaker": "$osric",
+            "line": "Old Lord Marrow. Proud, poor, and still breathing, which is more than his treasury can say.",
+            "next": "open"
+          },
+          {
+            "id": "bye",
+            "speaker": "$osric",
+            "line": "Pass, then. Everyone does, until they need a coat."
+          }
+        ]
+      }
+    },
+    "dialogue:town_harrowmere_scholar": {
+      "key": "dialogue:town_harrowmere_scholar",
+      "id": "conversation-town-harrowmere-scholar",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4005d164797816a17df05ae71386d62c84f561a785c632bc6051582ebb44b460",
+      "about": [],
+      "speakers": [
+        "$ines"
+      ],
+      "payload": {
+        "title": "Ines of the Lettered House",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "$ines",
+            "line": "Mind the chalk lines. I'm measuring the old causeway. The Road Builders laid it straight as a sword, and nobody knows how.",
+            "choices": [
+              {
+                "text": "Who were the Road Builders?",
+                "next": "builders"
+              },
+              {
+                "text": "What lies east?",
+                "next": "east"
+              },
+              {
+                "text": "Good luck with it.",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "builders",
+            "speaker": "$ines",
+            "line": "Whoever came before us. They left roads, bridges and milestones no one can read. The Choir buys up anything they find and locks it away. I'd like to know why.",
+            "next": "open"
+          },
+          {
+            "id": "east",
+            "speaker": "$ines",
+            "line": "The Reddenwood. Red leaves, white ruins, and a milestone every league if you know where to look.",
+            "next": "open"
+          },
+          {
+            "id": "bye",
+            "speaker": "$ines",
+            "line": "Luck is for gamblers. I have a measuring rope."
+          }
+        ]
+      }
+    },
+    "dialogue:town_tithe_cairnkeeper": {
+      "key": "dialogue:town_tithe_cairnkeeper",
+      "id": "conversation-town-tithe-cairnkeeper",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d28ba8fd6ef79593bf34f621ba8497cee8b8a4e4765d9952ebf0ad15d7544c8f",
+      "about": [],
+      "speakers": [
+        "$maudlin"
+      ],
+      "payload": {
+        "title": "Maudlin the Cairn-Keeper",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "$maudlin",
+            "line": "Every family in Tithe has a cairn on the ridge. I keep the stones straight and the names cut fresh.",
+            "choices": [
+              {
+                "text": "Do the dead stay put?",
+                "next": "dead"
+              },
+              {
+                "text": "Anything you need?",
+                "next": "need"
+              },
+              {
+                "text": "Rest well.",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "dead",
+            "speaker": "$maudlin",
+            "line": "Mostly. Lately the old barrows past the Wells have been restless. If you go out there, the herbwife sells holy water. Take some.",
+            "next": "open"
+          },
+          {
+            "id": "need",
+            "speaker": "$maudlin",
+            "line": "Someone to tell the Choir that grief isn't tithable. No? Then a little quiet will do.",
+            "next": "open"
+          },
+          {
+            "id": "bye",
+            "speaker": "$maudlin",
+            "line": "You too, when it's your turn. Not soon, I hope."
+          }
+        ]
+      }
+    },
+    "dialogue:town_tithe_ostler": {
+      "key": "dialogue:town_tithe_ostler",
+      "id": "conversation-town-tithe-ostler",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6df5c960e89294e5ceb3474c9ea9230a61c376cb24f6f6d81e7a1c4d63b16ac8",
+      "about": [],
+      "speakers": [
+        "$wat"
+      ],
+      "payload": {
+        "title": "Wat Ashby",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "$wat",
+            "line": "Sorrel's off with your caravan, so the Ashby beds are mine to mind. You look like you need one.",
+            "choices": [
+              {
+                "text": "What does a night here do?",
+                "next": "rest"
+              },
+              {
+                "text": "How is Tithe holding up?",
+                "next": "town"
+              },
+              {
+                "text": "Later.",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "rest",
+            "speaker": "$wat",
+            "line": "A real bed, a hot meal, no watch to keep. Your people wake Well Rested and fight better for the next few stages. A camp by the road won't do that.",
+            "next": "open"
+          },
+          {
+            "id": "town",
+            "speaker": "$wat",
+            "line": "Tithe pays the Choir, Tithe buries its dead, Tithe brews barley ale. Two out of three isn't bad.",
+            "next": "open"
+          },
+          {
+            "id": "bye",
+            "speaker": "$wat",
+            "line": "The door's open till the ale runs out."
+          }
+        ]
+      }
+    },
+    "dialogue:town_tithe_shepherd": {
+      "key": "dialogue:town_tithe_shepherd",
+      "id": "conversation-town-tithe-shepherd",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b7e0a114c1140deb005d76172f62343785fe5da77057d4d747b88ed2b699f3c7",
+      "about": [],
+      "speakers": [
+        "$hesketh"
+      ],
+      "payload": {
+        "title": "Hesketh the Shepherd",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "$hesketh",
+            "line": "One sheep in ten. That's the Choir's tithe, every spring, and they count better than I do.",
+            "choices": [
+              {
+                "text": "Why pay it?",
+                "next": "why"
+              },
+              {
+                "text": "What's out on the moor?",
+                "next": "moor"
+              },
+              {
+                "text": "Mind the flock.",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "why",
+            "speaker": "$hesketh",
+            "line": "Because the last man who didn't is under a cairn on the east ridge. We pay, and we keep our heads down.",
+            "next": "open"
+          },
+          {
+            "id": "moor",
+            "speaker": "$hesketh",
+            "line": "Wolves, mostly. Where there's one in the heather there's four more behind it. And slimes in every ditch since the rains.",
+            "next": "open"
+          },
+          {
+            "id": "bye",
+            "speaker": "$hesketh",
+            "line": "Aye. They mind me back, mostly."
           }
         ]
       }
