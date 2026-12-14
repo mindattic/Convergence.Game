@@ -140,5 +140,100 @@
         ]
       }
     ]
+  },
+  {
+    "Id": "sevenfold",
+    "Name": "settlement:sevenfold",
+    "Region": "lanternroad",
+    "Npcs": [
+      "town_sevenfold_toll",
+      "town_sevenfold_shrine"
+    ],
+    "QuestGivers": [
+      "q_sevenfold_lanterns",
+      "q_masks_off"
+    ],
+    "Inn": true,
+    "Restock": {
+      "Alchemy": [
+        "mat_cyclops_eye"
+      ],
+      "Forge": [
+        "mat_dragon_scale"
+      ],
+      "Enchant": [
+        "mat_essence_spark"
+      ]
+    },
+    "Vendors": [
+      {
+        "Id": "lanternwright",
+        "Name": "settlement:sevenfold/vendor/lanternwright",
+        "Role": "lanternwright",
+        "Portrait": "monk-female-00",
+        "Inventory": [
+          "eq_lantern_mistveil",
+          "cons_sleep_dart",
+          "hi_ether"
+        ]
+      },
+      {
+        "Id": "armoury",
+        "Name": "settlement:sevenfold/vendor/armoury",
+        "Role": "swordsmith",
+        "Portrait": "sellsword-male-00",
+        "Inventory": [
+          "eq_katana_oni",
+          "eq_staff_pilgrim_plus3",
+          "eq_amulet_stormglass"
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "cinderhall",
+    "Name": "settlement:cinderhall",
+    "Region": "desert",
+    "Npcs": [
+      "town_cinderhall_trial",
+      "town_cinderhall_forgehand"
+    ],
+    "QuestGivers": [
+      "q_cinderhall_peppers",
+      "q_forge_iron"
+    ],
+    "Inn": true,
+    "Restock": {
+      "Forge": [
+        "mat_demon_shard"
+      ],
+      "Enchant": [
+        "mat_essence_flame",
+        "mat_essence_poison"
+      ]
+    },
+    "Vendors": [
+      {
+        "Id": "trialforge",
+        "Name": "settlement:cinderhall/vendor/trialforge",
+        "Role": "weaponsmith",
+        "Portrait": "tinkerer-female-00",
+        "Inventory": [
+          "eq_knife_sandmaw",
+          "eq_chitinguard_torso",
+          "eq_chitinguard_head"
+        ]
+      },
+      {
+        "Id": "apothecary",
+        "Name": "settlement:cinderhall/vendor/apothecary",
+        "Role": "apothecary",
+        "Portrait": "doctor-male-00",
+        "Inventory": [
+          "greater_healing_potion",
+          "mana_potion_basic"
+        ]
+      }
+    ]
   }
 ]

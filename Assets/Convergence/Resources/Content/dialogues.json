@@ -6721,5 +6721,287 @@
         "Speaker": "garrow"
       }
     ]
+  },
+  {
+    "Id": "town_sevenfold_toll",
+    "Title": "Kaede the Toll-Warden",
+    "Trigger": {
+      "Kind": "Talk",
+      "Id": "town:sevenfold"
+    },
+    "Speakers": [
+      {
+        "Id": "kaede",
+        "Name": "Kaede",
+        "Portrait": "shieldguard-female-00"
+      }
+    ],
+    "Nodes": [
+      {
+        "Id": "open",
+        "Speaker": "kaede",
+        "Choices": [
+          {
+            "Next": "council"
+          },
+          {
+            "Next": "treaty"
+          },
+          {
+            "Next": "bye"
+          }
+        ]
+      },
+      {
+        "Id": "council",
+        "Speaker": "kaede",
+        "Next": "open"
+      },
+      {
+        "Id": "treaty",
+        "Speaker": "kaede",
+        "Next": "open"
+      },
+      {
+        "Id": "bye",
+        "Speaker": "kaede"
+      }
+    ]
+  },
+  {
+    "Id": "town_sevenfold_shrine",
+    "Title": "Hiro Arakawa",
+    "Trigger": {
+      "Kind": "Talk",
+      "Id": "town:sevenfold"
+    },
+    "Speakers": [
+      {
+        "Id": "hiro",
+        "Name": "Hiro Arakawa",
+        "Portrait": "monk-male-00"
+      }
+    ],
+    "Nodes": [
+      {
+        "Id": "open",
+        "Speaker": "hiro",
+        "Choices": [
+          {
+            "Next": "ash"
+          },
+          {
+            "Next": "learn"
+          },
+          {
+            "Next": "bye"
+          }
+        ]
+      },
+      {
+        "Id": "ash",
+        "Speaker": "hiro",
+        "Next": "open"
+      },
+      {
+        "Id": "learn",
+        "Speaker": "hiro",
+        "Next": "open"
+      },
+      {
+        "Id": "bye",
+        "Speaker": "hiro"
+      }
+    ]
+  },
+  {
+    "Id": "quest_offer_sevenfold_lanterns",
+    "Title": "Hiro Arakawa",
+    "Trigger": {
+      "Kind": "Talk",
+      "Id": "town:sevenfold"
+    },
+    "Conditions": [
+      {
+        "Type": "QuestAvailable",
+        "Id": "q_sevenfold_lanterns"
+      }
+    ],
+    "Speakers": [
+      {
+        "Id": "hiro",
+        "Name": "Hiro Arakawa",
+        "Portrait": "monk-male-00"
+      }
+    ],
+    "Nodes": [
+      {
+        "Id": "ask",
+        "Speaker": "hiro",
+        "Choices": [
+          {
+            "Next": "yes",
+            "Effects": [
+              {
+                "Type": "StartQuest",
+                "Id": "q_sevenfold_lanterns"
+              }
+            ]
+          },
+          {
+            "Next": "no"
+          }
+        ]
+      },
+      {
+        "Id": "yes",
+        "Speaker": "hiro"
+      },
+      {
+        "Id": "no",
+        "Speaker": "hiro"
+      }
+    ]
+  },
+  {
+    "Id": "town_cinderhall_trial",
+    "Title": "Varra of the Trial-Fires",
+    "Trigger": {
+      "Kind": "Talk",
+      "Id": "town:cinderhall"
+    },
+    "Speakers": [
+      {
+        "Id": "varra",
+        "Name": "Varra",
+        "Portrait": "herald-female-00"
+      }
+    ],
+    "Nodes": [
+      {
+        "Id": "open",
+        "Speaker": "varra",
+        "Choices": [
+          {
+            "Next": "trial"
+          },
+          {
+            "Next": "throne"
+          },
+          {
+            "Next": "bye"
+          }
+        ]
+      },
+      {
+        "Id": "trial",
+        "Speaker": "varra",
+        "Next": "open"
+      },
+      {
+        "Id": "throne",
+        "Speaker": "varra",
+        "Next": "open"
+      },
+      {
+        "Id": "bye",
+        "Speaker": "varra"
+      }
+    ]
+  },
+  {
+    "Id": "town_cinderhall_forgehand",
+    "Title": "Joss Redhand",
+    "Trigger": {
+      "Kind": "Talk",
+      "Id": "town:cinderhall"
+    },
+    "Speakers": [
+      {
+        "Id": "joss",
+        "Name": "Joss",
+        "Portrait": "tinkerer-male-00"
+      }
+    ],
+    "Nodes": [
+      {
+        "Id": "open",
+        "Speaker": "joss",
+        "Choices": [
+          {
+            "Next": "glass"
+          },
+          {
+            "Next": "forges"
+          },
+          {
+            "Next": "bye"
+          }
+        ]
+      },
+      {
+        "Id": "glass",
+        "Speaker": "joss",
+        "Next": "open"
+      },
+      {
+        "Id": "forges",
+        "Speaker": "joss",
+        "Next": "open"
+      },
+      {
+        "Id": "bye",
+        "Speaker": "joss"
+      }
+    ]
+  },
+  {
+    "Id": "quest_offer_cinderhall_peppers",
+    "Title": "Oma the Breadwife",
+    "Trigger": {
+      "Kind": "Talk",
+      "Id": "town:cinderhall"
+    },
+    "Conditions": [
+      {
+        "Type": "QuestAvailable",
+        "Id": "q_cinderhall_peppers"
+      }
+    ],
+    "Speakers": [
+      {
+        "Id": "oma",
+        "Name": "Oma",
+        "Portrait": "doctor-female-00"
+      }
+    ],
+    "Nodes": [
+      {
+        "Id": "ask",
+        "Speaker": "oma",
+        "Choices": [
+          {
+            "Next": "yes",
+            "Effects": [
+              {
+                "Type": "StartQuest",
+                "Id": "q_cinderhall_peppers"
+              }
+            ]
+          },
+          {
+            "Next": "no"
+          }
+        ]
+      },
+      {
+        "Id": "yes",
+        "Speaker": "oma"
+      },
+      {
+        "Id": "no",
+        "Speaker": "oma"
+      }
+    ]
   }
 ]

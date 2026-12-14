@@ -168,5 +168,15 @@
     "Id": "q_blackwick_kilns", "Name": "Cold Kilns", "Giver": "Collier", "Theme": "bloom", "Unlock": "bloom-06",
     "Objective": { "Kind": "DefeatFamily", "Stage": "bloom-07", "Id": "phantom", "Count": 3 },
     "RewardGold": 600, "RewardItem": "hi_potion", "RewardItemCount": 2
+  },
+  {
+    "Id": "q_sevenfold_lanterns", "Name": "The Upper Lanterns", "Giver": "Shrine Keeper", "Theme": "lanternroad", "Unlock": "lanternroad-06",
+    "Objective": { "Kind": "DefeatFamily", "Id": "harpy", "Count": 4 },
+    "RewardGold": 800, "RewardItem": "hi_potion", "RewardItemCount": 3
+  },
+  {
+    "Id": "q_cinderhall_peppers", "Name": "The Pepper Terraces", "Giver": "Breadwife", "Theme": "desert", "Unlock": "desert-02",
+    "Objective": { "Kind": "DefeatFamily", "Id": "skelepede", "Count": 4 },
+    "RewardGold": 1200, "RewardItem": "greater_healing_potion", "RewardItemCount": 2
   }
 ]

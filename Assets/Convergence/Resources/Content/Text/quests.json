@@ -76,6 +76,24 @@
         "complete": "Strong enough. Let's go up."
       }
     },
+    "quest:q_cinderhall_peppers": {
+      "key": "quest:q_cinderhall_peppers",
+      "id": "quest-q-cinderhall-peppers",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bd67b5ba35ac7db123b4ff048ad2a4d14766eaf6dfe6775920e57c3fcb1b2039",
+      "about": [
+        "place-desert"
+      ],
+      "speakers": [],
+      "payload": {
+        "title": "The Pepper Terraces",
+        "brief": "Skelepedes have nested in Cinderhall's pepper terraces, and Oma the Breadwife can't bake. Clear out four of them.",
+        "giver": "$oma",
+        "complete": "The terraces are clear and the ovens are hot. Red-pepper bread, free, as promised."
+      }
+    },
     "quest:q_city_that_stopped": {
       "key": "quest:q_city_that_stopped",
       "id": "quest-q-city-that-stopped",
@@ -608,6 +626,24 @@
         "brief": "The merchant knows a sellsword in the Ember Reach. Hire them, and the merchant will throw something in.",
         "giver": "character-merchant",
         "complete": "Hired and paid. One more blade on the road."
+      }
+    },
+    "quest:q_sevenfold_lanterns": {
+      "key": "quest:q_sevenfold_lanterns",
+      "id": "quest-q-sevenfold-lanterns",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0baaf54921f756a94001065a7e7dd07bff295989b94507e6927b9758d83c8ee2",
+      "about": [
+        "place-lanternroad"
+      ],
+      "speakers": [],
+      "payload": {
+        "title": "The Upper Lanterns",
+        "brief": "Harpies keep snuffing the shrine lanterns on the Lantern Road's upper stairs, and pilgrims fall in the dark. Hiro Arakawa wants four of them driven off.",
+        "giver": "$hiro",
+        "complete": "The upper stairs are lit again, every lantern burning on someone's ash."
       }
     },
     "quest:q_travel_light": {

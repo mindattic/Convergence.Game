@@ -8456,6 +8456,49 @@
         ]
       }
     },
+    "dialogue:quest_offer_cinderhall_peppers": {
+      "key": "dialogue:quest_offer_cinderhall_peppers",
+      "id": "conversation-quest-offer-cinderhall-peppers",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c3914e40e17e31c9ea86609de5dc59fe2ed6d455d2fb0bfe9cd5a1fd11485a78",
+      "about": [],
+      "speakers": [
+        "$oma"
+      ],
+      "payload": {
+        "title": "Oma the Breadwife",
+        "start": "ask",
+        "nodes": [
+          {
+            "id": "ask",
+            "speaker": "$oma",
+            "line": "Red-pepper bread, the best in the Reach, and I can't bake a loaf. Skelepedes have nested in the pepper terraces. Clear out four and you eat free till you leave.",
+            "choices": [
+              {
+                "text": "We'll do it.",
+                "next": "yes"
+              },
+              {
+                "text": "Not now.",
+                "next": "no"
+              }
+            ]
+          },
+          {
+            "id": "yes",
+            "speaker": "$oma",
+            "line": "Four. Mind the long ones. They're quicker than they look."
+          },
+          {
+            "id": "no",
+            "speaker": "$oma",
+            "line": "Then the city eats plain bread, and complains about it."
+          }
+        ]
+      }
+    },
     "dialogue:quest_offer_city_that_stopped": {
       "key": "dialogue:quest_offer_city_that_stopped",
       "id": "conversation-quest-offer-city-that-stopped",
@@ -9696,6 +9739,49 @@
             "id": "no",
             "speaker": "character-merchant",
             "line": "Your loss. They're good."
+          }
+        ]
+      }
+    },
+    "dialogue:quest_offer_sevenfold_lanterns": {
+      "key": "dialogue:quest_offer_sevenfold_lanterns",
+      "id": "conversation-quest-offer-sevenfold-lanterns",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bcce18768f4ec9439edeb73a50cd45fdccc4cb0c72c4be32125ee7be57d5d402",
+      "about": [],
+      "speakers": [
+        "$hiro"
+      ],
+      "payload": {
+        "title": "Hiro Arakawa",
+        "start": "ask",
+        "nodes": [
+          {
+            "id": "ask",
+            "speaker": "$hiro",
+            "line": "Harpies have been snuffing the lanterns on the upper stairs. They like the dark, and pilgrims fall in it. Drive off four and I'll relight them myself.",
+            "choices": [
+              {
+                "text": "We'll do it.",
+                "next": "yes"
+              },
+              {
+                "text": "Not now.",
+                "next": "no"
+              }
+            ]
+          },
+          {
+            "id": "yes",
+            "speaker": "$hiro",
+            "line": "Four. And if you pass a lit lantern, nod to it. Someone's grandmother is in there."
+          },
+          {
+            "id": "no",
+            "speaker": "$hiro",
+            "line": "Then I'll climb with a taper and hope."
           }
         ]
       }
@@ -15345,6 +15431,114 @@
         ]
       }
     },
+    "dialogue:town_cinderhall_forgehand": {
+      "key": "dialogue:town_cinderhall_forgehand",
+      "id": "conversation-town-cinderhall-forgehand",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b03af5bc2346723a96c3253b6af1597b97ac84a97468c9953dd5366351afcd7b",
+      "about": [],
+      "speakers": [
+        "$joss"
+      ],
+      "payload": {
+        "title": "Joss Redhand",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "$joss",
+            "line": "Westerners. You came up the river? Then you passed the Choir's convoys. They're selling glass to our forges by the cartload.",
+            "choices": [
+              {
+                "text": "What glass?",
+                "next": "glass"
+              },
+              {
+                "text": "What do the forges make?",
+                "next": "forges"
+              },
+              {
+                "text": "Good luck at the anvil.",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "glass",
+            "speaker": "$joss",
+            "line": "Tithe-glass, they call it. Takes a heat like nothing else, and it hums when you quench it. The Captain sells it, the forges buy it, and nobody asks where it comes from.",
+            "next": "open"
+          },
+          {
+            "id": "forges",
+            "speaker": "$joss",
+            "line": "Blades for the court, ploughs for the farms, and lately a great deal of armour. People say it's for trade. People say a lot of things in Cinderhall.",
+            "next": "open"
+          },
+          {
+            "id": "bye",
+            "speaker": "$joss",
+            "line": "Luck's for people who don't measure."
+          }
+        ]
+      }
+    },
+    "dialogue:town_cinderhall_trial": {
+      "key": "dialogue:town_cinderhall_trial",
+      "id": "conversation-town-cinderhall-trial",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2897bf2ded69d4a920224d117f6e819376b5cc0ab3eb0b22503e1688db9ac147",
+      "about": [],
+      "speakers": [
+        "$varra"
+      ],
+      "payload": {
+        "title": "Varra of the Trial-Fires",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "$varra",
+            "line": "Mind the heat. The trial-fires have burned in that canyon for generations, and nobody's ever fed them a stick.",
+            "choices": [
+              {
+                "text": "What is the trial?",
+                "next": "trial"
+              },
+              {
+                "text": "Who sits the Flame-Throne?",
+                "next": "throne"
+              },
+              {
+                "text": "We'll keep our distance.",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "trial",
+            "speaker": "$varra",
+            "line": "Whoever wants the Flame-Throne walks the fires and speaks to the court on the far side. Most walk. Some run. A few don't come out, and the court doesn't miss them.",
+            "next": "open"
+          },
+          {
+            "id": "throne",
+            "speaker": "$varra",
+            "line": "Whoever walked last. The court argues whether to trade with the west or raid it, the way it has since my grandmother's grandmother. The Throne listens, then decides.",
+            "next": "open"
+          },
+          {
+            "id": "bye",
+            "speaker": "$varra",
+            "line": "Wise. Distance is how you grow old here."
+          }
+        ]
+      }
+    },
     "dialogue:town_harrowmere_factor": {
       "key": "dialogue:town_harrowmere_factor",
       "id": "conversation-town-harrowmere-factor",
@@ -15449,6 +15643,114 @@
             "id": "bye",
             "speaker": "$ines",
             "line": "Luck is for gamblers. I have a measuring rope."
+          }
+        ]
+      }
+    },
+    "dialogue:town_sevenfold_shrine": {
+      "key": "dialogue:town_sevenfold_shrine",
+      "id": "conversation-town-sevenfold-shrine",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f29c9fba0037bd5570722100aeef7ebbde9803372d0b88ad53320ca2e4242793",
+      "about": [],
+      "speakers": [
+        "$hiro"
+      ],
+      "payload": {
+        "title": "Hiro Arakawa",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "$hiro",
+            "line": "Welcome to the third lantern. My family has kept it lit for longer than the gate has had a name.",
+            "choices": [
+              {
+                "text": "What's in the lanterns?",
+                "next": "ash"
+              },
+              {
+                "text": "What do Arakawas learn?",
+                "next": "learn"
+              },
+              {
+                "text": "Peace on your lantern.",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "ash",
+            "speaker": "$hiro",
+            "line": "Ash. Ours, our parents', theirs. When we die we go in the lantern, and we light the road for whoever comes next. It's a good job for the dead.",
+            "next": "open"
+          },
+          {
+            "id": "learn",
+            "speaker": "$hiro",
+            "line": "A blade and a recipe, every child. The blade for the stairs, the recipe for the winter. My pickles are better than my swordwork, but don't tell my aunt.",
+            "next": "open"
+          },
+          {
+            "id": "bye",
+            "speaker": "$hiro",
+            "line": "And on yours."
+          }
+        ]
+      }
+    },
+    "dialogue:town_sevenfold_toll": {
+      "key": "dialogue:town_sevenfold_toll",
+      "id": "conversation-town-sevenfold-toll",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ff920728f5dc056471054538569f48be2008d849b58424731c78a022e24c85c5",
+      "about": [],
+      "speakers": [
+        "$kaede"
+      ],
+      "payload": {
+        "title": "Kaede the Toll-Warden",
+        "start": "open",
+        "nodes": [
+          {
+            "id": "open",
+            "speaker": "$kaede",
+            "line": "Seven gates, seven schools, seven tolls. Your caravan's paid through. You'd be amazed how many try to argue.",
+            "choices": [
+              {
+                "text": "Who keeps the road?",
+                "next": "council"
+              },
+              {
+                "text": "What happened here, long ago?",
+                "next": "treaty"
+              },
+              {
+                "text": "Safe travels.",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "council",
+            "speaker": "$kaede",
+            "line": "The Lantern Council: the heads of the sword-schools and the shrines. The tolls keep the stairs clear and the lamps lit. The merchants who pay them want a say in how. That argument is older than I am.",
+            "next": "open"
+          },
+          {
+            "id": "treaty",
+            "speaker": "$kaede",
+            "line": "The Ember Wars ended here, two hundred years ago. Cinderhall's raiders and the west signed a treaty in the gatehouse. The table's still there. Nobody sits at it.",
+            "next": "open"
+          },
+          {
+            "id": "bye",
+            "speaker": "$kaede",
+            "line": "Travel's never safe up here. Only tolled."
           }
         ]
       }

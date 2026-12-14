@@ -27356,6 +27356,50 @@
         "short": "Flame oil, a fire-forged hand axe and an ember ring, sold off the kiln-carts."
       }
     },
+    "settlement:cinderhall": {
+      "key": "settlement:cinderhall",
+      "id": "description-settlement-cinderhall",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:682c9243b36573288301433112a63bf5d9adfce2d68dcec1dca6990b99867d64",
+      "about": [
+        "place-desert"
+      ],
+      "speakers": [],
+      "payload": {
+        "name": "Cinderhall",
+        "short": "The Ember's capital by the red rivers, where the Flame-Throne is won by walking the trial-fires."
+      }
+    },
+    "settlement:cinderhall/vendor/apothecary": {
+      "key": "settlement:cinderhall/vendor/apothecary",
+      "id": "description-settlement-cinderhall-vendor-apothecary",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a623c88dd412f36db2f6bc3daf88fc05eaf13e8b0408129bb4fd390b1aa013fd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Red River Apothecary",
+        "short": "Strong healing draughts and mana potions, brewed with river water that runs red."
+      }
+    },
+    "settlement:cinderhall/vendor/trialforge": {
+      "key": "settlement:cinderhall/vendor/trialforge",
+      "id": "description-settlement-cinderhall-vendor-trialforge",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:082d7d01d8848d6caa07960d770ad0c2d893961355a37441f47598f7184b4f60",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Trial Forge",
+        "short": "Cinderhall steel: a sandmaw-fang knife and chitin plate cut from the canyon's beasts."
+      }
+    },
     "settlement:harrowmere": {
       "key": "settlement:harrowmere",
       "id": "description-settlement-harrowmere",
@@ -27398,6 +27442,50 @@
       "payload": {
         "name": "Tallow Quartermaster",
         "short": "House Tallow's spare militia kit, sold to anyone fighting the Choir."
+      }
+    },
+    "settlement:sevenfold": {
+      "key": "settlement:sevenfold",
+      "id": "description-settlement-sevenfold",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:da355c364c43044ef3ac15605255c2b58abc9c25d6a519e58b53c0d78ed5f73a",
+      "about": [
+        "place-lanternroad"
+      ],
+      "speakers": [],
+      "payload": {
+        "name": "Sevenfold Gate",
+        "short": "The pass town at the top of the Lantern Road: seven gates, seven sword-schools, seven tolls, and the gatehouse where the Ember Wars ended."
+      }
+    },
+    "settlement:sevenfold/vendor/armoury": {
+      "key": "settlement:sevenfold/vendor/armoury",
+      "id": "description-settlement-sevenfold-vendor-armoury",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:72e30888c819a198169b1fda52dcf5e5be4de24057e9130954792739d7c94f37",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Iron Stair Armoury",
+        "short": "A sword-school's spare steel: an oni-forged katana, a pilgrim's staff and a stormglass pendant."
+      }
+    },
+    "settlement:sevenfold/vendor/lanternwright": {
+      "key": "settlement:sevenfold/vendor/lanternwright",
+      "id": "description-settlement-sevenfold-vendor-lanternwright",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7d200a87bd94e611b15ba65a33d74714c4907cacb22515a40ec3922d429e0151",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "name": "Lanternwright",
+        "short": "Shrine lanterns that see through mist, sleep darts and strong ether, from the Arakawas' workshop."
       }
     },
     "settlement:tithe": {
