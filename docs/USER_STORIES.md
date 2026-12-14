@@ -3437,3 +3437,4 @@ Open design questions that gate future stories live in [BIBLE §29](BIBLE.md#29-
 | GG-T3014 | 2026-12-14 | fix | closed | The Reddenwood opens the top shop and recipe tier in region 2 | — |
 | GG-T3015 | 2026-12-14 | fix | closed | Ten materials are on the shelf before their first drop | — |
 | GG-T3016 | 2026-12-14 | fix | closed | Set recipes open one or two regions after their level | — |
+| GG-T3017 | 2026-12-14 | docs | open | Sync docs/USER_STORIES.md ticket-status table with current tickets database | — |
