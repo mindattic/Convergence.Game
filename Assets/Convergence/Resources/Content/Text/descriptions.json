@@ -5483,11 +5483,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:2ffa4d1d9511b92451cfaeeb585ba9f529d1208779ce243af8e3915bf954c66a",
+      "hash": "sha256:61c5e3de683efbed069356fa38fc5fd310634bd33c836e8ec7c0403b9d8b8cff",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "Over the Pass. The caravan climbs the Lantern Road, through gorges where the lanterns are kept lit and pilgrims ask no questions. A shrine mural shows a night sky with the Moon alone."
+        "long": "Over the Pass. The caravan climbs the Lantern Road through the sword-schools' tolls to Sevenfold Gate. At the top of the pass a shrine keeps its lamps lit without oil, and a mural behind them shows Halcyon's commanders in procession."
       }
     },
     "codex:story/chapter/ch02": {
@@ -5496,11 +5496,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:9f7d1de1beac47148ac3eb54e65929a314826efa74661e164e8b9b77a4c75ab2",
+      "hash": "sha256:3294716e8d701fb6acb95bea5a6e597c7a4d801d085cb1e24d6adc33bb1e7066",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "The Grounded Arks. In the fens lie Halcyon's Arks, ships built to escape the Somnolith's pull and thrown inland by the tides the night Halcyon fell. Halcyon tried to run."
+        "long": "The Grounded Arks. Below the pass lies the Arkgrave, where Halcyon's Arks, built to escape, were thrown inland the night Halcyon fell. Halcyon tried to run. An Ark door opens for the Commander, and the Choir notices."
       }
     },
     "codex:story/chapter/ch03": {
@@ -5509,11 +5509,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:12f2ebfa853c6be29fe8a4da840b4ad813afadc1db0a5a1afe2b437bc49d38bd",
+      "hash": "sha256:aa6b9e93d233bc000d31d366831bf32ba03cf5753be5538825c597d186f68f07",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "Where the Beams Go. Across the Anchor Wastes the party follows Halcyon's great arches to find out what they were built to do."
+        "long": "Into the Hoarfrost. Under Halcyon's blue arches the herding clans winter beside the Choir's white dome, the Still, and the Ember's chain wardens mean to open the region's engine their own way. The party follows the beams to find out where the tithe goes."
       }
     },
     "codex:story/chapter/ch04": {
@@ -5535,11 +5535,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:9a42e4b5db8fecbe6f6ab9af24fcbe301d1fbefdd6b74a59caba23dd91ae389a",
+      "hash": "sha256:591edea19afc2573e2abd123115e2231ce98d00175102d4b27867028a0342fc2",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "What Came Down. After the Hierarch, the crew go into the Bloom, where pieces of the Somnolith came down and took root: red blossom and moss over the Choir's broken white pillars, and the Wild living among them. The Red Seal's last wardens burn it. What is coming is not only death."
+        "long": "Into the Reddenwood. Through the Free Holds' Inner Wall the caravan leaves the moors for an old red-leaved forest over the Road Builders' ruins, where charcoal burners work the clearings and the Rooted Templars keep a chapterhouse over the oldest bridge. The second engine sleeps beneath it."
       }
     },
     "codex:story/chapter/ch07": {
@@ -5548,11 +5548,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:20cb1d3f690f69690afef44db695efaac800da109c729e82cf235eca3c599b55",
+      "hash": "sha256:36b69f982f9c0752ee6c57b7a030c5853469b867ade3777cc4d2465c17b2ce20",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "The March on the Anchors. The Ember march out of the deep Shardfall, where the shell is still breaking, to open every tap on the Anchors at once and drag the Somnolith down. The crew go under the arches to meet them."
+        "long": "Into the Ember Reach. Hunted now by the Choir, the caravan follows the Captain into the Ember's red canyons, where the Flame-Throne is won by trial at Cinderhall and a Halcyon war-frame walks with no one inside."
       }
     },
     "codex:story/chapter/ch08": {
@@ -5561,11 +5561,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:b01c9f8830ebc99979baba25e15c3c2f6a667772626450927120416a48e2e34b",
+      "hash": "sha256:3247876c457f6869abe012c4c5e9a53c13243bec442a359c3123325b37da7ade",
       "about": [],
       "speakers": [],
       "payload": {
-        "long": "Morrow Holds. In Morrow's Shadow the Somnolith fills the sky, its crystals close enough to count, with the Moon a small, steady disc beside it. The Demon Lord calls it down. The Anchors hold, and what happens next is the Commander's to choose."
+        "long": "Into the Ashfells. With the Captain fallen at last, the road climbs into black glass and smoke: miners' country, where the exiled Infernalists keep their fires and the Demon Lord has fed on an engine longer than anyone has counted."
       }
     },
     "codex:story/dialogue/boss_intro_cathedral": {
