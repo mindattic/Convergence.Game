@@ -476,6 +476,13 @@
     "Term": "Pouncer"
   },
   {
+    "Id": "coiler",
+    "Term": "Coiler",
+    "Aliases": [
+      "Coilers"
+    ]
+  },
+  {
     "Id": "mauler",
     "Term": "Mauler"
   },

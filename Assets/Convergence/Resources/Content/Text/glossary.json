@@ -802,6 +802,22 @@
         "definition": "Something new in the Codex you haven't read yet. Open it to read; the badge clears once you have."
       }
     },
+    "glossary:coiler": {
+      "key": "glossary:coiler",
+      "id": "glossary-coiler",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4396aa569fd3686b07a527f611a8977a7aa876dbeca90a890f75355e3b66950b",
+      "about": [
+        "concept-coiler"
+      ],
+      "speakers": [],
+      "payload": {
+        "term": "Coiler",
+        "definition": "Moves like a snake: its armored body trails behind its head and blocks the way. Only the last piece of its body can be hurt, so cut it down from the tail."
+      }
+    },
     "glossary:combo": {
       "key": "glossary:combo",
       "id": "glossary-combo",
