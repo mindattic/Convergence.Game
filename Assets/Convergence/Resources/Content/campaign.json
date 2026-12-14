@@ -205,6 +205,7 @@
         { "Kind": "Dialogue", "Id": "desert_aetherist" },
         { "Kind": "Dialogue", "Id": "boss_intro_desert" },
         { "Kind": "Stage", "Id": "desert-03" },
+        { "Kind": "Settlement", "Id": "cinderhall" },
         { "Kind": "Stage", "Id": "desert-08" },
         { "Kind": "Stage", "Id": "desert-09" },
         { "Kind": "Dialogue", "Id": "desert2_party_talk" },

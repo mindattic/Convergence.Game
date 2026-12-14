@@ -774,7 +774,7 @@
       {
         "Enemies": [
           {
-            "Class": "scorpion",
+            "Class": "lurker01",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -790,19 +790,19 @@
       {
         "Enemies": [
           {
-            "Class": "vulture",
+            "Class": "marshshambler03",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "vulture",
+            "Class": "marshshambler03",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "flyingmonkey",
+            "Class": "soldier00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -812,29 +812,13 @@
       {
         "Enemies": [
           {
-            "Class": "infernalist02",
+            "Class": "frog02",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "infernalist01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "purpleprototype00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "scorpion",
+            "Class": "lurker01",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -850,13 +834,41 @@
       {
         "Enemies": [
           {
-            "Class": "mechaarmor00",
+            "Class": "lurker01",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "soldier00",
+            "Class": "sandmaw",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "skelepede00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "scorpion",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "scorpion",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "vulture",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -875,26 +887,6 @@
     "IsTest": false,
     "Waves": [
       {
-        "Enemies": [
-          {
-            "Class": "vulture",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "soldier00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "scorpion",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ],
         "Guests": [
           {
             "Class": "dervish",
@@ -902,24 +894,16 @@
             "X": 0,
             "Y": 5
           }
-        ]
-      },
-      {
+        ],
         "Enemies": [
           {
-            "Class": "infernalist01",
+            "Class": "skelepede00",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "infernalist04",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "sandmaw",
+            "Class": "techgremlin00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -929,35 +913,35 @@
       {
         "Enemies": [
           {
-            "Class": "purpleprototype02",
+            "Class": "frog02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "lurker01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "marshshambler03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "sandmaw",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
             "Class": "soldier00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "techgremlin01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "mechaarmor02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "techgremlin02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -973,7 +957,29 @@
       {
         "Enemies": [
           {
-            "Class": "sandmaw",
+            "Class": "scorpion",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "techgremlin00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "vulture",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "scorpion",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -985,7 +991,7 @@
             "Y": -1
           },
           {
-            "Class": "soldier03",
+            "Class": "skelepede00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -1007,26 +1013,6 @@
     "IsTest": false,
     "Waves": [
       {
-        "Enemies": [
-          {
-            "Class": "scorpion",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "scorpion",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "vulture",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ],
         "Recruitables": [
           {
             "Class": "sellsword",
@@ -1041,24 +1027,16 @@
               }
             ]
           }
-        ]
-      },
-      {
+        ],
         "Enemies": [
           {
-            "Class": "hellspawn01",
+            "Class": "infernalist01",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "hellspawn02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "infernalist03",
+            "Class": "steppinrazor00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -1067,28 +1045,6 @@
       },
       {
         "Enemies": [
-          {
-            "Class": "purpleprototype04",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "mechaarmor00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "hellspawn04",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
           {
             "Class": "hellspawn03",
             "Level": 1,
@@ -1096,13 +1052,57 @@
             "Y": -1
           },
           {
-            "Class": "techgremlin00",
+            "Class": "steppinrazor01",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "vulture",
+            "Class": "steppinrazor02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "soldier00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "steppinrazor05",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "steppinrazor05",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "hellspawn03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "purpleprototype00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "techgremlin01",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -1124,11 +1124,17 @@
             "Y": -1
           },
           {
-            "Class": "mechaarmor01",
-            "RuleBreak": "AxisWard",
+            "Class": "soldier03",
             "Level": 1,
             "X": -1,
             "Y": -1
+          },
+          {
+            "Class": "mechaarmor01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1,
+            "RuleBreak": "AxisWard"
           }
         ]
       }
@@ -3895,13 +3901,13 @@
       {
         "Enemies": [
           {
-            "Class": "techgremlin00",
+            "Class": "purpleprototype02",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "shardskitter",
+            "Class": "sandmaw",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -3911,23 +3917,7 @@
       {
         "Enemies": [
           {
-            "Class": "captain",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "soldier00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "mechaarmor00",
+            "Class": "crystalbrute",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -3943,13 +3933,19 @@
       {
         "Enemies": [
           {
-            "Class": "flyingmonkey",
+            "Class": "shardskitter",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "crystalbrute",
+            "Class": "soldier00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "techgremlin00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -3959,13 +3955,41 @@
       {
         "Enemies": [
           {
-            "Class": "scorpion",
+            "Class": "infernalist01",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "sandmaw",
+            "Class": "purpleprototype02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "scorpion",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "mechaarmor00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "mechaarmor00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "purpleprototype02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -3989,7 +4013,7 @@
       {
         "Enemies": [
           {
-            "Class": "purpleprototype00",
+            "Class": "infernalist01",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -4005,13 +4029,19 @@
       {
         "Enemies": [
           {
-            "Class": "mechaarmor01",
+            "Class": "purpleprototype02",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "crystalbrute",
+            "Class": "shardskitter",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "soldier00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -4020,6 +4050,34 @@
       },
       {
         "Enemies": [
+          {
+            "Class": "sandmaw",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "techgremlin00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "techgremlin00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "crystalbrute",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
           {
             "Class": "scorpion",
             "Level": 1,
@@ -4037,26 +4095,11 @@
       {
         "Enemies": [
           {
-            "Class": "purpleprototype03",
+            "Class": "crystalbrute",
             "Level": 1,
             "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "shardcaller",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "greatsandmaw",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
+            "Y": -1,
+            "RuleBreak": "GravityStamp"
           },
           {
             "Class": "captain",
@@ -4065,7 +4108,7 @@
             "Y": -1
           },
           {
-            "Class": "crystalbrute",
+            "Class": "greatsandmaw",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -8277,7 +8320,7 @@
       {
         "Enemies": [
           {
-            "Class": "scorpion",
+            "Class": "purpleprototype00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -8293,7 +8336,51 @@
       {
         "Enemies": [
           {
+            "Class": "sandmaw",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
             "Class": "steppinrazor00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "steppinrazor01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "soldier00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "techgremlin01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "vulture",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "scorpion",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -8305,7 +8392,7 @@
             "Y": -1
           },
           {
-            "Class": "steppinrazor01",
+            "Class": "techgremlin02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -8315,35 +8402,7 @@
       {
         "Enemies": [
           {
-            "Class": "steppinrazor01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "steppinrazor02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "sandmaw",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "skelepede02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "steppinrazor04",
+            "Class": "infernalist01",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -8355,35 +8414,7 @@
             "Y": -1
           },
           {
-            "Class": "scorpion",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "mechaarmor00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "scorpion",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "skelepede00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "steppinrazor05",
+            "Class": "mechaarmor02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -8404,7 +8435,7 @@
       {
         "Enemies": [
           {
-            "Class": "skelepede01",
+            "Class": "steppinrazor00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -8414,19 +8445,25 @@
             "Level": 1,
             "X": -1,
             "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
+          },
           {
             "Class": "steppinrazor02",
             "Level": 1,
             "X": -1,
             "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "sandmaw",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
           },
           {
-            "Class": "skelepede02",
+            "Class": "soldier00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -8442,19 +8479,19 @@
       {
         "Enemies": [
           {
-            "Class": "steppinrazor04",
+            "Class": "crystalbrute",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "mechaarmor00",
+            "Class": "steppinrazor05",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "mechaarmor01",
+            "Class": "vulture",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -8476,12 +8513,6 @@
             "Y": -1
           },
           {
-            "Class": "steppinrazor00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
             "Class": "skelepede01",
             "Level": 1,
             "X": -1,
@@ -8492,25 +8523,25 @@
       {
         "Enemies": [
           {
-            "Class": "steppinrazor00",
+            "Class": "purpleprototype00",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "skelepede01",
+            "Class": "skelepede02",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "steppinrazor01",
+            "Class": "techgremlin01",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "mechaarmor02",
+            "Class": "techgremlin02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -8531,67 +8562,7 @@
       {
         "Enemies": [
           {
-            "Class": "skelepede02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "steppinrazor04",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "mechaarmor00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "scorpion",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "skelepede00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "skelepede00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
             "Class": "steppinrazor00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "crystalbrute",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "skelepede01",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -8603,13 +8574,7 @@
             "Y": -1
           },
           {
-            "Class": "steppinrazor02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "skelepede02",
+            "Class": "steppinrazor04",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -8619,25 +8584,91 @@
       {
         "Enemies": [
           {
+            "Class": "purpleprototype00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "scorpion",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
             "Class": "steppinrazor02",
             "Level": 1,
             "X": -1,
             "Y": -1
-          },
+          }
+        ]
+      },
+      {
+        "Enemies": [
           {
-            "Class": "skelepede02",
+            "Class": "infernalist01",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "steppinrazor04",
+            "Class": "skelepede00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "skelepede01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "crystalbrute",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "mechaarmor00",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
             "Class": "sandmaw",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "mechaarmor02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "soldier00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "techgremlin01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "techgremlin02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -8658,51 +8689,13 @@
       {
         "Enemies": [
           {
-            "Class": "scorpion",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "skelepede00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
             "Class": "steppinrazor00",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "skelepede01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
             "Class": "steppinrazor01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "steppinrazor01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "steppinrazor02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -8718,25 +8711,19 @@
       {
         "Enemies": [
           {
-            "Class": "skelepede02",
+            "Class": "sandmaw",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "steppinrazor04",
+            "Class": "steppinrazor02",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "mechaarmor00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "scorpion",
+            "Class": "vulture",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -8746,11 +8733,49 @@
       {
         "Enemies": [
           {
+            "Class": "infernalist01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
             "Class": "mechaarmor00",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
+          {
+            "Class": "soldier00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "crystalbrute",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "mechaarmor02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "skelepede00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
           {
             "Class": "scorpion",
             "Level": 1,
@@ -8758,13 +8783,19 @@
             "Y": -1
           },
           {
-            "Class": "sandmaw",
+            "Class": "skelepede01",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "mechaarmor01",
+            "Class": "skelepede02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "steppinrazor04",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -8785,29 +8816,13 @@
       {
         "Enemies": [
           {
-            "Class": "skelepede01",
+            "Class": "hellspawn03",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "steppinrazor01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "infernalist01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "skelepede02",
+            "Class": "infernalist03",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -8823,13 +8838,13 @@
       {
         "Enemies": [
           {
-            "Class": "steppinrazor04",
+            "Class": "hellspawn02",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "mechaarmor00",
+            "Class": "infernalist04",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -8845,19 +8860,41 @@
       {
         "Enemies": [
           {
-            "Class": "infernalist01",
+            "Class": "crystalbrute",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "skelepede00",
+            "Class": "hellspawn01",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "steppinrazor00",
+            "Class": "hellspawn04",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "infernalist02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "infernalist02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "infernalist03",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -8873,25 +8910,25 @@
       {
         "Enemies": [
           {
-            "Class": "steppinrazor00",
+            "Class": "hellspawn03",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "skelepede01",
+            "Class": "hellspawn03",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "mechaarmor01",
+            "Class": "hellspawn04",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "crystalbrute",
+            "Class": "hellspawn04",
             "Level": 1,
             "X": -1,
             "Y": -1
