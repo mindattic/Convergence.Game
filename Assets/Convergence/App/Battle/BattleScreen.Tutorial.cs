@@ -67,6 +67,7 @@ namespace Convergence.App
         }
 
         /// <summary>GG-T1377: the battle lessons by id, in their first-battle order; a drill's stage picks and places them.</summary>
+        // GG-T3004: Core's StageLessonDef.Ids (what a stage's Lessons may name) lists these ids; add or retire one in both.
         private static readonly Lesson[] AllLessons =
         {
             new Lesson { Id = "pincer", Title = "Pincer it", DemoMove = true, Waits = true, Scene = "pincer",

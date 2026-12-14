@@ -136,11 +136,13 @@ namespace Convergence.Core.Content
         public int Wave;
         public string FocusRole;
 
-        /// <summary>The battle lessons (BattleScreen.Tutorial.cs), in their first-battle order.</summary>
+        /// <summary>The battle lessons, exactly BattleScreen.Tutorial.cs's AllLessons in their first-battle order (GG-T3004:
+        /// keep the two in step, or a stage's lesson is refused or, worse, passes and shows nothing). immune and bolt are the
+        /// Ward-Engine lessons of prologue-ward (GG-T2081).</summary>
         public static readonly string[] Ids =
         {
-            "move", "pincer", "read", "shove", "hold", "orbs", "mana", "chain", "support", "spell", "buffs", "timeline",
-            "taunt", "guard", "pickup", "interrupt", "plate", "ready",
+            "pincer", "read", "shove", "hold", "chain", "support", "spell", "buffs", "timeline",
+            "taunt", "guard", "pickup", "interrupt", "plate", "immune", "bolt",
         };
     }
 
