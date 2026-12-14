@@ -193,6 +193,7 @@ namespace Convergence.Tests
                 ["desert-05"] = ("crystalbrute", RuleBreak.GravityStamp), // GG-T2643: the Crystal Brute, the Ember Reach's Guardian, more stone than beast
                 ["swamp-03"] = ("swampmistress00", RuleBreak.MireSwap),
                 ["cave-03"] = ("cyclops02", RuleBreak.GravityStamp),
+                ["cave-05"] = ("chainwarden", RuleBreak.GravityStamp), // GG-T2645: the Chain Warden, the Hoarfrost's Guardian, reels the crew in on its chains
                 ["still-03"] = ("chronomancer", RuleBreak.TwinTurn), // GG-T344: the keeper of the Still's clocks
                 ["cityruins-03"] = ("ceramicknight06", RuleBreak.AxisWard), // GG-T350: a Kiln Guard captain holds the spire stair
                 ["cathedral-03"] = ("hierarch", RuleBreak.Undying), // GG-T350: the Hierarch, at the top of the spire

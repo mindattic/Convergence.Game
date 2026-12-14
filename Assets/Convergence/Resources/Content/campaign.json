@@ -263,6 +263,7 @@
         { "Kind": "Dialogue", "Id": "still_party_talk" },
         { "Kind": "Stage", "Id": "still-01" },
         { "Kind": "Stage", "Id": "still-02" },
+        { "Kind": "Settlement", "Id": "whitefold" },
         { "Kind": "Dialogue", "Id": "boss_intro_still" },
         { "Kind": "Stage", "Id": "still-03" },
         { "Kind": "Stage", "Id": "cave-06" },
