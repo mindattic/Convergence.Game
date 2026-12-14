@@ -445,7 +445,9 @@ namespace Convergence.Core.Content
                     if (e.Effects.Count == 0) p.Add($"{w} event {e.Id}: no Effects");
                     ValidateEffects(db, e.Effects, $"{w} event {e.Id}", p);
                 }
-                if (r.Hooks.Count == 0 && r.Events.Count == 0) p.Add($"{w}: no Hooks (nothing would ever run it)");
+                // GG-T3008: a rule that only carries TileStates (smoke, slime globs, substitution logs, Choir runes) runs through
+                // the abilities that mark its states (ContentDb.TileStateRule), not through hooks.
+                if (r.Hooks.Count == 0 && r.Events.Count == 0 && r.TileStates.Count == 0) p.Add($"{w}: no Hooks (nothing would ever run it)");
                 for (int i = 0; i < r.Hooks.Count; i++)
                 {
                     var h = r.Hooks[i];
