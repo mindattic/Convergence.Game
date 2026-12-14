@@ -54,8 +54,10 @@ namespace Convergence.Meta
         }
 
         /// <summary>An armor-set piece's recipe opens no earlier than its set's level band: the highest set
-        /// <see cref="ArmorSetDef.Level"/> in tier 1, 2, ... 7; anything above is tier 8.</summary>
-        public static readonly int[] SetLevelCeiling = { 2, 3, 8, 11, 14, 18, 25 };
+        /// <see cref="ArmorSetDef.Level"/> in tier 1, 2, ... 7; anything above is tier 8. Tier N is region N (OpensAfter) and
+        /// region N's level band is 5N-4..5N (docs/REGIONS.md), so a set opens with the region of its level. GG-T3016: the old
+        /// ceilings (2, 3, 8, 11, 14, 18, 25, from GG-T538's shorter road) opened mid sets one or two regions after their level.</summary>
+        public static readonly int[] SetLevelCeiling = { 5, 10, 15, 20, 25, 30, 35 };
 
         /// <summary>Station rank thresholds (total station XP to reach Apprentice, Journeyman, Master). A forge or brew gives
         /// <see cref="Crafting.CraftXp"/>, a repair <see cref="Repair.RepairXp"/>, a salvage <see cref="Crafting.SalvageXp"/>.</summary>

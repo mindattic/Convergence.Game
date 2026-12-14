@@ -5105,7 +5105,7 @@ in one class, `Meta/VendorTiers.cs`:
   where it first drops). A Forge, Upgrade or Alchemy recipe's tier is **derived** (`VendorTiers.RecipeTier`): the latest
   tier any of its inputs or its base item can first be had at (dropped in a campaign region, chests included; bought; or
   made by another recipe), floored by its result's rarity band (Common 1, Uncommon 2, Rare 3, Epic 5, Legendary 7) and,
-  for a set piece, by its set's level band (`SetLevelCeiling`). Content added later is tiered without new fields. The
+  for a set piece, by its set's level band (`SetLevelCeiling`: 5, 10 ... 35, a set opening with the region of its level, GG-T3016). Content added later is tiered without new fields. The
   Enchantress keeps her own gate (the Alchemist's rank, §25.3.4).
 - **Training ranks.** The station ranks of §24.6.1 (`StationProgress`, now reading `VendorTiers.RankXp`): every forge and
   brew is 15 XP, a repair or salvage 8, so about 10 forges or brews make Journeyman and 30 make Master. A rank opens the
