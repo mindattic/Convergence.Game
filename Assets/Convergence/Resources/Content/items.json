@@ -2607,7 +2607,7 @@
     "OnUseAbility": null,
     "Resistances": {},
     "SoldByVendor": true,
-    "ShopTier": 3,
+    "ShopTier": 4,
     "Icon": null
   },
   {
@@ -2694,7 +2694,7 @@
     "OnUseAbility": null,
     "Resistances": {},
     "SoldByVendor": true,
-    "ShopTier": 4,
+    "ShopTier": 5,
     "Icon": null
   },
   {
@@ -2723,7 +2723,7 @@
     "OnUseAbility": null,
     "Resistances": {},
     "SoldByVendor": true,
-    "ShopTier": 4,
+    "ShopTier": 5,
     "Icon": null
   },
   {
@@ -2752,7 +2752,7 @@
     "OnUseAbility": null,
     "Resistances": {},
     "SoldByVendor": true,
-    "ShopTier": 4,
+    "ShopTier": 6,
     "Icon": null
   },
   {
@@ -2781,7 +2781,7 @@
     "OnUseAbility": null,
     "Resistances": {},
     "SoldByVendor": true,
-    "ShopTier": 4,
+    "ShopTier": 6,
     "Icon": null
   },
   {
@@ -2810,7 +2810,7 @@
     "OnUseAbility": null,
     "Resistances": {},
     "SoldByVendor": true,
-    "ShopTier": 4,
+    "ShopTier": 6,
     "Icon": null
   },
   {
@@ -2983,7 +2983,7 @@
     "OnUseAbility": null,
     "Resistances": {},
     "SoldByVendor": true,
-    "ShopTier": 2,
+    "ShopTier": 6,
     "Icon": null
   },
   {
@@ -3012,7 +3012,7 @@
     "OnUseAbility": null,
     "Resistances": {},
     "SoldByVendor": true,
-    "ShopTier": 6,
+    "ShopTier": 8,
     "Icon": null
   },
   {
@@ -3213,7 +3213,7 @@
     "OnUseAbility": null,
     "Resistances": {},
     "SoldByVendor": true,
-    "ShopTier": 6,
+    "ShopTier": 7,
     "Icon": null
   },
   {
@@ -3299,7 +3299,7 @@
     "OnUseAbility": null,
     "Resistances": {},
     "SoldByVendor": true,
-    "ShopTier": 7,
+    "ShopTier": 8,
     "Icon": null
   },
   {
