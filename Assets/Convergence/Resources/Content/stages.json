@@ -1146,11 +1146,37 @@
       {
         "Enemies": [
           {
+            "Class": "harpy02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "harpy02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
             "Class": "frog00",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
+          {
+            "Class": "lurker00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
           {
             "Class": "frog01",
             "Level": 1,
@@ -1168,21 +1194,11 @@
       {
         "Enemies": [
           {
-            "Class": "lurker00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
             "Class": "lurker01",
             "Level": 1,
             "X": -1,
             "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
+          },
           {
             "Class": "marshshambler00",
             "Level": 1,
@@ -1200,29 +1216,19 @@
       {
         "Enemies": [
           {
-            "Class": "treegolem00",
+            "Class": "frog00",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "treegolem01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "marshshambler03",
+            "Class": "oni00",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "lich",
+            "Class": "oni00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -1241,26 +1247,26 @@
     "IsTest": false,
     "Waves": [
       {
-        "Enemies": [
-          {
-            "Class": "lurker01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "marshshambler01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ],
         "Guests": [
           {
             "Class": "drifter",
             "Level": 1,
             "X": 5,
             "Y": 5
+          }
+        ],
+        "Enemies": [
+          {
+            "Class": "lurker00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "lurker01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
           }
         ]
       },
@@ -1283,13 +1289,19 @@
       {
         "Enemies": [
           {
-            "Class": "treegolem02",
+            "Class": "harpy02",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "treegolem03",
+            "Class": "marshshambler01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "oni00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -1299,13 +1311,19 @@
       {
         "Enemies": [
           {
-            "Class": "frog02",
+            "Class": "frog01",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "frog03",
+            "Class": "harpy02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "harpy02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -1315,7 +1333,19 @@
       {
         "Enemies": [
           {
-            "Class": "naga00",
+            "Class": "harpy02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "toad00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "toad00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -1346,41 +1376,29 @@
       {
         "Enemies": [
           {
-            "Class": "frog03",
+            "Class": "hag01",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "undead00",
+            "Class": "naga00",
             "Level": 1,
             "X": -1,
             "Y": -1
-          },
+          }
+        ]
+      },
+      {
+        "Enemies": [
           {
             "Class": "frog01",
             "Level": 1,
             "X": -1,
             "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "lurker00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
           },
           {
-            "Class": "lurker01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "lurker02",
+            "Class": "frog02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -1390,47 +1408,8 @@
       {
         "Enemies": [
           {
-            "Class": "marshshambler00",
+            "Class": "hag00",
             "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "marshshambler01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "marshshambler03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "treegolem04",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "treegolem06",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "swampmistress00",
-            "RuleBreak": "MireSwap",
-            "Level": 5,
             "X": -1,
             "Y": -1
           },
@@ -1442,6 +1421,57 @@
           },
           {
             "Class": "hag03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "frog03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "lurker00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "lurker01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "swampmistress00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1,
+            "RuleBreak": "MireSwap"
+          },
+          {
+            "Class": "hag02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "hag03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "marshshambler03",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -4059,7 +4089,23 @@
       {
         "Enemies": [
           {
-            "Class": "frog03",
+            "Class": "hag01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "hag02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "lurker02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -4075,6 +4121,50 @@
       {
         "Enemies": [
           {
+            "Class": "frog03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "ghost",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "marshshambler03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "marshshambler03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "naga00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "arkgravenaga",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
             "Class": "lurker02",
             "Level": 1,
             "X": -1,
@@ -4082,54 +4172,6 @@
           },
           {
             "Class": "stormcaller",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "hag00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "hag01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "ironbarkgolem",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "bloatdrowner",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "marshshambler01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "lurker02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -4153,13 +4195,13 @@
       {
         "Enemies": [
           {
-            "Class": "frog01",
+            "Class": "hag01",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "stormcaller",
+            "Class": "lurker02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -4169,23 +4211,23 @@
       {
         "Enemies": [
           {
-            "Class": "treegolem04",
+            "Class": "frog03",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
-          {
-            "Class": "ironbarkgolem",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
           {
             "Class": "hag02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "stormcaller",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -4201,13 +4243,19 @@
       {
         "Enemies": [
           {
-            "Class": "lurker01",
+            "Class": "hag01",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "stormcaller",
+            "Class": "marshshambler03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "naga00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -4217,19 +4265,19 @@
       {
         "Enemies": [
           {
-            "Class": "arkgravenaga",
+            "Class": "bloatdrowner",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "swampmistress00",
+            "Class": "lich",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "hag01",
+            "Class": "tidestrider",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -7660,13 +7708,73 @@
       {
         "Enemies": [
           {
-            "Class": "marshshambler01",
+            "Class": "hag00",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "hag00",
+            "Class": "naga00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "ghost",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "hag01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "hag02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "hag03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "lurker00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "frog01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "lurker01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "lurker02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -7682,91 +7790,13 @@
             "Y": -1
           },
           {
-            "Class": "hag01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "frog00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "frog00",
+            "Class": "frog03",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
             "Class": "marshshambler00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "hag03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "lurker00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "ghost",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "slime03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "frog01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "slime03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "frog01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "lurker01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "marshshambler03",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -7787,13 +7817,13 @@
       {
         "Enemies": [
           {
-            "Class": "hag01",
+            "Class": "frog01",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "frog00",
+            "Class": "hag00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -7803,7 +7833,51 @@
       {
         "Enemies": [
           {
-            "Class": "marshshambler00",
+            "Class": "frog02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "frog03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "hag01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "hag02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "naga00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "ghost",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "hag03",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -7813,45 +7887,11 @@
             "Level": 1,
             "X": -1,
             "Y": -1
-          },
-          {
-            "Class": "ghost",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
           }
         ]
       },
       {
         "Enemies": [
-          {
-            "Class": "ghost",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "slime03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "swampmistress00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "frog01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
           {
             "Class": "lurker01",
             "Level": 1,
@@ -7859,41 +7899,19 @@
             "Y": -1
           },
           {
-            "Class": "marshshambler01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "hag00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "marshshambler01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "hag00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "frog02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
             "Class": "lurker02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "marshshambler00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "marshshambler01",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -7914,57 +7932,13 @@
       {
         "Enemies": [
           {
-            "Class": "lurker00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "ghost",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "slime03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
             "Class": "frog01",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "lurker01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "lurker01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "marshshambler01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "frog03",
+            "Class": "hag01",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -7980,19 +7954,13 @@
             "Y": -1
           },
           {
-            "Class": "frog02",
+            "Class": "hag02",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "hag01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "frog00",
+            "Class": "lurker00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -8002,25 +7970,63 @@
       {
         "Enemies": [
           {
-            "Class": "hag01",
+            "Class": "frog02",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "frog00",
+            "Class": "hag03",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "marshshambler00",
+            "Class": "lurker01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "ghost",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "hag02",
+            "Class": "lurker02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "naga00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "frog03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "slime03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "undead00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -8047,7 +8053,7 @@
             "Y": -1
           },
           {
-            "Class": "lurker01",
+            "Class": "hag02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -8057,29 +8063,23 @@
       {
         "Enemies": [
           {
-            "Class": "marshshambler01",
+            "Class": "ghost",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
+          {
+            "Class": "undead00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
           {
             "Class": "hag00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "frog02",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "frog02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -8091,7 +8091,7 @@
             "Y": -1
           },
           {
-            "Class": "marshshambler03",
+            "Class": "naga00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -8101,53 +8101,47 @@
       {
         "Enemies": [
           {
-            "Class": "frog00",
+            "Class": "frog02",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "marshshambler00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "lurker00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "ghost",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "lurker00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "ghost",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "hag02",
+            "Class": "frog03",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
             "Class": "hag03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "lurker00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "lurker01",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "lurker02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "marshshambler00",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -8168,35 +8162,13 @@
       {
         "Enemies": [
           {
-            "Class": "hag00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
             "Class": "frog02",
             "Level": 1,
             "X": -1,
             "Y": -1
-          }
-        ]
-      },
-      {
-        "Enemies": [
-          {
-            "Class": "sandmaw",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
           },
           {
-            "Class": "frog00",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "marshshambler00",
+            "Class": "hag02",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -8206,13 +8178,13 @@
       {
         "Enemies": [
           {
-            "Class": "marshshambler00",
+            "Class": "hag03",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "lurker00",
+            "Class": "lurker01",
             "Level": 1,
             "X": -1,
             "Y": -1
@@ -8228,6 +8200,34 @@
       {
         "Enemies": [
           {
+            "Class": "frog03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "marshshambler03",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
+            "Class": "swampmistress00",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          }
+        ]
+      },
+      {
+        "Enemies": [
+          {
+            "Class": "hag02",
+            "Level": 1,
+            "X": -1,
+            "Y": -1
+          },
+          {
             "Class": "sandmaw",
             "Level": 1,
             "X": -1,
@@ -8238,43 +8238,25 @@
             "Level": 1,
             "X": -1,
             "Y": -1
-          },
-          {
-            "Class": "frog01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "lurker01",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
           }
         ]
       },
       {
         "Enemies": [
           {
-            "Class": "frog01",
+            "Class": "ghost",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "lurker01",
+            "Class": "hag02",
             "Level": 1,
             "X": -1,
             "Y": -1
           },
           {
-            "Class": "hag03",
-            "Level": 1,
-            "X": -1,
-            "Y": -1
-          },
-          {
-            "Class": "swampmistress00",
+            "Class": "scorpion",
             "Level": 1,
             "X": -1,
             "Y": -1

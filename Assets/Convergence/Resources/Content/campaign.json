@@ -174,6 +174,7 @@
         { "Kind": "Dialogue", "Id": "swamp_caravan" },
         { "Kind": "Dialogue", "Id": "boss_intro_swamp" },
         { "Kind": "Stage", "Id": "swamp-03" },
+        { "Kind": "Settlement", "Id": "keelmoot" },
         { "Kind": "Stage", "Id": "swamp-08" },
         { "Kind": "Stage", "Id": "swamp-09" },
         { "Kind": "Dialogue", "Id": "swamp2_party_talk" },

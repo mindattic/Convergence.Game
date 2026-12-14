@@ -43,9 +43,11 @@ namespace Convergence.Tests
             foreach (var id in Stages)
             {
                 var classes = db.Stages[id].Waves.SelectMany(w => w.Enemies).Select(e => e.Class).ToList();
-                foreach (var m in Monsters) Assert.That(classes, Does.Contain(m), $"{id} fields the {m}");
+                foreach (var m in new[] { "tidestrider", "stormcaller" }) Assert.That(classes, Does.Contain(m), $"{id} fields the {m}");
             }
-            Assert.That(db.Stages["swamp-05"].Waves.Last().Enemies.Select(e => e.Class), Does.Contain("swampmistress00"));
+            // GG-T2644 (docs/REGIONS.md 4): swamp-05 is the Guardian battle, the Drowner, with the Ark's last captain beside it.
+            var finale = db.Stages["swamp-05"].Waves.Last().Enemies.Select(e => e.Class).ToList();
+            Assert.That(finale, Does.Contain("bloatdrowner").And.Contain("lich"));
         }
     }
 }
