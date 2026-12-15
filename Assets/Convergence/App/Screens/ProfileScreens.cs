@@ -163,25 +163,6 @@ namespace Convergence.App
             f.style.height = Size.CodeBox;
             return f;
         }
-
-        /// <summary>Every save file on this device: each profile's three slots (the IAP store scans the same set, GG-T469).</summary>
-        public static List<string> AllSlotPaths(GameApp app)
-        {
-            var paths = new List<string>();
-            try
-            {
-                var folders = new List<string>();
-                if (app.Saves != null) folders.Add(app.Saves.Root);
-                var profiles = app.Profile?.Store;
-                if (profiles != null)
-                    foreach (var name in profiles.List())
-                        folders.Add(System.IO.Path.Combine(profiles.Root, name, "Saves"));
-                foreach (var folder in folders.Select(System.IO.Path.GetFullPath).Distinct(StringComparer.OrdinalIgnoreCase))
-                    for (int i = 0; i < SaveFiles.Slots; i++) paths.Add(SaveFiles.PathFor(folder, i));
-            }
-            catch (Exception e) { Debug.LogWarning("[Save] couldn't list the saves: " + e.Message); }
-            return paths;
-        }
     }
 
     /// <summary>Settings › Transfer save: a slot shown as a transfer code to copy onto another device (GG-T607).</summary>
@@ -275,8 +256,6 @@ namespace Convergence.App
             else if (slot < 0) why = "Pick an empty slot.";
             else if (App.Saves.Exists(slot)) why = "That slot is in use; an import never overwrites a save.";
             else if (!SaveTransfer.TryImport(field?.value, App.Content, out save, out why, App.Profile?.Name)) { }
-            else if (SaveTransfer.SharesPurchasesWith(save, SaveTransferUi.AllSlotPaths(App)))
-                why = "That save is already on this device. A save with purchases can be moved to another device, not copied here.";
             if (why == null && !App.Saves.Write(slot, save)) why = "Couldn't save. Free some space and try again.";
             if (why != null)
             {

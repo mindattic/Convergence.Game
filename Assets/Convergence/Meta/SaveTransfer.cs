@@ -105,23 +105,6 @@ namespace Convergence.Meta
             return true;
         }
 
-        /// <summary>The store transaction ids <paramref name="s"/>'s purchase ledger has granted (GG-T469).</summary>
-        public static IEnumerable<string> PurchaseIds(SaveData s) =>
-            s?.Purchases?.Granted?.Keys ?? Enumerable.Empty<string>();
-
-        /// <summary>Whether any real-money purchase in <paramref name="imported"/> is already granted in one of the save files
-        /// at <paramref name="slotPaths"/> (each file and its .bak). A paid save copied into a second slot on the same device
-        /// would pay its Shards twice, so the import screen refuses it; moving to another device is unaffected. Read-only.</summary>
-        public static bool SharesPurchasesWith(SaveData imported, IEnumerable<string> slotPaths)
-        {
-            var ids = PurchaseIds(imported).ToList();
-            if (ids.Count == 0 || slotPaths == null) return false;
-            foreach (var p in slotPaths)
-                foreach (var tx in ids)
-                    if (PurchaseLedger.FileHas(p, tx) || PurchaseLedger.FileHas(p + ".bak", tx)) return true;
-            return false;
-        }
-
         private static string Checksum(byte[] raw)
         {
             using var sha = SHA256.Create();

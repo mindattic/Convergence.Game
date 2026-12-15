@@ -207,9 +207,6 @@ namespace Convergence.Meta
         public RestedSave Rested = new RestedSave();
         /// <summary>Paid, timed paywall jobs still running (§25.18, <see cref="Paywall"/>).</summary>
         public List<PaywallJob> Jobs = new List<PaywallJob>();
-        /// <summary>Real-money purchases already granted, by store transaction id (§25.18.1, GG-T469, <see cref="PurchaseLedger"/>).
-        /// Save v11: an older build refuses this save rather than drop the ledger and pay a re-delivered order twice.</summary>
-        public PurchaseSave Purchases = new PurchaseSave();
         public Dictionary<string, BestiaryEntry> Bestiary = new Dictionary<string, BestiaryEntry>();
         /// <summary>GG-T923: Codex entries unlocked, "&lt;kind&gt;:&lt;id&gt;" (<see cref="Convergence.Meta.Codex"/>). Save v16: an
         /// older save back-fills everything it had already reached, taken as read.</summary>

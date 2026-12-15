@@ -103,8 +103,6 @@ namespace Convergence.Meta
             s.Restocked ??= new Dictionary<CraftStation, HashSet<string>>();
             s.RestockedFrom ??= new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             s.CraftedRecipes ??= new HashSet<string>();
-            s.Purchases ??= new PurchaseSave();
-            s.Purchases.Granted ??= new Dictionary<string, PurchaseRecord>(StringComparer.Ordinal);
             foreach (var h in s.Roster)
             {
                 h.Armor ??= new Dictionary<EquipmentSlot, EquippedArmor>();

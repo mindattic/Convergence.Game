@@ -9,6 +9,37 @@ using Unity.Shared.Core;
 
 namespace Convergence.Meta
 {
+    public sealed class PurchaseRecord
+    {
+        public string ProductId;
+        public int Diamonds;
+        /// <summary>GG-T1447: Summon Tickets it granted.</summary>
+        public int Tickets;
+        /// <summary>GG-T1447: cosmetic ids it newly granted (taken back on a refund).</summary>
+        public string[] Cosmetics;
+        /// <summary>GG-T1447: it made the account the owner of its non-consumable product.</summary>
+        public bool Ownership;
+        public DateTime Utc;
+        /// <summary>"GooglePlay", "AppleAppStore", … (informational).</summary>
+        public string Store;
+        /// <summary>The store reported the purchase refunded or revoked.</summary>
+        public bool Refunded;
+        /// <summary>Diamonds taken back for the refund (never more than the bag held then).</summary>
+        public int ClawedBack;
+    }
+
+    public enum GrantOutcome
+    {
+        /// <summary>The Diamonds were added and the transaction recorded.</summary>
+        Granted,
+        /// <summary>This transaction was granted before: nothing added (the store re-delivered it). Finish it again.</summary>
+        AlreadyGranted,
+        /// <summary>Not one of <see cref="DiamondStore.Packs"/>. Nothing added.</summary>
+        UnknownProduct,
+        /// <summary>No wallet or no transaction id. Nothing added; leave the order unfinished so it comes back.</summary>
+        Invalid,
+    }
+
     /// <summary>
     /// The account wallet (§25.18.1, GG-T567/GG-T620): the Diamonds bought or earned on this device for one store login,
     /// and the ledger of every real-money transaction granted to it. Every profile and every save slot on the device

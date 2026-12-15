@@ -72,23 +72,5 @@ namespace Convergence.Tests
             SaveTransfer.Pack(s);
             Assert.That(SaveFiles.Serialize(s), Is.EqualTo(before));
         }
-
-        [Test]
-        public void A_paid_save_already_in_a_slot_on_this_device_is_spotted()
-        {
-            var paid = Game();
-            paid.Purchases.Granted["tx-1"] = new PurchaseRecord { ProductId = DiamondStore.Packs[0].ProductId, Utc = DateTime.UtcNow, Store = "Test" };
-            var dir = Path.Combine(Path.GetTempPath(), "gg-transfer-" + Guid.NewGuid().ToString("N"));
-            Directory.CreateDirectory(dir);
-            try
-            {
-                var slot = SaveFiles.PathFor(dir, 0);
-                Assert.That(SaveTransfer.SharesPurchasesWith(paid, new[] { slot }), Is.False, "no file yet");
-                File.WriteAllText(slot, SaveFiles.Serialize(paid));
-                Assert.That(SaveTransfer.SharesPurchasesWith(paid, new[] { slot }), Is.True);
-                Assert.That(SaveTransfer.SharesPurchasesWith(Game(), new[] { slot }), Is.False, "a save with no purchases is never refused");
-            }
-            finally { Directory.Delete(dir, true); }
-        }
     }
 }
