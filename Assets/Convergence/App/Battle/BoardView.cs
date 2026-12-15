@@ -437,7 +437,7 @@ namespace Convergence.App
             if (stunned) statuses.Add(("stunned", "!", Palette.Gold, 1f)); // pushback stun isn't a buff, but it's why it isn't moving
             foreach (var b in u.Buffs)
                 statuses.Add((b.Def.Id, string.IsNullOrEmpty(b.Def.Letter) ? b.Def.Name.Substring(0, 1) : b.Def.Letter,
-                    App.Art.HexColor(b.Def.Color, b.Def.Kind == BuffKind.Buff ? Palette.Mana : Palette.Vfx.Debuff),
+                    Palette.Hex(b.Def.Color, b.Def.Kind == BuffKind.Buff ? Palette.Mana : Palette.Vfx.Debuff),
                     Mathf.Clamp01(b.Remaining / (float)Mathf.Max(1, b.Def.Duration))));
             ShowStatus();
             SetFloating(u.IsFloating && u.Alive);
@@ -928,7 +928,7 @@ namespace Convergence.App
             var root = new VisualElement { name = "pickup-" + p.Id, pickingMode = PickingMode.Ignore };
             root.style.position = Position.Absolute;
             root.style.width = root.style.height = PickupSize;
-            var c = App.Art.HexColor(def?.Color, Palette.Gold);
+            var c = Palette.Hex(def?.Color, Palette.Gold);
             var glow = new VisualElement { pickingMode = PickingMode.Ignore };
             glow.style.position = Position.Absolute;
             glow.style.left = glow.style.top = glow.style.right = glow.style.bottom = -Space.S32;
@@ -1085,7 +1085,7 @@ namespace Convergence.App
             foreach (var kv in s.Region.Tiles)
             {
                 var def = s.Content?.TryTileState(kv.Value.State);
-                var col = Art.HexColor(def?.Color, kv.Value.Hazard ? Palette.Bad : Palette.Info);
+                var col = Palette.Hex(def?.Color, kv.Value.Hazard ? Palette.Bad : Palette.Info);
                 string key = "m" + kv.Key + kv.Value.State;
                 // GG-T843: a hidden mark is drawn only when the party sees it (its own, faint); a foe's is not drawn at all.
                 // GG-T846: one that was in plain sight last sync fades out over 0.5 s instead of blinking off.
@@ -1171,7 +1171,7 @@ namespace Convergence.App
             {
                 if (hazardTiles == null) continue;
                 var ev = s.Content?.TryRuleEvent(ruleEvent);
-                var col = Art.HexColor(ev?.Color, Palette.CastEnemy);
+                var col = Palette.Hex(ev?.Color, Palette.CastEnemy);
                 foreach (var c in hazardTiles)
                 {
                     string key = "h" + hid + c;
@@ -1539,8 +1539,6 @@ namespace Convergence.App
             foreach (var t in trails)
                 if (t.Source == source && t.Following) { Sample(t, Time.unscaledTime); t.Following = false; }
         }
-
-        public void Clear() { trails.Clear(); MarkDirtyRepaint(); }
 
         private static Vector2 CenterOf(VisualElement e) =>
             new Vector2(e.resolvedStyle.left + BoardView.Tile / 2f, e.resolvedStyle.top + BoardView.Tile / 2f);

@@ -287,7 +287,7 @@ namespace Convergence.App
         private static string StatusGlyph(BuffDef def) => string.IsNullOrEmpty(def.Letter) ? def.Name.Substring(0, 1) : def.Letter;
 
         /// <summary>A status's own colour (<c>BuffDef.Color</c>), as InflictAnim draws it.</summary>
-        private static Color StatusColor(BuffDef def) => Art.HexColor(def.Color, def.Kind == BuffKind.Buff ? Palette.Mana : Palette.Vfx.Debuff);
+        private static Color StatusColor(BuffDef def) => Palette.Hex(def.Color, def.Kind == BuffKind.Buff ? Palette.Mana : Palette.Vfx.Debuff);
 
         /// <summary>GG-T830: a status on its last turn (or last tick) ticks a "1" countdown in its colour beside its glyph.</summary>
         private void StatusCountdownText(BuffTickedEvent bt)
