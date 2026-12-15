@@ -19,9 +19,7 @@ namespace Convergence.App
 
         private readonly string claim;
         private bool begun;
-        private TextField field;
-        private Label problem;
-        private Button create;
+        private ProfileNameForm form;
 
         public CreateProfileScreen()
         {
@@ -56,35 +54,24 @@ namespace Convergence.App
             var w = Ui.Panel(body, "Who leads the crew?", false, "create-profile-name");
             Ui.Note("This is the name the story calls you. It names your profile too.", w);
             // A resize rebuild keeps what was typed (the old field is still referenced here until replaced).
-            string value = field?.value ?? Suggestion(n => ProfileNameScreen.Problem(n, claim) != null);
-            field = ProfileNameScreen.NameField("create-profile-name-field", value, w);
-            field.RegisterValueChangedCallback(_ => Validate());
-            field.RegisterCallback<KeyDownEvent>(e => { if (e.keyCode == KeyCode.Return || e.keyCode == KeyCode.KeypadEnter) Create(); });
-            problem = Ui.Para("", w, "warn");
-            problem.name = "create-profile-problem";
+            string value = form?.Field.value ?? Suggestion(n => ProfileNameScreen.Problem(n, claim) != null);
+            form = new ProfileNameForm("create-profile-name-field", "create-profile-problem", value, claim, w, Create);
             Ui.Note("Music, sound, difficulty and the rest are in Settings.", w);
 
             var row = Ui.El("kit-footer", w);
             row.style.justifyContent = Justify.FlexEnd;
-            create = RowIcon.IconButton("Create", RowKind.Confirm, Create, "btn--primary", row, confirmTap: false);
-            create.name = "create-profile-create";
-            Validate();
+            form.Submit = RowIcon.IconButton("Create", RowKind.Confirm, Create, "btn--primary", row, confirmTap: false);
+            form.Submit.name = "create-profile-create";
+            form.Validate();
+            var field = form.Field;
             field.schedule.Execute(() => { field.Focus(); field.SelectAll(); }).ExecuteLater(200);
-        }
-
-        private void Validate()
-        {
-            var why = ProfileNameScreen.Problem(field.value, claim);
-            problem.text = string.IsNullOrWhiteSpace(field.value) ? "" : why ?? "";
-            Ui.SetEnabled(create, why == null);
         }
 
         private void Create()
         {
             if (begun) return;
-            var commander = field.value?.Trim();
-            var why = ProfileNameScreen.Problem(commander, claim);
-            if (why != null) { App.Audio.Sfx("ui.error"); problem.text = why; return; }
+            var commander = form.Take();
+            if (commander == null) return;
             try
             {
                 if (claim != null) App.RenameProfile(claim, commander);

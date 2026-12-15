@@ -116,28 +116,34 @@ namespace Convergence.App.Dev
         private static void ApplySettings(GameApp app, Dictionary<string, JToken> settings)
         {
             if (settings == null || settings.Count == 0) return;
-            var st = app.Settings;
             foreach (var kv in settings)
-            {
-                var v = kv.Value;
-                bool on = v != null && (v.Type == JTokenType.Boolean ? (bool)v : v.ToString() == "1" || string.Equals(v.ToString(), "true", StringComparison.OrdinalIgnoreCase));
-                switch (kv.Key.ToLowerInvariant())
-                {
-                    case "colorblind": st.ColorblindMode = on; break;
-                    case "reducemotion": st.ReduceMotion = on; break;
-                    case "dragtimer": st.DragTimer = on; break;
-                    case "mutemusic": st.MuteMusic = on; break;
-                    case "mutesfx": st.MuteSfx = on; break;
-                    case "cutins": st.PincerCutIns = on; break;
-                    case "confirm": st.ConfirmActions = on; break;
-                    case "boardgrid": st.BoardGrid = on; break; // GG-T2429
-                    case "menutheme": st.MenuTheme = v?.ToString(); break;
-                    case "hyphenate": st.Hyphenate = on; break;
-                    case "textsize": st.TextScale = TextSize.Clamp(v != null && int.TryParse(v.ToString(), out var n) ? n : 100); break;
-                    default: Debug.LogWarning($"[Scenario] unknown setting '{kv.Key}'"); break;
-                }
-            }
+                if (!SetSetting(app.Settings, kv.Key, kv.Value?.ToString())) Debug.LogWarning($"[Scenario] unknown setting '{kv.Key}'");
             app.ApplySettings();
+        }
+
+        /// <summary>One setting by its short key, for a spec's <c>settings</c> and the automation "setting" route; false for
+        /// an unknown key. A switch is on for 1 or true; textsize takes 100|115|130; menutheme a theme name.</summary>
+        public static bool SetSetting(SettingsSave st, string key, string value)
+        {
+            bool on = value == "1" || string.Equals(value, "true", StringComparison.OrdinalIgnoreCase);
+            switch (key?.ToLowerInvariant())
+            {
+                case "colorblind": st.ColorblindMode = on; break;
+                case "reducemotion": st.ReduceMotion = on; break;
+                case "dragtimer": st.DragTimer = on; break;
+                case "mutemusic": st.MuteMusic = on; break;
+                case "mutesfx": st.MuteSfx = on; break;
+                case "cutins": st.PincerCutIns = on; break;
+                case "confirm": st.ConfirmActions = on; break;
+                case "boardgrid": st.BoardGrid = on; break; // GG-T2429
+                case "menutheme": st.MenuTheme = value; break; // GG-T185: Slate|Classic|...
+                case "hyphenate": st.Hyphenate = on; break; // GG-T305: Text wrapping -> Hyphenate
+                case "textsize": // GG-T495
+                    st.TextScale = TextSize.Clamp(float.TryParse(value, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var f) ? (int)f : 100);
+                    break;
+                default: return false;
+            }
+            return true;
         }
 
         /// <summary>A preset name (tools/scenarios/&lt;name&gt;.json under the project root), a path to a spec file, or a bare

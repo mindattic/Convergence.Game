@@ -518,6 +518,31 @@ namespace Convergence.App
             var screen = new SkillHexScreen(plan.Hero.ClassId); // GG-T2851: the guided lesson heads the skill hexagon page
             string hero = app.Content.TryClass(plan.Hero.ClassId)?.Name ?? plan.Hero.ClassId;
             bool Learned() => app.Save != s || s.Hero(Training.LearnHero)?.Known.Contains(Training.LearnSkill) == true;
+            CoachWhenShown(screen, s, () => new CoachLesson
+            {
+                Id = SunderLesson, Kicker = "Camp", Title = $"Learn {plan.Skill.Name}",
+                Text = $"The {hero} can learn {plan.Skill.Name} free: its node sits next to the start of the {hero}'s trail on the Talents board, and the skill goes straight onto the battle bar.",
+                Image = "Tutorial/" + SunderLesson,
+                Steps = new List<CoachStep>
+                {
+                    new CoachStep { Caption = "Tap Learn.", Element = () => CampTipOverlay.Find(CampTips.CraftButton), Done = Learned },
+                },
+                Finished = _ =>
+                {
+                    if (app.Save != s) return;
+                    GrantSunder(app.Content, s);
+                    app.Persist();
+                    app.Router.ResetTo(next());
+                },
+            });
+            return screen;
+        }
+
+        /// <summary>Runs the lesson once <paramref name="screen"/> is showing and no other lesson is up: polled every 100 ms
+        /// from 120 ms, given up after 50 tries or when the save changes.</summary>
+        private static void CoachWhenShown(GameScreen screen, SaveData s, Func<CoachLesson> lesson)
+        {
+            var app = GameApp.I;
             int tries = 0;
             IVisualElementScheduledItem item = null;
             item = app.Stage.schedule.Execute(() =>
@@ -525,25 +550,8 @@ namespace Convergence.App
                 if (app.Save != s || ++tries > 50) { item.Pause(); return; }
                 if (app.Router.Current != screen || screen.Root?.panel == null || Coach.Active) return;
                 item.Pause();
-                Coach.Run(new CoachLesson
-                {
-                    Id = SunderLesson, Kicker = "Camp", Title = $"Learn {plan.Skill.Name}",
-                    Text = $"The {hero} can learn {plan.Skill.Name} free: its node sits next to the start of the {hero}'s trail on the Talents board, and the skill goes straight onto the battle bar.",
-                    Image = "Tutorial/" + SunderLesson,
-                    Steps = new List<CoachStep>
-                    {
-                        new CoachStep { Caption = "Tap Learn.", Element = () => CampTipOverlay.Find(CampTips.CraftButton), Done = Learned },
-                    },
-                    Finished = _ =>
-                    {
-                        if (app.Save != s) return;
-                        GrantSunder(app.Content, s);
-                        app.Persist();
-                        app.Router.ResetTo(next());
-                    },
-                });
+                Coach.Run(lesson());
             }).StartingIn(120).Every(100);
-            return screen;
         }
 
         /// <summary>Learns Sunder on the Barbarian and puts it on the battle bar (<see cref="Training.SlotFor"/>). Safe to repeat.</summary>
@@ -592,31 +600,23 @@ namespace Convergence.App
             string hero = c.TryClass(BoltHero)?.Name ?? BoltHero;
             string spell = c.TryAbility(BoltSkill)?.Name ?? BoltSkill;
             bool Learned() => app.Save != s || s.Hero(BoltHero)?.Known.Contains(BoltSkill) == true;
-            int tries = 0;
-            IVisualElementScheduledItem item = null;
-            item = app.Stage.schedule.Execute(() =>
+            CoachWhenShown(screen, s, () => new CoachLesson
             {
-                if (app.Save != s || ++tries > 50) { item.Pause(); return; }
-                if (app.Router.Current != screen || screen.Root?.panel == null || Coach.Active) return;
-                item.Pause();
-                Coach.Run(new CoachLesson
+                Id = BoltLesson, Kicker = "Items", Title = $"Read the {tome.Name}",
+                Text = $"The Collector's chest held the {tome.Name}. Read it to the {hero}: she learns {spell}, and the spell goes straight onto her battle bar.",
+                Steps = new List<CoachStep>
                 {
-                    Id = BoltLesson, Kicker = "Items", Title = $"Read the {tome.Name}",
-                    Text = $"The Collector's chest held the {tome.Name}. Read it to the {hero}: she learns {spell}, and the spell goes straight onto her battle bar.",
-                    Steps = new List<CoachStep>
-                    {
-                        new CoachStep { Caption = $"Tap the {hero}.", Element = () => CampTipOverlay.Find("teach-" + BoltHero), Done = Learned },
-                    },
-                    Finished = _ =>
-                    {
-                        if (app.Save != s) return;
-                        if (!Learned()) Tomes.Teach(c, s, BoltTome, BoltHero);
-                        BarBolt(c, s);
-                        app.Persist();
-                        app.Router.ResetTo(next());
-                    },
-                });
-            }).StartingIn(120).Every(100);
+                    new CoachStep { Caption = $"Tap the {hero}.", Element = () => CampTipOverlay.Find("teach-" + BoltHero), Done = Learned },
+                },
+                Finished = _ =>
+                {
+                    if (app.Save != s) return;
+                    if (!Learned()) Tomes.Teach(c, s, BoltTome, BoltHero);
+                    BarBolt(c, s);
+                    app.Persist();
+                    app.Router.ResetTo(next());
+                },
+            });
             return screen;
         }
 

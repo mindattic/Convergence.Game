@@ -12,7 +12,7 @@ namespace Convergence.App
     /// One hero at a time: portrait slam, an XP bar that ticks through every level crossed, then stat
     /// deltas — fanfare between a battle and PostBattleScreen (owner direction 2026-10-11: "pomp and
     /// circumstance... the same tempo and pause that makes video games enjoyable"). Reuses
-    /// CharacterSelectScreen's SlamIn reveal and CutIns.ChargeAnim's tween-driven bar-fill idiom.
+    /// Tween.SlamIn's reveal and CutIns.ChargeAnim's tween-driven bar-fill idiom.
     /// Only ever reached via <see cref="PostBattleScreen.RouteFrom"/>, which skips it entirely when
     /// nobody leveled up. Each hero's <see cref="NextAbility"/> shows beneath the stat deltas with a Learn button.
     /// </summary>
@@ -208,7 +208,7 @@ namespace Convergence.App
             var hero = App.Save.Hero(classId);
 
             App.Audio.DuckFor(Timing.Cinematic * 3f); // POL-F3: the fanfare plays over a ducked track
-            yield return SlamIn(portraitRow);
+            yield return Tween.SlamIn(portraitRow);
             yield return Tween.Wait(Timing.Standard);
 
             // A battle can carry a hero past more than one level; tick fully through each one crossed
@@ -251,26 +251,6 @@ namespace Convergence.App
             if (after.Intelligence > before.Intelligence) yield return ("INT", before.Intelligence, after.Intelligence);
             if (after.Wisdom > before.Wisdom) yield return ("WIS", before.Wisdom, after.Wisdom);
             if (after.Luck > before.Luck) yield return ("LCK", before.Luck, after.Luck);
-        }
-
-        /// <summary>Bombastic reveal, verbatim from CharacterSelectScreen.SlamIn: oversized and tilted,
-        /// punches down past full size with a back-ease overshoot, then a small settle shake.</summary>
-        private IEnumerator SlamIn(VisualElement target)
-        {
-            target.style.scale = new Scale(Vector2.one * 1.5f);
-            target.style.rotate = new Rotate(-6f);
-            App.Audio.Sfx("battle.shatter", 0.55f);
-            yield return Tween.Run(Timing.Standard, k =>
-            {
-                float s = Mathf.LerpUnclamped(1.5f, 1f, Tween.Back(k));
-                target.style.scale = new Scale(Vector2.one * s);
-                target.style.opacity = Mathf.Clamp01(k * 2.2f);
-                target.style.rotate = new Rotate(Mathf.LerpUnclamped(-6f, 0f, k));
-            });
-            target.style.scale = new Scale(Vector2.one);
-            target.style.opacity = 1f;
-            target.style.rotate = new Rotate(0f);
-            yield return Tween.Shake(target, 6f, 0.14f);
         }
     }
 }

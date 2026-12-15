@@ -94,6 +94,26 @@ namespace Convergence.App
             return Run(seconds, k => e.style.opacity = Mathf.Lerp(from, to, k));
         }
 
+        /// <summary>Bombastic reveal (owner request: "slam into place similar to the Portraits"): oversized and
+        /// tilted, punches down past full size with a back-ease overshoot, then a small settle shake.</summary>
+        public static IEnumerator SlamIn(VisualElement target)
+        {
+            target.style.scale = new Scale(Vector2.one * 1.5f);
+            target.style.rotate = new Rotate(-6f);
+            GameApp.I.Audio.Sfx("battle.shatter", 0.55f);
+            yield return Run(Timing.Standard, k =>
+            {
+                float s = Mathf.LerpUnclamped(1.5f, 1f, Back(k));
+                target.style.scale = new Scale(Vector2.one * s);
+                target.style.opacity = Mathf.Clamp01(k * 2.2f);
+                target.style.rotate = new Rotate(Mathf.LerpUnclamped(-6f, 0f, k));
+            });
+            target.style.scale = new Scale(Vector2.one);
+            target.style.opacity = 1f;
+            target.style.rotate = new Rotate(0f);
+            yield return Shake(target, 6f, 0.14f);
+        }
+
         public static IEnumerator Shake(VisualElement e, float magnitude, float seconds)
         {
             magnitude = Calm ? 0f : magnitude * ShakeScale;

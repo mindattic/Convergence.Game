@@ -59,23 +59,8 @@ namespace Convergence.App.Automation
                     return new { ok = true };
                 case "setting":
                 {
-                    var st = app.Settings; // the active profile's (GG-T99); in memory, so a harness run never writes it
-                    bool on = q["value"] == "1" || q["value"] == "true";
-                    switch (q["key"])
-                    {
-                        case "colorblind": st.ColorblindMode = on; break;
-                        case "reducemotion": st.ReduceMotion = on; break;
-                        case "dragtimer": st.DragTimer = on; break;
-                        case "mutemusic": st.MuteMusic = on; break;
-                        case "mutesfx": st.MuteSfx = on; break;
-                        case "cutins": st.PincerCutIns = on; break;
-                        case "confirm": st.ConfirmActions = on; break;
-                        case "boardgrid": st.BoardGrid = on; break; // GG-T2429
-                        case "menutheme": st.MenuTheme = q["value"]; break; // GG-T185: value=Slate|Classic|...
-                        case "hyphenate": st.Hyphenate = on; break; // GG-T305: Text wrapping → Hyphenate
-                        case "textsize": st.TextScale = TextSize.Clamp((int)F(q["value"], 100)); break; // GG-T495: value=100|115|130
-                        default: return new { error = "unknown key" };
-                    }
+                    // The active profile's settings (GG-T99); in memory, so a harness run never writes them.
+                    if (!Dev.ScenarioLander.SetSetting(app.Settings, q["key"], q["value"])) return new { error = "unknown key" };
                     app.ApplySettings();
                     return new { ok = true };
                 }

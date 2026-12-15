@@ -130,13 +130,7 @@ namespace Convergence.App
             var store = DiamondStores.Current;
             var product = StoreCatalog.Of(o.ProductId);
             if (DiamondStores.InFlight != null || product == null) return;
-            if (!store.Connected) { Answer(PurchaseResult.Of(PurchaseKind.Unavailable, store.Status, product.Id)); return; }
-            // The Shard Store's gate (GG-T1559): the age band once per wallet, then the monthly limit, then the parental gate.
-            if (SpendLimits.NeedsAge(w)) { SpendGate.AskAge(w, () => BuyOffer(o)); return; }
-            var refusal = SpendLimits.Refusal(w, product, DateTime.UtcNow);
-            if (refusal != null) { Answer(PurchaseResult.Of(PurchaseKind.Unavailable, refusal, product.Id)); return; }
-            if (SpendLimits.NeedsParentalGate(w)) { SpendGate.Parental(() => Purchase(store, product)); return; }
-            Purchase(store, product);
+            SpendGate.Buy(store, product, () => BuyOffer(o), () => Purchase(store, product), Answer);
         }
 
         /// <summary>The store counts the offer's claim when it grants the product (Offers.ClaimOnGrant), so a deferred or

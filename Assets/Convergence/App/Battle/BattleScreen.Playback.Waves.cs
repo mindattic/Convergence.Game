@@ -329,25 +329,8 @@ namespace Convergence.App
         private IEnumerator EndBattle()
         {
             ended = true;
-            CaptureUnity.Raise("battle-end", new CaptureData
-            {
-                ["stage"] = State.Stage.Id,
-                ["result"] = lastEnded == null ? "unknown" : lastEnded.Victory ? "victory" : lastEnded.Escaped ? "escaped" : lastEnded.Withdrawn == true ? "withdrawn" : "defeat",
-            });
             var lastHits = lastEnded != null && !lastEnded.Victory ? recorder?.LastHeroHits(PostBattleScreen.DefeatHitsShown) : null;
-            SaveRecord();
-            RecordEncounterTelemetry(); // GG-T59: one JSONL encounter record, flushed, before the session closes
-            TelemetryUnity.Finish(new
-            {
-                stage = State.Stage.Id,
-                result = lastEnded == null ? "unknown" : lastEnded.Victory ? "victory" : lastEnded.Escaped ? "escaped" : lastEnded.Withdrawn == true ? "withdrawn" : "defeat",
-                waveReached = State.Wave + 1,
-                actions = State.Results.ActionsTaken,
-                ticks = State.Results.TicksElapsed,
-                coins = State.Results.Coins,
-                xp = State.Results.Xp,
-                heroesStanding = State.Units.Count(u => u.IsHero && u.Alive),
-            });
+            FinishTelemetry(lastEnded == null ? "unknown" : lastEnded.Victory ? "victory" : lastEnded.Escaped ? "escaped" : lastEnded.Withdrawn == true ? "withdrawn" : "defeat");
             yield return Tween.Wait(Timing.Dramatic);
             if (practice)
             {

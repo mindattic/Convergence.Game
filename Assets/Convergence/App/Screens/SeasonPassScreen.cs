@@ -204,16 +204,10 @@ namespace Convergence.App
         /// monthly limit, parental gate, then the store. The grant makes the wallet own the product.</summary>
         private void BuyWithMoney(SeasonDef season)
         {
-            var w = DiamondExchange.Wallet;
             var store = DiamondStores.Current;
             var product = StoreCatalog.Sells(C, season.ProductId) ? StoreCatalog.Of(season.ProductId) : null;
             if (DiamondStores.InFlight != null || product == null) return;
-            if (!store.Connected) { Answer(PurchaseResult.Of(PurchaseKind.Unavailable, store.Status, product.Id)); return; }
-            if (SpendLimits.NeedsAge(w)) { SpendGate.AskAge(w, () => BuyWithMoney(season)); return; }
-            var refusal = SpendLimits.Refusal(w, product, DateTime.UtcNow);
-            if (refusal != null) { Answer(PurchaseResult.Of(PurchaseKind.Unavailable, refusal, product.Id)); return; }
-            if (SpendLimits.NeedsParentalGate(w)) { SpendGate.Parental(() => Purchase(store, product)); return; }
-            Purchase(store, product);
+            SpendGate.Buy(store, product, () => BuyWithMoney(season), () => Purchase(store, product), Answer);
         }
 
         private void Purchase(IDiamondStore store, StoreProduct product)

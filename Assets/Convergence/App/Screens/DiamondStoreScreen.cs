@@ -82,6 +82,20 @@ namespace Convergence.App
             return (veil, w, cancel);
         }
 
+        /// <summary>The Shard Store's gate (GG-T1559) in front of a store product: the store's connection, the age band once
+        /// per wallet (then <paramref name="retry"/>), the monthly limit, an under-13's parental gate, then
+        /// <paramref name="purchase"/>. A refusal goes to <paramref name="answer"/>.</summary>
+        public static void Buy(IDiamondStore store, StoreProduct product, Action retry, Action purchase, Action<PurchaseResult> answer)
+        {
+            var w = DiamondExchange.Wallet;
+            if (!store.Connected) { answer(PurchaseResult.Of(PurchaseKind.Unavailable, store.Status, product.Id)); return; }
+            if (SpendLimits.NeedsAge(w)) { AskAge(w, retry); return; }
+            var refusal = SpendLimits.Refusal(w, product, DateTime.UtcNow);
+            if (refusal != null) { answer(PurchaseResult.Of(PurchaseKind.Unavailable, refusal, product.Id)); return; }
+            if (SpendLimits.NeedsParentalGate(w)) { Parental(purchase); return; }
+            purchase();
+        }
+
         /// <summary>Asks the wallet's age band once, stores and writes it, then runs <paramref name="then"/>. Cancel asks again
         /// next purchase.</summary>
         public static void AskAge(AccountWallet wallet, Action then)

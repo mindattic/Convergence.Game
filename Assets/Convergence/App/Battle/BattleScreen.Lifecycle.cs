@@ -337,6 +337,26 @@ namespace Convergence.App
         private int autoplayedTurns;
         public string LastRecordPath { get; private set; }
 
+        /// <summary>The end-of-battle bookkeeping EndBattle and Retreat share: the capture event, the record, the encounter
+        /// telemetry (GG-T59: one JSONL encounter record, flushed, before the session closes) and the session's closing record.</summary>
+        private void FinishTelemetry(string result)
+        {
+            CaptureUnity.Raise("battle-end", new CaptureData { ["stage"] = State.Stage.Id, ["result"] = result });
+            SaveRecord();
+            RecordEncounterTelemetry();
+            TelemetryUnity.Finish(new
+            {
+                stage = State.Stage.Id,
+                result = result,
+                waveReached = State.Wave + 1,
+                actions = State.Results.ActionsTaken,
+                ticks = State.Results.TicksElapsed,
+                coins = State.Results.Coins,
+                xp = State.Results.Xp,
+                heroesStanding = State.Units.Count(u => u.IsHero && u.Alive),
+            });
+        }
+
         private void SaveRecord()
         {
             if (recorder == null) return;
@@ -386,20 +406,7 @@ namespace Convergence.App
             // The same end-of-battle bookkeeping EndBattle/EndStalled do (capture event, record, encounter telemetry, the
             // session's closing record), with the phase set first so the record and the encounter read "retreated".
             State.Phase = BattlePhase.Retreated;
-            CaptureUnity.Raise("battle-end", new CaptureData { ["stage"] = State.Stage.Id, ["result"] = "retreated" });
-            SaveRecord();
-            RecordEncounterTelemetry();
-            TelemetryUnity.Finish(new
-            {
-                stage = State.Stage.Id,
-                result = "retreated",
-                waveReached = State.Wave + 1,
-                actions = State.Results.ActionsTaken,
-                ticks = State.Results.TicksElapsed,
-                coins = State.Results.Coins,
-                xp = State.Results.Xp,
-                heroesStanding = State.Units.Count(u => u.IsHero && u.Alive),
-            });
+            FinishTelemetry("retreated");
             if (practice) EndPractice();
             else if (App.Save != null && CommitsToSave)
             {

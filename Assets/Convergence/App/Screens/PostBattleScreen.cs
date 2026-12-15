@@ -500,6 +500,7 @@ namespace Convergence.App
 
             Ui.El("grow", col); // the card hugs its content; the spare height sits between it and the footer
             var row = Ui.Footer(col, "results-footer");
+            bool prologue = Drills.IsPrologue(c, stageId);
             if (report.Practice)
             {
                 onContinue = () => App.Router.Back(); // GG-T1647: practice returns to Settings, never touching the onboarding
@@ -510,23 +511,12 @@ namespace Convergence.App
                 onContinue = () => StageLauncher.Launch(stageId, true);
                 FooterButton("Retry", RowKind.NewGamePlus, Go, true, row).name = "retry";
             }
-            else if (Drills.IsPrologue(c, stageId) && nextId != null)
+            else if (prologue && nextId != null)
             {
                 onContinue = () => App.Router.ResetTo(StoryBeats.AfterPrologueBattle(stageId, fellBack));
                 FooterButton("Next", RowKind.Enter, Go, true, row).name = "next";
             }
-            else if (Drills.IsPrologue(c, stageId))
-            {
-                onContinue = () =>
-                {
-                    Onboarding.Finish(App.Save);
-                    App.Persist();
-                    MarkDrillsFinished();
-                    StoryBeats.AfterResults(true, stageId);
-                };
-                FooterButton("To Camp", RowKind.Station, Go, true, row).name = "continue";
-            }
-            else if (first)
+            else if (!prologue && first)
             {
                 onContinue = () =>
                 {
@@ -535,7 +525,7 @@ namespace Convergence.App
                 };
                 FooterButton("Next", RowKind.Enter, Go, true, row).name = "next";
             }
-            else if (nextId != null)
+            else if (!prologue && nextId != null)
             {
                 onContinue = () =>
                 {
@@ -545,7 +535,7 @@ namespace Convergence.App
                 };
                 FooterButton("Next drill", RowKind.Enter, Go, true, row).name = "next";
             }
-            else
+            else // the last drill, or the prologue's last battle
             {
                 onContinue = () =>
                 {

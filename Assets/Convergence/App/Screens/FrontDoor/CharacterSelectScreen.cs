@@ -139,26 +139,6 @@ namespace Convergence.App
             onDone(new List<string>(locked));
         }
 
-        /// <summary>Bombastic reveal (owner request: "slam into place similar to the Portraits"): oversized and
-        /// tilted, punches down past full size with a back-ease overshoot, then a small settle shake.</summary>
-        private IEnumerator SlamIn(VisualElement target)
-        {
-            target.style.scale = new Scale(Vector2.one * 1.5f);
-            target.style.rotate = new Rotate(-6f);
-            App.Audio.Sfx("battle.shatter", 0.55f);
-            yield return Tween.Run(Timing.Standard, k =>
-            {
-                float s = Mathf.LerpUnclamped(1.5f, 1f, Tween.Back(k));
-                target.style.scale = new Scale(Vector2.one * s);
-                target.style.opacity = Mathf.Clamp01(k * 2.2f);
-                target.style.rotate = new Rotate(Mathf.LerpUnclamped(-6f, 0f, k));
-            });
-            target.style.scale = new Scale(Vector2.one);
-            target.style.opacity = 1f;
-            target.style.rotate = new Rotate(0f);
-            yield return Tween.Shake(target, 6f, 0.14f);
-        }
-
         private IEnumerator AutoPlay()
         {
             var rng = new System.Random();
@@ -230,7 +210,7 @@ namespace Convergence.App
                 var sup = GlossaryText.Create(Convergence.Core.Rules.SupportText.Describe(App.Content, def.Support), "kit-text gold", info); // GG-T298
                 sup.style.whiteSpace = WhiteSpace.Normal; sup.style.marginTop = Space.S8;
                 if (locked.Contains(showId)) Ui.Caption("Locked in", info, "good").style.marginTop = Space.S8;
-                App.StartCoroutine(SlamIn(row));
+                App.StartCoroutine(Tween.SlamIn(row));
             }
 
             foreach (var child in grid.Children())

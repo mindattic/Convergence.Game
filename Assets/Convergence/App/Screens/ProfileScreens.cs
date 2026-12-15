@@ -83,9 +83,7 @@ namespace Convergence.App
     public sealed class ProfileNameScreen : GameScreen
     {
         private readonly string renaming;
-        private TextField field;
-        private Label problem;
-        private Button ok;
+        private ProfileNameForm form;
 
         public ProfileNameScreen(string renaming) { this.renaming = renaming; }
         public override string Id => "profile-name";
@@ -102,19 +100,15 @@ namespace Convergence.App
             var w = Ui.Panel(body, renaming == null ? "Name your profile" : $"New name for \"{renaming}\"");
 
             // A resize rebuild keeps what was typed (the old field is still referenced here until replaced).
-            field = NameField("profile-name-field", field?.value ?? renaming ?? "", w);
-            field.RegisterValueChangedCallback(_ => Validate());
-            field.RegisterCallback<KeyDownEvent>(e => { if (e.keyCode == KeyCode.Return || e.keyCode == KeyCode.KeypadEnter) Submit(); });
-
-            problem = Ui.Para("", w, "warn");
-            problem.name = "profile-name-problem";
+            form = new ProfileNameForm("profile-name-field", "profile-name-problem", form?.Field.value ?? renaming ?? "", renaming, w, Submit);
 
             var row = Ui.El("kit-footer", w);
             row.style.justifyContent = Justify.FlexEnd;
             RowIcon.IconButton("Cancel", RowKind.Close, () => App.Router.Back(), null, row);
-            ok = RowIcon.IconButton(renaming == null ? "Create" : "Rename", RowKind.Confirm, Submit, "btn--primary", row);
-            ok.name = "profile-name-ok";
-            Validate();
+            form.Submit = RowIcon.IconButton(renaming == null ? "Create" : "Rename", RowKind.Confirm, Submit, "btn--primary", row);
+            form.Submit.name = "profile-name-ok";
+            form.Validate();
+            var field = form.Field;
             field.schedule.Execute(() => field.Focus()).ExecuteLater(200);
         }
 
@@ -134,19 +128,10 @@ namespace Convergence.App
             return null;
         }
 
-        private void Validate()
-        {
-            var why = Problem(field.value, renaming);
-            // An empty field just waits for typing; only a real problem is spelled out.
-            problem.text = string.IsNullOrWhiteSpace(field.value) ? "" : why ?? "";
-            Ui.SetEnabled(ok, why == null);
-        }
-
         private void Submit()
         {
-            var name = field.value?.Trim();
-            var why = Problem(name, renaming);
-            if (why != null) { App.Audio.Sfx("ui.error"); problem.text = why; return; }
+            var name = form.Take();
+            if (name == null) return;
             try
             {
                 if (renaming == null)
@@ -163,7 +148,7 @@ namespace Convergence.App
             catch (Exception e) when (e is ArgumentException || e is InvalidOperationException || e is System.IO.IOException)
             {
                 App.Audio.Sfx("ui.error");
-                problem.text = renaming == null ? "Couldn't create the profile. Try again." : "Couldn't rename the profile. Try again.";
+                form.Problem.text = renaming == null ? "Couldn't create the profile. Try again." : "Couldn't rename the profile. Try again.";
                 Debug.LogError("[Profiles] " + (renaming == null ? "create" : "rename") + ": " + e.Message);
             }
         }
