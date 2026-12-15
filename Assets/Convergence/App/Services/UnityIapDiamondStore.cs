@@ -99,7 +99,7 @@ namespace Convergence.App
                 d(PurchaseResult.Of(PurchaseKind.Failed, "The store hasn't answered. Check your connection and try again."));
             }
             if (inFlightId != null && Time.realtimeSinceStartup - inFlightSince > InFlightTimeout)
-                ReleaseInFlight($"The store hasn't answered yet. If the purchase went through, the {ShardText.ShortPlural} arrive on their own.");
+                ReleaseInFlight($"The store hasn't answered yet. If the purchase went through, the {ShardText.Plural} arrive on their own.");
 
             if (waiting.Count > 0) DrainWaiting();
             if (restored.Count > 0) DrainRestored();
@@ -177,7 +177,7 @@ namespace Convergence.App
             Debug.LogWarning("[IAP] store disconnected (will retry): " + d?.Message);
             // The sheet's answer may never come now: free the packs. A purchase that did go through comes back as an
             // unfinished order once the store reconnects.
-            ReleaseInFlight($"The connection to the store dropped. If the purchase went through, the {ShardText.ShortPlural} arrive on their own.");
+            ReleaseInFlight($"The connection to the store dropped. If the purchase went through, the {ShardText.Plural} arrive on their own.");
         }
 
         private void FetchProducts()
@@ -362,7 +362,7 @@ namespace Convergence.App
                 Debug.LogWarning("[IAP] pending order without a transaction id, left unfinished: " + id);
                 NeedRefetch(); // it comes back with its id on a later fetch
                 if (inFlightId != null && id == inFlightId)
-                    ReleaseInFlight($"The store is still processing the purchase. The {ShardText.ShortPlural} arrive as soon as it clears.");
+                    ReleaseInFlight($"The store is still processing the purchase. The {ShardText.Plural} arrive as soon as it clears.");
                 return;
             }
             if (HasWallet(app)) { FulfilToWallet(app, order, id, tx); return; }
@@ -574,7 +574,7 @@ namespace Convergence.App
         private void OnPurchaseDeferred(DeferredOrder order)
         {
             var id = ProductIdOf(order);
-            Answer(id, PurchaseResult.Of(PurchaseKind.Pending, $"Waiting for approval. The {ShardText.ShortPlural} arrive as soon as the purchase goes through.", id));
+            Answer(id, PurchaseResult.Of(PurchaseKind.Pending, $"Waiting for approval. The {ShardText.Plural} arrive as soon as the purchase goes through.", id));
         }
 
         internal static PurchaseResult FailureOf(PurchaseFailureReason reason, string id)
@@ -590,7 +590,7 @@ namespace Convergence.App
                 case PurchaseFailureReason.UserNotAuthenticated:
                     return PurchaseResult.Of(PurchaseKind.Unavailable, "The store isn't available right now. Nothing was charged.", id);
                 case PurchaseFailureReason.ExistingPurchasePending:
-                    return PurchaseResult.Of(PurchaseKind.Pending, $"An earlier purchase is still going through. Its {ShardText.ShortPlural} arrive when it clears.", id);
+                    return PurchaseResult.Of(PurchaseKind.Pending, $"An earlier purchase is still going through. Its {ShardText.Plural} arrive when it clears.", id);
                 case PurchaseFailureReason.PaymentDeclined:
                     return PurchaseResult.Of(PurchaseKind.Failed, "The payment was declined. Nothing was charged.", id);
                 default:

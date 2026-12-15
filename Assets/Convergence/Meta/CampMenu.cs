@@ -107,7 +107,7 @@ namespace Convergence.Meta
             Keeper(Shop, "Merchant", CampGroup.Shop, CampNpcs.Merchant, true);
             if (Features.DiamondStore)
                 Add(Diamonds, ShardText.Store, CampGroup.Shop, CampUnlocks.DiamondStoreOpen(s), CampUnlocks.StationHint(c, CampUnlocks.Summon),
-                    $"{Count(DiamondExchange.Have(s))} {ShardText.ShortPlural}");
+                    $"{Count(DiamondExchange.Have(s))} {ShardText.Plural}");
 
             Add(Items, "Items", CampGroup.Craft);
             Keeper(Blacksmith, "Blacksmith", CampGroup.Craft, CampNpcs.Blacksmith, true);

@@ -65,6 +65,12 @@ namespace Convergence.Meta
         /// (§25.12.2, GG-T432) both reach it. Inputs and gold are separate checks.</summary>
         public static bool CanMake(ContentDb c, SaveData s, RecipeDef r) => IsUnlocked(s, r) && Facilities.Allows(c, s, r);
 
+        /// <summary>The recipe can be made right now: <see cref="CanMake"/> (unlocked recipes are discovered,
+        /// <see cref="RecipeDiscovery.IsDiscovered"/>), its armor is open (<see cref="Forging.ArmorOpen"/>), the inputs are
+        /// spare and the gold is there.</summary>
+        public static bool CanCraftNow(ContentDb c, SaveData s, RecipeDef r) =>
+            CanMake(c, s, r) && Forging.ArmorOpen(c, s, r) && HasInputs(s, r) && s.Gold >= r.Gold;
+
         private static float PartyLuck(ContentDb c, SaveData s)
         {
             float luck = 0f;
@@ -95,7 +101,7 @@ namespace Convergence.Meta
         public static string LuckyOddsLine(ContentDb c, SaveData s)
         {
             var (plain, lucky) = MasterworkOdds(c, s);
-            return $"Masterwork chance: {OddsText.Percent(plain)} without {ShardText.ShortPlural}, {OddsText.Percent(lucky)} with them";
+            return $"Masterwork chance: {OddsText.Percent(plain)} without {ShardText.Plural}, {OddsText.Percent(lucky)} with them";
         }
 
         /// <summary>A lucky craft fits this recipe: a Forge recipe whose result can roll Masterwork.</summary>
@@ -154,7 +160,7 @@ namespace Convergence.Meta
                     list.Add(new WornGear { Durability = durability, Repairs = 0, Mastery = mastery });
                 }
             }
-            if (lucky && !masterwork) return Result.Success($"Made {result.Name} — the {ShardText.ShortPlural}' luck didn't hold");
+            if (lucky && !masterwork) return Result.Success($"Made {result.Name} — the {ShardText.Plural}' luck didn't hold");
             return Result.Success(masterwork ? $"★ Masterwork {result.Name}!" : $"Made {result.Name}");
         }
 

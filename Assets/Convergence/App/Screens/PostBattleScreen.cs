@@ -127,8 +127,8 @@ namespace Convergence.App
                 // GG-T623, GG-T676, GG-T1927: the mana left in the pool settles into Dust; the row says how much came from there.
                 if (report.DustEarned > 0)
                     Ui.MenuRow(DustEconomy.DustName, report.OrbDust > 0
-                        ? $"+{report.DustEarned:N0} ({report.OrbDust:N0} from unspent mana)"
-                        : $"+{report.DustEarned:N0}", null, list).WithKindIcon(RowKind.Item, Art.ItemIcon(DustEconomy.DustId)).name = "results-dust";
+                        ? $"+{Ui.Count(report.DustEarned)} ({Ui.Count(report.OrbDust)} from unspent mana)"
+                        : $"+{Ui.Count(report.DustEarned)}", null, list).WithKindIcon(RowKind.Item, Art.ItemIcon(DustEconomy.DustId)).name = "results-dust";
                 TicketsRow(list);
                 // GG-T1811: what a milestone or a Halcyon find paid in place of the retired Mana Orb.
                 if (report.OrbRewards.Count > 0)
@@ -763,7 +763,7 @@ namespace Convergence.App
         private void TicketsRow(VisualElement list)
         {
             if (report.TicketsEarned <= 0) return;
-            Ui.MenuRow(TicketText.Plural, "+" + report.TicketsEarned.ToString("N0"), null, list).WithKindIcon(RowKind.Item, Art.ItemIcon("mat_summon_ticket")).name = "results-tickets";
+            Ui.MenuRow(TicketText.Plural, "+" + Ui.Count(report.TicketsEarned), null, list).WithKindIcon(RowKind.Item, Art.ItemIcon("mat_summon_ticket")).name = "results-tickets";
         }
 
         /// <summary>Loot per item in this grid row (GG-T1969); three, so each drop's name fits under its icon (GG-T2405).</summary>

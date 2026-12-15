@@ -249,7 +249,7 @@ namespace Convergence.App
                 shards.tooltip = ShardText.Store;
                 if (onShards == null) shards.pickingMode = PickingMode.Ignore;
                 TapTip(shards, "aetherite_shard", acts: onShards != null); // GG-T2788: a long-press when the tap opens the store
-                chips.Add((shards, shards.Q<Label>(), Count(DiamondExchange.Have(s)), Count(DiamondExchange.Have(s)), $"{ShardText.ShortPlural} {Count(DiamondExchange.Have(s))}"));
+                chips.Add((shards, shards.Q<Label>(), Count(DiamondExchange.Have(s)), Count(DiamondExchange.Have(s)), $"{ShardText.Plural} {Count(DiamondExchange.Have(s))}"));
             }
             if (SummonTickets.Have(s) > 0 || showZeroTickets)
             {

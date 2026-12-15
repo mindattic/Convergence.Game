@@ -126,7 +126,7 @@ namespace Convergence.App
             int next = DevLevels.FirstOrDefault(l => l > level);
             if (next == 0) next = DevLevels[0];
             Cheat("Party level", $"{level} → {next}", "settings-dev-level", () => Dev.DevCheats.SetLevel(s.Roster, next), $"Party level {next}");
-            Cheat("Give shards", $"+{DevShards:N0}", "settings-dev-shards", () => Dev.DevCheats.GiveShards(c, s, DevShards),
+            Cheat("Give shards", $"+{Ui.Count(DevShards)}", "settings-dev-shards", () => Dev.DevCheats.GiveShards(c, s, DevShards),
                 $"+{ShardText.Of(DevShards)} (dev)");
             Cheat("Skip story beats", "", "settings-dev-story", () => Dev.DevCheats.SkipStoryBeats(c, s), "Pending story marked seen");
         }

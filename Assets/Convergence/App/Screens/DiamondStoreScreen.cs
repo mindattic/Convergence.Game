@@ -162,11 +162,11 @@ namespace Convergence.App
             img.style.width = img.style.height = Size.Icon;
             img.AddToClassList("icon-gap");
             Ui.Heading(ShardText.Of(have), head, "gold").name = "diamond-count";
-            Ui.Caption($"1 {ShardText.Short} = {DiamondExchange.GoldPerDiamond} G · {ShardText.ShortOf(DiamondExchange.DiamondsPerDollar)} = $1.00", bal, "dim");
-            Ui.Para($"{ShardText.Plural} pay for a random summon, an instant Stamina refill and a lucky craft. Anything priced in {ShardText.ShortPlural} can also be paid in gold at the same rate.", bal, "dim");
+            Ui.Caption($"1 {ShardText.Name} = {DiamondExchange.GoldPerDiamond} G · {ShardText.Of(DiamondExchange.DiamondsPerDollar)} = $1.00", bal, "dim");
+            Ui.Para($"{ShardText.Plural} pay for a random summon, an instant Stamina refill and a lucky craft. Anything priced in {ShardText.Plural} can also be paid in gold at the same rate.", bal, "dim");
 
             var ex = Ui.Panel(body, "Exchange gold", false, "diamond-exchange-panel");
-            var amt = Ui.Heading($"{amount:N0}", ex, "gold diamond-amount-box");
+            var amt = Ui.Heading(Ui.Count(amount), ex, "gold diamond-amount-box");
             amt.name = "diamond-amount";
             var pick = Ui.Actions(ex);
             pick.AddToClassList("diamond-steps");
@@ -180,7 +180,7 @@ namespace Convergence.App
             maxB.name = "diamond-amount-max";
             Ui.SetEnabled(maxB, max > 0);
             Ui.Field("Costs", Ui.Gold(DiamondExchange.GoldFor(amount)), ex, S.Gold >= DiamondExchange.GoldFor(amount) ? null : "bad", "diamond-quote");
-            Ui.Field("You can buy", ShardText.ShortOf(max), ex, "dim");
+            Ui.Field("You can buy", ShardText.Of(max), ex, "dim");
 
             if (Features.DiamondStore)
             {
@@ -202,7 +202,7 @@ namespace Convergence.App
                     var local = store.PriceOf(pack);
                     localized |= local != null;
                     var value = DiamondStores.InFlight == pack.ProductId ? "Processing" : local ?? pack.Price;
-                    var row = Ui.MenuRow(ShardText.ShortOf(pack.Diamonds), value, () => Buy(store, pack), packs, null, open);
+                    var row = Ui.MenuRow(ShardText.Of(pack.Diamonds), value, () => Buy(store, pack), packs, null, open);
                     row.KindIcon(RowKind.Diamond);
                     row.name = "diamond-pack-" + pack.Diamonds;
                 }
@@ -212,12 +212,12 @@ namespace Convergence.App
                     restore.KindIcon(RowKind.NewGamePlus); // GG-T754 (§26.7)
                     restore.name = "diamond-restore";
                 }
-                Ui.Note(localized ? $"Prices are set by the store in your currency. Every pack is the same price per {ShardText.Short}."
-                    : $"A flat rate: every pack is the same price per {ShardText.Short}.", packs);
+                Ui.Note(localized ? $"Prices are set by the store in your currency. Every pack is the same price per {ShardText.Name}."
+                    : $"A flat rate: every pack is the same price per {ShardText.Name}.", packs);
             }
 
             var foot = Ui.Footer(page, "diamond-footer");
-            Ui.Name($"{ShardText.ShortOf(amount)} for {Ui.Gold(DiamondExchange.GoldFor(amount))}", foot, "grow");
+            Ui.Name($"{ShardText.Of(amount)} for {Ui.Gold(DiamondExchange.GoldFor(amount))}", foot, "grow");
             var go = RowIcon.IconButton("Exchange", RowKind.Confirm, Exchange, "btn--primary", foot, confirmTap: false); // GG-T745
             go.name = "diamond-exchange";
             Ui.SetEnabled(go, amount <= max);
@@ -285,7 +285,7 @@ namespace Convergence.App
                 // The store's own in-flight purchase must go too, or every later Buy is refused as "already in progress".
                 (DiamondStores.Current as UnityIapDiamondStore)?.AbandonInFlight();
 #endif
-                Show(PurchaseResult.Of(PurchaseKind.Pending, $"The store hasn't answered yet. If the purchase went through, the {ShardText.ShortPlural} arrive on their own."));
+                Show(PurchaseResult.Of(PurchaseKind.Pending, $"The store hasn't answered yet. If the purchase went through, the {ShardText.Plural} arrive on their own."));
                 return;
             }
             var sig = Signature(DiamondStores.Current);

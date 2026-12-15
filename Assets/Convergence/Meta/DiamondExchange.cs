@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using Convergence.Core.Content;
 
@@ -17,16 +18,21 @@ namespace Convergence.Meta
         /// <summary>The currency's stable wiki/glossary id.</summary>
         public const string Id = "aetherite_shard";
         public const string Name = "Mana Shard", Plural = "Mana Shards";
-        /// <summary>Kept for the call sites that name the currency in a tight label; the same words as <see cref="Name"/>, so the
-        /// player meets one name everywhere (GG-T1974).</summary>
-        public const string Short = Name, ShortPlural = Plural;
+        /// <summary>The same words as <see cref="Name"/>, so the player meets one name everywhere (GG-T1974). Only Paywall still
+        /// reads it.</summary>
+        public const string Short = Name;
         /// <summary>The real-money store's name (Camp row, screen title, every "not enough Mana Shards" offer).</summary>
         public const string Store = "Mana Shard Store";
 
         /// <summary>"1 Mana Shard", "250 Mana Shards".</summary>
-        public static string Of(int n) => $"{n:N0} {(n == 1 ? Name : Plural)}";
-        /// <summary>The same as <see cref="Of"/>.</summary>
-        public static string ShortOf(int n) => $"{n:N0} {(n == 1 ? Short : ShortPlural)}";
+        public static string Of(int n) => CountText.Of(n, Name, Plural);
+    }
+
+    /// <summary>A count with its noun: "1 Summon Ticket", "1,250 Mana Shards". The commas are the same on every device, as
+    /// the App's Ui.Count writes them.</summary>
+    public static class CountText
+    {
+        public static string Of(int n, string one, string many) => $"{n.ToString("N0", CultureInfo.InvariantCulture)} {(n == 1 ? one : many)}";
     }
 
     /// <summary>
@@ -125,7 +131,7 @@ namespace Convergence.Meta
         public static Result Pay(SaveData s, int price, int keepGold = 0) => Pay(s, price, out _, keepGold);
 
         /// <summary>"25 Shards (or 150 G)": the label every Shard-priced button shows (GG-T568: the short name fits a button).</summary>
-        public static string Label(int price) => $"{ShardText.ShortOf(price)} (or {GoldFor(price):N0} G)";
+        public static string Label(int price) => $"{ShardText.Of(price)} (or {GoldFor(price):N0} G)";
 
         /// <summary>The most Diamonds the bag can hold (the item's MaxStack).</summary>
         public static int Cap(ContentDb c) => c?.TryItem(Crafting.DiamondId)?.MaxStack ?? int.MaxValue;

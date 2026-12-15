@@ -69,22 +69,8 @@ namespace Convergence.Meta
         {
             if (c == null || s == null || cart == null) return Result.Fail("Nothing to buy");
             var stock = Stock(c, s, station);
-            var lines = new Dictionary<ItemDef, int>();
-            foreach (var kv in cart)
-            {
-                var i = c.TryItem(kv.Key);
-                if (i == null || kv.Value < 0 || (kv.Value > 0 && !stock.Contains(i))) return Result.Fail($"The {VendorName(station)} has none of that");
-                lines.TryGetValue(i, out var q);
-                lines[i] = q + kv.Value;
-            }
-            int total = lines.Sum(kv => kv.Value * kv.Key.BaseCost);
-            if (total <= 0) return Result.Fail("Nothing to buy");
-            if (total > s.Gold) return Result.Fail("Not enough gold");
-            foreach (var kv in lines)
-                if (kv.Value > Shop.MaxBuy(s, kv.Key)) return Result.Fail($"Can't carry more {kv.Key.Name}");
-            s.Gold -= total;
-            foreach (var kv in lines) s.AddItem(kv.Key.Id, kv.Value);
-            return Result.Success($"Bought for {total}g");
+            string none = $"The {VendorName(station)} has none of that";
+            return Shop.BuyLines(c, s, cart, none, i => stock.Contains(i) ? null : none);
         }
 
         /// <summary>GG-T2965: the station vendor's Buy row caption (<see cref="VendorMenuSpec.BuyCaption"/>), or null while

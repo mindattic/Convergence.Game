@@ -89,7 +89,7 @@ namespace Convergence.App
             if (!LootBoxPolicy.PaidAllowed) Ui.Para(LootBoxPolicy.OffLine, w, "dim").name = "summon-paid-off"; // GG-T1433
             else if (Gacha.Price(S, b, 1).shards > 0 && diamonds < b.PullShards)
             {
-                Ui.Para($"Short of {ShardText.ShortPlural}, the rest is paid in gold at the exchange rate.", w, "dim");
+                Ui.Para($"Short of {ShardText.Plural}, the rest is paid in gold at the exchange rate.", w, "dim");
                 RowIcon.IconButton(ShardText.Store, RowKind.Diamond, DiamondStores.Open, "btn--small", Ui.Actions(w)).name = "summon-diamond-store"; // GG-T750
             }
 
@@ -109,7 +109,7 @@ namespace Convergence.App
             if (shards > 0)
             {
                 var (qd, qg) = DiamondExchange.Quote(S, shards);
-                if (qd > 0) parts.Add(ShardText.ShortOf(qd));
+                if (qd > 0) parts.Add(ShardText.Of(qd));
                 if (qg > 0) parts.Add(Ui.Gold(qg));
             }
             return string.Join(" + ", parts);
@@ -119,11 +119,11 @@ namespace Convergence.App
         private string ShortPay(int tickets, int shards)
         {
             var parts = new List<string>();
-            if (tickets > 0) parts.Add($"{tickets:N0} {(tickets == 1 ? "Ticket" : "Tickets")}");
+            if (tickets > 0) parts.Add(CountText.Of(tickets, "Ticket", "Tickets"));
             if (shards > 0)
             {
                 var (qd, qg) = DiamondExchange.Quote(S, shards);
-                if (qd > 0) parts.Add($"{qd:N0} {(qd == 1 ? "Shard" : "Shards")}");
+                if (qd > 0) parts.Add(CountText.Of(qd, "Shard", "Shards"));
                 if (qg > 0) parts.Add(Ui.Gold(qg));
             }
             return string.Join(" + ", parts);

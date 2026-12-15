@@ -40,13 +40,13 @@ namespace Convergence.App
             var wallet = Ui.Actions(bal);
             wallet.name = "aetherist-wallet";
             Ui.TapTip(Ui.Chip($"{DustEconomy.DustName}: {Ui.Count(dust)}", wallet, RowKind.Station, name: "aetherist-dust-count"), "mana_dust", acts: false); // GG-T2769
-            Ui.TapTip(Ui.Chip($"{ShardText.ShortPlural}: {Ui.Count(shards)}", wallet, RowKind.Diamond, tone: "gold", name: "aetherist-shard-count"), "aetherite_shard", acts: false);
+            Ui.TapTip(Ui.Chip($"{ShardText.Plural}: {Ui.Count(shards)}", wallet, RowKind.Diamond, tone: "gold", name: "aetherist-shard-count"), "aetherite_shard", acts: false);
             var greet = ShopBark(C, "aetherist/greet");
             if (greet != null) Ui.Para(greet, bal, "dim");
 
             var action = refining ? RefinePanel(body, dust, maxRefine) : BuyPanel(body, maxBuy);
 
-            Ui.Note($"{DustEconomy.DustPerShard} {DustEconomy.DustName} refines into 1 {ShardText.Short}. {DustEconomy.DustName} costs {DustEconomy.GoldPerDust} G a piece here — " +
+            Ui.Note($"{DustEconomy.DustPerShard} {DustEconomy.DustName} refines into 1 {ShardText.Name}. {DustEconomy.DustName} costs {DustEconomy.GoldPerDust} G a piece here — " +
                 $"buying {ShardText.Plural} outright at the {ShardText.Store} is the better rate; Dust is the free-play path, earned in battle.", action);
         }
 
@@ -54,7 +54,7 @@ namespace Convergence.App
         {
             var buy =Ui.Panel(body, "Buy Dust with gold", false, "aetherist-buy-panel");
             var pick = Ui.Actions(buy);
-            var buyCount = Ui.Stepper(pick, buyAmount.ToString("N0"), () => { buyAmount = Math.Max(1, buyAmount - 1); Refresh(); }, () => { buyAmount += 1; Refresh(); }, out var buyMinus, out var buyPlus, "gold");
+            var buyCount = Ui.Stepper(pick, Ui.Count(buyAmount), () => { buyAmount = Math.Max(1, buyAmount - 1); Refresh(); }, () => { buyAmount += 1; Refresh(); }, out var buyMinus, out var buyPlus, "gold");
             buyMinus.name = "aetherist-buy-minus";
             buyCount.name = "aetherist-buy-amount";
             buyPlus.name = "aetherist-buy-plus";
@@ -63,9 +63,9 @@ namespace Convergence.App
             maxBuyBtn.name = "aetherist-buy-max";
             Ui.SetEnabled(maxBuyBtn, maxBuy > 0);
             Ui.Field("Costs", Ui.Gold(DustEconomy.GoldFor(buyAmount)), buy, S.Gold >= DustEconomy.GoldFor(buyAmount) ? null : "bad", "aetherist-buy-quote");
-            var buyBtn = RowIcon.IconButton($"Buy {buyAmount:N0} {DustEconomy.DustName}", RowKind.Confirm, () => Done(DustEconomy.Buy(C, S, buyAmount), true, "ui.buy"), "btn--primary", buy);
+            var buyBtn = RowIcon.IconButton($"Buy {Ui.Count(buyAmount)} {DustEconomy.DustName}", RowKind.Confirm, () => Done(DustEconomy.Buy(C, S, buyAmount), true, "ui.buy"), "btn--primary", buy);
             buyBtn.name = "aetherist-buy";
-            Ui.Commit(buyBtn, () => $"Spend {Ui.Gold(DustEconomy.GoldFor(buyAmount))} for {buyAmount:N0} {DustEconomy.DustName}"); // GG-T2783
+            Ui.Commit(buyBtn, () => $"Spend {Ui.Gold(DustEconomy.GoldFor(buyAmount))} for {Ui.Count(buyAmount)} {DustEconomy.DustName}"); // GG-T2783
             Ui.SetEnabled(buyBtn, buyAmount <= maxBuy);
             return buy;
         }
@@ -74,7 +74,7 @@ namespace Convergence.App
         {
             var refine =Ui.Panel(body, "Refine into " + ShardText.Plural, false, "aetherist-refine-panel");
             var rpick = Ui.Actions(refine);
-            var refineCount = Ui.Stepper(rpick, refineAmount.ToString("N0"), () => { refineAmount = Math.Max(1, refineAmount - 1); Refresh(); }, () => { refineAmount += 1; Refresh(); }, out var refineMinus, out var refinePlus, "gold");
+            var refineCount = Ui.Stepper(rpick, Ui.Count(refineAmount), () => { refineAmount = Math.Max(1, refineAmount - 1); Refresh(); }, () => { refineAmount += 1; Refresh(); }, out var refineMinus, out var refinePlus, "gold");
             refineMinus.name = "aetherist-refine-minus";
             refineCount.name = "aetherist-refine-amount";
             refinePlus.name = "aetherist-refine-plus";
@@ -82,9 +82,9 @@ namespace Convergence.App
             var maxRefineBtn = RowIcon.IconButton("Max", RowKind.Station, () => { refineAmount = Math.Max(1, maxRefine); Refresh(); }, "btn--small", rpick);
             maxRefineBtn.name = "aetherist-refine-max";
             Ui.SetEnabled(maxRefineBtn, maxRefine > 0);
-            Ui.Field("Needs", $"{refineAmount * DustEconomy.DustPerShard:N0} {DustEconomy.DustName}", refine,
+            Ui.Field("Needs", $"{Ui.Count(refineAmount * DustEconomy.DustPerShard)} {DustEconomy.DustName}", refine,
                 dust >= refineAmount * DustEconomy.DustPerShard ? null : "bad", "aetherist-refine-quote");
-            var refineBtn = RowIcon.IconButton($"Refine {ShardText.ShortOf(refineAmount)}", RowKind.Confirm, () =>
+            var refineBtn = RowIcon.IconButton($"Refine {ShardText.Of(refineAmount)}", RowKind.Confirm, () =>
             {
                 // GG-T2577: short of Dust, the Aetherist says so ("Not enough dust...") instead of the button doing nothing.
                 if (dust < refineAmount * DustEconomy.DustPerShard)
@@ -99,7 +99,7 @@ namespace Convergence.App
                 if (bark != null) App.Toast(bark, 2.6f);
             }, "btn--primary", refine);
             refineBtn.name = "aetherist-refine";
-            Ui.Commit(refineBtn, () => $"Spend {refineAmount * DustEconomy.DustPerShard:N0} {DustEconomy.DustName} for {ShardText.Of(refineAmount)}"); // GG-T2783
+            Ui.Commit(refineBtn, () => $"Spend {Ui.Count(refineAmount * DustEconomy.DustPerShard)} {DustEconomy.DustName} for {ShardText.Of(refineAmount)}"); // GG-T2783
             Ui.SetEnabled(refineBtn, refineAmount <= maxRefine || dust < refineAmount * DustEconomy.DustPerShard);
             return refine;
         }

@@ -88,22 +88,31 @@ namespace Convergence.Meta
         public static int CartTotal(ContentDb c, Dictionary<string, int> cart, bool selling, SaveData s = null) =>
             Lines(c, cart)?.Sum(kv => selling ? SellValue(s, kv.Key, kv.Value) : kv.Value * kv.Key.BaseCost) ?? 0;
 
-        public static Result Buy(ContentDb c, SaveData s, Dictionary<string, int> cart)
+        public static Result Buy(ContentDb c, SaveData s, Dictionary<string, int> cart) =>
+            BuyLines(c, s, cart, "The Merchant doesn't sell that",
+                i => VendorTiers.OnShelf(c, s, i) ? null : $"{i.Name} isn't in stock yet ({VendorTiers.OpensHint(c, VendorTiers.ShopTier(i))})",
+                i => s.ShopBought?.Add(i.Id));
+
+        /// <summary>Buys a cart at <see cref="ItemDef.BaseCost"/> each, for every vendor: <paramref name="unknown"/> when a key names
+        /// no item or a quantity is negative; <paramref name="offShelf"/> gives the refusal for a line this vendor doesn't stock
+        /// (null when it does); every line must fit the bag (<see cref="MaxBuy"/>). <paramref name="bought"/> sees each item bought.</summary>
+        internal static Result BuyLines(ContentDb c, SaveData s, Dictionary<string, int> cart, string unknown,
+            Func<ItemDef, string> offShelf, Action<ItemDef> bought = null)
         {
             var lines = Lines(c, cart);
-            if (lines == null) return Result.Fail("The Merchant doesn't sell that");
-            int total = CartTotal(c, cart, false, s);
+            if (lines == null) return Result.Fail(unknown);
+            int total = lines.Sum(kv => kv.Value * kv.Key.BaseCost);
             if (total <= 0) return Result.Fail("Nothing to buy");
             if (total > s.Gold) return Result.Fail("Not enough gold");
             foreach (var kv in lines)
             {
                 var i = kv.Key;
-                if (kv.Value > 0 && !VendorTiers.OnShelf(c, s, i))
-                    return Result.Fail($"{i.Name} isn't in stock yet ({VendorTiers.OpensHint(c, VendorTiers.ShopTier(i))})");
+                string refusal = kv.Value > 0 ? offShelf(i) : null;
+                if (refusal != null) return Result.Fail(refusal);
                 if (kv.Value > MaxBuy(s, i)) return Result.Fail($"Can't carry more {i.Name}");
             }
             s.Gold -= total;
-            foreach (var kv in lines) { s.AddItem(kv.Key.Id, kv.Value); if (kv.Value > 0) s.ShopBought?.Add(kv.Key.Id); }
+            foreach (var kv in lines) { s.AddItem(kv.Key.Id, kv.Value); if (kv.Value > 0) bought?.Invoke(kv.Key); }
             return Result.Success($"Bought for {total}g");
         }
 

@@ -160,7 +160,7 @@ namespace Convergence.App.Automation
                         : CampUnlocks.NpcOpen(s, st == CraftStation.Alchemy ? CampNpcs.Alchemist : CampNpcs.Enchantress);
                     object Craftable(CraftStation st) => Crafting.Recipes(c, st)
                         .Where(r => StationOpen(st))
-                        .Where(r => RecipeDiscovery.IsDiscovered(s, r) && Forging.ArmorOpen(c, s, r) && Crafting.CanMake(c, s, r) && Crafting.HasInputs(s, r) && s.Gold >= r.Gold)
+                        .Where(r => Crafting.CanCraftNow(c, s, r))
                         .Select(r => new { r.Id, r.Result, upgrade = r.BaseItem != null }).ToList();
                     return new
                     {

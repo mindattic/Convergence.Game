@@ -430,7 +430,7 @@ namespace Convergence.Meta
                 bool firstEver = s.Count(kv.Key) == 0;
                 // An item the Merchant won't buy (SellValue 0, e.g. Diamonds) can't be auto-sold, and dropping it would lose
                 // something the player may have paid real money for: it all goes in the bag, past the stack cap if need be.
-                int room = def == null || Shop.SellPrice(def) <= 0 ? kv.Value : Math.Max(0, def.MaxStack - s.Count(kv.Key));
+                int room = def == null || Shop.SellPrice(def) <= 0 ? kv.Value : Shop.MaxBuy(s, def);
                 int keep = Math.Min(room, kv.Value), extra = kv.Value - keep;
                 if (keep > 0)
                 {

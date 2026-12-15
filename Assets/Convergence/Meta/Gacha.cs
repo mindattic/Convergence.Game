@@ -271,7 +271,7 @@ namespace Convergence.Meta
             s.Summon ??= new SummonState();
             fragments = FragmentsPerSpareEcho;
             s.Summon.Fragments += fragments;
-            s.Summon.Tickets += s.Summon.Fragments / FragmentsPerTicket;
+            SummonTickets.Earn(s, s.Summon.Fragments / FragmentsPerTicket);
             s.Summon.Fragments %= FragmentsPerTicket;
             return PullResult.Fragments;
         }

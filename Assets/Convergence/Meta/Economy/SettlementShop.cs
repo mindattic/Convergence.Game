@@ -49,22 +49,7 @@ namespace Convergence.Meta
         public static Result Buy(ContentDb c, SaveData s, SettlementVendorDef vendor, Dictionary<string, int> cart)
         {
             if (vendor == null || cart == null) return Result.Fail("No one here sells that");
-            var lines = new Dictionary<ItemDef, int>();
-            foreach (var kv in cart)
-            {
-                var i = c.TryItem(kv.Key);
-                if (i == null || kv.Value < 0 || (kv.Value > 0 && !Sells(c, vendor, i))) return Result.Fail("No one here sells that");
-                lines.TryGetValue(i, out var q);
-                lines[i] = q + kv.Value;
-            }
-            int total = lines.Sum(kv => kv.Value * kv.Key.BaseCost);
-            if (total <= 0) return Result.Fail("Nothing to buy");
-            if (total > s.Gold) return Result.Fail("Not enough gold");
-            foreach (var kv in lines)
-                if (kv.Value > Shop.MaxBuy(s, kv.Key)) return Result.Fail($"Can't carry more {kv.Key.Name}");
-            s.Gold -= total;
-            foreach (var kv in lines) s.AddItem(kv.Key.Id, kv.Value);
-            return Result.Success($"Bought for {total}g");
+            return Shop.BuyLines(c, s, cart, "No one here sells that", i => Sells(c, vendor, i) ? null : "No one here sells that");
         }
 
         /// <summary>The vendor's shown name: its Name when it is already words, else its Role made readable (the Prose

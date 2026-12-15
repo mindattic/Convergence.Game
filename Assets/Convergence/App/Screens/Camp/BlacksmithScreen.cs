@@ -88,10 +88,8 @@ namespace Convergence.App
             // GG-T2021: what can be made right now comes first, each with the station's verb as a chip; everything else
             // (short of inputs or gold, rank- or facility-locked, or a "???" tease) follows under one section.
             string verb = station == CraftStation.Alchemy ? "Brew" : station == CraftStation.Enchant ? "Enchant" : "Craft";
-            bool Ready(RecipeDef r) => RecipeDiscovery.IsDiscovered(s, r) && Crafting.IsUnlocked(s, r) && Facilities.Allows(c, s, r)
-                && Crafting.HasInputs(s, r) && s.Gold >= r.Gold;
-            var ready = visible.Where(Ready).ToList();
-            var rest = visible.Where(r => !Ready(r)).ToList();
+            var ready = visible.Where(r => Crafting.CanCraftNow(c, s, r)).ToList();
+            var rest = visible.Where(r => !Crafting.CanCraftNow(c, s, r)).ToList();
             foreach (var r in ready) AddRow(r, true);
             if (rest.Count > 0)
                 Ui.Section(station == CraftStation.Alchemy ? "Need ingredients" : "Need materials", list).name = "recipes-need";
@@ -324,8 +322,9 @@ namespace Convergence.App
             }), "btn--primary", Ui.Actions(w));
             btn.name = "craft";
             Ui.Commit(btn, () => Spend(Forging.IsGuided(s, r) ? 0 : r.Gold, result.Name, verb)); // GG-T2783
-            Ui.SetEnabled(btn, !locked && Crafting.HasInputs(s, r) && s.Gold >= r.Gold);
-            LuckyCraftUi.Section(w, c, s, r, !locked && Crafting.HasInputs(s, r) && s.Gold >= r.Gold, page.Refresh);
+            bool canCraft = Crafting.CanCraftNow(c, s, r);
+            Ui.SetEnabled(btn, canCraft);
+            LuckyCraftUi.Section(w, c, s, r, canCraft, page.Refresh);
 
             if (r.PotencyResult != null)
             {

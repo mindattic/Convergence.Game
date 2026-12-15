@@ -69,9 +69,9 @@ namespace Convergence.App
                 if (product != null)
                     Ui.Field("Price", DiamondStores.InFlight == product.Id ? "Processing" : store.PriceOf(product) ?? product.Price, card, null, "offer-price-" + o.Id);
                 if (o.ShardPrice > 0)
-                    Ui.Field("Price", ShardText.ShortOf(o.ShardPrice), card, AccountWallets.CanSpend(w, o.ShardPrice) ? null : "bad", "offer-shard-price-" + o.Id);
+                    Ui.Field("Price", ShardText.Of(o.ShardPrice), card, AccountWallets.CanSpend(w, o.ShardPrice) ? null : "bad", "offer-shard-price-" + o.Id);
                 int left = Offers.Remaining(w, o);
-                if (left != int.MaxValue) Ui.Field("Left", $"{left:N0}", card, "dim", "offer-left-" + o.Id);
+                if (left != int.MaxValue) Ui.Field("Left", Ui.Count(left), card, "dim", "offer-left-" + o.Id);
                 var act = Ui.Actions(card);
                 var buy = RowIcon.IconButton("Buy", RowKind.Diamond, () => BuyOffer(o), "btn--primary", act);
                 buy.name = "offer-buy-" + o.Id;
@@ -94,7 +94,7 @@ namespace Convergence.App
         {
             var parts = new List<string>();
             if (o.Shards > 0) parts.Add(ShardText.Of(o.Shards));
-            if (o.Tickets > 0) parts.Add($"{o.Tickets:N0} Summon Ticket{(o.Tickets == 1 ? "" : "s")}");
+            if (o.Tickets > 0) parts.Add(TicketText.Of(o.Tickets));
             int looks = o.Cosmetics?.Count ?? 0;
             if (looks > 0) parts.Add(looks == 1 ? "1 cosmetic" : $"{looks} cosmetics");
             return string.Join(" · ", parts);
@@ -122,7 +122,7 @@ namespace Convergence.App
                     DiamondExchange.WalletDirty = true;
                     App.PersistWallet();
                 }
-                App.Toast(ok ? $"{o.Name}: {Contents(o)}" : $"Not enough {ShardText.ShortPlural} for {o.Name}.", ok ? 2.2f : 3f);
+                App.Toast(ok ? $"{o.Name}: {Contents(o)}" : $"Not enough {ShardText.Plural} for {o.Name}.", ok ? 2.2f : 3f);
                 App.Audio.Sfx(ok ? "ui.diamond" : "ui.error");
                 Refresh();
                 return;

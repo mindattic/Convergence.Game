@@ -11,7 +11,7 @@ namespace Convergence.Meta
         public const string Fragment = "Ticket fragment", Fragments = "Ticket fragments";
 
         /// <summary>"1 Summon Ticket", "10 Summon Tickets".</summary>
-        public static string Of(int n) => $"{n:N0} {(n == 1 ? Name : Plural)}";
+        public static string Of(int n) => CountText.Of(n, Name, Plural);
     }
 
     /// <summary>

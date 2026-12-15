@@ -127,7 +127,7 @@ namespace Convergence.App
                 App.PersistWallet();
                 popId = "cosmetic-" + c.Id;
             }
-            App.Toast(ok ? $"{c.Name} is yours. Equip it any time." : $"Not enough {ShardText.ShortPlural} for {c.Name}.", ok ? 2.2f : 3f);
+            App.Toast(ok ? $"{c.Name} is yours. Equip it any time." : $"Not enough {ShardText.Plural} for {c.Name}.", ok ? 2.2f : 3f);
             App.Audio.Sfx(ok ? "ui.diamond" : "ui.error");
             Refresh();
         }

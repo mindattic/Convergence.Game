@@ -26,7 +26,7 @@ namespace Convergence.App
             Services = new List<VendorService>
             {
                 new VendorService { Id = RefineRow, Label = "Refine",
-                    Caption = $"Refine {DustEconomy.DustPerShard} {DustEconomy.DustName} into 1 {ShardText.Short}." },
+                    Caption = $"Refine {DustEconomy.DustPerShard} {DustEconomy.DustName} into 1 {ShardText.Name}." },
             },
             TalkCaption = "Ask the Manasmith about mana.",
         };
