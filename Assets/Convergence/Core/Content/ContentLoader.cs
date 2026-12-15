@@ -93,7 +93,6 @@ namespace Convergence.Core.Content
             AddAll(db.Caravan, ReadList<CaravanUpgradeDef>(readText, "caravan"), x => x.Id);
             AddAll(db.Settlements, ReadList<SettlementDef>(readText, "settlements"), x => x.Id); // GG-T2678
             AddAll(db.Pickups, ReadList<PickupDef>(readText, "pickups"), x => x.Id);
-            AddAll(db.SkillTrees, ReadList<SkillTreeDef>(readText, "skilltrees"), x => x.Id);
             var dialogues = ReadList<DialogueDef>(readText, "dialogues");
             AddAll(db.Dialogues, dialogues, x => x.Id);
             db.DialogueOrder.AddRange(dialogues);
@@ -200,7 +199,6 @@ namespace Convergence.Core.Content
             BountyValidator.Validate(db, p);
             ClassValidator.ValidateRoster(db, p);
             EnchantValidator.Validate(db, p);
-            SkillTreeValidator.Validate(db, p);
             DialogueValidator.Validate(db, portraitExists, p);
             ArmorSetValidator.Validate(db, p);
             EncounterCatalog.Validate(db, p);

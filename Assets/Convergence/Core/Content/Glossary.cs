@@ -257,11 +257,6 @@ namespace Convergence.Core.Content
                 Need(db, c.Lore, $"class {c.Id} lore", p);
                 Need(db, c.Card, $"class {c.Id} card", p);
             }
-            foreach (var t in db.SkillTrees.Values)
-            {
-                Need(db, t.Description, $"skilltree {t.Id}", p);
-                foreach (var n in t.Nodes) if (n != null) Need(db, n.Description, $"skilltree {t.Id} node {n.Id}", p);
-            }
         }
 
         /// <summary>

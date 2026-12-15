@@ -242,8 +242,6 @@ def build(content: dict) -> dict:
         details = {"team": c.get("Team") or "", "boss": is_boss(c), "traits": list(c.get("Tags") or [])}
         if c.get("Role"):
             details["role"] = c["Role"]
-        if c.get("HomeTree"):
-            details["homeTree"] = c["HomeTree"]
         details["art"] = "Portraits/" + asset_names.portrait_file(c)  # GG-T557: the class's own file
         rel = []
         if faction_of.get(cid) in faction_ids:

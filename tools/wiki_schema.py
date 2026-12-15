@@ -56,7 +56,7 @@ def _content(content_dir: str) -> dict:
     def load(name):
         p = os.path.join(content_dir, name + ".json")
         return pk.load(p) if os.path.isfile(p) else []
-    return {n: load(n) for n in ("classes", "abilities", "items", "armorsets", "skilltrees", "campaign", "stages",
+    return {n: load(n) for n in ("classes", "abilities", "items", "armorsets", "campaign", "stages",
                                  "regionrules", "quests", "factions", "glossary", "dialogues", "backdroplayers")}
 
 

@@ -60,8 +60,6 @@ namespace Convergence.Tests
                 BossPhases = { new BossPhaseDef { HpThreshold = 0.5f, OnEnterAbility = "bolt" } },
             };
 
-            db.SkillTrees["tanktree"] = new SkillTreeDef { Id = "tanktree", Name = "Tank Tree" };
-
             db.Classes["knight"] = new ClassDef
             {
                 Id = "knight",
@@ -235,46 +233,6 @@ namespace Convergence.Tests
             var db = ValidDb();
             db.Classes["knight"].Role = role;
             Assert.That(OneProblem(db), Does.Contain("needs a Role"));
-        }
-
-        [Test]
-        public void Skill_tree_node_with_unknown_grant_is_reported()
-        {
-            var db = ValidDb();
-            db.SkillTrees["tanktree"].Nodes.Add(new SkillNodeDef { Id = "n1", Grants = "missing" });
-            Assert.That(OneProblem(db), Does.Contain("unknown ability 'missing'"));
-        }
-
-        [Test]
-        public void Skill_tree_node_with_unknown_prerequisite_is_reported()
-        {
-            var db = ValidDb();
-            db.SkillTrees["tanktree"].Nodes.Add(new SkillNodeDef { Id = "n1", Grants = "slash", Prerequisites = { "missing" } });
-            Assert.That(OneProblem(db), Does.Contain("unknown prerequisite 'missing'"));
-        }
-
-        [Test]
-        public void Skill_tree_node_prerequisite_cycle_is_reported()
-        {
-            var db = ValidDb();
-            db.SkillTrees["tanktree"].Nodes.Add(new SkillNodeDef { Id = "n1", Grants = "slash", Prerequisites = { "n2" } });
-            db.SkillTrees["tanktree"].Nodes.Add(new SkillNodeDef { Id = "n2", Grants = "slash", Prerequisites = { "n1" } });
-            Assert.That(string.Join(";", ContentLoader.Validate(db)), Does.Contain("prerequisite cycle"));
-        }
-
-        /// <summary>Two branches that both trace back to the same ancestor (e.g. a finale node requiring two
-        /// capstones that each descend from a shared root) is a valid diamond, not a cycle — a regression here
-        /// would make every real archetype tree's finale node (GG-T74) fail validation.</summary>
-        [Test]
-        public void Skill_tree_diamond_shaped_prerequisites_are_not_a_cycle()
-        {
-            var db = ValidDb();
-            var tree = db.SkillTrees["tanktree"];
-            tree.Nodes.Add(new SkillNodeDef { Id = "root", Grants = "slash", Cost = 1 });
-            tree.Nodes.Add(new SkillNodeDef { Id = "branch_a", Grants = "slash", Cost = 1, Prerequisites = { "root" } });
-            tree.Nodes.Add(new SkillNodeDef { Id = "branch_b", Grants = "slash", Cost = 1, Prerequisites = { "root" } });
-            tree.Nodes.Add(new SkillNodeDef { Id = "finale", Grants = "slash", Cost = 1, Prerequisites = { "branch_a", "branch_b" } });
-            Assert.That(ContentLoader.Validate(db), Is.Empty);
         }
 
         /// <summary>GG-T837: a support's presentation names a vfx.json effect and a sound cue that exist.</summary>

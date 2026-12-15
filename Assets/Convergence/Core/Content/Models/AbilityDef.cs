@@ -441,9 +441,9 @@ namespace Convergence.Core.Content
 
         /// <summary>GG-T590 (§25.6.5, GG-T168): the stat-threshold vector a hero must reach before the Learn screen will sell
         /// it this ability (Fireball: INT 8; a hybrid such as Paladin Bulwark: VIT 5 and WIS 4). Each non-zero stat is a
-        /// minimum and every one must be met; a zero stat doesn't gate. It is measured against the stat points the hero has
-        /// spent on level-ups (GG-T591's one-free-point-per-level trail), not its effective stats, so it reads on the same
-        /// 0-up scale for every class. Null, or all zero, = no requirement. Authored for every Learn-screen ability
+        /// minimum and every one must be met; a zero stat doesn't gate. It is measured against the hero's skill hexagon stat
+        /// totals (<c>HeroBoard.BoardStats</c>, GG-T1058), not its effective stats, so it reads on the same 0-up scale for
+        /// every class. Null, or all zero, = no requirement. Authored for every Learn-screen ability
         /// (hero-usable Skills and Spells); passives, reactives, items and enemy charges leave it null.</summary>
         public Stats Requires;
 
@@ -464,7 +464,7 @@ namespace Convergence.Core.Content
             return list;
         }
 
-        /// <summary>True when <paramref name="points"/> (the hero's spent level-up stat points) meet every stat in
+        /// <summary>True when <paramref name="points"/> (the hero's skill hexagon stat totals) meet every stat in
         /// <see cref="Requires"/>. An ability with no requirement is always met; null points count as all zero.</summary>
         public bool RequiresMet(Stats points) => UnmetRequires(points).Count == 0;
 

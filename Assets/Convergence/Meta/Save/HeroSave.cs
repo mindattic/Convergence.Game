@@ -30,10 +30,6 @@ namespace Convergence.Meta
         /// <summary>Skill hexagon nodes this hero owns, as "q,r" (GG-T1031, <see cref="SkillHexProgress"/>), bought with
         /// <see cref="SkillPoints"/>. An older save simply has none. Null-safe: may be missing.</summary>
         public List<string> HexNodes = new List<string>();
-        /// <summary>Level-up stat points put into each stat (GG-T591, <see cref="StatPoints"/>), keyed by a
-        /// <see cref="StatGrantDef.Names"/> entry: how many points, not how much stat. Earned points are derived from the
-        /// level, so only the picks are saved. Null-safe: an older save has none (all its points are simply unspent).</summary>
-        public Dictionary<string, int> StatPicks;
         /// <summary>Learned passives the player has switched on (GG-T301, <see cref="PassiveLoadout"/>), read only once
         /// <see cref="PassivesChosen"/> is set; until then the first <see cref="PassiveLoadout.Slots"/> learned are on.</summary>
         public List<string> ActivePassives = new List<string>();

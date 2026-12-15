@@ -125,7 +125,6 @@ namespace Convergence.Core.Content
         public readonly Dictionary<string, CaravanUpgradeDef> Caravan = new Dictionary<string, CaravanUpgradeDef>(StringComparer.OrdinalIgnoreCase);
         /// <summary>GG-T2678: settlements.json (§34.5), by id.</summary>
         public readonly Dictionary<string, SettlementDef> Settlements = new Dictionary<string, SettlementDef>(StringComparer.OrdinalIgnoreCase);
-        public readonly Dictionary<string, SkillTreeDef> SkillTrees = new Dictionary<string, SkillTreeDef>(StringComparer.OrdinalIgnoreCase);
         /// <summary>dialogues.json in file order (§27.1, GG-T117) — the first matching beat wins, so order matters.</summary>
         public readonly List<DialogueDef> DialogueOrder = new List<DialogueDef>();
         public readonly Dictionary<string, DialogueDef> Dialogues = new Dictionary<string, DialogueDef>(StringComparer.OrdinalIgnoreCase);
@@ -195,7 +194,6 @@ namespace Convergence.Core.Content
         public BuffDef TryBuff(string id) => id != null && Buffs.TryGetValue(id, out var a) ? a : null;
         public ClassDef TryClass(string id) => id != null && Classes.TryGetValue(id, out var a) ? a : null;
         public RecipeDef TryRecipe(string id) => id != null && Recipes.TryGetValue(id, out var a) ? a : null;
-        public SkillTreeDef TrySkillTree(string id) => id != null && SkillTrees.TryGetValue(id, out var a) ? a : null;
 
         /// <summary>GG-T355: every story text key the join resolved (key → its Prose id, GUID, version, source), for
         /// debugging and telemetry. Empty when no Content/Text was loaded (a hand-built fixture).</summary>

@@ -15,7 +15,7 @@ namespace Convergence.Meta
     /// MetaBot: balance soaks, auto-manage, every HeroBot campaign): each roster hero joins the board on its class Start
     /// path, picks a target ability by what the party lacks (<see cref="Needs"/>) over the planner cost to reach it, and walks
     /// the board's cheapest route there one node at a time with its banked skill points, banking the rest for the next
-    /// visit. A reached target picks the next one. Replaces BotStatSpend and the talent-tree auto-spend.
+    /// visit. A reached target picks the next one. Replaced the old stat-point and talent-tree auto-spends.
     /// Deterministic per seed: the same save and seed buy the same nodes; the seed only breaks ties between equal picks.
     /// </summary>
     public static class BoardBot

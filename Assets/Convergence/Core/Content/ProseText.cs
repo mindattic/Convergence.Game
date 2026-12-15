@@ -40,7 +40,6 @@ namespace Convergence.Core.Content
             ["glossary"] = new[] { "*/Text" },
             ["items"] = new[] { "*/Description" },
             ["armorsets"] = new[] { "*/Description" },
-            ["skilltrees"] = new[] { "*/Description", "*/Nodes/*/Description" },
             ["caravan"] = new[] { "*/Barks" },
             ["mercenaries"] = new[] { "*/Pitch", "*/Renewal" },
             ["stages"] = new[] { "*/Waves/*/SurpriseLine" },
@@ -104,11 +103,6 @@ namespace Convergence.Core.Content
             }
             foreach (var i in db.Items.Values) k["item:" + i.Id] = "description";
             foreach (var a in db.ArmorSetOrder) k["armorset:" + a.Id] = "description";
-            foreach (var t in db.SkillTrees.Values)
-            {
-                k["skilltree:" + t.Id] = "description";
-                foreach (var n in t.Nodes) k["skillnode:" + n.Id] = "description";
-            }
             foreach (var npc in DialogueDef.Npcs) k["npc:" + npc] = "description";
             foreach (var b in DialogueDef.ShopBarks) k["bark:shop/" + b] = "bark"; // GG-T570
             foreach (var a in AdviceKinds) k[AdviceKey + a] = "bark"; // GG-T1461
@@ -369,16 +363,6 @@ namespace Convergence.Core.Content
             {
                 Leftover(a.Description, $"armorsets.json {a.Id} Description");
                 a.Description = Need(Get("armorset:" + a.Id, "description"), "short", "armorset:" + a.Id);
-            }
-            foreach (var t in db.SkillTrees.Values)
-            {
-                Leftover(t.Description, $"skilltrees.json {t.Id} Description");
-                t.Description = Need(Get("skilltree:" + t.Id, "description"), "short", "skilltree:" + t.Id);
-                foreach (var n in t.Nodes)
-                {
-                    Leftover(n.Description, $"skilltrees.json {t.Id} node {n.Id} Description");
-                    n.Description = Need(Get("skillnode:" + n.Id, "description"), "short", "skillnode:" + n.Id);
-                }
             }
             foreach (var npc in DialogueDef.Npcs)
                 db.NpcBlurbs[npc] = Need(Get("npc:" + npc, "description"), "short", "npc:" + npc);

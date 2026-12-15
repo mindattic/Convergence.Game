@@ -148,7 +148,7 @@ namespace Convergence.Meta
             var now = Progression.Preview(c, h).Effective;
             var copy = new HeroSave
             {
-                ClassId = h.ClassId, TotalXp = h.TotalXp, StatPicks = h.StatPicks, // stat picks: same base on both sides (GG-T591)
+                ClassId = h.ClassId, TotalXp = h.TotalXp,
                 WeaponId = h.WeaponId, WeaponMastery = h.WeaponMastery,
                 Armor = h.Armor.ToDictionary(kv => kv.Key, kv => new EquippedArmor { ItemId = kv.Value.ItemId, Mastery = kv.Value.Mastery }),
                 Jewelry = new Dictionary<EquipmentSlot, string>(h.Jewelry),

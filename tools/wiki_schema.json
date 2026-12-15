@@ -39,7 +39,7 @@
       "title": "Name",
       "summary": {"text": "class:{Id}", "field": "short"},
       "body": [{"text": "class:{Id}", "field": "short"}, {"text": "class:{Id}", "field": "long"}],
-      "infobox": {"Role": "Role", "Card": "Card", "Home tree": {"field": "HomeTree", "link": "skilltree"}, "Move": "MoveRange", "Base stats": "BaseStats", "Resistances": "Resistances", "Abilities": {"field": "Abilities", "link": "ability"}},
+      "infobox": {"Role": "Role", "Card": "Card", "Move": "MoveRange", "Base stats": "BaseStats", "Resistances": "Resistances", "Abilities": {"field": "Abilities", "link": "ability"}},
       "art": {"folder": "Portraits", "field": "Portrait", "variant": 0},
       "bible": "23"
     },
@@ -83,16 +83,6 @@
       "infobox": {"Weight": "Weight", "Level": "Level", "Pieces": {"field": "Pieces", "link": "item"}, "Bonuses": "Bonuses"},
       "art": null,
       "bible": "24"
-    },
-    "skilltree": {
-      "source": "skilltrees.json",
-      "id": "skilltree-{slug}",
-      "title": "Name",
-      "summary": {"text": "skilltree:{Id}", "field": "short"},
-      "body": [{"text": "skilltree:{Id}", "field": "short"}],
-      "infobox": {},
-      "art": null,
-      "bible": "25.6.1"
     },
     "currency": {
       "source": "registry",

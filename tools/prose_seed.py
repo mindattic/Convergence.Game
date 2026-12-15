@@ -194,12 +194,6 @@ def build(content: dict, known: set) -> list:
         if a.get("Id") and a.get("Description"):
             eid = "armorset-" + K.slug(a["Id"])
             out.append(text("description", "armorset:" + a["Id"], {"short": a["Description"]}, [eid] if eid in known else []))
-    for t in content["skilltrees"]:
-        if t.get("Id") and t.get("Description"):
-            out.append(text("description", "skilltree:" + t["Id"], {"short": t["Description"]}))
-        for n in t.get("Nodes") or []:
-            if n.get("Id") and n.get("Description"):
-                out.append(text("description", "skillnode:" + n["Id"], {"short": n["Description"]}))
     for r in content.get("regionrules") or []:  # GG-T359: rule:<id>, the rule's name and description
         if isinstance(r, dict) and r.get("Id") and r.get("Description"):
             out.append(text("description", "rule:" + r["Id"], {"name": r.get("Name") or r["Id"], "short": r["Description"]}))

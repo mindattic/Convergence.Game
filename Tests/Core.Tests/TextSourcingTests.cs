@@ -49,7 +49,6 @@ namespace Convergence.Tests
             foreach (var c in db.Classes.Values) foreach (var ph in c.BossPhases) Need(ph.Announce, $"class {c.Id} boss phase");
             foreach (var i in db.Items.Values) Need(i.Description, $"item {i.Id}");
             foreach (var a in db.ArmorSetOrder) Need(a.Description, $"armor set {a.Id}");
-            foreach (var t in db.SkillTrees.Values) { Need(t.Description, $"tree {t.Id}"); foreach (var n in t.Nodes) Need(n.Description, $"node {n.Id}"); }
             foreach (var d in db.DialogueOrder)
             {
                 foreach (var n in d.Nodes) { Need(n.Text, $"dialogue {d.Id} node {n.Id}"); foreach (var ch in n.Choices) Need(ch.Label, $"dialogue {d.Id} node {n.Id} choice"); }

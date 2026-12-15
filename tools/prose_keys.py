@@ -22,8 +22,6 @@
                                                                                         (hero blurbs, enemy and Bestiary entries)
     description   item:<itemId>                    description-item-<itemId>            items.json Description (every item)
     description   armorset:<setId>                 description-armorset-<setId>         armorsets.json Description
-    description   skilltree:<treeId>               description-skilltree-<treeId>       skilltrees.json Description
-    description   skillnode:<nodeId>               description-skillnode-<nodeId>       skilltrees.json Nodes[].Description
     description   npc:<npcId>                      description-npc-<npcId>              the camp NPC's blurb (no gameplay field yet)
     description   place:<themeId>                  description-place-<themeId>          a campaign region (GG-T374: chapter select)
     description   place:<stageId>                  description-place-<stageId>          a campaign stage (not test stages)
@@ -134,7 +132,7 @@ def load_content(content_dir: str = CONTENT_DIR) -> dict:
     (campaign: an empty object), so a partial fixture still loads."""
     out = {}
     for name in ("classes", "factions", "campaign", "stages", "dialogues", "quests", "glossary", "caravan",
-                 "mercenaries", "items", "armorsets", "skilltrees", "regionrules", "codex", "orders", "duos", "settlements"):
+                 "mercenaries", "items", "armorsets", "regionrules", "codex", "orders", "duos", "settlements"):
         path = os.path.join(content_dir, name + ".json")
         if os.path.isfile(path):
             out[name] = load(path)
@@ -247,12 +245,6 @@ def game_keys(content: dict) -> dict:
     for a in content.get("armorsets") or []:
         if a.get("Id"):
             keys["armorset:" + a["Id"]] = "description"
-    for t in content.get("skilltrees") or []:
-        if t.get("Id"):
-            keys["skilltree:" + t["Id"]] = "description"
-            for n in t.get("Nodes") or []:
-                if n.get("Id"):
-                    keys["skillnode:" + n["Id"]] = "description"
     for npc in NPCS:
         keys["npc:" + npc] = "description"
     for b in SHOP_BARKS:  # GG-T570

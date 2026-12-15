@@ -62,7 +62,6 @@ NARRATIVE = {
     "glossary": [("*", "Text")],
     "items": [("*", "Description")],
     "armorsets": [("*", "Description")],
-    "skilltrees": [("*", "Description"), ("*", "Nodes", "*", "Description")],
     "caravan": [("*", "Barks")],
     "mercenaries": [("*", "Pitch"), ("*", "Renewal")],
     "stages": [("*", "Waves", "*", "SurpriseLine")],
@@ -208,14 +207,6 @@ def hydrate(content: dict, texts: dict) -> dict:
             p = pay(f"{scheme}:{r.get('Id', '')}") if isinstance(r, dict) else None
             if p is not None:
                 r["Description"] = p.get("short")
-    for t in content.get("skilltrees") or []:
-        p = pay("skilltree:" + t.get("Id", ""))
-        if p is not None:
-            t["Description"] = p.get("short")
-        for n in t.get("Nodes") or []:
-            p = pay("skillnode:" + n.get("Id", ""))
-            if p is not None:
-                n["Description"] = p.get("short")
     for u in content.get("caravan") or []:
         p = pay("bark:caravan/" + u.get("Id", ""))
         if p is not None:

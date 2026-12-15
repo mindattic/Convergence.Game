@@ -24,7 +24,7 @@ import wiki_schema as ws  # noqa: E402
 DEFAULT_OUT = os.path.join(ws.ROOT, "_wiki")
 MARKER = ".wiki-generated"
 PLURAL = {"ability": "Abilities", "class": "Classes", "enemy": "Enemies", "glossary": "Glossary", "lore": "Lore", "currency": "Currencies", "npc": "NPCs",
-          "armorset": "Armor sets", "skilltree": "Skill trees"}
+          "armorset": "Armor sets"}
 
 
 def plural(kind: str) -> str:
@@ -73,7 +73,7 @@ class Site:
 
     def render(self, e: dict) -> str:
         d = os.path.dirname(self.page_path(e))
-        label = {"npc": "NPC", "armorset": "Armor set", "skilltree": "Skill tree"}.get(e["kind"], e["kind"].capitalize())
+        label = {"npc": "NPC", "armorset": "Armor set"}.get(e["kind"], e["kind"].capitalize())
         lines = [f"# {_md(e['title'])}", "", f"*{label}* · `{e['id']}`", ""]
         if e.get("art"):
             lines += [f"![{_md(e['title'])}]({_rel(d, os.path.join(ws.RESOURCES, e['art']))})", ""]
