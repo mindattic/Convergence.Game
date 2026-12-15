@@ -5,7 +5,7 @@ namespace Convergence.App
 {
     // GG-T205: Convergence doesn't read its sound settings from Unity.Shared profiles yet (that migration is
     // GG-T99, separate and out of scope here); this is the narrow slice that still lets a CLI or agent
-    // launching the game silence it. Unity.Shared.ProfilesBootstrap turns on Profiles.SessionMuted before
+    // launching the game silence it. Unity.Shared.SessionSwitchesBootstrap turns on SessionSwitches.Muted before
     // the first scene loads when launched with -muted or MINDATTIC_CLI_MUTED=1 (session-only: nothing is
     // ever written to this game's own settings). Mirrors Unity.QuickDuel's SessionAudio.
     public static class SessionAudio
@@ -17,11 +17,11 @@ namespace Convergence.App
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void OnLoad() => Apply();
 
-        // Zeroes the listener for this run if Profiles.SessionMuted is on. Never unmutes what something
+        // Zeroes the listener for this run if SessionSwitches.Muted is on. Never unmutes what something
         // else muted. Returns Muted.
         public static bool Apply()
         {
-            Muted = Profiles.SessionMuted;
+            Muted = SessionSwitches.Muted;
             if (Muted)
             {
                 AudioListener.volume = 0f;
@@ -34,7 +34,7 @@ namespace Convergence.App
         // Apply zeroed comes back to full with it.
         public static void Discard()
         {
-            Profiles.SessionMuted = false;
+            SessionSwitches.Muted = false;
             if (!Muted) return;
             Muted = false;
             AudioListener.volume = 1f;
