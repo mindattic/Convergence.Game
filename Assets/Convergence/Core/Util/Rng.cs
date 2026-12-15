@@ -63,5 +63,15 @@ namespace Convergence.Core
             if (list == null || list.Count == 0) throw new ArgumentException("Pick: list is empty", nameof(list));
             return list[Range(0, list.Count)];
         }
+
+        /// <summary>Fisher-Yates in place, from the last index down, one <see cref="Range(int, int)"/> per swap.</summary>
+        public void Shuffle<T>(IList<T> list)
+        {
+            for (int i = list.Count - 1; i > 0; i--)
+            {
+                int j = Range(0, i + 1);
+                (list[i], list[j]) = (list[j], list[i]);
+            }
+        }
     }
 }

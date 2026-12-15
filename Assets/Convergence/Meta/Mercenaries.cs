@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 
@@ -114,7 +115,7 @@ namespace Convergence.Meta
             string name = c.TryClass(classId)?.Name ?? classId;
             if (m == null || Haggled(s, classId)) { message = $"{name} won't haggle twice"; return HaggleOutcome.Held; }
             var (drop, hold, raise) = Odds(m.Temperament);
-            double roll = new Random(Seed(s, StableHash(m.Class))).NextDouble();
+            double roll = new Random(Seed(s, Hashing.Stable(m.Class.ToLowerInvariant()))).NextDouble();
             HaggleOutcome o = roll < drop ? HaggleOutcome.Dropped : roll < drop + hold ? HaggleOutcome.Held : roll < drop + hold + raise ? HaggleOutcome.Raised : HaggleOutcome.Walked;
             switch (o)
             {
@@ -232,15 +233,5 @@ namespace Convergence.Meta
 
         private static int Seed(SaveData s, int salt) =>
             unchecked((int)((uint)s.CreatedUtc.Ticks * 2654435761u ^ (uint)s.Mercenaries.Refresh * 747796405u ^ (uint)salt * 2891336453u));
-
-        private static int StableHash(string text)
-        {
-            unchecked
-            {
-                int h = 17;
-                foreach (char ch in text.ToLowerInvariant()) h = h * 31 + ch;
-                return h;
-            }
-        }
     }
 }

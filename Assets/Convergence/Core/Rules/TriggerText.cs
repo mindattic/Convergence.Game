@@ -22,7 +22,7 @@ namespace Convergence.Core.Rules
             var effects = new List<string>();
             foreach (var e in t.Effects) effects.Add(Effect(c, e));
             string what = string.Join(" and ", effects);
-            if (t.Chance < 1f) what = $"{Pct(t.Chance)} chance to {what}";
+            if (t.Chance < 1f) what = $"{RulesText.Pct1(t.Chance)} chance to {what}";
             if (t.ChancePerLuck > 0f) what += " (better with [Luck])";
             string when = When(c, t);
             string cond = Condition(c, t.Condition);
@@ -50,8 +50,8 @@ namespace Convergence.Core.Rules
                 case TriggerOn.OnAttackedAny: return "When a foe's attack lands on it";
                 case TriggerOn.OnDodge: return "When it [dodges]";
                 case TriggerOn.OnSurrounded: return $"At turn start, when [surrounded] by {t.Count}+ foes";
-                case TriggerOn.OnStatusGained: return string.IsNullOrEmpty(t.Status) ? "When it gains a status" : $"When it gains [{BuffName(c, t.Status)}]";
-                case TriggerOn.OnLowHp: return $"When a hit drops it below {Pct(t.Threshold)} HP";
+                case TriggerOn.OnStatusGained: return string.IsNullOrEmpty(t.Status) ? "When it gains a status" : $"When it gains [{RulesText.BuffName(c, t.Status)}]";
+                case TriggerOn.OnLowHp: return $"When a hit drops it below {RulesText.Pct1(t.Threshold)} HP";
                 case TriggerOn.OnAllyKO: return "When an ally falls";
                 case TriggerOn.OnKill: return "When it fells a foe";
                 case TriggerOn.OnPincerAsAttacker: return "After it strikes in a [pincer]";
@@ -68,13 +68,13 @@ namespace Convergence.Core.Rules
         {
             switch (e.Kind)
             {
-                case TriggerEffectKind.Heal: return $"heal {Who(e, "itself")} {Pct(e.Amount)} of max HP";
-                case TriggerEffectKind.Lifesteal: return $"[Lifesteal] {Pct(e.Amount)} of the damage";
-                case TriggerEffectKind.ApplyBuff: return $"give {Who(e, "itself")} [{BuffName(c, e.Buff)}]";
+                case TriggerEffectKind.Heal: return $"heal {Who(e, "itself")} {RulesText.Pct1(e.Amount)} of max HP";
+                case TriggerEffectKind.Lifesteal: return $"[Lifesteal] {RulesText.Pct1(e.Amount)} of the damage";
+                case TriggerEffectKind.ApplyBuff: return $"give {Who(e, "itself")} [{RulesText.BuffName(c, e.Buff)}]";
                 case TriggerEffectKind.Counterstrike: return FormattableString.Invariant($"[Counterstrike] (×{e.Amount:0.##})");
                 case TriggerEffectKind.FollowUp: return FormattableString.Invariant($"strike again (×{e.Amount:0.##})");
                 case TriggerEffectKind.CastAbility: return $"cast [{c?.TryAbility(e.Ability)?.Name ?? e.Ability}] for free";
-                case TriggerEffectKind.Reflect: return $"[Reflect] {Pct(e.Amount)} of the damage at the attacker";
+                case TriggerEffectKind.Reflect: return $"[Reflect] {RulesText.Pct1(e.Amount)} of the damage at the attacker";
                 case TriggerEffectKind.Cleanse: return $"[Cleanse] {Who(e, "itself")}";
                 case TriggerEffectKind.ManaCharge: return FormattableString.Invariant($"add {e.Amount:0} [mana charge]");
                 case TriggerEffectKind.Pushback: return FormattableString.Invariant($"[Pushback] {Who(e, "the attacker")} {e.Amount:0.#}s");
@@ -83,7 +83,7 @@ namespace Convergence.Core.Rules
                 case TriggerEffectKind.Substitute: return "the blow strikes a log decoy instead, and it reappears beside an ally"; // GG-T862
                 case TriggerEffectKind.Immunity:
                     var names = new List<string>();
-                    if (e.Statuses != null) foreach (var s in e.Statuses) names.Add($"[{BuffName(c, s)}]");
+                    if (e.Statuses != null) foreach (var s in e.Statuses) names.Add($"[{RulesText.BuffName(c, s)}]");
                     return "it can't be " + string.Join(" or ", names);
                 default: return e.Kind.ToString();
             }
@@ -93,14 +93,14 @@ namespace Convergence.Core.Rules
         {
             if (k == null) return null;
             var parts = new List<string>();
-            if (k.SelfHpBelow > 0f) parts.Add($"below {Pct(k.SelfHpBelow)} HP");
-            if (k.SelfHpAbove > 0f) parts.Add($"above {Pct(k.SelfHpAbove)} HP");
-            if (k.HasStatus != null) parts.Add($"it has [{BuffName(c, k.HasStatus)}]");
-            if (k.LacksStatus != null) parts.Add($"it lacks [{BuffName(c, k.LacksStatus)}]");
+            if (k.SelfHpBelow > 0f) parts.Add($"below {RulesText.Pct1(k.SelfHpBelow)} HP");
+            if (k.SelfHpAbove > 0f) parts.Add($"above {RulesText.Pct1(k.SelfHpAbove)} HP");
+            if (k.HasStatus != null) parts.Add($"it has [{RulesText.BuffName(c, k.HasStatus)}]");
+            if (k.LacksStatus != null) parts.Add($"it lacks [{RulesText.BuffName(c, k.LacksStatus)}]");
             if (k.AdjacentFoesAtLeast > 0) parts.Add($"{k.AdjacentFoesAtLeast}+ foes are adjacent");
             if (k.OtherTag != null) parts.Add($"the foe is [{k.OtherTag}]");
-            if (k.OtherHasStatus != null) parts.Add($"the foe has [{BuffName(c, k.OtherHasStatus)}]");
-            if (k.OtherHpBelow > 0f) parts.Add($"the foe is below {Pct(k.OtherHpBelow)} HP");
+            if (k.OtherHasStatus != null) parts.Add($"the foe has [{RulesText.BuffName(c, k.OtherHasStatus)}]");
+            if (k.OtherHpBelow > 0f) parts.Add($"the foe is below {RulesText.Pct1(k.OtherHpBelow)} HP");
             if (k.FallenFamily != null) parts.Add($"it was one of the {k.FallenFamily}"); // GG-T897: "...of the herd"
             if (k.DamageType.HasValue) parts.Add($"the damage is [{k.DamageType.Value}]");
             return parts.Count == 0 ? null : string.Join(" and ", parts);
@@ -108,10 +108,6 @@ namespace Convergence.Core.Rules
 
         private static string Who(TriggerEffect e, string fallback) =>
             e.Who == EffectTarget.Self ? "itself" : e.Who == EffectTarget.Target ? "the target" : e.Who == EffectTarget.Attacker ? "the attacker" : fallback;
-
-        private static string BuffName(ContentDb c, string id) => c?.TryBuff(id)?.Name ?? id;
-
-        private static string Pct(float f) => FormattableString.Invariant($"{Math.Round(f * 100f, 1):0.#}%");
 
         private static string Cap(string s) => string.IsNullOrEmpty(s) ? s : char.ToUpperInvariant(s[0]) + s.Substring(1);
     }

@@ -1,4 +1,5 @@
 using System;
+using Convergence.Core;
 
 namespace Convergence.Meta
 {
@@ -32,9 +33,9 @@ namespace Convergence.Meta
 
         public WindowTone(float brightness, float contrast, float gamma)
         {
-            Brightness = Clamp01(brightness, Neutral);
-            Contrast = Clamp01(contrast, Neutral);
-            Gamma = Clamp01(gamma, Neutral);
+            Brightness = MathUtil.Clamp01(brightness, Neutral);
+            Contrast = MathUtil.Clamp01(contrast, Neutral);
+            Gamma = MathUtil.Clamp01(gamma, Neutral);
         }
 
         public static WindowTone Default => new WindowTone(Neutral, Neutral, Neutral);
@@ -43,11 +44,11 @@ namespace Convergence.Meta
         public bool IsNeutral => Math.Abs(Brightness - Neutral) < 0.001f && Math.Abs(Contrast - Neutral) < 0.001f && Math.Abs(Gamma - Neutral) < 0.001f;
 
         /// <summary>The additive offset brightness <paramref name="v"/> gives (−0.25..+0.25).</summary>
-        public static float Offset(float v) => (Clamp01(v, Neutral) - Neutral) * 2f * BrightnessRange;
+        public static float Offset(float v) => (MathUtil.Clamp01(v, Neutral) - Neutral) * 2f * BrightnessRange;
         /// <summary>The contrast factor <paramref name="v"/> gives (×0.5..×2).</summary>
-        public static float Factor(float v) => (float)Math.Pow(ContrastMax, (Clamp01(v, Neutral) - Neutral) * 2f);
+        public static float Factor(float v) => (float)Math.Pow(ContrastMax, (MathUtil.Clamp01(v, Neutral) - Neutral) * 2f);
         /// <summary>The gamma exponent <paramref name="v"/> gives (2..0.5; higher v = lighter mid-tones).</summary>
-        public static float Exponent(float v) => (float)Math.Pow(GammaMax, (Neutral - Clamp01(v, Neutral)) * 2f);
+        public static float Exponent(float v) => (float)Math.Pow(GammaMax, (Neutral - MathUtil.Clamp01(v, Neutral)) * 2f);
 
         /// <summary>One sRGB channel (0..1) through the adjustment: gamma, then contrast about mid-gray, then brightness,
         /// clamped to 0..1. The identity at 0.5/0.5/0.5.</summary>
@@ -108,7 +109,6 @@ namespace Convergence.Meta
         public override int GetHashCode() => (Brightness, Contrast, Gamma).GetHashCode();
         public override string ToString() => $"b{Brightness:0.00} c{Contrast:0.00} g{Gamma:0.00}";
 
-        private static float Clamp01(float v, float fallback) => float.IsNaN(v) ? fallback : v < 0f ? 0f : v > 1f ? 1f : v;
     }
 
     /// <summary>A stored tone (settings.json <c>game.themeTones</c> for a preset, or a custom theme's own fields).</summary>

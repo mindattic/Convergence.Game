@@ -24,7 +24,7 @@ namespace Convergence.Core.World
 
         public static ColorGrade Lerp(ColorGrade a, ColorGrade b, float t)
         {
-            t = Clamp01(t);
+            t = MathUtil.Clamp01(t);
             return new ColorGrade
             {
                 HueShift = L(a.HueShift, b.HueShift, t),
@@ -57,14 +57,12 @@ namespace Convergence.Core.World
             ng = ((ng - 0.5f) * Contrast + 0.5f) * Brightness;
             nb = ((nb - 0.5f) * Contrast + 0.5f) * Brightness;
 
-            float s = Clamp01(TintStrength);
-            r = Clamp01(L(nr, TintR, s));
-            g = Clamp01(L(ng, TintG, s));
-            b = Clamp01(L(nb, TintB, s));
+            float s = MathUtil.Clamp01(TintStrength);
+            r = MathUtil.Clamp01(L(nr, TintR, s));
+            g = MathUtil.Clamp01(L(ng, TintG, s));
+            b = MathUtil.Clamp01(L(nb, TintB, s));
         }
 
         static float L(float a, float b, float t) => a + (b - a) * t;
-
-        static float Clamp01(float v) => v < 0f ? 0f : v > 1f ? 1f : v;
     }
 }

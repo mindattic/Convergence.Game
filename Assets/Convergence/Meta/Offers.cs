@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Convergence.Core;
 using Convergence.Core.Content;
 
 namespace Convergence.Meta
@@ -43,7 +44,7 @@ namespace Convergence.Meta
             w.Normalize();
             if (!AccountWallets.Spend(w, o.ShardPrice)) return false;
             AccountWallets.Add(w, o.Shards);
-            w.Tickets = (int)Math.Min(int.MaxValue, (long)w.Tickets + Math.Max(0, o.Tickets));
+            w.Tickets = MathUtil.SaturatingAdd(w.Tickets, Math.Max(0, o.Tickets));
             foreach (var c in o.Cosmetics ?? new List<string>())
                 if (!string.IsNullOrEmpty(c)) w.Cosmetics.Add(c);
             Claim(w, o, utc);

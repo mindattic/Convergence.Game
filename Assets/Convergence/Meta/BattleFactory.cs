@@ -121,9 +121,7 @@ namespace Convergence.Meta
         /// so it never shifts the battle's stream and the same battle always rolls the same.</summary>
         public static bool RollReplaySkillFind(int seed, string stageId)
         {
-            int hash = 17;
-            foreach (char ch in stageId ?? "") hash = unchecked(hash * 31 + char.ToLowerInvariant(ch));
-            return new Rng(unchecked(seed * 7919 + 15485863 + hash)).Chance(Formulas.ReplaySkillFindChance);
+            return new Rng(unchecked(seed * 7919 + 15485863 + Hashing.StableIgnoreCase(stageId))).Chance(Formulas.ReplaySkillFindChance);
         }
 
         /// <summary>GG-T2859: a replay's skill find, <see cref="Formulas.FoundSkillPoints"/> to each of <paramref name="heroClasses"/>

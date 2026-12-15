@@ -94,8 +94,7 @@ namespace Convergence.Meta
         {
             unchecked
             {
-                long t = s.CreatedUtc.Ticks;
-                int h = (int)(t ^ (t >> 32));
+                int h = SaveSeeds.Creation(s);
                 foreach (char ch in stageId) h = h * 31 + ch;
                 return h * 7919 + battleSeed;
             }

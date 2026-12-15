@@ -53,9 +53,7 @@ namespace Convergence.Meta
                 {
                     var paid = new BattleReport();
                     BattleFactory.GrantItems(c, s, paid, new Dictionary<string, int> { [gear.Id] = 1 });
-                    foreach (var kv in paid.Items) { rep.Items.TryGetValue(kv.Key, out var had); rep.Items[kv.Key] = had + kv.Value; }
-                    rep.Gold += paid.Gold;
-                    rep.AutoSold += paid.AutoSold;
+                    rep.Merge(paid);
                 }
                 rep.OrbRewards.Add($"{HalcyonFindDust:N0} {DustEconomy.DustName}{(gear != null ? " and " + gear.Name : "")}: found in the ruins of {theme.Name}");
             }
@@ -81,19 +79,9 @@ namespace Convergence.Meta
 
         private static Rng Roll(SaveData s, string key)
         {
-            var rng = new Rng(unchecked(s.OrbRolls * 7919 + 15485863 + StableHash(key)));
+            var rng = new Rng(unchecked(s.OrbRolls * 7919 + 15485863 + Hashing.Stable(key)));
             s.OrbRolls++;
             return rng;
-        }
-
-        private static int StableHash(string text)
-        {
-            unchecked
-            {
-                int h = 17;
-                foreach (var ch in text ?? "") h = h * 31 + ch;
-                return h;
-            }
         }
     }
 }

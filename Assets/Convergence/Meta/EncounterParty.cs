@@ -60,7 +60,7 @@ namespace Convergence.Meta
             }
             int campaignMax = Math.Max(1, db.CampaignStages().Count);
             int clampedLevel = Math.Max(1, level);
-            float band = campaignMax > 1 ? Clamp01((clampedLevel - 1) / (float)(campaignMax - 1)) : 1f;
+            float band = campaignMax > 1 ? MathUtil.Clamp01((clampedLevel - 1) / (float)(campaignMax - 1)) : 1f;
 
             return picked.Select(def => Build(db, def, clampedLevel, band)).ToList();
         }
@@ -68,15 +68,9 @@ namespace Convergence.Meta
         private static List<ClassDef> Shuffle(Rng rng, List<ClassDef> classes)
         {
             var shuffled = new List<ClassDef>(classes);
-            for (int i = shuffled.Count - 1; i > 0; i--)
-            {
-                int j = rng.Range(0, i + 1);
-                (shuffled[i], shuffled[j]) = (shuffled[j], shuffled[i]);
-            }
+            rng.Shuffle(shuffled);
             return shuffled;
         }
-
-        private static float Clamp01(float v) => Math.Max(0f, Math.Min(1f, v));
 
         private static HeroSpec Build(ContentDb db, ClassDef def, int level, float band)
         {

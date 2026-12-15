@@ -182,7 +182,7 @@ namespace Convergence.Core.World
             if (config.DistancePerTier > 0f && input.DistanceFromRoad > 0f)
                 push += Math.Min(input.DistanceFromRoad / config.DistancePerTier, config.DistanceMaxPush);
             if (input.IsNight) push += config.NightPush;
-            push += Clamp01(input.DangerAtTrigger) * config.FullDangerPush;
+            push += MathUtil.Clamp01(input.DangerAtTrigger, 0f) * config.FullDangerPush;
             push += config.WeatherPush(input.Weather);
             push += Math.Min(Math.Max(input.AreaHuntCount, 0) * config.PushPerAreaHunt, config.HuntCountMaxPush);
             return push;
@@ -202,7 +202,5 @@ namespace Convergence.Core.World
             int max = Math.Max(min, Math.Min(MaxTier, min + Math.Max(config.BandWidth, 0)));
             return (min, max);
         }
-
-        static float Clamp01(float value) => float.IsNaN(value) ? 0f : Math.Max(0f, Math.Min(1f, value));
     }
 }

@@ -112,11 +112,7 @@ namespace Convergence.Core.Content
         private static List<List<ClassDef>> PickFamilies(Rng rng, List<List<ClassDef>> families, int count)
         {
             var shuffled = new List<List<ClassDef>>(families);
-            for (int i = shuffled.Count - 1; i > 0; i--)
-            {
-                int j = rng.Range(0, i + 1);
-                (shuffled[i], shuffled[j]) = (shuffled[j], shuffled[i]);
-            }
+            rng.Shuffle(shuffled);
             var picked = new List<List<ClassDef>>(count);
             for (int i = 0; i < count; i++) picked.Add(shuffled[i % shuffled.Count]);
             return picked;

@@ -31,26 +31,26 @@ namespace Convergence.Core.Rules
             switch (d.Effect)
             {
                 case SupportEffect.Strike:
-                    return $"strikes each trapped foe at {Pct(d.Magnitude > 0f ? d.Magnitude : BattleConfig.SupporterDamageFraction)} power";
-                case SupportEffect.Heal: return $"heals {who} {Pct(d.Magnitude)} of max HP";
+                    return $"strikes each trapped foe at {RulesText.Pct(d.Magnitude > 0f ? d.Magnitude : BattleConfig.SupporterDamageFraction)} power";
+                case SupportEffect.Heal: return $"heals {who} {RulesText.Pct(d.Magnitude)} of max HP";
                 case SupportEffect.Buff: return $"gives {who} {Term(c, BuffName(c, d.Buff))}";
                 case SupportEffect.Haste: return $"[Hastens] {who} {Sec(d.Magnitude)}";
                 case SupportEffect.Mana: return $"adds {Math.Max(1, (int)Math.Round(d.Magnitude * BattleConfig.SupportManaFactor))} mana charge";
                 case SupportEffect.Cleanse: return $"[Cleanses] every debuff from {who}";
-                case SupportEffect.Crit: return $"gives the attacker +{Pct(d.Magnitude)} [Crit] chance on its pincer blows";
-                case SupportEffect.Cast: return $"casts a random spell from its kit on each trapped foe at {Pct(d.Magnitude)} power";
+                case SupportEffect.Crit: return $"gives the attacker +{RulesText.Pct(d.Magnitude)} [Crit] chance on its pincer blows";
+                case SupportEffect.Cast: return $"casts a random spell from its kit on each trapped foe at {RulesText.Pct(d.Magnitude)} power";
                 case SupportEffect.Status:
                     return d.Magnitude >= 1f
                         ? $"inflicts {Term(c, BuffName(c, d.Buff))} on each trapped foe"
-                        : $"{Glossary.ChanceWord(d.Magnitude)} chance ({Pct(d.Magnitude)}) to inflict {Term(c, BuffName(c, d.Buff))} on each trapped foe";
+                        : $"{Glossary.ChanceWord(d.Magnitude)} chance ({RulesText.Pct(d.Magnitude)}) to inflict {Term(c, BuffName(c, d.Buff))} on each trapped foe";
                 case SupportEffect.Pushback: return $"adds {Sec(d.Magnitude)} of [Pushback] to each trapped foe";
                 case SupportEffect.Volley:
                 {
-                    string hit = $"throws at each trapped foe for {Pct(d.Magnitude)} power ({Term(c, "Volley")})"; // GG-T907
+                    string hit = $"throws at each trapped foe for {RulesText.Pct(d.Magnitude)} power ({Term(c, "Volley")})"; // GG-T907
                     if (string.IsNullOrEmpty(d.Buff) || !(d.Chance > 0f)) return hit;
                     return d.Chance >= 1f
                         ? $"{hit}, inflicting {Term(c, BuffName(c, d.Buff))} where it lands"
-                        : $"{hit}, with a {Glossary.ChanceWord(d.Chance)} chance ({Pct(d.Chance)}) to inflict {Term(c, BuffName(c, d.Buff))} where it lands";
+                        : $"{hit}, with a {Glossary.ChanceWord(d.Chance)} chance ({RulesText.Pct(d.Chance)}) to inflict {Term(c, BuffName(c, d.Buff))} where it lands";
                 }
                 default: return d.Effect.ToString().ToLowerInvariant();
             }
@@ -61,7 +61,7 @@ namespace Convergence.Core.Rules
         {
             switch (e)
             {
-                case SupportEffect.Crit: return $"+{Pct(amount)} Crit";
+                case SupportEffect.Crit: return $"+{RulesText.Pct(amount)} Crit";
                 case SupportEffect.Cast: return c?.TryAbility(abilityId)?.Name ?? "Spell";
                 case SupportEffect.Status: return BuffName(c, buffId);
                 case SupportEffect.Volley: return buffId == null ? null : BuffName(c, buffId);
@@ -82,9 +82,8 @@ namespace Convergence.Core.Rules
             }
         }
 
-        private static string BuffName(ContentDb c, string id) => c?.TryBuff(id)?.Name ?? id ?? "?";
+        private static string BuffName(ContentDb c, string id) => RulesText.BuffName(c, id) ?? "?";
         private static string Term(ContentDb c, string name) => c?.TryTerm(name) != null ? $"[{name}]" : name;
-        private static string Pct(float f) => $"{(int)Math.Round(f * 100f)}%";
         private static string Sec(float s) => s.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) + " s";
     }
 }

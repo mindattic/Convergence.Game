@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Convergence.Core;
 using Convergence.Core.Content;
 
 namespace Convergence.Meta
@@ -66,7 +67,7 @@ namespace Convergence.Meta
             var season = Sync(c, s, utc);
             int xp = XpFor(season, rep);
             if (xp <= 0) return 0;
-            s.Pass.Xp = (int)Math.Min(int.MaxValue, (long)Math.Max(0, s.Pass.Xp) + xp);
+            s.Pass.Xp = MathUtil.SaturatingAdd(Math.Max(0, s.Pass.Xp), xp);
             return xp;
         }
 

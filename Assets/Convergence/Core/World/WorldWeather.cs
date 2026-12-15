@@ -194,11 +194,10 @@ namespace Convergence.Core.World
 
         static uint Hash(int seed, string text, long n)
         {
-            uint h = 2166136261u;
-            h = (h ^ (uint)seed) * 16777619u;
-            foreach (var ch in text) h = (h ^ ch) * 16777619u;
-            h = (h ^ (uint)n) * 16777619u;
-            h = (h ^ (uint)(n >> 32)) * 16777619u;
+            uint h = Hashing.Fnv1a(Hashing.FnvOffset, (uint)seed);
+            h = Hashing.Fnv1a(h, text);
+            h = Hashing.Fnv1a(h, (uint)n);
+            h = Hashing.Fnv1a(h, (uint)(n >> 32));
             h ^= h >> 15; h *= 2246822519u; h ^= h >> 13; h *= 3266489917u; h ^= h >> 16;
             return h;
         }

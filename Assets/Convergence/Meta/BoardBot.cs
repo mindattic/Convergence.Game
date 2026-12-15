@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Convergence.Core;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 
@@ -218,13 +219,10 @@ namespace Convergence.Meta
         /// <summary>FNV-1a over the seed and two strings: stable across runs and platforms.</summary>
         private static uint Hash(int seed, string a, string b)
         {
-            uint h = 2166136261u;
-            void Mix(uint v) { h ^= v; h *= 16777619u; }
-            Mix((uint)seed);
-            foreach (var ch in a ?? "") Mix(ch);
-            Mix(0x1Fu);
-            foreach (var ch in b ?? "") Mix(ch);
-            return h;
+            uint h = Hashing.Fnv1a(Hashing.FnvOffset, (uint)seed);
+            h = Hashing.Fnv1a(h, a);
+            h = Hashing.Fnv1a(h, 0x1Fu);
+            return Hashing.Fnv1a(h, b);
         }
     }
 }

@@ -196,7 +196,7 @@ namespace Convergence.Meta
         public static int TotalBought(AccountWallet w) =>
             w?.Granted?.Values.Where(r => r != null && !r.Refunded).Sum(r => r.Diamonds) ?? 0;
 
-        private static int Sum(int a, int b) => (int)Math.Min(int.MaxValue, (long)Math.Max(0, a) + Math.Max(0, b));
+        private static int Sum(int a, int b) => Convergence.Core.MathUtil.SaturatingAdd(Math.Max(0, a), Math.Max(0, b));
     }
 
     /// <summary>One Developer-cheat Shard grant in the wallet's history (GG-T1965).</summary>

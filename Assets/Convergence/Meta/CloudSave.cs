@@ -1,5 +1,6 @@
 using System;
 using System.Text;
+using Convergence.Core;
 using Convergence.Core.Content;
 
 namespace Convergence.Meta
@@ -64,8 +65,7 @@ namespace Convergence.Meta
             if (changed)
             {
                 // Distinct names must not share a snapshot: tag the sanitised stem with a stable hash of the original.
-                uint h = 2166136261;
-                foreach (var c in name) { h ^= c; h *= 16777619; }
+                uint h = Hashing.Fnv1a(name);
                 var tag = "-" + h.ToString("x8");
                 if (sb.Length > room - tag.Length) sb.Length = room - tag.Length;
                 sb.Append(tag);
@@ -180,8 +180,7 @@ namespace Convergence.Meta
             int dash = name.LastIndexOf("-slot", StringComparison.Ordinal);
             var suffix = dash >= 0 ? name.Substring(dash) : "";
             if (suffix.Length > 16) suffix = "";
-            uint h = 2166136261; // FNV-1a: stable across runs and platforms, unlike string.GetHashCode
-            foreach (var c in name) { h ^= c; h *= 16777619; }
+            uint h = Hashing.Fnv1a(name);
             var tail = "~" + h.ToString("x8") + suffix;
             return name.Substring(0, MaxICloudKeyLength - tail.Length) + tail;
         }

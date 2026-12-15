@@ -49,10 +49,9 @@ namespace Convergence.Meta
         {
             unchecked
             {
-                long t = s.CreatedUtc.Ticks;
-                int h = (int)(t ^ (t >> 32));
+                int h = SaveSeeds.Creation(s);
                 int hunts = s.HuntCounts != null && regionId != null && s.HuntCounts.TryGetValue(regionId, out var n) ? n : 0;
-                return h * 31 + (int)s.ClockMinutes * 7919 + hunts * 104729 + (regionId?.GetHashCode() ?? 0) + 1;
+                return h * 31 + (int)s.ClockMinutes * 7919 + hunts * 104729 + (regionId == null ? 0 : Hashing.Stable(regionId)) + 1;
             }
         }
 

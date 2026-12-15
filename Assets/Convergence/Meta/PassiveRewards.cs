@@ -178,7 +178,7 @@ namespace Convergence.Meta
             if (item == null || item.Type != ItemType.Chest || !c.DropTables.TryGetValue(item.OpensTable ?? "", out var table)) return Result.Fail("Can't be opened");
             if (s.Count(itemId) <= 0) return Result.Fail("You don't have one");
             s.AddItem(itemId, -1);
-            var rng = new Rng(unchecked(s.ChestsOpened * 7919 + 104729 + StableHash(itemId)));
+            var rng = new Rng(unchecked(s.ChestsOpened * 7919 + 104729 + Hashing.Stable(itemId)));
             s.ChestsOpened++;
             haul = Roll(c, table, rng);
             // GG-T2859 (GG-T2829 c): a rare skill find, rolled after the haul on the same seeded stream so the haul is unchanged.
@@ -205,16 +205,6 @@ namespace Convergence.Meta
                 while (s.Count(id) > 0) { var r = Open(c, s, id, out _); done.Add(r); if (!r.Ok) break; }
             return done;
         }
-
-        private static int StableHash(string s)
-        {
-            unchecked
-            {
-                int h = 17;
-                foreach (var ch in s ?? "") h = h * 31 + ch;
-                return h;
-            }
-        }
     }
 
     /// <summary>Campaign milestones (§25.6.4, GG-T301): a theme's <see cref="ThemeDef.MilestoneReward"/> is paid once, the
@@ -231,9 +221,7 @@ namespace Convergence.Meta
             if (!s.Milestones.Add(t.Id)) return null;
             var paid = new BattleReport();
             BattleFactory.GrantItems(c, s, paid, new Dictionary<string, int> { [t.MilestoneReward] = 1 });
-            foreach (var kv in paid.Items) { rep.Items.TryGetValue(kv.Key, out var had); rep.Items[kv.Key] = had + kv.Value; }
-            rep.Gold += paid.Gold;
-            rep.AutoSold += paid.AutoSold;
+            rep.Merge(paid);
             rep.Milestone = t.Name;
             rep.MilestoneItem = t.MilestoneReward;
             return t;

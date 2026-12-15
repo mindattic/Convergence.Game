@@ -39,8 +39,6 @@ namespace Convergence.Core.Rules
             "monk", "martialartist", "pugilist", "streetfighter",
         };
 
-        private static float Clamp(float v, float lo, float hi) => v < lo ? lo : (v > hi ? hi : v);
-
         /// <summary>Whether this class fights with Unarmed Mastery (GG-T86).</summary>
         public static bool HasUnarmedMastery(ClassDef def) =>
             def != null && def.Team == Team.Hero && (UnarmedMasteryClasses.Contains(def.Id) || def.HasTag(UnarmedTag));
@@ -104,8 +102,8 @@ namespace Convergence.Core.Rules
         /// against <see cref="ReferenceEnemySpeed"/>, so a fast hero is fast among heroes at every level.</summary>
         public static float ReferenceHeroSpeed(int level) => 12f + 0.7f * (Math.Max(1, level) - 1);
 
-        public static float HitPercent(Stats s) => Clamp(80f + s.Speed * 0.5f + s.Luck * 0.2f, 5f, 95f);
-        public static float CritPercent(Stats s) => Clamp(8f + s.Luck * 0.4f, 0f, 50f);
+        public static float HitPercent(Stats s) => MathUtil.Clamp(80f + s.Speed * 0.5f + s.Luck * 0.2f, 5f, 95f);
+        public static float CritPercent(Stats s) => MathUtil.Clamp(8f + s.Luck * 0.4f, 0f, 50f);
 
         /// <summary>Evasion from AGI per point (GG-T297, §13.1.0): percentage points shaved off an attacker's hit chance.</summary>
         public const float EvasionPerAgility = 0.2f;
@@ -127,8 +125,8 @@ namespace Convergence.Core.Rules
         /// <summary>Evasion from bare stats plus <paramref name="bonus"/> points (the Bestiary reads a class's base stats).</summary>
         public static float Evasion(Stats d, float bonus = 0f)
         {
-            float stat = Clamp(Math.Max(0f, d.Agility) * EvasionPerAgility + Math.Max(0f, d.Luck) * EvasionPerLuck, 0f, EvasionStatCap);
-            return Clamp(stat + bonus, 0f, EvasionCap);
+            float stat = MathUtil.Clamp(Math.Max(0f, d.Agility) * EvasionPerAgility + Math.Max(0f, d.Luck) * EvasionPerLuck, 0f, EvasionStatCap);
+            return MathUtil.Clamp(stat + bonus, 0f, EvasionCap);
         }
 
         public static HitKind RollHit(Unit attacker, Unit defender, Rng rng) => RollHit(attacker, defender, rng, true, out _);
@@ -144,11 +142,11 @@ namespace Convergence.Core.Rules
             dodged = false;
             var a = attacker.Effective;
             int adv = attacker.Level - defender.Level;
-            float hit = Clamp(HitPercent(a) + adv * HitShiftPerLevel, 5f, 95f);
+            float hit = MathUtil.Clamp(HitPercent(a) + adv * HitShiftPerLevel, 5f, 95f);
             float acc = attacker.AccuracyMultiplier;
-            if (acc < 1f) hit = Clamp(hit * acc, 5f, 95f);
+            if (acc < 1f) hit = MathUtil.Clamp(hit * acc, 5f, 95f);
             float crit = CritPercent(a) + attacker.TrustTier * BattleConfig.CritPerTrustTier * 100f; // GG-T1581
-            if (attacker.SupportCritBonus > 0f) crit = Clamp(crit + attacker.SupportCritBonus * 100f, 0f, SupportDef.MaxSupportedCritPercent); // GG-T298
+            if (attacker.SupportCritBonus > 0f) crit = MathUtil.Clamp(crit + attacker.SupportCritBonus * 100f, 0f, SupportDef.MaxSupportedCritPercent); // GG-T298
             // Blind cuts the crit chance by the same factor as the hit chance (GG-T566, owner: "if a character is blind their
             // chance to crit is lower"). Hit-before-crit alone only caps crit at the Blind hit chance, which a crit below it
             // never feels; a crit that lands anyway is a Clutch (BattleRunner.Strike). No extra draw.
@@ -170,8 +168,8 @@ namespace Convergence.Core.Rules
         {
             float lo = 1f - range, hi = 1f + range;
             float roll = rng.Range(lo, hi);
-            float tilt = 0.99f + 0.02f * Clamp(s.Luck / 100f, 0f, 1f);
-            return Clamp(roll * tilt, lo, hi);
+            float tilt = 0.99f + 0.02f * MathUtil.Clamp(s.Luck / 100f, 0f, 1f);
+            return MathUtil.Clamp(roll * tilt, lo, hi);
         }
 
         private static float Mitigate(float off, float def)
@@ -279,7 +277,7 @@ namespace Convergence.Core.Rules
             if (caster == null || !caster.IsHero || a == null) return 1f;
             var s = caster.Effective;
             float stat = PowerStatValue(a, s);
-            return Clamp(1f + (stat - 12f) * BattleConfig.CasterPowerPerPoint, BattleConfig.CasterPowerMin, BattleConfig.CasterPowerMax);
+            return MathUtil.Clamp(1f + (stat - 12f) * BattleConfig.CasterPowerPerPoint, BattleConfig.CasterPowerMin, BattleConfig.CasterPowerMax);
         }
 
         /// <summary>GG-T2968: the stat id an ability's power scales with: its Skill Hex home corner
@@ -310,7 +308,7 @@ namespace Convergence.Core.Rules
         public static float HealPower(Unit caster)
         {
             if (caster == null || !caster.IsHero) return 1f;
-            return Clamp(1f + (caster.Effective.Intelligence - 12f) * BattleConfig.CasterPowerPerPoint, BattleConfig.CasterPowerMin, BattleConfig.CasterPowerMax);
+            return MathUtil.Clamp(1f + (caster.Effective.Intelligence - 12f) * BattleConfig.CasterPowerPerPoint, BattleConfig.CasterPowerMin, BattleConfig.CasterPowerMax);
         }
 
         /// <summary>Essence (GG-T333): the HP a <see cref="AbilityDef.LifeCost"/> heal takes from its caster, at least 1 and
@@ -437,10 +435,10 @@ namespace Convergence.Core.Rules
 
         /// <summary>Per-action chance that a Power Amplifier appears, from the living party's combined Luck (§1.2.6).</summary>
         public static float AmplifierChance(float partyLuck) =>
-            Clamp(BattleConfig.AmplifierBaseChance + partyLuck * BattleConfig.AmplifierChancePerLuck, 0f, BattleConfig.AmplifierMaxChance);
+            MathUtil.Clamp(BattleConfig.AmplifierBaseChance + partyLuck * BattleConfig.AmplifierChancePerLuck, 0f, BattleConfig.AmplifierMaxChance);
 
         /// <summary>Chance a spawning amplifier holds one more charge, from the living party's combined Luck (§1.2.6, GG-T2424).</summary>
         public static float AmplifierExtraChargeChance(float partyLuck) =>
-            Clamp(BattleConfig.AmplifierExtraChargeBaseChance + partyLuck * BattleConfig.AmplifierExtraChargePerLuck, 0f, BattleConfig.AmplifierExtraChargeMaxChance);
+            MathUtil.Clamp(BattleConfig.AmplifierExtraChargeBaseChance + partyLuck * BattleConfig.AmplifierExtraChargePerLuck, 0f, BattleConfig.AmplifierExtraChargeMaxChance);
     }
 }

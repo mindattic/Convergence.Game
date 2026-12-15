@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Convergence.Core;
 using Convergence.Core.Content;
 
 namespace Convergence.Meta
@@ -591,12 +592,7 @@ namespace Convergence.Meta
         {
             unchecked
             {
-                uint h = 2166136261;
-                foreach (char ch in ((regionId ?? "") + "|" + (fromKey ?? "")).ToLowerInvariant())
-                {
-                    h ^= ch;
-                    h *= 16777619;
-                }
+                uint h = Hashing.Fnv1a(((regionId ?? "") + "|" + (fromKey ?? "")).ToLowerInvariant());
                 return (int)(h & 0x7FFFFFFF);
             }
         }

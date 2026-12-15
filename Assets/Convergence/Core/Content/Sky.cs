@@ -65,7 +65,7 @@ namespace Convergence.Core.Content
         {
             if (r?.Debris != null) return r.Debris;
             var d = Debris ?? new DebrisDef();
-            float k = d.FullAtSize > 0f ? Math.Min(1f, Math.Max(0f, (r?.Size ?? Somnolith.Size) / d.FullAtSize)) : 1f;
+            float k = d.FullAtSize > 0f ? MathUtil.Clamp01((r?.Size ?? Somnolith.Size) / d.FullAtSize) : 1f;
             var scaled = d.Clone();
             scaled.Count = Math.Max(d.MinCount, (int)Math.Round(d.Count * k));
             // GG-T734: the fine grit thickens and the wake stretches further across the sky as the Somnolith closes in.
@@ -81,7 +81,7 @@ namespace Convergence.Core.Content
         public float ApproachFor(SkyRegionDef r)
         {
             float full = Debris?.FullAtSize > 0f ? Debris.FullAtSize : 1f;
-            return Math.Min(1f, Math.Max(0f, (r?.Size ?? Somnolith.Size) / full));
+            return MathUtil.Clamp01((r?.Size ?? Somnolith.Size) / full);
         }
 
         /// <summary>The chance (0-1) that a backdrop in region <paramref name="r"/> shows a dust fall: the region's own
@@ -92,7 +92,7 @@ namespace Convergence.Core.Content
             if (r != null && r.AetherainChance >= 0f) return Math.Min(1f, r.AetherainChance);
             var d = Aetherain ?? new AetherainDef();
             float full = Debris?.FullAtSize > 0f ? Debris.FullAtSize : 1f;
-            float k = Math.Min(1f, Math.Max(0f, (r?.Size ?? Somnolith.Size) / full));
+            float k = MathUtil.Clamp01((r?.Size ?? Somnolith.Size) / full);
             return Math.Min(1f, d.Chance * k);
         }
 

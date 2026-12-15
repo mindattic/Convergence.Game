@@ -143,7 +143,7 @@ namespace Convergence.Core.Battle
                     break;
                 case SupportEffect.Volley:
                     var rider = C.TryBuff(def.Buff);
-                    float odds = Math.Min(1f, Math.Max(0f, def.Chance));
+                    float odds = MathUtil.Clamp01(def.Chance);
                     foreach (var t in targets)
                     {
                         if (!sup.Alive || !t.Alive || S.IsOver) continue;

@@ -73,7 +73,7 @@ namespace Convergence.Core.Battle
         public static float Chance(AbilityDef a, Unit user, Unit target)
         {
             if (a == null || a.Tame <= 0f || user == null || !Tameable(target)) return 0f;
-            float hp = 1.5f - Math.Max(0f, Math.Min(1f, target.HpFraction));
+            float hp = 1.5f - MathUtil.Clamp01(target.HpFraction);
             float level = Math.Max(0.5f, Math.Min(1.5f, 1f + LevelStep * (user.Level - target.Level)));
             var st = user.Effective;
             float c = a.Tame * hp * level + st.Luck * PerLuck + st.Wisdom * PerWisdom;

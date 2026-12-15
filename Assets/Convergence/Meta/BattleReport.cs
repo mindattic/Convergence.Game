@@ -162,5 +162,13 @@ namespace Convergence.Meta
             if (Rounds > 0) turns += Rounds == 1 ? ", 1 round" : $", {Rounds} rounds";
             return turns;
         }
+
+        /// <summary>Adds a side grant's items, gold and auto-sold count (paid into its own report) to this one.</summary>
+        public void Merge(BattleReport paid)
+        {
+            foreach (var kv in paid.Items) { Items.TryGetValue(kv.Key, out var had); Items[kv.Key] = had + kv.Value; }
+            Gold += paid.Gold;
+            AutoSold += paid.AutoSold;
+        }
     }
 }

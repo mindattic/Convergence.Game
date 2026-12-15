@@ -40,17 +40,17 @@ namespace Convergence.Core.Rules
             if (string.Equals(d.Id, Unit.FloatingBuffId, StringComparison.OrdinalIgnoreCase))
                 parts.Add("hovers: can be moved even if Heavy, passes over floor traps and mines, can't be Rooted; tall flames still burn it");
             if (d.Rages) parts.Add("counts as Heavy, can't be frightened, and Pushback can't set it back");
-            if (d.Links) parts.Add($"{Pct(BattleConfig.LinkEchoFraction)} of any harm to it echoes to its linked partner, never back");
+            if (d.Links) parts.Add($"{RulesText.Pct(BattleConfig.LinkEchoFraction)} of any harm to it echoes to its linked partner, never back");
             if (d.Intercepts) parts.Add($"the next blow on it falls on its guardian within {BattleConfig.GuardReach} tiles");
             if (d.Taunts) parts.Add("foes may only attack taunting heroes");
             if (d.Hides) parts.Add("face down: foes can't target, pincer or catch it, but it can still be moved"); // GG-T2440
             if (d.HaltsTimeline) parts.Add("timeline halted");
             if (d.BlocksSpells) parts.Add("can't cast spells");
-            if (d.OutgoingDamageMultiplier > 1f) parts.Add($"deals {Pct(d.OutgoingDamageMultiplier - 1f)} more damage");
-            if (d.OutgoingDamageMultiplier < 1f) parts.Add($"deals {Pct(1f - d.OutgoingDamageMultiplier)} less damage");
-            if (d.IncomingDamageMultiplier < 1f) parts.Add($"takes {Pct(1f - d.IncomingDamageMultiplier)} less damage");
-            if (d.IncomingDamageMultiplier > 1f) parts.Add($"takes {Pct(d.IncomingDamageMultiplier - 1f)} more damage");
-            if (d.PhysicalDamageTakenBonus > 0f) parts.Add($"takes {Pct(d.PhysicalDamageTakenBonus)} more physical damage per stack"); // GG-T857
+            if (d.OutgoingDamageMultiplier > 1f) parts.Add($"deals {RulesText.Pct(d.OutgoingDamageMultiplier - 1f)} more damage");
+            if (d.OutgoingDamageMultiplier < 1f) parts.Add($"deals {RulesText.Pct(1f - d.OutgoingDamageMultiplier)} less damage");
+            if (d.IncomingDamageMultiplier < 1f) parts.Add($"takes {RulesText.Pct(1f - d.IncomingDamageMultiplier)} less damage");
+            if (d.IncomingDamageMultiplier > 1f) parts.Add($"takes {RulesText.Pct(d.IncomingDamageMultiplier - 1f)} more damage");
+            if (d.PhysicalDamageTakenBonus > 0f) parts.Add($"takes {RulesText.Pct(d.PhysicalDamageTakenBonus)} more physical damage per stack"); // GG-T857
             if (d.PlateChip > 0) parts.Add($"chips {d.PlateChip} off its armor plate from any side");
             if (d.TimelineSpeedMultiplier < 1f) parts.Add("acts slower");
             if (d.TimelineSpeedMultiplier > 1f) parts.Add("acts faster");
@@ -62,7 +62,5 @@ namespace Convergence.Core.Rules
             if (d.BreaksOnMove) parts.Add("ends when moved");
             return parts.Count == 0 ? (d.Kind == BuffKind.Buff ? "beneficial" : "harmful") : string.Join(", ", parts);
         }
-
-        private static string Pct(float f) => $"{(int)Math.Round(f * 100f)}%";
     }
 }

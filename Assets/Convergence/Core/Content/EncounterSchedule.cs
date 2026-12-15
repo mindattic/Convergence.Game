@@ -144,11 +144,7 @@ namespace Convergence.Core.Content
             {
                 pile.Clear();
                 pile.AddRange(all);
-                for (int i = pile.Count - 1; i > 0; i--)
-                {
-                    int j = rng.Range(0, i + 1);
-                    (pile[i], pile[j]) = (pile[j], pile[i]);
-                }
+                rng.Shuffle(pile);
             }
 
             private T Pop()

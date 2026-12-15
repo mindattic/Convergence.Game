@@ -67,9 +67,7 @@ namespace Convergence.Meta
         {
             unchecked
             {
-                long t = s.CreatedUtc.Ticks;
-                int h = (int)(t ^ (t >> 32));
-                return h * 31 + (s.Crucible?.Runs ?? 0) * 7919 + 1;
+                return SaveSeeds.Creation(s) * 31 + (s.Crucible?.Runs ?? 0) * 7919 + 1;
             }
         }
 

@@ -342,7 +342,7 @@ namespace Convergence.Core.Battle
                 if (a.StealsMana)
                 {
                     var cs = caster.Effective;
-                    float chance = Math.Max(0f, Math.Min(1f, (cs.Luck + 0.5f * cs.Agility) / BattleConfig.StealDivisor));
+                    float chance = MathUtil.Clamp01((cs.Luck + 0.5f * cs.Agility) / BattleConfig.StealDivisor);
                     if (S.Rng.Chance(chance)) { GrantOrbs(1, t.Id, "steal"); Announce("Steal!", t.Id); }
                     else Announce("Missed!", t.Id);
                     // Mug = Steal + its BaseDamage physical hit, handled by the damage step below.

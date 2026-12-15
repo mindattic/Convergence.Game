@@ -45,7 +45,7 @@ namespace Convergence.Core.Battle
                 if (!Triggers.Matches(S, t, owner, ctx)) continue;
                 if (t.Chance < 1f || t.ChancePerLuck > 0f)
                 {
-                    float chance = Math.Max(0f, Math.Min(1f, t.Chance + t.ChancePerLuck * owner.Effective.Luck));
+                    float chance = MathUtil.Clamp01(t.Chance + t.ChancePerLuck * owner.Effective.Luck);
                     if (!S.Rng.Chance(chance)) continue;
                 }
 

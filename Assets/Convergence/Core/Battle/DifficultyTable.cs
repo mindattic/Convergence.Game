@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using Convergence.Core.Rules;
 
 namespace Convergence.Core.Battle
 {
@@ -92,11 +93,9 @@ namespace Convergence.Core.Battle
         {
             var r = At(Clamp(level));
             string foes = r.Level == Max ? "the designed fight"
-                : $"foes {Pct(r.EnemyHp)} HP, {Pct(r.EnemyDamage)} damage, {Pct(r.EnemySpeed)} speed" + (r.EnemyLevelOffset != 0 ? $", {r.EnemyLevelOffset} Lv" : "");
+                : $"foes {RulesText.Pct(r.EnemyHp)} HP, {RulesText.Pct(r.EnemyDamage)} damage, {RulesText.Pct(r.EnemySpeed)} speed" + (r.EnemyLevelOffset != 0 ? $", {r.EnemyLevelOffset} Lv" : "");
             return $"{r.Name}: {foes}. Rewards {RewardLabel(r.Level)}.";
         }
-
-        private static string Pct(float f) => ((int)Math.Round(f * 100f)).ToString(CultureInfo.InvariantCulture) + "%";
 
         /// <summary>Everything wrong with <see cref="Rows"/> (empty = valid): one row per level 1..10 in order, positive
         /// multipliers, every enemy column non-decreasing and every reward column rising, level 10 enemies at exactly 1.0.</summary>
