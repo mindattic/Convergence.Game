@@ -70,11 +70,9 @@ namespace Convergence.Core.Battle
             var list = u?.Def?.RuleImmune;
             if (list == null || list.Count == 0) return false;
             foreach (var id in list)
-                if (id != null && (Same(id, a) || Same(id, b) || Same(id, c))) return true;
+                if (id != null && (IdMatch.SameNotNull(id, a) || IdMatch.SameNotNull(id, b) || IdMatch.SameNotNull(id, c))) return true;
             return false;
         }
-
-        private static bool Same(string x, string y) => y != null && string.Equals(x, y, StringComparison.OrdinalIgnoreCase);
 
         /// <summary>
         /// Does mark <paramref name="m"/> work on <paramref name="u"/> (GG-T842, BIBLE §14.23)? A board-painted mark (no

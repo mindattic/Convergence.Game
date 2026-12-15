@@ -235,24 +235,23 @@ namespace Convergence.Core.Content
         public readonly Dictionary<string, CodexDef> Codex = new Dictionary<string, CodexDef>(StringComparer.OrdinalIgnoreCase);
         public CodexDef TryCodex(string key) => key != null && Codex.TryGetValue(key.Trim(), out var c) ? c : null;
 
-        private static bool Same(string a, string b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
-        private ThemeDef TryTheme(string id) => id == null ? null : Campaign.Themes.Find(t => Same(t?.Id, id));
-        private FactionDef TryFaction(string id) => id == null ? null : Factions.Find(f => Same(f?.Id, id));
-        private GlossaryEntry TryGlossary(string id) => id == null ? null : GlossaryOrder.Find(g => Same(g?.Id, id));
-        private static bool IsNpc(string id) => id != null && Array.Exists(DialogueDef.Npcs, n => Same(n, id));
+        private ThemeDef TryTheme(string id) => id == null ? null : Campaign.Themes.Find(t => IdMatch.Same(t?.Id, id));
+        private FactionDef TryFaction(string id) => id == null ? null : Factions.Find(f => IdMatch.Same(f?.Id, id));
+        private GlossaryEntry TryGlossary(string id) => id == null ? null : GlossaryOrder.Find(g => IdMatch.Same(g?.Id, id));
+        private static bool IsNpc(string id) => id != null && Array.Exists(DialogueDef.Npcs, n => IdMatch.Same(n, id));
         private CaravanUpgradeDef TryCrew(string slug)
         {
             foreach (var u in Caravan.Values)
-                if (!string.IsNullOrEmpty(u.Crew) && Same(ProseText.Slug(u.Crew), slug)) return u;
+                if (!string.IsNullOrEmpty(u.Crew) && IdMatch.Same(ProseText.Slug(u.Crew), slug)) return u;
             return null;
         }
         private CrawlDef TryStory(string id)
         {
             if (id == null) return null;
             if (id.StartsWith("chapter/", StringComparison.OrdinalIgnoreCase))
-                return Campaign.Chapters.Find(c => Same(c?.Id, id.Substring("chapter/".Length)));
-            if (Same(id, "ending")) return Campaign.Ending;
-            if (Same(id, "opening") || Same(id, "prologue")) return Campaign.Opening; // GG-T1363: the Codex's prologue is the Opening
+                return Campaign.Chapters.Find(c => IdMatch.Same(c?.Id, id.Substring("chapter/".Length)));
+            if (IdMatch.Same(id, "ending")) return Campaign.Ending;
+            if (IdMatch.Same(id, "opening") || IdMatch.Same(id, "prologue")) return Campaign.Opening; // GG-T1363: the Codex's prologue is the Opening
             return null;
         }
 
@@ -265,7 +264,7 @@ namespace Convergence.Core.Content
             if (key == "crawl:ending") return Campaign.Ending;
             if (key.StartsWith("crawl:opening/", StringComparison.Ordinal)) return Campaign.Opening;
             if (key.StartsWith("crawl:chapter/", StringComparison.Ordinal))
-                return Campaign.Chapters.Find(c => Same(c?.Id, key.Substring("crawl:chapter/".Length)));
+                return Campaign.Chapters.Find(c => IdMatch.Same(c?.Id, key.Substring("crawl:chapter/".Length)));
             return null;
         }
 

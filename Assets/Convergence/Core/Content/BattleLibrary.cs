@@ -37,7 +37,7 @@ namespace Convergence.Core.Content
                         b.Stage.Theme ??= b.Region;
                         ContentLoader.ResolveGroups(db, b.Stage, $"battle {b.Id}");
                     }
-                    if (!Same(folder, b.Region)) db.LoadProblems.Add($"battle {b.Id}: Region '{b.Region}' but its file is in {Folder}/{folder}/");
+                    if (!IdMatch.SameNotNull(folder, b.Region)) db.LoadProblems.Add($"battle {b.Id}: Region '{b.Region}' but its file is in {Folder}/{folder}/");
                     db.Battles.Add(b);
                 }
             }
@@ -51,7 +51,7 @@ namespace Convergence.Core.Content
                 string w = $"battle {b.Id}";
                 if (string.IsNullOrWhiteSpace(b.Id)) p.Add("battle: needs an Id");
                 else if (!ids.Add(b.Id)) p.Add($"{w}: id used twice in the library");
-                if (!db.Campaign.Themes.Exists(t => Same(t?.Id, b.Region))) p.Add($"{w}: Region '{b.Region}' is not a theme");
+                if (!db.Campaign.Themes.Exists(t => IdMatch.SameNotNull(t?.Id, b.Region))) p.Add($"{w}: Region '{b.Region}' is not a theme");
                 if (!Enum.IsDefined(typeof(BattleKind), b.Kind) || b.Kind == BattleKind.Story) p.Add($"{w}: Kind '{b.Kind}' is not a library kind (story battles stay authored stages)");
                 if (b.Tier < MinTier || b.Tier > MaxTier) p.Add($"{w}: Tier {b.Tier} outside {MinTier}..{MaxTier}");
                 if (b.Stage == null) { p.Add($"{w}: needs a Stage"); continue; }
@@ -96,6 +96,5 @@ namespace Convergence.Core.Content
 
         static bool OnBoard(int x, int y) => x >= 0 && x < BattleConfig.Cols && y >= 0 && y < BattleConfig.Rows;
 
-        static bool Same(string a, string b) => a != null && string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
     }
 }

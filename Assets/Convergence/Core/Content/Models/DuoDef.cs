@@ -30,8 +30,6 @@ namespace Convergence.Core.Content
         /// <summary>Does this duo name exactly the classes <paramref name="a"/> and <paramref name="b"/>?</summary>
         public bool Names(string a, string b) =>
             Pair.Count == 2 && a != null && b != null
-            && ((Same(Pair[0], a) && Same(Pair[1], b)) || (Same(Pair[0], b) && Same(Pair[1], a)));
-
-        private static bool Same(string x, string y) => string.Equals(x?.Trim(), y?.Trim(), System.StringComparison.OrdinalIgnoreCase);
+            && ((IdMatch.SameTrimmed(Pair[0], a) && IdMatch.SameTrimmed(Pair[1], b)) || (IdMatch.SameTrimmed(Pair[0], b) && IdMatch.SameTrimmed(Pair[1], a)));
     }
 }
