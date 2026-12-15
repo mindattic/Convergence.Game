@@ -61,7 +61,6 @@ namespace Convergence.EditorTools
                 pipeline = UniversalRenderPipelineAsset.Create(renderer);
                 pipeline.supportsHDR = true;
                 pipeline.msaaSampleCount = 1;
-                pipeline.shadowDistance = 0f;
                 pipeline.supportsCameraDepthTexture = false;
                 pipeline.supportsCameraOpaqueTexture = false;
                 AssetDatabase.CreateAsset(pipeline, pipelinePath);
