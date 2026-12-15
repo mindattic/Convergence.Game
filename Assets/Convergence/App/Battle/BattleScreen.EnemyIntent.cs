@@ -59,8 +59,9 @@ namespace Convergence.App
         /// <summary>The current prediction by target hero id (GG-T2421), read by the hero's sheet.</summary>
         private readonly Dictionary<int, IntentHit> intentHits = new Dictionary<int, IntentHit>();
 
-        /// <summary>A predicted hit as the pill shows it (GG-T2421): "7", "4–7", or "≤7" when it may whiff (min 0).</summary>
-        private static string IntentAmount(int min, int max) => min <= 0 ? $"≤{max}" : Range(min, max);
+        /// <summary>A predicted hit as the pill shows it (GG-T2421): "7", "4–7", or "0–7" when it may whiff (min 0; the game
+        /// font has no less-or-equal sign).</summary>
+        private static string IntentAmount(int min, int max) => Range(Mathf.Max(0, min), max);
 
         /// <summary>Runs the prediction and rebuilds the arrows and their damage pills.</summary>
         private void PredictIntent()
