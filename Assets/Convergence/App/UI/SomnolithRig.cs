@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -13,7 +11,7 @@ namespace Convergence.App
     /// Every number comes from docs/SOMNOLITH_VISUAL_SPEC.md, shared with SpaceGod (US-T458), in satellite diameters D
     /// (D = the model's longest bounding-box edge, scaled here to 1 unit). Reduce Motion holds pose and debris still.
     /// </summary>
-    public sealed class SomnolithRig : MonoBehaviour
+    public sealed class SomnolithRig : OffscreenRig<SomnolithRig>
     {
         public const int Layer = 30; // VfxPrefabLayer owns 31
         public const string ModelKey = "Somnolith/somnolith-satellite-00";
@@ -47,29 +45,19 @@ namespace Convergence.App
         /// <summary>The key light is shared with <see cref="MoonRig"/>, so both bodies are lit by the same sun.</summary>
         internal static readonly Vector3 KeyFrom = new Vector3(-0.5f, 0.7f, 0.5f), RimFrom = new Vector3(0.4f, 0.3f, -1f);
         private const int TexSize = 768;
-
-        private static SomnolithRig instance;
-        private static readonly List<WeakReference<VisualElement>> users = new List<WeakReference<VisualElement>>();
+        private const float OffsetX = -50000f; // far from the Moon rig, the VFX rig and anything else
 
         private Transform pivot;
-        private Camera cam;
-        private RenderTexture rt;
         private ParticleSystem debris, dust;
-        private float t;
         private bool started;
+
+        protected override int CullLayer => Layer;
 
         /// <summary>The rig's live render, or null when the model is missing (callers fall back to the flat art).</summary>
         public static Texture Texture => Ensure() != null ? instance.rt : null;
 
         /// <summary>Shows the live Somnolith as <paramref name="e"/>'s background; the rig renders while it is on a panel.</summary>
-        public static bool Attach(VisualElement e)
-        {
-            var rig = Ensure();
-            if (rig == null) return false;
-            e.style.backgroundImage = new StyleBackground(Background.FromRenderTexture(rig.rt));
-            users.Add(new WeakReference<VisualElement>(e));
-            return true;
-        }
+        public static bool Attach(VisualElement e) => Attach(Ensure(), e);
 
         private static SomnolithRig Ensure()
         {
@@ -77,11 +65,7 @@ namespace Convergence.App
             var model = Resources.Load<GameObject>(ModelKey);
             var satShader = Resources.Load<Shader>("Shaders/SomnolithSatellite");
             if (model == null || satShader == null) return null;
-            var go = new GameObject("SomnolithRig") { hideFlags = HideFlags.DontSave };
-            if (Application.isPlaying) DontDestroyOnLoad(go);
-            go.transform.position = new Vector3(-50000f, 0f, 0f); // far from the VFX rig and anything else
-            instance = go.AddComponent<SomnolithRig>();
-            instance.Build(model, satShader);
+            Spawn("SomnolithRig", OffsetX).Build(model, satShader);
             return instance;
         }
 
@@ -91,51 +75,17 @@ namespace Convergence.App
             pivot = new GameObject("Pivot").transform;
             pivot.SetParent(transform, false);
             var inst = Instantiate(model, pivot, false);
-            var mat = new Material(satShader);
-            mat.SetTexture("_MainTex", Resources.Load<Texture2D>("Somnolith/somnolith-satellite-00"));
-            mat.SetTexture("_MetallicGlossMap", Resources.Load<Texture2D>("Somnolith/somnolith-satellite-metallic-00"));
-            mat.SetTexture("_BumpMap", Resources.Load<Texture2D>("Somnolith/somnolith-satellite-normal-00"));
-            mat.SetFloat("_BumpScale", 1f);
-            mat.SetColor("_RimColor", ManaBlue);
-            mat.SetFloat("_RimPower", 3f);
-            mat.SetFloat("_RimIntensity", 1.5f);
-            foreach (var r in inst.GetComponentsInChildren<Renderer>())
-            {
-                r.sharedMaterial = mat;
-                r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-                r.receiveShadows = false;
-            }
-            SetLayer(inst.transform);
-            // D = 1: scale the longest bounding-box edge to one unit and centre the bounds on the pivot.
-            var b = Bounds(inst);
-            float longest = Mathf.Max(b.size.x, Mathf.Max(b.size.y, b.size.z));
-            inst.transform.localScale *= 1f / Mathf.Max(1e-5f, longest);
-            b = Bounds(inst);
-            inst.transform.position -= b.center - pivot.position;
+            var mat = SatelliteMaterial(satShader, Resources.Load<Texture2D>("Somnolith/somnolith-satellite-00"),
+                Resources.Load<Texture2D>("Somnolith/somnolith-satellite-metallic-00"),
+                Resources.Load<Texture2D>("Somnolith/somnolith-satellite-normal-00"), 1f, 3f, 1.5f);
+            FitModel(inst, pivot, mat);
 
             // Camera on +z (view space), looking back at the satellite. Unity is left-handed, so view-space +z = world -z.
-            float dist = 1f / FillHeight / (2f * Mathf.Tan(FovDegrees * 0.5f * Mathf.Deg2Rad));
-            cam = new GameObject("Camera").AddComponent<Camera>();
-            cam.transform.SetParent(transform, false);
-            cam.transform.localPosition = new Vector3(0f, 0f, -dist);
-            cam.fieldOfView = FovDegrees;
-            cam.nearClipPlane = 0.05f;
-            cam.farClipPlane = dist + 5f;
-            cam.cullingMask = 1 << Layer;
-            cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = Palette.Clear;
-            cam.allowHDR = true;
-            cam.allowMSAA = true;
-            cam.depth = -60;
-            rt = new RenderTexture(TexSize, TexSize, 24, RenderTextureFormat.ARGBHalf) { name = "Somnolith", antiAliasing = 4 };
-            rt.Create();
-            cam.targetTexture = rt;
-            var bloom = cam.gameObject.AddComponent<SomnolithBloom>();
+            var bloom = BuildCamera("Somnolith", FovDegrees, FillHeight, 5f, -60f, TexSize);
             bloom.Threshold = BloomThreshold;
-            cam.enabled = false;
 
-            Light(KeyFrom, Palette.White, 1f);
-            Light(RimFrom, ManaBlue, RimLightIntensity);
+            AddLight(KeyFrom, Palette.White, 1f);
+            AddLight(RimFrom, ManaBlue, RimLightIntensity);
 
             var shardShader = Resources.Load<Shader>("Shaders/SomnolithShard");
             var shardMat = ShardMaterial(shardShader, ManaBlue * GlowIntensity);
@@ -145,34 +95,8 @@ namespace Convergence.App
             Pose();
         }
 
-        private void SetLayer(Transform tr)
-        {
-            tr.gameObject.layer = Layer;
-            foreach (Transform c in tr) SetLayer(c);
-        }
-
-        private static Bounds Bounds(GameObject go)
-        {
-            var rs = go.GetComponentsInChildren<Renderer>();
-            var b = rs[0].bounds;
-            foreach (var r in rs) b.Encapsulate(r.bounds);
-            return b;
-        }
-
         /// <summary>View-space direction (+z toward the viewer) to world (Unity's +z points away from this camera).</summary>
         internal static Vector3 ViewToWorld(Vector3 v) => new Vector3(v.x, v.y, -v.z).normalized;
-
-        private void Light(Vector3 from, Color c, float intensity)
-        {
-            var l = new GameObject("Light").AddComponent<Light>();
-            l.transform.SetParent(transform, false);
-            l.type = LightType.Directional;
-            l.color = c;
-            l.intensity = intensity;
-            l.shadows = LightShadows.None;
-            l.cullingMask = 1 << Layer;
-            l.transform.rotation = Quaternion.LookRotation(-ViewToWorld(from));
-        }
 
         private Material ShardMaterial(Shader s, Color emission)
         {
@@ -276,8 +200,7 @@ namespace Convergence.App
             r.SetMeshes(rocks);
             r.sharedMaterial = mat;
             r.alignment = ParticleSystemRenderSpace.World;
-            r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            r.receiveShadows = false;
+            NoShadows(r);
             return ps;
         }
 
@@ -345,26 +268,21 @@ namespace Convergence.App
             int frames = Mathf.RoundToInt(seconds / step);
             for (int i = 0; i < frames; i++) rig.Advance(step);
             Debug.Log($"[Build] Somnolith t={rig.t:0.00}s: {rig.debris.particleCount} shards, {rig.dust.particleCount} dust alive");
-            rig.cam.backgroundColor = background;
-            rig.cam.Render();
-            rig.cam.backgroundColor = Palette.Clear;
-            return rig.rt;
+            return rig.RenderFrame(background);
         }
 
-        private void Update()
+        /// <summary>GG-T684: at runtime the particle systems play on their own (unscaled) clock, paused while no layer shows
+        /// the rig or Reduce Motion holds the sky still.</summary>
+        protected override void Hold(bool held)
         {
-            bool shown = false;
-            for (int i = users.Count - 1; i >= 0; i--)
-            {
-                if (!users[i].TryGetTarget(out var e)) { users.RemoveAt(i); continue; }
-                if (e.panel != null) shown = true;
-            }
-            cam.enabled = shown;
-            var app = GameApp.I;
-            bool hold = !shown || (app != null && app.Settings != null && app.Settings.ReduceMotion);
-            Run(!hold);
-            if (hold) return;
-            t += Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+            if (held != debris.isPlaying) return;
+            if (held) { debris.Pause(true); dust.Pause(true); }
+            else { debris.Play(true); dust.Play(true); }
+        }
+
+        protected override void Step(float dt)
+        {
+            t += dt;
             Pose();
         }
 
@@ -378,21 +296,6 @@ namespace Convergence.App
             var em = rig.debris.emission;
             em.rateOverTime = ShardsPerSecond * Mathf.Lerp(1f, 2.5f, Mathf.Clamp01(approach));
             ApplyDust(rig.dust, approach, wakeAngle);
-        }
-
-        /// <summary>GG-T684: at runtime the particle systems play on their own (unscaled) clock, paused while no layer shows
-        /// the rig or Reduce Motion holds the sky still.</summary>
-        private void Run(bool on)
-        {
-            if (on == debris.isPlaying) return;
-            if (on) { debris.Play(true); dust.Play(true); }
-            else { debris.Pause(true); dust.Pause(true); }
-        }
-
-        private void OnDestroy()
-        {
-            if (instance == this) instance = null;
-            if (rt != null) rt.Release();
         }
     }
 

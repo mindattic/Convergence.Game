@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -18,13 +17,14 @@ namespace Convergence.App
     /// Model hook: when Resources/Moon/moon-model exists (with moon-00 / moon-metallic-00 / moon-normal-00 maps, the same
     /// layout as Somnolith/somnolith-satellite-*), that model replaces the procedural sphere with no code change.
     /// </summary>
-    public sealed class MoonRig : MonoBehaviour
+    public sealed class MoonRig : OffscreenRig<MoonRig>
     {
         public const int Layer = 29; // SomnolithRig owns 30, VfxPrefabLayer 31
         /// <summary>The share of the frame's height the Moon's diameter fills (the layer sizes itself by this); the rest of
         /// the frame holds the shard ring.</summary>
         public const float FillHeight = 0.48f;
         public const string ModelKey = "Moon/moon-model";
+        private const float OffsetX = -60000f; // apart from the Somnolith rig and the VFX rig
         private const float FovDegrees = 20f, SpinDegreesPerSecond = 0.8f, AxisTilt = 6.7f;
         private const int Seed = 4217, TexSize = 320, MapW = 512, MapH = 256;
         // The plates and their seams (angles in radians on the unit sphere).
@@ -37,35 +37,20 @@ namespace Convergence.App
         private const float RingInner = 0.66f, RingOuter = 0.9f, RingThickness = 0.015f, ShardMin = 0.018f, ShardMax = 0.05f;
         private const float RingGlowShare = 0.2f, RingTilt = 14f, RingRoll = 8f, RingDegreesPerSecond = 2.5f, RingGlow = 1.5f;
 
-        private static MoonRig instance;
-        private static readonly List<WeakReference<VisualElement>> users = new List<WeakReference<VisualElement>>();
-
         private Transform body, ring;
-        private Camera cam;
-        private RenderTexture rt;
-        private float t;
+
+        protected override int CullLayer => Layer;
 
         /// <summary>Shows the live Moon as <paramref name="e"/>'s background; false when the shader is missing (callers
         /// fall back to the flat image, if sky.json names one).</summary>
-        public static bool Attach(VisualElement e)
-        {
-            var rig = Ensure();
-            if (rig == null) return false;
-            e.style.backgroundImage = new StyleBackground(Background.FromRenderTexture(rig.rt));
-            users.Add(new WeakReference<VisualElement>(e));
-            return true;
-        }
+        public static bool Attach(VisualElement e) => Attach(Ensure(), e);
 
         private static MoonRig Ensure()
         {
             if (instance != null) return instance;
             var shader = Resources.Load<Shader>("Shaders/SomnolithSatellite");
             if (shader == null) return null;
-            var go = new GameObject("MoonRig") { hideFlags = HideFlags.DontSave };
-            if (Application.isPlaying) DontDestroyOnLoad(go);
-            go.transform.position = new Vector3(-60000f, 0f, 0f); // apart from the Somnolith rig and the VFX rig
-            instance = go.AddComponent<MoonRig>();
-            instance.Build(shader);
+            Spawn("MoonRig", OffsetX).Build(shader);
             return instance;
         }
 
@@ -80,50 +65,16 @@ namespace Convergence.App
             var shardShader = Resources.Load<Shader>("Shaders/SomnolithShard");
             if (shardShader != null) BuildRing(shardShader);
 
-            float dist = 1f / FillHeight / (2f * Mathf.Tan(FovDegrees * 0.5f * Mathf.Deg2Rad));
-            cam = new GameObject("Camera").AddComponent<Camera>();
-            cam.transform.SetParent(transform, false);
-            cam.transform.localPosition = new Vector3(0f, 0f, -dist);
-            cam.fieldOfView = FovDegrees;
-            cam.nearClipPlane = 0.05f;
-            cam.farClipPlane = dist + 2f;
-            cam.cullingMask = 1 << Layer;
-            cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = Palette.Clear;
-            cam.allowHDR = true;
-            cam.allowMSAA = true;
-            cam.depth = -61;
-            rt = new RenderTexture(TexSize, TexSize, 24, RenderTextureFormat.ARGBHalf) { name = "Moon", antiAliasing = 4 };
-            rt.Create();
-            cam.targetTexture = rt;
-            var edge = cam.gameObject.AddComponent<SomnolithBloom>();
+            var edge = BuildCamera("Moon", FovDegrees, FillHeight, 2f, -61f, TexSize);
             edge.Intensity = 0f;
-            cam.enabled = false;
 
-            var key = new GameObject("Light").AddComponent<Light>();
-            key.transform.SetParent(transform, false);
-            key.type = LightType.Directional;
-            key.color = Palette.White;
-            key.intensity = 1f;
-            key.shadows = LightShadows.None;
-            key.cullingMask = 1 << Layer;
-            key.transform.rotation = Quaternion.LookRotation(-SomnolithRig.ViewToWorld(SomnolithRig.KeyFrom));
+            AddLight(SomnolithRig.KeyFrom, Palette.White, 1f);
             Pose();
         }
 
-        private static Material BodyMaterial(Shader shader, Texture albedo, Texture gloss, Texture normal, float bump)
-        {
-            var mat = new Material(shader);
-            if (albedo != null) mat.SetTexture("_MainTex", albedo);
-            if (gloss != null) mat.SetTexture("_MetallicGlossMap", gloss);
-            if (normal != null) mat.SetTexture("_BumpMap", normal);
-            mat.SetFloat("_BumpScale", bump);
-            // A faint version of the Somnolith's mana-blue rim: kin to it, far quieter.
-            mat.SetColor("_RimColor", SomnolithRig.ManaBlue);
-            mat.SetFloat("_RimPower", 4f);
-            mat.SetFloat("_RimIntensity", 0.6f);
-            return mat;
-        }
+        // A faint version of the Somnolith's mana-blue rim: kin to it, far quieter.
+        private static Material BodyMaterial(Shader shader, Texture albedo, Texture gloss, Texture normal, float bump) =>
+            SatelliteMaterial(shader, albedo, gloss, normal, bump, 4f, 0.6f);
 
         private void BuildProcedural(Shader shader)
         {
@@ -134,8 +85,7 @@ namespace Convergence.App
             body.gameObject.AddComponent<MeshFilter>().sharedMesh = Sphere(64, 32);
             var r = body.gameObject.AddComponent<MeshRenderer>();
             r.sharedMaterial = BodyMaterial(shader, albedo, gloss, normal, 0.8f);
-            r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            r.receiveShadows = false;
+            NoShadows(r);
         }
 
         /// <summary>The model hook: the owner's model in place of the sphere, scaled so its longest edge is one Moon diameter
@@ -145,26 +95,7 @@ namespace Convergence.App
             var inst = Instantiate(model, body, false);
             var mat = BodyMaterial(shader, Resources.Load<Texture2D>("Moon/moon-00"),
                 Resources.Load<Texture2D>("Moon/moon-metallic-00"), Resources.Load<Texture2D>("Moon/moon-normal-00"), 1f);
-            var rs = inst.GetComponentsInChildren<Renderer>();
-            foreach (var r in rs)
-            {
-                r.sharedMaterial = mat;
-                r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-                r.receiveShadows = false;
-            }
-            foreach (var tr in inst.GetComponentsInChildren<Transform>(true)) tr.gameObject.layer = Layer;
-            if (rs.Length == 0) return;
-            Bounds Box()
-            {
-                var b = rs[0].bounds;
-                foreach (var r in rs) b.Encapsulate(r.bounds);
-                return b;
-            }
-            var box = Box();
-            float longest = Mathf.Max(box.size.x, Mathf.Max(box.size.y, box.size.z));
-            inst.transform.localScale *= 1f / Mathf.Max(1e-5f, longest);
-            box = Box();
-            inst.transform.position -= box.center - body.position;
+            FitModel(inst, body, mat);
         }
 
         /// <summary>The shard ring: one mesh of small flat-shaded rocks in a tilted annulus, a share of them flagged to glow
@@ -184,8 +115,7 @@ namespace Convergence.App
             ring.gameObject.AddComponent<MeshFilter>().sharedMesh = RingMesh();
             var r = ring.gameObject.AddComponent<MeshRenderer>();
             r.sharedMaterial = mat;
-            r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            r.receiveShadows = false;
+            NoShadows(r);
         }
 
         private void Pose()
@@ -201,37 +131,15 @@ namespace Convergence.App
             Pose();
         }
 
+        protected override void Step(float dt) => Advance(dt);
+
         /// <summary>Renders one frame now (the screenshot tool; at runtime the camera renders itself).</summary>
         public static RenderTexture RenderNow(float seconds, Color background)
         {
             var rig = Ensure();
             if (rig == null) return null;
             rig.Advance(seconds);
-            rig.cam.backgroundColor = background;
-            rig.cam.Render();
-            rig.cam.backgroundColor = Palette.Clear;
-            return rig.rt;
-        }
-
-        private void Update()
-        {
-            bool shown = false;
-            for (int i = users.Count - 1; i >= 0; i--)
-            {
-                if (!users[i].TryGetTarget(out var e)) { users.RemoveAt(i); continue; }
-                if (e.panel != null) shown = true;
-            }
-            cam.enabled = shown;
-            if (!shown) return;
-            var app = GameApp.I;
-            if (app != null && app.Settings != null && app.Settings.ReduceMotion) return;
-            Advance(Mathf.Min(Time.unscaledDeltaTime, 0.1f));
-        }
-
-        private void OnDestroy()
-        {
-            if (instance == this) instance = null;
-            if (rt != null) rt.Release();
+            return rig.RenderFrame(background);
         }
 
         /// <summary>Equirectangular direction for a texel or vertex: u = longitude 0-1, v = latitude 0 (south) to 1.</summary>
