@@ -456,9 +456,9 @@ namespace Convergence.Core.Content
         {
             var list = new List<(string, string, float)>();
             if (Requires == null) return list;
-            foreach (var (abbrev, stat, get) in RequirementStats)
+            foreach (var (abbrev, stat) in Stats.Ids)
             {
-                var min = get(Requires);
+                var min = Requires.Get(abbrev);
                 if (min > 0f) list.Add((abbrev, stat, min));
             }
             return list;
@@ -474,21 +474,13 @@ namespace Convergence.Core.Content
         {
             var list = new List<(string, string, float, float)>();
             if (Requires == null) return list;
-            foreach (var (abbrev, stat, get) in RequirementStats)
+            foreach (var (abbrev, stat) in Stats.Ids)
             {
-                var min = get(Requires);
-                var have = points == null ? 0f : get(points);
+                var min = Requires.Get(abbrev);
+                var have = points == null ? 0f : points.Get(abbrev);
                 if (min > 0f && have < min) list.Add((abbrev, stat, min, have));
             }
             return list;
         }
-
-        private static readonly (string Abbrev, string Stat, System.Func<Stats, float> Get)[] RequirementStats =
-        {
-            ("STR", nameof(Stats.Strength), s => s.Strength), ("VIT", nameof(Stats.Vitality), s => s.Vitality),
-            ("AGI", nameof(Stats.Agility), s => s.Agility), ("SPD", nameof(Stats.Speed), s => s.Speed),
-            ("INT", nameof(Stats.Intelligence), s => s.Intelligence),
-            ("WIS", nameof(Stats.Wisdom), s => s.Wisdom), ("LCK", nameof(Stats.Luck), s => s.Luck),
-        };
     }
 }

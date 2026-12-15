@@ -34,15 +34,7 @@ namespace Convergence.Meta
             if (board == null || h == null) return s;
             foreach (var kv in board.StatTotals(Owned(c, h).Nodes))
             {
-                switch (kv.Key?.ToUpperInvariant())
-                {
-                    case "VIT": s.Vitality += kv.Value; break;
-                    case "STR": s.Strength += kv.Value; break;
-                    case "AGI": s.Agility += kv.Value; break;
-                    case "SPD": s.Speed += kv.Value; break;
-                    case "WIS": s.Wisdom += kv.Value; break;
-                    case "INT": s.Intelligence += kv.Value; break;
-                }
+                s.Add(kv.Key?.ToUpperInvariant(), kv.Value);
             }
             return s;
         }

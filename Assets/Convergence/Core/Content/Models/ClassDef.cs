@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace Convergence.Core.Content
@@ -43,6 +44,48 @@ namespace Convergence.Core.Content
         public float Luck;
 
         public Stats Clone() => (Stats)MemberwiseClone();
+
+        /// <summary>The stats in the game's usual order, as (short id, field name): ("STR", "Strength") … ("LCK", "Luck").</summary>
+        public static readonly (string Id, string Name)[] Ids =
+        {
+            ("STR", nameof(Strength)), ("VIT", nameof(Vitality)), ("AGI", nameof(Agility)), ("SPD", nameof(Speed)),
+            ("INT", nameof(Intelligence)), ("WIS", nameof(Wisdom)), ("LCK", nameof(Luck)),
+        };
+
+        /// <summary>Whether <paramref name="name"/> is one of the field names in <see cref="Ids"/> ("Strength"; case sensitive).</summary>
+        public static bool IsName(string name) => name != null && Array.Exists(Ids, s => s.Name == name);
+
+        /// <summary>The value of the stat with short id <paramref name="id"/> (STR/VIT/AGI/SPD/INT/WIS/LCK, case
+        /// sensitive); 0 for an unknown id.</summary>
+        public float Get(string id)
+        {
+            switch (id)
+            {
+                case "STR": return Strength;
+                case "VIT": return Vitality;
+                case "AGI": return Agility;
+                case "SPD": return Speed;
+                case "INT": return Intelligence;
+                case "WIS": return Wisdom;
+                case "LCK": return Luck;
+                default: return 0f;
+            }
+        }
+
+        /// <summary>Adds <paramref name="amount"/> to the stat with short id <paramref name="id"/>; an unknown id is ignored.</summary>
+        public void Add(string id, float amount)
+        {
+            switch (id)
+            {
+                case "STR": Strength += amount; break;
+                case "VIT": Vitality += amount; break;
+                case "AGI": Agility += amount; break;
+                case "SPD": Speed += amount; break;
+                case "INT": Intelligence += amount; break;
+                case "WIS": Wisdom += amount; break;
+                case "LCK": Luck += amount; break;
+            }
+        }
 
         public static Stats operator +(Stats a, Stats b) => new Stats
         {

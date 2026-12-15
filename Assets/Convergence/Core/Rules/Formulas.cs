@@ -286,22 +286,7 @@ namespace Convergence.Core.Rules
             !string.IsNullOrEmpty(a?.PowerStat) ? a.PowerStat : a != null && a.DamageType == DamageType.Physical ? "STR" : "INT";
 
         /// <summary>GG-T2968: the caster's value of <see cref="PowerStatId"/>.</summary>
-        public static float PowerStatValue(AbilityDef a, Stats s) => StatById(s, PowerStatId(a));
-
-        /// <summary>A Skill Hex stat id's value on <paramref name="s"/> (VIT/STR/AGI/SPD/WIS/INT); 0 for an unknown id.</summary>
-        public static float StatById(Stats s, string id)
-        {
-            switch (id)
-            {
-                case "VIT": return s.Vitality;
-                case "STR": return s.Strength;
-                case "AGI": return s.Agility;
-                case "SPD": return s.Speed;
-                case "WIS": return s.Wisdom;
-                case "INT": return s.Intelligence;
-                default: return 0f;
-            }
-        }
+        public static float PowerStatValue(AbilityDef a, Stats s) => s.Get(PowerStatId(a));
 
         /// <summary>How much harder a hero's heals mend: INT drives healing (GG-T1025, owner: healing moved off WIS onto INT).
         /// 12 is par; ±3.5% per point, clamped like <see cref="CasterPower"/>. Non-heroes heal at 1.</summary>

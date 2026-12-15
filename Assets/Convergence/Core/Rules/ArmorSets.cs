@@ -61,19 +61,13 @@ namespace Convergence.Core.Rules
             return total;
         }
 
-        private static readonly (string Name, Func<Stats, float> Get)[] StatNames =
-        {
-            ("STR", s => s.Strength), ("VIT", s => s.Vitality), ("AGI", s => s.Agility), ("SPD", s => s.Speed),
-            ("INT", s => s.Intelligence), ("WIS", s => s.Wisdom), ("LCK", s => s.Luck),
-        };
-
         /// <summary>One line for a bonus tier, e.g. "STR +3, Fire ×0.6, Starts battles Protected".</summary>
         public static string Describe(SetBonusDef b)
         {
             var parts = new List<string>();
-            foreach (var (name, get) in StatNames)
+            foreach (var (name, _) in Stats.Ids)
             {
-                float v = get(b.Stats);
+                float v = b.Stats.Get(name);
                 if (Math.Abs(v) > 0.01f) parts.Add($"{name} {(v > 0 ? "+" : "")}{v:0}");
             }
             foreach (var kv in b.Resistances) parts.Add(FormattableString.Invariant($"{kv.Key} ×{kv.Value:0.##}"));

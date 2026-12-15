@@ -23,7 +23,7 @@ namespace Convergence.Core.Content
         /// <summary>The definition, one or two short sentences. May itself bracket other terms.</summary>
         public string Text;
         public GlossaryLinkKind LinkKind = GlossaryLinkKind.None;
-        /// <summary>The buff/ability/item id, or the <see cref="StatGrantDef.Names"/> stat, <see cref="LinkKind"/> names.</summary>
+        /// <summary>The buff/ability/item id, or the <see cref="Stats.Ids"/> stat name, <see cref="LinkKind"/> names.</summary>
         public string LinkId;
     }
 
@@ -235,7 +235,7 @@ namespace Convergence.Core.Content
                     case GlossaryLinkKind.Buff: if (db.TryBuff(e.LinkId) == null) p.Add($"{w}: unknown buff '{e.LinkId}'"); break;
                     case GlossaryLinkKind.Ability: if (db.TryAbility(e.LinkId) == null) p.Add($"{w}: unknown ability '{e.LinkId}'"); break;
                     case GlossaryLinkKind.Item: if (db.TryItem(e.LinkId) == null) p.Add($"{w}: unknown item '{e.LinkId}'"); break;
-                    case GlossaryLinkKind.Stat: if (!StatGrantDef.IsStatName(e.LinkId)) p.Add($"{w}: unknown stat '{e.LinkId}'"); break;
+                    case GlossaryLinkKind.Stat: if (!Stats.IsName(e.LinkId)) p.Add($"{w}: unknown stat '{e.LinkId}'"); break;
                     default: if (e.LinkId != null) p.Add($"{w}: LinkId without a LinkKind"); break;
                 }
                 Need(db, e.Text, w, p);

@@ -72,9 +72,7 @@ namespace Convergence.Meta
         /// <summary>One replay drop roll, seeded from <see cref="SaveData.CampKitRolls"/> so a save replays it identically.</summary>
         public static bool RollReplayDrop(SaveData s, string stageId)
         {
-            int hash = 17;
-            foreach (char ch in stageId ?? "") hash = unchecked(hash * 31 + char.ToLowerInvariant(ch));
-            var rng = new Rng(unchecked(s.CampKitRolls * 7919 + 104729 + hash));
+            var rng = new Rng(unchecked(s.CampKitRolls * 7919 + 104729 + Hashing.StableIgnoreCase(stageId)));
             s.CampKitRolls++;
             return rng.Chance(ReplayDropChance);
         }
