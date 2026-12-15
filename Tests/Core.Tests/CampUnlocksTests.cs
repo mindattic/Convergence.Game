@@ -67,9 +67,11 @@ namespace Convergence.Tests
             s.Crucible.Runs = 1;
             s.Caravan["wagon"] = 1;
             Assert.That(CampUnlocks.BountiesOpen(s) && CampUnlocks.SummonOpen(s) && CampUnlocks.CrucibleOpen(s) && CampUnlocks.CaravanOpen(s), Is.True);
-            var bought = Fresh();
-            bought.Purchases.Granted["order-1"] = new PurchaseRecord();
-            Assert.That(CampUnlocks.DiamondStoreOpen(bought), Is.True, "a save that bought Diamonds keeps the store");
+            var oldWallet = DiamondExchange.Wallet;
+            DiamondExchange.Wallet = new AccountWallet();
+            DiamondExchange.Wallet.Granted["order-1"] = new PurchaseRecord();
+            try { Assert.That(CampUnlocks.DiamondStoreOpen(Fresh()), Is.True, "a wallet that bought Diamonds keeps the store"); }
+            finally { DiamondExchange.Wallet = oldWallet; }
         }
 
         /// <summary>GG-T2210: the Merchant is open from the start: the wake joins her, scene played or not, and a loaded save

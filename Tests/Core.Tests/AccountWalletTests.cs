@@ -41,6 +41,22 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void A_refund_named_by_product_reverses_the_latest_purchase_of_it()
+        {
+            var w = new AccountWallet();
+            AccountWallets.Grant(w, "old", "diamonds_100", When, "AppleAppStore", out _);
+            AccountWallets.Grant(w, "new", "diamonds_100", When.AddDays(1), "AppleAppStore", out _);
+            AccountWallets.Grant(w, "other", "diamonds_500", When.AddDays(2), "AppleAppStore", out _);
+
+            Assert.That(AccountWallets.RefundLatest(w, "diamonds_100"), Is.EqualTo(100));
+            Assert.That(w.Granted["new"].Refunded, Is.True);
+            Assert.That(w.Granted["old"].Refunded, Is.False);
+            Assert.That(AccountWallets.RefundLatest(w, "diamonds_100"), Is.EqualTo(100), "then the older one");
+            Assert.That(AccountWallets.RefundLatest(w, "diamonds_100"), Is.EqualTo(0), "none left");
+            Assert.That(w.Diamonds, Is.EqualTo(500));
+        }
+
+        [Test]
         public void Spending_never_overdraws_and_refunds_take_back_only_what_is_left()
         {
             var w = new AccountWallet();

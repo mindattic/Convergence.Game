@@ -77,7 +77,7 @@ namespace Convergence.Tests
         public void A_paid_save_already_in_a_slot_on_this_device_is_spotted()
         {
             var paid = Game();
-            PurchaseLedger.Grant(paid, "tx-1", DiamondStore.Packs[0].ProductId, DateTime.UtcNow, "Test", out _);
+            paid.Purchases.Granted["tx-1"] = new PurchaseRecord { ProductId = DiamondStore.Packs[0].ProductId, Utc = DateTime.UtcNow, Store = "Test" };
             var dir = Path.Combine(Path.GetTempPath(), "gg-transfer-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(dir);
             try

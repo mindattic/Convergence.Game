@@ -81,7 +81,6 @@ namespace Convergence.App
                 App.Cloud.BeforeLoad(App, slot, existing, chosen =>
                 {
                     loading = false;
-                    App.MoveToWallet(slot, chosen); // GG-T702
                     App.Save = chosen; App.Slot = slot;
                     App.ApplySettings();
                     StorylineRunner.Restore(chosen); // GG-T2947: the storyline and chapter it was in
@@ -112,7 +111,6 @@ namespace Convergence.App
             {
                 App.Save = Progression.NewGame(App.Content, Commander.Name(null, App.Profile?.Name), party);
                 App.Slot = slot;
-                App.MoveToWallet(-1, App.Save); // GG-T702: a new game spends from the account wallet from its first Shard
                 App.ApplySettings();
                 App.Persist();
                 // GG-T532: the party picks its looks before the story starts. GG-T2938: a finished demo's Pioneer Pack

@@ -18,9 +18,6 @@ namespace Convergence.Meta
         /// <summary>The currency's stable wiki/glossary id.</summary>
         public const string Id = "aetherite_shard";
         public const string Name = "Mana Shard", Plural = "Mana Shards";
-        /// <summary>The same words as <see cref="Name"/>, so the player meets one name everywhere (GG-T1974). Only Paywall still
-        /// reads it.</summary>
-        public const string Short = Name;
         /// <summary>The real-money store's name (Camp row, screen title, every "not enough Mana Shards" offer).</summary>
         public const string Store = "Mana Shard Store";
 
@@ -53,9 +50,8 @@ namespace Convergence.Meta
         public const int DiamondsPerDollar = 100;
 
         /// <summary>GG-T702: the account wallet of the signed-in store login (<see cref="AccountWallet"/>, §25.18.1), bound by
-        /// the App at boot. Every save moved into it (<see cref="WalletMigration.IsMoved"/>) reads, spends and earns its
-        /// Diamonds here instead of in its bag; a save that isn't moved yet, or any save while none is bound (the tests, a
-        /// sim), keeps using the bag.</summary>
+        /// the App at boot. Every save reads, spends and earns its Diamonds here; while none is bound (the tests, a sim) a
+        /// save uses its bag.</summary>
         public static AccountWallet Wallet { get; set; }
 
         /// <summary>The bound wallet changed since it was last written. The App writes the wallet before the save (a save
@@ -63,13 +59,13 @@ namespace Convergence.Meta
         /// this once the write held.</summary>
         public static bool WalletDirty { get; set; }
 
-        /// <summary>The wallet <paramref name="s"/>'s Diamonds live in, or null when they're still in its bag.</summary>
-        public static AccountWallet WalletOf(SaveData s) => Wallet != null && WalletMigration.IsMoved(s) ? Wallet : null;
+        /// <summary>The wallet <paramref name="s"/>'s Diamonds live in: the bound one, or null while none is bound.</summary>
+        public static AccountWallet WalletOf(SaveData s) => Wallet;
 
-        /// <summary>The Diamonds in the save's own bag, wallet or not (what <see cref="WalletMigration"/> drains).</summary>
+        /// <summary>The Diamonds in the save's own bag, wallet or not.</summary>
         public static int Bag(SaveData s) => s?.Count(Crafting.DiamondId) ?? 0;
 
-        /// <summary>The Diamonds this save can spend: its wallet's when it was moved into the bound one, else its bag's.</summary>
+        /// <summary>The Diamonds this save can spend: the bound wallet's, else its bag's.</summary>
         public static int Have(SaveData s) => WalletOf(s) is AccountWallet w ? Math.Max(0, w.Diamonds) : Bag(s);
 
         /// <summary>Adds (positive) or takes (negative, never below zero) Diamonds where this save keeps them: the bound
@@ -86,7 +82,7 @@ namespace Convergence.Meta
         }
 
         /// <summary>Gold worth of <paramref name="diamonds"/> Diamonds at the exchange rate, held at int.MaxValue rather than
-        /// overflowing (GG-T2571: a moved save's Room is about int.MaxValue).</summary>
+        /// overflowing (GG-T2571: a wallet save's Room is about int.MaxValue).</summary>
         public static int GoldFor(int diamonds) => (int)Math.Min(int.MaxValue, GoldForLong(diamonds));
 
         private static long GoldForLong(int diamonds) => (long)Math.Max(0, diamonds) * GoldPerDiamond;
@@ -136,7 +132,7 @@ namespace Convergence.Meta
         /// <summary>The most Diamonds the bag can hold (the item's MaxStack).</summary>
         public static int Cap(ContentDb c) => c?.TryItem(Crafting.DiamondId)?.MaxStack ?? int.MaxValue;
 
-        /// <summary>Room left for Diamonds: the bag's cap, or (moved into the wallet, GG-T702) no cap at all.</summary>
+        /// <summary>Room left for Diamonds: the bag's cap, or (spending from the wallet, GG-T702) no cap at all.</summary>
         public static int Room(ContentDb c, SaveData s) => WalletOf(s) != null ? int.MaxValue - Have(s) : Math.Max(0, Cap(c) - Have(s));
 
         /// <summary>The most Diamonds this save's gold can buy right now (and the bag can hold).</summary>

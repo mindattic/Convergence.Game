@@ -43,10 +43,6 @@ namespace Convergence.Meta
         /// <summary>GG-T1450: offer id (<see cref="Convergence.Meta.Offers"/>) → how many times this login claimed it.</summary>
         public Dictionary<string, int> OfferClaims = new Dictionary<string, int>(StringComparer.Ordinal);
 
-        /// <summary>GG-T621: save identity (<see cref="WalletMigration.IdentityOf"/>) → what was carried in from that save,
-        /// so a save, a copy of it or an older backup of it never pays its Diamonds into the wallet twice.</summary>
-        public Dictionary<string, CarriedSave> Migrated = new Dictionary<string, CarriedSave>(StringComparer.Ordinal);
-
         /// <summary>GG-T1965: Shards given by Settings &gt; Developer's Give shards, kept apart from <see cref="Granted"/> so no
         /// store, receipt, refund or spending-limit rule ever reads one as a purchase.</summary>
         public List<DevGrantRecord> DevGrants = new List<DevGrantRecord>();
@@ -74,10 +70,6 @@ namespace Convergence.Meta
             if (Granted.Comparer != StringComparer.Ordinal)
                 Granted = new Dictionary<string, PurchaseRecord>(Granted, StringComparer.Ordinal);
             foreach (var k in Granted.Where(kv => kv.Value == null).Select(kv => kv.Key).ToList()) Granted.Remove(k);
-            Migrated ??= new Dictionary<string, CarriedSave>(StringComparer.Ordinal);
-            if (Migrated.Comparer != StringComparer.Ordinal)
-                Migrated = new Dictionary<string, CarriedSave>(Migrated, StringComparer.Ordinal);
-            foreach (var k in Migrated.Where(kv => kv.Value == null).Select(kv => kv.Key).ToList()) Migrated.Remove(k);
             DevGrants = DevGrants?.Where(g => g != null).ToList() ?? new List<DevGrantRecord>();
             Owned = Owned == null ? new HashSet<string>(StringComparer.Ordinal) : new HashSet<string>(Owned.Where(id => !string.IsNullOrEmpty(id)), StringComparer.Ordinal);
             Cosmetics = Cosmetics == null ? new HashSet<string>(StringComparer.Ordinal) : new HashSet<string>(Cosmetics.Where(id => !string.IsNullOrEmpty(id)), StringComparer.Ordinal);
@@ -92,7 +84,7 @@ namespace Convergence.Meta
     }
 
     /// <summary>
-    /// The wallet's rules (GG-T620), the account-level twin of <see cref="PurchaseLedger"/>: each transaction pays out
+    /// The wallet's rules (GG-T620), the one ledger of real-money purchases (§25.18.1, GG-T469): each transaction pays out
     /// exactly once per wallet, refunds take back only what's still in it (never below zero), and spends never overdraw.
     /// Pure: callers persist with <see cref="AccountWalletStore.Save"/> and confirm a store order only once that write held.
     /// </summary>
@@ -128,7 +120,7 @@ namespace Convergence.Meta
             return GrantOutcome.Granted;
         }
 
-        /// <summary>Adds Diamonds that came without a store transaction (bought with gold, carried over from a save).
+        /// <summary>Adds Diamonds that came without a store transaction (bought with gold, earned in play).
         /// Returns what was added (0 for a non-positive amount).</summary>
         public static int Add(AccountWallet w, int diamonds)
         {
@@ -196,6 +188,12 @@ namespace Convergence.Meta
         public static int TotalBought(AccountWallet w) =>
             w?.Granted?.Values.Where(r => r != null && !r.Refunded).Sum(r => r.Diamonds) ?? 0;
 
+        /// <summary>GG-T1437: real money this wallet spent in <paramref name="utc"/>'s calendar month (UTC), in US cents at
+        /// the list price, refunds excluded. Feeds the monthly spending limit (<see cref="SpendLimits"/>).</summary>
+        public static int MonthCents(AccountWallet w, DateTime utc) =>
+            w?.Granted?.Values.Where(r => r != null && !r.Refunded && r.Utc.Year == utc.Year && r.Utc.Month == utc.Month)
+                .Sum(r => StoreCatalog.Of(r.ProductId)?.Cents ?? 0) ?? 0;
+
         private static int Sum(int a, int b) => Convergence.Core.MathUtil.SaturatingAdd(Math.Max(0, a), Math.Max(0, b));
     }
 
@@ -244,7 +242,7 @@ namespace Convergence.Meta
         public static int LimitCents(AccountWallet w) => w?.MonthlyLimitCents ?? DefaultCents(w?.AgeBand);
 
         /// <summary>Real money this wallet spent in <paramref name="utc"/>'s month, in US cents.</summary>
-        public static int SpentCents(AccountWallet w, DateTime utc) => PurchaseLedger.MonthCents(w?.Granted?.Values, utc);
+        public static int SpentCents(AccountWallet w, DateTime utc) => AccountWallets.MonthCents(w, utc);
 
         public static bool NeedsAge(AccountWallet w) => w != null && w.AgeBand == null;
 

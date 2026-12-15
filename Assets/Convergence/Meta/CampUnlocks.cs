@@ -36,9 +36,8 @@ namespace Convergence.Meta
         // GG-T432: a facility level is bought at its own station, so building one doesn't open the Caravan row early.
         public static bool CaravanOpen(SaveData s) => s != null && (Veteran(s) || StationFlag(s, Caravan) || (s.Caravan?.Where(kv => !Facilities.IsFacilityId(kv.Key)).Sum(kv => kv.Value) ?? 0) > 0);
         /// <summary>GG-T537: the Diamond Store's Camp row opens with the Summon Circle (a Diamond's first use is a summon), or
-        /// once the save has bought anything with real money. A paywall prompt short of Diamonds still offers the store.</summary>
-        public static bool DiamondStoreOpen(SaveData s) => s != null && (SummonOpen(s) || (s.Purchases?.Granted?.Count ?? 0) > 0
-            || (DiamondExchange.WalletOf(s)?.Granted?.Count ?? 0) > 0); // GG-T702: purchases are booked in the account wallet now
+        /// once the account wallet has bought anything with real money. A paywall prompt short of Diamonds still offers the store.</summary>
+        public static bool DiamondStoreOpen(SaveData s) => s != null && (SummonOpen(s) || (DiamondExchange.WalletOf(s)?.Granted?.Count ?? 0) > 0);
 
         /// <summary>The Blacksmith's Forge, Upgrade and Salvage tabs (GG-T175, §25.0.4). He joins to mend worn gear, so
         /// Repair is his only tab at first; the workshop opens a step later in the onboarding chain — once the Alchemist

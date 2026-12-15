@@ -163,7 +163,6 @@ namespace Convergence.App
             App.Cloud.BeforeLoad(App, slot, s, chosen =>
             {
                 loading = false;
-                App.MoveToWallet(slot, chosen); // GG-T702: every load (a cloud copy too) moves into the account wallet
                 App.Save = chosen; App.Slot = slot;
                 App.ApplySettings();
                 StorylineRunner.Restore(chosen); // GG-T2947: the storyline and chapter it was in

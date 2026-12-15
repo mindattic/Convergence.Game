@@ -266,30 +266,25 @@ namespace Convergence.App
 
         private static string ProductIdOf(Order order) => order?.CartOrdered?.Items()?.FirstOrDefault()?.Product?.definition?.id;
 
-        /// <summary>Paid orders that arrived with no save loaded (the title screen): granted to the first save loaded.</summary>
+        /// <summary>Paid orders that arrived before the account wallet was bound: granted once it is.</summary>
         private readonly List<PendingOrder> waiting = new List<PendingOrder>();
 
         private static string LedgerStore => Application.platform == RuntimePlatform.IPhonePlayer ? "AppleAppStore" : "GooglePlay";
 
-        private static bool HasSave(GameApp app) => app != null && app.Save != null && app.Slot >= 0 && app.Saves != null;
-
         /// <summary>GG-T702: the account wallet is bound, so a paid order needs no save loaded: it lands in the wallet.</summary>
         private static bool HasWallet(GameApp app) => app != null && app.WalletStore != null && DiamondExchange.Wallet != null;
 
-        /// <summary>GG-T1574: a catalogue product other than a Shard pack (starter offer, pass, bundle): only the account
-        /// wallet can book it, never a save's ledger.</summary>
+        /// <summary>GG-T1574: a catalogue product other than a Shard pack (starter offer, pass, bundle).</summary>
         private static bool NeedsWallet(string productId) => StoreCatalog.Of(productId) != null && !DiamondStore.IsPack(productId);
-
-        private static bool CanGrant(GameApp app, string productId) => HasWallet(app) || (HasSave(app) && !NeedsWallet(productId));
 
         private void OnPurchasePending(PendingOrder order)
         {
             var app = GameApp.I;
             var id = ProductIdOf(order);
-            if (!CanGrant(app, id))
+            if (!HasWallet(app))
             {
                 // GG-T469: nowhere to put it yet. Hold the order (unfinished, so the store keeps it too) and grant it the
-                // moment a save (a pack) or the account wallet (anything else) is loaded: the pump (IapPump) drains it every
+                // moment the account wallet is bound: the pump (IapPump) drains it every
                 // frame, whether or not the app object existed when the order arrived.
                 if (!waiting.Contains(order)) waiting.Add(order);
                 if (inFlightId != null && id == inFlightId)
@@ -302,7 +297,7 @@ namespace Convergence.App
         private void DrainWaiting()
         {
             var app = GameApp.I;
-            var ready = waiting.Where(o => CanGrant(app, ProductIdOf(o))).ToList();
+            var ready = waiting.Where(o => HasWallet(app)).ToList();
             if (ready.Count == 0) return;
             waiting.RemoveAll(ready.Contains);
             foreach (var o in ready) Fulfil(app, o);
@@ -350,9 +345,9 @@ namespace Convergence.App
                 Debug.LogWarning("[IAP] restored purchases granted but the wallet isn't saved yet; it is written again with the next save");
         }
 
-        /// <summary>GG-T469: grant through the ledger (once per transaction id), write the save, and only then finish the
-        /// order with the store. A failed write leaves the order unfinished: it comes back, and the in-memory ledger keeps
-        /// this session from paying it twice.</summary>
+        /// <summary>GG-T469/GG-T702: grant into the account wallet (once per transaction id, across every profile and slot),
+        /// write the wallet, and only then finish the order. A failed write leaves the order unfinished so it comes back; the
+        /// in-memory wallet keeps this session from paying it twice.</summary>
         private void Fulfil(GameApp app, PendingOrder order)
         {
             var id = ProductIdOf(order);
@@ -365,55 +360,6 @@ namespace Convergence.App
                     ReleaseInFlight($"The store is still processing the purchase. The {ShardText.Plural} arrive as soon as it clears.");
                 return;
             }
-            if (HasWallet(app)) { FulfilToWallet(app, order, id, tx); return; }
-            if (GrantedElsewhere(app, tx))
-            {
-                Debug.Log($"[IAP] {tx} was already granted in another save slot; finishing it");
-                store.ConfirmPurchase(order);
-                Answer(id, PurchaseResult.Of(PurchaseKind.Granted, "That purchase was already delivered to another save.", id));
-                return;
-            }
-            var outcome = PurchaseLedger.Grant(app.Save, tx, id, DateTime.UtcNow, LedgerStore, out int diamonds);
-            switch (outcome)
-            {
-                case GrantOutcome.UnknownProduct:
-                    // Not one of ours (a retired product): finish it so the store stops re-delivering it.
-                    Debug.LogWarning("[IAP] unknown product in a pending order: " + id);
-                    store.ConfirmPurchase(order);
-                    Answer(id, PurchaseResult.Of(PurchaseKind.Failed, "That product isn't sold any more.", id));
-                    return;
-                case GrantOutcome.AlreadyGranted:
-                    // Granted earlier this session; finish it only once that grant is on disk (an earlier write may have
-                    // failed), else it waits for the next fetch.
-                    if (!PurchaseLedger.FileHas(SaveFiles.PathFor(app.Saves.Root, app.Slot), tx) && !app.Saves.Write(app.Slot, app.Save))
-                    {
-                        Debug.LogWarning($"[IAP] {tx} re-delivered, granted but still not saved; leaving it unfinished");
-                        NeedRefetch();
-                        return;
-                    }
-                    Debug.Log($"[IAP] {tx} re-delivered; already granted, finishing it");
-                    store.ConfirmPurchase(order);
-                    Answer(id, PurchaseResult.Of(PurchaseKind.Granted, "That purchase was already delivered.", id));
-                    return;
-                case GrantOutcome.Invalid:
-                    return;
-            }
-            if (!app.Saves.Write(app.Slot, app.Save))
-            {
-                Debug.LogWarning($"[IAP] save write failed after granting {tx}; leaving the order unfinished so it comes back");
-                NeedRefetch();
-                Answer(id, PurchaseResult.Of(PurchaseKind.Granted, $"+{ShardText.Of(diamonds)}, but the game couldn't save. Keep playing; it will be saved again.", id, diamonds));
-                return;
-            }
-            store.ConfirmPurchase(order);
-            Answer(id, PurchaseResult.Of(PurchaseKind.Granted, $"+{ShardText.Of(diamonds)}. Thank you!", id, diamonds));
-        }
-
-        /// <summary>GG-T702: grant into the account wallet (once per transaction id, across every profile and slot), write
-        /// the wallet, and only then finish the order. A failed write leaves the order unfinished so it comes back; the
-        /// in-memory wallet keeps this session from paying it twice.</summary>
-        private void FulfilToWallet(GameApp app, PendingOrder order, string id, string tx)
-        {
             var w = DiamondExchange.Wallet;
             if (AccountWallets.Has(w, tx))
             {
@@ -426,14 +372,6 @@ namespace Convergence.App
                 Debug.Log($"[IAP] {tx} re-delivered; already in the wallet, finishing it");
                 store.ConfirmPurchase(order);
                 Answer(id, PurchaseResult.Of(PurchaseKind.Granted, "That purchase was already delivered.", id));
-                return;
-            }
-            if (GrantedElsewhere(app, tx))
-            {
-                // A save that couldn't be moved into the wallet (it won't read) booked it: it isn't paid twice.
-                Debug.Log($"[IAP] {tx} was already granted in a save slot; finishing it");
-                store.ConfirmPurchase(order);
-                Answer(id, PurchaseResult.Of(PurchaseKind.Granted, "That purchase was already delivered to another save.", id));
                 return;
             }
             var outcome = AccountWallets.Grant(w, tx, id, DateTime.UtcNow, LedgerStore, out int diamonds);
@@ -473,36 +411,6 @@ namespace Convergence.App
             Answer(id, PurchaseResult.Of(PurchaseKind.Granted, $"{DiamondStore.Gains(StoreCatalog.Of(id), w.Granted[tx])}. Thank you!", id, diamonds));
         }
 
-        /// <summary>A re-delivered order granted in another save slot, of this profile or any other, before its confirm
-        /// reached the store. Read-only: each slot file (and its rolling backup) is only parsed for the transaction id, never
-        /// loaded, migrated or repaired, so a damaged slot is never rewritten from here.</summary>
-        private static bool GrantedElsewhere(GameApp app, string tx)
-        {
-            try
-            {
-                string current = Full(SaveFiles.PathFor(app.Saves.Root, app.Slot));
-                var folders = new List<string> { app.Saves.Root };
-                var profiles = app.Profile?.Store;
-                if (profiles != null)
-                    foreach (var name in profiles.List())
-                        folders.Add(System.IO.Path.Combine(profiles.Root, name, "Saves"));
-                foreach (var folder in folders.Select(Full).Distinct(StringComparer.OrdinalIgnoreCase))
-                {
-                    if (!System.IO.Directory.Exists(folder)) continue;
-                    for (int i = 0; i < SaveFiles.Slots; i++)
-                    {
-                        string p = SaveFiles.PathFor(folder, i);
-                        if (string.Equals(Full(p), current, StringComparison.OrdinalIgnoreCase)) continue;
-                        if (PurchaseLedger.FileHas(p, tx) || PurchaseLedger.FileHas(p + ".bak", tx)) return true;
-                    }
-                }
-            }
-            catch (Exception e) { Debug.LogWarning("[IAP] couldn't scan the other saves: " + e.Message); }
-            return false;
-        }
-
-        private static string Full(string path) => System.IO.Path.GetFullPath(path);
-
         private bool revokeHooked;
 
         /// <summary>GG-T469: Apple reported a purchase refunded. Take back what's left of it (never gold, never below zero).
@@ -511,23 +419,14 @@ namespace Convergence.App
         private void OnRevoked(string productId)
         {
             var app = GameApp.I;
-            if (HasWallet(app))
-            {
-                // GG-T702: purchases are booked in the account wallet, so the refund comes out of it (what's left, never gold).
-                int fromWallet = AccountWallets.RefundLatest(DiamondExchange.Wallet, productId);
-                DiamondExchange.WalletDirty = true; // the record is marked refunded even when nothing was left to take
-                app.PersistWallet();
-                Debug.Log($"[IAP] entitlement revoked for {productId}: took back {fromWallet} Diamonds from the wallet");
-                if (fromWallet > 0)
-                    Delivered?.Invoke(PurchaseResult.Of(PurchaseKind.Failed, $"A refunded purchase was reversed: {ShardText.Of(fromWallet)} removed.", productId));
-                return;
-            }
-            if (!HasSave(app)) return;
-            int taken = PurchaseLedger.RefundLatest(app.Save, productId);
-            Debug.Log($"[IAP] entitlement revoked for {productId}: took back {taken} Diamonds");
-            if (taken <= 0) return;
-            app.Persist();
-            Delivered?.Invoke(PurchaseResult.Of(PurchaseKind.Failed, $"A refunded purchase was reversed: {ShardText.Of(taken)} removed.", productId));
+            if (!HasWallet(app)) return;
+            // GG-T702: purchases are booked in the account wallet, so the refund comes out of it (what's left, never gold).
+            int taken = AccountWallets.RefundLatest(DiamondExchange.Wallet, productId);
+            DiamondExchange.WalletDirty = true; // the record is marked refunded even when nothing was left to take
+            app.PersistWallet();
+            Debug.Log($"[IAP] entitlement revoked for {productId}: took back {taken} Diamonds from the wallet");
+            if (taken > 0)
+                Delivered?.Invoke(PurchaseResult.Of(PurchaseKind.Failed, $"A refunded purchase was reversed: {ShardText.Of(taken)} removed.", productId));
         }
 
         public bool CanRestore => Connected && Application.platform == RuntimePlatform.IPhonePlayer;

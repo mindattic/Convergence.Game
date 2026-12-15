@@ -644,9 +644,8 @@ namespace Convergence.App
 
         // ── Account wallet (§25.18.1, GG-T702) ─────────────────────────────────────
 
-        /// <summary>Binds this device's account wallet and moves every slot of every profile into it (GG-T621's
-        /// <see cref="WalletMigration"/>), before the real-money store connects, so a re-delivered order and every spender
-        /// see one balance. A slot that won't read is left alone (it moves when it is loaded once it reads again).</summary>
+        /// <summary>Binds this device's account wallet before the real-money store connects, so a re-delivered order and
+        /// every spender see one balance.</summary>
         private void OpenWallet()
         {
             var profiles = Profile?.Store;
@@ -656,50 +655,9 @@ namespace Convergence.App
                 WalletStore = AccountWalletStore.For(profiles);
                 DiamondExchange.Wallet = WalletStore.Load(WalletLogin);
                 DiamondExchange.WalletDirty = false;
-                var folders = new List<string> { Saves.Root };
-                foreach (var name in profiles.List()) folders.Add(System.IO.Path.Combine(profiles.Root, name, "Saves"));
-                var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-                foreach (var folder in folders)
-                {
-                    if (!System.IO.Directory.Exists(folder) || !seen.Add(System.IO.Path.GetFullPath(folder))) continue;
-                    var saves = string.Equals(System.IO.Path.GetFullPath(folder), System.IO.Path.GetFullPath(Saves.Root), StringComparison.OrdinalIgnoreCase) ? Saves : new SaveStore(folder, System.IO.Path.GetFileName(System.IO.Path.GetDirectoryName(folder)));
-                    for (int i = 0; i < SaveStore.Slots; i++)
-                    {
-                        if (!saves.Exists(i)) continue;
-                        var s = saves.Load(i, Content);
-                        if (s != null) MoveToWallet(saves, i, s, false);
-                    }
-                }
-                Debug.Log($"[Wallet] {WalletStore.PathFor(WalletLogin)}: {DiamondExchange.Wallet.Diamonds} Diamonds, {DiamondExchange.Wallet.Granted.Count} purchases, {DiamondExchange.Wallet.Migrated.Count} saves carried in");
+                Debug.Log($"[Wallet] {WalletStore.PathFor(WalletLogin)}: {DiamondExchange.Wallet.Diamonds} Diamonds, {DiamondExchange.Wallet.Granted.Count} purchases");
             }
             catch (Exception e) { Debug.LogError("[Wallet] couldn't open the account wallet: " + e.Message); }
-        }
-
-        /// <summary>Moves a save just loaded (or just made) into the account wallet: the wallet is written first, the save
-        /// after (into <paramref name="slot"/> of the active profile, unless it is -1). A failed wallet write leaves the
-        /// save as it was, spending from its bag, and it is tried again on the next load. Safe to call on every load.</summary>
-        public WalletMigrationResult MoveToWallet(int slot, SaveData s) => MoveToWallet(Saves, slot, s, true);
-
-        private WalletMigrationResult MoveToWallet(SaveStore saves, int slot, SaveData s, bool stamp)
-        {
-            if (WalletStore == null || DiamondExchange.Wallet == null || s == null) return null;
-            if (!PersistWallet()) return null; // anything spent since the last write lands before the file is read back
-            var r = WalletMigration.Run(WalletStore, WalletLogin, s, DateTime.UtcNow);
-            if (r.Outcome != WalletMigrationOutcome.Failed && r.WalletChanged)
-                DiamondExchange.Wallet = WalletStore.Load(WalletLogin);
-            string where = $"{saves?.Root} slot {slot + 1}";
-            switch (r.Outcome)
-            {
-                case WalletMigrationOutcome.Moved:
-                    Debug.Log($"[Wallet] {where} moved in: {r.Drained} out of the bag, {r.Carried} carried, {r.Purchases} purchases");
-                    if (slot >= 0 && saves != null && !saves.Write(slot, s, stamp)) Debug.LogWarning($"[Wallet] {where} moved but not rewritten; the wallet already counts it");
-                    break;
-                case WalletMigrationOutcome.Failed:
-                    Debug.LogWarning($"[Wallet] {where}: the wallet couldn't be written; the save keeps its Diamonds for now");
-                    break;
-            }
-            if (r.Stray > 0) Debug.LogWarning($"[Wallet] {where}: {r.Stray} Diamonds in the bag of a moved save, not carried");
-            return r;
         }
 
         /// <summary>Writes the account wallet if a spend or grant changed it. True when it is on disk (or unchanged).</summary>

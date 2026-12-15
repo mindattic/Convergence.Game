@@ -281,11 +281,9 @@ namespace Convergence.Tests
             var s = WithDiamonds("T8", 3);
             var wallet = new AccountWallet { Tickets = 1 };
             var oldWallet = DiamondExchange.Wallet;
-            s.Flags.Add(WalletMigration.MovedFlagPrefix + "0:test");
             DiamondExchange.Wallet = wallet;
             try
             {
-                Assert.That(WalletMigration.IsMoved(s), Is.True);
                 SummonTickets.Earn(s, 1);
                 Assert.That(SummonTickets.Have(s), Is.EqualTo(2));
 

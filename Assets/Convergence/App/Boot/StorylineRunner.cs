@@ -151,7 +151,6 @@ namespace Convergence.App
             {
                 if (stage != null && c.ThemeOf(stage) != null) TravelRules.SetOut(save);
                 app.Save = save;
-                app.MoveToWallet(-1, save);
                 app.ApplySettings();
             }
             Enter(storyline, chapter);
