@@ -9,8 +9,7 @@ namespace Convergence.Core.Content
     {
         internal static void Validate(ContentDb db, List<string> p)
         {
-            // An alias (GG-T973) is reported by ValidateAbilityAliases with the id to use instead.
-            void NeedAbility(string id, string where) { if (id != null && !db.Abilities.ContainsKey(id) && !db.AbilityAliases.ContainsKey(id)) p.Add($"{where}: unknown ability '{id}'"); }
+            void NeedAbility(string id, string where) { if (id != null && !db.Abilities.ContainsKey(id)) p.Add($"{where}: unknown ability '{id}'"); }
             // Skill trees (§25.6.1, GG-T50): every node's grant and prerequisites must resolve. GG-T1093: the talent trees
             // are retired (skilltrees.json is empty, no class names a home tree); a tree in an old file still checks.
             // GG-T213: node ids are global (a learned node is saved by id alone), so a clash across trees is rejected too.

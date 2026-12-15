@@ -212,11 +212,6 @@ namespace Convergence.Core.Content
     public sealed class AbilityDef
     {
         public string Id;
-        /// <summary>GG-T973 (BIBLE §25.6.6.1): an alias stub for an ability merged into another. A row with MergedInto
-        /// carries only Id and MergedInto; <see cref="ContentLoader.Load"/> moves it out of <see cref="ContentDb.Abilities"/>
-        /// into <see cref="ContentDb.AbilityAliases"/>, and <c>SaveSync.Sync</c> rewrites the old id in a save to
-        /// the surviving one. The target must be a live ability (no chains, no cycles) and no content may still name the alias.</summary>
-        public string MergedInto;
         /// <summary>GG-T2968: the stat this ability's power scales with (VIT/STR/AGI/SPD/WIS/INT): its Skill Hex home corner,
         /// set at load by <see cref="SkillHexContent.AssignPowerStats"/>, never read from abilities.json. Null for an ability
         /// off the board or at its centre; <see cref="Rules.Formulas.CasterPower"/> then falls back to STR for Physical, INT else.</summary>

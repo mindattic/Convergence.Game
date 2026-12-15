@@ -39,14 +39,11 @@ namespace Convergence.Tests
         };
 
         [Test]
-        public void Merged_ids_are_aliases_not_abilities()
+        public void Merged_ids_are_gone_and_survivors_live()
         {
             foreach (var kv in Merged)
             {
                 Assert.That(Real.Abilities.ContainsKey(kv.Key), Is.False, kv.Key);
-                Assert.That(Real.AbilityAliases.TryGetValue(kv.Key, out var to), Is.True, kv.Key);
-                Assert.That(to, Is.EqualTo(kv.Value), kv.Key);
-                Assert.That(Real.ResolveAbility(kv.Key), Is.EqualTo(kv.Value), kv.Key);
                 Assert.That(Real.Abilities.ContainsKey(kv.Value), Is.True, kv.Value);
             }
             foreach (var id in HeldBack)

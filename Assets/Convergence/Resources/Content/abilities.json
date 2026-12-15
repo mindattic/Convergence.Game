@@ -1266,10 +1266,6 @@
    "Callout": "Venom!"
   }
  },
- { "Id": "ember_edge", "MergedInto": "ninja_edge" },
- { "Id": "static_edge", "MergedInto": "ninja_edge" },
- { "Id": "rime_edge", "MergedInto": "ninja_edge" },
- { "Id": "shadow_edge", "MergedInto": "ninja_edge" },
  {
   "Id": "ninja_edge",
   "Name": "Ninja Edge",
@@ -1834,7 +1830,6 @@
    ]
   }
  },
- { "Id": "chill_aura", "MergedInto": "shock_plating" },
  {
   "Id": "shock_plating",
   "Name": "Shock Plating",
@@ -3302,8 +3297,6 @@
   "Sfx": null,
   "SwapsPlaces": true
  },
- { "Id": "paladin_bulwark", "MergedInto": "vanguard_bulwark" },
- { "Id": "defender_wall", "MergedInto": "vanguard_bulwark" },
  {
   "Id": "vanguard_bulwark",
   "Name": "Bulwark",
@@ -3334,7 +3327,6 @@
   "LingerVfx": null,
   "Sfx": null
  },
- { "Id": "myrmidon_phalanx", "MergedInto": "grappling_hook" },
  {
   "Id": "shieldmaiden_valkyrie",
   "Name": "Valkyrie's Call",
@@ -3366,10 +3358,6 @@
   "Sfx": null,
   "Revives": true
  },
- { "Id": "tank_juggernaut", "MergedInto": "juggernaut_overrun" },
- { "Id": "warchief_banner", "MergedInto": "warlord_rally_point" },
- { "Id": "jadeknight_resolve", "MergedInto": "deathguard_dark_communion" },
- { "Id": "darktemplar_rite", "MergedInto": "blackwitch_shadowbolt" },
  {
   "Id": "darktemplar_gravitywell",
   "Name": "Gravity Well",
@@ -3431,8 +3419,6 @@
   "LingerVfx": null,
   "Sfx": null
  },
- { "Id": "alchemist_transmute", "MergedInto": "doctor_triage" },
- { "Id": "cleric_grace", "MergedInto": "aegiswardens_preemptiveward" },
  {
   "Id": "doctor_triage",
   "Name": "Field Triage",
@@ -3527,8 +3513,6 @@
   "AdjacentOnly": true,
   "RedirectsDebuffs": true
  },
- { "Id": "monk_peace", "MergedInto": "whiteninja_moonlit" },
- { "Id": "sage_insight", "MergedInto": "disrupt" },
  {
   "Id": "sister_benediction",
   "Name": "Benediction",
@@ -3630,7 +3614,6 @@
    "Callout": "Substitution!"
   }
  },
- { "Id": "whitewitch_ward", "MergedInto": "aegiswardens_preemptiveward" },
  {
   "Id": "blackwitch_shadowbolt",
   "Name": "Shadow Bolt",
@@ -3721,10 +3704,6 @@
   "LingerVfx": null,
   "Sfx": null
  },
- { "Id": "operative_shock", "MergedInto": "fieldeng_overdrive" },
- { "Id": "redmage_fury", "MergedInto": "meteor" },
- { "Id": "ritualist_bloodrite", "MergedInto": "hexweaver_festeringmark" },
- { "Id": "bluelion_roar", "MergedInto": "primalpack_rally" },
  {
   "Id": "bluelion_intimidate",
   "Name": "Intimidate",
@@ -3755,7 +3734,6 @@
   "LingerVfx": null,
   "Sfx": "battle.warcry"
  },
- { "Id": "courier_relay", "MergedInto": "tempoweave_shortcut" },
  {
   "Id": "dervish_whirl",
   "Name": "Whirling Ward",
@@ -3911,8 +3889,6 @@
   "LingerVfx": null,
   "Sfx": "element.lightning"
  },
- { "Id": "technician_diagnostic", "MergedInto": "machinist_turret" },
- { "Id": "tinkerer_juryrig", "MergedInto": "fieldeng_patch" },
  {
   "Id": "tinkerer_magnetize",
   "Name": "Magnetize",
@@ -4004,11 +3980,6 @@
   "LingerVfx": null,
   "Sfx": "battle.slide"
  },
- { "Id": "redninja_flamefang", "MergedInto": "ninja_fang" },
- { "Id": "blueninja_frostfang", "MergedInto": "ninja_fang" },
- { "Id": "greenninja_venomfang", "MergedInto": "ninja_fang" },
- { "Id": "yellowninja_shockfang", "MergedInto": "ninja_fang" },
- { "Id": "blackninja_shadowfang", "MergedInto": "ninja_fang" },
  {
   "Id": "ninja_fang",
   "Name": "Ninja Fang",
@@ -4082,8 +4053,6 @@
   "Sfx": null,
   "RuleEffects": [ { "Kind": "MarkTiles", "Area": "Target", "Radius": 1, "State": "smoke", "KeepMarks": true } ]
  },
- { "Id": "chromaninja_prismfang", "MergedInto": "ninja_fang" },
- { "Id": "assassain_killingblow", "MergedInto": "duelist_exploit_opening" },
  {
   "Id": "assassain_shadow_swap",
   "Name": "Shadow Swap",
@@ -4116,9 +4085,6 @@
   "SwapsPlaces": true,
   "MaxRange": 3
  },
- { "Id": "nighthunter_nightstalk", "MergedInto": "ninja_fang" },
- { "Id": "odachi_iaijutsu", "MergedInto": "duelist_decisivecut" },
- { "Id": "ripper_rend", "MergedInto": "opportunist_exploit" },
  {
   "Id": "lancer_polevault",
   "Name": "Pole Vault",
@@ -4181,7 +4147,6 @@
   "Sfx": "battle.shatter",
   "AdjacentOnly": true
  },
- { "Id": "slasher_flurry", "MergedInto": "brawler_wide_cleave" },
  {
   "Id": "thief_snatch",
   "Name": "Snatch",
@@ -4308,8 +4273,6 @@
   "Sfx": null,
   "AdjacentOnly": true
  },
- { "Id": "basher_skullcrack", "MergedInto": "berserker_skullrattle" },
- { "Id": "bruiser_haymaker", "MergedInto": "combobrawler_knockoutcombo" },
  {
   "Id": "duelist_riposte",
   "Name": "Riposte",
@@ -4374,8 +4337,6 @@
   "AdjacentOnly": true,
   "SwapsPlaces": true
  },
- { "Id": "fighter_combo", "MergedInto": "combobrawler_onetwoflurry" },
- { "Id": "lancer_chargeline", "MergedInto": "skirmisher_runningriot" },
  {
   "Id": "martialartist_palm",
   "Name": "Flowing Palm",
@@ -4439,8 +4400,6 @@
   "Pushback": 0.0,
   "AdjacentOnly": true
  },
- { "Id": "prizefighter_knockout", "MergedInto": "combobrawler_knockoutcombo" },
- { "Id": "pugilist_jabcross", "MergedInto": "combobrawler_onetwoflurry" },
  {
   "Id": "raider_plunder",
   "Name": "Plunder Strike",
@@ -4472,8 +4431,6 @@
   "Sfx": null,
   "AdjacentOnly": true
  },
- { "Id": "ronin_masterless", "MergedInto": "skirmisher_hitandrun" },
- { "Id": "sellsword_contract", "MergedInto": "duelist_decisivecut" },
  {
   "Id": "speedster_afterimage",
   "Name": "Afterimage",
@@ -4535,10 +4492,6 @@
   "LingerVfx": null,
   "Sfx": null
  },
- { "Id": "streetfighter_dirtytrick", "MergedInto": "berserker_skullrattle" },
- { "Id": "striker_finishingblow", "MergedInto": "duelist_exploit_opening" },
- { "Id": "swordmaster_perfectcut", "MergedInto": "duelist_decisivecut" },
- { "Id": "vampire_enervate", "MergedInto": "attrition_bloodletting" },
  {
   "Id": "aegisguard_sacred_challenge",
   "Name": "Sacred Challenge",
@@ -4846,7 +4799,6 @@
   "LingerVfx": "SlowShimmer",
   "Sfx": null
  },
- { "Id": "deathguard_venomous_grip", "MergedInto": "attrition_bloodletting" },
  {
   "Id": "deathguard_dark_communion",
   "Name": "Dark Communion",
@@ -5877,7 +5829,6 @@
   "LingerVfx": "SparkRig",
   "Sfx": null
  },
- { "Id": "fieldcaster_wardgrid", "MergedInto": "fieldeng_mine" },
  {
   "Id": "fieldcaster_resupplydrone",
   "Name": "Resupply Drone",
@@ -7213,7 +7164,6 @@
   "LingerVfx": null,
   "Sfx": null
  },
- { "Id": "hexsniper_piercingshot", "MergedInto": "hex_shot" },
  {
   "Id": "hex_shot",
   "Name": "Hex Shot",
@@ -7244,8 +7194,6 @@
   "LingerVfx": null,
   "Sfx": null
  },
- { "Id": "hexwarden_snareshot", "MergedInto": "hex_shot" },
- { "Id": "hexstalker_fadingshot", "MergedInto": "hex_shot" },
  {
   "Id": "hexstalker_flare_shot",
   "Name": "Flare Shot",
@@ -7280,8 +7228,6 @@
   "LingerVfx": null,
   "Sfx": "battle.fizzle"
  },
- { "Id": "marksman_deadeye_shot", "MergedInto": "ranged_quickshot" },
- { "Id": "marksman_piercing_volley", "MergedInto": "ranged_suppressingfire" },
  {
   "Id": "marksman_execution_shot",
   "Name": "Execution Shot",
@@ -7312,7 +7258,6 @@
   "LingerVfx": null,
   "Sfx": null
  },
- { "Id": "trapper_binding_shot", "MergedInto": "hex_shot" },
  {
   "Id": "trapper_pitfall_volley",
   "Name": "Pitfall Volley",
@@ -7407,7 +7352,6 @@
   "BonusVsBuffsMultiplier": 1.5,
   "BonusVsBuffsPushback": 1.0
  },
- { "Id": "skirmisher_covering_volley", "MergedInto": "ranged_suppressingfire" },
  {
   "Id": "skirmisher_retreat_shot",
   "Name": "Retreat Shot",
@@ -7439,7 +7383,6 @@
   "Sfx": null,
   "StepBack": 1
  },
- { "Id": "skirmisher_rapid_barrage", "MergedInto": "ranged_calledshot" },
  {
   "Id": "heavy_armor_proficiency",
   "Name": "Heavy Armor Proficiency",
@@ -7527,7 +7470,6 @@
   "LingerVfx": null,
   "Sfx": null
  },
- { "Id": "hinder", "MergedInto": "disrupt" },
  {
   "Id": "stasis",
   "Name": "Stasis",
@@ -9226,7 +9168,6 @@
   "Description": "Gives their own mana: an ally mends 30 HP, and the Herald pays 12% of their max HP for it ([Life Price]).",
   "LifeCost": 0.12
  },
- { "Id": "herald_rebloom", "MergedInto": "inner_calm" },
  {
   "Kind": "Skill",
   "Requires": { "Intelligence": 3, "Wisdom": 4 },

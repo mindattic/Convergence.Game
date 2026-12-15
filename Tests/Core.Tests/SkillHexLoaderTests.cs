@@ -15,13 +15,12 @@ namespace Convergence.Tests
     {
         private static JObject Board() => JObject.Parse(File.ReadAllText(Path.Combine(ContentDir, "skillhex.json")));
 
-        /// <summary>A private ContentDb with the real classes, abilities and aliases (TestKit.Real is shared).</summary>
+        /// <summary>A private ContentDb with the real classes and abilities (TestKit.Real is shared).</summary>
         private static ContentDb Db()
         {
             var db = new ContentDb();
             foreach (var kv in Real.Classes) db.Classes[kv.Key] = kv.Value;
             foreach (var kv in Real.Abilities) db.Abilities[kv.Key] = kv.Value;
-            foreach (var kv in Real.AbilityAliases) db.AbilityAliases[kv.Key] = kv.Value;
             return db;
         }
 
@@ -163,19 +162,6 @@ namespace Convergence.Tests
             open["Kind"] = "Ability";
             open["Ability"] = "no_such_ability";
             Assert.That(Problems(b), Has.Some.Contains("ability 'no_such_ability' is not in abilities.json"));
-        }
-
-        [Test]
-        public void An_alias_stub_cannot_be_placed()
-        {
-            var b = Board();
-            var db = Db();
-            var live = db.Abilities.Keys.OrderBy(k => k).First();
-            db.AbilityAliases["skillhex_test_alias"] = live;
-            var open = Node(b, "Open");
-            open["Kind"] = "Ability";
-            open["Ability"] = "skillhex_test_alias";
-            Assert.That(Problems(b, db), Has.Some.Contains("'skillhex_test_alias' is an alias stub"));
         }
 
         [Test]

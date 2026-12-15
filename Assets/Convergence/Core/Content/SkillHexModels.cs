@@ -220,9 +220,7 @@ namespace Convergence.Core.Content
                     {
                         if (!placed.TryGetValue(aid, out var at)) placed[aid] = at = new List<(int, int)>();
                         at.Add(pt);
-                        if (db.AbilityAliases.TryGetValue(aid, out var into))
-                            err($"{w}: ability '{aid}' is an alias stub (MergedInto '{into}'); place '{into}' instead");
-                        else if (!db.Abilities.ContainsKey(aid))
+                        if (!db.Abilities.ContainsKey(aid))
                             err($"{w}: ability '{aid}' is not in abilities.json");
                     }
                 }
@@ -306,7 +304,7 @@ namespace Convergence.Core.Content
                 }
                 if (!sigs.TryGetValue(sig, out var owners)) sigs[sig] = owners = new List<string>();
                 owners.Add(h.Class ?? h.Name);
-                if (!db.Abilities.ContainsKey(sig) && !db.AbilityAliases.ContainsKey(sig))
+                if (!db.Abilities.ContainsKey(sig))
                     err($"{w}: Signature '{sig}' is not in abilities.json");
                 if (!placed.TryGetValue(sig, out var at) || at.Count == 0)
                     err($"{w}: Signature '{sig}' is not placed on the board");

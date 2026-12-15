@@ -10,59 +10,9 @@ namespace Convergence.Meta
     /// <summary>GG-T2942: the per-load sync every save goes through (slot load, transfer import). Saves have one shape,
     /// <see cref="SaveData.CurrentVersion"/>: no build upgrades an older one (the game is unreleased; owner 2026-12-10), so a
     /// save of any other version is refused (<see cref="SaveVersionException"/>). What runs is null-fill of every collection
-    /// and content sync: merged ability aliases, retired and cut heroes, Camp vendors past their beats, the Codex.</summary>
+    /// and content sync: retired and cut heroes, Camp vendors past their beats, the Codex.</summary>
     public static class SaveSync
     {
-        /// <summary>GG-T973: rewrites every merged ability id a save still holds to the ability it was merged into
-        /// (<paramref name="aliases"/>, alias → survivor; abilities.json's <see cref="AbilityDef.MergedInto"/> rows). Per hero:
-        /// <see cref="HeroSave.Known"/> and <see cref="HeroSave.ActivePassives"/> are rewritten in place and deduped (the first
-        /// occurrence keeps its position); on <see cref="HeroSave.Bar"/> the alias's slot keeps the survivor, unless the survivor
-        /// is already on the bar, when that slot empties ("item:" entries are untouched). Codex "ability:" entries move to the
-        /// survivor, read state kept. Inventory holds item ids only: a Tome's taught ability is content (Validate keeps it off
-        /// aliases). Idempotent; runs on every load so a merge needs no save-version bump. Returns how many ids it rewrote.</summary>
-        public static int ResolveAbilityAliases(SaveData s, IReadOnlyDictionary<string, string> aliases)
-        {
-            if (s == null || aliases == null || aliases.Count == 0) return 0;
-            int rewrites = 0;
-            string To(string id) => id != null && aliases.TryGetValue(id, out var to) && !string.IsNullOrEmpty(to) ? to : null;
-            void RewriteList(List<string> ids)
-            {
-                if (ids == null) return;
-                var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-                for (int i = 0; i < ids.Count; i++)
-                {
-                    var to = To(ids[i]);
-                    if (to != null) { ids[i] = to; rewrites++; }
-                    if (ids[i] != null && !seen.Add(ids[i])) ids.RemoveAt(i--);
-                }
-            }
-            foreach (var h in s.Roster)
-            {
-                if (h == null) continue;
-                RewriteList(h.Known);
-                RewriteList(h.ActivePassives);
-                if (h.Bar == null) continue;
-                for (int i = 0; i < h.Bar.Count; i++)
-                {
-                    var to = To(h.Bar[i]);
-                    if (to == null) continue;
-                    rewrites++;
-                    bool onBar = false;
-                    for (int j = 0; j < h.Bar.Count; j++)
-                        if (j != i && string.Equals(h.Bar[j], to, StringComparison.OrdinalIgnoreCase)) onBar = true;
-                    h.Bar[i] = onBar ? null : to;
-                }
-            }
-            foreach (var kv in aliases)
-            {
-                if (string.IsNullOrEmpty(kv.Value)) continue;
-                string from = CodexKinds.Key(CodexKinds.Ability, kv.Key), into = CodexKinds.Key(CodexKinds.Ability, kv.Value);
-                if (s.Codex != null && s.Codex.Remove(from)) { s.Codex.Add(into); rewrites++; }
-                if (s.CodexRead != null && s.CodexRead.Remove(from)) s.CodexRead.Add(into);
-            }
-            return rewrites;
-        }
-
         /// <summary>GG-T2942: a save of a version other than <see cref="SaveData.CurrentVersion"/>, older or newer. Not
         /// corruption: SaveStore leaves its files alone.</summary>
         public sealed class SaveVersionException : InvalidOperationException
@@ -163,8 +113,6 @@ namespace Convergence.Meta
             Notes.Clear();
             if (c != null)
             {
-                int merged = ResolveAbilityAliases(s, c.AbilityAliases);
-                if (merged > 0) Notes.Add($"{merged} merged ability id(s) rewritten to the abilities they became (GG-T973)");
                 DropRetiredHeroes(s, c);
                 ConvertCutHeroes(s, c);
             }

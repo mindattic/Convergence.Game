@@ -8,7 +8,7 @@ using static Convergence.Tests.TestKit;
 namespace Convergence.Tests
 {
     /// <summary>GG-T975 (BIBLE §25.6.6.1, slice 2: the audit's Shadow, Wild and Machina rows). Each folded move left
-    /// abilities.json as a MergedInto alias stub, every class, loadout and attack-type entry names the survivor, and each
+    /// abilities.json, every class, loadout and attack-type entry names the survivor, and each
     /// hero whose signature was folded holds a new signature that is its own (no other class holds it) on or beside its
     /// spot. Hex Shot is the one new family id. Held back: the two ninja element-variant rows (ninja_fang, ninja_edge),
     /// striker_finishingblow and technician_diagnostic (no unique move of their own near their spot), and chill_aura
@@ -49,14 +49,11 @@ namespace Convergence.Tests
         };
 
         [Test]
-        public void Merged_ids_are_aliases_not_abilities()
+        public void Merged_ids_are_gone_and_survivors_live()
         {
             foreach (var kv in Merged)
             {
                 Assert.That(Real.Abilities.ContainsKey(kv.Key), Is.False, kv.Key);
-                Assert.That(Real.AbilityAliases.TryGetValue(kv.Key, out var to), Is.True, kv.Key);
-                Assert.That(to, Is.EqualTo(kv.Value), kv.Key);
-                Assert.That(Real.ResolveAbility(kv.Key), Is.EqualTo(kv.Value), kv.Key);
                 Assert.That(Real.Abilities.ContainsKey(kv.Value), Is.True, kv.Value);
             }
             foreach (var id in HeldBack)

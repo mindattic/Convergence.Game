@@ -8,7 +8,7 @@ using static Convergence.Tests.TestKit;
 namespace Convergence.Tests
 {
     /// <summary>GG-T976 (BIBLE §25.6.6.1, slice 3: the audit's Arcane, Occult and Grace rows). Each folded move left
-    /// abilities.json as a MergedInto alias stub, every class and loadout names the survivor, and each hero whose
+    /// abilities.json, every class and loadout names the survivor, and each hero whose
     /// signature was folded, or became a survivor other classes now hold, takes a new signature that is its own (no
     /// other class holds it) on or beside its spot. Held back (GG-T1135): courier_relay, jadeknight_resolve,
     /// cleric_grace, whitewitch_ward and sage_insight (no unique move of their hero's own near its spot), and the
@@ -41,14 +41,11 @@ namespace Convergence.Tests
         };
 
         [Test]
-        public void Merged_ids_are_aliases_not_abilities()
+        public void Merged_ids_are_gone_and_survivors_live()
         {
             foreach (var kv in Merged)
             {
                 Assert.That(Real.Abilities.ContainsKey(kv.Key), Is.False, kv.Key);
-                Assert.That(Real.AbilityAliases.TryGetValue(kv.Key, out var to), Is.True, kv.Key);
-                Assert.That(to, Is.EqualTo(kv.Value), kv.Key);
-                Assert.That(Real.ResolveAbility(kv.Key), Is.EqualTo(kv.Value), kv.Key);
                 Assert.That(Real.Abilities.ContainsKey(kv.Value), Is.True, kv.Value);
             }
             foreach (var id in HeldBack)

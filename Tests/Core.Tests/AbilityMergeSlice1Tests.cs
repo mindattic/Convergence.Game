@@ -8,7 +8,7 @@ using static Convergence.Tests.TestKit;
 namespace Convergence.Tests
 {
     /// <summary>GG-T974 (BIBLE §25.6.6.1, slice 1: the audit's Vanguard, Blade and Brawn rows). Each folded move left
-    /// abilities.json as a MergedInto alias stub, every class, loadout and attack-type entry names the survivor, its board
+    /// abilities.json, every class, loadout and attack-type entry names the survivor, its board
     /// node became an Open slot, and each hero whose signature was folded has a new live signature on its Start path.
     /// Held back from this slice: the two rows that drop a side effect the owner flagged (Holy Bulwark's party reach,
     /// Contract Kill's boss bonus) and berserk into Blood Rage (a monster-wide passive), which GG-T1126 then folded for heroes only.</summary>
@@ -43,14 +43,11 @@ namespace Convergence.Tests
         };
 
         [Test]
-        public void Merged_ids_are_aliases_not_abilities()
+        public void Merged_ids_are_gone_and_survivors_live()
         {
             foreach (var kv in Merged)
             {
                 Assert.That(Real.Abilities.ContainsKey(kv.Key), Is.False, kv.Key);
-                Assert.That(Real.AbilityAliases.TryGetValue(kv.Key, out var to), Is.True, kv.Key);
-                Assert.That(to, Is.EqualTo(kv.Value), kv.Key);
-                Assert.That(Real.ResolveAbility(kv.Key), Is.EqualTo(kv.Value), kv.Key);
                 Assert.That(Real.Abilities.ContainsKey(kv.Value), Is.True, kv.Value);
             }
         }
@@ -108,12 +105,11 @@ namespace Convergence.Tests
 
         /// <summary>GG-T1126: berserk folds into Blood Rage for heroes only. Monsters keep berserk (+35% below half HP), so
         /// no monster plays differently; the Barbarian holds Blood Rage, the Tome teaches it, and berserk's board node is
-        /// an Open slot. berserk stays a live ability (not an alias stub) for the monsters and for saves that learned it.</summary>
+        /// an Open slot. berserk stays a live ability for the monsters and for saves that learned it.</summary>
         [Test]
         public void Berserk_folds_into_blood_rage_for_heroes_only()
         {
             Assert.That(Real.Abilities.ContainsKey("berserk"), Is.True);
-            Assert.That(Real.AbilityAliases.ContainsKey("berserk"), Is.False);
             Assert.That(Real.Classes.Values.Where(c => c.Team != Team.Enemy && c.Abilities.Contains("berserk")).Select(c => c.Id), Is.Empty);
             Assert.That(Real.Classes["barbarian"].Abilities, Does.Contain("blood_rage"));
             foreach (var id in new[] { "oni00", "purpleprototype00", "werewolf00", "sandmaw", "minotaur04", "mountaintroll" })
