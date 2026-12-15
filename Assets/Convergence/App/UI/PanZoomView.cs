@@ -110,8 +110,7 @@ namespace Convergence.App
 
         /// <summary><paramref name="zoomOff"/> locks <see cref="MinScale"/>/<see cref="MaxScale"/> to 1 (GG-T1721): pan
         /// and fling behave exactly as they do here, but every zoom gesture (wheel, pinch, <see cref="ZoomTo"/>) clamps
-        /// back to 1, so the world map scrolls like the Skill Hex without ever scaling its content. Re-centre on a point
-        /// (the party marker) either way with <see cref="CenterOn"/>; it doesn't depend on zoom being enabled.</summary>
+        /// back to 1, so the world map scrolls like the Skill Hex without ever scaling its content.</summary>
         public PanZoomView(PanZoomState state = null, bool zoomOff = false)
         {
             State = state ?? new PanZoomState();
@@ -155,15 +154,6 @@ namespace Convergence.App
         {
             State.Initialized = false;
             Layout();
-        }
-
-        /// <summary>Pans (without zooming) so <paramref name="e"/>, a descendant of <see cref="Content"/>, sits at the
-        /// centre of the viewport — e.g. the selected or next-available talent after a rebuild.</summary>
-        public void CenterOn(VisualElement e)
-        {
-            if (e == null || float.IsNaN(layout.width) || float.IsNaN(e.layout.width)) return;
-            var c = Content.WorldToLocal(e.worldBound.center); // unscaled content coordinates
-            Apply(layout.size / 2f - c * State.Scale);
         }
 
         private Vector2 ContentSize => new Vector2(

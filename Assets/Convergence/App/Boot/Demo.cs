@@ -67,10 +67,6 @@ namespace Convergence.App
         /// <summary>The demo's chapters in play order (empty while content is not loaded).</summary>
         public static IReadOnlyList<ChapterDef> Segments => (IReadOnlyList<ChapterDef>)Storyline?.Chapters ?? System.Array.Empty<ChapterDef>();
 
-        /// <summary>The Prose keys of the cold open and the last card ("something old opened its eyes").</summary>
-        public static string ColdOpenKey => Storyline?.Open;
-        public static string LastCardKey => Storyline?.End?.Card;
-
         /// <summary>DEMO.md §5: the platform's own store page for the full game, one link per build, no web checkout. Null
         /// where the game is not yet listed (the buy page then hides its button).</summary>
         public static string StoreUrl

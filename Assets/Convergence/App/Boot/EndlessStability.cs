@@ -61,9 +61,6 @@ namespace Convergence.App
         /// <summary>True for the report the stall guard handed the endless loop (its result line says "stalled").</summary>
         public static bool IsStalled(BattleReport report) => report != null && ReferenceEquals(report, stalledReport);
 
-        /// <summary>Encounters ended by the stall guard this run.</summary>
-        public static int Stalls => instance != null ? instance.stalls : 0;
-
         private int turnCap;
         private float secondsCap;
         private ScreenRouter router;

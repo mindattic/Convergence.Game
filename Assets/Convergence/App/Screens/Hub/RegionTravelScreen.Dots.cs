@@ -34,7 +34,7 @@ namespace Convergence.App
 
         /// <summary>Where a battle's results return to, settling a road fight first: a win pays its materials
         /// (<see cref="RoadBattles.Won"/>), a retreat steps back (<see cref="RoadBattles.Retreat"/>), a wipe falls back to the
-        /// road's checkpoint (<see cref="Checkpoints.Wipe"/>). Any other stage as <see cref="After(ContentDb, string, bool)"/>.</summary>
+        /// road's checkpoint (<see cref="Checkpoints.Wipe"/>). Any other stage as <see cref="After(ContentDb, string)"/>.</summary>
         public static System.Func<GameScreen> After(ContentDb c, string stageId, BattleReport report)
         {
             if (stageId != null && settled.stage == stageId && settled.home != null) return settled.home;
@@ -45,7 +45,7 @@ namespace Convergence.App
                 // not back at the stage's bar. The line is set when the road opens, so a Retry leaves no stray toast.
                 var region = stageId == null ? null : c?.ThemeOf(stageId);
                 if (report == null || report.Victory || report.Retreated || report.Escaped || report.Withdrawn || region == null)
-                    return After(c, stageId, report?.Victory ?? false);
+                    return After(c, stageId);
                 string wiped = region.Id;
                 return () =>
                 {

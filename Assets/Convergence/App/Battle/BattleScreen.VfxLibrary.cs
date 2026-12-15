@@ -98,12 +98,5 @@ namespace Convergence.App
             yield return Tween.Wait(s);
             board.Lines.ClearLines();
         }
-
-        private IEnumerator ClearRingsAfter(float s)
-        {
-            yield return Tween.Wait(s);
-            board.Lines.Rings.Clear();
-            board.Lines.MarkDirtyRepaint();
-        }
     }
 }

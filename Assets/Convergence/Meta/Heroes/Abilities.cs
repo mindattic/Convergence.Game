@@ -148,11 +148,6 @@ namespace Convergence.Meta
             return a.UnmetRequires(HeroBoard.BoardStats(c, h));
         }
 
-        /// <summary>A locked Learn entry's reason: "needs INT 8 (have 3)", or "needs VIT 5, WIS 4 (have 2, 0)". Null when met.</summary>
-        public static string NeedsText(List<(string Abbrev, string Stat, float Min, float Have)> unmet) =>
-            unmet == null || unmet.Count == 0 ? null
-                : $"needs {string.Join(", ", unmet.Select(u => $"{u.Abbrev} {u.Min:0}"))} (have {string.Join(", ", unmet.Select(u => $"{u.Have:0}"))})";
-
         /// <summary>GG-T2576: fills a missing or short battle bar out to <see cref="Progression.MaxBarSlots"/> empty slots,
         /// so every slot index is safe to read and write.</summary>
         public static void PadBar(HeroSave h)

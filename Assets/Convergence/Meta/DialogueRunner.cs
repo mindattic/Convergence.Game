@@ -687,20 +687,6 @@ namespace Convergence.Meta
         public static JoinedScene PendingJoined(ContentDb c, SaveData s) =>
             s == null || s.TestMode ? null : NextJoined(c, s);
 
-        /// <summary>For the bots: plays every pending Joined scene headlessly (first choice each time), so each new hero
-        /// counts as met. Returns what the scenes did.</summary>
-        public static List<string> PlayPendingJoinedHeadless(ContentDb c, SaveData s)
-        {
-            var log = new List<string>();
-            if (s == null) return log;
-            for (var j = NextJoined(c, s); j != null; j = NextJoined(c, s))
-            {
-                log.AddRange(PlayHeadless(c, s, j.Def, null, j.Hero));
-                if (s.MetHeroes?.Contains(Bonds.Key(j.Hero)) != true) break; // never replay a hero the scene failed to greet
-            }
-            return log;
-        }
-
         private static JoinedScene NextJoined(ContentDb c, SaveData s)
         {
             var scenes = c.DialogueOrder.Where(d => d.Trigger?.Kind == DialogueTriggerKind.Joined).ToList();

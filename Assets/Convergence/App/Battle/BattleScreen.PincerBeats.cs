@@ -39,9 +39,6 @@ namespace Convergence.App
         private readonly List<int> beatAttackers = new List<int>();
         private readonly List<int> beatFoes = new List<int>();
 
-        /// <summary>Automation/telemetry: a tap skipped this action's pincer beats ahead.</summary>
-        public bool PincerBeatsSkipped => beatSkip;
-
         /// <summary>A new action or turn: its pincers start at normal tempo with a fresh budget.</summary>
         private void ResetPincerBeats()
         {

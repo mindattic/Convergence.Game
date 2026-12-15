@@ -24,11 +24,6 @@ namespace Convergence.App
             return c?.Campaign?.Themes.LastOrDefault(r => r != null && r.Entries.Count > 0 && Progression.IsRegionOpen(c, s, r));
         }
 
-        /// <summary>GG-T2610: where a battle's results return to: its region's road at the stage's bar
-        /// (<see cref="RegionTravelScreen.After(ContentDb, string, bool)"/>). Null when no region lists it.</summary>
-        public static System.Func<GameScreen> After(ContentDb c, string stageId, bool advance) =>
-            RegionTravelScreen.After(c, stageId, advance);
-
         /// <summary>GG-T2610: the results' Next entry: the stage entry right after <paramref name="stageId"/> in its region
         /// (past any beats, which play on the way in), when it can be fought; null otherwise.</summary>
         public static string NextStageEntry(ContentDb c, SaveData s, string stageId)

@@ -30,19 +30,6 @@ namespace Convergence.App
             s == EquipmentSlot.Earring1 ? "Earring I" : s == EquipmentSlot.Earring2 ? "Earring II" :
             s == EquipmentSlot.Ring1 ? "Ring I" : s == EquipmentSlot.Ring2 ? "Ring II" : s.ToString();
 
-        /// <summary>The item's category set icon id (<see cref="Art.UiIcon"/>, docs/ICONS.md <c>itemcat-*</c>).</summary>
-        public static string CategoryIconId(ItemDef i)
-        {
-            switch (i.Type)
-            {
-                case ItemType.Equipment: return i.Slot == EquipmentSlot.Weapon ? "itemcat-weapon" : Array.IndexOf(BattleEngine.ArmorSlots, i.Slot) >= 0 ? "itemcat-armor" : "itemcat-accessory";
-                case ItemType.Consumable: return "itemcat-consumable";
-                case ItemType.CraftingMaterial: return "itemcat-material";
-                case ItemType.RecipeScroll: case ItemType.Tome: return "itemcat-recipe";
-                default: return "itemcat-enchanted";
-            }
-        }
-
         public static string StatsText(ItemDef i)
         {
             var parts = new List<string>();

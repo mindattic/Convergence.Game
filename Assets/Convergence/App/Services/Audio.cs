@@ -173,9 +173,6 @@ namespace Convergence.App
         private float travelGain;
         private bool travelOn;
 
-        /// <summary>True while the travel bed is asked for (it may still be fading in).</summary>
-        public bool TravelLoopOn => travelOn;
-
         /// <summary>Turns the caravan travel bed on or off. It always fades (no hard start or stop) and is safe to call
         /// every frame or every rebuild: asking for the state it is already in does nothing, and turning it back on while
         /// it fades out turns it around in place. Plays the <see cref="TravelCue"/> file when it exists; until then a
@@ -419,10 +416,6 @@ namespace Convergence.App
             foreach (var s in sfx) if (s != null) s.Stop();
             held.Clear();
         }
-
-        /// <summary>Number of AudioSources this service owns (the two crossfading music sources + the fixed SFX pool +
-        /// the travel bed's looping source), for leak checks.</summary>
-        public int SourceCount => sfx.Count + (music != null ? 1 : 0) + (oldMusic != null ? 1 : 0) + (travel != null ? 1 : 0);
 
         /// <summary>Pre-taxonomy cue names (POL-F1, GG-T254) → their taxonomy key, so an old name still plays.</summary>
         private static readonly Dictionary<string, string> Aliases = new Dictionary<string, string>

@@ -49,9 +49,6 @@ namespace Convergence.App
         protected override string TipStation => Training.Step(S) ? Training.TipStation : null;
         internal HeroSave Hero => S.Hero(HeroId) ?? S.Roster.FirstOrDefault();
 
-        /// <summary>The page's trail for the breadcrumb bar (GG-T2831): Heroes › the hero › Skills.</summary>
-        public IReadOnlyList<string> Crumbs => new[] { "Heroes", C.TryClass(Hero?.ClassId)?.Name ?? Hero?.ClassId ?? "", Title };
-
         /// <summary>The roster in the Heroes picker's order: the party first, then the reserves.</summary>
         private List<HeroSave> Heroes() => S.Party.Select(S.Hero).Where(h => h != null)
             .Concat(S.Roster.Where(h => !S.Party.Contains(h.ClassId))).ToList();

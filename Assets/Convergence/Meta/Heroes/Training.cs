@@ -49,9 +49,6 @@ namespace Convergence.Meta
 
         private static bool Prologue(SaveData s) => s.Onboarding?.Step == OnboardingStep.Learn;
 
-        /// <summary>Is <paramref name="a"/> right now the guided first skill (<see cref="First"/>'s pick, free, auto-slotted)?</summary>
-        public static bool Guides(ContentDb c, SaveData s, AbilityDef a) => a != null && Step(s) && First(c, s)?.Skill == a;
-
         /// <summary>The bar slot a newly trained skill goes into: the first empty unlocked slot, else the last unlocked one.</summary>
         public static int SlotFor(SaveData s, HeroSave h)
         {

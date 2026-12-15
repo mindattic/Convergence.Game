@@ -16,8 +16,6 @@ namespace Convergence.App
 
         private static bool autoHidden = false;
 
-        public static bool AutoHidden => autoHidden;
-
         /// <summary>The router's hook: hidden while the top screen is the battle, shown on anything else.</summary>
         public static void OnScreen(GameScreen screen) => SetAutoHidden(screen != null && screen.Id == BattleScreenId);
 

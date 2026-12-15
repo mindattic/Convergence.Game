@@ -461,7 +461,7 @@ namespace Convergence.App
             TurnsRow(list);
 
             Ui.El("grow", col);
-            onContinue = () => StoryBeats.AfterResults(true, stageId, RegionTravelScreen.After(c, stageId, true)); // GG-T2610, GG-T2843
+            onContinue = () => StoryBeats.AfterResults(true, stageId, RegionTravelScreen.After(c, stageId)); // GG-T2610, GG-T2843
             FooterButton("Continue", RowKind.Enter, () => { if (continued) return; continued = true; onContinue(); }, true, Ui.Footer(col, "results-footer")).name = "continue";
             Ui.El("", col).style.height = Kit.Gap;
             if (TestMode.Active) root.schedule.Execute(() => TestMode.AfterBattle(report, stageId)).ExecuteLater(1500);

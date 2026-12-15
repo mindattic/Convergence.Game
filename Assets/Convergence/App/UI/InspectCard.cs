@@ -34,7 +34,6 @@ namespace Convergence.App
         private static float closedAt;
 
         public static bool IsOpen => card != null;
-        public static VisualElement ShownFor => shownFor;
 
         /// <summary>Makes <paramref name="e"/> hold-to-inspect. <paramref name="build"/> fills the card's body and returns
         /// false when there is nothing to show (e.g. an empty slot). <paramref name="tap"/> (GG-T450): a plain tap also

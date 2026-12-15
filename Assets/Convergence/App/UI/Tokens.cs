@@ -15,8 +15,6 @@ namespace Convergence.App
         /// <summary>Dim text (USS <c>--color-dim</c>). GG-T495: lifted from 176 to 200 grey so it clears 4.5:1 on the lightest
         /// stop of the Classic blue window (#2C46AA): 4.9:1, was 3.8:1.</summary>
         public static readonly Color TextDim = new Color(0.784f, 0.784f, 0.816f);
-        /// <summary>A window's subtitle line (USS <c>--color-sub</c>, <c>.window-sub</c>).</summary>
-        public static readonly Color TextSub = new Color(0.816f, 0.816f, 0.84f);
         public static readonly Color White = Color.white;
         public static readonly Color Black = Color.black;
         /// <summary>A neutral mid grey: the fallback when a content colour does not parse.</summary>
@@ -47,17 +45,13 @@ namespace Convergence.App
         public static readonly Color Term = new Color(0.61f, 0.78f, 1f);
         public static readonly Color Mana = new Color(0.42f, 0.78f, 1f);
         // GG-T673: the battle's mana orbs, their bloom and their trails, sampled from the blue Somnolith art (GG-T674,
-        // owner: "it's blue like mana is expected to be"): near-black navy glass, indigo liquid, a lighter violet bloom and
+        // owner: "it's blue like mana is expected to be"): indigo liquid, a lighter violet bloom and
         // the art's red-pink glint.
-        public static readonly Color ManaDeep = new Color(0x20 / 255f, 0x19 / 255f, 0x3C / 255f);
         public static readonly Color ManaIndigo = new Color(0x4B / 255f, 0x44 / 255f, 0x7D / 255f);
         public static readonly Color ManaBloom = new Color(0x7A / 255f, 0x74 / 255f, 0xAB / 255f);
         public static readonly Color ManaGlint = new Color(0xB4 / 255f, 0x51 / 255f, 0x6C / 255f);
-        // GG-T688: the orb as a Manapunk glass bulb (BIBLE §11.5): pewter collar, dark glass empty, mana blue lit.
-        public static readonly Color OrbCollar = new Color(0x60 / 255f, 0x64 / 255f, 0x6F / 255f);
-        public static readonly Color OrbGlass = new Color(0x22 / 255f, 0x20 / 255f, 0x3A / 255f);
+        // GG-T688: the orb as a Manapunk glass bulb (BIBLE §11.5): mana blue lit.
         public static readonly Color OrbLit = new Color(0x75 / 255f, 0x90 / 255f, 0xC8 / 255f);
-        public static readonly Color OrbLitHighlight = new Color(0xAC / 255f, 0xA5 / 255f, 0xD3 / 255f);
         // GG-T678: Manapunk lab hardware on every window (BIBLE §11.5): pewter clamp brackets with a worn dark underside, a
         // lighter bolt head, and a glass conduit carrying contained mana.
         public static readonly Color Pewter = new Color(0x60 / 255f, 0x64 / 255f, 0x6F / 255f);
@@ -138,10 +132,8 @@ namespace Convergence.App
             return 0.2126f * Lin(c.r) + 0.7152f * Lin(c.g) + 0.0722f * Lin(c.b);
         }
 
-        /// <summary>Text variants (GG-T525): an element's hue and the team colours, readable on a window.</summary>
+        /// <summary>Text variants (GG-T525): an element's hue, readable on a window.</summary>
         public static Color ElementText(DamageType t) => OnWindow(Element(t));
-        public static Color HeroText => OnWindow(Hero);
-        public static Color EnemyText => OnWindow(Enemy);
 
         // Statuses that aren't an element
         public static readonly Color Haste = new Color(0.35f, 1f, 0.88f);
@@ -339,7 +331,6 @@ namespace Convergence.App
             public static readonly Color SteelShadow = new Color(0.3f, 0.32f, 0.4f);
             public static readonly Color Rivet = new Color(0.35f, 0.37f, 0.45f);
             public static readonly Color Crack = new Color(0.5f, 0.06f, 0.05f, 0.92f);
-            public static readonly Color Dimmed = new Color(0.5f, 0.5f, 0.55f);
             public static readonly Color RockTint = new Color(0.85f, 0.85f, 0.9f);
             public static readonly Color Rock = new Color(0.32f, 0.33f, 0.38f);
             public static readonly Color RockLight = new Color(0.78f, 0.8f, 0.86f, 0.9f);
@@ -403,13 +394,8 @@ namespace Convergence.App
         {
             /// <summary>The missing-art texture.</summary>
             public static readonly Color Placeholder = new Color(0.35f, 0.2f, 0.45f);
-            /// <summary>The arrow glyph's lower shade.</summary>
-            public static readonly Color ArrowShade = new Color(0.78f, 0.78f, 1f);
-            public static readonly Color ArrowEdge = new Color(0.05f, 0.05f, 0.15f);
             public static readonly Color SkullFill = new Color(0.42f, 0.04f, 0.05f, 0.95f);
             public static readonly Color CardBack = new Color(0.10f, 0.09f, 0.20f);
-            public static readonly Color CardLine = new Color(0.22f, 0.20f, 0.38f);
-            public static readonly Color CardTrim = new Color(0.78f, 0.66f, 0.36f);
             public static readonly Color CoachShade = new Color(0f, 0f, 0.04f);
             public static readonly Color SomnolithBlue = new Color(0.365f, 0.392f, 0.639f);
             /// <summary>GG-T2430: the Moon (MoonRig, docs/SOMNOLITH_VISUAL_SPEC.md "The Moon"), in the Somnolith's palette:
@@ -423,18 +409,6 @@ namespace Convergence.App
             public static readonly Color FogMana = new Color(0.46f, 0.56f, 0.78f, 0.42f);
             public static readonly Color FogGlint = new Color(0.66f, 0.77f, 0.94f, 0.16f);
             public static readonly Color ShapeInk = new Color(0f, 0f, 0.05f, 0.9f);
-            /// <summary>The world map's edge haze and the ground beyond the art (GG-T1724): a pale blue-grey mist.</summary>
-            public static readonly Color MapHaze = new Color(0.62f, 0.67f, 0.72f);
-            /// <summary>GG-T1729: the drifting cloud shadows on the world map (alpha = the darkest a shadow gets).</summary>
-            public static readonly Color MapCloudShadow = new Color(0.07f, 0.09f, 0.16f, 0.34f);
-            /// <summary>GG-T1729: rain streaks over the world map.</summary>
-            public static readonly Color MapRain = new Color(0.78f, 0.84f, 0.92f, 0.55f);
-            /// <summary>GG-T1729: snowflakes over the world map.</summary>
-            public static readonly Color MapSnow = new Color(1f, 1f, 1f, 0.85f);
-            /// <summary>GG-T1729: the pale veil of mist and fog banks.</summary>
-            public static readonly Color MapMist = new Color(0.86f, 0.89f, 0.92f);
-            /// <summary>GG-T1729: the grey veil of overcast, rain and storm skies.</summary>
-            public static readonly Color MapGloom = new Color(0.16f, 0.18f, 0.22f);
         }
 
         /// <summary>The skill hexagon's own palette (docs/design/skill-hexagon/style.css).</summary>
@@ -741,8 +715,6 @@ namespace Convergence.App
             ColumnS = 70, Column = 90, ColumnL = 100, Label = 180;
         /// <summary>A multi-line paste box (a save transfer code).</summary>
         public const float CodeBox = 360;
-        /// <summary>A skill hex's corner label (the talent id beside each corner).</summary>
-        public const float HexLabelW = 100, HexLabelH = 42;
     }
 
     /// <summary>

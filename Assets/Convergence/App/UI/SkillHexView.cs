@@ -308,12 +308,6 @@ namespace Convergence.App
             MarkDirtyRepaint();
         }
 
-        /// <summary>Whether <paramref name="pt"/> is on the shopping list.</summary>
-        public bool IsPlanned((int Q, int R) pt) => planned.Contains(pt);
-
-        /// <summary>Whether <paramref name="pt"/> is marked buyable next.</summary>
-        public bool OnFrontier((int Q, int R) pt) => frontier.Contains(pt);
-
         /// <summary>A route the player is looking at (e.g. <see cref="SkillHexBoard.CheapestRoute"/> to the hovered node),
         /// drawn in fg; null or empty clears it.</summary>
         public void SetPreview(IEnumerable<(int Q, int R)> route)

@@ -25,9 +25,8 @@ namespace Convergence.Meta
         /// (mid-tones lighter). Black and white stay put; only the mid-tones move.</summary>
         public const float GammaMax = 2f;
 
-        /// <summary>The text guarantee (POLISH.md §A, WCAG AA body text) and the floor for dim captions (GG-T564: WCAG's
-        /// minimum for large or secondary text).</summary>
-        public const float TextContrast = 4.5f, CaptionContrast = 3f;
+        /// <summary>The floor for dim captions (GG-T564: WCAG's minimum for large or secondary text).</summary>
+        public const float CaptionContrast = 3f;
 
         public readonly float Brightness, Contrast, Gamma;
 

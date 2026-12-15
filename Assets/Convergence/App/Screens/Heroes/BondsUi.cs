@@ -65,12 +65,12 @@ namespace Convergence.App
         /// <summary>What the next Trust tier pays, in one line (the top tier says what it holds).</summary>
         private static string NextTrustPayoff(int tier)
         {
-            string perTier = $"+{BondsConfig.CritPerTrustTier * 100f:0}% crit and +{BondsConfig.EvasionPerTrustTier * 100f:0}% evasion";
+            string perTier = $"+{BattleConfig.CritPerTrustTier * 100f:0}% crit and +{BattleConfig.EvasionPerTrustTier * 100f:0}% evasion";
             if (tier >= BondsConfig.MaxTier)
                 return $"Highest tier: {perTier} a tier, and Resolve (survive one lethal blow a battle).";
             int next = tier + 1;
             var parts = new List<string> { perTier };
-            if (next == BondsConfig.ResolveTier) parts.Add("Resolve (survive one lethal blow a battle)");
+            if (next == BattleConfig.ResolveTier) parts.Add("Resolve (survive one lethal blow a battle)");
             if (Array.IndexOf(BondsConfig.TrustSceneTiers, next) >= 0) parts.Add("a Trust scene");
             return $"Next: tier {next} at {Bonds.Floor(next)} Trust: {string.Join(", ", parts)}.";
         }

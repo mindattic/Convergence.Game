@@ -28,34 +28,15 @@ namespace Convergence.Meta
         // ── Battle credits ─────────────────────────────────────────────────────────
         /// <summary>Trust for each hero who fought in a won battle.</summary>
         public const int VictoryTrust = 1;
-        /// <summary>Cohesion for each hero pincer two heroes were both part of.</summary>
-        public const int PincerCredit = 1;
-        /// <summary>Cohesion each time one hero healed, shielded or buffed the other.</summary>
-        public const int SupportCredit = 1;
         /// <summary>Most cohesion one pair earns from a single battle.</summary>
         public const int PairCreditCapPerBattle = 5;
 
         // ── Battle payoffs ─────────────────────────────────────────────────────────
-        public const float CritPerTrustTier = Convergence.Core.Battle.BattleConfig.CritPerTrustTier;
-        public const float EvasionPerTrustTier = Convergence.Core.Battle.BattleConfig.EvasionPerTrustTier;
-        /// <summary>Trust tier that grants Resolve: once per battle, survive a lethal blow at <see cref="ResolveHp"/>.</summary>
-        public const int ResolveTier = Convergence.Core.Battle.BattleConfig.ResolveTier;
-        public const int ResolveHp = Convergence.Core.Battle.BattleConfig.ResolveHp;
-        /// <summary>Bonded pincer partners (the two ends) deal this much more damage per cohesion tier.</summary>
-        public const float PincerDamagePerCohesionTier = Convergence.Core.Battle.BattleConfig.PincerDamagePerCohesionTier;
-        /// <summary>From this cohesion tier a supporter's reach is +<see cref="BondedReachBonus"/> toward its partner.</summary>
-        public const int BondedReachTier = Convergence.Core.Battle.BattleConfig.BondedReachTier;
-        public const int BondedReachBonus = Convergence.Core.Battle.BattleConfig.BondedReachBonus;
-        /// <summary>From this cohesion tier heals, shields and buffs one partner gives the other are +<see cref="BondedSupportBonus"/>.</summary>
-        public const int BondedSupportTier = Convergence.Core.Battle.BattleConfig.BondedSupportTier;
-        public const float BondedSupportBonus = Convergence.Core.Battle.BattleConfig.BondedSupportBonus;
         /// <summary>Cohesion tier that unlocks a pair's authored Duo support.</summary>
         public const int DuoTier = 5;
 
         // ── Story payoffs ──────────────────────────────────────────────────────────
         /// <summary>Trust tiers that play a hero's Trust scene.</summary>
         public static readonly int[] TrustSceneTiers = { 1, 3, 5 };
-        /// <summary>Cohesion tiers that play a pair scene.</summary>
-        public static readonly int[] PairSceneTiers = { 2, 4 };
     }
 }

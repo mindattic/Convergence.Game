@@ -33,9 +33,8 @@ namespace Convergence.App
         private ThemeDef Region => Progression.Region(C, regionId);
 
         /// <summary>GG-T2843: where a battle's results return to: its region's road scrolled to the stage's bar. Null when no
-        /// region lists the stage. <paramref name="advance"/> (a win) is kept for the callers of <see cref="RegionScreen.After"/>, which forwards here:
-        /// the road itself shows the way on past a won bar.</summary>
-        public static System.Func<GameScreen> After(ContentDb c, string stageId, bool advance)
+        /// region lists the stage; the road itself shows the way on past a won bar.</summary>
+        public static System.Func<GameScreen> After(ContentDb c, string stageId)
         {
             var region = stageId == null ? null : c?.ThemeOf(stageId);
             var e = region?.Entries.FirstOrDefault(x => x != null && x.Kind == EntryKind.Stage && x.Id == stageId);

@@ -8,7 +8,7 @@ namespace Convergence.Meta
     public static class TicketText
     {
         public const string Name = "Summon Ticket", Plural = "Summon Tickets";
-        public const string Fragment = "Ticket fragment", Fragments = "Ticket fragments";
+        public const string Fragments = "Ticket fragments";
 
         /// <summary>"1 Summon Ticket", "10 Summon Tickets".</summary>
         public static string Of(int n) => CountText.Of(n, Name, Plural);

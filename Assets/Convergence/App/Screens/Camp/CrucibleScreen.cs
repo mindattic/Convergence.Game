@@ -16,10 +16,6 @@ namespace Convergence.App
         protected override string Title => "Crucible";
         protected override string Backdrop => HubScreen.ThemeFor(C, S);
 
-        /// <summary>The Camp row's value: the save's best run in <paramref name="mode"/> (the mode the next run plays,
-        /// GG-T945: records are kept per turn mode), or an invitation before the first one.</summary>
-        public static string RecordText(SaveData s, TurnMode mode) => CampMenu.CrucibleRecord(s, mode);
-
         protected override void BuildBody(VisualElement body)
         {
             // GG-T454 (the menu kit): the rules and the record in one scrolling list, the team under it, and the primary action

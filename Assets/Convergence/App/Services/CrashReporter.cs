@@ -35,7 +35,6 @@ namespace Convergence.App
         private static int written, dropped;
         private static bool installed;
 
-        public static string LogFile => file;
         /// <summary>Exceptions seen this launch (written or not).</summary>
         public static int SessionCount { get; private set; }
 

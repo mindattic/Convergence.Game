@@ -607,8 +607,5 @@ namespace Convergence.App
             layer.style.borderBottomLeftRadius = Mathf.Max(0f, s.borderBottomLeftRadius - Mathf.Max(s.borderBottomWidth, s.borderLeftWidth));
             layer.style.borderBottomRightRadius = Mathf.Max(0f, s.borderBottomRightRadius - Mathf.Max(s.borderBottomWidth, s.borderRightWidth));
         }
-
-        /// <summary>Dresses every <c>.window</c> under <paramref name="root"/>.</summary>
-        public static void DressAll(VisualElement root) => root?.Query(className: "window").ForEach(Dress);
     }
 }

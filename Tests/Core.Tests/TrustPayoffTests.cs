@@ -13,12 +13,8 @@ namespace Convergence.Tests
     public class TrustPayoffTests
     {
         [Test]
-        public void Meta_bond_payoffs_alias_the_battle_config()
+        public void Resolve_clutch_kind_id_is_resolve()
         {
-            Assert.That(BondsConfig.CritPerTrustTier, Is.EqualTo(BattleConfig.CritPerTrustTier));
-            Assert.That(BondsConfig.EvasionPerTrustTier, Is.EqualTo(BattleConfig.EvasionPerTrustTier));
-            Assert.That(BondsConfig.ResolveTier, Is.EqualTo(BattleConfig.ResolveTier));
-            Assert.That(BondsConfig.ResolveHp, Is.EqualTo(BattleConfig.ResolveHp));
             Assert.That(ClutchKinds.Id(ClutchKind.Resolve), Is.EqualTo("resolve"));
         }
 
