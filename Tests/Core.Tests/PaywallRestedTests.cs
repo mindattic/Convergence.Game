@@ -25,10 +25,9 @@ namespace Convergence.Tests
         {
             var s = Fresh();
             Assert.That(Paywall.Cost(PaywallKind.Summon, s), Is.EqualTo(Paywall.SummonGoldPrice));
-            Assert.That(Paywall.Retired(PaywallKind.LuckyDiamond), Is.True, "Diamonds come from the exchange (GG-T455)");
             Assert.That(Paywall.Cost(PaywallKind.RestedRefill, s), Is.EqualTo(Paywall.RestedRefillGoldPrice));
             foreach (PaywallKind k in Enum.GetValues(typeof(PaywallKind)))
-                if (!Paywall.Retired(k)) Assert.That(Paywall.Duration(k, s), Is.EqualTo(1.0), k.ToString());
+                Assert.That(Paywall.Duration(k, s), Is.EqualTo(1.0), k.ToString());
             // GG-T519: a 1 s wait goes unmentioned; a wait that matters says what it is.
             Assert.That(Paywall.Tag(PaywallKind.RestedRefill, s), Is.EqualTo($"{Paywall.RestedRefillGoldPrice:N0} G"));
             Assert.That(Paywall.WaitSuffix(30), Is.EqualTo(" · ready in 30s"));

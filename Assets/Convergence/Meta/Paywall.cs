@@ -5,10 +5,8 @@ using Convergence.Core.Content;
 
 namespace Convergence.Meta
 {
-    /// <summary>The paywall hooks. <c>LuckyDiamond</c> is retired (GG-T455): Diamonds come from the exchange
-    /// (<see cref="DiamondExchange"/>) now; the value stays (saves store the kind) so an old save's pending job lands as a
-    /// gold refund.</summary>
-    public enum PaywallKind { Summon, LuckyDiamond, RestedRefill }
+    /// <summary>The paywall hooks.</summary>
+    public enum PaywallKind { Summon, RestedRefill }
 
     /// <summary>A paid, timed job in progress (§25.18): gold is taken at the start, the effect lands when the time is up.
     /// Kept in the save so a long job survives a restart.</summary>
@@ -50,14 +48,11 @@ namespace Convergence.Meta
             [PaywallKind.RestedRefill] = (RestedRefillGoldPrice, 1.0),
         };
 
-        /// <summary>A hook's gold price; 0 for a retired kind (LuckyDiamond, GG-T455), which can no longer start.</summary>
+        /// <summary>A hook's gold price.</summary>
         public static int Cost(PaywallKind kind, SaveData s) =>
-            !Table.TryGetValue(kind, out var row) ? 0
-            : row.gold + (kind == PaywallKind.RestedRefill && s != null ? RestedRefillGoldPerStage * Math.Max(0, s.HighestClearedStage + 1) : 0);
+            Table[kind].gold + (kind == PaywallKind.RestedRefill && s != null ? RestedRefillGoldPerStage * Math.Max(0, s.HighestClearedStage + 1) : 0);
 
-        public static double Duration(PaywallKind kind, SaveData s) => Table.TryGetValue(kind, out var row) ? row.seconds : 0;
-
-        public static bool Retired(PaywallKind kind) => !Table.ContainsKey(kind);
+        public static double Duration(PaywallKind kind, SaveData s) => Table[kind].seconds;
 
         /// <summary>"175 G" — the price tag every paywall button shows, plus "· ready in 2 min" when the job's wait is long
         /// enough to matter (GG-T519: a bare "· 1s" read as nothing a new player could decode).</summary>
@@ -80,7 +75,6 @@ namespace Convergence.Meta
         public static Result Start(SaveData s, PaywallKind kind, string arg, DateTime now, out PaywallJob job)
         {
             job = null;
-            if (Retired(kind)) return Result.Fail($"{ShardText.Plural} come from the {ShardText.Store} now");
             if (Pending(s, kind) != null) return Result.Fail("Already under way");
             int cost = Cost(kind, s);
             if (s.Gold < cost) return Result.Fail("Not enough gold");
@@ -124,11 +118,6 @@ namespace Convergence.Meta
                     }
                     return arrived;
                 case PaywallKind.RestedRefill: RestedPool.Fill(s, now); return Result.Success("The party is rested.");
-                case PaywallKind.LuckyDiamond:
-                    // Retired (GG-T455): an old save's pending one-Diamond purchase is refunded in full; the exchange
-                    // sells Diamonds now, at a far better rate for the same gold.
-                    s.Gold += job.Paid;
-                    return Result.Success($"The old {ShardText.Short} order was refunded: {job.Paid:N0} G. {ShardText.Plural} come from the {ShardText.Store} now.");
                 default: return Result.Success();
             }
         }

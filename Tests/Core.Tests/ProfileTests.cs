@@ -2,13 +2,12 @@ using System;
 using System.IO;
 using Convergence.Core.Battle;
 using Convergence.Meta;
-using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 using Unity.Shared.Core;
 
 namespace Convergence.Tests
 {
-    /// <summary>GG-T99 (bible §15.4): player profiles on com.mindattic.unity.shared — the legacy-save migration, per-profile
+    /// <summary>GG-T99 (bible §15.4): player profiles on com.mindattic.unity.shared — per-profile
     /// isolation of saves and settings, and switching profiles reloading settings. Every test runs in its own temp folder,
     /// never the real persistentDataPath.</summary>
     public class ProfileTests
@@ -28,111 +27,6 @@ namespace Convergence.Tests
         public void TearDown()
         {
             if (Directory.Exists(data)) Directory.Delete(data, true);
-        }
-
-        private string Legacy => Path.Combine(data, LegacySaveMigration.LegacyFolderName);
-
-        /// <summary>An old-layout slot file: a save that still carries its own Settings block, last played at <paramref name="updated"/>.</summary>
-        private void WriteLegacySlot(int slot, string name, DateTime updated, SettingsSave settings)
-        {
-            Directory.CreateDirectory(Legacy);
-            var json = JObject.Parse(SaveFiles.Serialize(new SaveData { Name = name, Gold = 100 + slot, UpdatedUtc = updated }));
-            json["Settings"] = JObject.FromObject(settings);
-            File.WriteAllText(SaveFiles.PathFor(Legacy, slot), json.ToString());
-        }
-
-        [Test]
-        public void Migration_moves_every_legacy_slot_into_the_Default_profile_and_keeps_the_old_folder()
-        {
-            var now = DateTime.UtcNow;
-            WriteLegacySlot(0, "Ada", now.AddHours(-2), new SettingsSave());
-            WriteLegacySlot(2, "Cy", now.AddHours(-1), new SettingsSave());
-
-            var r = LegacySaveMigration.Run(data, store);
-
-            Assert.That(r.Ran, Is.True);
-            Assert.That(r.Copied, Is.EquivalentTo(new[] { "slot1.json", "slot3.json" }));
-            var saves = store.Get(ProfileStore.DefaultName).SavesFolder;
-            Assert.That(SaveFiles.Deserialize(File.ReadAllText(SaveFiles.PathFor(saves, 0))).Name, Is.EqualTo("Ada"));
-            Assert.That(SaveFiles.Deserialize(File.ReadAllText(SaveFiles.PathFor(saves, 2))).Name, Is.EqualTo("Cy"));
-            Assert.That(File.Exists(SaveFiles.PathFor(saves, 1)), Is.False);
-            // Nothing is lost: the old folder is kept, renamed, with its files intact.
-            Assert.That(Directory.Exists(Legacy), Is.False);
-            var kept = Path.Combine(data, LegacySaveMigration.MigratedFolderName);
-            Assert.That(r.MovedTo, Is.EqualTo(kept));
-            Assert.That(File.Exists(SaveFiles.PathFor(kept, 0)) && File.Exists(SaveFiles.PathFor(kept, 2)), Is.True);
-            Assert.That(store.Current.Name, Is.EqualTo(ProfileStore.DefaultName));
-        }
-
-        [Test]
-        public void Migration_seeds_settings_from_the_most_recently_played_slot()
-        {
-            var now = DateTime.UtcNow;
-            WriteLegacySlot(0, "Old", now.AddDays(-3), new SettingsSave { MusicVolume = 0.2f, BattleSpeed = 1.5f, MenuTheme = "Ember" });
-            WriteLegacySlot(1, "Recent", now.AddMinutes(-5), new SettingsSave
-            {
-                MusicVolume = 0.4f, SfxVolume = 0.25f, MuteSfx = true, ReduceMotion = true,
-                BattleSpeed = 3f, DragTimer = true, ColorblindMode = true, PincerCutIns = false, ConfirmActions = false,
-                MenuTheme = "Slate", FontName = "Clean",
-                Difficulty = new DifficultySettings { Level = 4 },
-            });
-            // The older slot's file is touched last: the save's own UpdatedUtc decides, not the file time.
-            File.SetLastWriteTimeUtc(SaveFiles.PathFor(Legacy, 0), now);
-
-            var r = LegacySaveMigration.Run(data, store);
-
-            Assert.That(r.SeededFromSlot, Is.EqualTo(1));
-            var ps = ProfileSettings.Load(store.Get(ProfileStore.DefaultName).SettingsPath);
-            Assert.That(ps.Status, Is.EqualTo(SettingsLoadStatus.Loaded));
-            // The shared common block holds the cross-game keys...
-            Assert.That(ps.Common.MusicVolume, Is.EqualTo(0.4f).Within(1e-4));
-            Assert.That(ps.Common.SfxVolume, Is.EqualTo(0.25f).Within(1e-4));
-            Assert.That(ps.Common.MuteSfx, Is.True);
-            Assert.That(ps.Common.ReduceMotion, Is.True);
-            // ...and the Convergence-only ones live under game.
-            Assert.That(ps.Game.GetFloat(GameSettings.Keys.BattleSpeed), Is.EqualTo(3f));
-            Assert.That(ps.Game.GetString(GameSettings.Keys.MenuTheme), Is.EqualTo("Slate"));
-            Assert.That(ps.Game.GetBool(GameSettings.Keys.ColorblindMode), Is.True);
-            Assert.That(ps.Game.GetObject(GameSettings.Keys.Difficulty).GetInt(GameSettings.DifficultyLevelKey), Is.EqualTo(4));
-            var back = GameSettings.Read(ps);
-            Assert.That(back.DragTimer, Is.True);
-            Assert.That(back.PincerCutIns, Is.False);
-            Assert.That(back.ConfirmActions, Is.False);
-            Assert.That(back.FontName, Is.EqualTo("Clean"));
-            Assert.That(back.Difficulty.Level, Is.EqualTo(4));
-        }
-
-        [Test]
-        public void Migration_runs_once_and_does_nothing_without_a_legacy_folder()
-        {
-            Assert.That(LegacySaveMigration.Run(data, store).Ran, Is.False);
-            WriteLegacySlot(0, "Ada", DateTime.UtcNow, new SettingsSave());
-            Assert.That(LegacySaveMigration.Run(data, store).Ran, Is.True);
-            Assert.That(LegacySaveMigration.Run(data, store).Ran, Is.False, "the old folder was renamed, so a second launch has nothing to do");
-        }
-
-        [Test]
-        public void Migration_never_overwrites_a_slot_the_profile_already_has()
-        {
-            var saves = store.Create(ProfileStore.DefaultName).EnsureSavesFolder();
-            File.WriteAllText(SaveFiles.PathFor(saves, 0), SaveFiles.Serialize(new SaveData { Name = "Kept" }));
-            WriteLegacySlot(0, "Legacy", DateTime.UtcNow, new SettingsSave());
-
-            var r = LegacySaveMigration.Run(data, store);
-
-            Assert.That(r.Skipped, Is.EquivalentTo(new[] { "slot1.json" }));
-            Assert.That(SaveFiles.Deserialize(File.ReadAllText(SaveFiles.PathFor(saves, 0))).Name, Is.EqualTo("Kept"));
-            Assert.That(File.Exists(SaveFiles.PathFor(r.MovedTo, 0)), Is.True, "the skipped legacy slot is still in Saves.migrated");
-        }
-
-        [Test]
-        public void A_legacy_slot_still_loads_after_migration_with_its_old_Settings_block_ignored()
-        {
-            WriteLegacySlot(0, "Ada", DateTime.UtcNow, new SettingsSave { BattleSpeed = 2f });
-            LegacySaveMigration.Run(data, store);
-            var s = SaveSync.Sync(SaveFiles.Deserialize(File.ReadAllText(SaveFiles.PathFor(store.Current.SavesFolder, 0))));
-            Assert.That(s.Name, Is.EqualTo("Ada"));
-            Assert.That(s.Gold, Is.EqualTo(100));
         }
 
         [Test]
@@ -220,12 +114,12 @@ namespace Convergence.Tests
             session.SaveSettings();
             try
             {
-                Profiles.SessionMuted = true;
+                SessionSwitches.Muted = true;
                 session.Switch("Alice");
                 Assert.That(session.Settings.MusicVolume, Is.EqualTo(0.8f).Within(1e-4), "Convergence reads the stored volume; the CLI mute is SessionAudio's job");
                 session.SaveSettings();
             }
-            finally { Profiles.SessionMuted = false; }
+            finally { SessionSwitches.Muted = false; }
             var stored = ProfileSettings.Load(store.Get("Alice").SettingsPath);
             Assert.That(stored.Common.MusicVolume, Is.EqualTo(0.8f).Within(1e-4));
             Assert.That(stored.Common.MuteMusic, Is.False);

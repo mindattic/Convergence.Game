@@ -36,8 +36,6 @@ namespace Convergence.Meta
             /// <summary>Brightness/Contrast/Gamma per preset theme (GG-T563): {"&lt;name&gt;": {"brightness", "contrast", "gamma"}}.</summary>
             public const string ThemeTones = "themeTones";
             public const string FontName = "fontName";
-            /// <summary>Which one-time look migration the file has had (GG-T385): missing/0 = from before the Chrono default.</summary>
-            public const string LookVersion = "lookVersion";
             public const string Hyphenate = "hyphenate";
             public const string Difficulty = "difficulty";
             /// <summary>Settings → Text size (GG-T495): 100, 115 or 130 (percent).</summary>
@@ -95,7 +93,7 @@ namespace Convergence.Meta
             var d = new SettingsSave();
             if (ps == null) return d;
             // Read the stored values, not CommonSettings' properties: those report 0/muted during a CLI session mute
-            // (Profiles.SessionMuted), and writing that back would make a session-only mute permanent.
+            // (SessionSwitches.Muted), and writing that back would make a session-only mute permanent.
             var c = ps.Common.Data;
             d.MusicVolume = Clamp01(c.GetFloat(CommonSettings.Keys.MusicVolume, d.MusicVolume));
             d.SfxVolume = Clamp01(c.GetFloat(CommonSettings.Keys.SfxVolume, d.SfxVolume));
@@ -113,32 +111,6 @@ namespace Convergence.Meta
             d.BoardGrid = g.GetBool(Keys.BoardGrid, d.BoardGrid);
             d.MenuTheme = g.GetString(Keys.MenuTheme, d.MenuTheme);
             d.FontName = g.GetString(Keys.FontName, d.FontName);
-            // GG-T385: the default look became the Chrono gray window and the M PLUS Rounded face. A profile written before
-            // that and still on the old defaults (Classic / Classic) moves to the new ones once; a later pick of Classic sticks.
-            // Only a file from before GG-T385 (lookVersion missing/0): from version 1 on, Classic was a deliberate pick.
-            if (g.ContainsKey(Keys.MenuTheme) && g.GetInt(Keys.LookVersion, 0) < 1)
-            {
-                if (d.MenuTheme == "Classic") d.MenuTheme = SettingsSave.DefaultMenuTheme;
-                if (d.FontName == "Classic") d.FontName = SettingsSave.DefaultFontName;
-            }
-            // GG-T404: the Granite gray-blue became the default (owner 2026-11-17: the Chrono gray "looks more brown"); a
-            // profile still on the Chrono default moves to it once; a later pick of Chrono sticks.
-            if (g.ContainsKey(Keys.MenuTheme) && g.GetInt(Keys.LookVersion, 0) < 2 && d.MenuTheme == "Chrono")
-                d.MenuTheme = SettingsSave.DefaultMenuTheme;
-            // GG-T453: Classic (the Final Fantasy blue gradient) is the default again (owner 2026-11-20: "the gray backdrop is
-            // bad"); a profile still on the Granite default moves to it once; a later pick of Granite sticks.
-            if (g.ContainsKey(Keys.MenuTheme) && g.GetInt(Keys.LookVersion, 0) < 3 && d.MenuTheme == "Granite")
-                d.MenuTheme = SettingsSave.DefaultMenuTheme;
-            // GG-T566: Dark replaced Classic as the default after version 3 shipped. A version-3 file still on Classic moves
-            // to Dark once — every version-3 write stamped 3 whatever the pick, so an untouched default can't be told from a
-            // deliberate Classic and the owner chose to move them all. Versions 1-2 picked Classic deliberately (the default
-            // was Chrono/Granite then) and keep it; from version 4 on, Classic is a deliberate pick again and sticks.
-            if (g.ContainsKey(Keys.MenuTheme) && g.GetInt(Keys.LookVersion, 0) == 3 && d.MenuTheme == "Classic")
-                d.MenuTheme = SettingsSave.DefaultMenuTheme;
-            // GG-T678: Manapunk replaced Dark as the default. As with GG-T566, every version-4 write stamped 4 whatever the
-            // pick, so a version-3/4 file still on Dark moves to Manapunk once; from version 5 on, Dark is a deliberate pick.
-            if (g.ContainsKey(Keys.MenuTheme) && g.GetInt(Keys.LookVersion, 0) is 3 or 4 && d.MenuTheme == "Dark")
-                d.MenuTheme = SettingsSave.DefaultMenuTheme;
             d.Hyphenate = g.GetBool(Keys.Hyphenate, d.Hyphenate);
             d.TextScale = ClampTextScale(g.GetInt(Keys.TextScale, d.TextScale));
             d.CustomThemes = ReadCustomThemes(g.GetArray(Keys.CustomThemes));
@@ -164,13 +136,9 @@ namespace Convergence.Meta
                 foreach (var kv in worn)
                     if (!string.IsNullOrEmpty(kv.Key) && worn.GetString(kv.Key, null) is string id && id.Length > 0)
                         d.Cosmetics[kv.Key] = id;
-            // GG-T309: {"level": 1..10}. A file from before it still holds the §22.9 preset: map it once (it is
-            // rewritten as a level on the next save); a missing block is a new profile, at the default 10.
+            // GG-T309: {"level": 1..10}; a missing block is a new profile, at the default 10.
             var diff = g.GetObject(Keys.Difficulty);
-            if (diff != null)
-                d.Difficulty.Level = diff.ContainsKey(DifficultyLevelKey)
-                    ? DifficultyTable.Clamp(diff.GetInt(DifficultyLevelKey, DifficultyTable.Default))
-                    : DifficultySettings.FromLegacyPreset(diff.GetString("preset", null), diff.GetFloat("enemyHp", 1f), diff.GetFloat("enemyDamage", 1f));
+            if (diff != null) d.Difficulty.Level = DifficultyTable.Clamp(diff.GetInt(DifficultyLevelKey, DifficultyTable.Default));
             return d;
         }
 
@@ -196,7 +164,6 @@ namespace Convergence.Meta
             g.Set(Keys.BoardGrid, s.BoardGrid);
             g.Set(Keys.MenuTheme, s.MenuTheme ?? SettingsSave.DefaultMenuTheme);
             g.Set(Keys.FontName, s.FontName ?? SettingsSave.DefaultFontName);
-            g.Set(Keys.LookVersion, CurrentLookVersion);
             g.Set(Keys.Hyphenate, s.Hyphenate);
             g.Set(Keys.TextScale, ClampTextScale(s.TextScale));
             g.Set(Keys.TurnMode, TurnModeSetting.Parse(s.TurnMode.ToString()).ToString());
@@ -234,8 +201,6 @@ namespace Convergence.Meta
             var x = s.Difficulty ?? new DifficultySettings();
             var diff = g.GetOrAddObject(Keys.Difficulty);
             diff.Set(DifficultyLevelKey, DifficultyTable.Clamp(x.Level));
-            foreach (var legacy in new[] { "preset", "enemyHp", "enemyDamage", "enemySpeed", "rewardGold", "rewardXp", "itemDropRate" })
-                diff.Remove(legacy); // the §22.9 scaffold's keys, retired by the dial (GG-T309)
         }
 
         /// <summary>The custom window themes in a settings.json (GG-T407). One that no longer validates (a hand edit, a
@@ -272,9 +237,6 @@ namespace Convergence.Meta
             }
             return map;
         }
-
-        /// <summary>The look migration this build writes (<see cref="Keys.LookVersion"/>, GG-T385).</summary>
-        public const int CurrentLookVersion = 5; // GG-T566: 4 = Classic-at-3 moved to Dark; GG-T678: 5 = Dark-at-3/4 moved to Manapunk
 
         /// <summary>The dial's key inside the <c>difficulty</c> object (GG-T309).</summary>
         public const string DifficultyLevelKey = "level";
@@ -319,138 +281,6 @@ namespace Convergence.Meta
                 if (t > bestTime) { bestTime = t; best = i; }
             }
             return best;
-        }
-    }
-
-    /// <summary>What <see cref="LegacySaveMigration.Run"/> did.</summary>
-    public sealed class LegacyMigrationResult
-    {
-        /// <summary>False when there was nothing to migrate (no legacy folder, or it was already done).</summary>
-        public bool Ran;
-        /// <summary>Slot files copied into the Default profile.</summary>
-        public readonly List<string> Copied = new List<string>();
-        /// <summary>Slot files left where they were because the profile already had one by that name (still in Saves.migrated).</summary>
-        public readonly List<string> Skipped = new List<string>();
-        /// <summary>The slot (0-based) whose settings seeded the profile's settings.json, or -1.</summary>
-        public int SeededFromSlot = -1;
-        /// <summary>Where the legacy folder now is (persistentDataPath/Saves.migrated), or null.</summary>
-        public string MovedTo;
-    }
-
-    /// <summary>
-    /// The one-time move from the pre-profile layout (<c>&lt;data&gt;/Saves/slot1-3.json</c>, each slot carrying its own
-    /// settings) to profiles: the slots are copied into the <see cref="ProfileStore.DefaultName"/> profile's <c>Saves/</c>,
-    /// the most recently played slot's settings seed that profile's settings.json, and the old folder is kept, renamed
-    /// <c>Saves.migrated</c>. Nothing is deleted. Runs only while <c>Saves</c> exists, so it never runs twice.
-    /// </summary>
-    public static class LegacySaveMigration
-    {
-        public const string LegacyFolderName = "Saves";
-        public const string MigratedFolderName = "Saves.migrated";
-
-        public static LegacyMigrationResult Run(string dataPath, ProfileStore store)
-        {
-            var result = new LegacyMigrationResult();
-            if (string.IsNullOrEmpty(dataPath) || store == null) return result;
-            string legacy = Path.Combine(dataPath, LegacyFolderName);
-            if (!Directory.Exists(legacy)) return result;
-            var slots = Enumerable.Range(0, SaveFiles.Slots).Where(i => File.Exists(SaveFiles.PathFor(legacy, i))).ToList();
-            result.Ran = true;
-
-            var profile = store.Get(ProfileStore.DefaultName);
-            bool seedSettings = profile == null || profile.Settings.Status != SettingsLoadStatus.Loaded;
-            profile ??= store.Create(ProfileStore.DefaultName);
-            string target = profile.EnsureSavesFolder();
-            foreach (int i in slots)
-            {
-                var from = SaveFiles.PathFor(legacy, i);
-                var to = SaveFiles.PathFor(target, i);
-                // A target left truncated by a crash mid-copy (an earlier run that never reached the folder move below) is
-                // not a real save: replace it. Anything the same size as the source, or that parses, is kept.
-                if (File.Exists(to) && !TruncatedCopy(from, to)) { result.Skipped.Add(SaveFiles.FileName(i)); continue; }
-                // Copy to a temp file, then move it into place, so a crash never leaves a half-written slot under the real name.
-                string tmp = to + ".migrating";
-                File.Copy(from, tmp, true);
-                if (File.Exists(to)) File.Delete(to);
-                File.Move(tmp, to);
-                File.SetLastWriteTimeUtc(to, File.GetLastWriteTimeUtc(from)); // keeps "Continue" pointing at the same slot
-                result.Copied.Add(SaveFiles.FileName(i));
-            }
-
-            if (seedSettings)
-            {
-                int recent = MostRecentlyPlayed(legacy, slots);
-                var settings = recent >= 0 ? ReadLegacySettings(SaveFiles.PathFor(legacy, recent)) : null;
-                if (settings != null)
-                {
-                    GameSettings.Write(profile.Settings, settings);
-                    result.SeededFromSlot = recent;
-                }
-                profile.Settings.Game.Set(GameSettings.Keys.FirstRunDone, true);
-                profile.SaveSettings();
-            }
-
-            string moved = Path.Combine(dataPath, MigratedFolderName);
-            for (int n = 2; Directory.Exists(moved) || File.Exists(moved); n++) moved = Path.Combine(dataPath, MigratedFolderName + "-" + n);
-            Directory.Move(legacy, moved);
-            result.MovedTo = moved;
-            if (store.List().Count == 1) store.Select(profile.Name);
-            return result;
-        }
-
-        /// <summary>True when <paramref name="to"/> looks like an interrupted copy of <paramref name="from"/>: shorter than the
-        /// source and not a JSON object that parses. Never throws (an unreadable target counts as truncated only if shorter).</summary>
-        private static bool TruncatedCopy(string from, string to)
-        {
-            try
-            {
-                if (new FileInfo(to).Length >= new FileInfo(from).Length) return false;
-                try { JObject.Parse(File.ReadAllText(to)); return false; }
-                catch (Exception) { return true; }
-            }
-            catch (Exception) { return false; }
-        }
-
-        /// <summary>The slot whose save says it was played last (UpdatedUtc), falling back to the file's write time.</summary>
-        private static int MostRecentlyPlayed(string folder, List<int> slots)
-        {
-            int best = -1;
-            DateTime bestTime = DateTime.MinValue;
-            foreach (int i in slots)
-            {
-                var p = SaveFiles.PathFor(folder, i);
-                DateTime t = File.GetLastWriteTimeUtc(p);
-                try
-                {
-                    var updated = JObject.Parse(File.ReadAllText(p))["UpdatedUtc"];
-                    if (updated != null && updated.Type == JTokenType.Date) t = updated.Value<DateTime>().ToUniversalTime();
-                }
-                catch (Exception) { /* a damaged slot still counts by its write time; it is copied untouched either way */ }
-                if (best < 0 || t > bestTime) { bestTime = t; best = i; }
-            }
-            return best;
-        }
-
-        /// <summary>The "Settings" block an old save slot carried, or null if it has none or can't be read.</summary>
-        public static SettingsSave ReadLegacySettings(string slotPath)
-        {
-            try
-            {
-                var token = JObject.Parse(File.ReadAllText(slotPath))["Settings"];
-                if (token == null || token.Type != JTokenType.Object) return null;
-                var s = token.ToObject<SettingsSave>(JsonSerializer.Create(SaveFiles.Settings));
-                if (s != null)
-                {
-                    // A slot's Settings block predates the dial (GG-T309): it can only hold the §22.9 preset.
-                    s.Difficulty = new DifficultySettings();
-                    if (token["Difficulty"] is JObject d && d["Level"] == null)
-                        s.Difficulty.Level = DifficultySettings.FromLegacyPreset((string)d["Preset"],
-                            d["EnemyHp"]?.Value<float>() ?? 1f, d["EnemyDamage"]?.Value<float>() ?? 1f);
-                    else if (token["Difficulty"] is JObject d2) s.Difficulty.Level = DifficultyTable.Clamp(d2["Level"].Value<int>());
-                }
-                return s;
-            }
-            catch (Exception) { return null; }
         }
     }
 

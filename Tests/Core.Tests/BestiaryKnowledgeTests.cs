@@ -11,8 +11,8 @@ namespace Convergence.Tests
     /// <summary>GG-T290 (§25.11): the Bestiary learns from defeats, and the Scan ability is gone.</summary>
     public class BestiaryKnowledgeTests
     {
-        private static BestiaryEntry E(int defeated, bool seen = true, bool scanned = false) =>
-            new BestiaryEntry { Seen = seen, Defeated = defeated, Scanned = scanned };
+        private static BestiaryEntry E(int defeated, bool seen = true) =>
+            new BestiaryEntry { Seen = seen, Defeated = defeated };
 
         [Test]
         public void Tier_follows_the_defeat_thresholds()
@@ -52,16 +52,6 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void An_old_scanned_entry_keeps_at_least_the_stats_tier()
-        {
-            Assert.That(BestiaryKnowledge.Tier(E(0, scanned: true)), Is.EqualTo(BestiaryKnowledge.Stats));
-            Assert.That(BestiaryKnowledge.Tier(E(1, scanned: true)), Is.EqualTo(BestiaryKnowledge.Stats));
-            Assert.That(BestiaryKnowledge.Tier(E(7, scanned: true)), Is.EqualTo(BestiaryKnowledge.Elements));
-            // Next to learn after a scanned Stats tier is Elements, at 6 defeats.
-            Assert.That(BestiaryKnowledge.DefeatsToNext(E(0, scanned: true)), Is.EqualTo(6));
-        }
-
-        [Test]
         public void Tier_by_save_and_class_id()
         {
             var s = new SaveData();
@@ -97,12 +87,10 @@ namespace Convergence.Tests
         public void Migration_drops_the_retired_scan_from_known_and_the_bar()
         {
             var s = new SaveData { Roster = { new HeroSave { ClassId = "knight", Known = { "scan", "taunt" }, Bar = new List<string> { "taunt", "scan", null, null, null } } } };
-            s.Bestiary["slime00"] = E(0, scanned: true);
             var back = SaveSync.Sync(s);
             Assert.That(back.Roster[0].Known, Is.EqualTo(new[] { "taunt" }));
             Assert.That(back.Roster[0].Bar, Does.Not.Contain("scan"));
             Assert.That(back.Roster[0].Bar[0], Is.EqualTo("taunt"));
-            Assert.That(BestiaryKnowledge.Tier(back.Bestiary["slime00"]), Is.EqualTo(BestiaryKnowledge.Stats));
         }
 
         [Test]

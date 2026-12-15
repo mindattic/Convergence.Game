@@ -601,49 +601,10 @@ namespace Convergence.App
         public const string ThrowawayProfile = "Throwaway";
 
         /// <summary>
-        /// GG-T2248: on Windows, copies the old product's data folder and Developer PlayerPrefs (registry, read with reg.exe
-        /// since PlayerPrefs only sees the current product) into this product's, once, when productName has changed
-        /// (<see cref="ProductRenameMigration"/>). The old folder and registry key are left as they were.
-        /// </summary>
-        private static void MigrateProductRename()
-        {
-            if (Application.platform != RuntimePlatform.WindowsPlayer && Application.platform != RuntimePlatform.WindowsEditor) return;
-            try
-            {
-                var m = ProductRenameMigration.Run(Application.persistentDataPath);
-                if (!m.Ran) return;
-                Debug.Log($"[Profiles] copied {m.Copied.Count} files from {m.From}, kept {m.Skipped.Count} already here; the old folder is untouched (GG-T2248)");
-                string oldKey = $@"HKCU\Software\{Application.companyName}\{ProductRenameMigration.OldProductName}";
-                foreach (var key in Dev.DevOptions.PrefKeys)
-                {
-                    if (PlayerPrefs.HasKey(key)) continue;
-                    var value = ProductRenameMigration.ParseRegDword(RegQuery(oldKey, ProductRenameMigration.PrefValueName(key)));
-                    if (value == null) continue;
-                    PlayerPrefs.SetInt(key, value.Value);
-                    Debug.Log($"[Profiles] PlayerPrefs {key} = {value.Value} copied from {oldKey}");
-                }
-                PlayerPrefs.Save();
-            }
-            catch (Exception e) { Debug.LogError("[Profiles] product-rename migration failed (the old folder is untouched): " + e.Message); }
-        }
-
-        private static string RegQuery(string key, string valueName)
-        {
-            var info = new System.Diagnostics.ProcessStartInfo("reg", $"query \"{key}\" /v \"{valueName}\"")
-            {
-                UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true, CreateNoWindow = true,
-            };
-            using var p = System.Diagnostics.Process.Start(info);
-            string output = p.StandardOutput.ReadToEnd();
-            p.WaitForExit(5000);
-            return output;
-        }
-
-        /// <summary>
         /// Picks the Profiles folder and the profile, then points <see cref="Saves"/> at that profile's slots:
         /// `-saveRoot DIR` (harness/tests) keeps everything under DIR/Profiles; Unity.Shared's `-profiles-root DIR` /
         /// MINDATTIC_PROFILES_ROOT name the folder outright; `-demo` / `-testmode` use a throwaway folder under the
-        /// temp cache. Only the real folder (persistentDataPath/Profiles) gets the one-time legacy and product-rename migrations.
+        /// temp cache.
         /// `-profile NAME` selects (or creates) that profile; otherwise the last one used.
         /// </summary>
         private void OpenProfiles()
@@ -662,18 +623,11 @@ namespace Convergence.App
             }
             else
             {
-                MigrateProductRename();
                 // GG-T566: UseDataPath honours the -profiles-root / MINDATTIC_PROFILES_ROOT override itself; a release build
                 // without -enableDebugOptions pins the real folder instead.
                 store = CommandLine.DebugOptionsAllowed
                     ? Unity.Shared.Core.Profiles.UseDataPath(Application.persistentDataPath)
                     : Unity.Shared.Core.Profiles.UseRoot(System.IO.Path.Combine(Application.persistentDataPath, Unity.Shared.Core.ProfileStore.FolderName));
-                try
-                {
-                    var m = LegacySaveMigration.Run(Application.persistentDataPath, store);
-                    if (m.Ran) Debug.Log($"[Profiles] migrated legacy saves into '{Unity.Shared.Core.ProfileStore.DefaultName}': copied [{string.Join(", ", m.Copied)}], kept [{string.Join(", ", m.Skipped)}], settings from slot {m.SeededFromSlot + 1}, old folder now {m.MovedTo}");
-                }
-                catch (Exception e) { Debug.LogError("[Profiles] legacy save migration failed (the old Saves folder is untouched): " + e.Message); }
             }
 
             var requested = CommandLine.Value("-profile") ?? (Dev.ScenarioMode.Active ? Dev.ScenarioMode.Profile : throwaway ? ThrowawayProfile : null);
@@ -781,8 +735,7 @@ namespace Convergence.App
 
         /// <summary>Delete all game data (§15, GG-T1580): every profile's cloud slots (when the cloud is signed in), then
         /// everything under the profiles folder on this device: each profile, <c>.trash</c>, the account wallet
-        /// (<c>.account</c>: Shards, owned products, cosmetics) and <c>current.txt</c>, plus the legacy
-        /// <c>Saves.migrated</c> folders when the profiles folder is the real one. The app then starts over on a fresh
+        /// (<c>.account</c>: Shards, owned products, cosmetics) and <c>current.txt</c>. The app then starts over on a fresh
         /// Default profile at the title screen. <paramref name="done"/> gets true when nothing failed to delete.</summary>
         public void DeleteAllData(Action<bool> done)
         {
@@ -811,8 +764,7 @@ namespace Convergence.App
             else Erase(0);
         }
 
-        /// <summary>Erases the profiles folder's contents (every profile, the trash, the account wallet, current.txt), and
-        /// the legacy Saves.migrated folders beside it only when it is persistentDataPath/Profiles. False if any is left.</summary>
+        /// <summary>Erases the profiles folder's contents (every profile, the trash, the account wallet, current.txt). False if any is left.</summary>
         private static bool EraseLocalData(Unity.Shared.Core.ProfileStore store)
         {
             bool ok = true;
@@ -829,11 +781,6 @@ namespace Convergence.App
             Remove(System.IO.Path.Combine(store.Root, Unity.Shared.Core.ProfileStore.TrashFolderName));
             Remove(System.IO.Path.Combine(store.Root, AccountWalletStore.FolderName));
             Remove(store.CurrentFile);
-            var data = Application.persistentDataPath;
-            var real = System.IO.Path.Combine(data, Unity.Shared.Core.ProfileStore.FolderName);
-            if (string.Equals(System.IO.Path.GetFullPath(store.Root).TrimEnd('\\', '/'), System.IO.Path.GetFullPath(real).TrimEnd('\\', '/'), StringComparison.OrdinalIgnoreCase)
-                && System.IO.Directory.Exists(data))
-                foreach (var dir in System.IO.Directory.GetDirectories(data, LegacySaveMigration.MigratedFolderName + "*")) Remove(dir);
             return ok;
         }
 

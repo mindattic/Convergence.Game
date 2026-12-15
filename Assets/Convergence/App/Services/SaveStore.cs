@@ -26,8 +26,7 @@ namespace Convergence.App
         /// </summary>
         private static JsonSerializerSettings SaveSettings => SaveFiles.Settings;
 
-        /// <summary><paramref name="root"/> is required: the old default (persistentDataPath/Saves) is the pre-profile
-        /// folder LegacySaveMigration moves away, and recreating it would migrate it again on the next launch.</summary>
+        /// <summary><paramref name="root"/> is required: a save folder belongs to a profile.</summary>
         public SaveStore(string root, string profileName = null)
         {
             if (string.IsNullOrEmpty(root)) throw new ArgumentException("A save folder is needed.", nameof(root));
