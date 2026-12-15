@@ -35,7 +35,7 @@ namespace Convergence.App.Dev
             if (t + b + l + r <= 0f) return hits;
             foreach (var e in stage.Query<Button>().ToList())
             {
-                if (!Shown(e)) continue;
+                if (!VisualTreeQuery.Shown(e)) continue;
                 var w = e.worldBound;
                 var over = new (string, float)[]
                 {
@@ -46,25 +46,9 @@ namespace Convergence.App.Dev
                 foreach (var (n, o) in over)
                     if (o > worst) { worst = o; band = n; }
                 if (band == null) continue;
-                hits.Add(new Hit { Band = band, Name = e.name, Text = e.text, Path = PathOf(e, stage), Over = worst / k });
+                hits.Add(new Hit { Band = band, Name = e.name, Text = e.text, Path = VisualTreeQuery.PathOf(e, stage), Over = worst / k });
             }
             return hits;
-        }
-
-        private static bool Shown(VisualElement e)
-        {
-            for (var p = e; p != null; p = p.parent)
-                if (p.resolvedStyle.display == DisplayStyle.None || p.resolvedStyle.visibility == Visibility.Hidden || p.resolvedStyle.opacity <= 0.01f) return false;
-            return e.worldBound.width >= 1 && e.worldBound.height >= 1;
-        }
-
-        private static string PathOf(VisualElement e, VisualElement root)
-        {
-            var parts = new List<string>();
-            for (var p = e; p != null && p != root && parts.Count < 4; p = p.parent)
-                if (!string.IsNullOrEmpty(p.name)) parts.Add(p.name);
-            parts.Reverse();
-            return string.Join("/", parts);
         }
     }
 }

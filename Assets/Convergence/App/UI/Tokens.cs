@@ -873,6 +873,7 @@ namespace Convergence.App
     {
         public static readonly Func<float, float> Out = Tween.EaseOut;
         public static readonly Func<float, float> InOut = Tween.EaseInOut;
+        public static readonly Func<float, float> Smooth = Tween.Smooth;
         public static readonly Func<float, float> Back = Tween.Back;
         public static readonly Func<float, float> Snap = t => 1f - Mathf.Pow(1f - t, 4f);
         /// <summary>0 → 1 → 0 over the run: a hop, a flash's rise and fall, a projectile's lift.</summary>

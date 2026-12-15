@@ -135,7 +135,7 @@ namespace Convergence.App
             }
             int last = model.Majors.Count - 1;
             float t = Mathf.Clamp01((at - (last - NextLandSpan)) / NextLandSpan);
-            nextLayer.style.opacity = NextLandMax * t * t * (3f - 2f * t);
+            nextLayer.style.opacity = NextLandMax * Tween.Smooth(t);
         }
 
         protected override void BuildBody(VisualElement body)

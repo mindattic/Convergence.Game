@@ -57,9 +57,7 @@ namespace Convergence.App
 
         protected override void Build(VisualElement root)
         {
-            var bg = Ui.El("fill", root);
-            LivingBackdrop.Show(bg, "cityruins", 0);
-            bg.style.unityBackgroundImageTintColor = Palette.BackdropDim;
+            LivingBackdrop.FrontDoor(root);
             var col = Ui.El("fill col", root);
             Ui.Header("Choose Your Party", () => App.Router.Back(), col, out _);
             var hint = Ui.Para($"Pick {PartySize} to set out with; more heroes join along the road. Tap a hero to preview, tap again to lock in.", col, "dim");

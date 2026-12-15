@@ -32,6 +32,17 @@ namespace Convergence.App
         /// safe-area insets although it holds layer children (GG-T663).</summary>
         public const string RootClass = "living-backdrop";
 
+        /// <summary>The front door's backdrop (title, save slots, profiles, character select, about, the demo pages): the city
+        /// ruins on a new full-screen layer of <paramref name="root"/>, dimmed unless the screen lays its own shade
+        /// (<paramref name="dim"/> false).</summary>
+        public static VisualElement FrontDoor(VisualElement root, bool dim = true)
+        {
+            var bg = Ui.El("fill", root);
+            Show(bg, "cityruins", 0);
+            if (dim) bg.style.unityBackgroundImageTintColor = Palette.BackdropDim;
+            return bg;
+        }
+
         /// <summary>Paints <paramref name="bg"/> (a full-screen element) with <paramref name="theme"/>'s
         /// <paramref name="index"/>th backdrop: living when it is split, the flat image otherwise. Set the element's
         /// tint after this as before; the layers pick it up. GG-T2798: a stage's own <paramref name="stageSet"/> is tried first.</summary>

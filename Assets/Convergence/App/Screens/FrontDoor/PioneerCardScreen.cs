@@ -55,8 +55,7 @@ namespace Convergence.App
 
         protected override void Build(VisualElement root)
         {
-            var bg = Ui.El("fill", root);
-            LivingBackdrop.Show(bg, "cityruins", 0);
+            LivingBackdrop.FrontDoor(root, dim: false);
             var shade = Ui.El("fill", root);
             shade.style.backgroundColor = Palette.Ink.WithA(0.45f);
 

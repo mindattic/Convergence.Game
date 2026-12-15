@@ -40,9 +40,7 @@ namespace Convergence.App
 
         protected override void Build(VisualElement root)
         {
-            var bg = Ui.El("fill", root);
-            LivingBackdrop.Show(bg, "cityruins", 0);
-            bg.style.unityBackgroundImageTintColor = Palette.BackdropDim;
+            LivingBackdrop.FrontDoor(root);
             var col = Ui.El("fill col", root);
             Action back = CanCancel ? () => App.Router.Back() : null;
             Ui.Header("Create Profile", back, col, out _);

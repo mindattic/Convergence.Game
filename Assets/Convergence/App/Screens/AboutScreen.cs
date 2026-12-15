@@ -13,9 +13,7 @@ namespace Convergence.App
 
         protected override void Build(VisualElement root)
         {
-            var bg = Ui.El("fill", root);
-            LivingBackdrop.Show(bg, "cityruins", 0);
-            bg.style.unityBackgroundImageTintColor = Palette.BackdropDim;
+            LivingBackdrop.FrontDoor(root);
             var col = Ui.El("fill col", root);
             Ui.Header("About", () => App.Router.Back(), col, out _);
             var body = Ui.PageBody(col);

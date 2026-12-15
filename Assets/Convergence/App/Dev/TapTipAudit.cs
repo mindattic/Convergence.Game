@@ -37,13 +37,13 @@ namespace Convergence.App.Dev
             foreach (var e in root.Query<VisualElement>().ToList())
             {
                 string cls = Targets.FirstOrDefault(e.ClassListContains);
-                if (cls == null || !Shown(e) || Covered(e) || Skip(e, cls)) continue;
+                if (cls == null || !VisualTreeQuery.Shown(e, countOpacity: false) || Covered(e) || Skip(e, cls)) continue;
                 gaps.Add(new Gap
                 {
                     Class = cls,
                     Name = e.name,
                     Text = (e as TextElement)?.text ?? e.Q<TextElement>()?.text,
-                    Path = PathOf(e, root),
+                    Path = VisualTreeQuery.PathOf(e, root),
                 });
             }
             return gaps;
@@ -67,22 +67,6 @@ namespace Convergence.App.Dev
             for (var p = e; p != null; p = p.parent)
                 if (p.ClassListContains(Ui.TapTipClass) || p.ClassListContains(Ui.NoTipClass)) return true;
             return false;
-        }
-
-        private static bool Shown(VisualElement e)
-        {
-            for (var p = e; p != null; p = p.parent)
-                if (p.resolvedStyle.display == DisplayStyle.None || p.resolvedStyle.visibility == Visibility.Hidden) return false;
-            return e.worldBound.width >= 1 && e.worldBound.height >= 1;
-        }
-
-        private static string PathOf(VisualElement e, VisualElement root)
-        {
-            var parts = new List<string>();
-            for (var p = e; p != null && p != root && parts.Count < 4; p = p.parent)
-                if (!string.IsNullOrEmpty(p.name)) parts.Add(p.name);
-            parts.Reverse();
-            return string.Join("/", parts);
         }
     }
 }

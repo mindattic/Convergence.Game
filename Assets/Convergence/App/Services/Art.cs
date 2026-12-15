@@ -105,11 +105,11 @@ namespace Convergence.App
         // bounded only by the LRU cap above.
 
         private static readonly Dictionary<string, ArtScope> scopes = new Dictionary<string, ArtScope>();
-        private static readonly bool[] activeScopes = new bool[3];
+        private static readonly bool[] activeScopes = new bool[2]; // Resident and Stage; Screen art is held per token below
         // GG-T1206: the Screen scope is held per screen. Each open token (a screen showing non-party heroes and enemies, an
         // in-battle dialogue) owns the Screen entries loaded while it was focused; an entry several tokens asked for lives
         // until the last of them is released, so a screen pushed over another and popped again releases only its own art.
-        // Owner 0 is the legacy BeginScope(Screen). An entry a Stage or Resident load also asked for is theirs, never a token's.
+        // An entry a Stage or Resident load also asked for is theirs, never a token's.
         private static readonly Dictionary<string, HashSet<int>> screenOwners = new Dictionary<string, HashSet<int>>();
         private static readonly Dictionary<int, int> screenTokens = new Dictionary<int, int>(); // open token -> focus it replaced
         private static int screenFocus, nextScreenToken;
@@ -135,7 +135,7 @@ namespace Convergence.App
             return n;
         }
 
-        /// <summary>Starts <paramref name="scope"/>: whatever it held from its previous begin is released first (a new
+        /// <summary>Starts <paramref name="scope"/> (Resident or Stage; a screen opens a token instead): whatever it held from its previous begin is released first (a new
         /// stage drops the last stage's art), then loads are tagged with it until it is released or a narrower scope begins.</summary>
         public static void BeginScope(ArtScope scope)
         {
@@ -143,13 +143,12 @@ namespace Convergence.App
             activeScopes[(int)scope] = true;
         }
 
-        /// <summary>Ends <paramref name="scope"/>: drops every cache, thumbnail, owner, figure-sprite and backdrop-set
+        /// <summary>Ends <paramref name="scope"/> (Resident or Stage): drops every cache, thumbnail, owner, figure-sprite and backdrop-set
         /// entry tagged with it and destroys those Sprites. The textures themselves are Unity's to unload
         /// (<see cref="ReleaseAndCollect"/>), so one still drawn elsewhere keeps living and is re-found on its next load.</summary>
         public static void ReleaseScope(ArtScope scope)
         {
             activeScopes[(int)scope] = false;
-            if (scope == ArtScope.Screen) { screenTokens.Clear(); screenFocus = 0; } // every screen's art, tokens and all
             var keys = new List<string>();
             foreach (var kv in scopes) if (kv.Value == scope) keys.Add(kv.Key);
             DropKeys(keys);
@@ -171,8 +170,7 @@ namespace Convergence.App
         /// (0, or a released token): loads then fall to the begun Stage/Resident scope. The router focuses the screen it mounts.</summary>
         public static void FocusScreenScope(int token) => screenFocus = token != 0 && screenTokens.ContainsKey(token) ? token : 0;
 
-        /// <summary>GG-T1206: closes <paramref name="token"/> and drops every Screen entry no other open token (nor the legacy
-        /// Screen scope) still owns. Art a Stage or Resident load asked for is never touched, so an overlay in a battle
+        /// <summary>GG-T1206: closes <paramref name="token"/> and drops every Screen entry no other open token still owns. Art a Stage or Resident load asked for is never touched, so an overlay in a battle
         /// releases only what the battle does not draw. The focus goes back to what this token replaced if still open.</summary>
         public static void ReleaseScreenScope(int token)
         {
@@ -271,13 +269,12 @@ namespace Convergence.App
         public static void Preload(StageTextureSet set)
         {
             if (set == null) return;
-            bool wasStage = activeScopes[(int)ArtScope.Stage], wasScreen = activeScopes[(int)ArtScope.Screen];
+            bool wasStage = activeScopes[(int)ArtScope.Stage];
             int wasFocus = screenFocus;
             bool wasPreloading = preloading;
             preloading = true; // GG-T1207: the preload's own loads are the set, never a miss
             activeScopes[(int)ArtScope.Stage] = true;
-            activeScopes[(int)ArtScope.Screen] = false; // tag as Stage even if a screen is open
-            screenFocus = 0;
+            screenFocus = 0; // tag as Stage even if a screen is open
             try
             {
                 var content = GameApp.I != null ? GameApp.I.Content : null;
@@ -300,7 +297,6 @@ namespace Convergence.App
             finally
             {
                 activeScopes[(int)ArtScope.Stage] = wasStage;
-                activeScopes[(int)ArtScope.Screen] = wasScreen;
                 screenFocus = wasFocus;
                 preloading = wasPreloading;
             }
@@ -318,7 +314,7 @@ namespace Convergence.App
                 if (cur.Value != ArtScope.Screen) { screenOwners.Remove(key); return; } // now the Stage's or Resident's
             }
             else if (cur.Value != ArtScope.Screen || had != ArtScope.Screen) return;
-            // GG-T1206: a Screen entry is owned by every token focused when it was asked for (0: the legacy scope).
+            // GG-T1206: a Screen entry is owned by every token focused when it was asked for.
             if (!screenOwners.TryGetValue(key, out var owners)) screenOwners[key] = owners = new HashSet<int>();
             owners.Add(screenFocus);
         }
@@ -752,8 +748,7 @@ namespace Convergence.App
         /// <summary>GLSL-style smoothstep (Unity's Mathf.SmoothStep is an interpolator, not an edge function).</summary>
         private static float Edge(float e0, float e1, float x)
         {
-            float t = Mathf.Clamp01((x - e0) / (e1 - e0));
-            return t * t * (3f - 2f * t);
+            return Tween.Smooth(Mathf.Clamp01((x - e0) / (e1 - e0)));
         }
 
         private static Texture2D MakeGlow()

@@ -32,8 +32,11 @@ namespace Convergence.App
             var col = Ui.El("fill col", root);
             Ui.Header("Credits", () => App.Router.Back(), col, out _);
             var list = Ui.ListPanel(Ui.PageBody(col), null, "credits-list");
-            Ui.Para(Resources.Load<TextAsset>("Credits")?.text ?? $"{GameApp.Title} by MindAttic", list);
+            Ui.Para(CreditsText(), list);
         }
+
+        /// <summary>Resources/Credits.txt, or a one-line credit when it is missing.</summary>
+        private static string CreditsText() => Resources.Load<TextAsset>("Credits")?.text ?? $"{GameApp.Title} by MindAttic";
 
         private void BuildRoll(VisualElement root)
         {
@@ -52,7 +55,7 @@ namespace Convergence.App
             title.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             title.style.unityTextAlign = TextAnchor.MiddleCenter;
             title.style.marginBottom = Space.S96;
-            var text = Resources.Load<TextAsset>("Credits")?.text ?? $"{GameApp.Title} by MindAttic";
+            var text = CreditsText();
             // Credits.txt opens with the game's name; the display title above already says it.
             var lines = text.Replace("\r", "").Split('\n');
             if (lines.Length > 1 && lines[0].Trim().Equals(GameApp.Title, StringComparison.OrdinalIgnoreCase))

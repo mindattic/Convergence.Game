@@ -72,7 +72,7 @@ namespace Convergence.App.Automation
                     // what sits below the fold. page is 1-based; the last page is clamped to the end of the content.
                     // pages = ceil(content / viewport), so the count is fixed for a given screen, save and device.
                     var sv = app.Stage.Query<ScrollView>().ToList()
-                        .Where(s => s.mode != ScrollViewMode.Horizontal && Shown(s) && s.contentViewport.layout.height >= 1
+                        .Where(s => s.mode != ScrollViewMode.Horizontal && Dev.VisualTreeQuery.Visible(s) && s.contentViewport.layout.height >= 1
                                     && s.contentContainer.layout.height > s.contentViewport.layout.height + 1)
                         .OrderByDescending(s => s.contentViewport.layout.width * s.contentViewport.layout.height)
                         .FirstOrDefault();

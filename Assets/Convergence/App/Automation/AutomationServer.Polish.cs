@@ -53,12 +53,12 @@ namespace Convergence.App.Automation
             {
                 int i = order.Count;
                 order[e] = i;
-                if (e.resolvedStyle.backgroundColor.a * Opacity(e) >= 0.6f && e.worldBound.width >= 1 && e.worldBound.height >= 1 && Shown(e))
+                if (e.resolvedStyle.backgroundColor.a * Opacity(e) >= 0.6f && e.worldBound.width >= 1 && e.worldBound.height >= 1 && Dev.VisualTreeQuery.Visible(e))
                     plates.Add((i, e.worldBound));
             }
             foreach (var t in stage.Query<TextElement>().ToList())
             {
-                if (string.IsNullOrWhiteSpace(t.text) || !Shown(t)) continue;
+                if (string.IsNullOrWhiteSpace(t.text) || !Dev.VisualTreeQuery.Visible(t)) continue;
                 var wb = t.worldBound;
                 if (wb.width < 1 || wb.height < 1) continue;
                 var r = D(wb);
@@ -131,7 +131,7 @@ namespace Convergence.App.Automation
                 });
             }
 
-            var targets = stage.Query<VisualElement>().Where(e => (e is Button || e.ClassListContains("pressable")) && Shown(e)).ToList()
+            var targets = stage.Query<VisualElement>().Where(e => (e is Button || e.ClassListContains("pressable")) && Dev.VisualTreeQuery.Visible(e)).ToList()
                 .Select(e => (e, r: D(e.worldBound))).Where(p => p.r.width >= 1 && p.r.height >= 1).ToList();
             // GG-T656: spacing is judged on what can be tapped, the part of a target inside its scroll viewport. A row the
             // list has scrolled away (the shop's next item, hidden under its own viewport edge) sat "5 px" from the Buy
@@ -168,7 +168,7 @@ namespace Convergence.App.Automation
             // Sibling overlap among in-flow children: flex layout never overlaps them unless something is wrong.
             foreach (var parent in stage.Query<VisualElement>().Where(Shown).ToList())
             {
-                var kids = parent.Children().Where(c => c.resolvedStyle.position == Position.Relative && Shown(c) && c.worldBound.width >= 1 && c.worldBound.height >= 1).ToList();
+                var kids = parent.Children().Where(c => c.resolvedStyle.position == Position.Relative && Dev.VisualTreeQuery.Visible(c) && c.worldBound.width >= 1 && c.worldBound.height >= 1).ToList();
                 if (kids.Count < 2) continue;
                 string hit = null;
                 for (int i = 0; i < kids.Count && hit == null; i++)
@@ -193,7 +193,7 @@ namespace Convergence.App.Automation
                 if (parent.layout.width < 1) continue;
                 // An EvenGrid short last row holds its cells' places with invisible "grid-filler"s: they count as cells here,
                 // so a left-aligned last row isn't read as a ragged right edge (GG-T658).
-                var kids = parent.Children().Where(c => c.resolvedStyle.position == Position.Relative && (Shown(c) || c.name == "grid-filler") && c.layout.width >= 1 && c.layout.height >= 1).ToList();
+                var kids = parent.Children().Where(c => c.resolvedStyle.position == Position.Relative && (Dev.VisualTreeQuery.Visible(c) || c.name == "grid-filler") && c.layout.width >= 1 && c.layout.height >= 1).ToList();
                 if (kids.Count < 3) continue;
                 float mw = Median(kids.Select(c => c.layout.width)), mh = Median(kids.Select(c => c.layout.height));
                 if (kids.Any(c => Mathf.Abs(c.layout.width - mw) > mw * 0.1f || Mathf.Abs(c.layout.height - mh) > mh * 0.1f)) continue;
@@ -245,14 +245,14 @@ namespace Convergence.App.Automation
                 Tally("POL-C9", issues.Count == 0, app.Router.Current?.Id ?? "screen", string.Join("; ", issues));
                 // POL-C6 reads the main panel's width (widest window or scroll view): edge-anchored badges would make
                 // the content span grow even when the panel itself is a fixed width.
-                float main = stage.Query<VisualElement>().ToList().Where(e => (e.ClassListContains("window") || e is ScrollView) && Shown(e))
+                float main = stage.Query<VisualElement>().ToList().Where(e => (e.ClassListContains("window") || e is ScrollView) && Dev.VisualTreeQuery.Visible(e))
                     .Select(e => e.worldBound.width * k).DefaultIfEmpty(0f).Max();
                 fill = new { minX = Mathf.Round(minX), maxX = Mathf.Round(maxX), band = Mathf.Round(band), main = Mathf.Round(main) };
             }
 
             // GG-T2414: the panes (windows and scroll views) tools/uiaudit.py judges for dead space and overlap: each one's
             // design rect and, for a scroll view, how tall its content runs (a list longer than its viewport is full).
-            var panes = stage.Query<VisualElement>().ToList().Where(e => (e.ClassListContains("window") || e is ScrollView) && Shown(e))
+            var panes = stage.Query<VisualElement>().ToList().Where(e => (e.ClassListContains("window") || e is ScrollView) && Dev.VisualTreeQuery.Visible(e))
                 .Select(e =>
                 {
                     var r = D(e.worldBound);
@@ -269,7 +269,7 @@ namespace Convergence.App.Automation
             foreach (var e in stage.Query<VisualElement>().ToList())
             {
                 string src = PictureOf(e);
-                if (src == null || !Shown(e) || InBackdrop(e)) continue;
+                if (src == null || !Dev.VisualTreeQuery.Visible(e) || InBackdrop(e)) continue;
                 var r = D(e.worldBound);
                 if (r.width < 8 || r.height < 8 || r.width > MaxIcon || r.height > MaxIcon) continue;
                 var vis = TappableBound(e);
@@ -291,7 +291,7 @@ namespace Convergence.App.Automation
                 {
                     label = LabelOf(e), x = Mathf.Round(r.x), y = Mathf.Round(r.y), w = Mathf.Round(r.width), h = Mathf.Round(r.height),
                     cls = Classes(e), button = e is Button,
-                    icon = e.Query<VisualElement>().ToList().Where(c => c != e && Shown(c) && c.worldBound.width * k <= MaxIcon && c.worldBound.height * k <= MaxIcon)
+                    icon = e.Query<VisualElement>().ToList().Where(c => c != e && Dev.VisualTreeQuery.Visible(c) && c.worldBound.width * k <= MaxIcon && c.worldBound.height * k <= MaxIcon)
                         .Select(PictureOf).FirstOrDefault(s => s != null),
                     own = PictureOf(e),
                 });
@@ -351,16 +351,6 @@ namespace Convergence.App.Automation
             var s = e.resolvedStyle;
             float sx = r.width / e.layout.width, sy = r.height / e.layout.height;
             return Rect.MinMaxRect(r.xMin + s.paddingLeft * sx, r.yMin + s.paddingTop * sy, r.xMax - s.paddingRight * sx, r.yMax - s.paddingBottom * sy);
-        }
-
-        private static bool Shown(VisualElement e)
-        {
-            for (var p = e; p != null; p = p.parent)
-            {
-                var s = p.resolvedStyle;
-                if (s.display == DisplayStyle.None || s.visibility == Visibility.Hidden || s.opacity <= 0.01f) return false;
-            }
-            return true;
         }
 
         private static float Opacity(VisualElement e)
@@ -435,7 +425,7 @@ namespace Convergence.App.Automation
         {
             if (e == null) return null;
             if (e is TextElement own && !string.IsNullOrWhiteSpace(own.text)) return Whole(own.text);
-            var label = e.Query<TextElement>().ToList().FirstOrDefault(x => !string.IsNullOrWhiteSpace(x.text) && Shown(x));
+            var label = e.Query<TextElement>().ToList().FirstOrDefault(x => !string.IsNullOrWhiteSpace(x.text) && Dev.VisualTreeQuery.Visible(x));
             return label != null ? Whole(label.text) : null;
         }
 
