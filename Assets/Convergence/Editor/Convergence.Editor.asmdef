@@ -1,7 +1,7 @@
 {
   "name": "Convergence.Editor",
   "rootNamespace": "Convergence.EditorTools",
-  "references": ["Convergence.Core", "Convergence.Meta", "Convergence.App"],
+  "references": ["Convergence.Core", "Convergence.Meta", "Convergence.App", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime"],
   "includePlatforms": ["Editor"],
   "excludePlatforms": [],
   "allowUnsafeCode": false,

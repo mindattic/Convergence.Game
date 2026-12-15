@@ -5,6 +5,8 @@ using UnityEditor;
 using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 namespace Convergence.EditorTools
 {
@@ -33,7 +35,46 @@ namespace Convergence.EditorTools
             PlayerSettings.SplashScreen.show = false;
             PlayerSettings.bundleVersion = Version();
             ApplyAppIcons();
+            EnsureRenderPipeline();
             AssetDatabase.SaveAssets();
+        }
+
+        public const string RenderPipelineFolder = "Assets/Convergence/Rendering/";
+
+        /// <summary>
+        /// GG-T3048: Unity 7 removed the Built-In Render Pipeline, so with no pipeline asset every camera renders nothing.
+        /// The game renders on the Universal Render Pipeline: one forward renderer and its pipeline asset, made here by
+        /// code (no editor work) and set as the default for Graphics and every Quality level. HDR stays on for the
+        /// Somnolith and Moon rigs' bloom; no shadows, as the rigs' lights cast none.
+        /// </summary>
+        public static void EnsureRenderPipeline()
+        {
+            const string rendererPath = RenderPipelineFolder + "ConvergenceRenderer.asset";
+            const string pipelinePath = RenderPipelineFolder + "ConvergenceURP.asset";
+            var pipeline = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(pipelinePath);
+            if (pipeline == null)
+            {
+                Directory.CreateDirectory(RenderPipelineFolder);
+                var renderer = ScriptableObject.CreateInstance<UniversalRendererData>();
+                renderer.renderingMode = RenderingMode.Forward; // the satellite shader lights through the forward light loop
+                AssetDatabase.CreateAsset(renderer, rendererPath);
+                pipeline = UniversalRenderPipelineAsset.Create(renderer);
+                pipeline.supportsHDR = true;
+                pipeline.msaaSampleCount = 1;
+                pipeline.shadowDistance = 0f;
+                pipeline.supportsCameraDepthTexture = false;
+                pipeline.supportsCameraOpaqueTexture = false;
+                AssetDatabase.CreateAsset(pipeline, pipelinePath);
+                Debug.Log("[Build] created the Universal render pipeline (" + pipelinePath + ")");
+            }
+            if (GraphicsSettings.defaultRenderPipeline != pipeline) GraphicsSettings.defaultRenderPipeline = pipeline;
+            int current = QualitySettings.GetQualityLevel();
+            for (int i = 0; i < QualitySettings.names.Length; i++)
+            {
+                QualitySettings.SetQualityLevel(i, false);
+                if (QualitySettings.renderPipeline != pipeline) QualitySettings.renderPipeline = pipeline;
+            }
+            QualitySettings.SetQualityLevel(current, false);
         }
 
         public const string AppIconFolder = "Assets/Convergence/AppIcon/";
