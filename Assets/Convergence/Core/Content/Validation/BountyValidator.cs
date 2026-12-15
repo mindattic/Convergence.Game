@@ -9,12 +9,11 @@ namespace Convergence.Core.Content
     {
         internal static void Validate(ContentDb db, List<string> p)
         {
-            void NeedClass(string id, string where) { if (id != null && !db.Classes.ContainsKey(id)) p.Add($"{where}: unknown class '{id}'"); }
-            void NeedItem(string id, string where) { if (id != null && !db.Items.ContainsKey(id)) p.Add($"{where}: unknown item '{id}'"); }
+            var need = new ValidationRefs(db, p);
             foreach (var b in db.Bounties.Values)
             {
                 // GG-T431: a marked target is a real enemy class on a real campaign stage, in a wave that exists.
-                NeedClass(b.TargetClass, $"bounty {b.Id}"); NeedItem(b.RewardItem, $"bounty {b.Id}");
+                need.Class(b.TargetClass, $"bounty {b.Id}"); need.Item(b.RewardItem, $"bounty {b.Id}");
                 if (string.IsNullOrWhiteSpace(b.Name)) p.Add($"bounty {b.Id}: needs a title (Name)");
                 if (db.Classes.TryGetValue(b.TargetClass ?? "", out var bc))
                 {

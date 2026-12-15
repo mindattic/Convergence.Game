@@ -9,10 +9,7 @@ namespace Convergence.Core.Content
     {
         internal static void Validate(ContentDb db, Func<string, bool> portraitExists, List<string> p)
         {
-            void NeedClass(string id, string where) { if (id != null && !db.Classes.ContainsKey(id)) p.Add($"{where}: unknown class '{id}'"); }
-            void NeedItem(string id, string where) { if (id != null && !db.Items.ContainsKey(id)) p.Add($"{where}: unknown item '{id}'"); }
-            void NeedAbility(string id, string where) { if (id != null && !db.Abilities.ContainsKey(id)) p.Add($"{where}: unknown ability '{id}'"); }
-            void NeedBuff(string id, string where) { if (id != null && !db.Buffs.ContainsKey(id)) p.Add($"{where}: unknown buff '{id}'"); }
+            var need = new ValidationRefs(db, p);
             foreach (var c in db.Classes.Values)
             {
                 if (c.DropTable != null && !db.DropTables.ContainsKey(c.DropTable)) p.Add($"class {c.Id}: unknown drop table '{c.DropTable}'");
@@ -44,23 +41,23 @@ namespace Convergence.Core.Content
                 if (mth != null && (!(mth.Zoom >= Thumbnail.MinZoom && mth.Zoom <= Thumbnail.MaxZoom) || !(mth.X >= Thumbnail.MinOffset && mth.X <= Thumbnail.MaxOffset)
                                     || !(mth.Y >= Thumbnail.MinOffset && mth.Y <= Thumbnail.MaxOffset)))
                     p.Add($"class {c.Id}: MaleThumbnail out of range (Zoom {Thumbnail.MinZoom}..{Thumbnail.MaxZoom}, X/Y {Thumbnail.MinOffset}..{Thumbnail.MaxOffset})");
-                foreach (var a in c.Abilities) NeedAbility(a, $"class {c.Id} abilities");
+                foreach (var a in c.Abilities) need.Ability(a, $"class {c.Id} abilities");
                 foreach (var s in c.DefaultLoadout)
                 {
                     if (s == null) { p.Add($"class {c.Id} loadout: null entry"); continue; }
-                    if (s.StartsWith("item:")) NeedItem(s.Substring(5), $"class {c.Id} loadout");
-                    else NeedAbility(s, $"class {c.Id} loadout");
+                    if (s.StartsWith("item:")) need.Item(s.Substring(5), $"class {c.Id} loadout");
+                    else need.Ability(s, $"class {c.Id} loadout");
                 }
-                NeedAbility(c.ChargeAbility, $"class {c.Id} charge");
+                need.Ability(c.ChargeAbility, $"class {c.Id} charge");
                 if (c.Trap != null && !db.Traps.ContainsKey(c.Trap)) p.Add($"class {c.Id}: unknown trap '{c.Trap}'");
                 if (c.Trail != null && !db.Traps.ContainsKey(c.Trail)) p.Add($"class {c.Id}: unknown trail '{c.Trail}'");
-                NeedBuff(c.OnHitBuff, $"class {c.Id} on-hit buff");
+                need.Buff(c.OnHitBuff, $"class {c.Id} on-hit buff");
                 if (c.OnHitTurns < 0 || (c.OnHitTurns > 0 && string.IsNullOrEmpty(c.OnHitBuff))) p.Add($"class {c.Id}: OnHitTurns {c.OnHitTurns} needs an OnHitBuff and can't be negative (GG-T904)");
-                NeedClass(c.Remains, $"class {c.Id} remains");
-                NeedClass(c.LaysEgg, $"class {c.Id} egg");
+                need.Class(c.Remains, $"class {c.Id} remains");
+                need.Class(c.LaysEgg, $"class {c.Id} egg");
                 if (c.TameBond < 0) p.Add($"class {c.Id}: TameBond can't be negative (GG-T303)");
                 if (c.PlateUnyielding && c.ArmorPlate <= 0) p.Add($"class {c.Id}: PlateUnyielding needs an ArmorPlate (GG-T2069)");
-                foreach (var ph in c.BossPhases) NeedAbility(ph.OnEnterAbility, $"class {c.Id} boss phase");
+                foreach (var ph in c.BossPhases) need.Ability(ph.OnEnterAbility, $"class {c.Id} boss phase");
             }
         }
 

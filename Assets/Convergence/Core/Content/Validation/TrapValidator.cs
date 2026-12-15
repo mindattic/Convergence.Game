@@ -9,8 +9,8 @@ namespace Convergence.Core.Content
     {
         internal static void Validate(ContentDb db, List<string> p)
         {
-            void NeedBuff(string id, string where) { if (id != null && !db.Buffs.ContainsKey(id)) p.Add($"{where}: unknown buff '{id}'"); }
-            foreach (var t in db.Traps.Values) NeedBuff(t.ApplyBuff, $"trap {t.Id}");
+            var need = new ValidationRefs(db, p);
+            foreach (var t in db.Traps.Values) need.Buff(t.ApplyBuff, $"trap {t.Id}");
         }
     }
 }

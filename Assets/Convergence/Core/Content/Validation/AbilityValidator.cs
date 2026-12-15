@@ -9,16 +9,16 @@ namespace Convergence.Core.Content
     {
         internal static void Validate(ContentDb db, List<string> p)
         {
-            void NeedBuff(string id, string where) { if (id != null && !db.Buffs.ContainsKey(id)) p.Add($"{where}: unknown buff '{id}'"); }
+            var need = new ValidationRefs(db, p);
             foreach (var a in db.Abilities.Values)
             {
-                NeedBuff(a.ApplyBuff, $"ability {a.Id}"); NeedBuff(a.RemovesBuff, $"ability {a.Id} removes");
+                need.Buff(a.ApplyBuff, $"ability {a.Id}"); need.Buff(a.RemovesBuff, $"ability {a.Id} removes");
                 if (!(a.Pushback >= 0f) || a.Pushback > Battle.BattleConfig.PushbackMaxSeconds)
                     p.Add($"ability {a.Id}: Pushback {a.Pushback}s outside 0..{Battle.BattleConfig.PushbackMaxSeconds}s (GG-T286)");
                 if (a.BonusVsBuffs == null) p.Add($"ability {a.Id}: BonusVsBuffs can't be null (GG-T1220)");
                 else
                 {
-                    foreach (var b in a.BonusVsBuffs) NeedBuff(b ?? "(null)", $"ability {a.Id} BonusVsBuffs");
+                    foreach (var b in a.BonusVsBuffs) need.Buff(b ?? "(null)", $"ability {a.Id} BonusVsBuffs");
                     if (!(a.BonusVsBuffsMultiplier > 0f)) p.Add($"ability {a.Id}: BonusVsBuffsMultiplier {a.BonusVsBuffsMultiplier} must be above 0 (GG-T1220)");
                     if (!(a.BonusVsBuffsPushback >= 0f) || a.Pushback + a.BonusVsBuffsPushback > Battle.BattleConfig.PushbackMaxSeconds)
                         p.Add($"ability {a.Id}: Pushback + BonusVsBuffsPushback {a.Pushback + a.BonusVsBuffsPushback}s outside 0..{Battle.BattleConfig.PushbackMaxSeconds}s (GG-T1220)");
@@ -130,7 +130,7 @@ namespace Convergence.Core.Content
                         var v = kv.Value;
                         if (v == null) { p.Add($"{wv}: empty row"); continue; }
                         if (v.BaseDamage != null && (!active || v.BaseDamage.Value <= 0)) p.Add($"{wv}: BaseDamage is a positive hit on a Skill or Spell");
-                        if (!string.IsNullOrEmpty(v.Buff)) NeedBuff(v.Buff, wv);
+                        if (!string.IsNullOrEmpty(v.Buff)) need.Buff(v.Buff, wv);
                         if (v.Chance != null && !(v.Chance.Value > 0f && v.Chance.Value <= 1f)) p.Add($"{wv}: Chance {v.Chance} outside (0, 1]");
                         if (v.Description != null && db.GlossaryIndex.Count > 0)
                             foreach (var t in Glossary.Terms(v.Description))

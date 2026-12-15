@@ -9,12 +9,12 @@ namespace Convergence.Core.Content
     {
         internal static void Validate(ContentDb db, List<string> p)
         {
-            void NeedClass(string id, string where) { if (id != null && !db.Classes.ContainsKey(id)) p.Add($"{where}: unknown class '{id}'"); }
+            var need = new ValidationRefs(db, p);
             foreach (var s in db.Stages.Values)
                 foreach (var sc in s.Scenes ?? new List<TutorialSceneDef>())
                 {
                     if (string.IsNullOrEmpty(sc.Id)) p.Add($"stage {s.Id}: a tutorial scene needs an Id");
-                    NeedClass(sc.Class, $"stage {s.Id} scene {sc.Id}");
+                    need.Class(sc.Class, $"stage {s.Id} scene {sc.Id}");
                     if (sc.Pickup != null && !db.Pickups.ContainsKey(sc.Pickup)) p.Add($"stage {s.Id} scene {sc.Id}: unknown pickup '{sc.Pickup}'");
                 }
             foreach (var s in db.Stages.Values)
@@ -30,10 +30,10 @@ namespace Convergence.Core.Content
                 {
                     var w = s.Waves[i];
                     if (w.Enemies.Count == 0) p.Add($"stage {s.Id} wave {i + 1}: has no foes (GG-T2580)");
-                    foreach (var e in w.Enemies) NeedClass(e.Class, $"stage {s.Id}");
-                    foreach (var g in w.Guests) NeedClass(g.Class, $"stage {s.Id} guest");
+                    foreach (var e in w.Enemies) need.Class(e.Class, $"stage {s.Id}");
+                    foreach (var g in w.Guests) need.Class(g.Class, $"stage {s.Id} guest");
                     foreach (var r in w.Recruitables) RecruitableDef.Validate(db, r, $"stage {s.Id} recruitable", p);
-                    NeedClass(w.SurpriseSpeaker, $"stage {s.Id} surprise speaker");
+                    need.Class(w.SurpriseSpeaker, $"stage {s.Id} surprise speaker");
                     RuleBreaks.Validate(db, s, w, p);
                 }
             // ContentDb.ThemeOf resolves a stage id to the *first* theme that lists it — a stage accidentally

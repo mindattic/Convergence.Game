@@ -9,10 +9,10 @@ namespace Convergence.Core.Content
     {
         internal static void Validate(ContentDb db, List<string> p)
         {
-            void NeedBuff(string id, string where) { if (id != null && !db.Buffs.ContainsKey(id)) p.Add($"{where}: unknown buff '{id}'"); }
+            var need = new ValidationRefs(db, p);
             foreach (var pk in db.Pickups.Values)
             {
-                NeedBuff(pk.ApplyBuff, $"pickup {pk.Id}");
+                need.Buff(pk.ApplyBuff, $"pickup {pk.Id}");
                 if (pk.Weight <= 0) p.Add($"pickup {pk.Id}: weight must be positive");
             }
         }

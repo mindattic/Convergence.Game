@@ -10,16 +10,14 @@ namespace Convergence.Core.Content
     {
         internal static void Validate(ContentDb db, List<string> p)
         {
-            void NeedItem(string id, string where) { if (id != null && !db.Items.ContainsKey(id)) p.Add($"{where}: unknown item '{id}'"); }
-            void NeedAbility(string id, string where) { if (id != null && !db.Abilities.ContainsKey(id)) p.Add($"{where}: unknown ability '{id}'"); }
-            void NeedBuff(string id, string where) { if (id != null && !db.Buffs.ContainsKey(id)) p.Add($"{where}: unknown buff '{id}'"); }
+            var need = new ValidationRefs(db, p);
             foreach (var i in db.Items.Values)
             {
-                NeedAbility(i.OnUseAbility, $"item {i.Id}");
+                need.Ability(i.OnUseAbility, $"item {i.Id}");
                 if (!(i.EvasionBonus >= 0f && i.EvasionBonus <= 20f))
                     p.Add($"item {i.Id}: EvasionBonus {i.EvasionBonus} outside 0..20 (GG-T297)");
-                NeedBuff(i.CuresBuff, $"item {i.Id} cures");
-                NeedBuff(i.PincerApplyBuff, $"item {i.Id} pincer buff");
+                need.Buff(i.CuresBuff, $"item {i.Id} cures");
+                need.Buff(i.PincerApplyBuff, $"item {i.Id} pincer buff");
                 if (i.Type == ItemType.RecipeScroll)
                 {
                     if (i.TeachesRecipe == null) p.Add($"item {i.Id}: RecipeScroll needs TeachesRecipe");
@@ -28,11 +26,11 @@ namespace Convergence.Core.Content
             }
             foreach (var r in db.Recipes.Values)
             {
-                NeedItem(r.Result, $"recipe {r.Id}");
-                NeedItem(r.BaseItem, $"recipe {r.Id} base");
-                foreach (var ic in r.Inputs) NeedItem(ic.Item, $"recipe {r.Id}");
-                NeedItem(r.PotencyResult, $"recipe {r.Id} potency");
-                foreach (var ic in r.PotencyInputs) NeedItem(ic.Item, $"recipe {r.Id} potency");
+                need.Item(r.Result, $"recipe {r.Id}");
+                need.Item(r.BaseItem, $"recipe {r.Id} base");
+                foreach (var ic in r.Inputs) need.Item(ic.Item, $"recipe {r.Id}");
+                need.Item(r.PotencyResult, $"recipe {r.Id} potency");
+                foreach (var ic in r.PotencyInputs) need.Item(ic.Item, $"recipe {r.Id} potency");
                 // GG-T177 (§25.0.6): a starter recipe is the guided first forge — always affordable, so no gold.
                 if (r.Starter && (r.Station != CraftStation.Forge || r.BaseItem != null || r.Tier > 1 || r.Gold != 0 || r.ResultCount != 1
                                   || (db.Items.TryGetValue(r.Result ?? "", out var made) && made.Slot != EquipmentSlot.Weapon)))
@@ -65,7 +63,7 @@ namespace Convergence.Core.Content
                 if (d.CoinsMin < 0 || d.CoinsMin > d.CoinsMax) p.Add($"droptable {d.Id}: CoinsMin {d.CoinsMin}..CoinsMax {d.CoinsMax} is not a range from 0");
                 foreach (var e in d.Entries)
                 {
-                    NeedItem(e.Item, $"droptable {d.Id}");
+                    need.Item(e.Item, $"droptable {d.Id}");
                     if (!(e.Chance >= 0f && e.Chance <= 1f)) p.Add($"droptable {d.Id} '{e.Item}': Chance {e.Chance} outside 0..1");
                     if (e.Min < 1 || e.Min > e.Max) p.Add($"droptable {d.Id} '{e.Item}': Min {e.Min}..Max {e.Max} is not a range from 1");
                 }
