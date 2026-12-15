@@ -247,7 +247,7 @@ namespace Convergence.Core.Battle
             NearestSpot(near, c => S.Walkable(c) && S.UnitAt(c) == null && !PickupBlocksMovable(c) && (S.MovableAt(c) == null || S.MovableAt(c) == m));
 
         /// <summary>The open tile nearest <paramref name="near"/> (ties: first in row-major order), or null.</summary>
-        private static Coord? NearestSpot(Coord near, Func<Coord, bool> open)
+        internal static Coord? NearestSpot(Coord near, Func<Coord, bool> open)
         {
             Coord? best = null; int bestD = int.MaxValue;
             for (int y = 0; y < BattleConfig.Rows; y++)

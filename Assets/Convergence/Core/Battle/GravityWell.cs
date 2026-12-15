@@ -32,15 +32,6 @@ namespace Convergence.Core.Battle
 
         public static bool Is(AbilityDef a) => Pull(a) != null;
 
-        /// <summary>One step toward <paramref name="point"/> along the longer axis (x on a tie), as the runner steps a rule
-        /// move; null when already there.</summary>
-        public static Coord? StepToward(Coord from, Coord point)
-        {
-            if (point == from) return null;
-            int dx = point.X - from.X, dy = point.Y - from.Y;
-            return Math.Abs(dx) >= Math.Abs(dy) ? new Coord(Math.Sign(dx), 0) : new Coord(0, Math.Sign(dy));
-        }
-
         /// <summary>The units a pull toward <paramref name="centre"/> takes, in the order it moves them: nearest the centre
         /// first, then by id.</summary>
         public static List<Unit> Caught(BattleState s, AbilityDef a, RuleEffectDef e, Coord centre)
@@ -73,7 +64,7 @@ namespace Convergence.Core.Battle
                 var from = u.Pos;
                 for (int step = 0; step < e.Amount; step++)
                 {
-                    var dir = StepToward(u.Pos, centre);
+                    var dir = u.Pos.StepToward(centre);
                     if (dir == null) break;
                     var next = u.Pos + dir.Value;
                     if (!s.FreeToEnter(next)) break;

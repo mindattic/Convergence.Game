@@ -65,7 +65,7 @@ namespace Convergence.Core.Battle
                 {
                     Coord? best = null;
                     int bestD = enemy.Pos.Manhattan(at);
-                    foreach (var d in new[] { new Coord(1, 0), new Coord(-1, 0), new Coord(0, 1), new Coord(0, -1) })
+                    foreach (var d in Coord.Orthogonals)
                     {
                         var c = enemy.Pos + d;
                         if (c == at || !S.FreeToEnter(c)) continue;

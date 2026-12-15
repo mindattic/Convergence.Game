@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Convergence.Core.Content;
 
@@ -317,6 +318,14 @@ namespace Convergence.Core.Battle
                     int d = a.Manhattan(b);
                     if (d < best) best = d;
                 }
+            return best;
+        }
+
+        /// <summary>Footprint Manhattan distance to <paramref name="c"/> (0 when it stands on it).</summary>
+        public int DistanceTo(Coord c)
+        {
+            int best = int.MaxValue;
+            foreach (var t in Tiles()) best = Math.Min(best, t.Manhattan(c));
             return best;
         }
 

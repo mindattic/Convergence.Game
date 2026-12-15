@@ -37,28 +37,11 @@ namespace Convergence.Core.Battle
             foreach (var u in s.Units)
             {
                 if (u.Team == caster.Team || !IsMagnetic(u)) continue;
-                if (Distance(u, anchor) > Math.Max(0, a.Radius)) continue;
+                if (u.DistanceTo(anchor) > Math.Max(0, a.Radius)) continue;
                 list.Add(u);
             }
-            list.Sort((x, y) => { int d = Distance(x, anchor).CompareTo(Distance(y, anchor)); return d != 0 ? d : x.Id.CompareTo(y.Id); });
+            list.Sort((x, y) => { int d = x.DistanceTo(anchor).CompareTo(y.DistanceTo(anchor)); return d != 0 ? d : x.Id.CompareTo(y.Id); });
             return list;
-        }
-
-        /// <summary>Footprint Manhattan distance from <paramref name="u"/> to <paramref name="c"/> (0 when it stands on it).</summary>
-        public static int Distance(Unit u, Coord c)
-        {
-            int best = int.MaxValue;
-            foreach (var t in u.Tiles()) best = Math.Min(best, t.Manhattan(c));
-            return best;
-        }
-
-        /// <summary>One step from <paramref name="from"/> toward <paramref name="to"/>, the longer axis first (x on a tie);
-        /// null when already there.</summary>
-        public static Coord? StepToward(Coord from, Coord to)
-        {
-            if (from == to) return null;
-            int dx = to.X - from.X, dy = to.Y - from.Y;
-            return Math.Abs(dx) >= Math.Abs(dy) ? new Coord(Math.Sign(dx), 0) : new Coord(0, Math.Sign(dy));
         }
 
         /// <summary>The side <paramref name="u"/>'s plate swings to so it faces <paramref name="anchor"/> (its dominant axis,
@@ -85,7 +68,7 @@ namespace Convergence.Core.Battle
                 if (!Holds(u))
                     for (int i = 0; i < a.Magnetizes; i++)
                     {
-                        var dir = StepToward(u.Pos, anchor);
+                        var dir = u.Pos.StepToward(anchor);
                         if (dir == null) break;
                         var next = u.Pos + dir.Value;
                         if (!s.FreeToEnter(next)) break;

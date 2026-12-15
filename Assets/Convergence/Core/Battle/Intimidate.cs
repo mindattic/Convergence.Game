@@ -52,7 +52,7 @@ namespace Convergence.Core.Battle
             var at = foe.Pos;
             for (int i = 0; i < Math.Max(0, foe.Def.MoveRange); i++)
             {
-                int dist = Gap(at, src);
+                int dist = src.DistanceTo(at);
                 int dx = at.X - src.Pos.X, dy = at.Y - src.Pos.Y;
                 var xStep = new Coord(dx >= 0 ? 1 : -1, 0);
                 var yStep = new Coord(0, dy >= 0 ? 1 : -1);
@@ -69,19 +69,12 @@ namespace Convergence.Core.Battle
             return path;
         }
 
-        private static int Gap(Coord c, Unit src)
-        {
-            int d = int.MaxValue;
-            foreach (var t in src.Tiles()) d = Math.Min(d, c.Manhattan(t));
-            return d;
-        }
-
         private static bool CanStep(BattleState s, Unit foe, Unit src, Coord to, int dist)
         {
             if (!BattleState.InBounds(to) || !s.Walkable(to)) return false;
             var occ = s.UnitAt(to);
             if (occ != null && occ != foe) return false;
-            return Gap(to, src) > dist;
+            return src.DistanceTo(to) > dist;
         }
 
         /// <summary>The foes a roar from <paramref name="caster"/> would frighten, in the order the bot plays their flight

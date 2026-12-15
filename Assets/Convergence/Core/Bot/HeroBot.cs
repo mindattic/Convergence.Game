@@ -533,7 +533,7 @@ namespace Convergence.Core.Bot
                 foreach (var e in s.LivingList(Team.Enemy))
                 {
                     if (!pv.Positions.TryGetValue(e.Id, out var ep)) continue;
-                    int d = Math.Abs(ep.X - at.X) + Math.Abs(ep.Y - at.Y);
+                    int d = ep.Manhattan(at);
                     if (d == 1 && hero.HpFraction < 0.35f) score -= (decoy ??= Triggers.SubstituteReady(s, hero)) == true ? 1f : 3f;
                     score += (lone ? 0.15f : 0.05f) * (8 - Math.Min(8, d)); // a lone hero closes in to bring its bar to bear
                 }
@@ -547,7 +547,7 @@ namespace Convergence.Core.Bot
                     {
                         int nearest = 99;
                         foreach (var e in s.LivingList(Team.Enemy))
-                            if (!e.IsCorpse && pv.Positions.TryGetValue(e.Id, out var ep)) nearest = Math.Min(nearest, Math.Abs(ep.X - at.X) + Math.Abs(ep.Y - at.Y));
+                            if (!e.IsCorpse && pv.Positions.TryGetValue(e.Id, out var ep)) nearest = Math.Min(nearest, ep.Manhattan(at));
                         score += 0.4f * (8 - Math.Min(8, nearest));
                     }
                 }
@@ -672,7 +672,7 @@ namespace Convergence.Core.Bot
                 foreach (var v in s.LivingList(other))
                 {
                     if (v.IsCorpse || !pv.Positions.TryGetValue(v.Id, out var vp)) continue;
-                    if (Math.Abs(vp.X - to.X) + Math.Abs(vp.Y - to.Y) == 1) { score += onlySetups ? 5f : 3f; break; }
+                    if (vp.Manhattan(to) == 1) { score += onlySetups ? 5f : 3f; break; }
                 }
             }
             return score;
@@ -998,10 +998,7 @@ namespace Convergence.Core.Bot
             {
                 int toAnchor = e.Pos.Manhattan(anchor);
                 if (toAnchor == 0 || toAnchor > 4) continue;
-                int best = int.MaxValue;
-                Coord goal = default;
-                foreach (var h in heroes) { int d = e.Pos.Manhattan(h.Pos); if (d < best) { best = d; goal = h.Pos; } }
-                if (best == int.MaxValue || toAnchor + anchor.Manhattan(goal) != best) continue; // not on its way
+                if (!OnWayToNearestHero(e, anchor, heroes)) continue;
                 value += value == 0f ? 6f : 2f;
                 value += 4 - toAnchor; // sooner is likelier
             }
@@ -1154,10 +1151,7 @@ namespace Convergence.Core.Bot
                     if (e.Occupies(c)) continue;
                     int toTile = e.Pos.Manhattan(c);
                     if (toTile > Math.Max(0, e.Def.MoveRange) + 1) continue;
-                    int best = int.MaxValue;
-                    Coord goal = default;
-                    foreach (var h in heroes) { int dh = e.Pos.Manhattan(h.Pos); if (dh < best) { best = dh; goal = h.Pos; } }
-                    if (toTile + c.Manhattan(goal) == best) gain += 3f; // on its way in
+                    if (OnWayToNearestHero(e, c, heroes)) gain += 3f;
                 }
             }
             return gain > 0f ? gain - cost : 0f;
@@ -1202,16 +1196,23 @@ namespace Convergence.Core.Bot
                     if (counted.Contains(e.Id) || e.IsMultiTile || e.IsCorpse || e.IsRemains || e.IsEgg) continue;
                     int toTile = e.Pos.Manhattan(c);
                     if (toTile == 0 || toTile > 4) continue;
-                    int best = int.MaxValue;
-                    Coord goal = default;
-                    foreach (var h in heroes) { int d = e.Pos.Manhattan(h.Pos); if (d < best) { best = d; goal = h.Pos; } }
-                    if (best == int.MaxValue || toTile + c.Manhattan(goal) != best) continue; // not on its way in
+                    if (!OnWayToNearestHero(e, c, heroes)) continue;
                     counted.Add(e.Id);
                     value += ++onTheWay == 1 ? 3f : 1f;
                     if (e.IsHeavy) value += 4f;
                 }
             }
             return value <= 0f ? 0f : value - costs;
+        }
+
+        /// <summary>True when <paramref name="c"/> lies on one of <paramref name="e"/>'s shortest walks to its nearest hero
+        /// (the first in <paramref name="heroes"/> on a tie); false when there is no hero.</summary>
+        private static bool OnWayToNearestHero(Unit e, Coord c, List<Unit> heroes)
+        {
+            int best = int.MaxValue;
+            Coord goal = default;
+            foreach (var h in heroes) { int d = e.Pos.Manhattan(h.Pos); if (d < best) { best = d; goal = h.Pos; } }
+            return best != int.MaxValue && e.Pos.Manhattan(c) + c.Manhattan(goal) == best;
         }
 
         // ── GG-T292: reading the bar (the smart bot) ────────────────────────────────────────────────────────────
@@ -1529,7 +1530,7 @@ namespace Convergence.Core.Bot
                     if (h.ActedThisRound && TurnRules.HeroesLeftToAct(s).Count > 1) continue;
                     // GG-T308: an ally still to act this window can close it before the foes move. §2.13.1 (GG-T785): under
                     // AnyHeroEveryTurn no ally acts again before the foes, so the set-up spans turns and earns only its base.
-                    if (Math.Abs(hp.X - far.X) + Math.Abs(hp.Y - far.Y) <= reach) { best = Math.Max(best, (e.HpFraction < 0.4f ? 4f : 3f) + (TurnRules.ActsLaterThisTurn(s, h) ? 2f : 0f)); break; }
+                    if (hp.Manhattan(far) <= reach) { best = Math.Max(best, (e.HpFraction < 0.4f ? 4f : 3f) + (TurnRules.ActsLaterThisTurn(s, h) ? 2f : 0f)); break; }
                 }
             }
             return best;

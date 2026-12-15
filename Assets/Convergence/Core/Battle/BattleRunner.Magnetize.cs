@@ -32,7 +32,7 @@ namespace Convergence.Core.Battle
                 else if (!t.WontBudge)
                     for (int i = 0; i < a.Magnetizes && t.Alive && !S.IsOver; i++)
                     {
-                        var dir = Magnetize.StepToward(t.Pos, anchor);
+                        var dir = t.Pos.StepToward(anchor);
                         if (dir == null) break;
                         var next = t.Pos + dir.Value;
                         if (TryShoveIntoPit(t, next, caster)) break; // GG-T368: dragged into an open hole

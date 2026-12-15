@@ -66,7 +66,7 @@ namespace Convergence.Core.Battle
             foe.Buffs.Add(lift);
             try
             {
-                foreach (var dir in Dirs)
+                foreach (var dir in Coord.Orthogonals)
                 {
                     var next = origin + dir;
                     if (!s.WalkableFor(next, foe) || s.UnitAt(next) != null || s.MovableAt(next) != null) continue;
@@ -134,7 +134,5 @@ namespace Convergence.Core.Battle
             if (target == null || caster == null) return 0f;
             return target.Team == caster.Team ? AllyValue(s, target) : FoeValue(s, target);
         }
-
-        private static readonly Coord[] Dirs = { new Coord(1, 0), new Coord(-1, 0), new Coord(0, 1), new Coord(0, -1) };
     }
 }

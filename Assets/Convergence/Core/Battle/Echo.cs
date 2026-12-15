@@ -50,16 +50,7 @@ namespace Convergence.Core.Battle
             if (a.Filter == TargetFilter.EnemyOnly && source.Team != caster.Team && Valid(s, a, caster, source.Pos)) return new Plan(a, source.Pos);
             if (Valid(s, a, caster, source.LastAnchor)) return new Plan(a, source.LastAnchor);
             var near = last != null && last.Alive ? last.Pos : source.LastAnchor;
-            Coord? best = null;
-            int bestD = int.MaxValue;
-            for (int y = 0; y < BattleConfig.Rows; y++)
-                for (int x = 0; x < BattleConfig.Cols; x++)
-                {
-                    var c = new Coord(x, y);
-                    if (!Valid(s, a, caster, c)) continue;
-                    int d = Math.Abs(c.X - near.X) + Math.Abs(c.Y - near.Y);
-                    if (d < bestD) { best = c; bestD = d; }
-                }
+            var best = BattleRunner.NearestSpot(near, c => Valid(s, a, caster, c));
             return best == null ? (Plan?)null : new Plan(a, best.Value);
         }
 

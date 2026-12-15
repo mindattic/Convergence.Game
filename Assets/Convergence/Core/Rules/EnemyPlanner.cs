@@ -402,7 +402,7 @@ namespace Convergence.Core.Rules
                     bool rushesAStriker = false;
                     foreach (var al in allies)
                     {
-                        if (al == enemy || al.IsRemains || Math.Max(Math.Abs(al.Pos.X - enemy.Pos.X), Math.Abs(al.Pos.Y - enemy.Pos.Y)) > ability.Radius) continue;
+                        if (al == enemy || al.IsRemains || al.Pos.Chebyshev(enemy.Pos) > ability.Radius) continue;
                         foreach (var h in heroes) if (al.IsAdjacentTo(h) || (al.IsRanged && al.DistanceTo(h) <= al.Def.AttackRange)) rushesAStriker = true;
                     }
                     if (!rushesAStriker) return null;

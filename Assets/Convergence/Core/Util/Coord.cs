@@ -15,6 +15,8 @@ namespace Convergence.Core
         public static readonly Coord Left = new Coord(-1, 0);
         public static readonly Coord Right = new Coord(1, 0);
         public static readonly Coord[] Cardinals = { Up, Right, Down, Left };
+        /// <summary>The four steps in right, left, down, up order, the order the scans that use it break ties in.</summary>
+        public static readonly Coord[] Orthogonals = { Right, Left, Down, Up };
 
         public static Coord operator +(Coord a, Coord b) => new Coord(a.X + b.X, a.Y + b.Y);
         public static Coord operator -(Coord a, Coord b) => new Coord(a.X - b.X, a.Y - b.Y);
@@ -26,6 +28,15 @@ namespace Convergence.Core
         public int Chebyshev(Coord o) => Math.Max(Math.Abs(X - o.X), Math.Abs(Y - o.Y));
         public bool IsCardinalNeighbor(Coord o) => Manhattan(o) == 1;
         public bool IsDiagonalNeighbor(Coord o) => Chebyshev(o) == 1 && Manhattan(o) == 2;
+
+        /// <summary>One step toward <paramref name="to"/> along the longer axis (x on a tie), as the runner steps a rule
+        /// move; null when already there.</summary>
+        public Coord? StepToward(Coord to)
+        {
+            if (this == to) return null;
+            int dx = to.X - X, dy = to.Y - Y;
+            return Math.Abs(dx) >= Math.Abs(dy) ? new Coord(Math.Sign(dx), 0) : new Coord(0, Math.Sign(dy));
+        }
 
         public bool Equals(Coord o) => X == o.X && Y == o.Y;
         public override bool Equals(object obj) => obj is Coord c && Equals(c);
