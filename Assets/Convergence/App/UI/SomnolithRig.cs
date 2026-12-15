@@ -299,16 +299,17 @@ namespace Convergence.App
         }
     }
 
-    /// <summary>The rig camera's bloom (Hidden/Convergence/SomnolithBloom): threshold, four box down/up steps, combine.</summary>
-    [ExecuteAlways] // the screenshot tool renders the rig from batchmode, outside play mode
-    public sealed class SomnolithBloom : MonoBehaviour
+    /// <summary>The rig camera's bloom (Hidden/Convergence/SomnolithBloom): threshold, four box down/up steps, combine.
+    /// GG-T3049: an explicit pass the rig runs on its camera's render (URP never calls OnRenderImage).</summary>
+    public sealed class SomnolithBloom
     {
         public float Threshold = 1f, Intensity = 1f;
         private const int Steps = 4;
         private Material mat;
         private readonly RenderTexture[] chain = new RenderTexture[Steps];
 
-        private void OnRenderImage(RenderTexture src, RenderTexture dst)
+        /// <summary>Writes <paramref name="src"/> with its bloom into <paramref name="dst"/>.</summary>
+        public void Apply(RenderTexture src, RenderTexture dst)
         {
             if (mat == null)
             {

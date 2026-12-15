@@ -48,6 +48,7 @@ namespace Convergence.App
         private readonly Dictionary<string, Live> loops = new Dictionary<string, Live>();
         private readonly Dictionary<ParticleSystem, EmissionBase> emission = new Dictionary<ParticleSystem, EmissionBase>();
         private RenderTexture rt;
+        private RenderTexture raw; // the camera's own target; composited into rt when URP has rendered it (GG-T3049)
         private float lastSpeed = -1f;
 
         public int LiveCount => live.Count;
@@ -75,17 +76,16 @@ namespace Convergence.App
             cam.farClipPlane = 4000f;
             cam.enabled = false;
             var shader = Resources.Load<Shader>("Shaders/VfxComposite");
-            if (shader != null)
-            {
-                composite = new Material(shader);
-                camGo.AddComponent<Compositor>().Mat = composite;
-            }
+            if (shader != null) composite = new Material(shader);
+            UnityEngine.Rendering.RenderPipelineManager.endCameraRendering += Rendered;
         }
 
-        private sealed class Compositor : MonoBehaviour
+        /// <summary>GG-T3049: URP never calls OnRenderImage, so the composite pass runs once URP has rendered the camera.</summary>
+        private void Rendered(UnityEngine.Rendering.ScriptableRenderContext context, Camera c)
         {
-            public Material Mat;
-            private void OnRenderImage(RenderTexture src, RenderTexture dst) => Graphics.Blit(src, dst, Mat);
+            if (c != cam || raw == null || rt == null) return;
+            if (composite != null) Graphics.Blit(raw, rt, composite);
+            else Graphics.Blit(raw, rt);
         }
 
         private void Resize()
@@ -96,9 +96,12 @@ namespace Convergence.App
             int w = Mathf.Max(8, Mathf.RoundToInt(r.width * scale)), h = Mathf.Max(8, Mathf.RoundToInt(r.height * scale));
             if (rt == null || rt.width != w || rt.height != h)
             {
-                if (rt != null) { cam.targetTexture = null; rt.Release(); Object.Destroy(rt); }
+                if (rt != null) { cam.targetTexture = null; rt.Release(); Object.Destroy(rt); raw.Release(); Object.Destroy(raw); }
                 rt = new RenderTexture(w, h, 0, RenderTextureFormat.ARGB32) { name = "VfxPrefabRT" };
-                cam.targetTexture = rt;
+                raw = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32) { name = "VfxPrefabRaw" }; // URP draws need a depth attachment
+                rt.Create();
+                raw.Create(); // URP refuses a camera target that was never created
+                cam.targetTexture = raw;
                 overlay.style.backgroundImage = new StyleBackground(Background.FromRenderTexture(rt));
             }
             cam.orthographicSize = r.height / 2f;
@@ -270,7 +273,9 @@ namespace Convergence.App
             pool.Clear();
             overlay.RemoveFromHierarchy();
             if (cam != null) cam.targetTexture = null;
+            UnityEngine.Rendering.RenderPipelineManager.endCameraRendering -= Rendered;
             if (rt != null) { rt.Release(); Object.Destroy(rt); rt = null; }
+            if (raw != null) { raw.Release(); Object.Destroy(raw); raw = null; }
             if (composite != null) Object.Destroy(composite);
             if (rig != null) Object.Destroy(rig);
         }

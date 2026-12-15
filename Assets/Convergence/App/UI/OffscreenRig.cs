@@ -7,8 +7,8 @@ namespace Convergence.App
 {
     /// <summary>
     /// GG-T3029: what <see cref="SomnolithRig"/> and <see cref="MoonRig"/> share: one DontDestroyOnLoad rig per type, far
-    /// off at its own world offset and on its own culling layer, rendered by an off-screen camera (with the
-    /// <see cref="SomnolithBloom"/> pass) into a transparent texture that attached UI layers show as their background. The
+    /// off at its own world offset and on its own culling layer, rendered by an off-screen camera into a raw texture that the
+    /// <see cref="SomnolithBloom"/> pass writes into the transparent texture attached UI layers show as their background. The
     /// camera renders only while an attached layer is on a panel; Reduce Motion holds the rig still. The rigs must never see
     /// each other: each keeps a distinct <see cref="CullLayer"/> (Moon 29, Somnolith 30, VfxPrefabLayer 31) and offset.
     /// </summary>
@@ -19,6 +19,8 @@ namespace Convergence.App
 
         protected Camera cam;
         protected RenderTexture rt;
+        private RenderTexture raw; // the camera's own target; rt is it with the bloom (GG-T3049)
+        private SomnolithBloom bloom;
         protected float t;
 
         /// <summary>The layer the rig's objects sit on and its camera and lights cull to.</summary>
@@ -44,7 +46,8 @@ namespace Convergence.App
         }
 
         /// <summary>The camera on view-space +z (world -z) at the distance where a 1-unit body fills
-        /// <paramref name="fillHeight"/> of the frame, into a square HDR texture; returns its bloom pass to configure.</summary>
+        /// <paramref name="fillHeight"/> of the frame, into a square HDR texture; returns its bloom pass to configure, which
+        /// runs when URP has rendered the camera.</summary>
         protected SomnolithBloom BuildCamera(string name, float fovDegrees, float fillHeight, float farPad, float depth, int texSize)
         {
             float dist = 1f / fillHeight / (2f * Mathf.Tan(fovDegrees * 0.5f * Mathf.Deg2Rad));
@@ -60,10 +63,13 @@ namespace Convergence.App
             cam.allowHDR = true;
             cam.allowMSAA = true;
             cam.depth = depth;
-            rt = new RenderTexture(texSize, texSize, 24, RenderTextureFormat.ARGBHalf) { name = name, antiAliasing = 4 };
+            raw = new RenderTexture(texSize, texSize, 24, RenderTextureFormat.ARGBHalf) { name = name + " raw", antiAliasing = 4 };
+            raw.Create();
+            rt = new RenderTexture(texSize, texSize, 0, RenderTextureFormat.ARGBHalf) { name = name };
             rt.Create();
-            cam.targetTexture = rt;
-            var bloom = cam.gameObject.AddComponent<SomnolithBloom>();
+            cam.targetTexture = raw;
+            bloom = new SomnolithBloom();
+            UnityEngine.Rendering.RenderPipelineManager.endCameraRendering += Rendered;
             cam.enabled = false;
             return bloom;
         }
@@ -133,6 +139,7 @@ namespace Convergence.App
         {
             cam.backgroundColor = background;
             cam.Render();
+            bloom.Apply(raw, rt);
             cam.backgroundColor = Palette.Clear;
             return rt;
         }
@@ -159,10 +166,17 @@ namespace Convergence.App
             Step(Mathf.Min(Time.unscaledDeltaTime, 0.1f));
         }
 
+        private void Rendered(UnityEngine.Rendering.ScriptableRenderContext context, Camera c)
+        {
+            if (c == cam) bloom.Apply(raw, rt);
+        }
+
         protected void OnDestroy()
         {
             if (instance == this) instance = null;
+            UnityEngine.Rendering.RenderPipelineManager.endCameraRendering -= Rendered;
             if (rt != null) rt.Release();
+            if (raw != null) raw.Release();
         }
     }
 }
