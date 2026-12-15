@@ -166,7 +166,7 @@ namespace Convergence.App.Automation
             }
 
             // Sibling overlap among in-flow children: flex layout never overlaps them unless something is wrong.
-            foreach (var parent in stage.Query<VisualElement>().Where(Shown).ToList())
+            foreach (var parent in stage.Query<VisualElement>().Where(e => Dev.VisualTreeQuery.Visible(e)).ToList())
             {
                 var kids = parent.Children().Where(c => c.resolvedStyle.position == Position.Relative && Dev.VisualTreeQuery.Visible(c) && c.worldBound.width >= 1 && c.worldBound.height >= 1).ToList();
                 if (kids.Count < 2) continue;
@@ -186,7 +186,7 @@ namespace Convergence.App.Automation
             // spacing scale (owner 2026-11-05: "gutters and spacing are important").
             // GG-T284: measured in design px from the children's layout rects (the parent's own space, before any
             // scale transform on it or an ancestor), with the pixel-snap tolerance, so a 24-px gutter never reads 26.
-            foreach (var parent in stage.Query<VisualElement>().Where(Shown).ToList())
+            foreach (var parent in stage.Query<VisualElement>().Where(e => Dev.VisualTreeQuery.Visible(e)).ToList())
             {
                 var dir = parent.resolvedStyle.flexDirection;
                 if (dir != FlexDirection.Row && dir != FlexDirection.RowReverse) continue;
@@ -222,7 +222,7 @@ namespace Convergence.App.Automation
             // POL-C9 fill: no dead bands. Content = visible text, targets and pictures smaller than the backdrop.
             var content = stage.Query<VisualElement>().ToList().Where(e => (e is TextElement te && !string.IsNullOrWhiteSpace(te.text)) || e is Button
                     || e.ClassListContains("pressable") || e.resolvedStyle.backgroundImage.texture != null)
-                .Where(Shown).Where(e => !InBackdrop(e) && !e.ClassListContains("corner-tag")) // GG-T1794: the drifting sky shards and Somnolith are scenery, not content: one at the stage edge read as a 165/0 side margin on a centred Title
+                .Where(e => Dev.VisualTreeQuery.Visible(e)).Where(e => !InBackdrop(e) && !e.ClassListContains("corner-tag")) // GG-T1794: the drifting sky shards and Somnolith are scenery, not content: one at the stage edge read as a 165/0 side margin on a centred Title
                 .Select(e => D(e.worldBound))
                 .Where(r => r.width >= 1 && r.height >= 1 && r.width * r.height < 0.85f * GameApp.StageWidth * GameApp.StageHeight)
                 .ToList();
