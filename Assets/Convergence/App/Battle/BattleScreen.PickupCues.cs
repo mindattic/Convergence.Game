@@ -59,7 +59,7 @@ namespace Convergence.App
                 if (!(State.PickupAt(step) is Pickup p) || !State.Content.Pickups.TryGetValue(p.PickupId ?? "", out var def)) continue;
                 string gain = PickupGain(def);
                 if (string.IsNullOrEmpty(gain)) continue;
-                if (gains.Count == 0) tint = Art.HexColor(def.Color, Palette.Gold);
+                if (gains.Count == 0) tint = Palette.Hex(def.Color, Palette.Gold);
                 gains.Add(gain);
             }
             if (gains.Count == 0) return;

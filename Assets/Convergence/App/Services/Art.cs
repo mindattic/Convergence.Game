@@ -796,10 +796,6 @@ namespace Convergence.App
         /// <summary>The one mana orb color (generic mana, AMENDMENTS 2026-10-10).</summary>
         public static readonly Color Mana = Palette.Mana;
 
-        public static Color HexColor(string hex, Color fallback)
-        {
-            if (!string.IsNullOrEmpty(hex) && ColorUtility.TryParseHtmlString(hex.StartsWith("#") ? hex : "#" + hex, out var c)) return c;
-            return fallback;
-        }
+        public static Color HexColor(string hex, Color fallback) => Palette.Hex(hex, fallback);
     }
 }

@@ -339,7 +339,7 @@ namespace Convergence.App
         private bool PickupCard(VisualElement body, Pickup p)
         {
             App.Content.Pickups.TryGetValue(p.PickupId ?? "", out var def);
-            return InspectCard.Explain(body, Art.UiIcon(def?.Icon), def?.Name ?? "Pickup", "Pickup", Art.HexColor(def?.Color, Palette.Gold), def?.Description,
+            return InspectCard.Explain(body, Art.UiIcon(def?.Icon), def?.Name ?? "Pickup", "Pickup", Palette.Hex(def?.Color, Palette.Gold), def?.Description,
                 new[] { "Walk a hero over it to grab it.", $"Fades in {p.ActionsLeft} action{(p.ActionsLeft == 1 ? "" : "s")}." });
         }
 
@@ -352,7 +352,7 @@ namespace Convergence.App
             if (m.Blocks) bullets.Add("Blocks the tile: nothing can enter it.");
             if (m.Hazard) bullets.Add("Harmful to stand on.");
             if (m.Counter > 0 && def != null && def.Threshold > 0) bullets.Add($"Counter {m.Counter} / {def.Threshold}.");
-            return InspectCard.Explain(body, null, rule?.Name ?? m.State, m.Hazard ? "Hazard" : "Marked tile", Art.HexColor(def?.Color, Palette.Info), rule?.Description, bullets);
+            return InspectCard.Explain(body, null, rule?.Name ?? m.State, m.Hazard ? "Hazard" : "Marked tile", Palette.Hex(def?.Color, Palette.Info), rule?.Description, bullets);
         }
 
         // ── Outcome preview ─────────────────────────────────────────────────────

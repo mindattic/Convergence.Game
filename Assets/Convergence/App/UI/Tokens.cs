@@ -202,9 +202,9 @@ namespace Convergence.App
         /// <summary>A computed grey <paramref name="v"/> (a generated texture's shade, a dimmed portrait).</summary>
         public static Color Grey(float v, float a = 1f) => new Color(v, v, v, a);
 
-        /// <summary>A #RRGGBB content color (vfxstyle.json), or <paramref name="fallback"/> when absent or malformed.</summary>
+        /// <summary>A #RRGGBB content or theme color ('#' optional), or <paramref name="fallback"/> when absent or malformed.</summary>
         public static Color Hex(string hex, Color fallback) =>
-            hex != null && ColorUtility.TryParseHtmlString(hex, out var c) ? c : fallback;
+            !string.IsNullOrEmpty(hex) && ColorUtility.TryParseHtmlString(hex[0] == '#' ? hex : "#" + hex, out var c) ? c : fallback;
 
         /// <summary>GG-T2139: battle effect colours (sparks, rings, glows, marks, cut-ins, combat text), grouped by what
         /// they show. A computed alpha stays at the call site: <c>Vfx.Spark.WithA(1f - k)</c>.</summary>

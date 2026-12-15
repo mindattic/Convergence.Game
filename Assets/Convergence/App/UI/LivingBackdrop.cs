@@ -224,12 +224,9 @@ namespace Convergence.App
             return e;
         }
 
-        private static Color ParseColor(string hex, Color fallback) =>
-            !string.IsNullOrEmpty(hex) && ColorUtility.TryParseHtmlString(hex, out var c) ? c : fallback;
-
         /// <summary>GG-T674: one colour from a palette sampled from the Somnolith art (repeats weight it).</summary>
         private static Color PickColor(System.Collections.Generic.List<string> palette, System.Random rnd, Color fallback) =>
-            palette == null || palette.Count == 0 ? fallback : ParseColor(palette[rnd.Next(palette.Count)], fallback);
+            palette == null || palette.Count == 0 ? fallback : Palette.Hex(palette[rnd.Next(palette.Count)], fallback);
 
         /// <summary>The Somnolith art's deep blue (GG-T674), for a palette that is missing.</summary>
         private static readonly Color SomnolithBlue = Palette.Scene.SomnolithBlue;

@@ -382,6 +382,6 @@ namespace Convergence.App
         }
 
         private static Color Pick(List<string> colors, int i) =>
-            colors != null && i < colors.Count && ColorUtility.TryParseHtmlString(colors[i], out var c) ? c : Palette.White;
+            colors != null && i < colors.Count ? Palette.Hex(colors[i], Palette.White) : Palette.White;
     }
 }

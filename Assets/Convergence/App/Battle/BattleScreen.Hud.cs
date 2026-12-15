@@ -452,7 +452,7 @@ namespace Convergence.App
         {
             foreach (var b in u.Buffs)
                 if (b.Def.HaltsTimeline || b.Def.Immobile)
-                    return (b.Def.Id, string.IsNullOrEmpty(b.Def.Letter) ? b.Def.Name.Substring(0, 1) : b.Def.Letter, Art.HexColor(b.Def.Color, Palette.Vfx.Sky), b.Def.Name);
+                    return (b.Def.Id, string.IsNullOrEmpty(b.Def.Letter) ? b.Def.Name.Substring(0, 1) : b.Def.Letter, Palette.Hex(b.Def.Color, Palette.Vfx.Sky), b.Def.Name);
             if (turn != null && turn.StunTicks > 0) return ("stunned", "!", Palette.Gold, "Stunned");
             if (u.Vanished) return ("vanished", "S", Palette.Vfx.Smoke, "Vanished"); // GG-T1916: in the smoke until this turn comes
             return null;
@@ -653,7 +653,7 @@ namespace Convergence.App
             foreach (var b in u.Buffs)
             {
                 var pip = StatusRow(col, b.Def.Id, string.IsNullOrEmpty(b.Def.Letter) ? b.Def.Name.Substring(0, 1) : b.Def.Letter,
-                    Art.HexColor(b.Def.Color, b.Def.Kind == BuffKind.Buff ? Palette.Mana : Palette.Vfx.Debuff),
+                    Palette.Hex(b.Def.Color, b.Def.Kind == BuffKind.Buff ? Palette.Mana : Palette.Vfx.Debuff),
                     b.Def.Name, $"{Ui.BuffEffect(b.Def)} ({b.Remaining} {(b.Def.Unit == Convergence.Core.Content.DurationUnit.Turns ? "turns" : "s")} left)");
                 AttachStatusInspect(pip, u.Id, b.Def, b.Remaining);
             }

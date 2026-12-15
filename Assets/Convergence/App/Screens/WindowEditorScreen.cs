@@ -97,6 +97,13 @@ namespace Convergence.App
         private void Changed()
         {
             dirty = true;
+            Repaint();
+        }
+
+        /// <summary>Repaints the whole UI with the draft at most once a frame and updates the readouts; a tone change, kept in
+        /// settings as it moves, repaints without marking the draft unsaved.</summary>
+        private void Repaint()
+        {
             if (pending || Root == null) return;
             pending = true;
             Root.schedule.Execute(() =>
@@ -418,7 +425,7 @@ namespace Convergence.App
         }
 
         private static string Mix(string a, string b) =>
-            WindowThemes.HexOf(Color.Lerp(WindowThemes.Hex(a, Palette.Gray), WindowThemes.Hex(b, Palette.Gray), 0.5f));
+            WindowThemes.HexOf(Color.Lerp(Palette.Hex(a, Palette.Gray), Palette.Hex(b, Palette.Gray), 0.5f));
 
         // ── Texture ─────────────────────────────────────────────────────────────────
 
@@ -561,17 +568,7 @@ namespace Convergence.App
             else if (tone.IsNeutral) St.ThemeTones.Remove(baseName);
             else St.ThemeTones[baseName] = WindowToneDef.From(tone);
             if (Root == null) return;
-            if (!pending)
-            {
-                pending = true;
-                Root.schedule.Execute(() =>
-                {
-                    pending = false;
-                    Art.ApplyTheme(draft);
-                    Ui.ApplyMenuTheme(App.Document != null ? App.Document.rootVisualElement : null);
-                    foreach (var a in live.ToList()) a();
-                });
-            }
+            Repaint();
             // settings.json once the bar settles, not on every pointer move.
             if (!tonePendingSave)
             {
@@ -600,7 +597,7 @@ namespace Convergence.App
             l.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             l.style.alignSelf = Align.Stretch; // spans the chip's width, not its own shrink-wrapped one
             var hex = Ui.Text("", "small", chip);
-            void Show() { chip.style.backgroundColor = WindowThemes.Hex(get(), Palette.Gray); hex.text = get(); }
+            void Show() { chip.style.backgroundColor = Palette.Hex(get(), Palette.Gray); hex.text = get(); }
             Show();
             live.Add(Show);
             Ui.Tappable(chip, onTap, "ui.select");
@@ -619,7 +616,7 @@ namespace Convergence.App
             sw.style.borderTopWidth = sw.style.borderBottomWidth = sw.style.borderLeftWidth = sw.style.borderRightWidth = Size.Hairline;
             sw.style.borderTopColor = sw.style.borderBottomColor = sw.style.borderLeftColor = sw.style.borderRightColor = Palette.Text;
             sw.style.borderTopLeftRadius = sw.style.borderTopRightRadius = sw.style.borderBottomLeftRadius = sw.style.borderBottomRightRadius = Space.S8;
-            void Show() { hex.text = get(); sw.style.backgroundColor = WindowThemes.Hex(get(), Palette.Gray); }
+            void Show() { hex.text = get(); sw.style.backgroundColor = Palette.Hex(get(), Palette.Gray); }
             Show();
             live.Add(Show);
             int Channel(int shift) => WindowThemeCatalog.TryHex(get(), out int v) ? (v >> shift) & 0xFF : 0;

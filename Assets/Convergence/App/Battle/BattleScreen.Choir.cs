@@ -25,7 +25,7 @@ namespace Convergence.App
         }
 
         /// <summary>The rune's own colour (choir_rune's violet), else the mana colour.</summary>
-        private static Color RuneColor(TileStateDef def) => Art.HexColor(def?.Color, Palette.Mana);
+        private static Color RuneColor(TileStateDef def) => Palette.Hex(def?.Color, Palette.Mana);
 
         /// <summary>A rune is painted (a "marked" RegionTilesEvent of a circle state): each tile flashes violet and puffs a
         /// little arcane dust with a brushy chime. Reduce Motion: the flash only.</summary>

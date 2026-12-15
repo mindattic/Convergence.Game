@@ -299,11 +299,11 @@ namespace Convergence.App
 
         /// <summary>A rule event's colour for its countdown text.</summary>
         private static Color HazardTint(string eventId) =>
-            Color.Lerp(Art.HexColor(GameApp.I?.Content?.TryRuleEvent(eventId)?.Color, Palette.CastEnemy), Palette.White, 0.2f);
+            Color.Lerp(Palette.Hex(GameApp.I?.Content?.TryRuleEvent(eventId)?.Color, Palette.CastEnemy), Palette.White, 0.2f);
 
         /// <summary>A rule event's colour on the timeline and the board.</summary>
         private static Color HazardColor(TimelineEntry e) =>
-            Art.HexColor(GameApp.I?.Content?.TryRuleEvent(e.RuleEvent)?.Color, Palette.CastEnemy);
+            Palette.Hex(GameApp.I?.Content?.TryRuleEvent(e.RuleEvent)?.Color, Palette.CastEnemy);
 
         /// <summary>The timeline diamond's art for a rule event: its UI icon when it names one, else its glyph.</summary>
         private void HazardArt(VisualElement art, TimelineEntry e)
@@ -357,7 +357,7 @@ namespace Convergence.App
         private IEnumerator SquishedAnim(SquishedEvent sq)
         {
             var def = App.Content.TryTileState(sq.State);
-            var col = Art.HexColor(def?.Color, Palette.Info);
+            var col = Palette.Hex(def?.Color, Palette.Info);
             board.Splat(sq.At, col);
             App.Audio.Sfx("battle.slide", 0.8f, 0.6f);
             if (BoardView.Hatches(def)) // GG-T895: a slime glob squelches with its own cue and a callout
@@ -401,7 +401,7 @@ namespace Convergence.App
                 if (!FireTile(st) || !RegionBoard.Sees(kv.Value, Team.Hero) || kv.Value.Hidden) continue;
                 string key = "tile:" + kv.Key + ":" + st.Id;
                 keep.Add(key);
-                if (!prefabFx.HasLoop(key)) prefabFx.Play(def, BoardView.CenterOf(kv.Key), Art.HexColor(st.Color, Palette.Bad), key);
+                if (!prefabFx.HasLoop(key)) prefabFx.Play(def, BoardView.CenterOf(kv.Key), Palette.Hex(st.Color, Palette.Bad), key);
             }
         }
 
@@ -440,7 +440,7 @@ namespace Convergence.App
             int count = 3;
             foreach (var e in a.RuleEffects) if (e != null && e.Area == RuleArea.Line) { count = e.Count; break; }
             var line = RegionRuleCatalog.LineTiles(caster.Pos, anchor, count);
-            var col = Art.HexColor(crack.Color, Palette.Gold);
+            var col = Palette.Hex(crack.Color, Palette.Gold);
             App.Audio.Sfx("battle.explosion", 0.55f, 0.45f); // the rumble
             if (!ReduceMotion) App.StartCoroutine(Tween.Shake(shake, 7f, Timing.Standard));
             float beat = ReduceMotion ? Timing.Quick * 0.3f : Timing.Quick * 0.6f;
@@ -559,7 +559,7 @@ namespace Convergence.App
         /// Reduce Motion: a short straight toss, no tumble or shake.</summary>
         private IEnumerator OilFlaskAnim(Unit caster, TileStateDef oil, AbilityResolvedEvent ar)
         {
-            var col = Art.HexColor(oil.Color, Palette.Gold);
+            var col = Palette.Hex(oil.Color, Palette.Gold);
             bool calm = ReduceMotion;
             Vector2 from = ViewCenter(caster), to = BoardView.CenterOf(ar.Anchor);
             App.Audio.Sfx("battle.whoosh", 0.45f, 1.2f);
@@ -617,7 +617,7 @@ namespace Convergence.App
         /// Reduce Motion: a short straight toss, no squash or drips.</summary>
         private IEnumerator GlobLobAnim(Unit caster, TileStateDef glob, Convergence.Core.Coord at)
         {
-            var col = Art.HexColor(glob.Color, Palette.Good);
+            var col = Palette.Hex(glob.Color, Palette.Good);
             bool calm = ReduceMotion;
             Vector2 from = ViewCenter(caster), to = BoardView.CenterOf(at);
             board.Units.TryGetValue(caster.Id, out var cv);
@@ -662,7 +662,7 @@ namespace Convergence.App
                 foreach (var e in def.OnExpire) if (e != null && e.Kind == RuleEffectKind.SpawnUnit && e.Class == u.Def?.Id) spawnsIt = true;
             if (!spawnsIt) return false;
             globTiles.Remove(at);
-            App.StartCoroutine(HatchPop(v, at, Art.HexColor(def.Color, Palette.Good)));
+            App.StartCoroutine(HatchPop(v, at, Palette.Hex(def.Color, Palette.Good)));
             return true;
         }
 

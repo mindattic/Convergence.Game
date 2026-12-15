@@ -105,7 +105,7 @@ namespace Convergence.App
         private static WindowThemeDef current;
         public static WindowThemeDef Current => current ??= Resolve(DefaultName);
         private static Color? accent;
-        public static Color Accent => accent ??= Current.Accent != null ? Hex(Current.Tone.MapHex(Current.Accent), Color.white) : DerivedAccent(Current);
+        public static Color Accent => accent ??= Current.Accent != null ? Palette.Hex(Current.Tone.MapHex(Current.Accent), Color.white) : DerivedAccent(Current);
         /// <summary>The root USS class of the active frame style, or null for Classic (the base stylesheet).</summary>
         public static string UssClass => UssClassOf(Current.Frame?.Style);
         public static string UssClassOf(string style) => string.IsNullOrEmpty(style) || style == "classic" ? null : "theme-" + style;
@@ -121,9 +121,6 @@ namespace Convergence.App
             ThemeChrome.ThemeChanged(); // GG-T564: the stylesheet-drawn chrome follows the tone too
         }
 
-        public static Color Hex(string hex, Color fallback) =>
-            WindowThemeCatalog.TryHex(hex, out int v) ? new Color32((byte)(v >> 16), (byte)(v >> 8), (byte)v, 255) : fallback;
-
         public static string HexOf(Color c)
         {
             Color32 k = c;
@@ -136,8 +133,8 @@ namespace Convergence.App
         {
             var g = t.Gradient;
             var tone = t.Tone;
-            if (g.Mode == WindowThemeCatalog.Corners && g.Corners?.Length == 4) return (Map(tone, Hex(g.Corners[0], Color.gray)), Map(tone, Hex(g.Corners[3], Color.black)));
-            if (g.Stops != null && g.Stops.Count > 0) return (Map(tone, Hex(g.Stops[0].Color, Color.gray)), Map(tone, Hex(g.Stops[g.Stops.Count - 1].Color, Color.black)));
+            if (g.Mode == WindowThemeCatalog.Corners && g.Corners?.Length == 4) return (Map(tone, Palette.Hex(g.Corners[0], Color.gray)), Map(tone, Palette.Hex(g.Corners[3], Color.black)));
+            if (g.Stops != null && g.Stops.Count > 0) return (Map(tone, Palette.Hex(g.Stops[0].Color, Color.gray)), Map(tone, Palette.Hex(g.Stops[g.Stops.Count - 1].Color, Color.black)));
             return (Map(tone, Color.gray), Map(tone, Color.black));
         }
 
@@ -152,7 +149,7 @@ namespace Convergence.App
             var hexes = g.Mode == WindowThemeCatalog.Corners && g.Corners?.Length == 4
                 ? g.Corners
                 : (g.Stops ?? new List<WindowStopDef>()).Where(s => s != null).Select(s => s.Color).ToArray();
-            var all = hexes.Select(h => Map(t.Tone, Hex(h, Color.gray))).ToList();
+            var all = hexes.Select(h => Map(t.Tone, Palette.Hex(h, Color.gray))).ToList();
             if (all.Count == 0) return Map(t.Tone, Color.gray);
             return all.OrderByDescending(c => WindowTone.Luminance(c.r, c.g, c.b)).First();
         }
@@ -178,7 +175,7 @@ namespace Convergence.App
             var c = t.Frame?.Colors;
             if (c == null || c.Length == 0)
                 return UssClassOf(t.Frame?.Style) == null ? new[] { accent, accent, accent, accent } : null;
-            var k = c.Select(x => Hex(t.Tone.MapHex(x), Color.white)).ToArray();
+            var k = c.Select(x => Palette.Hex(t.Tone.MapHex(x), Color.white)).ToArray();
             switch (k.Length)
             {
                 case 1: return new[] { k[0], k[0], k[0], k[0] };
@@ -208,7 +205,7 @@ namespace Convergence.App
         {
             var tone = t.Tone;
             if (t.Text == null && tone.IsNeutral) return null;
-            var baseText = t.Text != null ? Map(tone, Hex(t.Text, Color.white)) : Palette.Text;
+            var baseText = t.Text != null ? Map(tone, Palette.Hex(t.Text, Color.white)) : Palette.Text;
             var bg = Lightest(t);
             var (r, g, b) = WindowTone.Readable((baseText.r, baseText.g, baseText.b), (bg.r, bg.g, bg.b));
             var c = new Color(r, g, b, 1f);
@@ -223,8 +220,8 @@ namespace Convergence.App
         {
             var g = t.Gradient ?? new WindowGradientDef();
             bool corners = g.Mode == WindowThemeCatalog.Corners && g.Corners?.Length == 4;
-            Color[] cc = corners ? g.Corners.Select(x => Hex(x, Color.gray)).ToArray() : null;
-            var stops = (g.Stops ?? new List<WindowStopDef>()).Where(s => s != null).Select(s => (at: Mathf.Clamp01(s.At), c: Hex(s.Color, Color.gray))).ToArray();
+            Color[] cc = corners ? g.Corners.Select(x => Palette.Hex(x, Color.gray)).ToArray() : null;
+            var stops = (g.Stops ?? new List<WindowStopDef>()).Where(s => s != null).Select(s => (at: Mathf.Clamp01(s.At), c: Palette.Hex(s.Color, Color.gray))).ToArray();
             if (!corners && stops.Length == 0) stops = new[] { (0f, Color.gray), (1f, Color.black) };
             bool radial = g.Mode == WindowThemeCatalog.Radial;
             float rad = g.Angle * Mathf.Deg2Rad;

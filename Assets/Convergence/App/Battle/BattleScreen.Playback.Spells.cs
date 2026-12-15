@@ -493,7 +493,7 @@ namespace Convergence.App
             if (a.BaseHeal > 0) return Palette.Good;
             if (a.DamageType != DamageType.Physical && a.DamageType != DamageType.Arcane) return ColorFor(a.DamageType);
             var b = App.Content.TryBuff(a.ApplyBuff);
-            if (b != null) return Art.HexColor(b.Color, Art.SpellColor(id));
+            if (b != null) return Palette.Hex(b.Color, Art.SpellColor(id));
             // Non-damage utility spells read gold (cleanse's breaking chains, hasten's sparkle)
             // instead of falling through to a generic arcane purple (bible §6.2 future-pass VFX wiring).
             if (a.RemovesDebuffs || a.RemovesBuff != null || a.HastenU > 0f) return Palette.Gold;

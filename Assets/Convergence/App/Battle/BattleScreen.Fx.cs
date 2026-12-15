@@ -155,7 +155,7 @@ namespace Convergence.App
             var def = App.Content.TryBuff(ba.BuffId);
             if (u == null || def == null || !board.Units.TryGetValue(u.Id, out var v) || v.Dead) { RefreshUnit(ba.UnitId); yield break; }
             var at = BoardView.CenterOf(v.Tile, v.W, v.H);
-            var color = Art.HexColor(def.Color, def.Kind == BuffKind.Buff ? Palette.Mana : Palette.Vfx.Debuff);
+            var color = Palette.Hex(def.Color, def.Kind == BuffKind.Buff ? Palette.Mana : Palette.Vfx.Debuff);
             if (!ReduceMotion) yield return StatusBurst(def.Id, at, color, v);
             else App.Audio.Sfx(def.Kind == BuffKind.Buff ? "battle.cast" : "status.debuff", 0.6f);
             RefreshUnit(u.Id);
@@ -353,7 +353,7 @@ namespace Convergence.App
         {
             if (!board.Units.TryGetValue(caster.Id, out var cv)) yield break;
             var buff = App.Content.TryBuff(a.ApplyBuff);
-            var c = Art.HexColor(buff?.Color, Palette.Neutral);
+            var c = Palette.Hex(buff?.Color, Palette.Neutral);
             var at = ViewCenter(caster);
             cv.SetGlow(c, 0.9f);
             yield return Tween.Run(Timing.Standard, k => cv.Root.style.scale = new Scale(Vector2.one * (1f + 0.16f * Mathf.Sin(k * Mathf.PI * 0.5f))));
@@ -442,7 +442,7 @@ namespace Convergence.App
             App.Content.Pickups.TryGetValue(e.PickupId, out var def);
             var v = board.PickupViews.TryGetValue(p.Id, out var ex) ? ex : board.AddPickup(p, def);
             App.Audio.Sfx("battle.powerup", 0.7f, 0.8f);
-            Billboard($"{def?.Name ?? "Pickup"} dropped! Walk a hero over it", Art.UiIcon(def?.Icon), Art.HexColor(def?.Color, Palette.White));
+            Billboard($"{def?.Name ?? "Pickup"} dropped! Walk a hero over it", Art.UiIcon(def?.Icon), Palette.Hex(def?.Color, Palette.White));
             yield return Tween.Run(Timing.Emphasis, k =>
             {
                 float hop = Mathf.Abs(Mathf.Sin(k * Mathf.PI * 1.5f)) * (1f - k) * 120f;
@@ -455,7 +455,7 @@ namespace Convergence.App
         private IEnumerator PickupCollectAnim(PickupCollectedEvent e)
         {
             App.Content.Pickups.TryGetValue(e.PickupId, out var def);
-            var c = Art.HexColor(def?.Color, Palette.White);
+            var c = Palette.Hex(def?.Color, Palette.White);
             var hero = State.UnitById(e.UnitId);
             App.Audio.Sfx("battle.powerup");
             if (board.PickupViews.TryGetValue(e.PickupEntryId, out var v))

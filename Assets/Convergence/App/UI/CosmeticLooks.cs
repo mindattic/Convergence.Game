@@ -138,10 +138,10 @@ namespace Convergence.App
         public static void DressFrame(VisualElement frame, CosmeticDef c)
         {
             if (frame == null || c?.Kind != CosmeticKind.Frame || c.Colors == null || c.Colors.Length == 0) return;
-            var cols = c.Colors.Select(h => WindowThemes.Hex(h, Palette.White)).ToArray();
+            var cols = c.Colors.Select(h => Palette.Hex(h, Palette.White)).ToArray();
             Color top = cols[0], side = cols[Math.Min(1, cols.Length - 1)], bottom = cols[cols.Length - 1];
             Color left = cols.Length == 2 ? top : side, right = cols.Length == 2 ? bottom : side;
-            Color? glow = c.Glow != null ? WindowThemes.Hex(c.Glow, Palette.White) : (Color?)null;
+            Color? glow = c.Glow != null ? Palette.Hex(c.Glow, Palette.White) : (Color?)null;
             var plain = frame.resolvedStyle.borderTopColor;
             frame.AddToClassList(FrameClass);
             float start = -1f;

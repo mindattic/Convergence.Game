@@ -351,7 +351,7 @@ namespace Convergence.App
             if (d == null) return false;
             var row = Ui.El("row", body);
             row.style.alignItems = Align.Center;
-            var col = Art.HexColor(d.Color, d.Kind == BuffKind.Buff ? Palette.Mana : Palette.Vfx.Debuff);
+            var col = Palette.Hex(d.Color, d.Kind == BuffKind.Buff ? Palette.Mana : Palette.Vfx.Debuff);
             var pip = Ui.NoTip(Ui.StatusPip(d.Id, string.IsNullOrEmpty(d.Letter) ? d.Name.Substring(0, 1) : d.Letter, col, 72, row),
                 "the card's own header: the name, kind and effect lines beside and under it explain it (GG-T2789)");
             pip.style.marginRight = Space.S16;
@@ -433,7 +433,7 @@ namespace Convergence.App
             {
                 var r = Ui.El("row", body);
                 r.style.marginTop = Space.S8;
-                var col = Art.HexColor(b.Def.Color, b.Def.Kind == BuffKind.Buff ? Palette.Mana : Palette.Vfx.Debuff);
+                var col = Palette.Hex(b.Def.Color, b.Def.Kind == BuffKind.Buff ? Palette.Mana : Palette.Vfx.Debuff);
                 var pip = Ui.NoTip(Ui.StatusPip(b.Def.Id, string.IsNullOrEmpty(b.Def.Letter) ? b.Def.Name.Substring(0, 1) : b.Def.Letter, col, 40, r),
                     "the line beside it names the status as a glossary term and says what it does (GG-T2789)");
                 pip.style.marginRight = Space.S8;
