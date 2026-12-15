@@ -2,7 +2,7 @@
 
 **Convergence: Descent of Somnolith**, a portrait-mobile tactics RPG in Unity 6: Terra Battle pincer combat on a Grandia II-style timeline that only moves when you act, plus a Final Fantasy-style camp, all on a deterministic engine-free battle core.
 
-[![Unity](https://img.shields.io/badge/Unity-6000.4.3f1-black)](../ProjectSettings/ProjectVersion.txt) [![C#](https://img.shields.io/badge/language-C%23-239120)](../Assets/Convergence) [![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20Android%20%7C%20WebGL-blue)](../tools/build.ps1) [![Tests](https://img.shields.io/badge/tests-880%20passing-brightgreen)](../Tests/Core.Tests) [![Status](https://img.shields.io/badge/status-in%20development-orange)](BIBLE.md)
+[![Unity](https://img.shields.io/badge/Unity-7000.0.0b1-black)](../ProjectSettings/ProjectVersion.txt) [![C#](https://img.shields.io/badge/language-C%23-239120)](../Assets/Convergence) [![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20Android%20%7C%20WebGL-blue)](../tools/build.ps1) [![Tests](https://img.shields.io/badge/tests-880%20passing-brightgreen)](../Tests/Core.Tests) [![Status](https://img.shields.io/badge/status-in%20development-orange)](BIBLE.md)
 
 ![A pincer landing in Green Valley III: two heroes flank a slime, the Mana banner reads plus 48 clean pincer, and the timeline sits above the 6 by 8 board](images/battle-pincer.png)
 
@@ -49,7 +49,7 @@ in the game. [RELEASE.md](RELEASE.md) is the current finish line, milestone MS-2
 
 Prerequisites:
 
-- Unity 6000.4.3f1 (the Editor must be closed for any batchmode build)
+- Unity 7000.0.0b1 (the Editor must be closed for any batchmode build)
 - .NET SDK 10 for the rules tests
 - Python 3 for the harness and checks
 - Node.js only for the WebGL check

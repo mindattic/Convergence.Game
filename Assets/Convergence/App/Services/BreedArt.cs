@@ -104,7 +104,7 @@ namespace Convergence.App
                 };
                 t.ReadPixels(new Rect(0, 0, w, h), 0, 0, mips);
                 t.Apply(mips, true); // no CPU copy kept
-                return t;
+                return TextureResidency.Made(t); // collectable once the LRU drops it, but never swept as a disk asset
             }
             finally
             {

@@ -13,7 +13,8 @@ namespace Convergence.App
     /// with <c>Resources.UnloadAsset</c>. So one region's tiles are resident at a time (a map of another region, a battle, the
     /// camp all drop them) and a backdrop lives only while a mounted screen shows it.
     /// <para>Left alone: textures in <see cref="Art"/>'s cache (its scopes own them: a stage's preloaded backdrops), textures
-    /// made at runtime (negative instance ids: generated ramps, gradients, render textures), USS-set images (their style
+    /// made at runtime (marked <see cref="Made"/>, or flagged <c>HideFlags.DontSave</c> as Art's and WindowThemes' generated
+    /// textures are; Unity 7's EntityId no longer signs runtime objects negative), USS-set images (their style
     /// sheet holds them) and anything under <see cref="HeavyPixels"/> (thumbnails, icons: cheap, and churned by every list).
     /// Unity reloads an unloaded asset from disk if something still asks for it, so a miss costs a reload, never a blank.</para>
     /// </summary>
@@ -31,9 +32,21 @@ namespace Convergence.App
         /// <summary>Heavy textures the last sweep unloaded.</summary>
         public static int UnloadedLast { get; private set; }
 
-        /// <summary>True for a texture the sweep may unload: loaded from disk (a positive instance id) and heavy.</summary>
+        // Heavy textures built at runtime (BreedArt's recolours) that stay collectable, so they can't carry DontSave.
+        private static readonly HashSet<EntityId> made = new HashSet<EntityId>();
+
+        /// <summary>Marks <paramref name="t"/> as built at runtime, not loaded from disk, so the sweep never unloads it.
+        /// For a texture that must stay collectable by <c>Resources.UnloadUnusedAssets</c>; one that lives for the run
+        /// carries <c>HideFlags.DontSave</c> instead. Returns <paramref name="t"/>.</summary>
+        public static Texture2D Made(Texture2D t)
+        {
+            if (t != null) made.Add(t.GetEntityId());
+            return t;
+        }
+
+        /// <summary>True for a texture the sweep may unload: loaded from disk (not <see cref="Made"/>, no hide flags) and heavy.</summary>
         public static bool IsHeavyAsset(Texture2D t) =>
-            t != null && t.GetInstanceID() > 0 && t.hideFlags == HideFlags.None && (long)t.width * t.height >= HeavyPixels;
+            t != null && t.hideFlags == HideFlags.None && (long)t.width * t.height >= HeavyPixels && !made.Contains(t.GetEntityId());
 
         /// <summary>Estimated bytes of <paramref name="t"/> as drawn (RGBA32, no mips): the backdrop's 4.5 MB figure.</summary>
         public static long Bytes(Texture2D t) => t == null ? 0 : (long)t.width * t.height * 4;

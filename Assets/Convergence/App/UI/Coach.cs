@@ -244,7 +244,11 @@ namespace Convergence.App
                 float h = Mathf.Min(w * tex.height / Mathf.Max(1f, tex.width), Fit.H(30f));
                 img.style.height = h;
                 img.style.backgroundImage = new StyleBackground(tex);
-                img.style.unityBackgroundScaleMode = ScaleMode.ScaleToFit;
+                // Scale to fit, centred (Unity 7 dropped unityBackgroundScaleMode for the background-* properties).
+                img.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
+                img.style.backgroundPositionX = new BackgroundPosition(BackgroundPositionKeyword.Center);
+                img.style.backgroundPositionY = new BackgroundPosition(BackgroundPositionKeyword.Center);
+                img.style.backgroundRepeat = new BackgroundRepeat(Repeat.NoRepeat, Repeat.NoRepeat);
                 card.Add(img);
             }
             // GG-T908: a [bracketed] glossary term in the lesson's words is a tap tooltip (GG-T300); plain text stays one Label.

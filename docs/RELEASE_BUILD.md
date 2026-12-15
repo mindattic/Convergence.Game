@@ -9,7 +9,7 @@ What still stands between these builds and the stores: [release/StoreReadiness.m
 | `pwsh tools/build.ps1` | `Build/Windows/Convergence.exe` | Windows development player (automation endpoint on) |
 | `pwsh tools/build.ps1 -Release` | `Build/WindowsRelease/Convergence.exe` | Windows release player |
 | `pwsh tools/build.ps1 -Platform Android` | `Build/AndroidRelease/Convergence.aab` | **Google Play bundle**: IL2CPP, ARM64 only, release, signed with the upload key |
-| `pwsh tools/build.ps1 -Platform Android -Dev` | `Build/Android/Convergence.apk` | Emulator/test APK: ARM64 + x86_64, development, debug-signed (`tools/androidcheck.py`) |
+| `pwsh tools/build.ps1 -Platform Android -Dev` | `Build/Android/Convergence.apk` | Emulator/test APK: ARM64 (Unity 7 dropped x86_64), development, debug-signed (`tools/androidcheck.py`) |
 | `pwsh tools/build.ps1 -Platform iOS` | `Build/iOS` | **Xcode project** for the App Store: IL2CPP, iPhone only, iOS 17+, release (`-Dev`: development); signed and archived in Xcode on a Mac |
 | `pwsh tools/build.ps1 -Platform WebGL` | `Build/WebGL` | WebGL |
 
@@ -74,7 +74,7 @@ with bundletool (ships with Unity) rather than the .aab file size, which also ca
 (~22 MB in `BUNDLE-METADATA`, never downloaded):
 
 ```powershell
-$t = "C:\Program Files\Unity\Hub\Editor\6000.4.3f1\Editor\Data\PlaybackEngines\AndroidPlayer"
+$t = "C:\Program Files\Unity\Hub\Editor\7000.0.0b1\Editor\Data\PlaybackEngines\AndroidPlayer"
 & "$t\OpenJDK\bin\java.exe" -jar "$t\Tools\bundletool-all-1.17.2.jar" build-apks --bundle=Build\AndroidRelease\Convergence.aab --output=gg.apks --overwrite
 & "$t\OpenJDK\bin\java.exe" -jar "$t\Tools\bundletool-all-1.17.2.jar" get-size total --apks=gg.apks
 ```
@@ -135,7 +135,7 @@ is replaceable, but keep it backed up and keep its passwords out of git.
 1. Create the upload keystore once (keytool ships with Unity's OpenJDK):
 
    ```powershell
-   & "C:\Program Files\Unity\Hub\Editor\6000.4.3f1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK\bin\keytool.exe" `
+   & "C:\Program Files\Unity\Hub\Editor\7000.0.0b1\Editor\Data\PlaybackEngines\AndroidPlayer\OpenJDK\bin\keytool.exe" `
      -genkeypair -v -keystore D:\Secrets\gridgame-upload.jks -alias upload `
      -keyalg RSA -keysize 4096 -validity 10000
    ```
@@ -224,7 +224,7 @@ To play the whole game with the mouse as it looks on a given phone or tablet, us
    drag = drag. **Reinstall APK** installs again keeping the save; **Reset to native** restores the emulator's own
    display; **Stop** closes it.
 
-Notes: the Android Emulator is the reference (x86_64 image, real GPU). The suite hides the emulator's Vulkan, so the
+Notes: the Android Emulator is the reference (ARM64 image, real GPU). The suite hides the emulator's Vulkan, so the
 game runs on OpenGL ES 3 there: on the emulator's Vulkan driver the development APK crashed about three minutes in
 (a development build labels every Vulkan object). The development APK is now OpenGL ES 3 first with Vulkan as the
 fallback, so any emulator runs it without hiding Vulkan; `-vulkan` still builds a Vulkan-only APK for diagnostics,
@@ -320,7 +320,7 @@ What a release build does today, and what is still the owner's call:
 
 **The export (any machine, Windows included).** `pwsh tools/build.ps1 -Platform iOS` (or the Editor menu **Convergence >
 Export iOS Xcode Project**) runs `ConvergenceBuild.BuildIOS` and writes an **Xcode project folder**, `Build/iOS`
-(`Unity-iPhone.xcodeproj` inside). Windows can export it (the iOSSupport module is installed with Unity 6000.4.3f1);
+(`Unity-iPhone.xcodeproj` inside). Windows can export it (the iOSSupport module is installed with Unity 7000.0.0b1);
 only Xcode on a Mac can compile, sign, archive and upload it. What the export sets:
 
 | Setting | Value | Why |

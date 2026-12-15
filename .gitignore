@@ -51,3 +51,7 @@ play-service-account*.json
 /_male_variants/
 /_game_animals/
 /_wiki/
+
+# Unity 7 (CoreCLR) writes these beside the generated .csproj files on every project sync (GG-T3022)
+/NuGet.config
+/global.json

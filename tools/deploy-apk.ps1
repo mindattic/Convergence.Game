@@ -7,7 +7,7 @@
     <Release folder>\Android.Emulator.Suite).
 
 .DESCRIPTION
-    -Build first runs tools\build.ps1 -Platform Android -Dev (IL2CPP, ARM64 + x86_64, development, debug-signed:
+    -Build first runs tools\build.ps1 -Platform Android -Dev (IL2CPP, ARM64, development, debug-signed:
     docs/RELEASE_BUILD.md), which needs the Unity Editor closed and no other Unity batchmode on this project.
     Then copies Build\Android\Convergence.apk to the Release folder's Convergence.Game\ as Convergence.apk and, until
     the suite moves to it (GG-T2261), GridGame.apk, each with a .txt beside it (version, version code, commit, build time)
@@ -46,7 +46,7 @@ $count = (git -C $repo rev-list --count HEAD).Trim()
 $built = (Get-Item $apk).LastWriteTime.ToString('yyyy-MM-dd HH:mm')
 foreach ($name in 'Convergence', 'GridGame') {
     Copy-Item -Force $apk (Join-Path $Out "$name.apk")
-    Set-Content -Encoding UTF8 -Path (Join-Path $Out "$name.txt") -Value "Convergence $version, development APK (ARM64 + x86_64), commit $commit (#$count), built $built"
+    Set-Content -Encoding UTF8 -Path (Join-Path $Out "$name.txt") -Value "Convergence $version, development APK (ARM64), commit $commit (#$count), built $built"
 }
 Write-Host "Published $apk -> $Out\Convergence.apk and GridGame.apk ($([math]::Round((Get-Item $apk).Length / 1MB)) MB)" -ForegroundColor Green
 Write-Host "Play it on an emulated device: $(Join-Path (Get-MindAtticRelease) 'Android.Emulator.Suite\AndroidEmulatorSuite.exe')"

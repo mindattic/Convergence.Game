@@ -41,7 +41,8 @@ namespace Convergence.EditorTools
         /// <summary>
         /// GG-T486: the app icon from Assets/Convergence/AppIcon (Convergence.Studio/tools/make_app_icon.py): the 1024 master as
         /// the default icon for every platform, and on Android each legacy, round and adaptive (background + foreground
-        /// layer) slot gets the file drawn at its own size. Uses the generic PlatformIcon API, not
+        /// layer, plus the Android 13+ themed-icon monochrome layer) slot gets the file drawn at its own size; the TV banner slots
+        /// (Unity 7, 16:9) stay empty. Uses the generic PlatformIcon API, not
         /// UnityEditor.Android.AndroidPlatformIconKind, so the editor compiles whatever the active target is (the Android
         /// extension only loads while Android is active; see EmbedAndroidSymbols). A missing file only warns.
         /// </summary>
@@ -65,8 +66,20 @@ namespace Convergence.EditorTools
                 foreach (var icon in icons)
                 {
                     int s = icon.width;
+                    // Unity 7's Android TV adaptive banner (16:9) shares this API; the game ships no TV banner, so its
+                    // slots are cleared.
+                    if (icon.width != icon.height) { icon.SetTextures(new Texture2D[icon.maxLayerCount]); continue; }
                     if (icon.maxLayerCount >= 2)
-                        icon.SetTextures(Load($"app-icon-adaptive-back-{s}-00"), Load($"app-icon-adaptive-fore-{s}-00"));
+                    {
+                        // Background, foreground, then (Unity 7, Android 13+ themed icons) the optional monochrome layer:
+                        // SetTextures takes exactly maxLayerCount textures, and a missing monochrome stays null.
+                        var layers = new Texture2D[icon.maxLayerCount];
+                        layers[0] = Load($"app-icon-adaptive-back-{s}-00");
+                        layers[1] = Load($"app-icon-adaptive-fore-{s}-00");
+                        if (layers.Length > 2)
+                            layers[2] = AssetDatabase.LoadAssetAtPath<Texture2D>($"{AppIconFolder}app-icon-adaptive-mono-{s}-00.png");
+                        icon.SetTextures(layers);
+                    }
                     else if (kind.ToString().IndexOf("round", StringComparison.OrdinalIgnoreCase) >= 0)
                         icon.SetTexture(Load($"app-icon-round-{s}-00"));
                     else
@@ -142,13 +155,13 @@ namespace Convergence.EditorTools
             Debug.Log($"[Build] Android: max aspect {AndroidMaxAspectRatio}, cutout shortEdges, resizeable activity");
         }
 
-        /// <summary>The development APK (ARM64 + x86_64, so the emulator runs it; tools/androidcheck.py). Debug-signed.
+        /// <summary>The development APK (ARM64 only: Unity 7 dropped x86_64, so the emulator runs an ARM64 system image; tools/androidcheck.py). Debug-signed.
         /// <c>tools/build.ps1 -Platform Android -Dev</c>.</summary>
         public static void BuildAndroid()
         {
             PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Android, AndroidPackage);
             PlayerSettings.SetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
-            PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64 | AndroidArchitecture.X86_64;
+            PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
             PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
             ApplyAndroidScreen();
             EditorUserBuildSettings.buildAppBundle = false;
