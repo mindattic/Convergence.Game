@@ -19,7 +19,6 @@ namespace Convergence.Core.Content
         /// <summary>offers.json (GG-T1450): the Shop's offers, in file order (Offers tab order), and by id.</summary>
         public readonly List<OfferDef> OfferOrder = new List<OfferDef>();
         public readonly Dictionary<string, OfferDef> Offers = new Dictionary<string, OfferDef>(StringComparer.OrdinalIgnoreCase);
-        public OfferDef TryOffer(string id) => id != null && Offers.TryGetValue(id, out var o) ? o : null;
         /// <summary>banners.json (GG-T1418, §25.10.3): the summon banners, in file order, and by id.</summary>
         public readonly List<BannerDef> BannerOrder = new List<BannerDef>();
         public readonly Dictionary<string, BannerDef> Banners = new Dictionary<string, BannerDef>(StringComparer.OrdinalIgnoreCase);
@@ -66,8 +65,6 @@ namespace Convergence.Core.Content
         public readonly List<FactionDef> Factions = new List<FactionDef>();
         /// <summary>requests.json (GG-T2621): heroes met at a Stage entry who ask for an item found later, in file order.</summary>
         public readonly List<RequestDef> Requests = new List<RequestDef>();
-        public RequestDef TryRequest(string id) => id == null ? null : Requests.Find(r => string.Equals(r?.Id, id, StringComparison.OrdinalIgnoreCase));
-        /// <summary>The faction a hero class belongs to, or null.</summary>
         /// <summary>families.json (GG-T971, BIBLE §25.6.6): the hero families, in file order.</summary>
         public readonly List<FamilyDef> Families = new List<FamilyDef>();
         /// <summary>True when <see cref="ContentLoader.Load"/> found no families.json; a hand-built ContentDb has none and
@@ -97,21 +94,6 @@ namespace Convergence.Core.Content
         public FamilyDef TryFamily(string id) => id == null ? null : Families.Find(f => f != null && string.Equals(f.Id, id, StringComparison.OrdinalIgnoreCase));
         /// <summary>The family a hero class belongs to (its <see cref="ClassDef.Family"/>), or null.</summary>
         public FamilyDef FamilyOf(string classId) => TryFamily(TryClass(classId)?.Family);
-        /// <summary>GG-T1061: a family's colours, read from skillhex.json rather than written twice: the
-        /// <see cref="SkillHexStatDef.Color"/> of its wedge's <see cref="SkillHexFamilyDef.From"/> and
-        /// <see cref="SkillHexFamilyDef.To"/> corners (#rrggbb). False when there is no board, the family isn't one of its
-        /// wedges, or a corner has no colour; a UI then falls back to its own neutral tint.</summary>
-        public bool TryFamilyColors(string familyId, out string from, out string to)
-        {
-            from = to = null;
-            if (SkillHex == null || string.IsNullOrEmpty(familyId)) return false;
-            var fam = SkillHex.Families?.Find(f => f != null && string.Equals(f.Id, familyId, StringComparison.OrdinalIgnoreCase));
-            if (fam == null) return false;
-            from = SkillHex.Stats?.Find(s => s != null && string.Equals(s.Id, fam.From, StringComparison.OrdinalIgnoreCase))?.Color;
-            to = SkillHex.Stats?.Find(s => s != null && string.Equals(s.Id, fam.To, StringComparison.OrdinalIgnoreCase))?.Color;
-            if (string.IsNullOrEmpty(from) || string.IsNullOrEmpty(to)) { from = to = null; return false; }
-            return true;
-        }
         /// <summary>Every hero class id in a family, by id.</summary>
         public List<string> FamilyMembers(string familyId)
         {
@@ -121,6 +103,7 @@ namespace Convergence.Core.Content
             ids.Sort(StringComparer.OrdinalIgnoreCase);
             return ids;
         }
+        /// <summary>The faction a hero class belongs to, or null.</summary>
         public FactionDef FactionOf(string classId) => classId == null ? null : Factions.Find(f => f.Heroes.Exists(h => string.Equals(h, classId, StringComparison.OrdinalIgnoreCase)));
         public readonly Dictionary<string, CaravanUpgradeDef> Caravan = new Dictionary<string, CaravanUpgradeDef>(StringComparer.OrdinalIgnoreCase);
         /// <summary>GG-T2678: settlements.json (§34.5), by id.</summary>

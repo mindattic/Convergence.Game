@@ -17,21 +17,7 @@ namespace Convergence.Core.Battle
     /// </summary>
     public sealed class BattleRecorder
     {
-        /// <summary>v2 (2026-10-12): added optional per-turn "skillLevel"/"perfectCommand" (BotSkillProfile demo mode).
-        /// v3 (2026-10-19, GG-T98): PincerFormed events carry formation-time footprints ("Attacker1At", "Attacker2At",
-        /// "OpponentsAt", "SupportersAt"); WaveStarted/ReinforcementsArrived carry "SpawnedAt".
-        /// v4 (2026-11-23, GG-T767): top-level "turnMode" (§2.13; <see cref="CommandCodec.ReadTurnMode"/> reads a record
-        /// without it as PartyWindow).
-        /// v5 (2026-11-27, GG-T1812): top-level "rulesVersion"; "startOrbs" becomes "startMana" (points granted to every
-        /// meter before wave 1), and every state's "bank", "bankCapacity" and "charge" become "meters" (§3.1.0).
-        /// v6 (2026-11-27, GG-T1844): OrbMinted, OrbsSpent and ManaCharged events are gone; ManaGained carries "Kind"
-        /// (Grant / Earned / Siphon), "Orbs", "Participants" and "Chain", and a grant that found every meter full is a
-        /// ManaGained with Amount 0 and no meters.
-        /// v7 (2026-11-28, GG-T1926): one party mana pool (§3.1.0). Every state's "meters" becomes "mana"
-        /// ({"points", "capacity"}); "startMana" is the points in the pool before wave 1; ManaGained carries "Before",
-        /// "After", "Capacity" and "Wasted" and no longer "Meters" or "Readied".
-        /// v8 (2026-11-28, GG-T2141): a "use" command may carry "targets", a multi-pick's picks in resolve order (absent: one
-        /// pick, "target").</summary>
+        /// <summary>The record format's version, written as "schema"; bump it when a field is added.</summary>
         public const int SchemaVersion = 8;
 
         /// <summary>The battle rules a record was made under. 4 (GG-T2141): multi-pick and direction aims. 3 (GG-T1926): one party mana pool (§3.1.0). 2 (GG-T1812):

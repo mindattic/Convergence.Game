@@ -163,9 +163,6 @@ namespace Convergence.Core.World
         /// <summary>The weather at a world minute, from the seed alone.</summary>
         public WeatherKind KindAt(long worldMinutes) => KindOfSpell(SpellAt(Math.Max(worldMinutes, 0)));
 
-        /// <summary>Minutes left before the current spell is over (the kind may then stay the same).</summary>
-        public int MinutesToNextSpell => (int)(config.SpellMinutes - minutes % config.SpellMinutes);
-
         /// <summary>How far the clouds have drifted, 0 up to (not including) 1, wrapping; grows steadily with world time.</summary>
         public float CloudOffset
         {

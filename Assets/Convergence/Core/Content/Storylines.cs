@@ -94,9 +94,6 @@ namespace Convergence.Core.Content
         /// storyline (optional; the full game's own, e.g. crawl:story/cdos/pioneer; payload paragraphs in order).</summary>
         public string Pioneer;
 
-        public ChapterDef TryChapter(string id) =>
-            id == null ? null : Chapters.Find(c => c != null && string.Equals(c.Id, id, StringComparison.OrdinalIgnoreCase));
-
         /// <summary>Every crawl key the storyline names (opening, chapter cards, last card, buy page, Pioneer Pack
         /// thank-you), nulls skipped.</summary>
         public IEnumerable<string> CrawlKeys()
