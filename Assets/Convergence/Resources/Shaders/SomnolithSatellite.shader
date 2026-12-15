@@ -73,6 +73,9 @@ Shader "Convergence/SomnolithSatellite"
             viewDir = normalize(UnityWorldSpaceViewDir(i.worldPos));
         }
 
+        // Each pass compiles only its own fragment: the base pass's shadow variants (SHADOWS_SCREEN) would
+        // otherwise break the add pass's UNITY_LIGHT_ATTENUATION, which gets no shadow coordinates here.
+        #if defined(UNITY_PASS_FORWARDBASE)
         half4 fragBase (v2f i) : SV_Target
         {
             half3 albedo, specColor, normal, viewDir; half oneMinusReflectivity, smoothness;
@@ -94,6 +97,9 @@ Shader "Convergence/SomnolithSatellite"
             return c;
         }
 
+        #endif
+
+        #if defined(UNITY_PASS_FORWARDADD)
         half4 fragAdd (v2f i) : SV_Target
         {
             half3 albedo, specColor, normal, viewDir; half oneMinusReflectivity, smoothness;
@@ -116,6 +122,7 @@ Shader "Convergence/SomnolithSatellite"
             c.a = 0;
             return c;
         }
+        #endif
     ENDCG
 
     SubShader
