@@ -1,9 +1,10 @@
 // GG-T679/GG-T680: the Somnolith satellite (and MoonRig's body). Standard PBR from the Meshy maps plus a Fresnel rim in the
 // Somnolith's blue (docs/SOMNOLITH_VISUAL_SPEC.md). _MetallicGlossMap packs metallic in R and smoothness (1 - roughness) in A.
-// GG-T3045: Unity 7 dropped surface shaders, so this is the old `surface surf Standard` (noshadow, no lightmaps, no fog)
-// written out as forward vertex/fragment passes on Unity's own Standard BRDF: the base pass takes the main directional
-// light, ambient (SH) and the reflection probe; the add pass each further light. The rim uses the normal-mapped normal,
-// as the surface version's tangent-space viewDir did, and is added in the base pass only (it was Emission).
+// GG-T3050: Unity 7 removed the Built-In Render Pipeline and surface shaders, so this is one URP forward pass on URP's own
+// PBR lighting (UniversalFragmentPBR): the main light, the rig's other per-pixel lights, ambient (SH) and the reflection
+// probe; no shadows, as the rig lights cast none. The rim is emission on the normal-mapped normal, as before. The metallic
+// maps go in through URP's specular setup with the Standard shader's own dielectric reflectance for the colour space
+// (0.22 in this Gamma project, 0.04 in Linear): URP always uses 0.04, which left the body far darker than it was.
 Shader "Convergence/SomnolithSatellite"
 {
     Properties
@@ -16,142 +17,106 @@ Shader "Convergence/SomnolithSatellite"
         _RimPower ("Rim exponent", Float) = 3
         _RimIntensity ("Rim intensity", Float) = 1.5
     }
-    CGINCLUDE
-        #include "UnityCG.cginc"
-        #include "UnityPBSLighting.cginc"
-        #include "AutoLight.cginc"
-
-        sampler2D _MainTex, _MetallicGlossMap, _BumpMap;
-        float4 _MainTex_ST;
-        half _BumpScale, _RimPower, _RimIntensity;
-        half4 _RimColor;
-
-        struct appdata
-        {
-            float4 vertex : POSITION;
-            float3 normal : NORMAL;
-            float4 tangent : TANGENT;
-            float2 uv : TEXCOORD0;
-        };
-
-        struct v2f
-        {
-            float4 pos : SV_POSITION;
-            float2 uv : TEXCOORD0;
-            float3 worldPos : TEXCOORD1;
-            half3 tSpace0 : TEXCOORD2; // tangent-to-world rows
-            half3 tSpace1 : TEXCOORD3;
-            half3 tSpace2 : TEXCOORD4;
-            half3 sh : TEXCOORD5;
-        };
-
-        v2f vert (appdata v)
-        {
-            v2f o;
-            o.pos = UnityObjectToClipPos(v.vertex);
-            o.uv = TRANSFORM_TEX(v.uv, _MainTex);
-            o.worldPos = mul(unity_ObjectToWorld, v.vertex).xyz;
-            half3 n = UnityObjectToWorldNormal(v.normal);
-            half3 t = UnityObjectToWorldDir(v.tangent.xyz);
-            half3 b = cross(n, t) * v.tangent.w * unity_WorldTransformParams.w;
-            o.tSpace0 = half3(t.x, b.x, n.x);
-            o.tSpace1 = half3(t.y, b.y, n.y);
-            o.tSpace2 = half3(t.z, b.z, n.z);
-            o.sh = ShadeSHPerVertex(n, half3(0, 0, 0));
-            return o;
-        }
-
-        // The surface at this fragment: Standard's metallic setup from the two maps and the normal-mapped world normal.
-        void Surface (v2f i, out half3 albedo, out half3 specColor, out half oneMinusReflectivity, out half smoothness,
-                      out half3 normal, out half3 viewDir)
-        {
-            half4 mg = tex2D(_MetallicGlossMap, i.uv);
-            smoothness = mg.a;
-            albedo = DiffuseAndSpecularFromMetallic(tex2D(_MainTex, i.uv).rgb, mg.r, specColor, oneMinusReflectivity);
-            half3 tn = UnpackScaleNormal(tex2D(_BumpMap, i.uv), _BumpScale);
-            normal = normalize(half3(dot(i.tSpace0, tn), dot(i.tSpace1, tn), dot(i.tSpace2, tn)));
-            viewDir = normalize(UnityWorldSpaceViewDir(i.worldPos));
-        }
-
-        // Each pass compiles only its own fragment: the base pass's shadow variants (SHADOWS_SCREEN) would
-        // otherwise break the add pass's UNITY_LIGHT_ATTENUATION, which gets no shadow coordinates here.
-        #if defined(UNITY_PASS_FORWARDBASE)
-        half4 fragBase (v2f i) : SV_Target
-        {
-            half3 albedo, specColor, normal, viewDir; half oneMinusReflectivity, smoothness;
-            Surface(i, albedo, specColor, oneMinusReflectivity, smoothness, normal, viewDir);
-
-            UnityLight light;
-            light.color = _LightColor0.rgb;
-            light.dir = normalize(_WorldSpaceLightPos0.xyz);
-
-            UnityIndirect indirect;
-            indirect.diffuse = ShadeSHPerPixel(normal, i.sh, i.worldPos);
-            Unity_GlossyEnvironmentData env = UnityGlossyEnvironmentSetup(smoothness, viewDir, normal, specColor);
-            indirect.specular = Unity_GlossyEnvironment(UNITY_PASS_TEXCUBE(unity_SpecCube0), unity_SpecCube0_HDR, env);
-
-            half4 c = UNITY_BRDF_PBS(albedo, specColor, oneMinusReflectivity, smoothness, normal, viewDir, light, indirect);
-            half rim = 1 - saturate(dot(viewDir, normal));
-            c.rgb += _RimColor.rgb * _RimIntensity * pow(rim, _RimPower);
-            c.a = 1;
-            return c;
-        }
-
-        #endif
-
-        #if defined(UNITY_PASS_FORWARDADD)
-        half4 fragAdd (v2f i) : SV_Target
-        {
-            half3 albedo, specColor, normal, viewDir; half oneMinusReflectivity, smoothness;
-            Surface(i, albedo, specColor, oneMinusReflectivity, smoothness, normal, viewDir);
-
-            UnityLight light;
-            #if defined(POINT) || defined(SPOT) || defined(POINT_COOKIE)
-                light.dir = normalize(_WorldSpaceLightPos0.xyz - i.worldPos);
-            #else
-                light.dir = normalize(_WorldSpaceLightPos0.xyz);
-            #endif
-            UNITY_LIGHT_ATTENUATION(atten, 0, i.worldPos);
-            light.color = _LightColor0.rgb * atten;
-
-            UnityIndirect indirect;
-            indirect.diffuse = 0;
-            indirect.specular = 0;
-
-            half4 c = UNITY_BRDF_PBS(albedo, specColor, oneMinusReflectivity, smoothness, normal, viewDir, light, indirect);
-            c.a = 0;
-            return c;
-        }
-        #endif
-    ENDCG
-
     SubShader
     {
-        Tags { "RenderType" = "Opaque" }
+        Tags { "RenderType" = "Opaque" "RenderPipeline" = "UniversalPipeline" }
         LOD 300
 
         Pass
         {
-            Tags { "LightMode" = "ForwardBase" }
-            CGPROGRAM
-            #pragma vertex vert
-            #pragma fragment fragBase
-            #pragma target 3.0
-            #pragma multi_compile_fwdbase nolightmap nodynlightmap nodirlightmap
-            ENDCG
-        }
+            Name "ForwardLit"
+            Tags { "LightMode" = "UniversalForward" }
 
-        Pass
-        {
-            Tags { "LightMode" = "ForwardAdd" }
-            Blend One One
-            ZWrite Off
-            CGPROGRAM
+            HLSLPROGRAM
             #pragma vertex vert
-            #pragma fragment fragAdd
+            #pragma fragment frag
             #pragma target 3.0
-            #pragma multi_compile_fwdadd
-            ENDCG
+            #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
+
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+
+            TEXTURE2D(_MainTex); SAMPLER(sampler_MainTex);
+            TEXTURE2D(_MetallicGlossMap); SAMPLER(sampler_MetallicGlossMap);
+            TEXTURE2D(_BumpMap); SAMPLER(sampler_BumpMap);
+
+            CBUFFER_START(UnityPerMaterial)
+                float4 _MainTex_ST;
+                half4 _RimColor;
+                half _BumpScale, _RimPower, _RimIntensity;
+            CBUFFER_END
+
+            struct Attributes
+            {
+                float4 positionOS : POSITION;
+                float3 normalOS : NORMAL;
+                float4 tangentOS : TANGENT;
+                float2 uv : TEXCOORD0;
+            };
+
+            struct Varyings
+            {
+                float4 positionCS : SV_POSITION;
+                float2 uv : TEXCOORD0;
+                float3 positionWS : TEXCOORD1;
+                half3 normalWS : TEXCOORD2;
+                half4 tangentWS : TEXCOORD3; // w: bitangent sign
+            };
+
+            Varyings vert (Attributes v)
+            {
+                Varyings o;
+                VertexPositionInputs p = GetVertexPositionInputs(v.positionOS.xyz);
+                VertexNormalInputs n = GetVertexNormalInputs(v.normalOS, v.tangentOS);
+                o.positionCS = p.positionCS;
+                o.positionWS = p.positionWS;
+                o.uv = TRANSFORM_TEX(v.uv, _MainTex);
+                o.normalWS = n.normalWS;
+                o.tangentWS = half4(n.tangentWS, v.tangentOS.w * GetOddNegativeScale());
+                return o;
+            }
+
+            half4 frag (Varyings i) : SV_Target
+            {
+                half4 mg = SAMPLE_TEXTURE2D(_MetallicGlossMap, sampler_MetallicGlossMap, i.uv);
+                half3 normalTS = UnpackNormalScale(SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, i.uv), _BumpScale);
+                half3 bitangent = i.tangentWS.w * cross(i.normalWS, i.tangentWS.xyz);
+                half3 normalWS = NormalizeNormalPerPixel(TransformTangentToWorld(normalTS, half3x3(i.tangentWS.xyz, bitangent, i.normalWS)));
+                half3 viewWS = GetWorldSpaceNormalizeViewDir(i.positionWS);
+
+                InputData input = (InputData)0;
+                input.positionWS = i.positionWS;
+                input.positionCS = i.positionCS;
+                input.normalWS = normalWS;
+                input.viewDirectionWS = viewWS;
+                input.shadowCoord = float4(0, 0, 0, 0);
+                input.shadowMask = half4(1, 1, 1, 1);
+                input.bakedGI = SampleSH(normalWS);
+                input.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(i.positionCS);
+
+                #ifdef UNITY_COLORSPACE_GAMMA
+                    const half dielectric = 0.220916301; // unity_ColorSpaceDielectricSpec, Gamma
+                #else
+                    const half dielectric = 0.04;
+                #endif
+                half3 baseColor = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv).rgb;
+
+                SurfaceData surface = (SurfaceData)0;
+                surface.specular = lerp(half3(dielectric, dielectric, dielectric), baseColor, mg.r);
+                surface.albedo = baseColor * (1 - mg.r); // URP scales it by 1 - reflectivity(specular) itself
+                surface.smoothness = mg.a;
+                surface.normalTS = normalTS;
+                surface.occlusion = 1;
+                surface.alpha = 1;
+                half rim = 1 - saturate(dot(viewWS, normalWS));
+                surface.emission = _RimColor.rgb * _RimIntensity * pow(rim, _RimPower);
+
+                // specular setup, specular highlights, no premultiply, no clear coat, no shadows, opaque, reflections
+                half4 c = UniversalFragmentPBR(input, surface, true, true, false, false, false, false, true);
+                c.a = 1;
+                return c;
+            }
+            ENDHLSL
         }
     }
     FallBack Off
