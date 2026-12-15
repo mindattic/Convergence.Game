@@ -311,7 +311,7 @@ namespace Convergence.EditorTools
         {
             try
             {
-                var t = AppDomain.CurrentDomain.GetAssemblies()
+                var t = UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies()
                     .Select(a => a.GetType("UnityEditor.Android.UserBuildSettings+DebugSymbols", false))
                     .FirstOrDefault(x => x != null);
                 if (t == null) { Debug.LogWarning("[Build] Android: no DebugSymbols settings; bundle without native symbols"); return; }
@@ -557,9 +557,14 @@ namespace Convergence.EditorTools
         /// (tools/build.ps1 -Demo).</summary>
         private static bool DemoBuild => CommandLine("-demo") || Environment.GetEnvironmentVariable("GG_DEMO") == "1";
 
-        private static string[] Defines(bool store)
+        /// <summary>Unity 7 dropped DEVELOPMENT_BUILD (UAC0009), so a development player gets the game's own
+        /// <see cref="DevDefine"/>, which every dev-only block (automation server, scenario lander, audits) guards on.</summary>
+        public const string DevDefine = "CONVERGENCE_DEV";
+
+        private static string[] Defines(bool store, bool development)
         {
             var d = new System.Collections.Generic.List<string>();
+            if (development) d.Add(DevDefine);
             if (store) d.Add(Convergence.App.Dev.DevOptions.StoreDefine);
             if (DemoBuild) d.Add(Convergence.App.Demo.Define);
             return d.Count > 0 ? d.ToArray() : null;
@@ -572,14 +577,22 @@ namespace Convergence.EditorTools
             SyncProse();
             SyncPrivateAssets();
             EnsureScene();
-            Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(output)) ?? ".");
+            var outDir = Path.GetDirectoryName(Path.GetFullPath(output)) ?? ".";
+            // Unity 7 (CoreCLR) refuses to build over a Mono player; a folder holding one (its MonoBleedingEdge runtime)
+            // is our own stale output from Unity 6, so it is cleared first.
+            if (Directory.Exists(Path.Combine(outDir, "MonoBleedingEdge")))
+            {
+                Debug.Log("[Build] clearing a Unity 6 (Mono) player from " + outDir);
+                Directory.Delete(outDir, true);
+            }
+            Directory.CreateDirectory(outDir);
             var options = new BuildPlayerOptions
             {
                 scenes = new[] { ScenePath },
                 locationPathName = output,
                 target = target,
                 options = development ? BuildOptions.Development | BuildOptions.AllowDebugging : BuildOptions.None,
-                extraScriptingDefines = Defines(store),
+                extraScriptingDefines = Defines(store, development),
             };
             if (store) Debug.Log("[Build] store build: Developer options compiled out (GG-T2446)");
             if (DemoBuild) Debug.Log("[Build] demo build: " + Convergence.App.Demo.Define + " (GG-T2913, docs/DEMO.md)");

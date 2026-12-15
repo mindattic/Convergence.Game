@@ -193,7 +193,7 @@ namespace Convergence.App
             else if (CommandLine.Has("-automation")) Router.ResetTo(new TitleScreen());
             else Router.ResetTo(new SplashScreen()); // GG-T1322: the studio logo, then the Title (GG-T1345: Create Profile on a first run)
 
-#if DEVELOPMENT_BUILD || UNITY_EDITOR
+#if CONVERGENCE_DEV || UNITY_EDITOR
             Automation.AutomationServer.TryStart(this);
             Automation.AutomationServer.TryStartWebBridge(); // GG-T1783: name taps for tools/webcheck.mjs in the browser
 #endif
@@ -279,7 +279,7 @@ namespace Convergence.App
             Dev.DevOptions.SyncBadge(Stage); // GG-T1938: DEV in the corner while Developer cheats are on
 
             FitStage();
-#if DEVELOPMENT_BUILD
+#if CONVERGENCE_DEV
             if (CommandLine.Has("-traceInput"))
             {
                 root.RegisterCallback<PointerDownEvent>(e => Debug.Log($"[Input] down at {e.position} target={(e.target as VisualElement)?.name}/{(e.target as VisualElement)?.GetType().Name} id={e.pointerId}"), TrickleDown.TrickleDown);
@@ -769,7 +769,7 @@ namespace Convergence.App
             get
             {
                 if (allowed.HasValue) return allowed.Value;
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
+#if UNITY_EDITOR || CONVERGENCE_DEV
                 allowed = true;
 #else
                 allowed = RawHas(EnableDebugOptions);

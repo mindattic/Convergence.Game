@@ -415,7 +415,7 @@ anything older than the iPhone XS/XR.
 
 ## Release player audit (2026-11-25, GG-T1120)
 
-A code read of `origin/main` for what a non-development player (no `DEVELOPMENT_BUILD`, no editor) exposes. No player
+A code read of `origin/main` for what a non-development player (no `CONVERGENCE_DEV` (Unity 7 dropped `DEVELOPMENT_BUILD`), no editor) exposes. No player
 was built or launched for it (build-only checks, no Unity); run `pwsh tools/build.ps1 -Release -SkipProse` as part of
 the owner's phone check (GG-T1123).
 
@@ -426,7 +426,7 @@ the owner's phone check (GG-T1123).
   `-automation`, `-turnMode`, `-skill` and the headless session do nothing. The profile folder is pinned to
   `persistentDataPath/Profiles` (`OpenProfiles`). Unity.Shared's own `--headless`, `-muted` and `-profiles-root`
   readers are not behind that gate (GG-T1125).
-- **AutomationServer** (all three files) is inside `#if DEVELOPMENT_BUILD || UNITY_EDITOR`, and so is its one call in
+- **AutomationServer** (all three files) is inside `#if CONVERGENCE_DEV || UNITY_EDITOR`, and so is its one call in
   `GameApp.Awake`; it also needs `-automation PORT`. Not in a release binary.
 - **Diamond store**: `DiamondStores.Choose` uses the free `DevDiamondStore` only for the editor or `Debug.isDebugBuild`;
   release is `UnityIapDiamondStore` on Android/iOS (with `GG_IAP`), else `UnconnectedDiamondStore` ("Store not
