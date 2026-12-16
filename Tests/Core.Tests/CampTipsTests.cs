@@ -49,12 +49,12 @@ namespace Convergence.Tests
             var c = TestKit.Real;
             var s = Progression.NewGame(c, "T");
             var tip = CampTips.For("blacksmith");
-            Assert.That(CampTips.Resolve(c, s, tip), Is.SameAs(tip), "no worn gear: the tip reads as written");
+            Assert.That(CampTips.Resolve(c, s, tip).Text, Is.EqualTo(CampTips.Worded(c, tip).Text), "no worn gear: the tip reads as written");
             var worn = CampNpcTests.WearLeadWeapon(c, s, 0.5f);
             var resolved = CampTips.Resolve(c, s, tip);
             Assert.That(resolved.Target, Is.EqualTo(Repair.RowNameFor(s.Party[0], Convergence.Core.Content.EquipmentSlot.Weapon)));
             Assert.That(resolved.Text, Does.Contain(worn.Item.Name).And.Contain((int)System.Math.Round(worn.Fraction * 100) + "%"));
-            Assert.That(CampTips.Resolve(c, s, CampTips.For("shop")), Is.SameAs(CampTips.For("shop")), "other tips are untouched");
+            Assert.That(CampTips.Resolve(c, s, CampTips.For("shop")).Text, Is.EqualTo(CampTips.Worded(c, CampTips.For("shop")).Text), "other tips are untouched");
         }
 
         [Test]
@@ -63,7 +63,7 @@ namespace Convergence.Tests
             var c = TestKit.Real;
             var s = Progression.NewGame(c, "T");
             var tip = CampTips.For("alchemist");
-            Assert.That(CampTips.Resolve(c, s, tip), Is.SameAs(tip), "no loot: the tip reads as written");
+            Assert.That(CampTips.Resolve(c, s, tip).Text, Is.EqualTo(CampTips.Worded(c, tip).Text), "no loot: the tip reads as written");
             s.AddItem("mat_wolf_pelt", 1); s.AddItem("mat_tattered_cloth", 1);
             var noBottle = CampTips.Resolve(c, s, tip);
             Assert.That(noBottle.Target, Is.EqualTo("recipe-recipe_bottle_healing"));
@@ -93,7 +93,7 @@ namespace Convergence.Tests
             Assert.That(ready.Text, Does.Contain("Training Rapier").And.Contain("2 Broken Blade").And.Contain("Tap Craft"));
             Assert.That(ready.Text, Does.Contain(c.Class(Forging.First(c, s).Hero.ClassId).Name));
             s.Flags.Add(Forging.FirstForgeFlag);
-            Assert.That(CampTips.Resolve(c, s, tip), Is.SameAs(tip), "after the first forge the tip reads as written");
+            Assert.That(CampTips.Resolve(c, s, tip).Text, Is.EqualTo(CampTips.Worded(c, tip).Text), "after the first forge the tip reads as written");
         }
 
         [Test]
@@ -105,7 +105,7 @@ namespace Convergence.Tests
             s.Gold = 200;
             var tip = CampTips.For(Forging.ArmorTipStation);
             Assert.That(tip, Is.Not.Null, "the Forge has an armor tip");
-            Assert.That(CampTips.Resolve(c, s, tip), Is.SameAs(tip), "before the first weapon there's no armor step");
+            Assert.That(CampTips.Resolve(c, s, tip).Text, Is.EqualTo(CampTips.Worded(c, tip).Text), "before the first weapon there's no armor step");
             s.Flags.Add(Forging.FirstForgeFlag);
             s.AddItem("mat_leather", 1);
             var short1 = CampTips.Resolve(c, s, tip);
@@ -116,7 +116,7 @@ namespace Convergence.Tests
             Assert.That(ready.Target, Is.EqualTo(CampTips.CraftButton));
             Assert.That(ready.Text, Does.Contain("Wayfarer's Trousers").And.Contain("2 Leather").And.Contain("Barbarian").And.Contain("Tap Craft"));
             s.Flags.Add(Forging.FirstArmorFlag);
-            Assert.That(CampTips.Resolve(c, s, tip), Is.SameAs(tip), "after the first armor the tip reads as written");
+            Assert.That(CampTips.Resolve(c, s, tip).Text, Is.EqualTo(CampTips.Worded(c, tip).Text), "after the first armor the tip reads as written");
         }
 
         /// <summary>GG-T179 (§25.0.8): once the first armor piece is worn, the Enchantress's tip walks binding the first
@@ -128,7 +128,7 @@ namespace Convergence.Tests
             var s = Progression.NewGame(c, "T");
             CampNpcs.JoinAll(s);
             var tip = CampTips.For("enchantress");
-            Assert.That(CampTips.Resolve(c, s, tip), Is.SameAs(tip), "no armor worn: the tip reads as written");
+            Assert.That(CampTips.Resolve(c, s, tip).Text, Is.EqualTo(CampTips.Worded(c, tip).Text), "no armor worn: the tip reads as written");
             s.Flags.Add(Forging.FirstForgeFlag);
             s.Gold = 200;
             s.AddItem("mat_leather", 2); s.AddItem("mat_wolf_pelt", 1);
@@ -143,7 +143,7 @@ namespace Convergence.Tests
             Assert.That(ready.Text, Does.Contain("Regeneration").And.Contain("Barbarian").And.Contain("Tap Enchant"));
             var plan = ArmorEnchanting.First(c, s);
             Assert.That(ArmorEnchanting.Enchant(c, s, plan.Target.Hero, plan.Target.Slot, plan.Enchant).Ok, Is.True);
-            Assert.That(CampTips.Resolve(c, s, tip), Is.SameAs(tip), "after the first enchant the tip reads as written");
+            Assert.That(CampTips.Resolve(c, s, tip).Text, Is.EqualTo(CampTips.Worded(c, tip).Text), "after the first enchant the tip reads as written");
         }
 
         /// <summary>GG-T180 (§25.0.9): once the first armor enchant is bound, the Abilities screen's training tip names the
@@ -159,7 +159,7 @@ namespace Convergence.Tests
                 var s = Progression.NewGame(c, "T");
                 var tip = CampTips.For(Training.TipStation);
                 Assert.That(Training.Step(s), Is.False, "no enchant yet: training isn't introduced");
-                Assert.That(CampTips.Resolve(c, s, tip), Is.SameAs(tip));
+                Assert.That(CampTips.Resolve(c, s, tip).Text, Is.EqualTo(CampTips.Worded(c, tip).Text));
                 s.Flags.Add(ArmorEnchanting.FirstEnchantFlag);
                 var plan = Training.First(c, s);
                 Assert.That(plan, Is.Not.Null);
@@ -168,7 +168,7 @@ namespace Convergence.Tests
                 string hero = c.Class(plan.Hero.ClassId).Name;
                 Assert.That(ready.Text, Does.Contain(plan.Skill.Name).And.Contain(hero).And.Contain("free").And.Contain("Tap Learn"));
                 Assert.That(Training.Teach(c, s).Ok, Is.True);
-                Assert.That(CampTips.Resolve(c, s, tip), Is.SameAs(tip), "after the first skill the tip reads as written");
+                Assert.That(CampTips.Resolve(c, s, tip).Text, Is.EqualTo(CampTips.Worded(c, tip).Text), "after the first skill the tip reads as written");
             }
             finally { Features.Enchanter = was; }
         }
@@ -208,10 +208,10 @@ namespace Convergence.Tests
         public void Every_tip_has_one_station_a_title_and_a_sentence()
         {
             Assert.That(CampTips.All.Select(t => t.Station).Distinct().Count(), Is.EqualTo(CampTips.All.Count));
-            foreach (var t in CampTips.All)
+            foreach (var t in CampTips.All.Select(t => CampTips.Worded(TestKit.Real, t)))
             {
-                Assert.That(t.Title, Is.Not.Empty, t.Station);
-                Assert.That(t.Text, Is.Not.Empty, t.Station);
+                Assert.That(t.Title, Is.Not.Empty.And.Not.StartWith("(missing text"), t.Station);
+                Assert.That(t.Text, Is.Not.Empty.And.Not.StartWith("(missing text"), t.Station);
             }
         }
     }

@@ -9,6 +9,8 @@ namespace Convergence.Meta
     {
         /// <summary>The station's screen id (HubPage.Id): "shop", "blacksmith", …</summary>
         public string Station;
+        /// <summary>GG-T3330: the words come from Prose (ui:camptip/&lt;station&gt;/title and /text) through
+        /// <see cref="CampTips.Resolve"/>; the table in <see cref="CampTips.All"/> holds none.</summary>
         public string Title;
         /// <summary>One sentence: the station's single most important action.</summary>
         public string Text;
@@ -20,51 +22,27 @@ namespace Convergence.Meta
     /// The camp tutorial (GG-T173, bible §25.14): the first time the player opens a Camp station, a one-time prompt
     /// points at the thing to do there. Seen tips are kept in <see cref="SaveData.SeenCampTips"/> so they never
     /// repeat; Settings › How to play can replay them. The onboarding chain (GG-T174…T180) refines the text and the
-    /// order stations open in; this table is the single place that wording lives.
+    /// order stations open in; the words are Prose's (ui:camptip/*, GG-T3330).
     /// </summary>
     public static class CampTips
     {
         public static readonly IReadOnlyList<CampTip> All = new[]
         {
-            new CampTip { Station = "shop", Title = "The Merchant",
-                Text = "Spend your first battle gold on Healing Potions: tap + to add some, then Buy. Sell, on the Merchant's menu, turns spare drops back into gold.",
-                Target = "cart-plus-healing_potion_basic" },
-            new CampTip { Station = "blacksmith", Title = "The Blacksmith",
-                Text = "Gear wears down in battle. Tap a worn piece to mend it before it shatters.",
-                Target = "repair-" },
-            new CampTip { Station = Forging.TipStation, Title = "The Forge",
-                Text = "Forge gear from what enemies drop. Pick a recipe, then Craft.",
-                Target = "recipe-" },
-            new CampTip { Station = Forging.ArmorTipStation, Title = "Forge Armor",
-                Text = "Armor recipes are open. Forge a set piece from what enemies drop, then Craft.",
-                Target = "recipe-" },
-            new CampTip { Station = "alchemist", Title = "The Alchemist",
-                Text = "Brew potions from what enemies drop — far cheaper than buying them. Pick a recipe, then Brew.",
-                Target = "recipe-" },
-            new CampTip { Station = "enchantress", Title = "The Enchantress",
-                Text = "Bind a rune into a piece of worn armor to give its wearer a lasting passive. Pick a piece and an enchant, then Enchant.",
-                Target = ArmorEnchanting.PieceRowPrefix },
+            new CampTip { Station = "shop", Target = "cart-plus-healing_potion_basic" },
+            new CampTip { Station = "blacksmith", Target = "repair-" },
+            new CampTip { Station = Forging.TipStation, Target = "recipe-" },
+            new CampTip { Station = Forging.ArmorTipStation, Target = "recipe-" },
+            new CampTip { Station = "alchemist", Target = "recipe-" },
+            new CampTip { Station = "enchantress", Target = ArmorEnchanting.PieceRowPrefix },
             // GG-T2458: the Weapons tab, once, after the first armor enchant (CampTips.EnchantWeaponsTipStation).
-            new CampTip { Station = EnchantWeaponsTipStation, Title = "Weapon Enchants",
-                Text = "A weapon enchant remakes a weapon in an element such as Flame or Frost, so its hits strike with it. Stronger enchants open as the Alchemist's rank rises.",
-                Target = RecipeRowPrefix },
-            new CampTip { Station = "abilities", Title = "Training",
-                Text = "Learn new skills and spells here, then set them on a hero's bar so they can use them in battle.",
-                Target = null },
-            new CampTip { Station = Training.TipStation, Title = "Train a Skill",
-                Text = "Training is open: take a new skill on a hero's skill board, then set it on the battle bar. Tap Learn.",
-                Target = CraftButton },
+            new CampTip { Station = EnchantWeaponsTipStation, Target = RecipeRowPrefix },
+            new CampTip { Station = "abilities", Target = null },
+            new CampTip { Station = Training.TipStation, Target = CraftButton },
             // GG-T539: the Summon Circle's first visit walks its one action.
-            new CampTip { Station = "summon", Title = "The Summon Circle",
-                Text = "Draw to call a new hero to the caravan. The odds of every hero are listed before you pay.",
-                Target = "summon-draw" },
+            new CampTip { Station = "summon", Target = "summon-draw" },
             // GG-T2061: Heroes › Equip, the first time the bag holds an upgrade, points once at Auto-equip best (GG-T1972).
-            new CampTip { Station = AutoEquipTipStation, Title = "Auto-equip",
-                Text = "Auto-equip best puts the strongest piece in your bag into every slot it beats. Tap it, then tap again to confirm.",
-                Target = AutoEquipButton },
-            new CampTip { Station = "bounties", Title = "Bounties",
-                Text = "Take a hunt, then play the stage its clue names. Kill the marked target (the skull) and come back here to Claim.",
-                Target = "bounty-" },
+            new CampTip { Station = AutoEquipTipStation, Target = AutoEquipButton },
+            new CampTip { Station = "bounties", Target = "bounty-" },
         };
 
         public static CampTip For(string station) => All.FirstOrDefault(t => t.Station == station);
@@ -84,6 +62,7 @@ namespace Convergence.Meta
         public static CampTip Resolve(ContentDb c, SaveData s, CampTip tip)
         {
             if (tip == null || c == null) return tip;
+            tip = Worded(c, tip);
             if (tip.Station == "alchemist") return ResolveAlchemist(c, s, tip);
             if (tip.Station == Forging.TipStation) return ResolveForge(c, s, tip);
             if (tip.Station == Forging.ArmorTipStation) return ResolveArmor(c, s, tip);
@@ -99,9 +78,23 @@ namespace Convergence.Meta
             return new CampTip
             {
                 Station = tip.Station, Title = tip.Title, Target = worn.RowName,
-                Text = $"{hero}'s {worn.Item.Name} is worn down to {pct}%. Tap it to repair it before it shatters in battle.",
+                Text = c.Ui("camptip/blacksmith/worn", ("hero", hero), ("item", worn.Item.Name), ("pct", pct)),
             };
         }
+
+        /// <summary>A table tip with its Prose title and sentence (GG-T3330).</summary>
+        public static CampTip Worded(ContentDb c, CampTip tip) => tip == null ? null : new CampTip
+        {
+            Station = tip.Station, Target = tip.Target,
+            Title = c.Ui("camptip/" + tip.Station + "/title"), Text = c.Ui("camptip/" + tip.Station + "/text"),
+        };
+
+        /// <summary>"a and b and c", the joiner from Prose.</summary>
+        private static string And(ContentDb c, IEnumerable<string> parts) =>
+            parts.Aggregate((a, b) => c.Ui("camptip/and", ("a", a), ("b", b)));
+
+        /// <summary>"2 more Leather": what is still short for a recipe.</summary>
+        private static string More(ContentDb c, int n, string what) => c.Ui("camptip/more", ("n", n), ("item", what));
 
         /// <summary>The Alchemist's tip (GG-T176, §25.0.5) walks the first brew: with a bottle recipe brewable now
         /// (<see cref="Brewing.FirstBrew"/>, which his screen preselects) it names the potion and what goes in, says what
@@ -111,7 +104,7 @@ namespace Convergence.Meta
             var r = Brewing.FirstBrew(c, s);
             var result = r != null ? c.TryItem(r.Result) : null;
             if (result == null) return tip;
-            string loot = string.Join(" and ", r.Inputs.Where(i => i.Item != ContentLoader.EmptyBottle)
+            string loot = And(c, r.Inputs.Where(i => i.Item != ContentLoader.EmptyBottle)
                 .Select(i => (i.Count > 1 ? i.Count + " " : "") + (c.TryItem(i.Item)?.Name ?? i.Item)));
             bool ready = Crafting.HasInputs(s, r) && s.Gold >= r.Gold;
             return new CampTip
@@ -119,8 +112,8 @@ namespace Convergence.Meta
                 Station = tip.Station, Title = tip.Title,
                 Target = ready ? CraftButton : RecipeRowPrefix + r.Id,
                 Text = ready
-                    ? $"An Empty Bottle with your {loot} makes a {result.Name} (the Merchant charges {Brewing.BuyCost(c, r)} G). Tap Brew."
-                    : $"Your {loot} make a {result.Name}: buy an Empty Bottle from the Merchant for a few coins, then brew it here.",
+                    ? c.Ui("camptip/alchemist/ready", ("loot", loot), ("result", result.Name), ("gold", Brewing.BuyCost(c, r)))
+                    : c.Ui("camptip/alchemist/no-bottle", ("loot", loot), ("result", result.Name)),
             };
         }
 
@@ -135,19 +128,19 @@ namespace Convergence.Meta
             string Name(ItemCount i) => c.TryItem(i.Item)?.Name ?? i.Item;
             if (plan.Ready)
             {
-                string loot = string.Join(" and ", plan.Recipe.Inputs.Select(i => (i.Count > 1 ? i.Count + " " : "") + Name(i)));
+                string loot = And(c, plan.Recipe.Inputs.Select(i => (i.Count > 1 ? i.Count + " " : "") + Name(i)));
                 return new CampTip
                 {
                     Station = tip.Station, Title = tip.Title, Target = CraftButton,
-                    Text = $"Your {loot} make a {plan.Weapon.Name} for the {hero}, and the smith charges nothing for a first weapon. Tap Craft and the {hero} equips it.",
+                    Text = c.Ui("camptip/blacksmith-forge/ready", ("loot", loot), ("weapon", plan.Weapon.Name), ("hero", hero)),
                 };
             }
-            string missing = string.Join(" and ", plan.Recipe.Inputs.Where(i => s.Count(i.Item) < i.Count)
-                .Select(i => (i.Count - s.Count(i.Item)) + " more " + Name(i)));
+            string missing = And(c, plan.Recipe.Inputs.Where(i => s.Count(i.Item) < i.Count)
+                .Select(i => More(c, i.Count - s.Count(i.Item), Name(i))));
             return new CampTip
             {
                 Station = tip.Station, Title = tip.Title, Target = RecipeRowPrefix + plan.Recipe.Id,
-                Text = $"A {plan.Weapon.Name} would suit the {hero}, free to forge from battle drops. Bring back {missing}, then Craft it here.",
+                Text = c.Ui("camptip/blacksmith-forge/short", ("weapon", plan.Weapon.Name), ("hero", hero), ("missing", missing)),
             };
         }
 
@@ -161,24 +154,24 @@ namespace Convergence.Meta
             if (plan == null) return tip;
             string hero = c.TryClass(plan.Hero.ClassId)?.Name ?? plan.Hero.ClassId;
             string set = c.TryArmorSetOf(plan.Weapon.Id)?.Name;
-            string piece = plan.Weapon.Name + (set != null && !plan.Weapon.Name.StartsWith(set) ? $" ({set} set)" : "");
+            string piece = set != null && !plan.Weapon.Name.StartsWith(set) ? c.Ui("camptip/piece-of-set", ("piece", plan.Weapon.Name), ("set", set)) : plan.Weapon.Name;
             string Name(ItemCount i) => c.TryItem(i.Item)?.Name ?? i.Item;
             if (plan.Ready)
             {
-                string loot = string.Join(" and ", plan.Recipe.Inputs.Select(i => (i.Count > 1 ? i.Count + " " : "") + Name(i)));
+                string loot = And(c, plan.Recipe.Inputs.Select(i => (i.Count > 1 ? i.Count + " " : "") + Name(i)));
                 return new CampTip
                 {
                     Station = tip.Station, Title = tip.Title, Target = CraftButton,
-                    Text = $"Armor recipes are open. Your {loot} make {piece} for the {hero}, the first piece of a set. Tap Craft and the {hero} wears it.",
+                    Text = c.Ui("camptip/blacksmith-armor/ready", ("loot", loot), ("piece", piece), ("hero", hero)),
                 };
             }
             var short1 = plan.Recipe.Inputs.Where(i => s.Count(i.Item) < i.Count)
-                .Select(i => (i.Count - s.Count(i.Item)) + " more " + Name(i)).ToList();
-            if (s.Gold < plan.Recipe.Gold) short1.Add($"{plan.Recipe.Gold - s.Gold} more gold");
+                .Select(i => More(c, i.Count - s.Count(i.Item), Name(i))).ToList();
+            if (s.Gold < plan.Recipe.Gold) short1.Add(c.Ui("camptip/more-gold", ("n", plan.Recipe.Gold - s.Gold)));
             return new CampTip
             {
                 Station = tip.Station, Title = tip.Title, Target = RecipeRowPrefix + plan.Recipe.Id,
-                Text = $"Armor recipes are open. {piece} would suit the {hero}. Bring back {string.Join(" and ", short1)}, then Craft it here.",
+                Text = c.Ui("camptip/blacksmith-armor/short", ("piece", piece), ("hero", hero), ("missing", And(c, short1))),
             };
         }
 
@@ -194,19 +187,19 @@ namespace Convergence.Meta
             string Name(ItemCount i) => c.TryItem(i.Item)?.Name ?? i.Item;
             if (plan.Ready)
             {
-                string loot = string.Join(" and ", plan.Enchant.Inputs.Select(i => (i.Count > 1 ? i.Count + " " : "") + Name(i)));
+                string loot = And(c, plan.Enchant.Inputs.Select(i => (i.Count > 1 ? i.Count + " " : "") + Name(i)));
                 return new CampTip
                 {
                     Station = tip.Station, Title = tip.Title, Target = CraftButton,
-                    Text = $"Your {loot} bind {plan.Enchant.Name} into the {hero}'s {plan.Target.Item.Name}: {passive} while it's worn, and the first rune is free. Tap Enchant.",
+                    Text = c.Ui("camptip/enchantress/ready", ("loot", loot), ("enchant", plan.Enchant.Name), ("hero", hero), ("item", plan.Target.Item.Name), ("passive", passive)),
                 };
             }
-            string missing = string.Join(" and ", plan.Enchant.Inputs.Where(i => s.Count(i.Item) < i.Count)
-                .Select(i => (i.Count - s.Count(i.Item)) + " more " + Name(i)));
+            string missing = And(c, plan.Enchant.Inputs.Where(i => s.Count(i.Item) < i.Count)
+                .Select(i => More(c, i.Count - s.Count(i.Item), Name(i))));
             return new CampTip
             {
                 Station = tip.Station, Title = tip.Title, Target = ArmorEnchanting.EnchantRowPrefix + plan.Enchant.Id,
-                Text = $"{plan.Enchant.Name} would give the {hero}'s {plan.Target.Item.Name} {passive}, and the first rune is free. Bring back {missing}, then Enchant it here.",
+                Text = c.Ui("camptip/enchantress/short", ("enchant", plan.Enchant.Name), ("hero", hero), ("item", plan.Target.Item.Name), ("passive", passive), ("missing", missing)),
             };
         }
 
@@ -218,11 +211,10 @@ namespace Convergence.Meta
             var plan = Training.First(c, s);
             if (plan == null) return tip;
             string hero = c.TryClass(plan.Hero.ClassId)?.Name ?? plan.Hero.ClassId;
-            string where = plan.Slot >= 0 ? $" and it goes straight onto the battle bar (slot {plan.Slot + 1})" : "";
             return new CampTip
             {
                 Station = tip.Station, Title = tip.Title, Target = CraftButton,
-                Text = $"Heroes grow new skills on the skill board. The {hero} can take the {plan.Skill.Name} node: the first lesson is free, no skill points{where}. Tap Learn.",
+                Text = c.Ui(plan.Slot >= 0 ? "camptip/abilities-learn/first-slot" : "camptip/abilities-learn/first", ("hero", hero), ("skill", plan.Skill.Name), ("slot", plan.Slot + 1)),
             };
         }
 

@@ -34667,6 +34667,552 @@
         "context": "the training tip's verb in the camp tip's Tap {name}"
       }
     },
+    "ui:camptip/abilities-learn/first": {
+      "key": "ui:camptip/abilities-learn/first",
+      "id": "description-ui-camptip-abilities-learn-first",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7f0a05f3b0a52910fbb1199f61294f2bd6a18274c2e774708f42747c50888cc2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Heroes grow new skills on the skill board. The {hero} can take the {skill} node: the first lesson is free, no skill points. Tap Learn.",
+        "context": "Training camp tip naming the first free skill"
+      }
+    },
+    "ui:camptip/abilities-learn/first-slot": {
+      "key": "ui:camptip/abilities-learn/first-slot",
+      "id": "description-ui-camptip-abilities-learn-first-slot",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bd322042180b216363bd21c2409e603ae7c70ffda624dd32e25c661a6f1d0dc8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Heroes grow new skills on the skill board. The {hero} can take the {skill} node: the first lesson is free, no skill points and it goes straight onto the battle bar (slot {slot}). Tap Learn.",
+        "context": "Training camp tip naming the first free skill and its battle bar slot"
+      }
+    },
+    "ui:camptip/abilities-learn/text": {
+      "key": "ui:camptip/abilities-learn/text",
+      "id": "description-ui-camptip-abilities-learn-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7888900a5018294fa993626f1d172897a0c575f0870e1e0369dcaeb147a87e5a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Training is open: take a new skill on a hero's skill board, then set it on the battle bar. Tap Learn.",
+        "context": "Camp tip sentence: the station's one most important action"
+      }
+    },
+    "ui:camptip/abilities-learn/title": {
+      "key": "ui:camptip/abilities-learn/title",
+      "id": "description-ui-camptip-abilities-learn-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:43689cfb7623d34fb53c175474f4df99b34d6a88be4a9c04d5623cbc7540979c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Train a Skill",
+        "context": "Camp tip title, shown the first time a station opens"
+      }
+    },
+    "ui:camptip/abilities/text": {
+      "key": "ui:camptip/abilities/text",
+      "id": "description-ui-camptip-abilities-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0b24630c00bc03ead04b645089fde0e6226e5655df8cdecc3568dc031576dd17",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Learn new skills and spells here, then set them on a hero's bar so they can use them in battle.",
+        "context": "Camp tip sentence: the station's one most important action"
+      }
+    },
+    "ui:camptip/abilities/title": {
+      "key": "ui:camptip/abilities/title",
+      "id": "description-ui-camptip-abilities-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2e2258f6315275260ac0b4d4fdf1da56a457aa93ca3c1f70244f8b2573d91b0f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Training",
+        "context": "Camp tip title, shown the first time a station opens"
+      }
+    },
+    "ui:camptip/alchemist/no-bottle": {
+      "key": "ui:camptip/alchemist/no-bottle",
+      "id": "description-ui-camptip-alchemist-no-bottle",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:92a585ec845ee3c67d75e4e692395aca74863f858ca1a1ad1a1879163b3b0665",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Your {loot} make a {result}: buy an Empty Bottle from the Merchant for a few coins, then brew it here.",
+        "context": "Alchemist camp tip when only the bottle is missing"
+      }
+    },
+    "ui:camptip/alchemist/ready": {
+      "key": "ui:camptip/alchemist/ready",
+      "id": "description-ui-camptip-alchemist-ready",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1e62ea79d7b54446472c9c9f7d304fc89475276b6971c4dc75c74908daa0c757",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "An Empty Bottle with your {loot} makes a {result} (the Merchant charges {gold} G). Tap Brew.",
+        "context": "Alchemist camp tip when the first potion can be brewed now"
+      }
+    },
+    "ui:camptip/alchemist/text": {
+      "key": "ui:camptip/alchemist/text",
+      "id": "description-ui-camptip-alchemist-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:732af687444d1f67a9cb6d82894eac3bdb9055295b546ceade366cc8e639f1bf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Brew potions from what enemies drop — far cheaper than buying them. Pick a recipe, then Brew.",
+        "context": "Camp tip sentence: the station's one most important action"
+      }
+    },
+    "ui:camptip/alchemist/title": {
+      "key": "ui:camptip/alchemist/title",
+      "id": "description-ui-camptip-alchemist-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d9f07473800fa1273a4cfc4163d735a2806cd751e72c24c75df61b7e79005a06",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The Alchemist",
+        "context": "Camp tip title, shown the first time a station opens"
+      }
+    },
+    "ui:camptip/and": {
+      "key": "ui:camptip/and",
+      "id": "description-ui-camptip-and",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:744b724857a5c5fd9bc4d8cb75d727577c21bab6c8aa275ddda62f9ddea9728c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{a} and {b}",
+        "context": "Joins two things in a camp tip list"
+      }
+    },
+    "ui:camptip/blacksmith-armor/ready": {
+      "key": "ui:camptip/blacksmith-armor/ready",
+      "id": "description-ui-camptip-blacksmith-armor-ready",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dae26b45dd65b550e4288940e2aed39d004ca8539a6d029ad7ccab0cf81a2c81",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Armor recipes are open. Your {loot} make {piece} for the {hero}, the first piece of a set. Tap Craft and the {hero} wears it.",
+        "context": "Forge armor camp tip when the first piece can be forged now"
+      }
+    },
+    "ui:camptip/blacksmith-armor/short": {
+      "key": "ui:camptip/blacksmith-armor/short",
+      "id": "description-ui-camptip-blacksmith-armor-short",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:af5c40ada8e23f242b9ba5c3df131b3af5b284d57503e48e67a4e8ca70267478",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Armor recipes are open. {piece} would suit the {hero}. Bring back {missing}, then Craft it here.",
+        "context": "Forge armor camp tip when materials or gold are short"
+      }
+    },
+    "ui:camptip/blacksmith-armor/text": {
+      "key": "ui:camptip/blacksmith-armor/text",
+      "id": "description-ui-camptip-blacksmith-armor-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:41d567b61dd04e998bbed39ae6f4b906c7e20ed02e3d2268a7ecbd5f7d95a4f7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Armor recipes are open. Forge a set piece from what enemies drop, then Craft.",
+        "context": "Camp tip sentence: the station's one most important action"
+      }
+    },
+    "ui:camptip/blacksmith-armor/title": {
+      "key": "ui:camptip/blacksmith-armor/title",
+      "id": "description-ui-camptip-blacksmith-armor-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:93631f590a941594ec2ff8e93b78244689534d30721dfbfe090c3872691f7841",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Forge Armor",
+        "context": "Camp tip title, shown the first time a station opens"
+      }
+    },
+    "ui:camptip/blacksmith-forge/ready": {
+      "key": "ui:camptip/blacksmith-forge/ready",
+      "id": "description-ui-camptip-blacksmith-forge-ready",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e341f855884d1693792c3e29d1d471bd0c0ab93c2e8cac1d4cde9fdc15e3ac6d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Your {loot} make a {weapon} for the {hero}, and the smith charges nothing for a first weapon. Tap Craft and the {hero} equips it.",
+        "context": "Forge camp tip when the first weapon can be forged now"
+      }
+    },
+    "ui:camptip/blacksmith-forge/short": {
+      "key": "ui:camptip/blacksmith-forge/short",
+      "id": "description-ui-camptip-blacksmith-forge-short",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:14e160b82b5c4e0e0773630f3e514c4aa12bf8cb9a39acdcb3cac07f0265927f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A {weapon} would suit the {hero}, free to forge from battle drops. Bring back {missing}, then Craft it here.",
+        "context": "Forge camp tip when materials are still short"
+      }
+    },
+    "ui:camptip/blacksmith-forge/text": {
+      "key": "ui:camptip/blacksmith-forge/text",
+      "id": "description-ui-camptip-blacksmith-forge-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5c5763f8a0eb81f716239afc87d1626f04dec7ae2d6b6b633e4e6399d4b1d95a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Forge gear from what enemies drop. Pick a recipe, then Craft.",
+        "context": "Camp tip sentence: the station's one most important action"
+      }
+    },
+    "ui:camptip/blacksmith-forge/title": {
+      "key": "ui:camptip/blacksmith-forge/title",
+      "id": "description-ui-camptip-blacksmith-forge-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3aa042757a5906eff7c51248e146f24f0ba227658232cefe4131b952898ca2c2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The Forge",
+        "context": "Camp tip title, shown the first time a station opens"
+      }
+    },
+    "ui:camptip/blacksmith/text": {
+      "key": "ui:camptip/blacksmith/text",
+      "id": "description-ui-camptip-blacksmith-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c94416581849f66b47d11b91a23c04d96a95e2aef60658b3db014dbe504e2ea7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Gear wears down in battle. Tap a worn piece to mend it before it shatters.",
+        "context": "Camp tip sentence: the station's one most important action"
+      }
+    },
+    "ui:camptip/blacksmith/title": {
+      "key": "ui:camptip/blacksmith/title",
+      "id": "description-ui-camptip-blacksmith-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8e20dc6660c25bb1e6b4a4d0c7836b7dce443ccbcec5fd2a079684e8d78478c3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The Blacksmith",
+        "context": "Camp tip title, shown the first time a station opens"
+      }
+    },
+    "ui:camptip/blacksmith/worn": {
+      "key": "ui:camptip/blacksmith/worn",
+      "id": "description-ui-camptip-blacksmith-worn",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e27aa9fba2cca8e3ab4fd17555c4ea789722eb97f0b5c63b03d5498e8e75f8ee",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{hero}'s {item} is worn down to {pct}%. Tap it to repair it before it shatters in battle.",
+        "context": "Blacksmith camp tip when a piece of gear is worn"
+      }
+    },
+    "ui:camptip/bounties/text": {
+      "key": "ui:camptip/bounties/text",
+      "id": "description-ui-camptip-bounties-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9420e27297ecebc8c8f0119ff78b8ded5a8ea7972c7b61512d8785fcbc0d8560",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Take a hunt, then play the stage its clue names. Kill the marked target (the skull) and come back here to Claim.",
+        "context": "Camp tip sentence: the station's one most important action"
+      }
+    },
+    "ui:camptip/bounties/title": {
+      "key": "ui:camptip/bounties/title",
+      "id": "description-ui-camptip-bounties-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:af834fe2acf51754e615c38de2babc875f8ae1c5162102b7a789e7322f2802be",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bounties",
+        "context": "Camp tip title, shown the first time a station opens"
+      }
+    },
+    "ui:camptip/enchantress-weapons/text": {
+      "key": "ui:camptip/enchantress-weapons/text",
+      "id": "description-ui-camptip-enchantress-weapons-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:04d2811d64ad7a366096d7e48124bb87e1eee1d74653278d8871fb596fe2d2a9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A weapon enchant remakes a weapon in an element such as Flame or Frost, so its hits strike with it. Stronger enchants open as the Alchemist's rank rises.",
+        "context": "Camp tip sentence: the station's one most important action"
+      }
+    },
+    "ui:camptip/enchantress-weapons/title": {
+      "key": "ui:camptip/enchantress-weapons/title",
+      "id": "description-ui-camptip-enchantress-weapons-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:eb00002deba33caa5fea1da34988b0cdc18f1c4dbb73a11c235f9ba8ab1015b0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Weapon Enchants",
+        "context": "Camp tip title, shown the first time a station opens"
+      }
+    },
+    "ui:camptip/enchantress/ready": {
+      "key": "ui:camptip/enchantress/ready",
+      "id": "description-ui-camptip-enchantress-ready",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4b2bae1f3760e72863207e559fc7b04f028495d70e64cffd5604644bacc7f1b1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Your {loot} bind {enchant} into the {hero}'s {item}: {passive} while it's worn, and the first rune is free. Tap Enchant.",
+        "context": "Enchantress camp tip when the first enchant can be bound now"
+      }
+    },
+    "ui:camptip/enchantress/short": {
+      "key": "ui:camptip/enchantress/short",
+      "id": "description-ui-camptip-enchantress-short",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:730bdd71690a4e76009029febc4da4496bfba1bb1c8c098fc5425a78c160d4ed",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{enchant} would give the {hero}'s {item} {passive}, and the first rune is free. Bring back {missing}, then Enchant it here.",
+        "context": "Enchantress camp tip when materials are short"
+      }
+    },
+    "ui:camptip/enchantress/text": {
+      "key": "ui:camptip/enchantress/text",
+      "id": "description-ui-camptip-enchantress-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:28bdd61ee89b9f3ac628cd0a5cc8e6aa0f10bdcf4c42b4b8ebe232270a90be69",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bind a rune into a piece of worn armor to give its wearer a lasting passive. Pick a piece and an enchant, then Enchant.",
+        "context": "Camp tip sentence: the station's one most important action"
+      }
+    },
+    "ui:camptip/enchantress/title": {
+      "key": "ui:camptip/enchantress/title",
+      "id": "description-ui-camptip-enchantress-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fb34ca395d8946ea96d0024f20d5a18c9f2c0700d676c867a7b79a627ded939c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The Enchantress",
+        "context": "Camp tip title, shown the first time a station opens"
+      }
+    },
+    "ui:camptip/equip/text": {
+      "key": "ui:camptip/equip/text",
+      "id": "description-ui-camptip-equip-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a11e071dc69044f0ef14f613ee23d2d14c4d26b20fff97291887d06bb2cc0384",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Auto-equip best puts the strongest piece in your bag into every slot it beats. Tap it, then tap again to confirm.",
+        "context": "Camp tip sentence: the station's one most important action"
+      }
+    },
+    "ui:camptip/equip/title": {
+      "key": "ui:camptip/equip/title",
+      "id": "description-ui-camptip-equip-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dfbf635edd9c285ea5a28c2cfc6ec849193af33f8c0dd4d816dd729a6cbccf2c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Auto-equip",
+        "context": "Camp tip title, shown the first time a station opens"
+      }
+    },
+    "ui:camptip/more": {
+      "key": "ui:camptip/more",
+      "id": "description-ui-camptip-more",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f758d9fcdb5743f3784b07cec60c3060f042149bdf136e98552e0eb8ac02f4b1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} more {item}",
+        "context": "A material still short for a recipe, in a camp tip"
+      }
+    },
+    "ui:camptip/more-gold": {
+      "key": "ui:camptip/more-gold",
+      "id": "description-ui-camptip-more-gold",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4a9e129c5ec5799ad54763fc84c562e42c9edcf58d5fa43a30cde43460034b0b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} more gold",
+        "context": "Gold still short for a recipe, in a camp tip"
+      }
+    },
+    "ui:camptip/piece-of-set": {
+      "key": "ui:camptip/piece-of-set",
+      "id": "description-ui-camptip-piece-of-set",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:59388d0fa74d967cbbc862fb09494277a432fa080e7fbc5c3adca548f928dcb6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{piece} ({set} set)",
+        "context": "An armor piece named with its set, in a camp tip"
+      }
+    },
+    "ui:camptip/shop/text": {
+      "key": "ui:camptip/shop/text",
+      "id": "description-ui-camptip-shop-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:322445dda87cb7e7fd43ac264329cc48760236f1ee7cc3d7eba598bfb1e89682",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Spend your first battle gold on Healing Potions: tap + to add some, then Buy. Sell, on the Merchant's menu, turns spare drops back into gold.",
+        "context": "Camp tip sentence: the station's one most important action"
+      }
+    },
+    "ui:camptip/shop/title": {
+      "key": "ui:camptip/shop/title",
+      "id": "description-ui-camptip-shop-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6f28dbf32f5ce40cf473a60b0d3d4e823a1956b2cfa6a244bc76ba8379702180",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The Merchant",
+        "context": "Camp tip title, shown the first time a station opens"
+      }
+    },
+    "ui:camptip/summon/text": {
+      "key": "ui:camptip/summon/text",
+      "id": "description-ui-camptip-summon-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5dd81b30b5451f4a9101024182484d06bdba308506ed819f7a6189373c71413b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Draw to call a new hero to the caravan. The odds of every hero are listed before you pay.",
+        "context": "Camp tip sentence: the station's one most important action"
+      }
+    },
+    "ui:camptip/summon/title": {
+      "key": "ui:camptip/summon/title",
+      "id": "description-ui-camptip-summon-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b28fba9b362fd13aeefc6b672d4b1729e1f7438742dd293511a4d06fecc28bff",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The Summon Circle",
+        "context": "Camp tip title, shown the first time a station opens"
+      }
+    },
     "ui:caravan/buy-confirm": {
       "key": "ui:caravan/buy-confirm",
       "id": "description-ui-caravan-buy-confirm",

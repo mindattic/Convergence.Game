@@ -165,7 +165,7 @@ namespace Convergence.App.Automation
 
         private static void PreviewCoach(GameScreen _)
         {
-            var tip = Convergence.Meta.CampTips.For("blacksmith") ?? Convergence.Meta.CampTips.All.FirstOrDefault();
+            var tip = Convergence.Meta.CampTips.Worded(GameApp.I.Content, Convergence.Meta.CampTips.For("blacksmith") ?? Convergence.Meta.CampTips.All.FirstOrDefault());
             if (tip == null) return;
             Coach.Run(new CoachLesson
             {
