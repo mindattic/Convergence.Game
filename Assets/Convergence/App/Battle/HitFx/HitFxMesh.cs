@@ -121,6 +121,27 @@ namespace Convergence.App
             }
         }
 
+        /// <summary>A square frame round <paramref name="c"/>: solid from <paramref name="half"/> out to half + w, soft for
+        /// another w beyond (a portrait's rim lit by a blow, its face left clear).</summary>
+        public void Frame(Vector2 c, float half, float w, Color col)
+        {
+            if (w <= 0.2f || !Room(12)) return;
+            int b0 = verts.Count;
+            for (int ring = 0; ring < 3; ring++)
+            {
+                float r = half + ring * w;
+                var tint = ring == 2 ? A(col, 0f) : col;
+                V(c + new Vector2(-r, -r), tint); V(c + new Vector2(r, -r), tint);
+                V(c + new Vector2(r, r), tint); V(c + new Vector2(-r, r), tint);
+            }
+            for (int ring = 0; ring < 2; ring++)
+                for (int k = 0; k < 4; k++)
+                {
+                    int a = b0 + ring * 4 + k, b = b0 + ring * 4 + (k + 1) % 4;
+                    Q(a, b, b + 4, a + 4);
+                }
+        }
+
         /// <summary>A streak along <paramref name="dir"/> (unit): a bright head at <paramref name="p"/>, a tail fading out
         /// <paramref name="len"/> behind it.</summary>
         public void Streak(Vector2 p, Vector2 dir, float len, float wid, Color head)
