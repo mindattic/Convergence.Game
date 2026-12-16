@@ -403,7 +403,7 @@ namespace Convergence.App
             board.FxLayer.Add(chip);
             var out_ = new Vector2(facing.X, facing.Y);
             var vel = out_ * Random.Range(160f, 240f) + new Vector2(Random.Range(-90f, 90f), Random.Range(-260f, -160f));
-            float spin = Random.Range(-540f, 540f), half = Size.Gauge * 0.5f;
+            float spin = Random.Range(-540f, 540f), half = Size.HpBar * 0.5f;
             App.StartCoroutine(Tween.Run(Timing.Emphasis, k =>
             {
                 var p = at + vel * k + new Vector2(0, 600f * k * k);

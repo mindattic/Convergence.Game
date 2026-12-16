@@ -470,9 +470,9 @@ namespace Convergence.App
             foreach (var w in PlateWalls) if (w.Wall.style.display == DisplayStyle.None) { w.Side = side; return w; }
             var wall = new VisualElement { name = "plate-" + Id, pickingMode = PickingMode.Ignore };
             wall.style.position = Position.Absolute;
-            wall.style.backgroundColor = plateUnyielding ? Palette.Vfx.SteelShadow : Palette.Vfx.Rivet;
+            wall.style.backgroundColor = plateUnyielding ? Palette.Vfx.SteelShadow : Palette.Vfx.Steel;
             wall.style.borderTopWidth = wall.style.borderBottomWidth = wall.style.borderLeftWidth = wall.style.borderRightWidth = Size.Hairline;
-            wall.style.borderTopColor = wall.style.borderLeftColor = plateUnyielding ? Palette.Vfx.Rivet : Palette.Vfx.Steel;
+            wall.style.borderTopColor = wall.style.borderLeftColor = plateUnyielding ? Palette.Vfx.Rivet : Palette.White;
             wall.style.borderBottomColor = wall.style.borderRightColor = Palette.Ink;
             Ui.Round(wall, Radius.R4);
             wall.style.display = DisplayStyle.None;
@@ -492,7 +492,7 @@ namespace Convergence.App
             wall.style.display = pips > 0 && max > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             if (pips <= 0 || max <= 0) return;
             // On the tile's outer rim (half outside the frame), so it never covers the HP bar or the art.
-            float thick = Size.Crack, inset = Size.Gauge, w = tileSize * W, h = tileSize * H, out_ = thick * 0.55f;
+            float thick = Size.Crack + Size.Bar, inset = Size.Gauge, w = tileSize * W, h = tileSize * H, out_ = thick * 0.55f;
             bool horizontal = side.Y != 0;
             wall.style.flexDirection = horizontal ? FlexDirection.Row : FlexDirection.Column;
             wall.style.left = side.X > 0 ? w - thick + out_ : side.X < 0 ? -out_ : inset;
@@ -509,7 +509,7 @@ namespace Convergence.App
         public static VisualElement NewStud()
         {
             var stud = new VisualElement { name = "plate-stud", pickingMode = PickingMode.Ignore };
-            stud.style.width = stud.style.height = Size.Gauge;
+            stud.style.width = stud.style.height = Size.HpBar;
             stud.style.borderTopWidth = stud.style.borderBottomWidth = stud.style.borderLeftWidth = stud.style.borderRightWidth = Size.Underline;
             Ui.Round(stud, Radius.Pill);
             SetStud(stud, true);
@@ -521,8 +521,8 @@ namespace Convergence.App
         {
             stud.style.opacity = 1f;
             stud.style.scale = new Scale(Vector2.one);
-            stud.style.backgroundColor = lit ? Palette.Vfx.Shard : Palette.Ink;
-            stud.style.borderTopColor = stud.style.borderLeftColor = lit ? Palette.White : Palette.Ink;
+            stud.style.backgroundColor = lit ? Palette.Vfx.Spark : Palette.Ink;
+            stud.style.borderTopColor = stud.style.borderLeftColor = lit ? Palette.White : Palette.Vfx.SteelShadow;
             stud.style.borderBottomColor = stud.style.borderRightColor = lit ? Palette.Vfx.SteelShadow : Palette.Vfx.Rivet;
         }
 
