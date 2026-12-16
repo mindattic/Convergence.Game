@@ -371,7 +371,7 @@ namespace Convergence.App
             var list = Ui.List(sheet);
             list.name = "abilities-list";
             list.style.flexGrow = 1;
-            if (node.Children.Count == 0) Ui.Text($"{hero.Name} has no {node.Name.ToLowerInvariant()} yet.", "small dim", list);
+            if (node.Children.Count == 0) Ui.Text(UiText.Get("abilities/none-yet", ("name", hero.Name), ("group", node.Name.ToLowerInvariant())), "small dim", list);
             foreach (var child in node.Children)
             {
                 if (child.IsMove) MoveRow(list, hero, child);
@@ -395,7 +395,7 @@ namespace Convergence.App
             var col = Ui.El("col grow", head);
             col.style.flexShrink = 1;
             Ui.Marquee(Ui.Text(hero.Name, "h2", col));
-            Ui.Text($"HP {hero.Hp} / {hero.MaxHp}", "small dim", col);
+            Ui.Text(UiText.Get("abilities/hp", ("n", hero.Hp), ("max", hero.MaxHp)), "small dim", col);
             var close = RowIcon.IconButton(UiText.Get("battle/close"), RowKind.Close, () => CloseAbilities(), "btn--small", head);
             close.name = "abilities-close";
         }
@@ -403,7 +403,7 @@ namespace Convergence.App
         private void FolderRow(VisualElement list, Unit hero, ActionNode folder)
         {
             int ready = ActionTree.Moves(folder).Count(m => BattleEngine.GetSlotStatus(State, hero.Id, m.Slot) == SlotStatus.Ready);
-            var row = Ui.MenuRow(folder.Name, $"{ready} ready", () => { sheetPath.Add(folder); RenderSheet(); }, list);
+            var row = Ui.MenuRow(folder.Name, UiText.Get("abilities/ready-count", ("n", ready)), () => { sheetPath.Add(folder); RenderSheet(); }, list);
             row.KindIcon(RowKind.Menu);
             row.name = "folder-" + folder.Name.ToLowerInvariant();
         }

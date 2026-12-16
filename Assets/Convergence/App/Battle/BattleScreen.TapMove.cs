@@ -51,7 +51,7 @@ namespace Convergence.App
             if (path == null)
             {
                 App.Audio.Sfx("ui.error", 0.5f);
-                ShowBanner($"{hero.Name} can't reach that tile this turn");
+                ShowBanner(UiText.Get("tap-move/cant-reach", ("name", hero.Name)));
                 return false;
             }
             tapMoveHeroId = hero.Id;
@@ -133,7 +133,7 @@ namespace Convergence.App
             col.style.marginBottom = Space.S16;
             int tiles = tapMovePath.Count;
             int pincers = tapMovePreview?.Pincers.Count ?? 0;
-            string what = pincers > 1 ? $" · PINCER ×{pincers}" : pincers == 1 ? " · PINCER" : "";
+            string what = pincers > 1 ? " · " + UiText.Get("tap-move/pincer-n", ("n", pincers)) : pincers == 1 ? " · " + UiText.Get("tap-move/pincer") : "";
             var summary = Ui.Text(PanelCopy(PanelState.TapMove, hero.Name, n: tiles, extra: what), "small gold", col);
             summary.name = "move-confirm-summary";
             summary.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: one line, the shared Marquee scrolls any overflow
@@ -207,7 +207,7 @@ namespace Convergence.App
         {
             var inv = System.Globalization.CultureInfo.InvariantCulture;
             string x = a.ToString("0.#", inv), y = b.ToString("0.#", inv);
-            return (x == y ? x : $"{x}–{y}") + " s";
+            return UiText.Get("tap-move/secs", ("secs", x == y ? x : $"{x}–{y}"));
         }
     }
 }

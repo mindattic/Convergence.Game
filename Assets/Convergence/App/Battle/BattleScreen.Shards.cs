@@ -60,7 +60,7 @@ namespace Convergence.App
             v.SetKind(e.Magic, e.Charges);
             v.SetTelegraph();
             App.Audio.Sfx("battle.channel", 0.6f, 0.6f);
-            Billboard(e.Magic ? "A magic Somnolith shard falls next turn" : "A Somnolith shard falls next turn", Art.Glow, v.Light);
+            Billboard(e.Magic ? UiText.Get("shard/falls-magic") : UiText.Get("shard/falls"), Art.Glow, v.Light);
             yield return Tween.Run(Timing.Emphasis, k =>
             {
                 v.Shadow.style.scale = new Scale(Vector2.one * Mathf.Lerp(0.2f, 1f, Ease.Out(k)));
@@ -244,7 +244,7 @@ namespace Convergence.App
             Sparks(from, ReduceMotion ? 3 : 10, SomnolithRig.ManaBlue);
             foreach (int id in e.AttackerIds)
                 if (State.UnitById(id) is Unit a) Sparks(ViewCenter(a), ReduceMotion ? 3 : 8, light);
-            Billboard($"Shard Combo! +{e.Percent}%", Art.Glow, light, true);
+            Billboard(UiText.Get("shard/combo", ("pct", e.Percent)), Art.Glow, light, true);
             if (v != null) v.SetKind(e.Magic, e.ChargesLeft);
             // Then it settles: the beams and bloom fade as the light sinks back into the crystal.
             yield return Tween.Run(Timing.Dramatic, k =>

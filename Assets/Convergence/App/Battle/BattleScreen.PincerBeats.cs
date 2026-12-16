@@ -145,7 +145,7 @@ namespace Convergence.App
         {
             var targets = sa.Targets.Select(State.UnitById).Where(u => u != null && board.Units.ContainsKey(u.Id)).Take(4).ToList();
             if (targets.Count == 0 && State.UnitById(sa.AttackerId) is Unit atk && board.Units.ContainsKey(atk.Id)) targets.Add(atk);
-            string text = what == null ? label + "!" : $"{label}! {what}";
+            string text = what == null ? UiText.Get("support/float", ("label", label)) : UiText.Get("support/float-what", ("label", label), ("what", what));
             var kind = sa.Effect == SupportEffect.Heal ? CombatTextKind.Heal : CombatTextKind.Buff;
             if (targets.Count == 0 || beatSkip)
             {

@@ -202,7 +202,7 @@ namespace Convergence.App
             SetPlinth(u, independent);
             Frame.Q<Label>("guest-" + u.Id)?.RemoveFromHierarchy();
             if (!u.IsGuest && !u.IsNeutral && !tamed) return;
-            var tag = new Label(u.IsNeutral ? "TALK" : wanderer ? "WANDERER" : tamed ? "TAMED" : "GUEST") { name = "guest-" + u.Id, pickingMode = PickingMode.Ignore };
+            var tag = new Label(u.IsNeutral ? UiText.Get("guest/talk") : wanderer ? UiText.Get("guest/wanderer") : tamed ? UiText.Get("guest/tamed") : UiText.Get("guest/guest")) { name = "guest-" + u.Id, pickingMode = PickingMode.Ignore };
             tag.AddToClassList("shadow");
             tag.style.position = Position.Absolute; tag.style.left = Space.S8; tag.style.top = Space.S8;
             tag.style.fontSize = BoardView.TileLabelFont; Fonts.UseHeavy(tag);

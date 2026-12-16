@@ -367,7 +367,19 @@ namespace Convergence.Core.Content
             "camp/value/under-way", "camp/value/to-collect", "camp/value/hunting", "camp/tile/mercenaries",
             "camp/value/hired", "camp/tile/talk", "camp/value/new", "camp/tile/codex", "camp/tile/settings",
             "camp/tile/new-game-plus", "camp/tile/quit", "camp/value/endless", "camp/value/best-one",
-            "camp/value/best", "vendor/nothing-to-say", "vendor/talk-to", "vendor/exit-camp", "vendor/exit-settlement"
+            "camp/value/best", "vendor/nothing-to-say", "vendor/talk-to", "vendor/exit-camp", "vendor/exit-settlement",
+            "bounty/banner", "bounty/float", "bounty/slain", "bounty/slain-float", "callout/clang", "callout/clang-n",
+            "callout/shattered", "callout/armor-broken", "support/bond-tag", "support/feed", "support/feed-what",
+            "support/float", "support/float-what", "combat/miss", "combat/feed-hit", "combat/feed-hit-from",
+            "combat/crit", "combat/note", "combat/feed-heal", "combat/feed-defeated", "combat/tally-amp",
+            "callout/too-heavy", "orders/callout-foe", "orders/callout", "orders/focus", "callout/rage",
+            "callout/rule-breaker", "shard/falls", "shard/falls-magic", "shard/combo", "tap-move/cant-reach",
+            "tap-move/pincer", "tap-move/pincer-n", "tap-move/secs", "aim/no-target", "slot/charging",
+            "slot/recharging", "slot/none-left", "slot/silenced", "slot/cast-cap", "slot/locked", "slot/cant-act",
+            "slot/too-little", "slot/no-targets", "slot/empty", "aim/picks-full", "aim/picked", "guest/talk",
+            "guest/wanderer", "guest/tamed", "guest/guest", "abilities/none-yet", "abilities/hp",
+            "abilities/ready-count", "hud/unknown-hp", "hud/evasion", "inspect/skills", "timeline/gap",
+            "timeline/hero-turn", "timeline/you", "timeline/now"
         };
 
         /// <summary>GG-T936: prefix of a Codex entry's body key, "codex:&lt;kind&gt;/&lt;id&gt;" (<see cref="CodexDef.TextKey"/>).</summary>

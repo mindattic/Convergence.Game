@@ -202,7 +202,7 @@ namespace Convergence.App
             if (touched.Count == 0)
                 foreach (var u in State.Units)
                     if (u.IsHero && u.Alive && u.OnBoard && !u.IsIndependent) touched.Add(u.Id);
-            string callout = def?.Target == OrderTarget.Foe && oi.Targets.Count == 1 ? $"{name} the {State.UnitById(oi.Targets[0])?.Name}!" : name + "!";
+            string callout = def?.Target == OrderTarget.Foe && oi.Targets.Count == 1 ? UiText.Get("orders/callout-foe", ("order", name), ("foe", State.UnitById(oi.Targets[0])?.Name)) : UiText.Get("orders/callout", ("order", name));
             Vector2 at = oi.Targets.Count == 0 ? new Vector2(BoardView.Tile * 3, BoardView.Tile * 4)
                        : oi.Targets.Count == 1 ? FloatAt(oi.Targets[0]) : (FloatAt(oi.Targets[0]) + FloatAt(oi.Targets[1])) * 0.5f;
             Text.Show(at, CombatTextKind.Callout, callout, 0.6f, Palette.Gold);
@@ -255,7 +255,7 @@ namespace Convergence.App
             if (focusMark != null && !ReduceMotion) yield return Tween.Fade(focusMark, 1f, 0f, Timing.Quick);
             ShowFocusMark(-1);
             var u = State.UnitById(f.UnitId);
-            if (u != null && u.Alive) yield return FloatText(f.UnitId, CombatTextKind.Expire, "<s>Focus</s>", 0.25f);
+            if (u != null && u.Alive) yield return FloatText(f.UnitId, CombatTextKind.Expire, "<s>" + UiText.Get("orders/focus") + "</s>", 0.25f);
         }
 
         /// <summary>Puts the Focus ring on <paramref name="unitId"/>'s frame (-1: none).</summary>

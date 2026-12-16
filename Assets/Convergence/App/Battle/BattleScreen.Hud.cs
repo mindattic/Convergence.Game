@@ -612,7 +612,7 @@ namespace Convergence.App
             // line up instead of "HP"/"MP". A hero's MANA is the party bar and how many of its spells it can pay (§3.1.0).
             var hpRow = Ui.El("row", col);
             Ui.Text(UiText.Get("hud/health"), "tiny dim", hpRow).style.marginRight = Space.S8;
-            Ui.Text(know >= BestiaryKnowledge.Stats ? $"{u.Hp}/{u.MaxHp}" : "???", "small", hpRow);
+            Ui.Text(know >= BestiaryKnowledge.Stats ? $"{u.Hp}/{u.MaxHp}" : UiText.Get("hud/unknown-hp"), "small", hpRow);
             if (u.IsHero)
             {
                 var aetherRow = Ui.El("row", col);
@@ -626,7 +626,7 @@ namespace Convergence.App
                 }
                 Ui.Text($"{State.PartyMana}/{BattleConfig.PartyManaCapacity}{(spells == 0 ? "" : " · " + UiText.Get("hud/spells-ready", ("n", payable), ("total", spells)))}", "small", aetherRow);
             }
-            if (know >= BestiaryKnowledge.Stats) Ui.Text($"{Ui.StatLine(u.Effective)}  ·  EVA {Convergence.Core.Rules.Formulas.Evasion(u):0}%", "tiny dim", col); // GG-T297
+            if (know >= BestiaryKnowledge.Stats) Ui.Text(Ui.StatLine(u.Effective) + "  ·  " + UiText.Get("hud/evasion", ("pct", Convergence.Core.Rules.Formulas.Evasion(u).ToString("0"))), "tiny dim", col); // GG-T297
             else if (know >= BestiaryKnowledge.Speed) Ui.Text(UiText.Get("hud/speed-only", ("speed", u.Effective.Speed.ToString("0"))), "tiny dim", col);
             if (!u.IsHero && (know >= BestiaryKnowledge.Elements || u.Def.RevealResistances)) Ui.ElementChips(u.Def, col);
             if (!u.IsHero)

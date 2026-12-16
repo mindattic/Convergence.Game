@@ -27681,6 +27681,20 @@
         "short": "Anchorwatch furplate and helm, and a glaive with frost in its edge."
       }
     },
+    "ui:abilities/hp": {
+      "key": "ui:abilities/hp",
+      "id": "description-ui-abilities-hp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9e2bccee09ce2268d280e5437ed9d31c076fdc9877bde6bddf1909db766e275a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "HP {n} / {max}",
+        "context": "ability sheet header"
+      }
+    },
     "ui:abilities/no-mana": {
       "key": "ui:abilities/no-mana",
       "id": "description-ui-abilities-no-mana",
@@ -27709,6 +27723,20 @@
         "context": "Abilities sheet slot status: out of charges"
       }
     },
+    "ui:abilities/none-yet": {
+      "key": "ui:abilities/none-yet",
+      "id": "description-ui-abilities-none-yet",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:62f20f4104f2a0ae78e49bb19edf77049f2740c293b3a6db850c8ae190002572",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} has no {group} yet.",
+        "context": "ability sheet: an empty folder; {group} is the folder name, lower-cased"
+      }
+    },
     "ui:abilities/ready": {
       "key": "ui:abilities/ready",
       "id": "description-ui-abilities-ready",
@@ -27735,6 +27763,20 @@
       "payload": {
         "short": "Ready · ×{n}",
         "context": "Abilities sheet slot status: an item and its charges"
+      }
+    },
+    "ui:abilities/ready-count": {
+      "key": "ui:abilities/ready-count",
+      "id": "description-ui-abilities-ready-count",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a13ed660a89efa7a5f85b5e7985335aa45972872402db087b241a28f8516afca",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} ready",
+        "context": "ability sheet folder row"
       }
     },
     "ui:abilities/ready-in": {
@@ -27847,6 +27889,48 @@
       "payload": {
         "short": "foes",
         "context": "what a multi-pick aim asks to tap, inside panel/aim-multi"
+      }
+    },
+    "ui:aim/no-target": {
+      "key": "ui:aim/no-target",
+      "id": "description-ui-aim-no-target",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:90d55bdcab90d5b691fc4d23294a81ffd9155e2a04a8bc4c57b8d2441c32bf42",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No valid target",
+        "context": "banner"
+      }
+    },
+    "ui:aim/picked": {
+      "key": "ui:aim/picked",
+      "id": "description-ui-aim-picked",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:16dab62a4cf5afc7bebc4bc6529a12e7691281ebb79d6eb2ae876888c2c2283f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n}/{max} picked: tap Confirm, or pick more",
+        "context": "banner: a multi-pick aim"
+      }
+    },
+    "ui:aim/picks-full": {
+      "key": "ui:aim/picks-full",
+      "id": "description-ui-aim-picks-full",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e0d335fe66183a059fd2dd4d52bd978af248a8ee1e76696dba5890633d879f1f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Up to {max}: tap a pick to take it off",
+        "context": "banner: a multi-pick aim is full"
       }
     },
     "ui:aim/tile": {
@@ -28787,6 +28871,20 @@
         "context": "toast: not enough gold for the Blacksmith's next upgrade"
       }
     },
+    "ui:bounty/banner": {
+      "key": "ui:bounty/banner",
+      "id": "description-ui-bounty-banner",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:01728a3c82011d512b249b6fcafcd04c58f2f8d949137e6a3a38bcef52c04a02",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "☠ Bounty: {title}",
+        "context": "banner when a bounty target appears"
+      }
+    },
     "ui:bounty/claim": {
       "key": "ui:bounty/claim",
       "id": "description-ui-bounty-claim",
@@ -28813,6 +28911,20 @@
       "payload": {
         "short": "No one is posted yet. Clear more stages.",
         "context": "empty bounty board"
+      }
+    },
+    "ui:bounty/float": {
+      "key": "ui:bounty/float",
+      "id": "description-ui-bounty-float",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ce93c205a723105e6dc1c1334ced70ed0dc91729e4a1613c3cac0b665b9c74e3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "BOUNTY",
+        "context": "float over a bounty target"
       }
     },
     "ui:bounty/help": {
@@ -28869,6 +28981,34 @@
       "payload": {
         "short": "Reward: {name}",
         "context": "panel atop the bounty board offering a just-claimed Tome; {name} is the Tome"
+      }
+    },
+    "ui:bounty/slain": {
+      "key": "ui:bounty/slain",
+      "id": "description-ui-bounty-slain",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7e3909abf758e8c218e3b870122efc9197e69a5a1fb9f9102ef92b74687e0047",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "☠ {title} slain! Collect at the bounty board",
+        "context": "banner when a bounty target falls"
+      }
+    },
+    "ui:bounty/slain-float": {
+      "key": "ui:bounty/slain-float",
+      "id": "description-ui-bounty-slain-float",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7fa5c973273d49e1609473d166e254e37dc8130c1b7a1d95343e472b1f676102",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "BOUNTY SLAIN",
+        "context": "float over a slain bounty target"
       }
     },
     "ui:bounty/sp-each": {
@@ -28997,6 +29137,20 @@
         "context": "battle float callout"
       }
     },
+    "ui:callout/armor-broken": {
+      "key": "ui:callout/armor-broken",
+      "id": "description-ui-callout-armor-broken",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e70322f35fa5edeeeebca4944d8664d7b59ca8768e95d311fdd60145389392fd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "ARMOR BROKEN!",
+        "context": "float: a unit's armor breaks"
+      }
+    },
     "ui:callout/bashed": {
       "key": "ui:callout/bashed",
       "id": "description-ui-callout-bashed",
@@ -29079,6 +29233,34 @@
       "payload": {
         "short": "Charging",
         "context": "battle float callout"
+      }
+    },
+    "ui:callout/clang": {
+      "key": "ui:callout/clang",
+      "id": "description-ui-callout-clang",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cc6226e93b19baa2b88444aabd3985eeb3dea78cd1f71a42e07aac5f0b3c9c10",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "CLANG!",
+        "context": "float: a hit on an unyielding plate"
+      }
+    },
+    "ui:callout/clang-n": {
+      "key": "ui:callout/clang-n",
+      "id": "description-ui-callout-clang-n",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3df03910de0922819359268240dca31e3e3a134835468e3d99222327caeb729b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "CLANG! −{n}",
+        "context": "float: a hit that dents a plate by {n}"
       }
     },
     "ui:callout/click": {
@@ -29249,6 +29431,20 @@
         "context": "battle float callout"
       }
     },
+    "ui:callout/rage": {
+      "key": "ui:callout/rage",
+      "id": "description-ui-callout-rage",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a58a5b8bbc3979b730db3e46c864c68ff73b252464341c6c91588207f36c7850",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "RAGE!",
+        "context": "float and foe card tag: a minotaur's rage"
+      }
+    },
     "ui:callout/redirect": {
       "key": "ui:callout/redirect",
       "id": "description-ui-callout-redirect",
@@ -29277,6 +29473,20 @@
         "context": "battle float callout"
       }
     },
+    "ui:callout/rule-breaker": {
+      "key": "ui:callout/rule-breaker",
+      "id": "description-ui-callout-rule-breaker",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dbf7fc4d15e4c0d0aa0e68434a3be7e344c7816f982cda3ab60605ee45dbe062",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "RULE BREAKER",
+        "context": "float over a rule breaker"
+      }
+    },
     "ui:callout/sabotaged": {
       "key": "ui:callout/sabotaged",
       "id": "description-ui-callout-sabotaged",
@@ -29303,6 +29513,20 @@
       "payload": {
         "short": "Scuffed!",
         "context": "callout over a scuffed Choir rune"
+      }
+    },
+    "ui:callout/shattered": {
+      "key": "ui:callout/shattered",
+      "id": "description-ui-callout-shattered",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:377a5c821152eb19077ed41b71a5aa4793505ef14a0453c11f706df6daeedf12",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "SHATTERED",
+        "context": "float: a plate breaks"
       }
     },
     "ui:callout/squish": {
@@ -29387,6 +29611,20 @@
       "payload": {
         "short": "Tamed!",
         "context": "float over a tamed foe"
+      }
+    },
+    "ui:callout/too-heavy": {
+      "key": "ui:callout/too-heavy",
+      "id": "description-ui-callout-too-heavy",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d82f1c3d62a8155620e63bb84c78df1c28a8b5df88fe4eab466cf7bc0234fe96",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Too heavy!",
+        "context": "float: a Heavy unit won't budge"
       }
     },
     "ui:callout/vanish": {
@@ -31587,6 +31825,20 @@
         "context": "float over a hit the armor plate stopped"
       }
     },
+    "ui:combat/crit": {
+      "key": "ui:combat/crit",
+      "id": "description-ui-combat-crit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:856167e944782dc8b5e29628fea09d83ab912a4ae39c189ed0ab097e93ba5997",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "CRIT",
+        "context": "inside combat/feed-hit"
+      }
+    },
     "ui:combat/dodge": {
       "key": "ui:combat/dodge",
       "id": "description-ui-combat-dodge",
@@ -31599,6 +31851,90 @@
       "payload": {
         "short": "Dodge!",
         "context": "float over a dodge"
+      }
+    },
+    "ui:combat/feed-defeated": {
+      "key": "ui:combat/feed-defeated",
+      "id": "description-ui-combat-feed-defeated",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cc30a198de22b719ea868c1d9e767119dd53650622df3d6a71428b555b537e34",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "★ {name} is defeated",
+        "context": "battle feed line: a unit falls"
+      }
+    },
+    "ui:combat/feed-heal": {
+      "key": "ui:combat/feed-heal",
+      "id": "description-ui-combat-feed-heal",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:441cf26867654ee2fd252f67dc167004476afc6b826cabd16d3c2ac9339a85f6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "✚ {name} +{n} HP",
+        "context": "battle feed line: a heal"
+      }
+    },
+    "ui:combat/feed-hit": {
+      "key": "ui:combat/feed-hit",
+      "id": "description-ui-combat-feed-hit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cc17add452ed0d3a762a8c85ff398a66c59340ae071ed76c03ce501d53271841",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{mark} {target}: {amount}{crit}{note}",
+        "context": "battle feed line: damage; {mark} is ☠ for a tick or † for a hit, {crit} ' ' then combat/crit or empty, {note} ' ' then combat/note or empty"
+      }
+    },
+    "ui:combat/feed-hit-from": {
+      "key": "ui:combat/feed-hit-from",
+      "id": "description-ui-combat-feed-hit-from",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d2d92694851ec1844eb96264ffe760187e6e659e57dee41cbd556233c8da57cf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{mark} {source} → {target}: {amount}{crit}{note}",
+        "context": "battle feed line: damage from a unit; as combat/feed-hit"
+      }
+    },
+    "ui:combat/miss": {
+      "key": "ui:combat/miss",
+      "id": "description-ui-combat-miss",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:32f59f244bbe1133732dbaef5550e2255b1fbbc0a9dac267e9a06ffd1fec3dc7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "MISS",
+        "context": "float: a missed hit"
+      }
+    },
+    "ui:combat/note": {
+      "key": "ui:combat/note",
+      "id": "description-ui-combat-note",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d481246ed7de440da89b5fbe28325cf53c5032ab8982574e28ced0dcca19ed56",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "({note})",
+        "context": "inside combat/feed-hit: the hit's note"
       }
     },
     "ui:combat/resolve": {
@@ -31627,6 +31963,20 @@
       "payload": {
         "short": "Respite",
         "context": "float over a hero given respite"
+      }
+    },
+    "ui:combat/tally-amp": {
+      "key": "ui:combat/tally-amp",
+      "id": "description-ui-combat-tally-amp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:505b52763f9eb3be7ae02324076b289c58713cae15c15598dbb07cbaeb2f8eeb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "×AMP",
+        "context": "combo tally line: the amplifier's multiplier"
       }
     },
     "ui:combo/rank": {
@@ -32105,6 +32455,62 @@
         "context": "toast: sending an empty feedback note"
       }
     },
+    "ui:guest/guest": {
+      "key": "ui:guest/guest",
+      "id": "description-ui-guest-guest",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2190b346fc6f8c196982f538a2800f2abcc1965212ab4d183087d23240f5a193",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "GUEST",
+        "context": "tag over a guest ally"
+      }
+    },
+    "ui:guest/talk": {
+      "key": "ui:guest/talk",
+      "id": "description-ui-guest-talk",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b8867a23d9447c5ab04adba77c51822801216f33fbe94e2fac3c26ee78120b40",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "TALK",
+        "context": "tag over a neutral unit"
+      }
+    },
+    "ui:guest/tamed": {
+      "key": "ui:guest/tamed",
+      "id": "description-ui-guest-tamed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bb229b0ad0b63f4561dd224790d050d557a585bfccff8780a139dcd25afe0568",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "TAMED",
+        "context": "tag over a tamed foe"
+      }
+    },
+    "ui:guest/wanderer": {
+      "key": "ui:guest/wanderer",
+      "id": "description-ui-guest-wanderer",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2aa59170692385538b1204abaebee52ea3c54b1576446f05a5db0f4625fb0070",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "WANDERER",
+        "context": "tag over a wanderer"
+      }
+    },
     "ui:hub/meal-fed-many": {
       "key": "ui:hub/meal-fed-many",
       "id": "description-ui-hub-meal-fed-many",
@@ -32341,6 +32747,20 @@
       "payload": {
         "short": "Crucible wave {wave}",
         "context": "battle wave label in the Crucible"
+      }
+    },
+    "ui:hud/evasion": {
+      "key": "ui:hud/evasion",
+      "id": "description-ui-hud-evasion",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4eadf645624d2db6b71dd7a0286ae9111776d034bd1821798f31544a0e271eda",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "EVA {pct}%",
+        "context": "foe card, after its stat line and ' · '"
       }
     },
     "ui:hud/frozen": {
@@ -32649,6 +33069,20 @@
       "payload": {
         "short": "Teleport to the marked tile",
         "context": "aim card summary for a teleport"
+      }
+    },
+    "ui:hud/unknown-hp": {
+      "key": "ui:hud/unknown-hp",
+      "id": "description-ui-hud-unknown-hp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1585f50958e391fbfa99791fdb3fec84462179586d40d28cab0edb04b588f34c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "???",
+        "context": "foe card HP before the bestiary knows it"
       }
     },
     "ui:hud/wave": {
@@ -33309,6 +33743,20 @@
         "context": "examine panel row"
       }
     },
+    "ui:inspect/skills": {
+      "key": "ui:inspect/skills",
+      "id": "description-ui-inspect-skills",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:43444b5ee30a590c0ac6f4d15a1f38bf056911dbed84a030717229657229913a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Skills",
+        "context": "unit sheet heading"
+      }
+    },
     "ui:inspect/spell-cost": {
       "key": "ui:inspect/spell-cost",
       "id": "description-ui-inspect-spell-cost",
@@ -33825,6 +34273,48 @@
       "payload": {
         "short": "{order}: tap two glowing heroes",
         "context": "commander order aim prompt: a swap"
+      }
+    },
+    "ui:orders/callout": {
+      "key": "ui:orders/callout",
+      "id": "description-ui-orders-callout",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d59d683752e63f8fbf616c0f1056a7f742ecb7e20780d999db0e4dbc7574a93f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{order}!",
+        "context": "float: an order"
+      }
+    },
+    "ui:orders/callout-foe": {
+      "key": "ui:orders/callout-foe",
+      "id": "description-ui-orders-callout-foe",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:085779ce541ae2712faa5229d403720954bc5107fd248108c93a265779f5e5e8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{order} the {foe}!",
+        "context": "float: an order aimed at one foe"
+      }
+    },
+    "ui:orders/focus": {
+      "key": "ui:orders/focus",
+      "id": "description-ui-orders-focus",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e9a84d391cb37a42ebc32f55e664d3c12d94ee28fa5dc39ecf7509723646e07e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Focus",
+        "context": "struck-through float when a Focus mark ends"
       }
     },
     "ui:orders/focused": {
@@ -35647,6 +36137,48 @@
         "context": "toast: writing settings failed"
       }
     },
+    "ui:shard/combo": {
+      "key": "ui:shard/combo",
+      "id": "description-ui-shard-combo",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:85170546060d551732d11ef7bbc47d8131029ffcf60477a72a0ec29cdde928ae",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Shard Combo! +{pct}%",
+        "context": "billboard: a shard combo's bonus"
+      }
+    },
+    "ui:shard/falls": {
+      "key": "ui:shard/falls",
+      "id": "description-ui-shard-falls",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f778e02ac801d2450ef3065f8d618eb557b825664f5a653626d8de4acfea8fb6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A Somnolith shard falls next turn",
+        "context": "billboard: a shard telegraph"
+      }
+    },
+    "ui:shard/falls-magic": {
+      "key": "ui:shard/falls-magic",
+      "id": "description-ui-shard-falls-magic",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0663c081bcd2f42f747b9c95d895a02a3c374a34c2de019989361621d3d1b6ec",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A magic Somnolith shard falls next turn",
+        "context": "billboard: a magic shard telegraph"
+      }
+    },
     "ui:shop/bare": {
       "key": "ui:shop/bare",
       "id": "description-ui-shop-bare",
@@ -35885,6 +36417,146 @@
         "context": "Bargain detail warning"
       }
     },
+    "ui:slot/cant-act": {
+      "key": "ui:slot/cant-act",
+      "id": "description-ui-slot-cant-act",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:26b9e0ae840a7319f38ce87326a31a3bbd708de17073016ffb10f538a781197e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Can't act",
+        "context": "ability slot state"
+      }
+    },
+    "ui:slot/cast-cap": {
+      "key": "ui:slot/cast-cap",
+      "id": "description-ui-slot-cast-cap",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:368b70c6cf865a5e350cd4ca79db1c3e243cbc14ae18a22712f2d89694da00ae",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Too many spells!",
+        "context": "ability slot state"
+      }
+    },
+    "ui:slot/charging": {
+      "key": "ui:slot/charging",
+      "id": "description-ui-slot-charging",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3afc1cbd1a728d5576c2b6734cb489397bfad4852458d03e0399626df597ebfb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Still charging",
+        "context": "ability slot state"
+      }
+    },
+    "ui:slot/empty": {
+      "key": "ui:slot/empty",
+      "id": "description-ui-slot-empty",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2ce10b608608e088d34ecbea91edff67cca925ccd476d7e239dec191c00f291c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Empty slot",
+        "context": "ability slot state"
+      }
+    },
+    "ui:slot/locked": {
+      "key": "ui:slot/locked",
+      "id": "description-ui-slot-locked",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:140a438f76bfce711a8d901f4b9fcb837c44ef76246646d527757e40f4959d45",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Unlocks as you progress",
+        "context": "ability slot state"
+      }
+    },
+    "ui:slot/no-targets": {
+      "key": "ui:slot/no-targets",
+      "id": "description-ui-slot-no-targets",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8311e844b34b0c4a4170cb4292cc2f4dfe71d7067deafaf7f90730e9b2fa3685",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No one to use it on",
+        "context": "ability slot state"
+      }
+    },
+    "ui:slot/none-left": {
+      "key": "ui:slot/none-left",
+      "id": "description-ui-slot-none-left",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2a77f73e5776f12be93c40dd6abe4f4e956098ba5a145a44c44f7f710bf92229",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "None left",
+        "context": "ability slot state"
+      }
+    },
+    "ui:slot/recharging": {
+      "key": "ui:slot/recharging",
+      "id": "description-ui-slot-recharging",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:efeb742c89820f39b5183c96bdfd3c8fd0ac299d757eb0de51ad3eeb8fba2987",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Recharging",
+        "context": "ability slot state"
+      }
+    },
+    "ui:slot/silenced": {
+      "key": "ui:slot/silenced",
+      "id": "description-ui-slot-silenced",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8ca1ce7eb4bc22aab9125d97ac926bb05841e64fe062aaa853ba9e2f31a41f09",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Silenced!",
+        "context": "ability slot state"
+      }
+    },
+    "ui:slot/too-little": {
+      "key": "ui:slot/too-little",
+      "id": "description-ui-slot-too-little",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:262f78d923dc36d0ddd3c17ff35b0b770f896863bffcfd568817ecfc02f22b69",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Too little time — needs {secs}s",
+        "context": "ability slot state"
+      }
+    },
     "ui:stage/no-battle": {
       "key": "ui:stage/no-battle",
       "id": "description-ui-stage-no-battle",
@@ -35953,6 +36625,76 @@
       "payload": {
         "short": "That's not right. Ask a grown-up to help.",
         "context": "toast: the store's grown-up check was answered wrong"
+      }
+    },
+    "ui:support/bond-tag": {
+      "key": "ui:support/bond-tag",
+      "id": "description-ui-support-bond-tag",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:57fd11989aa382a7e2e6cc73ad0aca66cc1e3f90b924a030e72010ce47ed9643",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{label} · BOND {n}",
+        "context": "a bonded supporter's card tag; {label} is the support action, upper-cased"
+      }
+    },
+    "ui:support/feed": {
+      "key": "ui:support/feed",
+      "id": "description-ui-support-feed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ba18420cdeccfe9a6e739f5dc13df6e9593d722d1abf9fc3d64d9db5c9afad35",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "✦ {name}: {label}",
+        "context": "battle feed line: a support action"
+      }
+    },
+    "ui:support/feed-what": {
+      "key": "ui:support/feed-what",
+      "id": "description-ui-support-feed-what",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f6f2ec89d2c7ec2963f5ef425f7a105befb296a3980dbe83a38be75c8b1f2d42",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "✦ {name}: {label} — {what}",
+        "context": "battle feed line: a support action and what it brings"
+      }
+    },
+    "ui:support/float": {
+      "key": "ui:support/float",
+      "id": "description-ui-support-float",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6ce55df3673821fd9ebae1b89e110a2efb9e50144a2ae8a93efc02767764304c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{label}!",
+        "context": "float: a support action"
+      }
+    },
+    "ui:support/float-what": {
+      "key": "ui:support/float-what",
+      "id": "description-ui-support-float-what",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9eb38eb0827f322391d1c6e3bc9c3151a8c0521d5b56d06a041ea7f4a1303c3e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{label}! {what}",
+        "context": "float: a support action and what it brings"
       }
     },
     "ui:tame/bond": {
@@ -36025,6 +36767,48 @@
         "context": "billboard when a foe is tamed"
       }
     },
+    "ui:tap-move/cant-reach": {
+      "key": "ui:tap-move/cant-reach",
+      "id": "description-ui-tap-move-cant-reach",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:535693a9fcd22ceed244e920b4a2e79f9f35da73570b80cfe1f2d64ccc31e72c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} can't reach that tile this turn",
+        "context": "banner"
+      }
+    },
+    "ui:tap-move/pincer": {
+      "key": "ui:tap-move/pincer",
+      "id": "description-ui-tap-move-pincer",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:423d9b5d8eebad6aec3904d6e26fcf7770ca1bfcc3925b088634ac57940b56b9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "PINCER",
+        "context": "tap-move summary, after ' · '"
+      }
+    },
+    "ui:tap-move/pincer-n": {
+      "key": "ui:tap-move/pincer-n",
+      "id": "description-ui-tap-move-pincer-n",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b46ce13d61e13982559dc2caad2fb49f2e0753f67008b290b9aac5b4e9acb5a8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "PINCER ×{n}",
+        "context": "tap-move summary, after ' · '"
+      }
+    },
     "ui:tap-move/pushed": {
       "key": "ui:tap-move/pushed",
       "id": "description-ui-tap-move-pushed",
@@ -36037,6 +36821,20 @@
       "payload": {
         "short": "pushed back {time}",
         "context": "tap move confirm card outcome"
+      }
+    },
+    "ui:tap-move/secs": {
+      "key": "ui:tap-move/secs",
+      "id": "description-ui-tap-move-secs",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9dd4d22331bbbb38f74e4c296d0dcfe1b88604b7fbbc2888f11999cefc484560",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{secs} s",
+        "context": "seconds in the tap-move outcome; {secs} is one value or a range"
       }
     },
     "ui:tap-move/strike": {
@@ -36207,6 +37005,48 @@
         "context": "timeline gap label"
       }
     },
+    "ui:timeline/gap": {
+      "key": "ui:timeline/gap",
+      "id": "description-ui-timeline-gap",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0bbb20f39df858dbe4c791453ca97b68ce4ccbe4c09726862838d22d8b4f6d2f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{secs}s · {fits}",
+        "context": "timeline gap caption"
+      }
+    },
+    "ui:timeline/hero-turn": {
+      "key": "ui:timeline/hero-turn",
+      "id": "description-ui-timeline-hero-turn",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1123a8354ea4ed587c6bb25eaac151f3f57ea8b065dfcbd4f80033a2aef5a16b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name}'s turn · {text}",
+        "context": "timeline gap caption on a hero's turn"
+      }
+    },
+    "ui:timeline/now": {
+      "key": "ui:timeline/now",
+      "id": "description-ui-timeline-now",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:533f7ef0c5d5322f5fe4877c7a752ff913002553248bbca85b576a63de59ad17",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "NOW",
+        "context": "timeline slot time when acting now"
+      }
+    },
     "ui:timeline/one-hero": {
       "key": "ui:timeline/one-hero",
       "id": "description-ui-timeline-one-hero",
@@ -36233,6 +37073,20 @@
       "payload": {
         "short": "Round {round} · {moved} of {of} moved",
         "context": "timeline round label"
+      }
+    },
+    "ui:timeline/you": {
+      "key": "ui:timeline/you",
+      "id": "description-ui-timeline-you",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:21dc695891f544e93af8574dedbad8ae8120f3bc4e66c8615f9a0528b605806e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "YOU",
+        "context": "timeline marker over the acting hero"
       }
     },
     "ui:travel/ahead": {

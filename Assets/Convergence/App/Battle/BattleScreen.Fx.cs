@@ -385,7 +385,7 @@ namespace Convergence.App
             v.SetPlate(u.Facing, e.Left > 0 ? e.Left : 1, e.Max);
             v.Plate.style.backgroundColor = Palette.White;
             App.StartCoroutine(Tween.Shake(v.Plate, 8f * Fx, Timing.Quick));
-            Text.Show(at + new Vector2(0, -30), CombatTextKind.Resist, e.Amount > 0 ? $"CLANG! −{e.Amount}" : "CLANG!", 0f, Palette.Info); // GG-T2069: an unyielding plate
+            Text.Show(at + new Vector2(0, -30), CombatTextKind.Resist, e.Amount > 0 ? UiText.Get("callout/clang-n", ("n", e.Amount)) : UiText.Get("callout/clang"), 0f, Palette.Info); // GG-T2069: an unyielding plate
             yield return Tween.Wait(Timing.Quick);
             v.Plate.style.backgroundColor = Palette.Vfx.Steel;
             v.SetPlate(u.Facing, e.Left, e.Max);
@@ -399,7 +399,7 @@ namespace Convergence.App
             if (u == null || !board.Units.TryGetValue(u.Id, out var v)) yield break;
             App.Audio.Sfx("battle.shatter", 1f, 0.65f);
             if (!ReduceMotion) Sparks(PlateEdge(v, u.Facing), 16, Palette.Vfx.Spark);
-            Text.Show(PlateEdge(v, u.Facing) + new Vector2(0, -30), CombatTextKind.Callout, "SHATTERED", 0.8f, Palette.Vfx.Shatter);
+            Text.Show(PlateEdge(v, u.Facing) + new Vector2(0, -30), CombatTextKind.Callout, UiText.Get("callout/shattered"), 0.8f, Palette.Vfx.Shatter);
             yield return Tween.Wait(Timing.Quick);
         }
 
@@ -428,7 +428,7 @@ namespace Convergence.App
                     }));
                 }
             App.StartCoroutine(Tween.Shake(shake, 10f * Fx, Timing.Standard));
-            yield return FloatText(u.Id, CombatTextKind.Debuff, "ARMOR BROKEN!", 0.3f, 0.15f, Palette.Vfx.Shatter);
+            yield return FloatText(u.Id, CombatTextKind.Debuff, UiText.Get("callout/armor-broken"), 0.3f, 0.15f, Palette.Vfx.Shatter);
         }
 
         // ── Pickups (§13.3.1) ──

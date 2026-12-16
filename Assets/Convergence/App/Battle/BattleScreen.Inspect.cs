@@ -130,7 +130,7 @@ namespace Convergence.App
             if (!InspectCard.Unit(body, State, u, Knowledge(u))) return false;
             if (!u.IsHero) return true;
             IntentSheetLine(body, u);
-            var head = Ui.Text("Skills", "t-caption gold", body);
+            var head = Ui.Text(UiText.Get("inspect/skills"), "t-caption gold", body);
             head.style.marginTop = Space.S16;
             for (int i = 0; i < u.Bar.Count && i < u.UnlockedSlots; i++)
             {

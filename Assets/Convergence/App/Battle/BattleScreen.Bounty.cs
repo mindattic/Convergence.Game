@@ -12,15 +12,15 @@ namespace Convergence.App
         {
             if (!e.Slain)
             {
-                ShowBanner($"☠ Bounty: {e.Title}");
+                ShowBanner(UiText.Get("bounty/banner", ("title", e.Title)));
                 App.Audio.Sfx("battle.warcry");
                 if (board.Units.TryGetValue(e.UnitId, out var v)) App.StartCoroutine(Tween.Pop(v.Root, 1.15f, Timing.Emphasis));
-                yield return FloatText(e.UnitId, CombatTextKind.Callout, "BOUNTY", 0.9f, 0.8f, Palette.Bad);
+                yield return FloatText(e.UnitId, CombatTextKind.Callout, UiText.Get("bounty/float"), 0.9f, 0.8f, Palette.Bad);
                 yield break;
             }
             App.Audio.Sfx("battle.pickup");
-            ShowBanner($"☠ {e.Title} slain! Collect at the bounty board");
-            yield return FloatText(e.UnitId, CombatTextKind.Callout, "BOUNTY SLAIN", 0.9f, 0.8f, Palette.Gold);
+            ShowBanner(UiText.Get("bounty/slain", ("title", e.Title)));
+            yield return FloatText(e.UnitId, CombatTextKind.Callout, UiText.Get("bounty/slain-float"), 0.9f, 0.8f, Palette.Gold);
         }
     }
 }

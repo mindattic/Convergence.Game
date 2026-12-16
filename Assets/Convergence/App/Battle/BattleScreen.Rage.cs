@@ -43,7 +43,7 @@ namespace Convergence.App
             App.Audio.Sfx(SteamTrainCue, 0.9f);
             App.Audio.Sfx("battle.warcry", 0.8f, 0.7f);  // stand-in: the bull's bellow...
             App.Audio.Sfx("element.steam", 1f, 0.75f);   // ...and the hiss of steam (until minotaur.steamtrain has a file)
-            Text.Show(at, CombatTextKind.Callout, "RAGE!", 0.6f, RageRed);
+            Text.Show(at, CombatTextKind.Callout, UiText.Get("callout/rage"), 0.6f, RageRed);
             var priorTint = v.Art.style.unityBackgroundImageTintColor;
             if (ReduceMotion)
             {
@@ -100,7 +100,7 @@ namespace Convergence.App
         {
             CutInsShown++;
             const float h = 440f;
-            var card = ActionCard(foe, h, Team.Enemy, "RAGE!", Palette.Vfx.RageCallout, out var portrait);
+            var card = ActionCard(foe, h, Team.Enemy, UiText.Get("callout/rage"), Palette.Vfx.RageCallout, out var portrait);
             float w = card.style.width.value.value;
             float y = BoardTop + 470f;
             float rest = GameApp.StageWidth - w * 0.8f, off = GameApp.StageWidth + w * 0.75f;

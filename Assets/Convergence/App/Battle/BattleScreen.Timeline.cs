@@ -258,9 +258,9 @@ namespace Convergence.App
             string fits = UiText.Get(skill && drag ? "timeline/fits-both" : drag ? "timeline/fits-move" : skill ? "timeline/fits-skill" : "timeline/fits-guard");
             if (TurnRules.OneHeroPerTurn(State) && (skill || drag)) // GG-T787 (§2.13.1): the gap holds one hero's one action
                 fits = UiText.Get("timeline/one-hero", ("fits", UiText.Get(skill && drag ? "timeline/fits-both" : drag ? "timeline/fit-move" : "timeline/fit-skill")));
-            gapLabel.text = $"{secs:0.0}s · {fits}";
+            gapLabel.text = UiText.Get("timeline/gap", ("secs", secs.ToString("0.0")), ("fits", fits));
             if (TurnRules.HeroesOnTimeline(State) && State.UnitById(State.ActiveHeroId) is Unit ah && ah.Alive)
-                gapLabel.text = $"{ah.Name}'s turn · {gapLabel.text}"; // GG-T1109 (§2.13.3)
+                gapLabel.text = UiText.Get("timeline/hero-turn", ("name", ah.Name), ("text", gapLabel.text)); // GG-T1109 (§2.13.3)
             gapLabel.style.color = c;
             gapLabel.style.backgroundColor = Palette.Shade; // GG-T2149: the lane tint under the label left green text at 3.6:1
             float gapMin = Fit.Edge + SlotSpan + Space.S8; // GG-T1158: clear of the NOW portrait
@@ -497,7 +497,7 @@ namespace Convergence.App
             art.style.left = art.style.top = (inner - s) / 2f;
             art.style.rotate = new Rotate(-45f);
             frame.Add(art);
-            var you = Ui.Text("YOU", "shadow", art);
+            var you = Ui.Text(UiText.Get("timeline/you"), "shadow", art);
             you.name = "tl-slot-you";
             you.pickingMode = PickingMode.Ignore;
             you.style.position = Position.Absolute;
@@ -783,7 +783,7 @@ namespace Convergence.App
             SetBorder(slotFrame, Radius.R8, SlotBorder, EntryColor(e));
             float secs = at.TryGetValue(e.Id, out var u) ? u * BattleConfig.BarSeconds : 0f;
             bool now = e.Id == actingEntry || e.Id == activeHero;
-            slotTime.text = now || secs < 0.05f ? "NOW" : $"{secs:0.0}s";
+            slotTime.text = now || secs < 0.05f ? UiText.Get("timeline/now") : UiText.Get("input/hold-secs", ("secs", secs.ToString("0.0")));
             slotTime.style.color = now ? Palette.Gold : Palette.Text;
         }
 

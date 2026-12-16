@@ -18,7 +18,7 @@ namespace Convergence.App
             {
                 App.Audio.Sfx("battle.warcry");
                 App.StartCoroutine(Tween.Shake(shake, 24f * Fx, Timing.Emphasis));
-                yield return FloatText(rb.UnitId, CombatTextKind.Callout, "RULE BREAKER", 1.1f, 0.8f, RuleBreakColor);
+                yield return FloatText(rb.UnitId, CombatTextKind.Callout, UiText.Get("callout/rule-breaker"), 1.1f, 0.8f, RuleBreakColor);
                 yield break;
             }
             switch (rb.Rule)

@@ -181,6 +181,9 @@ rules and hazards `ui:region/*`, wave banners and floats `ui:wave/*`, mana gain 
 Its second part (GG-T3172): pincer cards, callouts, feed and mana lines `ui:pincer/*` and `ui:pincer-mana/*`, foe
 action labels `ui:beat/*`, the intent line `ui:intent/*`, drag and turn banners `ui:input/*`, sheet, card and
 examine lines `ui:inspect/*`, outcome tags `ui:outcome/*` and the amplifier's lines `ui:amp/*`.
+Its third part (GG-T3174): bounty lines `ui:bounty/*`, support lines `ui:support/*`, shard lines `ui:shard/*`,
+ability slot states `ui:slot/*`, tap-move lines `ui:tap-move/*`, the guest tags `ui:guest/*`, and more `ui:combat/*`,
+`ui:callout/*`, `ui:orders/*`, `ui:aim/*`, `ui:abilities/*`, `ui:hud/*`, `ui:inspect/*` and `ui:timeline/*` lines.
 
 **Conversations carry words and shape only.** Node ids, `next`, and choice order are kept so the game can join the text
 back onto its own records. Triggers, conditions, effects, speaker classes and portraits stay in dialogues.json.

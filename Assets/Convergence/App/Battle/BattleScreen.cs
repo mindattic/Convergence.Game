@@ -284,7 +284,7 @@ namespace Convergence.App
                 return;
             }
             var targets = BattleEngine.ValidTargets(State, hero.Id, slot);
-            if (targets.Count == 0) { ShowBanner("No valid target"); App.Audio.Sfx("ui.error"); TapSlotCard(slot); return; }
+            if (targets.Count == 0) { ShowBanner(UiText.Get("aim/no-target")); App.Audio.Sfx("ui.error"); TapSlotCard(slot); return; }
             TargetingSlot = slot;
             board.ClearMarks();
             foreach (var t in targets) board.Mark(t, Palette.Gold, 0.35f);
@@ -297,17 +297,17 @@ namespace Convergence.App
         {
             switch (s)
             {
-                case SlotStatus.Unaffordable: return "Still charging";
-                case SlotStatus.Cooldown: return "Recharging";
-                case SlotStatus.OutOfCharges: return "None left";
-                case SlotStatus.Silenced: return "Silenced!";
-                case SlotStatus.CastCapReached: return "Too many spells!";
-                case SlotStatus.Locked: return "Unlocks as you progress";
-                case SlotStatus.CannotAct: return "Can't act";
-                case SlotStatus.Acted: return "The party has acted this turn"; // GG-T2445
-                case SlotStatus.TooLittleTime: return $"Too little time — needs {BattleConfig.HeroActionSeconds:0.0}s"; // GG-T311
-                case SlotStatus.NoTargets: return "No one to use it on"; // GG-T501: a revive with nobody fallen, an Encore with nothing to copy
-                default: return "Empty slot";
+                case SlotStatus.Unaffordable: return UiText.Get("slot/charging");
+                case SlotStatus.Cooldown: return UiText.Get("slot/recharging");
+                case SlotStatus.OutOfCharges: return UiText.Get("slot/none-left");
+                case SlotStatus.Silenced: return UiText.Get("slot/silenced");
+                case SlotStatus.CastCapReached: return UiText.Get("slot/cast-cap");
+                case SlotStatus.Locked: return UiText.Get("slot/locked");
+                case SlotStatus.CannotAct: return UiText.Get("slot/cant-act");
+                case SlotStatus.Acted: return UiText.Get("input/party-acted"); // GG-T2445
+                case SlotStatus.TooLittleTime: return UiText.Get("slot/too-little", ("secs", BattleConfig.HeroActionSeconds.ToString("0.0"))); // GG-T311
+                case SlotStatus.NoTargets: return UiText.Get("slot/no-targets"); // GG-T501: a revive with nobody fallen, an Encore with nothing to copy
+                default: return UiText.Get("slot/empty");
             }
         }
 
@@ -395,7 +395,7 @@ namespace Convergence.App
             int at = multiPicks.FindIndex(c => State.UnitAt(c) == u);
             if (at >= 0) multiPicks.RemoveAt(at);
             else if (multiPicks.Count < a.MaxPicks) multiPicks.Add(t);
-            else { App.Audio.Sfx("ui.error"); ShowBanner($"Up to {a.MaxPicks}: tap a pick to take it off"); return; }
+            else { App.Audio.Sfx("ui.error"); ShowBanner(UiText.Get("aim/picks-full", ("max", a.MaxPicks))); return; }
             if (multiPicks.Count == 0)
             {
                 PendingTarget = null;
@@ -406,7 +406,7 @@ namespace Convergence.App
             }
             if (multiPicks.Count == a.MaxPicks && (!ConfirmActions || AutoPlay)) { Commit(PendingCommand(hero)); return; }
             SetPending(multiPicks[0]);
-            ShowBanner($"{multiPicks.Count}/{a.MaxPicks} picked: tap Confirm, or pick more");
+            ShowBanner(UiText.Get("aim/picked", ("n", multiPicks.Count), ("max", a.MaxPicks)));
         }
 
         private void ClearAimArrows()
@@ -512,7 +512,7 @@ namespace Convergence.App
             if (dragging && !simulatingDrag && App.Settings.DragTimer && !Untimed)
             {
                 dragTimeLeft -= dt;
-                timerLabel.text = gapLabel != null && gapLabel.style.display == DisplayStyle.Flex ? "" : $"{Mathf.Max(0, dragTimeLeft):0.0}s"; // GG-T1912: the gap caption already shows the seconds
+                timerLabel.text = gapLabel != null && gapLabel.style.display == DisplayStyle.Flex ? "" : UiText.Get("input/hold-secs", ("secs", Mathf.Max(0, dragTimeLeft).ToString("0.0"))); // GG-T1912: the gap caption already shows the seconds
                 if (dragTimeLeft <= 0f && !CoachRail && !coachCancelStep) CommitDrag(); // a coached drag is never forced (GG-T539)
             }
             else if (timerLabel != null) timerLabel.text = "";

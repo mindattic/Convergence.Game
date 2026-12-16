@@ -276,7 +276,7 @@ namespace Convergence.App
             string on = target != null ? " " + UiText.Get("cast/on", ("name", target.Name)) : cq.LineTiles != null ? " " + UiText.Get("cast/down-line") : "";
             float secs = cq.Ticks / (float)BattleConfig.TicksPerSecond;
             ShowBanner(UiText.Get(cq.IsCharge ? "cast/charges" : "cast/casts", ("caster", caster?.Name), ("ability", what), ("on", on), ("secs", secs.ToString("0.#"))));
-            Billboard($"{caster?.Name}: {what}{on}", Art.AbilityIcon(App.Content.TryAbility(cq.AbilityId)), caster != null && caster.IsHero ? Palette.White : Palette.Vfx.FoeCast);
+            Billboard(UiText.Get("battle/actor-action", ("name", caster?.Name), ("action", what + on)), Art.AbilityIcon(App.Content.TryAbility(cq.AbilityId)), caster != null && caster.IsHero ? Palette.White : Palette.Vfx.FoeCast);
             AddGhost(cq);
             var tu = State.UnitById(cq.TargetUnitId);
             DodgeBillboard(new[] { cq.TargetTile }.Concat(tu != null ? ViewTiles(tu) : Enumerable.Empty<Coord>()).Concat(cq.LineTiles ?? new List<Coord>()));
@@ -330,7 +330,7 @@ namespace Convergence.App
             var caster = State.UnitById(ar.CasterId);
             var hit = ar.Targets.Select(State.UnitById).Where(u => u != null).Select(u => u.Name).Distinct().ToList();
             string who = hit.Count == 0 ? "" : hit.Count <= 2 ? " → " + string.Join(" & ", hit) : " → " + UiText.Get("cast/targets", ("n", hit.Count));
-            ShowBanner(a == null ? "" : caster != null ? $"{caster.Name}: {a.Name}{who}" : a.Name + who);
+            ShowBanner(a == null ? "" : caster != null ? UiText.Get("battle/actor-action", ("name", caster.Name), ("action", a.Name + who)) : a.Name + who);
             if (a != null && a.Kind != AbilityKind.Passive && a.Kind != AbilityKind.Reactive) Billboard(a.Name + who, Art.AbilityIcon(a), Palette.White);
             // The caster's portrait is the cast-splash beat: it slides in and out BEFORE the projectile flies, so it never covers the flight.
             if (a != null && caster != null && a.Kind == AbilityKind.Spell && CutInsEnabled && !ReduceMotion) yield return CasterSlide(caster, a.Name);

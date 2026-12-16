@@ -36,21 +36,21 @@ namespace Convergence.App
             playingSupport = sa;
             string label = string.IsNullOrEmpty(sa.Label) ? sa.Effect.ToString() : sa.Label;
             // §25.20 (GG-T1309): a bonded supporter's card names its bond.
-            SupporterPop(sup, sup.Team, sa.BondTier > 0 ? $"{label.ToUpperInvariant()} · BOND {sa.BondTier}" : label.ToUpperInvariant());
+            SupporterPop(sup, sup.Team, sa.BondTier > 0 ? UiText.Get("support/bond-tag", ("label", label.ToUpperInvariant()), ("n", sa.BondTier)) : label.ToUpperInvariant());
             // The support strikes, and Volley's thrown hits (GG-T915), animate themselves.
             if (sa.Effect == SupportEffect.Strike || sa.Effect == SupportEffect.Volley) yield break;
             var color = SupportColor(sa.Effect);
             if (sa.Effect == SupportEffect.Cast && !sup.IsHero) color = Palette.CastEnemy; // GG-T839: a foe supporter's spell echo reads as theirs
             // GG-T298: the float names the edge it brings ("+20% Crit", "Fireball", "Poisoned", "Pushback +0.5 s").
             string what = Convergence.Core.Rules.SupportText.Short(App.Content, sa.Effect, sa.Amount, sa.AbilityId, sa.BuffId);
-            Feed(what == null ? $"✦ {sup.Name}: {label}" : $"✦ {sup.Name}: {label} — {what}", color);
+            Feed(what == null ? UiText.Get("support/feed", ("name", sup.Name), ("label", label)) : UiText.Get("support/feed-what", ("name", sup.Name), ("label", label), ("what", what)), color);
             App.Audio.Sfx(SupportCue(sup, sa.Effect), 0.7f, 1.2f);
             App.StartCoroutine(Tween.Pop(sv.Root, 1.12f, 0.18f));
             // GG-T836: inside a pincer the effect flies — Prep to the attacker it helps, Follow-up to the trapped foes.
             if (pincerBeatPhase == PincerPhase.Prep && PrepFlies(sa.Effect)) { yield return PrepBeat(sup, sa, label, what, color); yield break; }
             if (pincerBeatPhase == PincerPhase.FollowUp && FollowUpFlies(sa.Effect)) { yield return FollowUpBeat(sup, sa, label, what, color); yield break; }
             var at = BoardView.CenterOf(sv.Tile, sv.W, sv.H);
-            Text.Show(at, CombatTextKind.Support, what == null ? label + "!" : $"{label}! {what}", 0f, color);
+            Text.Show(at, CombatTextKind.Support, what == null ? UiText.Get("support/float", ("label", label)) : UiText.Get("support/float-what", ("label", label), ("what", what)), 0f, color);
             yield return Tween.Wait(ReduceMotion ? 0.08f : 0.2f);
         }
 
@@ -202,7 +202,7 @@ namespace Convergence.App
             if (d.Hit == HitKind.Miss)
             {
                 App.Audio.Sfx("battle.miss");
-                Text.Show(at, CombatTextKind.Miss, "MISS");
+                Text.Show(at, CombatTextKind.Miss, UiText.Get("combat/miss"));
                 yield return Tween.Wait(Timing.Quick);
                 yield break;
             }
@@ -228,7 +228,7 @@ namespace Convergence.App
             if (cue == "battle.hit") cue = hit.Cue ?? cue;
             var burn = d.Amount > 0 ? FireTileBurn(d, v.Tile) : null; // GG-T933: scorched by a firewall
             if (burn != null) FireCrackle(0.9f); else App.Audio.Sfx(cue);
-            Feed($"{(d.SourceId < 0 ? "☠" : "†")} {(src != null ? src.Name + " → " : "")}{t.Name}: {d.Amount}{(crit ? " CRIT" : "")}{(d.Note != null ? " (" + d.Note + ")" : "")}", t.IsHero ? Palette.Vfx.HeroHurtFeed : Palette.White.WithA(0.9f));
+            Feed(UiText.Get(src != null ? "combat/feed-hit-from" : "combat/feed-hit", ("mark", d.SourceId < 0 ? "☠" : "†"), ("source", src?.Name), ("target", t.Name), ("amount", d.Amount), ("crit", crit ? " " + UiText.Get("combat/crit") : ""), ("note", d.Note != null ? " " + UiText.Get("combat/note", ("note", d.Note)) : "")), t.IsHero ? Palette.Vfx.HeroHurtFeed : Palette.White.WithA(0.9f));
             // Anticipation (POL-E6): the target braces for a beat before the hit lands.
             if (!ReduceMotion) yield return Tween.Run(Timing.Instant, k => v.Root.style.scale = new Scale(Vector2.one * (1f - 0.06f * Ease.Out(k))));
             if (d.Amount > 0 && !ReduceMotion && !blow)
@@ -281,7 +281,7 @@ namespace Convergence.App
         {
             var t = State.UnitById(h.TargetId);
             if (t == null || !board.Units.TryGetValue(t.Id, out var v)) yield break;
-            Feed($"✚ {t.Name} +{h.Amount} HP", Palette.Good);
+            Feed(UiText.Get("combat/feed-heal", ("name", t.Name), ("n", h.Amount)), Palette.Good);
             App.Audio.Sfx("battle.heal");
             if (!ReduceMotion) App.StartCoroutine(HealBurst(BoardView.CenterOf(v.Tile, v.W, v.H)));
             v.SetHp(h.HpAfter, t.MaxHp);
@@ -295,7 +295,7 @@ namespace Convergence.App
         {
             if (!board.Units.TryGetValue(d.UnitId, out var v)) yield break;
             var du = State.UnitById(d.UnitId);
-            if (du != null) Feed($"★ {du.Name} is defeated", du.IsHero ? Palette.Vfx.HeroDown : Palette.Gold);
+            if (du != null) Feed(UiText.Get("combat/feed-defeated", ("name", du.Name)), du.IsHero ? Palette.Vfx.HeroDown : Palette.Gold);
             App.Audio.Sfx("battle.death");
             // GridGame2026's death-portrait dissolve (GG-T96): the token goes at once and the unit's whole,
             // uncropped artwork takes its place over the board, shuddering, shrinking and fading on its own —
@@ -382,7 +382,7 @@ namespace Convergence.App
             tl.Total += amount; tl.Crit |= crit; tl.Overkill += overkill;
             if (tl.Effect == HitEffectiveness.Normal) tl.Effect = effect;
             // Each hit lands on its own line below the last, stacking downward like a fighting-game combo list.
-            tl.El.text = string.Join("\n+ ", tl.Terms).Replace("+ AMP", "×AMP");
+            tl.El.text = string.Join("\n+ ", tl.Terms).Replace("+ AMP", UiText.Get("combat/tally-amp"));
             tl.El.style.color = tl.Crit ? Palette.Gold : Palette.White;
             App.StartCoroutine(Tween.Pop(tl.El, 1.25f, 0.12f));
         }
@@ -542,7 +542,7 @@ namespace Convergence.App
             App.Audio.Sfx("battle.clang", 0.55f, 0.45f);
             App.Audio.Sfx("battle.hit", 0.7f, 0.5f);
             var at = v != null && !v.Dead ? BoardView.CenterOf(v.Tile, v.W, v.H) : tile.HasValue ? BoardView.CenterOf(tile.Value) : (Vector2?)null;
-            if (at.HasValue) Text?.Show(at.Value, CombatTextKind.Callout, TooHeavyText, 0.3f, HeavyTint);
+            if (at.HasValue) Text?.Show(at.Value, CombatTextKind.Callout, UiText.Get("callout/too-heavy"), 0.3f, HeavyTint);
             if (v == null || v.Dead || ReduceMotion) return;
             App.StartCoroutine(Tween.Shake(v.Root, 5f * Fx, Timing.Quick));
             if (v.HeavyBadge != null) App.StartCoroutine(Tween.Pop(v.HeavyBadge, 1.35f, Timing.Standard));
