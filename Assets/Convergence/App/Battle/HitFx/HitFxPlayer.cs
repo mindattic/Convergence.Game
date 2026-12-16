@@ -135,14 +135,6 @@ namespace Convergence.App
             return new HitFxBeat(life, impact, p.HitStop, reduceMotion ? 0f : p.Shake, hit.Accent);
         }
 
-        public void Clear()
-        {
-            for (int i = 0; i < MaxHits; i++) hits[i].Live = false;
-            for (int i = 0; i < bits.Length; i++) bits[i].Live = false;
-            held = null;
-            MarkDirtyRepaint();
-        }
-
         private void Tick()
         {
             if (held != null) return;
