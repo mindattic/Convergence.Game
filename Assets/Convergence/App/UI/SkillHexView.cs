@@ -202,7 +202,7 @@ namespace Convergence.App
                     var parts = new List<string>();
                     foreach (var kv in stats) parts.Add($"{kv.Key} {(kv.Value >= 0 ? "+" : "")}{kv.Value}");
                     Ui.Heading("Passive · " + string.Join(" · ", parts), body);
-                    Ui.Para("It permanently raises these stats while owned.", body, "dim");
+                    Ui.Para(UiText.Get("skillhex/stat-node"), body, "dim");
                     foreach (var kv in stats)
                     {
                         var term = content.TryTerm(kv.Key);
@@ -212,8 +212,8 @@ namespace Convergence.App
                     return true;
                 }
                 default:
-                    Ui.Heading("Open slot", body);
-                    Ui.Para("It adds nothing, but the trail runs through it to the nodes beyond.", body, "dim");
+                    Ui.Heading(UiText.Get("skillhex/open-slot"), body);
+                    Ui.Para(UiText.Get("skillhex/open-slot-text"), body, "dim");
                     return true;
             }
         }

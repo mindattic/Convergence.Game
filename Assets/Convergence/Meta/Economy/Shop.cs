@@ -183,13 +183,13 @@ namespace Convergence.Meta
             if (i == null || i.Type != ItemType.Equipment) return null;
             var fits = GearFit(c, s, i);
             string Names(IEnumerable<(HeroSave hero, bool upgrade)> xs) => string.Join(", ", xs.Select(x => c.TryClass(x.hero.ClassId)?.Name ?? x.hero.ClassId));
-            if (fits.Count == 0) return "No one in the party can use it yet";
+            if (fits.Count == 0) return c.Ui("shop/fit/nobody");
             var ups = fits.Where(x => x.upgrade).ToList();
             var rest = fits.Where(x => !x.upgrade).ToList();
             upgrade = ups.Count > 0;
-            if (upgrade) return $"Upgrade for {Names(ups)}" + (rest.Count > 0 ? $" · also fits {Names(rest)}" : "");
+            if (upgrade) return rest.Count > 0 ? c.Ui("shop/fit/upgrade-also", ("heroes", Names(ups)), ("others", Names(rest))) : c.Ui("shop/fit/upgrade", ("heroes", Names(ups)));
             bool everyone = fits.Count == s.Party.Select(s.Hero).Count(h => h != null);
-            return (everyone && fits.Count > 1 ? "Fits everyone" : $"Fits {Names(fits)}") + ", not an upgrade";
+            return everyone && fits.Count > 1 ? c.Ui("shop/fit/everyone") : c.Ui("shop/fit/some", ("heroes", Names(fits)));
         }
     }
 }

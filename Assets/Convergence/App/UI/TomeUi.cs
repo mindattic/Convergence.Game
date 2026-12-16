@@ -54,7 +54,7 @@ namespace Convergence.App
                 App.StartCoroutine(Tween.Pop(done, 1.12f, Timing.Quick));
             }
             if (s.Count(tome.Id) <= 0) return;
-            Ui.Caption(s.Count(tome.Id) > 1 ? $"Teach to ({s.Count(tome.Id)} tomes)" : "Teach to", box, "dim");
+            Ui.Caption(s.Count(tome.Id) > 1 ? UiText.Get("tome/teach-to-n", ("n", s.Count(tome.Id))) : UiText.Get("tome/teach-to"), box, "dim");
             var row = Ui.El("row", box);
             row.style.flexWrap = Wrap.Wrap;
             foreach (var h in s.Roster.OrderByDescending(x => s.Party.Contains(x.ClassId)).ToList())

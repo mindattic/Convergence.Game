@@ -455,7 +455,7 @@ namespace Convergence.App
             if (ModalSwallowsBack()) return;
             if (Router.Back()) return;
             if (Application.platform != RuntimePlatform.Android) return;
-            quitVeil = Confirm.Show("Quit the game? Your progress is saved.", "Quit", () => { Persist(); Application.Quit(); });
+            quitVeil = Confirm.Show(UiText.Get("app/quit-ask"), UiText.Get("app/quit"), () => { Persist(); Application.Quit(); });
         }
 
         /// <summary>Modal overlays that play out on their own or need their own answer: while one is up, Back must not

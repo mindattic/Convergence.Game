@@ -255,7 +255,7 @@ namespace Convergence.App
             var text = GlossaryText.Create(lesson.Text ?? "", "kit-text", card);
             text.name = "coach-text";
             var row = Ui.El("kit-footer coach-actions", card);
-            RowIcon.IconButton("Skip tutorial", RowKind.Close, AskTurnOff, "btn--small", row).name = "coach-skip"; // GG-T754 (§26.7)
+            RowIcon.IconButton(UiText.Get("coach/skip"), RowKind.Close, AskTurnOff, "btn--small", row).name = "coach-skip"; // GG-T754 (§26.7)
             RowIcon.IconButton("Next", RowKind.Enter, BeginSteps, "btn--primary", row).name = lesson.NextName;
             // The first box shows under the popup already, so the popup reads as "this, here".
             PreviewFirstBox();
@@ -299,19 +299,19 @@ namespace Convergence.App
         {
             if (lesson?.Practice == true)
             {
-                Confirm.Show("Stop this drill's lessons and play on?", "Stop", () => End(CoachEnd.TurnedOff));
+                Confirm.Show(UiText.Get("coach/stop-drill"), UiText.Get("coach/stop"), () => End(CoachEnd.TurnedOff));
                 return;
             }
             if (StoryBeats.InPrologue(GameApp.I.Content, GameApp.I.Save)) // GG-T2383: the same skip as Start Campaign's
             {
-                Confirm.Show("Skip the rest of the prologue and go to Camp?", "Skip", () =>
+                Confirm.Show(UiText.Get("coach/skip-prologue"), UiText.Get("coach/skip-prologue-yes"), () =>
                 {
                     End(CoachEnd.TurnedOff);
                     GameApp.I.Router.ResetTo(StoryBeats.SkipPrologue());
                 });
                 return;
             }
-            Confirm.Show("Turn off every tutorial lesson? You can replay them from Settings › How to play.", "Turn off", () =>
+            Confirm.Show(UiText.Get("coach/turn-off-ask"), UiText.Get("coach/turn-off"), () =>
             {
                 var s = GameApp.I.Save;
                 TurnOff(s);
@@ -374,7 +374,7 @@ namespace Convergence.App
             captionText.name = "coach-caption-text";
             captionText.style.whiteSpace = WhiteSpace.Normal;
             captionText.style.flexGrow = 1; captionText.style.flexShrink = 1;
-            RowIcon.IconButton("Skip tutorial", RowKind.Close, AskTurnOff, "btn--small coach-caption-skip", row).name = "coach-skip";
+            RowIcon.IconButton(UiText.Get("coach/skip"), RowKind.Close, AskTurnOff, "btn--small coach-caption-skip", row).name = "coach-skip";
         }
 
         private static bool Resolve(CoachStep s, out Rect world)

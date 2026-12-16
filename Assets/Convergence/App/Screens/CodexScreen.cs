@@ -93,9 +93,9 @@ namespace Convergence.App
                 if (Codex.IsNew(S, t.Kind, id)) RowIcon.Badge(icon, RowKind.New, "codex-new"); // GG-T2767
                 rowIcons[id] = icon;
             }
-            if (open == 0) Ui.Empty(t.OpenEnded ? "Nothing found yet." : "Nothing here yet. Keep exploring.", list);
+            if (open == 0) Ui.Empty(UiText.Get(t.OpenEnded ? "codex/none-found" : "codex/none-yet"), list);
             if (selected != null && Codex.IsUnlocked(S, t.Kind, selected)) Read(selected, detail);
-            else Ui.Empty("Pick an entry to read it.", detail);
+            else Ui.Empty(UiText.Get("codex/pick"), detail);
         }
 
         // ── Tabs ────────────────────────────────────────────────────────────────────
@@ -235,7 +235,7 @@ namespace Convergence.App
             Ui.Caption(KindName(t.Kind), top, "dim");
             GlossaryText.Create(e.Body, "kit-text", w).name = "codex-body";
             if (e.Related.Count == 0) return;
-            Ui.Section("See also", w);
+            Ui.Section(UiText.Get("codex/see-also"), w);
             foreach (var key in e.Related)
             {
                 if (!CodexKinds.TrySplit(key, out var rk, out var rid)) continue;

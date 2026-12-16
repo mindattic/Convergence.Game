@@ -179,7 +179,7 @@ namespace Convergence.App
                 input.style.color = Palette.White;
             }
             row.Add(nameField);
-            RowIcon.IconButton("Save as new", RowKind.Save, () => SaveAsNew(nameField.value), null, row).name = "window-save-new";
+            RowIcon.IconButton(UiText.Get("windows/save-new"), RowKind.Save, () => SaveAsNew(nameField.value), null, row).name = "window-save-new";
         }
 
         /// <summary>A wrapping grid of theme tiles: each shows its gradient, texture and frame, named over it.</summary>

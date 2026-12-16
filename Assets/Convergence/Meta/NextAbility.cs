@@ -50,7 +50,7 @@ namespace Convergence.Meta
         public static string Line(ContentDb c, HeroSave h)
         {
             var p = For(c, h);
-            return p == null ? null : $"Next ability: {p.Ability.Name}, {p.Sp} SP";
+            return p == null ? null : c.Ui("hero/next-ability", ("ability", p.Ability.Name), ("sp", p.Sp));
         }
 
         /// <summary>The hero's banked SP covers the route to its next ability (GG-T1407).</summary>

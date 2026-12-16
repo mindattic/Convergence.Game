@@ -31279,6 +31279,34 @@
         "context": "Battle callout over a unit (Abilities)"
       }
     },
+    "ui:app/quit": {
+      "key": "ui:app/quit",
+      "id": "description-ui-app-quit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2773b90dfb39d63cad1c7de3a431b190287bdbcda9fcae4f8dffdad8ea42da39",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Quit",
+        "context": "Confirm button: quit the game"
+      }
+    },
+    "ui:app/quit-ask": {
+      "key": "ui:app/quit-ask",
+      "id": "description-ui-app-quit-ask",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b2ea87a8f65cce83a90989cc9a33d670adf7386e91df70a0d91491e50f17b536",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Quit the game? Your progress is saved.",
+        "context": "Confirm on Back at the title / quit"
+      }
+    },
     "ui:battle/abilities": {
       "key": "ui:battle/abilities",
       "id": "description-ui-battle-abilities",
@@ -32271,6 +32299,20 @@
       "payload": {
         "short": "Claim",
         "context": "button on a slain bounty"
+      }
+    },
+    "ui:bounty/clue": {
+      "key": "ui:bounty/clue",
+      "id": "description-ui-bounty-clue",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:507ffef1303caebe485ee3afb18c137cd1b7d6db9982cd790452e5f116dc34f3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Seen wandering {stage}",
+        "context": "Bounty poster clue: where the target was seen"
       }
     },
     "ui:bounty/empty": {
@@ -35633,6 +35675,20 @@
         "context": "Why the cloud save could not be loaded"
       }
     },
+    "ui:cloud-save/use": {
+      "key": "ui:cloud-save/use",
+      "id": "description-ui-cloud-save-use",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b67ae889ca0fb85cecc4a9958765835ba0f1e6c3170957133091f377766f0817",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Use cloud save",
+        "context": "Confirm button: load the cloud save"
+      }
+    },
     "ui:coach/ability-bar": {
       "key": "ui:coach/ability-bar",
       "id": "description-ui-coach-ability-bar",
@@ -35997,6 +36053,76 @@
         "context": "battle coach caption"
       }
     },
+    "ui:coach/skip": {
+      "key": "ui:coach/skip",
+      "id": "description-ui-coach-skip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3ea6b641902496600fdbddbee6a799d218af83af76267b4befecf8e6457bb975",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Skip tutorial",
+        "context": "Tutorial lesson button: turn the lessons off"
+      }
+    },
+    "ui:coach/skip-prologue": {
+      "key": "ui:coach/skip-prologue",
+      "id": "description-ui-coach-skip-prologue",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bbd42477cdd29866f8debe168ad96a823373478dfe8e31371192867ac0963712",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Skip the rest of the prologue and go to Camp?",
+        "context": "Confirm when skipping the tutorial during the prologue"
+      }
+    },
+    "ui:coach/skip-prologue-yes": {
+      "key": "ui:coach/skip-prologue-yes",
+      "id": "description-ui-coach-skip-prologue-yes",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c2d24a1afba03bf5dbbd9219b560a17a044aef2fcc6ed994e99bc8dd9553abbf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Skip",
+        "context": "Confirm button: skip the prologue"
+      }
+    },
+    "ui:coach/stop": {
+      "key": "ui:coach/stop",
+      "id": "description-ui-coach-stop",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9284e15beafaba9825183a33aa9fc88abe7f68b1fc18cce4c1d0ef3a1a1bb801",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Stop",
+        "context": "Confirm button: stop the drill's lessons"
+      }
+    },
+    "ui:coach/stop-drill": {
+      "key": "ui:coach/stop-drill",
+      "id": "description-ui-coach-stop-drill",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7ea5bcf70e5e3035ecfcca0aada5b3a3d9433bdfdd45ae562f6292150ce45077",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Stop this drill's lessons and play on?",
+        "context": "Confirm when skipping a drill's lessons"
+      }
+    },
     "ui:coach/tap": {
       "key": "ui:coach/tap",
       "id": "description-ui-coach-tap",
@@ -36109,6 +36235,34 @@
         "context": "battle coach caption"
       }
     },
+    "ui:coach/turn-off": {
+      "key": "ui:coach/turn-off",
+      "id": "description-ui-coach-turn-off",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:967ffb3bcecda9a0cf714fa3bbc15c16142dab8ecce3fdb34ef0f29a1f8f1b6d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Turn off",
+        "context": "Confirm button: turn the tutorial lessons off"
+      }
+    },
+    "ui:coach/turn-off-ask": {
+      "key": "ui:coach/turn-off-ask",
+      "id": "description-ui-coach-turn-off-ask",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0bf418fe3b64159b5c403a93a9085d83bd244cf8dbdcc3f3b267bc50f7970bea",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Turn off every tutorial lesson? You can replay them from Settings › How to play.",
+        "context": "Confirm when turning the tutorial lessons off"
+      }
+    },
     "ui:codex/new-entries": {
       "key": "ui:codex/new-entries",
       "id": "description-ui-codex-new-entries",
@@ -36149,6 +36303,76 @@
       "payload": {
         "short": "New Codex entry: {title}",
         "context": "Toast when one Codex entry unlocks; {title} the entry's title"
+      }
+    },
+    "ui:codex/none-found": {
+      "key": "ui:codex/none-found",
+      "id": "description-ui-codex-none-found",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:04eb3e95f105796018c04748030b77f85fe38bce8484dd2663cf542043fe193b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nothing found yet.",
+        "context": "Codex tab with nothing found yet"
+      }
+    },
+    "ui:codex/none-yet": {
+      "key": "ui:codex/none-yet",
+      "id": "description-ui-codex-none-yet",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:15a5409e79725a49efcddad3a0bc91ab6164938eaf8ba01082257846aab874d9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nothing here yet. Keep exploring.",
+        "context": "Codex tab with nothing unlocked yet"
+      }
+    },
+    "ui:codex/pick": {
+      "key": "ui:codex/pick",
+      "id": "description-ui-codex-pick",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4003631b59ac8d91a7cb8a33706943e0baba2298ecf451bf89151263b2a338cb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pick an entry to read it.",
+        "context": "Codex detail pane before an entry is picked"
+      }
+    },
+    "ui:codex/see-also": {
+      "key": "ui:codex/see-also",
+      "id": "description-ui-codex-see-also",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ca14400db64541a7438229e6d1399293ac71ddd5e61f5f82150e541160e0510a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "See also",
+        "context": "Codex entry heading for related entries"
+      }
+    },
+    "ui:combat/armor-broken": {
+      "key": "ui:combat/armor-broken",
+      "id": "description-ui-combat-armor-broken",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:623d139513879085e440698b6cd2cc52aee2df1ddde9285bb34ec8713a22c549",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Armor broken!",
+        "context": "Floating battle text when a unit's armor breaks"
       }
     },
     "ui:combat/armored": {
@@ -36317,6 +36541,20 @@
       "payload": {
         "short": "×AMP",
         "context": "combo tally line: the amplifier's multiplier"
+      }
+    },
+    "ui:combat/true-wound": {
+      "key": "ui:combat/true-wound",
+      "id": "description-ui-combat-true-wound",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9cd28e2567c8dd53d59720d247f6ce7bca739cacb0f8321a0829d8cceace1622",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "True wound",
+        "context": "Floating battle text when a hero takes a true wound"
       }
     },
     "ui:combo/rank": {
@@ -36667,6 +36905,62 @@
       "payload": {
         "short": "Skip",
         "context": "Skip button"
+      }
+    },
+    "ui:cosmetic/how/offer": {
+      "key": "ui:cosmetic/how/offer",
+      "id": "description-ui-cosmetic-how-offer",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c7be1114055a6927b50c585ecaa37c245ae87ae4874f9fd6bf5b02cc604f0bc0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Shop offers",
+        "context": "How a locked cosmetic is got"
+      }
+    },
+    "ui:cosmetic/how/pass": {
+      "key": "ui:cosmetic/how/pass",
+      "id": "description-ui-cosmetic-how-pass",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a615ee8d3a3205019d4fa67a703a9c69ca6fb23d48d4668d940e3566d3c77890",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Season pass tier {tier}",
+        "context": "How a locked cosmetic is got"
+      }
+    },
+    "ui:cosmetic/how/pioneer": {
+      "key": "ui:cosmetic/how/pioneer",
+      "id": "description-ui-cosmetic-how-pioneer",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:755bb3467b4ae886c79243f958de6ed56d3232a886c6c738307d5c48b6458142",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Finish the demo, then start the full game",
+        "context": "How the Pioneer Pack cosmetic is got"
+      }
+    },
+    "ui:craft/masterwork-odds": {
+      "key": "ui:craft/masterwork-odds",
+      "id": "description-ui-craft-masterwork-odds",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:679cc8dab89aff282f4832d52a2f0a55029e27e9d18bd93e4546e315a4257a78",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Masterwork chance: {plain} without {shards}, {lucky} with them",
+        "context": "Forge lucky-craft window: the masterwork chance without and with the premium currency"
       }
     },
     "ui:crawl/tap-skip": {
@@ -38025,6 +38319,20 @@
       "payload": {
         "short": "Lore",
         "context": "Status sheet section"
+      }
+    },
+    "ui:hero/next-ability": {
+      "key": "ui:hero/next-ability",
+      "id": "description-ui-hero-next-ability",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9b3518c918e35ab6cc38fbe0e9867f4729243ed3e03f0d35c8e346c216fd7a28",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Next ability: {ability}, {sp} SP",
+        "context": "Hero card: the next ability to learn and its cost"
       }
     },
     "ui:hero/next-xp": {
@@ -47701,6 +48009,34 @@
         "context": "Respec card status: skill points refunded, then the gold cost"
       }
     },
+    "ui:restock/caption": {
+      "key": "ui:restock/caption",
+      "id": "description-ui-restock-caption",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:807f296963912807e885446ca7900d4fbe57f9c7ec0a19a65681cf4a9d841df2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Materials restocked from the settlements on the road.",
+        "context": "Station vendor Buy row caption"
+      }
+    },
+    "ui:restock/none": {
+      "key": "ui:restock/none",
+      "id": "description-ui-restock-none",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:312fae40d8dae263cbdc1e6c0dd22b500cff5a95d43f7fd432957d9807658c8e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The {vendor} has none of that",
+        "context": "Why a cart item cannot be bought from a restocked vendor"
+      }
+    },
     "ui:result/a-summoning-is-already-under-way": {
       "key": "ui:result/a-summoning-is-already-under-way",
       "id": "description-ui-result-a-summoning-is-already-under-way",
@@ -56801,6 +57137,76 @@
         "context": "a Bargain offer's durability"
       }
     },
+    "ui:shop/fit/everyone": {
+      "key": "ui:shop/fit/everyone",
+      "id": "description-ui-shop-fit-everyone",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7edd4d4eebfc05c203bf82628f43dd59502c8051dd6c898bf9f27a4f60cb52e7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Fits everyone, not an upgrade",
+        "context": "Gear row note on the Buy list"
+      }
+    },
+    "ui:shop/fit/nobody": {
+      "key": "ui:shop/fit/nobody",
+      "id": "description-ui-shop-fit-nobody",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:732705597c8db969bf17da7afa44baee6ab352098a2a25c204d3edcc49c511ee",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No one in the party can use it yet",
+        "context": "Gear row note on the Buy list"
+      }
+    },
+    "ui:shop/fit/some": {
+      "key": "ui:shop/fit/some",
+      "id": "description-ui-shop-fit-some",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:25f7717a9381c44d1f5b4191f178eac0eedd05be063097ae1183f6191b3b687f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Fits {heroes}, not an upgrade",
+        "context": "Gear row note on the Buy list"
+      }
+    },
+    "ui:shop/fit/upgrade": {
+      "key": "ui:shop/fit/upgrade",
+      "id": "description-ui-shop-fit-upgrade",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e0548af78c77d8d1f9afb32f0b0eb9cc8335fc417081e92218be630e12a53ed2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Upgrade for {heroes}",
+        "context": "Gear row note on the Buy list"
+      }
+    },
+    "ui:shop/fit/upgrade-also": {
+      "key": "ui:shop/fit/upgrade-also",
+      "id": "description-ui-shop-fit-upgrade-also",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:53e5d8f431a66ea43e3db0f4811af47e0919fc93d264001e438b9f0d1757bb6b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Upgrade for {heroes} · also fits {others}",
+        "context": "Gear row note on the Buy list"
+      }
+    },
     "ui:shop/got": {
       "key": "ui:shop/got",
       "id": "description-ui-shop-got",
@@ -57135,6 +57541,48 @@
       "payload": {
         "short": "Used gear: cheap now, but it can shatter mid-battle before you get a chance to repair it.",
         "context": "Bargain detail warning"
+      }
+    },
+    "ui:skillhex/open-slot": {
+      "key": "ui:skillhex/open-slot",
+      "id": "description-ui-skillhex-open-slot",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:03253525f00451a4e25938244fc5cfb843773bec8d4427a8fd57904cf3c14aca",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Open slot",
+        "context": "Skill hex node card title: an empty node"
+      }
+    },
+    "ui:skillhex/open-slot-text": {
+      "key": "ui:skillhex/open-slot-text",
+      "id": "description-ui-skillhex-open-slot-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:467965a0c918514d6041b577fcb51f608e83b9b7d343855b39dd01f423ab3b9d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "It adds nothing, but the trail runs through it to the nodes beyond.",
+        "context": "Skill hex node card: what an empty node is for"
+      }
+    },
+    "ui:skillhex/stat-node": {
+      "key": "ui:skillhex/stat-node",
+      "id": "description-ui-skillhex-stat-node",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ab675a9626a55ff99aff006ca3fb7ddfae8e05608c5ad87a48deb6affc86d966",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "It permanently raises these stats while owned.",
+        "context": "Skill hex node card: a stat node"
       }
     },
     "ui:slot/empty": {
@@ -59529,6 +59977,34 @@
       "payload": {
         "short": "v{version}",
         "context": "Title corner tag"
+      }
+    },
+    "ui:tome/teach-to": {
+      "key": "ui:tome/teach-to",
+      "id": "description-ui-tome-teach-to",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:218972a0eb0489efe27e28c7c95c7544eaddf304f39751c0c2d054e7330aa34c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Teach to",
+        "context": "Tome card caption above the heroes it can teach"
+      }
+    },
+    "ui:tome/teach-to-n": {
+      "key": "ui:tome/teach-to-n",
+      "id": "description-ui-tome-teach-to-n",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:539742cc218271ed2617d0b2fcdc97d195302bf0da7cc62438c600353cf286d3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Teach to ({n} tomes)",
+        "context": "Tome card caption when several copies are held"
       }
     },
     "ui:tome/why/already-knows": {
@@ -65495,6 +65971,20 @@
         "context": "window editor save button"
       }
     },
+    "ui:windows/save-new": {
+      "key": "ui:windows/save-new",
+      "id": "description-ui-windows-save-new",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ab4bd0c00061527d9735bb6fd6cc63862ec8503baaf8bd570ddf7a9ff67d9205",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Save as new",
+        "context": "Window editor button: save the edited theme as a new one"
+      }
+    },
     "ui:windows/saved": {
       "key": "ui:windows/saved",
       "id": "description-ui-windows-saved",
@@ -65717,6 +66207,90 @@
       "payload": {
         "short": "Yours: edit any theme, then Save",
         "context": "custom themes section, none yet"
+      }
+    },
+    "ui:wound/healed": {
+      "key": "ui:wound/healed",
+      "id": "description-ui-wound-healed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:67f5b509646306fd92f040b69e498f6c94b58b2bb389702159d2978c228bbeaf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "True wounds healed: {heroes}.",
+        "context": "Arrival line: the true wounds a settlement healed"
+      }
+    },
+    "ui:wound/healed-one": {
+      "key": "ui:wound/healed-one",
+      "id": "description-ui-wound-healed-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:310c0809d0accad2d74e2a454f9a5c913b7d7111991915b91b3025f062685a0d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "True wound healed: {heroes}.",
+        "context": "Arrival line: one true wound healed"
+      }
+    },
+    "ui:wound/none": {
+      "key": "ui:wound/none",
+      "id": "description-ui-wound-none",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8438771c8924044682d7a724c9eeb4331bbe8ead7412dc85149c73d7ee8bbe4e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{hero} has no true wounds.",
+        "context": "True wound card: none"
+      }
+    },
+    "ui:wound/some": {
+      "key": "ui:wound/some",
+      "id": "description-ui-wound-some",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:08e358b4d710000a746a64684b236cadf298532aa7e5a78c0140fb98b4e08ae0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{hero} has {n} true wounds: max HP {hp} of {max} ({badge}, {lost} HP lost). A settlement heals them.",
+        "context": "True wound card: several wounds"
+      }
+    },
+    "ui:wound/some-one": {
+      "key": "ui:wound/some-one",
+      "id": "description-ui-wound-some-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:552071a2c99cb05cef1ba3db65da5d21beea15d63d64816c04db6a5b1f0b137d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{hero} has 1 true wound: max HP {hp} of {max} ({badge}, {lost} HP lost). A settlement heals it.",
+        "context": "True wound card: one wound"
+      }
+    },
+    "ui:wound/this-hero": {
+      "key": "ui:wound/this-hero",
+      "id": "description-ui-wound-this-hero",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:eedc73243ed1f679befbdee820a8cd2560416a992615c27763f031acef0b6f5e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "This hero",
+        "context": "True wound card when the hero is unknown"
       }
     }
   }

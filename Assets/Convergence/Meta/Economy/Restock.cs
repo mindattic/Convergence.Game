@@ -69,14 +69,14 @@ namespace Convergence.Meta
         {
             if (c == null || s == null || cart == null) return Result.Fail(c.Ui("result/nothing-to-buy"));
             var stock = Stock(c, s, station);
-            string none = $"The {VendorName(station)} has none of that";
+            string none = c.Ui("restock/none", ("vendor", VendorName(station)));
             return Shop.BuyLines(c, s, cart, none, i => stock.Contains(i) ? null : none);
         }
 
         /// <summary>GG-T2965: the station vendor's Buy row caption (<see cref="VendorMenuSpec.BuyCaption"/>), or null while
         /// nothing has been restocked at <paramref name="station"/>: no Buy row then.</summary>
         public static string BuyCaption(ContentDb c, SaveData s, CraftStation station) =>
-            Stock(c, s, station).Count == 0 ? null : "Materials restocked from the settlements on the road.";
+            Stock(c, s, station).Count == 0 ? null : c.Ui("restock/caption");
 
         /// <summary>GG-T2965: what <paramref name="town"/> restocks, grouped per vendor in station order, for the camped hub.</summary>
         public static List<(CraftStation Station, List<ItemDef> Items)> FromByVendor(ContentDb c, SettlementDef town) =>

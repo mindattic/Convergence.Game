@@ -150,7 +150,7 @@ namespace Convergence.App
                         return;
                     }
                     settled = true; // the player answers now; the timeout no longer applies
-                    Confirm.Show(CloudSave.OfferQuestion(app.Content, info, info.UpdatedUtc.ToLocalTime(), local), "Use cloud save",
+                    Confirm.Show(CloudSave.OfferQuestion(app.Content, info, info.UpdatedUtc.ToLocalTime(), local), UiText.Get("cloud-save/use"),
                         () =>
                         {
                             if (!app.Saves.Write(slot, cloud)) app.Toast(UiText.Get("save/failed"));

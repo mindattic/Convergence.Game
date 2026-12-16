@@ -50,7 +50,7 @@ namespace Convergence.Meta
         }
 
         /// <summary>The clue on the poster: where it was seen.</summary>
-        public static string Clue(ContentDb c, BountyDef b) => $"Seen wandering {StageName(c, b)}";
+        public static string Clue(ContentDb c, BountyDef b) => c.Ui("bounty/clue", ("stage", StageName(c, b)));
 
         /// <summary>The board, in order: slain (collect), hunted, then fresh offers up to <see cref="BoardSize"/>. Fresh
         /// offers are unclaimed bounties on stages already unlocked, in an order seeded by the save and the turnover.</summary>

@@ -27,14 +27,14 @@ namespace Convergence.App
             int n = h?.TrueWounds ?? 0;
             float scale = TrueWoundRules.Scale(n);
             int baseMax = scale > 0f ? (int)Math.Round(maxHp / scale) : maxHp;
-            string name = (h == null ? null : c?.TryClass(h.ClassId)?.Name) ?? "This hero";
-            string line = n <= 0 ? $"{name} has no true wounds."
-                : $"{name} has {n} true wound{(n == 1 ? "" : "s")}: max HP {maxHp} of {baseMax} ({Badge(n)}, {baseMax - maxHp} HP lost). A settlement heals {(n == 1 ? "it" : "them")}.";
+            string name = (h == null ? null : c?.TryClass(h.ClassId)?.Name) ?? UiText.Get("wound/this-hero");
+            string line = n <= 0 ? UiText.Get("wound/none", ("hero", name))
+                : UiText.Get(n == 1 ? "wound/some-one" : "wound/some", ("hero", name), ("n", n), ("hp", maxHp), ("max", baseMax), ("badge", Badge(n)), ("lost", baseMax - maxHp));
             var g = c?.TryTerm(Term);
             return new GlossaryEntry
             {
                 Id = Term,
-                Term = g?.Term ?? "True wound",
+                Term = g?.Term ?? UiText.Get("combat/true-wound"),
                 Text = g == null ? line : line + " " + g.Text,
             };
         }

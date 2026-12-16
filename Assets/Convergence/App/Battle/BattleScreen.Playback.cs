@@ -240,7 +240,7 @@ namespace Convergence.App
                 case BuffRemovedEvent br when App.Content.TryBuff(br.BuffId)?.Hides == true: return ProneAnim(null, br);
                 case BuffRemovedEvent br: RefreshUnit(br.UnitId); if (br.Reason == "steam") App.Audio.Sfx("element.steam", 0.8f); if (br.Reason != "steam") StatusGoneText(br); return br.Reason == "steam" ? FloatText(br.UnitId, CombatTextKind.Weak, "Steam!", 0.25f) : null;
                 case BuffTickedEvent bt: RefreshUnit(bt.UnitId); StatusCountdownText(bt); return null;
-                case TrueWoundEvent tw: App.Audio.Sfx("battle.shatter", 0.5f); return FloatText(tw.UnitId, CombatTextKind.Debuff, "True wound", 0.45f, 0.5f, Palette.Bad); // GG-T2686 (§34.7.1): the results row's tap-tip names it
+                case TrueWoundEvent tw: App.Audio.Sfx("battle.shatter", 0.5f); return FloatText(tw.UnitId, CombatTextKind.Debuff, UiText.Get("combat/true-wound"), 0.45f, 0.5f, Palette.Bad); // GG-T2686 (§34.7.1): the results row's tap-tip names it
                 case AnnounceEvent an when an.Id == "blocked-wall": wallBlocked = true; return null; // GG-T935: shown on the wall by its hit
                 case AnnounceEvent an when an.Id == "too-heavy": return TooHeavyAnim(an.UnitId, null); // GG-T892: a fizzled shove, pull or swap
                 case StepBlockedEvent sbh when sbh.Reason == "heavy": return TooHeavyAnim(-1, sbh.At); // GG-T892: a bot's drag step refused
@@ -282,7 +282,7 @@ namespace Convergence.App
                 case FellEvent fel: return FellAnim(fel); // GG-T368
                 case WeaponWornEvent _: return null;
                 case WeaponShatteredEvent ws: App.Audio.Sfx("battle.shatter"); return FloatText(ws.UnitId, CombatTextKind.Debuff, "SHATTER!", 0.5f, 1f);
-                case ArmorBrokenEvent ab: App.Audio.Sfx("battle.shatter", 0.7f); return FloatText(ab.UnitId, CombatTextKind.Debuff, "Armor broken!", 0.4f, 0.5f);
+                case ArmorBrokenEvent ab: App.Audio.Sfx("battle.shatter", 0.7f); return FloatText(ab.UnitId, CombatTextKind.Debuff, UiText.Get("combat/armor-broken"), 0.4f, 0.5f);
                 case BossPhaseEvent bp: return BossAnim(bp);
                 case RuleBrokenEvent rb: return RuleBreakAnim(rb);
                 case BountyTargetEvent bte: return BountyAnim(bte); // GG-T431
