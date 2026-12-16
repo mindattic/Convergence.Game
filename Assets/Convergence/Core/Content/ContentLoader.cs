@@ -66,6 +66,7 @@ namespace Convergence.Core.Content
             db.Vfx = ReadOne<VfxStyleSheet>(readText, "vfxstyle") ?? new VfxStyleSheet();
             db.VfxPrefabs = ReadOne<VfxCatalog>(readText, "vfx") ?? new VfxCatalog();
             db.AttackTypes = ReadOne<AttackTypeSheet>(readText, "attacktypes") ?? new AttackTypeSheet(); // GG-T556
+            db.HitFx = ReadOne<HitFxSheet>(readText, "hitfx") ?? new HitFxSheet(); // GG-T3129
             db.Sky = ReadOne<SkyDef>(readText, "sky") ?? new SkyDef(); // GG-T576
             var layers = ReadOne<Dictionary<string, BackdropLayerDef>>(readText, "backdroplayers");
             if (layers != null)
@@ -216,6 +217,7 @@ namespace Convergence.Core.Content
             VfxStyleSheet.Validate(db, p);
             VfxCatalog.Validate(db, p);
             AttackTypeSheet.Validate(db, p); // GG-T556
+            HitFxSheet.Validate(db, p); // GG-T3129
             p.AddRange(Convergence.Core.Battle.DifficultyTable.Problems()); // the 1..10 dial (GG-T309)
             Glossary.Validate(db, p);
             Glossary.ValidateKeywords(db, p); // GG-T907

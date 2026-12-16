@@ -1,0 +1,42 @@
+{
+  "Default": "default",
+  "Profiles": [
+    { "Id": "default", "Motion": "Arc", "ArcDegrees": 100, "Radius": 0.8, "Thickness": 6, "Duration": "Quick", "Ease": "Out",
+      "Trail": 0.4, "Particles": "none", "ParticleCount": 0, "Mark": "none", "Flash": 0.3, "HitStop": 1, "Shake": 1, "Tint": "white" },
+    { "Id": "slash", "Motion": "Arc", "ArcDegrees": 120, "Radius": 0.9, "Thickness": 7, "Duration": "Quick", "Ease": "Out",
+      "Trail": 0.6, "Particles": "sparks", "ParticleCount": 6, "Mark": "none", "Flash": 0.35, "HitStop": 1, "Shake": 1,
+      "Tint": "steel", "Accent": "white" },
+    { "Id": "pierce", "Motion": "Thrust", "ArcDegrees": 0, "Radius": 1.1, "Thickness": 4, "Duration": "Quick", "Ease": "Snap",
+      "Trail": 0.5, "Particles": "sparks", "ParticleCount": 4, "Mark": "glint", "Flash": 0.4, "HitStop": 1.1, "Shake": 0.6,
+      "Tint": "steel", "Accent": "white" },
+    { "Id": "blunt", "Motion": "Crush", "ArcDegrees": 0, "Radius": 0.7, "Thickness": 10, "Duration": "Standard", "Ease": "Back",
+      "Trail": 0.1, "Particles": "dust", "ParticleCount": 8, "Mark": "shockwave", "Flash": 0.3, "HitStop": 1.2, "Shake": 1.3,
+      "Tint": "white", "Accent": "#D8CBB4" },
+    { "Id": "slam", "Motion": "Crush", "ArcDegrees": 0, "Radius": 1.2, "Thickness": 14, "Duration": "Emphasis", "Ease": "Back",
+      "Trail": 0, "Particles": "dust", "ParticleCount": 14, "Mark": "shockwave", "Flash": 0.45, "HitStop": 1.5, "Shake": 2,
+      "Tint": "#C9B79A", "Accent": "white" },
+    { "Id": "claw", "Motion": "Rake", "ArcDegrees": 40, "Radius": 0.8, "Thickness": 5, "Count": 3, "Stagger": 0.05,
+      "Duration": "Quick", "Ease": "Snap", "Trail": 0.5, "Particles": "dust", "ParticleCount": 4, "Mark": "none", "Flash": 0.25,
+      "HitStop": 0.9, "Shake": 0.8, "Tint": "white", "Accent": "#E8D9C0" },
+    { "Id": "bite", "Motion": "Bite", "ArcDegrees": 150, "Radius": 0.6, "Thickness": 8, "Count": 2, "Stagger": 0,
+      "Duration": "Quick", "Ease": "Snap", "Trail": 0.2, "Particles": "none", "ParticleCount": 0, "Mark": "crescent", "Flash": 0.3,
+      "HitStop": 1.1, "Shake": 0.9, "Tint": "white", "Accent": "#E8D9C0" },
+    { "Id": "sting", "Motion": "Jab", "ArcDegrees": 0, "Radius": 0.7, "Thickness": 3, "Duration": "Instant", "Ease": "Snap",
+      "Trail": 0.3, "Particles": "motes", "ParticleCount": 3, "Mark": "glint", "Flash": 0.35, "HitStop": 0.8, "Shake": 0.4,
+      "Tint": "white", "Accent": "#A8E05A" },
+    { "Id": "lash", "Motion": "Crack", "ArcDegrees": 70, "Radius": 1.2, "Thickness": 4, "Duration": "Quick", "Ease": "Snap",
+      "Trail": 0.7, "Particles": "sparks", "ParticleCount": 3, "Mark": "snap", "Flash": 0.5, "HitStop": 1, "Shake": 0.6,
+      "Tint": "white", "Accent": "#F2E2B0" },
+    { "Id": "projectile", "Motion": "Projectile", "ArcDegrees": 0, "Radius": 0.5, "Thickness": 3, "Duration": "Quick", "Ease": "Out",
+      "Trail": 0.8, "Particles": "splinters", "ParticleCount": 5, "Mark": "none", "Flash": 0.3, "HitStop": 0.9, "Shake": 0.5,
+      "Tint": "steel", "Accent": "white" },
+    { "Id": "magic", "Motion": "Burst", "ArcDegrees": 0, "Radius": 0.8, "Thickness": 6, "Duration": "Standard", "Ease": "Out",
+      "Trail": 0, "Particles": "motes", "ParticleCount": 12, "Mark": "none", "Flash": 0.6, "HitStop": 1, "Shake": 0.6,
+      "Tint": "element", "Accent": "white" }
+  ],
+  "Weapons": {},
+  "Types": {
+    "slash": "slash", "pierce": "pierce", "blunt": "blunt", "slam": "slam", "claw": "claw", "bite": "bite",
+    "sting": "sting", "lash": "lash", "projectile": "projectile", "magic": "magic"
+  }
+}

@@ -37,6 +37,8 @@ namespace Convergence.Core.Content
         public VfxStyleSheet Vfx = new VfxStyleSheet();
         /// <summary>attacktypes.json (GG-T556): which hit sound a physical blow makes (weapon, monster, skill).</summary>
         public AttackTypeSheet AttackTypes = new AttackTypeSheet();
+        /// <summary>hitfx.json (GG-T3129): how each weapon and attack type's hit is drawn.</summary>
+        public HitFxSheet HitFx = new HitFxSheet();
         /// <summary>vfx.json (GG-T269): the effect prefabs vfxstyle.json points at.</summary>
         public VfxCatalog VfxPrefabs = new VfxCatalog();
         /// <summary>sky.json (GG-T576): the living backdrop's Moon, Somnolith (per region), shards and parallax.</summary>

@@ -42,7 +42,7 @@ namespace Convergence.Core.Content
             Weapons = IgnoreCase(Weapons); Enemies = IgnoreCase(Enemies); Abilities = IgnoreCase(Abilities); Notes = IgnoreCase(Notes);
         }
 
-        private static Dictionary<string, string> IgnoreCase(Dictionary<string, string> d)
+        internal static Dictionary<string, string> IgnoreCase(Dictionary<string, string> d)
         {
             var ci = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             if (d != null) foreach (var kv in d) if (!ci.ContainsKey(kv.Key)) ci[kv.Key] = kv.Value;

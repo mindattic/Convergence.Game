@@ -1,0 +1,212 @@
+using System.Collections.Generic;
+using System.Linq;
+using Convergence.Core.Content;
+using NUnit.Framework;
+using static Convergence.Tests.TestKit;
+
+namespace Convergence.Tests
+{
+    /// <summary>GG-T3129: hitfx.json gives every weapon and attack type its own hit look, resolved in one place.</summary>
+    public class HitFxTests
+    {
+        private static AttackTypeSheet Types() => new AttackTypeSheet
+        {
+            Default = "blunt",
+            Types =
+            {
+                new AttackTypeDef { Id = "slash" }, new AttackTypeDef { Id = "pierce" },
+                new AttackTypeDef { Id = "blunt" }, new AttackTypeDef { Id = "slam" }, new AttackTypeDef { Id = "bite" },
+            },
+            Weapons = { ["Katana"] = "slash", ["Spear"] = "pierce", ["Club"] = "blunt" },
+            Enemies = { ["wolf"] = "bite" },
+            Abilities = { ["cleave"] = "slash", ["fencer_fleche"] = "pierce" },
+            Notes = { ["Slam!"] = "slam" },
+        };
+
+        private static HitFxProfile P(string id) => new HitFxProfile { Id = id, Motion = HitFxMotion.Arc, ArcDegrees = 90 };
+
+        private static HitFxSheet Sheet() => new HitFxSheet
+        {
+            Default = "default",
+            Profiles = { P("default"), P("slash"), P("pierce"), P("blunt"), P("slam"), P("bite"), P("katana") },
+            Weapons = { ["Katana"] = "katana" },
+            Types = { ["slash"] = "slash", ["pierce"] = "pierce", ["blunt"] = "blunt", ["slam"] = "slam", ["bite"] = "bite" },
+        };
+
+        private static List<string> Problems(HitFxSheet fx, AttackTypeSheet types = null, VfxCatalog vfx = null)
+        {
+            var db = new ContentDb { HitFx = fx, AttackTypes = types ?? Types(), VfxPrefabs = vfx ?? new VfxCatalog() };
+            var p = new List<string>();
+            HitFxSheet.Validate(db, p);
+            return p;
+        }
+
+        [Test]
+        public void A_collision_note_draws_its_types_profile_even_with_a_weapon()
+        {
+            Assert.That(Sheet().ForHit(Types(), "hero", "Katana", "cleave", "Slam!").Id, Is.EqualTo("slam"));
+        }
+
+        [Test]
+        public void A_skill_of_the_weapons_own_type_keeps_the_weapons_look()
+        {
+            Assert.That(Sheet().ForHit(Types(), "hero", "Katana", "cleave", null).Id, Is.EqualTo("katana"));
+        }
+
+        [Test]
+        public void A_skill_of_another_type_draws_that_types_profile()
+        {
+            Assert.That(Sheet().ForHit(Types(), "hero", "Katana", "fencer_fleche", null).Id, Is.EqualTo("pierce"));
+        }
+
+        [Test]
+        public void A_plain_hit_draws_the_weapons_profile_else_its_types()
+        {
+            Assert.That(Sheet().ForHit(Types(), "hero", "Katana", null, null).Id, Is.EqualTo("katana"));
+            Assert.That(Sheet().ForHit(Types(), "hero", "Spear", null, null).Id, Is.EqualTo("pierce"));
+            Assert.That(Sheet().ForHit(Types(), "hero", "katana", "not_mapped", null).Id, Is.EqualTo("katana"), "keys ignore case; an unmapped skill is no skill type");
+        }
+
+        [Test]
+        public void A_monster_draws_its_natural_types_profile_by_id_or_family()
+        {
+            Assert.That(Sheet().ForHit(Types(), "wolf", null, null, null).Id, Is.EqualTo("bite"));
+            Assert.That(Sheet().ForHit(Types(), "wolf03", null, null, null).Id, Is.EqualTo("bite"));
+        }
+
+        [Test]
+        public void Anything_unresolved_falls_to_the_attack_default_then_the_hitfx_default()
+        {
+            Assert.That(Sheet().ForHit(Types(), "nobody", null, null, null).Id, Is.EqualTo("blunt"));
+            var types = Types();
+            types.Default = "magic";
+            Assert.That(Sheet().ForHit(types, "nobody", null, null, null).Id, Is.EqualTo("default"));
+            Assert.That(Sheet().ForHit(null, "nobody", null, null, null).Id, Is.EqualTo("default"));
+        }
+
+        [Test]
+        public void The_real_sheet_validates_clean_and_covers_every_attack_type()
+        {
+            var p = new List<string>();
+            HitFxSheet.Validate(Real, p);
+            Assert.That(p, Is.Empty, string.Join("\n", p));
+            Assert.That(Real.HitFx.Profiles, Is.Not.Empty);
+            foreach (var t in Real.AttackTypes.Types) Assert.That(Real.HitFx.ForType(t.Id), Is.Not.Null, t.Id);
+            Assert.That(Real.HitFx.ForType("claw").Count, Is.EqualTo(3));
+            Assert.That(Real.HitFx.ForType("magic").Tint, Is.EqualTo("element"));
+        }
+
+        [Test]
+        public void The_fixture_sheet_is_clean_and_an_empty_sheet_is_skipped()
+        {
+            Assert.That(Problems(Sheet()), Is.Empty);
+            Assert.That(Problems(new HitFxSheet { Default = "missing" }), Is.Empty);
+        }
+
+        [Test]
+        public void Ids_must_be_present_and_unique()
+        {
+            var s = Sheet();
+            s.Profiles.Add(P("slash"));
+            s.Profiles.Add(new HitFxProfile { Motion = HitFxMotion.Arc });
+            var p = Problems(s);
+            Assert.That(p, Has.Some.Contains("slash: duplicate Id"));
+            Assert.That(p, Has.Some.Contains("a profile with no Id"));
+        }
+
+        [Test]
+        public void Enums_and_tokens_must_be_known()
+        {
+            var s = Sheet();
+            var f = s.Profile("slash");
+            f.Motion = (HitFxMotion)99;
+            f.Duration = "Slow";
+            f.Ease = "Linear";
+            f.Particles = "blood";
+            f.Mark = "x";
+            f.Tint = "red";
+            f.Accent = "#12345";
+            var p = Problems(s);
+            foreach (var want in new[] { "Motion", "Duration 'Slow'", "Ease 'Linear'", "Particles 'blood'", "Mark 'x'", "Tint 'red'", "Accent '#12345'" })
+                Assert.That(p, Has.Some.Contains(want), want);
+        }
+
+        [Test]
+        public void Hex_and_named_tints_pass()
+        {
+            var s = Sheet();
+            s.Profile("slash").Tint = "element";
+            s.Profile("slash").Accent = "#A8E05A";
+            Assert.That(Problems(s), Is.Empty);
+        }
+
+        [Test]
+        public void Numbers_must_be_in_range()
+        {
+            var s = Sheet();
+            var f = s.Profile("slash");
+            f.ArcDegrees = 400; f.Radius = 0; f.Thickness = 60; f.Count = 0; f.Stagger = -1;
+            f.Trail = 2; f.Flash = -0.1f; f.HitStop = 4; f.Shake = 5;
+            var p = Problems(s);
+            foreach (var want in new[] { "ArcDegrees", "Radius", "Thickness", "Count", "Stagger", "Trail", "Flash", "HitStop", "Shake" })
+                Assert.That(p, Has.Some.Contains(want), want);
+        }
+
+        [Test]
+        public void Particles_and_their_count_must_agree()
+        {
+            var s = Sheet();
+            s.Profile("slash").Particles = "sparks";
+            s.Profile("pierce").ParticleCount = 3;
+            s.Profile("blunt").Particles = "dust"; s.Profile("blunt").ParticleCount = 99;
+            var p = Problems(s);
+            Assert.That(p, Has.Some.Contains("slash: Particles 'sparks' with ParticleCount 0"));
+            Assert.That(p, Has.Some.Contains("pierce: Particles 'none' with ParticleCount 3"));
+            Assert.That(p, Has.Some.Contains("blunt: ParticleCount 99"));
+        }
+
+        [Test]
+        public void Every_mapped_profile_id_must_exist()
+        {
+            var s = Sheet();
+            s.Default = "nope";
+            s.Weapons["Spear"] = "ghost";
+            s.Types["bite"] = "fang";
+            var p = Problems(s);
+            Assert.That(p, Has.Some.Contains("Default: unknown profile 'nope'"));
+            Assert.That(p, Has.Some.Contains("weapon Spear: unknown profile 'ghost'"));
+            Assert.That(p, Has.Some.Contains("type bite: unknown profile 'fang'"));
+        }
+
+        [Test]
+        public void Map_keys_must_be_real_attack_and_weapon_types()
+        {
+            var s = Sheet();
+            s.Types["chomp"] = "bite";
+            s.Weapons["Banana"] = "katana";
+            var p = Problems(s);
+            Assert.That(p, Has.Some.Contains("'chomp' is no attack type"));
+            Assert.That(p, Has.Some.Contains("'Banana' is no weapon type"));
+        }
+
+        [Test]
+        public void Every_attack_type_needs_a_profile()
+        {
+            var s = Sheet();
+            s.Types.Remove("slam");
+            Assert.That(Problems(s), Has.Some.Contains("attack type 'slam' has no profile"));
+        }
+
+        [Test]
+        public void A_prefab_must_be_in_the_vfx_catalog()
+        {
+            var s = Sheet();
+            s.Profile("slam").Prefab = "fx_missing";
+            s.Profile("blunt").Prefab = "fx_dust";
+            var vfx = new VfxCatalog { Effects = { new VfxPrefabDef { Id = "fx_dust" } } };
+            var p = Problems(s, vfx: vfx);
+            Assert.That(p, Has.Some.Contains("slam: Prefab 'fx_missing' is not in vfx.json"));
+            Assert.That(p, Has.None.Contains("fx_dust"));
+        }
+    }
+}
