@@ -40127,6 +40127,132 @@
         "context": "inside input/shatter when unnamed"
       }
     },
+    "ui:inspect/acts/charging": {
+      "key": "ui:inspect/acts/charging",
+      "id": "description-ui-inspect-acts-charging",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5c4a347a036c677c09bc38199100150fbaddd6af36aa47da9cc4f10013b87bd5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Charging a spell!",
+        "context": "Foe card: when it acts next"
+      }
+    },
+    "ui:inspect/acts/frozen": {
+      "key": "ui:inspect/acts/frozen",
+      "id": "description-ui-inspect-acts-frozen",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8fd40a58336b3946825f5f6a7b38d36aec079080f4281a6bd89fd6d63beb2ab6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Frozen in time",
+        "context": "Foe card: when it acts next"
+      }
+    },
+    "ui:inspect/acts/in": {
+      "key": "ui:inspect/acts/in",
+      "id": "description-ui-inspect-acts-in",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:71f9c432b7da201570c2efef6630bbdac5ec07e782e9938417f95ab22aae5a5b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Acts in {n} moves",
+        "context": "Foe card: when it acts next"
+      }
+    },
+    "ui:inspect/acts/in-one": {
+      "key": "ui:inspect/acts/in-one",
+      "id": "description-ui-inspect-acts-in-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:52b74a19cae0cf4bc72c3793e5f8555c33ca8e0d488e8f5b856be4437b8f340c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Acts in 1 move",
+        "context": "Foe card: when it acts next"
+      }
+    },
+    "ui:inspect/acts/next": {
+      "key": "ui:inspect/acts/next",
+      "id": "description-ui-inspect-acts-next",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e401d9db66a8f43c0a718e1fb0ce249e9d5815bd0db502c2fcb88a4e01c12bee",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Acts after your next move",
+        "context": "Foe card: when it acts next"
+      }
+    },
+    "ui:inspect/bond": {
+      "key": "ui:inspect/bond",
+      "id": "description-ui-inspect-bond",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e7ce194b58f881b17863ac62e38338f6b2027f6a76b29bb998ee0940ce1f4d70",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bond {n}/{max}",
+        "context": "Unit card: a tamed monster's bond gauge label"
+      }
+    },
+    "ui:inspect/bond-filling": {
+      "key": "ui:inspect/bond-filling",
+      "id": "description-ui-inspect-bond-filling",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:10224a0ec0d6b8dc34ecfafc84d6f678ffc499307df7486bae6d77688f086f24",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "[Tamed] for {n} more of its turns. Each turn it fights for you fills its bond.",
+        "context": "Unit card note while a tamed monster's bond fills; [Tamed] is a glossary link"
+      }
+    },
+    "ui:inspect/bond-full": {
+      "key": "ui:inspect/bond-full",
+      "id": "description-ui-inspect-bond-full",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1e74a7400d9cea3cd0a4dd268f106da49e29407da457e16edc8b2082236f3042",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bond full: it stays for this battle and asks to join you at victory.",
+        "context": "Unit card note when a tamed monster's bond is full"
+      }
+    },
+    "ui:inspect/bounty": {
+      "key": "ui:inspect/bounty",
+      "id": "description-ui-inspect-bounty",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:57629feae785a0a90567ad212bdeedff1aa990a0d10ba63a7f6d12247d2806a9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bounty target · tougher than its kind ({kind}). Kill it, then collect at the bounty board",
+        "context": "Unit card line on a bounty target"
+      }
+    },
     "ui:inspect/charges-left": {
       "key": "ui:inspect/charges-left",
       "id": "description-ui-inspect-charges-left",
@@ -40139,6 +40265,174 @@
       "payload": {
         "short": "{n} / {max} left",
         "context": "slot state part"
+      }
+    },
+    "ui:inspect/does/afterimage": {
+      "key": "ui:inspect/does/afterimage",
+      "id": "description-ui-inspect-does-afterimage",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b30221f5a442d422b4ebf5e2b80dc90c248448432e9794449b5ee131eb282144",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Dashes up to {n} tiles in a line; the afterimage left behind closes pincers this action and draws foes' attacks until the user's next turn",
+        "context": "Ability card, what it does"
+      }
+    },
+    "ui:inspect/does/cleanse": {
+      "key": "ui:inspect/does/cleanse",
+      "id": "description-ui-inspect-does-cleanse",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cb3cd73994657198aad6db975f76437dc4554230b4056658e24b3361078f8d2e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Cleanses debuffs",
+        "context": "Ability card, what it does"
+      }
+    },
+    "ui:inspect/does/heals": {
+      "key": "ui:inspect/does/heals",
+      "id": "description-ui-inspect-does-heals",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1e702a4772add3e17a555f9159a3ae826385daaacdaa060a511b0e6c583a05c7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Heals {n} (before stats)",
+        "context": "Ability card, what it does"
+      }
+    },
+    "ui:inspect/does/knockback": {
+      "key": "ui:inspect/does/knockback",
+      "id": "description-ui-inspect-does-knockback",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7ab023d18b12f282b49c60883c09177fbe72f9a1bcb212944292ec60816c5ab0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Knocks back {n} tiles",
+        "context": "Ability card, what it does"
+      }
+    },
+    "ui:inspect/does/pull": {
+      "key": "ui:inspect/does/pull",
+      "id": "description-ui-inspect-does-pull",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:04d2a52350f9a3d2c9350a64c2bf84ac466638259ab6306d4c4826448e827f4b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pulls {n} tiles toward the caster",
+        "context": "Ability card, what it does"
+      }
+    },
+    "ui:inspect/does/redirect": {
+      "key": "ui:inspect/does/redirect",
+      "id": "description-ui-inspect-does-redirect",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ac4e7b718015a1a1bc7325153fe9b01cbf35a996454cd927ae64f7f4e6770663",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Moves an adjacent ally's debuffs onto a foe beside the user",
+        "context": "Ability card, what it does"
+      }
+    },
+    "ui:inspect/does/revives": {
+      "key": "ui:inspect/does/revives",
+      "id": "description-ui-inspect-does-revives",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:00aa22dca7dcb7bbf166c1c668eef46e4b01c7bcc3f7678d76da0b9ab43156a6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Revives a fallen ally with {n} HP",
+        "context": "Ability card, what it does"
+      }
+    },
+    "ui:inspect/does/steal-boon": {
+      "key": "ui:inspect/does/steal-boon",
+      "id": "description-ui-inspect-does-steal-boon",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f50af033fc229051393dc894f06ab23d4bc6e5161fa3fdea7072da85cc861fb8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Steals one boon from an adjacent foe, with the time it has left",
+        "context": "Ability card, what it does"
+      }
+    },
+    "ui:inspect/does/step-back": {
+      "key": "ui:inspect/does/step-back",
+      "id": "description-ui-inspect-does-step-back",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:448cf53923364c46c83274c7fd64e1d207553e51346673ac5b2074cb3aa783c6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Caster steps back {n}",
+        "context": "Ability card, what it does"
+      }
+    },
+    "ui:inspect/does/swap": {
+      "key": "ui:inspect/does/swap",
+      "id": "description-ui-inspect-does-swap",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e05149f0c64c69aec6289bd5f3f4ed92adacb3fbc6b1af27e9fc5cfb3efc6579",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Swaps places with the target",
+        "context": "Ability card, what it does"
+      }
+    },
+    "ui:inspect/does/tempo": {
+      "key": "ui:inspect/does/tempo",
+      "id": "description-ui-inspect-does-tempo",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:245e08e5946f9657e8fd2f642595d5bb254182300f6b17cfdfdd3f5739a2048d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "On an ally: Tempo +{n} for {turns} turns (every foe's icon slows; stacks). On a foe: hastens its icon",
+        "context": "Ability card, what it does"
+      }
+    },
+    "ui:inspect/does/vault": {
+      "key": "ui:inspect/does/vault",
+      "id": "description-ui-inspect-does-vault",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ba0f2c9590214ddc4d9c4225f061ae5c4cf9a649710a95fc2edd5994ba88e4ae",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Leaps over a unit beside the user to the free tile beyond, crossing what lies under it",
+        "context": "Ability card, what it does"
       }
     },
     "ui:inspect/empty-tile": {
@@ -40181,6 +40475,34 @@
       "payload": {
         "short": "How it targets: ",
         "context": "Inspect card, label before the ability's aim help (keep the trailing space)"
+      }
+    },
+    "ui:inspect/hp": {
+      "key": "ui:inspect/hp",
+      "id": "description-ui-inspect-hp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e8f7e5ae2f00bdc18b9f1a8da844a9343a5400bfb217d21a0b19331d1c70fb66",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "HP {hp}/{max}",
+        "context": "Unit card hit points"
+      }
+    },
+    "ui:inspect/hp-unknown": {
+      "key": "ui:inspect/hp-unknown",
+      "id": "description-ui-inspect-hp-unknown",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d8eea8c778572226b0b381f0e32490db2f5487230071f0afe4ca929bbe63642c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "HP ??? — defeat more to learn it",
+        "context": "Unit card hit points before the bestiary reveals them"
       }
     },
     "ui:inspect/mark-blocks": {
@@ -40435,6 +40757,76 @@
         "context": "examine panel row"
       }
     },
+    "ui:inspect/side/enemy": {
+      "key": "ui:inspect/side/enemy",
+      "id": "description-ui-inspect-side-enemy",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7ca7bdaf86ddf6720c1bacc48c3f40259c0f7422c64151f5a7b720c02d28f843",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Enemy",
+        "context": "Unit card subtitle: which side it fights on"
+      }
+    },
+    "ui:inspect/side/neutral": {
+      "key": "ui:inspect/side/neutral",
+      "id": "description-ui-inspect-side-neutral",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b9cada9765895e40766a98ac854fec5c5d48fa5d26411070a53f228163d4f43d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Neutral",
+        "context": "Unit card subtitle: which side it fights on"
+      }
+    },
+    "ui:inspect/side/tamed": {
+      "key": "ui:inspect/side/tamed",
+      "id": "description-ui-inspect-side-tamed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ba29ac07b047ecf2f7ca2a216056aed7163a7d7c07e92edab94d39fb9d36bd2d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tamed",
+        "context": "Unit card subtitle: which side it fights on"
+      }
+    },
+    "ui:inspect/side/tamed-ally": {
+      "key": "ui:inspect/side/tamed-ally",
+      "id": "description-ui-inspect-side-tamed-ally",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e117019b3d7fd46538c9a3fb092ffd7231a7e300315162b54911b5b07d01d3e0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tamed ally",
+        "context": "Unit card subtitle: which side it fights on"
+      }
+    },
+    "ui:inspect/side/wanderer": {
+      "key": "ui:inspect/side/wanderer",
+      "id": "description-ui-inspect-side-wanderer",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f0703156c869096264ad108b22f6ca0e080f32685c65fc3b949833b694e29836",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Wanderer · {role}",
+        "context": "Unit card subtitle: which side it fights on"
+      }
+    },
     "ui:inspect/skills": {
       "key": "ui:inspect/skills",
       "id": "description-ui-inspect-skills",
@@ -40505,6 +40897,20 @@
         "context": "battle inspect: a spell row's cost against the party bar"
       }
     },
+    "ui:inspect/tamed-for-good": {
+      "key": "ui:inspect/tamed-for-good",
+      "id": "description-ui-inspect-tamed-for-good",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a5f565c6d249a57a7f232d88a30909bb187ce961ccb400b211f5f58aca88b1c1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Yours for good: fights on its own and carries the [Pincer] keyword.",
+        "context": "Unit card note on a permanently tamed ally; [Pincer] is a glossary link"
+      }
+    },
     "ui:inspect/tap-to-aim": {
       "key": "ui:inspect/tap-to-aim",
       "id": "description-ui-inspect-tap-to-aim",
@@ -40517,6 +40923,62 @@
       "payload": {
         "short": "tap to aim with {name}",
         "context": "slot state part"
+      }
+    },
+    "ui:inspect/trust": {
+      "key": "ui:inspect/trust",
+      "id": "description-ui-inspect-trust",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:16cedfd354d8bb8329aa413d2d482f169436e74a62f508e145c891b866f93063",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Trust {n}/{max}",
+        "context": "Unit card: a wanderer's trust gauge label"
+      }
+    },
+    "ui:inspect/trust-filling": {
+      "key": "ui:inspect/trust-filling",
+      "id": "description-ui-inspect-trust-filling",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f4f10335eb44debc7508dd2a9c099889486b33363a575581066dd1ae605f2b1d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A [Wanderer]: fights on its own; full [Trust] at victory and they join you. Each hero [Pincer] it's part of earns {pincer} [Trust], each heal {heal}.",
+        "context": "Unit card note on a wanderer; bracketed words are glossary links"
+      }
+    },
+    "ui:inspect/trust-full": {
+      "key": "ui:inspect/trust-full",
+      "id": "description-ui-inspect-trust-full",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:382d93d39cd81dbbb4a27547703bf18f3f3427f56e31a5c5313d24bc15947e67",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "[Trust] full: if they're still standing at victory, they join you.",
+        "context": "Unit card note when a wanderer's trust is full"
+      }
+    },
+    "ui:inspect/unit-title": {
+      "key": "ui:inspect/unit-title",
+      "id": "description-ui-inspect-unit-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4dd13b6ced76d0b6ff5290053b4074cedbc79ddcb12ab5147d0b7dd0edfec0b7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name}  Lv {level}",
+        "context": "Unit card title: name and level"
       }
     },
     "ui:inspect/who-it-targets": {

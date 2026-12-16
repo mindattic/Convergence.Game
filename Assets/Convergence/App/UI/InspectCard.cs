@@ -308,25 +308,25 @@ namespace Convergence.App
             var does = new List<string>();
             if (a.BaseDamage > 0) does.Add(Palette.Tag($"{a.BaseDamage} {a.DamageType} damage", Palette.ElementText(a.DamageType)) + " (before stats)"
                 + (a.Kind == AbilityKind.Item ? "" : $"; hits harder with {Convergence.Core.Rules.Formulas.PowerStatId(a)}")); // GG-T2968: its Skill Hex wedge's stat
-            if (a.BaseHeal > 0) does.Add(a.Revives ? $"Revives a fallen ally with {a.BaseHeal} HP" : $"Heals {a.BaseHeal} (before stats)");
+            if (a.BaseHeal > 0) does.Add(UiText.Get(a.Revives ? "inspect/does/revives" : "inspect/does/heals", ("n", a.BaseHeal)));
             if (!string.IsNullOrEmpty(a.ApplyBuff) && GameApp.I?.Content?.TryBuff(a.ApplyBuff) is BuffDef bd)
                 does.Add($"{(a.ApplyBuffChance < 1f ? $"{Mathf.RoundToInt(a.ApplyBuffChance * 100)}% to apply" : "Applies")} {TermOf(bd.Name)}: {KeywordText.Buff(bd)}");
-            if (a.Knockback > 0) does.Add($"Knocks back {a.Knockback} tiles");
-            if (a.Pull > 0) does.Add($"Pulls {a.Pull} tiles toward the caster");
-            if (a.SwapsPlaces) does.Add("Swaps places with the target");
-            if (a.StepBack > 0) does.Add($"Caster steps back {a.StepBack}");
+            if (a.Knockback > 0) does.Add(UiText.Get("inspect/does/knockback", ("n", a.Knockback)));
+            if (a.Pull > 0) does.Add(UiText.Get("inspect/does/pull", ("n", a.Pull)));
+            if (a.SwapsPlaces) does.Add(UiText.Get("inspect/does/swap"));
+            if (a.StepBack > 0) does.Add(UiText.Get("inspect/does/step-back", ("n", a.StepBack)));
             if (a.HastenU > 0)
             {
                 int pts = Math.Max(1, (int)Math.Round(a.HastenU / BattleConfig.HastenUPerTempo));
                 int turns = a.TempoTurns > 0 ? a.TempoTurns : BattleConfig.DefaultTempoTurns;
-                does.Add($"On an ally: Tempo +{pts} for {turns} turns (every foe's icon slows; stacks). On a foe: hastens its icon");
+                does.Add(UiText.Get("inspect/does/tempo", ("n", pts), ("turns", turns)));
             }
             if (a.Pushback > 0) does.Add(FormattableString.Invariant($"Pushback {a.Pushback:0.##}s: the foe acts later"));
-            if (a.RemovesDebuffs) does.Add("Cleanses debuffs");
-            if (a.Vaults) does.Add("Leaps over a unit beside the user to the free tile beyond, crossing what lies under it"); // GG-T868
-            if (a.RedirectsDebuffs) does.Add("Moves an adjacent ally's debuffs onto a foe beside the user"); // GG-T887
-            if (a.Afterimage > 0) does.Add($"Dashes up to {a.Afterimage} tiles in a line; the afterimage left behind closes pincers this action and draws foes' attacks until the user's next turn"); // GG-T867
-            if (a.StealsBoon) does.Add("Steals one boon from an adjacent foe, with the time it has left"); // GG-T866
+            if (a.RemovesDebuffs) does.Add(UiText.Get("inspect/does/cleanse"));
+            if (a.Vaults) does.Add(UiText.Get("inspect/does/vault")); // GG-T868
+            if (a.RedirectsDebuffs) does.Add(UiText.Get("inspect/does/redirect")); // GG-T887
+            if (a.Afterimage > 0) does.Add(UiText.Get("inspect/does/afterimage", ("n", a.Afterimage))); // GG-T867
+            if (a.StealsBoon) does.Add(UiText.Get("inspect/does/steal-boon")); // GG-T866
             if (a.GrantsMana100s > 0) does.Add(UiText.Get("mana/fills", ("n", a.GrantsMana100s * BattleConfig.ManaPointsPerCost)));
             Bullets(body, does);
 
@@ -408,7 +408,7 @@ namespace Convergence.App
         {
             bool reveal = knowledge >= BestiaryKnowledge.Stats;
             if (u == null) return false;
-            var head = Header(body, null, $"{u.Name}  Lv {u.Level}", u.Wanderer && u.IsHero ? $"Wanderer · {u.Def.Role}" : u.IsIndependent ? (u.Domesticated ? "Tamed ally" : "Tamed") : u.IsHero ? u.Def.Role : u.IsNeutral ? "Neutral" : "Enemy",
+            var head = Header(body, null, UiText.Get("inspect/unit-title", ("name", u.Name), ("level", u.Level)), u.Wanderer && u.IsHero ? UiText.Get("inspect/side/wanderer", ("role", u.Def.Role)) : u.IsIndependent ? UiText.Get(u.Domesticated ? "inspect/side/tamed-ally" : "inspect/side/tamed") : u.IsHero ? u.Def.Role : UiText.Get(u.IsNeutral ? "inspect/side/neutral" : "inspect/side/enemy"),
                 // GG-T525: the team colour as text, lifted to 4.5:1 on the window (enemy red was 2.1:1, hero blue 3.5:1).
                 Palette.OnWindow(u.Wanderer && u.IsHero ? Palette.Wanderer : u.IsIndependent ? Palette.Tamed : u.IsHero ? Palette.Hero : u.IsNeutral ? Palette.Neutral : Palette.Enemy));
             if (u.IsBountyTarget)
@@ -419,9 +419,9 @@ namespace Convergence.App
                 row.style.alignItems = Align.Center;
                 var skull = BountySkull.Make(Size.Pip, row);
                 skull.style.marginRight = Space.S8;
-                Line(row, $"Bounty target · tougher than its kind ({u.Def.Name}). Kill it, then collect at the bounty board", "t-caption", Palette.Bad).style.flexShrink = 1;
+                Line(row, UiText.Get("inspect/bounty", ("kind", u.Def.Name)), "t-caption", Palette.Bad).style.flexShrink = 1;
             }
-            Line(head, reveal ? $"HP {u.Hp}/{u.MaxHp}" : "HP ??? — defeat more to learn it", "t-caption");
+            Line(head, reveal ? UiText.Get("inspect/hp", ("hp", u.Hp), ("max", u.MaxHp)) : UiText.Get("inspect/hp-unknown"), "t-caption");
             if (reveal) Line(head, $"{Ui.StatLine(u.Effective)} · EVA {Convergence.Core.Rules.Formulas.Evasion(u):0}%", "t-caption", Palette.TextDim); // GG-T297
             else if (knowledge >= BestiaryKnowledge.Speed) Line(head, $"SPD {u.Effective.Speed:0}", "t-caption", Palette.TextDim);
             if (!u.IsHero && (knowledge >= BestiaryKnowledge.Elements || u.Def.RevealResistances)) Ui.ElementChips(u.Def, head);
@@ -439,7 +439,7 @@ namespace Convergence.App
             {
                 var cast = s.CastEntryOf(u.Id);
                 int n = BattleEngine.ActionsUntilTurn(s, u.Id);
-                var when = Line(body, cast != null ? "Charging a spell!" : n < 0 ? "Frozen in time" : n == 0 ? "Acts after your next move" : n == 1 ? "Acts in 1 move" : $"Acts in {n} moves", "t-body", Palette.Warn);
+                var when = Line(body, UiText.Get(cast != null ? "inspect/acts/charging" : n < 0 ? "inspect/acts/frozen" : n == 0 ? "inspect/acts/next" : n == 1 ? "inspect/acts/in-one" : "inspect/acts/in", ("n", n)), "t-body", Palette.Warn);
                 when.style.marginTop = Space.S16;
                 if (cast != null && GameApp.I?.Content?.TryAbility(cast.AbilityId) is AbilityDef ca)
                 {
@@ -493,18 +493,17 @@ namespace Convergence.App
             box.style.marginTop = Space.S16;
             if (u.Domesticated)
             {
-                GlossaryText.Create("Yours for good: fights on its own and carries the [Pincer] keyword.", "t-caption", box, false);
+                GlossaryText.Create(UiText.Get("inspect/tamed-for-good"), "t-caption", box, false);
                 return;
             }
             var row = Ui.El("row", box);
             row.style.alignItems = Align.Center;
-            var label = Line(row, $"Bond {u.Bond}/{u.BondNeeded}", "t-body", Palette.Tamed);
+            var label = Line(row, UiText.Get("inspect/bond", ("n", u.Bond), ("max", u.BondNeeded)), "t-body", Palette.Tamed);
             label.style.marginRight = Space.S16;
             var g = Ui.NoTip(Ui.Gauge(u.BondNeeded <= 0 ? 0f : Mathf.Clamp01(u.Bond / (float)u.BondNeeded), row, 220),
                 "inside the card already: the Bond label and the note under it explain the gauge (GG-T2789)");
             g.name = "inspect-bond-gauge";
-            string note = u.Bonded ? "Bond full: it stays for this battle and asks to join you at victory."
-                : $"[Tamed] for {u.TameTurnsLeft} more of its turns. Each turn it fights for you fills its bond.";
+            string note = u.Bonded ? UiText.Get("inspect/bond-full") : UiText.Get("inspect/bond-filling", ("n", u.TameTurnsLeft));
             var t = GlossaryText.Create(note, "t-caption", box, false);
             t.style.marginTop = Space.S8;
         }
@@ -517,13 +516,13 @@ namespace Convergence.App
             box.style.marginTop = Space.S16;
             var row = Ui.El("row", box);
             row.style.alignItems = Align.Center;
-            var label = Line(row, $"Trust {u.Trust}/{u.TrustNeeded}", "t-body", Palette.Wanderer);
+            var label = Line(row, UiText.Get("inspect/trust", ("n", u.Trust), ("max", u.TrustNeeded)), "t-body", Palette.Wanderer);
             label.style.marginRight = Space.S16;
             var g = Ui.NoTip(Ui.Gauge(u.TrustNeeded <= 0 ? 0f : Mathf.Clamp01(u.Trust / (float)u.TrustNeeded), row, 220),
                 "inside the card already: the Trust label and the note under it explain the gauge (GG-T2789)");
             g.name = "inspect-trust-gauge";
-            string note = u.TrustFull ? "[Trust] full: if they're still standing at victory, they join you."
-                : $"A [Wanderer]: fights on its own; full [Trust] at victory and they join you. Each hero [Pincer] it's part of earns {Convergence.Core.Battle.BattleConfig.TrustPerPincer} [Trust], each heal {Convergence.Core.Battle.BattleConfig.TrustPerHeal}.";
+            string note = u.TrustFull ? UiText.Get("inspect/trust-full")
+                : UiText.Get("inspect/trust-filling", ("pincer", Convergence.Core.Battle.BattleConfig.TrustPerPincer), ("heal", Convergence.Core.Battle.BattleConfig.TrustPerHeal));
             var t = GlossaryText.Create(note, "t-caption", box, false);
             t.style.marginTop = Space.S8;
         }
