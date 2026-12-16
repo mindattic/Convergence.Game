@@ -23,13 +23,15 @@ namespace Convergence.App
         /// <summary>GG-T3134: one hit's sound and hit-fx profile, resolved together from the attacker's class, its weapon's
         /// type, the ability playing (<see cref="hitAbility"/>) and the hit's note, so the two always agree. The cue is
         /// battle.hit while attacktypes.json has no types (Audio falls back to the generic hits while a type has no files).</summary>
-        private (string Cue, HitFxProfile Fx) ResolveHit(Unit src, string note)
+        /// <param name="ownBlow">A blow that is the unit's own (a supporter's follow-up), never the ability playing.</param>
+        private (string Cue, HitFxProfile Fx) ResolveHit(Unit src, string note, bool ownBlow = false)
         {
+            string ability = ownBlow ? null : hitAbility;
             var types = App.Content.AttackTypes;
             string classId = src?.Def?.Id;
             string weaponType = src?.WeaponId != null ? App.Content.TryItem(src.WeaponId)?.WeaponType : null;
-            string cue = types == null || types.Types.Count == 0 ? "battle.hit" : Audio.HitPrefix + types.ForHit(classId, weaponType, hitAbility, note);
-            return (cue, App.Content.HitFx?.ForHit(types, classId, weaponType, hitAbility, note));
+            string cue = types == null || types.Types.Count == 0 ? "battle.hit" : Audio.HitPrefix + types.ForHit(classId, weaponType, ability, note);
+            return (cue, App.Content.HitFx?.ForHit(types, classId, weaponType, ability, note));
         }
 
         /// <summary>Plays <paramref name="p"/> from <paramref name="from"/> onto <paramref name="to"/>. A profile naming a vfx.json

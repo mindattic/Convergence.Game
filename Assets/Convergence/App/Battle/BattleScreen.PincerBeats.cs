@@ -272,7 +272,7 @@ namespace Convergence.App
             var tos = targets.Select(ViewCenter).ToList();
             // GG-T3134: a support with no projectile of its own lands as the supporter's own blow, its weapon's (or natural
             // attack's) hit-fx profile drawn smaller onto every target.
-            var blow = ability == null && string.IsNullOrEmpty(def.Projectile) ? ResolveHit(sup, null).Fx : null;
+            var blow = ability == null && string.IsNullOrEmpty(def.Projectile) ? ResolveHit(sup, null, ownBlow: true).Fx : null;
             if (blow != null)
             {
                 float impact = 0f;
