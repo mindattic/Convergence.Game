@@ -45,7 +45,7 @@ namespace Convergence.App
 
         public override string Id => "talents";
         public override bool HoldsScreenArt => true;
-        protected override string Title => "Skills";
+        protected override string Title => UiText.Get("hex/title");
         protected override string TipStation => Training.Step(S) ? Training.TipStation : null;
         internal HeroSave Hero => S.Hero(HeroId) ?? S.Roster.FirstOrDefault();
 
@@ -70,7 +70,7 @@ namespace Convergence.App
             var board = HeroBoard.Board(C);
             if (board == null || h == null)
             {
-                Ui.Empty("There are no Talents.", Ui.Panel(body, null, true));
+                Ui.Empty(UiText.Get("hex/none"), Ui.Panel(body, null, true));
                 return;
             }
             // GG-T1407: an open board marks its hero's ready ability seen.
@@ -158,20 +158,20 @@ namespace Convergence.App
         private void Suggest(SkillHexBoard board, HeroSave h, IReadOnlyCollection<(int Q, int R)> owned, SkillHexCart cart,
             VisualElement row, System.Action<(int Q, int R)?> select)
         {
-            var b = RowIcon.IconButton("Suggest", RowKind.New, () =>
+            var b = RowIcon.IconButton(UiText.Get("hex/suggest"), RowKind.New, () =>
             {
                 var pick = BoardBot.PickTarget(C, S, h, 0, BoardBot.Needs(C, S), cart.Plan());
-                if (pick == null) { Done(Result.Fail("Nothing more to suggest from here"), false, "ui.error"); return; }
+                if (pick == null) { Done(Result.Fail(UiText.Get("hex/suggest-none")), false, "ui.error"); return; }
                 var r = cart.Add(board, owned, pick.Value);
                 select(pick.Value);
                 string name = C.TryAbility(board.Node(pick.Value)?.Ability)?.Name;
-                Done(r.Ok && name != null ? Result.Success($"Suggested {name}: {r.Message}") : r, false, "ui.select");
+                Done(r.Ok && name != null ? Result.Success(UiText.Get("hex/suggested", ("name", name), ("text", r.Message))) : r, false, "ui.select");
             }, "btn--small", row, false);
             b.name = "hex-suggest";
             b.style.marginLeft = Space.S8;
-            Ui.TapTip(b, bb => InspectCard.Explain(bb, null, "Suggest", "Plans, never spends", Palette.Gold,
-                "Adds the ability that best fills what your party lacks (healing, control, area damage...) for the skill points it takes to reach, with the cheapest route to it.",
-                new[] { "Tap again for the next pick.", "Buy all spends the list; Clear empties it." }), acts: true);
+            Ui.TapTip(b, bb => InspectCard.Explain(bb, null, UiText.Get("hex/suggest"), UiText.Get("hex/suggest-sub"), Palette.Gold,
+                UiText.Get("hex/suggest-text"),
+                new[] { UiText.Get("hex/suggest-tip-1"), UiText.Get("hex/suggest-tip-2") }), acts: true);
         }
 
         private void Tray(SkillHexBoard board, HeroSave h, IReadOnlyCollection<(int Q, int R)> owned, SkillHexCart cart,
@@ -187,14 +187,14 @@ namespace Convergence.App
             int total = cart.Cost(board, owned);
             int nodes = cart.Plan().Count;
             int shortBy = cart.Shortfall(board, owned, h.SkillPoints);
-            bool CartCard(VisualElement b) => InspectCard.Explain(b, null, "Shopping list", $"{cart.Count} wanted · {nodes} node{(nodes == 1 ? "" : "s")} · {total} SP",
-                Palette.Gold, "Plan several nodes, then buy them in one go. Each wanted node brings the cheapest route to it from what you own and what is already on the list.",
-                new[] { "Tap a node on the board, then Add to list.", "Tap a row to read that node again; x takes it (and nothing else you still need) off.", "Buy all spends the whole list in order. The list lasts this session and is not saved." });
+            bool CartCard(VisualElement b) => InspectCard.Explain(b, null, UiText.Get("hex/cart-title"), UiText.Get(nodes == 1 ? "hex/wanted-one" : "hex/wanted", ("wanted", cart.Count), ("n", nodes), ("total", total)),
+                Palette.Gold, UiText.Get("hex/cart-text"),
+                new[] { UiText.Get("hex/cart-tip-1"), UiText.Get("hex/cart-tip-2"), UiText.Get("hex/cart-tip-3") });
 
             var top = Ui.El("row", tray);
             top.style.alignItems = Align.Center;
-            var sum = Ui.Caption(cart.IsEmpty ? "List empty: tap a node, then Add to list"
-                : $"{cart.Count} on the list · {nodes} node{(nodes == 1 ? "" : "s")} · {total} SP" + (shortBy > 0 ? $" · short {shortBy} SP" : ""),
+            var sum = Ui.Caption(cart.IsEmpty ? UiText.Get("hex/cart-empty")
+                : UiText.Get(nodes == 1 ? "hex/cart-sum-one" : "hex/cart-sum", ("wanted", cart.Count), ("n", nodes), ("total", total)) + (shortBy > 0 ? " · " + UiText.Get("hex/short", ("n", shortBy)) : ""),
                 top, shortBy > 0 ? "bad" : cart.IsEmpty ? "dim" : "gold");
             sum.name = "hex-cart-sum";
             sum.style.whiteSpace = WhiteSpace.NoWrap;
@@ -204,14 +204,14 @@ namespace Convergence.App
             Suggest(board, h, owned, cart, top, select);
             if (cart.IsEmpty) return;
 
-            var clear = RowIcon.IconButton("Clear", RowKind.Close, () => { cart.Clear(); Done(Result.Success("List cleared"), false, "ui.select"); }, "btn--small", top, false);
+            var clear = RowIcon.IconButton(UiText.Get("hex/clear"), RowKind.Close, () => { cart.Clear(); Done(Result.Success(UiText.Get("hex/cleared")), false, "ui.select"); }, "btn--small", top, false);
             clear.name = "hex-cart-clear";
             clear.style.marginLeft = Space.S8;
-            Ui.TapTip(clear, b => InspectCard.Explain(b, null, "Clear the list", $"{cart.Count} wanted · {total} SP", Palette.TextDim,
-                "Empties the shopping list. Nothing is spent and nothing you own changes.", Enumerable.Empty<string>()), acts: true);
+            Ui.TapTip(clear, b => InspectCard.Explain(b, null, UiText.Get("hex/clear-title"), UiText.Get("hex/wanted-total", ("wanted", cart.Count), ("total", total)), Palette.TextDim,
+                UiText.Get("hex/clear-text"), Enumerable.Empty<string>()), acts: true);
 
             // Thumb reach: Buy all is the tray's rightmost control.
-            var buy = RowIcon.IconButton($"Buy all · {total} SP", RowKind.Confirm, () =>
+            var buy = RowIcon.IconButton(UiText.Get("hex/buy-all-cost", ("total", total)), RowKind.Confirm, () =>
             {
                 if (h.HexNodes == null || h.HexNodes.Count == 0)
                 {
@@ -225,11 +225,11 @@ namespace Convergence.App
             }, "btn--primary btn--small", top);
             buy.name = "hex-cart-buy";
             buy.style.marginLeft = Space.S8;
-            Ui.Commit(buy, () => $"Spend {total} SP for {nodes} node{(nodes == 1 ? "" : "s")} on the list");
+            Ui.Commit(buy, () => UiText.Get(nodes == 1 ? "hex/spend-one" : "hex/spend", ("total", total), ("n", nodes)));
             Ui.SetEnabled(buy, shortBy == 0);
-            Ui.TapTip(buy, b => InspectCard.Explain(b, null, "Buy all", $"{total} SP · you have {h.SkillPoints}", shortBy > 0 ? Palette.Bad : Palette.Gold,
-                "Buys every node on the list in order, all or nothing.",
-                shortBy > 0 ? new[] { $"Short {shortBy} SP: take something off the list or earn more (1 SP a level, clutch plays, finds)." } : Enumerable.Empty<string>()), acts: true);
+            Ui.TapTip(buy, b => InspectCard.Explain(b, null, UiText.Get("hex/buy-all"), UiText.Get("hex/buy-all-sub", ("total", total), ("have", h.SkillPoints)), shortBy > 0 ? Palette.Bad : Palette.Gold,
+                UiText.Get("hex/buy-all-text"),
+                shortBy > 0 ? new[] { UiText.Get("hex/short-tip", ("n", shortBy)) } : Enumerable.Empty<string>()), acts: true);
 
             var list = new ScrollView(ScrollViewMode.Vertical);
             list.name = "hex-cart-list";
@@ -244,22 +244,22 @@ namespace Convergence.App
                 row.style.alignItems = Align.Center;
                 string name = NodeName(board.Node(target));
                 int cost = SkillHexCart.Cost(board, g);
-                var label = Ui.Caption($"{name} · {g.Nodes.Count} node{(g.Nodes.Count == 1 ? "" : "s")} · {cost} SP", row, target.Equals(selected) ? "gold" : null);
+                var label = Ui.Caption(UiText.Get(g.Nodes.Count == 1 ? "hex/cart-row-one" : "hex/cart-row", ("name", name), ("n", g.Nodes.Count), ("cost", cost)), row, target.Equals(selected) ? "gold" : null);
                 label.style.whiteSpace = WhiteSpace.NoWrap;
                 label.style.flexGrow = 1; label.style.flexShrink = 1; label.style.minWidth = 0;
                 Ui.Marquee(label);
                 label.AddManipulator(new Clickable(() => select(target)));
-                Ui.TapTip(label, b => InspectCard.Explain(b, null, name, $"{g.Nodes.Count} node{(g.Nodes.Count == 1 ? "" : "s")} · {cost} SP", Palette.Gold,
-                    "On the list with the route to it. Tap to read it again on the board.",
-                    g.Nodes.Where(p => !p.Equals(target)).Select(p => "On the way: " + NodeName(board.Node(p)))), acts: true);
+                Ui.TapTip(label, b => InspectCard.Explain(b, null, name, UiText.Get(g.Nodes.Count == 1 ? "hex/nodes-cost-one" : "hex/nodes-cost", ("n", g.Nodes.Count), ("cost", cost)), Palette.Gold,
+                    UiText.Get("hex/cart-row-text"),
+                    g.Nodes.Where(p => !p.Equals(target)).Select(p => UiText.Get("hex/on-way", ("name", NodeName(board.Node(p)))))), acts: true);
                 var x = RowIcon.IconButton("", RowKind.Close, () =>
                 {
                     cart.Remove(board, owned, target);
-                    Done(Result.Success($"{name} taken off the list"), false, "ui.select");
+                    Done(Result.Success(UiText.Get("hex/taken-off", ("name", name))), false, "ui.select");
                 }, "btn--small", row, false);
                 x.name = "hex-cart-remove";
-                Ui.TapTip(x, b => InspectCard.Explain(b, null, "Take off the list", name, Palette.TextDim,
-                    "Removes this node and its route; later picks re-route so the list still connects.", Enumerable.Empty<string>()), acts: true);
+                Ui.TapTip(x, b => InspectCard.Explain(b, null, UiText.Get("hex/take-off"), name, Palette.TextDim,
+                    UiText.Get("hex/take-off-text"), Enumerable.Empty<string>()), acts: true);
             }
         }
 
@@ -274,7 +274,7 @@ namespace Convergence.App
             HeroSave Neighbour(int step) => heroes[(at + step + heroes.Count) % heroes.Count];
             string NameOf(HeroSave x) => C.TryClass(x.ClassId)?.Name ?? x.ClassId;
             bool HeroCard(VisualElement b, HeroSave x) => InspectCard.Explain(b, Art.Thumb(x.ClassId), NameOf(x),
-                $"Lv {Progression.Level(x)} · {x.SkillPoints} SP", Palette.Gold, null, Enumerable.Empty<string>());
+                UiText.Get("hex/hero-card", ("level", Progression.Level(x)), ("sp", x.SkillPoints)), Palette.Gold, null, Enumerable.Empty<string>());
 
             var prev = RowIcon.IconButton("", RowKind.Back, () => Switch(-1), "btn--small", top);
             prev.name = "hex-hero-prev";
@@ -288,12 +288,12 @@ namespace Convergence.App
 
             var who = Ui.El("col", top);
             who.style.flexGrow = 1; who.style.flexShrink = 1; who.style.minWidth = 0;
-            var name = Ui.Heading($"{NameOf(h)} · Lv {Progression.Level(h)}", who);
+            var name = Ui.Heading(UiText.Get("hex/hero-name", ("name", NameOf(h)), ("level", Progression.Level(h))), who);
             name.name = "hex-hero-name";
             name.style.whiteSpace = WhiteSpace.NoWrap;
             Ui.Marquee(name);
             var pointsLine = RowIcon.Line("cur-skill-points", who);
-            var points = Ui.Caption($"{h.SkillPoints} skill point{(h.SkillPoints == 1 ? "" : "s")}", pointsLine, h.SkillPoints > 0 ? "gold" : "dim");
+            var points = Ui.Caption(UiText.Get(h.SkillPoints == 1 ? "hex/points-one" : "hex/points", ("n", h.SkillPoints)), pointsLine, h.SkillPoints > 0 ? "gold" : "dim");
             points.name = "hex-points";
             points.style.whiteSpace = WhiteSpace.NoWrap;
             Ui.Marquee(points);
@@ -307,14 +307,14 @@ namespace Convergence.App
             // GG-T2085: the Inn's Respec opens from here while the caravan is camped.
             if (CampMenu.Build(C, S, App.Settings).Any(d => d.Id == CampMenu.Respec))
             {
-                var respec = RowIcon.IconButton("Respec", RowKind.Station, () => App.Router.Push(new RespecScreen()), "btn--small", top, false, Art.UiIcon("hub-respec"));
+                var respec = RowIcon.IconButton(UiText.Get("hex/respec"), RowKind.Station, () => App.Router.Push(new RespecScreen()), "btn--small", top, false, Art.UiIcon("hub-respec"));
                 respec.name = "hex-respec";
                 respec.style.marginLeft = Space.S16;
                 Ui.TapTip(respec, "skill-points", acts: true);
             }
             var have = StatLine(board.StatTotals(owned));
             int bought = SkillHexProgress.Refundable(C, h).Count;
-            Ui.Caption($"Owns {owned.Count} node{(owned.Count == 1 ? "" : "s")} ({bought} bought){(string.IsNullOrEmpty(have) ? "" : " · " + have)} · earn 1 a level", head, "dim");
+            Ui.Caption(UiText.Get(owned.Count == 1 ? "hex/owns-one" : "hex/owns", ("n", owned.Count), ("bought", bought), ("stats", (string.IsNullOrEmpty(have) ? "" : " · " + have))), head, "dim");
         }
 
         /// <summary>The guided first skill (GG-T180, §25.0.9, GG-T1086): its board node is free and it goes onto the bar,
@@ -328,8 +328,8 @@ namespace Convergence.App
             Ui.Heading(plan.Skill.Name, head, "grow");
             GlossaryText.Create(plan.Skill.Description ?? "", "kit-text dim", card);
             string hero = C.TryClass(plan.Hero.ClassId)?.Name ?? plan.Hero.ClassId;
-            Ui.Para($"First lesson free — the {hero} takes this Talents node at no skill point cost, and it goes onto the battle bar" + (plan.Slot >= 0 ? $", slot {plan.Slot + 1}." : "."), card, "gold");
-            var btn = RowIcon.IconButton("Learn", RowKind.Confirm, () => Done(Training.Teach(C, S)), "btn--primary", Ui.Actions(card));
+            Ui.Para(plan.Slot >= 0 ? UiText.Get("hex/lesson-slot", ("hero", hero), ("slot", plan.Slot + 1)) : UiText.Get("hex/lesson", ("hero", hero)), card, "gold");
+            var btn = RowIcon.IconButton(UiText.Get("hex/learn"), RowKind.Confirm, () => Done(Training.Teach(C, S)), "btn--primary", Ui.Actions(card));
             btn.name = CampTips.CraftButton;
         }
 
@@ -340,7 +340,7 @@ namespace Convergence.App
         {
             if (!pt.HasValue)
             {
-                Ui.Para("Tap a node to see the cheapest route to it, then Add to list and Buy all.", w, "dim");
+                Ui.Para(UiText.Get("hex/tap-node"), w, "dim");
                 return;
             }
             var node = board.Node(pt.Value);
@@ -349,19 +349,19 @@ namespace Convergence.App
             if (isAbility) InspectCard.Ability(w, C.TryAbility(node.Ability), null, C.TryClass(h.ClassId));
             else Ui.Heading(NodeName(node), w).style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             if (node != null && node.Kind == SkillHexNodeKind.Passive) Explain(node, w);
-            else if (node != null && node.Kind == SkillHexNodeKind.Open) Ui.Para("An open slot: it adds nothing, but the trail runs through it to the nodes beyond.", w, "dim");
-            if (route == null) { if (node == null || node.Kind != SkillHexNodeKind.Open) Ui.Para("Can't reach that.", w, "dim"); return; }
-            if (route.Count == 0) { Ui.Para("Owned", w, "good").name = "hex-owned"; return; }
+            else if (node != null && node.Kind == SkillHexNodeKind.Open) Ui.Para(UiText.Get("hex/open-text"), w, "dim");
+            if (route == null) { if (node == null || node.Kind != SkillHexNodeKind.Open) Ui.Para(UiText.Get("hex/cant-reach"), w, "dim"); return; }
+            if (route.Count == 0) { Ui.Para(UiText.Get("hex/owned"), w, "good").name = "hex-owned"; return; }
 
             var group = cart.GroupOf(pt.Value);
             if (group != null && !group.Target.Equals(pt.Value))
-                Ui.Para("On the list, on the way to " + NodeName(board.Node(group.Target)) + ".", w, "gold").name = "hex-cart-onway";
+                Ui.Para(UiText.Get("hex/on-list-way", ("name", NodeName(board.Node(group.Target)))), w, "gold").name = "hex-cart-onway";
             int cost = board.SpCost(route, owned);
-            Ui.Para($"Route: {route.Count} node{(route.Count == 1 ? "" : "s")} · {cost} SP (you have {h.SkillPoints})", w, h.SkillPoints >= cost ? null : "bad").name = "hex-route-cost";
+            Ui.Para(UiText.Get(route.Count == 1 ? "hex/route-one" : "hex/route", ("n", route.Count), ("cost", cost), ("have", h.SkillPoints)), w, h.SkillPoints >= cost ? null : "bad").name = "hex-route-cost";
             var gains = StatLine(board.StatTotals(route));
-            if (gains.Length > 0) Ui.Para("Stats: " + gains, w, "gold").name = "hex-route-stats";
+            if (gains.Length > 0) Ui.Para(UiText.Get("hex/stats", ("stats", gains)), w, "gold").name = "hex-route-stats";
             var abilities = board.OwnedAbilities(route).Select(id => C.TryAbility(id)?.Name ?? id).ToList();
-            if (abilities.Count > 0) Ui.Para("Learns: " + string.Join(", ", abilities), w, "good").name = "hex-route-abilities";
+            if (abilities.Count > 0) Ui.Para(UiText.Get("hex/learns", ("list", string.Join(", ", abilities))), w, "good").name = "hex-route-abilities";
 
             bool isSelected = pt.Equals(selected);
             Ui.El("grow", foot);
@@ -371,40 +371,40 @@ namespace Convergence.App
             if (group != null)
             {
                 string groupName = NodeName(board.Node(group.Target));
-                var remove = RowIcon.IconButton("Remove", RowKind.Close, () =>
+                var remove = RowIcon.IconButton(UiText.Get("hex/remove"), RowKind.Close, () =>
                 {
                     cart.Remove(board, owned, target);
-                    Done(Result.Success($"{groupName} taken off the list"), false, "ui.select");
+                    Done(Result.Success(UiText.Get("hex/taken-off", ("name", groupName))), false, "ui.select");
                 }, "btn--small", foot, false);
                 remove.name = "hex-cart-take";
                 Ui.SetEnabled(remove, isSelected);
-                Ui.TapTip(remove, b => InspectCard.Explain(b, null, "Remove", groupName, Palette.TextDim,
-                    $"Takes {groupName} and its route ({group.Nodes.Count} node{(group.Nodes.Count == 1 ? "" : "s")}) off the list; later picks re-route so the list still connects.",
+                Ui.TapTip(remove, b => InspectCard.Explain(b, null, UiText.Get("hex/remove"), groupName, Palette.TextDim,
+                    UiText.Get(group.Nodes.Count == 1 ? "hex/remove-text-one" : "hex/remove-text", ("name", groupName), ("n", group.Nodes.Count)),
                     Enumerable.Empty<string>()), acts: true);
                 return;
             }
-            var add = RowIcon.IconButton($"Add to list · {cost} SP", RowKind.Confirm, () =>
+            var add = RowIcon.IconButton(UiText.Get("hex/add-cost", ("cost", cost)), RowKind.Confirm, () =>
             {
                 var r = cart.Add(board, owned, target);
                 if (r.Ok)
                 {
                     var on = cart.GroupOf(target)?.Nodes.Where(p => !p.Equals(target)).Select(p => NodeName(board.Node(p)))
                         .GroupBy(n => n).Select(n => n.Count() > 1 ? $"{n.Key} ×{n.Count()}" : n.Key).ToList();
-                    r = Result.Success(on == null || on.Count == 0 ? $"{toName} added to the list" : $"{toName} added, with {string.Join(", ", on)} on the way");
+                    r = Result.Success(on == null || on.Count == 0 ? UiText.Get("hex/added", ("name", toName)) : UiText.Get("hex/added-with", ("name", toName), ("list", string.Join(", ", on))));
                 }
                 Done(r, false, "ui.select");
             }, "btn--primary btn--small", foot, false);
             add.name = "hex-cart-add";
             Ui.SetEnabled(add, isSelected);
-            Ui.TapTip(add, b => InspectCard.Explain(b, null, "Add to list", $"{route.Count} node{(route.Count == 1 ? "" : "s")} · {cost} SP", Palette.Gold,
-                $"Plans {toName} with the cheapest route to it. Nothing is spent until Buy all.",
-                route.Where(p => !p.Equals(target)).Select(p => "On the way: " + NodeName(board.Node(p)))), acts: true);
+            Ui.TapTip(add, b => InspectCard.Explain(b, null, UiText.Get("hex/add"), UiText.Get(route.Count == 1 ? "hex/nodes-cost-one" : "hex/nodes-cost", ("n", route.Count), ("cost", cost)), Palette.Gold,
+                UiText.Get("hex/add-text", ("name", toName)),
+                route.Where(p => !p.Equals(target)).Select(p => UiText.Get("hex/on-way", ("name", NodeName(board.Node(p)))))), acts: true);
         }
 
         /// <summary>A passive node's stats, one per line with what each does (GG-T1803).</summary>
         private void Explain(SkillHexNodeDef n, VisualElement w)
         {
-            Ui.Para("A passive: it permanently raises these stats while owned.", w, "dim");
+            Ui.Para(UiText.Get("hex/passive-text"), w, "dim");
             foreach (var kv in (n.Stats ?? new Dictionary<string, int>()).OrderBy(kv => kv.Key))
             {
                 var term = C.TryTerm(kv.Key);
@@ -417,12 +417,12 @@ namespace Convergence.App
 
         private string NodeName(SkillHexNodeDef n)
         {
-            if (n == null) return "Empty";
+            if (n == null) return UiText.Get("common/empty");
             switch (n.Kind)
             {
                 case SkillHexNodeKind.Ability: return C.TryAbility(n.Ability)?.Name ?? n.Ability;
-                case SkillHexNodeKind.Passive: return "Passive · " + StatLine(n.Stats ?? new Dictionary<string, int>());
-                default: return "Open slot";
+                case SkillHexNodeKind.Passive: return UiText.Get("hex/node-passive", ("stats", StatLine(n.Stats ?? new Dictionary<string, int>())));
+                default: return UiText.Get("hex/open-slot");
             }
         }
 

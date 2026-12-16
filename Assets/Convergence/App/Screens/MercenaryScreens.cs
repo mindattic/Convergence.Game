@@ -14,7 +14,7 @@ namespace Convergence.App
         public override string Id => "mercenaries";
         /// <summary>GG-T1206: the camp's mercenaries (non-party heroes) load into its own Screen art scope, released when it closes.</summary>
         public override bool HoldsScreenArt => true;
-        protected override string Title => "Recruit";
+        protected override string Title => UiText.Get("merc/title");
         protected override string Backdrop => "desert";
         private bool haggling;
 
@@ -23,14 +23,13 @@ namespace Convergence.App
             SummonScreen.RecruitTabs(body, 1);
             // GG-T454 (the menu kit): one scrolling list — the terms, who's under contract, then who's for hire.
             var list = Ui.ListPanel(body, null, "merc-board");
-            Ui.Para("Swords for hire, paid upfront for a set number of battles. The count runs down every battle, whether they fight or wait in reserve. " +
-                    "One haggle each until the next battle.", list, "dim");
+            Ui.Para(UiText.Get("merc/intro"), list, "dim");
 
             if (S.Mercenaries.Contracts.Count > 0)
             {
                 var hired = Ui.El("col", list);
                 hired.name = "merc-contracts";
-                Ui.Section("Under contract", hired);
+                Ui.Section(UiText.Get("merc/hired"), hired);
                 foreach (var k in S.Mercenaries.Contracts)
                 {
                     var def = C.TryClass(k.ClassId);
@@ -38,13 +37,13 @@ namespace Convergence.App
                     var top = Row(hired, k.ClassId, null, out var col);
                     Ui.Name(def.Name, top);
                     MercenaryCamp.Tag(S, k.ClassId, top);
-                    Ui.Caption($"{k.BattlesLeft} battle{(k.BattlesLeft == 1 ? "" : "s")} left · {Ui.Gold(k.Rate)} a battle", col);
+                    Ui.Caption(UiText.Get(k.BattlesLeft == 1 ? "merc/left-one" : "merc/left", ("n", k.BattlesLeft), ("rate", Ui.Gold(k.Rate))), col);
                 }
             }
 
-            Ui.Section("For hire", list);
+            Ui.Section(UiText.Get("merc/for-hire"), list);
             var board = Mercenaries.Board(C, S);
-            if (board.Count == 0) Ui.Empty("No one's looking for work right now.", list);
+            if (board.Count == 0) Ui.Empty(UiText.Get("merc/none"), list);
             // GG-T2020: one 132-px row per mercenary (thumbnail, name and role, a short line); a tap opens the hire sheet.
             foreach (var m in board)
             {
@@ -74,11 +73,11 @@ namespace Convergence.App
 
         private string ShortLine(MercenaryDef m)
         {
-            if (Mercenaries.Walked(S, m.Class)) return "Walked off. Back after the next battle.";
+            if (Mercenaries.Walked(S, m.Class)) return UiText.Get("merc/walked");
             int from = m.Terms.Min(t => Mercenaries.Price(C, S, m.Class, t));
             int adj = Mercenaries.HaggleAdjust(S, m.Class);
-            string mood = adj < 0 ? $"Haggled down {-adj}%" : adj > 0 ? $"Price up {adj}%" : m.Temperament.ToString();
-            return $"{mood} · from {Ui.Gold(from)}";
+            string mood = adj < 0 ? UiText.Get("merc/haggled-down", ("n", -adj)) : adj > 0 ? UiText.Get("merc/price-up", ("n", adj)) : m.Temperament.ToString();
+            return UiText.Get("merc/offer", ("mood", mood), ("price", Ui.Gold(from)));
         }
 
         // ── The hire sheet (GG-T2020, GG-T2090): the kit's sheet (Ui.Sheet) with the pitch in full, the lengths as a
@@ -130,16 +129,16 @@ namespace Convergence.App
             pitch.style.flexShrink = 0; pitch.style.minWidth = 0; pitch.style.whiteSpace = WhiteSpace.Normal; // GG-T1897: the full quote wraps to its height, never cut off
             GlossaryText.Create(Convergence.Core.Rules.SupportText.Describe(C, def.Support), "kit-text gold", sh); // GG-T298
             int adj = Mercenaries.HaggleAdjust(S, m.Class);
-            if (adj != 0) Ui.Caption(adj < 0 ? $"Haggled down {-adj}%" : $"Price up {adj}%", sh, adj < 0 ? "gold" : "bad");
-            if (Mercenaries.Walked(S, m.Class)) { Ui.Para("Walked off. Back after the next battle.", sh, "bad"); return; }
+            if (adj != 0) Ui.Caption(adj < 0 ? UiText.Get("merc/haggled-down", ("n", -adj)) : UiText.Get("merc/price-up", ("n", adj)), sh, adj < 0 ? "gold" : "bad");
+            if (Mercenaries.Walked(S, m.Class)) { Ui.Para(UiText.Get("merc/walked"), sh, "bad"); return; }
 
             // A segment picks a length (a pick is not an action); Hire names its price and is the one commit.
             var terms = m.Terms?.OrderBy(x => x).ToArray() ?? System.Array.Empty<int>();
-            if (terms.Length == 0) { Ui.Para("No contract on offer.", sh, "bad"); return; } // content validation flags it; the sheet still opens
+            if (terms.Length == 0) { Ui.Para(UiText.Get("merc/no-terms"), sh, "bad"); return; } // content validation flags it; the sheet still opens
             if (!terms.Contains(chosenTerm))
                 chosenTerm = terms.Where(t => S.Gold >= Mercenaries.Price(C, S, m.Class, t)).DefaultIfEmpty(terms[0]).First();
             Button hire = null;
-            var seg = Ui.Segmented(terms.Select(t => $"{t} battles").ToArray(), System.Array.IndexOf(terms, chosenTerm),
+            var seg = Ui.Segmented(terms.Select(t => UiText.Get("stage/battles", ("n", t))).ToArray(), System.Array.IndexOf(terms, chosenTerm),
                 i => { chosenTerm = terms[i]; SyncHire(hire, m); }, sh, "merc-terms");
             var segs = seg.Query<Button>().ToList();
             for (int i = 0; i < terms.Length && i < segs.Count; i++)
@@ -147,14 +146,14 @@ namespace Convergence.App
                 segs[i].name = $"merc-hire-{m.Class}-{terms[i]}";
                 Ui.SetEnabled(segs[i], S.Gold >= Mercenaries.Price(C, S, m.Class, terms[i]) && !haggling);
             }
-            Ui.Note("Paid now. The contract runs down every battle, used or not.", sh);
+            Ui.Note(UiText.Get("merc/paid"), sh);
 
             var foot = Ui.El("kit-footer", sh);
-            var haggle = RowIcon.IconButton(Mercenaries.Haggled(S, m.Class) ? "Haggled" : "Haggle", RowKind.Shop, () => App.StartCoroutine(Haggle(m)), null, foot, confirmTap: true);
+            var haggle = RowIcon.IconButton(Mercenaries.Haggled(S, m.Class) ? UiText.Get("merc/haggled") : UiText.Get("merc/haggle"), RowKind.Shop, () => App.StartCoroutine(Haggle(m)), null, foot, confirmTap: true);
             haggle.name = "merc-haggle-" + m.Class;
             Ui.SetEnabled(haggle, !Mercenaries.Haggled(S, m.Class) && !haggling);
             Ui.El("grow", foot);
-            hire = RowIcon.IconButton("Hire", RowKind.Confirm, () => Hire(m, chosenTerm, Mercenaries.Price(C, S, m.Class, chosenTerm)), "btn--primary", foot, confirmTap: true);
+            hire = RowIcon.IconButton(UiText.Get("merc/hire"), RowKind.Confirm, () => Hire(m, chosenTerm, Mercenaries.Price(C, S, m.Class, chosenTerm)), "btn--primary", foot, confirmTap: true);
             hire.name = "merc-hire";
             SyncHire(hire, m);
         }
@@ -164,7 +163,7 @@ namespace Convergence.App
         {
             int price = Mercenaries.Price(C, S, m.Class, chosenTerm);
             bool ready = m.Terms.Contains(chosenTerm) && S.Gold >= price && !haggling;
-            hire.Q<Label>().text = ready ? $"Hire · {Ui.Gold(price)}" : "Hire"; // the IconButton's label, beside its icon
+            hire.Q<Label>().text = ready ? UiText.Get("merc/hire-cost", ("price", Ui.Gold(price))) : UiText.Get("merc/hire"); // the IconButton's label, beside its icon
             Ui.SetEnabled(hire, ready);
         }
 
@@ -186,7 +185,7 @@ namespace Convergence.App
             App.Audio.Sfx("ui.press");
             if (sheet != null)
             {
-                var think = Ui.Heading("Hmm", sheet, "gold");
+                var think = Ui.Heading(UiText.Get("merc/hmm"), sheet, "gold");
                 yield return Tween.Run(Timing.Dramatic, k => { think.style.opacity = 0.35f + 0.65f * Mathf.Abs(Mathf.Sin(k * Mathf.PI * 3f)); });
             }
             var o = Mercenaries.Haggle(C, S, m.Class, out var message);
@@ -207,7 +206,7 @@ namespace Convergence.App
         {
             var k = Mercenaries.Contract(s, classId);
             if (k == null) return;
-            var tag = Ui.Caption($"MERC · {k.BattlesLeft} left", parent, "gold");
+            var tag = Ui.Caption(UiText.Get("merc/tag", ("n", k.BattlesLeft)), parent, "gold");
             tag.name = "merc-tag-" + classId;
             tag.AddToClassList("merc-tag");
         }
@@ -236,7 +235,7 @@ namespace Convergence.App
                 if (gone.Count > 0)
                 {
                     app.Audio.Sfx("ui.cancel");
-                    app.Toast(string.Join(", ", gone.Select(id => c.TryClass(id)?.Name ?? id)) + (gone.Count == 1 ? "'s contract is up. They've moved on." : ": contracts up. They've moved on."), 2.6f);
+                    app.Toast(UiText.Get(gone.Count == 1 ? "merc/gone-one" : "merc/gone", ("names", string.Join(", ", gone.Select(id => c.TryClass(id)?.Name ?? id)))), 2.6f);
                 }
                 if (pending != null && Mercenaries.PendingRenewal(s) == pending && !RenewalShown(app)) app.Router.Push(new MercenaryRenewalScreen(pending.ClassId));
             }).ExecuteLater(delay);
@@ -286,25 +285,25 @@ namespace Convergence.App
             MercenaryCamp.Tag(S, classId, plate);
             var line = Ui.Para("", box);
             line.style.minHeight = Size.Thumb; // the line types out into a box already its height
-            string speech = m?.Renewal ?? "My contract's nearly up. Renew, or do we part ways?";
+            string speech = m?.Renewal ?? UiText.Get("merc/renew-ask");
 
             var choices = Ui.El("col kit-gate", box);
             choices.style.opacity = 0f;
             if (m != null && k != null)
             {
                 int loyalty = Mathf.RoundToInt(Mercenaries.Loyalty(k) * 100f);
-                Ui.Caption($"Loyalty discount: {loyalty}%", choices, "gold");
+                Ui.Caption(UiText.Get("merc/loyalty", ("n", loyalty)), choices, "gold");
                 foreach (var t in m.Terms.OrderBy(x => x))
                 {
                     int term = t, price = Mercenaries.RenewalPrice(C, S, classId, t);
-                    var b = RowIcon.IconButton($"Renew {term} more battles · {Ui.Gold(price)}", RowKind.Confirm, () => Answer(Mercenaries.Renew(C, S, classId, term)), null, choices, confirmTap: false);
+                    var b = RowIcon.IconButton(UiText.Get("merc/renew", ("n", term), ("price", Ui.Gold(price))), RowKind.Confirm, () => Answer(Mercenaries.Renew(C, S, classId, term)), null, choices, confirmTap: false);
                     b.name = $"merc-renew-{term}";
                     Ui.SetEnabled(b, S.Gold >= price);
                 }
             }
-            var finish = RowIcon.IconButton("Finish the contract (1 battle left)", RowKind.Confirm, () => { Mercenaries.FinishContract(S, classId); Answer(Result.Success($"{def.Name} will see out the last battle")); }, null, choices, confirmTap: false);
+            var finish = RowIcon.IconButton(UiText.Get("merc/finish"), RowKind.Confirm, () => { Mercenaries.FinishContract(S, classId); Answer(Result.Success(UiText.Get("merc/finish-done", ("name", def.Name)))); }, null, choices, confirmTap: false);
             finish.name = "merc-finish";
-            var part = RowIcon.IconButton("Part ways now", RowKind.Close, () => Answer(Mercenaries.PartWays(C, S, classId)), null, choices);
+            var part = RowIcon.IconButton(UiText.Get("merc/part"), RowKind.Close, () => Answer(Mercenaries.PartWays(C, S, classId)), null, choices);
             part.name = "merc-part";
 
             // The merc steps in, the line types out, then the answers rise (law 5: every beat plays over time).

@@ -538,7 +538,23 @@ namespace Convergence.Core.Content
             "windows/frame/bevel-3", "windows/edge/light", "windows/edge/dark", "windows/edge/sides", "windows/accent",
             "windows/accent-derived", "windows/custom", "windows/text-colour", "windows/default", "windows/text",
             "windows/display", "windows/brightness", "windows/contrast", "windows/gamma", "windows/channel-r",
-            "windows/channel-g", "windows/channel-b"
+            "windows/channel-g", "windows/channel-b",
+            "hex/title", "hex/none", "hex/suggest", "hex/suggest-none", "hex/suggested", "hex/suggest-sub",
+            "hex/suggest-text", "hex/suggest-tip-1", "hex/suggest-tip-2", "hex/cart-title", "hex/wanted",
+            "hex/wanted-one", "hex/cart-text", "hex/cart-tip-1", "hex/cart-tip-2", "hex/cart-tip-3", "hex/cart-empty",
+            "hex/cart-sum", "hex/cart-sum-one", "hex/short", "hex/clear", "hex/cleared", "hex/clear-title",
+            "hex/wanted-total", "hex/clear-text", "hex/buy-all-cost", "hex/spend", "hex/spend-one", "hex/buy-all",
+            "hex/buy-all-sub", "hex/buy-all-text", "hex/short-tip", "hex/cart-row", "hex/cart-row-one",
+            "hex/nodes-cost", "hex/nodes-cost-one", "hex/cart-row-text", "hex/on-way", "hex/taken-off", "hex/take-off",
+            "hex/take-off-text", "hex/hero-card", "hex/hero-name", "hex/points", "hex/points-one", "hex/respec",
+            "hex/owns", "hex/owns-one", "hex/lesson", "hex/lesson-slot", "hex/learn", "hex/tap-node", "hex/open-text",
+            "hex/cant-reach", "hex/owned", "hex/on-list-way", "hex/route", "hex/route-one", "hex/stats", "hex/learns",
+            "hex/remove", "hex/remove-text", "hex/remove-text-one", "hex/add-cost", "hex/add", "hex/added",
+            "hex/added-with", "hex/add-text", "hex/passive-text", "hex/node-passive", "hex/open-slot", "merc/title",
+            "merc/intro", "merc/hired", "merc/for-hire", "merc/left", "merc/left-one", "merc/none", "merc/walked",
+            "merc/haggled-down", "merc/price-up", "merc/offer", "merc/no-terms", "merc/paid", "merc/haggle",
+            "merc/haggled", "merc/hire", "merc/hire-cost", "merc/hmm", "merc/tag", "merc/gone", "merc/gone-one",
+            "merc/renew-ask", "merc/loyalty", "merc/renew", "merc/finish", "merc/finish-done", "merc/part"
         };
 
         /// <summary>GG-T936: prefix of a Codex entry's body key, "codex:&lt;kind&gt;/&lt;id&gt;" (<see cref="CodexDef.TextKey"/>).</summary>
