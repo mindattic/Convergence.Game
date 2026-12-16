@@ -16,19 +16,19 @@ namespace Convergence.App
         {
             switch (i.Type)
             {
-                case ItemType.Equipment: return i.Slot == EquipmentSlot.Weapon ? "Weapon" : Array.IndexOf(BattleEngine.ArmorSlots, i.Slot) >= 0 ? "Armor" : "Jewelry";
-                case ItemType.Consumable: return "Item";
-                case ItemType.CraftingMaterial: return "Material";
-                case ItemType.RecipeScroll: return "Recipe Scroll";
-                case ItemType.Tome: return "Tome";
-                case ItemType.Chest: return "Chest";
-                default: return "Key Item";
+                case ItemType.Equipment: return i.Slot == EquipmentSlot.Weapon ? UiText.Get("hero/weapon") : Array.IndexOf(BattleEngine.ArmorSlots, i.Slot) >= 0 ? UiText.Get("items/type/armor") : UiText.Get("items/type/jewelry");
+                case ItemType.Consumable: return UiText.Get("items/type/item");
+                case ItemType.CraftingMaterial: return UiText.Get("items/type/material");
+                case ItemType.RecipeScroll: return UiText.Get("items/type/recipe");
+                case ItemType.Tome: return UiText.Get("items/type/tome");
+                case ItemType.Chest: return UiText.Get("items/type/chest");
+                default: return UiText.Get("items/type/key");
             }
         }
 
         public static string SlotName(EquipmentSlot s) =>
-            s == EquipmentSlot.Earring1 ? "Earring I" : s == EquipmentSlot.Earring2 ? "Earring II" :
-            s == EquipmentSlot.Ring1 ? "Ring I" : s == EquipmentSlot.Ring2 ? "Ring II" : s.ToString();
+            s == EquipmentSlot.Earring1 ? UiText.Get("items/slot/earring-1") : s == EquipmentSlot.Earring2 ? UiText.Get("items/slot/earring-2") :
+            s == EquipmentSlot.Ring1 ? UiText.Get("items/slot/ring-1") : s == EquipmentSlot.Ring2 ? UiText.Get("items/slot/ring-2") : s.ToString();
 
         public static string StatsText(ItemDef i)
         {
@@ -39,21 +39,21 @@ namespace Convergence.App
                 float v = s.Get(id);
                 if (Math.Abs(v) > 0.01f) parts.Add($"{id} {(v > 0 ? "+" : "")}{v:0}");
             }
-            if (i.BaseDamage > 0) parts.Add($"ATK +{i.BaseDamage}");
-            if (i.BaseHealing > 0) parts.Add($"Heals {i.BaseHealing}");
-            if (i.Durability > 0) parts.Add($"Durability {i.Durability}");
+            if (i.BaseDamage > 0) parts.Add(UiText.Get("items/atk", ("n", i.BaseDamage)));
+            if (i.BaseHealing > 0) parts.Add(UiText.Get("items/heals", ("n", i.BaseHealing)));
+            if (i.Durability > 0) parts.Add(UiText.Get("items/durability", ("n", i.Durability)));
             if (i.BattleStartMana100s > 0) parts.Add(UiText.Get("items/battle-start-mana", ("mana", ManaText.Points(i.BattleStartMana100s * 100))));
-            if (i.PincerDamageBonus > 0) parts.Add(FormattableString.Invariant($"Pincer +{i.PincerDamageBonus:0%}"));
-            if (i.EvasionBonus > 0) parts.Add($"Evasion +{i.EvasionBonus:0}"); // GG-T297
-            if (i.RegenPerTurn > 0) parts.Add($"Regen {i.RegenPerTurn}/turn");
-            if (i.StartsProtected) parts.Add("Starts battles Protected");
+            if (i.PincerDamageBonus > 0) parts.Add(UiText.Get("items/pincer", ("pct", FormattableString.Invariant($"{i.PincerDamageBonus:0%}"))));
+            if (i.EvasionBonus > 0) parts.Add(UiText.Get("items/evasion", ("n", i.EvasionBonus.ToString("0")))); // GG-T297
+            if (i.RegenPerTurn > 0) parts.Add(UiText.Get("items/regen", ("n", i.RegenPerTurn)));
+            if (i.StartsProtected) parts.Add(UiText.Get("items/protected"));
             if (i.GrantsMana100s > 0) parts.Add(UiText.Get("mana/gain", ("mana", ManaText.Points(i.GrantsMana100s * 100))));
-            if (i.Revives) parts.Add("Revives a fallen ally");
-            if (i.Escape) parts.Add("Escape from battle");
-            if (i.CuresAll) parts.Add("Cures all ailments");
-            else if (i.CuresBuff != null) parts.Add($"Cures {i.CuresBuff}");
+            if (i.Revives) parts.Add(UiText.Get("items/revives"));
+            if (i.Escape) parts.Add(UiText.Get("items/escape"));
+            if (i.CuresAll) parts.Add(UiText.Get("items/cures-all"));
+            else if (i.CuresBuff != null) parts.Add(UiText.Get("items/cures", ("name", i.CuresBuff)));
             foreach (var kv in i.Resistances) parts.Add(FormattableString.Invariant($"{kv.Key} ×{kv.Value:0.##}"));
-            if (!string.IsNullOrEmpty(i.PassiveName)) parts.Add($"{i.PassiveName}: {i.PassiveDescription}");
+            if (!string.IsNullOrEmpty(i.PassiveName)) parts.Add(UiText.Get("items/passive", ("name", i.PassiveName), ("text", i.PassiveDescription)));
             return string.Join("   ", parts);
         }
 
@@ -77,7 +77,7 @@ namespace Convergence.App
         public static void Detail(VisualElement w, ItemDef i, ContentDb c = null)
         {
             w.Clear();
-            if (i == null) { Ui.Empty("Select an item.", w); return; }
+            if (i == null) { Ui.Empty(UiText.Get("items/select"), w); return; }
             // The kit's detail pane (GG-T454): heading + one caption of meta, then body sentences.
             var top = Ui.El("row", w);
             Ui.Heading(i.Name, top, "grow " + Ui.RarityClass(i.Rarity));
@@ -90,8 +90,8 @@ namespace Convergence.App
             var set = c?.TryArmorSetOf(i.Id);
             if (set != null)
             {
-                Ui.Section($"{set.Name} set · {set.Weight} · Lv {set.Level}", w);
-                foreach (var b in set.Bonuses) Ui.Para($"{b.Pieces} pieces: {ArmorSets.Describe(b)}", w, "dim");
+                Ui.Section(UiText.Get("items/set-head", ("name", set.Name), ("weight", set.Weight), ("level", set.Level)), w);
+                foreach (var b in set.Bonuses) Ui.Para(UiText.Get("items/set-tier", ("n", b.Pieces), ("text", ArmorSets.Describe(b))), w, "dim");
             }
             WhereToFarm(w, i, c);
         }
@@ -119,8 +119,8 @@ namespace Convergence.App
                 }
             }
             if (!anywhere) return;
-            Ui.Section("Where to farm", w);
-            if (spots.Count == 0) { Ui.Para("Not found yet", w, "dim").name = "farm-none"; return; }
+            Ui.Section(UiText.Get("items/farm"), w);
+            if (spots.Count == 0) { Ui.Para(UiText.Get("items/farm-none"), w, "dim").name = "farm-none"; return; }
             foreach (var (region, at, st, name) in spots)
             {
                 string rid = region.Id;
@@ -150,14 +150,14 @@ namespace Convergence.App
             var set = progress.Set;
             string count = nowWorn == worn ? $"{worn}/5" : $"{nowWorn}/5 → {worn}/5";
             string tone = worn > nowWorn ? "good" : worn < nowWorn ? "bad" : "gold";
-            string Tier(SetBonusDef b) => $"{(worn >= b.Pieces ? "✔ " : "")}{b.Pieces} pieces: {ArmorSets.Describe(b)}";
+            string Tier(SetBonusDef b) => (worn >= b.Pieces ? "✔ " : "") + UiText.Get("items/set-tier", ("n", b.Pieces), ("text", ArmorSets.Describe(b)));
             if (compact)
             {
-                Ui.Para($"{set.Name} set  {count}   ·   " + string.Join("   ·   ", set.Bonuses.Select(Tier)), parent, tone);
+                Ui.Para(UiText.Get("items/set-worn", ("name", set.Name), ("count", count)) + "   ·   " + string.Join("   ·   ", set.Bonuses.Select(Tier)), parent, tone);
                 return;
             }
-            Ui.Para($"{set.Name} set  {count}", parent, tone);
-            foreach (var b in set.Bonuses) Ui.Para($"{b.Pieces} pieces: {ArmorSets.Describe(b)}", worn >= b.Pieces ? RowIcon.Line("chrome-cleared", parent) : parent, worn >= b.Pieces ? "good" : "dim");
+            Ui.Para(UiText.Get("items/set-worn", ("name", set.Name), ("count", count)), parent, tone);
+            foreach (var b in set.Bonuses) Ui.Para(UiText.Get("items/set-tier", ("n", b.Pieces), ("text", ArmorSets.Describe(b))), worn >= b.Pieces ? RowIcon.Line("chrome-cleared", parent) : parent, worn >= b.Pieces ? "good" : "dim");
         }
     }
 
@@ -169,8 +169,8 @@ namespace Convergence.App
         private ItemDef selected;
         private bool selectedBroken;
         public override string Id => "items";
-        protected override string Title => "Items";
-        private static readonly string[] Tabs = { "All", "Consumables", "Gear", "Materials" };
+        protected override string Title => UiText.Get("items/title");
+        private static string[] Tabs => new[] { UiText.Get("items/tab/all"), UiText.Get("items/tab/consumables"), UiText.Get("hero/gear"), UiText.Get("items/tab/materials") };
 
         public ItemsScreen() { }
 
@@ -191,7 +191,7 @@ namespace Convergence.App
                     .OrderByDescending(x => x.item.Rarity).ThenBy(x => x.item.Name).ToList()
                 : new List<(ItemDef item, int n)>();
             var detail = Ui.DetailPanel(body);
-            if (items.Count == 0 && broken.Count == 0) Ui.Empty("Nothing here yet. Win battles to find loot.", list);
+            if (items.Count == 0 && broken.Count == 0) Ui.Empty(UiText.Get("items/none"), list);
             foreach (var (item, n) in items)
             {
                 var it = item;
@@ -201,7 +201,7 @@ namespace Convergence.App
             foreach (var (item, n) in broken)
             {
                 var it = item;
-                var row = Ui.MenuRow($"Broken {it.Name}", $"×{n}", null, list);
+                var row = Ui.MenuRow(UiText.Get("items/broken-name", ("name", it.Name)), $"×{n}", null, list);
                 row.KindIcon(RowKind.Item, Art.ItemIcon(it.Id)); // GG-T717
                 row.Q<Label>("label").AddToClassList("dim");
                 Pick(row, detail, it, true);
@@ -232,12 +232,12 @@ namespace Convergence.App
             ItemUi.Detail(detail, it, C);
             if (broken)
             {
-                Ui.Para("Broken. Can't be equipped or repaired — salvage it at the Blacksmith for materials.", detail, "bad");
+                Ui.Para(UiText.Get("items/broken"), detail, "bad");
                 return;
             }
             if (it != null && it.Type == ItemType.RecipeScroll)
             {
-                RowIcon.IconButton("Learn recipe", RowKind.Confirm, () => { selected = it; Done(RecipeDiscovery.Learn(C, S, it.Id)); }, "btn--small btn--primary", Ui.Actions(detail));
+                RowIcon.IconButton(UiText.Get("items/learn-recipe"), RowKind.Confirm, () => { selected = it; Done(RecipeDiscovery.Learn(C, S, it.Id)); }, "btn--small btn--primary", Ui.Actions(detail));
                 return;
             }
             // GG-T301: read a Tome to a hero, or open a Chest.
@@ -256,7 +256,7 @@ namespace Convergence.App
             var row = Ui.Actions(detail);
             if (Camp.HealsWholeParty(it))
             {
-                RowIcon.IconButton("Use on party", RowKind.Confirm, () => Done(Camp.Use(C, S, it.Id, null)), "btn--small btn--primary", row);
+                RowIcon.IconButton(UiText.Get("items/use-party"), RowKind.Confirm, () => Done(Camp.Use(C, S, it.Id, null)), "btn--small btn--primary", row);
                 return;
             }
             // One button per party hero; a party of six (GG-T291) wraps into equal thirds instead of running off the window.

@@ -38,7 +38,7 @@ namespace Convergence.App
                 if (entry == null) icon.style.opacity = Dim.Row;
             }
             string id = h.ClassId;
-            var board = RowIcon.IconButton("Talents", RowKind.Ability,
+            var board = RowIcon.IconButton(UiText.Get("hero/talents"), RowKind.Ability,
                 () => GameApp.I.Router.Push(new SkillHexScreen(id)), "btn--small", row);
             board.name = "party-board-" + id;
             Ui.Margin(board, bottom: Space.S8);

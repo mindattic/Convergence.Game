@@ -64,7 +64,7 @@ namespace Convergence.App
             Fit.Columnize(col, Space.S32); // the same centred column as the results this fanfare hands off to
             Ui.El("grow", col);
 
-            var head = Ui.Display("LEVEL UP", col, "shadow");
+            var head = Ui.Display(UiText.Get("levelup/title"), col, "shadow");
             head.name = "levelup-title";
             head.style.fontSize = TypeScale.Celebration;
             head.style.unityTextAlign = TextAnchor.MiddleCenter;
@@ -91,7 +91,7 @@ namespace Convergence.App
             info.style.alignItems = Align.FlexStart;
             Ui.Heading(def.Name, info, "shadow").name = "levelup-name";
             Ui.Margin(Ui.RoleBadge(def.Role, info), bottom: Space.S8);
-            levelLabel = Ui.Heading($"Lv {from}", info, "shadow gold");
+            levelLabel = Ui.Heading(UiText.Get("common/level", ("n", from)), info, "shadow gold");
             levelLabel.name = "levelup-level";
             xpBar = Ui.TapTip(Ui.ProgressBar(0f, info, null, "levelup-xp"), "xp"); // GG-T2789
             xpBar.style.alignSelf = Align.Stretch;
@@ -128,8 +128,8 @@ namespace Convergence.App
             if (!skipHandlerBound) { root.RegisterCallback<ClickEvent>(e => { if (!(e.target is Button)) Skip(); }); skipHandlerBound = true; }
             // The standard footer (as PostBattleScreen's): Skip, then Learn as the primary; Skip is the primary alone.
             var footer = Ui.Footer(col, "levelup-footer");
-            FooterButton("Skip", RowKind.Enter, Skip, next == null, footer).name = "levelup-skip";
-            if (next != null) FooterButton("Learn", RowKind.Ability, () => Learn(classId, next), true, footer).name = "levelup-learn";
+            FooterButton(UiText.Get("common/skip"), RowKind.Enter, Skip, next == null, footer).name = "levelup-skip";
+            if (next != null) FooterButton(UiText.Get("levelup/learn"), RowKind.Ability, () => Learn(classId, next), true, footer).name = "levelup-learn";
             Ui.El("", col).style.height = Kit.Gap;
 
             // A rebuild mid-fanfare (a resize) restarts this hero's fanfare: stop the one already playing, or two ran at
@@ -217,7 +217,7 @@ namespace Convergence.App
             {
                 App.Audio.Sfx("battle.crit", 0.6f, 0.8f + 0.1f * (lvl - from));
                 yield return Tween.Run(Timing.Standard, k => Ui.SetProgress(xpBar, k));
-                levelLabel.text = $"Lv {lvl + 1}";
+                levelLabel.text = UiText.Get("common/level", ("n", lvl + 1));
                 reveals.Add(App.StartCoroutine(Tween.Pop(levelLabel, 1.3f, 0.2f)));
                 yield return Tween.Wait(Timing.Quick);
                 Ui.SetProgress(xpBar, 0f);
@@ -232,7 +232,7 @@ namespace Convergence.App
             var after = Formulas.StatsAtLevel(def, to);
             foreach (var (label, b, a) in StatRows(before, after))
             {
-                var row = Ui.Field(label, $"{b:0} to {a:0} · +{a - b:0}", statColumn, "good", "levelup-stat-" + label.ToLowerInvariant());
+                var row = Ui.Field(label, UiText.Get("levelup/stat", ("from", b.ToString("0")), ("to", a.ToString("0")), ("gain", (a - b).ToString("0"))), statColumn, "good", "levelup-stat-" + label.ToLowerInvariant());
                 row.Q<Label>("value").style.whiteSpace = WhiteSpace.NoWrap; // the column grows row by row; a short value never wraps
                 reveals.Add(App.StartCoroutine(Tween.Pop(row, 1.15f, 0.15f)));
                 yield return Tween.Wait(Timing.Instant);

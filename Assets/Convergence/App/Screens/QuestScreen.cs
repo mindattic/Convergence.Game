@@ -11,7 +11,7 @@ namespace Convergence.App
     {
         private string handedIn;
         public override string Id => "quests";
-        protected override string Title => "Quests";
+        protected override string Title => UiText.Get("quests/title");
 
         protected override void BuildBody(VisualElement body)
         {
@@ -29,23 +29,23 @@ namespace Convergence.App
             }
 
             var all = C.QuestOrder;
-            Section("Ready to hand in!", all.Where(q => Quests.State(C, S, q) == QuestState.Ready), (q, card) =>
+            Section(UiText.Get("quests/ready"), all.Where(q => Quests.State(C, S, q) == QuestState.Ready), (q, card) =>
             {
                 if (TravelRules.OnTheRoad(S)) return; // GG-T2752: handed in at camp; the card says so
-                var b = RowIcon.IconButton("Hand in", RowKind.Quest, () => TurnIn(q), "btn--primary btn--small", card, confirmTap: true);
+                var b = RowIcon.IconButton(UiText.Get("quests/hand-in"), RowKind.Quest, () => TurnIn(q), "btn--primary btn--small", card, confirmTap: true);
                 b.name = "quest-turnin-" + q.Id;
             });
-            Section("Under way", all.Where(q => Quests.State(C, S, q) == QuestState.Active), (q, card) =>
-                RowIcon.IconButton("Set aside", RowKind.Close, () => Confirm.Show($"Set \"{q.Name}\" aside? Progress is lost, but you can take it up again.", "Set aside", () => Done(Quests.Abandon(C, S, q.Id))), "btn--danger btn--small", card));
+            Section(UiText.Get("quests/active"), all.Where(q => Quests.State(C, S, q) == QuestState.Active), (q, card) =>
+                RowIcon.IconButton(UiText.Get("quests/set-aside"), RowKind.Close, () => Confirm.Show(UiText.Get("quests/set-aside-ask", ("name", q.Name)), UiText.Get("quests/set-aside"), () => Done(Quests.Abandon(C, S, q.Id))), "btn--danger btn--small", card));
             var heard = Quests.Heard(C, S);
-            Section("Heard of", heard, (q, card) =>
+            Section(UiText.Get("quests/heard"), heard, (q, card) =>
             {
-                var b = RowIcon.IconButton("Accept", RowKind.Quest, () => Accept(q), "btn--small", card, confirmTap: true);
+                var b = RowIcon.IconButton(UiText.Get("quests/accept"), RowKind.Quest, () => Accept(q), "btn--small", card, confirmTap: true);
                 b.name = "quest-accept-" + q.Id;
             });
-            Section("Ask around", all.Where(q => Quests.State(C, S, q) == QuestState.Available && !heard.Contains(q)), null);
-            Section("Done", all.Where(q => Quests.State(C, S, q) == QuestState.Done), null);
-            if (!any) Ui.Empty("No quests yet. Talk to your companions and the caravan's people between battles: they'll have things they need doing.", list);
+            Section(UiText.Get("quests/ask-around"), all.Where(q => Quests.State(C, S, q) == QuestState.Available && !heard.Contains(q)), null);
+            Section(UiText.Get("common/done"), all.Where(q => Quests.State(C, S, q) == QuestState.Done), null);
+            if (!any) Ui.Empty(UiText.Get("quests/none"), list);
         }
 
         private void Card(QuestDef q, VisualElement parent, System.Action<QuestDef, VisualElement> extra)
@@ -65,28 +65,28 @@ namespace Convergence.App
             bool asking = st == QuestState.Available && !Quests.Heard(C, S).Contains(q);
             bool canTalk = CanTalk(q);
             if (asking)
-                Ui.Para(q.Giver == "Party" ? "One of your companions has something on their mind. Talk to the party."
-                    : canTalk ? $"The {q.Giver} has something on their mind. Talk to them."
-                    : $"The {q.Giver} has something on their mind, but you haven't met them yet. Clear more stages to meet them.", col);
+                Ui.Para(q.Giver == "Party" ? UiText.Get("quests/giver-party")
+                    : canTalk ? UiText.Get("quests/giver-talk", ("giver", q.Giver))
+                    : UiText.Get("quests/giver-unmet", ("giver", q.Giver)), col);
             else
             {
                 Ui.Para(q.Summary, col);
                 Ui.Para(st == QuestState.Done ? Quests.Describe(C, q) : $"{Quests.Describe(C, q)}  {Quests.Progress(S, q)}/{Quests.Goal(q)}", col, st == QuestState.Ready ? "good" : "gold");
-                Ui.Para("Reward: " + Quests.RewardText(C, q), col, "dim");
-                if (st == QuestState.Ready && TravelRules.OnTheRoad(S)) Ui.Para("Hand it in at camp.", col, "good").name = "quest-turnin-at-" + q.Id;
+                Ui.Para(UiText.Get("quests/reward", ("reward", Quests.RewardText(C, q))), col, "dim");
+                if (st == QuestState.Ready && TravelRules.OnTheRoad(S)) Ui.Para(UiText.Get("quests/at-camp"), col, "good").name = "quest-turnin-at-" + q.Id;
             }
             var actions = Ui.Actions(col);
             // GG-T2632: Go to opens the road at the quest's place: its giver's settlement for an offer or a hand-in, else its target
             if (st != QuestState.Done && Quests.GoTo(C, S, q) is var at && at != null)
             {
                 string rid = at.Value.themeId, key = at.Value.key;
-                var go = RowIcon.IconButton("Go to", RowKind.Enter, () => App.Router.Push(new RegionTravelScreen(rid, key)), "btn--small", actions);
+                var go = RowIcon.IconButton(UiText.Get("quests/go-to"), RowKind.Enter, () => App.Router.Push(new RegionTravelScreen(rid, key)), "btn--small", actions);
                 go.name = "quest-goto-" + q.Id;
-                Ui.TapTip(go, new GlossaryEntry { Id = "quest-goto", Term = "Go to", Text = st == QuestState.Ready || st == QuestState.Available
-                    ? "Opens the road at the settlement where this quest's giver waits."
-                    : "Opens the road at the stop where this quest is worked." }, true);
+                Ui.TapTip(go, new GlossaryEntry { Id = "quest-goto", Term = UiText.Get("quests/go-to"), Text = st == QuestState.Ready || st == QuestState.Available
+                    ? UiText.Get("quests/go-to-giver")
+                    : UiText.Get("quests/go-to-work") }, true);
             }
-            if (canTalk) RowIcon.IconButton("Talk", RowKind.Talk, () => Talk(q), "btn--small", actions).name = "quest-talk-" + q.Id;
+            if (canTalk) RowIcon.IconButton(UiText.Get("quests/talk"), RowKind.Talk, () => Talk(q), "btn--small", actions).name = "quest-talk-" + q.Id;
             else
             {
                 var (label, go) = NextPlace(q, asking);
@@ -108,10 +108,10 @@ namespace Convergence.App
         {
             switch (meetGiver ? QuestObjectiveKind.ClearStage : q.Objective.Kind)
             {
-                case QuestObjectiveKind.Recruit: return ("To Recruit", () => new SummonScreen());
+                case QuestObjectiveKind.Recruit: return (UiText.Get("quests/to-recruit"), () => new SummonScreen());
                 case QuestObjectiveKind.ReachLevel:
-                case QuestObjectiveKind.LearnSkill: return ("To Heroes", () => new HeroScreen());
-                default: return ("To Journey", () => new StageSelectScreen());
+                case QuestObjectiveKind.LearnSkill: return (UiText.Get("quests/to-heroes"), () => new HeroScreen());
+                default: return (UiText.Get("quests/to-journey"), () => new StageSelectScreen());
             }
         }
 
@@ -184,12 +184,12 @@ namespace Convergence.App
         /// <summary>The giver's thanks, sliding in at the top of the journal after a hand-in (no single-frame swap).</summary>
         private void TurnInCard(QuestDef q, VisualElement body)
         {
-            var w = Ui.Panel(body, $"{q.Name} — complete!");
+            var w = Ui.Panel(body, UiText.Get("quests/complete", ("name", q.Name)));
             w.AddToClassList("quest-turnin");
             w.AddToClassList("is-hidden");
             if (!string.IsNullOrEmpty(q.TurnIn)) Ui.Para($"\"{q.TurnIn}\"", w);
             Ui.Caption($"— {q.Giver}", w, "dim");
-            Ui.Para("Received: " + Quests.RewardText(C, q), w, "gold");
+            Ui.Para(UiText.Get("quests/received", ("reward", Quests.RewardText(C, q))), w, "gold");
             if (C.TryItem(q.RewardItem) is ItemDef tome && tome.Type == ItemType.Tome) TomeUi.Offer(w, tome); // GG-T301
             w.schedule.Execute(() => w.RemoveFromClassList("is-hidden")).ExecuteLater(30);
         }

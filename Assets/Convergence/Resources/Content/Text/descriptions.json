@@ -36809,6 +36809,20 @@
         "context": "after intent/next-hit"
       }
     },
+    "ui:items/atk": {
+      "key": "ui:items/atk",
+      "id": "description-ui-items-atk",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ccc1b53c5d85bad4cf8a9a3b8c355a3c042ab88390721090ef6a29e3f77579e5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "ATK +{n}",
+        "context": "item stat line"
+      }
+    },
     "ui:items/battle-start-mana": {
       "key": "ui:items/battle-start-mana",
       "id": "description-ui-items-battle-start-mana",
@@ -36821,6 +36835,580 @@
       "payload": {
         "short": "+{mana} at battle start",
         "context": "item card: gear that starts each battle with mana"
+      }
+    },
+    "ui:items/broken": {
+      "key": "ui:items/broken",
+      "id": "description-ui-items-broken",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fe04b869bd706288e7a94a0da22c2472d5ee81239fad55bcb1c52ddd07dc003c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Broken. Can't be equipped or repaired — salvage it at the Blacksmith for materials.",
+        "context": "broken gear detail"
+      }
+    },
+    "ui:items/broken-name": {
+      "key": "ui:items/broken-name",
+      "id": "description-ui-items-broken-name",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0ea16fec564c5ba911f3006b0c98a92892ecd01c095ad4ddd37372758fca8b43",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Broken {name}",
+        "context": "broken gear row"
+      }
+    },
+    "ui:items/cures": {
+      "key": "ui:items/cures",
+      "id": "description-ui-items-cures",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5ed07cf1d6a6f96292ae4e8882629f8b474caae521bf7e57ed1787554ad7729d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Cures {name}",
+        "context": "item stat line"
+      }
+    },
+    "ui:items/cures-all": {
+      "key": "ui:items/cures-all",
+      "id": "description-ui-items-cures-all",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fa2c1880538871345235e85ce8907c4389986a7a781bf4c1dd2c17ff0834043e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Cures all ailments",
+        "context": "item stat line"
+      }
+    },
+    "ui:items/durability": {
+      "key": "ui:items/durability",
+      "id": "description-ui-items-durability",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f712c5886b413529af01da19976d4f0390580a4fad54d42565d167b05f15f7e2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Durability {n}",
+        "context": "item stat line"
+      }
+    },
+    "ui:items/escape": {
+      "key": "ui:items/escape",
+      "id": "description-ui-items-escape",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0a10d53244a8b74fd95b64ae781aff48d9dabbba65f8b644335f3f34bb316225",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Escape from battle",
+        "context": "item stat line"
+      }
+    },
+    "ui:items/evasion": {
+      "key": "ui:items/evasion",
+      "id": "description-ui-items-evasion",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6bdbf1e216fdc63907cfd251ee9e4a5cd2800431939811e36705cd1b14397452",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Evasion +{n}",
+        "context": "item stat line"
+      }
+    },
+    "ui:items/farm": {
+      "key": "ui:items/farm",
+      "id": "description-ui-items-farm",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:82349c18f365b597a0c646008c14e1bf3b27657fdac3339327d6c0e8c69efcb6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Where to farm",
+        "context": "item detail section"
+      }
+    },
+    "ui:items/farm-none": {
+      "key": "ui:items/farm-none",
+      "id": "description-ui-items-farm-none",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0086ce82fc67f4c0467bbe5c049915f41971d67c4434e089625fd834f6db7661",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Not found yet",
+        "context": "item detail, no farm spot cleared"
+      }
+    },
+    "ui:items/heals": {
+      "key": "ui:items/heals",
+      "id": "description-ui-items-heals",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e52f1eba6417bec567057b561d651f5ca92bffcfa5013a856662811c054be9cf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Heals {n}",
+        "context": "item stat line"
+      }
+    },
+    "ui:items/learn-recipe": {
+      "key": "ui:items/learn-recipe",
+      "id": "description-ui-items-learn-recipe",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cf0fe934953369f7c0cfaff664327e9a598392396a5c57fe30e92f01f9c056c3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Learn recipe",
+        "context": "recipe scroll button"
+      }
+    },
+    "ui:items/none": {
+      "key": "ui:items/none",
+      "id": "description-ui-items-none",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9545dc13af768bb2f6a7437bfbf0f2d7e56dd3d279bce826afe922e816e703d4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nothing here yet. Win battles to find loot.",
+        "context": "Items screen note"
+      }
+    },
+    "ui:items/passive": {
+      "key": "ui:items/passive",
+      "id": "description-ui-items-passive",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cf18d927b5ef0bacda1945b4f5e07f24a5447c22d2fe2794a14d7e566699f289",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name}: {text}",
+        "context": "item stat line, the item's passive"
+      }
+    },
+    "ui:items/pincer": {
+      "key": "ui:items/pincer",
+      "id": "description-ui-items-pincer",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:57d04c810774e18f2a469dec9b99f80bcbd094759a0a7f51d1fd62758ef554e4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pincer +{pct}",
+        "context": "item stat line; {pct} is a percent"
+      }
+    },
+    "ui:items/protected": {
+      "key": "ui:items/protected",
+      "id": "description-ui-items-protected",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:19df28f715a577b76255ac756157fe114fcd9777341a0dd4efd8cf5eb0a01b06",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Starts battles Protected",
+        "context": "item stat line"
+      }
+    },
+    "ui:items/regen": {
+      "key": "ui:items/regen",
+      "id": "description-ui-items-regen",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e7c3f374ab492a6a13f75c759f76f5dd4003e76957984183d2beb53dc0d633a3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Regen {n}/turn",
+        "context": "item stat line"
+      }
+    },
+    "ui:items/revives": {
+      "key": "ui:items/revives",
+      "id": "description-ui-items-revives",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6b526fc9f90c59bf5525c5d52fd7850d1bfbdd6e4836bfc131bf521d205083a4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Revives a fallen ally",
+        "context": "item stat line"
+      }
+    },
+    "ui:items/select": {
+      "key": "ui:items/select",
+      "id": "description-ui-items-select",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:57b89c9293bd9845143c12a500eed17496bc4ce2782d0659bf34646000bf2e3f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Select an item.",
+        "context": "item detail, nothing picked"
+      }
+    },
+    "ui:items/set-head": {
+      "key": "ui:items/set-head",
+      "id": "description-ui-items-set-head",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:50eace64131ea9afa5475de23fc64b1d1290dbca4f156f87ec541a79d8dd3e3a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} set · {weight} · Lv {level}",
+        "context": "armor set section in item detail"
+      }
+    },
+    "ui:items/set-tier": {
+      "key": "ui:items/set-tier",
+      "id": "description-ui-items-set-tier",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fd26f21544687ae378b5b3c4a39199fc213bddc36599922f9f26aac3f7288996",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} pieces: {text}",
+        "context": "armor set bonus tier"
+      }
+    },
+    "ui:items/set-worn": {
+      "key": "ui:items/set-worn",
+      "id": "description-ui-items-set-worn",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9575efc4987dfde4b23f2b4762490bb5b477b389e3d093e02e034a83825cab1a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} set  {count}",
+        "context": "armor set progress; {count} is worn/5"
+      }
+    },
+    "ui:items/slot/earring-1": {
+      "key": "ui:items/slot/earring-1",
+      "id": "description-ui-items-slot-earring-1",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9faf12b13c6a61a1fd6f5288c90d1e03a7e1c83cdc8fa8b2bd3bc9601fe6a800",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Earring I",
+        "context": "gear slot name"
+      }
+    },
+    "ui:items/slot/earring-2": {
+      "key": "ui:items/slot/earring-2",
+      "id": "description-ui-items-slot-earring-2",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:92789cd57d5b2b559be1b3fa04c6c7a39d140a398c5b3c91dfdfdf8f169e5a85",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Earring II",
+        "context": "gear slot name"
+      }
+    },
+    "ui:items/slot/ring-1": {
+      "key": "ui:items/slot/ring-1",
+      "id": "description-ui-items-slot-ring-1",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:205abad6352d46023472c28c3ef415b02156ad9f9e783ea2d0f57c618ab64014",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Ring I",
+        "context": "gear slot name"
+      }
+    },
+    "ui:items/slot/ring-2": {
+      "key": "ui:items/slot/ring-2",
+      "id": "description-ui-items-slot-ring-2",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ccf7e967a34e022157234c2d3f395118b9ad70dbfc1c7030f5064de03f7773cc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Ring II",
+        "context": "gear slot name"
+      }
+    },
+    "ui:items/tab/all": {
+      "key": "ui:items/tab/all",
+      "id": "description-ui-items-tab-all",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:eb672b598e4cb1580e54453b1d914e544dd91c88fce5e1c9a356d69a7d3c780c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "All",
+        "context": "Items tab"
+      }
+    },
+    "ui:items/tab/consumables": {
+      "key": "ui:items/tab/consumables",
+      "id": "description-ui-items-tab-consumables",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d87ffcc6337d2dd76df61dd6a6c271d3e19ca3907e9ed6872ac5246a8a2238b3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Consumables",
+        "context": "Items tab"
+      }
+    },
+    "ui:items/tab/materials": {
+      "key": "ui:items/tab/materials",
+      "id": "description-ui-items-tab-materials",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:65c451ce1b2e04125a7a9fe14839a4f10a0052065934a88b92f0fb3c7fff42ca",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Materials",
+        "context": "Items tab"
+      }
+    },
+    "ui:items/title": {
+      "key": "ui:items/title",
+      "id": "description-ui-items-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a0705489204a68ce02e1a1bc588d65b01aa661a75aa463599babdc990027d0f4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Items",
+        "context": "Items screen title"
+      }
+    },
+    "ui:items/type/armor": {
+      "key": "ui:items/type/armor",
+      "id": "description-ui-items-type-armor",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:293d65b37e3700a7e2ccddad41b61461bf15d59249856c25d95014bd3a00545a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Armor",
+        "context": "item type label"
+      }
+    },
+    "ui:items/type/chest": {
+      "key": "ui:items/type/chest",
+      "id": "description-ui-items-type-chest",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e520d9a82b248bd84ef7ecf73975937dfe6057443fa8137245dd427d0c8d6aa8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Chest",
+        "context": "item type label"
+      }
+    },
+    "ui:items/type/item": {
+      "key": "ui:items/type/item",
+      "id": "description-ui-items-type-item",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ea74d922eb8153a44dac568ebd0ed9b0d4d49d530be5147de964e61fe38870ad",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Item",
+        "context": "item type label"
+      }
+    },
+    "ui:items/type/jewelry": {
+      "key": "ui:items/type/jewelry",
+      "id": "description-ui-items-type-jewelry",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d3ca48ebe9b2087b15330ec4f4f7b5725fad78f0b0204e3ea5c6d575ba840766",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Jewelry",
+        "context": "item type label"
+      }
+    },
+    "ui:items/type/key": {
+      "key": "ui:items/type/key",
+      "id": "description-ui-items-type-key",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b00cac7bccd8412128a386a7f0e108ccae219683bea0b124fa069c18c04e39f7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Key Item",
+        "context": "item type label"
+      }
+    },
+    "ui:items/type/material": {
+      "key": "ui:items/type/material",
+      "id": "description-ui-items-type-material",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d4db879bae66e27a9b9f60d23ba8c1e0d3ab3d3ee7c3ed410ac53dea011a1f6b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Material",
+        "context": "item type label"
+      }
+    },
+    "ui:items/type/recipe": {
+      "key": "ui:items/type/recipe",
+      "id": "description-ui-items-type-recipe",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6d3dcc855755ce8a4277b5870aae02f71f36b4a67094f0643a25294d91eaf081",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Recipe Scroll",
+        "context": "item type label"
+      }
+    },
+    "ui:items/type/tome": {
+      "key": "ui:items/type/tome",
+      "id": "description-ui-items-type-tome",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f3d6a3a550f7dc51a74b46f5004c600b0195237132cf1aa69307ac5d21db6fd6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tome",
+        "context": "item type label"
+      }
+    },
+    "ui:items/use-party": {
+      "key": "ui:items/use-party",
+      "id": "description-ui-items-use-party",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3659114424473ffe8bb2519ffc004f42c10f98efd1bcd6bbdd307234ca2aaf56",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Use on party",
+        "context": "consumable button"
+      }
+    },
+    "ui:levelup/learn": {
+      "key": "ui:levelup/learn",
+      "id": "description-ui-levelup-learn",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e272f8050953c792f22d333c4cae284817b0456bed7edc0b3cb26e3b0971f786",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Learn",
+        "context": "Level up button, to the next ability"
+      }
+    },
+    "ui:levelup/stat": {
+      "key": "ui:levelup/stat",
+      "id": "description-ui-levelup-stat",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d4e4736d18369cb4d22e9afe340dcbeb72884d893a8acb4da5cbbbad899a2405",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{from} to {to} · +{gain}",
+        "context": "Level up stat row value"
+      }
+    },
+    "ui:levelup/title": {
+      "key": "ui:levelup/title",
+      "id": "description-ui-levelup-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e286c3a57c11bb5fcb5251f47df0d8386e765ca8ad7acd2e7d9599e7154f9919",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "LEVEL UP",
+        "context": "Level up fanfare title"
       }
     },
     "ui:lucky/button": {
@@ -39285,6 +39873,342 @@
       "payload": {
         "short": "Rename Profile",
         "context": "name form title"
+      }
+    },
+    "ui:quests/accept": {
+      "key": "ui:quests/accept",
+      "id": "description-ui-quests-accept",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b0501390656d34aad8a7eae49c14cb0bb69ba396066c5d3cb0a4876c475f0f4b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Accept",
+        "context": "Quests screen button"
+      }
+    },
+    "ui:quests/active": {
+      "key": "ui:quests/active",
+      "id": "description-ui-quests-active",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dcbea19dffa48f72babe2faa240524dc2477f9c0d0f27b400b626694d24f4ac9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Under way",
+        "context": "Quests screen section"
+      }
+    },
+    "ui:quests/ask-around": {
+      "key": "ui:quests/ask-around",
+      "id": "description-ui-quests-ask-around",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0a446d6f99c9c62d333f49044d8e02a7ba1748acf9a824712e723760c7c88604",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Ask around",
+        "context": "Quests screen section"
+      }
+    },
+    "ui:quests/at-camp": {
+      "key": "ui:quests/at-camp",
+      "id": "description-ui-quests-at-camp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0500aaef44c3feeb967ef1523a24e1590584158c60844c571c5c93cb84de47a3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Hand it in at camp.",
+        "context": "quest card line, on the road"
+      }
+    },
+    "ui:quests/complete": {
+      "key": "ui:quests/complete",
+      "id": "description-ui-quests-complete",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:60bb51a61b4b8715ef43c8840adc19f9c74696246ba684156455c81cec2437d4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} — complete!",
+        "context": "quest hand-in panel title"
+      }
+    },
+    "ui:quests/giver-party": {
+      "key": "ui:quests/giver-party",
+      "id": "description-ui-quests-giver-party",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:11e7b18fe1c9dc7b9e37cfcd80c0d413fd92bb13b0ec0f0bf4f34dd8341897b7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "One of your companions has something on their mind. Talk to the party.",
+        "context": "unheard quest hint"
+      }
+    },
+    "ui:quests/giver-talk": {
+      "key": "ui:quests/giver-talk",
+      "id": "description-ui-quests-giver-talk",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6cf893fc8c9e7c27468efebb3f079f37efeeae644372d06e85515b6b484dad61",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The {giver} has something on their mind. Talk to them.",
+        "context": "unheard quest hint"
+      }
+    },
+    "ui:quests/giver-unmet": {
+      "key": "ui:quests/giver-unmet",
+      "id": "description-ui-quests-giver-unmet",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d6ef2269434f6ea430cee82ea27a15dc701f187d4f54277d96f9354b40db6845",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The {giver} has something on their mind, but you haven't met them yet. Clear more stages to meet them.",
+        "context": "unheard quest hint"
+      }
+    },
+    "ui:quests/go-to": {
+      "key": "ui:quests/go-to",
+      "id": "description-ui-quests-go-to",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4cdb2146842fcac669966939d93eeb03717ec096fc26b58ef6be2652a5ab8fca",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Go to",
+        "context": "Quests screen button and tap tip term"
+      }
+    },
+    "ui:quests/go-to-giver": {
+      "key": "ui:quests/go-to-giver",
+      "id": "description-ui-quests-go-to-giver",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8c1003ad76ef42e3c86d463e5f8546fdbf2c2e991bcc50f182bbb5497e19badb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Opens the road at the settlement where this quest's giver waits.",
+        "context": "Go to tap tip"
+      }
+    },
+    "ui:quests/go-to-work": {
+      "key": "ui:quests/go-to-work",
+      "id": "description-ui-quests-go-to-work",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3f344f11b8629f995a33f50b04f1a43dc2c7d5161adf09b50f8a446edfde0525",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Opens the road at the stop where this quest is worked.",
+        "context": "Go to tap tip"
+      }
+    },
+    "ui:quests/hand-in": {
+      "key": "ui:quests/hand-in",
+      "id": "description-ui-quests-hand-in",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a0091c68c6b6a4536f169188d8c2c6ce7cb02fef2b3eafa30834597ed08836d5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Hand in",
+        "context": "Quests screen button"
+      }
+    },
+    "ui:quests/heard": {
+      "key": "ui:quests/heard",
+      "id": "description-ui-quests-heard",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0d891c91c1b10f928e90f886b595c146b8f324797febb66f730f3e6d776b5f6d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Heard of",
+        "context": "Quests screen section"
+      }
+    },
+    "ui:quests/none": {
+      "key": "ui:quests/none",
+      "id": "description-ui-quests-none",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2c4f0ea7f121041a91a86155aa2b7868957cdfa8f4f837efd7b35578781ce573",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No quests yet. Talk to your companions and the caravan's people between battles: they'll have things they need doing.",
+        "context": "Quests screen note"
+      }
+    },
+    "ui:quests/ready": {
+      "key": "ui:quests/ready",
+      "id": "description-ui-quests-ready",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c683b17d572b3ade211ba53f1739c9bcb03c1afd409c11dc6ed87eb450ee57c5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Ready to hand in!",
+        "context": "Quests screen section"
+      }
+    },
+    "ui:quests/received": {
+      "key": "ui:quests/received",
+      "id": "description-ui-quests-received",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:efeb74ca22e361b297b695ab8bd1231ac17d008f147eef220398763830937ebf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Received: {reward}",
+        "context": "quest hand-in line"
+      }
+    },
+    "ui:quests/reward": {
+      "key": "ui:quests/reward",
+      "id": "description-ui-quests-reward",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dcdaa01421337efaa147f3b6f4826f9c50cae49d6126ba721f1b7316945574f4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Reward: {reward}",
+        "context": "quest card line"
+      }
+    },
+    "ui:quests/set-aside": {
+      "key": "ui:quests/set-aside",
+      "id": "description-ui-quests-set-aside",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:70ff4d010d006caaf25c3b3265ab1ecbe4796f0f544500637b2fd7ce8e9e08a4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Set aside",
+        "context": "Quests screen button and confirm"
+      }
+    },
+    "ui:quests/set-aside-ask": {
+      "key": "ui:quests/set-aside-ask",
+      "id": "description-ui-quests-set-aside-ask",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9887a8a362c5ebe8ef07f42da34c4fdba8e6c85d74dbd0ae42c84a413c13fcde",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Set \"{name}\" aside? Progress is lost, but you can take it up again.",
+        "context": "set-aside confirm"
+      }
+    },
+    "ui:quests/talk": {
+      "key": "ui:quests/talk",
+      "id": "description-ui-quests-talk",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fb17e2f4af0dec2256e00cc4aeb55fa0d4e02b833b3f416f628d4ada19a942ea",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Talk",
+        "context": "Quests screen button"
+      }
+    },
+    "ui:quests/title": {
+      "key": "ui:quests/title",
+      "id": "description-ui-quests-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6b79af0a34d02cccb523567b627a024436494dff51ed2e9331dfdba9105de942",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Quests",
+        "context": "Quests screen title"
+      }
+    },
+    "ui:quests/to-heroes": {
+      "key": "ui:quests/to-heroes",
+      "id": "description-ui-quests-to-heroes",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9d2d3a31c7870011ca0f6fbba2c758a9f1c21cd7422ccbc20c62ee0545cdb3a5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "To Heroes",
+        "context": "Quests screen button"
+      }
+    },
+    "ui:quests/to-journey": {
+      "key": "ui:quests/to-journey",
+      "id": "description-ui-quests-to-journey",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2467b05ba3043889e2eda7cd24b99dafbd12810061d5095624e271a38cf6b90c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "To Journey",
+        "context": "Quests screen button"
+      }
+    },
+    "ui:quests/to-recruit": {
+      "key": "ui:quests/to-recruit",
+      "id": "description-ui-quests-to-recruit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:96b82a381fccd95d3c7f75f496f678b25b91bd91919f3048443ad8355ebc5c4d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "To Recruit",
+        "context": "Quests screen button"
       }
     },
     "ui:recruit/apart": {

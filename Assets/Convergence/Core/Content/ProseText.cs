@@ -499,7 +499,20 @@ namespace Convergence.Core.Content
             "results/loot", "results/tame-asks", "results/tame-about", "results/accept", "results/decline",
             "results/tame-declined", "results/won-by-trust", "results/wanderer-left", "results/met-again",
             "results/trust-ended", "results/handed-over", "results/asked-for", "results/request",
-            "results/request-tip"
+            "results/request-tip",
+            "items/type/armor", "items/type/jewelry", "items/type/item", "items/type/material", "items/type/recipe",
+            "items/type/tome", "items/type/chest", "items/type/key", "items/slot/earring-1", "items/slot/earring-2",
+            "items/slot/ring-1", "items/slot/ring-2", "items/atk", "items/heals", "items/durability", "items/pincer",
+            "items/evasion", "items/regen", "items/protected", "items/revives", "items/escape", "items/cures-all",
+            "items/cures", "items/passive", "items/select", "items/set-head", "items/set-tier", "items/set-worn",
+            "items/farm", "items/farm-none", "items/title", "items/tab/all", "items/tab/consumables",
+            "items/tab/materials", "items/none", "items/broken-name", "items/broken", "items/learn-recipe",
+            "items/use-party", "levelup/title", "levelup/learn", "levelup/stat", "quests/title", "quests/ready",
+            "quests/hand-in", "quests/active", "quests/set-aside", "quests/set-aside-ask", "quests/heard",
+            "quests/accept", "quests/ask-around", "quests/none", "quests/giver-party", "quests/giver-talk",
+            "quests/giver-unmet", "quests/reward", "quests/at-camp", "quests/go-to", "quests/go-to-giver",
+            "quests/go-to-work", "quests/talk", "quests/to-recruit", "quests/to-heroes", "quests/to-journey",
+            "quests/complete", "quests/received"
         };
 
         /// <summary>GG-T936: prefix of a Codex entry's body key, "codex:&lt;kind&gt;/&lt;id&gt;" (<see cref="CodexDef.TextKey"/>).</summary>
