@@ -1617,7 +1617,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes]. [Plate] guards its front only.",
     "Portrait": "captain",
     "ArtSource": "Captain",
     "Thumbnail": {
@@ -1735,7 +1735,7 @@
       "Boss",
       "Sentient"
     ],
-    "Card": "The Captain's tithe-taker. His plate faces you and no blow dents it. Spells go around it; only a shattering blow takes it off.",
+    "Card": "The Captain's tithe-taker. His plate faces you and no blow dents it. Only a shattering blow takes it off; come at his side and you hit flesh.",
     "Portrait": "captain",
     "ArtSource": "Captain",
     "Thumbnail": {
@@ -1853,7 +1853,7 @@
       "Boss",
       "Sentient"
     ],
-    "Card": "Strikes twice when he ends a turn with no hero beside him: keep someone next to him. Charges Rally, [protection] for his men; at half HP he rallies at once and keeps rallying.",
+    "Card": "Strikes twice when he ends a turn with no hero beside him: keep someone next to him. Charges Rally, [protection] for his men; at half HP he rallies at once and keeps rallying. [Plate] guards its front only.",
     "Portrait": "captain",
     "ArtSource": "Captain",
     "Thumbnail": {
@@ -1937,7 +1937,7 @@
       "Construct",
       "Sentient"
     ],
-    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts].",
+    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts]. [Plate] walls three sides; its back is open.",
     "Portrait": "ceramic-knight",
     "ArtSource": "CeramicKnight00",
     "Thumbnail": {
@@ -2048,7 +2048,7 @@
       "sleep"
     ],
     "Brain": "Guardian",
-    "Plates": [{ "Side": "Front", "Pips": 5 }]
+    "Plates": [{ "Side": "Front", "Pips": 5 }, { "Side": "Left", "Pips": 3 }, { "Side": "Right", "Pips": 3 }]
   },
   {
     "Id": "ceramicknight01",
@@ -2059,7 +2059,7 @@
       "Construct",
       "Sentient"
     ],
-    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts].",
+    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts]. [Plate] walls three sides; its back is open.",
     "Portrait": "ceramic-knight",
     "PortraitVariant": 1,
     "ArtSource": "CeramicKnight01",
@@ -2171,7 +2171,7 @@
       "sleep"
     ],
     "Brain": "Guardian",
-    "Plates": [{ "Side": "Front", "Pips": 5 }]
+    "Plates": [{ "Side": "Front", "Pips": 5 }, { "Side": "Left", "Pips": 3 }, { "Side": "Right", "Pips": 3 }]
   },
   {
     "Id": "ceramicknight02",
@@ -2182,7 +2182,7 @@
       "Construct",
       "Sentient"
     ],
-    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts].",
+    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts]. [Plate] walls three sides; its back is open.",
     "Portrait": "ceramic-knight",
     "PortraitVariant": 2,
     "ArtSource": "CeramicKnight02",
@@ -2294,7 +2294,7 @@
       "sleep"
     ],
     "Brain": "Guardian",
-    "Plates": [{ "Side": "Front", "Pips": 5 }]
+    "Plates": [{ "Side": "Front", "Pips": 5 }, { "Side": "Left", "Pips": 3 }, { "Side": "Right", "Pips": 3 }]
   },
   {
     "Id": "ceramicknight03",
@@ -2305,7 +2305,7 @@
       "Construct",
       "Sentient"
     ],
-    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts].",
+    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts]. [Plate] walls three sides; its back is open.",
     "Portrait": "ceramic-knight",
     "PortraitVariant": 3,
     "ArtSource": "CeramicKnight03",
@@ -2417,7 +2417,7 @@
       "sleep"
     ],
     "Brain": "Guardian",
-    "Plates": [{ "Side": "Front", "Pips": 5 }]
+    "Plates": [{ "Side": "Front", "Pips": 5 }, { "Side": "Left", "Pips": 3 }, { "Side": "Right", "Pips": 3 }]
   },
   {
     "Id": "ceramicknight04",
@@ -2428,7 +2428,7 @@
       "Construct",
       "Sentient"
     ],
-    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts].",
+    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts]. [Plate] walls three sides; its back is open.",
     "Portrait": "ceramic-knight",
     "PortraitVariant": 4,
     "ArtSource": "CeramicKnight04",
@@ -2540,7 +2540,7 @@
       "sleep"
     ],
     "Brain": "Guardian",
-    "Plates": [{ "Side": "Front", "Pips": 5 }]
+    "Plates": [{ "Side": "Front", "Pips": 5 }, { "Side": "Left", "Pips": 3 }, { "Side": "Right", "Pips": 3 }]
   },
   {
     "Id": "ceramicknight05",
@@ -2551,7 +2551,7 @@
       "Construct",
       "Sentient"
     ],
-    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts].",
+    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts]. [Plate] walls three sides; its back is open.",
     "Portrait": "ceramic-knight",
     "PortraitVariant": 5,
     "ArtSource": "CeramicKnight05",
@@ -2663,7 +2663,7 @@
       "sleep"
     ],
     "Brain": "Guardian",
-    "Plates": [{ "Side": "Front", "Pips": 5 }]
+    "Plates": [{ "Side": "Front", "Pips": 5 }, { "Side": "Left", "Pips": 3 }, { "Side": "Right", "Pips": 3 }]
   },
   {
     "Id": "ceramicknight06",
@@ -2674,7 +2674,7 @@
       "Construct",
       "Sentient"
     ],
-    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts].",
+    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts]. [Plate] walls three sides; its back is open.",
     "Portrait": "ceramic-knight",
     "PortraitVariant": 6,
     "ArtSource": "CeramicKnight06",
@@ -2786,7 +2786,7 @@
       "sleep"
     ],
     "Brain": "Guardian",
-    "Plates": [{ "Side": "Front", "Pips": 5 }]
+    "Plates": [{ "Side": "Front", "Pips": 5 }, { "Side": "Left", "Pips": 3 }, { "Side": "Right", "Pips": 3 }]
   },
   {
     "Id": "chromaninja",
@@ -9933,7 +9933,7 @@
       "Sentient",
       "Tech"
     ],
-    "Card": "Tactical [engineer] [controller]. Deploys [traps] [turrets] [gadgets].",
+    "Card": "Tactical [engineer] [controller]. Deploys [traps] [turrets] [gadgets]. [Plate] walls three sides; its back is open.",
     "Portrait": "mecha-armor",
     "ArtSource": "MechaArmor00",
     "Thumbnail": {
@@ -10040,7 +10040,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Kiter",
-    "Plates": [{ "Side": "Front", "Pips": 5 }]
+    "Plates": [{ "Side": "Front", "Pips": 5 }, { "Side": "Left", "Pips": 3 }, { "Side": "Right", "Pips": 3 }]
   },
   {
     "Id": "mechaarmor01",
@@ -10052,7 +10052,7 @@
       "Sentient",
       "Tech"
     ],
-    "Card": "Tactical [engineer] [controller]. Deploys [traps] [turrets] [gadgets].",
+    "Card": "Tactical [engineer] [controller]. Deploys [traps] [turrets] [gadgets]. [Plate] walls three sides; its back is open.",
     "Portrait": "mecha-armor",
     "PortraitVariant": 1,
     "ArtSource": "MechaArmor01",
@@ -10160,7 +10160,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Kiter",
-    "Plates": [{ "Side": "Front", "Pips": 5 }]
+    "Plates": [{ "Side": "Front", "Pips": 5 }, { "Side": "Left", "Pips": 3 }, { "Side": "Right", "Pips": 3 }]
   },
   {
     "Id": "mechaarmor02",
@@ -10172,7 +10172,7 @@
       "Sentient",
       "Tech"
     ],
-    "Card": "Tactical [engineer] [controller]. Deploys [traps] [turrets] [gadgets].",
+    "Card": "Tactical [engineer] [controller]. Deploys [traps] [turrets] [gadgets]. [Plate] walls three sides; its back is open.",
     "Portrait": "mecha-armor",
     "PortraitVariant": 2,
     "ArtSource": "MechaArmor02",
@@ -10280,7 +10280,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Kiter",
-    "Plates": [{ "Side": "Front", "Pips": 5 }]
+    "Plates": [{ "Side": "Front", "Pips": 5 }, { "Side": "Left", "Pips": 3 }, { "Side": "Right", "Pips": 3 }]
   },
   {
     "Id": "ward_engine",
@@ -15652,7 +15652,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes]. [Plate] guards its front only.",
     "Portrait": "soldier",
     "ArtSource": "Soldier00",
     "Thumbnail": {
@@ -15768,7 +15768,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes]. [Plate] guards its front only.",
     "Portrait": "soldier",
     "PortraitVariant": 1,
     "ArtSource": "Soldier01",
@@ -15885,7 +15885,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes]. [Plate] guards its front only.",
     "Portrait": "soldier",
     "PortraitVariant": 2,
     "ArtSource": "Soldier02",
@@ -16001,7 +16001,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes].",
+    "Card": "Flexible [fighter]. Converts [openings] into [combo finishes]. [Plate] guards its front only.",
     "Portrait": "soldier",
     "PortraitVariant": 3,
     "ArtSource": "Soldier03",
@@ -17999,7 +17999,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts].",
+    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts]. [Plate] walls three sides; its back is open.",
     "Portrait": "templar",
     "ArtSource": "Templar00",
     "Thumbnail": {
@@ -18106,7 +18106,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Guardian",
-    "Plates": [{ "Side": "Front", "Pips": 5 }]
+    "Plates": [{ "Side": "Front", "Pips": 5 }, { "Side": "Left", "Pips": 3 }, { "Side": "Right", "Pips": 3 }]
   },
   {
     "Id": "templar01",
@@ -18116,7 +18116,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts].",
+    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts]. [Plate] walls three sides; its back is open.",
     "Portrait": "templar",
     "PortraitVariant": 1,
     "ArtSource": "Templar01",
@@ -18223,7 +18223,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Guardian",
-    "Plates": [{ "Side": "Front", "Pips": 5 }]
+    "Plates": [{ "Side": "Front", "Pips": 5 }, { "Side": "Left", "Pips": 3 }, { "Side": "Right", "Pips": 3 }]
   },
   {
     "Id": "templar02",
@@ -18233,7 +18233,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts].",
+    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts]. [Plate] walls three sides; its back is open.",
     "Portrait": "templar",
     "PortraitVariant": 2,
     "ArtSource": "Templar02",
@@ -18341,7 +18341,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Guardian",
-    "Plates": [{ "Side": "Front", "Pips": 5 }]
+    "Plates": [{ "Side": "Front", "Pips": 5 }, { "Side": "Left", "Pips": 3 }, { "Side": "Right", "Pips": 3 }]
   },
   {
     "Id": "templar03",
@@ -18351,7 +18351,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts].",
+    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts]. [Plate] walls three sides; its back is open.",
     "Portrait": "templar",
     "PortraitVariant": 3,
     "ArtSource": "Templar03",
@@ -18458,7 +18458,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Guardian",
-    "Plates": [{ "Side": "Front", "Pips": 5 }]
+    "Plates": [{ "Side": "Front", "Pips": 5 }, { "Side": "Left", "Pips": 3 }, { "Side": "Right", "Pips": 3 }]
   },
   {
     "Id": "templar04",
@@ -18468,7 +18468,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts].",
+    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts]. [Plate] walls three sides; its back is open.",
     "Portrait": "templar",
     "PortraitVariant": 4,
     "ArtSource": "Templar04",
@@ -18576,7 +18576,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Guardian",
-    "Plates": [{ "Side": "Front", "Pips": 5 }]
+    "Plates": [{ "Side": "Front", "Pips": 5 }, { "Side": "Left", "Pips": 3 }, { "Side": "Right", "Pips": 3 }]
   },
   {
     "Id": "templar05",
@@ -18586,7 +18586,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts].",
+    "Card": "Frontline [guardian] [bruiser]. Absorbs pressure and [taunts]. [Plate] walls three sides; its back is open.",
     "Portrait": "templar",
     "PortraitVariant": 5,
     "ArtSource": "Templar05",
@@ -18693,7 +18693,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Guardian",
-    "Plates": [{ "Side": "Front", "Pips": 5 }]
+    "Plates": [{ "Side": "Front", "Pips": 5 }, { "Side": "Left", "Pips": 3 }, { "Side": "Right", "Pips": 3 }]
   },
   {
     "Id": "thief",
@@ -19849,7 +19849,7 @@
       "Mechanical",
       "Construct"
     ],
-    "Card": "Immovable plated [guardian]. Lift it with [Floating] to set up a [pincer]; [Shredded] bites its plate.",
+    "Card": "Immovable [guardian], [plate] on all four sides. Lift it with [Floating] to set up a [pincer]; [Shredded] bites its plate.",
     "Portrait": "tree-golem",
     "PortraitVariant": 5,
     "ArtSource": "TreeGolem06",
@@ -19961,7 +19961,7 @@
       "sleep"
     ],
     "Brain": "Relentless",
-    "Plates": [{ "Side": "Front", "Pips": 5 }]
+    "Plates": [{ "Side": "Front", "Pips": 3 }, { "Side": "Right", "Pips": 3 }, { "Side": "Back", "Pips": 3 }, { "Side": "Left", "Pips": 3 }]
   },
   {
     "Id": "undead00",
@@ -24909,7 +24909,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Charges [Aegis Field], a [Ward] on every ally within 2 tiles: [Stagger] it, and hit it from the flank, not its plate.",
+    "Card": "Charges [Aegis Field], a [Ward] on every ally within 2 tiles: [Stagger] it, and hit it from behind: [plate] walls its other three sides.",
     "Portrait": "bulwark-shieldbearer",
     "ArtSource": "heavytrooper02",
     "Thumbnail": {
@@ -25019,7 +25019,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Guardian",
-    "Plates": [{ "Side": "Front", "Pips": 5 }]
+    "Plates": [{ "Side": "Front", "Pips": 5 }, { "Side": "Left", "Pips": 3 }, { "Side": "Right", "Pips": 3 }]
   },
   {
     "Id": "heavytrooper03",
@@ -25159,7 +25159,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Charges a slow [Siege Shot] down a marked line to the board's edge: step off the line or [Stagger] it. It needs a long rest after.",
+    "Card": "Charges a slow [Siege Shot] down a marked line to the board's edge: step off the line or [Stagger] it. It needs a long rest after. [Plate] guards its front only.",
     "Portrait": "bulwark-siege-gunner",
     "ArtSource": "heavytrooper04",
     "Thumbnail": {
@@ -25279,7 +25279,7 @@
       "Undead",
       "Sentient"
     ],
-    "Card": "Never leaves its post, and answers a blow from beside it with a chilling [Counterstrike] that can [Slow]: strike from range, or [pincer] it and take the hit. Its grave rises unless smashed.",
+    "Card": "Never leaves its post, and answers a blow from beside it with a chilling [Counterstrike] that can [Slow]: strike from range, or [pincer] it and take the hit. Its grave rises unless smashed. [Plate] walls three sides; its back is open.",
     "Portrait": "watch-sentry",
     "ArtSource": "wraithknight01",
     "Thumbnail": {
@@ -25390,7 +25390,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Sentinel",
-    "Plates": [{ "Side": "Front", "Pips": 5 }],
+    "Plates": [{ "Side": "Front", "Pips": 5 }, { "Side": "Left", "Pips": 3 }, { "Side": "Right", "Pips": 3 }],
     "Remains": "gravestone"
   },
   {
@@ -26122,7 +26122,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Guards the crew behind a thick front: flank it, not its chest. Its punches can [Slow] a hero. [Stampede]: when an ally falls, its next turn comes sooner.",
+    "Card": "Guards the crew behind [plate] on three sides: come at its open back. Its punches can [Slow] a hero. [Stampede]: when an ally falls, its next turn comes sooner.",
     "Portrait": "herd-bouncer",
     "ArtSource": "minotaur02",
     "Thumbnail": {
@@ -26233,7 +26233,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Guardian",
-    "Plates": [{ "Side": "Front", "Pips": 4 }],
+    "Plates": [{ "Side": "Front", "Pips": 4 }, { "Side": "Left", "Pips": 2 }, { "Side": "Right", "Pips": 2 }],
     "Remains": "corpse"
   },
   {
@@ -26976,7 +26976,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Steady [engineer]. Raises barricades and props up [guardian] lines.",
+    "Card": "Steady [engineer]. Raises barricades and props up [guardian] lines. [Plate] guards its front only.",
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
@@ -27092,7 +27092,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Heavy [bruiser]. Smashes barricades and deals [knockdown].",
+    "Card": "Heavy [bruiser]. Smashes barricades and deals [knockdown]. [Plate] guards its front only.",
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
@@ -27208,7 +27208,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Patient [striker]. Fires over the walls with a [piercing shot].",
+    "Card": "Patient [striker]. Fires over the walls with a [piercing shot]. [Plate] guards its front only.",
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
@@ -27333,7 +27333,7 @@
       "Sentient",
       "Caster"
     ],
-    "Card": "Distant [controller]. Calls shard strikes down on the party.",
+    "Card": "Distant [controller]. Calls shard strikes down on the party. [Plate] guards its front only.",
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
@@ -27450,7 +27450,7 @@
     "Tags": [
       "Construct"
     ],
-    "Card": "Slow [bruiser]. Walks through shard strikes and seeds crystal where it falls.",
+    "Card": "Slow [bruiser]. Walks through shard strikes and seeds crystal where it falls. [Plate] walls all four sides.",
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
@@ -27556,7 +27556,7 @@
     "SnakeSegments": 0,
     "Brain": "Relentless",
     "Remains": "corpse",
-    "Plates": [{ "Side": "Front", "Pips": 3 }],
+    "Plates": [{ "Side": "Front", "Pips": 2 }, { "Side": "Right", "Pips": 2 }, { "Side": "Back", "Pips": 2 }, { "Side": "Left", "Pips": 2 }],
     "RuleImmune": [
       "shard-strike"
     ],
@@ -27577,7 +27577,7 @@
       "Beast",
       "Insect"
     ],
-    "Card": "Quick [flanker]. Brings a shard strike down on whoever pins it.",
+    "Card": "Quick [flanker]. Brings a shard strike down on whoever pins it. [Plate] guards its front only.",
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
@@ -27701,7 +27701,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Patient [controller]. Hauls the anchor to wherever the party stands.",
+    "Card": "Patient [controller]. Hauls the anchor to wherever the party stands. [Plate] guards its front only.",
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
@@ -27817,7 +27817,7 @@
     "Tags": [
       "Construct"
     ],
-    "Card": "Immovable [guardian]. The heave never moves it.",
+    "Card": "Immovable [guardian]. The heave never moves it. [Plate] walls all four sides.",
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
@@ -27923,7 +27923,7 @@
     "SnakeSegments": 0,
     "Brain": "Sluggish",
     "Remains": "corpse",
-    "Plates": [{ "Side": "Front", "Pips": 3 }],
+    "Plates": [{ "Side": "Front", "Pips": 2 }, { "Side": "Right", "Pips": 2 }, { "Side": "Back", "Pips": 2 }, { "Side": "Left", "Pips": 2 }],
     "RuleImmune": [
       "anchor-pull"
     ]
@@ -27936,7 +27936,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Wiry [controller]. Hooks one hero out of the line.",
+    "Card": "Wiry [controller]. Hooks one hero out of the line. [Plate] guards its front only.",
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
@@ -28053,7 +28053,7 @@
       "Aquatic",
       "Beast"
     ],
-    "Card": "Quick [flanker]. The flood never slows it, and its strikes leave you wet for lightning.",
+    "Card": "Quick [flanker]. The flood never slows it, and its strikes leave you wet for lightning. [Plate] guards its front only.",
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
@@ -28173,7 +28173,7 @@
       "Aquatic",
       "Caster"
     ],
-    "Card": "Distant [controller]. Sends lightning through the floodwater.",
+    "Card": "Distant [controller]. Sends lightning through the floodwater. [Plate] guards its front only.",
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
@@ -28290,7 +28290,7 @@
       "Aquatic",
       "Undead"
     ],
-    "Card": "Swollen [bruiser]. Bursts into floodwater and hurries the tide.",
+    "Card": "Swollen [bruiser]. Bursts into floodwater and hurries the tide. [Plate] guards its front only.",
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
@@ -28428,7 +28428,7 @@
     "Tags": [
       "Beast"
     ],
-    "Card": "Tunnelling [brawler]. Leaves cracked floor wherever it goes, and buries charges on the party's way.",
+    "Card": "Tunnelling [brawler]. Leaves cracked floor wherever it goes, and buries charges on the party's way. [Plate] guards its front only.",
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
@@ -28556,7 +28556,7 @@
     "Tags": [
       "Beast"
     ],
-    "Card": "Patient [pouncer]. Never falls, and caves the floor in where it dies.",
+    "Card": "Patient [pouncer]. Never falls, and caves the floor in where it dies. [Plate] guards its front only.",
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
@@ -28683,7 +28683,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Heavy [bruiser]. Cracks the floor under a hero and shoves them across it.",
+    "Card": "Heavy [bruiser]. Cracks the floor under a hero and shoves them across it. [Plate] guards its front only.",
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
@@ -28799,7 +28799,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Sly [controller]. Puts out the braziers and blinds.",
+    "Card": "Sly [controller]. Puts out the braziers and blinds. [Plate] guards its front only.",
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
@@ -28915,7 +28915,7 @@
     "Tags": [
       "Beast"
     ],
-    "Card": "Quick [striker]. Hunts from the dark; its eyes light the ground where it falls.",
+    "Card": "Quick [striker]. Hunts from the dark; its eyes light the ground where it falls. [Plate] guards its front only.",
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
@@ -29041,7 +29041,7 @@
       "Sentient",
       "Caster"
     ],
-    "Card": "Unseen [healer]. Mends its allies from out of sight.",
+    "Card": "Unseen [healer]. Mends its allies from out of sight. [Plate] guards its front only.",
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
@@ -29157,7 +29157,7 @@
       "Humanoid",
       "Mimic"
     ],
-    "Card": "Deceiving [flanker]. In the dark, its turn looks like a hero's.",
+    "Card": "Deceiving [flanker]. In the dark, its turn looks like a hero's. [Plate] guards its front only.",
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
@@ -30320,7 +30320,7 @@
       "Sentient",
       "Boss"
     ],
-    "Card": "Huge [mauler]: fills four tiles, can't be slid past; pincer it along a whole side.",
+    "Card": "Huge [mauler]: fills four tiles, can't be slid past; pincer it along a whole side. [Plate] walls three sides; its back is open.",
     "Portrait": "ceramic-knight",
     "PortraitVariant": 6,
     "ArtSource": "CeramicKnight06",
@@ -30443,7 +30443,7 @@
       "sleep"
     ],
     "Brain": "Guardian",
-    "Plates": [{ "Side": "Front", "Pips": 5 }]
+    "Plates": [{ "Side": "Front", "Pips": 5 }, { "Side": "Left", "Pips": 3 }, { "Side": "Right", "Pips": 3 }]
   },
   {
     "Id": "rabbit00",

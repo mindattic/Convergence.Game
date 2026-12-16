@@ -1069,14 +1069,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:479d81d3ec2fbed68ee82cf7b6af50ff72de2db365cbd072f11185a460f8d226",
+      "hash": "sha256:6f315dcd787c8c9aa624e781613a7313edecb172194e8f239ca5156ac2c964e6",
       "about": [
         "class-collector"
       ],
       "speakers": [],
       "payload": {
         "short": "The Captain's man in black-and-steel plate under a white surcoat, helm closed, a tithe ledger chained at his belt and a heavy plate he keeps turned toward you.",
-        "long": "The Captain sent him to the hamlet of Tithe to take the tithe every month, and every month he takes more. He holds the toll bridge with the river at his back and a Red Mage in irons, one who refused to pay. Swords clang off his front plate for nothing; spells go around it, and only a blow that shatters it takes it off. Behind him on the bridge stands his white tithe wagon, loaded."
+        "long": "The Captain sent him to the hamlet of Tithe to take the tithe every month, and every month he takes more. He holds the toll bridge with the river at his back and a Red Mage in irons, one who refused to pay. Swords and spells clang off his front plate for nothing, and only a blow that shatters it takes it off. Behind him on the bridge stands his white tithe wagon, loaded."
       }
     },
     "class:corpse": {
