@@ -92,7 +92,7 @@ namespace Convergence.Tests
             var black = fang.ForCaster(Real.Classes["blackninja"]);
             Assert.That(black.Id, Is.EqualTo("ninja_fang"), "same id: cooldowns, bars and saves are untouched");
             Assert.That(black.DamageType, Is.EqualTo(DamageType.Dark));
-            Assert.That(black.BaseDamage, Is.EqualTo(14));
+            Assert.That(black.BaseDamage, Is.EqualTo(13));
             Assert.That(black.ApplyBuff, Is.EqualTo("blinded"));
             Assert.That(black, Is.SameAs(fang.ForCaster(Real.Classes["blackninja"])), "one cached copy per element");
             Assert.That(black.ForCaster(Real.Classes["redninja"]), Is.SameAs(black), "a resolved copy stays as it is");
@@ -104,13 +104,13 @@ namespace Convergence.Tests
             {
                 var v = fang.ForElement(kv.Key);
                 Assert.That(v.DamageType, Is.EqualTo(kv.Key));
-                Assert.That(v.BaseDamage, Is.EqualTo(14), kv.Key.ToString());
+                Assert.That(v.BaseDamage, Is.EqualTo(13), kv.Key.ToString());
                 Assert.That(v.ApplyBuff, Is.EqualTo(kv.Value), kv.Key.ToString());
             }
-            // Chroma (Physical) and a hero with no element of its own: pure force, 18, no rider.
+            // Chroma (Physical) and a hero with no element of its own: pure force, 16, no rider.
             var chroma = fang.ForCaster(Real.Classes["chromaninja"]);
             Assert.That(chroma.DamageType, Is.EqualTo(DamageType.Physical));
-            Assert.That(chroma.BaseDamage, Is.EqualTo(18));
+            Assert.That(chroma.BaseDamage, Is.EqualTo(16));
             Assert.That(chroma.ApplyBuff, Is.Null);
             Assert.That(fang.ForCaster(Real.Classes["barbarian"]), Is.SameAs(fang));
             Assert.That(fang.ForCaster(null), Is.SameAs(fang));
