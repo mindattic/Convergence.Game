@@ -429,9 +429,6 @@ namespace Convergence.Core.Battle
             return false;
         }
 
-        /// <summary>GG-T3112 removes this: the retired power sites, always empty, kept only so the board view compiles.</summary>
-        public List<PowerSiteDef> PowerSites = new List<PowerSiteDef>();
-
         /// <summary>Somnolith shards on the board (§14.26, GG-T3111), telegraphed and landed, in drop order.</summary>
         public List<Shard> Shards = new List<Shard>();
         public int NextShardId;

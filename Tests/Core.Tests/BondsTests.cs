@@ -84,6 +84,17 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void A_choice_moves_a_bond_by_no_more_than_the_cap()
+        {
+            var s = NewSave();
+            var c = Real;
+            var e = new DialogueEffect { Type = DialogueEffectType.AddTrust, Amount = 25 };
+            DialogueRunner.ApplyBond(c, s, e, "d", "p", "barbarian", null, out var change);
+            Assert.That(Bonds.Trust(s, "barbarian"), Is.EqualTo(BondsConfig.ChoiceMax), "GG-T3333: a choice is held to the cap");
+            Assert.That(change?.Moved, Is.EqualTo(BondsConfig.ChoiceMax));
+        }
+
+        [Test]
         public void Bonds_round_trip_through_a_save()
         {
             var s = NewSave();

@@ -916,20 +916,8 @@
     "Aliases": ["Party mana bar", "Party bar"]
   },
   {
-    "Id": "turn_mode_party_window",
-    "Term": "Party window"
-  },
-  {
     "Id": "turn_mode_any_hero_every_turn",
     "Term": "Any hero every turn"
-  },
-  {
-    "Id": "turn_mode_unmoved_this_round",
-    "Term": "Unmoved this round"
-  },
-  {
-    "Id": "turn_mode_hero_timeline",
-    "Term": "Heroes on the timeline"
   },
   {
     "Id": "rooted",

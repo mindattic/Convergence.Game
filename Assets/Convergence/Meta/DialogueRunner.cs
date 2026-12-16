@@ -418,7 +418,7 @@ namespace Convergence.Meta
             if (e.Type == DialogueEffectType.AddTrust)
             {
                 if (!Bonds.HasTrust(s, a) || !Bonds.PayChoiceOnce(s, dialogueId ?? "-", $"{place ?? "-"}:trust:{Bonds.Key(a)}")) return null;
-                int before = Bonds.Trust(s, a), after = Bonds.AddTrust(s, a, e.Amount), moved = after - before;
+                int before = Bonds.Trust(s, a), after = Bonds.AddTrust(s, a, Bonds.ClampChoice(e.Amount)), moved = after - before;
                 if (moved == 0) return null;
                 change = new BondChange { A = a, Moved = moved, Value = after, TierBefore = Bonds.Tier(before), TierAfter = Bonds.Tier(after) };
                 return $"The {Name(a)}'s Trust {moved:+0;-0}";
@@ -428,7 +428,7 @@ namespace Convergence.Meta
                 var pair = Bonds.PairKey(a, b);
                 if (pair == null || !Bonds.HasCohesion(s, a) || !Bonds.HasCohesion(s, b)
                     || !Bonds.PayChoiceOnce(s, dialogueId ?? "-", $"{place ?? "-"}:cohesion:{pair}")) return null;
-                int before = Bonds.Cohesion(s, a, b), after = Bonds.AddCohesion(s, a, b, e.Amount), moved = after - before;
+                int before = Bonds.Cohesion(s, a, b), after = Bonds.AddCohesion(s, a, b, Bonds.ClampChoice(e.Amount)), moved = after - before;
                 if (moved == 0) return null;
                 change = new BondChange { A = a, B = b, Moved = moved, Value = after, TierBefore = Bonds.Tier(before), TierAfter = Bonds.Tier(after) };
                 return $"The {Name(a)} and the {Name(b)}: cohesion {moved:+0;-0}";

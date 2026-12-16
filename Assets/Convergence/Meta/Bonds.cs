@@ -180,7 +180,8 @@ namespace Convergence.Meta
 
         // ── Dialogue choices ───────────────────────────────────────────────────────
 
-        /// <summary>A dialogue choice's bond change, held to <see cref="BondsConfig.ChoiceMin"/>..<see cref="BondsConfig.ChoiceMax"/>.</summary>
+        /// <summary>A dialogue choice's bond change, held to <see cref="BondsConfig.ChoiceMin"/>..<see cref="BondsConfig.ChoiceMax"/>
+        /// (GG-T3333: <see cref="DialogueRunner.ApplyBond"/> applies it; it had no caller, so a choice could move a bond past the cap).</summary>
         public static int ClampChoice(int delta) => MathUtil.Clamp(delta, BondsConfig.ChoiceMin, BondsConfig.ChoiceMax);
 
         /// <summary>True the first time this save pays the choice <paramref name="choiceId"/> of <paramref name="dialogueId"/>,

@@ -51,17 +51,6 @@ namespace Convergence.Core.Content
         public List<SpawnDef> Enemies = new List<SpawnDef>();
     }
 
-    /// <summary>GG-T3112 removes this: the retired power sites' kind (BIBLE §14.26 now has Somnolith shards), kept only so
-    /// the board view compiles.</summary>
-    public enum PowerSiteKind { Place, Leyline }
-
-    /// <summary>GG-T3112 removes this: a retired power site, kept only so the board view compiles.</summary>
-    public sealed class PowerSiteDef
-    {
-        public PowerSiteKind Kind;
-        public DamageType? School;
-        public List<Coord> Tiles = new List<Coord>();
-    }
 
     public sealed class StageDef
     {
