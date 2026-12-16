@@ -59,7 +59,7 @@ namespace Convergence.Tests
             Assert.That(Poisoned(plain, plainKnight), Is.True, "control: the wolf's bite poisons an unwarded knight");
             var (k, _, ev) = Fight("ae_poison_ward");
             Assert.That(Poisoned(ev, k), Is.False);
-            Assert.That(ev.Any(e => e is AnnounceEvent a && a.Text == "Warded!"), Is.True);
+            Assert.That(ev.Any(e => e is AnnounceEvent a && a.Id == "warded"), Is.True);
         }
 
         [Test]

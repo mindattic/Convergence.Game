@@ -241,7 +241,7 @@ namespace Convergence.Tests
             Assert.That(ev.OfType<TrapClearedEvent>().Single().TrapId, Is.EqualTo("caltrops"));
             Assert.That(s.TrapAt(at), Is.Null);
             Assert.That(ev.OfType<AbilityRefusedEvent>(), Is.Empty);
-            Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.Text == "Missed!"), Is.False, "a tile-only tool never misses");
+            Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.Id == "missed"), Is.False, "a tile-only tool never misses");
             AssertInvariants(s);
         }
 

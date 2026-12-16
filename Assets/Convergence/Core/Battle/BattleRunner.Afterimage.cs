@@ -11,9 +11,9 @@ namespace Convergence.Core.Battle
         {
             if (RootsHold(caster, anchor)) return; // GG-T912: rooted, it can't dash
             var from = caster.Pos;
-            if (!Afterimage.CanDash(S, caster, anchor, a.Afterimage) || !FootprintOpen(caster, anchor)) { Announce("Blocked", caster.Id); return; }
+            if (!Afterimage.CanDash(S, caster, anchor, a.Afterimage) || !FootprintOpen(caster, anchor)) { Callout("blocked", caster.Id); return; }
             FadeAfterimage(caster, "replaced");
-            if (!Relocate(caster, anchor)) { Announce("Blocked", caster.Id); return; }
+            if (!Relocate(caster, anchor)) { Callout("blocked", caster.Id); return; }
             caster.AfterimageAt = from;
             var resolved = new AbilityResolvedEvent { CasterId = caster.Id, AbilityId = a.Id, Anchor = anchor };
             resolved.Tiles.AddRange(Afterimage.Line(from, anchor));

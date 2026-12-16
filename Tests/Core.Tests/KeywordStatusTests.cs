@@ -511,7 +511,7 @@ namespace Convergence.Tests
         }
 
         private static bool Immune(System.Collections.Generic.List<BattleEvent> ev, Unit u) =>
-            ev.OfType<AnnounceEvent>().Any(a => a.Text == "Immune!" && a.UnitId == u.Id);
+            ev.OfType<AnnounceEvent>().Any(a => a.Id == "immune" && a.UnitId == u.Id);
 
         [Test]
         public void Frightened_is_a_two_turn_debuff_with_a_glossary_entry()
@@ -692,7 +692,7 @@ namespace Convergence.Tests
             var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = m.Id, Slot = 0, Target = tank.Pos });
             Assert.That(tank.HasBuff("rooted"), Is.False, "no ground for roots to grip");
             Assert.That(ev.OfType<BuffAppliedEvent>().Any(b => b.UnitId == tank.Id && b.BuffId == "rooted"), Is.False);
-            Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.UnitId == tank.Id && a.Text == "Floating!"), Is.True);
+            Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.UnitId == tank.Id && a.Id == "floating"), Is.True);
 
             var gob = Enemy(s, "goblin");
             GrantMana(s, 1);

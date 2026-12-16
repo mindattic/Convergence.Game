@@ -89,7 +89,7 @@ namespace Convergence.Tests
             var moved = ev.OfType<DisplacedEvent>().ToList();
             Assert.That(moved.Any(d => d.UnitId == k.Id && d.To == new Coord(2, 3)), Is.True);
             Assert.That(moved.Any(d => d.UnitId == gob.Id && d.To == new Coord(2, 6)), Is.True);
-            Assert.That(ev.OfType<AnnounceEvent>().Any(x => x.Text == "Swap!"), Is.True);
+            Assert.That(ev.OfType<AnnounceEvent>().Any(x => x.Id == "swap"), Is.True);
             AssertInvariants(s);
         }
 
@@ -119,7 +119,7 @@ namespace Convergence.Tests
 
             var ev = Swap(s, k, gob);
             Assert.That((k.Pos, gob.Pos), Is.EqualTo((new Coord(2, 6), new Coord(2, 3))), "Heavy: it won't trade places");
-            Assert.That(ev.OfType<AnnounceEvent>().Any(x => x.Text == "Too heavy!"), Is.True);
+            Assert.That(ev.OfType<AnnounceEvent>().Any(x => x.Id == "too-heavy"), Is.True);
             Assert.That(HeroBot.SwapValue(s, k, gob), Is.EqualTo(-5f), "the bot won't try");
 
             Give(wolf, new BuffDef { Id = "rooted", Name = "Rooted", Kind = BuffKind.Debuff, Unit = DurationUnit.Turns, Duration = 2, Roots = true });

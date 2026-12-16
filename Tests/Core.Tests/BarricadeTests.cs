@@ -146,7 +146,7 @@ namespace Convergence.Tests
             Assert.That(all.OfType<DamagedEvent>().Any(d => d.TargetId == knight.Id && d.SourceId == witch.Id), Is.False);
             Assert.That(resolved.Targets, Does.Contain(cleric.Id), "the hero in front of the wall is still on the line");
             Assert.That(resolved.Tiles, Does.Not.Contain(wall).And.Not.Contain(new Coord(2, 6)), "the run ends at the wall");
-            Assert.That(all.OfType<AnnounceEvent>().Any(a => a.Text == "Blocked!"), Is.True);
+            Assert.That(all.OfType<AnnounceEvent>().Any(a => a.Id == "blocked-wall"), Is.True);
             Assert.That(s.Region.At(wall)?.Counter, Is.EqualTo(1), "the charge is one hit on the barricade");
             AssertInvariants(s);
         }

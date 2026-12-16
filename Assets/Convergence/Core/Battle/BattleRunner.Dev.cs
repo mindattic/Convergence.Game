@@ -26,7 +26,7 @@ namespace Convergence.Core.Battle
                         foreach (var u in foes)
                         {
                             if (u.Hp <= 0) continue;
-                            Emit(new DamagedEvent { TargetId = u.Id, SourceId = -1, Amount = u.Hp, Hit = HitKind.Normal, HpAfter = 0, Note = "Dev" });
+                            Emit(new DamagedEvent { TargetId = u.Id, SourceId = -1, Amount = u.Hp, Hit = HitKind.Normal, HpAfter = 0, NoteId = "dev" });
                             Kill(u, null);
                         }
                         DeathBurstPending.Clear(); // a cheat's kills don't blast the party

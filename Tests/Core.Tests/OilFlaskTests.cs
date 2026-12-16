@@ -133,7 +133,7 @@ namespace Convergence.Tests
             }
             Assert.That(StateAt(s, 1, 3), Is.Null);
             Assert.That(StateAt(s, 2, 6), Is.Null);
-            Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.Text == "Missed!"), Is.False, "a board-only throw misses nobody");
+            Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.Id == "missed"), Is.False, "a board-only throw misses nobody");
             Assert.That(ev.OfType<RegionRuleEvent>().Any(), Is.False, "a hero-laid slick announces no rule");
             AssertInvariants(s);
         }

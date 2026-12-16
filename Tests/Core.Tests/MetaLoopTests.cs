@@ -369,7 +369,7 @@ namespace Convergence.Tests
             st.Traps.Add(new Trap { At = trapAt, TrapId = c.Traps.Values.First(x => x.Damage > 0).Id });
             ev.AddRange(BattleEngine.Apply(st, new MoveCommand { HeroId = guest.Id, Path = { trapAt } }));
             Assert.That(guest.Alive, Is.False);
-            var said = ev.OfType<AnnounceEvent>().Select(a => a.Text).ToList();
+            var said = ev.OfType<AnnounceEvent>().Select(a => a.Text ?? a.Id).ToList();
             Assert.That(said, Does.Contain($"{guest.Name} has fallen!"));
             Assert.That(said.Any(x => x.ToLowerInvariant().Contains("lost forever") || x.ToLowerInvariant().Contains("for good")), Is.False);
             // A Revival Charm brings the guest back like any hero.

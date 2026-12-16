@@ -603,7 +603,7 @@ namespace Convergence.Core.Battle
                     if (!u.IsProne) victims.Add(u); // GG-T2573: a prone hero is knocked aside (or stops the bull) untrampled
                     if (RushAside(u, dir) == null) // it can't be knocked aside: trampled, and the bull stops
                     {
-                        if (AnchorStance.BracedBy(S, u, caster) != null) Announce("Braced!", u.Id); // GG-T882: held by an Anchor Stance
+                        if (AnchorStance.BracedBy(S, u, caster) != null) Callout("braced", u.Id); // GG-T882: held by an Anchor Stance
                         break;
                     }
                 }
@@ -616,7 +616,7 @@ namespace Convergence.Core.Battle
             foreach (var v in victims) resolved.Targets.Add(v.Id);
             Emit(resolved);
             Emit(new RampagedEvent { UnitId = caster.Id, AbilityId = a.Id, From = from, Path = new List<Coord>(path), Trampled = victims.ConvertAll(v => v.Id) });
-            Announce("Rampage!", caster.Id);
+            Callout("rampage", caster.Id);
             if (wall.HasValue) BashWall(wall.Value, caster);
             if (victims.Count > 0) TrampleVictims(caster, a, victims);
             foreach (var tile in path)
@@ -631,7 +631,7 @@ namespace Convergence.Core.Battle
                     var hf = occ.Pos;
                     if (!Relocate(occ, aside.Value)) break;
                     Emit(new DisplacedEvent { UnitId = occ.Id, From = hf, To = aside.Value, ByUnitId = caster.Id });
-                    Announce("Knocked aside!", occ.Id);
+                    Callout("knocked-aside", occ.Id);
                     NoteShove(caster, occ);
                     ShovePickupsUnder(occ, hf);
                     if (BreaksOnMove(occ)) RemoveBuffsWhere(occ, b => b.Def.BreaksOnMove, "moved");
@@ -640,7 +640,7 @@ namespace Convergence.Core.Battle
                 }
                 if (!StepEnemy(caster, tile) || caster.Pos != tile) break;
             }
-            if (victims.Count == 0 && path.Count == 0 && !wall.HasValue) Announce("Dodged!", caster.Id);
+            if (victims.Count == 0 && path.Count == 0 && !wall.HasValue) Callout("dodged", caster.Id);
             return true;
         }
 

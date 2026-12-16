@@ -76,7 +76,7 @@ namespace Convergence.Tests
             Assert.That(ev.OfType<PincerFormedEvent>(), Is.Not.Empty);
             Assert.That(tank.Hp, Is.EqualTo(hp), "a side-to-side pincer glances off");
             Assert.That(tank.RuleBreakCount, Is.EqualTo(1));
-            Assert.That(ev.OfType<DamagedEvent>().Any(d => d.TargetId == tank.Id && d.Amount == 0 && d.Note == "Warded!"), Is.True);
+            Assert.That(ev.OfType<DamagedEvent>().Any(d => d.TargetId == tank.Id && d.Amount == 0 && d.NoteId == "warded"), Is.True);
         }
 
         [Test]
@@ -99,7 +99,7 @@ namespace Convergence.Tests
             int hp = tank.Hp;
             var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = Hero(s, "cleric").Id, Path = P((3, 4), (3, 3)) });
             Assert.That(tank.Hp, Is.EqualTo(hp));
-            Assert.That(ev.OfType<RuleBrokenEvent>().Any(r => r.Text.Contains("shatters")), Is.True);
+            Assert.That(ev.OfType<RuleBrokenEvent>().Any(r => r.Text?.Contains("shatters") == true), Is.True);
 
             var (s2, _) = Battle(Mini(), Breaker(RuleBreak.AxisWard, ("tank", 2, 3)), ("knight", 1, 3), ("cleric", 3, 5));
             var broken = Boss(s2);
@@ -141,7 +141,7 @@ namespace Convergence.Tests
             var cleric = Hero(s, "cleric");
             var first = UntilTurn(s, boss, 1);
             Assert.That(knight.Pos, Is.EqualTo(new Coord(2, 5)), "no stamp on the first turn");
-            Assert.That(first.OfType<AnnounceEvent>().Any(a => a.Text.Contains("stamps next turn")), Is.True);
+            Assert.That(first.OfType<AnnounceEvent>().Any(a => a.Text?.Contains("stamps next turn") == true), Is.True);
             var second = UntilTurn(s, boss, 2);
             Assert.That(second.OfType<RuleBrokenEvent>().Any(r => r.Rule == RuleBreak.GravityStamp), Is.True);
             Assert.That(knight.Pos, Is.EqualTo(new Coord(2, 3)), "pulled two tiles, stopping beside it");

@@ -10,7 +10,7 @@ namespace Convergence.Core.Battle
         /// <see cref="DebuffsRedirectedEvent"/> comes first, so the view can run the chi stream before the statuses move.</summary>
         private void ResolveRedirect(Unit caster, AbilityDef a, Unit ally)
         {
-            if (!RedirectFlow.Can(S, caster, ally)) { Announce("Missed!", caster.Id); return; }
+            if (!RedirectFlow.Can(S, caster, ally)) { Callout("missed", caster.Id); return; }
             var foe = RedirectFlow.Receiver(S, caster);
             var moved = ally.Buffs.FindAll(RedirectFlow.Movable);
             Emit(new AbilityResolvedEvent { CasterId = caster.Id, AbilityId = a.Id, Anchor = ally.Pos, Targets = { ally.Id, foe.Id } });

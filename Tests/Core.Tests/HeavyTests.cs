@@ -54,7 +54,7 @@ namespace Convergence.Tests
             Shape = TargetShape.SingleActor, Mode = TargetMode.PickActor, Filter = TargetFilter.EnemyOnly,
         };
 
-        private static bool TooHeavy(List<BattleEvent> ev) => ev.OfType<AnnounceEvent>().Any(a => a.Text == "Too heavy!");
+        private static bool TooHeavy(List<BattleEvent> ev) => ev.OfType<AnnounceEvent>().Any(a => a.Id == "too-heavy");
 
         [Test]
         public void The_listed_classes_are_Heavy_and_no_others_are()

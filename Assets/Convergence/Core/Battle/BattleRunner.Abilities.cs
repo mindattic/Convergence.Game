@@ -213,7 +213,7 @@ namespace Convergence.Core.Battle
             RegionAbility(caster, a, from); // the smoke, on the tile it is about to leave and its neighbours
             if (S.IsOver || !caster.Alive) return;
             if (RootsHold(caster, from)) return; // GG-T912: rooted, it can't blink away
-            if (SmokeVanish.Landings(S, caster, from).Count == 0) { Announce("Blocked", caster.Id); return; }
+            if (SmokeVanish.Landings(S, caster, from).Count == 0) { Callout("blocked", caster.Id); return; }
             caster.Vanished = true;
             caster.OnBoard = false;
             Emit(new VanishedEvent { UnitId = caster.Id, From = from, AbilityId = a.Id });
@@ -276,7 +276,7 @@ namespace Convergence.Core.Battle
                 // The whole footprint must land on open tiles — never onto a unit, a movable, a block or off the board.
                 var from = caster.Pos;
                 if (RootsHold(caster, anchor)) return; // GG-T912: rooted, it can't blink away
-                if (!FootprintOpen(caster, anchor) || !Relocate(caster, anchor)) { Announce("Blocked", caster.Id); return; }
+                if (!FootprintOpen(caster, anchor) || !Relocate(caster, anchor)) { Callout("blocked", caster.Id); return; }
                 Emit(new AbilityResolvedEvent { CasterId = caster.Id, AbilityId = a.Id, Anchor = anchor, Tiles = { anchor } });
                 Emit(new TeleportedEvent { UnitId = caster.Id, From = from, To = anchor });
                 ShovePickupsUnder(caster, from); // a non-hero lands and shoves the pickup aside (GG-T228)
@@ -289,7 +289,7 @@ namespace Convergence.Core.Battle
             if (a.Escape)
             {
                 Emit(new AbilityResolvedEvent { CasterId = caster.Id, AbilityId = a.Id, Anchor = caster.Pos });
-                Announce("Escaped!");
+                Callout("escaped");
                 S.Phase = BattlePhase.Escaped;
                 Emit(new BattleEndedEvent { Victory = false, Escaped = true });
                 return;
@@ -313,7 +313,7 @@ namespace Convergence.Core.Battle
                 resolved.Tiles.AddRange(TargetResolver.Tiles(anchor, a.Shape, a.Radius, caster.Pos));
             foreach (var t in targets) resolved.Targets.Add(t.Id);
             Emit(resolved);
-            if (targets.Count == 0) { if (a.RuleEffects.Count == 0) Announce("Missed!", caster.Id); return; } // a board-only ability (GG-T359) misses nobody
+            if (targets.Count == 0) { if (a.RuleEffects.Count == 0) Callout("missed", caster.Id); return; } // a board-only ability (GG-T359) misses nobody
 
             // A beneficial buff on a foe-targeting ability is the caster's own (War Stomp/Battle Cry taunt, Opening Jab
             // empowers the next strike), granted once per cast however many foes are caught (GG-T266).
@@ -335,15 +335,15 @@ namespace Convergence.Core.Battle
                 if (deals && a.DamageType == DamageType.Fire)
                 {
                     if (t.HasBuff("frozen")) ForceExpire(t, "frozen");
-                    if (t.HasBuff("wet")) { RemoveBuffsWhere(t, b => b.Def.Id == "wet", "steam"); Announce("Steam!", t.Id); }
+                    if (t.HasBuff("wet")) { RemoveBuffsWhere(t, b => b.Def.Id == "wet", "steam"); Callout("steam", t.Id); }
                 }
 
                 if (a.StealsMana)
                 {
                     var cs = caster.Effective;
                     float chance = MathUtil.Clamp01((cs.Luck + 0.5f * cs.Agility) / BattleConfig.StealDivisor);
-                    if (S.Rng.Chance(chance)) { GrantMana100s(1, t.Id, "steal"); Announce("Steal!", t.Id); }
-                    else Announce("Missed!", t.Id);
+                    if (S.Rng.Chance(chance)) { GrantMana100s(1, t.Id, "steal"); Callout("steal", t.Id); }
+                    else Callout("missed", t.Id);
                     // Mug = Steal + its BaseDamage physical hit, handled by the damage step below.
                 }
 
@@ -453,12 +453,12 @@ namespace Convergence.Core.Battle
         {
             var plan = Echo.For(S, caster, source);
             Emit(new AbilityResolvedEvent { CasterId = caster.Id, AbilityId = a.Id, Anchor = source?.Pos ?? caster.Pos, Targets = { source?.Id ?? caster.Id } });
-            if (plan == null) { Announce("Nothing to echo", caster.Id); return; }
+            if (plan == null) { Callout("nothing-to-echo", caster.Id); return; }
             var copy = plan.Value.Ability;
             int points = Echo.Price(caster, copy);
             if (points > 0)
             {
-                if (!Echo.CanPay(S, caster, copy)) { Announce("Not enough mana", caster.Id); return; }
+                if (!Echo.CanPay(S, caster, copy)) { Callout("not-enough-mana", caster.Id); return; }
                 int slot = Echo.PayingSlot(S, caster, copy);
                 S.SetPartyMana(S.PartyMana - points);
                 Emit(new SpellManaSpentEvent { UnitId = caster.Id, Slot = slot, AbilityId = copy.Id, Points = points });
@@ -476,7 +476,7 @@ namespace Convergence.Core.Battle
         {
             var mine = Countermarch.OnBar(S, foe);
             var theirs = mine == null ? null : Countermarch.Partner(S, foe);
-            if (theirs == null) { Announce(mine == null ? "Not on the line" : "Already last", foe.Id); return; }
+            if (theirs == null) { Callout(mine == null ? "not-on-the-line" : "already-last", foe.Id); return; }
             var other = S.UnitById(theirs.OwnerId);
             int myAt = BattleEngine.TicksUntilAct(S, mine), theirAt = BattleEngine.TicksUntilAct(S, theirs);
             float myFrom = BattleEngine.BarU(S, mine), theirFrom = BattleEngine.BarU(S, theirs);
@@ -484,7 +484,7 @@ namespace Convergence.Core.Battle
             Countermarch.SetTicksUntilAct(S, theirs, other, myAt);
             Emit(new PushedBackEvent { UnitId = foe.Id, FromU = myFrom, ToU = BattleEngine.BarU(S, mine), StunTicks = mine.StunTicks, Ticks = Math.Max(0, theirAt - myAt) });
             Emit(new HastenedEvent { EntryId = theirs.Id, UnitId = other.Id, FromU = theirFrom, ToU = BattleEngine.BarU(S, theirs) });
-            Announce("Countermarch!", foe.Id);
+            Callout("countermarch", foe.Id);
         }
 
         /// <summary>GG-T333 (§25.11.2.1): the Herald heals with her own essence. Once the heal has landed she pays
@@ -495,7 +495,7 @@ namespace Convergence.Core.Battle
             int cost = Formulas.LifeCostHp(a, caster);
             if (cost <= 0) return;
             caster.Hp -= cost;
-            Emit(new DamagedEvent { TargetId = caster.Id, SourceId = -1, Amount = cost, Hit = HitKind.Normal, Type = DamageType.Holy, HpAfter = caster.Hp, Note = "Life Price" });
+            Emit(new DamagedEvent { TargetId = caster.Id, SourceId = -1, Amount = cost, Hit = HitKind.Normal, Type = DamageType.Holy, HpAfter = caster.Hp, NoteId = "life-price" });
         }
 
         /// <summary>GG-T332 (§14.15): a foe's siphon that touched a hero draws up to <see cref="AbilityDef.DrainsMana100s"/>
@@ -505,7 +505,7 @@ namespace Convergence.Core.Battle
         {
             if (S.IsOver || caster.Team != Team.Enemy) return;
             int n = a.DrainsMana100s;
-            if (n <= 0 || !GainMana(-n * BattleConfig.ManaPointsPerCost, caster.Id, "siphon", e => e.Mana100s = n)) { Announce("No mana to take", caster.Id); return; }
+            if (n <= 0 || !GainMana(-n * BattleConfig.ManaPointsPerCost, caster.Id, "siphon", e => e.Mana100s = n)) { Callout("no-mana-to-take", caster.Id); return; }
             Announce($"Siphoned {n * BattleConfig.ManaPointsPerCost} mana!", caster.Id);
         }
 
@@ -518,7 +518,7 @@ namespace Convergence.Core.Battle
         private void Pull(Unit caster, Unit t, int tiles)
         {
             if (HeldFast(t, t.Pos, caster)) return; // GG-T912; GG-T882: a hook can't tear a braced ally loose
-            if (!Budges(t)) { Announce(t.IsHeavy ? "Too heavy!" : "Won't budge", t.Id); return; }
+            if (!Budges(t)) { Callout(t.IsHeavy ? "too-heavy" : "wont-budge", t.Id); return; }
             for (int i = 0; i < tiles && t.Alive && !S.IsOver; i++)
             {
                 if (caster.IsAdjacentTo(t)) return;
@@ -541,14 +541,14 @@ namespace Convergence.Core.Battle
         private bool SwapPlaces(Unit caster, Unit t)
         {
             if (HeldFast(t, t.Pos, caster) || RootsHold(caster, caster.Pos)) return false; // GG-T912: neither half of a swap is uprooted (GG-T882: nor a braced target)
-            if (!Budges(t) || !MovesItself(caster)) { Announce(t.IsHeavy ? "Too heavy!" : "Won't budge", t.Id); return false; }
+            if (!Budges(t) || !MovesItself(caster)) { Callout(t.IsHeavy ? "too-heavy" : "wont-budge", t.Id); return false; }
             Coord a = caster.Pos, b = t.Pos;
-            if (!S.WalkableFor(b, caster) || !S.WalkableFor(a, t)) { Announce("Won't budge", t.Id); return false; } // GG-T1250: a swap with a floater over a hole never drops the other on the pit
+            if (!S.WalkableFor(b, caster) || !S.WalkableFor(a, t)) { Callout("wont-budge", t.Id); return false; } // GG-T1250: a swap with a floater over a hole never drops the other on the pit
             caster.Pos = b;
             t.Pos = a;
             Emit(new DisplacedEvent { UnitId = caster.Id, From = a, To = b, ByUnitId = caster.Id });
             Emit(new DisplacedEvent { UnitId = t.Id, From = b, To = a, ByUnitId = caster.Id });
-            if (t.Team != caster.Team && !t.IsNeutral) Announce("Swap!", caster.Id); // GG-T865
+            if (t.Team != caster.Team && !t.IsNeutral) Callout("swap", caster.Id); // GG-T865
             if (t.Team != caster.Team) NoteShove(caster, t); // GG-T865: a region danger that kills it now is a HazardKill
             TriggerTrap(caster); // heroes spring traps; anyone runs the EnterTile hooks (GG-T368)
             if (t.Alive) TriggerTrap(t);
@@ -638,9 +638,9 @@ namespace Convergence.Core.Battle
             // The caster's own fallen (an enemy echoing a revive raises a foe, never a hero — Echo.For plans on caster.Team).
             // A wild tamed beast stays down (GG-T303); a corpse/remains marker is never "revived".
             var fallen = S.Units.Find(u => u.Team == user.Team && !u.Alive && u.Hp <= 0 && !u.IsWildTamed && !u.IsCorpse && !u.IsRemains && !u.IsEgg && !u.IsSnakeSegment && !u.IsMultiTile);
-            if (fallen == null) { Announce("Nobody to revive"); return; }
+            if (fallen == null) { Callout("nobody-to-revive"); return; }
             var spot = ReviveSpot(user);
-            if (spot == null || !Relocate(fallen, spot.Value)) { Announce("No room!"); return; }
+            if (spot == null || !Relocate(fallen, spot.Value)) { Callout("no-room"); return; }
             fallen.OnBoard = true;
             fallen.Hp = Math.Min(fallen.MaxHp, Math.Max(1, hp));
             if (fallen.IsIndependent || fallen.Team == Team.Enemy) EnsureTurnEntry(fallen); // a domesticated monster / a raised foe gets its turn icon back (GG-T303)
@@ -740,7 +740,7 @@ namespace Convergence.Core.Battle
             foreach (var v in victims) resolved.Targets.Add(v.Id);
             Emit(resolved);
             if (wall.HasValue) BashWall(wall.Value, caster);
-            if (victims.Count == 0) { if (!wall.HasValue) Announce("Dodged!", caster.Id); return; }
+            if (victims.Count == 0) { if (!wall.HasValue) Callout("dodged", caster.Id); return; }
             TrampleVictims(caster, a, victims);
         }
 
@@ -783,7 +783,7 @@ namespace Convergence.Core.Battle
         {
             var m = S.Region.At(at);
             if (m == null) return;
-            Announce("Blocked!", caster.Id);
+            Callout("blocked-wall", caster.Id);
             var hit = new RuleEffectDef { Kind = RuleEffectKind.ModifyTiles, Area = RuleArea.Tiles, State = m.State, Amount = 1 };
             hit.Tiles.Add(at);
             ModifyTiles(hit, new RuleCtx { Rule = m.Rule, State = m.State, Subject = caster, At = at, Owner = m.OwnerTeam, OwnerId = m.OwnerId, Mark = m });

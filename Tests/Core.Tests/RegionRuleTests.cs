@@ -232,7 +232,7 @@ namespace Convergence.Tests
             var knight = Hero(s, "knight");
             var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = knight.Id, Slot = 0, Target = new Coord(0, 0) });
             Assert.That(s.Region.At(new Coord(0, 0))?.State, Is.EqualTo("embers"), "rules work on a rule-less stage when a monster brings them");
-            Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.Text == "Missed!"), Is.False, "a board-only ability misses nobody");
+            Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.Id == "missed"), Is.False, "a board-only ability misses nobody");
             // The goblin falls to a pincer (knight left of it, cleric closes on the right).
             var gob = s.Units.Single(u => u.Def.Id == "goblin");
             gob.Hp = 1;

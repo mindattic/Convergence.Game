@@ -29081,6 +29081,552 @@
         "context": "Power Amplifier card summary"
       }
     },
+    "ui:announce/already-last": {
+      "key": "ui:announce/already-last",
+      "id": "description-ui-announce-already-last",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ef9a1139ee37158054fef35cd0c8d118850d61b695f790cbf3165dded168f8c0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Already last",
+        "context": "Battle callout over a unit (Abilities)"
+      }
+    },
+    "ui:announce/amplified": {
+      "key": "ui:announce/amplified",
+      "id": "description-ui-announce-amplified",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9822f48c7aad096e178cea2f88bc1dcb7d0848c60493c2331e4eaa0f51f8ebed",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Amplified!",
+        "context": "Battle callout over a unit (Combat)"
+      }
+    },
+    "ui:announce/blocked": {
+      "key": "ui:announce/blocked",
+      "id": "description-ui-announce-blocked",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:86d0d5fc0cd7cdd36d48dcd3cba89c536a391cce1ff299bee7049c59fdc78d79",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Blocked",
+        "context": "Battle callout over a unit (Abilities, Afterimage, Vault)"
+      }
+    },
+    "ui:announce/blocked-wall": {
+      "key": "ui:announce/blocked-wall",
+      "id": "description-ui-announce-blocked-wall",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:20c336f42052cace6bbcebd9a4fe2521c0fd6f9449ee2e49892df94c7ad14705",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Blocked!",
+        "context": "Battle callout over a unit (Abilities)"
+      }
+    },
+    "ui:announce/braced": {
+      "key": "ui:announce/braced",
+      "id": "description-ui-announce-braced",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1749afc547d2215114490208b536328a62f637fd40ae419f2b4842f0ea6d6d67",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Braced!",
+        "context": "Battle callout over a unit (Combat, Enemy)"
+      }
+    },
+    "ui:announce/choir-answers": {
+      "key": "ui:announce/choir-answers",
+      "id": "description-ui-announce-choir-answers",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:342823928611fe66dbd6cf4ee87e903e004d38253b9dc565855aab37daedc65d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The circle closes: something answers the hymn!",
+        "context": "Battle callout over a unit (Choir)"
+      }
+    },
+    "ui:announce/choir-swells": {
+      "key": "ui:announce/choir-swells",
+      "id": "description-ui-announce-choir-swells",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f937aade9502f6945d7ee241111b5ade45a4a13f4f09d25694e76397f0157f0a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The circle closes: the Choir swells!",
+        "context": "Battle callout over a unit (Choir)"
+      }
+    },
+    "ui:announce/cleared-away": {
+      "key": "ui:announce/cleared-away",
+      "id": "description-ui-announce-cleared-away",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a2c64faed371985002b5f1b98c28dcaed1c23aaad48215692f65756c21dbb595",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Cleared away",
+        "context": "Battle callout over a unit (Runner)"
+      }
+    },
+    "ui:announce/clutch": {
+      "key": "ui:announce/clutch",
+      "id": "description-ui-announce-clutch",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5c37242b96258c7522030c414f0ea1832e3f15d746ca4e5d0297e011bab7520e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Clutch!",
+        "context": "Battle callout over a unit (Combat)"
+      }
+    },
+    "ui:announce/countermarch": {
+      "key": "ui:announce/countermarch",
+      "id": "description-ui-announce-countermarch",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:30a3eaaa7a315d8f9a1b7f947d48bbe3eb2606550d269a861eaa4f9573aa42bf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Countermarch!",
+        "context": "Battle callout over a unit (Abilities)"
+      }
+    },
+    "ui:announce/crash": {
+      "key": "ui:announce/crash",
+      "id": "description-ui-announce-crash",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:61e625af9e32f30d2c397ad0e9021ae60d47f72ac787f886f78782d7471128a7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Crash!",
+        "context": "Battle callout over a unit (Combat)"
+      }
+    },
+    "ui:announce/dodged": {
+      "key": "ui:announce/dodged",
+      "id": "description-ui-announce-dodged",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b55a6219a7565d35fb62c3c20102cc3fdb24f9dd4995f4dfd591cb688a6c2da7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Dodged!",
+        "context": "Battle callout over a unit (Abilities, Enemy)"
+      }
+    },
+    "ui:announce/escaped": {
+      "key": "ui:announce/escaped",
+      "id": "description-ui-announce-escaped",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:006969ece6b9d493273c359ec87bdf5c4c82d1925a69cb1f45bae887de19d77b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Escaped!",
+        "context": "Battle callout over a unit (Abilities)"
+      }
+    },
+    "ui:announce/floating": {
+      "key": "ui:announce/floating",
+      "id": "description-ui-announce-floating",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a1a784df85280c99fb4f96c5e9fd6f07b1f0832982ea7dca2600561cee2ec384",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Floating!",
+        "context": "Battle callout over a unit (Runner)"
+      }
+    },
+    "ui:announce/guarded": {
+      "key": "ui:announce/guarded",
+      "id": "description-ui-announce-guarded",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9df323f388117b777bc564169d36a1d03027afb64872c01b83ef8b4892b9240e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Guarded!",
+        "context": "Battle callout over a unit (Runner)"
+      }
+    },
+    "ui:announce/immune": {
+      "key": "ui:announce/immune",
+      "id": "description-ui-announce-immune",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:53991fac215f99bf69f42551ecfdb45355aae9c349bd363d282a2a92310a55ea",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Immune!",
+        "context": "Battle callout over a unit (Combat, Runner)"
+      }
+    },
+    "ui:announce/interrupted": {
+      "key": "ui:announce/interrupted",
+      "id": "description-ui-announce-interrupted",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ad9769dacfe4f289cd93f368982983082b310e7b816d91fbf7e4c098b81756cf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Interrupted!",
+        "context": "Battle callout over a unit (Combat, Emp)"
+      }
+    },
+    "ui:announce/into-the-pit": {
+      "key": "ui:announce/into-the-pit",
+      "id": "description-ui-announce-into-the-pit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:93e5257794b19dca9ec93a65b04360dc73f64077fdc87473f2d00e85a0ed603d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Into the pit!",
+        "context": "Battle callout over a unit (Combat)"
+      }
+    },
+    "ui:announce/jammed": {
+      "key": "ui:announce/jammed",
+      "id": "description-ui-announce-jammed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d7f6270d00e2e073c888e4e09ba2b1832b7593bcb0d2f5add9178f7bf4073a3c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Jammed!",
+        "context": "Battle callout over a unit (Emp)"
+      }
+    },
+    "ui:announce/knocked-aside": {
+      "key": "ui:announce/knocked-aside",
+      "id": "description-ui-announce-knocked-aside",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:033a4f439709a6270d71ea9d4c69eb2642b3f28774762d866e55a5277a6f17b4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Knocked aside!",
+        "context": "Battle callout over a unit (Enemy)"
+      }
+    },
+    "ui:announce/laid-to-rest": {
+      "key": "ui:announce/laid-to-rest",
+      "id": "description-ui-announce-laid-to-rest",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5f1cbc6150e2f9a3eeec6916513bbee71f6e4f6cb444a1e1642510557840de40",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Laid to rest",
+        "context": "Battle callout over a unit (Runner)"
+      }
+    },
+    "ui:announce/missed": {
+      "key": "ui:announce/missed",
+      "id": "description-ui-announce-missed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0ac25ce138227371f89b09b5f47dee1c40a9d17bebd860e80a0ef6220a72f011",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Missed!",
+        "context": "Battle callout over a unit (Abilities, Redirect, Swipe)"
+      }
+    },
+    "ui:announce/no-link": {
+      "key": "ui:announce/no-link",
+      "id": "description-ui-announce-no-link",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fef97a8e7e456f6431641c354f1dfb2719d85d407afc0eb65692a835e8f02868",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No link!",
+        "context": "Battle callout over a unit (Link)"
+      }
+    },
+    "ui:announce/no-mana-to-take": {
+      "key": "ui:announce/no-mana-to-take",
+      "id": "description-ui-announce-no-mana-to-take",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:31040b7b3aebb25b662d480a18a7cfa2befa8f0699bdaaf4edc19d3a513c6338",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No mana to take",
+        "context": "Battle callout over a unit (Abilities)"
+      }
+    },
+    "ui:announce/no-room": {
+      "key": "ui:announce/no-room",
+      "id": "description-ui-announce-no-room",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bcf197551304e9cdcecb9925f31049ebc33e84859b931c470d788067126810a9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No room!",
+        "context": "Battle callout over a unit (Abilities)"
+      }
+    },
+    "ui:announce/nobody-to-revive": {
+      "key": "ui:announce/nobody-to-revive",
+      "id": "description-ui-announce-nobody-to-revive",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3ed2738dd571958d598a6866b3f4802659233c9bdc9c881501cc34613afb0c48",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nobody to revive",
+        "context": "Battle callout over a unit (Abilities)"
+      }
+    },
+    "ui:announce/not-enough-mana": {
+      "key": "ui:announce/not-enough-mana",
+      "id": "description-ui-announce-not-enough-mana",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cdffcff95c9a51e9215fa52bef9e3ec78d264c20ec1482f9492ffe19301e42fe",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Not enough mana",
+        "context": "Battle callout over a unit (Abilities)"
+      }
+    },
+    "ui:announce/not-on-the-line": {
+      "key": "ui:announce/not-on-the-line",
+      "id": "description-ui-announce-not-on-the-line",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:405f0a7c51bf33b334540d142faaa7a4493db2d1d7b908d0c4822501b6717e65",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Not on the line",
+        "context": "Battle callout over a unit (Abilities)"
+      }
+    },
+    "ui:announce/nothing-metal": {
+      "key": "ui:announce/nothing-metal",
+      "id": "description-ui-announce-nothing-metal",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8d1578a0b9605a6e5848db944c29a9f060122b47bec2fb035110baf3fc48b0ad",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nothing metal",
+        "context": "Battle callout over a unit (Magnetize)"
+      }
+    },
+    "ui:announce/nothing-to-echo": {
+      "key": "ui:announce/nothing-to-echo",
+      "id": "description-ui-announce-nothing-to-echo",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bd39664430b5542b006de7f5918135fac0a705b74bf3f3fc2de3f0eaf5434bd4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nothing to echo",
+        "context": "Battle callout over a unit (Abilities)"
+      }
+    },
+    "ui:announce/power-amplifier": {
+      "key": "ui:announce/power-amplifier",
+      "id": "description-ui-announce-power-amplifier",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:89695850edd5c10d6bada98b0e4499f3e1d3739f528823ae0b19e2cf8fecf6cf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Power Amplifier!",
+        "context": "Battle callout over a unit (Runner)"
+      }
+    },
+    "ui:announce/rampage": {
+      "key": "ui:announce/rampage",
+      "id": "description-ui-announce-rampage",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7a77d96a5db578063eaf41ebd7c781066c98ba6b90a13fab1a09b404873055b4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Rampage!",
+        "context": "Battle callout over a unit (Enemy)"
+      }
+    },
+    "ui:announce/slam": {
+      "key": "ui:announce/slam",
+      "id": "description-ui-announce-slam",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b533c7846a4ab3b18a698d7940c138abaf08e00e4762c8d393943757de9c0a38",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Slam!",
+        "context": "Battle callout over a unit (Combat)"
+      }
+    },
+    "ui:announce/steal": {
+      "key": "ui:announce/steal",
+      "id": "description-ui-announce-steal",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d0d8472f95a5a7723521130912d58954b59d78892f8cd7520cf3726d1831a394",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Steal!",
+        "context": "Battle callout over a unit (Abilities)"
+      }
+    },
+    "ui:announce/steam": {
+      "key": "ui:announce/steam",
+      "id": "description-ui-announce-steam",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:82495a21cd2cb777babc409683f755abc4d639ce961c012036497043bd85f7ae",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Steam!",
+        "context": "Battle callout over a unit (Abilities)"
+      }
+    },
+    "ui:announce/swap": {
+      "key": "ui:announce/swap",
+      "id": "description-ui-announce-swap",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9b79724f9317dc53e440d09ba891a74343b4906d57560e79ffbfe4e07d40657c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Swap!",
+        "context": "Battle callout over a unit (Abilities)"
+      }
+    },
+    "ui:announce/too-heavy": {
+      "key": "ui:announce/too-heavy",
+      "id": "description-ui-announce-too-heavy",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6dad6081935b7da557cd367fd6930c2cdd354b31014afd130782ccf285be061c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Too heavy!",
+        "context": "Battle callout over a unit (Abilities, Combat, Magnetize)"
+      }
+    },
+    "ui:announce/warded": {
+      "key": "ui:announce/warded",
+      "id": "description-ui-announce-warded",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1289c327cfe8203e8aa6ca77d9aa97ecf784731d74566e87886b2c1960bda4fd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Warded!",
+        "context": "Battle callout over a unit (Runner)"
+      }
+    },
+    "ui:announce/wont-budge": {
+      "key": "ui:announce/wont-budge",
+      "id": "description-ui-announce-wont-budge",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5081f5241ca2a4968932e6c95a34951c28e21d8d448c9843e7d9f9e861377300",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Won't budge",
+        "context": "Battle callout over a unit (Abilities)"
+      }
+    },
     "ui:battle/abilities": {
       "key": "ui:battle/abilities",
       "id": "description-ui-battle-abilities",
@@ -39565,6 +40111,62 @@
       "payload": {
         "short": "Skip to Camp",
         "context": "new game answer"
+      }
+    },
+    "ui:note/armored": {
+      "key": "ui:note/armored",
+      "id": "description-ui-note-armored",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:eaed9b9ff5d1aa0d830913a45c664cc6acab914d5ac2019a3245770b0412b13a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Armored!",
+        "context": "Damage note on a blow, battle feed"
+      }
+    },
+    "ui:note/dev": {
+      "key": "ui:note/dev",
+      "id": "description-ui-note-dev",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bb2003384591bd68515283e2747dcc6fe1f10d69f2f49d758099726599ea8a7c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Dev",
+        "context": "Damage note on a blow, battle feed"
+      }
+    },
+    "ui:note/life-price": {
+      "key": "ui:note/life-price",
+      "id": "description-ui-note-life-price",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bc846716bf3e9eec657ec9bf982f7315c44d6a6cd2b90728a87b6c30100004cd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Life Price",
+        "context": "Damage note on a blow, battle feed"
+      }
+    },
+    "ui:note/warded": {
+      "key": "ui:note/warded",
+      "id": "description-ui-note-warded",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cd4f2198c90145cc79459a257a1f1cc55c7e37fd5424670a789ea7b3fd630cdc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Warded!",
+        "context": "Damage note on a blow, battle feed"
       }
     },
     "ui:orders/aim-foe": {

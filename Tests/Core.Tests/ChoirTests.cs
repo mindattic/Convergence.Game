@@ -257,7 +257,7 @@ namespace Convergence.Tests
         {
             var s = RuneBattle(4, new[] { ("singer", 0, 0), ("singer", 2, 0), ("singer", 4, 0) }, ("knight", 0, 7), ("cleric", 5, 7));
             var ev = GuardUntil(s, () => false, 16);
-            Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.Text.Contains("paints a rune")), Is.True, "they paint");
+            Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.Text?.Contains("paints a rune") == true), Is.True, "they paint");
             Assert.That(ev.OfType<RuneCircleEvent>().Any(), Is.True, "and close the circle");
             AssertInvariants(s);
         }

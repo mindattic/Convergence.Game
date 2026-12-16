@@ -96,10 +96,10 @@ namespace Convergence.Core.Battle
             cast.AccumulatedDelayTicks += delay;
             cast.RemainingTicks += delay;
             Emit(new CastStaggeredEvent { EntryId = cast.Id, CasterId = t.Id, DelayTicks = delay });
-            if (cast.AccumulatedDelayTicks < cast.TotalCastTicks) { Announce("Jammed!", t.Id); return; }
+            if (cast.AccumulatedDelayTicks < cast.TotalCastTicks) { Callout("jammed", t.Id); return; }
             S.Timeline.Remove(cast);
             Emit(new CastCancelledEvent { EntryId = cast.Id, CasterId = t.Id, AbilityId = cast.AbilityId, Reason = "interrupted" });
-            Announce("Interrupted!", t.Id);
+            Callout("interrupted", t.Id);
             if (cast.CasterTeam != Team.Enemy) return;
             EarnMana(BattleConfig.InterruptCharge, t.Id, "interrupt");
             float window = BattleConfig.ClutchLastTickSeconds;

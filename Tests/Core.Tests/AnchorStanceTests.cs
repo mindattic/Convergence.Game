@@ -88,7 +88,7 @@ namespace Convergence.Tests
             Assert.That(tank.Pos, Is.EqualTo(new Coord(2, 0)), "braced: the hook can't tear it loose");
             Assert.That(ev.OfType<DisplacedEvent>().Any(d => d.UnitId == tank.Id), Is.False);
             Assert.That(ev.OfType<StepBlockedEvent>().Any(b => b.Reason == "braced"), Is.True);
-            Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.Text == "Braced!" && a.UnitId == tank.Id), Is.True);
+            Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.Id == "braced" && a.UnitId == tank.Id), Is.True);
         }
 
         [Test]

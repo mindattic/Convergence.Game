@@ -184,7 +184,7 @@ namespace Convergence.Core.Battle
             if (RootsHold(u, at, by)) return true;
             if (AnchorStance.BracedBy(S, u, by) == null) return false;
             Emit(new StepBlockedEvent { UnitId = (by ?? u).Id, At = at, Reason = "braced" });
-            Announce("Braced!", u.Id);
+            Callout("braced", u.Id);
             return true;
         }
 
@@ -233,7 +233,7 @@ namespace Convergence.Core.Battle
                 var at = S.Amplifier.Value;
                 if (after == 0) S.Amplifier = null; else S.AmplifierCharge = after;
                 Emit(new AmplifierUsedEvent { At = at, HeroId = amplified.Id, ChargeBefore = before, ChargeAfter = after });
-                Announce("Amplified!", amplified.Id);
+                Callout("amplified", amplified.Id);
                 amplifierMult = BattleConfig.AmplifierDamageMultiplier;
             }
             try { ResolvePincerChain(pincers, team, dropped, mustInclude, heroMove, clutchAt); }
@@ -569,22 +569,22 @@ namespace Convergence.Core.Battle
         {
             if (!t.Alive || t.IsMultiTile || t.IsSnakeMember || t.IsRemains) return;
             if (HeldFast(t, t.Pos, caster)) return; // GG-T912; GG-T882: braced beside an Anchor Stance
-            if (t.IsHeavy) { Announce("Too heavy!", t.Id); return; } // GG-T891
+            if (t.IsHeavy) { Callout("too-heavy", t.Id); return; } // GG-T891
             if (!(caster.Pos.StepToward(t.Pos) is Coord dir)) return;
             for (int i = 0; i < tiles && t.Alive && !S.IsOver; i++)
             {
                 var next = t.Pos + dir;
-                if (TryShoveIntoPit(t, next, caster)) { Announce("Into the pit!", t.Id); return; } // GG-T368: shoved into an open hole
+                if (TryShoveIntoPit(t, next, caster)) { Callout("into-the-pit", t.Id); return; } // GG-T368: shoved into an open hole
                 if (!S.WalkableFor(next, t)) // GG-T859: a floater is carried over a hole, not slammed into it
                 {
-                    Announce("Slam!", t.Id);
+                    Callout("slam", t.Id);
                     Damage(t, BattleConfig.KnockbackSlamDamage + baseDamage, caster, HitKind.Normal, DamageType.Physical, "Slam!");
                     return;
                 }
                 var other = S.UnitAt(next);
                 if (other != null)
                 {
-                    Announce("Crash!", t.Id);
+                    Callout("crash", t.Id);
                     int crash = BattleConfig.KnockbackCrashDamage + baseDamage / 2;
                     Damage(t, crash, caster, HitKind.Normal, DamageType.Physical, "Crash!");
                     if (other.Alive && other.Team != caster.Team && !other.IsNeutral) Damage(other, crash, caster, HitKind.Normal, DamageType.Physical, "Crash!");
@@ -717,7 +717,7 @@ namespace Convergence.Core.Battle
         private void Pushback(Unit target, float seconds)
         {
             if (!(seconds > 0f) || !target.Alive) return;
-            if (target.IsRaging) { Announce("Immune!", target.Id); return; } // GG-T897: a raging bull won't be set back
+            if (target.IsRaging) { Callout("immune", target.Id); return; } // GG-T897: a raging bull won't be set back
             if (!pushedThisAction.Add(target.Id)) return;
             int ticks = Formulas.SecondsToTicks(Math.Min(seconds, BattleConfig.PushbackMaxSeconds));
             var entry = S.TurnEntryOf(target.Id);
@@ -756,7 +756,7 @@ namespace Convergence.Core.Battle
             if (unit == null || !unit.IsHero || clutchThisAction || !BattleConfig.ClutchEnabled(kind)) return false;
             clutchThisAction = true;
             Emit(new ClutchEvent { EntryId = entryId, CasterId = unit.Id, Kind = kind });
-            Announce("Clutch!", unit.Id);
+            Callout("clutch", unit.Id);
             if (BattleConfig.ClutchCharge > 0) EarnMana(BattleConfig.ClutchCharge, unit.Id, "clutch");
             return true;
         }
@@ -844,7 +844,7 @@ namespace Convergence.Core.Battle
             {
                 S.Timeline.Remove(cast);
                 Emit(new CastCancelledEvent { EntryId = cast.Id, CasterId = caster.Id, AbilityId = cast.AbilityId, Reason = "interrupted" });
-                Announce("Interrupted!", caster.Id);
+                Callout("interrupted", caster.Id);
                 if (cast.CasterTeam == Team.Enemy)
                 {
                     EarnMana(BattleConfig.InterruptCharge, caster.Id, "interrupt");

@@ -44,7 +44,7 @@ namespace Convergence.Tests
             var m = Hero(s, "mage");
             m.Bar[0] = new AbilitySlot { AbilityId = "sleep" };
             var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = m.Id, Slot = 0, Target = new Coord(2, 2) });
-            Assert.That(ev.Any(e => e is AnnounceEvent a && a.Text == "Immune!"), Is.True);
+            Assert.That(ev.Any(e => e is AnnounceEvent a && a.Id == "immune"), Is.True);
             Assert.That(Enemy(s, "tank").HasBuff("sleep"), Is.False);
             foreach (var c in Real.Classes.Values.Where(c => c.HasTag("Mechanical"))) Assert.That(c.ImmuneBuffs, Does.Contain("poisoned"));
         }

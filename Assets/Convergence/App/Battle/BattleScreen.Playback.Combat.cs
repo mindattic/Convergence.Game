@@ -213,7 +213,9 @@ namespace Convergence.App
             // GG-T3134: a unit-dealt hit draws its weapon's (or natural attack's) hit-fx profile from the attacker, and its
             // physical sound comes from the same resolve; a magic weapon's elemental strike draws its Burst in the hit's
             // element. Spells, other elemental hits and damage-over-time ticks keep their element's burst.
-            var hit = d.SourceId >= 0 ? ResolveHit(src, d.Note) : default;
+            string note = d.NoteId != null ? UiText.Get("note/" + d.NoteId) : d.Note; // GG-T3193
+            bool armored = d.NoteId == "armored";
+            var hit = d.SourceId >= 0 ? ResolveHit(src, note) : default;
             bool blow = hit.Fx != null && d.Amount > 0 && (d.Type == DamageType.Physical || hitAbility == null && hit.Fx.Motion == HitFxMotion.Burst);
             var beat = default(HitFxBeat);
             if (blow)
@@ -228,7 +230,7 @@ namespace Convergence.App
             if (cue == "battle.hit") cue = hit.Cue ?? cue;
             var burn = d.Amount > 0 ? FireTileBurn(d, v.Tile) : null; // GG-T933: scorched by a firewall
             if (burn != null) FireCrackle(0.9f); else App.Audio.Sfx(cue);
-            Feed(UiText.Get(src != null ? "combat/feed-hit-from" : "combat/feed-hit", ("mark", d.SourceId < 0 ? "☠" : "†"), ("source", src?.Name), ("target", t.Name), ("amount", d.Amount), ("crit", crit ? " " + UiText.Get("combat/crit") : ""), ("note", d.Note != null ? " " + UiText.Get("combat/note", ("note", d.Note)) : "")), t.IsHero ? Palette.Vfx.HeroHurtFeed : Palette.White.WithA(0.9f));
+            Feed(UiText.Get(src != null ? "combat/feed-hit-from" : "combat/feed-hit", ("mark", d.SourceId < 0 ? "☠" : "†"), ("source", src?.Name), ("target", t.Name), ("amount", d.Amount), ("crit", crit ? " " + UiText.Get("combat/crit") : ""), ("note", note != null ? " " + UiText.Get("combat/note", ("note", note)) : "")), t.IsHero ? Palette.Vfx.HeroHurtFeed : Palette.White.WithA(0.9f));
             // Anticipation (POL-E6): the target braces for a beat before the hit lands.
             if (!ReduceMotion) yield return Tween.Run(Timing.Instant, k => v.Root.style.scale = new Scale(Vector2.one * (1f - 0.06f * Ease.Out(k))));
             if (d.Amount > 0 && !ReduceMotion && !blow)
@@ -236,19 +238,19 @@ namespace Convergence.App
                 if (d.SourceId < 0) Emit(style, at, 0.5f, quiet: true); // a damage-over-time tick: a small puff of its element
                 else App.StartCoroutine(ElementBurst(at, style, tier));
             }
-            string text = d.Note == "Armored!" ? UiText.Get("combat/armored") : (crit ? $"{d.Amount}!" : d.Amount.ToString());
+            string text = armored ? UiText.Get("combat/armored") : (crit ? $"{d.Amount}!" : d.Amount.ToString());
             // GG-T495: an elemental hit names its element under Colorblind palette, since its burst says it only in colour.
-            if (Colorblind && d.Note != "Armored!" && d.Type != DamageType.Physical) text += " " + d.Type;
-            var color = d.Note == "Armored!" ? Palette.Vfx.Armored : crit ? Palette.Vfx.Crit : t.IsHero ? Palette.Vfx.HeroHurt : Palette.White;
-            if (tallying && d.SourceId >= 0 && d.Note != "Armored!") AddToTally(t, at, d.Amount, crit, d.Note, d.Effectiveness, d.Overkill);
+            if (Colorblind && !armored && d.Type != DamageType.Physical) text += " " + d.Type;
+            var color = armored ? Palette.Vfx.Armored : crit ? Palette.Vfx.Crit : t.IsHero ? Palette.Vfx.HeroHurt : Palette.White;
+            if (tallying && d.SourceId >= 0 && !armored) AddToTally(t, at, d.Amount, crit, note, d.Effectiveness, d.Overkill);
             else
             {
                 // GG-T826: the hit's kind (armored, damage-over-time tick, killing blow, crit, plain hit) picks its
                 // style; its share of the target's max HP grows it. A plain hit on a hero keeps its red tint.
-                var kind = d.Note == "Armored!" ? CombatTextKind.Immune : d.SourceId < 0 ? CombatTextKind.StatusTick
+                var kind = armored ? CombatTextKind.Immune : d.SourceId < 0 ? CombatTextKind.StatusTick
                     : d.HpAfter <= 0 ? CombatTextKind.Overkill : crit ? CombatTextKind.Crit : CombatTextKind.Damage;
                 // GG-T830: a damage-over-time tick names its status: small, its pip glyph and its colour.
-                var dot = kind == CombatTextKind.StatusTick && d.Note != null ? t.Buffs.Find(b => b.Def.Name == d.Note)?.Def : null;
+                var dot = kind == CombatTextKind.StatusTick && note != null ? t.Buffs.Find(b => b.Def.Name == note)?.Def : null;
                 // GG-T933: a firewall's burn ticks with the mark's own glyph and colour.
                 if (burn != null && kind == CombatTextKind.StatusTick)
                     Text.Tick(at, string.IsNullOrEmpty(burn.Glyph) ? "♨" : burn.Glyph, text, Palette.Hex(burn.Color, Palette.Bad), t.MaxHp > 0 ? d.Amount * 2f / t.MaxHp : 0f);
@@ -515,9 +517,6 @@ namespace Convergence.App
         /// (0..1) only says how big the moment is; <paramref name="tint"/> recolours it for a mechanic with its own colour
         /// (tame, wanderer, rule breaker, bounty). Every BattleScreen unit float comes through here: no call passes a size
         /// (GG-T829, POL-A1 in tools/polish_lint.py).</summary>
-        /// <summary>GG-T892: the callout Core announces when a Heavy unit won't be shoved, pulled or swapped (GG-T891).</summary>
-        private const string TooHeavyText = "Too heavy!";
-
         /// <summary>GG-T892: the "Too heavy!" callout's iron grey.</summary>
         private static readonly Color HeavyTint = Palette.Vfx.Steel;
 

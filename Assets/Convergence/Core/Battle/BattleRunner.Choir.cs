@@ -75,7 +75,7 @@ namespace Convergence.Core.Battle
             var ev = new RuneCircleEvent { UnitId = u.Id, State = def.Id, RuleId = m.Rule, Summoned = summon, Runes = new List<Coord>(runes) };
             foreach (var sgr in singers) ev.Singers.Add(sgr.Id);
             Emit(ev);
-            Announce(summon ? "The circle closes: something answers the hymn!" : "The circle closes: the Choir swells!", u.Id);
+            Callout(summon ? "choir-answers" : "choir-swells", u.Id);
             RunRuleEffects(summon ? circle.OnSummon : circle.OnEmpower, new RuleCtx
             {
                 Rule = m.Rule, State = def.Id, Subject = u, At = u.Pos, Owner = u.Team, OwnerId = u.Id,

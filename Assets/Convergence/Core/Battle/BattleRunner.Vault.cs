@@ -13,7 +13,7 @@ namespace Convergence.Core.Battle
             var from = caster.Pos;
             if (RootsHold(caster, from)) return; // GG-T912: a rooted Lancer can't vault
             var over = PoleVault.Over(S, caster, anchor);
-            if (over == null || !Relocate(caster, anchor)) { Announce("Blocked", caster.Id); return; }
+            if (over == null || !Relocate(caster, anchor)) { Callout("blocked", caster.Id); return; }
             var mid = new Coord((from.X + anchor.X) / 2, (from.Y + anchor.Y) / 2);
             Emit(new AbilityResolvedEvent { CasterId = caster.Id, AbilityId = a.Id, Anchor = anchor, Tiles = { anchor } });
             Emit(new VaultedEvent { UnitId = caster.Id, OverId = over.Id, From = from, Over = mid, To = anchor });

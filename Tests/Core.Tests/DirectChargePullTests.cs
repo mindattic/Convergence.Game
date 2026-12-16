@@ -71,7 +71,7 @@ namespace Convergence.Tests
             Assume.That(k2.IsHeavy, Is.True);
             var ev2 = Hook(s2, k2);
             Assert.That(ev2.OfType<DisplacedEvent>().Any(d => d.UnitId == k2.Id), Is.False);
-            Assert.That(ev2.OfType<AnnounceEvent>().Any(a => a.Text == "Too heavy!"), Is.True);
+            Assert.That(ev2.OfType<AnnounceEvent>().Any(a => a.Id == "too-heavy"), Is.True);
         }
 
         [Test]
@@ -83,7 +83,7 @@ namespace Convergence.Tests
             cleric.Buffs.Add(new BuffInstance { Def = s.Content.Buffs["anchored"], Remaining = 1, SourceId = cleric.Id });
             var ev = Hook(s, knight);
             Assert.That(ev.OfType<DisplacedEvent>().Any(d => d.UnitId == knight.Id), Is.False);
-            Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.Text == "Braced!" && a.UnitId == knight.Id), Is.True);
+            Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.Id == "braced" && a.UnitId == knight.Id), Is.True);
         }
     }
 }

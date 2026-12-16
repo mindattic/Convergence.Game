@@ -139,7 +139,7 @@ namespace Convergence.Tests
             }
             Assert.That(s.Region.At(new Coord(2, 3)), Is.Null);
             Assert.That(s.Region.At(new Coord(2, 5)), Is.Null);
-            Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.Text == "Missed!"), Is.False, "a board-only spell misses nobody");
+            Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.Id == "missed"), Is.False, "a board-only spell misses nobody");
             Assert.That(ev.OfType<RegionRuleEvent>().Any(), Is.False, "a hero-laid wall announces no rule");
 
             s = Setup(Stage(("tank", 5, 0)), (5, 4), (5, 7));

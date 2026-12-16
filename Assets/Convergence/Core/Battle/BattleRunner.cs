@@ -46,6 +46,7 @@ namespace Convergence.Core.Battle
         }
 
         private void Announce(string text, int unitId = -1) => Emit(new AnnounceEvent { Text = text, UnitId = unitId });
+        private void Callout(string id, int unitId = -1) => Emit(new AnnounceEvent { Id = id, UnitId = unitId });
 
         // ─────────────────────────────────────────────────────────────────────────────
         // Command dispatch
@@ -469,7 +470,7 @@ namespace Convergence.Core.Battle
             S.Amplifier = at;
             S.AmplifierCharge = charge;
             Emit(new AmplifierSpawnedEvent { At = at, Charge = charge });
-            Announce("Power Amplifier!");
+            Callout("power-amplifier");
         }
 
         /// <summary>Corpses rot away a few actions after they fall (§14.7).</summary>
@@ -686,7 +687,7 @@ namespace Convergence.Core.Battle
             if (hit != HitKind.Miss && amount > 0 && Guardian(target, source) is Unit guardian)
             {
                 RemoveBuffsWhere(target, b => b.Def.Intercepts, "intercepted");
-                Announce("Guarded!", guardian.Id);
+                Callout("guarded", guardian.Id);
                 CreditPair(guardian, target);
                 guardTook = guardian;
                 guardTookHpBefore = guardian.Hp;
@@ -697,7 +698,8 @@ namespace Convergence.Core.Battle
             // Power Amplifier (§1.2.6, GG-T2424): an amplified sequence's hero blows on foes all land harder.
             if (amplifierMult != 1f && hit != HitKind.Miss && amount > 0 && source != null && source.Team == Team.Hero && target.Team != Team.Hero)
                 amount = Math.Max(1, (int)Math.Round(amount * amplifierMult));
-            if (hit != HitKind.Miss && amount > 0 && IsArmored(target)) { amount = 0; note = "Armored!"; }
+            string noteId = null;
+            if (hit != HitKind.Miss && amount > 0 && IsArmored(target)) { amount = 0; note = null; noteId = "armored"; }
             // Always ReductionMultiplier passives (GG-T296): Tough Hide's physical blows land at 70%, on heroes too now.
             if (hit != HitKind.Miss && amount > 0)
             {
@@ -735,7 +737,7 @@ namespace Convergence.Core.Battle
             var echoTo = LinkEchoTarget(target, hpBeforeBlow - target.Hp, hit); // GG-T873: Curse Link, read before a Kill clears it
             Emit(new DamagedEvent
             {
-                TargetId = target.Id, SourceId = source?.Id ?? -1, Amount = amount, Hit = hit, Type = type, HpAfter = target.Hp, Note = note,
+                TargetId = target.Id, SourceId = source?.Id ?? -1, Amount = amount, Hit = hit, Type = type, HpAfter = target.Hp, Note = note, NoteId = noteId,
                 Overkill = HitRead.Overkill(amount, hpBeforeBlow), Effectiveness = hit == HitKind.Miss ? HitEffectiveness.Normal : HitRead.Of(target, type), // GG-T827
             });
             if (resolve)
@@ -866,8 +868,8 @@ namespace Convergence.Core.Battle
             if (BattleConfig.KillCharge > 0 && u.Team == Team.Enemy && killer != null && killer.IsHero
                 && !u.IsCorpse && !u.IsSnakeSegment && !u.IsRemains && !u.IsEgg && !u.AlreadyLooted)
                 EarnMana(BattleConfig.KillCharge, killer.Id, "kill");
-            if (u.IsCorpse) { Announce("Cleared away", u.Id); return; }
-            if (u.IsRemains) { Announce("Laid to rest", u.Id); return; }
+            if (u.IsCorpse) { Callout("cleared-away", u.Id); return; }
+            if (u.IsRemains) { Callout("laid-to-rest", u.Id); return; }
             // A fallen guest is down, not gone (GG-T114): revive them and they can still be recruited.
             if (u.IsGuest) Announce(permadeath ? $"{u.Name} has fallen for good" : $"{u.Name} has fallen!", u.Id);
             else if (u.Wanderer && u.Team == Team.Hero) Announce($"{u.Name} has fallen!", u.Id); // down, never lost (GG-T342)
@@ -1032,12 +1034,12 @@ namespace Convergence.Core.Battle
             // would expire in the same command it landed.
             // (Halting buffs tick on the shared cycle in ReturnControl with their own Fresh skip, so they don't need it.)
             if (u.Id == recoverActorId && def.Unit == DurationUnit.Turns && !def.HaltsTimeline) duration++;
-            if (u.Def.ImmuneBuffs != null && u.Def.ImmuneBuffs.Contains(def.Id)) { Announce("Immune!", u.Id); return; }
-            if (WardedAgainst(u, def.Id)) { Announce("Warded!", u.Id); return; } // Always Immunity passives (GG-T179, GG-T296)
-            if (def.Roots && u.IsFloating) { Announce("Floating!", u.Id); return; } // GG-T859: roots find no ground to grip
+            if (u.Def.ImmuneBuffs != null && u.Def.ImmuneBuffs.Contains(def.Id)) { Callout("immune", u.Id); return; }
+            if (WardedAgainst(u, def.Id)) { Callout("warded", u.Id); return; } // Always Immunity passives (GG-T179, GG-T296)
+            if (def.Roots && u.IsFloating) { Callout("floating", u.Id); return; } // GG-T859: roots find no ground to grip
             if (def.Frightens) // GG-T916: bosses and Heavy units don't scare; the rest remember what they fear
             {
-                if (u.IsBossLike || u.IsHeavy) { Announce("Immune!", u.Id); return; }
+                if (u.IsBossLike || u.IsHeavy) { Callout("immune", u.Id); return; }
                 var src = sourceId >= 0 ? S.UnitById(sourceId) : null;
                 if (src == null || !src.Alive || !src.OnBoard) src = NearestFoeOf(u);
                 sourceId = src?.Id ?? -1;

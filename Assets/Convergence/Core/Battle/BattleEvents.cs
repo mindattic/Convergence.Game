@@ -274,11 +274,14 @@ namespace Convergence.Core.Battle
     {
         public int TargetId; public int SourceId; public int Amount; public HitKind Hit; public DamageType Type;
         public int HpAfter; public string Note;
+        /// <summary>GG-T3193: a note Core gives the blow itself (armored, warded, life-price, dev), worded by the App as
+        /// ui:note/&lt;NoteId&gt;; <see cref="Note"/> stays for content names (a status, an ability, a region rule).</summary>
+        public string NoteId;
         /// <summary>GG-T827: the damage past the HP the target had left (0 unless this blow killed it with some to spare).</summary>
         public int Overkill;
         /// <summary>GG-T827: the target's elemental multiplier for <see cref="Type"/> as a word (Normal on a miss).</summary>
         public HitEffectiveness Effectiveness;
-        public override string ToString() => $"Damaged {TargetId} -{Amount} {Hit} {Type} hp={HpAfter}{(Overkill > 0 ? " overkill=" + Overkill : "")}{(Effectiveness != HitEffectiveness.Normal ? " " + Effectiveness : "")}{(Note != null ? " " + Note : "")}";
+        public override string ToString() => $"Damaged {TargetId} -{Amount} {Hit} {Type} hp={HpAfter}{(Overkill > 0 ? " overkill=" + Overkill : "")}{(Effectiveness != HitEffectiveness.Normal ? " " + Effectiveness : "")}{((Note ?? NoteId) != null ? " " + (Note ?? NoteId) : "")}";
     }
 
     /// <summary>The defender's Evasion slipped a blow that would have landed (GG-T297, §13.1.0): no damage, a "Dodge!"
@@ -637,10 +640,12 @@ namespace Convergence.Core.Battle
         public override string ToString() => $"TrueWound {UnitId} by {ById} ({AbilityId})";
     }
 
+    /// <summary>A callout over a unit (or the board): Core's own callouts carry <see cref="Id"/>, which the App words as
+    /// ui:announce/&lt;Id&gt; (GG-T3193); <see cref="Text"/> is only for the lines not given an id yet.</summary>
     public sealed class AnnounceEvent : BattleEvent
     {
-        public string Text; public int UnitId = -1;
-        public override string ToString() => $"Announce '{Text}'";
+        public string Id; public string Text; public int UnitId = -1;
+        public override string ToString() => $"Announce '{Id ?? Text}'";
     }
 
     public sealed class TrapPlacedEvent : BattleEvent

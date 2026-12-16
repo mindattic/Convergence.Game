@@ -87,7 +87,7 @@ namespace Convergence.Tests
             var (s, _) = Battle(WithRoar(), Stage(("boss", 2, 1)), ("knight", 2, 3), ("mage", 6, 7));
             var boss = Foe(s, "boss");
             var ev = Roar(s, Hero(s, "knight"));
-            Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.Text == "Immune!" && a.UnitId == boss.Id), Is.True);
+            Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.Id == "immune" && a.UnitId == boss.Id), Is.True);
             Assert.That(boss.IsFrightened, Is.False);
         }
 

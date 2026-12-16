@@ -653,7 +653,17 @@ namespace Convergence.Core.Content
             "result/camp-made-fully-rested", "result/the-party-rests-at-camp", "result/rested-news",
             "result/pull-echo", "result/pull-fragments", "result/pull-refunded", "result/paid-gold",
             "result/paid-items", "result/paid-sp-each", "result/paid-joins-you", "settings/replay-tutorials",
-            "settings/lessons-reset"
+            "settings/lessons-reset",
+            "announce/missed", "announce/steal", "announce/steam", "announce/escaped", "announce/not-enough-mana",
+            "announce/blocked", "announce/blocked-wall", "announce/countermarch", "announce/too-heavy",
+            "announce/wont-budge", "announce/nobody-to-revive", "announce/no-mana-to-take", "announce/nothing-to-echo",
+            "announce/no-room", "announce/swap", "announce/not-on-the-line", "announce/already-last",
+            "announce/dodged", "announce/choir-answers", "announce/choir-swells", "announce/crash", "announce/slam",
+            "announce/amplified", "announce/interrupted", "announce/into-the-pit", "announce/braced",
+            "announce/clutch", "announce/immune", "announce/jammed", "announce/knocked-aside", "announce/rampage",
+            "announce/no-link", "announce/nothing-metal", "announce/guarded", "announce/power-amplifier",
+            "announce/warded", "announce/floating", "announce/cleared-away", "announce/laid-to-rest", "note/armored",
+            "note/warded", "note/life-price", "note/dev"
         };
 
         /// <summary>GG-T936: prefix of a Codex entry's body key, "codex:&lt;kind&gt;/&lt;id&gt;" (<see cref="CodexDef.TextKey"/>).</summary>

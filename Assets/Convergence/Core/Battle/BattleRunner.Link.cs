@@ -18,7 +18,7 @@ namespace Convergence.Core.Battle
         private void LinkFoes(Unit caster, Unit picked, BuffDef def)
         {
             var partner = CurseLink.Partner(S, picked);
-            if (partner == null) { Announce("No link!", picked.Id); return; }
+            if (partner == null) { Callout("no-link", picked.Id); return; }
             BreakLinks(picked, "relinked");
             BreakLinks(partner, "relinked");
             ApplyBuff(picked, def, def.Duration, caster.Id);

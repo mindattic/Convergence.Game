@@ -202,7 +202,7 @@ namespace Convergence.Tests
             // The blast is 1 s out and the action's own clock can run past it (GG-T443), so check the arming itself, not the board after.
             Assert.That(ev.OfType<RegionTilesEvent>().Any(m => m.State == "armedmine" && m.Tiles.Contains(new Coord(3, 2))), Is.True, "any hit of any element sets it off");
             Assert.That(ev.OfType<HazardQueuedEvent>().Any(h => h.EventId == "blast"), Is.True);
-            Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.Text == "Missed!"), Is.False, "a tile pick on the mine is a fair pick");
+            Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.Id == "missed"), Is.False, "a tile pick on the mine is a fair pick");
 
             s = WithBar(Db(Paint("fire", (3, 2))), Ruled(("tank", 5, 0)), "frost_toss", out knight);
             BattleEngine.Apply(s, new UseSlotCommand { HeroId = knight.Id, Slot = 0, Target = new Coord(3, 2) });

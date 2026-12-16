@@ -9,7 +9,7 @@ namespace Convergence.Core.Battle
         /// <see cref="BoonStolenEvent"/> comes first, so the view can run the snatch before the status moves.</summary>
         private void ResolveSwipe(Unit caster, AbilityDef a, Unit foe)
         {
-            if (!SwipeBoon.Can(S, caster, foe)) { Announce("Missed!", caster.Id); return; }
+            if (!SwipeBoon.Can(S, caster, foe)) { Callout("missed", caster.Id); return; }
             var boon = SwipeBoon.Pick(foe);
             Emit(new AbilityResolvedEvent { CasterId = caster.Id, AbilityId = a.Id, Anchor = foe.Pos, Targets = { foe.Id } });
             Emit(new BoonStolenEvent { CasterId = caster.Id, FromId = foe.Id, BuffId = boon.Def.Id, Remaining = boon.Remaining });

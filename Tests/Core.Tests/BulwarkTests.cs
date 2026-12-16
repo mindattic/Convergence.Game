@@ -56,7 +56,7 @@ namespace Convergence.Tests
             Assert.That(drained[0].Amount, Is.EqualTo(-BattleConfig.ManaPointsPerCost), "an orb's worth of points leaves the pool");
             Assert.That(drained[0].After, Is.EqualTo(drained[0].Before - BattleConfig.ManaPointsPerCost));
             Assert.That(drained[0].SourceId, Is.EqualTo(siphoner.Id));
-            Assert.That(seen.OfType<AnnounceEvent>().Any(a => a.Text.StartsWith("Siphoned")), Is.True);
+            Assert.That(seen.OfType<AnnounceEvent>().Any(a => a.Text?.StartsWith("Siphoned") == true), Is.True);
         }
 
         [Test]
@@ -76,14 +76,14 @@ namespace Convergence.Tests
                 turn = null;
             }
             Assert.That(turn, Is.Not.Null, "the siphoner charges and lands its siphon");
-            int landed = turn.FindIndex(e => e is AnnounceEvent a && a.UnitId == siphoner.Id && (a.Text == "No mana to take" || a.Text.StartsWith("Siphoned")));
+            int landed = turn.FindIndex(e => e is AnnounceEvent a && a.UnitId == siphoner.Id && (a.Id == "no-mana-to-take" || a.Text?.StartsWith("Siphoned") == true));
             Assert.That(landed, Is.GreaterThanOrEqualTo(0));
             var siphon = turn.OfType<ManaGainedEvent>().Where(e => e.Kind == ManaGainKind.Siphon).ToList();
             int held = turn.Take(landed).OfType<ManaGainedEvent>().Where(e => e.Kind != ManaGainKind.Siphon).Sum(e => e.Amount);
             if (held == 0)
             {
                 Assert.That(siphon, Is.Empty);
-                Assert.That(((AnnounceEvent)turn[landed]).Text, Is.EqualTo("No mana to take"));
+                Assert.That(((AnnounceEvent)turn[landed]).Id, Is.EqualTo("no-mana-to-take"));
             }
             else
             {

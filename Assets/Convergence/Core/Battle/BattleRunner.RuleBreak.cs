@@ -142,7 +142,7 @@ namespace Convergence.Core.Battle
                 wardedThisPincer.Add(o);
                 o.RuleBreakCount++;
                 int left = RuleBreakRules.AxisWardCracks - o.RuleBreakCount;
-                Emit(new DamagedEvent { TargetId = o.Id, SourceId = p.A.Id, Amount = 0, Hit = HitKind.Normal, Type = DamageType.Physical, HpAfter = o.Hp, Note = "Warded!" });
+                Emit(new DamagedEvent { TargetId = o.Id, SourceId = p.A.Id, Amount = 0, Hit = HitKind.Normal, Type = DamageType.Physical, HpAfter = o.Hp, NoteId = "warded" });
                 RuleBroken(o, left > 0
                     ? $"The pincer glances off {o.Name}! Pincer it top to bottom ({left} more to break the ward)"
                     : $"{o.Name}'s ward shatters: pincer it any way you like!");

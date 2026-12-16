@@ -22,13 +22,13 @@ namespace Convergence.Core.Battle
             var e =new MagnetizedEvent { CasterId = caster.Id, AbilityId = a.Id, Anchor = anchor };
             foreach (var u in caught) e.UnitIds.Add(u.Id);
             Emit(e);
-            if (caught.Count == 0) { Announce("Nothing metal", caster.Id); return; }
+            if (caught.Count == 0) { Callout("nothing-metal", caster.Id); return; }
             foreach (var t in caught)
             {
                 if (S.IsOver) return;
                 if (!t.Alive || !t.OnBoard) continue;
                 if (HeldFast(t, t.Pos, caster)) { } // GG-T912: rooted (GG-T882: or braced), it holds (the plate still turns)
-                else if (t.IsHeavy) Announce("Too heavy!", t.Id); // GG-T891: unless it floats
+                else if (t.IsHeavy) Callout("too-heavy", t.Id); // GG-T891: unless it floats
                 else if (!t.WontBudge)
                     for (int i = 0; i < a.Magnetizes && t.Alive && !S.IsOver; i++)
                     {

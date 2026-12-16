@@ -112,7 +112,7 @@ namespace Convergence.Tests
 
             Assert.That(left.Pos, Is.EqualTo(new Coord(0, 2)), "Heavy: too heavy to drag");
             Assert.That(right.Pos, Is.EqualTo(new Coord(5, 2)));
-            Assert.That(ev.OfType<AnnounceEvent>().Count(e => e.Text == "Too heavy!"), Is.EqualTo(2));
+            Assert.That(ev.OfType<AnnounceEvent>().Count(e => e.Id == "too-heavy"), Is.EqualTo(2));
             Assert.That(SwungTo(ev, left), Is.EqualTo(new Coord(1, 0)), "the plate still swings to the tile");
             Assert.That(SwungTo(ev, right), Is.EqualTo(new Coord(-1, 0)));
 

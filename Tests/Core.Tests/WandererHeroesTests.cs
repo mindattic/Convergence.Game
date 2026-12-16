@@ -117,7 +117,7 @@ namespace Convergence.Tests
             Assert.That(cleric.Hp, Is.GreaterThan(5), "the ally is mended");
             Assert.That(giver.Hp, Is.EqualTo(giver.MaxHp - cost), "she pays her essence");
             var paid = ev.OfType<DamagedEvent>().Single(d => d.TargetId == giver.Id);
-            Assert.That(paid.Note, Is.EqualTo("Life Price"));
+            Assert.That(paid.NoteId, Is.EqualTo("life-price"));
             Assert.That(paid.SourceId, Is.EqualTo(-1), "a price, not a blow");
             AssertEventInvariants(ev);
 
@@ -212,7 +212,7 @@ namespace Convergence.Tests
             Assert.That(hastened.ToU, Is.LessThan(hastened.FromU), "the straggler steps up");
             Assert.That(pushed.ToU, Is.EqualTo(hastened.FromU).Within(1e-3f), "they trade places exactly");
             Assert.That(hastened.ToU, Is.EqualTo(pushed.FromU).Within(1e-3f));
-            Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.Text == "Countermarch!"), Is.True);
+            Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.Id == "countermarch"), Is.True);
             AssertEventInvariants(ev);
         }
 
@@ -226,7 +226,7 @@ namespace Convergence.Tests
             Assert.That(Countermarch.Partner(s, late), Is.Null, "a recovering foe is no partner");
             var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = Hero(s, "knight").Id, Slot = 0, Target = late.Pos });
             Assert.That(ev.OfType<PushedBackEvent>(), Is.Empty);
-            Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.Text == "Already last"), Is.True);
+            Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.Id == "already-last"), Is.True);
         }
 
         /// <summary>GG-T356: the goblin line of <see cref="Line"/> (one acts in 3 s, the other in 5.5 s), with the knight beside

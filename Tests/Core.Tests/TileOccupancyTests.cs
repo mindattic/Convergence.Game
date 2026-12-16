@@ -226,7 +226,7 @@ namespace Convergence.Tests
             Assert.That(knight.Pos, Is.EqualTo(new Coord(3, 3)));
             for (int i = 0; i < 200 && s.CastEntryOf(mage.Id) != null && !s.IsOver; i++) ev = BattleEngine.Apply(s, new ShieldCommand());
             Assert.That(s.CastEntryOf(mage.Id), Is.Null, "the warp resolved");
-            Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.Text == "Blocked"), Is.True);
+            Assert.That(ev.OfType<AnnounceEvent>().Any(a => a.Id == "blocked"), Is.True);
             AssertBoardClean(s);
             Assert.That(mage.Pos, Is.EqualTo(new Coord(5, 7)));
         }
