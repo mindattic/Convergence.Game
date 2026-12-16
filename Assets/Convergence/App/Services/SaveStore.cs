@@ -33,14 +33,13 @@ namespace Convergence.App
 
         public bool Exists(int slot) => File.Exists(PathFor(slot)) || File.Exists(BackupPathFor(slot));
 
-        /// <summary><paramref name="content"/> drives GG-T52's proficiency grandfather clause during
-        /// migration (a save equipped before that gate existed keeps its gear instead of losing it);
-        /// omit it only where content isn't loaded yet (e.g. save-shape-only tests).
+        /// <summary><paramref name="content"/> lets <see cref="SaveSync.Sync"/> check the save against the loaded content
+        /// (heroes, gear, codex); omit it only where content isn't loaded yet (e.g. save-shape-only tests).
         /// GG-T482: when the slot file is missing or unreadable (a write cut off by a dead battery, a corrupted flash
         /// block) the rolling backup — the save one write earlier — is loaded instead and put back as the slot file, so
         /// the next write can't rotate the bad file into the backup. The bad file is kept as slotN.json.corrupt.
         /// GG-T2572: a file that parsed but failed to migrate is a whole save this build can't upgrade, not corruption: it
-        /// is also copied to <c>.unmigrated</c> (a numbered name when a different one is there), so neither the restore
+        /// is also copied to <c>.unsynced</c> (a numbered name when a different one is there), so neither the restore
         /// nor a later write into the slot, which rotates the slot file over the backup, can lose it.</summary>
         public SaveData Load(int slot, Convergence.Core.Content.ContentDb content = null)
         {
@@ -48,19 +47,19 @@ namespace Convergence.App
             var bak = BackupPathFor(slot);
             if (File.Exists(p))
             {
-                var s = TryRead(p, slot, content, out var error, out var keep, out var unmigrated);
+                var s = TryRead(p, slot, content, out var error, out var keep, out var unsynced);
                 if (s != null) return s;
                 Debug.LogError($"[Save] slot {slot + 1} unreadable: {error}");
                 // GG-T1245/GG-T2942: a save of another version (refused, never migrated) or a transient IO failure isn't corruption; leave every file as it is.
                 if (keep) return null;
-                if (unmigrated) KeepUnmigrated(p, slot);
+                if (unsynced) KeepUnsynced(p, slot);
             }
             if (!File.Exists(bak)) return null;
-            var restored = TryRead(bak, slot, content, out var bakError, out _, out var bakUnmigrated);
+            var restored = TryRead(bak, slot, content, out var bakError, out _, out var bakUnsynced);
             if (restored == null)
             {
                 Debug.LogError($"[Save] slot {slot + 1} backup unreadable too: {bakError}");
-                if (bakUnmigrated) KeepUnmigrated(bak, slot);
+                if (bakUnsynced) KeepUnsynced(bak, slot);
                 return null;
             }
             try
@@ -74,11 +73,11 @@ namespace Convergence.App
             return restored;
         }
 
-        private SaveData TryRead(string path, int slot, Convergence.Core.Content.ContentDb content, out string error, out bool keepFiles, out bool migrationFailed)
+        private SaveData TryRead(string path, int slot, Convergence.Core.Content.ContentDb content, out string error, out bool keepFiles, out bool syncFailed)
         {
             error = null;
             keepFiles = false;
-            migrationFailed = false;
+            syncFailed = false;
             bool parsed = false;
             try
             {
@@ -93,23 +92,23 @@ namespace Convergence.App
             {
                 error = e.Message;
                 keepFiles = e is IOException || e is UnauthorizedAccessException || e is SaveSync.SaveVersionException;
-                migrationFailed = parsed && !keepFiles;
+                syncFailed = parsed && !keepFiles;
                 return null;
             }
         }
 
-        /// <summary>GG-T2572: copies a save that failed to migrate to <c>&lt;file&gt;.unmigrated</c>, or the next free numbered
+        /// <summary>GG-T2572: copies a save that failed to sync (SaveSync refused it) to <c>&lt;file&gt;.unsynced</c>, or the next free numbered
         /// name when a different file holds that one; nothing when an identical copy is already kept. Never throws.</summary>
-        private static void KeepUnmigrated(string path, int slot)
+        private static void KeepUnsynced(string path, int slot)
         {
             try
             {
                 var bytes = File.ReadAllBytes(path);
-                string dest = path + ".unmigrated";
+                string dest = path + ".unsynced";
                 for (int i = 1; File.Exists(dest); i++)
                 {
                     if (File.ReadAllBytes(dest).AsSpan().SequenceEqual(bytes)) return;
-                    dest = path + ".unmigrated" + i;
+                    dest = path + ".unsynced" + i;
                 }
                 File.WriteAllBytes(dest, bytes);
                 Flush();

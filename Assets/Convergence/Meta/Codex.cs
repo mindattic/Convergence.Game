@@ -101,8 +101,7 @@ namespace Convergence.Meta
             return n;
         }
 
-        /// <summary>Unlocks everything the save already shows it has reached. <paramref name="markRead"/> (the v16 back-fill)
-        /// also takes what it unlocks as read, so a returning save doesn't light every entry as new. Content-free entries
+        /// <summary>Unlocks everything the save already shows it has reached. <paramref name="markRead"/> also takes what it unlocks as read, so a returning save doesn't light every entry as new. Content-free entries
         /// (foes, items, abilities, NPCs, story) unlock without <paramref name="c"/>; places and factions need it.
         /// Idempotent; returns how many entries it newly unlocked.</summary>
         public static int Sync(ContentDb c, SaveData s, bool markRead = false)
