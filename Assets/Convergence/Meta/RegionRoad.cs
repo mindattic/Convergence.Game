@@ -726,7 +726,7 @@ namespace Convergence.Meta
         public static Result Move(ContentDb c, SaveData s, string regionId, string to)
         {
             var region = Progression.Region(c, regionId);
-            if (s == null || region == null) return Result.Fail("No road here");
+            if (s == null || region == null) return Result.Fail(c.Ui("result/no-road-here"));
             var road = Build(c, s, regionId);
             var st = State(s, region.Id);
             string from = road.PositionIndex(st.At) == -2 ? "" : st.At;

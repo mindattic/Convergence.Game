@@ -1,4 +1,5 @@
 using System;
+using Convergence.Core.Content;
 
 namespace Convergence.Meta
 {
@@ -62,11 +63,11 @@ namespace Convergence.Meta
             return Result.Success();
         }
 
-        public static Result BeginRefill(SaveData s, DateTime now, out PaywallJob job)
+        public static Result BeginRefill(ContentDb c, SaveData s, DateTime now, out PaywallJob job)
         {
             job = null;
-            if (Points(s, now) >= Max) return Result.Fail("The party is already rested");
-            return Paywall.Start(s, PaywallKind.RestedRefill, null, now, out job);
+            if (Points(s, now) >= Max) return Result.Fail(c.Ui("result/the-party-is-already-rested"));
+            return Paywall.Start(c, s, PaywallKind.RestedRefill, null, now, out job);
         }
 
         /// <summary>Diamonds for an instant refill — no timed job (GG-T427). The owner's other lever alongside
@@ -75,20 +76,20 @@ namespace Convergence.Meta
         /// pays the gold equivalent.</summary>
         public const int DiamondRefillPrice = 25;
 
-        public static Result CanDiamondRefill(SaveData s, DateTime now)
+        public static Result CanDiamondRefill(ContentDb c, SaveData s, DateTime now)
         {
-            if (Points(s, now) >= Max) return Result.Fail("The party is already rested");
+            if (Points(s, now) >= Max) return Result.Fail(c.Ui("result/the-party-is-already-rested"));
             return DiamondExchange.CanPay(s, DiamondRefillPrice);
         }
 
-        public static Result DiamondRefill(SaveData s, DateTime now)
+        public static Result DiamondRefill(ContentDb c, SaveData s, DateTime now)
         {
-            var ok = CanDiamondRefill(s, now);
+            var ok = CanDiamondRefill(c, s, now);
             if (!ok.Ok) return ok;
             var paid = DiamondExchange.Pay(s, DiamondRefillPrice);
             if (!paid.Ok) return paid;
             Fill(s, now);
-            return Result.Success("The party is rested.");
+            return Result.Success(c.Ui("result/the-party-is-rested"));
         }
 
         public static void Fill(SaveData s, DateTime now)

@@ -138,8 +138,8 @@ namespace Convergence.Meta
         /// <summary>Exchanges gold for <paramref name="diamonds"/> Diamonds, instantly, at <see cref="GoldPerDiamond"/>.</summary>
         public static Result Buy(ContentDb c, SaveData s, int diamonds)
         {
-            if (s == null) return Result.Fail("No save");
-            if (diamonds <= 0) return Result.Fail("Pick an amount");
+            if (s == null) return Result.Fail(c.Ui("result/no-save"));
+            if (diamonds <= 0) return Result.Fail(c.Ui("result/pick-an-amount"));
             if (Room(c, s) < diamonds) return Result.Fail($"Can't hold that many {ShardText.Plural}");
             long gold = GoldForLong(diamonds);
             if (diamonds > MaxBuy(c, s)) return Result.Fail($"Not enough gold: {gold:N0} G for {ShardText.Of(diamonds)}");
@@ -151,7 +151,7 @@ namespace Convergence.Meta
         /// <summary>Adds Diamonds bought with real money (or a refund), up to the bag's cap.</summary>
         public static Result Grant(ContentDb c, SaveData s, int diamonds)
         {
-            if (s == null) return Result.Fail("No save");
+            if (s == null) return Result.Fail(c.Ui("result/no-save"));
             if (diamonds <= 0) return Result.Fail("Nothing to add");
             if (Room(c, s) < diamonds) return Result.Fail($"Can't hold that many {ShardText.Plural}");
             Add(s, diamonds);

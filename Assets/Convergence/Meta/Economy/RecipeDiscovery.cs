@@ -56,7 +56,7 @@ namespace Convergence.Meta
         {
             var item = c.TryItem(scrollItemId);
             if (item == null || item.Type != ItemType.RecipeScroll) return Result.Fail("Can't be read");
-            if (s.Count(scrollItemId) < 1) return Result.Fail("None left");
+            if (s.Count(scrollItemId) < 1) return Result.Fail(c.Ui("result/none-left"));
             var recipe = c.TryRecipe(item.TeachesRecipe);
             if (recipe == null) return Result.Fail("This page leads nowhere");
             bool already = IsDiscovered(s, recipe);

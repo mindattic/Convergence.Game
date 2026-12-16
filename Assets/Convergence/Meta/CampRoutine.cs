@@ -244,7 +244,7 @@ namespace Convergence.Meta
                     var e = region.Entries[i];
                     if (e == null || e.Kind != EntryKind.Settlement || !Progression.IsEntryOpen(c, s, region, i)) continue;
                     var r = Progression.IsSeen(s, e) ? Checkpoints.Rest(c, s, region.Id, e) : Checkpoints.Arrive(c, s, region.Id, i);
-                    if (r.Ok) return Result.Success("Rested at a settlement: the party is fully rested and Well Rested");
+                    if (r.Ok) return Result.Success(c.Ui("result/settlement-rest"));
                 }
                 var road = RegionRoad.Build(c, s, region.Id);
                 var st = RegionRoad.State(s, region.Id);
@@ -260,7 +260,7 @@ namespace Convergence.Meta
                     {
                         int at = Checkpoints.Anchor(region, town.Entry);
                         var r = Progression.IsSeen(s, town.Entry) ? Checkpoints.Rest(c, s, region.Id, town.Entry) : Checkpoints.Arrive(c, s, region.Id, at);
-                        if (r.Ok) return Result.Success("Rested at a settlement: the party is fully rested and Well Rested");
+                        if (r.Ok) return Result.Success(c.Ui("result/settlement-rest"));
                     }
                 }
                 // GG-T2989: never camp on the spot right before a settlement: it is the next step, so the party walks on to rest there.
@@ -274,12 +274,12 @@ namespace Convergence.Meta
                     bool free = IdMatch.Same(st.Camp ?? "", dot.Id)
                         || IdMatch.Same(st.Checkpoint ?? "", dot.Id) || dot.HasCamp;
                     if (free || (dot.CanCamp && CampKits.Count(s) > 0 && NeedsCamp(c, s))) return Checkpoints.MakeCampOnDot(c, s, region.Id, dot.Id);
-                    return Result.Fail("The party fights on");
+                    return Result.Fail(c.Ui("result/the-party-fights-on"));
                 }
                 string after = standing < 0 ? "" : Progression.EntryKey(region.Entries[standing]);
                 if (Checkpoints.HasCamp(s, region.Id, after)) return Checkpoints.MakeCamp(c, s, region.Id, standing);
             }
-            if (CampKits.Count(s) <= 0 || !NeedsCamp(c, s)) return Result.Fail("The party fights on");
+            if (CampKits.Count(s) <= 0 || !NeedsCamp(c, s)) return Result.Fail(c.Ui("result/the-party-fights-on"));
             return region != null ? Checkpoints.MakeCamp(c, s, region.Id, standing) : CampKits.MakeCamp(s);
         }
 

@@ -133,10 +133,10 @@ namespace Convergence.Meta
             var inputs = potency ? r.PotencyInputs : r.Inputs;
             var resultId = potency ? r.PotencyResult : r.Result;
             var resultCount = potency ? r.PotencyResultCount : r.ResultCount;
-            if (s.Gold < r.Gold) return Result.Fail("Not enough gold");
-            if (!HasInputs(s, r, inputs)) return Result.Fail("Missing materials");
+            if (s.Gold < r.Gold) return Result.Fail(c.Ui("result/not-enough-gold"));
+            if (!HasInputs(s, r, inputs)) return Result.Fail(c.Ui("result/missing-materials"));
             var result = c.Item(resultId);
-            if (s.Count(result.Id) + resultCount > result.MaxStack) return Result.Fail("Can't carry more");
+            if (s.Count(result.Id) + resultCount > result.MaxStack) return Result.Fail(c.Ui("result/cant-carry-more"));
             // The chance is fixed before anything changes (GG-T503): the craft's own station XP must not move the odds the
             // player was shown.
             float masterworkChance = MasterworkChance(c, s, lucky);
@@ -320,11 +320,11 @@ namespace Convergence.Meta
         public static Result Salvage(ContentDb c, SaveData s, string itemId)
         {
             var item = c.TryItem(itemId);
-            if (item == null || s.Count(itemId) < 1) return Result.Fail("Nothing to salvage");
+            if (item == null || s.Count(itemId) < 1) return Result.Fail(c.Ui("result/nothing-to-salvage"));
             // Peek first: a failed salvage must not consume the copy's tracked wear (it would silently turn fresh).
             var yield = CaravanUpgrades.LedgerYield(c, s, SalvageYield(c, item, PeekWorstDurability(s, item)));
-            if (yield.Count == 0) return Result.Fail("Can't be salvaged");
-            if (!RoomFor(c, s, yield)) return Result.Fail("Can't carry more"); // GG-T2585
+            if (yield.Count == 0) return Result.Fail(c.Ui("result/cant-be-salvaged"));
+            if (!RoomFor(c, s, yield)) return Result.Fail(c.Ui("result/cant-carry-more")); // GG-T2585
             TakeWorstDurability(s, item);
             s.AddItem(itemId, -1);
             foreach (var ic in yield) s.AddItem(ic.Item, ic.Count);
@@ -338,16 +338,16 @@ namespace Convergence.Meta
         {
             var itemId = Equipment.Equipped(h, slot);
             var item = itemId != null ? c.TryItem(itemId) : null;
-            if (item == null) return Result.Fail("Nothing equipped");
+            if (item == null) return Result.Fail(c.Ui("result/nothing-equipped"));
             int durability = slot == EquipmentSlot.Weapon ? h.WeaponDurability : h.Armor.TryGetValue(slot, out var ap) ? ap.Durability : 0;
             var yield = CaravanUpgrades.LedgerYield(c, s, SalvageYield(c, item, durability));
-            if (yield.Count == 0) return Result.Fail("Can't be salvaged");
-            if (!RoomFor(c, s, yield)) return Result.Fail("Can't carry more"); // GG-T2585
+            if (yield.Count == 0) return Result.Fail(c.Ui("result/cant-be-salvaged"));
+            if (!RoomFor(c, s, yield)) return Result.Fail(c.Ui("result/cant-carry-more")); // GG-T2585
             switch (slot)
             {
                 case EquipmentSlot.Weapon: h.WeaponId = null; h.WeaponDurability = 0; h.WeaponRepairs = 0; h.WeaponMastery = 1f; break;
                 case var armorSlot when Array.IndexOf(BattleEngine.ArmorSlots, armorSlot) >= 0: h.Armor.Remove(armorSlot); break;
-                default: return Result.Fail("Can't be salvaged");
+                default: return Result.Fail(c.Ui("result/cant-be-salvaged"));
             }
             foreach (var ic in yield) s.AddItem(ic.Item, ic.Count);
             StationProgress.Gain(s, StationKind.Blacksmith, SalvageXp);
@@ -371,10 +371,10 @@ namespace Convergence.Meta
         public static Result SalvageBroken(ContentDb c, SaveData s, string itemId)
         {
             var item = c.TryItem(itemId);
-            if (item == null || s.BrokenCount(itemId) < 1) return Result.Fail("Nothing to salvage");
+            if (item == null || s.BrokenCount(itemId) < 1) return Result.Fail(c.Ui("result/nothing-to-salvage"));
             var yield = CaravanUpgrades.LedgerYield(c, s, SalvageYield(c, item, 0));
-            if (yield.Count == 0) return Result.Fail("Can't be salvaged");
-            if (!RoomFor(c, s, yield)) return Result.Fail("Can't carry more"); // GG-T2585
+            if (yield.Count == 0) return Result.Fail(c.Ui("result/cant-be-salvaged"));
+            if (!RoomFor(c, s, yield)) return Result.Fail(c.Ui("result/cant-carry-more")); // GG-T2585
             s.AddBroken(itemId, -1);
             foreach (var ic in yield) s.AddItem(ic.Item, ic.Count);
             StationProgress.Gain(s, StationKind.Blacksmith, SalvageXp);

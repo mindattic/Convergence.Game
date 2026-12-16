@@ -91,14 +91,14 @@ namespace Convergence.Meta
             if (q == null) return Result.Fail("No such quest");
             var st = State(c, s, q);
             if (st == QuestState.Done) return Result.Fail("Already done");
-            if (st == QuestState.Active || st == QuestState.Ready) return Result.Fail("Already under way");
+            if (st == QuestState.Active || st == QuestState.Ready) return Result.Fail(c.Ui("result/already-under-way"));
             s.Quests.Active[q.Id] = 0;
             return Result.Success($"Quest: {q.Name}");
         }
 
         public static Result Abandon(ContentDb c, SaveData s, string id)
         {
-            if (id == null || !s.Quests.Active.Remove(id)) return Result.Fail("Not under way");
+            if (id == null || !s.Quests.Active.Remove(id)) return Result.Fail(c.Ui("result/not-under-way"));
             return Result.Success($"Set aside: {c.TryQuest(id)?.Name ?? id}");
         }
 
@@ -230,7 +230,7 @@ namespace Convergence.Meta
         public static Result TurnIn(ContentDb c, SaveData s, string id)
         {
             var q = c.TryQuest(id);
-            if (q == null || !s.Quests.Active.ContainsKey(q.Id)) return Result.Fail("Not under way");
+            if (q == null || !s.Quests.Active.ContainsKey(q.Id)) return Result.Fail(c.Ui("result/not-under-way"));
             if (!IsReady(c, s, q)) return Result.Fail("Not finished yet");
             if (TravelRules.OnTheRoad(s)) return Result.Fail("Hand it in at camp"); // GG-T2752
             if (q.Objective.Kind == QuestObjectiveKind.Bring) s.AddItem(q.Objective.Id, -Goal(q));

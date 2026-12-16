@@ -67,7 +67,7 @@ namespace Convergence.Meta
         /// <summary>Buys the cart from <paramref name="station"/>'s restocked shelf at <see cref="ItemDef.BaseCost"/>.</summary>
         public static Result Buy(ContentDb c, SaveData s, CraftStation station, Dictionary<string, int> cart)
         {
-            if (c == null || s == null || cart == null) return Result.Fail("Nothing to buy");
+            if (c == null || s == null || cart == null) return Result.Fail(c.Ui("result/nothing-to-buy"));
             var stock = Stock(c, s, station);
             string none = $"The {VendorName(station)} has none of that";
             return Shop.BuyLines(c, s, cart, none, i => stock.Contains(i) ? null : none);

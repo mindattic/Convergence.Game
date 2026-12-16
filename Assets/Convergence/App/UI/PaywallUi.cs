@@ -100,7 +100,7 @@ namespace Convergence.App
             // The follow-up (a launch retry, a page refresh) belongs to the screen the refill was started on: if the
             // player has left it by the time the job lands, the refill still applies but nothing launches from elsewhere.
             var from = GameApp.I.Router.Current;
-            TimedJobView.Begin(now => (RestedPool.BeginRefill(GameApp.I.Save, now, out var job), job), UiText.Get("paywall/resting"),
+            TimedJobView.Begin(now => (RestedPool.BeginRefill(GameApp.I.Content, GameApp.I.Save, now, out var job), job), UiText.Get("paywall/resting"),
                 r => { if (r.Ok && GameApp.I.Router.Current == from) then?.Invoke(); });
         }
 
@@ -115,7 +115,7 @@ namespace Convergence.App
                 DiamondStores.OfferStore(DiamondExchange.CanPay(app.Save, RestedPool.DiamondRefillPrice).Message);
                 return;
             }
-            var r = RestedPool.DiamondRefill(app.Save, now);
+            var r = RestedPool.DiamondRefill(app.Content, app.Save, now);
             app.Audio.Sfx(r.Ok ? "ui.confirm" : "ui.error");
             app.Persist();
             if (!string.IsNullOrEmpty(r.Message)) app.Toast(r.Message);

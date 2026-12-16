@@ -26,8 +26,8 @@ namespace Convergence.Meta
             if (def == null || def.Team != Team.Hero || def.Acquire != Acquire.Summon) return Result.Fail("Not summonable");
             if (Permadeath.IsLost(s, classId)) return Result.Fail("Fell in battle for good");
             if (s.Hero(classId) != null) return Result.Fail("Already in your roster");
-            if (Paywall.Pending(s, PaywallKind.Summon) != null) return Result.Fail("A summoning is already under way");
-            if (s.Gold < Price(c, s)) return Result.Fail("Not enough gold");
+            if (Paywall.Pending(s, PaywallKind.Summon) != null) return Result.Fail(c.Ui("result/a-summoning-is-already-under-way"));
+            if (s.Gold < Price(c, s)) return Result.Fail(c.Ui("result/not-enough-gold"));
             return Result.Success();
         }
 
@@ -45,7 +45,7 @@ namespace Convergence.Meta
         {
             job = null;
             var ok = CanRecruit(c, s, classId);
-            return ok.Ok ? Paywall.Start(s, PaywallKind.Summon, classId, now, out job) : ok;
+            return ok.Ok ? Paywall.Start(c, s, PaywallKind.Summon, classId, now, out job) : ok;
         }
 
         internal static Result Arrive(ContentDb c, SaveData s, string classId)

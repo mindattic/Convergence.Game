@@ -86,7 +86,7 @@ namespace Convergence.Meta
                 var r = p.Slot == EquipmentSlot.Weapon ? RepairWeapon(c, s, p.Hero) : RepairArmor(c, s, p.Hero, p.Slot);
                 if (r.Ok) { done++; spent += cost; }
             }
-            if (done == 0) return Result.Fail("Not enough gold");
+            if (done == 0) return Result.Fail(c.Ui("result/not-enough-gold"));
             return Result.Success(done == 1 ? $"Repaired 1 piece for {spent:N0} G" : $"Repaired {done} pieces for {spent:N0} G");
         }
 
@@ -136,11 +136,11 @@ namespace Convergence.Meta
         public static Result RepairWeapon(ContentDb c, SaveData s, HeroSave h)
         {
             var item = c.TryItem(h.WeaponId);
-            if (item == null || item.Durability <= 0) return Result.Fail("Nothing to repair");
+            if (item == null || item.Durability <= 0) return Result.Fail(c.Ui("result/nothing-to-repair"));
             int cost = Cost(c, s, item, h.WeaponDurability, h.WeaponRepairs, h.WeaponMastery);
-            if (cost == 0) return Result.Fail("Already in top shape");
+            if (cost == 0) return Result.Fail(c.Ui("result/already-in-top-shape"));
             if (!CanRepairHere(c, s)) return Result.Fail(NotHereMessage);
-            if (s.Gold < cost) return Result.Fail("Not enough gold");
+            if (s.Gold < cost) return Result.Fail(c.Ui("result/not-enough-gold"));
             s.Gold -= cost;
             h.WeaponRepairs++;
             h.WeaponDurability = EffectiveMax(item, h.WeaponRepairs, h.WeaponMastery);
@@ -152,13 +152,13 @@ namespace Convergence.Meta
         /// durability/repair count, so this takes which slot instead of assuming the single old Armor slot (GG-T89).</summary>
         public static Result RepairArmor(ContentDb c, SaveData s, HeroSave h, EquipmentSlot slot)
         {
-            if (!h.Armor.TryGetValue(slot, out var piece)) return Result.Fail("Nothing equipped");
+            if (!h.Armor.TryGetValue(slot, out var piece)) return Result.Fail(c.Ui("result/nothing-equipped"));
             var item = c.TryItem(piece.ItemId);
-            if (item == null || item.Durability <= 0) return Result.Fail("Nothing to repair");
+            if (item == null || item.Durability <= 0) return Result.Fail(c.Ui("result/nothing-to-repair"));
             int cost = Cost(c, s, item, piece.Durability, piece.Repairs, piece.Mastery);
-            if (cost == 0) return Result.Fail("Already in top shape");
+            if (cost == 0) return Result.Fail(c.Ui("result/already-in-top-shape"));
             if (!CanRepairHere(c, s)) return Result.Fail(NotHereMessage);
-            if (s.Gold < cost) return Result.Fail("Not enough gold");
+            if (s.Gold < cost) return Result.Fail(c.Ui("result/not-enough-gold"));
             s.Gold -= cost;
             piece.Repairs++;
             piece.Durability = EffectiveMax(item, piece.Repairs, piece.Mastery);

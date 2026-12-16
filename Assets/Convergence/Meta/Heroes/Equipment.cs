@@ -120,13 +120,13 @@ namespace Convergence.Meta
         public static Result Unequip(ContentDb c, SaveData s, HeroSave h, EquipmentSlot slot)
         {
             var id = Equipped(h, slot);
-            if (id == null) return Result.Fail("Nothing equipped");
+            if (id == null) return Result.Fail(c.Ui("result/nothing-equipped"));
             var item = c.TryItem(id);
             if (IsJewelrySlot(slot))
             {
                 s.AddItem(id, 1);
                 h.Jewelry.Remove(slot);
-                return Result.Success("Unequipped");
+                return Result.Success(c.Ui("result/unequipped"));
             }
             int dur = 0, reps = 0; float mastery = 1f; string enchant = null;
             if (slot == EquipmentSlot.Weapon) { dur = h.WeaponDurability; reps = h.WeaponRepairs; mastery = h.WeaponMastery; }
@@ -139,7 +139,7 @@ namespace Convergence.Meta
             }
             if (slot == EquipmentSlot.Weapon) { h.WeaponId = null; h.WeaponDurability = 0; h.WeaponRepairs = 0; h.WeaponMastery = 1f; }
             else h.Armor.Remove(slot);
-            return Result.Success("Unequipped");
+            return Result.Success(c.Ui("result/unequipped"));
         }
 
         /// <summary>Stat preview: the hero's effective stats if <paramref name="itemId"/> replaced the slot.</summary>

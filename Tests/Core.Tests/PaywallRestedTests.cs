@@ -84,15 +84,15 @@ namespace Convergence.Tests
             var s = Fresh();
             for (int i = 0; i < RestedPool.Max; i++) RestedPool.Spend(s, T0);
             s.Gold = Paywall.RestedRefillGoldPrice + 4;
-            Assert.That(RestedPool.BeginRefill(s, T0, out var job).Ok, Is.True);
+            Assert.That(RestedPool.BeginRefill(TestKit.Real, s, T0, out var job).Ok, Is.True);
             Assert.That(s.Gold, Is.EqualTo(4));
-            Assert.That(RestedPool.BeginRefill(s, T0, out _).Ok, Is.False, "one job of a kind at a time");
+            Assert.That(RestedPool.BeginRefill(TestKit.Real, s, T0, out _).Ok, Is.False, "one job of a kind at a time");
             Assert.That(Paywall.Finish(Real, s, job, T0.AddSeconds(0.5)).Ok, Is.False, "not before its time");
             Assert.That(Paywall.Progress(job, T0.AddSeconds(0.5)), Is.EqualTo(0.5).Within(1e-6));
             Assert.That(Paywall.Finish(Real, s, job, T0.AddSeconds(1)).Ok, Is.True);
             Assert.That(s.Rested.Points, Is.EqualTo(RestedPool.Max));
             Assert.That(s.Jobs, Is.Empty);
-            Assert.That(RestedPool.BeginRefill(s, T0, out _).Ok, Is.False, "nothing to refill when full");
+            Assert.That(RestedPool.BeginRefill(TestKit.Real, s, T0, out _).Ok, Is.False, "nothing to refill when full");
         }
 
         [Test]
@@ -101,7 +101,7 @@ namespace Convergence.Tests
             var s = Fresh();
             RestedPool.Spend(s, T0);
             s.Gold = 0;
-            Assert.That(RestedPool.BeginRefill(s, T0, out _).Ok, Is.False);
+            Assert.That(RestedPool.BeginRefill(TestKit.Real, s, T0, out _).Ok, Is.False);
             Assert.That(s.Jobs, Is.Empty);
         }
 
@@ -112,7 +112,7 @@ namespace Convergence.Tests
             for (int i = 0; i < 3; i++) RestedPool.Spend(s, T0);
             s.AddItem(Crafting.DiamondId, RestedPool.DiamondRefillPrice);
             int gold = s.Gold;
-            Assert.That(RestedPool.DiamondRefill(s, T0).Ok, Is.True);
+            Assert.That(RestedPool.DiamondRefill(TestKit.Real, s, T0).Ok, Is.True);
             Assert.That(s.Rested.Points, Is.EqualTo(RestedPool.Max));
             Assert.That(s.Gold, Is.EqualTo(gold), "Diamonds, not gold");
             Assert.That(s.Count(Crafting.DiamondId), Is.EqualTo(0));
@@ -125,7 +125,7 @@ namespace Convergence.Tests
             var s = Fresh();
             RestedPool.Spend(s, T0);
             s.Gold = DiamondExchange.GoldFor(RestedPool.DiamondRefillPrice) - 1;
-            Assert.That(RestedPool.DiamondRefill(s, T0).Message, Does.Contain("Diamonds"));
+            Assert.That(RestedPool.DiamondRefill(TestKit.Real, s, T0).Message, Does.Contain("Diamonds"));
             Assert.That(s.Rested.Points, Is.EqualTo(RestedPool.Max - 1));
             Assert.That(s.Gold, Is.EqualTo(DiamondExchange.GoldFor(RestedPool.DiamondRefillPrice) - 1), "nothing taken");
         }
@@ -137,7 +137,7 @@ namespace Convergence.Tests
             RestedPool.Spend(s, T0);
             s.AddItem(Crafting.DiamondId, 10);
             s.Gold = 1000;
-            Assert.That(RestedPool.DiamondRefill(s, T0).Ok, Is.True);
+            Assert.That(RestedPool.DiamondRefill(TestKit.Real, s, T0).Ok, Is.True);
             Assert.That(s.Count(Crafting.DiamondId), Is.EqualTo(0));
             Assert.That(s.Gold, Is.EqualTo(1000 - DiamondExchange.GoldFor(RestedPool.DiamondRefillPrice - 10)));
             Assert.That(s.Rested.Points, Is.EqualTo(RestedPool.Max));
@@ -148,7 +148,7 @@ namespace Convergence.Tests
         {
             var s = Fresh();
             s.AddItem(Crafting.DiamondId, RestedPool.DiamondRefillPrice);
-            Assert.That(RestedPool.DiamondRefill(s, T0).Ok, Is.False);
+            Assert.That(RestedPool.DiamondRefill(TestKit.Real, s, T0).Ok, Is.False);
             Assert.That(s.Count(Crafting.DiamondId), Is.EqualTo(RestedPool.DiamondRefillPrice), "nothing spent");
         }
 
@@ -158,7 +158,7 @@ namespace Convergence.Tests
             var s = Fresh();
             for (int i = 0; i < 3; i++) RestedPool.Spend(s, T0);
             s.Gold = Paywall.RestedRefillGoldPrice;
-            Assert.That(RestedPool.BeginRefill(s, T0, out _).Ok, Is.True);
+            Assert.That(RestedPool.BeginRefill(TestKit.Real, s, T0, out _).Ok, Is.True);
             var json = JsonConvert.SerializeObject(s, ContentLoader.Settings);
             var back = SaveSync.Sync(JsonConvert.DeserializeObject<SaveData>(json, ContentLoader.Settings));
             Assert.That(back.Jobs.Count, Is.EqualTo(1));

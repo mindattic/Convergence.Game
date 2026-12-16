@@ -83,13 +83,13 @@ namespace Convergence.Meta
         public static Result MakeCamp(ContentDb c, SaveData s, string regionId, int entry)
         {
             var region = Progression.Region(c, regionId);
-            if (s == null || region == null) return Result.Fail("Nowhere to camp");
+            if (s == null || region == null) return Result.Fail(c.Ui("result/nowhere-to-camp"));
             if (!Progression.IsPassed(c, s, region, entry)) return Result.Fail("Camp only where the party has reached");
             string after = entry < 0 ? "" : Progression.EntryKey(region.Entries[entry]);
             bool placed = !HasCamp(s, region.Id, after);
             if (placed)
             {
-                if (CampKits.Count(s) <= 0) return Result.Fail("No Camp Kit");
+                if (CampKits.Count(s) <= 0) return Result.Fail(c.Ui("result/no-camp-kit"));
                 s.CampKitCount = CampKits.Count(s) - 1;
                 TravelRules.MakeCamp(c, s, region.Id, entry);
             }
@@ -103,7 +103,7 @@ namespace Convergence.Meta
         public static Result Rest(ContentDb c, SaveData s, string regionId, EntryDef at)
         {
             var region = Progression.Region(c, regionId);
-            if (s == null || region == null || at == null) return Result.Fail("Nowhere to rest");
+            if (s == null || region == null || at == null) return Result.Fail(c.Ui("result/nowhere-to-rest"));
             int anchor = Anchor(region, at);
             switch (at.Kind)
             {
@@ -112,7 +112,7 @@ namespace Convergence.Meta
                     if (!Progression.IsPassed(c, s, region, anchor)) return Result.Fail("That camp is past the party");
                     break;
                 case EntryKind.Settlement:
-                    if (anchor < 0 || !Progression.IsEntryOpen(c, s, region, anchor)) return Result.Fail("The party hasn't reached it");
+                    if (anchor < 0 || !Progression.IsEntryOpen(c, s, region, anchor)) return Result.Fail(c.Ui("result/the-party-hasnt-reached-it"));
                     break;
                 default:
                     return Result.Fail("Rest only at a camp or a settlement");
@@ -205,7 +205,7 @@ namespace Convergence.Meta
         public static Result WinSetPiece(ContentDb c, SaveData s, string regionId, string dotId)
         {
             var region = Progression.Region(c, regionId);
-            if (s == null || region == null) return Result.Fail("No road here");
+            if (s == null || region == null) return Result.Fail(c.Ui("result/no-road-here"));
             var dot = RegionRoad.Build(c, s, region.Id).Dot(dotId);
             if (dot == null || dot.Kind != RoadDotKind.SetPiece) return Result.Fail("No set piece here");
             var st = RegionRoad.State(s, region.Id);
@@ -223,7 +223,7 @@ namespace Convergence.Meta
         public static Result MakeCampOnDot(ContentDb c, SaveData s, string regionId, string dotId)
         {
             var region = Progression.Region(c, regionId);
-            if (s == null || region == null) return Result.Fail("Nowhere to camp");
+            if (s == null || region == null) return Result.Fail(c.Ui("result/nowhere-to-camp"));
             var road = RegionRoad.Build(c, s, region.Id);
             var dot = road.Dot(dotId);
             var st = RegionRoad.State(s, region.Id);
@@ -232,7 +232,7 @@ namespace Convergence.Meta
             if (!free)
             {
                 if (!dot.CanCamp) return Result.Fail("No room to camp here");
-                if (CampKits.Count(s) <= 0) return Result.Fail("No Camp Kit");
+                if (CampKits.Count(s) <= 0) return Result.Fail(c.Ui("result/no-camp-kit"));
                 s.CampKitCount = CampKits.Count(s) - 1;
                 st.Camp = dot.Id;
             }
@@ -263,7 +263,7 @@ namespace Convergence.Meta
             var region = Progression.Region(c, regionId);
             if (region == null || entry < 0 || entry >= region.Entries.Count || region.Entries[entry]?.Kind != EntryKind.Settlement)
                 return Result.Fail("No settlement here");
-            if (!Progression.IsEntryOpen(c, s, region, entry)) return Result.Fail("The party hasn't reached it");
+            if (!Progression.IsEntryOpen(c, s, region, entry)) return Result.Fail(c.Ui("result/the-party-hasnt-reached-it"));
             Progression.MarkSeen(c, s, region.Id, entry);
             return Rest(c, s, region.Id, region.Entries[entry]);
         }

@@ -32,7 +32,7 @@ namespace Convergence.Meta
             if (!c.Caravan.TryGetValue(id, out var def)) return Result.Fail("Unknown upgrade");
             var next = NextLevel(c, s, id);
             if (next == null) return Result.Fail("Fully upgraded");
-            if (s.Gold < next.Cost) return Result.Fail("Not enough gold");
+            if (s.Gold < next.Cost) return Result.Fail(c.Ui("result/not-enough-gold"));
             s.Gold -= next.Cost;
             s.Caravan[id] = Level(s, id) + 1;
             return Result.Success($"{def.Name}: {next.Text}");

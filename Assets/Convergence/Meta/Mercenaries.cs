@@ -94,11 +94,11 @@ namespace Convergence.Meta
         public static Result Hire(ContentDb c, SaveData s, string classId, int term)
         {
             var m = c.TryMercenary(classId);
-            if (m == null || !Board(c, s).Contains(m)) return Result.Fail("Not on the board");
+            if (m == null || !Board(c, s).Contains(m)) return Result.Fail(c.Ui("result/not-on-the-board"));
             if (Walked(s, classId)) return Result.Fail("They've walked off for now");
-            if (!m.Terms.Contains(term)) return Result.Fail("Not a term they offer");
+            if (!m.Terms.Contains(term)) return Result.Fail(c.Ui("result/not-a-term-they-offer"));
             int price = Price(c, s, classId, term);
-            if (s.Gold < price) return Result.Fail("Not enough gold");
+            if (s.Gold < price) return Result.Fail(c.Ui("result/not-enough-gold"));
             s.Gold -= price;
             s.Mercenaries.Hires++;
             // The contract goes in first, so the hire joins as a mercenary and gets no Trust (Bonds.HasTrust).
@@ -176,11 +176,11 @@ namespace Convergence.Meta
         public static Result Renew(ContentDb c, SaveData s, string classId, int term)
         {
             var m = c.TryMercenary(classId); var k = Contract(s, classId);
-            if (m == null || k == null) return Result.Fail("No such contract");
+            if (m == null || k == null) return Result.Fail(c.Ui("result/no-such-contract"));
             if (k.BattlesLeft != 1 || k.Reoffered) return Result.Fail("That contract has already been answered");
-            if (!m.Terms.Contains(term)) return Result.Fail("Not a term they offer");
+            if (!m.Terms.Contains(term)) return Result.Fail(c.Ui("result/not-a-term-they-offer"));
             int price = RenewalPrice(c, s, classId, term);
-            if (s.Gold < price) return Result.Fail("Not enough gold");
+            if (s.Gold < price) return Result.Fail(c.Ui("result/not-enough-gold"));
             s.Gold -= price;
             k.Rate = PerBattle(m, term, 0, Loyalty(k));
             k.Renewals++;
@@ -196,7 +196,7 @@ namespace Convergence.Meta
         public static Result PartWays(ContentDb c, SaveData s, string classId)
         {
             var k = Contract(s, classId);
-            if (k == null) return Result.Fail("No such contract");
+            if (k == null) return Result.Fail(c.Ui("result/no-such-contract"));
             Depart(c, s, k);
             // GG-T2586: the player chose this, so Camp doesn't later announce "their contract is up".
             s.Mercenaries.Departed.RemoveAll(id => IdMatch.Same(id, k.ClassId));

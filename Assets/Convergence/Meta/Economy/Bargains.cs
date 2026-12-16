@@ -72,8 +72,8 @@ namespace Convergence.Meta
             var offer = Shelf(c, s).FirstOrDefault(o => o.Item.Id == itemId);
             if (offer == null) return Result.Fail("Not on the shelf");
             if (offer.Sold) return Result.Fail("Already sold");
-            if (s.Count(itemId) >= offer.Item.MaxStack) return Result.Fail("Can't carry more");
-            if (s.Gold < offer.Price) return Result.Fail("Not enough gold");
+            if (s.Count(itemId) >= offer.Item.MaxStack) return Result.Fail(c.Ui("result/cant-carry-more"));
+            if (s.Gold < offer.Price) return Result.Fail(c.Ui("result/not-enough-gold"));
             s.Gold -= offer.Price;
             s.AddItem(itemId, 1);
             (s.BargainsBought ??= new HashSet<string>()).Add(offer.Item.Id);

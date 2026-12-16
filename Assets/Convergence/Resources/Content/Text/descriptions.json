@@ -42073,6 +42073,538 @@
         "context": "banner when a region rule starts"
       }
     },
+    "ui:result/a-summoning-is-already-under-way": {
+      "key": "ui:result/a-summoning-is-already-under-way",
+      "id": "description-ui-result-a-summoning-is-already-under-way",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:13ccf72d32dfed9127bca67f2fa5117303bad1f80112334a34ecaff56813d1d3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A summoning is already under way",
+        "context": "Action result toast (DiamondSummon, Gacha, Summon)"
+      }
+    },
+    "ui:result/already-in-top-shape": {
+      "key": "ui:result/already-in-top-shape",
+      "id": "description-ui-result-already-in-top-shape",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0d0b6d1acefe9ccfea33cea2ae6c3c10d18abe94c7180780224c4dad6b7d80d3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Already in top shape",
+        "context": "Action result toast (Repair)"
+      }
+    },
+    "ui:result/already-owned": {
+      "key": "ui:result/already-owned",
+      "id": "description-ui-result-already-owned",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2e8366ac7922bb5555b76fec912222356ae74398d0a7385d8288903806117ecc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Already owned",
+        "context": "Action result toast (SkillHexCart, SkillHexProgress)"
+      }
+    },
+    "ui:result/already-under-way": {
+      "key": "ui:result/already-under-way",
+      "id": "description-ui-result-already-under-way",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cd6255a0f1144ab48914551f82fd02d6982abd7c0d168734c271b3c68c4ec3c0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Already under way",
+        "context": "Action result toast (Paywall, Quests)"
+      }
+    },
+    "ui:result/cant-be-salvaged": {
+      "key": "ui:result/cant-be-salvaged",
+      "id": "description-ui-result-cant-be-salvaged",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bcc48f461f4afc356dc4f9d87d235c8996937ff20a84936c375f6db52669ab09",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Can't be salvaged",
+        "context": "Action result toast (Crafting)"
+      }
+    },
+    "ui:result/cant-carry-more": {
+      "key": "ui:result/cant-carry-more",
+      "id": "description-ui-result-cant-carry-more",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9b7458487659fa79820766ebae6b212da44bc37b567d8dad4eee2fdacc67b534",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Can't carry more",
+        "context": "Action result toast (Bargains, Crafting)"
+      }
+    },
+    "ui:result/cant-reach-that": {
+      "key": "ui:result/cant-reach-that",
+      "id": "description-ui-result-cant-reach-that",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b59c342b9e839b294745acc3e7b50b2d7fd24e5a8f41da9b1f3db87e482812e2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Can't reach that",
+        "context": "Action result toast (SkillHexCart, SkillHexProgress, Training)"
+      }
+    },
+    "ui:result/missing-materials": {
+      "key": "ui:result/missing-materials",
+      "id": "description-ui-result-missing-materials",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5b02e8e0d7e1a7d5995ce12c6eff9e5464ec3271f044be853a60018fdaddaeab",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Missing materials",
+        "context": "Action result toast (ArmorEnchanting, Crafting)"
+      }
+    },
+    "ui:result/no-camp-kit": {
+      "key": "ui:result/no-camp-kit",
+      "id": "description-ui-result-no-camp-kit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8bc54b6bde4c7474f197890bbd64a49886433e7a966534a104d7768da760c410",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No Camp Kit",
+        "context": "Action result toast (CampSupplies, Checkpoints)"
+      }
+    },
+    "ui:result/no-hero": {
+      "key": "ui:result/no-hero",
+      "id": "description-ui-result-no-hero",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dfd123474ff5530a34962b7e2676a417f85a533616e536fcc5dc34e686594185",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No hero",
+        "context": "Action result toast (Abilities, SkillHexProgress)"
+      }
+    },
+    "ui:result/no-one-is-left-to-answer": {
+      "key": "ui:result/no-one-is-left-to-answer",
+      "id": "description-ui-result-no-one-is-left-to-answer",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:10df7c09d3846a04ed89df583aca9130473e93319216db82679ef25e0bd4e572",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No one is left to answer",
+        "context": "Action result toast (DiamondSummon, Gacha)"
+      }
+    },
+    "ui:result/no-road-here": {
+      "key": "ui:result/no-road-here",
+      "id": "description-ui-result-no-road-here",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f08043d085f33065fbf273a3c326ef8dae0c0333cc5f06067c1b25b6b6a3bd36",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No road here",
+        "context": "Action result toast (Checkpoints, RegionRoad)"
+      }
+    },
+    "ui:result/no-save": {
+      "key": "ui:result/no-save",
+      "id": "description-ui-result-no-save",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a09e9a0552462d52272c73d831eff3a60a4ef388b6661cfa349c73a7abdfec21",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No save",
+        "context": "Action result toast (DiamondExchange, DustEconomy, Gacha)"
+      }
+    },
+    "ui:result/no-skill-hexagon": {
+      "key": "ui:result/no-skill-hexagon",
+      "id": "description-ui-result-no-skill-hexagon",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4d876c0b065d05979659a267a77d4c182f54bf48a282cd39c9f010a9504fa206",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No skill hexagon",
+        "context": "Action result toast (SkillHexCart, SkillHexProgress)"
+      }
+    },
+    "ui:result/no-such-contract": {
+      "key": "ui:result/no-such-contract",
+      "id": "description-ui-result-no-such-contract",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2c4de82b3b6d8816d792df86b8d7224ba7fe5e2f357b4f93e7ec86bb1a2386fe",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No such contract",
+        "context": "Action result toast (Mercenaries)"
+      }
+    },
+    "ui:result/none-left": {
+      "key": "ui:result/none-left",
+      "id": "description-ui-result-none-left",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:416f71fbd0c8ccc6f5624a7a13c805782df97a2f9dc397401fe9707e47c3ff7e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "None left",
+        "context": "Action result toast (Camp, RecipeDiscovery)"
+      }
+    },
+    "ui:result/not-a-term-they-offer": {
+      "key": "ui:result/not-a-term-they-offer",
+      "id": "description-ui-result-not-a-term-they-offer",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:72b056e9dfeae5f4cba239ba54f2ebd2a83efe8d21a6901322ae43ecce181636",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Not a term they offer",
+        "context": "Action result toast (Mercenaries)"
+      }
+    },
+    "ui:result/not-enough-gold": {
+      "key": "ui:result/not-enough-gold",
+      "id": "description-ui-result-not-enough-gold",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8520b4bac20db190717ca3a2734388f1eb0df51e847770c776743f31491827c0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Not enough gold",
+        "context": "Action result toast (ArmorEnchanting, Bargains, Caravan, Crafting, Mercenaries, Paywall, Repair, Shop, SkillHexProgress, Summon)"
+      }
+    },
+    "ui:result/not-in-test-mode": {
+      "key": "ui:result/not-in-test-mode",
+      "id": "description-ui-result-not-in-test-mode",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8a20d5d40d8083a0fc6caf61bdecb33447bee4e080fe81ba93ebd9df90decda0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Not in Test Mode",
+        "context": "Action result toast (DiamondSummon, Gacha)"
+      }
+    },
+    "ui:result/not-on-the-board": {
+      "key": "ui:result/not-on-the-board",
+      "id": "description-ui-result-not-on-the-board",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4a7880e4ea1c4936a9a1baa877c928f6ed7a04e591cb11971ec7536f230caa4e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Not on the board",
+        "context": "Action result toast (Bounties, Mercenaries)"
+      }
+    },
+    "ui:result/not-on-the-board-yet": {
+      "key": "ui:result/not-on-the-board-yet",
+      "id": "description-ui-result-not-on-the-board-yet",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e52a9796ffabab53e01c1fcfb52d300a16cee872bad57909f3c4f7560a365ed0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Not on the board yet",
+        "context": "Action result toast (SkillHexProgress)"
+      }
+    },
+    "ui:result/not-under-way": {
+      "key": "ui:result/not-under-way",
+      "id": "description-ui-result-not-under-way",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4e4e496912e7a31a82d81ec9fa8c721c4e602bcedba29a42b91e3a09ad9a8c1f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Not under way",
+        "context": "Action result toast (Quests)"
+      }
+    },
+    "ui:result/nothing-equipped": {
+      "key": "ui:result/nothing-equipped",
+      "id": "description-ui-result-nothing-equipped",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4a869bdc93d9d1005f5632dc8cfbe5c5aac8c8ad899914f2339f5462c2092403",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nothing equipped",
+        "context": "Action result toast (Crafting, Equipment, Repair)"
+      }
+    },
+    "ui:result/nothing-to-buy": {
+      "key": "ui:result/nothing-to-buy",
+      "id": "description-ui-result-nothing-to-buy",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e89094a79955baa68458a10048981a10f6e2f8fb7c61d7bda3717406bff7c02c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nothing to buy",
+        "context": "Action result toast (Restock, Shop)"
+      }
+    },
+    "ui:result/nothing-to-repair": {
+      "key": "ui:result/nothing-to-repair",
+      "id": "description-ui-result-nothing-to-repair",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:33d576213310fdd41f94129e69d46f1b7485e868af6603ccfe4efedf8b36eb13",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nothing to repair",
+        "context": "Action result toast (Repair)"
+      }
+    },
+    "ui:result/nothing-to-salvage": {
+      "key": "ui:result/nothing-to-salvage",
+      "id": "description-ui-result-nothing-to-salvage",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:79a55b44339ff74f4c4fb26bde7185ed3a52c1831d1da0a2e4d79fad10298d6c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nothing to salvage",
+        "context": "Action result toast (Crafting)"
+      }
+    },
+    "ui:result/nowhere-to-camp": {
+      "key": "ui:result/nowhere-to-camp",
+      "id": "description-ui-result-nowhere-to-camp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8456448eb00576577908a46592891b3dbafbc383604d22e2a237527b8aeb7641",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nowhere to camp",
+        "context": "Action result toast (CampSupplies, Checkpoints)"
+      }
+    },
+    "ui:result/nowhere-to-rest": {
+      "key": "ui:result/nowhere-to-rest",
+      "id": "description-ui-result-nowhere-to-rest",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:af459962f3a96d3a154fd90476794a04e318a10feb57714e6dcce6504de9f656",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nowhere to rest",
+        "context": "Action result toast (Checkpoints, TravelRules)"
+      }
+    },
+    "ui:result/pick-an-amount": {
+      "key": "ui:result/pick-an-amount",
+      "id": "description-ui-result-pick-an-amount",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d34048c3b37beda6a481ce2cf77de37238e7553ecedce0caed7d419b67eb64b5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pick an amount",
+        "context": "Action result toast (DiamondExchange, DustEconomy)"
+      }
+    },
+    "ui:result/settlement-rest": {
+      "key": "ui:result/settlement-rest",
+      "id": "description-ui-result-settlement-rest",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cee5f9c28137d8b18010aca867584f1112e076db9c0914c43831dac4469cbccc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Rested at a settlement: the party is fully rested and Well Rested",
+        "context": "Action result toast (CampRoutine)"
+      }
+    },
+    "ui:result/slot-locked": {
+      "key": "ui:result/slot-locked",
+      "id": "description-ui-result-slot-locked",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5b039344155c46f05b3bb889a7f3ab61f980835c256cfdf9577cb42f329d97d4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Slot locked",
+        "context": "Action result toast (Abilities)"
+      }
+    },
+    "ui:result/the-party-fights-on": {
+      "key": "ui:result/the-party-fights-on",
+      "id": "description-ui-result-the-party-fights-on",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f657c7d34ab4188e1e6f22204dc4f5dce42c933240a43a13e8b9a6a970bf1524",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The party fights on",
+        "context": "Action result toast (CampRoutine)"
+      }
+    },
+    "ui:result/the-party-hasnt-reached-it": {
+      "key": "ui:result/the-party-hasnt-reached-it",
+      "id": "description-ui-result-the-party-hasnt-reached-it",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c800253e453f45c46d040fa3148ee012f51db2b819f3c12943584ac4b36943fe",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The party hasn't reached it",
+        "context": "Action result toast (Checkpoints)"
+      }
+    },
+    "ui:result/the-party-is-already-rested": {
+      "key": "ui:result/the-party-is-already-rested",
+      "id": "description-ui-result-the-party-is-already-rested",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:51e1dac676d9e4aae02114229448cc9e37f2bf749cea8d971b390c1c1206a124",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The party is already rested",
+        "context": "Action result toast (RestedPool)"
+      }
+    },
+    "ui:result/the-party-is-fully-rested": {
+      "key": "ui:result/the-party-is-fully-rested",
+      "id": "description-ui-result-the-party-is-fully-rested",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:30fc609b9633b3401195d998b3fd764becda4b949f5f6b4e0e89545defd75a91",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The party is fully rested",
+        "context": "Action result toast (Camp, TravelRules)"
+      }
+    },
+    "ui:result/the-party-is-rested": {
+      "key": "ui:result/the-party-is-rested",
+      "id": "description-ui-result-the-party-is-rested",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4f20f441eaea88d938ce693e32d6557e89576f948953ed7244e15247f9f753f5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The party is rested.",
+        "context": "Action result toast (RestedPool)"
+      }
+    },
+    "ui:result/unequipped": {
+      "key": "ui:result/unequipped",
+      "id": "description-ui-result-unequipped",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d707959a28feb7425663f8e9ffb53c3660e6f27ace4a19563b8dfd8d57fa9c5f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Unequipped",
+        "context": "Action result toast (Equipment)"
+      }
+    },
+    "ui:result/you-dont-have-that-many": {
+      "key": "ui:result/you-dont-have-that-many",
+      "id": "description-ui-result-you-dont-have-that-many",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a4b23eabf117747e083da76d8335e7226043abec587fc1d0b1dd66668da4d802",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "You don't have that many",
+        "context": "Action result toast (Shop)"
+      }
+    },
     "ui:results/a-foe": {
       "key": "ui:results/a-foe",
       "id": "description-ui-results-a-foe",

@@ -47,7 +47,7 @@ namespace Convergence.Meta
         public static Result Join(ContentDb c, HeroSave h)
         {
             var board = Board(c);
-            if (board == null || h == null) return Result.Fail("No skill hexagon");
+            if (board == null || h == null) return Result.Fail(c.Ui("result/no-skill-hexagon"));
             if (h.HexNodes == null) h.HexNodes = new List<string>();
             if (h.HexNodes.Count > 0) return Result.Fail("Already on the board");
             var start = board.StartOf(h.ClassId);
@@ -61,10 +61,10 @@ namespace Convergence.Meta
         public static Result Buy(ContentDb c, HeroSave h, (int Q, int R) pt)
         {
             var board = Board(c);
-            if (board == null || h == null) return Result.Fail("No skill hexagon");
+            if (board == null || h == null) return Result.Fail(c.Ui("result/no-skill-hexagon"));
             var owned = Owned(h);
-            if (owned.Owns(pt)) return Result.Fail("Already owned");
-            if (owned.Count == 0) return Result.Fail("Not on the board yet");
+            if (owned.Owns(pt)) return Result.Fail(c.Ui("result/already-owned"));
+            if (owned.Count == 0) return Result.Fail(c.Ui("result/not-on-the-board-yet"));
             if (!board.CanTake(owned.Nodes, pt)) return Result.Fail("Not next to a node you own");
             int price = board.Price(pt);
             if (h.SkillPoints < price) return Result.Fail("Not enough skill points");
@@ -78,11 +78,11 @@ namespace Convergence.Meta
         public static Result BuyRoute(ContentDb c, HeroSave h, (int Q, int R) target)
         {
             var board = Board(c);
-            if (board == null || h == null) return Result.Fail("No skill hexagon");
+            if (board == null || h == null) return Result.Fail(c.Ui("result/no-skill-hexagon"));
             var owned = Owned(h);
             var route = board.CheapestRoute(owned.Nodes, target);
-            if (route == null) return Result.Fail("Can't reach that");
-            if (route.Count == 0) return Result.Fail("Already owned");
+            if (route == null) return Result.Fail(c.Ui("result/cant-reach-that"));
+            if (route.Count == 0) return Result.Fail(c.Ui("result/already-owned"));
             int cost = board.SpCost(route, owned.Nodes);
             if (h.SkillPoints < cost) return Result.Fail($"Needs {cost} skill points ({h.SkillPoints} now)");
             foreach (var pt in route)
@@ -98,12 +98,12 @@ namespace Convergence.Meta
         public static Result BuyPlan(ContentDb c, HeroSave h, IReadOnlyList<(int Q, int R)> plan)
         {
             var board = Board(c);
-            if (board == null || h == null) return Result.Fail("No skill hexagon");
+            if (board == null || h == null) return Result.Fail(c.Ui("result/no-skill-hexagon"));
             if (plan == null || plan.Count == 0) return Result.Fail("The list is empty");
             var owned = Owned(h);
-            if (owned.Count == 0) return Result.Fail("Not on the board yet");
+            if (owned.Count == 0) return Result.Fail(c.Ui("result/not-on-the-board-yet"));
             var todo = plan.Where(pt => !owned.Owns(pt)).Distinct().ToList();
-            if (todo.Count == 0) return Result.Fail("Already owned");
+            if (todo.Count == 0) return Result.Fail(c.Ui("result/already-owned"));
             if (!SkillHexCart.ValidOrder(board, owned.Nodes, todo)) return Result.Fail("The list no longer connects");
             int cost = board.SpCost(todo, owned.Nodes);
             if (h.SkillPoints < cost) return Result.Fail($"Needs {cost} skill points ({h.SkillPoints} now)");
@@ -204,16 +204,16 @@ namespace Convergence.Meta
         /// pieces go to the bag.</remarks>
         public static Result Respec(ContentDb c, SaveData s, HeroSave h, bool unequipUnusable = false)
         {
-            if (h == null) return Result.Fail("No hero");
+            if (h == null) return Result.Fail(c.Ui("result/no-hero"));
             var board = Board(c);
-            if (board == null) return Result.Fail("No skill hexagon");
+            if (board == null) return Result.Fail(c.Ui("result/no-skill-hexagon"));
             var closed = RespecClosed(s);
             if (closed != null) return Result.Fail(closed);
             var refunded = Refundable(c, h);
             if (refunded.Count == 0) return Result.Fail("No board nodes bought yet");
             int refund = refunded.Sum(board.Price);
             int cost = RespecCost(h);
-            if (s.Gold < cost) return Result.Fail("Not enough gold");
+            if (s.Gold < cost) return Result.Fail(c.Ui("result/not-enough-gold"));
             var lost = GearLostOnRespec(c, h);
             if (lost.Count > 0 && !unequipUnusable)
                 return Result.Fail("Respec would leave gear this hero can't use: " + string.Join(", ", lost.Select(g => c.TryItem(g.ItemId)?.Name ?? g.ItemId)));

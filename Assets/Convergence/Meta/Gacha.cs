@@ -172,14 +172,14 @@ namespace Convergence.Meta
 
         public static Result CanPull(ContentDb c, SaveData s, BannerDef banner, int count)
         {
-            if (s == null) return Result.Fail("No save");
-            if (s.TestMode) return Result.Fail("Not in Test Mode");
+            if (s == null) return Result.Fail(c.Ui("result/no-save"));
+            if (s.TestMode) return Result.Fail(c.Ui("result/not-in-test-mode"));
             if (banner == null) return Result.Fail("No such banner");
             if (count != 1 && count != banner.MultiCount) return Result.Fail($"A pull is x1 or x{banner.MultiCount}");
             var allowed = LootBoxPolicy.Allows(s, banner, count);
             if (!allowed.Ok) return allowed;
-            if (Pool(c, s, banner).Count == 0) return Result.Fail("No one is left to answer");
-            if (Paywall.Pending(s, PaywallKind.Summon) != null) return Result.Fail("A summoning is already under way");
+            if (Pool(c, s, banner).Count == 0) return Result.Fail(c.Ui("result/no-one-is-left-to-answer"));
+            if (Paywall.Pending(s, PaywallKind.Summon) != null) return Result.Fail(c.Ui("result/a-summoning-is-already-under-way"));
             var (_, shards) = Price(s, banner, count);
             return shards > 0 ? DiamondExchange.CanPay(s, shards) : Result.Success();
         }

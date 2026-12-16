@@ -43,11 +43,11 @@ namespace Convergence.Meta
 
         public static Result CanDraw(ContentDb c, SaveData s)
         {
-            if (s.TestMode) return Result.Fail("Not in Test Mode");
+            if (s.TestMode) return Result.Fail(c.Ui("result/not-in-test-mode"));
             var allowed = LootBoxPolicy.AllowsDraw(s);
             if (!allowed.Ok) return allowed;
-            if (Pool(c, s).Count == 0) return Result.Fail("No one is left to answer");
-            if (Paywall.Pending(s, PaywallKind.Summon) != null) return Result.Fail("A summoning is already under way");
+            if (Pool(c, s).Count == 0) return Result.Fail(c.Ui("result/no-one-is-left-to-answer"));
+            if (Paywall.Pending(s, PaywallKind.Summon) != null) return Result.Fail(c.Ui("result/a-summoning-is-already-under-way"));
             if (SummonTickets.Have(s) > 0) return Result.Success();
             return DiamondExchange.CanPay(s, Price);
         }

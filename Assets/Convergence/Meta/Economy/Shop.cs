@@ -102,8 +102,8 @@ namespace Convergence.Meta
             var lines = Lines(c, cart);
             if (lines == null) return Result.Fail(unknown);
             int total = lines.Sum(kv => kv.Value * kv.Key.BaseCost);
-            if (total <= 0) return Result.Fail("Nothing to buy");
-            if (total > s.Gold) return Result.Fail("Not enough gold");
+            if (total <= 0) return Result.Fail(c.Ui("result/nothing-to-buy"));
+            if (total > s.Gold) return Result.Fail(c.Ui("result/not-enough-gold"));
             foreach (var kv in lines)
             {
                 var i = kv.Key;
@@ -119,10 +119,10 @@ namespace Convergence.Meta
         public static Result Sell(ContentDb c, SaveData s, Dictionary<string, int> cart)
         {
             var lines = Lines(c, cart);
-            if (lines == null) return Result.Fail("You don't have that many");
+            if (lines == null) return Result.Fail(c.Ui("result/you-dont-have-that-many"));
             foreach (var kv in lines)
             {
-                if (kv.Value > s.Count(kv.Key.Id)) return Result.Fail("You don't have that many");
+                if (kv.Value > s.Count(kv.Key.Id)) return Result.Fail(c.Ui("result/you-dont-have-that-many"));
                 if (kv.Value > 0 && !CanSell(kv.Key)) return Result.Fail($"The Merchant won't buy {kv.Key.Name}");
             }
             int total = CartTotal(c, cart, true, s);

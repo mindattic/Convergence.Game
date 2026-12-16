@@ -55,8 +55,8 @@ namespace Convergence.Meta
         /// <summary>Exchanges gold for <paramref name="dust"/> Dust, instantly, at <see cref="GoldPerDust"/>.</summary>
         public static Result Buy(ContentDb c, SaveData s, int dust)
         {
-            if (s == null) return Result.Fail("No save");
-            if (dust <= 0) return Result.Fail("Pick an amount");
+            if (s == null) return Result.Fail(c.Ui("result/no-save"));
+            if (dust <= 0) return Result.Fail(c.Ui("result/pick-an-amount"));
             if (Room(c, s) < dust) return Result.Fail($"Can't hold that much {DustName}");
             int gold = GoldFor(dust);
             if (s.Gold < gold) return Result.Fail($"Not enough gold: {gold:N0} G for {dust:N0} {DustName}");
@@ -76,8 +76,8 @@ namespace Convergence.Meta
         /// Aetherist's counter. Dust under a whole Shard's worth stays banked for next time. Takes nothing on failure.</summary>
         public static Result Refine(ContentDb c, SaveData s, int shards)
         {
-            if (s == null) return Result.Fail("No save");
-            if (shards <= 0) return Result.Fail("Pick an amount");
+            if (s == null) return Result.Fail(c.Ui("result/no-save"));
+            if (shards <= 0) return Result.Fail(c.Ui("result/pick-an-amount"));
             int dust = shards * DustPerShard;
             if (Have(s) < dust) return Result.Fail($"Not enough {DustName}: {dust - Have(s):N0} more needed");
             if (DiamondExchange.Room(c, s) < shards) return Result.Fail($"Can't hold that many {ShardText.Plural}");

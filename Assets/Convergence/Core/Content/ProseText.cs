@@ -558,7 +558,19 @@ namespace Convergence.Core.Content
             "camp/hint/make-camp", "camp/value/ability-ready", "camp/hint/opens-at", "camp/hint/opens-after",
             "camp/hint/opens-later", "camp/hint/joins-at", "camp/hint/joins-after", "camp/hint/joins-later",
             "camp/hint/workshop-at", "camp/hint/workshop-after", "camp/hint/workshop", "camp/arrival/joins",
-            "camp/arrival/opens", "vendor/settlement/name", "vendor/settlement/buy-caption", "nav/home"
+            "camp/arrival/opens", "vendor/settlement/name", "vendor/settlement/buy-caption", "nav/home",
+            "result/not-enough-gold", "result/no-save", "result/no-skill-hexagon", "result/cant-carry-more",
+            "result/already-owned", "result/cant-be-salvaged", "result/nowhere-to-camp", "result/no-camp-kit",
+            "result/pick-an-amount", "result/a-summoning-is-already-under-way", "result/cant-reach-that",
+            "result/nothing-equipped", "result/not-on-the-board", "result/settlement-rest",
+            "result/the-party-fights-on", "result/nowhere-to-rest", "result/the-party-hasnt-reached-it",
+            "result/no-road-here", "result/not-in-test-mode", "result/no-one-is-left-to-answer",
+            "result/not-a-term-they-offer", "result/no-such-contract", "result/already-under-way",
+            "result/not-under-way", "result/the-party-is-already-rested", "result/not-on-the-board-yet",
+            "result/no-hero", "result/the-party-is-fully-rested", "result/missing-materials", "result/none-left",
+            "result/nothing-to-salvage", "result/nothing-to-repair", "result/already-in-top-shape",
+            "result/nothing-to-buy", "result/you-dont-have-that-many", "result/slot-locked", "result/unequipped",
+            "result/the-party-is-rested"
         };
 
         /// <summary>GG-T936: prefix of a Codex entry's body key, "codex:&lt;kind&gt;/&lt;id&gt;" (<see cref="CodexDef.TextKey"/>).</summary>

@@ -72,12 +72,12 @@ namespace Convergence.Meta
         public static PaywallJob Pending(SaveData s, PaywallKind kind) => s?.Jobs.FirstOrDefault(j => j.Kind == kind);
 
         /// <summary>Takes the gold and starts the clock. One job of each kind at a time.</summary>
-        public static Result Start(SaveData s, PaywallKind kind, string arg, DateTime now, out PaywallJob job)
+        public static Result Start(ContentDb c, SaveData s, PaywallKind kind, string arg, DateTime now, out PaywallJob job)
         {
             job = null;
-            if (Pending(s, kind) != null) return Result.Fail("Already under way");
+            if (Pending(s, kind) != null) return Result.Fail(c.Ui("result/already-under-way"));
             int cost = Cost(kind, s);
-            if (s.Gold < cost) return Result.Fail("Not enough gold");
+            if (s.Gold < cost) return Result.Fail(c.Ui("result/not-enough-gold"));
             s.Gold -= cost;
             job = new PaywallJob { Kind = kind, Arg = arg, StartedUtc = now, Seconds = Duration(kind, s), Paid = cost };
             s.Jobs.Add(job);

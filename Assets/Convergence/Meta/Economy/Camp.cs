@@ -22,13 +22,13 @@ namespace Convergence.Meta
         {
             var item = c.TryItem(itemId);
             if (!UsableAtCamp(item)) return Result.Fail("Can't use that here");
-            if (s.Count(itemId) < 1) return Result.Fail("None left");
+            if (s.Count(itemId) < 1) return Result.Fail(c.Ui("result/none-left"));
             if (HealsWholeParty(item))
             {
                 if (s.Roster.All(h => Inn.MissingHp(c, s, h) == 0)) return Result.Fail("Everyone is healthy");
                 s.HealRoster();
                 s.AddItem(itemId, -1);
-                return Result.Success("The party is fully rested");
+                return Result.Success(c.Ui("result/the-party-is-fully-rested"));
             }
             var hero = s.Hero(heroId);
             if (hero == null) return Result.Fail("Pick a hero");

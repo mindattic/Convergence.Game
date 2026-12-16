@@ -172,8 +172,8 @@ namespace Convergence.Meta
         {
             if (slot < 0 || slot >= Progression.MaxBarSlots) return Result.Fail("No such slot");
             if (h != null && h.Domesticated && entry != null) return Result.Fail("A tamed monster fights on instinct"); // GG-T303: no bar
-            if (slot >= Progression.UnlockedSlots(s)) return Result.Fail("Slot locked");
-            if (h == null) return Result.Fail("No hero");
+            if (slot >= Progression.UnlockedSlots(s)) return Result.Fail(c.Ui("result/slot-locked"));
+            if (h == null) return Result.Fail(c.Ui("result/no-hero"));
             PadBar(h); // GG-T2576: a short (trimmed or old) bar is filled out before a slot is written
             if (entry != null)
             {

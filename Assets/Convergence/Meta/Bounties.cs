@@ -88,7 +88,7 @@ namespace Convergence.Meta
         public static Result Take(ContentDb c, SaveData s, string id)
         {
             var b = Def(c, id);
-            if (b == null || !Offers(c, s).Contains(b)) return Result.Fail("Not on the board");
+            if (b == null || !Offers(c, s).Contains(b)) return Result.Fail(c.Ui("result/not-on-the-board"));
             s.Bounty.Taken.Add(b.Id);
             s.Bounty.Used = true;
             return Result.Success($"Hunting {b.Name}");

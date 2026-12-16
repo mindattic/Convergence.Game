@@ -125,7 +125,7 @@ namespace Convergence.Meta
             var board = SkillHexProgress.Board(c);
             if (plan.Join) { var j = SkillHexProgress.Join(c, h); if (!j.Ok) return j; }
             var route = board.CheapestRoute(SkillHexProgress.Owned(h).Nodes, plan.Node);
-            if (route == null) return Result.Fail("Can't reach that");
+            if (route == null) return Result.Fail(c.Ui("result/cant-reach-that"));
             foreach (var pt in route)
             {
                 int price = board.Price(pt);

@@ -102,9 +102,9 @@ namespace Convergence.Meta
             if (item == null || item.Durability <= 0) return Result.Fail("That can't hold an enchant");
             if (piece.Enchant == e.Id) return Result.Fail($"Already bound with {e.Name}");
             if (!IsUnlocked(s, e)) return Result.Fail($"Requires {StationProgress.TierName(e.Tier)}");
-            if (!HasInputs(s, e)) return Result.Fail("Missing materials");
+            if (!HasInputs(s, e)) return Result.Fail(c.Ui("result/missing-materials"));
             int gold = Gold(c, s, e);
-            if (s.Gold < gold) return Result.Fail("Not enough gold");
+            if (s.Gold < gold) return Result.Fail(c.Ui("result/not-enough-gold"));
             s.Gold -= gold;
             foreach (var ic in e.Inputs) s.AddItem(ic.Item, -ic.Count);
             string replaced = c.TryArmorEnchant(piece.Enchant)?.Name;
