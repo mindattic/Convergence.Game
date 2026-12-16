@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using Newtonsoft.Json;
 
 namespace Convergence.Core.Content
 {
@@ -121,15 +120,8 @@ namespace Convergence.Core.Content
 
         public static void Load(ContentDb db, Func<string, string> readText)
         {
-            foreach (var file in ContentLoader.ReadList<string>(readText, IndexFile))
+            foreach (var (file, name, s) in ContentLoader.ReadIndexed<StorylineDef>(db, readText, Folder))
             {
-                if (string.IsNullOrWhiteSpace(file)) { db.LoadProblems.Add($"{IndexFile}.json: an empty entry"); continue; }
-                var name = $"{Folder}/{file}";
-                var text = readText(name);
-                if (string.IsNullOrWhiteSpace(text)) { db.LoadProblems.Add($"{IndexFile}.json: '{file}' is missing or empty"); continue; }
-                StorylineDef s;
-                try { s = JsonConvert.DeserializeObject<StorylineDef>(text, ContentLoader.Settings); }
-                catch (Exception e) { throw new FormatException($"Content file '{name}.json' is invalid: {e.Message}", e); }
                 if (s == null) { db.LoadProblems.Add($"{name}.json: empty storyline"); continue; }
                 if (!string.Equals(s.Id, file, StringComparison.OrdinalIgnoreCase)) db.LoadProblems.Add($"storyline {s.Id}: its file is {name}.json");
                 if (string.IsNullOrWhiteSpace(s.Id) || db.Storylines.ContainsKey(s.Id)) { db.LoadProblems.Add($"{name}.json: empty or repeated storyline id '{s.Id}'"); continue; }
@@ -313,7 +305,7 @@ namespace Convergence.Core.Content
             if (p.Party == null || p.Party.Count == 0 || p.Party.Count > 4) problems.Add($"{at}: party must hold 1-4 heroes");
             foreach (var h in p.Party ?? new List<StoryHeroDef>())
             {
-                if (db.TryClass(h?.Class) == null) { problems.Add($"{at}: unknown class '{h?.Class}'"); continue; }
+                if (!new ValidationRefs(db, problems).RequiredClass(h?.Class, at)) continue;
                 if (h.Weapon != null && db.TryItem(h.Weapon) == null) problems.Add($"{at} {h.Class}: unknown weapon '{h.Weapon}'");
                 if (h.ArmorSet != null && !db.ArmorSets.ContainsKey(h.ArmorSet)) problems.Add($"{at} {h.Class}: unknown armor set '{h.ArmorSet}'");
                 if (h.ArmorEnchant != null && db.TryArmorEnchant(h.ArmorEnchant) == null) problems.Add($"{at} {h.Class}: unknown armor enchant '{h.ArmorEnchant}'");

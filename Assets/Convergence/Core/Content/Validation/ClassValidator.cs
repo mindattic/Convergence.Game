@@ -116,7 +116,7 @@ namespace Convergence.Core.Content
             if (s.Effect == SupportEffect.Buff)
             {
                 if (string.IsNullOrEmpty(s.Buff)) p.Add($"{who}: a Buff support needs a Buff id");
-                else if (!db.Buffs.ContainsKey(s.Buff)) p.Add($"{who} support: unknown buff '{s.Buff}'");
+                else new ValidationRefs(db, p).Buff(s.Buff, $"{who} support");
             }
             if ((s.Effect == SupportEffect.Heal || s.Effect == SupportEffect.Haste || s.Effect == SupportEffect.Mana) && s.Magnitude <= 0f)
                 p.Add($"{who}: a {s.Effect} support needs a positive magnitude");

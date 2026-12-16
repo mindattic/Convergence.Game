@@ -95,7 +95,7 @@ namespace Convergence.Core.Content
             foreach (var kv in s.Abilities)
             {
                 Need(kv.Value, $"ability {kv.Key}");
-                if (!db.Abilities.ContainsKey(kv.Key)) p.Add($"attacktypes: unknown ability '{kv.Key}'");
+                new ValidationRefs(db, p).Ability(kv.Key, "attacktypes");
             }
             foreach (var kv in s.Notes) Need(kv.Value, $"note {kv.Key}");
             var families = new HashSet<string>(db.Classes.Keys.Select(Family), StringComparer.OrdinalIgnoreCase);

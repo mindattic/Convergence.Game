@@ -20,15 +20,11 @@ namespace Convergence.Core.Content
 
         public static void Load(ContentDb db, Func<string, string> readText)
         {
-            foreach (var file in ContentLoader.ReadList<string>(readText, IndexFile))
+            foreach (var (file, name, battles) in ContentLoader.ReadIndexed<List<LibraryBattle>>(db, readText, Folder))
             {
-                if (string.IsNullOrWhiteSpace(file)) { db.LoadProblems.Add($"{IndexFile}.json: an empty entry"); continue; }
-                var name = $"{Folder}/{file}";
-                var text = readText(name);
-                if (string.IsNullOrWhiteSpace(text)) { db.LoadProblems.Add($"{IndexFile}.json: '{file}' is missing or empty"); continue; }
                 int slash = file.IndexOf('/');
                 var folder = slash > 0 ? file.Substring(0, slash) : null;
-                foreach (var b in ContentLoader.ReadList<LibraryBattle>(_ => text, name))
+                foreach (var b in battles ?? new List<LibraryBattle>())
                 {
                     if (b == null) { db.LoadProblems.Add($"{name}.json: a null battle"); continue; }
                     if (b.Stage != null)
@@ -86,7 +82,7 @@ namespace Convergence.Core.Content
         static void Spawn(ContentDb db, SpawnDef e, HashSet<(int, int)> blocks, string w, List<string> p)
         {
             if (e == null) { p.Add($"{w}: a null spawn"); return; }
-            if (db.TryClass(e.Class) == null) p.Add($"{w}: unknown class '{e.Class}'");
+            new ValidationRefs(db, p).RequiredClass(e.Class, w);
             if (e.Level < 1 || e.Level > MaxLevel) p.Add($"{w}: '{e.Class}' Level {e.Level} outside 1..{MaxLevel}");
             if (e.DelayTicks < 0) p.Add($"{w}: '{e.Class}' DelayTicks can't be negative");
             bool random = e.X == -1 && e.Y == -1;

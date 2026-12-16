@@ -153,7 +153,7 @@ namespace Convergence.Core.Content
                     case DialogueConditionType.FlagNotSet:
                         if (string.IsNullOrEmpty(c.Id)) p.Add($"{where}: {c.Type} needs a flag Id"); break;
                     case DialogueConditionType.HasItem:
-                        if (!db.Items.ContainsKey(c.Id ?? "")) p.Add($"{where}: unknown item '{c.Id}'"); break;
+                        new ValidationRefs(db, p).RequiredItem(c.Id, where); break;
                     case DialogueConditionType.GoldAtLeast:
                         if (c.Amount <= 0) p.Add($"{where}: GoldAtLeast needs a positive Amount"); break;
                     case DialogueConditionType.PartyHas:
@@ -194,7 +194,7 @@ namespace Convergence.Core.Content
                     case DialogueEffectType.GrantGold:
                         if (e.Amount == 0) p.Add($"{where}: GrantGold needs a non-zero Amount"); break;
                     case DialogueEffectType.GrantItem:
-                        if (!db.Items.ContainsKey(e.Id ?? "")) p.Add($"{where}: unknown item '{e.Id}'");
+                        new ValidationRefs(db, p).RequiredItem(e.Id, where);
                         if (e.Amount < 0) p.Add($"{where}: GrantItem can't take items away"); break;
                     case DialogueEffectType.RecruitHero:
                         if (!IsHero(e.Id)) p.Add($"{where}: RecruitHero needs a hero class, has '{e.Id}'"); break;
@@ -236,7 +236,7 @@ namespace Convergence.Core.Content
                 else if (s.Class == "$with") { if (!talkWithHero) p.Add($"{w} speaker {s.Id}: \"$with\" only fits a Talk with a party member"); }
                 else if (s.Class == "$hero") { if (!bindsHero) p.Add($"{w} speaker {s.Id}: \"$hero\" only fits a Joined scene, a Meeting or a generic Cohesion scene"); }
                 else if (s.Class == "$recruit") { if (!joinsHero) p.Add($"{w} speaker {s.Id}: \"$recruit\" needs a JoinHero effect in this dialogue"); }
-                else if (s.Class != null) { if (db.TryClass(s.Class) == null) p.Add($"{w} speaker {s.Id}: unknown class '{s.Class}'"); }
+                else if (s.Class != null) new ValidationRefs(db, p).Class(s.Class, $"{w} speaker {s.Id}");
                 else if (string.IsNullOrEmpty(s.Portrait) || string.IsNullOrEmpty(s.Name)) p.Add($"{w} speaker {s.Id}: needs a Class, or a Name and a Portrait");
                 // A speaker's Portrait names the class whose art it shows (GG-T557), or (GG-T570) a Portraits/ file no class
                 // draws: a Camp NPC with art of its own (the Aetherist, aetherist-00), which must then be on disk.

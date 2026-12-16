@@ -72,7 +72,7 @@ namespace Convergence.Core.Content
                 if (db.TryClass(r.Hero)?.Team != Team.Hero) p.Add($"{w}: '{r.Hero}' is not a hero class");
                 else if (heroes.TryGetValue(r.Hero, out var other)) p.Add($"{w}: hero '{r.Hero}' already asks in request {other}");
                 else heroes[r.Hero] = r.Id;
-                if (db.TryItem(r.Item) == null) p.Add($"{w}: unknown item '{r.Item}'");
+                new ValidationRefs(db, p).RequiredItem(r.Item, w);
                 bool entryOk = order.TryGetValue(r.Entry ?? "", out int at);
                 if (!entryOk) p.Add($"{w}: entry '{r.Entry}' is not a Stage entry of any campaign region");
                 if (!order.TryGetValue(r.Source ?? "", out int from)) { p.Add($"{w}: source '{r.Source}' is not a Stage entry of any campaign region"); continue; }

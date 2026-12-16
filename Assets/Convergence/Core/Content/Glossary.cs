@@ -232,9 +232,9 @@ namespace Convergence.Core.Content
                 }
                 switch (e.LinkKind)
                 {
-                    case GlossaryLinkKind.Buff: if (db.TryBuff(e.LinkId) == null) p.Add($"{w}: unknown buff '{e.LinkId}'"); break;
-                    case GlossaryLinkKind.Ability: if (db.TryAbility(e.LinkId) == null) p.Add($"{w}: unknown ability '{e.LinkId}'"); break;
-                    case GlossaryLinkKind.Item: if (db.TryItem(e.LinkId) == null) p.Add($"{w}: unknown item '{e.LinkId}'"); break;
+                    case GlossaryLinkKind.Buff: new ValidationRefs(db, p).RequiredBuff(e.LinkId, w); break;
+                    case GlossaryLinkKind.Ability: new ValidationRefs(db, p).RequiredAbility(e.LinkId, w); break;
+                    case GlossaryLinkKind.Item: new ValidationRefs(db, p).RequiredItem(e.LinkId, w); break;
                     case GlossaryLinkKind.Stat: if (!Stats.IsName(e.LinkId)) p.Add($"{w}: unknown stat '{e.LinkId}'"); break;
                     default: if (e.LinkId != null) p.Add($"{w}: LinkId without a LinkKind"); break;
                 }

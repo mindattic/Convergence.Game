@@ -92,15 +92,14 @@ namespace Convergence.Core.Content
                 switch (o.Kind)
                 {
                     case QuestObjectiveKind.ClearStage:
-                        if (o.Id == null || !db.Stages.ContainsKey(o.Id)) p.Add($"{w}: unknown stage '{o.Id}'");
-                        else if (!IsStageEntry(db, o.Id)) p.Add($"{w}: stage '{o.Id}' is not a Stage entry of any campaign region");
+                        if (new ValidationRefs(db, p).RequiredStage(o.Id, w) && !IsStageEntry(db, o.Id)) p.Add($"{w}: stage '{o.Id}' is not a Stage entry of any campaign region");
                         if (o.MaxHeroes < 0) p.Add($"{w}: MaxHeroes can't be negative");
                         break;
                     case QuestObjectiveKind.Defeat:
                         if (db.TryClass(o.Id)?.Team != Team.Enemy) p.Add($"{w}: Defeat needs an enemy class, has '{o.Id}'");
                         break;
                     case QuestObjectiveKind.Bring:
-                        if (db.TryItem(o.Id) == null) p.Add($"{w}: unknown item '{o.Id}'");
+                        new ValidationRefs(db, p).RequiredItem(o.Id, w);
                         break;
                     case QuestObjectiveKind.Flag:
                         if (string.IsNullOrEmpty(o.Id)) p.Add($"{w}: Flag needs a flag Id");

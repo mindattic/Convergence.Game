@@ -43,7 +43,7 @@ namespace Convergence.Core.Content
                 foreach (var s in t.Stages)
                 {
                     if (s == null) p.Add($"theme {t.Id}: a null entry in Stages");
-                    else if (!db.Stages.ContainsKey(s)) p.Add($"theme {t.Id}: unknown stage '{s}'");
+                    else if (!need.Stage(s, $"theme {t.Id}")) continue;
                     else if (stageThemeOwner.TryGetValue(s, out var owner)) p.Add($"theme {t.Id}: stage '{s}' already belongs to theme '{owner}'");
                     else stageThemeOwner[s] = t.Id;
                 }
@@ -55,7 +55,7 @@ namespace Convergence.Core.Content
                 var listed = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
                 foreach (var d in ids ?? new List<string>())
                 {
-                    if (d == null || !db.Stages.ContainsKey(d)) { p.Add($"campaign {list}: unknown stage '{d}'"); continue; }
+                    if (!need.RequiredStage(d, $"campaign {list}")) continue;
                     if (!listed.Add(d)) p.Add($"campaign {list}: stage '{d}' listed twice");
                     drills.Add(d);
                     if (stageThemeOwner.TryGetValue(d, out var owner)) p.Add($"campaign {list}: stage '{d}' also belongs to theme '{owner}'");

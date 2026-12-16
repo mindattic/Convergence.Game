@@ -40,28 +40,17 @@ namespace Convergence.Core.Content
             AddAll(db.Items, ReadList<ItemDef>(readText, "items"), c => c.Id);
             AddAll(db.Recipes, ReadList<RecipeDef>(readText, "recipes"), c => c.Id);
             AddAll(db.DropTables, ReadList<DropTableDef>(readText, "droptables"), c => c.Id);
-            var encounters = ReadList<EncounterGroupDef>(readText, "encounters");
-            AddAll(db.Encounters, encounters, x => x.Id);
-            db.EncounterOrder.AddRange(encounters);
+            AddOrdered(db.Encounters, db.EncounterOrder, ReadList<EncounterGroupDef>(readText, "encounters"), x => x.Id);
             var stages = ReadList<StageDef>(readText, "stages");
             foreach (var st in stages) ResolveGroups(db, st, $"stage {st.Id}");
-            AddAll(db.Stages, stages, c => c.Id);
-            db.StageOrder.AddRange(stages);
+            AddOrdered(db.Stages, db.StageOrder, stages, x => x.Id);
             AddAll(db.Traps, ReadList<TrapDef>(readText, "traps"), c => c.Id);
             AddAll(db.Bounties, ReadList<BountyDef>(readText, "bounties"), c => c.Id);
-            var offers = ReadList<OfferDef>(readText, "offers");
-            AddAll(db.Offers, offers, x => x.Id);
-            db.OfferOrder.AddRange(offers);
-            var banners = ReadList<BannerDef>(readText, "banners"); // GG-T1418
-            AddAll(db.Banners, banners, x => x.Id);
-            db.BannerOrder.AddRange(banners);
-            var seasons = ReadList<SeasonDef>(readText, "seasons"); // GG-T1462
-            AddAll(db.Seasons, seasons, x => x.Id);
-            db.SeasonOrder.AddRange(seasons);
+            AddOrdered(db.Offers, db.OfferOrder, ReadList<OfferDef>(readText, "offers"), x => x.Id);
+            AddOrdered(db.Banners, db.BannerOrder, ReadList<BannerDef>(readText, "banners"), x => x.Id); // GG-T1418
+            AddOrdered(db.Seasons, db.SeasonOrder, ReadList<SeasonDef>(readText, "seasons"), x => x.Id); // GG-T1462
             AddAll(db.Enchants, ReadList<EnchantDef>(readText, "enchants"), c => c.Id);
-            var armorEnchants = ReadList<ArmorEnchantDef>(readText, "armorenchants");
-            AddAll(db.ArmorEnchants, armorEnchants, x => x.Id);
-            db.ArmorEnchantOrder.AddRange(armorEnchants);
+            AddOrdered(db.ArmorEnchants, db.ArmorEnchantOrder, ReadList<ArmorEnchantDef>(readText, "armorenchants"), x => x.Id);
             db.Campaign = ReadOne<CampaignDef>(readText, "campaign") ?? new CampaignDef();
             db.Vfx = ReadOne<VfxStyleSheet>(readText, "vfxstyle") ?? new VfxStyleSheet();
             db.VfxPrefabs = ReadOne<VfxCatalog>(readText, "vfx") ?? new VfxCatalog();
@@ -78,9 +67,7 @@ namespace Convergence.Core.Content
             db.Mercenaries.AddRange(ReadList<MercenaryDef>(readText, "mercenaries"));
             db.Factions.AddRange(ReadList<FactionDef>(readText, "factions"));
             db.Requests.AddRange(ReadList<RequestDef>(readText, "requests")); // GG-T2621
-            var breeds = ReadList<BreedDef>(readText, "breeds"); // GG-T1774
-            AddAll(db.Breeds, breeds, x => x.Id);
-            db.BreedOrder.AddRange(breeds);
+            AddOrdered(db.Breeds, db.BreedOrder, ReadList<BreedDef>(readText, "breeds"), x => x.Id); // GG-T1774
             var families = readText("families"); // GG-T971: only a missing file is reported, not a hand-built ContentDb
             db.FamiliesFileMissing = string.IsNullOrWhiteSpace(families);
             db.Families.AddRange(ReadList<FamilyDef>(readText, "families"));
@@ -95,19 +82,11 @@ namespace Convergence.Core.Content
             AddAll(db.Caravan, ReadList<CaravanUpgradeDef>(readText, "caravan"), x => x.Id);
             AddAll(db.Settlements, ReadList<SettlementDef>(readText, "settlements"), x => x.Id); // GG-T2678
             AddAll(db.Pickups, ReadList<PickupDef>(readText, "pickups"), x => x.Id);
-            var dialogues = ReadList<DialogueDef>(readText, "dialogues");
-            AddAll(db.Dialogues, dialogues, x => x.Id);
-            db.DialogueOrder.AddRange(dialogues);
-            var quests = ReadList<QuestDef>(readText, "quests");
-            AddAll(db.Quests, quests, x => x.Id);
-            db.QuestOrder.AddRange(quests);
-            var sets = ReadList<ArmorSetDef>(readText, "armorsets");
-            AddAll(db.ArmorSets, sets, x => x.Id);
-            db.ArmorSetOrder.AddRange(sets);
+            AddOrdered(db.Dialogues, db.DialogueOrder, ReadList<DialogueDef>(readText, "dialogues"), x => x.Id);
+            AddOrdered(db.Quests, db.QuestOrder, ReadList<QuestDef>(readText, "quests"), x => x.Id);
+            var sets = AddOrdered(db.ArmorSets, db.ArmorSetOrder, ReadList<ArmorSetDef>(readText, "armorsets"), x => x.Id);
             db.GlossaryOrder.AddRange(ReadList<GlossaryEntry>(readText, "glossary"));
-            var orders = ReadList<OrderDef>(readText, "orders"); // GG-T1465
-            AddAll(db.Orders, orders, x => x.Id);
-            db.OrderOrder.AddRange(orders);
+            AddOrdered(db.Orders, db.OrderOrder, ReadList<OrderDef>(readText, "orders"), x => x.Id); // GG-T1465
             db.Duos.AddRange(ReadList<DuoDef>(readText, "duos")); // GG-T1310
             RegionRuleCatalog.Index(db, ReadList<RegionRuleDef>(readText, "regionrules")); // GG-T359
             // GG-T936: the Codex's entries; a key listed twice keeps the first, Validate reports the clash.
@@ -156,16 +135,43 @@ namespace Convergence.Core.Content
         {
             var text = readText(name);
             if (string.IsNullOrWhiteSpace(text)) return new List<T>();
-            try { return JsonConvert.DeserializeObject<List<T>>(text, Settings) ?? new List<T>(); }
-            catch (Exception e) { throw new FormatException($"Content file '{name}.json' is invalid: {e.Message}", e); }
+            return Parse<List<T>>(text, name) ?? new List<T>();
         }
 
-        private static T ReadOne<T>(Func<string, string> readText, string name) where T : class
+        internal static T ReadOne<T>(Func<string, string> readText, string name) where T : class
         {
             var text = readText(name);
             if (string.IsNullOrWhiteSpace(text)) return null;
+            return Parse<T>(text, name);
+        }
+
+        /// <summary>The files &lt;folder&gt;/index.json names (Resources cannot list a folder), each read as a
+        /// <typeparamref name="T"/> (null for JSON null). An empty entry or a missing or empty file is a load problem and
+        /// is skipped; a file that doesn't parse throws <see cref="FormatException"/>.</summary>
+        internal static IEnumerable<(string File, string Name, T Value)> ReadIndexed<T>(ContentDb db, Func<string, string> readText, string folder) where T : class
+        {
+            var indexFile = folder + "/index";
+            foreach (var file in ReadList<string>(readText, indexFile))
+            {
+                if (string.IsNullOrWhiteSpace(file)) { db.LoadProblems.Add($"{indexFile}.json: an empty entry"); continue; }
+                var name = $"{folder}/{file}";
+                var text = readText(name);
+                if (string.IsNullOrWhiteSpace(text)) { db.LoadProblems.Add($"{indexFile}.json: '{file}' is missing or empty"); continue; }
+                yield return (file, name, Parse<T>(text, name));
+            }
+        }
+
+        private static T Parse<T>(string text, string name)
+        {
             try { return JsonConvert.DeserializeObject<T>(text, Settings); }
             catch (Exception e) { throw new FormatException($"Content file '{name}.json' is invalid: {e.Message}", e); }
+        }
+
+        private static List<T> AddOrdered<T>(Dictionary<string, T> map, List<T> order, List<T> items, Func<T, string> key)
+        {
+            AddAll(map, items, key);
+            order.AddRange(items);
+            return items;
         }
 
         private static void AddAll<T>(Dictionary<string, T> map, List<T> items, Func<T, string> key)

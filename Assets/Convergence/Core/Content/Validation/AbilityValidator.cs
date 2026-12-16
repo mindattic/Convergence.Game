@@ -232,7 +232,7 @@ namespace Convergence.Core.Content
                         break;
                     case TriggerEffectKind.ApplyBuff:
                         if (string.IsNullOrEmpty(e.Buff)) p.Add($"{we}: needs a Buff");
-                        else if (!db.Buffs.ContainsKey(e.Buff)) p.Add($"{we}: unknown buff '{e.Buff}'");
+                        else new ValidationRefs(db, p).Buff(e.Buff, we);
                         break;
                     case TriggerEffectKind.Immunity:
                         if (e.Statuses == null || e.Statuses.Count == 0) p.Add($"{we}: needs Statuses");

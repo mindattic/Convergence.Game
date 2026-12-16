@@ -490,7 +490,7 @@ namespace Convergence.Core.Content
                 w += $" ({e.Kind})";
                 if (e.State != null && db.TryTileState(e.State) == null) p.Add($"{w}: unknown tile state '{e.State}'");
                 if (e.Event != null && db.TryRuleEvent(e.Event) == null) p.Add($"{w}: unknown rule event '{e.Event}'");
-                if (e.Buff != null && db.TryBuff(e.Buff) == null) p.Add($"{w}: unknown buff '{e.Buff}'");
+                new ValidationRefs(db, p).Buff(e.Buff, w);
                 if (e.Radius < 0 || e.Radius > 8) p.Add($"{w}: Radius outside 0..8");
                 if (e.CollideDamage < 0) p.Add($"{w}: CollideDamage can't be negative");
                 switch (e.Area)
@@ -531,7 +531,7 @@ namespace Convergence.Core.Content
                     case RuleEffectKind.ClearFlag: if (string.IsNullOrEmpty(e.Flag)) p.Add($"{w}: needs a Flag"); break;
                     case RuleEffectKind.SpawnUnit:
                         if (string.IsNullOrEmpty(e.Class)) p.Add($"{w}: needs a Class");
-                        else if (db.TryClass(e.Class) == null) p.Add($"{w}: unknown class '{e.Class}'");
+                        else new ValidationRefs(db, p).Class(e.Class, w);
                         if (e.Level < 0 && !e.FromOwnerLevel) p.Add($"{w}: Level can't be negative");
                         break;
                 }

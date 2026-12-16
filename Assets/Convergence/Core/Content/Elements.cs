@@ -258,7 +258,7 @@ namespace Convergence.Core.Content
                 string w = $"elements.json {e.Type}";
                 if (e.Counters.Contains(e.Type)) p.Add($"{w}: an element can't counter itself");
                 if (e.Status != null && db.TryBuff(e.Status) == null) p.Add($"{w}: unknown Status buff '{e.Status}'");
-                foreach (var b in e.Breaks.Concat(e.Exploits)) if (db.TryBuff(b) == null) p.Add($"{w}: unknown buff '{b}'");
+                foreach (var b in e.Breaks.Concat(e.Exploits)) new ValidationRefs(db, p).RequiredBuff(b, w);
                 CheckTiles(e.Tiles, w);
             }
             var ids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
