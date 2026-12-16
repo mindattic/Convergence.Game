@@ -116,7 +116,7 @@ updated: 2026-10-09
   keeps wounds.** *Why:* level-ups feel like a reward; escape is a cost.
 - **Consumed items are deducted at commit on every outcome** (victory, defeat, retreat, escape).
 - **Potion = single-ally heal (PickActor)**; damage items hit one enemy with a bonus vs a tag; new
-  item knobs: GrantsOrbs (Ether), CuresBuff/CuresAll, Revives (Revival Charm), Escape (Smoke Bomb),
+  item knobs: GrantsMana100s (Ether), CuresBuff/CuresAll, Revives (Revival Charm), Escape (Smoke Bomb),
   OutOfBattleOnly (Tent). *Why:* every consumable in content now does something.
 - **Double Attack / Counter Attack are passives** (`AbilityKind.Passive` on enemy classes): second
   pincer strike at ½; adjacent counter at ½, no chains.
@@ -1049,7 +1049,7 @@ Owner 2026-11-07: the Herald, Aetherist and Tactician from the owner's art are r
 - **Was:** a new hero joined through the Summon Circle's gold pool (the Monster Tamer, GG-T303), a story beat, an authored guest or recruitable, or a mercenary contract.
 - **Now:** these heroes have no other way in, so they are only met as wanderers ([BIBLE §25.11.2.1](BIBLE.md)) or drawn for a Diamond. The Herald belongs to the Bloom, which has no heroes of its own in `factions.json`, so she is filed with **the Wild**, the closest faction.
 - **Essence (new mechanic):** the Herald's Lifegift is the first heal paid in the caster's own HP instead of mana or a cooldown alone (`AbilityDef.LifeCost`); it never takes her last HP.
-- **Orbs that ride a heal (GG-T337):** an orb grant used to be a whole ability on its own (Meditate, ethers). The Aetherist's Aether Pour heals an ally and then pours one orb into the bank (`AbilityDef.PoursOrbs`); she is filed with the Fen-dark, where the Choir's runaways go.
+- **Orbs that ride a heal (GG-T337):** an orb grant used to be a whole ability on its own (Meditate, ethers). The Aetherist's Aether Pour heals an ally and then pours one orb into the bank (`AbilityDef.PoursMana`); she is filed with the Fen-dark, where the Choir's runaways go.
 - **Countermarch, a trade on the timeline (GG-T336):** every timeline tool so far pushed foes back (capped at 2 s) or hastened the party. The Tactician's Countermarch swaps one foe's time to act with the furthest-off foe's, so it is not bound by the Pushback cap: nothing is gained on the bar, only who acts next. The Concord has no hero faction, so the ex-Concord officer is filed with the Free Holds. *(Historical, superseded by GG-T577 and GG-T675: no Concord, the Somnolith is now the Manalith, aether is mana.)*
 - *(Tests: `WandererHeroesTests`.)*
 
@@ -1871,7 +1871,7 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
   earned gains damped by pool fullness, earning stops at full; whole grants N x 100 points undamped, overflow lost and
   reported; siphons take N x 100, floor 0; Echo pays the copied price from the pool (foes, skills and 0-cost copies
   free); Guard unchanged, its gain going into the bar; skills keep cooldowns and consumables stacks; a won stage settles
-  floor(pool / 100) x `DustPerOrbLeft` Dust and an expedition carries the pool's points; recorder schema 7 /
+  floor(pool / 100) x `DustPer100ManaLeft` Dust and an expedition carries the pool's points; recorder schema 7 /
   `rulesVersion` 3, older records legacy. GG-LAW-6 is back to a shared, visible, capped pool. Mana Orbs stay retired
   (GG-T1811).
 - **Pending owner (the planner's defaults):** capacity 1000, fullness damping kept, Guard unchanged, stage-end Dust

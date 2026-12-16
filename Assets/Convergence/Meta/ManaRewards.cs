@@ -12,13 +12,13 @@ namespace Convergence.Meta
     /// as a progression item", GG-T1805), so nothing counts owned orbs and nothing caps a battle's mana. The former orb
     /// sources pay replacement rewards, all pending owner:
     /// <list type="bullet">
-    /// <item>a <see cref="ThemeDef.MilestoneOrb"/> theme's first full clear pays <see cref="MilestoneShards"/> Mana Shards;</item>
-    /// <item>a Halcyon ruin stage's find (<see cref="ThemeDef.OrbFindChance"/>) pays <see cref="HalcyonFindDust"/> Mana Dust
+    /// <item>a <see cref="ThemeDef.MilestoneShards"/> theme's first full clear pays <see cref="MilestoneShards"/> Mana Shards;</item>
+    /// <item>a Halcyon ruin stage's find (<see cref="ThemeDef.RuinFindChance"/>) pays <see cref="HalcyonFindDust"/> Mana Dust
     /// and one piece of gear (<see cref="HalcyonGear"/>);</item>
     /// <item>Broken Mana Orbs no longer drop and the Manasmith no longer restores them.</item>
     /// </list>
     /// </summary>
-    public static class ManaOrbs
+    public static class ManaRewards
     {
         /// <summary>Mana Shards a milestone theme's first full clear pays in place of its orb.</summary>
         public const int MilestoneShards = 3;
@@ -29,23 +29,23 @@ namespace Convergence.Meta
         public const int HalcyonGearTiersAbove = 1;
 
         /// <summary>A won campaign stage's former orb rewards: Shards for a milestone theme just paid, and the Halcyon find's
-        /// Dust. The find is rolled from <see cref="SaveData.OrbRolls"/>, so a save replays it identically; each stage's find
-        /// is collected at most once (<see cref="SaveData.OrbFinds"/>).</summary>
+        /// Dust. The find is rolled from <see cref="SaveData.RuinRolls"/>, so a save replays it identically; each stage's find
+        /// is collected at most once (<see cref="SaveData.RuinFinds"/>).</summary>
         public static void AfterVictory(ContentDb c, SaveData s, BattleReport rep, string stageId, ThemeDef milestone)
         {
             if (c == null || s == null || rep == null) return;
-            s.OrbFinds ??= new HashSet<string>();
-            if (milestone != null && milestone.MilestoneOrb)
+            s.RuinFinds ??= new HashSet<string>();
+            if (milestone != null && milestone.MilestoneShards)
             {
                 DiamondExchange.Add(s, MilestoneShards);
-                rep.OrbRewards.Add($"{ShardText.Of(MilestoneShards)}: {milestone.Name} cleared");
+                rep.BonusRewards.Add($"{ShardText.Of(MilestoneShards)}: {milestone.Name} cleared");
             }
 
             var theme = c.ThemeOf(stageId);
             Rng rng = null;
-            if (theme != null && theme.OrbFindChance > 0f && !s.OrbFinds.Contains(stageId) && (rng = Roll(s, stageId)).Chance(theme.OrbFindChance))
+            if (theme != null && theme.RuinFindChance > 0f && !s.RuinFinds.Contains(stageId) && (rng = Roll(s, stageId)).Chance(theme.RuinFindChance))
             {
-                s.OrbFinds.Add(stageId);
+                s.RuinFinds.Add(stageId);
                 s.AddItem(DustEconomy.DustId, HalcyonFindDust);
                 rep.DustEarned += HalcyonFindDust;
                 var gear = HalcyonGear(c, s, theme, rng);
@@ -55,7 +55,7 @@ namespace Convergence.Meta
                     BattleFactory.GrantItems(c, s, paid, new Dictionary<string, int> { [gear.Id] = 1 });
                     rep.Merge(paid);
                 }
-                rep.OrbRewards.Add($"{HalcyonFindDust:N0} {DustEconomy.DustName}{(gear != null ? " and " + gear.Name : "")}: found in the ruins of {theme.Name}");
+                rep.BonusRewards.Add($"{HalcyonFindDust:N0} {DustEconomy.DustName}{(gear != null ? " and " + gear.Name : "")}: found in the ruins of {theme.Name}");
             }
         }
 
@@ -79,8 +79,8 @@ namespace Convergence.Meta
 
         private static Rng Roll(SaveData s, string key)
         {
-            var rng = new Rng(unchecked(s.OrbRolls * 7919 + 15485863 + Hashing.Stable(key)));
-            s.OrbRolls++;
+            var rng = new Rng(unchecked(s.RuinRolls * 7919 + 15485863 + Hashing.Stable(key)));
+            s.RuinRolls++;
             return rng;
         }
     }

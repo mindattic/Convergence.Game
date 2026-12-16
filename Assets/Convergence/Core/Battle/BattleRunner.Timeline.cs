@@ -324,14 +324,14 @@ namespace Convergence.Core.Battle
         /// <see cref="BattleEngine.RunClock"/> hook).</summary>
         internal void RunClock(int ticks) => AdvanceClock(ticks);
 
-        /// <summary>Time-banked orbs (§3.1.8): drag-timer seconds left at the last drop convert to orbs at the enemy handoff.</summary>
+        /// <summary>Time-banked mana (§3.1.8): drag-timer seconds left at the last drop convert to hundreds of points at the enemy handoff.</summary>
         private void MintTimeBank()
         {
             if (S.PendingTimeBankSeconds <= 0f) return;
-            int n = Math.Min(TurnRules.MaxTimeBankOrbs(S), (int)(S.PendingTimeBankSeconds / BattleConfig.SecondsPerTimeBankOrb)); // §2.13: the mode's cap
+            int n = Math.Min(TurnRules.MaxTimeBankMana100s(S), (int)(S.PendingTimeBankSeconds / BattleConfig.SecondsPerTimeBankMana100)); // §2.13: the mode's cap
             S.PendingTimeBankSeconds = 0f;
             if (n <= 0) return;
-            GrantOrbs(n, -1, "time bank");
+            GrantMana100s(n, -1, "time bank");
             Announce($"Banked {n} mana");
         }
     }

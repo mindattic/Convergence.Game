@@ -368,7 +368,7 @@ namespace Convergence.Core.Battle
                 }
             }
             if (cost == int.MaxValue) return;
-            if (S.PartyMana < cost * BattleConfig.ManaPointsPerCost) GrantOrbs(cost, -1, "lesson");
+            if (S.PartyMana < cost * BattleConfig.ManaPointsPerCost) GrantMana100s(cost, -1, "lesson");
         }
 
         /// <summary>Buffs &amp; debuffs: a pip to read: the Tank (or the first hero) is shielded, unless someone already wears one.</summary>

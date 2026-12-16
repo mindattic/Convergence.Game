@@ -74,7 +74,7 @@ GG-T2926 moves that onto the running chapter of any storyline.
 | `SkillPoints` | int >= 0 | Skill points each hero starts with. |
 | `CampKits`, `Food` | int >= 0 | Camp supplies. |
 | `HpPercent` | 1-100, default 100 | The party's HP as a percent of max. |
-| `FullOrbs` | bool | The orb bank starts full. |
+| `FullMana` | bool | The orb bank starts full. |
 | `FullBar` | bool | Every ability slot is filled, so a late kit shows. |
 
 `StoryHeroDef`: `Class` (class id), `Weapon` (item id; null = an empty slot, e.g. a forge target), `ArmorSet` (worn in

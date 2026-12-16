@@ -123,14 +123,14 @@ namespace Convergence.Tests
             s.TurnEntryOf(Enemy(s, "wolf").Id).Ip = BattleConfig.BarLength - BattleEngine.TurnRatePerTick(s, Enemy(s, "wolf")) * 10; // GG-T311: a 1 s gap, room for a drag
             var k = Hero(s, "knight");
             var ev = Turn(s, new MoveCommand { HeroId = k.Id, Path = P((5, 6)), TimeLeftSeconds = 3.9f });
-            Assert.That(ev.OfType<ManaGainedEvent>().Where(g => g.Reason == "time bank").Sum(g => g.Orbs), Is.EqualTo(3));
+            Assert.That(ev.OfType<ManaGainedEvent>().Where(g => g.Reason == "time bank").Sum(g => g.Mana100s), Is.EqualTo(3));
         }
 
         [Test]
         public void Mage_robe_seeds_battle_start_orbs_and_gear_resistance_applies()
         {
             var db = Mini();
-            db.Items["robe"] = new ItemDef { Id = "robe", Name = "Mage Robe", Type = ItemType.Equipment, Slot = EquipmentSlot.Torso, BattleStartManaOrbs = 2, Resistances = { [DamageType.Fire] = 0.5f } };
+            db.Items["robe"] = new ItemDef { Id = "robe", Name = "Mage Robe", Type = ItemType.Equipment, Slot = EquipmentSlot.Torso, BattleStartMana100s = 2, Resistances = { [DamageType.Fire] = 0.5f } };
             var setup = new BattleSetup { Stage = Stage(("tank", 0, 0)), Seed = 3, UnlockedSlots = 2 };
             setup.Party.Add(new HeroSpec { ClassId = "knight", Start = new Coord(5, 7), EquippedItemIds = { "robe" } });
             setup.Party.Add(new HeroSpec { ClassId = "cleric", Start = new Coord(4, 7) });
@@ -264,7 +264,7 @@ namespace Convergence.Tests
             c.Bar[0] = new AbilitySlot { ItemId = "potion", Charges = 3, MaxCharges = 9 };
             var second = BattleEngine.Apply(s, new UseSlotCommand { HeroId = c.Id, Slot = 0, Target = c.Pos });
             Assert.That(second.Any(e => e is TurnStartedEvent), Is.True);
-            Assert.That(second.OfType<ManaGainedEvent>().Where(g => g.Reason == "time bank").Sum(g => g.Orbs), Is.EqualTo(2));
+            Assert.That(second.OfType<ManaGainedEvent>().Where(g => g.Reason == "time bank").Sum(g => g.Mana100s), Is.EqualTo(2));
         }
 
 

@@ -6,7 +6,7 @@ window.MONETIZATION = {
     ["Gold per Shard", "6 G", "DiamondExchange.GoldPerDiamond", "today"],
     ["Mana Dust per Shard (refine)", "10", "DustEconomy.DustPerShard", "today"],
     ["Gold per Mana Dust (Manasmith)", "2 G", "DustEconomy.GoldPerDust", "today"],
-    ["Mana Dust per victory", "1, +4 on a first clear, +1 per Mana Orb left", "DustEconomy.DustPerVictory / FirstClearDustBonus / DustPerOrbLeft", "today"],
+    ["Mana Dust per victory", "1, +4 on a first clear, +1 per 100 mana left", "DustEconomy.DustPerVictory / FirstClearDustBonus / DustPer100ManaLeft", "today"],
     ["Summon Circle opens", "after campaign stage 5", "CampUnlocks.SummonAfter", "today"]
   ],
 

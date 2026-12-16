@@ -37,7 +37,7 @@ namespace Convergence.Tests
             {
                 var s = w.Stats;
                 return string.Join(",", s.Strength, s.Vitality, s.Agility, s.Speed, s.Intelligence, s.Wisdom, s.Luck,
-                    w.PincerDamageBonus, w.RegenPerTurn, w.StartsProtected, w.BattleStartManaOrbs,
+                    w.PincerDamageBonus, w.RegenPerTurn, w.StartsProtected, w.BattleStartMana100s,
                     w.PincerApplyBuff, w.PincerApplyBuffChance, w.LifestealFraction, w.AdjacentAllyDamageReduction,
                     string.Join("/", w.Resistances.OrderBy(kv => kv.Key).Select(kv => $"{kv.Key}{kv.Value}")));
             }

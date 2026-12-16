@@ -273,10 +273,10 @@ namespace Convergence.Core.Battle
                     foreach (var u in RuleUnitsOf(e, ctx)) if (u.Alive) ApplyBuff(u, buff, buff.Duration);
                     break;
                 }
-                case RuleEffectKind.GrantOrbs:
+                case RuleEffectKind.GrantMana100s:
                     foreach (var u in RuleUnitsOf(e, ctx))
                         if (u.Alive && u.IsHero)
-                            GrantOrbs(e.Amount, u.Id, "rule:" + (ctx.Rule ?? ctx.Event ?? ctx.Ability));
+                            GrantMana100s(e.Amount, u.Id, "rule:" + (ctx.Rule ?? ctx.Event ?? ctx.Ability));
                     break;
                 case RuleEffectKind.MoveUnits: MoveUnits(e, ctx); break;
                 case RuleEffectKind.Schedule: ScheduleRuleEvent(e, ctx); break;

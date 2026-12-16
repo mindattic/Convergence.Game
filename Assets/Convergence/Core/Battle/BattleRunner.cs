@@ -605,7 +605,7 @@ namespace Convergence.Core.Battle
         // ─────────────────────────────────────────────────────────────────────────────
 
         /// <summary>An earned mana gain (§3.1.0): damped by how full the party pool is, then added to it. Every caller is an
-        /// earned source; whole grants (items, pickups, steal, gear) call GrantOrbs. Earning stops while the pool is full.</summary>
+        /// earned source; whole grants (items, pickups, steal, gear) call GrantMana100s. Earning stops while the pool is full.</summary>
         private void EarnMana(int amount, int sourceId, string reason, int participants = 0, int chain = 0)
         {
             if (S.PartyManaFull) return;
@@ -614,24 +614,24 @@ namespace Convergence.Core.Battle
             GainMana(amount, sourceId, reason, e => { e.Kind = ManaGainKind.Earned; e.Participants = participants; e.Chain = chain; });
         }
 
-        /// <summary>A whole grant (§3.1.0): <paramref name="orbs"/> x <see cref="BattleConfig.ManaPointsPerCost"/> points into
+        /// <summary>A whole grant (§3.1.0): <paramref name="hundreds"/> x <see cref="BattleConfig.ManaPointsPerCost"/> points into
         /// the pool as one undamped gain; points past capacity are lost and reported. One that finds the pool full is still
         /// reported (Amount 0, all wasted), so the Log can say so.</summary>
-        private void GrantOrbs(int orbs, int sourceId, string reason)
+        private void GrantMana100s(int hundreds, int sourceId, string reason)
         {
-            if (orbs <= 0) return;
-            GrantMana(orbs * BattleConfig.ManaPointsPerCost, sourceId, reason, orbs);
+            if (hundreds <= 0) return;
+            GrantMana(hundreds * BattleConfig.ManaPointsPerCost, sourceId, reason, hundreds);
         }
 
-        /// <summary>A whole grant of <paramref name="points"/> (§3.1.0), the same way as <see cref="GrantOrbs"/>; a grant made
-        /// in points (mana carried on the road, Mana Casks, Well Rested) reports 0 <paramref name="orbs"/>.</summary>
-        private void GrantMana(int points, int sourceId, string reason, int orbs = 0)
+        /// <summary>A whole grant of <paramref name="points"/> (§3.1.0), the same way as <see cref="GrantMana100s"/>; a grant made
+        /// in points (mana carried on the road, Mana Casks, Well Rested) reports 0 <paramref name="hundreds"/>.</summary>
+        private void GrantMana(int points, int sourceId, string reason, int hundreds = 0)
         {
             if (points <= 0) return;
-            if (!GainMana(points, sourceId, reason, e => e.Orbs = orbs))
+            if (!GainMana(points, sourceId, reason, e => e.Mana100s = hundreds))
                 Emit(new ManaGainedEvent
                 {
-                    SourceId = sourceId, Reason = reason, Kind = ManaGainKind.Grant, Orbs = orbs,
+                    SourceId = sourceId, Reason = reason, Kind = ManaGainKind.Grant, Mana100s = hundreds,
                     Before = S.PartyMana, After = S.PartyMana, Capacity = BattleConfig.PartyManaCapacity, Wasted = points,
                 });
         }
@@ -930,7 +930,7 @@ namespace Convergence.Core.Battle
                 Emit(new PickupCollectedEvent { PickupEntryId = p.Id, PickupId = p.PickupId, At = p.At, UnitId = hero.Id });
                 if (def == null) continue;
                 if (def.HealFraction > 0f) Heal(hero, Math.Max(1, (int)Math.Round(hero.MaxHp * def.HealFraction)), hero);
-                GrantOrbs(def.Orbs, hero.Id, "pickup");
+                GrantMana100s(def.Mana100s, hero.Id, "pickup");
                 if (def.HastenU > 0f) Hasten(hero, def.HastenU, "pickup:" + def.Id);
                 var buff = C.TryBuff(def.ApplyBuff);
                 if (buff != null) ApplyBuff(hero, buff, buff.Duration);

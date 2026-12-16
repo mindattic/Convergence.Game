@@ -14,8 +14,8 @@ namespace Convergence.App
     /// </summary>
     public sealed partial class BattleScreen
     {
-        /// <summary>Orbs Fill mana pours in: more than any meter holds, so every spell meter tops out.</summary>
-        private const int DevFillOrbs = 999;
+        /// <summary>Hundreds of points Fill mana pours in: more than any meter holds, so every spell meter tops out.</summary>
+        private const int DevFillMana100s = 999;
 
         /// <summary>GG-T2758 (scenario <c>open: "win:trust"</c>): fills the standing wanderer's trust gauge. False while no
         /// wanderer stands on the board yet.</summary>
@@ -60,7 +60,7 @@ namespace Convergence.App
             Row("Win battle", "", "pause-dev-win", () => { if (!DevWin()) App.Toast("This battle can't be won from here"); });
             Row("Full heal party", "", "pause-dev-heal", () => Engine(DevCheat.HealParty));
             Row("Drop a Somnolith shard", "", "pause-dev-shard", () => Engine(DevCheat.DropShard)); // GG-T3111
-            Row("Fill mana", "", "pause-dev-mana", () => DevGiveMana(DevFillOrbs));
+            Row("Fill mana", "", "pause-dev-mana", () => DevGiveMana(DevFillMana100s));
             float speed = Tween.Speed;
             int at = Array.FindIndex(DevOptions.CheatSpeeds, v => Math.Abs(v - speed) < 0.01f);
             float next = DevOptions.CheatSpeeds[(at + 1) % DevOptions.CheatSpeeds.Length];

@@ -63,10 +63,10 @@ namespace Convergence.Meta
         /// <summary>GG-T676: the Mana Dust <see cref="ManaLeft"/> settled back into at the end of a won stage
         /// (<see cref="DustEconomy.SettleMana"/>, already counted in <see cref="DustEarned"/>); 0 when the mana carried on
         /// along the road or the stage was lost.</summary>
-        public int OrbDust;
+        public int ManaDust;
         /// <summary>GG-T1811: what the former Mana Orb sources paid this victory, one line each (milestone Shards, a Halcyon
-        /// find's Dust; <see cref="ManaOrbs.AfterVictory"/>).</summary>
-        public List<string> OrbRewards = new List<string>();
+        /// find's Dust; <see cref="ManaRewards.AfterVictory"/>).</summary>
+        public List<string> BonusRewards = new List<string>();
         /// <summary>§25.20 (GG-T1573): Trust and cohesion this victory moved, before and after; empty short of victory.</summary>
         public BattleBonds BondChanges = new BattleBonds();
         public bool CampaignComplete;

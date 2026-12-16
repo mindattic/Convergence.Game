@@ -216,7 +216,7 @@ namespace Convergence.App
             foreach (var r in p.Recipes ?? new List<string>()) if (!string.IsNullOrWhiteSpace(r)) s.DiscoveredRecipes.Add(r);
             if (p.CampKits > 0) CampKits.Earn(s, p.CampKits);
             if (p.Food > 0) s.Food = p.Food;
-            if (p.FullOrbs)
+            if (p.FullMana)
             {
                 TravelRules.SetOut(s);
                 s.CarriedMana = Convergence.Core.Battle.BattleConfig.PartyManaCapacity;

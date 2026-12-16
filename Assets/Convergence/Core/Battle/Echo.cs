@@ -42,7 +42,7 @@ namespace Convergence.Core.Battle
             if (a.Mode == TargetMode.Auto)
             {
                 var self = TargetResolver.AutoAnchor(caster);
-                if (a.GrantsOrbs <= 0 && TargetResolver.Collect(s, a, caster, self).Count == 0) return null;
+                if (a.GrantsMana100s <= 0 && TargetResolver.Collect(s, a, caster, self).Count == 0) return null;
                 return new Plan(a, self);
             }
             var last = source.LastTargetUnitId >= 0 ? s.UnitById(source.LastTargetUnitId) : null;

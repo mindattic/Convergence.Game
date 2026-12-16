@@ -177,10 +177,10 @@ namespace Convergence.Meta
         public int ChestsOpened;
         /// <summary>Themes whose campaign milestone reward has been paid (GG-T301, <see cref="ThemeDef.MilestoneReward"/>).</summary>
         public HashSet<string> Milestones = new HashSet<string>();
-        /// <summary>GG-T677: Halcyon-ruin stages whose find has been made (each holds one; <see cref="ManaOrbs.AfterVictory"/>).</summary>
-        public HashSet<string> OrbFinds = new HashSet<string>();
+        /// <summary>GG-T677: Halcyon-ruin stages whose find has been made (each holds one; <see cref="ManaRewards.AfterVictory"/>).</summary>
+        public HashSet<string> RuinFinds = new HashSet<string>();
         /// <summary>GG-T677: orb rolls made so far: seeds each find/drop roll, so a save replays its rolls identically.</summary>
-        public int OrbRolls;
+        public int RuinRolls;
         public bool TutorialDone;
         /// <summary>Camp stations whose first-use tip has been shown (GG-T173, <see cref="CampTips"/>).</summary>
         public HashSet<string> SeenCampTips = new HashSet<string>();

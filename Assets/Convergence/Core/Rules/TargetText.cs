@@ -79,7 +79,7 @@ namespace Convergence.Core.Rules
             if (a.Shape == TargetShape.Self) return "Only you.";
             if (a.Shape == TargetShape.AllEnemies) return $"Every foe on the board{Only(a)}.";
             if (a.Shape == TargetShape.AllAllies) return $"Every ally on the board, you included{Only(a)}.";
-            if (a.GrantsOrbs > 0 && a.BaseDamage <= 0 && a.BaseHeal <= 0 && string.IsNullOrEmpty(a.ApplyBuff)) return "The party's mana; no unit.";
+            if (a.GrantsMana100s > 0 && a.BaseDamage <= 0 && a.BaseHeal <= 0 && string.IsNullOrEmpty(a.ApplyBuff)) return "The party's mana; no unit.";
             if (a.Tame > 0f) return "One tameable monster: not Sentient, not a boss.";
             if (a.StealsBoon) return "One foe beside you that wears a boon; you take the boon.";
             if (a.RedirectsDebuffs) return "One ally beside you that has a debuff; a foe beside you takes it.";

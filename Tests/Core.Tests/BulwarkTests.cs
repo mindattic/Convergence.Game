@@ -9,7 +9,7 @@ using static Convergence.Tests.TestKit;
 namespace Convergence.Tests
 {
     /// <summary>The Bulwark (GG-T332, BIBLE §14.15): four Pale Concord power-armour soldiers. Their aether packs are portable
-    /// Stills, so the Siphoner's charge drains orbs from the party's bank — the new <see cref="AbilityDef.DrainsOrbs"/>.</summary>
+    /// Stills, so the Siphoner's charge drains orbs from the party's bank — the new <see cref="AbilityDef.DrainsMana100s"/>.</summary>
     public class BulwarkTests
     {
         private static readonly string[] Family = { "heavytrooper01", "heavytrooper02", "heavytrooper03", "heavytrooper04" };
@@ -52,7 +52,7 @@ namespace Convergence.Tests
             Assert.That(Hero(s, "redmage").Id, Is.EqualTo(hit.Targets.Single()), "it hunts the caster");
             var drained = seen.OfType<ManaGainedEvent>().Where(e => e.Kind == ManaGainKind.Siphon).ToList();
             Assert.That(drained.Count, Is.EqualTo(1));
-            Assert.That(drained[0].Orbs, Is.EqualTo(1));
+            Assert.That(drained[0].Mana100s, Is.EqualTo(1));
             Assert.That(drained[0].Amount, Is.EqualTo(-BattleConfig.ManaPointsPerCost), "an orb's worth of points leaves the pool");
             Assert.That(drained[0].After, Is.EqualTo(drained[0].Before - BattleConfig.ManaPointsPerCost));
             Assert.That(drained[0].SourceId, Is.EqualTo(siphoner.Id));
@@ -98,16 +98,16 @@ namespace Convergence.Tests
         {
             var siphon = Real.Abilities["charge_aether_siphon"];
             var cleave = Real.Abilities.Values.First(a => a.Kind == AbilityKind.Skill && !a.Id.StartsWith("charge_"));
-            int keep = siphon.DrainsOrbs;
+            int keep = siphon.DrainsMana100s;
             try
             {
-                siphon.DrainsOrbs = AbilityDef.MaxDrainsOrbs + 1;
-                Assert.That(ContentLoader.Validate(Real).Any(p => p.Contains("charge_aether_siphon") && p.Contains("DrainsOrbs")), Is.True);
-                siphon.DrainsOrbs = keep;
-                cleave.DrainsOrbs = 1;
-                Assert.That(ContentLoader.Validate(Real).Any(p => p.Contains(cleave.Id) && p.Contains("DrainsOrbs")), Is.True, "a hero skill can't siphon");
+                siphon.DrainsMana100s = AbilityDef.MaxDrainsMana100s + 1;
+                Assert.That(ContentLoader.Validate(Real).Any(p => p.Contains("charge_aether_siphon") && p.Contains("DrainsMana100s")), Is.True);
+                siphon.DrainsMana100s = keep;
+                cleave.DrainsMana100s = 1;
+                Assert.That(ContentLoader.Validate(Real).Any(p => p.Contains(cleave.Id) && p.Contains("DrainsMana100s")), Is.True, "a hero skill can't siphon");
             }
-            finally { siphon.DrainsOrbs = keep; cleave.DrainsOrbs = 0; }
+            finally { siphon.DrainsMana100s = keep; cleave.DrainsMana100s = 0; }
             Assert.That(Convergence.Meta.Abilities.IsHeroUsable(siphon), Is.False, "charges are never learnable");
         }
 

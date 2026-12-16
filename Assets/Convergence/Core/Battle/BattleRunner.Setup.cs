@@ -43,7 +43,7 @@ namespace Convergence.Core.Battle
                 if (spec.Domesticated) Domesticate(hero); // a domesticated monster fights on its own AI (GG-T303)
                 i++;
             }
-            ApplyBattleStartOrbs();
+            ApplyBattleStartMana();
             var prot = C.TryBuff(BattleConfig.ShieldBuffId);
             if (prot != null)
                 foreach (var id in startProtected) { var h = S.UnitById(id); if (h != null) ApplyBuff(h, prot, prot.Duration); }
@@ -108,7 +108,7 @@ namespace Convergence.Core.Battle
                 if (item == null) continue;
                 float mastery = masteryById.TryGetValue(itemId, out var m) ? m : 1f;
                 u.GearStats = u.GearStats + item.Stats * mastery;
-                pendingStartOrbs += Math.Max(0, item.BattleStartManaOrbs);
+                pendingStartMana100s += Math.Max(0, item.BattleStartMana100s);
                 u.PincerDamageBonus += item.PincerDamageBonus;
                 u.GearEvasion += item.EvasionBonus;
                 u.RegenPerTurn += item.RegenPerTurn;
@@ -158,7 +158,7 @@ namespace Convergence.Core.Battle
             ResolveSetBonuses(u);
             foreach (var b in u.SetBonuses)
             {
-                pendingStartOrbs += Math.Max(0, b.BattleStartManaOrbs);
+                pendingStartMana100s += Math.Max(0, b.BattleStartMana100s);
                 if (b.StartsProtected && !startProtected.Contains(u.Id)) startProtected.Add(u.Id);
             }
             u.MaxHp = Formulas.MaxHp(u.Effective, u.Level);
@@ -254,15 +254,15 @@ namespace Convergence.Core.Battle
             return lost;
         }
 
-        private int pendingStartOrbs;
+        private int pendingStartMana100s;
         private int startMana;
         private readonly List<int> startProtected = new List<int>();
 
-        /// <summary>Gear with BattleStartManaOrbs (Mage/Wizard Robe) seeds orbs, capped by the bank (§24.8).</summary>
-        private void ApplyBattleStartOrbs()
+        /// <summary>Gear with BattleStartMana100s (Mage/Wizard Robe) seeds the pool in hundreds of points, capped by its capacity (§24.8).</summary>
+        private void ApplyBattleStartMana()
         {
-            GrantOrbs(pendingStartOrbs, -1, "battle start");
-            pendingStartOrbs = 0;
+            GrantMana100s(pendingStartMana100s, -1, "battle start");
+            pendingStartMana100s = 0;
             GrantMana(startMana, -1, "carried");
             startMana = 0;
         }

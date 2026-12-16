@@ -172,12 +172,12 @@ namespace Convergence.Core.Battle
 
         // ── Time bank (§3.1.8, act-advanced amendment: drag-timer remainder) ────────
         public const float DragTimerSeconds = 4f;
-        public const float SecondsPerTimeBankOrb = 1.25f;
-        public const int MaxTimeBankOrbs = 3;
+        public const float SecondsPerTimeBankMana100 = 1.25f;
+        public const int MaxTimeBankMana100s = 3;
         /// <summary>GG-T782 (§2.13.1): the time bank's cap under AnyHeroEveryTurn. There every drop is the turn's only
-        /// action and is always followed by an enemy turn, so each one would mint the full <see cref="MaxTimeBankOrbs"/>;
-        /// PartyWindow mints that once per window, shared by every hero's action in it (about one orb per action).</summary>
-        public const int AnyHeroMaxTimeBankOrbs = 1;
+        /// action and is always followed by an enemy turn, so each one would mint the full <see cref="MaxTimeBankMana100s"/>;
+        /// PartyWindow mints that once per window, shared by every hero's action in it (about 100 points per action).</summary>
+        public const int AnyHeroMaxTimeBankMana100s = 1;
 
         // ── Guard bank (§2.5 / §3.1.9, GG-T189, owner 2026-10-21): Guard ends the turn early and the turn time it
         //    gives up is earned as mana points on the party bar, proportional to the time left ──

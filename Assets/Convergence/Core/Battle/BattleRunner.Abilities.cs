@@ -34,7 +34,7 @@ namespace Convergence.Core.Battle
             };
             if (item.Escape) { a.Escape = true; a.Shape = TargetShape.Self; a.Mode = TargetMode.Auto; return a; }
             if (item.Revives) { a.Revives = true; a.BaseHeal = Math.Max(1, item.BaseHealing); a.Shape = TargetShape.Self; a.Mode = TargetMode.Auto; return a; }
-            if (item.GrantsOrbs > 0) { a.GrantsOrbs = item.GrantsOrbs; a.Shape = TargetShape.Self; a.Mode = TargetMode.Auto; return a; }
+            if (item.GrantsMana100s > 0) { a.GrantsMana100s = item.GrantsMana100s; a.Shape = TargetShape.Self; a.Mode = TargetMode.Auto; return a; }
             if (item.BaseDamage > 0)
             {
                 a.BaseDamage = item.BaseDamage; a.DamageType = item.DamageType; a.Filter = TargetFilter.EnemyOnly;
@@ -86,7 +86,7 @@ namespace Convergence.Core.Battle
             if (a.Revives && !S.Units.Exists(u => u.IsHero && !u.Alive && u.Hp <= 0 && !u.IsWildTamed)) return Refuse(hero, "Nobody to revive");
             if (a.Revives && ReviveSpot(hero) == null) return Refuse(hero, "No room!");
             if (a.Vanishes && SmokeVanish.Landings(S, hero, hero.Pos).Count == 0) return Refuse(hero, "No room!"); // GG-T861
-            if (!a.IsTeleport && !a.Vanishes && !a.Revives && !a.Escape && a.GrantsOrbs <= 0 && TargetResolver.Collect(S, a, hero, anchor).Count == 0 && a.Mode == TargetMode.Auto)
+            if (!a.IsTeleport && !a.Vanishes && !a.Revives && !a.Escape && a.GrantsMana100s <= 0 && TargetResolver.Collect(S, a, hero, anchor).Count == 0 && a.Mode == TargetMode.Auto)
                 return Refuse(hero, "No target");
             if (a.Echoes)
             {
@@ -300,10 +300,10 @@ namespace Convergence.Core.Battle
                 Revive(caster, a.BaseHeal);
                 return;
             }
-            if (a.GrantsOrbs > 0 && !a.PoursOrbs)
+            if (a.GrantsMana100s > 0 && !a.PoursMana)
             {
                 Emit(new AbilityResolvedEvent { CasterId = caster.Id, AbilityId = a.Id, Anchor = caster.Pos, Targets = { caster.Id } });
-                GrantOrbs(a.GrantsOrbs, caster.Id, "item");
+                GrantMana100s(a.GrantsMana100s, caster.Id, "item");
                 return;
             }
 
@@ -342,7 +342,7 @@ namespace Convergence.Core.Battle
                 {
                     var cs = caster.Effective;
                     float chance = MathUtil.Clamp01((cs.Luck + 0.5f * cs.Agility) / BattleConfig.StealDivisor);
-                    if (S.Rng.Chance(chance)) { GrantOrbs(1, t.Id, "steal"); Announce("Steal!", t.Id); }
+                    if (S.Rng.Chance(chance)) { GrantMana100s(1, t.Id, "steal"); Announce("Steal!", t.Id); }
                     else Announce("Missed!", t.Id);
                     // Mug = Steal + its BaseDamage physical hit, handled by the damage step below.
                 }
@@ -422,10 +422,10 @@ namespace Convergence.Core.Battle
                 if (a.Tame > 0f && t.Alive && !friend) TryTame(caster, t, a); // the Tame effect (GG-T303), last: it changes sides
             }
 
-            if (a.DrainsOrbs > 0 && targets.Exists(t => t.IsHero && t.Team != caster.Team)) DrainOrbs(caster, a);
+            if (a.DrainsMana100s > 0 && targets.Exists(t => t.IsHero && t.Team != caster.Team)) DrainMana(caster, a);
             if (a.LifeCost > 0f && caster.Alive && !S.IsOver) GiveEssence(caster, a);
-            // GG-T337: Aether Pour (the Sister's since the Aetherist hero was retired, GG-T570) pours aether in — an orb grant riding a heal lands once it has reached someone.
-            if (a.PoursOrbs && !S.IsOver) GrantOrbs(a.GrantsOrbs, caster.Id, "aether");
+            // GG-T337: Aether Pour (the Sister's since the Aetherist hero was retired, GG-T570) pours aether in — a mana grant riding a heal lands once it has reached someone.
+            if (a.PoursMana && !S.IsOver) GrantMana100s(a.GrantsMana100s, caster.Id, "aether");
             if (a.StepBack > 0 && caster.Alive && !S.IsOver) StepAway(caster, a.StepBack);
         }
 
@@ -498,15 +498,15 @@ namespace Convergence.Core.Battle
             Emit(new DamagedEvent { TargetId = caster.Id, SourceId = -1, Amount = cost, Hit = HitKind.Normal, Type = DamageType.Holy, HpAfter = caster.Hp, Note = "Life Price" });
         }
 
-        /// <summary>GG-T332 (§14.15): a foe's siphon that touched a hero draws up to <see cref="AbilityDef.DrainsOrbs"/>
-        /// orbs out of the party's mana — the Bulwark's aether pack is a portable Still. Under the party pool (§3.1.0) it takes
+        /// <summary>GG-T332 (§14.15): a foe's siphon that touched a hero draws up to <see cref="AbilityDef.DrainsMana100s"/>
+        /// hundreds of points out of the party's mana — the Bulwark's aether pack is a portable Still. Under the party pool (§3.1.0) it takes
         /// N x <see cref="BattleConfig.ManaPointsPerCost"/> points from the pool, floored at 0. Spend them first, or interrupt it.</summary>
-        private void DrainOrbs(Unit caster, AbilityDef a)
+        private void DrainMana(Unit caster, AbilityDef a)
         {
             if (S.IsOver || caster.Team != Team.Enemy) return;
-            int n = a.DrainsOrbs;
-            if (n <= 0 || !GainMana(-n * BattleConfig.ManaPointsPerCost, caster.Id, "siphon", e => e.Orbs = n)) { Announce("No mana to take", caster.Id); return; }
-            Announce(n == 1 ? "Siphoned an orb!" : $"Siphoned {n} orbs!", caster.Id);
+            int n = a.DrainsMana100s;
+            if (n <= 0 || !GainMana(-n * BattleConfig.ManaPointsPerCost, caster.Id, "siphon", e => e.Mana100s = n)) { Announce("No mana to take", caster.Id); return; }
+            Announce($"Siphoned {n * BattleConfig.ManaPointsPerCost} mana!", caster.Id);
         }
 
         /// <summary>Movers an ability may shove about: one-tile, living, not a snake segment or remains.</summary>
@@ -754,7 +754,7 @@ namespace Convergence.Core.Battle
         }
 
         /// <summary>A direct charge's blow on each of <paramref name="victims"/> in turn: a magic roll each (Evasion slips
-        /// it, OnDodge answers), the spell's damage, its buff, and the Bulwark's orb siphon when any blow landed.</summary>
+        /// it, OnDodge answers), the spell's damage, its buff, and the Bulwark's mana siphon when any blow landed.</summary>
         private void TrampleVictims(Unit caster, AbilityDef a, List<Unit> victims)
         {
             bool landed = false;
@@ -783,7 +783,7 @@ namespace Convergence.Core.Battle
                 // Heavy ("Too heavy!") and Floating (crosses a hole), so a direct charge no longer just damages.
                 if (a.Pull > 0 && v.Alive && v != caster && roll.Hit != HitKind.Miss) Pull(caster, v, a.Pull);
             }
-            if (landed && a.DrainsOrbs > 0) DrainOrbs(caster, a); // GG-T332: the Bulwark's siphon
+            if (landed && a.DrainsMana100s > 0) DrainMana(caster, a); // GG-T332: the Bulwark's siphon
         }
 
         /// <summary>GG-T934 (§14.23): a line charge runs into the wall at <paramref name="at"/>: "Blocked!", and the wall

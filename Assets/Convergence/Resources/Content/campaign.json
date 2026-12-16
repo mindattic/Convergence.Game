@@ -73,7 +73,7 @@
       "Music": ["moorland-charge-00", "tithe-day-gallop-00", "heartbeat-of-the-brave-00"],
       "MusicBorrow": ["still-frost-00"],
       "MilestoneReward": "tome_regenerate",
-      "MilestoneOrb": true,
+      "MilestoneShards": true,
       "Name": "The Tithe Moors",
       "Backgrounds": "tithe-moors",
       "Entries": [
@@ -105,7 +105,7 @@
       "Music": [],
       "MusicBorrow": ["moonlit-conflict-00", "shardfall-00", "neon-steel-rush-00", "anchor-pulse-00"],
       "MilestoneReward": "chest_gilded",
-      "MilestoneOrb": true,
+      "MilestoneShards": true,
       "Name": "The Reddenwood",
       "Backgrounds": "bloom",
       "Entries": [
@@ -131,7 +131,7 @@
       "Music": ["over-the-pass-00", "lanterns-rising-00", "moonlit-conflict-00"],
       "MusicBorrow": ["anchor-pulse-00", "shardfall-00"],
       "MilestoneReward": "tome_steadfast",
-      "MilestoneOrb": true,
+      "MilestoneShards": true,
       "Name": "The Lantern Road",
       "Backgrounds": "lantern-road",
       "Entries": [
@@ -160,7 +160,7 @@
       "Music": ["grounded-arks-00", "arkgrave-march-00"],
       "MusicBorrow": ["the-final-signal-00", "winters-edge-00"],
       "MilestoneReward": "tome_poison_ward",
-      "MilestoneOrb": true,
+      "MilestoneShards": true,
       "Name": "The Arkgrave",
       "Backgrounds": "arkgrave",
       "Entries": [
@@ -190,7 +190,7 @@
       "Music": ["glass-dunes-00", "shardfall-00"],
       "MusicBorrow": ["lanterns-rising-00", "anchor-pulse-00"],
       "MilestoneReward": "tome_thorns",
-      "MilestoneOrb": true,
+      "MilestoneShards": true,
       "Name": "The Ember Reach",
       "Backgrounds": "shardfall",
       "Entries": [
@@ -221,7 +221,7 @@
       "Music": ["last-stand-horn-00"],
       "MusicBorrow": ["the-final-signal-00", "moonlit-conflict-00", "grounded-arks-00"],
       "MilestoneReward": "chest_gilded",
-      "MilestoneOrb": true,
+      "MilestoneShards": true,
       "Name": "The Ashfells",
       "Backgrounds": "morrows-shadow",
       "Entries": [
@@ -249,7 +249,7 @@
       "Music": ["anchor-pulse-00", "winters-edge-00", "still-frost-00"],
       "MusicBorrow": ["over-the-pass-00", "shardfall-00", "lanterns-rising-00", "neon-breakbeat-00", "heartbeat-of-the-brave-00", "moorland-charge-00"],
       "MilestoneReward": "tome_lifesteal",
-      "MilestoneOrb": true,
+      "MilestoneShards": true,
       "Name": "The Hoarfrost",
       "Backgrounds": "anchor-wastes",
       "Entries": [
@@ -280,8 +280,8 @@
       "Music": ["neon-steel-rush-00", "neon-breakbeat-00", "the-final-signal-00"],
       "MusicBorrow": ["last-stand-horn-00", "moonlit-conflict-00", "grounded-arks-00"],
       "MilestoneReward": "tome_double_attack",
-      "MilestoneOrb": true,
-      "OrbFindChance": 0.25,
+      "MilestoneShards": true,
+      "RuinFindChance": 0.25,
       "Name": "Halcyon",
       "Backgrounds": "halcyon",
       "Entries": [

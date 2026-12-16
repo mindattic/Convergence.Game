@@ -81,8 +81,8 @@ namespace Convergence.Tests
                     var report = BattleFactory.Commit(c, s, st);
                     Add(visit, "earned", s.Gold - goldBefore);
                     Add(visit, "#battles", 1);
-                    Add(visit, "#dust", report.DustEarned); // GG-T676: all Mana Dust, of which #orbdust came from unspent orbs
-                    Add(visit, "#orbdust", report.OrbDust);
+                    Add(visit, "#dust", report.DustEarned); // GG-T676: all Mana Dust, of which #manadust came from unspent mana
+                    Add(visit, "#manadust", report.ManaDust);
                     foreach (var kv in visit)
                     {
                         Add(ledger, kv.Key, kv.Value);

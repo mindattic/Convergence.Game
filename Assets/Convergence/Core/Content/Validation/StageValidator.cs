@@ -78,7 +78,7 @@ namespace Convergence.Core.Content
                 }
             }
             foreach (var t in db.Campaign.Themes)
-                if (t.OrbFindChance < 0f || t.OrbFindChance > 1f) p.Add($"theme {t.Id}: OrbFindChance {t.OrbFindChance} outside 0..1 (GG-T677)");
+                if (t.RuinFindChance < 0f || t.RuinFindChance > 1f) p.Add($"theme {t.Id}: RuinFindChance {t.RuinFindChance} outside 0..1 (GG-T677)");
         }
 
     }

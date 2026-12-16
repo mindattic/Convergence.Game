@@ -42,10 +42,10 @@ namespace Convergence.Core.Content
                     p.Add($"ability {a.Id}: OnlyVsTag '{a.OnlyVsTag}' is carried by no foe (GG-T879)");
                 if (!(a.RecoverSeconds >= 0f) || a.RecoverSeconds > Battle.BattleConfig.RecoverMaxSeconds)
                     p.Add($"ability {a.Id}: RecoverSeconds {a.RecoverSeconds}s outside 0..{Battle.BattleConfig.RecoverMaxSeconds}s (GG-T318)");
-                if (a.DrainsOrbs < 0 || a.DrainsOrbs > AbilityDef.MaxDrainsOrbs)
-                    p.Add($"ability {a.Id}: DrainsOrbs {a.DrainsOrbs} outside 0..{AbilityDef.MaxDrainsOrbs} (GG-T332)");
-                else if (a.DrainsOrbs > 0 && (a.Id == null || !a.Id.StartsWith("charge_")))
-                    p.Add($"ability {a.Id}: DrainsOrbs is an enemy charge's siphon; name it charge_… (GG-T332)");
+                if (a.DrainsMana100s < 0 || a.DrainsMana100s > AbilityDef.MaxDrainsMana100s)
+                    p.Add($"ability {a.Id}: DrainsMana100s {a.DrainsMana100s} outside 0..{AbilityDef.MaxDrainsMana100s} (GG-T332)");
+                else if (a.DrainsMana100s > 0 && (a.Id == null || !a.Id.StartsWith("charge_")))
+                    p.Add($"ability {a.Id}: DrainsMana100s is an enemy charge's siphon; name it charge_… (GG-T332)");
                 // GG-T373: a spell has to be payable from a full base bank (bank gear only adds headroom), and skills,
                 // passives and items never spend mana.
                 // GG-T673: a spell costs at most MaxSpellCost, few enough to show as pips on its slot.
@@ -111,7 +111,7 @@ namespace Convergence.Core.Content
                 if (a.Echoes && (a.Shape != TargetShape.SingleActor || a.Mode != TargetMode.PickActor || a.Filter == TargetFilter.EmptyOnly
                                  || (a.Kind != AbilityKind.Skill && a.Kind != AbilityKind.Spell)))
                     p.Add($"ability {a.Id}: an Echo is a Skill or Spell that picks one unit (SingleActor, PickActor)");
-                if (a.Echoes && (a.BaseDamage > 0 || a.BaseHeal > 0 || a.ApplyBuff != null || a.GrantsOrbs > 0 || a.Revives || a.IsTeleport || a.SwapsTurns
+                if (a.Echoes && (a.BaseDamage > 0 || a.BaseHeal > 0 || a.ApplyBuff != null || a.GrantsMana100s > 0 || a.Revives || a.IsTeleport || a.SwapsTurns
                                  || a.Knockback > 0 || a.Pull > 0 || a.SwapsPlaces || a.Pushback > 0f || a.HastenU > 0f || a.Cost > 0))
                     p.Add($"ability {a.Id}: an Echo carries no effect or cost of its own (the move it repeats does)");
                 // GG-T1134: an ability that takes its caster's element, and its per-element rows.

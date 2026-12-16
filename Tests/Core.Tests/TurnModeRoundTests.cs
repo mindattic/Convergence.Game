@@ -534,10 +534,10 @@ namespace Convergence.Tests
             var (s, _) = Battle(Mini(), Stage(("wolf", 0, 0)), ("knight", 5, 7), ("cleric", 4, 7));
             var wolf = s.Units.First(u => u.Def.Id == "wolf");
             s.TurnEntryOf(wolf.Id).Ip = BattleConfig.BarLength - BattleEngine.TurnRatePerTick(s, wolf) * 10; // a 1 s gap, room for a drag
-            Assert.That(TurnRules.MaxTimeBankOrbs(s), Is.EqualTo(BattleConfig.AnyHeroMaxTimeBankOrbs));
+            Assert.That(TurnRules.MaxTimeBankMana100s(s), Is.EqualTo(BattleConfig.AnyHeroMaxTimeBankMana100s));
             var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = Hero(s, "knight").Id, Path = P((5, 6)), TimeLeftSeconds = 3.9f, HeldSeconds = BattleEngine.MinDragSeconds });
             Assert.That(ev.OfType<AbilityRefusedEvent>(), Is.Empty);
-            Assert.That(ev.OfType<ManaGainedEvent>().Where(g => g.Reason == "time bank").Sum(g => g.Orbs), Is.EqualTo(BattleConfig.AnyHeroMaxTimeBankOrbs));
+            Assert.That(ev.OfType<ManaGainedEvent>().Where(g => g.Reason == "time bank").Sum(g => g.Mana100s), Is.EqualTo(BattleConfig.AnyHeroMaxTimeBankMana100s));
         }
 
         [Test]

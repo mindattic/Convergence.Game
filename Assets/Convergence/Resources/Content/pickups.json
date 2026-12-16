@@ -13,7 +13,7 @@
     "Name": "Mana Shard",
     "Description": "+100 mana to the party bar.",
     "Weight": 4,
-    "Orbs": 1,
+    "Mana100s": 1,
     "Color": "#5AB4FF",
     "Icon": "pk_mana"
   },

@@ -73,7 +73,7 @@ namespace Convergence.Core.Rules
             foreach (var kv in b.Resistances) parts.Add(FormattableString.Invariant($"{kv.Key} ×{kv.Value:0.##}"));
             if (b.PincerDamageBonus > 0) parts.Add("Pincer +" + RulesText.Pct(b.PincerDamageBonus));
             if (b.RegenPerTurn > 0) parts.Add($"Regen {b.RegenPerTurn}/turn");
-            if (b.BattleStartManaOrbs > 0) parts.Add($"+{b.BattleStartManaOrbs * 100} mana at battle start");
+            if (b.BattleStartMana100s > 0) parts.Add($"+{b.BattleStartMana100s * 100} mana at battle start");
             if (b.StartsProtected) parts.Add("Starts battles Protected");
             return string.Join(", ", parts);
         }

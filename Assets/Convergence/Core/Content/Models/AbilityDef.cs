@@ -219,7 +219,7 @@ namespace Convergence.Core.Content
         public string Name;
         public string Description;
         public AbilityKind Kind;
-        /// <summary>Mana cost in generic orbs (0 for skills/items).</summary>
+        /// <summary>Mana cost in cost units of BattleConfig.ManaPointsPerCost points (0 for skills/items).</summary>
         public int Cost;
         public float CastTime;
         public int CooldownTurns;
@@ -268,10 +268,10 @@ namespace Convergence.Core.Content
         /// 0..<see cref="Battle.BattleConfig.RecoverMaxSeconds"/>.</summary>
         public float RecoverSeconds;
         /// <summary>GG-T332: a foe's siphon draws aether out of the party — when it lands on at least one hero, up to this
-        /// many orbs leave the party's bank (the Bulwark's aether pack, a portable Still). Enemy charges only (`charge_`),
-        /// 0..<see cref="MaxDrainsOrbs"/>.</summary>
-        public int DrainsOrbs;
-        public const int MaxDrainsOrbs = 3;
+        /// many hundreds of points leave the party's mana (the Bulwark's aether pack, a portable Still). Enemy charges only (`charge_`),
+        /// 0..<see cref="MaxDrainsMana100s"/>.</summary>
+        public int DrainsMana100s;
+        public const int MaxDrainsMana100s = 3;
         /// <summary>Movement (GG-T183): each target is dragged up to this many tiles straight toward the caster, stopping
         /// beside it or at the first thing in the way. Bosses and snakes don't budge.</summary>
         public int Pull;
@@ -299,8 +299,8 @@ namespace Convergence.Core.Content
         /// <summary>Movement (GG-T183): once it resolves, the caster steps up to this many tiles straight away from the
         /// nearest foe (Disengage, Hit and Run).</summary>
         public int StepBack;
-        /// <summary>Random WUBRG orbs added to the bank on resolve (ethers).</summary>
-        public int GrantsOrbs;
+        /// <summary>Mana added to the party pool on resolve (ethers), in hundreds of points.</summary>
+        public int GrantsMana100s;
         /// <summary>Removes just this buff id (Eye Drops → blinded).</summary>
         public string RemovesBuff;
         /// <summary>Brings a fallen ally back onto a free tile beside the caster with BaseHeal HP.</summary>
@@ -361,16 +361,16 @@ namespace Convergence.Core.Content
         /// (at least 1 HP, never its last one). 0 = free. A heal only (BaseHeal &gt; 0, AllyOnly), 0..<see cref="MaxLifeCost"/>.</summary>
         public float LifeCost;
         public const float MaxLifeCost = 0.5f;
-        /// <summary>GG-T337 (Aether Pour, the Sister's since GG-T570): an orb grant that rides a per-target effect (a heal, a hit, a buff) instead of
+        /// <summary>GG-T337 (Aether Pour, the Sister's since GG-T570): a mana grant that rides a per-target effect (a heal, a hit, a buff) instead of
         /// being the whole ability (Meditate, an ether). It resolves on its targets first, then pours
-        /// <see cref="GrantsOrbs"/> into the bank.</summary>
-        public bool PoursOrbs => GrantsOrbs > 0 && (BaseHeal > 0 || BaseDamage > 0 || ApplyBuff != null);
+        /// <see cref="GrantsMana100s"/> into the party pool.</summary>
+        public bool PoursMana => GrantsMana100s > 0 && (BaseHeal > 0 || BaseDamage > 0 || ApplyBuff != null);
         /// <summary>Countermarch (GG-T336, the Tactician): the picked foe's turn icon trades places on the timeline with the
         /// foe whose turn is furthest off (<see cref="Battle.Countermarch"/>). A picked single foe from a Skill or Spell.</summary>
         public bool SwapsTurns;
         /// <summary>Echo (GG-T388: the Tactician's Encore, GG-T531, and the Mocking Echo): picks one unit and repeats the last Active ability that unit
         /// used this battle, cast by the echoer from where it stands (<see cref="Battle.Echo"/>): at the same target when it
-        /// can reach it, else the nearest legal one. A copied spell still costs its orbs from the party's bank; a copied
+        /// can reach it, else the nearest legal one. A copied spell still costs its mana from the party pool; a copied
         /// skill rides the Echo's own cooldown. Nothing else rides an Echo (no damage, heal or buff of its own).</summary>
         public bool Echoes;
         /// <summary>GG-T371: a tool's tile reaction set (elements.json Reactions: "disarm", "cleanse") applied to every tile it

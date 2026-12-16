@@ -17,7 +17,7 @@ namespace Convergence.Core.Battle
     /// (or cleared wave), the same span of enemy time whoever acts in it — so Turns buffs and Protection, skill cooldowns,
     /// Frozen/Sleep and the other Turns statuses, party tempo, Rally, TurnStart/TurnEnd and the enemy support extra turn
     /// all run unchanged off <see cref="ResetTurn"/>'s boundary. Mana is spent and earned per action (a spell, a pincer),
-    /// so only income measured per turn rather than per action needs a mode answer: <see cref="MaxTimeBankOrbs"/>.</para>
+    /// so only income measured per turn rather than per action needs a mode answer: <see cref="MaxTimeBankMana100s"/>.</para>
     /// <para>GG-T783 (§2.13.1): nothing else counts hero actions either, so nothing else asks the mode. Region rules'
     /// timed events (rising water, the anchor heave) follow the clock; a hero's region TurnStart/TurnEnd hooks and
     /// TurnStart/TurnEnd triggers fire for every commanded hero at each boundary (ActionEnd only for the actor); rule
@@ -38,11 +38,11 @@ namespace Convergence.Core.Battle
     /// there and nothing counts rounds. Guard spends no hero's place (default no): it gives the turn up and the round waits.
     /// Guard's Protection (1 Turn, through the enemy turn it skips) and bank (<see cref="GuardCharge"/> on the whole window,
     /// capped) are unchanged. Mana: pincer and Guard charge and regen are unchanged; the time bank keeps AnyHeroEveryTurn's
-    /// per-action cap (<see cref="MaxTimeBankOrbs"/>), every drop being the turn's only action. Turns buffs, Protection,
+    /// per-action cap (<see cref="MaxTimeBankMana100s"/>), every drop being the turn's only action. Turns buffs, Protection,
     /// skill cooldowns, Frozen/Sleep/Stun and party tempo tick at each party turn's boundary, for a hero waiting out the
     /// round too (a cooldown no longer than the party is ready by its next place: the round is the cadence). Rally: a forced
     /// Guard stacks it, uses no place, and any hero action resets it. The support extra turn is enemy-side and unchanged.
-    /// So no code path asks the mode beyond <see cref="MaxTimeBankOrbs"/>; TurnModeRoundTests pin each answer.</para>
+    /// So no code path asks the mode beyond <see cref="MaxTimeBankMana100s"/>; TurnModeRoundTests pin each answer.</para>
     /// <para>GG-T796 (§2.13.2) rounds and the GG-T783 rules, decided: none of them counts rounds, so none asks the mode.
     /// A hero's region TurnStart/TurnEnd hooks and TurnStart/TurnEnd triggers fire for every commanded hero once per party
     /// turn, whether or not it has its place yet (ActionEnd only for the actor); RoundStart is the one per-round hook
@@ -64,8 +64,8 @@ namespace Convergence.Core.Battle
     /// (<c>Pushback</c> has no hero skip): content's enemy users are the Spire Shover's Shove and an Echo of a hero's
     /// pushback skill; every enemy Hasten (Enrage, Chrono Rewind, Open Reservoir: Self; Charge Howl, Feed the Herd:
     /// AllyOnly) lands on foes. Mana: pincer charge and spells are per action, regen follows the clock, Guard's bank is
-    /// unchanged, and the time bank keeps the per-action cap (<see cref="MaxTimeBankOrbs"/> =
-    /// <c>AnyHeroMaxTimeBankOrbs</c>), one hero turn being one action. The support extra turn (<c>supportTurnOwner</c>,
+    /// unchanged, and the time bank keeps the per-action cap (<see cref="MaxTimeBankMana100s"/> =
+    /// <c>AnyHeroMaxTimeBankMana100s</c>), one hero turn being one action. The support extra turn (<c>supportTurnOwner</c>,
     /// GG-T307) stays enemy-side and unchanged: a hero's Turns buff gained on its own turn already lasts until its own
     /// next arrival, so no hero needs one.</para>
     /// <para>GG-T1104 (§2.13.3) HeroTimeline and the GG-T783 rules, decided. A hero's region TurnStart/TurnEnd hooks and
@@ -416,18 +416,18 @@ namespace Convergence.Core.Battle
         }
 
         /// <summary>
-        /// Time bank (§3.1.8): the most whole orbs a drop's drag-timer remainder mints at the enemy handoff. PartyWindow:
-        /// <see cref="BattleConfig.MaxTimeBankOrbs"/> (3), at most once per window, so shared by every hero's action in it.
+        /// Time bank (§3.1.8): the most hundreds of points a drop's drag-timer remainder mints at the enemy handoff. PartyWindow:
+        /// <see cref="BattleConfig.MaxTimeBankMana100s"/> (3), at most once per window, so shared by every hero's action in it.
         /// AnyHeroEveryTurn (GG-T782): every drop is the turn's only action and an enemy turn always follows it, so the
-        /// same cap would pay 3 orbs on every action. It mints at most <see cref="BattleConfig.AnyHeroMaxTimeBankOrbs"/>
+        /// same cap would pay 300 points on every action. It mints at most <see cref="BattleConfig.AnyHeroMaxTimeBankMana100s"/>
         /// (1), about PartyWindow's per-action share. Pincer, Guard and regen charge stay as they are: pincer charge and
         /// spells are both per action, Guard's cap already bounds the one turn it gives up, and regen follows the clock.
         /// UnmovedThisRound (GG-T795) takes the same per-action cap: one action per party turn there too.
         /// </summary>
-        public static int MaxTimeBankOrbs(BattleState s)
+        public static int MaxTimeBankMana100s(BattleState s)
         {
             Require(s);
-            return OneActionPerTurn(s) ? BattleConfig.AnyHeroMaxTimeBankOrbs : BattleConfig.MaxTimeBankOrbs;
+            return OneActionPerTurn(s) ? BattleConfig.AnyHeroMaxTimeBankMana100s : BattleConfig.MaxTimeBankMana100s;
         }
 
         // ── 5. What a turn boundary resets ─────────────────────────────────────────────────────────

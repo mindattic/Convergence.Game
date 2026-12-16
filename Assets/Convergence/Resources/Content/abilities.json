@@ -7712,7 +7712,7 @@
   "ImpactVfx": "BlueGlow",
   "LingerVfx": null,
   "Sfx": null,
-  "GrantsOrbs": 1
+  "GrantsMana100s": 1
  },
  {
   "Id": "shove",
@@ -8526,7 +8526,7 @@
   "ImpactVfx": null,
   "LingerVfx": null,
   "Sfx": null,
-  "DrainsOrbs": 1,
+  "DrainsMana100s": 1,
   "RecoverSeconds": 0.5
  },
  {
@@ -9197,7 +9197,7 @@
   "Id": "aetherist_aetherpour",
   "Name": "Mana Pour",
   "Description": "Pours mana in instead of drawing it out: an ally mends 15 HP and the party bar gains 100 mana.",
-  "GrantsOrbs": 1
+  "GrantsMana100s": 1
  },
  {
   "Kind": "Skill",

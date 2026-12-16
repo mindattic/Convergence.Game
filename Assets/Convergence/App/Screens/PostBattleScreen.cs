@@ -126,14 +126,14 @@ namespace Convergence.App
                 if (report.AutoSold > 0) Ui.MenuRow("Stack full, extras sold", SoldCount(report.AutoSold), null, list).KindIcon(RowKind.Shop);
                 // GG-T623, GG-T676, GG-T1927: the mana left in the pool settles into Dust; the row says how much came from there.
                 if (report.DustEarned > 0)
-                    Ui.MenuRow(DustEconomy.DustName, report.OrbDust > 0
-                        ? $"+{Ui.Count(report.DustEarned)} ({Ui.Count(report.OrbDust)} from unspent mana)"
+                    Ui.MenuRow(DustEconomy.DustName, report.ManaDust > 0
+                        ? $"+{Ui.Count(report.DustEarned)} ({Ui.Count(report.ManaDust)} from unspent mana)"
                         : $"+{Ui.Count(report.DustEarned)}", null, list).WithKindIcon(RowKind.Item, Art.ItemIcon(DustEconomy.DustId)).name = "results-dust";
                 TicketsRow(list);
                 // GG-T1811: what a milestone or a Halcyon find paid in place of the retired Mana Orb.
-                if (report.OrbRewards.Count > 0)
+                if (report.BonusRewards.Count > 0)
                 {
-                    var orbRow = Ui.MenuRow("Bonus", string.Join(" · ", report.OrbRewards), null, list);
+                    var orbRow = Ui.MenuRow("Bonus", string.Join(" · ", report.BonusRewards), null, list);
                     orbRow.name = "results-orbs";
                     orbRow.KindIcon(RowKind.Item);
                     orbRow.Q<Label>("label")?.AddToClassList("gold");

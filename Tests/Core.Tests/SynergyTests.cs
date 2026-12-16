@@ -97,7 +97,7 @@ namespace Convergence.Tests
         private static ContentDb WithPickups(float heal = 0.5f, int orbs = 0)
         {
             var db = WithRoleKit();
-            db.Pickups["pk"] = new PickupDef { Id = "pk", Name = "Tonic", Weight = 1, HealFraction = heal, Orbs = orbs };
+            db.Pickups["pk"] = new PickupDef { Id = "pk", Name = "Tonic", Weight = 1, HealFraction = heal, Mana100s = orbs };
             return db;
         }
 
@@ -267,7 +267,7 @@ namespace Convergence.Tests
         {
             var db = Mini();
             // Two whole orbs at once. An explicit grant, so fullness damping (§3.1.9, GG-T247) can't shrink it.
-            db.Abilities["test_two_orbs"] = new AbilityDef { Id = "test_two_orbs", Name = "Two Orbs", Kind = AbilityKind.Skill, Shape = TargetShape.Self, Mode = TargetMode.Auto, Filter = TargetFilter.AllyOnly, GrantsOrbs = 2 };
+            db.Abilities["test_two_orbs"] = new AbilityDef { Id = "test_two_orbs", Name = "Two Orbs", Kind = AbilityKind.Skill, Shape = TargetShape.Self, Mode = TargetMode.Auto, Filter = TargetFilter.AllyOnly, GrantsMana100s = 2 };
             var (s, _) = Battle(db, Stage(("goblin", 2, 3)), ("knight", 1, 3), ("cleric", 3, 4));
             var k = Hero(s, "knight");
             k.Bar[0] = new AbilitySlot { AbilityId = "test_two_orbs" };

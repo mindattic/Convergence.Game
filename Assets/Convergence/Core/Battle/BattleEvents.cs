@@ -792,9 +792,9 @@ namespace Convergence.Core.Battle
         public int Before, After, Capacity;
         /// <summary>Points of a gain that didn't fit under <see cref="Capacity"/>.</summary>
         public int Wasted;
-        /// <summary>A <see cref="ManaGainKind.Grant"/>'s whole orbs, or the orbs a <see cref="ManaGainKind.Siphon"/> took.
+        /// <summary>A <see cref="ManaGainKind.Grant"/>'s hundreds of points, or the hundreds a <see cref="ManaGainKind.Siphon"/> took.
         /// A grant that found the pool full still reports them, with <see cref="Amount"/> 0 and all of it wasted.</summary>
-        public int Orbs;
+        public int Mana100s;
         /// <summary>An earned pincer gain's hero count and chain link (the Billboard shows the arithmetic).</summary>
         public int Participants; public int Chain;
         public override string ToString() => $"ManaGained {Amount:+0;-0} ({Reason}) {Before}->{After}/{Capacity}" + (Wasted > 0 ? $" wasted {Wasted}" : "");

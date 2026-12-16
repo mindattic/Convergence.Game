@@ -194,7 +194,7 @@
         "Bag": {
           "hi_potion": 2
         },
-        "FullOrbs": true
+        "FullMana": true
       },
       "Opens": [
         "Road",

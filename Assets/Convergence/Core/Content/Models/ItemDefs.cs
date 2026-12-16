@@ -53,7 +53,7 @@ namespace Convergence.Core.Content
         public int BaseHealing;
         public int BaseDamage;
         public Stats Stats = new Stats();
-        public int BattleStartManaOrbs;
+        public int BattleStartMana100s;
         /// <summary>Consumable that casts this ability on use (e.g. Sleep Dart → "sleep").</summary>
         public string OnUseAbility;
         public Dictionary<DamageType, float> Resistances = new Dictionary<DamageType, float>();
@@ -64,7 +64,7 @@ namespace Convergence.Core.Content
         public int ShopTier;
         public string Icon;
         public DamageType DamageType = DamageType.Physical;
-        public int GrantsOrbs;
+        public int GrantsMana100s;
         public string CuresBuff;
         public bool CuresAll;
         public bool Revives;
@@ -123,7 +123,7 @@ namespace Convergence.Core.Content
         public Dictionary<DamageType, float> Resistances = new Dictionary<DamageType, float>();
         public float PincerDamageBonus;
         public int RegenPerTurn;
-        public int BattleStartManaOrbs;
+        public int BattleStartMana100s;
         public bool StartsProtected;
     }
 

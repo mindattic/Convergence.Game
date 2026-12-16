@@ -106,7 +106,7 @@ namespace Convergence.Tests
             Assert.That(first.FirstClear, Is.True);
             Assert.That(first.Milestone, Is.EqualTo(theme.Name), "the first full clear pays the milestone");
             Assert.That(milestoneItems, Is.GreaterThan(0));
-            Assert.That(first.DustEarned - first.OrbDust, Is.EqualTo(DustEconomy.DustPerVictory + DustEconomy.FirstClearDustBonus));
+            Assert.That(first.DustEarned - first.ManaDust, Is.EqualTo(DustEconomy.DustPerVictory + DustEconomy.FirstClearDustBonus));
             int highest = s.HighestClearedStage;
 
             var replay = BattleFactory.Commit(c, s, Win(c, s, last, 6));
@@ -116,7 +116,7 @@ namespace Convergence.Tests
             Assert.That(s.Count(theme.MilestoneReward), Is.EqualTo(milestoneItems), "no second milestone item");
             Assert.That(replay.UnlockedStage, Is.Null, "the next stage unlocks once");
             Assert.That(s.HighestClearedStage, Is.EqualTo(highest));
-            Assert.That(replay.DustEarned - replay.OrbDust, Is.EqualTo(DustEconomy.DustPerVictory), "no first-clear Dust bonus on a replay");
+            Assert.That(replay.DustEarned - replay.ManaDust, Is.EqualTo(DustEconomy.DustPerVictory), "no first-clear Dust bonus on a replay");
         }
 
         [Test]

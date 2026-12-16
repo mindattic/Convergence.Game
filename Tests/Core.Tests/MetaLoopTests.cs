@@ -194,7 +194,7 @@ namespace Convergence.Tests
             Assert.That(TravelRules.OnTheRoad(s), Is.True);
             Assert.That(s.CarriedMana, Is.EqualTo(b1.PartyMana));
             Assert.That(rep.CarriedMana, Is.EqualTo(b1.PartyMana));
-            Assert.That(rep.OrbDust, Is.EqualTo(0), "carried mana settles at the battle that keeps it");
+            Assert.That(rep.ManaDust, Is.EqualTo(0), "carried mana settles at the battle that keeps it");
             s.Roster[0].Hp = 1;
             Assert.That(CampRestService.Rest(s, out _).Ok, Is.False, "no camp rest on the road");
             Assert.That(s.Roster[0].Hp, Is.EqualTo(1), "wounds stay on the road");

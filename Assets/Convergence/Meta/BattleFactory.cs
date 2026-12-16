@@ -255,7 +255,7 @@ namespace Convergence.Meta
                     RegionRoad.State(s, wonIn.Id).Quelled.Add(Progression.EntryKey(wonAt)); // GG-T2980: beaten here, rare until a rest
                 rep.CampKitsEarned = CampKits.AfterVictory(c, s, battle.Stage.Id, rep.FirstClear); // GG-T2616 (§34.3)
                 var milestone = Milestones.Pay(c, s, rep, battle.Stage.Id); // a theme's first full clear teaches (GG-T301)
-                ManaOrbs.AfterVictory(c, s, rep, battle.Stage.Id, milestone); // GG-T1811: milestone Shards, Halcyon find Dust
+                ManaRewards.AfterVictory(c, s, rep, battle.Stage.Id, milestone); // GG-T1811: milestone Shards, Halcyon find Dust
                 rep.TameOffers.AddRange(Domestication.Offers(c, s, battle)); // a fully bonded tamed monster asks to join (GG-T303)
             }
             else if (rep.Withdrawn)
@@ -339,13 +339,13 @@ namespace Convergence.Meta
             // loss camps.
             if (!rep.Withdrawn) rep.CarriedMana = TravelRules.AfterBattle(c, s, rep.Victory, rep.ManaLeft, out rep.MedicHealed); // GG-T2070: a withdrawal doesn't make camp
             // GG-T676, GG-T1927 (§3.1.0): the points left at the end of a won stage settle into Mana Dust, floor(points / 100)
-            // x DustPerOrbLeft. Points travel carries to its next battle settle at the battle that finally keeps them; a lost
+            // x DustPer100ManaLeft. Points travel carries to its next battle settle at the battle that finally keeps them; a lost
             // stage's mana simply discharges (no Dust, like every other reward of a loss).
-            if (rep.Victory && rep.CarriedMana == 0) rep.OrbDust = DustEconomy.SettleMana(rep.ManaLeft);
-            if (rep.OrbDust > 0)
+            if (rep.Victory && rep.CarriedMana == 0) rep.ManaDust = DustEconomy.SettleMana(rep.ManaLeft);
+            if (rep.ManaDust > 0)
             {
-                s.AddItem(DustEconomy.DustId, rep.OrbDust);
-                rep.DustEarned += rep.OrbDust;
+                s.AddItem(DustEconomy.DustId, rep.ManaDust);
+                rep.DustEarned += rep.ManaDust;
             }
             rep.NewSlots = Progression.UnlockedSlots(s) - slotsBefore;
             s.LastStage = battle.Stage.Id;

@@ -703,7 +703,7 @@ namespace Convergence.Core.Bot
             {
                 if (e.Kind != TimelineKind.Cast || !e.IsCharge || e.OwnerId != o.Id) continue;
                 var ability = s.Content.TryAbility(e.AbilityId);
-                if (ability != null && ability.DrainsOrbs > 0 && AnyMana(s)) return true;
+                if (ability != null && ability.DrainsMana100s > 0 && AnyMana(s)) return true;
                 var buff = s.Content.TryBuff(ability?.ApplyBuff);
                 if (buff != null && buff.Tempo < 0) return true;
             }
@@ -791,7 +791,7 @@ namespace Convergence.Core.Bot
             {
                 foreach (var u in s.Units) if (u.Team == Team.Hero && !u.Alive && !u.IsCorpse) { score += 40f; break; }
             }
-            if (a.GrantsOrbs > 0) score += PoolFill(s, a.GrantsOrbs * BattleConfig.ManaPointsPerCost) / (float)BattleConfig.ManaPointsPerCost * 3f - (s.PartyManaFull ? 6f : 0f);
+            if (a.GrantsMana100s > 0) score += PoolFill(s, a.GrantsMana100s * BattleConfig.ManaPointsPerCost) / (float)BattleConfig.ManaPointsPerCost * 3f - (s.PartyManaFull ? 6f : 0f);
             if (a.StepBack > 0 && caster.HpFraction < 0.6f)
                 foreach (var e in s.LivingList(Team.Enemy)) if (e.IsAdjacentTo(caster)) { score += 3f; break; }
             foreach (var t in targets)

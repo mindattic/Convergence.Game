@@ -205,7 +205,7 @@ namespace Convergence.Tests
         {
             // Same end, same pincer: one L-path crosses a pickup, the other doesn't.
             var db = Mini();
-            db.Pickups["pk"] = new PickupDef { Id = "pk", Name = "Charm", Weight = 1, Orbs = 1 };
+            db.Pickups["pk"] = new PickupDef { Id = "pk", Name = "Charm", Weight = 1, Mana100s = 1 };
             var (s, _) = Battle(db, Stage(("goblin", 3, 3)), ("cleric", 2, 3), ("knight", 5, 4));
             s.Pickups.Add(new Pickup { Id = s.NextPickupId++, PickupId = "pk", At = new Coord(4, 4), ActionsLeft = 99 });
             var knight = Hero(s, "knight");

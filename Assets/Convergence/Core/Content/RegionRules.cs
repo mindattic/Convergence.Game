@@ -63,7 +63,7 @@ namespace Convergence.Core.Content
         /// <summary>Lower a board-wide Flag.</summary>
         ClearFlag,
         /// <summary>Mint Amount mana orbs into the party's bank for each hero among the units (GG-T376).</summary>
-        GrantOrbs,
+        GrantMana100s,
         /// <summary>Put a foe of <see cref="RuleEffectDef.Class"/> (at <see cref="RuleEffectDef.Level"/>, 0 = the stage's level)
         /// on each tile of the area, or the nearest free tile when it is taken; it joins the current wave like a
         /// reinforcement (GG-T844: a slime glob nobody squished hatches into a slime).</summary>
@@ -522,7 +522,7 @@ namespace Convergence.Core.Content
                         break;
                     case RuleEffectKind.Damage:
                     case RuleEffectKind.Heal:
-                    case RuleEffectKind.GrantOrbs:
+                    case RuleEffectKind.GrantMana100s:
                     case RuleEffectKind.GrantCharge: if (e.Amount <= 0) p.Add($"{w}: Amount must be positive"); break;
                     case RuleEffectKind.ApplyBuff: if (e.Buff == null) p.Add($"{w}: needs a Buff"); break;
                     case RuleEffectKind.MoveUnits:

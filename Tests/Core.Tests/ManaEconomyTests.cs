@@ -145,7 +145,7 @@ namespace Convergence.Tests
             int one = BattleConfig.ManaPointsPerCost, pool = Capacity / 2;
             var (s, g) = Steal(pool);
             Assert.That(g.Kind, Is.EqualTo(ManaGainKind.Grant));
-            Assert.That(g.Orbs, Is.EqualTo(1));
+            Assert.That(g.Mana100s, Is.EqualTo(1));
             Assert.That(g.Amount, Is.EqualTo(one), "one stolen orb is 100 points, undamped though the pool is half full");
             Assert.That(ManaIn(s), Is.EqualTo(pool + one));
         }
@@ -159,7 +159,7 @@ namespace Convergence.Tests
             Assert.That(ManaIn(s), Is.EqualTo(Capacity));
 
             (s, g) = Steal(Capacity);
-            Assert.That(g.Orbs, Is.EqualTo(1), "a grant that finds the pool full is still reported");
+            Assert.That(g.Mana100s, Is.EqualTo(1), "a grant that finds the pool full is still reported");
             Assert.That((g.Amount, g.Before, g.After, g.Wasted), Is.EqualTo((0, Capacity, Capacity, one)));
             Assert.That(ManaIn(s), Is.EqualTo(Capacity));
         }
