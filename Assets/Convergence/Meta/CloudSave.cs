@@ -217,7 +217,7 @@ namespace Convergence.Meta
             if (parts.Length != 5 || parts[0] != EnvelopeTag) return false;
             if (!long.TryParse(parts[1], System.Globalization.NumberStyles.Integer, inv, out var ticks)
                 || !TicksInRange(ticks)) return false;
-            if (!double.TryParse(parts[2], System.Globalization.NumberStyles.Float, inv, out var play)
+            if (!InvariantParse.TryDouble(parts[2], out var play)
                 || double.IsNaN(play) || double.IsInfinity(play)) return false;
             body = new UTF8Encoding(false).GetBytes(parts[4]);
             info = new CloudSnapshotInfo

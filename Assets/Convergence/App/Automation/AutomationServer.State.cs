@@ -46,13 +46,13 @@ namespace Convergence.App.Automation
                 case "logs":
                     lock (logs) { var copy = logs.ToList(); if (q["clear"] == "1") logs.Clear(); return copy; }
                 case "record":
-                    StartCoroutine(Record(SafeName(q["name"], "rec"), (int)F(q["frames"], 60), Math.Max(1, (int)F(q["every"], 1)), F(q["step"], 1f / 30f), reply));
+                    StartCoroutine(Record(SafeName(q["name"], "rec"), I(q, "frames", 60), Math.Max(1, I(q, "every", 1)), F(q["step"], 1f / 30f), reply));
                     return Pending;
                 case "screenshot":
                 {
                     var shot = SafeName(q["name"], DateTime.Now.ToString("HHmmss"));
                     CaptureMarker("shot " + shot); // GG-T1005: a recording chapter per harness screenshot
-                    StartCoroutine(Screenshot(shot, reply, Mathf.Max(1, (int)F(q["super"], 1))));
+                    StartCoroutine(Screenshot(shot, reply, Mathf.Max(1, I(q, "super", 1))));
                     return Pending;
                 }
                 case "capture": return CaptureOp(q, reply); // GG-T1005
@@ -123,10 +123,10 @@ namespace Convergence.App.Automation
                 {
                     // style of the Nth child of a named element (unit frames are the 2nd child of unit-<id>)
                     var e = app.Stage.Q(q["name"]);
-                    int idx = (int)F(q["index"], 0);
+                    int idx = I(q, "index", 0);
                     if (e == null || idx >= e.childCount) return new { error = "not found" };
                     var c = e[idx];
-                    if (q["child"] != null) { int ci = (int)F(q["child"], 0); if (ci >= c.childCount) return new { error = "not found" }; c = c[ci]; }
+                    if (q["child"] != null) { int ci = I(q, "child", 0); if (ci >= c.childCount) return new { error = "not found" }; c = c[ci]; }
                     var rs = c.resolvedStyle;
                     string Hex(Color col) => "#" + ColorUtility.ToHtmlStringRGBA(col);
                     return new { border = Hex(rs.borderTopColor), background = Hex(rs.backgroundColor), children = c.childCount };

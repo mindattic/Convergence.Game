@@ -79,7 +79,7 @@ namespace Convergence.App.Automation
                     if (sv == null) return new { ok = true, pages = 1, page = 1 };
                     float view = sv.contentViewport.layout.height, content = sv.contentContainer.layout.height;
                     int pages = Mathf.CeilToInt((content - 1) / view);
-                    int page = Mathf.Clamp((int)F(q["page"], 1), 1, pages);
+                    int page = Mathf.Clamp(I(q, "page", 1), 1, pages);
                     float offset = Mathf.Min((page - 1) * view, content - view);
                     sv.scrollOffset = new Vector2(sv.scrollOffset.x, offset);
                     return new { ok = true, pages, page, offset, viewport = view, content, name = sv.name };

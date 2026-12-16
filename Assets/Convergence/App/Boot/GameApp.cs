@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Meta;
@@ -181,7 +182,7 @@ namespace Convergence.App
 
             if (CommandLine.Has("-noDiagonalSlip")) BattleConfig.DiagonalSlipEnabled = false;
             var skill = CommandLine.Value("-skill");
-            if (skill != null && float.TryParse(skill, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var skillLevel)) BotSkillProfile.Level = skillLevel;
+            if (skill != null && InvariantParse.TryFloat(skill, out var skillLevel)) BotSkillProfile.Level = skillLevel;
             BotSkillProfile.TelemetryEnabled = CommandLine.Has("-telemetry");
 
             var start = CommandLine.Value("-start");
@@ -382,7 +383,7 @@ namespace Convergence.App
                     var v = new float[4];
                     bool ok = parts.Length == 2 || parts.Length == 4;
                     for (int i = 0; ok && i < parts.Length; i++)
-                        ok = float.TryParse(parts[i], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out v[i]);
+                        ok = InvariantParse.TryFloat(parts[i], out v[i]);
                     if (ok) fakeInsets = new Vector4(Mathf.Max(0f, v[0]), Mathf.Max(0f, v[1]), Mathf.Max(0f, v[2]), Mathf.Max(0f, v[3]));
                 }
             }

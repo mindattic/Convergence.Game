@@ -5,6 +5,7 @@ using System.Globalization;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
+using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Meta;
 using UnityEngine;
@@ -110,7 +111,7 @@ namespace Convergence.App
         private void Awake()
         {
             turnCap = int.TryParse(CommandLine.Value("-stallTurns"), out var t) && t > 0 ? t : DefaultTurnCap;
-            secondsCap = float.TryParse(CommandLine.Value("-stallSeconds"), NumberStyles.Float, CultureInfo.InvariantCulture, out var s) && s > 0 ? s : DefaultSecondsCap;
+            secondsCap = InvariantParse.TryFloat(CommandLine.Value("-stallSeconds"), out var s) && s > 0 ? s : DefaultSecondsCap;
             dir = CommandLine.Value("-artifacts") ?? Application.persistentDataPath;
             try
             {

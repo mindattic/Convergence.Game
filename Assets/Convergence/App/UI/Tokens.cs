@@ -1,4 +1,5 @@
 using System;
+using Convergence.Core;
 using Convergence.Core.Content;
 using UnityEngine;
 
@@ -620,7 +621,7 @@ namespace Convergence.App
         public static float MinScreenPx(float screenDpi)
         {
             var forced = CommandLine.Value(ForceFlag);
-            if (forced != null && float.TryParse(forced, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var px) && px > 0f)
+            if (forced != null && InvariantParse.TryFloat(forced, out var px) && px > 0f)
                 return px;
 #if UNITY_ANDROID && !UNITY_EDITOR
             float density = AndroidDensity();

@@ -71,14 +71,14 @@ namespace Convergence.App.Automation
                     if (app.Save == null) return new { error = "no save" };
                     var itemId = q["item"];
                     if (itemId == null) return new { error = "missing item" };
-                    return new { ok = true, count = Dev.DevCheats.GiveItem(app.Save, itemId, (int)F(q["count"], 1)) };
+                    return new { ok = true, count = Dev.DevCheats.GiveItem(app.Save, itemId, I(q, "count", 1)) };
                 }
                 case "devrested":
                 {
                     // Test-only (GG-T232): sets the party's Rested points; `limit=1` turns the pool on for this run.
                     if (app.Save == null) return new { error = "no save" };
                     if (q["limit"] != null) RestedPool.Unlimited = F(q["limit"]) == 0;
-                    if (q["points"] != null) app.Save.Rested.Points = Math.Max(0, Math.Min(RestedPool.Max, (int)F(q["points"])));
+                    if (q["points"] != null) app.Save.Rested.Points = Math.Max(0, Math.Min(RestedPool.Max, I(q, "points")));
                     app.Save.Rested.RegenUtc = DateTime.UtcNow;
                     return new { ok = true, points = app.Save.Rested.Points, unlimited = RestedPool.Unlimited };
                 }
@@ -90,7 +90,7 @@ namespace Convergence.App.Automation
                     var heroes = q["hero"] == "all" ? app.Save.Roster.ToList()
                         : new[] { q["hero"] != null ? app.Save.Hero(q["hero"]) : app.Save.Roster.FirstOrDefault() }.Where(x => x != null).ToList();
                     if (heroes.Count == 0) return new { error = "no such hero" };
-                    Dev.DevCheats.SetLevel(heroes, (int)F(q["level"], 10));
+                    Dev.DevCheats.SetLevel(heroes, I(q, "level", 10));
                     app.Persist();
                     return new { ok = true, levels = heroes.ToDictionary(h => h.ClassId, Progression.Level) };
                 }
@@ -114,7 +114,7 @@ namespace Convergence.App.Automation
                     if (pair ? Bonds.PairKey(a, b) == null || !Bonds.HasCohesion(app.Save, a) || !Bonds.HasCohesion(app.Save, b) : !Bonds.HasTrust(app.Save, a))
                         return new { error = "no bond for that hero or pair" };
                     int now = pair ? Bonds.Cohesion(app.Save, a, b) : Bonds.Trust(app.Save, a);
-                    int delta = q["tier"] != null ? Bonds.Floor((int)F(q["tier"])) - now : (int)F(q["amount"]);
+                    int delta = q["tier"] != null ? Bonds.Floor(I(q, "tier")) - now : I(q, "amount");
                     int value = pair ? Bonds.AddCohesion(app.Save, a, b, delta) : Bonds.AddTrust(app.Save, a, delta);
                     app.Persist();
                     return new { ok = true, value, tier = Bonds.Tier(value), talk = DialogueRunner.NewTalkCount(app.Content, app.Save) };
@@ -134,8 +134,8 @@ namespace Convergence.App.Automation
                     return new { ok = true };
                 }
                 case "devwin":
-                    if (app.Router.Current is BattleScreen dwin) return new { ok = dwin.DevWin() };
-                    return new { error = "not in battle" };
+                    if (InBattle(app, out var dwin)) return new { ok = dwin.DevWin() };
+                    return NotInBattle;
                 case "devwanderer":
                     // GG-T342: the next player-launched battle holds this wanderer (skips the 25% roll).
                     BattleScreen.DevNextWanderer = q["class"] ?? Wanderers.Pool(app.Content, app.Save).FirstOrDefault();
@@ -145,70 +145,70 @@ namespace Convergence.App.Automation
                     app.Router.Push(new BreedGalleryScreen());
                     return new { ok = true };
                 case "givemana":
-                    if (app.Router.Current is BattleScreen gm) { gm.DevGiveMana(int.TryParse(q["n"], out var gn) ? gn : 6); return new { ok = true, mana = ManaDump(gm.State) }; }
-                    return new { error = "not in battle" };
+                    if (InBattle(app, out var gm)) { gm.DevGiveMana(I(q, "n", 6)); return new { ok = true, mana = ManaDump(gm.State) }; }
+                    return NotInBattle;
                 case "devcast":
-                    if (app.Router.Current is BattleScreen dcs) { int caster = dcs.DevQueueCast((int)F(q["target"]), q["ability"], (int)F(q["ticks"], 30)); return new { ok = caster >= 0, caster }; }
-                    return new { error = "not in battle" };
+                    if (InBattle(app, out var dcs)) { int caster = dcs.DevQueueCast(I(q, "target"), q["ability"], I(q, "ticks", 30)); return new { ok = caster >= 0, caster }; }
+                    return NotInBattle;
                 case "devpushback":
                     // GG-T1094: kind=push|slow|clear, shift= (bar share, default 0.35), k= freezes the slide there (omit to play it).
-                    if (app.Router.Current is BattleScreen dpb) return (object)dpb.DevPushback(q["kind"] ?? "push", F(q["shift"], 0.35f), F(q["k"], -1f)) ?? new { error = "no timeline" };
-                    return new { error = "not in battle" };
+                    if (InBattle(app, out var dpb)) return (object)dpb.DevPushback(q["kind"] ?? "push", F(q["shift"], 0.35f), F(q["k"], -1f)) ?? new { error = "no timeline" };
+                    return NotInBattle;
                 case "devhitfx":
                     // GG-T3131: play a hitfx.json profile (id= a profile id, a weapon type, or all for every profile in turn, GG-T3136)
                     // on the nth foe; hold=0..1 freezes it there for a capture, element= a DamageType for "element" tints, tier= the size scale (default 1).
-                    if (app.Router.Current is BattleScreen dhf)
-                        return dhf.DevHitFx(q["id"], int.TryParse(q["nth"], out var hn) ? hn : 0, F(q["hold"], -1f),
+                    if (InBattle(app, out var dhf))
+                        return dhf.DevHitFx(q["id"], I(q, "nth", 0), F(q["hold"], -1f),
                             Enum.TryParse<DamageType>(q["element"], true, out var hel) ? hel : DamageType.Physical, F(q["tier"], 1f))
                             ?? new { error = $"no hit-fx profile or foe for '{q["id"]}'" };
-                    return new { error = "not in battle" };
+                    return NotInBattle;
                 case "devprefab":
                     // GG-T269: play one vfx.json effect prefab on the first foe (the prefab contact sheet).
-                    if (app.Router.Current is BattleScreen dpf)
-                        return new { ok = dpf.DevPrefab(q["id"], q["keep"] == "1", int.TryParse(q["nth"], out var nth) ? nth : 0) };
-                    return new { error = "not in battle" };
+                    if (InBattle(app, out var dpf))
+                        return new { ok = dpf.DevPrefab(q["id"], q["keep"] == "1", I(q, "nth", 0)) };
+                    return NotInBattle;
                 case "devvfx":
                     // GG-T253: play one ability's whole look (cast, flight, impact at its tier, the status) without touching state.
-                    if (app.Router.Current is BattleScreen dvx) return new { ok = dvx.DevVfx(q["ability"]) };
-                    return new { error = "not in battle" };
+                    if (InBattle(app, out var dvx)) return new { ok = dvx.DevVfx(q["ability"]) };
+                    return NotInBattle;
                 case "devamp":
-                    if (app.Router.Current is BattleScreen dab) { var ampAt = new Coord((int)F(q["x"]), (int)F(q["y"])); if (!dab.State.FreeForSpawn(ampAt) || !dab.State.ItemFree(ampAt)) return new { error = "tile not free" }; dab.State.Amplifier = ampAt; dab.SyncAll(); dab.Feed(BattleScreen.AmpSpawnedFeed, BattleScreen.AmpFeedColor); return new { ok = true }; }
-                    return new { error = "not in battle" };
+                    if (InBattle(app, out var dab)) { var ampAt = At(q); if (!dab.State.FreeForSpawn(ampAt) || !dab.State.ItemFree(ampAt)) return new { error = "tile not free" }; dab.State.Amplifier = ampAt; dab.SyncAll(); dab.Feed(BattleScreen.AmpSpawnedFeed, BattleScreen.AmpFeedColor); return new { ok = true }; }
+                    return NotInBattle;
                 case "devpickup":
                     // GG-T229: drop a pickup (id=pk_..., default the first) on a free tile, drawn with its fade ring.
-                    if (app.Router.Current is BattleScreen dpk)
+                    if (InBattle(app, out var dpk))
                     {
-                        var pkAt = new Coord((int)F(q["x"]), (int)F(q["y"]));
+                        var pkAt = At(q);
                         if (!dpk.State.FreeForSpawn(pkAt) || !dpk.State.ItemFree(pkAt)) return new { error = "tile not free" };
                         var pkId = q["id"] ?? dpk.State.Content.Pickups.Keys.First();
                         if (!dpk.State.Content.Pickups.ContainsKey(pkId)) return new { error = "unknown pickup " + pkId };
-                        int left = Mathf.Clamp((int)F(q["left"], BattleConfig.PickupLifetimeActions), 1, BattleConfig.PickupLifetimeActions);
+                        int left = Mathf.Clamp(I(q, "left", BattleConfig.PickupLifetimeActions), 1, BattleConfig.PickupLifetimeActions);
                         dpk.State.Pickups.Add(new Pickup { Id = dpk.State.NextPickupId++, PickupId = pkId, At = pkAt, ActionsLeft = left });
                         dpk.SyncAll();
                         return new { ok = true, id = pkId };
                     }
-                    return new { error = "not in battle" };
+                    return NotInBattle;
                 case "democaster":
-                    if (app.Router.Current is BattleScreen democ) { democ.DemoCaster(); return new { ok = true }; }
-                    return new { error = "not in battle" };
+                    if (InBattle(app, out var democ)) { democ.DemoCaster(); return new { ok = true }; }
+                    return NotInBattle;
                 case "democutin":
-                    if (app.Router.Current is BattleScreen dc) { dc.DemoCutIn(); return new { ok = true }; }
-                    return new { error = "not in battle" };
+                    if (InBattle(app, out var dc)) { dc.DemoCutIn(); return new { ok = true }; }
+                    return NotInBattle;
                 case "demosurprise":
-                    if (app.Router.Current is BattleScreen dsp) { dsp.DemoSurprise(q["speaker"] ?? "captain", q["line"] ?? "Reinforcements!"); return new { ok = true }; }
-                    return new { error = "not in battle" };
+                    if (InBattle(app, out var dsp)) { dsp.DemoSurprise(q["speaker"] ?? "captain", q["line"] ?? "Reinforcements!"); return new { ok = true }; }
+                    return NotInBattle;
                 case "devhp":
-                    if (app.Router.Current is BattleScreen dh) return new { ok = dh.DevHp((int)F(q["unit"]), (int)F(q["hp"], 1)) };
-                    return new { error = "not in battle" };
+                    if (InBattle(app, out var dh)) return new { ok = dh.DevHp(I(q, "unit"), I(q, "hp", 1)) };
+                    return NotInBattle;
                 case "devweapon":
-                    if (app.Router.Current is BattleScreen dw) return new { ok = dw.DevWeaponDurability((int)F(q["unit"]), (int)F(q["durability"], 1)) };
-                    return new { error = "not in battle" };
+                    if (InBattle(app, out var dw)) return new { ok = dw.DevWeaponDurability(I(q, "unit"), I(q, "durability", 1)) };
+                    return NotInBattle;
                 case "setbar":
-                    if (app.Router.Current is BattleScreen setb) return new { ok = setb.DevSetBar((int)F(q["unit"]), (int)F(q["slot"]), q["entry"]) };
-                    return new { error = "not in battle" };
+                    if (InBattle(app, out var setb)) return new { ok = setb.DevSetBar(I(q, "unit"), I(q, "slot"), q["entry"]) };
+                    return NotInBattle;
                 case "buff":
-                    if (app.Router.Current is BattleScreen bb) return new { ok = bb.DevBuff((int)F(q["unit"]), q["id"]) };
-                    return new { error = "not in battle" };
+                    if (InBattle(app, out var bb)) return new { ok = bb.DevBuff(I(q, "unit"), q["id"]) };
+                    return NotInBattle;
                 case "devrecover":
                     // GG-T3120: s= sets how long every acted turn rests off the bar (BattleConfig.RecoverBaseSeconds), so the
                     // recovery tray fills past its four slots; no s reads it back. Process-wide until the build quits.

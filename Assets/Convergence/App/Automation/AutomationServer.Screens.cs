@@ -29,10 +29,10 @@ namespace Convergence.App.Automation
                 case "home": return app.Router.Home() ? (object)new { ok = true } : new { error = "a timed job is playing out" }; // GG-T1335
                 case "newgame":
                 {
-                    int slot = (int)F(q["slot"], 0);
+                    int slot = I(q, "slot", 0);
                     app.Save = Progression.NewGame(app.Content, q["name"] ?? "Bot");
                     app.Slot = slot;
-                    if (q["gold"] != null) app.Save.Gold = (int)F(q["gold"]);
+                    if (q["gold"] != null) app.Save.Gold = I(q, "gold");
                     // npcs=1: every Camp NPC already met (GG-T119); npcs=merchant,blacksmith: just those (GG-T175).
                     if (q["npcs"] == "1") Dev.DevCheats.UnlockAllStations(app.Save);
                     else if (q["npcs"] != null)
@@ -122,7 +122,7 @@ namespace Convergence.App.Automation
                     // w=&h= window px; top=&bottom= safe insets in those px, or quoted at a device's height with ref=
                     // (top=96&bottom=72&ref=2316 is the Fold5 cover's); clear=1 goes back to the device's own insets, and
                     // no insets keeps the ones in force. Replies once the stage has re-fit and the screen re-laid out.
-                    int w = (int)F(q["w"], 585), h = (int)F(q["h"], 1266);
+                    int w = I(q, "w", 585), h = I(q, "h", 1266);
                     if (q["clear"] == "1") app.FakeSafeArea(-1f, -1f);
                     else if (q["top"] != null || q["bottom"] != null)
                     {

@@ -59,12 +59,12 @@ namespace Convergence.App.Automation
                     // stage=/wave= (GG-T241) pin the pick, e.g. a biome finale's boss wave.
                     var src = q["stage"] != null ? app.Content.TryStage(q["stage"]) : realStages[UnityEngine.Random.Range(0, realStages.Count)];
                     if (src == null || src.Waves.Count == 0) return new { error = "unknown stage" };
-                    var wave = q["wave"] != null ? src.Waves[Mathf.Clamp((int)F(q["wave"]), 0, src.Waves.Count - 1)] : src.Waves[UnityEngine.Random.Range(0, src.Waves.Count)];
+                    var wave = q["wave"] != null ? src.Waves[Mathf.Clamp(I(q, "wave"), 0, src.Waves.Count - 1)] : src.Waves[UnityEngine.Random.Range(0, src.Waves.Count)];
                     // GG-T3121: enemies=N repeats the wave's foes (fixed tiles dropped) until it fields N, and waves=N fights
                     // it N times over (level=N sets the foes' level), e.g. to fill the recovery tray past its four slots and keep it filled.
                     if (q["enemies"] != null && wave.Enemies.Count > 0)
                     {
-                        int want = Mathf.Max(1, (int)F(q["enemies"]));
+                        int want = Mathf.Max(1, I(q, "enemies"));
                         wave = new WaveDef
                         {
                             Enemies = Enumerable.Range(0, want).Select(i => wave.Enemies[i % wave.Enemies.Count])
@@ -72,13 +72,13 @@ namespace Convergence.App.Automation
                         };
                     }
                     int srcIndex = app.Content.CampaignStages().FindIndex(x => x.Id == src.Id);
-                    int level = q["level"] != null ? Mathf.Max(1, (int)F(q["level"])) : src.LevelOverride ?? (srcIndex >= 0 ? Progression.RecommendedLevel(srcIndex) : 5);
+                    int level = q["level"] != null ? Mathf.Max(1, I(q, "level")) : src.LevelOverride ?? (srcIndex >= 0 ? Progression.RecommendedLevel(srcIndex) : 5);
                     var synthId = SynthPrefix + Guid.NewGuid().ToString("N").Substring(0, 8);
                     app.Content.Stages[synthId] = new StageDef
                     {
                         // keepname=1 (GG-T487 store screenshots): the source stage's own name in the HUD, no "Skirmish".
                         Id = synthId, Name = q["keepname"] == "1" ? src.Name : $"{src.Name} Skirmish", Theme = src.Theme, Background = src.Background,
-                        Music = src.Music, IsTest = false, LevelOverride = level, Waves = Enumerable.Repeat(wave, Mathf.Max(1, (int)F(q["waves"], 1))).ToList(),
+                        Music = src.Music, IsTest = false, LevelOverride = level, Waves = Enumerable.Repeat(wave, Mathf.Max(1, I(q, "waves", 1))).ToList(),
                     };
                     if (app.Save == null) { app.Save = Progression.NewGame(app.Content, "Bot"); app.Slot = 2; }
                     // ResetTo, not Push: this is meant to be called over and over for "tons of clips" —
@@ -94,7 +94,7 @@ namespace Convergence.App.Automation
                         return new { error = $"kind must be one of {string.Join("|", Enum.GetNames(typeof(BattleKind)).Where(n => n != nameof(BattleKind.Story)))}" };
                     var families = (q["families"] ?? "").Split(',').Select(s => s.Trim()).Where(s => s.Length > 0).ToList();
                     if (families.Count == 0) return new { error = "families required (comma-separated DropTable ids)" };
-                    int tier = Mathf.Clamp((int)F(q["tier"], BattleLibrary.MinTier), BattleLibrary.MinTier, BattleLibrary.MaxTier);
+                    int tier = Mathf.Clamp(I(q, "tier", BattleLibrary.MinTier), BattleLibrary.MinTier, BattleLibrary.MaxTier);
                     string biome = q["biome"];
                     string id = q["id"];
 
@@ -103,13 +103,13 @@ namespace Convergence.App.Automation
                             .OrderBy(s => s.Id, StringComparer.Ordinal).FirstOrDefault();
                     if (donor == null) return new { error = $"no donor stage found for region '{region}' (or pass stage=<id>)" };
 
-                    int level = (int)F(q["level"], 0);
+                    int level = I(q, "level", 0);
                     if (level <= 0)
                     {
                         int donorIndex = app.Content.CampaignStages().FindIndex(s => s.Id == donor.Id);
                         level = donor.LevelOverride ?? (donorIndex >= 0 ? Progression.RecommendedLevel(donorIndex) : 5);
                     }
-                    int seed = (int)F(q["seed"], 0);
+                    int seed = I(q, "seed", 0);
                     if (seed == 0) seed = UnityEngine.Random.Range(1, int.MaxValue);
 
                     // EncounterPlan.Biome documents the donor's own Theme, not the library tag below -- Generate() doesn't read it either way.
@@ -165,8 +165,8 @@ namespace Convergence.App.Automation
                     StageTilt.Simulated = q["off"] == "1" ? (Vector3?)null : new Vector3(F(q["x"], 0), F(q["y"], -1), F(q["z"], 0));
                     return new { ok = true, simulated = StageTilt.Simulated.HasValue, tilt = new[] { StageTilt.Last.x, StageTilt.Last.y } };
                 case "autoplay":
-                    if (app.Router.Current is BattleScreen bs) { bs.AutoPlay = q["on"] != "0"; return new { ok = true }; }
-                    return new { error = "not in battle" };
+                    if (InBattle(app, out var bs)) { bs.AutoPlay = q["on"] != "0"; return new { ok = true }; }
+                    return NotInBattle;
                 case "speed":
                     Tween.Speed = F(q["x"], 1);
                     app.Settings.BattleSpeed = Tween.Speed;
@@ -192,16 +192,16 @@ namespace Convergence.App.Automation
                 }
                 case "cmd":
                 {
-                    if (!(app.Router.Current is BattleScreen b)) return new { error = "not in battle" };
+                    if (!InBattle(app, out var b)) return NotInBattle;
                     if (!b.CanCommand()) return new { error = "busy" };
                     BattleCommand cmd = null;
                     switch (q["type"])
                     {
                         case "shield": cmd = new ShieldCommand(); break;
                         case "dev": cmd = Enum.TryParse<DevCheat>(q["cheat"], true, out var dc) ? new DevCheatCommand { Cheat = dc } : null; break; // GG-T3145: cheat=<DevCheat>, e.g. ShardComboRig
-                        case "move": cmd = new MoveCommand { HeroId = (int)F(q["hero"]), Path = ParseTiles(q["path"]) }; break;
+                        case "move": cmd = new MoveCommand { HeroId = I(q, "hero"), Path = ParseTiles(q["path"]) }; break;
                         case "order": cmd = new OrderCommand { OrderId = q["id"], Targets = (q["targets"] ?? "").Split(new[] { ',' }, System.StringSplitOptions.RemoveEmptyEntries).Select(t => (int)F(t)).ToList() }; break; // GG-T1466: id=<order> targets=<unit>[,<unit>]
-                        case "use": cmd = new UseSlotCommand { HeroId = (int)F(q["hero"]), Slot = (int)F(q["slot"]), Target = new Coord((int)F(q["x"]), (int)F(q["y"])), Targets = q["targets"] != null ? ParseTiles(q["targets"]) : new List<Coord>() }; break;
+                        case "use": cmd = new UseSlotCommand { HeroId = I(q, "hero"), Slot = I(q, "slot"), Target = At(q), Targets = q["targets"] != null ? ParseTiles(q["targets"]) : new List<Coord>() }; break;
                     }
                     if (cmd == null) return new { error = "bad type" };
                     b.Commit(cmd);
@@ -210,7 +210,7 @@ namespace Convergence.App.Automation
                 }
                 case "suggest":
                 {
-                    if (!(app.Router.Current is BattleScreen sb2)) return new { error = "not in battle" };
+                    if (!InBattle(app, out var sb2)) return NotInBattle;
                     var cmd = new Convergence.Core.Bot.HeroBot(5).BestMove(sb2.State);
                     if (cmd == null) return new { error = "no move" };
                     var pv = BattleEngine.PreviewMove(sb2.State, cmd.HeroId, cmd.Path);
@@ -219,8 +219,8 @@ namespace Convergence.App.Automation
                                  moved = pv.Positions.Where(kv => kv.Key != cmd.HeroId && sb2.State.UnitById(kv.Key).Pos != kv.Value).Select(kv => new { id = kv.Key, x = kv.Value.X, y = kv.Value.Y }).ToList() };
                 }
                 case "combo": // GG-T852: the combo meter (shown and model), best combo and top supporter
-                    if (app.Router.Current is BattleScreen cbs) return cbs.ComboReport();
-                    return new { error = "not in battle" };
+                    if (InBattle(app, out var cbs)) return cbs.ComboReport();
+                    return NotInBattle;
                 case "banner":
                 {
                     // GG-T358: "shown" is every banner/billboard line this battle has put up, so an opening announcement

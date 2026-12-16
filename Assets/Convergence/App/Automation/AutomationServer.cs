@@ -227,7 +227,11 @@ namespace Convergence.App.Automation
             return r != Unrouted ? r : new { error = "unknown endpoint " + path };
         }
 
-        private static float F(string s, float def = 0f) => float.TryParse(s, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var v) ? v : def;
+        private static float F(string s, float def = 0f) => InvariantParse.TryFloat(s, out var v) ? v : def;
+        private static int I(System.Collections.Specialized.NameValueCollection q, string key, int def = 0) => (int)F(q[key], def);
+        private static Coord At(System.Collections.Specialized.NameValueCollection q) => new Coord(I(q, "x"), I(q, "y"));
+        private static readonly object NotInBattle = new { error = "not in battle" };
+        private static bool InBattle(GameApp app, out BattleScreen b) => (b = app.Router.Current as BattleScreen) != null;
 
         private static List<Vector2> ParsePoints(string s)
         {

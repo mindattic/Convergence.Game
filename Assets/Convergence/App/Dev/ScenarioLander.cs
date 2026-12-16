@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Convergence.Core;
 using Convergence.Core.Content;
 using Convergence.Meta;
 using Newtonsoft.Json.Linq;
@@ -34,7 +35,7 @@ namespace Convergence.App.Dev
                 ["info"] = (screen, _) => screen is BattleScreen b && b.OpenExamine(),
                 // GG-T2612: "scroll:0.8" scrolls a region road (GG-T2843) to that share of its range (shots of the scroll-driven road).
                 ["scroll"] = (screen, path) => path.Count > 0
-                    && float.TryParse(path[0], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var share)
+                    && InvariantParse.TryFloat(path[0], out var share)
                     && screen is RegionTravelScreen t && t.ScrollToShare(share),
                 // GG-T2734: "rename:<text>" shows <text> as the road's open major bar name (a long one, for marquee shots; GG-T2843).
                 ["rename"] = (screen, path) => path.Count > 0
@@ -139,7 +140,7 @@ namespace Convergence.App.Dev
                 case "menutheme": st.MenuTheme = value; break; // GG-T185: Slate|Classic|...
                 case "hyphenate": st.Hyphenate = on; break; // GG-T305: Text wrapping -> Hyphenate
                 case "textsize": // GG-T495
-                    st.TextScale = TextSize.Clamp(float.TryParse(value, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var f) ? (int)f : 100);
+                    st.TextScale = TextSize.Clamp(InvariantParse.TryFloat(value, out var f) ? (int)f : 100);
                     break;
                 default: return false;
             }
