@@ -13,7 +13,7 @@ namespace Convergence.App
     public sealed class SettingsScreen : HubPage
     {
         public override string Id => "settings";
-        protected override string Title => "Settings";
+        protected override string Title => UiText.Get("settings/title");
         /// <summary>The active profile (GG-T99), in the header (GG-T454).</summary>
         protected override string Subtitle => UiText.Get("settings/profile", ("name", App.Profile?.Name));
         protected override string SubtitleName => "settings-profile";
@@ -31,7 +31,7 @@ namespace Convergence.App
             }
             // GG-T2419: a menu row like every other setting (the row height, padding, label and icon of its neighbours), the
             // stepper on its end the way the shop's item rows carry theirs; the stepper shows the level, so no value label.
-            var row = Ui.MenuRow("Difficulty", null, null, parent);
+            var row = Ui.MenuRow(UiText.Get("settings/difficulty"), null, null, parent);
             row.name = "settings-difficulty";
             row.style.paddingTop = row.style.paddingBottom = Space.S0; // the stepper's targets are the row's height
             row.Q<Label>("value")?.RemoveFromHierarchy();
@@ -60,7 +60,7 @@ namespace Convergence.App
                 Refresh();
             }
             string spent = SpendLimits.Money(SpendLimits.SpentCents(wallet, DateTime.UtcNow));
-            var row = Ui.MenuRow("Spending limit", $"{SpendLimits.Describe(wallet)} · {spent} this month", () =>
+            var row = Ui.MenuRow(UiText.Get("settings/spending-limit"), UiText.Get("settings/spend-limit-value", ("limit", SpendLimits.Describe(wallet)), ("spent", spent)), () =>
             {
                 if (limitUnlocked || !SpendLimits.LimitGated(wallet)) Cycle();
                 else SpendGate.Parental(() => { limitUnlocked = true; Cycle(); });
@@ -73,10 +73,10 @@ namespace Convergence.App
         /// device's profiles, slots, settings and wallet, and the cloud copies, and the app starts over at the title.</summary>
         private void DeleteAllDataRow(VisualElement parent)
         {
-            var row = Ui.MenuRow("Delete all game data", "Erase", () =>
-                Confirm.Show("Delete all game data? Every profile, save slot and setting on this device is erased, and so are their cloud copies. This can't be undone.", "Delete", () =>
-                    Confirm.Show($"Purchased {ShardText.Plural}, owned products and cosmetics are lost too, and are not refunded. Delete everything?", "Delete all", () =>
-                        App.DeleteAllData(ok => App.Toast(ok ? "All game data deleted" : "Some game data couldn't be deleted")))), parent);
+            var row = Ui.MenuRow(UiText.Get("settings/delete-all"), UiText.Get("settings/delete-all-erase"), () =>
+                Confirm.Show(UiText.Get("settings/delete-all-ask"), UiText.Get("settings/delete-all-delete"), () =>
+                    Confirm.Show(UiText.Get("settings/delete-all-ask-paid", ("shards", ShardText.Plural)), UiText.Get("settings/delete-all-confirm"), () =>
+                        App.DeleteAllData(ok => App.Toast(ok ? UiText.Get("settings/delete-all-done") : UiText.Get("settings/delete-all-partial"))))), parent);
             row.name = "settings-delete-all-data";
             row.KindIcon(RowKind.Close);
         }
@@ -172,12 +172,12 @@ namespace Convergence.App
             bool mobile = Application.isMobilePlatform;
             bool desktop = !mobile && Application.platform != RuntimePlatform.WebGLPlayer;
 
-            Section("Accessibility");
+            Section(UiText.Get("settings/section/accessibility"));
             // GG-T495: text size, applied live to every screen (TextSize classes on the UI root).
-            Row(RowKind.Text, "Text size", $"{TextSize.Clamp(st.TextScale)}%", () => st.TextScale = TextSize.Next(st.TextScale), "settings-text-size");
-            Toggle(RowKind.Eye, "Colorblind palette", st.ColorblindMode, v => st.ColorblindMode = v);
-            Toggle(RowKind.Pause, "Reduce motion", st.ReduceMotion, v => st.ReduceMotion = v);
-            Toggle(RowKind.Timer, "Untimed turns", st.UntimedTurns, v => st.UntimedTurns = v, "settings-untimed-turns"); // GG-T1978 (§2.0.1)
+            Row(RowKind.Text, UiText.Get("settings/text-size"), $"{TextSize.Clamp(st.TextScale)}%", () => st.TextScale = TextSize.Next(st.TextScale), "settings-text-size");
+            Toggle(RowKind.Eye, UiText.Get("settings/colorblind"), st.ColorblindMode, v => st.ColorblindMode = v);
+            Toggle(RowKind.Pause, UiText.Get("settings/reduce-motion"), st.ReduceMotion, v => st.ReduceMotion = v);
+            Toggle(RowKind.Timer, UiText.Get("settings/untimed-turns"), st.UntimedTurns, v => st.UntimedTurns = v, "settings-untimed-turns"); // GG-T1978 (§2.0.1)
             // GG-T392: the look presets are developer dials, hidden while Features.LookPresets is off (GameApp.ApplySettings
             // then draws with the default theme, font and word wrap).
             if (Features.LookPresets)
@@ -186,13 +186,13 @@ namespace Convergence.App
                 // GG-T1968: the theme editor is a developer tool, so only dev builds and the editor list it.
                 if (Application.isEditor || Debug.isDebugBuild)
                 {
-                    var windows = Ui.MenuRow("Windows", Art.ThemeName, () => App.Router.Push(new WindowEditorScreen()), w);
+                    var windows = Ui.MenuRow(UiText.Get("settings/windows"), Art.ThemeName, () => App.Router.Push(new WindowEditorScreen()), w);
                     windows.name = "settings-windows";
                     windows.KindIcon(RowKind.Window);
                 }
-                Ui.MenuRow("Font", st.FontName, CycleFont, w).KindIcon(RowKind.Type);
+                Ui.MenuRow(UiText.Get("settings/font"), st.FontName, CycleFont, w).KindIcon(RowKind.Type);
                 // GG-T305: how wrapped text breaks, applied live to every screen (TextFit).
-                Row(RowKind.TextWrap, "Text wrapping", st.Hyphenate ? "Hyphenate" : "Word wrap", () => st.Hyphenate = !st.Hyphenate, "settings-text-wrap");
+                Row(RowKind.TextWrap, UiText.Get("settings/text-wrapping"), st.Hyphenate ? UiText.Get("settings/wrap-hyphenate") : UiText.Get("settings/wrap-word"), () => st.Hyphenate = !st.Hyphenate, "settings-text-wrap");
             }
 
             if (DiamondExchange.Wallet != null)
@@ -202,40 +202,40 @@ namespace Convergence.App
                 wardrobe.name = "settings-wardrobe";
                 wardrobe.KindIcon(RowKind.Frame);
             }
-            Section("Gameplay");
+            Section(UiText.Get("settings/section/gameplay"));
             DifficultyControl(st, w); // GG-T309: the 1..10 dial
-            Cycle(RowKind.Speed, "Battle speed", st.BattleSpeed, new[] { 0.5f, 1f, 1.5f, 2f, 3f }, "×{0:0.#}", v => st.BattleSpeed = v);
-            Toggle(RowKind.Timer, "Drag timer (4 s)", st.DragTimer, v => st.DragTimer = v);
-            Toggle(RowKind.Confirm, "Confirm before acting", st.ConfirmActions, v => st.ConfirmActions = v);
-            Toggle(RowKind.Focus, "Pincer close-ups", st.PincerCutIns, v => st.PincerCutIns = v);
-            Toggle(RowKind.Frame, "Board grid", st.BoardGrid, v => st.BoardGrid = v, "settings-board-grid"); // GG-T2429: off by default
+            Cycle(RowKind.Speed, UiText.Get("settings/battle-speed"), st.BattleSpeed, new[] { 0.5f, 1f, 1.5f, 2f, 3f }, "×{0:0.#}", v => st.BattleSpeed = v);
+            Toggle(RowKind.Timer, UiText.Get("settings/drag-timer", ("n", BattleConfig.DragTimerSeconds)), st.DragTimer, v => st.DragTimer = v);
+            Toggle(RowKind.Confirm, UiText.Get("settings/confirm-actions"), st.ConfirmActions, v => st.ConfirmActions = v);
+            Toggle(RowKind.Focus, UiText.Get("settings/pincer-close-ups"), st.PincerCutIns, v => st.PincerCutIns = v);
+            Toggle(RowKind.Frame, UiText.Get("settings/board-grid"), st.BoardGrid, v => st.BoardGrid = v, "settings-board-grid"); // GG-T2429: off by default
 
-            Section("Sound");
-            Cycle(RowKind.Speaker, "Master volume", st.MasterVolume, new[] { 0f, 0.2f, 0.4f, 0.6f, 0.8f, 1f }, "{0:0%}", v => st.MasterVolume = v, "settings-master-volume");
-            Cycle(RowKind.Note, "Music volume", st.MusicVolume, new[] { 0f, 0.2f, 0.4f, 0.6f, 0.8f, 1f }, "{0:0%}", v => st.MusicVolume = v);
-            Cycle(RowKind.Wave, "Sound volume", st.SfxVolume, new[] { 0f, 0.25f, 0.5f, 0.7f, 0.85f, 1f }, "{0:0%}", v => st.SfxVolume = v);
-            Toggle(RowKind.NoteOff, "Mute music", st.MuteMusic, v => st.MuteMusic = v);
-            Toggle(RowKind.SpeakerOff, "Mute sound", st.MuteSfx, v => st.MuteSfx = v);
-            Toggle(RowKind.WindowOff, "Mute when unfocused", st.MuteWhenUnfocused, v => st.MuteWhenUnfocused = v, "settings-mute-unfocused");
+            Section(UiText.Get("settings/section/sound"));
+            Cycle(RowKind.Speaker, UiText.Get("settings/master-volume"), st.MasterVolume, new[] { 0f, 0.2f, 0.4f, 0.6f, 0.8f, 1f }, "{0:0%}", v => st.MasterVolume = v, "settings-master-volume");
+            Cycle(RowKind.Note, UiText.Get("settings/music-volume"), st.MusicVolume, new[] { 0f, 0.2f, 0.4f, 0.6f, 0.8f, 1f }, "{0:0%}", v => st.MusicVolume = v);
+            Cycle(RowKind.Wave, UiText.Get("settings/sound-volume"), st.SfxVolume, new[] { 0f, 0.25f, 0.5f, 0.7f, 0.85f, 1f }, "{0:0%}", v => st.SfxVolume = v);
+            Toggle(RowKind.NoteOff, UiText.Get("settings/mute-music"), st.MuteMusic, v => st.MuteMusic = v);
+            Toggle(RowKind.SpeakerOff, UiText.Get("settings/mute-sound"), st.MuteSfx, v => st.MuteSfx = v);
+            Toggle(RowKind.WindowOff, UiText.Get("settings/mute-unfocused"), st.MuteWhenUnfocused, v => st.MuteWhenUnfocused = v, "settings-mute-unfocused");
 
             // GG-T1221: quality (-1 = the project's own), vsync, shake and effects amount.
-            Section("Graphics");
+            Section(UiText.Get("settings/section/graphics"));
             var qualities = QualitySettings.names;
-            CycleInt(RowKind.Quality, "Quality", st.QualityLevel >= 0 && st.QualityLevel < qualities.Length ? st.QualityLevel : -1,
-                Enumerable.Range(-1, qualities.Length + 1).ToArray(), q => q < 0 ? "Default" : qualities[q], v => st.QualityLevel = v, "settings-quality");
-            if (!mobile) Toggle(RowKind.Sync, "VSync", st.VSync, v => st.VSync = v, "settings-vsync"); // GG-T1240: mobile ignores vsync
-            Cycle(RowKind.Shake, "Screen shake", st.ScreenShake, new[] { 0f, 0.5f, 1f }, "{0:0%}", v => st.ScreenShake = v, "settings-screen-shake");
-            Cycle(RowKind.Effects, "Effects", st.VfxAmount, new[] { 0f, 0.5f, 1f }, "{0:0%}", v => st.VfxAmount = v, "settings-effects");
+            CycleInt(RowKind.Quality, UiText.Get("settings/quality"), st.QualityLevel >= 0 && st.QualityLevel < qualities.Length ? st.QualityLevel : -1,
+                Enumerable.Range(-1, qualities.Length + 1).ToArray(), q => q < 0 ? UiText.Get("settings/quality-default") : qualities[q], v => st.QualityLevel = v, "settings-quality");
+            if (!mobile) Toggle(RowKind.Sync, UiText.Get("settings/vsync"), st.VSync, v => st.VSync = v, "settings-vsync"); // GG-T1240: mobile ignores vsync
+            Cycle(RowKind.Shake, UiText.Get("settings/screen-shake"), st.ScreenShake, new[] { 0f, 0.5f, 1f }, "{0:0%}", v => st.ScreenShake = v, "settings-screen-shake");
+            Cycle(RowKind.Effects, UiText.Get("settings/effects"), st.VfxAmount, new[] { 0f, 0.5f, 1f }, "{0:0%}", v => st.VfxAmount = v, "settings-effects");
 
-            Section("Display");
+            Section(UiText.Get("settings/section/display"));
             // GG-T2102: 120 Hz only where the display draws it (ProMotion iPhones, 120 Hz Galaxies); elsewhere the game runs at 60.
             if (ThermalStepDown.HighRefreshSupported)
-                CycleInt(RowKind.Gauge, "Frame rate", GameSettings.ClampFrameRateCap(st.FrameRateCap), new[] { 60, ThermalStepDown.HighFrameRate },
+                CycleInt(RowKind.Gauge, UiText.Get("settings/frame-rate"), GameSettings.ClampFrameRateCap(st.FrameRateCap), new[] { 60, ThermalStepDown.HighFrameRate },
                     f => $"{f} Hz", v => st.FrameRateCap = v, "settings-frame-rate");
             if (desktop)
             {
-                CycleInt(RowKind.Window, "Window mode", GameSettings.ClampFullScreen(st.FullScreen), new[] { -1, 0, 1 },
-                    m => m < 0 ? "As launched" : m == 1 ? "Fullscreen" : "Windowed", v => st.FullScreen = v, "settings-window-mode");
+                CycleInt(RowKind.Window, UiText.Get("settings/window-mode"), GameSettings.ClampFullScreen(st.FullScreen), new[] { -1, 0, 1 },
+                    m => m < 0 ? UiText.Get("settings/as-launched") : m == 1 ? UiText.Get("settings/fullscreen") : UiText.Get("settings/windowed"), v => st.FullScreen = v, "settings-window-mode");
                 var sizes = new List<(int w, int h)> { (0, 0) };
                 foreach (var r in UnityEngine.Screen.resolutions)
                     if (!sizes.Contains((r.width, r.height))) sizes.Add((r.width, r.height));
@@ -244,25 +244,25 @@ namespace Convergence.App
                 var saved = (st.ResolutionWidth, st.ResolutionHeight);
                 if (saved.Item1 > 0 && saved.Item2 > 0 && !sizes.Contains(saved)) sizes.Add(saved);
                 int at = Math.Max(0, sizes.IndexOf(saved));
-                Row(RowKind.Frame, "Resolution", at == 0 ? "As launched" : $"{sizes[at].w}×{sizes[at].h}", () =>
+                Row(RowKind.Frame, UiText.Get("settings/resolution"), at == 0 ? UiText.Get("settings/as-launched") : $"{sizes[at].w}×{sizes[at].h}", () =>
                 {
                     var next = sizes[(at + 1) % sizes.Count];
                     st.ResolutionWidth = next.w; st.ResolutionHeight = next.h;
                 }, "settings-resolution");
             }
             if (mobile)
-                CycleInt(RowKind.Hand, "Thumb margin", GameSettings.ClampThumbMargin(st.ThumbMargin), new[] { 0, 24, 48, 72, GameSettings.MaxThumbMargin },
+                CycleInt(RowKind.Hand, UiText.Get("settings/thumb-margin"), GameSettings.ClampThumbMargin(st.ThumbMargin), new[] { 0, 24, 48, 72, GameSettings.MaxThumbMargin },
                     m => m == 0 ? UiText.Get("common/off") : UiText.Get("settings/px", ("n", m)), v => st.ThumbMargin = v, "settings-thumb-margin");
-            CycleInt(RowKind.Scale, "UI scale", GameSettings.ClampUiScale(st.UiScale), new[] { 80, 90, 100 }, s => $"{s}%", v => st.UiScale = v, "settings-ui-scale");
+            CycleInt(RowKind.Scale, UiText.Get("settings/ui-scale"), GameSettings.ClampUiScale(st.UiScale), new[] { 80, 90, 100 }, s => $"{s}%", v => st.UiScale = v, "settings-ui-scale");
 
             // GG-T2445: the Experimental section and its Turn mode row are gone; the game plays Mode A only (§2.13).
 
-            Section("Data");
+            Section(UiText.Get("settings/section/data"));
             // GG-T607 (§15.2): move a slot to another device as a copyable code, no cloud account needed.
-            var transfer = Ui.MenuRow("Transfer save", "Copy code", () => App.Router.Push(new SaveExportScreen(App.Slot >= 0 ? App.Slot : Math.Max(0, App.Saves?.Root == null ? 0 : SaveFiles.MostRecent(App.Saves.Root)))), w);
+            var transfer = Ui.MenuRow(UiText.Get("settings/transfer-save"), UiText.Get("settings/copy-code"), () => App.Router.Push(new SaveExportScreen(App.Slot >= 0 ? App.Slot : Math.Max(0, App.Saves?.Root == null ? 0 : SaveFiles.MostRecent(App.Saves.Root)))), w);
             transfer.name = "settings-transfer-save";
             transfer.KindIcon(RowKind.Save);
-            var importRow = Ui.MenuRow("Import save", "Paste code", () => App.Router.Push(new SaveImportScreen()), w);
+            var importRow = Ui.MenuRow(UiText.Get("settings/import-save"), UiText.Get("settings/paste-code"), () => App.Router.Push(new SaveImportScreen()), w);
             importRow.name = "settings-import-save";
             importRow.KindIcon(RowKind.Save);
             if (Features.DiamondStore && DiamondExchange.Wallet != null) SpendingLimitRow(DiamondExchange.Wallet, w);
@@ -270,21 +270,21 @@ namespace Convergence.App
 
             // GG-T1543: the public pages (StoreLinks, GG-T1542), crash-report consent (inert until GG-T1546), then the
             // GG-T1330 About screen (studio, copyright, third-party notices) and the version line CrashReporter records.
-            Section("About");
+            Section(UiText.Get("settings/section/about"));
             void Link(RowKind kind, string label, string url, string name)
             {
                 var row = Ui.MenuRow(label, UiText.Get("common/open"), () => Legal.Open(url), w);
                 row.KindIcon(kind);
                 row.name = name;
             }
-            Link(RowKind.Document, "Privacy policy", Legal.PrivacyPolicyUrl, "settings-privacy");
-            Link(RowKind.Document, "Terms of service", Legal.TermsUrl, "settings-terms");
-            Link(RowKind.Talk, "Support", Legal.SupportUrl, "settings-support");
-            Toggle(RowKind.Status, "Share crash reports", st.ShareCrashReports, v => st.ShareCrashReports = v, "settings-share-crash-reports");
-            var about = Ui.MenuRow("Credits and notices", "", () => App.Router.Push(new AboutScreen()), w);
+            Link(RowKind.Document, UiText.Get("settings/privacy"), Legal.PrivacyPolicyUrl, "settings-privacy");
+            Link(RowKind.Document, UiText.Get("settings/terms"), Legal.TermsUrl, "settings-terms");
+            Link(RowKind.Talk, UiText.Get("settings/support"), Legal.SupportUrl, "settings-support");
+            Toggle(RowKind.Status, UiText.Get("settings/share-crash-reports"), st.ShareCrashReports, v => st.ShareCrashReports = v, "settings-share-crash-reports");
+            var about = Ui.MenuRow(UiText.Get("settings/credits"), "", () => App.Router.Push(new AboutScreen()), w);
             about.name = "settings-about";
             about.KindIcon(RowKind.Codex);
-            var version = Ui.Note("Version " + Legal.VersionLine(), w);
+            var version = Ui.Note(UiText.Get("settings/version", ("version", Legal.VersionLine())), w);
             version.name = "settings-version";
             Dev.DevOptions.CountTaps(version); // GG-T1938: seven taps unlock the Developer section
             if (Dev.DevOptions.Unlocked) DeveloperSection(w, Section);
@@ -301,7 +301,7 @@ namespace Convergence.App
                 replay.name = "replay-camp-tips";
                 // GG-T1648: practice a drill from Settings; not from the pause menu, which opens Settings mid-battle.
                 if (!App.Router.Stack.Any(x => x is BattleScreen))
-                    RowIcon.IconButton("Play a drill", RowKind.Stage, () => App.Router.Push(new DrillPickerScreen()), "btn--small", replay.parent).name = "settings-play-drill";
+                    RowIcon.IconButton(UiText.Get("settings/play-drill"), RowKind.Stage, () => App.Router.Push(new DrillPickerScreen()), "btn--small", replay.parent).name = "settings-play-drill";
             }
         }
     }

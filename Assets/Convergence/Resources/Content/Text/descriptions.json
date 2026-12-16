@@ -52965,6 +52965,300 @@
         "context": "dev Settings (cheats section): toast after Skip story beats"
       }
     },
+    "ui:settings/as-launched": {
+      "key": "ui:settings/as-launched",
+      "id": "description-ui-settings-as-launched",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:90d49a48f1cbc6c21c6c2da095e73b63dba519558e69948f9f4a7adbdcd99867",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "As launched",
+        "context": "Window mode or resolution value: whatever the game started with"
+      }
+    },
+    "ui:settings/battle-speed": {
+      "key": "ui:settings/battle-speed",
+      "id": "description-ui-settings-battle-speed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:aca5c306029c81c3bcfbf36fe01ce1f2817920244b7ef91a4f247b3c10d0fb03",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Battle speed",
+        "context": "Settings row label"
+      }
+    },
+    "ui:settings/board-grid": {
+      "key": "ui:settings/board-grid",
+      "id": "description-ui-settings-board-grid",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7e7a10f9d4fcdf27c290a89bc02f06026f1c4d2a274c1602d6f90a9cf4ca0847",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Board grid",
+        "context": "Settings row label"
+      }
+    },
+    "ui:settings/colorblind": {
+      "key": "ui:settings/colorblind",
+      "id": "description-ui-settings-colorblind",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c2536a6882868af0802cea07b95c9aec6ea2daf7c2a4a10f2b7e1e87ad50e2df",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Colorblind palette",
+        "context": "Settings row label"
+      }
+    },
+    "ui:settings/confirm-actions": {
+      "key": "ui:settings/confirm-actions",
+      "id": "description-ui-settings-confirm-actions",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:07046018245a5fade512fea00f37e7fd2bfd26e0748b29983f443eb7e00c985c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Confirm before acting",
+        "context": "Settings row label"
+      }
+    },
+    "ui:settings/copy-code": {
+      "key": "ui:settings/copy-code",
+      "id": "description-ui-settings-copy-code",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:86eb19785de5b0db46bf901a8b1817e36523dc633f7950e048de3b8eb46de62e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Copy code",
+        "context": "Transfer save row button"
+      }
+    },
+    "ui:settings/credits": {
+      "key": "ui:settings/credits",
+      "id": "description-ui-settings-credits",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:18d75ab96547ff49237d21ba45f761f17075b70540b41b93726ad2bc11f50976",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Credits and notices",
+        "context": "Settings row label"
+      }
+    },
+    "ui:settings/delete-all": {
+      "key": "ui:settings/delete-all",
+      "id": "description-ui-settings-delete-all",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:607b4db665070f2569605e94805c9bece384843e6a221d53144d2cfcbe6fe676",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Delete all game data",
+        "context": "Settings row label: erase every profile and save"
+      }
+    },
+    "ui:settings/delete-all-ask": {
+      "key": "ui:settings/delete-all-ask",
+      "id": "description-ui-settings-delete-all-ask",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6744c993f7de749af68120333326da3d626f1614aaec7312f704b1ae1b6cddac",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Delete all game data? Every profile, save slot and setting on this device is erased, and so are their cloud copies. This can't be undone.",
+        "context": "First confirm before deleting all game data"
+      }
+    },
+    "ui:settings/delete-all-ask-paid": {
+      "key": "ui:settings/delete-all-ask-paid",
+      "id": "description-ui-settings-delete-all-ask-paid",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:032767d2093e65768a119b8e0844a4579cc827223266d139f5b51483472ef5e6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Purchased {shards}, owned products and cosmetics are lost too, and are not refunded. Delete everything?",
+        "context": "Second confirm before deleting all game data; {shards} is the premium currency plural"
+      }
+    },
+    "ui:settings/delete-all-confirm": {
+      "key": "ui:settings/delete-all-confirm",
+      "id": "description-ui-settings-delete-all-confirm",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:64dff5153528eb62ddc09ff807419973f0337c69c9d4453307780262dca58114",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Delete all",
+        "context": "Second delete-all confirm button"
+      }
+    },
+    "ui:settings/delete-all-delete": {
+      "key": "ui:settings/delete-all-delete",
+      "id": "description-ui-settings-delete-all-delete",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4465561c27fb7ca70accf1d44ce696a25e63c7e9c2a42ba872da2dd7115933e9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Delete",
+        "context": "First delete-all confirm button"
+      }
+    },
+    "ui:settings/delete-all-done": {
+      "key": "ui:settings/delete-all-done",
+      "id": "description-ui-settings-delete-all-done",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:78c1ddc5df660d14df0da33610ba740d158f21dfa38d06a3c0227a2a460d9c5c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "All game data deleted",
+        "context": "Toast after deleting all game data"
+      }
+    },
+    "ui:settings/delete-all-erase": {
+      "key": "ui:settings/delete-all-erase",
+      "id": "description-ui-settings-delete-all-erase",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:53c20a5ec39a9140451db34ff189d8bd05b8f2734b93ae46b744faff794a8279",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Erase",
+        "context": "Settings Delete all game data row button"
+      }
+    },
+    "ui:settings/delete-all-partial": {
+      "key": "ui:settings/delete-all-partial",
+      "id": "description-ui-settings-delete-all-partial",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ccd939e2f7f9d91b648a242fbe99d036d78e56ae02b56ad4c9cc971596e42e98",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Some game data couldn't be deleted",
+        "context": "Toast when some game data could not be deleted"
+      }
+    },
+    "ui:settings/difficulty": {
+      "key": "ui:settings/difficulty",
+      "id": "description-ui-settings-difficulty",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5acf9df417e2414376edd600cdad00e1cdaa8692793ad4ae407a4500a53f7f35",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Difficulty",
+        "context": "Settings row label: game difficulty"
+      }
+    },
+    "ui:settings/drag-timer": {
+      "key": "ui:settings/drag-timer",
+      "id": "description-ui-settings-drag-timer",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:52218b461e3344801a49c6b488825fc66af375d8303d036a4a25c9302381c4be",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Drag timer ({n} s)",
+        "context": "Settings row label: the timed drag on/off; {n} is the seconds"
+      }
+    },
+    "ui:settings/effects": {
+      "key": "ui:settings/effects",
+      "id": "description-ui-settings-effects",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f475731ac569c9ba7093c239913feb7536d4ee6ea61546194ab8e879865b3157",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Effects",
+        "context": "Settings row label"
+      }
+    },
+    "ui:settings/font": {
+      "key": "ui:settings/font",
+      "id": "description-ui-settings-font",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:13c92a74f8cdc40541ef4c72bcf0c547a65668f4eba4d58314d14cbcca2546bc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Font",
+        "context": "Settings row label"
+      }
+    },
+    "ui:settings/frame-rate": {
+      "key": "ui:settings/frame-rate",
+      "id": "description-ui-settings-frame-rate",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:142e9be72a154adcc9cf92e2226ac0ae1a17aeaee99d8fbadfb134161aac3f75",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Frame rate",
+        "context": "Settings row label"
+      }
+    },
+    "ui:settings/fullscreen": {
+      "key": "ui:settings/fullscreen",
+      "id": "description-ui-settings-fullscreen",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:69642e8e59ec6f13fd72d22b3e9e13a02a0772e29bff7d1fb3db3f305411eb6f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Fullscreen",
+        "context": "Window mode value"
+      }
+    },
     "ui:settings/how-to-play": {
       "key": "ui:settings/how-to-play",
       "id": "description-ui-settings-how-to-play",
@@ -52993,6 +53287,20 @@
         "context": "Settings: How to play, the rules in short (GUARD help)"
       }
     },
+    "ui:settings/import-save": {
+      "key": "ui:settings/import-save",
+      "id": "description-ui-settings-import-save",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:148be292658139fadffbcf6c317b133e08177bb7bc8656888a1054035edcc56e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Import save",
+        "context": "Settings row label"
+      }
+    },
     "ui:settings/lessons-reset": {
       "key": "ui:settings/lessons-reset",
       "id": "description-ui-settings-lessons-reset",
@@ -53005,6 +53313,132 @@
       "payload": {
         "short": "Every lesson will show again",
         "context": "Settings button / toast"
+      }
+    },
+    "ui:settings/master-volume": {
+      "key": "ui:settings/master-volume",
+      "id": "description-ui-settings-master-volume",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6917e32cf70b4c76778d3f77f5359384b7a0413b2f9ab8dba3f7c8dbb7030123",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Master volume",
+        "context": "Settings row label"
+      }
+    },
+    "ui:settings/music-volume": {
+      "key": "ui:settings/music-volume",
+      "id": "description-ui-settings-music-volume",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bafb14f2259c2b55bc356d1a825f4a161445621349c9d9bb14b2de6deffb1cd9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Music volume",
+        "context": "Settings row label"
+      }
+    },
+    "ui:settings/mute-music": {
+      "key": "ui:settings/mute-music",
+      "id": "description-ui-settings-mute-music",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6afd16d7ee703f8d999722474285499587758eed14d6e1cfea94b2597615dab7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Mute music",
+        "context": "Settings row label"
+      }
+    },
+    "ui:settings/mute-sound": {
+      "key": "ui:settings/mute-sound",
+      "id": "description-ui-settings-mute-sound",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:96a166c4f2ce1e0d151c1ce3892a430bdc1605f3aaf72b6d2f5026e8af682738",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Mute sound",
+        "context": "Settings row label"
+      }
+    },
+    "ui:settings/mute-unfocused": {
+      "key": "ui:settings/mute-unfocused",
+      "id": "description-ui-settings-mute-unfocused",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a4b6054afbd204df9c877abbff84739a0a3246007d4fcad20d018dd88876db09",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Mute when unfocused",
+        "context": "Settings row label"
+      }
+    },
+    "ui:settings/paste-code": {
+      "key": "ui:settings/paste-code",
+      "id": "description-ui-settings-paste-code",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dd20a0692927d02d5324a2b223ab38b3ac2bb15d7050bbab89e8d4c0dbca29bb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Paste code",
+        "context": "Import save row button"
+      }
+    },
+    "ui:settings/pincer-close-ups": {
+      "key": "ui:settings/pincer-close-ups",
+      "id": "description-ui-settings-pincer-close-ups",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d1a8a1100b339af7687f16881ce7aa43e39461fb63a87903f0e16c68d8e4563a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pincer close-ups",
+        "context": "Settings row label"
+      }
+    },
+    "ui:settings/play-drill": {
+      "key": "ui:settings/play-drill",
+      "id": "description-ui-settings-play-drill",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fbb080989a000ddecaf4e3f0fa93ede06bfdcd4f2026959c4f8590d855a7ba78",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Play a drill",
+        "context": "Settings button: open the drill picker to replay a practice battle"
+      }
+    },
+    "ui:settings/privacy": {
+      "key": "ui:settings/privacy",
+      "id": "description-ui-settings-privacy",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7daf61530cd9a9f850eb4ef682a6c67beb64d85f8aa735c4b7bd17a8ae392e31",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Privacy policy",
+        "context": "Settings row label"
       }
     },
     "ui:settings/profile": {
@@ -53035,6 +53469,48 @@
         "context": "Settings value; {n} is pixels"
       }
     },
+    "ui:settings/quality": {
+      "key": "ui:settings/quality",
+      "id": "description-ui-settings-quality",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3ce32ae41c80d8c93271cc8edbe581b5c53fd6a2178ba7d0164177596f43f5d5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Quality",
+        "context": "Settings row label"
+      }
+    },
+    "ui:settings/quality-default": {
+      "key": "ui:settings/quality-default",
+      "id": "description-ui-settings-quality-default",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a91e0d039c61de81293fb2b8701775edc581858a838ba7adb8c454b591e9d6e3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Default",
+        "context": "Graphics quality value: the device default"
+      }
+    },
+    "ui:settings/reduce-motion": {
+      "key": "ui:settings/reduce-motion",
+      "id": "description-ui-settings-reduce-motion",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d8c87a36cebff171ab612a70ca606e9ac4c468e7fa4b5abfbdb4ccb6d3dd2a65",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Reduce motion",
+        "context": "Settings row label"
+      }
+    },
     "ui:settings/replay-tutorials": {
       "key": "ui:settings/replay-tutorials",
       "id": "description-ui-settings-replay-tutorials",
@@ -53049,6 +53525,20 @@
         "context": "Settings button / toast"
       }
     },
+    "ui:settings/resolution": {
+      "key": "ui:settings/resolution",
+      "id": "description-ui-settings-resolution",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1466fa2f429b28cb967051203bb00ad60af8cf7ba5897e169c1d0a2465af9f70",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Resolution",
+        "context": "Settings row label"
+      }
+    },
     "ui:settings/save-failed": {
       "key": "ui:settings/save-failed",
       "id": "description-ui-settings-save-failed",
@@ -53061,6 +53551,398 @@
       "payload": {
         "short": "Couldn't save settings!",
         "context": "toast: writing settings failed"
+      }
+    },
+    "ui:settings/screen-shake": {
+      "key": "ui:settings/screen-shake",
+      "id": "description-ui-settings-screen-shake",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:07bd401f9fdce79394c1214e00b1e52f659f08dd67a30448bd3cdeb89a40e664",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Screen shake",
+        "context": "Settings row label"
+      }
+    },
+    "ui:settings/section/about": {
+      "key": "ui:settings/section/about",
+      "id": "description-ui-settings-section-about",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b14bea2c0d5824466b6a9158659606a484600ca0df61b394514a655bb7460501",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "About",
+        "context": "Settings section heading"
+      }
+    },
+    "ui:settings/section/accessibility": {
+      "key": "ui:settings/section/accessibility",
+      "id": "description-ui-settings-section-accessibility",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e20ef9aeb0560d6db2692939b0aae4cee50f989ed95ca94f212db5460e88e11b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Accessibility",
+        "context": "Settings section heading"
+      }
+    },
+    "ui:settings/section/data": {
+      "key": "ui:settings/section/data",
+      "id": "description-ui-settings-section-data",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4f20253414682b6c8e59774f99e2114e6c86cd03357e155320cf9de71a74dcee",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Data",
+        "context": "Settings section heading"
+      }
+    },
+    "ui:settings/section/display": {
+      "key": "ui:settings/section/display",
+      "id": "description-ui-settings-section-display",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:be1da656d14c93e2c23797cc14fef4f5c220c594e02f5daa00197d69a5451ddc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Display",
+        "context": "Settings section heading"
+      }
+    },
+    "ui:settings/section/gameplay": {
+      "key": "ui:settings/section/gameplay",
+      "id": "description-ui-settings-section-gameplay",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:13dddbb2cc8809d5ef868d81862b5df7dbdd7558b8d8ba2384e9afa610c21050",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Gameplay",
+        "context": "Settings section heading"
+      }
+    },
+    "ui:settings/section/graphics": {
+      "key": "ui:settings/section/graphics",
+      "id": "description-ui-settings-section-graphics",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c599b9059d4bbe787d1d6411ee6f15667c682084aa5625188bbd122d569f92ae",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Graphics",
+        "context": "Settings section heading"
+      }
+    },
+    "ui:settings/section/sound": {
+      "key": "ui:settings/section/sound",
+      "id": "description-ui-settings-section-sound",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fc53098a57a816649c9626bf6a2b86e913f9c06a5211ba9ece284998e422f2f6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Sound",
+        "context": "Settings section heading"
+      }
+    },
+    "ui:settings/share-crash-reports": {
+      "key": "ui:settings/share-crash-reports",
+      "id": "description-ui-settings-share-crash-reports",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:52cc76f83b61d5e3f6f432ffafcb76ee91b801f7019686488ca38b0a6f3af0da",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Share crash reports",
+        "context": "Settings row label"
+      }
+    },
+    "ui:settings/sound-volume": {
+      "key": "ui:settings/sound-volume",
+      "id": "description-ui-settings-sound-volume",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:39204065d2da51f4480a45e273047768c9e725d7e007169816f167982380988f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Sound volume",
+        "context": "Settings row label"
+      }
+    },
+    "ui:settings/spend-limit-value": {
+      "key": "ui:settings/spend-limit-value",
+      "id": "description-ui-settings-spend-limit-value",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ddeaa204cac3fab4a3eb2b599226da08a8a2b86d48d3fde2615250476887d86a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{limit} · {spent} this month",
+        "context": "Settings Spending limit row value: the limit, then what was spent this month"
+      }
+    },
+    "ui:settings/spending-limit": {
+      "key": "ui:settings/spending-limit",
+      "id": "description-ui-settings-spending-limit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:73e1679d6ef9ed8d23f95c63b7f0fba16dca60b9c9eaa971d6e67d94af89378d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Spending limit",
+        "context": "Settings row label: monthly spending limit"
+      }
+    },
+    "ui:settings/support": {
+      "key": "ui:settings/support",
+      "id": "description-ui-settings-support",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:55f1118383bd1dfbfd7e9d662b0c8ac7fb7bd267d76d29f4221d8c09517c1939",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Support",
+        "context": "Settings row label"
+      }
+    },
+    "ui:settings/terms": {
+      "key": "ui:settings/terms",
+      "id": "description-ui-settings-terms",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d954680320701edb414e45dad0aed6919b278cea61fe7509c7a9ea6350026515",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Terms of service",
+        "context": "Settings row label"
+      }
+    },
+    "ui:settings/text-size": {
+      "key": "ui:settings/text-size",
+      "id": "description-ui-settings-text-size",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4dc8be8b8e6085c0e47cb8d9bebfc39f07a3064f9bdbb565aa44c6d95ffdf326",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Text size",
+        "context": "Settings row label"
+      }
+    },
+    "ui:settings/text-wrapping": {
+      "key": "ui:settings/text-wrapping",
+      "id": "description-ui-settings-text-wrapping",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:245e29c97e5b1636ff6112c2c5045a52083e60fcf29aacae0d214a22f52c9643",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Text wrapping",
+        "context": "Settings row label"
+      }
+    },
+    "ui:settings/thumb-margin": {
+      "key": "ui:settings/thumb-margin",
+      "id": "description-ui-settings-thumb-margin",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2f043323d2c391e7aa0ae9e53a6f3b946b6f2c8ef63250d5c0e98a7d35a77b11",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Thumb margin",
+        "context": "Settings row label"
+      }
+    },
+    "ui:settings/title": {
+      "key": "ui:settings/title",
+      "id": "description-ui-settings-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e0bfcbaccde6c64b75f9e98f8f38c1e534964622ff96a4127c514bf25fd95feb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Settings",
+        "context": "Settings screen title"
+      }
+    },
+    "ui:settings/transfer-save": {
+      "key": "ui:settings/transfer-save",
+      "id": "description-ui-settings-transfer-save",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e5bd757c524860b725749fb1910898e05aaf7a84eea645810cf022b982e97368",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Transfer save",
+        "context": "Settings row label"
+      }
+    },
+    "ui:settings/ui-scale": {
+      "key": "ui:settings/ui-scale",
+      "id": "description-ui-settings-ui-scale",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3e3804030e95ab687e20c64398242308fe7bf92da279d9ca137752a54e73dc5d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "UI scale",
+        "context": "Settings row label"
+      }
+    },
+    "ui:settings/untimed-turns": {
+      "key": "ui:settings/untimed-turns",
+      "id": "description-ui-settings-untimed-turns",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:75866514fda420863115e61a9b083b5a294363204cafd2ff3f20eafd508681e5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Untimed turns",
+        "context": "Settings row label"
+      }
+    },
+    "ui:settings/version": {
+      "key": "ui:settings/version",
+      "id": "description-ui-settings-version",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:86cfb0c76ff7561be225744bab0647b88d7c7d18536cd9f09bfd4b2900628c46",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Version {version}",
+        "context": "Settings footer: the game version line"
+      }
+    },
+    "ui:settings/vsync": {
+      "key": "ui:settings/vsync",
+      "id": "description-ui-settings-vsync",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c8b94f4d756f806f227e2e9f6a5c22ae413bf303f125ec14da9543f3195404a4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "VSync",
+        "context": "Settings row label"
+      }
+    },
+    "ui:settings/window-mode": {
+      "key": "ui:settings/window-mode",
+      "id": "description-ui-settings-window-mode",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:73fd9ec3871953225f2a60ee70288b7d0a8b256e94cc7a568a5c248525cf1dab",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Window mode",
+        "context": "Settings row label"
+      }
+    },
+    "ui:settings/windowed": {
+      "key": "ui:settings/windowed",
+      "id": "description-ui-settings-windowed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:47ca03339424f45107952871bdbfc80108da7453a11c29bda68130612a46eca9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Windowed",
+        "context": "Window mode value"
+      }
+    },
+    "ui:settings/windows": {
+      "key": "ui:settings/windows",
+      "id": "description-ui-settings-windows",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9df671b11f8fb8ebe6493e807fee27d6c6495bdbdb74fe43b84bd49c1b56109d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Windows",
+        "context": "Settings row label"
+      }
+    },
+    "ui:settings/wrap-hyphenate": {
+      "key": "ui:settings/wrap-hyphenate",
+      "id": "description-ui-settings-wrap-hyphenate",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:90ce46121dc9cc7a2fa51e5d573c03dac6b4e39a1cde2a2ffb238eb2464ca289",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Hyphenate",
+        "context": "Text wrapping value"
+      }
+    },
+    "ui:settings/wrap-word": {
+      "key": "ui:settings/wrap-word",
+      "id": "description-ui-settings-wrap-word",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:443047c662d400ec695b8837a1d137d42a1549405bb92bfbc2c12d39e75a42ee",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Word wrap",
+        "context": "Text wrapping value"
       }
     },
     "ui:settlement/crawl-term": {
