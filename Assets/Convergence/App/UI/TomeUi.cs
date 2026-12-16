@@ -18,7 +18,7 @@ namespace Convergence.App
 
         /// <summary>"[Reactive] Counter Attack: When [attacked directly]: …" — the kind, the name and the trigger sentence.</summary>
         public static string Sentence(ContentDb c, AbilityDef a) =>
-            a == null ? "" : $"[{TriggerText.KindLabel(a)}] {a.Name}: {TriggerText.Describe(c, a)}";
+            a == null ? "" : $"[{TriggerText.KindLabel(c, a)}] {a.Name}: {TriggerText.Describe(c, a)}";
 
         /// <summary>The taught passive's sentence alone (no buttons), for a reward that isn't in the bag yet.</summary>
         public static void Preview(VisualElement parent, ItemDef tome)

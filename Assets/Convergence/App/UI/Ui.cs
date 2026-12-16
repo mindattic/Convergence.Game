@@ -1044,7 +1044,7 @@ namespace Convergence.App
             foreach (var id in d.Abilities)
                 if (c.TryAbility(id) is AbilityDef a && (a.Kind == AbilityKind.Passive || a.Kind == AbilityKind.Reactive) && !string.IsNullOrEmpty(a.Name))
                     t.Add(a.Trigger == null ? a.Name.ToLowerInvariant()
-                        : $"{a.Name.ToLowerInvariant()} ({Convergence.Core.Rules.TriggerText.KindLabel(a).ToLowerInvariant()}: {Convergence.Core.Rules.TriggerText.Describe(c, a).TrimEnd('.')})"); // GG-T296
+                        : $"{a.Name.ToLowerInvariant()} ({Convergence.Core.Rules.TriggerText.KindLabel(c, a).ToLowerInvariant()}: {Convergence.Core.Rules.TriggerText.Describe(c, a).TrimEnd('.')})"); // GG-T296
             if (d.ImmuneBuffs != null && d.ImmuneBuffs.Count > 0) t.Add("immune to " + string.Join("/", d.ImmuneBuffs));
             return t.Count == 0 ? "" : char.ToUpper(t[0][0]) + string.Join(" · ", t).Substring(1);
         }

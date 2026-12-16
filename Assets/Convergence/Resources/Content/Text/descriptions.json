@@ -56843,6 +56843,846 @@
         "context": "Road payout part"
       }
     },
+    "ui:trigger/and": {
+      "key": "ui:trigger/and",
+      "id": "description-ui-trigger-and",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f8dbe414e47d9a2d2edae83164d1702d7ef2399762b307a8b826ff39652dc16b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{a} and {b}",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): joins two effects or conditions"
+      }
+    },
+    "ui:trigger/chance": {
+      "key": "ui:trigger/chance",
+      "id": "description-ui-trigger-chance",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:481847ed446aaf808eb303a51f8d708ae9bb62064fdaad339dace6716ca09f25",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{pct} chance to {what}",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): a chance on the effect ({what} is the effect)"
+      }
+    },
+    "ui:trigger/effect/apply-buff": {
+      "key": "ui:trigger/effect/apply-buff",
+      "id": "description-ui-trigger-effect-apply-buff",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3e6692e10760d63fcfc17d7f75459b8be9f90242a7f1f3573b47167d75081fac",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "give {who} [{buff}]",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): what it does"
+      }
+    },
+    "ui:trigger/effect/cast-ability": {
+      "key": "ui:trigger/effect/cast-ability",
+      "id": "description-ui-trigger-effect-cast-ability",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:47009478d46fab4fd9d27a7802092bf63f088d28bf9f914b6df038f681ab3488",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "cast [{ability}] for free",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): what it does"
+      }
+    },
+    "ui:trigger/effect/cleanse": {
+      "key": "ui:trigger/effect/cleanse",
+      "id": "description-ui-trigger-effect-cleanse",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cde08df30f78845f04412c52307cf46115785e5b710d7ec79ee8d09c92180f51",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "[Cleanse] {who}",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): what it does"
+      }
+    },
+    "ui:trigger/effect/counterstrike": {
+      "key": "ui:trigger/effect/counterstrike",
+      "id": "description-ui-trigger-effect-counterstrike",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9413136a06e7f0e3d2631825dec284fc419c24c3e6bc5441f10ba52da503cf47",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "[Counterstrike] (×{x})",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): what it does"
+      }
+    },
+    "ui:trigger/effect/damage-multiplier": {
+      "key": "ui:trigger/effect/damage-multiplier",
+      "id": "description-ui-trigger-effect-damage-multiplier",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9b25b4d5e45e2e61247c4039dadf8b2f43090aa6b04e428cbab9e5b7baa7cc03",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "its blows hit ×{x}",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): what it does"
+      }
+    },
+    "ui:trigger/effect/follow-up": {
+      "key": "ui:trigger/effect/follow-up",
+      "id": "description-ui-trigger-effect-follow-up",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:34b7b885fef5dc36128784e481a211083e8fdd836adea3ab9327478eeb3b62de",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "strike again (×{x})",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): what it does"
+      }
+    },
+    "ui:trigger/effect/heal": {
+      "key": "ui:trigger/effect/heal",
+      "id": "description-ui-trigger-effect-heal",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b1528c946ec436fe688e3b40eb4f059e199e7ac2d375adcd56eb927c700d0d60",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "heal {who} {pct} of max HP",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): what it does"
+      }
+    },
+    "ui:trigger/effect/immunity": {
+      "key": "ui:trigger/effect/immunity",
+      "id": "description-ui-trigger-effect-immunity",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:aa8d331bfcb145d753e2288120e35a23a2eef0a085d448db3e310f57830c5cee",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "it can't be {statuses}",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): what it does"
+      }
+    },
+    "ui:trigger/effect/lifesteal": {
+      "key": "ui:trigger/effect/lifesteal",
+      "id": "description-ui-trigger-effect-lifesteal",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8be7a2c3c8aa8cf4e3f0a750915fa84881d0e2c73703290faff979431f443cce",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "[Lifesteal] {pct} of the damage",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): what it does"
+      }
+    },
+    "ui:trigger/effect/mana-charge": {
+      "key": "ui:trigger/effect/mana-charge",
+      "id": "description-ui-trigger-effect-mana-charge",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:33965a454395f0b989fdcab952bc1339f00a855233bf7372215ab0f98f9e6d90",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "add {n} [mana charge]",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): what it does"
+      }
+    },
+    "ui:trigger/effect/no-damage": {
+      "key": "ui:trigger/effect/no-damage",
+      "id": "description-ui-trigger-effect-no-damage",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:04c33a36774ccd0408140a1153dcc0ddde925ff511c845e2aef6063d04b3e937",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "it takes no damage",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): what it does"
+      }
+    },
+    "ui:trigger/effect/pushback": {
+      "key": "ui:trigger/effect/pushback",
+      "id": "description-ui-trigger-effect-pushback",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:07116258d4557d338e05763bd08ae46a66d9aa5c667cab8ec88098b293671077",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "[Pushback] {who} {secs}s",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): what it does"
+      }
+    },
+    "ui:trigger/effect/reduction-multiplier": {
+      "key": "ui:trigger/effect/reduction-multiplier",
+      "id": "description-ui-trigger-effect-reduction-multiplier",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:994682cc0aa61d8906bba0ff4697f5caf61dbe8cdc9ac3991891a5fbd4813b91",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "it takes ×{x} damage",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): what it does"
+      }
+    },
+    "ui:trigger/effect/reflect": {
+      "key": "ui:trigger/effect/reflect",
+      "id": "description-ui-trigger-effect-reflect",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:16af7e9a8865939b311e3e09939357d07135843a1cdff2b0c5d3bace8a9bea1e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "[Reflect] {pct} of the damage at the attacker",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): what it does"
+      }
+    },
+    "ui:trigger/effect/substitute": {
+      "key": "ui:trigger/effect/substitute",
+      "id": "description-ui-trigger-effect-substitute",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f60f43644a356bc4c6f35be973407013074f0639a46259d4bb76827d3863ba2d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "the blow strikes a log decoy instead, and it reappears beside an ally",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): what it does"
+      }
+    },
+    "ui:trigger/extras": {
+      "key": "ui:trigger/extras",
+      "id": "description-ui-trigger-extras",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8aea95772aaf041b51209ef085bc84b6af939b0902bf0780da7964b4499ea4c8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{rule} ({extras})",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): the rule with its limits in brackets ({extras} joined by commas)"
+      }
+    },
+    "ui:trigger/if/damage-type": {
+      "key": "ui:trigger/if/damage-type",
+      "id": "description-ui-trigger-if-damage-type",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fb7678e85d1eadce850bbd900c36b7581a5397ed092434573cc58047f4d52ce5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "the damage is [{type}]",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): a condition"
+      }
+    },
+    "ui:trigger/if/fallen-family": {
+      "key": "ui:trigger/if/fallen-family",
+      "id": "description-ui-trigger-if-fallen-family",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:73c419b74db93c63391bcb8771267a5d1c2b6b9e90971e6f8d0fa51dd32b97c4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "it was one of the {family}",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): a condition"
+      }
+    },
+    "ui:trigger/if/foe-has-status": {
+      "key": "ui:trigger/if/foe-has-status",
+      "id": "description-ui-trigger-if-foe-has-status",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dd0a81e83e5b78d1193372ac5e1fb450165fd2a225ff8f45d3e6045eb7304493",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "the foe has [{buff}]",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): a condition"
+      }
+    },
+    "ui:trigger/if/foe-hp-below": {
+      "key": "ui:trigger/if/foe-hp-below",
+      "id": "description-ui-trigger-if-foe-hp-below",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e6fc4e64045c19eed82e252089fc7cb0315ad678644e68eedf65a0425eb15586",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "the foe is below {pct} HP",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): a condition"
+      }
+    },
+    "ui:trigger/if/foe-tag": {
+      "key": "ui:trigger/if/foe-tag",
+      "id": "description-ui-trigger-if-foe-tag",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:68267ba701607273e535b22efc0789ea5949aebb0959e39998b2ce3c208806cb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "the foe is [{tag}]",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): a condition"
+      }
+    },
+    "ui:trigger/if/foes-adjacent": {
+      "key": "ui:trigger/if/foes-adjacent",
+      "id": "description-ui-trigger-if-foes-adjacent",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:823cd22f4964bf8dad0cb507cb0cef574f9cbe76f6d35705e12f3f8d5726aca3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n}+ foes are adjacent",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): a condition"
+      }
+    },
+    "ui:trigger/if/has-status": {
+      "key": "ui:trigger/if/has-status",
+      "id": "description-ui-trigger-if-has-status",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:55c60efd96f19f1e9bdcca480906b5d1e73d77d9166c7a8b5a72c05a4e67662c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "it has [{buff}]",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): a condition"
+      }
+    },
+    "ui:trigger/if/hp-above": {
+      "key": "ui:trigger/if/hp-above",
+      "id": "description-ui-trigger-if-hp-above",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:271b042d2ecec8ba7599c9818ee6b75b4f1e449249d18df26641c0261e80981a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "above {pct} HP",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): a condition"
+      }
+    },
+    "ui:trigger/if/hp-below": {
+      "key": "ui:trigger/if/hp-below",
+      "id": "description-ui-trigger-if-hp-below",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d4af3098760403808baeff6ab97a0667d884b3048b30080c83510e777e61c8cc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "below {pct} HP",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): a condition"
+      }
+    },
+    "ui:trigger/if/lacks-status": {
+      "key": "ui:trigger/if/lacks-status",
+      "id": "description-ui-trigger-if-lacks-status",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:423d712618a8521902a5e155d710cbda9b454aac389180642fbc16615f33c0f3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "it lacks [{buff}]",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): a condition"
+      }
+    },
+    "ui:trigger/kind/passive": {
+      "key": "ui:trigger/kind/passive",
+      "id": "description-ui-trigger-kind-passive",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:414d343ca74b89081bbda9379ab844a7a155ae45f3538d01a0e5eb91e18d6197",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Passive",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): the ability kind label for a passive"
+      }
+    },
+    "ui:trigger/kind/reactive": {
+      "key": "ui:trigger/kind/reactive",
+      "id": "description-ui-trigger-kind-reactive",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:674cae1b965a1b9338753ddb71898b986776fa2e4fcfc6c25cadda34464ed1a7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Reactive",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): the ability kind label for a reactive"
+      }
+    },
+    "ui:trigger/luck": {
+      "key": "ui:trigger/luck",
+      "id": "description-ui-trigger-luck",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e628812ae15b90bb2b436718d32bf64a2dfc94f6eed04e391aac2f307264233a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{what} (better with [Luck])",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): the chance grows with Luck"
+      }
+    },
+    "ui:trigger/on/action-end": {
+      "key": "ui:trigger/on/action-end",
+      "id": "description-ui-trigger-on-action-end",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bcad1941be41641e8f1c41ee58807fe14298ae55078e61275ecaf89b3b8642dc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "After each of its actions",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): when it fires"
+      }
+    },
+    "ui:trigger/on/ally-ko": {
+      "key": "ui:trigger/on/ally-ko",
+      "id": "description-ui-trigger-on-ally-ko",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:82d050399bae15a76b1219f788d733944479b5c050a8a34cb6490ddfb6c68b85",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "When an ally falls",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): when it fires"
+      }
+    },
+    "ui:trigger/on/attack": {
+      "key": "ui:trigger/on/attack",
+      "id": "description-ui-trigger-on-attack",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:33891f702500e819c7eba40fd74ca07b08595eaca66815f60b1d6a91b05d3526",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "When it attacks",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): when it fires"
+      }
+    },
+    "ui:trigger/on/attacked-any": {
+      "key": "ui:trigger/on/attacked-any",
+      "id": "description-ui-trigger-on-attacked-any",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c3d750159ad37b5b45a30e13fd57f61c9b5eb3537f951b97c5ec9872c077c56f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "When a foe's attack lands on it",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): when it fires"
+      }
+    },
+    "ui:trigger/on/attacked-direct": {
+      "key": "ui:trigger/on/attacked-direct",
+      "id": "description-ui-trigger-on-attacked-direct",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d2965981e455532690a063e7ac6dca42bf7fef830b9eb2ec1602a5dbf4cf94ac",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "When [attacked directly]",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): when it fires"
+      }
+    },
+    "ui:trigger/on/damaged": {
+      "key": "ui:trigger/on/damaged",
+      "id": "description-ui-trigger-on-damaged",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:359aa6ea4d818d2dbdb9b853cfca3d5c1fdcd63253b0536d78fa2d3b5d80fd85",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "When it takes damage",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): when it fires"
+      }
+    },
+    "ui:trigger/on/dodge": {
+      "key": "ui:trigger/on/dodge",
+      "id": "description-ui-trigger-on-dodge",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4ab68d47fd37b1564bcb88ca98f27ca8b6815911102fe1d9c314d48e02b8641e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "When it [dodges]",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): when it fires"
+      }
+    },
+    "ui:trigger/on/kill": {
+      "key": "ui:trigger/on/kill",
+      "id": "description-ui-trigger-on-kill",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:138a5b52df17fed38121cfe7338fdc5ec6011db0ef172ef83ba67a087b7b6810",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "When it fells a foe",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): when it fires"
+      }
+    },
+    "ui:trigger/on/landed-hit": {
+      "key": "ui:trigger/on/landed-hit",
+      "id": "description-ui-trigger-on-landed-hit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b093c994d22b82a73a3b4ab8f4f7a1bf2554bac15190cf2f1aec99a2e530f4d8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "When its blow lands",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): when it fires"
+      }
+    },
+    "ui:trigger/on/lethal-blow": {
+      "key": "ui:trigger/on/lethal-blow",
+      "id": "description-ui-trigger-on-lethal-blow",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:626fb3248b301cd90a5ddf532f9d26dd71487c4964fd9819a9199cde38da7b13",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "When a foe's blow would KO it",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): when it fires"
+      }
+    },
+    "ui:trigger/on/low-hp": {
+      "key": "ui:trigger/on/low-hp",
+      "id": "description-ui-trigger-on-low-hp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6badb7d3e0ad7f3c55641239381286d196c2876aacd0a79eb03c24da95ba18b5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "When a hit drops it below {pct} HP",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): when it fires"
+      }
+    },
+    "ui:trigger/on/pincer-attacker": {
+      "key": "ui:trigger/on/pincer-attacker",
+      "id": "description-ui-trigger-on-pincer-attacker",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:82ac7433182171f3c9fbbf58555f16dc3bbf840d4313b17e4b77e2797aff5d67",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "After it strikes in a [pincer]",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): when it fires"
+      }
+    },
+    "ui:trigger/on/pincer-supporter": {
+      "key": "ui:trigger/on/pincer-supporter",
+      "id": "description-ui-trigger-on-pincer-supporter",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f28e88a2b7e18e9f0e1f8d2081d98bf2637073f3077ac1d56aa5996431780f86",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "After it supports a [pincer]",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): when it fires"
+      }
+    },
+    "ui:trigger/on/status-gained": {
+      "key": "ui:trigger/on/status-gained",
+      "id": "description-ui-trigger-on-status-gained",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:aa048b10ff5995a3cbb65affdb9127a1c177fb98bb0be5328930a3fad6561e5e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "When it gains a status",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): when it fires"
+      }
+    },
+    "ui:trigger/on/status-gained-buff": {
+      "key": "ui:trigger/on/status-gained-buff",
+      "id": "description-ui-trigger-on-status-gained-buff",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3680428ec470fcfe02b0932399b3a62b61296880e3f6af90932a71e77be7738f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "When it gains [{buff}]",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): when it fires"
+      }
+    },
+    "ui:trigger/on/surrounded": {
+      "key": "ui:trigger/on/surrounded",
+      "id": "description-ui-trigger-on-surrounded",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:60947f2e1a305c171998373de4fb4c265cedc3cdcab40d11c58ca506a6eef33d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "At turn start, when [surrounded] by {count}+ foes",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): when it fires"
+      }
+    },
+    "ui:trigger/on/turn-end": {
+      "key": "ui:trigger/on/turn-end",
+      "id": "description-ui-trigger-on-turn-end",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6f958fb10c5fd21de7caaa4d468575cdd1e5e79d7b4819e2da827b67700a70f4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "At the end of its turn",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): when it fires"
+      }
+    },
+    "ui:trigger/on/turn-start": {
+      "key": "ui:trigger/on/turn-start",
+      "id": "description-ui-trigger-on-turn-start",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5a81fe20190f4ca2b930d3f2e0e823d43669621aaee8c378aabe075158429095",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "At the start of its turn",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): when it fires"
+      }
+    },
+    "ui:trigger/once-per-action": {
+      "key": "ui:trigger/once-per-action",
+      "id": "description-ui-trigger-once-per-action",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9aed46b043861ec2112d72a92ad1c98f12131ddb51b28601f277584ce8a90e93",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "once per action",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): a limit"
+      }
+    },
+    "ui:trigger/once-per-battle": {
+      "key": "ui:trigger/once-per-battle",
+      "id": "description-ui-trigger-once-per-battle",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:864958afcd3110e514b387745e810da868bb19aec46c611a222a8a61711dfdc0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "once per battle",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): a limit"
+      }
+    },
+    "ui:trigger/or": {
+      "key": "ui:trigger/or",
+      "id": "description-ui-trigger-or",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d3c9520f8486ea933b92b263228958ebbcb7ab428a30f0e4b8d6a5f05540f434",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{a} or {b}",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): joins two statuses it is immune to"
+      }
+    },
+    "ui:trigger/rests": {
+      "key": "ui:trigger/rests",
+      "id": "description-ui-trigger-rests",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9ab5f6d15118a9dcb98cd9037c820e23a33ad6c7ee6aef900a709e0ab93e3c07",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "then rests {n} turns",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): cooldown of {n} turns"
+      }
+    },
+    "ui:trigger/rests-one": {
+      "key": "ui:trigger/rests-one",
+      "id": "description-ui-trigger-rests-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:20132402c30a8dfd2d4857a18ea764100def099a4a491538cfe4b65558f1ca37",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "then rests 1 turn",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): cooldown of one turn"
+      }
+    },
+    "ui:trigger/when": {
+      "key": "ui:trigger/when",
+      "id": "description-ui-trigger-when",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a97e9d83be8b2f4513903f15de8000d2add1abc369613a5c060226a19d780e22",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{when}: {what}",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): trigger then effect"
+      }
+    },
+    "ui:trigger/when-if": {
+      "key": "ui:trigger/when-if",
+      "id": "description-ui-trigger-when-if",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:eaade624160f81ee5bd505381d114d58e761ea6464faf814df25a6d563f038cf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{when}, if {cond}: {what}",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): trigger, condition, then effect"
+      }
+    },
+    "ui:trigger/while": {
+      "key": "ui:trigger/while",
+      "id": "description-ui-trigger-while",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f9b3506df213b9ec2b716bc99016764b352ca59b9c047f0183bb72583e992232",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "While {cond}: {what}",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): an always-on rule with a condition"
+      }
+    },
+    "ui:trigger/who/itself": {
+      "key": "ui:trigger/who/itself",
+      "id": "description-ui-trigger-who-itself",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:33ffe5dde5b7062f38fe81dcc160a4c0be8061a5ea2e3daa9d598ffdd79004af",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "itself",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): who an effect lands on"
+      }
+    },
+    "ui:trigger/who/the-attacker": {
+      "key": "ui:trigger/who/the-attacker",
+      "id": "description-ui-trigger-who-the-attacker",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:634d52048cd1dca5cc2844491ec58b669b7e09637655bc460a5d000de94f93a6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "the attacker",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): who an effect lands on"
+      }
+    },
+    "ui:trigger/who/the-target": {
+      "key": "ui:trigger/who/the-target",
+      "id": "description-ui-trigger-who-the-target",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0db9061947195cde7c7b8489af293cdeff06bd900e36a5583d89510df680df1f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "the target",
+        "context": "Passive or Reactive ability rule sentence (Ability card, Inspect card, tome, bestiary): who an effect lands on"
+      }
+    },
     "ui:turn/banner": {
       "key": "ui:turn/banner",
       "id": "description-ui-turn-banner",
