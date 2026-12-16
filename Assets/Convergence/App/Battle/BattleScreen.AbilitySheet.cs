@@ -48,7 +48,7 @@ namespace Convergence.App
             dot.style.position = Position.Absolute;
             dot.style.top = dot.style.right = Space.S8;
             dot.style.width = dot.style.height = Size.Pip;
-            dot.style.borderTopLeftRadius = dot.style.borderTopRightRadius = dot.style.borderBottomLeftRadius = dot.style.borderBottomRightRadius = Size.Pip / 2f;
+            Ui.Round(dot, Size.Pip / 2f);
             dot.style.backgroundColor = Palette.Gold;
             dot.style.display = DisplayStyle.None;
             IVisualElementScheduledItem hold = null;

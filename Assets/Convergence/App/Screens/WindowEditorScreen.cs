@@ -218,7 +218,7 @@ namespace Convergence.App
             tile.style.borderLeftColor = selected ? gold : sides[1];
             tile.style.borderRightColor = selected ? gold : sides[2];
             tile.style.borderBottomColor = selected ? gold : sides[3];
-            tile.style.borderTopLeftRadius = tile.style.borderTopRightRadius = tile.style.borderBottomLeftRadius = tile.style.borderBottomRightRadius = Space.S16;
+            Ui.Round(tile, Space.S16);
             WindowThemes.DressWith(tile, t);
             var l = Ui.Text(t.Name, "small window-tile-label", tile);
             l.style.unityTextAlign = TextAnchor.MiddleCenter;
@@ -227,7 +227,7 @@ namespace Convergence.App
             // A dark plate under white text: the swatch behind the name runs from near-white to saturated, so no one text colour clears 4.5:1 on all of them.
             l.style.color = Palette.White;
             l.style.backgroundColor = Palette.Ink.WithA(0.8f);
-            l.style.borderTopLeftRadius = l.style.borderTopRightRadius = l.style.borderBottomLeftRadius = l.style.borderBottomRightRadius = Space.S16;
+            Ui.Round(l, Space.S16);
             return tile;
         }
 
@@ -591,7 +591,7 @@ namespace Convergence.App
             chip.style.borderTopWidth = chip.style.borderBottomWidth = chip.style.borderLeftWidth = chip.style.borderRightWidth = bw;
             var edge = selected ? Palette.Neutral : Palette.Text;
             chip.style.borderTopColor = chip.style.borderBottomColor = chip.style.borderLeftColor = chip.style.borderRightColor = edge;
-            chip.style.borderTopLeftRadius = chip.style.borderTopRightRadius = chip.style.borderBottomLeftRadius = chip.style.borderBottomRightRadius = Space.S16;
+            Ui.Round(chip, Space.S16);
             var l = Ui.Text(label, "small", chip);
             l.style.unityTextAlign = TextAnchor.MiddleCenter;
             l.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
@@ -615,7 +615,7 @@ namespace Convergence.App
             sw.style.width = Size.Target; sw.style.height = Size.Plate;
             sw.style.borderTopWidth = sw.style.borderBottomWidth = sw.style.borderLeftWidth = sw.style.borderRightWidth = Size.Hairline;
             sw.style.borderTopColor = sw.style.borderBottomColor = sw.style.borderLeftColor = sw.style.borderRightColor = Palette.Text;
-            sw.style.borderTopLeftRadius = sw.style.borderTopRightRadius = sw.style.borderBottomLeftRadius = sw.style.borderBottomRightRadius = Space.S8;
+            Ui.Round(sw, Space.S8);
             void Show() { hex.text = get(); sw.style.backgroundColor = Palette.Hex(get(), Palette.Gray); }
             Show();
             live.Add(Show);
@@ -666,7 +666,7 @@ namespace Convergence.App
             bar.pickingMode = PickingMode.Ignore;
             bar.style.height = Size.Crack;
             bar.style.backgroundColor = Palette.Ink.WithA(0.85f);
-            bar.style.borderTopLeftRadius = bar.style.borderTopRightRadius = bar.style.borderBottomLeftRadius = bar.style.borderBottomRightRadius = Size.Bar;
+            Ui.Round(bar, Size.Bar);
             bar.style.overflow = Overflow.Hidden;
             fill = Ui.El(null, bar);
             fill.pickingMode = PickingMode.Ignore;

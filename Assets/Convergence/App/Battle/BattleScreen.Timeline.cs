@@ -139,7 +139,7 @@ namespace Convergence.App
             timelineBar.style.position = Position.Absolute;
             timelineBar.style.top = TrackY - Size.Track / 2f; timelineBar.style.height = Size.Track;
             timelineBar.style.backgroundColor = Palette.Text.WithA(0.85f);
-            timelineBar.style.borderTopLeftRadius = timelineBar.style.borderTopRightRadius = timelineBar.style.borderBottomLeftRadius = timelineBar.style.borderBottomRightRadius = Radius.R3;
+            Ui.Round(timelineBar, Radius.R3);
 
             // A small diamond every second, a bigger one every five (no Zone, no "ACT": the left end is acting).
             int n = Mathf.Max(1, Mathf.RoundToInt(BattleConfig.BarSeconds));
@@ -189,7 +189,7 @@ namespace Convergence.App
             gapLane = new VisualElement { name = "tl-gap", pickingMode = PickingMode.Ignore };
             gapLane.style.position = Position.Absolute;
             gapLane.style.top = TrackY - GapBlockHeight / 2f; gapLane.style.height = GapBlockHeight;
-            gapLane.style.borderTopLeftRadius = gapLane.style.borderTopRightRadius = gapLane.style.borderBottomLeftRadius = gapLane.style.borderBottomRightRadius = Radius.R8;
+            Ui.Round(gapLane, Radius.R8);
             gapLane.style.display = DisplayStyle.None;
             frame.Add(gapLane); // above the track, under the icons
             gapLabel = Ui.Text("", "tiny shadow", frame);

@@ -50,7 +50,7 @@ namespace Convergence.App
             // rings inside it are that same curve offset by their gap, so they stay parallel at any tile size.
             cardRadius = Radius.Card(tile - 2f * CardInset);
             float gr = Radius.Offset(cardRadius, CardInset + Size.GlowRing);
-            Glow.style.borderTopLeftRadius = Glow.style.borderTopRightRadius = Glow.style.borderBottomLeftRadius = Glow.style.borderBottomRightRadius = gr;
+            Ui.Round(Glow, gr);
             Glow.style.borderTopWidth = Glow.style.borderBottomWidth = Glow.style.borderLeftWidth = Glow.style.borderRightWidth = 5f;
             Glow.style.opacity = 0f;
             glowColor = Palette.White;
@@ -62,7 +62,7 @@ namespace Convergence.App
             Frame.style.position = Position.Absolute;
             Frame.style.left = Frame.style.top = CardInset;
             Frame.style.right = Frame.style.bottom = CardInset;
-            Round(Frame, cardRadius);
+            Ui.Round(Frame, cardRadius);
             Frame.style.backgroundImage = new StyleBackground(App.Art.Window);
             Root.Add(Frame);
 
@@ -85,7 +85,7 @@ namespace Convergence.App
             // Team keyline just inside the white border, so heroes, foes and bosses still read apart.
             Keyline = new VisualElement { name = "keyline", pickingMode = PickingMode.Ignore };
             Keyline.AddToClassList("unit-keyline");
-            Round(Keyline, Radius.Offset(cardRadius, -CardBorder));
+            Ui.Round(Keyline, Radius.Offset(cardRadius, -CardBorder));
             Frame.Add(Keyline);
             SetTeamLook(u);
             if (u.IsHero && !u.IsCorpse) CosmeticLooks.DressEquippedFrame(Frame); // GG-T1458: the equipped unit frame, outside the keyline and rings
@@ -116,14 +116,14 @@ namespace Convergence.App
             Plate.style.borderTopWidth = Plate.style.borderBottomWidth = Plate.style.borderLeftWidth = Plate.style.borderRightWidth = 3;
             Plate.style.borderTopColor = Plate.style.borderLeftColor = Palette.Text;
             Plate.style.borderBottomColor = Plate.style.borderRightColor = Palette.Vfx.SteelShadow;
-            Plate.style.borderTopLeftRadius = Plate.style.borderTopRightRadius = Plate.style.borderBottomLeftRadius = Plate.style.borderBottomRightRadius = Radius.R6;
+            Ui.Round(Plate, Radius.R6);
             Plate.style.display = DisplayStyle.None;
             for (int i = 0; i < 3; i++)
             {
                 var rivet = new VisualElement { name = "rivet", pickingMode = PickingMode.Ignore };
                 rivet.style.width = rivet.style.height = Size.Bar;
                 rivet.style.backgroundColor = Palette.Vfx.Rivet;
-                rivet.style.borderTopLeftRadius = rivet.style.borderTopRightRadius = rivet.style.borderBottomLeftRadius = rivet.style.borderBottomRightRadius = Radius.R4;
+                Ui.Round(rivet, Radius.R4);
                 Plate.Add(rivet);
             }
             Plate.style.justifyContent = Justify.SpaceAround; Plate.style.alignItems = Align.Center;
@@ -134,7 +134,7 @@ namespace Convergence.App
             WeaponCrack.style.position = Position.Absolute;
             WeaponCrack.style.left = Space.S16; WeaponCrack.style.bottom = Space.S64;
             WeaponCrack.style.width = WeaponCrack.style.height = Size.Crack;
-            WeaponCrack.style.borderTopLeftRadius = WeaponCrack.style.borderTopRightRadius = WeaponCrack.style.borderBottomLeftRadius = WeaponCrack.style.borderBottomRightRadius = Radius.R12;
+            Ui.Round(WeaponCrack, Radius.R12);
             WeaponCrack.style.backgroundColor = Palette.Vfx.Crack;
             WeaponCrack.style.borderTopWidth = WeaponCrack.style.borderBottomWidth = WeaponCrack.style.borderLeftWidth = WeaponCrack.style.borderRightWidth = 2;
             WeaponCrack.style.borderTopColor = WeaponCrack.style.borderBottomColor = WeaponCrack.style.borderLeftColor = WeaponCrack.style.borderRightColor = Palette.Bad;
@@ -172,8 +172,7 @@ namespace Convergence.App
             FloatShadow.style.left = FloatShadow.style.right = tile * u.W * 0.16f;
             FloatShadow.style.bottom = -Space.S4; FloatShadow.style.height = tile * 0.2f;
             FloatShadow.style.backgroundColor = Palette.Black.WithA(0.4f);
-            FloatShadow.style.borderTopLeftRadius = FloatShadow.style.borderTopRightRadius =
-                FloatShadow.style.borderBottomLeftRadius = FloatShadow.style.borderBottomRightRadius = tile * 0.1f;
+            Ui.Round(FloatShadow, tile * 0.1f);
             FloatShadow.style.display = DisplayStyle.None;
             Root.Insert(0, FloatShadow);
             Base = new Plinth { name = "plinth-" + u.Id };
@@ -185,8 +184,8 @@ namespace Convergence.App
 
             if (u.IsSnakeSegment)
             {
-                Frame.style.borderTopLeftRadius = Frame.style.borderTopRightRadius = Frame.style.borderBottomLeftRadius = Frame.style.borderBottomRightRadius = tile * 0.4f;
-                Keyline.style.borderTopLeftRadius = Keyline.style.borderTopRightRadius = Keyline.style.borderBottomLeftRadius = Keyline.style.borderBottomRightRadius = tile * 0.4f - 4;
+                Ui.Round(Frame, tile * 0.4f);
+                Ui.Round(Keyline, tile * 0.4f - 4);
             }
         }
 
@@ -347,7 +346,7 @@ namespace Convergence.App
         {
             var r = new VisualElement { name = name, pickingMode = PickingMode.Ignore };
             r.AddToClassList("unit-keyline");
-            Round(r, Radius.Offset(cardRadius, -CardBorder));
+            Ui.Round(r, Radius.Offset(cardRadius, -CardBorder));
             r.style.display = DisplayStyle.None;
             Frame.Add(r);
             return r;
@@ -358,8 +357,6 @@ namespace Convergence.App
         public const float CardInset = Space.S8, CardBorder = 4f;
         private readonly float cardRadius;
 
-        internal static void Round(VisualElement e, float radius) =>
-            e.style.borderTopLeftRadius = e.style.borderTopRightRadius = e.style.borderBottomLeftRadius = e.style.borderBottomRightRadius = radius;
 
         /// <summary>GG-T2443: shows <paramref name="ring"/> (one of this card's outlines) in <paramref name="c"/>, or hides it.</summary>
         public static void SetRing(VisualElement ring, Color? c, float width)
@@ -579,7 +576,7 @@ namespace Convergence.App
                     m.style.position = Position.Absolute;
                     m.style.left = x * Tile + 4; m.style.top = y * Tile + 4;
                     m.style.width = Tile - 8; m.style.height = Tile - 8;
-                    m.style.borderTopLeftRadius = m.style.borderTopRightRadius = m.style.borderBottomLeftRadius = m.style.borderBottomRightRadius = Radius.R18;
+                    Ui.Round(m, Radius.R18);
                     m.style.opacity = 0;
                     MarkLayer.Add(m);
                     marks[x, y] = m;
@@ -674,7 +671,7 @@ namespace Convergence.App
                 shadow.style.left = c.X * Tile + 14; shadow.style.top = c.Y * Tile + 22;
                 shadow.style.width = Tile - 22; shadow.style.height = Tile - 22;
                 shadow.style.backgroundColor = Palette.Black.WithA(0.45f);
-                SetRadius(shadow, Radius.R26);
+                Ui.Round(shadow, Radius.R26);
                 TileLayer.Add(shadow);
                 var rock = new VisualElement { name = $"block-{c.X}-{c.Y}", pickingMode = PickingMode.Ignore };
                 rock.style.position = Position.Absolute;
@@ -683,7 +680,7 @@ namespace Convergence.App
                 rock.style.backgroundImage = new StyleBackground(App.Art.BoardTile(theme));
                 rock.style.unityBackgroundImageTintColor = Palette.Vfx.RockTint;
                 rock.style.backgroundColor = Palette.Vfx.Rock;
-                SetRadius(rock, Radius.R26);
+                Ui.Round(rock, Radius.R26);
                 rock.style.borderTopWidth = 6; rock.style.borderLeftWidth = rock.style.borderRightWidth = 4; rock.style.borderBottomWidth = 12;
                 rock.style.borderTopColor = Palette.Vfx.RockLight;
                 rock.style.borderLeftColor = rock.style.borderRightColor = Palette.Vfx.RockSide;
@@ -692,8 +689,6 @@ namespace Convergence.App
             }
         }
 
-        private static void SetRadius(VisualElement e, float r) =>
-            e.style.borderTopLeftRadius = e.style.borderTopRightRadius = e.style.borderBottomLeftRadius = e.style.borderBottomRightRadius = r;
 
         // ── Power Amplifier marker (§1.2.6): a pulsing gold diamond on its tile, its charge ring around its edge ──
         private VisualElement amp;
@@ -718,7 +713,7 @@ namespace Convergence.App
                 amp.style.borderTopWidth = amp.style.borderBottomWidth = amp.style.borderLeftWidth = amp.style.borderRightWidth = 6;
                 amp.style.borderTopColor = amp.style.borderBottomColor = amp.style.borderLeftColor = amp.style.borderRightColor = Palette.Vfx.AmpRim;
                 amp.style.backgroundColor = Palette.Vfx.AmpFill;
-                amp.style.borderTopLeftRadius = amp.style.borderTopRightRadius = amp.style.borderBottomLeftRadius = amp.style.borderBottomRightRadius = Radius.R10;
+                Ui.Round(amp, Radius.R10);
                 var glow = new VisualElement { pickingMode = PickingMode.Ignore };
                 glow.style.position = Position.Absolute;
                 glow.style.left = glow.style.top = glow.style.right = glow.style.bottom = -Space.S32;
@@ -839,7 +834,7 @@ namespace Convergence.App
         {
             var c = new VisualElement { name = name, pickingMode = PickingMode.Ignore };
             c.style.position = Position.Absolute;
-            UnitView.Round(c, Radius.Offset(Radius.Card(Tile - 2f * UnitView.CardInset), UnitView.CardInset - inset));
+            Ui.Round(c, Radius.Offset(Radius.Card(Tile - 2f * UnitView.CardInset), UnitView.CardInset - inset));
             CueLayer.Add(c);
             return c;
         }
@@ -936,7 +931,7 @@ namespace Convergence.App
             var disc = new VisualElement { name = "disc", pickingMode = PickingMode.Ignore };
             disc.style.position = Position.Absolute;
             disc.style.left = disc.style.top = disc.style.right = disc.style.bottom = Space.S0;
-            SetRadius(disc, PickupSize * 0.5f);
+            Ui.Round(disc, PickupSize * 0.5f);
             disc.style.backgroundColor = Palette.Ink.WithA(0.92f);
             disc.style.borderTopWidth = disc.style.borderBottomWidth = disc.style.borderLeftWidth = disc.style.borderRightWidth = 5;
             disc.style.borderTopColor = disc.style.borderBottomColor = disc.style.borderLeftColor = disc.style.borderRightColor = c;

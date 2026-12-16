@@ -81,7 +81,7 @@ namespace Convergence.App
             window.style.rotate = new Rotate(tilt);
             window.style.borderTopWidth = window.style.borderBottomWidth = window.style.borderLeftWidth = window.style.borderRightWidth = 6;
             window.style.borderTopColor = window.style.borderBottomColor = window.style.borderLeftColor = window.style.borderRightColor = Palette.White.WithA(0.95f);
-            window.style.borderTopLeftRadius = window.style.borderTopRightRadius = window.style.borderBottomLeftRadius = window.style.borderBottomRightRadius = Radius.R18;
+            Ui.Round(window, Radius.R18);
             window.style.backgroundColor = (c * Palette.Vfx.CutInShade).WithA(0.85f);
             portrait = new VisualElement { pickingMode = PickingMode.Ignore };
             portrait.style.position = Position.Absolute;

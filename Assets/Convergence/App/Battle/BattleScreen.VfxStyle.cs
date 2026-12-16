@@ -105,7 +105,7 @@ namespace Convergence.App
             {
                 float r = contract ? 30f + reach * (1f - Ease.Out(k)) : 24f + reach * Ease.Out(k);
                 ring.style.left = at.x - r; ring.style.top = at.y - r; ring.style.width = ring.style.height = r * 2f;
-                ring.style.borderTopLeftRadius = ring.style.borderTopRightRadius = ring.style.borderBottomLeftRadius = ring.style.borderBottomRightRadius = r;
+                Ui.Round(ring, r);
                 float w = Mathf.Lerp(width, width * 0.25f, k);
                 ring.style.borderTopWidth = ring.style.borderBottomWidth = ring.style.borderLeftWidth = ring.style.borderRightWidth = w;
                 var col = c.WithA(contract ? k : 1f - k);

@@ -238,7 +238,7 @@ namespace Convergence.App
             plate.AddToClassList("dlg-plate");
             plate.style.justifyContent = Justify.Center;
             plate.style.alignItems = Align.Center;
-            SetRadius(plate, Radius.R22);
+            Ui.Round(plate, Radius.R22);
             SetBorder(plate, 4);
             plate.style.opacity = 0f;
             s.GlowFar = Glow(plate, 22, 0.18f);
@@ -256,15 +256,13 @@ namespace Convergence.App
             var g = new VisualElement { pickingMode = PickingMode.Ignore };
             g.style.position = Position.Absolute;
             g.style.left = g.style.right = g.style.top = g.style.bottom = -spread;
-            SetRadius(g, Radius.R22 + spread);
+            Ui.Round(g, Radius.R22 + spread);
             g.style.opacity = 0f;
             g.userData = alpha;
             plate.Add(g);
             return g;
         }
 
-        private static void SetRadius(VisualElement e, float r) =>
-            e.style.borderTopLeftRadius = e.style.borderTopRightRadius = e.style.borderBottomLeftRadius = e.style.borderBottomRightRadius = r;
 
         private static void SetBorder(VisualElement e, float w) =>
             e.style.borderTopWidth = e.style.borderBottomWidth = e.style.borderLeftWidth = e.style.borderRightWidth = w;

@@ -15,6 +15,13 @@ namespace Convergence.App
     /// </summary>
     public static partial class Ui
     {
+        /// <summary>Rounds all four corners of <paramref name="e"/> to <paramref name="r"/>.</summary>
+        public static void Round(VisualElement e, StyleLength r) =>
+            e.style.borderTopLeftRadius = e.style.borderTopRightRadius = e.style.borderBottomLeftRadius = e.style.borderBottomRightRadius = r;
+
+        /// <summary>Rounds <paramref name="e"/> into a circle (an ellipse when it is not square).</summary>
+        public static void Circle(VisualElement e) => Round(e, Length.Percent(50));
+
         public static VisualElement El(string classes = null, VisualElement parent = null)
         {
             var e = new VisualElement();
@@ -547,7 +554,7 @@ namespace Convergence.App
         {
             l.style.backgroundColor = Palette.Ink.WithA(0.6f);
             Ui.Pad(l, Space.S16, Space.S4, Space.S16, Space.S4);
-            l.style.borderTopLeftRadius = l.style.borderTopRightRadius = l.style.borderBottomLeftRadius = l.style.borderBottomRightRadius = Space.S8;
+            Round(l, Space.S8);
         }
 
         /// <summary>Set the padding a layout computes at build time; only the sides given change.</summary>
@@ -941,7 +948,7 @@ namespace Convergence.App
             for (int i = 0; i < pips; i++)
             {
                 var p = Text("", "pip pip--mana", row);
-                p.style.width = size; p.style.height = size; p.style.borderTopLeftRadius = p.style.borderTopRightRadius = p.style.borderBottomLeftRadius = p.style.borderBottomRightRadius = size / 2;
+                p.style.width = size; p.style.height = size; Round(p, size / 2);
                 p.style.fontSize = size * 0.6f;
                 if (i >= have) p.style.opacity = 0.3f;
             }
@@ -1051,7 +1058,7 @@ namespace Convergence.App
             var pip = new VisualElement { pickingMode = PickingMode.Ignore, viewDataKey = iconId };
             pip.style.width = pip.style.height = size;
             pip.style.flexShrink = 0;
-            pip.style.borderTopLeftRadius = pip.style.borderTopRightRadius = pip.style.borderBottomLeftRadius = pip.style.borderBottomRightRadius = size / 2f;
+            Round(pip, size / 2f);
             pip.style.borderTopWidth = pip.style.borderBottomWidth = pip.style.borderLeftWidth = pip.style.borderRightWidth = 3;
             pip.style.borderTopColor = pip.style.borderBottomColor = pip.style.borderLeftColor = pip.style.borderRightColor = color;
             pip.style.backgroundColor = Palette.Ink.WithA(0.95f);
@@ -1113,7 +1120,7 @@ namespace Convergence.App
             badge.style.paddingLeft = badge.style.paddingRight = Space.S8;
             badge.style.unityTextAlign = TextAnchor.MiddleCenter;
             badge.style.backgroundColor = Palette.Ink.WithA(0.85f);
-            badge.style.borderTopLeftRadius = badge.style.borderTopRightRadius = badge.style.borderBottomLeftRadius = badge.style.borderBottomRightRadius = Size.Chip / 2f;
+            Round(badge, Size.Chip / 2f);
             badge.style.color = Palette.Text;
             Fonts.UseHeavy(badge);
             var silenced = StatusPip("silenced", "S", Palette.Vfx.Silenced, Size.Chip, slot);
@@ -1265,7 +1272,7 @@ namespace Convergence.App
             track.style.position = Position.Absolute;
             track.style.left = track.style.right = track.style.top = track.style.bottom = Space.S0;
             track.style.backgroundColor = Palette.Ink.WithA(0.75f);
-            track.style.borderTopLeftRadius = track.style.borderTopRightRadius = track.style.borderBottomLeftRadius = track.style.borderBottomRightRadius = r;
+            Ui.Round(track, r);
             track.style.overflow = Overflow.Hidden;
             Add(track);
             fill = new VisualElement { name = "fill", pickingMode = PickingMode.Ignore };

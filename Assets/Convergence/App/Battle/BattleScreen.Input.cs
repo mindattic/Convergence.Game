@@ -386,12 +386,12 @@ namespace Convergence.App
             holdDrain.style.left = Length.Percent(8); holdDrain.style.right = Length.Percent(8);
             holdDrain.style.bottom = -Space.S16; holdDrain.style.height = Size.Gauge;
             holdDrain.style.backgroundColor = Palette.Ink.WithA(0.85f);
-            Round(holdDrain, 7);
+            Ui.Round(holdDrain, 7);
             holdDrainFill = new VisualElement { name = "hold-drain-fill", pickingMode = PickingMode.Ignore };
             holdDrainFill.style.position = Position.Absolute;
             holdDrainFill.style.left = Space.S4; holdDrainFill.style.top = Space.S4; holdDrainFill.style.bottom = Space.S4;
             holdDrainFill.style.width = Length.Percent(100);
-            Round(holdDrainFill, 5);
+            Ui.Round(holdDrainFill, 5);
             holdDrain.Add(holdDrainFill);
             if (Untimed) holdDrain.style.display = DisplayStyle.None; // nothing drains
             v.Root.Add(holdDrain);
@@ -401,7 +401,7 @@ namespace Convergence.App
             holdLane.style.position = Position.Absolute;
             holdLane.style.left = XOfU(0f); holdLane.style.top = TrackY - Size.Gauge / 2f; holdLane.style.height = Size.Gauge;
             holdLane.style.backgroundColor = Palette.Gold.WithA(0.55f);
-            Round(holdLane, 7);
+            Ui.Round(holdLane, 7);
             timelineFrame.Insert(1, holdLane); // above the track, under the icons
             holdLabel = Ui.Text("", "tiny warn shadow", timelineFrame);
             holdLabel.name = "hold-time";
@@ -412,8 +412,6 @@ namespace Convergence.App
             holdTicker = timelineFrame.schedule.Execute(TickHold).Every(16);
         }
 
-        private static void Round(VisualElement e, float r) =>
-            e.style.borderTopLeftRadius = e.style.borderTopRightRadius = e.style.borderBottomLeftRadius = e.style.borderBottomRightRadius = r;
 
         private float heroTurnElapsed;
         private int heroTurnHero = -1;

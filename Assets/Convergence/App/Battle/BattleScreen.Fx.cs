@@ -107,7 +107,7 @@ namespace Convergence.App
             {
                 float r = (30f + 120f * Ease.Out(k)) * scale;
                 ring.style.left = at.x - r; ring.style.top = at.y - r; ring.style.width = ring.style.height = r * 2f;
-                ring.style.borderTopLeftRadius = ring.style.borderTopRightRadius = ring.style.borderBottomLeftRadius = ring.style.borderBottomRightRadius = r;
+                Ui.Round(ring, r);
                 float w = Mathf.Lerp(14f, 2f, k) * scale;
                 ring.style.borderTopWidth = ring.style.borderBottomWidth = ring.style.borderLeftWidth = ring.style.borderRightWidth = w;
                 var col = c.WithA(1f - k);

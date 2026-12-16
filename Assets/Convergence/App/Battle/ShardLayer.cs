@@ -122,7 +122,7 @@ namespace Convergence.App
 
             Shadow = Piece("shadow", Tile * 0.86f, Tile * 0.32f, Tile * 0.07f, Tile * 0.63f);
             Shadow.style.backgroundColor = new Color(0f, 0f, 0f, 0.5f);
-            Round(Shadow);
+            Ui.Circle(Shadow);
 
             Crack = Piece("crack", Tile, Tile, 0f, 0f);
             var rng = new System.Random(seed);
@@ -202,11 +202,6 @@ namespace Convergence.App
             return e;
         }
 
-        private static void Round(VisualElement e)
-        {
-            var r = Length.Percent(50);
-            e.style.borderTopLeftRadius = e.style.borderTopRightRadius = e.style.borderBottomLeftRadius = e.style.borderBottomRightRadius = r;
-        }
 
         public void Place(Coord at)
         {

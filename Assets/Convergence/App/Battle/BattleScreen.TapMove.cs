@@ -199,7 +199,7 @@ namespace Convergence.App
             t.style.flexShrink = 0;
             t.pickingMode = PickingMode.Ignore;
             t.style.marginRight = Space.S8;
-            t.style.borderTopLeftRadius = t.style.borderTopRightRadius = t.style.borderBottomLeftRadius = t.style.borderBottomRightRadius = Space.S8;
+            Ui.Round(t, Space.S8);
         }
 
         /// <summary>Seconds as the HUD prints them: "1.5 s", or "1–1.5 s" when the samples differ.</summary>

@@ -164,7 +164,7 @@ namespace Convergence.App
             box.style.height = TopBarHeight;
             box.style.backgroundColor = Palette.Shade;
             Ui.Pad(box, Space.S16, Space.S0, Space.S16, Space.S0);
-            box.style.borderTopLeftRadius = box.style.borderTopRightRadius = box.style.borderBottomLeftRadius = box.style.borderBottomRightRadius = Radius.R8;
+            Ui.Round(box, Radius.R8);
         }
 
         private void SwapStageLine()
@@ -347,7 +347,7 @@ namespace Convergence.App
             var cell = Ui.El("col center", bar);
             cell.style.flexGrow = 1; cell.style.flexBasis = 0; cell.style.height = BarHeight;
             cell.style.marginLeft = cell.style.marginRight = Space.S8;
-            cell.style.borderTopLeftRadius = cell.style.borderTopRightRadius = cell.style.borderBottomLeftRadius = cell.style.borderBottomRightRadius = Radius.R18;
+            Ui.Round(cell, Radius.R18);
             cell.style.borderTopWidth = cell.style.borderBottomWidth = cell.style.borderLeftWidth = cell.style.borderRightWidth = 4;
             cell.style.backgroundImage = new StyleBackground(Art.Window);
             return cell;
@@ -499,7 +499,7 @@ namespace Convergence.App
 
         private static void SetBorder(VisualElement e, float radius, float width, Color c)
         {
-            e.style.borderTopLeftRadius = e.style.borderTopRightRadius = e.style.borderBottomLeftRadius = e.style.borderBottomRightRadius = radius;
+            Ui.Round(e, radius);
             e.style.borderTopWidth = e.style.borderBottomWidth = e.style.borderLeftWidth = e.style.borderRightWidth = width;
             e.style.borderTopColor = e.style.borderBottomColor = e.style.borderLeftColor = e.style.borderRightColor = c;
         }

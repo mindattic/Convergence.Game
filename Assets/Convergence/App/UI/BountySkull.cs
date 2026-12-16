@@ -16,7 +16,7 @@ namespace Convergence.App
         {
             var disc = new VisualElement { pickingMode = PickingMode.Ignore };
             disc.style.width = disc.style.height = size;
-            disc.style.borderTopLeftRadius = disc.style.borderTopRightRadius = disc.style.borderBottomLeftRadius = disc.style.borderBottomRightRadius = size / 2f;
+            Ui.Round(disc, size / 2f);
             disc.style.backgroundColor = Fill;
             disc.style.borderTopWidth = disc.style.borderBottomWidth = disc.style.borderLeftWidth = disc.style.borderRightWidth = 2;
             disc.style.borderTopColor = disc.style.borderBottomColor = disc.style.borderLeftColor = disc.style.borderRightColor = Palette.Bad;
