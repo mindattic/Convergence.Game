@@ -36,6 +36,7 @@ namespace Convergence.Core.Content
                         if (cl.Team == Team.Hero && cl.Abilities != null && cl.Abilities.Contains(a.Id))
                             p.Add($"ability {a.Id}: TrueWound is for enemy skills, but hero class {cl.Id} has it (GG-T2686)");
                 }
+                if (a.Hits < 1 || a.Hits > 6) p.Add($"ability {a.Id}: Hits must be in [1, 6] (GG-T3225)");
                 if (a.ShattersPlate && (a.Kind == AbilityKind.Passive || a.Kind == AbilityKind.Reactive || a.Filter == TargetFilter.AllyOnly || a.Filter == TargetFilter.EmptyOnly))
                     p.Add($"ability {a.Id}: ShattersPlate is a Skill, Spell or Item that can pick a foe (GG-T2069)");
                 if (a.OnlyVsTag != null && !System.Linq.Enumerable.Any(db.Classes.Values, c => c.Team == Team.Enemy && c.HasTag(a.OnlyVsTag)))

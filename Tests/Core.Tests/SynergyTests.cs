@@ -463,7 +463,7 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void Spells_go_around_the_plate()
+        public void A_spell_from_the_plated_side_meets_the_plate()
         {
             var db = Plated();
             var (s, _) = Battle(db, Stage(("goblin", 2, 3), ("tank", 0, 0)), ("mage", 2, 5), ("knight", 5, 7));
@@ -472,8 +472,10 @@ namespace Convergence.Tests
             m.Bar[0] = new AbilitySlot { AbilityId = "fireball" };
             GrantMana(s, 3);
             var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = m.Id, Slot = 0, Target = gob.Pos });
-            Assert.That(ev.Any(e => e is PlateHitEvent), Is.False);
-            Assert.That(ev.Any(e => e is DamagedEvent d && d.TargetId == gob.Id && d.Amount > 0), Is.True);
+            // GG-T3225 (owner 2026-12-16): spells no longer go around the plate; from the caster's side one pip comes off.
+            Assert.That(ev.Any(e => e is PlateHitEvent ph && ph.AttackerId == m.Id && ph.Amount == 1), Is.True);
+            Assert.That(ev.Any(e => e is DamagedEvent d && d.TargetId == gob.Id && d.SourceId == m.Id), Is.False);
+            Assert.That(gob.PlatePips, Is.EqualTo(gob.PlatePipsMax - 1));
         }
 
         private static ContentDb WithCorpses()

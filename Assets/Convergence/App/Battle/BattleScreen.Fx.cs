@@ -360,6 +360,7 @@ namespace Convergence.App
         private IEnumerator PlateHitAnim(PlateHitEvent e)
         {
             var u = State.UnitById(e.UnitId);
+            if (e.Source == PlateSource.Shatter) yield break; // GG-T3225: PlateShatteredAnim has the crack
             if (u == null || !board.Units.TryGetValue(u.Id, out var v)) yield break;
             var at = PlateEdge(v, u.Facing);
             App.Audio.Sfx("battle.clang", 0.9f, Random.Range(0.92f, 1.08f));

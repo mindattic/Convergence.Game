@@ -13,7 +13,7 @@ namespace Convergence.Tests
     {
         private static Unit Enemy(BattleState s, string cls) => s.Units.First(u => u.Def.Id == cls && u.Alive);
 
-        /// <summary>Mini plus the real Shredded and a 1-damage Fire dart that applies it (spells go around a plate, so the
+        /// <summary>Mini plus the real Shredded and a 1-damage Fire dart that applies it (cast from behind the plate, so the
         /// only plate damage is the debuff's own chip).</summary>
         private static ContentDb WithShred()
         {

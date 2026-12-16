@@ -349,8 +349,8 @@ namespace Convergence.Core.Battle
                     if (caster.IsBlinded) spellCrit *= caster.AccuracyMultiplier;
                     bool crit = dmg > 0 && S.Rng.Chance(spellCrit);
                     if (crit) dmg = (int)Math.Round(dmg * BattleConfig.SpellCritMultiplier);
-                    // Physical skills (Cleave, Shield Bash) meet the plate like any blow; spells go around it (§13.5).
-                    if (a.DamageType == DamageType.Physical && PlateAbsorbs(t, caster, dmg))
+                    // GG-T3225 (§13.5): skills and spells meet the plate from the caster's side like any blow, one pip per hit.
+                    if (PlateAbsorbs(t, caster, ref dmg, a.Hits, a.Id))
                     {
                         // GG-T864: a rending skill (the Ripper's Flay) still lays its plate-chipping debuff on a blow the
                         // plate took head-on: Shredded bites the plate from any side, so the front is no refuge.

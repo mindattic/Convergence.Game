@@ -1128,20 +1128,9 @@ namespace Convergence.Core.Battle
         }
 
         /// <summary>GG-T857 (§13.5): a <see cref="BuffDef.PlateChip"/> debuff knocks a fixed number of pips off the bearer's plate
-        /// whichever way it faces, unlike a blow, which only dents it from the front. Same events as a blow on the plate.
-        /// GG-T2069: an unyielding plate shrugs the bite off (a 0 clang).</summary>
-        private void ChipPlate(Unit u, int amount, int sourceId)
-        {
-            if (!u.HasPlate || amount <= 0) return;
-            int bite = Unyielding(u) ? 0 : Math.Min(amount, u.PlatePips);
-            u.PlatePips -= bite;
-            Emit(new PlateHitEvent { UnitId = u.Id, AttackerId = sourceId, Amount = bite, Left = u.PlatePips, Max = u.PlatePipsMax });
-            if (u.PlatePips == 0)
-            {
-                Emit(new PlateBrokenEvent { UnitId = u.Id, AttackerId = sourceId });
-                Callout("armor-breaks-off", u.Id, ("name", Ref(u)));
-            }
-        }
+        /// whichever way it faces, unlike a blow, which only dents it from the front. GG-T2069: an unyielding plate shrugs the
+        /// bite off (a 0 clang).</summary>
+        private void ChipPlate(Unit u, int amount, int sourceId) => StripPips(u, sourceId, amount, PlateSource.Shred, null, false);
 
         // ── Party tempo (GG-T268, §2.11) ─────────────────────────────────────────────────────────────────
 

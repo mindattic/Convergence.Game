@@ -450,7 +450,8 @@ namespace Convergence.Core.Battle
             var roll = Formulas.Physical(attacker, target, S.Rng, mult * KitDamageMultiplier(attacker, target) * attacker.OutgoingDamageMultiplier, Dodgeable(kind));
             attacker.AimMultiplier = 1f;
             attacker.SupportCritBonus = lent;
-            if (!(roll.Hit != HitKind.Miss && PlateAbsorbs(target, attacker, roll.Damage)))
+            // GG-T3225: each of the weapon's strikes knocks a pip off a plate it meets; a miss or a dodge knocks none.
+            if (!(roll.Hit != HitKind.Miss && !roll.Dodged && PlateAbsorbs(target, attacker, ref roll.Damage, Formulas.StrikesOf(C, attacker), null)))
             {
                 int before = target.Hp;
                 guardTook = null;
@@ -505,41 +506,53 @@ namespace Convergence.Core.Battle
             return new Coord(0, Math.Sign(dy));
         }
 
-        /// <summary>A physical blow from the plated side knocks one pip off the plate instead of hurting the body, whatever
-        /// its damage (GG-T3224); the plate breaks off at 0. GG-T2069: an unyielding plate takes the blow and clangs for 0.</summary>
-        private bool PlateAbsorbs(Unit target, Unit attacker, int amount)
+        /// <summary>A landed hit from the plated side (§13.5, GG-T3225): each of its <paramref name="strikes"/> knocks one pip
+        /// off, whatever its damage, weapon blow, skill or spell alike. True when the plate took the whole hit. When the plate
+        /// breaks with strikes to spare, their share lands on the body: <paramref name="damage"/> becomes
+        /// max(1, round(damage x spare / strikes)) and the result is false, so the caller deals it as any landed hit. False with
+        /// <paramref name="damage"/> untouched when no plate faces the attacker. GG-T2069: an unyielding plate takes the hit
+        /// and clangs once. No Rng draw.</summary>
+        private bool PlateAbsorbs(Unit target, Unit attacker, ref int damage, int strikes, string abilityId)
         {
-            if (!target.HasPlate || attacker == null || attacker.Team == target.Team || amount <= 0) return false;
+            if (!target.HasPlate || attacker == null || attacker.Team == target.Team || damage <= 0) return false;
             var side = strikeFromAfterimage is Coord ghost ? SideOf(target, ghost) : SideOf(target, attacker); // GG-T867
             if (side != target.Facing) return false;
-            if (Unyielding(target))
-            {
-                S.Results.PlateClangs++; // GG-T2070: toward a scripted withdrawal
-                Emit(new PlateHitEvent { UnitId = target.Id, AttackerId = attacker.Id, Amount = 0, Left = target.PlatePips, Max = target.PlatePipsMax });
-                return true;
-            }
-            target.PlatePips--;
-            Emit(new PlateHitEvent { UnitId = target.Id, AttackerId = attacker.Id, Amount = 1, Left = target.PlatePips, Max = target.PlatePipsMax });
-            if (target.PlatePips == 0)
-            {
-                Emit(new PlateBrokenEvent { UnitId = target.Id, AttackerId = attacker.Id });
-                Callout("armor-breaks-off", target.Id, ("name", Ref(target)));
-            }
-            return true;
+            strikes = Math.Max(1, strikes);
+            int spare = strikes - StripPips(target, attacker.Id, strikes, PlateSource.Strike, abilityId, false);
+            if (target.HasPlate || spare <= 0) return true;
+            damage = Math.Max(1, (int)Math.Round(damage * (float)spare / strikes));
+            return false;
         }
 
         /// <summary>GG-T2069: does <paramref name="u"/> wear an unyielding plate (only a ShattersPlate ability breaks it)?</summary>
         public static bool Unyielding(Unit u) => u.HasPlate && u.Def != null && u.Def.PlateUnyielding;
 
+        /// <summary>GG-T3225: every pip a plate loses comes off here. Knocks up to <paramref name="count"/> pips off and emits a
+        /// <see cref="PlateHitEvent"/>, then <see cref="PlateBrokenEvent"/> and the callout at 0. An unyielding plate loses
+        /// none unless <paramref name="breaksUnyielding"/> (a 0 clang; a blow's clang counts once toward a scripted
+        /// withdrawal, GG-T2070). Returns the pips removed.</summary>
+        private int StripPips(Unit target, int attackerId, int count, PlateSource source, string abilityId, bool breaksUnyielding)
+        {
+            if (!target.HasPlate || count <= 0) return 0;
+            bool clang = !breaksUnyielding && Unyielding(target);
+            int removed = clang ? 0 : Math.Min(count, target.PlatePips);
+            if (clang && (source == PlateSource.Strike || source == PlateSource.Sunder)) S.Results.PlateClangs++;
+            target.PlatePips -= removed;
+            Emit(new PlateHitEvent { UnitId = target.Id, AttackerId = attackerId, Amount = removed, Left = target.PlatePips, Max = target.PlatePipsMax, Source = source, Strikes = count, AbilityId = abilityId });
+            if (target.PlatePips == 0)
+            {
+                Emit(new PlateBrokenEvent { UnitId = target.Id, AttackerId = attackerId });
+                Callout(source == PlateSource.Shatter ? "armor-shatters" : "armor-breaks-off", target.Id, ("name", Ref(target)));
+            }
+            return removed;
+        }
+
         /// <summary>GG-T2069 (§13.5): a ShattersPlate ability breaks the plate outright, from any side, unyielding or not.</summary>
         private void ShatterPlate(Unit target, Unit attacker, string abilityId)
         {
             if (!target.HasPlate) return;
-            int left = target.PlatePips;
-            target.PlatePips = 0;
-            Emit(new PlateShatteredEvent { UnitId = target.Id, AttackerId = attacker.Id, AbilityId = abilityId, Left = left });
-            Emit(new PlateBrokenEvent { UnitId = target.Id, AttackerId = attacker.Id });
-            Callout("armor-shatters", target.Id, ("name", Ref(target)));
+            Emit(new PlateShatteredEvent { UnitId = target.Id, AttackerId = attacker.Id, AbilityId = abilityId, Left = target.PlatePips });
+            StripPips(target, attacker.Id, target.PlatePips, PlateSource.Shatter, abilityId, true);
         }
 
         /// <summary>An armored unit turns its plate toward the hero it wants.</summary>

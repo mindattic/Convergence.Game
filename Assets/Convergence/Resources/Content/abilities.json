@@ -6178,6 +6178,7 @@
   "Requires": { "Strength": 2 },
   "Cost": 0,
   "CastTime": 0.0,
+  "Hits": 2,
   "CooldownTurns": 1,
   "Shape": "SingleActor",
   "Radius": 0,

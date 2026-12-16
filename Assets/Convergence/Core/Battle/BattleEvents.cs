@@ -833,11 +833,17 @@ namespace Convergence.Core.Battle
         public override string ToString() => $"SpellManaSpent {UnitId}#{Slot} {AbilityId} -{Points}";
     }
 
-    /// <summary>A physical blow from the armored side dented the plate instead of the body (§13.5).</summary>
+    /// <summary>What took pips off a plate (GG-T3225): a hit from the plated side, Shredded's bite, a sundering move, or a
+    /// ShattersPlate ability.</summary>
+    public enum PlateSource { Strike, Shred, Sunder, Shatter }
+
+    /// <summary>Pips came off a plate (§13.5): <see cref="Amount"/> of them, 0 for an unyielding clang. <see cref="Strikes"/>
+    /// is how many strikes the blow carried (a dagger's 3, a two-hit skill's 2), so Strikes above Amount spilled to the body.</summary>
     public sealed class PlateHitEvent : BattleEvent
     {
         public int UnitId; public int AttackerId; public int Amount; public int Left; public int Max;
-        public override string ToString() => $"Plate hit {UnitId} -{Amount} ({Left}/{Max})";
+        public PlateSource Source; public int Strikes; public string AbilityId;
+        public override string ToString() => $"Plate hit {UnitId} -{Amount}/{Strikes} {Source} ({Left}/{Max})";
     }
 
     public sealed class PlateBrokenEvent : BattleEvent
