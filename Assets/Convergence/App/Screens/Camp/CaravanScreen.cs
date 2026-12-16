@@ -13,13 +13,13 @@ namespace Convergence.App
     public sealed class CaravanScreen : HubPage
     {
         public override string Id => "caravan";
-        protected override string Title => "Caravan";
+        protected override string Title => UiText.Get("camp/tile/caravan");
         protected override string Backdrop => "desert";
 
         protected override void BuildBody(VisualElement body)
         {
             var head = Ui.Panel(body);
-            Ui.Para("The caravan travels with the party — its wagons are the shops between battles. Upgrade it for the long road.", head);
+            Ui.Para(UiText.Get("caravan/intro"), head);
             BarkLine(C, S, head);
             var list = Ui.ListPanel(body);
             foreach (var def in C.Caravan.Values.Where(x => Features.OffersCaravan(x.Id)))
@@ -34,22 +34,22 @@ namespace Convergence.App
                 ic.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
                 var top = Ui.El("row", col);
                 Ui.Name(d.Name, top, "grow");
-                Ui.Caption($"Lv {lv}/{d.Levels.Count}", top, "gold");
+                Ui.Caption(UiText.Get("caravan/level", ("lv", lv), ("max", d.Levels.Count)), top, "gold");
                 var crewBlurb = ContentDb.Blurb(C.CrewBlurbs, d.Id); // GG-T374: Prose "character:<crew>"
-                if (lv > 0) Ui.Para("Now: " + d.Levels[lv - 1].Text, col, "good");
-                if (next != null) Ui.Para("Next: " + next.Text, col);
+                if (lv > 0) Ui.Para(UiText.Get("caravan/now", ("text", d.Levels[lv - 1].Text)), col, "good");
+                if (next != null) Ui.Para(UiText.Get("caravan/next", ("text", next.Text)), col);
                 // GG-T1868: the keeper's lore and the full description are one tap (or a hold) away, not printed on every row.
                 Func<VisualElement, bool> read = sheet =>
                 {
                     Ui.Name(d.Name, sheet);
-                    if (!string.IsNullOrEmpty(d.Crew)) Ui.Caption("Crew: " + CaravanUpgrades.CrewName(d), sheet, "gold");
+                    if (!string.IsNullOrEmpty(d.Crew)) Ui.Caption(UiText.Get("caravan/crew", ("name", CaravanUpgrades.CrewName(d))), sheet, "gold");
                     if (!string.IsNullOrEmpty(crewBlurb)) Ui.Para(crewBlurb, sheet, "dim");
                     Ui.Para(d.Description, sheet, "dim");
                     return true;
                 };
                 InspectCard.Attach(ic, read, tap: true);
                 InspectCard.Attach(top, read, tap: true);
-                var b = RowIcon.IconButton(next == null ? "Maxed" : Ui.Gold(next.Cost), RowKind.Confirm, () => Confirm.Show($"Buy {d.Name} ({next.Text}) for {Ui.Gold(next.Cost)}?", "Buy", () => Done(CaravanUpgrades.Buy(C, S, d.Id), cue: "camp.caravan")), "btn--small", Ui.Actions(col), confirmTap: false);
+                var b = RowIcon.IconButton(next == null ? UiText.Get("caravan/maxed") : Ui.Gold(next.Cost), RowKind.Confirm, () => Confirm.Show(UiText.Get("caravan/buy-confirm", ("name", d.Name), ("text", next.Text), ("gold", Ui.Gold(next.Cost))), UiText.Get("vendor/row/buy"), () => Done(CaravanUpgrades.Buy(C, S, d.Id), cue: "camp.caravan")), "btn--small", Ui.Actions(col), confirmTap: false);
                 b.name = "caravan-buy-" + d.Id;
                 Ui.SetEnabled(b, next != null && S.Gold >= next.Cost);
             }

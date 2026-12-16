@@ -50,12 +50,13 @@ namespace Convergence.Meta
 
         /// <summary>GG-T1786: the Rest row's value: "Set up camp" on the road, else the Food on hand, and "no meal" when it
         /// can't feed the party tonight (rest still heals).</summary>
-        public static string RestValue(SaveData s)
+        public static string RestValue(ContentDb c, SaveData s)
         {
-            if (TravelRules.OnTheRoad(s)) return "Set up camp";
+            if (TravelRules.OnTheRoad(s)) return c.Ui("camp/value/set-up-camp");
             int food = s.Food;
             bool fed = s.AteMeal || food >= Convergence.Core.World.CampRest.MealCost(s.Party.Count);
-            return fed ? $"{food} Food" : $"{food} Food · no meal";
+            string have = c.Ui("camp/value/food", ("n", food));
+            return fed ? have : have + " · " + c.Ui("camp/value/no-meal");
         }
 
         public static List<CampDestination> Build(ContentDb c, SaveData s, SettingsSave settings)
@@ -76,70 +77,70 @@ namespace Convergence.Meta
                 else Add(id, label, group, joined, CampUnlocks.JoinHint(c, npc), npc: npc);
             }
 
-            Add(Campaign, "Journey", CampGroup.Campaign, value: $"Stage {Math.Min(s.HighestClearedStage + 2, c.CampaignStages().Count)}");
+            Add(Campaign, c.Ui("camp/tile/journey"), CampGroup.Campaign, value: c.Ui("camp/value/stage", ("n", Math.Min(s.HighestClearedStage + 2, c.CampaignStages().Count))));
             if (Features.Crucible)
             {
                 if (CampUnlocks.CrucibleOpen(s))
                 {
                     bool canLaunch = Convergence.Meta.Crucible.CanLaunch(c, s, out var why);
-                    Add(Crucible, "Crucible", CampGroup.Crucible, canLaunch, why, canLaunch ? CrucibleRecord(s, TurnModeSetting.Resolve(s, settings)) : "");
+                    Add(Crucible, c.Ui("camp/tile/crucible"), CampGroup.Crucible, canLaunch, why, canLaunch ? CrucibleRecord(c, s, TurnModeSetting.Resolve(s, settings)) : "");
                 }
-                else Add(Crucible, "Crucible", CampGroup.Crucible, false, CampUnlocks.StationHint(c, CampUnlocks.Crucible));
+                else Add(Crucible, c.Ui("camp/tile/crucible"), CampGroup.Crucible, false, CampUnlocks.StationHint(c, CampUnlocks.Crucible));
             }
 
             int partyPoints = s.Party.Select(s.Hero).Where(h => h != null).Sum(h => h.SkillPoints);
             bool training = Training.Step(s);
-            string heroesValue = training ? "Train a skill!" : NextAbility.ReadyInParty(c, s) ? NextAbility.ReadyLabel : partyPoints > 0 ? $"{partyPoints} pts" : "";
-            Add(Heroes, "Heroes", CampGroup.Heroes, value: heroesValue, badge: training || partyPoints > 0);
+            string heroesValue = training ? c.Ui("camp/value/train") : NextAbility.ReadyInParty(c, s) ? NextAbility.ReadyLabel : partyPoints > 0 ? c.Ui("camp/value/points", ("n", partyPoints)) : "";
+            Add(Heroes, c.Ui("camp/tile/heroes"), CampGroup.Heroes, value: heroesValue, badge: training || partyPoints > 0);
             if (CampUnlocks.NpcOpen(s, CampNpcs.Innkeeper))
             {
                 // GG-T1786: the Inn row is camp rest (CampRestService), free: the party eats a meal from Food if it can and
                 // sleeps to morning. On the road it reads "Set up camp" (resting makes camp first); the respec waits for camp.
                 bool camped = !TravelRules.OnTheRoad(s);
                 bool hurt = s.Roster.Any(h => Convergence.Meta.Inn.MissingHp(c, s, h) > 0);
-                Add(Inn, "Rest", CampGroup.Heroes, value: RestValue(s), badge: hurt, npc: CampNpcs.Innkeeper);
-                if (Features.InnRespecRow && camped) Add(Respec, "Inn: Respec", CampGroup.Heroes, npc: CampNpcs.Innkeeper);
+                Add(Inn, c.Ui("camp/tile/rest"), CampGroup.Heroes, value: RestValue(c, s), badge: hurt, npc: CampNpcs.Innkeeper);
+                if (Features.InnRespecRow && camped) Add(Respec, c.Ui("camp/tile/respec"), CampGroup.Heroes, npc: CampNpcs.Innkeeper);
             }
-            else Keeper(Inn, "Inn", CampGroup.Heroes, CampNpcs.Innkeeper);
+            else Keeper(Inn, c.Ui("camp/tile/inn"), CampGroup.Heroes, CampNpcs.Innkeeper);
 
-            Add(Summon, "Summon Circle", CampGroup.Summon, CampUnlocks.SummonOpen(s), CampUnlocks.StationHint(c, CampUnlocks.Summon));
+            Add(Summon, c.Ui("camp/tile/summon-circle"), CampGroup.Summon, CampUnlocks.SummonOpen(s), CampUnlocks.StationHint(c, CampUnlocks.Summon));
 
-            Keeper(Shop, "Merchant", CampGroup.Shop, CampNpcs.Merchant, true);
+            Keeper(Shop, c.Ui("vendor/merchant/name"), CampGroup.Shop, CampNpcs.Merchant, true);
             if (Features.DiamondStore)
                 Add(Diamonds, ShardText.Store, CampGroup.Shop, CampUnlocks.DiamondStoreOpen(s), CampUnlocks.StationHint(c, CampUnlocks.Summon),
                     $"{Count(DiamondExchange.Have(s))} {ShardText.Plural}");
 
-            Add(Items, "Items", CampGroup.Craft);
-            Keeper(Blacksmith, "Blacksmith", CampGroup.Craft, CampNpcs.Blacksmith, true);
-            Keeper(Alchemist, "Alchemist", CampGroup.Craft, CampNpcs.Alchemist, true);
-            Keeper(Aetherist, "Manasmith", CampGroup.Craft, CampNpcs.Aetherist, true);
-            if (Features.Enchanter) Keeper(Enchantress, "Enchantress", CampGroup.Craft, CampNpcs.Enchantress, true);
+            Add(Items, c.Ui("camp/tile/items"), CampGroup.Craft);
+            Keeper(Blacksmith, c.Ui("vendor/blacksmith/name"), CampGroup.Craft, CampNpcs.Blacksmith, true);
+            Keeper(Alchemist, c.Ui("vendor/alchemist/name"), CampGroup.Craft, CampNpcs.Alchemist, true);
+            Keeper(Aetherist, c.Ui("vendor/aetherist/name"), CampGroup.Craft, CampNpcs.Aetherist, true);
+            if (Features.Enchanter) Keeper(Enchantress, c.Ui("vendor/enchantress/name"), CampGroup.Craft, CampNpcs.Enchantress, true);
             if (Features.Caravan)
             {
                 int levels = c.Caravan.Keys.Sum(k => CaravanUpgrades.Level(s, k));
                 bool built = CampUnlocks.CaravanOpen(s);
-                Add(Caravan, "Caravan", CampGroup.Craft, built && !road, built ? CampHint : CampUnlocks.StationHint(c, CampUnlocks.Caravan), levels > 0 ? $"{levels} upgrades" : "");
+                Add(Caravan, c.Ui("camp/tile/caravan"), CampGroup.Craft, built && !road, built ? CampHint : CampUnlocks.StationHint(c, CampUnlocks.Caravan), levels > 0 ? c.Ui("camp/value/upgrades", ("n", levels)) : "");
             }
 
             if (c.QuestOrder.Any(q => Convergence.Meta.Quests.State(c, s, q) != QuestState.Locked))
             {
                 int ready = Convergence.Meta.Quests.ReadyCount(c, s);
-                Add(Quests, "Quests", CampGroup.Journal, value: ready > 0 ? $"! {ready} to hand in" : $"{s.Quests.Active.Count} under way", badge: ready > 0);
+                Add(Quests, c.Ui("camp/tile/quests"), CampGroup.Journal, value: ready > 0 ? c.Ui("camp/value/to-hand-in", ("n", ready)) : c.Ui("camp/value/under-way", ("n", s.Quests.Active.Count)), badge: ready > 0);
             }
             if (Features.Bounties)
-                Add(Bounties, "Bounties", CampGroup.Journal, CampUnlocks.BountiesOpen(s), CampUnlocks.StationHint(c, CampUnlocks.Bounties),
-                    s.Bounty.Slain.Count > 0 ? $"☠ {s.Bounty.Slain.Count} to collect" : s.Bounty.Taken.Count > 0 ? $"Hunting {s.Bounty.Taken.Count}" : "", s.Bounty.Slain.Count > 0);
-            Add(Mercenaries, "Mercenaries", CampGroup.Summon, Convergence.Meta.Mercenaries.Open(s), CampUnlocks.StationHint(c, CampUnlocks.Bounties),
-                s.Mercenaries.Contracts.Count > 0 ? $"{s.Mercenaries.Contracts.Count} hired" : "");
+                Add(Bounties, c.Ui("camp/tile/bounties"), CampGroup.Journal, CampUnlocks.BountiesOpen(s), CampUnlocks.StationHint(c, CampUnlocks.Bounties),
+                    s.Bounty.Slain.Count > 0 ? c.Ui("camp/value/to-collect", ("n", s.Bounty.Slain.Count)) : s.Bounty.Taken.Count > 0 ? c.Ui("camp/value/hunting", ("n", s.Bounty.Taken.Count)) : "", s.Bounty.Slain.Count > 0);
+            Add(Mercenaries, c.Ui("camp/tile/mercenaries"), CampGroup.Summon, Convergence.Meta.Mercenaries.Open(s), CampUnlocks.StationHint(c, CampUnlocks.Bounties),
+                s.Mercenaries.Contracts.Count > 0 ? c.Ui("camp/value/hired", ("n", s.Mercenaries.Contracts.Count)) : "");
             int newTalks = DialogueRunner.NewTalkCount(c, s);
-            Add(Talk, "Talk", CampGroup.Journal, value: newTalks > 0 ? $"{newTalks} new" : "", badge: newTalks > 0);
+            Add(Talk, c.Ui("camp/tile/talk"), CampGroup.Journal, value: newTalks > 0 ? c.Ui("camp/value/new", ("n", newTalks)) : "", badge: newTalks > 0);
             int codexNew = Convergence.Meta.Codex.UnreadCount(c, s);
-            Add(Codex, "Codex", CampGroup.Journal, value: codexNew > 0 ? $"{codexNew} new" : "", badge: codexNew > 0);
-            Add(Bestiary, "Bestiary", CampGroup.Journal);
+            Add(Codex, c.Ui("camp/tile/codex"), CampGroup.Journal, value: codexNew > 0 ? c.Ui("camp/value/new", ("n", codexNew)) : "", badge: codexNew > 0);
+            Add(Bestiary, c.Ui("camp/tile/bestiary"), CampGroup.Journal);
 
-            Add(Settings, "Settings", CampGroup.System);
-            if (Progression.CanStartNewGamePlus(c, s)) Add(NewGamePlus, $"New Game+ {s.NewGamePlus + 1}", CampGroup.System);
-            Add(Quit, "Save & Quit", CampGroup.System);
+            Add(Settings, c.Ui("camp/tile/settings"), CampGroup.System);
+            if (Progression.CanStartNewGamePlus(c, s)) Add(NewGamePlus, c.Ui("camp/tile/new-game-plus", ("n", s.NewGamePlus + 1)), CampGroup.System);
+            Add(Quit, c.Ui("camp/tile/quit"), CampGroup.System);
             DemoGate.Apply(list); // GG-T2920: the demo shuts the rows its running segment does not open
             return list;
         }
@@ -155,11 +156,11 @@ namespace Convergence.Meta
         public static bool GroupBadge(IEnumerable<CampDestination> menu, CampGroup group) => menu.Any(d => d.Group == group && d.Badge);
 
         /// <summary>The Crucible row's record: "Endless waves" before the first run, then "Best: 12 waves" for this turn mode.</summary>
-        public static string CrucibleRecord(SaveData s, Convergence.Core.Battle.TurnMode mode)
+        public static string CrucibleRecord(ContentDb c, SaveData s, Convergence.Core.Battle.TurnMode mode)
         {
-            if (s.Crucible == null || s.Crucible.Runs == 0) return "Endless waves";
+            if (s.Crucible == null || s.Crucible.Runs == 0) return c.Ui("camp/value/endless");
             int best = s.Crucible.BestFor(mode);
-            return $"Best: {best} wave{(best == 1 ? "" : "s")}";
+            return c.Ui(best == 1 ? "camp/value/best-one" : "camp/value/best", ("n", best));
         }
 
         private static string Count(int n) => n.ToString("N0", CultureInfo.InvariantCulture);

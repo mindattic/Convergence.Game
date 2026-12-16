@@ -68,7 +68,6 @@ namespace Convergence.Meta
         {
             Name = Name(vendor),
             BuyCaption = "Wares made here, found nowhere else on the road.",
-            ExitCaption = "Back to the settlement.",
         };
     }
 }

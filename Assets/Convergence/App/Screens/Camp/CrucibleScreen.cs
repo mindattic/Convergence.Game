@@ -13,46 +13,45 @@ namespace Convergence.App
     public sealed class CrucibleScreen : HubPage
     {
         public override string Id => "crucible";
-        protected override string Title => "Crucible";
+        protected override string Title => UiText.Get("camp/tile/crucible");
         protected override string Backdrop => HubScreen.ThemeFor(C, S);
 
         protected override void BuildBody(VisualElement body)
         {
             // GG-T454 (the menu kit): the rules and the record in one scrolling list, the team under it, and the primary action
             // in the footer at the bottom of the screen, where the thumb is (POL-C4); nothing can push Enter off a phone (GG-T439).
-            var list = Ui.ListPanel(body, "The Crucible", "crucible-intro");
-            Ui.Para("A horde that never ends: wave after wave, each one harder, until your team falls or you leave. Wounds, mana and items carry from wave to wave, with no camp between. " +
-                    "Every wave you clear banks gold, and every coin, drop and point of experience earned is <b>kept</b>, even in defeat. The campaign doesn't move.", list);
+            var list = Ui.ListPanel(body, UiText.Get("crucible/title"), "crucible-intro");
+            Ui.Para(UiText.Get("crucible/intro"), list);
             int start = Crucible.PartyLevel(S);
-            Ui.Field("First wave", $"Lv {start}, +{Crucible.LevelStep} each wave", list);
-            Ui.Field("Horde", $"{Crucible.FirstWaveEnemies}→{Crucible.MaxWaveEnemies} foes, elites from wave {BattleConfig.CrucibleFirstEliteWave + 1}", list);
-            Ui.Field("Pay", $"{Ui.Gold(Crucible.WaveGold(0))}, +{BattleConfig.CrucibleWaveGoldPerWave} G a wave", list, "gold");
+            Ui.Field(UiText.Get("crucible/first-wave"), UiText.Get("crucible/first-wave-value", ("lv", start), ("step", Crucible.LevelStep)), list);
+            Ui.Field(UiText.Get("crucible/horde"), UiText.Get("crucible/horde-value", ("first", Crucible.FirstWaveEnemies), ("max", Crucible.MaxWaveEnemies), ("wave", BattleConfig.CrucibleFirstEliteWave + 1)), list);
+            Ui.Field(UiText.Get("crucible/pay"), UiText.Get("crucible/pay-value", ("gold", Ui.Gold(Crucible.WaveGold(0))), ("n", BattleConfig.CrucibleWaveGoldPerWave)), list, "gold");
             var fams = Crucible.Families(C, S);
-            Ui.Field("Foes", $"{fams.Count} famil{(fams.Count == 1 ? "y" : "ies")} met", list);
+            Ui.Field(UiText.Get("crucible/foes"), UiText.Get(fams.Count == 1 ? "crucible/families-one" : "crucible/families", ("n", fams.Count)), list);
             if (fams.Count > 0)
             {
                 var names = Ui.Para(string.Join(", ", fams.Select(f => f[0].Name)), list, "dim");
                 names.style.display = DisplayStyle.None;
                 Button toggle = null;
-                toggle = Ui.Button("Show names", () =>
+                toggle = Ui.Button(UiText.Get("crucible/show-names"), () =>
                 {
                     bool show = names.style.display == DisplayStyle.None;
                     names.style.display = show ? DisplayStyle.Flex : DisplayStyle.None;
-                    toggle.text = show ? "Hide names" : "Show names";
+                    toggle.text = show ? UiText.Get("crucible/hide-names") : UiText.Get("crucible/show-names");
                 }, "btn--small", list);
                 toggle.name = "crucible-foes-toggle";
             }
             var rec = Ui.El("col", list);
             rec.name = "crucible-record";
-            Ui.Section("Record", rec);
+            Ui.Section(UiText.Get("crucible/record"), rec);
             bool ran = S.Crucible.Runs > 0;
             var mode = TurnModeSetting.Resolve(S, App.Settings); // GG-T945: the record of the mode the next run plays
-            Ui.Field("Best", ran ? $"{S.Crucible.BestFor(mode)} waves · {Ui.Gold(S.Crucible.BestGoldFor(mode))}" : "None yet", rec, "gold");
-            Ui.Field("Runs", ran ? $"{S.Crucible.Runs} · {S.Crucible.TotalWaves} waves" : "0", rec);
+            Ui.Field(UiText.Get("crucible/best"), ran ? UiText.Get("crucible/best-value", ("n", S.Crucible.BestFor(mode)), ("gold", Ui.Gold(S.Crucible.BestGoldFor(mode)))) : UiText.Get("crucible/none-yet"), rec, "gold");
+            Ui.Field(UiText.Get("crucible/runs"), ran ? UiText.Get("crucible/runs-value", ("n", S.Crucible.Runs), ("waves", S.Crucible.TotalWaves)) : "0", rec);
 
             // GG-T430: you pick one team before the run (the active party, up to the party-size cap) and it fights
             // every wave; "Change team" swaps it on the Party page and comes straight back here.
-            var team = Ui.Panel(body, $"Your team {S.Party.Count}/{Progression.MaxPartySize}", false, "crucible-team");
+            var team = Ui.Panel(body, UiText.Get("crucible/team", ("n", S.Party.Count), ("max", Progression.MaxPartySize)), false, "crucible-team");
             // GG-T658: the faces share the row evenly (each cell grows from the avatar's width), with the edge equal to
             // the gap (row padding + cell margins = 24 each), instead of piling up at the left edge (POL-C8).
             var faces = Ui.El("row", team);
@@ -67,16 +66,16 @@ namespace Convergence.App
                 cell.style.flexGrow = 1; cell.style.flexShrink = 0; cell.style.flexBasis = Kit.Avatar;
                 Ui.Margin(cell, left: Space.TargetHalfGap, right: Space.TargetHalfGap);
                 Ui.Thumb(id, cell, Kit.Avatar).style.marginRight = Space.S0;
-                Ui.Caption($"Lv {Progression.Level(h)}", cell);
+                Ui.Caption(UiText.Get("hud/level", ("level", Progression.Level(h))), cell);
             }
-            RowIcon.IconButton("Change team", RowKind.Hero, () => App.Router.Push(new PartyScreen()), "btn--small", Ui.Actions(team)).name = "crucible-team-change"; // GG-T750
+            RowIcon.IconButton(UiText.Get("crucible/change-team"), RowKind.Hero, () => App.Router.Push(new PartyScreen()), "btn--small", Ui.Actions(team)).name = "crucible-team-change"; // GG-T750
 
             bool can = Crucible.CanLaunch(C, S, out var why);
             var foot = Ui.Footer(body, "crucible-footer");
             var costCol = Ui.El("col grow", foot);
             if (!can) Ui.Para(why, costCol, "bad");
-            Ui.Caption($"Costs {RestedPool.LaunchCost} Stamina: the energy for a run, up to {RestedPool.Max}, +1 every {(int)RestedPool.RegenEvery.TotalMinutes} min", costCol, "dim");
-            var enter = RowIcon.IconButton("Enter the Crucible", RowKind.Enter, () => CrucibleLauncher.Launch(false), "btn--primary", foot);
+            Ui.Caption(UiText.Get("crucible/cost", ("n", RestedPool.LaunchCost), ("max", RestedPool.Max), ("min", (int)RestedPool.RegenEvery.TotalMinutes)), costCol, "dim");
+            var enter = RowIcon.IconButton(UiText.Get("crucible/enter"), RowKind.Enter, () => CrucibleLauncher.Launch(false), "btn--primary", foot);
             enter.name = "crucible-enter";
             Ui.SetEnabled(enter, can);
         }

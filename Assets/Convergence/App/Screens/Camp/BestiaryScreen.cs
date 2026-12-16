@@ -14,7 +14,7 @@ namespace Convergence.App
     {
         private string selected;
         public override string Id => "bestiary";
-        protected override string Title => "Bestiary";
+        protected override string Title => UiText.Get("camp/tile/bestiary");
 
         /// <summary>The creature the detail shows (GG-T925: the Codex opens a linked foe here).</summary>
         internal string Selected { get => selected; set => selected = value; }
@@ -31,14 +31,14 @@ namespace Convergence.App
             bool Met(ClassDef d) => S.Bestiary.TryGetValue(d.Id, out var b) && b.Seen;
             var regions = BestiaryRegions.Group(C);
             int total = regions.Sum(r => r.Foes.Count), met = regions.Sum(r => r.Foes.Count(Met));
-            var grid = Ui.ListPanel(body, $"{met}/{total} met", out var scroll, "bestiary-grid");
+            var grid = Ui.ListPanel(body, UiText.Get("bestiary/met", ("n", met), ("total", total)), out var scroll, "bestiary-grid");
             var detail = Ui.DetailPanel(body);
             var sections = new List<(VisualElement Box, List<VisualElement> Cells)>();
             foreach (var (theme, foes) in regions)
             {
-                string key = theme?.Id ?? "elsewhere", place = theme?.Name ?? "Elsewhere";
+                string key = theme?.Id ?? "elsewhere", place = theme?.Name ?? UiText.Get("bestiary/elsewhere");
                 var seen = foes.Where(Met).ToList();
-                Ui.Section($"{place} · {seen.Count}/{foes.Count} met", grid).name = "beast-region-" + key;
+                Ui.Section(UiText.Get("bestiary/region-met", ("place", place), ("n", seen.Count), ("total", foes.Count)), grid).name = "beast-region-" + key;
                 var box = Ui.El(null, grid);
                 box.name = "beast-cells-" + key;
                 foreach (var e in seen)
@@ -59,7 +59,7 @@ namespace Convergence.App
                     q.style.alignItems = Align.Center;
                     q.style.justifyContent = Justify.Center;
                     Ui.Heading("?", q, "dim");
-                    Ui.Caption($"{unmet} to meet", q, "dim");
+                    Ui.Caption(UiText.Get("bestiary/to-meet", ("n", unmet)), q, "dim");
                     q.AddToClassList("card-tap");
                     Ui.Tappable(q, () => { selected = null; ShowUnmet(detail, place, theme != null, unmet); });
                 }
@@ -76,16 +76,16 @@ namespace Convergence.App
                     laidCols[i] = EvenGrid(sections[i].Box, sections[i].Cells, w, 160f, Space.S24, laidCols[i]);
             });
             if (selected != null && C.TryClass(selected) is ClassDef sel) { Show(detail, sel, S.Bestiary.TryGetValue(selected, out var se) ? se : null); onPick?.Invoke(selected); }
-            else Ui.Empty("Tap a creature.", detail);
+            else Ui.Empty(UiText.Get("bestiary/tap"), detail);
         }
 
         /// <summary>The detail for a region's "?" card: how many of its foes are still unmet, and where to meet them.</summary>
         private static void ShowUnmet(VisualElement w, string place, bool region, int unmet)
         {
             w.Clear();
-            Ui.Heading("??? — not yet encountered", w, "dim");
-            Ui.Para(region ? $"{unmet} {(unmet == 1 ? "foe" : "foes")} of {place} still to meet. Fight there to fill this page."
-                : $"{unmet} {(unmet == 1 ? "foe" : "foes")} still to meet outside the regions: summoned, hatched or in the Crucible.", w, "dim").name = "beast-unmet-text";
+            Ui.Heading(UiText.Get("bestiary/unknown"), w, "dim");
+            Ui.Para(region ? UiText.Get(unmet == 1 ? "bestiary/unmet-region-one" : "bestiary/unmet-region", ("n", unmet), ("place", place))
+                : UiText.Get(unmet == 1 ? "bestiary/unmet-outside-one" : "bestiary/unmet-outside", ("n", unmet)), w, "dim").name = "beast-unmet-text";
         }
 
         /// <summary>Fits as many cells of about <paramref name="target"/> px as the width allows, then stretches them so the
@@ -143,26 +143,26 @@ namespace Convergence.App
         private void Show(VisualElement w, ClassDef d, BestiaryEntry e)
         {
             w.Clear();
-            if (e == null || !e.Seen) { Ui.Heading("??? — not yet encountered", w, "dim"); return; }
+            if (e == null || !e.Seen) { Ui.Heading(UiText.Get("bestiary/unknown"), w, "dim"); return; }
             int tier = BestiaryKnowledge.Tier(e);
             var top = Ui.El("row", w);
             Ui.Heading(d.Name, top, "grow");
-            Ui.Caption($"Defeated {e.Defeated}", top, "gold");
+            Ui.Caption(UiText.Get("bestiary/defeated", ("n", e.Defeated)), top, "gold");
             if (!string.IsNullOrEmpty(d.Description)) GlossaryText.Create(d.Description, "kit-text", w);
             if (!string.IsNullOrEmpty(d.Lore) && d.Lore != d.Description) GlossaryText.Create(d.Lore, "kit-text dim", w);
-            Fact(w, "beast-known", "Known", Known(tier));
+            Fact(w, "beast-known", UiText.Get("bestiary/known"), Known(tier));
             if (d.Heavy) GlossaryText.Create(InspectCard.HeavyLine, "kit-text gold", w).name = "beast-heavy"; // GG-T892: its keyword and counters, once seen
             if (d.DropTable != null && C.DropTables.TryGetValue(d.DropTable, out var drops) && drops.Entries.Count > 0)
             {
                 var names = drops.Entries.OrderByDescending(x => x.Chance).Select(de => C.TryItem(de.Item)).Where(it => it != null)
                     .Select(it => Palette.Tag(it.Name, Palette.Rarity(it.Rarity)));
-                Ui.Field("Drops", string.Join(",  ", names), w, null, "beast-drops").Q<Label>("value").enableRichText = true;
+                Ui.Field(UiText.Get("bestiary/drops"), string.Join(",  ", names), w, null, "beast-drops").Q<Label>("value").enableRichText = true;
             }
-            Fact(w, "beast-speed", "Speed", tier >= BestiaryKnowledge.Speed ? $"SPD {d.BaseStats.Speed:0}" : null);
-            Fact(w, "beast-stats", "Stats", tier >= BestiaryKnowledge.Stats
-                ? $"HP {Formulas.MaxHp(d.BaseStats, 1)} at Lv 1  ·  " + Ui.StatLine(Formulas.StatsAtLevel(d, 1)).Replace("\n", "  ") + $"  ·  EVA {Formulas.Evasion(Formulas.StatsAtLevel(d, 1)):0}%" : null);
-            Fact(w, "beast-elements", "Elements", tier >= BestiaryKnowledge.Elements || d.RevealResistances ? BestiaryKnowledge.ElementLine(d) : null);
-            Fact(w, "beast-abilities", "Abilities", tier >= BestiaryKnowledge.Abilities ? "" : null);
+            Fact(w, "beast-speed", UiText.Get("bestiary/speed"), tier >= BestiaryKnowledge.Speed ? UiText.Get("bestiary/spd", ("n", d.BaseStats.Speed.ToString("0"))) : null);
+            Fact(w, "beast-stats", UiText.Get("bestiary/stats"), tier >= BestiaryKnowledge.Stats
+                ? UiText.Get("bestiary/hp-at-1", ("hp", Formulas.MaxHp(d.BaseStats, 1))) + "  ·  " + Ui.StatLine(Formulas.StatsAtLevel(d, 1)).Replace("\n", "  ") + "  ·  " + UiText.Get("bestiary/eva", ("n", Formulas.Evasion(Formulas.StatsAtLevel(d, 1)).ToString("0"))) : null);
+            Fact(w, "beast-elements", UiText.Get("bestiary/elements"), tier >= BestiaryKnowledge.Elements || d.RevealResistances ? BestiaryKnowledge.ElementLine(d) : null);
+            Fact(w, "beast-abilities", UiText.Get("bestiary/abilities"), tier >= BestiaryKnowledge.Abilities ? "" : null);
             if (tier >= BestiaryKnowledge.Abilities)
             {
                 var kit = Ui.KitTraits(C, d);
@@ -195,8 +195,8 @@ namespace Convergence.App
 
         /// <summary>How much of it the Bestiary knows, by the highest tier reached.</summary>
         private static string Known(int tier) =>
-            tier >= BestiaryKnowledge.Abilities ? "Everything" : tier >= BestiaryKnowledge.Elements ? "Its weaknesses"
-            : tier >= BestiaryKnowledge.Stats ? "Its HP and stats" : tier >= BestiaryKnowledge.Speed ? "Its speed" : "Its name and story";
+            tier >= BestiaryKnowledge.Abilities ? UiText.Get("bestiary/known-all") : tier >= BestiaryKnowledge.Elements ? UiText.Get("bestiary/known-elements")
+            : tier >= BestiaryKnowledge.Stats ? UiText.Get("bestiary/known-stats") : tier >= BestiaryKnowledge.Speed ? UiText.Get("bestiary/known-speed") : UiText.Get("bestiary/known-name");
 
         /// <summary>One knowledge row: its label, then the value, or "???" while <paramref name="value"/> is still locked (null).</summary>
         private static void Fact(VisualElement w, string name, string label, string value)

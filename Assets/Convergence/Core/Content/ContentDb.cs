@@ -209,6 +209,14 @@ namespace Convergence.Core.Content
         /// <summary>GG-T3159: the interface's own words (toasts, hints, help), the Prose description "ui:&lt;id&gt;" by id
         /// (<see cref="ProseText.UiIds"/>); {tokens} are filled where shown. A missing text is the placeholder.</summary>
         public readonly Dictionary<string, string> UiLines = new Dictionary<string, string>(StringComparer.Ordinal);
+        /// <summary>GG-T3173: the line <see cref="UiLines"/> holds for <paramref name="id"/>, each (token, value) pair filling its
+        /// {token}; the placeholder when it is missing.</summary>
+        public string Ui(string id, params (string token, object value)[] fill)
+        {
+            string s = UiLines.TryGetValue(id, out var line) ? line : ProseText.Placeholder(ProseText.UiKey + id);
+            foreach (var (token, value) in fill) s = s.Replace("{" + token + "}", value?.ToString() ?? "");
+            return s;
+        }
         /// <summary>GG-T374: each campaign region's and stage's description (Prose "place:&lt;theme|stage&gt;"), by theme or stage id.</summary>
         public readonly Dictionary<string, string> PlaceBlurbs = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         /// <summary>GG-T374: each hero faction's description (Prose "faction:&lt;id&gt;"), by faction id.</summary>

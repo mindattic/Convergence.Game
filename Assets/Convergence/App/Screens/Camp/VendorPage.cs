@@ -121,7 +121,11 @@ namespace Convergence.App
         {
             rows.Clear();
             var talk = VendorMenu.TalkState(C, S, Npc, out var topic);
-            var defs = VendorMenu.Build(Menu, talk);
+            var spec = Menu;
+            var defs = VendorMenu.Build(spec, talk);
+            foreach (var d in defs)
+                d.Caption ??= d.Kind == VendorRowKind.Exit ? UiText.Get("vendor/exit-camp")
+                    : d.Enabled ? UiText.Get("vendor/talk-to", ("name", spec.Name)) : UiText.Get("vendor/nothing-to-say");
             greeting = Greeting ?? "";
 
             var say = Ui.Panel(body, null, false, "vendor-speech");

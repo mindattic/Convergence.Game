@@ -231,7 +231,7 @@ namespace Convergence.Tests
             Assert.That(rest.Value, Is.EqualTo($"{s.Food} Food"));
             Assert.That(SkillHexProgress.RespecClosed(s), Is.Null);
             s.Food = 0;
-            Assert.That(CampMenu.RestValue(s), Does.Contain("no meal"));
+            Assert.That(CampMenu.RestValue(c, s), Does.Contain("no meal"));
             TravelRules.SetOut(s);
             Assert.That(CampMenu.Build(c, s, new SettingsSave()).First(d => d.Id == CampMenu.Inn).Value, Is.EqualTo("Set up camp"));
             Assert.That(CampMenu.Build(c, s, new SettingsSave()).Any(d => d.Id == CampMenu.Respec), Is.False);

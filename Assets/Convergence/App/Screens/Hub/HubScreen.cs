@@ -450,7 +450,7 @@ namespace Convergence.App
             // GG-T2767: the tile opens its place on a tap, so its badge explains itself on a long-press.
             if (!d.Open) RowIcon.Badge(icon, RowKind.Locked, "locked", acts: true);
             else if (d.Badge) RowIcon.Badge(icon, RowKind.New, "camp-new", acts: true);
-            Ui.Marquee(Ui.Text(d.Id == CampMenu.Summon ? UiText.Get("camp/tile/summon-circle") : d.Label, "kit-tile-label", tile));
+            Ui.Marquee(Ui.Text(d.Label, "kit-tile-label", tile));
             if (!string.IsNullOrEmpty(d.Value)) Ui.Text(d.Value, "kit-tile-value", tile).name = "value";
             else if (!d.Open && !string.IsNullOrEmpty(d.Hint)) Ui.Text(d.Hint, "kit-tile-value", tile).name = "hint";
             string id = d.Id, hint = d.Hint;

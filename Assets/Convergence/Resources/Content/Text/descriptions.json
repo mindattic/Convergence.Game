@@ -28423,6 +28423,356 @@
         "context": "a foe's action label: a melee attack"
       }
     },
+    "ui:bestiary/abilities": {
+      "key": "ui:bestiary/abilities",
+      "id": "description-ui-bestiary-abilities",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e261f71791293d5b045f3dfc3958d04eaf7218a83b22e336e9e4f9d1ee06a206",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Abilities",
+        "context": "Bestiary field label"
+      }
+    },
+    "ui:bestiary/defeated": {
+      "key": "ui:bestiary/defeated",
+      "id": "description-ui-bestiary-defeated",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a579dfbbe9474c1e9f8a7d82fa53b8522818eefcf15bb94fdf4773040e8468b9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Defeated {n}",
+        "context": "Bestiary detail: kills"
+      }
+    },
+    "ui:bestiary/drops": {
+      "key": "ui:bestiary/drops",
+      "id": "description-ui-bestiary-drops",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:abec7c678e8b707dc4d44fc1e7bba59b2f80076aa26ef6eab3d5f490e423ffed",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Drops",
+        "context": "Bestiary field label"
+      }
+    },
+    "ui:bestiary/elements": {
+      "key": "ui:bestiary/elements",
+      "id": "description-ui-bestiary-elements",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e65fea85c312b7de97197a54217e9bbe24d7c675fc61eceb03ec8ea866aadd91",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Elements",
+        "context": "Bestiary field label"
+      }
+    },
+    "ui:bestiary/elsewhere": {
+      "key": "ui:bestiary/elsewhere",
+      "id": "description-ui-bestiary-elsewhere",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cb923dc27067bc7605861872a0c3a3afc4800ffe2f2ce68dd9fca0ddce3d986c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Elsewhere",
+        "context": "Bestiary region for foes met outside the regions"
+      }
+    },
+    "ui:bestiary/eva": {
+      "key": "ui:bestiary/eva",
+      "id": "description-ui-bestiary-eva",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:60ca114d2ebcfd216d24a985d002349ab5fb2707c68c282dc0beb2773c1baa0e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "EVA {n}%",
+        "context": "Bestiary stats value, evasion part"
+      }
+    },
+    "ui:bestiary/hp-at-1": {
+      "key": "ui:bestiary/hp-at-1",
+      "id": "description-ui-bestiary-hp-at-1",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a4df04349ea0ab5c4714abcda25814a3dcc7060660fffb85293b8616b6ec7f83",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "HP {hp} at Lv 1",
+        "context": "Bestiary stats value, first part"
+      }
+    },
+    "ui:bestiary/known": {
+      "key": "ui:bestiary/known",
+      "id": "description-ui-bestiary-known",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d3d4228b2c3acf138dc920306a4514de7588ce9bc8c8d5b6e2060980d350acf6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Known",
+        "context": "Bestiary field label: what defeats revealed"
+      }
+    },
+    "ui:bestiary/known-all": {
+      "key": "ui:bestiary/known-all",
+      "id": "description-ui-bestiary-known-all",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:aa8462724b55559f6d3847a0c8774059335f091642fa896ffa574261af12b14e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Everything",
+        "context": "Known: every fact revealed"
+      }
+    },
+    "ui:bestiary/known-elements": {
+      "key": "ui:bestiary/known-elements",
+      "id": "description-ui-bestiary-known-elements",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d4122f3b0c02fc2b219024e9fdda4216938e8ba1277a93f8f6c14bc0ce1de8ce",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Its weaknesses",
+        "context": "Known: up to elements"
+      }
+    },
+    "ui:bestiary/known-name": {
+      "key": "ui:bestiary/known-name",
+      "id": "description-ui-bestiary-known-name",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dcc5a3eb64c4e4627c7eebfbb4e2ec55beb01b414a379e990d1817a2760f9165",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Its name and story",
+        "context": "Known: only the name"
+      }
+    },
+    "ui:bestiary/known-speed": {
+      "key": "ui:bestiary/known-speed",
+      "id": "description-ui-bestiary-known-speed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:63a687b74fb58f5c0833db15d0fabbf295f00e16ba66e5f19d29c37ab6b5d6f8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Its speed",
+        "context": "Known: up to speed"
+      }
+    },
+    "ui:bestiary/known-stats": {
+      "key": "ui:bestiary/known-stats",
+      "id": "description-ui-bestiary-known-stats",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1623648d4610b5d45ce618fef8b193dcb52d1bc70eec14e4074917d97d305510",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Its HP and stats",
+        "context": "Known: up to stats"
+      }
+    },
+    "ui:bestiary/met": {
+      "key": "ui:bestiary/met",
+      "id": "description-ui-bestiary-met",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c6a1d7b156f499a29b67c32b80fa697f9d3026247e12f7d353f8a216656634c4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n}/{total} met",
+        "context": "Bestiary grid title"
+      }
+    },
+    "ui:bestiary/region-met": {
+      "key": "ui:bestiary/region-met",
+      "id": "description-ui-bestiary-region-met",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:732c6e42c45b553b9f18b3d69fc9b819650cda150aad749cb242c66866a09fb3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{place} · {n}/{total} met",
+        "context": "Bestiary region heading"
+      }
+    },
+    "ui:bestiary/spd": {
+      "key": "ui:bestiary/spd",
+      "id": "description-ui-bestiary-spd",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:38262656f6d1fd0c57633736c0445f03cfe71887e8f8fff5701e00234176a6ca",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "SPD {n}",
+        "context": "Bestiary speed value"
+      }
+    },
+    "ui:bestiary/speed": {
+      "key": "ui:bestiary/speed",
+      "id": "description-ui-bestiary-speed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:41ed8058ab31334863d9d3ab24055ef4b774942c760fd73713c290e0c8cac0bc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Speed",
+        "context": "Bestiary field label"
+      }
+    },
+    "ui:bestiary/stats": {
+      "key": "ui:bestiary/stats",
+      "id": "description-ui-bestiary-stats",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:079a7e3a48524ea7fa7af4c58d00239a25789cb453dbe5b1fd4459f69958bf79",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Stats",
+        "context": "Bestiary field label"
+      }
+    },
+    "ui:bestiary/tap": {
+      "key": "ui:bestiary/tap",
+      "id": "description-ui-bestiary-tap",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5c77d6ff5b0bb797d122af1ceee30964dc82745f714d11f4117b0b853b683082",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap a creature.",
+        "context": "Bestiary detail before a pick"
+      }
+    },
+    "ui:bestiary/to-meet": {
+      "key": "ui:bestiary/to-meet",
+      "id": "description-ui-bestiary-to-meet",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2407609c330edeff21f679d31cc49221015378f9bdfa8ec34905ef4d060af1d6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} to meet",
+        "context": "a region's unmet-foes card"
+      }
+    },
+    "ui:bestiary/unknown": {
+      "key": "ui:bestiary/unknown",
+      "id": "description-ui-bestiary-unknown",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:45aa7f71a0d5030edde012ba5fc6eca42d7e27b2b4522de551977790a38c4e8a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "??? — not yet encountered",
+        "context": "Bestiary detail for an unmet foe"
+      }
+    },
+    "ui:bestiary/unmet-outside": {
+      "key": "ui:bestiary/unmet-outside",
+      "id": "description-ui-bestiary-unmet-outside",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c75e874504515697f2d20c62fb042e6e2ab1d7ff3264f75d38f1fc8e63eba4e2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} foes still to meet outside the regions: summoned, hatched or in the Crucible.",
+        "context": "the Elsewhere unmet card detail, several"
+      }
+    },
+    "ui:bestiary/unmet-outside-one": {
+      "key": "ui:bestiary/unmet-outside-one",
+      "id": "description-ui-bestiary-unmet-outside-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0d0a3f47cb17798a9680cfe8ada15f3ae51a6f17bf2f90986073a768babd6427",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} foe still to meet outside the regions: summoned, hatched or in the Crucible.",
+        "context": "the Elsewhere unmet card detail, one"
+      }
+    },
+    "ui:bestiary/unmet-region": {
+      "key": "ui:bestiary/unmet-region",
+      "id": "description-ui-bestiary-unmet-region",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e295ad5a96aad3b9e58e932d462c86a8b57b01e19dee85a335732551a30459eb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} foes of {place} still to meet. Fight there to fill this page.",
+        "context": "a region's unmet card detail, several"
+      }
+    },
+    "ui:bestiary/unmet-region-one": {
+      "key": "ui:bestiary/unmet-region-one",
+      "id": "description-ui-bestiary-unmet-region-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:808947045a45dac5cd863d0b1fdae6aae0d3005448fbaf1a80f18e0824e4ab6d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} foe of {place} still to meet. Fight there to fill this page.",
+        "context": "a region's unmet card detail, one"
+      }
+    },
     "ui:blacksmith/costs": {
       "key": "ui:blacksmith/costs",
       "id": "description-ui-blacksmith-costs",
@@ -28435,6 +28785,174 @@
       "payload": {
         "short": "{item} costs {gold}",
         "context": "toast: not enough gold for the Blacksmith's next upgrade"
+      }
+    },
+    "ui:bounty/claim": {
+      "key": "ui:bounty/claim",
+      "id": "description-ui-bounty-claim",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b32240ebd89e82cb2ff627950b383f438ce4be35b00062a62de2d848618219f5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Claim",
+        "context": "button on a slain bounty"
+      }
+    },
+    "ui:bounty/empty": {
+      "key": "ui:bounty/empty",
+      "id": "description-ui-bounty-empty",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:449cd96b8a869b87e997e484a649ba4e1ca7ce297baf5e2b60e1bda01310b74d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No one is posted yet. Clear more stages.",
+        "context": "empty bounty board"
+      }
+    },
+    "ui:bounty/help": {
+      "key": "ui:bounty/help",
+      "id": "description-ui-bounty-help",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:38353dc07da2df83add6dc15d794276715be362786d67efb8dcdfb9c8fb3f9ac",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Hunt a marked foe: play the stage its clue names, kill the one wearing the skull, then collect here.",
+        "context": "bounty board help"
+      }
+    },
+    "ui:bounty/hunting": {
+      "key": "ui:bounty/hunting",
+      "id": "description-ui-bounty-hunting",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3323ec15546332c3cd021343b981b8c4be096c61785f41fcf09332ad58fd13eb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Hunting",
+        "context": "button on a taken bounty; tapping it offers to stop"
+      }
+    },
+    "ui:bounty/reward": {
+      "key": "ui:bounty/reward",
+      "id": "description-ui-bounty-reward",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:561f61964f5e8a410973d579fa4d1ab193c16ddcc93e465b2a63df6dea094788",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Reward {gold}",
+        "context": "a bounty poster's reward line; an item and Skill points follow after ' + '"
+      }
+    },
+    "ui:bounty/reward-tome": {
+      "key": "ui:bounty/reward-tome",
+      "id": "description-ui-bounty-reward-tome",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:74105361c533de84d8b8ad4ed4688808cf658f0085f2740a1ed82e2bad5a11bd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Reward: {name}",
+        "context": "panel atop the bounty board offering a just-claimed Tome; {name} is the Tome"
+      }
+    },
+    "ui:bounty/sp-each": {
+      "key": "ui:bounty/sp-each",
+      "id": "description-ui-bounty-sp-each",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:273ecb7a8dd0f46ae480c18a968076a3042d149f8c7ad15455dd69960706af6d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} SP each",
+        "context": "Skill points a bounty pays each hero, after its gold"
+      }
+    },
+    "ui:bounty/stop": {
+      "key": "ui:bounty/stop",
+      "id": "description-ui-bounty-stop",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:aeebb839f13330f4531c7894c2c04d8396726b142ea2599154d45e5bf2c618b7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Stop",
+        "context": "commit button that abandons a bounty"
+      }
+    },
+    "ui:bounty/stop-confirm": {
+      "key": "ui:bounty/stop-confirm",
+      "id": "description-ui-bounty-stop-confirm",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c72a50254851134aeceb696ba8c491684ebf9e5b052d555d2d161298e7d13c6b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Stop hunting {name}?",
+        "context": "confirm before abandoning a bounty"
+      }
+    },
+    "ui:bounty/take": {
+      "key": "ui:bounty/take",
+      "id": "description-ui-bounty-take",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1438ac66221ac94a4e0d72d47e3460018a2f8ca6bed7877be2045cd80f798510",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Take",
+        "context": "button that takes a bounty"
+      }
+    },
+    "ui:bounty/variant": {
+      "key": "ui:bounty/variant",
+      "id": "description-ui-bounty-variant",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d4f02b85754bcbc4878306d2c1b52eda45b291c8081bd9c8e29731843206c67e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} · tougher variant",
+        "context": "a bounty poster's target; {name} is the foe"
+      }
+    },
+    "ui:bounty/wanted": {
+      "key": "ui:bounty/wanted",
+      "id": "description-ui-bounty-wanted",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dd3bc1bc6ec4101430f3986300bff073624c8758c6b0b3067138d6fc73481622",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Wanted",
+        "context": "the bounty board's list title"
       }
     },
     "ui:callout/afterimage": {
@@ -29823,6 +30341,230 @@
         "context": "the camp's Journal button and its coach caption"
       }
     },
+    "ui:camp/tile/bestiary": {
+      "key": "ui:camp/tile/bestiary",
+      "id": "description-ui-camp-tile-bestiary",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:88e3a1ffd8044dfe2c954e8889cb5186a0269070f58c8b49c90b7c82bb31683f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bestiary",
+        "context": "the Bestiary camp tile and screen title"
+      }
+    },
+    "ui:camp/tile/bounties": {
+      "key": "ui:camp/tile/bounties",
+      "id": "description-ui-camp-tile-bounties",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cb85a925b48f919a5aa8db7f8d7aa6ce86c555f820815ee6e57f257c816ca991",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bounties",
+        "context": "the Bounties camp tile and the bounty board's title"
+      }
+    },
+    "ui:camp/tile/caravan": {
+      "key": "ui:camp/tile/caravan",
+      "id": "description-ui-camp-tile-caravan",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0600cf703dd0314c16902b317668dd8b6ea4929311d8ae394ed3860c4266d4ad",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Caravan",
+        "context": "the Caravan camp tile and screen title"
+      }
+    },
+    "ui:camp/tile/codex": {
+      "key": "ui:camp/tile/codex",
+      "id": "description-ui-camp-tile-codex",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fc4ee873b872dcb06574352112d75f4090128ce097c1ba3a53de2000b8262863",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Codex",
+        "context": "the Codex camp tile"
+      }
+    },
+    "ui:camp/tile/crucible": {
+      "key": "ui:camp/tile/crucible",
+      "id": "description-ui-camp-tile-crucible",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ad2745ce1ecba5b41b8736e88824859930ab87be696b05a95aebe508247c5b0b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Crucible",
+        "context": "the Crucible camp tile and screen title"
+      }
+    },
+    "ui:camp/tile/heroes": {
+      "key": "ui:camp/tile/heroes",
+      "id": "description-ui-camp-tile-heroes",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2167f5e2a8b6faded2e34ff6a1ac3098a40631f9af5ba394f1f95b66e62ff85c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Heroes",
+        "context": "the Heroes camp tile"
+      }
+    },
+    "ui:camp/tile/inn": {
+      "key": "ui:camp/tile/inn",
+      "id": "description-ui-camp-tile-inn",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e9591acb540a4a1e6ad53e6e5f81b18ff21074eee2cd379ead3a2626b0686055",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Inn",
+        "context": "the Inn camp tile before the Innkeeper joins"
+      }
+    },
+    "ui:camp/tile/items": {
+      "key": "ui:camp/tile/items",
+      "id": "description-ui-camp-tile-items",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:743dfcb11493333341008e9ae8938dd511ad7e8a575743ebdc8a31fc6097c7c7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Items",
+        "context": "the Items camp tile"
+      }
+    },
+    "ui:camp/tile/journey": {
+      "key": "ui:camp/tile/journey",
+      "id": "description-ui-camp-tile-journey",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f3f94caa2497b85f26cd30b1c9633822d5261109d2a59230fd4f53856ab4060a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Journey",
+        "context": "the Journey camp tile"
+      }
+    },
+    "ui:camp/tile/mercenaries": {
+      "key": "ui:camp/tile/mercenaries",
+      "id": "description-ui-camp-tile-mercenaries",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:08041b279ed1309ac9f7e04e914cfb863c6e82a08864a9ad6d954138a7494d03",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Mercenaries",
+        "context": "the Mercenaries camp tile"
+      }
+    },
+    "ui:camp/tile/new-game-plus": {
+      "key": "ui:camp/tile/new-game-plus",
+      "id": "description-ui-camp-tile-new-game-plus",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ba42dc1db94f545b0c027bd99bc775682fb2fb2e9e525db858024f79757202b4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "New Game+ {n}",
+        "context": "the New Game+ camp row; {n} is the next cycle"
+      }
+    },
+    "ui:camp/tile/quests": {
+      "key": "ui:camp/tile/quests",
+      "id": "description-ui-camp-tile-quests",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b3956d2ea2e2afe2bc6ae6264e6b7e13aef8d7df78ba54a00dd2084475316b0c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Quests",
+        "context": "the Quests camp tile"
+      }
+    },
+    "ui:camp/tile/quit": {
+      "key": "ui:camp/tile/quit",
+      "id": "description-ui-camp-tile-quit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:08d9c20b8c91a4f6181d575fcf93f05a468ac329bcaa9bbfd2f7bd03e7fbf878",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Save & Quit",
+        "context": "the Save & Quit camp row"
+      }
+    },
+    "ui:camp/tile/respec": {
+      "key": "ui:camp/tile/respec",
+      "id": "description-ui-camp-tile-respec",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e049c1b98644d3d451414223b546fad1df1ee689e681790ad582e4fc69515831",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Inn: Respec",
+        "context": "the Inn respec row"
+      }
+    },
+    "ui:camp/tile/rest": {
+      "key": "ui:camp/tile/rest",
+      "id": "description-ui-camp-tile-rest",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f96e79e8b841c2154301c095a87cc4cc20969777930d2efbe2f3eb3f600a5258",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Rest",
+        "context": "the Inn camp tile once the Innkeeper joins"
+      }
+    },
+    "ui:camp/tile/settings": {
+      "key": "ui:camp/tile/settings",
+      "id": "description-ui-camp-tile-settings",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:03d70edb5fd3621e29e1ba16f7c8452db2c077a261883f4913ac59c99a7f955a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Settings",
+        "context": "the Settings camp row"
+      }
+    },
     "ui:camp/tile/summon-circle": {
       "key": "ui:camp/tile/summon-circle",
       "id": "description-ui-camp-tile-summon-circle",
@@ -29835,6 +30577,244 @@
       "payload": {
         "short": "Summon Circle",
         "context": "the Summon Circle's camp tile and its coach caption"
+      }
+    },
+    "ui:camp/tile/talk": {
+      "key": "ui:camp/tile/talk",
+      "id": "description-ui-camp-tile-talk",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:de4f177e652b6fe4b2945948dcf9beb27eb5c8e8448a57191a65d82ed94ea676",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Talk",
+        "context": "the Talk camp tile"
+      }
+    },
+    "ui:camp/value/best": {
+      "key": "ui:camp/value/best",
+      "id": "description-ui-camp-value-best",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5cb2c0c5326469fd3336e42f3f81c34c616230326cc97c0eb3ee0206ce82926a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Best: {n} waves",
+        "context": "the Crucible tile's value, several waves"
+      }
+    },
+    "ui:camp/value/best-one": {
+      "key": "ui:camp/value/best-one",
+      "id": "description-ui-camp-value-best-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2b8aa5f76436d69016c93ab783a866543afdabf9873add84f3c46cf650f7d23b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Best: {n} wave",
+        "context": "the Crucible tile's value, one wave"
+      }
+    },
+    "ui:camp/value/endless": {
+      "key": "ui:camp/value/endless",
+      "id": "description-ui-camp-value-endless",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ee0af4a91a06f38c9c0f7b5a8999a5c5d93b956056524275dc4d3c217db7d4df",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Endless waves",
+        "context": "the Crucible tile's value before the first run"
+      }
+    },
+    "ui:camp/value/food": {
+      "key": "ui:camp/value/food",
+      "id": "description-ui-camp-value-food",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7e73281ddba46fa0d09d26ddeb83ce1df3c97d4447fb8bfd98e4d7d423b798b2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} Food",
+        "context": "the Rest tile's value: Food on hand"
+      }
+    },
+    "ui:camp/value/hired": {
+      "key": "ui:camp/value/hired",
+      "id": "description-ui-camp-value-hired",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b78ec0fd80a0c804bc50858b80bc03aaf9a337f0019a3f1674077deb0fc6f4bc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} hired",
+        "context": "the Mercenaries tile's value"
+      }
+    },
+    "ui:camp/value/hunting": {
+      "key": "ui:camp/value/hunting",
+      "id": "description-ui-camp-value-hunting",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:13fbdd8388099da68720c7d4ae88a4565f47f838c32e0156474cee1b19f931b7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Hunting {n}",
+        "context": "the Bounties tile's value: taken bounties"
+      }
+    },
+    "ui:camp/value/new": {
+      "key": "ui:camp/value/new",
+      "id": "description-ui-camp-value-new",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f42609a1d203c0ec97e1672e48050bf22e52c9765bab1eb9b7c13decba521389",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} new",
+        "context": "the Talk and Codex tiles' value: unseen entries"
+      }
+    },
+    "ui:camp/value/no-meal": {
+      "key": "ui:camp/value/no-meal",
+      "id": "description-ui-camp-value-no-meal",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2fed35f234df7d29a92a07e468de2f54a12a4722619eba233f2a987454fdabd9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "no meal",
+        "context": "after camp/value/food when the party can't eat tonight"
+      }
+    },
+    "ui:camp/value/points": {
+      "key": "ui:camp/value/points",
+      "id": "description-ui-camp-value-points",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c679cdf75263bf7045a6983cfe41c2cda070637a9089b08d3d59649e64110953",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} pts",
+        "context": "the Heroes tile's value: unspent Skill points"
+      }
+    },
+    "ui:camp/value/set-up-camp": {
+      "key": "ui:camp/value/set-up-camp",
+      "id": "description-ui-camp-value-set-up-camp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8d37ff398a88263c75cf97ff90761c855d2b3f80446609249ec4d58775d3c70f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Set up camp",
+        "context": "the Rest tile's value on the road"
+      }
+    },
+    "ui:camp/value/stage": {
+      "key": "ui:camp/value/stage",
+      "id": "description-ui-camp-value-stage",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:958cfe5dce2d32dcb0b68a533075f7a79a35f47485d1130ec7739810a71f0a12",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Stage {n}",
+        "context": "the Journey tile's value: the next stage"
+      }
+    },
+    "ui:camp/value/to-collect": {
+      "key": "ui:camp/value/to-collect",
+      "id": "description-ui-camp-value-to-collect",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5e9c14570001fdad024da2662bd33479b9ab559a76366e01422b8f13bef5cae5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "☠ {n} to collect",
+        "context": "the Bounties tile's value: slain bounties"
+      }
+    },
+    "ui:camp/value/to-hand-in": {
+      "key": "ui:camp/value/to-hand-in",
+      "id": "description-ui-camp-value-to-hand-in",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:52b6ca39d5447b5cc1052640b48c4f77bcf91eb3630b84d24c1214d70f931d9f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "! {n} to hand in",
+        "context": "the Quests tile's value: quests ready"
+      }
+    },
+    "ui:camp/value/train": {
+      "key": "ui:camp/value/train",
+      "id": "description-ui-camp-value-train",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:606861d9f75d88adba88fda5b2fce6907f82911ae2b6ce334104989a95153d8f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Train a skill!",
+        "context": "the Heroes tile's value during the skill lesson"
+      }
+    },
+    "ui:camp/value/under-way": {
+      "key": "ui:camp/value/under-way",
+      "id": "description-ui-camp-value-under-way",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:693bd47d170b800f9ddd60680ac4eea005f73b450b9b7a2c8d0cba7b923c92ea",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} under way",
+        "context": "the Quests tile's value: quests active"
+      }
+    },
+    "ui:camp/value/upgrades": {
+      "key": "ui:camp/value/upgrades",
+      "id": "description-ui-camp-value-upgrades",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f22ee388d0d291e4fb6b87232c6d46dd9f2d57b13732c260945aa3565b9cf67b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} upgrades",
+        "context": "the Caravan tile's value"
       }
     },
     "ui:camp/verb/brew": {
@@ -29891,6 +30871,104 @@
       "payload": {
         "short": "Learn",
         "context": "the training tip's verb in the camp tip's Tap {name}"
+      }
+    },
+    "ui:caravan/buy-confirm": {
+      "key": "ui:caravan/buy-confirm",
+      "id": "description-ui-caravan-buy-confirm",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6c816d514a6e65879ac25392f4af9daee74986362ca4f779810d00244fe81560",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Buy {name} ({text}) for {gold}?",
+        "context": "confirm before a wagon upgrade"
+      }
+    },
+    "ui:caravan/crew": {
+      "key": "ui:caravan/crew",
+      "id": "description-ui-caravan-crew",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0a365fdd9348b1c1729e7226ac7118e035ea8474a9fc64ddc2286a1f4bc90473",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Crew: {name}",
+        "context": "a wagon's crew member"
+      }
+    },
+    "ui:caravan/intro": {
+      "key": "ui:caravan/intro",
+      "id": "description-ui-caravan-intro",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2e5a2a555bc178111af6cea82a668649c1fc8c89e39ff2a73454c22d09376c33",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The caravan travels with the party — its wagons are the shops between battles. Upgrade it for the long road.",
+        "context": "Caravan screen intro"
+      }
+    },
+    "ui:caravan/level": {
+      "key": "ui:caravan/level",
+      "id": "description-ui-caravan-level",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f4714e59e3b38a0711ae74d60b7eae5ef8acac1cec5d40cf0a26b4ec6d3c3247",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Lv {lv}/{max}",
+        "context": "a wagon's level"
+      }
+    },
+    "ui:caravan/maxed": {
+      "key": "ui:caravan/maxed",
+      "id": "description-ui-caravan-maxed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f41a1a33ff1d31bfcec6f28653b27e884014afec271691d0b8e2ef7c553c1693",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Maxed",
+        "context": "a maxed wagon's button"
+      }
+    },
+    "ui:caravan/next": {
+      "key": "ui:caravan/next",
+      "id": "description-ui-caravan-next",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8dc0efb0db03776bc0af072f6fbc80dcdbc7907e7e42434cd22e1b38e48be117",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Next: {text}",
+        "context": "a wagon's next level"
+      }
+    },
+    "ui:caravan/now": {
+      "key": "ui:caravan/now",
+      "id": "description-ui-caravan-now",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e302d36bb240ef989be352bb4e7cec7bb5783c8b4a15fa61c0a6d71a1ae40910",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Now: {text}",
+        "context": "a wagon's current effect"
       }
     },
     "ui:cast/casts": {
@@ -30633,6 +31711,328 @@
       "payload": {
         "short": "Tap again to skip",
         "context": "toast: the first tap on a story crawl arms the skip"
+      }
+    },
+    "ui:crucible/best": {
+      "key": "ui:crucible/best",
+      "id": "description-ui-crucible-best",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:444781b163e224ee4f9fabe09e36ffaf30b3bbc5315bcaf872d9a09e741e0e68",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Best",
+        "context": "Crucible field label: best run"
+      }
+    },
+    "ui:crucible/best-value": {
+      "key": "ui:crucible/best-value",
+      "id": "description-ui-crucible-best-value",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7c20fddc0a7c3809507b23a3b2a0ce0362c57c10625069a0c07867a7aef3bf53",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} waves · {gold}",
+        "context": "Crucible best run"
+      }
+    },
+    "ui:crucible/change-team": {
+      "key": "ui:crucible/change-team",
+      "id": "description-ui-crucible-change-team",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8e70e374fb363bba7ce00d3ea6ed130ec9b6743d2ef4727e0e24579366f9a013",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Change team",
+        "context": "button to the Party page"
+      }
+    },
+    "ui:crucible/cost": {
+      "key": "ui:crucible/cost",
+      "id": "description-ui-crucible-cost",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3cbba50dfc605fb001a5174325b6f7917adcd7386a0d6a21196144873df6b5ad",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Costs {n} Stamina: the energy for a run, up to {max}, +1 every {min} min",
+        "context": "Crucible launch cost"
+      }
+    },
+    "ui:crucible/enter": {
+      "key": "ui:crucible/enter",
+      "id": "description-ui-crucible-enter",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2520baca85f4beb7a1fc1c27c39707ae8766ef1972108061fbc09c83c29d95cb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Enter the Crucible",
+        "context": "Crucible launch button"
+      }
+    },
+    "ui:crucible/families": {
+      "key": "ui:crucible/families",
+      "id": "description-ui-crucible-families",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:09cb2aac43d567255984de35b7d0876663681503ca23f057f9702f71607ee96d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} families met",
+        "context": "Crucible foe families, several"
+      }
+    },
+    "ui:crucible/families-one": {
+      "key": "ui:crucible/families-one",
+      "id": "description-ui-crucible-families-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:07b7a48c9100a9059df7f166f6968501a99a4e62ff6952557e060c002fd3c76f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} family met",
+        "context": "Crucible foe families, one"
+      }
+    },
+    "ui:crucible/first-wave": {
+      "key": "ui:crucible/first-wave",
+      "id": "description-ui-crucible-first-wave",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:aa60569c527e4bbefc11bcc83471bb9f093438842ff5eb43e7b0e995262e3724",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "First wave",
+        "context": "Crucible field label"
+      }
+    },
+    "ui:crucible/first-wave-value": {
+      "key": "ui:crucible/first-wave-value",
+      "id": "description-ui-crucible-first-wave-value",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:29f99a8966b28eddb1b118e1efb5eeb316fafecb25f5d12de91f41d218092a85",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Lv {lv}, +{step} each wave",
+        "context": "Crucible first-wave level and step"
+      }
+    },
+    "ui:crucible/foes": {
+      "key": "ui:crucible/foes",
+      "id": "description-ui-crucible-foes",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bfd6700ea0f778fa86924cee2cded821c058391ed840dd4f6b900f04ff9b6a6f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Foes",
+        "context": "Crucible field label"
+      }
+    },
+    "ui:crucible/hide-names": {
+      "key": "ui:crucible/hide-names",
+      "id": "description-ui-crucible-hide-names",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:de4c2ab3ef66b50ffdb4e7d3c8c938003483ef0dc940442799d936abb1defd99",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Hide names",
+        "context": "toggle hiding the met families' names"
+      }
+    },
+    "ui:crucible/horde": {
+      "key": "ui:crucible/horde",
+      "id": "description-ui-crucible-horde",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:37311a36e11868c243ad28880d0a91df2d029fc476512cd66c2a5e5ac5b7d737",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Horde",
+        "context": "Crucible field label"
+      }
+    },
+    "ui:crucible/horde-value": {
+      "key": "ui:crucible/horde-value",
+      "id": "description-ui-crucible-horde-value",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7aafda33f83aa301efbcce5e5fc1d0bc1c915ce4428c6f33ba4a99b89efc37cd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{first}→{max} foes, elites from wave {wave}",
+        "context": "Crucible horde size"
+      }
+    },
+    "ui:crucible/intro": {
+      "key": "ui:crucible/intro",
+      "id": "description-ui-crucible-intro",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4fe7c7c7d2ea9092e7301a58cee7cbfffba135476d76a3d48e409f3c0e8ffdce",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A horde that never ends: wave after wave, each one harder, until your team falls or you leave. Wounds, mana and items carry from wave to wave, with no camp between. Every wave you clear banks gold, and every coin, drop and point of experience earned is <b>kept</b>, even in defeat. The campaign doesn't move.",
+        "context": "the Crucible rules"
+      }
+    },
+    "ui:crucible/none-yet": {
+      "key": "ui:crucible/none-yet",
+      "id": "description-ui-crucible-none-yet",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b7b9bbcf00245ce97e21249c82d35bbaa617901f82f06ad0ea2561556be6b3f0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "None yet",
+        "context": "Crucible best run before any"
+      }
+    },
+    "ui:crucible/pay": {
+      "key": "ui:crucible/pay",
+      "id": "description-ui-crucible-pay",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:66159c81a2b7481722ef7e7af44228110d89c3ba75585a11a1cb5e014a3f93a7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pay",
+        "context": "Crucible field label"
+      }
+    },
+    "ui:crucible/pay-value": {
+      "key": "ui:crucible/pay-value",
+      "id": "description-ui-crucible-pay-value",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ba87efdd20adbe2477f77375c6d795311737eaf04cbc4c98bd8a5b5ef5f53ab5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{gold}, +{n} G a wave",
+        "context": "Crucible pay per wave"
+      }
+    },
+    "ui:crucible/record": {
+      "key": "ui:crucible/record",
+      "id": "description-ui-crucible-record",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:988a6e03f72ce5c245186ed4210a9f8e29f8c1a7ad89ac96f456f160608b3610",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Record",
+        "context": "Crucible record section"
+      }
+    },
+    "ui:crucible/runs": {
+      "key": "ui:crucible/runs",
+      "id": "description-ui-crucible-runs",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e2d92d964585ee35a247b4a9a699f388bfd5e1a9791a59d129f67df012910e5c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Runs",
+        "context": "Crucible field label"
+      }
+    },
+    "ui:crucible/runs-value": {
+      "key": "ui:crucible/runs-value",
+      "id": "description-ui-crucible-runs-value",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a78928cc0c413bcbd89cb4a255b03c3648d0972cc18268e3de7614b8720b1542",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} · {waves} waves",
+        "context": "Crucible runs and total waves"
+      }
+    },
+    "ui:crucible/show-names": {
+      "key": "ui:crucible/show-names",
+      "id": "description-ui-crucible-show-names",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bd58a6a3c0af8a100fb7d4b5f5d3fb4984e3be64baff233adcf7cc2592bdd964",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Show names",
+        "context": "toggle showing the met families' names"
+      }
+    },
+    "ui:crucible/team": {
+      "key": "ui:crucible/team",
+      "id": "description-ui-crucible-team",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2ee79567a64e28478a1e2d26e87b30588592335fdeb0c7e336f3b6708742b509",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Your team {n}/{max}",
+        "context": "Crucible team panel title"
+      }
+    },
+    "ui:crucible/title": {
+      "key": "ui:crucible/title",
+      "id": "description-ui-crucible-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:480e599190d7938f5a74f54dca5dd62a2a3e417b79f32e7aa663f4db778e6078",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The Crucible",
+        "context": "the Crucible rules panel title"
       }
     },
     "ui:dev/already-on": {
@@ -37355,6 +38755,34 @@
         "context": "Enchantress list section"
       }
     },
+    "ui:vendor/exit-camp": {
+      "key": "ui:vendor/exit-camp",
+      "id": "description-ui-vendor-exit-camp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7f1630c5bf26bd659dca6b057fb46cf4b5b8d958b47781e3d2aa5b3a29840c54",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Back to camp.",
+        "context": "a camp vendor's Exit row caption"
+      }
+    },
+    "ui:vendor/exit-settlement": {
+      "key": "ui:vendor/exit-settlement",
+      "id": "description-ui-vendor-exit-settlement",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:797d47273da97dcf1e8f586d596c536a52b865cfede5a2195361beb7f8890475",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Back to the settlement.",
+        "context": "a settlement vendor's Exit row caption"
+      }
+    },
     "ui:vendor/have-line": {
       "key": "ui:vendor/have-line",
       "id": "description-ui-vendor-have-line",
@@ -37537,6 +38965,20 @@
         "context": "empty recipe list at a crafting station"
       }
     },
+    "ui:vendor/nothing-to-say": {
+      "key": "ui:vendor/nothing-to-say",
+      "id": "description-ui-vendor-nothing-to-say",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9e614ecbe8ab89d93a40d824edbb93f543ea854ba73d09f6bd3983bee1aa044e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nothing new to say.",
+        "context": "a keeper's dimmed Talk row caption"
+      }
+    },
     "ui:vendor/opens": {
       "key": "ui:vendor/opens",
       "id": "description-ui-vendor-opens",
@@ -37647,6 +39089,20 @@
       "payload": {
         "short": "Spend {gold} for {what}",
         "context": "confirm line on a vendor commit that costs gold"
+      }
+    },
+    "ui:vendor/talk-to": {
+      "key": "ui:vendor/talk-to",
+      "id": "description-ui-vendor-talk-to",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d484ec98164a2618fb4a895d0a2973a3334598a26cfc9bcbd953a0ec49a116e7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Talk to the {name}.",
+        "context": "a keeper's Talk row caption when it has no line of its own"
       }
     },
     "ui:vendor/the-facility": {

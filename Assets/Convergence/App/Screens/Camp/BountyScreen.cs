@@ -16,7 +16,7 @@ namespace Convergence.App
     public sealed class BountyScreen : HubPage
     {
         public override string Id => "bounties";
-        protected override string Title => "Bounties";
+        protected override string Title => UiText.Get("camp/tile/bounties");
         /// <summary>The Tome a just-claimed bounty paid (GG-T301), offered for teaching at the top of the board.</summary>
         private string claimedTome;
 
@@ -24,13 +24,13 @@ namespace Convergence.App
         {
             if (C.TryItem(claimedTome) is ItemDef paid && S.Count(paid.Id) > 0)
             {
-                var tw = Ui.Panel(body, $"Reward: {paid.Name}", false, "bounty-tome");
+                var tw = Ui.Panel(body, UiText.Get("bounty/reward-tome", ("name", paid.Name)), false, "bounty-tome");
                 TomeUi.Offer(tw, paid, r => { if (r.Ok) claimedTome = null; });
             }
-            var list = Ui.ListPanel(body, "Wanted", "bounty-board");
-            Ui.Para("Hunt a marked foe: play the stage its clue names, kill the one wearing the skull, then collect here.", list, "dim");
+            var list = Ui.ListPanel(body, UiText.Get("bounty/wanted"), "bounty-board");
+            Ui.Para(UiText.Get("bounty/help"), list, "dim");
             var board = Bounties.Board(C, S);
-            if (board.Count == 0) Ui.Empty("No one is posted yet. Clear more stages.", list);
+            if (board.Count == 0) Ui.Empty(UiText.Get("bounty/empty"), list);
             foreach (var b in board) Poster(b, list);
         }
 
@@ -53,14 +53,14 @@ namespace Convergence.App
             var title = Ui.Name(b.Name, acts);
             title.style.flexShrink = 1; title.style.minWidth = 0; title.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             Ui.El("grow", acts);
-            Ui.Caption($"{target?.Name ?? b.TargetClass} · tougher variant", col, "dim");
+            Ui.Caption(UiText.Get("bounty/variant", ("name", target?.Name ?? b.TargetClass)), col, "dim");
             Ui.Para(Bounties.Clue(C, b), col, "gold");
             int sp = Bounties.SkillPointsPaid(b);
-            Ui.Para($"Reward {Ui.Gold(Bounties.RewardGold(C, b))}{(reward != null ? " + " + reward.Name : "")}{(sp > 0 ? $" + {sp} SP each" : "")}", col, "dim");
+            Ui.Para(UiText.Get("bounty/reward", ("gold", Ui.Gold(Bounties.RewardGold(C, b)))) + (reward != null ? " + " + reward.Name : "") + (sp > 0 ? " + " + UiText.Get("bounty/sp-each", ("n", sp)) : ""), col, "dim");
             TomeUi.Preview(col, reward); // GG-T301: what a Tome reward teaches
             if (slain)
             {
-                var claim = RowIcon.IconButton("Claim", RowKind.Confirm, () => // GG-T750 (§26.7)
+                var claim = RowIcon.IconButton(UiText.Get("bounty/claim"), RowKind.Confirm, () => // GG-T750 (§26.7)
                 {
                     claimedTome = reward?.Type == ItemType.Tome ? reward.Id : null;
                     var r = Bounties.Claim(C, S, bounty.Id);
@@ -71,12 +71,12 @@ namespace Convergence.App
             }
             else if (hunting)
             {
-                var stop = RowIcon.IconButton("Hunting", RowKind.Close, () => Confirm.Show($"Stop hunting {bounty.Name}?", "Stop", () => Done(Bounties.Abandon(C, S, bounty.Id))), "btn--small", acts);
+                var stop = RowIcon.IconButton(UiText.Get("bounty/hunting"), RowKind.Close, () => Confirm.Show(UiText.Get("bounty/stop-confirm", ("name", bounty.Name)), UiText.Get("bounty/stop"), () => Done(Bounties.Abandon(C, S, bounty.Id))), "btn--small", acts);
                 stop.name = "bounty-abandon-" + b.Id;
             }
             else
             {
-                var take = RowIcon.IconButton("Take", RowKind.Confirm, () => Done(Bounties.Take(C, S, bounty.Id)), "btn--small", acts);
+                var take = RowIcon.IconButton(UiText.Get("bounty/take"), RowKind.Confirm, () => Done(Bounties.Take(C, S, bounty.Id)), "btn--small", acts);
                 take.name = "bounty-" + b.Id;
             }
         }

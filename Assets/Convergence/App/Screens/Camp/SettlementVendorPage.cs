@@ -27,7 +27,15 @@ namespace Convergence.App
         protected override RowKind Emblem => RowKind.Shop;
         /// <summary>No station lesson: it is the Merchant's Buy list, on a shelf of its own.</summary>
         protected override string TipStation => null;
-        protected override VendorMenuSpec Menu => SettlementShop.Menu(vendor);
+        protected override VendorMenuSpec Menu
+        {
+            get
+            {
+                var spec = SettlementShop.Menu(vendor);
+                spec.ExitCaption = UiText.Get("vendor/exit-settlement");
+                return spec;
+            }
+        }
 
         protected override void Open(VendorRow row)
         {

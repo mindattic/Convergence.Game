@@ -141,7 +141,7 @@ namespace Convergence.Tests
         public void Crucible_record_reads_endless_until_the_first_run()
         {
             var s = Fresh();
-            Assert.That(CampMenu.CrucibleRecord(s, default), Is.EqualTo("Endless waves"));
+            Assert.That(CampMenu.CrucibleRecord(TestKit.Real, s, default), Is.EqualTo("Endless waves"));
         }
     }
 }

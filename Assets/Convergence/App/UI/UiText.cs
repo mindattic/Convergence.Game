@@ -6,13 +6,8 @@ namespace Convergence.App
     /// joined into <see cref="ContentDb.UiLines"/>; each (token, value) pair fills its {token}.</summary>
     public static class UiText
     {
-        public static string Get(string id, params (string token, object value)[] fill)
-        {
-            var c = GameApp.I?.Content;
-            string s = c != null && c.UiLines.TryGetValue(id, out var line) ? line : ProseText.Placeholder(ProseText.UiKey + id);
-            foreach (var (token, value) in fill) s = s.Replace("{" + token + "}", value?.ToString() ?? "");
-            return s;
-        }
+        public static string Get(string id, params (string token, object value)[] fill) =>
+            GameApp.I?.Content?.Ui(id, fill) ?? ProseText.Placeholder(ProseText.UiKey + id);
     }
 
     /// <summary>GG-T3159: an amount of mana as the player reads it.</summary>

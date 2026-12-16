@@ -33,9 +33,10 @@ namespace Convergence.Meta
         public string SellCaption;
         /// <summary>At most <see cref="VendorMenu.MaxServices"/>; a station with more jobs folds them into tabs inside a row.</summary>
         public List<VendorService> Services = new List<VendorService>();
-        /// <summary>The Talk row's caption when there is a topic; null reads "Talk to the &lt;Name&gt;."</summary>
+        /// <summary>The Talk row's caption when there is a topic; null: the App's "Talk to the &lt;Name&gt;."</summary>
         public string TalkCaption;
-        public string ExitCaption = VendorMenu.ExitCaption;
+        /// <summary>The Exit row's caption; null: the App's "Back to camp."</summary>
+        public string ExitCaption;
     }
 
     /// <summary>One menu row: what it reads, what the speech window says while it is selected, and whether it runs.</summary>
@@ -44,7 +45,9 @@ namespace Convergence.Meta
         public VendorRowKind Kind;
         /// <summary>"buy", "sell", "talk", "exit", or the service's own id.</summary>
         public string Id;
+        /// <summary>A service row's label; the App reads the shared rows' labels by <see cref="Id"/>.</summary>
         public string Label;
+        /// <summary>Null on Talk and Exit when the App words it (nothing to say, the default Talk and Exit lines).</summary>
         public string Caption;
         /// <summary>False: shown dimmed, never runs (Talk with nothing to say, a service not open yet).</summary>
         public bool Enabled = true;
@@ -61,8 +64,6 @@ namespace Convergence.Meta
     {
         public const string Buy = "buy", Sell = "sell", Talk = "talk", Exit = "exit";
         public const int MaxRows = 5, MaxServices = 2;
-        public const string NothingToSay = "Nothing new to say.";
-        public const string ExitCaption = "Back to camp.";
 
         /// <summary>The keeper's Talk state and topic (<see cref="DialogueRunner.TalkTopic"/>).</summary>
         public static VendorTalk TalkState(ContentDb c, SaveData s, string npc, out DialogueDef topic)
@@ -84,8 +85,8 @@ namespace Convergence.Meta
             if (services.Count > MaxServices)
                 throw new ArgumentException($"{spec.Name}: {services.Count} service rows, at most {MaxServices}; fold the rest into tabs inside a row");
             var rows = new List<VendorRow>();
-            if (spec.BuyCaption != null) rows.Add(new VendorRow { Kind = VendorRowKind.Buy, Id = Buy, Label = "Buy", Caption = spec.BuyCaption });
-            if (spec.SellCaption != null) rows.Add(new VendorRow { Kind = VendorRowKind.Sell, Id = Sell, Label = "Sell", Caption = spec.SellCaption });
+            if (spec.BuyCaption != null) rows.Add(new VendorRow { Kind = VendorRowKind.Buy, Id = Buy, Caption = spec.BuyCaption });
+            if (spec.SellCaption != null) rows.Add(new VendorRow { Kind = VendorRowKind.Sell, Id = Sell, Caption = spec.SellCaption });
             foreach (var sv in services)
                 rows.Add(new VendorRow { Kind = VendorRowKind.Service, Id = sv.Id, Label = sv.Label, Caption = sv.Caption ?? "", Enabled = sv.Enabled });
             if (talk != VendorTalk.Hidden)
@@ -93,11 +94,11 @@ namespace Convergence.Meta
                 bool any = talk != VendorTalk.Nothing;
                 rows.Add(new VendorRow
                 {
-                    Kind = VendorRowKind.Talk, Id = Talk, Label = "Talk", Enabled = any, New = talk == VendorTalk.New,
-                    Caption = any ? spec.TalkCaption ?? $"Talk to the {spec.Name}." : NothingToSay,
+                    Kind = VendorRowKind.Talk, Id = Talk, Enabled = any, New = talk == VendorTalk.New,
+                    Caption = any ? spec.TalkCaption : null,
                 });
             }
-            rows.Add(new VendorRow { Kind = VendorRowKind.Exit, Id = Exit, Label = "Exit", Caption = spec.ExitCaption ?? ExitCaption });
+            rows.Add(new VendorRow { Kind = VendorRowKind.Exit, Id = Exit, Caption = spec.ExitCaption });
             if (rows.Count > MaxRows)
                 throw new ArgumentException($"{spec.Name}: {rows.Count} rows, at most {MaxRows} fit the thumb zone");
             return rows;

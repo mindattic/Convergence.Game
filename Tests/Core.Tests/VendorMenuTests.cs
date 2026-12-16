@@ -50,7 +50,7 @@ namespace Convergence.Tests
             Row(VendorTalk.Nothing, out var nothing);
             Assert.That(nothing.Enabled, Is.False);
             Assert.That(nothing.New, Is.False);
-            Assert.That(nothing.Caption, Is.EqualTo(VendorMenu.NothingToSay));
+            Assert.That(nothing.Caption, Is.Null, "the App words it: ui:vendor/nothing-to-say");
             Row(VendorTalk.Seen, out var seen);
             Assert.That(seen.Enabled && !seen.New, Is.True);
             Row(VendorTalk.New, out var fresh);
