@@ -127,9 +127,9 @@ namespace Convergence.Tests
             Assert.That(db.TryTerm("Glob")?.Id, Is.EqualTo("slime_glob"));
             Assert.That(db.TryTerm("oil slick")?.Id, Is.EqualTo("oil"));
             Assert.That(db.TryTerm("Firewalls")?.Id, Is.EqualTo("firewall"));
-            foreach (var line in new[] { KeywordText.HeavyLine, KeywordText.HeavyFloatingLine })
+            foreach (var line in new[] { KeywordText.HeavyLine(TestKit.Real), KeywordText.HeavyFloatingLine(TestKit.Real) })
                 foreach (var t in Glossary.Terms(line)) Assert.That(db.TryTerm(t), Is.Not.Null, t);
-            Assert.That(Glossary.Terms(KeywordText.HeavyLine), Does.Contain("Heavy"));
+            Assert.That(Glossary.Terms(KeywordText.HeavyLine(TestKit.Real)), Does.Contain("Heavy"));
         }
 
         /// <summary>Each new ability's card brackets the keywords it plays on, so a tap explains them.</summary>
@@ -163,7 +163,7 @@ namespace Convergence.Tests
         public void Keyword_statuses_say_what_they_do_in_plain_words()
         {
             var db = TestKit.Real;
-            string Of(string id) => KeywordText.Buff(db.TryBuff(id));
+            string Of(string id) => KeywordText.Buff(db, db.TryBuff(id));
             Assert.That(Of("rooted"), Does.Contain("can't move or be moved"));
             Assert.That(Of("floating"), Does.Contain("can be moved even if Heavy"));
             Assert.That(Of("shredded"), Does.Contain("more physical damage per stack"));
@@ -173,7 +173,7 @@ namespace Convergence.Tests
             Assert.That(Of("raging"), Does.Contain("counts as Heavy"));
             Assert.That(Of("guarded"), Does.Contain("falls on its guardian"));
             Assert.That(Of("anchored"), Does.Contain("Heavy"));
-            foreach (var b in db.Buffs.Values) Assert.That(KeywordText.Buff(b), Does.Not.Contain("["), b.Id); // plain labels print it as is
+            foreach (var b in db.Buffs.Values) Assert.That(KeywordText.Buff(db, b), Does.Not.Contain("["), b.Id); // plain labels print it as is
         }
 
         [Test]

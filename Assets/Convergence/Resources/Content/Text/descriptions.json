@@ -32665,6 +32665,468 @@
         "context": "the bounty board's list title"
       }
     },
+    "ui:buff/does/beneficial": {
+      "key": "ui:buff/does/beneficial",
+      "id": "description-ui-buff-does-beneficial",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f8f4a6a1ba6157bd90e74ee649f970d17ae1908f78ab3da9dba58feffb9e420e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "beneficial",
+        "context": "What a status does when it has no listed effect: a buff"
+      }
+    },
+    "ui:buff/does/blocks-spells": {
+      "key": "ui:buff/does/blocks-spells",
+      "id": "description-ui-buff-does-blocks-spells",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:017b3ac949b48f97eea0102212a2b3fd6dea6b126b5475a760edac7641900a61",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "can't cast spells",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
+    "ui:buff/does/braces": {
+      "key": "ui:buff/does/braces",
+      "id": "description-ui-buff-does-braces",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:155a5f13f6dda3ae23a65992ab0a03a55972e9280b4f980af1ea8311b374c137",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "allies beside it can't be moved by foes",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
+    "ui:buff/does/breaks-on-hit": {
+      "key": "ui:buff/does/breaks-on-hit",
+      "id": "description-ui-buff-does-breaks-on-hit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:86eaa61351ba71582fe4b8e30a2eda4530af503f8a31fdc1a2791823170282a7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "ends when hit",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
+    "ui:buff/does/breaks-on-move": {
+      "key": "ui:buff/does/breaks-on-move",
+      "id": "description-ui-buff-does-breaks-on-move",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:df77b28b0a173a45027b58a0ec07a9608f20c1954358f6a51b5f58a64b24bef8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "ends when moved",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
+    "ui:buff/does/deals-less": {
+      "key": "ui:buff/does/deals-less",
+      "id": "description-ui-buff-does-deals-less",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:03c2c9a2bdc3e3d0c8d1c0457919491751280346bf32619b9c5cd0489fcf1bc9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "deals {pct} less damage",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
+    "ui:buff/does/deals-more": {
+      "key": "ui:buff/does/deals-more",
+      "id": "description-ui-buff-does-deals-more",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f8c7d49d70a6b736cae6d2eb35233f942c97546fc606b9c6c1d4bc335c27241b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "deals {pct} more damage",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
+    "ui:buff/does/ends-on-action": {
+      "key": "ui:buff/does/ends-on-action",
+      "id": "description-ui-buff-does-ends-on-action",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3f8f1e12cbb8724da5b968ea58f0261003f8e418d6c1105ebd074cafc5f2fe2c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "until its next action",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
+    "ui:buff/does/evasion": {
+      "key": "ui:buff/does/evasion",
+      "id": "description-ui-buff-does-evasion",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:39c271cbeb0e52565edee00b0e478238214ccfe8c0260428c775eafd54c8b8ff",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Evasion {n}",
+        "context": "What a status does, one part of a comma list (lower case, no full stop); {n} is signed"
+      }
+    },
+    "ui:buff/does/faster": {
+      "key": "ui:buff/does/faster",
+      "id": "description-ui-buff-does-faster",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c6e00686c14e749d4aef5c2d892cbb8b71af0733fa8d9b79d3898d8288be1b03",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "acts faster",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
+    "ui:buff/does/floating": {
+      "key": "ui:buff/does/floating",
+      "id": "description-ui-buff-does-floating",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bb86833bfca2df726e2c19a6607fcd82523b01975df306b681d0c87aded12cf0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "hovers: can be moved even if Heavy, passes over floor traps and mines, can't be Rooted; tall flames still burn it",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
+    "ui:buff/does/frightens": {
+      "key": "ui:buff/does/frightens",
+      "id": "description-ui-buff-does-frightens",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:12ac7766e9582cae4488e2abe4f08e1d167331d264b7b38f448243f1e89365cd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "flees what scared it; won't stop beside it",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
+    "ui:buff/does/halts-timeline": {
+      "key": "ui:buff/does/halts-timeline",
+      "id": "description-ui-buff-does-halts-timeline",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0171d75e301f4536c42e10feed6ca34a507e2593572c612f7ed37e2b019d04d5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "timeline halted",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
+    "ui:buff/does/harmful": {
+      "key": "ui:buff/does/harmful",
+      "id": "description-ui-buff-does-harmful",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:27b2b8cf4a101894a5b66af7cf920919a8a5a212f8cc4de098a0fd30d3d27011",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "harmful",
+        "context": "What a status does when it has no listed effect: a debuff"
+      }
+    },
+    "ui:buff/does/heavy": {
+      "key": "ui:buff/does/heavy",
+      "id": "description-ui-buff-does-heavy",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:38164a0c3ac8fed193c34d2e9a23624bedd08e33395cac2742950c2ad86c7e1b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Heavy: no shove, pull or swap moves it",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
+    "ui:buff/does/hides": {
+      "key": "ui:buff/does/hides",
+      "id": "description-ui-buff-does-hides",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e53ad4e6b704dbd6c7d28c6607c296e6c64337bb5f9084bbb158f7177414715e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "face down: foes can't target, pincer or catch it, but it can still be moved",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
+    "ui:buff/does/immobile": {
+      "key": "ui:buff/does/immobile",
+      "id": "description-ui-buff-does-immobile",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:611b2190016fd5db2ea7fe8b4ae67f5dd0db02a6caf3d590904c89963a23cb56",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "can't move or act",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
+    "ui:buff/does/intercepts": {
+      "key": "ui:buff/does/intercepts",
+      "id": "description-ui-buff-does-intercepts",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:02ad94d29381a206bf02ad1484b5cf1316416ec1626251920017762b77752e00",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "the next blow on it falls on its guardian within {n} tiles",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
+    "ui:buff/does/links": {
+      "key": "ui:buff/does/links",
+      "id": "description-ui-buff-does-links",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bf4d7dc6aceb9bb0726485a7b6bf5ad1ff27c29388d0bef8929f9f6d08ddb175",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{pct} of any harm to it echoes to its linked partner, never back",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
+    "ui:buff/does/misses": {
+      "key": "ui:buff/does/misses",
+      "id": "description-ui-buff-does-misses",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ecaf48b4ca102ac658a51154f218c0051736922d79872703506548e56ab9c91a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "attacks miss more",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
+    "ui:buff/does/plate-chip": {
+      "key": "ui:buff/does/plate-chip",
+      "id": "description-ui-buff-does-plate-chip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f5e70119e89e91776499077da3f420a7c34341a34da94469546c728bb849f98f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "knocks {n} pips off the armor plate on the side it came from",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
+    "ui:buff/does/plate-chip-one": {
+      "key": "ui:buff/does/plate-chip-one",
+      "id": "description-ui-buff-does-plate-chip-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f4e165df0361495915231b769dd8bc3e4ef03419e2d304767d986629d729d05e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "knocks a pip off the armor plate on the side it came from",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
+    "ui:buff/does/rages": {
+      "key": "ui:buff/does/rages",
+      "id": "description-ui-buff-does-rages",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f8763ea68698b6d25efda6d24bd0b08f70f80daccb41815857de13d3101c2b95",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "counts as Heavy, can't be frightened, and Pushback can't set it back",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
+    "ui:buff/does/roots": {
+      "key": "ui:buff/does/roots",
+      "id": "description-ui-buff-does-roots",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:39218e7cfdfff284a788532042dc72945157eb9790788e2fb06e92ca64691265",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "can't move or be moved, but still acts",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
+    "ui:buff/does/slower": {
+      "key": "ui:buff/does/slower",
+      "id": "description-ui-buff-does-slower",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a64efc170fa74281fa3f9011a390c99d627629627179a61ec94a5331275a9e06",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "acts slower",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
+    "ui:buff/does/takes-less": {
+      "key": "ui:buff/does/takes-less",
+      "id": "description-ui-buff-does-takes-less",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9d50e7c9d72741f9e7bda86ec844e6e36311b0b38556ae62f0b7238e6e7f3b2b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "takes {pct} less damage",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
+    "ui:buff/does/takes-more": {
+      "key": "ui:buff/does/takes-more",
+      "id": "description-ui-buff-does-takes-more",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8bfc690f86cc9d496742abdf8eafbc51ee4bce0a20dafdc19d80e70baa8f1c52",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "takes {pct} more damage",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
+    "ui:buff/does/takes-more-physical": {
+      "key": "ui:buff/does/takes-more-physical",
+      "id": "description-ui-buff-does-takes-more-physical",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1a7b038aacedc04f3097216cd461a58cbbdf4ac35be5da6a2bb03d9954e76e56",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "takes {pct} more physical damage per stack",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
+    "ui:buff/does/taunts": {
+      "key": "ui:buff/does/taunts",
+      "id": "description-ui-buff-does-taunts",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e5741517b9f8ebe4b6684d8f0832447ea42e1879066798ce5dc2f917b61ee3a8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "foes may only attack taunting heroes",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
+    "ui:buff/does/tempo-down": {
+      "key": "ui:buff/does/tempo-down",
+      "id": "description-ui-buff-does-tempo-down",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b2262d7f566ea372eb465fbb70efab8e7d2457715a5a98de6affb3695d24051d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "on a hero: party Tempo {n} (foes act sooner)",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
+    "ui:buff/does/tempo-up": {
+      "key": "ui:buff/does/tempo-up",
+      "id": "description-ui-buff-does-tempo-up",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:18332352baaadc2d6e70d48cdb6bb8c92fa18727a6323e84d0e1632c0edca59e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "on a hero: party Tempo +{n}",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
+    "ui:buff/does/tick-damage": {
+      "key": "ui:buff/does/tick-damage",
+      "id": "description-ui-buff-does-tick-damage",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5090c85b35a2803a94a5cdb712d3d92a9ee85379c38e5d0b1996bcac4af7a7a9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} damage each tick",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
+    "ui:buff/does/tick-heal": {
+      "key": "ui:buff/does/tick-heal",
+      "id": "description-ui-buff-does-tick-heal",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:35fa2c875c19f25dc0c4a9af7ef87629f331af3c70ccfe967f4650bd95f782a4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "heals {n} each tick",
+        "context": "What a status does, one part of a comma list (lower case, no full stop)"
+      }
+    },
     "ui:callout/afterimage": {
       "key": "ui:callout/afterimage",
       "id": "description-ui-callout-afterimage",
@@ -41835,6 +42297,20 @@
         "context": "Ability card, what it does"
       }
     },
+    "ui:inspect/does/applies": {
+      "key": "ui:inspect/does/applies",
+      "id": "description-ui-inspect-does-applies",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:850b67003aaf654b69d0183f8c88cb13ae2282afb18262ba703abaddb2dac814",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Applies {status}: {does}",
+        "context": "Ability card: a status it inflicts, and what that status does"
+      }
+    },
     "ui:inspect/does/cleanse": {
       "key": "ui:inspect/does/cleanse",
       "id": "description-ui-inspect-does-cleanse",
@@ -41875,6 +42351,20 @@
       "payload": {
         "short": "Knocks back {n} tiles",
         "context": "Ability card, what it does"
+      }
+    },
+    "ui:inspect/does/may-apply": {
+      "key": "ui:inspect/does/may-apply",
+      "id": "description-ui-inspect-does-may-apply",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ab351752ac6af34eb1ceabbeeba41d276fa6d4e3740155a431cf2c3a87d4834a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{pct}% to apply {status}: {does}",
+        "context": "Ability card: a status it may inflict, and what that status does"
       }
     },
     "ui:inspect/does/pull": {
@@ -42449,6 +42939,146 @@
       "payload": {
         "short": "spell · costs {mana} · bar {pool}",
         "context": "battle inspect: a spell row's cost against the party bar"
+      }
+    },
+    "ui:inspect/status/buff": {
+      "key": "ui:inspect/status/buff",
+      "id": "description-ui-inspect-status-buff",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a8cce92482d4423f5aa4580546d4ec490af4ba3dcda73d817e7f1a0d168f6223",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Buff",
+        "context": "Status card subtitle"
+      }
+    },
+    "ui:inspect/status/debuff": {
+      "key": "ui:inspect/status/debuff",
+      "id": "description-ui-inspect-status-debuff",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e83f5e7bc77486b9737397db6a0e080c7ac0077586c82d3dfd9680594b1b17d1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Debuff",
+        "context": "Status card subtitle"
+      }
+    },
+    "ui:inspect/status/does-lasts-secs": {
+      "key": "ui:inspect/status/does-lasts-secs",
+      "id": "description-ui-inspect-status-does-lasts-secs",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ca7ed8acc725fdf35c02e8bc383f35904fb84537a790edf72cbb1390d9717870",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{does} · lasts {n} s",
+        "context": "Glossary card of a status: what it does and how long"
+      }
+    },
+    "ui:inspect/status/does-lasts-turns": {
+      "key": "ui:inspect/status/does-lasts-turns",
+      "id": "description-ui-inspect-status-does-lasts-turns",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a71562a9ec70ca27c1a38a175583000f4e783a4fabbbbb349916b622289a0e7f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{does} · lasts {n} turns",
+        "context": "Glossary card of a status: what it does and how long"
+      }
+    },
+    "ui:inspect/status/lasts-secs": {
+      "key": "ui:inspect/status/lasts-secs",
+      "id": "description-ui-inspect-status-lasts-secs",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:baf6fa37b8c85b455efce26e34674c14e17e6700dcb51b3d9deba2028781521b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Lasts {n} s",
+        "context": "Status card: how long it lasts"
+      }
+    },
+    "ui:inspect/status/lasts-turns": {
+      "key": "ui:inspect/status/lasts-turns",
+      "id": "description-ui-inspect-status-lasts-turns",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7eacb567e44deb60bd7c447f81eae8cc9f893293f892b0e532df9b7af979779c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Lasts {n} turns",
+        "context": "Status card: how long it lasts"
+      }
+    },
+    "ui:inspect/status/left-secs": {
+      "key": "ui:inspect/status/left-secs",
+      "id": "description-ui-inspect-status-left-secs",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9182206877682f7da46d6397d118a2664ec330d6e043d3f66156fbc97cab6239",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} s left",
+        "context": "Status card: time left"
+      }
+    },
+    "ui:inspect/status/left-turns": {
+      "key": "ui:inspect/status/left-turns",
+      "id": "description-ui-inspect-status-left-turns",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bcc733fbbf941ac5251af34b43ad902cef30125305e294e1a586aec3ddeb389d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} turns left",
+        "context": "Status card: time left"
+      }
+    },
+    "ui:inspect/status/row": {
+      "key": "ui:inspect/status/row",
+      "id": "description-ui-inspect-status-row",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bf743b4715a2ca6f8b2b630c04dc0e9673ec65d24ecc8109c7c5dff085946c55",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{status} — {does}",
+        "context": "Unit card status row: the status and what it does"
+      }
+    },
+    "ui:inspect/status/row-left": {
+      "key": "ui:inspect/status/row-left",
+      "id": "description-ui-inspect-status-row-left",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5b4fc5f6920cab0b5d6de2a743faf0fdba1b30a72be5acf68d9327047144b016",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{status} — {does} ({n} left)",
+        "context": "Unit card status row with the time left"
       }
     },
     "ui:inspect/tamed-for-good": {
@@ -43177,6 +43807,34 @@
       "payload": {
         "short": "Use on party",
         "context": "consumable button"
+      }
+    },
+    "ui:keyword/heavy-floating-line": {
+      "key": "ui:keyword/heavy-floating-line",
+      "id": "description-ui-keyword-heavy-floating-line",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9261ba550c320f4c3ad19684745e224cca24a70d7a17c23f883f25f8965f8317",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "[Heavy], but [Floating]: while it hovers it can be dragged, shoved, pulled or swapped like anyone else.",
+        "context": "The Heavy keyword line while the unit floats; bracketed words are glossary links"
+      }
+    },
+    "ui:keyword/heavy-line": {
+      "key": "ui:keyword/heavy-line",
+      "id": "description-ui-keyword-heavy-line",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:408859301b8ef829838d92a3f54b6336def998a21fa046c15879bdff87e5aed1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "[Heavy]: no drag, shove, pull or swap moves it. Counters: [Floating] lifts it so it can be moved; [Rooted] stops its own legs; a barricade walls it out; Earthsplitter's cracks break under it and it falls.",
+        "context": "The Heavy keyword line with its counters (unit card, Bestiary); bracketed words are glossary links"
       }
     },
     "ui:kit/casts": {

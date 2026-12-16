@@ -269,8 +269,8 @@ namespace Convergence.Core.Content
             if (db.GlossaryOrder.Count == 0) return;
             foreach (var k in Rules.KeywordText.Keywords)
                 if (db.TryTerm(k) == null) p.Add($"glossary: no entry for the keyword '{k}'");
-            Need(db, Rules.KeywordText.HeavyLine, "keyword line Heavy", p);
-            Need(db, Rules.KeywordText.HeavyFloatingLine, "keyword line Heavy (floating)", p);
+            Need(db, Rules.KeywordText.HeavyLine(db), "keyword line Heavy", p);
+            Need(db, Rules.KeywordText.HeavyFloatingLine(db), "keyword line Heavy (floating)", p);
         }
 
         private static void Need(ContentDb db, string text, string where, List<string> p)

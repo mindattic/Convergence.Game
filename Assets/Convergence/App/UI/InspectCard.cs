@@ -310,7 +310,8 @@ namespace Convergence.App
                 + (a.Kind == AbilityKind.Item ? "" : $"; hits harder with {Convergence.Core.Rules.Formulas.PowerStatId(a)}")); // GG-T2968: its Skill Hex wedge's stat
             if (a.BaseHeal > 0) does.Add(UiText.Get(a.Revives ? "inspect/does/revives" : "inspect/does/heals", ("n", a.BaseHeal)));
             if (!string.IsNullOrEmpty(a.ApplyBuff) && GameApp.I?.Content?.TryBuff(a.ApplyBuff) is BuffDef bd)
-                does.Add($"{(a.ApplyBuffChance < 1f ? $"{Mathf.RoundToInt(a.ApplyBuffChance * 100)}% to apply" : "Applies")} {TermOf(bd.Name)}: {KeywordText.Buff(bd)}");
+                does.Add(a.ApplyBuffChance < 1f ? UiText.Get("inspect/does/may-apply", ("pct", Mathf.RoundToInt(a.ApplyBuffChance * 100)), ("status", TermOf(bd.Name)), ("does", KeywordText.Buff(GameApp.I.Content, bd)))
+                    : UiText.Get("inspect/does/applies", ("status", TermOf(bd.Name)), ("does", KeywordText.Buff(GameApp.I.Content, bd))));
             if (a.Knockback > 0) does.Add(UiText.Get("inspect/does/knockback", ("n", a.Knockback)));
             if (a.Pull > 0) does.Add(UiText.Get("inspect/does/pull", ("n", a.Pull)));
             if (a.SwapsPlaces) does.Add(UiText.Get("inspect/does/swap"));
@@ -393,11 +394,12 @@ namespace Convergence.App
             pip.style.marginRight = Space.S16;
             var c = Ui.El("col grow", row);
             Line(c, d.Name, "t-h3 t-heavy");
-            Line(c, d.Kind == BuffKind.Buff ? "Buff" : "Debuff", "t-caption", d.Kind == BuffKind.Buff ? Palette.Good : Palette.Bad);
-            var what = Line(body, char.ToUpper(KeywordText.Buff(d)[0]) + KeywordText.Buff(d).Substring(1), "t-body");
+            Line(c, UiText.Get(d.Kind == BuffKind.Buff ? "inspect/status/buff" : "inspect/status/debuff"), "t-caption", d.Kind == BuffKind.Buff ? Palette.Good : Palette.Bad);
+            var what = Line(body, Capital(KeywordText.Buff(GameApp.I.Content, d)), "t-body");
             what.style.marginTop = Space.S16;
-            string unit = d.Unit == Convergence.Core.Content.DurationUnit.Turns ? "turns" : "s";
-            Line(body, remaining >= 0 ? $"{remaining} {unit} left" : $"Lasts {d.Duration} {unit}", "t-caption", Palette.TextDim);
+            bool turns = d.Unit == Convergence.Core.Content.DurationUnit.Turns;
+            Line(body, remaining >= 0 ? UiText.Get(turns ? "inspect/status/left-turns" : "inspect/status/left-secs", ("n", remaining))
+                : UiText.Get(turns ? "inspect/status/lasts-turns" : "inspect/status/lasts-secs", ("n", d.Duration)), "t-caption", Palette.TextDim);
             return true;
         }
 
@@ -461,7 +463,7 @@ namespace Convergence.App
             bool weighty = u.Def != null && (u.Def.Heavy || u.IsRaging) || u.HasHeavyBuff;
             if (weighty && !u.IsCorpse && !u.IsMultiTile)
             {
-                var hv = GlossaryText.Create(u.IsFloating ? HeavyFloatingLine : HeavyLine, "t-caption", body, false);
+                var hv = GlossaryText.Create(u.IsFloating ? KeywordText.HeavyFloatingLine(GameApp.I.Content) : KeywordText.HeavyLine(GameApp.I.Content), "t-caption", body, false);
                 hv.name = "inspect-heavy";
                 hv.style.marginTop = Space.S8;
             }
@@ -473,19 +475,18 @@ namespace Convergence.App
                 var pip = Ui.NoTip(Ui.StatusPip(b.Def.Id, string.IsNullOrEmpty(b.Def.Letter) ? b.Def.Name.Substring(0, 1) : b.Def.Letter, col, 40, r),
                     "the line beside it names the status as a glossary term and says what it does (GG-T2789)");
                 pip.style.marginRight = Space.S8;
-                var t = GlossaryText.Create($"{TermOf(b.Def.Name)} — {KeywordText.Buff(b.Def)}{(b.Def.EndsOnAction ? "" : $" ({b.Remaining} left)")}", "t-caption", r, false);
+                var t = GlossaryText.Create(b.Def.EndsOnAction ? UiText.Get("inspect/status/row", ("status", TermOf(b.Def.Name)), ("does", KeywordText.Buff(GameApp.I.Content, b.Def)))
+                    : UiText.Get("inspect/status/row-left", ("status", TermOf(b.Def.Name)), ("does", KeywordText.Buff(GameApp.I.Content, b.Def)), ("n", b.Remaining)), "t-caption", r, false);
                 t.style.flexShrink = 1;
             }
             return true;
         }
 
-        /// <summary>GG-T892: the Heavy keyword line (§1.1.3, §14.2) the unit card and the Bestiary show, with its counters.</summary>
-        public const string HeavyLine = Convergence.Core.Rules.KeywordText.HeavyLine; // GG-T907: [Heavy] is a glossary term
-        /// <summary>GG-T892: a Heavy unit while it is <see cref="Convergence.Core.Battle.Unit.IsFloating"/>.</summary>
-        public const string HeavyFloatingLine = Convergence.Core.Rules.KeywordText.HeavyFloatingLine;
-
         /// <summary>A tamed monster's bond meter (GG-T303): bond so far out of what it needs, the turns its tame has left,
         /// and what a full bond means. A domesticated monster just says it is the party's for good.</summary>
+        /// <summary>The sentence with its first letter upper case.</summary>
+        private static string Capital(string s) => string.IsNullOrEmpty(s) ? s : char.ToUpperInvariant(s[0]) + s.Substring(1);
+
         private static void TameSection(VisualElement body, Unit u)
         {
             var box = Ui.El("col", body);
@@ -553,8 +554,8 @@ namespace Convergence.App
             GlossaryText.Create(e.Text, "t-body", body, false);
             if (buff != null)
             {
-                string unit = buff.Unit == Convergence.Core.Content.DurationUnit.Turns ? "turns" : "s";
-                var n = Line(body, $"{char.ToUpper(KeywordText.Buff(buff)[0])}{KeywordText.Buff(buff).Substring(1)} · lasts {buff.Duration} {unit}", "t-caption", Palette.TextDim);
+                var n = Line(body, UiText.Get(buff.Unit == Convergence.Core.Content.DurationUnit.Turns ? "inspect/status/does-lasts-turns" : "inspect/status/does-lasts-secs",
+                    ("does", Capital(KeywordText.Buff(GameApp.I.Content, buff))), ("n", buff.Duration)), "t-caption", Palette.TextDim);
                 n.style.marginTop = Space.S8;
             }
             else if (e.LinkKind == GlossaryLinkKind.Ability && db?.TryAbility(e.LinkId) is AbilityDef la)

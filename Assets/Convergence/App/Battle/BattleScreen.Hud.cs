@@ -646,7 +646,7 @@ namespace Convergence.App
             {
                 var pip = StatusRow(col, b.Def.Id, string.IsNullOrEmpty(b.Def.Letter) ? b.Def.Name.Substring(0, 1) : b.Def.Letter,
                     Palette.Hex(b.Def.Color, b.Def.Kind == BuffKind.Buff ? Palette.Mana : Palette.Vfx.Debuff),
-                    b.Def.Name, UiText.Get(b.Def.Unit == Convergence.Core.Content.DurationUnit.Turns ? "hud/buff-turns" : "hud/buff-secs", ("text", KeywordText.Buff(b.Def)), ("n", b.Remaining)));
+                    b.Def.Name, UiText.Get(b.Def.Unit == Convergence.Core.Content.DurationUnit.Turns ? "hud/buff-turns" : "hud/buff-secs", ("text", KeywordText.Buff(App.Content, b.Def)), ("n", b.Remaining)));
                 AttachStatusInspect(pip, u.Id, b.Def, b.Remaining);
             }
         }
