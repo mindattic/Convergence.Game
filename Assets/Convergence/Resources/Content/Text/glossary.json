@@ -1332,22 +1332,6 @@
         "definition": "Fights with gadgets: turrets, traps and devices placed on the board."
       }
     },
-    "glossary:essence": {
-      "key": "glossary:essence",
-      "id": "glossary-essence",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:b150c4a265a25e63dfe1143e55acc39e31181cffe27e88e1c081f66a3a741b8c",
-      "about": [
-        "concept-essence"
-      ],
-      "speakers": [],
-      "payload": {
-        "term": "Life Price",
-        "definition": "Healing paid for in the healer's own HP instead of {AbilityCurrency}: they give the Aura that is their own life. It never costs the last HP."
-      }
-    },
     "glossary:evasion": {
       "key": "glossary:evasion",
       "id": "glossary-evasion",
@@ -1852,6 +1836,22 @@
         "aliases": [
           "Lv"
         ]
+      }
+    },
+    "glossary:life_price": {
+      "key": "glossary:life_price",
+      "id": "glossary-life-price",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b150c4a265a25e63dfe1143e55acc39e31181cffe27e88e1c081f66a3a741b8c",
+      "about": [
+        "concept-essence"
+      ],
+      "speakers": [],
+      "payload": {
+        "term": "Life Price",
+        "definition": "Healing paid for in the healer's own HP instead of {AbilityCurrency}: they give the Aura that is their own life. It never costs the last HP."
       }
     },
     "glossary:lifesteal": {
