@@ -649,7 +649,11 @@ namespace Convergence.Core.Content
             "result/respec-refunded", "result/respec-refunded-stowed-one", "result/respec-refunded-stowed",
             "result/added-to-the-list", "result/added-with-nodes-one", "result/added-with-nodes",
             "result/joins-the-party", "result/joins-reserve", "result/already-knew", "result/learned-recipe",
-            "result/no-such-choice"
+            "result/no-such-choice",
+            "result/camp-made-fully-rested", "result/the-party-rests-at-camp", "result/rested-news",
+            "result/pull-echo", "result/pull-fragments", "result/pull-refunded", "result/paid-gold",
+            "result/paid-items", "result/paid-sp-each", "result/paid-joins-you", "settings/replay-tutorials",
+            "settings/lessons-reset"
         };
 
         /// <summary>GG-T936: prefix of a Codex entry's body key, "codex:&lt;kind&gt;/&lt;id&gt;" (<see cref="CodexDef.TextKey"/>).</summary>

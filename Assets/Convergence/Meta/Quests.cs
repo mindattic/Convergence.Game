@@ -236,24 +236,25 @@ namespace Convergence.Meta
             if (q.Objective.Kind == QuestObjectiveKind.Bring) s.AddItem(q.Objective.Id, -Goal(q));
             if (q.Objective.Kind == QuestObjectiveKind.PayGold) s.Gold -= Goal(q);
             var paid = new List<string>();
-            if (q.RewardGold > 0) { s.Gold += q.RewardGold; s.LifetimeCoins += q.RewardGold; paid.Add($"{q.RewardGold}g"); }
+            if (q.RewardGold > 0) { s.Gold += q.RewardGold; s.LifetimeCoins += q.RewardGold; paid.Add(c.Ui("result/paid-gold", ("gold", q.RewardGold))); }
             if (q.RewardItem != null)
             {
                 int n = Math.Max(1, q.RewardItemCount);
                 s.AddItem(q.RewardItem, n);
-                paid.Add((c.TryItem(q.RewardItem)?.Name ?? q.RewardItem) + (n > 1 ? $" ×{n}" : ""));
+                string item = c.TryItem(q.RewardItem)?.Name ?? q.RewardItem;
+                paid.Add(n > 1 ? c.Ui("result/paid-items", ("name", item), ("n", n)) : item);
             }
             if (q.RewardSkillPoints > 0)
             {
                 foreach (var hid in s.Party) { var h = s.Hero(hid); if (h != null) h.SkillPoints += q.RewardSkillPoints; }
-                paid.Add($"{q.RewardSkillPoints} SP each");
+                paid.Add(c.Ui("result/paid-sp-each", ("sp", q.RewardSkillPoints)));
             }
             if (q.RewardTickets > 0) { SummonTickets.Earn(s, q.RewardTickets); paid.Add(TicketText.Of(q.RewardTickets)); } // GG-T1607
             if (q.RewardFlag != null) s.Flags.Add(q.RewardFlag);
             if (q.RewardHero != null && s.Hero(q.RewardHero) == null && c.TryClass(q.RewardHero) != null)
             {
                 Summon.Join(c, s, q.RewardHero);
-                paid.Add($"{c.Class(q.RewardHero).Name} joins you");
+                paid.Add(c.Ui("result/paid-joins-you", ("name", c.Class(q.RewardHero).Name)));
             }
             s.Quests.Active.Remove(q.Id);
             s.Quests.Done.Add(q.Id);

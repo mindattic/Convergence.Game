@@ -331,7 +331,7 @@ namespace Convergence.Tests
             Assert.That(Quests.Active(s, "tw_errand"), Is.True, "the quest giver's errand is taken up");
             Assert.That(walk.Log.Any(l => l.Contains("Quest: An errand")), Is.True, walk.ToString());
             Assert.That(s.Count("tw_salve"), Is.EqualTo(CampRoutine.SettlementStock), "the herbalist's consumable is stocked up");
-            Assert.That(walk.Log.Any(l => l.Contains("Bought for")), Is.True, walk.ToString());
+            Assert.That(walk.Log.Any(l => l.Contains(c.Ui("result/bought-for").Split('{')[0])), Is.True, walk.ToString());
             Assert.That(walk.Log.Any(l => l.StartsWith("[Road] camp at")), Is.False, "no camp on the way to a settlement");
             Assert.That(TravelRules.OnTheRoad(s), Is.True, "the party set out again");
             Assert.That(walk.Arrived, Is.True, walk.ToString());

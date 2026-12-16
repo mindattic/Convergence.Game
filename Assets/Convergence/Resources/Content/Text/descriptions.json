@@ -42451,6 +42451,20 @@
         "context": "Action result toast (Bargains), {tokens} filled in code"
       }
     },
+    "ui:result/camp-made-fully-rested": {
+      "key": "ui:result/camp-made-fully-rested",
+      "id": "description-ui-result-camp-made-fully-rested",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:228af3af629b7b69e08e9d33db6691e0a8b2c7ed4e18bcb2c5156a5a26fdadfa",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Camp made: the party is fully rested",
+        "context": "Action result toast (CampSupplies, Checkpoints)"
+      }
+    },
     "ui:result/camp-only-where-the-party-has-reached": {
       "key": "ui:result/camp-only-where-the-party-has-reached",
       "id": "description-ui-result-camp-only-where-the-party-has-reached",
@@ -43935,6 +43949,62 @@
         "context": "Action result toast (PassiveRewards), {tokens} filled in code"
       }
     },
+    "ui:result/paid-gold": {
+      "key": "ui:result/paid-gold",
+      "id": "description-ui-result-paid-gold",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fdee3be9d31148d1bd44920940ea967242f41aac30979418625c6b08db5986c8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{gold}g",
+        "context": "Action result toast (Quests), {tokens} filled in code"
+      }
+    },
+    "ui:result/paid-items": {
+      "key": "ui:result/paid-items",
+      "id": "description-ui-result-paid-items",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b48ebbf72acdfc4d651435d764c2460ad07e242567fc1b8cbf1f3c572dc01a31",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} ×{n}",
+        "context": "Action result toast (Quests), {tokens} filled in code"
+      }
+    },
+    "ui:result/paid-joins-you": {
+      "key": "ui:result/paid-joins-you",
+      "id": "description-ui-result-paid-joins-you",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:db0f45c307d2a429d741bc275102ed4804b714600b5b337deb6cc98b76a3e103",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} joins you",
+        "context": "Action result toast (Quests), {tokens} filled in code"
+      }
+    },
+    "ui:result/paid-sp-each": {
+      "key": "ui:result/paid-sp-each",
+      "id": "description-ui-result-paid-sp-each",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3fb5d1b3cb1804526ff654639a745e31d42476c8b0dc830d37379c2507dd0941",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{sp} SP each",
+        "context": "Action result toast (Quests), {tokens} filled in code"
+      }
+    },
     "ui:result/parts-ways": {
       "key": "ui:result/parts-ways",
       "id": "description-ui-result-parts-ways",
@@ -44058,6 +44128,48 @@
       "speakers": [],
       "payload": {
         "short": "A pull is x1 or x{n}",
+        "context": "Action result toast (Gacha), {tokens} filled in code"
+      }
+    },
+    "ui:result/pull-echo": {
+      "key": "ui:result/pull-echo",
+      "id": "description-ui-result-pull-echo",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f91f5959359118c988e6b3ae4375332abb31ca335f7193bf19f3f01d925ab83b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name}: {echo} (+{sp} SP)",
+        "context": "Action result toast (Gacha), {tokens} filled in code"
+      }
+    },
+    "ui:result/pull-fragments": {
+      "key": "ui:result/pull-fragments",
+      "id": "description-ui-result-pull-fragments",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:313c96000d0ca538057f9619ae567d6bad9031d9a671cddfa352ef037c25e1b7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name}: {n} {fragments}",
+        "context": "Action result toast (Gacha), {tokens} filled in code"
+      }
+    },
+    "ui:result/pull-refunded": {
+      "key": "ui:result/pull-refunded",
+      "id": "description-ui-result-pull-refunded",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:967eb28a188ca62e636ce7a6a8c93efb35944d8dfddaa0f91c13fd3d810f424b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{message}. Refunded {amount}.",
         "context": "Action result toast (Gacha), {tokens} filled in code"
       }
     },
@@ -44325,6 +44437,20 @@
       "payload": {
         "short": "Rest only at a camp or a settlement",
         "context": "Action result toast (Checkpoints)"
+      }
+    },
+    "ui:result/rested-news": {
+      "key": "ui:result/rested-news",
+      "id": "description-ui-result-rested-news",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:18bb082b96486cd099b3a67003e29de4c9f7a1172bd262eb8e528331d8fcce59",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{rested}. {news}",
+        "context": "Action result toast (Checkpoints), {tokens} filled in code"
       }
     },
     "ui:result/salvaged": {
@@ -44647,6 +44773,20 @@
       "payload": {
         "short": "The party is rested.",
         "context": "Action result toast (RestedPool)"
+      }
+    },
+    "ui:result/the-party-rests-at-camp": {
+      "key": "ui:result/the-party-rests-at-camp",
+      "id": "description-ui-result-the-party-rests-at-camp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7a649bb2cfc4f4d7b1a3e37978bff000e16b29eb986dc4ce6262d8de4e28e72f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The party rests at camp",
+        "context": "Action result toast (CampSupplies, Checkpoints)"
       }
     },
     "ui:result/the-summoning-fizzles": {
@@ -49213,6 +49353,20 @@
         "context": "Settings: How to play, the rules in short (GUARD help)"
       }
     },
+    "ui:settings/lessons-reset": {
+      "key": "ui:settings/lessons-reset",
+      "id": "description-ui-settings-lessons-reset",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dc7c1b0f52eb32f99f914c8dab1882aaf92fb71a529b495fb6d5fa35a0fbc6ce",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Every lesson will show again",
+        "context": "Settings button / toast"
+      }
+    },
     "ui:settings/px": {
       "key": "ui:settings/px",
       "id": "description-ui-settings-px",
@@ -49225,6 +49379,20 @@
       "payload": {
         "short": "{n} px",
         "context": "Settings value; {n} is pixels"
+      }
+    },
+    "ui:settings/replay-tutorials": {
+      "key": "ui:settings/replay-tutorials",
+      "id": "description-ui-settings-replay-tutorials",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:11489cdd51d0f3209ff6608d258fb6cb057e4c8652e05ffde007dd53013aa203",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Replay tutorials",
+        "context": "Settings button / toast"
       }
     },
     "ui:settings/save-failed": {

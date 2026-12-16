@@ -546,7 +546,7 @@ namespace Convergence.App
             // GG-T2687: the Inn's lead keeps what the rest said after it (the true wounds healed, what was restocked)
             if (settlement != null && r.Ok)
                 r = Result.Success(UiText.Get("hub/inn-rested")
-                    + (r.Message != null && r.Message.StartsWith(Checkpoints.RestedLine) ? r.Message.Substring(Checkpoints.RestedLine.Length) : ""));
+                    + (r.Message != null && r.Message.StartsWith(Checkpoints.RestedLine(App.Content)) ? r.Message.Substring(Checkpoints.RestedLine(App.Content).Length) : ""));
             int left = CampKits.Count(s);
             App.Toast(placing && r.Ok ? UiText.Get(left == 1 ? "hub/camp-made-one" : "hub/camp-made", ("n", left), ("message", r.Message)) : r.Message);
             App.Audio.Sfx(r.Ok ? "battle.heal" : "ui.error");

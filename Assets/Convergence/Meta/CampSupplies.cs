@@ -91,7 +91,7 @@ namespace Convergence.Meta
                 TravelRules.MakeCamp(s);
             }
             s.HealParty();
-            return Result.Success(placed ? "Camp made: the party is fully rested" : "The party rests at camp");
+            return Result.Success(c.Ui(placed ? "result/camp-made-fully-rested" : "result/the-party-rests-at-camp"));
         }
 
         /// <summary>A voluntary retreat's floor: each party hero below <see cref="RetreatFloor"/> of max HP is raised to it

@@ -233,8 +233,8 @@ namespace Convergence.Meta
                 if (s.Hero(id) != null)
                 {
                     lines.Add(Echo(s, id, out var fragments) == PullResult.Echo
-                        ? $"{name}: {EchoName} (+{EchoSp} SP)"
-                        : $"{name}: {fragments} {TicketText.Fragments}");
+                        ? c.Ui("result/pull-echo", ("name", name), ("echo", EchoName), ("sp", EchoSp))
+                        : c.Ui("result/pull-fragments", ("name", name), ("n", fragments), ("fragments", TicketText.Fragments)));
                     continue;
                 }
                 var arrived = Summon.Arrive(c, s, id);
@@ -243,13 +243,13 @@ namespace Convergence.Meta
                 {
                     int t = job.Tickets / Math.Max(1, job.TicketPulls);
                     SummonTickets.Earn(s, t);
-                    lines.Add($"{arrived.Message}. Refunded {TicketText.Of(t)}.");
+                    lines.Add(c.Ui("result/pull-refunded", ("message", arrived.Message), ("amount", TicketText.Of(t))));
                 }
                 else
                 {
                     int d = job.Diamonds / Math.Max(1, shardPulls);
                     DiamondExchange.Add(s, d);
-                    lines.Add($"{arrived.Message}. Refunded {ShardText.Of(d)}.");
+                    lines.Add(c.Ui("result/pull-refunded", ("message", arrived.Message), ("amount", ShardText.Of(d))));
                 }
             }
             return Result.Success(string.Join("\n", lines));

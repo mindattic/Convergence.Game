@@ -2237,6 +2237,18 @@ UI_LINES = (
     "result/already-knew",
     "result/learned-recipe",
     "result/no-such-choice",
+    "result/camp-made-fully-rested",
+    "result/the-party-rests-at-camp",
+    "result/rested-news",
+    "result/pull-echo",
+    "result/pull-fragments",
+    "result/pull-refunded",
+    "result/paid-gold",
+    "result/paid-items",
+    "result/paid-sp-each",
+    "result/paid-joins-you",
+    "settings/replay-tutorials",
+    "settings/lessons-reset",
 )
 
 # Choice tags the game's dialogue logic keys on (prose.config.json "tags"):

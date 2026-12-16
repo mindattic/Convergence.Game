@@ -23,7 +23,7 @@ namespace Convergence.Meta
     {
         /// <summary>The line every rest's message starts with; a settlement's adds the wounds healed and what was restocked
         /// after it (a settlement Inn night swaps this lead for its own, HubScreen).</summary>
-        public const string RestedLine = "The party is fully rested";
+        public static string RestedLine(ContentDb c) => c.Ui("result/the-party-is-fully-rested");
 
         /// <summary>A Camping entry for the merged view: <paramref name="after"/> is the followed entry's
         /// <see cref="Progression.EntryKey"/> ("" = the region's start).</summary>
@@ -95,7 +95,7 @@ namespace Convergence.Meta
             }
             var rest = Rest(c, s, region.Id, CampEntry(after));
             if (!rest.Ok) return rest;
-            return Result.Success(placed ? "Camp made: the party is fully rested" : "The party rests at camp");
+            return Result.Success(c.Ui(placed ? "result/camp-made-fully-rested" : "result/the-party-rests-at-camp"));
         }
 
         /// <summary>Rests at a Camping or Settlement entry of the region (free): every hero to max HP, the entry becomes the
@@ -138,7 +138,7 @@ namespace Convergence.Meta
             // GG-T2681 (§34.5.4): reaching a settlement restocks its regional materials into the caravan vendors.
             string arrived = at.Kind == EntryKind.Settlement ? Restock.ArrivedLine(Restock.Visit(c, s, at.Id)) : null;
             string news = string.Join(" ", new[] { healed, arrived == null ? null : arrived.TrimEnd('.') + "." }.Where(x => x != null));
-            return Result.Success(news.Length == 0 ? RestedLine : RestedLine + ". " + news);
+            return Result.Success(news.Length == 0 ? RestedLine(c) : c.Ui("result/rested-news", ("rested", RestedLine(c)), ("news", news)));
         }
 
         // GG-T2839: road checkpoints. A won set piece (no heal), a camp made on a dot, a Settlement reached and an entry camp
@@ -240,7 +240,7 @@ namespace Convergence.Meta
             TravelRules.MakeCamp(s);
             st.Checkpoint = dot.Id;
             Progression.Relock(c, s, region.Id, RoadAnchor(region, road, dot.Id));
-            return Result.Success(free ? "The party rests at camp" : "Camp made: the party is fully rested");
+            return Result.Success(c.Ui(free ? "result/the-party-rests-at-camp" : "result/camp-made-fully-rested"));
         }
 
         /// <summary>GG-T2771: the Settlement entry the party is camped at in <paramref name="region"/> (off the road, the region's

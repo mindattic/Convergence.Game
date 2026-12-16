@@ -297,7 +297,7 @@ namespace Convergence.App
             {
                 // GG-T539: one button brings back every lesson: the first battle's (on The Tithe Moors I), each battle system's
                 // the next time it comes up, and every Camp and vendor lesson. It also turns lessons back on after Skip tutorial.
-                var replay = RowIcon.IconButton("Replay tutorials", RowKind.NewGamePlus, () => { Coach.ResetAll(S); Done(Result.Success("Every lesson will show again")); }, "btn--small", Ui.Actions(help));
+                var replay = RowIcon.IconButton(UiText.Get("settings/replay-tutorials"), RowKind.NewGamePlus, () => { Coach.ResetAll(S); Done(Result.Success(UiText.Get("settings/lessons-reset"))); }, "btn--small", Ui.Actions(help));
                 replay.name = "replay-camp-tips";
                 // GG-T1648: practice a drill from Settings; not from the pause menu, which opens Settings mid-battle.
                 if (!App.Router.Stack.Any(x => x is BattleScreen))
