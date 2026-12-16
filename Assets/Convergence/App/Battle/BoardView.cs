@@ -23,10 +23,19 @@ namespace Convergence.App
         public readonly VisualElement Glow;
         /// <summary>GG-T1948: the base plate the token stands on, by side.</summary>
         public readonly Plinth Base;
-        /// <summary>The armor plate (§13.5): a riveted steel bar on the edge the unit faces.</summary>
-        public readonly VisualElement Plate;
-        /// <summary>GG-T3226: the plate's studs, one per pip, index 0 nearest the start of the edge.</summary>
-        public readonly List<VisualElement> PlateStuds = new List<VisualElement>();
+        /// <summary>The armor plate (§13.5): a steel wall on each armored edge, one stud per pip (GG-T3226).</summary>
+        public sealed class PlateWall
+        {
+            public Coord Side;
+            public readonly VisualElement Wall;
+            /// <summary>One per pip, index 0 nearest the start of the edge.</summary>
+            public readonly List<VisualElement> Studs = new List<VisualElement>();
+            public PlateWall(VisualElement wall) { Wall = wall; }
+        }
+        /// <summary>GG-T3226: one steel wall with its own row of studs per armored side (made on first use, see
+        /// <see cref="WallOn"/>), so a foe armored on several sides draws several walls.</summary>
+        public readonly List<PlateWall> PlateWalls = new List<PlateWall>();
+        private readonly VisualElement plates;
         private readonly bool plateUnyielding;
         /// <summary>Cracked-weapon badge (GG-T39, GG-T1949): shows once the weapon is on its last (x1.5, then shatter) point; the only gear telegraph on the token.</summary>
         public readonly VisualElement WeaponCrack;
@@ -116,16 +125,10 @@ namespace Convergence.App
             // GG-T3226: a solid steel wall on the plated edge, one stud per pip (lit steel standing, a dark socket once
             // knocked off); an unyielding plate is the darker, heavier wall.
             plateUnyielding = u.Def != null && u.Def.PlateUnyielding;
-            Plate = new VisualElement { name = "plate-" + u.Id, pickingMode = PickingMode.Ignore };
-            Plate.style.position = Position.Absolute;
-            Plate.style.backgroundColor = plateUnyielding ? Palette.Vfx.SteelShadow : Palette.Vfx.Rivet;
-            Plate.style.borderTopWidth = Plate.style.borderBottomWidth = Plate.style.borderLeftWidth = Plate.style.borderRightWidth = Size.Hairline;
-            Plate.style.borderTopColor = Plate.style.borderLeftColor = plateUnyielding ? Palette.Vfx.Rivet : Palette.Vfx.Steel;
-            Plate.style.borderBottomColor = Plate.style.borderRightColor = Palette.Ink;
-            Ui.Round(Plate, Radius.R4);
-            Plate.style.display = DisplayStyle.None;
-            Plate.style.justifyContent = Justify.SpaceEvenly; Plate.style.alignItems = Align.Center;
-            Root.Add(Plate);
+            plates = new VisualElement { name = "plates-" + u.Id, pickingMode = PickingMode.Ignore };
+            plates.style.position = Position.Absolute;
+            plates.style.left = plates.style.top = 0;
+            Root.Add(plates);
 
             // A cracked badge, not a glyph (GG-LAW-11): a red roundel with two crossed white shards.
             WeaponCrack = new VisualElement { name = "weapon-crack-" + u.Id, pickingMode = PickingMode.Ignore };
@@ -453,29 +456,53 @@ namespace Convergence.App
             Buffs.Add(pip);
         }
 
-        /// <summary>GG-T3226: draw the plate as a steel wall on the facing edge with <paramref name="max"/> studs, the first
-        /// <paramref name="pips"/> lit and the rest dark sockets; it vanishes when broken.</summary>
+        /// <summary>Today's single plate (§13.5): the wall on the facing edge, every other side's wall hidden.</summary>
         public void SetPlate(Coord facing, int pips, int max)
         {
-            Plate.style.display = pips > 0 && max > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            foreach (var w in PlateWalls) if (!w.Side.Equals(facing)) w.Wall.style.display = DisplayStyle.None;
+            SetWall(facing, pips, max);
+        }
+
+        /// <summary>GG-T3226: the wall on edge <paramref name="side"/>, made the first time a side is armored.</summary>
+        public PlateWall WallOn(Coord side)
+        {
+            foreach (var w in PlateWalls) if (w.Side.Equals(side)) return w;
+            foreach (var w in PlateWalls) if (w.Wall.style.display == DisplayStyle.None) { w.Side = side; return w; }
+            var wall = new VisualElement { name = "plate-" + Id, pickingMode = PickingMode.Ignore };
+            wall.style.position = Position.Absolute;
+            wall.style.backgroundColor = plateUnyielding ? Palette.Vfx.SteelShadow : Palette.Vfx.Rivet;
+            wall.style.borderTopWidth = wall.style.borderBottomWidth = wall.style.borderLeftWidth = wall.style.borderRightWidth = Size.Hairline;
+            wall.style.borderTopColor = wall.style.borderLeftColor = plateUnyielding ? Palette.Vfx.Rivet : Palette.Vfx.Steel;
+            wall.style.borderBottomColor = wall.style.borderRightColor = Palette.Ink;
+            Ui.Round(wall, Radius.R4);
+            wall.style.display = DisplayStyle.None;
+            wall.style.justifyContent = Justify.SpaceEvenly; wall.style.alignItems = Align.Center;
+            plates.Add(wall);
+            var made = new PlateWall(wall) { Side = side };
+            PlateWalls.Add(made);
+            return made;
+        }
+
+        /// <summary>GG-T3226: draw edge <paramref name="side"/>'s wall with <paramref name="max"/> studs, the first
+        /// <paramref name="pips"/> lit and the rest dark sockets; it vanishes when broken.</summary>
+        public void SetWall(Coord side, int pips, int max)
+        {
+            var pw = WallOn(side);
+            var wall = pw.Wall;
+            wall.style.display = pips > 0 && max > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             if (pips <= 0 || max <= 0) return;
             // On the tile's outer rim (half outside the frame), so it never covers the HP bar or the art.
             float thick = Size.Crack, inset = Size.Gauge, w = tileSize * W, h = tileSize * H, out_ = thick * 0.55f;
-            bool horizontal = facing.Y != 0;
-            Plate.style.flexDirection = horizontal ? FlexDirection.Row : FlexDirection.Column;
-            Plate.style.left = facing.X > 0 ? w - thick + out_ : facing.X < 0 ? -out_ : inset;
-            Plate.style.top = facing.Y > 0 ? h - thick + out_ : facing.Y < 0 ? -out_ : inset;
-            Plate.style.width = horizontal ? w - inset * 2 : thick;
-            Plate.style.height = horizontal ? thick : h - inset * 2;
-            Plate.style.opacity = 1f;
-            while (PlateStuds.Count < max)
-            {
-                var stud = NewStud();
-                PlateStuds.Add(stud);
-                Plate.Add(stud);
-            }
-            while (PlateStuds.Count > max) { PlateStuds[PlateStuds.Count - 1].RemoveFromHierarchy(); PlateStuds.RemoveAt(PlateStuds.Count - 1); }
-            for (int i = 0; i < PlateStuds.Count; i++) SetStud(PlateStuds[i], i < pips);
+            bool horizontal = side.Y != 0;
+            wall.style.flexDirection = horizontal ? FlexDirection.Row : FlexDirection.Column;
+            wall.style.left = side.X > 0 ? w - thick + out_ : side.X < 0 ? -out_ : inset;
+            wall.style.top = side.Y > 0 ? h - thick + out_ : side.Y < 0 ? -out_ : inset;
+            wall.style.width = horizontal ? w - inset * 2 : thick;
+            wall.style.height = horizontal ? thick : h - inset * 2;
+            var studs = pw.Studs;
+            while (studs.Count < max) { var stud = NewStud(); studs.Add(stud); wall.Add(stud); }
+            while (studs.Count > max) { studs[studs.Count - 1].RemoveFromHierarchy(); studs.RemoveAt(studs.Count - 1); }
+            for (int i = 0; i < studs.Count; i++) SetStud(studs[i], i < pips);
         }
 
         /// <summary>GG-T3226: one plate stud, lit (the flying chip of a knocked-off pip is one too).</summary>

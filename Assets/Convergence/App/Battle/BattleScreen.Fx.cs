@@ -368,12 +368,13 @@ namespace Convergence.App
             var at = PlateEdge(v, u.Facing);
             int before = Mathf.Clamp(e.Left + e.Amount, 1, Mathf.Max(e.Max, 1));
             v.SetPlate(u.Facing, before, e.Max);
+            var wall = v.WallOn(u.Facing);
             Text.Show(at + new Vector2(0, -30), CombatTextKind.Resist, e.Amount > 0 ? UiText.Get("callout/clang-n", ("n", e.Amount)) : UiText.Get("callout/clang"), 0f, Palette.Info); // GG-T2069: an unyielding plate
             if (e.Amount <= 0)
             {
                 App.Audio.Sfx("battle.clang", 0.9f, 0.8f);
                 if (!ReduceMotion) Sparks(at, 12, Palette.Vfx.Spark);
-                yield return Tween.Shake(v.Plate, 8f * Fx, Timing.Quick);
+                yield return Tween.Shake(wall.Wall, 8f * Fx, Timing.Quick);
                 yield break;
             }
             var hit = ResolveHit(State.UnitById(e.AttackerId), null);
@@ -381,7 +382,7 @@ namespace Convergence.App
             for (int i = 0; i < e.Amount; i++)
             {
                 int idx = before - 1 - i;
-                if (idx >= 0 && idx < v.PlateStuds.Count) PopStud(v.PlateStuds[idx], u.Facing);
+                if (idx >= 0 && idx < wall.Studs.Count) PopStud(wall.Studs[idx], u.Facing);
                 App.Audio.Sfx("battle.clang", 0.75f, 1.1f + 0.12f * i);
                 if (i < e.Amount - 1) yield return Tween.Wait(beat);
             }
@@ -428,7 +429,7 @@ namespace Convergence.App
             var u = State.UnitById(e.UnitId);
             if (u == null || !board.Units.TryGetValue(u.Id, out var v)) yield break;
             var at = PlateEdge(v, u.Facing);
-            // GG-T3226: the wall bursts into shrapnel thrown out from the plated side, under a heavy double crash.
+            // GG-T3226: the wall bursts into shrapnel thrown out from the side that broke, under a heavy double crash.
             App.Audio.Sfx("battle.shatter", 1f, 0.6f);
             App.Audio.Sfx("battle.clang", 0.8f, 0.55f);
             v.SetPlate(u.Facing, 0, 1);
