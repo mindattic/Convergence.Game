@@ -39,6 +39,8 @@ namespace Convergence.Core.Content
         public AttackTypeSheet AttackTypes = new AttackTypeSheet();
         /// <summary>hitfx.json (GG-T3129): how each weapon and attack type's hit is drawn.</summary>
         public HitFxSheet HitFx = new HitFxSheet();
+        /// <summary>weapons.json (GG-T3223): strikes per blow and granted moves, per weapon type.</summary>
+        public WeaponSheet Weapons = new WeaponSheet();
         /// <summary>vfx.json (GG-T269): the effect prefabs vfxstyle.json points at.</summary>
         public VfxCatalog VfxPrefabs = new VfxCatalog();
         /// <summary>sky.json (GG-T576): the living backdrop's Moon, Somnolith (per region), shards and parallax.</summary>

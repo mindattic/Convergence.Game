@@ -43,6 +43,14 @@ namespace Convergence.Core.Rules
         public static bool HasUnarmedMastery(ClassDef def) =>
             def != null && def.Team == Team.Hero && (UnarmedMasteryClasses.Contains(def.Id) || def.HasTag(UnarmedTag));
 
+        /// <summary>Strikes one blow lands (GG-T3223): the weapon in hand gives its type's weapons.json Strikes; a hero
+        /// bare-handed or whose weapon shattered, and every monster, strikes once.</summary>
+        public static int StrikesOf(ContentDb db, Unit u)
+        {
+            if (u == null || !u.IsHero || u.WeaponId == null) return 1;
+            return db?.Weapons?.StrikesOf(db.TryItem(u.WeaponId)?.WeaponType) ?? 1;
+        }
+
         /// <summary>
         /// Unarmed Mastery (GG-T86): a hero of an unarmed class with an empty weapon hand adds
         /// <c>2 + 0.5·AGI</c> to physical offense in place of a weapon (≈8 at level 1, growing with AGI, on par
