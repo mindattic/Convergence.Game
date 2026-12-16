@@ -203,10 +203,20 @@ namespace Convergence.App
             App.Audio.Sfx("battle.cast", 0.7f, 0.6f);
             var main = new System.Collections.Generic.List<VisualElement>();
             var support = new System.Collections.Generic.List<VisualElement>();
+            var mainFlash = new System.Collections.Generic.List<(VisualElement Disc, Vector2 At)>();
+            var supportFlash = new System.Collections.Generic.List<(VisualElement Disc, Vector2 At)>();
             foreach (int id in e.AttackerIds)
-                if (State.UnitById(id) is Unit a) main.Add(ShardFx(Beam(from, ViewCenter(a), light, 1f)));
+                if (State.UnitById(id) is Unit a)
+                {
+                    main.Add(ShardFx(Beam(from, ViewCenter(a), light, 1.5f)));
+                    mainFlash.Add((ShardFx(UnitFlash(light)), ViewCenter(a)));
+                }
             foreach (int id in e.SupporterIds)
-                if (State.UnitById(id) is Unit su) support.Add(ShardFx(Beam(from, ViewCenter(su), light, 0.6f)));
+                if (State.UnitById(id) is Unit su)
+                {
+                    support.Add(ShardFx(Beam(from, ViewCenter(su), light, 1.1f)));
+                    supportFlash.Add((ShardFx(UnitFlash(light)), ViewCenter(su)));
+                }
             var bloom = ShardFx(new VisualElement { pickingMode = PickingMode.Ignore });
             bloom.style.position = Position.Absolute;
             bloom.style.backgroundImage = new StyleBackground(Art.Glow);
@@ -221,6 +231,9 @@ namespace Convergence.App
                 foreach (var b in main) { b.style.opacity = Mathf.Min(1f, k * 3f); b.style.scale = new Scale(new Vector2(reach, 1f + (ReduceMotion ? 0f : 0.6f * Mathf.Sin(k * Mathf.PI)))); }
                 float ks = Mathf.Clamp01(k * 1.6f - 0.6f);
                 foreach (var b in support) { b.style.opacity = Mathf.Min(1f, ks * 3f); b.style.scale = new Scale(new Vector2(ReduceMotion ? 1f : Tween.EaseOut(ks), 1f)); }
+                // Each empowered unit flashes as its beam arrives.
+                foreach (var (disc, at) in mainFlash) PlaceFlash(disc, at, Mathf.Clamp01(k * 1.5f - 0.5f));
+                foreach (var (disc, at) in supportFlash) PlaceFlash(disc, at, Mathf.Clamp01(ks * 1.5f - 0.5f));
                 float size = BoardView.Tile * Mathf.Lerp(0.6f, 1.6f, k);
                 bloom.style.width = bloom.style.height = size;
                 bloom.style.left = from.x - size / 2; bloom.style.top = from.y - size / 2;
@@ -243,10 +256,14 @@ namespace Convergence.App
                 bloom.style.opacity = 0.8f * (1f - k);
                 foreach (var b in main) b.style.opacity = 1f - k;
                 foreach (var b in support) b.style.opacity = 1f - k;
+                foreach (var (disc, _) in mainFlash) disc.style.opacity = 0.9f * (1f - k);
+                foreach (var (disc, _) in supportFlash) disc.style.opacity = 0.9f * (1f - k);
             });
             bloom.RemoveFromHierarchy();
             foreach (var b in main) b.RemoveFromHierarchy();
             foreach (var b in support) b.RemoveFromHierarchy();
+            foreach (var (disc, _) in mainFlash) disc.RemoveFromHierarchy();
+            foreach (var (disc, _) in supportFlash) disc.RemoveFromHierarchy();
             if (v != null) { v.Busy = false; if (v.Landed) v.SetLanded(v.TurnsLeft); }
         }
 
@@ -304,6 +321,27 @@ namespace Convergence.App
             ring.RemoveFromHierarchy();
             flash.RemoveFromHierarchy();
             if (v != null) ShardViews.Remove(e.ShardId);
+        }
+
+        /// <summary>A soft disc of the shard's light on the board's FX layer, laid over an empowered unit by <see cref="PlaceFlash"/>.</summary>
+        private VisualElement UnitFlash(Color light)
+        {
+            var disc = new VisualElement { pickingMode = PickingMode.Ignore };
+            disc.style.position = Position.Absolute;
+            disc.style.backgroundImage = new StyleBackground(Art.Glow);
+            disc.style.unityBackgroundImageTintColor = light;
+            disc.style.opacity = 0f;
+            board.FxLayer.Add(disc);
+            return disc;
+        }
+
+        /// <summary>The flash on the unit at <paramref name="at"/>, <paramref name="k"/> 0..1 from nothing to a tile-and-a-half glow.</summary>
+        private void PlaceFlash(VisualElement disc, Vector2 at, float k)
+        {
+            float size = BoardView.Tile * Mathf.Lerp(0.8f, ReduceMotion ? 1.2f : 1.5f, Tween.EaseOut(k));
+            disc.style.width = disc.style.height = size;
+            disc.style.left = at.x - size / 2; disc.style.top = at.y - size / 2;
+            disc.style.opacity = 0.9f * k;
         }
 
         /// <summary>A line of light from <paramref name="a"/> to <paramref name="b"/> on <paramref name="layer"/> (the

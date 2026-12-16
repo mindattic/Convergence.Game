@@ -38,7 +38,7 @@ namespace Convergence.App
         private const float ChargeRing = 0.38f, ChargeTilt = 24f, ChargeY = 0.12f, ChargeHalo = 0.24f;
         private static readonly Vector3 ChargeSize = new Vector3(0.06f, 0.15f, 0.06f);
         private static readonly Color ChargeDeep = new Color(0.12f, 0.06f, 0.01f), ChargeInner = new Color(1.05f, 0.72f, 0.22f),
-            ChargeRim = new Color(1f, 0.86f, 0.5f), ChargeFilm = new Color(1f, 0.8f, 0.45f), HaloLight = new Color(0.85f, 0.55f, 0.16f);
+            ChargeRim = new Color(1f, 0.86f, 0.5f), ChargeFilm = new Color(1f, 0.8f, 0.45f), HaloLight = new Color(1f, 0.45f, 0.06f);
         private static Mesh haloQuad;
 
         private readonly Slot[] slots = new Slot[Slots];

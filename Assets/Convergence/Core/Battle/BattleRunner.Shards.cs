@@ -173,7 +173,9 @@ namespace Convergence.Core.Battle
             var mover = heroes.Find(h => TurnRules.MayAct(S, h)) ?? heroes[0];
             heroes.Remove(mover);
             var rig = new List<Coord> { RigFoe, RigEndA, RigSupporter, RigMover, RigCommon, RigMagic, RigEndB, new Coord(RigMover.X, RigEndB.Y + 1), new Coord(RigMagic.X - 1, RigMagic.Y) };
-            foreach (var c in rig) if (!S.WalkableFor(c, mover) || S.MovableAt(c) != null) return;
+            // A landed shard counts as a block, so the rig's own shard tiles are open when their shard is already there.
+            bool OwnShard(Coord c) => (c == RigCommon || c == RigMagic) && S.Shards.Exists(sh => sh.Landed && sh.At == c);
+            foreach (var c in rig) if ((!OwnShard(c) && !S.WalkableFor(c, mover)) || S.MovableAt(c) != null) return;
             var cast = new List<(Unit Who, Coord To)> { (foe, RigFoe), (heroes[0], RigEndA), (heroes[1], RigSupporter), (mover, RigMover) };
             foreach (var u in S.Units)
             {
