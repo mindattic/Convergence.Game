@@ -305,7 +305,7 @@ namespace Convergence.App
             }
             RowIcon.HaveLine(s.Gold >= r.Gold, Ui.Gold(r.Gold), need, "gold");
             if (r.Station == CraftStation.Forge)
-                Ui.Para($"{OddsText.Percent(Crafting.MasterworkChance(c, s))} chance of a Masterwork result", RowIcon.Line("cur-masterwork", need), "gold");
+                Ui.Para($"{RulesText.Pct1(Crafting.MasterworkChance(c, s))} chance of a Masterwork result", RowIcon.Line("cur-masterwork", need), "gold");
             if (Forging.IsGuided(s, r) && Forging.SuitedHero(c, s, result) is HeroSave suited)
                 Ui.Para(UiText.Get("vendor/blacksmith/first-forge", ("hero", c.TryClass(suited.ClassId)?.Name ?? suited.ClassId)), need, "gold");
             if (Forging.IsGuidedArmor(c, s, r) && Forging.SuitedWearer(c, s, result) is HeroSave wearer)

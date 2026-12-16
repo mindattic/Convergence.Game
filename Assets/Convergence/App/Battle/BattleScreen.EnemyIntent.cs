@@ -1,3 +1,4 @@
+using Convergence.Core.Rules;
 using System.Collections.Generic;
 using Convergence.Core.Battle;
 using UnityEngine;
@@ -108,7 +109,7 @@ namespace Convergence.App
             pill.style.translate = new Translate(Length.Percent(-50), Length.Percent(-50));
             IntentChip(Ui.Chip(IntentAmount(top.DamageMin, top.DamageMax), pill, tone: "bad", name: "intent-damage"));
             if (top.KillChance > 0f)
-                IntentChip(Ui.Chip(top.KillChance >= 1f ? UiText.Get("outcome/ko") : $"{Mathf.RoundToInt(top.KillChance * 100)}%", pill, RowKind.Bounty, tone: "gold", name: "intent-ko"));
+                IntentChip(Ui.Chip(top.KillChance >= 1f ? UiText.Get("outcome/ko") : RulesText.Pct(top.KillChance), pill, RowKind.Bounty, tone: "gold", name: "intent-ko"));
             intentLayer.Add(pill);
         }
 

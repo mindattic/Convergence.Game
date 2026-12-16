@@ -101,7 +101,7 @@ namespace Convergence.Meta
         public static string LuckyOddsLine(ContentDb c, SaveData s)
         {
             var (plain, lucky) = MasterworkOdds(c, s);
-            return $"Masterwork chance: {OddsText.Percent(plain)} without {ShardText.Plural}, {OddsText.Percent(lucky)} with them";
+            return $"Masterwork chance: {RulesText.Pct1(plain)} without {ShardText.Plural}, {RulesText.Pct1(lucky)} with them";
         }
 
         /// <summary>A lucky craft fits this recipe: a Forge recipe whose result can roll Masterwork.</summary>

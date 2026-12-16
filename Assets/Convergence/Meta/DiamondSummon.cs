@@ -1,3 +1,4 @@
+using Convergence.Core.Rules;
 using System;
 using System.Collections.Generic;
 using Convergence.Core.Content;
@@ -38,7 +39,7 @@ namespace Convergence.Meta
             int n = Odds(c, s).Count;
             if (n == 0) return "No one is left to answer.";
             if (n == 1) return "The one hero left: certain (100%)";
-            return $"Each of these {n} heroes: 1 in {n} ({OddsText.Percent(1.0 / n)})";
+            return $"Each of these {n} heroes: 1 in {n} ({RulesText.Pct1(1.0 / n)})";
         }
 
         public static Result CanDraw(ContentDb c, SaveData s)
@@ -92,13 +93,6 @@ namespace Convergence.Meta
         public DrawOdds(string classId, double chance) { ClassId = classId; Chance = chance; }
         public int OneIn => Chance > 0 ? (int)Math.Round(1.0 / Chance) : 0;
         /// <summary>"1 in 23 (4.3%)".</summary>
-        public string Label => $"1 in {OneIn} ({OddsText.Percent(Chance)})";
-    }
-
-    /// <summary>How odds read on screen (GG-T503): a percentage to one decimal, culture-free ("4.3%", "35%").</summary>
-    public static class OddsText
-    {
-        public static string Percent(double p) =>
-            Math.Round(p * 100.0, 1).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "%";
+        public string Label => $"1 in {OneIn} ({RulesText.Pct1(Chance)})";
     }
 }

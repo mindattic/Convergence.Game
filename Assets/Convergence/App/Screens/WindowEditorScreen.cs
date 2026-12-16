@@ -20,6 +20,8 @@ namespace Convergence.App
     public sealed class WindowEditorScreen : HubPage
     {
         public override string Id => "windows";
+        /// <summary>A slider's value as a whole percent (GG-T3329: six sliders wrote the same lambda).</summary>
+        private static readonly Func<int, string> PctLabel = v => v + "%";
         protected override string Title => UiText.Get("windows/title");
 
         private static string[] TabNames => new[] { UiText.Get("windows/tab/presets"), UiText.Get("windows/tab/colors"), UiText.Get("windows/tab/texture"), UiText.Get("windows/tab/frame"), UiText.Get("windows/tab/tone") };
@@ -357,8 +359,8 @@ namespace Convergence.App
                 else
                 {
                     g.Center ??= new[] { 0.5f, 0.5f };
-                    Slider(c, UiText.Get("windows/center-x"), "window-center-x", 0, 100, Mathf.RoundToInt(g.Center[0] * 100), v => $"{v}%", v => { g.Center[0] = v / 100f; Changed(); });
-                    Slider(c, UiText.Get("windows/center-y"), "window-center-y", 0, 100, Mathf.RoundToInt(g.Center[1] * 100), v => $"{v}%", v => { g.Center[1] = v / 100f; Changed(); });
+                    Slider(c, UiText.Get("windows/center-x"), "window-center-x", 0, 100, Mathf.RoundToInt(g.Center[0] * 100), PctLabel, v => { g.Center[0] = v / 100f; Changed(); });
+                    Slider(c, UiText.Get("windows/center-y"), "window-center-y", 0, 100, Mathf.RoundToInt(g.Center[1] * 100), PctLabel, v => { g.Center[1] = v / 100f; Changed(); });
                 }
                 Option(UiText.Get("windows/stops"), g.Stops.Count.ToString(), () => { CycleStops(); ChangedAndRebuild(); }, c, "window-stops");
                 var row = Ui.El("row window-theme-grid", c);
@@ -371,10 +373,10 @@ namespace Convergence.App
                 }
                 var s = g.Stops[sel];
                 int lo = sel == 0 ? 0 : Mathf.CeilToInt(g.Stops[sel - 1].At * 100), hi = sel == g.Stops.Count - 1 ? 100 : Mathf.FloorToInt(g.Stops[sel + 1].At * 100);
-                Slider(c, UiText.Get("windows/position"), "window-stop-at", lo, Math.Max(lo, hi), Mathf.RoundToInt(s.At * 100), v => $"{v}%", v => { s.At = v / 100f; Changed(); });
+                Slider(c, UiText.Get("windows/position"), "window-stop-at", lo, Math.Max(lo, hi), Mathf.RoundToInt(s.At * 100), PctLabel, v => { s.At = v / 100f; Changed(); });
                 ColorEditor(c, UiText.Get("windows/stop", ("n", sel + 1)), () => s.Color, v => s.Color = v);
             }
-            Slider(c, UiText.Get("windows/grain"), "window-grain", 0, 30, Mathf.RoundToInt(g.Grain * 100), v => $"{v}%", v => { g.Grain = v / 100f; Changed(); });
+            Slider(c, UiText.Get("windows/grain"), "window-grain", 0, 30, Mathf.RoundToInt(g.Grain * 100), PctLabel, v => { g.Grain = v / 100f; Changed(); });
         }
 
         private static string ModeLabel(string m) => UiText.Get(m == WindowThemeCatalog.Corners ? "windows/mode/corners" : m == WindowThemeCatalog.Radial ? "windows/mode/radial" : "windows/mode/linear");
@@ -460,14 +462,14 @@ namespace Convergence.App
                 }, "ui.select");
             }
             if (x == null) return;
-            Slider(c, UiText.Get("windows/opacity"), "window-tex-opacity", 0, 100, Mathf.RoundToInt(x.Opacity * 100), v => $"{v}%", v => { x.Opacity = v / 100f; Changed(); });
+            Slider(c, UiText.Get("windows/opacity"), "window-tex-opacity", 0, 100, Mathf.RoundToInt(x.Opacity * 100), PctLabel, v => { x.Opacity = v / 100f; Changed(); });
             Option(UiText.Get("windows/blend"), BlendLabel(x.Blend), () =>
             {
                 int i = Array.IndexOf(WindowThemeCatalog.Blends, x.Blend);
                 x.Blend = WindowThemeCatalog.Blends[(i + 1) % WindowThemeCatalog.Blends.Length];
                 ChangedAndRebuild();
             }, c, "window-tex-blend");
-            Slider(c, UiText.Get("windows/scale"), "window-tex-scale", 25, 400, Mathf.RoundToInt(x.Scale * 100), v => $"{v}%", v => { x.Scale = v / 100f; Changed(); });
+            Slider(c, UiText.Get("windows/scale"), "window-tex-scale", 25, 400, Mathf.RoundToInt(x.Scale * 100), PctLabel, v => { x.Scale = v / 100f; Changed(); });
         }
 
         /// <summary>The blend each texture reads best in when first picked: stars glow (screen), lines and weave shade

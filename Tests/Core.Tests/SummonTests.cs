@@ -1,3 +1,4 @@
+using Convergence.Core.Rules;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -98,7 +99,7 @@ namespace Convergence.Tests
             }
             Assert.That(odds.Sum(o => o.Chance), Is.EqualTo(1.0).Within(1e-9), "the chances cover every outcome");
             Assert.That(odds.Select(o => o.ClassId), Does.Contain(DiamondSummon.Pick(Real, s)), "the pick is one of the listed heroes");
-            Assert.That(DiamondSummon.OddsLine(Real, s), Is.EqualTo($"Each of these {pool.Count} heroes: 1 in {pool.Count} ({OddsText.Percent(1.0 / pool.Count)})"));
+            Assert.That(DiamondSummon.OddsLine(Real, s), Is.EqualTo($"Each of these {pool.Count} heroes: 1 in {pool.Count} ({RulesText.Pct1(1.0 / pool.Count)})"));
             Assert.That(DiamondSummon.Begin(Real, s, T0, out var job).Ok, Is.True);
             Assert.That(odds.Select(o => o.ClassId), Does.Contain(job.Arg), "the summoning brings a listed hero");
         }
@@ -122,9 +123,9 @@ namespace Convergence.Tests
         [Test]
         public void Odds_read_as_a_culture_free_percentage()
         {
-            Assert.That(OddsText.Percent(1.0 / 23), Is.EqualTo("4.3%"));
-            Assert.That(OddsText.Percent(0.35f), Is.EqualTo("35%"));
-            Assert.That(OddsText.Percent(1.0), Is.EqualTo("100%"));
+            Assert.That(RulesText.Pct1(1.0 / 23), Is.EqualTo("4.3%"));
+            Assert.That(RulesText.Pct1(0.35f), Is.EqualTo("35%"));
+            Assert.That(RulesText.Pct1(1.0), Is.EqualTo("100%"));
             Assert.That(new DrawOdds("x", 23).Label, Is.EqualTo("1 in 23 (4.3%)"));
         }
 

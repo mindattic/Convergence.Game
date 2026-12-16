@@ -1,3 +1,4 @@
+using Convergence.Core.Rules;
 using System;
 using System.Linq;
 using Convergence.Core;
@@ -59,7 +60,7 @@ namespace Convergence.Tests
             Assert.That(lucky, Is.EqualTo(Crafting.MasterworkChance(c, s, lucky: true)));
             Assert.That(lucky, Is.GreaterThan(plain));
             Assert.That(Crafting.LuckyOddsLine(c, s), Is.EqualTo(
-                $"Masterwork chance: {OddsText.Percent(plain)} without a Diamond, {OddsText.Percent(lucky)} with one"));
+                $"Masterwork chance: {RulesText.Pct1(plain)} without a Diamond, {RulesText.Pct1(lucky)} with one"));
         }
 
         [Test]

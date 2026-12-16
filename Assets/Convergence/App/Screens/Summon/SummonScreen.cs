@@ -179,7 +179,7 @@ namespace Convergence.App
             if (b.Kind == BannerKind.Featured && b.Featured.Count > 0)
             {
                 int others = odds.Count(o => !b.Featured.Contains(o.ClassId, StringComparer.OrdinalIgnoreCase));
-                string share = UiText.Get("summon/rates/share", ("name", TabName(b)), ("pct", OddsText.Percent(b.FeaturedShare)));
+                string share = UiText.Get("summon/rates/share", ("name", TabName(b)), ("pct", RulesText.Pct1(b.FeaturedShare)));
                 return others == 0 ? share : UiText.Get(others == 1 ? "summon/rates/others-one" : "summon/rates/others", ("share", share), ("n", others), ("odds", odds[odds.Count - 1].Label));
             }
             return UiText.Get(odds.Count == 1 ? "summon/rates/any-one" : "summon/rates/any", ("n", odds.Count), ("odds", odds[0].Label));

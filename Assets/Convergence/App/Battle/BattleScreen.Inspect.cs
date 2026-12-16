@@ -1,3 +1,4 @@
+using Convergence.Core.Rules;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -388,7 +389,7 @@ namespace Convergence.App
                 if (++shown > 3) break;
                 var parts = OutcomeParts(t);
                 foreach (var kv in t.StatusChance)
-                    parts.Add($"{App.Content.TryBuff(kv.Key)?.Name ?? kv.Key}{(kv.Value < 1f ? $" {Mathf.RoundToInt(kv.Value * 100)}%" : "")}");
+                    parts.Add($"{App.Content.TryBuff(kv.Key)?.Name ?? kv.Key}{(kv.Value < 1f ? " " + RulesText.Pct(kv.Value) : "")}");
                 // Each value stays whole on its line: a damage range or a status name never breaks (GG-T1903).
                 var l = Ui.Text($"{u.Name}: {string.Join(" · ", parts.Select(x => $"<nobr>{x}</nobr>"))}", "t-caption", parent);
                 l.name = "confirm-outcome";
