@@ -550,14 +550,22 @@ namespace Convergence.App
             if (g.Amount == 0) yield break;
             if (g.Amount > 0 && g.Reason != "regen" && !ReduceMotion)
             {
-                var from = MintFrom(g.Reason, g.SourceId);
                 var to = PoolPoint(g.After);
                 bool guard = g.Reason == "guard";
                 float seconds = guard ? Timing.Emphasis : Timing.Standard + Timing.Quick;
-                int motes = Mathf.Clamp(g.Amount / PartyManaBar.TickEvery, 1, 3);
-                for (int m = 0; m < motes; m++)
-                    App.StartCoroutine(MoteFlight(from, seconds, false, guard ? Palette.Gold : (Color?)null, 0.7f, to));
-                yield return Tween.Wait(seconds);
+                if ((g.Reason == "shard combo" || g.Reason == "shard trickle") && shardManaFrom.HasValue)
+                {
+                    // GG-T3125: a Shard Combo's mana streams out of the shard itself into the bar, thinner for the trickle.
+                    yield return ShardManaStream(to, g.Reason == "shard combo" ? 1.4f : 0.8f, seconds);
+                }
+                else
+                {
+                    var from = MintFrom(g.Reason, g.SourceId);
+                    int motes = Mathf.Clamp(g.Amount / PartyManaBar.TickEvery, 1, 3);
+                    for (int m = 0; m < motes; m++)
+                        App.StartCoroutine(MoteFlight(from, seconds, false, guard ? Palette.Gold : (Color?)null, 0.7f, to));
+                    yield return Tween.Wait(seconds);
+                }
             }
             shownPool = g.After;
             if (g.Amount > 0) App.Audio.Sfx("battle.orb", 0.35f, 1f + Random.Range(-0.05f, 0.1f));

@@ -10,12 +10,16 @@ namespace Convergence.App
     /// GG-T3112 (BIBLE §14.26): the falling Somnolith shards played on the board (<see cref="ShardLayer"/>): the telegraph,
     /// the fall from the sky (an accelerating streak, like Ricochet's crates, shortened under Reduce Motion) and its
     /// impact (shake, flash, debris, the explosion cue), the crush on whoever stood there, the Shard Combo's beams of
-    /// light to the empowered attackers and their supporters and its burst, and the dissolve when its time runs out.
+    /// light to the empowered attackers and their supporters, the stream of its mana into the party bar, the shatter on
+    /// its last charge (a magic shard flares and settles until then, GG-T3125), and the dissolve when its time runs out.
     /// </summary>
     public partial class BattleScreen
     {
         private ShardLayer shardLayer;
         private static readonly Color ShardLight = new Color(0.72f, 0.86f, 1f);
+        /// <summary>The last Shard Combo's shard (its heart, on the stage, and its light): its mana streams from there.</summary>
+        private Vector2? shardManaFrom;
+        private Color shardManaLight;
 
         /// <summary>The shard layer, over the units (made, or moved back, when the board is rebuilt).</summary>
         private ShardLayer ShardViews
@@ -35,9 +39,10 @@ namespace Convergence.App
         {
             var v = ShardViews.Ensure(e.ShardId, e.At, e.Seed);
             v.Place(e.At);
+            v.SetKind(e.Magic, e.Charges);
             v.SetTelegraph();
             App.Audio.Sfx("battle.channel", 0.6f, 0.6f);
-            Billboard("A Somnolith shard falls next turn", Art.Glow, ShardLight);
+            Billboard(e.Magic ? "A magic Somnolith shard falls next turn" : "A Somnolith shard falls next turn", Art.Glow, v.Light);
             yield return Tween.Run(Timing.Emphasis, k =>
             {
                 v.Shadow.style.scale = new Scale(Vector2.one * Mathf.Lerp(0.2f, 1f, Tween.EaseOut(k)));
@@ -49,6 +54,7 @@ namespace Convergence.App
         {
             var v = ShardViews.Ensure(e.ShardId, e.At, e.Seed);
             v.Place(e.At);
+            v.SetKind(e.Magic, e.Charges);
             v.SetFalling();
             // From well above the board (a short drop under Reduce Motion), accelerating: the shadow tightens under it.
             float from = ReduceMotion ? BoardView.Tile * 1.2f : BoardView.Tile * 9f;
@@ -73,9 +79,9 @@ namespace Convergence.App
             App.StartCoroutine(Tween.Shake(shake, 14f * Fx, Timing.Emphasis));
             Dust(at, ReduceMotion ? 6 : 14);
             Splinters(at, ReduceMotion ? 6 : 16);
-            Sparks(at, ReduceMotion ? 3 : 8, ShardLight);
+            Sparks(at, ReduceMotion ? 3 : 8, v.Light);
             var flash = Ui.El("fill", App.Overlay);
-            flash.style.backgroundColor = ShardLight;
+            flash.style.backgroundColor = v.Light;
             flash.pickingMode = PickingMode.Ignore;
             App.StartCoroutine(Tween.Run(Timing.Quick, k =>
             {
@@ -161,69 +167,147 @@ namespace Convergence.App
             yield return FloatText(e.VictimId, CombatTextKind.Callout, "Crushed!", 0.3f, 1f, Palette.Bad);
         }
 
-        /// <summary>The Shard Combo: beams of light from the shard to each empowered attacker and its supporters, the shard
-        /// flaring and shattering into a burst, the power cue and the callout.</summary>
+        /// <summary>The heart of the shard on <paramref name="at"/>, on the board, where its light leaves it.</summary>
+        private static Vector2 ShardHeart(Coord at) => BoardView.PosOf(at) + new Vector2(BoardView.Tile * 0.5f, ShardView.Heart);
+
+        /// <summary>The Shard Combo: the shard flares, beams of its light reach each empowered attacker and then its
+        /// supporters, a bloom and the callout; then it settles, a fragment fewer for a magic shard. It never breaks here:
+        /// its last charge's <see cref="ShardShatteredEvent"/> follows, after its mana streams to the party bar.</summary>
         private IEnumerator ShardComboAnim(ShardComboEvent e)
         {
             var v = ShardViews.Get(e.ShardId);
             if (v != null) v.Busy = true;
-            var from = BoardView.CenterOf(e.At) - new Vector2(0f, BoardView.Tile * 0.2f);
-            App.Audio.Sfx("battle.powerup", 1f, 0.75f);
+            var light = v?.Light ?? (e.Magic ? ShardView.MagicLight : ShardLight);
+            var from = ShardHeart(e.At);
+            shardManaFrom = new Vector2(BoardLeft, BoardTop) + from;
+            shardManaLight = light;
+            App.Audio.Sfx("battle.powerup", 1f, e.Magic ? 0.65f : 0.75f);
             App.Audio.Sfx("battle.cast", 0.7f, 0.6f);
-            var beams = new System.Collections.Generic.List<VisualElement>();
+            var main = new System.Collections.Generic.List<VisualElement>();
+            var support = new System.Collections.Generic.List<VisualElement>();
             foreach (int id in e.AttackerIds)
-                if (State.UnitById(id) is Unit a) beams.Add(Beam(from, ViewCenter(a)));
+                if (State.UnitById(id) is Unit a) main.Add(Beam(from, ViewCenter(a), light, 1f));
             foreach (int id in e.SupporterIds)
-                if (State.UnitById(id) is Unit su) beams.Add(Beam(from, ViewCenter(su)));
-            yield return Tween.Run(Timing.Emphasis, k =>
-            {
-                foreach (var b in beams) { b.style.opacity = Mathf.Min(1f, k * 3f); b.style.scale = new Scale(new Vector2(Tween.EaseOut(k), 1f + 0.6f * Mathf.Sin(k * Mathf.PI))); }
-                v?.Dissolve(k * 0.3f);
-            });
-            App.Audio.Sfx("battle.shatter", 1f, 0.8f);
-            App.StartCoroutine(Tween.Shake(shake, 8f * Fx, Timing.Standard));
-            Sparks(from, ReduceMotion ? 8 : 22, ShardLight);
-            Sparks(from, ReduceMotion ? 4 : 12, SomnolithRig.ManaBlue);
+                if (State.UnitById(id) is Unit su) support.Add(Beam(from, ViewCenter(su), light, 0.6f));
             var bloom = new VisualElement { pickingMode = PickingMode.Ignore };
             bloom.style.position = Position.Absolute;
             bloom.style.backgroundImage = new StyleBackground(Art.Glow);
-            bloom.style.unityBackgroundImageTintColor = ShardLight;
+            bloom.style.unityBackgroundImageTintColor = light;
+            bloom.style.opacity = 0f;
             board.FxLayer.Add(bloom);
-            Billboard($"Shard Combo! +{e.Percent}%", Art.Glow, ShardLight, true);
-            yield return Tween.Run(Timing.Dramatic, k =>
+            // The flare swells while the attackers' beams reach out; the supporters' thinner beams follow a beat behind.
+            yield return Tween.Run(Timing.Emphasis, k =>
             {
-                float size = BoardView.Tile * Mathf.Lerp(1f, 4f, Tween.EaseOut(k));
+                v?.Flare(k * 0.5f, ReduceMotion);
+                float reach = ReduceMotion ? 1f : Tween.EaseOut(k);
+                foreach (var b in main) { b.style.opacity = Mathf.Min(1f, k * 3f); b.style.scale = new Scale(new Vector2(reach, 1f + (ReduceMotion ? 0f : 0.6f * Mathf.Sin(k * Mathf.PI)))); }
+                float ks = Mathf.Clamp01(k * 1.6f - 0.6f);
+                foreach (var b in support) { b.style.opacity = Mathf.Min(1f, ks * 3f); b.style.scale = new Scale(new Vector2(ReduceMotion ? 1f : Tween.EaseOut(ks), 1f)); }
+                float size = BoardView.Tile * Mathf.Lerp(0.6f, 1.6f, k);
                 bloom.style.width = bloom.style.height = size;
                 bloom.style.left = from.x - size / 2; bloom.style.top = from.y - size / 2;
-                bloom.style.opacity = 1f - k;
-                foreach (var b in beams) b.style.opacity = 1f - k;
-                v?.Dissolve(0.3f + 0.7f * k);
+                bloom.style.opacity = 0.8f * k;
+            });
+            App.StartCoroutine(Tween.Shake(shake, 6f * Fx, Timing.Standard));
+            Sparks(from, ReduceMotion ? 6 : 18, light);
+            Sparks(from, ReduceMotion ? 3 : 10, SomnolithRig.ManaBlue);
+            foreach (int id in e.AttackerIds)
+                if (State.UnitById(id) is Unit a) Sparks(ViewCenter(a), ReduceMotion ? 3 : 8, light);
+            Billboard($"Shard Combo! +{e.Percent}%", Art.Glow, light, true);
+            if (v != null) v.SetKind(e.Magic, e.ChargesLeft);
+            // Then it settles: the beams and bloom fade as the light sinks back into the crystal.
+            yield return Tween.Run(Timing.Dramatic, k =>
+            {
+                v?.Flare(0.5f + k * 0.5f, ReduceMotion);
+                float size = BoardView.Tile * Mathf.Lerp(1.6f, ReduceMotion ? 2f : 3.4f, Tween.EaseOut(k));
+                bloom.style.width = bloom.style.height = size;
+                bloom.style.left = from.x - size / 2; bloom.style.top = from.y - size / 2;
+                bloom.style.opacity = 0.8f * (1f - k);
+                foreach (var b in main) b.style.opacity = 1f - k;
+                foreach (var b in support) b.style.opacity = 1f - k;
             });
             bloom.RemoveFromHierarchy();
-            foreach (var b in beams) b.RemoveFromHierarchy();
+            foreach (var b in main) b.RemoveFromHierarchy();
+            foreach (var b in support) b.RemoveFromHierarchy();
+            if (v != null) { v.Busy = false; if (v.Landed) v.SetLanded(v.TurnsLeft); }
+        }
+
+        /// <summary>A Shard Combo's mana leaving its shard: a stream of its light shoots from its heart straight into the
+        /// party mana bar where the fill will end, holds while the bar fills, and fades. <paramref name="width"/> is the
+        /// stream's thickness (the attackers' share full, the supporters' trickle thinner).</summary>
+        private IEnumerator ShardManaStream(Vector2 to, float width, float seconds)
+        {
+            var stream = Beam(shardManaFrom.Value, to, shardManaLight, width, App.Overlay);
+            yield return Tween.Run(seconds, k =>
+            {
+                stream.style.scale = new Scale(new Vector2(Tween.EaseOut(Mathf.Clamp01(k * 2.5f)), 1f));
+                stream.style.opacity = k < 0.6f ? Mathf.Min(1f, k * 5f) : (1f - k) / 0.4f;
+            });
+            stream.RemoveFromHierarchy();
+        }
+
+        /// <summary>A shard spent its last charge: it shatters, its light bursting out in a flash and a ring, splinters of
+        /// crystal flung wide, the crystal gone in a blink. Reduce Motion: a short fade and a few splinters.</summary>
+        private IEnumerator ShardShatterAnim(ShardShatteredEvent e)
+        {
+            var v = ShardViews.Get(e.ShardId);
+            if (v != null) v.Busy = true;
+            var light = v?.Light ?? (e.Magic ? ShardView.MagicLight : ShardLight);
+            var at = ShardHeart(e.At);
+            shardManaFrom = null;
+            App.Audio.Sfx("battle.shatter", 1f, e.Magic ? 0.7f : 0.85f);
+            App.Audio.Sfx("battle.glass", 0.8f, 0.9f);
+            App.StartCoroutine(Tween.Shake(shake, 10f * Fx, Timing.Standard));
+            Splinters(at, ReduceMotion ? 6 : e.Magic ? 30 : 22);
+            Sparks(at, ReduceMotion ? 6 : 20, light);
+            Sparks(at, ReduceMotion ? 3 : 10, Palette.White);
+            var ring = new VisualElement { pickingMode = PickingMode.Ignore };
+            ring.style.position = Position.Absolute;
+            ring.style.backgroundImage = new StyleBackground(Art.Glow);
+            ring.style.unityBackgroundImageTintColor = light;
+            board.FxLayer.Add(ring);
+            var flash = Ui.El("fill", App.Overlay);
+            flash.style.backgroundColor = light;
+            flash.pickingMode = PickingMode.Ignore;
+            yield return Tween.Run(ReduceMotion ? Timing.Standard : Timing.Emphasis, k =>
+            {
+                float size = BoardView.Tile * Mathf.Lerp(1f, ReduceMotion ? 2f : 4.5f, Tween.EaseOut(k));
+                ring.style.width = ring.style.height = size;
+                ring.style.left = at.x - size / 2; ring.style.top = at.y - size / 2;
+                ring.style.opacity = 1f - k;
+                flash.style.opacity = 0.35f * Mathf.Max(0.3f, Fx) * (1f - k);
+                if (v != null)
+                {
+                    v.Dissolve(Mathf.Clamp01(k * 2.5f));
+                    if (!ReduceMotion) v.Crystal.style.scale = new Scale(Vector2.one * (1f + 0.25f * Tween.EaseOut(k)));
+                }
+            });
+            ring.RemoveFromHierarchy();
+            flash.RemoveFromHierarchy();
             if (v != null) ShardViews.Remove(e.ShardId);
         }
 
-        /// <summary>A line of light from <paramref name="a"/> to <paramref name="b"/> on the FX layer.</summary>
-        private VisualElement Beam(Vector2 a, Vector2 b)
+        /// <summary>A line of light from <paramref name="a"/> to <paramref name="b"/> on <paramref name="layer"/> (the
+        /// board's FX layer when none is given).</summary>
+        private VisualElement Beam(Vector2 a, Vector2 b, Color light, float width, VisualElement layer = null)
         {
             var d = b - a;
             var line = new VisualElement { pickingMode = PickingMode.Ignore };
             line.style.position = Position.Absolute;
-            line.style.left = a.x; line.style.top = a.y - 7f;
-            line.style.width = d.magnitude; line.style.height = 14f;
+            line.style.left = a.x; line.style.top = a.y - 9f * width;
+            line.style.width = d.magnitude; line.style.height = 18f * width;
             line.style.backgroundImage = new StyleBackground(Art.Glow);
-            line.style.unityBackgroundImageTintColor = ShardLight;
+            line.style.unityBackgroundImageTintColor = light;
             line.style.backgroundSize = new BackgroundSize(Length.Percent(100), Length.Percent(100));
             line.style.transformOrigin = new TransformOrigin(0, Length.Percent(50));
             line.style.rotate = new Rotate(Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg);
             line.style.opacity = 0f;
             var core = new VisualElement { pickingMode = PickingMode.Ignore };
             core.style.position = Position.Absolute;
-            core.style.left = 0; core.style.right = 0; core.style.top = 5f; core.style.height = 4f;
+            core.style.left = 0; core.style.right = 0; core.style.top = 7f * width; core.style.height = 4f * width;
             core.style.backgroundColor = Palette.White;
             line.Add(core);
-            board.FxLayer.Add(line);
+            (layer ?? board.FxLayer).Add(line);
             return line;
         }
 

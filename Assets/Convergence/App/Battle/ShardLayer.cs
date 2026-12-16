@@ -27,10 +27,15 @@ namespace Convergence.App
 
         public ShardView Get(int id) => views.TryGetValue(id, out var v) ? v : null;
 
-        /// <summary>The view for shard <paramref name="id"/>, made (as a telegraph) when there is none.</summary>
+        /// <summary>The view for shard <paramref name="id"/>, made (as a telegraph) when there is none, or made again when
+        /// it has no rig slot (it found both taken) and one is free now.</summary>
         public ShardView Ensure(int id, Coord at, int seed)
         {
-            if (views.TryGetValue(id, out var v)) return v;
+            if (views.TryGetValue(id, out var v))
+            {
+                if (v.Slot >= 0 || System.Array.IndexOf(owner, -1) < 0) return v;
+                Remove(id);
+            }
             int slot = System.Array.IndexOf(owner, -1);
             if (slot >= 0) owner[slot] = id;
             v = new ShardView(id, at, seed, slot);
@@ -47,8 +52,10 @@ namespace Convergence.App
             v.RemoveFromHierarchy();
         }
 
-        /// <summary>Every shard of <paramref name="s"/> drawn as it stands; views a playback beat holds
-        /// (<see cref="ShardView.Busy"/>) are left to it. A shard with a unit on it lets the tap through to the unit.</summary>
+        /// <summary>Every shard of <paramref name="s"/> drawn as it stands, and every other view removed (its rig slot freed).
+        /// A sync never lands inside a playback beat (they play one at a time), so a view still <see cref="ShardView.Busy"/>
+        /// here is a beat that was cut off: it is released, never left holding its slot (GG-T3125). A shard with a unit on
+        /// it lets the tap through to the unit.</summary>
         public void Sync(BattleState s)
         {
             var live = new HashSet<int>();
@@ -56,19 +63,21 @@ namespace Convergence.App
             {
                 live.Add(sh.Id);
                 var v = Ensure(sh.Id, sh.At, sh.Seed);
-                if (v.Busy) continue;
+                v.Busy = false;
                 v.Place(sh.At);
+                v.SetKind(sh.Magic, sh.Charges);
                 if (sh.Landed) v.SetLanded(sh.TurnsLeft); else v.SetTelegraph();
                 v.pickingMode = s.UnitAt(sh.At) == null ? PickingMode.Position : PickingMode.Ignore;
             }
             foreach (var id in new List<int>(views.Keys))
-                if (!live.Contains(id) && !views[id].Busy) Remove(id);
+                if (!live.Contains(id)) Remove(id);
         }
     }
 
     /// <summary>
     /// GG-T3112: one shard on its tile: the telegraph (a shadow and a crack of light), then the crystal sculpture with an
     /// under-glow that pulses faster as its turns run out. Tapping it explains it (the shard, or "a shard falls here").
+    /// A magic shard (GG-T3125) burns deeper and brighter, one fragment orbiting it for each charge it has left.
     /// </summary>
     public sealed class ShardView : VisualElement
     {
@@ -86,6 +95,8 @@ namespace Convergence.App
         /// <summary>How far above the tile the fall may start; the ground clip reaches that high.</summary>
         private const float Sky = Tile * 12f;
         private const int Motes = 6;
+        /// <summary>A magic shard's light (its under-glow, telegraph and Shard Combo beams).</summary>
+        public static readonly Color MagicLight = new Color(0.8f, 0.55f, 1f);
 
         public readonly int Id, Seed, Slot;
         public readonly VisualElement Shadow, Crack, Crystal;
@@ -94,6 +105,8 @@ namespace Convergence.App
         public Coord At { get; private set; }
         public bool Landed { get; private set; }
         public int TurnsLeft { get; private set; }
+        public bool Magic { get; private set; }
+        public int Charges { get; private set; }
         /// <summary>A playback beat is animating this view; <see cref="ShardLayer.Sync"/> leaves it alone.</summary>
         public bool Busy;
         private readonly bool hasCrystal;
@@ -172,7 +185,7 @@ namespace Convergence.App
             Ui.TapTip(this, () =>
             {
                 var term = GameApp.I?.Content?.TryTerm(Landed ? "somnolith_shard" : "shard_telegraph");
-                return Landed ? Ui.WithLive(term, $"Party turns left: {TurnsLeft}.") : term;
+                return Landed ? Ui.WithLive(term, Magic ? $"Party turns left: {TurnsLeft}. Combos left: {Charges}." : $"Party turns left: {TurnsLeft}.") : term;
             });
             Place(at);
             SetTelegraph();
@@ -201,6 +214,23 @@ namespace Convergence.App
             style.left = p.x; style.top = p.y;
         }
 
+        /// <summary>GG-T3125: a common shard, or a magic one with <paramref name="charges"/> Shard Combos left: its light
+        /// turns violet, its crystal deeper, and a fragment orbits it for each charge.</summary>
+        public void SetKind(bool magic, int charges)
+        {
+            Magic = magic;
+            Charges = charges;
+            glow.style.unityBackgroundImageTintColor = magic ? MagicLight : SomnolithRig.ManaBlue;
+            crackCore.style.unityBackgroundImageTintColor = magic ? MagicLight : Palette.White;
+            if (hasCrystal) ShardRig.Kind(Slot, magic, charges);
+        }
+
+        /// <summary>The light a Shard Combo's beams and mana stream carry.</summary>
+        public Color Light => Magic ? MagicLight : new Color(0.72f, 0.86f, 1f);
+
+        /// <summary>A magic shard's inner light burns stronger.</summary>
+        private float Lit(float glowStrength) => Magic ? glowStrength * 1.15f : glowStrength;
+
         public void SetTelegraph()
         {
             Landed = false;
@@ -221,7 +251,8 @@ namespace Convergence.App
             Shadow.style.display = Crack.style.display = DisplayStyle.None;
             ShowCrater(true);
             Crystal.style.display = hasCrystal ? DisplayStyle.Flex : DisplayStyle.None;
-            if (hasCrystal) ShardRig.Look(Slot, Urgent ? 1.6f : 1.1f, BreathsPerSecond, 0f);
+            Crystal.style.scale = new Scale(Vector2.one);
+            if (hasCrystal) ShardRig.Look(Slot, Lit(Urgent ? 1.6f : 1.1f), BreathsPerSecond, 0f);
         }
 
         /// <summary>Shows the falling crystal (and the shadow under it) for the fall beat.</summary>
@@ -232,7 +263,7 @@ namespace Convergence.App
             ShowCrater(false);
             foreach (var m in motes) m.style.opacity = 0f;
             Crystal.style.display = hasCrystal ? DisplayStyle.Flex : DisplayStyle.None;
-            if (hasCrystal) ShardRig.Look(Slot, 2.2f, 1.5f, 0f);
+            if (hasCrystal) ShardRig.Look(Slot, Lit(2.2f), 1.5f, 0f);
         }
 
         private void ShowCrater(bool on)
@@ -251,10 +282,22 @@ namespace Convergence.App
             glow.style.opacity = Mathf.Lerp(1f, 0.6f, k);
         }
 
-        /// <summary>How far the sculpture has dissolved (0 whole, 1 gone), for the expiry and the strike.</summary>
+        /// <summary>A Shard Combo's flare (<paramref name="k"/> 0..1): the inner light swells to a blaze and settles back,
+        /// the crystal swelling a little (not under Reduce Motion) and the light round the rim surging with it.</summary>
+        public void Flare(float k, bool calm)
+        {
+            float f = Mathf.Sin(k * Mathf.PI);
+            if (hasCrystal) ShardRig.Look(Slot, Lit(Mathf.Lerp(Urgent ? 1.6f : 1.1f, 3f, f)), BreathsPerSecond, 0f);
+            Crystal.style.scale = new Scale(Vector2.one * (calm ? 1f : 1f + 0.07f * f));
+            glow.style.opacity = Mathf.Lerp(0.6f, 1f, f);
+            glow.style.scale = new Scale(Vector2.one * (calm ? 1f : 1f + 0.6f * f));
+            seams.style.opacity = Mathf.Lerp(0.7f, 1f, f);
+        }
+
+        /// <summary>How far the sculpture has dissolved (0 whole, 1 gone), for the expiry and the shatter.</summary>
         public void Dissolve(float k)
         {
-            if (hasCrystal) ShardRig.Look(Slot, 1.4f + k * 2f, 2f, k);
+            if (hasCrystal) ShardRig.Look(Slot, Lit(1.4f + k * 2f), 2f, k);
             else Crystal.style.opacity = 1f - k;
             glow.style.opacity = seams.style.opacity = 1f - k;
         }

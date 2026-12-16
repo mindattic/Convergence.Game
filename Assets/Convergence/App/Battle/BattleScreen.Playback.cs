@@ -254,6 +254,7 @@ namespace Convergence.App
                 case ShardLandedEvent sld: return ShardFallAnim(sld);
                 case ShardCrushedEvent scr: return ShardCrushAnim(scr);
                 case ShardComboEvent sst: return ShardComboAnim(sst);
+                case ShardShatteredEvent ssh: return ShardShatterAnim(ssh); // GG-T3125
                 case ShardExpiredEvent sex: return ShardExpireAnim(sex);
                 case TrapPlacedEvent tp: board.SyncTraps(State); App.Audio.Sfx("battle.trap"); return FloatText(tp.ById, CombatTextKind.Debuff, "Snare!", 0.3f);
                 case TrapTriggeredEvent tt: board.SyncTraps(State); App.Audio.Sfx("battle.trap"); return FloatText(tt.UnitId, CombatTextKind.Debuff, "Trap!", 0.25f);

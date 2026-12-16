@@ -22,6 +22,13 @@ namespace Convergence.App
         private const int TexSize = 512;
         private const float Bloom = 0.85f;
         private static readonly Vector3 KeyFrom = new Vector3(-0.5f, 0.8f, 0.6f);
+        /// <summary>A common shard's crystal (the shader's defaults) and a magic one's (GG-T3125): a deeper violet body, a
+        /// stronger violet inner light and a paler rim; its charge fragments burn a warm white-gold, set apart from it.</summary>
+        private static readonly Color CommonDeep = new Color(0.07f, 0.01f, 0.16f), CommonInner = new Color(0.55f, 0.75f, 1.3f);
+        private static readonly Color MagicDeep = new Color(0.09f, 0f, 0.2f), MagicInner = new Color(0.5f, 0.2f, 1.25f), MagicRim = new Color(0.8f, 0.55f, 1f);
+        /// <summary>A magic shard's charge fragments: their ring's radius and height in the slot, and their size.</summary>
+        private const float ChargeRing = 0.36f, ChargeY = 0.12f, ChargeSize = 0.17f;
+        private static readonly Color ChargeInner = new Color(1.5f, 1.2f, 0.7f);
 
         private readonly Slot[] slots = new Slot[Slots];
         private static readonly Dictionary<int, Mesh[]> meshes = new Dictionary<int, Mesh[]>();
@@ -33,10 +40,11 @@ namespace Convergence.App
         {
             public Transform Root, Core, Branches;
             public MeshFilter CoreMesh, BranchMesh;
-            public Material Mat;
             public readonly List<(Transform t, Vector3 axis, float speed, float radius, float phase, Vector3 spin)> Orbit =
                 new List<(Transform, Vector3, float, float, float, Vector3)>();
-            public int Seed = int.MinValue;
+            public readonly List<Transform> Charges = new List<Transform>();
+            public Material Mat, ChargeMat;
+            public int Seed = int.MinValue, ChargesShown;
             public Vector3 Axis;
             public float Wobble, Hz = 0.35f;
         }
@@ -81,6 +89,28 @@ namespace Convergence.App
             s.Mat.SetFloat("_Dissolve", dissolve);
         }
 
+        /// <summary>GG-T3125: sculpture <paramref name="slot"/> as a common or a magic shard; a magic one shows one
+        /// fragment orbiting its heart for each of its <paramref name="charges"/> left.</summary>
+        public static void Kind(int slot, bool magic, int charges)
+        {
+            if (instance == null || slot < 0 || slot >= Slots) return;
+            var s = instance.slots[slot];
+            if (!meshes.TryGetValue(s.Seed, out var m)) return;
+            s.Mat.SetColor("_DeepColor", magic ? MagicDeep : CommonDeep);
+            s.Mat.SetColor("_InnerColor", magic ? MagicInner : CommonInner);
+            s.Mat.SetColor("_RimColor", magic ? MagicRim : SomnolithRig.ManaBlue);
+            int n = magic ? Mathf.Max(0, charges) : 0;
+            while (s.Charges.Count < n) s.Charges.Add(instance.Part("Charge", s.Root, s.ChargeMat, out _));
+            for (int i = 0; i < s.Charges.Count; i++)
+            {
+                s.Charges[i].GetComponent<MeshFilter>().sharedMesh = m[2];
+                s.Charges[i].localScale = Vector3.one * ChargeSize;
+                s.Charges[i].gameObject.SetActive(i < n);
+            }
+            s.ChargesShown = n;
+            instance.Pose(s);
+        }
+
         private static ShardRig Ensure()
         {
             if (instance != null) return instance;
@@ -106,6 +136,12 @@ namespace Convergence.App
                 s.Mat = new Material(sh);
                 s.Mat.SetVector("_KeyDir", SomnolithRig.ViewToWorld(KeyFrom));
                 s.Mat.SetColor("_RimColor", SomnolithRig.ManaBlue);
+                s.ChargeMat = new Material(sh);
+                s.ChargeMat.SetVector("_KeyDir", SomnolithRig.ViewToWorld(KeyFrom));
+                s.ChargeMat.SetColor("_DeepColor", MagicDeep);
+                s.ChargeMat.SetColor("_InnerColor", ChargeInner);
+                s.ChargeMat.SetColor("_RimColor", Color.white);
+                s.ChargeMat.SetFloat("_Glow", 2.2f);
                 s.Core = Part("Core", s.Root, s.Mat, out s.CoreMesh);
                 s.Branches = Part("Branches", s.Core, s.Mat, out s.BranchMesh);
                 s.Root.gameObject.SetActive(false);
@@ -132,6 +168,8 @@ namespace Convergence.App
             s.BranchMesh.sharedMesh = m[1];
             foreach (var o in s.Orbit) Destroy(o.t.gameObject);
             s.Orbit.Clear();
+            foreach (var c in s.Charges) c.gameObject.SetActive(false);
+            s.ChargesShown = 0;
             var rng = new System.Random(seed);
             float R() => (float)rng.NextDouble();
             s.Axis = new Vector3(R() * 0.5f - 0.25f, 1f, R() * 0.5f - 0.25f).normalized;
@@ -160,6 +198,7 @@ namespace Convergence.App
         private void Pose(Slot s)
         {
             s.Mat.SetFloat("_Phase", t);
+            s.ChargeMat.SetFloat("_Phase", t);
             // A slow turn that stutters (it eases nearly to a stop and on again), the core one way and its branches the
             // other about a tilted axis, so the sculpture never quite turns as a solid would.
             float turn = t * 11f + Mathf.Sin(t * 0.43f + s.Wobble) * 28f;
@@ -175,6 +214,16 @@ namespace Convergence.App
                 var p = basis * new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * o.radius * breath;
                 o.t.localPosition = p + new Vector3(0f, 0.05f + 0.25f * Mathf.Sin(a * 0.5f + o.phase), 0f);
                 o.t.localRotation = Quaternion.Euler(o.spin * t);
+            }
+            // A magic shard's charges: evenly spaced on a tilted ring round its heart, turning steadily (held still
+            // under Reduce Motion), each spinning on itself.
+            float ring = Tween.Calm ? 0f : t * 0.7f;
+            var tilt = Quaternion.Euler(16f, 0f, -8f);
+            for (int i = 0; i < s.ChargesShown; i++)
+            {
+                float a = ring + i * Mathf.PI * 2f / s.ChargesShown;
+                s.Charges[i].localPosition = tilt * new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * ChargeRing * breath + new Vector3(0f, ChargeY, 0f);
+                s.Charges[i].localRotation = Quaternion.Euler(30f * i + 40f * t, 70f * t, 20f * i);
             }
         }
     }
