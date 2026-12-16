@@ -1827,7 +1827,7 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
   a tornado get equal amounts of mana but obviously the small heal would fill up faster"*; answers the same day: Mana
   Orbs are retired as a progression item, Guard keeps Protection and banks unused turn time as mana for every spell,
   the rest takes the planner's defaults.
-- **Was ([GG-LAW-6](BIBLE.md#GG-LAW-6), [§3.1](BIBLE.md#31-mana-the-orb-economy)):** one shared, capped orb bank
+- **Was ([GG-LAW-6](BIBLE.md#GG-LAW-6), [§3.1](BIBLE.md#31-mana-the-party-bar)):** one shared, capped orb bank
   (12, then the owned-orb row of 1–20); a forming charge bubble rolled into whole orbs; any orbs paid any spell; owned
   Mana Orbs were progression (GG-T677).
 - **Now ([§3.1.0](BIBLE.md#310-per-spell-mana-meters-gg-t1807-owner-2026-11-27)):** every Spell slot has its own meter,
