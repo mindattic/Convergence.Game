@@ -82,7 +82,7 @@ namespace Convergence.App
         {
             // Unsaved edits don't outlive the editor: the saved theme comes back.
             if (tonePendingSave) { tonePendingSave = false; App.SaveSettings(); }
-            if (dirty) { dirty = false; App.ApplySettings(); App.Toast("Unsaved window changes discarded"); }
+            if (dirty) { dirty = false; App.ApplySettings(); App.Toast(UiText.Get("windows/discarded")); }
         }
 
         private void Rebuild()
@@ -198,7 +198,7 @@ namespace Convergence.App
                     tile.style.opacity = 0.55f;
                     Ui.Text("Locked", "small dim", tile).name = "window-tile-locked";
                     var how = CosmeticLooks.HowToGet(CosmeticLooks.ThemeNamed(t.Name));
-                    Ui.Tappable(tile, () => App.Toast($"{theme.Name} is locked: {how}"), "ui.error");
+                    Ui.Tappable(tile, () => App.Toast(UiText.Get("windows/locked", ("theme", theme.Name), ("how", how))), "ui.error");
                     continue;
                 }
                 Ui.Tappable(tile, () => Pick(theme), "ui.select");
@@ -268,9 +268,9 @@ namespace Convergence.App
         {
             name = (name ?? "").Trim();
             if (name.Length == 0) name = NextName();
-            if (WindowThemes.IsPreset(name)) { App.Toast($"{name} is a preset; pick another name"); App.Audio.Sfx("ui.error"); return; }
-            if (St.CustomThemes.Any(t => string.Equals(t.Name, name, StringComparison.OrdinalIgnoreCase))) { App.Toast($"You already have a theme named {name}"); App.Audio.Sfx("ui.error"); return; }
-            if (St.CustomThemes.Count >= WindowThemeCatalog.MaxCustom) { App.Toast($"All {WindowThemeCatalog.MaxCustom} slots are full: delete one first"); App.Audio.Sfx("ui.error"); return; }
+            if (WindowThemes.IsPreset(name)) { App.Toast(UiText.Get("windows/preset-name", ("name", name))); App.Audio.Sfx("ui.error"); return; }
+            if (St.CustomThemes.Any(t => string.Equals(t.Name, name, StringComparison.OrdinalIgnoreCase))) { App.Toast(UiText.Get("windows/name-taken", ("name", name))); App.Audio.Sfx("ui.error"); return; }
+            if (St.CustomThemes.Count >= WindowThemeCatalog.MaxCustom) { App.Toast(UiText.Get("windows/slots-full", ("max", WindowThemeCatalog.MaxCustom))); App.Audio.Sfx("ui.error"); return; }
             var copy = draft.Clone();
             copy.Name = name;
             if (!Valid(copy)) return;
@@ -283,7 +283,7 @@ namespace Convergence.App
         {
             var p = WindowThemeCatalog.Validate(t);
             if (p.Count == 0) return true;
-            App.Toast("Can't save: " + p[0]);
+            App.Toast(UiText.Get("windows/cant-save", ("reason", p[0])));
             App.Audio.Sfx("ui.error");
             return false;
         }
@@ -319,7 +319,7 @@ namespace Convergence.App
             draft = t0.Clone(); baseName = t0.Name; dirty = false;
             St.MenuTheme = t0.Name;
             App.ApplySettings(); App.SaveSettings();
-            App.Toast($"Deleted {gone}");
+            App.Toast(UiText.Get("common/deleted", ("name", gone)));
             Rebuild();
         }
 

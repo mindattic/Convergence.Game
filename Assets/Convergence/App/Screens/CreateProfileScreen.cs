@@ -81,13 +81,13 @@ namespace Convergence.App
                 begun = true;
                 App.Settings.FirstRunDone = true;
                 App.SaveSettings();
-                App.Toast($"Playing as {commander}");
+                App.Toast(UiText.Get("profile/playing-as", ("name", commander)));
                 App.Router.ResetTo(new TitleScreen());
             }
             catch (Exception e) when (e is ArgumentException || e is InvalidOperationException || e is System.IO.IOException)
             {
                 App.Audio.Sfx("ui.error");
-                App.Toast("Couldn't create the profile. Try again.");
+                App.Toast(UiText.Get("profile/create-failed"));
                 Debug.LogError("[Profiles] create: " + e.Message);
             }
         }

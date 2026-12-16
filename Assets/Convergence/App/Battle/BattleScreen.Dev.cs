@@ -53,11 +53,11 @@ namespace Convergence.App
             }
             void Engine(DevCheat cheat)
             {
-                if (!CanCommand()) { App.Toast("Wait for the turn to play out"); return; }
+                if (!CanCommand()) { App.Toast(UiText.Get("battle/wait-turn")); return; }
                 Commit(new DevCheatCommand { Cheat = cheat });
             }
             Row("Kill all enemies", "", "pause-dev-kill", () => Engine(DevCheat.KillAllEnemies));
-            Row("Win battle", "", "pause-dev-win", () => { if (!DevWin()) App.Toast("This battle can't be won from here"); });
+            Row("Win battle", "", "pause-dev-win", () => { if (!DevWin()) App.Toast(UiText.Get("battle/cant-win")); });
             Row("Full heal party", "", "pause-dev-heal", () => Engine(DevCheat.HealParty));
             Row("Drop a Somnolith shard", "", "pause-dev-shard", () => Engine(DevCheat.DropShard)); // GG-T3111
             Row("Drop a magic shard", "", "pause-dev-magic-shard", () => Engine(DevCheat.DropMagicShard)); // GG-T3125

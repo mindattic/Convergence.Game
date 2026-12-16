@@ -171,7 +171,7 @@ namespace Convergence.App
         private void Hire(MercenaryDef m, int term, int price)
         {
             // The price shown may be stale (a haggle landed since): never charge a different amount than shown.
-            if (haggling || Mercenaries.Price(C, S, m.Class, term) != price) { App.Toast("The price has changed"); App.Audio.Sfx("ui.error"); RenderSheet(); return; }
+            if (haggling || Mercenaries.Price(C, S, m.Class, term) != price) { App.Toast(UiText.Get("merc/price-changed")); App.Audio.Sfx("ui.error"); RenderSheet(); return; }
             var r = Mercenaries.Hire(C, S, m.Class, term);
             if (r.Ok) CloseSheet(false);
             Done(r);

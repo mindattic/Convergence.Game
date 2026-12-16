@@ -78,7 +78,7 @@ namespace Convergence.App
                 // GG-T2416: a standard button across the row in both states; with nothing better in the bag a tap says so
                 // (it used to sit disabled and alone at the left, reading as broken).
                 var autoBtn = plan.Count == 0
-                    ? Ui.Button("Best gear on", () => App.Toast("Nothing in your bag beats what's on."), null, auto)
+                    ? Ui.Button("Best gear on", () => App.Toast(UiText.Get("equip/best-on")), null, auto)
                     : Ui.Button($"Auto-equip best ({plan.Count})", () => Done(AutoEquip.Apply(C, S, h), cue: "ui.equip"), null, auto, confirmTap: true);
                 autoBtn.name = "equip-auto-best";
                 autoBtn.style.flexGrow = 1f;
@@ -138,7 +138,7 @@ namespace Convergence.App
                 var row = ItemUi.Row(item, value, () =>
                 {
                     if (previewId == item.Id) { previewId = null; Done(Equipment.Equip(C, S, h, slot, item.Id), cue: "ui.equip"); }
-                    else { previewId = item.Id; Refresh(); App.Toast("Tap again to equip"); }
+                    else { previewId = item.Id; Refresh(); App.Toast(UiText.Get("equip/tap-again")); }
                 }, list, gate == null, Equipment.IsMasterwork(S, item.Id),
                 rowName: (gate == null ? "equip-ok-" : "equip-locked-") + item.Id);
                 if (gate != null) RowIcon.Prefix(row.Q<Label>("value"), "chrome-locked");

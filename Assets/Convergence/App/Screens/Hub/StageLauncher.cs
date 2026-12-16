@@ -78,7 +78,7 @@ namespace Convergence.App
             var ask = input ?? LibraryBattles.Input(app.Content, app.Save, kind, regionId);
             ask.Kind = kind;
             var stage = LibraryBattles.Prepare(app.Content, app.Save, regionId, ask, LibraryBattles.SeedFor(app.Save, regionId));
-            if (stage == null) { app.Toast("No battle waits here yet."); app.Audio.Sfx("ui.error"); return false; }
+            if (stage == null) { app.Toast(UiText.Get("stage/no-battle")); app.Audio.Sfx("ui.error"); return false; }
             RestedGate.Spend();
             app.Persist();
             GameScreen next = new BattleScreen(stage.Id);

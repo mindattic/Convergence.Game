@@ -106,6 +106,7 @@ namespace Convergence.Core.Content
             foreach (var npc in DialogueDef.Npcs) k["npc:" + npc] = "description";
             foreach (var b in DialogueDef.ShopBarks) k["bark:shop/" + b] = "bark"; // GG-T570
             foreach (var a in AdviceKinds) k[AdviceKey + a] = "bark"; // GG-T1461
+            foreach (var u in UiIds) k[UiKey + u] = "description"; // GG-T3159
             foreach (var key in DescribedKeys(db).Values) k[key] = "description"; // GG-T374
             k[CommanderKey] = "description"; // GG-T1591
             foreach (var r in db.RegionRuleOrder) k["rule:" + r.Id] = "description"; // GG-T359: payload name + short
@@ -166,6 +167,25 @@ namespace Convergence.Core.Content
         public static readonly string[] AdviceKinds = { "move", "pincer", "skill", "guard", "tip" };
         /// <summary>GG-T1461: the tokens an advice line may use, filled by the battle HUD: {hero} and {ability}.</summary>
         public static readonly string[] AdviceTokens = { "hero", "ability" };
+
+        /// <summary>GG-T3159: prefix of the interface's own words, "ui:&lt;id&gt;" (a description, payload "short").</summary>
+        public const string UiKey = "ui:";
+        /// <summary>GG-T3159: the interface lines (tools/prose_keys.py UI_LINES): toasts, hints and help the App shows. Any
+        /// {token} in them is filled where shown.</summary>
+        public static readonly string[] UiIds =
+        {
+            "common/deleted", "save/failed", "settings/save-failed", "settings/how-to-play",
+            "settings/how-to-play-text", "battle/wait-turn", "battle/cant-win", "battle/pickup",
+            "battle/pickup-dropped", "battle/pickup-grabbed", "mana/points", "mana/from-bar", "mana/fills",
+            "mana/gain", "dev/already-on", "dev/on", "feedback/empty", "blacksmith/costs", "shop/restocks",
+            "profile/playing-as", "profile/create-failed", "profile/delete-failed", "store/wrong-answer",
+            "saves/checking-cloud", "saves/unreadable", "saves/code-copied", "saves/imported", "equip/best-on",
+            "equip/tap-again", "travel/ahead", "travel/beat-boss", "travel/nothing-waits", "travel/road-closed",
+            "travel/road-quiet", "stage/no-battle", "merc/price-changed", "hunt/no-game", "season/tier",
+            "season/need-shards", "wardrobe/not-yours", "crawl/tap-skip", "windows/discarded", "windows/locked",
+            "windows/preset-name", "windows/name-taken", "windows/slots-full", "windows/cant-save",
+            "hub/meal-malnourished", "hub/meal-fed-one", "hub/meal-fed-many", "hub/meal-next"
+        };
 
         /// <summary>GG-T936: prefix of a Codex entry's body key, "codex:&lt;kind&gt;/&lt;id&gt;" (<see cref="CodexDef.TextKey"/>).</summary>
         public const string CodexKey = "codex:";
@@ -240,7 +260,8 @@ namespace Convergence.Core.Content
                     if (t.Type == JTokenType.String)
                         foreach (System.Text.RegularExpressions.Match m in TokenPattern.Matches((string)t))
                             if (m.Groups[1].Value != CommanderToken && !IsPronounToken(m.Groups[1].Value)
-                                && !(kv.Key.StartsWith(AdviceKey, StringComparison.Ordinal) && Array.IndexOf(AdviceTokens, m.Groups[1].Value) >= 0))
+                                && !(kv.Key.StartsWith(AdviceKey, StringComparison.Ordinal) && Array.IndexOf(AdviceTokens, m.Groups[1].Value) >= 0)
+                                && !kv.Key.StartsWith(UiKey, StringComparison.Ordinal))
                                 db.TextProblems.Add($"text {kv.Key}: unknown token {m.Value} (only {{{CommanderToken}}} and the pronoun tokens are filled in)");
 
             foreach (var kv in texts)
@@ -371,6 +392,7 @@ namespace Convergence.Core.Content
                 string key = "bark:shop/" + b; // GG-T570: the Aetherist's refinery lines
                 db.ShopBarks[b] = Lines(Get(key, "bark"), key);
             }
+            foreach (var u in UiIds) db.UiLines[u] = Need(Get(UiKey + u, "description"), "short", UiKey + u); // GG-T3159
             foreach (var a in AdviceKinds) db.AdviceBarks[a] = Lines(Get(AdviceKey + a, "bark"), AdviceKey + a); // GG-T1461
             foreach (var kv in DescribedKeys(db))
             {

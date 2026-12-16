@@ -288,20 +288,9 @@ namespace Convergence.App
             if (Dev.DevOptions.Unlocked) DeveloperSection(w, Section);
             var help = Ui.El("col", w);
             help.name = "settings-help";
-            Ui.Section("How to play", help);
+            Ui.Section(UiText.Get("settings/how-to-play"), help);
             Ui.Para(Coach.LoopLine, help).name = "settings-loop-line";
-            var t = Ui.Para(
-                "• Drag a hero tile by tile. Anyone in the way swaps into the tile you left.\n" +
-                "• Trap enemies in a straight line between two heroes to PINCER them. Allies next to the attackers join in.\n" +
-                "• Moving never hurts. Only pincers and spells deal damage.\n" +
-                "• Time moves only when you act. Icons flow left; whoever reaches the left edge acts, and speed decides who gets there first.\n" +
-                "• Pincer an enemy to push its icon back on the timeline.\n" +
-                "• Your party shares one thin mana bar, just above Abilities, Info and GUARD. Every action fills it: pincers, chain links, kills, breaking a cast and GUARD.\n" +
-                "• Spells cost mana from that bar, 100 for each point of cost. Skills cost no mana and recharge over a few turns. Items come in stacks, and each use spends one.\n" +
-                "• Tap a hero, then Abilities, a move and a target, then Cast. Spells charge on the timeline before they land.\n" +
-                "• Roles need each other: Tanks Taunt so enemies leave your casters alone, Healers mend (WIS), Mages hit hardest with spells (INT), Strikers swing Cleave and War Cry (STR).\n" +
-                "• Fallen enemies sometimes drop a pickup. Walk a hero over it before it fades.\n" +
-                "• GUARD defends and adds mana: it skips to the next enemy turn, shields everyone and pours the unused time into the mana bar.", help);
+            var t = Ui.Para(UiText.Get("settings/how-to-play-text"), help);
             if (S != null)
             {
                 // GG-T539: one button brings back every lesson: the first battle's (on The Tithe Moors I), each battle system's

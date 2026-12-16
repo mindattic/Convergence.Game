@@ -158,7 +158,7 @@ namespace Convergence.App
                 return;
             }
             Saved();
-            App.Toast($"Tier {tier}: {Describe(r)}", 2.2f);
+            App.Toast(UiText.Get("season/tier", ("tier", tier), ("reward", Describe(r))), 2.2f);
             App.Audio.Sfx("ui.buy");
             popName = "pass-tier-" + tier;
             Refresh();
@@ -186,7 +186,7 @@ namespace Convergence.App
             var w = DiamondExchange.Wallet;
             if (!SeasonPass.CanBuyPremiumWithShards(w, season))
             {
-                App.Toast($"You need {ShardText.Of(season.PremiumShards)} for the premium track.", 3f);
+                App.Toast(UiText.Get("season/need-shards", ("shards", ShardText.Of(season.PremiumShards))), 3f);
                 App.Audio.Sfx("ui.error");
                 return;
             }

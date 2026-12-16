@@ -73,7 +73,7 @@ namespace Convergence.App
             {
                 // The next stock tier, signposted at the head of the list: "More stock after The Lantern Road III · +14 items".
                 string when = VendorTiers.OpensHint(C, next.tier);
-                var more = Ui.MenuRow($"More stock {when}", $"+{next.count} items", () => { App.Toast($"The Merchant restocks {when}"); }, list, null, false);
+                var more = Ui.MenuRow($"More stock {when}", $"+{next.count} items", () => { App.Toast(UiText.Get("shop/restocks", ("when", when))); }, list, null, false);
                 more.KindIcon(RowKind.Locked); // GG-T750 (§26.7): stock not open yet
                 more.name = "shop-next";
             }

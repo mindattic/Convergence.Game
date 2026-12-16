@@ -442,7 +442,7 @@ namespace Convergence.App
             App.Content.Pickups.TryGetValue(e.PickupId, out var def);
             var v = board.PickupViews.TryGetValue(p.Id, out var ex) ? ex : board.AddPickup(p, def);
             App.Audio.Sfx("battle.powerup", 0.7f, 0.8f);
-            Billboard($"{def?.Name ?? "Pickup"} dropped! Walk a hero over it", Art.UiIcon(def?.Icon), Palette.Hex(def?.Color, Palette.White));
+            Billboard(UiText.Get("battle/pickup-dropped", ("pickup", def?.Name ?? UiText.Get("battle/pickup"))), Art.UiIcon(def?.Icon), Palette.Hex(def?.Color, Palette.White));
             yield return Tween.Run(Timing.Emphasis, k =>
             {
                 float hop = Mathf.Abs(Mathf.Sin(k * Mathf.PI * 1.5f)) * (1f - k) * 120f;
@@ -473,8 +473,8 @@ namespace Convergence.App
                 // GG-T448: this used to splice the pickup's full flavor sentence in too ("Name: Item — Restores 25% of
                 // max HP…"), which is exactly the kind of message the announcement box was never meant to fit — a
                 // hold/tap on the pickup icon itself still reads the description (GG-T450).
-                Billboard($"{hero.Name} grabs {def?.Name ?? "Pickup"}!", Art.UiIcon(def?.Icon), c);
-                yield return FloatText(hero.Id, CombatTextKind.Support, def?.Name ?? "Pickup", 0.2f, 0f, c);
+                Billboard(UiText.Get("battle/pickup-grabbed", ("hero", hero.Name), ("pickup", def?.Name ?? UiText.Get("battle/pickup"))), Art.UiIcon(def?.Icon), c);
+                yield return FloatText(hero.Id, CombatTextKind.Support, def?.Name ?? UiText.Get("battle/pickup"), 0.2f, 0f, c);
             }
         }
 

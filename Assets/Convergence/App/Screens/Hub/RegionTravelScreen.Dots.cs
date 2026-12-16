@@ -262,7 +262,7 @@ namespace Convergence.App
                 {
                     CloseDotSheet();
                     var battle = RoadBattles.SetPiece(C, S, rid, d.Id);
-                    if (battle == null) { App.Toast("Nothing waits here yet."); return; }
+                    if (battle == null) { App.Toast(UiText.Get("travel/nothing-waits")); return; }
                     Fight(battle);
                 }, "btn--primary", foot);
                 fight.name = "travel-dot-fight";
@@ -340,7 +340,7 @@ namespace Convergence.App
             var region = Region;
             if (region == null || walking) return;
             var path = WalkPath(RegionRoad.Build(C, S, region.Id), region, to);
-            if (path == null) { App.Toast("The road is closed that way"); App.Audio.Sfx("ui.error"); return; }
+            if (path == null) { App.Toast(UiText.Get("travel/road-closed")); App.Audio.Sfx("ui.error"); return; }
             bool animate = !App.Settings.ReduceMotion && !Tween.Instant && !TestMode.Active && scroll?.panel != null && stops != null;
             // With nothing to animate the routine never yields, so it runs through here and now.
             App.StartCoroutine(WalkRoutine(region, path, animate));
@@ -433,7 +433,7 @@ namespace Convergence.App
             }
             if (!string.IsNullOrEmpty(note)) App.Toast(note);
             else if (last != null && !last.Halt && RegionRoad.Build(C, S, rid).Dot(at) is RoadDot quiet && quiet.EncounterCapable)
-                App.Toast("The road is quiet here."); // GG-T2972: the space's encounter roll came up empty
+                App.Toast(UiText.Get("travel/road-quiet")); // GG-T2972: the space's encounter roll came up empty
             if (last?.Prologue != null) { App.Router.Replace(StoryBeats.PrologueStop(last.Prologue)); return; } // GG-T2886
             if (last?.Meeting != null) { App.Router.Replace(StoryBeats.Play(last.Meeting, () => new RegionTravelScreen(rid, at), rid)); return; }
             if (last != null && last.Story && RegionRoad.Build(C, S, rid).Dot(at) is RoadDot d)

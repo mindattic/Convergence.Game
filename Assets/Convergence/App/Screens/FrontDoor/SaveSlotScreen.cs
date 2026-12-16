@@ -64,7 +64,7 @@ namespace Convergence.App
 
         private void RestoreFromCloud()
         {
-            App.Toast("Checking the cloud");
+            App.Toast(UiText.Get("saves/checking-cloud"));
             App.Cloud.RestoreEmptySlots(App, restored =>
             {
                 App.Toast(restored == 0 ? "No cloud saves for the empty slots" : restored == 1 ? "Restored 1 save from the cloud" : $"Restored {restored} saves from the cloud");

@@ -297,7 +297,7 @@ namespace Convergence.App
             // GG-T2844: a revealed stage opens its sheet (RegionTravelScreen.Bars.cs); a hidden one only says something lies ahead.
             bool reached = index <= progress;
             bool boss = m.Kind == RoadNodeKind.Battle && index == count - 1;
-            var bar = new Button(revealed ? () => OpenBarSheet(m, reached) : (System.Action)(() => App.Toast("Something lies ahead"))) { text = "", name = "travel-major-" + m.Key };
+            var bar = new Button(revealed ? () => OpenBarSheet(m, reached) : (System.Action)(() => App.Toast(UiText.Get("travel/ahead")))) { text = "", name = "travel-major-" + m.Key };
             bar.AddToClassList("travel-bar");
             if (m.Kind == RoadNodeKind.Settlement) bar.AddToClassList("travel-bar--town");
             if (boss) bar.AddToClassList("travel-bar--boss");
@@ -386,7 +386,7 @@ namespace Convergence.App
             if (next == null) return;
             bool open = Progression.IsRegionOpen(C, S, next);
             string nid = next.Id;
-            var b = new Button(open ? () => App.Router.Replace(new RegionTravelScreen(nid)) : (System.Action)(() => App.Toast("Beat this region's boss first"))) { text = "", name = "travel-next-region" };
+            var b = new Button(open ? () => App.Router.Replace(new RegionTravelScreen(nid)) : (System.Action)(() => App.Toast(UiText.Get("travel/beat-boss")))) { text = "", name = "travel-next-region" };
             b.AddToClassList("travel-bar");
             if (!open) b.AddToClassList("travel-bar--hidden");
             b.style.minHeight = Kit.Row * 1.25f;

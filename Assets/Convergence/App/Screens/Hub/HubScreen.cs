@@ -597,9 +597,9 @@ namespace Convergence.App
             if (c == null || s == null || c.MealOrder.Count == 0) return;
             var fed = Meals.Fed(c, s);
             var chosen = Meals.Chosen(c, s);
-            string text = Meals.Malnourished(s) ? $"Malnourished · next meal: {chosen?.Name}"
-                : fed != null ? $"Fed: {fed.Name} ({s.FedBattles} battle{(s.FedBattles == 1 ? "" : "s")}) · next: {chosen?.Name}"
-                : $"Next meal: {chosen?.Name}";
+            string text = Meals.Malnourished(s) ? UiText.Get("hub/meal-malnourished", ("next", chosen?.Name))
+                : fed != null ? UiText.Get(s.FedBattles == 1 ? "hub/meal-fed-one" : "hub/meal-fed-many", ("meal", fed.Name), ("n", s.FedBattles), ("next", chosen?.Name))
+                : UiText.Get("hub/meal-next", ("next", chosen?.Name));
             var line = new Button(() => MealSheet(c, s)) { text = text, name = "camp-meal" };
             line.AddToClassList("btn");
             if (Meals.Malnourished(s)) line.AddToClassList("warn");

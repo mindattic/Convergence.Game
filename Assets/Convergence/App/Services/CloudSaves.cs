@@ -153,7 +153,7 @@ namespace Convergence.App
                     Confirm.Show(CloudSave.OfferQuestion(info, info.UpdatedUtc.ToLocalTime(), local), "Use cloud save",
                         () =>
                         {
-                            if (!app.Saves.Write(slot, cloud)) app.Toast("Couldn't save!");
+                            if (!app.Saves.Write(slot, cloud)) app.Toast(UiText.Get("save/failed"));
                             play(cloud);
                         },
                         () => play(local));

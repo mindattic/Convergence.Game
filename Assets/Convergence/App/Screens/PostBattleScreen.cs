@@ -251,7 +251,7 @@ namespace Convergence.App
                 var hunt = FooterButton($"Keep hunting +{bonus}% XP", RowKind.Enter, () =>
                 {
                     if (continued) return;
-                    if (!RegionTravelScreen.KeepHunting(c, huntable)) { App.Toast("No more game to be found here."); return; }
+                    if (!RegionTravelScreen.KeepHunting(c, huntable)) { App.Toast(UiText.Get("hunt/no-game")); return; }
                     continued = true;
                 }, false, footer);
                 hunt.name = "keep-hunting";

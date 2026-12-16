@@ -133,7 +133,7 @@ namespace Convergence.App
                 {
                     veil.RemoveFromHierarchy();
                     if (pick == answer) { onPass?.Invoke(); return; }
-                    GameApp.I.Toast("That's not right. Ask a grown-up to help.", 2.5f);
+                    GameApp.I.Toast(UiText.Get("store/wrong-answer"), 2.5f);
                     GameApp.I.Audio?.Sfx("ui.error");
                 }, null, row).name = "gate-answer-" + pick;
             }

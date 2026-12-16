@@ -27680,6 +27680,720 @@
         "name": "Whitefold Furrier",
         "short": "Anchorwatch furplate and helm, and a glaive with frost in its edge."
       }
+    },
+    "ui:battle/cant-win": {
+      "key": "ui:battle/cant-win",
+      "id": "description-ui-battle-cant-win",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:20fdf2f8010095a5f776a674435050eabe3748ad5f6d262c154b9738ad3b0ef3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "This battle can't be won from here",
+        "context": "toast: the dev Win battle action failed"
+      }
+    },
+    "ui:battle/pickup": {
+      "key": "ui:battle/pickup",
+      "id": "description-ui-battle-pickup",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9f515acaec33c7d320f5366b211a28b03d78b6a57de7b122f69ff48ce83627c9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pickup",
+        "context": "a pickup with no name"
+      }
+    },
+    "ui:battle/pickup-dropped": {
+      "key": "ui:battle/pickup-dropped",
+      "id": "description-ui-battle-pickup-dropped",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f7951f22ea7ed14867a950cca23facd32bc26e5eb10756f22e1f62142cb97d8c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{pickup} dropped! Walk a hero over it",
+        "context": "battle billboard: a fallen enemy dropped a pickup"
+      }
+    },
+    "ui:battle/pickup-grabbed": {
+      "key": "ui:battle/pickup-grabbed",
+      "id": "description-ui-battle-pickup-grabbed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d0f3d43f9ec71b5a501bf9f6a03c2affbe826c2ddadbe9b665e86b073e7ad4f3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{hero} grabs {pickup}!",
+        "context": "battle billboard: a hero walked over a pickup"
+      }
+    },
+    "ui:battle/wait-turn": {
+      "key": "ui:battle/wait-turn",
+      "id": "description-ui-battle-wait-turn",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:26d31c1f002277ddb114a1809183f651af6554afaa0ba7885ff6448d14696927",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Wait for the turn to play out",
+        "context": "toast: a dev pause-menu action while the turn plays"
+      }
+    },
+    "ui:blacksmith/costs": {
+      "key": "ui:blacksmith/costs",
+      "id": "description-ui-blacksmith-costs",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fbe997424d978a22ebcc4c2f49271a6df5ba54ffe80a903fdda17d953951a078",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{item} costs {gold}",
+        "context": "toast: not enough gold for the Blacksmith's next upgrade"
+      }
+    },
+    "ui:common/deleted": {
+      "key": "ui:common/deleted",
+      "id": "description-ui-common-deleted",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bce91915043eaa3f1e94ae73e598db2589ce4d3c3a4041fd9e802b4a5e45d859",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Deleted {name}",
+        "context": "toast: a profile or window theme was deleted"
+      }
+    },
+    "ui:crawl/tap-skip": {
+      "key": "ui:crawl/tap-skip",
+      "id": "description-ui-crawl-tap-skip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d16658fb429ad5e8982ab472e29ae7628de3c2ea30fd96ca86ee5dcb7b31dc09",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap again to skip",
+        "context": "toast: the first tap on a story crawl arms the skip"
+      }
+    },
+    "ui:dev/already-on": {
+      "key": "ui:dev/already-on",
+      "id": "description-ui-dev-already-on",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:49f7cfca1e14936b1544d0421605323436ba587cc773facfe9361374670dd80e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Developer options are already on",
+        "context": "toast: seven taps on the version when already unlocked"
+      }
+    },
+    "ui:dev/on": {
+      "key": "ui:dev/on",
+      "id": "description-ui-dev-on",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9c7239fc9988b6f7e2a1f2e000b34f85ac4d3d9bfe7cb345237dcd0e78041cf1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Developer options on",
+        "context": "toast: seven taps on the version unlocked them"
+      }
+    },
+    "ui:equip/best-on": {
+      "key": "ui:equip/best-on",
+      "id": "description-ui-equip-best-on",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:06648d55d2d2251b498802f40035e9010cae02af4aa08d6074c8fe8c8e4c31d2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nothing in your bag beats what's on.",
+        "context": "toast: Best gear on found nothing better"
+      }
+    },
+    "ui:equip/tap-again": {
+      "key": "ui:equip/tap-again",
+      "id": "description-ui-equip-tap-again",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5b1db95ff16c926e562b4eb3482e6a56d582e5e6ce72677311168b3eddbb9e93",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap again to equip",
+        "context": "toast: the first tap on an item previews it"
+      }
+    },
+    "ui:feedback/empty": {
+      "key": "ui:feedback/empty",
+      "id": "description-ui-feedback-empty",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f7ba91eb8d85a8a82241b30e169539ae2f58457579db403da73c0d207a514569",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Type a comment first.",
+        "context": "toast: sending an empty feedback note"
+      }
+    },
+    "ui:hub/meal-fed-many": {
+      "key": "ui:hub/meal-fed-many",
+      "id": "description-ui-hub-meal-fed-many",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cf721a94e2d3641ad1a0bc50bf50a3c0375025f6603644ddc4f0556e268ee8b8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Fed: {meal} ({n} battles) · next: {next}",
+        "context": "Hub banner: fed for several battles"
+      }
+    },
+    "ui:hub/meal-fed-one": {
+      "key": "ui:hub/meal-fed-one",
+      "id": "description-ui-hub-meal-fed-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1149768a2ef825eae9aca76755b21dbb879243e2ff07b95501a195971da11203",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Fed: {meal} ({n} battle) · next: {next}",
+        "context": "Hub banner: fed for one more battle"
+      }
+    },
+    "ui:hub/meal-malnourished": {
+      "key": "ui:hub/meal-malnourished",
+      "id": "description-ui-hub-meal-malnourished",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:56dfb0a993775898332a4bdb7757372ca209767f528f1388f8ab36fdb781aa02",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Malnourished · next meal: {next}",
+        "context": "Hub banner: the party is malnourished"
+      }
+    },
+    "ui:hub/meal-next": {
+      "key": "ui:hub/meal-next",
+      "id": "description-ui-hub-meal-next",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dfc9b5fe7a2793c800da883e1510f565e78e5c90f605f0342fa05b22f6edd590",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Next meal: {next}",
+        "context": "Hub banner: the next meal"
+      }
+    },
+    "ui:hunt/no-game": {
+      "key": "ui:hunt/no-game",
+      "id": "description-ui-hunt-no-game",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b57eb7c6a5f8869f004e1ea853eafebbbf5e57b96e22bd7b2d029d4b7715f1ea",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No more game to be found here.",
+        "context": "toast: Keep hunting found nothing huntable"
+      }
+    },
+    "ui:mana/fills": {
+      "key": "ui:mana/fills",
+      "id": "description-ui-mana-fills",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e0d82d4f587802106e3a2598e44741ff415a3352a5a3bc07a40f824616848990",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Fills the party mana by {n}",
+        "context": "an ability that grants mana, on its card"
+      }
+    },
+    "ui:mana/from-bar": {
+      "key": "ui:mana/from-bar",
+      "id": "description-ui-mana-from-bar",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:886f5cc37b3fcbbc970449f7f6b9fb0713a43105c41ef57b3a7fd16fbcf259f7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{mana} from the party bar",
+        "context": "a spell's cost on its card"
+      }
+    },
+    "ui:mana/gain": {
+      "key": "ui:mana/gain",
+      "id": "description-ui-mana-gain",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:55ad56db41029acf098f29370260a7b6240403bd9a80ef597f116626f90409af",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "+{mana}",
+        "context": "a pickup's mana on its cue"
+      }
+    },
+    "ui:mana/points": {
+      "key": "ui:mana/points",
+      "id": "description-ui-mana-points",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d6c28b340840c6bfcf426d609d48d6e890cb5df5e76ec096d126ffc6cb65d73a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} mana",
+        "context": "an amount of mana"
+      }
+    },
+    "ui:merc/price-changed": {
+      "key": "ui:merc/price-changed",
+      "id": "description-ui-merc-price-changed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b21e5cc2d2f8577088148586962ef80bb317941a97efa970a8ba3911f21f40c0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The price has changed",
+        "context": "toast: a mercenary's price moved while hiring"
+      }
+    },
+    "ui:profile/create-failed": {
+      "key": "ui:profile/create-failed",
+      "id": "description-ui-profile-create-failed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e4853525a167a1efc1b9f92ef443c18ef5cad4eb5d175cd054ab0bc9a42138a2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Couldn't create the profile. Try again.",
+        "context": "toast: making a profile failed"
+      }
+    },
+    "ui:profile/delete-failed": {
+      "key": "ui:profile/delete-failed",
+      "id": "description-ui-profile-delete-failed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:065e52ccfbbad5051f487cccadf5885db06112748a3b414a2f2a2cb1fe7f00f8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Couldn't delete {name}. Try again.",
+        "context": "toast: deleting a profile failed"
+      }
+    },
+    "ui:profile/playing-as": {
+      "key": "ui:profile/playing-as",
+      "id": "description-ui-profile-playing-as",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:96b7c7893f3c52371744fbd30865e61d3f3d43538dfdd81f0036eb2d32747cd0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Playing as {name}",
+        "context": "toast: a profile was made or switched to"
+      }
+    },
+    "ui:save/failed": {
+      "key": "ui:save/failed",
+      "id": "description-ui-save-failed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d4b9ecfe79ee2be975de4d1246a43210453aad74886e65c43a5c2d18744ecfb4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Couldn't save!",
+        "context": "toast: writing the save failed"
+      }
+    },
+    "ui:saves/checking-cloud": {
+      "key": "ui:saves/checking-cloud",
+      "id": "description-ui-saves-checking-cloud",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d414fd7a7dd777ad24350fcc8e36099e02e44faa7344b3b3ca5b9a688d214d8a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Checking the cloud",
+        "context": "toast: the save slots look for cloud saves"
+      }
+    },
+    "ui:saves/code-copied": {
+      "key": "ui:saves/code-copied",
+      "id": "description-ui-saves-code-copied",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c6e044a1f5c47a653000968438b01fb06f25b7b9458296d70422a6dd5d83e5cc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Save code copied",
+        "context": "toast: the save export code went to the clipboard"
+      }
+    },
+    "ui:saves/imported": {
+      "key": "ui:saves/imported",
+      "id": "description-ui-saves-imported",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b933be4589eb0dc262c964e9ad470d8388067209a459852b0480c4ef13bd9a29",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Imported into slot {slot}",
+        "context": "toast: a save code was imported"
+      }
+    },
+    "ui:saves/unreadable": {
+      "key": "ui:saves/unreadable",
+      "id": "description-ui-saves-unreadable",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:02c4b8bb1e46c4ce7578d2ac0dac24513b8b57325754fbd45e706787b83782c1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "That save can't be read. Try another slot.",
+        "context": "toast: Continue found an unreadable save"
+      }
+    },
+    "ui:season/need-shards": {
+      "key": "ui:season/need-shards",
+      "id": "description-ui-season-need-shards",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:aede092079c267b55e10cdabaaa25d6444152bff40028d5b3ee295b7389bff54",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "You need {shards} for the premium track.",
+        "context": "toast: not enough shards for the premium track"
+      }
+    },
+    "ui:season/tier": {
+      "key": "ui:season/tier",
+      "id": "description-ui-season-tier",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1b7fd1a5a488bc0938613c0939ab856a7d9aae9ee18e73bc6ce39866bcd7d305",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tier {tier}: {reward}",
+        "context": "toast: a season pass tier was claimed"
+      }
+    },
+    "ui:settings/how-to-play": {
+      "key": "ui:settings/how-to-play",
+      "id": "description-ui-settings-how-to-play",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e2b90d91620b7d0253d47e267f95b668f6524df2763a7f6a39c3b1194d6b526e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "How to play",
+        "context": "Settings: the help section's heading"
+      }
+    },
+    "ui:settings/how-to-play-text": {
+      "key": "ui:settings/how-to-play-text",
+      "id": "description-ui-settings-how-to-play-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b44897cd9593ee8ad31ecc4e412eafc5f0a99bc8a809e04e39911b787dae4969",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "• Drag a hero tile by tile. Anyone in the way swaps into the tile you left.\n• Trap enemies in a straight line between two heroes to PINCER them. Allies next to the attackers join in.\n• Moving never hurts. Only pincers and spells deal damage.\n• Time moves only when you act. Icons flow left; whoever reaches the left edge acts, and speed decides who gets there first.\n• Pincer an enemy to push its icon back on the timeline.\n• Your party shares one thin mana bar, just above Abilities, Info and GUARD. Every action fills it: pincers, chain links, kills, breaking a cast and GUARD.\n• Spells cost mana from that bar, 100 for each point of cost. Skills cost no mana and recharge over a few turns. Items come in stacks, and each use spends one.\n• Tap a hero, then Abilities, a move and a target, then Cast. Spells charge on the timeline before they land.\n• Roles need each other: Tanks Taunt so enemies leave your casters alone, Healers mend (WIS), Mages hit hardest with spells (INT), Strikers swing Cleave and War Cry (STR).\n• Fallen enemies sometimes drop a pickup. Walk a hero over it before it fades.\n• GUARD defends and adds mana: it skips to the next enemy turn, shields everyone and pours the unused time into the mana bar.",
+        "context": "Settings: How to play, the rules in short (GUARD help)"
+      }
+    },
+    "ui:settings/save-failed": {
+      "key": "ui:settings/save-failed",
+      "id": "description-ui-settings-save-failed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b32422a8dae3ed1ef280ccb125e382f16fbd658336d8d9ade1dc7c28d2bb0748",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Couldn't save settings!",
+        "context": "toast: writing settings failed"
+      }
+    },
+    "ui:shop/restocks": {
+      "key": "ui:shop/restocks",
+      "id": "description-ui-shop-restocks",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ed85638c1a3bbef72115452c213a6856560d2560c4318a81ca66c02eff4a9caf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The Merchant restocks {when}",
+        "context": "toast: the shop's More stock row"
+      }
+    },
+    "ui:stage/no-battle": {
+      "key": "ui:stage/no-battle",
+      "id": "description-ui-stage-no-battle",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cacd391b73da73b6becd1127b312e1b2c28709c22b86521db3640ff6ef68d5c4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No battle waits here yet.",
+        "context": "toast: a stage launch found no stage"
+      }
+    },
+    "ui:store/wrong-answer": {
+      "key": "ui:store/wrong-answer",
+      "id": "description-ui-store-wrong-answer",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dc83a527bafc001f86516c102098cc63ea84aabbe370ab797e5c356a8d8f9ef1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "That's not right. Ask a grown-up to help.",
+        "context": "toast: the store's grown-up check was answered wrong"
+      }
+    },
+    "ui:travel/ahead": {
+      "key": "ui:travel/ahead",
+      "id": "description-ui-travel-ahead",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e18f4229dc0f323fb40b3fd95d2201d8ac5e015186e6b056da34d0d301ffb0c1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Something lies ahead",
+        "context": "toast: tapping a region stop not yet revealed"
+      }
+    },
+    "ui:travel/beat-boss": {
+      "key": "ui:travel/beat-boss",
+      "id": "description-ui-travel-beat-boss",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:54d495e47294bed9bc6d870e3515ce029d8eb475114d757be9eb2ceecd2e4183",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Beat this region's boss first",
+        "context": "toast: the next region is still locked"
+      }
+    },
+    "ui:travel/nothing-waits": {
+      "key": "ui:travel/nothing-waits",
+      "id": "description-ui-travel-nothing-waits",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:75bbb4bdcbd71438cd578580223e4d6aac3dc98961b692b3d1f4a9704104ac20",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nothing waits here yet.",
+        "context": "toast: a travel space with no battle"
+      }
+    },
+    "ui:travel/road-closed": {
+      "key": "ui:travel/road-closed",
+      "id": "description-ui-travel-road-closed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ea50c78e807aa42e35c9a33413fcae58b22f08f283a717befbdc30e6bca83d79",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The road is closed that way",
+        "context": "toast: no path to the tapped space"
+      }
+    },
+    "ui:travel/road-quiet": {
+      "key": "ui:travel/road-quiet",
+      "id": "description-ui-travel-road-quiet",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:006b5a6e776ff377e42f9f76d9579d54f950897010249ddbf0ceacf71cd4d033",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The road is quiet here.",
+        "context": "toast: the space's encounter roll came up empty"
+      }
+    },
+    "ui:wardrobe/not-yours": {
+      "key": "ui:wardrobe/not-yours",
+      "id": "description-ui-wardrobe-not-yours",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7187941d5174f97989deabf5669b93cc7216385870a38e88d5273b1efbd13d62",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} isn't yours yet.",
+        "context": "toast: equipping a cosmetic not owned"
+      }
+    },
+    "ui:windows/cant-save": {
+      "key": "ui:windows/cant-save",
+      "id": "description-ui-windows-cant-save",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c4ea00d58ed1ef3e0852565d763b89cc06ff9e72a584e01bd892dd790efdfc7f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Can't save: {reason}",
+        "context": "toast: the theme failed a check"
+      }
+    },
+    "ui:windows/discarded": {
+      "key": "ui:windows/discarded",
+      "id": "description-ui-windows-discarded",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:aa42ae3f58cf55d5abd6428cda4435d06591f7e48cf1d9d764cf37d9767a7aa5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Unsaved window changes discarded",
+        "context": "toast: leaving the window editor with changes"
+      }
+    },
+    "ui:windows/locked": {
+      "key": "ui:windows/locked",
+      "id": "description-ui-windows-locked",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:54c091d2eea64fd16ada2756fba0494db5e3bdbe6f5bdc0eb95f4b22141d4758",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{theme} is locked: {how}",
+        "context": "toast: a locked window theme was tapped"
+      }
+    },
+    "ui:windows/name-taken": {
+      "key": "ui:windows/name-taken",
+      "id": "description-ui-windows-name-taken",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b181191971604133bdd91ff78b1bb92a00809ec390af8f9368d673192bca445f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "You already have a theme named {name}",
+        "context": "toast: saving a theme under a taken name"
+      }
+    },
+    "ui:windows/preset-name": {
+      "key": "ui:windows/preset-name",
+      "id": "description-ui-windows-preset-name",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4707fa6fdfc6c7791543f6720230d38c7a1465952ebad5e1eb01e4e70e99be86",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} is a preset; pick another name",
+        "context": "toast: saving a theme under a preset's name"
+      }
+    },
+    "ui:windows/slots-full": {
+      "key": "ui:windows/slots-full",
+      "id": "description-ui-windows-slots-full",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:035a784d85594c484210ac2c183edb7da1b8656290f26dbaba879fead421c0a8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "All {max} slots are full: delete one first",
+        "context": "toast: no free custom theme slot"
+      }
     }
   }
 }

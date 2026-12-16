@@ -157,7 +157,7 @@ namespace Convergence.App
             if (loading) return;
             Debug.Log($"[Title] continue slot {slot}");
             var s = App.Saves.Load(slot, App.Content);
-            if (s == null) { App.Toast("That save can't be read. Try another slot."); return; }
+            if (s == null) { App.Toast(UiText.Get("saves/unreadable")); return; }
             loading = true;
             // GG-T608: a newer cloud copy of this slot is offered first (no-op without a signed-in cloud).
             App.Cloud.BeforeLoad(App, slot, s, chosen =>

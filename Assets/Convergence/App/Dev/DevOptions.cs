@@ -56,10 +56,10 @@ namespace Convergence.App.Dev
             lastTap = now;
             if (++taps < TapsToUnlock) return;
             taps = 0;
-            if (Unlocked) { GameApp.I.Toast("Developer options are already on"); return; }
+            if (Unlocked) { GameApp.I.Toast(UiText.Get("dev/already-on")); return; }
             PlayerPrefs.SetInt(UnlockedKey, 1);
             PlayerPrefs.Save();
-            GameApp.I.Toast("Developer options on");
+            GameApp.I.Toast(UiText.Get("dev/on"));
             if (GameApp.I.Router.Current is SettingsScreen settings) settings.Refresh();
         }
 

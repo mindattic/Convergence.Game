@@ -137,7 +137,7 @@ namespace Convergence.App
         /// <summary>Skip: a first viewing asks for a second tap, so a stray tap never throws the story away.</summary>
         private void Skip()
         {
-            if (firstViewing && !skipArmed) { skipArmed = true; App.Toast("Tap again to skip"); return; }
+            if (firstViewing && !skipArmed) { skipArmed = true; App.Toast(UiText.Get("crawl/tap-skip")); return; }
             Finish();
         }
 

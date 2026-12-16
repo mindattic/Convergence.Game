@@ -519,10 +519,10 @@ namespace Convergence.App
         {
             // GG-T702: the wallet first. A save written while its wallet isn't could hold what a spend bought while the
             // wallet on disk still holds the Diamonds, so the save waits for the next try.
-            if (!PersistWallet()) { if (Save != null && Slot >= 0) Toast("Couldn't save!"); return; }
+            if (!PersistWallet()) { if (Save != null && Slot >= 0) Toast(UiText.Get("save/failed")); return; }
             if (Save == null || Slot < 0) return;
             // SaveStore.Write never throws — it logs and reports failure via its return value (GG-T146).
-            if (!Saves.Write(Slot, Save)) { Toast("Couldn't save!"); return; }
+            if (!Saves.Write(Slot, Save)) { Toast(UiText.Get("save/failed")); return; }
             Cloud?.Saved(Profile?.Name, Slot, Save); // GG-T608: uploaded at most once a minute, and on pause/quit
         }
 
@@ -591,7 +591,7 @@ namespace Convergence.App
         public void SaveSettings()
         {
             if (Profile == null) return;
-            if (!Profile.SaveSettings()) Toast("Couldn't save settings!");
+            if (!Profile.SaveSettings()) Toast(UiText.Get("settings/save-failed"));
             SaveStore.SyncFiles();
         }
 

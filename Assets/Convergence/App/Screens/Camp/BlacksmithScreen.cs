@@ -241,7 +241,7 @@ namespace Convergence.App
         {
             var next = Facilities.Next(c, s, station);
             if (next == null) return;
-            if (s.Gold < next.Cost) { GameApp.I.Toast($"{next.Name} costs {Ui.Gold(next.Cost)}"); GameApp.I.Audio.Sfx("ui.error"); return; }
+            if (s.Gold < next.Cost) { GameApp.I.Toast(UiText.Get("blacksmith/costs", ("item", next.Name), ("gold", Ui.Gold(next.Cost)))); GameApp.I.Audio.Sfx("ui.error"); return; }
             var res = Facilities.Build(c, s, station);
             GameApp.I.Toast(res.Message);
             GameApp.I.Audio.Sfx(res.Ok ? "ui.buy" : "ui.error");

@@ -94,7 +94,7 @@ namespace Convergence.App.Dev
             Ui.Button("Save", () =>
             {
                 var text = (field.value ?? "").Trim();
-                if (text.Length == 0) { app.Toast("Type a comment first."); return; }
+                if (text.Length == 0) { app.Toast(UiText.Get("feedback/empty")); return; }
                 string saved = null;
                 try { saved = Save(text, png, summary); }
                 catch (Exception e) { Debug.LogWarning($"[Feedback] could not save the note: {e.Message}"); }

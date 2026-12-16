@@ -98,7 +98,7 @@ namespace Convergence.App
 
         private void Equip(CosmeticDef c, AccountWallet w)
         {
-            if (!Cosmetics.Equip(St, w, c)) { App.Toast($"{c.Name} isn't yours yet."); App.Audio.Sfx("ui.error"); return; }
+            if (!Cosmetics.Equip(St, w, c)) { App.Toast(UiText.Get("wardrobe/not-yours", ("name", c.Name))); App.Audio.Sfx("ui.error"); return; }
             Changed(c, $"{c.Name} equipped", "ui.equip");
         }
 

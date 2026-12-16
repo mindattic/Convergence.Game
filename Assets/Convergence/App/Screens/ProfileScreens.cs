@@ -59,7 +59,7 @@ namespace Convergence.App
             if (!string.Equals(name, App.Profile.Name, StringComparison.OrdinalIgnoreCase))
             {
                 App.SwitchProfile(name);
-                App.Toast($"Playing as {Commander.ProfileLabel(App.Profile.Name)}");
+                App.Toast(UiText.Get("profile/playing-as", ("name", Commander.ProfileLabel(App.Profile.Name))));
             }
             App.Router.Back();
         }
@@ -70,8 +70,8 @@ namespace Convergence.App
             string more = last ? " A fresh profile takes its place." : "";
             Confirm.Show($"Delete profile \"{Commander.ProfileLabel(name)}\"? Its settings and save slots go with it (moved to the trash folder, not erased).{more}", "Delete", () =>
             {
-                try { App.DeleteProfile(name); App.Toast($"Deleted {name}"); }
-                catch (Exception e) when (e is ArgumentException || e is InvalidOperationException || e is System.IO.IOException) { App.Toast($"Couldn't delete {name}. Try again."); Debug.LogError("[Profiles] delete: " + e.Message); }
+                try { App.DeleteProfile(name); App.Toast(UiText.Get("common/deleted", ("name", name))); }
+                catch (Exception e) when (e is ArgumentException || e is InvalidOperationException || e is System.IO.IOException) { App.Toast(UiText.Get("profile/delete-failed", ("name", name))); Debug.LogError("[Profiles] delete: " + e.Message); }
                 Refresh();
             });
         }
@@ -134,7 +134,7 @@ namespace Convergence.App
                 {
                     App.CreateProfile(name);
                     App.SwitchProfile(name); // a new profile is made to be played (GridGame2026's ProfileCreate did the same)
-                    App.Toast($"Playing as {name}");
+                    App.Toast(UiText.Get("profile/playing-as", ("name", name)));
                     App.Router.ResetTo(new TitleScreen());
                     return;
                 }
@@ -200,7 +200,7 @@ namespace Convergence.App
             SaveTransferUi.CodeField("save-export-code", code, true, w);
             var row = Ui.El("kit-footer", w);
             row.style.justifyContent = Justify.FlexEnd;
-            RowIcon.IconButton("Copy code", RowKind.Save, () => { GUIUtility.systemCopyBuffer = code; App.Audio.Sfx("ui.confirm"); App.Toast("Save code copied"); }, "btn--primary", row).name = "save-export-copy";
+            RowIcon.IconButton("Copy code", RowKind.Save, () => { GUIUtility.systemCopyBuffer = code; App.Audio.Sfx("ui.confirm"); App.Toast(UiText.Get("saves/code-copied")); }, "btn--primary", row).name = "save-export-copy";
         }
     }
 
@@ -264,7 +264,7 @@ namespace Convergence.App
                 return;
             }
             App.Audio.Sfx("ui.confirm");
-            App.Toast($"Imported into slot {slot + 1}");
+            App.Toast(UiText.Get("saves/imported", ("slot", slot + 1)));
             App.Router.Back();
         }
     }

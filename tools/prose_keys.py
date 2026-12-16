@@ -48,6 +48,8 @@
     bark          bark:commander/advice/<kind> bark-commander-advice-<kind>         COMMANDER_ADVICE (GG-T1461: the battle
                                                                                         advice card; ProseText.AdviceKinds;
                                                                                         lines may use {hero} and {ability})
+    description   ui:<id>                          description-ui-<id>                  UI_LINES (GG-T3159: toasts, hints, help;
+                                                                                        ProseText.UiIds; payload "short", any {token})
     description   codex:<kind>/<id>                description-codex-<kind>-<id>        codex.json Key "<kind>:<id>" (GG-T936: a
                                                                                         Codex entry's body, payload "long"; OPTIONAL,
                                                                                         the entry falls back to its record's words)
@@ -93,6 +95,62 @@ SHOP_BARKS = ("aetherist/greet", "aetherist/refine", "aetherist/short", "aetheri
 
 # GG-T1461: the Commander's battle advice kinds -> key bark:commander/advice/<kind>. Mirrors ProseText.AdviceKinds.
 COMMANDER_ADVICE = ("move", "pincer", "skill", "guard", "tip")
+
+# GG-T3159: the interface's own words (toasts, hints, help) -> key ui:<id>, a description (payload "short"). Mirrors
+# ProseText.UiIds.
+UI_LINES = (
+    "common/deleted",
+    "save/failed",
+    "settings/save-failed",
+    "settings/how-to-play",
+    "settings/how-to-play-text",
+    "battle/wait-turn",
+    "battle/cant-win",
+    "battle/pickup",
+    "battle/pickup-dropped",
+    "battle/pickup-grabbed",
+    "mana/points",
+    "mana/from-bar",
+    "mana/fills",
+    "mana/gain",
+    "dev/already-on",
+    "dev/on",
+    "feedback/empty",
+    "blacksmith/costs",
+    "shop/restocks",
+    "profile/playing-as",
+    "profile/create-failed",
+    "profile/delete-failed",
+    "store/wrong-answer",
+    "saves/checking-cloud",
+    "saves/unreadable",
+    "saves/code-copied",
+    "saves/imported",
+    "equip/best-on",
+    "equip/tap-again",
+    "travel/ahead",
+    "travel/beat-boss",
+    "travel/nothing-waits",
+    "travel/road-closed",
+    "travel/road-quiet",
+    "stage/no-battle",
+    "merc/price-changed",
+    "hunt/no-game",
+    "season/tier",
+    "season/need-shards",
+    "wardrobe/not-yours",
+    "crawl/tap-skip",
+    "windows/discarded",
+    "windows/locked",
+    "windows/preset-name",
+    "windows/name-taken",
+    "windows/slots-full",
+    "windows/cant-save",
+    "hub/meal-malnourished",
+    "hub/meal-fed-one",
+    "hub/meal-fed-many",
+    "hub/meal-next",
+)
 
 # Choice tags the game's dialogue logic keys on (prose.config.json "tags"):
 #   right-answer  the answer the game rewards: the Advice-quiz answer that earns a skill point (GrantSkillPoint).
@@ -251,6 +309,8 @@ def game_keys(content: dict) -> dict:
         keys["bark:shop/" + b] = "bark"
     for a in COMMANDER_ADVICE:  # GG-T1461
         keys["bark:commander/advice/" + a] = "bark"
+    for u in UI_LINES:  # GG-T3159
+        keys["ui:" + u] = "description"
     for key in description_keys(content).values():  # GG-T374: places, factions, crew
         keys[key] = "description"
     for r in content.get("regionrules") or []:  # GG-T359: a region rule's name and description
