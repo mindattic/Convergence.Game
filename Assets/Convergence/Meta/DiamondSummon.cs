@@ -37,9 +37,9 @@ namespace Convergence.Meta
         public static string OddsLine(ContentDb c, SaveData s)
         {
             int n = Odds(c, s).Count;
-            if (n == 0) return "No one is left to answer.";
-            if (n == 1) return "The one hero left: certain (100%)";
-            return $"Each of these {n} heroes: 1 in {n} ({RulesText.Pct1(1.0 / n)})";
+            if (n == 0) return c.Ui("summon/odds/none");
+            if (n == 1) return c.Ui("summon/odds/one");
+            return c.Ui("summon/odds/each", ("n", n), ("pct", RulesText.Pct1(1.0 / n)));
         }
 
         public static Result CanDraw(ContentDb c, SaveData s)

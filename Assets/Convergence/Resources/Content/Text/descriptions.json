@@ -59405,6 +59405,20 @@
         "context": "time left on a banner, minutes and seconds"
       }
     },
+    "ui:summon/odds/each": {
+      "key": "ui:summon/odds/each",
+      "id": "description-ui-summon-odds-each",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:20da38c94573b0550fcd564202e4409e773d55dd39c299c7b3c631290c0e4c41",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Each of these {n} heroes: 1 in {n} ({pct})",
+        "context": "Summon odds disclosure beside the Draw button"
+      }
+    },
     "ui:summon/odds/featured": {
       "key": "ui:summon/odds/featured",
       "id": "description-ui-summon-odds-featured",
@@ -59431,6 +59445,34 @@
       "payload": {
         "short": "{name} · {role}",
         "context": "rates list row"
+      }
+    },
+    "ui:summon/odds/none": {
+      "key": "ui:summon/odds/none",
+      "id": "description-ui-summon-odds-none",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3fe6e76a2809f0c198fbef99fbb2068c6c5957f90d6d07a0d547039eb929ecfa",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No one is left to answer.",
+        "context": "Summon odds disclosure beside the Draw button"
+      }
+    },
+    "ui:summon/odds/one": {
+      "key": "ui:summon/odds/one",
+      "id": "description-ui-summon-odds-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1687ad9437e007b266633366233a3dd61d146c4b60394f9fd41b1b08e250b882",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The one hero left: certain (100%)",
+        "context": "Summon odds disclosure beside the Draw button"
       }
     },
     "ui:summon/pay": {
