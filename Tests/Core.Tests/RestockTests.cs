@@ -39,7 +39,7 @@ namespace Convergence.Tests
             Assert.That(Restock.Stock(db, s, CraftStation.Forge).Select(i => i.Id), Is.EqualTo(new[] { "ore" }), "ore goes to the Blacksmith");
             Assert.That(Restock.Stock(db, s, CraftStation.Alchemy).Select(i => i.Id), Is.EqualTo(new[] { "herb" }), "herbs go to the Alchemist");
             Assert.That(Restock.Has(s, CraftStation.Alchemy, "ore"), Is.False, "never to the wrong vendor");
-            Assert.That(Restock.ArrivedLine(arrived), Does.Contain("Moor Ore for the Blacksmith").And.Contain("Bog Myrtle for the Alchemist"));
+            Assert.That(Restock.ArrivedLine(TestKit.Real, arrived), Does.Contain("Moor Ore for the Blacksmith").And.Contain("Bog Myrtle for the Alchemist"));
             Assert.That(Restock.Visit(db, s, "millbrook"), Is.Empty, "a second visit brings nothing new");
             Assert.That(Restock.Stock(db, s, CraftStation.Forge), Has.Count.EqualTo(1), "the stock stays after leaving");
         }

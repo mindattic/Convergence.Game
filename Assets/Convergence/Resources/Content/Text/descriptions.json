@@ -37117,6 +37117,48 @@
         "context": "How the Pioneer Pack cosmetic is got"
       }
     },
+    "ui:craft/loss/enchant": {
+      "key": "ui:craft/loss/enchant",
+      "id": "description-ui-craft-loss-enchant",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e1ab3a0022364583b88ca6a0dab31f26298fe7ba36fa62abd278ffb77913420b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "enchant",
+        "context": "What an upgrade recipe would throw away, inside the upgrade confirm"
+      }
+    },
+    "ui:craft/loss/enchant-masterwork": {
+      "key": "ui:craft/loss/enchant-masterwork",
+      "id": "description-ui-craft-loss-enchant-masterwork",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7daf588c6789c4ec6ea0340054ce62eda30944833f393099b1c5fa814efa55d3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "enchant and Masterwork finish",
+        "context": "What an upgrade recipe would throw away, inside the upgrade confirm"
+      }
+    },
+    "ui:craft/loss/masterwork": {
+      "key": "ui:craft/loss/masterwork",
+      "id": "description-ui-craft-loss-masterwork",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:50e4ecbbc594a2fa34f9f111d9f67db65a8472b9b709a2bed6b3dc0e46e72135",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Masterwork finish",
+        "context": "What an upgrade recipe would throw away, inside the upgrade confirm"
+      }
+    },
     "ui:craft/masterwork-odds": {
       "key": "ui:craft/masterwork-odds",
       "id": "description-ui-craft-masterwork-odds",
@@ -48219,6 +48261,20 @@
         "context": "Respec card status: skill points refunded, then the gold cost"
       }
     },
+    "ui:restock/arrived": {
+      "key": "ui:restock/arrived",
+      "id": "description-ui-restock-arrived",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4a82ebd3f9b3bd8557ebec1ba4d2393f927ee123492f3a99d7f4bc30663460d8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Restocked: {parts}",
+        "context": "Arrival line: what the settlement restocked, per vendor"
+      }
+    },
     "ui:restock/caption": {
       "key": "ui:restock/caption",
       "id": "description-ui-restock-caption",
@@ -48233,6 +48289,20 @@
         "context": "Station vendor Buy row caption"
       }
     },
+    "ui:restock/for-vendor": {
+      "key": "ui:restock/for-vendor",
+      "id": "description-ui-restock-for-vendor",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7d89cb027a108bd5290363f57fd552d54b547fbbfc38ab79790f49b6a4d8daac",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{items} for the {vendor}",
+        "context": "Part of the arrival restock line"
+      }
+    },
     "ui:restock/none": {
       "key": "ui:restock/none",
       "id": "description-ui-restock-none",
@@ -48245,6 +48315,48 @@
       "payload": {
         "short": "The {vendor} has none of that",
         "context": "Why a cart item cannot be bought from a restocked vendor"
+      }
+    },
+    "ui:restock/vendor/alchemist": {
+      "key": "ui:restock/vendor/alchemist",
+      "id": "description-ui-restock-vendor-alchemist",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ad67d3355a38198010f0101d6488218540dc9e62c9874d3d2c6cd3ab8be5afa5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Alchemist",
+        "context": "The caravan vendor a station's restock goes to"
+      }
+    },
+    "ui:restock/vendor/blacksmith": {
+      "key": "ui:restock/vendor/blacksmith",
+      "id": "description-ui-restock-vendor-blacksmith",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ff31e848b8618a6daca5b33efeb559ae3734a9b79b7ae24725a72bb1c4fe60c9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Blacksmith",
+        "context": "The caravan vendor a station's restock goes to"
+      }
+    },
+    "ui:restock/vendor/enchantress": {
+      "key": "ui:restock/vendor/enchantress",
+      "id": "description-ui-restock-vendor-enchantress",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d8ec0903d47e305137bfaf06544cd804023e05ccdc3a6018b009c1a7913dc99e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Enchantress",
+        "context": "The caravan vendor a station's restock goes to"
       }
     },
     "ui:result/a-summoning-is-already-under-way": {
@@ -58367,6 +58479,20 @@
       "payload": {
         "short": "Waves",
         "context": "stage card field"
+      }
+    },
+    "ui:stamina/exhausted": {
+      "key": "ui:stamina/exhausted",
+      "id": "description-ui-stamina-exhausted",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1e6f65e1f7127760093c3e415ee02f19220a7e17813c372ec6814646f90bcf29",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The party is exhausted — no Stamina left. Next point in {wait}.",
+        "context": "Why a battle cannot start: no Stamina (paywall, off at launch); {wait} is m:ss"
       }
     },
     "ui:status/stunned": {

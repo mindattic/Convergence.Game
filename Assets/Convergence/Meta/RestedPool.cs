@@ -43,20 +43,20 @@ namespace Convergence.Meta
             return s.Rested.Points >= Max ? TimeSpan.Zero : s.Rested.RegenUtc + RegenEvery - now;
         }
 
-        public static bool CanLaunch(SaveData s, DateTime now, out string why)
+        public static bool CanLaunch(ContentDb c, SaveData s, DateTime now, out string why)
         {
             why = null;
             if (Exempt(s) || Points(s, now) >= LaunchCost) return true;
             var wait = NextIn(s, now);
-            why = $"The party is exhausted — no Stamina left. Next point in {(int)wait.TotalMinutes}:{wait.Seconds:00}.";
+            why = c.Ui("stamina/exhausted", ("wait", $"{(int)wait.TotalMinutes}:{wait.Seconds:00}"));
             return false;
         }
 
         /// <summary>Spends a launch's Rested. Exempt saves spend nothing.</summary>
-        public static Result Spend(SaveData s, DateTime now)
+        public static Result Spend(ContentDb c, SaveData s, DateTime now)
         {
             if (Exempt(s)) return Result.Success();
-            if (!CanLaunch(s, now, out var why)) return Result.Fail(why);
+            if (!CanLaunch(c, s, now, out var why)) return Result.Fail(why);
             bool wasFull = s.Rested.Points >= Max;
             s.Rested.Points -= LaunchCost;
             if (wasFull) s.Rested.RegenUtc = now;

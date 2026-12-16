@@ -244,15 +244,15 @@ namespace Convergence.Meta
         /// <summary>GG-T2584: what an upgrade recipe would throw away with its base item: null when a plain copy goes
         /// (a fresh or unremarkable worn one), else a short phrase such as "enchant" or "Masterwork finish" for the
         /// copy <see cref="SaveData.AddItem"/> would remove because every bag copy is special.</summary>
-        public static string UpgradeLoss(SaveData s, RecipeDef r)
+        public static string UpgradeLoss(ContentDb c, SaveData s, RecipeDef r)
         {
             if (r?.BaseItem == null || s == null || s.Count(r.BaseItem) < 1) return null;
             if (!s.Worn.TryGetValue(r.BaseItem, out var worn) || worn.Count < s.Count(r.BaseItem)) return null;
             var order = worn.ToList();
             order.Sort((a, b) => { int e = (b.Enchant != null).CompareTo(a.Enchant != null); return e != 0 ? e : b.Durability.CompareTo(a.Durability); });
             var gone = order[order.Count - 1];
-            if (gone.Enchant != null) return gone.Mastery > 1f ? "enchant and Masterwork finish" : "enchant";
-            return gone.Mastery > 1f ? "Masterwork finish" : null;
+            if (gone.Enchant != null) return c.Ui(gone.Mastery > 1f ? "craft/loss/enchant-masterwork" : "craft/loss/enchant");
+            return gone.Mastery > 1f ? c.Ui("craft/loss/masterwork") : null;
         }
 
         /// <summary>Preview of what salvaging the bag's worst (most-worn) copy of this item would yield, without consuming it.</summary>

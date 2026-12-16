@@ -82,7 +82,7 @@ namespace Convergence.App
             Init();
             var app = GameApp.I;
             var s = app.Save;
-            if (s == null || RestedPool.CanLaunch(s, DateTime.UtcNow, out var why)) return true;
+            if (s == null || RestedPool.CanLaunch(GameApp.I.Content, s, DateTime.UtcNow, out var why)) return true;
             app.Audio.Sfx("ui.error");
             Confirm.Show(UiText.Get("paywall/refill-ask", ("why", why), ("tag", Paywall.Tag(GameApp.I.Content, PaywallKind.RestedRefill, s))), UiText.Get("paywall/refill"), () => Refill(retry));
             return false;
@@ -92,7 +92,7 @@ namespace Convergence.App
         {
             Init();
             var s = GameApp.I.Save;
-            if (s != null) RestedPool.Spend(s, DateTime.UtcNow);
+            if (s != null) RestedPool.Spend(GameApp.I.Content, s, DateTime.UtcNow);
         }
 
         public static void Refill(Action then = null)

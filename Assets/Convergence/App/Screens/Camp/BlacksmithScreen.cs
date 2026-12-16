@@ -354,7 +354,7 @@ namespace Convergence.App
         /// Masterwork, asks first instead of silently throwing that work away.</summary>
         internal static void UpgradeGuard(ContentDb c, SaveData s, RecipeDef r, Action go)
         {
-            var loss = Crafting.UpgradeLoss(s, r);
+            var loss = Crafting.UpgradeLoss(c, s, r);
             if (loss == null) { go(); return; }
             var name = c.TryItem(r.BaseItem)?.Name ?? r.BaseItem;
             Confirm.Show(UiText.Get("vendor/blacksmith/upgrade-confirm", ("name", name), ("loss", loss)), UiText.Get("vendor/blacksmith/upgrade"), go);

@@ -142,7 +142,7 @@ namespace Convergence.Meta
                 st.Checkpoint = pos;
             }
             // GG-T2681 (§34.5.4): reaching a settlement restocks its regional materials into the caravan vendors.
-            string arrived = at.Kind == EntryKind.Settlement ? Restock.ArrivedLine(Restock.Visit(c, s, at.Id)) : null;
+            string arrived = at.Kind == EntryKind.Settlement ? Restock.ArrivedLine(c, Restock.Visit(c, s, at.Id)) : null;
             news = string.Join(" ", new[] { healed, arrived == null ? null : arrived.TrimEnd('.') + "." }.Where(x => x != null));
             return Result.Success(RestedMessage(c, RestedLine(c), news));
         }

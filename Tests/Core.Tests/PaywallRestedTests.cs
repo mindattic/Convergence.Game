@@ -49,8 +49,8 @@ namespace Convergence.Tests
         public void A_launch_spends_rested_and_it_regenerates_one_point_per_interval()
         {
             var s = Fresh();
-            Assert.That(RestedPool.Spend(s, T0).Ok, Is.True);
-            Assert.That(RestedPool.Spend(s, T0).Ok, Is.True);
+            Assert.That(RestedPool.Spend(TestKit.Real, s, T0).Ok, Is.True);
+            Assert.That(RestedPool.Spend(TestKit.Real, s, T0).Ok, Is.True);
             Assert.That(RestedPool.Points(s, T0), Is.EqualTo(RestedPool.Max - 2));
             Assert.That(RestedPool.Points(s, T0 + RestedPool.RegenEvery - TimeSpan.FromSeconds(1)), Is.EqualTo(RestedPool.Max - 2));
             Assert.That(RestedPool.Points(s, T0 + RestedPool.RegenEvery), Is.EqualTo(RestedPool.Max - 1));
@@ -62,10 +62,10 @@ namespace Convergence.Tests
         public void An_exhausted_party_is_refused_a_launch_and_told_when_the_next_point_comes()
         {
             var s = Fresh();
-            for (int i = 0; i < RestedPool.Max; i++) Assert.That(RestedPool.Spend(s, T0).Ok, Is.True);
-            Assert.That(RestedPool.CanLaunch(s, T0, out var why), Is.False);
+            for (int i = 0; i < RestedPool.Max; i++) Assert.That(RestedPool.Spend(TestKit.Real, s, T0).Ok, Is.True);
+            Assert.That(RestedPool.CanLaunch(TestKit.Real, s, T0, out var why), Is.False);
             Assert.That(why, Does.Contain("Rested").And.Contain("10:00"));
-            Assert.That(RestedPool.Spend(s, T0).Ok, Is.False);
+            Assert.That(RestedPool.Spend(TestKit.Real, s, T0).Ok, Is.False);
             Assert.That(s.Rested.Points, Is.EqualTo(0));
         }
 
@@ -74,7 +74,7 @@ namespace Convergence.Tests
         {
             var s = Fresh();
             s.TestMode = true;
-            for (int i = 0; i < RestedPool.Max * 3; i++) Assert.That(RestedPool.Spend(s, T0).Ok, Is.True);
+            for (int i = 0; i < RestedPool.Max * 3; i++) Assert.That(RestedPool.Spend(TestKit.Real, s, T0).Ok, Is.True);
             Assert.That(s.Rested.Points, Is.EqualTo(RestedPool.Max));
         }
 
@@ -82,7 +82,7 @@ namespace Convergence.Tests
         public void The_refill_job_takes_its_gold_up_front_and_fills_the_pool_when_its_time_is_up()
         {
             var s = Fresh();
-            for (int i = 0; i < RestedPool.Max; i++) RestedPool.Spend(s, T0);
+            for (int i = 0; i < RestedPool.Max; i++) RestedPool.Spend(TestKit.Real, s, T0);
             s.Gold = Paywall.RestedRefillGoldPrice + 4;
             Assert.That(RestedPool.BeginRefill(TestKit.Real, s, T0, out var job).Ok, Is.True);
             Assert.That(s.Gold, Is.EqualTo(4));
@@ -99,7 +99,7 @@ namespace Convergence.Tests
         public void A_refill_with_no_gold_is_refused()
         {
             var s = Fresh();
-            RestedPool.Spend(s, T0);
+            RestedPool.Spend(TestKit.Real, s, T0);
             s.Gold = 0;
             Assert.That(RestedPool.BeginRefill(TestKit.Real, s, T0, out _).Ok, Is.False);
             Assert.That(s.Jobs, Is.Empty);
@@ -109,7 +109,7 @@ namespace Convergence.Tests
         public void A_diamond_refill_is_instant_no_gold_when_diamonds_cover_it_no_job()
         {
             var s = Fresh();
-            for (int i = 0; i < 3; i++) RestedPool.Spend(s, T0);
+            for (int i = 0; i < 3; i++) RestedPool.Spend(TestKit.Real, s, T0);
             s.AddItem(Crafting.DiamondId, RestedPool.DiamondRefillPrice);
             int gold = s.Gold;
             Assert.That(RestedPool.DiamondRefill(TestKit.Real, s, T0).Ok, Is.True);
@@ -123,7 +123,7 @@ namespace Convergence.Tests
         public void A_diamond_refill_with_too_few_diamonds_and_gold_is_refused()
         {
             var s = Fresh();
-            RestedPool.Spend(s, T0);
+            RestedPool.Spend(TestKit.Real, s, T0);
             s.Gold = DiamondExchange.GoldFor(RestedPool.DiamondRefillPrice) - 1;
             Assert.That(RestedPool.DiamondRefill(TestKit.Real, s, T0).Message, Does.Contain("Diamonds"));
             Assert.That(s.Rested.Points, Is.EqualTo(RestedPool.Max - 1));
@@ -134,7 +134,7 @@ namespace Convergence.Tests
         public void A_diamond_refill_short_of_diamonds_exchanges_the_rest_from_gold()
         {
             var s = Fresh();
-            RestedPool.Spend(s, T0);
+            RestedPool.Spend(TestKit.Real, s, T0);
             s.AddItem(Crafting.DiamondId, 10);
             s.Gold = 1000;
             Assert.That(RestedPool.DiamondRefill(TestKit.Real, s, T0).Ok, Is.True);
@@ -156,7 +156,7 @@ namespace Convergence.Tests
         public void A_job_left_running_survives_a_save_round_trip_and_finishes_later()
         {
             var s = Fresh();
-            for (int i = 0; i < 3; i++) RestedPool.Spend(s, T0);
+            for (int i = 0; i < 3; i++) RestedPool.Spend(TestKit.Real, s, T0);
             s.Gold = Paywall.RestedRefillGoldPrice;
             Assert.That(RestedPool.BeginRefill(TestKit.Real, s, T0, out _).Ok, Is.True);
             var json = JsonConvert.SerializeObject(s, ContentLoader.Settings);

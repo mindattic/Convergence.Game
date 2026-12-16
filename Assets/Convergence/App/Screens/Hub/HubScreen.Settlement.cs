@@ -91,7 +91,7 @@ namespace Convergence.App
             foreach (var (station, items) in Restock.FromByVendor(c, town))
             {
                 var st = station;
-                string vendorName = Restock.VendorName(st);
+                string vendorName = Restock.VendorName(c, st);
                 string wares = string.Join(", ", items.Select(i => i.Name ?? i.Id));
                 var row = Ui.MenuRow(vendorName, wares, () => App.Router.Push(new ShopScreen(st)), services);
                 row.name = "settlement-restock-" + st.ToString().ToLowerInvariant();

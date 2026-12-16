@@ -16,13 +16,13 @@ namespace Convergence.Meta
     public static class Restock
     {
         /// <summary>The caravan vendor a station's restock goes to.</summary>
-        public static string VendorName(CraftStation station)
+        public static string VendorName(ContentDb c, CraftStation station)
         {
             switch (station)
             {
-                case CraftStation.Forge: return "Blacksmith";
-                case CraftStation.Alchemy: return "Alchemist";
-                default: return "Enchantress";
+                case CraftStation.Forge: return c.Ui("restock/vendor/blacksmith");
+                case CraftStation.Alchemy: return c.Ui("restock/vendor/alchemist");
+                default: return c.Ui("restock/vendor/enchantress");
             }
         }
 
@@ -69,7 +69,7 @@ namespace Convergence.Meta
         {
             if (c == null || s == null || cart == null) return Result.Fail(c.Ui("result/nothing-to-buy"));
             var stock = Stock(c, s, station);
-            string none = c.Ui("restock/none", ("vendor", VendorName(station)));
+            string none = c.Ui("restock/none", ("vendor", VendorName(c, station)));
             return Shop.BuyLines(c, s, cart, none, i => stock.Contains(i) ? null : none);
         }
 
@@ -83,12 +83,12 @@ namespace Convergence.Meta
             From(c, town).GroupBy(a => a.Station).OrderBy(g => g.Key).Select(g => (g.Key, g.Select(a => a.Item).ToList())).ToList();
 
         /// <summary>"Restocked: Iron Ore for the Blacksmith; Moonpetal for the Alchemist", or null when nothing arrived.</summary>
-        public static string ArrivedLine(List<(CraftStation Station, ItemDef Item)> arrived)
+        public static string ArrivedLine(ContentDb c, List<(CraftStation Station, ItemDef Item)> arrived)
         {
             if (arrived == null || arrived.Count == 0) return null;
             var parts = arrived.GroupBy(a => a.Station).OrderBy(g => g.Key)
-                .Select(g => $"{string.Join(", ", g.Select(a => a.Item.Name ?? a.Item.Id))} for the {VendorName(g.Key)}");
-            return "Restocked: " + string.Join("; ", parts);
+                .Select(g => c.Ui("restock/for-vendor", ("items", string.Join(", ", g.Select(a => a.Item.Name ?? a.Item.Id))), ("vendor", VendorName(c, g.Key))));
+            return c.Ui("restock/arrived", ("parts", string.Join("; ", parts)));
         }
     }
 }
