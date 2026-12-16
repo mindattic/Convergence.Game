@@ -112,7 +112,7 @@ namespace Convergence.Tests
             int actions = s.Results.ActionsTaken;
 
             var again = Step(s, k, 0.3f);
-            Assert.That(again.OfType<AbilityRefusedEvent>().Single().Reason, Is.EqualTo("Already acted"));
+            Assert.That(again.OfType<AbilityRefusedEvent>().Single().Reason, Is.EqualTo("already-acted"));
             Assert.That(again.OfType<PlayerControlEvent>(), Is.Empty);
             k.Bar[0] = new AbilitySlot { AbilityId = "jab" };
             Assert.That(BattleEngine.GetSlotStatus(s, k.Id, 0), Is.EqualTo(SlotStatus.Acted));

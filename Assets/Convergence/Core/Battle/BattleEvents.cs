@@ -505,6 +505,7 @@ namespace Convergence.Core.Battle
 
     public sealed class AbilityRefusedEvent : BattleEvent
     {
+        /// <summary>The refusal's id, worded ui:refuse/&lt;id&gt; (GG-T3197).</summary>
         public int CasterId; public string Reason;
         public override string ToString() => $"AbilityRefused {CasterId} ({Reason})";
     }
@@ -651,10 +652,11 @@ namespace Convergence.Core.Battle
     }
 
     /// <summary>A callout over a unit: <see cref="Id"/> is worded ui:announce/&lt;id&gt; filled from <see cref="Args"/> (numbers,
-    /// content names, <see cref="UnitRef"/>s); <see cref="Text"/> is only for a content-authored line.</summary>
+    /// content names, <see cref="UnitRef"/>s); <see cref="Text"/> is only for a content-authored line. <see cref="Refusal"/> marks the
+    /// echo of an <see cref="AbilityRefusedEvent"/> over its caster, whose Id is the refusal id (ui:refuse/&lt;id&gt;).</summary>
     public sealed class AnnounceEvent : BattleEvent
     {
-        public string Id; public string Text; public int UnitId = -1;
+        public string Id; public string Text; public int UnitId = -1; public bool Refusal;
         public (string Token, object Value)[] Args = System.Array.Empty<(string, object)>();
         public object Arg(string token) { foreach (var (t, v) in Args) if (t == token) return v; return null; }
         public override string ToString() => $"Announce '{Id ?? Text}'";

@@ -399,7 +399,7 @@ namespace Convergence.Tests
             var filler = Enemy(s, "tank").Clone(); filler.Id = s.NextUnitId++; filler.Pos = new Coord(2, 0); s.Units.Add(filler);
             int actions = s.Results.ActionsTaken;
             var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = knight.Id, Slot = 0, Target = knight.Pos });
-            Assert.That(ev.OfType<AbilityRefusedEvent>().Any(r => r.Reason == "No room!"), Is.True);
+            Assert.That(ev.OfType<AbilityRefusedEvent>().Any(r => r.Reason == "no-room"), Is.True);
             Assert.That(knight.Bar[0].Charges, Is.EqualTo(2));
             Assert.That(s.Results.ActionsTaken, Is.EqualTo(actions));
             Assert.That(cleric.Alive, Is.False);

@@ -617,11 +617,11 @@ namespace Convergence.Tests
             Assert.That(k.IsFrightened, Is.True);
 
             var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = k.Id, Path = P((2, 4), (2, 3)) });
-            Assert.That(ev.OfType<AbilityRefusedEvent>().Any(r => r.CasterId == k.Id && r.Reason == "Too frightened"), Is.True);
+            Assert.That(ev.OfType<AbilityRefusedEvent>().Any(r => r.CasterId == k.Id && r.Reason == "too-frightened"), Is.True);
             Assert.That(k.Pos, Is.EqualTo(new Coord(2, 5)), "it won't go up beside the goblin");
 
             ev = BattleEngine.Apply(s, new MoveCommand { HeroId = k.Id, Path = P((2, 4)) });
-            Assert.That(ev.OfType<AbilityRefusedEvent>().Any(r => r.Reason == "Too frightened"), Is.False);
+            Assert.That(ev.OfType<AbilityRefusedEvent>().Any(r => r.Reason == "too-frightened"), Is.False);
             Assert.That(k.Pos, Is.EqualTo(new Coord(2, 4)), "a drag that stops short of it is fine");
         }
 

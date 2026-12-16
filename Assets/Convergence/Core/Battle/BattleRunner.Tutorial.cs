@@ -21,7 +21,7 @@ namespace Convergence.Core.Battle
 
         private void DoScene(TutorialSceneCommand cmd)
         {
-            if (!S.Tutorial || PreviewOnly) { Emit(new AbilityRefusedEvent { CasterId = -1, Reason = "Not a tutorial battle" }); return; }
+            if (!S.Tutorial || PreviewOnly) { Emit(new AbilityRefusedEvent { CasterId = -1, Reason = "not-tutorial" }); return; }
             switch (cmd.Scene)
             {
                 case "pincer": StageOne("pincer", (s, h, pv, id) => pv.Pincers.Exists(p => p.Opponents.Exists(o => o.Id == id))); break;
@@ -34,7 +34,7 @@ namespace Convergence.Core.Battle
                 case "taunt": StageTaunt(); break;
                 case "spell": StageMana(); break;
                 case "buffs": StageBuff(); break;
-                default: Emit(new AbilityRefusedEvent { CasterId = -1, Reason = "No such scene" }); break;
+                default: Emit(new AbilityRefusedEvent { CasterId = -1, Reason = "no-such-scene" }); break;
             }
         }
 

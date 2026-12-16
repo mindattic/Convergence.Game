@@ -224,7 +224,7 @@ namespace Convergence.App
                 case ClutchEvent cl: return ClutchAnim(cl);
                 case ClutchPlayEvent cp: return ClutchPlayAnim(cp); // GG-T2865: off the beat, a tappable toast
                 case AbilityResolvedEvent ar: FlushTallies(); return AbilityAnim(ar);
-                case AbilityRefusedEvent rf: App.Audio.Sfx("ui.error"); ShowBanner(rf.Reason); refusal = rf.Reason; SyncPanel(); return null;
+                case AbilityRefusedEvent rf: App.Audio.Sfx("ui.error"); refusal = UiText.Get("refuse/" + rf.Reason); ShowBanner(refusal); SyncPanel(); return null;
                 case ItemUsedEvent iu: pendingItemUser = iu.UserId; pendingItemId = iu.ItemId; ShowBanner(UiText.Get("battle/item-used", ("item", App.Content.TryItem(iu.ItemId)?.Name), ("n", iu.ChargesLeft))); return Tween.Wait(Timing.Instant);
                 case PlateHitEvent ph: return PlateHitAnim(ph);
                 case PlateBrokenEvent pbk: return PlateBrokenAnim(pbk);
@@ -244,7 +244,7 @@ namespace Convergence.App
                 case AnnounceEvent an when an.Id == "blocked-wall": wallBlocked = true; return null; // GG-T935: shown on the wall by its hit
                 case AnnounceEvent an when an.Id == "too-heavy": return TooHeavyAnim(an.UnitId, null); // GG-T892: a fizzled shove, pull or swap
                 case StepBlockedEvent sbh when sbh.Reason == "heavy": return TooHeavyAnim(-1, sbh.At); // GG-T892: a bot's drag step refused
-                case AnnounceEvent an: ShowBanner(an.Id != null ? UiText.Get("announce/" + an.Id, an.Args.Select(a => (a.Token, a.Value is UnitRef ur ? State.UnitById(ur.Id)?.Name : a.Value)).ToArray()) : an.Text); return Tween.Wait(Timing.Standard);
+                case AnnounceEvent an: ShowBanner(an.Id != null ? UiText.Get((an.Refusal ? "refuse/" : "announce/") + an.Id, an.Args.Select(a => (a.Token, a.Value is UnitRef ur ? State.UnitById(ur.Id)?.Name : a.Value)).ToArray()) : an.Text); return Tween.Wait(Timing.Standard);
                 case TriggeredEvent tr: return TriggeredAnim(tr);
                 case DodgedEvent dg: return DodgeAnim(dg);
                 case ResolveEvent rv: return ResolveAnim(rv);

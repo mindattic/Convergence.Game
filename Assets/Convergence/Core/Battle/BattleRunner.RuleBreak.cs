@@ -9,7 +9,9 @@ namespace Convergence.Core.Battle
     /// naming the rule and its counterplay; every other one marks the rule biting.</summary>
     public sealed class RuleBrokenEvent : BattleEvent
     {
-        public int UnitId; public RuleBreak Rule; public string Text; public bool Arrived;
+        public int UnitId; public RuleBreak Rule; public bool Arrived;
+        /// <summary>The banner's id, worded ui:rulebreak/&lt;id&gt; filled from <see cref="Args"/> like an AnnounceEvent's (GG-T3197).</summary>
+        public string Id; public (string Token, object Value)[] Args = System.Array.Empty<(string, object)>();
         public override string ToString() => $"RuleBroken {UnitId} {Rule}{(Arrived ? " arrives" : "")}";
     }
 
@@ -53,11 +55,11 @@ namespace Convergence.Core.Battle
             {
                 var u = S.UnitById(id);
                 if (u == null || u.RuleBreak == RuleBreak.None) continue;
-                Emit(new RuleBrokenEvent { UnitId = u.Id, Rule = u.RuleBreak, Arrived = true, Text = RuleBreaks.Banner(u.Name, u.RuleBreak) });
+                Emit(new RuleBrokenEvent { UnitId = u.Id, Rule = u.RuleBreak, Arrived = true, Id = RuleBreaks.BannerId(u.RuleBreak), Args = new (string, object)[] { ("name", Ref(u)) } });
             }
         }
 
-        private void RuleBroken(Unit u, string text) => Emit(new RuleBrokenEvent { UnitId = u.Id, Rule = u.RuleBreak, Text = text });
+        private void RuleBroken(Unit u, string id, params (string Token, object Value)[] args) => Emit(new RuleBrokenEvent { UnitId = u.Id, Rule = u.RuleBreak, Id = id, Args = args });
 
         private bool HeroBeside(Unit u)
         {
@@ -86,7 +88,7 @@ namespace Convergence.Core.Battle
         /// <summary>TwinTurn: a second march and strike — no cast, trap or brain trick, and its buffs don't tick twice.</summary>
         private void TwinTurn(Unit enemy)
         {
-            RuleBroken(enemy, $"{enemy.Name} marches again!");
+            RuleBroken(enemy, "marches-again", ("name", Ref(enemy)));
             Emit(new TurnStartedEvent { UnitId = enemy.Id });
             int steps = Math.Max(0, enemy.Def.MoveRange);
             for (int i = 0; i < steps && enemy.Alive && !S.IsOver; i++)
@@ -115,14 +117,14 @@ namespace Convergence.Core.Battle
                 if (d > bestD) { bestD = d; best = e; }
             }
             if (best == null) return;
-            RuleBroken(boss, $"{boss.Name} trades places with {best.Name}!");
+            RuleBroken(boss, "trades-places", ("name", Ref(boss)), ("ally", Ref(best)));
             SwapPlaces(boss, best);
         }
 
         /// <summary>GravityStamp: every hero within reach (and not already beside it) is dragged toward the boss, nearest first.</summary>
         private void GravityStamp(Unit boss)
         {
-            RuleBroken(boss, $"{boss.Name} stamps: the ground drags you in!");
+            RuleBroken(boss, "stamps", ("name", Ref(boss)));
             var pulled = new List<Unit>();
             foreach (var h in S.Living(Team.Hero))
                 if (!boss.IsAdjacentTo(h) && boss.DistanceTo(h) <= RuleBreakRules.StampReach) pulled.Add(h);
@@ -143,9 +145,8 @@ namespace Convergence.Core.Battle
                 o.RuleBreakCount++;
                 int left = RuleBreakRules.AxisWardCracks - o.RuleBreakCount;
                 Emit(new DamagedEvent { TargetId = o.Id, SourceId = p.A.Id, Amount = 0, Hit = HitKind.Normal, Type = DamageType.Physical, HpAfter = o.Hp, NoteId = "warded" });
-                RuleBroken(o, left > 0
-                    ? $"The pincer glances off {o.Name}! Pincer it top to bottom ({left} more to break the ward)"
-                    : $"{o.Name}'s ward shatters: pincer it any way you like!");
+                if (left > 0) RuleBroken(o, "ward-glances", ("name", Ref(o)), ("left", left));
+                else RuleBroken(o, "ward-shatters", ("name", Ref(o)));
             }
         }
 
@@ -160,7 +161,7 @@ namespace Convergence.Core.Battle
             u.RuleBreakCount = 1;
             u.Hp = u.HalfMaxHp;
             RemoveBuffsWhere(u, b => b.Def.Kind == BuffKind.Debuff, "rose");
-            RuleBroken(u, $"{u.Name} refuses to fall while its thralls stand!");
+            RuleBroken(u, "refuses-to-fall", ("name", Ref(u)));
             Emit(new HealedEvent { TargetId = u.Id, SourceId = u.Id, Amount = u.Hp, HpAfter = u.Hp });
             return true;
         }

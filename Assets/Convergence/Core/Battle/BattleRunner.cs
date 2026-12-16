@@ -56,9 +56,9 @@ namespace Convergence.Core.Battle
 
         public void Apply(BattleCommand cmd)
         {
-            if (S.IsOver) { Emit(new AbilityRefusedEvent { CasterId = -1, Reason = "Battle is over" }); return; }
+            if (S.IsOver) { Emit(new AbilityRefusedEvent { CasterId = -1, Reason = "battle-over" }); return; }
             // GG-LAW-13: the authority refuses a command for a hero another seat owns (single-player: everyone is seat 0).
-            if (!BattleEngine.IsAuthorized(S, cmd)) { Emit(new AbilityRefusedEvent { CasterId = BattleEngine.CommandHeroId(cmd), Reason = "Not your hero" }); return; }
+            if (!BattleEngine.IsAuthorized(S, cmd)) { Emit(new AbilityRefusedEvent { CasterId = BattleEngine.CommandHeroId(cmd), Reason = "not-your-hero" }); return; }
             // GG-T542: a tutorial set-up is no one's action: no time passes, no turn is spent.
             if (cmd is TutorialSceneCommand scene) { DoScene(scene); EnforceTileInvariant(nameof(TutorialSceneCommand)); return; }
             if (cmd is DevCheatCommand dev) { DoDevCheat(dev); EnforceTileInvariant(nameof(DevCheatCommand)); return; } // GG-T1938
@@ -67,19 +67,19 @@ namespace Convergence.Core.Battle
             // GG-T1083 (§2.13.3): under HeroTimeline only the hero whose own icon arrived may act.
             if (S.UnitById(BattleEngine.CommandHeroId(cmd)) is Unit waiting && TurnRules.NotThisHerosTurn(S, waiting))
             {
-                Emit(new AbilityRefusedEvent { CasterId = waiting.Id, Reason = "Not this hero's turn" });
+                Emit(new AbilityRefusedEvent { CasterId = waiting.Id, Reason = "not-this-heros-turn" });
                 return;
             }
             // GG-T308 (§2.0): each hero acts once per window.
             if (S.UnitById(BattleEngine.CommandHeroId(cmd)) is Unit done && done.IsHero && TurnRules.HasActed(S, done))
             {
-                Emit(new AbilityRefusedEvent { CasterId = done.Id, Reason = "Already acted" });
+                Emit(new AbilityRefusedEvent { CasterId = done.Id, Reason = "already-acted" });
                 return;
             }
             // GG-T311 (§2.0): an action starts only in a gap at least as long as it takes; with none, the party Guards.
             if (S.UnitById(BattleEngine.CommandHeroId(cmd)) is Unit doer && doer.IsHero && !BattleEngine.ActionFits(S, BattleEngine.MinActionSeconds(cmd)))
             {
-                Emit(new AbilityRefusedEvent { CasterId = doer.Id, Reason = "Too little time" });
+                Emit(new AbilityRefusedEvent { CasterId = doer.Id, Reason = "too-little-time" });
                 return;
             }
             pushedThisAction.Clear();

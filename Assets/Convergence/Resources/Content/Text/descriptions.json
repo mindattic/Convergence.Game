@@ -43151,6 +43151,398 @@
         "context": "a neutral's wants, cut to two"
       }
     },
+    "ui:refuse/acts-on-its-own": {
+      "key": "ui:refuse/acts-on-its-own",
+      "id": "description-ui-refuse-acts-on-its-own",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:91e6295bfb8c1292ec1dfc995c07c6a8082cd34a13762721c3c679579c0d42b6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Acts on its own",
+        "context": "Battle refusal, banner and panel line: an independent unit takes no orders"
+      }
+    },
+    "ui:refuse/already-acted": {
+      "key": "ui:refuse/already-acted",
+      "id": "description-ui-refuse-already-acted",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3560536732354d26779ae3b4a9fc1c6a4695ff167cd523a370dda16e544f4a06",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Already acted",
+        "context": "Battle refusal, banner and panel line: the hero has acted this turn"
+      }
+    },
+    "ui:refuse/battle-over": {
+      "key": "ui:refuse/battle-over",
+      "id": "description-ui-refuse-battle-over",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1eb8827e8c4f644ba4dfb4deb79402c6fecea68f2cb3dedb9804552dec87dff7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Battle is over",
+        "context": "Battle refusal, banner and panel line: a command after the battle ended"
+      }
+    },
+    "ui:refuse/cant-act": {
+      "key": "ui:refuse/cant-act",
+      "id": "description-ui-refuse-cant-act",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:da415bc9c7f90457869eb3e9aa3ff06b2edb606f1c0b5d64ab5c57705b625e98",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Can't act",
+        "context": "Battle refusal, banner and panel line: the hero can't act right now"
+      }
+    },
+    "ui:refuse/cant-move": {
+      "key": "ui:refuse/cant-move",
+      "id": "description-ui-refuse-cant-move",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e87d1c19e1dbca93ec2514ac61d598c82e0ab4c4a7d5e983d16c5a42f70cebf4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Can't move",
+        "context": "Battle refusal, banner and panel line: the hero is immobile"
+      }
+    },
+    "ui:refuse/empty": {
+      "key": "ui:refuse/empty",
+      "id": "description-ui-refuse-empty",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:08209f2dd082bb67927834dec10364dafcfe4c76f2466e290463808932cefd83",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Empty",
+        "context": "Battle refusal, banner and panel line: the slot is empty"
+      }
+    },
+    "ui:refuse/locked": {
+      "key": "ui:refuse/locked",
+      "id": "description-ui-refuse-locked",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5c6808f2e4d537ac29be2987908351d7861e4f2b905b9ac4405c37f488280d42",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Locked",
+        "context": "Battle refusal, banner and panel line: the slot is locked"
+      }
+    },
+    "ui:refuse/no-move": {
+      "key": "ui:refuse/no-move",
+      "id": "description-ui-refuse-no-move",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cf4a6554e2e1826fcac173dfd3fd8c1ce16cedee2f272a822fdd4db4411131b4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No move",
+        "context": "Battle refusal, banner and panel line: the move goes nowhere"
+      }
+    },
+    "ui:refuse/no-room": {
+      "key": "ui:refuse/no-room",
+      "id": "description-ui-refuse-no-room",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5eb1994782ab93ea8926ef4f0289e79eb2808efaecca421ceab12432e68e0d24",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No room!",
+        "context": "Battle refusal, banner and panel line: no free tile to land on"
+      }
+    },
+    "ui:refuse/no-such-hero": {
+      "key": "ui:refuse/no-such-hero",
+      "id": "description-ui-refuse-no-such-hero",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0f2fdf3122c74d0f0667cfc40a7b10fe51f06b4dbb901aba9a75944a09a4899b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No such hero",
+        "context": "Battle refusal, banner and panel line: the command names no living hero"
+      }
+    },
+    "ui:refuse/no-such-scene": {
+      "key": "ui:refuse/no-such-scene",
+      "id": "description-ui-refuse-no-such-scene",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:37991a38ededaa416c605289b54eacf13cd3d9d28db104cd6411344227212c2e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No such scene",
+        "context": "Battle refusal, banner and panel line: an unknown tutorial scene"
+      }
+    },
+    "ui:refuse/no-target": {
+      "key": "ui:refuse/no-target",
+      "id": "description-ui-refuse-no-target",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b0484d145a56bf7a26af9a39de9761e3495d58bd08aa183e20d60978e1441552",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No target",
+        "context": "Battle refusal, banner and panel line: nothing valid to aim at"
+      }
+    },
+    "ui:refuse/nobody-to-revive": {
+      "key": "ui:refuse/nobody-to-revive",
+      "id": "description-ui-refuse-nobody-to-revive",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4a747df9ec9a7953b4dce435ef44a3bd57677c880bb0c2480fc739ef69c87c0e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nobody to revive",
+        "context": "Battle refusal, banner and panel line: no fallen hero to revive"
+      }
+    },
+    "ui:refuse/nobody-to-talk-to": {
+      "key": "ui:refuse/nobody-to-talk-to",
+      "id": "description-ui-refuse-nobody-to-talk-to",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:92831d470a2b7c72e660d32ef9f1a6c4f44405e33a32d7e72c7a6de9e5a45e70",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nobody to talk to",
+        "context": "Battle refusal, banner and panel line: the target can't be recruited"
+      }
+    },
+    "ui:refuse/none-left": {
+      "key": "ui:refuse/none-left",
+      "id": "description-ui-refuse-none-left",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:85301b531d32792e0237f2dc2881285132a93f5790703d9a24c925ed745e06c7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "None left",
+        "context": "Battle refusal, banner and panel line: the skill or item has no charges left"
+      }
+    },
+    "ui:refuse/not-enough-mana": {
+      "key": "ui:refuse/not-enough-mana",
+      "id": "description-ui-refuse-not-enough-mana",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d7a3bf36d63e306b38638e2e824d4b921619b3cd946bae3272599e51fbebbfb1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Not enough mana",
+        "context": "Battle refusal, banner and panel line: Echo can't pay for the copy"
+      }
+    },
+    "ui:refuse/not-seated": {
+      "key": "ui:refuse/not-seated",
+      "id": "description-ui-refuse-not-seated",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:328bc46435ad4126df211941916b8d1234728ad19704fec3d6ffba28da58346d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Not a seated player",
+        "context": "Battle refusal, banner and panel line: a command from someone not seated, in multiplayer"
+      }
+    },
+    "ui:refuse/not-this-heros-turn": {
+      "key": "ui:refuse/not-this-heros-turn",
+      "id": "description-ui-refuse-not-this-heros-turn",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:32b7b4e62c0b262774451fc7ca30ab8534a8586f8d31a9829bc292e5d4bb9ea1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Not this hero's turn",
+        "context": "Battle refusal, banner and panel line: another hero is up"
+      }
+    },
+    "ui:refuse/not-tutorial": {
+      "key": "ui:refuse/not-tutorial",
+      "id": "description-ui-refuse-not-tutorial",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7c7942055463bb2cef89267c1b5df4f826dd543e61e659e84527069750fb2c9d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Not a tutorial battle",
+        "context": "Battle refusal, banner and panel line: a tutorial scene outside a tutorial battle"
+      }
+    },
+    "ui:refuse/not-your-hero": {
+      "key": "ui:refuse/not-your-hero",
+      "id": "description-ui-refuse-not-your-hero",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7d8b0e1c789699a8d6909cb64b46360ed78ef1d556602a80b45d48081696c780",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Not your hero",
+        "context": "Battle refusal, banner and panel line: another player's hero, in multiplayer"
+      }
+    },
+    "ui:refuse/nothing-to-echo": {
+      "key": "ui:refuse/nothing-to-echo",
+      "id": "description-ui-refuse-nothing-to-echo",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fd7ca3da578d72bd5b5f90b4c7c5f5139e5c648eeaccad572f1bd47880f721a7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nothing to echo",
+        "context": "Battle refusal, banner and panel line: Echo finds nothing to copy"
+      }
+    },
+    "ui:refuse/recharging": {
+      "key": "ui:refuse/recharging",
+      "id": "description-ui-refuse-recharging",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b25707a1fadb568fcae4db8d73e3f62fd20da4db625eea7273d932ba95f2f15d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Recharging",
+        "context": "Battle refusal, banner and panel line: the skill is on cooldown"
+      }
+    },
+    "ui:refuse/silenced": {
+      "key": "ui:refuse/silenced",
+      "id": "description-ui-refuse-silenced",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f40de36cb8cb88ea03d998628ec8346803c224390144a165c2bbb26d02fc9612",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Silenced!",
+        "context": "Battle refusal, banner and panel line: the hero is silenced"
+      }
+    },
+    "ui:refuse/still-charging": {
+      "key": "ui:refuse/still-charging",
+      "id": "description-ui-refuse-still-charging",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4fa7aadadc32ba28e557392c02ebc153a29773b6c12172c5dc53acfa571ce13a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Still charging",
+        "context": "Battle refusal, banner and panel line: not enough mana yet"
+      }
+    },
+    "ui:refuse/too-far-to-talk": {
+      "key": "ui:refuse/too-far-to-talk",
+      "id": "description-ui-refuse-too-far-to-talk",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fb1a9fa7217b522e8233a0ea49d4e03f220badddb204c96c77c4287f7aa0cae2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Too far to talk",
+        "context": "Battle refusal, banner and panel line: the hero must stand beside them to talk"
+      }
+    },
+    "ui:refuse/too-frightened": {
+      "key": "ui:refuse/too-frightened",
+      "id": "description-ui-refuse-too-frightened",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1b1894edaf75b79f054ca268ffffda2bab8434cdbbdd5deed6c5a6d51d606db6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Too frightened",
+        "context": "Battle refusal, banner and panel line: a frightened hero won't step beside what it fears"
+      }
+    },
+    "ui:refuse/too-little-time": {
+      "key": "ui:refuse/too-little-time",
+      "id": "description-ui-refuse-too-little-time",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:658d337af0c3dc68dea7162685094afb6bd9b1ccff37d5912d926c30afea8377",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Too little time",
+        "context": "Battle refusal, banner and panel line: the timeline window is too short for the action"
+      }
+    },
+    "ui:refuse/too-many-spells": {
+      "key": "ui:refuse/too-many-spells",
+      "id": "description-ui-refuse-too-many-spells",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:62acf4f567075467a7d0c913feb8da2761d005c9f6c59a8a10291f27e8544fd8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Too many spells!",
+        "context": "Battle refusal, banner and panel line: the turn's cast cap is reached"
+      }
+    },
     "ui:region/cant-rest": {
       "key": "ui:region/cant-rest",
       "id": "description-ui-region-cant-rest",
@@ -49309,6 +49701,174 @@
       "payload": {
         "short": "Where your party stands on this road.",
         "context": "Road glossary card text for You are here"
+      }
+    },
+    "ui:rulebreak/arrives": {
+      "key": "ui:rulebreak/arrives",
+      "id": "description-ui-rulebreak-arrives",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c42bbdc333bcd2064e01ab5cc25ba63f1337913bcacc0df4ee7f1094078f4d82",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name}",
+        "context": "Boss rule-break banner: a rule-breaking boss arrives (no rule named)"
+      }
+    },
+    "ui:rulebreak/arrives-axis-ward": {
+      "key": "ui:rulebreak/arrives-axis-ward",
+      "id": "description-ui-rulebreak-arrives-axis-ward",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0bada53a4664d7d9c16a0321a51d78a9381c6523abda1454cdb30509cd32b766",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} ignores the pincer rule: side-to-side pincers glance off. Pincer it top to bottom!",
+        "context": "Boss rule-break banner: a AxisWard boss arrives, naming the rule it breaks and the counterplay"
+      }
+    },
+    "ui:rulebreak/arrives-gravity-stamp": {
+      "key": "ui:rulebreak/arrives-gravity-stamp",
+      "id": "description-ui-rulebreak-arrives-gravity-stamp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:be0f61b652bc0cb40d22b6347cd24ffedfd2bb9c83fde0a98f9e7624636d2747",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} moves your heroes: every other turn it stamps and drags you in. Keep your distance!",
+        "context": "Boss rule-break banner: a GravityStamp boss arrives, naming the rule it breaks and the counterplay"
+      }
+    },
+    "ui:rulebreak/arrives-mire-swap": {
+      "key": "ui:rulebreak/arrives-mire-swap",
+      "id": "description-ui-rulebreak-arrives-mire-swap",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:293564e921a6c790c4e4e62e75e4f7bf762a1a2725f4c9a1b1a01a4721c32615",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} ignores the board: corner it and it swaps with an ally. Cut down its allies first!",
+        "context": "Boss rule-break banner: a MireSwap boss arrives, naming the rule it breaks and the counterplay"
+      }
+    },
+    "ui:rulebreak/arrives-twin-turn": {
+      "key": "ui:rulebreak/arrives-twin-turn",
+      "id": "description-ui-rulebreak-arrives-twin-turn",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:665641e2ab02bbe38a7638661b0d6839d8620d059f3cab9d1a25ff56c7572dfb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} ignores the turn order: two turns unless a hero stands beside it!",
+        "context": "Boss rule-break banner: a TwinTurn boss arrives, naming the rule it breaks and the counterplay"
+      }
+    },
+    "ui:rulebreak/arrives-undying": {
+      "key": "ui:rulebreak/arrives-undying",
+      "id": "description-ui-rulebreak-arrives-undying",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:981c42d176d4c578408a0abcb704e399184e95a8816c8f21c4d1125d70747ad3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} refuses to fall while an ally stands. Slay its thralls first!",
+        "context": "Boss rule-break banner: a Undying boss arrives, naming the rule it breaks and the counterplay"
+      }
+    },
+    "ui:rulebreak/marches-again": {
+      "key": "ui:rulebreak/marches-again",
+      "id": "description-ui-rulebreak-marches-again",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:698faa47e82ec4470837782b5d46033cd55e25850c2d9d86cecf474e662ea1f9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} marches again!",
+        "context": "Boss rule-break banner: a TwinTurn boss takes its second turn"
+      }
+    },
+    "ui:rulebreak/refuses-to-fall": {
+      "key": "ui:rulebreak/refuses-to-fall",
+      "id": "description-ui-rulebreak-refuses-to-fall",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5168a8a3be79d0daaaf8877d33749031c33a7e23ac8b6ec607eec5a8b7b8c032",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} refuses to fall while its thralls stand!",
+        "context": "Boss rule-break banner: an Undying boss rises at half health"
+      }
+    },
+    "ui:rulebreak/stamps": {
+      "key": "ui:rulebreak/stamps",
+      "id": "description-ui-rulebreak-stamps",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6b79aa6566d26cf9dd74d6f8a1af92fc90f751e613a64653a61d82816c2861fb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} stamps: the ground drags you in!",
+        "context": "Boss rule-break banner: a GravityStamp boss drags the heroes in"
+      }
+    },
+    "ui:rulebreak/trades-places": {
+      "key": "ui:rulebreak/trades-places",
+      "id": "description-ui-rulebreak-trades-places",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d8a82a1f9b7382040c7f46d8aaa3d0e5108e6d7dfc493e8ea4187101a26119dd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} trades places with {ally}!",
+        "context": "Boss rule-break banner: a cornered MireSwap boss swaps with {ally}"
+      }
+    },
+    "ui:rulebreak/ward-glances": {
+      "key": "ui:rulebreak/ward-glances",
+      "id": "description-ui-rulebreak-ward-glances",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8eb695497c5f0be2150ac1255e440d86db8f086afda5621454f4b762d4d69363",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The pincer glances off {name}! Pincer it top to bottom ({left} more to break the ward)",
+        "context": "Boss rule-break banner: a side-to-side pincer glances off an AxisWard boss; {left} is how many more crack the ward"
+      }
+    },
+    "ui:rulebreak/ward-shatters": {
+      "key": "ui:rulebreak/ward-shatters",
+      "id": "description-ui-rulebreak-ward-shatters",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cc256238c4b35bd2a4ca1b607440bff5f856aed758e061ce8507f42acf0dadd7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name}'s ward shatters: pincer it any way you like!",
+        "context": "Boss rule-break banner: an AxisWard boss's ward breaks"
       }
     },
     "ui:save/failed": {

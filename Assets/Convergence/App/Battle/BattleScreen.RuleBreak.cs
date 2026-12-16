@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using UnityEngine;
@@ -13,7 +14,7 @@ namespace Convergence.App
         /// each bite after that plays its own cue and float over the boss.</summary>
         private IEnumerator RuleBreakAnim(RuleBrokenEvent rb)
         {
-            ShowBanner(rb.Text);
+            ShowBanner(UiText.Get("rulebreak/" + rb.Id, rb.Args.Select(a => (a.Token, a.Value is UnitRef ur ? State.UnitById(ur.Id)?.Name : a.Value)).ToArray()));
             if (rb.Arrived)
             {
                 App.Audio.Sfx("battle.warcry");
@@ -24,7 +25,7 @@ namespace Convergence.App
             switch (rb.Rule)
             {
                 case RuleBreak.TwinTurn: App.Audio.Sfx("battle.dash"); break;
-                case RuleBreak.AxisWard: App.Audio.Sfx(rb.Text.Contains("shatters") ? "battle.shatter" : "battle.clang"); break;
+                case RuleBreak.AxisWard: App.Audio.Sfx(rb.Id == "ward-shatters" ? "battle.shatter" : "battle.clang"); break;
                 case RuleBreak.MireSwap: App.Audio.Sfx("battle.whoosh"); break;
                 case RuleBreak.GravityStamp: App.Audio.Sfx("battle.explosion"); App.StartCoroutine(Tween.Shake(shake, 30f * Fx, Timing.Emphasis)); break;
                 case RuleBreak.Undying: App.Audio.Sfx("battle.powerup"); RefreshUnit(rb.UnitId); break;

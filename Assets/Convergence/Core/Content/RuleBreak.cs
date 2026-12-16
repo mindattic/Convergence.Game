@@ -22,16 +22,16 @@ namespace Convergence.Core.Content
     public static class RuleBreaks
     {
         /// <summary>The entrance banner: which rule it breaks and the counterplay.</summary>
-        public static string Banner(string name, RuleBreak r)
+        public static string BannerId(RuleBreak r)
         {
             switch (r)
             {
-                case RuleBreak.TwinTurn: return $"{name} ignores the turn order: two turns unless a hero stands beside it!";
-                case RuleBreak.AxisWard: return $"{name} ignores the pincer rule: side-to-side pincers glance off. Pincer it top to bottom!";
-                case RuleBreak.MireSwap: return $"{name} ignores the board: corner it and it swaps with an ally. Cut down its allies first!";
-                case RuleBreak.GravityStamp: return $"{name} moves your heroes: every other turn it stamps and drags you in. Keep your distance!";
-                case RuleBreak.Undying: return $"{name} refuses to fall while an ally stands. Slay its thralls first!";
-                default: return name;
+                case RuleBreak.TwinTurn: return "arrives-twin-turn";
+                case RuleBreak.AxisWard: return "arrives-axis-ward";
+                case RuleBreak.MireSwap: return "arrives-mire-swap";
+                case RuleBreak.GravityStamp: return "arrives-gravity-stamp";
+                case RuleBreak.Undying: return "arrives-undying";
+                default: return "arrives";
             }
         }
 

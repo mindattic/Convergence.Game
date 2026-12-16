@@ -52,48 +52,48 @@ namespace Convergence.Core.Battle
         private bool Refuse(Unit caster, string reason)
         {
             Emit(new AbilityRefusedEvent { CasterId = caster?.Id ?? -1, Reason = reason });
-            if (caster != null) Announce(reason, caster.Id);
+            if (caster != null) Emit(new AnnounceEvent { Id = reason, UnitId = caster.Id, Refusal = true });
             return false;
         }
 
         private bool DoUseSlot(UseSlotCommand cmd)
         {
             var hero = S.UnitById(cmd.HeroId);
-            if (hero == null || !hero.Alive || !hero.IsHero) return Refuse(null, "No such hero");
+            if (hero == null || !hero.Alive || !hero.IsHero) return Refuse(null, "no-such-hero");
             AutoEquipBackupWeapon(hero);
             var status = BattleEngine.GetSlotStatus(S, hero.Id, cmd.Slot);
             switch (status)
             {
                 case SlotStatus.Ready: break;
-                case SlotStatus.Silenced: return Refuse(hero, "Silenced!");
-                case SlotStatus.Unaffordable: return Refuse(hero, "Still charging");
-                case SlotStatus.CastCapReached: return Refuse(hero, "Too many spells!");
-                case SlotStatus.Cooldown: return Refuse(hero, "Recharging");
-                case SlotStatus.OutOfCharges: return Refuse(hero, "None left");
-                case SlotStatus.CannotAct: return Refuse(hero, "Can't act");
-                case SlotStatus.Locked: return Refuse(hero, "Locked");
-                default: return Refuse(hero, "Empty");
+                case SlotStatus.Silenced: return Refuse(hero, "silenced");
+                case SlotStatus.Unaffordable: return Refuse(hero, "still-charging");
+                case SlotStatus.CastCapReached: return Refuse(hero, "too-many-spells");
+                case SlotStatus.Cooldown: return Refuse(hero, "recharging");
+                case SlotStatus.OutOfCharges: return Refuse(hero, "none-left");
+                case SlotStatus.CannotAct: return Refuse(hero, "cant-act");
+                case SlotStatus.Locked: return Refuse(hero, "locked");
+                default: return Refuse(hero, "empty");
             }
 
             var slot = hero.Bar[cmd.Slot];
             var a = AbilityForSlot(C, slot, hero);
-            if (a == null) return Refuse(hero, "Empty");
+            if (a == null) return Refuse(hero, "empty");
 
             var picks = a.Mode == TargetMode.PickMulti ? cmd.Picks : null; // GG-T2141
             Coord anchor = a.Mode == TargetMode.Auto ? TargetResolver.AutoAnchor(hero) : picks?[0] ?? cmd.Target;
             if (picks != null ? !TargetResolver.IsValidPicks(S, a, hero, picks)
-                : a.Mode != TargetMode.Auto && !TargetResolver.IsValidPick(S, a, hero, anchor)) return Refuse(hero, "No target");
-            if (a.Revives && !S.Units.Exists(u => u.IsHero && !u.Alive && u.Hp <= 0 && !u.IsWildTamed)) return Refuse(hero, "Nobody to revive");
-            if (a.Revives && ReviveSpot(hero) == null) return Refuse(hero, "No room!");
-            if (a.Vanishes && SmokeVanish.Landings(S, hero, hero.Pos).Count == 0) return Refuse(hero, "No room!"); // GG-T861
+                : a.Mode != TargetMode.Auto && !TargetResolver.IsValidPick(S, a, hero, anchor)) return Refuse(hero, "no-target");
+            if (a.Revives && !S.Units.Exists(u => u.IsHero && !u.Alive && u.Hp <= 0 && !u.IsWildTamed)) return Refuse(hero, "nobody-to-revive");
+            if (a.Revives && ReviveSpot(hero) == null) return Refuse(hero, "no-room");
+            if (a.Vanishes && SmokeVanish.Landings(S, hero, hero.Pos).Count == 0) return Refuse(hero, "no-room"); // GG-T861
             if (!a.IsTeleport && !a.Vanishes && !a.Revives && !a.Escape && a.GrantsMana100s <= 0 && TargetResolver.Collect(S, a, hero, anchor).Count == 0 && a.Mode == TargetMode.Auto)
-                return Refuse(hero, "No target");
+                return Refuse(hero, "no-target");
             if (a.Echoes)
             {
                 // GG-T388: an Echo with nothing to repeat, or a copied spell the bank can't pay for, costs nothing.
                 var plan = Echo.For(S, hero, S.UnitAt(anchor));
-                if (plan == null) return Refuse(hero, "Nothing to echo");
-                if (!Echo.CanPay(S, hero, plan.Value.Ability)) return Refuse(hero, "Not enough mana");
+                if (plan == null) return Refuse(hero, "nothing-to-echo");
+                if (!Echo.CanPay(S, hero, plan.Value.Ability)) return Refuse(hero, "not-enough-mana");
             }
 
             Emit(new ActionBeganEvent { ActorId = hero.Id, Label = a.Name });

@@ -109,7 +109,7 @@ namespace Convergence.Core.Battle
             if (command == null) throw new ArgumentNullException(nameof(command));
             if (!IsSeated(command.Player))
             {
-                EventRaised?.Invoke(new AbilityRefusedEvent { CasterId = -1, Reason = "Not a seated player" });
+                EventRaised?.Invoke(new AbilityRefusedEvent { CasterId = -1, Reason = "not-seated" });
                 return;
             }
             pending.Enqueue(command);

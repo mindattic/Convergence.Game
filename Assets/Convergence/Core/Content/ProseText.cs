@@ -674,7 +674,17 @@ namespace Convergence.Core.Content
             "announce/pincers", "announce/watches-from-side", "announce/looks-grateful", "announce/fought-beside-you",
             "announce/joins-fight", "announce/stamps-next-turn", "announce/resists", "announce/tamed",
             "announce/breaks-free", "announce/trusts-completely", "announce/banked", "announce/wanderer-arrives",
-            "announce/trusts-you"
+            "announce/trusts-you",
+            "refuse/no-such-hero", "refuse/silenced", "refuse/still-charging", "refuse/too-many-spells",
+            "refuse/recharging", "refuse/none-left", "refuse/cant-act", "refuse/locked", "refuse/empty",
+            "refuse/no-target", "refuse/nobody-to-revive", "refuse/no-room", "refuse/nothing-to-echo",
+            "refuse/not-enough-mana", "refuse/cant-move", "refuse/too-frightened", "refuse/acts-on-its-own",
+            "refuse/no-move", "refuse/battle-over", "refuse/not-your-hero", "refuse/not-this-heros-turn",
+            "refuse/already-acted", "refuse/too-little-time", "refuse/not-tutorial", "refuse/no-such-scene",
+            "refuse/not-seated", "refuse/nobody-to-talk-to", "refuse/too-far-to-talk", "rulebreak/arrives-twin-turn",
+            "rulebreak/arrives-axis-ward", "rulebreak/arrives-mire-swap", "rulebreak/arrives-gravity-stamp",
+            "rulebreak/arrives-undying", "rulebreak/arrives", "rulebreak/marches-again", "rulebreak/trades-places",
+            "rulebreak/stamps", "rulebreak/refuses-to-fall", "rulebreak/ward-glances", "rulebreak/ward-shatters"
         };
 
         /// <summary>GG-T936: prefix of a Codex entry's body key, "codex:&lt;kind&gt;/&lt;id&gt;" (<see cref="CodexDef.TextKey"/>).</summary>

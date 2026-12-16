@@ -107,9 +107,9 @@ namespace Convergence.Tests
 
             long clock = s.Clock;
             var other = Step(s, cleric, -1);
-            Assert.That(other.OfType<AbilityRefusedEvent>().Single().Reason, Is.EqualTo("Already acted"));
+            Assert.That(other.OfType<AbilityRefusedEvent>().Single().Reason, Is.EqualTo("already-acted"));
             var again = Step(s, knight, -1);
-            Assert.That(again.OfType<AbilityRefusedEvent>().Single().Reason, Is.EqualTo("Already acted"));
+            Assert.That(again.OfType<AbilityRefusedEvent>().Single().Reason, Is.EqualTo("already-acted"));
             Assert.That(s.Clock, Is.EqualTo(clock), "a refused command spends nothing");
             Assert.That(s.Results.ActionsTaken, Is.EqualTo(0));
         }
@@ -137,7 +137,7 @@ namespace Convergence.Tests
 
             var k = Hero(s, "knight");
             var refused = Step(s, k, -1);
-            Assert.That(refused.OfType<AbilityRefusedEvent>().Single().Reason, Is.EqualTo("Too little time"));
+            Assert.That(refused.OfType<AbilityRefusedEvent>().Single().Reason, Is.EqualTo("too-little-time"));
             Assert.That(TurnRules.IsForcedGuard(s, new ShieldCommand()), Is.True);
 
             int guards = 0;

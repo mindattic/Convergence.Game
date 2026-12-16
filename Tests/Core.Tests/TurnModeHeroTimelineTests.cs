@@ -160,7 +160,7 @@ namespace Convergence.Tests
             var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = slow.Id, Path = new List<Coord> { new Coord(4, 6), new Coord(4, 5) } });
             var refused = ev.OfType<AbilityRefusedEvent>().Single();
             Assert.That(refused.CasterId, Is.EqualTo(slow.Id));
-            Assert.That(refused.Reason, Is.EqualTo("Not this hero's turn"));
+            Assert.That(refused.Reason, Is.EqualTo("not-this-heros-turn"));
             Assert.That(slow.Pos, Is.EqualTo(new Coord(4, 6)), "nothing happened");
         }
 

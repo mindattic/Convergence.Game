@@ -55,7 +55,7 @@ namespace Convergence.Tests
             long clock = s.Clock;
             int actions = s.Results.ActionsTaken;
             var ev = Step(s, h, -1);
-            Assert.That(ev.OfType<AbilityRefusedEvent>().Single().Reason, Is.EqualTo("Already acted"), h.Def.Id);
+            Assert.That(ev.OfType<AbilityRefusedEvent>().Single().Reason, Is.EqualTo("already-acted"), h.Def.Id);
             Assert.That(s.Clock, Is.EqualTo(clock), "a refused command spends nothing");
             Assert.That(s.Results.ActionsTaken, Is.EqualTo(actions));
         }

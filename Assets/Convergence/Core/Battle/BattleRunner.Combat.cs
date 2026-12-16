@@ -14,16 +14,16 @@ namespace Convergence.Core.Battle
         private bool DoMove(MoveCommand m)
         {
             var hero = S.UnitById(m.HeroId);
-            if (hero == null || !hero.Alive || !hero.IsHero) { Emit(new AbilityRefusedEvent { CasterId = m.HeroId, Reason = "No such hero" }); return false; }
+            if (hero == null || !hero.Alive || !hero.IsHero) { Emit(new AbilityRefusedEvent { CasterId = m.HeroId, Reason = "no-such-hero" }); return false; }
             AutoEquipBackupWeapon(hero);
-            if (hero.IsImmobile) { Emit(new AbilityRefusedEvent { CasterId = hero.Id, Reason = "Can't move" }); return false; }
+            if (hero.IsImmobile) { Emit(new AbilityRefusedEvent { CasterId = hero.Id, Reason = "cant-move" }); return false; }
             if (hero.IsFrightened && m.Path != null && m.Path.Count > 0) // GG-T916: won't end a drag beside what it fears
             {
                 var src = FearSourceOf(hero);
                 var end = m.Path[m.Path.Count - 1];
-                if (src != null && src.IsBesideTile(end)) { Emit(new AbilityRefusedEvent { CasterId = hero.Id, Reason = "Too frightened" }); return false; }
+                if (src != null && src.IsBesideTile(end)) { Emit(new AbilityRefusedEvent { CasterId = hero.Id, Reason = "too-frightened" }); return false; }
             }
-            if (hero.IsIndependent) { Emit(new AbilityRefusedEvent { CasterId = hero.Id, Reason = "Acts on its own" }); return false; } // GG-T303
+            if (hero.IsIndependent) { Emit(new AbilityRefusedEvent { CasterId = hero.Id, Reason = "acts-on-its-own" }); return false; } // GG-T303
 
             var before = SnapshotPositions();
             int trapsBefore = S.Traps.Count, pickupsBefore = S.Pickups.Count;
@@ -46,7 +46,7 @@ namespace Convergence.Core.Battle
             {
                 // A drag that changes nothing is a cancel, not a turn (no clock cost) — unless walking out and
                 // back onto the start tile re-forms a pincer (a deliberate, skillful tactic): that always counts.
-                Emit(new AbilityRefusedEvent { CasterId = hero.Id, Reason = "No move" });
+                Emit(new AbilityRefusedEvent { CasterId = hero.Id, Reason = "no-move" });
                 return false;
             }
             if (BreaksOnMove(hero)) RemoveBuffsWhere(hero, b => b.Def.BreaksOnMove, "moved");

@@ -41,7 +41,7 @@ namespace Convergence.Tests
             var arrivals = ev.OfType<RuleBrokenEvent>().Where(e => e.Arrived).ToList();
             Assert.That(arrivals, Has.Exactly(1).Items);
             Assert.That(arrivals[0].UnitId, Is.EqualTo(Boss(s).Id));
-            Assert.That(arrivals[0].Text, Does.Contain("pincer rule"));
+            Assert.That(arrivals[0].Id, Is.EqualTo("arrives-axis-ward"));
             Assert.That(s.Units.Single(u => u.Def.Id == "goblin").RuleBreak, Is.EqualTo(RuleBreak.None), "only the flagged spawn breaks the rules");
         }
 
@@ -99,7 +99,7 @@ namespace Convergence.Tests
             int hp = tank.Hp;
             var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = Hero(s, "cleric").Id, Path = P((3, 4), (3, 3)) });
             Assert.That(tank.Hp, Is.EqualTo(hp));
-            Assert.That(ev.OfType<RuleBrokenEvent>().Any(r => r.Text?.Contains("shatters") == true), Is.True);
+            Assert.That(ev.OfType<RuleBrokenEvent>().Any(r => r.Id == "ward-shatters"), Is.True);
 
             var (s2, _) = Battle(Mini(), Breaker(RuleBreak.AxisWard, ("tank", 2, 3)), ("knight", 1, 3), ("cleric", 3, 5));
             var broken = Boss(s2);

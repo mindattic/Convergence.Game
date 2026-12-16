@@ -99,7 +99,7 @@ namespace Convergence.Tests
             Assert.That(BattleEngine.CanMove(s, k.Id), Is.True);
             Assert.That(BattleEngine.GetSlotStatus(s, k.Id, 0), Is.EqualTo(SlotStatus.TooLittleTime));
             var skill = BattleEngine.Apply(s, new UseSlotCommand { HeroId = k.Id, Slot = 0, Target = wolf.Pos });
-            Assert.That(skill.OfType<AbilityRefusedEvent>().Single().Reason, Is.EqualTo("Too little time"));
+            Assert.That(skill.OfType<AbilityRefusedEvent>().Single().Reason, Is.EqualTo("too-little-time"));
             Assert.That(BattleEngine.TooLittleTime(s), Is.False, "a drag still fits");
 
             // 0.8 s: nothing fits — the drag is refused too, and the party can only Guard.
@@ -107,7 +107,7 @@ namespace Convergence.Tests
             Assert.That(BattleEngine.CanMove(s, k.Id), Is.False);
             Assert.That(BattleEngine.TooLittleTime(s), Is.True);
             var drag = Step(s, k, 0.5f);
-            Assert.That(drag.OfType<AbilityRefusedEvent>().Single().Reason, Is.EqualTo("Too little time"));
+            Assert.That(drag.OfType<AbilityRefusedEvent>().Single().Reason, Is.EqualTo("too-little-time"));
             Assert.That(s.Clock, Is.EqualTo(clock), "a refused action costs nothing");
             Assert.That(s.Results.ActionsTaken, Is.EqualTo(0));
             Assert.That(new HeroBot(3).Decide(s), Is.InstanceOf<ShieldCommand>(), "the smart bot Guards");
@@ -221,7 +221,7 @@ namespace Convergence.Tests
                     if (cmd is MoveCommand m && m.Path.Count > 0)
                         Assert.That(m.HeldSeconds, Is.GreaterThanOrEqualTo(System.Math.Min(BattleEngine.DragSeconds(m.Path.Count), BattleEngine.TurnWindowSeconds(s)) - 1e-4f), "no zero-time drags");
                     var ev = BattleEngine.Apply(s, cmd);
-                    Assert.That(ev.OfType<AbilityRefusedEvent>().Where(r => r.Reason == "Too little time"), Is.Empty);
+                    Assert.That(ev.OfType<AbilityRefusedEvent>().Where(r => r.Reason == "too-little-time"), Is.Empty);
                     log.Add(cmd + " @" + s.Clock + " | " + string.Join(";", ev));
                     AssertInvariants(s);
                 }
