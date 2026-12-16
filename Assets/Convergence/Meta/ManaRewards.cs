@@ -55,7 +55,7 @@ namespace Convergence.Meta
                     BattleFactory.GrantOne(c, s, paid, gear.Id);
                     rep.Merge(paid);
                 }
-                rep.BonusRewards.Add($"{HalcyonFindDust:N0} {DustEconomy.DustName}{(gear != null ? " and " + gear.Name : "")}: found in the ruins of {theme.Name}");
+                rep.BonusRewards.Add($"{PlayerFormat.Count(HalcyonFindDust)} {DustEconomy.DustName}{(gear != null ? " and " + gear.Name : "")}: found in the ruins of {theme.Name}");
             }
         }
 

@@ -1,4 +1,5 @@
 using System;
+using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 
@@ -59,9 +60,9 @@ namespace Convergence.Meta
             if (dust <= 0) return Result.Fail(c.Ui("result/pick-an-amount"));
             if (Room(c, s) < dust) return Result.Fail(c.Ui("result/cant-hold-dust", ("dust", DustName)));
             int gold = GoldFor(dust);
-            if (Purse.Pay(c, s, gold, c.Ui("result/gold-short-for-dust", ("gold", gold.ToString("N0")), ("n", dust.ToString("N0")), ("dust", DustName))) is var paid && !paid.Ok) return paid;
+            if (Purse.Pay(c, s, gold, c.Ui("result/gold-short-for-dust", ("gold", PlayerFormat.Count(gold)), ("n", PlayerFormat.Count(dust)), ("dust", DustName))) is var paid && !paid.Ok) return paid;
             s.AddItem(DustId, dust);
-            return Result.Success(c.Ui("result/exchanged-dust", ("gold", gold.ToString("N0")), ("n", dust.ToString("N0")), ("dust", DustName)));
+            return Result.Success(c.Ui("result/exchanged-dust", ("gold", PlayerFormat.Count(gold)), ("n", PlayerFormat.Count(dust)), ("dust", DustName)));
         }
 
         /// <summary>Shards <paramref name="dust"/> Dust refines into, floored to a whole Shard.</summary>
@@ -78,11 +79,11 @@ namespace Convergence.Meta
             if (s == null) return Result.Fail(c.Ui("result/no-save"));
             if (shards <= 0) return Result.Fail(c.Ui("result/pick-an-amount"));
             int dust = shards * DustPerShard;
-            if (Have(s) < dust) return Result.Fail(c.Ui("result/dust-short", ("dust", DustName), ("n", (dust - Have(s)).ToString("N0"))));
+            if (Have(s) < dust) return Result.Fail(c.Ui("result/dust-short", ("dust", DustName), ("n", PlayerFormat.Count(dust - Have(s)))));
             if (DiamondExchange.Room(c, s) < shards) return Result.Fail(c.Ui("result/cant-hold-shards", ("shards", ShardText.Plural)));
             s.AddItem(DustId, -dust);
             DiamondExchange.Add(s, shards); // GG-T702: into the account wallet once the save was moved
-            return Result.Success(c.Ui("result/refined", ("n", dust.ToString("N0")), ("dust", DustName), ("amount", ShardText.Of(shards))));
+            return Result.Success(c.Ui("result/refined", ("n", PlayerFormat.Count(dust)), ("dust", DustName), ("amount", ShardText.Of(shards))));
         }
     }
 }

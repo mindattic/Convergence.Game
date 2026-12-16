@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
@@ -37,7 +38,7 @@ namespace Convergence.App
                 bool featured = SummonReveal.IsFeatured(banner, p);
                 Ui.Card(list, def?.Id, def?.Name ?? p.ClassId, out var col, "summon-history-" + i);
                 Ui.Caption(SummonReveal.Badge(p, featured), col, p.Result == PullResult.New ? "gold" : "good");
-                string when = p.Utc.ToLocalTime().ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture);
+                string when = PlayerFormat.Stamp(p.Utc.ToLocalTime());
                 string paid = string.IsNullOrEmpty(p.Paid) ? "" : " · " + p.Paid;
                 Ui.Caption($"{when} · {banner?.Name ?? p.BannerId ?? UiText.Get("summon/standard")}{paid}", col, "dim");
             }

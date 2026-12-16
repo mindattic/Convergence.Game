@@ -94,14 +94,7 @@ namespace Convergence.Meta
 
         /// <summary>The snapshot description shown in Play Games' own saved-games list.</summary>
         public static string Description(SaveData s) =>
-            s == null ? "" : $"{s.Name} · {s.Roster?.Count ?? 0} heroes · {PlayTime(s.PlaySeconds)} played";
-
-        /// <summary>"3:07" style hours:minutes, the same as the Load Game list.</summary>
-        public static string PlayTime(double seconds)
-        {
-            var t = TimeSpan.FromSeconds(Math.Max(0, seconds));
-            return $"{(int)t.TotalHours}:{t.Minutes:00}";
-        }
+            s == null ? "" : $"{s.Name} · {s.Roster?.Count ?? 0} heroes · {PlayerFormat.PlayTime(s.PlaySeconds)} played";
 
         /// <summary>Local save vs its cloud copy. The newer one wins by <c>UpdatedUtc</c>; a newer cloud copy is only ever
         /// offered, never applied or merged on its own. <paramref name="local"/> may be null (a slot empty on this device).</summary>
@@ -235,9 +228,9 @@ namespace Convergence.Meta
         /// cloud copy's time already in the player's own time zone (the App converts; Meta has no time-zone policy).</summary>
         public static string OfferQuestion(ContentDb c, CloudSnapshotInfo cloud, DateTime cloudLocalTime, SaveData local)
         {
-            string when = cloudLocalTime.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture);
-            return local == null ? c.Ui("cloud-save/offer", ("when", when), ("played", PlayTime(cloud.PlaySeconds)))
-                : c.Ui("cloud-save/offer-replace", ("when", when), ("played", PlayTime(cloud.PlaySeconds)), ("local", PlayTime(local.PlaySeconds)));
+            string when = PlayerFormat.Stamp(cloudLocalTime);
+            return local == null ? c.Ui("cloud-save/offer", ("when", when), ("played", PlayerFormat.PlayTime(cloud.PlaySeconds)))
+                : c.Ui("cloud-save/offer-replace", ("when", when), ("played", PlayerFormat.PlayTime(cloud.PlaySeconds)), ("local", PlayerFormat.PlayTime(local.PlaySeconds)));
         }
     }
 

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Meta;
@@ -103,7 +104,7 @@ namespace Convergence.App
             var next = HubScreen.NextStage(App.Content, s);
             var stage = next != null ? App.Content.TryStage(next)?.Name : null;
             if (stage != null) Ui.Caption(stage, card);
-            Ui.Caption(UiText.Get("title/continue-line", ("time", TimeSpan.FromSeconds(s.PlaySeconds).ToString(@"h\:mm")), ("date", s.UpdatedUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm"))), card, "dim"); // GG-T566: explicit under the invariant culture
+            Ui.Caption(UiText.Get("title/continue-line", ("time", PlayerFormat.PlayTime(s.PlaySeconds)), ("date", PlayerFormat.Stamp(s.UpdatedUtc.ToLocalTime()))), card, "dim");
             var faces = Ui.El("row", card);
             Ui.Margin(faces, top: Space.S8);
             foreach (var id in s.Party)

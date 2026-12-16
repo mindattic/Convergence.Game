@@ -165,7 +165,7 @@ namespace Convergence.Meta
             if (Def(c, station) == null) return "";
             var next = Next(c, s, station);
             string now = Current(c, s, station);
-            return next == null ? now : $"{now} — next: {next.Name}, {next.Cost:N0} G";
+            return next == null ? now : $"{now} — next: {next.Name}, {PlayerFormat.Gold(next.Cost)}";
         }
     }
 }

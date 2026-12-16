@@ -1,4 +1,5 @@
 using System;
+using Convergence.Core;
 using Convergence.Core.Content;
 
 namespace Convergence.Meta
@@ -48,7 +49,7 @@ namespace Convergence.Meta
             why = null;
             if (Exempt(s) || Points(s, now) >= LaunchCost) return true;
             var wait = NextIn(s, now);
-            why = c.Ui("stamina/exhausted", ("wait", $"{(int)wait.TotalMinutes}:{wait.Seconds:00}"));
+            why = c.Ui("stamina/exhausted", ("wait", PlayerFormat.Countdown(wait)));
             return false;
         }
 

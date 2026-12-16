@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Convergence.Core;
 using Convergence.Core.Content;
 
 namespace Convergence.Meta
@@ -56,7 +57,7 @@ namespace Convergence.Meta
 
         /// <summary>"175 G" — the price tag every paywall button shows, plus "· ready in 2 min" when the job's wait is long
         /// enough to matter (GG-T519: a bare "· 1s" read as nothing a new player could decode).</summary>
-        public static string Tag(ContentDb c, PaywallKind kind, SaveData s) => $"{Cost(kind, s):N0} G" + WaitSuffix(c, Duration(kind, s));
+        public static string Tag(ContentDb c, PaywallKind kind, SaveData s) => PlayerFormat.Gold(Cost(kind, s)) + WaitSuffix(c, Duration(kind, s));
 
         /// <summary>Waits shorter than this play out as a brief progress bar and go unmentioned in the price tag.</summary>
         public const double NotableWaitSeconds = 5;
@@ -113,7 +114,7 @@ namespace Convergence.Meta
                     else if (!arrived.Ok && job.Paid > 0)
                     {
                         s.Gold += job.Paid;
-                        return Result.Fail(c.Ui("paywall/refunded", ("why", arrived.Message ?? c.Ui("paywall/fizzled")), ("gold", job.Paid.ToString("N0"))));
+                        return Result.Fail(c.Ui("paywall/refunded", ("why", arrived.Message ?? c.Ui("paywall/fizzled")), ("gold", PlayerFormat.Count(job.Paid))));
                     }
                     return arrived;
                 case PaywallKind.RestedRefill: RestedPool.Fill(s, now); return Result.Success(c.Ui("paywall/rested"));

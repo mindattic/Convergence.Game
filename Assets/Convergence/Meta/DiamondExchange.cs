@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
+using Convergence.Core;
 using Convergence.Core.Content;
 
 namespace Convergence.Meta
@@ -26,10 +26,10 @@ namespace Convergence.Meta
     }
 
     /// <summary>A count with its noun: "1 Summon Ticket", "1,250 Mana Shards". The commas are the same on every device, as
-    /// the App's Ui.Count writes them.</summary>
+    /// <see cref="PlayerFormat.Count"/> writes them.</summary>
     public static class CountText
     {
-        public static string Of(int n, string one, string many) => $"{n.ToString("N0", CultureInfo.InvariantCulture)} {(n == 1 ? one : many)}";
+        public static string Of(int n, string one, string many) => $"{PlayerFormat.Count(n)} {(n == 1 ? one : many)}";
     }
 
     /// <summary>
@@ -103,7 +103,7 @@ namespace Convergence.Meta
             long gold = GoldForLong(short_);
             if (gold > 0 && (long)s.Gold - Math.Max(0, keepGold) < gold)
             {
-                return Result.Fail(c.Ui("result/shards-short", ("shards", ShardText.Plural), ("n", short_.ToString("N0")), ("gold", gold.ToString("N0"))));
+                return Result.Fail(c.Ui("result/shards-short", ("shards", ShardText.Plural), ("n", PlayerFormat.Count(short_)), ("gold", PlayerFormat.Count(gold))));
             }
             return Result.Success();
         }
@@ -124,7 +124,7 @@ namespace Convergence.Meta
         public static Result Pay(ContentDb c, SaveData s, int price, int keepGold = 0) => Pay(c, s, price, out _, keepGold);
 
         /// <summary>"25 Shards (or 150 G)": the label every Shard-priced button shows (GG-T568: the short name fits a button).</summary>
-        public static string Label(int price) => $"{ShardText.Of(price)} (or {GoldFor(price):N0} G)";
+        public static string Label(int price) => $"{ShardText.Of(price)} (or {PlayerFormat.Gold(GoldFor(price))})";
 
         /// <summary>The most Diamonds the bag can hold (the item's MaxStack).</summary>
         public static int Cap(ContentDb c) => c?.TryItem(Crafting.DiamondId)?.MaxStack ?? int.MaxValue;
@@ -142,10 +142,10 @@ namespace Convergence.Meta
             if (diamonds <= 0) return Result.Fail(c.Ui("result/pick-an-amount"));
             if (Room(c, s) < diamonds) return Result.Fail(c.Ui("result/cant-hold-shards", ("shards", ShardText.Plural)));
             long gold = GoldForLong(diamonds);
-            if (diamonds > MaxBuy(c, s)) return Result.Fail(c.Ui("result/gold-short-for", ("gold", gold.ToString("N0")), ("amount", ShardText.Of(diamonds))));
+            if (diamonds > MaxBuy(c, s)) return Result.Fail(c.Ui("result/gold-short-for", ("gold", PlayerFormat.Count(gold)), ("amount", ShardText.Of(diamonds))));
             s.Gold -= (int)gold;
             Add(s, diamonds);
-            return Result.Success(c.Ui("result/exchanged", ("gold", gold.ToString("N0")), ("amount", ShardText.Of(diamonds))));
+            return Result.Success(c.Ui("result/exchanged", ("gold", PlayerFormat.Count(gold)), ("amount", ShardText.Of(diamonds))));
         }
 
         /// <summary>Adds Diamonds bought with real money (or a refund), up to the bag's cap.</summary>
@@ -254,7 +254,7 @@ namespace Convergence.Meta
             p == null ? c.Ui("store/no-such-product")
             : StoreCatalog.CanBuy(w, p) ? null
             : p.Type == ProductType.NonConsumable ? c.Ui("iap/owned", ("product", p.Name))
-            : c.Ui("store/account-limit", ("product", p.Name), ("n", p.AccountLimit.ToString("N0")));
+            : c.Ui("store/account-limit", ("product", p.Name), ("n", PlayerFormat.Count(p.AccountLimit)));
 
         /// <summary>What a granted purchase added, for its toast: "+300 Mana Shards, +5 Summon Tickets, 1 new cosmetic",
         /// "Unit frames bundle unlocked".</summary>

@@ -1,4 +1,5 @@
 using System;
+using Convergence.Core;
 using Convergence.Meta;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -142,7 +143,7 @@ namespace Convergence.App
             Ui.TapTip(Ui.Gauge(RestedPool.Exempt(s) ? 1f : pts / (float)RestedPool.Max, w), "rested", acts: false); // GG-T2767
             if (RestedPool.Exempt(s) || pts >= RestedPool.Max) return;
             var next = RestedPool.NextIn(s, now);
-            Ui.Caption(UiText.Get("paywall/next", ("time", $"{(int)next.TotalMinutes}:{next.Seconds:00}")), w, "dim");
+            Ui.Caption(UiText.Get("paywall/next", ("time", PlayerFormat.Countdown(next))), w, "dim");
             // The price has its own line: the side window is too narrow for "Refill · price" on one button (GG-T400).
             Ui.Caption(Paywall.Tag(GameApp.I.Content, PaywallKind.RestedRefill, s), w, "dim").style.marginTop = Space.S8;
             var b = RowIcon.IconButton(UiText.Get("paywall/refill"), RowKind.Shop, () => Refill(refresh), "btn--small", w);

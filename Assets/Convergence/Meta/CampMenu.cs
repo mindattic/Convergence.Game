@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
+using Convergence.Core;
 using Convergence.Core.Content;
 
 namespace Convergence.Meta
@@ -107,7 +107,7 @@ namespace Convergence.Meta
             Keeper(Shop, c.Ui("vendor/merchant/name"), CampGroup.Shop, CampNpcs.Merchant, true);
             if (Features.DiamondStore)
                 Add(Diamonds, ShardText.Store, CampGroup.Shop, CampUnlocks.DiamondStoreOpen(s), CampUnlocks.StationHint(c, CampUnlocks.Summon),
-                    $"{Count(DiamondExchange.Have(s))} {ShardText.Plural}");
+                    $"{PlayerFormat.Count(DiamondExchange.Have(s))} {ShardText.Plural}");
 
             Add(Items, c.Ui("camp/tile/items"), CampGroup.Craft);
             Keeper(Blacksmith, c.Ui("vendor/blacksmith/name"), CampGroup.Craft, CampNpcs.Blacksmith, true);
@@ -162,7 +162,5 @@ namespace Convergence.Meta
             int best = s.Crucible.BestFor(mode);
             return c.Ui(best == 1 ? "camp/value/best-one" : "camp/value/best", ("n", best));
         }
-
-        private static string Count(int n) => n.ToString("N0", CultureInfo.InvariantCulture);
     }
 }

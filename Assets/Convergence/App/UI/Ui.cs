@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Meta;
@@ -668,7 +669,7 @@ namespace Convergence.App
         /// <summary>GG-T3333: the growing, shrinking column a card or row puts beside its picture (<see cref="Shrink"/>).</summary>
         public static VisualElement ShrinkCol(VisualElement parent) => Shrink(El("col grow", parent));
 
-        public static string Gold(int g) => Count(g) + " G";
+        public static string Gold(int g) => PlayerFormat.Gold(g);
         /// <summary>GG-T2409: the one gold readout (R1): the coin icon at the inline icon size, then the count as
         /// <see cref="Gold"/> writes it ("5,000 G") in the header-gold style. The hub and sub-page headers
         /// (<see cref="Currencies"/>) and the battle header add it the same way; returns the label so a live count can update it.</summary>
@@ -683,9 +684,8 @@ namespace Convergence.App
             return label;
         }
 
-        /// <summary>A whole count with thousands commas ("1,250"), the same on every device: the phone's own culture
-        /// would print "1.250" or a narrow no-break space the game font may not have.</summary>
-        public static string Count(int n) => n.ToString("N0", System.Globalization.CultureInfo.InvariantCulture);
+        /// <summary>A whole count with thousands commas ("1,250"), the same on every device (<see cref="PlayerFormat.Count"/>).</summary>
+        public static string Count(int n) => PlayerFormat.Count(n);
 
         /// <summary>FF-style menu row: optional icon, label, right-aligned value, flush left: no pointing-hand cursor and
         /// no gutter for one on any platform (GG-T2763); the selected row's pressed-in well is the focus mark. Select-then-confirm (GG-T1923): a tap on a row that isn't selected selects it (it shows

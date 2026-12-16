@@ -87,7 +87,7 @@ namespace Convergence.Meta
                 if (r.Ok) { done++; spent += cost; }
             }
             if (done == 0) return Result.Fail(c.Ui("result/not-enough-gold"));
-            return Result.Success(c.Ui(done == 1 ? "result/repaired-pieces-one" : "result/repaired-pieces", ("n", done), ("gold", spent.ToString("N0"))));
+            return Result.Success(c.Ui(done == 1 ? "result/repaired-pieces-one" : "result/repaired-pieces", ("n", done), ("gold", PlayerFormat.Count(spent))));
         }
 
         /// <summary>One equipped piece that wears (weapon or armor) and how worn it is.</summary>

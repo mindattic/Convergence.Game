@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Convergence.Core;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Meta;
@@ -48,7 +49,7 @@ namespace Convergence.App
                 if (damaged) row.Q<Label>("label")?.AddToClassList("bad");
                 if (s != null)
                 {
-                    Ui.Note(UiText.Get("saves/slot-note", ("n", s.Roster.Count), ("time", TimeSpan.FromSeconds(s.PlaySeconds).ToString(@"h\:mm")), ("date", s.UpdatedUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm"))), w); // GG-T566: explicit under the invariant culture
+                    Ui.Note(UiText.Get("saves/slot-note", ("n", s.Roster.Count), ("time", PlayerFormat.PlayTime(s.PlaySeconds)), ("date", PlayerFormat.Stamp(s.UpdatedUtc.ToLocalTime()))), w);
                 }
             }
             // GG-T608: on a new device (or after a reinstall) the empty slots fill from the Play Games cloud.
