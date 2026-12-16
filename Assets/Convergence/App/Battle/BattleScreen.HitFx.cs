@@ -14,7 +14,7 @@ namespace Convergence.App
         {
             if (hitFx == null || hitFx.parent == null)
             {
-                hitFx = new HitFxPlayer();
+                hitFx = new HitFxPlayer((App.Content.HitFx ?? new HitFxSheet()).ParticleCap);
                 board.FxLayer.Add(hitFx);
             }
             return hitFx;

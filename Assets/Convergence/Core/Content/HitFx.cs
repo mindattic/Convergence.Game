@@ -59,6 +59,9 @@ namespace Convergence.Core.Content
 
         /// <summary>Profile id for a hit nothing else resolves.</summary>
         public string Default = "default";
+        /// <summary>Size of the battle's pooled particle emitter: debris from every live hit shares it, and a burst that
+        /// finds it full is cut short. Four simultaneous monster hits fit inside it (GG-T3139).</summary>
+        public int ParticleCap = 48;
         public List<HitFxProfile> Profiles = new List<HitFxProfile>();
         public Dictionary<string, string> Weapons = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         public Dictionary<string, string> Types = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
@@ -96,6 +99,7 @@ namespace Convergence.Core.Content
         {
             var s = db.HitFx;
             if (s == null || s.Profiles.Count == 0) return; // fixtures without the table
+            if (s.ParticleCap < 16 || s.ParticleCap > 128) p.Add($"hitfx: ParticleCap {s.ParticleCap} out of range [16, 128]");
             var ids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach (var f in s.Profiles)
             {
@@ -117,7 +121,7 @@ namespace Convergence.Core.Content
                 if (f.Ease == null || !Eases.Contains(f.Ease)) p.Add($"{w}: Ease '{f.Ease}' is not an easing token");
                 if (f.Particles == null || !ParticleKinds.Contains(f.Particles)) p.Add($"{w}: unknown Particles '{f.Particles}'");
                 else if ((f.Particles == "none") != (f.ParticleCount == 0)) p.Add($"{w}: Particles '{f.Particles}' with ParticleCount {f.ParticleCount}");
-                if (f.ParticleCount < 0 || f.ParticleCount > 48) p.Add($"{w}: ParticleCount {f.ParticleCount} out of range [0, 48]");
+                if (f.ParticleCount < 0 || f.ParticleCount > s.ParticleCap) p.Add($"{w}: ParticleCount {f.ParticleCount} out of range [0, {s.ParticleCap}]");
                 if (f.Mark == null || !Marks.Contains(f.Mark)) p.Add($"{w}: unknown Mark '{f.Mark}'");
                 if (!IsTint(f.Tint)) p.Add($"{w}: Tint '{f.Tint}' is not steel, white, element or #RRGGBB");
                 if (f.Accent != null && !IsTint(f.Accent)) p.Add($"{w}: Accent '{f.Accent}' is not steel, white, element or #RRGGBB");

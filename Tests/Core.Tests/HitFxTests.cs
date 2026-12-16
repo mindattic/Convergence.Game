@@ -137,6 +137,36 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void Monster_attack_types_each_draw_a_colour_of_their_own()
+        {
+            // GG-T3139: monsters read as their natural attack and apart from the hero weapons: each physical attack type
+            // has its own tint, none steel/white and none a weapon's; magic keeps the hit's element colour.
+            var types = new[] { "slash", "pierce", "blunt", "slam", "claw", "bite", "sting", "lash", "projectile" };
+            var tints = types.Select(t => Real.HitFx.ForType(t).Tint.ToUpperInvariant()).ToList();
+            Assert.That(tints.Distinct().Count(), Is.EqualTo(types.Length), string.Join(", ", tints));
+            Assert.That(tints, Has.None.EqualTo("STEEL").And.None.EqualTo("WHITE").And.None.EqualTo("ELEMENT"));
+            var weaponTints = Real.HitFx.Weapons.Values.Select(id => Real.HitFx.Profile(id).Tint.ToUpperInvariant()).ToList();
+            Assert.That(tints.Intersect(weaponTints), Is.Empty);
+            Assert.That(Real.HitFx.ForType("magic").Tint, Is.EqualTo("element"));
+        }
+
+        [Test]
+        public void Four_simultaneous_monster_hits_fit_the_particle_cap()
+        {
+            var fx = Real.HitFx;
+            foreach (var t in Real.AttackTypes.Types)
+                Assert.That(fx.ForType(t.Id).ParticleCount * 4, Is.LessThanOrEqualTo(fx.ParticleCap), t.Id);
+            var p = new List<string>();
+            var s = Sheet();
+            s.ParticleCap = 8;
+            s.Profile("slash").Particles = "sparks";
+            s.Profile("slash").ParticleCount = 10;
+            p.AddRange(Problems(s));
+            Assert.That(p, Has.Some.Contains("ParticleCap 8 out of range"));
+            Assert.That(p, Has.Some.Contains("slash: ParticleCount 10 out of range [0, 8]"));
+        }
+
+        [Test]
         public void Weapon_profiles_follow_the_design()
         {
             var fx = Real.HitFx;

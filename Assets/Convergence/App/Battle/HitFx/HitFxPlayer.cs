@@ -19,7 +19,7 @@ namespace Convergence.App
     /// GG-T3131 (GG-T3128 step 3): the procedural hit-FX renderer, one per BattleScreen, on its own element in
     /// <see cref="BoardView.FxLayer"/>. <see cref="Play"/> draws a <see cref="HitFxProfile"/> from an attacker point to a
     /// target point: tapered gradient strokes (white-hot core, tint body, soft glow) that sweep and trail off, an impact
-    /// flash and ring, the profile's mark and a burst from a pooled particle emitter capped at <see cref="MaxParticles"/>.
+    /// flash and ring, the profile's mark and a burst from a pooled particle emitter capped at hitfx.json's ParticleCap.
     /// Everything is a closed-form function of time since Play (particles too), so a frame can be held for capture
     /// (<see cref="Hold"/>). Motions dispatch through one switch onto one parameterised curve (an elliptical/spiral arc
     /// whose pivot may travel): the arc family (Arc, Chop, Reap, Sweep), the drives (Thrust, Flurry, Prongs, Jab), the
@@ -31,7 +31,6 @@ namespace Convergence.App
     /// </summary>
     public sealed class HitFxPlayer : VisualElement
     {
-        public const int MaxParticles = 48;
         private const int MaxHits = 8, Samples = 40;
         /// <summary>A profile's Radius 1 in board px.</summary>
         private const float Reach = BoardView.Tile * 0.95f;
@@ -68,15 +67,16 @@ namespace Convergence.App
         }
 
         private readonly Hit[] hits = new Hit[MaxHits];
-        private readonly Particle[] bits = new Particle[MaxParticles];
+        private readonly Particle[] bits;
         private readonly HitFxMesh mesh = new HitFxMesh();
         private readonly Vector2[] pts = new Vector2[Samples], aux = new Vector2[Samples];
         private readonly float[] wid = new float[Samples], alp = new float[Samples], w2 = new float[Samples], a2 = new float[Samples];
         private readonly System.Random rng = new System.Random(3131);
         private float? held;
 
-        public HitFxPlayer()
+        public HitFxPlayer(int particleCap)
         {
+            bits = new Particle[Mathf.Max(1, particleCap)];
             name = "hit-fx";
             pickingMode = PickingMode.Ignore;
             style.position = Position.Absolute;
@@ -138,7 +138,7 @@ namespace Convergence.App
         public void Clear()
         {
             for (int i = 0; i < MaxHits; i++) hits[i].Live = false;
-            for (int i = 0; i < MaxParticles; i++) bits[i].Live = false;
+            for (int i = 0; i < bits.Length; i++) bits[i].Live = false;
             held = null;
             MarkDirtyRepaint();
         }
@@ -150,7 +150,7 @@ namespace Convergence.App
             float now = Now;
             for (int i = 0; i < MaxHits; i++)
                 if (hits[i].Live) { if (now - hits[i].T0 > hits[i].Life) hits[i].Live = false; else any = true; }
-            for (int i = 0; i < MaxParticles; i++)
+            for (int i = 0; i < bits.Length; i++)
                 if (bits[i].Live) { if (now - bits[i].T0 > bits[i].Life) bits[i].Live = false; else any = true; }
             if (any || dirty) { dirty = any; MarkDirtyRepaint(); }
         }
@@ -482,11 +482,11 @@ namespace Convergence.App
 
         private float Rand(float lo, float hi) => lo + (float)rng.NextDouble() * (hi - lo);
 
-        /// <summary>A free particle slot, or -1 when all <see cref="MaxParticles"/> are flying (the burst is cut short).</summary>
+        /// <summary>A free particle slot, or -1 when every pooled particle is flying (the burst is cut short).</summary>
         private int FreeBit()
         {
             float now = Now;
-            for (int i = 0; i < MaxParticles; i++)
+            for (int i = 0; i < bits.Length; i++)
                 if (!bits[i].Live || now - bits[i].T0 > bits[i].Life) return i;
             return -1;
         }
@@ -601,7 +601,7 @@ namespace Convergence.App
             float now = Now;
             for (int i = 0; i < MaxHits; i++)
                 if (hits[i].Live && now >= hits[i].T0) DrawHit(hits[i], now - hits[i].T0);
-            for (int i = 0; i < MaxParticles; i++)
+            for (int i = 0; i < bits.Length; i++)
             {
                 float t = now - bits[i].T0;
                 if (bits[i].Live && t >= 0f && t <= bits[i].Life) DrawParticle(bits[i], t);
