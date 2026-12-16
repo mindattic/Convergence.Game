@@ -43,6 +43,10 @@ namespace Convergence.App
         /// <summary>GG-T2190: the debris shed smaller and denser, with no discrete chunk bursts, so it reads as a soft
         /// continuous tail (still the Somnolith's disintegrating mass) rather than falling rocks.</summary>
         private const float ShardsPerSecond = 16f, GlowShare = 0.2f, ShellRadius = 0.45f;
+        /// <summary>GG-T3153: the glowing share of the wake is crystal splinters on their own seed, a little larger than
+        /// the rock and lit harder than the crust so the film and inner light still read at a few pixels.</summary>
+        private const float SplinterMin = 0.005f, SplinterMax = 0.014f, SplinterGlow = 3f;
+        private const int SplinterSeed = 3153;
         private const float ShardMin = 0.003f, ShardMax = 0.012f;
         private const float Speed = 0.02f, SpeedSpread = 0.5f, Fall = 0.05f, SpinMin = 30f, SpinMax = 180f;
         private const float Life = 6f, FadeSeconds = 1.5f;
@@ -62,10 +66,10 @@ namespace Convergence.App
         private const float OffsetX = -50000f; // far from the Moon rig, the VFX rig and anything else
 
         private Transform pivot;
-        private ParticleSystem debris, dust;
+        private ParticleSystem debris, dust, splinters;
         /// <summary>GG-T3150: the crystal crust's anchors, computed once, and its material (null without a crust).</summary>
         private CrustAnchor[] anchors;
-        private Material crustMat, bodyMat;
+        private Material crustMat, bodyMat, splinterMat;
         private bool started;
 
         protected override int CullLayer => Layer;
@@ -111,6 +115,7 @@ namespace Convergence.App
             var rocks = RockMeshes(4);
             debris = SteadyDebris(shardMat, rocks);
             dust = Dust(shardMat, rocks);
+            splinters = Splinters();
             Pose();
         }
 
@@ -141,16 +146,7 @@ namespace Convergence.App
             go.transform.SetParent(pivot, false);
             go.AddComponent<MeshFilter>().sharedMesh = mesh;
             var r = go.AddComponent<MeshRenderer>();
-            crustMat = new Material(shader);
-            crustMat.SetColor("_DeepColor", ShardRig.CommonDeep);
-            crustMat.SetColor("_InnerColor", ShardRig.CommonInner);
-            crustMat.SetFloat("_Film", ShardRig.CommonFilm);
-            crustMat.SetFloat("_FilmMix", CrustFilmMix);
-            crustMat.SetFloat("_Glow", CrustGlow);
-            crustMat.SetFloat("_Veins", CrustVeins);
-            crustMat.SetFloat("_Ceiling", CrustCeiling);
-            crustMat.SetColor("_RimColor", ManaBlue);
-            crustMat.SetVector("_KeyDir", ViewToWorld(KeyFrom));
+            crustMat = CrystalMaterial(shader);
             crustMat.SetFloat("_Flesh", FleshBand);
             crustMat.SetColor("_FleshColor", FleshLit);
             crustMat.SetColor("_FleshDeep", FleshDeep);
@@ -158,6 +154,22 @@ namespace Convergence.App
             NoShadows(r);
             Debug.Log($"[Somnolith] crust: {anchors.Length} anchors, {clusters} clusters, {mesh.vertexCount} verts, " +
                 $"{mesh.GetIndexCount(0) / 3} tris, {watch.ElapsedMilliseconds} ms");
+        }
+
+        /// <summary>The crust's crystal look: the common shard colours with the crust's glow, veins, film and ceiling.</summary>
+        private static Material CrystalMaterial(Shader shader)
+        {
+            var m = new Material(shader);
+            m.SetColor("_DeepColor", ShardRig.CommonDeep);
+            m.SetColor("_InnerColor", ShardRig.CommonInner);
+            m.SetFloat("_Film", ShardRig.CommonFilm);
+            m.SetFloat("_FilmMix", CrustFilmMix);
+            m.SetFloat("_Glow", CrustGlow);
+            m.SetFloat("_Veins", CrustVeins);
+            m.SetFloat("_Ceiling", CrustCeiling);
+            m.SetColor("_RimColor", ManaBlue);
+            m.SetVector("_KeyDir", ViewToWorld(KeyFrom));
+            return m;
         }
 
         /// <summary>GG-T3152: turns on the body's vein ridges and their pulse, breathing at the crust's own rate on the same
@@ -194,17 +206,35 @@ namespace Convergence.App
             return m;
         }
 
-        /// <summary>The steady debris: a fixed-step colour gradient sampled at random marks GlowShare of the shards
-        /// (red 1 = glowing) and the shard shader adds the blue emission only to those.</summary>
+        /// <summary>The steady debris: dark rock only (red 0 = unglowing); the glow is the <see cref="Splinters"/>'.</summary>
         private ParticleSystem SteadyDebris(Material mat, Mesh[] rocks)
         {
-            var flag = new Gradient { mode = GradientMode.Fixed };
-            flag.SetKeys(new[] { new GradientColorKey(Palette.Black, 1f - GlowShare), new GradientColorKey(Palette.White, 1f) },
-                new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(1f, 1f) });
-            var ps = Shards("Debris", mat, rocks, ShardMin, ShardMax,
-                new ParticleSystem.MinMaxGradient(flag) { mode = ParticleSystemGradientMode.RandomColor });
+            var ps = Shards("Debris", mat, rocks, ShardMin, ShardMax, new ParticleSystem.MinMaxGradient(Palette.Black));
             var em = ps.emission;
             em.rateOverTime = ShardsPerSecond;
+            return ps;
+        }
+
+        /// <summary>GG-T3153: the crystal splinters, <see cref="ShardSculpture"/>'s orbiting fragments on a second
+        /// ShardCrystal instance (no flesh), shed at GlowShare of the shard rate. The opaque shader ignores particle alpha,
+        /// so each shrinks to nothing over its last FadeSeconds instead. Null when the shader is missing.</summary>
+        private ParticleSystem Splinters()
+        {
+            var shader = Resources.Load<Shader>("Shaders/ShardCrystal");
+            if (shader == null) return null;
+            var built = ShardSculpture.Build(Seed);
+            var fragments = new Mesh[built.Length - 2];
+            System.Array.Copy(built, 2, fragments, 0, fragments.Length);
+            splinterMat = CrystalMaterial(shader);
+            splinterMat.SetFloat("_Glow", SplinterGlow);
+            var ps = Shards("Splinters", splinterMat, fragments, SplinterMin, SplinterMax, new ParticleSystem.MinMaxGradient(Palette.White));
+            ps.randomSeed = SplinterSeed;
+            var em = ps.emission;
+            em.rateOverTime = ShardsPerSecond * GlowShare;
+            var size = ps.sizeOverLifetime;
+            size.enabled = true;
+            size.size = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(new Keyframe(0f, 1f),
+                new Keyframe(1f - FadeSeconds / Life, 1f), new Keyframe(1f, 0f)));
             return ps;
         }
 
@@ -336,6 +366,7 @@ namespace Convergence.App
             pivot.localRotation = PoseAt(t);
             if (crustMat != null) crustMat.SetFloat("_Phase", t);
             if (bodyMat != null) bodyMat.SetFloat("_Phase", t);
+            if (splinterMat != null) splinterMat.SetFloat("_Phase", t);
         }
 
         /// <summary>Moves the satellite and its debris on by <paramref name="dt"/> seconds with hand-stepped particles, so
@@ -346,6 +377,7 @@ namespace Convergence.App
             Pose();
             debris.Simulate(dt, true, !started, false);
             dust.Simulate(dt, true, !started, false);
+            if (splinters != null) splinters.Simulate(dt, true, !started, false);
             started = true;
         }
 
@@ -356,7 +388,8 @@ namespace Convergence.App
             if (rig == null) return null;
             int frames = Mathf.RoundToInt(seconds / step);
             for (int i = 0; i < frames; i++) rig.Advance(step);
-            Debug.Log($"[Build] Somnolith t={rig.t:0.00}s: {rig.debris.particleCount} shards, {rig.dust.particleCount} dust alive");
+            Debug.Log($"[Build] Somnolith t={rig.t:0.00}s: {rig.debris.particleCount} shards, {rig.dust.particleCount} dust, " +
+                $"{(rig.splinters != null ? rig.splinters.particleCount : 0)} splinters alive");
             return rig.RenderFrame(background);
         }
 
@@ -365,8 +398,8 @@ namespace Convergence.App
         protected override void Hold(bool held)
         {
             if (held != debris.isPlaying) return;
-            if (held) { debris.Pause(true); dust.Pause(true); }
-            else { debris.Play(true); dust.Play(true); }
+            if (held) { debris.Pause(true); dust.Pause(true); if (splinters != null) splinters.Pause(true); }
+            else { debris.Play(true); dust.Play(true); if (splinters != null) splinters.Play(true); }
         }
 
         protected override void Step(float dt)
@@ -383,7 +416,13 @@ namespace Convergence.App
             var rig = Ensure();
             if (rig == null) return;
             var em = rig.debris.emission;
-            em.rateOverTime = ShardsPerSecond * Mathf.Lerp(1f, 2.5f, Mathf.Clamp01(approach));
+            float shed = Mathf.Lerp(1f, 2.5f, Mathf.Clamp01(approach));
+            em.rateOverTime = ShardsPerSecond * shed;
+            if (rig.splinters != null)
+            {
+                var sem = rig.splinters.emission;
+                sem.rateOverTime = ShardsPerSecond * GlowShare * shed;
+            }
             ApplyDust(rig.dust, approach, wakeAngle);
         }
     }

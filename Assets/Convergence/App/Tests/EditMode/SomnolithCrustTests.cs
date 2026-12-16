@@ -93,6 +93,22 @@ namespace Convergence.App.Tests
         }
 
         /// <summary>GG-T3152: the satellite shader's veins are off unless a rig turns them on, so MoonRig's body is unchanged.</summary>
+        /// <summary>GG-T3153: the wake's splinters are the rig seed's sculpture fragments, the same every run.</summary>
+        [Test]
+        public void Splinters_AreTheSeedsFragments()
+        {
+            var a = ShardSculpture.Build(SomnolithRig.Seed);
+            var b = ShardSculpture.Build(SomnolithRig.Seed);
+            meshes.AddRange(a);
+            meshes.AddRange(b);
+            Assert.Greater(a.Length, 2);
+            for (int i = 2; i < a.Length; i++)
+            {
+                Assert.Greater(a[i].vertexCount, 0);
+                CollectionAssert.AreEqual(a[i].vertices, b[i].vertices);
+            }
+        }
+
         [Test]
         public void SatelliteVeins_DefaultOff()
         {
