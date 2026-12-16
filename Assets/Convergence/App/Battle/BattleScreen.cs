@@ -297,13 +297,13 @@ namespace Convergence.App
         {
             switch (s)
             {
-                case SlotStatus.Unaffordable: return UiText.Get("slot/charging");
-                case SlotStatus.Cooldown: return UiText.Get("slot/recharging");
-                case SlotStatus.OutOfCharges: return UiText.Get("slot/none-left");
-                case SlotStatus.Silenced: return UiText.Get("slot/silenced");
-                case SlotStatus.CastCapReached: return UiText.Get("slot/cast-cap");
+                case SlotStatus.Unaffordable: return UiText.Get("refuse/still-charging");
+                case SlotStatus.Cooldown: return UiText.Get("refuse/recharging");
+                case SlotStatus.OutOfCharges: return UiText.Get("refuse/none-left");
+                case SlotStatus.Silenced: return UiText.Get("refuse/silenced");
+                case SlotStatus.CastCapReached: return UiText.Get("refuse/too-many-spells");
                 case SlotStatus.Locked: return UiText.Get("slot/locked");
-                case SlotStatus.CannotAct: return UiText.Get("slot/cant-act");
+                case SlotStatus.CannotAct: return UiText.Get("refuse/cant-act");
                 case SlotStatus.Acted: return UiText.Get("input/party-acted"); // GG-T2445
                 case SlotStatus.TooLittleTime: return UiText.Get("slot/too-little", ("secs", BattleConfig.HeroActionSeconds.ToString("0.0"))); // GG-T311
                 case SlotStatus.NoTargets: return UiText.Get("slot/no-targets"); // GG-T501: a revive with nobody fallen, an Encore with nothing to copy

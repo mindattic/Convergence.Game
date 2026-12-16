@@ -45,7 +45,7 @@ namespace Convergence.Core.Battle
             foreach (var p in (clutchPlays ??= new ClutchPlayTracker(S)).Observe(e)) Emit(p);
         }
 
-        /// <summary>A content-authored line (a wave's line, a phase's announce, why a tame can't land), shown as written.</summary>
+        /// <summary>A content-authored line (a wave's line, a phase's announce), shown as written.</summary>
         private void Announce(string text, int unitId = -1) => Emit(new AnnounceEvent { Text = text, UnitId = unitId });
         private void Callout(string id, int unitId = -1, params (string Token, object Value)[] args) => Emit(new AnnounceEvent { Id = id, UnitId = unitId, Args = args });
         private static UnitRef Ref(Unit u) => new UnitRef(u.Id);

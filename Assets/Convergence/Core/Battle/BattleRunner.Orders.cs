@@ -43,7 +43,7 @@ namespace Convergence.Core.Battle
                     // A swap that can't happen (rooted, too heavy, unwalkable ground) refuses the order and spends nothing.
                     if (!SwapPlaces(S.UnitById(cmd.Targets[0]), S.UnitById(cmd.Targets[1])))
                     {
-                        Emit(new OrderRefusedEvent { OrderId = cmd.OrderId, Reason = "Won't budge" });
+                        Emit(new OrderRefusedEvent { OrderId = cmd.OrderId, Reason = "wont-budge" });
                         return;
                     }
                     break;

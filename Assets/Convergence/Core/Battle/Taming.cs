@@ -50,16 +50,17 @@ namespace Convergence.Core.Battle
         public const int BaseBond = 3, BondLevelStep = 5;
 
         /// <summary>Why this unit can't be tamed, or null when it can: a living enemy with no society (not Sentient, so it
-        /// can't pincer on its own), not a boss, not remains/an egg/a corpse, one tile and not a snake.</summary>
+        /// can't pincer on its own), not a boss, not remains/an egg/a corpse, one tile and not a snake. The reason is an id,
+        /// worded ui:tame/why/&lt;id&gt; (GG-T3198).</summary>
         public static string WhyNot(Unit u)
         {
-            if (u == null || !u.Alive) return "Nothing to tame";
-            if (u.Team != Team.Enemy) return "Not a foe";
-            if (u.IsRemains || u.IsEgg || u.IsCorpse) return "Nothing to tame";
-            if (u.IsBossLike) return "Too mighty to tame";
-            if (u.Def.HasTag("Sentient")) return "Too clever to tame";
-            if (u.IsMultiTile || u.IsSnakeMember) return "Too big to tame";
-            if (u.Def.HasTag("Untameable")) return "Can't be tamed";
+            if (u == null || !u.Alive) return "nothing-to-tame";
+            if (u.Team != Team.Enemy) return "not-a-foe";
+            if (u.IsRemains || u.IsEgg || u.IsCorpse) return "nothing-to-tame";
+            if (u.IsBossLike) return "too-mighty";
+            if (u.Def.HasTag("Sentient")) return "too-clever";
+            if (u.IsMultiTile || u.IsSnakeMember) return "too-big";
+            if (u.Def.HasTag("Untameable")) return "cant-be-tamed";
             return null;
         }
 

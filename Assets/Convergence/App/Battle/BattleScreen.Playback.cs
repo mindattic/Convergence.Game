@@ -244,7 +244,7 @@ namespace Convergence.App
                 case AnnounceEvent an when an.Id == "blocked-wall": wallBlocked = true; return null; // GG-T935: shown on the wall by its hit
                 case AnnounceEvent an when an.Id == "too-heavy": return TooHeavyAnim(an.UnitId, null); // GG-T892: a fizzled shove, pull or swap
                 case StepBlockedEvent sbh when sbh.Reason == "heavy": return TooHeavyAnim(-1, sbh.At); // GG-T892: a bot's drag step refused
-                case AnnounceEvent an: ShowBanner(an.Id != null ? UiText.Get((an.Refusal ? "refuse/" : "announce/") + an.Id, an.Args.Select(a => (a.Token, a.Value is UnitRef ur ? State.UnitById(ur.Id)?.Name : a.Value)).ToArray()) : an.Text); return Tween.Wait(Timing.Standard);
+                case AnnounceEvent an: ShowBanner(an.Id != null ? UiText.Get((an.Refusal ? "refuse/" : an.Untameable ? "tame/why/" : "announce/") + an.Id, an.Args.Select(a => (a.Token, a.Value is UnitRef ur ? State.UnitById(ur.Id)?.Name : a.Value)).ToArray()) : an.Text); return Tween.Wait(Timing.Standard);
                 case TriggeredEvent tr: return TriggeredAnim(tr);
                 case DodgedEvent dg: return DodgeAnim(dg);
                 case ResolveEvent rv: return ResolveAnim(rv);

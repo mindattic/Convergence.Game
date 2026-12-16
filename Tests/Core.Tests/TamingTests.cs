@@ -105,8 +105,8 @@ namespace Convergence.Tests
             var s = Board(db, 3, ("goblin", 1, 3), ("boss", 3, 0), ("bones", 2, 5), ("wolf", 5, 3));
             var tame = db.Abilities["tame"];
             var knight = Hero(s, "knight");
-            Assert.That(Taming.WhyNot(s.Units.First(u => u.Def.Id == "goblin")), Is.EqualTo("Too clever to tame"));
-            Assert.That(Taming.WhyNot(s.Units.First(u => u.Def.Id == "boss")), Is.EqualTo("Too mighty to tame"));
+            Assert.That(Taming.WhyNot(s.Units.First(u => u.Def.Id == "goblin")), Is.EqualTo("too-clever"));
+            Assert.That(Taming.WhyNot(s.Units.First(u => u.Def.Id == "boss")), Is.EqualTo("too-mighty"));
             Assert.That(Taming.WhyNot(s.Units.First(u => u.Def.Id == "bones")), Is.Not.Null);
             Assert.That(Taming.Tameable(Wolf(s)), Is.True);
             var picks = BattleEngine.ValidTargets(s, knight.Id, 0);

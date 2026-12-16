@@ -93,7 +93,7 @@ namespace Convergence.App
             if (!BattleEngine.LegalOrders(State).Exists(c => c.OrderId == def.Id))
             {
                 bool turnOrCharge = State.OrderCharges <= 0 || !TurnRules.OrdersAllowed(State);
-                RefuseOrder(turnOrCharge ? BattleEngine.OrderRefusal(State, new OrderCommand { OrderId = def.Id }) : UiText.Get("orders/no-target"));
+                RefuseOrder(turnOrCharge ? OrderRefusalText(BattleEngine.OrderRefusal(State, new OrderCommand { OrderId = def.Id })) : UiText.Get("orders/no-target"));
                 return;
             }
             if (def.Target == OrderTarget.None) { Commit(new OrderCommand { OrderId = def.Id }); return; }
@@ -104,6 +104,11 @@ namespace Convergence.App
             ShowBanner(OrderPrompt());
             SyncPanel();
         }
+
+        /// <summary>An order refusal id worded: ui:orders/refuse/&lt;id&gt;, except "used" (ui:orders/used, the card's own line) and a
+        /// Regroup that won't budge (ui:announce/wont-budge, the shove's own callout).</summary>
+        private static string OrderRefusalText(string id) =>
+            id == "used" ? UiText.Get("orders/used") : id == "wont-budge" ? UiText.Get("announce/wont-budge") : UiText.Get("orders/refuse/" + id);
 
         private void RefuseOrder(string why)
         {
@@ -230,7 +235,7 @@ namespace Convergence.App
 
         private IEnumerator OrderRefusedAnim(OrderRefusedEvent r)
         {
-            RefuseOrder(r.Reason);
+            RefuseOrder(OrderRefusalText(r.Reason));
             return null;
         }
 

@@ -40883,6 +40883,76 @@
         "context": "commander order refused"
       }
     },
+    "ui:orders/refuse/choose-a-foe": {
+      "key": "ui:orders/refuse/choose-a-foe",
+      "id": "description-ui-orders-refuse-choose-a-foe",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:79ef83dced012eafa835e57a513d2905a6c940ef6020c0ca21db75c23c5fe8f4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Choose a foe",
+        "context": "Battle banner when the Commander's order is refused: the order needs one living foe"
+      }
+    },
+    "ui:orders/refuse/choose-two-heroes": {
+      "key": "ui:orders/refuse/choose-two-heroes",
+      "id": "description-ui-orders-refuse-choose-two-heroes",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5d64b22be304e97a99dd970997df4e5ddc5672ec726cf9e24d3ca2c54c56731e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Choose two heroes",
+        "context": "Battle banner when the Commander's order is refused: the order needs two different heroes"
+      }
+    },
+    "ui:orders/refuse/not-now": {
+      "key": "ui:orders/refuse/not-now",
+      "id": "description-ui-orders-refuse-not-now",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bdd4d0ae4fc7af8e38dfca09dab4783ca1d261762d31f9f49d29646c66932656",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Not now",
+        "context": "Battle banner when the Commander's order is refused: orders can't be given right now"
+      }
+    },
+    "ui:orders/refuse/takes-no-target": {
+      "key": "ui:orders/refuse/takes-no-target",
+      "id": "description-ui-orders-refuse-takes-no-target",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f836c9dddf4f58319ab875689bebe06bc46643578b97ba34e282bb04b794b0b3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Takes no target",
+        "context": "Battle banner when the Commander's order is refused: the order was given a target it doesn't take"
+      }
+    },
+    "ui:orders/refuse/unknown-order": {
+      "key": "ui:orders/refuse/unknown-order",
+      "id": "description-ui-orders-refuse-unknown-order",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4bc969217b313140b9d11036a0c134a228ec4c55c880ac56e98bb26941017eb0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Unknown order",
+        "context": "Battle banner when the Commander's order is refused: an order the content doesn't hold"
+      }
+    },
     "ui:orders/used": {
       "key": "ui:orders/used",
       "id": "description-ui-orders-used",
@@ -51873,48 +51943,6 @@
         "context": "Bargain detail warning"
       }
     },
-    "ui:slot/cant-act": {
-      "key": "ui:slot/cant-act",
-      "id": "description-ui-slot-cant-act",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:26b9e0ae840a7319f38ce87326a31a3bbd708de17073016ffb10f538a781197e",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Can't act",
-        "context": "ability slot state"
-      }
-    },
-    "ui:slot/cast-cap": {
-      "key": "ui:slot/cast-cap",
-      "id": "description-ui-slot-cast-cap",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:368b70c6cf865a5e350cd4ca79db1c3e243cbc14ae18a22712f2d89694da00ae",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Too many spells!",
-        "context": "ability slot state"
-      }
-    },
-    "ui:slot/charging": {
-      "key": "ui:slot/charging",
-      "id": "description-ui-slot-charging",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:3afc1cbd1a728d5576c2b6734cb489397bfad4852458d03e0399626df597ebfb",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Still charging",
-        "context": "ability slot state"
-      }
-    },
     "ui:slot/empty": {
       "key": "ui:slot/empty",
       "id": "description-ui-slot-empty",
@@ -51954,48 +51982,6 @@
       "speakers": [],
       "payload": {
         "short": "No one to use it on",
-        "context": "ability slot state"
-      }
-    },
-    "ui:slot/none-left": {
-      "key": "ui:slot/none-left",
-      "id": "description-ui-slot-none-left",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:2a77f73e5776f12be93c40dd6abe4f4e956098ba5a145a44c44f7f710bf92229",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "None left",
-        "context": "ability slot state"
-      }
-    },
-    "ui:slot/recharging": {
-      "key": "ui:slot/recharging",
-      "id": "description-ui-slot-recharging",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:efeb742c89820f39b5183c96bdfd3c8fd0ac299d757eb0de51ad3eeb8fba2987",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Recharging",
-        "context": "ability slot state"
-      }
-    },
-    "ui:slot/silenced": {
-      "key": "ui:slot/silenced",
-      "id": "description-ui-slot-silenced",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:8ca1ce7eb4bc22aab9125d97ac926bb05841e64fe062aaa853ba9e2f31a41f09",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Silenced!",
         "context": "ability slot state"
       }
     },
@@ -53775,6 +53761,90 @@
       "payload": {
         "short": "{name} tamed! Fights for you {n} turns ({pct}%).",
         "context": "billboard when a foe is tamed"
+      }
+    },
+    "ui:tame/why/cant-be-tamed": {
+      "key": "ui:tame/why/cant-be-tamed",
+      "id": "description-ui-tame-why-cant-be-tamed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:838624fae4fce708fbce99ed3516573e84f21541332672e1a037373359ac3408",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Can't be tamed",
+        "context": "Battle callout over a monster a tame can't land on: the monster is Untameable"
+      }
+    },
+    "ui:tame/why/not-a-foe": {
+      "key": "ui:tame/why/not-a-foe",
+      "id": "description-ui-tame-why-not-a-foe",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4dac0c8a6fc3fe60a2e63f41bcefb662ef397c727179ef293cdee21ebee613f1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Not a foe",
+        "context": "Battle callout over a monster a tame can't land on: the target is not an enemy"
+      }
+    },
+    "ui:tame/why/nothing-to-tame": {
+      "key": "ui:tame/why/nothing-to-tame",
+      "id": "description-ui-tame-why-nothing-to-tame",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:406b7c7a1b2ba51d98068f30c1bd72fff6e62aa8399684ea3feaf11fead26158",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nothing to tame",
+        "context": "Battle callout over a monster a tame can't land on: nothing alive and tameable there"
+      }
+    },
+    "ui:tame/why/too-big": {
+      "key": "ui:tame/why/too-big",
+      "id": "description-ui-tame-why-too-big",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:271c88422247d3568e00de7837e756c840f69a164378c9b2832065802007f240",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Too big to tame",
+        "context": "Battle callout over a monster a tame can't land on: a multi-tile monster or a snake can't be tamed"
+      }
+    },
+    "ui:tame/why/too-clever": {
+      "key": "ui:tame/why/too-clever",
+      "id": "description-ui-tame-why-too-clever",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:95e27034d3b26fc55231164d83a96f6c7089c9d9f9f12ff5eebbccbef7f0dfd3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Too clever to tame",
+        "context": "Battle callout over a monster a tame can't land on: a Sentient monster can't be tamed"
+      }
+    },
+    "ui:tame/why/too-mighty": {
+      "key": "ui:tame/why/too-mighty",
+      "id": "description-ui-tame-why-too-mighty",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0bc4045ea1d1b30784ecd2c0daaa7c74b7d0eff94ee3f644944413993f633af5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Too mighty to tame",
+        "context": "Battle callout over a monster a tame can't land on: a boss can't be tamed"
       }
     },
     "ui:tap-move/cant-reach": {

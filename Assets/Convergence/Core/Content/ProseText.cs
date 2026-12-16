@@ -374,8 +374,7 @@ namespace Convergence.Core.Content
             "combat/crit", "combat/note", "combat/feed-heal", "combat/feed-defeated", "combat/tally-amp",
             "callout/too-heavy", "orders/callout-foe", "orders/callout", "orders/focus", "callout/rage",
             "callout/rule-breaker", "shard/falls", "shard/falls-magic", "shard/combo", "tap-move/cant-reach",
-            "tap-move/pincer", "tap-move/pincer-n", "tap-move/secs", "aim/no-target", "slot/charging",
-            "slot/recharging", "slot/none-left", "slot/silenced", "slot/cast-cap", "slot/locked", "slot/cant-act",
+            "tap-move/pincer", "tap-move/pincer-n", "tap-move/secs", "aim/no-target", "slot/locked",
             "slot/too-little", "slot/no-targets", "slot/empty", "aim/picks-full", "aim/picked", "guest/talk",
             "guest/wanderer", "guest/tamed", "guest/guest",
             "abilities/none-yet", "abilities/hp", "abilities/ready-count", "hud/unknown-hp", "hud/evasion",
@@ -684,7 +683,10 @@ namespace Convergence.Core.Content
             "refuse/not-seated", "refuse/nobody-to-talk-to", "refuse/too-far-to-talk", "rulebreak/arrives-twin-turn",
             "rulebreak/arrives-axis-ward", "rulebreak/arrives-mire-swap", "rulebreak/arrives-gravity-stamp",
             "rulebreak/arrives-undying", "rulebreak/arrives", "rulebreak/marches-again", "rulebreak/trades-places",
-            "rulebreak/stamps", "rulebreak/refuses-to-fall", "rulebreak/ward-glances", "rulebreak/ward-shatters"
+            "rulebreak/stamps", "rulebreak/refuses-to-fall", "rulebreak/ward-glances", "rulebreak/ward-shatters",
+            "tame/why/nothing-to-tame", "tame/why/not-a-foe", "tame/why/too-mighty", "tame/why/too-clever",
+            "tame/why/too-big", "tame/why/cant-be-tamed", "orders/refuse/unknown-order", "orders/refuse/not-now",
+            "orders/refuse/takes-no-target", "orders/refuse/choose-a-foe", "orders/refuse/choose-two-heroes"
         };
 
         /// <summary>GG-T936: prefix of a Codex entry's body key, "codex:&lt;kind&gt;/&lt;id&gt;" (<see cref="CodexDef.TextKey"/>).</summary>

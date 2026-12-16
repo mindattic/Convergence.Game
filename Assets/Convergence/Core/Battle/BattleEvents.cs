@@ -521,6 +521,8 @@ namespace Convergence.Core.Battle
     /// <summary>§9.2.2 (GG-T1465): an order was refused (no charge, a bad target, not the player's control); nothing changed.</summary>
     public sealed class OrderRefusedEvent : BattleEvent
     {
+        /// <summary>The refusal's id: a <see cref="BattleEngine.OrderRefusal"/> id, or "wont-budge" (ui:announce/wont-budge) for a
+        /// Regroup swap that can't happen (GG-T3198).</summary>
         public string OrderId; public string Reason;
         public override string ToString() => $"OrderRefused {OrderId} ({Reason})";
     }
@@ -653,10 +655,11 @@ namespace Convergence.Core.Battle
 
     /// <summary>A callout over a unit: <see cref="Id"/> is worded ui:announce/&lt;id&gt; filled from <see cref="Args"/> (numbers,
     /// content names, <see cref="UnitRef"/>s); <see cref="Text"/> is only for a content-authored line. <see cref="Refusal"/> marks the
-    /// echo of an <see cref="AbilityRefusedEvent"/> over its caster, whose Id is the refusal id (ui:refuse/&lt;id&gt;).</summary>
+    /// echo of an <see cref="AbilityRefusedEvent"/> over its caster, whose Id is the refusal id (ui:refuse/&lt;id&gt;);
+    /// <see cref="Untameable"/> marks why a tame can't land, whose Id is a <see cref="Taming.WhyNot"/> id (ui:tame/why/&lt;id&gt;).</summary>
     public sealed class AnnounceEvent : BattleEvent
     {
-        public string Id; public string Text; public int UnitId = -1; public bool Refusal;
+        public string Id; public string Text; public int UnitId = -1; public bool Refusal, Untameable;
         public (string Token, object Value)[] Args = System.Array.Empty<(string, object)>();
         public object Arg(string token) { foreach (var (t, v) in Args) if (t == token) return v; return null; }
         public override string ToString() => $"Announce '{Id ?? Text}'";

@@ -19,7 +19,7 @@ namespace Convergence.Core.Battle
         private void TryTame(Unit caster, Unit t, AbilityDef a)
         {
             var why = Taming.WhyNot(t);
-            if (why != null) { Announce(why, t.Id); return; }
+            if (why != null) { Emit(new AnnounceEvent { Id = why, UnitId = t.Id, Untameable = true }); return; }
             float chance = Taming.Chance(a, caster, t);
             if (!S.Rng.Chance(chance))
             {

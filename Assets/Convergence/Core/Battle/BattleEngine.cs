@@ -99,24 +99,25 @@ namespace Convergence.Core.Battle
 
         /// <summary>Why <paramref name="cmd"/> can't be issued now, or null when it can: an order orders.json holds, while the
         /// player holds control (<see cref="TurnRules.OrdersAllowed"/>), with a charge left this wave, aimed as its
-        /// <see cref="OrderDef.Target"/> says (one living foe on the board, or two different heroes the player commands).</summary>
+        /// <see cref="OrderDef.Target"/> says (one living foe on the board, or two different heroes the player commands). The reason is an
+        /// id, worded ui:orders/refuse/&lt;id&gt;; "used" is ui:orders/used (GG-T3198).</summary>
         public static string OrderRefusal(BattleState s, OrderCommand cmd)
         {
             var def = s.Content.TryOrder(cmd?.OrderId);
-            if (def == null) return "Unknown order";
-            if (!TurnRules.OrdersAllowed(s)) return "Not now";
-            if (s.OrderCharges <= 0) return "Used. Back next wave.";
+            if (def == null) return "unknown-order";
+            if (!TurnRules.OrdersAllowed(s)) return "not-now";
+            if (s.OrderCharges <= 0) return "used";
             var t = cmd.Targets;
             switch (def.Target)
             {
                 case OrderTarget.None:
-                    return t.Count == 0 ? null : "Takes no target";
+                    return t.Count == 0 ? null : "takes-no-target";
                 case OrderTarget.Foe:
-                    return t.Count == 1 && s.UnitById(t[0]) is Unit foe && foe.Alive && foe.OnBoard && foe.Team == Team.Enemy ? null : "Choose a foe";
+                    return t.Count == 1 && s.UnitById(t[0]) is Unit foe && foe.Alive && foe.OnBoard && foe.Team == Team.Enemy ? null : "choose-a-foe";
                 case OrderTarget.HeroPair:
-                    return t.Count == 2 && t[0] != t[1] && OrderHero(s, t[0]) && OrderHero(s, t[1]) ? null : "Choose two heroes";
+                    return t.Count == 2 && t[0] != t[1] && OrderHero(s, t[0]) && OrderHero(s, t[1]) ? null : "choose-two-heroes";
                 default:
-                    return "Unknown order";
+                    return "unknown-order";
             }
         }
 
