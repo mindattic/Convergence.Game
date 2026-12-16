@@ -1,3 +1,5 @@
+using System;
+using Convergence.Core.Battle;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -17,6 +19,7 @@ namespace Convergence.App.Dev
         private const string UnlockedKey = "dev.options";
         private const string CheatsKey = "convergence.dev.cheats";
         private const string InstantTurnsKey = "convergence.dev.instant-turns";
+        private const string ActionEconomyKey = "convergence.dev.action-economy";
         public const int TapsToUnlock = 7;
         /// <summary>A pause longer than this between taps starts the count again.</summary>
         private const float TapGapSeconds = 2f;
@@ -41,6 +44,11 @@ namespace Convergence.App.Dev
         public static bool Cheats => Unlocked && PlayerPrefs.GetInt(CheatsKey, 0) == 1;
         /// <summary>GG-T1967: battle playback skips its animations (the pause menu's Instant turns), only while Cheats are on.</summary>
         public static bool InstantTurns => Cheats && PlayerPrefs.GetInt(InstantTurnsKey, 0) == 1;
+        /// <summary>GG-T3339: the "Action economy" the feel lab rooms build their battles with (epic GG-T3335). Dev only: not in
+        /// Settings, never in a save, and always <see cref="Convergence.Core.Battle.ActionEconomy.Today"/> in a store build.</summary>
+        public static ActionEconomy ActionEconomy =>
+            Available && Enum.TryParse(PlayerPrefs.GetString(ActionEconomyKey, ""), out ActionEconomy e) && Enum.IsDefined(typeof(ActionEconomy), e) ? e : ActionEconomy.Today;
+
         /// <summary>The pause menu's battle speed for this run (0 = follow Settings); never saved.</summary>
         public static float CheatSpeed;
 
@@ -74,6 +82,12 @@ namespace Convergence.App.Dev
         public static void SetInstantTurns(bool on)
         {
             PlayerPrefs.SetInt(InstantTurnsKey, on ? 1 : 0);
+            PlayerPrefs.Save();
+        }
+
+        public static void SetActionEconomy(ActionEconomy economy)
+        {
+            PlayerPrefs.SetString(ActionEconomyKey, economy.ToString());
             PlayerPrefs.Save();
         }
 

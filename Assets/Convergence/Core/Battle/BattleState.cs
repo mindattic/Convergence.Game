@@ -75,6 +75,8 @@ namespace Convergence.Core.Battle
         public int Difficulty = DifficultyTable.Neutral;
         /// <summary>The turn mode (§2.13, GG-T767): who on the party may act, and when. Default <see cref="TurnMode.PartyWindow"/>.</summary>
         public TurnMode TurnMode = TurnMode.PartyWindow;
+        /// <summary>The action economy (GG-T3339): what abilities spend. Default <see cref="ActionEconomy.Today"/>.</summary>
+        public ActionEconomy ActionEconomy = ActionEconomy.Today;
         /// <summary>GG-T3111 (§14.26): the campaign region (1..8) whose odds drop Somnolith shards (<see cref="Shards.Chance"/>);
         /// 0 = none. <c>BattleFactory</c> sets it for every battle but the drills and the Crucible; a hand-built setup (a
         /// test, a preview) leaves it 0, so its board is exactly what it authored.</summary>
@@ -269,6 +271,8 @@ namespace Convergence.Core.Battle
         public int Difficulty;
         /// <summary>The turn mode (§2.13, GG-T767), copied from <see cref="BattleSetup.TurnMode"/>; Clone()'s shallow copy keeps it.</summary>
         public TurnMode TurnMode;
+        /// <summary>The action economy (GG-T3339), copied from <see cref="BattleSetup.ActionEconomy"/>; Clone()'s shallow copy keeps it.</summary>
+        public ActionEconomy ActionEconomy;
         /// <summary>GG-T794 (§2.13.2): the current round under UnmovedThisRound, from 1; <c>TurnRules.ResetTurn</c> bumps it
         /// when every able hero has acted (or a new wave begins). Stays 1 in other modes. Clone()'s shallow copy keeps it.</summary>
         public int Round = 1;

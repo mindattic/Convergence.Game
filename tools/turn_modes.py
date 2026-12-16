@@ -2,18 +2,19 @@
 
 For each requested turn mode and difficulty, runs the HeldTurnSoakReport bot soak headlessly
 (`dotnet test --filter`) with CONVERGENCE_TURN_MODE set to that mode, on one fixed stage list and seed set, for the smart
-(greedy, randomness 0) and casual (randomness 0.5) bots. The soak writes turn-mode-<mode>-<bot>.json per bot
-(GG-T913); this script gathers them into artifacts/turn-modes/<date>/ as turn-mode-<mode>-<bot>-d<difficulty>.json and
-prints one markdown comparison table (the docs/TURN_MODES.md metrics, all listed stages pooled), plus a per-stage win
-table with --per-stage.
+(greedy, randomness 0) and casual (randomness 0.5) bots, once per action economy (GG-T3339, CONVERGENCE_ACTION_ECONOMY).
+The soak writes turn-mode-<mode>-<economy>-<bot>.json per bot (GG-T913); this script gathers them into
+artifacts/turn-modes/<date>/ as turn-mode-<mode>-<economy>-<bot>-d<difficulty>.json and prints one markdown comparison
+table (the docs/TURN_MODES.md metrics, all listed stages pooled), plus a per-stage win table with --per-stage.
 
     python tools/turn_modes.py                              # AnyHeroEveryTurn (Mode A), both bots, difficulty 5 and 10
     python tools/turn_modes.py --modes AnyHeroEveryTurn --per-stage --label baseline   # the Mode A re-baseline (GG-T3337)
     python tools/turn_modes.py --modes PartyWindow,AnyHeroEveryTurn --bots smart --seeds 1-30
+    python tools/turn_modes.py --economies Today,Momentum   # both action-economy arms (GG-T3339)
     python tools/turn_modes.py --dry-run                    # print the dotnet commands and env, run nothing
     python tools/turn_modes.py --table artifacts/turn-modes/2026-11-24   # re-print the table from gathered JSONs
 
-The soak knobs it sets (HeldTurnSoakReport): CONVERGENCE_TURN_MODE, CONVERGENCE_DIFFICULTY, CONVERGENCE_SOAK_STAGES (the
+The soak knobs it sets (HeldTurnSoakReport): CONVERGENCE_TURN_MODE, CONVERGENCE_ACTION_ECONOMY, CONVERGENCE_DIFFICULTY, CONVERGENCE_SOAK_STAGES (the
 campaign is still played in order up to the last listed stage, only the listed ones are tallied), CONVERGENCE_SOAK_SEEDS
 and CONVERGENCE_SOAK_OUT.
 
@@ -37,6 +38,7 @@ PROJ = os.path.join(ROOT, "Tests", "Core.Tests", "Core.Tests.csproj")
 CAMPAIGN = os.path.join(ROOT, "Assets", "Convergence", "Resources", "Content", "campaign.json")
 
 MODES = ("PartyWindow", "AnyHeroEveryTurn", "UnmovedThisRound", "HeroTimeline")
+ECONOMIES = ("Today", "Momentum")
 # The soak's own test-case labels: "smart" is the greedy HeroBot (randomness 0).
 BOTS = {"smart": "greedy", "casual": "casual"}
 DIFFICULTIES = (5, 10)
@@ -152,6 +154,7 @@ def parse_args(argv):
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0], formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--modes", default="AnyHeroEveryTurn",
                    help=f"comma list of {', '.join(MODES)} (default AnyHeroEveryTurn, the only mode in play since GG-T2445)")
+    p.add_argument("--economies", default="Today", help=f"comma list of {', '.join(ECONOMIES)} (default Today)")
     p.add_argument("--bots", default="smart,casual", help="comma list of smart, casual (default both)")
     p.add_argument("--difficulties", default=",".join(map(str, DIFFICULTIES)), help="comma list of 1..10 (default 5,10)")
     p.add_argument("--stages", default=",".join(STAGES), help="comma list of campaign stage ids (default: the fixed list)")
@@ -163,6 +166,7 @@ def parse_args(argv):
     p.add_argument("--table", metavar="DIR", help="only print the table from the JSONs already gathered in DIR")
     a = p.parse_args(argv)
     a.modes = csv(a.modes)
+    a.economies = csv(a.economies)
     a.bots = csv(a.bots)
     a.difficulties = [int(d) for d in csv(a.difficulties)]
     a.stages = csv(a.stages)
@@ -175,6 +179,9 @@ def parse_args(argv):
     for m in a.modes:
         if m not in MODES:
             p.error(f"unknown mode {m!r} (one of {', '.join(MODES)})")
+    for e in a.economies:
+        if e not in ECONOMIES:
+            p.error(f"unknown economy {e!r} (one of {', '.join(ECONOMIES)})")
     for b in a.bots:
         if b not in BOTS:
             p.error(f"unknown bot {b!r} (one of {', '.join(BOTS)})")
@@ -189,11 +196,13 @@ def soak_filter(bots):
     return f"FullyQualifiedName~HeldTurnSoakReport&({names})"
 
 
-def run_one(args, mode, difficulty, out, scratch, failed):
-    """One dotnet test run: both requested bots for one mode at one difficulty. Returns the gathered JSON paths."""
-    raw = os.path.join(scratch, f"{mode}-d{difficulty}")
+def run_one(args, mode, economy, difficulty, out, scratch, failed):
+    """One dotnet test run: both requested bots for one mode and economy at one difficulty. Returns the gathered JSON paths."""
+    arm = f"{mode}-{economy}"
+    raw = os.path.join(scratch, f"{arm}-d{difficulty}")
     env = {
         "CONVERGENCE_TURN_MODE": mode,
+        "CONVERGENCE_ACTION_ECONOMY": economy,
         "CONVERGENCE_DIFFICULTY": str(difficulty),
         "CONVERGENCE_SOAK_STAGES": ",".join(args.stages),
         "CONVERGENCE_SOAK_SEEDS": ",".join(map(str, args.seeds)),
@@ -205,25 +214,25 @@ def run_one(args, mode, difficulty, out, scratch, failed):
         print("  " + subprocess.list2cmdline(cmd))
         return []
     os.makedirs(raw, exist_ok=True)
-    print(f"== {mode}, difficulty {difficulty}: {', '.join(args.bots)} ==", flush=True)
-    log = os.path.join(out, f"soak-{mode}-d{difficulty}.log")
+    print(f"== {mode}, {economy}, difficulty {difficulty}: {', '.join(args.bots)} ==", flush=True)
+    log = os.path.join(out, f"soak-{arm}-d{difficulty}.log")
     with open(log, "w", encoding="utf-8") as f:
         r = subprocess.run(cmd, cwd=ROOT, env={**os.environ, **env}, stdout=f, stderr=subprocess.STDOUT)
     if r.returncode != 0:
         print(f"   dotnet test exited {r.returncode}; see {log}", file=sys.stderr)
-        failed.append(f"{mode}-d{difficulty}")
+        failed.append(f"{arm}-d{difficulty}")
     gathered = []
     for bot in args.bots:
-        src = os.path.join(raw, f"turn-mode-{mode}-{BOTS[bot]}.json")
+        src = os.path.join(raw, f"turn-mode-{arm}-{BOTS[bot]}.json")
         if not os.path.exists(src):
             print(f"   missing {src}", file=sys.stderr)
-            failed.append(f"{mode}-{bot}-d{difficulty}")
+            failed.append(f"{arm}-{bot}-d{difficulty}")
             continue
-        dst = os.path.join(out, f"turn-mode-{mode}-{bot}-d{difficulty}.json")
+        dst = os.path.join(out, f"turn-mode-{arm}-{bot}-d{difficulty}.json")
         shutil.copyfile(src, dst)
         held = os.path.join(raw, f"held-turn-{BOTS[bot]}.json")
         if os.path.exists(held):
-            shutil.copyfile(held, os.path.join(out, f"held-turn-{mode}-{bot}-d{difficulty}.json"))
+            shutil.copyfile(held, os.path.join(out, f"held-turn-{arm}-{bot}-d{difficulty}.json"))
         gathered.append(dst)
     return gathered
 
@@ -233,11 +242,11 @@ def load(out, paths=None):
     runs = []
     for path in sorted(glob.glob(os.path.join(out, "turn-mode-*-d*.json")) if paths is None else paths):
         name = os.path.basename(path)[len("turn-mode-"):-len(".json")]
-        mode, bot, diff = name.rsplit("-", 2)
+        mode, economy, bot, diff = name.rsplit("-", 3)
         with open(path, encoding="utf-8") as f:
             data = json.load(f)
-        runs.append((MODES.index(mode) if mode in MODES else 99, mode, bot, int(diff[1:]), data))
-    runs.sort(key=lambda r: (r[0], r[3], r[2]))
+        runs.append((MODES.index(mode) if mode in MODES else 99, mode, economy, bot, int(diff[1:]), data))
+    runs.sort(key=lambda r: (r[0], r[4], r[3], ECONOMIES.index(r[2]) if r[2] in ECONOMIES else 99))
     return runs
 
 
@@ -275,11 +284,11 @@ def cell(row, key, fmt, column):
 
 
 def table(runs, per_stage):
-    lines = ["| mode | bot | diff | " + " | ".join(c[0] for c in COLUMNS) + " |",
-             "|---|---|---|" + "---|" * len(COLUMNS)]
-    for _, mode, bot, diff, data in runs:
+    lines = ["| mode | economy | bot | diff | " + " | ".join(c[0] for c in COLUMNS) + " |",
+             "|---|---|---|---|" + "---|" * len(COLUMNS)]
+    for _, mode, economy, bot, diff, data in runs:
         row = data.get("all", {})
-        lines.append(f"| {mode} | {bot} | {diff} | " + " | ".join(cell(row, k, f, c) for c, k, f in COLUMNS) + " |")
+        lines.append(f"| {mode} | {economy} | {bot} | {diff} | " + " | ".join(cell(row, k, f, c) for c, k, f in COLUMNS) + " |")
     if per_stage and runs:
         stages = []
         for *_, data in runs:
@@ -287,12 +296,12 @@ def table(runs, per_stage):
                 if s not in stages:
                     stages.append(s)
         lines += ["", "Per-stage win % (wins/runs):", "",
-                  "| mode | bot | diff | " + " | ".join(stages) + " |",
-                  "|---|---|---|" + "---|" * len(stages)]
-        for _, mode, bot, diff, data in runs:
+                  "| mode | economy | bot | diff | " + " | ".join(stages) + " |",
+                  "|---|---|---|---|" + "---|" * len(stages)]
+        for _, mode, economy, bot, diff, data in runs:
             st = data.get("stages", {})
             cells = [f"{st[s]['winPct']:.0f} ({st[s]['wins']}/{st[s]['runs']})" if s in st else "-" for s in stages]
-            lines.append(f"| {mode} | {bot} | {diff} | " + " | ".join(cells) + " |")
+            lines.append(f"| {mode} | {economy} | {bot} | {diff} | " + " | ".join(cells) + " |")
     return "\n".join(lines)
 
 
@@ -311,7 +320,7 @@ def main(argv=None):
         return 2
     for r in replaced:
         print(f"stage {r['was']} is gone: replaced by {r['now']} ({r['region']}, {'boss' if r['boss'] else 'non-boss'} slot)")
-    print(f"modes: {', '.join(args.modes)}")
+    print(f"modes: {', '.join(args.modes)}; economies: {', '.join(args.economies)}")
     print(f"stages: {', '.join(args.stages)}")
     print(f"seeds: {', '.join(map(str, args.seeds))}; bots: {', '.join(args.bots)}; difficulties: "
           f"{', '.join(map(str, args.difficulties))}; out: {out}")
@@ -322,8 +331,9 @@ def main(argv=None):
                 json.dump(replaced, f, indent=2)
     failed, gathered = [], []
     for mode in args.modes:
-        for diff in args.difficulties:
-            gathered += run_one(args, mode, diff, out, scratch, failed)
+        for economy in args.economies:
+            for diff in args.difficulties:
+                gathered += run_one(args, mode, economy, diff, out, scratch, failed)
     if args.dry_run:
         return 0
     md = table(load(out, gathered), args.per_stage)

@@ -64,6 +64,21 @@ namespace Convergence.Tests
             }
         }
 
+        /// <summary>
+        /// GG-T3339: the action economy every bot soak plays — CONVERGENCE_ACTION_ECONOMY names an <see cref="ActionEconomy"/>
+        /// (any case); unset is <see cref="ActionEconomy.Today"/>. An unknown name throws so a typo never silently measures Today.
+        /// </summary>
+        public static ActionEconomy SoakActionEconomy
+        {
+            get
+            {
+                var v = TestKit.Env("CONVERGENCE_ACTION_ECONOMY");
+                if (string.IsNullOrWhiteSpace(v)) return ActionEconomy.Today;
+                if (Enum.TryParse(v.Trim(), true, out ActionEconomy economy) && Enum.IsDefined(typeof(ActionEconomy), economy) && !int.TryParse(v, out _)) return economy;
+                throw new ArgumentException("CONVERGENCE_ACTION_ECONOMY: unknown action economy " + v + " (one of " + string.Join(", ", Enum.GetNames(typeof(ActionEconomy))) + ")");
+            }
+        }
+
         /// <summary>A tiny, fully controlled content set for rules tests (stats chosen so outcomes are predictable).</summary>
         public static ContentDb Mini()
         {

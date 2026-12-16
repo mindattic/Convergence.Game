@@ -47,6 +47,7 @@ namespace Convergence.Core.Battle
                 NewGamePlus = setup.NewGamePlus,
                 Difficulty = setup.Difficulty,
                 TurnMode = setup.TurnMode,
+                ActionEconomy = setup.ActionEconomy,
                 PartySize = setup.Party.Count,
                 Rng = new Rng(setup.Seed),
                 Seed = setup.Seed,

@@ -20,9 +20,9 @@ namespace Convergence.Core.Battle
         /// <summary>The record format's version, written as "schema"; bump it when a field is added.</summary>
         public const int SchemaVersion = 9;
 
-        /// <summary>The battle rules a record was made under. 5 (GG-T3111): Somnolith shards replace the power sites. 4 (GG-T2141): multi-pick and direction aims. 3 (GG-T1926): one party mana pool (§3.1.0). 2 (GG-T1812):
+        /// <summary>The battle rules a record was made under. 6 (GG-T3339): the action economy is recorded. 5 (GG-T3111): Somnolith shards replace the power sites. 4 (GG-T2141): multi-pick and direction aims. 3 (GG-T1926): one party mana pool (§3.1.0). 2 (GG-T1812):
         /// per-spell mana meters. A record without it was made under the first shared spell bank (1).</summary>
-        public const int RulesVersion = 5;
+        public const int RulesVersion = 6;
         public const string RulesVersionKey = "rulesVersion";
 
         /// <summary>A record made under older rules: shown as it was, never re-simulated (§3.1.0).</summary>
@@ -56,6 +56,7 @@ namespace Convergence.Core.Battle
                 ["newGamePlus"] = setup?.NewGamePlus ?? 0,
                 ["difficulty"] = setup?.Difficulty ?? 0, // the dial (GG-T309); 0 = unscaled
                 [CommandCodec.TurnModeKey] = CommandCodec.EncodeTurnMode(s.TurnMode), // §2.13 (GG-T767): a replay reproduces it
+                [CommandCodec.ActionEconomyKey] = CommandCodec.EncodeActionEconomy(s.ActionEconomy), // GG-T3339: a replay reproduces it
                 ["startMana"] = setup?.StartMana ?? 0,
                 ["shardRegion"] = setup?.ShardRegion ?? 0, // §14.26 (GG-T3111): a replay drops the same shards
                 ["party"] = new JArray(s.Units.Where(u => u.IsHero).Select(u => new JObject

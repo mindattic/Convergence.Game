@@ -180,6 +180,16 @@ namespace Convergence.App.Automation
                     }
                     return new { ok = true, turn_mode = app.Settings.TurnMode.ToString(), built = TurnModes.Available.Select(m => m.ToString()).ToList(), save_lock = app.Save?.TurnModeLock?.ToString() };
                 }
+                case "economy": // GG-T3339: economy=<ActionEconomy name> sets the dev "Action economy" the lab rooms read; no economy reads it back
+                {
+                    if (!string.IsNullOrEmpty(q["economy"]))
+                    {
+                        if (!Enum.TryParse(q["economy"], true, out ActionEconomy ae) || !Enum.IsDefined(typeof(ActionEconomy), ae) || int.TryParse(q["economy"], out _))
+                            return new { error = "unknown action economy " + q["economy"] };
+                        Dev.DevOptions.SetActionEconomy(ae);
+                    }
+                    return new { ok = true, action_economy = Dev.DevOptions.ActionEconomy.ToString(), economies = Enum.GetNames(typeof(ActionEconomy)) };
+                }
                 case "cmd":
                 {
                     if (!(app.Router.Current is BattleScreen b)) return new { error = "not in battle" };

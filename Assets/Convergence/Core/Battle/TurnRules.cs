@@ -162,6 +162,15 @@ namespace Convergence.Core.Battle
         /// built or not: it only names the battle's own mode.</summary>
         public static TurnMode RecordMode(BattleState s) => s.TurnMode;
 
+        // ── Action economy (GG-T3339, epic GG-T3335 decision 2) ─────────────────────────────────────
+
+        /// <summary>The battle's action economy. Nothing else reads <see cref="BattleState.ActionEconomy"/>.</summary>
+        public static ActionEconomy Economy(BattleState s) => s.ActionEconomy;
+
+        /// <summary>Does this battle play the Momentum arm? No rule asks it yet (GG-T3340), so a Momentum battle still
+        /// plays exactly like Today.</summary>
+        public static bool UsesMomentum(BattleState s) => s.ActionEconomy == ActionEconomy.Momentum;
+
         // ── Countdown badge (GG-T918, §2.10) ───────────────────────────────────────────────────────
 
         /// <summary>The countdown the badge shows for a foe: party turns until its pending cast lands, else until its turn

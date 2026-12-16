@@ -20,9 +20,10 @@ is the most fun, I can see all of them being viable game modes."
 ## Method
 
 - **Headless only.** The comparison runs on bot soaks, not game players. `tools/turn_modes.py` (GG-T778) runs the soak
-  (`HeldTurnSoakReport` via `dotnet test --filter`) once per mode, with `CONVERGENCE_TURN_MODE` set to that mode. It
-  gathers the per-mode JSONs (`turn-mode-<mode>-<bot>.json`) into `artifacts/turn-modes/<date>/` and prints one
-  markdown table.
+  (`HeldTurnSoakReport` via `dotnet test --filter`) once per mode, with `CONVERGENCE_TURN_MODE` set to that mode, and
+  once per action economy (`--economies Today,Momentum`, `CONVERGENCE_ACTION_ECONOMY`, GG-T3339). It gathers the
+  per-arm JSONs (`turn-mode-<mode>-<economy>-<bot>.json`) into `artifacts/turn-modes/<date>/` as
+  `turn-mode-<mode>-<economy>-<bot>-d<n>.json` and prints one markdown table with an economy column.
 - **Equal terms.** Every mode gets the same inputs:
   - the same fixed stage list: every region, early, mid and late campaign, and at least one boss;
   - the same seed set, plus three extra seed sets to measure variance;
@@ -55,7 +56,7 @@ is the most fun, I can see all of them being viable game modes."
 ### Mode A re-baseline metrics (GG-T3337)
 
 Kept by `SoakMetrics` (Tests/Core.Tests/SoakMetrics.cs) beside the metrics above, in every row (`all` and each stage) of
-`turn-mode-<mode>-<bot>.json`, for the A/B against today's rules (epic GG-T3335).
+`turn-mode-<mode>-<economy>-<bot>.json`, for the A/B against today's rules (epic GG-T3335).
 
 | Metric | JSON keys | What it tells us |
 |---|---|---|

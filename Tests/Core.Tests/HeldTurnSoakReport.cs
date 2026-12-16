@@ -22,7 +22,8 @@ namespace Convergence.Tests
     /// turn-mode comparison metrics of docs/TURN_MODES.md (battle length, decisions per player turn, hero actions per enemy
     /// turn, downtime, pincers and chains, forced vs chosen Guards, slot uses by kind, bot refusals, combo results) for
     /// the mode CONVERGENCE_TURN_MODE names (<see cref="TestKit.SoakTurnMode"/>), also written as
-    /// <c>turn-mode-&lt;mode&gt;-&lt;label&gt;.json</c>. GG-T778 (tools/turn_modes.py): CONVERGENCE_SOAK_STAGES=<id>[,<id>...] tallies
+    /// <c>turn-mode-&lt;mode&gt;-&lt;economy&gt;-&lt;label&gt;.json</c> (GG-T3339: CONVERGENCE_ACTION_ECONOMY, <see cref="TestKit.SoakActionEconomy"/>,
+    /// sets every battle's <see cref="BattleSetup.ActionEconomy"/>). GG-T778 (tools/turn_modes.py): CONVERGENCE_SOAK_STAGES=<id>[,<id>...] tallies
     /// only those stages (the campaign is still played in order up to the last of them, so each is met at its campaign
     /// level), CONVERGENCE_SOAK_SEEDS=<n>[,<n>...] replaces the default seeds 1..3, and CONVERGENCE_DIFFICULTY=1..10 plays that
     /// difficulty (unset keeps the raw, neutral rules this report always used).
@@ -273,6 +274,7 @@ namespace Convergence.Tests
             var onlyStages = SoakStages();
             var difficultyEnv = TestKit.Env("CONVERGENCE_DIFFICULTY");
             int difficulty = string.IsNullOrWhiteSpace(difficultyEnv) ? DifficultyTable.Neutral : BotDifficulty.FromEnv(); // GG-T778
+            var economy = SoakActionEconomy;
             foreach (int seed in seedList)
             {
                 var s = Progression.NewGame(c, "Soak", Progression.StartingRoster);
@@ -290,6 +292,7 @@ namespace Convergence.Tests
                         DialogueRunner.PlayPendingBeatsHeadless(c, s, stage.Id);
                         CampRoutine.Run(c, s);
                         var setup = BattleFactory.Build(c, s, stage.Id, battleSeed++, difficulty, SoakTurnMode); // GG-T777: CONVERGENCE_TURN_MODE
+                        setup.ActionEconomy = economy; // GG-T3339: CONVERGENCE_ACTION_ECONOMY
                         Row row;
                         if (!tally) row = new Row(); // GG-T778: played to reach the listed stages, not reported
                         else if (!rows.TryGetValue(stage.Id, out row)) rows[stage.Id] = row = new Row();
@@ -322,7 +325,7 @@ namespace Convergence.Tests
             foreach (var kv in rows) sb.AppendLine(Line(kv.Key, kv.Value));
             sb.AppendLine(Line("ALL", all));
             var mode = SoakTurnMode;
-            sb.AppendLine($"--- turn-mode metrics ({mode}) ---");
+            sb.AppendLine($"--- turn-mode metrics ({mode}, {economy}) ---");
             sb.AppendLine("stage                  win%  capped  hero-acts/run enemy-turns/run  secs/run  heroes x legal/turn  acts/enemy  downtime(max/avg) enemy-s/stretch  pincers chains  guard(forced/chosen)  skill/spell/item  refusals  combo(best/avg)");
             foreach (var kv in rows) sb.AppendLine(ModeLine(kv.Key, kv.Value));
             sb.AppendLine(ModeLine("ALL", all));
@@ -337,9 +340,9 @@ namespace Convergence.Tests
                 json.Append(string.Join(",", rows.Select(kv => $"\"{kv.Key}\":{Json(kv.Value)}"))).Append("}}");
                 System.IO.File.WriteAllText(System.IO.Path.Combine(outDir, $"held-turn-{label}.json"), json.ToString());
                 var modeJson = new StringBuilder("{");
-                modeJson.Append($"\"mode\":\"{mode}\",\"label\":\"{label}\",\"randomness\":{F(randomness)},\"seeds\":{seeds},\"seedList\":[{string.Join(",", seedList)}],\"difficulty\":{difficulty},\"all\":{ModeJson(all)},\"stages\":{{");
+                modeJson.Append($"\"mode\":\"{mode}\",\"economy\":\"{economy}\",\"label\":\"{label}\",\"randomness\":{F(randomness)},\"seeds\":{seeds},\"seedList\":[{string.Join(",", seedList)}],\"difficulty\":{difficulty},\"all\":{ModeJson(all)},\"stages\":{{");
                 modeJson.Append(string.Join(",", rows.Select(kv => $"\"{kv.Key}\":{ModeJson(kv.Value)}"))).Append("}}");
-                System.IO.File.WriteAllText(System.IO.Path.Combine(outDir, $"turn-mode-{mode}-{label}.json"), modeJson.ToString());
+                System.IO.File.WriteAllText(System.IO.Path.Combine(outDir, $"turn-mode-{mode}-{economy}-{label}.json"), modeJson.ToString());
             }
             Assert.That(rows, Is.Not.Empty);
         }

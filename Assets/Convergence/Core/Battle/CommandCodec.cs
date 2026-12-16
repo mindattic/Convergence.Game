@@ -145,5 +145,31 @@ namespace Convergence.Core.Battle
             o[TurnModeKey] = EncodeTurnMode(mode);
             return o;
         }
+
+        // ── Action economy (GG-T3339) ────────────────────────────────────────────
+        // Part of the setup like the turn mode, and stored beside it for the same reason.
+
+        /// <summary>The key a battle record or replay header keeps its <see cref="ActionEconomy"/> under.</summary>
+        public const string ActionEconomyKey = "actionEconomy";
+
+        /// <summary>The economy by name (stable when values are added), e.g. "Today".</summary>
+        public static string EncodeActionEconomy(ActionEconomy economy) => economy.ToString();
+
+        /// <summary>The economy stored under <see cref="ActionEconomyKey"/> in <paramref name="o"/>. A record from before
+        /// GG-T3339 (no key) is <see cref="ActionEconomy.Today"/>, the only rule that existed; an unknown name throws.</summary>
+        public static ActionEconomy ReadActionEconomy(JObject o)
+        {
+            var name = (string)o?[ActionEconomyKey];
+            if (string.IsNullOrEmpty(name)) return ActionEconomy.Today;
+            if (Enum.TryParse(name, false, out ActionEconomy economy) && Enum.IsDefined(typeof(ActionEconomy), economy) && !int.TryParse(name, out _)) return economy;
+            throw new NotSupportedException("Unknown action economy " + name);
+        }
+
+        /// <summary>Stores <paramref name="economy"/> in <paramref name="o"/> under <see cref="ActionEconomyKey"/>.</summary>
+        public static JObject WriteActionEconomy(JObject o, ActionEconomy economy)
+        {
+            o[ActionEconomyKey] = EncodeActionEconomy(economy);
+            return o;
+        }
     }
 }
