@@ -14,7 +14,7 @@ namespace Convergence.Tests
     /// <summary>Falling Somnolith shards (BIBLE 14.26, GG-T3111): the odds by region and none without one, the telegraph and
     /// the landing a turn later, the nearest free tile when the target is taken, the lifetime, the cap of two, a pincer's
     /// alignment, the Shard Combo (GG-T3122), a landed shard as a wall (GG-T3123), and charges, magic shards and the
-    /// combo's mana (GG-T3124). Written, not run.</summary>
+    /// combo's mana (GG-T3124), and the shard rain's pace (GG-T3126). Written, not run.</summary>
     public class ShardTests
     {
         private static Unit Enemy(BattleState s, string cls) => s.Units.First(u => u.Def.Id == cls && u.Alive);
@@ -57,6 +57,21 @@ namespace Convergence.Tests
             Assert.That(Shards.Chance(8), Is.EqualTo(BattleConfig.ShardChanceBase + 7 * BattleConfig.ShardChancePerRegion).Within(1e-5f));
             for (int r = 1; r < 8; r++) Assert.That(Shards.Chance(r + 1), Is.GreaterThan(Shards.Chance(r)));
             Assert.That(Shards.Chance(12), Is.EqualTo(Shards.Chance(8)), "past the last region plays as the last");
+        }
+
+        [Test]
+        public void The_shard_rain_behind_the_board_quickens_on_the_same_region_curve()
+        {
+            var rain = new ShardRainDef();
+            Assert.That(rain.GapFor(BattleConfig.ShardRegions), Is.EqualTo(rain.GapSeconds).Within(1e-4f), "the last region waits GapSeconds");
+            for (int r = 1; r < BattleConfig.ShardRegions; r++) Assert.That(rain.GapFor(r + 1), Is.LessThan(rain.GapFor(r)));
+            Assert.That(rain.GapFor(0), Is.EqualTo(rain.GapFor(1)), "a drill or the Crucible still rains, at region 1's pace");
+            var p = new List<string>();
+            rain.Validate(new SkyDef { Shards = new ShardsDef { Images = new List<string> { "Sky/somnolith-shard-00" } } }, p);
+            Assert.That(p, Is.Empty);
+            rain.Streaks = ShardRainDef.MaxStreaks + 1;
+            rain.Validate(new SkyDef(), p);
+            Assert.That(p, Is.Not.Empty, "capped, and needs the sky's shard images");
         }
 
         [Test]

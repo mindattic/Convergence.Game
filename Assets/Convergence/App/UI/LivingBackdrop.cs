@@ -17,6 +17,9 @@ namespace Convergence.App
     /// and then the Aetherain falls from it, glints of aether dust drifting down over the landscape
     /// (<see cref="AetherainDef"/>). Reduce Motion holds the wake still and hides the Aetherain.
     ///
+    /// GG-T3126: in a battle, now and then a shard streaks down in front of the landscape and behind the board
+    /// (<see cref="ShardRainDef"/>), drawn from the same shard images as the sky's; Reduce Motion hides it too.
+    ///
     /// GG-T681: a stage of separate layers, each with a depth (Content/sky.json Parallax.Depths): the sky plate, the Moon
     /// (a live 3D body, <see cref="MoonRig"/>), the Somnolith and its debris (<see cref="SomnolithRig"/>), the drifting shards
     /// and the foreground plate. Every layer moves by its depth times one shared shift, as if one camera moved.
@@ -45,8 +48,10 @@ namespace Convergence.App
 
         /// <summary>Paints <paramref name="bg"/> (a full-screen element) with <paramref name="theme"/>'s
         /// <paramref name="index"/>th backdrop: living when it is split, the flat image otherwise. Set the element's
-        /// tint after this as before; the layers pick it up. GG-T2798: a stage's own <paramref name="stageSet"/> is tried first.</summary>
-        public static void Show(VisualElement bg, string theme, int index = 0, string stageSet = null)
+        /// tint after this as before; the layers pick it up. GG-T2798: a stage's own <paramref name="stageSet"/> is tried first.
+        /// GG-T3126: a battle passes its <paramref name="shardRegion"/> (0 or more) and <paramref name="seed"/> for the shard
+        /// rain; the default (below 0) has none.</summary>
+        public static void Show(VisualElement bg, string theme, int index = 0, string stageSet = null, int shardRegion = -1, int seed = 0)
         {
             var app = GameApp.I;
             var key = Art.BackgroundKey(theme, index, stageSet);
@@ -61,7 +66,7 @@ namespace Convergence.App
                 bg.style.backgroundImage = new StyleBackground(tex);
                 return;
             }
-            new LivingBackdrop(bg, theme, tex, skyTex, content.BackdropLayers[stem], content.Sky);
+            new LivingBackdrop(bg, theme, tex, skyTex, content.BackdropLayers[stem], content.Sky, shardRegion, seed);
         }
 
         private sealed class Shard
@@ -89,6 +94,16 @@ namespace Convergence.App
             public float U0, Across, Jitter, Speed, Opacity, Width, Height;
         }
 
+        /// <summary>GG-T3126: one streak of the shard rain: the shard, its faint trail and brighter glow behind it, and the
+        /// puff where a far one lands. Rolled afresh each fall; Depth is 0 far to 1 near.</summary>
+        private sealed class Streak
+        {
+            public VisualElement Shard, Trail, Glow, Puff;
+            public float Start, Seconds, X0, Land, Depth, Size, Aspect, Spin, Angle0, Opacity;
+            public bool Lands, Shown;
+            public Color Tint;
+        }
+
         /// <summary>One falling glint of the Aetherain (GG-T670).</summary>
         private sealed class Mote
         {
@@ -101,6 +116,10 @@ namespace Convergence.App
         private readonly List<Debris> debris = new List<Debris>();
         private readonly List<Mote> motes = new List<Mote>();
         private readonly List<Grit> grit = new List<Grit>();
+        private readonly List<Streak> streaks = new List<Streak>();
+        private readonly ShardRainDef shardRain;
+        private readonly float rainGap;
+        private System.Random rainRnd;
         /// <summary>GG-T734: how close the Somnolith is here (0 far off, 1 at its fullest), from story progress.</summary>
         private readonly float approach;
         /// <summary>Round pieces (specks, motes) are coloured, not textured, so the backdrop tint is applied to them by hand.</summary>
@@ -121,7 +140,8 @@ namespace Convergence.App
         private float somX, somY, somR, rainTop;
         private Vector2 wakeDir, wakeAcross;
 
-        private LivingBackdrop(VisualElement bg, string theme, Texture2D fgTex, Texture2D skyTex, BackdropLayerDef layer, SkyDef def)
+        private LivingBackdrop(VisualElement bg, string theme, Texture2D fgTex, Texture2D skyTex, BackdropLayerDef layer, SkyDef def,
+            int shardRegion, int seed)
         {
             this.bg = bg; this.layer = layer; this.def = def;
             laidStill = Still;
@@ -178,6 +198,12 @@ namespace Convergence.App
             if (som != null) som.style.opacity = def.Somnolith.Opacity;
             BuildShards();
             fg = Layer(fgTex);
+            if (shardRegion >= 0 && def.ShardRain != null && def.ShardRain.Streaks > 0)
+            {
+                shardRain = def.ShardRain;
+                rainGap = shardRain.GapFor(shardRegion);
+                BuildShardRain(seed);
+            }
             // The Aetherain falls in front of the landscape (still inside this backdrop, so behind every screen's content).
             rain = def.Aetherain;
             if (rain != null && rnd.NextDouble() < def.AetherainChanceFor(region)) BuildAetherain(rnd);
@@ -227,7 +253,8 @@ namespace Convergence.App
             }
         }
 
-        private VisualElement Dot(Color c)
+        /// <summary>A round coloured piece; <paramref name="dimmed"/> false keeps a glow at full strength under the backdrop's tint.</summary>
+        private VisualElement Dot(Color c, bool dimmed = true)
         {
             var e = new VisualElement { pickingMode = PickingMode.Ignore, usageHints = UsageHints.DynamicTransform };
             e.style.position = Position.Absolute;
@@ -236,7 +263,7 @@ namespace Convergence.App
             e.style.borderBottomLeftRadius = round; e.style.borderBottomRightRadius = round;
             e.style.backgroundColor = c;
             bg.Add(e);
-            tinted.Add((e, c));
+            if (dimmed) tinted.Add((e, c));
             return e;
         }
 
@@ -377,6 +404,7 @@ namespace Convergence.App
                 }
             }
             rainTop = Mathf.Max(0f, somY - somR);
+            foreach (var s in streaks) Fit(s);
             foreach (var m in motes)
             {
                 float mw = m.Size * refW;
@@ -406,6 +434,7 @@ namespace Convergence.App
                 tint = t2;
                 foreach (var child in bg.Children()) child.style.unityBackgroundImageTintColor = tint;
                 foreach (var (el, c) in tinted) el.style.backgroundColor = (c * tint).WithA(c.a);
+                foreach (var s in streaks) s.Shard.style.unityBackgroundImageTintColor = s.Tint * tint;
             }
             if (still && posedStill) return;
             posedStill = still;
@@ -419,6 +448,7 @@ namespace Convergence.App
             if (som != null) som.style.translate = new Translate(somShift.x, somShift.y);
             TickWake(t, somShift.x, somShift.y, still);
             TickGrit(t, somShift.x, somShift.y, still);
+            TickShardRain(t, shift * depth.Foreground, still);
             TickAetherain(t, shift * depth.Foreground, still);
             foreach (var sh in shards)
             {
@@ -520,6 +550,127 @@ namespace Convergence.App
                 float edge = Mathf.Clamp01(f / 0.08f) * Mathf.Clamp01((1f - f) / 0.08f);
                 m.El.style.opacity = rain.Opacity * twinkle * edge;
             }
+        }
+
+        /// <summary>GG-T3126: the pool of streaks, seeded from the battle, each first falling somewhere within one gap.</summary>
+        private void BuildShardRain(int seed)
+        {
+            var images = def.Shards?.Images;
+            if (images == null || images.Count == 0) return;
+            rainRnd = new System.Random(seed ^ 0x3126);
+            int n = Mathf.Min(shardRain.Streaks, ShardRainDef.MaxStreaks);
+            for (int i = 0; i < n; i++)
+            {
+                var tex = Load(images[i % images.Count]);
+                if (tex == null) continue;
+                var c = PickColor(shardRain.Colors, rainRnd, SomnolithBlue);
+                var s = new Streak { Trail = Dot(c, false), Glow = Dot(c, false), Shard = Layer(tex), Puff = Dot(c, false), Aspect = (float)tex.height / tex.width, Shown = true };
+                Reveal(s, false);
+                Roll(s, 0f);
+                s.Start = (float)rainRnd.NextDouble() * rainGap;
+                streaks.Add(s);
+            }
+        }
+
+        /// <summary>Rolls a streak's next fall, starting after a gap around <see cref="rainGap"/>: most fall far (small, slow,
+        /// dim and bluish), a few near (bigger, faster, brighter).</summary>
+        private void Roll(Streak s, float t)
+        {
+            var d = shardRain;
+            var r = rainRnd;
+            float k = (float)(r.NextDouble() * r.NextDouble());
+            s.Depth = k;
+            s.Start = t + rainGap * (0.4f + 1.2f * (float)r.NextDouble());
+            s.Seconds = Mathf.Lerp(d.FarSeconds, d.NearSeconds, k) * (0.85f + 0.3f * (float)r.NextDouble());
+            s.Size = Mathf.Lerp(d.MinSize, d.MaxSize, k);
+            s.X0 = -0.1f + 1.2f * (float)r.NextDouble();
+            s.Lands = k < 0.5f && r.NextDouble() < d.LandShare;
+            s.Land = (float)r.NextDouble();
+            s.Spin = 90f * (float)(r.NextDouble() * 2 - 1);
+            s.Angle0 = (float)(r.NextDouble() * 360);
+            s.Opacity = d.Opacity * Mathf.Lerp(0.45f, 1f, k);
+            s.Tint = Color.Lerp(Palette.Hex(d.FarTint, SomnolithBlue), Palette.White, k);
+            s.Shard.style.unityBackgroundImageTintColor = s.Tint * tint;
+            Fit(s);
+        }
+
+        /// <summary>Sizes a streak's pieces for its roll and the current screen (again on every layout).</summary>
+        private void Fit(Streak s)
+        {
+            if (refW <= 0f) return;
+            float sw = s.Size * refW;
+            Span(s.Shard, sw, sw * s.Aspect);
+            float trail = shardRain.Trail * h * Mathf.Lerp(0.35f, 1f, s.Depth);
+            Span(s.Trail, trail, sw * 0.3f);
+            Span(s.Glow, trail * 0.35f, sw * 0.55f);
+            Span(s.Puff, sw * 2.4f, sw * 0.9f);
+        }
+
+        private static void Span(VisualElement e, float width, float height)
+        {
+            e.style.width = width; e.style.height = height;
+            e.style.left = Space.S0; e.style.top = Space.S0;
+        }
+
+        private static void Reveal(Streak s, bool on)
+        {
+            if (s.Shown == on) return;
+            s.Shown = on;
+            var shown = on ? DisplayStyle.Flex : DisplayStyle.None;
+            s.Shard.style.display = shown; s.Trail.style.display = shown; s.Glow.style.display = shown; s.Puff.style.display = shown;
+        }
+
+        /// <summary>GG-T3126: each waiting streak stays hidden; a falling one streaks down its slant from above the screen
+        /// with its trail behind it, a far one landing on the horizon in a puff, and once gone it rolls its next fall.
+        /// Reduce Motion hides every streak.</summary>
+        private void TickShardRain(float t, Vector2 follow, bool still)
+        {
+            if (streaks.Count == 0) return;
+            const float PuffSeconds = 0.7f;
+            float lean = Mathf.Tan(shardRain.Slant * Mathf.Deg2Rad);
+            var dir = new Vector2(lean, 1f).normalized;
+            float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+            foreach (var s in streaks)
+            {
+                float age = t - s.Start;
+                if (still || age < 0f) { Reveal(s, false); continue; }
+                float sw = s.Size * refW, sh = sw * s.Aspect, speed = h / s.Seconds;
+                float trailLen = shardRain.Trail * h * Mathf.Lerp(0.35f, 1f, s.Depth);
+                float top = -sh - trailLen;
+                float bottom = s.Lands ? Mathf.Min(h, skyBottom + s.Land * 0.12f * h) : h + sh;
+                float y = top + age * speed;
+                float landed = (y - bottom) / speed;
+                if (landed > (s.Lands ? PuffSeconds : 0f)) { Reveal(s, false); Roll(s, t); continue; }
+                Reveal(s, true);
+                float x0 = s.X0 * w + follow.x;
+                if (landed > 0f)
+                {
+                    float p = landed / PuffSeconds;
+                    float px = x0 + (bottom - top) * lean;
+                    s.Shard.style.opacity = 0f; s.Trail.style.opacity = 0f; s.Glow.style.opacity = 0f;
+                    s.Puff.style.translate = new Translate(px - sw * 1.2f, bottom + follow.y - sw * 0.45f);
+                    float grow = Mathf.Lerp(0.4f, 1.3f, Ease.Out(p));
+                    s.Puff.style.scale = new Scale(new Vector2(grow, grow));
+                    s.Puff.style.opacity = s.Opacity * 0.7f * (1f - p);
+                    continue;
+                }
+                float x = x0 + (y - top) * lean, cy = y + follow.y;
+                s.Puff.style.opacity = 0f;
+                s.Shard.style.translate = new Translate(x - sw / 2f, cy - sh / 2f);
+                s.Shard.style.rotate = new Rotate(s.Angle0 + age * s.Spin);
+                s.Shard.style.opacity = s.Opacity;
+                Behind(s.Trail, x, cy, dir, angle, trailLen, sw * 0.3f, s.Opacity * 0.5f);
+                Behind(s.Glow, x, cy, dir, angle, trailLen * 0.35f, sw * 0.55f, s.Opacity * 0.85f);
+            }
+        }
+
+        /// <summary>Lays a trail piece of <paramref name="length"/> along <paramref name="dir"/> ending at the shard's centre.</summary>
+        private static void Behind(VisualElement e, float x, float y, Vector2 dir, float angle, float length, float thick, float opacity)
+        {
+            float cx = x - dir.x * length / 2f, cy = y - dir.y * length / 2f;
+            e.style.translate = new Translate(cx - length / 2f, cy - thick / 2f);
+            e.style.rotate = new Rotate(angle);
+            e.style.opacity = opacity;
         }
     }
 }

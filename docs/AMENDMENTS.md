@@ -2340,3 +2340,17 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
   and the 500 / 1,200 G levels bought nothing. Its `caravan.json` row, its purser Penny Tallow (bark, character and Codex
   text, `codex.json` row) are deleted, along with the `TravelRules` owner TODO (GG-T1705). *Why delete, not repurpose:*
   a new effect would be new design for a crew member with no story role; the caravan keeps seven upgrades. BIBLE §25.12.
+
+## 2026-12-16 — Shard rain behind the board (owner, GG-T3126)
+
+- **Was:** the battle backdrop's shards only drifted across the sky; nothing fell between the landscape and the board.
+- **Now:** owner: "in game, sometimes shards rain down in the background behind the grid and in front of the background".
+  In a battle the `LivingBackdrop` now and then streaks a shard down in front of its foreground plate and behind the
+  board and HUD (it is the backdrop's own layer, under every screen's content), with a faint trail and brighter glow
+  behind it; a far one lands on the horizon in a small puff. Depth is scale, speed and tint (far small, slow, dim and
+  bluish; near bigger, faster, brighter). `sky.json` `ShardRain`: a pool of 4 streaks (the shards tinted with the backdrop, their trails glowing undimmed) (cap 8), each waiting about
+  `GapSeconds` 7 s in the last shard region and longer earlier, on the board shards' own `Shards.Chance` curve (region 1
+  waits 4.5x; a drill or the Crucible paces as region 1). Seeded from the battle's seed; cosmetic, no rules effect.
+  Reduce Motion, read every tick, hides it. *Why 2D:* the battle camera is orthographic and the backdrop is UI, so the
+  sky's own shard images (`Shards.Images`, the same art the drifting shards use) are drawn as sprites; a live 3D
+  `ShardRig` per streak would cost a camera and draws for a few pixels. BIBLE §14.26.

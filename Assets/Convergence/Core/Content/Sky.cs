@@ -23,6 +23,8 @@ namespace Convergence.Core.Content
         public DebrisDef Debris = new DebrisDef();
         /// <summary>GG-T670: the Aetherain, the occasional fall of aether dust from that wake.</summary>
         public AetherainDef Aetherain = new AetherainDef();
+        /// <summary>GG-T3126: shards that now and then streak down behind the battle board.</summary>
+        public ShardRainDef ShardRain = new ShardRainDef();
         public ParallaxDef Parallax = new ParallaxDef();
         /// <summary>GG-T2469: the road plates that scroll behind the Camp hub while the party travels.</summary>
         public RoadDef Road = new RoadDef();
@@ -157,6 +159,7 @@ namespace Convergence.Core.Content
                 r.Debris?.Validate(s, $"sky: region '{kv.Key}' Debris", p);
                 if (r.DebrisAngle >= 360f) p.Add($"sky: region '{kv.Key}' DebrisAngle {r.DebrisAngle} must be below 360 (below 0 means 'the default')");
             }
+            s.ShardRain?.Validate(s, p);
             s.Road?.Validate(db, p);
             s.MapClouds?.Validate(p);
             foreach (var kv in db.BackdropLayers)
@@ -303,6 +306,65 @@ namespace Convergence.Core.Content
         /// picks one (repeat a colour to weight it).</summary>
         public List<string> Colors = new List<string> { "#5D64A3", "#5D64A3", "#A096C7", "#B2A4D2", "#9D6492", "#974B72" };
         public float Opacity = 0.85f;
+    }
+
+    /// <summary>GG-T3126 (owner: "sometimes shards rain down in the background behind the grid and in front of the
+    /// background"): in a battle, now and then a Somnolith shard (the sky's own <see cref="ShardsDef.Images"/>) streaks
+    /// down in front of the backdrop's landscape and behind the board, with a faint trail; a far one lands on the horizon
+    /// in a small puff. Depth is drawn by scale, speed and tint: far is small, slow, dim and bluish, near is bigger, faster
+    /// and brighter. A pool of <see cref="Streaks"/>, each waiting a gap that shortens region by region on the board
+    /// shards' own curve (<see cref="GapFor"/>). Cosmetic, seeded from the battle's seed; Reduce Motion hides it.</summary>
+    public sealed class ShardRainDef
+    {
+        public const int MaxStreaks = 8;
+        /// <summary>Streaks in the pool, so at most this many fall at once; 0 turns it off.</summary>
+        public int Streaks = 4;
+        /// <summary>Mean seconds each streak waits between falls in the last shard region; earlier regions wait longer, by
+        /// the board shards' chance there (<see cref="Battle.Shards.Chance"/>).</summary>
+        public float GapSeconds = 7f;
+        /// <summary>Shard width as a share of the screen width, far to near.</summary>
+        public float MinSize = 0.028f;
+        public float MaxSize = 0.07f;
+        /// <summary>Seconds a near streak takes to cross the screen top to bottom; a far one takes FarSeconds.</summary>
+        public float NearSeconds = 1.3f;
+        public float FarSeconds = 3.2f;
+        /// <summary>Degrees the fall leans off straight down (positive leans right, the way the wake drifts).</summary>
+        public float Slant = -14f;
+        /// <summary>Trail length as a share of the screen height at the nearest.</summary>
+        public float Trail = 0.12f;
+        /// <summary>Share of far streaks that land on the horizon in a puff instead of falling out of sight.</summary>
+        public float LandShare = 0.6f;
+        /// <summary>Tint of the farthest shard, blended to white at the nearest.</summary>
+        public string FarTint = "#A096C7";
+        /// <summary>Trail and puff colours, from the Somnolith art; each streak picks one (repeat to weight). They glow, so the
+        /// backdrop's dimming tint is not applied to them.</summary>
+        public List<string> Colors = new List<string> { "#A096C7", "#A096C7", "#B2A4D2", "#6D6EA9", "#9D6492" };
+        public float Opacity = 0.8f;
+
+        /// <summary>Mean seconds a streak waits in shard region <paramref name="region"/> (0, a drill or the Crucible, uses
+        /// region 1's): <see cref="GapSeconds"/> scaled by how much less often the board shards fall there than in the last region.</summary>
+        public float GapFor(int region)
+        {
+            float top = Battle.Shards.Chance(Battle.BattleConfig.ShardRegions);
+            float here = Battle.Shards.Chance(Math.Max(1, region));
+            return GapSeconds * (here > 0f ? top / here : 1f);
+        }
+
+        public void Validate(SkyDef s, List<string> p)
+        {
+            if (Streaks < 0 || Streaks > MaxStreaks) p.Add($"sky: ShardRain Streaks {Streaks} must be in [0, {MaxStreaks}]");
+            if (Streaks == 0) return;
+            if (s.Shards?.Images == null || s.Shards.Images.Count == 0) p.Add("sky: ShardRain needs sky Shards Images");
+            if (GapSeconds < 1f) p.Add($"sky: ShardRain GapSeconds {GapSeconds} must be at least 1 (an occasional streak)");
+            if (MinSize <= 0f || MaxSize < MinSize || MaxSize > 0.15f) p.Add("sky: ShardRain MinSize must be > 0 and MaxSize in [MinSize, 0.15]");
+            if (NearSeconds <= 0f || FarSeconds < NearSeconds) p.Add("sky: ShardRain NearSeconds must be > 0 and FarSeconds >= NearSeconds");
+            if (Slant < -45f || Slant > 45f) p.Add($"sky: ShardRain Slant {Slant} must be in [-45, 45]");
+            if (Trail < 0f || Trail > 0.4f) p.Add($"sky: ShardRain Trail {Trail} must be in [0, 0.4]");
+            if (LandShare < 0f || LandShare > 1f) p.Add($"sky: ShardRain LandShare {LandShare} must be in [0, 1]");
+            if (Opacity < 0f || Opacity > 1f) p.Add($"sky: ShardRain Opacity {Opacity} must be in [0, 1]");
+            SkyDef.ValidateColors(new List<string> { FarTint }, "sky: ShardRain FarTint", p);
+            SkyDef.ValidateColors(Colors, "sky: ShardRain Colors", p);
+        }
     }
 
     /// <summary>GG-T2475: the world map's cloud cover: separate clouds with clear map between them, each a soft puff
