@@ -432,7 +432,7 @@ namespace Convergence.App
             name.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: one line, the shared Marquee scrolls any overflow
             var state = Ui.Text(MoveReadiness(hero, slot, a, status), ready ? "small gold" : status == SlotStatus.Unaffordable ? "small warn" : "small dim", col);
             state.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: one line, the shared Marquee scrolls any overflow
-            var sum = Ui.Text(TargetText.How(a), "tiny dim", col);
+            var sum = Ui.Text(TargetText.How(App.Content, a), "tiny dim", col);
             sum.style.whiteSpace = WhiteSpace.Normal; // GG-T2812: the targeting how-to is long-form, it wraps
             if (!ready) { face.style.opacity = 0.55f; name.style.opacity = 0.7f; }
             row.RegisterCallback<PointerEnterEvent>(_ => HighlightMove(hero, slot));

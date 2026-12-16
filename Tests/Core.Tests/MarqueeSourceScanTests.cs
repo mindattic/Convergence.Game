@@ -29,7 +29,7 @@ namespace Convergence.Tests
             ("Theme.uss", ".kit-input--multiline, .kit-input--multiline .unity-base-text-field__input, .kit-input--multiline .unity-text-field__input", "a multiline text box wraps by definition"),
             ("Theme.uss", ".commander-card__line", "commander card description lines"),
             // Battle
-            ("BattleScreen.AbilitySheet.cs", "var sum = Ui.Text(TargetText.How(a)", "the targeting how-to sentence (GG-T2812)"),
+            ("BattleScreen.AbilitySheet.cs", "var sum = Ui.Text(TargetText.How(App.Content, a)", "the targeting how-to sentence (GG-T2812)"),
             ("BattleScreen.cs", "private static void PanelLine(", "a description page's refusal or hint sentence"),
             ("BattleScreen.Hud.cs", "Armor plate {u.PlateHp}", "the armor plate explainer sentence"),
             ("BattleScreen.Hud.cs", "The body of a ", "the corpse explainer sentence"),

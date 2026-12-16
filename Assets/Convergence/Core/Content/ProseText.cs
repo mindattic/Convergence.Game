@@ -698,7 +698,22 @@ namespace Convergence.Core.Content
             "goal/blows", "goal/one-turn", "goal/turns", "domesticate/why/no-such-monster",
             "domesticate/why/already-with-you", "tome/why/not-a-tome", "tome/why/no-such-hero",
             "tome/why/tamed-cant-read", "tome/why/already-knows", "tome/why/cant-cast", "tome/why/only-for",
-            "action/move", "action/shield", "action/talk"
+            "action/move", "action/shield", "action/talk",
+            "aim/how/trigger", "aim/how/escape", "aim/how/revives", "aim/how/vanishes", "aim/how/self",
+            "aim/how/whole-board", "aim/how/own-tile", "aim/how/own-row", "aim/how/around-you", "aim/how/pick-units",
+            "aim/how/way-tile", "aim/how/way-area", "aim/how/unit-alone", "aim/how/unit-area", "aim/how/afterimage",
+            "aim/how/vault", "aim/how/empty-adjacent", "aim/how/empty-any", "aim/how/empty-adjacent-area",
+            "aim/how/empty-any-area", "aim/how/magnetize-1", "aim/how/magnetize", "aim/how/tile-adjacent",
+            "aim/how/tile-any", "aim/how/tile-adjacent-area", "aim/how/tile-any-area", "aim/reach/adjacent",
+            "aim/reach/within-1", "aim/reach/within", "aim/reach/anywhere", "aim/area/square", "aim/area/diamond-1",
+            "aim/area/diamond", "aim/area/cross-1", "aim/area/cross", "aim/area/plus", "aim/area/row",
+            "aim/area/column", "aim/area/wall", "aim/area/tile", "aim/only", "aim/who/trigger", "aim/who/escape",
+            "aim/who/revives", "aim/who/vanishes", "aim/who/moves-you", "aim/who/self", "aim/who/every-foe",
+            "aim/who/every-ally", "aim/who/mana", "aim/who/tame", "aim/who/steals-boon", "aim/who/redirects-debuff",
+            "aim/who/magnetize", "aim/who/picks-foes", "aim/who/picks-allies", "aim/who/picks-units",
+            "aim/who/sentence", "aim/who/swaps", "aim/who/one-foe", "aim/who/area-foes", "aim/who/one-ally-beside",
+            "aim/who/one-ally", "aim/who/area-allies-you", "aim/who/area-allies", "aim/who/empty-tile",
+            "aim/who/empty-area", "aim/who/one-unit", "aim/who/area-all-you", "aim/who/area-all"
         };
 
         /// <summary>GG-T936: prefix of a Codex entry's body key, "codex:&lt;kind&gt;/&lt;id&gt;" (<see cref="CodexDef.TextKey"/>).</summary>

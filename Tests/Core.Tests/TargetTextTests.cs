@@ -17,7 +17,7 @@ namespace Convergence.Tests
             var ids = Real.Classes.Values.Where(c => c.Team == Team.Hero).SelectMany(c => c.Abilities).Distinct().ToList();
             Assert.That(ids, Is.Not.Empty);
             var blank = ids.Select(id => Real.Ability(id)).Where(a => a != null)
-                .Where(a => string.IsNullOrWhiteSpace(TargetText.How(a)) || string.IsNullOrWhiteSpace(TargetText.Who(a)))
+                .Where(a => string.IsNullOrWhiteSpace(TargetText.How(Real, a)) || string.IsNullOrWhiteSpace(TargetText.Who(Real, a)))
                 .Select(a => a.Id).ToList();
             Assert.That(blank, Is.Empty, string.Join(", ", blank));
         }
@@ -26,14 +26,14 @@ namespace Convergence.Tests
         public void Reach_shape_and_side_come_from_the_data()
         {
             var melee = new AbilityDef { Mode = TargetMode.PickActor, Shape = TargetShape.SingleActor, Filter = TargetFilter.EnemyOnly, AdjacentOnly = true };
-            Assert.That(TargetText.How(melee), Does.Contain("[adjacent]"));
-            Assert.That(TargetText.Who(melee), Is.EqualTo("One foe."));
+            Assert.That(TargetText.How(Real, melee), Does.Contain("[adjacent]"));
+            Assert.That(TargetText.Who(Real, melee), Is.EqualTo("One foe."));
 
             var nova = new AbilityDef { Mode = TargetMode.Auto, Shape = TargetShape.Square, Radius = 1, Filter = TargetFilter.AllyOnly };
-            Assert.That(TargetText.How(nova), Does.Contain("3×3 square").And.Contain("9 tiles"));
-            Assert.That(TargetText.Who(nova), Does.Contain("up to 9").And.Contain("you included"));
+            Assert.That(TargetText.How(Real, nova), Does.Contain("3×3 square").And.Contain("9 tiles"));
+            Assert.That(TargetText.Who(Real, nova), Does.Contain("up to 9").And.Contain("you included"));
 
-            Assert.That(TargetText.Who(new AbilityDef { Mode = TargetMode.Auto, Shape = TargetShape.AllEnemies }), Does.StartWith("Every foe"));
+            Assert.That(TargetText.Who(Real, new AbilityDef { Mode = TargetMode.Auto, Shape = TargetShape.AllEnemies }), Does.StartWith("Every foe"));
             Assert.That(TargetText.Cells(TargetShape.Row, 0), Is.EqualTo(BattleConfig.Cols));
         }
     }

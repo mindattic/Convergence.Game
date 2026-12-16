@@ -169,9 +169,9 @@ namespace Convergence.Tests
         public void The_aim_text_reads_each_new_mode()
         {
             var db = Db();
-            Assert.That(TargetText.How(db.Abilities["volley"]), Does.Contain("up to 2"));
-            Assert.That(TargetText.Who(db.Abilities["volley"]), Does.StartWith("Up to 2 foes"));
-            Assert.That(TargetText.How(db.Abilities["sweep"]), Does.Contain("arrows").And.Contain("the whole row"));
+            Assert.That(TargetText.How(Real, db.Abilities["volley"]), Does.Contain("up to 2"));
+            Assert.That(TargetText.Who(Real, db.Abilities["volley"]), Does.StartWith("Up to 2 foes"));
+            Assert.That(TargetText.How(Real, db.Abilities["sweep"]), Does.Contain("arrows").And.Contain("the whole row"));
         }
     }
 }

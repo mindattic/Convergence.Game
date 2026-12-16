@@ -28871,6 +28871,146 @@
         "context": "what an aim asks to tap, inside panel/aim-unit"
       }
     },
+    "ui:aim/area/column": {
+      "key": "ui:aim/area/column",
+      "id": "description-ui-aim-area-column",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cf736e45071cc64ff3fd0a704c42ceb9380392627b91bb03d05f80b0b05b4c23",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "the whole column",
+        "context": "Ability aim help, the area an ability covers, filled into {area}: a full column"
+      }
+    },
+    "ui:aim/area/cross": {
+      "key": "ui:aim/area/cross",
+      "id": "description-ui-aim-area-cross",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1284ce3a4856c5ab7ab9979ac1bde9483fd0a1988f37bb564a18f75e92c2d28e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "an [AoE] cross reaching {radius} tiles each way",
+        "context": "Ability aim help, the area an ability covers, filled into {area}: a cross; {radius} its arm length"
+      }
+    },
+    "ui:aim/area/cross-1": {
+      "key": "ui:aim/area/cross-1",
+      "id": "description-ui-aim-area-cross-1",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0f5657069f8261e6dcfc14a40b3dae8b65a3dcc3b14c1f4c583e202c9cb08d8e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "an [AoE] cross reaching 1 tile each way",
+        "context": "Ability aim help, the area an ability covers, filled into {area}: a cross of arm 1"
+      }
+    },
+    "ui:aim/area/diamond": {
+      "key": "ui:aim/area/diamond",
+      "id": "description-ui-aim-area-diamond",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:183d1b1481874d477860532b840d463cf33a913521581cf86b3358d172680a09",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "an [AoE] diamond of every tile within {radius} steps",
+        "context": "Ability aim help, the area an ability covers, filled into {area}: a diamond; {radius} its radius"
+      }
+    },
+    "ui:aim/area/diamond-1": {
+      "key": "ui:aim/area/diamond-1",
+      "id": "description-ui-aim-area-diamond-1",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a6dece71cc04a58090b07c394e910249bbe5bf0caafe018c60a0fa72faaa6a4f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "an [AoE] diamond of every tile within 1 step",
+        "context": "Ability aim help, the area an ability covers, filled into {area}: a diamond of radius 1"
+      }
+    },
+    "ui:aim/area/plus": {
+      "key": "ui:aim/area/plus",
+      "id": "description-ui-aim-area-plus",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a616120aa79bcf44b195f82462451cd1193f0e5608c34dd4585bd47c2847dadc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "the whole row and column",
+        "context": "Ability aim help, the area an ability covers, filled into {area}: a full row and column"
+      }
+    },
+    "ui:aim/area/row": {
+      "key": "ui:aim/area/row",
+      "id": "description-ui-aim-area-row",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c46c4f9b37bcf2a6320aa687a7abb1df6373d715c9c1778155bfc8989fc28220",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "the whole row",
+        "context": "Ability aim help, the area an ability covers, filled into {area}: a full row"
+      }
+    },
+    "ui:aim/area/square": {
+      "key": "ui:aim/area/square",
+      "id": "description-ui-aim-area-square",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ea57fa7d378461c4940dbf22fc1edc342efd1ba563b3ee1d82f76fc5cb49ee46",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "an [AoE] {side}×{side} square",
+        "context": "Ability aim help, the area an ability covers, filled into {area}: a square; {side} its side"
+      }
+    },
+    "ui:aim/area/tile": {
+      "key": "ui:aim/area/tile",
+      "id": "description-ui-aim-area-tile",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4ff07dbf76cdbf9b01fe80ca3479c3eb80961ca988e7fa5ff14d95d457f95755",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "one tile",
+        "context": "Ability aim help, the area an ability covers, filled into {area}: a single tile"
+      }
+    },
+    "ui:aim/area/wall": {
+      "key": "ui:aim/area/wall",
+      "id": "description-ui-aim-area-wall",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3fa9eedefc588ffead5c86dabeb4566f335020d5196222d6e23c8a349f6b2cca",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "a wall of {tiles} tiles across your line to it",
+        "context": "Ability aim help, the area an ability covers, filled into {area}: a wall; {tiles} its length"
+      }
+    },
     "ui:aim/foe": {
       "key": "ui:aim/foe",
       "id": "description-ui-aim-foe",
@@ -28899,6 +29039,370 @@
         "context": "what a multi-pick aim asks to tap, inside panel/aim-multi"
       }
     },
+    "ui:aim/how/afterimage": {
+      "key": "ui:aim/how/afterimage",
+      "id": "description-ui-aim-how-afterimage",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b3b4b5602b150a110d06b174a9ac1976f45f7f8a94aa3c95f14655acb04f8d45",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pick an empty tile up to {tiles} tiles away in a straight line (no diagonals), past anything in between.",
+        "context": "Ability aim help, how it targets: a straight-line dash; {tiles} how far"
+      }
+    },
+    "ui:aim/how/around-you": {
+      "key": "ui:aim/how/around-you",
+      "id": "description-ui-aim-how-around-you",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a926517cbbde1210673cf5080b5b00b9ce11ae68d32172fbb8d9cc2560d25713",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No aim: {area} centred on you ({tiles} tiles).",
+        "context": "Ability aim help, how it targets: automatic area around the user; {area} the shape, {tiles} the most tiles it covers"
+      }
+    },
+    "ui:aim/how/empty-adjacent": {
+      "key": "ui:aim/how/empty-adjacent",
+      "id": "description-ui-aim-how-empty-adjacent",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f48eb54c34b240d8121e20928476452e6255de095e799f52e0d693b9f67d3e0c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pick an empty, trap-free tile [adjacent] to you.",
+        "context": "Ability aim help, how it targets: one empty tile beside the user"
+      }
+    },
+    "ui:aim/how/empty-adjacent-area": {
+      "key": "ui:aim/how/empty-adjacent-area",
+      "id": "description-ui-aim-how-empty-adjacent-area",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a01403f62d66ee759ee9a416bba221d2570b751d3c1e484a8b4cbbff12e72c8b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pick an empty, trap-free tile [adjacent] to you; it covers {area} through it, {tiles} tiles.",
+        "context": "Ability aim help, how it targets: an area through an empty tile beside the user; {area} the shape, {tiles} the most tiles"
+      }
+    },
+    "ui:aim/how/empty-any": {
+      "key": "ui:aim/how/empty-any",
+      "id": "description-ui-aim-how-empty-any",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5cb2dbae101342eb019895265ab59a27fd29fcd12f2ce36cc11ffa4174a5a457",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pick any empty, trap-free tile.",
+        "context": "Ability aim help, how it targets: one empty tile anywhere"
+      }
+    },
+    "ui:aim/how/empty-any-area": {
+      "key": "ui:aim/how/empty-any-area",
+      "id": "description-ui-aim-how-empty-any-area",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:13b2a3b3803f1b11eb45a0a21c038982d917b27df4429db346b78fc141509a8c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pick any empty, trap-free tile; it covers {area} through it, {tiles} tiles.",
+        "context": "Ability aim help, how it targets: an area through any empty tile; {area} the shape, {tiles} the most tiles"
+      }
+    },
+    "ui:aim/how/escape": {
+      "key": "ui:aim/how/escape",
+      "id": "description-ui-aim-how-escape",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c7eca65c4abcc19896ccc4fb4b52e51522ec37c632f8edfffc98a46fc066ea8d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No aim: the party flees the battle at once.",
+        "context": "Ability aim help, how it targets: an escape"
+      }
+    },
+    "ui:aim/how/magnetize": {
+      "key": "ui:aim/how/magnetize",
+      "id": "description-ui-aim-how-magnetize",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:66f8bfe1e1c3700f0bfea7b95d27377edb4e91d95162e524d507febaac6af97f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pick a tile; foes within {radius} tiles of it are dragged up to {pull} toward it.",
+        "context": "Ability aim help, how it targets: a pull toward a tile; {radius} the radius, {pull} how far"
+      }
+    },
+    "ui:aim/how/magnetize-1": {
+      "key": "ui:aim/how/magnetize-1",
+      "id": "description-ui-aim-how-magnetize-1",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:312be4ffd8de59c1495d709c7363c36b5215b69c6e1cc58e44641caf12ece208",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pick a tile; foes within 1 tile of it are dragged up to {pull} toward it.",
+        "context": "Ability aim help, how it targets: a pull toward a tile, radius 1; {pull} how far"
+      }
+    },
+    "ui:aim/how/own-row": {
+      "key": "ui:aim/how/own-row",
+      "id": "description-ui-aim-how-own-row",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d49ce1ca5d24c5840cae39cd29671c26877861715e6a7e3f52f380c3118e662f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No aim: a row of {tiles} tiles through your own tile.",
+        "context": "Ability aim help, how it targets: automatic wall through the user; {tiles} its length"
+      }
+    },
+    "ui:aim/how/own-tile": {
+      "key": "ui:aim/how/own-tile",
+      "id": "description-ui-aim-how-own-tile",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1f29e509b9bcc638761d39258406ca782406ee5e88651510d2efe81c54113934",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No aim: it works on your own tile.",
+        "context": "Ability aim help, how it targets: automatic, on the user's own tile"
+      }
+    },
+    "ui:aim/how/pick-units": {
+      "key": "ui:aim/how/pick-units",
+      "id": "description-ui-aim-how-pick-units",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6384b07452f4dc2d6d22dedfaeb887ed6470db812b1d4abbff28843c60332dd8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pick up to {picks} different units {reach}, then Confirm; it works on each one alone, in the order picked.",
+        "context": "Ability aim help, how it targets: several picked units; {picks} how many, {reach} where"
+      }
+    },
+    "ui:aim/how/revives": {
+      "key": "ui:aim/how/revives",
+      "id": "description-ui-aim-how-revives",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:194fad96ed09696fb9cdc9d181ead02f391fe86bcbea8b1a5e7a9050078b023f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No aim: the fallen ally rises on a free tile beside you.",
+        "context": "Ability aim help, how it targets: a revive"
+      }
+    },
+    "ui:aim/how/self": {
+      "key": "ui:aim/how/self",
+      "id": "description-ui-aim-how-self",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f3789f6e31a2f8baca9fc39ba2381f902f8eaccd9327dc6299439396bccaa200",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No aim: it works on you.",
+        "context": "Ability aim help, how it targets: a self ability"
+      }
+    },
+    "ui:aim/how/tile-adjacent": {
+      "key": "ui:aim/how/tile-adjacent",
+      "id": "description-ui-aim-how-tile-adjacent",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fbe51413c859d7a2b587e1e81f4f64a77d02ac0695ff95bde363cf8f2b6e1b81",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pick a tile [adjacent] to you; it works on that tile alone.",
+        "context": "Ability aim help, how it targets: one tile beside the user"
+      }
+    },
+    "ui:aim/how/tile-adjacent-area": {
+      "key": "ui:aim/how/tile-adjacent-area",
+      "id": "description-ui-aim-how-tile-adjacent-area",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bd3f7761894e9b8265abb67236c9424f3f801b83c2e9c7a517f4d9893b84b81c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pick a tile [adjacent] to you; {area} centred on it, {tiles} tiles, must catch a target.",
+        "context": "Ability aim help, how it targets: an area around a tile beside the user; {area} the shape, {tiles} the most tiles"
+      }
+    },
+    "ui:aim/how/tile-any": {
+      "key": "ui:aim/how/tile-any",
+      "id": "description-ui-aim-how-tile-any",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d7d69e8aa7528faa32df5bb9510d3f60e8861f5d8cc2723f74cf009af6490e71",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pick a tile; it works on that tile alone.",
+        "context": "Ability aim help, how it targets: one tile anywhere"
+      }
+    },
+    "ui:aim/how/tile-any-area": {
+      "key": "ui:aim/how/tile-any-area",
+      "id": "description-ui-aim-how-tile-any-area",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9b0ffe6d9ad1f7127b352f99f1b1e6410a700ee8f8f2d8a19e3f026cd997ccd7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pick any tile; {area} centred on it, {tiles} tiles, must catch a target.",
+        "context": "Ability aim help, how it targets: an area around any tile; {area} the shape, {tiles} the most tiles"
+      }
+    },
+    "ui:aim/how/trigger": {
+      "key": "ui:aim/how/trigger",
+      "id": "description-ui-aim-how-trigger",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:54563382e05cd3d6a98d71e3dde9a75751f08d28bc8fce5fed8e9001660d8ff8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No aim: it fires on its own when its trigger is met.",
+        "context": "Ability aim help, how it targets: a passive or triggered ability"
+      }
+    },
+    "ui:aim/how/unit-alone": {
+      "key": "ui:aim/how/unit-alone",
+      "id": "description-ui-aim-how-unit-alone",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cc43ce8e1afe5e8e39103289b04a5734ebb86081eaf50058eac10a8b0a953a72",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pick a unit {reach}; it works on that unit alone.",
+        "context": "Ability aim help, how it targets: one picked unit; {reach} where"
+      }
+    },
+    "ui:aim/how/unit-area": {
+      "key": "ui:aim/how/unit-area",
+      "id": "description-ui-aim-how-unit-area",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4e05b7df154249dc139110e20d5b441fafeb4fd1f072a5f6d69ac568e0b43c34",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pick a unit {reach}; {area} centred on it, {tiles} tiles.",
+        "context": "Ability aim help, how it targets: an area around a picked unit; {reach} where, {area} the shape, {tiles} the most tiles"
+      }
+    },
+    "ui:aim/how/vanishes": {
+      "key": "ui:aim/how/vanishes",
+      "id": "description-ui-aim-how-vanishes",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:159fead91c4fed2462ab56aa547837ea70c639c176eda185e0358a96ae0e0763",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No aim: smoke spreads around your own tile and you vanish. On your next turn you reappear on a random safe tile at least 2 away.",
+        "context": "Ability aim help, how it targets: a vanish in smoke"
+      }
+    },
+    "ui:aim/how/vault": {
+      "key": "ui:aim/how/vault",
+      "id": "description-ui-aim-how-vault",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9aab93e5ecfb5165044bd273d9f9b960882a03df74d796fea0a51d4dcd1ef3ab",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pick the empty tile straight beyond a unit [adjacent] to you.",
+        "context": "Ability aim help, how it targets: a vault over a unit"
+      }
+    },
+    "ui:aim/how/way-area": {
+      "key": "ui:aim/how/way-area",
+      "id": "description-ui-aim-how-way-area",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2453922c6f11e54e216093817b1234bb0cd28a2ebf6e7e14dc482d6b712d5ca7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pick a way (one of 4 arrows around you); {area} through the tile beside you that way, {tiles} tiles.",
+        "context": "Ability aim help, how it targets: a direction, an area; {area} the shape, {tiles} the most tiles"
+      }
+    },
+    "ui:aim/how/way-tile": {
+      "key": "ui:aim/how/way-tile",
+      "id": "description-ui-aim-how-way-tile",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:aed51de9d5f4ae893014675ece802b22cffe88e9079d667203be5949e5f61d07",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pick a way (one of 4 arrows around you); it works on the tile beside you that way.",
+        "context": "Ability aim help, how it targets: a direction, one tile"
+      }
+    },
+    "ui:aim/how/whole-board": {
+      "key": "ui:aim/how/whole-board",
+      "id": "description-ui-aim-how-whole-board",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:202b3110e34a4ed980895149b1d0cb61bc6e90865c6e0ef1a4d732d264a825d1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No aim: it reaches the whole board.",
+        "context": "Ability aim help, how it targets: every foe or every ally"
+      }
+    },
     "ui:aim/no-target": {
       "key": "ui:aim/no-target",
       "id": "description-ui-aim-no-target",
@@ -28911,6 +29415,20 @@
       "payload": {
         "short": "No valid target",
         "context": "banner"
+      }
+    },
+    "ui:aim/only": {
+      "key": "ui:aim/only",
+      "id": "description-ui-aim-only",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:797d6f4b1dc82801c7ebdf0117508588f7549a5fcf759ba20f65939393b0743e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": " (only {tag} units)",
+        "context": "Ability aim help, filled into {only} straight after a who-it-targets phrase (keep the leading space): the ability only works on units with this tag; {tag} the tag"
       }
     },
     "ui:aim/picked": {
@@ -28939,6 +29457,62 @@
       "payload": {
         "short": "Up to {max}: tap a pick to take it off",
         "context": "banner: a multi-pick aim is full"
+      }
+    },
+    "ui:aim/reach/adjacent": {
+      "key": "ui:aim/reach/adjacent",
+      "id": "description-ui-aim-reach-adjacent",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4cab5e0f3aab25cd53347ebeaa07a7d5641ff2ca01768d59d8a8d94242e83c95",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "[adjacent] to you (beside, not diagonal)",
+        "context": "Ability aim help, where the pick may be, filled into {reach}: beside the user"
+      }
+    },
+    "ui:aim/reach/anywhere": {
+      "key": "ui:aim/reach/anywhere",
+      "id": "description-ui-aim-reach-anywhere",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:93bd629072a5c7246aebfe4b1c299bfc795ef20f2a804dabcc56169146c0cc0f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "anywhere on the board",
+        "context": "Ability aim help, where the pick may be, filled into {reach}: no range limit"
+      }
+    },
+    "ui:aim/reach/within": {
+      "key": "ui:aim/reach/within",
+      "id": "description-ui-aim-reach-within",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8d1930461aa23b04d7155a6466dff04d2730ca590c48432c40ee58a66f093480",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "within {tiles} tiles of you",
+        "context": "Ability aim help, where the pick may be, filled into {reach}: a range; {tiles} the range"
+      }
+    },
+    "ui:aim/reach/within-1": {
+      "key": "ui:aim/reach/within-1",
+      "id": "description-ui-aim-reach-within-1",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5e140a94fe39addd4208f9ee5ad8a882d2d1b37f88469b19e374f8a3d29c0c42",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "within 1 tile of you",
+        "context": "Ability aim help, where the pick may be, filled into {reach}: range 1"
       }
     },
     "ui:aim/tile": {
@@ -28995,6 +29569,412 @@
       "payload": {
         "short": "units",
         "context": "what a multi-pick aim asks to tap, inside panel/aim-multi"
+      }
+    },
+    "ui:aim/who/area-all": {
+      "key": "ui:aim/who/area-all",
+      "id": "description-ui-aim-who-area-all",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:316ef2b87721b86607d52a95e800e07d0d8bfd45838d1a668bdbdff5928a631e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Everyone in the area, friend or foe, up to {tiles}, you too if you stand in it",
+        "context": "Ability aim help, who it targets: target phrase, everyone in a picked area; {tiles} the most it can catch"
+      }
+    },
+    "ui:aim/who/area-all-you": {
+      "key": "ui:aim/who/area-all-you",
+      "id": "description-ui-aim-who-area-all-you",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c908195c33624d7363ba3684f24b7c653ae0efea1b73bef3b56184a0b9cf6b12",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Everyone in the area, friend or foe, up to {tiles}, you included",
+        "context": "Ability aim help, who it targets: target phrase, everyone in an area around the user; {tiles} the most it can catch"
+      }
+    },
+    "ui:aim/who/area-allies": {
+      "key": "ui:aim/who/area-allies",
+      "id": "description-ui-aim-who-area-allies",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b5883227e99d08dc50ed395ffc5a796c2df8e3721f0e7739784803514e5bb0f0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Every ally in the area, up to {tiles}, you too if you stand in it",
+        "context": "Ability aim help, who it targets: target phrase, allies in a picked area; {tiles} the most it can catch"
+      }
+    },
+    "ui:aim/who/area-allies-you": {
+      "key": "ui:aim/who/area-allies-you",
+      "id": "description-ui-aim-who-area-allies-you",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9ba79bb3be00df4b92a658316421957da5c712a1353d992bc6d28a0d1c737411",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Every ally in the area, up to {tiles}, you included",
+        "context": "Ability aim help, who it targets: target phrase, allies in an area around the user; {tiles} the most it can catch"
+      }
+    },
+    "ui:aim/who/area-foes": {
+      "key": "ui:aim/who/area-foes",
+      "id": "description-ui-aim-who-area-foes",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e18a58936537544dcbe6764a9938a6e1e4d7f8a2e4cb6009f89e9ae3e14ba167",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Every foe in the area, up to {tiles}",
+        "context": "Ability aim help, who it targets: target phrase, foes in an area; {tiles} the most it can catch"
+      }
+    },
+    "ui:aim/who/empty-area": {
+      "key": "ui:aim/who/empty-area",
+      "id": "description-ui-aim-who-empty-area",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6d63a69bd78415dc2ed83fb0b1e658f4bf33639dc29b945d1aa230da0b086d59",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No unit at the pick: it works on the tiles, and on whoever later stands on them",
+        "context": "Ability aim help, who it targets: target phrase, an area of tiles"
+      }
+    },
+    "ui:aim/who/empty-tile": {
+      "key": "ui:aim/who/empty-tile",
+      "id": "description-ui-aim-who-empty-tile",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ae26c397871295b929c3b09a3a8f635c1f9848f80976a25cb1975973e7e46eed",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No unit: it needs an empty tile",
+        "context": "Ability aim help, who it targets: target phrase, an empty tile"
+      }
+    },
+    "ui:aim/who/escape": {
+      "key": "ui:aim/who/escape",
+      "id": "description-ui-aim-who-escape",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cd2d5a79a1b8fd058fd0361843c7bfb0c02ebe1743a5f040f4fcdb7f9d061c7e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The whole party.",
+        "context": "Ability aim help, who it targets: an escape"
+      }
+    },
+    "ui:aim/who/every-ally": {
+      "key": "ui:aim/who/every-ally",
+      "id": "description-ui-aim-who-every-ally",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:668c5f5f09e42a6a160e0310b164d467c95491a69764042b42c7455f22d24a94",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Every ally on the board, you included{only}.",
+        "context": "Ability aim help, who it targets: every ally; {only} an optional tag limit"
+      }
+    },
+    "ui:aim/who/every-foe": {
+      "key": "ui:aim/who/every-foe",
+      "id": "description-ui-aim-who-every-foe",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:819d9c52f319d9919fc938c1457d2bd1d97c736e297a6af899d4b9563a92cd6a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Every foe on the board{only}.",
+        "context": "Ability aim help, who it targets: every foe; {only} an optional tag limit"
+      }
+    },
+    "ui:aim/who/magnetize": {
+      "key": "ui:aim/who/magnetize",
+      "id": "description-ui-aim-who-magnetize",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ccdea86bb80af16eabd7487f28ed675052edb46c3e47c64c27ce5da80f958f67",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Plated or Tech foes in reach{only}, up to {tiles}.",
+        "context": "Ability aim help, who it targets: a pull; {only} an optional tag limit, {tiles} the most it can catch"
+      }
+    },
+    "ui:aim/who/mana": {
+      "key": "ui:aim/who/mana",
+      "id": "description-ui-aim-who-mana",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a2423699ee4103b1946db73908a275efb5719825d201bb23991b5d31207dee25",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The party's mana; no unit.",
+        "context": "Ability aim help, who it targets: a mana grant"
+      }
+    },
+    "ui:aim/who/moves-you": {
+      "key": "ui:aim/who/moves-you",
+      "id": "description-ui-aim-who-moves-you",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:71549860fa8215498bd2091d098784ebf88974e2e872605720ff7172977bb10d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Only you: you move to the tile.",
+        "context": "Ability aim help, who it targets: a teleport, dash or vault"
+      }
+    },
+    "ui:aim/who/one-ally": {
+      "key": "ui:aim/who/one-ally",
+      "id": "description-ui-aim-who-one-ally",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:22b8fd6110ec8b47f1be74efa6ec55160f9b1b5506a58dfeff049b43f65fdd23",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "One ally, you included",
+        "context": "Ability aim help, who it targets: target phrase, one ally or the user"
+      }
+    },
+    "ui:aim/who/one-ally-beside": {
+      "key": "ui:aim/who/one-ally-beside",
+      "id": "description-ui-aim-who-one-ally-beside",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dea403c550787625a985f1880e8d56402c2c67eaf69bd15e0c1833c5966fb89f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "One ally beside you",
+        "context": "Ability aim help, who it targets: target phrase, one ally beside the user"
+      }
+    },
+    "ui:aim/who/one-foe": {
+      "key": "ui:aim/who/one-foe",
+      "id": "description-ui-aim-who-one-foe",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bc5c6e8392083c8666e73509abe331257efa19db6617609ca508744277dc582b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "One foe",
+        "context": "Ability aim help, who it targets: target phrase, one foe"
+      }
+    },
+    "ui:aim/who/one-unit": {
+      "key": "ui:aim/who/one-unit",
+      "id": "description-ui-aim-who-one-unit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5e692082f53126e64f3429e3fdb706bf8593e14308fdf2061034992841ecb8b6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "One unit, friend or foe",
+        "context": "Ability aim help, who it targets: target phrase, any one unit"
+      }
+    },
+    "ui:aim/who/picks-allies": {
+      "key": "ui:aim/who/picks-allies",
+      "id": "description-ui-aim-who-picks-allies",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:46fceb29df1a3bbb7dee2df688656a28f309fcc11a86323a0614827cc91962cc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Up to {picks} allies, you included, one each{only}.",
+        "context": "Ability aim help, who it targets: several picked allies; {picks} how many, {only} an optional tag limit"
+      }
+    },
+    "ui:aim/who/picks-foes": {
+      "key": "ui:aim/who/picks-foes",
+      "id": "description-ui-aim-who-picks-foes",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9b288498769048ffeebe149c1897d3a33695660c40f87378c28432836dd72bdf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Up to {picks} foes, one each{only}.",
+        "context": "Ability aim help, who it targets: several picked foes; {picks} how many, {only} an optional tag limit"
+      }
+    },
+    "ui:aim/who/picks-units": {
+      "key": "ui:aim/who/picks-units",
+      "id": "description-ui-aim-who-picks-units",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:da1a233630a0a11811be5fc53effa4d0d77a4491411ea5bce98c517d8fee5559",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Up to {picks} units, friend or foe, one each{only}.",
+        "context": "Ability aim help, who it targets: several picked units; {picks} how many, {only} an optional tag limit"
+      }
+    },
+    "ui:aim/who/redirects-debuff": {
+      "key": "ui:aim/who/redirects-debuff",
+      "id": "description-ui-aim-who-redirects-debuff",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:82e28640b6278249a4ceb6730925b819a85d7f27b46db5fd032db959cdf6ec1d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "One ally beside you that has a debuff; a foe beside you takes it.",
+        "context": "Ability aim help, who it targets: a debuff redirect"
+      }
+    },
+    "ui:aim/who/revives": {
+      "key": "ui:aim/who/revives",
+      "id": "description-ui-aim-who-revives",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:342b262c8f5cb1074add1ec5b14d0b0988213a5d6584bf64e4497a6cce533b8d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "One fallen ally.",
+        "context": "Ability aim help, who it targets: a revive"
+      }
+    },
+    "ui:aim/who/self": {
+      "key": "ui:aim/who/self",
+      "id": "description-ui-aim-who-self",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:52a0470957ed22c5eaf173172c597aad720f2637d193793f34e0069f8773f0bd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Only you.",
+        "context": "Ability aim help, who it targets: a self ability"
+      }
+    },
+    "ui:aim/who/sentence": {
+      "key": "ui:aim/who/sentence",
+      "id": "description-ui-aim-who-sentence",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:06b3c4c0266a6dd24d2ae6ff789546d5a4b0a5f68ccad4502e671d5ed3bbcb2a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{who}{only}.",
+        "context": "Ability aim help, who it targets: the sentence around a target phrase; {who} the phrase, {only} an optional tag limit"
+      }
+    },
+    "ui:aim/who/steals-boon": {
+      "key": "ui:aim/who/steals-boon",
+      "id": "description-ui-aim-who-steals-boon",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a5ac78038d4211b7544789228bfd7baf5364354156f0c0b5109f6371d1f5c69b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "One foe beside you that wears a boon; you take the boon.",
+        "context": "Ability aim help, who it targets: a boon steal"
+      }
+    },
+    "ui:aim/who/swaps": {
+      "key": "ui:aim/who/swaps",
+      "id": "description-ui-aim-who-swaps",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a650dc69e4f5dc1ebf4f7bea6199cce84604908832daa8cdeb7d0ed5174487d3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{who}; you trade places with it{only}.",
+        "context": "Ability aim help, who it targets: the sentence around a target phrase when the user trades places with it; {who} the phrase, {only} an optional tag limit"
+      }
+    },
+    "ui:aim/who/tame": {
+      "key": "ui:aim/who/tame",
+      "id": "description-ui-aim-who-tame",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:05ca265062e1e6fcf6545dfd1088c24523fbb64e51cbc7cb56e0cee8b9b10365",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "One tameable monster: not Sentient, not a boss.",
+        "context": "Ability aim help, who it targets: a tame"
+      }
+    },
+    "ui:aim/who/trigger": {
+      "key": "ui:aim/who/trigger",
+      "id": "description-ui-aim-who-trigger",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ce2339fdba640cbe2250821eff7a2e2698f9751aaf2d81eab7339c9bf5eccaa0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The unit that has it, or whoever its trigger names.",
+        "context": "Ability aim help, who it targets: a passive or triggered ability"
+      }
+    },
+    "ui:aim/who/vanishes": {
+      "key": "ui:aim/who/vanishes",
+      "id": "description-ui-aim-who-vanishes",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cf8f9e9a77df66b5d863c4987b4d0e97a21dd694d939a70b774b083a4e2b4484",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "You, and anyone caught in the smoke.",
+        "context": "Ability aim help, who it targets: a vanish in smoke"
       }
     },
     "ui:amp/billboard": {
