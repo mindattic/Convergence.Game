@@ -362,10 +362,10 @@ namespace Convergence.Meta
                 }
                 case DialogueEffectType.JoinNpc:
                     // Named bare, like every archetype (canon, 2026-11-21): "Blacksmith joins the caravan".
-                    return s.Flags.Add(ContentLoader.NpcFlagPrefix + e.Id) ? $"{Npc(e.Id)} joins the caravan" : null;
+                    return s.Flags.Add(ContentLoader.NpcFlagPrefix + e.Id) ? c.Ui("camp/arrival/joins", ("npc", Npc(e.Id))) : null;
                 case DialogueEffectType.OpenStation:
                     s.Flags.Add(CampUnlocks.StationFlagPrefix + e.Id); // GG-T2741: the station opens on this beat
-                    return $"{CampUnlocks.StationName(e.Id)} opens at Camp!";
+                    return $"{CampUnlocks.StationName(c, e.Id)} opens at Camp!";
                 case DialogueEffectType.JoinHero:
                     return JoinStoryHero(c, s, Summon.StoryPick(c, s, e.Id, e.Role));
                 case DialogueEffectType.StartQuest:

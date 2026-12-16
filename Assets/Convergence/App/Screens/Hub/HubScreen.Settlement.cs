@@ -77,7 +77,7 @@ namespace Convergence.App
             {
                 if (v == null || string.IsNullOrEmpty(v.Id)) continue;
                 var vendor = v;
-                string label = SettlementShop.Name(vendor);
+                string label = SettlementShop.Name(c, vendor);
                 int wares = SettlementShop.Stock(c, vendor).Count;
                 var row = Ui.MenuRow(label, UiText.Get(wares == 1 ? "settlement/ware-one" : "settlement/wares", ("n", wares)), () => App.Router.Push(new SettlementVendorPage(town, vendor)), services);
                 row.name = "settlement-vendor-" + vendor.Id;

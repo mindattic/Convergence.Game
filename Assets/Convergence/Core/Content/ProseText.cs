@@ -554,7 +554,11 @@ namespace Convergence.Core.Content
             "merc/intro", "merc/hired", "merc/for-hire", "merc/left", "merc/left-one", "merc/none", "merc/walked",
             "merc/haggled-down", "merc/price-up", "merc/offer", "merc/no-terms", "merc/paid", "merc/haggle",
             "merc/haggled", "merc/hire", "merc/hire-cost", "merc/hmm", "merc/tag", "merc/gone", "merc/gone-one",
-            "merc/renew-ask", "merc/loyalty", "merc/renew", "merc/finish", "merc/finish-done", "merc/part"
+            "merc/renew-ask", "merc/loyalty", "merc/renew", "merc/finish", "merc/finish-done", "merc/part",
+            "camp/hint/make-camp", "camp/value/ability-ready", "camp/hint/opens-at", "camp/hint/opens-after",
+            "camp/hint/opens-later", "camp/hint/joins-at", "camp/hint/joins-after", "camp/hint/joins-later",
+            "camp/hint/workshop-at", "camp/hint/workshop-after", "camp/hint/workshop", "camp/arrival/joins",
+            "camp/arrival/opens", "vendor/settlement/name", "vendor/settlement/buy-caption", "nav/home"
         };
 
         /// <summary>GG-T936: prefix of a Codex entry's body key, "codex:&lt;kind&gt;/&lt;id&gt;" (<see cref="CodexDef.TextKey"/>).</summary>

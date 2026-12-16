@@ -34,12 +34,12 @@ namespace Convergence.Meta
             {
                 // GG-T2746: the caravan hub opens at a camp or settlement; on the road Home is locked with why.
                 TravelRules.OnTheRoad(s)
-                    ? new NavTab { Id = Home, Label = "Home", Open = false, Hint = CampMenu.CampHint }
-                    : new NavTab { Id = Home, Label = "Home", Badge = HomeBadge(menu) },
-                new NavTab { Id = CampMenu.Campaign, Label = "Journey", Badge = CampaignBadge(c, s) },
-                new NavTab { Id = CampMenu.Heroes, Label = "Heroes", Badge = HeroesBadge(c, s) },
-                Group(menu, CampMenu.Summon, "Recruit", CampGroup.Summon, SummonBadge(c, s)),
-                Group(menu, CampMenu.Shop, "Shop", CampGroup.Shop, ShopBadge(c, s)),
+                    ? new NavTab { Id = Home, Label = c.Ui("nav/home"), Open = false, Hint = c.Ui("camp/hint/make-camp") }
+                    : new NavTab { Id = Home, Label = c.Ui("nav/home"), Badge = HomeBadge(menu) },
+                new NavTab { Id = CampMenu.Campaign, Label = c.Ui("camp/tile/journey"), Badge = CampaignBadge(c, s) },
+                new NavTab { Id = CampMenu.Heroes, Label = c.Ui("camp/tile/heroes"), Badge = HeroesBadge(c, s) },
+                Group(menu, CampMenu.Summon, c.Ui("summon/recruit"), CampGroup.Summon, SummonBadge(c, s)),
+                Group(menu, CampMenu.Shop, c.Ui("shop/title"), CampGroup.Shop, ShopBadge(c, s)),
             };
         }
 

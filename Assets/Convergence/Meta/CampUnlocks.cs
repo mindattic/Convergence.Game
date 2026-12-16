@@ -51,9 +51,9 @@ namespace Convergence.Meta
         {
             var beat = JoinBeat(c, CampNpcs.Alchemist);
             var entry = EntryName(c, beat);
-            if (entry != null) return "Opens when the Alchemist joins at " + entry;
+            if (entry != null) return c.Ui("camp/hint/workshop-at", ("entry", entry));
             var stage = c?.TryStage(beat?.Trigger.Id);
-            return "Opens when the Alchemist joins" + (stage != null ? ", after " + stage.Name : "");
+            return stage != null ? c.Ui("camp/hint/workshop-after", ("stage", stage.Name)) : c.Ui("camp/hint/workshop");
         }
 
         /// <summary>GG-T2741: the beat that opens a keeperless station (a vendor beat with its OpenStation effect), or null.</summary>
@@ -74,9 +74,9 @@ namespace Convergence.Meta
         {
             var beat = StationBeat(c, station);
             var entry = EntryName(c, beat);
-            if (entry != null) return "Opens at " + entry;
+            if (entry != null) return c.Ui("camp/hint/opens-at", ("entry", entry));
             var stage = c?.TryStage(beat?.Trigger.Id);
-            return stage != null ? "Opens after " + stage.Name : "Opens later on the road";
+            return stage != null ? c.Ui("camp/hint/opens-after", ("stage", stage.Name)) : c.Ui("camp/hint/opens-later");
         }
 
         /// <summary>GG-T2741: how many campaign stages stand above the entry that opens <paramref name="station"/> (all of
@@ -130,18 +130,18 @@ namespace Convergence.Meta
         {
             var stages = c.CampaignStages();
             if (clears <= 0 || stages.Count == 0) return "";
-            return "Opens after " + stages[System.Math.Min(clears, stages.Count) - 1].Name;
+            return c.Ui("camp/hint/opens-after", ("stage", stages[System.Math.Min(clears, stages.Count) - 1].Name));
         }
 
         /// <summary>A keeperless station's Camp row name ("summon" → "Summon Circle").</summary>
-        public static string StationName(string station)
+        public static string StationName(ContentDb c, string station)
         {
             switch (station)
             {
-                case Summon: return "Summon Circle";
-                case Bounties: return "Bounties";
-                case Crucible: return "Crucible";
-                case Caravan: return "Caravan";
+                case Summon: return c.Ui("camp/tile/summon-circle");
+                case Bounties: return c.Ui("camp/tile/bounties");
+                case Crucible: return c.Ui("camp/tile/crucible");
+                case Caravan: return c.Ui("camp/tile/caravan");
                 default: return DialogueRunner.Npc(station);
             }
         }
@@ -174,9 +174,9 @@ namespace Convergence.Meta
         public static string JoinHint(ContentDb c, string npc)
         {
             var entry = EntryName(c, JoinBeat(c, npc));
-            if (entry != null) return "Joins at " + entry;
+            if (entry != null) return c.Ui("camp/hint/joins-at", ("entry", entry));
             var stage = c.TryStage(JoinStage(c, npc));
-            return stage == null ? "Joins later on the road" : "Joins after " + stage.Name;
+            return stage == null ? c.Ui("camp/hint/joins-later") : c.Ui("camp/hint/joins-after", ("stage", stage.Name));
         }
 
         /// <summary>GG-T537, the results screen's unlock lines: who joins and what opens at Camp because of this clear of
@@ -193,8 +193,8 @@ namespace Convergence.Meta
                     || !IdMatch.Same(d.Trigger.Id, stageId)) continue;
                 foreach (var e in d.AllEffects().Where(e => e != null).GroupBy(e => (e.Type, e.Id)).Select(g => g.First()))
                 {
-                    if (e.Type == DialogueEffectType.JoinNpc && !CampNpcs.Joined(s, e.Id)) list.Add($"{DialogueRunner.Npc(e.Id)} joins the caravan");
-                    else if (e.Type == DialogueEffectType.OpenStation) list.Add($"{StationName(e.Id)} opens at Camp");
+                    if (e.Type == DialogueEffectType.JoinNpc && !CampNpcs.Joined(s, e.Id)) list.Add(c.Ui("camp/arrival/joins", ("npc", DialogueRunner.Npc(e.Id))));
+                    else if (e.Type == DialogueEffectType.OpenStation) list.Add(c.Ui("camp/arrival/opens", ("station", StationName(c, e.Id))));
                 }
             }
             return list;

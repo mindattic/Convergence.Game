@@ -54,20 +54,20 @@ namespace Convergence.Meta
 
         /// <summary>The vendor's shown name: its Name when it is already words, else its Role made readable (the Prose
         /// key's text is not joined yet).</summary>
-        public static string Name(SettlementVendorDef vendor)
+        public static string Name(ContentDb c, SettlementVendorDef vendor)
         {
-            if (vendor == null) return "Vendor";
+            if (vendor == null) return c.Ui("vendor/settlement/name");
             if (!string.IsNullOrEmpty(vendor.Title)) return vendor.Title; // GG-T2730: its Prose name
             if (!string.IsNullOrEmpty(vendor.Name) && !vendor.Name.StartsWith(SettlementDef.KeyPrefix, StringComparison.Ordinal)) return vendor.Name;
             string t = (vendor.Role ?? vendor.Id ?? "").Replace('-', ' ').Replace('_', ' ').Trim();
-            return t.Length == 0 ? "Vendor" : char.ToUpperInvariant(t[0]) + t.Substring(1);
+            return t.Length == 0 ? c.Ui("vendor/settlement/name") : char.ToUpperInvariant(t[0]) + t.Substring(1);
         }
 
         /// <summary>The vendor menu (<see cref="VendorMenu"/>): Buy and Exit; a settlement vendor buys nothing back and has no Talk topic.</summary>
-        public static VendorMenuSpec Menu(SettlementVendorDef vendor) => new VendorMenuSpec
+        public static VendorMenuSpec Menu(ContentDb c, SettlementVendorDef vendor) => new VendorMenuSpec
         {
-            Name = Name(vendor),
-            BuyCaption = "Wares made here, found nowhere else on the road.",
+            Name = Name(c, vendor),
+            BuyCaption = c.Ui("vendor/settlement/buy-caption"),
         };
     }
 }

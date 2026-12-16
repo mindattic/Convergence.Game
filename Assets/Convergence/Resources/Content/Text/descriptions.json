@@ -31699,6 +31699,34 @@
         "context": "camp station tip caption on a recipe"
       }
     },
+    "ui:camp/arrival/joins": {
+      "key": "ui:camp/arrival/joins",
+      "id": "description-ui-camp-arrival-joins",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7c1ba415578d74b471fd05be6f9f4433607eea6fd9f7675ca899d85277bc98aa",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{npc} joins the caravan",
+        "context": "Results screen unlock line, {npc} the keeper who joins"
+      }
+    },
+    "ui:camp/arrival/opens": {
+      "key": "ui:camp/arrival/opens",
+      "id": "description-ui-camp-arrival-opens",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3f74ef0c158ce41c1b86d358eb74bb616cf434382cff6ce84a2c2237348b83c7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{station} opens at Camp",
+        "context": "Results screen unlock line, {station} the Camp station that opens"
+      }
+    },
     "ui:camp/group/craft": {
       "key": "ui:camp/group/craft",
       "id": "description-ui-camp-group-craft",
@@ -31725,6 +31753,146 @@
       "payload": {
         "short": "Journal",
         "context": "the camp's Journal button and its coach caption"
+      }
+    },
+    "ui:camp/hint/joins-after": {
+      "key": "ui:camp/hint/joins-after",
+      "id": "description-ui-camp-hint-joins-after",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9cfc8b7807218e8a7afc6958a322bb0f58856f47ad29115c59fe50d7b993e129",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Joins after {stage}",
+        "context": "Locked keeper hint, {stage} the stage whose clear recruits them"
+      }
+    },
+    "ui:camp/hint/joins-at": {
+      "key": "ui:camp/hint/joins-at",
+      "id": "description-ui-camp-hint-joins-at",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8aacac5f69cc58d9f6ff8cac8442a6fceb15498d3767555819ae45f2efc1eb9f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Joins at {entry}",
+        "context": "Locked keeper hint, {entry} the region entry whose beat recruits them"
+      }
+    },
+    "ui:camp/hint/joins-later": {
+      "key": "ui:camp/hint/joins-later",
+      "id": "description-ui-camp-hint-joins-later",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7f123aced8809b5ef70d0bd84f48f825f9b0637d0871a2a679ae9c1ca91e41ee",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Joins later on the road",
+        "context": "Locked keeper hint with no known entry or stage"
+      }
+    },
+    "ui:camp/hint/make-camp": {
+      "key": "ui:camp/hint/make-camp",
+      "id": "description-ui-camp-hint-make-camp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4b96af45e8ab4706026e2a1aaa9ae5ca00e2d4a89a8a68612ea65ec8a90e6e7d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Make camp to visit",
+        "context": "Why a vendor, crafting keeper, the Caravan or the Home tab is shut on the road"
+      }
+    },
+    "ui:camp/hint/opens-after": {
+      "key": "ui:camp/hint/opens-after",
+      "id": "description-ui-camp-hint-opens-after",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:04e7bf69bac7923c0dc85745b7338c73fd4be340f8b2a9afb28ab08b2b054750",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Opens after {stage}",
+        "context": "Locked station or shop hint, {stage} the stage whose clear opens it"
+      }
+    },
+    "ui:camp/hint/opens-at": {
+      "key": "ui:camp/hint/opens-at",
+      "id": "description-ui-camp-hint-opens-at",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:823dadf143d2e9374be216c5b69bde3c7e7eb737861d4d2b180f8a0384bf33a4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Opens at {entry}",
+        "context": "Locked station hint, {entry} the region entry whose beat opens it"
+      }
+    },
+    "ui:camp/hint/opens-later": {
+      "key": "ui:camp/hint/opens-later",
+      "id": "description-ui-camp-hint-opens-later",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e6bee1a32c327803d9481ff0248319caba86b2e934b819fc2d9575b65a69333b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Opens later on the road",
+        "context": "Locked station hint with no known entry or stage"
+      }
+    },
+    "ui:camp/hint/workshop": {
+      "key": "ui:camp/hint/workshop",
+      "id": "description-ui-camp-hint-workshop",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b805c11f2cba47567d87f11ba383ec34351931ee1d527048b336299a64ec402b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Opens when the Alchemist joins",
+        "context": "Blacksmith's locked workshop tab with no known entry or stage"
+      }
+    },
+    "ui:camp/hint/workshop-after": {
+      "key": "ui:camp/hint/workshop-after",
+      "id": "description-ui-camp-hint-workshop-after",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f0b7a047bd592c9021347bef2b07396b73c6ac569ee0dd4c7136538e206fcd80",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Opens when the Alchemist joins, after {stage}",
+        "context": "Blacksmith's locked workshop tab, {stage} the Alchemist's join stage"
+      }
+    },
+    "ui:camp/hint/workshop-at": {
+      "key": "ui:camp/hint/workshop-at",
+      "id": "description-ui-camp-hint-workshop-at",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a6fdbf65e3961169763f9a13fb7b518946d8098c72def72918feeda9321aae5e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Opens when the Alchemist joins at {entry}",
+        "context": "Blacksmith's locked workshop tab, {entry} the Alchemist's join entry"
       }
     },
     "ui:camp/tile/bestiary": {
@@ -31977,6 +32145,20 @@
       "payload": {
         "short": "Talk",
         "context": "the Talk camp tile"
+      }
+    },
+    "ui:camp/value/ability-ready": {
+      "key": "ui:camp/value/ability-ready",
+      "id": "description-ui-camp-value-ability-ready",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b9e61f9fde66104db34e2d1e8c0c3c200635f11e41605d0415a14452f0343e55",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "New ability ready",
+        "context": "Heroes tile value: a hero's banked SP covers its next ability"
       }
     },
     "ui:camp/value/best": {
@@ -39257,6 +39439,20 @@
       "payload": {
         "short": "Quick move",
         "context": "mana gain source label"
+      }
+    },
+    "ui:nav/home": {
+      "key": "ui:nav/home",
+      "id": "description-ui-nav-home",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b50b19e71a057267aa159c719f171de1d8ece279fe0e322071c913b024a00ec6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Home",
+        "context": "Bottom nav's Home tab"
       }
     },
     "ui:newgame/ask": {
@@ -50975,6 +51171,34 @@
       "payload": {
         "short": "Talk",
         "context": "a vendor's Talk row"
+      }
+    },
+    "ui:vendor/settlement/buy-caption": {
+      "key": "ui:vendor/settlement/buy-caption",
+      "id": "description-ui-vendor-settlement-buy-caption",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b128f3aea5ac0b0074aeae49d98871d75146a08909e98ce7e30e33a309384295",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Wares made here, found nowhere else on the road.",
+        "context": "Settlement vendor's Buy caption"
+      }
+    },
+    "ui:vendor/settlement/name": {
+      "key": "ui:vendor/settlement/name",
+      "id": "description-ui-vendor-settlement-name",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:38d90599132c6698d0df9c2fdff4c1bb7e433e8ce0d5b3d508d66d60381d736f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Vendor",
+        "context": "A settlement vendor's name when it has none"
       }
     },
     "ui:vendor/spend": {

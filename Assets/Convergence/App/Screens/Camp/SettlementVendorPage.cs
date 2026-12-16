@@ -20,7 +20,7 @@ namespace Convergence.App
         }
 
         public override string Id => "settlement-vendor-" + vendor?.Id;
-        protected override string Title => SettlementShop.Name(vendor);
+        protected override string Title => SettlementShop.Name(C, vendor);
         /// <summary>The settlement it trades in, under the title.</summary>
         protected override string Subtitle => HubScreen.SettlementName(null, town);
         protected override string Portrait => vendor?.Portrait;
@@ -31,7 +31,7 @@ namespace Convergence.App
         {
             get
             {
-                var spec = SettlementShop.Menu(vendor);
+                var spec = SettlementShop.Menu(C, vendor);
                 spec.ExitCaption = UiText.Get("vendor/exit-settlement");
                 return spec;
             }

@@ -21,6 +21,9 @@ namespace Convergence.Meta
         public bool Open;
         /// <summary>Why a closed destination is closed (e.g. "Joins after The Tithe Moors III").</summary>
         public string Hint = "";
+        /// <summary>GG-T2746: shut only because the caravan is on the road (<see cref="TravelRules.OnTheRoad"/>); a camp or
+        /// settlement rest opens it, and <see cref="Hint"/> says to make camp.</summary>
+        public bool WaitsForCamp;
         /// <summary>The row's value text ("3 new", "2 pts", "Stage 4"), empty when there's nothing to say.</summary>
         public string Value = "";
         /// <summary>Something is waiting there (skill points, a bounty to collect, a quest to hand in, unread Codex pages):
@@ -44,10 +47,6 @@ namespace Convergence.Meta
             Caravan = "caravan", Talk = "talk", Quests = "quests", Bounties = "bounties", Bestiary = "bestiary",
             Codex = "codex", Settings = "settings", NewGamePlus = "newgameplus", Quit = "quit";
 
-        /// <summary>GG-T2746: why a vendor, a crafting keeper or the hub is shut while the caravan is on the road
-        /// (<see cref="TravelRules.OnTheRoad"/>); a camp or settlement rest opens them.</summary>
-        public const string CampHint = "Make camp to visit";
-
         /// <summary>GG-T1786: the Rest row's value: "Set up camp" on the road, else the Food on hand, and "no meal" when it
         /// can't feed the party tonight (rest still heals).</summary>
         public static string RestValue(ContentDb c, SaveData s)
@@ -68,12 +67,12 @@ namespace Convergence.Meta
                 list.Add(d);
                 return d;
             }
-            // GG-T2746 (§34.3.1): vendors and crafting wait for camp; a keeper who has joined reads CampHint on the road.
+            // GG-T2746 (§34.3.1): vendors and crafting wait for camp; a keeper who has joined waits for camp on the road.
             bool road = TravelRules.OnTheRoad(s);
             void Keeper(string id, string label, CampGroup group, string npc, bool campOnly = false)
             {
                 bool joined = CampUnlocks.NpcOpen(s, npc);
-                if (joined && campOnly && road) Add(id, label, group, false, CampHint, npc: npc);
+                if (joined && campOnly && road) Add(id, label, group, false, c.Ui("camp/hint/make-camp"), npc: npc).WaitsForCamp = true;
                 else Add(id, label, group, joined, CampUnlocks.JoinHint(c, npc), npc: npc);
             }
 
@@ -90,7 +89,7 @@ namespace Convergence.Meta
 
             int partyPoints = s.Party.Select(s.Hero).Where(h => h != null).Sum(h => h.SkillPoints);
             bool training = Training.Step(s);
-            string heroesValue = training ? c.Ui("camp/value/train") : NextAbility.ReadyInParty(c, s) ? NextAbility.ReadyLabel : partyPoints > 0 ? c.Ui("camp/value/points", ("n", partyPoints)) : "";
+            string heroesValue = training ? c.Ui("camp/value/train") : NextAbility.ReadyInParty(c, s) ? c.Ui("camp/value/ability-ready") : partyPoints > 0 ? c.Ui("camp/value/points", ("n", partyPoints)) : "";
             Add(Heroes, c.Ui("camp/tile/heroes"), CampGroup.Heroes, value: heroesValue, badge: training || partyPoints > 0);
             if (CampUnlocks.NpcOpen(s, CampNpcs.Innkeeper))
             {
@@ -119,7 +118,8 @@ namespace Convergence.Meta
             {
                 int levels = c.Caravan.Keys.Sum(k => CaravanUpgrades.Level(s, k));
                 bool built = CampUnlocks.CaravanOpen(s);
-                Add(Caravan, c.Ui("camp/tile/caravan"), CampGroup.Craft, built && !road, built ? CampHint : CampUnlocks.StationHint(c, CampUnlocks.Caravan), levels > 0 ? c.Ui("camp/value/upgrades", ("n", levels)) : "");
+                Add(Caravan, c.Ui("camp/tile/caravan"), CampGroup.Craft, built && !road, built ? c.Ui("camp/hint/make-camp") : CampUnlocks.StationHint(c, CampUnlocks.Caravan), levels > 0 ? c.Ui("camp/value/upgrades", ("n", levels)) : "")
+                    .WaitsForCamp = built && road;
             }
 
             if (c.QuestOrder.Any(q => Convergence.Meta.Quests.State(c, s, q) != QuestState.Locked))

@@ -1872,6 +1872,22 @@ UI_LINES = (
     "merc/finish",
     "merc/finish-done",
     "merc/part",
+    "camp/hint/make-camp",
+    "camp/value/ability-ready",
+    "camp/hint/opens-at",
+    "camp/hint/opens-after",
+    "camp/hint/opens-later",
+    "camp/hint/joins-at",
+    "camp/hint/joins-after",
+    "camp/hint/joins-later",
+    "camp/hint/workshop-at",
+    "camp/hint/workshop-after",
+    "camp/hint/workshop",
+    "camp/arrival/joins",
+    "camp/arrival/opens",
+    "vendor/settlement/name",
+    "vendor/settlement/buy-caption",
+    "nav/home",
 )
 
 # Choice tags the game's dialogue logic keys on (prose.config.json "tags"):

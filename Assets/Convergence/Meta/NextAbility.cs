@@ -53,9 +53,6 @@ namespace Convergence.Meta
             return p == null ? null : $"Next ability: {p.Ability.Name}, {p.Sp} SP";
         }
 
-        /// <summary>The badge's words on the Heroes hub tile and a roster card (GG-T1407).</summary>
-        public const string ReadyLabel = "New ability ready";
-
         /// <summary>The hero's banked SP covers the route to its next ability (GG-T1407).</summary>
         public static bool Affordable(ContentDb c, SaveData s, string heroId) => AffordablePick(c, s?.Hero(heroId)) != null;
 

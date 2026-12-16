@@ -78,9 +78,10 @@ namespace Convergence.Tests
         [Test]
         public void The_vendor_menu_is_buy_and_exit_and_names_the_role()
         {
-            var v = Vendor(Db(), "millbrook");
-            Assert.That(SettlementShop.Name(v), Is.EqualTo("Herbalist"), "a Prose key name falls back to the role, never the raw key");
-            var rows = VendorMenu.Build(SettlementShop.Menu(v), VendorTalk.Hidden);
+            var db = Db();
+            var v = Vendor(db, "millbrook");
+            Assert.That(SettlementShop.Name(db, v), Is.EqualTo("Herbalist"), "a Prose key name falls back to the role, never the raw key");
+            var rows = VendorMenu.Build(SettlementShop.Menu(db, v), VendorTalk.Hidden);
             Assert.That(rows.Select(r => r.Kind), Is.EqualTo(new[] { VendorRowKind.Buy, VendorRowKind.Exit }));
         }
     }

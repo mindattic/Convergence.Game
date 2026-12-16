@@ -111,7 +111,7 @@ namespace Convergence.Tests
             foreach (var id in shut.Where(id => menu.Any(d => d.Id == id)))
             {
                 Assert.That(Find(menu, id).Open, Is.False, id);
-                Assert.That(Find(menu, id).Hint, Is.EqualTo(CampMenu.CampHint), id);
+                Assert.That(Find(menu, id).WaitsForCamp, Is.True, id);
             }
             Assert.That(Find(menu, CampMenu.Items).Open, Is.True);
             Assert.That(CampMenu.GroupOpen(menu, CampGroup.Craft), Is.True, "Items keeps the Craft group open");
@@ -131,7 +131,7 @@ namespace Convergence.Tests
             s.Camped = false;
             var home = NavBadges.Tabs(c, s, new SettingsSave()).Single(t => t.Id == NavBadges.Home);
             Assert.That(home.Open, Is.False);
-            Assert.That(home.Hint, Is.EqualTo(CampMenu.CampHint));
+            Assert.That(home.Hint, Is.EqualTo(c.Ui("camp/hint/make-camp")));
             Assert.That(home.Badge, Is.Empty);
             s.Camped = true;
             Assert.That(NavBadges.Tabs(c, s, new SettingsSave()).Single(t => t.Id == NavBadges.Home).Open, Is.True);
