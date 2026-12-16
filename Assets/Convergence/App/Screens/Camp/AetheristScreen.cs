@@ -20,7 +20,7 @@ namespace Convergence.App
         public AetheristScreen(bool refining = false) => this.refining = refining;
 
         public override string Id => refining ? "aetherist-refining" : "aetherist";
-        protected override string Title => refining ? "Refine" : "Buy Dust";
+        protected override string Title => refining ? UiText.Get("vendor/aetherist/refine") : UiText.Get("vendor/aetherist/buy-dust");
         protected override string Backdrop => "desert";
 
         private int buyAmount = 10;
@@ -52,45 +52,45 @@ namespace Convergence.App
 
         private VisualElement BuyPanel(VisualElement body, int maxBuy)
         {
-            var buy =Ui.Panel(body, "Buy Dust with gold", false, "aetherist-buy-panel");
+            var buy =Ui.Panel(body, UiText.Get("vendor/aetherist/buy-panel"), false, "aetherist-buy-panel");
             var pick = Ui.Actions(buy);
             var buyCount = Ui.Stepper(pick, Ui.Count(buyAmount), () => { buyAmount = Math.Max(1, buyAmount - 1); Refresh(); }, () => { buyAmount += 1; Refresh(); }, out var buyMinus, out var buyPlus, "gold");
             buyMinus.name = "aetherist-buy-minus";
             buyCount.name = "aetherist-buy-amount";
             buyPlus.name = "aetherist-buy-plus";
             Ui.SetEnabled(buyMinus, buyAmount > 1);
-            var maxBuyBtn = RowIcon.IconButton("Max", RowKind.Station, () => { buyAmount = Math.Max(1, maxBuy); Refresh(); }, "btn--small", pick);
+            var maxBuyBtn = RowIcon.IconButton(UiText.Get("vendor/max"), RowKind.Station, () => { buyAmount = Math.Max(1, maxBuy); Refresh(); }, "btn--small", pick);
             maxBuyBtn.name = "aetherist-buy-max";
             Ui.SetEnabled(maxBuyBtn, maxBuy > 0);
-            Ui.Field("Costs", Ui.Gold(DustEconomy.GoldFor(buyAmount)), buy, S.Gold >= DustEconomy.GoldFor(buyAmount) ? null : "bad", "aetherist-buy-quote");
-            var buyBtn = RowIcon.IconButton($"Buy {Ui.Count(buyAmount)} {DustEconomy.DustName}", RowKind.Confirm, () => Done(DustEconomy.Buy(C, S, buyAmount), true, "ui.buy"), "btn--primary", buy);
+            Ui.Field(UiText.Get("vendor/costs"), Ui.Gold(DustEconomy.GoldFor(buyAmount)), buy, S.Gold >= DustEconomy.GoldFor(buyAmount) ? null : "bad", "aetherist-buy-quote");
+            var buyBtn = RowIcon.IconButton(UiText.Get("vendor/aetherist/buy", ("n", Ui.Count(buyAmount)), ("dust", DustEconomy.DustName)), RowKind.Confirm, () => Done(DustEconomy.Buy(C, S, buyAmount), true, "ui.buy"), "btn--primary", buy);
             buyBtn.name = "aetherist-buy";
-            Ui.Commit(buyBtn, () => $"Spend {Ui.Gold(DustEconomy.GoldFor(buyAmount))} for {Ui.Count(buyAmount)} {DustEconomy.DustName}"); // GG-T2783
+            Ui.Commit(buyBtn, () => UiText.Get("vendor/aetherist/buy-commit", ("gold", Ui.Gold(DustEconomy.GoldFor(buyAmount))), ("n", Ui.Count(buyAmount)), ("dust", DustEconomy.DustName))); // GG-T2783
             Ui.SetEnabled(buyBtn, buyAmount <= maxBuy);
             return buy;
         }
 
         private VisualElement RefinePanel(VisualElement body, int dust, int maxRefine)
         {
-            var refine =Ui.Panel(body, "Refine into " + ShardText.Plural, false, "aetherist-refine-panel");
+            var refine =Ui.Panel(body, UiText.Get("vendor/aetherist/refine-panel", ("shards", ShardText.Plural)), false, "aetherist-refine-panel");
             var rpick = Ui.Actions(refine);
             var refineCount = Ui.Stepper(rpick, Ui.Count(refineAmount), () => { refineAmount = Math.Max(1, refineAmount - 1); Refresh(); }, () => { refineAmount += 1; Refresh(); }, out var refineMinus, out var refinePlus, "gold");
             refineMinus.name = "aetherist-refine-minus";
             refineCount.name = "aetherist-refine-amount";
             refinePlus.name = "aetherist-refine-plus";
             Ui.SetEnabled(refineMinus, refineAmount > 1);
-            var maxRefineBtn = RowIcon.IconButton("Max", RowKind.Station, () => { refineAmount = Math.Max(1, maxRefine); Refresh(); }, "btn--small", rpick);
+            var maxRefineBtn = RowIcon.IconButton(UiText.Get("vendor/max"), RowKind.Station, () => { refineAmount = Math.Max(1, maxRefine); Refresh(); }, "btn--small", rpick);
             maxRefineBtn.name = "aetherist-refine-max";
             Ui.SetEnabled(maxRefineBtn, maxRefine > 0);
-            Ui.Field("Needs", $"{Ui.Count(refineAmount * DustEconomy.DustPerShard)} {DustEconomy.DustName}", refine,
+            Ui.Field(UiText.Get("vendor/needs"), $"{Ui.Count(refineAmount * DustEconomy.DustPerShard)} {DustEconomy.DustName}", refine,
                 dust >= refineAmount * DustEconomy.DustPerShard ? null : "bad", "aetherist-refine-quote");
-            var refineBtn = RowIcon.IconButton($"Refine {ShardText.Of(refineAmount)}", RowKind.Confirm, () =>
+            var refineBtn = RowIcon.IconButton(UiText.Get("vendor/aetherist/refine-button", ("shards", ShardText.Of(refineAmount))), RowKind.Confirm, () =>
             {
                 // GG-T2577: short of Dust, the Aetherist says so ("Not enough dust...") instead of the button doing nothing.
                 if (dust < refineAmount * DustEconomy.DustPerShard)
                 {
                     GameApp.I?.Audio?.Sfx("ui.error");
-                    App.Toast(ShopBark(C, "aetherist/short") ?? $"Not enough {DustEconomy.DustName}.", 2.6f);
+                    App.Toast(ShopBark(C, "aetherist/short") ?? UiText.Get("vendor/aetherist/short", ("dust", DustEconomy.DustName)), 2.6f);
                     return;
                 }
                 var r = DustEconomy.Refine(C, S, refineAmount);
@@ -99,7 +99,7 @@ namespace Convergence.App
                 if (bark != null) App.Toast(bark, 2.6f);
             }, "btn--primary", refine);
             refineBtn.name = "aetherist-refine";
-            Ui.Commit(refineBtn, () => $"Spend {Ui.Count(refineAmount * DustEconomy.DustPerShard)} {DustEconomy.DustName} for {ShardText.Of(refineAmount)}"); // GG-T2783
+            Ui.Commit(refineBtn, () => UiText.Get("vendor/aetherist/refine-commit", ("n", Ui.Count(refineAmount * DustEconomy.DustPerShard)), ("dust", DustEconomy.DustName), ("shards", ShardText.Of(refineAmount)))); // GG-T2783
             Ui.SetEnabled(refineBtn, refineAmount <= maxRefine || dust < refineAmount * DustEconomy.DustPerShard);
             return refine;
         }

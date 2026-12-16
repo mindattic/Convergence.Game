@@ -14,7 +14,7 @@ namespace Convergence.App
         public const string BrewRow = "brew";
 
         public override string Id => "alchemy";
-        protected override string Title => "Alchemist";
+        protected override string Title => UiText.Get("vendor/alchemist/name");
         protected override string Backdrop => "swamp";
         protected override string Subtitle => $"{Facilities.Current(C, S, CraftStation.Alchemy)} · {StationProgress.HeaderText(S, StationKind.Alchemist)}";
         protected override string Npc => CampNpcs.Alchemist;
@@ -25,13 +25,13 @@ namespace Convergence.App
 
         protected override VendorMenuSpec Menu => new VendorMenuSpec
         {
-            Name = "Alchemist",
+            Name = UiText.Get("vendor/alchemist/name"),
             BuyCaption = Restock.BuyCaption(C, S, CraftStation.Alchemy),
             Services = new List<VendorService>
             {
-                new VendorService { Id = BrewRow, Label = "Brew", Caption = "Brew potions and bottles from what you gather." },
+                new VendorService { Id = BrewRow, Label = UiText.Get("camp/verb/brew"), Caption = UiText.Get("vendor/alchemist/brew-caption") },
             },
-            TalkCaption = "Ask the Alchemist about his work.",
+            TalkCaption = UiText.Get("vendor/alchemist/talk"),
         };
 
         protected override void Open(VendorRow row) =>

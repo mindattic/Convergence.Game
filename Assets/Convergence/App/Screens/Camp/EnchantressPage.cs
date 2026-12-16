@@ -14,9 +14,9 @@ namespace Convergence.App
         public const string EnchantRow = "enchant";
 
         public override string Id => "enchant";
-        protected override string Title => "Enchantress";
+        protected override string Title => UiText.Get("vendor/enchantress/name");
         protected override string Backdrop => "swamp";
-        protected override string Subtitle => "Unlocks with the Alchemist: " + StationProgress.HeaderText(S, StationKind.Alchemist);
+        protected override string Subtitle => UiText.Get("vendor/enchantress/locked", ("progress", StationProgress.HeaderText(S, StationKind.Alchemist)));
         protected override string Npc => CampNpcs.Enchantress;
         protected override string Portrait => CampNpcs.Enchantress + "-00";
         protected override RowKind Emblem => RowKind.Craft;
@@ -25,13 +25,13 @@ namespace Convergence.App
 
         protected override VendorMenuSpec Menu => new VendorMenuSpec
         {
-            Name = "Enchantress",
+            Name = UiText.Get("vendor/enchantress/name"),
             BuyCaption = Restock.BuyCaption(C, S, CraftStation.Enchant),
             Services = new List<VendorService>
             {
-                new VendorService { Id = EnchantRow, Label = "Enchant", Caption = "Bind runes into worn armor, or enchant a weapon." },
+                new VendorService { Id = EnchantRow, Label = UiText.Get("camp/verb/enchant"), Caption = UiText.Get("vendor/enchantress/enchant-caption") },
             },
-            TalkCaption = "Ask the Enchantress about her runes.",
+            TalkCaption = UiText.Get("vendor/enchantress/talk"),
         };
 
         protected override void Open(VendorRow row) =>

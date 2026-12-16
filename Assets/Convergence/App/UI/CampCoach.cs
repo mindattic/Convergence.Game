@@ -283,11 +283,11 @@ namespace Convergence.App
             var group = CampMenu.Build(GameApp.I.Content, s, GameApp.I.Settings).FirstOrDefault(d => HubScreen.TileName(d) == row)?.Group;
             if (group != CampGroup.Craft && group != CampGroup.Journal)
                 return new List<CoachStep> { new CoachStep { Caption = UiText.Get("coach/tap", ("name", NavLabel(row) ?? Label(row))), Element = () => CampTipOverlay.Find(row) } };
-            string name = group == CampGroup.Craft ? "Craft" : "Journal", page = "camp-group-" + name.ToLowerInvariant();
+            string id = group == CampGroup.Craft ? "craft" : "journal", name = UiText.Get("camp/group/" + id), page = "camp-group-" + id;
             bool OnGroup() => GameApp.I.Router.Current is CampGroupScreen g && g.Id == page;
             return new List<CoachStep>
             {
-                new CoachStep { Caption = UiText.Get("coach/tap", ("name", name)), Element = () => CampTipOverlay.Find("camp-" + name.ToLowerInvariant()), Done = OnGroup },
+                new CoachStep { Caption = UiText.Get("coach/tap", ("name", name)), Element = () => CampTipOverlay.Find("camp-" + id), Done = OnGroup },
                 new CoachStep { Caption = UiText.Get("coach/tap", ("name", Label(row))), Element = () => OnGroup() ? CampTipOverlay.Find(row) : null },
             };
         }
@@ -429,7 +429,7 @@ namespace Convergence.App
         public const string CodexLesson = "hub-codex";
 
         private static string Label(string row) =>
-            row == "camp-summon-circle" ? "Summon Circle" : char.ToUpperInvariant(row[5]) + row.Substring(6);
+            row == "camp-summon-circle" ? UiText.Get("camp/tile/summon-circle") : char.ToUpperInvariant(row[5]) + row.Substring(6);
 
         /// <summary>The label of the nav tab a destination's hidden marker sits over on the hub (Heroes, Summon, Shop), or null
         /// for a destination on a tile.</summary>

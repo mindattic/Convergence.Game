@@ -29137,6 +29137,104 @@
         "context": "camp station tip caption on a recipe"
       }
     },
+    "ui:camp/group/craft": {
+      "key": "ui:camp/group/craft",
+      "id": "description-ui-camp-group-craft",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d8209f8ab4cbedac0cecc825f75d953aeecacff40fc1352c87d519dac2bbf2ec",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Craft",
+        "context": "the camp's Craft button and its coach caption"
+      }
+    },
+    "ui:camp/group/journal": {
+      "key": "ui:camp/group/journal",
+      "id": "description-ui-camp-group-journal",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1aa978c4dfca4adbe88872fc587c307addff8ad7ece9ca0728c2e6246dcd10e3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Journal",
+        "context": "the camp's Journal button and its coach caption"
+      }
+    },
+    "ui:camp/tile/summon-circle": {
+      "key": "ui:camp/tile/summon-circle",
+      "id": "description-ui-camp-tile-summon-circle",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:de995087bc0129fb406fd9e438bedb395f3141a8bba79e9f1d0bf1233227d1cf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Summon Circle",
+        "context": "the Summon Circle's camp tile and its coach caption"
+      }
+    },
+    "ui:camp/verb/brew": {
+      "key": "ui:camp/verb/brew",
+      "id": "description-ui-camp-verb-brew",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7007cb501436a38945454275f9c8dc1ea3740e92e4b7f217288bebe44f3bade7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Brew",
+        "context": "the Alchemist's verb: his Brew row and page, recipe chips and buttons, the camp tip's Tap {name}"
+      }
+    },
+    "ui:camp/verb/craft": {
+      "key": "ui:camp/verb/craft",
+      "id": "description-ui-camp-verb-craft",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b8068c08ffab22de9ee4f572d08c1ad01d49146b7335a3c43a7413ae8f9cc5c0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Craft",
+        "context": "the Blacksmith's crafting verb: recipe chips and buttons, the camp tip's Tap {name}"
+      }
+    },
+    "ui:camp/verb/enchant": {
+      "key": "ui:camp/verb/enchant",
+      "id": "description-ui-camp-verb-enchant",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:46eae74542d38f5cfc0bdf7c4d10fc76edab8e51a848a8712794a3e8fdfd45f7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Enchant",
+        "context": "the Enchantress's verb: her Enchant row, recipe chips and buttons, the camp tip's Tap {name}"
+      }
+    },
+    "ui:camp/verb/learn": {
+      "key": "ui:camp/verb/learn",
+      "id": "description-ui-camp-verb-learn",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2c2558389695a7d05c3b74b838313d67a716fccafbf81804202ed2f4455e8c56",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Learn",
+        "context": "the training tip's verb in the camp tip's Tap {name}"
+      }
+    },
     "ui:coach/ability-bar": {
       "key": "ui:coach/ability-bar",
       "id": "description-ui-coach-ability-bar",
@@ -33573,6 +33671,496 @@
       "payload": {
         "short": "Watch the timeline",
         "context": "battle tutorial, the timeline lesson: its title"
+      }
+    },
+    "ui:vendor/aetherist/buy": {
+      "key": "ui:vendor/aetherist/buy",
+      "id": "description-ui-vendor-aetherist-buy",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:13d291fff1afa600be8fa9ceeb39ffcb93bf0580c6827e2d9a6ba3b6ca96dea0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Buy {n} {dust}",
+        "context": "the Manasmith's buy button"
+      }
+    },
+    "ui:vendor/aetherist/buy-commit": {
+      "key": "ui:vendor/aetherist/buy-commit",
+      "id": "description-ui-vendor-aetherist-buy-commit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:30da0a3e463aafa372876d16612ba62ebdbd4ee8ba193c02dcc0d8e6dff7c054",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Spend {gold} for {n} {dust}",
+        "context": "confirm line on the Manasmith's buy button"
+      }
+    },
+    "ui:vendor/aetherist/buy-dust": {
+      "key": "ui:vendor/aetherist/buy-dust",
+      "id": "description-ui-vendor-aetherist-buy-dust",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ff41eb338e2ff2e354b44cd614933b06a2bd230c6e0b44c134f9478e7e94d8ea",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Buy Dust",
+        "context": "title of the Manasmith's Buy page"
+      }
+    },
+    "ui:vendor/aetherist/buy-panel": {
+      "key": "ui:vendor/aetherist/buy-panel",
+      "id": "description-ui-vendor-aetherist-buy-panel",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d76b5527437a86a13fb3ef005291ca67deb436d404adaf07db56661dcddbe4ae",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Buy Dust with gold",
+        "context": "panel heading on the Manasmith's Buy page"
+      }
+    },
+    "ui:vendor/aetherist/name": {
+      "key": "ui:vendor/aetherist/name",
+      "id": "description-ui-vendor-aetherist-name",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:be43d594f10ca902b62b39d838e8b8638877fdfbf69fb522bf809717d9900045",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Manasmith",
+        "context": "the Manasmith's vendor page title and name"
+      }
+    },
+    "ui:vendor/aetherist/refine": {
+      "key": "ui:vendor/aetherist/refine",
+      "id": "description-ui-vendor-aetherist-refine",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bc4d551c01c46ab60668296a5b3abfbe748975a6e9f0322c89e4b5f5d41e0045",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Refine",
+        "context": "the Manasmith's Refine row and the Refine page title"
+      }
+    },
+    "ui:vendor/aetherist/refine-button": {
+      "key": "ui:vendor/aetherist/refine-button",
+      "id": "description-ui-vendor-aetherist-refine-button",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3465395858ae4c80c7e1543f0e2dfda8f5fb469878ea340593843f102d9f3ae2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Refine {shards}",
+        "context": "the Manasmith's refine button; {shards} is the shard count and name"
+      }
+    },
+    "ui:vendor/aetherist/refine-caption": {
+      "key": "ui:vendor/aetherist/refine-caption",
+      "id": "description-ui-vendor-aetherist-refine-caption",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:da495a75cd7057912efe22f1f501ddb80f9b2b51730c9aaa78e992ae48e1c8fe",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Refine {n} {dust} into 1 {shard}.",
+        "context": "caption on the Manasmith's Refine row; {dust} is Dust's name, {shard} the shard's"
+      }
+    },
+    "ui:vendor/aetherist/refine-commit": {
+      "key": "ui:vendor/aetherist/refine-commit",
+      "id": "description-ui-vendor-aetherist-refine-commit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c7073469149200e6ec68d84d36fcd64aed24aa61d4ee4e01f59ecefd8a649150",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Spend {n} {dust} for {shards}",
+        "context": "confirm line on the Manasmith's refine button"
+      }
+    },
+    "ui:vendor/aetherist/refine-panel": {
+      "key": "ui:vendor/aetherist/refine-panel",
+      "id": "description-ui-vendor-aetherist-refine-panel",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d660cc647f41750bdf15d6b504cfbf0ceb430b191e36667733d9bc5af6d9d41a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Refine into {shards}",
+        "context": "panel heading on the Manasmith's Refine page; {shards} is the shards' plural name"
+      }
+    },
+    "ui:vendor/aetherist/short": {
+      "key": "ui:vendor/aetherist/short",
+      "id": "description-ui-vendor-aetherist-short",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:18c94116da6863fa57f0ab32bc96995d1ca27f17f7680c45c96dd5fa57455d26",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Not enough {dust}.",
+        "context": "toast when the Manasmith can't refine for lack of Dust"
+      }
+    },
+    "ui:vendor/aetherist/talk": {
+      "key": "ui:vendor/aetherist/talk",
+      "id": "description-ui-vendor-aetherist-talk",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ec008ec7d94f87f143e5263c917d10671e79aa3efaca846fc459c17b05fab74b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Ask the Manasmith about mana.",
+        "context": "caption on the Manasmith's Talk row"
+      }
+    },
+    "ui:vendor/alchemist/brew-caption": {
+      "key": "ui:vendor/alchemist/brew-caption",
+      "id": "description-ui-vendor-alchemist-brew-caption",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8ed16780a50ad5d1d6a2b1b48e9535ae190e0c50ecb12b61acbf81ed22c988bb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Brew potions and bottles from what you gather.",
+        "context": "caption on the Alchemist's Brew row"
+      }
+    },
+    "ui:vendor/alchemist/name": {
+      "key": "ui:vendor/alchemist/name",
+      "id": "description-ui-vendor-alchemist-name",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:584ede605b24e1c05e7b166a58a363759a6cb47f1de4de5bbee509010c4d4da4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Alchemist",
+        "context": "the Alchemist's vendor page title and name"
+      }
+    },
+    "ui:vendor/alchemist/talk": {
+      "key": "ui:vendor/alchemist/talk",
+      "id": "description-ui-vendor-alchemist-talk",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5f990236547740984a4c01dae6da19ef1ab0d8da28b90c93aceedb1f8dc55e80",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Ask the Alchemist about his work.",
+        "context": "caption on the Alchemist's Talk row"
+      }
+    },
+    "ui:vendor/blacksmith/forge": {
+      "key": "ui:vendor/blacksmith/forge",
+      "id": "description-ui-vendor-blacksmith-forge",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e13817030d6a05534115dfc335316acdd0f3eac7b25671c23d770015450c1fd1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Forge",
+        "context": "the Blacksmith's Forge row, page title, tab and button"
+      }
+    },
+    "ui:vendor/blacksmith/forge-caption": {
+      "key": "ui:vendor/blacksmith/forge-caption",
+      "id": "description-ui-vendor-blacksmith-forge-caption",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:22e6bcda0a1c0edf8d8f0bcd9d8d1ef72bc55d6f21c4e91370840844effa3518",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Forge new gear from what foes drop, or upgrade what you have.",
+        "context": "caption on the Blacksmith's Forge row"
+      }
+    },
+    "ui:vendor/blacksmith/name": {
+      "key": "ui:vendor/blacksmith/name",
+      "id": "description-ui-vendor-blacksmith-name",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c77d4542697c964114407c0a5a19375704e033a66e6eacfa7825a4348f15a491",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Blacksmith",
+        "context": "the Blacksmith's vendor page title and name"
+      }
+    },
+    "ui:vendor/blacksmith/repair": {
+      "key": "ui:vendor/blacksmith/repair",
+      "id": "description-ui-vendor-blacksmith-repair",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e4eca64f9b8b323db7b7527a00614ccbf1708b3e92b5fd606e2653ce445d117d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Repair",
+        "context": "the Blacksmith's Repair row, page title and tab"
+      }
+    },
+    "ui:vendor/blacksmith/repair-caption": {
+      "key": "ui:vendor/blacksmith/repair-caption",
+      "id": "description-ui-vendor-blacksmith-repair-caption",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:58eb29a8c6a03e60027df78d008c1a0a76cab437290b5a555ae44ca2d2a42e38",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Mend worn gear before it shatters in battle.",
+        "context": "caption on the Blacksmith's Repair row before his workshop is built"
+      }
+    },
+    "ui:vendor/blacksmith/repair-caption-workshop": {
+      "key": "ui:vendor/blacksmith/repair-caption-workshop",
+      "id": "description-ui-vendor-blacksmith-repair-caption-workshop",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7669e2c71726148649d2daf71ba62648deda2709fcae2ee794a0b9d73e3b2613",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Mend worn gear, or salvage spare pieces into materials.",
+        "context": "caption on the Blacksmith's Repair row once his workshop is built"
+      }
+    },
+    "ui:vendor/blacksmith/salvage": {
+      "key": "ui:vendor/blacksmith/salvage",
+      "id": "description-ui-vendor-blacksmith-salvage",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:121b5d80e67f7f4047b8ad946f30eaf3b30b6a499b37ab10aba0cebdfa2abbff",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Salvage",
+        "context": "the Blacksmith's Salvage tab and buttons"
+      }
+    },
+    "ui:vendor/blacksmith/talk": {
+      "key": "ui:vendor/blacksmith/talk",
+      "id": "description-ui-vendor-blacksmith-talk",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5bc14cee7abc48b7a12448fa51a2dcc2eae84a808b27fde5cacc3750743e74c3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Ask the Blacksmith about his craft.",
+        "context": "caption on the Blacksmith's Talk row"
+      }
+    },
+    "ui:vendor/blacksmith/upgrade": {
+      "key": "ui:vendor/blacksmith/upgrade",
+      "id": "description-ui-vendor-blacksmith-upgrade",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:05b6d6e739538e2b4d859a3dfdb0b30319048fe965499e5fee7acf817b944e86",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Upgrade",
+        "context": "the Blacksmith's Upgrade tab and button"
+      }
+    },
+    "ui:vendor/costs": {
+      "key": "ui:vendor/costs",
+      "id": "description-ui-vendor-costs",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e1bb34f8a3d3d07d04a8bd774c64c0f6d1f393cffe11369ae8784cd021137040",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Costs",
+        "context": "field label: what a vendor deal costs"
+      }
+    },
+    "ui:vendor/enchantress/enchant-caption": {
+      "key": "ui:vendor/enchantress/enchant-caption",
+      "id": "description-ui-vendor-enchantress-enchant-caption",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4825a5849ca05d25ffa80f8ca41939c1ff357e3d804dde5644f26638a098f635",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bind runes into worn armor, or enchant a weapon.",
+        "context": "caption on the Enchantress's Enchant row"
+      }
+    },
+    "ui:vendor/enchantress/locked": {
+      "key": "ui:vendor/enchantress/locked",
+      "id": "description-ui-vendor-enchantress-locked",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ad99ac621efe730b6dc363845629ccaa224144c6e092afafb479ebcfaa3f77a0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Unlocks with the Alchemist: {progress}",
+        "context": "subtitle on the Enchantress's page; {progress} is the Alchemist's rank progress"
+      }
+    },
+    "ui:vendor/enchantress/name": {
+      "key": "ui:vendor/enchantress/name",
+      "id": "description-ui-vendor-enchantress-name",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6b730f527db70a0482119c96ed1c984a07b07111e400b217c69c13b9df26d413",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Enchantress",
+        "context": "the Enchantress's vendor page title and name"
+      }
+    },
+    "ui:vendor/enchantress/talk": {
+      "key": "ui:vendor/enchantress/talk",
+      "id": "description-ui-vendor-enchantress-talk",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:164b364ded4725da45ce1274e5dd5468e6a0147999a8d8fbd0d35fe6c6b7bffb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Ask the Enchantress about her runes.",
+        "context": "caption on the Enchantress's Talk row"
+      }
+    },
+    "ui:vendor/max": {
+      "key": "ui:vendor/max",
+      "id": "description-ui-vendor-max",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3594f7e88cc628ed9ee2305ab83c2a3c198a480fcf50d3dc3b75b2b2f429775e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Max",
+        "context": "button that sets a vendor amount picker to the most you can afford"
+      }
+    },
+    "ui:vendor/merchant/buy-caption": {
+      "key": "ui:vendor/merchant/buy-caption",
+      "id": "description-ui-vendor-merchant-buy-caption",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:385fcd4a8efd4e10ea9450f8d00d6ec448ba8b227ebf3c991898b96382f4d54b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Potions, gear and bottles, with a shelf of worn bargains first.",
+        "context": "caption on the Merchant's Buy row"
+      }
+    },
+    "ui:vendor/merchant/name": {
+      "key": "ui:vendor/merchant/name",
+      "id": "description-ui-vendor-merchant-name",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5d9abb24d9d469548eeec7034aa005e8a20b0c75b4a724212ab72cbafdca5a47",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Merchant",
+        "context": "the Merchant's vendor page title and name"
+      }
+    },
+    "ui:vendor/merchant/sell-caption": {
+      "key": "ui:vendor/merchant/sell-caption",
+      "id": "description-ui-vendor-merchant-sell-caption",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2b59b58ec2197110ebf53f9868f15c73329e3dc1ce17d67ec93818dd92cc6980",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Sell anything in your pack for gold.",
+        "context": "caption on the Merchant's Sell row"
+      }
+    },
+    "ui:vendor/merchant/talk": {
+      "key": "ui:vendor/merchant/talk",
+      "id": "description-ui-vendor-merchant-talk",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:71c89f069dd6f8ba657a26f38dd721a395644ce03b56d26c22b8eb81963e547e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Ask the Merchant about the road.",
+        "context": "caption on the Merchant's Talk row"
+      }
+    },
+    "ui:vendor/needs": {
+      "key": "ui:vendor/needs",
+      "id": "description-ui-vendor-needs",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:630b9989fc26f8a07cb641b339ebf835661ac957af18971840e41e04f968cc3f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Needs",
+        "context": "field or section label: what a vendor deal or recipe needs"
       }
     },
     "ui:verb/cast": {

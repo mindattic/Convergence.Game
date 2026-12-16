@@ -26,7 +26,7 @@ namespace Convergence.App
         }
 
         public override string Id => forging ? "smith-forge" : "blacksmith";
-        protected override string Title => forging ? "Forge" : "Repair";
+        protected override string Title => forging ? UiText.Get("vendor/blacksmith/forge") : UiText.Get("vendor/blacksmith/repair");
         protected override string Backdrop => "cave";
         protected override string Subtitle => $"{Facilities.Current(C, S, CraftStation.Forge)} · {StationProgress.ShortText(S, StationKind.Blacksmith)}";
         protected override bool SubtitleInBody => true;
@@ -42,7 +42,7 @@ namespace Convergence.App
             bool workshop = CampUnlocks.SmithWorkshopOpen(S);
             if (!workshop) tab = RepairTab;
             int[] tabs = forging && workshop ? new[] { ForgeTab, UpgradeTab } : new[] { RepairTab, SalvageTab };
-            string[] names = tabs[0] == ForgeTab ? new[] { "Forge", "Upgrade" } : new[] { "Repair", "Salvage" };
+            string[] names = tabs[0] == ForgeTab ? new[] { UiText.Get("vendor/blacksmith/forge"), UiText.Get("vendor/blacksmith/upgrade") } : new[] { UiText.Get("vendor/blacksmith/repair"), UiText.Get("vendor/blacksmith/salvage") };
             Ui.Tabs(names, Array.IndexOf(tabs, tab), i => { tab = tabs[i]; selected = null; Refresh(); }, body,
                 i => !workshop && tabs[i] != RepairTab, _ => App.Toast(CampUnlocks.SmithWorkshopHint(App.Content)));
             var list = Ui.ListPanel(body);
@@ -87,7 +87,7 @@ namespace Convergence.App
                 .ToDictionary(g => g.Key, g => g.Count());
             // GG-T2021: what can be made right now comes first, each with the station's verb as a chip; everything else
             // (short of inputs or gold, rank- or facility-locked, or a "???" tease) follows under one section.
-            string verb = station == CraftStation.Alchemy ? "Brew" : station == CraftStation.Enchant ? "Enchant" : "Craft";
+            string verb = station == CraftStation.Alchemy ? UiText.Get("camp/verb/brew") : station == CraftStation.Enchant ? UiText.Get("camp/verb/enchant") : UiText.Get("camp/verb/craft");
             var ready = visible.Where(r => Crafting.CanCraftNow(c, s, r)).ToList();
             var rest = visible.Where(r => !Crafting.CanCraftNow(c, s, r)).ToList();
             foreach (var r in ready) AddRow(r, true);
@@ -197,7 +197,7 @@ namespace Convergence.App
             w.Clear();
             ItemUi.Detail(w, c.Item(r.Result), c);
             Ui.Para(reason, RowIcon.Line("chrome-locked", w), "bad");
-            Ui.Section("Needs", w);
+            Ui.Section(UiText.Get("vendor/needs"), w);
             if (r.BaseItem != null) Ui.Text($"{c.TryItem(r.BaseItem)?.Name ?? r.BaseItem} ×1", "kit-text dim", w);
             foreach (var ic in r.Inputs) Ui.Text($"{c.TryItem(ic.Item)?.Name ?? ic.Item} ×{ic.Count}", "kit-text dim", w);
             Ui.Para(Ui.Gold(r.Gold), w, "dim");
@@ -289,7 +289,7 @@ namespace Convergence.App
                 Ui.Para($"Needs {Facilities.NeededName(c, r)} (you have the {Facilities.Current(c, s, r.Station)})", RowIcon.Line("chrome-locked", w), "bad");
                 FacilityButton(w, c, s, r.Station, page, "facility-build-detail");
             }
-            Ui.Section("Needs", w);
+            Ui.Section(UiText.Get("vendor/needs"), w);
             var need = w;
             if (r.BaseItem != null)
             {
@@ -310,7 +310,7 @@ namespace Convergence.App
                 Ui.Para($"First forge: free, and the {c.TryClass(suited.ClassId)?.Name ?? suited.ClassId} equips it", need, "gold");
             if (Forging.IsGuidedArmor(c, s, r) && Forging.SuitedWearer(c, s, result) is HeroSave wearer)
                 Ui.Para($"First armor: the {c.TryClass(wearer.ClassId)?.Name ?? wearer.ClassId} wears it", need, "gold");
-            string verb = r.Station == CraftStation.Alchemy ? "Brew" : r.Station == CraftStation.Enchant ? "Enchant" : "Craft";
+            string verb = r.Station == CraftStation.Alchemy ? UiText.Get("camp/verb/brew") : r.Station == CraftStation.Enchant ? UiText.Get("camp/verb/enchant") : UiText.Get("camp/verb/craft");
             var btn = RowIcon.IconButton(verb, RowKind.Confirm, () => UpgradeGuard(c, s, r, () =>
             {
                 // The guided first forge (GG-T177) and first armor (GG-T178) also equip what they make on the hero it suits.
@@ -394,7 +394,7 @@ namespace Convergence.App
             Ui.Heading(name, w);
             Ui.Para($"Breaks into {yields}.", w, "dim");
             if (note != null) Ui.Para(note, w, "dim");
-            var b = RowIcon.IconButton("Salvage", RowKind.Confirm, salvage, "btn--primary", Ui.Actions(w));
+            var b = RowIcon.IconButton(UiText.Get("vendor/blacksmith/salvage"), RowKind.Confirm, salvage, "btn--primary", Ui.Actions(w));
             b.name = "salvage";
             Ui.Commit(b, () => line ?? $"Salvage {name} into {yields}", always: true);
             Ui.SetEnabled(b, can);
@@ -455,10 +455,10 @@ namespace Convergence.App
             var next = Ui.Actions(state);
             if (any)
             {
-                RowIcon.IconButton("Upgrade", RowKind.Craft, () => App.Router.Replace(new BlacksmithScreen(true) { tab = UpgradeTab }), "btn--small", next);
-                RowIcon.IconButton("Salvage", RowKind.Item, () => { tab = SalvageTab; selected = null; Refresh(); }, "btn--small", next);
+                RowIcon.IconButton(UiText.Get("vendor/blacksmith/upgrade"), RowKind.Craft, () => App.Router.Replace(new BlacksmithScreen(true) { tab = UpgradeTab }), "btn--small", next);
+                RowIcon.IconButton(UiText.Get("vendor/blacksmith/salvage"), RowKind.Item, () => { tab = SalvageTab; selected = null; Refresh(); }, "btn--small", next);
             }
-            else RowIcon.IconButton("Forge", RowKind.Craft, () => App.Router.Replace(new BlacksmithScreen(true)), "btn--small", next);
+            else RowIcon.IconButton(UiText.Get("vendor/blacksmith/forge"), RowKind.Craft, () => App.Router.Replace(new BlacksmithScreen(true)), "btn--small", next);
         }
 
         /// <summary>GG-T544: the line under a worn piece's repair row — "Cheaper to wait" while it's above the threshold, then

@@ -71,7 +71,7 @@ namespace Convergence.App
         }
 
         private static string Verb(string station) =>
-            station == "alchemist" ? "Brew" : station == "enchantress" ? "Enchant" : station == Training.TipStation ? "Learn" : "Craft";
+            UiText.Get("camp/verb/" + (station == "alchemist" ? "brew" : station == "enchantress" ? "enchant" : station == Training.TipStation ? "learn" : "craft"));
 
         /// <summary>What a station's action changes (gold, the bag, gear wear and mastery, station XP, crafted recipes, flags).</summary>
         private static long Fingerprint(SaveData s)

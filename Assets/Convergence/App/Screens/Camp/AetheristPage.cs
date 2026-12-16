@@ -13,7 +13,7 @@ namespace Convergence.App
         public const string RefineRow = "refine";
 
         public override string Id => "manasmith";
-        protected override string Title => "Manasmith";
+        protected override string Title => UiText.Get("vendor/aetherist/name");
         protected override string Backdrop => "desert";
         protected override string Npc => CampNpcs.Aetherist;
         protected override string Portrait => CampNpcs.Aetherist + "-00";
@@ -21,14 +21,14 @@ namespace Convergence.App
 
         protected override VendorMenuSpec Menu => new VendorMenuSpec
         {
-            Name = "Manasmith",
+            Name = UiText.Get("vendor/aetherist/name"),
             BuyCaption = $"{DustEconomy.DustName} for gold, {DustEconomy.GoldPerDust} G a piece.",
             Services = new List<VendorService>
             {
-                new VendorService { Id = RefineRow, Label = "Refine",
-                    Caption = $"Refine {DustEconomy.DustPerShard} {DustEconomy.DustName} into 1 {ShardText.Name}." },
+                new VendorService { Id = RefineRow, Label = UiText.Get("vendor/aetherist/refine"),
+                    Caption = UiText.Get("vendor/aetherist/refine-caption", ("n", DustEconomy.DustPerShard), ("dust", DustEconomy.DustName), ("shard", ShardText.Name)) },
             },
-            TalkCaption = "Ask the Manasmith about mana.",
+            TalkCaption = UiText.Get("vendor/aetherist/talk"),
         };
 
         protected override void Open(VendorRow row) => App.Router.Push(new AetheristScreen(row.Id == RefineRow));

@@ -10,7 +10,7 @@ namespace Convergence.App
     public sealed class MerchantPage : VendorPage
     {
         public override string Id => "merchant";
-        protected override string Title => "Merchant";
+        protected override string Title => UiText.Get("vendor/merchant/name");
         protected override string Npc => CampNpcs.Merchant;
         protected override string Portrait => CampNpcs.Merchant + "-00";
         protected override RowKind Emblem => RowKind.Shop;
@@ -19,10 +19,10 @@ namespace Convergence.App
 
         protected override VendorMenuSpec Menu => new VendorMenuSpec
         {
-            Name = "Merchant",
-            BuyCaption = "Potions, gear and bottles, with a shelf of worn bargains first.",
-            SellCaption = "Sell anything in your pack for gold.",
-            TalkCaption = "Ask the Merchant about the road.",
+            Name = UiText.Get("vendor/merchant/name"),
+            BuyCaption = UiText.Get("vendor/merchant/buy-caption"),
+            SellCaption = UiText.Get("vendor/merchant/sell-caption"),
+            TalkCaption = UiText.Get("vendor/merchant/talk"),
         };
 
         protected override void Open(VendorRow row) => App.Router.Push(new ShopScreen(row.Kind == VendorRowKind.Sell));

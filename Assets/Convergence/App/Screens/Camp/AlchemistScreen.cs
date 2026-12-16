@@ -17,7 +17,7 @@ namespace Convergence.App
     {
         private RecipeDef selected;
         public override string Id => "alchemist";
-        protected override string Title => "Brew";
+        protected override string Title => UiText.Get("camp/verb/brew");
         protected override string Backdrop => "swamp";
         protected override string Subtitle => $"{Facilities.Current(C, S, CraftStation.Alchemy)} · {StationProgress.HeaderText(S, StationKind.Alchemist)}";
         protected override bool SubtitleInBody => true;

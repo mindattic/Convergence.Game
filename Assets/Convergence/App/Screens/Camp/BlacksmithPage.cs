@@ -16,7 +16,7 @@ namespace Convergence.App
         public const string ForgeRow = "forge", RepairRow = "repair";
 
         public override string Id => "smith";
-        protected override string Title => "Blacksmith";
+        protected override string Title => UiText.Get("vendor/blacksmith/name");
         protected override string Backdrop => "cave";
         protected override string Subtitle => $"{Facilities.Current(C, S, CraftStation.Forge)} · {StationProgress.ShortText(S, StationKind.Blacksmith)}";
         protected override string Npc => CampNpcs.Blacksmith;
@@ -32,16 +32,16 @@ namespace Convergence.App
                 bool workshop = CampUnlocks.SmithWorkshopOpen(S);
                 return new VendorMenuSpec
                 {
-                    Name = "Blacksmith",
+                    Name = UiText.Get("vendor/blacksmith/name"),
                     BuyCaption = Restock.BuyCaption(C, S, CraftStation.Forge),
                     Services = new List<VendorService>
                     {
-                        new VendorService { Id = ForgeRow, Label = "Forge", Enabled = workshop,
-                            Caption = workshop ? "Forge new gear from what foes drop, or upgrade what you have." : CampUnlocks.SmithWorkshopHint(C) },
-                        new VendorService { Id = RepairRow, Label = "Repair",
-                            Caption = workshop ? "Mend worn gear, or salvage spare pieces into materials." : "Mend worn gear before it shatters in battle." },
+                        new VendorService { Id = ForgeRow, Label = UiText.Get("vendor/blacksmith/forge"), Enabled = workshop,
+                            Caption = workshop ? UiText.Get("vendor/blacksmith/forge-caption") : CampUnlocks.SmithWorkshopHint(C) },
+                        new VendorService { Id = RepairRow, Label = UiText.Get("vendor/blacksmith/repair"),
+                            Caption = workshop ? UiText.Get("vendor/blacksmith/repair-caption-workshop") : UiText.Get("vendor/blacksmith/repair-caption") },
                     },
-                    TalkCaption = "Ask the Blacksmith about his craft.",
+                    TalkCaption = UiText.Get("vendor/blacksmith/talk"),
                 };
             }
         }
