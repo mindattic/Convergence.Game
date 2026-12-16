@@ -106,7 +106,7 @@ namespace Convergence.Meta
             if (result == null) return tip;
             string loot = And(c, r.Inputs.Where(i => i.Item != ContentLoader.EmptyBottle)
                 .Select(i => (i.Count > 1 ? i.Count + " " : "") + (c.TryItem(i.Item)?.Name ?? i.Item)));
-            bool ready = Crafting.HasInputs(s, r) && s.Gold >= r.Gold;
+            bool ready = Crafting.CanAffordNow(s, r);
             return new CampTip
             {
                 Station = tip.Station, Title = tip.Title,

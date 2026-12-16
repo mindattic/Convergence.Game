@@ -101,9 +101,9 @@ namespace Convergence.Meta
         {
             var lines = Lines(c, cart);
             if (lines == null) return Result.Fail(unknown);
-            int total = lines.Sum(kv => kv.Value * kv.Key.BaseCost);
+            int total = CartTotal(c, cart, false);
             if (total <= 0) return Result.Fail(c.Ui("result/nothing-to-buy"));
-            if (total > s.Gold) return Result.Fail(c.Ui("result/not-enough-gold"));
+            if (Purse.CanPay(c, s, total) is var gold && !gold.Ok) return gold;
             foreach (var kv in lines)
             {
                 var i = kv.Key;

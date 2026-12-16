@@ -139,8 +139,7 @@ namespace Convergence.Meta
             int cost = Cost(c, s, item, h.WeaponDurability, h.WeaponRepairs, h.WeaponMastery);
             if (cost == 0) return Result.Fail(c.Ui("result/already-in-top-shape"));
             if (!CanRepairHere(c, s)) return Result.Fail(c.Ui("repair/not-here"));
-            if (s.Gold < cost) return Result.Fail(c.Ui("result/not-enough-gold"));
-            s.Gold -= cost;
+            if (Purse.Pay(c, s, cost) is var paid && !paid.Ok) return paid;
             h.WeaponRepairs++;
             h.WeaponDurability = EffectiveMax(item, h.WeaponRepairs, h.WeaponMastery);
             StationProgress.Gain(s, StationKind.Blacksmith, RepairXp);
@@ -157,8 +156,7 @@ namespace Convergence.Meta
             int cost = Cost(c, s, item, piece.Durability, piece.Repairs, piece.Mastery);
             if (cost == 0) return Result.Fail(c.Ui("result/already-in-top-shape"));
             if (!CanRepairHere(c, s)) return Result.Fail(c.Ui("repair/not-here"));
-            if (s.Gold < cost) return Result.Fail(c.Ui("result/not-enough-gold"));
-            s.Gold -= cost;
+            if (Purse.Pay(c, s, cost) is var paid && !paid.Ok) return paid;
             piece.Repairs++;
             piece.Durability = EffectiveMax(item, piece.Repairs, piece.Mastery);
             StationProgress.Gain(s, StationKind.Blacksmith, RepairXp);

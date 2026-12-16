@@ -210,7 +210,7 @@ namespace Convergence.Meta
             if (refunded.Count == 0) return Result.Fail(c.Ui("result/no-board-nodes-bought-yet"));
             int refund = refunded.Sum(board.Price);
             int cost = RespecCost(h);
-            if (s.Gold < cost) return Result.Fail(c.Ui("result/not-enough-gold"));
+            if (Purse.CanPay(c, s, cost) is var gold && !gold.Ok) return gold;
             var lost = GearLostOnRespec(c, h);
             if (lost.Count > 0 && !unequipUnusable)
                 return Result.Fail(c.Ui("result/respec-gear-lost", ("list", string.Join(", ", lost.Select(g => c.TryItem(g.ItemId)?.Name ?? g.ItemId)))));

@@ -30,7 +30,7 @@ namespace Convergence.Meta
         {
             if (s == null) return null;
             var open = BottleRecipes(c).Where(r => Crafting.CanMake(c, s, r) && VendorTiers.RecipeOpen(c, s, r)).ToList();
-            return open.FirstOrDefault(r => Crafting.HasInputs(s, r) && s.Gold >= r.Gold) ?? open.FirstOrDefault(r => HasLoot(s, r));
+            return open.FirstOrDefault(r => Crafting.CanAffordNow(s, r)) ?? open.FirstOrDefault(r => HasLoot(s, r));
         }
 
         /// <summary>Gold to brew <paramref name="r"/> with every input bought at the Merchant's price, plus its fee —

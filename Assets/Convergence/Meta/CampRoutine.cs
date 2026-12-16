@@ -192,7 +192,7 @@ namespace Convergence.Meta
                     .OrderByDescending(r => Crafting.HasInputs(s, r)).FirstOrDefault() : null;
                 if (brew != null && !Crafting.HasInputs(s, brew) && merchant && bottle != null && Brewing.IsBottleRecipe(brew) && s.Gold >= bottle.BaseCost + brew.Gold)
                     Note(Shop.Buy(c, s, new Dictionary<string, int> { [bottle.Id] = 1 }));
-                if (brew != null && Crafting.HasInputs(s, brew) && s.Gold >= brew.Gold)
+                if (brew != null && Crafting.CanAffordNow(s, brew))
                 {
                     var r = Crafting.Craft(c, s, brew, rng: rng); Note(r); ok = r.Ok;
                 }

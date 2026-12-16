@@ -69,7 +69,10 @@ namespace Convergence.Meta
         /// <see cref="RecipeDiscovery.IsDiscovered"/>), its armor is open (<see cref="Forging.ArmorOpen"/>), the inputs are
         /// spare and the gold is there.</summary>
         public static bool CanCraftNow(ContentDb c, SaveData s, RecipeDef r) =>
-            CanMake(c, s, r) && Forging.ArmorOpen(c, s, r) && HasInputs(s, r) && s.Gold >= r.Gold;
+            CanMake(c, s, r) && Forging.ArmorOpen(c, s, r) && CanAffordNow(s, r);
+
+        /// <summary>The recipe's inputs are spare and its gold is there.</summary>
+        public static bool CanAffordNow(SaveData s, RecipeDef r) => HasInputs(s, r) && s.Gold >= r.Gold;
 
         private static float PartyLuck(ContentDb c, SaveData s)
         {
@@ -133,7 +136,7 @@ namespace Convergence.Meta
             var inputs = potency ? r.PotencyInputs : r.Inputs;
             var resultId = potency ? r.PotencyResult : r.Result;
             var resultCount = potency ? r.PotencyResultCount : r.ResultCount;
-            if (s.Gold < r.Gold) return Result.Fail(c.Ui("result/not-enough-gold"));
+            if (Purse.CanPay(c, s, r.Gold) is var gold && !gold.Ok) return gold;
             if (!HasInputs(s, r, inputs)) return Result.Fail(c.Ui("result/missing-materials"));
             var result = c.Item(resultId);
             if (s.Count(result.Id) + resultCount > result.MaxStack) return Result.Fail(c.Ui("result/cant-carry-more"));

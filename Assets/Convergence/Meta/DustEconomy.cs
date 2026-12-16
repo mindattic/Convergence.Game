@@ -59,8 +59,7 @@ namespace Convergence.Meta
             if (dust <= 0) return Result.Fail(c.Ui("result/pick-an-amount"));
             if (Room(c, s) < dust) return Result.Fail(c.Ui("result/cant-hold-dust", ("dust", DustName)));
             int gold = GoldFor(dust);
-            if (s.Gold < gold) return Result.Fail(c.Ui("result/gold-short-for-dust", ("gold", gold.ToString("N0")), ("n", dust.ToString("N0")), ("dust", DustName)));
-            s.Gold -= gold;
+            if (Purse.Pay(c, s, gold, c.Ui("result/gold-short-for-dust", ("gold", gold.ToString("N0")), ("n", dust.ToString("N0")), ("dust", DustName))) is var paid && !paid.Ok) return paid;
             s.AddItem(DustId, dust);
             return Result.Success(c.Ui("result/exchanged-dust", ("gold", gold.ToString("N0")), ("n", dust.ToString("N0")), ("dust", DustName)));
         }

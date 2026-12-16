@@ -73,8 +73,7 @@ namespace Convergence.Meta
             if (offer == null) return Result.Fail(c.Ui("result/not-on-the-shelf"));
             if (offer.Sold) return Result.Fail(c.Ui("result/already-sold"));
             if (s.Count(itemId) >= offer.Item.MaxStack) return Result.Fail(c.Ui("result/cant-carry-more"));
-            if (s.Gold < offer.Price) return Result.Fail(c.Ui("result/not-enough-gold"));
-            s.Gold -= offer.Price;
+            if (Purse.Pay(c, s, offer.Price) is var paid && !paid.Ok) return paid;
             s.AddItem(itemId, 1);
             (s.BargainsBought ??= new HashSet<string>()).Add(offer.Item.Id);
             // Marks the copy as worn on arrival so equipping it pulls this rolled durability, not factory-fresh.

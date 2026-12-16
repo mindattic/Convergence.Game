@@ -77,8 +77,7 @@ namespace Convergence.Meta
             job = null;
             if (Pending(s, kind) != null) return Result.Fail(c.Ui("result/already-under-way"));
             int cost = Cost(kind, s);
-            if (s.Gold < cost) return Result.Fail(c.Ui("result/not-enough-gold"));
-            s.Gold -= cost;
+            if (Purse.Pay(c, s, cost) is var paid && !paid.Ok) return paid;
             job = new PaywallJob { Kind = kind, Arg = arg, StartedUtc = now, Seconds = Duration(kind, s), Paid = cost };
             s.Jobs.Add(job);
             return Result.Success();

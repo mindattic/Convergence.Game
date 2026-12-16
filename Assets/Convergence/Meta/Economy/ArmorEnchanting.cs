@@ -56,9 +56,9 @@ namespace Convergence.Meta
         /// <summary>Gold an enchant costs this save after the caravan's Enchanter's Wagon discount (GG-T75).</summary>
         public static int Gold(ContentDb c, SaveData s, ArmorEnchantDef e) => CaravanUpgrades.EnchantGold(c, s, Gold(s, e));
 
-        public static bool CanAfford(SaveData s, ArmorEnchantDef e) => s != null && s.Gold >= Gold(s, e);
+        public static bool CanAfford(SaveData s, ArmorEnchantDef e) => Purse.Covers(s, Gold(s, e));
 
-        public static bool CanAfford(ContentDb c, SaveData s, ArmorEnchantDef e) => s != null && s.Gold >= Gold(c, s, e);
+        public static bool CanAfford(ContentDb c, SaveData s, ArmorEnchantDef e) => Purse.Covers(s, Gold(c, s, e));
 
         /// <summary>Every intact armor piece the roster wears, party heroes first.</summary>
         public static List<Target> Pieces(ContentDb c, SaveData s)
@@ -104,8 +104,7 @@ namespace Convergence.Meta
             if (!IsUnlocked(s, e)) return Result.Fail(c.Ui("result/requires", ("rank", StationProgress.TierName(e.Tier))));
             if (!HasInputs(s, e)) return Result.Fail(c.Ui("result/missing-materials"));
             int gold = Gold(c, s, e);
-            if (s.Gold < gold) return Result.Fail(c.Ui("result/not-enough-gold"));
-            s.Gold -= gold;
+            if (Purse.Pay(c, s, gold) is var paid && !paid.Ok) return paid;
             foreach (var ic in e.Inputs) s.AddItem(ic.Item, -ic.Count);
             string replaced = c.TryArmorEnchant(piece.Enchant)?.Name;
             piece.Enchant = e.Id;

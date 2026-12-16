@@ -32,8 +32,7 @@ namespace Convergence.Meta
             if (!c.Caravan.TryGetValue(id, out var def)) return Result.Fail(c.Ui("result/unknown-upgrade"));
             var next = NextLevel(c, s, id);
             if (next == null) return Result.Fail(c.Ui("result/fully-upgraded"));
-            if (s.Gold < next.Cost) return Result.Fail(c.Ui("result/not-enough-gold"));
-            s.Gold -= next.Cost;
+            if (Purse.Pay(c, s, next.Cost) is var paid && !paid.Ok) return paid;
             s.Caravan[id] = Level(s, id) + 1;
             return Result.Success(c.Ui("result/caravan-upgraded", ("name", def.Name), ("upgrade", next.Text)));
         }
