@@ -1764,6 +1764,10 @@
    "delapouite/armor-downgrade",
    "rust"
   ],
+  "sundering_blow": [
+   "delapouite/hammer-break",
+   "rust"
+  ],
   "druidbrawler_rootbreaker": [
    "lorc/root-tip",
    "green"

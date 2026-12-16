@@ -852,7 +852,7 @@ namespace Convergence.Core.Battle
         public override string ToString() => $"Plate broken on {UnitId}";
     }
 
-    /// <summary>GG-T2069 (§13.5): a <c>ShattersPlate</c> ability broke the plate outright, from any side (its
+    /// <summary>GG-T2069 (§13.5): a <c>ShattersPlate</c> ability broke the plate outright, struck from its plated side (its
     /// <see cref="PlateBrokenEvent"/> follows). <see cref="Left"/> is what the plate had left.</summary>
     public sealed class PlateShatteredEvent : BattleEvent
     {

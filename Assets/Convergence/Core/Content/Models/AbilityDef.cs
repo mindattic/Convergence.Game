@@ -324,9 +324,13 @@ namespace Convergence.Core.Content
         /// <summary>GG-T879: seconds each caught foe's held cast slips (a <c>CastStaggeredEvent</c>, no Wisdom shrug); the slip
         /// counts toward the interrupt like a blow's stagger, so a cast pushed past its own length is cancelled.</summary>
         public float CastStagger;
-        /// <summary>GG-T2069 (§13.5): hitting a foe that wears an armor plate shatters the plate outright from any side,
+        /// <summary>GG-T2069 (§13.5): hitting a foe that wears an armor plate shatters the plate outright when struck from its plated side (GG-T3230),
         /// unyielding or not (a <c>PlateShatteredEvent</c>, then its <c>PlateBrokenEvent</c>), and the hit lands on the body.</summary>
         public bool ShattersPlate;
+        /// <summary>GG-T3230 (Sundering Blow): before its hit, knocks this many pips off a foe's plate, but only the wall on the
+        /// side it strikes from (GG-T3275: armor protects a side); from an open side it is a plain hit on the body. An
+        /// unyielding plate clangs for 0. Its hit then meets the plate like any physical skill.</summary>
+        public int SunderPips;
         /// <summary>GG-T3225: hits this ability lands on each foe it damages (One-Two Flurry's 2). Each hit from the plated side
         /// knocks one pip off, as a weapon's strikes do; the damage is the ability's whole, not per hit.</summary>
         public int Hits = 1;

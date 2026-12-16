@@ -10,7 +10,8 @@ using static Convergence.Tests.TestKit;
 namespace Convergence.Tests
 {
     /// <summary>GG-T2069 (bible §13.5): an unyielding plate takes every ordinary blow from its front for 0 and never
-    /// dents; a ShattersPlate ability (Sunder) breaks any plate outright from any side, and the bot reaches for it.</summary>
+    /// dents; a ShattersPlate ability (Sunder) breaks any plate outright when it strikes the plated side (GG-T3230: armor
+    /// protects a side, so from an open side it is a plain hit), and the bot reaches for it.</summary>
     public class UnyieldingPlateTests
     {
         /// <summary>Mini with a goblin wearing an unyielding plate, a Sunder-style shatter skill, the shipped Shredded and
@@ -94,11 +95,27 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void Sunder_shatters_an_ordinary_plate_from_the_flank_too()
+        public void Sunder_from_an_open_flank_leaves_the_plate_and_hits_the_body()
+        {
+            var (s, _) = Battle(Unyielding(), Stage(("goblin", 2, 3), ("tank", 0, 0)), ("knight", 3, 3), ("mage", 5, 7));
+            var gob = Goblin(s);
+            gob.Facing = new Coord(0, 1);
+            int hp = gob.Hp, plate = gob.PlatePips;
+
+            var ev = Use(s, Hero(s, "knight"), "sunder", gob);
+
+            Assert.That(ev.OfType<PlateShatteredEvent>(), Is.Empty, "GG-T3230: armor protects a side; the flank has no wall");
+            Assert.That(ev.OfType<PlateHitEvent>(), Is.Empty);
+            Assert.That(gob.PlatePips, Is.EqualTo(plate));
+            Assert.That(gob.Hp, Is.LessThan(hp), "a plain hit on the body");
+        }
+
+        [Test]
+        public void Sunder_shatters_an_ordinary_plate_from_its_plated_side()
         {
             var (s, _) = Battle(Unyielding(unyielding: false), Stage(("goblin", 2, 3), ("tank", 0, 0)), ("knight", 3, 3), ("mage", 5, 7));
             var gob = Goblin(s);
-            gob.Facing = new Coord(0, 1);
+            gob.Facing = new Coord(1, 0);
 
             var ev = Use(s, Hero(s, "knight"), "sunder", gob);
 

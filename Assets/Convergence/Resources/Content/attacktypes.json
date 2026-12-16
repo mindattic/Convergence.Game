@@ -68,7 +68,7 @@
     "shadowstep_vanishing_cut": "slash", "brawler_wide_cleave": "slash",
     "fencer_fleche": "pierce", "duelist_probingthrust": "pierce",
     "duelist_riposte_thrust": "pierce", "grappling_hook": "pierce", "charge_hook_line": "pierce",
-    "shield_bash": "blunt",
+    "shield_bash": "blunt", "sundering_blow": "blunt",
     "martialartist_palm": "blunt", "berserker_skullrattle": "blunt",
     "combobrawler_openingjab": "blunt", "combobrawler_onetwoflurry": "blunt", "combobrawler_knockoutcombo": "blunt",
     "pandagirl_slam": "blunt", "brawler_guard_break": "blunt",

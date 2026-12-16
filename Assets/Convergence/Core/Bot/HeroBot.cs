@@ -802,8 +802,10 @@ namespace Convergence.Core.Bot
                 {
                     if (BattleEngine.IsArmored(s, t)) continue;
                     bool kills = false;
-                    if (a.ShattersPlate && t.HasPlate) score += ShatterValue(t); // GG-T2069: Sunder an unyielding plate
-                    bool clangs = a.DamageType == DamageType.Physical && !a.ShattersPlate && BattleRunner.Unyielding(t) && SideFacing(t, caster.Pos);
+                    bool guarded = BattleRunner.PlateGuards(t, BattleRunner.SideOf(t, caster)); // GG-T3230: plate rules reach the struck side only
+                    if (a.ShattersPlate && guarded) score += ShatterValue(t); // GG-T2069: Sunder an unyielding plate
+                    else if (a.SunderPips > 0 && guarded) score += SunderValue(t, a.SunderPips);
+                    bool clangs = a.DamageType == DamageType.Physical && !a.ShattersPlate && BattleRunner.Unyielding(t) && guarded;
                     if (a.BaseDamage > 0 && !clangs) // GG-T2069: an unyielding plate takes a physical skill from its front for 0
                     {
                         int dmg = (int)Math.Round(Formulas.SpellDamage(a, t, false) * Formulas.CasterPower(a, caster) * caster.OutgoingDamageMultiplier);
@@ -1611,6 +1613,15 @@ namespace Convergence.Core.Bot
         {
             if (t == null || !t.HasPlate) return 0f;
             return BattleRunner.Unyielding(t) ? 20f + t.PlatePips * 1.25f : 3f + t.PlatePips * 2.5f; // GG-T3224: a pip weighs ~5 old plate HP
+        }
+
+        /// <summary>GG-T3230: what knocking <paramref name="pips"/> off this foe's plate from its plated side is worth (a
+        /// Sundering Blow): the pips it takes, more when they break it; nothing on an unyielding plate, which clangs.
+        /// GG-T3232 prices strikes, spill and the break in full.</summary>
+        public static float SunderValue(Unit t, int pips)
+        {
+            if (t == null || !t.HasPlate || pips <= 0 || BattleRunner.Unyielding(t)) return 0f;
+            return Math.Min(pips, t.PlatePips) * 3.75f + (t.PlatePips <= pips ? 6f : 2f);
         }
 
         /// <summary>GG-T864: what a Shredded-style debuff (plate chip, extra Physical damage taken) is worth on this foe.

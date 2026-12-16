@@ -321,7 +321,11 @@ namespace Convergence.Core.Battle
                 bool friend = t.Team == caster.Team || (t.IsNeutral && caster.IsHero); // a recruitable is mended, never hurt (GG-T132)
                 bool deals = a.BaseDamage > 0 && !(a.BaseHeal > 0 && friend);
                 bool payoff = !friend && a.BonusVsBuffs.Exists(t.HasBuff); // GG-T1220: read before this hit thaws or lays a status
-                if (a.ShattersPlate && !friend && t.HasPlate) ShatterPlate(t, caster, a.Id); // GG-T2069: before the hit, so it lands on the body
+                if ((a.ShattersPlate || a.SunderPips > 0) && !friend && PlateGuards(t, StruckSide(t, caster))) // GG-T3230: the struck side's wall only
+                {
+                    if (a.ShattersPlate) ShatterPlate(t, caster, a.Id); // GG-T2069: before the hit, so it lands on the body
+                    else StripPips(t, caster.Id, a.SunderPips, PlateSource.Sunder, a.Id, false); // then its hit meets what is left
+                }
                 if (deals && a.DamageType == DamageType.Fire)
                 {
                     if (t.HasBuff("frozen")) ForceExpire(t, "frozen");

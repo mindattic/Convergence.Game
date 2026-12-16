@@ -90,6 +90,7 @@ Authors: carl-olsen, caro-asercion, darkzaitzev, delapouite, faithtoken, felbrig
 - delapouite/guards
 - delapouite/half-body-crawling
 - delapouite/hamburger-menu
+- delapouite/hammer-break
 - delapouite/hand-bag
 - delapouite/hand-bandage
 - delapouite/hand-grip
