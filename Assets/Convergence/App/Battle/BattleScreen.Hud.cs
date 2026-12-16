@@ -377,7 +377,7 @@ namespace Convergence.App
                 v.Root.style.opacity = 1; v.Root.style.scale = new Scale(Vector2.one); v.Root.style.translate = new Translate(0, 0);
                 v.SetHp(u.Hp, u.MaxHp);
                 v.SetBuffs(u, Colorblind, State.TurnEntryOf(u.Id)?.StunTicks > 0);
-                v.SetPlate(u.Facing, u.PlateHp, u.PlateMax);
+                v.SetPlate(u.Facing, u.PlatePips, u.PlatePipsMax);
                 var weaponDef = u.IsHero && u.WeaponId != null ? App.Content.TryItem(u.WeaponId) : null;
                 v.SetWeaponCracked(weaponDef != null && weaponDef.Durability > 0 && u.WeaponDurability == 1, !ReduceMotion);
                 bool sel = u.Id == SelectedHeroId;
@@ -634,7 +634,7 @@ namespace Convergence.App
                     mind.name = "enemy-brain";
                     mind.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: one line, the shared Marquee scrolls any overflow
                 }
-                if (u.HasPlate) { var pl = Ui.Text(UiText.Get("hud/plate", ("hp", u.PlateHp), ("max", u.PlateMax), ("side", SideName(u.Facing))), "tiny", col); pl.style.whiteSpace = WhiteSpace.Normal; pl.style.color = Palette.Info; }
+                if (u.HasPlate) { var pl = Ui.Text(UiText.Get("hud/plate", ("hp", u.PlatePips), ("max", u.PlatePipsMax), ("side", SideName(u.Facing))), "tiny", col); pl.style.whiteSpace = WhiteSpace.Normal; pl.style.color = Palette.Info; }
                 if (u.IsCorpse) { var co = Ui.Text(UiText.Get("hud/corpse", ("class", App.Content.TryClass(u.CorpseOf)?.Name ?? UiText.Get("hud/corpse-foe")), ("n", u.DecayIn)), "tiny dim", col); co.style.whiteSpace = WhiteSpace.Normal; }
                 var kit = Ui.KitTraits(App.Content, u.Def);
                 if (kit.Length > 0) { var kt = GlossaryText.Create(kit, "tiny gold", col); kt.name = "enemy-kit"; kt.style.whiteSpace = WhiteSpace.Normal; }

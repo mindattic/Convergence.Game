@@ -180,11 +180,12 @@ namespace Convergence.Core.Battle
         public string CorpseOf;
         /// <summary>Player actions until a corpse rots away.</summary>
         public int DecayIn;
-        /// <summary>Armor plate (§13.5): HP left on the plate and its full value; 0 = none or broken.</summary>
-        public int PlateHp, PlateMax;
+        /// <summary>Armor plate (§13.5, GG-T3224): pips left on the plate and its full count; 0 = none or broken. Each blow
+        /// that lands from the plated side knocks one pip off, whatever its damage.</summary>
+        public int PlatePips, PlatePipsMax;
         /// <summary>The side the unit faces (a cardinal unit vector): its plate is on this side.</summary>
         public Coord Facing = new Coord(0, 1);
-        public bool HasPlate => PlateHp > 0;
+        public bool HasPlate => PlatePips > 0;
         /// <summary>For remains: the class and level that rise when its turn arrives.</summary>
         public string RisesAs;
         public int RisesLevel;

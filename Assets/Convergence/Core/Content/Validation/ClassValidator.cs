@@ -56,7 +56,8 @@ namespace Convergence.Core.Content
                 need.Class(c.Remains, $"class {c.Id} remains");
                 need.Class(c.LaysEgg, $"class {c.Id} egg");
                 if (c.TameBond < 0) p.Add($"class {c.Id}: TameBond can't be negative (GG-T303)");
-                if (c.PlateUnyielding && c.ArmorPlate <= 0) p.Add($"class {c.Id}: PlateUnyielding needs an ArmorPlate (GG-T2069)");
+                if (c.PlateUnyielding && c.PlatePips <= 0) p.Add($"class {c.Id}: PlateUnyielding needs PlatePips (GG-T2069)");
+                if (c.PlatePips < 0 || c.PlatePips > 6) p.Add($"class {c.Id}: PlatePips {c.PlatePips} out of range [0, 6] (GG-T3224)");
                 foreach (var ph in c.BossPhases) need.Ability(ph.OnEnterAbility, $"class {c.Id} boss phase");
             }
         }

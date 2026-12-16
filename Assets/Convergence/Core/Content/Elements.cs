@@ -150,7 +150,7 @@ namespace Convergence.Core.Content
 
         /// <summary>Does this foe stand against the party's build: it resists an element, blocks one, or wears a plate?</summary>
         public static bool NeedsCounter(ContentDb db, ClassDef c) =>
-            c.ArmorPlate > 0 || AllTypes.Any(t => Multiplier(db, c, t) < 1f);
+            c.PlatePips > 0 || AllTypes.Any(t => Multiplier(db, c, t) < 1f);
 
         /// <summary>The tile reactions an ability carries: its tool set (<see cref="AbilityDef.TileReaction"/>), then its
         /// element's (when it deals damage).</summary>
@@ -323,7 +323,7 @@ namespace Convergence.Core.Content
                             p.Add($"{w} resists {x}: the Merchant sells nothing of {string.Join("/", counters)} that hurts it at full strength{Tag}");
                     }
                     // 4. A plate (§13.5) stops Physical blows from the front: an element the Merchant sells goes around it.
-                    if (c.ArmorPlate > 0 && !sold.Keys.Any(x => x != DamageType.Physical && mult[x] > t.HeavyResistance))
+                    if (c.PlatePips > 0 && !sold.Keys.Any(x => x != DamageType.Physical && mult[x] > t.HeavyResistance))
                         p.Add($"{w} wears an armor plate and the Merchant sells no non-Physical consumable that gets past it{Tag}");
                     // 5. An element-gated ward: a buff the foe can raise that blocks most damage needs an element that breaks it.
                     foreach (var b in GatedWards(db, c))

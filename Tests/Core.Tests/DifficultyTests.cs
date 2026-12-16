@@ -104,7 +104,7 @@ namespace Convergence.Tests
             {
                 var s = BattleEngine.Create(c, BattleFactory.Build(c, save, stage.Id, 11, difficulty), new System.Collections.Generic.List<BattleEvent>());
                 var foes = s.Units.Where(u => u.Team == Team.Enemy).ToList();
-                return (foes.Sum(u => u.MaxHp + u.PlateMax), foes.Sum(u => u.Level));
+                return (foes.Sum(u => u.MaxHp), foes.Sum(u => u.Level)); // plates are fixed pips (GG-T3224)
             }
             var neutral = Foes(DifficultyTable.Neutral);
             var prev = (hp: 0, levels: 0);

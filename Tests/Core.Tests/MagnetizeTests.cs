@@ -23,7 +23,7 @@ namespace Convergence.Tests
             var db = Mini();
             db.Abilities[Id] = Real.Ability(Id);
             var gob = db.Classes["goblin"];
-            gob.ArmorPlate = 30;
+            gob.PlatePips = 5;
             gob.DropTable = null;
             gob.Heavy = heavyGoblin;
             db.Classes["wolf"].Tags.Add(Magnetize.TechTag);

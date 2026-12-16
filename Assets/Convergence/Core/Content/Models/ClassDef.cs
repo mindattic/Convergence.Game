@@ -345,11 +345,12 @@ namespace Convergence.Core.Content
         public int DeathBurst;
         /// <summary>Enemy targeting personality (§14.1).</summary>
         public Targeting Targeting = Targeting.Auto;
-        /// <summary>Armor plate HP on the side it faces (§13.5); 0 = none. Physical blows from that side dent the plate, not the body.</summary>
-        public int ArmorPlate;
+        /// <summary>Armor plate pips on the side it faces (§13.5, GG-T3224), 1..6; 0 = none. Each blow from that side knocks
+        /// one pip off instead of hurting the body; no level or difficulty scaling, so a soldier is always 3 knocks.</summary>
+        public int PlatePips;
         /// <summary>GG-T2069 (§13.5): the plate is unyielding: an ordinary blow from the plated side clangs for 0 and nothing
         /// dents it (Shredded's chip included); only an ability with <see cref="AbilityDef.ShattersPlate"/> takes it off.
-        /// Needs an ArmorPlate.</summary>
+        /// Needs PlatePips.</summary>
         public bool PlateUnyielding;
         /// <summary>Movement / decision style (§14.6).</summary>
         public Brain Brain = Brain.Hunter;

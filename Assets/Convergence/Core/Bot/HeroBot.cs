@@ -1610,7 +1610,7 @@ namespace Convergence.Core.Bot
         public static float ShatterValue(Unit t)
         {
             if (t == null || !t.HasPlate) return 0f;
-            return BattleRunner.Unyielding(t) ? 20f + t.PlateHp * 0.25f : 3f + t.PlateHp * 0.5f;
+            return BattleRunner.Unyielding(t) ? 20f + t.PlatePips * 1.25f : 3f + t.PlatePips * 2.5f; // GG-T3224: a pip weighs ~5 old plate HP
         }
 
         /// <summary>GG-T864: what a Shredded-style debuff (plate chip, extra Physical damage taken) is worth on this foe.
@@ -1622,7 +1622,7 @@ namespace Convergence.Core.Bot
             if (t == null || d == null || d.Kind != BuffKind.Debuff || (d.PlateChip <= 0 && d.PhysicalDamageTakenBonus <= 0f)) return 0f;
             float v = 0f;
             if (d.PlateChip > 0 && t.HasPlate)
-                v += Math.Min(d.PlateChip, t.PlateHp) * 0.75f + (t.PlateHp <= d.PlateChip ? 6f : 2f);
+                v += Math.Min(d.PlateChip, t.PlatePips) * 3.75f + (t.PlatePips <= d.PlateChip ? 6f : 2f); // GG-T3224: pips, x5
             int stacks = 0;
             foreach (var b in t.Buffs) if (b.Def.Id == d.Id) stacks++;
             bool fresh = stacks == 0 || (d.Stacking == BuffStacking.Stack && (d.MaxStacks <= 0 || stacks < d.MaxStacks));

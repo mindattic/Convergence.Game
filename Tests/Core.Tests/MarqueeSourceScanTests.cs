@@ -31,7 +31,7 @@ namespace Convergence.Tests
             // Battle
             ("BattleScreen.AbilitySheet.cs", "var sum = Ui.Text(TargetText.How(App.Content, a)", "the targeting how-to sentence (GG-T2812)"),
             ("BattleScreen.cs", "private static void PanelLine(", "a description page's refusal or hint sentence"),
-            ("BattleScreen.Hud.cs", "Armor plate {u.PlateHp}", "the armor plate explainer sentence"),
+            ("BattleScreen.Hud.cs", "Armor plate {u.PlatePips}", "the armor plate explainer sentence"),
             ("BattleScreen.Hud.cs", "The body of a ", "the corpse explainer sentence"),
             ("BattleScreen.Hud.cs", "kt.name = \"enemy-kit\"", "the enemy's kit list, a glossary sentence"),
             ("BattleScreen.Hud.cs", "GlossaryText.Create(GameApp.I?.Content?.TryTerm(name)", "a status row's \"name — what it does\" sentence"),

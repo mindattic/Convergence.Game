@@ -371,8 +371,6 @@ namespace Convergence.Core.Battle
         public const float MasterworkDurabilityMultiplier = 1.25f;
 
         // ── Armor plates (§13.5) and corpses (§14.7) ─────────────────────────────────
-        /// <summary>Plate HP grows this much per enemy level above 1.</summary>
-        public const float PlatePerLevel = 0.15f;
         /// <summary>Player actions a corpse lies on the board before it rots away.</summary>
         public const int CorpseDecayActions = 6;
         /// <summary>Gravestone/bone-pile HP as a share of the slain owner's MaxHP (§14.5, GG-T261): a marker to break,

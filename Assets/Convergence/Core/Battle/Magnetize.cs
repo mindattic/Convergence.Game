@@ -74,7 +74,7 @@ namespace Convergence.Core.Battle
                         if (!s.FreeToEnter(next)) break;
                         u.Pos = next;
                     }
-                if (u.PlateMax > 0) { var f = FaceToward(u, anchor); if (f != null) u.Facing = f.Value; }
+                if (u.PlatePipsMax > 0) { var f = FaceToward(u, anchor); if (f != null) u.Facing = f.Value; }
             }
             return undo;
         }

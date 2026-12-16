@@ -14,13 +14,13 @@ namespace Convergence.Tests
     public class FlayTests
     {
         /// <summary>Mini plus the shipped Flay and Shredded, a goblin with a thick plate and the body to survive the cut.</summary>
-        private static ContentDb WithFlay(int plate = 200, float vit = 60f, bool heavy = false)
+        private static ContentDb WithFlay(int plate = 6, float vit = 60f, bool heavy = false)
         {
             var db = Mini();
             db.Buffs["shredded"] = Real.Buffs["shredded"];
             db.Abilities["ripper_flay"] = Real.Ability("ripper_flay");
             var gob = db.Classes["goblin"];
-            gob.ArmorPlate = plate;
+            gob.PlatePips = plate;
             gob.BaseStats.Vitality = vit;
             gob.DropTable = null;
             gob.Heavy = heavy;
@@ -58,7 +58,7 @@ namespace Convergence.Tests
             var gob = Goblin(s);
             gob.Facing = new Coord(0, 1); // its plate faces the knight below it
             var k = Hero(s, "knight");
-            int hp = gob.Hp, plate = gob.PlateHp, chip = db.Buffs["shredded"].PlateChip;
+            int hp = gob.Hp, plate = gob.PlatePips, chip = db.Buffs["shredded"].PlateChip;
 
             var ev = Flay(s, k, gob);
 
@@ -67,7 +67,7 @@ namespace Convergence.Tests
             var hits = ev.OfType<PlateHitEvent>().Where(p => p.UnitId == gob.Id).ToList();
             Assert.That(hits.Count, Is.EqualTo(2), "the blow dents the plate, then Shredded bites it");
             Assert.That(hits.Last().Amount, Is.EqualTo(chip));
-            Assert.That(gob.PlateHp, Is.EqualTo(plate - hits.Sum(p => p.Amount)));
+            Assert.That(gob.PlatePips, Is.EqualTo(plate - hits.Sum(p => p.Amount)));
         }
 
         [Test]
@@ -78,13 +78,13 @@ namespace Convergence.Tests
             var gob = Goblin(s);
             gob.Facing = new Coord(0, 1); // plate faces down; the knight stands at its side
             var k = Hero(s, "knight");
-            int hp = gob.Hp, plate = gob.PlateHp, chip = db.Buffs["shredded"].PlateChip;
+            int hp = gob.Hp, plate = gob.PlatePips, chip = db.Buffs["shredded"].PlateChip;
 
             var ev = Flay(s, k, gob);
 
             Assert.That(gob.Hp, Is.LessThan(hp));
             Assert.That(gob.HasBuff("shredded"), Is.True);
-            Assert.That(gob.PlateHp, Is.EqualTo(plate - chip));
+            Assert.That(gob.PlatePips, Is.EqualTo(plate - chip));
             Assert.That(ev.Any(e => e is BuffAppliedEvent b && b.UnitId == gob.Id && b.BuffId == "shredded"), Is.True);
         }
 
@@ -97,7 +97,7 @@ namespace Convergence.Tests
                 var (s, _) = Battle(db, Stage(("goblin", 2, 3)), ("knight", 2, 5));
                 return Goblin(s);
             }
-            float plated = HeroBot.ShredValue(Foe(WithFlay(plate: 30, vit: 10f)), d);
+            float plated = HeroBot.ShredValue(Foe(WithFlay(plate: 5, vit: 10f)), d);
             float bare = HeroBot.ShredValue(Foe(WithFlay(plate: 0, vit: 10f)), d);
             float tough = HeroBot.ShredValue(Foe(WithFlay(plate: 0, vit: 60f)), d);
             float heavy = HeroBot.ShredValue(Foe(WithFlay(plate: 0, vit: 60f, heavy: true)), d);

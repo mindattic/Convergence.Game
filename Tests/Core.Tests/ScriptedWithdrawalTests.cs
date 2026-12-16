@@ -15,7 +15,7 @@ namespace Convergence.Tests
         {
             var db = Mini();
             var gob = db.Classes["goblin"];
-            gob.ArmorPlate = 40;
+            gob.PlatePips = 6;
             gob.PlateUnyielding = true;
             gob.BaseStats.Vitality = 60;
             gob.DropTable = null;

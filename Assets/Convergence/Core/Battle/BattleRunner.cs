@@ -1127,16 +1127,16 @@ namespace Convergence.Core.Battle
             return src != null && src.Alive && src.OnBoard ? src : NearestFoeOf(u);
         }
 
-        /// <summary>GG-T857 (§13.5): a <see cref="BuffDef.PlateChip"/> debuff takes a fixed bite out of the bearer's plate
+        /// <summary>GG-T857 (§13.5): a <see cref="BuffDef.PlateChip"/> debuff knocks a fixed number of pips off the bearer's plate
         /// whichever way it faces, unlike a blow, which only dents it from the front. Same events as a blow on the plate.
         /// GG-T2069: an unyielding plate shrugs the bite off (a 0 clang).</summary>
         private void ChipPlate(Unit u, int amount, int sourceId)
         {
             if (!u.HasPlate || amount <= 0) return;
-            int bite = Unyielding(u) ? 0 : Math.Min(amount, u.PlateHp);
-            u.PlateHp -= bite;
-            Emit(new PlateHitEvent { UnitId = u.Id, AttackerId = sourceId, Amount = bite, Left = u.PlateHp, Max = u.PlateMax });
-            if (u.PlateHp == 0)
+            int bite = Unyielding(u) ? 0 : Math.Min(amount, u.PlatePips);
+            u.PlatePips -= bite;
+            Emit(new PlateHitEvent { UnitId = u.Id, AttackerId = sourceId, Amount = bite, Left = u.PlatePips, Max = u.PlatePipsMax });
+            if (u.PlatePips == 0)
             {
                 Emit(new PlateBrokenEvent { UnitId = u.Id, AttackerId = sourceId });
                 Callout("armor-breaks-off", u.Id, ("name", Ref(u)));

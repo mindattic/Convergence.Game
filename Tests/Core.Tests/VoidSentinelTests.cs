@@ -22,7 +22,7 @@ namespace Convergence.Tests
             Assert.That(c.BaseStats.Speed, Is.EqualTo(8f));
             Assert.That(c.Brain, Is.EqualTo(Brain.Guardian));
             Assert.That(c.ChargeShape, Is.EqualTo(ChargeShape.Line));
-            Assert.That(c.ArmorPlate, Is.GreaterThan(0));
+            Assert.That(c.PlatePips, Is.GreaterThan(0));
             Assert.That(c.HasTag("Sentient"), Is.False, "a construct of smoke: it supports pincers but never makes one");
             var beam = db.Abilities[c.ChargeAbility];
             Assert.That(beam.ApplyBuff, Is.EqualTo("silenced"));

@@ -423,10 +423,10 @@ namespace Convergence.Tests
     
         // ── Armor plates (§13.5) and corpses (§14.7) ──
 
-        private static ContentDb Plated(int plate = 40)
+        private static ContentDb Plated(int plate = 5)
         {
             var db = Mini();
-            db.Classes["goblin"].ArmorPlate = plate;
+            db.Classes["goblin"].PlatePips = plate;
             db.Classes["goblin"].BaseStats.Vitality = 60;
             db.Classes["goblin"].DropTable = null;
             return db;
@@ -443,7 +443,7 @@ namespace Convergence.Tests
             Assert.That(ev.Any(e => e is PlateHitEvent ph && ph.AttackerId == Hero(s, "knight").Id), Is.True);
             Assert.That(ev.Any(e => e is DamagedEvent d && d.TargetId == gob.Id && d.SourceId == Hero(s, "cleric").Id), Is.True);
             Assert.That(ev.Any(e => e is DamagedEvent d && d.TargetId == gob.Id && d.SourceId == Hero(s, "knight").Id), Is.False);
-            Assert.That(gob.PlateHp < gob.PlateMax, Is.True);
+            Assert.That(gob.PlatePips < gob.PlatePipsMax, Is.True);
         }
 
         [Test]

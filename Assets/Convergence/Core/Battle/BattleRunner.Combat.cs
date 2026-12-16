@@ -505,8 +505,8 @@ namespace Convergence.Core.Battle
             return new Coord(0, Math.Sign(dy));
         }
 
-        /// <summary>A physical blow from the plated side dents the plate instead of the body; the plate breaks off at 0.
-        /// GG-T2069: an unyielding plate takes the blow and clangs for 0.</summary>
+        /// <summary>A physical blow from the plated side knocks one pip off the plate instead of hurting the body, whatever
+        /// its damage (GG-T3224); the plate breaks off at 0. GG-T2069: an unyielding plate takes the blow and clangs for 0.</summary>
         private bool PlateAbsorbs(Unit target, Unit attacker, int amount)
         {
             if (!target.HasPlate || attacker == null || attacker.Team == target.Team || amount <= 0) return false;
@@ -515,12 +515,12 @@ namespace Convergence.Core.Battle
             if (Unyielding(target))
             {
                 S.Results.PlateClangs++; // GG-T2070: toward a scripted withdrawal
-                Emit(new PlateHitEvent { UnitId = target.Id, AttackerId = attacker.Id, Amount = 0, Left = target.PlateHp, Max = target.PlateMax });
+                Emit(new PlateHitEvent { UnitId = target.Id, AttackerId = attacker.Id, Amount = 0, Left = target.PlatePips, Max = target.PlatePipsMax });
                 return true;
             }
-            target.PlateHp = Math.Max(0, target.PlateHp - amount);
-            Emit(new PlateHitEvent { UnitId = target.Id, AttackerId = attacker.Id, Amount = amount, Left = target.PlateHp, Max = target.PlateMax });
-            if (target.PlateHp == 0)
+            target.PlatePips--;
+            Emit(new PlateHitEvent { UnitId = target.Id, AttackerId = attacker.Id, Amount = 1, Left = target.PlatePips, Max = target.PlatePipsMax });
+            if (target.PlatePips == 0)
             {
                 Emit(new PlateBrokenEvent { UnitId = target.Id, AttackerId = attacker.Id });
                 Callout("armor-breaks-off", target.Id, ("name", Ref(target)));
@@ -535,8 +535,8 @@ namespace Convergence.Core.Battle
         private void ShatterPlate(Unit target, Unit attacker, string abilityId)
         {
             if (!target.HasPlate) return;
-            int left = target.PlateHp;
-            target.PlateHp = 0;
+            int left = target.PlatePips;
+            target.PlatePips = 0;
             Emit(new PlateShatteredEvent { UnitId = target.Id, AttackerId = attacker.Id, AbilityId = abilityId, Left = left });
             Emit(new PlateBrokenEvent { UnitId = target.Id, AttackerId = attacker.Id });
             Callout("armor-shatters", target.Id, ("name", Ref(target)));
@@ -545,7 +545,7 @@ namespace Convergence.Core.Battle
         /// <summary>An armored unit turns its plate toward the hero it wants.</summary>
         private void FaceTarget(Unit u, bool emit = true)
         {
-            if (u.PlateMax <= 0 || !u.Alive) return;
+            if (u.PlatePipsMax <= 0 || !u.Alive) return;
             var t = EnemyPlanner.PickTarget(S, u);
             if (t == null) return;
             var f = SideOf(u, t);

@@ -26,7 +26,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT = os.path.join(ROOT, "Assets", "Convergence", "Resources", "Content")
 STATS = ("Strength", "Vitality", "Agility", "Speed", "Intelligence", "Wisdom")
-PLATE_PER_LEVEL = 0.05  # BattleConfig.PlatePerLevel (kept in step by hand; a guide, not the rules)
+PLATE_PIP_HP = 6        # a plate pip weighs about 6 HP of body (GG-T3224: pips are fixed, no level scaling; a guide, not the rules)
 STAGES_PER_REGION = 10  # ThemeDef.RegionStages
 RISE_FLOOR = 0.90       # a stage may dip to 90% of the one before
 LAST_WAVE_SLACK = 0.90  # the last wave is the strongest, or within 10% of it
@@ -55,7 +55,7 @@ def power(cls, level):
         return 0.0
     s = stats_at(cls, level)
     hp = 12 + s["Vitality"] * 5 + level
-    plate = (cls.get("ArmorPlate") or 0) * (1 + PLATE_PER_LEVEL * (level - 1))
+    plate = (cls.get("PlatePips") or 0) * PLATE_PIP_HP
     fp = cls.get("Footprint") or {}
     area = max(1, int(fp.get("W", 1) or 1) * int(fp.get("H", 1) or 1))
     return (hp + plate) * max(s["Strength"], s["Intelligence"]) / 100.0 * area

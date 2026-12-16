@@ -1724,7 +1724,7 @@
     "SnakeSegments": 0,
     "Brain": "Commander",
     "Remains": "corpse",
-    "ArmorPlate": 24
+    "PlatePips": 4
   },
   {
     "Id": "collector",
@@ -1842,7 +1842,7 @@
     "SnakeSegments": 0,
     "Brain": "Sentinel",
     "Remains": "corpse",
-    "ArmorPlate": 24,
+    "PlatePips": 4,
     "PlateUnyielding": true
   },
   {
@@ -1927,7 +1927,7 @@
     "SnakeSegments": 0,
     "Brain": "Commander",
     "Remains": "corpse",
-    "ArmorPlate": 24
+    "PlatePips": 4
   },
   {
     "Id": "ceramicknight00",
@@ -2049,7 +2049,7 @@
       "sleep"
     ],
     "Brain": "Guardian",
-    "ArmorPlate": 30
+    "PlatePips": 5
   },
   {
     "Id": "ceramicknight01",
@@ -2172,7 +2172,7 @@
       "sleep"
     ],
     "Brain": "Guardian",
-    "ArmorPlate": 30
+    "PlatePips": 5
   },
   {
     "Id": "ceramicknight02",
@@ -2295,7 +2295,7 @@
       "sleep"
     ],
     "Brain": "Guardian",
-    "ArmorPlate": 30
+    "PlatePips": 5
   },
   {
     "Id": "ceramicknight03",
@@ -2418,7 +2418,7 @@
       "sleep"
     ],
     "Brain": "Guardian",
-    "ArmorPlate": 30
+    "PlatePips": 5
   },
   {
     "Id": "ceramicknight04",
@@ -2541,7 +2541,7 @@
       "sleep"
     ],
     "Brain": "Guardian",
-    "ArmorPlate": 30
+    "PlatePips": 5
   },
   {
     "Id": "ceramicknight05",
@@ -2664,7 +2664,7 @@
       "sleep"
     ],
     "Brain": "Guardian",
-    "ArmorPlate": 30
+    "PlatePips": 5
   },
   {
     "Id": "ceramicknight06",
@@ -2787,7 +2787,7 @@
       "sleep"
     ],
     "Brain": "Guardian",
-    "ArmorPlate": 30
+    "PlatePips": 5
   },
   {
     "Id": "chromaninja",
@@ -10041,7 +10041,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Kiter",
-    "ArmorPlate": 30
+    "PlatePips": 5
   },
   {
     "Id": "mechaarmor01",
@@ -10161,7 +10161,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Kiter",
-    "ArmorPlate": 30
+    "PlatePips": 5
   },
   {
     "Id": "mechaarmor02",
@@ -10281,7 +10281,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Kiter",
-    "ArmorPlate": 30
+    "PlatePips": 5
   },
   {
     "Id": "ward_engine",
@@ -15759,7 +15759,7 @@
     "SnakeSegments": 0,
     "Brain": "Duelist",
     "Remains": "corpse",
-    "ArmorPlate": 18
+    "PlatePips": 3
   },
   {
     "Id": "soldier01",
@@ -15876,7 +15876,7 @@
     "SnakeSegments": 0,
     "Brain": "Duelist",
     "Remains": "corpse",
-    "ArmorPlate": 18
+    "PlatePips": 3
   },
   {
     "Id": "soldier02",
@@ -15992,7 +15992,7 @@
     "SnakeSegments": 0,
     "Brain": "Duelist",
     "Remains": "corpse",
-    "ArmorPlate": 18
+    "PlatePips": 3
   },
   {
     "Id": "soldier03",
@@ -16108,7 +16108,7 @@
     "SnakeSegments": 0,
     "Brain": "Duelist",
     "Remains": "corpse",
-    "ArmorPlate": 18
+    "PlatePips": 3
   },
   {
     "Id": "speedster",
@@ -18107,7 +18107,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Guardian",
-    "ArmorPlate": 30
+    "PlatePips": 5
   },
   {
     "Id": "templar01",
@@ -18224,7 +18224,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Guardian",
-    "ArmorPlate": 30
+    "PlatePips": 5
   },
   {
     "Id": "templar02",
@@ -18342,7 +18342,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Guardian",
-    "ArmorPlate": 30
+    "PlatePips": 5
   },
   {
     "Id": "templar03",
@@ -18459,7 +18459,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Guardian",
-    "ArmorPlate": 30
+    "PlatePips": 5
   },
   {
     "Id": "templar04",
@@ -18577,7 +18577,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Guardian",
-    "ArmorPlate": 30
+    "PlatePips": 5
   },
   {
     "Id": "templar05",
@@ -18694,7 +18694,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Guardian",
-    "ArmorPlate": 30
+    "PlatePips": 5
   },
   {
     "Id": "thief",
@@ -19962,7 +19962,7 @@
       "sleep"
     ],
     "Brain": "Relentless",
-    "ArmorPlate": 30
+    "PlatePips": 5
   },
   {
     "Id": "undead00",
@@ -24168,7 +24168,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Guardian",
-    "ArmorPlate": 20
+    "PlatePips": 3
   },
   {
     "Id": "lich",
@@ -25020,7 +25020,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Guardian",
-    "ArmorPlate": 30
+    "PlatePips": 5
   },
   {
     "Id": "heavytrooper03",
@@ -25269,7 +25269,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Commander",
-    "ArmorPlate": 24
+    "PlatePips": 4
   },
   {
     "Id": "wraithknight01",
@@ -25391,7 +25391,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Sentinel",
-    "ArmorPlate": 30,
+    "PlatePips": 5,
     "Remains": "gravestone"
   },
   {
@@ -26234,7 +26234,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Guardian",
-    "ArmorPlate": 24,
+    "PlatePips": 4,
     "Remains": "corpse"
   },
   {
@@ -26967,7 +26967,7 @@
     "Trap": null,
     "SnakeSegments": 0,
     "Brain": "Relentless",
-    "ArmorPlate": 20
+    "PlatePips": 3
   },
   {
     "Id": "holdwright",
@@ -27083,7 +27083,7 @@
     "SnakeSegments": 0,
     "Brain": "Guardian",
     "Remains": "corpse",
-    "ArmorPlate": 18
+    "PlatePips": 3
   },
   {
     "Id": "holdram",
@@ -27199,7 +27199,7 @@
     "SnakeSegments": 0,
     "Brain": "Berserker",
     "Remains": "corpse",
-    "ArmorPlate": 18
+    "PlatePips": 3
   },
   {
     "Id": "holdmarksman",
@@ -27315,7 +27315,7 @@
     "SnakeSegments": 0,
     "Brain": "Kiter",
     "Remains": "corpse",
-    "ArmorPlate": 18,
+    "PlatePips": 3,
     "AttackRange": 3,
     "OnDeathRule": [
       {
@@ -27440,7 +27440,7 @@
     "SnakeSegments": 0,
     "Brain": "Kiter",
     "Remains": "corpse",
-    "ArmorPlate": 18,
+    "PlatePips": 3,
     "AttackRange": 3
   },
   {
@@ -27557,7 +27557,7 @@
     "SnakeSegments": 0,
     "Brain": "Relentless",
     "Remains": "corpse",
-    "ArmorPlate": 18,
+    "PlatePips": 3,
     "RuleImmune": [
       "shard-strike"
     ],
@@ -27684,7 +27684,7 @@
     "SnakeSegments": 0,
     "Brain": "Skirmisher",
     "Remains": "corpse",
-    "ArmorPlate": 18,
+    "PlatePips": 3,
     "OnDeathRule": [
       {
         "Kind": "Schedule",
@@ -27808,7 +27808,7 @@
     "SnakeSegments": 0,
     "Brain": "Guardian",
     "Remains": "corpse",
-    "ArmorPlate": 18
+    "PlatePips": 3
   },
   {
     "Id": "anchorhulk",
@@ -27924,7 +27924,7 @@
     "SnakeSegments": 0,
     "Brain": "Sluggish",
     "Remains": "corpse",
-    "ArmorPlate": 18,
+    "PlatePips": 3,
     "RuleImmune": [
       "anchor-pull"
     ]
@@ -28043,7 +28043,7 @@
     "SnakeSegments": 0,
     "Brain": "Kiter",
     "Remains": "corpse",
-    "ArmorPlate": 18,
+    "PlatePips": 3,
     "AttackRange": 3
   },
   {
@@ -28161,7 +28161,7 @@
     "Brain": "Skirmisher",
     "OnHitBuff": "wet",
     "Remains": "corpse",
-    "ArmorPlate": 18,
+    "PlatePips": 3,
     "RuleImmune": [
       "rising-tide"
     ]
@@ -28280,7 +28280,7 @@
     "SnakeSegments": 0,
     "Brain": "Kiter",
     "Remains": "corpse",
-    "ArmorPlate": 18,
+    "PlatePips": 3,
     "AttackRange": 3
   },
   {
@@ -28397,7 +28397,7 @@
     "SnakeSegments": 0,
     "Brain": "Sluggish",
     "Remains": "corpse",
-    "ArmorPlate": 18,
+    "PlatePips": 3,
     "OnDeathRule": [
       {
         "Kind": "MarkTiles",
@@ -28536,7 +28536,7 @@
     "SnakeSegments": 0,
     "Brain": "Burrower",
     "Remains": "corpse",
-    "ArmorPlate": 18,
+    "PlatePips": 3,
     "TrailRule": [
       {
         "Kind": "MarkTiles",
@@ -28663,7 +28663,7 @@
     "SnakeSegments": 0,
     "Brain": "Ambusher",
     "Remains": "corpse",
-    "ArmorPlate": 18,
+    "PlatePips": 3,
     "RuleImmune": [
       "crackingfloor"
     ],
@@ -28790,7 +28790,7 @@
     "SnakeSegments": 0,
     "Brain": "Berserker",
     "Remains": "corpse",
-    "ArmorPlate": 18
+    "PlatePips": 3
   },
   {
     "Id": "lampsnuffer",
@@ -28906,7 +28906,7 @@
     "SnakeSegments": 0,
     "Brain": "Kiter",
     "Remains": "corpse",
-    "ArmorPlate": 18,
+    "PlatePips": 3,
     "AttackRange": 3
   },
   {
@@ -29022,7 +29022,7 @@
     "SnakeSegments": 0,
     "Brain": "Stalker",
     "Remains": "corpse",
-    "ArmorPlate": 18,
+    "PlatePips": 3,
     "OnDeathRule": [
       {
         "Kind": "MarkTiles",
@@ -29148,7 +29148,7 @@
     "SnakeSegments": 0,
     "Brain": "Medic",
     "Remains": "corpse",
-    "ArmorPlate": 18
+    "PlatePips": 3
   },
   {
     "Id": "duskmimic",
@@ -29264,7 +29264,7 @@
     "SnakeSegments": 0,
     "Brain": "Ambusher",
     "Remains": "corpse",
-    "ArmorPlate": 18
+    "PlatePips": 3
   },
   {
     "Id": "mockingecho",
@@ -30444,7 +30444,7 @@
       "sleep"
     ],
     "Brain": "Guardian",
-    "ArmorPlate": 30
+    "PlatePips": 5
   },
   {
     "Id": "rabbit00",

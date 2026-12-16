@@ -246,7 +246,7 @@
     "BreaksOnMove": false,
     "IncomingDamageMultiplier": 1.0,
     "PhysicalDamageTakenBonus": 0.1,
-    "PlateChip": 4,
+    "PlateChip": 1,
     "TimelineSpeedMultiplier": 1.0,
     "AccuracyMultiplier": 1.0,
     "BlocksSpells": false,

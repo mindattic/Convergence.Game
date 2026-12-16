@@ -44,7 +44,7 @@ namespace Convergence.Core.Battle
                         ShovePickupsUnder(t, from);
                         TriggerTrap(t);
                     }
-                if (!t.Alive || !t.OnBoard || t.PlateMax <= 0) continue;
+                if (!t.Alive || !t.OnBoard || t.PlatePipsMax <= 0) continue;
                 var f = Magnetize.FaceToward(t, anchor);
                 if (f == null || f.Value == t.Facing) continue;
                 t.Facing = f.Value;

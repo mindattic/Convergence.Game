@@ -417,13 +417,13 @@ namespace Convergence.Core.Battle
             };
             u.Breed = Breeds.Roll(C, def, S.Seed, u.Id); // GG-T1774: looks only, off the battle's Rng stream
             u.LevelStats = Formulas.StatsAtLevel(def, u.Level);
-            // The difficulty dial (GG-T309) scales HP and plates; 1.0 at level 10 and on test stages.
+            // The difficulty dial (GG-T309) scales HP (plates are fixed pips, GG-T3224); 1.0 at level 10 and on test stages.
             float hpScale = BattleConfig.EnemyHpScale * BattleEngine.PartyScale(S) * (S.Stage != null && S.Stage.IsTest ? 1f : DifficultyTable.At(S.Difficulty).EnemyHp);
             u.MaxHp = Math.Max(1, (int)Math.Round(Formulas.MaxHp(u.Effective, u.Level) * hpScale));
             u.Hp = u.MaxHp;
-            if (def.ArmorPlate > 0) u.PlateHp = u.PlateMax = Math.Max(1, (int)Math.Round(def.ArmorPlate * (1f + BattleConfig.PlatePerLevel * (u.Level - 1)) * hpScale));
+            if (def.PlatePips > 0) u.PlatePips = u.PlatePipsMax = def.PlatePips; // GG-T3224: no level or difficulty scaling
             if (!AddUnit(u)) return null;
-            if (u.PlateMax > 0) FaceTarget(u, false);
+            if (u.PlatePipsMax > 0) FaceTarget(u, false);
             var entry = new TimelineEntry { Id = S.NextEntryId++, Kind = TimelineKind.Turn, OwnerId = u.Id };
             S.Timeline.Add(entry);
             // GG-T318: a foe arriving mid-battle (reinforcement, egg, risen remains) enters at its Speed's entry, spaced.

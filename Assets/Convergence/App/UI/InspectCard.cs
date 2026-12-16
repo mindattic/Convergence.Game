@@ -418,7 +418,7 @@ namespace Convergence.App
                     var mind = Line(body, $"{EnemyPlanner.DescribeBrain(GameApp.I.Content, u.Def.Brain)} · {EnemyPlanner.Describe(GameApp.I.Content, EnemyPlanner.TargetingOf(u)).ToLowerInvariant()}", "t-caption", Palette.TextDim);
                     mind.style.marginTop = Space.S8;
                 }
-                if (u.HasPlate) Line(body, $"Armor plate {u.PlateHp}/{u.PlateMax} — strike from the sides, or break it head-on", "t-caption", Palette.Info);
+                if (u.HasPlate) Line(body, $"Armor plate {u.PlatePips}/{u.PlatePipsMax} — strike from the sides, or break it head-on", "t-caption", Palette.Info);
             }
             // GG-T892 (§1.1.3, §14.2): the Heavy keyword and its counters; while it floats, that it can be moved after all.
             bool weighty = u.Def != null && (u.Def.Heavy || u.IsRaging) || u.HasHeavyBuff;

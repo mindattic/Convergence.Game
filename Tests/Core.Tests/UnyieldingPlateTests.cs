@@ -15,11 +15,11 @@ namespace Convergence.Tests
     {
         /// <summary>Mini with a goblin wearing an unyielding plate, a Sunder-style shatter skill, the shipped Shredded and
         /// a plain physical skill to compare.</summary>
-        private static ContentDb Unyielding(bool unyielding = true, int plate = 40)
+        private static ContentDb Unyielding(bool unyielding = true, int plate = 5)
         {
             var db = Mini();
             var gob = db.Classes["goblin"];
-            gob.ArmorPlate = plate;
+            gob.PlatePips = plate;
             gob.PlateUnyielding = unyielding;
             gob.BaseStats.Vitality = 60;
             gob.DropTable = null;
@@ -44,14 +44,14 @@ namespace Convergence.Tests
             var (s, _) = Battle(Unyielding(), Stage(("goblin", 2, 3), ("tank", 0, 0)), ("knight", 2, 4), ("cleric", 2, 0));
             var gob = Goblin(s);
             Assert.That(gob.Facing, Is.EqualTo(new Coord(0, 1)));
-            int hp = gob.Hp, plate = gob.PlateHp;
+            int hp = gob.Hp, plate = gob.PlatePips;
             var knight = Hero(s, "knight");
 
             var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = Hero(s, "cleric").Id, Path = P((2, 1), (2, 2)) });
 
             var clang = ev.OfType<PlateHitEvent>().Single(p => p.AttackerId == knight.Id);
             Assert.That(clang.Amount, Is.EqualTo(0));
-            Assert.That(gob.PlateHp, Is.EqualTo(plate), "never dented");
+            Assert.That(gob.PlatePips, Is.EqualTo(plate), "never dented");
             Assert.That(ev.Any(e => e is DamagedEvent d && d.TargetId == gob.Id && d.SourceId == knight.Id), Is.False, "the front takes nothing");
             Assert.That(gob.Hp, Is.LessThan(hp), "the cleric behind it still lands");
             Assert.That(ev.Any(e => e is PlateBrokenEvent), Is.False);
@@ -63,12 +63,12 @@ namespace Convergence.Tests
             var (s, _) = Battle(Unyielding(), Stage(("goblin", 2, 3), ("tank", 0, 0)), ("knight", 2, 4), ("mage", 5, 7));
             var gob = Goblin(s);
             gob.Facing = new Coord(0, 1);
-            int hp = gob.Hp, plate = gob.PlateHp;
+            int hp = gob.Hp, plate = gob.PlatePips;
 
             var ev = Use(s, Hero(s, "knight"), "rend", gob);
 
             Assert.That(gob.Hp, Is.EqualTo(hp));
-            Assert.That(gob.PlateHp, Is.EqualTo(plate));
+            Assert.That(gob.PlatePips, Is.EqualTo(plate));
             Assert.That(ev.OfType<PlateHitEvent>().All(p => p.Amount == 0), Is.True);
         }
 
@@ -78,7 +78,7 @@ namespace Convergence.Tests
             var (s, _) = Battle(Unyielding(), Stage(("goblin", 2, 3), ("tank", 0, 0)), ("knight", 2, 4), ("mage", 5, 7));
             var gob = Goblin(s);
             gob.Facing = new Coord(0, 1);
-            int hp = gob.Hp, plate = gob.PlateHp;
+            int hp = gob.Hp, plate = gob.PlatePips;
             var knight = Hero(s, "knight");
 
             var ev = Use(s, knight, "sunder", gob);

@@ -4,7 +4,7 @@ prints, per wave (1-based, as the player counts them):
 
   reach / clear    fights that started the wave, fights that cleared it, defeats inside it
   entering HP      party HP % and heroes standing when the wave's first action begins
-  foes             roster, level, total max HP, content weight (base Str+Vit+Sta, ArmorPlate, support, abilities)
+  foes             roster, level, total max HP, content weight (base Str+Vit+Sta, PlatePips, support, abilities)
   cost             actions, hero damage taken, hero healing received, foe damage taken (avg per fight that reached it)
   damage source    hero damage split by how it landed: basic hit, enemy pincer, ability (area when it hit 2+ heroes),
                    reactive (counterstrike), status tick, and whether the dealer was buffed (rally etc.) at the time
@@ -38,12 +38,12 @@ def load_classes(override):
 
 
 def weight(cls):
-    """Static content weight of one foe class: base Str+Vit+Sta, plate, support label, abilities."""
+    """Static content weight of one foe class: base Str+Vit+Sta, plate pips, support label, abilities."""
     if not cls:
         return 0, 0, "", []
     b = cls.get("BaseStats", {})
     sup = cls.get("Support") or {}
-    return (b.get("Strength", 0) + b.get("Vitality", 0) + b.get("Stamina", 0), cls.get("ArmorPlate", 0) or 0,
+    return (b.get("Strength", 0) + b.get("Vitality", 0) + b.get("Stamina", 0), cls.get("PlatePips", 0) or 0,
             sup.get("Label", ""), cls.get("Abilities", []))
 
 
