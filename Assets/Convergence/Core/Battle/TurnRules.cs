@@ -198,10 +198,14 @@ namespace Convergence.Core.Battle
         public static bool HeroCooldowns(BattleState s) => !UsesAbilityCurrency(s);
 
         /// <summary>GG-T3340: does an earned charge of this <paramref name="reason"/> feed the pool? Today every one does.
-        /// Momentum: only pincer, kill, weak hit and Guard; regen, strike, crit, clutch, interrupt, amplifier, support,
-        /// shard, passive and rule earnings are 0. Whole grants (Ether, pickups, battle start) are not earned and stay.</summary>
+        /// Momentum: only pincer, kill, weak hit, Guard and a foe cast's stagger (GG-T3435: each delay pays, casts never
+        /// cancel); regen, strike, crit, clutch, amplifier, support, shard, passive and rule earnings are 0. Whole grants
+        /// (Ether, pickups, battle start) are not earned and stay.</summary>
         public static bool Earns(BattleState s, string reason) =>
-            !UsesAbilityCurrency(s) || reason == "pincer" || reason == "kill" || reason == WeakHitReason || reason == "guard";
+            !UsesAbilityCurrency(s) || reason == "pincer" || reason == "kill" || reason == WeakHitReason || reason == "guard" || reason == StaggerReason;
+
+        /// <summary>GG-T3435: the AbilityCurrencyGainedEvent reason of <see cref="BattleConfig.StaggerCharge"/>.</summary>
+        public const string StaggerReason = "stagger";
 
         /// <summary>The AbilityCurrencyGainedEvent reason of <see cref="BattleConfig.WeakHitCharge"/>.</summary>
         public const string WeakHitReason = "weak hit";

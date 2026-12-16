@@ -2432,3 +2432,18 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
 **Why:** a whole segment is the unit the player reads on the bar; paying from a part-filled cell made "can I cast it?" a sum instead of a count.
 
 *(Tests: `A_cast_pays_whole_segments_and_drains_the_partial_one` (6.7 -> 0, 8.7 -> 2), `A_partial_segment_never_pays` (7 with 6.9); written, not run.)*
+
+## 2026-12-16 — Casts never cancel; hits only delay them (owner, GG-T3435)
+
+**Owner:** once a cast begins it cannot be interrupted, but the time it takes can be, for heroes and foes alike. Counterplay is pushing the cast back past your turn, or killing the caster.
+
+**Before (§13.4, GG-T571, GG-T879):** each hit on a charging caster delayed it (attacker Strength vs caster Wisdom, a Wisdom shrug, a hero's Luck Clutch to cast through); once the delays added up to the cast's own length it was cancelled ("Interrupted!"), a foe's cancel paid a one-off 25 (`InterruptCharge`), and a cancel in the last half second was a Last-Tick Interrupt Clutch. An EMP jam counted toward the same cancel.
+
+**Now (both arms):**
+- A hit or an EMP jam only delays the cast. The Clutch cast-through, the Wisdom shrug and the Strength-vs-Wisdom delay stay; `TimelineEntry.AccumulatedDelayTicks` and the "interrupted" cancel are gone. Other cancels (the caster falls, is rooted on a Line charge, is tamed) stay.
+- Each delay on a foe's cast pays `BattleConfig.StaggerCharge` (10, a tenth of a segment, feel-tuned in the lab) with reason `stagger`. Under SharedBar it is now an earning source alongside pincer, kill, weak hit and Guard, since the owner asked that each delay pay the bar.
+- **Last-Tick clutch kept as a last-moment delay** (`ClutchKind.LastTickDelay`, id `last_tick`): a hero's stagger that lands within 0.5 s of the foe's cast going off. *Why keep it:* pushing a cast back just before it lands is the skilful version of the new counterplay, and it cannot be farmed, since the delay itself moves the cast out of the window.
+- Text: the glossary term Interrupt is retired; every "[Interrupt] it" in ability descriptions, class cards and glossary definitions now reads "[Stagger] it", and Stagger's definition gives the rule (never broken; push it past your turn or fell the caster; each stagger on a foe earns {AbilityCurrency}). The tutorial lesson ("Push their casts back"), the drains-tempo kit trait and the clutch term follow. `ui:announce/interrupted` and `ui:mint/interrupt` are retired; `ui:mint/stagger` is new.
+- The bot's flat bonus for hitting a tempo-draining charger is halved (6 to 3, 5 to 2.5): the hit only pushes the drain back now.
+
+*(Tests: `A_charge_jammed_again_and_again_still_lands_later_and_each_jam_pays`, `A_slip_past_the_casts_own_length_never_cancels_it`, `Staggering_a_charge_delays_it_and_pays_the_bar`; written, not run.)*

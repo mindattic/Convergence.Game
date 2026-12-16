@@ -22,7 +22,7 @@ namespace Convergence.Core.Battle
 
         /// <summary>
         /// What the hero bot thinks pulsing <paramref name="anchor"/> is worth: a tech foe holding a cast is the prize (more
-        /// the closer it is to landing, more again when the slip cancels it), an unsilenced one that charges spells is worth
+        /// the closer it is to landing), an unsilenced one that charges spells is worth
         /// silencing; each seen mine it sets off with no hero beside it, or trap it fries, counts; and a tile near a living
         /// sapper (a foe that lays traps) is a suspected mine, worth a little. Nothing at all reads 0, so it is never superfluous.
         /// </summary>
@@ -38,8 +38,7 @@ namespace Convergence.Core.Battle
                 if (cast != null && stagger > 0)
                 {
                     float near = cast.TotalCastTicks > 0 ? 1f - Math.Min(1f, (float)cast.RemainingTicks / cast.TotalCastTicks) : 1f;
-                    v += 8f + 6f * near;
-                    if (cast.AccumulatedDelayTicks + stagger >= cast.TotalCastTicks) v += 4f; // the slip cancels it outright
+                    v += 8f + 6f * near; // GG-T3435: the slip only pushes it back; a cast never cancels
                 }
                 else if (!t.IsSilenced) v += t.Def?.ChargeAbility != null ? 3f : 0.5f;
             }
@@ -84,8 +83,8 @@ namespace Convergence.Core.Battle
     {
         /// <summary>
         /// GG-T879: the EMP Pulse jams <paramref name="t"/>'s held cast: it slips <paramref name="seconds"/> (no Wisdom shrug,
-        /// no Clutch for a hero), and the slip counts toward the interrupt as a blow's stagger does, so a cast pushed past
-        /// its own length is cancelled ("Interrupted!", the interrupt charge, a LastTickInterrupt Clutch when it was about to land).
+        /// no Clutch for a hero) and pays as a blow's stagger does (<see cref="StaggerPays"/>); like any delay it never
+        /// cancels the cast (GG-T3435).
         /// </summary>
         private void JamCast(Unit caster, Unit t, float seconds)
         {
@@ -93,18 +92,10 @@ namespace Convergence.Core.Battle
             if (cast == null || !(seconds > 0f)) return;
             int delay = Formulas.SecondsToTicks(seconds);
             int leftBefore = cast.RemainingTicks;
-            cast.AccumulatedDelayTicks += delay;
             cast.RemainingTicks += delay;
             Emit(new CastStaggeredEvent { EntryId = cast.Id, CasterId = t.Id, DelayTicks = delay });
-            if (cast.AccumulatedDelayTicks < cast.TotalCastTicks) { Callout("jammed", t.Id); return; }
-            S.Timeline.Remove(cast);
-            Emit(new CastCancelledEvent { EntryId = cast.Id, CasterId = t.Id, AbilityId = cast.AbilityId, Reason = "interrupted" });
-            Callout("interrupted", t.Id);
-            if (cast.CasterTeam != Team.Enemy) return;
-            EarnAbilityCurrency(BattleConfig.InterruptCharge, t.Id, "interrupt");
-            float window = BattleConfig.ClutchLastTickSeconds;
-            if (window > 0f && caster.IsHero && leftBefore <= Formulas.SecondsToTicks(window))
-                Clutch(caster, ClutchKind.LastTickInterrupt, cast.Id);
+            Callout("jammed", t.Id);
+            StaggerPays(cast, t, caster, leftBefore);
         }
     }
 }

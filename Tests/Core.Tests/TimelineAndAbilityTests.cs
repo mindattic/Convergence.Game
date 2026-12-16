@@ -386,7 +386,7 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void Enemy_charge_is_telegraphed_and_can_be_interrupted()
+        public void Enemy_charge_is_telegraphed_and_can_be_staggered()
         {
             var db = Mini();
             var (s, _) = Battle(db, Stage(("witch", 2, 0)), ("knight", 5, 7), ("cleric", 0, 7));
@@ -396,7 +396,7 @@ namespace Convergence.Tests
             Assert.That(ev.Any(e => e is CastQueuedEvent q && q.IsCharge), Is.True);
             var cast = s.CastEntryOf(witch.Id);
             Assert.That(cast, Is.Not.Null);
-            // Pincer the witch repeatedly; hits stagger and eventually cancel the charge (minting an orb).
+            // Pincer the witch; hits stagger the charge back (GG-T3435: never cancel it).
             s.Units.Single(u => u.Def.Id == "knight").Pos = new Coord(1, 0);
             var cleric = Hero(s, "cleric");
             cleric.Pos = new Coord(3, 1);

@@ -11,7 +11,7 @@ using static Convergence.Tests.TestKit;
 namespace Convergence.Tests
 {
     /// <summary>The Technician's EMP Pulse (GG-T879, BIBLE §7): a Square(1) spell that touches only Tech-tagged foes,
-    /// silencing each and staggering its held cast (cancelled past its own length), and whose "emp" tile reactions show and
+    /// silencing each and staggering its held cast (never cancelled, GG-T3435), and whose "emp" tile reactions show and
     /// set off the mines it covers and fry a gremlin's shock mine. The hero bot pulses charging tech foes and seen mines.</summary>
     public class EmpPulseTests
     {
@@ -63,12 +63,12 @@ namespace Convergence.Tests
         private static Unit Foe(BattleState s, string cls) => s.Units.First(u => u.Def.Id == cls && u.Alive);
 
         /// <summary>A charge the foe holds, far from landing.</summary>
-        private static TimelineEntry Charge(BattleState s, Unit foe, int total = 100, int accumulated = 0)
+        private static TimelineEntry Charge(BattleState s, Unit foe, int total = 100)
         {
             var e = new TimelineEntry
             {
                 Id = 900 + foe.Id, Kind = TimelineKind.Cast, OwnerId = foe.Id, CasterTeam = Team.Enemy, AbilityId = "charge_bolt",
-                IsCharge = true, TotalCastTicks = total, RemainingTicks = total, AccumulatedDelayTicks = accumulated, TargetUnitId = Hero(s, "knight").Id,
+                IsCharge = true, TotalCastTicks = total, RemainingTicks = total, TargetUnitId = Hero(s, "knight").Id,
             };
             s.Timeline.Add(e);
             return e;
@@ -145,20 +145,45 @@ namespace Convergence.Tests
             Assert.That(st.DelayTicks, Is.EqualTo(slip));
             Assert.That(st.Resisted, Is.False, "no Wisdom shrug");
             Assert.That(s.Timeline.Contains(cast), Is.True, "slipped, not cancelled");
-            Assert.That(cast.AccumulatedDelayTicks, Is.EqualTo(slip));
+            Assert.That(cast.RemainingTicks, Is.EqualTo(before + slip));
             Assert.That(ev.OfType<CastStaggeredEvent>().Any(x => x.CasterId == Foe(s, "witch").Id), Is.False, "the witch is no machine");
         }
 
         [Test]
-        public void A_slip_past_the_casts_own_length_cancels_it()
+        public void A_slip_past_the_casts_own_length_never_cancels_it()
+        {
+            // GG-T3435: casts never cancel; the jam only delays the charge, and the delay pays into the bar.
+            var s = Setup(Stage(("gremlin", 2, 3)), (2, 6), (4, 7));
+            var gremlin = Foe(s, "gremlin");
+            s.Timeline.RemoveAll(e => e.Kind == TimelineKind.Cast);
+            var cast = Charge(s, gremlin, total: 1);
+            cast.RemainingTicks = 100; // far from landing, but the slip is longer than the whole cast
+            var ev = Pulse(s, new Coord(2, 3));
+            Assert.That(ev.OfType<CastCancelledEvent>().Any(c => c.CasterId == gremlin.Id), Is.False);
+            Assert.That(s.Timeline.Contains(cast), Is.True);
+            Assert.That(ev.OfType<AbilityCurrencyGainedEvent>().Any(g => g.Reason == TurnRules.StaggerReason), Is.True);
+        }
+
+        [Test]
+        public void A_charge_jammed_again_and_again_still_lands_later_and_each_jam_pays()
         {
             var s = Setup(Stage(("gremlin", 2, 3)), (2, 6), (4, 7));
             var gremlin = Foe(s, "gremlin");
             s.Timeline.RemoveAll(e => e.Kind == TimelineKind.Cast);
-            var cast = Charge(s, gremlin, total: 100, accumulated: 99);
-            var ev = Pulse(s, new Coord(2, 3));
-            Assert.That(ev.OfType<CastCancelledEvent>().Any(c => c.CasterId == gremlin.Id && c.Reason == "interrupted"), Is.True);
-            Assert.That(s.Timeline.Contains(cast), Is.False);
+            s.SetPartyAbilityCurrency(0);
+            var cast = Charge(s, gremlin);
+            var all = new List<BattleEvent>();
+            for (int i = 0; i < 4; i++)
+            {
+                Hero(s, "knight").Cooldowns.Clear();
+                all.AddRange(Pulse(s, new Coord(2, 3)));
+            }
+            Assert.That(all.OfType<CastStaggeredEvent>().Count(x => x.CasterId == gremlin.Id), Is.EqualTo(4));
+            Assert.That(all.OfType<AbilityCurrencyGainedEvent>().Count(g => g.Reason == TurnRules.StaggerReason), Is.EqualTo(4), "each delay pays");
+            Assert.That(s.Timeline.Contains(cast), Is.True, "delayed, never cancelled");
+            all.AddRange(GuardUntil(s, () => !s.Timeline.Contains(cast)));
+            Assert.That(all.OfType<CastCancelledEvent>().Any(c => c.EntryId == cast.Id), Is.False);
+            Assert.That(s.Timeline.Contains(cast), Is.False, "it lands in the end");
         }
 
         // ── Mines ────────────────────────────────────────────────────────────────────────────────

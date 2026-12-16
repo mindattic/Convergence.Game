@@ -8026,7 +8026,7 @@
   "Id": "charge_temporal_drag",
   "RecoverSeconds": 1.5,
   "Name": "Temporal Drag",
-  "Description": "Charges, then drags the whole party's time: 4 Arcane to every hero and Slowed (2 turns), which costs the party 1 tempo so every foe's turn comes sooner. Hit the caster while it charges to stagger and interrupt it; cleanse Slowed or stack haste to win the tempo back.",
+  "Description": "Charges, then drags the whole party's time: 4 Arcane to every hero and Slowed (2 turns), which costs the party 1 tempo so every foe's turn comes sooner. Hit the caster while it charges to push the cast back; cleanse Slowed or stack haste to win the tempo back.",
   "Kind": "Spell",
   "Cost": 0,
   "CastTime": 2.5,
@@ -8086,7 +8086,7 @@
  {
   "Id": "charge_tithe_draught",
   "Name": "Tithe Draught",
-  "Description": "Charges, then drinks from the whole party through the organ: 5 Dark to every hero, and it heals for each one it touches. [Interrupt] the charge.",
+  "Description": "Charges, then drinks from the whole party through the organ: 5 Dark to every hero, and it heals for each one it touches. [Stagger] the charge.",
   "Kind": "Spell",
   "Cost": 0,
   "CastTime": 2.5,
@@ -8294,7 +8294,7 @@
  {
   "Id": "charge_gale_shriek",
   "Name": "Gale Shriek",
-  "Description": "Charges, then shrieks a whirling gale at one hero: 4 Arcane to it and every hero beside it, and each is dragged up to 2 tiles toward the Shrieker, out of formation. [Interrupt] the charge, or keep the party spread out.",
+  "Description": "Charges, then shrieks a whirling gale at one hero: 4 Arcane to it and every hero beside it, and each is dragged up to 2 tiles toward the Shrieker, out of formation. [Stagger] the charge, or keep the party spread out.",
   "Kind": "Spell",
   "Cost": 0,
   "CastTime": 2.0,
@@ -8367,7 +8367,7 @@
  {
   "Id": "charge_void_beam",
   "Name": "Void Beam",
-  "Description": "Charges, then fires a beam of leaking Aura straight down a line to the board's edge: a Dark spell on every hero still on the marked line, and each one hit is [Silenced]. Step off the line, or [Interrupt] the charge.",
+  "Description": "Charges, then fires a beam of leaking Aura straight down a line to the board's edge: a Dark spell on every hero still on the marked line, and each one hit is [Silenced]. Step off the line, or [Stagger] the charge.",
   "Kind": "Spell",
   "Cost": 0,
   "CastTime": 2.5,
@@ -8439,7 +8439,7 @@
   "Id": "charge_soulfire",
   "TrueWound": true,
   "Name": "Soulfire",
-  "Description": "Charges, then drops magenta soulfire on a hero: 6 Dark to it and every hero in the 3×3 around it, with a [good] chance to set each one [Burning]. Spread out, or [Interrupt] the charge.",
+  "Description": "Charges, then drops magenta soulfire on a hero: 6 Dark to it and every hero in the 3×3 around it, with a [good] chance to set each one [Burning]. Spread out, or [Stagger] the charge.",
   "Kind": "Spell",
   "Cost": 0,
   "CastTime": 2.5,
@@ -8543,7 +8543,7 @@
   "Id": "charge_hellfire",
   "TrueWound": true,
   "Name": "Hellfire",
-  "Description": "Charges, then calls blood-light down in a cross on a hero: 6 Fire to it and every hero on the four tiles beside it, and each one hit is set [Burning]. Spread out, or [Interrupt] the charge.",
+  "Description": "Charges, then calls blood-light down in a cross on a hero: 6 Fire to it and every hero on the four tiles beside it, and each one hit is set [Burning]. Spread out, or [Stagger] the charge.",
   "Kind": "Spell",
   "Cost": 0,
   "CastTime": 2.5,
@@ -8574,7 +8574,7 @@
  {
   "Id": "charge_blood_rite",
   "Name": "Blood Rite",
-  "Description": "Charges, then pours its own blood into the most wounded ally: heals it 25 and turns it [Empowered]. Kill the binder first, or [Interrupt] the rite.",
+  "Description": "Charges, then pours its own blood into the most wounded ally: heals it 25 and turns it [Empowered]. Kill the binder first, or [Stagger] the rite.",
   "Kind": "Spell",
   "Cost": 0,
   "CastTime": 2.0,
@@ -8686,7 +8686,7 @@
  {
   "Id": "charge_aegis_field",
   "Name": "Aegis Field",
-  "Description": "Charges, then unfolds its pack into a shield-Still: every ally within 2 tiles gains [Ward]. [Interrupt] it, or break the soldiers apart.",
+  "Description": "Charges, then unfolds its pack into a shield-Still: every ally within 2 tiles gains [Ward]. [Stagger] it, or break the soldiers apart.",
   "Kind": "Spell",
   "Cost": 0,
   "CastTime": 2.0,
@@ -8716,7 +8716,7 @@
  {
   "Id": "charge_aether_siphon",
   "Name": "{AbilityCurrency} Siphon",
-  "Description": "Charges, then draws the Aura out of one hero: 4 Arcane, and the party bar loses 100 {AbilityCurrency}. Spend it before it lands, or [Interrupt] it.",
+  "Description": "Charges, then draws the Aura out of one hero: 4 Arcane, and the party bar loses 100 {AbilityCurrency}. Spend it before it lands, or [Stagger] it.",
   "Kind": "Spell",
   "Cost": 0,
   "CastTime": 2.0,
@@ -8747,7 +8747,7 @@
  {
   "Id": "charge_siege_shot",
   "Name": "Siege Shot",
-  "Description": "Charges for 3 s, then fires one round straight down a marked line to the board's edge: a Lightning spell on every hero still on the line. It rests a turn and recovers 2 s. Step off the line, or [Interrupt] it.",
+  "Description": "Charges for 3 s, then fires one round straight down a marked line to the board's edge: a Lightning spell on every hero still on the line. It rests a turn and recovers 2 s. Step off the line, or [Stagger] it.",
   "Kind": "Spell",
   "Cost": 0,
   "CastTime": 3.0,
@@ -8868,7 +8868,7 @@
  {
   "Id": "charge_ember_vigil",
   "Name": "Ember Vigil",
-  "Description": "Charges, then lends the old fire in its cloak to the Watch: every ally within 2 tiles gains [Regen]. [Interrupt] it, or cut the Vigilant down first.",
+  "Description": "Charges, then lends the old fire in its cloak to the Watch: every ally within 2 tiles gains [Regen]. [Stagger] it, or cut the Vigilant down first.",
   "Kind": "Spell",
   "Cost": 0,
   "CastTime": 2.0,
@@ -8898,7 +8898,7 @@
  {
   "Id": "charge_tithe_hymn",
   "Name": "Tithe Hymn",
-  "Description": "Charges, then sings the Aura out of the whole party: 3 Arcane to every hero, each with a [good] chance to be [Silenced]. Cast before it lands, or [Interrupt] it.",
+  "Description": "Charges, then sings the Aura out of the whole party: 3 Arcane to every hero, each with a [good] chance to be [Silenced]. Cast before it lands, or [Stagger] it.",
   "Kind": "Spell",
   "Cost": 0,
   "CastTime": 2.5,
@@ -8929,7 +8929,7 @@
  {
   "Id": "charge_psalm_of_certainty",
   "Name": "Psalm of Certainty",
-  "Description": "Charges, then sings the Choir's certainty into its allies: every ally within 2 tiles turns [Empowered]. [Interrupt] it, or draw its allies away.",
+  "Description": "Charges, then sings the Choir's certainty into its allies: every ally within 2 tiles turns [Empowered]. [Stagger] it, or draw its allies away.",
   "Kind": "Spell",
   "Cost": 0,
   "CastTime": 2.0,
@@ -8959,7 +8959,7 @@
  {
   "Id": "charge_absolution",
   "Name": "Absolution",
-  "Description": "Charges, then absolves its most wounded ally: heals it 15, [Cleanses] its debuffs and gives it [Ward]. Kill the Confessor first, or [Interrupt] it.",
+  "Description": "Charges, then absolves its most wounded ally: heals it 15, [Cleanses] its debuffs and gives it [Ward]. Kill the Confessor first, or [Stagger] it.",
   "Kind": "Spell",
   "Cost": 0,
   "CastTime": 2.0,
@@ -9140,7 +9140,7 @@
  {
   "Id": "charge_feed_the_herd",
   "Name": "Feed the Herd",
-  "Description": "Charges, then pays the crew: every ally within 2 tiles heals 12 and rushes its next turn. Kill the Boss first, or [Interrupt] it.",
+  "Description": "Charges, then pays the crew: every ally within 2 tiles heals 12 and rushes its next turn. Kill the Boss first, or [Stagger] it.",
   "Kind": "Spell",
   "Cost": 0,
   "CastTime": 2.0,
@@ -9170,7 +9170,7 @@
  {
   "Id": "charge_bull_rush",
   "Name": "Bull Rush",
-  "Description": "Charges, then runs straight down a marked line to the board's edge, trampling every hero still on it for 8 Physical and more. [Raging], the bull itself charges down the line, knocking aside every hero in its path, until a barricade, stone or [Heavy] unit stops it. Step off the line, or [Interrupt] the charge.",
+  "Description": "Charges, then runs straight down a marked line to the board's edge, trampling every hero still on it for 8 Physical and more. [Raging], the bull itself charges down the line, knocking aside every hero in its path, until a barricade, stone or [Heavy] unit stops it. Step off the line, or [Stagger] the charge.",
   "Kind": "Spell",
   "Cost": 0,
   "CastTime": 2.5,
@@ -9283,7 +9283,7 @@
  {
   "Id": "charge_red_tide",
   "Name": "Red Tide",
-  "Description": "Charges, then pours the red river across a hero's whole row: 5 Fire to every hero in it, and each one hit is set [Burning]. Leave the row, or [Interrupt] the charge.",
+  "Description": "Charges, then pours the red river across a hero's whole row: 5 Fire to every hero in it, and each one hit is set [Burning]. Leave the row, or [Stagger] the charge.",
   "Kind": "Spell",
   "Cost": 0,
   "CastTime": 2.5,

@@ -68,7 +68,7 @@ Every turn and every spell rides a single timeline. The clock stands still while
 
 ONE SHARED POOL OF MANA
 
-The whole party casts from one visible pool of mana. Pincers, critical hits and interrupted enemy casts refill it. Spend it on fire, ice, lightning, poison, holy, dark and arcane magic, exploit weaknesses, and keep a healer's orbs in reserve when the next wave is a big one.
+The whole party casts from one visible pool of mana. Pincers, critical hits and staggered enemy casts refill it. Spend it on fire, ice, lightning, poison, holy, dark and arcane magic, exploit weaknesses, and keep a healer's orbs in reserve when the next wave is a big one.
 
 BOSSES THAT BREAK THE RULES
 
@@ -117,7 +117,7 @@ Everything in the game can be earned with gold. Mana Shards are an optional shor
 ## 6. Feature bullets (for screenshots, the website or press)
 
 1. Pincer combat: flank foes between two heroes, and moving never deals damage.
-2. A live speed timeline: push enemy turns back and interrupt spells.
+2. A live speed timeline: push enemy turns and spells back.
 3. One shared mana pool and eight elements of weakness and resistance.
 4. Bosses that break the rules of battle.
 5. 69 recruitable heroes from six factions: wanderers, summons, mercenaries.

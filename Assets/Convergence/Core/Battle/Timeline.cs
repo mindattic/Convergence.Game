@@ -35,7 +35,6 @@ namespace Convergence.Core.Battle
         public Coord TargetTile;
         public int TotalCastTicks;
         public int RemainingTicks;
-        public int AccumulatedDelayTicks;
         public bool IsCharge;
         public ChargeShape ChargeShape;
         public List<Coord> LineTiles;

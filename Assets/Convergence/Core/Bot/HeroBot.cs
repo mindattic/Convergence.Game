@@ -496,7 +496,7 @@ namespace Convergence.Core.Bot
                     if (ReadsBar) // GG-T292: what the pincer's pushback buys on the bar, if the foe lives through it
                         score += (o.HpFraction < 0.4f ? 0.5f : 1f) * PushValue(s, o, Formulas.SecondsToTicks(Math.Min(BattleConfig.PincerPushbackSeconds, BattleConfig.PushbackMaxSeconds)));
                     if (o.HpFraction < 0.4f) score += 3f;
-                    if (ChargesTempoDrain(s, o)) score += 6f; // GG-T275: staggering a Temporal Drag keeps the party's tempo
+                    if (ChargesTempoDrain(s, o)) score += 3f; // GG-T275: staggering a Temporal Drag pushes it back (GG-T3435: it never cancels)
                 }
                 // GG-T306: the smart bot weighs each supporter by what its support effect brings (PincerPlanner.SupportWorth).
                 if (TimelineAware) { foreach (var su in p.SupportersA) score += 0.6f * PincerPlanner.SupportWorth(su); foreach (var su in p.SupportersB) score += 0.6f * PincerPlanner.SupportWorth(su); }
@@ -825,7 +825,7 @@ namespace Convergence.Core.Bot
                     // GG-T336: a Countermarch trades this foe's turn with the furthest-off foe's: worth what postponing it buys,
                     // less what the straggler brings forward; the casual bot only sends a threatening foe to the back.
                     if (a.SwapsTurns) score += ReadsBar ? CountermarchValue(s, t) : (Countermarch.Partner(s, t) != null && Threatens(s, t) ? 3f : -5f);
-                    if ((a.BaseDamage > 0 || a.Pushback > 0f) && ChargesTempoDrain(s, t)) score += 5f; // GG-T275: stagger a Temporal Drag
+                    if ((a.BaseDamage > 0 || a.Pushback > 0f) && ChargesTempoDrain(s, t)) score += 2.5f; // GG-T275: stagger a Temporal Drag back (GG-T3435: it never cancels)
                     if (a.BaseHeal > 0 && a.Filter == TargetFilter.EnemyOnly) score += Math.Min(caster.MaxHp - caster.Hp, a.BaseHeal) * 0.3f; // drain
                     if (a.Knockback > 0 && !t.IsHeavy && !t.IsRooted) // GG-T891: a Heavy foe fizzles the shove
                     {

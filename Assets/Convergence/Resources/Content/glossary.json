@@ -287,14 +287,6 @@
     "Term": "Tempo"
   },
   {
-    "Id": "interrupt",
-    "Term": "Interrupt",
-    "Aliases": [
-      "Interrupts",
-      "Interrupting"
-    ]
-  },
-  {
     "Id": "slight",
     "Term": "slight"
   },
@@ -818,7 +810,7 @@
   },
   {
     "Id": "clutch_last_tick",
-    "Term": "Clutch: Last-Tick Interrupt"
+    "Term": "Clutch: Last-Tick Delay"
   },
   {
     "Id": "clutch_resolve",

@@ -23002,7 +23002,7 @@
       "Caster",
       "Sentient"
     ],
-    "Card": "Charges [Temporal Drag]: the party loses [tempo] and every foe acts sooner. [Interrupt] the charge, [cleanse] Slowed or [out-haste] it. Rewinds once when badly hurt.",
+    "Card": "Charges [Temporal Drag]: the party loses [tempo] and every foe acts sooner. [Stagger] the charge, [cleanse] Slowed or [out-haste] it. Rewinds once when badly hurt.",
     "Portrait": "chronomancer",
     "ArtSource": "chronomancer",
     "Thumbnail": {
@@ -23083,7 +23083,7 @@
       "Caster",
       "Sentient"
     ],
-    "Card": "Charges Tithe Draught, a [drain] on every hero that heals it for each one it touches. [Interrupt] the charge. At half HP the organ pours its reservoir into it. While any of its Choir still stands, it rises once.",
+    "Card": "Charges Tithe Draught, a [drain] on every hero that heals it for each one it touches. [Stagger] the charge. At half HP the organ pours its reservoir into it. While any of its Choir still stands, it rises once.",
     "Portrait": "mannequin",
     "ArtSource": "mannequin",
     "Thumbnail": {
@@ -23820,7 +23820,7 @@
       "Flying",
       "Sentient"
     ],
-    "Card": "Charges a [Gale Shriek] that blows heroes apart and breaks your [pincer] lines. [Interrupt] the charge or keep the party spread out. Hastens the harpy it backs as a [Supporter].",
+    "Card": "Charges a [Gale Shriek] that blows heroes apart and breaks your [pincer] lines. [Stagger] the charge or keep the party spread out. Hastens the harpy it backs as a [Supporter].",
     "Portrait": "harpy-shrieker",
     "ArtSource": "harpy02",
     "Thumbnail": {
@@ -24056,7 +24056,7 @@
       "Construct",
       "Magic"
     ],
-    "Card": "Charges a [Void Beam] down a marked line that [Silences]: step off the line or [Interrupt] it. Its front is plated, so [pincer] it from the flanks. At half HP its core flares a [Ward].",
+    "Card": "Charges a [Void Beam] down a marked line that [Silences]: step off the line or [Stagger] it. Its front is plated, so [pincer] it from the flanks. At half HP its core flares a [Ward].",
     "Portrait": "void-sentinel",
     "ArtSource": "voidsentinel",
     "Thumbnail": {
@@ -24179,7 +24179,7 @@
       "Caster",
       "Boss"
     ],
-    "Card": "Charges [Soulfire] on a 3×3 that [Burns]: spread out or [Interrupt] it. At half HP it harvests every hero to heal. It falls into a grave: smash the grave, or it rises again.",
+    "Card": "Charges [Soulfire] on a 3×3 that [Burns]: spread out or [Stagger] it. At half HP it harvests every hero to heal. It falls into a grave: smash the grave, or it rises again.",
     "Portrait": "lich",
     "ArtSource": "lich",
     "Thumbnail": {
@@ -24432,7 +24432,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Charges [Hellfire] on a cross of tiles that [Burns]: spread out or [Interrupt] it. Hangs back from the fight.",
+    "Card": "Charges [Hellfire] on a cross of tiles that [Burns]: spread out or [Stagger] it. Hangs back from the fight.",
     "Portrait": "infernalist-pyromancer",
     "ArtSource": "infernalist02",
     "Thumbnail": {
@@ -24551,7 +24551,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Charges a [Blood Rite] that heals and [Empowers] its most wounded ally: kill it first or [Interrupt] the rite. Its blows [Lifesteal].",
+    "Card": "Charges a [Blood Rite] that heals and [Empowers] its most wounded ally: kill it first or [Stagger] the rite. Its blows [Lifesteal].",
     "Portrait": "infernalist-bloodbinder",
     "ArtSource": "infernalist03",
     "Thumbnail": {
@@ -24909,7 +24909,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Charges [Aegis Field], a [Ward] on every ally within 2 tiles: [Interrupt] it, and hit it from the flank, not its plate.",
+    "Card": "Charges [Aegis Field], a [Ward] on every ally within 2 tiles: [Stagger] it, and hit it from the flank, not its plate.",
     "Portrait": "bulwark-shieldbearer",
     "ArtSource": "heavytrooper02",
     "Thumbnail": {
@@ -25029,7 +25029,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Charges [{AbilityCurrency} Siphon] on your casters, and when it lands the party bar loses 100 {AbilityCurrency}: spend it first, or [Interrupt] it.",
+    "Card": "Charges [{AbilityCurrency} Siphon] on your casters, and when it lands the party bar loses 100 {AbilityCurrency}: spend it first, or [Stagger] it.",
     "Portrait": "bulwark-siphoner",
     "ArtSource": "heavytrooper03",
     "Thumbnail": {
@@ -25159,7 +25159,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Charges a slow [Siege Shot] down a marked line to the board's edge: step off the line or [Interrupt] it. It needs a long rest after.",
+    "Card": "Charges a slow [Siege Shot] down a marked line to the board's edge: step off the line or [Stagger] it. It needs a long rest after.",
     "Portrait": "bulwark-siege-gunner",
     "ArtSource": "heavytrooper04",
     "Thumbnail": {
@@ -25523,7 +25523,7 @@
       "Undead",
       "Sentient"
     ],
-    "Card": "Charges [Ember Vigil], [Regen] on every ally within 2 tiles: [Interrupt] it or cut it down first. Fire burns the Watch hardest.",
+    "Card": "Charges [Ember Vigil], [Regen] on every ally within 2 tiles: [Stagger] it or cut it down first. Fire burns the Watch hardest.",
     "Portrait": "watch-vigilant",
     "ArtSource": "wraithknight03",
     "Thumbnail": {
@@ -25642,7 +25642,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Charges the [Tithe Hymn] on the whole party, which can [Silence] every hero it reaches: cast before it lands, [Interrupt] it, or [Cleanse] after.",
+    "Card": "Charges the [Tithe Hymn] on the whole party, which can [Silence] every hero it reaches: cast before it lands, [Stagger] it, or [Cleanse] after.",
     "Portrait": "choir-cantor",
     "ArtSource": "cultist01",
     "Thumbnail": {
@@ -25762,7 +25762,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Charges [Psalm of Certainty], [Empowers] every ally within 2 tiles: [Interrupt] it, or pull its allies away. Quick and frail.",
+    "Card": "Charges [Psalm of Certainty], [Empowers] every ally within 2 tiles: [Stagger] it, or pull its allies away. Quick and frail.",
     "Portrait": "choir-psalmist",
     "ArtSource": "cultist02",
     "Thumbnail": {
@@ -25882,7 +25882,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Charges [Absolution] on its most wounded ally: a heal, a [Cleanse] of every debuff, and a [Ward]. Kill it first, or [Interrupt] it.",
+    "Card": "Charges [Absolution] on its most wounded ally: a heal, a [Cleanse] of every debuff, and a [Ward]. Kill it first, or [Stagger] it.",
     "Portrait": "choir-confessor",
     "ArtSource": "cultist03",
     "Thumbnail": {
@@ -26001,7 +26001,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Charges [Feed the Herd], healing and rushing every ally near it: kill it first or [Interrupt] it. Hangs back behind its crew. [Stampede]: when an ally falls, its next turn comes sooner.",
+    "Card": "Charges [Feed the Herd], healing and rushing every ally near it: kill it first or [Stagger] it. Hangs back behind its crew. [Stampede]: when an ally falls, its next turn comes sooner.",
     "Portrait": "herd-boss",
     "ArtSource": "minotaur01",
     "Thumbnail": {
@@ -26244,7 +26244,7 @@
       "Humanoid",
       "Sentient"
     ],
-    "Card": "Charges a [Bull Rush] down a marked line to the board's edge: step off the line or [Interrupt] it. Below half HP, or when one of the Herd falls, it turns [Raging] and runs the line itself, knocking heroes aside. [Stampede]: when an ally falls, its next turn comes sooner.",
+    "Card": "Charges a [Bull Rush] down a marked line to the board's edge: step off the line or [Stagger] it. Below half HP, or when one of the Herd falls, it turns [Raging] and runs the line itself, knocking heroes aside. [Stampede]: when an ally falls, its next turn comes sooner.",
     "Portrait": "herd-gorer",
     "ArtSource": "minotaur03",
     "Thumbnail": {
@@ -26735,7 +26735,7 @@
     "Tags": [
       "Beast"
     ],
-    "Card": "Charges a [Red Tide] that floods its target's whole row and sets everyone in it [Burning]: leave the row or [Interrupt] it. [Bloodscent]. Can't be [Burned].",
+    "Card": "Charges a [Red Tide] that floods its target's whole row and sets everyone in it [Burning]: leave the row or [Stagger] it. [Bloodscent]. Can't be [Burned].",
     "Portrait": "hellspawn-emberheart",
     "ArtSource": "hellspawn03",
     "Thumbnail": {

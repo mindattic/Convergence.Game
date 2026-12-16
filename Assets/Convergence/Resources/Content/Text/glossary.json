@@ -8,14 +8,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:e6ff42daa5da5a7d09ade282c76b50d6c595c274baaee5d986e37b0fd215965d",
+      "hash": "sha256:308bf1da5e14a5eef764b11c815b7e6b80fde6b9ecf4a4ad9396a69037979484",
       "about": [
         "concept-absolution"
       ],
       "speakers": [],
       "payload": {
         "term": "Absolution",
-        "definition": "A Choir Confessor's charge on its most wounded ally: a heal, a [Cleanse] of its debuffs, and a [Ward]. Kill it first, or [Interrupt] it."
+        "definition": "A Choir Confessor's charge on its most wounded ally: a heal, a [Cleanse] of its debuffs, and a [Ward]. Kill it first, or [Stagger] it."
       }
     },
     "glossary:active": {
@@ -63,14 +63,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:4e99ecc64d2a290593c541f4b3ccfe87bfcfcda0bfb6453e03331334bea05621",
+      "hash": "sha256:5f9b0e0a5e25e08f10749427bbe0ea71b8ac2269e662b3cac44d475b257279f3",
       "about": [
         "concept-aegis-field"
       ],
       "speakers": [],
       "payload": {
         "term": "Aegis Field",
-        "definition": "A Bulwark Shieldbearer's charge: every ally within 2 tiles of it gains [Ward]. [Interrupt] it, or pull the soldiers apart."
+        "definition": "A Bulwark Shieldbearer's charge: every ally within 2 tiles of it gains [Ward]. [Stagger] it, or pull the soldiers apart."
       }
     },
     "glossary:aether": {
@@ -94,14 +94,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:4b324170beddfd9d6ac9fd71a2352e6153d3ad4f3f35cf830356c1aeb24b3fce",
+      "hash": "sha256:bd620ef7189507145b66263b3ac3c1e6f38a6bc28f20178e9d0774b07f924393",
       "about": [
         "concept-aether-siphon"
       ],
       "speakers": [],
       "payload": {
         "term": "{AbilityCurrency} Siphon",
-        "definition": "A Bulwark Siphoner's charge: it hits one hero, and {AbilityCurrency} drains out of the party bar when it lands. Spend your {AbilityCurrency} on spells first, or [Interrupt] it."
+        "definition": "A Bulwark Siphoner's charge: it hits one hero, and {AbilityCurrency} drains out of the party bar when it lands. Spend your {AbilityCurrency} on spells first, or [Stagger] it."
       }
     },
     "glossary:aetherain": {
@@ -351,14 +351,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:7d256c42b7b964b5696480de14b8fa25c526f0c86070e1e4c59c4ee5ef46253e",
+      "hash": "sha256:87cbbcef7c385314f6ac90ef175e58c08aacf7f510dbbf51237b5edbdb4f5289",
       "about": [
         "concept-blood-rite"
       ],
       "speakers": [],
       "payload": {
         "term": "Blood Rite",
-        "definition": "An Infernalist Bloodbinder's charge: it heals its most wounded ally and turns it [Empowered]. [Interrupt] it, or kill the binder first."
+        "definition": "An Infernalist Bloodbinder's charge: it heals its most wounded ally and turns it [Empowered]. [Stagger] it, or kill the binder first."
       }
     },
     "glossary:bloodscent": {
@@ -465,14 +465,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:e2e7c742bff6d7be14b8897ea2d712115bea95dd1d35f3315d2a9c008c4dcd60",
+      "hash": "sha256:d5ae6a618e872db05fb0d96b642d593591ddce6cf8045b792c104bbd44a1f0c0",
       "about": [
         "concept-bull-rush"
       ],
       "speakers": [],
       "payload": {
         "term": "Bull Rush",
-        "definition": "A Herd Gorer's charge down a marked line to the board's edge: every hero still on the line is trampled. Step off it, or [Interrupt] it."
+        "definition": "A Herd Gorer's charge down a marked line to the board's edge: every hero still on the line is trampled. Step off it, or [Stagger] it."
       }
     },
     "glossary:burning": {
@@ -640,7 +640,7 @@
       "guid": "01a200ea-6502-75f6-accd-fe4ef71a56d2",
       "version": 1,
       "source": "prose",
-      "hash": "sha256:e0626a584538ccbdfa5c87e9ca87051e5a1d62000c3e4c9948a495853e682829",
+      "hash": "sha256:4250ce41dd8a8f192d51b3a606b88cc5df61bf93fcf0a6d2b06df62b50491dac",
       "about": [],
       "speakers": [],
       "payload": {
@@ -710,12 +710,12 @@
       "guid": "01a200eb-46ef-7bdf-920c-98e95b8836ff",
       "version": 1,
       "source": "prose",
-      "hash": "sha256:87f02fb8a38b3a49d78647594e7387db607d60c73d839d4f3079dfe32cc7f86c",
+      "hash": "sha256:374dc5681c1c41c4571d71f070c17a095abf26ccc700ec787629099ce2944af9",
       "about": [],
       "speakers": [],
       "payload": {
-        "term": "Clutch: Last-Tick Interrupt",
-        "definition": "A hero interrupts a foe's charge in its final half second before it lands: a [Clutch]."
+        "term": "Clutch: Last-Tick Delay",
+        "definition": "A hero [Staggers] a foe's charge in its final half second before it lands, pushing it back at the last moment: a [Clutch]."
       }
     },
     "glossary:clutch_play_brink": {
@@ -1267,14 +1267,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:0d45d9bdda3918ee6670c49b1fdee40e9d2392e862cf7afe25ec7e5b5cc57e8f",
+      "hash": "sha256:4ebe79b0e8d6b2abb343e19ba0be09fab88bde436b1fa930d3a20560d7a6d738",
       "about": [
         "concept-ember-vigil"
       ],
       "speakers": [],
       "payload": {
         "term": "Ember Vigil",
-        "definition": "A Watch Vigilant's charge: every ally within 2 tiles of it gains [Regen]. [Interrupt] it, or cut the Vigilant down first."
+        "definition": "A Watch Vigilant's charge: every ally within 2 tiles of it gains [Regen]. [Stagger] it, or cut the Vigilant down first."
       }
     },
     "glossary:empowered": {
@@ -1407,14 +1407,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:88edde734b8db4aaba6f89fbbfa7e06b80cec31bd36e55ca20cd9c7da0599cde",
+      "hash": "sha256:bacbb131d762c99da8c6c4ee41254803d24b94c616b5aa12e103f8e786759a4c",
       "about": [
         "concept-feed-the-herd"
       ],
       "speakers": [],
       "payload": {
         "term": "Feed the Herd",
-        "definition": "A Herd Boss's charge: every ally within 2 tiles heals and rushes its next turn. [Interrupt] it, or kill the Boss first."
+        "definition": "A Herd Boss's charge: every ally within 2 tiles heals and rushes its next turn. [Stagger] it, or kill the Boss first."
       }
     },
     "glossary:fighter": {
@@ -1563,14 +1563,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:a0d02e339cfacef5b73a35eb853b8c42dc4b4c3798b3b5cbb46ccdb90508456a",
+      "hash": "sha256:cbcfe727f376324420caaf04c64d206180e31e052f8e41a3900ce3310dadbc45",
       "about": [
         "concept-gale-shriek"
       ],
       "speakers": [],
       "payload": {
         "term": "Gale Shriek",
-        "definition": "A Harpy Shrieker's charge: a whirling gale that hits one hero and every hero beside it and drags each up to 2 tiles toward the harpy, out of formation. [Interrupt] it, or spread out."
+        "definition": "A Harpy Shrieker's charge: a whirling gale that hits one hero and every hero beside it and drags each up to 2 tiles toward the harpy, out of formation. [Stagger] it, or spread out."
       }
     },
     "glossary:gold": {
@@ -1716,14 +1716,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:07c98540ca06b4ae1f57c1015fbe75ff525a21fd8e41798ec42e9967a6dc4494",
+      "hash": "sha256:c1270b421526400f890b027df1bcd6db8852f5320553e08c5e92b6d8237d4a6e",
       "about": [
         "concept-hellfire"
       ],
       "speakers": [],
       "payload": {
         "term": "Hellfire",
-        "definition": "An Infernalist Pyromancer's charge: fire on one hero and the four tiles beside it, which [Burns] each one hit. Spread out, or [Interrupt] it."
+        "definition": "An Infernalist Pyromancer's charge: fire on one hero and the four tiles beside it, which [Burns] each one hit. Spread out, or [Stagger] it."
       }
     },
     "glossary:hero-trust": {
@@ -1794,26 +1794,6 @@
         "definition": "INT. Raises spell damage.",
         "aliases": [
           "INT"
-        ]
-      }
-    },
-    "glossary:interrupt": {
-      "key": "glossary:interrupt",
-      "id": "glossary-interrupt",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:1fc7b98ddd9c2ace2eae2f66d200b709c4a6af572989878553bbfa21d5cbaff1",
-      "about": [
-        "concept-interrupt"
-      ],
-      "speakers": [],
-      "payload": {
-        "term": "Interrupt",
-        "definition": "Hitting a charging caster: the cast can be pushed back on the timeline or broken outright.",
-        "aliases": [
-          "Interrupts",
-          "Interrupting"
         ]
       }
     },
@@ -2441,14 +2421,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:068adef38bf8e561fc05f1e21c72c6557c97d14ab917fd9d7d23c9cc4ee1b098",
+      "hash": "sha256:2c3aabc1c796f390cb9733e41b04b2ab387002999b7b6734bf0ffbd94fbde0ba",
       "about": [
         "concept-psalm-of-certainty"
       ],
       "speakers": [],
       "payload": {
         "term": "Psalm of Certainty",
-        "definition": "A Choir Psalmist's charge: every ally within 2 tiles of it turns [Empowered]. [Interrupt] it, or draw its allies away."
+        "definition": "A Choir Psalmist's charge: every ally within 2 tiles of it turns [Empowered]. [Stagger] it, or draw its allies away."
       }
     },
     "glossary:pushback": {
@@ -2560,14 +2540,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:fe1c1cdb3fd26d6886912cde0f5d68417d08392a0723682874b9c227bef8f4b3",
+      "hash": "sha256:b62ce864c8cf08bcd93c58490833fe772ee7c34893651560d61b28d46a59e74f",
       "about": [
         "concept-red-tide"
       ],
       "speakers": [],
       "payload": {
         "term": "Red Tide",
-        "definition": "A Hellspawn Emberheart's charge: the red river floods a hero's whole row, burning everyone in it. Leave the row, or [Interrupt] it."
+        "definition": "A Hellspawn Emberheart's charge: the red river floods a hero's whole row, burning everyone in it. Leave the row, or [Stagger] it."
       }
     },
     "glossary:refinery": {
@@ -2796,14 +2776,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:86b6296aa161d7bd3a4ca99d68f82f4044c97bd303efb0c2ecf4f8b71c5615e0",
+      "hash": "sha256:b27e7720aeb3d6d43a47c3559732f75e51a74552e1560a1aaeb6d1ddfa0d2038",
       "about": [
         "concept-siege-shot"
       ],
       "speakers": [],
       "payload": {
         "term": "Siege Shot",
-        "definition": "A Bulwark Siege Gunner's charge: one round down a marked line to the board's edge that hits every hero still on it. Step off the line, or [Interrupt] it."
+        "definition": "A Bulwark Siege Gunner's charge: one round down a marked line to the board's edge that hits every hero still on it. Step off the line, or [Stagger] it."
       }
     },
     "glossary:silenced": {
@@ -2959,14 +2939,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:489b516585908bee7127a2129f3c1f8b0d74b79f7f8e421ba68c6b81067f8e20",
+      "hash": "sha256:8f3ff7bc84b15b77da8271e4cf26a02e25c52a204c887476a60f124ab6a9cd96",
       "about": [
         "concept-soulfire"
       ],
       "speakers": [],
       "payload": {
         "term": "Soulfire",
-        "definition": "The Lich's charge: magenta fire on one hero and every hero in the 3×3 around it, which [Burns] each one hit. Spread out, or [Interrupt] it."
+        "definition": "The Lich's charge: magenta fire on one hero and every hero in the 3×3 around it, which [Burns] each one hit. Spread out, or [Stagger] it."
       }
     },
     "glossary:spd": {
@@ -2994,14 +2974,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:72190876f29f7139d1a117c90451efdd92345b5f0d61b96e89221302f23ca83c",
+      "hash": "sha256:49e993fcfea04ab98e240b7055e53b36b2c828b4d3228c0505f2dcc789542bfc",
       "about": [
         "concept-stagger"
       ],
       "speakers": [],
       "payload": {
         "term": "Stagger",
-        "definition": "A hit on a charging caster that pushes its cast back on the timeline.",
+        "definition": "A hit on a charging caster that pushes its cast back on the timeline: the attacker's Strength against the caster's Wisdom, which can shrug it off. A cast is never broken, so push it back past your turn, or fell the caster. Each stagger on a foe's cast earns {AbilityCurrency}.",
         "aliases": [
           "Staggers",
           "Staggering"
@@ -3226,14 +3206,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:eb5991dd73df98c3bef9ca968cdc81430caae60ae1631b61d42ae7e52d805f36",
+      "hash": "sha256:71085a27b612e818fa6afa22ec0b65438ffc4e7505fd801b83f0d266bcb602c9",
       "about": [
         "concept-temporal-drag"
       ],
       "speakers": [],
       "payload": {
         "term": "Temporal Drag",
-        "definition": "An enemy charge that Slows every hero and costs the party [tempo]. Interrupt it or cleanse the Slow."
+        "definition": "An enemy charge that Slows every hero and costs the party [tempo]. [Stagger] it or cleanse the Slow."
       }
     },
     "glossary:ticket_fragment": {
@@ -3259,14 +3239,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:e2a730f5b7fb840ccd21405da0094d3da1a9fa23f82f20a5b3484af16cedcf31",
+      "hash": "sha256:970ecc85583335c33458722a85ced79516864670cd32004d4a2749128b8e1b35",
       "about": [
         "concept-tithe-hymn"
       ],
       "speakers": [],
       "payload": {
         "term": "Tithe Hymn",
-        "definition": "A Choir Cantor's charge: 3 Arcane to every hero, each with a [good] chance to be [Silenced]. Cast your spells before it lands, or [Interrupt] it."
+        "definition": "A Choir Cantor's charge: 3 Arcane to every hero, each with a [good] chance to be [Silenced]. Cast your spells before it lands, or [Stagger] it."
       }
     },
     "glossary:traps": {
@@ -3395,14 +3375,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:fc525d264a1f02831786679da89fc7b140ef7abfdca90d49687605163c782fcf",
+      "hash": "sha256:9755fb76fa56c42b24f5049cfc5cb72aec216da953815cc038f66db0b983f258",
       "about": [
         "concept-void-beam"
       ],
       "speakers": [],
       "payload": {
         "term": "Void Beam",
-        "definition": "A Void Sentinel's charge: a beam down a marked line to the board's edge that hits and [Silences] every hero still on it. Step off the line, or [Interrupt] it."
+        "definition": "A Void Sentinel's charge: a beam down a marked line to the board's edge that hits and [Silences] every hero still on it. Step off the line, or [Stagger] it."
       }
     },
     "glossary:volley": {

@@ -112,7 +112,7 @@ namespace Convergence.App
                 Done = (b, c, e) => e.Exists(x => x is PickupCollectedEvent),
                 Marks = b => b.MoveMarks(b.FindMove(pv => b.State.Pickups.Exists(k => pv.Positions.TryGetValue(b.findHero, out var at) && at == k.At)), "tutorial/pickup/hint") },
             new Lesson { Id = "interrupt", Waits = true, Scene = "interrupt",
-                Done = (b, c, e) => e.Exists(x => x is CastStaggeredEvent || (x is CastCancelledEvent cc && cc.Reason == "interrupted")),
+                Done = (b, c, e) => e.Exists(x => x is CastStaggeredEvent),
                 Marks = b => b.MoveMarks(b.FindMove(pv => pv.Pincers.Exists(p => p.A.IsHero && p.Opponents.Exists(o => b.State.CastEntryOf(o.Id) != null))), "tutorial/interrupt/hint") },
             new Lesson { Id = "plate", Patience = 2, Waits = true, Scene = "plate",
                 Done = (b, c, e) => e.Exists(x => x is PlateBrokenEvent),

@@ -70,7 +70,7 @@ namespace Convergence.App
             {
                 case "pincer": return UiText.Get("mint/pincer");
                 case "critical": return UiText.Get("mint/critical");
-                case "interrupt": return UiText.Get("mint/interrupt");
+                case TurnRules.StaggerReason: return UiText.Get("mint/stagger");
                 case "clutch": return UiText.Get("mint/clutch");
                 case "amplifier": return UiText.Get("mint/amplifier");
                 case "guard": return UiText.Get("mint/guard");

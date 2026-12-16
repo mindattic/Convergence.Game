@@ -138,7 +138,7 @@ namespace Convergence.Core.Battle
         public static float ClutchLastStandHpFraction = 0.15f;
         /// <summary>GG-T571: DoublePincer — this many pincers closed by one move (below 2 turns the kind off).</summary>
         public static int ClutchPincersInOneMove = 2;
-        /// <summary>GG-T571: LastTickInterrupt — the cancelled foe charge had at most this much timeline left (0 turns it off).</summary>
+        /// <summary>GG-T571, GG-T3435: LastTickDelay — the staggered foe charge had at most this much timeline left (0 turns it off).</summary>
         public static float ClutchLastTickSeconds = 0.5f;
         /// <summary>GG-T571: Clutch kinds switched off (no flash, no float, no bonus). Empty = every kind on. A switched-off
         /// CastThroughInterrupt still forces the cast through (that is the interrupt rule); only the Clutch bonus goes.</summary>
@@ -345,7 +345,9 @@ namespace Convergence.Core.Battle
         /// <summary>Any pincer that lands at least this much (chip damage on a giant still counts for something).</summary>
         public const int MinPincerCharge = 2;
         public const int CritCharge = 10;
-        public const int InterruptCharge = 25;
+        /// <summary>GG-T3435: points each delay on a foe's cast pays into the bar (a hit that staggers it, an EMP jam). Casts
+        /// never cancel, so this replaces the one-off 25 a cancel paid; feel-tuned in the lab, starting at a tenth of a segment.</summary>
+        public const int StaggerCharge = 10;
         public const int AmplifierCharge = 30;
         // ── Mana income (GG-T673, owner 2026-11-22: mana regenerates "with time and more so with actions"; it is earned
         //    "by striking enemies, killing enemies, doing 'clutch' things") ────────────────────────────────────────────

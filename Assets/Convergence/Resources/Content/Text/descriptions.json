@@ -30649,20 +30649,6 @@
         "context": "Battle callout over a unit (Combat, Runner)"
       }
     },
-    "ui:announce/interrupted": {
-      "key": "ui:announce/interrupted",
-      "id": "description-ui-announce-interrupted",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:ad9769dacfe4f289cd93f368982983082b310e7b816d91fbf7e4c098b81756cf",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Interrupted!",
-        "context": "Battle callout over a unit (Combat, Emp)"
-      }
-    },
     "ui:announce/into-the-pit": {
       "key": "ui:announce/into-the-pit",
       "id": "description-ui-announce-into-the-pit",
@@ -44305,11 +44291,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:440d8c157d4b955bf7ede3eef49da817f7553d41be5f6b30ce76f4c80b801512",
+      "hash": "sha256:d82b410ef7d5ec31cd344ca471e0f4c62890a96b542c1a5177fa82bdc4679366",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "drains party tempo (interrupt it, cleanse {status} or out-haste it)",
+        "short": "drains party tempo (stagger it, cleanse {status} or out-haste it)",
         "context": "Foe kit trait: its spell slows the party, and the counters"
       }
     },
@@ -45153,20 +45139,6 @@
         "context": "{AbilityCurrency} gain source label"
       }
     },
-    "ui:mint/interrupt": {
-      "key": "ui:mint/interrupt",
-      "id": "description-ui-mint-interrupt",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:82c968cd70108ecf9b9360a9d08c69d72e5d19d51a483aa76359bed42e7f2ae2",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "Interrupt",
-        "context": "{AbilityCurrency} gain source label"
-      }
-    },
     "ui:mint/item": {
       "key": "ui:mint/item",
       "id": "description-ui-mint-item",
@@ -45249,6 +45221,20 @@
       "payload": {
         "short": "Rule",
         "context": "{AbilityCurrency} gain source label"
+      }
+    },
+    "ui:mint/stagger": {
+      "key": "ui:mint/stagger",
+      "id": "description-ui-mint-stagger",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:73c5d48a9c5c4338cf651ea50861e452c3c0c9b3b51d2966f93002c7036372c4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Stagger",
+        "context": "{AbilityCurrency} gain source label: a hit pushed a foe's cast back"
       }
     },
     "ui:mint/steal": {
@@ -64619,11 +64605,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d08cc6d7df393eb1818e254d493d07a0cea6a2cc2ed9e963999f2a774a9d9070",
+      "hash": "sha256:795ed1f08f4ce0f6b235f90beef8fd32f12b4ca3652faa27273ed427cad9d06e",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, a charging foe wears a ring and marks its target. Have us pincer it to stagger the cast; enough blows cancel it.",
+        "short": "Commander, a charging foe wears a ring and marks its target. Have us pincer it: each blow pushes the cast back, but none ever breaks it.",
         "context": "battle tutorial, the interrupt lesson: the popup's one or two lines"
       }
     },
@@ -64633,11 +64619,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:924f9ef02c72ba44facdfdad7494347d5386913f5e5d245c8f75b08b096d0310",
+      "hash": "sha256:1ff2e6a50ac374900adebb60bfc57ecfcb680deb2465e8d522db1b757648ff1c",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, a charging enemy wears a ring and marks its target. Have us hit it with a pincer to stagger the cast — enough blows cancel it and earn {AbilityCurrency}.",
+        "short": "Commander, a charging enemy wears a ring and marks its target. Have us hit it with a pincer: each blow pushes the cast back on the timeline and earns {AbilityCurrency}. No cast is ever broken, so push it past our turn, or fell the caster.",
         "context": "battle tutorial, the interrupt lesson: the description panel's full text"
       }
     },
@@ -64647,11 +64633,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:092ce1b62cc50812341da6e0f487cfb910e3aa3e5df30a11bae625089f81ddf2",
+      "hash": "sha256:3ec18736f51a5bbf77936b30a2b12d54ba9ba4674c656c40a412943ce407cbd7",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Break their casts",
+        "short": "Push their casts back",
         "context": "battle tutorial, the interrupt lesson: its title"
       }
     },

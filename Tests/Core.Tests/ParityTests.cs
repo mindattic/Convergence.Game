@@ -283,7 +283,7 @@ namespace Convergence.Tests
         }
 
         [Test] // US-077 / US-096
-        public void Stagger_accumulates_and_cancelling_a_charge_mints_an_orb()
+        public void Staggering_a_charge_delays_it_and_pays_the_bar()
         {
             var db = Mini();
             db.Abilities["charge_bolt"].Cost = 1;
@@ -297,8 +297,8 @@ namespace Convergence.Tests
             s.Timeline.Add(new TimelineEntry { Id = 600, Kind = TimelineKind.Cast, OwnerId = witch.Id, CasterTeam = Team.Enemy, AbilityId = "charge_bolt", IsCharge = true, RemainingTicks = 25, TotalCastTicks = 25, TargetUnitId = Hero(s, "knight").Id });
             var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = Hero(s, "cleric").Id, Path = P((3, 0)) });
             Assert.That(ev.Any(e => e is CastStaggeredEvent st && st.DelayTicks > 0), Is.True);
-            Assert.That(ev.Any(e => e is CastCancelledEvent c && c.Reason == "interrupted"), Is.True);
-            Assert.That(ev.Any(e => e is AbilityCurrencyGainedEvent o && o.Reason == "interrupt" && AbilityCurrencyEconomyTests.IsDampedFrom(o.Amount, BattleConfig.InterruptCharge)), Is.True);
+            Assert.That(ev.Any(e => e is CastCancelledEvent), Is.False, "GG-T3435: casts never cancel");
+            Assert.That(ev.Any(e => e is AbilityCurrencyGainedEvent o && o.Reason == TurnRules.StaggerReason && AbilityCurrencyEconomyTests.IsDampedFrom(o.Amount, BattleConfig.StaggerCharge)), Is.True);
         }
 
         [Test] // US-091

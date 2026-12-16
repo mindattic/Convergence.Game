@@ -409,8 +409,9 @@ namespace Convergence.Core.Battle
         DoublePincer,
         /// <summary>GG-T571: a hero's shove, knockback or pull carries a foe into a hole or region danger that kills it.</summary>
         HazardKill,
-        /// <summary>GG-T571: a hero interrupts a foe's charge within <see cref="BattleConfig.ClutchLastTickSeconds"/> of it landing.</summary>
-        LastTickInterrupt,
+        /// <summary>GG-T571, GG-T3435: a hero staggers a foe's charge within <see cref="BattleConfig.ClutchLastTickSeconds"/> of it
+        /// landing, pushing it back at the last moment.</summary>
+        LastTickDelay,
         /// <summary>GG-T1581: a hero at <see cref="BattleConfig.ResolveTier"/> Trust survives a lethal blow at
         /// <see cref="BattleConfig.ResolveHp"/> (once per battle).</summary>
         Resolve,
@@ -429,7 +430,7 @@ namespace Convergence.Core.Battle
                 case ClutchKind.Finisher: return "finisher";
                 case ClutchKind.DoublePincer: return "double_pincer";
                 case ClutchKind.HazardKill: return "hazard_kill";
-                case ClutchKind.LastTickInterrupt: return "last_tick";
+                case ClutchKind.LastTickDelay: return "last_tick";
                 case ClutchKind.Resolve: return "resolve";
                 default: return k.ToString().ToLowerInvariant();
             }
@@ -449,7 +450,7 @@ namespace Convergence.Core.Battle
     public sealed class ClutchEvent : BattleEvent
     {
         /// <summary>The cast entry a <see cref="ClutchKind.CastThroughInterrupt"/> forced through, or the foe's charge a
-        /// <see cref="ClutchKind.LastTickInterrupt"/> cancelled; -1 otherwise.</summary>
+        /// <see cref="ClutchKind.LastTickDelay"/> pushed back; -1 otherwise.</summary>
         public int EntryId = -1;
         public int CasterId;
         public ClutchKind Kind;

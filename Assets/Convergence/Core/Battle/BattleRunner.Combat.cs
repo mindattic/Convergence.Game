@@ -866,7 +866,8 @@ namespace Convergence.Core.Battle
             if (h != null) Clutch(h, ClutchKind.Finisher);
         }
 
-        /// <summary>Cast-stagger interrupt: Clutch (hero only) → WIS shrug → delay; cancel once delay ≥ cast time.</summary>
+        /// <summary>Cast stagger: Clutch (hero only) → WIS shrug → delay. A cast never cancels (GG-T3435); a delay on a foe's
+        /// cast pays into the bar (<see cref="StaggerPays"/>).</summary>
         private void StaggerCasts(Unit caster, Unit attacker)
         {
             var cast = S.CastEntryOf(caster.Id);
@@ -894,23 +895,21 @@ namespace Convergence.Core.Battle
                 / (1f + cs.Wisdom / BattleConfig.InterruptWisdomDelayScale);
             int delay = Formulas.SecondsToTicks(delaySec);
             int leftBefore = cast.RemainingTicks; // GG-T571: how close it was to landing when this hit came in
-            cast.AccumulatedDelayTicks += delay;
             cast.RemainingTicks += delay;
             Emit(new CastStaggeredEvent { EntryId = cast.Id, CasterId = caster.Id, DelayTicks = delay });
-            if (cast.AccumulatedDelayTicks >= cast.TotalCastTicks)
-            {
-                S.Timeline.Remove(cast);
-                Emit(new CastCancelledEvent { EntryId = cast.Id, CasterId = caster.Id, AbilityId = cast.AbilityId, Reason = "interrupted" });
-                Callout("interrupted", caster.Id);
-                if (cast.CasterTeam == Team.Enemy)
-                {
-                    EarnAbilityCurrency(BattleConfig.InterruptCharge, caster.Id, "interrupt");
-                    // GG-T571: cancelled within the last tick window of landing — a LastTickInterrupt Clutch for the hero.
-                    float window = BattleConfig.ClutchLastTickSeconds;
-                    if (window > 0f && attacker.IsHero && leftBefore <= Formulas.SecondsToTicks(window))
-                        Clutch(attacker, ClutchKind.LastTickInterrupt, cast.Id);
-                }
-            }
+            StaggerPays(cast, caster, attacker, leftBefore);
+        }
+
+        /// <summary>GG-T3435: a delay on a foe's cast pays <see cref="BattleConfig.StaggerCharge"/> into the bar, and a hero's
+        /// delay that lands within <see cref="BattleConfig.ClutchLastTickSeconds"/> of the cast going off is a
+        /// <see cref="ClutchKind.LastTickDelay"/>.</summary>
+        private void StaggerPays(TimelineEntry cast, Unit caster, Unit attacker, int leftBefore)
+        {
+            if (cast.CasterTeam != Team.Enemy) return;
+            EarnAbilityCurrency(BattleConfig.StaggerCharge, caster.Id, TurnRules.StaggerReason);
+            float window = BattleConfig.ClutchLastTickSeconds;
+            if (window > 0f && attacker != null && attacker.IsHero && leftBefore <= Formulas.SecondsToTicks(window))
+                Clutch(attacker, ClutchKind.LastTickDelay, cast.Id);
         }
     }
 }
