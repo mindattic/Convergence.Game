@@ -126,7 +126,7 @@ namespace Convergence.App
             var title = Ui.Text(def.Title ?? "", "small dim shadow", root);
             title.style.position = Position.Absolute; title.style.left = Fit.Inset + Space.S32; title.style.top = Space.S48;
 
-            var skip = RowIcon.IconButton("Skip", RowKind.Enter, SkipAhead, "btn--small", root);
+            var skip = RowIcon.IconButton(UiText.Get("common/skip"), RowKind.Enter, SkipAhead, "btn--small", root);
             skip.name = "dlg-skip";
             skip.style.position = Position.Absolute; skip.style.right = Space.S24; skip.style.top = Space.S24;
 
@@ -497,7 +497,7 @@ namespace Convergence.App
             }
             else
             {
-                var b = RowIcon.IconButton(run.Node.Next == null ? "Done" : "Next", RowKind.Enter, Advance, "btn--primary btn--small", controls);
+                var b = RowIcon.IconButton(UiText.Get(run.Node.Next == null ? "common/done" : "results/next"), RowKind.Enter, Advance, "btn--primary btn--small", controls);
                 b.name = "dlg-next";
                 b.style.alignSelf = Align.FlexEnd; b.style.width = Size.Card;
                 b.style.opacity = 0f;
@@ -558,10 +558,10 @@ namespace Convergence.App
             foreach (var id in b.B == null ? new[] { b.A } : new[] { b.A, b.B })
                 Ui.Thumb(id, chip, Size.Icon).AddToClassList("dlg-bond__thumb");
             var col = Ui.El("col dlg-bond__text", chip);
-            string what = b.B == null ? $"{Name(b.A)}'s Trust" : $"{Name(b.A)} & {Name(b.B)}";
-            var amount = Ui.Text($"{what} {b.Moved:+0;-0}", b.Moved > 0 ? null : "dim", col);
+            string what = b.B == null ? UiText.Get("dialogue/bond/trust", ("name", Name(b.A))) : UiText.Get("dialogue/bond/pair", ("a", Name(b.A)), ("b", Name(b.B)));
+            var amount = Ui.Text(UiText.Get("dialogue/bond/moved", ("what", what), ("n", b.Moved.ToString("+0;-0"))), b.Moved > 0 ? null : "dim", col);
             Fonts.UseHeavy(amount);
-            if (b.TierUp) Ui.Text($"Tier {b.TierAfter}!", "small gold", col);
+            if (b.TierUp) Ui.Text(UiText.Get("dialogue/bond/tier-up", ("n", b.TierAfter)), "small gold", col);
             App.StartCoroutine(PlayBond(chip, b, order * Timing.Emphasis));
         }
 
@@ -627,7 +627,7 @@ namespace Convergence.App
     public sealed class TalkScreen : HubPage
     {
         public override string Id => "talk";
-        protected override string Title => "Talk";
+        protected override string Title => UiText.Get("camp/tile/talk");
 
         protected override void BuildBody(VisualElement body)
         {
@@ -642,8 +642,8 @@ namespace Convergence.App
                 string name = npc ? DialogueRunner.Npc(npcId) : C.TryClass(who)?.Name ?? who;
                 var own = npc ? new List<BondScene>() : TalkPartnerScreen.ScenesOf(scenes, who);
                 int fresh = (topic != null && !S.SeenDialogues.Contains(topic.Id) ? 1 : 0) + own.Count(b => b.Unlocked);
-                string value = fresh > 1 ? $"{fresh} new" : fresh == 1 ? "New!"
-                    : topic == null ? (own.Count > 0 ? "Nothing new" : "Nothing to say") : topic.Title ?? "";
+                string value = fresh > 1 ? UiText.Get("talk/fresh", ("n", fresh)) : fresh == 1 ? UiText.Get("talk/new")
+                    : topic == null ? UiText.Get(own.Count > 0 ? "talk/nothing-new" : "talk/nothing") : topic.Title ?? "";
                 Action open = own.Count > 0 ? () => App.Router.Push(new TalkPartnerScreen(who))
                     : (Action)(() => App.Router.Push(new DialogueScreen(topic, npc ? null : who, null)));
                 var row = Ui.MenuRow(name, value, open, list, null, topic != null || own.Count > 0);
@@ -665,7 +665,7 @@ namespace Convergence.App
                 Ui.Section("Together", list).name = "talk-together";
                 foreach (var b in together) TalkPartnerScreen.SceneRow(list, b, null);
             }
-            if (partners.Count == 0 && together.Count == 0) Ui.EmptyState(list, RowKind.Talk, "No one to talk to yet.", "talk-empty");
+            if (partners.Count == 0 && together.Count == 0) Ui.EmptyState(list, RowKind.Talk, UiText.Get("talk/empty"), "talk-empty");
             Ui.SelectFirst(list);
         }
     }

@@ -16,17 +16,17 @@ namespace Convergence.App
     public sealed class SummonHistoryScreen : HubPage
     {
         public override string Id => "summon-history";
-        protected override string Title => "Summon history";
+        protected override string Title => UiText.Get("summon/history/title");
         protected override string Backdrop => "cityruins";
 
         protected override void BuildBody(VisualElement body)
         {
             var pulls = S.Summon?.History ?? new List<PullRecord>();
-            var list = Ui.ListPanel(body, pulls.Count == 0 ? "Pulls" : $"Last {pulls.Count} pulls", "summon-history");
+            var list = Ui.ListPanel(body, pulls.Count == 0 ? UiText.Get("summon/history/pulls") : UiText.Get(pulls.Count == 1 ? "summon/history/last-one" : "summon/history/last", ("n", pulls.Count)), "summon-history");
             if (pulls.Count == 0)
             {
-                var state = Ui.EmptyState(list, RowKind.Summon, "No pulls yet. Each banner pull is kept here, newest first.");
-                RowIcon.IconButton("Summon", RowKind.Summon, () => App.Router.Pop(), "btn--small", Ui.Actions(state)).name = "summon-history-summon";
+                var state = Ui.EmptyState(list, RowKind.Summon, UiText.Get("summon/history/empty"));
+                RowIcon.IconButton(UiText.Get("summon/tab/summon"), RowKind.Summon, () => App.Router.Pop(), "btn--small", Ui.Actions(state)).name = "summon-history-summon";
                 return;
             }
             for (int i = 0; i < pulls.Count; i++)
@@ -39,7 +39,7 @@ namespace Convergence.App
                 Ui.Caption(SummonReveal.Badge(p, featured), col, p.Result == PullResult.New ? "gold" : "good");
                 string when = p.Utc.ToLocalTime().ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture);
                 string paid = string.IsNullOrEmpty(p.Paid) ? "" : " · " + p.Paid;
-                Ui.Caption($"{when} · {banner?.Name ?? p.BannerId ?? "Standard"}{paid}", col, "dim");
+                Ui.Caption($"{when} · {banner?.Name ?? p.BannerId ?? UiText.Get("summon/standard")}{paid}", col, "dim");
             }
         }
     }

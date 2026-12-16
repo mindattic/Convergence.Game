@@ -14,7 +14,7 @@ namespace Convergence.App
         protected override void Build(VisualElement root)
         {
             var col = Ui.El("fill col", root);
-            Ui.Header("Play a Drill", () => App.Router.Back(), col, out _);
+            Ui.Header(UiText.Get("drill/title"), () => App.Router.Back(), col, out _);
             var list = Ui.ListPanel(Ui.PageBody(col), null, "drill-list");
             var c = App.Content;
             var drills = c.Campaign?.Tutorial ?? new List<string>();
@@ -23,11 +23,11 @@ namespace Convergence.App
                 var stage = c.TryStage(drills[i]);
                 if (stage == null) continue;
                 string id = stage.Id;
-                var row = Ui.MenuRow($"Drill {i + 1} of {drills.Count}", stage.Name, () => App.Router.Replace(BattleScreen.Practice(id)), list);
+                var row = Ui.MenuRow(UiText.Get("drill/row", ("n", i + 1), ("max", drills.Count)), stage.Name, () => App.Router.Replace(BattleScreen.Practice(id)), list);
                 row.name = "drill-" + id;
                 row.KindIcon(RowKind.Stage);
             }
-            if (list.childCount == 0) Ui.EmptyState(list, RowKind.Stage, "No drills in this build yet. Back returns to Settings.", "drill-empty");
+            if (list.childCount == 0) Ui.EmptyState(list, RowKind.Stage, UiText.Get("drill/empty"), "drill-empty");
         }
     }
 }

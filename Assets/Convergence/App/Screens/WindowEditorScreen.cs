@@ -20,10 +20,10 @@ namespace Convergence.App
     public sealed class WindowEditorScreen : HubPage
     {
         public override string Id => "windows";
-        protected override string Title => "Windows";
+        protected override string Title => UiText.Get("windows/title");
 
-        private static readonly string[] TabNames = { "Presets", "Colors", "Texture", "Frame", "Tone" };
-        private static readonly string[] CornerNames = { "Top left", "Top right", "Bottom left", "Bottom right" };
+        private static string[] TabNames => new[] { UiText.Get("windows/tab/presets"), UiText.Get("windows/tab/colors"), UiText.Get("windows/tab/texture"), UiText.Get("windows/tab/frame"), UiText.Get("windows/tab/tone") };
+        private static string[] CornerNames => new[] { UiText.Get("windows/corner/top-left"), UiText.Get("windows/corner/top-right"), UiText.Get("windows/corner/bottom-left"), UiText.Get("windows/corner/bottom-right") };
 
         private WindowThemeDef draft;
         private string baseName;
@@ -67,13 +67,13 @@ namespace Convergence.App
             foot.name = "window-actions";
             foot.style.justifyContent = Justify.FlexEnd;
             Ui.Pad(foot, left: Space.S16, right: Space.S16);
-            var del = RowIcon.IconButton("Delete", RowKind.Close, Delete, "btn--danger", foot);
+            var del = RowIcon.IconButton(UiText.Get("common/delete"), RowKind.Close, Delete, "btn--danger", foot);
             del.name = "window-delete";
             Ui.El("", foot).style.flexGrow = 1;
-            var reset = RowIcon.IconButton("Reset", RowKind.NewGamePlus, Reset, null, foot);
+            var reset = RowIcon.IconButton(UiText.Get("windows/reset"), RowKind.NewGamePlus, Reset, null, foot);
             reset.name = "window-reset";
             Ui.SetEnabled(reset, dirty);
-            var save = RowIcon.IconButton("Save", RowKind.Save, Save, "btn--primary", foot); // GG-T751 (§26.7)
+            var save = RowIcon.IconButton(UiText.Get("windows/save"), RowKind.Save, Save, "btn--primary", foot); // GG-T751 (§26.7)
             save.name = "window-save";
             Ui.SetEnabled(del, BaseIsCustom);
         }
@@ -130,34 +130,34 @@ namespace Convergence.App
         {
             var box = Ui.El("col", body);
             box.name = "window-preview";
-            Ui.Tabs(new[] { "Items", "Magic", "Equip" }, previewTab, i => { previewTab = i; Rebuild(); }, box);
-            var w = Ui.Panel(box, $"{draft.Name}{(dirty ? " *" : "")}");
-            var line = Ui.Text("Sample text: the quick brown fox. ", "small", w);
+            Ui.Tabs(new[] { UiText.Get("camp/tile/items"), UiText.Get("windows/preview/magic"), UiText.Get("common/equip") }, previewTab, i => { previewTab = i; Rebuild(); }, box);
+            var w = Ui.Panel(box, dirty ? UiText.Get("windows/dirty", ("name", draft.Name)) : draft.Name);
+            var line = Ui.Text(UiText.Get("windows/preview/sample"), "small", w);
             line.style.whiteSpace = WhiteSpace.Normal;
             var stats = Ui.El("row", w);
-            Ui.Text("HP 340/340", "small grow", stats);
-            Ui.Text("1,250 G", "small gold", stats);
-            Ui.Text("A dim caption line", "small dim", w);
+            Ui.Text(UiText.Get("windows/preview/hp"), "small grow", stats);
+            Ui.Text(UiText.Get("windows/preview/gold"), "small gold", stats);
+            Ui.Text(UiText.Get("windows/preview/caption"), "small dim", w);
             var row = Ui.El("row window-sample-footer", w);
             row.style.justifyContent = Justify.FlexEnd;
-            RowIcon.IconButton("Cancel", RowKind.Close, null, null, row); // the sample dialog wears the real one's icons (GG-T751)
-            RowIcon.IconButton("Confirm", RowKind.Confirm, null, "btn--primary", row);
+            RowIcon.IconButton(UiText.Get("common/cancel"), RowKind.Close, null, null, row); // the sample dialog wears the real one's icons (GG-T751)
+            RowIcon.IconButton(UiText.Get("commit/confirm"), RowKind.Confirm, null, "btn--primary", row);
         }
 
         // ── Presets ─────────────────────────────────────────────────────────────────
 
         private void BuildPresets(VisualElement c)
         {
-            Ui.Section("Presets", c);
+            Ui.Section(UiText.Get("windows/tab/presets"), c);
             Grid(c, WindowThemes.Presets.Select(WindowThemes.Tuned), "preset");
             // GG-T1458: the premium themes, each locked until the account owns it (Wardrobe and the Shop's Cosmetics tab sell them).
             var premium = CosmeticLooks.OfKind(CosmeticKind.Theme).ToList();
             if (premium.Count > 0)
             {
-                Ui.Section("Premium", c);
+                Ui.Section(UiText.Get("season/premium"), c);
                 Grid(c, premium.Select(p => WindowThemes.Tuned(p.Theme)), "premium", n => !CosmeticLooks.Owns(CosmeticLooks.ThemeNamed(n)));
             }
-            Ui.Section(St.CustomThemes.Count > 0 ? $"Yours ({St.CustomThemes.Count}/{WindowThemeCatalog.MaxCustom})" : "Yours: edit any theme, then Save", c);
+            Ui.Section(St.CustomThemes.Count > 0 ? UiText.Get("windows/yours", ("n", St.CustomThemes.Count), ("max", WindowThemeCatalog.MaxCustom)) : UiText.Get("windows/yours-empty"), c);
             if (St.CustomThemes.Count > 0) Grid(c, St.CustomThemes, "custom");
 
             var row = Ui.El("row window-name-row", c);
@@ -259,7 +259,7 @@ namespace Convergence.App
                 if (!Valid(copy)) return;
                 int i = St.CustomThemes.FindIndex(t => t.Name == baseName);
                 St.CustomThemes[i] = copy;
-                Commit(copy, $"Saved {copy.Name}");
+                Commit(copy, UiText.Get("windows/saved", ("name", copy.Name)));
             }
             else SaveAsNew(NextName());
         }
@@ -276,7 +276,7 @@ namespace Convergence.App
             if (!Valid(copy)) return;
             St.CustomThemes.Add(copy);
             typedName = null; // the next save offers a fresh name
-            Commit(copy, $"Saved {name}");
+            Commit(copy, UiText.Get("windows/saved", ("name", name)));
         }
 
         private bool Valid(WindowThemeDef t)
@@ -336,7 +336,7 @@ namespace Convergence.App
         private void BuildColors(VisualElement c)
         {
             var g = draft.Gradient;
-            Option("Gradient", ModeLabel(g.Mode), () => { CycleMode(); ChangedAndRebuild(); }, c, "window-mode");
+            Option(UiText.Get("windows/gradient"), ModeLabel(g.Mode), () => { CycleMode(); ChangedAndRebuild(); }, c, "window-mode");
             if (g.Mode == WindowThemeCatalog.Corners)
             {
                 // Four chips laid out like the corners they colour (FF7's window config).
@@ -353,31 +353,31 @@ namespace Convergence.App
             else
             {
                 if (g.Mode == WindowThemeCatalog.Linear)
-                    Slider(c, "Angle", "window-angle", 0, 359, Mathf.RoundToInt(g.Angle), v => $"{v}°", v => { g.Angle = v; Changed(); });
+                    Slider(c, UiText.Get("windows/angle"), "window-angle", 0, 359, Mathf.RoundToInt(g.Angle), v => $"{v}°", v => { g.Angle = v; Changed(); });
                 else
                 {
                     g.Center ??= new[] { 0.5f, 0.5f };
-                    Slider(c, "Center X", "window-center-x", 0, 100, Mathf.RoundToInt(g.Center[0] * 100), v => $"{v}%", v => { g.Center[0] = v / 100f; Changed(); });
-                    Slider(c, "Center Y", "window-center-y", 0, 100, Mathf.RoundToInt(g.Center[1] * 100), v => $"{v}%", v => { g.Center[1] = v / 100f; Changed(); });
+                    Slider(c, UiText.Get("windows/center-x"), "window-center-x", 0, 100, Mathf.RoundToInt(g.Center[0] * 100), v => $"{v}%", v => { g.Center[0] = v / 100f; Changed(); });
+                    Slider(c, UiText.Get("windows/center-y"), "window-center-y", 0, 100, Mathf.RoundToInt(g.Center[1] * 100), v => $"{v}%", v => { g.Center[1] = v / 100f; Changed(); });
                 }
-                Option("Stops", g.Stops.Count.ToString(), () => { CycleStops(); ChangedAndRebuild(); }, c, "window-stops");
+                Option(UiText.Get("windows/stops"), g.Stops.Count.ToString(), () => { CycleStops(); ChangedAndRebuild(); }, c, "window-stops");
                 var row = Ui.El("row window-theme-grid", c);
                 row.style.flexWrap = Wrap.Wrap;
                 sel = Mathf.Clamp(sel, 0, g.Stops.Count - 1);
                 for (int i = 0; i < g.Stops.Count; i++)
                 {
                     int k = i;
-                    Chip(row, $"Stop {i + 1}", () => g.Stops[k].Color, g.Stops.Count, sel == i, () => { sel = k; Rebuild(); }, "window-stop-" + i);
+                    Chip(row, UiText.Get("windows/stop", ("n", i + 1)), () => g.Stops[k].Color, g.Stops.Count, sel == i, () => { sel = k; Rebuild(); }, "window-stop-" + i);
                 }
                 var s = g.Stops[sel];
                 int lo = sel == 0 ? 0 : Mathf.CeilToInt(g.Stops[sel - 1].At * 100), hi = sel == g.Stops.Count - 1 ? 100 : Mathf.FloorToInt(g.Stops[sel + 1].At * 100);
-                Slider(c, "Position", "window-stop-at", lo, Math.Max(lo, hi), Mathf.RoundToInt(s.At * 100), v => $"{v}%", v => { s.At = v / 100f; Changed(); });
-                ColorEditor(c, $"Stop {sel + 1}", () => s.Color, v => s.Color = v);
+                Slider(c, UiText.Get("windows/position"), "window-stop-at", lo, Math.Max(lo, hi), Mathf.RoundToInt(s.At * 100), v => $"{v}%", v => { s.At = v / 100f; Changed(); });
+                ColorEditor(c, UiText.Get("windows/stop", ("n", sel + 1)), () => s.Color, v => s.Color = v);
             }
-            Slider(c, "Grain", "window-grain", 0, 30, Mathf.RoundToInt(g.Grain * 100), v => $"{v}%", v => { g.Grain = v / 100f; Changed(); });
+            Slider(c, UiText.Get("windows/grain"), "window-grain", 0, 30, Mathf.RoundToInt(g.Grain * 100), v => $"{v}%", v => { g.Grain = v / 100f; Changed(); });
         }
 
-        private static string ModeLabel(string m) => m == WindowThemeCatalog.Corners ? "4 corners" : m == WindowThemeCatalog.Radial ? "Radial" : "Linear";
+        private static string ModeLabel(string m) => UiText.Get(m == WindowThemeCatalog.Corners ? "windows/mode/corners" : m == WindowThemeCatalog.Radial ? "windows/mode/radial" : "windows/mode/linear");
 
         private void CycleMode()
         {
@@ -460,48 +460,50 @@ namespace Convergence.App
                 }, "ui.select");
             }
             if (x == null) return;
-            Slider(c, "Opacity", "window-tex-opacity", 0, 100, Mathf.RoundToInt(x.Opacity * 100), v => $"{v}%", v => { x.Opacity = v / 100f; Changed(); });
-            Option("Blend", BlendLabel(x.Blend), () =>
+            Slider(c, UiText.Get("windows/opacity"), "window-tex-opacity", 0, 100, Mathf.RoundToInt(x.Opacity * 100), v => $"{v}%", v => { x.Opacity = v / 100f; Changed(); });
+            Option(UiText.Get("windows/blend"), BlendLabel(x.Blend), () =>
             {
                 int i = Array.IndexOf(WindowThemeCatalog.Blends, x.Blend);
                 x.Blend = WindowThemeCatalog.Blends[(i + 1) % WindowThemeCatalog.Blends.Length];
                 ChangedAndRebuild();
             }, c, "window-tex-blend");
-            Slider(c, "Scale", "window-tex-scale", 25, 400, Mathf.RoundToInt(x.Scale * 100), v => $"{v}%", v => { x.Scale = v / 100f; Changed(); });
+            Slider(c, UiText.Get("windows/scale"), "window-tex-scale", 25, 400, Mathf.RoundToInt(x.Scale * 100), v => $"{v}%", v => { x.Scale = v / 100f; Changed(); });
         }
 
         /// <summary>The blend each texture reads best in when first picked: stars glow (screen), lines and weave shade
         /// (multiply), the rest push both ways (overlay).</summary>
         private static string DefaultBlend(string id) => id == "stars" ? "screen" : id == "scanlines" ? "multiply" : id != null && id.StartsWith(WindowThemeCatalog.FilePrefix) ? "normal" : "overlay";
         private static float DefaultOpacity(string id) => id == "stars" ? 0.9f : 0.5f;
-        private static string BlendLabel(string b) => string.IsNullOrEmpty(b) ? "Overlay" : char.ToUpperInvariant(b[0]) + b.Substring(1);
+        private static string BlendLabel(string b) => string.IsNullOrEmpty(b) ? UiText.Get("windows/blend-overlay") : char.ToUpperInvariant(b[0]) + b.Substring(1);
 
         // ── Frame ───────────────────────────────────────────────────────────────────
 
-        private static readonly string[] FrameColorNames1 = { "Frame" }, FrameColorNames2 = { "Light edge", "Dark edge" }, FrameColorNames3 = { "Light edge", "Sides", "Dark edge" };
+        private static string[] FrameColorNames1 => new[] { UiText.Get("windows/tab/frame") };
+        private static string[] FrameColorNames2 => new[] { UiText.Get("windows/edge/light"), UiText.Get("windows/edge/dark") };
+        private static string[] FrameColorNames3 => new[] { UiText.Get("windows/edge/light"), UiText.Get("windows/edge/sides"), UiText.Get("windows/edge/dark") };
 
         private void BuildFrame(VisualElement c)
         {
             var f = draft.Frame ??= new WindowFrameDef();
-            Option("Frame style", StyleLabel(f.Style), () =>
+            Option(UiText.Get("windows/frame-style"), StyleLabel(f.Style), () =>
             {
                 int i = Array.IndexOf(WindowThemeCatalog.FrameStyles, f.Style);
                 f.Style = WindowThemeCatalog.FrameStyles[(i + 1) % WindowThemeCatalog.FrameStyles.Length];
                 ChangedAndRebuild();
             }, c, "window-frame-style");
             int n = f.Colors?.Length ?? 0;
-            Option("Frame colours", n == 0 ? "Style's own" : n == 1 ? "Solid" : n == 2 ? "Bevel" : "Bevel, 3 tones", () =>
+            Option(UiText.Get("windows/frame-colours"), UiText.Get(n == 0 ? "windows/frame/own" : n == 1 ? "windows/frame/solid" : n == 2 ? "windows/frame/bevel" : "windows/frame/bevel-3"), () =>
             {
                 f.Colors = n == 0 ? new[] { "#FFFFFF" } : n == 1 ? new[] { "#F2F2F6", "#6A6A72" } : n == 2 ? new[] { f.Colors[0], "#B0B0B8", f.Colors[1] } : null;
                 frameSel = 0;
                 ChangedAndRebuild();
             }, c, "window-frame-colors");
-            Option("Accent", draft.Accent == null ? "From the gradient" : "Custom", () =>
+            Option(UiText.Get("windows/accent"), UiText.Get(draft.Accent == null ? "windows/accent-derived" : "windows/custom"), () =>
             {
                 draft.Accent = draft.Accent == null ? WindowThemes.HexOf(WindowThemes.DerivedAccent(draft)) : null;
                 ChangedAndRebuild();
             }, c, "window-accent");
-            Option("Text colour", draft.Text == null ? "Default" : "Custom", () =>
+            Option(UiText.Get("windows/text-colour"), UiText.Get(draft.Text == null ? "windows/default" : "windows/custom"), () =>
             {
                 draft.Text = draft.Text == null ? "#FFFFFF" : null;
                 ChangedAndRebuild();
@@ -511,8 +513,8 @@ namespace Convergence.App
             var targets = new List<(string label, Func<string> get, Action<string> set)>();
             var names = n == 1 ? FrameColorNames1 : n == 2 ? FrameColorNames2 : FrameColorNames3;
             for (int i = 0; i < n; i++) { int k = i; targets.Add((names[i], () => f.Colors[k], v => f.Colors[k] = v)); }
-            if (draft.Accent != null) targets.Add(("Accent", () => draft.Accent, v => draft.Accent = v));
-            if (draft.Text != null) targets.Add(("Text", () => draft.Text, v => draft.Text = v));
+            if (draft.Accent != null) targets.Add((UiText.Get("windows/accent"), () => draft.Accent, v => draft.Accent = v));
+            if (draft.Text != null) targets.Add((UiText.Get("windows/text"), () => draft.Text, v => draft.Text = v));
             if (targets.Count == 0) return;
             frameSel = Mathf.Clamp(frameSel, 0, targets.Count - 1);
             var row = Ui.El("row window-theme-grid", c);
@@ -526,7 +528,7 @@ namespace Convergence.App
             ColorEditor(c, t.label, t.get, t.set);
         }
 
-        private static string StyleLabel(string s) => string.IsNullOrEmpty(s) ? "Classic" : char.ToUpperInvariant(s[0]) + s.Substring(1);
+        private static string StyleLabel(string s) => string.IsNullOrEmpty(s) ? UiText.Get("windows/style-classic") : char.ToUpperInvariant(s[0]) + s.Substring(1);
 
         // ── Tone (GG-T563) ──────────────────────────────────────────────────────────
 
@@ -538,16 +540,16 @@ namespace Convergence.App
         /// pristine), a custom theme's into the theme itself.</summary>
         private void BuildTone(VisualElement c)
         {
-            Ui.Section("Display", c);
+            Ui.Section(UiText.Get("windows/display"), c);
             string Fmt(int v) => (v / (float)ToneSteps).ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
             int Pos(float v) => Mathf.RoundToInt(v * ToneSteps);
             var tone = draft.Tone;
-            Slider(c, "Brightness", "window-brightness", 0, ToneSteps, Pos(tone.Brightness), Fmt, v => SetTone(b: v / (float)ToneSteps), mark: ToneMid);
-            Slider(c, "Contrast", "window-contrast", 0, ToneSteps, Pos(tone.Contrast), Fmt, v => SetTone(k: v / (float)ToneSteps), mark: ToneMid);
-            Slider(c, "Gamma", "window-gamma", 0, ToneSteps, Pos(tone.Gamma), Fmt, v => SetTone(g: v / (float)ToneSteps), mark: ToneMid);
+            Slider(c, UiText.Get("windows/brightness"), "window-brightness", 0, ToneSteps, Pos(tone.Brightness), Fmt, v => SetTone(b: v / (float)ToneSteps), mark: ToneMid);
+            Slider(c, UiText.Get("windows/contrast"), "window-contrast", 0, ToneSteps, Pos(tone.Contrast), Fmt, v => SetTone(k: v / (float)ToneSteps), mark: ToneMid);
+            Slider(c, UiText.Get("windows/gamma"), "window-gamma", 0, ToneSteps, Pos(tone.Gamma), Fmt, v => SetTone(g: v / (float)ToneSteps), mark: ToneMid);
             var row = Ui.El("row window-tone-footer", c);
             row.style.justifyContent = Justify.FlexEnd;
-            var reset = RowIcon.IconButton("Reset", RowKind.NewGamePlus, () => { SetTone(WindowTone.Neutral, WindowTone.Neutral, WindowTone.Neutral); Rebuild(); }, null, row);
+            var reset = RowIcon.IconButton(UiText.Get("windows/reset"), RowKind.NewGamePlus, () => { SetTone(WindowTone.Neutral, WindowTone.Neutral, WindowTone.Neutral); Rebuild(); }, null, row);
             reset.name = "window-tone-reset";
             void ShowReset() => Ui.SetEnabled(reset, !draft.Tone.IsNeutral);
             ShowReset();
@@ -627,9 +629,9 @@ namespace Convergence.App
                 set(WindowThemeCatalog.Hex((v >> 16) & 0xFF, (v >> 8) & 0xFF, v & 0xFF));
                 Changed();
             }
-            Slider(c, "R", "window-r", 0, 255, Channel(16), v => v.ToString(), v => SetChannel(16, v), Palette.Enemy);
-            Slider(c, "G", "window-g", 0, 255, Channel(8), v => v.ToString(), v => SetChannel(8, v), Palette.Good);
-            Slider(c, "B", "window-b", 0, 255, Channel(0), v => v.ToString(), v => SetChannel(0, v), Palette.Hero);
+            Slider(c, UiText.Get("windows/channel-r"), "window-r", 0, 255, Channel(16), v => v.ToString(), v => SetChannel(16, v), Palette.Enemy);
+            Slider(c, UiText.Get("windows/channel-g"), "window-g", 0, 255, Channel(8), v => v.ToString(), v => SetChannel(8, v), Palette.Good);
+            Slider(c, UiText.Get("windows/channel-b"), "window-b", 0, 255, Channel(0), v => v.ToString(), v => SetChannel(0, v), Palette.Hero);
         }
 
         /// <summary>A labelled slider: − and + buttons (one step) either side of a track that follows a drag or a tap.

@@ -13,7 +13,7 @@ namespace Convergence.App
     public sealed class SummonScreen : HubPage
     {
         public override string Id => "summon";
-        protected override string Title => "Recruit";
+        protected override string Title => UiText.Get("summon/recruit");
         protected override string Backdrop => "cityruins";
 
         /// <summary>The open tab: one per open banner (<see cref="Gacha.Open"/>), then Recruit.</summary>
@@ -22,7 +22,7 @@ namespace Convergence.App
         /// <summary>The first visit's Tickets (GG-T1604), named under the wallet for as long as the page is open (GG-T2156).</summary>
         private int starterGrant;
 
-        private string StarterLine => $"The circle gives you {TicketText.Of(starterGrant)} to begin with.";
+        private string StarterLine => UiText.Get("summon/starter", ("tickets", TicketText.Of(starterGrant)));
 
         /// <summary>The Recruit tab's Summon | Mercenaries switch (GG-T1964), atop both pages; a page not open yet is
         /// locked with its unlock hint.</summary>
@@ -30,7 +30,7 @@ namespace Convergence.App
         {
             var app = GameApp.I;
             Func<int, string> hint = i => CampUnlocks.StationHint(app.Content, i == 0 ? CampUnlocks.Summon : CampUnlocks.Bounties);
-            Ui.Tabs(new[] { "Summon", "Mercenaries" }, active, i => { if (i != active) app.Router.Replace(i == 0 ? new SummonScreen() : (GameScreen)new MercenaryScreen()); }, body,
+            Ui.Tabs(new[] { UiText.Get("summon/tab/summon"), UiText.Get("camp/tile/mercenaries") }, active, i => { if (i != active) app.Router.Replace(i == 0 ? new SummonScreen() : (GameScreen)new MercenaryScreen()); }, body,
                 i => i == 0 ? !CampUnlocks.SummonOpen(app.Save) : !Mercenaries.Open(app.Save), i => app.Toast(hint(i))).name = "recruit-tabs";
         }
 
@@ -42,7 +42,7 @@ namespace Convergence.App
             if (starter > 0) { App.Persist(); starterGrant = starter; }
             var banners = Gacha.Open(C, DateTime.UtcNow);
             if (starter > 0 && banners.Count == 0) App.Toast(StarterLine);
-            var names = banners.Select(TabName).Append("Recruit").ToArray();
+            var names = banners.Select(TabName).Append(UiText.Get("summon/recruit")).ToArray();
             if (tab >= names.Length) tab = 0;
             Ui.Tabs(names, tab, i => { tab = i; Refresh(); }, body).name = "summon-tabs";
             if (tab < banners.Count) Banner(body, banners[tab], busy);
@@ -50,14 +50,14 @@ namespace Convergence.App
         }
 
         private string TabName(BannerDef b) => b.Kind == BannerKind.Standard
-            ? "Standard"
+            ? UiText.Get("summon/standard")
             : string.Join(" & ", b.Featured.Select(id => C.TryClass(id)?.Name ?? id));
 
         /// <summary>"3d 4h", "5h 12m", "9m 30s": the time left on a Featured banner.</summary>
         internal static string Left(TimeSpan t) =>
-            t.TotalDays >= 1 ? $"{(int)t.TotalDays}d {t.Hours}h"
-            : t.TotalHours >= 1 ? $"{(int)t.TotalHours}h {t.Minutes}m"
-            : $"{Math.Max(0, t.Minutes)}m {Math.Max(0, t.Seconds)}s";
+            t.TotalDays >= 1 ? UiText.Get("summon/left/days", ("d", (int)t.TotalDays), ("h", t.Hours))
+            : t.TotalHours >= 1 ? UiText.Get("summon/left/hours", ("h", (int)t.TotalHours), ("m", t.Minutes))
+            : UiText.Get("summon/left/minutes", ("m", Math.Max(0, t.Minutes)), ("s", Math.Max(0, t.Seconds)));
 
         /// <summary>A banner's tab (§25.10.3, GG-T1428): one window filling the column down to the pull row, its spare height
         /// the banner's art (the featured heroes' portraits, or every hero who may answer on Standard), then the odds said
@@ -72,16 +72,16 @@ namespace Convergence.App
             odds.name = "summon-odds";
             odds.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             var closes = Gacha.Closes(C, b, DateTime.UtcNow);
-            var ends = Ui.Caption(closes is DateTime at ? "Ends in " + Left(at - DateTime.UtcNow) : "Always open", w, "gold");
+            var ends = Ui.Caption(closes is DateTime at ? UiText.Get("summon/ends-in", ("left", Left(at - DateTime.UtcNow))) : UiText.Get("summon/always-open"), w, "gold");
             ends.name = "summon-ends";
             if (closes is DateTime close)
                 ends.schedule.Execute(() =>
                 {
                     var left = close - DateTime.UtcNow;
                     if (left <= TimeSpan.Zero) { Refresh(); return; }
-                    ends.text = "Ends in " + Left(left);
+                    ends.text = UiText.Get("summon/ends-in", ("left", Left(left)));
                 }).Every(1000);
-            if (b.Kind != BannerKind.Featured) Ui.Para($"A hero you already have comes as an {Gacha.EchoName}.", w, "dim");
+            if (b.Kind != BannerKind.Featured) Ui.Para(UiText.Get("summon/echo-note", ("echo", Gacha.EchoName)), w, "dim");
             if (starterGrant > 0) Ui.Para(StarterLine, w, "gold").name = "summon-starter";
             RatesRow(w, b, stage);
 
@@ -89,7 +89,7 @@ namespace Convergence.App
             if (!LootBoxPolicy.PaidAllowed) Ui.Para(LootBoxPolicy.OffLine, w, "dim").name = "summon-paid-off"; // GG-T1433
             else if (Gacha.Price(S, b, 1).shards > 0 && diamonds < b.PullShards)
             {
-                Ui.Para($"Short of {ShardText.Plural}, the rest is paid in gold at the exchange rate.", w, "dim");
+                Ui.Para(UiText.Get("summon/short-gold", ("shards", ShardText.Plural)), w, "dim");
                 RowIcon.IconButton(ShardText.Store, RowKind.Diamond, DiamondStores.Open, "btn--small", Ui.Actions(w)).name = "summon-diamond-store"; // GG-T750
             }
 
@@ -119,11 +119,11 @@ namespace Convergence.App
         private string ShortPay(int tickets, int shards)
         {
             var parts = new List<string>();
-            if (tickets > 0) parts.Add(CountText.Of(tickets, "Ticket", "Tickets"));
+            if (tickets > 0) parts.Add(UiText.Get(tickets == 1 ? "summon/tickets-one" : "summon/tickets", ("n", Ui.Count(tickets))));
             if (shards > 0)
             {
                 var (qd, qg) = DiamondExchange.Quote(S, shards);
-                if (qd > 0) parts.Add(CountText.Of(qd, "Shard", "Shards"));
+                if (qd > 0) parts.Add(UiText.Get(qd == 1 ? "summon/shards-one" : "summon/shards", ("n", Ui.Count(qd))));
                 if (qg > 0) parts.Add(Ui.Gold(qg));
             }
             return string.Join(" + ", parts);
@@ -148,7 +148,7 @@ namespace Convergence.App
                 Pull(b, count);
             }, classes, row, confirmTap: canPull);
             if (canPull)
-                Ui.Commit(btn, () => $"Pay {pay} for {(count == 1 ? "a pull" : $"{count} pulls")} on {b.Name}. {RatesLine(b, Gacha.Odds(C, S, b))}", always: true);
+                Ui.Commit(btn, () => UiText.Get(count == 1 ? "summon/pay-one" : "summon/pay", ("pay", pay), ("n", count), ("banner", b.Name), ("rates", RatesLine(b, Gacha.Odds(C, S, b)))), always: true);
             btn.style.flexGrow = 1; btn.style.flexShrink = 1; btn.style.flexBasis = 0; // the footer's buttons share its width
             Ui.SetEnabled(btn,!busy && !S.TestMode && Gacha.Pool(C, S, b).Count > 0 && LootBoxPolicy.Allows(S, b, count).Ok);
             return btn;
@@ -164,7 +164,7 @@ namespace Convergence.App
                 var r = Gacha.Pull(C, S, b, count, now, out var job);
                 if (r.Ok) pulls = S.Summon.History.Take(count).Reverse().ToList();
                 return (r, job);
-            }, count == 1 ? "The circle reaches out" : $"The circle reaches out {count} times", r =>
+            }, UiText.Get(count == 1 ? "summon/reaching-one" : "summon/reaching", ("n", count)), r =>
             {
                 if (!r.Ok || pulls == null) { Refresh(); return; }
                 SummonReveal.Show(pulls, b, () => VariantPicker.ShowPending(Refresh)); // GG-T532: then pick their look
@@ -175,14 +175,14 @@ namespace Convergence.App
         /// hero's chance, or the even chance of each hero.</summary>
         private string RatesLine(BannerDef b, List<DrawOdds> odds)
         {
-            if (odds.Count == 0) return "No one is left to answer";
+            if (odds.Count == 0) return UiText.Get("summon/rates/none");
             if (b.Kind == BannerKind.Featured && b.Featured.Count > 0)
             {
                 int others = odds.Count(o => !b.Featured.Contains(o.ClassId, StringComparer.OrdinalIgnoreCase));
-                string share = $"{TabName(b)} answers {OddsText.Percent(b.FeaturedShare)} of the pulls";
-                return others == 0 ? share : $"{share}; each of the other {others} heroes {odds[odds.Count - 1].Label}";
+                string share = UiText.Get("summon/rates/share", ("name", TabName(b)), ("pct", OddsText.Percent(b.FeaturedShare)));
+                return others == 0 ? share : UiText.Get(others == 1 ? "summon/rates/others-one" : "summon/rates/others", ("share", share), ("n", others), ("odds", odds[odds.Count - 1].Label));
             }
-            return $"Any of {odds.Count} heroes may answer, each {odds[0].Label}";
+            return UiText.Get(odds.Count == 1 ? "summon/rates/any-one" : "summon/rates/any", ("n", odds.Count), ("odds", odds[0].Label));
         }
 
         /// <summary>The banner's art in the window's spare height (GG-T2418): the featured heroes' portraits side by side,
@@ -257,20 +257,21 @@ namespace Convergence.App
                 var r = Ui.El("row", list);
                 r.name = $"summon-odds-{o.ClassId}";
                 bool featured = b.Featured.Contains(o.ClassId, StringComparer.OrdinalIgnoreCase);
-                Ui.Caption((def != null ? $"{def.Name} · {def.Role}" : o.ClassId) + (featured ? " · Featured" : ""), r, featured ? "gold grow" : "grow");
+                var hero = def != null ? UiText.Get("summon/odds/hero", ("name", def.Name), ("role", def.Role)) : o.ClassId;
+                Ui.Caption(featured ? UiText.Get("summon/odds/featured", ("hero", hero)) : hero, r, featured ? "gold grow" : "grow");
                 Ui.Caption(o.Label, r, "dim");
             }
-            Ui.Caption($"A hero you already have comes as an {Gacha.EchoName} (+{Gacha.EchoSp} SP).", list, "dim");
+            Ui.Caption(UiText.Get("summon/echo-note-sp", ("echo", Gacha.EchoName), ("sp", Gacha.EchoSp)), list, "dim");
             Button toggle = null;
-            toggle = RowIcon.IconButton("Rates", RowKind.Menu, () =>
+            toggle = RowIcon.IconButton(UiText.Get("summon/rates/show"), RowKind.Menu, () =>
             {
                 bool open = list.style.display == DisplayStyle.None;
                 list.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
                 stage.style.display = open ? DisplayStyle.None : DisplayStyle.Flex;
-                toggle.Q<Label>().text = open ? "Hide rates" : "Rates"; // GG-T750: the IconButton's label, not Button.text
+                toggle.Q<Label>().text = UiText.Get(open ? "summon/rates/hide" : "summon/rates/show"); // GG-T750: the IconButton's label, not Button.text
             }, "btn--small", row);
             toggle.name = "summon-odds-btn";
-            var history = RowIcon.IconButton("History", RowKind.Menu, () => App.Router.Push(new SummonHistoryScreen()), "btn--small", row);
+            var history = RowIcon.IconButton(UiText.Get("summon/history/button"), RowKind.Menu, () => App.Router.Push(new SummonHistoryScreen()), "btn--small", row);
             history.name = "summon-history-btn";
             foreach (var btn in new[] { toggle, history }) { btn.style.flexGrow = 1; btn.style.flexShrink = 1; btn.style.flexBasis = 0; }
         }
@@ -280,8 +281,8 @@ namespace Convergence.App
         {
             int price = Summon.Price(C, S);
             var tag = Paywall.Tag(C, PaywallKind.Summon, S);
-            var list = Ui.ListPanel(body, "Heroes who answer", "summon-pool");
-            Ui.Para($"Summon a hero to your side ({tag}). The circle takes a moment to answer.", list, "dim");
+            var list = Ui.ListPanel(body, UiText.Get("summon/pool/title"), "summon-pool");
+            Ui.Para(UiText.Get("summon/pool/intro", ("tag", tag)), list, "dim");
             foreach (var d in Summon.Pool(C, S).Where(d => Features.Offers(d.Id)))
             {
                 var def = d;
@@ -289,9 +290,9 @@ namespace Convergence.App
                 Ui.Card(list, d.Id, d.Name, out var col);
                 GlossaryText.Create(d.Card ?? d.Description ?? "", "kit-text dim", col);
                 bool canRecruit = !owned && !busy && S.Gold >= price;
-                var b = RowIcon.IconButton(owned ? "Joined" : "Recruit", RowKind.Confirm, () =>
-                    TimedJobView.Begin(now => (Summon.BeginRecruit(C, S, def.Id, now, out var job), job), $"Summoning {def.Name}", _ => VariantPicker.ShowPending(Refresh)), "btn--small", Ui.Actions(col), confirmTap: canRecruit); // GG-T532: then pick their look
-                if (canRecruit) Ui.Commit(b, () => $"Pay {Ui.Gold(price)} to summon {def.Name}", always: true); // GG-T2784: the OK bar, not a modal
+                var b = RowIcon.IconButton(UiText.Get(owned ? "summon/pool/joined" : "summon/recruit"), RowKind.Confirm, () =>
+                    TimedJobView.Begin(now => (Summon.BeginRecruit(C, S, def.Id, now, out var job), job), UiText.Get("summon/pool/summoning", ("name", def.Name)), _ => VariantPicker.ShowPending(Refresh)), "btn--small", Ui.Actions(col), confirmTap: canRecruit); // GG-T532: then pick their look
+                if (canRecruit) Ui.Commit(b, () => UiText.Get("summon/pool/pay", ("gold", Ui.Gold(price)), ("name", def.Name)), always: true); // GG-T2784: the OK bar, not a modal
                 Ui.SetEnabled(b, canRecruit);
             }
         }

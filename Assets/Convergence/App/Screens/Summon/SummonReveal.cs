@@ -41,7 +41,7 @@ namespace Convergence.App
             Button skip = null;
             if (shown.Count > 1)
             {
-                skip = Ui.Button("Skip", () => Summary(), "btn--small", veil);
+                skip = Ui.Button(UiText.Get("common/skip"), () => Summary(), "btn--small", veil);
                 skip.name = "summon-reveal-skip";
                 skip.style.position = Position.Absolute;
                 skip.style.top = GameApp.SafeTop + Space.S24; // GG-T2835: inside the insets
@@ -87,7 +87,7 @@ namespace Convergence.App
                 var name = Ui.Text(def.Name, "title shadow" + (featured ? " gold" : ""), stage);
                 name.style.marginTop = Space.S8;
                 var role = Ui.Text(Line(def, p), "h2 shadow", stage);
-                var tap = Ui.Text(shown.Count > 1 ? $"{at + 1} of {shown.Count} · Tap to continue" : "Tap to continue", "small dim", stage);
+                var tap = Ui.Text(shown.Count > 1 ? UiText.Get("summon/reveal/tap-of", ("at", at + 1), ("n", shown.Count)) : UiText.Get("summon/reveal/tap"), "small dim", stage);
                 tap.name = "summon-reveal-tap";
                 tap.style.marginTop = Space.S48;
                 settle = () =>
@@ -138,7 +138,7 @@ namespace Convergence.App
                 veil.style.backgroundColor = dim;
                 skip?.RemoveFromHierarchy();
                 stage.name = "summon-reveal-summary";
-                Ui.Text("The circle answered", "h2 shadow gold", stage).style.marginBottom = Space.S16;
+                Ui.Text(UiText.Get("summon/reveal/answered"), "h2 shadow gold", stage).style.marginBottom = Space.S16;
                 var grid = Ui.El("row", stage);
                 grid.style.flexWrap = Wrap.Wrap;
                 grid.style.justifyContent = Justify.Center;
@@ -158,7 +158,7 @@ namespace Convergence.App
                     Ui.Caption(app.Content.TryClass(p.ClassId)?.Name ?? p.ClassId, cell, featured ? "gold" : null);
                     Ui.Caption(Badge(p, featured), cell, p.Result == PullResult.New ? "gold" : "dim");
                 }
-                var done = Ui.Button("Continue", Close, "btn--primary", Ui.Actions(stage));
+                var done = Ui.Button(UiText.Get("common/continue"), Close, "btn--primary", Ui.Actions(stage));
                 done.name = "summon-reveal-done";
                 done.RegisterCallback<ClickEvent>(e => e.StopPropagation());
                 if (!calm) app.StartCoroutine(Tween.Fade(grid, 0f, 1f, Timing.Standard));
@@ -171,12 +171,12 @@ namespace Convergence.App
         /// <summary>"New", "New · Featured", "Echo +1 SP", "+5 Ticket fragments".</summary>
         internal static string Badge(PullRecord p, bool featured) => p.Result switch
         {
-            PullResult.New => featured ? "New · Featured" : "New",
-            PullResult.Echo => $"{Gacha.EchoName} +{Gacha.EchoSp} SP",
-            _ => $"+{p.Fragments} {TicketText.Fragments}",
+            PullResult.New => UiText.Get(featured ? "summon/badge/new-featured" : "summon/badge/new"),
+            PullResult.Echo => UiText.Get("summon/badge/echo", ("echo", Gacha.EchoName), ("sp", Gacha.EchoSp)),
+            _ => UiText.Get("summon/badge/fragments", ("n", p.Fragments), ("fragments", TicketText.Fragments)),
         };
 
         private static string Line(ClassDef def, PullRecord p) =>
-            p.Result == PullResult.New ? $"{def.Role} · answers the circle" : $"{def.Role} · answers again";
+            UiText.Get(p.Result == PullResult.New ? "summon/reveal/answers" : "summon/reveal/answers-again", ("role", def.Role));
     }
 }

@@ -34303,6 +34303,104 @@
         "context": "toast: seven taps on the version unlocked them"
       }
     },
+    "ui:dialogue/bond/moved": {
+      "key": "ui:dialogue/bond/moved",
+      "id": "description-ui-dialogue-bond-moved",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:eaf21f7e7ec169d2afc39bd30c02b1807a85ea7c73e805f869a008ecf231ddbe",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{what} {n}",
+        "context": "dialogue bond chip with the signed change"
+      }
+    },
+    "ui:dialogue/bond/pair": {
+      "key": "ui:dialogue/bond/pair",
+      "id": "description-ui-dialogue-bond-pair",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:58c5bea3adc880daa0b12367e44182cbeda6ee47a4997a47960ba5aec74525cc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{a} & {b}",
+        "context": "dialogue bond chip, a pair"
+      }
+    },
+    "ui:dialogue/bond/tier-up": {
+      "key": "ui:dialogue/bond/tier-up",
+      "id": "description-ui-dialogue-bond-tier-up",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cfca5c3c0ec2b2313d7d06e6f37dc2ce7554e39ec6330b6dda9336201b092ad4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tier {n}!",
+        "context": "dialogue bond chip, a new tier"
+      }
+    },
+    "ui:dialogue/bond/trust": {
+      "key": "ui:dialogue/bond/trust",
+      "id": "description-ui-dialogue-bond-trust",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7cebdffbe7a6168441bf2a68b67781fc33364d91d345b88f8439c779fb1ab012",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name}'s Trust",
+        "context": "dialogue bond chip, one hero's Trust"
+      }
+    },
+    "ui:drill/empty": {
+      "key": "ui:drill/empty",
+      "id": "description-ui-drill-empty",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:39a54c47d6d9b146695c02d90814dfb6500f8db4596a2d77fe622d53511c06f9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No drills in this build yet. Back returns to Settings.",
+        "context": "drill picker empty state"
+      }
+    },
+    "ui:drill/row": {
+      "key": "ui:drill/row",
+      "id": "description-ui-drill-row",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:be750f859acaade32805118ebd93005e7105050f706ad95329a0e95ff6da4745",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Drill {n} of {max}",
+        "context": "drill picker row"
+      }
+    },
+    "ui:drill/title": {
+      "key": "ui:drill/title",
+      "id": "description-ui-drill-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2874fa56dfbd4217d03d16cc6a4acbe95a377f8b91cdd861755720e76ab1416d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Play a Drill",
+        "context": "drill picker title"
+      }
+    },
     "ui:equip/auto": {
       "key": "ui:equip/auto",
       "id": "description-ui-equip-auto",
@@ -45209,6 +45307,706 @@
         "context": "toast: the store's grown-up check was answered wrong"
       }
     },
+    "ui:summon/always-open": {
+      "key": "ui:summon/always-open",
+      "id": "description-ui-summon-always-open",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1c71fd00863a2d40d18548faca4c067293de352d5669a004f58aa93260fa990c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Always open",
+        "context": "a banner that never closes"
+      }
+    },
+    "ui:summon/badge/echo": {
+      "key": "ui:summon/badge/echo",
+      "id": "description-ui-summon-badge-echo",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:aadaeb96b2036f5f832476a7398860214266a6bc24c51ca3bb503722f08a0bdb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{echo} +{sp} SP",
+        "context": "pull badge, a hero already had: the echo name and its SP"
+      }
+    },
+    "ui:summon/badge/fragments": {
+      "key": "ui:summon/badge/fragments",
+      "id": "description-ui-summon-badge-fragments",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:334113cb690b03a6513ceee1ecaba5f7cc0fc11bc3a7b29e831c9f84905fd703",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "+{n} {fragments}",
+        "context": "pull badge, ticket fragments"
+      }
+    },
+    "ui:summon/badge/new": {
+      "key": "ui:summon/badge/new",
+      "id": "description-ui-summon-badge-new",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:85f14e9d2ee45eed25ac067b4ea88b8aee16fc5381036e532ef9823e82f88b62",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "New",
+        "context": "pull badge, a new hero"
+      }
+    },
+    "ui:summon/badge/new-featured": {
+      "key": "ui:summon/badge/new-featured",
+      "id": "description-ui-summon-badge-new-featured",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e6f31c012cd6e2bfa5cc65301393910dde6348aed8c33d13e627c2bc4f9a7a20",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "New · Featured",
+        "context": "pull badge, a new featured hero"
+      }
+    },
+    "ui:summon/echo-note": {
+      "key": "ui:summon/echo-note",
+      "id": "description-ui-summon-echo-note",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:61631636a5d3dbbd2cb8ae1efdd36fca797108134d33ddcc381236e4c0e8773a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A hero you already have comes as an {echo}.",
+        "context": "banner note on repeats"
+      }
+    },
+    "ui:summon/echo-note-sp": {
+      "key": "ui:summon/echo-note-sp",
+      "id": "description-ui-summon-echo-note-sp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:85470103de48ea9d8256a1a3c282b2175898043d5a9d24ff3035b17fec908490",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A hero you already have comes as an {echo} (+{sp} SP).",
+        "context": "rates list note on repeats"
+      }
+    },
+    "ui:summon/ends-in": {
+      "key": "ui:summon/ends-in",
+      "id": "description-ui-summon-ends-in",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:999baf0056772663c17151f06051827b9172ef6459db6457cae6badab07d0627",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Ends in {left}",
+        "context": "Featured banner's time left"
+      }
+    },
+    "ui:summon/history/button": {
+      "key": "ui:summon/history/button",
+      "id": "description-ui-summon-history-button",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c7301ef533cc4bf1e4c57d5e1a709d773448642263b1c54cc1397c07d95dcfc6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "History",
+        "context": "Summon banner button that opens the pull history"
+      }
+    },
+    "ui:summon/history/empty": {
+      "key": "ui:summon/history/empty",
+      "id": "description-ui-summon-history-empty",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:03cc17e0fa414eee865bed956457a11a21df9dbb358b0d60a76a394d99979c14",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No pulls yet. Each banner pull is kept here, newest first.",
+        "context": "Summon history empty state"
+      }
+    },
+    "ui:summon/history/last": {
+      "key": "ui:summon/history/last",
+      "id": "description-ui-summon-history-last",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:93c61e0bf764b717b42c01b95592706f0ee9a77086548869871267c04a6c20ce",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Last {n} pulls",
+        "context": "Summon history list title, {n} pulls kept"
+      }
+    },
+    "ui:summon/history/last-one": {
+      "key": "ui:summon/history/last-one",
+      "id": "description-ui-summon-history-last-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:52baf5b771e2176bb18a9dcdac827755ff85161658a1d1a2f4f46639b42846f7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Last {n} pull",
+        "context": "Summon history list title, one pull kept"
+      }
+    },
+    "ui:summon/history/pulls": {
+      "key": "ui:summon/history/pulls",
+      "id": "description-ui-summon-history-pulls",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7e03d86509dcc63a9539f99a48b44052a4a7b777bc136721d0d55d5914d5eeec",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pulls",
+        "context": "Summon history list title with no pulls yet"
+      }
+    },
+    "ui:summon/history/title": {
+      "key": "ui:summon/history/title",
+      "id": "description-ui-summon-history-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8f7dc6524562fcdb7b62640a71e5d7f0fa2caf3af449b68ba7ab2572334c4db2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Summon history",
+        "context": "Summon history screen title"
+      }
+    },
+    "ui:summon/left/days": {
+      "key": "ui:summon/left/days",
+      "id": "description-ui-summon-left-days",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6db0498fc442b8df565eae6ffe150840ef63c89425d66e4fb23568427604ca24",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{d}d {h}h",
+        "context": "time left on a banner, days and hours"
+      }
+    },
+    "ui:summon/left/hours": {
+      "key": "ui:summon/left/hours",
+      "id": "description-ui-summon-left-hours",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5bdc951748a06ca4e80bda3faea3d7118bb8e89d2f06b937d68c5eb8d37ae49c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{h}h {m}m",
+        "context": "time left on a banner, hours and minutes"
+      }
+    },
+    "ui:summon/left/minutes": {
+      "key": "ui:summon/left/minutes",
+      "id": "description-ui-summon-left-minutes",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:250dcc9b1f53e87ad7f68494411030f535e0ff0de4b119002dabf278803fc9cc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{m}m {s}s",
+        "context": "time left on a banner, minutes and seconds"
+      }
+    },
+    "ui:summon/odds/featured": {
+      "key": "ui:summon/odds/featured",
+      "id": "description-ui-summon-odds-featured",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5549e669f1842fc55d03fcda62f2da3d03a709905ea1b7ea5b0d3a62dc33b7c8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{hero} · Featured",
+        "context": "rates list row of a featured hero"
+      }
+    },
+    "ui:summon/odds/hero": {
+      "key": "ui:summon/odds/hero",
+      "id": "description-ui-summon-odds-hero",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:202a6afa411f43dd77b0d9f8649528b867e7e5d23d33745d411816204347d952",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} · {role}",
+        "context": "rates list row"
+      }
+    },
+    "ui:summon/pay": {
+      "key": "ui:summon/pay",
+      "id": "description-ui-summon-pay",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:23da00a178b81637a0e29d1101e09b88d8686cc578851f9f887847accb5c8544",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pay {pay} for {n} pulls on {banner}. {rates}",
+        "context": "OK bar for a multi pull"
+      }
+    },
+    "ui:summon/pay-one": {
+      "key": "ui:summon/pay-one",
+      "id": "description-ui-summon-pay-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bc073f2143f417803b4f7b29755177f63d5026758dac8d7e65415b69f28fb419",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pay {pay} for a pull on {banner}. {rates}",
+        "context": "OK bar for one pull"
+      }
+    },
+    "ui:summon/pool/intro": {
+      "key": "ui:summon/pool/intro",
+      "id": "description-ui-summon-pool-intro",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d41765de43539079792fc7b7390579cdbf8291507f718ea2501fcd9809ef30a2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Summon a hero to your side ({tag}). The circle takes a moment to answer.",
+        "context": "Recruit tab intro, {tag} the wait"
+      }
+    },
+    "ui:summon/pool/joined": {
+      "key": "ui:summon/pool/joined",
+      "id": "description-ui-summon-pool-joined",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:482df7ee883e716197e036c7c0ed128bbfe0e6f8ee841d606a8c43ca25d82c43",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Joined",
+        "context": "Recruit tab button on a hero already had"
+      }
+    },
+    "ui:summon/pool/pay": {
+      "key": "ui:summon/pool/pay",
+      "id": "description-ui-summon-pool-pay",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4deec89542397e9bfda043e37c713b8fe7a3dbb2a3f3d3b47ecd9c80b364de5f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pay {gold} to summon {name}",
+        "context": "OK bar for a gold summon"
+      }
+    },
+    "ui:summon/pool/summoning": {
+      "key": "ui:summon/pool/summoning",
+      "id": "description-ui-summon-pool-summoning",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4329138c94a18e0dce1f7b5bd219db2258e88304cf71bb19a32513a4a6a1537a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Summoning {name}",
+        "context": "timed job for a gold summon"
+      }
+    },
+    "ui:summon/pool/title": {
+      "key": "ui:summon/pool/title",
+      "id": "description-ui-summon-pool-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3b0e33855234c6de61f11505ca0d5cc27e0a90733dc892eb567f107059e21705",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Heroes who answer",
+        "context": "Recruit tab list title"
+      }
+    },
+    "ui:summon/rates/any": {
+      "key": "ui:summon/rates/any",
+      "id": "description-ui-summon-rates-any",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3366785acd90117bd40fef36fe53efb0fa3422df9cdcbaffa46969e98c88425e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Any of {n} heroes may answer, each {odds}",
+        "context": "rates line, an even pool"
+      }
+    },
+    "ui:summon/rates/any-one": {
+      "key": "ui:summon/rates/any-one",
+      "id": "description-ui-summon-rates-any-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bef2b2c5ee9440ccca44c0ce5cf5ee02554c61f80122b9995edd5e0e78556fe4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "One hero may answer, {odds}",
+        "context": "rates line, a pool of one"
+      }
+    },
+    "ui:summon/rates/hide": {
+      "key": "ui:summon/rates/hide",
+      "id": "description-ui-summon-rates-hide",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2a3b613bb30f7730b42e63ad05509cf6e8dc8bda21316051c3936ef17b1f6934",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Hide rates",
+        "context": "button that closes the rates list"
+      }
+    },
+    "ui:summon/rates/none": {
+      "key": "ui:summon/rates/none",
+      "id": "description-ui-summon-rates-none",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:850944895eb3d341506dbd8029683e3b3e6bffc41da31e7c10cdb1c04d35eea6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No one is left to answer",
+        "context": "rates line with an empty pool"
+      }
+    },
+    "ui:summon/rates/others": {
+      "key": "ui:summon/rates/others",
+      "id": "description-ui-summon-rates-others",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:25eac3dcc3f310e0ee3c8c6b8eebfe79503f0f8040257a1cb0cdb29e195c0f40",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{share}; each of the other {n} heroes {odds}",
+        "context": "rates line, featured share then each other hero's chance"
+      }
+    },
+    "ui:summon/rates/others-one": {
+      "key": "ui:summon/rates/others-one",
+      "id": "description-ui-summon-rates-others-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2aa947370750642df9ef31b64759ff9c85baa9ae8dfb6cddee512058c3df66ce",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{share}; the other hero {odds}",
+        "context": "rates line, featured share then the one other hero's chance"
+      }
+    },
+    "ui:summon/rates/share": {
+      "key": "ui:summon/rates/share",
+      "id": "description-ui-summon-rates-share",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:36475b04498fba7c91138244aad6f0c358ee8fd6e93f50a071aba0bdc5adafc6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} answers {pct} of the pulls",
+        "context": "rates line, the featured share"
+      }
+    },
+    "ui:summon/rates/show": {
+      "key": "ui:summon/rates/show",
+      "id": "description-ui-summon-rates-show",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dc0d4320cd23db2b2a048040585aabef43d133e01be82ae44537c1f3bb18e31e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Rates",
+        "context": "button that opens the rates list"
+      }
+    },
+    "ui:summon/reaching": {
+      "key": "ui:summon/reaching",
+      "id": "description-ui-summon-reaching",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d3779e2761e4f2e799a15ed3801cb7b06334c018758637be93523e76b1251266",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The circle reaches out {n} times",
+        "context": "timed job for a multi pull"
+      }
+    },
+    "ui:summon/reaching-one": {
+      "key": "ui:summon/reaching-one",
+      "id": "description-ui-summon-reaching-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7fb34b83f7f28a1bf212e4d298584727be33c56a8d0c48cdd9240665379b04ea",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The circle reaches out",
+        "context": "timed job for one pull"
+      }
+    },
+    "ui:summon/recruit": {
+      "key": "ui:summon/recruit",
+      "id": "description-ui-summon-recruit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5d48044018e886cebb5837b69b775de05f2a1c4c424f7b3dd295f1dd5b863f8f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Recruit",
+        "context": "Recruit page title, its gold-summon tab and the recruit button"
+      }
+    },
+    "ui:summon/reveal/answered": {
+      "key": "ui:summon/reveal/answered",
+      "id": "description-ui-summon-reveal-answered",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2a02146a5a4b43b492fac6063b4a354e5dc762acb9df38d2b773bd4440fd4883",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The circle answered",
+        "context": "summon reveal summary heading"
+      }
+    },
+    "ui:summon/reveal/answers": {
+      "key": "ui:summon/reveal/answers",
+      "id": "description-ui-summon-reveal-answers",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ce054978640d8ece4e9218a2c1034fe523161df193e65400752c48470c7e45b6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{role} · answers the circle",
+        "context": "summon reveal line under a new hero"
+      }
+    },
+    "ui:summon/reveal/answers-again": {
+      "key": "ui:summon/reveal/answers-again",
+      "id": "description-ui-summon-reveal-answers-again",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:86080af354c3208eb26671bd2491d0d0ea9f3327802f3520cf0924cf342de4a3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{role} · answers again",
+        "context": "summon reveal line under a hero already had"
+      }
+    },
+    "ui:summon/reveal/tap": {
+      "key": "ui:summon/reveal/tap",
+      "id": "description-ui-summon-reveal-tap",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a0d84a777f6ce746c1b697efd7ebb7c04446af394433557007eac6c744d081b6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap to continue",
+        "context": "summon reveal hint, a single pull"
+      }
+    },
+    "ui:summon/reveal/tap-of": {
+      "key": "ui:summon/reveal/tap-of",
+      "id": "description-ui-summon-reveal-tap-of",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:04159a94fc49e145e58144fc672e38207dfb339dcd90819bbbed65a3d9decc59",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{at} of {n} · Tap to continue",
+        "context": "summon reveal hint, pull {at} of {n}"
+      }
+    },
+    "ui:summon/shards": {
+      "key": "ui:summon/shards",
+      "id": "description-ui-summon-shards",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8f082f9bb7978e066213275ea68722d7ebc23e97cce7625391f68233ddf707b2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} Shards",
+        "context": "pull button price in Shards"
+      }
+    },
+    "ui:summon/shards-one": {
+      "key": "ui:summon/shards-one",
+      "id": "description-ui-summon-shards-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0943026b812ac7b05f9a7ec8411ae6fef210320d84bc2089c6ece712706a0fbe",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} Shard",
+        "context": "pull button price, one Shard"
+      }
+    },
+    "ui:summon/short-gold": {
+      "key": "ui:summon/short-gold",
+      "id": "description-ui-summon-short-gold",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c1fb1bb1593f3ed5ea7cbfc32e2eff87bf21b0282d38c9c47f0b71e535c8a166",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Short of {shards}, the rest is paid in gold at the exchange rate.",
+        "context": "banner note on paying the shortfall in gold"
+      }
+    },
+    "ui:summon/standard": {
+      "key": "ui:summon/standard",
+      "id": "description-ui-summon-standard",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4cbd99c86b025c761a4ac05d5290923e597a97b6e6b6744d72cc84d30cdab850",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Standard",
+        "context": "name of the Standard banner"
+      }
+    },
+    "ui:summon/starter": {
+      "key": "ui:summon/starter",
+      "id": "description-ui-summon-starter",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dff828ec682c279a0470b54ebb99e6c40c658773e8bdaf8c7846b254bbdb4e48",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The circle gives you {tickets} to begin with.",
+        "context": "first visit's starter Tickets"
+      }
+    },
+    "ui:summon/tab/summon": {
+      "key": "ui:summon/tab/summon",
+      "id": "description-ui-summon-tab-summon",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d6926753d8db0ef914e7e6d8c03eaa0e2fe5c923f3d1c9a157780cf16872a61c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Summon",
+        "context": "Recruit page tab and the history page's way back to it"
+      }
+    },
+    "ui:summon/tickets": {
+      "key": "ui:summon/tickets",
+      "id": "description-ui-summon-tickets",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ac3c76ba1b5cbaa232ff5e474cc06845df1782a6b331a334e4280bee4d03d1db",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} Tickets",
+        "context": "pull button price in Tickets"
+      }
+    },
+    "ui:summon/tickets-one": {
+      "key": "ui:summon/tickets-one",
+      "id": "description-ui-summon-tickets-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a680cf05a1be69307ae7aa939a88f350ae72321169ad3eccb487eaf921655276",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} Ticket",
+        "context": "pull button price, one Ticket"
+      }
+    },
     "ui:support/bond-tag": {
       "key": "ui:support/bond-tag",
       "id": "description-ui-support-bond-tag",
@@ -45277,6 +46075,76 @@
       "payload": {
         "short": "{label}! {what}",
         "context": "float: a support action and what it brings"
+      }
+    },
+    "ui:talk/empty": {
+      "key": "ui:talk/empty",
+      "id": "description-ui-talk-empty",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5dd1542ded69b07316a51d99471a5e1399baf62a7dbdb1c03fdcde48690e9b7c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No one to talk to yet.",
+        "context": "Talk list empty state"
+      }
+    },
+    "ui:talk/fresh": {
+      "key": "ui:talk/fresh",
+      "id": "description-ui-talk-fresh",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fb6e8f897e9cb5deea87716f1ea1d8a41fc0b1979f3742f75f220489151d7b01",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} new",
+        "context": "Talk list row, several new scenes"
+      }
+    },
+    "ui:talk/new": {
+      "key": "ui:talk/new",
+      "id": "description-ui-talk-new",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:221c56e67e2b7bfd9b2cd8a62f6ac354caee4848486be05b737b66c847c63083",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "New!",
+        "context": "Talk list row, one new scene"
+      }
+    },
+    "ui:talk/nothing": {
+      "key": "ui:talk/nothing",
+      "id": "description-ui-talk-nothing",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0b7aa89fb1552782f75c0d095c9cd1ec776ce5967a96e1eaa788a6fb855f41b8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nothing to say",
+        "context": "Talk list row, no topic"
+      }
+    },
+    "ui:talk/nothing-new": {
+      "key": "ui:talk/nothing-new",
+      "id": "description-ui-talk-nothing-new",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9cd9b7e92478de69c1a8506cb3517e5bb893ac703392d70278757627f5a60a38",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nothing new",
+        "context": "Talk list row, scenes all seen"
       }
     },
     "ui:tame/bond": {
@@ -49353,6 +50221,90 @@
         "context": "boss intro name when unknown"
       }
     },
+    "ui:windows/accent": {
+      "key": "ui:windows/accent",
+      "id": "description-ui-windows-accent",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cddd7655fa1c75363cd9da4f2da772e82e83d6539c81835687af1754d669f07c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Accent",
+        "context": "accent option and chip"
+      }
+    },
+    "ui:windows/accent-derived": {
+      "key": "ui:windows/accent-derived",
+      "id": "description-ui-windows-accent-derived",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bbe2ea077caea81c1add1035f7e0d1f457ea3ac2779b927bd224e9f84680506b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "From the gradient",
+        "context": "accent from the gradient"
+      }
+    },
+    "ui:windows/angle": {
+      "key": "ui:windows/angle",
+      "id": "description-ui-windows-angle",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:13e42f11548f7fa0d02ba4205d6626f88b3f0ef38fe89296267c1c818461b907",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Angle",
+        "context": "gradient slider"
+      }
+    },
+    "ui:windows/blend": {
+      "key": "ui:windows/blend",
+      "id": "description-ui-windows-blend",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:539fe4d2f892498d8b5bd6e63f2abddc87b96a01013f0102d369d0555b967f08",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Blend",
+        "context": "texture blend option"
+      }
+    },
+    "ui:windows/blend-overlay": {
+      "key": "ui:windows/blend-overlay",
+      "id": "description-ui-windows-blend-overlay",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f42c672e92ed58f919be315234308b3ed2207e5016825c587160ae8ca2448223",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Overlay",
+        "context": "default texture blend"
+      }
+    },
+    "ui:windows/brightness": {
+      "key": "ui:windows/brightness",
+      "id": "description-ui-windows-brightness",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:993ddf0647a1f50a949c78593076031baf6ade81fb1da3e41ef9765cd9cce244",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Brightness",
+        "context": "tone slider"
+      }
+    },
     "ui:windows/cant-save": {
       "key": "ui:windows/cant-save",
       "id": "description-ui-windows-cant-save",
@@ -49365,6 +50317,188 @@
       "payload": {
         "short": "Can't save: {reason}",
         "context": "toast: the theme failed a check"
+      }
+    },
+    "ui:windows/center-x": {
+      "key": "ui:windows/center-x",
+      "id": "description-ui-windows-center-x",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:af768013c168ce921bf7c18b48fb5d66ed39d4fd0f612d339a09fbba786bd627",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Center X",
+        "context": "radial gradient slider"
+      }
+    },
+    "ui:windows/center-y": {
+      "key": "ui:windows/center-y",
+      "id": "description-ui-windows-center-y",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6e9a001e7323716371b2859dd2533fef2ecaf82ab0df7d7ff41938a7d086d00c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Center Y",
+        "context": "radial gradient slider"
+      }
+    },
+    "ui:windows/channel-b": {
+      "key": "ui:windows/channel-b",
+      "id": "description-ui-windows-channel-b",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d7d99cf3d7e8fe6c2b6d1fee7e7831a412bfeab3d87e0e891984671e707005e9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "B",
+        "context": "colour slider, blue"
+      }
+    },
+    "ui:windows/channel-g": {
+      "key": "ui:windows/channel-g",
+      "id": "description-ui-windows-channel-g",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2ca06f0d8e79d07d483c7b5054accd5a8857fd32ad75020dc718c02c65ac2f11",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "G",
+        "context": "colour slider, green"
+      }
+    },
+    "ui:windows/channel-r": {
+      "key": "ui:windows/channel-r",
+      "id": "description-ui-windows-channel-r",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a61c6e745e9516d574107a4be9b817f3849e924aaa88ed2ab32989f8e75d7216",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "R",
+        "context": "colour slider, red"
+      }
+    },
+    "ui:windows/contrast": {
+      "key": "ui:windows/contrast",
+      "id": "description-ui-windows-contrast",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:96b0d7404d1da2704096a223bf53b8b066577d05261ac436f7385160d29a6fb2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Contrast",
+        "context": "tone slider"
+      }
+    },
+    "ui:windows/corner/bottom-left": {
+      "key": "ui:windows/corner/bottom-left",
+      "id": "description-ui-windows-corner-bottom-left",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:009ac6fe201da2e495abbe85800620e213e265b1641fe94adf2bafcdcb547943",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bottom left",
+        "context": "gradient corner"
+      }
+    },
+    "ui:windows/corner/bottom-right": {
+      "key": "ui:windows/corner/bottom-right",
+      "id": "description-ui-windows-corner-bottom-right",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cc471fc0374567fd38a869c5ceaa0f8696e55aaf5600826230655c3a62cbf221",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bottom right",
+        "context": "gradient corner"
+      }
+    },
+    "ui:windows/corner/top-left": {
+      "key": "ui:windows/corner/top-left",
+      "id": "description-ui-windows-corner-top-left",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fe7c8166a3c4f5974980b537ed1c63e4d7a2ea9092c95da4cbaccad5f67dea22",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Top left",
+        "context": "gradient corner"
+      }
+    },
+    "ui:windows/corner/top-right": {
+      "key": "ui:windows/corner/top-right",
+      "id": "description-ui-windows-corner-top-right",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c0046d121f4c4800dabbc1bf9189b1590785a4608575792d68cf26f0bda909d3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Top right",
+        "context": "gradient corner"
+      }
+    },
+    "ui:windows/custom": {
+      "key": "ui:windows/custom",
+      "id": "description-ui-windows-custom",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a6c73581a617a61df0b249cce444d33360d17f0c31ae640e1b3391dbe049b639",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Custom",
+        "context": "accent or text colour set by hand"
+      }
+    },
+    "ui:windows/default": {
+      "key": "ui:windows/default",
+      "id": "description-ui-windows-default",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e69a62659c0de1951e34e7dadb50d3d121a2c256bee0974255b050c770955465",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Default",
+        "context": "text colour default"
+      }
+    },
+    "ui:windows/dirty": {
+      "key": "ui:windows/dirty",
+      "id": "description-ui-windows-dirty",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a002e17d392a2586c97afa6c2a71eee955d9b08a42869a4b90b613ba9e519173",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} *",
+        "context": "window preview title with unsaved changes"
       }
     },
     "ui:windows/discarded": {
@@ -49381,6 +50515,188 @@
         "context": "toast: leaving the window editor with changes"
       }
     },
+    "ui:windows/display": {
+      "key": "ui:windows/display",
+      "id": "description-ui-windows-display",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:52eee2bb6f8537fb135d2bf62dc3b4198ec43bcfa540edc57331917a5509e2d2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Display",
+        "context": "tone section"
+      }
+    },
+    "ui:windows/edge/dark": {
+      "key": "ui:windows/edge/dark",
+      "id": "description-ui-windows-edge-dark",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7f1af4fd3443f092e17f6a508de99a447875bbedffc80858631df21080231b6e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Dark edge",
+        "context": "frame colour chip"
+      }
+    },
+    "ui:windows/edge/light": {
+      "key": "ui:windows/edge/light",
+      "id": "description-ui-windows-edge-light",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a61cb3b344d03380285648f18a76d25ef70bdb54faf7fc85ee7d6b60e6cc10aa",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Light edge",
+        "context": "frame colour chip"
+      }
+    },
+    "ui:windows/edge/sides": {
+      "key": "ui:windows/edge/sides",
+      "id": "description-ui-windows-edge-sides",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b9a1f870d400d6c8cc115ef2e56b4cb41b9fd48ec7d4ca7b5e1d824e76c0235e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Sides",
+        "context": "frame colour chip"
+      }
+    },
+    "ui:windows/frame-colours": {
+      "key": "ui:windows/frame-colours",
+      "id": "description-ui-windows-frame-colours",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ac229fbbff73060f603cbcdb267e6ef6b276956707fd99f41cd93fd04b92b698",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Frame colours",
+        "context": "frame option"
+      }
+    },
+    "ui:windows/frame-style": {
+      "key": "ui:windows/frame-style",
+      "id": "description-ui-windows-frame-style",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4ce0b96afb689d92440602e997fafb97c478200e7c9dd7d176d7b6eee6ed06fe",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Frame style",
+        "context": "frame option"
+      }
+    },
+    "ui:windows/frame/bevel": {
+      "key": "ui:windows/frame/bevel",
+      "id": "description-ui-windows-frame-bevel",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1c6254e6dcb398d203ca6e76665221220cc22ce5fa447682355f80bbed99a7cd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bevel",
+        "context": "frame colours, two"
+      }
+    },
+    "ui:windows/frame/bevel-3": {
+      "key": "ui:windows/frame/bevel-3",
+      "id": "description-ui-windows-frame-bevel-3",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:52e3224cf376b0dc6c3e39b3b598c41e155a4f2d9d40ab36315df8c3268cdb21",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bevel, 3 tones",
+        "context": "frame colours, three"
+      }
+    },
+    "ui:windows/frame/own": {
+      "key": "ui:windows/frame/own",
+      "id": "description-ui-windows-frame-own",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b7fc5dadf9b667a1e9dea176e3c4bae6497cdf6c54622ed35b0ed23f76a3d10c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Style's own",
+        "context": "frame colours, the style's"
+      }
+    },
+    "ui:windows/frame/solid": {
+      "key": "ui:windows/frame/solid",
+      "id": "description-ui-windows-frame-solid",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6b601b8c6516a876e4ffe11791048f41fed9d3f4da613f75c53b8401c5064a1d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Solid",
+        "context": "frame colours, one"
+      }
+    },
+    "ui:windows/gamma": {
+      "key": "ui:windows/gamma",
+      "id": "description-ui-windows-gamma",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:459f58c1d87a7eb4e38248c07e1b666661aa8a53d4928dcdd2e3d3c37b452924",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Gamma",
+        "context": "tone slider"
+      }
+    },
+    "ui:windows/gradient": {
+      "key": "ui:windows/gradient",
+      "id": "description-ui-windows-gradient",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2e40e6ac75a9995bba4f2794f41b65ae5475c4d26d0775189e775388d8e97630",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Gradient",
+        "context": "gradient mode option"
+      }
+    },
+    "ui:windows/grain": {
+      "key": "ui:windows/grain",
+      "id": "description-ui-windows-grain",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:12f529f4f2ce90572912dfa5f345e8b1d4d306607163eb46fd8256bc3e944cd3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Grain",
+        "context": "gradient grain slider"
+      }
+    },
     "ui:windows/locked": {
       "key": "ui:windows/locked",
       "id": "description-ui-windows-locked",
@@ -49393,6 +50709,48 @@
       "payload": {
         "short": "{theme} is locked: {how}",
         "context": "toast: a locked window theme was tapped"
+      }
+    },
+    "ui:windows/mode/corners": {
+      "key": "ui:windows/mode/corners",
+      "id": "description-ui-windows-mode-corners",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dc23876d3c59719b29477021ef7a5af70699f49bb8f54c8c9d66e913298fd63c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "4 corners",
+        "context": "gradient mode"
+      }
+    },
+    "ui:windows/mode/linear": {
+      "key": "ui:windows/mode/linear",
+      "id": "description-ui-windows-mode-linear",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f2d95146ff1f66746e994a2cc356b8c10f5e3eb906d5000ea4f0d2145ca89ccb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Linear",
+        "context": "gradient mode"
+      }
+    },
+    "ui:windows/mode/radial": {
+      "key": "ui:windows/mode/radial",
+      "id": "description-ui-windows-mode-radial",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:783c031e171df69837df22f518d1ef7966cb7ef3011abf0dafb8386df253edd7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Radial",
+        "context": "gradient mode"
       }
     },
     "ui:windows/name-taken": {
@@ -49409,6 +50767,34 @@
         "context": "toast: saving a theme under a taken name"
       }
     },
+    "ui:windows/opacity": {
+      "key": "ui:windows/opacity",
+      "id": "description-ui-windows-opacity",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a0b1403cce8e5b0a22d918524bedfff3c67b1b8408691a0fe4632e69f482fb47",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Opacity",
+        "context": "texture slider"
+      }
+    },
+    "ui:windows/position": {
+      "key": "ui:windows/position",
+      "id": "description-ui-windows-position",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:02cc568f945bf2bcfdcc0a22455236497a5ea7b562310eae495f5e5bf7ddee03",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Position",
+        "context": "gradient stop slider"
+      }
+    },
     "ui:windows/preset-name": {
       "key": "ui:windows/preset-name",
       "id": "description-ui-windows-preset-name",
@@ -49423,6 +50809,132 @@
         "context": "toast: saving a theme under a preset's name"
       }
     },
+    "ui:windows/preview/caption": {
+      "key": "ui:windows/preview/caption",
+      "id": "description-ui-windows-preview-caption",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:94df35c115fb51ed86d2fd4f8f630ac6d2e369ab862244a294cd887e0ad844f6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A dim caption line",
+        "context": "window preview sample caption"
+      }
+    },
+    "ui:windows/preview/gold": {
+      "key": "ui:windows/preview/gold",
+      "id": "description-ui-windows-preview-gold",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:61fe9f1441b2df6f9af0184e20bfdad7ef006f323773f6b0665b6c6409e63a51",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "1,250 G",
+        "context": "window preview sample gold"
+      }
+    },
+    "ui:windows/preview/hp": {
+      "key": "ui:windows/preview/hp",
+      "id": "description-ui-windows-preview-hp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:225768f017d3837e471b67454ed4d82fa7dda2a8dab8cbcff4ef9853a3a396d2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "HP 340/340",
+        "context": "window preview sample stat"
+      }
+    },
+    "ui:windows/preview/magic": {
+      "key": "ui:windows/preview/magic",
+      "id": "description-ui-windows-preview-magic",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e3c840b6ddf9df4d744676155eb805570f5ede1acfb3dcab85a20f64918182b9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Magic",
+        "context": "window preview's sample tab"
+      }
+    },
+    "ui:windows/preview/sample": {
+      "key": "ui:windows/preview/sample",
+      "id": "description-ui-windows-preview-sample",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bba947d02fb139827f77eded25eb09629f46ede2525ffaa417b6bc4f7a5c8018",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Sample text: the quick brown fox.",
+        "context": "window preview sample line"
+      }
+    },
+    "ui:windows/reset": {
+      "key": "ui:windows/reset",
+      "id": "description-ui-windows-reset",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4a8523ae2e8b7b434cf0e5e8188aafe9d3f8525137185b40f1c7ddbc1a4f1d13",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Reset",
+        "context": "window editor reset button"
+      }
+    },
+    "ui:windows/save": {
+      "key": "ui:windows/save",
+      "id": "description-ui-windows-save",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0e0c63f9933e42bc20a5c86c70c6a8c062d5ccf89d7bcc5ca239a7559879ac1f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Save",
+        "context": "window editor save button"
+      }
+    },
+    "ui:windows/saved": {
+      "key": "ui:windows/saved",
+      "id": "description-ui-windows-saved",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8cdb60e9afea0c994af9b867e5eadba44539f649e4802797f349f7dbb2fd7523",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Saved {name}",
+        "context": "toast after saving a theme"
+      }
+    },
+    "ui:windows/scale": {
+      "key": "ui:windows/scale",
+      "id": "description-ui-windows-scale",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5c99521aa122273fbe2bd025d9e5fb7c024189d3ab6eff614260a1eef2e04df3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Scale",
+        "context": "texture slider"
+      }
+    },
     "ui:windows/slots-full": {
       "key": "ui:windows/slots-full",
       "id": "description-ui-windows-slots-full",
@@ -49435,6 +50947,188 @@
       "payload": {
         "short": "All {max} slots are full: delete one first",
         "context": "toast: no free custom theme slot"
+      }
+    },
+    "ui:windows/stop": {
+      "key": "ui:windows/stop",
+      "id": "description-ui-windows-stop",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c982d370b240b8bded86eec8033b4a5aa5510081d86e694d307be36b2290a139",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Stop {n}",
+        "context": "gradient stop chip"
+      }
+    },
+    "ui:windows/stops": {
+      "key": "ui:windows/stops",
+      "id": "description-ui-windows-stops",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0af2681de1628464099d879e545001a73f845728caf829b25afd4be706603241",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Stops",
+        "context": "gradient stop count option"
+      }
+    },
+    "ui:windows/style-classic": {
+      "key": "ui:windows/style-classic",
+      "id": "description-ui-windows-style-classic",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ec030922e182240e8bb4358f64abd845889d7a9f5e2b893fce9bab507eb99234",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Classic",
+        "context": "default frame style"
+      }
+    },
+    "ui:windows/tab/colors": {
+      "key": "ui:windows/tab/colors",
+      "id": "description-ui-windows-tab-colors",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6f7c72d6681f38036722daaf1bb65e545f506b15b354a2c851362c4ee89afb00",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Colors",
+        "context": "window editor tab"
+      }
+    },
+    "ui:windows/tab/frame": {
+      "key": "ui:windows/tab/frame",
+      "id": "description-ui-windows-tab-frame",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2b45abec20b63310ef8a73739b012de9f07890ac3f5f546fb734eb403d1b6b8d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Frame",
+        "context": "window editor tab and a one-colour frame's chip"
+      }
+    },
+    "ui:windows/tab/presets": {
+      "key": "ui:windows/tab/presets",
+      "id": "description-ui-windows-tab-presets",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:95be30c9fdea5344b341caee77a6161ecd5e3aa77b6c76ebc6676aa2043c4fb3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Presets",
+        "context": "window editor tab and section"
+      }
+    },
+    "ui:windows/tab/texture": {
+      "key": "ui:windows/tab/texture",
+      "id": "description-ui-windows-tab-texture",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e5e4202ee955b9a0ad1b37a5ac43478398c32ca2558689a4f699b2b9e0867b66",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Texture",
+        "context": "window editor tab"
+      }
+    },
+    "ui:windows/tab/tone": {
+      "key": "ui:windows/tab/tone",
+      "id": "description-ui-windows-tab-tone",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0013ebea26840b191afd193b36ab7ab8b4ad776c47fe4c8e4dd6cdad6cf20f0a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tone",
+        "context": "window editor tab"
+      }
+    },
+    "ui:windows/text": {
+      "key": "ui:windows/text",
+      "id": "description-ui-windows-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d78ea96cc29106b612d70a60a7e76904d1df4fa1b6521ffa5751332d8c928a8a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Text",
+        "context": "text colour chip"
+      }
+    },
+    "ui:windows/text-colour": {
+      "key": "ui:windows/text-colour",
+      "id": "description-ui-windows-text-colour",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:755f3937d5cc7c1f560cf6bd6fb61ac33ee5d64af8964a475dc5f13feb9c5e67",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Text colour",
+        "context": "text colour option"
+      }
+    },
+    "ui:windows/title": {
+      "key": "ui:windows/title",
+      "id": "description-ui-windows-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d099e9dbd349e9da0e4ed090a724043ca4cead5b5655f0d04e3ce1d304e3127e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Windows",
+        "context": "window editor title"
+      }
+    },
+    "ui:windows/yours": {
+      "key": "ui:windows/yours",
+      "id": "description-ui-windows-yours",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:717b01d6bad9139cd6264d34e67719c2151a3e234edb6c20769708ee6ebc018c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Yours ({n}/{max})",
+        "context": "custom themes section"
+      }
+    },
+    "ui:windows/yours-empty": {
+      "key": "ui:windows/yours-empty",
+      "id": "description-ui-windows-yours-empty",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0f38ab276f9a39352b688cc7c886d8c781748f823b3e5656b9e06d5b4a750c2e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Yours: edit any theme, then Save",
+        "context": "custom themes section, none yet"
       }
     }
   }

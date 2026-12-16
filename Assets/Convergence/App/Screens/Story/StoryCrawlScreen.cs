@@ -74,7 +74,7 @@ namespace Convergence.App
             root.RegisterCallback<PointerDownEvent>(_ => fast = true);
             root.RegisterCallback<PointerUpEvent>(_ => fast = false);
             root.RegisterCallback<PointerLeaveEvent>(_ => fast = false);
-            var skip = RowIcon.IconButton("Skip", RowKind.Enter, Skip, "btn--small", root);
+            var skip = RowIcon.IconButton(UiText.Get("common/skip"), RowKind.Enter, Skip, "btn--small", root);
             skip.name = "crawl-skip";
             skip.style.position = Position.Absolute; skip.style.right = Space.S32; skip.style.bottom = Space.S48;
             if (DemoMode.Active || TestMode.Active) root.schedule.Execute(Finish).ExecuteLater(600);
