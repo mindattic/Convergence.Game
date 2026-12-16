@@ -4515,7 +4515,7 @@ Tithe Moors I is **5 waves**, levels 1 → 5, each wave outweighing the one befo
 
 ### 22.5 Expeditions (added 2026-10-10, owner direction)
 
-**Amended 2026-11-27 (owner, GG-T1656): expeditions fold into travel** (§28.13, §28.5; retired, GG-T2661). Wounds and mana still carry between battles while the caravan travels, and camp rest heals; the Adventure expedition headers and the Inn rule go with the map. **Built (GG-T1785, GG-T1790, GG-T1786):** the text below is history. As built: `TravelRules` (Meta/TravelRules.cs) keeps the caravan **on the road** whenever the camped flag (`WorldSave.Camped`, folded into `SaveData` by GG-T2943) is false; any campaign battle launched from camp sets out (`StageLauncher` → `TravelRules.SetOut`), a win on the road carries the bank's orbs into the next battle (`WorldSave.CarriedMana100s`, `BattleReport.CarriedMana100s`) with wounds kept, and a defeat falls back to camp with no orbs. There is no fixed battle order, completion bonus, Abandon or "Retreat early": Adventure lists each region's stages under a plain region header (unlocked stages launch in any order, a cleared one as a hunt), the camp card reads "On the road · N orbs carried", the stage confirm shows a **Travel** field, and the results show **On the road — N orbs carry over** (plus the Medic Wagon's patch) with **To Camp** (makes camp, letting the orbs go) beside **Next battle**. `SaveData.Expedition` survived only for migration (save v27; deleted with the migrations, GG-T2942); the `Expeditions` class is gone. The completion bonus and the Strongbox stay an owner TODO (GG-T1705, `TravelRules`). *(Tests: `MetaLoopTests.A_win_on_the_road_carries_its_orbs_and_wounds_into_the_next_battle_with_rest_closed`, `A_defeat_on_the_road_falls_back_to_camp_with_no_orbs`, `TravelRulesTests`.)*
+**Amended 2026-11-27 (owner, GG-T1656): expeditions fold into travel** (§28.13, §28.5; retired, GG-T2661). Wounds and mana still carry between battles while the caravan travels, and camp rest heals; the Adventure expedition headers and the Inn rule go with the map. **Built (GG-T1785, GG-T1790, GG-T1786):** the text below is history. As built: `TravelRules` (Meta/TravelRules.cs) keeps the caravan **on the road** whenever the camped flag (`WorldSave.Camped`, folded into `SaveData` by GG-T2943) is false; any campaign battle launched from camp sets out (`StageLauncher` → `TravelRules.SetOut`), a win on the road carries the bank's orbs into the next battle (`WorldSave.CarriedMana100s`, `BattleReport.CarriedMana100s`) with wounds kept, and a defeat falls back to camp with no orbs. There is no fixed battle order, completion bonus, Abandon or "Retreat early": Adventure lists each region's stages under a plain region header (unlocked stages launch in any order, a cleared one as a hunt), the camp card reads "On the road · N orbs carried", the stage confirm shows a **Travel** field, and the results show **On the road — N orbs carry over** (plus the Medic Wagon's patch) with **To Camp** (makes camp, letting the orbs go) beside **Next battle**. `SaveData.Expedition` survived only for migration (save v27; deleted with the migrations, GG-T2942); the `Expeditions` class is gone. Travel has no completion bonus; the Strongbox upgrade that raised it is retired (GG-T3157, AMENDMENTS.md). *(Tests: `MetaLoopTests.A_win_on_the_road_carries_its_orbs_and_wounds_into_the_next_battle_with_rest_closed`, `A_defeat_on_the_road_falls_back_to_camp_with_no_orbs`, `TravelRulesTests`.)*
 
 Owner: "the game should be grouped in sets of battles, where a battle has X battles to fight and each battle has Y waves, so there is a survival element and a reason to hold onto consumables and use mana sparingly because the challenge is going to get bigger."
 
@@ -4952,10 +4952,11 @@ March on the Anchors", at `desert-05`, the postgame deep Ember Reach at index 35
 - **Camp rows while closed** read "Joins after The Tithe Moors III" (a keeper, from its beat's stage) or "Opens after The
   Lantern Road II" (a keeperless station); the Blacksmith's locked workshop tabs say "Opens when the Alchemist joins, after
   The Lantern Road I".
-- **Existing saves** (save version 12, `SaveMigrations.EnsureVendors`, on every load): every vendor whose stage the save
-  has cleared joins at once, so nobody is locked out; nobody met earlier under the old triggers ever leaves (an early
-  Alchemist stays). A save from before GG-T537 takes the beats it is past as told, so it doesn't get a run of scenes at the
-  next Camp; a current save past a beat still sees its scene.
+- **No load-time back-fill** *(Amended 2026-12-16, GG-T3157)*: a vendor joins only by playing their beat (the Merchant by
+  the wake, `CampUnlocks.Wake`, which a new campaign and the prologue skip run). The game is unreleased, so the old
+  `EnsureVendors` pass that granted vendors to saves past their beats on every load is gone; so are the load-time
+  conversions of retired and cut heroes. A save holding a hero of a class content no longer has, or has cut, is refused
+  like a save of another version (`SaveSync.SaveVersionException`).
 - **Guided flows** still line up: the first repair tip waits for the Blacksmith (stage 3), the guided first brew for the
   Alchemist, who brings the bottle (stage 4; with loot still missing the tip says what to bring back), and the first forge
   and first armor follow when the workshop opens with him; the Enchantress's first enchant follows at stage 10.
@@ -5013,7 +5014,7 @@ colour in a tank. Voice: practical, plain, feeds people before she lets them tal
 rule at my table."* **For the owner:** keep her as a non-council keeper (this proposal), or move her beat after
 Edric's and give her a seat. If she gets a seat, her chapter 3 beat is her stance: whoever it saves, someone pays.
 
-**Not on the council:** the caravan crew (`caravan.json`: Brannoc, Sister Ilsabet, Old Hask, Penny Tallow and the
+**Not on the council:** the caravan crew (`caravan.json`: Brannoc, Sister Ilsabet, Old Hask and the
 rest, §25.12.1) and every hero. **Names** are proposals until the owner confirms them. The Camp ids (`merchant`,
 `smith`/`blacksmith`, `alchemist`, `aetherist`, `enchantress`, `innkeeper`) never change; putting the names into
 content is later work (GG-T2210, GG-T2212).
@@ -5982,7 +5983,6 @@ The caravan is the party's moving base — a Choir supply caravan the crew stole
 | Mana Casks | 400 / 900 / 1800 | every battle starts with +100 / +200 / +300 mana points in the party pool (`BattleSetup.StartMana`, level `Value` in `caravan.json`) |
 | Medic Wagon | 600 / 1400 | after each battle won **on the road**, the wagon medic heals 25 % / 40 % of each standing party hero's missing HP, rounded up, never above half max HP (GG-T2617, `MedicWagon.Patch`, shown on the results; GG-T1790, replaced "the inn opens on the road at ×2 / ×1.5 price") |
 | Armory Wagon | 350 / 800 / 1500 | repairs −20 / −35 / −50 % (`Repair.Cost(c, s, …)`) |
-| Strongbox | 500 / 1200 | expedition completion bonus +25 / +50 % |
 | Scouts | 300 | Adventure lists each battle's foes |
 | Enchanter's Wagon | ~~700 / 1600~~ **250 / 350** (GG-T2459: at 700 / 1,600 G a level took 23 / 53 Master enchants to pay back; now about 8 / 12) | armor enchants −20 / −40 % gold (`ArmorEnchanting.Gold(c, s, e)`; never below 1; the guided first rune stays free) — GG-T75 |
 | Quartermaster's Ledger | 450 / 1100 | salvage (bag, equipped and Broken) returns +25 / +50 % of each material, rounded half up (`CaravanUpgrades.LedgerYield`) — GG-T75 |
@@ -6006,7 +6006,7 @@ The Enchantress has no facility (her enchants are gated by the Alchemist's skill
 
 #### 25.12.1 The caravan crew and their barks (GG-T75, added 2026-11-02, owner direction 2026-10-16)
 
-Each wagon has a crew member (`Crew`, `CrewRole` in `caravan.json`), shown on its Caravan card ("Crew: Brannoc, cask-keeper"): Brannoc the cask-keeper (Mana Casks), Sister Ilsabet the wagon medic (Medic Wagon), Old Hask the wagon farrier (Armory Wagon), Penny Tallow the purser (Strongbox), Wren and Dace the outriders (Scouts), Lio the rune apprentice (Enchanter's Wagon) and Osk the quartermaster (Quartermaster's Ledger). They are not Camp NPCs (§25.0.1): they have no station, no Talk and no join scene.
+Each wagon has a crew member (`Crew`, `CrewRole` in `caravan.json`), shown on its Caravan card ("Crew: Brannoc, cask-keeper"): Brannoc the cask-keeper (Mana Casks), Sister Ilsabet the wagon medic (Medic Wagon), Old Hask the wagon farrier (Armory Wagon), Wren and Dace the outriders (Scouts), Lio the rune apprentice (Enchanter's Wagon) and Osk the quartermaster (Quartermaster's Ledger). They are not Camp NPCs (§25.0.1): they have no station, no Talk and no join scene.
 
 **Barks:** each crew member has a few one-line `Barks`. The Caravan screen's header and, once the Caravan station is open (`CampUnlocks.CaravanOpen`), a small "Around the wagons" window under Camp's gold/time panel each show one line with its speaker (`CaravanUpgrades.Bark(c, s, turn)`). The line changes every time the screen rebuilds. Lines come from the crews whose wagon this save has upgraded, or from every crew before the first upgrade. A bark is **flavor text, not dialogue** (§27): no portrait scene, no branching, no choices, no effects, no flags, nothing to tap. It is not a map either.
 <a id="2514-the-party-of-five-added-2026-10-11-owner-add-a-fourth-and-fifth-hero-onto-the-team--a-5-player-team-seems-about-right-for-max"></a>
