@@ -163,7 +163,7 @@ namespace Convergence.App
         /// classes, the drills, tutorial and onboarding done, every campaign stage before the start stage cleared and the
         /// chapter and region crawls up to it seen, each hero raised to the preset's level with its weapon and armor set
         /// worn (an optional enchant on each piece) and its true wounds, then gold, bag, recipes, skill points, Camp Kits,
-        /// food, HP, a full orb bank and a full ability bar as the preset says.</summary>
+        /// food, HP, a full mana bar and a full ability bar as the preset says.</summary>
         public static Convergence.Meta.SaveData BuildSave(ContentDb c, ChapterDef chapter, string name)
         {
             var p = chapter?.Preset;

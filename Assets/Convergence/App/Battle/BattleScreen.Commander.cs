@@ -73,7 +73,7 @@ namespace Convergence.App
             App.StartCoroutine(Tween.Fade(card, 0f, 1f, AdviceFade));
         }
 
-        /// <summary>Ask (§9.2.1): the advice at once from the same call as the idle hint; no orbs, no time, not a command, never
+        /// <summary>Ask (§9.2.1): the advice at once from the same call as the idle hint; no mana, no time, not a command, never
         /// recorded. During a drill it replays the current lesson (its focus, and the demo move's path).</summary>
         private void Ask()
         {

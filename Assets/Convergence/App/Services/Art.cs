@@ -20,7 +20,7 @@ namespace Convergence.App
 
     /// <summary>
     /// Every texture the game draws: imported art by key (Resources) plus procedurally generated UI
-    /// pieces (window gradient, orbs). Missing art never throws — it falls back to a
+    /// pieces (window gradient, the sphere). Missing art never throws — it falls back to a
     /// generated placeholder and logs once, so a gap is visible instead of fatal.
     /// </summary>
     public static class Art

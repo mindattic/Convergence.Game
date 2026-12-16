@@ -158,7 +158,7 @@ namespace Convergence.App
 
         private IEnumerator Animate(BattleEvent e)
         {
-            if (e is ActionBeganEvent began) lastActionLabel = began.Label; // what granted an orb (GG-T405)
+            if (e is ActionBeganEvent began) lastActionLabel = began.Label; // what granted the mana (GG-T405)
             switch (e)
             {
                 case ActionBeganEvent a when a.ActorId >= 0 && a.Label != "Move":

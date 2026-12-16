@@ -362,7 +362,7 @@ namespace Convergence.App
 
         private static string Range(int a, int b) => a == b ? a.ToString() : $"{a}–{b}";
 
-        /// <summary>One line per unit the pending pick would touch: damage or heal range, KO chance, statuses, orbs.</summary>
+        /// <summary>One line per unit the pending pick would touch: damage or heal range, KO chance, statuses, mana.</summary>
         private void OutcomeLines(VisualElement parent, AbilityDef a)
         {
             var hero = State.UnitById(SelectedHeroId);

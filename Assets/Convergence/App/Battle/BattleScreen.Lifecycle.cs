@@ -253,7 +253,7 @@ namespace Convergence.App
         }
 
         /// <summary>The pause veil must be the last child of the Overlay, above the full-screen pincer cut-in, the
-        /// billboard, coin and orb flights — everything playback adds there or BringToFront()s (GG-T126).</summary>
+        /// billboard, coin and mana flights — everything playback adds there or BringToFront()s (GG-T126).</summary>
         /// <summary>Automation: the open pause veil is the topmost Overlay child (nothing of the battle draws over it).</summary>
         public bool PauseOnTop => pauseVeil != null && pauseVeil.parent != null && pauseVeil.parent.IndexOf(pauseVeil) == pauseVeil.parent.childCount - 1;
 

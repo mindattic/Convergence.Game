@@ -127,7 +127,7 @@ namespace Convergence.App
         /// <summary>
         /// Dim the stage behind a cut-in so the eye goes to it; returns the veil to fade out. The veil sits in the
         /// board's cut-in layer, under the card (oversized, so a camera twist never bares a corner); a second sheet
-        /// at the end of the HUD dims the ability bar, orbs and actor panel, which draw after the board.
+        /// at the end of the HUD dims the ability bar, mana bar and actor panel, which draw after the board.
         /// </summary>
         private VisualElement CutInVeil(float alpha)
         {

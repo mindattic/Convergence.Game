@@ -15,42 +15,42 @@ namespace Convergence.App
 {
     public sealed partial class BattleScreen
     {
-        /// <summary>The label of the action now playing (its ActionBeganEvent), naming what granted an orb.</summary>
+        /// <summary>The label of the action now playing (its ActionBeganEvent), naming what granted the mana.</summary>
         private string lastActionLabel;
 
         /// <summary>Where a mana mote lands when the party bar has no layout yet: the middle of the action row.</summary>
         private Vector2 BarCenter() => new Vector2(GameApp.StageWidth / 2f, BarTop + BarHeight / 2f);
 
-        private VisualElement FlyingOrb()
+        private VisualElement FlyingMote()
         {
-            var orb = new VisualElement { pickingMode = PickingMode.Ignore };
-            orb.style.position = Position.Absolute;
-            orb.style.width = orb.style.height = Size.Orb;
-            // A glowing blue mote: a soft halo behind a bright orb.
+            var mote = new VisualElement { pickingMode = PickingMode.Ignore };
+            mote.style.position = Position.Absolute;
+            mote.style.width = mote.style.height = Size.Orb;
+            // A glowing blue mote: a soft halo behind a bright core.
             var halo = new VisualElement { pickingMode = PickingMode.Ignore };
             halo.style.position = Position.Absolute;
             halo.style.left = halo.style.top = halo.style.right = halo.style.bottom = -Space.S24;
             halo.style.backgroundImage = new StyleBackground(Art.Glow);
             halo.style.unityBackgroundImageTintColor = Art.Mana.WithA(0.7f);
-            orb.Add(halo);
+            mote.Add(halo);
             var core = new VisualElement { pickingMode = PickingMode.Ignore };
             core.style.position = Position.Absolute;
             core.style.left = core.style.top = core.style.right = core.style.bottom = Space.S8;
             core.style.backgroundImage = new StyleBackground(Art.Orb);
             core.style.unityBackgroundImageTintColor = Art.Mana;
-            orb.Add(core);
-            App.Overlay.Add(orb);
-            return orb;
+            mote.Add(core);
+            App.Overlay.Add(mote);
+            return mote;
         }
 
-        private static void PlaceOrb(VisualElement orb, Vector2 p)
+        private static void PlaceMote(VisualElement mote, Vector2 p)
         {
-            orb.style.left = p.x - Size.Orb / 2f; orb.style.top = p.y - Size.Orb / 2f;
+            mote.style.left = p.x - Size.Orb / 2f; mote.style.top = p.y - Size.Orb / 2f;
         }
 
         /// <summary>Where a mint or a charge came from, in Overlay (stage) coordinates, from the real event (GG-T405): Guard
-        /// from the GUARD cell (the bottom row's right end), a time-banked orb from the drag timer, battle-start gear and
-        /// carried orbs from the top bar, and everything else from its source unit's tile (the pincer's attacker, the robbed foe, the hero on the
+        /// from the GUARD cell (the bottom row's right end), time-banked mana from the drag timer, battle-start gear and
+        /// carried mana from the top bar, and everything else from its source unit's tile (the pincer's attacker, the robbed foe, the hero on the
         /// pickup, the rule's unit, the caster).</summary>
         private Vector2 MintFrom(string reason, int sourceId)
         {
@@ -100,11 +100,11 @@ namespace Convergence.App
         /// <paramref name="to"/> defaults to the ability bar.</summary>
         private IEnumerator MoteFlight(Vector2 from, float seconds, bool fades, Color? startTint = null, float scale = 1f, Vector2? to = null)
         {
-            var orb = FlyingOrb();
-            orb.style.scale = new Scale(Vector2.one * scale);
+            var mote = FlyingMote();
+            mote.style.scale = new Scale(Vector2.one * scale);
             Vector2 end = to ?? BarCenter();
-            PlaceOrb(orb, from);
-            var core = orb[1];
+            PlaceMote(mote, from);
+            var core = mote[1];
             Vector2 mid = (from + end) / 2f, dir = end - from;
             Vector2 normal = dir.sqrMagnitude > 1f ? new Vector2(-dir.y, dir.x).normalized : Vector2.right;
             Vector2 control = mid + normal * Random.Range(-Size.TrailSwing, Size.TrailSwing) + Vector2.down * Random.Range(Size.TrailLift * 0.5f, Size.TrailLift);
@@ -113,13 +113,13 @@ namespace Convergence.App
             {
                 float t = Tween.EaseInOut(k), u = 1f - t;
                 Vector2 at = u * u * from + 2f * u * t * control + t * t * end;
-                PlaceOrb(orb, at);
+                PlaceMote(mote, at);
                 if (startTint.HasValue) core.style.unityBackgroundImageTintColor = Color.Lerp(startTint.Value, Palette.ManaBloom, k);
-                if (fades) orb.style.opacity = 1f - k;
+                if (fades) mote.style.opacity = 1f - k;
                 sparkClock += Tween.Dt;
                 if (sparkClock >= Timing.TrailSparkEvery) { sparkClock = 0f; App.StartCoroutine(TrailSpark(at, scale * (1f - 0.5f * k))); }
             });
-            orb.RemoveFromHierarchy();
+            mote.RemoveFromHierarchy();
         }
 
         /// <summary>One spark of a mana trail: a small violet-to-glint dot left behind the mote that shrinks and fades.</summary>

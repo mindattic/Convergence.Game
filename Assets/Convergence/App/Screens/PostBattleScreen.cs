@@ -133,10 +133,10 @@ namespace Convergence.App
                 // GG-T1811: what a milestone or a Halcyon find paid in place of the retired Mana Orb.
                 if (report.BonusRewards.Count > 0)
                 {
-                    var orbRow = Ui.MenuRow("Bonus", string.Join(" · ", report.BonusRewards), null, list);
-                    orbRow.name = "results-orbs";
-                    orbRow.KindIcon(RowKind.Item);
-                    orbRow.Q<Label>("label")?.AddToClassList("gold");
+                    var bonusRow = Ui.MenuRow("Bonus", string.Join(" · ", report.BonusRewards), null, list);
+                    bonusRow.name = "results-bonus";
+                    bonusRow.KindIcon(RowKind.Item);
+                    bonusRow.Q<Label>("label")?.AddToClassList("gold");
                 }
                 NextAbilityRows(c, list);
                 // Higher difficulty, greater rewards (GG-T309): name the dial the gold, XP and drops above were scaled by.
@@ -360,7 +360,7 @@ namespace Convergence.App
                 hp += h.Hp <= 0 ? m : Mathf.Min(h.Hp, m); // a full hero reads Hp 0 in the save
             }
             if (max > 0) Tile(row, Art.UiIcon("stat-hp"), $"{Ui.Count(hp)}/{Ui.Count(max)}", "Party HP", hp < max ? "warn" : "good", "travel-hp");
-            Tile(row, Art.UiIcon("stat-mana"), Ui.Count(report.CarriedMana), "Mana", report.CarriedMana > 0 ? null : "dim", "travel-orbs");
+            Tile(row, Art.UiIcon("stat-mana"), Ui.Count(report.CarriedMana), "Mana", report.CarriedMana > 0 ? null : "dim", "travel-mana");
             if (report.MedicHealed > 0) Tile(row, Art.UiIcon("station-caravan"), $"+{report.MedicHealed} HP", "Medic Wagon", "good", "travel-medic");
             if (report.WellRestedLeft >= 0) // GG-T2680: this stage spent one; what's left of a night at an Inn
             {

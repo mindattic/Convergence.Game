@@ -87,7 +87,7 @@ namespace Convergence.App.Automation
                 case "splash": screen = new SplashScreen(); break;
                 // GG-T513/T514: a results screen without fighting for it. "results" is a win at camp with a long
                 // first-hour haul (a Tome among ~15 drops, a theme milestone); "results-mid" is a battle won on the road
-                // (GG-T1786: orbs carried, the Medic Wagon, To Camp / Next battle).
+                // (GG-T1786: mana carried, the Medic Wagon, To Camp / Next battle).
                 case "results": screen = new PostBattleScreen(PreviewReport(app, false), PreviewStage(app)); break;
                 case "results-mid": screen = new PostBattleScreen(PreviewReport(app, true), PreviewStage(app)); break;
                 // GG-T2091: the other end-of-battle cards for the audit: a defeat with its last hits, a prologue battle's
@@ -231,7 +231,7 @@ namespace Convergence.App.Automation
             {
                 Victory = true, StageId = PreviewStage(app), Gold = 214, XpEach = 38,
             };
-            // GG-T1786: "results-mid" is a win on the road (orbs carried, the Medic Wagon's patch); the other a win back at camp.
+            // GG-T1786: "results-mid" is a win on the road (mana carried, the Medic Wagon's patch); the other a win back at camp.
             if (mid) { Convergence.Meta.TravelRules.SetOut(app.Save); app.Save.CarriedMana = 400; r.CarriedMana = 400; r.MedicHealed = 18; }
             else
             {
