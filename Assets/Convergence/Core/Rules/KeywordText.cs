@@ -51,7 +51,7 @@ namespace Convergence.Core.Rules
             if (d.IncomingDamageMultiplier < 1f) parts.Add($"takes {RulesText.Pct(1f - d.IncomingDamageMultiplier)} less damage");
             if (d.IncomingDamageMultiplier > 1f) parts.Add($"takes {RulesText.Pct(d.IncomingDamageMultiplier - 1f)} more damage");
             if (d.PhysicalDamageTakenBonus > 0f) parts.Add($"takes {RulesText.Pct(d.PhysicalDamageTakenBonus)} more physical damage per stack"); // GG-T857
-            if (d.PlateChip > 0) parts.Add(d.PlateChip == 1 ? "knocks a pip off its armor plate from any side" : $"knocks {d.PlateChip} pips off its armor plate from any side");
+            if (d.PlateChip > 0) parts.Add(d.PlateChip == 1 ? "knocks a pip off the armor plate on the side it came from" : $"knocks {d.PlateChip} pips off the armor plate on the side it came from");
             if (d.TimelineSpeedMultiplier < 1f) parts.Add("acts slower");
             if (d.TimelineSpeedMultiplier > 1f) parts.Add("acts faster");
             if (d.Tempo < 0) parts.Add($"on a hero: party Tempo {d.Tempo} (foes act sooner)");

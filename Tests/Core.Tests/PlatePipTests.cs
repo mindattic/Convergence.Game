@@ -72,7 +72,7 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void Shredded_knocks_one_pip_off_from_any_side()
+        public void Shredded_knocks_one_pip_off_the_struck_side()
         {
             Assert.That(Real.Buffs["shredded"].PlateChip, Is.EqualTo(1));
         }

@@ -2330,14 +2330,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:1c9565e4f52813b3d561e70b7ad92b89747e584805cee394027e981c3725f8ef",
+      "hash": "sha256:7f87f516092b1b39621c982ce36e204111c7a4d54799fbddb70db81fb310690d",
       "about": [
         "concept-plate"
       ],
       "speakers": [],
       "payload": {
         "term": "Plate",
-        "definition": "An armor plate on the side a foe faces, studded with pips. Every strike into that side knocks off one pip, whatever its damage, and spares the body until the last pip falls; strikes to spare spill through. Daggers strike three times and katanas twice, and multi-hit skills and spells knock off a pip per hit. Strike from another side to go around it. Struck into the plated side, a Sundering Blow knocks off 3 pips at once and Sunder shatters it outright; [Shredded] knocks pips off from any side.",
+        "definition": "An armor plate on the side a foe faces, studded with pips. Every strike into that side knocks off one pip, whatever its damage, and spares the body until the last pip falls; strikes to spare spill through. Daggers strike three times and katanas twice, and multi-hit skills and spells knock off a pip per hit. Strike from another side to go around it. Struck into the plated side, a Sundering Blow knocks off 3 pips at once, Sunder shatters it outright and [Shredded] knocks off a pip; from an open side none of them touch the plate.",
         "aliases": [
           "Armor plate",
           "Plates",
@@ -2775,14 +2775,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:bedf81e7ba3b1fe9832de1f7d5a6eb2f1d65b07c81bc4a2e21baac36657e7c84",
+      "hash": "sha256:42eea6ff22893a21d1e9a8c5e5bee816c843d0c5de175ada616f2410b7dfb425",
       "about": [
         "concept-shredded"
       ],
       "speakers": [],
       "payload": {
         "term": "Shredded",
-        "definition": "Its armor is torn: each stack (up to 3) makes it take 10% more physical damage, and each one that lands chips its armor plate, whichever way it faces.",
+        "definition": "Its armor is torn: each stack (up to 3) makes it take 10% more physical damage, and each one that lands chips the armor plate on the side it came from; from an open side the plate is untouched.",
         "aliases": [
           "Shred",
           "Shreds"

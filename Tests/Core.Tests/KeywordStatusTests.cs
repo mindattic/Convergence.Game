@@ -13,8 +13,7 @@ namespace Convergence.Tests
     {
         private static Unit Enemy(BattleState s, string cls) => s.Units.First(u => u.Def.Id == cls && u.Alive);
 
-        /// <summary>Mini plus the real Shredded and a 1-damage Fire dart that applies it (cast from behind the plate, so the
-        /// only plate damage is the debuff's own chip).</summary>
+        /// <summary>Mini plus the real Shredded and a 1-damage Fire dart that applies it.</summary>
         private static ContentDb WithShred()
         {
             var db = Mini();
@@ -65,7 +64,7 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void Shredded_chips_the_plate_from_behind_where_a_blow_never_could()
+        public void Shredded_chips_only_the_wall_on_the_side_it_comes_from()
         {
             var db = WithShred();
             db.Classes["goblin"].Plate(5);
@@ -81,10 +80,16 @@ namespace Convergence.Tests
             Assert.That(before, Is.GreaterThan(chip));
 
             var ev = Shred(s, m, gob);
-            Assert.That(ev.Any(e => e is PlateHitEvent ph && ph.UnitId == gob.Id && ph.Amount == chip && ph.AttackerId == m.Id), Is.True);
-            Assert.That(gob.PlatePips, Is.EqualTo(before - chip));
+            Assert.That(gob.HasBuff("shredded"), Is.True);
+            Assert.That(ev.OfType<PlateHitEvent>().Any(ph => ph.UnitId == gob.Id), Is.False, "GG-T3287: from behind, an open side, it chips nothing");
+            Assert.That(gob.PlatePips, Is.EqualTo(before));
 
-            gob.Walls[0].Pips = 1; // the last sliver: the next shred breaks it off
+            gob.Facing = new Coord(0, -1); // now its plate faces the mage: the dart dents it, then Shredded bites the same wall
+            ev = Shred(s, m, gob);
+            Assert.That(ev.Any(e => e is PlateHitEvent ph && ph.UnitId == gob.Id && ph.Source == PlateSource.Shred && ph.Amount == chip && ph.AttackerId == m.Id), Is.True);
+            Assert.That(gob.PlatePips, Is.EqualTo(before - 1 - chip));
+
+            gob.Walls[0].Pips = 2; // the last sliver: the dent and the next shred break it off
             var ev2 = Shred(s, m, gob);
             Assert.That(ev2.Any(e => e is PlateBrokenEvent pb && pb.UnitId == gob.Id), Is.True);
             Assert.That(gob.HasPlate, Is.False);

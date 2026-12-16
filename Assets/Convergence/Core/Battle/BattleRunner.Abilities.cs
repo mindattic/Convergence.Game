@@ -359,7 +359,7 @@ namespace Convergence.Core.Battle
                     if (PlateAbsorbs(t, caster, ref dmg, a.Hits, a.Id))
                     {
                         // GG-T864: a rending skill (the Ripper's Flay) still lays its plate-chipping debuff on a blow the
-                        // plate took head-on: Shredded bites the plate from any side, so the front is no refuge.
+                        // plate took; GG-T3287: Shredded chips the same struck wall.
                         var rend = C.TryBuff(a.ApplyBuff);
                         if (rend != null && rend.Kind == BuffKind.Debuff && rend.PlateChip > 0 && t.Alive && S.Rng.Chance(a.ApplyBuffChance <= 0f ? 1f : a.ApplyBuffChance))
                             ApplyBuff(t, rend, rend.Duration, caster.Id);

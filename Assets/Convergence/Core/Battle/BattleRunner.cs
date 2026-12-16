@@ -1072,7 +1072,7 @@ namespace Convergence.Core.Battle
             u.Buffs.Add(new BuffInstance { Def = def, Remaining = duration, Fresh = true, SourceId = sourceId });
             Emit(new BuffAppliedEvent { UnitId = u.Id, BuffId = def.Id, Duration = duration });
             if (def.Kind == BuffKind.Buff && sourceId >= 0) CreditPair(S.UnitById(sourceId), u);
-            if (def.PlateChip > 0) ChipPlate(u, def.PlateChip, sourceId); // GG-T857: Shredded bites the plate from any side
+            if (def.PlateChip > 0) ChipPlate(u, def.PlateChip, sourceId); // GG-T3287: only the wall on its source's side
             if (def.Roots) SnapLineCharge(u); // GG-T881: a Line charge carries the caster down its lane; rooted, it can't
             ComboStatus(u, def, sourceId); // §1.2.8
             // GG-T1102 (§2.13.3): under HeroTimeline a hero's own icon already feels the buff (TimelineSpeedMultiplier),
@@ -1127,11 +1127,16 @@ namespace Convergence.Core.Battle
             return src != null && src.Alive && src.OnBoard ? src : NearestFoeOf(u);
         }
 
-        /// <summary>GG-T857 (§13.5): a <see cref="BuffDef.PlateChip"/> debuff knocks a fixed number of pips off the bearer's plate
-        /// whichever way it faces, unlike a blow, which only dents it from the front. GG-T2069: an unyielding plate shrugs the
-        /// bite off (a 0 clang).</summary>
-        private void ChipPlate(Unit u, int amount, int sourceId) =>
-            StripPips(u, u.Walls.Find(w => w.Side == PlateSide.Front), sourceId, amount, PlateSource.Shred, null, false); // GG-T3287 makes it side-only
+        /// <summary>GG-T857 (§13.5): a <see cref="BuffDef.PlateChip"/> debuff knocks a fixed number of pips off the bearer's plate.
+        /// GG-T3287 (GG-T3275, owner: "the whole point of armor is that it protects a side"): only the wall on the side the unit
+        /// that laid it strikes from (its afterimage's tile while one strikes); an open side, or no living source, chips
+        /// nothing. GG-T2069: an unyielding wall shrugs the bite off (a 0 clang).</summary>
+        private void ChipPlate(Unit u, int amount, int sourceId)
+        {
+            var source = sourceId >= 0 ? S.UnitById(sourceId) : null;
+            if (source == null || !source.Alive) return;
+            StripPips(u, u.WallOn(StruckSide(u, source)), sourceId, amount, PlateSource.Shred, null, false);
+        }
 
         // ── Party tempo (GG-T268, §2.11) ─────────────────────────────────────────────────────────────────
 

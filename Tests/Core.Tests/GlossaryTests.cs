@@ -167,6 +167,7 @@ namespace Convergence.Tests
             Assert.That(Of("rooted"), Does.Contain("can't move or be moved"));
             Assert.That(Of("floating"), Does.Contain("can be moved even if Heavy"));
             Assert.That(Of("shredded"), Does.Contain("more physical damage per stack"));
+            Assert.That(Of("shredded"), Does.Contain("on the side it came from").And.Not.Contain("any side")); // GG-T3287
             Assert.That(Of("frightened"), Does.Contain("flees what scared it"));
             Assert.That(Of("linked"), Does.Contain("echoes to its linked partner"));
             Assert.That(Of("raging"), Does.Contain("counts as Heavy"));

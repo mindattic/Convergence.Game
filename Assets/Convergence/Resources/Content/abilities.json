@@ -4122,7 +4122,7 @@
  {
   "Id": "ripper_flay",
   "Name": "Flay",
-  "Description": "Peels an [adjacent] foe's armor in strips: 8 Physical and [Shredded], which bites its plate from any side and stacks so every later blow lands harder. The answer to plated and [Heavy] foes.",
+  "Description": "Peels an [adjacent] foe's armor in strips: 8 Physical and [Shredded], which chips the plate on the side it strikes and stacks so every later blow lands harder. The answer to plated and [Heavy] foes.",
   "Kind": "Skill",
   "Requires": { "Strength": 5 },
   "Cost": 0,

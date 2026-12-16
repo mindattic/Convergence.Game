@@ -106,10 +106,11 @@ namespace Convergence.Tests
         [Test]
         public void The_bot_values_the_strip_on_a_yielding_plate_only()
         {
-            Assert.That(HeroBot.SunderValue(Setup(Plated(5), 2, 4).gob, 3), Is.GreaterThan(0f));
-            Assert.That(HeroBot.SunderValue(Setup(Plated(3), 2, 4).gob, 3), Is.GreaterThan(HeroBot.SunderValue(Setup(Plated(5), 2, 4).gob, 3)), "a break is worth its bonus");
-            Assert.That(HeroBot.SunderValue(Setup(Plated(5, unyielding: true), 2, 4).gob, 3), Is.EqualTo(0f));
-            Assert.That(HeroBot.SunderValue(Setup(Plated(0), 2, 4).gob, 3), Is.EqualTo(0f));
+            float Sunder(Unit u, int pips) => HeroBot.SunderValue(u, u.Facing, pips); // GG-T3287: the wall on its front
+            Assert.That(Sunder(Setup(Plated(5), 2, 4).gob, 3), Is.GreaterThan(0f));
+            Assert.That(Sunder(Setup(Plated(3), 2, 4).gob, 3), Is.GreaterThan(Sunder(Setup(Plated(5), 2, 4).gob, 3)), "a break is worth its bonus");
+            Assert.That(Sunder(Setup(Plated(5, unyielding: true), 2, 4).gob, 3), Is.EqualTo(0f));
+            Assert.That(Sunder(Setup(Plated(0), 2, 4).gob, 3), Is.EqualTo(0f));
         }
 
         [Test]

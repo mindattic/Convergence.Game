@@ -534,9 +534,9 @@ namespace Convergence.Core.Battle
         /// nothing reaches a plate from an open side. GG-T3286: a standing wall on that edge.</summary>
         public static bool PlateGuards(Unit u, Coord side) => u.WallOn(side) != null;
 
-        /// <summary>GG-T2069: does <paramref name="u"/> wear a standing unyielding wall (only a ShattersPlate ability breaks
-        /// it)?</summary>
-        public static bool Unyielding(Unit u) => u.Walls.Exists(w => w.Standing && w.Unyielding);
+        /// <summary>GG-T2069: is the standing wall on <paramref name="side"/> of <paramref name="u"/> unyielding (only a
+        /// ShattersPlate ability breaks it)? GG-T3287: per wall; an open side is not.</summary>
+        public static bool Unyielding(Unit u, Coord side) => u.WallOn(side)?.Unyielding == true;
 
         /// <summary>GG-T3225: every pip a plate loses comes off here. Knocks up to <paramref name="count"/> pips off and emits a
         /// <paramref name="wall"/> and emits a <see cref="PlateHitEvent"/>, then <see cref="PlateBrokenEvent"/> and the
