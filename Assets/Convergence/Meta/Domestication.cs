@@ -64,7 +64,7 @@ namespace Convergence.Meta
             Codex.UnlockHero(s, h); // GG-T2586: as Summon.Join and BattleFactory.JoinRoster do
             bool party = s.Party.Count < Progression.MaxPartySize;
             if (party) s.Party.Add(h.ClassId);
-            return Result.Success(party ? $"{def.Name} joins the party" : $"{def.Name} joins you (in reserve)");
+            return Result.Success(c.Ui(party ? "result/joins-the-party" : "result/joins-reserve", ("name", def.Name)));
         }
 
         /// <summary>The XP a battle's <paramref name="xp"/> is worth to this roster member: all of it for a hero; for a

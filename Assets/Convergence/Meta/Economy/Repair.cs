@@ -87,7 +87,7 @@ namespace Convergence.Meta
                 if (r.Ok) { done++; spent += cost; }
             }
             if (done == 0) return Result.Fail(c.Ui("result/not-enough-gold"));
-            return Result.Success(done == 1 ? $"Repaired 1 piece for {spent:N0} G" : $"Repaired {done} pieces for {spent:N0} G");
+            return Result.Success(c.Ui(done == 1 ? "result/repaired-pieces-one" : "result/repaired-pieces", ("n", done), ("gold", spent.ToString("N0"))));
         }
 
         /// <summary>One equipped piece that wears (weapon or armor) and how worn it is.</summary>
@@ -145,7 +145,7 @@ namespace Convergence.Meta
             h.WeaponRepairs++;
             h.WeaponDurability = EffectiveMax(item, h.WeaponRepairs, h.WeaponMastery);
             StationProgress.Gain(s, StationKind.Blacksmith, RepairXp);
-            return Result.Success($"Repaired {item.Name}");
+            return Result.Success(c.Ui("result/repaired", ("name", item.Name)));
         }
 
         /// <summary>Repairs one equipped armor piece (Head/Torso/Legs/Gloves/Boots) — each slot has its own
@@ -163,7 +163,7 @@ namespace Convergence.Meta
             piece.Repairs++;
             piece.Durability = EffectiveMax(item, piece.Repairs, piece.Mastery);
             StationProgress.Gain(s, StationKind.Blacksmith, RepairXp);
-            return Result.Success($"Repaired {item.Name}");
+            return Result.Success(c.Ui("result/repaired", ("name", item.Name)));
         }
     }
 }

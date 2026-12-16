@@ -175,7 +175,7 @@ namespace Convergence.Meta
             if (s == null) return Result.Fail(c.Ui("result/no-save"));
             if (s.TestMode) return Result.Fail(c.Ui("result/not-in-test-mode"));
             if (banner == null) return Result.Fail(c.Ui("result/no-such-banner"));
-            if (count != 1 && count != banner.MultiCount) return Result.Fail($"A pull is x1 or x{banner.MultiCount}");
+            if (count != 1 && count != banner.MultiCount) return Result.Fail(c.Ui("result/pull-count", ("n", banner.MultiCount)));
             var allowed = LootBoxPolicy.Allows(s, banner, count);
             if (!allowed.Ok) return allowed;
             if (Pool(c, s, banner).Count == 0) return Result.Fail(c.Ui("result/no-one-is-left-to-answer"));

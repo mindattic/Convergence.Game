@@ -52,7 +52,7 @@ namespace Convergence.Meta
             var route = board.CheapestRoute(have, target, Wanted(target));
             if (route == null || route.Count == 0) return Result.Fail(c.Ui("result/cant-reach-that"));
             groups.Add(new Group(target, route));
-            return Result.Success(route.Count == 1 ? "Added to the list" : $"Added with {route.Count - 1} node{(route.Count == 2 ? "" : "s")} on the way");
+            return Result.Success(route.Count == 1 ? c.Ui("result/added-to-the-list") : c.Ui(route.Count == 2 ? "result/added-with-nodes-one" : "result/added-with-nodes", ("n", route.Count - 1)));
         }
 
         /// <summary>Takes off the group holding <paramref name="pt"/>, then re-routes the groups after it so the list

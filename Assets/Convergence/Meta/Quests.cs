@@ -93,13 +93,13 @@ namespace Convergence.Meta
             if (st == QuestState.Done) return Result.Fail(c.Ui("result/already-done"));
             if (st == QuestState.Active || st == QuestState.Ready) return Result.Fail(c.Ui("result/already-under-way"));
             s.Quests.Active[q.Id] = 0;
-            return Result.Success($"Quest: {q.Name}");
+            return Result.Success(c.Ui("result/quest-started", ("name", q.Name)));
         }
 
         public static Result Abandon(ContentDb c, SaveData s, string id)
         {
             if (id == null || !s.Quests.Active.Remove(id)) return Result.Fail(c.Ui("result/not-under-way"));
-            return Result.Success($"Set aside: {c.TryQuest(id)?.Name ?? id}");
+            return Result.Success(c.Ui("result/quest-set-aside", ("name", c.TryQuest(id)?.Name ?? id)));
         }
 
         /// <summary>Progress from one finished stage battle (victories only, like the bounty board). Returns a note per
@@ -257,7 +257,7 @@ namespace Convergence.Meta
             }
             s.Quests.Active.Remove(q.Id);
             s.Quests.Done.Add(q.Id);
-            return Result.Success($"{q.Name} complete!" + (paid.Count > 0 ? " " + string.Join(" + ", paid) : ""));
+            return Result.Success(paid.Count > 0 ? c.Ui("result/quest-complete-paid", ("name", q.Name), ("paid", string.Join(" + ", paid))) : c.Ui("result/quest-complete", ("name", q.Name)));
         }
 
         /// <summary>The objective in one line ("Defeat 6× Wolf", "Clear &lt;stage&gt; with 3 heroes or fewer").</summary>

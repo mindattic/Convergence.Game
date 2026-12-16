@@ -91,14 +91,14 @@ namespace Convergence.Meta
             if (b == null || !Offers(c, s).Contains(b)) return Result.Fail(c.Ui("result/not-on-the-board"));
             s.Bounty.Taken.Add(b.Id);
             s.Bounty.Used = true;
-            return Result.Success($"Hunting {b.Name}");
+            return Result.Success(c.Ui("result/hunting", ("name", b.Name)));
         }
 
         /// <summary>Gives up a hunt; the bounty goes back to the pool and may post again.</summary>
         public static Result Abandon(ContentDb c, SaveData s, string id)
         {
             if (id == null || !s.Bounty.Taken.Remove(id)) return Result.Fail(c.Ui("result/not-hunting-that-one"));
-            return Result.Success($"Stopped hunting {Def(c, id)?.Name ?? id}");
+            return Result.Success(c.Ui("result/stopped-hunting", ("name", Def(c, id)?.Name ?? id)));
         }
 
         /// <summary>The marked targets a battle on this stage carries: one per hunted bounty that roams it.</summary>
@@ -150,7 +150,7 @@ namespace Convergence.Meta
                 }
             s.Bounty.Slain.Remove(b.Id);
             s.Bounty.Claimed.Add(b.Id);
-            return Result.Success(sp > 0 ? $"Claimed {gold}g + {sp} SP each" : $"Claimed {gold}g");
+            return Result.Success(sp > 0 ? c.Ui("result/claimed-sp", ("gold", gold), ("sp", sp)) : c.Ui("result/claimed", ("gold", gold)));
         }
 
         private static int Seed(SaveData s) =>

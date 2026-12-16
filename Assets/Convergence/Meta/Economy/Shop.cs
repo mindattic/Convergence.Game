@@ -109,11 +109,11 @@ namespace Convergence.Meta
                 var i = kv.Key;
                 string refusal = kv.Value > 0 ? offShelf(i) : null;
                 if (refusal != null) return Result.Fail(refusal);
-                if (kv.Value > MaxBuy(s, i)) return Result.Fail($"Can't carry more {i.Name}");
+                if (kv.Value > MaxBuy(s, i)) return Result.Fail(c.Ui("result/cant-carry-more-of", ("name", i.Name)));
             }
             s.Gold -= total;
             foreach (var kv in lines) { s.AddItem(kv.Key.Id, kv.Value); if (kv.Value > 0) bought?.Invoke(kv.Key); }
-            return Result.Success($"Bought for {total}g");
+            return Result.Success(c.Ui("result/bought-for", ("gold", total)));
         }
 
         public static Result Sell(ContentDb c, SaveData s, Dictionary<string, int> cart)
@@ -123,13 +123,13 @@ namespace Convergence.Meta
             foreach (var kv in lines)
             {
                 if (kv.Value > s.Count(kv.Key.Id)) return Result.Fail(c.Ui("result/you-dont-have-that-many"));
-                if (kv.Value > 0 && !CanSell(kv.Key)) return Result.Fail($"The Merchant won't buy {kv.Key.Name}");
+                if (kv.Value > 0 && !CanSell(kv.Key)) return Result.Fail(c.Ui("result/merchant-wont-buy", ("name", kv.Key.Name)));
             }
             int total = CartTotal(c, cart, true, s);
             if (total <= 0) return Result.Fail(c.Ui("result/nothing-to-sell"));
             foreach (var kv in lines) s.AddItem(kv.Key.Id, -kv.Value);
             s.Gold += total;
-            return Result.Success($"Sold for {total}g");
+            return Result.Success(c.Ui("result/sold-for", ("gold", total)));
         }
 
         // ── GG-T520: the Buy list in sections, each gear row naming who it fits and whom it upgrades ──

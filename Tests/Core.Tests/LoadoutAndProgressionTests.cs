@@ -498,7 +498,7 @@ namespace Convergence.Tests
         public void Party_Toggle_benches_the_warden_like_anyone()
         {
             var s = Progression.NewGame(Real, "Bench", new[] { "warden", "barbarian", "cleric" });
-            Assert.That(Party.Toggle(s, "warden").Ok, Is.True);
+            Assert.That(Party.Toggle(Real, s, "warden").Ok, Is.True);
             Assert.That(s.Party, Does.Not.Contain("warden"));
             Assert.That(s.Hero("warden"), Is.Not.Null);
         }

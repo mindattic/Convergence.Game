@@ -384,7 +384,7 @@ namespace Convergence.Meta
             s.SeenCrawls.Clear();
             s.SeenDialogues.Clear(); // story beats replay with the crawls; flags (joined NPCs) carry over
             s.Flags.Remove(Story.EndingFlag);
-            return Result.Success($"New Game+ {s.NewGamePlus} — enemies grow stronger");
+            return Result.Success(c.Ui("result/new-game-plus", ("n", s.NewGamePlus)));
         }
 
         public static Unit Preview(ContentDb c, HeroSave h)

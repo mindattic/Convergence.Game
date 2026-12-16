@@ -70,7 +70,7 @@ namespace Convergence.Meta
             if (h.SkillPoints < price) return Result.Fail(c.Ui("result/not-enough-skill-points"));
             h.SkillPoints -= price;
             var n = Own(c, board, h, pt);
-            return Result.Success(n?.Kind == SkillHexNodeKind.Ability ? $"Learned {c.TryAbility(n.Ability)?.Name ?? n.Ability}" : "Bought");
+            return Result.Success(n?.Kind == SkillHexNodeKind.Ability ? c.Ui("result/learned", ("name", c.TryAbility(n.Ability)?.Name ?? n.Ability)) : c.Ui("result/bought"));
         }
 
         /// <summary>Buys the cheapest route to <paramref name="target"/> when the hero can pay for all of it; nothing changes
@@ -84,13 +84,13 @@ namespace Convergence.Meta
             if (route == null) return Result.Fail(c.Ui("result/cant-reach-that"));
             if (route.Count == 0) return Result.Fail(c.Ui("result/already-owned"));
             int cost = board.SpCost(route, owned.Nodes);
-            if (h.SkillPoints < cost) return Result.Fail($"Needs {cost} skill points ({h.SkillPoints} now)");
+            if (h.SkillPoints < cost) return Result.Fail(c.Ui("result/needs-skill-points", ("n", cost), ("have", h.SkillPoints)));
             foreach (var pt in route)
             {
                 var r = Buy(c, h, pt);
                 if (!r.Ok) return r;
             }
-            return Result.Success($"Bought {route.Count} node{(route.Count == 1 ? "" : "s")}");
+            return Result.Success(c.Ui(route.Count == 1 ? "result/bought-nodes-one" : "result/bought-nodes", ("n", route.Count)));
         }
 
         /// <summary>GG-T2861: buys a <see cref="SkillHexCart"/>'s plan node by node, in its order, when the hero can pay for
@@ -106,7 +106,7 @@ namespace Convergence.Meta
             if (todo.Count == 0) return Result.Fail(c.Ui("result/already-owned"));
             if (!SkillHexCart.ValidOrder(board, owned.Nodes, todo)) return Result.Fail(c.Ui("result/the-list-no-longer-connects"));
             int cost = board.SpCost(todo, owned.Nodes);
-            if (h.SkillPoints < cost) return Result.Fail($"Needs {cost} skill points ({h.SkillPoints} now)");
+            if (h.SkillPoints < cost) return Result.Fail(c.Ui("result/needs-skill-points", ("n", cost), ("have", h.SkillPoints)));
             var learned = new List<string>();
             foreach (var pt in todo)
             {
@@ -115,8 +115,8 @@ namespace Convergence.Meta
                 var n = board.Node(pt);
                 if (n != null && n.Kind == SkillHexNodeKind.Ability) learned.Add(c.TryAbility(n.Ability)?.Name ?? n.Ability);
             }
-            return Result.Success($"Bought {todo.Count} node{(todo.Count == 1 ? "" : "s")} for {cost} SP" +
-                (learned.Count > 0 ? " · learned " + string.Join(", ", learned) : ""));
+            string id = learned.Count > 0 ? (todo.Count == 1 ? "result/bought-nodes-learned-one" : "result/bought-nodes-learned") : todo.Count == 1 ? "result/bought-nodes-for-one" : "result/bought-nodes-for";
+            return Result.Success(c.Ui(id, ("n", todo.Count), ("cost", cost), ("list", string.Join(", ", learned))));
         }
 
         // The Inn's Respec on the skill board (§25.6.3, GG-T53 → GG-T1088): same cost model as the retired talent respec.
@@ -216,7 +216,7 @@ namespace Convergence.Meta
             if (s.Gold < cost) return Result.Fail(c.Ui("result/not-enough-gold"));
             var lost = GearLostOnRespec(c, h);
             if (lost.Count > 0 && !unequipUnusable)
-                return Result.Fail("Respec would leave gear this hero can't use: " + string.Join(", ", lost.Select(g => c.TryItem(g.ItemId)?.Name ?? g.ItemId)));
+                return Result.Fail(c.Ui("result/respec-gear-lost", ("list", string.Join(", ", lost.Select(g => c.TryItem(g.ItemId)?.Name ?? g.ItemId)))));
             s.Gold -= cost;
             var forget = RespecForgets(c, h);
             var gone = new HashSet<string>(refunded.Select(Key));
@@ -229,8 +229,10 @@ namespace Convergence.Meta
             int stowed = 0;
             foreach (var (slot, _) in lost) if (Equipment.Unequip(c, s, h, slot).Ok) stowed++;
             string hero = c.TryClass(h.ClassId)?.Name ?? h.ClassId;
-            return Result.Success($"{hero}: {refund} skill point{(refund == 1 ? "" : "s")} refunded" +
-                (stowed > 0 ? $" · {stowed} piece{(stowed == 1 ? "" : "s")} of gear moved to the bag" : ""));
+            string id = refund == 1
+                ? (stowed == 0 ? "result/respec-refunded-one" : stowed == 1 ? "result/respec-refunded-one-stowed-one" : "result/respec-refunded-one-stowed")
+                : (stowed == 0 ? "result/respec-refunded" : stowed == 1 ? "result/respec-refunded-stowed-one" : "result/respec-refunded-stowed");
+            return Result.Success(c.Ui(id, ("hero", hero), ("n", refund), ("stowed", stowed)));
         }
 
         private static SkillHexNodeDef Own(ContentDb c, SkillHexBoard board, HeroSave h, (int Q, int R) pt)

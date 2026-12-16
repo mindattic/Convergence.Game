@@ -85,21 +85,21 @@ namespace Convergence.Meta
             if (h != null && h.Domesticated) return Result.Fail(c.Ui("result/a-tamed-monster-wears-no-gear")); // GG-T303
             if (!Fits(item, slot)) return Result.Fail(c.Ui("result/that-doesnt-go-there"));
             var gate = ProficiencyGate(c, h, item);
-            if (gate != null) return Result.Fail($"Not proficient — needs {gate}");
+            if (gate != null) return Result.Fail(c.Ui("result/not-proficient", ("gate", gate)));
             if (s.Count(itemId) < 1) return Result.Fail(c.Ui("result/you-dont-own-that"));
             Unequip(c, s, h, slot);
             if (IsJewelrySlot(slot))
             {
                 s.AddItem(itemId, -1);
                 h.Jewelry[slot] = itemId;
-                return Result.Success($"Equipped {item.Name}");
+                return Result.Success(c.Ui("result/equipped", ("name", item.Name)));
             }
             // Fresh copies first; otherwise the best of the worn ones (per-instance durability, US-246).
             var copy = TakeCopy(s, item);
             s.AddItem(itemId, -1);
             if (slot == EquipmentSlot.Weapon) { h.WeaponId = itemId; h.WeaponDurability = copy.Durability; h.WeaponRepairs = copy.Repairs; h.WeaponMastery = copy.Mastery; }
             else h.Armor[slot] = new EquippedArmor { ItemId = itemId, Durability = copy.Durability, Repairs = copy.Repairs, Mastery = copy.Mastery, Enchant = copy.Enchant };
-            return Result.Success(copy.Mastery > 1f ? $"Equipped ★ {item.Name}" : $"Equipped {item.Name}");
+            return Result.Success(c.Ui(copy.Mastery > 1f ? "result/equipped-mastery" : "result/equipped", ("name", item.Name)));
         }
 
         private static WornGear TakeCopy(SaveData s, ItemDef item)

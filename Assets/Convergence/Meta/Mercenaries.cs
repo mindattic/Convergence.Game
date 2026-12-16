@@ -104,7 +104,7 @@ namespace Convergence.Meta
             // The contract goes in first, so the hire joins as a mercenary and gets no Trust (Bonds.HasTrust).
             s.Mercenaries.Contracts.Add(new MercContract { ClassId = m.Class, BattlesLeft = term, Term = term, Rate = PerBattle(m, term, HaggleAdjust(s, classId)) });
             Summon.Join(c, s, classId);
-            return Result.Success($"{c.Class(classId).Name} signs on for {term} battles");
+            return Result.Success(c.Ui("result/signs-on", ("name", c.Class(classId).Name), ("n", term)));
         }
 
         /// <summary>One haggle per merc per refresh. Seeded by the save, the refresh and the merc, so it replays the same
@@ -187,7 +187,7 @@ namespace Convergence.Meta
             k.BattlesLeft += term;
             k.Term = term;
             k.Reoffered = false;
-            return Result.Success($"{c.Class(classId).Name} renews for {term} more battles");
+            return Result.Success(c.Ui("result/renews", ("name", c.Class(classId).Name), ("n", term)));
         }
 
         /// <summary>Keep the merc for the last battle already paid for, then let them go.</summary>
@@ -200,7 +200,7 @@ namespace Convergence.Meta
             Depart(c, s, k);
             // GG-T2586: the player chose this, so Camp doesn't later announce "their contract is up".
             s.Mercenaries.Departed.RemoveAll(id => IdMatch.Same(id, k.ClassId));
-            return Result.Success($"{c.Class(classId).Name} parts ways with the caravan");
+            return Result.Success(c.Ui("result/parts-ways", ("name", c.Class(classId).Name)));
         }
 
         /// <summary>Departures not yet announced; announcing clears them.</summary>

@@ -80,7 +80,7 @@ namespace Convergence.Meta
             // Marks the copy as worn on arrival so equipping it pulls this rolled durability, not factory-fresh.
             if (!s.Worn.TryGetValue(itemId, out var list)) s.Worn[itemId] = list = new List<WornGear>();
             list.Add(new WornGear { Durability = offer.Durability, Repairs = 0 });
-            return Result.Success($"Bought worn {offer.Item.Name} for {offer.Price}g");
+            return Result.Success(c.Ui("result/bought-worn", ("name", offer.Item.Name), ("price", offer.Price)));
         }
 
         /// <summary>Turns the shelf over, restocking every offer. Called once per finished battle, win or lose (<see cref="BattleFactory.Commit"/>).</summary>

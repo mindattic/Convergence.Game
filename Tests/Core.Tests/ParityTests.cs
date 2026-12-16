@@ -748,8 +748,8 @@ namespace Convergence.Tests
             Assert.That(save.Hero(pick.Id).TotalXp, Is.EqualTo(300));
             // A party of six is full (GG-T291), so a recruit waits in reserve until there's room.
             Assert.That(save.Party, Does.Not.Contain(pick.Id));
-            Assert.That(Party.Toggle(save, save.Party[5]).Ok, Is.True);
-            Assert.That(Party.Toggle(save, pick.Id).Ok, Is.True);
+            Assert.That(Party.Toggle(c, save, save.Party[5]).Ok, Is.True);
+            Assert.That(Party.Toggle(c, save, pick.Id).Ok, Is.True);
             Assert.That(save.Party, Does.Contain(pick.Id));
         }
 

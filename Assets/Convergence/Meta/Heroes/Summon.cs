@@ -53,7 +53,7 @@ namespace Convergence.Meta
             if (c.TryClass(classId) == null || s.Hero(classId) != null) return Result.Fail(c.Ui("result/the-summoning-fizzles"));
             s.Recruits++;
             Join(c, s, classId);
-            return Result.Success($"{c.Class(classId).Name} joins you");
+            return Result.Success(c.Ui("variant/joins", ("name", c.Class(classId).Name)));
         }
 
         /// <summary>Adds a hero to the roster (and the party, if there's room) at the roster's average experience —

@@ -100,8 +100,8 @@ namespace Convergence.Meta
             if (!h.Armor.TryGetValue(slot, out var piece) || piece?.ItemId == null) return Result.Fail(c.Ui("result/no-armor-worn-there"));
             var item = c.TryItem(piece.ItemId);
             if (item == null || item.Durability <= 0) return Result.Fail(c.Ui("result/that-cant-hold-an-enchant"));
-            if (piece.Enchant == e.Id) return Result.Fail($"Already bound with {e.Name}");
-            if (!IsUnlocked(s, e)) return Result.Fail($"Requires {StationProgress.TierName(e.Tier)}");
+            if (piece.Enchant == e.Id) return Result.Fail(c.Ui("result/already-bound", ("name", e.Name)));
+            if (!IsUnlocked(s, e)) return Result.Fail(c.Ui("result/requires", ("rank", StationProgress.TierName(e.Tier))));
             if (!HasInputs(s, e)) return Result.Fail(c.Ui("result/missing-materials"));
             int gold = Gold(c, s, e);
             if (s.Gold < gold) return Result.Fail(c.Ui("result/not-enough-gold"));
@@ -113,7 +113,9 @@ namespace Convergence.Meta
             s.Flags.Add(FirstEnchantFlag);
             string passive = c.TryAbility(e.Passive)?.Name ?? e.Name;
             string hero = c.TryClass(h.ClassId)?.Name ?? h.ClassId;
-            return Result.Success($"{hero}'s {item.Name} now grants {passive}" + (replaced != null ? $" (replacing {replaced})" : ""));
+            return Result.Success(replaced != null
+                ? c.Ui("result/enchanted-replacing", ("hero", hero), ("item", item.Name), ("passive", passive), ("old", replaced))
+                : c.Ui("result/enchanted", ("hero", hero), ("item", item.Name), ("passive", passive)));
         }
 
         /// <summary>The passive ability an enchant id grants, or null.</summary>

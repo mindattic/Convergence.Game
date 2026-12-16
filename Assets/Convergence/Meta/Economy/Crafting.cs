@@ -123,8 +123,8 @@ namespace Convergence.Meta
 
         public static Result Craft(ContentDb c, SaveData s, RecipeDef r, bool potency = false, Rng rng = null, bool lucky = false)
         {
-            if (!IsUnlocked(s, r)) return Result.Fail($"Requires {StationProgress.TierName(r.Tier)}");
-            if (!Facilities.Allows(c, s, r)) return Result.Fail($"Needs {Facilities.NeededName(c, r)}");
+            if (!IsUnlocked(s, r)) return Result.Fail(c.Ui("result/requires", ("rank", StationProgress.TierName(r.Tier))));
+            if (!Facilities.Allows(c, s, r)) return Result.Fail(c.Ui("result/needs", ("name", Facilities.NeededName(c, r))));
             if (!Forging.ArmorOpen(c, s, r)) return Result.Fail(Forging.ArmorLockedHint);
             if (potency && r.PotencyResult == null) return Result.Fail(c.Ui("result/no-greater-version"));
             if (lucky && (potency || !LuckyEligible(c, r))) return Result.Fail(c.Ui("result/no-lucky-craft-for-this-recipe"));
@@ -140,7 +140,7 @@ namespace Convergence.Meta
             // The chance is fixed before anything changes (GG-T503): the craft's own station XP must not move the odds the
             // player was shown.
             float masterworkChance = MasterworkChance(c, s, lucky);
-            if (lucky && !DiamondExchange.Pay(c, s, LuckyDiamondCost, r.Gold).Ok) return Result.Fail($"Not enough {ShardText.Plural} for a lucky craft");
+            if (lucky && !DiamondExchange.Pay(c, s, LuckyDiamondCost, r.Gold).Ok) return Result.Fail(c.Ui("result/shards-short-lucky", ("shards", ShardText.Plural)));
             s.Gold -= r.Gold;
             foreach (var ic in inputs) s.AddItem(ic.Item, -ic.Count);
             if (r.BaseItem != null) s.AddItem(r.BaseItem, -1);
@@ -160,8 +160,8 @@ namespace Convergence.Meta
                     list.Add(new WornGear { Durability = durability, Repairs = 0, Mastery = mastery });
                 }
             }
-            if (lucky && !masterwork) return Result.Success($"Made {result.Name} — the {ShardText.Plural}' luck didn't hold");
-            return Result.Success(masterwork ? $"★ Masterwork {result.Name}!" : $"Made {result.Name}");
+            if (lucky && !masterwork) return Result.Success(c.Ui("result/made-unlucky", ("name", result.Name), ("shards", ShardText.Plural)));
+            return Result.Success(c.Ui(masterwork ? "result/made-masterwork" : "result/made", ("name", result.Name)));
         }
 
         /// <summary>Junk..Legendary materials for any armor piece (Head/Torso/Legs/Gloves/Boots) without its own
@@ -329,7 +329,7 @@ namespace Convergence.Meta
             s.AddItem(itemId, -1);
             foreach (var ic in yield) s.AddItem(ic.Item, ic.Count);
             StationProgress.Gain(s, StationKind.Blacksmith, SalvageXp);
-            return Result.Success($"Salvaged {item.Name}");
+            return Result.Success(c.Ui("result/salvaged", ("name", item.Name)));
         }
 
         /// <summary>Salvages a hero's currently equipped weapon/armor directly (the "Salvage instead" offer on
@@ -351,7 +351,7 @@ namespace Convergence.Meta
             }
             foreach (var ic in yield) s.AddItem(ic.Item, ic.Count);
             StationProgress.Gain(s, StationKind.Blacksmith, SalvageXp);
-            return Result.Success($"Salvaged {item.Name}");
+            return Result.Success(c.Ui("result/salvaged", ("name", item.Name)));
         }
 
         /// <summary>Preview of what salvaging one Broken fragment of <paramref name="itemId"/> would yield
@@ -378,7 +378,7 @@ namespace Convergence.Meta
             s.AddBroken(itemId, -1);
             foreach (var ic in yield) s.AddItem(ic.Item, ic.Count);
             StationProgress.Gain(s, StationKind.Blacksmith, SalvageXp);
-            return Result.Success($"Salvaged Broken {item.Name}");
+            return Result.Success(c.Ui("result/salvaged-broken", ("name", item.Name)));
         }
     }
 }

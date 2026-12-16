@@ -103,7 +103,7 @@ namespace Convergence.Meta
             long gold = GoldForLong(short_);
             if (gold > 0 && (long)s.Gold - Math.Max(0, keepGold) < gold)
             {
-                return Result.Fail($"Not enough {ShardText.Plural}: {short_:N0} more, or {gold:N0} G to exchange");
+                return Result.Fail(c.Ui("result/shards-short", ("shards", ShardText.Plural), ("n", short_.ToString("N0")), ("gold", gold.ToString("N0"))));
             }
             return Result.Success();
         }
@@ -140,12 +140,12 @@ namespace Convergence.Meta
         {
             if (s == null) return Result.Fail(c.Ui("result/no-save"));
             if (diamonds <= 0) return Result.Fail(c.Ui("result/pick-an-amount"));
-            if (Room(c, s) < diamonds) return Result.Fail($"Can't hold that many {ShardText.Plural}");
+            if (Room(c, s) < diamonds) return Result.Fail(c.Ui("result/cant-hold-shards", ("shards", ShardText.Plural)));
             long gold = GoldForLong(diamonds);
-            if (diamonds > MaxBuy(c, s)) return Result.Fail($"Not enough gold: {gold:N0} G for {ShardText.Of(diamonds)}");
+            if (diamonds > MaxBuy(c, s)) return Result.Fail(c.Ui("result/gold-short-for", ("gold", gold.ToString("N0")), ("amount", ShardText.Of(diamonds))));
             s.Gold -= (int)gold;
             Add(s, diamonds);
-            return Result.Success($"Exchanged {gold:N0} G for {ShardText.Of(diamonds)}.");
+            return Result.Success(c.Ui("result/exchanged", ("gold", gold.ToString("N0")), ("amount", ShardText.Of(diamonds))));
         }
 
         /// <summary>Adds Diamonds bought with real money (or a refund), up to the bag's cap.</summary>
@@ -153,9 +153,9 @@ namespace Convergence.Meta
         {
             if (s == null) return Result.Fail(c.Ui("result/no-save"));
             if (diamonds <= 0) return Result.Fail(c.Ui("result/nothing-to-add"));
-            if (Room(c, s) < diamonds) return Result.Fail($"Can't hold that many {ShardText.Plural}");
+            if (Room(c, s) < diamonds) return Result.Fail(c.Ui("result/cant-hold-shards", ("shards", ShardText.Plural)));
             Add(s, diamonds);
-            return Result.Success($"+{ShardText.Of(diamonds)}.");
+            return Result.Success(c.Ui("result/granted", ("amount", ShardText.Of(diamonds))));
         }
     }
 

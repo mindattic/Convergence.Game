@@ -35,7 +35,7 @@ namespace Convergence.Meta
             if (s.Gold < next.Cost) return Result.Fail(c.Ui("result/not-enough-gold"));
             s.Gold -= next.Cost;
             s.Caravan[id] = Level(s, id) + 1;
-            return Result.Success($"{def.Name}: {next.Text}");
+            return Result.Success(c.Ui("result/caravan-upgraded", ("name", def.Name), ("upgrade", next.Text)));
         }
 
         /// <summary>GG-T2350: raises <paramref name="id"/> to at least <paramref name="level"/> for free (never lowers it).</summary>

@@ -31,11 +31,11 @@ namespace Convergence.Tests
             Summon.Join(c, s, "sage");
             Assert.That(s.Hero("sage"), Is.Not.Null);
             Assert.That(s.Party, Does.Not.Contain("sage"), "a full party sends the joiner to the reserve");
-            var toggle = Party.Toggle(s, "sage");
+            var toggle = Party.Toggle(c, s, "sage");
             Assert.That(toggle.Ok, Is.False);
             Assert.That(s.Party.Count, Is.EqualTo(6));
-            Assert.That(Party.Toggle(s, "knight").Ok, Is.True, "moving one out frees the slot");
-            Assert.That(Party.Toggle(s, "sage").Ok, Is.True);
+            Assert.That(Party.Toggle(c, s, "knight").Ok, Is.True, "moving one out frees the slot");
+            Assert.That(Party.Toggle(c, s, "sage").Ok, Is.True);
             Assert.That(s.Party.Count, Is.EqualTo(6));
         }
 

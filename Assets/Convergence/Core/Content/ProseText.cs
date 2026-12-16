@@ -626,7 +626,30 @@ namespace Convergence.Core.Content
             "result/not-a-weapon", "result/you-need-a-spare-one-in-your-bag", "result/not-learned",
             "result/a-tamed-monster-wears-no-gear", "result/that-doesnt-go-there", "result/you-dont-own-that",
             "result/not-summonable", "result/fell-in-battle-for-good", "result/already-in-your-roster",
-            "result/the-summoning-fizzles", "result/nothing-to-train"
+            "result/the-summoning-fizzles", "result/nothing-to-train",
+            "result/hunting", "result/stopped-hunting", "result/claimed-sp", "result/claimed",
+            "result/caravan-upgraded", "result/shards-short", "result/cant-hold-shards", "result/gold-short-for",
+            "result/exchanged", "result/granted", "result/cant-hold-dust", "result/gold-short-for-dust",
+            "result/exchanged-dust", "result/dust-short", "result/refined", "result/already-bound", "result/requires",
+            "result/enchanted-replacing", "result/enchanted", "result/bought-worn", "result/already-healthy",
+            "result/recovers-hp", "result/needs", "result/shards-short-lucky", "result/made-unlucky",
+            "result/made-masterwork", "result/made", "result/salvaged", "result/salvaged-broken", "result/made-equips",
+            "result/made-wears", "result/repaired", "result/repaired-pieces-one", "result/repaired-pieces",
+            "result/cant-carry-more-of", "result/bought-for", "result/merchant-wont-buy", "result/sold-for",
+            "result/pull-count", "result/not-proficient", "result/equipped", "result/equipped-mastery",
+            "result/not-in-roster", "result/someone-has-to-go", "result/moved-to-reserve", "result/joined-the-party",
+            "result/party-full", "result/signs-on", "result/renews", "result/parts-ways", "result/passive-off",
+            "result/passive-on", "result/passive-slots-full-next", "result/passive-slots-full", "result/hero-learned",
+            "result/hero-learned-off", "result/opened", "result/hero-learned-slot", "result/new-game-plus",
+            "result/quest-started", "result/quest-set-aside", "result/quest-complete-paid", "result/quest-complete",
+            "result/learned", "result/bought", "result/needs-skill-points", "result/bought-nodes-one",
+            "result/bought-nodes", "result/bought-nodes-learned-one", "result/bought-nodes-learned",
+            "result/bought-nodes-for-one", "result/bought-nodes-for", "result/respec-gear-lost",
+            "result/respec-refunded-one", "result/respec-refunded-one-stowed-one", "result/respec-refunded-one-stowed",
+            "result/respec-refunded", "result/respec-refunded-stowed-one", "result/respec-refunded-stowed",
+            "result/added-to-the-list", "result/added-with-nodes-one", "result/added-with-nodes",
+            "result/joins-the-party", "result/joins-reserve", "result/already-knew", "result/learned-recipe",
+            "result/no-such-choice"
         };
 
         /// <summary>GG-T936: prefix of a Codex entry's body key, "codex:&lt;kind&gt;/&lt;id&gt;" (<see cref="CodexDef.TextKey"/>).</summary>

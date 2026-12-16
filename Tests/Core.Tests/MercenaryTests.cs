@@ -103,7 +103,7 @@ namespace Convergence.Tests
             var m = Mercenaries.Board(c, s)[0];
             int term = m.Terms.Min();
             Assert.That(Mercenaries.Hire(c, s, m.Class, term).Ok, Is.True);
-            Assert.That(Party.Toggle(s, m.Class).Ok, Is.True, "benched");
+            Assert.That(Party.Toggle(c, s, m.Class).Ok, Is.True, "benched");
             Assert.That(s.Party, Does.Not.Contain(m.Class));
             var weapon = c.Items.Values.First(i => i.Type == ItemType.Equipment && i.Slot == EquipmentSlot.Weapon);
             var h = s.Hero(m.Class);

@@ -97,7 +97,7 @@ namespace Convergence.Meta
             if (hero == null) return made;
             var equipped = Equipment.Equip(c, s, hero, EquipmentSlot.Weapon, weapon.Id);
             string name = c.TryClass(hero.ClassId)?.Name ?? hero.ClassId;
-            return equipped.Ok ? Result.Success($"{made.Message}: the {name} equips it") : made;
+            return equipped.Ok ? Result.Success(c.Ui("result/made-equips", ("made", made.Message), ("name", name))) : made;
         }
 
         // ── Onboarding step 5: forge armor (GG-T178, §25.0.7) ─────────────────────────────────────────────
@@ -170,7 +170,7 @@ namespace Convergence.Meta
             if (hero == null) return made;
             var equipped = Equipment.Equip(c, s, hero, piece.Slot, piece.Id);
             string name = c.TryClass(hero.ClassId)?.Name ?? hero.ClassId;
-            return equipped.Ok ? Result.Success($"{made.Message}: the {name} wears it") : made;
+            return equipped.Ok ? Result.Success(c.Ui("result/made-wears", ("made", made.Message), ("name", name))) : made;
         }
     }
 }

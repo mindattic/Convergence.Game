@@ -42115,6 +42115,62 @@
         "context": "Action result toast (Equipment)"
       }
     },
+    "ui:result/added-to-the-list": {
+      "key": "ui:result/added-to-the-list",
+      "id": "description-ui-result-added-to-the-list",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:989a9c8677bf22debd1eb6ec3c5affd3907a8292744494b890389b37856da284",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Added to the list",
+        "context": "Action result toast (SkillHexCart), {tokens} filled in code"
+      }
+    },
+    "ui:result/added-with-nodes": {
+      "key": "ui:result/added-with-nodes",
+      "id": "description-ui-result-added-with-nodes",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a07a259d4575357589ab0d19328cb3cd5e85d05e413735d360d56dc017e7ed47",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Added with {n} nodes on the way",
+        "context": "Action result toast (SkillHexCart), {tokens} filled in code"
+      }
+    },
+    "ui:result/added-with-nodes-one": {
+      "key": "ui:result/added-with-nodes-one",
+      "id": "description-ui-result-added-with-nodes-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:27fb4f3d5cb600b24c64f35ab085bd1b6b2d2c4e243afe50de1687392d5284fe",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Added with 1 node on the way",
+        "context": "Action result toast (SkillHexCart), {tokens} filled in code"
+      }
+    },
+    "ui:result/already-bound": {
+      "key": "ui:result/already-bound",
+      "id": "description-ui-result-already-bound",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4109fab9f4e6a3ee1e35a7abfd097346dbfa5f04524899b23829b04f013e2561",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Already bound with {name}",
+        "context": "Action result toast (ArmorEnchanting), {tokens} filled in code"
+      }
+    },
     "ui:result/already-done": {
       "key": "ui:result/already-done",
       "id": "description-ui-result-already-done",
@@ -42127,6 +42183,20 @@
       "payload": {
         "short": "Already done",
         "context": "Action result toast (Quests)"
+      }
+    },
+    "ui:result/already-healthy": {
+      "key": "ui:result/already-healthy",
+      "id": "description-ui-result-already-healthy",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3c762acb7e80c2722bdc01c7d631c39b368b421a7e340c7f353804811ec67478",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} is already healthy",
+        "context": "Action result toast (Camp), {tokens} filled in code"
       }
     },
     "ui:result/already-in-top-shape": {
@@ -42155,6 +42225,20 @@
       "payload": {
         "short": "Already in your roster",
         "context": "Action result toast (Summon)"
+      }
+    },
+    "ui:result/already-knew": {
+      "key": "ui:result/already-knew",
+      "id": "description-ui-result-already-knew",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8d80cb5f0f7fb804c0b5dcec308a6f48438c5b378ca990e7a0d344f49d0121c6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "You already knew how to make {name}",
+        "context": "Action result toast (RecipeDiscovery), {tokens} filled in code"
       }
     },
     "ui:result/already-on-the-board": {
@@ -42241,6 +42325,132 @@
         "context": "Action result toast (AutoEquip)"
       }
     },
+    "ui:result/bought": {
+      "key": "ui:result/bought",
+      "id": "description-ui-result-bought",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bd7ca607e2cb355aac96e537f6e3dfcde8a8e10131c8b64559c7f5f0c2fe338f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bought",
+        "context": "Action result toast (SkillHexProgress), {tokens} filled in code"
+      }
+    },
+    "ui:result/bought-for": {
+      "key": "ui:result/bought-for",
+      "id": "description-ui-result-bought-for",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6f331bbf1a5e5aa0ed03985fe31c75b9fc7621d37212e34146fc01ad907b3124",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bought for {gold}g",
+        "context": "Action result toast (Shop), {tokens} filled in code"
+      }
+    },
+    "ui:result/bought-nodes": {
+      "key": "ui:result/bought-nodes",
+      "id": "description-ui-result-bought-nodes",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e7a7e229d9d024b73ab9f4dd15795460d3ca98c09bc889976d9168ac4fb72a71",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bought {n} nodes",
+        "context": "Action result toast (SkillHexProgress), {tokens} filled in code"
+      }
+    },
+    "ui:result/bought-nodes-for": {
+      "key": "ui:result/bought-nodes-for",
+      "id": "description-ui-result-bought-nodes-for",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:54a59bacc774a2c623f5310f563dbecad49aaa273eabfdd1c3902cb3b84a50d1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bought {n} nodes for {cost} SP",
+        "context": "Action result toast (SkillHexProgress), {tokens} filled in code"
+      }
+    },
+    "ui:result/bought-nodes-for-one": {
+      "key": "ui:result/bought-nodes-for-one",
+      "id": "description-ui-result-bought-nodes-for-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:21e781162f5bd931c954ef6c75331d0fa283ff43f7ec141b36d7cea35a6d8c73",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bought 1 node for {cost} SP",
+        "context": "Action result toast (SkillHexProgress), {tokens} filled in code"
+      }
+    },
+    "ui:result/bought-nodes-learned": {
+      "key": "ui:result/bought-nodes-learned",
+      "id": "description-ui-result-bought-nodes-learned",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:988a90e49df8c6ce0075ace7eae04439049a8740560b3855a539d54c79c86418",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bought {n} nodes for {cost} SP · learned {list}",
+        "context": "Action result toast (SkillHexProgress), {tokens} filled in code"
+      }
+    },
+    "ui:result/bought-nodes-learned-one": {
+      "key": "ui:result/bought-nodes-learned-one",
+      "id": "description-ui-result-bought-nodes-learned-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a7e01098336d7a015767e8005279ab4e6dd05535bd2735f129785196b3061407",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bought 1 node for {cost} SP · learned {list}",
+        "context": "Action result toast (SkillHexProgress), {tokens} filled in code"
+      }
+    },
+    "ui:result/bought-nodes-one": {
+      "key": "ui:result/bought-nodes-one",
+      "id": "description-ui-result-bought-nodes-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2e7809fa67ecad9ae0b2247d42509dc6960a40cd3e7eab6267f15f6de98055a6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bought 1 node",
+        "context": "Action result toast (SkillHexProgress), {tokens} filled in code"
+      }
+    },
+    "ui:result/bought-worn": {
+      "key": "ui:result/bought-worn",
+      "id": "description-ui-result-bought-worn",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b64bc3fe61b1581a0f02117c404719bb042dcc4fc7a37aaffd2f8766dfea383c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bought worn {name} for {price}g",
+        "context": "Action result toast (Bargains), {tokens} filled in code"
+      }
+    },
     "ui:result/camp-only-where-the-party-has-reached": {
       "key": "ui:result/camp-only-where-the-party-has-reached",
       "id": "description-ui-result-camp-only-where-the-party-has-reached",
@@ -42325,6 +42535,48 @@
         "context": "Action result toast (Bargains, Crafting)"
       }
     },
+    "ui:result/cant-carry-more-of": {
+      "key": "ui:result/cant-carry-more-of",
+      "id": "description-ui-result-cant-carry-more-of",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:07b479b1c27ef2e27af0c1011c74ed416cece051b83bfafafc42f1ce88d457d8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Can't carry more {name}",
+        "context": "Action result toast (Shop), {tokens} filled in code"
+      }
+    },
+    "ui:result/cant-hold-dust": {
+      "key": "ui:result/cant-hold-dust",
+      "id": "description-ui-result-cant-hold-dust",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:43e08232212a8ba301c42a82dccc2c1c4bf993abde8cd10190ced0cb9abc40a2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Can't hold that much {dust}",
+        "context": "Action result toast (DustEconomy), {tokens} filled in code"
+      }
+    },
+    "ui:result/cant-hold-shards": {
+      "key": "ui:result/cant-hold-shards",
+      "id": "description-ui-result-cant-hold-shards",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0e864e76e92086e95dee69d2f78d9ea41a5cf682c358254d994d8e649f3614e4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Can't hold that many {shards}",
+        "context": "Action result toast (DiamondExchange, DustEconomy), {tokens} filled in code"
+      }
+    },
     "ui:result/cant-reach-that": {
       "key": "ui:result/cant-reach-that",
       "id": "description-ui-result-cant-reach-that",
@@ -42353,6 +42605,48 @@
         "context": "Action result toast (Camp)"
       }
     },
+    "ui:result/caravan-upgraded": {
+      "key": "ui:result/caravan-upgraded",
+      "id": "description-ui-result-caravan-upgraded",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:24335fb503e877ff0625600e13f08eb1c64afb7385858e9479735c20b1473f5e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name}: {upgrade}",
+        "context": "Action result toast (Caravan), {tokens} filled in code"
+      }
+    },
+    "ui:result/claimed": {
+      "key": "ui:result/claimed",
+      "id": "description-ui-result-claimed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8449736fd6dda9887c2e692cde24eb9e74f33382a4013a5e899114ddc219b824",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Claimed {gold}g",
+        "context": "Action result toast (Bounties), {tokens} filled in code"
+      }
+    },
+    "ui:result/claimed-sp": {
+      "key": "ui:result/claimed-sp",
+      "id": "description-ui-result-claimed-sp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:46b16d98f9503cfca67b82550aa790eadb74dd0dcac77fc84e04d286c19619e3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Claimed {gold}g + {sp} SP each",
+        "context": "Action result toast (Bounties), {tokens} filled in code"
+      }
+    },
     "ui:result/clear-the-whole-campaign-first": {
       "key": "ui:result/clear-the-whole-campaign-first",
       "id": "description-ui-result-clear-the-whole-campaign-first",
@@ -42367,6 +42661,76 @@
         "context": "Action result toast (Progression)"
       }
     },
+    "ui:result/dust-short": {
+      "key": "ui:result/dust-short",
+      "id": "description-ui-result-dust-short",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cc7d51b291e108ee28b2df33e0bebb0792585de3463fb074f84e545fdd481e2f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Not enough {dust}: {n} more needed",
+        "context": "Action result toast (DustEconomy), {tokens} filled in code"
+      }
+    },
+    "ui:result/enchanted": {
+      "key": "ui:result/enchanted",
+      "id": "description-ui-result-enchanted",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:55b0b795c2ab10cdb2d9b6ee54a55c1c600f1279470d3b10b77811094eaa3b08",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{hero}'s {item} now grants {passive}",
+        "context": "Action result toast (ArmorEnchanting), {tokens} filled in code"
+      }
+    },
+    "ui:result/enchanted-replacing": {
+      "key": "ui:result/enchanted-replacing",
+      "id": "description-ui-result-enchanted-replacing",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4465ced6bcc2cffcbe9cc84e8e2ee388773e570b3acf733bcbfa2ff5e9b89905",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{hero}'s {item} now grants {passive} (replacing {old})",
+        "context": "Action result toast (ArmorEnchanting), {tokens} filled in code"
+      }
+    },
+    "ui:result/equipped": {
+      "key": "ui:result/equipped",
+      "id": "description-ui-result-equipped",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ef7a00d8c4027f35f45e038c4b34ccf7971f5240736c999f96dabf64a702f219",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Equipped {name}",
+        "context": "Action result toast (Equipment), {tokens} filled in code"
+      }
+    },
+    "ui:result/equipped-mastery": {
+      "key": "ui:result/equipped-mastery",
+      "id": "description-ui-result-equipped-mastery",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ce62c54e550cb352688971b27b63cb03b8a749a55876815d89f4352abbf419aa",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Equipped ★ {name}",
+        "context": "Action result toast (Equipment), {tokens} filled in code"
+      }
+    },
     "ui:result/everyone-is-healthy": {
       "key": "ui:result/everyone-is-healthy",
       "id": "description-ui-result-everyone-is-healthy",
@@ -42379,6 +42743,34 @@
       "payload": {
         "short": "Everyone is healthy",
         "context": "Action result toast (Camp)"
+      }
+    },
+    "ui:result/exchanged": {
+      "key": "ui:result/exchanged",
+      "id": "description-ui-result-exchanged",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:26fb8593b42009e101d38a7c34098594a6b19b1b5fd4511f764906a94ed1e7b1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Exchanged {gold} G for {amount}.",
+        "context": "Action result toast (DiamondExchange), {tokens} filled in code"
+      }
+    },
+    "ui:result/exchanged-dust": {
+      "key": "ui:result/exchanged-dust",
+      "id": "description-ui-result-exchanged-dust",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:59a6c87505788beef1534d0760c49017f9fc7585a8c4acf051b70b3090f9e4e8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Exchanged {gold} G for {n} {dust}.",
+        "context": "Action result toast (DustEconomy), {tokens} filled in code"
       }
     },
     "ui:result/fell-in-battle-for-good": {
@@ -42409,6 +42801,48 @@
         "context": "Action result toast (Caravan)"
       }
     },
+    "ui:result/gold-short-for": {
+      "key": "ui:result/gold-short-for",
+      "id": "description-ui-result-gold-short-for",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1aedb32c966100db17edcef6eb23ae12469befe98e283ede0385a0d2cb0d9ef7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Not enough gold: {gold} G for {amount}",
+        "context": "Action result toast (DiamondExchange), {tokens} filled in code"
+      }
+    },
+    "ui:result/gold-short-for-dust": {
+      "key": "ui:result/gold-short-for-dust",
+      "id": "description-ui-result-gold-short-for-dust",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:30ad5f203e7add486af9919df6de9cf7280e8807d371f57d5799ba244a1597c5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Not enough gold: {gold} G for {n} {dust}",
+        "context": "Action result toast (DustEconomy), {tokens} filled in code"
+      }
+    },
+    "ui:result/granted": {
+      "key": "ui:result/granted",
+      "id": "description-ui-result-granted",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e72485af646cff89a2fb2a1d28958b22ea5e86c3f3cf0d5409383c47bc4fd0a0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "+{amount}.",
+        "context": "Action result toast (DiamondExchange), {tokens} filled in code"
+      }
+    },
     "ui:result/hand-it-in-at-camp": {
       "key": "ui:result/hand-it-in-at-camp",
       "id": "description-ui-result-hand-it-in-at-camp",
@@ -42423,6 +42857,62 @@
         "context": "Action result toast (Quests)"
       }
     },
+    "ui:result/hero-learned": {
+      "key": "ui:result/hero-learned",
+      "id": "description-ui-result-hero-learned",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7ecb01a24bb250a0600d3f8287573249f457a02ad6a029c8226fe0fc971f8440",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{hero} learned {name}",
+        "context": "Action result toast (PassiveRewards, Training), {tokens} filled in code"
+      }
+    },
+    "ui:result/hero-learned-off": {
+      "key": "ui:result/hero-learned-off",
+      "id": "description-ui-result-hero-learned-off",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ec7b0056b124670680271393f81e3991704a8ae92eb0856733af27fa3f7ba662",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{hero} learned {name} (passive slots full: switch it on at Abilities)",
+        "context": "Action result toast (PassiveRewards), {tokens} filled in code"
+      }
+    },
+    "ui:result/hero-learned-slot": {
+      "key": "ui:result/hero-learned-slot",
+      "id": "description-ui-result-hero-learned-slot",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:38811788491c09e884e2e6078c5725f5f0cd29b18043ee499fd1134e2a9683f2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{hero} learned {name}: it's on the battle bar, slot {n}",
+        "context": "Action result toast (Training), {tokens} filled in code"
+      }
+    },
+    "ui:result/hunting": {
+      "key": "ui:result/hunting",
+      "id": "description-ui-result-hunting",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:814ba9de5d9863fea7d4268c0dbf7c6c655fac08603f72304b1305f752436145",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Hunting {name}",
+        "context": "Action result toast (Bounties), {tokens} filled in code"
+      }
+    },
     "ui:result/joined-the-board": {
       "key": "ui:result/joined-the-board",
       "id": "description-ui-result-joined-the-board",
@@ -42435,6 +42925,160 @@
       "payload": {
         "short": "Joined the board",
         "context": "Action result toast (SkillHexProgress)"
+      }
+    },
+    "ui:result/joined-the-party": {
+      "key": "ui:result/joined-the-party",
+      "id": "description-ui-result-joined-the-party",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4a84c6bf963689e835502de46e876e92ce55fc7ee5b269e6f0f32663b81741f4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Joined the party",
+        "context": "Action result toast (Party), {tokens} filled in code"
+      }
+    },
+    "ui:result/joins-reserve": {
+      "key": "ui:result/joins-reserve",
+      "id": "description-ui-result-joins-reserve",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c5b28667d284181772de8873752b3e0aa9bff5d8fe5bffcab8bbb6efdca2d16e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} joins you (in reserve)",
+        "context": "Action result toast (Domestication), {tokens} filled in code"
+      }
+    },
+    "ui:result/joins-the-party": {
+      "key": "ui:result/joins-the-party",
+      "id": "description-ui-result-joins-the-party",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b49c26d03927c9186e7cc8c627487cb9b7eab8d4b934e1ccca7688998c7ea6b7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} joins the party",
+        "context": "Action result toast (Domestication), {tokens} filled in code"
+      }
+    },
+    "ui:result/learned": {
+      "key": "ui:result/learned",
+      "id": "description-ui-result-learned",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f56b5e5795560bb9c35dde195e2c5cabe6572d2581d561187ede250f529adc2e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Learned {name}",
+        "context": "Action result toast (SkillHexProgress), {tokens} filled in code"
+      }
+    },
+    "ui:result/learned-recipe": {
+      "key": "ui:result/learned-recipe",
+      "id": "description-ui-result-learned-recipe",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:429d7f9ede48c6f5ff2416002df84811c0892217638414e2a83c1e375573a4cb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Learned: {name}",
+        "context": "Action result toast (RecipeDiscovery), {tokens} filled in code"
+      }
+    },
+    "ui:result/made": {
+      "key": "ui:result/made",
+      "id": "description-ui-result-made",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4f2e8b2534b211a48aa8d11bdfda1fd23b8d1931b9b46eeb25f728902bc5ae0e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Made {name}",
+        "context": "Action result toast (Crafting), {tokens} filled in code"
+      }
+    },
+    "ui:result/made-equips": {
+      "key": "ui:result/made-equips",
+      "id": "description-ui-result-made-equips",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b4430b84eb63b6f5f0bed96cb12d8f86c424938114f865842077c6034b0bf635",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{made}: the {name} equips it",
+        "context": "Action result toast (Forging), {tokens} filled in code"
+      }
+    },
+    "ui:result/made-masterwork": {
+      "key": "ui:result/made-masterwork",
+      "id": "description-ui-result-made-masterwork",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ef510d039863da5fc695743e016bb7b596426a5bb27ac4a4c204b44c8a5ef5f7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "★ Masterwork {name}!",
+        "context": "Action result toast (Crafting), {tokens} filled in code"
+      }
+    },
+    "ui:result/made-unlucky": {
+      "key": "ui:result/made-unlucky",
+      "id": "description-ui-result-made-unlucky",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:92ad21167b68467fe78786ab571a5a9e5a8377698a07ef5925edc216f5ac0635",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Made {name} — the {shards}' luck didn't hold",
+        "context": "Action result toast (Crafting), {tokens} filled in code"
+      }
+    },
+    "ui:result/made-wears": {
+      "key": "ui:result/made-wears",
+      "id": "description-ui-result-made-wears",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:77ffca8941b4db60c46a8793a889e0f24411052b8d431bdc402d679421d23d65",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{made}: the {name} wears it",
+        "context": "Action result toast (Forging), {tokens} filled in code"
+      }
+    },
+    "ui:result/merchant-wont-buy": {
+      "key": "ui:result/merchant-wont-buy",
+      "id": "description-ui-result-merchant-wont-buy",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:903ff2dea79da51939d2f4331121f723a8e7742e984bbc89f82c5eae3ff2c950",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The Merchant won't buy {name}",
+        "context": "Action result toast (Shop), {tokens} filled in code"
       }
     },
     "ui:result/missing-materials": {
@@ -42463,6 +43107,62 @@
       "payload": {
         "short": "Moved",
         "context": "Action result toast (Abilities)"
+      }
+    },
+    "ui:result/moved-to-reserve": {
+      "key": "ui:result/moved-to-reserve",
+      "id": "description-ui-result-moved-to-reserve",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:00d9daf4158ec260d40dfadaa02e968594de51f5de853f0984b535d92881304c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Moved to reserve",
+        "context": "Action result toast (Party), {tokens} filled in code"
+      }
+    },
+    "ui:result/needs": {
+      "key": "ui:result/needs",
+      "id": "description-ui-result-needs",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f8fa839335e33211bdb44198da2a24be705dc748526dedec04ea8bb1ce108bd2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Needs {name}",
+        "context": "Action result toast (Crafting), {tokens} filled in code"
+      }
+    },
+    "ui:result/needs-skill-points": {
+      "key": "ui:result/needs-skill-points",
+      "id": "description-ui-result-needs-skill-points",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:598288634680174c2b7223e68660511743e86b7328fabc1d01b6f5ef2175df75",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Needs {n} skill points ({have} now)",
+        "context": "Action result toast (SkillHexProgress), {tokens} filled in code"
+      }
+    },
+    "ui:result/new-game-plus": {
+      "key": "ui:result/new-game-plus",
+      "id": "description-ui-result-new-game-plus",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0108d0a0b554f3d7dbd0855fa7c4740e267407bf375f464cde034c8a2e49eaa0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "New Game+ {n} — enemies grow stronger",
+        "context": "Action result toast (Progression), {tokens} filled in code"
       }
     },
     "ui:result/no-armor-worn-there": {
@@ -42717,6 +43417,20 @@
         "context": "Action result toast (Gacha)"
       }
     },
+    "ui:result/no-such-choice": {
+      "key": "ui:result/no-such-choice",
+      "id": "description-ui-result-no-such-choice",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:21e9b17dafb340469d83c02792042c3feaa4efdb6d0eac88329ded584ec0a0f6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No such choice",
+        "context": "Action result toast (DialogueRunner), {tokens} filled in code"
+      }
+    },
     "ui:result/no-such-contract": {
       "key": "ui:result/no-such-contract",
       "id": "description-ui-result-no-such-contract",
@@ -42885,6 +43599,20 @@
         "context": "Action result toast (Bounties)"
       }
     },
+    "ui:result/not-in-roster": {
+      "key": "ui:result/not-in-roster",
+      "id": "description-ui-result-not-in-roster",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a69350027e43cef76fd2c68dd745337b6765f9d5b8907c50b270610ec3c08fde",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Not in roster",
+        "context": "Action result toast (Party), {tokens} filled in code"
+      }
+    },
     "ui:result/not-in-test-mode": {
       "key": "ui:result/not-in-test-mode",
       "id": "description-ui-result-not-in-test-mode",
@@ -42967,6 +43695,20 @@
       "payload": {
         "short": "Not on the shelf",
         "context": "Action result toast (Bargains)"
+      }
+    },
+    "ui:result/not-proficient": {
+      "key": "ui:result/not-proficient",
+      "id": "description-ui-result-not-proficient",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:894bf853a6349e158264a7b546c922543a2a6f0352be8123c7befb228a823aaf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Not proficient — needs {gate}",
+        "context": "Action result toast (Equipment), {tokens} filled in code"
       }
     },
     "ui:result/not-slain-yet": {
@@ -43179,6 +43921,104 @@
         "context": "Action result toast (Checkpoints, TravelRules)"
       }
     },
+    "ui:result/opened": {
+      "key": "ui:result/opened",
+      "id": "description-ui-result-opened",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:03f4afdb096b8d46a6d115a1d17f2866a18d1e4ab4f8437dad35ea9929592f03",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name}: {list}",
+        "context": "Action result toast (PassiveRewards), {tokens} filled in code"
+      }
+    },
+    "ui:result/parts-ways": {
+      "key": "ui:result/parts-ways",
+      "id": "description-ui-result-parts-ways",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6fd1c26e59a0a41a327c9552d8086062d1e640a549c0245fb89eada3d549f7b6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} parts ways with the caravan",
+        "context": "Action result toast (Mercenaries), {tokens} filled in code"
+      }
+    },
+    "ui:result/party-full": {
+      "key": "ui:result/party-full",
+      "id": "description-ui-result-party-full",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:53c8e8caeaafa955d674bba1a5df2f07e9d7ec9135dccc90992d68a93f3a341a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Party is full ({n})",
+        "context": "Action result toast (Party), {tokens} filled in code"
+      }
+    },
+    "ui:result/passive-off": {
+      "key": "ui:result/passive-off",
+      "id": "description-ui-result-passive-off",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3742d70fe84f9e44b550933335b28231198fd158979a37949bedb9f017511921",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} off",
+        "context": "Action result toast (PassiveRewards), {tokens} filled in code"
+      }
+    },
+    "ui:result/passive-on": {
+      "key": "ui:result/passive-on",
+      "id": "description-ui-result-passive-on",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6ddf67d0c824a3cd4e3361f1f7ce23593ca6954849519f29df280bc049fe0b49",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} on",
+        "context": "Action result toast (PassiveRewards), {tokens} filled in code"
+      }
+    },
+    "ui:result/passive-slots-full": {
+      "key": "ui:result/passive-slots-full",
+      "id": "description-ui-result-passive-slots-full",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:249e7239acc3c542a7dc5f3005fb783fbd67aa5e9cf30b50372e9fbc8398f7d0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "All {n} passive slots in use. Turn one off first.",
+        "context": "Action result toast (PassiveRewards), {tokens} filled in code"
+      }
+    },
+    "ui:result/passive-slots-full-next": {
+      "key": "ui:result/passive-slots-full-next",
+      "id": "description-ui-result-passive-slots-full-next",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cd3c91cae2e43f6c117e74d708f9c9e62ac92cde4048b7e16f2ef1d2a805015f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "All {n} passive slots in use. Turn one off first (another opens at Lv {level}).",
+        "context": "Action result toast (PassiveRewards), {tokens} filled in code"
+      }
+    },
     "ui:result/pick-a-hero": {
       "key": "ui:result/pick-a-hero",
       "id": "description-ui-result-pick-a-hero",
@@ -43207,6 +44047,272 @@
         "context": "Action result toast (DiamondExchange, DustEconomy)"
       }
     },
+    "ui:result/pull-count": {
+      "key": "ui:result/pull-count",
+      "id": "description-ui-result-pull-count",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d6a6fa7c1591b2a65645ba47680bed5d55561f0394fef57bad7313d1c60a37fe",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A pull is x1 or x{n}",
+        "context": "Action result toast (Gacha), {tokens} filled in code"
+      }
+    },
+    "ui:result/quest-complete": {
+      "key": "ui:result/quest-complete",
+      "id": "description-ui-result-quest-complete",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:57bac809b12c0e8d51c77c9d7043d1b120b675511cf2c6cf7d71ebdcf9a040f1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} complete!",
+        "context": "Action result toast (Quests), {tokens} filled in code"
+      }
+    },
+    "ui:result/quest-complete-paid": {
+      "key": "ui:result/quest-complete-paid",
+      "id": "description-ui-result-quest-complete-paid",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:aeccfb0ff16f389eff602f210d3754abc1328d88ec82eb39e8158d9e1ef2ed7d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} complete! {paid}",
+        "context": "Action result toast (Quests), {tokens} filled in code"
+      }
+    },
+    "ui:result/quest-set-aside": {
+      "key": "ui:result/quest-set-aside",
+      "id": "description-ui-result-quest-set-aside",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2f311a0f27b3de9143472f207b7953d03b144eb93cec6e93c469e711d42f03f2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Set aside: {name}",
+        "context": "Action result toast (Quests), {tokens} filled in code"
+      }
+    },
+    "ui:result/quest-started": {
+      "key": "ui:result/quest-started",
+      "id": "description-ui-result-quest-started",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f36158bc62c660104e82957f22904aadec3578e98a322633f96720144ac7bcdf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Quest: {name}",
+        "context": "Action result toast (Quests), {tokens} filled in code"
+      }
+    },
+    "ui:result/recovers-hp": {
+      "key": "ui:result/recovers-hp",
+      "id": "description-ui-result-recovers-hp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:034e6c159b6ffcd602cc0ed490dc592d3658796cd8995721ce5b11a8ddb477ad",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} recovers {n} HP",
+        "context": "Action result toast (Camp), {tokens} filled in code"
+      }
+    },
+    "ui:result/refined": {
+      "key": "ui:result/refined",
+      "id": "description-ui-result-refined",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4a6fb128760c2fc989a72297fd2e69da617cca0133808a7edbab1324c2ca575c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Refined {n} {dust} into {amount}.",
+        "context": "Action result toast (DustEconomy), {tokens} filled in code"
+      }
+    },
+    "ui:result/renews": {
+      "key": "ui:result/renews",
+      "id": "description-ui-result-renews",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:90a9c161518b1e881dca410ea95a89887e9304db2fec734cb094cf1632a49997",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} renews for {n} more battles",
+        "context": "Action result toast (Mercenaries), {tokens} filled in code"
+      }
+    },
+    "ui:result/repaired": {
+      "key": "ui:result/repaired",
+      "id": "description-ui-result-repaired",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ff9fdc7931ee5879c9e50d29ced0cdb4116dc39d99c237fccd242651aa4aa5c5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Repaired {name}",
+        "context": "Action result toast (Repair), {tokens} filled in code"
+      }
+    },
+    "ui:result/repaired-pieces": {
+      "key": "ui:result/repaired-pieces",
+      "id": "description-ui-result-repaired-pieces",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:00d2b01145ea0c990a7709d115d99b928850bf161a8861980371b30994dfda79",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Repaired {n} pieces for {gold} G",
+        "context": "Action result toast (Repair), {tokens} filled in code"
+      }
+    },
+    "ui:result/repaired-pieces-one": {
+      "key": "ui:result/repaired-pieces-one",
+      "id": "description-ui-result-repaired-pieces-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:367bdc9f4ca49bc5e08266fb50836146911d01718c7c2ef68ab2b1b682a2bca5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Repaired 1 piece for {gold} G",
+        "context": "Action result toast (Repair), {tokens} filled in code"
+      }
+    },
+    "ui:result/requires": {
+      "key": "ui:result/requires",
+      "id": "description-ui-result-requires",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ab6ebc49d940803e493a9013415bd855d3dac7f2c2307052d2214272c04fba20",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Requires {rank}",
+        "context": "Action result toast (ArmorEnchanting, Crafting), {tokens} filled in code"
+      }
+    },
+    "ui:result/respec-gear-lost": {
+      "key": "ui:result/respec-gear-lost",
+      "id": "description-ui-result-respec-gear-lost",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8081602e183e785cd6c88841578a5fe56e3f2ea69df3b94624dec033fe1388cc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Respec would leave gear this hero can't use: {list}",
+        "context": "Action result toast (SkillHexProgress), {tokens} filled in code"
+      }
+    },
+    "ui:result/respec-refunded": {
+      "key": "ui:result/respec-refunded",
+      "id": "description-ui-result-respec-refunded",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6baf56ae78befffa2d9dbb6c8405c84804e16a6c365cbfd2edaac6adb0d94728",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{hero}: {n} skill points refunded",
+        "context": "Action result toast (SkillHexProgress), {tokens} filled in code"
+      }
+    },
+    "ui:result/respec-refunded-one": {
+      "key": "ui:result/respec-refunded-one",
+      "id": "description-ui-result-respec-refunded-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d2a6d6a4e7094e03474c6c08d29d4f826780a4a80fdb17dad65dc24edc47267b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{hero}: 1 skill point refunded",
+        "context": "Action result toast (SkillHexProgress), {tokens} filled in code"
+      }
+    },
+    "ui:result/respec-refunded-one-stowed": {
+      "key": "ui:result/respec-refunded-one-stowed",
+      "id": "description-ui-result-respec-refunded-one-stowed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cdebd5e25dac5f6d49b9281158f2812785dc63ef6050f6d8227d7a716b779e03",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{hero}: 1 skill point refunded · {stowed} pieces of gear moved to the bag",
+        "context": "Action result toast (SkillHexProgress), {tokens} filled in code"
+      }
+    },
+    "ui:result/respec-refunded-one-stowed-one": {
+      "key": "ui:result/respec-refunded-one-stowed-one",
+      "id": "description-ui-result-respec-refunded-one-stowed-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e48a99fd014b4d8409a657f07c90acf66efe1aff26faf4c1ffe2dd9d5bfd8225",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{hero}: 1 skill point refunded · 1 piece of gear moved to the bag",
+        "context": "Action result toast (SkillHexProgress), {tokens} filled in code"
+      }
+    },
+    "ui:result/respec-refunded-stowed": {
+      "key": "ui:result/respec-refunded-stowed",
+      "id": "description-ui-result-respec-refunded-stowed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:47b0324e338fdda9f52dd823eb3f97b0537b58628920602fe1c64501f4b4f1c6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{hero}: {n} skill points refunded · {stowed} pieces of gear moved to the bag",
+        "context": "Action result toast (SkillHexProgress), {tokens} filled in code"
+      }
+    },
+    "ui:result/respec-refunded-stowed-one": {
+      "key": "ui:result/respec-refunded-stowed-one",
+      "id": "description-ui-result-respec-refunded-stowed-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9cc8a7191f29c4a3b52f9d0ec87f9971f91b85dc6579edd0c789468b8edbf474",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{hero}: {n} skill points refunded · 1 piece of gear moved to the bag",
+        "context": "Action result toast (SkillHexProgress), {tokens} filled in code"
+      }
+    },
     "ui:result/rest-only-at-a-camp-or-a-settlement": {
       "key": "ui:result/rest-only-at-a-camp-or-a-settlement",
       "id": "description-ui-result-rest-only-at-a-camp-or-a-settlement",
@@ -43219,6 +44325,34 @@
       "payload": {
         "short": "Rest only at a camp or a settlement",
         "context": "Action result toast (Checkpoints)"
+      }
+    },
+    "ui:result/salvaged": {
+      "key": "ui:result/salvaged",
+      "id": "description-ui-result-salvaged",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2259f96a7e722595bcd63f7f15691c704448a71aefa130048a8b1079f7450d90",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Salvaged {name}",
+        "context": "Action result toast (Crafting), {tokens} filled in code"
+      }
+    },
+    "ui:result/salvaged-broken": {
+      "key": "ui:result/salvaged-broken",
+      "id": "description-ui-result-salvaged-broken",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9dfa43451efade870118aac1a1068473d338c359a79ecacedfb2fc6adc73f4fc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Salvaged Broken {name}",
+        "context": "Action result toast (Crafting), {tokens} filled in code"
       }
     },
     "ui:result/same-slot": {
@@ -43263,6 +44397,48 @@
         "context": "Action result toast (CampRoutine)"
       }
     },
+    "ui:result/shards-short": {
+      "key": "ui:result/shards-short",
+      "id": "description-ui-result-shards-short",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cede196e5063861a03e9059a421afd8a85d58b703bb14b7a4a042342b1c7bc3b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Not enough {shards}: {n} more, or {gold} G to exchange",
+        "context": "Action result toast (DiamondExchange), {tokens} filled in code"
+      }
+    },
+    "ui:result/shards-short-lucky": {
+      "key": "ui:result/shards-short-lucky",
+      "id": "description-ui-result-shards-short-lucky",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f3e827b45acfbc13e2aca116042b1bce3a544abaa9f6fadc08db9a679f79bd65",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Not enough {shards} for a lucky craft",
+        "context": "Action result toast (Crafting), {tokens} filled in code"
+      }
+    },
+    "ui:result/signs-on": {
+      "key": "ui:result/signs-on",
+      "id": "description-ui-result-signs-on",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b8bbc005fcc2151162f98a2469a41b7c36aab88ed016c5e18c8886a93e4761e8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} signs on for {n} battles",
+        "context": "Action result toast (Mercenaries), {tokens} filled in code"
+      }
+    },
     "ui:result/slot-locked": {
       "key": "ui:result/slot-locked",
       "id": "description-ui-result-slot-locked",
@@ -43275,6 +44451,48 @@
       "payload": {
         "short": "Slot locked",
         "context": "Action result toast (Abilities)"
+      }
+    },
+    "ui:result/sold-for": {
+      "key": "ui:result/sold-for",
+      "id": "description-ui-result-sold-for",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d2115421647b70f03f3039bbb6bbb6b071b36911b10dbd6d61ba122cd7d9b07c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Sold for {gold}g",
+        "context": "Action result toast (Shop), {tokens} filled in code"
+      }
+    },
+    "ui:result/someone-has-to-go": {
+      "key": "ui:result/someone-has-to-go",
+      "id": "description-ui-result-someone-has-to-go",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e44a7ae34fe40455c001ec3ef75f7ae3856641c840c134848478900180a748a2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Someone has to go",
+        "context": "Action result toast (Party), {tokens} filled in code"
+      }
+    },
+    "ui:result/stopped-hunting": {
+      "key": "ui:result/stopped-hunting",
+      "id": "description-ui-result-stopped-hunting",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e280ee69b37d2cb826c2a2177f4059c02d35b51ed05cbdb6015490d41629e7b0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Stopped hunting {name}",
+        "context": "Action result toast (Bounties), {tokens} filled in code"
       }
     },
     "ui:result/that-camp-is-past-the-party": {

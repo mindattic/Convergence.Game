@@ -62,14 +62,14 @@ namespace Convergence.Meta
             var on = Active(c, h);
             h.PassivesChosen = true;
             h.ActivePassives = on;
-            if (on.Contains(a.Id)) { on.Remove(a.Id); return Result.Success($"{a.Name} off"); }
+            if (on.Contains(a.Id)) { on.Remove(a.Id); return Result.Success(c.Ui("result/passive-off", ("name", a.Name))); }
             if (on.Count >= Slots(h))
             {
                 int next = NextSlotLevel(h);
-                return Result.Fail($"All {Slots(h)} passive slots in use. Turn one off first" + (next > 0 ? $" (another opens at Lv {next})." : "."));
+                return Result.Fail(next > 0 ? c.Ui("result/passive-slots-full-next", ("n", Slots(h)), ("level", next)) : c.Ui("result/passive-slots-full", ("n", Slots(h))));
             }
             on.Add(a.Id);
-            return Result.Success($"{a.Name} on");
+            return Result.Success(c.Ui("result/passive-on", ("name", a.Name)));
         }
 
         /// <summary>A newly learned passive goes straight on when a slot is free (the automatic order already does this).</summary>
@@ -112,7 +112,7 @@ namespace Convergence.Meta
             PassiveLoadout.OnLearned(c, h, a.Id);
             string hero = c.TryClass(heroId)?.Name ?? heroId;
             bool on = !RewardCatalog.Teachable(a) || PassiveLoadout.IsActive(c, h, a.Id);
-            return Result.Success($"{hero} learned {a.Name}" + (on ? "" : " (passive slots full: switch it on at Abilities)"));
+            return Result.Success(c.Ui(on ? "result/hero-learned" : "result/hero-learned-off", ("hero", hero), ("name", a.Name)));
         }
 
         /// <summary>The heroes a Tome could teach right now, party first.</summary>
@@ -194,7 +194,7 @@ namespace Convergence.Meta
             var names = haul.Items.Select(kv => (c.TryItem(kv.Key)?.Name ?? kv.Key) + (kv.Value > 1 ? $" ×{kv.Value}" : "")).ToList();
             if (haul.Gold > 0) names.Insert(0, $"{haul.Gold} G");
             if (haul.SkillPoints > 0) names.Add($"a skill find: +{haul.SkillPoints} SP each");
-            return Result.Success($"{item.Name}: " + string.Join(", ", names));
+            return Result.Success(c.Ui("result/opened", ("name", item.Name), ("list", string.Join(", ", names))));
         }
 
         /// <summary>The bots' camp (CampRoutine): open every chest in the bag.</summary>

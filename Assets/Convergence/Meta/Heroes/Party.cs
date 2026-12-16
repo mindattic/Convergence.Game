@@ -14,18 +14,18 @@ namespace Convergence.Meta
 
     public static class Party
     {
-        public static Result Toggle(SaveData s, string classId)
+        public static Result Toggle(ContentDb c, SaveData s, string classId)
         {
-            if (s.Hero(classId) == null) return Result.Fail("Not in roster");
+            if (s.Hero(classId) == null) return Result.Fail(c.Ui("result/not-in-roster"));
             if (s.Party.Contains(classId))
             {
-                if (s.Party.Count <= 1) return Result.Fail("Someone has to go");
+                if (s.Party.Count <= 1) return Result.Fail(c.Ui("result/someone-has-to-go"));
                 s.Party.Remove(classId);
-                return Result.Success("Moved to reserve");
+                return Result.Success(c.Ui("result/moved-to-reserve"));
             }
-            if (s.Party.Count >= Progression.MaxPartySize) return Result.Fail($"Party is full ({Progression.MaxPartySize})");
+            if (s.Party.Count >= Progression.MaxPartySize) return Result.Fail(c.Ui("result/party-full", ("n", Progression.MaxPartySize)));
             s.Party.Add(classId);
-            return Result.Success("Joined the party");
+            return Result.Success(c.Ui("result/joined-the-party"));
         }
     }
 }

@@ -128,7 +128,7 @@ namespace Convergence.Tests
             while (s.Party.Count < Progression.MaxPartySize)
             {
                 var extra = s.Roster.FirstOrDefault(h => !s.Party.Contains(h.ClassId));
-                if (extra != null) { Assert.That(Party.Toggle(s, extra.ClassId).Ok, Is.True); continue; }
+                if (extra != null) { Assert.That(Party.Toggle(c, s, extra.ClassId).Ok, Is.True); continue; }
                 s.Gold += Summon.Price(c, s); // recruit until the party can fill (a recruit joins while there's room)
                 Assert.That(Summon.Recruit(c, s, Summon.Pool(c, s).First(d => s.Hero(d.Id) == null).Id).Ok, Is.True);
             }

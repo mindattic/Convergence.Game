@@ -34,12 +34,12 @@ namespace Convergence.Meta
             if (hero == null) return Result.Fail(c.Ui("result/pick-a-hero"));
             string heroName = c.TryClass(hero.ClassId)?.Name ?? hero.ClassId;
             int max = Progression.Preview(c, hero).MaxHp;
-            if (hero.Hp <= 0 || hero.Hp >= max) return Result.Fail($"{heroName} is already healthy");
+            if (hero.Hp <= 0 || hero.Hp >= max) return Result.Fail(c.Ui("result/already-healthy", ("name", heroName)));
             int healed = Math.Min(max - hero.Hp, item.BaseHealing);
             hero.Hp += healed;
             if (hero.Hp >= max) hero.Hp = 0;
             s.AddItem(itemId, -1);
-            return Result.Success($"{heroName} recovers {healed} HP");
+            return Result.Success(c.Ui("result/recovers-hp", ("name", heroName), ("n", healed)));
         }
     }
 }

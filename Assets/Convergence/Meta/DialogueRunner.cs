@@ -102,7 +102,7 @@ namespace Convergence.Meta
         public Result Choose(int index)
         {
             var offered = Choices;
-            if (!AwaitingChoice || index < 0 || index >= offered.Count) return Result.Fail("No such choice");
+            if (!AwaitingChoice || index < 0 || index >= offered.Count) return Result.Fail(c.Ui("result/no-such-choice"));
             var ch = offered[index];
             Current.Answer = Commander.Fill(ch.Label, s);
             string place = $"{Node.Id}:{Node.Choices.IndexOf(ch)}";

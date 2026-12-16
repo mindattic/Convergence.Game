@@ -56,7 +56,7 @@ namespace Convergence.App
             GlossaryText.Create(Glossary.LimitTerms(C.Class(h.ClassId).Card, linked), "kit-text dim", col);
             if (active) PartyBoards.Row(C, S, h, col); // GG-T1891: the bar and a tap-through to the board, in place of the mini boards
             card.AddToClassList("card-tap");
-            Ui.Tappable(card, () => Done(Party.Toggle(S, h.ClassId)), "ui.confirm", confirmTap: true);
+            Ui.Tappable(card, () => Done(Party.Toggle(C, S, h.ClassId)), "ui.confirm", confirmTap: true);
         }
     }
 }

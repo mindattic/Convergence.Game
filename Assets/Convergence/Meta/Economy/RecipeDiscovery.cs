@@ -63,7 +63,7 @@ namespace Convergence.Meta
             s.AddItem(scrollItemId, -1);
             Discover(s, recipe);
             var result = c.TryItem(recipe.Result);
-            return Result.Success(already ? $"You already knew how to make {result?.Name ?? recipe.Result}" : $"Learned: {result?.Name ?? recipe.Result}");
+            return Result.Success(c.Ui(already ? "result/already-knew" : "result/learned-recipe", ("name", result?.Name ?? recipe.Result)));
         }
 
         /// <summary>Not discovered, but missing exactly one item (an input, or the base item an

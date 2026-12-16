@@ -138,7 +138,7 @@ namespace Convergence.Meta
             if (slot >= 0) Abilities.Assign(c, s, h, slot, plan.Skill.Id);
             s.Flags.Add(FirstSkillFlag);
             string hero = c.TryClass(h.ClassId)?.Name ?? h.ClassId;
-            return Result.Success(slot >= 0 ? $"{hero} learned {plan.Skill.Name}: it's on the battle bar, slot {slot + 1}" : $"{hero} learned {plan.Skill.Name}");
+            return Result.Success(slot >= 0 ? c.Ui("result/hero-learned-slot", ("hero", hero), ("name", plan.Skill.Name), ("n", slot + 1)) : c.Ui("result/hero-learned", ("hero", hero), ("name", plan.Skill.Name)));
         }
     }
 }
