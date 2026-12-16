@@ -2918,15 +2918,16 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:28b7b7db630ecf85e3a8814e8828abded91938a2df3f6a2ee8dfa3eca5837479",
+      "hash": "sha256:4b4a53f46486c230dcac1b185d32a2f4a00c0aa7c2e32862d8e9ba7b4e3b2e11",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Somnolith shard",
         "aliases": [
-          "Shard Combo"
+          "Shard Combo",
+          "Magic shard"
         ],
-        "definition": "A sliver of the Somnolith's shell, fallen and embedded in the board for a few party turns; it pulses faster as it fades. It stands like a wall: nobody can step onto it, be pushed onto it or see past it. A pincer attacker in line with it, nothing between, makes a Shard Combo: that attacker strikes 50% harder, every supporter chained to it supports 50% harder, and the shard is spent."
+        "definition": "A sliver of the Somnolith's shell, fallen and embedded in the board for a few party turns; it pulses faster as it fades. It stands like a wall: nobody can step onto it, be pushed onto it or see past it. A pincer attacker in line with it, nothing between, makes a Shard Combo: that attacker strikes 50% harder, every supporter chained to it supports 50% harder, and the combo fills the mana bar by half an orb, with a trickle more for each of those supporters. Most shards hold one combo and shatter. A rarer magic shard, commoner deeper in the journey, holds three, empowers harder (75%) and gives twice the mana."
       }
     },
     "glossary:soulfire": {

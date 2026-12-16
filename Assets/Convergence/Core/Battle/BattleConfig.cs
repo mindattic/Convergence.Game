@@ -265,8 +265,33 @@ namespace Convergence.Core.Battle
         public const float ShardAttackBonus = 0.5f;
         /// <summary>…and every supporter chained to it supports at x(1 + this) (damage, heal, crit lent, haste, mana…).</summary>
         public const float ShardSupportBonus = 0.5f;
-        /// <summary>HeroBot: the worth of each pincer end a Shard Combo empowers, on top of the pincer's own worth.</summary>
+        /// <summary>The Shard Combos a common shard holds: its first one shatters it (GG-T3124).</summary>
+        public const int ShardCharges = 1;
+        /// <summary>A magic shard (stronger, GG-T3124): the chance a telegraphed shard is one in region 1…</summary>
+        public const float ShardMagicChanceBase = 0.10f;
+        /// <summary>…plus this for each region past the first…</summary>
+        public const float ShardMagicChancePerRegion = 0.05f;
+        /// <summary>…never more than this.</summary>
+        public const float ShardMagicChanceCap = 0.40f;
+        /// <summary>The Shard Combos a magic shard holds before it shatters.</summary>
+        public const int ShardMagicCharges = 3;
+        /// <summary>A magic shard's Shard Combo: the aligned attacker's pincer blows deal this much more…</summary>
+        public const float ShardMagicAttackBonus = 0.75f;
+        /// <summary>…and its chained supporters support at x(1 + this).</summary>
+        public const float ShardMagicSupportBonus = 0.75f;
+        /// <summary>A Shard Combo charges the party pool this many points (earned, §3.1.9) for each empowered attacker…</summary>
+        public const int ShardComboMana = 50;
+        /// <summary>…plus this trickle for each supporter chained to it…</summary>
+        public const int ShardSupporterMana = 15;
+        /// <summary>…both times this from a magic shard.</summary>
+        public const int ShardMagicManaFactor = 2;
+        /// <summary>HeroBot: the worth of each pincer end a Shard Combo empowers, on top of the pincer's own worth (a magic
+        /// shard's scaled by its stronger bonus).</summary>
         public const float ShardComboValue = 6f;
+        /// <summary>HeroBot: the worth of an orb (100 points) a Shard Combo would add to the party pool.</summary>
+        public const float ShardManaOrbValue = 4f;
+        /// <summary>HeroBot: the worth of each charge a magic shard keeps after a combo (it can empower again).</summary>
+        public const float ShardChargeKeepValue = 1.5f;
         /// <summary>HeroBot: the cost of leaving a hero under a telegraphed shard (a heavy penalty)…</summary>
         public const float ShardCrushAvoidValue = 40f;
         /// <summary>…and the worth of shoving a foe under one.</summary>

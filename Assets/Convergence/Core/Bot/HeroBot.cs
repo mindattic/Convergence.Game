@@ -560,13 +560,20 @@ namespace Convergence.Core.Bot
 
         /// <summary>§14.26 (GG-T3111): what a move does with the Somnolith shards: each pincer end a Shard Combo of it would
         /// empower (<see cref="Shards.PreviewEmpowered"/>) is worth <see cref="BattleConfig.ShardComboValue"/> more than
-        /// the plain pincer; a party member ending under a telegraphed shard (or leaving one) loses (or regains)
+        /// the plain pincer (scaled by its shard's attack bonus, so a magic shard's more), plus the orbs its mana would add
+        /// to the pool (<see cref="Shards.ComboMana"/>, damped, x <see cref="BattleConfig.ShardManaOrbValue"/>), and each charge
+        /// a magic shard keeps after the move <see cref="BattleConfig.ShardChargeKeepValue"/> (GG-T3124); a party member ending under a telegraphed shard (or leaving one) loses (or regains)
         /// <see cref="Shards.StandValue"/> (<see cref="BattleConfig.ShardCrushAvoidValue"/>); a foe swapped or shoved under a telegraphed shard is worth
         /// <see cref="BattleConfig.ShardCrushShoveValue"/>.</summary>
         public static float ShardValue(BattleState s, MovePreview pv, Unit hero)
         {
             if (s.Shards.Count == 0) return 0f;
-            float v = Shards.PreviewEmpowered(s, pv).Count * BattleConfig.ShardComboValue;
+            var left = new Dictionary<Shard, int>();
+            float v = 0f;
+            foreach (var (_, sh) in Shards.PreviewEmpowered(s, pv, left))
+                v += BattleConfig.ShardComboValue * Shards.AttackBonus(sh) / BattleConfig.ShardAttackBonus
+                    + PoolFill(s, BattleEngine.DampedCharge(s, Shards.ComboMana(sh))) / (float)BattleConfig.ManaPointsPerOrb * BattleConfig.ShardManaOrbValue;
+            foreach (var kept in left.Values) v += Math.Max(0, kept) * BattleConfig.ShardChargeKeepValue;
             foreach (var u in s.Units)
             {
                 if (!u.Alive || !pv.Positions.TryGetValue(u.Id, out var to) || to == u.Pos) continue;

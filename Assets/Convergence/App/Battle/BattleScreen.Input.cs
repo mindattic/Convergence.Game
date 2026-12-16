@@ -687,8 +687,13 @@ namespace Convergence.App
         private string ShardNote(MovePreview pv, int heroId)
         {
             if (State.Shards.Count == 0) return "";
-            int ends = Shards.PreviewEmpowered(State, pv).Count;
-            if (ends > 0) return $"Shard Combo{(ends > 1 ? $" ×{ends}" : "")}: attack +{Mathf.RoundToInt(BattleConfig.ShardAttackBonus * 100f)}%, supports +{Mathf.RoundToInt(BattleConfig.ShardSupportBonus * 100f)}%";
+            var empowered = Shards.PreviewEmpowered(State, pv);
+            int ends = empowered.Count;
+            if (ends > 0)
+            {
+                var sh = empowered.Exists(e => e.Shard.Magic) ? empowered.Find(e => e.Shard.Magic).Shard : empowered[0].Shard; // GG-T3124
+                return $"Shard Combo{(ends > 1 ? $" ×{ends}" : "")}: attack +{Mathf.RoundToInt(Shards.AttackBonus(sh) * 100f)}%, supports +{Mathf.RoundToInt(Shards.SupportBonus(sh) * 100f)}%";
+            }
             var hero = State.UnitById(heroId);
             if (hero != null && pv.Positions.TryGetValue(heroId, out var under) && Shards.TelegraphedUnder(State, hero, under) != null)
                 return "A shard falls here next turn!";

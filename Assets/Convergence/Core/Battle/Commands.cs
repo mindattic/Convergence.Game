@@ -69,7 +69,7 @@ namespace Convergence.Core.Battle
         public override string ToString() => Targets.Count > 0 ? $"Order {OrderId} [{string.Join(" ", Targets)}]" : $"Order {OrderId}";
     }
 
-    public enum DevCheat { KillAllEnemies, HealParty, DropShard }
+    public enum DevCheat { KillAllEnemies, HealParty, DropShard, DropMagicShard }
 
     /// <summary>GG-T1938: a Developer cheat from the pause menu (Settings &gt; Developer &gt; Cheats on). Like a tutorial set-up
     /// it is no one's action: no time passes and no turn is spent. KillAllEnemies fells every foe, wave after wave, through

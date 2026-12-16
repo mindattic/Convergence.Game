@@ -19,6 +19,11 @@ namespace Convergence.Core.Battle
         public int TurnsLeft;
         /// <summary>A per-shard seed for the view's look, so no two shards match.</summary>
         public int Seed;
+        /// <summary>A magic shard (GG-T3124): rolled at the telegraph, it holds <see cref="BattleConfig.ShardMagicCharges"/>
+        /// Shard Combos and empowers them harder.</summary>
+        public bool Magic;
+        /// <summary>Shard Combos left in it; the one that spends the last shatters it.</summary>
+        public int Charges;
         public Shard Clone() => (Shard)MemberwiseClone();
     }
 
@@ -39,6 +44,32 @@ namespace Convergence.Core.Battle
             int r = Math.Min(region, BattleConfig.ShardRegions);
             return BattleConfig.ShardChanceBase + BattleConfig.ShardChancePerRegion * (r - 1);
         }
+
+        /// <summary>The chance a shard telegraphed in region <paramref name="region"/> is magic (GG-T3124):
+        /// <see cref="BattleConfig.ShardMagicChanceBase"/> plus <see cref="BattleConfig.ShardMagicChancePerRegion"/> a region
+        /// past the first, at most <see cref="BattleConfig.ShardMagicChanceCap"/>. A battle without a region (a dev drop)
+        /// rolls region 1's.</summary>
+        public static float MagicChance(int region)
+        {
+            int r = Math.Min(Math.Max(1, region), BattleConfig.ShardRegions);
+            return Math.Min(BattleConfig.ShardMagicChanceCap, BattleConfig.ShardMagicChanceBase + BattleConfig.ShardMagicChancePerRegion * (r - 1));
+        }
+
+        /// <summary>The Shard Combos a shard holds when it is telegraphed.</summary>
+        public static int Charges(bool magic) => magic ? BattleConfig.ShardMagicCharges : BattleConfig.ShardCharges;
+
+        /// <summary>What a Shard Combo from <paramref name="sh"/> adds to an empowered attacker's pincer blows.</summary>
+        public static float AttackBonus(Shard sh) => sh.Magic ? BattleConfig.ShardMagicAttackBonus : BattleConfig.ShardAttackBonus;
+
+        /// <summary>What a Shard Combo from <paramref name="sh"/> adds to its supporters' support (x(1 + this)).</summary>
+        public static float SupportBonus(Shard sh) => sh.Magic ? BattleConfig.ShardMagicSupportBonus : BattleConfig.ShardSupportBonus;
+
+        /// <summary>The points a Shard Combo from <paramref name="sh"/> charges the party pool for each empowered attacker,
+        /// before damping.</summary>
+        public static int ComboMana(Shard sh) => BattleConfig.ShardComboMana * (sh.Magic ? BattleConfig.ShardMagicManaFactor : 1);
+
+        /// <summary>The trickle each supporter chained to an empowered attacker adds, before damping.</summary>
+        public static int SupporterMana(Shard sh) => BattleConfig.ShardSupporterMana * (sh.Magic ? BattleConfig.ShardMagicManaFactor : 1);
 
         /// <summary>A tile a shard may be telegraphed on: walkable, with no board item, trap, painted region tile or other
         /// shard (telegraphed or landed). A unit may stand there: the telegraph is the warning, and the shard crushes it.</summary>
@@ -149,21 +180,25 @@ namespace Convergence.Core.Battle
         }
 
         /// <summary>The ends the hero pincers of a move preview would empower with a Shard Combo (an afterimage end at its
-        /// afterimage, every other end where the walk leaves it), in pincer order; a shard an earlier pincer spends empowers
-        /// no later one. What the drag preview names "Shard Combo".</summary>
-        public static List<(Unit End, Shard Shard)> PreviewEmpowered(BattleState s, MovePreview pv)
+        /// afterimage, every other end where the walk leaves it), in pincer order; each pincer spends one charge of each shard
+        /// it uses (GG-T3124), and a shard an earlier pincer emptied empowers no later one. What the drag preview names
+        /// "Shard Combo". <paramref name="chargesLeft"/>: each shard used and the charges it keeps after the move.</summary>
+        public static List<(Unit End, Shard Shard)> PreviewEmpowered(BattleState s, MovePreview pv, Dictionary<Shard, int> chargesLeft = null)
         {
             var list = new List<(Unit End, Shard Shard)>();
             if (s.Shards.Count == 0 || pv == null) return list;
-            var spent = new List<Shard>();
+            var left = chargesLeft ?? new Dictionary<Shard, int>();
             foreach (var p in pv.Pincers)
             {
                 if (p.A == null || !p.A.IsHero) continue;
                 var aAt = p.AAfterimage ?? (pv.Positions.TryGetValue(p.A.Id, out var a) ? a : p.A.Pos);
                 var bAt = p.BAfterimage ?? (pv.Positions.TryGetValue(p.B.Id, out var b) ? b : p.B.Pos);
                 var ends = Empowered(s, p.A, aAt, p.B, bAt, pv.Positions);
-                foreach (var e in ends) if (!spent.Contains(e.Shard)) list.Add(e);
-                foreach (var e in ends) if (!spent.Contains(e.Shard)) spent.Add(e.Shard);
+                ends.RemoveAll(e => left.TryGetValue(e.Shard, out var k) && k <= 0);
+                list.AddRange(ends);
+                var used = new HashSet<Shard>();
+                foreach (var e in ends)
+                    if (used.Add(e.Shard)) left[e.Shard] = (left.TryGetValue(e.Shard, out var n) ? n : e.Shard.Charges) - 1;
             }
             return list;
         }

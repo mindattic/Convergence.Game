@@ -2281,3 +2281,16 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
   shatters on impact (`ShardExpiredEvent`) rather than share the tile. A body, bone pile or egg there is destroyed. A
   telegraphed tile stays enterable (the telegraph is the warning). *Why through `IsBlock`:* one wall rule means bots,
   planners, preview and pathing follow with no shard code and cannot disagree. BIBLE §14.26.
+
+## 2026-12-15 — Shard charges, magic shards and mana from a Shard Combo (owner, GG-T3124)
+
+- **Was:** every Somnolith shard was spent by its first Shard Combo, all shards were alike, and a combo gave no mana.
+- **Now:** owner, 2026-12-15: "most shards will only have one combo in them but yes there are stronger shards containing
+  magic ... you generate mana when you combo with a shard, and supporters get some trickle down also". A shard holds
+  charges: a common one 1, a magic one (rolled at the telegraph, 10% in region 1 rising 5% a region to a 40% cap) 3, and
+  a magic one empowers +75% / x1.75 instead of +50% / x1.5. Each combo spends one charge; the last shatters it
+  (`ShardShatteredEvent`); its lifetime still dissolves it. Each combo charges the party pool 50 points per empowered
+  attacker plus a 15-point trickle per supporter chained to it, doubled by a magic shard, through the earned mana path
+  (damped, capped). The events carry magic, charges and the mana that landed; HeroBot and the drag banner value it.
+  *Why the earned path:* one rule for every earned gain keeps the pool's damping and cap in one place. *Numbers* are
+  starting values for Telemetry. BIBLE §14.26.

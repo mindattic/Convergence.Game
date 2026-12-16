@@ -21,8 +21,8 @@ namespace Convergence.Core.Battle
         }
 
         /// <summary>Telegraphs a shard on <paramref name="at"/> (a dev drop) or a random free target tile; false when there
-        /// is no free tile.</summary>
-        private bool TelegraphShard(Rng rng, Coord? at)
+        /// is no free tile. <paramref name="magic"/>: a magic shard whatever the roll (a dev drop).</summary>
+        private bool TelegraphShard(Rng rng, Coord? at, bool magic = false)
         {
             Coord target;
             if (at is Coord c && Shards.Free(S, c)) target = c;
@@ -33,8 +33,10 @@ namespace Convergence.Core.Battle
                 target = free[rng.Range(0, free.Count)];
             }
             var shard = new Shard { Id = S.NextShardId++, At = target, Seed = rng.Range(1, int.MaxValue) };
+            shard.Magic = rng.Chance(Shards.MagicChance(S.ShardRegion)) || magic; // GG-T3124
+            shard.Charges = Shards.Charges(shard.Magic);
             S.Shards.Add(shard);
-            Emit(new ShardTelegraphedEvent { ShardId = shard.Id, At = target, Seed = shard.Seed, LandsInTurns = 1 });
+            Emit(new ShardTelegraphedEvent { ShardId = shard.Id, At = target, Seed = shard.Seed, LandsInTurns = 1, Magic = shard.Magic, Charges = shard.Charges });
             return true;
         }
 
@@ -59,7 +61,7 @@ namespace Convergence.Core.Battle
             {
                 if (sh.Landed || S.IsOver) continue;
                 sh.Landed = true; sh.TurnsLeft = BattleConfig.ShardLifetime;
-                Emit(new ShardLandedEvent { ShardId = sh.Id, At = sh.At, TurnsLeft = sh.TurnsLeft, Seed = sh.Seed });
+                Emit(new ShardLandedEvent { ShardId = sh.Id, At = sh.At, TurnsLeft = sh.TurnsLeft, Seed = sh.Seed, Magic = sh.Magic, Charges = sh.Charges });
                 var victims = S.Units.FindAll(u => u.Alive && u.OnBoard && !u.Burrowed && u.Occupies(sh.At));
                 foreach (var v in victims)
                 {
@@ -90,33 +92,36 @@ namespace Convergence.Core.Battle
             TriggerTrap(v);
         }
 
-        /// <summary>The pincer attackers a Shard Combo empowered for the pincer now resolving (null: none).</summary>
-        private HashSet<Unit> shardEmpowered;
+        /// <summary>The pincer attackers a Shard Combo empowered for the pincer now resolving, each with its shard (null: none).</summary>
+        private Dictionary<Unit, Shard> shardEmpowered;
 
         /// <summary>A hero pincer an end of which is aligned with a landed shard (<see cref="Shards.Empowered"/>, each end
         /// where it formed or at its afterimage) makes a Shard Combo, in the Prep phase before any support or blow: that
-        /// end's pincer blows deal +<see cref="BattleConfig.ShardAttackBonus"/> and every supporter chained to it supports at
-        /// x(1+<see cref="BattleConfig.ShardSupportBonus"/>) (<see cref="SupportScale"/>). Each shard used is spent: both ends
-        /// on one shard spend it once, on two spend both. Returns the empowered ends, or null.</summary>
-        private HashSet<Unit> ShardCombo(Pincer p, Team team, List<Unit> supporters)
+        /// end's pincer blows deal +<see cref="Shards.AttackBonus"/> and every supporter chained to it supports at
+        /// x(1+<see cref="Shards.SupportBonus"/>) (<see cref="SupportScale"/>); a magic shard's are stronger. Each shard used
+        /// spends one charge (both ends on one shard spend one, on two one each) and shatters at 0 (GG-T3124). Each combo
+        /// charges the party pool through the earned path (<see cref="EarnMana"/>): <see cref="Shards.ComboMana"/> for each
+        /// empowered attacker and the <see cref="Shards.SupporterMana"/> trickle for each supporter chained to one. Returns
+        /// the empowered ends, or null.</summary>
+        private Dictionary<Unit, Shard> ShardCombo(Pincer p, Team team, List<Unit> supporters)
         {
             if (team != Team.Hero || S.Shards.Count == 0) return null;
             var ends = Shards.Empowered(S, p.A, p.APos, p.B, p.BPos);
             if (ends.Count == 0) return null;
-            var empowered = new HashSet<Unit>();
+            var empowered = new Dictionary<Unit, Shard>();
             var shards = new List<Shard>();
             foreach (var (end, shard) in ends)
             {
-                empowered.Add(end);
+                empowered[end] = shard;
                 if (!shards.Contains(shard)) shards.Add(shard);
             }
             foreach (var shard in shards)
             {
-                S.Shards.Remove(shard);
+                shard.Charges--;
                 var ev = new ShardComboEvent
                 {
-                    ShardId = shard.Id, At = shard.At,
-                    Percent = (int)Math.Round(BattleConfig.ShardAttackBonus * 100f), SupportPercent = (int)Math.Round(BattleConfig.ShardSupportBonus * 100f),
+                    ShardId = shard.Id, At = shard.At, Magic = shard.Magic, ChargesLeft = Math.Max(0, shard.Charges),
+                    Percent = (int)Math.Round(Shards.AttackBonus(shard) * 100f), SupportPercent = (int)Math.Round(Shards.SupportBonus(shard) * 100f),
                 };
                 foreach (var (end, sh) in ends)
                 {
@@ -126,20 +131,32 @@ namespace Convergence.Core.Battle
                         if (su.Alive && p.AttackerOf(su) == end && !ev.SupporterIds.Contains(su.Id)) ev.SupporterIds.Add(su.Id);
                 }
                 Emit(ev);
+                int before = S.PartyMana;
+                foreach (int id in ev.AttackerIds) EarnMana(Shards.ComboMana(shard), id, "shard combo");
+                foreach (int id in ev.SupporterIds) EarnMana(Shards.SupporterMana(shard), id, "shard trickle");
+                ev.Mana = S.PartyMana - before;
+                if (shard.Charges > 0) continue;
+                S.Shards.Remove(shard);
+                Emit(new ShardShatteredEvent { ShardId = shard.Id, At = shard.At, Magic = shard.Magic });
             }
             return empowered;
         }
 
         /// <summary>What a Shard Combo adds to <paramref name="attacker"/>'s pincer blows this pincer (0 unless empowered).</summary>
         private float ShardAttackBonus(Unit attacker) =>
-            shardEmpowered != null && shardEmpowered.Contains(attacker) ? BattleConfig.ShardAttackBonus : 0f;
+            shardEmpowered != null && shardEmpowered.TryGetValue(attacker, out var sh) ? Shards.AttackBonus(sh) : 0f;
 
-        /// <summary>Dev (GG-T3111): telegraph a shard now, on the first free target tile, whatever the battle's odds and
+        /// <summary>The scale a Shard Combo gives the support of a supporter chained to <paramref name="attacker"/> (1 unless
+        /// empowered).</summary>
+        private float ShardSupportScale(Unit attacker) =>
+            shardEmpowered != null && shardEmpowered.TryGetValue(attacker, out var sh) ? 1f + Shards.SupportBonus(sh) : 1f;
+
+        /// <summary>Dev (GG-T3111; <paramref name="magic"/>, GG-T3124: a magic one): telegraph a shard now, on the first free target tile, whatever the battle's odds and
         /// the cap; it lands at the next party turn's start like any other.</summary>
-        private void DevDropShard()
+        private void DevDropShard(bool magic = false)
         {
             var free = Shards.Targets(S);
-            if (free.Count > 0) TelegraphShard(new Rng(unchecked(S.Seed ^ 0x5A4DDE00 ^ S.NextShardId)), free[0]);
+            if (free.Count > 0) TelegraphShard(new Rng(unchecked(S.Seed ^ 0x5A4DDE00 ^ S.NextShardId)), free[0], magic);
         }
     }
 }

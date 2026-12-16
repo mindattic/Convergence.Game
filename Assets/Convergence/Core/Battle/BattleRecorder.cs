@@ -232,7 +232,7 @@ namespace Convergence.Core.Battle
             })),
             ["pickups"] = new JArray(s.Pickups.Select(p => new JObject { ["id"] = p.PickupId, ["x"] = p.At.X, ["y"] = p.At.Y, ["left"] = p.ActionsLeft })),
             ["traps"] = new JArray(s.Traps.Select(t => new JObject { ["id"] = t.TrapId, ["x"] = t.At.X, ["y"] = t.At.Y })),
-            ["shards"] = new JArray(s.Shards.Select(sh => new JObject { ["id"] = sh.Id, ["x"] = sh.At.X, ["y"] = sh.At.Y, ["landed"] = sh.Landed, ["left"] = sh.TurnsLeft })), // §14.26 (GG-T3111)
+            ["shards"] = new JArray(s.Shards.Select(sh => new JObject { ["id"] = sh.Id, ["x"] = sh.At.X, ["y"] = sh.At.Y, ["landed"] = sh.Landed, ["left"] = sh.TurnsLeft, ["magic"] = sh.Magic, ["charges"] = sh.Charges })), // §14.26 (GG-T3111)
             ["blocks"] = new JArray(s.Blocks.Select(b => new JArray(b.X, b.Y))),
             ["amplifier"] = s.Amplifier.HasValue ? new JArray(s.Amplifier.Value.X, s.Amplifier.Value.Y) : null,
             ["amplifierCharge"] = s.AmplifierCharge,

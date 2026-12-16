@@ -995,19 +995,23 @@ namespace Convergence.Core.Battle
     }
 
     /// <summary>§14.26 (GG-T3111): a Somnolith shard is telegraphed on <see cref="At"/>: a shadow and a crack of light; it
-    /// lands at the start of the party turn <see cref="LandsInTurns"/> from now. <see cref="Seed"/> varies its look.</summary>
+    /// lands at the start of the party turn <see cref="LandsInTurns"/> from now. <see cref="Seed"/> varies its look. A
+    /// <see cref="Magic"/> shard (GG-T3124) holds <see cref="Charges"/> Shard Combos, a common one 1.</summary>
     public sealed class ShardTelegraphedEvent : BattleEvent
     {
         public int ShardId; public Coord At; public int LandsInTurns; public int Seed;
-        public override string ToString() => $"ShardTelegraphed #{ShardId} {At}";
+        public bool Magic; public int Charges;
+        public override string ToString() => $"ShardTelegraphed #{ShardId} {At}{(Magic ? " magic" : "")}";
     }
 
     /// <summary>§14.26 (GG-T3111): a shard struck the board on <see cref="At"/>, the tile it was telegraphed on, and stays
-    /// <see cref="TurnsLeft"/> party turns. A <see cref="ShardCrushedEvent"/> follows for whoever stood there.</summary>
+    /// <see cref="TurnsLeft"/> party turns, holding <see cref="Charges"/> Shard Combos (<see cref="Magic"/>: a magic shard,
+    /// GG-T3124). A <see cref="ShardCrushedEvent"/> follows for whoever stood there.</summary>
     public sealed class ShardLandedEvent : BattleEvent
     {
         public int ShardId; public Coord At; public int TurnsLeft; public int Seed;
-        public override string ToString() => $"ShardLanded #{ShardId} {At}";
+        public bool Magic; public int Charges;
+        public override string ToString() => $"ShardLanded #{ShardId} {At}{(Magic ? " magic" : "")}";
     }
 
     /// <summary>§14.26 (GG-T3111): the shard landing on <see cref="At"/> crushed <see cref="VictimId"/> for
@@ -1021,13 +1025,24 @@ namespace Convergence.Core.Battle
 
     /// <summary>§14.26 (GG-T3122): a hero pincer aligned with the shard on <see cref="At"/> made a Shard Combo, in the
     /// pincer's Prep phase: the <see cref="AttackerIds"/> it empowered strike +<see cref="Percent"/>% and the
-    /// <see cref="SupporterIds"/> chained to them support at +<see cref="SupportPercent"/>%. The shard is spent.</summary>
+    /// <see cref="SupporterIds"/> chained to them support at +<see cref="SupportPercent"/>%. It spends one of the shard's
+    /// charges (GG-T3124): <see cref="ChargesLeft"/> 0 and a <see cref="ShardShatteredEvent"/> follows. It charges the party
+    /// pool (<see cref="ManaGainedEvent"/>s follow): <see cref="Mana"/> is the points that landed, the attackers' share and
+    /// the supporters' trickle together, after damping and capacity (filled in as they land).</summary>
     public sealed class ShardComboEvent : BattleEvent
     {
         public int ShardId; public Coord At; public int Percent; public int SupportPercent;
         public List<int> AttackerIds = new List<int>();
         public List<int> SupporterIds = new List<int>();
-        public override string ToString() => $"ShardCombo #{ShardId} {string.Join("+", AttackerIds)} +{Percent}% sup {SupporterIds.Count} +{SupportPercent}%";
+        public bool Magic; public int ChargesLeft; public int Mana;
+        public override string ToString() => $"ShardCombo #{ShardId} {string.Join("+", AttackerIds)} +{Percent}% sup {SupporterIds.Count} +{SupportPercent}% mana +{Mana} left {ChargesLeft}{(Magic ? " magic" : "")}";
+    }
+
+    /// <summary>§14.26 (GG-T3124): the shard on <see cref="At"/> spent its last charge on a Shard Combo and shattered.</summary>
+    public sealed class ShardShatteredEvent : BattleEvent
+    {
+        public int ShardId; public Coord At; public bool Magic;
+        public override string ToString() => $"ShardShattered #{ShardId} {At}";
     }
 
     /// <summary>§14.26 (GG-T3111): the shard on <see cref="At"/> dissolved, its time run out, or (GG-T3123) shattered on

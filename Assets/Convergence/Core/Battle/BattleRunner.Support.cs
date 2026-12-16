@@ -170,9 +170,9 @@ namespace Convergence.Core.Battle
             bondTier >= BattleConfig.BondedSupportTier ? 1f + BattleConfig.BondedSupportBonus : 1f;
 
         /// <summary>The one scale on a support's power: the bond's (<see cref="BondedSupportScale"/>), times
-        /// 1+<see cref="BattleConfig.ShardSupportBonus"/> when a Shard Combo empowered the attacker it is chained to (§14.26).</summary>
+        /// 1+<see cref="Shards.SupportBonus"/> when a Shard Combo empowered the attacker it is chained to (§14.26).</summary>
         private float SupportScale(Unit attacker, int bondTier) =>
-            BondedSupportScale(bondTier) * (shardEmpowered != null && shardEmpowered.Contains(attacker) ? 1f + BattleConfig.ShardSupportBonus : 1f);
+            BondedSupportScale(bondTier) * ShardSupportScale(attacker);
 
         /// <summary>Effects aimed at the trapped opponents rather than at allies.</summary>
         public static bool HitsTrapped(SupportEffect e) =>
