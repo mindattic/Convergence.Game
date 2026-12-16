@@ -84,7 +84,7 @@ namespace Convergence.Core.Battle
         /// </summary>
         private void Squish(Unit u)
         {
-            if (!RegionActive || u.IsCorpse || u.IsRemains || u.IsEgg || !u.OnBoard) return;
+            if (!RegionActive || u.IsMarker || !u.OnBoard) return;
             foreach (var c in new List<Coord>(u.Tiles()))
             {
                 if (S.IsOver || !u.Alive) return;
@@ -935,7 +935,7 @@ namespace Convergence.Core.Battle
             {
                 var on = e.Area == RuleArea.Target ? (ctx.Target ?? ctx.At) : ctx.At;
                 carrier = on.HasValue ? S.UnitAt(on.Value) : null;
-                if (carrier == null || !carrier.OnBoard || carrier.IsCorpse || carrier.IsEgg || carrier.IsRemains) return;
+                if (carrier == null || !carrier.OnBoard || carrier.IsMarker) return;
             }
             var tiles = carrier != null ? CarriedTiles(carrier, e.Radius) : AreaOf(e, ctx);
             string rule = ctx.Rule ?? (C.RuleEventRule.TryGetValue(def.Id, out var owner) ? owner : null);

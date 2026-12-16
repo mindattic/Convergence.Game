@@ -30,7 +30,7 @@ namespace Convergence.Core.Battle
         private void Burrow(RuleEffectDef e, RuleCtx ctx)
         {
             var u = ctx.Subject;
-            if (!RegionActive || u == null || !u.Alive || u.Burrowed || u.IsMultiTile || u.IsSnakeMember || u.IsRemains || u.IsEgg || u.IsCorpse) return;
+            if (!RegionActive || u == null || !u.Alive || u.Burrowed || u.IsMultiTile || u.IsSnakeMember || u.IsMarker) return;
             var target = BurrowTarget(u);
             if (target == null) return;
             var at = u.Pos;
@@ -58,7 +58,7 @@ namespace Convergence.Core.Battle
             Unit best = null; int bestD = int.MaxValue;
             foreach (var o in S.Units)
             {
-                if (!o.Alive || o.Team == u.Team || o.IsNeutral || o.IsCorpse || o.IsRemains || o.IsEgg) continue;
+                if (!o.Alive || o.Team == u.Team || o.IsNeutral || o.IsMarker) continue;
                 int d = u.DistanceTo(o);
                 if (d < bestD) { best = o; bestD = d; }
             }
@@ -73,7 +73,7 @@ namespace Convergence.Core.Battle
             if (!RegionActive || u == null || !u.Burrowed) return;
             var at = ctx.EventTiles != null && ctx.EventTiles.Count > 0 ? ctx.EventTiles[0] : u.Pos;
             var victim = S.UnitAt(at);
-            if (victim != null && (victim.Team == u.Team || victim.IsNeutral || victim.IsCorpse || victim.IsRemains || victim.IsEgg)) victim = null;
+            if (victim != null && (victim.Team == u.Team || victim.IsNeutral || victim.IsMarker)) victim = null;
             Surface(u, at, victim, forced: false);
         }
 

@@ -39,7 +39,7 @@ namespace Convergence.Core.Battle
         public static bool Can(BattleState s, Unit caster, Unit foe)
         {
             if (caster == null || foe == null || foe == caster || !caster.Alive || !foe.Alive) return false;
-            if (foe.IsNeutral || foe.Team == caster.Team || foe.IsCorpse || foe.IsRemains || foe.IsEgg) return false;
+            if (foe.IsNeutral || foe.Team == caster.Team || foe.IsMarker) return false;
             return caster.IsAdjacentTo(foe) && Pick(foe) != null;
         }
 

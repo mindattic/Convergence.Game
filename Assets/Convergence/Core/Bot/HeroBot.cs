@@ -874,7 +874,7 @@ namespace Convergence.Core.Bot
                                 // Records showed the bot almost never taunting: value it by the exposed allies it would cover.
                                 int exposed = 0;
                                 foreach (var ally in s.LivingList(Team.Hero))
-                                    if (ally != t) foreach (var e in s.LivingList(Team.Enemy)) if (e.IsAdjacentTo(ally) || e.DistanceTo(ally) <= Math.Max(1, e.Def.AttackRange)) { exposed++; break; }
+                                    if (ally != t) foreach (var e in s.LivingList(Team.Enemy)) if (e.WeaponReaches(ally)) { exposed++; break; }
                                 if (exposed > 0 || s.HeroCastsInFlight > 0) score += 6f + 5f * exposed + 3f * s.HeroCastsInFlight;
                             }
                         }
@@ -1191,7 +1191,7 @@ namespace Convergence.Core.Bot
                 }
                 foreach (var e in foes)
                 {
-                    if (counted.Contains(e.Id) || e.IsMultiTile || e.IsCorpse || e.IsRemains || e.IsEgg) continue;
+                    if (counted.Contains(e.Id) || e.IsMultiTile || e.IsMarker) continue;
                     int toTile = e.Pos.Manhattan(c);
                     if (toTile == 0 || toTile > 4) continue;
                     if (!OnWayToNearestHero(e, c, heroes)) continue;
@@ -1625,7 +1625,7 @@ namespace Convergence.Core.Bot
             int turns = d.Unit == DurationUnit.Turns ? Math.Max(1, d.Duration) : 1;
             if (d.OutgoingDamageMultiplier > 1f) v += (d.OutgoingDamageMultiplier - 1f) * 10f * turns;
             bool exposed = false;
-            foreach (var e in s.LivingList(Team.Enemy)) if (e.IsAdjacentTo(t) || e.DistanceTo(t) <= Math.Max(1, e.Def.AttackRange)) { exposed = true; break; }
+            foreach (var e in s.LivingList(Team.Enemy)) if (e.WeaponReaches(t)) { exposed = true; break; }
             if (d.IncomingDamageMultiplier < 1f) v += (1f - d.IncomingDamageMultiplier) * (exposed ? 15f : 4f);
             if (d.HealPerTick > 0) v += d.HealPerTick * Math.Max(1, d.Duration) * 0.5f * (1f - t.HpFraction);
             if (d.TimelineSpeedMultiplier > 1f) v += (d.TimelineSpeedMultiplier - 1f) * 10f;

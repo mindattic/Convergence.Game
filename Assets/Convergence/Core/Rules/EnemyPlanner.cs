@@ -375,7 +375,7 @@ namespace Convergence.Core.Rules
                     foreach (var al in allies)
                     {
                         if (al == enemy || al.IsRemains || al.Pos.Chebyshev(enemy.Pos) > ability.Radius) continue;
-                        foreach (var h in heroes) if (al.IsAdjacentTo(h) || (al.IsRanged && al.DistanceTo(h) <= al.Def.AttackRange)) rushesAStriker = true;
+                        foreach (var h in heroes) if (al.WeaponReaches(h)) rushesAStriker = true;
                     }
                     if (!rushesAStriker) return null;
                     pick = enemy;
@@ -512,7 +512,7 @@ namespace Convergence.Core.Rules
         /// </summary>
         public static RunePlan PlanRune(BattleState s, Unit enemy)
         {
-            if (enemy?.Def == null || enemy.IsImmobile || enemy.IsRemains || enemy.IsEgg || enemy.IsCorpse || enemy.IsMultiTile) return null;
+            if (enemy?.Def == null || enemy.IsImmobile || enemy.IsMarker || enemy.IsMultiTile) return null;
             var rune = RuneAbility(s.Content, enemy.Def, out var state);
             if (rune == null) return null;
             var heroes = s.LivingList(Team.Hero);
@@ -678,7 +678,7 @@ namespace Convergence.Core.Rules
         public static AbilityDef PlanBurrow(BattleState s, Unit enemy)
         {
             if (enemy?.Def?.Abilities == null || !enemy.Alive || enemy.Burrowed) return null;
-            if (enemy.IsImmobile || enemy.IsRooted || enemy.IsSilenced || enemy.IsRemains || enemy.IsEgg || enemy.IsCorpse || enemy.IsMultiTile || enemy.IsSnakeMember) return null;
+            if (enemy.IsImmobile || enemy.IsRooted || enemy.IsSilenced || enemy.IsMarker || enemy.IsMultiTile || enemy.IsSnakeMember) return null;
             AbilityDef burrow = null;
             foreach (var id in enemy.Def.Abilities)
             {
@@ -691,7 +691,7 @@ namespace Convergence.Core.Rules
             bool anyHero = false;
             foreach (var h in s.Living(Team.Hero))
             {
-                if (h.IsCorpse || h.IsRemains || h.IsEgg) continue;
+                if (h.IsMarker) continue;
                 if (enemy.IsAdjacentTo(h)) return null;
                 anyHero = true;
             }
@@ -745,7 +745,7 @@ namespace Convergence.Core.Rules
         public static SabotagePlan PlanSabotage(BattleState s, Unit enemy)
         {
             if (enemy?.Def == null || !enemy.Alive || !enemy.OnBoard || s.Region.Tiles.Count == 0) return null;
-            if (enemy.IsImmobile || enemy.IsSilenced || enemy.IsRemains || enemy.IsEgg || enemy.IsCorpse || enemy.IsMultiTile || enemy.Burrowed) return null;
+            if (enemy.IsImmobile || enemy.IsSilenced || enemy.IsMarker || enemy.IsMultiTile || enemy.Burrowed) return null;
             var a = SabotageAbility(s.Content, enemy.Def);
             if (a == null) return null;
             if (enemy.Cooldowns.TryGetValue(a.Id, out var cd) && cd > 0) return null;

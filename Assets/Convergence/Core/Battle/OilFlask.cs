@@ -87,7 +87,7 @@ namespace Convergence.Core.Battle
             float gain = 0f, cost = 0f;
             foreach (var e in s.LivingList(Team.Enemy))
             {
-                if (e.IsCorpse || e.IsRemains || e.IsEgg || RegionBoard.Immune(e, k.Value.Becomes.Id)) continue;
+                if (e.IsMarker || RegionBoard.Immune(e, k.Value.Becomes.Id)) continue;
                 foreach (var c in tiles)
                     if (e.Occupies(c) || e.Pos.Manhattan(c) <= 1) { gain += LightValue; break; }
             }

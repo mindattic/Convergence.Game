@@ -56,7 +56,7 @@ namespace Convergence.Core.Battle
         {
             if (u == null || !u.Alive) return "nothing-to-tame";
             if (u.Team != Team.Enemy) return "not-a-foe";
-            if (u.IsRemains || u.IsEgg || u.IsCorpse) return "nothing-to-tame";
+            if (u.IsMarker) return "nothing-to-tame";
             if (u.IsBossLike) return "too-mighty";
             if (u.Def.HasTag("Sentient")) return "too-clever";
             if (u.IsMultiTile || u.IsSnakeMember) return "too-big";

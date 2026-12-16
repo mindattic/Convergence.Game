@@ -47,7 +47,7 @@ namespace Convergence.Core.Battle
         /// <summary>What rooting <paramref name="t"/> is worth to the party now; 0 when it buys nothing.</summary>
         public static float Value(BattleState s, Unit t)
         {
-            if (s == null || t == null || !t.Alive || t.IsHero || t.IsNeutral || t.IsCorpse || t.IsRemains || t.IsEgg) return 0f;
+            if (s == null || t == null || !t.Alive || t.IsHero || t.IsNeutral || t.IsMarker) return 0f;
             if (t.IsRooted || t.IsSnakeMember) return 0f;
             float v = 0f;
             var line = LineCharge(s, t);

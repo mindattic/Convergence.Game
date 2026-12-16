@@ -66,7 +66,7 @@ namespace Convergence.Core.Battle
                 foreach (var v in victims)
                 {
                     if (S.IsOver) return;
-                    if (v.IsCorpse || v.IsRemains || v.IsEgg) { if (v.Alive) Kill(v, null); }
+                    if (v.IsMarker) { if (v.Alive) Kill(v, null); }
                     else CrushUnder(sh, v);
                 }
                 if (S.IsOver) return;

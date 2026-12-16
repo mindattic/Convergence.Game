@@ -30,7 +30,7 @@ namespace Convergence.Core.Battle
             // must not let it counter/push/charge mana from the grave. No TriggerOn fires for its own (dead) owner by design —
             // death hooks are OnKill (the killer) and OnAllyKO (the living allies).
             if (owner == null || !owner.Alive || owner.Def == null || S.IsOver) return;
-            if (owner.IsCorpse || owner.IsRemains || owner.IsEgg) return;
+            if (owner.IsMarker) return;
             foreach (var a in Triggers.Sources(C, owner))
             {
                 var t = a.Trigger;
@@ -163,7 +163,7 @@ namespace Convergence.Core.Battle
                 case TriggerEffectKind.Counterstrike:
                 {
                     var victim = Who(e.Who, owner, ctx, ctx.Attacker ?? ctx.Target);
-                    if (victim == null || !victim.Alive || !owner.Alive || !Triggers.Foes(owner, victim) || !InReach(owner, victim)) return false;
+                    if (victim == null || !victim.Alive || !owner.Alive || !Triggers.Foes(owner, victim) || !owner.WeaponReaches(victim)) return false;
                     Strike(owner, victim, e.Amount, BlowKind.Counter);
                     return true;
                 }
@@ -228,8 +228,5 @@ namespace Convergence.Core.Battle
             }
         }
 
-        /// <summary>A counterstrike needs a weapon that reaches: adjacent, or within a ranged unit's AttackRange.</summary>
-        private static bool InReach(Unit owner, Unit victim) =>
-            owner.IsAdjacentTo(victim) || (owner.IsRanged && owner.DistanceTo(victim) <= owner.Def.AttackRange);
     }
 }

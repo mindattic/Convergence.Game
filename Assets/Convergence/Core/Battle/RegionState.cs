@@ -173,7 +173,7 @@ namespace Convergence.Core.Battle
         public static bool IsPitFor(BattleState s, Coord c, Unit u)
         {
             var m = s.Region.At(c);
-            if (m == null || !m.Blocks || u == null || u.IsMultiTile || u.IsSnakeMember || u.IsRemains || u.IsCorpse || u.IsEgg) return false;
+            if (m == null || !m.Blocks || u == null || u.IsMultiTile || u.IsSnakeMember || u.IsMarker) return false;
             if (u.IsFloating) return false; // GG-T859: it hovers over the hole
             return (s.Content?.TryTileState(m.State)?.Pit ?? false) && !Immune(u, m.Rule, m.State);
         }

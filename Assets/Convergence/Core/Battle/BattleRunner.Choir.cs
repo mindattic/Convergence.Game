@@ -58,7 +58,7 @@ namespace Convergence.Core.Battle
         /// </summary>
         private void RuneCircle(Unit u)
         {
-            if (!RegionActive || u.IsCorpse || u.IsRemains || u.IsEgg || !u.OnBoard) return;
+            if (!RegionActive || u.IsMarker || !u.OnBoard) return;
             var m = S.Region.At(u.Pos);
             if (m == null) return;
             var def = C.TryTileState(m.State);

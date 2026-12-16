@@ -23,7 +23,7 @@ namespace Convergence.Core.Rules
             var threats = new List<(Unit Hero, float Weight)>();
             foreach (var h in s.Units)
             {
-                if (!h.Alive || !h.OnBoard || h.Team != Team.Hero || h.IsProne || h.IsRemains || h.IsEgg || h.IsCorpse) continue;
+                if (!h.Alive || !h.OnBoard || h.Team != Team.Hero || h.IsProne || h.IsMarker) continue;
                 int d = u.DistanceTo(h);
                 float w = d <= 1 ? BattleConfig.WallThreatTouching : BattleConfig.WallThreatNear / (1f + d);
                 if (h == target) w += BattleConfig.WallThreatTarget;

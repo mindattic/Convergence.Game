@@ -181,6 +181,9 @@ namespace Convergence.Core.Battle
         public bool IsEgg => Def != null && Def.HasTag("Egg");
         /// <summary>A body left on the board (§14.7): blocks its tile, never rises, doesn't hold up a wave, rots away.</summary>
         public bool IsCorpse => Def != null && Def.HasTag("Corpse");
+        /// <summary>GG-T3412: a board marker, not a fighter: a corpse, remains or an egg. Rules that mean "a real unit" skip
+        /// these; a rule that treats one of them differently (fire burns remains) spells out its own test.</summary>
+        public bool IsMarker => IsCorpse || IsRemains || IsEgg;
         /// <summary>Class id of the fallen unit a corpse came from (its art, its name).</summary>
         public string CorpseOf;
         /// <summary>Player actions until a corpse rots away.</summary>
@@ -334,6 +337,10 @@ namespace Convergence.Core.Battle
                     if (a.IsCardinalNeighbor(b)) return true;
             return false;
         }
+
+        /// <summary>GG-T3412: does this unit's weapon reach <paramref name="o"/> from where both stand: beside it, or within
+        /// a ranged weapon's AttackRange? Counters, planners and the bot all ask here.</summary>
+        public bool WeaponReaches(Unit o) => IsAdjacentTo(o) || (IsRanged && DistanceTo(o) <= Def.AttackRange);
 
         public int DistanceTo(Unit o)
         {

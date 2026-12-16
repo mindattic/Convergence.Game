@@ -168,7 +168,7 @@ namespace Convergence.Core.Rules
             if (s == null || owner == null) return spots;
             foreach (var ally in s.Units)
             {
-                if (ally == owner || !ally.Alive || !ally.OnBoard || ally.Team != owner.Team || ally.IsCorpse || ally.IsRemains || ally.IsEgg) continue;
+                if (ally == owner || !ally.Alive || !ally.OnBoard || ally.Team != owner.Team || ally.IsMarker) continue;
                 foreach (var t in ally.Tiles())
                     foreach (var d in Coord.Cardinals)
                     {

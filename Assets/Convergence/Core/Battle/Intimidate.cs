@@ -32,7 +32,7 @@ namespace Convergence.Core.Battle
         /// break, boss phases) or a Heavy unit (both "Immune!"), nor a buff-immune, rooted or snake foe.</summary>
         public static bool WouldFlee(Unit u, BuffDef fear)
         {
-            if (u == null || !u.Alive || !u.OnBoard || u.IsCorpse || u.IsEgg || u.IsRemains || u.Team != Team.Enemy) return false;
+            if (u == null || !u.Alive || !u.OnBoard || u.IsMarker || u.Team != Team.Enemy) return false;
             if (u.Def.HasTag("Boss") || u.RuleBreak != RuleBreak.None || (u.Def.BossPhases != null && u.Def.BossPhases.Count > 0)) return false;
             if (u.IsHeavy || u.IsRooted || u.IsSnakeMember) return false;
             if (fear != null && u.Def.ImmuneBuffs != null && u.Def.ImmuneBuffs.Contains(fear.Id)) return false;
@@ -111,7 +111,7 @@ namespace Convergence.Core.Battle
             {
                 foreach (var f in scared)
                 {
-                    if (Threatens(s, f)) v += DeniedBlowValue;
+                    if (StrikesNow(s, f)) v += DeniedBlowValue;
                     var path = FleePath(s, f, caster);
                     if (path.Count == 0) continue;
                     foreach (var c in path)
@@ -136,10 +136,10 @@ namespace Convergence.Core.Battle
         }
 
         /// <summary>Could <paramref name="f"/> hit a hero from where it stands on its next turn (one in reach now)?</summary>
-        private static bool Threatens(BattleState s, Unit f)
+        private static bool StrikesNow(BattleState s, Unit f)
         {
             foreach (var h in s.LivingList(Team.Hero))
-                if (f.IsAdjacentTo(h) || f.DistanceTo(h) <= Math.Max(1, f.Def.AttackRange)) return true;
+                if (f.WeaponReaches(h)) return true;
             return false;
         }
     }

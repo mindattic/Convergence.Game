@@ -218,7 +218,7 @@ namespace Convergence.Core.Battle
         {
             foreach (var o in s.Units)
             {
-                if (o == except || !(o.Alive || o.IsCorpse || o.IsRemains || o.IsEgg || o.Burrowed)) continue;
+                if (o == except || !(o.Alive || o.IsMarker || o.Burrowed)) continue;
                 var at = positions != null && positions.TryGetValue(o.Id, out var p) ? p : o.Pos;
                 if (Covers(o, at, c)) return true;
             }

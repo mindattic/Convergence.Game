@@ -28,7 +28,7 @@ namespace Convergence.Core.Battle
             Unit best = null;
             foreach (var o in s.Units)
             {
-                if (!o.Alive || o.IsNeutral || o.Team == caster.Team || o.IsCorpse || o.IsRemains || o.IsEgg) continue;
+                if (!o.Alive || o.IsNeutral || o.Team == caster.Team || o.IsMarker) continue;
                 if (!caster.IsAdjacentTo(o)) continue;
                 if (best == null || o.Hp > best.Hp || (o.Hp == best.Hp && o.Id < best.Id)) best = o;
             }

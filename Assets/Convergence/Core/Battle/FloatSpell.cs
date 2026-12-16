@@ -96,7 +96,7 @@ namespace Convergence.Core.Battle
             int dist = int.MaxValue;
             foreach (var e in s.LivingList(Team.Enemy))
             {
-                if (e.IsCorpse || e.IsRemains || e.IsEgg) continue;
+                if (e.IsMarker) continue;
                 int d = hero.Pos.Manhattan(e.Pos);
                 if (d < dist) { dist = d; goal = e; }
             }
