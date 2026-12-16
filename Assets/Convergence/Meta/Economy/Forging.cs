@@ -53,16 +53,42 @@ namespace Convergence.Meta
 
         /// <summary>The party hero a weapon suits: one who can wield it and would be better off with it than with what
         /// they hold now, the best stat match first (then the bigger gain, then party order); null when nobody gains.</summary>
-        public static HeroSave SuitedHero(ContentDb c, SaveData s, ItemDef item)
-        {
-            if (c == null || s == null || item == null || item.Slot != EquipmentSlot.Weapon) return null;
-            float score = Convergence.Core.Bot.MetaHeuristics.Score(item);
-            return s.Party.Select(s.Hero)
-                .Where(h => h != null && Equipment.Fits(c, h, item, EquipmentSlot.Weapon))
-                .Select(h => (h, gain: score - Convergence.Core.Bot.MetaHeuristics.Score(c.TryItem(h.WeaponId))))
+        public static HeroSave SuitedHero(ContentDb c, SaveData s, ItemDef item) =>
+            c == null || s == null || item == null || item.Slot != EquipmentSlot.Weapon ? null : Suited(c, s, item);
+
+        /// <summary>The party hero who gains most from <paramref name="item"/> in its own slot (<see cref="Equipment.UpgradeFor"/>):
+        /// the best stat match first, then the bigger gain, then party order; null when nobody gains.</summary>
+        private static HeroSave Suited(ContentDb c, SaveData s, ItemDef item) =>
+            s.Party.Select(s.Hero)
+                .Where(h => h != null)
+                .Select(h => (h, gain: Equipment.UpgradeFor(c, h, item, item.Slot)))
                 .Where(x => x.gain > 0f)
                 .OrderByDescending(x => Affinity(c, x.h, item)).ThenByDescending(x => x.gain)
                 .Select(x => x.h).FirstOrDefault();
+
+        /// <summary>The guided forge's candidates: open, carriable <paramref name="recipes"/> whose result suits a party hero,
+        /// ready-to-forge ones first, then the best stat match, then the fewest materials still to find.</summary>
+        private static IOrderedEnumerable<Plan> Plans(ContentDb c, SaveData s, IEnumerable<RecipeDef> recipes, Func<ContentDb, SaveData, ItemDef, HeroSave> suited) =>
+            recipes
+                .Where(r => Crafting.CanMake(c, s, r) && VendorTiers.RecipeOpen(c, s, r) && c.TryItem(r.Result) is ItemDef i && s.Count(i.Id) + r.ResultCount <= i.MaxStack)
+                .Select(r => { var i = c.Item(r.Result); return new Plan { Recipe = r, Weapon = i, Hero = suited(c, s, i), Ready = Crafting.CanAffordNow(s, r) }; })
+                .Where(p => p.Hero != null)
+                .OrderByDescending(p => p.Ready).ThenByDescending(p => Affinity(c, p.Hero, p.Weapon))
+                .ThenBy(p => p.Recipe.Inputs.Sum(i => Math.Max(0, i.Count - s.Count(i.Item))));
+
+        /// <summary>Makes a guided first piece, sets <paramref name="flag"/>, and equips the piece on the hero
+        /// <paramref name="suited"/> picked before the craft (when one gains from it), saying so with <paramref name="equipsKey"/>.</summary>
+        private static Result ForgeGuided(ContentDb c, SaveData s, RecipeDef r, bool lucky, Func<ContentDb, SaveData, ItemDef, HeroSave> suited, string flag, string equipsKey)
+        {
+            var item = c.TryItem(r.Result);
+            var hero = suited(c, s, item);
+            var made = Crafting.Craft(c, s, r, lucky: lucky);
+            if (!made.Ok) return made;
+            s.Flags.Add(flag);
+            if (hero == null) return made;
+            var equipped = Equipment.Equip(c, s, hero, item.Slot, item.Id);
+            string name = c.TryClass(hero.ClassId)?.Name ?? hero.ClassId;
+            return equipped.Ok ? Result.Success(c.Ui(equipsKey, ("made", made.Message), ("name", name))) : made;
         }
 
         /// <summary>The starter recipe the Forge's camp tip walks and the Forge preselects, or null once the first forge
@@ -71,13 +97,7 @@ namespace Convergence.Meta
         public static Plan First(ContentDb c, SaveData s)
         {
             if (c == null || Done(s)) return null;
-            return StarterRecipes(c)
-                .Where(r => Crafting.CanMake(c, s, r) && VendorTiers.RecipeOpen(c, s, r) && c.TryItem(r.Result) is ItemDef w && s.Count(w.Id) + r.ResultCount <= w.MaxStack)
-                .Select(r => { var w = c.Item(r.Result); return new Plan { Recipe = r, Weapon = w, Hero = SuitedHero(c, s, w), Ready = Crafting.CanAffordNow(s, r) }; })
-                .Where(p => p.Hero != null)
-                .OrderByDescending(p => p.Ready).ThenByDescending(p => Affinity(c, p.Hero, p.Weapon))
-                .ThenBy(p => p.Recipe.Inputs.Sum(i => Math.Max(0, i.Count - s.Count(i.Item))))
-                .FirstOrDefault();
+            return Plans(c, s, StarterRecipes(c), SuitedHero).FirstOrDefault();
         }
 
         /// <summary>Forging <paramref name="r"/> is the guided first forge: it is a starter recipe and the first forge is still ahead.</summary>
@@ -89,15 +109,7 @@ namespace Convergence.Meta
         {
             if (IsGuidedArmor(c, s, r)) return ForgeFirstArmor(c, s, r, lucky);
             if (!IsGuided(s, r)) return Crafting.Craft(c, s, r, lucky: lucky);
-            var weapon = c.TryItem(r.Result);
-            var hero = SuitedHero(c, s, weapon);
-            var made = Crafting.Craft(c, s, r, lucky: lucky);
-            if (!made.Ok) return made;
-            s.Flags.Add(FirstForgeFlag);
-            if (hero == null) return made;
-            var equipped = Equipment.Equip(c, s, hero, EquipmentSlot.Weapon, weapon.Id);
-            string name = c.TryClass(hero.ClassId)?.Name ?? hero.ClassId;
-            return equipped.Ok ? Result.Success(c.Ui("result/made-equips", ("made", made.Message), ("name", name))) : made;
+            return ForgeGuided(c, s, r, lucky, SuitedHero, FirstForgeFlag, "result/made-equips");
         }
 
         // ── Onboarding step 5: forge armor (GG-T178, §25.0.7) ─────────────────────────────────────────────
@@ -126,17 +138,8 @@ namespace Convergence.Meta
 
         /// <summary>The party hero an armor piece suits: one who is proficient in its weight and better off with it than
         /// with what they wear in that slot, the best stat match first (then the bigger gain, then party order).</summary>
-        public static HeroSave SuitedWearer(ContentDb c, SaveData s, ItemDef item)
-        {
-            if (c == null || s == null || item == null || Array.IndexOf(BattleEngine.ArmorSlots, item.Slot) < 0) return null;
-            float score = Convergence.Core.Bot.MetaHeuristics.Score(item);
-            return s.Party.Select(s.Hero)
-                .Where(h => h != null && Equipment.Fits(c, h, item, item.Slot))
-                .Select(h => (h, gain: score - Convergence.Core.Bot.MetaHeuristics.Score(c.TryItem(Equipment.Equipped(h, item.Slot)))))
-                .Where(x => x.gain > 0f)
-                .OrderByDescending(x => Affinity(c, x.h, item)).ThenByDescending(x => x.gain)
-                .Select(x => x.h).FirstOrDefault();
-        }
+        public static HeroSave SuitedWearer(ContentDb c, SaveData s, ItemDef item) =>
+            c == null || s == null || item == null || Array.IndexOf(BattleEngine.ArmorSlots, item.Slot) < 0 ? null : Suited(c, s, item);
 
         /// <summary>The set piece the Forge's armor tip walks and the Forge preselects, or null outside the armor step:
         /// an open Apprentice set recipe that suits a party hero and can be carried, ready-to-forge ones first, then the
@@ -144,13 +147,7 @@ namespace Convergence.Meta
         public static Plan FirstArmor(ContentDb c, SaveData s)
         {
             if (c == null || !ArmorStep(s)) return null;
-            return SetArmorRecipes(c)
-                .Where(r => r.Tier <= 1 && Crafting.CanMake(c, s, r) && VendorTiers.RecipeOpen(c, s, r) && c.TryItem(r.Result) is ItemDef a && s.Count(a.Id) + r.ResultCount <= a.MaxStack)
-                .Select(r => { var a = c.Item(r.Result); return new Plan { Recipe = r, Weapon = a, Hero = SuitedWearer(c, s, a), Ready = Crafting.CanAffordNow(s, r) }; })
-                .Where(p => p.Hero != null)
-                .OrderByDescending(p => p.Ready).ThenByDescending(p => Affinity(c, p.Hero, p.Weapon))
-                .ThenBy(p => p.Recipe.Inputs.Sum(i => Math.Max(0, i.Count - s.Count(i.Item)))).ThenBy(p => p.Recipe.Gold)
-                .FirstOrDefault();
+            return Plans(c, s, SetArmorRecipes(c).Where(r => r.Tier <= 1), SuitedWearer).ThenBy(p => p.Recipe.Gold).FirstOrDefault();
         }
 
         /// <summary>Forging <paramref name="r"/> is the guided first armor: a set piece, during the armor step.</summary>
@@ -158,17 +155,7 @@ namespace Convergence.Meta
 
         /// <summary>The guided first armor: makes the set piece and equips it on the hero it suits (when one gains from
         /// it), then marks the first armor done.</summary>
-        private static Result ForgeFirstArmor(ContentDb c, SaveData s, RecipeDef r, bool lucky)
-        {
-            var piece = c.TryItem(r.Result);
-            var hero = SuitedWearer(c, s, piece);
-            var made = Crafting.Craft(c, s, r, lucky: lucky);
-            if (!made.Ok) return made;
-            s.Flags.Add(FirstArmorFlag);
-            if (hero == null) return made;
-            var equipped = Equipment.Equip(c, s, hero, piece.Slot, piece.Id);
-            string name = c.TryClass(hero.ClassId)?.Name ?? hero.ClassId;
-            return equipped.Ok ? Result.Success(c.Ui("result/made-wears", ("made", made.Message), ("name", name))) : made;
-        }
+        private static Result ForgeFirstArmor(ContentDb c, SaveData s, RecipeDef r, bool lucky) =>
+            ForgeGuided(c, s, r, lucky, SuitedWearer, FirstArmorFlag, "result/made-wears");
     }
 }

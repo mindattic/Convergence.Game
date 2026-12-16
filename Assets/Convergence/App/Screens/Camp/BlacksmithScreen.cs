@@ -437,7 +437,7 @@ namespace Convergence.App
                 worn++;
                 bool bad = cost > 0 && Repair.IsUneconomical(p.Item, p.Durability, p.Repairs, p.Mastery);
                 var row = Ui.MenuRow($"{C.Class(p.Hero.ClassId).Name} — {p.Item.Name}  {p.Durability}/{p.Max}", cost > 0 ? Ui.Gold(cost) : "OK",
-                    () => Done(piece.Slot == EquipmentSlot.Weapon ? Repair.RepairWeapon(C, S, piece.Hero) : Repair.RepairArmor(C, S, piece.Hero, piece.Slot), cue: "camp.repair"),
+                    () => Done(Repair.Mend(C, S, piece.Hero, piece.Slot), cue: "camp.repair"),
                     list, null, cost > 0);
                 row.name = p.RowName;
                 row.KindIcon(RowKind.Item, Art.ItemIcon(p.Item.Id)); // GG-T746 (§26.7): the worn piece's icon, else the Item emblem

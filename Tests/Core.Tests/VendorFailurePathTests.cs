@@ -322,7 +322,7 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void RepairWeapon_fails_without_gold_and_succeeds_restoring_durability()
+        public void Mend_weapon_fails_without_gold_and_succeeds_restoring_durability()
         {
             var c = BuildContent();
             var hero = Progression.NewHero(c, "knight");
@@ -330,11 +330,11 @@ namespace Convergence.Tests
             hero.WeaponDurability = 1;
             hero.WeaponRepairs = 0;
             var s = NewSave(0);
-            Assert.That(Repair.RepairWeapon(c, s, hero).Ok, Is.False);
+            Assert.That(Repair.Mend(c, s, hero, EquipmentSlot.Weapon).Ok, Is.False);
             Assert.That(hero.WeaponDurability, Is.EqualTo(1));
 
             s.Gold = 10000;
-            Assert.That(Repair.RepairWeapon(c, s, hero).Ok, Is.True);
+            Assert.That(Repair.Mend(c, s, hero, EquipmentSlot.Weapon).Ok, Is.True);
             // Restored to the new effective max (after this repair's cap drop), so the row never reads
             // above its max (GG-T196) — not the pre-repair max at EffectiveMax(item, 0).
             Assert.That(hero.WeaponRepairs, Is.EqualTo(1));
@@ -342,17 +342,17 @@ namespace Convergence.Tests
         }
 
         [Test]
-        public void RepairArmor_fails_without_gold_and_succeeds_restoring_durability()
+        public void Mend_armor_fails_without_gold_and_succeeds_restoring_durability()
         {
             var c = BuildContent();
             var hero = Progression.NewHero(c, "knight");
             hero.Armor[EquipmentSlot.Torso] = new EquippedArmor { ItemId = "plate", Durability = 1, Repairs = 0 };
             var s = NewSave(0);
-            Assert.That(Repair.RepairArmor(c, s, hero, EquipmentSlot.Torso).Ok, Is.False);
+            Assert.That(Repair.Mend(c, s, hero, EquipmentSlot.Torso).Ok, Is.False);
             Assert.That(hero.Armor[EquipmentSlot.Torso].Durability, Is.EqualTo(1));
 
             s.Gold = 10000;
-            Assert.That(Repair.RepairArmor(c, s, hero, EquipmentSlot.Torso).Ok, Is.True);
+            Assert.That(Repair.Mend(c, s, hero, EquipmentSlot.Torso).Ok, Is.True);
             // Restored to the new effective max (after this repair's cap drop), so the row never reads
             // above its max (GG-T196) — not the pre-repair max at EffectiveMax(item, 0).
             Assert.That(hero.Armor[EquipmentSlot.Torso].Repairs, Is.EqualTo(1));
@@ -380,8 +380,8 @@ namespace Convergence.Tests
                 // actually reaches the "repaired but reads over max" state.
                 hero.WeaponDurability--;
                 hero.Armor[EquipmentSlot.Torso].Durability--;
-                Assert.That(Repair.RepairWeapon(c, s, hero).Ok, Is.True);
-                Assert.That(Repair.RepairArmor(c, s, hero, EquipmentSlot.Torso).Ok, Is.True);
+                Assert.That(Repair.Mend(c, s, hero, EquipmentSlot.Weapon).Ok, Is.True);
+                Assert.That(Repair.Mend(c, s, hero, EquipmentSlot.Torso).Ok, Is.True);
                 foreach (var piece in Repair.Pieces(c, s))
                     Assert.That(piece.Durability, Is.LessThanOrEqualTo(piece.Max), $"{piece.RowName} read {piece.Durability}/{piece.Max}");
             }

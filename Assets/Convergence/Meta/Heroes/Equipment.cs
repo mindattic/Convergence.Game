@@ -31,6 +31,16 @@ namespace Convergence.Meta
             return null;
         }
 
+        /// <summary>The gear score (<c>MetaHeuristics.Score</c>) of what <paramref name="h"/> has in <paramref name="slot"/>, an
+        /// empty slot scoring 0: the bar an upgrade there must beat.</summary>
+        public static float WornScore(ContentDb c, HeroSave h, EquipmentSlot slot) =>
+            Convergence.Core.Bot.MetaHeuristics.Score(c.TryItem(Equipped(h, slot)));
+
+        /// <summary>How far <paramref name="item"/>'s gear score beats what <paramref name="h"/> has in <paramref name="slot"/> when
+        /// they can wear it there (<see cref="Fits(ContentDb, HeroSave, ItemDef, EquipmentSlot)"/>); 0 or less is no upgrade.</summary>
+        public static float UpgradeFor(ContentDb c, HeroSave h, ItemDef item, EquipmentSlot slot) =>
+            Fits(c, h, item, slot) ? Convergence.Core.Bot.MetaHeuristics.Score(item) - WornScore(c, h, slot) : 0f;
+
         /// <summary>The pieces this hero carries into battle (GG-T3228): the weapon in hand, then worn armor and jewelry, in
         /// <see cref="EquipmentSlot"/> order, the order <see cref="AbilitySources.GrantedBy"/> credits a grant.</summary>
         public static List<ItemDef> Held(ContentDb c, HeroSave h)

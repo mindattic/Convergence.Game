@@ -103,14 +103,14 @@ namespace Convergence.Meta
                 {
                     var w = c.TryItem(h.WeaponId);
                     if (workshop && w != null && Repair.IsUneconomical(w, h.WeaponDurability, h.WeaponRepairs, h.WeaponMastery)) Note(Crafting.SalvageEquipped(c, s, h, EquipmentSlot.Weapon));
-                    else if (NeedsRepair(w, h.WeaponDurability, h.WeaponRepairs, h.WeaponMastery)) Note(Repair.RepairWeapon(c, s, h));
+                    else if (NeedsRepair(w, h.WeaponDurability, h.WeaponRepairs, h.WeaponMastery)) Note(Repair.Mend(c, s, h, EquipmentSlot.Weapon));
                 }
                 foreach (var slot in BattleEngine.ArmorSlots)
                 {
                     if (!h.Armor.TryGetValue(slot, out var piece)) continue;
                     var a = c.TryItem(piece.ItemId);
                     if (workshop && a != null && Repair.IsUneconomical(a, piece.Durability, piece.Repairs, piece.Mastery)) Note(Crafting.SalvageEquipped(c, s, h, slot));
-                    else if (NeedsRepair(a, piece.Durability, piece.Repairs, piece.Mastery)) Note(Repair.RepairArmor(c, s, h, slot));
+                    else if (NeedsRepair(a, piece.Durability, piece.Repairs, piece.Mastery)) Note(Repair.Mend(c, s, h, slot));
                 }
             }
             Phase("repair");
@@ -146,7 +146,7 @@ namespace Convergence.Meta
                 var h = s.Hero(id);
                 foreach (var slot in new[] { EquipmentSlot.Weapon }.Concat(BattleEngine.ArmorSlots))
                 {
-                    float current = MetaHeuristics.Score(c.TryItem(Equipment.Equipped(h, slot)));
+                    float current = Equipment.WornScore(c, h, slot);
                     var owned = MetaHeuristics.BestFirst(Equipment.Candidates(c, s, slot, h)).FirstOrDefault();
                     if (workshop && (owned == null || MetaHeuristics.Score(owned) <= current))
                     {

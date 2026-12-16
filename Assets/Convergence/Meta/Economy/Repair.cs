@@ -83,7 +83,7 @@ namespace Convergence.Meta
             {
                 int cost = Cost(c, s, p);
                 if (cost <= 0 || cost > s.Gold) continue;
-                var r = p.Slot == EquipmentSlot.Weapon ? RepairWeapon(c, s, p.Hero) : RepairArmor(c, s, p.Hero, p.Slot);
+                var r = Mend(c, s, p.Hero, p.Slot);
                 if (r.Ok) { done++; spent += cost; }
             }
             if (done == 0) return Result.Fail(c.Ui("result/not-enough-gold"));
@@ -110,18 +110,25 @@ namespace Convergence.Meta
         {
             if (s == null) yield break;
             foreach (var h in s.Roster)
+                foreach (var slot in new[] { EquipmentSlot.Weapon }.Concat(BattleEngine.ArmorSlots))
+                    if (Worn(c, h, slot) is WornPiece p) yield return p;
+        }
+
+        /// <summary>The piece <paramref name="h"/> wears in <paramref name="slot"/> (weapon or armor) when it has durability, else null.</summary>
+        public static WornPiece Worn(ContentDb c, HeroSave h, EquipmentSlot slot)
+        {
+            if (slot == EquipmentSlot.Weapon)
             {
                 var w = c.TryItem(h.WeaponId);
-                if (w != null && w.Durability > 0)
-                    yield return new WornPiece { Hero = h, Slot = EquipmentSlot.Weapon, Item = w, Durability = h.WeaponDurability, Max = EffectiveMax(w, h.WeaponRepairs, h.WeaponMastery), Repairs = h.WeaponRepairs, Mastery = h.WeaponMastery };
-                foreach (var slot in BattleEngine.ArmorSlots)
-                {
-                    if (!h.Armor.TryGetValue(slot, out var piece)) continue;
-                    var a = c.TryItem(piece.ItemId);
-                    if (a != null && a.Durability > 0)
-                        yield return new WornPiece { Hero = h, Slot = slot, Item = a, Durability = piece.Durability, Max = EffectiveMax(a, piece.Repairs, piece.Mastery), Repairs = piece.Repairs, Mastery = piece.Mastery };
-                }
+                return w != null && w.Durability > 0
+                    ? new WornPiece { Hero = h, Slot = slot, Item = w, Durability = h.WeaponDurability, Max = EffectiveMax(w, h.WeaponRepairs, h.WeaponMastery), Repairs = h.WeaponRepairs, Mastery = h.WeaponMastery }
+                    : null;
             }
+            if (!h.Armor.TryGetValue(slot, out var piece)) return null;
+            var a = c.TryItem(piece.ItemId);
+            return a != null && a.Durability > 0
+                ? new WornPiece { Hero = h, Slot = slot, Item = a, Durability = piece.Durability, Max = EffectiveMax(a, piece.Repairs, piece.Mastery), Repairs = piece.Repairs, Mastery = piece.Mastery }
+                : null;
         }
 
         /// <summary>The most worn equipped piece (lowest durability fraction), or null when nobody wears gear that wears.</summary>
@@ -132,35 +139,22 @@ namespace Convergence.Meta
         /// counts as camped.</summary>
         public static bool CanRepairHere(ContentDb c, SaveData s) => s == null || s.Camped;
 
-        public static Result RepairWeapon(ContentDb c, SaveData s, HeroSave h)
+        /// <summary>Mends the piece <paramref name="h"/> wears in <paramref name="slot"/>, the weapon or an armor piece (each armor
+        /// slot has its own durability and repair count, GG-T89), back to its full durability for one more repair.</summary>
+        public static Result Mend(ContentDb c, SaveData s, HeroSave h, EquipmentSlot slot)
         {
-            var item = c.TryItem(h.WeaponId);
-            if (item == null || item.Durability <= 0) return Result.Fail(c.Ui("result/nothing-to-repair"));
-            int cost = Cost(c, s, item, h.WeaponDurability, h.WeaponRepairs, h.WeaponMastery);
+            if (slot != EquipmentSlot.Weapon && !h.Armor.ContainsKey(slot)) return Result.Fail(c.Ui("result/nothing-equipped"));
+            var p = Worn(c, h, slot);
+            if (p == null) return Result.Fail(c.Ui("result/nothing-to-repair"));
+            int cost = Cost(c, s, p);
             if (cost == 0) return Result.Fail(c.Ui("result/already-in-top-shape"));
             if (!CanRepairHere(c, s)) return Result.Fail(c.Ui("repair/not-here"));
             if (Purse.Pay(c, s, cost) is var paid && !paid.Ok) return paid;
-            h.WeaponRepairs++;
-            h.WeaponDurability = EffectiveMax(item, h.WeaponRepairs, h.WeaponMastery);
+            int full = EffectiveMax(p.Item, p.Repairs + 1, p.Mastery);
+            if (slot == EquipmentSlot.Weapon) { h.WeaponRepairs++; h.WeaponDurability = full; }
+            else { var piece = h.Armor[slot]; piece.Repairs++; piece.Durability = full; }
             StationProgress.Gain(s, StationKind.Blacksmith, RepairXp);
-            return Result.Success(c.Ui("result/repaired", ("name", item.Name)));
-        }
-
-        /// <summary>Repairs one equipped armor piece (Head/Torso/Legs/Gloves/Boots) — each slot has its own
-        /// durability/repair count, so this takes which slot instead of assuming the single old Armor slot (GG-T89).</summary>
-        public static Result RepairArmor(ContentDb c, SaveData s, HeroSave h, EquipmentSlot slot)
-        {
-            if (!h.Armor.TryGetValue(slot, out var piece)) return Result.Fail(c.Ui("result/nothing-equipped"));
-            var item = c.TryItem(piece.ItemId);
-            if (item == null || item.Durability <= 0) return Result.Fail(c.Ui("result/nothing-to-repair"));
-            int cost = Cost(c, s, item, piece.Durability, piece.Repairs, piece.Mastery);
-            if (cost == 0) return Result.Fail(c.Ui("result/already-in-top-shape"));
-            if (!CanRepairHere(c, s)) return Result.Fail(c.Ui("repair/not-here"));
-            if (Purse.Pay(c, s, cost) is var paid && !paid.Ok) return paid;
-            piece.Repairs++;
-            piece.Durability = EffectiveMax(item, piece.Repairs, piece.Mastery);
-            StationProgress.Gain(s, StationKind.Blacksmith, RepairXp);
-            return Result.Success(c.Ui("result/repaired", ("name", item.Name)));
+            return Result.Success(c.Ui("result/repaired", ("name", p.Item.Name)));
         }
     }
 }

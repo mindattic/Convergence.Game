@@ -34,7 +34,7 @@ namespace Convergence.Meta
             var taken = new Dictionary<string, int>();
             foreach (var slot in Slots)
             {
-                float current = MetaHeuristics.Score(c.TryItem(Equipment.Equipped(h, slot)));
+                float current = Equipment.WornScore(c, h, slot);
                 var best = MetaHeuristics.BestFirst(s.Inventory.Where(kv => kv.Value > 0).Select(kv => c.TryItem(kv.Key))
                         .Where(i => Equipment.Fits(c, h, i, slot) && s.Count(i.Id) > (taken.TryGetValue(i.Id, out var n) ? n : 0)))
                     .FirstOrDefault();

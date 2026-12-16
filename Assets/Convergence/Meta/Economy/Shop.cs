@@ -169,7 +169,7 @@ namespace Convergence.Meta
             foreach (var h in s.Party.Select(s.Hero))
             {
                 if (h == null || !Equipment.Fits(c, h, i, slots[0])) continue;
-                float worst = slots.Min(slot => Convergence.Core.Bot.MetaHeuristics.Score(c.TryItem(Equipment.Equipped(h, slot))));
+                float worst = slots.Min(slot => Equipment.WornScore(c, h, slot));
                 fits.Add((h, score > worst));
             }
             return fits;

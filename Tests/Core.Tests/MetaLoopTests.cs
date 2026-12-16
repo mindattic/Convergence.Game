@@ -96,7 +96,7 @@ namespace Convergence.Tests
                 {
                     hero.WeaponDurability = 1;
                     Assert.That(Repair.Cost(forged, hero.WeaponDurability, hero.WeaponRepairs) > 0, Is.True);
-                    Assert.That(Repair.RepairWeapon(c, s, hero).Ok, Is.True);
+                    Assert.That(Repair.Mend(c, s, hero, EquipmentSlot.Weapon).Ok, Is.True);
                     // Restored to the *new* effective max (after this repair's cap drop), not the old one (GG-T196).
                     Assert.That(hero.WeaponDurability, Is.EqualTo(Repair.EffectiveMax(forged, hero.WeaponRepairs, hero.WeaponMastery)));
                 }
@@ -564,8 +564,8 @@ namespace Convergence.Tests
             Assert.That(Equipment.Equip(c, s, hero, item.Slot, item.Id).Ok, Is.True);
             s.Gold += 1000;
             Result repaired;
-            if (item.Slot == EquipmentSlot.Weapon) { hero.WeaponDurability = 1; repaired = Repair.RepairWeapon(c, s, hero); }
-            else { hero.Armor[item.Slot].Durability = 1; repaired = Repair.RepairArmor(c, s, hero, item.Slot); }
+            if (item.Slot == EquipmentSlot.Weapon) { hero.WeaponDurability = 1; repaired = Repair.Mend(c, s, hero, EquipmentSlot.Weapon); }
+            else { hero.Armor[item.Slot].Durability = 1; repaired = Repair.Mend(c, s, hero, item.Slot); }
             Assert.That(repaired.Ok, Is.True, repaired.Message);
             Assert.That(StationProgress.Xp(s, StationKind.Blacksmith), Is.EqualTo(Crafting.CraftXp + Repair.RepairXp));
 
