@@ -64,8 +64,8 @@ namespace Convergence.App
             if (report.Victory)
             {
                 var mats = RoadBattles.Won(c, s, b, report.Meat);
-                if (mats.Count > 0) lines.Add("Spoils: " + Items(c, mats));
-                if (b.MeatCarried > 0) lines.Add($"+{b.MeatCarried} Food from the game");
+                if (mats.Count > 0) lines.Add(UiText.Get("travel/spoils", ("items", Items(c, mats))));
+                if (b.MeatCarried > 0) lines.Add(UiText.Get("travel/food-carried", ("n", b.MeatCarried)));
                 lastWon = b;
             }
             else if (report.Retreated || report.Escaped || report.Withdrawn) RoadBattles.Retreat(c, s, b);
@@ -103,7 +103,7 @@ namespace Convergence.App
 
         /// <summary>GG-T2981: after a wipe, where the party stands: back where it was before the fight, nothing else lost.</summary>
         private static string WokeLine(ContentDb c, SaveData s, string regionId) =>
-            "The party fell back to where it stood before the fight. Only that fight is lost: everything before it is kept.";
+            UiText.Get("travel/woke");
 
         private static string Items(ContentDb c, IEnumerable<ItemCount> items) =>
             string.Join(", ", items.Where(i => i?.Item != null).Select(i => $"{i.Count} {c.TryItem(i.Item)?.Name ?? i.Item}"));
@@ -162,7 +162,7 @@ namespace Convergence.App
         private string SpacesAway(RegionRoad road, ThemeDef region, string to)
         {
             int n = WalkPath(road, region, to)?.Count ?? 0;
-            return n > 1 ? $"{n} spaces away: walk on one space at a time to reach it." : null;
+            return n > 1 ? UiText.Get("travel/spaces-away", ("n", n)) : null;
         }
 
         /// <summary>GG-T2972: the step controls under the road: Back a space on the left, Walk on (the primary) on the right.
@@ -176,17 +176,15 @@ namespace Convergence.App
             bar.style.paddingLeft = bar.style.paddingRight = Space.S16;
             bar.style.paddingBottom = Space.S8;
             string back = NextStep(road, region, -1), on = NextStep(road, region, +1);
-            var prev = RowIcon.IconButton("Back a space", RowKind.Back, () => { if (back != null) Walk(back); }, null, bar);
+            var prev = RowIcon.IconButton(UiText.Get("road/back-a-space"), RowKind.Back, () => { if (back != null) Walk(back); }, null, bar);
             prev.name = "travel-step-back";
             Ui.SetEnabled(prev, back != null);
-            Ui.TapTip(prev, Term("Back a space", "Step the party one space back along the road. A space can still spring a fight."), true);
+            Ui.TapTip(prev, Road("back-a-space"), true);
             Ui.El("grow", bar);
-            var next = RowIcon.IconButton("Walk on", RowKind.Enter, () => { if (on != null) Walk(on); }, "btn--primary", bar);
+            var next = RowIcon.IconButton(UiText.Get("road/walk-on"), RowKind.Enter, () => { if (on != null) Walk(on); }, "btn--primary", bar);
             next.name = "travel-step-on";
             Ui.SetEnabled(next, on != null);
-            Ui.TapTip(next, Term("Walk on", on != null
-                ? "Step the party one space on along the road. Each space may hide a fight, a find or someone on the road."
-                : "The way on is shut for now: win the battle or set piece ahead, or this is the road's end."), true);
+            Ui.TapTip(next, Road("walk-on", on != null ? "text" : "shut"), true);
         }
 
         private void CloseDotSheet()
@@ -212,29 +210,29 @@ namespace Convergence.App
 
             var head = Ui.El("row", sh);
             head.style.alignItems = Align.Center;
-            var title = new MarqueeLabel(revealed ? SpaceName(d) : "Unexplored") { name = "travel-dot-sheet-title" };
+            var title = new MarqueeLabel(revealed ? SpaceName(d) : UiText.Get("road/unexplored")) { name = "travel-dot-sheet-title" };
             title.AddToClassList("grow");
             head.Add(title);
-            Ui.TapTip(title, revealed ? KindTerm(d.Kind) : Term("Unexplored", "A spot on the road you haven't seen yet. Walk closer to make it out."));
+            Ui.TapTip(title, revealed ? KindTerm(d.Kind) : Road("unexplored", "spot"));
             var close = Ui.IconButton(RowKind.Close, CloseDotSheet, head);
             close.name = "travel-dot-sheet-close";
             Ui.NoTip(close, "closes the sheet");
 
-            var about = Ui.Para(revealed ? KindTerm(d.Kind).Text : "You can't make it out from here.", sh, "dim");
+            var about = Ui.Para(revealed ? KindTerm(d.Kind).Text : UiText.Get("travel/cant-make-out"), sh, "dim");
             about.style.whiteSpace = WhiteSpace.Normal;
             if (revealed && !string.IsNullOrEmpty(d.Terrain)) Ui.Caption(Pretty(d.Terrain), sh);
-            if (revealed && d.Mystery && !visited) Ui.Caption("Something unusual is here.", sh, "gold");
-            if (here) Ui.Caption("Your party stands here.", sh, "gold");
-            else if (revealed && d.Kind == RoadDotKind.SetPiece && st.Won.Contains(d.Id)) Ui.Caption("Won: the way is open.", sh);
+            if (revealed && d.Mystery && !visited) Ui.Caption(UiText.Get("travel/unusual"), sh, "gold");
+            if (here) Ui.Caption(UiText.Get("travel/party-here"), sh, "gold");
+            else if (revealed && d.Kind == RoadDotKind.SetPiece && st.Won.Contains(d.Id)) Ui.Caption(UiText.Get("travel/won-open"), sh);
             else if (revealed && (d.Kind == RoadDotKind.Treasure || d.Kind == RoadDotKind.SideQuest) && st.Paid != null && st.Paid.Contains(d.Id))
-                Ui.Caption("Already taken.", sh, "dim");
+                Ui.Caption(UiText.Get("travel/taken"), sh, "dim");
 
             var foot = Ui.El("kit-footer", sh);
             if (!here && OneStep(road, region, d.Id)) // GG-T2972: one space at a time
             {
-                var go = RowIcon.IconButton("Step here", RowKind.Enter, () => { CloseDotSheet(); Walk(d.Id); }, "btn--primary", foot);
+                var go = RowIcon.IconButton(UiText.Get("road/step-here"), RowKind.Enter, () => { CloseDotSheet(); Walk(d.Id); }, "btn--primary", foot);
                 go.name = "travel-dot-go";
-                Ui.TapTip(go, Term("Step here", "Step onto this space. It pays out what it holds, and a fight may spring here."), true);
+                Ui.TapTip(go, Road("step-here"), true);
             }
             else if (!here && SpacesAway(road, region, d.Id) is string far) Ui.Caption(far, sh, "dim").name = "travel-dot-far";
             if (revealed && d.Kind == RoadDotKind.Story && d.Entry != null)
@@ -244,21 +242,21 @@ namespace Convergence.App
                     screen => App.Router.Replace(screen), () => new RegionTravelScreen(rid, d.Id));
                 if (play != null)
                 {
-                    var b = RowIcon.IconButton("Play", RowKind.Lore, () => { CloseDotSheet(); play(); }, null, foot);
+                    var b = RowIcon.IconButton(UiText.Get("common/play"), RowKind.Lore, () => { CloseDotSheet(); play(); }, null, foot);
                     b.name = "travel-dot-play";
-                    Ui.TapTip(b, Term("Play", "Play what happens here (again, once seen)."), true);
+                    Ui.TapTip(b, Road("play"), true);
                 }
             }
             if (here && d.Prologue && StoryBeats.IsPrologueStop(d.Id)) // GG-T2886: the prologue waits on this stop
             {
-                var go = RowIcon.IconButton(d.Kind == RoadDotKind.Stage ? "Fight" : "Play", d.Kind == RoadDotKind.Stage ? RowKind.Enter : RowKind.Lore,
+                var go = RowIcon.IconButton(UiText.Get(d.Kind == RoadDotKind.Stage ? "travel/fight" : "common/play"), d.Kind == RoadDotKind.Stage ? RowKind.Enter : RowKind.Lore,
                     () => { CloseDotSheet(); App.Router.Replace(StoryBeats.PrologueStop(d.Id)); }, "btn--primary", foot);
                 go.name = "travel-dot-prologue";
                 Ui.TapTip(go, KindTerm(d.Kind), true);
             }
             if (here && d.Kind == RoadDotKind.SetPiece && !st.Won.Contains(d.Id))
             {
-                var fight = RowIcon.IconButton("Fight", RowKind.Enter, () =>
+                var fight = RowIcon.IconButton(UiText.Get("travel/fight"), RowKind.Enter, () =>
                 {
                     CloseDotSheet();
                     var battle = RoadBattles.SetPiece(C, S, rid, d.Id);
@@ -271,22 +269,22 @@ namespace Convergence.App
             if (here && revealed && d.Kind == RoadDotKind.Empty) // GG-T2982: a quiet place: explore it, camp, or move on
             {
                 bool explored = st.Paid != null && st.Paid.Contains(RoadStops.ExploredKey(d.Id));
-                var look = RowIcon.IconButton(explored ? "Explored" : "Explore", RowKind.Lore, () =>
+                var look = RowIcon.IconButton(UiText.Get(explored ? "travel/explored" : "road/explore"), RowKind.Lore, () =>
                 {
                     CloseDotSheet();
                     var found = RoadStops.Explore(C, S, rid, d.Id);
                     App.Persist();
-                    App.Toast(found.Taken ? "You've looked around here already." : PayoutText(found) ?? "Nothing to find, but the view was worth the stop.");
+                    App.Toast(found.Taken ? UiText.Get("road/explore/done") : PayoutText(found) ?? UiText.Get("travel/nothing-found"));
                     App.Router.Replace(new RegionTravelScreen(rid, d.Id));
                 }, null, foot);
                 look.name = "travel-dot-explore";
                 Ui.SetEnabled(look, !explored);
-                Ui.TapTip(look, Term("Explore", explored ? "You've looked around here already." : "Look around this place once: maybe a small cache, maybe a lesson learned, maybe only the view."), true);
+                Ui.TapTip(look, Road("explore", explored ? "done" : "text"), true);
                 if (NextStep(road, region, +1) is string onward)
                 {
-                    var on = RowIcon.IconButton("Move on", RowKind.Enter, () => { CloseDotSheet(); Walk(onward); }, "btn--primary", foot);
+                    var on = RowIcon.IconButton(UiText.Get("road/move-on"), RowKind.Enter, () => { CloseDotSheet(); Walk(onward); }, "btn--primary", foot);
                     on.name = "travel-dot-move-on";
-                    Ui.TapTip(on, Term("Move on", "Leave this place be and step on to the next space."), true);
+                    Ui.TapTip(on, Road("move-on"), true);
                 }
             }
             if (here && d.CanCamp)
@@ -294,7 +292,7 @@ namespace Convergence.App
                 bool free = string.Equals(st.Camp ?? "", d.Id, System.StringComparison.OrdinalIgnoreCase)
                     || string.Equals(st.Checkpoint ?? "", d.Id, System.StringComparison.OrdinalIgnoreCase) || d.HasCamp;
                 int kits = CampKits.Count(S);
-                var camp = RowIcon.IconButton("Camp here", RowKind.Home, () =>
+                var camp = RowIcon.IconButton(UiText.Get("road/camp-here"), RowKind.Home, () =>
                 {
                     CloseDotSheet();
                     RegionScreen.Rested(Checkpoints.MakeCampOnDot(C, S, rid, d.Id), () => new RegionTravelScreen(rid, d.Id));
@@ -304,10 +302,10 @@ namespace Convergence.App
                 var campRegion = Region;
                 int relock = campRegion == null ? 0
                     : Checkpoints.RelockCount(C, S, campRegion, Checkpoints.RoadAnchor(campRegion, RegionRoad.Build(C, S, rid), d.Id));
-                string locks = relock <= 0 ? "" : relock == 1 ? " · 1 stop past it locks again" : $" · {relock} stops past it lock again";
-                Ui.Commit(camp, () => (free ? "Camp here again: free" : $"Spend 1 Camp Kit (you have {kits})") + locks, always: true);
+                string commit = (free ? "travel/camp-free" : "travel/camp-kit") + (relock <= 0 ? "" : relock == 1 ? "-relock-one" : "-relock");
+                Ui.Commit(camp, () => UiText.Get(commit, ("kits", kits), ("n", relock)), always: true);
                 Ui.SetEnabled(camp, free || kits > 0);
-                Ui.TapTip(camp, Term("Camp here", "Spend a Camp Kit to make camp on this spot: the party rests to full and eats. Buying, crafting and forging stay at camp."), true);
+                Ui.TapTip(camp, Road("camp-here"), true);
             }
         }
 
@@ -384,7 +382,7 @@ namespace Convergence.App
             var st = RegionRoad.State(S, rid);
             var d = RegionRoad.Build(C, S, rid).Dot(id);
             var moved = RegionRoad.Move(C, S, rid, id);
-            if (!moved.Ok) { App.Toast(moved.Message ?? "The road is closed that way"); App.Audio.Sfx("ui.error"); return new Arrival { Failed = true }; }
+            if (!moved.Ok) { App.Toast(moved.Message ?? UiText.Get("travel/road-closed")); App.Audio.Sfx("ui.error"); return new Arrival { Failed = true }; }
             if (!string.IsNullOrEmpty(moved.Message)) notes.Add(moved.Message);
             if (d == null)
             {
@@ -426,8 +424,8 @@ namespace Convergence.App
                 pendingNote = note;
                 if (!last.Battle.SetPiece)
                     App.Toast(RoadBattles.QuestFoes(C, S)?.Invoke(last.Battle.Stage) == true
-                        ? "Ambush! These are foes a quest of yours asks for." // GG-T2974
-                        : "Ambush!");
+                        ? UiText.Get("travel/ambush-quest") // GG-T2974
+                        : UiText.Get("travel/ambush"));
                 Fight(last.Battle);
                 return;
             }
@@ -614,16 +612,16 @@ namespace Convergence.App
         private string PayoutText(RoadPayout p)
         {
             if (p == null) return null;
-            if (p.Taken) return "Nothing left here.";
-            if (p.Regrowing) return "Picked clean. It will grow back after a few more steps.";
+            if (p.Taken) return UiText.Get("travel/nothing-left");
+            if (p.Regrowing) return UiText.Get("travel/regrowing");
             var parts = new List<string>();
             if (p.Gold > 0) parts.Add(Ui.Gold(p.Gold));
             if (p.Items.Count > 0) parts.Add(Items(C, p.Items));
-            if (p.XpEach > 0) parts.Add($"{p.XpEach} XP each");
-            foreach (var (hero, _, to) in p.LevelUps) parts.Add($"{C.TryClass(hero)?.Name ?? hero} reached Lv {to}");
-            if (p.SkillPoints > 0) parts.Add($"{p.SkillPoints} skill point{(p.SkillPoints == 1 ? "" : "s")} each");
-            if (p.Request != null) parts.Add("Someone here asks for help: see Requests");
-            return parts.Count == 0 ? null : "Found: " + string.Join(", ", parts);
+            if (p.XpEach > 0) parts.Add(UiText.Get("travel/xp-each", ("n", p.XpEach)));
+            foreach (var (hero, _, to) in p.LevelUps) parts.Add(UiText.Get("travel/reached-level", ("name", C.TryClass(hero)?.Name ?? hero), ("level", to)));
+            if (p.SkillPoints > 0) parts.Add(UiText.Get("travel/points-each", ("points", UiText.Get(p.SkillPoints == 1 ? "hex/points-one" : "hex/points", ("n", p.SkillPoints)))));
+            if (p.Request != null) parts.Add(UiText.Get("travel/asks-help"));
+            return parts.Count == 0 ? null : UiText.Get("travel/found", ("list", string.Join(", ", parts)));
         }
     }
 }

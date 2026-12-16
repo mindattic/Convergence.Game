@@ -47,14 +47,14 @@ namespace Convergence.App
             var head = Ui.El("row", sh);
             head.style.alignItems = Align.Center;
             var kindTerm = battle
-                ? Term("Battle", "A battle on the road. Win it to walk on past.")
-                : Term("Settlement", "A settlement on the road: rest, trade and talk. Reaching one is a checkpoint.");
+                ? Road("battle", "sheet")
+                : Road("settlement", "sheet");
             var icon = head.KindIcon(battle ? RowKind.Stage : RowKind.Station, rid);
             Ui.TapTip(icon, kindTerm, false);
             var title = new MarqueeLabel(name) { name = "travel-bar-sheet-title" };
             title.AddToClassList("grow");
             head.Add(title);
-            Ui.TapTip(title, Term(name, battle ? "A battle on this road." : "A settlement on this road."));
+            Ui.TapTip(title, Term(name, UiText.Get(battle ? "travel/on-road-battle" : "travel/on-road-settlement")));
             var close = Ui.IconButton(RowKind.Close, CloseBarSheet, head);
             close.name = "travel-bar-sheet-close";
             Ui.NoTip(close, "closes the sheet");
@@ -63,43 +63,40 @@ namespace Convergence.App
             else if (!battle)
             {
                 bool seen = e != null && Progression.IsSeen(S, e);
-                var line = Line(seen ? "Visited: rest here again for free." : "Not yet reached.", sh, "dim");
-                Ui.TapTip(line, Term("Settlement", "A town on the road. Reaching it rests the party to full and makes it this region's checkpoint; resting here again is free."));
+                var line = Line(UiText.Get(seen ? "travel/visited" : "travel/not-reached"), sh, "dim");
+                Ui.TapTip(line, Road("settlement", "reach"));
             }
-            if (here) Ui.TapTip(Line("Your party stands here.", sh, "gold"), Term("You are here", "Where your party stands on this road."));
-            if (m.Camp != null) Ui.TapTip(Line("A camp is made here.", sh), Term("Camp", "Your camp on this road: rest and eat here for free."));
+            if (here) Ui.TapTip(Line(UiText.Get("travel/party-here"), sh, "gold"), Road("you-are-here"));
+            if (m.Camp != null) Ui.TapTip(Line(UiText.Get("travel/camp-made"), sh), Road("camp"));
 
             var foot = Ui.El("kit-footer", sh);
             if (!here && OneStep(road, region, key)) // GG-T2972: one space at a time
             {
-                var go = RowIcon.IconButton("Step here", RowKind.Enter, () => { CloseBarSheet(); Walk(m.Key); }, "btn--primary", foot);
+                var go = RowIcon.IconButton(UiText.Get("road/step-here"), RowKind.Enter, () => { CloseBarSheet(); Walk(m.Key); }, "btn--primary", foot);
                 go.name = "travel-bar-go";
-                Ui.TapTip(go, Term("Step here", "Step onto this stop of the road."), true);
+                Ui.TapTip(go, Road("step-here", "stop"), true);
             }
-            else if (!here && SpacesAway(road, region, key) is string far) Ui.TapTip(Line(far, sh, "dim"), Term("Walk on", "The road is walked one space at a time: use Walk on under the road."));
+            else if (!here && SpacesAway(road, region, key) is string far) Ui.TapTip(Line(far, sh, "dim"), Road("walk-on", "far"));
             var act = BarTap(m, reached);
             if (act != null && stage != null)
             {
                 bool cleared = S.ClearedStages.Contains(stage.Id);
-                var enter = RowIcon.IconButton(cleared ? "Replay" : "Enter", RowKind.Stage, () => { CloseBarSheet(); act(); }, "btn--primary", foot);
+                var enter = RowIcon.IconButton(UiText.Get(cleared ? "road/replay" : "road/enter"), RowKind.Stage, () => { CloseBarSheet(); act(); }, "btn--primary", foot);
                 enter.name = "travel-bar-enter";
-                Ui.TapTip(enter, Term(cleared ? "Replay" : "Enter",
-                    cleared ? "Fight this battle again: full XP, gold and drops again." : "Look over this battle and start it."), true);
+                Ui.TapTip(enter, Road(cleared ? "replay" : "enter"), true);
             }
             else if (act != null && !battle)
             {
                 bool seen = Progression.IsSeen(S, e);
                 // GG-T2677: a rest again asks first, naming how many stops past it lock again
-                var arrive = RowIcon.IconButton(seen ? "Rest" : "Arrive", RowKind.Station, () =>
+                var arrive = RowIcon.IconButton(UiText.Get(seen ? "road/rest" : "road/arrive"), RowKind.Station, () =>
                 {
                     CloseBarSheet();
-                    if (seen) ConfirmRest(e, "at " + name, act);
+                    if (seen) ConfirmRest(e, name, act);
                     else act();
                 }, "btn--primary", foot);
                 arrive.name = "travel-bar-arrive";
-                Ui.TapTip(arrive, Term(seen ? "Rest" : "Arrive", seen
-                    ? "Rest here for free: every hero to full, and this becomes the checkpoint."
-                    : "Arrive at the settlement: the party rests to full and it becomes this region's checkpoint."), true);
+                Ui.TapTip(arrive, Road(seen ? "rest" : "arrive"), true);
             }
             CampButton(m, reached, here, region, foot);
         }
@@ -123,15 +120,14 @@ namespace Convergence.App
         }
 
         /// <summary>GG-T2677: Rest here asks first (<see cref="Confirm"/>), naming how many stops past the rested entry lock
-        /// again (<see cref="Checkpoints.RelockCount"/>); Rest runs <paramref name="rest"/>.</summary>
-        private void ConfirmRest(EntryDef at, string where, System.Action rest)
+        /// again (<see cref="Checkpoints.RelockCount"/>); Rest runs <paramref name="rest"/>. A null <paramref name="name"/> is the camp.</summary>
+        private void ConfirmRest(EntryDef at, string name, System.Action rest)
         {
             var region = Region;
             if (region == null || at == null) return;
             int n = Checkpoints.RelockCount(C, S, region, Checkpoints.Anchor(region, at));
-            string locks = n <= 0 ? "Nothing past it locks again."
-                : n == 1 ? "1 stop past it locks again." : $"{n} stops past it lock again.";
-            Confirm.Show($"Rest {where}? Every hero heals to full and it becomes the checkpoint. {locks}", "Rest", rest);
+            string ask = (name == null ? "travel/rest-camp" : "travel/rest-at") + (n <= 0 ? "-none" : n == 1 ? "-one" : "");
+            Confirm.Show(UiText.Get(ask, ("name", name), ("n", n)), UiText.Get("road/rest"), rest);
         }
 
         /// <summary>The bar's camp control: Rest at a camp placed there (free), or Make camp on a passed battle the party stands
@@ -143,28 +139,28 @@ namespace Convergence.App
             if (m.Camp != null)
             {
                 var camp = m.Camp;
-                var rest = RowIcon.IconButton("Rest at camp", RowKind.Home, () =>
+                var rest = RowIcon.IconButton(UiText.Get("road/rest-at-camp"), RowKind.Home, () =>
                 {
                     CloseBarSheet();
-                    ConfirmRest(camp, "at camp", () => RegionScreen.Rested(Checkpoints.Rest(C, S, rid, camp), () => new RegionTravelScreen(rid, key)));
+                    ConfirmRest(camp, null, () => RegionScreen.Rested(Checkpoints.Rest(C, S, rid, camp), () => new RegionTravelScreen(rid, key)));
                 }, null, foot);
                 rest.name = "travel-bar-rest";
-                Ui.TapTip(rest, Term("Rest at camp", "Rest at your camp for free: every hero to full, and it becomes the checkpoint."), true);
+                Ui.TapTip(rest, Road("rest-at-camp"), true);
                 return;
             }
             if (m.Kind != RoadNodeKind.Battle || !here) return;
             int index = region.Entries.IndexOf(m.Entry);
             if (index < 0 || !Progression.IsPassed(C, S, region, index)) return;
             int kits = CampKits.Count(S);
-            var make = RowIcon.IconButton("Make camp", RowKind.Home, () =>
+            var make = RowIcon.IconButton(UiText.Get("road/make-camp"), RowKind.Home, () =>
             {
                 CloseBarSheet();
                 RegionScreen.Rested(Checkpoints.MakeCamp(C, S, rid, index), () => new RegionTravelScreen(rid, key));
             }, null, foot, confirmTap: true);
             make.name = "travel-bar-camp";
-            Ui.Commit(make, () => $"Spend 1 Camp Kit (you have {kits})", always: true);
+            Ui.Commit(make, () => UiText.Get("travel/camp-kit", ("kits", kits)), always: true);
             Ui.SetEnabled(make, kits > 0);
-            Ui.TapTip(make, Term("Make camp", "Spend a Camp Kit to make camp here: the party rests to full, eats, and is Well Rested."), true);
+            Ui.TapTip(make, Road("make-camp"), true);
         }
 
         /// <summary>A battle's row info: level and waves (Replay once cleared), its drops and any open request.</summary>
@@ -175,15 +171,14 @@ namespace Convergence.App
             bool cleared = S.ClearedStages.Contains(stage.Id);
             bool can = reached && Progression.IsStageUnlocked(C, S, index);
             int level = stage.LevelOverride ?? Progression.RecommendedLevel(index);
-            var lv = Line(cleared ? $"Replay · Lv {level}" : $"Lv {level} · {stage.Waves.Count} waves", sh, !cleared && can ? "gold" : null);
+            var lv = Line(cleared ? UiText.Get("travel/replay-level", ("level", level)) : UiText.Get("travel/level-waves", ("level", level), ("n", stage.Waves.Count)), sh, !cleared && can ? "gold" : null);
             lv.name = "travel-bar-level";
             Ui.TapTip(lv, () => C.TryTerm("recommended-level")
-                ?? Term("Recommended level", "The level your party should be to win this battle comfortably."));
-            var state = Line(cleared ? "Cleared" : can ? "New" : "Locked", sh, "dim");
+                ?? Road("recommended-level"));
+            var state = Line(UiText.Get(cleared ? "stage/cleared" : can ? "stage/new" : "stage/locked"), sh, "dim");
             state.name = "travel-bar-state";
             Ui.TapTip(state, () => C.TryTerm(cleared ? "cleared" : can ? "new" : "locked")
-                ?? Term(cleared ? "Cleared" : can ? "New" : "Locked", cleared ? "Won before: replay it for its rewards again."
-                    : can ? "Not won yet." : "Walk on to this battle to open it."));
+                ?? Road(cleared ? "cleared" : can ? "new" : "locked"));
             RequestLine(stage.Id, sh);
             if (can) DropsLine(stage, sh);
         }
@@ -205,14 +200,11 @@ namespace Convergence.App
                 row.name = entry ? "request-entry" : "request-source";
                 var qi = RowIcon.SetIcon(RowIcon.IconId(RowKind.Quest));
                 row.Add(qi);
-                var label = new MarqueeLabel(entry ? $"{hero} waits here" : $"{item} drops here") { name = "travel-bar-request" };
+                var label = new MarqueeLabel(entry ? UiText.Get("travel/request-waits", ("hero", hero)) : UiText.Get("travel/request-drops", ("item", item))) { name = "travel-bar-request" };
                 label.AddToClassList("grow");
                 row.Add(label);
-                var term = Term($"{hero}'s request", entry
-                    ? (rs == RequestState.Held
-                        ? $"You carry {item}. {hero} waits here: win with {hero} standing and their trust full to hand it over, and they join."
-                        : $"{hero} waits here for {item}. Find it further on the road, then bring it back.")
-                    : $"{item} drops here. {hero} asked for it: carry it back to where you met them.");
+                var term = Term(UiText.Get("travel/request", ("hero", hero)), UiText.Get(!entry ? "travel/request-source"
+                    : rs == RequestState.Held ? "travel/request-held" : "travel/request-wait", ("hero", hero), ("item", item)));
                 Ui.TapTip(qi, term);
                 Ui.TapTip(label, term);
                 return;
@@ -228,9 +220,9 @@ namespace Convergence.App
             var strip = Ui.El("row", sh);
             strip.name = "drops-" + stage.Id;
             strip.style.alignItems = Align.Center;
-            var cap = Ui.Caption("Drops", strip, "dim");
+            var cap = Ui.Caption(UiText.Get("road/drops"), strip, "dim");
             cap.style.marginRight = Space.S8;
-            Ui.TapTip(cap, () => C.TryTerm("drops") ?? Term("Drops", "Materials this battle's foes can drop: worth farming."));
+            Ui.TapTip(cap, () => C.TryTerm("drops") ?? Road("drops"));
             int shown = System.Math.Min(ids.Count, BarDropIcons);
             for (int k = 0; k < shown; k++)
             {
@@ -248,7 +240,7 @@ namespace Convergence.App
                 var rest = ids.Skip(shown).Select(id => C.TryItem(id)?.Name ?? id).ToList();
                 var more = Ui.Caption($"+{rest.Count}", strip, "dim");
                 more.name = "drops-more";
-                Ui.TapTip(more, Term("Also drops", string.Join(", ", rest) + "."));
+                Ui.TapTip(more, Road("also-drops", "text", ("items", string.Join(", ", rest))));
             }
         }
 

@@ -27,7 +27,7 @@ namespace Convergence.App
         /// <summary>GG-T2843: the Journey tab's page, so "region" (harness, scenarios, tap-tip audit) names it; the old
         /// list ("region-list") is retired (GG-T2845).</summary>
         public override string Id => "region";
-        protected override string Title => Region?.Name ?? "Journey";
+        protected override string Title => Region?.Name ?? UiText.Get("camp/tile/journey");
         protected override string Backdrop => Region?.Id ?? HubScreen.ThemeFor(C, S);
 
         private ThemeDef Region => Progression.Region(C, regionId);
@@ -146,7 +146,7 @@ namespace Convergence.App
             scroll.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
             body.Add(scroll);
             road?.Follow(scroll);
-            if (region == null) { Ui.Empty("That region is gone.", scroll); return; }
+            if (region == null) { Ui.Empty(UiText.Get("travel/region-gone"), scroll); return; }
             scroll.contentContainer.style.paddingTop = scroll.contentContainer.style.paddingBottom = Space.S16;
             ShowArrivalNote(); // GG-T2821: a payout or a road fight's spoils, once back on the road
 
@@ -238,7 +238,6 @@ namespace Convergence.App
             for (int i = System.Math.Max(0, progress); i < model.Majors.Count && next == null; i++)
                 if (model.Majors[i]?.Kind == RoadNodeKind.Settlement) next = model.Majors[i];
             string town = next != null ? SettlementName(next) : null;
-            string where = town != null ? "Heals at a settlement: next is " + town : "Heals at a settlement: none left on this road";
             string who = string.Join(", ", hurt.Select(h => $"{C.TryClass(h.ClassId)?.Name ?? h.ClassId} {TrueWoundUi.Badge(h.TrueWounds)}"));
 
             var flag = new VisualElement { name = "travel-wounds" };
@@ -252,7 +251,7 @@ namespace Convergence.App
             flag.style.paddingTop = flag.style.paddingBottom = Space.S8;
             Ui.Round(flag, 12);
             flag.style.backgroundColor = new Color(0.22f, 0.05f, 0.06f, 0.9f); // TrueWoundUi's lost-HP segment
-            var line = new MarqueeLabel($"Wounded: {who} · {where}") { name = "travel-wounds-line" };
+            var line = new MarqueeLabel(UiText.Get(town != null ? "travel/wounded" : "travel/wounded-none", ("who", who), ("town", town))) { name = "travel-wounds-line" };
             line.AddToClassList("kit-caption");
             line.AddToClassList("bad");
             flag.Add(line);
@@ -264,11 +263,10 @@ namespace Convergence.App
                     int max = Progression.Preview(C, h).MaxHp;
                     float scale = TrueWoundRules.Scale(h);
                     int baseMax = scale > 0f ? (int)System.Math.Round(max / scale) : max;
-                    return $"{C.TryClass(h.ClassId)?.Name ?? h.ClassId}: {h.TrueWounds} wound{(h.TrueWounds == 1 ? "" : "s")}, max HP {max} of {baseMax}.";
+                    return UiText.Get(h.TrueWounds == 1 ? "travel/wound-line-one" : "travel/wound-line", ("name", C.TryClass(h.ClassId)?.Name ?? h.ClassId), ("n", h.TrueWounds), ("max", max), ("base", baseMax));
                 });
-                string heal = town != null ? $"Reaching {town} heals them all." : "No settlement is left on this road: the next region's heals them.";
-                return Ui.WithLive(C.TryTerm(TrueWoundUi.Term) ?? Term("True wound", "A hero knocked out takes a true wound: less max HP until a settlement heals it."),
-                    string.Join(" ", lines) + " " + heal);
+                return Ui.WithLive(C.TryTerm(TrueWoundUi.Term) ?? Road("true-wound"),
+                    UiText.Get(town != null ? "travel/wounds-heal" : "travel/wounds-heal-none", ("lines", string.Join(" ", lines)), ("town", town)));
             }, false);
         }
 
@@ -312,7 +310,7 @@ namespace Convergence.App
                 var label = new MarqueeLabel(name) { name = "label" };
                 label.AddToClassList("travel-bar__title");
                 bar.Add(label);
-                Ui.TapTip(bar, Term("What lies ahead", "Somewhere further down the road. Walk on to find out what waits there."), true);
+                Ui.TapTip(bar, Road("what-lies-ahead"), true);
                 return bar;
             }
             // GG-T2973: the stage names its place (a town, a cave, a keep...)
@@ -327,27 +325,23 @@ namespace Convergence.App
             }
             else icon = bar.KindIcon(m.Kind == RoadNodeKind.Settlement ? RowKind.Station : RowKind.Stage, Region?.Id);
             string placeName = RoadPlaces.Name(place);
-            Ui.TapTip(icon, Term(m.Kind == RoadNodeKind.Settlement ? "Settlement" : string.IsNullOrEmpty(placeName) ? "Battle" : placeName,
-                m.Kind == RoadNodeKind.Settlement
-                    ? "A settlement on the road: rest, trade, eat and talk. Resting here makes you Well Rested."
-                    : "A hand-built battle of five waves" + (string.IsNullOrEmpty(placeName) ? "" : " at a " + placeName.ToLowerInvariant()) + ". Win it to walk on past."), false);
+            Ui.TapTip(icon, m.Kind == RoadNodeKind.Settlement ? Road("settlement", "icon")
+                : string.IsNullOrEmpty(placeName) ? Road("battle", "icon")
+                : Term(placeName, UiText.Get("road/battle/icon-at", ("place", placeName.ToLowerInvariant()))), false);
             var title = new MarqueeLabel(name) { name = "label" };
             title.AddToClassList("travel-bar__title");
             bar.Add(title);
-            Ui.TapTip(bar, Term(name, m.Kind == RoadNodeKind.Settlement ? "A settlement on this road." : boss ? "This region's boss. Beat it to open the next region." : "A battle on this road."), true);
+            Ui.TapTip(bar, Term(name, UiText.Get(m.Kind == RoadNodeKind.Settlement ? "travel/on-road-settlement" : boss ? "travel/on-road-boss" : "travel/on-road-battle")), true);
 
             // the tag on the right: what this space is to the party now
             bool passed = m.Kind == RoadNodeKind.Battle && Progression.IsPassed(C, S, Region, Checkpoints.Anchor(Region, m.Entry));
-            string tag = boss && !passed ? "Boss" : passed ? "Cleared" : m.Kind == RoadNodeKind.Settlement ? "Town" : reached ? "Battle" : null;
+            string tag = boss && !passed ? "boss" : passed ? "cleared" : m.Kind == RoadNodeKind.Settlement ? "town" : reached ? "battle" : null;
             if (tag != null)
             {
-                var t = Ui.Caption(tag, bar, boss && !passed ? "bad" : passed ? "good" : "gold");
+                var t = Ui.Caption(UiText.Get("road/" + tag), bar, boss && !passed ? "bad" : passed ? "good" : "gold");
                 t.AddToClassList("travel-space__tag");
                 t.name = "travel-major-tag";
-                Ui.TapTip(t, Term(tag, tag == "Boss" ? "The region's boss waits here. Beat it to open the next region."
-                    : tag == "Cleared" ? "Won. Passing through may still spring an ambush, rarely until you rest."
-                    : tag == "Town" ? "A settlement: rest, trade, eat and take quests."
-                    : "A hand-built battle of five waves."));
+                Ui.TapTip(t, Road(tag, "tag"));
             }
             if (questMarks != null && questMarks.TryGetValue(m.Key, out var quests) && quests.Count > 0)
             {
@@ -358,14 +352,14 @@ namespace Convergence.App
                 if (handIn) badge.AddToClassList("travel-bar__quest--ready");
                 bar.Add(badge);
                 string names = string.Join(", ", quests.Select(x => x.quest.Name));
-                Ui.TapTip(badge, Term(handIn ? "Quest to hand in" : "Quest", handIn ? $"Hand in here: {names}." : $"Worked here: {names}."));
+                Ui.TapTip(badge, Road(handIn ? "quest-to-hand-in" : "quest", "text", ("names", names)));
             }
             if (m.Camp != null)
             {
                 // GG-T2960: a camp made on this stop
                 var fire = RowIcon.SetIcon("map-camp", "travel-space__badge");
                 bar.Add(fire);
-                Ui.TapTip(fire, Term("Camp", "Your camp on this road: rest and eat here for free."));
+                Ui.TapTip(fire, Road("camp"));
             }
             return bar;
         }
@@ -375,7 +369,7 @@ namespace Convergence.App
         {
             var pin = Ui.El("travel-dot__pin", button);
             pin.pickingMode = PickingMode.Position;
-            Ui.TapTip(pin, Term("You are here", "Where your party stands on this road."));
+            Ui.TapTip(pin, Road("you-are-here"));
         }
 
         /// <summary>GG-T2984: the list's last button: the next region's road, locked (with what opens it) until this region's
@@ -392,11 +386,12 @@ namespace Convergence.App
             b.style.minHeight = Kit.Row * 1.25f;
             parent.Add(b);
             var icon = b.KindIcon(open ? RowKind.Enter : RowKind.Locked, next.Id);
-            Ui.TapTip(icon, Term(open ? "Open" : "Locked", open ? "This region's road is open." : "Beat this region's boss to open the next region."), false);
-            var title = new MarqueeLabel((open ? "On to " : "Beyond: ") + (next.Name ?? next.Id)) { name = "label" };
+            Ui.TapTip(icon, Road(open ? "open" : "locked", "region"), false);
+            var title = new MarqueeLabel(UiText.Get(open ? "travel/on-to" : "travel/beyond", ("name", next.Name ?? next.Id))) { name = "label" };
             title.AddToClassList("travel-bar__title");
             b.Add(title);
-            Ui.TapTip(b, Term(next.Name ?? "Next region", open ? "Travel on to the next region's road." : "The next region. It opens when this region's boss is beaten."), true);
+            Ui.TapTip(b, next.Name == null ? Road("next-region", open ? "open" : "shut")
+                : Term(next.Name, UiText.Get(open ? "road/next-region/open" : "road/next-region/shut")), true);
         }
 
         /// <summary>GG-T2843: a reached bar's action, as the old region list's rows were: a battle to its confirm page, a
@@ -422,7 +417,7 @@ namespace Convergence.App
                     && HubScreen.SettlementCrawl(C, town, out var mark) is CrawlDef crawl && (mark == null || !S.SeenCrawls.Contains(mark)))
                 {
                     App.Persist();
-                    App.Toast(r.Message ?? "The party is fully rested");
+                    App.Toast(r.Message ?? UiText.Get("region/rested"));
                     HubScreen.PlaySettlementCrawl(crawl, mark, true);
                     return;
                 }
@@ -460,12 +455,12 @@ namespace Convergence.App
                 ?? Art.UiIcon("place-" + (RoadPlaces.Of(Region, null) ?? "field"));
             if (tex != null) icon.style.backgroundImage = new StyleBackground(tex);
             Ui.TapTip(icon, !string.IsNullOrEmpty(d.Terrain)
-                ? Term(Pretty(d.Terrain), $"The road runs through {Pretty(d.Terrain).ToLowerInvariant()} here." + (revealed ? "" : " What waits there you can't make out yet."))
-                : Term("Unexplored", "A space you haven't seen yet. Walk closer to make it out."));
-            var title = new MarqueeLabel(revealed ? SpaceName(d) : "Unexplored") { name = "label" };
+                ? Term(Pretty(d.Terrain), UiText.Get(revealed ? "travel/terrain" : "travel/terrain-hidden", ("terrain", Pretty(d.Terrain).ToLowerInvariant())))
+                : Road("unexplored"));
+            var title = new MarqueeLabel(revealed ? SpaceName(d) : UiText.Get("road/unexplored")) { name = "label" };
             title.AddToClassList("travel-space__title");
             row.Add(title);
-            Ui.TapTip(row, revealed ? KindTerm(d.Kind) : Term("Unexplored", "A space you haven't seen yet. Walk closer to make it out."), true);
+            Ui.TapTip(row, revealed ? KindTerm(d.Kind) : Road("unexplored"), true);
             if (!revealed) return row;
 
             void Badge(string iconId, GlossaryEntry tip, string name)
@@ -476,15 +471,15 @@ namespace Convergence.App
                 Ui.TapTip(b, tip);
             }
             if (d.Kind == RoadDotKind.Story) Badge(RowIcon.IconId(RowKind.Lore), KindTerm(RoadDotKind.Story), "travel-space-story");
-            if (d.EncounterCapable) Badge("map-danger", Term("Wild", "Foes roam here: passing through may spring an ambush. Right after you beat them it is rare; a rest at a camp or settlement brings them back."), "travel-space-wild");
+            if (d.EncounterCapable) Badge("map-danger", Road("wild"), "travel-space-wild");
             if (d.HasCamp || string.Equals(st.Camp ?? "", d.Id, System.StringComparison.OrdinalIgnoreCase))
-                Badge("map-camp", Term("Camp", "Your camp on this road: rest and eat here for free."), "travel-dot-camp-badge");
+                Badge("map-camp", Road("camp"), "travel-dot-camp-badge");
             if (d.Mystery)
             {
                 var badge = new Label("?") { name = "travel-dot-mystery" };
                 badge.AddToClassList("travel-dot__mystery");
                 row.Add(badge);
-                Ui.TapTip(badge, Term("Mystery", "Something unusual is here. Step on it to find out what."));
+                Ui.TapTip(badge, Road("mystery"));
             }
             return row;
         }
@@ -506,19 +501,24 @@ namespace Convergence.App
 
         private static GlossaryEntry Term(string term, string text) => new GlossaryEntry { Id = "road-" + term.ToLowerInvariant().Replace(' ', '-'), Term = term, Text = text };
 
+        /// <summary>GG-T3181: a road glossary card from Prose: ui:road/&lt;key&gt; is the term, ui:road/&lt;key&gt;/&lt;tip&gt; its text;
+        /// the id stays "road-&lt;key&gt;".</summary>
+        private static GlossaryEntry Road(string key, string tip = "text", params (string token, object value)[] fill) =>
+            new GlossaryEntry { Id = "road-" + key, Term = UiText.Get("road/" + key), Text = UiText.Get("road/" + key + "/" + tip, fill) };
+
         /// <summary>The road glossary card for a dot kind (code-defined until the Prose glossary carries them).</summary>
         private static GlossaryEntry KindTerm(RoadDotKind kind)
         {
             switch (kind)
             {
-                case RoadDotKind.Treasure: return Term("Treasure", "Something worth taking lies here. It can be found once.");
-                case RoadDotKind.Gather: return Term("Gathering spot", "Materials grow here. It gives again after a few steps elsewhere.");
-                case RoadDotKind.Grind: return Term("Training ground", "A place to sharpen your party. It pays experience again after a few steps elsewhere.");
-                case RoadDotKind.SideQuest: return Term("Side road", "Someone or something here may need your help.");
-                case RoadDotKind.SetPiece: return Term("Set battle", "A fight that blocks the road. Win it to pass; a win is a checkpoint.");
-                case RoadDotKind.Story: return Term("Story", "Something happens here on the way.");
-                case RoadDotKind.Stage: return Term("Battle", "A battle on the way. Step onto it to fight it; the story moves on once it is won."); // GG-T2886
-                default: return Term("Road", "A quiet stretch of road.");
+                case RoadDotKind.Treasure: return Road("treasure");
+                case RoadDotKind.Gather: return Road("gathering-spot");
+                case RoadDotKind.Grind: return Road("training-ground");
+                case RoadDotKind.SideQuest: return Road("side-road");
+                case RoadDotKind.SetPiece: return Road("set-battle");
+                case RoadDotKind.Story: return Road("story");
+                case RoadDotKind.Stage: return Road("battle"); // GG-T2886
+                default: return Road("road");
             }
         }
 

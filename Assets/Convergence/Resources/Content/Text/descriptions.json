@@ -44439,6 +44439,1350 @@
         "context": "last hit target when the hero is unknown"
       }
     },
+    "ui:road/also-drops": {
+      "key": "ui:road/also-drops",
+      "id": "description-ui-road-also-drops",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1326c7ceb5f150a97779a7297652102792ddce79aa50b1ae45d4cb0d0a08bb72",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Also drops",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/also-drops/text": {
+      "key": "ui:road/also-drops/text",
+      "id": "description-ui-road-also-drops-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bc59a65a2ef3b0002975b2d2b2b8c1d58590e2bbfc02c8855a3e6183484e1dce",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{items}.",
+        "context": "Road glossary card text for Also drops"
+      }
+    },
+    "ui:road/arrive": {
+      "key": "ui:road/arrive",
+      "id": "description-ui-road-arrive",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d8f57e9842c0d1d389ba25e863ddbff60e388845f514b3285339ecf037c1f78d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Arrive",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/arrive/text": {
+      "key": "ui:road/arrive/text",
+      "id": "description-ui-road-arrive-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cf698aac5e9e309124aea2e99b9d8ace6bcbe1dad607dea841e2fb474edfd5a1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Arrive at the settlement: the party rests to full and it becomes this region's checkpoint.",
+        "context": "Road glossary card text for Arrive"
+      }
+    },
+    "ui:road/back-a-space": {
+      "key": "ui:road/back-a-space",
+      "id": "description-ui-road-back-a-space",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7e1079db8d17fb0ca51eb16510d496590d8c592cd5cb7735802ed06a43a2c81b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Back a space",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/back-a-space/text": {
+      "key": "ui:road/back-a-space/text",
+      "id": "description-ui-road-back-a-space-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c895459367d5b2b5682adb4afa6e39af91086c95c580f40b176715701b0ea394",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Step the party one space back along the road. A space can still spring a fight.",
+        "context": "Road glossary card text for Back a space"
+      }
+    },
+    "ui:road/battle": {
+      "key": "ui:road/battle",
+      "id": "description-ui-road-battle",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bf252ea48dca25a8cac85ea40e61c2d25c6f4631e8dddb347ccf3dc2f134fd20",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Battle",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/battle/icon": {
+      "key": "ui:road/battle/icon",
+      "id": "description-ui-road-battle-icon",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7f884f00dc85518fa852d7d99da20bf8ae058be37bbcf5ff9f5331e8b8ef889b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A hand-built battle of five waves. Win it to walk on past.",
+        "context": "Road glossary card text for Battle (icon)"
+      }
+    },
+    "ui:road/battle/icon-at": {
+      "key": "ui:road/battle/icon-at",
+      "id": "description-ui-road-battle-icon-at",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:af3dae42888469831ce5091a4261bc601fa488715405b2b8285a70bc42ff286d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A hand-built battle of five waves at a {place}. Win it to walk on past.",
+        "context": "Road glossary card text for Battle (icon-at)"
+      }
+    },
+    "ui:road/battle/sheet": {
+      "key": "ui:road/battle/sheet",
+      "id": "description-ui-road-battle-sheet",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ff900dbcfb49ac67cbcee81e16c0a3b6e9f0f6738bae12fd9d0fabf7b5890d7f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A battle on the road. Win it to walk on past.",
+        "context": "Road glossary card text for Battle (sheet)"
+      }
+    },
+    "ui:road/battle/tag": {
+      "key": "ui:road/battle/tag",
+      "id": "description-ui-road-battle-tag",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0be5b83861a6a0bda4a3fec23041155cfa60fd0584d9a4ef5636b0840a83b554",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A hand-built battle of five waves.",
+        "context": "Road glossary card text for Battle (tag)"
+      }
+    },
+    "ui:road/battle/text": {
+      "key": "ui:road/battle/text",
+      "id": "description-ui-road-battle-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:63104f0c39ee79a5fff34b30d63f4ee924286db2a309bde9691a6863fc454ccd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A battle on the way. Step onto it to fight it; the story moves on once it is won.",
+        "context": "Road glossary card text for Battle"
+      }
+    },
+    "ui:road/boss": {
+      "key": "ui:road/boss",
+      "id": "description-ui-road-boss",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0aea9398f8999778dcd6e7a0f0393df265e5985a4ce27d85a603c71941a9e6e3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Boss",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/boss/tag": {
+      "key": "ui:road/boss/tag",
+      "id": "description-ui-road-boss-tag",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:69d9d562970b7940e14a468291dc08eb79dd601dd5fe99b55ded4fb28de9e2a3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The region's boss waits here. Beat it to open the next region.",
+        "context": "Road glossary card text for Boss (tag)"
+      }
+    },
+    "ui:road/camp": {
+      "key": "ui:road/camp",
+      "id": "description-ui-road-camp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bc2b39d037b204cf533039e06bcc90cbc14cc2d113964a96a9c7907974fbb94c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Camp",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/camp-here": {
+      "key": "ui:road/camp-here",
+      "id": "description-ui-road-camp-here",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:30a2f603ffd6cf0afbc9d184496901298e20bae6c89e2e9a1d927f87a374d4c8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Camp here",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/camp-here/text": {
+      "key": "ui:road/camp-here/text",
+      "id": "description-ui-road-camp-here-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7511b0a3b3131fd3b104545b4422251e6ca66ae6e97f3e5293a831bc565bbd7a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Spend a Camp Kit to make camp on this spot: the party rests to full and eats. Buying, crafting and forging stay at camp.",
+        "context": "Road glossary card text for Camp here"
+      }
+    },
+    "ui:road/camp/text": {
+      "key": "ui:road/camp/text",
+      "id": "description-ui-road-camp-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c169fe949606b41cfc844c6f43ca8f0acb794186657f40d175a5d8aba0aa2a89",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Your camp on this road: rest and eat here for free.",
+        "context": "Road glossary card text for Camp"
+      }
+    },
+    "ui:road/cleared": {
+      "key": "ui:road/cleared",
+      "id": "description-ui-road-cleared",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6396280f6cbdf6a57a9da4a51bbb68d0dc1f85b22519b72044b3bb4d89ca2ec0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Cleared",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/cleared/tag": {
+      "key": "ui:road/cleared/tag",
+      "id": "description-ui-road-cleared-tag",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:125b59b4ba2154986066eb8f38b9c70612480fd9f0de014e2df551cfd48bcf9a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Won. Passing through may still spring an ambush, rarely until you rest.",
+        "context": "Road glossary card text for Cleared (tag)"
+      }
+    },
+    "ui:road/cleared/text": {
+      "key": "ui:road/cleared/text",
+      "id": "description-ui-road-cleared-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:13811794d4cdeecd658ac72265da40591adfc2dbca8c553ac4f347b7b0e7530c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Won before: replay it for its rewards again.",
+        "context": "Road glossary card text for Cleared"
+      }
+    },
+    "ui:road/drops": {
+      "key": "ui:road/drops",
+      "id": "description-ui-road-drops",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9d14029ccc8aea799524bc83114ba46236ec5bc8351c31fd995a34d83c0d94de",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Drops",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/drops/text": {
+      "key": "ui:road/drops/text",
+      "id": "description-ui-road-drops-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1aedb23526528718ddf3a1740c7d33f4e7da6b2cbd8b2f6f93a8e14996d9c8d2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Materials this battle's foes can drop: worth farming.",
+        "context": "Road glossary card text for Drops"
+      }
+    },
+    "ui:road/enter": {
+      "key": "ui:road/enter",
+      "id": "description-ui-road-enter",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3f05a5c814dbbc8010310805277eccd88045ea77f9056926a15770a481d9c895",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Enter",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/enter/text": {
+      "key": "ui:road/enter/text",
+      "id": "description-ui-road-enter-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f77df4f31b9079e46c885b668c1066ceef826060ab7feb60c49623a9e2953d8c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Look over this battle and start it.",
+        "context": "Road glossary card text for Enter"
+      }
+    },
+    "ui:road/explore": {
+      "key": "ui:road/explore",
+      "id": "description-ui-road-explore",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3873cc273a3e3169c3bff0a050a69575f3cdd10311c20a0dd6e3ba2047e23e9e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Explore",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/explore/done": {
+      "key": "ui:road/explore/done",
+      "id": "description-ui-road-explore-done",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9926f98ecf39535249f50c56aa0c83f9c8c5c14ad0a2172289cd7e1af5b593cf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "You've looked around here already.",
+        "context": "Road glossary card text for Explore (done)"
+      }
+    },
+    "ui:road/explore/text": {
+      "key": "ui:road/explore/text",
+      "id": "description-ui-road-explore-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:96dd000e3ac76d09f3fb628fa9f48bb22201c2e5eea97c4e20fedc1b659a203e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Look around this place once: maybe a small cache, maybe a lesson learned, maybe only the view.",
+        "context": "Road glossary card text for Explore"
+      }
+    },
+    "ui:road/gathering-spot": {
+      "key": "ui:road/gathering-spot",
+      "id": "description-ui-road-gathering-spot",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8d48f6127ce8cafcbd3aca888a42067b22ca3e079f9929809b13f38627ceb57f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Gathering spot",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/gathering-spot/text": {
+      "key": "ui:road/gathering-spot/text",
+      "id": "description-ui-road-gathering-spot-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c0c6cc0d4a330c45d88f6b4b064f243ed1ba0777f44782031a69f1c347f085a4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Materials grow here. It gives again after a few steps elsewhere.",
+        "context": "Road glossary card text for Gathering spot"
+      }
+    },
+    "ui:road/locked": {
+      "key": "ui:road/locked",
+      "id": "description-ui-road-locked",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dd71f2bb3938d818f060e8e9fd8877e2faf315b151ccff863d23547f0eb100bf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Locked",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/locked/region": {
+      "key": "ui:road/locked/region",
+      "id": "description-ui-road-locked-region",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:59d59ad53d6036bbedc747414eff7cd1464e64d6bcf8057b77fa65e0cf2811ed",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Beat this region's boss to open the next region.",
+        "context": "Road glossary card text for Locked (region)"
+      }
+    },
+    "ui:road/locked/text": {
+      "key": "ui:road/locked/text",
+      "id": "description-ui-road-locked-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1f594051e4d959a12b0ff510312f8d4cba90edd3b65c7455b53af66026a9835a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Walk on to this battle to open it.",
+        "context": "Road glossary card text for Locked"
+      }
+    },
+    "ui:road/make-camp": {
+      "key": "ui:road/make-camp",
+      "id": "description-ui-road-make-camp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c70a7f884b2883e13a7a7e71c7b123c7260aa7a7b14046e590ab7343d4081e03",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Make camp",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/make-camp/text": {
+      "key": "ui:road/make-camp/text",
+      "id": "description-ui-road-make-camp-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:15895b434c7b01d38fb7d7ad741e0b388ebcfdd19a875be04179d2926ffde5ef",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Spend a Camp Kit to make camp here: the party rests to full, eats, and is Well Rested.",
+        "context": "Road glossary card text for Make camp"
+      }
+    },
+    "ui:road/move-on": {
+      "key": "ui:road/move-on",
+      "id": "description-ui-road-move-on",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4d71f7d8f7bce9580cd3e012bcb05efa1f666ecfd62eea9f6afd1cb375fc11d7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Move on",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/move-on/text": {
+      "key": "ui:road/move-on/text",
+      "id": "description-ui-road-move-on-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:728efea22837611a951d46321656e739f8fdeaeed373f0a4c28f9b9dae813eee",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Leave this place be and step on to the next space.",
+        "context": "Road glossary card text for Move on"
+      }
+    },
+    "ui:road/mystery": {
+      "key": "ui:road/mystery",
+      "id": "description-ui-road-mystery",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:afc78b443f1d37cfcf97b9fbee67a83085af2d9028247643b1415680d63b14f3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Mystery",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/mystery/text": {
+      "key": "ui:road/mystery/text",
+      "id": "description-ui-road-mystery-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9897aa63e131fe7e4e6ae738c7380abb5803f768803dafda10d38c4beabdc5b7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Something unusual is here. Step on it to find out what.",
+        "context": "Road glossary card text for Mystery"
+      }
+    },
+    "ui:road/new": {
+      "key": "ui:road/new",
+      "id": "description-ui-road-new",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:30483fb3ed2ee0e644c95e68ddc377104e42aaffa7937f9cb33355a80209de52",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "New",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/new/text": {
+      "key": "ui:road/new/text",
+      "id": "description-ui-road-new-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9d0326e613f138fc68340a3e67e01854842549511dafc9b5dfb40fa0a7a2d3c5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Not won yet.",
+        "context": "Road glossary card text for New"
+      }
+    },
+    "ui:road/next-region": {
+      "key": "ui:road/next-region",
+      "id": "description-ui-road-next-region",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4b5a5be0f8003c3c5ba78ceb524ea9b888d131d85612e953eaca7286107d5195",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Next region",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/next-region/open": {
+      "key": "ui:road/next-region/open",
+      "id": "description-ui-road-next-region-open",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:431ab009472c8df5b8da54391348e58158de4cd412607cc8f4fd5b3bb755a28b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Travel on to the next region's road.",
+        "context": "Road glossary card text for Next region (open)"
+      }
+    },
+    "ui:road/next-region/shut": {
+      "key": "ui:road/next-region/shut",
+      "id": "description-ui-road-next-region-shut",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ddb1e56e2bc0c1b7cbcc0c72283353000f2e6410116891a7b4e0b0445a7366cb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The next region. It opens when this region's boss is beaten.",
+        "context": "Road glossary card text for Next region (shut)"
+      }
+    },
+    "ui:road/open": {
+      "key": "ui:road/open",
+      "id": "description-ui-road-open",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:62e4fe6297f9630d3dd763cb1de861abbb8d3635c6b8bc1f0d76021445a71ad0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Open",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/open/region": {
+      "key": "ui:road/open/region",
+      "id": "description-ui-road-open-region",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:01e0483cc911cea4aab15840b8c8c05465e459b8c7af6a24532ca01a7635ada5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "This region's road is open.",
+        "context": "Road glossary card text for Open (region)"
+      }
+    },
+    "ui:road/play": {
+      "key": "ui:road/play",
+      "id": "description-ui-road-play",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:50727cf03c8d9d91ab6cedf480c349fb9bc6386b6c7aa1e257bc4fc5731804ae",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Play",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/play/text": {
+      "key": "ui:road/play/text",
+      "id": "description-ui-road-play-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6b4f31aefa4328ec6fabd31404aa9dce348bbe8edcc63f05e0e2cc02c395e0a4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Play what happens here (again, once seen).",
+        "context": "Road glossary card text for Play"
+      }
+    },
+    "ui:road/quest": {
+      "key": "ui:road/quest",
+      "id": "description-ui-road-quest",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0536813ac50d869c5b1e6dad018a3deefc383ad5509443841e1ecb607542c2da",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Quest",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/quest-to-hand-in": {
+      "key": "ui:road/quest-to-hand-in",
+      "id": "description-ui-road-quest-to-hand-in",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a8b83cca3b904debd8f6afdcef5ce8349fb5c8dd2144f86090b3f1b2b7ee466a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Quest to hand in",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/quest-to-hand-in/text": {
+      "key": "ui:road/quest-to-hand-in/text",
+      "id": "description-ui-road-quest-to-hand-in-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2535330fbb4f5f0ddd79ca111e9b7efb55a02e59d174760d6541c8f7b475960b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Hand in here: {names}.",
+        "context": "Road glossary card text for Quest to hand in"
+      }
+    },
+    "ui:road/quest/text": {
+      "key": "ui:road/quest/text",
+      "id": "description-ui-road-quest-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c846e39e2e6e462b9c40fe865ad5b831e994bc72f72de376d4d9d61bbf16a640",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Worked here: {names}.",
+        "context": "Road glossary card text for Quest"
+      }
+    },
+    "ui:road/recommended-level": {
+      "key": "ui:road/recommended-level",
+      "id": "description-ui-road-recommended-level",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a84b0e9fde8db777371b00e40198812bcc56cc7dca270c6a94db10f8a07cff97",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Recommended level",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/recommended-level/text": {
+      "key": "ui:road/recommended-level/text",
+      "id": "description-ui-road-recommended-level-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6fa50759086f39ac4c69276fa7ff11894d1ae3f489799f7adf00b9286ae7f9b3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The level your party should be to win this battle comfortably.",
+        "context": "Road glossary card text for Recommended level"
+      }
+    },
+    "ui:road/replay": {
+      "key": "ui:road/replay",
+      "id": "description-ui-road-replay",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c7e937681337dc233200e43220b8abc5da7fee3be76162de21173e9f2ce28f83",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Replay",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/replay/text": {
+      "key": "ui:road/replay/text",
+      "id": "description-ui-road-replay-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:46e9aa50d423d1393451cd7f6ec0d65176b5be4213aeb7e8e3a53e52d09b8a67",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Fight this battle again: full XP, gold and drops again.",
+        "context": "Road glossary card text for Replay"
+      }
+    },
+    "ui:road/rest": {
+      "key": "ui:road/rest",
+      "id": "description-ui-road-rest",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:879de7fe164854e3526eb585ae88c1dad171bbb6e688bbce8e554e7968279f54",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Rest",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/rest-at-camp": {
+      "key": "ui:road/rest-at-camp",
+      "id": "description-ui-road-rest-at-camp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:223b8ae1d8771f21b2579ab5727b0866f66ea5b419d61f00bb7c0e8fd0e8c40a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Rest at camp",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/rest-at-camp/text": {
+      "key": "ui:road/rest-at-camp/text",
+      "id": "description-ui-road-rest-at-camp-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:204f7b50dc7b9c79eb957479b493f74e4f5bee3f81bf686ca8493d8cb93af484",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Rest at your camp for free: every hero to full, and it becomes the checkpoint.",
+        "context": "Road glossary card text for Rest at camp"
+      }
+    },
+    "ui:road/rest/text": {
+      "key": "ui:road/rest/text",
+      "id": "description-ui-road-rest-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7c45fcaf5965e0783bc91e7a43c4e7b19a53a2c5bf6eca61bb29e68b491af57a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Rest here for free: every hero to full, and this becomes the checkpoint.",
+        "context": "Road glossary card text for Rest"
+      }
+    },
+    "ui:road/road": {
+      "key": "ui:road/road",
+      "id": "description-ui-road-road",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:be184bc9ef609248e2a103587b858ebecab22c285d5389b89fd8a63144b62a9a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Road",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/road/text": {
+      "key": "ui:road/road/text",
+      "id": "description-ui-road-road-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bff74e324aad78408c6183566a4d0d14abc0f0741919f22d8f3b277f536679da",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A quiet stretch of road.",
+        "context": "Road glossary card text for Road"
+      }
+    },
+    "ui:road/set-battle": {
+      "key": "ui:road/set-battle",
+      "id": "description-ui-road-set-battle",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:237db568f407e1521be5acc1ff3bac4b0a926aecb8c0b8611143617dc908fd0b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Set battle",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/set-battle/text": {
+      "key": "ui:road/set-battle/text",
+      "id": "description-ui-road-set-battle-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a412a07c090164192647791919b97023ae725fe6b54b68277492e322c1ec5ad8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A fight that blocks the road. Win it to pass; a win is a checkpoint.",
+        "context": "Road glossary card text for Set battle"
+      }
+    },
+    "ui:road/settlement": {
+      "key": "ui:road/settlement",
+      "id": "description-ui-road-settlement",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4291df28922731c103cc2ebed459ae6f0e991358ddead82f1b482b4be1292da5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Settlement",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/settlement/icon": {
+      "key": "ui:road/settlement/icon",
+      "id": "description-ui-road-settlement-icon",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9aa01d8c6dc1ddebf3c290a4ef8a278909fdf5e6a7ad095985c9c3b94c2cd577",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A settlement on the road: rest, trade, eat and talk. Resting here makes you Well Rested.",
+        "context": "Road glossary card text for Settlement (icon)"
+      }
+    },
+    "ui:road/settlement/reach": {
+      "key": "ui:road/settlement/reach",
+      "id": "description-ui-road-settlement-reach",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4244bcf10823d5d1d08b080c8fd56a8012025fc236031b9a9118db26017766a1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A town on the road. Reaching it rests the party to full and makes it this region's checkpoint; resting here again is free.",
+        "context": "Road glossary card text for Settlement (reach)"
+      }
+    },
+    "ui:road/settlement/sheet": {
+      "key": "ui:road/settlement/sheet",
+      "id": "description-ui-road-settlement-sheet",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:222cd3b689312b4a0ef832a8cbd91ed9816f613262ced99948441f34a0719484",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A settlement on the road: rest, trade and talk. Reaching one is a checkpoint.",
+        "context": "Road glossary card text for Settlement (sheet)"
+      }
+    },
+    "ui:road/side-road": {
+      "key": "ui:road/side-road",
+      "id": "description-ui-road-side-road",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:40690ddfc0ee2476baad29bd362431e6fcd384d3edfe2654fcad5c645b644b69",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Side road",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/side-road/text": {
+      "key": "ui:road/side-road/text",
+      "id": "description-ui-road-side-road-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c5686e515b20d3ab507f75883d2e3f95de9cd6bf12f8768d97268f28169be2a3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Someone or something here may need your help.",
+        "context": "Road glossary card text for Side road"
+      }
+    },
+    "ui:road/step-here": {
+      "key": "ui:road/step-here",
+      "id": "description-ui-road-step-here",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d37acbf8dca52363758558ce839004bb52a100569846362bac5ca510f5a1068c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Step here",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/step-here/stop": {
+      "key": "ui:road/step-here/stop",
+      "id": "description-ui-road-step-here-stop",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e4afbd8b6c069eb0292052017fca3ddef160c84f7b0c68e93c5d0773a3a37194",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Step onto this stop of the road.",
+        "context": "Road glossary card text for Step here (stop)"
+      }
+    },
+    "ui:road/step-here/text": {
+      "key": "ui:road/step-here/text",
+      "id": "description-ui-road-step-here-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:33a9f46a308879825b3a77ce4f1eefeb71d9be4111dd35c66ede7103b6544bd8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Step onto this space. It pays out what it holds, and a fight may spring here.",
+        "context": "Road glossary card text for Step here"
+      }
+    },
+    "ui:road/story": {
+      "key": "ui:road/story",
+      "id": "description-ui-road-story",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:625cab160b1b247c7f58efb8f0eb09bac7e1db0339e2a1aa98e62035bfc7f5fb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Story",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/story/text": {
+      "key": "ui:road/story/text",
+      "id": "description-ui-road-story-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b993a6c644a0a8b241962757e49f7137c40cfe3f5ea6371d4da0b0b9530d11ec",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Something happens here on the way.",
+        "context": "Road glossary card text for Story"
+      }
+    },
+    "ui:road/town": {
+      "key": "ui:road/town",
+      "id": "description-ui-road-town",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:aac29b122464c6e583eaf9895f32a93a91387e167aa5709066798aec4936ffae",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Town",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/town/tag": {
+      "key": "ui:road/town/tag",
+      "id": "description-ui-road-town-tag",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:907267e339cf1d1ed07731685e9885384cbeeca7bc4a4c7c6369b41ff43b873a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A settlement: rest, trade, eat and take quests.",
+        "context": "Road glossary card text for Town (tag)"
+      }
+    },
+    "ui:road/training-ground": {
+      "key": "ui:road/training-ground",
+      "id": "description-ui-road-training-ground",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ec4e1bd1690f7beffc7d61f3c1876b7f4c7dfd050eeb4f1cc46a86fcd1fe7c0b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Training ground",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/training-ground/text": {
+      "key": "ui:road/training-ground/text",
+      "id": "description-ui-road-training-ground-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5a7df9e010cb04a1db9c4727d428930dd7d8d162d9df75ee91d2f449af6f3889",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A place to sharpen your party. It pays experience again after a few steps elsewhere.",
+        "context": "Road glossary card text for Training ground"
+      }
+    },
+    "ui:road/treasure": {
+      "key": "ui:road/treasure",
+      "id": "description-ui-road-treasure",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:63ca9abd71881e75666fd8f9b7c1a381ac1d55ead724e0e6e10ea5f42e1312bc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Treasure",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/treasure/text": {
+      "key": "ui:road/treasure/text",
+      "id": "description-ui-road-treasure-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ef34fdfcf65eeff8addad85a54a2749d983fd6cf6bd1e0ea52c103cf8a573e73",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Something worth taking lies here. It can be found once.",
+        "context": "Road glossary card text for Treasure"
+      }
+    },
+    "ui:road/true-wound": {
+      "key": "ui:road/true-wound",
+      "id": "description-ui-road-true-wound",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:00b2aa2d179231fcad981bb3091903ded0006e098b7805ccfa176f3458c8e6ed",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "True wound",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/true-wound/text": {
+      "key": "ui:road/true-wound/text",
+      "id": "description-ui-road-true-wound-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:032c80594780b9d1a45a2271b1822e55a57d0b8837234b69827e7d7f7b790fe5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A hero knocked out takes a true wound: less max HP until a settlement heals it.",
+        "context": "Road glossary card text for True wound"
+      }
+    },
+    "ui:road/unexplored": {
+      "key": "ui:road/unexplored",
+      "id": "description-ui-road-unexplored",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8a4c0a31b0b274bd0c7e8922ef69449fed0afa1083cf8c6125fb770643af783b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Unexplored",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/unexplored/spot": {
+      "key": "ui:road/unexplored/spot",
+      "id": "description-ui-road-unexplored-spot",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:018ed2cbfb6fbfe27ad014401faddf2594d1ef40a45c918eb88bf0986e7f1170",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A spot on the road you haven't seen yet. Walk closer to make it out.",
+        "context": "Road glossary card text for Unexplored (spot)"
+      }
+    },
+    "ui:road/unexplored/text": {
+      "key": "ui:road/unexplored/text",
+      "id": "description-ui-road-unexplored-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9dfed86776eaea896c9aa73115424332902a14f33951ab964019c39ed829172d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A space you haven't seen yet. Walk closer to make it out.",
+        "context": "Road glossary card text for Unexplored"
+      }
+    },
+    "ui:road/walk-on": {
+      "key": "ui:road/walk-on",
+      "id": "description-ui-road-walk-on",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:eb5b1968c6f6d89612d906f1c84bb8caef7f9c7ce1994b6e5b3d599c09473f4f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Walk on",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/walk-on/far": {
+      "key": "ui:road/walk-on/far",
+      "id": "description-ui-road-walk-on-far",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9530de447d077e59407ea8e603d63bc9ec87efc39a50a9be834462bf6dca3705",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The road is walked one space at a time: use Walk on under the road.",
+        "context": "Road glossary card text for Walk on (far)"
+      }
+    },
+    "ui:road/walk-on/shut": {
+      "key": "ui:road/walk-on/shut",
+      "id": "description-ui-road-walk-on-shut",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b4d0aaa066caabd604dae25a354f79e3e89f5ccb71d7432f76c461fc4cfb6781",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The way on is shut for now: win the battle or set piece ahead, or this is the road's end.",
+        "context": "Road glossary card text for Walk on (shut)"
+      }
+    },
+    "ui:road/walk-on/text": {
+      "key": "ui:road/walk-on/text",
+      "id": "description-ui-road-walk-on-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d53e1f8bfc4832feb25e1ce7255027893c1872927e11e51442484d29cf0b0526",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Step the party one space on along the road. Each space may hide a fight, a find or someone on the road.",
+        "context": "Road glossary card text for Walk on"
+      }
+    },
+    "ui:road/what-lies-ahead": {
+      "key": "ui:road/what-lies-ahead",
+      "id": "description-ui-road-what-lies-ahead",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2e8d4efad013ade2b9630077609c3f8012a467d226035c042857dd60343691d4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "What lies ahead",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/what-lies-ahead/text": {
+      "key": "ui:road/what-lies-ahead/text",
+      "id": "description-ui-road-what-lies-ahead-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5a029dd34d2ced2bf65938b8a734d09be3b76ce23d8e600b44c79bdacc343c7f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Somewhere further down the road. Walk on to find out what waits there.",
+        "context": "Road glossary card text for What lies ahead"
+      }
+    },
+    "ui:road/wild": {
+      "key": "ui:road/wild",
+      "id": "description-ui-road-wild",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:327f20f5da5fcbaec6fa13a3ec9b0c63013fc859210fad45ab1ea3c35b230d2a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Wild",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/wild/text": {
+      "key": "ui:road/wild/text",
+      "id": "description-ui-road-wild-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2d514ac59ab92380f274b33627f2ac673991f8a2e1b1dc85d8f38a0193583d4b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Foes roam here: passing through may spring an ambush. Right after you beat them it is rare; a rest at a camp or settlement brings them back.",
+        "context": "Road glossary card text for Wild"
+      }
+    },
+    "ui:road/you-are-here": {
+      "key": "ui:road/you-are-here",
+      "id": "description-ui-road-you-are-here",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3e5cb63829665b9fe2266a932bb9f50c673582d072209361bfd4862cd14d499e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "You are here",
+        "context": "Road glossary card term"
+      }
+    },
+    "ui:road/you-are-here/text": {
+      "key": "ui:road/you-are-here/text",
+      "id": "description-ui-road-you-are-here-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a7b9b70b6af4c9d727a9dedc49eb787a262ec7087cefd4795a8f450cc5a43b36",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Where your party stands on this road.",
+        "context": "Road glossary card text for You are here"
+      }
+    },
     "ui:save/failed": {
       "key": "ui:save/failed",
       "id": "description-ui-save-failed",
@@ -48821,6 +50165,48 @@
         "context": "toast: tapping a region stop not yet revealed"
       }
     },
+    "ui:travel/ambush": {
+      "key": "ui:travel/ambush",
+      "id": "description-ui-travel-ambush",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ac51469b8d8d74b9aaf63bff2925dd9616d04da01f7f18a3e121c7542b5f6f9d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Ambush!",
+        "context": "Road encounter toast"
+      }
+    },
+    "ui:travel/ambush-quest": {
+      "key": "ui:travel/ambush-quest",
+      "id": "description-ui-travel-ambush-quest",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e8a6652fac8deef60ac2e449d3f43d6d186fec0764cec9785dbfc581e200e76f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Ambush! These are foes a quest of yours asks for.",
+        "context": "Road encounter toast"
+      }
+    },
+    "ui:travel/asks-help": {
+      "key": "ui:travel/asks-help",
+      "id": "description-ui-travel-asks-help",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0ed4a5df870c458098d06fcb0f11bb2f6a30ee795e5abac2300dbd9999170792",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Someone here asks for help: see Requests",
+        "context": "Road payout part"
+      }
+    },
     "ui:travel/beat-boss": {
       "key": "ui:travel/beat-boss",
       "id": "description-ui-travel-beat-boss",
@@ -48835,6 +50221,244 @@
         "context": "toast: the next region is still locked"
       }
     },
+    "ui:travel/beyond": {
+      "key": "ui:travel/beyond",
+      "id": "description-ui-travel-beyond",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:26763dd3a6153577b4448621c913226fb1d485298abd9987d4af78fd40c7c90a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Beyond: {name}",
+        "context": "Region travel (Journey road) next region bar, locked"
+      }
+    },
+    "ui:travel/camp-free": {
+      "key": "ui:travel/camp-free",
+      "id": "description-ui-travel-camp-free",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cff5bace35d469585b414ed41cd7591123c565d8f708c251bccf97520df3ff25",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Camp here again: free",
+        "context": "Camp here commit line"
+      }
+    },
+    "ui:travel/camp-free-relock": {
+      "key": "ui:travel/camp-free-relock",
+      "id": "description-ui-travel-camp-free-relock",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f6f2077a7e93ce245a2cc94c2d12b20f22ee275918a8dc702a704c8f25ff966f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Camp here again: free · {n} stops past it lock again",
+        "context": "Camp here commit line"
+      }
+    },
+    "ui:travel/camp-free-relock-one": {
+      "key": "ui:travel/camp-free-relock-one",
+      "id": "description-ui-travel-camp-free-relock-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8244b7baffe7eafdb0a1e0ff15781ed3ca66a697da65fcba41a6eea516f18c9c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Camp here again: free · {n} stop past it locks again",
+        "context": "Camp here commit line"
+      }
+    },
+    "ui:travel/camp-kit": {
+      "key": "ui:travel/camp-kit",
+      "id": "description-ui-travel-camp-kit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:da4fa1dd5689ab937351dd43e8824d5a15ac26f287d6ef021d836ac369a1c2cd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Spend 1 Camp Kit (you have {kits})",
+        "context": "Make camp commit line"
+      }
+    },
+    "ui:travel/camp-kit-relock": {
+      "key": "ui:travel/camp-kit-relock",
+      "id": "description-ui-travel-camp-kit-relock",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7aaf8124ae762a04a248df2e1cf0c51045df0b9acd55b5b2db96a7af47fae957",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Spend 1 Camp Kit (you have {kits}) · {n} stops past it lock again",
+        "context": "Camp here commit line"
+      }
+    },
+    "ui:travel/camp-kit-relock-one": {
+      "key": "ui:travel/camp-kit-relock-one",
+      "id": "description-ui-travel-camp-kit-relock-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:03bbed7a20829dcbcdf7d2d20009db134c79a5b25ff2f5962669f9108d1492e9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Spend 1 Camp Kit (you have {kits}) · {n} stop past it locks again",
+        "context": "Camp here commit line"
+      }
+    },
+    "ui:travel/camp-made": {
+      "key": "ui:travel/camp-made",
+      "id": "description-ui-travel-camp-made",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c036676d1838aa3b086ef6c5a2dfdfe13ae527d591218166c387fd54299ed40b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A camp is made here.",
+        "context": "Region travel stop sheet"
+      }
+    },
+    "ui:travel/cant-make-out": {
+      "key": "ui:travel/cant-make-out",
+      "id": "description-ui-travel-cant-make-out",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:16ece9e9bdaa507a0aeb1b680cc6d7861dca0daf30b3a941ec810c08a4d81e3b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "You can't make it out from here.",
+        "context": "Region travel stop sheet, unexplored space"
+      }
+    },
+    "ui:travel/explored": {
+      "key": "ui:travel/explored",
+      "id": "description-ui-travel-explored",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6abb1a0584dc43a095ea4df6e53fedfe1cdc72d8365d7ce811a2774cb8141884",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Explored",
+        "context": "Region travel stop sheet button, already explored"
+      }
+    },
+    "ui:travel/fight": {
+      "key": "ui:travel/fight",
+      "id": "description-ui-travel-fight",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3f001c7ce24d62a50479ef64893cecfdc7b400768c68e7336b8a3896e156812d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Fight",
+        "context": "Region travel stop sheet button"
+      }
+    },
+    "ui:travel/food-carried": {
+      "key": "ui:travel/food-carried",
+      "id": "description-ui-travel-food-carried",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:266a64fcc1df0e7dae1e7b59627159459a21beb7a72362a5f460c2808bc6f884",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "+{n} Food from the game",
+        "context": "Road battle won note"
+      }
+    },
+    "ui:travel/found": {
+      "key": "ui:travel/found",
+      "id": "description-ui-travel-found",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:60f82e602bc463606d98e3264fa3bfa5a353a7541ae320423da4ebf7001fd572",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Found: {list}",
+        "context": "Road payout toast; {list} joins the parts"
+      }
+    },
+    "ui:travel/level-waves": {
+      "key": "ui:travel/level-waves",
+      "id": "description-ui-travel-level-waves",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:214b0c0ac641ff111bfa451e00fb8b3c391675941d1008ddc483ee9a2edf7dbd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Lv {level} · {n} waves",
+        "context": "Region travel stop sheet, battle"
+      }
+    },
+    "ui:travel/not-reached": {
+      "key": "ui:travel/not-reached",
+      "id": "description-ui-travel-not-reached",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e32d87172c1084e6ef1e2d50eb9a9394c7f3a896671e741306be3671eb40e134",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Not yet reached.",
+        "context": "Region travel stop sheet, settlement"
+      }
+    },
+    "ui:travel/nothing-found": {
+      "key": "ui:travel/nothing-found",
+      "id": "description-ui-travel-nothing-found",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f2716e067e268f24e07a8d63573704aff6a822abb1c7a29dae6e04680c721243",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nothing to find, but the view was worth the stop.",
+        "context": "Explore toast"
+      }
+    },
+    "ui:travel/nothing-left": {
+      "key": "ui:travel/nothing-left",
+      "id": "description-ui-travel-nothing-left",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7743f04cde647b94183904c7cf0dbc5b6c64b5361cc2b28754b8a5bd39f8abbb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nothing left here.",
+        "context": "Road payout toast"
+      }
+    },
     "ui:travel/nothing-waits": {
       "key": "ui:travel/nothing-waits",
       "id": "description-ui-travel-nothing-waits",
@@ -48847,6 +50471,314 @@
       "payload": {
         "short": "Nothing waits here yet.",
         "context": "toast: a travel space with no battle"
+      }
+    },
+    "ui:travel/on-road-battle": {
+      "key": "ui:travel/on-road-battle",
+      "id": "description-ui-travel-on-road-battle",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:64e335956a22bdfb2fcfd5dddb6e2fcae7d5db14648a33930c4252fd144f3b5d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A battle on this road.",
+        "context": "Region travel (Journey road) stop tap tip"
+      }
+    },
+    "ui:travel/on-road-boss": {
+      "key": "ui:travel/on-road-boss",
+      "id": "description-ui-travel-on-road-boss",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:73a5a14f8d86685262a568cae1fafb63fdc792430d52e61f6413999fee8be695",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "This region's boss. Beat it to open the next region.",
+        "context": "Region travel (Journey road) boss stop tap tip"
+      }
+    },
+    "ui:travel/on-road-settlement": {
+      "key": "ui:travel/on-road-settlement",
+      "id": "description-ui-travel-on-road-settlement",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:070990d4d47fc0b271f3630d72109b442d962f4324a26dae01ef1af2b092cea8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A settlement on this road.",
+        "context": "Region travel (Journey road) stop tap tip"
+      }
+    },
+    "ui:travel/on-to": {
+      "key": "ui:travel/on-to",
+      "id": "description-ui-travel-on-to",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:44e48f5bed5205d819560558494d0946adbcf448faa09feb780c088e28122d8d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "On to {name}",
+        "context": "Region travel (Journey road) next region bar, open"
+      }
+    },
+    "ui:travel/party-here": {
+      "key": "ui:travel/party-here",
+      "id": "description-ui-travel-party-here",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b88df6ae7baf6d408160e660bd48e52571206fd178901a44531b702b856a10cf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Your party stands here.",
+        "context": "Region travel stop sheet"
+      }
+    },
+    "ui:travel/points-each": {
+      "key": "ui:travel/points-each",
+      "id": "description-ui-travel-points-each",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2ad2f94cd8a2a12dbfdb2391e49796733a07b6a938d68e85750f39d131daf656",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{points} each",
+        "context": "Road payout part; {points} is hex/points"
+      }
+    },
+    "ui:travel/reached-level": {
+      "key": "ui:travel/reached-level",
+      "id": "description-ui-travel-reached-level",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4de95198da4c02c1274d63208c532b56614ac6cb1f55f84fdc252648c9e00376",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} reached Lv {level}",
+        "context": "Road payout part"
+      }
+    },
+    "ui:travel/region-gone": {
+      "key": "ui:travel/region-gone",
+      "id": "description-ui-travel-region-gone",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:64efa33713ccd6448ac1cd2ab3b2ac47f9c4fdfc109b4617dce90bb7a12e8cc8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "That region is gone.",
+        "context": "Region travel (Journey road), region missing"
+      }
+    },
+    "ui:travel/regrowing": {
+      "key": "ui:travel/regrowing",
+      "id": "description-ui-travel-regrowing",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:918fbf711daed941b94a9c247dfe309143b2bd2ba9f01136c6946d374f3d70d7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Picked clean. It will grow back after a few more steps.",
+        "context": "Road payout toast"
+      }
+    },
+    "ui:travel/replay-level": {
+      "key": "ui:travel/replay-level",
+      "id": "description-ui-travel-replay-level",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d5f7dbc8b6c9041d08e2155300ce77754c1a72ee32fc03b5037ea9de02b4d164",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Replay · Lv {level}",
+        "context": "Region travel stop sheet, cleared battle"
+      }
+    },
+    "ui:travel/request": {
+      "key": "ui:travel/request",
+      "id": "description-ui-travel-request",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:87ba41cf055f45d155a80a7f78b4d0d9d4a11da0c2e709a4a6cbb3fa36dd395b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{hero}'s request",
+        "context": "Hero request tap tip title"
+      }
+    },
+    "ui:travel/request-drops": {
+      "key": "ui:travel/request-drops",
+      "id": "description-ui-travel-request-drops",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:93e61ebfc485dd24748aafb689106bb47c8a5064a1d930d31ef896f17ee3f3ca",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{item} drops here",
+        "context": "Region travel stop sheet, hero request row"
+      }
+    },
+    "ui:travel/request-held": {
+      "key": "ui:travel/request-held",
+      "id": "description-ui-travel-request-held",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4936a8baecf1b6e50f9b72c3dc2bada6ab02c9a2f1a7cd4312a9306ca44bd9cc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "You carry {item}. {hero} waits here: win with {hero} standing and their trust full to hand it over, and they join.",
+        "context": "Hero request tap tip, item carried"
+      }
+    },
+    "ui:travel/request-source": {
+      "key": "ui:travel/request-source",
+      "id": "description-ui-travel-request-source",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5c49830f02aced791f1496ef8a7db2d2412e1d6949f8c0ca2c0f35fbcdcbb53b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{item} drops here. {hero} asked for it: carry it back to where you met them.",
+        "context": "Hero request tap tip, where the item drops"
+      }
+    },
+    "ui:travel/request-wait": {
+      "key": "ui:travel/request-wait",
+      "id": "description-ui-travel-request-wait",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:49eea1048a07da1ff5c7e065e96fb18c3e3b63c20eede7137856e3c51b4b7aed",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{hero} waits here for {item}. Find it further on the road, then bring it back.",
+        "context": "Hero request tap tip"
+      }
+    },
+    "ui:travel/request-waits": {
+      "key": "ui:travel/request-waits",
+      "id": "description-ui-travel-request-waits",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6ba46a2acc4f55178806a7726d9455313288d628af1054741fc7231ff9d0a7ed",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{hero} waits here",
+        "context": "Region travel stop sheet, hero request row"
+      }
+    },
+    "ui:travel/rest-at": {
+      "key": "ui:travel/rest-at",
+      "id": "description-ui-travel-rest-at",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:76f30cc395dd6437b3b095def9a7f0d4d567a251be9ca39b952cb0f0935c22d3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Rest at {name}? Every hero heals to full and it becomes the checkpoint. {n} stops past it lock again.",
+        "context": "Rest confirm at a settlement"
+      }
+    },
+    "ui:travel/rest-at-none": {
+      "key": "ui:travel/rest-at-none",
+      "id": "description-ui-travel-rest-at-none",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f0577cf4fa1cd93136f5b74743393b02097b0996a9b01015ea346fb5b8a25fdf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Rest at {name}? Every hero heals to full and it becomes the checkpoint. Nothing past it locks again.",
+        "context": "Rest confirm at a settlement"
+      }
+    },
+    "ui:travel/rest-at-one": {
+      "key": "ui:travel/rest-at-one",
+      "id": "description-ui-travel-rest-at-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1b016a599c145a88f38c11843f43a643830c2ed48f2231aebaca91a18a31a5f5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Rest at {name}? Every hero heals to full and it becomes the checkpoint. {n} stop past it locks again.",
+        "context": "Rest confirm at a settlement"
+      }
+    },
+    "ui:travel/rest-camp": {
+      "key": "ui:travel/rest-camp",
+      "id": "description-ui-travel-rest-camp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:11d5f32d686e5538d4471097bc2db8b1ff075158fd41946575fbd69e3f384a7a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Rest at camp? Every hero heals to full and it becomes the checkpoint. {n} stops past it lock again.",
+        "context": "Rest confirm at a camp"
+      }
+    },
+    "ui:travel/rest-camp-none": {
+      "key": "ui:travel/rest-camp-none",
+      "id": "description-ui-travel-rest-camp-none",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:132c82873083a0a1151b5e3dca8a5c1cce6f078cf18fcdbcbd3171486d3cac95",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Rest at camp? Every hero heals to full and it becomes the checkpoint. Nothing past it locks again.",
+        "context": "Rest confirm at a camp"
+      }
+    },
+    "ui:travel/rest-camp-one": {
+      "key": "ui:travel/rest-camp-one",
+      "id": "description-ui-travel-rest-camp-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b66798bd486a460b636906bb61786742e82ec1815d6af1c251a1b91b810893c4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Rest at camp? Every hero heals to full and it becomes the checkpoint. {n} stop past it locks again.",
+        "context": "Rest confirm at a camp"
       }
     },
     "ui:travel/road-closed": {
@@ -48875,6 +50807,230 @@
       "payload": {
         "short": "The road is quiet here.",
         "context": "toast: the space's encounter roll came up empty"
+      }
+    },
+    "ui:travel/spaces-away": {
+      "key": "ui:travel/spaces-away",
+      "id": "description-ui-travel-spaces-away",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8593b2eb52670872b32718acfae6a610f3d1ba04af294e8b2946334a3a0ad4bc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} spaces away: walk on one space at a time to reach it.",
+        "context": "Region travel stop sheet, a far stop"
+      }
+    },
+    "ui:travel/spoils": {
+      "key": "ui:travel/spoils",
+      "id": "description-ui-travel-spoils",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1737f55a0476cb843e7dbde2671b8751739167f21158c4001185e88c26d4725a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Spoils: {items}",
+        "context": "Road battle won note"
+      }
+    },
+    "ui:travel/taken": {
+      "key": "ui:travel/taken",
+      "id": "description-ui-travel-taken",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:afebf2adfc9ab2a11ab04672ff102b9f53d0a4412253e0e90c7cce8ac93db06f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Already taken.",
+        "context": "Region travel stop sheet, treasure taken"
+      }
+    },
+    "ui:travel/terrain": {
+      "key": "ui:travel/terrain",
+      "id": "description-ui-travel-terrain",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:00bd3bd8cb870f3d2424769f2a049fc58c1b7ad8e6ea9ff56ff3d5284ead46e8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The road runs through {terrain} here.",
+        "context": "Region travel (Journey road) terrain tap tip; {terrain} is lower case"
+      }
+    },
+    "ui:travel/terrain-hidden": {
+      "key": "ui:travel/terrain-hidden",
+      "id": "description-ui-travel-terrain-hidden",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a1f1f21d3587027101c2d27c8f93f2e7a2926eb2fde1992b6a7b1fb29517ada6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The road runs through {terrain} here. What waits there you can't make out yet.",
+        "context": "Region travel (Journey road) terrain tap tip, space not revealed"
+      }
+    },
+    "ui:travel/unusual": {
+      "key": "ui:travel/unusual",
+      "id": "description-ui-travel-unusual",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5b7bfe297c5318c21e0cf7d7af8280687c41ed456185ed54bbe5dc468f84cda9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Something unusual is here.",
+        "context": "Region travel stop sheet, mystery space"
+      }
+    },
+    "ui:travel/visited": {
+      "key": "ui:travel/visited",
+      "id": "description-ui-travel-visited",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ae57f979fc082cda7cfa13d080c7aca5b7d3821d4e2c4ef12c8b0015c596cf66",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Visited: rest here again for free.",
+        "context": "Region travel stop sheet, settlement"
+      }
+    },
+    "ui:travel/woke": {
+      "key": "ui:travel/woke",
+      "id": "description-ui-travel-woke",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6011b636c10cec7eecfe299a64805a3bba09bdd26a378bfd0a4a8a58e3d2e9a8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The party fell back to where it stood before the fight. Only that fight is lost: everything before it is kept.",
+        "context": "Road battle lost note"
+      }
+    },
+    "ui:travel/won-open": {
+      "key": "ui:travel/won-open",
+      "id": "description-ui-travel-won-open",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7b4e389d58145972cb3499ca100a01e79b6a1a30e39aa8e1177b2b7f8fb4a73a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Won: the way is open.",
+        "context": "Region travel stop sheet, set battle won"
+      }
+    },
+    "ui:travel/wound-line": {
+      "key": "ui:travel/wound-line",
+      "id": "description-ui-travel-wound-line",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c336388b56ba4bb689ccba557a14cbd612f6ec2c1bc330b6ac27ecb63e75803b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name}: {n} wounds, max HP {max} of {base}.",
+        "context": "Region travel (Journey road) wounds tap tip, one line per hero"
+      }
+    },
+    "ui:travel/wound-line-one": {
+      "key": "ui:travel/wound-line-one",
+      "id": "description-ui-travel-wound-line-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:93624bc2bb7ced30bc3241c542c3abb17bb6270855d2bf6d27369220f6130ba4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name}: {n} wound, max HP {max} of {base}.",
+        "context": "Region travel (Journey road) wounds tap tip, one line per hero"
+      }
+    },
+    "ui:travel/wounded": {
+      "key": "ui:travel/wounded",
+      "id": "description-ui-travel-wounded",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d391308ffc1e816119a12929612939599b3764304aa8db5b5b9296c7c5afc3e4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Wounded: {who} · Heals at a settlement: next is {town}",
+        "context": "Region travel (Journey road) wounds banner; {who} lists heroes and wound badges"
+      }
+    },
+    "ui:travel/wounded-none": {
+      "key": "ui:travel/wounded-none",
+      "id": "description-ui-travel-wounded-none",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3a68f434813edc87e65c455016e5f30dd3d1d1dd4fc5e53d5c683959c01c101f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Wounded: {who} · Heals at a settlement: none left on this road",
+        "context": "Region travel (Journey road) wounds banner, no settlement left"
+      }
+    },
+    "ui:travel/wounds-heal": {
+      "key": "ui:travel/wounds-heal",
+      "id": "description-ui-travel-wounds-heal",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4f4701bc4bc9daf1f7a426139791809bd914ac51657db6fb4646ddb6250aeef5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{lines} Reaching {town} heals them all.",
+        "context": "Region travel (Journey road) wounds tap tip; {lines} are the hero lines"
+      }
+    },
+    "ui:travel/wounds-heal-none": {
+      "key": "ui:travel/wounds-heal-none",
+      "id": "description-ui-travel-wounds-heal-none",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:aae0474b7fd09802ddcf1464fd793f684a42b464708cbfff4bce20df91b687de",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{lines} No settlement is left on this road: the next region's heals them.",
+        "context": "Region travel (Journey road) wounds tap tip, no settlement left"
+      }
+    },
+    "ui:travel/xp-each": {
+      "key": "ui:travel/xp-each",
+      "id": "description-ui-travel-xp-each",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3bd52177e7b540f70b17ca56a0d5a8442cf0ac896d376928d365c48c812866a6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} XP each",
+        "context": "Road payout part"
       }
     },
     "ui:turn/banner": {
