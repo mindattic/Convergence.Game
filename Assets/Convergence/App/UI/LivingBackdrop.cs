@@ -15,7 +15,7 @@ namespace Convergence.App
     ///
     /// GG-T670: behind the Somnolith runs the wake of debris it drags across the sky (<see cref="DebrisDef"/>), and now
     /// and then the Aetherain falls from it, glints of aether dust drifting down over the landscape
-    /// (<see cref="AetherainDef"/>). Reduce Motion holds the wake still and skips the Aetherain.
+    /// (<see cref="AetherainDef"/>). Reduce Motion holds the wake still and hides the Aetherain.
     ///
     /// GG-T681: a stage of separate layers, each with a depth (Content/sky.json Parallax.Depths): the sky plate, the Moon
     /// (a live 3D body, <see cref="MoonRig"/>), the Somnolith and its debris (<see cref="SomnolithRig"/>), the drifting shards
@@ -61,8 +61,7 @@ namespace Convergence.App
                 bg.style.backgroundImage = new StyleBackground(tex);
                 return;
             }
-            new LivingBackdrop(bg, theme, tex, skyTex, content.BackdropLayers[stem], content.Sky,
-                app.Settings != null && app.Settings.ReduceMotion);
+            new LivingBackdrop(bg, theme, tex, skyTex, content.BackdropLayers[stem], content.Sky);
         }
 
         private sealed class Shard
@@ -113,15 +112,19 @@ namespace Convergence.App
         private readonly BackdropLayerDef layer;
         private readonly StageDepthsDef depth;
         private readonly float aspect, moonAspect, somAspect, somSize, start;
-        private readonly bool still, live, liveMoon;
+        private readonly bool live, liveMoon;
+        /// <summary>GG-T3199: Reduce Motion as the stage was last laid out and posed; the setting is read every tick, so
+        /// turning it on stills a backdrop already on screen (the title is built before any setting changes).</summary>
+        private bool laidStill, posedStill;
         private Color tint = Palette.White;
         private float w, h, skyBottom, refW;
         private float somX, somY, somR, rainTop;
         private Vector2 wakeDir, wakeAcross;
 
-        private LivingBackdrop(VisualElement bg, string theme, Texture2D fgTex, Texture2D skyTex, BackdropLayerDef layer, SkyDef def, bool still)
+        private LivingBackdrop(VisualElement bg, string theme, Texture2D fgTex, Texture2D skyTex, BackdropLayerDef layer, SkyDef def)
         {
-            this.bg = bg; this.layer = layer; this.def = def; this.still = still;
+            this.bg = bg; this.layer = layer; this.def = def;
+            laidStill = Still;
             bg.AddToClassList(RootClass);
             region = def.RegionFor(theme);
             // GG-T2949: no save keeps woken waystones any more, so the Somnolith stands at its full size.
@@ -177,11 +180,13 @@ namespace Convergence.App
             fg = Layer(fgTex);
             // The Aetherain falls in front of the landscape (still inside this backdrop, so behind every screen's content).
             rain = def.Aetherain;
-            if (!still && rain != null && rnd.NextDouble() < def.AetherainChanceFor(region)) BuildAetherain(rnd);
+            if (rain != null && rnd.NextDouble() < def.AetherainChanceFor(region)) BuildAetherain(rnd);
 
             bg.RegisterCallback<GeometryChangedEvent>(_ => Layout());
-            if (!still) bg.schedule.Execute(Tick).Every(33);
+            bg.schedule.Execute(Tick).Every(33);
         }
+
+        private static bool Still => GameApp.I != null && GameApp.I.Settings != null && GameApp.I.Settings.ReduceMotion;
 
         private static Texture2D Load(string key) => string.IsNullOrEmpty(key) ? null : Resources.Load<Texture2D>(key);
 
@@ -323,7 +328,8 @@ namespace Convergence.App
         {
             w = bg.resolvedStyle.width; h = bg.resolvedStyle.height;
             if (float.IsNaN(w) || float.IsNaN(h) || w <= 0f || h <= 0f) return;
-            float margin = still ? 0f : MaxShift() * 1.5f;
+            float margin = laidStill ? 0f : MaxShift() * 1.5f;
+            posedStill = false;
             float coverW = Mathf.Max(w, h * aspect) * (1f + 2f * margin), coverH = coverW / aspect;
             float left = (w - coverW) / 2f, top = (h - coverH) / 2f;
             foreach (var plate in new[] { sky, fg })
@@ -391,7 +397,9 @@ namespace Convergence.App
         private void Tick()
         {
             if (w <= 0f) return;
-            if (bg.panel != null) IdleFrameRate.Stir();
+            bool still = Still;
+            if (still != laidStill) { laidStill = still; Layout(); return; }
+            if (!still && bg.panel != null) IdleFrameRate.Stir();
             var t2 = bg.resolvedStyle.unityBackgroundImageTintColor;
             if (t2 != tint)
             {
@@ -399,6 +407,8 @@ namespace Convergence.App
                 foreach (var child in bg.Children()) child.style.unityBackgroundImageTintColor = tint;
                 foreach (var (el, c) in tinted) el.style.backgroundColor = (c * tint).WithA(c.a);
             }
+            if (still && posedStill) return;
+            posedStill = still;
             float t = still ? 0f : Time.realtimeSinceStartup - start;
             // The whole stage moves as one camera: a depth-1 layer shifts by `shift`, a depth-d layer by d x shift.
             var shift = still ? Vector2.zero : Shift(t);
@@ -407,9 +417,9 @@ namespace Convergence.App
             float bob = still ? 0f : Mathf.Sin(t * 0.11f) * 0.004f * h;
             var somShift = shift * depth.Somnolith + new Vector2(0f, bob);
             if (som != null) som.style.translate = new Translate(somShift.x, somShift.y);
-            TickWake(t, somShift.x, somShift.y);
-            TickGrit(t, somShift.x, somShift.y);
-            TickAetherain(t, shift * depth.Foreground);
+            TickWake(t, somShift.x, somShift.y, still);
+            TickGrit(t, somShift.x, somShift.y, still);
+            TickAetherain(t, shift * depth.Foreground, still);
             foreach (var sh in shards)
             {
                 float sw = sh.Size * refW, span = w + 2f * sw;
@@ -437,7 +447,7 @@ namespace Convergence.App
 
         /// <summary>The wake follows the Somnolith (its sway and bob); each piece drifts from the body to the far end and
         /// starts again near the body, shrinking and fading as it goes. Reduce Motion holds every piece where it began.</summary>
-        private void TickWake(float t, float followX, float followY)
+        private void TickWake(float t, float followX, float followY, bool still)
         {
             if (wake == null || debris.Count == 0) return;
             float length = wake.Length * w, spread = wake.Spread * w;
@@ -463,7 +473,7 @@ namespace Convergence.App
 
         /// <summary>GG-T734: the grit pours off the body's rim and streams down the wake faster than the bigger pieces, its
         /// trail stretching out as it goes and its streak thinning and fading toward the far end. Reduce Motion holds it.</summary>
-        private void TickGrit(float t, float followX, float followY)
+        private void TickGrit(float t, float followX, float followY, bool still)
         {
             if (wake == null || grit.Count == 0) return;
             float length = wake.Length * w, spread = wake.Spread * w;
@@ -487,11 +497,17 @@ namespace Convergence.App
             }
         }
 
-        /// <summary>The Aetherain: glints fall from the wake's band to the bottom of the screen, drifting and twinkling.</summary>
-        private void TickAetherain(float t, Vector2 follow)
+        /// <summary>The Aetherain: glints fall from the wake's band to the bottom of the screen, drifting and twinkling;
+        /// Reduce Motion hides them.</summary>
+        private void TickAetherain(float t, Vector2 follow, bool still)
         {
             float sway = follow.x;
             if (motes.Count == 0) return;
+            if (still)
+            {
+                foreach (var m in motes) m.El.style.opacity = 0f;
+                return;
+            }
             float fallTo = h;
             foreach (var m in motes)
             {
