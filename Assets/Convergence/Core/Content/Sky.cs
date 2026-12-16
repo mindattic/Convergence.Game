@@ -321,25 +321,33 @@ namespace Convergence.Core.Content
         public int Streaks = 4;
         /// <summary>Mean seconds each streak waits between falls in the last shard region; earlier regions wait longer, by
         /// the board shards' chance there (<see cref="Battle.Shards.Chance"/>).</summary>
-        public float GapSeconds = 7f;
+        public float GapSeconds = 6f;
         /// <summary>Shard width as a share of the screen width, far to near.</summary>
-        public float MinSize = 0.028f;
-        public float MaxSize = 0.07f;
+        public float MinSize = 0.04f;
+        public float MaxSize = 0.1f;
         /// <summary>Seconds a near streak takes to cross the screen top to bottom; a far one takes FarSeconds.</summary>
         public float NearSeconds = 1.3f;
         public float FarSeconds = 3.2f;
         /// <summary>Degrees the fall leans off straight down (positive leans right, the way the wake drifts).</summary>
         public float Slant = -14f;
         /// <summary>Trail length as a share of the screen height at the nearest.</summary>
-        public float Trail = 0.12f;
+        public float Trail = 0.26f;
         /// <summary>Share of far streaks that land on the horizon in a puff instead of falling out of sight.</summary>
         public float LandShare = 0.6f;
+        /// <summary>GG-T3208: share of falls rolled near (the bigger, faster, brighter half of the depth range); the rest fall far.</summary>
+        public float NearShare = 0.4f;
+        /// <summary>GG-T3208: the soft halo round a falling shard, as a multiple of its width, so it reads through the board's
+        /// tinted tiles at phone size; 0 draws none.</summary>
+        public float Glint = 3f;
+        /// <summary>GG-T3208: how far the trail, halo and puff colours are lifted toward white (0-1), so they read as light
+        /// through the board's tinted tiles rather than as more of the dusk.</summary>
+        public float Lighten = 0.45f;
         /// <summary>Tint of the farthest shard, blended to white at the nearest.</summary>
         public string FarTint = "#A096C7";
         /// <summary>Trail and puff colours, from the Somnolith art; each streak picks one (repeat to weight). They glow, so the
         /// backdrop's dimming tint is not applied to them.</summary>
         public List<string> Colors = new List<string> { "#A096C7", "#A096C7", "#B2A4D2", "#6D6EA9", "#9D6492" };
-        public float Opacity = 0.8f;
+        public float Opacity = 1f;
 
         /// <summary>Mean seconds a streak waits in shard region <paramref name="region"/> (0, a drill or the Crucible, uses
         /// region 1's): <see cref="GapSeconds"/> scaled by how much less often the board shards fall there than in the last region.</summary>
@@ -361,6 +369,9 @@ namespace Convergence.Core.Content
             if (Slant < -45f || Slant > 45f) p.Add($"sky: ShardRain Slant {Slant} must be in [-45, 45]");
             if (Trail < 0f || Trail > 0.4f) p.Add($"sky: ShardRain Trail {Trail} must be in [0, 0.4]");
             if (LandShare < 0f || LandShare > 1f) p.Add($"sky: ShardRain LandShare {LandShare} must be in [0, 1]");
+            if (NearShare < 0f || NearShare > 1f) p.Add($"sky: ShardRain NearShare {NearShare} must be in [0, 1]");
+            if (Glint < 0f || Glint > 5f) p.Add($"sky: ShardRain Glint {Glint} must be in [0, 5]");
+            if (Lighten < 0f || Lighten > 1f) p.Add($"sky: ShardRain Lighten {Lighten} must be in [0, 1]");
             if (Opacity < 0f || Opacity > 1f) p.Add($"sky: ShardRain Opacity {Opacity} must be in [0, 1]");
             SkyDef.ValidateColors(new List<string> { FarTint }, "sky: ShardRain FarTint", p);
             SkyDef.ValidateColors(Colors, "sky: ShardRain Colors", p);

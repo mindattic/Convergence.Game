@@ -69,6 +69,11 @@ namespace Convergence.Tests
             var p = new List<string>();
             rain.Validate(new SkyDef { Shards = new ShardsDef { Images = new List<string> { "Sky/somnolith-shard-00" } } }, p);
             Assert.That(p, Is.Empty);
+            rain.NearShare = 1.5f;
+            rain.Validate(new SkyDef { Shards = new ShardsDef { Images = new List<string> { "Sky/somnolith-shard-00" } } }, p);
+            Assert.That(p, Is.Not.Empty, "NearShare is a share");
+            p.Clear();
+            rain.NearShare = 0.4f;
             rain.Streaks = ShardRainDef.MaxStreaks + 1;
             rain.Validate(new SkyDef(), p);
             Assert.That(p, Is.Not.Empty, "capped, and needs the sky's shard images");

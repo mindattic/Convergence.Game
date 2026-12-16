@@ -101,7 +101,7 @@ namespace Convergence.App
             public VisualElement Shard, Trail, Glow, Puff;
             public float Start, Seconds, X0, Land, Depth, Size, Aspect, Spin, Angle0, Opacity;
             public bool Lands, Shown;
-            public Color Tint;
+            public Color Tint, Color;
         }
 
         /// <summary>One falling glint of the Aetherain (GG-T670).</summary>
@@ -434,7 +434,7 @@ namespace Convergence.App
                 tint = t2;
                 foreach (var child in bg.Children()) child.style.unityBackgroundImageTintColor = tint;
                 foreach (var (el, c) in tinted) el.style.backgroundColor = (c * tint).WithA(c.a);
-                foreach (var s in streaks) s.Shard.style.unityBackgroundImageTintColor = s.Tint * tint;
+                foreach (var s in streaks) Glow(s);
             }
             if (still && posedStill) return;
             posedStill = still;
@@ -564,7 +564,7 @@ namespace Convergence.App
                 var tex = Load(images[i % images.Count]);
                 if (tex == null) continue;
                 var c = PickColor(shardRain.Colors, rainRnd, SomnolithBlue);
-                var s = new Streak { Trail = Dot(c, false), Glow = Dot(c, false), Shard = Layer(tex), Puff = Dot(c, false), Aspect = (float)tex.height / tex.width, Shown = true };
+                var s = new Streak { Trail = Layer(Comet), Glow = Layer(Halo), Shard = Layer(tex), Puff = Layer(Halo), Color = Color.Lerp(c, Palette.White, shardRain.Lighten), Aspect = (float)tex.height / tex.width, Shown = true };
                 Reveal(s, false);
                 Roll(s, 0f);
                 s.Start = (float)rainRnd.NextDouble() * rainGap;
@@ -578,7 +578,7 @@ namespace Convergence.App
         {
             var d = shardRain;
             var r = rainRnd;
-            float k = (float)(r.NextDouble() * r.NextDouble());
+            float k = r.NextDouble() < d.NearShare ? 0.5f + 0.5f * (float)r.NextDouble() : 0.5f * (float)r.NextDouble();
             s.Depth = k;
             s.Start = t + rainGap * (0.4f + 1.2f * (float)r.NextDouble());
             s.Seconds = Mathf.Lerp(d.FarSeconds, d.NearSeconds, k) * (0.85f + 0.3f * (float)r.NextDouble());
@@ -588,10 +588,41 @@ namespace Convergence.App
             s.Land = (float)r.NextDouble();
             s.Spin = 90f * (float)(r.NextDouble() * 2 - 1);
             s.Angle0 = (float)(r.NextDouble() * 360);
-            s.Opacity = d.Opacity * Mathf.Lerp(0.45f, 1f, k);
+            s.Opacity = d.Opacity * Mathf.Lerp(0.7f, 1f, k);
             s.Tint = Color.Lerp(Palette.Hex(d.FarTint, SomnolithBlue), Palette.White, k);
-            s.Shard.style.unityBackgroundImageTintColor = s.Tint * tint;
+            Glow(s);
             Fit(s);
+        }
+
+        /// <summary>GG-T3208: a streak glows, so the backdrop's dimming tint (laid on every layer) is put back off its pieces.</summary>
+        private static void Glow(Streak s)
+        {
+            s.Shard.style.unityBackgroundImageTintColor = s.Tint;
+            s.Trail.style.unityBackgroundImageTintColor = s.Color;
+            s.Glow.style.unityBackgroundImageTintColor = s.Color;
+            s.Puff.style.unityBackgroundImageTintColor = s.Color;
+        }
+
+        /// <summary>GG-T3208: a trail that fades from nothing at its tail to full at its head (the texture's right edge) and is
+        /// soft across, and a round soft halo; both white, tinted per streak.</summary>
+        private static Texture2D comet, halo;
+        private static Texture2D Comet => comet ??= Soft(64, 16, (u, v) => Mathf.Pow(u, 1.3f) * (1f - v * v) * (1f - v * v));
+        private static Texture2D Halo => halo ??= Soft(32, 32, (u, v) => Mathf.Pow(Mathf.Clamp01(1.4f * (1f - Mathf.Sqrt(u * u + v * v))), 1.5f));
+
+        /// <summary>A white texture whose alpha is <paramref name="alpha"/>(u, v): u runs 0-1 along it, v -1-1 across, or
+        /// both -1-1 when it is square.</summary>
+        private static Texture2D Soft(int tw, int th, System.Func<float, float, float> alpha)
+        {
+            var t = new Texture2D(tw, th, TextureFormat.RGBA32, false) { name = "shard-rain", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear, hideFlags = HideFlags.DontSave };
+            for (int y = 0; y < th; y++)
+                for (int x = 0; x < tw; x++)
+                {
+                    float u = (x + 0.5f) / tw, v = (y + 0.5f) / th * 2f - 1f;
+                    if (tw == th) u = u * 2f - 1f;
+                    t.SetPixel(x, y, Palette.White.WithA(Mathf.Clamp01(alpha(u, v))));
+                }
+            t.Apply();
+            return t;
         }
 
         /// <summary>Sizes a streak's pieces for its roll and the current screen (again on every layout).</summary>
@@ -601,9 +632,10 @@ namespace Convergence.App
             float sw = s.Size * refW;
             Span(s.Shard, sw, sw * s.Aspect);
             float trail = shardRain.Trail * h * Mathf.Lerp(0.35f, 1f, s.Depth);
-            Span(s.Trail, trail, sw * 0.3f);
-            Span(s.Glow, trail * 0.35f, sw * 0.55f);
-            Span(s.Puff, sw * 2.4f, sw * 0.9f);
+            Span(s.Trail, trail, sw * 0.8f);
+            float glint = sw * shardRain.Glint;
+            Span(s.Glow, glint, glint);
+            Span(s.Puff, sw * 3f, sw * 1.2f);
         }
 
         private static void Span(VisualElement e, float width, float height)
@@ -648,10 +680,10 @@ namespace Convergence.App
                     float p = landed / PuffSeconds;
                     float px = x0 + (bottom - top) * lean;
                     s.Shard.style.opacity = 0f; s.Trail.style.opacity = 0f; s.Glow.style.opacity = 0f;
-                    s.Puff.style.translate = new Translate(px - sw * 1.2f, bottom + follow.y - sw * 0.45f);
+                    s.Puff.style.translate = new Translate(px - sw * 1.5f, bottom + follow.y - sw * 0.6f);
                     float grow = Mathf.Lerp(0.4f, 1.3f, Ease.Out(p));
                     s.Puff.style.scale = new Scale(new Vector2(grow, grow));
-                    s.Puff.style.opacity = s.Opacity * 0.7f * (1f - p);
+                    s.Puff.style.opacity = s.Opacity * (1f - p);
                     continue;
                 }
                 float x = x0 + (y - top) * lean, cy = y + follow.y;
@@ -659,8 +691,10 @@ namespace Convergence.App
                 s.Shard.style.translate = new Translate(x - sw / 2f, cy - sh / 2f);
                 s.Shard.style.rotate = new Rotate(s.Angle0 + age * s.Spin);
                 s.Shard.style.opacity = s.Opacity;
-                Behind(s.Trail, x, cy, dir, angle, trailLen, sw * 0.3f, s.Opacity * 0.5f);
-                Behind(s.Glow, x, cy, dir, angle, trailLen * 0.35f, sw * 0.55f, s.Opacity * 0.85f);
+                Behind(s.Trail, x, cy, dir, angle, trailLen, sw * 0.8f, s.Opacity);
+                float glint = sw * shardRain.Glint;
+                s.Glow.style.translate = new Translate(x - glint / 2f, cy - glint / 2f);
+                s.Glow.style.opacity = s.Opacity;
             }
         }
 
