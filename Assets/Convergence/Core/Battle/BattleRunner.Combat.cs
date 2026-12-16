@@ -127,6 +127,12 @@ namespace Convergence.Core.Battle
                 if (RootsHold(hero, next)) return false; // GG-T912: a rooted walker can't take a step
                 var occ = S.UnitAt(next);
                 if (occ != null && HeldFast(occ, next, hero)) return false; // GG-T912: nor drag a rooted occupant off its tile (GG-T882: nor a braced foe)
+                if (ArmorWalls.Blocks(occ, hero.Pos)) // GG-T3288: no slide through a standing wall; the drag stops at it
+                {
+                    Emit(new StepBlockedEvent { UnitId = hero.Id, At = next, Reason = "plate" });
+                    Callout("walled", occ.Id);
+                    return false;
+                }
                 if (occ != null && occ.IsHeavy && !occ.IsMultiTile && !occ.IsSnakeMember && !occ.IsRemains) // GG-T891
                 {
                     Emit(new StepBlockedEvent { UnitId = hero.Id, At = next, Reason = "heavy" });
@@ -596,6 +602,12 @@ namespace Convergence.Core.Battle
             if (HeldFast(t, t.Pos, caster)) return; // GG-T912; GG-T882: braced beside an Anchor Stance
             if (t.IsHeavy) { Callout("too-heavy", t.Id); return; } // GG-T891
             if (!(caster.Pos.StepToward(t.Pos) is Coord dir)) return;
+            if (t.WallOn(SideOf(t, caster)) != null) // GG-T3288: a standing wall on the struck side holds; a blow that broke it shoves
+            {
+                Emit(new StepBlockedEvent { UnitId = t.Id, At = t.Pos + dir, Reason = "plate" });
+                Callout("walled", t.Id);
+                return;
+            }
             for (int i = 0; i < tiles && t.Alive && !S.IsOver; i++)
             {
                 var next = t.Pos + dir;

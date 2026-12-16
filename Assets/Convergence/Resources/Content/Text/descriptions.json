@@ -31209,6 +31209,20 @@
         "context": "Battle callout over a unit: a wanderer's trust fills"
       }
     },
+    "ui:announce/walled": {
+      "key": "ui:announce/walled",
+      "id": "description-ui-announce-walled",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5b6daf49cc26a4ac66582c7b9300e5e69008767c1bcaf7645b76300635cbcd43",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Walled!",
+        "context": "Battle callout over a unit: a plate wall refuses a slide or a shove through its side (Combat)"
+      }
+    },
     "ui:announce/wanderer-arrives": {
       "key": "ui:announce/wanderer-arrives",
       "id": "description-ui-announce-wanderer-arrives",

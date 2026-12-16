@@ -2332,6 +2332,7 @@ UI_LINES = (
     "announce/banked",
     "announce/wanderer-arrives",
     "announce/trusts-you",
+    "announce/walled",
     "refuse/no-such-hero",
     "refuse/silenced",
     "refuse/still-charging",

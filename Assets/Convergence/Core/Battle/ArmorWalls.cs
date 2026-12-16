@@ -28,5 +28,11 @@ namespace Convergence.Core.Battle
                 default: return facing;
             }
         }
+
+        /// <summary>GG-T3288 (GG-T3275 decision 6): does a standing wall of <paramref name="occupant"/> refuse a slide in from
+        /// <paramref name="from"/>? A hero drag step, its preview, a foe's pincer swap and a knockback ask here; entering
+        /// through an open side swaps as usual. One tile only (a 2x2 is already immovable). No Rng draw.</summary>
+        public static bool Blocks(Unit occupant, Coord from) =>
+            occupant != null && !occupant.IsMultiTile && occupant.WallOn(from - occupant.Pos) != null;
     }
 }

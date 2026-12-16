@@ -88,7 +88,7 @@ namespace Convergence.Core.Rules
                     var next = mover.Pos + d;
                     if (!s.Walkable(next) || path.Contains(next) || next == origin) continue;
                     var occ = s.UnitAt(next);
-                    if (occ != null && !Swappable(occ, mover)) continue;
+                    if (occ != null && !Swappable(occ, mover, mover.Pos)) continue;
                     if (occ != null && occ.IsHero && mover.Team == Team.Enemy && !BattleConfig.EnemyPincerSwapsHeroes) continue;
                     if (mover.Team == Team.Hero && s.TrapAt(next) != null) continue; // traps bite the hero team only
                     if (s.Region.Rules.Count > 0 && RegionBoard.DangerAt(s, next, mover) > 0f) continue; // GG-T359: no walk through a rule's hazard
@@ -117,6 +117,10 @@ namespace Convergence.Core.Rules
         /// corpse or neutral (§1.1: the same units a hero drag slides through, minus the ones a foe has no business moving).</summary>
         public static bool Swappable(Unit occ, Unit mover) =>
             occ != null && occ != mover && occ.Alive && !occ.WontBudge && !occ.IsRooted && !occ.IsCorpse && !occ.IsNeutral; // GG-T891: never a Heavy one; GG-T920: nor a Rooted one
+
+        /// <summary><see cref="Swappable(Unit, Unit)"/> for a step in from <paramref name="from"/> (the mover's tile): a standing
+        /// wall on that side refuses it, any team's (GG-T3288).</summary>
+        public static bool Swappable(Unit occ, Unit mover, Coord from) => Swappable(occ, mover) && !ArmorWalls.Blocks(occ, from);
 
         /// <summary>Scores the board as it stands (the mover already on its candidate tile).</summary>
         public static (PincerPlanKind kind, float score) Evaluate(BattleState s, Unit mover, int trappedBefore)

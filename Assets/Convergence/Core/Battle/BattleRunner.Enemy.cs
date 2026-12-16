@@ -208,7 +208,7 @@ namespace Convergence.Core.Battle
             var occ = S.UnitAt(next);
             if (occ == null) return StepEnemy(enemy, next);
             if (RootsHold(enemy, next) || HeldFast(occ, next, enemy)) return false; // GG-T912; GG-T882: nor a braced hero
-            if (enemy.IsMultiTile || !enemy.Pos.IsCardinalNeighbor(next) || !PincerPlanner.Swappable(occ, enemy)) return false;
+            if (enemy.IsMultiTile || !enemy.Pos.IsCardinalNeighbor(next) || !PincerPlanner.Swappable(occ, enemy, enemy.Pos)) return false;
             var from = enemy.Pos;
             if (!Relocate(enemy, next, o => o == occ)) return false;
             Emit(new SteppedEvent { UnitId = enemy.Id, From = from, To = next });
