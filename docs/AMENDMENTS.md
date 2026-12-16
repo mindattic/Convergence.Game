@@ -2217,3 +2217,14 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
   perfect the way it was". A resting turn icon flies into the old top timeline's tray as the same diamond at 0.58 scale,
   in its four-slot lattice over one dark socket centred on the track; past four a "+N" pip counts the rest. Halos are 1.3x
   with a 0.1 swell, the recover ring 6 px at a 5 px outset. BIBLE §9 (recovery tray).
+
+## 2026-12-15 — A balanced recovery tray and a slim NOW rim (owner direction, GG-T3118)
+
+- **Was:** one or two resting icons sat in the lattice's left and top slots inside the full faint socket, so the tray read
+  lopsided; the socket showed even when nobody rested; the NOW slot glowed through a radial glow texture that read as a red
+  blob around the diamond.
+- **Now:** owner, 2026-12-15: every timeline diamond a perfect diamond centred on the track line, no clutter. The lattice
+  fills from its centre: one icon in the middle of a one-cell socket, two left and right on the track, three left, top and
+  bottom, four all four; left is still the soonest back, and the socket shows only while someone rests. The NOW slot's
+  glow is a slim 4 px diamond rim 4 px off its socket, pulsing as before, none on an empty slot. BIBLE §2.6 (prominence
+  diamond) and §9 (recovery tray).

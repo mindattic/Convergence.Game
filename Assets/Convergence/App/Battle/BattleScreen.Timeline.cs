@@ -55,6 +55,8 @@ namespace Convergence.App
         private const float ImminentHaloFloor = 0.55f, ImminentHaloSwell = 0.1f;
         /// <summary>GG-T3117: a halo's side over its diamond's span: a rim glow hugging the diamond, not a blob around it.</summary>
         private const float HaloSpan = 1.3f;
+        /// <summary>GG-T3118: the NOW slot's glow is a slim diamond rim this far off its socket, not a radial blob.</summary>
+        private const float SlotRimGap = 4f, SlotRimWidth = 4f;
         private const float ImminentFillFloor = 0.22f, ImminentFillSwing = 0.38f;
         private const float ImminentBorder = 6f, ImminentBorderSwing = 4f;
         /// <summary>GG-T672: eased ramp (0..1] for each drawn enemy-owned icon past <see cref="ReadyRampStart"/>.</summary>
@@ -80,7 +82,8 @@ namespace Convergence.App
         /// <summary>The lattice step: two ringed tray diamonds a step apart along a diagonal sit edge to edge.</summary>
         private const float TrayCell = 66f;
         private static float TrayW => 2f * TrayCell;
-        private static float TraySocketSide => TrayW / Sqrt2 + Space.S8;
+        /// <summary>GG-T3118: the socket hugs what the lattice holds: one cell for a lone icon, the whole lattice otherwise.</summary>
+        private static float TraySocketSide(int resting) => (resting == 1 ? TrayCell : TrayW) / Sqrt2 + Space.S8;
         /// <summary>Right edge of the tray: the stage's edge gutter (GUARD lives on the ability bar, GG-T1904).</summary>
         private static float TrayX1 => GameApp.StageWidth - Fit.Edge;
         private static float TrayX0 => TrayX1 - TrayW;
@@ -273,7 +276,9 @@ namespace Convergence.App
             timelineSlot.style.width = timelineSlot.style.height = SlotSpan;
             timelineSlot.style.left = Fit.Edge; timelineSlot.style.top = TrackY - SlotSpan / 2f;
             frame.Add(timelineSlot);
-            slotHalo = Halo(timelineSlot, SlotSpan);
+            slotHalo = DiamondPart(timelineSlot, "tl-slot-rim", SlotSide + 12f + 2f * (SlotRimGap + SlotRimWidth), SlotSpan);
+            SetBorder(slotHalo, Radius.R8, SlotRimWidth, Palette.Gold);
+            slotHalo.style.opacity = 0f;
             var socket = DiamondPart(timelineSlot, "tl-socket", SlotSide + 12f, SlotSpan);
             socket.style.backgroundColor = Palette.Ink.WithA(0.7f);
             SetBorder(socket, Radius.R8, 3f, Palette.Gold.WithA(0.9f));
@@ -450,7 +455,7 @@ namespace Convergence.App
             float bar = Mathf.Max(0.0001f, BattleConfig.BarSeconds);
             foreach (var (d, side, s) in delimiters) d.style.left = XOfU(s / bar) - side / 2f;
             if (trayHost != null) trayHost.style.left = TrayX1 - VanishedRoom - TrayW;
-            if (traySocket != null) traySocket.style.left = TrayX0 + TrayW / 2f - TraySocketSide / 2f;
+            SyncTraySocket();
             if (lastAt != null) LayoutIcons(lastAt);
         }
 
@@ -810,7 +815,7 @@ namespace Convergence.App
                 PlaceIcon(e, XOfU(SlideU(e.Id, at[e.Id])), TrackY, e.Id == nextActorEntry ? NextScale : 1f, 0f, now);
             for (int i = 0; i < tray.Count; i++)
             {
-                var (cx, cy) = TraySlot(i);
+                var (cx, cy) = TraySlot(i, tray.Count);
                 PlaceIcon(tray[i], cx, cy, TrayScale, 1f, now, hidden: i >= TraySlots);
             }
             SyncRestingTray(tray);
@@ -1102,12 +1107,13 @@ namespace Convergence.App
             else board.SetActiveHeroUnit(-1, HeroTurnRing);
             if (slotHalo != null)
             {
-                // The slot glows in its occupant's colour as it closes in, fully while it acts; an empty socket stays dim gold.
+                // The slot's rim glows in its occupant's colour as it closes in, fully while it acts; an empty socket has none.
                 bool lit = drawn.TryGetValue(slotEntry, out var se);
                 float k = !lit ? 0f : Mathf.Max(approach.TryGetValue(slotEntry, out var sa) ? sa.k : 0f, slotEntry == actingEntry ? 1f : 0f);
                 float pulse = ReduceMotion ? 1f : 0.65f + 0.35f * Mathf.Sin(t * (3f + 7f * k));
-                slotHalo.style.unityBackgroundImageTintColor = lit ? EntryColor(se) : Palette.Gold;
-                slotHalo.style.opacity = 0.25f + 0.75f * k * pulse;
+                var rim = lit ? EntryColor(se) : Palette.Gold;
+                slotHalo.style.borderTopColor = slotHalo.style.borderBottomColor = slotHalo.style.borderLeftColor = slotHalo.style.borderRightColor = rim;
+                slotHalo.style.opacity = lit ? 0.25f + 0.75f * k * pulse : 0f;
             }
         }
     }

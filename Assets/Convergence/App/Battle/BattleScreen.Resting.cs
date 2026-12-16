@@ -11,7 +11,9 @@ namespace Convergence.App
     /// diamond just smaller"): the recovery tray at the timeline's right end. A recovering turn icon flies off the bar into
     /// it and sits there as the same diamond, at <see cref="TrayScale"/>, traced by its recover ring, in a four-slot
     /// diamond lattice (left = back on the bar soonest, then top, bottom, right) over one dark socket centred on the track.
-    /// Past four, a "+N" pip counts the rest. A tap lists who rests and when each returns (RestingCard).
+    /// GG-T3118: the lattice fills from its centre, so it stays balanced on the track line: a lone icon sits in the middle of
+    /// a socket that hugs it, two sit left and right, three left, top and bottom. Past four, a "+N" pip counts the rest.
+    /// A tap lists who rests and when each returns (RestingCard).
     /// </summary>
     public sealed partial class BattleScreen
     {
@@ -23,17 +25,16 @@ namespace Convergence.App
         private Label restingMore;
         private int restingShown = -1, restingMoreShown = -1;
 
-        /// <summary>The tray: its socket under the icon layer (always there, so a resting icon has a home to fly to) and, over
-        /// the icons, one tap target the lattice's size, shown while anyone rests. Nothing in it moves on its own.</summary>
+        /// <summary>The tray: its socket under the icon layer and, over the icons, one tap target the lattice's size, both shown
+        /// while anyone rests. Nothing in it moves on its own.</summary>
         private void BuildRestingTray(VisualElement frame)
         {
             restingShown = restingMoreShown = -1;
             traySocket = new VisualElement { name = "tl-tray-socket", pickingMode = PickingMode.Ignore };
             traySocket.style.position = Position.Absolute;
-            traySocket.style.width = traySocket.style.height = TraySocketSide;
-            traySocket.style.top = TrackY - TraySocketSide / 2f;
             traySocket.style.rotate = new Rotate(45f);
             traySocket.style.backgroundColor = Palette.Ink.WithA(0.45f);
+            traySocket.style.display = DisplayStyle.None;
             SetBorder(traySocket, Radius.R8, 2f, Palette.TextDim.WithA(0.45f));
             frame.Insert(frame.IndexOf(timelineIcons), traySocket);
 
@@ -65,13 +66,27 @@ namespace Convergence.App
             restingTap.Add(restingMore);
         }
 
-        /// <summary>Centre of lattice slot <paramref name="i"/> (0 left, the soonest back; 1 top; 2 bottom; 3 right), on the
-        /// track's own line; an icon past the four waits hidden under the right slot.</summary>
-        private static (float x, float y) TraySlot(int i)
+        /// <summary>Centre of lattice slot <paramref name="i"/> of <paramref name="n"/> resting, soonest back first. One sits
+        /// in the lattice's centre; two on the track line, left then right; three or more left, top, bottom, right. An icon
+        /// past the four waits hidden under the right slot.</summary>
+        private static (float x, float y) TraySlot(int i, int n)
         {
             float c = TrayCell;
-            var (dx, dy) = Mathf.Min(i, TraySlots - 1) switch { 0 => (c / 2f, 0f), 1 => (c, -c / 2f), 2 => (c, c / 2f), _ => (1.5f * c, 0f) };
+            var (dx, dy) = n == 1 ? (c, 0f)
+                : n == 2 ? (i == 0 ? c / 2f : 1.5f * c, 0f)
+                : Mathf.Min(i, TraySlots - 1) switch { 0 => (c / 2f, 0f), 1 => (c, -c / 2f), 2 => (c, c / 2f), _ => (1.5f * c, 0f) };
             return (TrayX0 + dx, TrackY + dy);
+        }
+
+        /// <summary>Sizes the socket to the lattice <see cref="restingShown"/> fills and centres it on the tray, on the track.</summary>
+        private void SyncTraySocket()
+        {
+            if (traySocket == null) return;
+            traySocket.style.display = restingShown > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            float side = TraySocketSide(restingShown);
+            traySocket.style.width = traySocket.style.height = side;
+            traySocket.style.left = TrayX0 + TrayW / 2f - side / 2f;
+            traySocket.style.top = TrackY - side / 2f;
         }
 
         /// <summary>Shows the tap target while anyone in <paramref name="tray"/> (the resting entries, soonest back first)
@@ -84,6 +99,7 @@ namespace Convergence.App
             {
                 restingShown = shown;
                 restingTap.style.display = shown > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+                SyncTraySocket();
                 SyncTrayHost();
             }
             int more = Mathf.Max(0, shown - TraySlots);
