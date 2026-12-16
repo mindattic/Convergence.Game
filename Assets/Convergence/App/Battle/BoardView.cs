@@ -25,6 +25,9 @@ namespace Convergence.App
         public readonly Plinth Base;
         /// <summary>The armor plate (§13.5): a riveted steel bar on the edge the unit faces.</summary>
         public readonly VisualElement Plate;
+        /// <summary>GG-T3226: the plate's studs, one per pip, index 0 nearest the start of the edge.</summary>
+        public readonly List<VisualElement> PlateStuds = new List<VisualElement>();
+        private readonly bool plateUnyielding;
         /// <summary>Cracked-weapon badge (GG-T39, GG-T1949): shows once the weapon is on its last (x1.5, then shatter) point; the only gear telegraph on the token.</summary>
         public readonly VisualElement WeaponCrack;
         private bool weaponGlow;
@@ -110,23 +113,18 @@ namespace Convergence.App
             Root.Add(Buffs);
 
             tileSize = tile;
+            // GG-T3226: a solid steel wall on the plated edge, one stud per pip (lit steel standing, a dark socket once
+            // knocked off); an unyielding plate is the darker, heavier wall.
+            plateUnyielding = u.Def != null && u.Def.PlateUnyielding;
             Plate = new VisualElement { name = "plate-" + u.Id, pickingMode = PickingMode.Ignore };
             Plate.style.position = Position.Absolute;
-            Plate.style.backgroundColor = Palette.Vfx.Steel;
-            Plate.style.borderTopWidth = Plate.style.borderBottomWidth = Plate.style.borderLeftWidth = Plate.style.borderRightWidth = 3;
-            Plate.style.borderTopColor = Plate.style.borderLeftColor = Palette.Text;
-            Plate.style.borderBottomColor = Plate.style.borderRightColor = Palette.Vfx.SteelShadow;
-            Ui.Round(Plate, Radius.R6);
+            Plate.style.backgroundColor = plateUnyielding ? Palette.Vfx.SteelShadow : Palette.Vfx.Rivet;
+            Plate.style.borderTopWidth = Plate.style.borderBottomWidth = Plate.style.borderLeftWidth = Plate.style.borderRightWidth = Size.Hairline;
+            Plate.style.borderTopColor = Plate.style.borderLeftColor = plateUnyielding ? Palette.Vfx.Rivet : Palette.Vfx.Steel;
+            Plate.style.borderBottomColor = Plate.style.borderRightColor = Palette.Ink;
+            Ui.Round(Plate, Radius.R4);
             Plate.style.display = DisplayStyle.None;
-            for (int i = 0; i < 3; i++)
-            {
-                var rivet = new VisualElement { name = "rivet", pickingMode = PickingMode.Ignore };
-                rivet.style.width = rivet.style.height = Size.Bar;
-                rivet.style.backgroundColor = Palette.Vfx.Rivet;
-                Ui.Round(rivet, Radius.R4);
-                Plate.Add(rivet);
-            }
-            Plate.style.justifyContent = Justify.SpaceAround; Plate.style.alignItems = Align.Center;
+            Plate.style.justifyContent = Justify.SpaceEvenly; Plate.style.alignItems = Align.Center;
             Root.Add(Plate);
 
             // A cracked badge, not a glyph (GG-LAW-11): a red roundel with two crossed white shards.
@@ -455,20 +453,50 @@ namespace Convergence.App
             Buffs.Add(pip);
         }
 
-        /// <summary>Draw the plate on the facing edge; it fades as it dents and vanishes when broken.</summary>
-        public void SetPlate(Coord facing, int hp, int max)
+        /// <summary>GG-T3226: draw the plate as a steel wall on the facing edge with <paramref name="max"/> studs, the first
+        /// <paramref name="pips"/> lit and the rest dark sockets; it vanishes when broken.</summary>
+        public void SetPlate(Coord facing, int pips, int max)
         {
-            Plate.style.display = hp > 0 && max > 0 ? DisplayStyle.Flex : DisplayStyle.None;
-            if (hp <= 0 || max <= 0) return;
+            Plate.style.display = pips > 0 && max > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            if (pips <= 0 || max <= 0) return;
             // On the tile's outer rim (half outside the frame), so it never covers the HP bar or the art.
-            float thick = 18f, inset = 14f, w = tileSize * W, h = tileSize * H, out_ = thick * 0.55f;
+            float thick = Size.Crack, inset = Size.Gauge, w = tileSize * W, h = tileSize * H, out_ = thick * 0.55f;
             bool horizontal = facing.Y != 0;
             Plate.style.flexDirection = horizontal ? FlexDirection.Row : FlexDirection.Column;
             Plate.style.left = facing.X > 0 ? w - thick + out_ : facing.X < 0 ? -out_ : inset;
             Plate.style.top = facing.Y > 0 ? h - thick + out_ : facing.Y < 0 ? -out_ : inset;
             Plate.style.width = horizontal ? w - inset * 2 : thick;
             Plate.style.height = horizontal ? thick : h - inset * 2;
-            Plate.style.opacity = 0.45f + 0.55f * Mathf.Clamp01(hp / (float)max);
+            Plate.style.opacity = 1f;
+            while (PlateStuds.Count < max)
+            {
+                var stud = NewStud();
+                PlateStuds.Add(stud);
+                Plate.Add(stud);
+            }
+            while (PlateStuds.Count > max) { PlateStuds[PlateStuds.Count - 1].RemoveFromHierarchy(); PlateStuds.RemoveAt(PlateStuds.Count - 1); }
+            for (int i = 0; i < PlateStuds.Count; i++) SetStud(PlateStuds[i], i < pips);
+        }
+
+        /// <summary>GG-T3226: one plate stud, lit (the flying chip of a knocked-off pip is one too).</summary>
+        public static VisualElement NewStud()
+        {
+            var stud = new VisualElement { name = "plate-stud", pickingMode = PickingMode.Ignore };
+            stud.style.width = stud.style.height = Size.Gauge;
+            stud.style.borderTopWidth = stud.style.borderBottomWidth = stud.style.borderLeftWidth = stud.style.borderRightWidth = Size.Underline;
+            Ui.Round(stud, Radius.Pill);
+            SetStud(stud, true);
+            return stud;
+        }
+
+        /// <summary>GG-T3226: a standing stud is lit steel with a bright rim; a lost one is a dark socket.</summary>
+        public static void SetStud(VisualElement stud, bool lit)
+        {
+            stud.style.opacity = 1f;
+            stud.style.scale = new Scale(Vector2.one);
+            stud.style.backgroundColor = lit ? Palette.Vfx.Shard : Palette.Ink;
+            stud.style.borderTopColor = stud.style.borderLeftColor = lit ? Palette.White : Palette.Ink;
+            stud.style.borderBottomColor = stud.style.borderRightColor = lit ? Palette.Vfx.SteelShadow : Palette.Vfx.Rivet;
         }
 
         /// <summary>

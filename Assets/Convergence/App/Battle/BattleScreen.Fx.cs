@@ -357,21 +357,58 @@ namespace Convergence.App
             return c + new Vector2(facing.X * BoardView.Tile * 0.45f * v.W, facing.Y * BoardView.Tile * 0.45f * v.H);
         }
 
+        /// <summary>GG-T3226: one stud pops off the wall per pip lost, a clink and a spark each, in the attacker's strike
+        /// rhythm (its hit-fx stagger) so a dagger's three cuts knock three studs; any spill to the body plays after the last.
+        /// An unyielding plate rings and holds: sparks and a shaken wall, no stud lost. Reduce Motion: the studs go dark.</summary>
         private IEnumerator PlateHitAnim(PlateHitEvent e)
         {
             var u = State.UnitById(e.UnitId);
             if (e.Source == PlateSource.Shatter) yield break; // GG-T3225: PlateShatteredAnim has the crack
             if (u == null || !board.Units.TryGetValue(u.Id, out var v)) yield break;
             var at = PlateEdge(v, u.Facing);
-            App.Audio.Sfx("battle.clang", 0.9f, Random.Range(0.92f, 1.08f));
-            if (!ReduceMotion) Sparks(at, 10, Palette.Vfx.Spark);
-            v.SetPlate(u.Facing, e.Left > 0 ? e.Left : 1, e.Max);
-            v.Plate.style.backgroundColor = Palette.White;
-            App.StartCoroutine(Tween.Shake(v.Plate, 8f * Fx, Timing.Quick));
+            int before = Mathf.Clamp(e.Left + e.Amount, 1, Mathf.Max(e.Max, 1));
+            v.SetPlate(u.Facing, before, e.Max);
             Text.Show(at + new Vector2(0, -30), CombatTextKind.Resist, e.Amount > 0 ? UiText.Get("callout/clang-n", ("n", e.Amount)) : UiText.Get("callout/clang"), 0f, Palette.Info); // GG-T2069: an unyielding plate
+            if (e.Amount <= 0)
+            {
+                App.Audio.Sfx("battle.clang", 0.9f, 0.8f);
+                if (!ReduceMotion) Sparks(at, 12, Palette.Vfx.Spark);
+                yield return Tween.Shake(v.Plate, 8f * Fx, Timing.Quick);
+                yield break;
+            }
+            var hit = ResolveHit(State.UnitById(e.AttackerId), null);
+            float beat = Mathf.Max(hit.Fx?.Stagger ?? 0f, Timing.Instant);
+            for (int i = 0; i < e.Amount; i++)
+            {
+                int idx = before - 1 - i;
+                if (idx >= 0 && idx < v.PlateStuds.Count) PopStud(v.PlateStuds[idx], u.Facing);
+                App.Audio.Sfx("battle.clang", 0.75f, 1.1f + 0.12f * i);
+                if (i < e.Amount - 1) yield return Tween.Wait(beat);
+            }
             yield return Tween.Wait(Timing.Quick);
-            v.Plate.style.backgroundColor = Palette.Vfx.Steel;
             v.SetPlate(u.Facing, e.Left, e.Max);
+        }
+
+        /// <summary>GG-T3226: the stud goes dark in its socket and, unless Reduce Motion, a lit chip of it flies off the plated
+        /// side with a spark.</summary>
+        private void PopStud(VisualElement stud, Coord facing)
+        {
+            var at = board.FxLayer.WorldToLocal(stud.worldBound.center);
+            UnitView.SetStud(stud, false);
+            if (ReduceMotion) return;
+            Sparks(at, 5, Palette.Vfx.Spark);
+            var chip = UnitView.NewStud();
+            chip.style.position = Position.Absolute;
+            board.FxLayer.Add(chip);
+            var out_ = new Vector2(facing.X, facing.Y);
+            var vel = out_ * Random.Range(160f, 240f) + new Vector2(Random.Range(-90f, 90f), Random.Range(-260f, -160f));
+            float spin = Random.Range(-540f, 540f), half = Size.Gauge * 0.5f;
+            App.StartCoroutine(Tween.Run(Timing.Emphasis, k =>
+            {
+                var p = at + vel * k + new Vector2(0, 600f * k * k);
+                chip.style.left = p.x - half; chip.style.top = p.y - half; chip.style.rotate = new Rotate(spin * k); chip.style.opacity = 1f - k;
+                if (k >= 1f) chip.RemoveFromHierarchy();
+            }));
         }
 
         /// <summary>GG-T2069 (§13.5): a ShattersPlate ability broke the plate outright: a heavy crack and SHATTERED as a
@@ -391,17 +428,21 @@ namespace Convergence.App
             var u = State.UnitById(e.UnitId);
             if (u == null || !board.Units.TryGetValue(u.Id, out var v)) yield break;
             var at = PlateEdge(v, u.Facing);
-            App.Audio.Sfx("battle.shatter", 1f, 0.8f);
+            // GG-T3226: the wall bursts into shrapnel thrown out from the plated side, under a heavy double crash.
+            App.Audio.Sfx("battle.shatter", 1f, 0.6f);
+            App.Audio.Sfx("battle.clang", 0.8f, 0.55f);
             v.SetPlate(u.Facing, 0, 1);
+            var out_ = new Vector2(u.Facing.X, u.Facing.Y);
+            var along = new Vector2(-out_.y, out_.x);
             if (!ReduceMotion)
-                for (int i = 0; i < 9; i++)
+                for (int i = 0; i < 14; i++)
                 {
                     var shard = new VisualElement { pickingMode = PickingMode.Ignore };
                     shard.style.position = Position.Absolute;
-                    shard.style.width = Random.Range(14f, 30f); shard.style.height = Random.Range(8f, 16f);
-                    shard.style.backgroundColor = Palette.Vfx.Shard;
+                    shard.style.width = Random.Range(10f, 30f); shard.style.height = Random.Range(6f, 16f);
+                    shard.style.backgroundColor = i % 3 == 0 ? Palette.Vfx.Rivet : Palette.Vfx.Shard;
                     board.FxLayer.Add(shard);
-                    var vel = new Vector2(Random.Range(-260f, 260f), Random.Range(-320f, -120f));
+                    var vel = out_ * Random.Range(220f, 420f) + along * Random.Range(-300f, 300f) + new Vector2(0, Random.Range(-260f, -80f));
                     float spin = Random.Range(-720f, 720f);
                     App.StartCoroutine(Tween.Run(Timing.Dramatic, k =>
                     {
