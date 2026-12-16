@@ -22,10 +22,10 @@ namespace Convergence.App
         {
             LivingBackdrop.FrontDoor(root);
             var col = Ui.El("fill col", root);
-            Ui.Header("Profiles", () => App.Router.Back(), col, out _);
+            Ui.Header(UiText.Get("profile/list-title"), () => App.Router.Back(), col, out _);
             var body = Ui.PageBody(col);
-            var list = Ui.ListPanel(body, "Choose a profile", "profile-list");
-            Ui.Para("Each profile keeps its own settings and its own three save slots.", list, "dim");
+            var list = Ui.ListPanel(body, UiText.Get("profile/choose"), "profile-list");
+            Ui.Para(UiText.Get("profile/list-note"), list, "dim");
             string current = App.Profile.Name;
             foreach (var name in App.Profile.List())
             {
@@ -34,23 +34,23 @@ namespace Convergence.App
                 var card = Ui.El("card", list); // the row and its own actions stay together
                 card.style.flexDirection = FlexDirection.Column;
                 card.style.alignItems = Align.Stretch;
-                var row = Ui.MenuRow(Commander.ProfileLabel(n), active ? "Playing" : "", () => Switch(n), card); // GG-T2410: never "Default"
+                var row = Ui.MenuRow(Commander.ProfileLabel(n), active ? UiText.Get("profile/playing") : "", () => Switch(n), card); // GG-T2410: never "Default"
                 row.name = "profile-" + n;
                 row.KindIcon(RowKind.Hero); // GG-T738 (§26.7)
                 if (active) row.Q<Label>("label").AddToClassList("gold");
                 var actions = Ui.Actions(card);
                 actions.AddToClassList("kit-note"); // under the row's label
-                var rename = RowIcon.IconButton("Rename", RowKind.Settings, () => App.Router.Push(new ProfileNameScreen(n)), "btn--small", actions);
+                var rename = RowIcon.IconButton(UiText.Get("profile/rename"), RowKind.Settings, () => App.Router.Push(new ProfileNameScreen(n)), "btn--small", actions);
                 rename.name = "rename-" + n;
                 var spacer = Ui.El("grow", actions);
                 spacer.style.minWidth = Space.S24;
-                var delete = RowIcon.IconButton("Delete", RowKind.Close, () => AskDelete(n), "btn--small btn--danger", actions);
+                var delete = RowIcon.IconButton(UiText.Get("common/delete"), RowKind.Close, () => AskDelete(n), "btn--small btn--danger", actions);
                 delete.name = "delete-" + n;
                 if (active) Ui.Select(row);
             }
             var foot = Ui.Footer(body, "profile-footer");
             foot.AddToClassList("kit-footer--end");
-            var create = RowIcon.IconButton("New profile", RowKind.New, () => App.Router.Push(new CreateProfileScreen()), "btn--primary", foot);
+            var create = RowIcon.IconButton(UiText.Get("profile/new"), RowKind.New, () => App.Router.Push(new CreateProfileScreen()), "btn--primary", foot);
             create.name = "new-profile";
         }
 
@@ -67,8 +67,9 @@ namespace Convergence.App
         private void AskDelete(string name)
         {
             bool last = App.Profile.List().Count <= 1;
-            string more = last ? " A fresh profile takes its place." : "";
-            Confirm.Show($"Delete profile \"{Commander.ProfileLabel(name)}\"? Its settings and save slots go with it (moved to the trash folder, not erased).{more}", "Delete", () =>
+            string ask = UiText.Get("profile/delete-ask", ("name", Commander.ProfileLabel(name)));
+            if (last) ask = UiText.Get("profile/delete-ask-last", ("ask", ask));
+            Confirm.Show(ask, UiText.Get("common/delete"), () =>
             {
                 try { App.DeleteProfile(name); App.Toast(UiText.Get("common/deleted", ("name", name))); }
                 catch (Exception e) when (e is ArgumentException || e is InvalidOperationException || e is System.IO.IOException) { App.Toast(UiText.Get("profile/delete-failed", ("name", name))); Debug.LogError("[Profiles] delete: " + e.Message); }
@@ -90,18 +91,18 @@ namespace Convergence.App
         {
             LivingBackdrop.FrontDoor(root);
             var col = Ui.El("fill col", root);
-            Ui.Header(renaming == null ? "New Profile" : "Rename Profile", () => App.Router.Back(), col, out _);
+            Ui.Header(UiText.Get(renaming == null ? "profile/new-title" : "profile/rename-title"), () => App.Router.Back(), col, out _);
             var body = Ui.PageBody(col);
             body.style.justifyContent = Justify.FlexEnd; // GG-T2171: dock low (GG-T1853 idiom) so the sky stays visible
-            var w = Ui.Panel(body, renaming == null ? "Name your profile" : $"New name for \"{renaming}\"");
+            var w = Ui.Panel(body, renaming == null ? UiText.Get("profile/name-ask") : UiText.Get("profile/rename-ask", ("name", renaming)));
 
             // A resize rebuild keeps what was typed (the old field is still referenced here until replaced).
             form = new ProfileNameForm("profile-name-field", "profile-name-problem", form?.Field.value ?? renaming ?? "", renaming, w, Submit);
 
             var row = Ui.El("kit-footer", w);
             row.style.justifyContent = Justify.FlexEnd;
-            RowIcon.IconButton("Cancel", RowKind.Close, () => App.Router.Back(), null, row);
-            form.Submit = RowIcon.IconButton(renaming == null ? "Create" : "Rename", RowKind.Confirm, Submit, "btn--primary", row);
+            RowIcon.IconButton(UiText.Get("common/cancel"), RowKind.Close, () => App.Router.Back(), null, row);
+            form.Submit = RowIcon.IconButton(UiText.Get(renaming == null ? "profile/create" : "profile/rename"), RowKind.Confirm, Submit, "btn--primary", row);
             form.Submit.name = "profile-name-ok";
             form.Validate();
             var field = form.Field;
@@ -116,11 +117,11 @@ namespace Convergence.App
         /// <summary>The reason <paramref name="name"/> can't be used, or null when it can.</summary>
         public static string Problem(string name, string renaming)
         {
-            if (string.IsNullOrWhiteSpace(name)) return "Type a name.";
+            if (string.IsNullOrWhiteSpace(name)) return UiText.Get("profile/name-empty");
             name = name.Trim();
-            if (!ProfileStore.IsValidName(name)) return "That name can't be used (no / \\ : * ? \" < > |, no leading or trailing dot).";
+            if (!ProfileStore.IsValidName(name)) return UiText.Get("profile/name-invalid");
             bool sameProfile = renaming != null && string.Equals(name, renaming, StringComparison.OrdinalIgnoreCase);
-            if (!sameProfile && GameApp.I.Profile.Store.Exists(name)) return "There's already a profile with that name.";
+            if (!sameProfile && GameApp.I.Profile.Store.Exists(name)) return UiText.Get("profile/name-taken");
             return null;
         }
 
@@ -144,7 +145,7 @@ namespace Convergence.App
             catch (Exception e) when (e is ArgumentException || e is InvalidOperationException || e is System.IO.IOException)
             {
                 App.Audio.Sfx("ui.error");
-                form.Problem.text = renaming == null ? "Couldn't create the profile. Try again." : "Couldn't rename the profile. Try again.";
+                form.Problem.text = UiText.Get(renaming == null ? "profile/create-retry" : "profile/rename-retry");
                 Debug.LogError("[Profiles] " + (renaming == null ? "create" : "rename") + ": " + e.Message);
             }
         }
@@ -169,20 +170,20 @@ namespace Convergence.App
     public sealed class SaveExportScreen : HubPage
     {
         public override string Id => "save-export";
-        protected override string Title => "Transfer Save";
+        protected override string Title => UiText.Get("saves/export-title");
         private int slot;
 
         public SaveExportScreen(int slot) { this.slot = slot; }
 
         protected override void BuildBody(VisualElement body)
         {
-            var w = Ui.Panel(body, "Copy this code to the other device", false, "save-export-panel");
-            Ui.Note("On the other device: Settings › Import save, paste it, pick an empty slot. The code holds this whole slot.", w);
+            var w = Ui.Panel(body, UiText.Get("saves/export-ask"), false, "save-export-panel");
+            Ui.Note(UiText.Get("saves/export-note"), w);
             var pick = Ui.Actions(w);
             for (int i = 0; i < SaveFiles.Slots; i++)
             {
                 int n = i;
-                var b = RowIcon.IconButton($"Slot {n + 1}", RowKind.Save, () => { slot = n; Refresh(); }, n == slot ? "btn--small btn--primary" : "btn--small", pick);
+                var b = RowIcon.IconButton(UiText.Get("saves/slot-n", ("n", n + 1)), RowKind.Save, () => { slot = n; Refresh(); }, n == slot ? "btn--small btn--primary" : "btn--small", pick);
                 b.name = $"save-export-slot-{n + 1}";
                 Ui.SetEnabled(b, App.Saves != null && App.Saves.Exists(n));
             }
@@ -195,12 +196,12 @@ namespace Convergence.App
                 if (save != null) code = SaveTransfer.Pack(save);
             }
             catch (Exception e) { Debug.LogError($"[Save] slot {slot + 1} couldn't be packed: {e.Message}"); }
-            if (code == null) { Ui.Para("That slot is empty.", w, "warn").name = "save-export-empty"; return; }
+            if (code == null) { Ui.Para(UiText.Get("saves/export-empty"), w, "warn").name = "save-export-empty"; return; }
 
             SaveTransferUi.CodeField("save-export-code", code, true, w);
             var row = Ui.El("kit-footer", w);
             row.style.justifyContent = Justify.FlexEnd;
-            RowIcon.IconButton("Copy code", RowKind.Save, () => { GUIUtility.systemCopyBuffer = code; App.Audio.Sfx("ui.confirm"); App.Toast(UiText.Get("saves/code-copied")); }, "btn--primary", row).name = "save-export-copy";
+            RowIcon.IconButton(UiText.Get("saves/copy-code"), RowKind.Save, () => { GUIUtility.systemCopyBuffer = code; App.Audio.Sfx("ui.confirm"); App.Toast(UiText.Get("saves/code-copied")); }, "btn--primary", row).name = "save-export-copy";
         }
     }
 
@@ -209,20 +210,20 @@ namespace Convergence.App
     public sealed class SaveImportScreen : HubPage
     {
         public override string Id => "save-import";
-        protected override string Title => "Import Save";
+        protected override string Title => UiText.Get("saves/import-title");
         private TextField field;
         private Label problem;
         private int slot = -1;
 
         protected override void BuildBody(VisualElement body)
         {
-            var w = Ui.Panel(body, "Paste a save code", false, "save-import-panel");
-            Ui.Note("Copy the code on the other device (Settings › Transfer save), paste it here and pick an empty slot.", w);
+            var w = Ui.Panel(body, UiText.Get("saves/import-ask"), false, "save-import-panel");
+            Ui.Note(UiText.Get("saves/import-note"), w);
             field = SaveTransferUi.CodeField("save-import-code", field?.value, false, w);
             var paste = Ui.Actions(w);
-            RowIcon.IconButton("Paste", RowKind.Save, () => { field.value = GUIUtility.systemCopyBuffer ?? ""; problem.text = ""; }, "btn--small", paste).name = "save-import-paste";
+            RowIcon.IconButton(UiText.Get("saves/paste"), RowKind.Save, () => { field.value = GUIUtility.systemCopyBuffer ?? ""; problem.text = ""; }, "btn--small", paste).name = "save-import-paste";
 
-            Ui.Section("Into slot", w);
+            Ui.Section(UiText.Get("saves/into-slot"), w);
             var pick = Ui.Actions(w);
             bool anyEmpty = false;
             for (int i = 0; i < SaveFiles.Slots; i++)
@@ -231,19 +232,19 @@ namespace Convergence.App
                 bool empty = App.Saves != null && !App.Saves.Exists(n);
                 anyEmpty |= empty;
                 if (!empty && slot == n) slot = -1;
-                var b = RowIcon.IconButton(empty ? $"Slot {n + 1} (empty)" : $"Slot {n + 1} (in use)", RowKind.Save, () => { slot = n; Refresh(); },
+                var b = RowIcon.IconButton(UiText.Get(empty ? "saves/slot-free" : "saves/slot-used", ("n", n + 1)), RowKind.Save, () => { slot = n; Refresh(); },
                     n == slot ? "btn--small btn--primary" : "btn--small", pick);
                 b.name = $"save-import-slot-{n + 1}";
                 Ui.SetEnabled(b, empty);
             }
 
-            problem = Ui.Para(anyEmpty ? "" : "Every slot is in use. Delete one first; an import never overwrites a save.", w, "warn");
+            problem = Ui.Para(anyEmpty ? "" : UiText.Get("saves/import-full"), w, "warn");
             problem.name = "save-import-problem";
 
             var row = Ui.El("kit-footer", w);
             row.style.justifyContent = Justify.FlexEnd;
-            RowIcon.IconButton("Cancel", RowKind.Close, () => App.Router.Back(), null, row);
-            var ok = RowIcon.IconButton("Import", RowKind.Confirm, Submit, "btn--primary", row);
+            RowIcon.IconButton(UiText.Get("common/cancel"), RowKind.Close, () => App.Router.Back(), null, row);
+            var ok = RowIcon.IconButton(UiText.Get("saves/import"), RowKind.Confirm, Submit, "btn--primary", row);
             ok.name = "save-import-ok";
             Ui.SetEnabled(ok, anyEmpty && slot >= 0);
         }
@@ -252,11 +253,11 @@ namespace Convergence.App
         {
             string why = null;
             SaveData save = null;
-            if (App.Saves == null) why = "No profile is open.";
-            else if (slot < 0) why = "Pick an empty slot.";
-            else if (App.Saves.Exists(slot)) why = "That slot is in use; an import never overwrites a save.";
+            if (App.Saves == null) why = UiText.Get("saves/import-no-profile");
+            else if (slot < 0) why = UiText.Get("saves/import-pick");
+            else if (App.Saves.Exists(slot)) why = UiText.Get("saves/import-in-use");
             else if (!SaveTransfer.TryImport(field?.value, App.Content, out save, out why, App.Profile?.Name)) { }
-            if (why == null && !App.Saves.Write(slot, save)) why = "Couldn't save. Free some space and try again.";
+            if (why == null && !App.Saves.Write(slot, save)) why = UiText.Get("saves/import-no-space");
             if (why != null)
             {
                 App.Audio.Sfx("ui.error");

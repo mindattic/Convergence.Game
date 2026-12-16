@@ -197,12 +197,12 @@ namespace Convergence.App
             var bar = El("commit-bar", root);
             bar.name = "commit-bar";
             bar.pickingMode = PickingMode.Position;
-            var text = Text(string.IsNullOrEmpty(spend) ? "Tap OK to confirm." : spend, "kit-text commit-bar__spend grow", bar);
+            var text = Text(string.IsNullOrEmpty(spend) ? UiText.Get("commit/tap-ok") : spend, "kit-text commit-bar__spend grow", bar);
             text.name = "commit-spend";
             text.style.whiteSpace = WhiteSpace.NoWrap; // one line: shrinks, then marquees (GG-T2811)
             var cancel = IconButton(RowKind.Close, ClearCommit, bar, Size.IconButton, "btn--small");
             cancel.name = "commit-cancel";
-            var ok = RowIcon.IconButton("OK", RowKind.Confirm, () =>
+            var ok = RowIcon.IconButton(UiText.Get("common/ok"), RowKind.Confirm, () =>
             {
                 bool live = choice.panel != null && choice.enabledInHierarchy && !choice.ClassListContains("btn--disabled");
                 ClearCommit();
@@ -211,8 +211,8 @@ namespace Convergence.App
             }, "btn--primary", bar, confirmTap: false);
             ok.name = "commit-ok";
             // The tap-tip: holding OK says what it will spend, and OK does nothing on that release.
-            InspectCard.Attach(ok, body => InspectCard.Explain(body, null, "OK", "Confirm", Palette.Term,
-                string.IsNullOrEmpty(spend) ? "Confirms your choice." : spend, Array.Empty<string>()));
+            InspectCard.Attach(ok, body => InspectCard.Explain(body, null, UiText.Get("common/ok"), UiText.Get("commit/confirm"), Palette.Term,
+                string.IsNullOrEmpty(spend) ? UiText.Get("commit/confirms") : spend, Array.Empty<string>()));
             choice.RegisterCallback<DetachFromPanelEvent>(CommitDetached);
             commitBar = bar;
             if (focus) ok.Focus();

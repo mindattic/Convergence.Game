@@ -19,7 +19,7 @@ namespace Convergence.App
             var box = Ui.El("col", w);
             box.name = "lucky-craft";
             box.style.marginTop = Space.S16;
-            Ui.TapTip(Ui.Chip($"{ShardText.Plural}: {Ui.Count(DiamondExchange.Have(s))}", box, RowKind.Diamond, tone: "gold", name: "lucky-shards"), "aetherite_shard", acts: false); // GG-T2769
+            Ui.TapTip(Ui.Chip(UiText.Get("lucky/shards", ("shards", ShardText.Plural), ("n", Ui.Count(DiamondExchange.Have(s)))), box, RowKind.Diamond, tone: "gold", name: "lucky-shards"), "aetherite_shard", acts: false); // GG-T2769
 
             // GG-T455: the old 600 g one-Diamond job is retired; Diamonds come from the store's gold exchange.
             var buy = RowIcon.IconButton(ShardText.Store, RowKind.Diamond, DiamondStores.Open, "btn--small", box); // GG-T745
@@ -44,7 +44,7 @@ namespace Convergence.App
             // odds; only an upgrade that throws away enchanted or Masterwork work still asks (UpgradeGuard). Short of
             // Diamonds and gold it isn't a commit: a tap offers the store.
             bool canPay = Crafting.CanLucky(c, s, r);
-            var lucky = RowIcon.IconButton($"Lucky craft · {DiamondExchange.Label(Crafting.LuckyDiamondCost)} · ★ {OddsText.Percent(withDiamond)}", RowKind.Confirm, () =>
+            var lucky = RowIcon.IconButton(UiText.Get("lucky/button", ("cost", DiamondExchange.Label(Crafting.LuckyDiamondCost)), ("odds", OddsText.Percent(withDiamond))), RowKind.Confirm, () =>
             {
                 if (!Crafting.CanLucky(c, s, r)) { DiamondStores.OfferStore(DiamondExchange.CanPay(s, Crafting.LuckyDiamondCost, r.Gold).Message); return; }
                 BlacksmithScreen.UpgradeGuard(c, s, r, () =>
@@ -58,8 +58,8 @@ namespace Convergence.App
                 Ui.Commit(lucky, () =>
                 {
                     var (qd, qg) = DiamondExchange.Quote(s, Crafting.LuckyDiamondCost);
-                    string pay = qg == 0 ? ShardText.Of(qd) : qd == 0 ? Ui.Gold(qg) : $"{ShardText.Of(qd)} and {Ui.Gold(qg)}";
-                    return $"Spend {pay} for a lucky {result.Name}: Masterwork {OddsText.Percent(withDiamond)} (without {OddsText.Percent(plain)})";
+                    string pay = qg == 0 ? ShardText.Of(qd) : qd == 0 ? Ui.Gold(qg) : UiText.Get("lucky/pay-both", ("shards", ShardText.Of(qd)), ("gold", Ui.Gold(qg)));
+                    return UiText.Get("lucky/spend", ("pay", pay), ("name", result.Name), ("odds", OddsText.Percent(withDiamond)), ("plain", OddsText.Percent(plain)));
                 }, always: true);
             lucky.name = "lucky-craft-btn";
             lucky.style.marginTop = Space.S8;

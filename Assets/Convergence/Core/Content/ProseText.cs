@@ -399,7 +399,20 @@ namespace Convergence.Core.Content
             "title/about", "title/version", "title/continue-line", "title/demo-play", "title/demo-begin",
             "title/demo-play-tip", "title/demo-buy-tip", "about/version", "about/legal", "about/privacy",
             "about/terms", "about/notices", "profile/create-title", "profile/create-ask", "profile/create-name-note",
-            "profile/create-settings-note", "profile/create"
+            "profile/create-settings-note", "profile/create",
+            "common/back", "common/buy", "common/delete", "common/ok", "profile/list-title", "profile/choose",
+            "profile/list-note", "profile/playing", "profile/rename", "profile/new", "profile/delete-ask",
+            "profile/delete-ask-last", "profile/new-title", "profile/rename-title", "profile/name-ask",
+            "profile/rename-ask", "profile/name-empty", "profile/name-invalid", "profile/name-taken",
+            "profile/create-retry", "profile/rename-retry", "saves/export-title", "saves/export-ask",
+            "saves/export-note", "saves/slot-n", "saves/export-empty", "saves/copy-code", "saves/import-title",
+            "saves/import-ask", "saves/import-note", "saves/paste", "saves/into-slot", "saves/slot-free",
+            "saves/slot-used", "saves/import-full", "saves/import", "saves/import-no-profile", "saves/import-pick",
+            "saves/import-in-use", "saves/import-no-space", "settings/px", "wardrobe/title", "wardrobe/kind/frame",
+            "wardrobe/kind/theme", "wardrobe/kind/backdrop", "wardrobe/no-wallet", "wardrobe/empty",
+            "wardrobe/take-off", "wardrobe/equipped", "wardrobe/taken-off", "wardrobe/yours", "shop/short",
+            "lucky/shards", "lucky/button", "lucky/pay-both", "lucky/spend", "variant/joins", "variant/hint",
+            "variant/female", "variant/male", "commit/tap-ok", "commit/confirm", "commit/confirms"
         };
 
         /// <summary>GG-T936: prefix of a Codex entry's body key, "codex:&lt;kind&gt;/&lt;id&gt;" (<see cref="CodexDef.TextKey"/>).</summary>

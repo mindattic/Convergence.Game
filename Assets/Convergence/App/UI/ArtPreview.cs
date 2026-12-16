@@ -66,7 +66,7 @@ namespace Convergence.App
             layer.style.flexDirection = FlexDirection.Row;
             layer.style.justifyContent = Justify.SpaceBetween;
             layer.style.alignItems = Align.FlexStart;
-            var back = RowIcon.IconButton("Back", RowKind.Close, () => Close(), "btn--small", layer);
+            var back = RowIcon.IconButton(UiText.Get("common/back"), RowKind.Close, () => Close(), "btn--small", layer);
             back.name = "art-close";
             var bar = Ui.El("row", layer);
             Ui.Button("-", () => view.ZoomTo(view.Scale / ButtonStep), "btn--small", bar).name = "art-zoom-out";

@@ -198,7 +198,7 @@ namespace Convergence.App
             if (DiamondExchange.Wallet != null)
             {
                 // GG-T1458: equip and buy cosmetics (unit frames, window themes, hub backdrops).
-                var wardrobe = Ui.MenuRow("Wardrobe", UiText.Get("common/open"), () => App.Router.Push(new WardrobeScreen()), w);
+                var wardrobe = Ui.MenuRow(UiText.Get("wardrobe/title"), UiText.Get("common/open"), () => App.Router.Push(new WardrobeScreen()), w);
                 wardrobe.name = "settings-wardrobe";
                 wardrobe.KindIcon(RowKind.Frame);
             }
@@ -252,7 +252,7 @@ namespace Convergence.App
             }
             if (mobile)
                 CycleInt(RowKind.Hand, "Thumb margin", GameSettings.ClampThumbMargin(st.ThumbMargin), new[] { 0, 24, 48, 72, GameSettings.MaxThumbMargin },
-                    m => m == 0 ? UiText.Get("common/off") : $"{m} px", v => st.ThumbMargin = v, "settings-thumb-margin");
+                    m => m == 0 ? UiText.Get("common/off") : UiText.Get("settings/px", ("n", m)), v => st.ThumbMargin = v, "settings-thumb-margin");
             CycleInt(RowKind.Scale, "UI scale", GameSettings.ClampUiScale(st.UiScale), new[] { 80, 90, 100 }, s => $"{s}%", v => st.UiScale = v, "settings-ui-scale");
 
             // GG-T2445: the Experimental section and its Turn mode row are gone; the game plays Mode A only (§2.13).

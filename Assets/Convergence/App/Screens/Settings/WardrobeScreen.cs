@@ -14,16 +14,13 @@ namespace Convergence.App
     /// </summary>
     public sealed class WardrobeScreen : HubPage
     {
-        private static readonly (CosmeticKind kind, string title)[] Kinds =
-        {
-            (CosmeticKind.Frame, "Unit frames"), (CosmeticKind.Theme, "Window themes"), (CosmeticKind.Backdrop, "Hub backdrops"),
-        };
+        private static readonly CosmeticKind[] Kinds = { CosmeticKind.Frame, CosmeticKind.Theme, CosmeticKind.Backdrop };
 
         /// <summary>The cosmetic card just bought, equipped or taken off, popped when the rebuilt list shows it.</summary>
         private string popId;
 
         public override string Id => "wardrobe";
-        protected override string Title => "Wardrobe";
+        protected override string Title => UiText.Get("wardrobe/title");
         protected override string Backdrop => "cityruins";
 
         private SettingsSave St => App.Settings;
@@ -33,18 +30,19 @@ namespace Convergence.App
             var w = DiamondExchange.Wallet;
             if (w == null || CosmeticLooks.All.Count == 0)
             {
-                var none = Ui.Panel(body, "Wardrobe", false, "wardrobe-panel");
-                Ui.EmptyState(none, RowKind.Item, w == null ? "Cosmetics need the account wallet." : "No cosmetics yet.", "wardrobe-empty");
+                var none = Ui.Panel(body, UiText.Get("wardrobe/title"), false, "wardrobe-panel");
+                Ui.EmptyState(none, RowKind.Item, UiText.Get(w == null ? "wardrobe/no-wallet" : "wardrobe/empty"), "wardrobe-empty");
                 return;
             }
             if (Cosmetics.Reconcile(St, w)) { App.ApplySettings(); App.SaveSettings(); }
             var scroll = Ui.List(body);
             scroll.name = "wardrobe-list";
-            foreach (var (kind, title) in Kinds)
+            foreach (var kind in Kinds)
             {
                 var looks = CosmeticLooks.OfKind(kind).ToList();
                 if (looks.Count == 0) continue;
-                Ui.Section(title, scroll.contentContainer).name = "wardrobe-section-" + kind.ToString().ToLowerInvariant();
+                string id = kind.ToString().ToLowerInvariant();
+                Ui.Section(UiText.Get("wardrobe/kind/" + id), scroll.contentContainer).name = "wardrobe-section-" + id;
                 foreach (var c in looks) Card(c, w, scroll.contentContainer);
             }
         }
@@ -58,14 +56,14 @@ namespace Convergence.App
             var col = Ui.El("col grow", row);
             col.style.flexShrink = 1; col.style.minWidth = 0;
             bool owned = CosmeticLooks.Owns(c), on = owned && Cosmetics.Equipped(St, c.Kind) == c.Id;
-            if (on) Ui.Caption("Equipped", col, "good").name = "cosmetic-equipped-" + c.Id;
+            if (on) Ui.Caption(UiText.Get("common/equipped"), col, "good").name = "cosmetic-equipped-" + c.Id;
             else if (!owned) Ui.Caption(CosmeticLooks.HowToGet(c), col, "dim").name = "cosmetic-source-" + c.Id;
             var act = Ui.Actions(col);
-            if (on) RowIcon.IconButton("Take off", RowKind.Close, () => TakeOff(c), null, act).name = "cosmetic-off-" + c.Id;
-            else if (owned) RowIcon.IconButton("Equip", RowKind.Item, () => Equip(c, w), "btn--primary", act).name = "cosmetic-equip-" + c.Id;
+            if (on) RowIcon.IconButton(UiText.Get("wardrobe/take-off"), RowKind.Close, () => TakeOff(c), null, act).name = "cosmetic-off-" + c.Id;
+            else if (owned) RowIcon.IconButton(UiText.Get("common/equip"), RowKind.Item, () => Equip(c, w), "btn--primary", act).name = "cosmetic-equip-" + c.Id;
             else if (c.Has(Cosmetics.Shards))
             {
-                var buy = RowIcon.IconButton("Buy", RowKind.Diamond, () => Buy(c, w), "btn--primary", act);
+                var buy = RowIcon.IconButton(UiText.Get("common/buy"), RowKind.Diamond, () => Buy(c, w), "btn--primary", act);
                 buy.name = "cosmetic-buy-" + c.Id;
                 Ui.SetEnabled(buy, Cosmetics.CanBuyWithShards(w, c));
             }
@@ -99,13 +97,13 @@ namespace Convergence.App
         private void Equip(CosmeticDef c, AccountWallet w)
         {
             if (!Cosmetics.Equip(St, w, c)) { App.Toast(UiText.Get("wardrobe/not-yours", ("name", c.Name))); App.Audio.Sfx("ui.error"); return; }
-            Changed(c, $"{c.Name} equipped", "ui.equip");
+            Changed(c, UiText.Get("wardrobe/equipped", ("name", c.Name)), "ui.equip");
         }
 
         private void TakeOff(CosmeticDef c)
         {
             Cosmetics.Unequip(St, c.Kind);
-            Changed(c, $"{c.Name} taken off", "ui.select");
+            Changed(c, UiText.Get("wardrobe/taken-off", ("name", c.Name)), "ui.select");
         }
 
         private void Changed(CosmeticDef c, string toast, string cue)
@@ -127,7 +125,7 @@ namespace Convergence.App
                 App.PersistWallet();
                 popId = "cosmetic-" + c.Id;
             }
-            App.Toast(ok ? $"{c.Name} is yours. Equip it any time." : $"Not enough {ShardText.Plural} for {c.Name}.", ok ? 2.2f : 3f);
+            App.Toast(ok ? UiText.Get("wardrobe/yours", ("name", c.Name)) : UiText.Get("shop/short", ("shards", ShardText.Plural), ("name", c.Name)), ok ? 2.2f : 3f);
             App.Audio.Sfx(ok ? "ui.diamond" : "ui.error");
             Refresh();
         }

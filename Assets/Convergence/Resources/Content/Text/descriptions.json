@@ -32189,6 +32189,76 @@
         "context": "combo callout; {rank} is the combo rank"
       }
     },
+    "ui:commit/confirm": {
+      "key": "ui:commit/confirm",
+      "id": "description-ui-commit-confirm",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9451aabba67cbbf9b69ff979eaa03c87c7d1e19570e472c8250ede6fcc462801",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Confirm",
+        "context": "OK tip subtitle"
+      }
+    },
+    "ui:commit/confirms": {
+      "key": "ui:commit/confirms",
+      "id": "description-ui-commit-confirms",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e4158289650eed16d27c78fd2282e9b004f6f5922051658f2179f19407306d3c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Confirms your choice.",
+        "context": "OK tip text"
+      }
+    },
+    "ui:commit/tap-ok": {
+      "key": "ui:commit/tap-ok",
+      "id": "description-ui-commit-tap-ok",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8212ff72ba0155a8aa6922d60eb16f6bf4b5cecc6c724720ad958d83bee927ca",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap OK to confirm.",
+        "context": "commit bar line"
+      }
+    },
+    "ui:common/back": {
+      "key": "ui:common/back",
+      "id": "description-ui-common-back",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:464c4cf418c30cd3e3032be6f627a2a6e24aa3e12861ef35da27474be4d49e63",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Back",
+        "context": "Back button"
+      }
+    },
+    "ui:common/buy": {
+      "key": "ui:common/buy",
+      "id": "description-ui-common-buy",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9c408d8397c4d280c2aeb1656fb8f6c91fb2bb005e13f8b8df05f18c7caa986c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Buy",
+        "context": "Buy button"
+      }
+    },
     "ui:common/cancel": {
       "key": "ui:common/cancel",
       "id": "description-ui-common-cancel",
@@ -32215,6 +32285,20 @@
       "payload": {
         "short": "Continue",
         "context": "Continue button and tip term"
+      }
+    },
+    "ui:common/delete": {
+      "key": "ui:common/delete",
+      "id": "description-ui-common-delete",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c324a7ff73acffe6e9f9f1a9e2a3f41971f2c2949d696bb6a63ee4e783124af8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Delete",
+        "context": "Delete button and confirm"
       }
     },
     "ui:common/deleted": {
@@ -32271,6 +32355,20 @@
       "payload": {
         "short": "OFF",
         "context": "a toggle row's value: off"
+      }
+    },
+    "ui:common/ok": {
+      "key": "ui:common/ok",
+      "id": "description-ui-common-ok",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0957c1704368c93fee6982f495a7e96648462e1735a67a5643c7c6c174b661a7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "OK",
+        "context": "OK button and tip term"
       }
     },
     "ui:common/on": {
@@ -34555,6 +34653,62 @@
         "context": "item card: gear that starts each battle with mana"
       }
     },
+    "ui:lucky/button": {
+      "key": "ui:lucky/button",
+      "id": "description-ui-lucky-button",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4e02d8487cbc0001ad546f6072982ba9e56dcaea9ca0f8e2eda7691f3c1e92c5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Lucky craft · {cost} · ★ {odds}",
+        "context": "lucky craft button; {odds} is the Masterwork chance"
+      }
+    },
+    "ui:lucky/pay-both": {
+      "key": "ui:lucky/pay-both",
+      "id": "description-ui-lucky-pay-both",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e9c6489d71f23f65c1a3bd7e302e477ba2af9a6e4fbfe6735fa6cbcb5acf8b67",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{shards} and {gold}",
+        "context": "lucky craft price in shards and gold"
+      }
+    },
+    "ui:lucky/shards": {
+      "key": "ui:lucky/shards",
+      "id": "description-ui-lucky-shards",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:eef814013438ae24d5bbc4c62eaca984192d91066582770cba618fc55335a1a4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{shards}: {n}",
+        "context": "lucky craft chip; {shards} is the shard plural"
+      }
+    },
+    "ui:lucky/spend": {
+      "key": "ui:lucky/spend",
+      "id": "description-ui-lucky-spend",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4f651eb56082b4ed80cad3a70594f99beb5db3c525b9af0facc39f32aa186bf7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Spend {pay} for a lucky {name}: Masterwork {odds} (without {plain})",
+        "context": "lucky craft confirm"
+      }
+    },
     "ui:mana/fills": {
       "key": "ui:mana/fills",
       "id": "description-ui-mana-fills",
@@ -36361,6 +36515,20 @@
         "context": "Pioneer frame caption"
       }
     },
+    "ui:profile/choose": {
+      "key": "ui:profile/choose",
+      "id": "description-ui-profile-choose",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b0b90c09a5308f03ba9d4e412f518b37ea632ec6e164e9fe05c8b9fdfea7417a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Choose a profile",
+        "context": "Profiles list title"
+      }
+    },
     "ui:profile/create": {
       "key": "ui:profile/create",
       "id": "description-ui-profile-create",
@@ -36417,6 +36585,20 @@
         "context": "Create Profile note"
       }
     },
+    "ui:profile/create-retry": {
+      "key": "ui:profile/create-retry",
+      "id": "description-ui-profile-create-retry",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:86d92d5e68227e9f24e55041855fd2b7ec7453e86d14c24f38ce05fdc25188a5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Couldn't create the profile. Try again.",
+        "context": "name form problem"
+      }
+    },
     "ui:profile/create-settings-note": {
       "key": "ui:profile/create-settings-note",
       "id": "description-ui-profile-create-settings-note",
@@ -36445,6 +36627,34 @@
         "context": "Create Profile title"
       }
     },
+    "ui:profile/delete-ask": {
+      "key": "ui:profile/delete-ask",
+      "id": "description-ui-profile-delete-ask",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e62645ab9a8f6aa4b2f66cfa0c7c727fd8a5c0fb330715809a7e6d85b97ed1f1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Delete profile \"{name}\"? Its settings and save slots go with it (moved to the trash folder, not erased).",
+        "context": "delete confirm; {name} is the profile"
+      }
+    },
+    "ui:profile/delete-ask-last": {
+      "key": "ui:profile/delete-ask-last",
+      "id": "description-ui-profile-delete-ask-last",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7e749b6b05f7feff45efc85c729f15fd5efcbc0677602a439cf2075bcdffa339",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{ask} A fresh profile takes its place.",
+        "context": "delete confirm for the last profile; {ask} is profile/delete-ask"
+      }
+    },
     "ui:profile/delete-failed": {
       "key": "ui:profile/delete-failed",
       "id": "description-ui-profile-delete-failed",
@@ -36459,6 +36669,132 @@
         "context": "toast: deleting a profile failed"
       }
     },
+    "ui:profile/list-note": {
+      "key": "ui:profile/list-note",
+      "id": "description-ui-profile-list-note",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:eb986f8f971c84658ea30772ae7bf25337a348420ba26a924df70f3367647f7b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Each profile keeps its own settings and its own three save slots.",
+        "context": "Profiles list note"
+      }
+    },
+    "ui:profile/list-title": {
+      "key": "ui:profile/list-title",
+      "id": "description-ui-profile-list-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7739ff2476e95c7de0aa4f840c7257202fe02950c3b9f9d31d6c1f7480ff6f74",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Profiles",
+        "context": "Profiles screen title"
+      }
+    },
+    "ui:profile/name-ask": {
+      "key": "ui:profile/name-ask",
+      "id": "description-ui-profile-name-ask",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b042042d248cac7ef585bd78dba5b83afdb531a90b62fad67eeefe01f11064e4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Name your profile",
+        "context": "name form panel title"
+      }
+    },
+    "ui:profile/name-empty": {
+      "key": "ui:profile/name-empty",
+      "id": "description-ui-profile-name-empty",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:eca71fe6ceddf9f2f98d6b05b20e8ece8d0f0c054100ceb40933f8c286e83de2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Type a name.",
+        "context": "name form problem"
+      }
+    },
+    "ui:profile/name-invalid": {
+      "key": "ui:profile/name-invalid",
+      "id": "description-ui-profile-name-invalid",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bf9418960b69368a93a48c388a4afe2ad3942a0fd2fe4745425ae03c9a223326",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "That name can't be used (no / \\ : * ? \" < > |, no leading or trailing dot).",
+        "context": "name form problem"
+      }
+    },
+    "ui:profile/name-taken": {
+      "key": "ui:profile/name-taken",
+      "id": "description-ui-profile-name-taken",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ca721b1900e216c9ce2f03c6c2fbd8af22e87df50e35177f4dffd1337dc1b8c9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "There's already a profile with that name.",
+        "context": "name form problem"
+      }
+    },
+    "ui:profile/new": {
+      "key": "ui:profile/new",
+      "id": "description-ui-profile-new",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4243c16e2ed1f462a19f43c5a11a7cc3c443024409ed541d685fbb9242509bbb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "New profile",
+        "context": "Profiles button"
+      }
+    },
+    "ui:profile/new-title": {
+      "key": "ui:profile/new-title",
+      "id": "description-ui-profile-new-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:400eca6c2a173ac2938f779071d833967408e134deeead97cbf896648c1aa1a1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "New Profile",
+        "context": "name form title"
+      }
+    },
+    "ui:profile/playing": {
+      "key": "ui:profile/playing",
+      "id": "description-ui-profile-playing",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8e27f33f827520aed47159648fcfb3520f2ef5d903c4c05cfe68284e361e2567",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Playing",
+        "context": "row value on the active profile"
+      }
+    },
     "ui:profile/playing-as": {
       "key": "ui:profile/playing-as",
       "id": "description-ui-profile-playing-as",
@@ -36471,6 +36807,62 @@
       "payload": {
         "short": "Playing as {name}",
         "context": "toast: a profile was made or switched to"
+      }
+    },
+    "ui:profile/rename": {
+      "key": "ui:profile/rename",
+      "id": "description-ui-profile-rename",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:def0a501d5b2fc1c06dc828345a6d99569b550704254f05e5e617f3a7c1e12a9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Rename",
+        "context": "Rename button"
+      }
+    },
+    "ui:profile/rename-ask": {
+      "key": "ui:profile/rename-ask",
+      "id": "description-ui-profile-rename-ask",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a22628802f154a2ccdc01db5922c1946ed264b5910c2678807863f9008ac1c2a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "New name for \"{name}\"",
+        "context": "rename form panel title; {name} is the old name"
+      }
+    },
+    "ui:profile/rename-retry": {
+      "key": "ui:profile/rename-retry",
+      "id": "description-ui-profile-rename-retry",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7244b992a8d53fd7b537eb9cb0ed323f82748d54c71bd5f39fe6f245b24d560e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Couldn't rename the profile. Try again.",
+        "context": "name form problem"
+      }
+    },
+    "ui:profile/rename-title": {
+      "key": "ui:profile/rename-title",
+      "id": "description-ui-profile-rename-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b9cb5685beb2cebfc900bcea830b39c38e94e22a794440bf43277f4b325a3d35",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Rename Profile",
+        "context": "name form title"
       }
     },
     "ui:recruit/apart": {
@@ -36711,6 +37103,202 @@
         "context": "toast: the save export code went to the clipboard"
       }
     },
+    "ui:saves/copy-code": {
+      "key": "ui:saves/copy-code",
+      "id": "description-ui-saves-copy-code",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e9d9a0bf1dc8b27ab8c9098b8adc727f1405447668736c2bf2a7316e141e9850",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Copy code",
+        "context": "save export button"
+      }
+    },
+    "ui:saves/export-ask": {
+      "key": "ui:saves/export-ask",
+      "id": "description-ui-saves-export-ask",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:44b8e3e28c4c3bceed11355dc15070fe8a406b967ac10c161e9c34418ad0aa41",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Copy this code to the other device",
+        "context": "save export panel title"
+      }
+    },
+    "ui:saves/export-empty": {
+      "key": "ui:saves/export-empty",
+      "id": "description-ui-saves-export-empty",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:690d11ddd430caaf4166045b6c5f37dbe528cef50e7ff4960836339c1ed22017",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "That slot is empty.",
+        "context": "save export warning"
+      }
+    },
+    "ui:saves/export-note": {
+      "key": "ui:saves/export-note",
+      "id": "description-ui-saves-export-note",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6fa24864eb5b8f493c9ad7b379230afd1c3e86109b3eafacca49bbf3636e37a9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "On the other device: Settings › Import save, paste it, pick an empty slot. The code holds this whole slot.",
+        "context": "save export note"
+      }
+    },
+    "ui:saves/export-title": {
+      "key": "ui:saves/export-title",
+      "id": "description-ui-saves-export-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fc616a8403233241fa2cb287ad714334e541d7982d3b661cd5b4d164ff96cc44",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Transfer Save",
+        "context": "save export screen title"
+      }
+    },
+    "ui:saves/import": {
+      "key": "ui:saves/import",
+      "id": "description-ui-saves-import",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:90559edbab2ed0ef7386b7793e483703911794c76950cdd868d6d5ef6e9f25d4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Import",
+        "context": "save import button"
+      }
+    },
+    "ui:saves/import-ask": {
+      "key": "ui:saves/import-ask",
+      "id": "description-ui-saves-import-ask",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:29a975c8c419ee1a07196c947e6b20cae377ee043fda0660dbee5e1db840bda5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Paste a save code",
+        "context": "save import panel title"
+      }
+    },
+    "ui:saves/import-full": {
+      "key": "ui:saves/import-full",
+      "id": "description-ui-saves-import-full",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f22fae6dd3b3d87e13317fc97e33d5f302630ce70a08aeeb98e67b2980c3d004",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Every slot is in use. Delete one first; an import never overwrites a save.",
+        "context": "save import warning"
+      }
+    },
+    "ui:saves/import-in-use": {
+      "key": "ui:saves/import-in-use",
+      "id": "description-ui-saves-import-in-use",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e8ae01135cdfdc24af330b724836daa9ea8b6d23738711bd579f47ef89fb95d0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "That slot is in use; an import never overwrites a save.",
+        "context": "save import problem"
+      }
+    },
+    "ui:saves/import-no-profile": {
+      "key": "ui:saves/import-no-profile",
+      "id": "description-ui-saves-import-no-profile",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f045a678b72f3944cb48db1a972e08d15ae4dde7ecd720a993b079afa62ff41e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No profile is open.",
+        "context": "save import problem"
+      }
+    },
+    "ui:saves/import-no-space": {
+      "key": "ui:saves/import-no-space",
+      "id": "description-ui-saves-import-no-space",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:465bce5c3b1964abf1d02d6bf7bf1d7014bd57947af7acc86672f13622f2f644",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Couldn't save. Free some space and try again.",
+        "context": "save import problem"
+      }
+    },
+    "ui:saves/import-note": {
+      "key": "ui:saves/import-note",
+      "id": "description-ui-saves-import-note",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e3b3d2a7843c45c45a1ee8ab9ae39dbfca247771025d30b61301a12baeed6f75",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Copy the code on the other device (Settings › Transfer save), paste it here and pick an empty slot.",
+        "context": "save import note"
+      }
+    },
+    "ui:saves/import-pick": {
+      "key": "ui:saves/import-pick",
+      "id": "description-ui-saves-import-pick",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:709d0a54fcdc8b2e854ce97c81d876af52a7c1d509275ae1a21b621971fcafe1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pick an empty slot.",
+        "context": "save import problem"
+      }
+    },
+    "ui:saves/import-title": {
+      "key": "ui:saves/import-title",
+      "id": "description-ui-saves-import-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9280b82eb81ecab01858191bb1c96baa9210b8d8e75339ebd8fbe7c9258f0d4d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Import Save",
+        "context": "save import screen title"
+      }
+    },
     "ui:saves/imported": {
       "key": "ui:saves/imported",
       "id": "description-ui-saves-imported",
@@ -36723,6 +37311,20 @@
       "payload": {
         "short": "Imported into slot {slot}",
         "context": "toast: a save code was imported"
+      }
+    },
+    "ui:saves/into-slot": {
+      "key": "ui:saves/into-slot",
+      "id": "description-ui-saves-into-slot",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:59a15db402f208d5694d4abef640f6a105f38806361516351f879e4402a35cbd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Into slot",
+        "context": "save import section"
       }
     },
     "ui:saves/overwrite": {
@@ -36765,6 +37367,20 @@
       "payload": {
         "short": "Slot {n}'s save can't be read. Starting a new campaign here replaces it for good, along with anything it held. Overwrite it?",
         "context": "confirm"
+      }
+    },
+    "ui:saves/paste": {
+      "key": "ui:saves/paste",
+      "id": "description-ui-saves-paste",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f1313ae63a5e26ae6f9910b6de263eec79ada6f76825dda0f81b02ed07ad409e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Paste",
+        "context": "save import button"
       }
     },
     "ui:saves/restore": {
@@ -36865,6 +37481,34 @@
         "context": "save slot row"
       }
     },
+    "ui:saves/slot-free": {
+      "key": "ui:saves/slot-free",
+      "id": "description-ui-saves-slot-free",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5cb6ffda392fce751cd5a01b315efb41242a94bf491e63353e1830022244fe1b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Slot {n} (empty)",
+        "context": "save import slot button"
+      }
+    },
+    "ui:saves/slot-n": {
+      "key": "ui:saves/slot-n",
+      "id": "description-ui-saves-slot-n",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b107a5ed3600192915fd205923b63981a9e7d821136fe39cafc629bdbd09538f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Slot {n}",
+        "context": "slot button; {n} is the slot number"
+      }
+    },
     "ui:saves/slot-note": {
       "key": "ui:saves/slot-note",
       "id": "description-ui-saves-slot-note",
@@ -36877,6 +37521,20 @@
       "payload": {
         "short": "{n} heroes · {time} played · {date}",
         "context": "save slot note"
+      }
+    },
+    "ui:saves/slot-used": {
+      "key": "ui:saves/slot-used",
+      "id": "description-ui-saves-slot-used",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0aa4da06c1ca80d0486aae47d4b1c91a7d3ebc71effcecd4ebe7e3efb7d35cd1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Slot {n} (in use)",
+        "context": "save import slot button"
       }
     },
     "ui:saves/slot-value": {
@@ -37313,6 +37971,20 @@
         "context": "Settings: How to play, the rules in short (GUARD help)"
       }
     },
+    "ui:settings/px": {
+      "key": "ui:settings/px",
+      "id": "description-ui-settings-px",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c05d2eb0b17fce7f781f20a6ee9de94e99165908d39ed4ada09b92a8fa6b98c0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} px",
+        "context": "Settings value; {n} is pixels"
+      }
+    },
     "ui:settings/save-failed": {
       "key": "ui:settings/save-failed",
       "id": "description-ui-settings-save-failed",
@@ -37563,6 +38235,20 @@
       "payload": {
         "short": "Sell {what} for {gold}",
         "context": "confirm line on the Sell button"
+      }
+    },
+    "ui:shop/short": {
+      "key": "ui:shop/short",
+      "id": "description-ui-shop-short",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:73c1e7814cb3e8c7830ea892692bb0272f05cb933c6b24ef33e15347d1bbd53a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Not enough {shards} for {name}.",
+        "context": "toast; {shards} is the shard plural, {name} the thing"
       }
     },
     "ui:shop/sold": {
@@ -39931,6 +40617,62 @@
         "context": "battle tutorial, the timeline lesson: its title"
       }
     },
+    "ui:variant/female": {
+      "key": "ui:variant/female",
+      "id": "description-ui-variant-female",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e997d660e6970a3e3dbdeeb632ac56def902195affca6ab278fbd5c4cd280d8d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Female",
+        "context": "look picker card"
+      }
+    },
+    "ui:variant/hint": {
+      "key": "ui:variant/hint",
+      "id": "description-ui-variant-hint",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7a79c9b3b0a67e884744e7fe166988057d14d3091b73239bdae6ec3294da8b82",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Choose a look. Same skills, same story.",
+        "context": "look picker hint"
+      }
+    },
+    "ui:variant/joins": {
+      "key": "ui:variant/joins",
+      "id": "description-ui-variant-joins",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:91ea0d31cdd32453a9bee2a7e4a8621704225aacd9e75effd606c05d5a3ba190",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} joins you",
+        "context": "look picker title for a joining hero"
+      }
+    },
+    "ui:variant/male": {
+      "key": "ui:variant/male",
+      "id": "description-ui-variant-male",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a8d98f95767543e276c3d6d8b3d209b1a18bcab8bb223569eb4fc6a3dc611073",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Male",
+        "context": "look picker card"
+      }
+    },
     "ui:vendor/aetherist/buy": {
       "key": "ui:vendor/aetherist/buy",
       "id": "description-ui-vendor-aetherist-buy",
@@ -41457,6 +42199,90 @@
         "context": "float when a wanderer's trust fills"
       }
     },
+    "ui:wardrobe/empty": {
+      "key": "ui:wardrobe/empty",
+      "id": "description-ui-wardrobe-empty",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:16c26bddfe4bcbb92d1e18eb21896342f0345b09908f9c73b93427bfba91e735",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No cosmetics yet.",
+        "context": "Wardrobe empty state"
+      }
+    },
+    "ui:wardrobe/equipped": {
+      "key": "ui:wardrobe/equipped",
+      "id": "description-ui-wardrobe-equipped",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:454f93a22dcc4315b82fcb809ee79f4383813dde40608ed7f9dfd1a0946b3d7c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} equipped",
+        "context": "toast; {name} is the cosmetic"
+      }
+    },
+    "ui:wardrobe/kind/backdrop": {
+      "key": "ui:wardrobe/kind/backdrop",
+      "id": "description-ui-wardrobe-kind-backdrop",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6c02b59984c2ad5ded34696dfe86c8d3973a6d1cef44e3f71936bfc17087a13b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Hub backdrops",
+        "context": "Wardrobe section"
+      }
+    },
+    "ui:wardrobe/kind/frame": {
+      "key": "ui:wardrobe/kind/frame",
+      "id": "description-ui-wardrobe-kind-frame",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:960a407434e3a965afe50a3fd7b97bcc091abd7f7013cbb73e72e5728bac4ae6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Unit frames",
+        "context": "Wardrobe section"
+      }
+    },
+    "ui:wardrobe/kind/theme": {
+      "key": "ui:wardrobe/kind/theme",
+      "id": "description-ui-wardrobe-kind-theme",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c531e4f6fd887067f631644f168cd72f08b7e244147c83d382decf97c446b548",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Window themes",
+        "context": "Wardrobe section"
+      }
+    },
+    "ui:wardrobe/no-wallet": {
+      "key": "ui:wardrobe/no-wallet",
+      "id": "description-ui-wardrobe-no-wallet",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:44454acf8f248dae8a41722355b6a2b7afa085fb7c16bd47cead9a0c292b48ea",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Cosmetics need the account wallet.",
+        "context": "Wardrobe empty state"
+      }
+    },
     "ui:wardrobe/not-yours": {
       "key": "ui:wardrobe/not-yours",
       "id": "description-ui-wardrobe-not-yours",
@@ -41469,6 +42295,62 @@
       "payload": {
         "short": "{name} isn't yours yet.",
         "context": "toast: equipping a cosmetic not owned"
+      }
+    },
+    "ui:wardrobe/take-off": {
+      "key": "ui:wardrobe/take-off",
+      "id": "description-ui-wardrobe-take-off",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4621458c75aa7e7422456fb800e1299ac76fd9cb1a469d88e372a3eec529c035",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Take off",
+        "context": "Wardrobe button"
+      }
+    },
+    "ui:wardrobe/taken-off": {
+      "key": "ui:wardrobe/taken-off",
+      "id": "description-ui-wardrobe-taken-off",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:698e8cd2d41e2053717fe22bab98b12bb454811e18043672235bd971e44ca28b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} taken off",
+        "context": "toast; {name} is the cosmetic"
+      }
+    },
+    "ui:wardrobe/title": {
+      "key": "ui:wardrobe/title",
+      "id": "description-ui-wardrobe-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:de5cec6fa7c298bad2ed66f4bcb4352b0357404e1e5616f0c061d582bf50e9cd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Wardrobe",
+        "context": "Wardrobe title and Settings row"
+      }
+    },
+    "ui:wardrobe/yours": {
+      "key": "ui:wardrobe/yours",
+      "id": "description-ui-wardrobe-yours",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f99be65e52d51af6fad8a7c631983f565659a6b6311bc8299a78c8f758345c30",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name} is yours. Equip it any time.",
+        "context": "toast after buying; {name} is the cosmetic"
       }
     },
     "ui:wave/cleared": {

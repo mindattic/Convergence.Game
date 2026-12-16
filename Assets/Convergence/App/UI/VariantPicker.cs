@@ -141,11 +141,11 @@ namespace Convergence.App
             var w = Ui.Window(null, veil);
             w.name = "variant-window";
             w.style.width = Fit.Column - 2 * Kit.Gutter;
-            var title = Ui.Text(joining ? $"{name} joins you" : name, "h1 shadow gold", w);
+            var title = Ui.Text(joining ? UiText.Get("variant/joins", ("name", name)) : name, "h1 shadow gold", w);
             Fonts.UseDisplay(title);
             title.style.unityTextAlign = TextAnchor.MiddleCenter;
             title.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
-            var hint = Ui.Para("Choose a look. Same skills, same story.", w, "dim");
+            var hint = Ui.Para(UiText.Get("variant/hint"), w, "dim");
             hint.name = "variant-hint";
             hint.style.unityTextAlign = TextAnchor.MiddleCenter;
             hint.style.marginBottom = Space.S16;
@@ -172,7 +172,7 @@ namespace Convergence.App
                 art.style.height = Size.ArtH;
                 art.style.backgroundImage = new StyleBackground(Art.PortraitFigure(classId, v));
                 art.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
-                var label = Ui.Name(v == HeroVariant.Female ? "Female" : "Male", card, on ? "gold" : null);
+                var label = Ui.Name(UiText.Get(v == HeroVariant.Female ? "variant/female" : "variant/male"), card, on ? "gold" : null);
                 label.pickingMode = PickingMode.Ignore;
                 label.style.marginTop = Space.S8;
                 label.style.unityTextAlign = TextAnchor.MiddleCenter;
@@ -191,7 +191,7 @@ namespace Convergence.App
                 var foot = Ui.El("kit-footer", w);
                 foot.style.justifyContent = Justify.FlexEnd;
                 foot.style.marginTop = Space.S16;
-                RowIcon.IconButton("Cancel", RowKind.Close, () =>
+                RowIcon.IconButton(UiText.Get("common/cancel"), RowKind.Close, () =>
                 {
                     if (picked) return;
                     picked = true;
