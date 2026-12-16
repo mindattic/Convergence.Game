@@ -139,7 +139,7 @@ namespace Convergence.App
         {
             var parts = new List<string>();
             if (r.Gold > 0) parts.Add(Ui.Gold(r.Gold));
-            if (!string.IsNullOrEmpty(r.Item) && r.Count > 0) parts.Add($"{C.TryItem(r.Item)?.Name ?? r.Item} ×{r.Count}");
+            if (!string.IsNullOrEmpty(r.Item) && r.Count > 0) parts.Add($"{C.ItemName(r.Item)} ×{r.Count}");
             if (r.Tickets > 0) parts.Add(TicketText.Of(r.Tickets));
             if (r.Shards > 0) parts.Add(ShardText.Of(r.Shards));
             if (!string.IsNullOrEmpty(r.Cosmetic)) parts.Add(UiText.Get("shop/cosmetic"));

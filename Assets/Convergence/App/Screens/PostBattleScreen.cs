@@ -97,7 +97,7 @@ namespace Convergence.App
                 // player tapping on past the results still sees them; the loot grid and its Teach card follow.
                 if (report.CampaignComplete) Ui.MenuRow(UiText.Get("results/campaign-complete"), UiText.Get("results/ngp-unlocked"), null, list).WithKindIcon(RowKind.NewGamePlus).Q<Label>("label").AddToClassList("gold");
                 if (report.Milestone != null) // GG-T301: a theme's first full clear
-                    Ui.MenuRow(UiText.Get("results/milestone-cleared", ("name", report.Milestone)), UiText.Get("results/milestone", ("item", c.TryItem(report.MilestoneItem)?.Name ?? report.MilestoneItem)), null, list).WithKindIcon(RowKind.Item, Art.ItemIcon(report.MilestoneItem)).name = "results-milestone";
+                    Ui.MenuRow(UiText.Get("results/milestone-cleared", ("name", report.Milestone)), UiText.Get("results/milestone", ("item", c.ItemName(report.MilestoneItem))), null, list).WithKindIcon(RowKind.Item, Art.ItemIcon(report.MilestoneItem)).name = "results-milestone";
                 if (report.UnlockedStage != null) Ui.MenuRow(UiText.Get("results/new-stage"), report.UnlockedStage, null, list).WithKindIcon(RowKind.Stage).Q<Label>("value").AddToClassList("gold");
                 if (report.UnlockedRegion != null) // GG-T2984: the boss fell, the next region opens
                 {
@@ -634,7 +634,7 @@ namespace Convergence.App
             if (best) BestComboRow(list);
             if (report.TopSupporter != null && report.TopSupporterPoints > 0)
             {
-                string who = c.TryClass(report.TopSupporter)?.Name ?? report.TopSupporter;
+                string who = c.ClassName(report.TopSupporter);
                 Ui.MenuRow(UiText.Get("results/top-supporter"), UiText.Get("results/top-supporter-value", ("name", who), ("n", report.TopSupporterPoints)), null, list).WithKindIcon(RowKind.Hero, report.TopSupporter).name = "results-top-supporter";
             }
             // GG-T1828: each hero's combo points, attacking and supporting, most first.
@@ -644,7 +644,7 @@ namespace Convergence.App
                 .OrderByDescending(h => h.atk + h.sup).ThenBy(h => h.id, System.StringComparer.Ordinal);
             foreach (var (id, atk, sup) in heroes)
             {
-                string name = c.TryClass(id)?.Name ?? id;
+                string name = c.ClassName(id);
                 string split = atk > 0 && sup > 0 ? UiText.Get("results/split", ("atk", atk), ("sup", sup)) : sup > 0 ? UiText.Get("results/split-sup", ("sup", sup)) : UiText.Get("results/split-atk", ("atk", atk));
                 Ui.MenuRow(UiText.Get("results/hero-combo", ("name", name)), UiText.Get("results/hero-combo-value", ("n", atk + sup), ("split", split)), null, list).WithKindIcon(RowKind.Hero, id).name = "results-combo-hero";
             }
@@ -673,7 +673,7 @@ namespace Convergence.App
                 var row = Ui.El("row", list);
                 row.name = "results-next-ability-" + classId;
                 row.style.alignItems = Align.Center;
-                var info = Ui.MenuRow(c.TryClass(classId)?.Name ?? classId, NextAbility.Line(c, h), null, row).WithKindIcon(RowKind.Hero, classId);
+                var info = Ui.MenuRow(c.ClassName(classId), NextAbility.Line(c, h), null, row).WithKindIcon(RowKind.Hero, classId);
                 info.style.flexGrow = 1; info.style.flexShrink = 1;
                 RowIcon.IconButton(UiText.Get("results/learn"), RowKind.Ability, () => App.Router.Push(HeroScreen.Learn(classId, next)), "btn--small", row).name = "results-learn-" + classId;
             }
@@ -702,7 +702,7 @@ namespace Convergence.App
             bool TierUp(BondChange b) => Bonds.Tier(b.After) > Bonds.Tier(b.Before);
             rows = rows.OrderBy(r => TierUp(r.change) ? 0 : 1).ThenByDescending(r => r.change.After - r.change.Before).ToList();
 
-            string Name(string id) => c.TryClass(id)?.Name ?? id;
+            string Name(string id) => c.ClassName(id);
             Ui.Section(UiText.Get("bonds/bonds"), list).name = "results-bonds-head";
             var shown = new List<(VisualElement row, bool tierUp)>();
             foreach (var (ids, b) in rows.Take(BondRowsShown))
@@ -892,7 +892,7 @@ namespace Convergence.App
             // GG-T2622: a request's hero joined by the hand-over: the row says what changed hands, led by the item.
             if (joined && report.WandererGave != null)
             {
-                var given = c.TryItem(report.WandererGave)?.Name ?? report.WandererGave;
+                var given = c.ItemName(report.WandererGave);
                 row.Q<Label>("label").text = UiText.Get("results/handed-over", ("item", given), ("name", name));
                 row.AddToClassList("wanderer-handover"); // still results-wanderer-joined for the harness (wanderer_outcome_row)
                 RowIcon.Prefix(row.Q<Label>("label"), RowIcon.IconId(RowKind.Item));
@@ -901,7 +901,7 @@ namespace Convergence.App
             // GG-T2756: a request's hero (GG-T2621) who didn't join says what they asked for; the row taps to the details.
             if (!joined && report.WandererAsked != null)
             {
-                var item = c.TryItem(report.WandererAsked)?.Name ?? report.WandererAsked;
+                var item = c.ItemName(report.WandererAsked);
                 row.Q<Label>("label").text = UiText.Get("results/asked-for", ("name", name), ("item", item));
                 row.pickingMode = PickingMode.Position;
                 row.RegisterCallback<ClickEvent>(ev =>

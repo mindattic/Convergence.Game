@@ -178,8 +178,10 @@ namespace Convergence.Core.Content
 
         public AbilityDef TryAbility(string id) => id != null && Abilities.TryGetValue(id, out var a) ? a : null;
         public ItemDef TryItem(string id) => id != null && Items.TryGetValue(id, out var a) ? a : null;
+        public string ItemName(string id) => TryItem(id)?.Name ?? id;
         public BuffDef TryBuff(string id) => id != null && Buffs.TryGetValue(id, out var a) ? a : null;
         public ClassDef TryClass(string id) => id != null && Classes.TryGetValue(id, out var a) ? a : null;
+        public string ClassName(string id) => TryClass(id)?.Name ?? id;
         public RecipeDef TryRecipe(string id) => id != null && Recipes.TryGetValue(id, out var a) ? a : null;
 
         /// <summary>GG-T355: every story text key the join resolved (key → its Prose id, GUID, version, source), for

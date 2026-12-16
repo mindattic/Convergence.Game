@@ -444,7 +444,7 @@ namespace Convergence.App
         private void GearFrom(VisualElement col, Unit hero, AbilitySlot sl)
         {
             var itemId = sl.GrantedBy.FirstOrDefault(id => BattleEngine.Holds(hero, App.Content.TryItem(id))) ?? sl.GrantedBy.FirstOrDefault();
-            string item = App.Content.TryItem(itemId)?.Name ?? itemId;
+            string item = App.Content.ItemName(itemId);
             var from = Ui.Text(UiText.Get("abilities/gear-from", ("item", item)), "tiny dim", col);
             from.style.whiteSpace = WhiteSpace.NoWrap;
             Ui.TapTip(from, body => { Ui.Text(UiText.Get("abilities/gear-tip", ("item", item)), "small", body).style.whiteSpace = WhiteSpace.Normal; return true; }, acts: false);

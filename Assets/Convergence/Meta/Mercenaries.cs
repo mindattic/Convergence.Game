@@ -111,7 +111,7 @@ namespace Convergence.Meta
         public static HaggleOutcome Haggle(ContentDb c, SaveData s, string classId, out string message)
         {
             var m = c.TryMercenary(classId);
-            string name = c.TryClass(classId)?.Name ?? classId;
+            string name = c.ClassName(classId);
             if (m == null || Haggled(s, classId)) { message = $"{name} won't haggle twice"; return HaggleOutcome.Held; }
             var (drop, hold, raise) = Odds(m.Temperament);
             double roll = new Random(Seed(s, Hashing.Stable(m.Class.ToLowerInvariant()))).NextDouble();

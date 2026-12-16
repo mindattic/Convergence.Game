@@ -33,7 +33,7 @@ namespace Convergence.App
         {
             var req = Convergence.Meta.Wanderers.RequestFor(App.Content, State.Stage?.Id, u.Def.Id);
             var st = req == null ? Convergence.Meta.RequestState.Joined : Convergence.Meta.Requests.State(App.Save, req);
-            var item = req == null ? null : App.Content.TryItem(req.Item)?.Name ?? req.Item;
+            var item = req == null ? null : App.Content.ItemName(req.Item);
             if (st == Convergence.Meta.RequestState.NotMet) return UiText.Get("wanderer/needs", ("name", u.Name), ("item", item));
             if (st == Convergence.Meta.RequestState.Held) return UiText.Get("wanderer/brought", ("item", item), ("name", u.Name));
             return UiText.Get("wanderer/joins", ("name", u.Name));

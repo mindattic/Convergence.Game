@@ -198,15 +198,15 @@ namespace Convergence.App
             ItemUi.Detail(w, c.Item(r.Result), c);
             Ui.Para(reason, RowIcon.Line("chrome-locked", w), "bad");
             Ui.Section(UiText.Get("vendor/needs"), w);
-            if (r.BaseItem != null) Ui.Text($"{c.TryItem(r.BaseItem)?.Name ?? r.BaseItem} ×1", "kit-text dim", w);
-            foreach (var ic in r.Inputs) Ui.Text($"{c.TryItem(ic.Item)?.Name ?? ic.Item} ×{ic.Count}", "kit-text dim", w);
+            if (r.BaseItem != null) Ui.Text($"{c.ItemName(r.BaseItem)} ×1", "kit-text dim", w);
+            foreach (var ic in r.Inputs) Ui.Text($"{c.ItemName(ic.Item)} ×{ic.Count}", "kit-text dim", w);
             Ui.Para(Ui.Gold(r.Gold), w, "dim");
         }
 
         /// <summary>"Slime Gel" or "Empty Bottle + Wolf Pelt + Tattered Cloth" — the recipe's own inputs, joined,
         /// used to tell apart two recipes that share a Result (GG-T198).</summary>
         private static string InputSummary(ContentDb c, RecipeDef r) =>
-            string.Join(" + ", r.Inputs.Select(ic => c.TryItem(ic.Item)?.Name ?? ic.Item));
+            string.Join(" + ", r.Inputs.Select(ic => c.ItemName(ic.Item)));
 
         /// <summary>GG-T2783: what a commit spends ("Spend 120 G for Iron Sword"), or just the verb when it costs no gold.</summary>
         internal static string Spend(int gold, string what, string verb) => gold > 0 ? UiText.Get("vendor/spend", ("gold", Ui.Gold(gold)), ("what", what)) : UiText.Get("vendor/verb-what", ("verb", verb), ("what", what));
@@ -301,9 +301,9 @@ namespace Convergence.App
             if (r.Station == CraftStation.Forge)
                 Ui.Para($"{RulesText.Pct1(Crafting.MasterworkChance(c, s))} chance of a Masterwork result", RowIcon.Line("cur-masterwork", need), "gold");
             if (Forging.IsGuided(s, r) && Forging.SuitedHero(c, s, result) is HeroSave suited)
-                Ui.Para(UiText.Get("vendor/blacksmith/first-forge", ("hero", c.TryClass(suited.ClassId)?.Name ?? suited.ClassId)), need, "gold");
+                Ui.Para(UiText.Get("vendor/blacksmith/first-forge", ("hero", c.ClassName(suited.ClassId))), need, "gold");
             if (Forging.IsGuidedArmor(c, s, r) && Forging.SuitedWearer(c, s, result) is HeroSave wearer)
-                Ui.Para(UiText.Get("vendor/blacksmith/first-armor", ("hero", c.TryClass(wearer.ClassId)?.Name ?? wearer.ClassId)), need, "gold");
+                Ui.Para(UiText.Get("vendor/blacksmith/first-armor", ("hero", c.ClassName(wearer.ClassId))), need, "gold");
             string verb = r.Station == CraftStation.Alchemy ? UiText.Get("camp/verb/brew") : r.Station == CraftStation.Enchant ? UiText.Get("camp/verb/enchant") : UiText.Get("camp/verb/craft");
             var btn = RowIcon.IconButton(verb, RowKind.Confirm, () => UpgradeGuard(c, s, r, () =>
             {
@@ -344,7 +344,7 @@ namespace Convergence.App
         {
             var loss = Crafting.UpgradeLoss(c, s, r);
             if (loss == null) { go(); return; }
-            var name = c.TryItem(r.BaseItem)?.Name ?? r.BaseItem;
+            var name = c.ItemName(r.BaseItem);
             Confirm.Show(UiText.Get("vendor/blacksmith/upgrade-confirm", ("name", name), ("loss", loss)), UiText.Get("vendor/blacksmith/upgrade"), go);
         }
 

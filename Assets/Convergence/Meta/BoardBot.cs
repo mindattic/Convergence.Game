@@ -132,7 +132,7 @@ namespace Convergence.Meta
             if (board == null || s == null) return log;
             foreach (var h in s.PartyFirst())
             {
-                string name = c.TryClass(h.ClassId)?.Name ?? h.ClassId;
+                string name = c.ClassName(h.ClassId);
                 if ((h.HexNodes == null || h.HexNodes.Count == 0) && board.StartOf(h.ClassId).Count > 0)
                 {
                     var j = SkillHexProgress.Join(c, h);

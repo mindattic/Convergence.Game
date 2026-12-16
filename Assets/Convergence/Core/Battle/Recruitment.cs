@@ -139,7 +139,7 @@ namespace Convergence.Core.Battle
                 lines.Add(new RecruitLine
                 {
                     SpeakerClassId = cls,
-                    SpeakerName = sp?.Name ?? content.TryClass(cls)?.Name ?? cls,
+                    SpeakerName = sp?.Name ?? content.ClassName(cls),
                     Text = node.Text,
                 });
                 id = node.Next;

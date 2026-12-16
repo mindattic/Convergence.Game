@@ -268,7 +268,7 @@ namespace Convergence.App
             var heroes = S.PartyFirst();
             int at = Mathf.Max(0, heroes.IndexOf(h));
             HeroSave Neighbour(int step) => heroes[(at + step + heroes.Count) % heroes.Count];
-            string NameOf(HeroSave x) => C.TryClass(x.ClassId)?.Name ?? x.ClassId;
+            string NameOf(HeroSave x) => C.ClassName(x.ClassId);
             bool HeroCard(VisualElement b, HeroSave x) => InspectCard.Explain(b, Art.Thumb(x.ClassId), NameOf(x),
                 UiText.Get("hex/hero-card", ("level", Progression.Level(x)), ("sp", x.SkillPoints)), Palette.Gold, null, Enumerable.Empty<string>());
 
@@ -322,7 +322,7 @@ namespace Convergence.App
             head.KindIcon(RowKind.Ability, Art.AbilityIcon(plan.Skill));
             Ui.Heading(plan.Skill.Name, head, "grow");
             GlossaryText.Create(plan.Skill.Description ?? "", "kit-text dim", card);
-            string hero = C.TryClass(plan.Hero.ClassId)?.Name ?? plan.Hero.ClassId;
+            string hero = C.ClassName(plan.Hero.ClassId);
             Ui.Para(plan.Slot >= 0 ? UiText.Get("hex/lesson-slot", ("hero", hero), ("slot", plan.Slot + 1)) : UiText.Get("hex/lesson", ("hero", hero)), card, "gold");
             var btn = RowIcon.IconButton(UiText.Get("hex/learn"), RowKind.Confirm, () => Done(Training.Teach(C, S)), "btn--primary", Ui.Actions(card));
             btn.name = CampTips.CraftButton;

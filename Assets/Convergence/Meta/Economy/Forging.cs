@@ -87,7 +87,7 @@ namespace Convergence.Meta
             s.Flags.Add(flag);
             if (hero == null) return made;
             var equipped = Equipment.Equip(c, s, hero, item.Slot, item.Id);
-            string name = c.TryClass(hero.ClassId)?.Name ?? hero.ClassId;
+            string name = c.ClassName(hero.ClassId);
             return equipped.Ok ? Result.Success(c.Ui(equipsKey, ("made", made.Message), ("name", name))) : made;
         }
 

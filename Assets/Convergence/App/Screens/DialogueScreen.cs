@@ -550,7 +550,7 @@ namespace Convergence.App
         /// the text and sound and drops the slide and pop. <paramref name="order"/> staggers chips from one choice.</summary>
         private void ShowBond(DialogueRunner.BondChange b, int order)
         {
-            string Name(string id) => App.Content.TryClass(id)?.Name ?? id;
+            string Name(string id) => App.Content.ClassName(id);
             var chip = Ui.El("kit-chip dlg-bond" + (b.TierUp ? " dlg-bond--tier" : ""), bondChips);
             chip.name = "dlg-bond-" + (b.B == null ? b.A : b.A + "-" + b.B);
             chip.pickingMode = PickingMode.Ignore;
@@ -639,7 +639,7 @@ namespace Convergence.App
                 bool npc = who.StartsWith(ContentLoader.NpcFlagPrefix);
                 string npcId = npc ? who.Substring(ContentLoader.NpcFlagPrefix.Length) : null;
                 var topic = DialogueRunner.TalkTopic(C, S, who);
-                string name = npc ? DialogueRunner.Npc(npcId) : C.TryClass(who)?.Name ?? who;
+                string name = npc ? DialogueRunner.Npc(npcId) : C.ClassName(who);
                 var own = npc ? new List<BondScene>() : TalkPartnerScreen.ScenesOf(scenes, who);
                 int fresh = (topic != null && !S.SeenDialogues.Contains(topic.Id) ? 1 : 0) + own.Count(b => b.Unlocked);
                 string value = fresh > 1 ? UiText.Get("talk/fresh", ("n", fresh)) : fresh == 1 ? UiText.Get("talk/new")

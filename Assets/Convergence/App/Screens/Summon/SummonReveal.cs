@@ -155,7 +155,7 @@ namespace Convergence.App
                         t.style.borderTopWidth = t.style.borderBottomWidth = t.style.borderLeftWidth = t.style.borderRightWidth = 3;
                         t.style.borderTopColor = t.style.borderBottomColor = t.style.borderLeftColor = t.style.borderRightColor = Palette.Gold;
                     }
-                    Ui.Caption(app.Content.TryClass(p.ClassId)?.Name ?? p.ClassId, cell, featured ? "gold" : null);
+                    Ui.Caption(app.Content.ClassName(p.ClassId), cell, featured ? "gold" : null);
                     Ui.Caption(Badge(p, featured), cell, p.Result == PullResult.New ? "gold" : "dim");
                 }
                 var done = Ui.Button(UiText.Get("common/continue"), Close, "btn--primary", Ui.Actions(stage));

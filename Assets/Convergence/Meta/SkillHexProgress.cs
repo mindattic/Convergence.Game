@@ -213,7 +213,7 @@ namespace Convergence.Meta
             if (Purse.CanPay(c, s, cost) is var gold && !gold.Ok) return gold;
             var lost = GearLostOnRespec(c, h);
             if (lost.Count > 0 && !unequipUnusable)
-                return Result.Fail(c.Ui("result/respec-gear-lost", ("list", string.Join(", ", lost.Select(g => c.TryItem(g.ItemId)?.Name ?? g.ItemId)))));
+                return Result.Fail(c.Ui("result/respec-gear-lost", ("list", string.Join(", ", lost.Select(g => c.ItemName(g.ItemId))))));
             s.Gold -= cost;
             var forget = RespecForgets(c, h);
             var gone = new HashSet<string>(refunded.Select(Key));
@@ -225,7 +225,7 @@ namespace Convergence.Meta
             h.SkillPoints += refund;
             int stowed = 0;
             foreach (var (slot, _) in lost) if (Equipment.Unequip(c, s, h, slot).Ok) stowed++;
-            string hero = c.TryClass(h.ClassId)?.Name ?? h.ClassId;
+            string hero = c.ClassName(h.ClassId);
             string id = refund == 1
                 ? (stowed == 0 ? "result/respec-refunded-one" : stowed == 1 ? "result/respec-refunded-one-stowed-one" : "result/respec-refunded-one-stowed")
                 : (stowed == 0 ? "result/respec-refunded" : stowed == 1 ? "result/respec-refunded-stowed-one" : "result/respec-refunded-stowed");

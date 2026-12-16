@@ -39,7 +39,7 @@ namespace Convergence.App
             }
             foreach (var it in l.Items)
             {
-                var name = App.Content.TryItem(it.Item)?.Name ?? it.Item;
+                var name = App.Content.ItemName(it.Item);
                 App.StartCoroutine(FloatAway(board.Float(UiText.Get("wave/loot", ("item", name), ("n", it.Count)), at + new Vector2(0, 40), Palette.Vfx.Loot, TypeScale.Base), 1.1f));
             }
             App.Audio.Sfx("ui.buy", 0.6f);

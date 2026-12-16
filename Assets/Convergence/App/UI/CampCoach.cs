@@ -301,7 +301,7 @@ namespace Convergence.App
 
         private static CoachLesson BoardLessonFor(ContentDb c, HeroSave h)
         {
-            string hero = c.TryClass(h.ClassId)?.Name ?? h.ClassId;
+            string hero = c.ClassName(h.ClassId);
             string id = h.ClassId;
             bool OnAbilities() => GameApp.I.Router.Current is HeroScreen hs && hs.Id == "abilities" || GameApp.I.Router.Current is SkillHexScreen;
             return new CoachLesson
@@ -402,7 +402,7 @@ namespace Convergence.App
 
         private static CoachLesson PotionLessonFor(ContentDb c, HeroSave h, int barSlot)
         {
-            string hero = c.TryClass(h.ClassId)?.Name ?? h.ClassId;
+            string hero = c.ClassName(h.ClassId);
             string id = h.ClassId;
             bool OnAbilities() => GameApp.I.Router.Current is HeroScreen hs && hs.Id == "abilities";
             bool OnHero() => OnAbilities() && GameApp.I.Router.Current is HeroScreen hs && hs.HeroId == id;
@@ -453,7 +453,7 @@ namespace Convergence.App
 
         private static CoachLesson EquipLesson(ContentDb c, SaveData s, HeroSave h, EquipmentSlot slot, ItemDef item)
         {
-            string hero = c.TryClass(h.ClassId)?.Name ?? h.ClassId;
+            string hero = c.ClassName(h.ClassId);
             string slotName = ItemUi.SlotName(slot);
             string id = h.ClassId;
             bool OnEquip() => GameApp.I.Router.Current is HeroScreen hs && hs.Id == "equip";

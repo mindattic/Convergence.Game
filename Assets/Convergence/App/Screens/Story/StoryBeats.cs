@@ -516,7 +516,7 @@ namespace Convergence.App
             }
             CampTips.MarkSeen(s, Training.TipStation); // this lesson is the training tip
             var screen = new SkillHexScreen(plan.Hero.ClassId); // GG-T2851: the guided lesson heads the skill hexagon page
-            string hero = app.Content.TryClass(plan.Hero.ClassId)?.Name ?? plan.Hero.ClassId;
+            string hero = app.Content.ClassName(plan.Hero.ClassId);
             bool Learned() => app.Save != s || s.Hero(Training.LearnHero)?.Known.Contains(Training.LearnSkill) == true;
             CoachWhenShown(screen, s, () => new CoachLesson
             {
@@ -597,7 +597,7 @@ namespace Convergence.App
             }
             app.Persist();
             var screen = new ItemsScreen(tome);
-            string hero = c.TryClass(BoltHero)?.Name ?? BoltHero;
+            string hero = c.ClassName(BoltHero);
             string spell = c.TryAbility(BoltSkill)?.Name ?? BoltSkill;
             bool Learned() => app.Save != s || s.Hero(BoltHero)?.Known.Contains(BoltSkill) == true;
             CoachWhenShown(screen, s, () => new CoachLesson

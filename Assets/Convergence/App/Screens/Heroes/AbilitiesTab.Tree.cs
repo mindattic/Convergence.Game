@@ -73,7 +73,7 @@ namespace Convergence.App
             var who = Ui.El("col grow", head);
             who.style.flexShrink = 1;
             who.style.minWidth = 0;
-            Ui.Name(C.TryClass(h.ClassId)?.Name ?? h.ClassId, who);
+            Ui.Name(C.ClassName(h.ClassId), who);
             Ui.Caption(UiText.Get("abtree/caption"), who, "dim").style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             Ui.IconButton(RowKind.Close, () => CloseTree(true), head).name = "abtree-close";
 
@@ -231,7 +231,7 @@ namespace Convergence.App
         /// <summary>GG-T3229: a gear move names the piece it comes from; a tap explains that it lasts only while worn.</summary>
         private void GearFrom(VisualElement row, string itemId)
         {
-            string item = C.TryItem(itemId)?.Name ?? itemId;
+            string item = C.ItemName(itemId);
             var from = Ui.Caption(UiText.Get("abilities/gear-from", ("item", item)), row, "dim");
             Ui.TapTip(from, body => { Ui.Text(UiText.Get("abilities/gear-tip", ("item", item)), "small", body).style.whiteSpace = WhiteSpace.Normal; return true; }, acts: false);
         }

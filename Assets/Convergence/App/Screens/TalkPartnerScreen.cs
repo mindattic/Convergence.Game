@@ -19,7 +19,7 @@ namespace Convergence.App
         public TalkPartnerScreen(string hero) { this.hero = hero; }
 
         public override string Id => "talk-partner";
-        protected override string Title => C.TryClass(hero)?.Name ?? hero;
+        protected override string Title => C.ClassName(hero);
         protected override string TipStation => "talk";
 
         /// <summary>The bond scenes that belong in <paramref name="hero"/>'s sheet: every Trust scene of theirs, and every
@@ -59,7 +59,7 @@ namespace Convergence.App
             var t = b.Def.Trigger;
             bool generic = ContentLoader.IsGenericCohesion(b.Def);
             bool trust = t.Kind == DialogueTriggerKind.Trust;
-            string pair = $"{c.TryClass(b.With)?.Name ?? b.With} and {c.TryClass(b.Other)?.Name ?? b.Other}";
+            string pair = $"{c.ClassName(b.With)} and {c.ClassName(b.Other)}";
             string title = generic ? (b.Def.Title != null ? $"{pair}: {b.Def.Title}" : pair) : b.Def.Title ?? (trust ? "A word alone" : pair);
             string value = b.Unlocked ? "New!" : $"{(trust ? "Trust" : "Cohesion")} {t.Level} needed";
             var row = Ui.MenuRow(title, value, () => App.Router.Push(DialogueScreen.ForRunner(b.Begin(c, App.Save), null)), list, null, b.Unlocked);

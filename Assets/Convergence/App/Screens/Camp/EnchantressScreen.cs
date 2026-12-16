@@ -90,7 +90,7 @@ namespace Convergence.App
             if (sheetOpen) EnchantSheet();
         }
 
-        private string HeroName(ArmorEnchanting.Target t) => C.TryClass(t.Hero.ClassId)?.Name ?? t.Hero.ClassId;
+        private string HeroName(ArmorEnchanting.Target t) => C.ClassName(t.Hero.ClassId);
 
         private void OpenSheet(ArmorEnchanting.Target target)
         {
@@ -217,7 +217,7 @@ namespace Convergence.App
             foreach (var ic in enchant.Inputs)
             {
                 int have = S.Count(ic.Item);
-                RowIcon.HaveLine(have >= ic.Count, UiText.Get("vendor/have-line", ("item", C.TryItem(ic.Item)?.Name ?? ic.Item), ("n", ic.Count), ("have", have)), detail, C.TryItem(ic.Item));
+                RowIcon.HaveLine(have >= ic.Count, UiText.Get("vendor/have-line", ("item", C.ItemName(ic.Item)), ("n", ic.Count), ("have", have)), detail, C.TryItem(ic.Item));
             }
             int gold = ArmorEnchanting.Gold(C, S, enchant);
             RowIcon.HaveLine(S.Gold >= gold, Ui.Gold(gold) + (gold == 0 && enchant.Gold > 0 ? "  " + UiText.Get("vendor/enchantress/first-free") : gold > 0 && gold < enchant.Gold ? "  " + UiText.Get("vendor/enchantress/wagon") : ""), detail, "gold");

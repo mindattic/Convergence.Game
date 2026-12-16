@@ -74,7 +74,7 @@ namespace Convergence.Meta
         public static string HealedLine(ContentDb c, List<(string ClassId, int Wounds)> healed)
         {
             if (healed == null || healed.Count == 0) return null;
-            var names = healed.Select(x => (c.TryClass(x.ClassId)?.Name ?? x.ClassId) + (x.Wounds > 1 ? $" ({x.Wounds})" : ""));
+            var names = healed.Select(x => (c.ClassName(x.ClassId)) + (x.Wounds > 1 ? $" ({x.Wounds})" : ""));
             int total = healed.Sum(x => x.Wounds);
             return c.Ui(total == 1 ? "wound/healed-one" : "wound/healed", ("heroes", string.Join(", ", names)));
         }

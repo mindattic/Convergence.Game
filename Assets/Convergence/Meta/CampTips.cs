@@ -73,7 +73,7 @@ namespace Convergence.Meta
             if (tip.Station != "blacksmith") return tip;
             var worn = Repair.MostWorn(c, s);
             if (worn == null || worn.Durability >= worn.Max) return tip;
-            string hero = c.TryClass(worn.Hero.ClassId)?.Name ?? worn.Hero.ClassId;
+            string hero = c.ClassName(worn.Hero.ClassId);
             int pct = (int)System.Math.Round(worn.Fraction * 100);
             return new CampTip
             {
@@ -105,7 +105,7 @@ namespace Convergence.Meta
             var result = r != null ? c.TryItem(r.Result) : null;
             if (result == null) return tip;
             string loot = And(c, r.Inputs.Where(i => i.Item != ContentLoader.EmptyBottle)
-                .Select(i => (i.Count > 1 ? i.Count + " " : "") + (c.TryItem(i.Item)?.Name ?? i.Item)));
+                .Select(i => (i.Count > 1 ? i.Count + " " : "") + (c.ItemName(i.Item))));
             bool ready = Crafting.CanAffordNow(s, r);
             return new CampTip
             {
@@ -124,8 +124,8 @@ namespace Convergence.Meta
         {
             var plan = Forging.First(c, s);
             if (plan == null) return tip;
-            string hero = c.TryClass(plan.Hero.ClassId)?.Name ?? plan.Hero.ClassId;
-            string Name(ItemCount i) => c.TryItem(i.Item)?.Name ?? i.Item;
+            string hero = c.ClassName(plan.Hero.ClassId);
+            string Name(ItemCount i) => c.ItemName(i.Item);
             if (plan.Ready)
             {
                 string loot = And(c, plan.Recipe.Inputs.Select(i => (i.Count > 1 ? i.Count + " " : "") + Name(i)));
@@ -152,10 +152,10 @@ namespace Convergence.Meta
         {
             var plan = Forging.FirstArmor(c, s);
             if (plan == null) return tip;
-            string hero = c.TryClass(plan.Hero.ClassId)?.Name ?? plan.Hero.ClassId;
+            string hero = c.ClassName(plan.Hero.ClassId);
             string set = c.TryArmorSetOf(plan.Weapon.Id)?.Name;
             string piece = set != null && !plan.Weapon.Name.StartsWith(set) ? c.Ui("camptip/piece-of-set", ("piece", plan.Weapon.Name), ("set", set)) : plan.Weapon.Name;
-            string Name(ItemCount i) => c.TryItem(i.Item)?.Name ?? i.Item;
+            string Name(ItemCount i) => c.ItemName(i.Item);
             if (plan.Ready)
             {
                 string loot = And(c, plan.Recipe.Inputs.Select(i => (i.Count > 1 ? i.Count + " " : "") + Name(i)));
@@ -182,9 +182,9 @@ namespace Convergence.Meta
         {
             var plan = ArmorEnchanting.First(c, s);
             if (plan == null) return tip;
-            string hero = c.TryClass(plan.Target.Hero.ClassId)?.Name ?? plan.Target.Hero.ClassId;
+            string hero = c.ClassName(plan.Target.Hero.ClassId);
             string passive = c.TryAbility(plan.Enchant.Passive)?.Name ?? plan.Enchant.Name;
-            string Name(ItemCount i) => c.TryItem(i.Item)?.Name ?? i.Item;
+            string Name(ItemCount i) => c.ItemName(i.Item);
             if (plan.Ready)
             {
                 string loot = And(c, plan.Enchant.Inputs.Select(i => (i.Count > 1 ? i.Count + " " : "") + Name(i)));
@@ -210,7 +210,7 @@ namespace Convergence.Meta
         {
             var plan = Training.First(c, s);
             if (plan == null) return tip;
-            string hero = c.TryClass(plan.Hero.ClassId)?.Name ?? plan.Hero.ClassId;
+            string hero = c.ClassName(plan.Hero.ClassId);
             return new CampTip
             {
                 Station = tip.Station, Title = tip.Title, Target = CraftButton,

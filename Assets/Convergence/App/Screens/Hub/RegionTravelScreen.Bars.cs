@@ -194,7 +194,7 @@ namespace Convergence.App
                 if (!entry && !source) continue;
                 var rs = Requests.State(S, r);
                 if (rs == RequestState.NotMet || rs == RequestState.Joined) continue;
-                string hero = C.TryClass(r.Hero)?.Name ?? r.Hero, item = C.TryItem(r.Item)?.Name ?? r.Item;
+                string hero = C.ClassName(r.Hero), item = C.ItemName(r.Item);
                 var row = Ui.El("row", sh);
                 row.style.alignItems = Align.Center;
                 row.name = entry ? "request-entry" : "request-source";
@@ -237,7 +237,7 @@ namespace Convergence.App
             }
             if (shown < ids.Count)
             {
-                var rest = ids.Skip(shown).Select(id => C.TryItem(id)?.Name ?? id).ToList();
+                var rest = ids.Skip(shown).Select(id => C.ItemName(id)).ToList();
                 var more = Ui.Caption($"+{rest.Count}", strip, "dim");
                 more.name = "drops-more";
                 Ui.TapTip(more, Road("also-drops", "text", ("items", string.Join(", ", rest))));

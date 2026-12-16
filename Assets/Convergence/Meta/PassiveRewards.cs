@@ -111,7 +111,7 @@ namespace Convergence.Meta
             h.Known.Add(a.Id);
             Codex.Unlock(s, CodexKinds.Ability, a.Id); // GG-T929
             PassiveLoadout.OnLearned(c, h, a.Id);
-            string hero = c.TryClass(heroId)?.Name ?? heroId;
+            string hero = c.ClassName(heroId);
             bool on = !RewardCatalog.Teachable(a) || PassiveLoadout.IsActive(c, h, a.Id);
             return Result.Success(c.Ui(on ? "result/hero-learned" : "result/hero-learned-off", ("hero", hero), ("name", a.Name)));
         }
@@ -192,7 +192,7 @@ namespace Convergence.Meta
             s.Gold += haul.Gold;
             var rep = new BattleReport();
             BattleFactory.GrantItems(c, s, rep, haul.Items);
-            var names = haul.Items.Select(kv => (c.TryItem(kv.Key)?.Name ?? kv.Key) + (kv.Value > 1 ? $" ×{kv.Value}" : "")).ToList();
+            var names = haul.Items.Select(kv => (c.ItemName(kv.Key)) + (kv.Value > 1 ? $" ×{kv.Value}" : "")).ToList();
             if (haul.Gold > 0) names.Insert(0, $"{haul.Gold} G");
             if (haul.SkillPoints > 0) names.Add($"a skill find: +{haul.SkillPoints} SP each");
             return Result.Success(c.Ui("result/opened", ("name", item.Name), ("list", string.Join(", ", names))));

@@ -77,7 +77,7 @@ namespace Convergence.App
             row.style.flexWrap = Wrap.Wrap;
             foreach (var h in s.Roster.OrderByDescending(x => s.Party.Contains(x.ClassId)).ToList())
             {
-                string id = h.ClassId, name = c.TryClass(id)?.Name ?? id;
+                string id = h.ClassId, name = c.ClassName(id);
                 string why = Tomes.WhyNot(c, s, tome.Id, id);
                 var b = button(id, name, () =>
                 {

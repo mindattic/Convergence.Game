@@ -351,7 +351,7 @@ namespace Convergence.Meta
                 {
                     int n = Math.Max(1, e.Amount);
                     s.AddItem(e.Id, n);
-                    return $"Received {c.TryItem(e.Id)?.Name ?? e.Id}" + (n > 1 ? $" ×{n}" : "");
+                    return $"Received {c.ItemName(e.Id)}" + (n > 1 ? $" ×{n}" : "");
                 }
                 case DialogueEffectType.RecruitHero:
                 {
@@ -394,7 +394,7 @@ namespace Convergence.Meta
             string heroId = e.Id == null || e.Id == "$with" ? with : e.Id;
             var h = heroId == null ? null : s.Hero(heroId);
             if (h == null) return null;
-            string name = c.TryClass(heroId)?.Name ?? heroId;
+            string name = c.ClassName(heroId);
             if (!s.Flags.Add(SkillPointFlag(dialogueId, heroId))) return $"{name}'s Skill Point was already earned";
             int n = Math.Max(1, e.Amount);
             h.SkillPoints += n;
@@ -414,7 +414,7 @@ namespace Convergence.Meta
         {
             change = null;
             if (e == null || e.Amount == 0) return null;
-            string Name(string id) => c.TryClass(id)?.Name ?? id;
+            string Name(string id) => c.ClassName(id);
             if (e.Type == DialogueEffectType.AddTrust)
             {
                 if (!Bonds.HasTrust(s, a) || !Bonds.PayChoiceOnce(s, dialogueId ?? "-", $"{place ?? "-"}:trust:{Bonds.Key(a)}")) return null;

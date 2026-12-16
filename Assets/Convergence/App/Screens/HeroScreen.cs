@@ -142,7 +142,7 @@ namespace Convergence.App
                 Ui.Margin(lv, left: Space.S8);
                 Ui.TapTip(lv, "level", acts: true); // GG-T2788: the card's tap picks the hero, so the badge tips on a long-press
                 if (NextAbility.Ready(C, S, id)) Ui.TapTip(RowIcon.Badge(thumb, RowKind.New), "new-ability", acts: true);
-                var name = Ui.Caption(C.TryClass(id)?.Name ?? id, card, inParty ? "t-heavy" : "t-heavy dim");
+                var name = Ui.Caption(C.ClassName(id), card, inParty ? "t-heavy" : "t-heavy dim");
                 Ui.Margin(name, top: Space.S8);
                 name.style.alignSelf = Align.Stretch;
                 name.style.unityTextAlign = TextAnchor.MiddleCenter;

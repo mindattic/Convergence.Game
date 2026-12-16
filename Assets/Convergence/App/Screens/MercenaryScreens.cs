@@ -230,7 +230,7 @@ namespace Convergence.App
                 if (gone.Count > 0)
                 {
                     app.Audio.Sfx("ui.cancel");
-                    app.Toast(UiText.Get(gone.Count == 1 ? "merc/gone-one" : "merc/gone", ("names", string.Join(", ", gone.Select(id => c.TryClass(id)?.Name ?? id)))), 2.6f);
+                    app.Toast(UiText.Get(gone.Count == 1 ? "merc/gone-one" : "merc/gone", ("names", string.Join(", ", gone.Select(id => c.ClassName(id))))), 2.6f);
                 }
                 if (pending != null && Mercenaries.PendingRenewal(s) == pending && !RenewalShown(app)) app.Router.Push(new MercenaryRenewalScreen(pending.ClassId));
             }).ExecuteLater(delay);

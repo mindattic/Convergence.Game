@@ -29,7 +29,7 @@ namespace Convergence.App
                 int owned = HeroBoard.Owned(C, hero).Count;
                 int refund = SkillHexProgress.RefundPoints(C, hero);
                 int cost = SkillHexProgress.RespecCost(hero);
-                string name = C.TryClass(hero.ClassId)?.Name ?? hero.ClassId;
+                string name = C.ClassName(hero.ClassId);
                 string value = nodes == 0 ? UiText.Get(owned == 1 ? "respec/owns-none-one" : "respec/owns-none", ("n", owned))
                     : UiText.Get("respec/value", ("sp", refund), ("gold", Ui.Gold(cost)));
                 bool ok = closed == null && nodes > 0 && S.Gold >= cost;
@@ -62,7 +62,7 @@ namespace Convergence.App
         {
             var lost = SkillHexProgress.GearLostOnRespec(c, hero);
             if (lost.Count == 0) { Confirm.Show(question, UiText.Get("respec/pay"), () => done(respec())); return; }
-            string items = string.Join(", ", lost.Select(g => c.TryItem(g.ItemId)?.Name ?? g.ItemId));
+            string items = string.Join(", ", lost.Select(g => c.ItemName(g.ItemId)));
             Confirm.Show(UiText.Get("respec/gear-lost", ("question", question), ("items", items)),
                 UiText.Get("respec/unequip-and-respec"), () => done(respecUnequipping()));
         }

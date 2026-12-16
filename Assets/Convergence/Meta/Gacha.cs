@@ -229,7 +229,7 @@ namespace Convergence.Meta
             for (int i = 0; i < job.Batch.Count; i++)
             {
                 var id = job.Batch[i];
-                string name = c.TryClass(id)?.Name ?? id;
+                string name = c.ClassName(id);
                 if (s.Hero(id) != null)
                 {
                     lines.Add(Echo(s, id, out var fragments) == PullResult.Echo

@@ -137,7 +137,7 @@ namespace Convergence.Meta
             int slot = SlotFor(s, h);
             if (slot >= 0) Abilities.Assign(c, s, h, slot, plan.Skill.Id);
             s.Flags.Add(FirstSkillFlag);
-            string hero = c.TryClass(h.ClassId)?.Name ?? h.ClassId;
+            string hero = c.ClassName(h.ClassId);
             return Result.Success(slot >= 0 ? c.Ui("result/hero-learned-slot", ("hero", hero), ("name", plan.Skill.Name), ("n", slot + 1)) : c.Ui("result/hero-learned", ("hero", hero), ("name", plan.Skill.Name)));
         }
     }

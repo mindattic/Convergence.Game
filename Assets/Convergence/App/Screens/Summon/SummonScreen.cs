@@ -51,7 +51,7 @@ namespace Convergence.App
 
         private string TabName(BannerDef b) => b.Kind == BannerKind.Standard
             ? UiText.Get("summon/standard")
-            : string.Join(" & ", b.Featured.Select(id => C.TryClass(id)?.Name ?? id));
+            : string.Join(" & ", b.Featured.Select(id => C.ClassName(id)));
 
         /// <summary>"3d 4h", "5h 12m", "9m 30s": the time left on a Featured banner.</summary>
         internal static string Left(TimeSpan t) =>
