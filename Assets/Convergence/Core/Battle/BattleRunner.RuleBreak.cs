@@ -61,12 +61,6 @@ namespace Convergence.Core.Battle
 
         private void RuleBroken(Unit u, string id, params (string Token, object Value)[] args) => Emit(new RuleBrokenEvent { UnitId = u.Id, Rule = u.RuleBreak, Id = id, Args = args });
 
-        private bool HeroBeside(Unit u)
-        {
-            foreach (var h in S.Living(Team.Hero)) if (u.IsAdjacentTo(h)) return true;
-            return false;
-        }
-
         /// <summary>Start of a mobile rule-breaker's own turn: MireSwap and GravityStamp bite here. True = the turn is over
         /// (the battle ended or the boss fell).</summary>
         private bool RuleBreakBeforeTurn(Unit enemy)
@@ -80,7 +74,7 @@ namespace Convergence.Core.Battle
         private void RuleBreakAfterTurn(Unit enemy)
         {
             if (S.IsOver || !enemy.Alive || enemy.IsImmobile) return;
-            if (enemy.RuleBreak == RuleBreak.TwinTurn && !HeroBeside(enemy)) TwinTurn(enemy);
+            if (enemy.RuleBreak == RuleBreak.TwinTurn && !EnemyPlanner.HeroAdjacent(S, enemy)) TwinTurn(enemy);
             else if (enemy.RuleBreak == RuleBreak.GravityStamp && (enemy.TurnsTaken + 1) % RuleBreakRules.StampEvery == 0)
                 Callout("stamps-next-turn", enemy.Id, ("name", Ref(enemy)));
         }
@@ -90,13 +84,7 @@ namespace Convergence.Core.Battle
         {
             RuleBroken(enemy, "marches-again", ("name", Ref(enemy)));
             Emit(new TurnStartedEvent { UnitId = enemy.Id });
-            int steps = Math.Max(0, enemy.Def.MoveRange);
-            for (int i = 0; i < steps && enemy.Alive && !S.IsOver; i++)
-            {
-                var dest = EnemyPlanner.PlanStep(S, enemy);
-                if (dest == enemy.Pos) break;
-                if (dest.Manhattan(enemy.Pos) == 2 ? !LeapEnemy(enemy, dest) : !StepEnemy(enemy, dest)) break;
-            }
+            MarchEnemy(enemy);
             if (!enemy.Alive || S.IsOver) return;
             EnemyAttack(enemy);
             if (CheckEnd() || !enemy.Alive) return;
@@ -106,12 +94,12 @@ namespace Convergence.Core.Battle
         /// <summary>MireSwap: cornered (a hero beside it), it trades tiles with the ally standing farthest from any hero.</summary>
         private void MireSwap(Unit boss)
         {
-            if (!MovesItself(boss) || !HeroBeside(boss)) return;
+            if (!MovesItself(boss) || !EnemyPlanner.HeroAdjacent(S, boss)) return;
             if (RootsHold(boss, boss.Pos)) return; // GG-T912
             Unit best = null; int bestD = -1;
             foreach (var e in S.Living(Team.Enemy))
             {
-                if (e == boss || e.IsRooted || e.IsCorpse || e.IsEgg || !Budges(e) || HeroBeside(e)) continue;
+                if (e == boss || e.IsRooted || e.IsCorpse || e.IsEgg || !Budges(e) || EnemyPlanner.HeroAdjacent(S, e)) continue;
                 int d = int.MaxValue;
                 foreach (var h in S.Living(Team.Hero)) d = Math.Min(d, e.DistanceTo(h));
                 if (d > bestD) { bestD = d; best = e; }

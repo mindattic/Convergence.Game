@@ -16,6 +16,14 @@ namespace Convergence.Core.Rules
     /// <summary>Enemy decision-making (bible §14). Pure: reads state, never commits.</summary>
     public static class EnemyPlanner
     {
+        /// <summary>GG-T3414: is a living hero beside <paramref name="u"/>'s footprint? The test every "not while in melee"
+        /// rule asks (casts, lobs, runes, burials, trap-laying, the skirmisher, TwinTurn).</summary>
+        public static bool HeroAdjacent(BattleState s, Unit u)
+        {
+            foreach (var h in s.Living(Team.Hero)) if (u.IsAdjacentTo(h)) return true;
+            return false;
+        }
+
         /// <summary>The enemy's personality; Auto → Weakest for clever foes (INT ≥ 14), Threat for other sentient foes, else Closest.</summary>
         public static Targeting TargetingOf(Unit enemy)
         {
@@ -338,8 +346,7 @@ namespace Convergence.Core.Rules
             if (enemy.Cooldowns.TryGetValue(ability.Id, out var cd) && cd > 0) return null; // recharging: act normally (GG-T283)
             var heroes = s.LivingList(Team.Hero);
             if (heroes.Count == 0) return null;
-            if (!ignoreMeleeRange)
-                foreach (var h in heroes) if (enemy.IsAdjacentTo(h)) return null;
+            if (!ignoreMeleeRange && HeroAdjacent(s, enemy)) return null;
 
             // Support charges (howl, rally, mend) aim at allies: the most wounded for heals, else the caster's pack.
             if (ability.Filter == TargetFilter.AllyOnly)
@@ -431,7 +438,7 @@ namespace Convergence.Core.Rules
             if (enemy.Cooldowns.TryGetValue(lob.Id, out var cd) && cd > 0) return null;
             var heroes = s.LivingList(Team.Hero);
             if (heroes.Count == 0) return null;
-            foreach (var h in heroes) if (enemy.IsAdjacentTo(h)) return null;
+            if (HeroAdjacent(s, enemy)) return null;
             int kin = 0;
             foreach (var u in s.LivingList(Team.Enemy))
                 if (!u.IsRemains && !u.IsEgg && !u.IsCorpse && u.Def?.Portrait != null && u.Def.Portrait == enemy.Def.Portrait) kin++;
@@ -562,7 +569,7 @@ namespace Convergence.Core.Rules
 
             if (runes >= state.Circle.Size || enemy.IsSilenced) return null;
             if (enemy.Cooldowns.TryGetValue(rune.Id, out var cd) && cd > 0) return null;
-            foreach (var h in heroes) if (enemy.IsAdjacentTo(h)) return null;
+            if (HeroAdjacent(s, enemy)) return null;
             Coord? best = null;
             int bestSelf = int.MaxValue, bestHero = -1;
             for (int y = 0; y < BattleConfig.Rows; y++)
@@ -618,7 +625,7 @@ namespace Convergence.Core.Rules
             if (enemy.Cooldowns.TryGetValue(bury.Id, out var cd) && cd > 0) return null;
             var heroes = s.LivingList(Team.Hero);
             if (heroes.Count == 0) return null;
-            foreach (var h in heroes) if (enemy.IsAdjacentTo(h)) return null;
+            if (HeroAdjacent(s, enemy)) return null;
             int planted = 0;
             foreach (var m in s.Region.Tiles.Values) if (m.State == state && m.OwnerTeam == enemy.Team) planted++;
             if (planted >= BuryCap) return null;

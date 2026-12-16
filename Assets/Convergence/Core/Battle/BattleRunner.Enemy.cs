@@ -87,13 +87,7 @@ namespace Convergence.Core.Battle
             if (TryLayTrap(enemy)) { EndEnemyTurn(enemy); return; }
             if (pincerPlan != null) { FollowPincerPlan(enemy, pincerPlan); return; } // set up an end or join as a supporter
 
-            int steps = Math.Max(0, enemy.Def.MoveRange);
-            for (int i = 0; i < steps && enemy.Alive && !S.IsOver; i++)
-            {
-                var dest = EnemyPlanner.PlanStep(S, enemy);
-                if (dest == enemy.Pos) break;
-                if (dest.Manhattan(enemy.Pos) == 2 ? !LeapEnemy(enemy, dest) : !StepEnemy(enemy, dest)) break;
-            }
+            MarchEnemy(enemy);
             if (!enemy.Alive || S.IsOver) return;
 
             EnemyAttack(enemy);
@@ -147,8 +141,7 @@ namespace Convergence.Core.Battle
         private bool BrainTurn(Unit enemy)
         {
             var brain = enemy.Def.Brain;
-            bool heroAdjacent = false;
-            foreach (var h in S.Living(Team.Hero)) if (enemy.IsAdjacentTo(h)) heroAdjacent = true;
+            bool heroAdjacent = EnemyPlanner.HeroAdjacent(S, enemy);
             if (brain == Brain.Skirmisher && heroAdjacent && !enemy.IsMultiTile)
             {
                 // A glancing blow on the way out (×0.8), and only one tile of retreat — close enough to be punished
@@ -303,6 +296,19 @@ namespace Convergence.Core.Battle
             Callout("hatches", u.Id, ("name", Ref(u)));
         }
 
+        /// <summary>A foe's march (GG-T3414: its turn and a TwinTurn's second one): up to MoveRange steps along
+        /// <see cref="EnemyPlanner.PlanStep"/>, a two-tile plan a leap, stopping when the plan holds still or a step fails.</summary>
+        private void MarchEnemy(Unit enemy)
+        {
+            int steps = Math.Max(0, enemy.Def.MoveRange);
+            for (int i = 0; i < steps && enemy.Alive && !S.IsOver; i++)
+            {
+                var dest = EnemyPlanner.PlanStep(S, enemy);
+                if (dest == enemy.Pos) break;
+                if (dest.Manhattan(enemy.Pos) == 2 ? !LeapEnemy(enemy, dest) : !StepEnemy(enemy, dest)) break;
+            }
+        }
+
         private void EndEnemyTurn(Unit enemy)
         {
             ResolvePlatePushes(); // GG-T3245: a plate a counter broke this turn shoves before the foe turns its walls
@@ -414,7 +420,7 @@ namespace Convergence.Core.Battle
         private bool TryLayTrap(Unit enemy)
         {
             if (enemy.Def.Trap == null || !C.Traps.TryGetValue(enemy.Def.Trap, out var trap)) return false;
-            foreach (var h in S.Living(Team.Hero)) if (enemy.IsAdjacentTo(h)) return false;
+            if (EnemyPlanner.HeroAdjacent(S, enemy)) return false;
             if (!S.Rng.Chance(trap.LayChance)) return false;
             var spots = new List<Coord>();
             foreach (var d in Coord.Cardinals)
