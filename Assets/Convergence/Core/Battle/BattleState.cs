@@ -461,6 +461,23 @@ namespace Convergence.Core.Battle
             foreach (var u in Units) if (u.Alive && u.Team == team) yield return u;
         }
 
+        /// <summary>GG-T3411: the tile <paramref name="open"/> accepts nearest <paramref name="near"/> (Manhattan; ties to the
+        /// lower row, then the lower column), or null. Every "nearest free tile" scan (a revive, a spawn, a shoved item or
+        /// movable, a crush survivor, an echo) asks here.</summary>
+        public static Coord? NearestTile(Coord near, System.Func<Coord, bool> open)
+        {
+            Coord? best = null; int bestD = int.MaxValue;
+            for (int y = 0; y < BattleConfig.Rows; y++)
+                for (int x = 0; x < BattleConfig.Cols; x++)
+                {
+                    var c = new Coord(x, y);
+                    if (!open(c)) continue;
+                    int d = c.Manhattan(near);
+                    if (d < bestD) { bestD = d; best = c; }
+                }
+            return best;
+        }
+
         /// <summary>GG-T3417: the unit <paramref name="pick"/> accepts at the smallest <paramref name="distance"/>, ties to the
         /// lowest id (so list order never decides); null when none qualifies. Every "nearest foe / swap / target" asks here.</summary>
         public Unit Nearest(System.Func<Unit, bool> pick, System.Func<Unit, int> distance)

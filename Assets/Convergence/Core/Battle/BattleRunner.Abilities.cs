@@ -557,13 +557,7 @@ namespace Convergence.Core.Battle
         {
             if (RootsHold(u, u.Pos)) return; // GG-T912
             if (!MovesItself(u)) return;
-            Unit nearest = null; int best = int.MaxValue;
-            foreach (var o in S.Units)
-            {
-                if (!o.Alive || !o.OnBoard || o.Team == u.Team || o.IsNeutral) continue;
-                int d = o.DistanceTo(u);
-                if (d < best) { best = d; nearest = o; }
-            }
+            var nearest = S.Nearest(o => o.Alive && o.OnBoard && o.Team != u.Team && !o.IsNeutral, o => o.DistanceTo(u));
             if (nearest == null) return;
             if (!(nearest.Pos.StepToward(u.Pos) is Coord away)) return;
             for (int i = 0; i < tiles && u.Alive && !S.IsOver; i++)
@@ -584,19 +578,7 @@ namespace Convergence.Core.Battle
         /// nearest the user — never the tile it fell on if anyone stands there now. Null = the board is full, and the
         /// charm is refused before it's spent (GG-T97).
         /// </summary>
-        private Coord? ReviveSpot(Unit user)
-        {
-            Coord? spot = null; int best = int.MaxValue;
-            for (int y = 0; y < BattleConfig.Rows; y++)
-                for (int x = 0; x < BattleConfig.Cols; x++)
-                {
-                    var c = new Coord(x, y);
-                    if (!S.FreeForItem(c)) continue;
-                    int d = c.Manhattan(user.Pos);
-                    if (d < best) { best = d; spot = c; }
-                }
-            return spot;
-        }
+        private Coord? ReviveSpot(Unit user) => BattleState.NearestTile(user.Pos, S.FreeForItem);
 
         private void Revive(Unit user, int hp)
         {

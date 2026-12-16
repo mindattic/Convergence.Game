@@ -252,22 +252,8 @@ namespace Convergence.Core.Battle
 
         /// <summary>The nearest tile a movable may land on (walkable, nobody there, no item), or null on a full board.</summary>
         private Coord? NearestMovableSpot(MovableTile m, Coord near) =>
-            NearestSpot(near, c => S.Walkable(c) && S.UnitAt(c) == null && !PickupBlocksMovable(c) && (S.MovableAt(c) == null || S.MovableAt(c) == m));
+            BattleState.NearestTile(near, c => S.Walkable(c) && S.UnitAt(c) == null && !PickupBlocksMovable(c) && (S.MovableAt(c) == null || S.MovableAt(c) == m));
 
-        /// <summary>The open tile nearest <paramref name="near"/> (ties: first in row-major order), or null.</summary>
-        internal static Coord? NearestSpot(Coord near, Func<Coord, bool> open)
-        {
-            Coord? best = null; int bestD = int.MaxValue;
-            for (int y = 0; y < BattleConfig.Rows; y++)
-                for (int x = 0; x < BattleConfig.Cols; x++)
-                {
-                    var c = new Coord(x, y);
-                    if (!open(c)) continue;
-                    int d = c.Manhattan(near);
-                    if (d < bestD) { bestD = d; best = c; }
-                }
-            return best;
-        }
 
         // ─────────────────────────────────────────────────────────────────────────────
         // Pickups move like actors (§13.3.1, GG-T228): a hero entering a pickup's tile collects it; any other unit that
@@ -288,7 +274,7 @@ namespace Convergence.Core.Battle
         private void ShovePickup(Pickup p, Coord to, Unit by)
         {
             var from = p.At;
-            Coord? spot = PickupSpotOpen(p, to) ? to : NearestSpot(to, c => PickupSpotOpen(p, c));
+            Coord? spot = PickupSpotOpen(p, to) ? to : BattleState.NearestTile(to, c => PickupSpotOpen(p, c));
             if (spot == null)
             {
                 S.Pickups.Remove(p);

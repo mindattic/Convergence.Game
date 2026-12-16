@@ -105,19 +105,8 @@ namespace Convergence.Core.Battle
         /// (Manhattan) whose whole footprint it may stand on, off every wall (the landed shard included), with no other
         /// unit, movable or shard, telegraphed or landed; ties to the lower row, then the lower column. A 2x2 boss needs a
         /// whole 2x2 footprint. Null: none fits (the shard then shatters).</summary>
-        public static Coord? ShoveTile(BattleState s, Unit u, Coord from)
-        {
-            Coord? best = null; int bestD = int.MaxValue;
-            for (int y = 0; y < BattleConfig.Rows; y++)
-                for (int x = 0; x < BattleConfig.Cols; x++)
-                {
-                    var c = new Coord(x, y);
-                    int d = c.Manhattan(from);
-                    if (d == 0 || d >= bestD || !Fits(s, u, c)) continue;
-                    best = c; bestD = d;
-                }
-            return best;
-        }
+        public static Coord? ShoveTile(BattleState s, Unit u, Coord from) =>
+            BattleState.NearestTile(from, c => c != from && Fits(s, u, c));
 
         private static bool Fits(BattleState s, Unit u, Coord anchor)
         {

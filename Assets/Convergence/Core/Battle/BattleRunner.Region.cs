@@ -869,17 +869,7 @@ namespace Convergence.Core.Battle
         /// itself first), the first anchor whose whole footprint is free for something to appear (no unit, block, item
         /// or trap), row-major within a ring, so it never lands on an occupied tile. Null on a board with no room.</summary>
         private Coord? SpawnLanding(Coord from, int w, int h)
-        {
-            int maxRing = BattleConfig.Cols + BattleConfig.Rows;
-            for (int d = 0; d <= maxRing; d++)
-                for (int y = 0; y < BattleConfig.Rows; y++)
-                    for (int x = 0; x < BattleConfig.Cols; x++)
-                    {
-                        var c = new Coord(x, y);
-                        if (c.Manhattan(from) == d && FootprintFree(c, w, h)) return c;
-                    }
-            return null;
-        }
+            => BattleState.NearestTile(from, c => FootprintFree(c, w, h));
 
         /// <summary>One step's direction: a fixed board direction, or toward/away from <paramref name="point"/> along the
         /// longer axis (null when already there, or no point).</summary>
