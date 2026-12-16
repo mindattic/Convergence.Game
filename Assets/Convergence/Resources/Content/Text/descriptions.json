@@ -41219,32 +41219,18 @@
         "context": "aim card summary: the caster only"
       }
     },
-    "ui:hud/plate": {
-      "key": "ui:hud/plate",
-      "id": "description-ui-hud-plate",
-      "guid": null,
-      "version": 0,
-      "source": "seed",
-      "hash": "sha256:bf7fc56296a1fbc84e734524cc357a09c0ddb9b118738569e32fafd6d9ceb33a",
-      "about": [],
-      "speakers": [],
-      "payload": {
-        "short": "{pips}/{max} on its {side}",
-        "context": "foe card and HUD plate row, after the studs: pips left / pips in all; {side} is hud/side/*"
-      }
-    },
     "ui:hud/plate-live": {
       "key": "ui:hud/plate-live",
       "id": "description-ui-hud-plate-live",
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:3d2be10d0aa86afa2a0f0abc7ad9da1142ba212e3845a0fe6570cca63e14a8f7",
+      "hash": "sha256:1e0d9e7f0743c92d91f8084325d99b2161a58d8849004fffeeeede47c47733d9",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Pips left: {pips}/{max}, on its {side}.",
-        "context": "plate tap-tip live line under the Plate glossary card; {side} is hud/side/*"
+        "short": "Walls left: {walls}.",
+        "context": "Plate glossary card live line: each wall by its side with its pips, then the open sides, e.g. \"Front 3/5 · Left 2/3 · Back open\""
       }
     },
     "ui:hud/plate-live-unyielding": {
@@ -41253,12 +41239,12 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:fa628c68594dbad24f3c0fbd1de216f5193c24beab9af36155fbe6032299ff5d",
+      "hash": "sha256:490d442c04a573590cc5fc0cc91662b7a99cd19edbeaa8e13721f308b3ad18bf",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Unyielding: ordinary blows clang off it and knock off nothing. Only Sunder breaks it.",
-        "context": "plate tap-tip live line for an unyielding plate"
+        "short": "An Unyielding wall: ordinary blows clang off it and knock off nothing. Only Sunder breaks it.",
+        "context": "Plate glossary card live line, added when one of the foe's walls is unyielding"
       }
     },
     "ui:hud/plate-name": {
@@ -41275,18 +41261,74 @@
         "context": "foe card and HUD plate row: its name, before the studs"
       }
     },
-    "ui:hud/plate-unyielding": {
-      "key": "ui:hud/plate-unyielding",
-      "id": "description-ui-hud-plate-unyielding",
+    "ui:hud/plate-open": {
+      "key": "ui:hud/plate-open",
+      "id": "description-ui-hud-plate-open",
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:7c8749ab29a62b979ed74a3e7d28a9613968d739376571a6dfda48d35dfc02cd",
+      "hash": "sha256:84b5569682ba65410db1d6f2dd9bf68296cf576f1d07418bf449bb0b979cd60c",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Unyielding plate",
-        "context": "foe card and HUD plate row: its name when ordinary blows clang off it"
+        "short": "{side} open",
+        "context": "Plate row: a side with no wall standing, where every blow hits the body"
+      }
+    },
+    "ui:hud/plate-sep": {
+      "key": "ui:hud/plate-sep",
+      "id": "description-ui-hud-plate-sep",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c6d35920c552b3296e62024bad2241d6517e110c5b924529aae609ea02d47038",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "·",
+        "context": "Plate row: the dot between one wall or open side and the next"
+      }
+    },
+    "ui:hud/plate-wall": {
+      "key": "ui:hud/plate-wall",
+      "id": "description-ui-hud-plate-wall",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:347bd0e0a052e82354eec22fec4021bc7528985cf1edc5cd10f53cf689592545",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{side} {pips}/{max}",
+        "context": "Plate row: one wall, by its side, with its pips left and its pips at full"
+      }
+    },
+    "ui:hud/plate-wall-unyielding": {
+      "key": "ui:hud/plate-wall-unyielding",
+      "id": "description-ui-hud-plate-wall-unyielding",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:88fb8c71b7b572314f980855b9a9f0554cd82bac948ecf53b7cbbea4562d1b38",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{side} {pips}/{max} Unyielding",
+        "context": "Plate row: one unyielding wall (ordinary blows clang off it), by its side, with its pips"
+      }
+    },
+    "ui:hud/side/back": {
+      "key": "ui:hud/side/back",
+      "id": "description-ui-hud-side-back",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:453a3ef40952992ffab938b3f1f86913249881715194874fc823738276bf4f64",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Back",
+        "context": "Plate row: the wall on the side opposite the one a foe faces"
       }
     },
     "ui:hud/side/down": {
@@ -41301,6 +41343,48 @@
       "payload": {
         "short": "front (facing down)",
         "context": "plate side inside hud/plate"
+      }
+    },
+    "ui:hud/side/flank-left": {
+      "key": "ui:hud/side/flank-left",
+      "id": "description-ui-hud-side-flank-left",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8709b49d2b4963dd381f2814dc1a9643c6f0a7fba57d7ce405e3e4979e672e47",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Left",
+        "context": "Plate row: the wall on a foe's left (its own left, as it faces)"
+      }
+    },
+    "ui:hud/side/flank-right": {
+      "key": "ui:hud/side/flank-right",
+      "id": "description-ui-hud-side-flank-right",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:11b39311ac77819e5fce9472ace3523839acd846fb9f10ed23f009104bc4fbed",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Right",
+        "context": "Plate row: the wall on a foe's right (its own right, as it faces)"
+      }
+    },
+    "ui:hud/side/front": {
+      "key": "ui:hud/side/front",
+      "id": "description-ui-hud-side-front",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:35c594f149eed44ec49b7f4004170a574e1736e2c9c42f34a5335709311e02ab",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Front",
+        "context": "Plate row: the wall on the side a foe faces"
       }
     },
     "ui:hud/side/left": {

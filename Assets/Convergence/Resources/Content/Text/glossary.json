@@ -2330,14 +2330,14 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:7f87f516092b1b39621c982ce36e204111c7a4d54799fbddb70db81fb310690d",
+      "hash": "sha256:c6757d76bd366e69b4035dcfcaa943bf0bd152ca4fceb87003412aa2fde91145",
       "about": [
         "concept-plate"
       ],
       "speakers": [],
       "payload": {
         "term": "Plate",
-        "definition": "An armor plate on the side a foe faces, studded with pips. Every strike into that side knocks off one pip, whatever its damage, and spares the body until the last pip falls; strikes to spare spill through. Daggers strike three times and katanas twice, and multi-hit skills and spells knock off a pip per hit. Strike from another side to go around it. Struck into the plated side, a Sundering Blow knocks off 3 pips at once, Sunder shatters it outright and [Shredded] knocks off a pip; from an open side none of them touch the plate.",
+        "definition": "Armor walls on a foe's sides, each studded with pips; a wall guards only its own side. Every strike into a walled side knocks off one of that wall's pips, whatever its damage, and spares the body until the wall's last pip falls; strikes to spare spill through. Daggers strike three times and katanas twice, and multi-hit skills and spells knock off a pip per hit. From an open side every blow hits the body. Struck into a walled side, a Sundering Blow knocks off 3 pips at once, Sunder shatters that wall outright and [Shredded] knocks off a pip; from an open side none of them touch a wall. A wall that breaks knocks the foe back a tile. At the end of their turn, foes turn their walls toward the nearest threats.",
         "aliases": [
           "Armor plate",
           "Plates",

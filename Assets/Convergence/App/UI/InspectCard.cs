@@ -220,41 +220,73 @@ namespace Convergence.App
         // Card bodies
         // ─────────────────────────────────────────────────────────────────────────
 
-        /// <summary>GG-T3227: a plated foe's plate on one line (it marquees, never wraps): its name ("Unyielding plate" when
-        /// ordinary blows clang off it), one stud per pip (filled while the pip stands), "3/5" and the side it faces. A tap
-        /// opens the Plate glossary card with the live pips and facing.</summary>
+        /// <summary>GG-T3227, GG-T3291: a plated foe's walls on one line (it marquees, never wraps): "Plate", then each wall by
+        /// its own side with one stud per pip (filled while the pip stands) and "3/5" ("Unyielding" on that wall only), then
+        /// the open sides and which way the front faces: "Front 3/5 · Left 2/3 · Back open · front (facing up)". A tap opens
+        /// the Plate glossary card with the walls left.</summary>
         public static VisualElement PlateRow(VisualElement parent, Unit u, string classes, Color color)
         {
-            bool unyielding = u.Walls.Exists(w => w.Unyielding);
-            string side = UiText.Get(u.Facing.Y > 0 ? "hud/side/down" : u.Facing.Y < 0 ? "hud/side/up" : u.Facing.X > 0 ? "hud/side/right" : "hud/side/left");
             var row = Ui.El("row", parent);
             row.name = "plate-row";
             row.style.alignItems = Align.Center;
-            var name = Ui.Text(UiText.Get(unyielding ? "hud/plate-unyielding" : "hud/plate-name"), classes, row);
-            name.style.whiteSpace = WhiteSpace.NoWrap;
-            name.style.color = color;
-            name.style.marginRight = 4;
-            for (int i = 0; i < u.PlatePipsMax; i++)
+            row.style.flexWrap = Wrap.NoWrap;
+            Word(row, UiText.Get("hud/plate-name"), classes, color, 4);
+            var segments = PlateSegments(u);
+            bool first = true;
+            foreach (var (text, wall) in segments)
             {
-                var stud = Ui.El(null, row);
-                stud.name = "plate-stud";
-                stud.style.width = 8;
-                stud.style.height = 8;
-                stud.style.marginRight = 2;
-                stud.style.borderTopLeftRadius = stud.style.borderTopRightRadius = stud.style.borderBottomLeftRadius = stud.style.borderBottomRightRadius = 4;
-                stud.style.borderTopWidth = stud.style.borderBottomWidth = stud.style.borderLeftWidth = stud.style.borderRightWidth = 1;
-                stud.style.borderTopColor = stud.style.borderBottomColor = stud.style.borderLeftColor = stud.style.borderRightColor = color;
-                stud.style.backgroundColor = i < u.PlatePips ? color : Color.clear;
-                stud.pickingMode = PickingMode.Ignore;
+                if (!first) Word(row, UiText.Get("hud/plate-sep"), classes, color, 3);
+                first = false;
+                if (wall != null)
+                    for (int i = 0; i < wall.Max; i++) Stud(row, color, i < wall.Pips);
+                Word(row, text, classes, color, 2);
             }
-            var count = Ui.Text(UiText.Get("hud/plate", ("pips", u.PlatePips), ("max", u.PlatePipsMax), ("side", side)), classes, row);
-            count.style.whiteSpace = WhiteSpace.NoWrap;
-            count.style.color = color;
-            count.style.marginLeft = 2;
-            string live = UiText.Get("hud/plate-live", ("pips", u.PlatePips), ("max", u.PlatePipsMax), ("side", side));
-            if (unyielding) live += " " + UiText.Get("hud/plate-live-unyielding");
+            Word(row, UiText.Get("hud/plate-sep"), classes, color, 3);
+            Word(row, UiText.Get(u.Facing.Y > 0 ? "hud/side/down" : u.Facing.Y < 0 ? "hud/side/up" : u.Facing.X > 0 ? "hud/side/right" : "hud/side/left"), classes, color, 0);
+            string live = UiText.Get("hud/plate-live", ("walls", string.Join(" " + UiText.Get("hud/plate-sep") + " ", segments.ConvertAll(x => x.text))));
+            if (u.Walls.Exists(w => w.Standing && w.Unyielding)) live += " " + UiText.Get("hud/plate-live-unyielding");
             Ui.TapTip(row, () => Ui.WithLive(GameApp.I?.Content?.TryTerm("plate"), live), acts: false);
             return row;
+        }
+
+        /// <summary>GG-T3291: each standing wall (Front, Right, Back, Left order) as "Front 3/5", then each open side as
+        /// "Back open"; the wall rides along so the row can draw its studs.</summary>
+        private static List<(string text, ArmorWall wall)> PlateSegments(Unit u)
+        {
+            var walls = new List<(string, ArmorWall)>();
+            var open = new List<(string, ArmorWall)>();
+            foreach (PlateSide side in Enum.GetValues(typeof(PlateSide)))
+            {
+                string name = UiText.Get(side == PlateSide.Front ? "hud/side/front" : side == PlateSide.Back ? "hud/side/back"
+                    : side == PlateSide.Left ? "hud/side/flank-left" : "hud/side/flank-right");
+                var w = u.Walls.Find(x => x.Side == side && x.Standing);
+                if (w == null) open.Add((UiText.Get("hud/plate-open", ("side", name)), null));
+                else walls.Add((UiText.Get(w.Unyielding ? "hud/plate-wall-unyielding" : "hud/plate-wall", ("side", name), ("pips", w.Pips), ("max", w.Max)), w));
+            }
+            walls.AddRange(open);
+            return walls;
+        }
+
+        private static void Word(VisualElement row, string text, string classes, Color color, float right)
+        {
+            var l = Ui.Text(text, classes, row);
+            l.style.whiteSpace = WhiteSpace.NoWrap;
+            l.style.color = color;
+            l.style.marginRight = right;
+        }
+
+        private static void Stud(VisualElement row, Color color, bool filled)
+        {
+            var stud = Ui.El(null, row);
+            stud.name = "plate-stud";
+            stud.style.width = 8;
+            stud.style.height = 8;
+            stud.style.marginRight = 2;
+            stud.style.borderTopLeftRadius = stud.style.borderTopRightRadius = stud.style.borderBottomLeftRadius = stud.style.borderBottomRightRadius = 4;
+            stud.style.borderTopWidth = stud.style.borderBottomWidth = stud.style.borderLeftWidth = stud.style.borderRightWidth = 1;
+            stud.style.borderTopColor = stud.style.borderBottomColor = stud.style.borderLeftColor = stud.style.borderRightColor = color;
+            stud.style.backgroundColor = filled ? color : Color.clear;
+            stud.pickingMode = PickingMode.Ignore;
         }
 
         private static Label Line(VisualElement parent, string text, string classes, Color? color = null)

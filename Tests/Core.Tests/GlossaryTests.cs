@@ -35,9 +35,13 @@ namespace Convergence.Tests
             Assert.That(db.TryTerm("Pips")?.Id, Is.EqualTo("plate"));
             Assert.That(db.TryTerm("Armor plate")?.Id, Is.EqualTo("plate"));
             Assert.That(plate.Text, Does.Contain("pip"));
-            Assert.That(db.Ui("hud/plate", ("pips", 3), ("max", 5), ("side", "front")), Does.StartWith("3/5"));
-            Assert.That(db.Ui("hud/plate-live", ("pips", 3), ("max", 5), ("side", "front")), Does.Contain("3/5"));
-            Assert.That(db.Ui("hud/plate-unyielding"), Does.Contain("Unyielding"));
+            // GG-T3291: walls are per side and side-only.
+            Assert.That(db.Ui("hud/plate-wall", ("side", db.Ui("hud/side/front")), ("pips", 3), ("max", 5)), Is.EqualTo("Front 3/5"));
+            Assert.That(db.Ui("hud/plate-open", ("side", db.Ui("hud/side/back"))), Is.EqualTo("Back open"));
+            Assert.That(db.Ui("hud/plate-wall-unyielding", ("side", db.Ui("hud/side/front")), ("pips", 5), ("max", 5)), Does.Contain("Unyielding"));
+            Assert.That(db.Ui("hud/plate-live", ("walls", "Front 3/5")), Does.Contain("Front 3/5"));
+            Assert.That(plate.Text, Does.Contain("only its own side"));
+            Assert.That(plate.Text.ToLowerInvariant(), Does.Not.Contain("any side"));
         }
 
         [Test]
