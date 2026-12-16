@@ -529,8 +529,8 @@ namespace Convergence.App
                         b.V0 = d * Rand(650f, 1300f) * h.Scale; b.Life = Rand(0.28f, 0.48f); b.Size = Rand(6f, 9f); b.Drag = 5f;
                         b.Col = Color.Lerp(Palette.Vfx.Spark, h.Tint, Rand(0.35f, 0.75f)); break;
                     case Bit.Chip:
-                        b.V0 = d * Rand(300f, 650f) + Vector2.up * -250f; b.Life = Rand(0.4f, 0.6f); b.Size = Rand(9f, 15f); b.Drag = 2f;
-                        b.Col = Color.Lerp(Palette.Vfx.Wood, h.Accent, Rand(0f, 0.4f)); break;
+                        b.V0 = d * Rand(300f, 650f) + Vector2.up * -250f; b.Life = Rand(0.4f, 0.6f); b.Size = Rand(12f, 20f); b.Drag = 2f;
+                        b.Col = Color.Lerp(h.Tint, h.Accent, Rand(0.2f, 0.7f)); break;
                     case Bit.Splinter:
                         b.V0 = d * Rand(400f, 800f) + Vector2.up * -300f; b.Life = Rand(0.35f, 0.55f); b.Size = Rand(14f, 22f); b.Drag = 2.5f;
                         b.Col = Color.Lerp(Palette.Vfx.Wood, h.Accent, Rand(0.2f, 0.7f)); break;
@@ -881,11 +881,11 @@ namespace Convergence.App
             float e = Ease.Out(k), fade = 1f - k * k;
             var hot = Color.Lerp(h.Accent, Color.white, 0.5f);
             var at = h.To;
-            mesh.Ring(at, Hole + 4f + R * 0.18f * e, (4f + h.P.Thickness * 1.1f * (1f - k)) * h.Scale, new Color(h.Tint.r, h.Tint.g, h.Tint.b, fade));
+            mesh.Ring(at, Hole + 4f + R * 0.18f * e, (6f + h.P.Thickness * 1.6f * (1f - k)) * h.Scale, new Color(h.Accent.r, h.Accent.g, h.Accent.b, fade));
             var ground = at + new Vector2(0f, Hole * 0.95f);
             mesh.Ring(ground, R * (0.2f + 0.9f * e), (22f * (1f - k) + 3f) * h.Scale, new Color(Shade.r, Shade.g, Shade.b, 0.7f * fade), 0.32f);
             mesh.Ring(ground, R * (0.35f + 1.3f * e), (8f * (1f - k) + 2f) * h.Scale, new Color(hot.r, hot.g, hot.b, 0.9f * fade), 0.32f);
-            float L = R * 0.75f * Mathf.Min(1f, k * 5f);
+            float L = R * 0.95f * Mathf.Min(1f, k * 5f);
             for (int n = 0; n < 6; n++)
             {
                 float ang = n * Mathf.PI / 3f + 0.35f + 0.25f * Mathf.Sin(n * 2.3f);
@@ -896,10 +896,11 @@ namespace Convergence.App
                 pts[1] = pts[0] + d * (L * 0.4f) + nr * jag;
                 pts[2] = pts[1] + d * (L * 0.35f) - nr * (jag * 1.3f);
                 pts[3] = pts[2] + d * (L * 0.25f) + nr * (jag * 0.6f);
-                for (int m = 0; m < 4; m++) { wid[m] = (13f - 2.8f * m) * h.Scale; alp[m] = fade; }
-                mesh.Ribbon(pts, wid, alp, 4, Shade, new Color(Shade.r, Shade.g, Shade.b, 0.9f), 1.6f);
-                for (int m = 0; m < 4; m++) wid[m] *= 0.45f;
-                mesh.Ribbon(pts, wid, alp, 4, Color.white, new Color(h.Accent.r, h.Accent.g, h.Accent.b, 1f), 1.4f);
+                for (int m = 0; m < 4; m++) { wid[m] = (24f - 5f * m) * h.Scale; alp[m] = fade; }
+                mesh.Ribbon(pts, wid, alp, 4, Shade, new Color(Shade.r, Shade.g, Shade.b, 1f), 1.6f);
+                for (int m = 0; m < 4; m++) wid[m] *= 0.55f;
+                var seam = Color.Lerp(h.Accent, Color.white, 0.2f);
+                mesh.Ribbon(pts, wid, alp, 4, new Color(seam.r, seam.g, seam.b, 1f), new Color(h.Accent.r, h.Accent.g, h.Accent.b, 1f), 1.4f);
             }
         }
 
