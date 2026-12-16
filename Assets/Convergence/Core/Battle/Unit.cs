@@ -41,9 +41,13 @@ namespace Convergence.Core.Battle
         public int MaxCharges;
         /// <summary>True when the stack came from the player's inventory (use also consumes the item).</summary>
         public bool FromInventory;
+        /// <summary>GG-T3229: a gear move, not a bar slot: the worn pieces that grant <see cref="AbilityId"/> (fixed at setup,
+        /// after the bar's <see cref="BattleRunner.MaxSlots"/>); null for a bar slot.</summary>
+        public List<string> GrantedBy;
 
         public bool IsEmpty => AbilityId == null && ItemId == null;
         public bool IsItem => ItemId != null;
+        public bool IsGranted => GrantedBy != null;
 
         public AbilitySlot Clone() => (AbilitySlot)MemberwiseClone();
     }

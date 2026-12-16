@@ -434,9 +434,20 @@ namespace Convergence.App
             state.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: one line, the shared Marquee scrolls any overflow
             var sum = Ui.Text(TargetText.How(App.Content, a), "tiny dim", col);
             sum.style.whiteSpace = WhiteSpace.Normal; // GG-T2812: the targeting how-to is long-form, it wraps
+            if (hero.Bar[slot].IsGranted) GearFrom(col, hero, hero.Bar[slot]);
             if (!ready) { face.style.opacity = 0.55f; name.style.opacity = 0.7f; }
             row.RegisterCallback<PointerEnterEvent>(_ => HighlightMove(hero, slot));
             Ui.Tappable(row, () => { HighlightMove(hero, slot); sheetPath.Add(move); RenderSheet(); });
+        }
+
+        /// <summary>GG-T3229: a gear move names the worn piece it comes from; a tap explains it lasts while that piece holds.</summary>
+        private void GearFrom(VisualElement col, Unit hero, AbilitySlot sl)
+        {
+            var itemId = sl.GrantedBy.FirstOrDefault(id => BattleEngine.Holds(hero, App.Content.TryItem(id))) ?? sl.GrantedBy.FirstOrDefault();
+            string item = App.Content.TryItem(itemId)?.Name ?? itemId;
+            var from = Ui.Text(UiText.Get("abilities/gear-from", ("item", item)), "tiny dim", col);
+            from.style.whiteSpace = WhiteSpace.NoWrap;
+            Ui.TapTip(from, body => { Ui.Text(UiText.Get("abilities/gear-tip", ("item", item)), "small", body).style.whiteSpace = WhiteSpace.Normal; return true; }, acts: false);
         }
 
         /// <summary>A move's <see cref="Ui.AbilitySlot"/> face, filled like the bar's.</summary>

@@ -245,6 +245,7 @@ namespace Convergence.Core.Battle
         private static JArray Bar(Unit u) => new JArray(u.Bar.Select(sl =>
             sl == null || sl.IsEmpty ? (JToken)JValue.CreateNull()
             : sl.IsItem ? new JObject { ["item"] = sl.ItemId, ["charges"] = sl.Charges }
+            : sl.IsGranted ? new JObject { ["ability"] = sl.AbilityId, ["grantedBy"] = new JArray(sl.GrantedBy) }
             : new JObject { ["ability"] = sl.AbilityId }));
 
         private static JObject Stats(Stats st) => new JObject

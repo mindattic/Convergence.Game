@@ -25,7 +25,7 @@ namespace Convergence.App
         private string target;
 
         private List<ActionNode> Tree(HeroSave h) =>
-            ActionTree.Arrange(ActionTree.MovesOf(C, C.TryClass(h.ClassId), h.Bar, Progression.UnlockedSlots(S)), h.Actions, keepEmpty: true);
+            ActionTree.Arrange(ActionTree.MovesOf(C, C.TryClass(h.ClassId), h.Bar, Progression.UnlockedSlots(S), Equipment.Granted(C, h)), h.Actions, keepEmpty: true);
 
         private void OpenTree()
         {
@@ -219,11 +219,21 @@ namespace Convergence.App
             var row = TreeRow(list, !pickedFolder && picked == m.Key, () => Pick(m.Key, false));
             row.name = "abtree-move-" + m.Slot;
             if (inFolder) Ui.Margin(row, left: Space.S48);
-            Ui.Margin(row.KindIcon(RowKind.Ability, EntryIcon(h.Bar[m.Slot])), right: Space.S16);
+            bool gear = m.Key.StartsWith(ActionTree.GrantKey, StringComparison.Ordinal); // GG-T3229: a gear move, read-only
+            Ui.Margin(row.KindIcon(RowKind.Ability, EntryIcon(gear ? m.Key.Substring(ActionTree.GrantKey.Length) : h.Bar[m.Slot])), right: Space.S16);
             var name = Ui.Text(m.Name, "kit-text grow", row);
             name.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             name.style.flexShrink = 1;
             if (pinned) Ui.Caption(UiText.Get("abtree/pinned"), row, "gold");
+            if (gear) GearFrom(row, Equipment.Granted(C, h).FirstOrDefault(g => ActionTree.GrantKey + g.AbilityId == m.Key)?.ItemId);
+        }
+
+        /// <summary>GG-T3229: a gear move names the piece it comes from; a tap explains that it lasts only while worn.</summary>
+        private void GearFrom(VisualElement row, string itemId)
+        {
+            string item = C.TryItem(itemId)?.Name ?? itemId;
+            var from = Ui.Caption(UiText.Get("abilities/gear-from", ("item", item)), row, "dim");
+            Ui.TapTip(from, body => { Ui.Text(UiText.Get("abilities/gear-tip", ("item", item)), "small", body).style.whiteSpace = WhiteSpace.Normal; return true; }, acts: false);
         }
 
         /// <summary>A tap picks a row (pressed in); a tap on the picked row lets it go.</summary>

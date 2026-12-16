@@ -4,7 +4,7 @@ using Convergence.Core.Rules;
 
 namespace Convergence.Core.Battle
 {
-    public enum SlotStatus { Ready, Empty, Locked, Unaffordable, OutOfCharges, Cooldown, Silenced, CastCapReached, CannotAct, NoTargets, Acted, TooLittleTime }
+    public enum SlotStatus { Ready, Empty, Locked, Unaffordable, OutOfCharges, Cooldown, Silenced, CastCapReached, CannotAct, NoTargets, Acted, TooLittleTime, GearGone }
 
     public sealed class MovePreview
     {
@@ -226,9 +226,11 @@ namespace Convergence.Core.Battle
         {
             var h = s.UnitById(heroId);
             if (h == null || !h.Alive) return SlotStatus.CannotAct;
-            if (slot < 0 || slot >= BattleRunner.MaxSlots) return SlotStatus.Empty;
-            if (slot >= h.UnlockedSlots) return SlotStatus.Locked;
-            if (slot >= h.Bar.Count || h.Bar[slot].IsEmpty) return SlotStatus.Empty;
+            if (slot < 0 || slot >= h.Bar.Count) return SlotStatus.Empty;
+            if (slot < BattleRunner.MaxSlots && slot >= h.UnlockedSlots) return SlotStatus.Locked;
+            if (slot >= BattleRunner.MaxSlots && !h.Bar[slot].IsGranted) return SlotStatus.Empty;
+            if (h.Bar[slot].IsEmpty) return SlotStatus.Empty;
+            if (!SlotLive(s, h, slot)) return SlotStatus.GearGone; // GG-T3229: its granting piece shattered or broke
             if (h.IsImmobile || h.IsIndependent) return SlotStatus.CannotAct; // a tamed ally acts on its own (GG-T303)
             if (TurnRules.HasActed(s, h)) return SlotStatus.Acted; // GG-T308: one action per hero per window
             if (!ActionFits(s, BattleConfig.HeroActionSeconds)) return SlotStatus.TooLittleTime; // GG-T311
@@ -542,6 +544,32 @@ namespace Convergence.Core.Battle
             if (string.IsNullOrEmpty(id)) return null;
             if (id.StartsWith("item:")) return BattleRunner.ItemAbility(c, c.TryItem(id.Substring(5)));
             return c.TryAbility(id);
+        }
+
+        /// <summary>GG-T3229: a bar slot is always live; a gear move is live while one of the pieces that grant it is still
+        /// held and intact (a shattered weapon or broken armor takes its move for the rest of the battle).</summary>
+        public static bool SlotLive(BattleState s, Unit hero, int slot)
+        {
+            if (hero == null || slot < 0 || slot >= hero.Bar.Count) return false;
+            var sl = hero.Bar[slot];
+            if (!sl.IsGranted) return true;
+            foreach (var id in sl.GrantedBy)
+                if (Holds(hero, s.Content?.TryItem(id))) return true;
+            return false;
+        }
+
+        /// <summary>GG-T3229: is <paramref name="item"/> on <paramref name="hero"/> and intact: the weapon in hand, a worn armor
+        /// piece (a broken one leaves <see cref="Unit.Gear"/>), or jewelry (which never breaks).</summary>
+        public static bool Holds(Unit hero, ItemDef item)
+        {
+            if (hero == null || item == null) return false;
+            if (item.Slot == EquipmentSlot.Weapon) return hero.WeaponId == item.Id;
+            if (System.Array.IndexOf(ArmorSlots, item.Slot) >= 0)
+            {
+                foreach (var piece in hero.Gear.Values) if (piece?.ItemId == item.Id) return true;
+                return false;
+            }
+            return item.Slot != EquipmentSlot.None;
         }
 
         /// <summary>The ability a slot will fire (items resolve to their on-use ability or a synthesized heal/damage).</summary>

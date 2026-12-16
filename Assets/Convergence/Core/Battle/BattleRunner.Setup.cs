@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
 
@@ -174,8 +175,35 @@ namespace Convergence.Core.Battle
                 string entry = s < spec.Bar.Count ? spec.Bar[s] : null;
                 u.Bar.Add(MakeSlot(entry, counts));
             }
+            if (!spec.Domesticated) AddGrantedSlots(u, spec);
             if (!AddUnit(u)) { u.OnBoard = false; S.Units.Add(u); }
             return u;
+        }
+
+        /// <summary>GG-T3229: one slot per ability the hero's worn gear grants (<see cref="AbilitySources.GrantedBy"/>), after the
+        /// bar, so indices are fixed for commands and replays. Only gear worn at battle start counts (no mid-battle swaps); an
+        /// ability already on the unlocked bar is not added twice.</summary>
+        private void AddGrantedSlots(Unit u, HeroSpec spec)
+        {
+            var held = new List<ItemDef>();
+            void Hold(string id)
+            {
+                var item = C.TryItem(id);
+                if (item != null && !held.Contains(item) && BattleEngine.Holds(u, item)) held.Add(item);
+            }
+            Hold(u.WeaponId);
+            foreach (var slot in BattleEngine.ArmorSlots) if (u.Gear.TryGetValue(slot, out var piece)) Hold(piece.ItemId);
+            foreach (var id in spec.EquippedItemIds) Hold(id);
+            held = held.OrderBy(item => item.Slot).ToList(); // stable: weapon first, then worn pieces in EquipmentSlot order
+            foreach (var g in AbilitySources.GrantedBy(C, held))
+            {
+                if (C.TryAbility(g.AbilityId) == null) continue;
+                bool onBar = false;
+                for (int i = 0; i < u.UnlockedSlots && i < u.Bar.Count; i++) if (u.Bar[i].AbilityId == g.AbilityId) onBar = true;
+                if (onBar) continue;
+                var by = held.Where(item => AbilitySources.Granted(C, item).Contains(g.AbilityId)).Select(item => item.Id).ToList();
+                u.Bar.Add(new AbilitySlot { AbilityId = g.AbilityId, GrantedBy = by });
+            }
         }
 
         private AbilitySlot MakeSlot(string entry, Dictionary<string, int> counts)

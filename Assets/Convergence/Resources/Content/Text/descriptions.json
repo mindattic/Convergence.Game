@@ -27863,6 +27863,48 @@
         "context": "where a Tome is found"
       }
     },
+    "ui:abilities/gear": {
+      "key": "ui:abilities/gear",
+      "id": "description-ui-abilities-gear",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6f51a234a7df7b25832101a912e39000d591c9ff34789fa6609f0e4073771972",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Gear",
+        "context": "ability sheet folder holding the moves a hero's worn gear grants"
+      }
+    },
+    "ui:abilities/gear-from": {
+      "key": "ui:abilities/gear-from",
+      "id": "description-ui-abilities-gear-from",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6cc13af86f282916f36d8268d158c2534aff465bc4190d4366a270835bd5b20d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "From {item}",
+        "context": "under a gear move: the worn piece that grants it"
+      }
+    },
+    "ui:abilities/gear-tip": {
+      "key": "ui:abilities/gear-tip",
+      "id": "description-ui-abilities-gear-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:822c518aab1f9257a515ddd8fe0490f8622aa06adadbfd7d8defd08767ffa279",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A move {item} gives while it's worn. Gear is set before the battle; if {item} breaks, the move is gone until the battle ends.",
+        "context": "tap-tip on a gear move's From line"
+      }
+    },
     "ui:abilities/hp": {
       "key": "ui:abilities/hp",
       "id": "description-ui-abilities-hp",
@@ -44955,6 +44997,20 @@
       "payload": {
         "short": "Empty",
         "context": "Battle refusal, banner and panel line: the slot is empty"
+      }
+    },
+    "ui:refuse/gear-gone": {
+      "key": "ui:refuse/gear-gone",
+      "id": "description-ui-refuse-gear-gone",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a5ed13d9f32319c679afb5be05c186441a83fe40efaf5d94f1ad9fa54c38b6e1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "That move went with its gear",
+        "context": "refusal: a gear move whose granting piece broke this battle"
       }
     },
     "ui:refuse/locked": {

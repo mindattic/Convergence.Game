@@ -26,6 +26,8 @@ namespace Convergence.Core.Rules
         public string Category;
         /// <summary>GG-T1916: the category is the ability's authored <see cref="AbilityDef.Category"/>, a folder it always sits in.</summary>
         public bool Named;
+        /// <summary>The folder's shown name when it differs from <see cref="Category"/> (the Gear folder's Prose label).</summary>
+        public string Folder;
         public ActionNode Node;
     }
 
@@ -44,7 +46,9 @@ namespace Convergence.Core.Rules
         public static readonly string[] Tabs = { "Abilities", "Spells", "Consumables" };
         public const int FolderAbove = 3;
         /// <summary>GG-T1916: the authored folders an ability may name in <see cref="AbilityDef.Category"/>.</summary>
-        public static readonly string[] Categories = { "Ninjutsu" };
+        public static readonly string[] Categories = { "Ninjutsu", Gear };
+        /// <summary>GG-T3229: the folder every gear move sits in (its shown name is <c>ui:abilities/gear</c>).</summary>
+        public const string Gear = "Gear";
 
         public static List<ActionNode> For(BattleState s, Unit hero)
         {
@@ -57,12 +61,21 @@ namespace Convergence.Core.Rules
                 var a = BattleEngine.SlotAbility(s, hero, i);
                 if (a != null) moves.Add(Move(s.Content, sl, i, a));
             }
+            for (int i = BattleRunner.MaxSlots; i < hero.Bar.Count; i++) // GG-T3229: gear moves while their piece holds
+            {
+                if (!hero.Bar[i].IsGranted || !BattleEngine.SlotLive(s, hero, i)) continue;
+                var a = BattleEngine.SlotAbility(s, hero, i);
+                if (a != null) moves.Add(Move(s.Content, hero.Bar[i], i, a));
+            }
             return Arrange(moves, hero.Layout);
         }
 
         /// <summary>The moves of a saved bar out of battle (GG-T2159, the Heroes > Abilities tree editor): the same tabs,
         /// categories, names and keys <see cref="For"/> gives in battle, from the bar entries and the content alone.</summary>
-        public static List<ActionMove> MovesOf(ContentDb c, ClassDef caster, IReadOnlyList<string> bar, int unlocked)
+        /// GG-T3229: <paramref name="grants"/> (the held gear's, <c>Equipment.Granted</c>) add the gear moves after the bar, as
+        /// battle setup does: an ability already on the unlocked bar is not listed twice.
+        public static List<ActionMove> MovesOf(ContentDb c, ClassDef caster, IReadOnlyList<string> bar, int unlocked,
+            IReadOnlyList<AbilityGrant> grants = null)
         {
             var moves = new List<ActionMove>();
             for (int i = 0; bar != null && i < bar.Count && i < unlocked; i++)
@@ -71,6 +84,14 @@ namespace Convergence.Core.Rules
                 if (sl.IsEmpty) continue;
                 var a = sl.IsItem ? BattleRunner.AbilityForSlot(c, sl) : c.TryAbility(sl.AbilityId)?.ForCaster(caster);
                 if (a != null) moves.Add(Move(c, sl, i, a));
+            }
+            int next = BattleRunner.MaxSlots;
+            foreach (var g in grants ?? new List<AbilityGrant>())
+            {
+                bool onBar = false;
+                for (int i = 0; bar != null && i < bar.Count && i < unlocked; i++) if (bar[i] == g.AbilityId) onBar = true;
+                var a = onBar ? null : c.TryAbility(g.AbilityId)?.ForCaster(caster);
+                if (a != null) moves.Add(Move(c, new AbilitySlot { AbilityId = g.AbilityId, GrantedBy = new List<string> { g.ItemId } }, next++, a));
             }
             return moves;
         }
@@ -87,14 +108,19 @@ namespace Convergence.Core.Rules
         /// default category is the ability's own, else its damage type.</summary>
         private static ActionMove Move(ContentDb c, AbilitySlot sl, int slot, AbilityDef a)
         {
-            int tab = sl.IsItem ? 2 : a.Kind == AbilityKind.Skill ? 0 : 1;
+            int tab = sl.IsItem ? 2 : a.Kind == AbilityKind.Skill || sl.IsGranted ? 0 : 1;
+            if (sl.IsGranted)
+                return new ActionMove { Tab = tab, Category = Gear, Folder = c.Ui("abilities/gear"), Named = true, Node = new ActionNode { Name = MoveName(c, sl, a), Slot = slot, Key = Key(sl) } };
             bool named = !string.IsNullOrEmpty(a.Category);
             return new ActionMove { Tab = tab, Category = named ? a.Category : a.DamageType.ToString(), Named = named, Node = new ActionNode { Name = MoveName(c, sl, a), Slot = slot, Key = Key(sl) } };
         }
 
-        /// <summary>The slot's bar entry, the same string a hero's saved bar holds: an ability id or "item:id".</summary>
+        /// <summary>The slot's bar entry, the same string a hero's saved bar holds: an ability id or "item:id"; a gear move
+        /// is "grant:id" (GG-T3229), so a saved layout can place it.</summary>
         public static string Key(AbilitySlot sl) =>
-            sl == null || sl.IsEmpty ? null : sl.IsItem ? "item:" + sl.ItemId : sl.AbilityId;
+            sl == null || sl.IsEmpty ? null : sl.IsItem ? "item:" + sl.ItemId : sl.IsGranted ? GrantKey + sl.AbilityId : sl.AbilityId;
+
+        public const string GrantKey = "grant:";
 
         /// <summary>
         /// Lays <paramref name="moves"/> into the three tabs. Pinned moves come first, on top of the Abilities tab; then each
@@ -157,7 +183,7 @@ namespace Convergence.Core.Rules
                     if (!fold && !m.Named) { tabs[t].Children.Add(m.Node); continue; }
                     if (!folders.TryGetValue(m.Category, out var folder))
                     {
-                        folders[m.Category] = folder = new ActionNode { Name = m.Category, Category = m.Category };
+                        folders[m.Category] = folder = new ActionNode { Name = m.Folder ?? m.Category, Category = m.Category };
                         tabs[t].Children.Add(folder);
                     }
                     folder.Children.Add(m.Node);

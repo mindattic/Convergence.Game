@@ -66,6 +66,7 @@ namespace Convergence.Core.Battle
                 case SlotStatus.OutOfCharges: return Refuse(hero, "none-left");
                 case SlotStatus.CannotAct: return Refuse(hero, "cant-act");
                 case SlotStatus.Locked: return Refuse(hero, "locked");
+                case SlotStatus.GearGone: return Refuse(hero, "gear-gone");
                 default: return Refuse(hero, "empty");
             }
 
