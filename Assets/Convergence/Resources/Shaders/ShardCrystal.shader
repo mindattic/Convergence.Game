@@ -9,6 +9,8 @@
 // everything through a soft ceiling so its light never clips to white (_Ceiling 0 leaves a common shard as it was).
 // GG-T3145: veins are broader seams so they read at board size; _Halo 1 turns a material into a charge fragment's soft
 // additive halo (a camera-facing quad, blended One One with ZWrite off through _SrcBlend/_DstBlend/_ZWrite).
+// GG-T3151: _Flesh (a band height in uv.y) lets organic flesh creep over the lower facets with an uneven edge; the
+// Somnolith's crust sets it, ShardRig never does, and at 0 the output is unchanged.
 Shader "Convergence/ShardCrystal"
 {
     Properties
@@ -28,6 +30,10 @@ Shader "Convergence/ShardCrystal"
         _Veins ("Vein strength", Float) = 0
         _Ceiling ("Soft ceiling (0 off)", Float) = 0
         _Halo ("Halo quad (0 off)", Float) = 0
+        _Flesh ("Flesh band height (0 off)", Float) = 0
+        _FleshColor ("Flesh lit", Color) = (0.59, 0.29, 0.45, 1)
+        _FleshDeep ("Flesh deep", Color) = (0.18, 0.2, 0.42, 1)
+        _FleshWet ("Flesh wet sheen", Float) = 0.6
         [HideInInspector] _SrcBlend ("Src blend", Float) = 1
         [HideInInspector] _DstBlend ("Dst blend", Float) = 0
         [HideInInspector] _ZWrite ("ZWrite", Float) = 1
@@ -53,9 +59,9 @@ Shader "Convergence/ShardCrystal"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
-                half4 _DeepColor, _InnerColor, _RimColor, _FilmTint, _VeinColor;
+                half4 _DeepColor, _InnerColor, _RimColor, _FilmTint, _VeinColor, _FleshColor, _FleshDeep;
                 float4 _KeyDir;
-                half _Glow, _Breathe, _Dissolve, _Film, _FilmMix, _Veins, _Ceiling, _Halo;
+                half _Glow, _Breathe, _Dissolve, _Film, _FilmMix, _Veins, _Ceiling, _Halo, _Flesh, _FleshWet;
                 float _Phase;
             CBUFFER_END
 
@@ -89,6 +95,17 @@ Shader "Convergence/ShardCrystal"
             float Hash(float3 p)
             {
                 return frac(sin(dot(p, float3(12.9898, 78.233, 37.719))) * 43758.5453);
+            }
+
+            // Smooth value noise in 0..1: the flesh edge's creep.
+            float Noise(float3 p)
+            {
+                float3 i = floor(p);
+                float3 f = frac(p);
+                f = f * f * (3.0 - 2.0 * f);
+                float a = lerp(lerp(Hash(i), Hash(i + float3(1, 0, 0)), f.x), lerp(Hash(i + float3(0, 1, 0)), Hash(i + float3(1, 1, 0)), f.x), f.y);
+                float b = lerp(lerp(Hash(i + float3(0, 0, 1)), Hash(i + float3(1, 0, 1)), f.x), lerp(Hash(i + float3(0, 1, 1)), Hash(i + 1.0), f.x), f.y);
+                return lerp(a, b, f.z);
             }
 
             half4 frag(Varyings i, bool front : SV_IsFrontFace) : SV_Target
@@ -127,6 +144,15 @@ Shader "Convergence/ShardCrystal"
 
                 float3 c = lerp(_DeepColor.rgb, film, _FilmMix + 0.65 * fres) * wrap;
                 c += spec * film + inner + fres * _RimColor.rgb * 1.2;
+                if (_Flesh > 0.0)
+                {
+                    // Flesh creeping up the lower facets: soft wet tissue with a thin dark rim, the inner light muted
+                    // under it but leaking as a faint glow along its edge.
+                    float f = smoothstep(_Flesh, _Flesh * 0.4, i.uv.y + 0.08 * Noise(i.positionOS * 90.0));
+                    float wet = pow(saturate(dot(n, normalize(l + v))), 24.0) * _FleshWet;
+                    float3 flesh = lerp(_FleshDeep.rgb, _FleshColor.rgb, wrap) * (1.0 - 0.75 * pow(1.0 - ndv, 4.0)) + wet;
+                    c = lerp(c, flesh, f) + inner * f * (1.0 - f) * 2.4;
+                }
                 c += (cut < 0.08 ? 1.0 : 0.0) * _Dissolve * _InnerColor.rgb * 3.0; // the dissolving edge burns
                 if (_Ceiling > 0.0) c = _Ceiling * (1.0 - exp(-c / _Ceiling)); // eases toward the ceiling, never past
                 return half4(c, 1.0);

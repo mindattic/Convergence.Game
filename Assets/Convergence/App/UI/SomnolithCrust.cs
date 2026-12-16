@@ -41,6 +41,11 @@ namespace Convergence.App
         /// cluster leans off its normal (none deeper in a seam than <see cref="SeamUpright"/>), and the crust's vertex budget.</summary>
         public const float RootSink = 0.18f, MaxLean = 18f, SeamUpright = 0.6f;
         public const int MaxVertices = 90000;
+        /// <summary>GG-T3151: lumps in each root's flesh collar, and the sculpture's core radius at its base
+        /// (<see cref="ShardSculpture.Cluster"/>'s main spire), which the collar rings.</summary>
+        public const int LumpsMin = 5, LumpsMax = 8;
+        private const float CoreRadius = 0.2f;
+        private const int CollarSalt = 0x5F1E5;
 
         /// <summary>The anchors on <paramref name="parts"/> (each mesh with its transform into pivot space).</summary>
         public static CrustAnchor[] Anchors(IReadOnlyList<(Mesh mesh, Matrix4x4 toPivot)> parts, int seed)
@@ -165,7 +170,8 @@ namespace Convergence.App
 
         /// <summary>GG-T3150: the crystal crust as one mesh in pivot space: a <see cref="ShardSculpture.Cluster"/> on each
         /// anchor, scaled to its Size, upright along its Normal with a seeded twist and lean, its root and the lowest
-        /// <see cref="RootSink"/> of it sunk into the rock. Past <see cref="MaxVertices"/> the smallest clusters are left out.</summary>
+        /// <see cref="RootSink"/> of it sunk into the rock, ringed by its flesh <see cref="Collar"/> (GG-T3151). Past
+        /// <see cref="MaxVertices"/> (collars included) the smallest clusters are left out.</summary>
         public static Mesh BuildMesh(CrustAnchor[] anchors, out int clusters)
         {
             var order = new int[anchors.Length];
@@ -182,28 +188,91 @@ namespace Convergence.App
             {
                 var a = anchors[i];
                 var m = ShardSculpture.Cluster(a.Seed);
-                if (verts + m.vertexCount > MaxVertices)
+                float scale = a.Size / Mathf.Max(1e-5f, m.bounds.size.y);
+                var collar = Collar(a.Seed, CoreRadius * scale);
+                if (verts + m.vertexCount + collar.vertexCount > MaxVertices)
                 {
                     Discard(m);
+                    Discard(collar);
                     break;
                 }
-                verts += m.vertexCount;
+                verts += m.vertexCount + collar.vertexCount;
                 var rnd = new System.Random(~a.Seed);
                 float twist = (float)rnd.NextDouble() * 360f, lean = a.Seam > SeamUpright ? 0f : (float)rnd.NextDouble() * MaxLean;
                 float leanDir = (float)rnd.NextDouble() * 360f;
                 var upright = Quaternion.FromToRotation(Vector3.up, a.Normal) * Quaternion.AngleAxis(twist, Vector3.up);
                 var tilt = Quaternion.AngleAxis(lean, upright * (Quaternion.AngleAxis(leanDir, Vector3.up) * Vector3.right));
-                float scale = a.Size / Mathf.Max(1e-5f, m.bounds.size.y);
                 var place = Matrix4x4.TRS(a.Point, tilt * upright, Vector3.one * scale) * Matrix4x4.Translate(new Vector3(0f, -sinkY, 0f));
                 parts.Add(new CombineInstance { mesh = m, transform = place });
+                parts.Add(new CombineInstance { mesh = collar, transform = Matrix4x4.TRS(a.Point, upright, Vector3.one) });
             }
             var crust = new Mesh { name = "Somnolith crust" };
             if (verts > 65535) crust.indexFormat = IndexFormat.UInt32;
             crust.CombineMeshes(parts.ToArray(), true, true);
             crust.RecalculateBounds();
             foreach (var p in parts) Discard(p.mesh);
-            clusters = parts.Count;
+            clusters = parts.Count / 2;
             return crust;
+        }
+
+        /// <summary>GG-T3151: the flesh collar round one cluster's root, in the anchor's frame (y along its Normal, D units):
+        /// <see cref="LumpsMin"/>..<see cref="LumpsMax"/> bulbous lumps ringing a crystal core of radius
+        /// <paramref name="core"/>, each a jittered, squashed icosahedron with shared (smooth) normals, overlapping the
+        /// core so no gap shows and half sunk into the rock. uv.y 0, so ShardCrystal's flesh band shades them all.</summary>
+        public static Mesh Collar(int seed, float core)
+        {
+            var rnd = new System.Random(seed ^ CollarSalt);
+            int lumps = LumpsMin + rnd.Next(LumpsMax - LumpsMin + 1);
+            var verts = new List<Vector3>(lumps * Icosa.Length);
+            var uvs = new List<Vector2>(lumps * Icosa.Length);
+            var tris = new List<int>(lumps * IcosaFaces.Length);
+            float step = 360f / lumps;
+            for (int k = 0; k < lumps; k++)
+            {
+                float ang = k * step + Range(rnd, -0.35f, 0.35f) * step;
+                float r = core * Range(rnd, 0.6f, 0.95f), ring = core * Range(rnd, 0.9f, 1.3f);
+                var size = new Vector3(r * Range(rnd, 1f, 1.35f), r * Range(rnd, 0.55f, 0.75f), r);
+                var turn = Quaternion.AngleAxis(ang, Vector3.up);
+                var centre = turn * new Vector3(0f, -size.y * Range(rnd, 0f, 0.25f), ring);
+                float film = (float)rnd.NextDouble();
+                int b = verts.Count;
+                foreach (var p in Icosa)
+                {
+                    verts.Add(centre + turn * Vector3.Scale(p * Range(rnd, 0.85f, 1.12f), size));
+                    uvs.Add(new Vector2(film, 0f));
+                }
+                foreach (int t in IcosaFaces) tris.Add(b + t);
+            }
+            var m = new Mesh { name = "collar" };
+            m.SetVertices(verts);
+            m.SetUVs(0, uvs);
+            m.SetTriangles(tris, 0);
+            m.RecalculateNormals();
+            m.RecalculateBounds();
+            return m;
+        }
+
+        private static float Range(System.Random r, float a, float b) => a + (float)r.NextDouble() * (b - a);
+
+        private static readonly Vector3[] Icosa = UnitIcosahedron();
+
+        private static readonly int[] IcosaFaces =
+        {
+            0, 11, 5, 0, 5, 1, 0, 1, 7, 0, 7, 10, 0, 10, 11, 1, 5, 9, 5, 11, 4, 11, 10, 2, 10, 7, 6, 7, 1, 8,
+            3, 9, 4, 3, 4, 2, 3, 2, 6, 3, 6, 8, 3, 8, 9, 4, 9, 5, 2, 4, 11, 6, 2, 10, 8, 6, 7, 9, 8, 1,
+        };
+
+        private static Vector3[] UnitIcosahedron()
+        {
+            float p = (1f + Mathf.Sqrt(5f)) / 2f;
+            var v = new[]
+            {
+                new Vector3(-1, p, 0), new Vector3(1, p, 0), new Vector3(-1, -p, 0), new Vector3(1, -p, 0),
+                new Vector3(0, -1, p), new Vector3(0, 1, p), new Vector3(0, -1, -p), new Vector3(0, 1, -p),
+                new Vector3(p, 0, -1), new Vector3(p, 0, 1), new Vector3(-p, 0, -1), new Vector3(-p, 0, 1),
+            };
+            for (int i = 0; i < v.Length; i++) v[i] = v[i].normalized;
+            return v;
         }
 
         private static void Discard(Mesh m)
