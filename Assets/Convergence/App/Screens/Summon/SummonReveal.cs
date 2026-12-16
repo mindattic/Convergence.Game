@@ -107,7 +107,7 @@ namespace Convergence.App
             {
                 bool isNew = p.Result == PullResult.New;
                 app.Audio.Sfx(isNew ? "camp.summon" : "ui.select", isNew ? 0.9f : 0.7f);
-                if (calm) yield return Tween.Run(Timing.Quick, k => thumb.style.opacity = k);
+                if (calm) yield return Tween.Fade(thumb, 0f, 1f, Timing.Quick);
                 else
                 {
                     float peak = featured ? 1.2f : 1.12f;

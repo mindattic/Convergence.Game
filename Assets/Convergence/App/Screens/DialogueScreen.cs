@@ -366,7 +366,7 @@ namespace Convergence.App
 
         private static IEnumerator FadeOutGhost(VisualElement ghost)
         {
-            yield return Tween.Run(Timing.Quick, k => ghost.style.opacity = 1f - k);
+            yield return Tween.Fade(ghost, 1f, 0f, Timing.Quick);
             ghost.RemoveFromHierarchy();
         }
 
@@ -508,7 +508,7 @@ namespace Convergence.App
         private IEnumerator FadeUp(VisualElement e, float delay)
         {
             if (delay > 0) yield return Tween.Wait(delay);
-            yield return Tween.Run(Timing.Quick, k => { e.style.opacity = k; e.style.translate = new Translate(0, Mathf.Lerp(30f, 0f, k)); }, Ease.Out);
+            yield return Tween.SlideIn(e, new Vector2(0f, 30f), Timing.Quick);
         }
 
         private void TapLine()

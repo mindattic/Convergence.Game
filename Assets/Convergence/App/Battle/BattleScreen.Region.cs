@@ -676,7 +676,7 @@ namespace Convergence.App
             if (ReduceMotion)
             {
                 v.Root.style.opacity = 0f;
-                yield return Tween.Run(Timing.Quick, k => v.Root.style.opacity = k);
+                yield return Tween.Fade(v.Root, 0f, 1f, Timing.Quick);
                 v.Root.style.opacity = 1f;
                 yield break;
             }

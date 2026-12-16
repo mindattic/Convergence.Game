@@ -68,7 +68,7 @@ namespace Convergence.App
             string wants = e.Wants.Count <= 2 ? string.Join(", ", e.Wants) : $"{string.Join(", ", e.Wants.Take(2))} (+{e.Wants.Count - 2} more)";
             Billboard($"{u.Name} stands apart. Talk to them! Wants: {wants}", null, RecruitAmber);
             v.Root.style.opacity = 0f;
-            yield return Tween.Run(Timing.Standard, k => { v.Root.style.opacity = k; v.Root.style.translate = new Translate(0, -60f * (1f - k)); }, Ease.Out);
+            yield return Tween.SlideIn(v.Root, new Vector2(0f, -60f), Timing.Standard);
             v.Root.style.opacity = 1f;
         }
 

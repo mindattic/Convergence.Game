@@ -90,6 +90,10 @@ namespace Convergence.App
             return Run(seconds, k => e.style.opacity = Mathf.Lerp(from, to, k));
         }
 
+        /// <summary>Fades <paramref name="e"/> in while it eases from <paramref name="offset"/> px back to its place.</summary>
+        public static IEnumerator SlideIn(VisualElement e, Vector2 offset, float seconds) =>
+            Run(seconds, k => { e.style.opacity = k; e.style.translate = new Translate(offset.x * (1f - k), offset.y * (1f - k)); }, Ease.Out);
+
         /// <summary>Bombastic reveal (owner request: "slam into place similar to the Portraits"): oversized and
         /// tilted, punches down past full size with a back-ease overshoot, then a small settle shake.</summary>
         public static IEnumerator SlamIn(VisualElement target)

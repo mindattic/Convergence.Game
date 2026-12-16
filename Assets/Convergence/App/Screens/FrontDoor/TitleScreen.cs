@@ -148,7 +148,7 @@ namespace Convergence.App
                     continue;
                 }
                 if (i > 0) App.Audio.Sfx("ui.click");
-                yield return Tween.Run(Timing.Quick, k => { e.style.opacity = k; e.style.translate = new Translate(0, Mathf.Lerp(30f, 0f, k)); }, Ease.Out);
+                yield return Tween.SlideIn(e, new Vector2(0f, 30f), Timing.Quick);
             }
         }
 

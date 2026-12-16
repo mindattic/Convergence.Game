@@ -314,10 +314,10 @@ namespace Convergence.App
         private IEnumerator Enter(VisualElement portrait, Label line, string speech, VisualElement choices)
         {
             App.Audio.Sfx("ui.select");
-            yield return Tween.Run(Timing.Emphasis, k => { portrait.style.opacity = k; portrait.style.translate = new Translate(-120f * (1f - k), 0); }, Ease.Out);
+            yield return Tween.SlideIn(portrait, new Vector2(-120f, 0f), Timing.Emphasis);
             yield return Tween.Run(Mathf.Clamp(speech.Length / 60f, 0.4f, 1.6f), k => line.text = speech.Substring(0, Mathf.RoundToInt(speech.Length * k)));
             App.Audio.Sfx("ui.click");
-            yield return Tween.Run(Timing.Standard, k => choices.style.opacity = k);
+            yield return Tween.Fade(choices, 0f, 1f, Timing.Standard);
         }
 
         private void Answer(Result r)

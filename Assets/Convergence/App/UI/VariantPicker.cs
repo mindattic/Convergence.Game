@@ -207,7 +207,7 @@ namespace Convergence.App
         private static IEnumerator Close(VisualElement veil, VisualElement chosen, Action then)
         {
             if (chosen != null) yield return Tween.Pop(chosen, 1.08f, Timing.Standard);
-            yield return Tween.Run(Timing.Quick, k => veil.style.opacity = 1f - k);
+            yield return Tween.Fade(veil, 1f, 0f, Timing.Quick);
             veil.RemoveFromHierarchy();
             then?.Invoke();
         }

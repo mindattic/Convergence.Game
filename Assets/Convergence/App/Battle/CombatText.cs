@@ -381,7 +381,7 @@ namespace Convergence.App
                         l.style.top = rest + Random.Range(-amp, amp) * 0.5f * fall;
                     });
                     l.style.left = left; l.style.top = rest;
-                    yield return Tween.Run(d * 0.25f, k => l.style.opacity = 1f - k);
+                    yield return Tween.Fade(l, 1f, 0f, d * 0.25f);
                     break;
                 }
                 case CombatMotion.Arc:

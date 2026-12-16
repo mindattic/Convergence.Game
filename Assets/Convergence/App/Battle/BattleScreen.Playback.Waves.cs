@@ -167,19 +167,19 @@ namespace Convergence.App
             {
                 App.Audio.Sfx("battle.dash", 0.7f, 0.8f);
                 v.Root.style.opacity = 0;
-                yield return Tween.Run(Timing.Standard, k => { v.Root.style.opacity = k; v.Root.style.translate = new Translate(0, -160f * (1f - k)); }, Ease.Out);
+                yield return Tween.SlideIn(v.Root, new Vector2(0f, -160f), Timing.Standard);
             }
             else if (def.HasTag("Undead"))
             {
                 App.Audio.Sfx("status.debuff", 0.7f, 0.7f);
                 v.Root.style.opacity = 0;
-                yield return Tween.Run(Timing.Emphasis, k => v.Root.style.opacity = k);
+                yield return Tween.Fade(v.Root, 0f, 1f, Timing.Emphasis);
             }
             else
             {
                 App.Audio.Sfx("battle.shatter", 0.5f, 0.7f);
                 v.Root.style.opacity = 0;
-                yield return Tween.Run(Timing.Standard, k => { v.Root.style.opacity = k; v.Root.style.translate = new Translate(0, -80f * (1f - k)); }, Ease.Out);
+                yield return Tween.SlideIn(v.Root, new Vector2(0f, -80f), Timing.Standard);
             }
         }
 
@@ -235,7 +235,7 @@ namespace Convergence.App
             float t = 0f;
             while (!done && t < 2.6f) { t += Tween.Dt; yield return null; }
 
-            yield return Tween.Run(Timing.Quick, k => row.style.opacity = 1f - k);
+            yield return Tween.Fade(row, 1f, 0f, Timing.Quick);
             veil.RemoveFromHierarchy();
         }
 
@@ -257,7 +257,7 @@ namespace Convergence.App
                 if (si < wv.SpawnedAt.Count) board.Place(v, wv.SpawnedAt[si].At); // it may already have walked on this command
                 v.SetHp(u.Hp, u.MaxHp);
                 v.Root.style.opacity = 0;
-                App.StartCoroutine(Tween.Run(Timing.Standard, k => { v.Root.style.opacity = k; v.Root.style.translate = new Translate(0, -80 * (1 - k)); }, Ease.Out));
+                App.StartCoroutine(Tween.SlideIn(v.Root, new Vector2(0f, -80f), Timing.Standard));
             }
             SyncTimeline(null);
             BossWaveMusic(wv);
