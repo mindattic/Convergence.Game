@@ -45,7 +45,7 @@ namespace Convergence.Core.Bot
                 int price = s.SlotPrice(h, u.Slot);
                 float score = candidates[i].score;
                 if (reserve > 0 && !IsHeal(BattleEngine.SlotAbility(s, h, u.Slot)) && s.PartyMana - price < reserve) score -= MomentumReserveBreak;
-                else score += followUp - segmentCost * price + (setups != null && setups.TryGetValue(i, out var gain) ? gain : 0f);
+                else score += (TurnRules.KeepsTurnOpen(s, u) ? followUp : 0f) - segmentCost * price + (setups != null && setups.TryGetValue(i, out var gain) ? gain : 0f);
                 candidates[i] = (u, score);
             }
         }

@@ -1153,6 +1153,7 @@ UI_LINES = (
     "saves/import-in-use",
     "saves/import-no-space",
     "settings/px",
+    "inspect/kind/skill-spends-turn",
     "iap/busy",
     "iap/no-account",
     "iap/not-on-sale",

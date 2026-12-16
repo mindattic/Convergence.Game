@@ -297,7 +297,8 @@ namespace Convergence.App
             a = a.ForCaster(wearer);
             var itemTex = a.Id != null && a.Id.StartsWith("item:") ? Art.ItemIcon(a.Id.Substring(5)) : null;
             bool momentum = battle != null && TurnRules.UsesMomentum(battle) && a.Kind != AbilityKind.Passive && a.Kind != AbilityKind.Reactive;
-            string kind = momentum ? UiText.Get(a.Kind == AbilityKind.Item ? "inspect/kind/item-momentum" : a.Kind == AbilityKind.Skill ? "inspect/kind/skill-momentum" : "inspect/kind/spell-momentum",
+            string kind = momentum && a.SpendsTurn ? UiText.Get("inspect/kind/skill-spends-turn")
+                : momentum ? UiText.Get(a.Kind == AbilityKind.Item ? "inspect/kind/item-momentum" : a.Kind == AbilityKind.Skill ? "inspect/kind/skill-momentum" : "inspect/kind/spell-momentum",
                     ("n", TurnRules.MomentumPrice(battle, a)))
                 : a.Kind == AbilityKind.Item ? UiText.Get("inspect/kind/item")
                 : a.Kind == AbilityKind.Passive ? UiText.Get("inspect/kind/passive")

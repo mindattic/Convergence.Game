@@ -42843,6 +42843,20 @@
         "context": "Ability card kind line; {n} is the cooldown in turns"
       }
     },
+    "ui:inspect/kind/skill-spends-turn": {
+      "key": "ui:inspect/kind/skill-spends-turn",
+      "id": "description-ui-inspect-kind-skill-spends-turn",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:173221c90cb90060b1eac1339e6a78514b715063d2a6e80a1f6234ddb195bbae",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Skill · free · uses the turn",
+        "context": "Ability card kind line under the Momentum bar for a skill (Meditate) that costs no Momentum but ends the hero's turn"
+      }
+    },
     "ui:inspect/kind/spell-charge": {
       "key": "ui:inspect/kind/spell-charge",
       "id": "description-ui-inspect-kind-spell-charge",

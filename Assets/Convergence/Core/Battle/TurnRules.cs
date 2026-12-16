@@ -176,12 +176,18 @@ namespace Convergence.Core.Battle
             UsesMomentum(s) ? BattleConfig.MomentumSegments * BattleConfig.MomentumSegmentPoints : BattleConfig.PartyManaCapacity;
 
         /// <summary>GG-T3340: what a menu action (gear move, innate, skill, spell or item) costs in Momentum segments: its
-        /// <see cref="AbilityDef.Momentum"/>, 0 reading as 1 until content seeds it, so an item's synthesized ability prices 1.</summary>
-        public static int MomentumPrice(BattleState s, AbilityDef a) => a == null ? 0 : Math.Max(1, a.Momentum);
+        /// <see cref="AbilityDef.Momentum"/>, 0 reading as 1 until content seeds it, so an item's synthesized ability prices 1;
+        /// an <see cref="AbilityDef.SpendsTurn"/> action (Meditate) is free, paid for with the hero's action (GG-T3419).</summary>
+        public static int MomentumPrice(BattleState s, AbilityDef a) => a == null || a.SpendsTurn ? 0 : Math.Max(1, a.Momentum);
 
         /// <summary>GG-T3340: under Momentum an ability command spends Momentum, not the hero's action, so it neither marks
-        /// the hero acted nor ends the party's turn; a move, Guard and Talk do as in Today.</summary>
-        public static bool KeepsTurnOpen(BattleState s, BattleCommand cmd) => UsesMomentum(s) && cmd is UseSlotCommand;
+        /// the hero acted nor ends the party's turn; a move, Guard, Talk and an <see cref="AbilityDef.SpendsTurn"/> action do as in Today.</summary>
+        public static bool KeepsTurnOpen(BattleState s, BattleCommand cmd)
+        {
+            if (!UsesMomentum(s) || !(cmd is UseSlotCommand use)) return false;
+            var hero = s.UnitById(use.HeroId);
+            return hero == null || !(BattleEngine.SlotAbility(s, hero, use.Slot)?.SpendsTurn ?? false);
+        }
 
         /// <summary>GG-T3340: hero skill cooldowns are neither set nor read under Momentum (foes keep theirs).</summary>
         public static bool HeroCooldowns(BattleState s) => !UsesMomentum(s);

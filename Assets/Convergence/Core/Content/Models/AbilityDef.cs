@@ -305,6 +305,10 @@ namespace Convergence.Core.Content
         public int StepBack;
         /// <summary>Mana added to the party pool on resolve (ethers), in hundreds of points.</summary>
         public int GrantsMana100s;
+        /// <summary>GG-T3419: under <see cref="ActionEconomy.Momentum"/> this costs no Momentum and spends the hero's action
+        /// (ending the turn like a move or Guard) instead of keeping the turn open. Meditate: a full segment for the action,
+        /// where Guard banks under half of one but adds Protection. Today ignores it.</summary>
+        public bool SpendsTurn;
         /// <summary>Removes just this buff id (Eye Drops → blinded).</summary>
         public string RemovesBuff;
         /// <summary>Brings a fallen ally back onto a free tile beside the caster with BaseHeal HP.</summary>

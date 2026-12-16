@@ -7921,7 +7921,8 @@
   "ImpactVfx": "BlueGlow",
   "LingerVfx": null,
   "Sfx": null,
-  "GrantsMana100s": 1
+  "GrantsMana100s": 1,
+  "SpendsTurn": true
  },
  {
   "Id": "shove",

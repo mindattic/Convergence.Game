@@ -82,6 +82,28 @@ namespace Convergence.Tests
         }
 
         [Test]
+        public void Meditate_is_free_and_spends_the_heros_action()
+        {
+            // GG-T3419: a Momentum grant that also cost Momentum would net nothing; SpendsTurn pays with the action instead.
+            var db = Db();
+            db.Abilities["meditate"] = new AbilityDef
+            {
+                Id = "meditate", Name = "Meditate", Kind = AbilityKind.Skill, Momentum = 1, GrantsMana100s = 1, SpendsTurn = true,
+                Shape = TargetShape.Self, Mode = TargetMode.Auto, Filter = TargetFilter.Any,
+            };
+            var s = Create(db, ActionEconomy.Momentum);
+            var k = Hero(s, "knight");
+            k.Bar[0] = new AbilitySlot { AbilityId = "meditate" };
+            int before = s.PartyMana;
+
+            var ev = BattleEngine.Apply(s, new UseSlotCommand { HeroId = k.Id, Slot = 0, Target = k.Pos });
+            Assert.That(Refused(ev), Is.False);
+            Assert.That(ev.OfType<SpellManaSpentEvent>().Sum(e => e.Points), Is.EqualTo(0), "costs no Momentum");
+            Assert.That(s.PartyMana, Is.EqualTo(before + BattleConfig.MomentumSegmentPoints), "a full segment");
+            Assert.That(TurnRules.HasActed(s, k), Is.True, "it is the hero's action");
+        }
+
+        [Test]
         public void Two_abilities_then_a_move()
         {
             var s = Create(Db(), ActionEconomy.Momentum);
