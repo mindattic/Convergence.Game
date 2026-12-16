@@ -1653,7 +1653,7 @@ them identically.
 
 **Amended 2026-10-09 (owner decision):** the bank is fed by the **optional drag timer**, not by real-time seconds before an enemy trigger.
 - A committed move stores `PendingTimeBankSeconds = clamp(TimeLeftSeconds, 0, 4)` (0 when the timer is off).
-- At the start of the **first enemy turn** during that action's clock advance (`MintTimeBank` in `RunEnemyTurn`), it converts to **100 points per `SecondsPerTimeBankMana100` = 1.25 s**, max `MaxTimeBankMana100s` = **3** (300 points), with a "Banked N mana" announcement (the code prints N, the hundreds, not the points).
+- At the start of the **first enemy turn** during that action's clock advance (`MintTimeBank` in `RunEnemyTurn`), it converts to **100 points per `SecondsPerTimeBankMana100` = 1.25 s**, max `MaxTimeBankMana100s` = **3** (300 points), with a "Banked N mana" announcement in points (GG-T3148: it printed the hundreds before).
 - It is cleared at control return and by Shield. Consequence (current truth, tuning watch): a quick drop that is **not** followed by an enemy turn within the same action banks nothing.
 
 #### 3.1.9 Mana charge
