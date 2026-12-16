@@ -105,7 +105,7 @@ namespace Convergence.App
             scroll.style.flexShrink = 1;
             if (!build(scroll.contentContainer)) { CloseInfoModal(); return false; }
             var row = Ui.ModalActions(w);
-            RowIcon.IconButton("Close", RowKind.Close, CloseInfoModal, "btn--primary", row).name = "info-modal-close";
+            RowIcon.IconButton(UiText.Get("battle/close"), RowKind.Close, CloseInfoModal, "btn--primary", row).name = "info-modal-close";
             App.Audio.Sfx("ui.click");
             return true;
         }
@@ -142,7 +142,7 @@ namespace Convergence.App
                 if (blurb.Length > 0) Ui.Para(blurb, body, "dim");
                 var hp = Ui.Gauge(Mathf.Clamp01(u.HpFraction), body);
                 hp.name = "info-hp-gauge";
-                Ui.TapTip(hp, () => Ui.WithLive(App.Content.TryTerm("hp"), $"Now: {u.Hp} / {u.MaxHp}.")); // GG-T2787
+                Ui.TapTip(hp, () => Ui.WithLive(App.Content.TryTerm("hp"), UiText.Get("battle/now", ("n", u.Hp), ("max", u.MaxHp)))); // GG-T2787
                 hp.style.marginBottom = Space.S16;
             }
             return UnitSheet(body, u);

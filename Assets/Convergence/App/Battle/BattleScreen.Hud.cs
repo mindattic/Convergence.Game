@@ -151,7 +151,7 @@ namespace Convergence.App
             coinLabel = Ui.GoldReadout(currencies, 0); // GG-T2409: the one gold readout; SyncCoins writes the live count
         }
 
-        private string GoalText => InCrucible ? "Last as many waves as you can" : State.Stage.GoalText();
+        private string GoalText => InCrucible ? UiText.Get("hud/crucible-goal") : State.Stage.GoalText();
 
         /// <summary>GG-T2402 (owner): whether this fight's goal is its own (a scripted withdrawal, the Crucible); the default,
         /// "Defeat every foe", is never shown on the stage line or the first wave's billboard.</summary>
@@ -270,7 +270,7 @@ namespace Convergence.App
             partyManaBar.style.left = partyManaBar.style.right = partyManaBar.style.top = partyManaBar.style.bottom = Space.S0;
             strip.Add(partyManaBar);
             // GG-T2787: a tap on the bar reads its term with the pool it holds now.
-            Ui.TapTip(partyManaBar, () => Ui.WithLive(App.Content.TryTerm("mana_bar"), $"Now: {ShownPool} / {BattleConfig.PartyManaCapacity}."));
+            Ui.TapTip(partyManaBar, () => Ui.WithLive(App.Content.TryTerm("mana_bar"), UiText.Get("battle/now", ("n", ShownPool), ("max", BattleConfig.PartyManaCapacity))));
             var bar = abilityBar = Ui.El("row", root);
             bar.name = "abilitybar";
             bar.style.position = Position.Absolute;
@@ -290,7 +290,7 @@ namespace Convergence.App
             var cell = infoButton = HudCell(bar);
             cell.name = "info";
             Ui.Pressable(cell);
-            CellFace(cell, cell.KindIcon(RowKind.Eye, Art.UiIcon("battle-info")), "Info");
+            CellFace(cell, cell.KindIcon(RowKind.Eye, Art.UiIcon("battle-info")), UiText.Get("battle/info"));
             cell.RegisterCallback<ClickEvent>(_ => ToggleExamine());
         }
 
@@ -398,7 +398,7 @@ namespace Convergence.App
             SyncBar();
             SyncPanel();
             int wave = Math.Min(State.Wave + 1, State.Stage.Waves.Count);
-            waveLabel.text = InCrucible ? $"Crucible wave {wave}" : $"Wave {wave}/{State.Stage.Waves.Count}";
+            waveLabel.text = InCrucible ? UiText.Get("hud/crucible-wave", ("wave", wave)) : UiText.Get("hud/wave", ("wave", wave), ("total", State.Stage.Waves.Count));
             if (shownCoins < 0) SyncCoins();
         }
 
@@ -451,8 +451,8 @@ namespace Convergence.App
             foreach (var b in u.Buffs)
                 if (b.Def.HaltsTimeline || b.Def.Immobile)
                     return (b.Def.Id, string.IsNullOrEmpty(b.Def.Letter) ? b.Def.Name.Substring(0, 1) : b.Def.Letter, Palette.Hex(b.Def.Color, Palette.Vfx.Sky), b.Def.Name);
-            if (turn != null && turn.StunTicks > 0) return ("stunned", "!", Palette.Gold, "Stunned");
-            if (u.Vanished) return ("vanished", "S", Palette.Vfx.Smoke, "Vanished"); // GG-T1916: in the smoke until this turn comes
+            if (turn != null && turn.StunTicks > 0) return ("stunned", "!", Palette.Gold, UiText.Get("status/stunned"));
+            if (u.Vanished) return ("vanished", "S", Palette.Vfx.Smoke, UiText.Get("status/vanished")); // GG-T1916: in the smoke until this turn comes
             return null;
         }
 
@@ -605,18 +605,18 @@ namespace Convergence.App
             if (u.IsIndependent && !u.Wanderer) Ui.RoleBadge(Ui.TamedRole, top); // GG-T303
             else if (u.Wanderer && !string.IsNullOrEmpty(u.Def.Role)) Ui.RoleBadge(u.Def.Role, top); // a wanderer is a hero class (GG-T342)
             else if (u.IsHero && !string.IsNullOrEmpty(u.Def.Role)) Ui.RoleBadge(u.Def.Role, top);
-            Ui.Text($"Lv {u.Level}", "h2 gold", top);
+            Ui.Text(UiText.Get("hud/level", ("level", u.Level)), "h2 gold", top);
             // What the Bestiary has learned from defeating its class gates the numbers (§25.11, GG-T290).
             int know = Knowledge(u);
             // FF-style plain numbers, no bar (owner 2026-11-21): "HEALTH"/"AETHER" are the same width, so those labels
             // line up instead of "HP"/"MP". A hero's MANA is the party bar and how many of its spells it can pay (§3.1.0).
             var hpRow = Ui.El("row", col);
-            Ui.Text("HEALTH", "tiny dim", hpRow).style.marginRight = Space.S8;
+            Ui.Text(UiText.Get("hud/health"), "tiny dim", hpRow).style.marginRight = Space.S8;
             Ui.Text(know >= BestiaryKnowledge.Stats ? $"{u.Hp}/{u.MaxHp}" : "???", "small", hpRow);
             if (u.IsHero)
             {
                 var aetherRow = Ui.El("row", col);
-                Ui.Text("MANA", "tiny dim", aetherRow).style.marginRight = Space.S8;
+                Ui.Text(UiText.Get("hud/mana"), "tiny dim", aetherRow).style.marginRight = Space.S8;
                 int spells = 0, payable = 0;
                 for (int i = 0; i < u.Bar.Count; i++)
                 {
@@ -624,35 +624,35 @@ namespace Convergence.App
                     spells++;
                     if (State.SpellReady(u, i)) payable++;
                 }
-                Ui.Text($"{State.PartyMana}/{BattleConfig.PartyManaCapacity}{(spells == 0 ? "" : $" · {payable}/{spells} spells ready")}", "small", aetherRow);
+                Ui.Text($"{State.PartyMana}/{BattleConfig.PartyManaCapacity}{(spells == 0 ? "" : " · " + UiText.Get("hud/spells-ready", ("n", payable), ("total", spells)))}", "small", aetherRow);
             }
             if (know >= BestiaryKnowledge.Stats) Ui.Text($"{Ui.StatLine(u.Effective)}  ·  EVA {Convergence.Core.Rules.Formulas.Evasion(u):0}%", "tiny dim", col); // GG-T297
-            else if (know >= BestiaryKnowledge.Speed) Ui.Text($"SPD {u.Effective.Speed:0}  ·  defeat more to learn the rest", "tiny dim", col);
+            else if (know >= BestiaryKnowledge.Speed) Ui.Text(UiText.Get("hud/speed-only", ("speed", u.Effective.Speed.ToString("0"))), "tiny dim", col);
             if (!u.IsHero && (know >= BestiaryKnowledge.Elements || u.Def.RevealResistances)) Ui.ElementChips(u.Def, col);
             if (!u.IsHero)
             {
                 int n = BattleEngine.ActionsUntilTurn(State, u.Id);
                 var cast = State.CastEntryOf(u.Id);
-                Ui.Text(cast != null ? $"Charging {App.Content.TryAbility(cast.AbilityId)?.Name}!" : n < 0 ? "Frozen in time" : n == 0 ? "Acts after your next move!" : $"Acts in {n} moves", "small warn", col);
+                Ui.Text(cast != null ? UiText.Get("hud/charging", ("ability", App.Content.TryAbility(cast.AbilityId)?.Name)) : n < 0 ? UiText.Get("hud/frozen") : n == 0 ? UiText.Get("hud/acts-next") : UiText.Get("hud/acts-in", ("n", n)), "small warn", col);
                 if (know >= BestiaryKnowledge.Abilities)
                 {
                     var mind = Ui.Text($"{EnemyPlanner.DescribeBrain(u.Def.Brain)} · {EnemyPlanner.Describe(EnemyPlanner.TargetingOf(u)).ToLowerInvariant()}", "tiny dim", col);
                     mind.name = "enemy-brain";
                     mind.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: one line, the shared Marquee scrolls any overflow
                 }
-                if (u.HasPlate) { var pl = Ui.Text($"Armor plate {u.PlateHp}/{u.PlateMax} on its {SideName(u.Facing)} — strike from the sides, break it head-on, or use spells", "tiny", col); pl.style.whiteSpace = WhiteSpace.Normal; pl.style.color = Palette.Info; }
-                if (u.IsCorpse) { var co = Ui.Text($"The body of a {App.Content.TryClass(u.CorpseOf)?.Name ?? "foe"} — blocks the tile, rots in {u.DecayIn} actions", "tiny dim", col); co.style.whiteSpace = WhiteSpace.Normal; }
+                if (u.HasPlate) { var pl = Ui.Text(UiText.Get("hud/plate", ("hp", u.PlateHp), ("max", u.PlateMax), ("side", SideName(u.Facing))), "tiny", col); pl.style.whiteSpace = WhiteSpace.Normal; pl.style.color = Palette.Info; }
+                if (u.IsCorpse) { var co = Ui.Text(UiText.Get("hud/corpse", ("class", App.Content.TryClass(u.CorpseOf)?.Name ?? UiText.Get("hud/corpse-foe")), ("n", u.DecayIn)), "tiny dim", col); co.style.whiteSpace = WhiteSpace.Normal; }
                 var kit = Ui.KitTraits(App.Content, u.Def);
                 if (kit.Length > 0) { var kt = GlossaryText.Create(kit, "tiny gold", col); kt.name = "enemy-kit"; kt.style.whiteSpace = WhiteSpace.Normal; }
             }
             // What the flashing status slot on the tile means, one line per effect.
             var statusTurn = State.TurnEntryOf(u.Id);
-            if (statusTurn != null && statusTurn.StunTicks > 0) Ui.TapTip(StatusRow(col, "stunned", "!", Palette.Gold, "Stunned", "knocked back on the timeline — its turn icon is held"), "stun", acts: false); // GG-T2768
+            if (statusTurn != null && statusTurn.StunTicks > 0) Ui.TapTip(StatusRow(col, "stunned", "!", Palette.Gold, UiText.Get("status/stunned"), UiText.Get("status/stunned-text")), "stun", acts: false); // GG-T2768
             foreach (var b in u.Buffs)
             {
                 var pip = StatusRow(col, b.Def.Id, string.IsNullOrEmpty(b.Def.Letter) ? b.Def.Name.Substring(0, 1) : b.Def.Letter,
                     Palette.Hex(b.Def.Color, b.Def.Kind == BuffKind.Buff ? Palette.Mana : Palette.Vfx.Debuff),
-                    b.Def.Name, $"{KeywordText.Buff(b.Def)} ({b.Remaining} {(b.Def.Unit == Convergence.Core.Content.DurationUnit.Turns ? "turns" : "s")} left)");
+                    b.Def.Name, UiText.Get(b.Def.Unit == Convergence.Core.Content.DurationUnit.Turns ? "hud/buff-turns" : "hud/buff-secs", ("text", KeywordText.Buff(b.Def)), ("n", b.Remaining)));
                 AttachStatusInspect(pip, u.Id, b.Def, b.Remaining);
             }
         }
@@ -665,7 +665,7 @@ namespace Convergence.App
             idle.style.marginBottom = Space.S8;
         }
 
-        private static string SideName(Coord f) => f.Y > 0 ? "front (facing down)" : f.Y < 0 ? "front (facing up)" : f.X > 0 ? "front (facing right)" : "front (facing left)";
+        private static string SideName(Coord f) => UiText.Get(f.Y > 0 ? "hud/side/down" : f.Y < 0 ? "hud/side/up" : f.X > 0 ? "hud/side/right" : "hud/side/left");
 
         private static VisualElement StatusRow(VisualElement parent, string icon, string letter, Color color, string name, string what)
         {
@@ -694,7 +694,7 @@ namespace Convergence.App
                 ask.name = "aim-prompt";
                 ask.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: one line, the shared Marquee scrolls any overflow
                 // GG-T1921: Cancel goes back to the move's page in the Abilities sheet.
-                var back = RowIcon.IconButton("Cancel", RowKind.Close, CancelByPlayer, "btn--small", col);
+                var back = RowIcon.IconButton(UiText.Get("battle/cancel"), RowKind.Close, CancelByPlayer, "btn--small", col);
                 back.name = "aim-cancel";
                 back.style.alignSelf = Align.FlexStart;
                 back.style.marginTop = Space.S8;
@@ -702,9 +702,9 @@ namespace Convergence.App
             else
             {
                 var hits = PendingHits(hero, a);
-                string who = hits.Count == 0 ? (a.IsTeleport ? "Teleport to the marked tile" : "No one in the area")
-                    : hits.Count == 1 ? (hits[0] == hero ? $"On {hero.Name} (self)" : $"On {hits[0].Name}")
-                    : $"On {string.Join(", ", hits.Take(3).Select(h => h.Name))}{(hits.Count > 3 ? $" +{hits.Count - 3}" : "")}";
+                string who = hits.Count == 0 ? (a.IsTeleport ? UiText.Get("hud/teleport") : UiText.Get("hud/no-one"))
+                    : hits.Count == 1 ? (hits[0] == hero ? UiText.Get("hud/on-self", ("name", hero.Name)) : UiText.Get("hud/on", ("names", hits[0].Name)))
+                    : UiText.Get("hud/on", ("names", string.Join(", ", hits.Take(3).Select(h => h.Name)) + (hits.Count > 3 ? $" +{hits.Count - 3}" : "")));
                 if (a.Mode == TargetMode.PickMulti) who += $" ({multiPicks.Count}/{a.MaxPicks})"; // GG-T2141: the pick counter
                 var summary = Ui.Text(who, "small", col);
                 summary.name = "confirm-summary";
@@ -715,7 +715,7 @@ namespace Convergence.App
                 btns.name = "confirm-buttons";
                 btns.style.justifyContent = Justify.SpaceBetween;
                 btns.style.marginTop = Space.S8;
-                var cancel = RowIcon.IconButton("Cancel", RowKind.Close, CancelByPlayer, "btn--small", btns);
+                var cancel = RowIcon.IconButton(UiText.Get("battle/cancel"), RowKind.Close, CancelByPlayer, "btn--small", btns);
                 cancel.name = "confirm-cancel";
                 var ok = RowIcon.IconButton(CommitVerb(a), RowKind.Confirm, ConfirmPending, "btn--primary", btns, confirmTap: false, Art.UiIcon(RowIcon.CommitId(a.Kind)));
                 ok.name = "confirm-action";
@@ -725,10 +725,17 @@ namespace Convergence.App
 
         /// <summary>What the aim prompt asks the player to tap: a foe, an ally, a unit or a tile.</summary>
         private static string AimNoun(AbilityDef a) =>
-            !TargetResolver.PicksUnit(a) ? "tile"
-            : a.Filter == TargetFilter.EnemyOnly ? "foe"
-            : a.Filter == TargetFilter.AllyOnly ? "ally"
-            : "unit";
+            UiText.Get(!TargetResolver.PicksUnit(a) ? "aim/tile"
+            : a.Filter == TargetFilter.EnemyOnly ? "aim/foe"
+            : a.Filter == TargetFilter.AllyOnly ? "aim/ally"
+            : "aim/unit");
+
+        /// <summary>The same, more than one.</summary>
+        private static string AimNouns(AbilityDef a) =>
+            UiText.Get(!TargetResolver.PicksUnit(a) ? "aim/tiles"
+            : a.Filter == TargetFilter.EnemyOnly ? "aim/foes"
+            : a.Filter == TargetFilter.AllyOnly ? "aim/allies"
+            : "aim/units");
 
         /// <summary>The aim prompt line (GG-T1906), per aim mode (GG-T2141).</summary>
         private static string AimPrompt(AbilityDef a)
@@ -796,7 +803,7 @@ namespace Convergence.App
         private void SkillReadout(Unit hero)
         {
             if (hero == null || !hero.IsHero) return;
-            var head = Ui.Text("Skills", "small gold", panel);
+            var head = Ui.Text(UiText.Get("hud/skills"), "small gold", panel);
             head.style.marginTop = Space.S8;
             for (int i = 0; i < hero.Bar.Count && i < BarSlots; i++)
             {
@@ -827,9 +834,9 @@ namespace Convergence.App
                     mana.style.flexShrink = 0;
                 }
                 int cd = hero.Cooldowns.TryGetValue(a.Id, out var c) ? c : 0;
-                string when = sl.IsItem ? $"Item · {sl.Charges}/{sl.MaxCharges} left"
-                    : a.Kind == AbilityKind.Skill ? (cd > 0 ? $"Skill · ready in {cd} turns" : a.CooldownTurns > 0 ? $"Skill · recharge {a.CooldownTurns} turns" : "Skill")
-                    : a.CastTime > 0 ? $"Spell · charges {a.CastTime:0.#}s" : "Instant";
+                string when = sl.IsItem ? UiText.Get("hud/item-left", ("n", sl.Charges), ("max", sl.MaxCharges))
+                    : a.Kind == AbilityKind.Skill ? (cd > 0 ? UiText.Get("hud/skill-ready-in", ("n", cd)) : a.CooldownTurns > 0 ? UiText.Get("hud/skill-recharge", ("n", a.CooldownTurns)) : UiText.Get("hud/skill"))
+                    : a.CastTime > 0 ? UiText.Get("hud/spell-charges", ("secs", a.CastTime.ToString("0.#"))) : UiText.Get("hud/instant");
                 var w = Ui.Text(when, "small gold", line);
                 w.style.marginLeft = Space.S16;
                 w.style.flexShrink = 0;

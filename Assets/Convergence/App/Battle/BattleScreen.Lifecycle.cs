@@ -285,23 +285,23 @@ namespace Convergence.App
             veil.pickingMode = PickingMode.Position;
             Ui.SafeArea(veil); // GG-T2835
             PauseBattle();
-            var w = Ui.Window("Paused", veil);
+            var w = Ui.Window(UiText.Get("pause/title"), veil);
             w.style.width = Length.Percent(72);
             void Close() { veil.RemoveFromHierarchy(); pauseVeil = null; ResumeBattle(); }
             closePause = Close;
-            Ui.MenuRow("Resume", "", Close, w).KindIcon(RowKind.Enter); // GG-T751 (§26.7)
-            Ui.MenuRow(AutoPlay ? "Auto battle: ON" : "Auto battle: OFF", "", () => { AutoPlay = !AutoPlay; Close(); }, w).KindIcon(RowKind.Settings);
-            Ui.MenuRow("Battle log", logLines.Count > 0 ? Ui.Count(logLines.Count) : "", () => ShowBattleLog(veil, w), w).KindIcon(RowKind.Menu);
-            Ui.MenuRow("Settings", "", () => { veil.style.display = DisplayStyle.None; awayOnSettings = true; App.Router.Push(new SettingsScreen()); }, w).KindIcon(RowKind.Settings); // GG-T1909
-            if (Dev.DevOptions.Enabled) Ui.MenuRow("Note", "", () => Dev.FeedbackNotes.Begin(veil), w).KindIcon(RowKind.Menu); // GG-T1939
-            Ui.MenuRow("How to play", "", () => { Close(); awayOnSettings = true; App.Router.Push(new SettingsScreen()); }, w).KindIcon(RowKind.Bestiary);
+            Ui.MenuRow(UiText.Get("pause/resume"), "", Close, w).KindIcon(RowKind.Enter); // GG-T751 (§26.7)
+            Ui.MenuRow(UiText.Get(AutoPlay ? "pause/auto-on" : "pause/auto-off"), "", () => { AutoPlay = !AutoPlay; Close(); }, w).KindIcon(RowKind.Settings);
+            Ui.MenuRow(UiText.Get("pause/log"), logLines.Count > 0 ? Ui.Count(logLines.Count) : "", () => ShowBattleLog(veil, w), w).KindIcon(RowKind.Menu);
+            Ui.MenuRow(UiText.Get("pause/settings"), "", () => { veil.style.display = DisplayStyle.None; awayOnSettings = true; App.Router.Push(new SettingsScreen()); }, w).KindIcon(RowKind.Settings); // GG-T1909
+            if (Dev.DevOptions.Enabled) Ui.MenuRow(UiText.Get("pause/note"), "", () => Dev.FeedbackNotes.Begin(veil), w).KindIcon(RowKind.Menu); // GG-T1939
+            Ui.MenuRow(UiText.Get("pause/how-to-play"), "", () => { Close(); awayOnSettings = true; App.Router.Push(new SettingsScreen()); }, w).KindIcon(RowKind.Bestiary);
             int retreatPct = (int)(BattleConfig.RetreatKeepFraction * 100);
             if (InCrucible)
-                Ui.MenuRow("Leave the Crucible", "(keep all)", () => { Close();
-                    Confirm.Show($"Leave the Crucible after {State.Wave} wave{(State.Wave == 1 ? "" : "s")}? You keep every coin, item and point of experience earned so far.", "Leave", Retreat); }, w).KindIcon(RowKind.Quit);
+                Ui.MenuRow(UiText.Get("pause/leave-crucible"), UiText.Get("pause/keep-all"), () => { Close();
+                    Confirm.Show(UiText.Get(State.Wave == 1 ? "pause/leave-confirm-one" : "pause/leave-confirm", ("n", State.Wave)), UiText.Get("pause/leave"), Retreat); }, w).KindIcon(RowKind.Quit);
             else
-                Ui.MenuRow("Retreat", $"(keep {retreatPct}%)", () => { Close();
-                    Confirm.Show($"Retreat from battle? You'll keep {retreatPct}% of this fight's gold and loot — safer than risking a wipe.", "Retreat", Retreat); }, w).KindIcon(RowKind.Back);
+                Ui.MenuRow(UiText.Get("pause/retreat"), UiText.Get("pause/keep-pct", ("pct", retreatPct)), () => { Close();
+                    Confirm.Show(UiText.Get("pause/retreat-confirm", ("pct", retreatPct)), UiText.Get("pause/retreat"), Retreat); }, w).KindIcon(RowKind.Back);
             if (Dev.DevOptions.Cheats) DevCheatRows(w, Close); // GG-T1938
             Ui.Select(w[1]);
         }
@@ -312,7 +312,7 @@ namespace Convergence.App
         {
             if (logPage == null) return;
             menu.style.display = DisplayStyle.None;
-            var w = Ui.Window("Battle log", veil);
+            var w = Ui.Window(UiText.Get("pause/log"), veil);
             w.name = "battle-log";
             w.style.width = Length.Percent(86);
             w.style.height = Length.Percent(70);
@@ -320,8 +320,8 @@ namespace Convergence.App
             logPage.style.flexShrink = 1;
             logPage.style.display = DisplayStyle.Flex;
             w.Add(logPage);
-            if (logLines.Count == 0) Ui.Text("Nothing has happened yet this battle.", "small dim", w);
-            var back = Ui.MenuRow("Back", "", () =>
+            if (logLines.Count == 0) Ui.Text(UiText.Get("pause/log-empty"), "small dim", w);
+            var back = Ui.MenuRow(UiText.Get("battle/back"), "", () =>
             {
                 logPage.RemoveFromHierarchy();
                 w.RemoveFromHierarchy();

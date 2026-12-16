@@ -27695,6 +27695,90 @@
         "context": "ability sheet: a spell that costs nothing"
       }
     },
+    "ui:abilities/none-left": {
+      "key": "ui:abilities/none-left",
+      "id": "description-ui-abilities-none-left",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:eb65f657088c7a5780c233a23d8aefa6d769d1dd69e3cea03075dc28c3bb39f8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "0 left",
+        "context": "Abilities sheet slot status: out of charges"
+      }
+    },
+    "ui:abilities/ready": {
+      "key": "ui:abilities/ready",
+      "id": "description-ui-abilities-ready",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6bc93168d2f892ff554b99895de51dba1078e4e41722dcbe1828216ec6a9ad58",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Ready",
+        "context": "Abilities sheet slot status"
+      }
+    },
+    "ui:abilities/ready-charges": {
+      "key": "ui:abilities/ready-charges",
+      "id": "description-ui-abilities-ready-charges",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:71d7ed91907d9169f6967002054f4ee99e388f556aa310df20baf1677040d521",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Ready · ×{n}",
+        "context": "Abilities sheet slot status: an item and its charges"
+      }
+    },
+    "ui:abilities/ready-in": {
+      "key": "ui:abilities/ready-in",
+      "id": "description-ui-abilities-ready-in",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:97ba959c7f12b6c2d549426acf48ac0a1bf1009bd136d8d688350a20ea595121",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Ready in {n} turns",
+        "context": "Abilities sheet slot status on cooldown"
+      }
+    },
+    "ui:abilities/ready-in-one": {
+      "key": "ui:abilities/ready-in-one",
+      "id": "description-ui-abilities-ready-in-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:243397de830fbee11153455962ae5745a02bd309d0fabebca66751006feb3c34",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Ready in {n} turn",
+        "context": "Abilities sheet slot status on cooldown, one turn"
+      }
+    },
+    "ui:abilities/ready-spell": {
+      "key": "ui:abilities/ready-spell",
+      "id": "description-ui-abilities-ready-spell",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4fd0b298b2b72fcd94d895e040f9845873d675b02b9598d9f1111580349b6886",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Ready · {cost}",
+        "context": "Abilities sheet slot status: a spell and its price"
+      }
+    },
     "ui:abilities/spell-cost": {
       "key": "ui:abilities/spell-cost",
       "id": "description-ui-abilities-spell-cost",
@@ -27707,6 +27791,118 @@
       "payload": {
         "short": "Costs {mana} · bar {pool}",
         "context": "ability sheet: a spell's cost against the party bar"
+      }
+    },
+    "ui:aim/allies": {
+      "key": "ui:aim/allies",
+      "id": "description-ui-aim-allies",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8f3f4f6fec78b39abad48e9b7a66eaca70b9195bb39edb4da5295409d3c0ca24",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "allies",
+        "context": "what a multi-pick aim asks to tap, inside panel/aim-multi"
+      }
+    },
+    "ui:aim/ally": {
+      "key": "ui:aim/ally",
+      "id": "description-ui-aim-ally",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:965feb9edf3712b430a3cda6218c55859e92b3846845321c46d5ffcc80f51fb4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "ally",
+        "context": "what an aim asks to tap, inside panel/aim-unit"
+      }
+    },
+    "ui:aim/foe": {
+      "key": "ui:aim/foe",
+      "id": "description-ui-aim-foe",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f2ee3f013a0d1008f39653b81d9c3b5491acd391e383ac5d62e710a10cfe8b4a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "foe",
+        "context": "what an aim asks to tap, inside panel/aim-unit"
+      }
+    },
+    "ui:aim/foes": {
+      "key": "ui:aim/foes",
+      "id": "description-ui-aim-foes",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6609894bd269d2d15ff6a4999ae0430947a78ffb07a5a9a681ddf4ae7895ee18",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "foes",
+        "context": "what a multi-pick aim asks to tap, inside panel/aim-multi"
+      }
+    },
+    "ui:aim/tile": {
+      "key": "ui:aim/tile",
+      "id": "description-ui-aim-tile",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:35f87161f352b0fb6e35502e7a9052baeeecc732bf314af8bd63d430599c7788",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "tile",
+        "context": "what an aim asks to tap, inside panel/aim-unit"
+      }
+    },
+    "ui:aim/tiles": {
+      "key": "ui:aim/tiles",
+      "id": "description-ui-aim-tiles",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:079565ec2d60f8c0660ba9c969c3c363d6fe49d528253c90f6f5da36646e578b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "tiles",
+        "context": "what a multi-pick aim asks to tap, inside panel/aim-multi"
+      }
+    },
+    "ui:aim/unit": {
+      "key": "ui:aim/unit",
+      "id": "description-ui-aim-unit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:87fa372f7d08a72836c50e9a37f49c591782d42d2a37361e8d53b8a5fbeafb59",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "unit",
+        "context": "what an aim asks to tap, inside panel/aim-unit"
+      }
+    },
+    "ui:aim/units": {
+      "key": "ui:aim/units",
+      "id": "description-ui-aim-units",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0114405288d9e161a0f446f1a5e3e181ea6ac2d8a90674fbf9ca5be614fbd732",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "units",
+        "context": "what a multi-pick aim asks to tap, inside panel/aim-multi"
       }
     },
     "ui:amp/charge": {
@@ -27793,6 +27989,62 @@
         "context": "Power Amplifier card summary"
       }
     },
+    "ui:battle/abilities": {
+      "key": "ui:battle/abilities",
+      "id": "description-ui-battle-abilities",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1b38cbc64e4b233e62a0ed362e8b03a5f07bb54fccdfc4adf0aab452acdd8fe0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Abilities",
+        "context": "battle ability bar button"
+      }
+    },
+    "ui:battle/ask": {
+      "key": "ui:battle/ask",
+      "id": "description-ui-battle-ask",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a53fbc963a59ba26190c7d0d6589f9fbc67c77f250e904dcd1e87e74d00d2336",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Ask",
+        "context": "battle commander card button: ask the commander for advice"
+      }
+    },
+    "ui:battle/back": {
+      "key": "ui:battle/back",
+      "id": "description-ui-battle-back",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e0b26de40d3ab668ea0c428261919eb4d1c03ce121df7fad10b2e8002a13c986",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Back",
+        "context": "battle button: back a page"
+      }
+    },
+    "ui:battle/cancel": {
+      "key": "ui:battle/cancel",
+      "id": "description-ui-battle-cancel",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:aecea337a82b6ac57eb29cec5ba3916b1baca45f35f4d8a1e651ca5b00dc5e25",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Cancel",
+        "context": "battle button: cancel an aim, move or order"
+      }
+    },
     "ui:battle/cant-win": {
       "key": "ui:battle/cant-win",
       "id": "description-ui-battle-cant-win",
@@ -27805,6 +28057,20 @@
       "payload": {
         "short": "This battle can't be won from here",
         "context": "toast: the dev Win battle action failed"
+      }
+    },
+    "ui:battle/close": {
+      "key": "ui:battle/close",
+      "id": "description-ui-battle-close",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4416ff304847aa063c1a64a9bb1263588bd1b8c17a11b06df3b4f3fa3149f7a9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Close",
+        "context": "battle button: close a sheet or card"
       }
     },
     "ui:battle/guard-banked": {
@@ -27835,6 +28101,20 @@
         "context": "battle log: GUARD banked its unused turn time as mana"
       }
     },
+    "ui:battle/info": {
+      "key": "ui:battle/info",
+      "id": "description-ui-battle-info",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a59342a9dff428d33f1245438ea06832bd453d3df02e2f31ef5e3663709f1759",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Info",
+        "context": "battle ability bar button"
+      }
+    },
     "ui:battle/mana-full-log": {
       "key": "ui:battle/mana-full-log",
       "id": "description-ui-battle-mana-full-log",
@@ -27861,6 +28141,34 @@
       "payload": {
         "short": "{label}: +{mana}",
         "context": "battle log: an action or source filled the party mana bar"
+      }
+    },
+    "ui:battle/move": {
+      "key": "ui:battle/move",
+      "id": "description-ui-battle-move",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2eb7a9d3798347d267f1b046135909389947e151c1cf3c4442f25fb53d15c9cd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Move",
+        "context": "battle button: confirm a tap move"
+      }
+    },
+    "ui:battle/now": {
+      "key": "ui:battle/now",
+      "id": "description-ui-battle-now",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3fdaa0856dfa634e8e7e6ee11f31371b00a0867e2ab5f200e3d6e9ec9c266bff",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Now: {n} / {max}.",
+        "context": "live value line under a tap tip (HP, party mana, order charges)"
       }
     },
     "ui:battle/pickup": {
@@ -29305,6 +29613,62 @@
         "context": "battle coach caption"
       }
     },
+    "ui:combat/armored": {
+      "key": "ui:combat/armored",
+      "id": "description-ui-combat-armored",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ce57693b1da2aad164f67c22c16faa09e011985916fd01d878353023a0374984",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "ARMORED",
+        "context": "float over a hit the armor plate stopped"
+      }
+    },
+    "ui:combat/dodge": {
+      "key": "ui:combat/dodge",
+      "id": "description-ui-combat-dodge",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1192c2be3597f377c7564a82adc1768b8b0c3f9ed92f477add5ed04298a8c473",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Dodge!",
+        "context": "float over a dodge"
+      }
+    },
+    "ui:combat/resolve": {
+      "key": "ui:combat/resolve",
+      "id": "description-ui-combat-resolve",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f99dcd4ccd8e8fff1b9d88205f6886b40eb4e64628468122587318077734e07f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Resolve!",
+        "context": "float over a hero who held on with Resolve"
+      }
+    },
+    "ui:combat/respite": {
+      "key": "ui:combat/respite",
+      "id": "description-ui-combat-respite",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:30e6fac108cf35b3805191c3a1933af5bdecd3b6d90d00f74fc4f32b429310fe",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Respite",
+        "context": "float over a hero given respite"
+      }
+    },
     "ui:common/deleted": {
       "key": "ui:common/deleted",
       "id": "description-ui-common-deleted",
@@ -29557,6 +29921,454 @@
         "context": "Hub: on the road with no mana; wounds carry between battles"
       }
     },
+    "ui:hud/acts-in": {
+      "key": "ui:hud/acts-in",
+      "id": "description-ui-hud-acts-in",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c6995e7c49dd22de1ec762c13552316bb29babd83b3a89bc1e028986599f3799",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Acts in {n} moves",
+        "context": "foe card"
+      }
+    },
+    "ui:hud/acts-next": {
+      "key": "ui:hud/acts-next",
+      "id": "description-ui-hud-acts-next",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:658fffc5df30db0b7e80bd52dd77c8fc72e3a211a2888842be7c858c76166f21",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Acts after your next move!",
+        "context": "foe card"
+      }
+    },
+    "ui:hud/buff-secs": {
+      "key": "ui:hud/buff-secs",
+      "id": "description-ui-hud-buff-secs",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a11e5ab967296ff34f351b0307465d5b483f31faf9773771eda284fccae16aa2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{text} ({n} s left)",
+        "context": "unit card status row; {text} is the buff's keyword text"
+      }
+    },
+    "ui:hud/buff-turns": {
+      "key": "ui:hud/buff-turns",
+      "id": "description-ui-hud-buff-turns",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b21130dc25663be6e7e345aeb33e79a3ca54755333cde0b3b36cdc0893c8edaf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{text} ({n} turns left)",
+        "context": "unit card status row; {text} is the buff's keyword text"
+      }
+    },
+    "ui:hud/charging": {
+      "key": "ui:hud/charging",
+      "id": "description-ui-hud-charging",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:17f9d621e77e591e437851c1c3897141367a8da570c635ebd6b541db8bb02ac1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Charging {ability}!",
+        "context": "foe card: it is charging a cast"
+      }
+    },
+    "ui:hud/corpse": {
+      "key": "ui:hud/corpse",
+      "id": "description-ui-hud-corpse",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:83e35f5c2b270e90e56f1c69cda9419c516fc9c9ec924fcc3aff6bfc7103596f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The body of a {class} — blocks the tile, rots in {n} actions",
+        "context": "corpse card"
+      }
+    },
+    "ui:hud/corpse-foe": {
+      "key": "ui:hud/corpse-foe",
+      "id": "description-ui-hud-corpse-foe",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d337b05af2ae2870222155f9fd7cad48537321c10d2bb42bc5f696197c45725b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "foe",
+        "context": "corpse card when the body's class is unknown, inside hud/corpse"
+      }
+    },
+    "ui:hud/crucible-goal": {
+      "key": "ui:hud/crucible-goal",
+      "id": "description-ui-hud-crucible-goal",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a41f63efcd302c645cf78e157c3e77b823bf07f560a484a2b34fff985c5e3867",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Last as many waves as you can",
+        "context": "battle goal line in the Crucible"
+      }
+    },
+    "ui:hud/crucible-wave": {
+      "key": "ui:hud/crucible-wave",
+      "id": "description-ui-hud-crucible-wave",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6737df65863e9dd80c11bd8e7c43fe784d38d22ff934afde4d6b43243944b2fa",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Crucible wave {wave}",
+        "context": "battle wave label in the Crucible"
+      }
+    },
+    "ui:hud/frozen": {
+      "key": "ui:hud/frozen",
+      "id": "description-ui-hud-frozen",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fe116a623f6acadf182d3b8524ad335594918897c7b32ba83b3d14df069c3f91",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Frozen in time",
+        "context": "foe card: its clock is stopped"
+      }
+    },
+    "ui:hud/health": {
+      "key": "ui:hud/health",
+      "id": "description-ui-hud-health",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bd69f9bdfa1337468c905482d898257106e9347e6c22b4a96b93f558beeb7d50",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "HEALTH",
+        "context": "unit card label, same width as MANA"
+      }
+    },
+    "ui:hud/instant": {
+      "key": "ui:hud/instant",
+      "id": "description-ui-hud-instant",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6472cc71a9e5ed786eb80af110b7adb8db39f1a5fe464331700813c9874755ea",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Instant",
+        "context": "skills panel row"
+      }
+    },
+    "ui:hud/item-left": {
+      "key": "ui:hud/item-left",
+      "id": "description-ui-hud-item-left",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:30d81870062056f3eeab77ccc96894a2bf1a5f0f7c1e34aeca634669a06e0513",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Item · {n}/{max} left",
+        "context": "skills panel row"
+      }
+    },
+    "ui:hud/level": {
+      "key": "ui:hud/level",
+      "id": "description-ui-hud-level",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1d69f45fe51d20b5f98087383e997e4941b876dd94e7c8495b21f7db0a97e22d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Lv {level}",
+        "context": "unit card level"
+      }
+    },
+    "ui:hud/mana": {
+      "key": "ui:hud/mana",
+      "id": "description-ui-hud-mana",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:957a271c29ce643a7e23b3f0e5daa08b2471dd857982c7517911cc5dc5d99b49",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "MANA",
+        "context": "unit card label, same width as HEALTH"
+      }
+    },
+    "ui:hud/no-one": {
+      "key": "ui:hud/no-one",
+      "id": "description-ui-hud-no-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:78abf857a8d95bc867a38a0d7098bc9743cea1f325317f115a92127190b74ce7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No one in the area",
+        "context": "aim card summary with no target"
+      }
+    },
+    "ui:hud/on": {
+      "key": "ui:hud/on",
+      "id": "description-ui-hud-on",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c27e875edb909fb18d047348a541717a008b396303ba207135fd467b1d7c67d4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "On {names}",
+        "context": "aim card summary: who is hit; {names} may end with +N"
+      }
+    },
+    "ui:hud/on-self": {
+      "key": "ui:hud/on-self",
+      "id": "description-ui-hud-on-self",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:10b23ca73bf9db09aa88b9bafb89a9ed896f78da8b9420a4440eae299b5ac419",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "On {name} (self)",
+        "context": "aim card summary: the caster only"
+      }
+    },
+    "ui:hud/plate": {
+      "key": "ui:hud/plate",
+      "id": "description-ui-hud-plate",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d22267cb46d9355af4cae5230b92dda684afab1da26c2681d07e3ab4823c52e2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Armor plate {hp}/{max} on its {side} — strike from the sides, break it head-on, or use spells",
+        "context": "foe card: armor plate; {side} is hud/side/*"
+      }
+    },
+    "ui:hud/side/down": {
+      "key": "ui:hud/side/down",
+      "id": "description-ui-hud-side-down",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6dd8fedc6eae740061df152be97f1e694c1c24ff62c10e9b3beb03b36a637d81",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "front (facing down)",
+        "context": "plate side inside hud/plate"
+      }
+    },
+    "ui:hud/side/left": {
+      "key": "ui:hud/side/left",
+      "id": "description-ui-hud-side-left",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:79528d6c8efa807f87be12c36724e2553cad5df160ea80ca59d79d8e6b77d5c4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "front (facing left)",
+        "context": "plate side inside hud/plate"
+      }
+    },
+    "ui:hud/side/right": {
+      "key": "ui:hud/side/right",
+      "id": "description-ui-hud-side-right",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5d6c65b40c0279df7b90bb1227a8f1f3bb5a5b328846a3256868ae3b766b692b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "front (facing right)",
+        "context": "plate side inside hud/plate"
+      }
+    },
+    "ui:hud/side/up": {
+      "key": "ui:hud/side/up",
+      "id": "description-ui-hud-side-up",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8f3cd1b43bc505c8606603136c53ccd1652375324a533cb2d5841bcf83b2724f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "front (facing up)",
+        "context": "plate side inside hud/plate"
+      }
+    },
+    "ui:hud/skill": {
+      "key": "ui:hud/skill",
+      "id": "description-ui-hud-skill",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:968ee2bbd817618f56e416403cd1083c0f24532af09ff13a5e4cd723265ba882",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Skill",
+        "context": "skills panel row"
+      }
+    },
+    "ui:hud/skill-ready-in": {
+      "key": "ui:hud/skill-ready-in",
+      "id": "description-ui-hud-skill-ready-in",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ea738e9e0ed8a2ed22c07b45658ea2f176899d906fdd17569c3cfb6819e8c064",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Skill · ready in {n} turns",
+        "context": "skills panel row"
+      }
+    },
+    "ui:hud/skill-recharge": {
+      "key": "ui:hud/skill-recharge",
+      "id": "description-ui-hud-skill-recharge",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5174d72528d676eaa8ad4b9afd78382059d7d86ce6c22cffecd1b26ccdb1f097",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Skill · recharge {n} turns",
+        "context": "skills panel row"
+      }
+    },
+    "ui:hud/skills": {
+      "key": "ui:hud/skills",
+      "id": "description-ui-hud-skills",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2d2834fdbd113dd27c79aeeb8f7770f644d4d92f994cef4560ecd82741c2cf99",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Skills",
+        "context": "hero skills panel heading"
+      }
+    },
+    "ui:hud/speed-only": {
+      "key": "ui:hud/speed-only",
+      "id": "description-ui-hud-speed-only",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a90b2b0a10bfb57aa10fea71b3d7a2b22b045ad6560ae30aa32f75d40b59c890",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "SPD {speed}  ·  defeat more to learn the rest",
+        "context": "foe card when only its speed is known"
+      }
+    },
+    "ui:hud/spell-charges": {
+      "key": "ui:hud/spell-charges",
+      "id": "description-ui-hud-spell-charges",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7f794d28a318126bfe84e3de50f26bae8a7f50a372f13ec6669933a1cb08130e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Spell · charges {secs}s",
+        "context": "skills panel row: a spell's cast time"
+      }
+    },
+    "ui:hud/spells-ready": {
+      "key": "ui:hud/spells-ready",
+      "id": "description-ui-hud-spells-ready",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:677769ddc00163e83f022866c5ad84b284eb1212eaf31df2c09646286bad769e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n}/{total} spells ready",
+        "context": "unit card mana line: spells the party bar can pay for"
+      }
+    },
+    "ui:hud/teleport": {
+      "key": "ui:hud/teleport",
+      "id": "description-ui-hud-teleport",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c4ecc4e6052a2f13ea2c22f7590e88df118e0947e0c574b18949c151084c25d9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Teleport to the marked tile",
+        "context": "aim card summary for a teleport"
+      }
+    },
+    "ui:hud/wave": {
+      "key": "ui:hud/wave",
+      "id": "description-ui-hud-wave",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:70ccfdcbf89a48d63f255bcbc611e949480c0308c1207fc3ba9adc8ca0cb750b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Wave {wave}/{total}",
+        "context": "battle wave label"
+      }
+    },
     "ui:hunt/no-game": {
       "key": "ui:hunt/no-game",
       "id": "description-ui-hunt-no-game",
@@ -29695,6 +30507,426 @@
       "payload": {
         "short": "The price has changed",
         "context": "toast: a mercenary's price moved while hiring"
+      }
+    },
+    "ui:orders/aim-foe": {
+      "key": "ui:orders/aim-foe",
+      "id": "description-ui-orders-aim-foe",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:03c312278fdbbc4789e9946f8c71ed799b6e349bf6b959287c9ba5f5f56974c4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{order}: tap a glowing foe",
+        "context": "commander order aim prompt"
+      }
+    },
+    "ui:orders/aim-swap": {
+      "key": "ui:orders/aim-swap",
+      "id": "description-ui-orders-aim-swap",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dfa5d4586e82b1348f0d1e8b2ac17cda64bdc43f44a4bdb62e2a6e83b47b0a34",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{order}: tap the hero to swap with {hero}",
+        "context": "commander order aim prompt: the second hero of a swap"
+      }
+    },
+    "ui:orders/aim-two": {
+      "key": "ui:orders/aim-two",
+      "id": "description-ui-orders-aim-two",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:45877c7b2e1a48daf91cb58dda3311b734d3ae81e200a5f6d54af37d2d8dff3b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{order}: tap two glowing heroes",
+        "context": "commander order aim prompt: a swap"
+      }
+    },
+    "ui:orders/focused": {
+      "key": "ui:orders/focused",
+      "id": "description-ui-orders-focused",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e51d8f53451a91ee0e5946945b8ead3ddf27b3aad12617487f0f73cdfe4047bf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Focused · {n} turns",
+        "context": "float over a foe the commander focused"
+      }
+    },
+    "ui:orders/log": {
+      "key": "ui:orders/log",
+      "id": "description-ui-orders-log",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d910a8765d7a058a736b45660869771d3e492bbc14d9bf9c9af92fd28af70544",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Order: {order}",
+        "context": "battle log line for an order with no commander line"
+      }
+    },
+    "ui:orders/no-target": {
+      "key": "ui:orders/no-target",
+      "id": "description-ui-orders-no-target",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:41016fc0fb1622e24e51db13ff30fb7c09046e89ae292f326c29121dd9105dfc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No one to aim it at",
+        "context": "commander order refused"
+      }
+    },
+    "ui:orders/used": {
+      "key": "ui:orders/used",
+      "id": "description-ui-orders-used",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dcce4350f17d3ab716a0e60a99af96d2e0b3d5a3fe3875ef4cf4736ff6e85d65",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Used. Back next wave.",
+        "context": "commander card: no order charges left"
+      }
+    },
+    "ui:panel/acted": {
+      "key": "ui:panel/acted",
+      "id": "description-ui-panel-acted",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d2b96c96fdfc7bc429982be3d90ad30b12e38ce5011bd511e5a03ab467a0888d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap a hero who hasn't acted; {hero} is done this turn",
+        "context": "battle description panel: the picked hero already acted"
+      }
+    },
+    "ui:panel/aim-direction": {
+      "key": "ui:panel/aim-direction",
+      "id": "description-ui-panel-aim-direction",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d7302017229aa75ba68c8f2eaaae10e49c88c57b8f8819066ca6e61d1e11f7f4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap an arrow to aim {ability}",
+        "context": "battle description panel while aiming a direction"
+      }
+    },
+    "ui:panel/aim-multi": {
+      "key": "ui:panel/aim-multi",
+      "id": "description-ui-panel-aim-multi",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2445ee1e019b751bb6bde3b6e2878edbecf83d3fd5069b08ecf15c7599c12d3b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap up to {n} highlighted {nouns} for {ability}, then {verb}",
+        "context": "battle description panel while picking several targets; {nouns} is aim/*s, {verb} is verb/*"
+      }
+    },
+    "ui:panel/aim-unit": {
+      "key": "ui:panel/aim-unit",
+      "id": "description-ui-panel-aim-unit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:932b831c92bab75731814b9cc60acb8f09b99b632224270524512ccf9abc6f20",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap a highlighted {noun} for {ability}",
+        "context": "battle description panel while aiming; {noun} is aim/*"
+      }
+    },
+    "ui:panel/examine": {
+      "key": "ui:panel/examine",
+      "id": "description-ui-panel-examine",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b232a440ee5170cfc13c97dd916709b5806b857df14492fdef97a64327167f73",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap anything to read it",
+        "context": "battle description panel in Info mode"
+      }
+    },
+    "ui:panel/examine-card": {
+      "key": "ui:panel/examine-card",
+      "id": "description-ui-panel-examine-card",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ed0dd0d1a0667129d76722531bd5dedc2bc53ca5cd7db183aa82127d393fc6b0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap anything else to read it, or tap Info to close",
+        "context": "battle description panel in Info mode with a card open"
+      }
+    },
+    "ui:panel/hint-drag": {
+      "key": "ui:panel/hint-drag",
+      "id": "description-ui-panel-hint-drag",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1c16852c33a005e2bdb0dd7daeae39ed6b8ed6f1f818005111b201d9979c63b4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Drag {hero} to the glowing tile",
+        "context": "battle description panel hint"
+      }
+    },
+    "ui:panel/hint-guard": {
+      "key": "ui:panel/hint-guard",
+      "id": "description-ui-panel-hint-guard",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bd6e0ba870730405fbd4acfcac95ed7460c3f8700caacdd9aaaf53549d9e8f16",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Press GUARD when no move helps",
+        "context": "battle description panel hint"
+      }
+    },
+    "ui:panel/hint-trap": {
+      "key": "ui:panel/hint-trap",
+      "id": "description-ui-panel-hint-trap",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:58176d92527dfe8c9ec87467a6eaf3aa58bb0ca5d1f415b4911f421ac78ac261",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Trap a foe between two heroes",
+        "context": "battle description panel hint"
+      }
+    },
+    "ui:panel/hint-use": {
+      "key": "ui:panel/hint-use",
+      "id": "description-ui-panel-hint-use",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:08f26f1d5f7bb7ff8253cb733bad4193b138d89ae38158566346311b8d2e1356",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Open Abilities: {hero} can use {ability}",
+        "context": "battle description panel hint"
+      }
+    },
+    "ui:panel/info-tip": {
+      "key": "ui:panel/info-tip",
+      "id": "description-ui-panel-info-tip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4b76cd9c2428d9781a29aed012f14c389b594288982a82a7a8397865a7f42a03",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap Info, then tap anything to read it",
+        "context": "battle description panel hint"
+      }
+    },
+    "ui:panel/no-hero": {
+      "key": "ui:panel/no-hero",
+      "id": "description-ui-panel-no-hero",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:add9355988b2cfe4aa6c36c5687c17b9d05e3cb4397bf97b64d223d045d6d4ec",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap a hero to command them",
+        "context": "battle description panel: no hero picked"
+      }
+    },
+    "ui:panel/no-trap": {
+      "key": "ui:panel/no-trap",
+      "id": "description-ui-panel-no-trap",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:82f1e65fc5c4f4fa06748ea37062bc7db3e0adfd7011a6adb998935fb091c306",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Move {hero} to set up a trap, or open Abilities",
+        "context": "battle description panel: no pincer spot in reach"
+      }
+    },
+    "ui:panel/resting": {
+      "key": "ui:panel/resting",
+      "id": "description-ui-panel-resting",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ef234968e8623542670c360717b8b9f86fb289dfbf26c5ae2a9ac92a697741d5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Resting after acting: each rejoins the timeline when its time runs out",
+        "context": "battle description panel heading over the resting heroes"
+      }
+    },
+    "ui:panel/resting-row": {
+      "key": "ui:panel/resting-row",
+      "id": "description-ui-panel-resting-row",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:98c17ef67894022e305a6bf4f3e2b5bcf7893f577e94e47308cf9483fcc29934",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{hero} · back in {secs}s",
+        "context": "battle description panel row: a resting hero"
+      }
+    },
+    "ui:panel/tap-move": {
+      "key": "ui:panel/tap-move",
+      "id": "description-ui-panel-tap-move",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1aac2d40c97eac7edbcc9a8bdb59cb463a396ca8bea7c88e6af49a0dbd6083c5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Move {hero} {n} tiles",
+        "context": "battle description panel while a tap move is planned, several tiles; notes may follow"
+      }
+    },
+    "ui:panel/tap-move-one": {
+      "key": "ui:panel/tap-move-one",
+      "id": "description-ui-panel-tap-move-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7c41b2abe87d7423f7bc110883a0a40187f77dcd6c8b03953f0fce98754f14dc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Move {hero} {n} tile",
+        "context": "battle description panel while a tap move is planned, one tile; notes may follow"
+      }
+    },
+    "ui:panel/tip/hold": {
+      "key": "ui:panel/tip/hold",
+      "id": "description-ui-panel-tip-hold",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8a5d69d34b28b184eaa751b855d723d2c2fe20420482405af62f53a447f161e9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Hold any hero, foe or icon to read it without Info",
+        "context": "Info mode tip"
+      }
+    },
+    "ui:panel/tip/move": {
+      "key": "ui:panel/tip/move",
+      "id": "description-ui-panel-tip-move",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0cedf962647fba7ce8c8545344e67536e81b7becab08f4e608de5e712f98dae5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Drag a hero, or tap a tile, to move them",
+        "context": "Info mode tip"
+      }
+    },
+    "ui:panel/tip/repeat": {
+      "key": "ui:panel/tip/repeat",
+      "id": "description-ui-panel-tip-repeat",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:947d5481a43e48fc54b4daaeaafcc8435b75ea16655badb8165698fbce19add7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Hold Abilities to repeat a hero's last move",
+        "context": "Info mode tip"
+      }
+    },
+    "ui:panel/trap": {
+      "key": "ui:panel/trap",
+      "id": "description-ui-panel-trap",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:370361d65b54d5e99f002e117082e3af5c0ca3467a8073a6ae56f61acd29467d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Drag {hero} to a gold dot to trap a foe",
+        "context": "battle description panel: a hero can reach a pincer spot"
+      }
+    },
+    "ui:panel/vanished": {
+      "key": "ui:panel/vanished",
+      "id": "description-ui-panel-vanished",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:79c447009aebadb74b77214951b8836bc5015f0962687181ab821556cdb4e0b5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Hidden in the smoke: off the board, out of reach, and back on a free tile when your next turn starts",
+        "context": "battle description panel heading over vanished heroes"
+      }
+    },
+    "ui:panel/vanished-row": {
+      "key": "ui:panel/vanished-row",
+      "id": "description-ui-panel-vanished-row",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a8f652dc62207d39ea4557d7b9f9cd8c9a318f401116179bdb54355e4f721969",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{hero} · in the smoke until your next turn",
+        "context": "battle description panel row: a vanished hero"
       }
     },
     "ui:pause-dev/heal": {
@@ -29863,6 +31095,244 @@
       "payload": {
         "short": "Win battle",
         "context": "battle pause menu dev row"
+      }
+    },
+    "ui:pause/auto-off": {
+      "key": "ui:pause/auto-off",
+      "id": "description-ui-pause-auto-off",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6faa98e4983b466c40054c0d0b25ff5e1f9475ca30f3230f1048e8de57cb261e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Auto battle: OFF",
+        "context": "battle pause menu row"
+      }
+    },
+    "ui:pause/auto-on": {
+      "key": "ui:pause/auto-on",
+      "id": "description-ui-pause-auto-on",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b16e47b406eb483d09fb052e41dc866b62943f79534bd165ed6fcd166051110d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Auto battle: ON",
+        "context": "battle pause menu row"
+      }
+    },
+    "ui:pause/how-to-play": {
+      "key": "ui:pause/how-to-play",
+      "id": "description-ui-pause-how-to-play",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:63fa4357c75a8df4e83399031d68c68921028bf5518cdc4877f46be02641748f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "How to play",
+        "context": "battle pause menu row"
+      }
+    },
+    "ui:pause/keep-all": {
+      "key": "ui:pause/keep-all",
+      "id": "description-ui-pause-keep-all",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:63949fab10b42e61bf99cbd3e3bfcc263fd64627689dd108713fb618a861bad1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "(keep all)",
+        "context": "battle pause menu row value"
+      }
+    },
+    "ui:pause/keep-pct": {
+      "key": "ui:pause/keep-pct",
+      "id": "description-ui-pause-keep-pct",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6ea9d960a32c94f61180631d1ca39148fb740debd90fdc5ba0c022568abd0cdd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "(keep {pct}%)",
+        "context": "battle pause menu row value"
+      }
+    },
+    "ui:pause/leave": {
+      "key": "ui:pause/leave",
+      "id": "description-ui-pause-leave",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7000eafd93b054d2d8be439dc06b616c99a41925bd4f3b9e0e963b99d178ebe2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Leave",
+        "context": "confirm button"
+      }
+    },
+    "ui:pause/leave-confirm": {
+      "key": "ui:pause/leave-confirm",
+      "id": "description-ui-pause-leave-confirm",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b206d4e903468c4ada6d13ba4d5b0ae7bde25c6d9b1cd7aa67c20117935f417c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Leave the Crucible after {n} waves? You keep every coin, item and point of experience earned so far.",
+        "context": "confirm"
+      }
+    },
+    "ui:pause/leave-confirm-one": {
+      "key": "ui:pause/leave-confirm-one",
+      "id": "description-ui-pause-leave-confirm-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e00febd8e16d132fdec90cbee1ffd8bfa21e6658974ce851054d3a7c2a868bf3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Leave the Crucible after {n} wave? You keep every coin, item and point of experience earned so far.",
+        "context": "confirm, one wave"
+      }
+    },
+    "ui:pause/leave-crucible": {
+      "key": "ui:pause/leave-crucible",
+      "id": "description-ui-pause-leave-crucible",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3cb14adb15daf6b9f561eacaf4cd3f901d2e700fded90f30b1ec42f36738d0cd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Leave the Crucible",
+        "context": "battle pause menu row"
+      }
+    },
+    "ui:pause/log": {
+      "key": "ui:pause/log",
+      "id": "description-ui-pause-log",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c81d377ac5c7357582ab0576e524b47ca1405baa5080847f01a30f21442541f1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Battle log",
+        "context": "battle pause menu row and the log page title"
+      }
+    },
+    "ui:pause/log-empty": {
+      "key": "ui:pause/log-empty",
+      "id": "description-ui-pause-log-empty",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:62c1d0ee00fdb0f3e4b8f6eae1f4d82efc9c077d80c9821f1c11f9c9bf2db72d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nothing has happened yet this battle.",
+        "context": "battle log page, empty"
+      }
+    },
+    "ui:pause/note": {
+      "key": "ui:pause/note",
+      "id": "description-ui-pause-note",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c8000215441ef7190b0a217580dd5a05109b7d8ec7cfc812e7c03aeaa178f06f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Note",
+        "context": "battle pause menu dev row: leave a feedback note"
+      }
+    },
+    "ui:pause/resume": {
+      "key": "ui:pause/resume",
+      "id": "description-ui-pause-resume",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b75a0dd18c5da0b6cdf4cf650feab671453ae1188535cdae0ebd8ae30d90360f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Resume",
+        "context": "battle pause menu row"
+      }
+    },
+    "ui:pause/retreat": {
+      "key": "ui:pause/retreat",
+      "id": "description-ui-pause-retreat",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c2765388a4f38df55d79c4aa4cd5593198799a5db08cc3571dd31edb8c09a483",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Retreat",
+        "context": "battle pause menu row and confirm button"
+      }
+    },
+    "ui:pause/retreat-confirm": {
+      "key": "ui:pause/retreat-confirm",
+      "id": "description-ui-pause-retreat-confirm",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c159229d6f5ba10ede2d2c8d6654c3bdfa8e16652e630ad32444cc5cfd6aebff",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Retreat from battle? You'll keep {pct}% of this fight's gold and loot — safer than risking a wipe.",
+        "context": "confirm"
+      }
+    },
+    "ui:pause/settings": {
+      "key": "ui:pause/settings",
+      "id": "description-ui-pause-settings",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6f8b6bae912d8c0cb8c335aea50afa4de3ef9f23cbfe4bd6a6e19545bfd06d37",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Settings",
+        "context": "battle pause menu row"
+      }
+    },
+    "ui:pause/title": {
+      "key": "ui:pause/title",
+      "id": "description-ui-pause-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8fbe7b1a2edec6194cdf47d6cef123df71ba3c3165b92e58222f0ea98908067a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Paused",
+        "context": "battle pause menu title"
       }
     },
     "ui:pickup/hasten": {
@@ -30453,6 +31923,48 @@
         "context": "toast: a stage launch found no stage"
       }
     },
+    "ui:status/stunned": {
+      "key": "ui:status/stunned",
+      "id": "description-ui-status-stunned",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:346d733733e0ae8c842b285448a4b854881b99198004549007a35a22155856df",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Stunned",
+        "context": "status name"
+      }
+    },
+    "ui:status/stunned-text": {
+      "key": "ui:status/stunned-text",
+      "id": "description-ui-status-stunned-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:73f05a293947f3fe487151594c6772896f7449c559a6bcdf752770fde84aed5f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "knocked back on the timeline — its turn icon is held",
+        "context": "unit card status row text for Stunned"
+      }
+    },
+    "ui:status/vanished": {
+      "key": "ui:status/vanished",
+      "id": "description-ui-status-vanished",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:efa43a51bcd819349a8838fe80f71a46813d818882763b074fc8c2b7468a659e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Vanished",
+        "context": "status name"
+      }
+    },
     "ui:store/wrong-answer": {
       "key": "ui:store/wrong-answer",
       "id": "description-ui-store-wrong-answer",
@@ -30465,6 +31977,146 @@
       "payload": {
         "short": "That's not right. Ask a grown-up to help.",
         "context": "toast: the store's grown-up check was answered wrong"
+      }
+    },
+    "ui:tap-move/pushed": {
+      "key": "ui:tap-move/pushed",
+      "id": "description-ui-tap-move-pushed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:58c8a89e1aed8865e29ef7fe050a66f11f50b3e2bea5ef8b2ac58d8b33cd02fa",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "pushed back {time}",
+        "context": "tap move confirm card outcome"
+      }
+    },
+    "ui:tap-move/strike": {
+      "key": "ui:tap-move/strike",
+      "id": "description-ui-tap-move-strike",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a556bd52b776e9f55ba5707ce3b42d78dd57d8fc435ac1f17234d82b2fa47e9e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Strike",
+        "context": "tap move confirm card: the heroes who strike"
+      }
+    },
+    "ui:timeline/fit-move": {
+      "key": "ui:timeline/fit-move",
+      "id": "description-ui-timeline-fit-move",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e1bd74751cfb21f617399adc72214e997a4d8b65fa80e2a7d1156d8e3ea67d6d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "move",
+        "context": "inside timeline/one-hero"
+      }
+    },
+    "ui:timeline/fit-skill": {
+      "key": "ui:timeline/fit-skill",
+      "id": "description-ui-timeline-fit-skill",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1ea6ac781ebc1ee0cdf8cc18a786951e2eb3ac97bfb0d30ad3ec85eaee9d731d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "skill",
+        "context": "inside timeline/one-hero"
+      }
+    },
+    "ui:timeline/fits-both": {
+      "key": "ui:timeline/fits-both",
+      "id": "description-ui-timeline-fits-both",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6c019428006614650a1da140746e9d57575642b91fceadc78295ef6e79818962",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "move or skill",
+        "context": "timeline gap label: what fits before the next foe; also inside timeline/one-hero"
+      }
+    },
+    "ui:timeline/fits-guard": {
+      "key": "ui:timeline/fits-guard",
+      "id": "description-ui-timeline-fits-guard",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dda96fe4edb4a970dda43a4056b1b47411d9c98688ef7228c12e909cc181e811",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Guard",
+        "context": "timeline gap label: nothing fits"
+      }
+    },
+    "ui:timeline/fits-move": {
+      "key": "ui:timeline/fits-move",
+      "id": "description-ui-timeline-fits-move",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:888075e136bf89853962a7212bd71a409ba13e6722763a8e68710298bef130a3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "move only",
+        "context": "timeline gap label"
+      }
+    },
+    "ui:timeline/fits-skill": {
+      "key": "ui:timeline/fits-skill",
+      "id": "description-ui-timeline-fits-skill",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d495fb78ede412fe67f1f2aeee254f5e58c180cfdf911e7e290aa5a484286473",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "skill only",
+        "context": "timeline gap label"
+      }
+    },
+    "ui:timeline/one-hero": {
+      "key": "ui:timeline/one-hero",
+      "id": "description-ui-timeline-one-hero",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:58d6c079779772973104353177a9268be5b7de9e91d70f6323b67542fd38ebca",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "one hero: {fits}",
+        "context": "timeline gap label when one hero acts per turn"
+      }
+    },
+    "ui:timeline/round": {
+      "key": "ui:timeline/round",
+      "id": "description-ui-timeline-round",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ef84d5e39807da2aa245d41314d0c1fede10b3affcc85c3455ca27d0d2355408",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Round {round} · {moved} of {of} moved",
+        "context": "timeline round label"
       }
     },
     "ui:travel/ahead": {
@@ -31921,6 +33573,48 @@
       "payload": {
         "short": "Watch the timeline",
         "context": "battle tutorial, the timeline lesson: its title"
+      }
+    },
+    "ui:verb/cast": {
+      "key": "ui:verb/cast",
+      "id": "description-ui-verb-cast",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:beb9d9df0aad060f1734c70c6b8b788893e767ac724e0b737927daf9bfee6c90",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Cast",
+        "context": "commit button for a spell, also inside coach/tap and panel/aim-multi"
+      }
+    },
+    "ui:verb/perform": {
+      "key": "ui:verb/perform",
+      "id": "description-ui-verb-perform",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:79d6458e7c962ed4c2b7ba3600f45f89635424717414ee1245a34e676ddabe30",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Perform",
+        "context": "commit button for a skill or weapon move, also inside coach/tap and panel/aim-multi"
+      }
+    },
+    "ui:verb/use": {
+      "key": "ui:verb/use",
+      "id": "description-ui-verb-use",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c105a12c8f335f64be058ee5d885b9af215794d2688fa6c70842ad92a05efc82",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Use",
+        "context": "commit button for an item, also inside coach/tap and panel/aim-multi"
       }
     },
     "ui:wardrobe/not-yours": {

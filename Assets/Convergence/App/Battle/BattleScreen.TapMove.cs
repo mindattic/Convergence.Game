@@ -143,9 +143,9 @@ namespace Convergence.App
             btns.name = "move-confirm-buttons";
             btns.style.justifyContent = Justify.SpaceBetween;
             btns.style.marginTop = Space.S8;
-            var cancel = RowIcon.IconButton("Cancel", RowKind.Close, CancelTapMove, "btn--small", btns);
+            var cancel = RowIcon.IconButton(UiText.Get("battle/cancel"), RowKind.Close, CancelTapMove, "btn--small", btns);
             cancel.name = "move-confirm-cancel";
-            var ok = RowIcon.IconButton("Move", RowKind.Confirm, ConfirmTapMove, "btn--primary", btns, confirmTap: false);
+            var ok = RowIcon.IconButton(UiText.Get("battle/move"), RowKind.Confirm, ConfirmTapMove, "btn--primary", btns, confirmTap: false);
             ok.name = "move-confirm-action";
         }
 
@@ -171,7 +171,7 @@ namespace Convergence.App
                 who.style.alignItems = Align.Center;
                 who.style.flexWrap = Wrap.Wrap;
                 who.style.marginTop = Space.S8;
-                Ui.Text("Strike", "t-caption", who).style.marginRight = Space.S8;
+                Ui.Text(UiText.Get("tap-move/strike"), "t-caption", who).style.marginRight = Space.S8;
                 foreach (var id in strikers)
                     if (State.UnitById(id) is Unit u) OutcomeThumb(u, who);
             }
@@ -180,7 +180,7 @@ namespace Convergence.App
                 var u = State.UnitById(t.UnitId);
                 if (u == null || u.IsHero || (t.DamageMax <= 0 && t.PushMax <= 0f)) continue;
                 var parts = OutcomeParts(t);
-                if (t.PushMax > 0f) parts.Add($"pushed back {Secs(t.PushMin, t.PushMax)}");
+                if (t.PushMax > 0f) parts.Add(UiText.Get("tap-move/pushed", ("time", Secs(t.PushMin, t.PushMax))));
                 var row = Ui.El("row", parent);
                 row.name = "move-confirm-outcome";
                 row.style.alignItems = Align.Center;

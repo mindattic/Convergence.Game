@@ -63,21 +63,21 @@ namespace Convergence.App
             var pips = Ui.El("order-pips", row);
             pips.name = "order-charges";
             Ui.TapTip(pips, () => Ui.WithLive(App.Content.TryTerm("order-charges"),
-                $"Now: {State?.OrderCharges ?? 0} / {BattleConfig.OrderChargesPerWave}.")); // GG-T2787
+                UiText.Get("battle/now", ("n", State?.OrderCharges ?? 0), ("max", BattleConfig.OrderChargesPerWave)))); // GG-T2787
             for (int i = 0; i < BattleConfig.OrderChargesPerWave; i++) Ui.El(i < charges ? "order-pip order-pip--full" : "order-pip", pips);
             if (orderAim != null)
             {
                 var aim = Ui.Text(OrderPrompt(), "small gold commander-card__line", card);
                 aim.name = "order-aim";
-                Ui.Button("Cancel", CancelOrderByPlayer, "btn--small", card).name = "order-cancel";
+                Ui.Button(UiText.Get("battle/cancel"), CancelOrderByPlayer, "btn--small", card).name = "order-cancel";
             }
-            else if (charges <= 0) Ui.Text("Used. Back next wave.", "small dim commander-card__line", card).name = "orders-used";
+            else if (charges <= 0) Ui.Text(UiText.Get("orders/used"), "small dim commander-card__line", card).name = "orders-used";
         }
 
         private string OrderPrompt()
         {
-            if (orderAim.Target == OrderTarget.Foe) return $"{orderAim.Name}: tap a glowing foe";
-            return orderPicks.Count == 0 ? $"{orderAim.Name}: tap two glowing heroes" : $"{orderAim.Name}: tap the hero to swap with {State.UnitById(orderPicks[0])?.Name}";
+            if (orderAim.Target == OrderTarget.Foe) return UiText.Get("orders/aim-foe", ("order", orderAim.Name));
+            return orderPicks.Count == 0 ? UiText.Get("orders/aim-two", ("order", orderAim.Name)) : UiText.Get("orders/aim-swap", ("order", orderAim.Name), ("hero", State.UnitById(orderPicks[0])?.Name));
         }
 
         private void TapOrder(OrderDef def)
@@ -93,7 +93,7 @@ namespace Convergence.App
             if (!BattleEngine.LegalOrders(State).Exists(c => c.OrderId == def.Id))
             {
                 bool turnOrCharge = State.OrderCharges <= 0 || !TurnRules.OrdersAllowed(State);
-                RefuseOrder(turnOrCharge ? BattleEngine.OrderRefusal(State, new OrderCommand { OrderId = def.Id }) : "No one to aim it at");
+                RefuseOrder(turnOrCharge ? BattleEngine.OrderRefusal(State, new OrderCommand { OrderId = def.Id }) : UiText.Get("orders/no-target"));
                 return;
             }
             if (def.Target == OrderTarget.None) { Commit(new OrderCommand { OrderId = def.Id }); return; }
@@ -207,7 +207,7 @@ namespace Convergence.App
                        : oi.Targets.Count == 1 ? FloatAt(oi.Targets[0]) : (FloatAt(oi.Targets[0]) + FloatAt(oi.Targets[1])) * 0.5f;
             Text.Show(at, CombatTextKind.Callout, callout, 0.6f, Palette.Gold);
             string line = OrderLine(def);
-            Feed(line != null ? $"{Commander.Name(App.Save, App.Profile?.Name)}: {line}" : $"Order: {name}", Palette.Gold);
+            Feed(line != null ? $"{Commander.Name(App.Save, App.Profile?.Name)}: {line}" : UiText.Get("orders/log", ("order", name)), Palette.Gold);
             if (line != null) { advice = line; adviceFresh = true; SyncPanel(); }
             var color = def?.Target == OrderTarget.Foe ? Palette.Bad : Palette.Gold;
             foreach (var id in touched)
@@ -245,7 +245,7 @@ namespace Convergence.App
                 if (ReduceMotion) focusMark.style.opacity = 1f;
                 else yield return Tween.Fade(focusMark, 0f, 1f, Timing.Quick);
             }
-            yield return FloatText(f.UnitId, CombatTextKind.Debuff, $"Focused · {f.Turns} turns", 0.3f, 0.5f, Palette.Bad);
+            yield return FloatText(f.UnitId, CombatTextKind.Debuff, UiText.Get("orders/focused", ("n", f.Turns)), 0.3f, 0.5f, Palette.Bad);
         }
 
         private IEnumerator FocusClearedAnim(FocusClearedEvent f)

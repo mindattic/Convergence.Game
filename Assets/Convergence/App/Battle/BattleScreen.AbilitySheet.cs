@@ -41,7 +41,7 @@ namespace Convergence.App
             cell.name = "abilities";
             Ui.Pressable(cell);
             var thumb = new VisualElement { name = "abilities-thumb" };
-            Ui.Marquee(CellFace(cell, thumb, "Abilities"), grow: false); // GG-T2403: a growing clip would split the cell with the icon and lift the label off the shared baseline
+            Ui.Marquee(CellFace(cell, thumb, UiText.Get("battle/abilities")), grow: false); // GG-T2403: a growing clip would split the cell with the icon and lift the label off the shared baseline
             var dot = Ui.El(null, cell);
             dot.name = "abilities-dot";
             dot.pickingMode = PickingMode.Ignore;
@@ -396,7 +396,7 @@ namespace Convergence.App
             col.style.flexShrink = 1;
             Ui.Marquee(Ui.Text(hero.Name, "h2", col));
             Ui.Text($"HP {hero.Hp} / {hero.MaxHp}", "small dim", col);
-            var close = RowIcon.IconButton("Close", RowKind.Close, () => CloseAbilities(), "btn--small", head);
+            var close = RowIcon.IconButton(UiText.Get("battle/close"), RowKind.Close, () => CloseAbilities(), "btn--small", head);
             close.name = "abilities-close";
         }
 
@@ -477,7 +477,7 @@ namespace Convergence.App
             foot.name = "abilities-footer";
             foot.style.justifyContent = Justify.SpaceBetween;
             foot.style.marginTop = Space.S8;
-            var back = RowIcon.IconButton("Back", RowKind.Back, SheetBack, "btn--small", foot);
+            var back = RowIcon.IconButton(UiText.Get("battle/back"), RowKind.Back, SheetBack, "btn--small", foot);
             back.name = "abilities-back";
             var go = RowIcon.IconButton(CommitVerb(a), RowKind.Confirm, () => CommitMove(hero, slot), "btn--primary", foot, confirmTap: false, Art.UiIcon(RowIcon.CommitId(a.Kind)));
             go.name = "abilities-commit";
@@ -499,11 +499,11 @@ namespace Convergence.App
             switch (status)
             {
                 case SlotStatus.Ready:
-                    return sl.IsItem ? $"Ready · ×{sl.Charges}" : a.Kind == AbilityKind.Spell && !sl.IsWeapon ? $"Ready · {SpellReadyText(hero, slot)}" : "Ready";
+                    return sl.IsItem ? UiText.Get("abilities/ready-charges", ("n", sl.Charges)) : a.Kind == AbilityKind.Spell && !sl.IsWeapon ? UiText.Get("abilities/ready-spell", ("cost", SpellReadyText(hero, slot))) : UiText.Get("abilities/ready");
                 case SlotStatus.Cooldown:
                     int cd = hero.Cooldowns.TryGetValue(a.Id, out var c) ? c : 0;
-                    return $"Ready in {cd} turn{(cd == 1 ? "" : "s")}";
-                case SlotStatus.OutOfCharges: return "0 left";
+                    return UiText.Get(cd == 1 ? "abilities/ready-in-one" : "abilities/ready-in", ("n", cd));
+                case SlotStatus.OutOfCharges: return UiText.Get("abilities/none-left");
                 case SlotStatus.Unaffordable: return SpellReadyText(hero, slot);
                 default: return StatusText(status);
             }

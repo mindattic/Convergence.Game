@@ -51,7 +51,7 @@ namespace Convergence.App
             Ui.Text(Commander.Name(App.Save, App.Profile?.Name), "small dim grow", head).name = "commander-name";
             if (ask)
             {
-                var b = Ui.Button("Ask", Ask, "btn--small", head);
+                var b = Ui.Button(UiText.Get("battle/ask"), Ask, "btn--small", head);
                 b.name = "commander-ask";
                 float wait = AskCooldown - (battleTime - askedAt);
                 if (wait > 0f)

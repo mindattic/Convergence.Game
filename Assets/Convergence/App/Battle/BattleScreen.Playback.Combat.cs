@@ -21,7 +21,7 @@ namespace Convergence.App
                 if (board.Units.TryGetValue(id, out var v))
                     App.StartCoroutine(Tween.Run(Timing.Emphasis, k => v.Root.style.rotate = new Rotate(k >= 1f ? 0f : 360f * Ease.InOut(k))));
             App.Audio.Sfx("battle.whoosh", 0.7f, 1.2f); // GG-T465: the spin was silent
-            yield return FloatText(rs.Attacker1, CombatTextKind.Buff, "Respite", 0.45f);
+            yield return FloatText(rs.Attacker1, CombatTextKind.Buff, UiText.Get("combat/respite"), 0.45f);
         }
 
         /// <summary>GG-T187 (§1.2.3): a supporter performs its class's support action — its cut-in card carries the action's
@@ -236,7 +236,7 @@ namespace Convergence.App
                 if (d.SourceId < 0) Emit(style, at, 0.5f, quiet: true); // a damage-over-time tick: a small puff of its element
                 else App.StartCoroutine(ElementBurst(at, style, tier));
             }
-            string text = d.Note == "Armored!" ? "ARMORED" : (crit ? $"{d.Amount}!" : d.Amount.ToString());
+            string text = d.Note == "Armored!" ? UiText.Get("combat/armored") : (crit ? $"{d.Amount}!" : d.Amount.ToString());
             // GG-T495: an elemental hit names its element under Colorblind palette, since its burst says it only in colour.
             if (Colorblind && d.Note != "Armored!" && d.Type != DamageType.Physical) text += " " + d.Type;
             var color = d.Note == "Armored!" ? Palette.Vfx.Armored : crit ? Palette.Vfx.Crit : t.IsHero ? Palette.Vfx.HeroHurt : Palette.White;
@@ -492,7 +492,7 @@ namespace Convergence.App
                     v.Root.style.translate = new Translate(side.x * d * s, side.y * d * s);
                 }));
             }
-            return FloatText(dg.UnitId, CombatTextKind.Miss, "Dodge!", 0.3f);
+            return FloatText(dg.UnitId, CombatTextKind.Miss, UiText.Get("combat/dodge"), 0.3f);
         }
 
         /// <summary>GG-T1582: a tier-5 Trust hero's Resolve held it at 1 HP against a lethal blow: a clang, the hero
@@ -502,7 +502,7 @@ namespace Convergence.App
             App.Audio.Sfx("battle.clang", 0.9f, 0.9f);
             RefreshUnit(rv.UnitId);
             if (board.Units.TryGetValue(rv.UnitId, out var v) && !ReduceMotion) App.StartCoroutine(Tween.Pop(v.Root, 1.15f, 0.22f));
-            return FloatText(rv.UnitId, CombatTextKind.Callout, "Resolve!", 0.3f);
+            return FloatText(rv.UnitId, CombatTextKind.Callout, UiText.Get("combat/resolve"), 0.3f);
         }
 
         /// <summary>GG-T826: the battle's floating texts, one per board (bible §9.1).</summary>

@@ -222,7 +222,7 @@ namespace Convergence.App
             var r = State.IsOver ? null : TurnRules.RoundProgress(State);
             roundLabel.style.display = r == null ? DisplayStyle.None : DisplayStyle.Flex;
             if (r == null) return;
-            roundLabel.text = $"Round {r.Value.Round} · {r.Value.Moved} of {r.Value.Of} moved";
+            roundLabel.text = UiText.Get("timeline/round", ("round", r.Value.Round), ("moved", r.Value.Moved), ("of", r.Value.Of));
             roundLabel.style.left = XOfU(0f);
             roundLabel.style.maxWidth = Mathf.Max(0f, XOfU(1f) - XOfU(0f) - TempoLabelWidth);
         }
@@ -255,9 +255,9 @@ namespace Convergence.App
             gapLane.style.backgroundColor = c.WithA(0.45f);
             gapLane.style.borderTopColor = gapLane.style.borderBottomColor = gapLane.style.borderLeftColor = gapLane.style.borderRightColor = c;
             gapLane.style.borderTopWidth = gapLane.style.borderBottomWidth = gapLane.style.borderLeftWidth = gapLane.style.borderRightWidth = 2f;
-            string fits = skill && drag ? "move or skill" : drag ? "move only" : skill ? "skill only" : "Guard";
+            string fits = UiText.Get(skill && drag ? "timeline/fits-both" : drag ? "timeline/fits-move" : skill ? "timeline/fits-skill" : "timeline/fits-guard");
             if (TurnRules.OneHeroPerTurn(State) && (skill || drag)) // GG-T787 (§2.13.1): the gap holds one hero's one action
-                fits = "one hero: " + (skill && drag ? "move or skill" : drag ? "move" : "skill");
+                fits = UiText.Get("timeline/one-hero", ("fits", UiText.Get(skill && drag ? "timeline/fits-both" : drag ? "timeline/fit-move" : "timeline/fit-skill")));
             gapLabel.text = $"{secs:0.0}s · {fits}";
             if (TurnRules.HeroesOnTimeline(State) && State.UnitById(State.ActiveHeroId) is Unit ah && ah.Alive)
                 gapLabel.text = $"{ah.Name}'s turn · {gapLabel.text}"; // GG-T1109 (§2.13.3)

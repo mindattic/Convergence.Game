@@ -24,38 +24,38 @@ namespace Convergence.App
         {
             switch (s)
             {
-                case PanelState.NoHero: return "Tap a hero to command them";
-                case PanelState.Trap: return $"Drag {hero} to a gold dot to trap a foe";
-                case PanelState.NoTrap: return $"Move {hero} to set up a trap, or open Abilities";
-                case PanelState.Acted: return $"Tap a hero who hasn't acted; {hero} is done this turn";
-                case PanelState.AimUnit: return $"Tap a highlighted {AimNoun(a)} for {a.Name}";
-                case PanelState.AimMulti: return $"Tap up to {n} highlighted {(a.Filter == TargetFilter.AllyOnly ? "allies" : AimNoun(a) + "s")} for {a.Name}, then {CommitVerb(a)}";
-                case PanelState.AimDirection: return $"Tap an arrow to aim {a.Name}";
-                case PanelState.TapMove: return $"Move {hero} {n} tile{(n == 1 ? "" : "s")}{extra}";
-                case PanelState.Examine: return "Tap anything to read it";
-                case PanelState.ExamineCard: return "Tap anything else to read it, or tap Info to close";
-                case PanelState.HintUse: return $"Open Abilities: {hero} can use {a.Name}";
-                case PanelState.HintGuard: return "Press GUARD when no move helps";
-                case PanelState.HintDrag: return $"Drag {hero} to the glowing tile";
-                case PanelState.HintTrap: return "Trap a foe between two heroes";
-                case PanelState.InfoTip: return "Tap Info, then tap anything to read it";
-                case PanelState.Resting: return "Resting after acting: each rejoins the timeline when its time runs out";
-                case PanelState.RestingRow: return $"{hero} · back in {extra}s";
-                case PanelState.Vanished: return "Hidden in the smoke: off the board, out of reach, and back on a free tile when your next turn starts";
-                case PanelState.VanishedRow: return $"{hero} · in the smoke until your next turn";
+                case PanelState.NoHero: return UiText.Get("panel/no-hero");
+                case PanelState.Trap: return UiText.Get("panel/trap", ("hero", hero));
+                case PanelState.NoTrap: return UiText.Get("panel/no-trap", ("hero", hero));
+                case PanelState.Acted: return UiText.Get("panel/acted", ("hero", hero));
+                case PanelState.AimUnit: return UiText.Get("panel/aim-unit", ("noun", AimNoun(a)), ("ability", a.Name));
+                case PanelState.AimMulti: return UiText.Get("panel/aim-multi", ("n", n), ("nouns", AimNouns(a)), ("ability", a.Name), ("verb", CommitVerb(a)));
+                case PanelState.AimDirection: return UiText.Get("panel/aim-direction", ("ability", a.Name));
+                case PanelState.TapMove: return UiText.Get(n == 1 ? "panel/tap-move-one" : "panel/tap-move", ("hero", hero), ("n", n)) + extra;
+                case PanelState.Examine: return UiText.Get("panel/examine");
+                case PanelState.ExamineCard: return UiText.Get("panel/examine-card");
+                case PanelState.HintUse: return UiText.Get("panel/hint-use", ("hero", hero), ("ability", a.Name));
+                case PanelState.HintGuard: return UiText.Get("panel/hint-guard");
+                case PanelState.HintDrag: return UiText.Get("panel/hint-drag", ("hero", hero));
+                case PanelState.HintTrap: return UiText.Get("panel/hint-trap");
+                case PanelState.InfoTip: return UiText.Get("panel/info-tip");
+                case PanelState.Resting: return UiText.Get("panel/resting");
+                case PanelState.RestingRow: return UiText.Get("panel/resting-row", ("hero", hero), ("secs", extra));
+                case PanelState.Vanished: return UiText.Get("panel/vanished");
+                case PanelState.VanishedRow: return UiText.Get("panel/vanished-row", ("hero", hero));
                 default: return "";
             }
         }
 
         /// <summary>The tips Info shows under the turn rules while nothing is examined.</summary>
-        private static readonly string[] ExamineTips =
+        private static string[] ExamineTips => new[]
         {
-            "Hold Abilities to repeat a hero's last move",
-            "Drag a hero, or tap a tile, to move them",
-            "Hold any hero, foe or icon to read it without Info",
+            UiText.Get("panel/tip/repeat"),
+            UiText.Get("panel/tip/move"),
+            UiText.Get("panel/tip/hold"),
         };
 
         /// <summary>The commit button's word, on the aim card and the Abilities sheet alike: Use for a consumable, Cast for a spell, Perform for a skill or a weapon move.</summary>
-        private static string CommitVerb(AbilityDef a) => a.Kind == AbilityKind.Item ? "Use" : a.Kind == AbilityKind.Spell ? "Cast" : "Perform";
+        private static string CommitVerb(AbilityDef a) => UiText.Get(a.Kind == AbilityKind.Item ? "verb/use" : a.Kind == AbilityKind.Spell ? "verb/cast" : "verb/perform");
     }
 }
