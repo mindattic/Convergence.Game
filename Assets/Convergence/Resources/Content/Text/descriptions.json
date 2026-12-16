@@ -27681,6 +27681,188 @@
         "short": "Anchorwatch furplate and helm, and a glaive with frost in its edge."
       }
     },
+    "ui:abilities/arrange": {
+      "key": "ui:abilities/arrange",
+      "id": "description-ui-abilities-arrange",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6a7942fa6d50401894a29449977c496c4d7143142169e05f843fda5fd41feb92",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Arrange sheet",
+        "context": "Abilities tab button"
+      }
+    },
+    "ui:abilities/bar": {
+      "key": "ui:abilities/bar",
+      "id": "description-ui-abilities-bar",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7e971ac3cf8635e6024289433820a2b5a9649b98f01ef43dfb16a7af7db864f5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Battle bar",
+        "context": "Abilities tab panel title"
+      }
+    },
+    "ui:abilities/bar-hint": {
+      "key": "ui:abilities/bar-hint",
+      "id": "description-ui-abilities-bar-hint",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1e57448937404eac09e31e24c0011c2b652cbd45c91a578063395c8594235907",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pick a slot, then choose what goes in it — or move it along the bar.",
+        "context": "Abilities tab hint"
+      }
+    },
+    "ui:abilities/cast-secs": {
+      "key": "ui:abilities/cast-secs",
+      "id": "description-ui-abilities-cast-secs",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:31da6ccb032a51ffe2e1936a94189a7cbb407fc5fe68ad72b35bf3478ec98dcc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{secs}s",
+        "context": "spell cast time row value"
+      }
+    },
+    "ui:abilities/class-passives": {
+      "key": "ui:abilities/class-passives",
+      "id": "description-ui-abilities-class-passives",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7ba8e66c2487377366c72b222d7bd7bc0dab9b80c026a7642660c8a132fdae28",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Class passives — always on",
+        "context": "Abilities tab section"
+      }
+    },
+    "ui:abilities/clear-slot": {
+      "key": "ui:abilities/clear-slot",
+      "id": "description-ui-abilities-clear-slot",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:82d29a28c199ffe6712761f3f4342fc82affe43dba9ee8430e0278fd44e09224",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Clear slot",
+        "context": "Abilities tab row"
+      }
+    },
+    "ui:abilities/found-bounty": {
+      "key": "ui:abilities/found-bounty",
+      "id": "description-ui-abilities-found-bounty",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3c42612ff38bbefa053c0f7a71f9bb8718488fc9ec73e4baa3f1374081cf7395",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "bounty {name}",
+        "context": "where a Tome is found"
+      }
+    },
+    "ui:abilities/found-chest": {
+      "key": "ui:abilities/found-chest",
+      "id": "description-ui-abilities-found-chest",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:173ad61a47770ea09d9fadd4962dc48c3ce220d8193093c6a2b7311fa5790238",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "a {name}",
+        "context": "where a Tome is found"
+      }
+    },
+    "ui:abilities/found-clearing": {
+      "key": "ui:abilities/found-clearing",
+      "id": "description-ui-abilities-found-clearing",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b4c54d02b576e53dbf40c4db9d83645885357e2f7ccb7fb4f1e69380a025f7e3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "clearing {name}",
+        "context": "where a Tome is found"
+      }
+    },
+    "ui:abilities/found-drops": {
+      "key": "ui:abilities/found-drops",
+      "id": "description-ui-abilities-found-drops",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6a4eda8b3fb3b5b6319a65973527b3effbe26e73acfd2d00ba0fa392e922e9c9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "dropped by {foes}",
+        "context": "where a Tome is found"
+      }
+    },
+    "ui:abilities/found-drops-more": {
+      "key": "ui:abilities/found-drops-more",
+      "id": "description-ui-abilities-found-drops-more",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:153e6da42fab9217f1889452d0690c0ac69537dfe31f53b7a29b5a8020237cd9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "dropped by {foes} and {n} more",
+        "context": "where a Tome is found"
+      }
+    },
+    "ui:abilities/found-merchant": {
+      "key": "ui:abilities/found-merchant",
+      "id": "description-ui-abilities-found-merchant",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:049067cc619655e676b1a9ddf65105c81b9a613d896dd1978ac3bc439b30b77e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "the Merchant",
+        "context": "where a Tome is found"
+      }
+    },
+    "ui:abilities/found-quest": {
+      "key": "ui:abilities/found-quest",
+      "id": "description-ui-abilities-found-quest",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b5127fd6b0ddd1ea7e3fae44e7e88294b0261e1c322268740477083c1bc33fe3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "quest {name}",
+        "context": "where a Tome is found"
+      }
+    },
     "ui:abilities/hp": {
       "key": "ui:abilities/hp",
       "id": "description-ui-abilities-hp",
@@ -27695,6 +27877,90 @@
         "context": "ability sheet header"
       }
     },
+    "ui:abilities/innate": {
+      "key": "ui:abilities/innate",
+      "id": "description-ui-abilities-innate",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b9559f08cf4a1f42c86fbb6e3d3e9310166e09d8ed3c48addd6b4182340e708f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Innate",
+        "context": "class passive row value"
+      }
+    },
+    "ui:abilities/locked": {
+      "key": "ui:abilities/locked",
+      "id": "description-ui-abilities-locked",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9515b352382e9283bf25423dcbb1611b4c61c3a4bcc612fbdcd4d8fa14f01257",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Locked",
+        "context": "Abilities tab sub-tab and locked bar slot"
+      }
+    },
+    "ui:abilities/locked-hint": {
+      "key": "ui:abilities/locked-hint",
+      "id": "description-ui-abilities-locked-hint",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:837de869f0c3ca1ae4299e451465d6b58768f9c99ac2764eef3abebd159e096d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A hero starts with two moves. The rest are bought from the trainer (Learn) or in Talents, or discovered as Tomes.",
+        "context": "Abilities tab Locked hint"
+      }
+    },
+    "ui:abilities/move-left": {
+      "key": "ui:abilities/move-left",
+      "id": "description-ui-abilities-move-left",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:aaacfb888e6201b041d82e6f67ccbc123ddf40c70bd383a8fddc66f544ebe192",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Move left",
+        "context": "Abilities tab button"
+      }
+    },
+    "ui:abilities/move-right": {
+      "key": "ui:abilities/move-right",
+      "id": "description-ui-abilities-move-right",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:aa0d59370e68ee942ab79f1f9895265ed42b201ee2daf794bc21933914b42d9e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Move right",
+        "context": "Abilities tab button"
+      }
+    },
+    "ui:abilities/no-items": {
+      "key": "ui:abilities/no-items",
+      "id": "description-ui-abilities-no-items",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a27f1d9844eedd12531646252aa10e0197b6cdf643b62c025e24f31672eae5f4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No battle items. Buy potions from the Merchant.",
+        "context": "Abilities tab note"
+      }
+    },
     "ui:abilities/no-mana": {
       "key": "ui:abilities/no-mana",
       "id": "description-ui-abilities-no-mana",
@@ -27707,6 +27973,20 @@
       "payload": {
         "short": "No mana needed",
         "context": "ability sheet: a spell that costs nothing"
+      }
+    },
+    "ui:abilities/no-passives": {
+      "key": "ui:abilities/no-passives",
+      "id": "description-ui-abilities-no-passives",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a4cf253e9396e9285b19b8ba2f75c7b60a6b7c6749ff6dad9850ddbe5252ba80",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No learned passives yet.",
+        "context": "Abilities tab Passives note"
       }
     },
     "ui:abilities/none-left": {
@@ -27735,6 +28015,160 @@
       "payload": {
         "short": "{name} has no {group} yet.",
         "context": "ability sheet: an empty folder; {group} is the folder name, lower-cased"
+      }
+    },
+    "ui:abilities/not-found": {
+      "key": "ui:abilities/not-found",
+      "id": "description-ui-abilities-not-found",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:99af9dcb3a9f1eb4b912f82b58fedfbbe94ac3c9d96f313d3be288de72bcbe6a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "not found anywhere yet",
+        "context": "Tome source"
+      }
+    },
+    "ui:abilities/not-taught": {
+      "key": "ui:abilities/not-taught",
+      "id": "description-ui-abilities-not-taught",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c1fdcf62d16ff63f23e2aee097e383156010c1889fcf237d428fa7dd5610aa1d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Not taught anywhere yet",
+        "context": "skill source"
+      }
+    },
+    "ui:abilities/nothing-left": {
+      "key": "ui:abilities/nothing-left",
+      "id": "description-ui-abilities-nothing-left",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3f546e49073cfad484ab0359426b7ab780ce9addd933ed336ea9501767a6035f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nothing left to learn.",
+        "context": "Abilities tab Locked note"
+      }
+    },
+    "ui:abilities/off": {
+      "key": "ui:abilities/off",
+      "id": "description-ui-abilities-off",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:16940f1565fa88517c38c3b3def7bc45445fdbab11f3d4564f99965cd03123c0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Off",
+        "context": "passive row value"
+      }
+    },
+    "ui:abilities/on": {
+      "key": "ui:abilities/on",
+      "id": "description-ui-abilities-on",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:742ef1bcae4a63aa7fa3c1ff606a1b2a34ea89eb7f86cf085ea7eb4d922939c7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "On",
+        "context": "passive row value"
+      }
+    },
+    "ui:abilities/own-kit": {
+      "key": "ui:abilities/own-kit",
+      "id": "description-ui-abilities-own-kit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0b8c96b3a917e80650b6c93fbabe6284d752c44a172eab37f160706539c35639",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Own kit",
+        "context": "Abilities tab Locked row value"
+      }
+    },
+    "ui:abilities/passive": {
+      "key": "ui:abilities/passive",
+      "id": "description-ui-abilities-passive",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:964fe150316be5c6f9449d65ad486a04a7f7855238dd7b4e068e4bd3ea58cb3d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Passive",
+        "context": "ability kind row value"
+      }
+    },
+    "ui:abilities/passives-hint": {
+      "key": "ui:abilities/passives-hint",
+      "id": "description-ui-abilities-passives-hint",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:325258901ddfeaa1a7d84d22f6eb94e9756ba75122448517fc6e73b7a9e601a9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap one to switch it on or off. Tomes come from quests, bounties, chests, theme clears and rare drops.",
+        "context": "Abilities tab Passives hint"
+      }
+    },
+    "ui:abilities/passives-on": {
+      "key": "ui:abilities/passives-on",
+      "id": "description-ui-abilities-passives-on",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1a889d7629481a41e6790e3ceb76f4fcbcc3e45d652a987ffb1fc05dc11f5398",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Learned passives on: {n}/{max}",
+        "context": "Abilities tab Passives heading"
+      }
+    },
+    "ui:abilities/passives-on-next": {
+      "key": "ui:abilities/passives-on-next",
+      "id": "description-ui-abilities-passives-on-next",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a8f26af22607989dcac23feae7924f09763f7714ab6dcac8bc3b4d7ea44d6f8e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Learned passives on: {n}/{max}   ·   another slot at Lv {level}",
+        "context": "Abilities tab Passives heading"
+      }
+    },
+    "ui:abilities/read": {
+      "key": "ui:abilities/read",
+      "id": "description-ui-abilities-read",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f1cb2566fe82af680ee0a6c4bc19093755c7d689ad0912974cc7cb47de6e5531",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Read",
+        "context": "Tome row button"
       }
     },
     "ui:abilities/ready": {
@@ -27821,6 +28255,62 @@
         "context": "Abilities sheet slot status: a spell and its price"
       }
     },
+    "ui:abilities/skill-cd": {
+      "key": "ui:abilities/skill-cd",
+      "id": "description-ui-abilities-skill-cd",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:54723a987f2ef9d83de122c2609de837bf12f4450b9c6e412ae32c5471fe8428",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Skill · CD {n}",
+        "context": "ability kind row value"
+      }
+    },
+    "ui:abilities/skill-hex": {
+      "key": "ui:abilities/skill-hex",
+      "id": "description-ui-abilities-skill-hex",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d70dcaa051fd3487a4b3257bd8266114de581b5ce37cf120ca66694b56813daf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Skill Hex",
+        "context": "Abilities tab button"
+      }
+    },
+    "ui:abilities/slot": {
+      "key": "ui:abilities/slot",
+      "id": "description-ui-abilities-slot",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:af90a8e58d1f1c0688ae878c7a5bc871e06fb84fbd39cff67b6361bc00b1f6ee",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Slot {n}: {name}",
+        "context": "Abilities tab slot line"
+      }
+    },
+    "ui:abilities/slot-empty": {
+      "key": "ui:abilities/slot-empty",
+      "id": "description-ui-abilities-slot-empty",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:460f5c9733f227adc366e8c65bc0c2968d3b6dc9ae8d49d9f2939a3c88a0a78c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Slot {n}: empty",
+        "context": "Abilities tab slot line"
+      }
+    },
     "ui:abilities/spell-cost": {
       "key": "ui:abilities/spell-cost",
       "id": "description-ui-abilities-spell-cost",
@@ -27833,6 +28323,104 @@
       "payload": {
         "short": "Costs {mana} · bar {pool}",
         "context": "ability sheet: a spell's cost against the party bar"
+      }
+    },
+    "ui:abilities/swap": {
+      "key": "ui:abilities/swap",
+      "id": "description-ui-abilities-swap",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4c17121957a8e2d86edb5aec45100cff4a81895bfda966966f8faa05a7b5e56d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "swap in battle",
+        "context": "Abilities tab weapon row value"
+      }
+    },
+    "ui:abilities/tab/items": {
+      "key": "ui:abilities/tab/items",
+      "id": "description-ui-abilities-tab-items",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d356cc6e846c50f2cd6904bd115a97f24f571e206f7e0f12ac0f42e26dd0775e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Items",
+        "context": "Abilities tab sub-tab"
+      }
+    },
+    "ui:abilities/tab/known": {
+      "key": "ui:abilities/tab/known",
+      "id": "description-ui-abilities-tab-known",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:db01ef6a2a52df33d2dd8fac20347c79f4678d0b5449c801e34ee04a0f739bfd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Known",
+        "context": "Abilities tab sub-tab"
+      }
+    },
+    "ui:abilities/tab/passives": {
+      "key": "ui:abilities/tab/passives",
+      "id": "description-ui-abilities-tab-passives",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:09e7ca6995daf42ffcb30dba12d4843f472f58a3c0275b1d86c94206ce67fbff",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Passives",
+        "context": "Abilities tab sub-tab"
+      }
+    },
+    "ui:abilities/talents-source": {
+      "key": "ui:abilities/talents-source",
+      "id": "description-ui-abilities-talents-source",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:309b7c8f37464d3f8ab6badbca6de26da4a321f2be038e7a215198259f2f98e5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Talents - {n} SP",
+        "context": "skill source"
+      }
+    },
+    "ui:abilities/tome-source": {
+      "key": "ui:abilities/tome-source",
+      "id": "description-ui-abilities-tome-source",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0b87fa057f521124091d901c6672b6936ae0e4f9e785b65a4402df89a0295e79",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name}: {where}",
+        "context": "where a Tome teaching it is found"
+      }
+    },
+    "ui:abilities/tomes": {
+      "key": "ui:abilities/tomes",
+      "id": "description-ui-abilities-tomes",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b1e71b91e4d7a361934b57c4ddbc6a68cde4ccbdd98fdce79074a8cff8604f3b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tomes in the bag",
+        "context": "Abilities tab section"
       }
     },
     "ui:about/legal": {
@@ -27903,6 +28491,314 @@
       "payload": {
         "short": "Version {version}",
         "context": "About line"
+      }
+    },
+    "ui:abtree/caption": {
+      "key": "ui:abtree/caption",
+      "id": "description-ui-abtree-caption",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f5ec05a79c57674be57cff38973239ccf3a8e5627a544467c21c96a38afb8b9a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Their Abilities sheet in battle",
+        "context": "Abilities sheet arranger caption"
+      }
+    },
+    "ui:abtree/down": {
+      "key": "ui:abtree/down",
+      "id": "description-ui-abtree-down",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:421a81c7a78ac81577dfc9a2f0ce96dc54a766e57a71549f24617fa4add8ff31",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Move down",
+        "context": "Abilities sheet arranger button"
+      }
+    },
+    "ui:abtree/file-in": {
+      "key": "ui:abtree/file-in",
+      "id": "description-ui-abtree-file-in",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5f6148f378f869c176ec85fcb88b6d7487e264374c2efb357b4f89eae8c0f185",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "File in",
+        "context": "Abilities sheet arranger caption"
+      }
+    },
+    "ui:abtree/hint": {
+      "key": "ui:abtree/hint",
+      "id": "description-ui-abtree-hint",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f130da0266bd7b8f4dd204902e73cbfd881c4887d6c38fd4c447bc9d29eb3fe3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pick a folder or a move to arrange it.",
+        "context": "Abilities sheet arranger hint"
+      }
+    },
+    "ui:abtree/make": {
+      "key": "ui:abtree/make",
+      "id": "description-ui-abtree-make",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3f40f0afae8c0196ef50e2080f196326e273bdf3a1e0f53b19025c8427b2969d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Make",
+        "context": "name window button"
+      }
+    },
+    "ui:abtree/moves": {
+      "key": "ui:abtree/moves",
+      "id": "description-ui-abtree-moves",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:da8cd5b9398bf9da1475ca4b1cb50a8f642e11245a02e0dbaf8abfef09ca55a6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} moves",
+        "context": "Abilities sheet arranger folder row"
+      }
+    },
+    "ui:abtree/moves-one": {
+      "key": "ui:abtree/moves-one",
+      "id": "description-ui-abtree-moves-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:166b0cd59d5fea8fbba5a203e76c2ec671a8ec874c4f988af5b04267cd72bcd6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} move",
+        "context": "Abilities sheet arranger folder row"
+      }
+    },
+    "ui:abtree/name-ask": {
+      "key": "ui:abtree/name-ask",
+      "id": "description-ui-abtree-name-ask",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dccdb853537617bfb249b95e045c6818f9f2e203f3f82088faf24eb06d9f5c08",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Give it a name, up to {max} letters.",
+        "context": "name window note"
+      }
+    },
+    "ui:abtree/name-count": {
+      "key": "ui:abtree/name-count",
+      "id": "description-ui-abtree-name-count",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:51cda75402d1b249db327cc3c0fa94dc27060a3e789b2d842ae6115e6f3e58fb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} of {max} letters",
+        "context": "name window note"
+      }
+    },
+    "ui:abtree/name-taken": {
+      "key": "ui:abtree/name-taken",
+      "id": "description-ui-abtree-name-taken",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:515370a954f0667018029e89a9df06e43528e4bb78b6fe016f6d38e2dbe51899",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{tab} already has a folder called {name}.",
+        "context": "name window note"
+      }
+    },
+    "ui:abtree/new-folder": {
+      "key": "ui:abtree/new-folder",
+      "id": "description-ui-abtree-new-folder",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:62f695e64fe4e8a41d1799456869d444c97cd71c93b09f3b5b8f725beaa3973e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "New folder",
+        "context": "Abilities sheet arranger button and name window title"
+      }
+    },
+    "ui:abtree/none": {
+      "key": "ui:abtree/none",
+      "id": "description-ui-abtree-none",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:20190f5cd85cf2ca93471f9c5ff99f24df1988ce226425f1410275f92f21994c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No {group} on the bar yet.",
+        "context": "Abilities sheet arranger empty tab; {group} is the tab name, lower case"
+      }
+    },
+    "ui:abtree/pin": {
+      "key": "ui:abtree/pin",
+      "id": "description-ui-abtree-pin",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f4787e5b243224da90ca68c6deca66d3904797f1bc754fbac7d3ca35d0bad7fe",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pin",
+        "context": "Abilities sheet arranger chip"
+      }
+    },
+    "ui:abtree/pinned": {
+      "key": "ui:abtree/pinned",
+      "id": "description-ui-abtree-pinned",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2ef730daa0738e0e1e017ba6540b5cb7856bf5ee71d0a1f8d9fe34154285a97f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pinned",
+        "context": "Abilities sheet arranger chip and row tag"
+      }
+    },
+    "ui:abtree/pinned-hint": {
+      "key": "ui:abtree/pinned-hint",
+      "id": "description-ui-abtree-pinned-hint",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ddd818f0fe375f13618aa2f2be7ee56bf772e9e7d17bbb2b7ce8273add97d13a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pinned moves sit at the top of Abilities. Unpin it to file it in a folder.",
+        "context": "Abilities sheet arranger hint"
+      }
+    },
+    "ui:abtree/remove-empty": {
+      "key": "ui:abtree/remove-empty",
+      "id": "description-ui-abtree-remove-empty",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f1e2e34471f3b309dc693941f92965808851591acb65697f7e2b25fddda37c4d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Removing it leaves nothing behind.",
+        "context": "Abilities sheet arranger hint"
+      }
+    },
+    "ui:abtree/remove-folder": {
+      "key": "ui:abtree/remove-folder",
+      "id": "description-ui-abtree-remove-folder",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a94c43e86711c16e05e2a4abd5847f24f50758f482c2e82f0159c05eb009e3fe",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Remove folder",
+        "context": "Abilities sheet arranger button"
+      }
+    },
+    "ui:abtree/remove-loose": {
+      "key": "ui:abtree/remove-loose",
+      "id": "description-ui-abtree-remove-loose",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:52c7a458d8962d58a2e9aad0d08110daf470dc68bc16d7fb112456a5c5f0c766",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Removing it keeps its moves here, loose.",
+        "context": "Abilities sheet arranger hint"
+      }
+    },
+    "ui:abtree/rename": {
+      "key": "ui:abtree/rename",
+      "id": "description-ui-abtree-rename",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:055401b2fd6ce03efc59e2b4aea5c27d4bd914717c244994ae01ba3503536cb8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Rename",
+        "context": "Abilities sheet arranger button"
+      }
+    },
+    "ui:abtree/rename-folder": {
+      "key": "ui:abtree/rename-folder",
+      "id": "description-ui-abtree-rename-folder",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c8ac295fbe168933f7f3b7aa9300f01f048537ad23f3a81e1047836a11cfc2b0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Rename folder",
+        "context": "name window title"
+      }
+    },
+    "ui:abtree/top-level": {
+      "key": "ui:abtree/top-level",
+      "id": "description-ui-abtree-top-level",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5d4e35a0814e5b0a9c009fa9875be4ca4d63869fb0f1bebebbcc6a14240e7df3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Top level",
+        "context": "Abilities sheet arranger destination"
+      }
+    },
+    "ui:abtree/up": {
+      "key": "ui:abtree/up",
+      "id": "description-ui-abtree-up",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fc05a130de69c762e2dec7d65461399362955bc75934bff58c5b0d1e6020883b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Move up",
+        "context": "Abilities sheet arranger button"
       }
     },
     "ui:aim/allies": {
@@ -28939,6 +29835,188 @@
       "payload": {
         "short": "{item} costs {gold}",
         "context": "toast: not enough gold for the Blacksmith's next upgrade"
+      }
+    },
+    "ui:bonds/bonds": {
+      "key": "ui:bonds/bonds",
+      "id": "description-ui-bonds-bonds",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:72a49d12a4554edc35328dc85ab488e5c94b622fcbc7813d0fe11d0c08bfeb1b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bonds",
+        "context": "Trust and Bonds section"
+      }
+    },
+    "ui:bonds/cohesion": {
+      "key": "ui:bonds/cohesion",
+      "id": "description-ui-bonds-cohesion",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d125204bf88d1a45d59f3524d805ce85aa00a5c46f7938b4bdfd45ae3032c154",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Cohesion",
+        "context": "Party tab section"
+      }
+    },
+    "ui:bonds/next": {
+      "key": "ui:bonds/next",
+      "id": "description-ui-bonds-next",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6dd81df4d33bc260e0062866f02491b2b4b807bf13a4a726c37bc95877da2d53",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Next: tier {tier} at {n} Trust: {payoff}.",
+        "context": "Trust payoff line"
+      }
+    },
+    "ui:bonds/none": {
+      "key": "ui:bonds/none",
+      "id": "description-ui-bonds-none",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:29a20fa33aec5282a54e657145ef3a7fff988e34989c1ccc5bcee032d25a9662",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No bonds yet. Heroes grow closer pincering together and healing, shielding or buffing each other.",
+        "context": "Trust and Bonds note"
+      }
+    },
+    "ui:bonds/now": {
+      "key": "ui:bonds/now",
+      "id": "description-ui-bonds-now",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a341585c675c8b75d83d3ece37acc7fdb0edcdb9a1761e59b1229f4558e65ae1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Now: tier {tier}, {n} / {max} Trust.",
+        "context": "Trust tap tip, after the term"
+      }
+    },
+    "ui:bonds/pair": {
+      "key": "ui:bonds/pair",
+      "id": "description-ui-bonds-pair",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b020fdb248fb9c3b61bc5dc3bdb618c7d8f1c52fc95c23133f647ec6789217fd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{a} + {b} · tier {tier} of {max}",
+        "context": "Cohesion pair line"
+      }
+    },
+    "ui:bonds/per-tier": {
+      "key": "ui:bonds/per-tier",
+      "id": "description-ui-bonds-per-tier",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a0ff8619858f58ab9ba11eb812ceea3fe6e0a44b527b6887871ca3469cb93c00",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "+{crit}% crit and +{evasion}% evasion",
+        "context": "what each Trust tier gives"
+      }
+    },
+    "ui:bonds/resolve": {
+      "key": "ui:bonds/resolve",
+      "id": "description-ui-bonds-resolve",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5f3bec6b90fc4d1951d754a1d1bf441afb544ccd8f33e7a364aebc51b07bcbf5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Resolve (survive one lethal blow a battle)",
+        "context": "Trust payoff part"
+      }
+    },
+    "ui:bonds/scene": {
+      "key": "ui:bonds/scene",
+      "id": "description-ui-bonds-scene",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e2907592924b6fb1099a978dc5ff068b3837cf4609ca5e7673b4c57b7560795f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "a Trust scene",
+        "context": "Trust payoff part"
+      }
+    },
+    "ui:bonds/tier": {
+      "key": "ui:bonds/tier",
+      "id": "description-ui-bonds-tier",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6ceeb256e9502e8339a68d02c9fcb1b0aa3edc2988258ae609e8664ddcaf5600",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tier {n}",
+        "context": "bond tier caption"
+      }
+    },
+    "ui:bonds/tier-trust": {
+      "key": "ui:bonds/tier-trust",
+      "id": "description-ui-bonds-tier-trust",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:29d0cf1de85a013328e041417c2f622ddabf5f8b158ecaeed7842ef03129638d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tier {tier}  ·  {n} / {max}",
+        "context": "Trust caption"
+      }
+    },
+    "ui:bonds/top": {
+      "key": "ui:bonds/top",
+      "id": "description-ui-bonds-top",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a91f50a10cb9c0966876241b5562ead246e314822c42eb428368cdc89742d730",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Highest tier: {per} a tier, and Resolve (survive one lethal blow a battle).",
+        "context": "Trust payoff line"
+      }
+    },
+    "ui:bonds/trust": {
+      "key": "ui:bonds/trust",
+      "id": "description-ui-bonds-trust",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:368788f38ab0ce586914359be6cd974bc3e04b89094ae3333f3c9caf07a2ae11",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Trust",
+        "context": "Trust and Bonds section"
       }
     },
     "ui:bounty/banner": {
@@ -32357,6 +33435,20 @@
         "context": "fallback toast when an action succeeds silently"
       }
     },
+    "ui:common/empty": {
+      "key": "ui:common/empty",
+      "id": "description-ui-common-empty",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5eb82ee864aea6219ed42e6807ecfe44fd10088bc1f5b68b11b070634aad7f03",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Empty",
+        "context": "an empty bar slot or gear slot"
+      }
+    },
     "ui:common/equip": {
       "key": "ui:common/equip",
       "id": "description-ui-common-equip",
@@ -33211,6 +34303,48 @@
         "context": "toast: seven taps on the version unlocked them"
       }
     },
+    "ui:equip/auto": {
+      "key": "ui:equip/auto",
+      "id": "description-ui-equip-auto",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fe3d6c337872527f6138a984432c4f3af9b742c425d5a2ca3de06fc941994e1f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Auto-equip best ({n})",
+        "context": "Equip tab button"
+      }
+    },
+    "ui:equip/bag": {
+      "key": "ui:equip/bag",
+      "id": "description-ui-equip-bag",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fcf99c3a8d6f88c6ea9ab2236c2b66f66694df30ab1ed301b682cb037869ce8a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{slot} — your bag",
+        "context": "Equip tab section"
+      }
+    },
+    "ui:equip/best-gear-on": {
+      "key": "ui:equip/best-gear-on",
+      "id": "description-ui-equip-best-gear-on",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5bf28fbb66733a7d096bc5f91021cf7a0c88efa8ea992495194f2ac9dbfb08be",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Best gear on",
+        "context": "Equip tab button"
+      }
+    },
     "ui:equip/best-on": {
       "key": "ui:equip/best-on",
       "id": "description-ui-equip-best-on",
@@ -33225,6 +34359,76 @@
         "context": "toast: Best gear on found nothing better"
       }
     },
+    "ui:equip/enchanted": {
+      "key": "ui:equip/enchanted",
+      "id": "description-ui-equip-enchanted",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:700d35827f3ddcd63d2dbf4d5ec4d44960afd9b8ed19ea45f3c5ca7edc74f64d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Enchanted: {name} — {text}",
+        "context": "Equip compare enchant"
+      }
+    },
+    "ui:equip/no-fit": {
+      "key": "ui:equip/no-fit",
+      "id": "description-ui-equip-no-fit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b93f975f1ea931a092bdd6744fe2be26e6d2f2ffa4a664e8c08d97c22b8c3355",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nothing in your bag fits this slot. Forge gear at the Blacksmith.",
+        "context": "Equip tab note"
+      }
+    },
+    "ui:equip/now": {
+      "key": "ui:equip/now",
+      "id": "description-ui-equip-now",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7b339f4153b4466aafd1cfaf6f6dffdb91522a14c8f26a891755e36c5e11c102",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Now: {name} — {text}",
+        "context": "Equip compare passive"
+      }
+    },
+    "ui:equip/plan-line": {
+      "key": "ui:equip/plan-line",
+      "id": "description-ui-equip-plan-line",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:71b04c15dc9dfb805188974d7ab76b78cd7e9ae5fcefb78318ca132bf75058c7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{slot}: {name}",
+        "context": "Equip tab auto-equip plan line"
+      }
+    },
+    "ui:equip/remove": {
+      "key": "ui:equip/remove",
+      "id": "description-ui-equip-remove",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ba2d46c19e31f3fb7c98f975538659d5e90b6ce981284a6895735da8c83c8244",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Remove",
+        "context": "Equip tab row"
+      }
+    },
     "ui:equip/tap-again": {
       "key": "ui:equip/tap-again",
       "id": "description-ui-equip-tap-again",
@@ -33237,6 +34441,20 @@
       "payload": {
         "short": "Tap again to equip",
         "context": "toast: the first tap on an item previews it"
+      }
+    },
+    "ui:equip/then": {
+      "key": "ui:equip/then",
+      "id": "description-ui-equip-then",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2f1d5ed41fe2ca9a8380ae7c76ec2a388fb465f1cd218857c5382bb342f7e393",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Then: {name} — {text}",
+        "context": "Equip compare passive"
       }
     },
     "ui:feedback/empty": {
@@ -33307,6 +34525,244 @@
       "payload": {
         "short": "WANDERER",
         "context": "tag over a wanderer"
+      }
+    },
+    "ui:hero/armor-sets": {
+      "key": "ui:hero/armor-sets",
+      "id": "description-ui-hero-armor-sets",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6abf50b5fcdbbf418c700a1b36e27726598b2a0deaadff6ea70502a8794fb7e5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Armor sets",
+        "context": "Status sheet section"
+      }
+    },
+    "ui:hero/base": {
+      "key": "ui:hero/base",
+      "id": "description-ui-hero-base",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ad57edc2c329ecf8ae9dea431a7528bb66a3bd1910f3c0dda020684deab6d1b1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Base",
+        "context": "Status sheet stat column"
+      }
+    },
+    "ui:hero/change-look": {
+      "key": "ui:hero/change-look",
+      "id": "description-ui-hero-change-look",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c8df458f349d3867991c775ab5533152551c7c685b9fbe216fd6dc7fc43ad018",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Change look",
+        "context": "Status sheet button"
+      }
+    },
+    "ui:hero/gear": {
+      "key": "ui:hero/gear",
+      "id": "description-ui-hero-gear",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3358fdbcbadea77cc24d152982ab06b80220ebd1699f04288b60c23c3b30ce44",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Gear",
+        "context": "Status sheet stat column and section"
+      }
+    },
+    "ui:hero/hp": {
+      "key": "ui:hero/hp",
+      "id": "description-ui-hero-hp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cd8ed7989b86312ce0c6c6340ebead35df66af87dcf4959f9b1637f24d07c0e3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "HP  {n} / {max}",
+        "context": "Status sheet heading"
+      }
+    },
+    "ui:hero/known": {
+      "key": "ui:hero/known",
+      "id": "description-ui-hero-known",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9b152f3aa13f7e6a41dd6dae5697971e576a85733ce793fadeea73a693bcd26e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Known abilities ({n})",
+        "context": "Status sheet section"
+      }
+    },
+    "ui:hero/level": {
+      "key": "ui:hero/level",
+      "id": "description-ui-hero-level",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0a016fe8220ddd76676793c41d48530758a3db498f3fe087c218b1feb9b9b05d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Level {n}",
+        "context": "Status sheet heading"
+      }
+    },
+    "ui:hero/lore": {
+      "key": "ui:hero/lore",
+      "id": "description-ui-hero-lore",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4009df3231fb4a7b6c8332595d0238011dd92e874057ae4656af2ccc04d0dd47",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Lore",
+        "context": "Status sheet section"
+      }
+    },
+    "ui:hero/next-xp": {
+      "key": "ui:hero/next-xp",
+      "id": "description-ui-hero-next-xp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f3f631f1c0d42c36e84fd27ceaaf13791c03c5bc9c431f206647f0a58c73a7ee",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Next: {n} XP",
+        "context": "Status sheet caption"
+      }
+    },
+    "ui:hero/no-profs": {
+      "key": "ui:hero/no-profs",
+      "id": "description-ui-hero-no-profs",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f68b05812b6bb18be0dd50f3a9e588f2915e7ec887145df952bc5fb0a02ab47f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "None yet — unlocked through skill-tree passives (Heavy Armor Proficiency, Martial Weapons, Arcane Focus).",
+        "context": "Status sheet note"
+      }
+    },
+    "ui:hero/no-sets": {
+      "key": "ui:hero/no-sets",
+      "id": "description-ui-hero-no-sets",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0f93dc88cfb932d6508693cc8a461c30f0801ad51228a2b37b5946ab40d8aff5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No set pieces worn. Two or five pieces of one named set unlock its bonuses.",
+        "context": "Status sheet note"
+      }
+    },
+    "ui:hero/none-learned": {
+      "key": "ui:hero/none-learned",
+      "id": "description-ui-hero-none-learned",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1155454203d796a2f19ab1fd791da6289a270eabbde289134028e71be9e125fe",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "None learned yet.",
+        "context": "Status sheet note"
+      }
+    },
+    "ui:hero/proficiencies": {
+      "key": "ui:hero/proficiencies",
+      "id": "description-ui-hero-proficiencies",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fa87cd0f832d16392e9defb78e4dae73fd0a95a3a5c10d6dbd9410d0129ddc99",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Proficiencies",
+        "context": "Status sheet section"
+      }
+    },
+    "ui:hero/skill-points": {
+      "key": "ui:hero/skill-points",
+      "id": "description-ui-hero-skill-points",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7779b3001f3e937c88d52fd8b424e96cf811b13e8209d717f361c00657fa036f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Skill points: {n}",
+        "context": "Status sheet caption"
+      }
+    },
+    "ui:hero/talents": {
+      "key": "ui:hero/talents",
+      "id": "description-ui-hero-talents",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:61f901daf7867b9f59e26bf9386e2aedff8458034348af6ec01341fabf6b9e7a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Talents",
+        "context": "Status sheet stat column"
+      }
+    },
+    "ui:hero/total": {
+      "key": "ui:hero/total",
+      "id": "description-ui-hero-total",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:46a28d9dbfc58b4ad1ebd4ca964f1d7a53a3d7463acbfa8a6c5ee8bbc6dff74e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Total",
+        "context": "Status sheet stat column"
+      }
+    },
+    "ui:hero/weapon": {
+      "key": "ui:hero/weapon",
+      "id": "description-ui-hero-weapon",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:67e3f52ee03c4014f04af9d65ed31b7deff8905d24f758cd5936d40733af7d1f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Weapon",
+        "context": "Status sheet gear field"
       }
     },
     "ui:hub/break-camp": {
@@ -36387,6 +37843,48 @@
       "payload": {
         "short": "{hero} · in the smoke until your next turn",
         "context": "battle description panel row: a vanished hero"
+      }
+    },
+    "ui:party/active": {
+      "key": "ui:party/active",
+      "id": "description-ui-party-active",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4bc2d20eeba7aa3ff8460897d1b1bc96569b32a219644a2e3aa929b887c0ec86",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Active party {n}/{max}",
+        "context": "Party tab title"
+      }
+    },
+    "ui:party/hp": {
+      "key": "ui:party/hp",
+      "id": "description-ui-party-hp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3a1d5bdf2a1e0e1cbceff1ff3e66dcf0b28b80bb48d21b9d76f651f946ab68d5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "HP {n}",
+        "context": "Party card"
+      }
+    },
+    "ui:party/reserve": {
+      "key": "ui:party/reserve",
+      "id": "description-ui-party-reserve",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b0d449938067fffd005aa616912a9ce072637239d7968f7f12ee4a06e47e5a56",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Reserve",
+        "context": "Party tab section"
       }
     },
     "ui:pause-dev/heal": {

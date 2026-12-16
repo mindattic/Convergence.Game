@@ -74,7 +74,7 @@ namespace Convergence.App
             who.style.flexShrink = 1;
             who.style.minWidth = 0;
             Ui.Name(C.TryClass(h.ClassId)?.Name ?? h.ClassId, who);
-            Ui.Caption("Their Abilities sheet in battle", who, "dim").style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
+            Ui.Caption(UiText.Get("abtree/caption"), who, "dim").style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             Ui.IconButton(RowKind.Close, () => CloseTree(true), head).name = "abtree-close";
 
             Ui.Tabs(ActionTree.Tabs, treeTab, i => { treeTab = i; picked = target = null; RenderTree(); }, sh).name = "abtree-tabs";
@@ -84,7 +84,7 @@ namespace Convergence.App
             var list = Ui.List(sh);
             list.name = "abtree-list";
             list.style.flexGrow = 1;
-            if (tab.Children.Count == 0) Ui.Empty($"No {tab.Name.ToLowerInvariant()} on the bar yet.", list);
+            if (tab.Children.Count == 0) Ui.Empty(UiText.Get("abtree/none", ("group", tab.Name.ToLowerInvariant())), list);
             foreach (var c in tab.Children)
             {
                 if (c.IsMove) { TreeMove(list, h, c, pins.Contains(c.Key), false); continue; }
@@ -101,7 +101,7 @@ namespace Convergence.App
             var tools = Ui.Actions(sh);
             tools.name = "abtree-tools";
             tools.style.flexWrap = Wrap.Wrap;
-            RowIcon.IconButton("New folder", RowKind.New, () => NameFolder(null), "btn--small", tools).name = "abtree-new-folder";
+            RowIcon.IconButton(UiText.Get("abtree/new-folder"), RowKind.New, () => NameFolder(null), "btn--small", tools).name = "abtree-new-folder";
 
             // The tab's top level, as ActionLayout counts it: every folder and loose move, pins left out.
             var root = tab.Children.Where(c => !(c.IsMove && pins.Contains(c.Key))).ToList();
@@ -110,7 +110,7 @@ namespace Convergence.App
             if (folder == null && move == null)
             {
                 picked = target = null;
-                Ui.Note("Pick a folder or a move to arrange it.", sh).name = "abtree-hint";
+                Ui.Note(UiText.Get("abtree/hint"), sh).name = "abtree-hint";
                 return;
             }
             int t = treeTab;
@@ -118,10 +118,10 @@ namespace Convergence.App
             {
                 int r = root.IndexOf(folder);
                 Shift(tools, r > 0, r + 1 < root.Count, d => EditTree(l => l.MoveRoot(t, r, r + d)));
-                RowIcon.IconButton("Rename", RowKind.Text, () => NameFolder(folder.Name), "btn--small", tools).name = "abtree-rename";
+                RowIcon.IconButton(UiText.Get("abtree/rename"), RowKind.Text, () => NameFolder(folder.Name), "btn--small", tools).name = "abtree-rename";
                 string name = folder.Name;
-                RowIcon.IconButton("Remove folder", RowKind.Close, () => { picked = null; EditTree(l => l.RemoveFolder(t, name)); }, "btn--small", tools, confirmTap: true).name = "abtree-remove";
-                Ui.Note(folder.Children.Count == 0 ? "Removing it leaves nothing behind." : "Removing it keeps its moves here, loose.", sh).name = "abtree-hint";
+                RowIcon.IconButton(UiText.Get("abtree/remove-folder"), RowKind.Close, () => { picked = null; EditTree(l => l.RemoveFolder(t, name)); }, "btn--small", tools, confirmTap: true).name = "abtree-remove";
+                Ui.Note(UiText.Get(folder.Children.Count == 0 ? "abtree/remove-empty" : "abtree/remove-loose"), sh).name = "abtree-hint";
                 return;
             }
 
@@ -149,8 +149,8 @@ namespace Convergence.App
                 int r = root.IndexOf(move);
                 Shift(tools, r > 0, r + 1 < root.Count, d => EditTree(l => l.MoveRoot(t, r, r + d)));
             }
-            Ui.Chip(pinned ? "Pinned" : "Pin", tools, onClick: () => EditTree(l => l.Pin(key, !pinned)), selected: pinned, name: "abtree-pin");
-            if (pinned) { Ui.Note("Pinned moves sit at the top of Abilities. Unpin it to file it in a folder.", sh).name = "abtree-hint"; return; }
+            Ui.Chip(UiText.Get(pinned ? "abtree/pinned" : "abtree/pin"), tools, onClick: () => EditTree(l => l.Pin(key, !pinned)), selected: pinned, name: "abtree-pin");
+            if (pinned) { Ui.Note(UiText.Get("abtree/pinned-hint"), sh).name = "abtree-hint"; return; }
 
             // Select then confirm: a chip picks where it goes (pressed in), Move files it there.
             string at = home?.Name ?? "";
@@ -158,16 +158,16 @@ namespace Convergence.App
             dest.name = "abtree-dest";
             dest.style.flexWrap = Wrap.Wrap;
             dest.style.alignItems = Align.Center;
-            Ui.Caption("File in", dest, "dim").style.marginRight = Space.S16;
+            Ui.Caption(UiText.Get("abtree/file-in"), dest, "dim").style.marginRight = Space.S16;
             void Dest(string label, string where, string id)
             {
                 var chip = Ui.Chip(label, dest, onClick: () => { target = where == at ? null : where; RenderTree(); },
                     selected: target == where, tone: where == at ? "dim" : null, name: id);
                 Ui.Margin(chip, right: Space.S8, bottom: Space.S8);
             }
-            Dest("Top level", "", "abtree-to-top");
+            Dest(UiText.Get("abtree/top-level"), "", "abtree-to-top");
             foreach (var f in root.Where(c => !c.IsMove)) Dest(f.Name, f.Name, "abtree-to-" + Slug(f.Name));
-            var go = RowIcon.IconButton("Move", RowKind.Confirm, () =>
+            var go = RowIcon.IconButton(UiText.Get("battle/move"), RowKind.Confirm, () =>
             {
                 string where = target;
                 target = null;
@@ -180,11 +180,11 @@ namespace Convergence.App
         /// <summary>Move up and Move down, the bar's arrows turned upright; <paramref name="by"/> gets −1 or +1.</summary>
         private static void Shift(VisualElement tools, bool up, bool down, Action<int> by)
         {
-            var u = RowIcon.IconButton("Move up", RowKind.Back, () => by(-1), "btn--small", tools);
+            var u = RowIcon.IconButton(UiText.Get("abtree/up"), RowKind.Back, () => by(-1), "btn--small", tools);
             u.name = "abtree-up";
             u.Q(className: RowIcon.Class).style.rotate = new Rotate(90);
             Ui.SetEnabled(u, up);
-            var d = RowIcon.IconButton("Move down", RowKind.Enter, () => by(1), "btn--small", tools);
+            var d = RowIcon.IconButton(UiText.Get("abtree/down"), RowKind.Enter, () => by(1), "btn--small", tools);
             d.name = "abtree-down";
             d.Q(className: RowIcon.Class).style.rotate = new Rotate(90);
             Ui.SetEnabled(d, down);
@@ -210,7 +210,7 @@ namespace Convergence.App
             var name = Ui.Text(f.Name, "kit-text grow", row);
             name.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             name.style.flexShrink = 1;
-            Ui.Caption(f.Children.Count == 1 ? "1 move" : $"{f.Children.Count} moves", row, "dim");
+            Ui.Caption(UiText.Get(f.Children.Count == 1 ? "abtree/moves-one" : "abtree/moves", ("n", f.Children.Count)), row, "dim");
         }
 
         /// <summary>A move, under its folder when it has one.</summary>
@@ -223,7 +223,7 @@ namespace Convergence.App
             var name = Ui.Text(m.Name, "kit-text grow", row);
             name.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             name.style.flexShrink = 1;
-            if (pinned) Ui.Caption("Pinned", row, "gold");
+            if (pinned) Ui.Caption(UiText.Get("abtree/pinned"), row, "gold");
         }
 
         /// <summary>A tap picks a row (pressed in); a tap on the picked row lets it go.</summary>
@@ -245,15 +245,15 @@ namespace Convergence.App
             var layout = ActionLayout.Capture(Tree(Hero), Hero.Actions?.Pins);
             VisualElement veil = null;
             Action cancel = () => veil.RemoveFromHierarchy();
-            var w = Ui.Modal(from == null ? "New folder" : "Rename folder", cancel, "abtree-name-window");
+            var w = Ui.Modal(UiText.Get(from == null ? "abtree/new-folder" : "abtree/rename-folder"), cancel, "abtree-name-window");
             veil = w.parent;
             var field = Ui.Input("abtree-name", from, w, ActionLayout.MaxName);
             var note = Ui.Note("", w);
             note.name = "abtree-name-note";
             note.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2813: one line, the shared Marquee scrolls any overflow
             var row = Ui.ModalActions(w);
-            RowIcon.IconButton("Cancel", RowKind.Close, cancel, null, row).name = "abtree-name-cancel";
-            var ok = RowIcon.IconButton(from == null ? "Make" : "Rename", RowKind.Confirm, () =>
+            RowIcon.IconButton(UiText.Get("common/cancel"), RowKind.Close, cancel, null, row).name = "abtree-name-cancel";
+            var ok = RowIcon.IconButton(UiText.Get(from == null ? "abtree/make" : "abtree/rename"), RowKind.Confirm, () =>
             {
                 var name = layout.CheckName(t, field.value, from);
                 if (name == null) return;
@@ -267,9 +267,9 @@ namespace Convergence.App
             {
                 var name = layout.CheckName(t, field.value, from);
                 Ui.SetEnabled(ok, name != null);
-                note.text = name != null ? $"{name.Length} of {ActionLayout.MaxName} letters"
-                    : string.IsNullOrWhiteSpace(field.value) ? $"Give it a name, up to {ActionLayout.MaxName} letters."
-                    : $"{ActionTree.Tabs[t]} already has a folder called {field.value.Trim()}.";
+                note.text = name != null ? UiText.Get("abtree/name-count", ("n", name.Length), ("max", ActionLayout.MaxName))
+                    : string.IsNullOrWhiteSpace(field.value) ? UiText.Get("abtree/name-ask", ("max", ActionLayout.MaxName))
+                    : UiText.Get("abtree/name-taken", ("tab", ActionTree.Tabs[t]), ("name", field.value.Trim()));
             }
             field.RegisterValueChangedCallback(_ => Check());
             Check();

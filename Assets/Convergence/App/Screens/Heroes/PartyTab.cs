@@ -19,14 +19,14 @@ namespace Convergence.App
 
         public override void BuildBody(VisualElement body)
         {
-            var list = Ui.ListPanel(body, $"Active party {S.Party.Count}/{Progression.MaxPartySize}", out var scroll, "party-list");
+            var list = Ui.ListPanel(body, UiText.Get("party/active", ("n", S.Party.Count), ("max", Progression.MaxPartySize)), out var scroll, "party-list");
             Ui.TopAligned(scroll); // GG-T2417: cards from the top at their own pitch, never capped into the next card
             linked = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach (var h in S.Party.Select(S.Hero).Where(h => h != null)) HeroCard(list, h, true);
             var reserve = S.Roster.Where(h => !S.Party.Contains(h.ClassId)).OrderBy(h => h.ClassId).ToList();
             if (reserve.Count > 0)
             {
-                Ui.Section("Reserve", list).name = "party-reserve";
+                Ui.Section(UiText.Get("party/reserve"), list).name = "party-reserve";
                 foreach (var h in reserve) HeroCard(list, h, false);
             }
             BondsUi.PairLines(C, S, list);
@@ -48,10 +48,10 @@ namespace Convergence.App
             var facts = Ui.El("row", col);
             facts.name = "party-facts";
             var lv = RowIcon.Line("stat-level", facts);
-            Ui.Caption($"Lv {u.Level}", lv);
+            Ui.Caption(UiText.Get("common/level", ("n", u.Level)), lv);
             Ui.Margin(lv, right: Space.S24);
             var hpLine = RowIcon.Line("stat-hp", facts);
-            Ui.Caption($"HP {u.MaxHp}", hpLine);
+            Ui.Caption(UiText.Get("party/hp", ("n", u.MaxHp)), hpLine);
             TrueWoundUi.Pip(hpLine, C, h, u.MaxHp); // GG-T2748 (§34.7): the wound pip, its own tap (not the card's)
             GlossaryText.Create(Glossary.LimitTerms(C.Class(h.ClassId).Card, linked), "kit-text dim", col);
             if (active) PartyBoards.Row(C, S, h, col); // GG-T1891: the bar and a tap-through to the board, in place of the mini boards

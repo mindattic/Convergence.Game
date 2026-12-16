@@ -16,7 +16,7 @@ namespace Convergence.App
     {
         private int slot;
         private int tab = -1;
-        private static readonly string[] SubTabs = { "Known", "Items", "Passives", "Locked" };
+        private static string[] SubTabs => new[] { UiText.Get("abilities/tab/known"), UiText.Get("abilities/tab/items"), UiText.Get("abilities/tab/passives"), UiText.Get("abilities/locked") };
 
         public AbilitiesTab(int subTab = -1) { tab = subTab; }
         public override string Id => "abilities";
@@ -41,7 +41,7 @@ namespace Convergence.App
             var h = Hero;
             Abilities.PadBar(h); // GG-T2576: a short bar reads as empty slots, never past its end
             int unlocked = Progression.UnlockedSlots(S);
-            var barW = Ui.Panel(body, "Battle bar", false, "abilities-bar");
+            var barW = Ui.Panel(body, UiText.Get("abilities/bar"), false, "abilities-bar");
             var bar = Ui.El("row", barW);
             // Edge = row padding + cell margin = gap between cells = 24 (POL-C8 equal gutters; POL-C3 24 px between targets).
             Ui.Pad(bar, left: Space.TargetHalfGap, right: Space.TargetHalfGap);
@@ -60,33 +60,33 @@ namespace Convergence.App
                 if (i >= unlocked)
                 {
                     Ui.Margin(cell.KindIcon(RowKind.Locked), right: Space.S0);
-                    Ui.Caption("Locked", cell, "dim");
+                    Ui.Caption(UiText.Get("abilities/locked"), cell, "dim");
                     cell.style.opacity = Dim.Row;
                     continue;
                 }
                 var entry = h.Bar[i];
                 var label = EntryName(entry);
                 Ui.Margin(cell.KindIcon(RowKind.Ability, EntryIcon(entry)), right: Space.S0); // GG-T750 (§26.7): an empty slot shows the Ability emblem
-                if (label == null) { var t = Ui.Caption("Empty", cell, "dim"); t.style.unityTextAlign = TextAnchor.MiddleCenter; }  // GG-T1874: filled slots are icon-only (as in battle, GG-T1819); the full name is under the bar
+                if (label == null) { var t = Ui.Caption(UiText.Get("common/empty"), cell, "dim"); t.style.unityTextAlign = TextAnchor.MiddleCenter; }  // GG-T1874: filled slots are icon-only (as in battle, GG-T1819); the full name is under the bar
                 InspectCard.Attach(cell, b => InspectEntry(b, entry));
                 Ui.Tappable(cell, () => { slot = idx; Refresh(); });
             }
             var slotName = slot < unlocked ? EntryName(h.Bar[slot]) : null;
             bool swap = slotName != null && h.Bar[slot].StartsWith("weapon:");
-            Ui.Para(slotName == null ? $"Slot {slot + 1}: empty" : $"Slot {slot + 1}: {slotName}", swap ? RowIcon.Line("battle-weapon-swap", barW) : barW, "gold").name = "abilities-slot-name";
+            Ui.Para(slotName == null ? UiText.Get("abilities/slot-empty", ("n", slot + 1)) : UiText.Get("abilities/slot", ("n", slot + 1), ("name", slotName)), swap ? RowIcon.Line("battle-weapon-swap", barW) : barW, "gold").name = "abilities-slot-name";
             // GG-T298: what this hero does when it joins a pincer as a supporter.
             var support = GlossaryText.Create(Convergence.Core.Rules.SupportText.Describe(C, C.Class(h.ClassId).Support), "kit-text gold", barW);
             support.name = "abilities-support";
-            Ui.Para("Pick a slot, then choose what goes in it — or move it along the bar.", barW, "dim");
+            Ui.Para(UiText.Get("abilities/bar-hint"), barW, "dim");
             var tools = Ui.Actions(barW);
-            var left = RowIcon.IconButton("Move left", RowKind.Back, () => { var r = Abilities.Swap(S, h, slot, slot - 1); if (r.Ok) slot--; Done(r); }, "btn--small", tools);
+            var left = RowIcon.IconButton(UiText.Get("abilities/move-left"), RowKind.Back, () => { var r = Abilities.Swap(S, h, slot, slot - 1); if (r.Ok) slot--; Done(r); }, "btn--small", tools);
             left.name = "bar-move-left";
             Ui.SetEnabled(left, slot > 0 && slot < unlocked);
-            var right = RowIcon.IconButton("Move right", RowKind.Enter, () => { var r = Abilities.Swap(S, h, slot, slot + 1); if (r.Ok) slot++; Done(r); }, "btn--small", tools);
+            var right = RowIcon.IconButton(UiText.Get("abilities/move-right"), RowKind.Enter, () => { var r = Abilities.Swap(S, h, slot, slot + 1); if (r.Ok) slot++; Done(r); }, "btn--small", tools);
             right.name = "bar-move-right";
             Ui.SetEnabled(right, slot + 1 < unlocked);
-            RowIcon.IconButton("Arrange sheet", RowKind.Menu, OpenTree, "btn--small", tools).name = "abtree-open"; // GG-T2159: the battle Abilities sheet's folders, order and pins
-            var hex = RowIcon.IconButton("Skill Hex", RowKind.Ability, OpenSkillHex, "btn--small", tools, false);
+            RowIcon.IconButton(UiText.Get("abilities/arrange"), RowKind.Menu, OpenTree, "btn--small", tools).name = "abtree-open"; // GG-T2159: the battle Abilities sheet's folders, order and pins
+            var hex = RowIcon.IconButton(UiText.Get("abilities/skill-hex"), RowKind.Ability, OpenSkillHex, "btn--small", tools, false);
             hex.name = "abilities-skillhex"; // GG-T2851: in place of the Talents sub-tab
             Ui.TapTip(hex, "skill_board", acts: true);
 
@@ -94,7 +94,7 @@ namespace Convergence.App
             var list = Ui.List(Ui.Panel(body, fill: true)).contentContainer;
             if (tab == PassivesTab) { Passives(h, list); return; }
             if (tab == LockedTab) { Locked(h, list); return; }
-            if (slot < unlocked && h.Bar[slot] != null) Ui.MenuRow("Clear slot", "", () => Done(Abilities.Assign(C, S, h, slot, null)), list).KindIcon(RowKind.Close);
+            if (slot < unlocked && h.Bar[slot] != null) Ui.MenuRow(UiText.Get("abilities/clear-slot"), "", () => Done(Abilities.Assign(C, S, h, slot, null)), list).KindIcon(RowKind.Close);
             if (tab == 0)
             {
                 // GG-T1043: the bar picks from the abilities the hero owns (known, or on its owned skill hexagon nodes) —
@@ -113,12 +113,12 @@ namespace Convergence.App
             else if (tab == 1)
             {
                 var items = S.Inventory.Where(kv => kv.Value > 0).Select(kv => C.TryItem(kv.Key)).Where(i => i != null && (i.Type == ItemType.Consumable || i.Slot == EquipmentSlot.Weapon)).ToList();
-                if (items.Count == 0) Ui.Empty("No battle items. Buy potions from the Merchant.", list);
+                if (items.Count == 0) Ui.Empty(UiText.Get("abilities/no-items"), list);
                 foreach (var it in items)
                 {
                     var item = it;
                     bool weapon = item.Slot == EquipmentSlot.Weapon;
-                    ItemUi.Row(item, weapon ? "swap in battle" : $"×{S.Count(item.Id)}", () => Done(Abilities.Assign(C, S, h, slot, (weapon ? "weapon:" : "item:") + item.Id)), list, slot < unlocked, rowName: "item-" + item.Id);
+                    ItemUi.Row(item, weapon ? UiText.Get("abilities/swap") : $"×{S.Count(item.Id)}", () => Done(Abilities.Assign(C, S, h, slot, (weapon ? "weapon:" : "item:") + item.Id)), list, slot < unlocked, rowName: "item-" + item.Id);
                 }
             }
         }
@@ -146,10 +146,10 @@ namespace Convergence.App
                 if (a == null || h.Known.Contains(a.Id) || PassiveLoadout.IsInnate(C, h, a.Id) || !seen.Add(a.Id)) return;
                 var sources = new List<string>();
                 foreach (var tome in C.Items.Values.Where(i => i.Type == ItemType.Tome && string.Equals(i.TeachesAbility, a.Id, StringComparison.OrdinalIgnoreCase)))
-                    sources.Add($"{tome.Name}: {string.Join(", ", TomeFoundAt(tome.Id).DefaultIfEmpty("not found anywhere yet"))}");
+                    sources.Add(UiText.Get("abilities/tome-source", ("name", tome.Name), ("where", string.Join(", ", TomeFoundAt(tome.Id).DefaultIfEmpty(UiText.Get("abilities/not-found"))))));
                 var boardPt = SkillHexProgress.Board(C)?.FindAbility(a.Id);
-                if (boardPt != null) sources.Add($"Talents - {SkillHexProgress.Board(C).Price(boardPt.Value)} SP");
-                if (sources.Count == 0) sources.Add("Not taught anywhere yet");
+                if (boardPt != null) sources.Add(UiText.Get("abilities/talents-source", ("n", SkillHexProgress.Board(C).Price(boardPt.Value))));
+                if (sources.Count == 0) sources.Add(UiText.Get("abilities/not-taught"));
                 result.Add(new LockedSkill { Ability = a, Kit = kit, Sources = sources });
             }
             foreach (var id in Progression.KitAbilities(C, def)) Add(id, true);
@@ -166,16 +166,16 @@ namespace Convergence.App
         private List<string> TomeFoundAt(string itemId)
         {
             var found = new List<string>();
-            foreach (var q in C.QuestOrder) if (q.RewardItem == itemId) found.Add($"quest {q.Name}");
-            foreach (var b in C.Bounties.Values.OrderBy(b => b.Id, StringComparer.Ordinal)) if (b.RewardItem == itemId) found.Add($"bounty {b.Name}");
-            foreach (var t in C.Campaign.Themes) if (t.MilestoneReward == itemId) found.Add($"clearing {t.Name}");
-            if (C.TryItem(itemId)?.SoldByVendor == true) found.Add("the Merchant");
+            foreach (var q in C.QuestOrder) if (q.RewardItem == itemId) found.Add(UiText.Get("abilities/found-quest", ("name", q.Name)));
+            foreach (var b in C.Bounties.Values.OrderBy(b => b.Id, StringComparer.Ordinal)) if (b.RewardItem == itemId) found.Add(UiText.Get("abilities/found-bounty", ("name", b.Name)));
+            foreach (var t in C.Campaign.Themes) if (t.MilestoneReward == itemId) found.Add(UiText.Get("abilities/found-clearing", ("name", t.Name)));
+            if (C.TryItem(itemId)?.SoldByVendor == true) found.Add(UiText.Get("abilities/found-merchant"));
             var tables = new HashSet<string>(C.DropTables.Values.Where(t => t.Entries.Any(e => e.Item == itemId)).Select(t => t.Id), StringComparer.OrdinalIgnoreCase);
             var foes = C.Classes.Values.Where(d => d.Team == Team.Enemy && d.DropTable != null && tables.Contains(d.DropTable))
                 .Select(d => d.Name).Distinct().OrderBy(n => n, StringComparer.Ordinal).ToList();
-            if (foes.Count > 0) found.Add("dropped by " + string.Join(", ", foes.Take(3)) + (foes.Count > 3 ? $" and {foes.Count - 3} more" : ""));
+            if (foes.Count > 0) found.Add(foes.Count > 3 ? UiText.Get("abilities/found-drops-more", ("foes", string.Join(", ", foes.Take(3))), ("n", foes.Count - 3)) : UiText.Get("abilities/found-drops", ("foes", string.Join(", ", foes))));
             foreach (var chest in C.Items.Values.Where(i => i.Type == ItemType.Chest && i.OpensTable != null && tables.Contains(i.OpensTable)).OrderBy(i => i.Id, StringComparer.Ordinal))
-                found.Add($"a {chest.Name}");
+                found.Add(UiText.Get("abilities/found-chest", ("name", chest.Name)));
             return found;
         }
 
@@ -185,12 +185,12 @@ namespace Convergence.App
         private void Locked(HeroSave h, VisualElement list)
         {
             var locked = LockedSkills(h);
-            Ui.Para("A hero starts with two moves. The rest are bought from the trainer (Learn) or in Talents, or discovered as Tomes.", list, "dim");
-            if (locked.Count == 0) Ui.Empty("Nothing left to learn.", list);
+            Ui.Para(UiText.Get("abilities/locked-hint"), list, "dim");
+            if (locked.Count == 0) Ui.Empty(UiText.Get("abilities/nothing-left"), list);
             foreach (var l in locked)
             {
                 var ab = l.Ability;
-                var row = Ui.MenuRow(ab.Name, l.Kit ? "Own kit" : Abilities.IsHeroUsable(ab) ? KindLabel(ab) : "Passive", null, list);
+                var row = Ui.MenuRow(ab.Name, l.Kit ? UiText.Get("abilities/own-kit") : Abilities.IsHeroUsable(ab) ? KindLabel(ab) : UiText.Get("abilities/passive"), null, list);
                 row.KindIcon(RowKind.Ability, Art.AbilityIcon(ab));
                 row.name = "locked-" + ab.Id;
                 if (l.Kit) row.Q<Label>("value")?.AddToClassList("gold");
@@ -208,15 +208,15 @@ namespace Convergence.App
             var learned = PassiveLoadout.Learned(C, h);
             var on = PassiveLoadout.Active(C, h);
             int slots = PassiveLoadout.Slots(h), next = PassiveLoadout.NextSlotLevel(h);
-            var head = Ui.Section($"Learned passives on: {on.Count}/{slots}" + (next > 0 ? $"   ·   another slot at Lv {next}" : ""), list);
+            var head = Ui.Section((next > 0 ? UiText.Get("abilities/passives-on-next", ("n", on.Count), ("max", slots), ("level", next)) : UiText.Get("abilities/passives-on", ("n", on.Count), ("max", slots))), list);
             head.name = "passive-slots";
-            Ui.Para("Tap one to switch it on or off. Tomes come from quests, bounties, chests, theme clears and rare drops.", list, "dim");
-            if (learned.Count == 0) Ui.Empty("No learned passives yet.", list);
+            Ui.Para(UiText.Get("abilities/passives-hint"), list, "dim");
+            if (learned.Count == 0) Ui.Empty(UiText.Get("abilities/no-passives"), list);
             foreach (var a in learned)
             {
                 var ab = a;
                 bool active = on.Contains(a.Id);
-                var row = Ui.MenuRow(a.Name, active ? "On" : "Off", () => Done(PassiveLoadout.Toggle(C, h, ab.Id)), list);
+                var row = Ui.MenuRow(a.Name, UiText.Get(active ? "abilities/on" : "abilities/off"), () => Done(PassiveLoadout.Toggle(C, h, ab.Id)), list);
                 row.KindIcon(RowKind.Ability, Art.AbilityIcon(a));
                 row.name = "passive-" + a.Id;
                 row.Q<Label>("value").AddToClassList(active ? "good" : "dim");
@@ -226,11 +226,11 @@ namespace Convergence.App
             var innate = PassiveLoadout.Innate(C, h);
             if (innate.Count > 0)
             {
-                Ui.Section("Class passives — always on", list);
+                Ui.Section(UiText.Get("abilities/class-passives"), list);
                 foreach (var a in innate)
                 {
                     var ab = a;
-                    var row = Ui.MenuRow(a.Name, "Innate", null, list);
+                    var row = Ui.MenuRow(a.Name, UiText.Get("abilities/innate"), null, list);
                     row.KindIcon(RowKind.Ability, Art.AbilityIcon(a));
                     InspectCard.Attach(row, b => InspectCard.Ability(b, ab, wearer: C.TryClass(h.ClassId)), tap: true); // GG-T450
                     Sentence(a, list);
@@ -238,11 +238,11 @@ namespace Convergence.App
             }
             var tomes = S.Inventory.Where(kv => kv.Value > 0).Select(kv => C.TryItem(kv.Key))
                 .Where(i => i != null && i.Type == ItemType.Tome && Tomes.WhyNot(C, S, i.Id, h.ClassId) == null).ToList();
-            if (tomes.Count > 0) Ui.Section("Tomes in the bag", list);
+            if (tomes.Count > 0) Ui.Section(UiText.Get("abilities/tomes"), list);
             foreach (var t in tomes)
             {
                 var tome = t;
-                var row = ItemUi.Row(t, "Read", () =>
+                var row = ItemUi.Row(t, UiText.Get("abilities/read"), () =>
                 {
                     var r = Tomes.Teach(C, S, tome.Id, h.ClassId);
                     App.Toast(r.Message, 2.4f);
@@ -268,7 +268,7 @@ namespace Convergence.App
             return InspectCard.Ability(body, C.TryAbility(entry));
         }
 
-        private static string KindLabel(AbilityDef a) => a.Kind == AbilityKind.Skill ? (a.CooldownTurns > 0 ? $"Skill · CD {a.CooldownTurns}" : "Skill") : a.CastTime > 0 ? FormattableString.Invariant($"{a.CastTime:0.#}s") : "Instant";
+        private static string KindLabel(AbilityDef a) => a.Kind == AbilityKind.Skill ? (a.CooldownTurns > 0 ? UiText.Get("abilities/skill-cd", ("n", a.CooldownTurns)) : UiText.Get("hud/skill")) : a.CastTime > 0 ? UiText.Get("abilities/cast-secs", ("secs", FormattableString.Invariant($"{a.CastTime:0.#}"))) : UiText.Get("hud/instant");
 
         private string EntryName(string entry)
         {

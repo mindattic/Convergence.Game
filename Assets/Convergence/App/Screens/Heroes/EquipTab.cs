@@ -61,7 +61,7 @@ namespace Convergence.App
                 Ui.Text(ItemUi.SlotName(sl), "kit-tile-label " + TextFit.NoFitClass, tile);
                 var valueRow = it != null && (mastery || enchanted) ? Ui.El("icon-line", tile) : tile;
                 if (it != null && mastery) valueRow.Add(RowIcon.SetIcon("cur-masterwork", RowIcon.InlineClass));
-                var value = Ui.Text(it == null ? "Empty" : it.Name, "kit-tile-value " + TextFit.NoFitClass, valueRow);
+                var value = Ui.Text(it == null ? UiText.Get("common/empty") : it.Name, "kit-tile-value " + TextFit.NoFitClass, valueRow);
                 if (it != null && enchanted) valueRow.Add(RowIcon.SetIcon("itemcat-enchanted", RowIcon.InlineClass));
                 value.name = "value";
                 if (it != null) value.AddToClassList(Ui.RarityClass(it.Rarity));
@@ -78,12 +78,12 @@ namespace Convergence.App
                 // GG-T2416: a standard button across the row in both states; with nothing better in the bag a tap says so
                 // (it used to sit disabled and alone at the left, reading as broken).
                 var autoBtn = plan.Count == 0
-                    ? Ui.Button("Best gear on", () => App.Toast(UiText.Get("equip/best-on")), null, auto)
-                    : Ui.Button($"Auto-equip best ({plan.Count})", () => Done(AutoEquip.Apply(C, S, h), cue: "ui.equip"), null, auto, confirmTap: true);
+                    ? Ui.Button(UiText.Get("equip/best-gear-on"), () => App.Toast(UiText.Get("equip/best-on")), null, auto)
+                    : Ui.Button(UiText.Get("equip/auto", ("n", plan.Count)), () => Done(AutoEquip.Apply(C, S, h), cue: "ui.equip"), null, auto, confirmTap: true);
                 autoBtn.name = "equip-auto-best";
                 autoBtn.style.flexGrow = 1f;
                 foreach (var p in plan)
-                    Ui.Caption($"{ItemUi.SlotName(p.Slot)}: {p.Item.Name}", slotList.contentContainer, "gold");
+                    Ui.Caption(UiText.Get("equip/plan-line", ("slot", ItemUi.SlotName(p.Slot)), ("name", p.Item.Name)), slotList.contentContainer, "gold");
             }
 
             var cmp = Ui.Panel(slotList.contentContainer, null, false, "equip-compare");
@@ -99,13 +99,13 @@ namespace Convergence.App
             if (!string.IsNullOrEmpty(curItem?.PassiveName) || (!string.IsNullOrEmpty(thenItem?.PassiveName) && thenId != curId))
             {
                 if (!string.IsNullOrEmpty(curItem?.PassiveName))
-                    GlossaryText.Create($"Now: {curItem.PassiveName} — {curItem.PassiveDescription}", "kit-text dim", cmp);
+                    GlossaryText.Create(UiText.Get("equip/now", ("name", curItem.PassiveName), ("text", curItem.PassiveDescription)), "kit-text dim", cmp);
                 if (!string.IsNullOrEmpty(thenItem?.PassiveName) && thenId != curId)
-                    GlossaryText.Create($"Then: {thenItem.PassiveName} — {thenItem.PassiveDescription}", "kit-text gold", cmp);
+                    GlossaryText.Create(UiText.Get("equip/then", ("name", thenItem.PassiveName), ("text", thenItem.PassiveDescription)), "kit-text gold", cmp);
             }
             // GG-T179: the worn piece's armor enchant goes with it if it's swapped out.
             if (h.Armor.TryGetValue(slot, out var cur) && ArmorEnchanting.PassiveOf(C, cur.Enchant) is AbilityDef ench)
-                GlossaryText.Create($"Enchanted: {ench.Name} — {ench.Description}", "kit-text gold", RowIcon.Line("itemcat-enchanted", cmp));
+                GlossaryText.Create(UiText.Get("equip/enchanted", ("name", ench.Name), ("text", ench.Description)), "kit-text gold", RowIcon.Line("itemcat-enchanted", cmp));
             // GG-T182: set progress for the set(s) this slot's current and previewed pieces belong to — "2/5 → 3/5"
             // when the preview would change it, with each bonus tier lit once it's reached.
             if (Array.IndexOf(BattleEngine.ArmorSlots, slot) >= 0)
@@ -122,14 +122,14 @@ namespace Convergence.App
             }
 
             var list = slotList.contentContainer;
-            Ui.Section($"{ItemUi.SlotName(slot)} — your bag", list).name = "equip-bag";
+            Ui.Section(UiText.Get("equip/bag", ("slot", ItemUi.SlotName(slot))), list).name = "equip-bag";
             if (Equipment.Equipped(h, slot) != null)
-                Ui.MenuRow("Remove", "", () => Done(Equipment.Unequip(C, S, h, slot), cue: "ui.equip"), list).KindIcon(RowKind.Close);
+                Ui.MenuRow(UiText.Get("equip/remove"), "", () => Done(Equipment.Unequip(C, S, h, slot), cue: "ui.equip"), list).KindIcon(RowKind.Close);
             // GG-T52: the bag listing is shape-only (Equipment.Candidates with no hero) so a piece the hero
             // owns but isn't proficient in still shows up — locked, with the lock icon and the passive that would
             // unlock it — instead of silently disappearing as if it were never picked up.
             var cands = Equipment.Candidates(C, S, slot);
-            if (cands.Count == 0) Ui.Empty("Nothing in your bag fits this slot. Forge gear at the Blacksmith.", list);
+            if (cands.Count == 0) Ui.Empty(UiText.Get("equip/no-fit"), list);
             foreach (var it in cands)
             {
                 var item = it;
