@@ -33001,6 +33001,174 @@
         "context": "toast: writing settings failed"
       }
     },
+    "ui:shop/bare": {
+      "key": "ui:shop/bare",
+      "id": "description-ui-shop-bare",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cf6eacce96359fe6a58c85153712465177e72a2398ad242ec25d58c618376923",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The shelf is bare. Check back after your next battle.",
+        "context": "empty Bargain shelf"
+      }
+    },
+    "ui:shop/bargain": {
+      "key": "ui:shop/bargain",
+      "id": "description-ui-shop-bargain",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:76eb0657f24f14bd7527f53f41ba52a1e0345a7b302534c8f48c09b3e71e5435",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bargain",
+        "context": "the shop's used-gear shelf tab"
+      }
+    },
+    "ui:shop/buy-for": {
+      "key": "ui:shop/buy-for",
+      "id": "description-ui-shop-buy-for",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:be8bca677b95eabc8d26e3ee29ebd67cf8e055449932d2a0bfb3747bbca5109a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Buy for {gold}",
+        "context": "Bargain buy button"
+      }
+    },
+    "ui:shop/durability": {
+      "key": "ui:shop/durability",
+      "id": "description-ui-shop-durability",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2633ae83ca96c118a6800f48b288970c1e087fea18df4ec29faafc5123a0b385",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Durability {n}/{max}",
+        "context": "a Bargain offer's durability"
+      }
+    },
+    "ui:shop/item": {
+      "key": "ui:shop/item",
+      "id": "description-ui-shop-item",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5b65a2386d9797a87c4fc3faddbeba582fbe3ea36cc43438a8c06113666b9515",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "item",
+        "context": "fallback name for an unknown item in the cart"
+      }
+    },
+    "ui:shop/items": {
+      "key": "ui:shop/items",
+      "id": "description-ui-shop-items",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c344e2b76d65e8bd0f17dff4801ba490340957c3577a2ee55a9083416b4dbeef",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} items",
+        "context": "a mixed cart, inside the commit line"
+      }
+    },
+    "ui:shop/nothing-to-sell": {
+      "key": "ui:shop/nothing-to-sell",
+      "id": "description-ui-shop-nothing-to-sell",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:56cb2bd5e9a3a9ab08315f5a06f894770685c1b9e64be8f72d2bda2da07d46b9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nothing to sell.",
+        "context": "empty Sell list"
+      }
+    },
+    "ui:shop/own": {
+      "key": "ui:shop/own",
+      "id": "description-ui-shop-own",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3420cc386759107fe395ff892b454429496d81fc8403c0ccb70e37d1f17678b7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "own {n}",
+        "context": "how many of an item you have, under its price"
+      }
+    },
+    "ui:shop/owned": {
+      "key": "ui:shop/owned",
+      "id": "description-ui-shop-owned",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:708055127048cc367a7220e6c80367846e39d71754c18a9fd74ad96141be8776",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Already owned",
+        "context": "Bargain buy button when you own it"
+      }
+    },
+    "ui:shop/pay": {
+      "key": "ui:shop/pay",
+      "id": "description-ui-shop-pay",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:53c0d3acd4f01758702cb432ef7686b831629507018c67ea9e25ed2297db1de7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pay: {gold}",
+        "context": "Buy footer total"
+      }
+    },
+    "ui:shop/pick-piece": {
+      "key": "ui:shop/pick-piece",
+      "id": "description-ui-shop-pick-piece",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:528d01190aaf9b8c69a37395796fe64214eb507bd1771cd7983834747d02066a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pick a piece to see how worn it is.",
+        "context": "Bargain detail before one is picked"
+      }
+    },
+    "ui:shop/receive": {
+      "key": "ui:shop/receive",
+      "id": "description-ui-shop-receive",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:da2658c812a144c404a9f7f13985824b99d590d7fd908fe5c15152f6ad6771e8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Receive: {gold}",
+        "context": "Sell footer total"
+      }
+    },
     "ui:shop/restocks": {
       "key": "ui:shop/restocks",
       "id": "description-ui-shop-restocks",
@@ -33013,6 +33181,62 @@
       "payload": {
         "short": "The Merchant restocks {when}",
         "context": "toast: the shop's More stock row"
+      }
+    },
+    "ui:shop/sell-commit": {
+      "key": "ui:shop/sell-commit",
+      "id": "description-ui-shop-sell-commit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a89d45ed60bc764bf3e9ebafdf18b86f821c4037735be373128f3b951dc34741",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Sell {what} for {gold}",
+        "context": "confirm line on the Sell button"
+      }
+    },
+    "ui:shop/sold": {
+      "key": "ui:shop/sold",
+      "id": "description-ui-shop-sold",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4a3b1093843c7ed751155f07e3060b8d0916994faffe473c42b2c701fd44e53d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Sold",
+        "context": "a sold Bargain offer"
+      }
+    },
+    "ui:shop/sold-out": {
+      "key": "ui:shop/sold-out",
+      "id": "description-ui-shop-sold-out",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5b0bf0bff86b0805052536e22c0723f97ef9aaa93f20ed36d961041698bc9922",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Sold out.",
+        "context": "empty Buy list"
+      }
+    },
+    "ui:shop/used-warn": {
+      "key": "ui:shop/used-warn",
+      "id": "description-ui-shop-used-warn",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5a3f6bb17912549267830fd9092a8f037ae58eb68e4751229fd32738c96ea990",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Used gear: cheap now, but it can shatter mid-battle before you get a chance to repair it.",
+        "context": "Bargain detail warning"
       }
     },
     "ui:stage/no-battle": {
@@ -34919,6 +35143,34 @@
         "context": "the Manasmith's vendor page title and name"
       }
     },
+    "ui:vendor/aetherist/rate": {
+      "key": "ui:vendor/aetherist/rate",
+      "id": "description-ui-vendor-aetherist-rate",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:888743e26df5f8d137cdaf27c6bb80fe8ec2612374eea0d344249b9317d77193",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} {dust} refines into 1 {shard}. {dust} costs {gold} G a piece here —",
+        "context": "Manasmith rate note, first half"
+      }
+    },
+    "ui:vendor/aetherist/rate-shards": {
+      "key": "ui:vendor/aetherist/rate-shards",
+      "id": "description-ui-vendor-aetherist-rate-shards",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:70293d2e8882750dbcc45b68a9cebf9b8de4e4b0305ceaee0e0283d68d2fe5ae",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "buying {shards} outright at the {store} is the better rate; Dust is the free-play path, earned in battle.",
+        "context": "Manasmith rate note, second half; {store} is the shard store's name"
+      }
+    },
     "ui:vendor/aetherist/refine": {
       "key": "ui:vendor/aetherist/refine",
       "id": "description-ui-vendor-aetherist-refine",
@@ -35045,6 +35297,20 @@
         "context": "the Alchemist's vendor page title and name"
       }
     },
+    "ui:vendor/alchemist/rarer": {
+      "key": "ui:vendor/alchemist/rarer",
+      "id": "description-ui-vendor-alchemist-rarer",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:70049a6cd12da79341eee96d92b9d88d126c0938d5e73d653bc4b7aedd87de6b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "With a rarer reagent: {name}",
+        "context": "section on a brew that has a greater version"
+      }
+    },
     "ui:vendor/alchemist/talk": {
       "key": "ui:vendor/alchemist/talk",
       "id": "description-ui-vendor-alchemist-talk",
@@ -35057,6 +35323,118 @@
       "payload": {
         "short": "Ask the Alchemist about his work.",
         "context": "caption on the Alchemist's Talk row"
+      }
+    },
+    "ui:vendor/blacksmith/all-sound": {
+      "key": "ui:vendor/blacksmith/all-sound",
+      "id": "description-ui-vendor-blacksmith-all-sound",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a1eb6ed736fb53f57efa573128d0ee6c1a4b037133b2ec577e3821c09828e5ad",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "All gear sound ({n} pieces at full durability)",
+        "context": "empty Repair list, several pieces"
+      }
+    },
+    "ui:vendor/blacksmith/all-sound-one": {
+      "key": "ui:vendor/blacksmith/all-sound-one",
+      "id": "description-ui-vendor-blacksmith-all-sound-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1515dbd3b109aa91e88c4d3fb919215c01d9b10bd90a2917a5b962aa1261a7aa",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "All gear sound ({n} piece at full durability)",
+        "context": "empty Repair list, one piece"
+      }
+    },
+    "ui:vendor/blacksmith/breaks-into": {
+      "key": "ui:vendor/blacksmith/breaks-into",
+      "id": "description-ui-vendor-blacksmith-breaks-into",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1b299743bd113455cfcbbcaf8acf9f0228ddee79b509e34587ae93bec77aa18c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Breaks into {yields}.",
+        "context": "salvage detail: what the piece yields"
+      }
+    },
+    "ui:vendor/blacksmith/broken": {
+      "key": "ui:vendor/blacksmith/broken",
+      "id": "description-ui-vendor-blacksmith-broken",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:44fe213bf6500e0684c09d8e0e4abda521756908d51e22ecabdacbdc1cd09a2e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Broken {name}",
+        "context": "a broken piece's Salvage row and detail heading"
+      }
+    },
+    "ui:vendor/blacksmith/cheaper-wait": {
+      "key": "ui:vendor/blacksmith/cheaper-wait",
+      "id": "description-ui-vendor-blacksmith-cheaper-wait",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8547e96a60003900f5b4c8457af0f6770adf4cf946f23358279c8b265fe103f2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Cheaper to wait ({pct}%)",
+        "context": "note on a piece still above the repair threshold"
+      }
+    },
+    "ui:vendor/blacksmith/destroy-commit": {
+      "key": "ui:vendor/blacksmith/destroy-commit",
+      "id": "description-ui-vendor-blacksmith-destroy-commit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f26b34f64c0b172b01043caeb5e2f9b0d33a3dc37d7f2f43b4222db768442153",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Destroy {name} for {yields}",
+        "context": "confirm line on Salvage instead"
+      }
+    },
+    "ui:vendor/blacksmith/first-armor": {
+      "key": "ui:vendor/blacksmith/first-armor",
+      "id": "description-ui-vendor-blacksmith-first-armor",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d20e3e5d975928232e3d8aed7d1b4d8b80077256ced1e2f8cbda4dc9b023127f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "First armor: the {hero} wears it",
+        "context": "the first armor forge's perk line"
+      }
+    },
+    "ui:vendor/blacksmith/first-forge": {
+      "key": "ui:vendor/blacksmith/first-forge",
+      "id": "description-ui-vendor-blacksmith-first-forge",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:500eb16bbc7387bdabb0a7d0a272182481a77bc80db929ba0b854b485f8e0888",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "First forge: free, and the {hero} equips it",
+        "context": "the first weapon forge's perk line"
       }
     },
     "ui:vendor/blacksmith/forge": {
@@ -35101,6 +35479,20 @@
         "context": "the Blacksmith's vendor page title and name"
       }
     },
+    "ui:vendor/blacksmith/no-wear": {
+      "key": "ui:vendor/blacksmith/no-wear",
+      "id": "description-ui-vendor-blacksmith-no-wear",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:93b1342f85bc241b636a11bed664929c94f8ac7476d128d355c1e9fe2ab812bb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nobody has gear that wears out. Equip forged weapons first.",
+        "context": "empty Repair list with no wearable gear"
+      }
+    },
     "ui:vendor/blacksmith/repair": {
       "key": "ui:vendor/blacksmith/repair",
       "id": "description-ui-vendor-blacksmith-repair",
@@ -35113,6 +35505,20 @@
       "payload": {
         "short": "Repair",
         "context": "the Blacksmith's Repair row, page title and tab"
+      }
+    },
+    "ui:vendor/blacksmith/repair-all": {
+      "key": "ui:vendor/blacksmith/repair-all",
+      "id": "description-ui-vendor-blacksmith-repair-all",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c6c9ecedf829557aba82d2afbab62e560a88e01c55577d45d4fe0670eb58fd85",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Repair all ({n}) · {gold}",
+        "context": "Repair all button"
       }
     },
     "ui:vendor/blacksmith/repair-caption": {
@@ -35143,6 +35549,76 @@
         "context": "caption on the Blacksmith's Repair row once his workshop is built"
       }
     },
+    "ui:vendor/blacksmith/repair-help": {
+      "key": "ui:vendor/blacksmith/repair-help",
+      "id": "description-ui-vendor-blacksmith-repair-help",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:27aeff994d0d5781c34e7017f4463edd412e23628da7525f4a22fe7b6b94c340",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Each repair lowers the piece's max durability by 1 and makes its next repair cost 1.6× as much, so mend gear once it's below {threshold}%, not after every scratch.",
+        "context": "Repair tab help; {threshold} is the wear threshold"
+      }
+    },
+    "ui:vendor/blacksmith/repair-help-salvage": {
+      "key": "ui:vendor/blacksmith/repair-help-salvage",
+      "id": "description-ui-vendor-blacksmith-repair-help-salvage",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:82eb1accab155692f5ab7555f029918a7fdbc48121014c96e3c5f62cec8eb8d7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "An uneconomical repair offers salvage instead.",
+        "context": "Repair tab help, added once Salvage is open"
+      }
+    },
+    "ui:vendor/blacksmith/repair-none": {
+      "key": "ui:vendor/blacksmith/repair-none",
+      "id": "description-ui-vendor-blacksmith-repair-none",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:63506d15f802946a737e6721dafd360f7f1e1349bb7a2f75d23da7b1394ba900",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nothing needs repair yet",
+        "context": "Repair all button when nothing is due"
+      }
+    },
+    "ui:vendor/blacksmith/repairs-on": {
+      "key": "ui:vendor/blacksmith/repairs-on",
+      "id": "description-ui-vendor-blacksmith-repairs-on",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5ace16318205a8d39599edf675e541f5be583d14f4d4bd5990765929ccbb3921",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "repairs on {n} pieces",
+        "context": "what Repair all spends on, several pieces, inside vendor/spend"
+      }
+    },
+    "ui:vendor/blacksmith/repairs-on-one": {
+      "key": "ui:vendor/blacksmith/repairs-on-one",
+      "id": "description-ui-vendor-blacksmith-repairs-on-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:15be78ba38d096863de1443d698ca145c31988ea9e099852a97ed9e18217e806",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "repairs on {n} piece",
+        "context": "what Repair all spends on, one piece, inside vendor/spend"
+      }
+    },
     "ui:vendor/blacksmith/salvage": {
       "key": "ui:vendor/blacksmith/salvage",
       "id": "description-ui-vendor-blacksmith-salvage",
@@ -35155,6 +35631,76 @@
       "payload": {
         "short": "Salvage",
         "context": "the Blacksmith's Salvage tab and buttons"
+      }
+    },
+    "ui:vendor/blacksmith/salvage-commit": {
+      "key": "ui:vendor/blacksmith/salvage-commit",
+      "id": "description-ui-vendor-blacksmith-salvage-commit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ddc20a4b4bb8197f01092d5836f05b939dbc562e4535dd685ca00d3bafe86083",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Salvage {name} into {yields}",
+        "context": "confirm line on a Salvage button"
+      }
+    },
+    "ui:vendor/blacksmith/salvage-empty": {
+      "key": "ui:vendor/blacksmith/salvage-empty",
+      "id": "description-ui-vendor-blacksmith-salvage-empty",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d5efe595db137f1cad48dfaf77cfbed8ba9c1d34f685a86de10a19977aa3e005",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No spare gear in your bag.",
+        "context": "empty Salvage list"
+      }
+    },
+    "ui:vendor/blacksmith/salvage-help": {
+      "key": "ui:vendor/blacksmith/salvage-help",
+      "id": "description-ui-vendor-blacksmith-salvage-help",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:54311a4246749ad8052b192a4bd291d6ac9a707b27be4e0b2c1e3091d7cd50e6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Break spare gear into materials — worn gear yields less; the worst copy goes first. Broken gear can only be salvaged.",
+        "context": "Salvage tab help"
+      }
+    },
+    "ui:vendor/blacksmith/salvage-instead": {
+      "key": "ui:vendor/blacksmith/salvage-instead",
+      "id": "description-ui-vendor-blacksmith-salvage-instead",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:abfe66329644ab42b5aa640dfee2e17687122272d49946018a73188f52b0005d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Salvage instead",
+        "context": "row offering salvage for an uneconomical repair"
+      }
+    },
+    "ui:vendor/blacksmith/salvage-over-repair": {
+      "key": "ui:vendor/blacksmith/salvage-over-repair",
+      "id": "description-ui-vendor-blacksmith-salvage-over-repair",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e1f358b059d475454fe78fd22b28c1e17a58096dddf075e9e7cb53c2ee89050a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Repair costs {gold}. Salvaging destroys it.",
+        "context": "Salvage instead detail"
       }
     },
     "ui:vendor/blacksmith/talk": {
@@ -35185,6 +35731,104 @@
         "context": "the Blacksmith's Upgrade tab and button"
       }
     },
+    "ui:vendor/blacksmith/upgrade-confirm": {
+      "key": "ui:vendor/blacksmith/upgrade-confirm",
+      "id": "description-ui-vendor-blacksmith-upgrade-confirm",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9e3460a81b7f76092cc92e58a38530f15cf1416b4a279c55198ed713875de893",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "This uses up your {name}, and its {loss} is lost. Upgrade anyway?",
+        "context": "confirm before an upgrade that loses an enchant or durability"
+      }
+    },
+    "ui:vendor/blacksmith/wear-cost": {
+      "key": "ui:vendor/blacksmith/wear-cost",
+      "id": "description-ui-vendor-blacksmith-wear-cost",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c736269f2ff3734596bdbe4c456f25ee6fb052e30606d1d9c66fad2dc1dcea81",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{now} per {wear} wear, {next} after this repair",
+        "context": "note on a worn piece's repair row"
+      }
+    },
+    "ui:vendor/build": {
+      "key": "ui:vendor/build",
+      "id": "description-ui-vendor-build",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e3f0667255f2f280fc27aa5a16a72bfc6fd84d54597eff6b9c6144f25783f08e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Build",
+        "context": "the build verb, in a free facility build's confirm line"
+      }
+    },
+    "ui:vendor/build-cost": {
+      "key": "ui:vendor/build-cost",
+      "id": "description-ui-vendor-build-cost",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:01fccec3860d02a46ade40021ead1314966cd2fae465d6873ed51889f8a1891c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Build {name} · {gold}",
+        "context": "button that builds a station's next facility"
+      }
+    },
+    "ui:vendor/build-name": {
+      "key": "ui:vendor/build-name",
+      "id": "description-ui-vendor-build-name",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:336098f714e5590acdf3b2d177ea712dc00ded8f72adc0befa117c245eea0901",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Build {name}",
+        "context": "a station's next-facility row; {name} is the facility"
+      }
+    },
+    "ui:vendor/close-to-recipe": {
+      "key": "ui:vendor/close-to-recipe",
+      "id": "description-ui-vendor-close-to-recipe",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:395b250cbceabbb61ad35c0e64cb090b37db5c66d1233d0db7147f8106d03bb7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "You sense you're close. Find the missing material to learn how this is made.",
+        "context": "an unknown recipe's detail"
+      }
+    },
+    "ui:vendor/coming-later": {
+      "key": "ui:vendor/coming-later",
+      "id": "description-ui-vendor-coming-later",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:575fd77e52c09f6c0ed17ef85afd17b596f819e3f1f3f6db962eb832217d3a4c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Coming later",
+        "context": "section of locked, previewed recipes"
+      }
+    },
     "ui:vendor/costs": {
       "key": "ui:vendor/costs",
       "id": "description-ui-vendor-costs",
@@ -35199,6 +35843,62 @@
         "context": "field label: what a vendor deal costs"
       }
     },
+    "ui:vendor/enchantress/already": {
+      "key": "ui:vendor/enchantress/already",
+      "id": "description-ui-vendor-enchantress-already",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:722cfc3dd7a14d12de5bde5c7d31c896a107f7abc5c9b9bc3fc8744715da81c9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The {hero}'s {item} already holds {enchant}.",
+        "context": "enchant detail when the piece holds it"
+      }
+    },
+    "ui:vendor/enchantress/armor": {
+      "key": "ui:vendor/enchantress/armor",
+      "id": "description-ui-vendor-enchantress-armor",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:56000a178258a6f90de96820a4d584b37823ceaa0b767dae8ba0bbc39158e107",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Armor",
+        "context": "Enchantress tab"
+      }
+    },
+    "ui:vendor/enchantress/bound": {
+      "key": "ui:vendor/enchantress/bound",
+      "id": "description-ui-vendor-enchantress-bound",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:31ba8daa2e207529f3aaa37f2dff217938bad9146d5c0240a6fb9a05f57bad49",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bound: {name}",
+        "context": "the enchant a piece already holds"
+      }
+    },
+    "ui:vendor/enchantress/commit": {
+      "key": "ui:vendor/enchantress/commit",
+      "id": "description-ui-vendor-enchantress-commit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e8974709c0de9bc58721424e32327ab155958f7656eb68f65bc10cf3f009a897",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{enchant} on {item}",
+        "context": "what an enchant spends on, inside vendor/spend"
+      }
+    },
     "ui:vendor/enchantress/enchant-caption": {
       "key": "ui:vendor/enchantress/enchant-caption",
       "id": "description-ui-vendor-enchantress-enchant-caption",
@@ -35211,6 +35911,48 @@
       "payload": {
         "short": "Bind runes into worn armor, or enchant a weapon.",
         "context": "caption on the Enchantress's Enchant row"
+      }
+    },
+    "ui:vendor/enchantress/first-free": {
+      "key": "ui:vendor/enchantress/first-free",
+      "id": "description-ui-vendor-enchantress-first-free",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f861e152e48eea5ec09078464cbf2944b4df79ceb9cc7c51afea6d59473e7689",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "(first rune free)",
+        "context": "after the gold cost when the first rune is free"
+      }
+    },
+    "ui:vendor/enchantress/heading": {
+      "key": "ui:vendor/enchantress/heading",
+      "id": "description-ui-vendor-enchantress-heading",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6b0c88bc90f0d2d46636075c78d82bb2210955714d372a17380394f9dd52dec8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{enchant} — {passive}",
+        "context": "enchant detail heading"
+      }
+    },
+    "ui:vendor/enchantress/into": {
+      "key": "ui:vendor/enchantress/into",
+      "id": "description-ui-vendor-enchantress-into",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:eb8aba5b5b70e7825642c8af9b49e3aa7cd922963d4c4816ab8c44fb97036088",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Into the {hero}'s {item}",
+        "context": "enchant detail: where it goes"
       }
     },
     "ui:vendor/enchantress/locked": {
@@ -35241,6 +35983,62 @@
         "context": "the Enchantress's vendor page title and name"
       }
     },
+    "ui:vendor/enchantress/no-armor": {
+      "key": "ui:vendor/enchantress/no-armor",
+      "id": "description-ui-vendor-enchantress-no-armor",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1ce38d6f8fb9af84d4216d14a8e81c8fb9996896dfd9403250dc57a2140cb2e5",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Nobody wears armor yet. Forge a piece at the Blacksmith, then bring it here.",
+        "context": "empty Enchantress list"
+      }
+    },
+    "ui:vendor/enchantress/pick": {
+      "key": "ui:vendor/enchantress/pick",
+      "id": "description-ui-vendor-enchantress-pick",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:87190fabfd10b3dd18cfc6cbae11d230306ac10c032ab392974784b78f0577b9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pick an enchant to see what it needs.",
+        "context": "enchant detail before one is picked"
+      }
+    },
+    "ui:vendor/enchantress/piece": {
+      "key": "ui:vendor/enchantress/piece",
+      "id": "description-ui-vendor-enchantress-piece",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cedffaefd254846cf8132a18e9a56cea4673c497932d70617d8e483edadd02e9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{hero}'s {item}",
+        "context": "Enchantress sheet heading"
+      }
+    },
+    "ui:vendor/enchantress/replaces": {
+      "key": "ui:vendor/enchantress/replaces",
+      "id": "description-ui-vendor-enchantress-replaces",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4e4516a1034d5428dc91692965e360ada224b4027d0e28695efcfcf3cb55fec6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "(replaces {name})",
+        "context": "after vendor/enchantress/into when the piece is enchanted"
+      }
+    },
     "ui:vendor/enchantress/talk": {
       "key": "ui:vendor/enchantress/talk",
       "id": "description-ui-vendor-enchantress-talk",
@@ -35253,6 +36051,76 @@
       "payload": {
         "short": "Ask the Enchantress about her runes.",
         "context": "caption on the Enchantress's Talk row"
+      }
+    },
+    "ui:vendor/enchantress/unbound": {
+      "key": "ui:vendor/enchantress/unbound",
+      "id": "description-ui-vendor-enchantress-unbound",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f6389c2e708e036fa332e11ee96a30cb26c91890e0bebb26860fb9f9993bbfab",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No enchant yet",
+        "context": "a piece with no enchant"
+      }
+    },
+    "ui:vendor/enchantress/wagon": {
+      "key": "ui:vendor/enchantress/wagon",
+      "id": "description-ui-vendor-enchantress-wagon",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bc7bc6bb987b5bb8b587fa939fb96063c2ffc7c40af2801189e0b6f1445e1795",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "(Enchanter's Wagon)",
+        "context": "after the gold cost when the Enchanter's Wagon discounts it"
+      }
+    },
+    "ui:vendor/enchantress/weapons": {
+      "key": "ui:vendor/enchantress/weapons",
+      "id": "description-ui-vendor-enchantress-weapons",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:daf4106635734d50db684fd0127cb203d092b29b91fb7e11d77c872d135e1428",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Weapons",
+        "context": "Enchantress tab"
+      }
+    },
+    "ui:vendor/enchantress/worn-armor": {
+      "key": "ui:vendor/enchantress/worn-armor",
+      "id": "description-ui-vendor-enchantress-worn-armor",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c8f5061ec5164b008fd0ef030262b4b2748410b3012bee4e9cc947ce022f7620",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Worn armor",
+        "context": "Enchantress list section"
+      }
+    },
+    "ui:vendor/have-line": {
+      "key": "ui:vendor/have-line",
+      "id": "description-ui-vendor-have-line",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bc887f66d8262dd8c9c981468be6e0ad4937e7f2575d968c5cd87865f591054d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{item} ×{n}   (have {have})",
+        "context": "a recipe or enchant input line"
       }
     },
     "ui:vendor/max": {
@@ -35325,6 +36193,48 @@
         "context": "caption on the Merchant's Talk row"
       }
     },
+    "ui:vendor/missing": {
+      "key": "ui:vendor/missing",
+      "id": "description-ui-vendor-missing",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ce8216dc6a665bfbb76186d5f8a7d5a9717fdc721406ff54f0333d5b913b3057",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Missing {item}",
+        "context": "value on an unknown recipe's row: the item still to find"
+      }
+    },
+    "ui:vendor/need-ingredients": {
+      "key": "ui:vendor/need-ingredients",
+      "id": "description-ui-vendor-need-ingredients",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f38692e8a441d43d5f00d6ae5add53a1bf1143f02d3149720183ca9356ae6073",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Need ingredients",
+        "context": "Alchemist recipe section: recipes still short of ingredients"
+      }
+    },
+    "ui:vendor/need-materials": {
+      "key": "ui:vendor/need-materials",
+      "id": "description-ui-vendor-need-materials",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:07fa50ec94d96a43ec878d0ad828d90637f76cdb62c6b5564a8c832a0dd4806d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Need materials",
+        "context": "Blacksmith and Enchantress section: recipes or enchants still short of materials"
+      }
+    },
     "ui:vendor/needs": {
       "key": "ui:vendor/needs",
       "id": "description-ui-vendor-needs",
@@ -35337,6 +36247,188 @@
       "payload": {
         "short": "Needs",
         "context": "field or section label: what a vendor deal or recipe needs"
+      }
+    },
+    "ui:vendor/needs-facility": {
+      "key": "ui:vendor/needs-facility",
+      "id": "description-ui-vendor-needs-facility",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b4592491fcd7b97d4e80e39ac317beea10f1282fa28a7de0fb28afa4ceb32fbc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Needs {need} (you have the {have})",
+        "context": "a recipe locked by a facility"
+      }
+    },
+    "ui:vendor/needs-rank": {
+      "key": "ui:vendor/needs-rank",
+      "id": "description-ui-vendor-needs-rank",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f64d555e35ff2f522164392f59bcbe868d8f04ae2a73e7a91dde796182769bd6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Needs a {rank} {station} (you are {level}, {xp} XP)",
+        "context": "why a previewed recipe is locked by station rank; {station} is blacksmith or alchemist"
+      }
+    },
+    "ui:vendor/no-recipes": {
+      "key": "ui:vendor/no-recipes",
+      "id": "description-ui-vendor-no-recipes",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ef72b2570e964f56ee4891768ec5d8c179f518a498c7ca08d16132af318c11f8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No recipes.",
+        "context": "empty recipe list at a crafting station"
+      }
+    },
+    "ui:vendor/opens": {
+      "key": "ui:vendor/opens",
+      "id": "description-ui-vendor-opens",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a3e5169523bc9b548cd556311d68e966b25c8143e6754f7a05e797fc7aa2ac60",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Opens {when}",
+        "context": "why a previewed recipe is locked; {when} is e.g. 'after The Lantern Road III'"
+      }
+    },
+    "ui:vendor/pick-recipe": {
+      "key": "ui:vendor/pick-recipe",
+      "id": "description-ui-vendor-pick-recipe",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:609477125dc5f7b156a79903b6a6ab2e1ac6288363c21218f4e939f5a7035f86",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pick a recipe to see what it needs.",
+        "context": "recipe detail before one is picked"
+      }
+    },
+    "ui:vendor/requires-rank": {
+      "key": "ui:vendor/requires-rank",
+      "id": "description-ui-vendor-requires-rank",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c285b4df072f7d210a5fbe909bcd2c1929870de8c00955b93fc708100473c130",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Requires {rank} ({station} is {level})",
+        "context": "a recipe or enchant locked by station rank"
+      }
+    },
+    "ui:vendor/row/buy": {
+      "key": "ui:vendor/row/buy",
+      "id": "description-ui-vendor-row-buy",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3638ae456ded89cb64ce9cf57ad51d2347adcf337b0bef1f4ef06d61fb9a48d2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Buy",
+        "context": "a vendor's Buy row, the Buy page title and its commit button"
+      }
+    },
+    "ui:vendor/row/exit": {
+      "key": "ui:vendor/row/exit",
+      "id": "description-ui-vendor-row-exit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a9cb0a6e0c22e1a3247af02573b08fa21d3677cfdced4e7e7a3903bdd5066598",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Exit",
+        "context": "a vendor's Exit row"
+      }
+    },
+    "ui:vendor/row/sell": {
+      "key": "ui:vendor/row/sell",
+      "id": "description-ui-vendor-row-sell",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8d1b03ac1ba6832c2518d48a3b7dad1cb8772013ecc1ff23d2b744836f2ab833",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Sell",
+        "context": "a vendor's Sell row, the Sell page title and its commit button"
+      }
+    },
+    "ui:vendor/row/talk": {
+      "key": "ui:vendor/row/talk",
+      "id": "description-ui-vendor-row-talk",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:15f9ed04cc86ddf10c14b98e72692a0ef93403b116d13c00fc68ef73a814d609",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Talk",
+        "context": "a vendor's Talk row"
+      }
+    },
+    "ui:vendor/spend": {
+      "key": "ui:vendor/spend",
+      "id": "description-ui-vendor-spend",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b2460220f58a5d90a746b5eec7696620888c2802da1041abba562b20837b59c4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Spend {gold} for {what}",
+        "context": "confirm line on a vendor commit that costs gold"
+      }
+    },
+    "ui:vendor/the-facility": {
+      "key": "ui:vendor/the-facility",
+      "id": "description-ui-vendor-the-facility",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:21021b61f6176b06e6f9a7c6c84b943b1dc14b475eb9dadd991d3286c918e295",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "the {name}",
+        "context": "what a facility build spends on, inside vendor/spend"
+      }
+    },
+    "ui:vendor/verb-what": {
+      "key": "ui:vendor/verb-what",
+      "id": "description-ui-vendor-verb-what",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:20d38d8aee1e6c262fb2e884a6e414665ca99128d011265baff1cc8e2801a472",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{verb} {what}",
+        "context": "confirm line on a vendor commit that costs no gold"
       }
     },
     "ui:verb/cast": {

@@ -71,14 +71,14 @@ namespace Convergence.App
             // GG-T432 (§25.12.2): the station's next facility level, bought right here (also a card on the Caravan screen).
             if (Facilities.Next(c, s, station) is CaravanLevel nextFacility)
             {
-                var build = Ui.MenuRow($"Build {nextFacility.Name}", Ui.Gold(nextFacility.Cost), () => ShowFacility(detail, c, s, station, page), list); // GG-T2783: its Build commits in the detail
+                var build = Ui.MenuRow(UiText.Get("vendor/build-name", ("name", nextFacility.Name)), Ui.Gold(nextFacility.Cost), () => ShowFacility(detail, c, s, station, page), list); // GG-T2783: its Build commits in the detail
                 build.name = "facility-build";
                 build.KindIcon(RowKind.Station); // GG-T746 (§26.7)
             }
             // GG-T538: the station's next rank, in forges or brews ("Journeyman at 150 XP: 40/150, about 8 more brews").
             if (VendorTiers.Gated(recipes.FirstOrDefault()) && VendorTiers.NextRankLine(s, Crafting.StationFor(station)) is string rankLine)
                 Ui.Note(rankLine, list).name = "rank-next";
-            if (visible.Count == 0) Ui.Empty("No recipes.", list);
+            if (visible.Count == 0) Ui.Empty(UiText.Get("vendor/no-recipes"), list);
             RecipeDef sel = selected;
             // GG-T198: two discovered recipes can share a Result (the old Slime Gel brew and the new Empty Bottle
             // brew, GG-T176) and otherwise look identical in the list apart from price. When that happens, name
@@ -92,7 +92,7 @@ namespace Convergence.App
             var rest = visible.Where(r => !Crafting.CanCraftNow(c, s, r)).ToList();
             foreach (var r in ready) AddRow(r, true);
             if (rest.Count > 0)
-                Ui.Section(station == CraftStation.Alchemy ? "Need ingredients" : "Need materials", list).name = "recipes-need";
+                Ui.Section(station == CraftStation.Alchemy ? UiText.Get("vendor/need-ingredients") : UiText.Get("vendor/need-materials"), list).name = "recipes-need";
             foreach (var r in rest) AddRow(r, false);
             void AddRow(RecipeDef r, bool can)
             {
@@ -115,7 +115,7 @@ namespace Convergence.App
                 {
                     var missing = RecipeDiscovery.OneAwayMissing(s, r);
                     var missingItem = c.TryItem(missing.Item);
-                    row = Ui.MenuRow("???", $"Missing {missingItem?.Name ?? missing.Item}", () => { onPick?.Invoke(rec); ShowRecipe(detail, c, s, rec, page); }, list);
+                    row = Ui.MenuRow("???", UiText.Get("vendor/missing", ("item", missingItem?.Name ?? missing.Item)), () => { onPick?.Invoke(rec); ShowRecipe(detail, c, s, rec, page); }, list);
                     row.KindIcon(RowKind.Item); // GG-T717: an undiscovered result shows the Item emblem
                     row.style.opacity = Dim.Row;
                 }
@@ -134,7 +134,7 @@ namespace Convergence.App
             if (sel != null && visible.Contains(sel)) ShowRecipe(detail, c, s, sel, page);
             else if (sel != null && !VendorTiers.RecipeOpen(c, s, sel)) ShowLocked(detail, c, s, sel, LockReason(c, s, sel));
             else if (sel != null) ShowRecipe(detail, c, s, sel, page);
-            else Ui.Empty("Pick a recipe to see what it needs.", detail);
+            else Ui.Empty(UiText.Get("vendor/pick-recipe"), detail);
         }
 
         /// <summary>The "Brew" / "Craft" / "Enchant" chip at the end of a recipe row the player can make right now (GG-T2021):
@@ -158,7 +158,7 @@ namespace Convergence.App
             var byRoad = next == 0 ? new List<RecipeDef>() : recipes.Where(r => !shown.Contains(r) && Forging.ArmorOpen(c, s, r) && !VendorTiers.RecipeOpen(c, s, r) && VendorTiers.RecipeTier(c, r) == next)
                 .OrderBy(r => r.Tier).ThenBy(r => r.Gold).ToList();
             if (byRank.Count == 0 && byRoad.Count == 0) return;
-            Ui.Section("Coming later", list).name = "recipes-later";
+            Ui.Section(UiText.Get("vendor/coming-later"), list).name = "recipes-later";
             void Rows(List<RecipeDef> set, string value, string more)
             {
                 foreach (var r in set.Take(VendorTiers.PreviewRows))
@@ -185,9 +185,9 @@ namespace Convergence.App
         {
             var kind = Crafting.StationFor(r.Station);
             var parts = new List<string>();
-            if (!VendorTiers.RecipeOpen(c, s, r)) parts.Add("Opens " + VendorTiers.OpensHint(c, VendorTiers.RecipeTier(c, r)));
+            if (!VendorTiers.RecipeOpen(c, s, r)) parts.Add(UiText.Get("vendor/opens", ("when", VendorTiers.OpensHint(c, VendorTiers.RecipeTier(c, r)))));
             if (!Crafting.IsUnlocked(s, r))
-                parts.Add($"Needs a {StationProgress.TierName(r.Tier)} {StationProgress.Id(kind)} (you are {StationProgress.LevelName(s, kind)}, {StationProgress.Xp(s, kind)} XP)");
+                parts.Add(UiText.Get("vendor/needs-rank", ("rank", StationProgress.TierName(r.Tier)), ("station", StationProgress.Id(kind)), ("level", StationProgress.LevelName(s, kind)), ("xp", StationProgress.Xp(s, kind))));
             return string.Join(". ", parts);
         }
 
@@ -209,7 +209,7 @@ namespace Convergence.App
             string.Join(" + ", r.Inputs.Select(ic => c.TryItem(ic.Item)?.Name ?? ic.Item));
 
         /// <summary>GG-T2783: what a commit spends ("Spend 120 G for Iron Sword"), or just the verb when it costs no gold.</summary>
-        internal static string Spend(int gold, string what, string verb) => gold > 0 ? $"Spend {Ui.Gold(gold)} for {what}" : $"{verb} {what}";
+        internal static string Spend(int gold, string what, string verb) => gold > 0 ? UiText.Get("vendor/spend", ("gold", Ui.Gold(gold)), ("what", what)) : UiText.Get("vendor/verb-what", ("verb", verb), ("what", what));
 
         /// <summary>The station's next facility level in the detail pane (GG-T432), with its Build button.</summary>
         private static void ShowFacility(VisualElement w, ContentDb c, SaveData s, CraftStation station, HubPage page)
@@ -229,9 +229,9 @@ namespace Convergence.App
         {
             var next = Facilities.Next(c, s, station);
             if (next == null) return;
-            var b = RowIcon.IconButton($"Build {next.Name} · {Ui.Gold(next.Cost)}", RowKind.Confirm, () => BuildFacility(c, s, station, page), "btn--small", Ui.Actions(w));
+            var b = RowIcon.IconButton(UiText.Get("vendor/build-cost", ("name", next.Name), ("gold", Ui.Gold(next.Cost))), RowKind.Confirm, () => BuildFacility(c, s, station, page), "btn--small", Ui.Actions(w));
             b.name = name;
-            Ui.Commit(b, () => Spend(next.Cost, $"the {next.Name}", "Build"), always: true);
+            Ui.Commit(b, () => Spend(next.Cost, UiText.Get("vendor/the-facility", ("name", next.Name)), UiText.Get("vendor/build")), always: true);
             Ui.SetEnabled(b, s.Gold >= next.Cost);
         }
 
@@ -259,7 +259,7 @@ namespace Convergence.App
             if (!RecipeDiscovery.IsDiscovered(s, r))
             {
                 Ui.Heading("??? — Undiscovered Recipe", w, "dim");
-                Ui.Para("You sense you're close. Find the missing material to learn how this is made.", w, "dim");
+                Ui.Para(UiText.Get("vendor/close-to-recipe"), w, "dim");
                 var undiscoveredNeed = w;
                 if (r.BaseItem != null)
                 {
@@ -281,12 +281,12 @@ namespace Convergence.App
             if (!Crafting.IsUnlocked(s, r))
             {
                 var kind = Crafting.StationFor(r.Station);
-                Ui.Para($"Requires {StationProgress.TierName(r.Tier)} ({StationProgress.Id(kind)} is {StationProgress.LevelName(s, kind)})", RowIcon.Line("chrome-locked", w), "bad");
+                Ui.Para(UiText.Get("vendor/requires-rank", ("rank", StationProgress.TierName(r.Tier)), ("station", StationProgress.Id(kind)), ("level", StationProgress.LevelName(s, kind))), RowIcon.Line("chrome-locked", w), "bad");
             }
             if (!Facilities.Allows(c, s, r))
             {
                 // GG-T432: shown locked, never hidden — the facility that works this material is named, with its price.
-                Ui.Para($"Needs {Facilities.NeededName(c, r)} (you have the {Facilities.Current(c, s, r.Station)})", RowIcon.Line("chrome-locked", w), "bad");
+                Ui.Para(UiText.Get("vendor/needs-facility", ("need", Facilities.NeededName(c, r)), ("have", Facilities.Current(c, s, r.Station))), RowIcon.Line("chrome-locked", w), "bad");
                 FacilityButton(w, c, s, r.Station, page, "facility-build-detail");
             }
             Ui.Section(UiText.Get("vendor/needs"), w);
@@ -307,9 +307,9 @@ namespace Convergence.App
             if (r.Station == CraftStation.Forge)
                 Ui.Para($"{OddsText.Percent(Crafting.MasterworkChance(c, s))} chance of a Masterwork result", RowIcon.Line("cur-masterwork", need), "gold");
             if (Forging.IsGuided(s, r) && Forging.SuitedHero(c, s, result) is HeroSave suited)
-                Ui.Para($"First forge: free, and the {c.TryClass(suited.ClassId)?.Name ?? suited.ClassId} equips it", need, "gold");
+                Ui.Para(UiText.Get("vendor/blacksmith/first-forge", ("hero", c.TryClass(suited.ClassId)?.Name ?? suited.ClassId)), need, "gold");
             if (Forging.IsGuidedArmor(c, s, r) && Forging.SuitedWearer(c, s, result) is HeroSave wearer)
-                Ui.Para($"First armor: the {c.TryClass(wearer.ClassId)?.Name ?? wearer.ClassId} wears it", need, "gold");
+                Ui.Para(UiText.Get("vendor/blacksmith/first-armor", ("hero", c.TryClass(wearer.ClassId)?.Name ?? wearer.ClassId)), need, "gold");
             string verb = r.Station == CraftStation.Alchemy ? UiText.Get("camp/verb/brew") : r.Station == CraftStation.Enchant ? UiText.Get("camp/verb/enchant") : UiText.Get("camp/verb/craft");
             var btn = RowIcon.IconButton(verb, RowKind.Confirm, () => UpgradeGuard(c, s, r, () =>
             {
@@ -329,7 +329,7 @@ namespace Convergence.App
             if (r.PotencyResult != null)
             {
                 var greater = c.Item(r.PotencyResult);
-                Ui.Section($"With a rarer reagent: {greater.Name}", w);
+                Ui.Section(UiText.Get("vendor/alchemist/rarer", ("name", greater.Name)), w);
                 var pneed = w;
                 foreach (var ic in r.PotencyInputs)
                 {
@@ -357,15 +357,15 @@ namespace Convergence.App
             var loss = Crafting.UpgradeLoss(s, r);
             if (loss == null) { go(); return; }
             var name = c.TryItem(r.BaseItem)?.Name ?? r.BaseItem;
-            Confirm.Show($"This uses up your {name}, and its {loss} is lost. Upgrade anyway?", "Upgrade", go);
+            Confirm.Show(UiText.Get("vendor/blacksmith/upgrade-confirm", ("name", name), ("loss", loss)), UiText.Get("vendor/blacksmith/upgrade"), go);
         }
 
         private void SalvageList(VisualElement list, VisualElement detail)
         {
             var gear = S.Inventory.Where(kv => kv.Value > 0).Select(kv => C.TryItem(kv.Key)).Where(i => i != null && i.Type == ItemType.Equipment).ToList();
             var broken = S.Broken.Where(kv => kv.Value > 0).Select(kv => C.TryItem(kv.Key)).Where(i => i != null).ToList();
-            if (gear.Count == 0 && broken.Count == 0) Ui.Empty("No spare gear in your bag.", list);
-            Ui.Para("Break spare gear into materials — worn gear yields less; the worst copy goes first. Broken gear can only be salvaged.", detail, "dim");
+            if (gear.Count == 0 && broken.Count == 0) Ui.Empty(UiText.Get("vendor/blacksmith/salvage-empty"), list);
+            Ui.Para(UiText.Get("vendor/blacksmith/salvage-help"), detail, "dim");
             foreach (var it in gear)
             {
                 var item = it;
@@ -378,8 +378,8 @@ namespace Convergence.App
                 var item = it;
                 var yield = Crafting.SalvageBrokenPreview(C, S, item.Id);
                 string y = yield.Count == 0 ? "—" : string.Join(", ", yield.Select(ic => $"{C.TryItem(ic.Item)?.Name}×{ic.Count}"));
-                var row = Ui.MenuRow($"Broken {item.Name}", $"×{S.BrokenCount(item.Id)}",
-                    () => ShowSalvage(detail, $"Broken {item.Name}", y, yield.Count > 0, () => Done(Crafting.SalvageBroken(C, S, item.Id))), list, null, yield.Count > 0);
+                var row = Ui.MenuRow(UiText.Get("vendor/blacksmith/broken", ("name", item.Name)), $"×{S.BrokenCount(item.Id)}",
+                    () => ShowSalvage(detail, UiText.Get("vendor/blacksmith/broken", ("name", item.Name)), y, yield.Count > 0, () => Done(Crafting.SalvageBroken(C, S, item.Id))), list, null, yield.Count > 0);
                 row.KindIcon(RowKind.Item, Art.ItemIcon(item.Id)); // GG-T717
                 row.Q<Label>("label").AddToClassList("dim");
             }
@@ -392,11 +392,11 @@ namespace Convergence.App
         {
             w.Clear();
             Ui.Heading(name, w);
-            Ui.Para($"Breaks into {yields}.", w, "dim");
+            Ui.Para(UiText.Get("vendor/blacksmith/breaks-into", ("yields", yields)), w, "dim");
             if (note != null) Ui.Para(note, w, "dim");
             var b = RowIcon.IconButton(UiText.Get("vendor/blacksmith/salvage"), RowKind.Confirm, salvage, "btn--primary", Ui.Actions(w));
             b.name = "salvage";
-            Ui.Commit(b, () => line ?? $"Salvage {name} into {yields}", always: true);
+            Ui.Commit(b, () => line ?? UiText.Get("vendor/blacksmith/salvage-commit", ("name", name), ("yields", yields)), always: true);
             Ui.SetEnabled(b, can);
         }
 
@@ -413,15 +413,15 @@ namespace Convergence.App
             int threshold = (int)Math.Round(CampRoutine.RepairBelowFraction * 100);
             // GG-T544: one threshold for the camp routine and the player. Each repair compounds the piece's next price, so
             // the tab says so, Repair all mends only pieces worn below the threshold, and the rest say "Cheaper to wait".
-            Ui.Para($"Each repair lowers the piece's max durability by 1 and makes its next repair cost 1.6× as much, so mend gear once it's below {threshold}%, not after every scratch."
-                    + (salvage ? " An uneconomical repair offers salvage instead." : ""), detail, "dim");
+            Ui.Para(UiText.Get("vendor/blacksmith/repair-help", ("threshold", threshold))
+                    + (salvage ? " " + UiText.Get("vendor/blacksmith/repair-help-salvage") : ""), detail, "dim");
             if (!Repair.CanRepairHere(C, S)) Ui.Note(Repair.NotHereMessage, detail).name = "smith-repair-not-here"; // GG-T2352
             var due = Repair.DuePieces(C, S);
             int dueCost = due.Sum(p => Repair.Cost(C, S, p));
-            var all = RowIcon.IconButton(due.Count == 0 ? "Nothing needs repair yet" : $"Repair all ({due.Count}) · {Ui.Gold(dueCost)}", RowKind.Confirm,
+            var all = RowIcon.IconButton(due.Count == 0 ? UiText.Get("vendor/blacksmith/repair-none") : UiText.Get("vendor/blacksmith/repair-all", ("n", due.Count), ("gold", Ui.Gold(dueCost))), RowKind.Confirm,
                 () => Done(Repair.RepairAll(C, S), cue: "camp.repair"), "btn--primary", Ui.Actions(detail));
             all.name = RepairAllButton;
-            Ui.Commit(all, () => Spend(dueCost, $"repairs on {due.Count} piece{(due.Count == 1 ? "" : "s")}", "Repair")); // GG-T2783
+            Ui.Commit(all, () => Spend(dueCost, UiText.Get(due.Count == 1 ? "vendor/blacksmith/repairs-on-one" : "vendor/blacksmith/repairs-on", ("n", due.Count)), UiText.Get("vendor/blacksmith/repair"))); // GG-T2783
             Ui.SetEnabled(all, due.Any(p => Repair.Cost(C, S, p) <= S.Gold));
             // GG-T2785: a picked "Salvage instead" row shows here, under Repair all, so that button stays put.
             var salvagePane = new VisualElement { name = "smith-salvage-instead" };
@@ -446,11 +446,11 @@ namespace Convergence.App
                 if (cost > 0) RepairPriceNote(list, p);
                 if (bad && salvage) SalvageInsteadRow(list, salvagePane, p.Hero, p.Slot, p.Item, p.Durability, cost);
             }
-            string soundText = $"All gear sound ({sound} piece{(sound == 1 ? "" : "s")} at full durability)";
+            string soundText = UiText.Get(sound == 1 ? "vendor/blacksmith/all-sound-one" : "vendor/blacksmith/all-sound", ("n", sound));
             if (worn > 0 && sound > 0) Ui.Note(soundText, list);
             if (worn > 0) return;
             // GG-T1883: nothing to mend, so the tab is a compact note that points at the work he can do instead.
-            var state = Ui.EmptyState(list, any ? RowKind.Cleared : RowKind.Craft, any ? soundText : "Nobody has gear that wears out. Equip forged weapons first.", "smith-empty");
+            var state = Ui.EmptyState(list, any ? RowKind.Cleared : RowKind.Craft, any ? soundText : UiText.Get("vendor/blacksmith/no-wear"), "smith-empty");
             if (!salvage) return;
             var next = Ui.Actions(state);
             if (any)
@@ -468,8 +468,8 @@ namespace Convergence.App
             int now = Repair.WearCost(C, S, p.Item, HintWear, p.Repairs, p.Mastery);
             int next = Repair.WearCost(C, S, p.Item, HintWear, p.Repairs + 1, p.Mastery);
             bool wait = !Repair.Due(p.Item, p.Durability, p.Repairs, p.Mastery);
-            var note = Ui.Note((wait ? $"Cheaper to wait ({Mathf.RoundToInt(p.Fraction * 100)}%) · " : "")
-                               + $"{Ui.Gold(now)} per {HintWear} wear, {Ui.Gold(next)} after this repair", list);
+            var note = Ui.Note((wait ? UiText.Get("vendor/blacksmith/cheaper-wait", ("pct", Mathf.RoundToInt(p.Fraction * 100))) + " · " : "")
+                               + UiText.Get("vendor/blacksmith/wear-cost", ("now", Ui.Gold(now)), ("wear", HintWear), ("next", Ui.Gold(next))), list);
             note.name = $"wear-note-{p.Hero.ClassId}-{p.Slot}"; // not "repair-…" (the tip rings that prefix)
         }
 
@@ -480,9 +480,9 @@ namespace Convergence.App
         {
             var yield = Crafting.SalvageYield(C, item, durability);
             string y = yield.Count == 0 ? "—" : string.Join(", ", yield.Select(ic => $"{C.TryItem(ic.Item)?.Name}×{ic.Count}"));
-            var row = Ui.MenuRow("Salvage instead", y, () =>
+            var row = Ui.MenuRow(UiText.Get("vendor/blacksmith/salvage-instead"), y, () =>
                 ShowSalvage(pane, item.Name, y, yield.Count > 0, () => Done(Crafting.SalvageEquipped(C, S, hero, slot)),
-                    $"Repair costs {Ui.Gold(repairCost)}. Salvaging destroys it.", $"Destroy {item.Name} for {y}"), list);
+                    UiText.Get("vendor/blacksmith/salvage-over-repair", ("gold", Ui.Gold(repairCost))), UiText.Get("vendor/blacksmith/destroy-commit", ("name", item.Name), ("yields", y))), list);
             row.KindIcon(RowKind.Item, Art.ItemIcon(item.Id)); // GG-T746 (§26.7): the piece it scraps
             row.AddToClassList("kit-note"); // a sub-row of the repair above, indented under its label
             row.Q<Label>("value").AddToClassList("dim");

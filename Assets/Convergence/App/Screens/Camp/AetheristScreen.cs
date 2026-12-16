@@ -46,8 +46,8 @@ namespace Convergence.App
 
             var action = refining ? RefinePanel(body, dust, maxRefine) : BuyPanel(body, maxBuy);
 
-            Ui.Note($"{DustEconomy.DustPerShard} {DustEconomy.DustName} refines into 1 {ShardText.Name}. {DustEconomy.DustName} costs {DustEconomy.GoldPerDust} G a piece here — " +
-                $"buying {ShardText.Plural} outright at the {ShardText.Store} is the better rate; Dust is the free-play path, earned in battle.", action);
+            Ui.Note(UiText.Get("vendor/aetherist/rate", ("n", DustEconomy.DustPerShard), ("dust", DustEconomy.DustName), ("shard", ShardText.Name), ("gold", DustEconomy.GoldPerDust)) +
+                " " + UiText.Get("vendor/aetherist/rate-shards", ("shards", ShardText.Plural), ("store", ShardText.Store)), action);
         }
 
         private VisualElement BuyPanel(VisualElement body, int maxBuy)

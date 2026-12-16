@@ -39,7 +39,7 @@ namespace Convergence.App
         private bool OwnShelf => vendor != null || restock != null;
 
         public override string Id => restock != null ? "shop-restock" : vendor != null ? "shop-settlement" : selling ? "shop-sell" : "shop";
-        protected override string Title => selling ? "Sell" : "Buy";
+        protected override string Title => selling ? UiText.Get("vendor/row/sell") : UiText.Get("vendor/row/buy");
 
         protected override void BuildBody(VisualElement body)
         {
@@ -52,7 +52,7 @@ namespace Convergence.App
                 // opens. GG-T2223: the Bargain shelf is the first section, ahead of the stock.
                 var cats = items.Select(Shop.SectionOf).Distinct().OrderBy(c => c).ToList();
                 if (buyCategory != BargainShelf && !cats.Contains(buyCategory)) buyCategory = cats.Count > 0 ? cats[0] : BargainShelf;
-                var names = new[] { "Bargain" }.Concat(cats.Select(c => Shop.Sections[c])).ToArray();
+                var names = new[] { UiText.Get("shop/bargain") }.Concat(cats.Select(c => Shop.Sections[c])).ToArray();
                 Ui.Tabs(names, buyCategory == BargainShelf ? 0 : cats.IndexOf(buyCategory) + 1, i =>
                 {
                     buyCategory = i == 0 ? BargainShelf : cats[i - 1];
@@ -77,7 +77,7 @@ namespace Convergence.App
                 more.KindIcon(RowKind.Locked); // GG-T750 (§26.7): stock not open yet
                 more.name = "shop-next";
             }
-            if (items.Count == 0) Ui.Empty(selling ? "Nothing to sell." : "Sold out.", list);
+            if (items.Count == 0) Ui.Empty(selling ? UiText.Get("shop/nothing-to-sell") : UiText.Get("shop/sold-out"), list);
             var detail = Ui.DetailPanel(body);
             ItemUi.Detail(detail, null);
             int section = -1;
@@ -107,7 +107,7 @@ namespace Convergence.App
                     stack.style.justifyContent = Justify.Center;
                     row.Insert(row.IndexOf(v), stack);
                     stack.Add(v);
-                    var ownLabel = Ui.Caption($"own {own}", stack, "dim");
+                    var ownLabel = Ui.Caption(UiText.Get("shop/own", ("n", own)), stack, "dim");
                     ownLabel.name = "shop-own";
                     ownLabel.style.whiteSpace = WhiteSpace.NoWrap;
                 }
@@ -121,8 +121,8 @@ namespace Convergence.App
             }
             var fr = Ui.Footer(body, "shop-footer");
             int total = Shop.CartTotal(C, cart, selling, S);
-            Ui.Heading(selling ? $"Receive: {Ui.Gold(total)}" : $"Pay: {Ui.Gold(total)}", fr, "grow " + (!selling && total > S.Gold ? "bad" : "gold"));
-            var commit = RowIcon.IconButton(selling ? "Sell" : "Buy", RowKind.Confirm, () =>
+            Ui.Heading(selling ? UiText.Get("shop/receive", ("gold", Ui.Gold(total))) : UiText.Get("shop/pay", ("gold", Ui.Gold(total))), fr, "grow " + (!selling && total > S.Gold ? "bad" : "gold"));
+            var commit = RowIcon.IconButton(selling ? UiText.Get("vendor/row/sell") : UiText.Get("vendor/row/buy"), RowKind.Confirm, () =>
             {
                 var r = selling ? Shop.Sell(C, S, cart) : restock is CraftStation rs ? Restock.Buy(C, S, rs, cart)
                     : vendor != null ? SettlementShop.Buy(C, S, vendor, cart) : Shop.Buy(C, S, cart);
@@ -131,8 +131,8 @@ namespace Convergence.App
             }, "btn--primary", fr);
             commit.name = "shop-commit";
             int pieces = cart.Values.Sum();
-            string what = cart.Count == 1 ? $"{C.TryItem(cart.Keys.First())?.Name ?? "item"}{(pieces > 1 ? $" ×{pieces}" : "")}" : $"{pieces} items";
-            Ui.Commit(commit, () => selling ? $"Sell {what} for {Ui.Gold(total)}" : $"Spend {Ui.Gold(total)} for {what}"); // GG-T2764
+            string what = cart.Count == 1 ? $"{C.TryItem(cart.Keys.First())?.Name ?? UiText.Get("shop/item")}{(pieces > 1 ? $" ×{pieces}" : "")}" : UiText.Get("shop/items", ("n", pieces));
+            Ui.Commit(commit, () => selling ? UiText.Get("shop/sell-commit", ("what", what), ("gold", Ui.Gold(total))) : UiText.Get("vendor/spend", ("gold", Ui.Gold(total)), ("what", what))); // GG-T2764
             Ui.SetEnabled(commit, total > 0 && (selling || total <= S.Gold));
         }
 
@@ -152,31 +152,31 @@ namespace Convergence.App
             var list = Ui.ListPanel(body);
             var detail = Ui.DetailPanel(body);
             var offers = Bargains.Shelf(C, S);
-            if (offers.Count == 0) Ui.Empty("The shelf is bare. Check back after your next battle.", list);
+            if (offers.Count == 0) Ui.Empty(UiText.Get("shop/bare"), list);
             foreach (var o in offers)
             {
                 var offer = o;
-                var row = ItemUi.Row(offer.Item, offer.Sold ? "Sold" : Ui.Gold(offer.Price), () => { bargainSelected = offer.Item.Id; Refresh(); }, list);
+                var row = ItemUi.Row(offer.Item, offer.Sold ? UiText.Get("shop/sold") : Ui.Gold(offer.Price), () => { bargainSelected = offer.Item.Id; Refresh(); }, list);
                 if (bargainSelected == offer.Item.Id) Ui.Select(row);
             }
             var sel = offers.FirstOrDefault(o => o.Item.Id == bargainSelected);
             if (sel != null) ShowBargain(detail, sel);
-            else Ui.Empty("Pick a piece to see how worn it is.", detail);
+            else Ui.Empty(UiText.Get("shop/pick-piece"), detail);
         }
 
         private void ShowBargain(VisualElement w, BargainOffer offer)
         {
             ItemUi.Detail(w, offer.Item, C);
-            Ui.TapTip(Ui.Caption($"Durability {offer.Durability}/{offer.Item.Durability}", w, "dim"), "durability"); // GG-T2786
+            Ui.TapTip(Ui.Caption(UiText.Get("shop/durability", ("n", offer.Durability), ("max", offer.Item.Durability)), w, "dim"), "durability"); // GG-T2786
             Ui.TapTip(Ui.Gauge((float)offer.Durability / offer.Item.Durability, w, 320), "durability");
-            Ui.Para("Used gear: cheap now, but it can shatter mid-battle before you get a chance to repair it.", w, "warn");
+            Ui.Para(UiText.Get("shop/used-warn"), w, "warn");
             bool owned = S.Count(offer.Item.Id) >= offer.Item.MaxStack;
-            var btn = RowIcon.IconButton(offer.Sold ? "Sold" : owned ? "Already owned" : $"Buy for {Ui.Gold(offer.Price)}", RowKind.Confirm, () =>
+            var btn = RowIcon.IconButton(offer.Sold ? UiText.Get("shop/sold") : owned ? UiText.Get("shop/owned") : UiText.Get("shop/buy-for", ("gold", Ui.Gold(offer.Price))), RowKind.Confirm, () =>
             {
                 bargainSelected = null;
                 Done(Bargains.Buy(C, S, offer.Item.Id));
             }, "btn--primary", Ui.Actions(w));
-            Ui.Commit(btn, () => $"Spend {Ui.Gold(offer.Price)} for {offer.Item.Name}"); // GG-T2764
+            Ui.Commit(btn, () => UiText.Get("vendor/spend", ("gold", Ui.Gold(offer.Price)), ("what", offer.Item.Name))); // GG-T2764
             Ui.SetEnabled(btn, !offer.Sold && !owned && S.Gold >= offer.Price);
         }
     }

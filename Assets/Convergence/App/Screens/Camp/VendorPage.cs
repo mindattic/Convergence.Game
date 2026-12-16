@@ -134,7 +134,7 @@ namespace Convergence.App
             foreach (var def in defs)
             {
                 var d = def;
-                var row = Ui.MenuRow(d.Label, "", () => Run(d, topic), menu, null, d.Enabled);
+                var row = Ui.MenuRow(d.Kind == VendorRowKind.Service ? d.Label : UiText.Get("vendor/row/" + d.Id), "", () => Run(d, topic), menu, null, d.Enabled);
                 row.name = "vendor-" + d.Id;
                 row.KindIcon(KindOf(d));
                 if (d.New) Ui.TapTip(Ui.Badge("New", row), "vendor-new", acts: true); // GG-T2788: its own term (glossary "new" is a stage's); the row acts, so a long-press

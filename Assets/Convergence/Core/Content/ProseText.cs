@@ -306,7 +306,28 @@ namespace Convergence.Core.Content
             "cast/charges", "cast/casts", "callout/charging", "callout/casting", "callout/clutch", "cast/clutch-play",
             "cast/targets", "mint/pincer", "mint/critical", "mint/interrupt", "mint/clutch", "mint/amplifier",
             "mint/guard", "mint/support", "mint/passive", "mint/armor", "mint/steal", "mint/item", "mint/aether",
-            "mint/battle-start", "mint/carried", "mint/time-bank", "mint/pickup"
+            "mint/battle-start", "mint/carried", "mint/time-bank", "mint/pickup",
+            "vendor/build-name", "vendor/no-recipes", "vendor/need-ingredients", "vendor/need-materials",
+            "vendor/missing", "vendor/pick-recipe", "vendor/coming-later", "vendor/opens", "vendor/needs-rank",
+            "vendor/spend", "vendor/verb-what", "vendor/build-cost", "vendor/the-facility", "vendor/build",
+            "vendor/close-to-recipe", "vendor/requires-rank", "vendor/needs-facility", "vendor/blacksmith/first-forge",
+            "vendor/blacksmith/first-armor", "vendor/alchemist/rarer", "vendor/blacksmith/upgrade-confirm",
+            "vendor/blacksmith/salvage-empty", "vendor/blacksmith/salvage-help", "vendor/blacksmith/broken",
+            "vendor/blacksmith/breaks-into", "vendor/blacksmith/salvage-commit", "vendor/blacksmith/repair-help",
+            "vendor/blacksmith/repair-help-salvage", "vendor/blacksmith/repair-none", "vendor/blacksmith/repair-all",
+            "vendor/blacksmith/repairs-on-one", "vendor/blacksmith/repairs-on", "vendor/blacksmith/all-sound-one",
+            "vendor/blacksmith/all-sound", "vendor/blacksmith/no-wear", "vendor/blacksmith/cheaper-wait",
+            "vendor/blacksmith/wear-cost", "vendor/blacksmith/salvage-instead",
+            "vendor/blacksmith/salvage-over-repair", "vendor/blacksmith/destroy-commit", "vendor/enchantress/armor",
+            "vendor/enchantress/weapons", "vendor/enchantress/worn-armor", "vendor/enchantress/no-armor",
+            "vendor/enchantress/piece", "vendor/enchantress/bound", "vendor/enchantress/unbound",
+            "vendor/enchantress/commit", "vendor/enchantress/pick", "vendor/enchantress/heading", "vendor/have-line",
+            "vendor/enchantress/first-free", "vendor/enchantress/wagon", "vendor/enchantress/already",
+            "vendor/enchantress/into", "vendor/enchantress/replaces", "vendor/row/buy", "vendor/row/sell",
+            "vendor/row/talk", "vendor/row/exit", "shop/bargain", "shop/nothing-to-sell", "shop/sold-out", "shop/own",
+            "shop/receive", "shop/pay", "shop/item", "shop/items", "shop/sell-commit", "shop/bare", "shop/sold",
+            "shop/pick-piece", "shop/durability", "shop/used-warn", "shop/owned", "shop/buy-for",
+            "vendor/aetherist/rate", "vendor/aetherist/rate-shards"
         };
 
         /// <summary>GG-T936: prefix of a Codex entry's body key, "codex:&lt;kind&gt;/&lt;id&gt;" (<see cref="CodexDef.TextKey"/>).</summary>

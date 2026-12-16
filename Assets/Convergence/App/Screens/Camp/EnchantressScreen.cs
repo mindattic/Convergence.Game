@@ -33,9 +33,9 @@ namespace Convergence.App
         /// <summary>The most of the stage the selected enchant's Needs block takes before it scrolls, in percent.</summary>
         private const float NeedsMaxPct = 26;
         public override string Id => "enchantress";
-        protected override string Title => "Enchant";
+        protected override string Title => UiText.Get("camp/verb/enchant");
         protected override string Backdrop => "swamp";
-        protected override string Subtitle => "Unlocks with the Alchemist: " + StationProgress.HeaderText(S, StationKind.Alchemist);
+        protected override string Subtitle => UiText.Get("vendor/enchantress/locked", ("progress", StationProgress.HeaderText(S, StationKind.Alchemist)));
         protected override bool SubtitleInBody => true;
         /// <summary>GG-T2458: the Armor tab keeps her first-enchant lesson; the Weapons tab has its own one-time tip, which
         /// only resolves once the first armor enchant is done (<see cref="CampTips.Resolve"/>).</summary>
@@ -43,7 +43,7 @@ namespace Convergence.App
 
         protected override void BuildBody(VisualElement body)
         {
-            Ui.Tabs(new[] { "Armor", "Weapons" }, tab, i => { tab = i; sheetOpen = false; Refresh(); }, body);
+            Ui.Tabs(new[] { UiText.Get("vendor/enchantress/armor"), UiText.Get("vendor/enchantress/weapons") }, tab, i => { tab = i; sheetOpen = false; Refresh(); }, body);
             if (tab == 1) { AlchemistScreen.StationBody(body, CraftStation.Enchant, true, selected, r => selected = r, this); return; }
             ArmorBody(body);
         }
@@ -69,9 +69,9 @@ namespace Convergence.App
 
             // GG-T1873: one scroll region; GG-T2022: it holds the worn armor alone, in full rows.
             var plist = Ui.ListPanel(body, null, "enchant-list");
-            Ui.Section("Worn armor", plist).name = "enchant-pieces";
+            Ui.Section(UiText.Get("vendor/enchantress/worn-armor"), plist).name = "enchant-pieces";
             if (pieces.Count == 0)
-                Ui.Empty("Nobody wears armor yet. Forge a piece at the Blacksmith, then bring it here.", plist);
+                Ui.Empty(UiText.Get("vendor/enchantress/no-armor"), plist);
             foreach (var t in pieces)
             {
                 var target = t;
@@ -142,10 +142,10 @@ namespace Convergence.App
             head.KindIcon(RowKind.Item, Art.ItemIcon(piece.Item.Id));
             var title = Ui.El("col grow", head);
             title.style.flexShrink = 1;
-            Ui.Name($"{HeroName(piece)}'s {piece.Item.Name}", title);
+            Ui.Name(UiText.Get("vendor/enchantress/piece", ("hero", HeroName(piece)), ("item", piece.Item.Name)), title);
             var old = C.TryArmorEnchant(piece.Piece.Enchant);
-            Ui.Caption(old != null ? "Bound: " + old.Name : "No enchant yet", title, "dim");
-            RowIcon.IconButton("Close", RowKind.Close, CloseSheet, "btn--small", head).name = "enchant-close";
+            Ui.Caption(old != null ? UiText.Get("vendor/enchantress/bound", ("name", old.Name)) : UiText.Get("vendor/enchantress/unbound"), title, "dim");
+            RowIcon.IconButton(UiText.Get("battle/close"), RowKind.Close, CloseSheet, "btn--small", head).name = "enchant-close";
 
             var scroll = Ui.List(w);
             scroll.name = "enchant-enchants";
@@ -154,7 +154,7 @@ namespace Convergence.App
                 && ArmorEnchanting.CanAfford(C, S, e) && piece.Piece.Enchant != e.Id;
             var all = ArmorEnchanting.All(C);
             foreach (var e in all.Where(Ready)) EnchantRow(list, scroll, e, true);
-            if (all.Any(e => !Ready(e))) Ui.Section("Need materials", list).name = "enchants-need";
+            if (all.Any(e => !Ready(e))) Ui.Section(UiText.Get("vendor/need-materials"), list).name = "enchants-need";
             foreach (var e in all.Where(e => !Ready(e))) EnchantRow(list, scroll, e, false);
 
             var needs = new ScrollView(ScrollViewMode.Vertical);
@@ -168,14 +168,14 @@ namespace Convergence.App
             needs.style.marginTop = Space.S16;
             w.Add(needs);
             Needs(needs.contentContainer);
-            var btn = RowIcon.IconButton("Enchant", RowKind.Confirm, () =>
+            var btn = RowIcon.IconButton(UiText.Get("camp/verb/enchant"), RowKind.Confirm, () =>
             {
                 var r = ArmorEnchanting.Enchant(C, S, piece?.Hero, piece?.Slot ?? EquipmentSlot.Head, enchant);
                 if (r.Ok) sheetOpen = false;
                 Done(r);
             }, "btn--primary", Ui.Actions(w));
             btn.name = CampTips.CraftButton;
-            Ui.Commit(btn, () => BlacksmithScreen.Spend(ArmorEnchanting.Gold(C, S, enchant), $"{enchant?.Name} on {piece?.Item?.Name}", "Enchant")); // GG-T2783
+            Ui.Commit(btn, () => BlacksmithScreen.Spend(ArmorEnchanting.Gold(C, S, enchant), UiText.Get("vendor/enchantress/commit", ("enchant", enchant?.Name), ("item", piece?.Item?.Name)), UiText.Get("camp/verb/enchant"))); // GG-T2783
             Ui.SetEnabled(btn, enchant != null && Ready(enchant));
             Typography.Watch(w);
 
@@ -198,7 +198,7 @@ namespace Convergence.App
             if (locked) RowIcon.Prefix(row.Q<Label>("value"), "chrome-locked");
             row.KindIcon(RowKind.Ability, passive != null ? Art.AbilityIcon(passive) : null); // GG-T746 (§26.7), else the Ability emblem
             row.name = ArmorEnchanting.EnchantRowPrefix + e.Id;
-            if (can) BlacksmithScreen.ReadyChip(row, "Enchant");
+            if (can) BlacksmithScreen.ReadyChip(row, UiText.Get("camp/verb/enchant"));
             else row.style.opacity = Dim.Row;
             if (enchant != e) return;
             Ui.Select(row);
@@ -209,23 +209,23 @@ namespace Convergence.App
         /// <summary>The selected enchant: what it binds, what it takes against what's in the bag, and the piece it goes into.</summary>
         private void Needs(VisualElement detail)
         {
-            if (enchant == null) { Ui.Note("Pick an enchant to see what it needs.", detail); return; }
+            if (enchant == null) { Ui.Note(UiText.Get("vendor/enchantress/pick"), detail); return; }
             var p = C.TryAbility(enchant.Passive);
-            Ui.Heading($"{enchant.Name} — {p?.Name ?? enchant.Passive}", detail);
+            Ui.Heading(UiText.Get("vendor/enchantress/heading", ("enchant", enchant.Name), ("passive", p?.Name ?? enchant.Passive)), detail);
             GlossaryText.Create(p?.Description ?? "", "kit-text dim", detail);
-            Ui.Section("Needs", detail);
+            Ui.Section(UiText.Get("vendor/needs"), detail);
             foreach (var ic in enchant.Inputs)
             {
                 int have = S.Count(ic.Item);
-                RowIcon.HaveLine(have >= ic.Count, $"{C.TryItem(ic.Item)?.Name ?? ic.Item} ×{ic.Count}   (have {have})", detail, C.TryItem(ic.Item));
+                RowIcon.HaveLine(have >= ic.Count, UiText.Get("vendor/have-line", ("item", C.TryItem(ic.Item)?.Name ?? ic.Item), ("n", ic.Count), ("have", have)), detail, C.TryItem(ic.Item));
             }
             int gold = ArmorEnchanting.Gold(C, S, enchant);
-            RowIcon.HaveLine(S.Gold >= gold, Ui.Gold(gold) + (gold == 0 && enchant.Gold > 0 ? "  (first rune free)" : gold > 0 && gold < enchant.Gold ? "  (Enchanter's Wagon)" : ""), detail, "gold");
+            RowIcon.HaveLine(S.Gold >= gold, Ui.Gold(gold) + (gold == 0 && enchant.Gold > 0 ? "  " + UiText.Get("vendor/enchantress/first-free") : gold > 0 && gold < enchant.Gold ? "  " + UiText.Get("vendor/enchantress/wagon") : ""), detail, "gold");
             if (!ArmorEnchanting.IsUnlocked(S, enchant))
-                Ui.Para($"Requires {StationProgress.TierName(enchant.Tier)} (alchemist is {StationProgress.LevelName(S, StationKind.Alchemist)})", RowIcon.Line("chrome-locked", detail), "bad");
+                Ui.Para(UiText.Get("vendor/requires-rank", ("rank", StationProgress.TierName(enchant.Tier)), ("station", StationProgress.Id(StationKind.Alchemist)), ("level", StationProgress.LevelName(S, StationKind.Alchemist))), RowIcon.Line("chrome-locked", detail), "bad");
             var old = C.TryArmorEnchant(piece.Piece.Enchant);
-            if (old == enchant) Ui.Para($"The {HeroName(piece)}'s {piece.Item.Name} already holds {enchant.Name}.", detail, "dim");
-            else Ui.Para($"Into the {HeroName(piece)}'s {piece.Item.Name}" + (old != null ? $" (replaces {old.Name})" : ""), detail, "gold");
+            if (old == enchant) Ui.Para(UiText.Get("vendor/enchantress/already", ("hero", HeroName(piece)), ("item", piece.Item.Name), ("enchant", enchant.Name)), detail, "dim");
+            else Ui.Para(UiText.Get("vendor/enchantress/into", ("hero", HeroName(piece)), ("item", piece.Item.Name)) + (old != null ? " " + UiText.Get("vendor/enchantress/replaces", ("name", old.Name)) : ""), detail, "gold");
         }
     }
 }
