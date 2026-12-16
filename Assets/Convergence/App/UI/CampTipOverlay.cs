@@ -84,9 +84,10 @@ namespace Convergence.App
             foreach (var h in s.Roster)
             {
                 if (h == null) continue;
-                f += h.Known.Count * 101L + h.WeaponDurability * 3L + h.WeaponRepairs * 5L + (h.WeaponId?.Length ?? 0) * 11L + h.Armor.Count * 19L + h.Jewelry.Count * 23L;
+                f += h.Known.Count * 101L + h.WeaponDurability * 3L + h.WeaponRepairs * 5L + (h.WeaponId?.Length ?? 0) * 11L + h.Armor.Count * 19L + h.Jewelry.Count * 23L
+                    + (h.HexNodes?.Count ?? 0) * 47L + (long)(h.WeaponMastery * 1000f) * 53L + h.SkillPoints * 59L; // GG-T3332: board and mastery changes refresh too
                 foreach (var b in h.Bar) f += (b?.Length ?? 0) * 29L;
-                foreach (var a in h.Armor.Values) if (a != null) f += (a.ItemId?.Length ?? 0) * 37L + a.Durability * 41L + (a.Enchant?.Length ?? 0) * 43L;
+                foreach (var a in h.Armor.Values) if (a != null) f += (a.ItemId?.Length ?? 0) * 37L + a.Durability * 41L + (a.Enchant?.Length ?? 0) * 43L + (long)(a.Mastery * 1000f) * 61L;
             }
             return f;
         }

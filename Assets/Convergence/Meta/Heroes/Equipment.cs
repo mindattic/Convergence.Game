@@ -36,10 +36,18 @@ namespace Convergence.Meta
         public static List<ItemDef> Held(ContentDb c, HeroSave h)
         {
             var held = new List<ItemDef>();
-            if (h == null) return held;
-            foreach (EquipmentSlot slot in Enum.GetValues(typeof(EquipmentSlot)))
-                if (slot != EquipmentSlot.None && c.TryItem(Equipped(h, slot)) is ItemDef item) held.Add(item);
+            foreach (var (_, id) in Worn(h))
+                if (c.TryItem(id) is ItemDef item) held.Add(item);
             return held;
+        }
+
+        /// <summary>GG-T3332: every filled slot and the item id in it, in <see cref="EquipmentSlot"/> order: the one walk over a
+        /// hero's gear, so a new slot kind is seen everywhere at once. Ids need not be known items.</summary>
+        public static IEnumerable<(EquipmentSlot Slot, string ItemId)> Worn(HeroSave h)
+        {
+            if (h == null) yield break;
+            foreach (EquipmentSlot slot in Enum.GetValues(typeof(EquipmentSlot)))
+                if (slot != EquipmentSlot.None && Equipped(h, slot) is string id) yield return (slot, id);
         }
 
         /// <summary>The abilities this hero's gear grants, one per ability, with the piece that grants it.</summary>
@@ -151,7 +159,7 @@ namespace Convergence.Meta
                 if (!s.Worn.TryGetValue(id, out var list)) s.Worn[id] = list = new List<WornGear>();
                 list.Add(new WornGear { Durability = dur, Repairs = reps, Mastery = mastery, Enchant = enchant });
             }
-            if (slot == EquipmentSlot.Weapon) { h.WeaponId = null; h.WeaponDurability = 0; h.WeaponRepairs = 0; h.WeaponMastery = 1f; }
+            if (slot == EquipmentSlot.Weapon) h.ClearWeapon();
             else h.Armor.Remove(slot);
             return Result.Success(c.Ui("result/unequipped"));
         }

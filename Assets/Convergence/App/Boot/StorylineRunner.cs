@@ -190,7 +190,7 @@ namespace Convergence.App
             {
                 var h = hd == null ? null : s.Hero(hd.Class);
                 if (h == null) continue;
-                RaiseTo(c, h, level);
+                Progression.RaiseTo(c, h, level);
                 h.VariantPending = false;
                 h.SkillPoints = System.Math.Max(0, p.SkillPoints);
                 if (hd.Weapon != null && c.TryItem(hd.Weapon) != null) Wear(c, s, h, EquipmentSlot.Weapon, hd.Weapon);
@@ -224,16 +224,6 @@ namespace Convergence.App
             Codex.Sync(c, s);
             (s.CodexRead ??= new HashSet<string>()).UnionWith(s.Codex);
             return s;
-        }
-
-        /// <summary>Raises a hero to <paramref name="level"/> the way leveling would (as ScenarioBuilder.RaiseTo).</summary>
-        private static void RaiseTo(ContentDb c, HeroSave h, int level)
-        {
-            int from = Progression.Level(h);
-            if (from >= level) return;
-            h.TotalXp = Formulas.TotalXpForLevel(level);
-            h.SkillPoints += Formulas.SkillPointsForLevelUp(from, level);
-            Progression.TrainTo(c, h);
         }
 
         /// <summary>Puts <paramref name="itemId"/> in the bag and on <paramref name="h"/>; takes it back out when it won't go on.</summary>

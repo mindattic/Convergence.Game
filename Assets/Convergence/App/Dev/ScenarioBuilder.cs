@@ -265,9 +265,9 @@ namespace Convergence.App.Dev
                 ?? (nextStage == null || target.Drill ? 1 : Progression.StageRecommendedLevel(c, s, nextStage) + (target.IsBoss ? 1 : 0));
             result.Level = level = Math.Max(1, level);
 
-            foreach (var h in s.Roster) RaiseTo(c, h, level);
+            foreach (var h in s.Roster) Progression.RaiseTo(c, h, level);
             if (nextStage != null && !target.Drill) result.Story = DialogueRunner.PlayPendingBeatsHeadless(c, s, nextStage.Id);
-            foreach (var h in s.Roster) { RaiseTo(c, h, level); h.VariantPending = false; }
+            foreach (var h in s.Roster) { Progression.RaiseTo(c, h, level); h.VariantPending = false; }
 
             for (var ch = Story.ChapterDue(c, s); ch != null; ch = Story.ChapterDue(c, s)) Story.MarkChapterSeen(c, s, ch);
             var themeIndex = c.Campaign.Themes.FindIndex(th => nextStage != null && th.Stages.Contains(nextStage.Id));
@@ -327,17 +327,6 @@ namespace Convergence.App.Dev
             s.ClearedDrills ??= new HashSet<string>();
             var order = Drills.OrderOf(c, stageId);
             foreach (var id in order.Take(order.FindIndex(x => string.Equals(x, stageId, StringComparison.OrdinalIgnoreCase)))) s.ClearedDrills.Add(id);
-        }
-
-        /// <summary>Raises a hero to <paramref name="level"/> the way leveling would: its XP, the skill points for each
-        /// level gained, and the veteran kit moves of that level. Never lowers a hero.</summary>
-        public static void RaiseTo(ContentDb c, HeroSave h, int level)
-        {
-            int from = Progression.Level(h);
-            if (from >= level) return;
-            h.TotalXp = Formulas.TotalXpForLevel(level);
-            h.SkillPoints += Formulas.SkillPointsForLevelUp(from, level);
-            Progression.TrainTo(c, h);
         }
 
         private static readonly EquipmentSlot[] GearSlots =

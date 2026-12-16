@@ -345,7 +345,7 @@ namespace Convergence.Meta
             if (!RoomFor(c, s, yield)) return Result.Fail(c.Ui("result/cant-carry-more")); // GG-T2585
             switch (slot)
             {
-                case EquipmentSlot.Weapon: h.WeaponId = null; h.WeaponDurability = 0; h.WeaponRepairs = 0; h.WeaponMastery = 1f; break;
+                case EquipmentSlot.Weapon: h.ClearWeapon(); break;
                 case var armorSlot when Array.IndexOf(BattleEngine.ArmorSlots, armorSlot) >= 0: h.Armor.Remove(armorSlot); break;
                 default: return Result.Fail(c.Ui("result/cant-be-salvaged"));
             }

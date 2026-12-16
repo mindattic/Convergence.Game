@@ -213,11 +213,8 @@ namespace Convergence.Meta
                 {
                     var h = s.Hero(u.Def.Id);
                     if (h == null) continue;
-                    int before = Progression.Level(h);
-                    h.TotalXp += Domestication.XpFor(h, Formulas.CatchUpXp(rep.XpEach, before, foeLevel));
-                    int after = Progression.Level(h);
+                    var (before, after) = Progression.GrantXp(h, Formulas.CatchUpXp(rep.XpEach, Progression.Level(h), foeLevel));
                     if (after > before) rep.LevelUps.Add((h.ClassId, before, after));
-                    h.SkillPoints += Formulas.SkillPointsForLevelUp(before, after);
                     // Wounds carry; a hero who fell revives at 1 HP; a level-up refreshes to full.
                     h.Hp = after > before ? 0 : (u.Alive ? (u.Hp >= u.MaxHp ? 0 : u.Hp) : 1);
                     SyncGear(s, h, u, r);
@@ -341,9 +338,7 @@ namespace Convergence.Meta
         {
             if (s.Hero(classId) != null) return false;
             var h = Progression.NewHero(c, classId);
-            h.TotalXp = Formulas.TotalXpForLevel(level);
-            h.SkillPoints += Formulas.SkillPointsForLevelUp(1, level);
-            Progression.TrainTo(c, h); // a hero met on the road arrives trained to their level (GG-T388)
+            Progression.RaiseTo(c, h, level); // a hero met on the road arrives trained to their level (GG-T388)
             h.Hp = hp >= maxHp ? 0 : hp;
             s.Roster.Add(h);
             Codex.UnlockHero(s, h); // GG-T929
@@ -359,7 +354,7 @@ namespace Convergence.Meta
         {
             if (r.WeaponDurability.TryGetValue(u.Def.Id, out var dur))
             {
-                if (dur < 0 && h.WeaponId != null && u.WeaponId == null) { h.WeaponId = null; h.WeaponDurability = 0; h.WeaponRepairs = 0; h.WeaponMastery = 1f; }
+                if (dur < 0 && h.WeaponId != null && u.WeaponId == null) h.ClearWeapon();
                 else if (dur >= 0 && h.WeaponId != null) h.WeaponDurability = dur;
             }
             if (r.ArmorDurability.TryGetValue(u.Def.Id, out var armorDur))
@@ -450,11 +445,9 @@ namespace Convergence.Meta
             {
                 var h = s.Hero(u.Def.Id);
                 if (h == null || rep.XpEach <= 0) continue;
-                int before = Progression.Level(h);
-                h.TotalXp += Domestication.XpFor(h, catchUp ? Formulas.CatchUpXp(rep.XpEach, before, foeLevel) : rep.XpEach);
-                int after = Progression.Level(h);
+                int xp = catchUp ? Formulas.CatchUpXp(rep.XpEach, Progression.Level(h), foeLevel) : rep.XpEach;
+                var (before, after) = Progression.GrantXp(h, xp);
                 if (after > before) rep.LevelUps.Add((h.ClassId, before, after));
-                h.SkillPoints += Formulas.SkillPointsForLevelUp(before, after);
             }
         }
 

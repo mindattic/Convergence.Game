@@ -249,11 +249,8 @@ namespace Convergence.Meta
                 var h = s.Hero(hid);
                 if (h == null) continue;
                 any = true;
-                int before = Progression.Level(h);
-                h.TotalXp += Domestication.XpFor(h, GrindXp);
-                int after = Progression.Level(h);
+                var (before, after) = Progression.GrantXp(h, GrindXp);
                 if (after > before) p.LevelUps.Add((h.ClassId, before, after));
-                h.SkillPoints += Formulas.SkillPointsForLevelUp(before, after);
             }
             if (any) p.XpEach = GrindXp;
             return any;

@@ -64,6 +64,10 @@ namespace Convergence.Meta
         /// (the same no-wear rule the old Relic slots had, GG-T89).</summary>
         public Dictionary<EquipmentSlot, string> Jewelry = new Dictionary<EquipmentSlot, string>();
 
+        /// <summary>GG-T3332: empty hands: no weapon, and its wear, repairs and mastery reset with it. The one place a weapon
+        /// comes off a hero's save (unequip, salvage, a shatter in battle), so a new weapon field is cleared everywhere.</summary>
+        public void ClearWeapon() { WeaponId = null; WeaponDurability = 0; WeaponRepairs = 0; WeaponMastery = 1f; }
+
         /// <summary>GG-T3334: a copy that can be changed without touching this hero: every list and dictionary is new and every
         /// worn armor piece is copied, so a preview (<see cref="Equipment.Compare"/>, the respec check) reads exactly the stats
         /// the real hero has: board nodes, true wounds, passives, enchants and wear included. <see cref="Actions"/> is shared,

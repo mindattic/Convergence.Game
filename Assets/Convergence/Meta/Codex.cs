@@ -128,9 +128,7 @@ namespace Convergence.Meta
                         if (h?.ClassId == null) continue;
                         Add(CodexKinds.Character, h.ClassId);
                         if (h.Known != null) foreach (var a in h.Known) Add(CodexKinds.Ability, a);
-                        Add(CodexKinds.Item, h.WeaponId);
-                        if (h.Armor != null) foreach (var p in h.Armor.Values) Add(CodexKinds.Item, p?.ItemId);
-                        if (h.Jewelry != null) foreach (var j in h.Jewelry.Values) Add(CodexKinds.Item, j);
+                        foreach (var (_, id) in Equipment.Worn(h)) Add(CodexKinds.Item, id);
                         var f = c?.FactionOf(h.ClassId);
                         if (f != null) Add(CodexKinds.Faction, f.Id);
                     }

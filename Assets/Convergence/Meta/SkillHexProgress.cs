@@ -187,11 +187,7 @@ namespace Convergence.Meta
             if (forget.Count == 0) return lost;
             var after = h.Clone();
             after.Known = h.Known.Where(k => !forget.Contains(k)).ToList();
-            var gated = new List<(EquipmentSlot, string)>();
-            if (h.WeaponId != null) gated.Add((EquipmentSlot.Weapon, h.WeaponId));
-            foreach (var kv in h.Armor)
-                if (kv.Value?.ItemId != null) gated.Add((kv.Key, kv.Value.ItemId));
-            foreach (var (slot, id) in gated)
+            foreach (var (slot, id) in Equipment.Worn(h))
                 if (Equipment.ProficiencyGate(c, h, c.TryItem(id)) == null && Equipment.ProficiencyGate(c, after, c.TryItem(id)) != null)
                     lost.Add((slot, id));
             return lost;
