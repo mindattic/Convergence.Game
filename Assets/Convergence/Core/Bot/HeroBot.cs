@@ -486,12 +486,9 @@ namespace Convergence.Core.Bot
                     if (RuleBreakRules.WardsPincer(o, pv.Positions.TryGetValue(p.A.Id, out var wa) ? wa : p.A.Pos, pv.Positions.TryGetValue(p.B.Id, out var wb) ? wb : p.B.Pos))
                     { score += 3f; continue; }
                     score += 10f;
-                    if (o.HasPlate)
-                    {
-                        // A plated foe: an attacker on its facing side only dents the plate.
+                    if (o.HasPlate) // GG-T3232: each attacker against the wall on its own side, in pips
                         foreach (var att in new[] { p.A, p.B })
-                            if (pv.Positions.TryGetValue(att.Id, out var ap) && BattleRunner.PlateGuards(o, BattleRunner.SideOf(o, ap))) score -= 4f;
-                    }
+                            if (pv.Positions.TryGetValue(att.Id, out var ap)) score += PlateValue.PincerAttacker(s.Content, o, att, ap);
                     var e = s.TurnEntryOf(o.Id);
                     if (e != null && BattleEngine.SecondsUntilAct(s, e) <= BattleConfig.PushbackMaxSeconds + 1f) score += 4f; // the pincer pushes a foe about to act (GG-T286)
                     if (ReadsBar) // GG-T292: what the pincer's pushback buys on the bar, if the foe lives through it
@@ -796,9 +793,7 @@ namespace Convergence.Core.Bot
                     if (BattleEngine.IsArmored(s, t)) continue;
                     bool kills = false;
                     var side = BattleRunner.SideOf(t, caster);
-                    bool guarded = BattleRunner.PlateGuards(t, side); // GG-T3230: plate rules reach the struck side only
-                    if (a.ShattersPlate && guarded) score += ShatterValue(t, side); // GG-T2069: Sunder an unyielding plate
-                    else if (a.SunderPips > 0 && guarded) score += SunderValue(t, side, a.SunderPips);
+                    score += PlateValue.Ability(t, a, side); // GG-T3230: plate rules reach the struck side only
                     bool clangs = a.DamageType == DamageType.Physical && !a.ShattersPlate && BattleRunner.Unyielding(t, side);
                     if (a.BaseDamage > 0 && !clangs) // GG-T2069: an unyielding plate takes a physical skill from its front for 0
                     {
@@ -810,7 +805,7 @@ namespace Convergence.Core.Bot
                     if (curse != null && curse.Links) score += CurseLink.Value(s, t); // GG-T873: link a pincer target to a foe out of reach
                     else if (curse != null && curse.Roots) score += BrambleSnare.Value(s, t) * Math.Max(0.25f, a.ApplyBuffChance); // GG-T881: root a Kiter, a fleeing foe, a Line charger or a hooker
                     else if (curse != null && !t.HasBuff(curse.Id)) score += DebuffValue(curse) * Math.Max(0.25f, a.ApplyBuffChance);
-                    if (curse != null) score += ShredValue(t, curse, side) * Math.Max(0.25f, a.ApplyBuffChance); // GG-T864: Flay a plated or tough foe
+                    if (curse != null) score += PlateValue.Shred(t, curse, side) * Math.Max(0.25f, a.ApplyBuffChance); // GG-T864: Flay a plated or tough foe
                     if (a.StealsMana) score += 3f * PoolHeadroom(s);
                     if (a.HastenU > 0) score -= 5f;
                     if (!ReadsBar) { if (a.Pushback > 0f) score += 3f; } // GG-T183: shoving a foe back on the timeline buys the party a turn
@@ -1599,53 +1594,6 @@ namespace Convergence.Core.Bot
             finally { caster.Pos = mine; t.Pos = theirs; }
             v += 0.5f * GravityWell.TrappedValue * Math.Max(0, after - before);
             return v > 0f ? v : -1f;
-        }
-
-        /// <summary>GG-T2069: what shattering the wall on <paramref name="side"/> of this foe outright is worth (GG-T3287: that
-        /// wall only). An unyielding wall stops every ordinary blow from its side, so breaking it is worth more than any hit;
-        /// an ordinary wall counts by what is left of it.</summary>
-        public static float ShatterValue(Unit t, Coord side)
-        {
-            var w = t?.WallOn(side);
-            if (w == null) return 0f;
-            return w.Unyielding ? 20f + w.Pips * 1.25f : 3f + w.Pips * 2.5f; // a flat worth for the wall plus a share for each pip still on it
-        }
-
-        /// <summary>GG-T3328: what stripping <paramref name="pips"/> off <paramref name="w"/> is worth, the one price Sunder and
-        /// Shredded share: 3.75 for each pip it takes, plus 6 when that breaks the wall (2 when it does not).</summary>
-        private static float PipStripValue(ArmorWall w, int pips) => Math.Min(pips, w.Pips) * 3.75f + (w.Pips <= pips ? 6f : 2f);
-
-        /// <summary>GG-T3230: what knocking <paramref name="pips"/> off this foe's plate from its plated side is worth (a
-        /// Sundering Blow): the pips it takes, more when they break it; nothing on an unyielding plate, which clangs.
-        /// GG-T3232 prices strikes, spill and the break in full.</summary>
-        public static float SunderValue(Unit t, Coord side, int pips)
-        {
-            var w = t?.WallOn(side);
-            if (w == null || pips <= 0 || w.Unyielding) return 0f;
-            return PipStripValue(w, pips);
-        }
-
-        /// <summary>GG-T864: what a Shredded-style debuff (plate chip, extra Physical damage taken) is worth on this foe.
-        /// The plate bite counts only on the wall on <paramref name="side"/>, the side the caster strikes (GG-T3287; more when
-        /// it breaks that wall off); a fresh stack counts by how tough the
-        /// foe is (VIT, Heavy) and how much of it is left to hit. Nothing on a soft, nearly dead or fully stacked foe
-        /// without a plate, so the bot keeps Flay for the plated and Heavy foes it answers.</summary>
-        public static float ShredValue(Unit t, BuffDef d, Coord side)
-        {
-            if (t == null || d == null || d.Kind != BuffKind.Debuff || (d.PlateChip <= 0 && d.PhysicalDamageTakenBonus <= 0f)) return 0f;
-            float v = 0f;
-            var w = t.WallOn(side);
-            if (d.PlateChip > 0 && w != null && !w.Unyielding)
-                v += PipStripValue(w, d.PlateChip);
-            int stacks = 0;
-            foreach (var b in t.Buffs) if (b.Def.Id == d.Id) stacks++;
-            bool fresh = stacks == 0 || (d.Stacking == BuffStacking.Stack && (d.MaxStacks <= 0 || stacks < d.MaxStacks));
-            if (fresh && d.PhysicalDamageTakenBonus > 0f)
-            {
-                float tough = Math.Max(0.5f, Math.Min(3f, t.Effective.Vitality / 15f)) + (t.IsHeavy ? 1f : 0f);
-                v += d.PhysicalDamageTakenBonus * 30f * tough * t.HpFraction;
-            }
-            return v;
         }
 
         /// <summary>GG-T246: a debuff on a foe, valued by what it actually does rather than a flat +3.</summary>

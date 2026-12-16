@@ -98,7 +98,7 @@ namespace Convergence.Tests
                 var (s, _) = Battle(db, Stage(("goblin", 2, 3)), ("knight", 2, 5));
                 return Goblin(s);
             }
-            float Shred(Unit u) => HeroBot.ShredValue(u, d, u.Facing); // struck into its plated front
+            float Shred(Unit u) => PlateValue.Shred(u, d, u.Facing); // struck into its plated front
             float plated = Shred(Foe(WithFlay(plate: 5, vit: 10f)));
             float bare = Shred(Foe(WithFlay(plate: 0, vit: 10f)));
             float tough = Shred(Foe(WithFlay(plate: 0, vit: 60f)));
@@ -107,7 +107,7 @@ namespace Convergence.Tests
             Assert.That(tough, Is.GreaterThan(bare), "high VIT");
             Assert.That(heavy, Is.GreaterThan(tough), "Heavy");
             var side = Foe(WithFlay(plate: 5, vit: 10f));
-            Assert.That(HeroBot.ShredValue(side, d, new Coord(side.Facing.Y, side.Facing.X)), Is.EqualTo(bare), "GG-T3287: no wall on the struck side, no bite");
+            Assert.That(PlateValue.Shred(side, d, new Coord(side.Facing.Y, side.Facing.X)), Is.EqualTo(bare), "GG-T3287: no wall on the struck side, no bite");
 
             var full = Foe(WithFlay(plate: 0, vit: 10f));
             for (int i = 0; i < d.MaxStacks; i++) full.Buffs.Add(new BuffInstance { Def = d, Remaining = d.Duration });

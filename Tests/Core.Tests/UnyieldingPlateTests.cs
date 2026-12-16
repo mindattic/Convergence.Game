@@ -126,7 +126,7 @@ namespace Convergence.Tests
         public void The_bot_values_a_shatter_most_on_an_unyielding_plate()
         {
             Unit Foe(ContentDb db) { var (s, _) = Battle(db, Stage(("goblin", 2, 3)), ("knight", 2, 5)); return Goblin(s); }
-            float Shatter(Unit u) => HeroBot.ShatterValue(u, u.Facing); // GG-T3287: the wall on its front
+            float Shatter(Unit u) => PlateValue.Shatter(u, u.Facing); // GG-T3287: the wall on its front
             float hard = Shatter(Foe(Unyielding()));
             float plain = Shatter(Foe(Unyielding(unyielding: false)));
             float bare = Shatter(Foe(Unyielding(unyielding: false, plate: 0)));
