@@ -52,6 +52,22 @@ is the most fun, I can see all of them being viable game modes."
 | Mana by source | Whether the party mana pool economy (BIBLE §3.1) holds in the mode. |
 | Bot refusals | Rule friction: commands the engine refused. |
 
+### Mode A re-baseline metrics (GG-T3337)
+
+Kept by `SoakMetrics` (Tests/Core.Tests/SoakMetrics.cs) beside the metrics above, in every row (`all` and each stage) of
+`turn-mode-<mode>-<bot>.json`, for the A/B against today's rules (epic GG-T3335).
+
+| Metric | JSON keys | What it tells us |
+|---|---|---|
+| Party turns per battle | `partyTurns`, `partyTurnsPerBattle` | Battle length in the unit the rules count (`BattleResults.PartyTurns`). |
+| Ability uses per kind and per party turn | `usesByKind` (`Skill`, `Spell`, `Item`, `Gear` for a gear move), `abilityUses`, `abilitiesPerPartyTurn`, `usesPerPartyTurn` | Whether the bar and gear moves get used, and how often per turn. |
+| Abilities used in the same party turn as a move | `abilitiesWithMove` | 0 under today's rules (a move ends the party turn); the check that the Momentum arm works. |
+| Foe damage by pincers vs abilities | `foeDamage` (`pincer`, `ability`, `other`), `foeDamagePincerPct`, `foeDamageAbilityPct`, `foeKills` | Whether pincers stay the core verb. Damage after a hero pincer forms is the pincer's, after a hero's ability begins or resolves the ability's, anything else (burns, hazards, foes' own blows) `other`. |
+| Pips stripped and walls broken | `pipsStripped`, `wallsBroken` | How much of the armor game (GG-T3210, GG-T3275) is played. Foes' plates only. |
+| Weak, resist and immune hits | `weakHits`, `resistHits`, `immuneHits` | Whether the party reads elements. Blows that landed on foes. |
+| Combo ranks reached | `comboRanks` (rank → party turns that ended on it) | How deep combos go. |
+| Mana by source | `manaBySource` (`pincer`, `kill`, `guard`, `weak`, `other`) | Where the party pool's points come from (grants included, siphons not). |
+
 ## Reading the numbers ("fun" is a judgement, not a metric)
 
 No single number is "fun". The report reads the metrics together and says, for each mode:

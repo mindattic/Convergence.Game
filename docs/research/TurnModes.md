@@ -166,3 +166,26 @@ enemy-only stretches, so foes and party trade evenly. The smart bot has more tha
 and Guards are rare (forced still outnumbers chosen, but far fewer than under HeroTimeline). Both bots win far more than
 under HeroTimeline (smart 91% / 62%, casual 43% / 27%). At difficulty 5 the smart bot cleared cityruins-02 on every seed
 but never reached cathedral-03 or bloom-03, so some unlisted stage between them stopped every seed.
+
+## Mode A re-baseline (this ticket, GG-T3337)
+
+The Mode A table above (2026-11-26, 684c461a) predates the party mana pool (GG-T1915), armor pips and walls (GG-T3210,
+GG-T3275) and multi-hit (GG-T3244), so the A/B (epic GG-T3335) needs a new baseline on HEAD with the metrics of
+[TURN_MODES.md](../TURN_MODES.md#mode-a-re-baseline-metrics-gg-t3337). The command:
+
+```
+python tools/turn_modes.py --modes AnyHeroEveryTurn --per-stage --label baseline
+```
+
+It plays the fixed stage list (all nine ids are still campaign stages after the GG-T2636 re-cut, so none was replaced)
+with both bots at difficulty 5 and 10 and gathers the JSONs into `artifacts/turn-modes/<date>-baseline/`. `--seeds 1-30`
+plays more seeds. The run is the owner's, one soak at a time; the A/B report task (GG-T3345) fills this table in.
+
+**Awaiting the owner's run.**
+
+| mode | bot | diff | win % | runs | party turns/battle | abilities/party turn | skill/spell/item/gear per party turn | abilities with a move | foe dmg pincer/ability % | pips/walls | weak/resist/immune | combo ranks | mana pincer/kill/guard/weak/other |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| AnyHeroEveryTurn | smart | 5 | | | | | | | | | | | |
+| AnyHeroEveryTurn | casual | 5 | | | | | | | | | | | |
+| AnyHeroEveryTurn | smart | 10 | | | | | | | | | | | |
+| AnyHeroEveryTurn | casual | 10 | | | | | | | | | | | |

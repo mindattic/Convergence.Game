@@ -44,6 +44,7 @@ namespace Convergence.Tests
             public int ComboScoreSum, ComboBestScore; public ComboRank ComboBestRank;
             public readonly Dictionary<string, int> ComboAttacker = new Dictionary<string, int>();
             public readonly Dictionary<string, int> ComboSupporter = new Dictionary<string, int>();
+            public readonly SoakMetrics Metrics = new SoakMetrics(); // GG-T3337
 
             public void Add(Row o)
             {
@@ -59,6 +60,7 @@ namespace Convergence.Tests
                 Bump(Uses, o.Uses); Bump(ComboAttacker, o.ComboAttacker); Bump(ComboSupporter, o.ComboSupporter);
                 ComboScoreSum += o.ComboScoreSum; ComboBestScore = System.Math.Max(ComboBestScore, o.ComboBestScore);
                 if (o.ComboBestRank > ComboBestRank) ComboBestRank = o.ComboBestRank;
+                Metrics.Add(o.Metrics);
             }
 
             public static void Bump(Dictionary<string, int> into, Dictionary<string, int> from)
@@ -129,7 +131,7 @@ namespace Convergence.Tests
         private sealed class ModeTracker
         {
             public bool TooLittleTime;                 // BattleEngine.TooLittleTime before the next command (Guard forced vs chosen)
-            public readonly Dictionary<(int Hero, int Slot), AbilityKind> SlotKinds = new Dictionary<(int Hero, int Slot), AbilityKind>();
+            public readonly Dictionary<(int Hero, int Slot), string> SlotKinds = new Dictionary<(int Hero, int Slot), string>(); // an AbilityKind, or "Gear" (GG-T3337)
             public int EnemyRun, LongestEnemyRun;      // enemy TurnStarted events since the last accepted hero action
         }
 
@@ -148,9 +150,10 @@ namespace Convergence.Tests
                 row.HeroActions++;
                 t.EnemyRun = 0;
             }
+            string kind = null;
             if (cmd is UseSlotCommand use)
             {
-                var kind = t.SlotKinds.TryGetValue((use.HeroId, use.Slot), out var k) ? k.ToString() : "?";
+                kind = t.SlotKinds.TryGetValue((use.HeroId, use.Slot), out var k) ? k : "?";
                 row.Uses[kind] = (row.Uses.TryGetValue(kind, out var n) ? n : 0) + 1;
             }
             else if (cmd is ShieldCommand)
@@ -183,6 +186,7 @@ namespace Convergence.Tests
                         break;
                 }
             }
+            row.Metrics.Command(cmd, events, state, kind);
         }
 
         /// <summary>
@@ -201,7 +205,7 @@ namespace Convergence.Tests
                 for (int slot = 0; slot < h.Bar.Count; slot++)
                 {
                     var a = BattleEngine.SlotAbility(s, h, slot);
-                    if (a != null) t.SlotKinds[(h.Id, slot)] = a.Kind;
+                    if (a != null) t.SlotKinds[(h.Id, slot)] = h.Bar[slot].IsGranted ? "Gear" : a.Kind.ToString();
                 }
             }
             if (s.IsOver || s.Phase != BattlePhase.PlayerInput) return;
@@ -248,6 +252,7 @@ namespace Convergence.Tests
             row.BattleTicks += st.Clock;
             row.DowntimeMax = System.Math.Max(row.DowntimeMax, t.LongestEnemyRun);
             row.DowntimeSum += t.LongestEnemyRun;
+            row.Metrics.EndBattle(st);
             var r = st.Results;
             if (r == null) return;
             row.ComboScoreSum += r.BestComboScore;
@@ -291,10 +296,12 @@ namespace Convergence.Tests
                         row.Runs++;
                         float window = -1f;
                         var tracker = new ModeTracker();
+                        row.Metrics.BeginBattle();
                         var st = BotRunner.Play(c, setup, new HeroBot(battleSeed, randomness), 900, (cmd, ev, state) =>
                         {
                             bool accepted = ev.Exists(e => e is PlayerControlEvent || e is BattleEndedEvent);
                             if (cmd != null) { Tally(row, cmd, ev, state, window); TallyMode(row, tracker, cmd, ev, state); }
+                            else row.Metrics.Events(ev, state); // the battle's opening
                             window = BattleEngine.TurnWindowSeconds(state); // the window of the turn the NEXT command plays
                             if (cmd == null || accepted) Observe(row, tracker, state); // a refusal leaves the state as it was
                         });
@@ -368,7 +375,8 @@ namespace Convergence.Tests
         private static string Obj(Dictionary<string, int> d) =>
             "{" + string.Join(",", d.OrderBy(kv => kv.Key).Select(kv => $"\"{kv.Key}\":{kv.Value}")) + "}";
 
-        /// <summary>GG-T913: one row of the turn-mode comparison (raw sums plus derived rates), docs/TURN_MODES.md order.</summary>
+        /// <summary>GG-T913: one row of the turn-mode comparison (raw sums plus derived rates), docs/TURN_MODES.md order;
+        /// GG-T3337: then the <see cref="SoakMetrics"/> of the Mode A re-baseline.</summary>
         private static string ModeJson(Row r) =>
             "{" + $"\"runs\":{r.Runs},\"wins\":{r.Wins},\"capped\":{r.Capped},\"winPct\":{F(r.WinPct)}," +
             $"\"heroActions\":{r.HeroActions},\"enemyTurns\":{r.EnemyTurns},\"battleSeconds\":{F(r.BattleSeconds)}," +
@@ -380,7 +388,7 @@ namespace Convergence.Tests
             $"\"pincers\":{r.Pincers},\"chains\":{r.Chains},\"guardsForced\":{r.GuardsForced},\"guardsChosen\":{r.GuardsChosen}," +
             $"\"uses\":{Obj(r.Uses)},\"mana\":{Obj(r.Mana)},\"refusals\":{r.Refusals}," +
             $"\"comboBestRank\":\"{r.ComboBestRank}\",\"comboBestScore\":{r.ComboBestScore},\"comboScoreAvg\":{F(r.PerRun(r.ComboScoreSum))}," +
-            $"\"comboAttackerPoints\":{Obj(r.ComboAttacker)},\"comboSupporterPoints\":{Obj(r.ComboSupporter)}" + "}";
+            $"\"comboAttackerPoints\":{Obj(r.ComboAttacker)},\"comboSupporterPoints\":{Obj(r.ComboSupporter)}," + r.Metrics.JsonMembers() + "}";
 
         private static string F(float v) => v.ToString("0.###", CultureInfo.InvariantCulture);
 
