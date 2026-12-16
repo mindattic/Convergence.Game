@@ -326,7 +326,7 @@ namespace Convergence.App
         internal static string TravelLine(SaveData s)
         {
             int n = TravelRules.StartMana(s);
-            return "On the road · " + (n == 0 ? "no mana carried" : $"{n} mana carried");
+            return n == 0 ? UiText.Get("hub/road-no-mana") : UiText.Get("hub/road-mana", ("mana", ManaText.Points(n)));
         }
 
         /// <summary>GG-T1962: the mode banner's line. On the road, wounds carry; once camped, the Inn is open and Respec waits
@@ -337,7 +337,7 @@ namespace Convergence.App
             if (!TravelRules.OnTheRoad(s)) return respecOpen ? "Camped · Respec heroes on Talents" : "Camped · Break camp to take the road";
             if (wounded > 0) return $"On the road · {wounded} {(wounded == 1 ? "hero" : "heroes")} wounded" + (innOpen ? " · Set up camp to heal" : "");
             int n = TravelRules.StartMana(s);
-            return "On the road · " + (n == 0 ? "wounds carry" : $"{n} mana carried · wounds carry");
+            return n == 0 ? UiText.Get("hub/road-wounds") : UiText.Get("hub/road-mana-wounds", ("mana", ManaText.Points(n)));
         }
 
         /// <summary>GG-T1962: the party strip's HP ring around a thumbnail: a pewter track and a run for the HP left,

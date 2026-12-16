@@ -323,8 +323,8 @@ namespace Convergence.App
             else if (mc.Reason == "guard") // GG-T189: the unused turn time Guard gave up, banked into the party bar
             {
                 float secs = mc.Amount / (float)BattleConfig.GuardChargePerSecond;
-                Billboard($"Guard · Mana +{mc.Amount} · {secs:0.#}s banked", null, Palette.Mana); // §2.5
-                Feed($"Guard: {secs:0.#}s of turn time → +{mc.Amount} mana", Palette.Mana);
+                Billboard(UiText.Get("battle/guard-banked", ("n", mc.Amount), ("secs", secs.ToString("0.#"))), null, Palette.Mana); // §2.5
+                Feed(UiText.Get("battle/guard-log", ("secs", secs.ToString("0.#")), ("mana", ManaText.Points(mc.Amount))), Palette.Mana);
             }
         }
     }

@@ -60,7 +60,8 @@ namespace Convergence.App
             if (price > 0)
             {
                 int pool = ShownPool;
-                parts.Add(pool >= price ? $"costs {price} mana · bar {pool}" : $"costs {price} mana · bar {pool} · {price - pool} short");
+                parts.Add(pool >= price ? UiText.Get("inspect/spell-cost", ("mana", ManaText.Points(price)), ("pool", pool))
+                    : UiText.Get("inspect/spell-cost-short", ("mana", ManaText.Points(price)), ("pool", pool), ("short", price - pool)));
             }
             var status = BattleEngine.GetSlotStatus(State, hero.Id, slot);
             if (status == SlotStatus.Ready) { if (TargetingSlot != slot) parts.Add($"tap to aim with {hero.Name}"); }
@@ -150,7 +151,7 @@ namespace Convergence.App
                 int price = a.Kind == AbilityKind.Spell ? State.SpellPrice(u, i) : 0;
                 string when = sl.IsItem ? $"item · {sl.Charges}/{sl.MaxCharges} left"
                     : a.Kind == AbilityKind.Skill ? (cd > 0 ? $"skill · ready in {cd} turns" : "skill · ready")
-                    : price > 0 ? $"spell · costs {price} mana · bar {ShownPool}" : "spell";
+                    : price > 0 ? UiText.Get("inspect/spell-row", ("mana", ManaText.Points(price)), ("pool", ShownPool)) : "spell";
                 var t = Ui.Text($"{name} — {when}", "t-caption", row);
                 t.style.flexShrink = 1;
                 t.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: one line, the shared Marquee scrolls any overflow

@@ -522,7 +522,7 @@ namespace Convergence.App
         private string SpellReadyText(Unit hero, int slot)
         {
             int price = State.SpellPrice(hero, slot);
-            return price <= 0 ? "No mana needed" : $"Costs {price} mana · bar {ShownPool}";
+            return price <= 0 ? UiText.Get("abilities/no-mana") : UiText.Get("abilities/spell-cost", ("mana", ManaText.Points(price)), ("pool", ShownPool));
         }
     }
 }

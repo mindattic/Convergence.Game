@@ -92,21 +92,21 @@ namespace Convergence.App
         /// dev automation's own code paths (<see cref="Dev.DevCheats"/>) on the loaded save.</summary>
         private void DeveloperSection(VisualElement w, Action<string> section)
         {
-            section("Developer");
+            section(UiText.Get("settings-dev/heading"));
             bool cheats = Dev.DevOptions.Cheats;
-            var toggle = Ui.MenuRow("Cheats", cheats ? "ON" : "OFF", () => { Dev.DevOptions.SetCheats(!cheats); Refresh(); }, w);
+            var toggle = Ui.MenuRow(UiText.Get("settings-dev/cheats"), UiText.Get(cheats ? "common/on" : "common/off"), () => { Dev.DevOptions.SetCheats(!cheats); Refresh(); }, w);
             toggle.name = "settings-dev-cheats";
             toggle.KindIcon(RowKind.Settings);
             bool perfHud = Dev.PerfStats.HudOn;
-            var hudRow = Ui.MenuRow("Perf HUD", perfHud ? "ON" : "OFF", () => { Dev.PerfStats.SetHud(!perfHud); Refresh(); }, w);
+            var hudRow = Ui.MenuRow(UiText.Get("settings-dev/perf-hud"), UiText.Get(perfHud ? "common/on" : "common/off"), () => { Dev.PerfStats.SetHud(!perfHud); Refresh(); }, w);
             hudRow.name = "settings-dev-perfhud";
             hudRow.KindIcon(RowKind.Settings);
-            var gallery = Ui.MenuRow("Component gallery", "Open", () => App.Router.Push(new ComponentGalleryScreen()), w);
+            var gallery = Ui.MenuRow(UiText.Get("settings-dev/gallery"), UiText.Get("common/open"), () => App.Router.Push(new ComponentGalleryScreen()), w);
             gallery.name = "settings-dev-components";
             gallery.KindIcon(RowKind.Settings);
-            if (!cheats) { Ui.Note("Turn Cheats on for the pause menu's Kill all enemies, Win battle, Full heal, Fill mana and speeds up to ×8.", w); return; }
+            if (!cheats) { Ui.Note(UiText.Get("settings-dev/cheats-off"), w); return; }
             var s = App.Save;
-            if (s == null) { Ui.Note("Load a save to give gold, items, shards, stages, levels and story skips.", w); return; }
+            if (s == null) { Ui.Note(UiText.Get("settings-dev/no-save"), w); return; }
             var c = App.Content;
             void Cheat(string label, string value, string name, Action act, string done)
             {
@@ -114,21 +114,23 @@ namespace Convergence.App
                 row.name = name;
                 row.KindIcon(RowKind.Settings);
             }
-            Cheat("Give gold", "+10,000", "settings-dev-gold", () => s.Gold += 10000, "+10,000 gold");
-            Cheat("Give items", "10 of each consumable", "settings-dev-items", () =>
+            Cheat(UiText.Get("settings-dev/gold"), UiText.Get("settings-dev/gold-value"), "settings-dev-gold", () => s.Gold += 10000, UiText.Get("settings-dev/gold-done"));
+            Cheat(UiText.Get("settings-dev/items"), UiText.Get("settings-dev/items-value"), "settings-dev-items", () =>
             {
                 foreach (var item in c.Items.Values.Where(i => i.Type == ItemType.Consumable)) Dev.DevCheats.GiveItem(s, item.Id, 10);
-            }, "Consumables added");
-            Cheat("Unlock all stages", $"{s.HighestClearedStage + 1}/{c.CampaignStages().Count} cleared", "settings-dev-stages",
-                () => Dev.DevCheats.UnlockAllStages(c, s), "Every stage unlocked");
-            Cheat("Unlock all stations", "", "settings-dev-stations", () => Dev.DevCheats.UnlockAllStations(s), "Every station unlocked");
+            }, UiText.Get("settings-dev/items-done"));
+            Cheat(UiText.Get("settings-dev/stages"), UiText.Get("settings-dev/stages-value", ("cleared", s.HighestClearedStage + 1), ("total", c.CampaignStages().Count)), "settings-dev-stages",
+                () => Dev.DevCheats.UnlockAllStages(c, s), UiText.Get("settings-dev/stages-done"));
+            Cheat(UiText.Get("settings-dev/stations"), "", "settings-dev-stations", () => Dev.DevCheats.UnlockAllStations(s), UiText.Get("settings-dev/stations-done"));
             int level = s.Roster.Count > 0 ? s.Roster.Max(Progression.Level) : 1;
             int next = DevLevels.FirstOrDefault(l => l > level);
             if (next == 0) next = DevLevels[0];
-            Cheat("Party level", $"{level} → {next}", "settings-dev-level", () => Dev.DevCheats.SetLevel(s.Roster, next), $"Party level {next}");
-            Cheat("Give shards", $"+{Ui.Count(DevShards)}", "settings-dev-shards", () => Dev.DevCheats.GiveShards(c, s, DevShards),
-                $"+{ShardText.Of(DevShards)} (dev)");
-            Cheat("Skip story beats", "", "settings-dev-story", () => Dev.DevCheats.SkipStoryBeats(c, s), "Pending story marked seen");
+            Cheat(UiText.Get("settings-dev/level"), UiText.Get("settings-dev/level-value", ("level", level), ("next", next)), "settings-dev-level",
+                () => Dev.DevCheats.SetLevel(s.Roster, next), UiText.Get("settings-dev/level-done", ("next", next)));
+            Cheat(UiText.Get("settings-dev/shards"), UiText.Get("settings-dev/shards-value", ("count", Ui.Count(DevShards))), "settings-dev-shards",
+                () => Dev.DevCheats.GiveShards(c, s, DevShards),
+                UiText.Get("settings-dev/shards-done", ("shards", ShardText.Of(DevShards))));
+            Cheat(UiText.Get("settings-dev/story"), "", "settings-dev-story", () => Dev.DevCheats.SkipStoryBeats(c, s), UiText.Get("settings-dev/story-done"));
         }
 
         protected override void BuildBody(VisualElement body)

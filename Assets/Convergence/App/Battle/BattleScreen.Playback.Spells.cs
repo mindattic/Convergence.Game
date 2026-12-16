@@ -146,8 +146,8 @@ namespace Convergence.App
         private void GrantLine(ManaGainedEvent g)
         {
             string label = (g.Reason == "item" || g.Reason == "aether") && !string.IsNullOrEmpty(lastActionLabel) ? lastActionLabel : MintLabel(g.Reason);
-            if (g.Amount > 0) Feed($"{label}: +{g.Amount + g.Wasted} mana", Palette.Mana);
-            else Feed($"{label}: the party mana was already full", Palette.Gold);
+            if (g.Amount > 0) Feed(UiText.Get("battle/mana-grant-log", ("label", label), ("mana", ManaText.Points(g.Amount + g.Wasted))), Palette.Mana);
+            else Feed(UiText.Get("battle/mana-full-log", ("label", label)), Palette.Gold);
         }
 
         private IEnumerator TimelineAnim(TimelineAdvancedEvent ta)

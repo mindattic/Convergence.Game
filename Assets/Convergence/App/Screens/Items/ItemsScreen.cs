@@ -42,12 +42,12 @@ namespace Convergence.App
             if (i.BaseDamage > 0) parts.Add($"ATK +{i.BaseDamage}");
             if (i.BaseHealing > 0) parts.Add($"Heals {i.BaseHealing}");
             if (i.Durability > 0) parts.Add($"Durability {i.Durability}");
-            if (i.BattleStartMana100s > 0) parts.Add($"+{i.BattleStartMana100s * 100} mana at battle start");
+            if (i.BattleStartMana100s > 0) parts.Add(UiText.Get("items/battle-start-mana", ("mana", ManaText.Points(i.BattleStartMana100s * 100))));
             if (i.PincerDamageBonus > 0) parts.Add(FormattableString.Invariant($"Pincer +{i.PincerDamageBonus:0%}"));
             if (i.EvasionBonus > 0) parts.Add($"Evasion +{i.EvasionBonus:0}"); // GG-T297
             if (i.RegenPerTurn > 0) parts.Add($"Regen {i.RegenPerTurn}/turn");
             if (i.StartsProtected) parts.Add("Starts battles Protected");
-            if (i.GrantsMana100s > 0) parts.Add($"+{i.GrantsMana100s * 100} mana");
+            if (i.GrantsMana100s > 0) parts.Add(UiText.Get("mana/gain", ("mana", ManaText.Points(i.GrantsMana100s * 100))));
             if (i.Revives) parts.Add("Revives a fallen ally");
             if (i.Escape) parts.Add("Escape from battle");
             if (i.CuresAll) parts.Add("Cures all ailments");

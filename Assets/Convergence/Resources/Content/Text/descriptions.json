@@ -27681,6 +27681,34 @@
         "short": "Anchorwatch furplate and helm, and a glaive with frost in its edge."
       }
     },
+    "ui:abilities/no-mana": {
+      "key": "ui:abilities/no-mana",
+      "id": "description-ui-abilities-no-mana",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6cec315d575328096ab98d91f9a7439e1dfc5f84911eeceb312fac4582bfbcdb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No mana needed",
+        "context": "ability sheet: a spell that costs nothing"
+      }
+    },
+    "ui:abilities/spell-cost": {
+      "key": "ui:abilities/spell-cost",
+      "id": "description-ui-abilities-spell-cost",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:50d8007a1f6d812e7b4800b64410b6f79dca75f4eec57949e656148476bfc06a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Costs {mana} · bar {pool}",
+        "context": "ability sheet: a spell's cost against the party bar"
+      }
+    },
     "ui:battle/cant-win": {
       "key": "ui:battle/cant-win",
       "id": "description-ui-battle-cant-win",
@@ -27693,6 +27721,62 @@
       "payload": {
         "short": "This battle can't be won from here",
         "context": "toast: the dev Win battle action failed"
+      }
+    },
+    "ui:battle/guard-banked": {
+      "key": "ui:battle/guard-banked",
+      "id": "description-ui-battle-guard-banked",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d6295f247f12ee38da8f1c98c90429d9227b08f34ab4baa4b100e09cc22426c6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Guard · Mana +{n} · {secs}s banked",
+        "context": "battle billboard: GUARD banked its unused turn time as mana"
+      }
+    },
+    "ui:battle/guard-log": {
+      "key": "ui:battle/guard-log",
+      "id": "description-ui-battle-guard-log",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0f2c9045d9f7ff77ae8da07e029231cf4ffc1697068e50a868ee70359ccf9c91",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Guard: {secs}s of turn time → +{mana}",
+        "context": "battle log: GUARD banked its unused turn time as mana"
+      }
+    },
+    "ui:battle/mana-full-log": {
+      "key": "ui:battle/mana-full-log",
+      "id": "description-ui-battle-mana-full-log",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2263878ba4b35a975086d52b6c9ee298f9566edba0540648067328e4fba6f287",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{label}: the party mana was already full",
+        "context": "battle log: a mana grant found the bar already full"
+      }
+    },
+    "ui:battle/mana-grant-log": {
+      "key": "ui:battle/mana-grant-log",
+      "id": "description-ui-battle-mana-grant-log",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0695da024be01d176a6cb1d5f9f7860d8f2f5a012963061ac13eec39ac79e913",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{label}: +{mana}",
+        "context": "battle log: an action or source filled the party mana bar"
       }
     },
     "ui:battle/pickup": {
@@ -27777,6 +27861,48 @@
       "payload": {
         "short": "Deleted {name}",
         "context": "toast: a profile or window theme was deleted"
+      }
+    },
+    "ui:common/off": {
+      "key": "ui:common/off",
+      "id": "description-ui-common-off",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0714d726d7a46843638fe60be710be9c7edb87d10ab82f201dfd47222e8b5013",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "OFF",
+        "context": "a toggle row's value: off"
+      }
+    },
+    "ui:common/on": {
+      "key": "ui:common/on",
+      "id": "description-ui-common-on",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:23ba8fc07245e62af7d6b28a0a36eb07db227f637b781a350da6f2be421d0d49",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "ON",
+        "context": "a toggle row's value: on"
+      }
+    },
+    "ui:common/open": {
+      "key": "ui:common/open",
+      "id": "description-ui-common-open",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3c78480c09f08768fec43c046d602f351caa1b6bc69c2f028aa1435efc532742",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Open",
+        "context": "a row's value: it opens a screen"
       }
     },
     "ui:crawl/tap-skip": {
@@ -27919,6 +28045,62 @@
         "context": "Hub banner: the next meal"
       }
     },
+    "ui:hub/road-mana": {
+      "key": "ui:hub/road-mana",
+      "id": "description-ui-hub-road-mana",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4e339d653f09a445e57f6a2e3a64b58764825d09051093d26e5e095f009655a0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "On the road · {mana} carried",
+        "context": "Hub: the caravan is on the road carrying mana"
+      }
+    },
+    "ui:hub/road-mana-wounds": {
+      "key": "ui:hub/road-mana-wounds",
+      "id": "description-ui-hub-road-mana-wounds",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:024a3834a9e2c49aeb5beb85685623e5dec8ff574ca3abafde3a62d74279a511",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "On the road · {mana} carried · wounds carry",
+        "context": "Hub: on the road with mana; wounds carry between battles"
+      }
+    },
+    "ui:hub/road-no-mana": {
+      "key": "ui:hub/road-no-mana",
+      "id": "description-ui-hub-road-no-mana",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2aaafa444de2733254185ba315b5d71a1bf4460906994af042ed8b5212d6d0bd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "On the road · no mana carried",
+        "context": "Hub: the caravan is on the road with no mana"
+      }
+    },
+    "ui:hub/road-wounds": {
+      "key": "ui:hub/road-wounds",
+      "id": "description-ui-hub-road-wounds",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:25c39e5efb0597986c51de1f015de68e48138d4c092c9977d7dfbcceac26e45b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "On the road · wounds carry",
+        "context": "Hub: on the road with no mana; wounds carry between battles"
+      }
+    },
     "ui:hunt/no-game": {
       "key": "ui:hunt/no-game",
       "id": "description-ui-hunt-no-game",
@@ -27931,6 +28113,62 @@
       "payload": {
         "short": "No more game to be found here.",
         "context": "toast: Keep hunting found nothing huntable"
+      }
+    },
+    "ui:inspect/spell-cost": {
+      "key": "ui:inspect/spell-cost",
+      "id": "description-ui-inspect-spell-cost",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8190f3591c4f4649bafb1bc6ce5e2225de5672a6be831b3340bb4e1a37c4ff85",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "costs {mana} · bar {pool}",
+        "context": "battle inspect: a spell's cost against the party bar"
+      }
+    },
+    "ui:inspect/spell-cost-short": {
+      "key": "ui:inspect/spell-cost-short",
+      "id": "description-ui-inspect-spell-cost-short",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ed4aefa120ed83540e1b5ace927d60a9facb980761e8e2c8b01fca4e809147ee",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "costs {mana} · bar {pool} · {short} short",
+        "context": "battle inspect: a spell's cost the party bar can't pay yet"
+      }
+    },
+    "ui:inspect/spell-row": {
+      "key": "ui:inspect/spell-row",
+      "id": "description-ui-inspect-spell-row",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:94b79b119edc476a9767fc0a599826e4610c698ce632cfae8a529ac3a7aa876c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "spell · costs {mana} · bar {pool}",
+        "context": "battle inspect: a spell row's cost against the party bar"
+      }
+    },
+    "ui:items/battle-start-mana": {
+      "key": "ui:items/battle-start-mana",
+      "id": "description-ui-items-battle-start-mana",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:406d80ffd6a62f0bb28979ef1931d4a6f008bd72c9560eaa6b035d73ee67ae3e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "+{mana} at battle start",
+        "context": "item card: gear that starts each battle with mana"
       }
     },
     "ui:mana/fills": {
@@ -28143,6 +28381,356 @@
         "context": "toast: a season pass tier was claimed"
       }
     },
+    "ui:settings-dev/cheats": {
+      "key": "ui:settings-dev/cheats",
+      "id": "description-ui-settings-dev-cheats",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c20dc36546057c9a59dcec41580193c9f91b2e259c6cf259910c1b92384be551",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Cheats",
+        "context": "dev Settings (cheats section): the cheats toggle"
+      }
+    },
+    "ui:settings-dev/cheats-off": {
+      "key": "ui:settings-dev/cheats-off",
+      "id": "description-ui-settings-dev-cheats-off",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:65d5eef1ee2382b71b0a2aa63a7d3f08441909ac7ca4382ccc21e84610a6f5f0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Turn Cheats on for the pause menu's Kill all enemies, Win battle, Full heal, Fill mana and speeds up to ×8.",
+        "context": "dev Settings (cheats section): note while cheats are off"
+      }
+    },
+    "ui:settings-dev/gallery": {
+      "key": "ui:settings-dev/gallery",
+      "id": "description-ui-settings-dev-gallery",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dccce977e085fdb27703475a1df640cf421459a4ee62afde9c5280530f625a39",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Component gallery",
+        "context": "dev Settings (cheats section): opens the UI component gallery"
+      }
+    },
+    "ui:settings-dev/gold": {
+      "key": "ui:settings-dev/gold",
+      "id": "description-ui-settings-dev-gold",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:699a0e18bc5fb24e6c818b6806e96a76b049237a00b6b70bc39c98ca66935875",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Give gold",
+        "context": "dev Settings (cheats section): row"
+      }
+    },
+    "ui:settings-dev/gold-done": {
+      "key": "ui:settings-dev/gold-done",
+      "id": "description-ui-settings-dev-gold-done",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fbed613533ef6cd21d13f07d8fbb9233023951ef63b1535a4ec40147ce16068e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "+10,000 gold",
+        "context": "dev Settings (cheats section): toast after Give gold"
+      }
+    },
+    "ui:settings-dev/gold-value": {
+      "key": "ui:settings-dev/gold-value",
+      "id": "description-ui-settings-dev-gold-value",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a67b1dad953aee24c14ca9c220e18dcd76343bb54af24eaee64479e9023736b7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "+10,000",
+        "context": "dev Settings (cheats section): Give gold's amount"
+      }
+    },
+    "ui:settings-dev/heading": {
+      "key": "ui:settings-dev/heading",
+      "id": "description-ui-settings-dev-heading",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1a69706c0174159465fd1dcf815459d44f19bd3ac26ad32d0e23aba2590adee7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Developer",
+        "context": "dev Settings (cheats section): the section heading"
+      }
+    },
+    "ui:settings-dev/items": {
+      "key": "ui:settings-dev/items",
+      "id": "description-ui-settings-dev-items",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f80d8baa0ea446cfe0a231e966d674cc7c1615b5f997adf345f20ebb92e8501c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Give items",
+        "context": "dev Settings (cheats section): row"
+      }
+    },
+    "ui:settings-dev/items-done": {
+      "key": "ui:settings-dev/items-done",
+      "id": "description-ui-settings-dev-items-done",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:786e8a399ccb8b5e7f6de1e8acf23b8cf2764e79571f1e11851aabb8dfe269ae",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Consumables added",
+        "context": "dev Settings (cheats section): toast after Give items"
+      }
+    },
+    "ui:settings-dev/items-value": {
+      "key": "ui:settings-dev/items-value",
+      "id": "description-ui-settings-dev-items-value",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:92cb07129bab9c33fb5314c47b5377480a7d458add31a8973c0aad0e336d1f2f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "10 of each consumable",
+        "context": "dev Settings (cheats section): Give items' amount"
+      }
+    },
+    "ui:settings-dev/level": {
+      "key": "ui:settings-dev/level",
+      "id": "description-ui-settings-dev-level",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7ebd38b68d28711605546c297a4fa9808659cd5d272387cf1ec51adba3aa1fca",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Party level",
+        "context": "dev Settings (cheats section): row"
+      }
+    },
+    "ui:settings-dev/level-done": {
+      "key": "ui:settings-dev/level-done",
+      "id": "description-ui-settings-dev-level-done",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a3d2d09d19182001f57c4af3e9087cee2772d4ac7243db9c683ad89c25aac87f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Party level {next}",
+        "context": "dev Settings (cheats section): toast after Party level"
+      }
+    },
+    "ui:settings-dev/level-value": {
+      "key": "ui:settings-dev/level-value",
+      "id": "description-ui-settings-dev-level-value",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7094ff7e75831c83baf6b8426f31822dd67d2a103648f34c9aaebac7508edd17",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{level} → {next}",
+        "context": "dev Settings (cheats section): the party level now and after the tap"
+      }
+    },
+    "ui:settings-dev/no-save": {
+      "key": "ui:settings-dev/no-save",
+      "id": "description-ui-settings-dev-no-save",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6659f98f6280dcab8a1e8c239a835f30c4c0d8823de6e593ae2e1bcbe6170dc2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Load a save to give gold, items, shards, stages, levels and story skips.",
+        "context": "dev Settings (cheats section): note with no save loaded"
+      }
+    },
+    "ui:settings-dev/perf-hud": {
+      "key": "ui:settings-dev/perf-hud",
+      "id": "description-ui-settings-dev-perf-hud",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d1790d88298d893883b85dac193e42822620ad1a049a97cfab1675c44b94b5c3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Perf HUD",
+        "context": "dev Settings (cheats section): the performance overlay toggle"
+      }
+    },
+    "ui:settings-dev/shards": {
+      "key": "ui:settings-dev/shards",
+      "id": "description-ui-settings-dev-shards",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:57a321ea87e1949c5d62385e49d2c6c0fea5c61d2fbdf130e3ecad8442da535e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Give shards",
+        "context": "dev Settings (cheats section): row"
+      }
+    },
+    "ui:settings-dev/shards-done": {
+      "key": "ui:settings-dev/shards-done",
+      "id": "description-ui-settings-dev-shards-done",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:efba7c1ecb0f1be235273e1175b45ad0b2017aa2bc2a91e77e1c5110d015320d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "+{shards} (dev)",
+        "context": "dev Settings (cheats section): toast after Give shards"
+      }
+    },
+    "ui:settings-dev/shards-value": {
+      "key": "ui:settings-dev/shards-value",
+      "id": "description-ui-settings-dev-shards-value",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:88de8e071568563de283bea9e74f56cc140c670b4ee9872c49f88f9dabddfef1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "+{count}",
+        "context": "dev Settings (cheats section): Give shards' amount"
+      }
+    },
+    "ui:settings-dev/stages": {
+      "key": "ui:settings-dev/stages",
+      "id": "description-ui-settings-dev-stages",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b44846d8b433d30dd4bedd8f73d6e25db6592ba01382d682839dc3abaa4e8402",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Unlock all stages",
+        "context": "dev Settings (cheats section): row"
+      }
+    },
+    "ui:settings-dev/stages-done": {
+      "key": "ui:settings-dev/stages-done",
+      "id": "description-ui-settings-dev-stages-done",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:78506614b41f82c1c65d6d98d0e56415b4b5404bdb5b34832ed8750bcff5ea4c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Every stage unlocked",
+        "context": "dev Settings (cheats section): toast after Unlock all stages"
+      }
+    },
+    "ui:settings-dev/stages-value": {
+      "key": "ui:settings-dev/stages-value",
+      "id": "description-ui-settings-dev-stages-value",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ccb245b16f092a7744fe04d5383759308bfc138446c8932474cfe9ef784c1fc8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{cleared}/{total} cleared",
+        "context": "dev Settings (cheats section): stages cleared so far"
+      }
+    },
+    "ui:settings-dev/stations": {
+      "key": "ui:settings-dev/stations",
+      "id": "description-ui-settings-dev-stations",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b89418813a289ebd40caacc4d5bcd59ac4644fe7bca9a0f7c0ea0b8dadd93a15",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Unlock all stations",
+        "context": "dev Settings (cheats section): row"
+      }
+    },
+    "ui:settings-dev/stations-done": {
+      "key": "ui:settings-dev/stations-done",
+      "id": "description-ui-settings-dev-stations-done",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a86d20cafeee9ada98c7084a93a83e5078529d2951a1b51d6348bdcb6124c5fd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Every station unlocked",
+        "context": "dev Settings (cheats section): toast after Unlock all stations"
+      }
+    },
+    "ui:settings-dev/story": {
+      "key": "ui:settings-dev/story",
+      "id": "description-ui-settings-dev-story",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:adfc534b02640fd7756b3ab9289107379a820887f05df86a4168672baab59842",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Skip story beats",
+        "context": "dev Settings (cheats section): row"
+      }
+    },
+    "ui:settings-dev/story-done": {
+      "key": "ui:settings-dev/story-done",
+      "id": "description-ui-settings-dev-story-done",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7a6871723bd1a87d4e18932b2d3fa1f0cc61d9698def3bb45f2e7a9032df3196",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pending story marked seen",
+        "context": "dev Settings (cheats section): toast after Skip story beats"
+      }
+    },
     "ui:settings/how-to-play": {
       "key": "ui:settings/how-to-play",
       "id": "description-ui-settings-how-to-play",
@@ -28295,6 +28883,1014 @@
       "payload": {
         "short": "The road is quiet here.",
         "context": "toast: the space's encounter roll came up empty"
+      }
+    },
+    "ui:tutorial/bolt/example": {
+      "key": "ui:tutorial/bolt/example",
+      "id": "description-ui-tutorial-bolt-example",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8a75f0e4bd3fe374768745069c281657de423e6152324c98330351de07ee8224",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Example: the Red Mage → Abilities → Spells → Bolt → the Ward-Engine → Cast.",
+        "context": "battle tutorial, the bolt lesson: its example line"
+      }
+    },
+    "ui:tutorial/bolt/short": {
+      "key": "ui:tutorial/bolt/short",
+      "id": "description-ui-tutorial-bolt-short",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bf259101a8080c4fa446655ed8dab27e74e8903d16369a296050df81ad0694c6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, only Lightning answers that engine. Once the party's mana bar holds Bolt's cost, have the Red Mage cast it.",
+        "context": "battle tutorial, the bolt lesson: the popup's one or two lines"
+      }
+    },
+    "ui:tutorial/bolt/text": {
+      "key": "ui:tutorial/bolt/text",
+      "id": "description-ui-tutorial-bolt-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:610b49bde8e47d6a4667f4856dda57b1716155e093a917cdb96d07f1e51accdf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, the Red Mage's Bolt is Lightning, the one element the Ward-Engine can't shrug off. Bolt lights once the thin party mana bar above Abilities holds its cost, and casting spends that cost from the bar. Tap the Red Mage, Abilities, Spells, Bolt, the engine, then Cast.",
+        "context": "battle tutorial, the bolt lesson: the description panel's full text"
+      }
+    },
+    "ui:tutorial/bolt/title": {
+      "key": "ui:tutorial/bolt/title",
+      "id": "description-ui-tutorial-bolt-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dd08f8dfe3bb55c64108ff653f7798671ff45ad588e46b5912e607104b7c2ae3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Cast Bolt",
+        "context": "battle tutorial, the bolt lesson: its title"
+      }
+    },
+    "ui:tutorial/buffs/example": {
+      "key": "ui:tutorial/buffs/example",
+      "id": "description-ui-tutorial-buffs-example",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:211ed83ab15ab6fe052a997dba098bb7d64938a342d23b7895ae4364c90d705d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Example: hold one of us after the Healer's spell lands.",
+        "context": "battle tutorial, the buffs lesson: its example line"
+      }
+    },
+    "ui:tutorial/buffs/short": {
+      "key": "ui:tutorial/buffs/short",
+      "id": "description-ui-tutorial-buffs-short",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4e4f1cefe13321d35775a33b1fe90e979c36c36313b58bccaa8b2d1c15820f18",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, coloured pips on a token are its buffs (blue) and debuffs (purple). Tap it to read them.",
+        "context": "battle tutorial, the buffs lesson: the popup's one or two lines"
+      }
+    },
+    "ui:tutorial/buffs/text": {
+      "key": "ui:tutorial/buffs/text",
+      "id": "description-ui-tutorial-buffs-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f981f119b895c709ec17f6b321651b2b6e38a6e5ec5b5fbce140180bd1bc6e9f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, watch the coloured pips on a token: its buffs (blue) and debuffs (purple), like poison, haste, shields, slows. Hold one of us or a foe, or a pip in the panel, to read exactly what each does and how long it lasts.",
+        "context": "battle tutorial, the buffs lesson: the description panel's full text"
+      }
+    },
+    "ui:tutorial/buffs/title": {
+      "key": "ui:tutorial/buffs/title",
+      "id": "description-ui-tutorial-buffs-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2959bf9401434059224be90aaef55418cbfe196242e297c9909e63d07661a6aa",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Buffs & debuffs",
+        "context": "battle tutorial, the buffs lesson: its title"
+      }
+    },
+    "ui:tutorial/chain/example": {
+      "key": "ui:tutorial/chain/example",
+      "id": "description-ui-tutorial-chain-example",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3e4c794c3403effdcf019d6037bb85f98af93cdae8b96cff5e69960f8f83f2ae",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Example: line both foes up between us, then drag the last of us in.",
+        "context": "battle tutorial, the chain lesson: its example line"
+      }
+    },
+    "ui:tutorial/chain/hint": {
+      "key": "ui:tutorial/chain/hint",
+      "id": "description-ui-tutorial-chain-hint",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0b75c66f53b6c8af31b0f456b6b699dfb10570c6df7b54b33b23347bdd28408d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Drag the {hero} along the dotted line: the drop closes two pincers at once.",
+        "context": "battle tutorial, the chain lesson: the dotted-line drag hint ({hero} is the hero's name)"
+      }
+    },
+    "ui:tutorial/chain/short": {
+      "key": "ui:tutorial/chain/short",
+      "id": "description-ui-tutorial-chain-short",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:757c6a78565611710a3d1a73ed0c8e1dcab1231babf13a95e632be855d84acb3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, one order can set off several pincers at once: a CHAIN. Every link strikes and fills our mana bar.",
+        "context": "battle tutorial, the chain lesson: the popup's one or two lines"
+      }
+    },
+    "ui:tutorial/chain/text": {
+      "key": "ui:tutorial/chain/text",
+      "id": "description-ui-tutorial-chain-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2f9c540d94e538bb3e884a45d5b3d23e9631ecb5247fef921dc83aa7ea752179",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, one drag can set off several pincers in a row — a CHAIN. Every link strikes, and every link adds more to our mana bar than the last.",
+        "context": "battle tutorial, the chain lesson: the description panel's full text"
+      }
+    },
+    "ui:tutorial/chain/title": {
+      "key": "ui:tutorial/chain/title",
+      "id": "description-ui-tutorial-chain-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8a570b9e77d322d82649af334ad6e7cb7f4368b7131107bb6807862ace9e9890",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Chain them",
+        "context": "battle tutorial, the chain lesson: its title"
+      }
+    },
+    "ui:tutorial/guard/example": {
+      "key": "ui:tutorial/guard/example",
+      "id": "description-ui-tutorial-guard-example",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:18a6984cf12474125df48ca1ef95133136e13d3bea4ec02f7fc9dec9049756e8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Example: tap GUARD at the bottom right.",
+        "context": "battle tutorial, the guard lesson: its example line"
+      }
+    },
+    "ui:tutorial/guard/short": {
+      "key": "ui:tutorial/guard/short",
+      "id": "description-ui-tutorial-guard-short",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a1101eb71178144b24a3284fd002e45f260e71a1bd1c191e3dfcdca3caff856e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, GUARD defends and adds mana: time skips to the next enemy with all of us shielded, and the time we don't use fills our mana bar. Call it when there's no good move or no time.",
+        "context": "battle tutorial, the guard lesson: the popup's one or two lines"
+      }
+    },
+    "ui:tutorial/guard/text": {
+      "key": "ui:tutorial/guard/text",
+      "id": "description-ui-tutorial-guard-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f79c5b8174167eea3e5a927928c088b153cfae233229092fc05c06bf5a957cbd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, GUARD gives up what is left of our turn: the clock skips to the next enemy turn with all of us shielded. Call it when there is no good move, or when the gap before the next enemy is too short for any action. The turn time we leave unused flows into our mana bar.",
+        "context": "battle tutorial, the guard lesson: the description panel's full text"
+      }
+    },
+    "ui:tutorial/guard/title": {
+      "key": "ui:tutorial/guard/title",
+      "id": "description-ui-tutorial-guard-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:15951fc0954bfc13b7324c16ed934313f89eac358724d6d8eb2cf52f88e2ceb2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Guard us",
+        "context": "battle tutorial, the guard lesson: its title"
+      }
+    },
+    "ui:tutorial/hold/example": {
+      "key": "ui:tutorial/hold/example",
+      "id": "description-ui-tutorial-hold-example",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:91e57c6a3540de296db9ff868fabdc5eb9bb3e97318ffc218f1f8cf6b5b7e1d4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Example: lift one of us, then drag off the board and let go.",
+        "context": "battle tutorial, the hold lesson: its example line"
+      }
+    },
+    "ui:tutorial/hold/short": {
+      "key": "ui:tutorial/hold/short",
+      "id": "description-ui-tutorial-hold-short",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7e36c3563866a1acd06acf7add9e980a3d9cda0af07055b53290f8f60671df95",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, lifting one of us starts the clock. Changed your mind? Drop us off the board, or back on our own tile, to cancel for free.",
+        "context": "battle tutorial, the hold lesson: the popup's one or two lines"
+      }
+    },
+    "ui:tutorial/hold/text": {
+      "key": "ui:tutorial/hold/text",
+      "id": "description-ui-tutorial-hold-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c69e6d01326fbadc530ee7634ba0d41880a098ba4da6e4d6f5612d47a7471928",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, the moment you lift one of us the clock starts: the bar under that hero drains until the next enemy reaches the left edge, then we drop where we stand. Each turn you send one of us — any of us, the same one again if you like — and that action is the party's whole turn; pushing the enemy back buys more time. Changed your mind? Drop us back on our own tile, or off the board, to cancel — no time spent.",
+        "context": "battle tutorial, the hold lesson: the description panel's full text"
+      }
+    },
+    "ui:tutorial/hold/title": {
+      "key": "ui:tutorial/hold/title",
+      "id": "description-ui-tutorial-hold-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ab3ff877fa653150aa589fa75819fae885af2ba370b68484b00715e3402faf9e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Take your time",
+        "context": "battle tutorial, the hold lesson: its title"
+      }
+    },
+    "ui:tutorial/immune/example": {
+      "key": "ui:tutorial/immune/example",
+      "id": "description-ui-tutorial-immune-example",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:13b135008af879bf5b4fb5fb7fc5b11079edd2246f332fee9ab8795a4457b520",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Example: Info → the Ward-Engine.",
+        "context": "battle tutorial, the immune lesson: its example line"
+      }
+    },
+    "ui:tutorial/immune/short": {
+      "key": "ui:tutorial/immune/short",
+      "id": "description-ui-tutorial-immune-short",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:40ab0de6e0bb09e8e6501bb5b7b99f884e313182f3fc1be9bc3f11358972f86d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, every blow reads 0 on that engine. Tap Info, then the engine: its card shows what it's immune to, and what still hurts it.",
+        "context": "battle tutorial, the immune lesson: the popup's one or two lines"
+      }
+    },
+    "ui:tutorial/immune/text": {
+      "key": "ui:tutorial/immune/text",
+      "id": "description-ui-tutorial-immune-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:add8c39f95c445722665e552ff70718817bcd14a0d806905976dfb81ecd24728",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, some foes shrug off whole elements. Tap Info, then a foe, to read its card in the panel: an IMMUNE mark is an element that does nothing, and a lightning mark with x1.5 is the one that hurts. Info stops the clock while it's on; tap Info again to close it.",
+        "context": "battle tutorial, the immune lesson: the description panel's full text"
+      }
+    },
+    "ui:tutorial/immune/title": {
+      "key": "ui:tutorial/immune/title",
+      "id": "description-ui-tutorial-immune-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a75d6f8e4c873705c1c76d27ada97303508aef1f93e278e5783de99aa14a210d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Check its Info",
+        "context": "battle tutorial, the immune lesson: its title"
+      }
+    },
+    "ui:tutorial/interrupt/example": {
+      "key": "ui:tutorial/interrupt/example",
+      "id": "description-ui-tutorial-interrupt-example",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8d29e47c3039b1d1f80822b715abcb3b7b183b1d49091f730450b8e97a96aa2f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Example: pincer the wolf while it howls.",
+        "context": "battle tutorial, the interrupt lesson: its example line"
+      }
+    },
+    "ui:tutorial/interrupt/hint": {
+      "key": "ui:tutorial/interrupt/hint",
+      "id": "description-ui-tutorial-interrupt-hint",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:734713c3a55d240e42bfdbe1664d06fafd65419ecc8e7ee8a3f0b63b47bdad62",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Drag the {hero} along the dotted line to pincer the charging foe.",
+        "context": "battle tutorial, the interrupt lesson: the dotted-line drag hint ({hero} is the hero's name)"
+      }
+    },
+    "ui:tutorial/interrupt/short": {
+      "key": "ui:tutorial/interrupt/short",
+      "id": "description-ui-tutorial-interrupt-short",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d08cc6d7df393eb1818e254d493d07a0cea6a2cc2ed9e963999f2a774a9d9070",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, a charging foe wears a ring and marks its target. Have us pincer it to stagger the cast; enough blows cancel it.",
+        "context": "battle tutorial, the interrupt lesson: the popup's one or two lines"
+      }
+    },
+    "ui:tutorial/interrupt/text": {
+      "key": "ui:tutorial/interrupt/text",
+      "id": "description-ui-tutorial-interrupt-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c9250b2ef03504ea95523e3d0ed36190a714bd465d1a4a4415042a5f13c7b90c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, a charging enemy wears a ring and marks its target. Have us hit it with a pincer to stagger the cast — enough blows cancel it and earn mana.",
+        "context": "battle tutorial, the interrupt lesson: the description panel's full text"
+      }
+    },
+    "ui:tutorial/interrupt/title": {
+      "key": "ui:tutorial/interrupt/title",
+      "id": "description-ui-tutorial-interrupt-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:092ce1b62cc50812341da6e0f487cfb910e3aa3e5df30a11bae625089f81ddf2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Break their casts",
+        "context": "battle tutorial, the interrupt lesson: its title"
+      }
+    },
+    "ui:tutorial/move-hint": {
+      "key": "ui:tutorial/move-hint",
+      "id": "description-ui-tutorial-move-hint",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d2e87c504556312f45b0a2c738827bd9d8e0a14543bde92e84fed7a82784f29c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Drag the {hero} along the dotted line and drop it on the marked tile.",
+        "context": "battle tutorial: the default dotted-line drag hint ({hero} is the hero's name)"
+      }
+    },
+    "ui:tutorial/pickup/example": {
+      "key": "ui:tutorial/pickup/example",
+      "id": "description-ui-tutorial-pickup-example",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:94a7942095c224cf38d717a7a5d6aface004f03c6e1c17af11573a1f9ac34383",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Example: drag any of us onto the glowing token.",
+        "context": "battle tutorial, the pickup lesson: its example line"
+      }
+    },
+    "ui:tutorial/pickup/hint": {
+      "key": "ui:tutorial/pickup/hint",
+      "id": "description-ui-tutorial-pickup-hint",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:42eda3ed49c5aed69374a27bc3b26d0897a6cc96e8d493f1490f89846d083842",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Drag the {hero} along the dotted line onto the pickup.",
+        "context": "battle tutorial, the pickup lesson: the dotted-line drag hint ({hero} is the hero's name)"
+      }
+    },
+    "ui:tutorial/pickup/short": {
+      "key": "ui:tutorial/pickup/short",
+      "id": "description-ui-tutorial-pickup-short",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b48112cd8b3b31024f67af412c82bcfbd5ada7dd8f4c9484a509a0b4ec15747a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, fallen foes sometimes drop a pickup. Walk one of us over it before its ring runs out.",
+        "context": "battle tutorial, the pickup lesson: the popup's one or two lines"
+      }
+    },
+    "ui:tutorial/pickup/text": {
+      "key": "ui:tutorial/pickup/text",
+      "id": "description-ui-tutorial-pickup-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5dd769c1cc095c55b3864d2d64d56b041c29717968477ff8aca6c816db887535",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, fallen enemies sometimes drop a pickup: a tonic, a mana shard, quicksilver or a might rune. Walk one of us over it before its ring runs out.",
+        "context": "battle tutorial, the pickup lesson: the description panel's full text"
+      }
+    },
+    "ui:tutorial/pickup/title": {
+      "key": "ui:tutorial/pickup/title",
+      "id": "description-ui-tutorial-pickup-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7cae43a904bb798c7e69f9fb70b1a15c12b29b2f50dec0fb05a52bc035ba9755",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Grab pickups",
+        "context": "battle tutorial, the pickup lesson: its title"
+      }
+    },
+    "ui:tutorial/pincer-front/hint": {
+      "key": "ui:tutorial/pincer-front/hint",
+      "id": "description-ui-tutorial-pincer-front-hint",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:34ca26237cda466a1e9b8665590ec79c4a286700f0feff70bcc1d24bbe6d202f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Drag the {hero} along the dotted line: pincer him from the front.",
+        "context": "battle tutorial, the pincer-front lesson: the dotted-line drag hint ({hero} is the hero's name)"
+      }
+    },
+    "ui:tutorial/pincer/example": {
+      "key": "ui:tutorial/pincer/example",
+      "id": "description-ui-tutorial-pincer-example",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e0e9ea0281f379301891cf92d35077426b3f8ff0830ab1cf74ec22189b6225a4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Example: Hero · Slime · Hero in a row or column.",
+        "context": "battle tutorial, the pincer lesson: its example line"
+      }
+    },
+    "ui:tutorial/pincer/hint": {
+      "key": "ui:tutorial/pincer/hint",
+      "id": "description-ui-tutorial-pincer-hint",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fb0b55d9bdacb12c3ecfb994b54dc618652c3234006b049115c6dbfac9a3d35a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Drag the {hero} along the dotted line: the drop traps the foe between two heroes.",
+        "context": "battle tutorial, the pincer lesson: the dotted-line drag hint ({hero} is the hero's name)"
+      }
+    },
+    "ui:tutorial/pincer/short": {
+      "key": "ui:tutorial/pincer/short",
+      "id": "description-ui-tutorial-pincer-short",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:caab0ee05677f3751fe05b81e8cef78f2a72ce7979350c675b97fc48811def06",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, drag one of us tile by tile; moving never hurts. Put a foe in a straight line between two of us and we PINCER it. Both of us strike.",
+        "context": "battle tutorial, the pincer lesson: the popup's one or two lines"
+      }
+    },
+    "ui:tutorial/pincer/text": {
+      "key": "ui:tutorial/pincer/text",
+      "id": "description-ui-tutorial-pincer-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:df7b31bd89de8d4330911934101eb77cc48b8b1ff4fed6771e3df0b2da638d80",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, drag one of us across the board, tile by tile: anyone in the way swaps into the tile we just left, and moving never hurts. Put an enemy in a straight line between two of us and we PINCER it — both of us strike. Any of us linked to an attacker by an unbroken chain of allies joins in as a supporter, each with our own support action.",
+        "context": "battle tutorial, the pincer lesson: the description panel's full text"
+      }
+    },
+    "ui:tutorial/pincer/title": {
+      "key": "ui:tutorial/pincer/title",
+      "id": "description-ui-tutorial-pincer-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2394a4d8666569284bd8642fb3f0a287298815ba6c35890abd6469e89d5740ff",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pincer it",
+        "context": "battle tutorial, the pincer lesson: its title"
+      }
+    },
+    "ui:tutorial/plate/example": {
+      "key": "ui:tutorial/plate/example",
+      "id": "description-ui-tutorial-plate-example",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:687da086eb21be71b2e78660523b9ce551746586750de8fa732b96e51692d499",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Example: hold an armored foe later on to see its plate and which way it faces.",
+        "context": "battle tutorial, the plate lesson: its example line"
+      }
+    },
+    "ui:tutorial/plate/short": {
+      "key": "ui:tutorial/plate/short",
+      "id": "description-ui-tutorial-plate-short",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f5036d5a0fbab2c4186c84a9d41c9fec18b4dfe979303324552ec41e6e8a85ac",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, a thick edge on a foe is an armor plate. Send us at its sides, break it head-on, or use spells, which ignore it.",
+        "context": "battle tutorial, the plate lesson: the popup's one or two lines"
+      }
+    },
+    "ui:tutorial/plate/text": {
+      "key": "ui:tutorial/plate/text",
+      "id": "description-ui-tutorial-plate-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:80d2dbb251d18e760c1a76000c4fe47f96c50f8f2b12c1b29adfd45df5ca4eb8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, some foes wear an armor plate on one side, drawn as a thick edge. Our blows into the plate chip it instead of the foe: send us at its sides, break it head-on, or use spells, which ignore it.",
+        "context": "battle tutorial, the plate lesson: the description panel's full text"
+      }
+    },
+    "ui:tutorial/plate/title": {
+      "key": "ui:tutorial/plate/title",
+      "id": "description-ui-tutorial-plate-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:15315d7f59eb620b65f5588503d7e9f07bb07d4e0fd3ada0ac1ac8c75361e6ac",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Mind the plate",
+        "context": "battle tutorial, the plate lesson: its title"
+      }
+    },
+    "ui:tutorial/read/example": {
+      "key": "ui:tutorial/read/example",
+      "id": "description-ui-tutorial-read-example",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:874356ce77f70229b7ae65d0a7ec0f6b72b9763e4fbdfb59fe7b19bc514456fc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Example: tap a slime to open its card.",
+        "context": "battle tutorial, the read lesson: its example line"
+      }
+    },
+    "ui:tutorial/read/short": {
+      "key": "ui:tutorial/read/short",
+      "id": "description-ui-tutorial-read-short",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8ff20998ef24979fe4085b4b8a4329705d2578fc619a35ddd3da4eb0bf733931",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, size them up first: tap any of us, a foe or a timeline icon to read its card; Abilities lists every move. Holding reads it too.",
+        "context": "battle tutorial, the read lesson: the popup's one or two lines"
+      }
+    },
+    "ui:tutorial/read/text": {
+      "key": "ui:tutorial/read/text",
+      "id": "description-ui-tutorial-read-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:69460f0bf3635176b8e1606cda4195af220cfd68411967f8959f9703d171fbc2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, size up the field before you order us: tap one of us, an enemy or an icon on the timeline to read its card; in Abilities, open a move that can't be used yet to see why. The card stays until your next tap. Holding anything — a status pip too — reads it without acting.",
+        "context": "battle tutorial, the read lesson: the description panel's full text"
+      }
+    },
+    "ui:tutorial/read/title": {
+      "key": "ui:tutorial/read/title",
+      "id": "description-ui-tutorial-read-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:42c2a9c0b1a01e7c0ab21e7ca4f5d01cc7654073ad72d557155943883435bbf2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Read the field",
+        "context": "battle tutorial, the read lesson: its title"
+      }
+    },
+    "ui:tutorial/shove/example": {
+      "key": "ui:tutorial/shove/example",
+      "id": "description-ui-tutorial-shove-example",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:99ff6f6ed26a4180302c7f21aa66f545706dba327297c4a33b932086a6d7cd28",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Example: a slime sits above the gap beside us. Step into the gap, then up through the slime: it drops into the gap, between two of us.",
+        "context": "battle tutorial, the shove lesson: its example line"
+      }
+    },
+    "ui:tutorial/shove/hint": {
+      "key": "ui:tutorial/shove/hint",
+      "id": "description-ui-tutorial-shove-hint",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:24a54dbfb3b8e3200ea77c64a0ad516f5815a327c0d2871989ee1b65e4e6fb82",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Drag the {hero} through the foe along the dotted line: it slides into line and the drop pincers it.",
+        "context": "battle tutorial, the shove lesson: the dotted-line drag hint ({hero} is the hero's name)"
+      }
+    },
+    "ui:tutorial/shove/short": {
+      "key": "ui:tutorial/shove/short",
+      "id": "description-ui-tutorial-shove-short",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a2689ac22969dbd574477955ca60d9d6bb687175cc97cad6783406d1de323544",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, drag one of us through a foe and it slides into the tile we left. Shove it between two of us and we pincer it.",
+        "context": "battle tutorial, the shove lesson: the popup's one or two lines"
+      }
+    },
+    "ui:tutorial/shove/text": {
+      "key": "ui:tutorial/shove/text",
+      "id": "description-ui-tutorial-shove-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:baedaf64c61f5b5cd0c37a33f40928838e7c33a002169588bd90c6947e81c70a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, use whoever you hold as a lever. Drag us through an enemy and the enemy slides into the tile we just left — so shove a foe into line between two of us and the drop pincers it. While you drag, arrows show where everyone will slide and gold outlines show the pincers the drop completes.",
+        "context": "battle tutorial, the shove lesson: the description panel's full text"
+      }
+    },
+    "ui:tutorial/shove/title": {
+      "key": "ui:tutorial/shove/title",
+      "id": "description-ui-tutorial-shove-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2bfb333d6554a7ef42d27f1ef4299ffe498b021f279b326f5d018a97fdb27f0b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Shove them into line",
+        "context": "battle tutorial, the shove lesson: its title"
+      }
+    },
+    "ui:tutorial/spell/example": {
+      "key": "ui:tutorial/spell/example",
+      "id": "description-ui-tutorial-spell-example",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9421436f9b269f4508ea9ca8d9f4bf0a03587de15e0ce1f043486c2281270da0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Example: the Healer → Abilities → Heal → a hurt ally → Cast.",
+        "context": "battle tutorial, the spell lesson: its example line"
+      }
+    },
+    "ui:tutorial/spell/short": {
+      "key": "ui:tutorial/spell/short",
+      "id": "description-ui-tutorial-spell-short",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cb3d07a0f0498f43ae720e73b44383854cd7106f7759994b0c241aebd9937e92",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, the thin bar above Abilities is the whole party's mana, and every action fills it. A spell lights once the bar holds its cost.",
+        "context": "battle tutorial, the spell lesson: the popup's one or two lines"
+      }
+    },
+    "ui:tutorial/spell/text": {
+      "key": "ui:tutorial/spell/text",
+      "id": "description-ui-tutorial-spell-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a7c57d7d930a0ac2e280b029b3d8719d88815209e6163674b2642506549d0233",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, the thin bar above Abilities, Info and GUARD is the whole party's mana. Every action fills it: pincers, chain links, kills, breaking a cast, GUARD. A spell lights once the bar holds its cost, and casting spends that cost from the bar. To call one, tap one of us, Abilities, the spell, a target, then Cast; it charges on the timeline, then lands. Skills cost no mana and recharge after use, and items come in stacks.",
+        "context": "battle tutorial, the spell lesson: the description panel's full text"
+      }
+    },
+    "ui:tutorial/spell/title": {
+      "key": "ui:tutorial/spell/title",
+      "id": "description-ui-tutorial-spell-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b887e227821eb5802461fec1dd07a0a8a83bee31cb37fdf29ab7213add204191",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Call a spell",
+        "context": "battle tutorial, the spell lesson: its title"
+      }
+    },
+    "ui:tutorial/support/example": {
+      "key": "ui:tutorial/support/example",
+      "id": "description-ui-tutorial-support-example",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a60bccf87a7d3c81d3f67b40ec5d0bd80bd1a7cade31fba61bc7d0cb6f992a7b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Example: pincer with a third one of us standing next to an attacker.",
+        "context": "battle tutorial, the support lesson: its example line"
+      }
+    },
+    "ui:tutorial/support/hint": {
+      "key": "ui:tutorial/support/hint",
+      "id": "description-ui-tutorial-support-hint",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bab9a2c35fb6a713ef4afdc4ef8ef4c721be618128e7442b7c137cb41cddb82f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Drag the {hero} along the dotted line: the third hero joins in as a supporter.",
+        "context": "battle tutorial, the support lesson: the dotted-line drag hint ({hero} is the hero's name)"
+      }
+    },
+    "ui:tutorial/support/short": {
+      "key": "ui:tutorial/support/short",
+      "id": "description-ui-tutorial-support-short",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:96e63c4bbed31d40dc5880636527aaf61160a8c1dfcfbd5b6d74fdc10a470f26",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, whoever of us touches an attacker joins the pincer as a supporter, linked in blue, adds a support action and earns a share of the combo.",
+        "context": "battle tutorial, the support lesson: the popup's one or two lines"
+      }
+    },
+    "ui:tutorial/support/text": {
+      "key": "ui:tutorial/support/text",
+      "id": "description-ui-tutorial-support-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4348ec8f343aff6d0c6cacd149d83fdc1240ab69467f4c311b61782fe978517c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, any of us linked to a pincer's attacker by an unbroken line of allies joins in as a supporter: the blue links in the drag preview. Each adds a support action — the Healer mends, a Striker adds a blow — and its own share of the combo, counted on the results screen.",
+        "context": "battle tutorial, the support lesson: the description panel's full text"
+      }
+    },
+    "ui:tutorial/support/title": {
+      "key": "ui:tutorial/support/title",
+      "id": "description-ui-tutorial-support-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:195ce7323862f3ff4785327d945e5964199821e5ee383861bc72c643213d9344",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bring support",
+        "context": "battle tutorial, the support lesson: its title"
+      }
+    },
+    "ui:tutorial/taunt/example": {
+      "key": "ui:tutorial/taunt/example",
+      "id": "description-ui-tutorial-taunt-example",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:53be194a2240c8e0d47a33910c9577b25101ba077d0ecc280ee1db67f9266829",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Example: the Tank → Taunt → Perform.",
+        "context": "battle tutorial, the taunt lesson: its example line"
+      }
+    },
+    "ui:tutorial/taunt/short": {
+      "key": "ui:tutorial/taunt/short",
+      "id": "description-ui-tutorial-taunt-short",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d052763f31fe45280a0108e0b9c5062c682c9291711db9f3c9ec0bd5795daf9c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, each of us has a role. Order the Tank to Taunt and every foe in reach comes for it, so our casters can finish their spells.",
+        "context": "battle tutorial, the taunt lesson: the popup's one or two lines"
+      }
+    },
+    "ui:tutorial/taunt/text": {
+      "key": "ui:tutorial/taunt/text",
+      "id": "description-ui-tutorial-taunt-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:170ba8350f2e178fd1f0770059c56d0ac26a0246f3e00570ad0619a9c631eaea",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, each of us has a role. The Tank taunts: Taunt makes every enemy in reach come for it, so our casters can finish their spells. Strikers hit hardest, the Healer mends.",
+        "context": "battle tutorial, the taunt lesson: the description panel's full text"
+      }
+    },
+    "ui:tutorial/taunt/title": {
+      "key": "ui:tutorial/taunt/title",
+      "id": "description-ui-tutorial-taunt-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0ba89c055350294d66b72d7ea40376fc85d60586f28f608b8a270dea3676bcb3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Roles & Taunt",
+        "context": "battle tutorial, the taunt lesson: its title"
+      }
+    },
+    "ui:tutorial/timeline/example": {
+      "key": "ui:tutorial/timeline/example",
+      "id": "description-ui-tutorial-timeline-example",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:6261400954c9b7dba3608e3779d2e9129fa119fe2a6abc6609b43143428ef395",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Example: pincer the gold-ringed foe before it reaches the left edge.",
+        "context": "battle tutorial, the timeline lesson: its example line"
+      }
+    },
+    "ui:tutorial/timeline/short": {
+      "key": "ui:tutorial/timeline/short",
+      "id": "description-ui-tutorial-timeline-short",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cbb9d049706738b4dd554114d2191ba773f1f9d187ae7c5fdcc4fa1042f61404",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, time moves only when you give an order. Icons flow left, and whoever reaches the left edge acts. Speed decides who gets there first.",
+        "context": "battle tutorial, the timeline lesson: the popup's one or two lines"
+      }
+    },
+    "ui:tutorial/timeline/text": {
+      "key": "ui:tutorial/timeline/text",
+      "id": "description-ui-tutorial-timeline-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3066fc52362ce90942691858f9f3dfc2da94786f9117b756c6c9fb99a4e38570",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Commander, time moves only when you give an order. Icons flow left; whoever reaches the left edge acts. The big diamond on the left shows who is next, ringed gold on the bar and on the board, and a foe glows (icon and tile alike) in its last 3 seconds. Spells ride the bar from their cast time. Pincers and Pushback skills shove a foe back anywhere on the bar. GUARD skips ahead with all of us shielded.",
+        "context": "battle tutorial, the timeline lesson: the description panel's full text"
+      }
+    },
+    "ui:tutorial/timeline/title": {
+      "key": "ui:tutorial/timeline/title",
+      "id": "description-ui-tutorial-timeline-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5f2393d874b5cc8f726e9458a8a42dc0df1859b634c4f409bdafbeffca26b675",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Watch the timeline",
+        "context": "battle tutorial, the timeline lesson: its title"
       }
     },
     "ui:wardrobe/not-yours": {

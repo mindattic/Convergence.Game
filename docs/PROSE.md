@@ -143,7 +143,7 @@ applier tells an orphan from a text to apply.
 | description | `settlement:<id>/vendor/<vendorId>` | `description-settlement-<id>-vendor-<vendorId>` | a settlement's own vendor: `name` is the vendor's shown name (`SettlementVendorDef.Title`) |
 | description | `faction:<factionId>` | `description-faction-<id>` | factions.json, every faction; shown in the post-battle wanderer box; seeded from the mapper's summary |
 | description | `character:<crew>` | `description-character-<crew>` | caravan.json `Crew`, a named character with no class or npc key; `<crew>` is the crew name slugged (its entity id without `character-`); shown on the Caravan card |
-| description | `ui:<id>` | `description-ui-<id>` | the interface's own words (GG-T3159): toasts, hints and help; `ProseText.UiIds` / `prose_keys.UI_LINES`, payload `short` (+ `context` for the author), any `{token}` filled where shown (`UiText.Get`, `ManaText.Points`) |
+| description | `ui:<id>` | `description-ui-<id>` | the interface's own words (GG-T3159): toasts, hints and help, the battle tutorial's lessons, the dev Settings rows; `ProseText.UiIds` / `prose_keys.UI_LINES`, payload `short` (+ `context` for the author), any `{token}` filled where shown (`UiText.Get`, `ManaText.Points`) |
 | quest | `quest:<questId>` | `quest-<id>` | quests.json Name, Giver, Summary, TurnIn |
 | glossary | `glossary:<glossaryId>` | `glossary-<id>` | glossary.json Term, Aliases, Text |
 | bark | `bark:caravan/<upgradeId>` | `bark-caravan-<id>` | caravan.json Barks (the wagon's crew) |
@@ -153,8 +153,9 @@ applier tells an orphan from a text to apply.
 
 **Stays in the game** (UI and mechanics, not story): unit, item, ability, theme and stage names (Prose holds them as
 entity names; the game owns the ids), ability Description and Trigger.Callout, class Card and Support.Label, item
-PassiveName/PassiveDescription, caravan Description and level text, pickups, bounties, encounters, the battle
-tutorial and Credits.txt.
+PassiveName/PassiveDescription, caravan Description and level text, pickups, bounties, encounters and Credits.txt.
+The battle tutorial's lessons are `ui:tutorial/<lesson>/title|short|text|example|hint` (GG-T3161); its system popups
+and coach captions still wait to move.
 
 **Conversations carry words and shape only.** Node ids, `next`, and choice order are kept so the game can join the text
 back onto its own records. Triggers, conditions, effects, speaker classes and portraits stay in dialogues.json.

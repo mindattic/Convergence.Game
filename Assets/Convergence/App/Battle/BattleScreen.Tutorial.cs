@@ -30,9 +30,12 @@ namespace Convergence.App
         {
             /// <summary>The lesson image (Resources/Tutorial/&lt;Id&gt;.png) and its save flag.</summary>
             public string Id;
-            public string Title, Text, Example;
+            public string Title => Words("title");
+            public string Text => Words("text");
+            public string Example => Words("example");
             /// <summary>The popup's one or two lines (GG-T539); the description panel keeps the longer <see cref="Text"/>.</summary>
-            public string Short;
+            public string Short => Words("short");
+            private string Words(string part) => UiText.Get("tutorial/" + Id + "/" + part);
             /// <summary>The wave (0-based) the lesson needs on the board: the drill's (<see cref="StageLessonDef.Wave"/>).</summary>
             public int Wave;
             /// <summary>Show the bot's move as a glowing demo while idle (the description panel's mode, without coach marks).</summary>
@@ -70,103 +73,55 @@ namespace Convergence.App
         // GG-T3004: Core's StageLessonDef.Ids (what a stage's Lessons may name) lists these ids; add or retire one in both.
         private static readonly Lesson[] AllLessons =
         {
-            new Lesson { Id = "pincer", Title = "Pincer it", DemoMove = true, Waits = true, Scene = "pincer",
-                Short = "Commander, drag one of us tile by tile; moving never hurts. Put a foe in a straight line between two of us and we PINCER it. Both of us strike.",
-                Text = "Commander, drag one of us across the board, tile by tile: anyone in the way swaps into the tile we just left, and moving never hurts. Put an enemy in a straight line between two of us and we PINCER it — both of us strike. Any of us linked to an attacker by an unbroken chain of allies joins in as a supporter, each with our own support action.",
-                Example = "Example: Hero · Slime · Hero in a row or column.",
+            new Lesson { Id = "pincer", DemoMove = true, Waits = true, Scene = "pincer",
                 Done = (b, c, e) => e.Exists(x => x is PincerFormedEvent p && p.Team == Team.Hero),
-                Marks = b => b.MoveMarks(b.FindMove(pv => pv.Pincers.Exists(p => p.A.IsHero)), "Drag the {0} along the dotted line: the drop traps the foe between two heroes.") },
+                Marks = b => b.MoveMarks(b.FindMove(pv => pv.Pincers.Exists(p => p.A.IsHero)), "tutorial/pincer/hint") },
             // GG-T252: recognition over recall — anything on screen explains itself. GG-T450: a tap reads it too.
-            new Lesson { Id = "read", Title = "Read the field", Patience = 3, DoneOnInspect = true,
-                Short = "Commander, size them up first: tap any of us, a foe or a timeline icon to read its card; Abilities lists every move. Holding reads it too.",
-                Text = "Commander, size up the field before you order us: tap one of us, an enemy or an icon on the timeline to read its card; in Abilities, open a move that can't be used yet to see why. The card stays until your next tap. Holding anything — a status pip too — reads it without acting.",
-                Example = "Example: tap a slime to open its card.",
+            new Lesson { Id = "read", Patience = 3, DoneOnInspect = true,
                 Done = (b, c, e) => false,
                 Marks = b => b.ReadMarks() },
             // GG-T190: shoving is a tactic, not an accident — the held hero moves other heroes and enemies into place.
-            new Lesson { Id = "shove", Title = "Shove them into line", Patience = 4, Waits = true, Scene = "shove",
-                Short = "Commander, drag one of us through a foe and it slides into the tile we left. Shove it between two of us and we pincer it.",
-                Text = "Commander, use whoever you hold as a lever. Drag us through an enemy and the enemy slides into the tile we just left — so shove a foe into line between two of us and the drop pincers it. While you drag, arrows show where everyone will slide and gold outlines show the pincers the drop completes.",
-                Example = "Example: a slime sits above the gap beside us. Step into the gap, then up through the slime: it drops into the gap, between two of us.",
+            new Lesson { Id = "shove", Patience = 4, Waits = true, Scene = "shove",
                 Done = (b, c, e) => ShovedIntoPincer(e),
-                Marks = b => b.MoveMarks(b.FindMove(pv => ShovePincers(b.State, b.findHero, pv)), "Drag the {0} through the foe along the dotted line: it slides into line and the drop pincers it.") },
-            new Lesson { Id = "hold", Title = "Take your time", Patience = 3, Waits = true,
-                Short = "Commander, lifting one of us starts the clock. Changed your mind? Drop us off the board, or back on our own tile, to cancel for free.",
-                Text = "Commander, the moment you lift one of us the clock starts: the bar under that hero drains until the next enemy reaches the left edge, then we drop where we stand. Each turn you send one of us — any of us, the same one again if you like — and that action is the party's whole turn; pushing the enemy back buys more time. Changed your mind? Drop us back on our own tile, or off the board, to cancel — no time spent.",
-                Example = "Example: lift one of us, then drag off the board and let go.",
+                Marks = b => b.MoveMarks(b.FindMove(pv => ShovePincers(b.State, b.findHero, pv)), "tutorial/shove/hint") },
+            new Lesson { Id = "hold", Patience = 3, Waits = true,
                 Done = (b, c, e) => c is MoveCommand,
                 Marks = b => b.CancelMarks() },
-            new Lesson { Id = "chain", Title = "Chain them", DemoMove = true, Waits = true, Scene = "chain",
-                Short = "Commander, one order can set off several pincers at once: a CHAIN. Every link strikes and fills our mana bar.",
-                Text = "Commander, one drag can set off several pincers in a row — a CHAIN. Every link strikes, and every link adds more to our mana bar than the last.",
-                Example = "Example: line both foes up between us, then drag the last of us in.",
+            new Lesson { Id = "chain", DemoMove = true, Waits = true, Scene = "chain",
                 Done = (b, c, e) => e.Exists(x => x is PincerFormedEvent p && p.Team == Team.Hero && p.ChainIndex >= 1),
-                Marks = b => b.MoveMarks(b.FindMove(pv => pv.Pincers.Count(p => p.A.IsHero) >= 2), "Drag the {0} along the dotted line: the drop closes two pincers at once.") },
-            new Lesson { Id = "support", Title = "Bring support", Waits = true, Patience = 4, Scene = "support",
-                Short = "Commander, whoever of us touches an attacker joins the pincer as a supporter, linked in blue, adds a support action and earns a share of the combo.",
-                Text = "Commander, any of us linked to a pincer's attacker by an unbroken line of allies joins in as a supporter: the blue links in the drag preview. Each adds a support action — the Healer mends, a Striker adds a blow — and its own share of the combo, counted on the results screen.",
-                Example = "Example: pincer with a third one of us standing next to an attacker.",
+                Marks = b => b.MoveMarks(b.FindMove(pv => pv.Pincers.Count(p => p.A.IsHero) >= 2), "tutorial/chain/hint") },
+            new Lesson { Id = "support", Waits = true, Patience = 4, Scene = "support",
                 Done = (b, c, e) => e.Exists(x => x is PincerFormedEvent p && p.Team == Team.Hero && p.Supporters.Count > 0),
-                Marks = b => b.MoveMarks(b.FindMove(pv => pv.Pincers.Exists(p => p.A.IsHero && p.SupportersA.Count + p.SupportersB.Count > 0)), "Drag the {0} along the dotted line: the third hero joins in as a supporter.") },
-            new Lesson { Id = "spell", Title = "Call a spell", FocusSlot = 0, Waits = true, Scene = "spell",
-                Short = "Commander, the thin bar above Abilities is the whole party's mana, and every action fills it. A spell lights once the bar holds its cost.",
-                Text = "Commander, the thin bar above Abilities, Info and GUARD is the whole party's mana. Every action fills it: pincers, chain links, kills, breaking a cast, GUARD. A spell lights once the bar holds its cost, and casting spends that cost from the bar. To call one, tap one of us, Abilities, the spell, a target, then Cast; it charges on the timeline, then lands. Skills cost no mana and recharge after use, and items come in stacks.",
-                Example = "Example: the Healer → Abilities → Heal → a hurt ally → Cast.",
+                Marks = b => b.MoveMarks(b.FindMove(pv => pv.Pincers.Exists(p => p.A.IsHero && p.SupportersA.Count + p.SupportersB.Count > 0)), "tutorial/support/hint") },
+            new Lesson { Id = "spell", FocusSlot = 0, Waits = true, Scene = "spell",
                 Done = (b, c, e) => e.Exists(x => x is CastQueuedEvent q && !q.IsCharge),
                 Marks = b => b.ManaBarMarks(b.SlotMarks(a => a.Kind == AbilityKind.Spell, preferHeal: true)) },
-            new Lesson { Id = "buffs", Title = "Buffs & debuffs", Patience = 3, Waits = true, Scene = "buffs",
-                Short = "Commander, coloured pips on a token are its buffs (blue) and debuffs (purple). Tap it to read them.",
-                Text = "Commander, watch the coloured pips on a token: its buffs (blue) and debuffs (purple), like poison, haste, shields, slows. Hold one of us or a foe, or a pip in the panel, to read exactly what each does and how long it lasts.",
-                Example = "Example: hold one of us after the Healer's spell lands.",
+            new Lesson { Id = "buffs", Patience = 3, Waits = true, Scene = "buffs",
                 Done = (b, c, e) => e.Exists(x => x is BuffAppliedEvent),
                 Marks = b => b.BuffMarks() },
-            new Lesson { Id = "timeline", Title = "Watch the timeline", Patience = 3,
-                Short = "Commander, time moves only when you give an order. Icons flow left, and whoever reaches the left edge acts. Speed decides who gets there first.",
-                Text = "Commander, time moves only when you give an order. Icons flow left; whoever reaches the left edge acts. The big diamond on the left shows who is next, ringed gold on the bar and on the board, and a foe glows (icon and tile alike) in its last 3 seconds. Spells ride the bar from their cast time. Pincers and Pushback skills shove a foe back anywhere on the bar. GUARD skips ahead with all of us shielded.",
-                Example = "Example: pincer the gold-ringed foe before it reaches the left edge.",
+            new Lesson { Id = "timeline", Patience = 3,
                 Done = (b, c, e) => e.Exists(x => x is PushedBackEvent),
                 Marks = b => b.TimelineMarks() },
-            new Lesson { Id = "taunt", Title = "Roles & Taunt", FocusSlot = 0, Waits = true, Scene = "taunt", SceneFirst = true,
-                Short = "Commander, each of us has a role. Order the Tank to Taunt and every foe in reach comes for it, so our casters can finish their spells.",
-                Text = "Commander, each of us has a role. The Tank taunts: Taunt makes every enemy in reach come for it, so our casters can finish their spells. Strikers hit hardest, the Healer mends.",
-                Example = "Example: the Tank → Taunt → Perform.",
+            new Lesson { Id = "taunt", FocusSlot = 0, Waits = true, Scene = "taunt", SceneFirst = true,
                 Done = (b, c, e) => e.Exists(x => x is BuffAppliedEvent a && a.BuffId == "taunting"),
                 Marks = b => b.SlotMarks(a => (a.Id ?? "").Contains("taunt")) },
-            new Lesson { Id = "guard", Title = "Guard us", Patience = 2,
-                Short = "Commander, GUARD defends and adds mana: time skips to the next enemy with all of us shielded, and the time we don't use fills our mana bar. Call it when there's no good move or no time.",
-                Text = "Commander, GUARD gives up what is left of our turn: the clock skips to the next enemy turn with all of us shielded. Call it when there is no good move, or when the gap before the next enemy is too short for any action. The turn time we leave unused flows into our mana bar.",
-                Example = "Example: tap GUARD at the bottom right.",
+            new Lesson { Id = "guard", Patience = 2,
                 Done = (b, c, e) => c is ShieldCommand,
                 Marks = b => b.GuardMarks() },
-            new Lesson { Id = "pickup", Title = "Grab pickups", Waits = true, Scene = "pickup",
-                Short = "Commander, fallen foes sometimes drop a pickup. Walk one of us over it before its ring runs out.",
-                Text = "Commander, fallen enemies sometimes drop a pickup: a tonic, a mana shard, quicksilver or a might rune. Walk one of us over it before its ring runs out.",
-                Example = "Example: drag any of us onto the glowing token.",
+            new Lesson { Id = "pickup", Waits = true, Scene = "pickup",
                 Done = (b, c, e) => e.Exists(x => x is PickupCollectedEvent),
-                Marks = b => b.MoveMarks(b.FindMove(pv => b.State.Pickups.Exists(k => pv.Positions.TryGetValue(b.findHero, out var at) && at == k.At)), "Drag the {0} along the dotted line onto the pickup.") },
-            new Lesson { Id = "interrupt", Title = "Break their casts", Waits = true, Scene = "interrupt",
-                Short = "Commander, a charging foe wears a ring and marks its target. Have us pincer it to stagger the cast; enough blows cancel it.",
-                Text = "Commander, a charging enemy wears a ring and marks its target. Have us hit it with a pincer to stagger the cast — enough blows cancel it and earn mana.",
-                Example = "Example: pincer the wolf while it howls.",
+                Marks = b => b.MoveMarks(b.FindMove(pv => b.State.Pickups.Exists(k => pv.Positions.TryGetValue(b.findHero, out var at) && at == k.At)), "tutorial/pickup/hint") },
+            new Lesson { Id = "interrupt", Waits = true, Scene = "interrupt",
                 Done = (b, c, e) => e.Exists(x => x is CastStaggeredEvent || (x is CastCancelledEvent cc && cc.Reason == "interrupted")),
-                Marks = b => b.MoveMarks(b.FindMove(pv => pv.Pincers.Exists(p => p.A.IsHero && p.Opponents.Exists(o => b.State.CastEntryOf(o.Id) != null))), "Drag the {0} along the dotted line to pincer the charging foe.") },
-            new Lesson { Id = "plate", Title = "Mind the plate", Patience = 2, Waits = true, Scene = "plate",
-                Short = "Commander, a thick edge on a foe is an armor plate. Send us at its sides, break it head-on, or use spells, which ignore it.",
-                Text = "Commander, some foes wear an armor plate on one side, drawn as a thick edge. Our blows into the plate chip it instead of the foe: send us at its sides, break it head-on, or use spells, which ignore it.",
-                Example = "Example: hold an armored foe later on to see its plate and which way it faces.",
+                Marks = b => b.MoveMarks(b.FindMove(pv => pv.Pincers.Exists(p => p.A.IsHero && p.Opponents.Exists(o => b.State.CastEntryOf(o.Id) != null))), "tutorial/interrupt/hint") },
+            new Lesson { Id = "plate", Patience = 2, Waits = true, Scene = "plate",
                 Done = (b, c, e) => e.Exists(x => x is PlateBrokenEvent),
                 Marks = b => b.PlateMarks() },
             // GG-T2081: the Sleeping Stone's lessons: Info shows the Ward-Engine's immunities, then the Red Mage casts Bolt.
-            new Lesson { Id = "immune", Title = "Check its Info", Patience = 3, Waits = true,
-                Short = "Commander, every blow reads 0 on that engine. Tap Info, then the engine: its card shows what it's immune to, and what still hurts it.",
-                Text = "Commander, some foes shrug off whole elements. Tap Info, then a foe, to read its card in the panel: an IMMUNE mark is an element that does nothing, and a lightning mark with x1.5 is the one that hurts. Info stops the clock while it's on; tap Info again to close it.",
-                Example = "Example: Info → the Ward-Engine.",
+            new Lesson { Id = "immune", Patience = 3, Waits = true,
                 Done = (b, c, e) => false,
                 Marks = b => b.ImmuneMarks() },
-            new Lesson { Id = "bolt", Title = "Cast Bolt", FocusSlot = 0, Waits = true, Scene = "spell",
-                Short = "Commander, only Lightning answers that engine. Once the party's mana bar holds Bolt's cost, have the Red Mage cast it.",
-                Text = "Commander, the Red Mage's Bolt is Lightning, the one element the Ward-Engine can't shrug off. Bolt lights once the thin party mana bar above Abilities holds its cost, and casting spends that cost from the bar. Tap the Red Mage, Abilities, Spells, Bolt, the engine, then Cast.",
-                Example = "Example: the Red Mage → Abilities → Spells → Bolt → the Ward-Engine → Cast.",
+            new Lesson { Id = "bolt", FocusSlot = 0, Waits = true, Scene = "spell",
                 Done = (b, c, e) => e.Exists(x => x is CastQueuedEvent q && !q.IsCharge),
                 Marks = b => b.ManaBarMarks(b.SlotMarks(a => a.Id == "bolt")) },
         };
@@ -614,7 +569,7 @@ namespace Convergence.App
             {
                 int id = collector.Id;
                 RunSystem("battle-pincer-front", "Pincer from the front", "His plate is gone. Pincer him from the front now, where it used to guard him.",
-                    MoveMarks(FindMove(pv => pv.Pincers.Exists(p => p.Opponents.Exists(o => o.Id == id))), "Drag the {0} along the dotted line: pincer him from the front."));
+                    MoveMarks(FindMove(pv => pv.Pincers.Exists(p => p.Opponents.Exists(o => o.Id == id))), "tutorial/pincer-front/hint"));
                 if (Coach.Active) return true;
             }
             return false;
@@ -897,7 +852,7 @@ namespace Convergence.App
         }
 
         /// <summary>A move mark: box the hero, a dotted route to a dashed destination box, and a drag held to that route.</summary>
-        private List<CoachStep> MoveMarks(MoveCommand m, string caption)
+        private List<CoachStep> MoveMarks(MoveCommand m, string hint)
         {
             var hero = m == null ? null : State.UnitById(m.HeroId);
             if (hero == null || m.Path == null || m.Path.Count == 0) return null;
@@ -910,7 +865,7 @@ namespace Convergence.App
             {
                 new CoachStep
                 {
-                    Caption = string.Format(caption ?? "Drag the {0} along the dotted line and drop it on the marked tile.", name),
+                    Caption = UiText.Get(hint ?? "tutorial/move-hint", ("hero", name)),
                     // While the hero is lifted the whole route stays lit, so the held token isn't dimmed.
                     Area = () => dragging && dragHeroId == id ? RouteRect(start, route) : TileRect(start),
                     Path = () => { var pts = new List<Vector2> { TileCenter(start) }; foreach (var c in route) pts.Add(TileCenter(c)); return pts; },
