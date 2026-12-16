@@ -154,6 +154,14 @@ namespace Convergence.App.Automation
                     // GG-T1094: kind=push|slow|clear, shift= (bar share, default 0.35), k= freezes the slide there (omit to play it).
                     if (app.Router.Current is BattleScreen dpb) return (object)dpb.DevPushback(q["kind"] ?? "push", F(q["shift"], 0.35f), F(q["k"], -1f)) ?? new { error = "no timeline" };
                     return new { error = "not in battle" };
+                case "devhitfx":
+                    // GG-T3131: play a hitfx.json profile (id= a profile id or weapon type) on the nth foe; hold=0..1 freezes it
+                    // there for a capture, element= a DamageType for "element" tints, tier= the size scale (default 1).
+                    if (app.Router.Current is BattleScreen dhf)
+                        return dhf.DevHitFx(q["id"], int.TryParse(q["nth"], out var hn) ? hn : 0, F(q["hold"], -1f),
+                            Enum.TryParse<DamageType>(q["element"], true, out var hel) ? hel : DamageType.Physical, F(q["tier"], 1f))
+                            ?? new { error = $"no hit-fx profile or foe for '{q["id"]}'" };
+                    return new { error = "not in battle" };
                 case "devprefab":
                     // GG-T269: play one vfx.json effect prefab on the first foe (the prefab contact sheet).
                     if (app.Router.Current is BattleScreen dpf)
