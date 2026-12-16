@@ -35275,11 +35275,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:74930c9f80a32e1c373273a408d42d94f824eee22d915d4faf86c01a63d65279",
+      "hash": "sha256:2cc68a2ff690eaee4e2e4c4a7fdc311edef327e6e1bf1c2271affe71b0ff081a",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "The thick edge on the {unit} is its plate. Strike from the other sides (tap it).",
+        "short": "The thick studded edge on the {unit} is its plate. Each blow into it knocks off one pip; strike from the other sides to reach the body (tap it).",
         "context": "battle coach caption on a plated foe"
       }
     },
@@ -39405,12 +39405,68 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:d22267cb46d9355af4cae5230b92dda684afab1da26c2681d07e3ab4823c52e2",
+      "hash": "sha256:bf7fc56296a1fbc84e734524cc357a09c0ddb9b118738569e32fafd6d9ceb33a",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Armor plate {hp}/{max} on its {side} — strike from the sides, break it head-on, or use spells",
-        "context": "foe card: armor plate; {side} is hud/side/*"
+        "short": "{pips}/{max} on its {side}",
+        "context": "foe card and HUD plate row, after the studs: pips left / pips in all; {side} is hud/side/*"
+      }
+    },
+    "ui:hud/plate-live": {
+      "key": "ui:hud/plate-live",
+      "id": "description-ui-hud-plate-live",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3d2be10d0aa86afa2a0f0abc7ad9da1142ba212e3845a0fe6570cca63e14a8f7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pips left: {pips}/{max}, on its {side}.",
+        "context": "plate tap-tip live line under the Plate glossary card; {side} is hud/side/*"
+      }
+    },
+    "ui:hud/plate-live-unyielding": {
+      "key": "ui:hud/plate-live-unyielding",
+      "id": "description-ui-hud-plate-live-unyielding",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:fa628c68594dbad24f3c0fbd1de216f5193c24beab9af36155fbe6032299ff5d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Unyielding: ordinary blows clang off it and knock off nothing. Only Sunder breaks it.",
+        "context": "plate tap-tip live line for an unyielding plate"
+      }
+    },
+    "ui:hud/plate-name": {
+      "key": "ui:hud/plate-name",
+      "id": "description-ui-hud-plate-name",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:61a7509376a638e098887ee0ed253bd07027d1b55f00f6c44bbc5386a390e845",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Plate",
+        "context": "foe card and HUD plate row: its name, before the studs"
+      }
+    },
+    "ui:hud/plate-unyielding": {
+      "key": "ui:hud/plate-unyielding",
+      "id": "description-ui-hud-plate-unyielding",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7c8749ab29a62b979ed74a3e7d28a9613968d739376571a6dfda48d35dfc02cd",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Unyielding plate",
+        "context": "foe card and HUD plate row: its name when ordinary blows clang off it"
       }
     },
     "ui:hud/side/down": {
@@ -58431,11 +58487,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:687da086eb21be71b2e78660523b9ce551746586750de8fa732b96e51692d499",
+      "hash": "sha256:7abbfda3e301085c67b34b8037aba26903b1ab232995250546716ab189fe2aa9",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Example: hold an armored foe later on to see its plate and which way it faces.",
+        "short": "Example: hold an armored foe later on to see its pips and which way it faces.",
         "context": "battle tutorial, the plate lesson: its example line"
       }
     },
@@ -58445,11 +58501,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:f5036d5a0fbab2c4186c84a9d41c9fec18b4dfe979303324552ec41e6e8a85ac",
+      "hash": "sha256:a57b97c1aa9ea1985e139fb9191b5da454fb994a3b1bd75f88b1af74ee59ff97",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, a thick edge on a foe is an armor plate. Send us at its sides, break it head-on, or use spells, which ignore it.",
+        "short": "Commander, a thick studded edge on a foe is an armor plate. Each blow into it knocks off one pip: send us at its sides, or knock every pip off head-on.",
         "context": "battle tutorial, the plate lesson: the popup's one or two lines"
       }
     },
@@ -58459,11 +58515,11 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:80d2dbb251d18e760c1a76000c4fe47f96c50f8f2b12c1b29adfd45df5ca4eb8",
+      "hash": "sha256:cec0bf1f330ac6829fce45659531bd42aa4351ea2e11063c3783d066a6523d4f",
       "about": [],
       "speakers": [],
       "payload": {
-        "short": "Commander, some foes wear an armor plate on one side, drawn as a thick edge. Our blows into the plate chip it instead of the foe: send us at its sides, break it head-on, or use spells, which ignore it.",
+        "short": "Commander, some foes wear an armor plate on one side, drawn as a thick edge studded with pips. Each blow into the plate knocks off one pip, whatever its damage, and spares the foe until the last pip falls. Send us at its sides, or knock every pip off head-on: daggers, quick blades and multi-hit skills and spells strike more than once.",
         "context": "battle tutorial, the plate lesson: the description panel's full text"
       }
     },

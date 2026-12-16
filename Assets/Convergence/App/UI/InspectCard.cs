@@ -219,6 +219,43 @@ namespace Convergence.App
         // Card bodies
         // ─────────────────────────────────────────────────────────────────────────
 
+        /// <summary>GG-T3227: a plated foe's plate on one line (it marquees, never wraps): its name ("Unyielding plate" when
+        /// ordinary blows clang off it), one stud per pip (filled while the pip stands), "3/5" and the side it faces. A tap
+        /// opens the Plate glossary card with the live pips and facing.</summary>
+        public static VisualElement PlateRow(VisualElement parent, Unit u, string classes, Color color)
+        {
+            bool unyielding = u.Def != null && u.Def.PlateUnyielding;
+            string side = UiText.Get(u.Facing.Y > 0 ? "hud/side/down" : u.Facing.Y < 0 ? "hud/side/up" : u.Facing.X > 0 ? "hud/side/right" : "hud/side/left");
+            var row = Ui.El("row", parent);
+            row.name = "plate-row";
+            row.style.alignItems = Align.Center;
+            var name = Ui.Text(UiText.Get(unyielding ? "hud/plate-unyielding" : "hud/plate-name"), classes, row);
+            name.style.whiteSpace = WhiteSpace.NoWrap;
+            name.style.color = color;
+            name.style.marginRight = 4;
+            for (int i = 0; i < u.PlatePipsMax; i++)
+            {
+                var stud = Ui.El(null, row);
+                stud.name = "plate-stud";
+                stud.style.width = 8;
+                stud.style.height = 8;
+                stud.style.marginRight = 2;
+                stud.style.borderTopLeftRadius = stud.style.borderTopRightRadius = stud.style.borderBottomLeftRadius = stud.style.borderBottomRightRadius = 4;
+                stud.style.borderTopWidth = stud.style.borderBottomWidth = stud.style.borderLeftWidth = stud.style.borderRightWidth = 1;
+                stud.style.borderTopColor = stud.style.borderBottomColor = stud.style.borderLeftColor = stud.style.borderRightColor = color;
+                stud.style.backgroundColor = i < u.PlatePips ? color : Color.clear;
+                stud.pickingMode = PickingMode.Ignore;
+            }
+            var count = Ui.Text(UiText.Get("hud/plate", ("pips", u.PlatePips), ("max", u.PlatePipsMax), ("side", side)), classes, row);
+            count.style.whiteSpace = WhiteSpace.NoWrap;
+            count.style.color = color;
+            count.style.marginLeft = 2;
+            string live = UiText.Get("hud/plate-live", ("pips", u.PlatePips), ("max", u.PlatePipsMax), ("side", side));
+            if (unyielding) live += " " + UiText.Get("hud/plate-live-unyielding");
+            Ui.TapTip(row, () => Ui.WithLive(GameApp.I?.Content?.TryTerm("plate"), live), acts: false);
+            return row;
+        }
+
         private static Label Line(VisualElement parent, string text, string classes, Color? color = null)
         {
             var l = Ui.Text(text, classes, parent);
@@ -418,7 +455,7 @@ namespace Convergence.App
                     var mind = Line(body, $"{EnemyPlanner.DescribeBrain(GameApp.I.Content, u.Def.Brain)} · {EnemyPlanner.Describe(GameApp.I.Content, EnemyPlanner.TargetingOf(u)).ToLowerInvariant()}", "t-caption", Palette.TextDim);
                     mind.style.marginTop = Space.S8;
                 }
-                if (u.HasPlate) Line(body, $"Armor plate {u.PlatePips}/{u.PlatePipsMax} — strike from the sides, or break it head-on", "t-caption", Palette.Info);
+                if (u.HasPlate) PlateRow(body, u, "t-caption", Palette.OnWindow(Palette.Info));
             }
             // GG-T892 (§1.1.3, §14.2): the Heavy keyword and its counters; while it floats, that it can be moved after all.
             bool weighty = u.Def != null && (u.Def.Heavy || u.IsRaging) || u.HasHeavyBuff;

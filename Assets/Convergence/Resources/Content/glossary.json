@@ -977,6 +977,16 @@
     "Term": "Heavy"
   },
   {
+    "Id": "plate",
+    "Term": "Plate",
+    "Aliases": [
+      "Armor plate",
+      "Plates",
+      "Pip",
+      "Pips"
+    ]
+  },
+  {
     "Id": "volley",
     "Term": "Volley",
     "Aliases": ["Volleys"]

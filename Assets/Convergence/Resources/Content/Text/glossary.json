@@ -2324,6 +2324,28 @@
         "definition": "A Mana Waystone only you can see. Wake it for a safe circle to rest in."
       }
     },
+    "glossary:plate": {
+      "key": "glossary:plate",
+      "id": "glossary-plate",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:77627394bd42ecf040024923c216794a3a4cb519a92d2ae729fdb82526133262",
+      "about": [
+        "concept-plate"
+      ],
+      "speakers": [],
+      "payload": {
+        "term": "Plate",
+        "definition": "An armor plate on the side a foe faces, studded with pips. Every strike into that side knocks off one pip, whatever its damage, and spares the body until the last pip falls; strikes to spare spill through. Daggers strike three times and katanas twice, and multi-hit skills and spells knock off a pip per hit. Strike from another side to go around it; [Shredded] knocks pips off from any side, and Sunder shatters it outright.",
+        "aliases": [
+          "Armor plate",
+          "Plates",
+          "Pip",
+          "Pips"
+        ]
+      }
+    },
     "glossary:poisoned": {
       "key": "glossary:poisoned",
       "id": "glossary-poisoned",

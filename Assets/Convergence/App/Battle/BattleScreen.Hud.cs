@@ -634,7 +634,7 @@ namespace Convergence.App
                     mind.name = "enemy-brain";
                     mind.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: one line, the shared Marquee scrolls any overflow
                 }
-                if (u.HasPlate) { var pl = Ui.Text(UiText.Get("hud/plate", ("hp", u.PlatePips), ("max", u.PlatePipsMax), ("side", SideName(u.Facing))), "tiny", col); pl.style.whiteSpace = WhiteSpace.Normal; pl.style.color = Palette.Info; }
+                if (u.HasPlate) InspectCard.PlateRow(col, u, "tiny", Palette.Info); // GG-T3227
                 if (u.IsCorpse) { var co = Ui.Text(UiText.Get("hud/corpse", ("class", App.Content.TryClass(u.CorpseOf)?.Name ?? UiText.Get("hud/corpse-foe")), ("n", u.DecayIn)), "tiny dim", col); co.style.whiteSpace = WhiteSpace.Normal; }
                 var kit = Ui.KitTraits(App.Content, u.Def);
                 if (kit.Length > 0) { var kt = GlossaryText.Create(kit, "tiny gold", col); kt.name = "enemy-kit"; kt.style.whiteSpace = WhiteSpace.Normal; }
@@ -658,8 +658,6 @@ namespace Convergence.App
             idle.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: one line, the shared Marquee scrolls any overflow
             idle.style.marginBottom = Space.S8;
         }
-
-        private static string SideName(Coord f) => UiText.Get(f.Y > 0 ? "hud/side/down" : f.Y < 0 ? "hud/side/up" : f.X > 0 ? "hud/side/right" : "hud/side/left");
 
         private static VisualElement StatusRow(VisualElement parent, string icon, string letter, Color color, string name, string what)
         {

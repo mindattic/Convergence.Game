@@ -25,6 +25,21 @@ namespace Convergence.Tests
             foreach (var band in Glossary.ChanceBands) Assert.That(db.TryTerm(band.Word), Is.Not.Null, band.Word);
         }
 
+        /// <summary>GG-T3227: the Plate term the plate row's tap-tip opens, found by its aliases, and the row's words in pips.</summary>
+        [Test]
+        public void Plate_term_explains_pips_and_the_plate_row_reads_in_pips()
+        {
+            var db = TestKit.Real;
+            var plate = db.TryTerm("plate");
+            Assert.That(plate, Is.Not.Null);
+            Assert.That(db.TryTerm("Pips")?.Id, Is.EqualTo("plate"));
+            Assert.That(db.TryTerm("Armor plate")?.Id, Is.EqualTo("plate"));
+            Assert.That(plate.Text, Does.Contain("pip"));
+            Assert.That(db.Ui("hud/plate", ("pips", 3), ("max", 5), ("side", "front")), Does.StartWith("3/5"));
+            Assert.That(db.Ui("hud/plate-live", ("pips", 3), ("max", 5), ("side", "front")), Does.Contain("3/5"));
+            Assert.That(db.Ui("hud/plate-unyielding"), Does.Contain("Unyielding"));
+        }
+
         [Test]
         public void Real_content_has_no_unknown_terms()
         {
