@@ -26,7 +26,7 @@ namespace Convergence.Meta
         public static string Equipped(HeroSave h, EquipmentSlot slot)
         {
             if (slot == EquipmentSlot.Weapon) return h.WeaponId;
-            if (IsArmorSlot(slot)) return h.Armor.TryGetValue(slot, out var a) ? a.ItemId : null;
+            if (IsArmorSlot(slot)) return h.Armor.TryGetValue(slot, out var a) ? a?.ItemId : null;
             if (IsJewelrySlot(slot)) return h.Jewelry.TryGetValue(slot, out var id) ? id : null;
             return null;
         }
@@ -160,16 +160,15 @@ namespace Convergence.Meta
         public static (Stats now, Stats then) Compare(ContentDb c, HeroSave h, EquipmentSlot slot, string itemId)
         {
             var now = Progression.Preview(c, h).Effective;
-            var copy = new HeroSave
-            {
-                ClassId = h.ClassId, TotalXp = h.TotalXp,
-                WeaponId = h.WeaponId, WeaponMastery = h.WeaponMastery,
-                Armor = h.Armor.ToDictionary(kv => kv.Key, kv => new EquippedArmor { ItemId = kv.Value.ItemId, Mastery = kv.Value.Mastery }),
-                Jewelry = new Dictionary<EquipmentSlot, string>(h.Jewelry),
-            };
-            if (slot == EquipmentSlot.Weapon) copy.WeaponId = itemId;
+            // GG-T3334: the whole hero, so "then" differs from "now" only by the slot (a hand-built copy used to drop board
+            // stats, true wounds, passives, enchants and wear, showing drops that weren't real).
+            // The candidate is previewed as a fresh piece: full durability, no mastery, no enchant.
+            var copy = h.Clone();
+            int fresh = itemId != null && c.Items.TryGetValue(itemId, out var cand) ? cand.Durability : 0;
+            if (slot == EquipmentSlot.Weapon) { copy.WeaponId = itemId; copy.WeaponDurability = fresh; copy.WeaponRepairs = 0; copy.WeaponMastery = 1f; }
             else if (IsJewelrySlot(slot)) copy.Jewelry[slot] = itemId;
-            else copy.Armor[slot] = new EquippedArmor { ItemId = itemId, Mastery = 1f };
+            else if (itemId == null) copy.Armor.Remove(slot);
+            else copy.Armor[slot] = new EquippedArmor { ItemId = itemId, Durability = fresh, Mastery = 1f };
             return (now, Progression.Preview(c, copy).Effective);
         }
 

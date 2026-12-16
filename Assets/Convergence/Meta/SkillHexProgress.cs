@@ -185,7 +185,8 @@ namespace Convergence.Meta
             if (h == null) return lost;
             var forget = RespecForgets(c, h);
             if (forget.Count == 0) return lost;
-            var after = new HeroSave { ClassId = h.ClassId, Known = h.Known.Where(k => !forget.Contains(k)).ToList() };
+            var after = h.Clone();
+            after.Known = h.Known.Where(k => !forget.Contains(k)).ToList();
             var gated = new List<(EquipmentSlot, string)>();
             if (h.WeaponId != null) gated.Add((EquipmentSlot.Weapon, h.WeaponId));
             foreach (var kv in h.Armor)

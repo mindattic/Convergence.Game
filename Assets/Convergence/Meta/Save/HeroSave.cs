@@ -63,6 +63,31 @@ namespace Convergence.Meta
         /// <summary>Jewelry equipped in Necklace/Earring1/Earring2/Ring1/Ring2 — plain item ids, no durability
         /// (the same no-wear rule the old Relic slots had, GG-T89).</summary>
         public Dictionary<EquipmentSlot, string> Jewelry = new Dictionary<EquipmentSlot, string>();
+
+        /// <summary>GG-T3334: a copy that can be changed without touching this hero: every list and dictionary is new and every
+        /// worn armor piece is copied, so a preview (<see cref="Equipment.Compare"/>, the respec check) reads exactly the stats
+        /// the real hero has: board nodes, true wounds, passives, enchants and wear included. <see cref="Actions"/> is shared,
+        /// since no preview edits it.</summary>
+        public HeroSave Clone()
+        {
+            var c = (HeroSave)MemberwiseClone();
+            c.Known = Known == null ? null : new List<string>(Known);
+            c.Bar = Bar == null ? null : new List<string>(Bar);
+            c.HexNodes = HexNodes == null ? null : new List<string>(HexNodes);
+            c.ActivePassives = ActivePassives == null ? null : new List<string>(ActivePassives);
+            c.Jewelry = Jewelry == null ? null : new Dictionary<EquipmentSlot, string>(Jewelry);
+            if (Armor != null)
+            {
+                c.Armor = new Dictionary<EquipmentSlot, EquippedArmor>(Armor.Count);
+                foreach (var kv in Armor)
+                    c.Armor[kv.Key] = kv.Value == null ? null : new EquippedArmor
+                    {
+                        ItemId = kv.Value.ItemId, Durability = kv.Value.Durability, Repairs = kv.Value.Repairs,
+                        Mastery = kv.Value.Mastery, Enchant = kv.Value.Enchant,
+                    };
+            }
+            return c;
+        }
     }
 
     /// <summary>GG-T532: a hero's version, picked when they join (owner 2026-11-21: "when they finally join your party you
