@@ -6,7 +6,7 @@ using static Convergence.Tests.TestKit;
 
 namespace Convergence.Tests
 {
-    /// <summary>GG-T3129: hitfx.json gives every weapon and attack type its own hit look, resolved in one place.</summary>
+    /// <summary>GG-T3129/GG-T3130: hitfx.json gives every weapon and attack type its own hit look, resolved in one place.</summary>
     public class HitFxTests
     {
         private static AttackTypeSheet Types() => new AttackTypeSheet
@@ -33,9 +33,10 @@ namespace Convergence.Tests
             Types = { ["slash"] = "slash", ["pierce"] = "pierce", ["blunt"] = "blunt", ["slam"] = "slam", ["bite"] = "bite" },
         };
 
-        private static List<string> Problems(HitFxSheet fx, AttackTypeSheet types = null, VfxCatalog vfx = null)
+        private static List<string> Problems(HitFxSheet fx, AttackTypeSheet types = null, VfxCatalog vfx = null, params ItemDef[] items)
         {
             var db = new ContentDb { HitFx = fx, AttackTypes = types ?? Types(), VfxPrefabs = vfx ?? new VfxCatalog() };
+            foreach (var it in items) db.Items[it.Id] = it;
             var p = new List<string>();
             HitFxSheet.Validate(db, p);
             return p;
@@ -94,6 +95,65 @@ namespace Convergence.Tests
             foreach (var t in Real.AttackTypes.Types) Assert.That(Real.HitFx.ForType(t.Id), Is.Not.Null, t.Id);
             Assert.That(Real.HitFx.ForType("claw").Count, Is.EqualTo(3));
             Assert.That(Real.HitFx.ForType("magic").Tint, Is.EqualTo("element"));
+        }
+
+        [Test]
+        public void Every_weapon_type_in_the_game_draws_a_profile_of_its_own()
+        {
+            foreach (var it in Real.Items.Values)
+            {
+                if (string.IsNullOrEmpty(it.WeaponType)) continue;
+                var own = Real.HitFx.ForWeapon(it.WeaponType);
+                Assert.That(own, Is.Not.Null, it.WeaponType);
+                Assert.That(own, Is.Not.SameAs(Real.HitFx.ForType(Real.AttackTypes.ForWeapon(it.WeaponType))), it.WeaponType);
+            }
+            var ids = Real.HitFx.Weapons.Values.ToList();
+            Assert.That(ids.Distinct(System.StringComparer.OrdinalIgnoreCase).Count(), Is.EqualTo(ids.Count), "no two weapons share a profile");
+        }
+
+        [Test]
+        public void Weapons_that_share_a_motion_still_look_different()
+        {
+            var fx = Real.HitFx.Weapons.Values.Select(Real.HitFx.Profile).ToList();
+            foreach (var a in fx)
+                foreach (var b in fx.Where(b => b != a && b.Motion == a.Motion))
+                {
+                    int differ = new[] { a.Thickness != b.Thickness, a.Count != b.Count, a.Duration != b.Duration,
+                        a.Tint != b.Tint, a.Particles != b.Particles, a.Mark != b.Mark }.Count(x => x);
+                    Assert.That(differ, Is.GreaterThanOrEqualTo(2), $"{a.Id} vs {b.Id}");
+                }
+        }
+
+        [Test]
+        public void Weapon_profiles_follow_the_design()
+        {
+            var fx = Real.HitFx;
+            Assert.That(fx.ForWeapon("Katana").Count, Is.EqualTo(2), "a delayed second hairline");
+            Assert.That(fx.ForWeapon("Katana").Thickness, Is.LessThan(fx.ForWeapon("Greatsword").Thickness));
+            Assert.That(fx.ForWeapon("Greatsword").Shake, Is.GreaterThan(fx.ForWeapon("Sword").Shake));
+            Assert.That(fx.ForWeapon("Dagger").Count, Is.InRange(2, 3));
+            Assert.That(fx.ForWeapon("Trident").Motion, Is.EqualTo(HitFxMotion.Prongs));
+            Assert.That(fx.ForWeapon("Axe").Mark, Is.EqualTo("split"));
+            Assert.That(fx.ForWeapon("Lantern").Particles, Is.EqualTo("embers"));
+            Assert.That(fx.ForWeapon("Chakram").Motion, Is.EqualTo(HitFxMotion.Spin));
+            foreach (var w in new[] { "Orb", "Rod", "Scepter", "Skullstaff", "Staff", "Tome", "Totem", "Wand" })
+                Assert.That(fx.ForWeapon(w).Tint, Is.EqualTo("element"), w);
+            foreach (var w in new[] { "Bow", "Crossbow", "Dart", "Javelin", "Sling" })
+                Assert.That(fx.ForWeapon(w).Motion, Is.EqualTo(HitFxMotion.Projectile), w);
+            foreach (var w in new[] { "Hammer", "Mace", "Morningstar", "Club" })
+                Assert.That(fx.ForWeapon(w).Motion, Is.EqualTo(HitFxMotion.Crush), w);
+        }
+
+        [Test]
+        public void An_item_weapon_type_without_its_own_profile_is_a_problem()
+        {
+            var spear = new ItemDef { Id = "ash_spear", WeaponType = "Spear" };
+            var spear2 = new ItemDef { Id = "oak_spear", WeaponType = "Spear" };
+            var katana = new ItemDef { Id = "blade", WeaponType = "Katana" };
+            var p = Problems(Sheet(), null, null, spear, spear2, katana);
+            Assert.That(p, Has.Exactly(1).Contains("weapon type 'Spear'"));
+            Assert.That(p, Has.Some.Contains("has no profile of its own"));
+            Assert.That(p, Has.None.Contains("Katana"));
         }
 
         [Test]

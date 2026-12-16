@@ -127,6 +127,11 @@ namespace Convergence.Core.Content
             Need(s.Default, "Default");
             foreach (var kv in s.Weapons) Need(kv.Value, $"weapon {kv.Key}");
             foreach (var kv in s.Types) Need(kv.Value, $"type {kv.Key}");
+            // Every weapon in the game draws its own look, never just its attack type's (GG-T3130).
+            var missing = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var it in db.Items.Values)
+                if (!string.IsNullOrEmpty(it.WeaponType) && !s.Weapons.ContainsKey(it.WeaponType) && missing.Add(it.WeaponType))
+                    p.Add($"hitfx: weapon type '{it.WeaponType}' (item {it.Id}) has no profile of its own");
             var types = db.AttackTypes;
             if (types == null || types.Types.Count == 0) return;
             foreach (var kv in s.Types)
