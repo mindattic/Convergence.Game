@@ -293,7 +293,7 @@ namespace Convergence.Meta
         public string Paid;
     }
 
-    /// <summary>The save's summon record (GG-T1419, <see cref="Gacha"/>). Save v23: an older save starts with no pulls.</summary>
+    /// <summary>The save's summon record (GG-T1419, <see cref="Gacha"/>).</summary>
     public sealed class SummonState
     {
         /// <summary>Pulls made on each banner kind (seeds the next roll).</summary>

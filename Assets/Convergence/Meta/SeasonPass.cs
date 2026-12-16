@@ -6,8 +6,7 @@ using Convergence.Core.Content;
 
 namespace Convergence.Meta
 {
-    /// <summary>A save's season pass (GG-T1462): the season it is filling, its pass XP and the tiers claimed on each track.
-    /// Save v32: an older save starts with none.</summary>
+    /// <summary>A save's season pass (GG-T1462): the season it is filling, its pass XP and the tiers claimed on each track.</summary>
     public sealed class PassSave
     {
         /// <summary>The <see cref="SeasonDef.Id"/> these XP and claims belong to; another season starts over.</summary>

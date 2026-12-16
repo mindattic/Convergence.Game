@@ -88,7 +88,7 @@ namespace Convergence.Meta
             }
         }
 
-        /// <summary>A transfer code read back into a save, version-checked and run through <see cref="SaveSync.Sync"/>
+        /// <summary>A transfer code read back into a save, run through <see cref="SaveSync.Sync"/>
         /// like any slot loaded from disk. False with the reason for anything unreadable, foreign or of another save version.</summary>
         public static bool TryImport(string code, ContentDb content, out SaveData save, out string error, string profileName = null)
         {
@@ -98,9 +98,8 @@ namespace Convergence.Meta
             try { s = SaveFiles.Deserialize(json); }
             catch (Exception) { error = content.Ui("save-code/no-save"); return false; }
             if (s == null || s.Roster == null) { error = content.Ui("save-code/no-save"); return false; }
-            if (s.Version != SaveData.CurrentVersion)
-            { error = content.Ui("save-code/other-version"); return false; }
             try { save = SaveSync.Sync(s, content, profileName); }
+            catch (SaveSync.SaveVersionException) { error = content.Ui("save-code/other-version"); return false; }
             catch (Exception e) { error = content.Ui("save-code/unreadable", ("reason", e.Message)); save = null; return false; }
             if (save == null) { error = content.Ui("save-code/no-save"); return false; }
             return true;

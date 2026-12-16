@@ -85,9 +85,9 @@ namespace Convergence.App
                 var s = SaveFiles.Deserialize(File.ReadAllText(path));
                 if (s == null) { error = "empty file"; return null; }
                 parsed = true;
-                var migrated = SaveSync.Sync(s, content, ProfileName);
+                var synced = SaveSync.Sync(s, content, ProfileName);
                 foreach (var note in SaveSync.Notes) Debug.LogWarning($"[Save] slot {slot + 1}: {note}"); // GG-T531
-                return migrated;
+                return synced;
             }
             catch (Exception e)
             {

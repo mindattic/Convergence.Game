@@ -91,7 +91,7 @@ namespace Convergence.Meta
         /// <summary>The player's own name (GG-T1342): what <see cref="Commander.Name"/> and the {commander} text token say.</summary>
         public string CommanderName;
         /// <summary>GG-T2127: the Commander's pronouns; story text says them through the pronoun tokens
-        /// (<see cref="Commander.Fill"/>). Save v30: an older save is they/them. GG-T2189: no longer asked (the Commander
+        /// (<see cref="Commander.Fill"/>). GG-T2189: no longer asked (the Commander
         /// has no portrait and no look to pick), so every save is they/them unless hand-edited.</summary>
         public CommanderPronouns CommanderPronouns = CommanderPronouns.TheyThem;
         public DateTime CreatedUtc = DateTime.UtcNow;
@@ -124,10 +124,10 @@ namespace Convergence.Meta
         public Dictionary<string, string> RegionReach = new Dictionary<string, string>();
         /// <summary>GG-T2675 (§34.4): camps placed, each a region and the <see cref="Progression.EntryKey"/> of the entry it
         /// follows; <see cref="Checkpoints.Entries"/> merges them into the region's list as Camping entries. Kept through
-        /// resets. An older save simply has none.</summary>
+        /// resets.</summary>
         public List<PlacedCamp> Camps = new List<PlacedCamp>();
         /// <summary>GG-T2675 (§34.4): per region, the <see cref="Progression.EntryKey"/> of the camp or settlement last rested
-        /// at, the checkpoint a wipe falls back to. A region with none falls back to its start. An older save simply has none.</summary>
+        /// at, the checkpoint a wipe falls back to. A region with none falls back to its start.</summary>
         public Dictionary<string, string> RegionCheckpoint = new Dictionary<string, string>();
         /// <summary>GG-T2817 (§34.4): per region id, the party's road state (<see cref="RoadSave"/>): position, visited dots,
         /// won set pieces, camp dot, latest checkpoint. A region with none stands at its start.</summary>
@@ -142,7 +142,7 @@ namespace Convergence.Meta
         /// <summary>Crafting station id ("blacksmith"/"alchemist") → accumulated XP (§24.6.1, GG-T35).</summary>
         public Dictionary<string, int> StationXp = new Dictionary<string, int>();
         /// <summary>Guest allies lost for good (§25.11) — only ever recorded or honored with <see cref="Permadeath"/> on
-        /// (a future Ironman mode); in the normal game it stays empty, and entries from older saves are ignored (GG-T114).</summary>
+        /// (a future Ironman mode); in the normal game it stays empty (GG-T114).</summary>
         public HashSet<string> LostGuests = new HashSet<string>();
         /// <summary>Recipe ids discovered early, before the crafting station reached their tier — by reading a
         /// recipe scroll or first-ever pickup of the recipe's rarest input (§24.6.2, GG-T36). A recipe whose
@@ -160,8 +160,7 @@ namespace Convergence.Meta
         /// progress tier (<see cref="VendorTiers.RecipeOpen"/>).</summary>
         public HashSet<string> CraftedRecipes = new HashSet<string>();
         /// <summary>GG-T2621: requests (<see cref="RequestDef"/>) under way, by request id: present once the hero has been met
-        /// at its entry. While one is open its item is held back from crafting (<see cref="Convergence.Meta.Requests.Reserved"/>). Save v38:
-        /// an older save has met no one.</summary>
+        /// at its entry. While one is open its item is held back from crafting (<see cref="Convergence.Meta.Requests.Reserved"/>).</summary>
         public Dictionary<string, RequestSave> Requests = new Dictionary<string, RequestSave>(StringComparer.OrdinalIgnoreCase);
         /// <summary>Spare equipment that has been used: item id → its worn copies (per-instance durability, US-246).</summary>
         public Dictionary<string, List<WornGear>> Worn = new Dictionary<string, List<WornGear>>();
@@ -193,8 +192,7 @@ namespace Convergence.Meta
         /// <summary>New Game+ cycle (0 = first run). Unlocked by clearing the last campaign stage (US-332).</summary>
         public int NewGamePlus;
         /// <summary>The turn mode this save is locked to (§2.13, GG-T773), chosen at New Game; null = unlocked, every battle
-        /// plays the profile's <see cref="SettingsSave.TurnMode"/>. <see cref="TurnModeSetting.Resolve"/> picks between them.
-        /// Save v15: an older save loads unlocked (and every profile defaults to PartyWindow, the only rule it knew).</summary>
+        /// plays the profile's <see cref="SettingsSave.TurnMode"/>. <see cref="TurnModeSetting.Resolve"/> picks between them.</summary>
         public TurnMode? TurnModeLock;
 
         public BountySave Bounty = new BountySave();
@@ -209,13 +207,12 @@ namespace Convergence.Meta
         /// <summary>Paid, timed paywall jobs still running (§25.18, <see cref="Paywall"/>).</summary>
         public List<PaywallJob> Jobs = new List<PaywallJob>();
         public Dictionary<string, BestiaryEntry> Bestiary = new Dictionary<string, BestiaryEntry>();
-        /// <summary>GG-T923: Codex entries unlocked, "&lt;kind&gt;:&lt;id&gt;" (<see cref="Convergence.Meta.Codex"/>). Save v16: an
-        /// older save back-fills everything it had already reached, taken as read.</summary>
+        /// <summary>GG-T923: Codex entries unlocked, "&lt;kind&gt;:&lt;id&gt;" (<see cref="Convergence.Meta.Codex"/>). Each load's
+        /// <see cref="Convergence.Meta.Codex.Sync"/> unlocks everything the save already shows it has reached.</summary>
         public HashSet<string> Codex = new HashSet<string>();
         /// <summary>GG-T923: Codex entries the player has opened; unlocked and not in here is "new".</summary>
         public HashSet<string> CodexRead = new HashSet<string>();
-        /// <summary>GG-T1292: each hero's Trust in the Commander, 0-100, by class id (§25.20, <see cref="Bonds"/>). Save v20: an
-        /// older save starts every hero at 0.</summary>
+        /// <summary>GG-T1292: each hero's Trust in the Commander, 0-100, by class id (§25.20, <see cref="Bonds"/>).</summary>
         public Dictionary<string, int> Trust = new Dictionary<string, int>();
         /// <summary>GG-T1292: cohesion between two heroes, 0-100, by <see cref="Bonds.PairKey"/> ("a|b", sorted).</summary>
         public Dictionary<string, int> Cohesion = new Dictionary<string, int>();
@@ -226,16 +223,13 @@ namespace Convergence.Meta
         /// <summary>GG-T1292: bond-paying dialogue choices already paid, "dialogueId/choiceId". Kept through New Game+.</summary>
         public HashSet<string> BondChoices = new HashSet<string>();
         /// <summary>GG-T1592: heroes (class id, lower case) whose meeting the story has told: the starting party and story
-        /// recruits (<see cref="Bonds.Joined"/>). Save v22: an older save counts its whole roster as met.</summary>
+        /// recruits (<see cref="Bonds.Joined"/>).</summary>
         public HashSet<string> MetHeroes = new HashSet<string>();
-        /// <summary>GG-T1419: summon pity per banner kind and the pull history (<see cref="Gacha"/>). Save v23: an older save
-        /// starts with no pulls.</summary>
+        /// <summary>GG-T1419: summon pity per banner kind and the pull history (<see cref="Gacha"/>).</summary>
         public SummonState Summon = new SummonState();
-        /// <summary>GG-T1626: tutorial drills won (<see cref="Drills"/>). Save v24: an older save that finished the tutorial
-        /// counts every drill cleared.</summary>
+        /// <summary>GG-T1626: tutorial drills won (<see cref="Drills"/>).</summary>
         public HashSet<string> ClearedDrills = new HashSet<string>();
-        /// <summary>GG-T1392: the onboarding step this campaign is on (<see cref="Convergence.Meta.Onboarding"/>). Save v25: an
-        /// older save is Done.</summary>
+        /// <summary>GG-T1392: the onboarding step this campaign is on (<see cref="Convergence.Meta.Onboarding"/>).</summary>
         public OnboardingSave Onboarding = new OnboardingSave();
         /// <summary><see cref="Convergence.Core.World.WorldClock.Minutes"/> (GG-T2943: moved off the retired WorldSave).</summary>
         public long ClockMinutes;
@@ -269,7 +263,7 @@ namespace Convergence.Meta
         public HashSet<string> CampKitsEarned = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         /// <summary>GG-T2616: replay drop rolls made so far: seeds each roll, so a save replays its drops identically.</summary>
         public int CampKitRolls;
-        /// <summary>GG-T1462: the season pass (<see cref="SeasonPass"/>). Save v32: an older save starts with no pass XP.</summary>
+        /// <summary>GG-T1462: the season pass (<see cref="SeasonPass"/>).</summary>
         public PassSave Pass = new PassSave();
         // Settings no longer live in a save slot (GG-T99): they belong to the player profile's settings.json
         // (PlayerProfiles.cs).

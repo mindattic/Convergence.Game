@@ -38,7 +38,7 @@ namespace Convergence.Meta
         /// <summary>The most gold one run has banked (wave pay plus drops, GG-T430); a worse run never lowers it.</summary>
         public int BestGold;
         /// <summary>GG-T945 (§2.13.1, §22.10): the records of every mode other than <see cref="TurnMode.PartyWindow"/>,
-        /// whose record stays <see cref="Best"/>/<see cref="BestGold"/> so an older save loads and reads unchanged. Null
+        /// whose record stays <see cref="Best"/>/<see cref="BestGold"/>. Null
         /// (and left out of the JSON) until a run in another mode ends; the JSON keys it by mode name.
         /// <see cref="Runs"/> and <see cref="TotalWaves"/> stay shared: Runs seeds the next run whatever its mode.</summary>
         public Dictionary<TurnMode, CrucibleRecord> ByMode;

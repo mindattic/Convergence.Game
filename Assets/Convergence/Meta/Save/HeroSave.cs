@@ -15,8 +15,7 @@ namespace Convergence.Meta
         /// <summary>Back to full HP (<see cref="Hp"/> = 0).</summary>
         public void FullHeal() => Hp = 0;
         /// <summary>GG-T2685 (BIBLE §34.7): true wounds this hero carries, each taken by a knock-out in battle. Each cuts max HP
-        /// by <see cref="TrueWoundRules.Share"/>, down to <see cref="TrueWoundRules.Floor"/>; only a settlement clears them. A save from
-        /// before v37 has none.</summary>
+        /// by <see cref="TrueWoundRules.Share"/>, down to <see cref="TrueWoundRules.Floor"/>; only a settlement clears them.</summary>
         public int TrueWounds;
         public List<string> Known = new List<string>();
         /// <summary>Five ability-bar entries: ability id, "item:id", or null.</summary>
@@ -25,18 +24,18 @@ namespace Convergence.Meta
         /// (<see cref="Formulas.SkillPointsForLevelUp"/>). Spent on skill-tree nodes (GG-T50).</summary>
         public int SkillPoints;
         /// <summary>The ability id whose "New ability ready" badge the player has seen by opening this hero's Board
-        /// (GG-T1407, <see cref="NextAbility.MarkSeen"/>). An older save simply has none.</summary>
+        /// (GG-T1407, <see cref="NextAbility.MarkSeen"/>).</summary>
         public string AbilityReadySeen;
         /// <summary>Duplicate summons of this hero (§25.10.3, GG-T1421, <see cref="Gacha.Echo"/>), each worth
-        /// <see cref="Gacha.EchoSp"/> SP, up to <see cref="Gacha.EchoCap"/>. An older save simply has none.</summary>
+        /// <see cref="Gacha.EchoSp"/> SP, up to <see cref="Gacha.EchoCap"/>.</summary>
         public int Echoes;
         /// <summary>Skill hexagon nodes this hero owns, as "q,r" (GG-T1031, <see cref="SkillHexProgress"/>), bought with
-        /// <see cref="SkillPoints"/>. An older save simply has none. Null-safe: may be missing.</summary>
+        /// <see cref="SkillPoints"/>. Null-safe: may be missing.</summary>
         public List<string> HexNodes = new List<string>();
         /// <summary>Learned passives the player has switched on (GG-T301, <see cref="PassiveLoadout"/>), read only once
         /// <see cref="PassivesChosen"/> is set; until then the first <see cref="PassiveLoadout.Slots"/> learned are on.</summary>
         public List<string> ActivePassives = new List<string>();
-        /// <summary>The player has picked which learned passives are on (GG-T301). An older save has not.</summary>
+        /// <summary>The player has picked which learned passives are on (GG-T301).</summary>
         public bool PassivesChosen;
         /// <summary>A domesticated monster (GG-T303, <see cref="Domestication"/>): <see cref="ClassId"/> is an enemy class. It
         /// fights on its own AI, wears no gear, has no skill tree, and grows slowly up to <see cref="Domestication.LevelCap"/>.</summary>
@@ -46,10 +45,10 @@ namespace Convergence.Meta
         public HeroVariant Variant;
         /// <summary>GG-T532: the player hasn't picked <see cref="Variant"/> yet. Every new hero joins with it set
         /// (<see cref="Progression.NewHero"/>); the game asks at its next quiet moment and clears it, or clears it silently
-        /// (Female) when the class has no male art yet. A save from before v14 has it clear.</summary>
+        /// (Female) when the class has no male art yet.</summary>
         public bool VariantPending;
         /// <summary>GG-T1917: the player's arrangement of this hero's Abilities sheet (folders, order, pins), laid over the
-        /// default tree by <see cref="ActionTree.Arrange"/>. A save from before v31 has an empty one (the default tree).</summary>
+        /// default tree by <see cref="ActionTree.Arrange"/>.</summary>
         public ActionLayout Actions = new ActionLayout();
 
         public string WeaponId;

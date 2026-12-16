@@ -4,8 +4,7 @@ using Convergence.Core.Content;
 namespace Convergence.Meta
 {
     /// <summary>GG-T1392: the onboarding step a save is on, in order: the opening crawl, the tutorial drills, Camp's first
-    /// visit, done. GG-T2077: the prologue's steps (docs/STORY_SLICE.md) follow, numbered after Done so an older save
-    /// reads as it did.</summary>
+    /// visit, done. GG-T2077: the prologue's steps (docs/STORY_SLICE.md) follow, numbered after Done.</summary>
     public enum OnboardingStep
     {
         Crawl = 0, Drill = 1, HubIntro = 2, Done = 3,
@@ -13,8 +12,7 @@ namespace Convergence.Meta
         Rematch = 13, Stone = 14,
     }
 
-    /// <summary>GG-T1392: where a new campaign's onboarding stands (<see cref="SaveData.Onboarding"/>). Save v25: an older
-    /// save is <see cref="OnboardingStep.Done"/>.</summary>
+    /// <summary>GG-T1392: where a new campaign's onboarding stands (<see cref="SaveData.Onboarding"/>).</summary>
     public sealed class OnboardingSave
     {
         public OnboardingStep Step;
