@@ -753,7 +753,8 @@ namespace Convergence.EditorTools
 
         private const string SomnolithFolder = "Assets/Convergence/Resources/Somnolith/";
 
-        /// <summary>GG-T679: the Somnolith model brings only its mesh; SomnolithRig builds the material in code.</summary>
+        /// <summary>GG-T679: the Somnolith model brings only its mesh; SomnolithRig builds the material in code. GG-T3150:
+        /// the mesh stays readable, since the rig grows its crystal crust from it in the player.</summary>
         private void OnPreprocessModel()
         {
             if (!assetPath.StartsWith(SomnolithFolder)) return;
@@ -763,7 +764,7 @@ namespace Convergence.EditorTools
             mi.importAnimation = false;
             mi.importCameras = false;
             mi.importLights = false;
-            mi.isReadable = false;
+            mi.isReadable = true;
             mi.importNormals = ModelImporterNormals.Import;
             mi.importTangents = ModelImporterTangents.CalculateMikk;
             mi.meshCompression = ModelImporterMeshCompression.Medium;

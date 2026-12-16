@@ -27,10 +27,11 @@ namespace Convergence.App
         /// grazing facets) shifts teal and violet, a violet inner light breathing slower with pale veins crawling up it,
         /// all under a soft ceiling so it never clips to white. GG-T3145: the body near-black indigo (the violet kept to a
         /// low inner light and a dim rim) and broad teal veins that read at board size.</summary>
-        private static readonly Color CommonDeep = new Color(0.07f, 0.01f, 0.16f), CommonInner = new Color(0.55f, 0.75f, 1.3f);
+        internal static readonly Color CommonDeep = new Color(0.07f, 0.01f, 0.16f), CommonInner = new Color(0.55f, 0.75f, 1.3f);
         private static readonly Color MagicDeep = new Color(0.018f, 0.012f, 0.05f), MagicInner = new Color(0.14f, 0.08f, 0.38f), MagicRim = new Color(0.2f, 0.22f, 0.48f);
         private static readonly Color MagicFilm = new Color(0.16f, 0.3f, 0.4f), MagicVein = new Color(0.25f, 0.95f, 0.82f);
-        private const float CommonFilm = 2.4f, MagicFilmBands = 3.6f, CommonFilmMix = 0.25f, MagicFilmMix = 0.07f, MagicVeins = 1.5f, MagicCeiling = 0.9f;
+        internal const float CommonFilm = 2.4f, CommonFilmMix = 0.25f;
+        private const float MagicFilmBands = 3.6f, MagicFilmMix = 0.07f, MagicVeins = 1.5f, MagicCeiling = 0.9f;
         /// <summary>How much slower a magic shard's inner light breathes.</summary>
         private const float MagicBreath = 0.55f;
         /// <summary>A magic shard's charge fragments: their ring's radius, tilt and height in the slot, and each one's
@@ -292,7 +293,7 @@ namespace Convergence.App
     /// </summary>
     public static class ShardSculpture
     {
-        private const float Base = -0.82f, Top = 0.92f;
+        internal const float Base = -0.82f, Top = 0.92f;
 
         public static Mesh[] Build(int seed)
         {
@@ -323,6 +324,29 @@ namespace Convergence.App
                 list.Add(f.Mesh("fragment" + i));
             }
             return list.ToArray();
+        }
+
+        /// <summary>GG-T3150: the sculpture as one grounded crystal for the Somnolith's crust: the core spire, its
+        /// embedded root and its branches in one mesh, leaving out the inverted spire over the tip and the orbiting
+        /// fragments (both float free of it).</summary>
+        public static Mesh Cluster(int seed)
+        {
+            var rng = new System.Random(seed);
+            var b = new Builder(rng);
+            int sides = 4 + rng.Next(3);
+            float lean = (float)rng.NextDouble() * 0.25f - 0.125f;
+            b.Spire(new Vector3(0f, Base, 0f), new Vector3(lean, 1f, -lean * 0.5f).normalized, Top - Base - 0.12f, 0.2f, sides, 1.4f + (float)rng.NextDouble() * 1.6f, 5);
+            b.Spire(new Vector3(0f, Base + 0.1f, 0f), Vector3.down, 0.2f, 0.12f, sides, 0.5f, 2);
+            int n = 3 + rng.Next(3);
+            for (int i = 0; i < n; i++)
+            {
+                float h = Mathf.Lerp(0.05f, 0.75f, (i + (float)rng.NextDouble()) / n);
+                float ang = i * (360f / n) + (float)rng.NextDouble() * 50f;
+                var dir = Quaternion.Euler(0f, ang, 0f) * new Vector3(0.8f + (float)rng.NextDouble() * 0.4f, 0.6f, 0f);
+                var at = new Vector3(0f, Base + h * (Top - Base) * 0.8f, 0f);
+                b.Branch(at, dir.normalized, 0.28f + (float)rng.NextDouble() * 0.14f, 0.09f, 2);
+            }
+            return b.Mesh("cluster");
         }
 
         private sealed class Builder

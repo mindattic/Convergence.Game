@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace Convergence.App
 {
@@ -30,12 +31,16 @@ namespace Convergence.App
     public static class SomnolithCrust
     {
         public const int Count = 48, MaxTries = 4000;
-        public const float MinSpacing = 0.07f, SizeMin = 0.035f, SizeMax = 0.11f, BaseKeep = 0.25f;
+        public const float MinSpacing = 0.07f, SizeMin = 0.05f, SizeMax = 0.16f, BaseKeep = 0.25f;
         /// <summary>Fixed, so the Somnolith is the same in every picture.</summary>
         public const int Seed = SomnolithRig.Seed + 1;
         /// <summary>How far a full seam pushes an anchor's size toward <see cref="SizeMax"/>.</summary>
         private const float SeamGrowth = 0.5f;
         private const float WeldDistance = 1e-4f;
+        /// <summary>GG-T3150: the share of a cluster's height (from the sculpture's base) sunk into the rock, the most a
+        /// cluster leans off its normal (none deeper in a seam than <see cref="SeamUpright"/>), and the crust's vertex budget.</summary>
+        public const float RootSink = 0.18f, MaxLean = 18f, SeamUpright = 0.6f;
+        public const int MaxVertices = 90000;
 
         /// <summary>The anchors on <paramref name="parts"/> (each mesh with its transform into pivot space).</summary>
         public static CrustAnchor[] Anchors(IReadOnlyList<(Mesh mesh, Matrix4x4 toPivot)> parts, int seed)
@@ -156,6 +161,55 @@ namespace Convergence.App
                 list.Add(p);
             }
             return anchors.ToArray();
+        }
+
+        /// <summary>GG-T3150: the crystal crust as one mesh in pivot space: a <see cref="ShardSculpture.Cluster"/> on each
+        /// anchor, scaled to its Size, upright along its Normal with a seeded twist and lean, its root and the lowest
+        /// <see cref="RootSink"/> of it sunk into the rock. Past <see cref="MaxVertices"/> the smallest clusters are left out.</summary>
+        public static Mesh BuildMesh(CrustAnchor[] anchors, out int clusters)
+        {
+            var order = new int[anchors.Length];
+            for (int i = 0; i < order.Length; i++) order[i] = i;
+            System.Array.Sort(order, (a, b) =>
+            {
+                int c = anchors[b].Size.CompareTo(anchors[a].Size);
+                return c != 0 ? c : a.CompareTo(b);
+            });
+            float sinkY = ShardSculpture.Base + RootSink * (ShardSculpture.Top - ShardSculpture.Base);
+            var parts = new List<CombineInstance>(anchors.Length);
+            int verts = 0;
+            foreach (int i in order)
+            {
+                var a = anchors[i];
+                var m = ShardSculpture.Cluster(a.Seed);
+                if (verts + m.vertexCount > MaxVertices)
+                {
+                    Discard(m);
+                    break;
+                }
+                verts += m.vertexCount;
+                var rnd = new System.Random(~a.Seed);
+                float twist = (float)rnd.NextDouble() * 360f, lean = a.Seam > SeamUpright ? 0f : (float)rnd.NextDouble() * MaxLean;
+                float leanDir = (float)rnd.NextDouble() * 360f;
+                var upright = Quaternion.FromToRotation(Vector3.up, a.Normal) * Quaternion.AngleAxis(twist, Vector3.up);
+                var tilt = Quaternion.AngleAxis(lean, upright * (Quaternion.AngleAxis(leanDir, Vector3.up) * Vector3.right));
+                float scale = a.Size / Mathf.Max(1e-5f, m.bounds.size.y);
+                var place = Matrix4x4.TRS(a.Point, tilt * upright, Vector3.one * scale) * Matrix4x4.Translate(new Vector3(0f, -sinkY, 0f));
+                parts.Add(new CombineInstance { mesh = m, transform = place });
+            }
+            var crust = new Mesh { name = "Somnolith crust" };
+            if (verts > 65535) crust.indexFormat = IndexFormat.UInt32;
+            crust.CombineMeshes(parts.ToArray(), true, true);
+            crust.RecalculateBounds();
+            foreach (var p in parts) Discard(p.mesh);
+            clusters = parts.Count;
+            return crust;
+        }
+
+        private static void Discard(Mesh m)
+        {
+            if (Application.isPlaying) Object.Destroy(m);
+            else Object.DestroyImmediate(m);
         }
 
         /// <summary>The first triangle whose cumulative area reaches <paramref name="target"/> (binary search).</summary>

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -49,6 +50,9 @@ namespace Convergence.App
 
         private Transform pivot;
         private ParticleSystem debris, dust;
+        /// <summary>GG-T3150: the crystal crust's anchors, computed once, and its material (null without a crust).</summary>
+        private CrustAnchor[] anchors;
+        private Material crustMat;
         private bool started;
 
         protected override int CullLayer => Layer;
@@ -79,6 +83,7 @@ namespace Convergence.App
                 Resources.Load<Texture2D>("Somnolith/somnolith-satellite-metallic-00"),
                 Resources.Load<Texture2D>("Somnolith/somnolith-satellite-normal-00"), 1f, 3f, 1.5f);
             FitModel(inst, pivot, mat);
+            Crust(inst);
 
             // Camera on +z (view space), looking back at the satellite. Unity is left-handed, so view-space +z = world -z.
             var bloom = BuildCamera("Somnolith", FovDegrees, FillHeight, 5f, -60f, TexSize);
@@ -93,6 +98,46 @@ namespace Convergence.App
             debris = SteadyDebris(shardMat, rocks);
             dust = Dust(shardMat, rocks);
             Pose();
+        }
+
+        /// <summary>GG-T3150 (part of GG-T3114): crystal clusters grown from the Geode's surface in one mesh under
+        /// <see cref="pivot"/>, so they tumble rigidly with it, on the battle shards' ShardCrystal look. Skipped (the bare
+        /// Geode still shows) when the model's meshes are unreadable or the shader is missing.</summary>
+        private void Crust(GameObject inst)
+        {
+            var shader = Resources.Load<Shader>("Shaders/ShardCrystal");
+            if (shader == null) return;
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+            var parts = new List<(Mesh, Matrix4x4)>();
+            foreach (var mf in inst.GetComponentsInChildren<MeshFilter>())
+            {
+                var m = mf.sharedMesh;
+                if (m == null) continue;
+                if (!m.isReadable)
+                {
+                    Debug.LogWarning($"[Somnolith] crust skipped: mesh {m.name} is not readable");
+                    return;
+                }
+                parts.Add((m, pivot.worldToLocalMatrix * mf.transform.localToWorldMatrix));
+            }
+            anchors = SomnolithCrust.Anchors(parts, SomnolithCrust.Seed);
+            var mesh = SomnolithCrust.BuildMesh(anchors, out int clusters);
+
+            var go = new GameObject("Crust") { layer = Layer };
+            go.transform.SetParent(pivot, false);
+            go.AddComponent<MeshFilter>().sharedMesh = mesh;
+            var r = go.AddComponent<MeshRenderer>();
+            crustMat = new Material(shader);
+            crustMat.SetColor("_DeepColor", ShardRig.CommonDeep);
+            crustMat.SetColor("_InnerColor", ShardRig.CommonInner);
+            crustMat.SetFloat("_Film", ShardRig.CommonFilm);
+            crustMat.SetFloat("_FilmMix", ShardRig.CommonFilmMix);
+            crustMat.SetColor("_RimColor", ManaBlue);
+            crustMat.SetVector("_KeyDir", ViewToWorld(KeyFrom));
+            r.sharedMaterial = crustMat;
+            NoShadows(r);
+            Debug.Log($"[Somnolith] crust: {anchors.Length} anchors, {clusters} clusters, {mesh.vertexCount} verts, " +
+                $"{mesh.GetIndexCount(0) / 3} tris, {watch.ElapsedMilliseconds} ms");
         }
 
         /// <summary>View-space direction (+z toward the viewer) to world (Unity's +z points away from this camera).</summary>
@@ -247,7 +292,11 @@ namespace Convergence.App
             * Quaternion.AngleAxis(TumbleRate.magnitude * t, TumbleRate.normalized)
             * Quaternion.Euler(WobbleDegrees * Mathf.Sin(2f * Mathf.PI * t / WobbleSeconds), 0f, 0f);
 
-        private void Pose() => pivot.localRotation = PoseAt(t);
+        private void Pose()
+        {
+            pivot.localRotation = PoseAt(t);
+            if (crustMat != null) crustMat.SetFloat("_Phase", t);
+        }
 
         /// <summary>Moves the satellite and its debris on by <paramref name="dt"/> seconds with hand-stepped particles, so
         /// a fixed step from t = 0 is repeatable (the screenshot tool only: GG-T684, at runtime the systems play).</summary>

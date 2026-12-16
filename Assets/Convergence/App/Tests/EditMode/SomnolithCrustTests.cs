@@ -37,6 +37,34 @@ namespace Convergence.App.Tests
         }
 
         [Test]
+        public void SameAnchors_GiveIdenticalCrustWithinBudget()
+        {
+            var a = SomnolithCrust.Anchors(Parts(Sphere(true)), SomnolithCrust.Seed);
+            var x = SomnolithCrust.BuildMesh(a, out int cx);
+            var y = SomnolithCrust.BuildMesh(a, out int cy);
+            meshes.Add(x);
+            meshes.Add(y);
+            Assert.That(cx, Is.GreaterThan(0));
+            Assert.AreEqual(cx, cy);
+            Assert.That(x.vertexCount, Is.LessThanOrEqualTo(SomnolithCrust.MaxVertices));
+            CollectionAssert.AreEqual(x.vertices, y.vertices);
+            CollectionAssert.AreEqual(x.triangles, y.triangles);
+        }
+
+        [Test]
+        public void EveryCluster_IsRootedInTheRock()
+        {
+            // Each cluster's lowest point sinks below the sphere's surface: nothing floats.
+            var a = SomnolithCrust.Anchors(Parts(Sphere(false)), SomnolithCrust.Seed);
+            var crust = SomnolithCrust.BuildMesh(a, out _);
+            meshes.Add(crust);
+            float inside = 0f;
+            foreach (var v in crust.vertices) inside = Mathf.Min(inside, v.magnitude - Radius);
+            Assert.That(inside, Is.LessThan(-0.002f));
+            foreach (var v in crust.vertices) Assert.That(v.magnitude, Is.GreaterThan(Radius * 0.6f), "a root pokes too deep");
+        }
+
+        [Test]
         public void EveryPair_IsAtLeastMinSpacingApart()
         {
             var a = SomnolithCrust.Anchors(Parts(Sphere(true)), SomnolithCrust.Seed);
