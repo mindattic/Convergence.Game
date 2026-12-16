@@ -169,7 +169,7 @@ namespace Convergence.App
             int n = SeasonPass.ClaimAll(C, S, DiamondExchange.Wallet, DateTime.UtcNow);
             if (n <= 0) { App.Audio.Sfx("ui.error"); return; }
             Saved();
-            App.Toast(n == 1 ? "1 reward claimed" : $"{n} rewards claimed", 2.2f);
+            App.Toast(UiText.Get(n == 1 ? "seasonpass/claimed-one" : "seasonpass/claimed", ("n", n)), 2.2f);
             App.Audio.Sfx("ui.buy");
             Refresh();
         }

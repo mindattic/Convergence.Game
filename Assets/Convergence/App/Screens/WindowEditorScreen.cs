@@ -198,7 +198,7 @@ namespace Convergence.App
                 if (locked != null && locked(t.Name))
                 {
                     tile.style.opacity = 0.55f;
-                    Ui.Text("Locked", "small dim", tile).name = "window-tile-locked";
+                    Ui.Text(UiText.Get("common/locked"), "small dim", tile).name = "window-tile-locked";
                     var how = CosmeticLooks.HowToGet(CosmeticLooks.ThemeNamed(t.Name));
                     Ui.Tappable(tile, () => App.Toast(UiText.Get("windows/locked", ("theme", theme.Name), ("how", how))), "ui.error");
                     continue;

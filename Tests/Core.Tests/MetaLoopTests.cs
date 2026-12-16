@@ -229,13 +229,13 @@ namespace Convergence.Tests
             var rest = CampMenu.Build(c, s, new SettingsSave()).First(d => d.Id == CampMenu.Inn);
             Assert.That(rest.Label, Is.EqualTo("Rest"));
             Assert.That(rest.Value, Is.EqualTo($"{s.Food} Food"));
-            Assert.That(SkillHexProgress.RespecClosed(s), Is.Null);
+            Assert.That(SkillHexProgress.RespecClosed(c, s), Is.Null);
             s.Food = 0;
             Assert.That(CampMenu.RestValue(c, s), Does.Contain("no meal"));
             TravelRules.SetOut(s);
             Assert.That(CampMenu.Build(c, s, new SettingsSave()).First(d => d.Id == CampMenu.Inn).Value, Is.EqualTo("Set up camp"));
             Assert.That(CampMenu.Build(c, s, new SettingsSave()).Any(d => d.Id == CampMenu.Respec), Is.False);
-            Assert.That(SkillHexProgress.RespecClosed(s), Does.Contain("On the road"));
+            Assert.That(SkillHexProgress.RespecClosed(c, s), Does.Contain("On the road"));
             Assert.That(Crucible.CanLaunch(c, s, out var why), Is.False);
             Assert.That(why, Is.EqualTo("Closed on the road"));
         }

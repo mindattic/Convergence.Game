@@ -13,16 +13,14 @@ namespace Convergence.App
     public sealed class RespecScreen : HubPage
     {
         public override string Id => "respec";
-        protected override string Title => "Inn — Respec";
+        protected override string Title => UiText.Get("respec/title");
         protected override string Npc => CampNpcs.Innkeeper;
 
         protected override void BuildBody(VisualElement body)
         {
-            var list = Ui.ListPanel(body, "Heroes", "respec-list");
-            Ui.Para("Rest a night and forget your training: every skill point a hero spent on Talents comes back. " +
-                $"Costs {Ui.Gold(SkillHexProgress.RespecBaseGold)} + {Ui.Gold(SkillHexProgress.RespecGoldPerLevel)} per level. " +
-                "The Start path, the starting kit and abilities bought at Learn are kept.", list, "dim");
-            string closed = SkillHexProgress.RespecClosed(S);
+            var list = Ui.ListPanel(body, UiText.Get("respec/heroes"), "respec-list");
+            Ui.Para(UiText.Get("respec/intro", ("base", Ui.Gold(SkillHexProgress.RespecBaseGold)), ("per", Ui.Gold(SkillHexProgress.RespecGoldPerLevel))), list, "dim");
+            string closed = SkillHexProgress.RespecClosed(C, S);
             if (closed != null) Ui.Para(closed, list, "bad");
             foreach (var h in S.Roster.OrderByDescending(x => S.Party.Contains(x.ClassId)).ThenBy(x => x.ClassId))
             {
@@ -32,11 +30,12 @@ namespace Convergence.App
                 int refund = SkillHexProgress.RefundPoints(C, hero);
                 int cost = SkillHexProgress.RespecCost(hero);
                 string name = C.TryClass(hero.ClassId)?.Name ?? hero.ClassId;
-                string value = nodes == 0 ? $"Owns {owned} node{(owned == 1 ? "" : "s")}, none bought" : $"{refund} SP · {Ui.Gold(cost)}";
+                string value = nodes == 0 ? UiText.Get(owned == 1 ? "respec/owns-none-one" : "respec/owns-none", ("n", owned))
+                    : UiText.Get("respec/value", ("sp", refund), ("gold", Ui.Gold(cost)));
                 bool ok = closed == null && nodes > 0 && S.Gold >= cost;
                 // GG-T698: a card (portrait, name, level, status and the class blurb) rather than a bare menu row.
                 var card = Ui.Card(list, hero.ClassId, null, out var col, "respec-" + hero.ClassId);
-                var title = Ui.Name($"{name}  Lv {Progression.Level(hero)}", col);
+                var title = Ui.Name(UiText.Get("respec/hero", ("name", name), ("level", Progression.Level(hero))), col);
                 var status = Ui.Caption(value, nodes > 0 ? RowIcon.Line("cur-skill-points", col) : col);
                 GlossaryText.Create(C.TryClass(hero.ClassId)?.Card ?? "", "kit-text dim", col);
                 card.AddToClassList("card-tap");
@@ -46,7 +45,9 @@ namespace Convergence.App
                 {
                     if (!ok) { GameApp.I?.Audio?.Sfx("ui.error"); return; }
                     Ask(C, hero,
-                        $"Pay {Ui.Gold(cost)} to give back {name}'s {nodes} Talents node{(nodes == 1 ? "" : "s")} and refund {refund} skill point{(refund == 1 ? "" : "s")}?",
+                        UiText.Get("respec/ask", ("gold", Ui.Gold(cost)), ("name", name),
+                            ("nodes", UiText.Get(nodes == 1 ? "respec/nodes-one" : "respec/nodes", ("n", nodes))),
+                            ("points", UiText.Get(refund == 1 ? "respec/points-one" : "respec/points", ("n", refund)))),
                         r => Done(r), () => SkillHexProgress.Respec(C, S, hero), () => SkillHexProgress.Respec(C, S, hero, true));
                 }, "ui.select");
             }
@@ -60,10 +61,10 @@ namespace Convergence.App
         public static void Ask(ContentDb c, HeroSave hero, string question, Action<Result> done, Func<Result> respec, Func<Result> respecUnequipping)
         {
             var lost = SkillHexProgress.GearLostOnRespec(c, hero);
-            if (lost.Count == 0) { Confirm.Show(question, "Pay", () => done(respec())); return; }
+            if (lost.Count == 0) { Confirm.Show(question, UiText.Get("respec/pay"), () => done(respec())); return; }
             string items = string.Join(", ", lost.Select(g => c.TryItem(g.ItemId)?.Name ?? g.ItemId));
-            Confirm.Show($"{question}\n\nAfter the respec this hero can't use: {items}. They'll be unequipped and go to the bag.",
-                "Unequip and respec", () => done(respecUnequipping()));
+            Confirm.Show(UiText.Get("respec/gear-lost", ("question", question), ("items", items)),
+                UiText.Get("respec/unequip-and-respec"), () => done(respecUnequipping()));
         }
     }
 }

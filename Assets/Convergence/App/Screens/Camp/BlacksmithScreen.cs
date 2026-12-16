@@ -170,9 +170,9 @@ namespace Convergence.App
                     row.AddToClassList("menu-row--compact");
                     row.style.opacity = Dim.Row;
                 }
-                if (set.Count > VendorTiers.PreviewRows) Ui.Note($"+{set.Count - VendorTiers.PreviewRows} more {more}", list);
+                if (set.Count > VendorTiers.PreviewRows) Ui.Note(UiText.Get("blacksmith/more", ("n", set.Count - VendorTiers.PreviewRows), ("when", more)), list);
             }
-            if (byRank.Count > 0) Rows(byRank, StationProgress.TierName(rank + 1), $"at {StationProgress.TierName(rank + 1)}");
+            if (byRank.Count > 0) Rows(byRank, StationProgress.TierName(rank + 1), UiText.Get("blacksmith/at-tier", ("tier", StationProgress.TierName(rank + 1))));
             if (byRoad.Count > 0)
             {
                 string after = VendorTiers.OpensHint(c, next);

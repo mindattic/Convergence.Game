@@ -32021,6 +32021,20 @@
         "context": "a region's unmet card detail, one"
       }
     },
+    "ui:blacksmith/at-tier": {
+      "key": "ui:blacksmith/at-tier",
+      "id": "description-ui-blacksmith-at-tier",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:81c656beb51e99012b4287f7549a5af25d2a9cc5f9e388c5745d629997ffea22",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "at {tier}",
+        "context": "Blacksmith: when more recipes open, the next station tier"
+      }
+    },
     "ui:blacksmith/costs": {
       "key": "ui:blacksmith/costs",
       "id": "description-ui-blacksmith-costs",
@@ -32033,6 +32047,20 @@
       "payload": {
         "short": "{item} costs {gold}",
         "context": "toast: not enough gold for the Blacksmith's next upgrade"
+      }
+    },
+    "ui:blacksmith/more": {
+      "key": "ui:blacksmith/more",
+      "id": "description-ui-blacksmith-more",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5a942221fd9891d1c62db20b503d84a0731eb50beddb091dcc88cbb85cb28ed6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "+{n} more {when}",
+        "context": "Blacksmith: how many more recipes open later; {when} is blacksmith/at-tier or an \"after ...\" hint"
       }
     },
     "ui:bonds/bonds": {
@@ -35911,6 +35939,34 @@
       "payload": {
         "short": "Lv {n}",
         "context": "level tag"
+      }
+    },
+    "ui:common/loading": {
+      "key": "ui:common/loading",
+      "id": "description-ui-common-loading",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:87cfa7dffb81a36a549f9676382b63faedd3ddef10955d812c096114d4edc94b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Loading",
+        "context": "Caption under the loading spinner between screens"
+      }
+    },
+    "ui:common/locked": {
+      "key": "ui:common/locked",
+      "id": "description-ui-common-locked",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9175bc0cf086ffff97cb7adfbe935ed9b939b4e83b3d1ae09aa9c2a482272f17",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Locked",
+        "context": "Caption on a locked tile"
       }
     },
     "ui:common/off": {
@@ -45573,6 +45629,244 @@
         "context": "banner when a region rule starts"
       }
     },
+    "ui:respec/ask": {
+      "key": "ui:respec/ask",
+      "id": "description-ui-respec-ask",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a9de6a2a68d6dc324aca04de7a3fea5f4cbc9e21143bd227e00eb2b5e23b88ec",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pay {gold} to give back {name}'s {nodes} and refund {points}?",
+        "context": "Respec confirm; {nodes} is respec/nodes, {points} is respec/points"
+      }
+    },
+    "ui:respec/closed-no-innkeeper": {
+      "key": "ui:respec/closed-no-innkeeper",
+      "id": "description-ui-respec-closed-no-innkeeper",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8c7ee92f804b6484cc673c9dce6b47550c56248712f81e1cea38d919caf7a3bb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The Innkeeper hasn't joined yet",
+        "context": "Why the respec is closed"
+      }
+    },
+    "ui:respec/closed-on-road": {
+      "key": "ui:respec/closed-on-road",
+      "id": "description-ui-respec-closed-on-road",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7c741b1753a6b8cc261418503385949205e214e622acfc7ced7f09d0f14a13de",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "On the road — make camp to respec",
+        "context": "Why the respec is closed while travelling"
+      }
+    },
+    "ui:respec/gear-lost": {
+      "key": "ui:respec/gear-lost",
+      "id": "description-ui-respec-gear-lost",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:048dbb2f55f4838544d097f1a248e832740c8655c1ac2a14bcc5d54dc655006a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{question}\n\nAfter the respec this hero can't use: {items}. They'll be unequipped and go to the bag.",
+        "context": "Respec confirm when equipped gear would become unusable; {items} lists them"
+      }
+    },
+    "ui:respec/hero": {
+      "key": "ui:respec/hero",
+      "id": "description-ui-respec-hero",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8d4fa89e358be7efd84d7e4e04b83dcf63f930b0d5cbf9364dbd06774ad3e7b1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{name}  Lv {level}",
+        "context": "Respec card title: hero name and level"
+      }
+    },
+    "ui:respec/heroes": {
+      "key": "ui:respec/heroes",
+      "id": "description-ui-respec-heroes",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7152b9e3e6cfdd2d32fa556000d35e5cda3d04ffd24680e1ff9381783877d474",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Heroes",
+        "context": "Respec screen list heading"
+      }
+    },
+    "ui:respec/intro": {
+      "key": "ui:respec/intro",
+      "id": "description-ui-respec-intro",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:397963a8395dceba25e2bbcbcbeee0aecf1094e1488e04c8679c5b72ccbf9d02",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Rest a night and forget your training: every skill point a hero spent on Talents comes back. Costs {base} + {per} per level. The Start path, the starting kit and abilities bought at Learn are kept.",
+        "context": "Respec screen intro; {base} and {per} are gold amounts"
+      }
+    },
+    "ui:respec/nodes": {
+      "key": "ui:respec/nodes",
+      "id": "description-ui-respec-nodes",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d3596d18af61f0e77ec03cb618e44bcedc37f6a3407de97620b34793f8d64ca3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} Talents nodes",
+        "context": "Count inside the respec confirm"
+      }
+    },
+    "ui:respec/nodes-one": {
+      "key": "ui:respec/nodes-one",
+      "id": "description-ui-respec-nodes-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:77ab7237f7dbb1268f81199b85cfd5adb262dd9ab4f6499411a8e822d98e579e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "1 Talents node",
+        "context": "Count inside the respec confirm, one"
+      }
+    },
+    "ui:respec/owns-none": {
+      "key": "ui:respec/owns-none",
+      "id": "description-ui-respec-owns-none",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a4633018601d549cfb7645395020eb3cfcb4bdb429ce1fb8d66949ce99122154",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Owns {n} nodes, none bought",
+        "context": "Respec card status: the hero owns starting nodes but bought none"
+      }
+    },
+    "ui:respec/owns-none-one": {
+      "key": "ui:respec/owns-none-one",
+      "id": "description-ui-respec-owns-none-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:577ac8309916904f11af3a5e6b88ac041ca373fbc0a2d3255e943200870ffa32",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Owns 1 node, none bought",
+        "context": "Respec card status, one node"
+      }
+    },
+    "ui:respec/pay": {
+      "key": "ui:respec/pay",
+      "id": "description-ui-respec-pay",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2ddc2a89742b28d69a13be5e0f73317f6b6c1b2e757622343f8b0c2fdf5e8f74",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pay",
+        "context": "Respec confirm button"
+      }
+    },
+    "ui:respec/points": {
+      "key": "ui:respec/points",
+      "id": "description-ui-respec-points",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4291fa84b71751aedcae3466573af719dc1148503ee8bb5a640fe0940f6ecd88",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} skill points",
+        "context": "Count inside the respec confirm"
+      }
+    },
+    "ui:respec/points-one": {
+      "key": "ui:respec/points-one",
+      "id": "description-ui-respec-points-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bb675cfd9ec4ce3eae86f96c33acd24869fbc1cd8f4dd74fd89c4fb58f790c04",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "1 skill point",
+        "context": "Count inside the respec confirm, one"
+      }
+    },
+    "ui:respec/title": {
+      "key": "ui:respec/title",
+      "id": "description-ui-respec-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4669f9d5c2e0e3d93ff54735810dc19de02115d082b408421f5766fe8a7648e7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Inn — Respec",
+        "context": "Respec screen title (the Inn)"
+      }
+    },
+    "ui:respec/unequip-and-respec": {
+      "key": "ui:respec/unequip-and-respec",
+      "id": "description-ui-respec-unequip-and-respec",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5c5aa771863d09cae245d82faa3903b958bc4a565ab8b9021e0f636fa61bdc23",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Unequip and respec",
+        "context": "Respec confirm button when gear must come off"
+      }
+    },
+    "ui:respec/value": {
+      "key": "ui:respec/value",
+      "id": "description-ui-respec-value",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:af836f10593fbfd9e3839199a0a2e2e97f319000f9f27ed38ee31b8809f513bb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{sp} SP · {gold}",
+        "context": "Respec card status: skill points refunded, then the gold cost"
+      }
+    },
     "ui:result/a-summoning-is-already-under-way": {
       "key": "ui:result/a-summoning-is-already-under-way",
       "id": "description-ui-result-a-summoning-is-already-under-way",
@@ -52613,6 +52907,34 @@
       "payload": {
         "short": "{n}/{of} XP",
         "context": "Season Pass bar label"
+      }
+    },
+    "ui:seasonpass/claimed": {
+      "key": "ui:seasonpass/claimed",
+      "id": "description-ui-seasonpass-claimed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d70fece529db4980b485becb68bc74da30f84ebcf36f91ac5a09c8ce2f0df152",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} rewards claimed",
+        "context": "Toast after Claim all on the season pass"
+      }
+    },
+    "ui:seasonpass/claimed-one": {
+      "key": "ui:seasonpass/claimed-one",
+      "id": "description-ui-seasonpass-claimed-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1a114b361058cb3725b4364bcd9fbb2fed8c2d8270dd5de4ef2b058f4a4af5ae",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "1 reward claimed",
+        "context": "Toast after Claim all, one reward"
       }
     },
     "ui:settings-dev/cheats": {

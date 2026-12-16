@@ -127,10 +127,10 @@ namespace Convergence.Meta
         public static int RespecCost(HeroSave h) => RespecBaseGold + RespecGoldPerLevel * Progression.Level(h);
 
         /// <summary>Why the Inn can't respec right now (no Innkeeper yet / on the road), or null.</summary>
-        public static string RespecClosed(SaveData s)
+        public static string RespecClosed(ContentDb c, SaveData s)
         {
-            if (!CampUnlocks.NpcOpen(s, CampNpcs.Innkeeper)) return "The Innkeeper hasn't joined yet";
-            if (TravelRules.OnTheRoad(s)) return "On the road — make camp to respec"; // GG-T1786
+            if (!CampUnlocks.NpcOpen(s, CampNpcs.Innkeeper)) return c.Ui("respec/closed-no-innkeeper");
+            if (TravelRules.OnTheRoad(s)) return c.Ui("respec/closed-on-road"); // GG-T1786
             return null;
         }
 
@@ -204,7 +204,7 @@ namespace Convergence.Meta
             if (h == null) return Result.Fail(c.Ui("result/no-hero"));
             var board = Board(c);
             if (board == null) return Result.Fail(c.Ui("result/no-skill-hexagon"));
-            var closed = RespecClosed(s);
+            var closed = RespecClosed(c, s);
             if (closed != null) return Result.Fail(closed);
             var refunded = Refundable(c, h);
             if (refunded.Count == 0) return Result.Fail(c.Ui("result/no-board-nodes-bought-yet"));

@@ -341,7 +341,7 @@ namespace Convergence.App
                 loading.style.right = new Length(25, LengthUnit.Percent);
                 loading.style.bottom = new Length(12, LengthUnit.Percent);
                 loading.style.alignItems = Align.Center;
-                var label = Ui.Text("Loading", "kit-caption", loading);
+                var label = Ui.Text(UiText.Get("common/loading"), "kit-caption", loading);
                 label.style.color = Palette.GoldLight;
                 label.style.marginBottom = Space.S8;
                 var track = new VisualElement { name = "loading-track", pickingMode = PickingMode.Ignore };
