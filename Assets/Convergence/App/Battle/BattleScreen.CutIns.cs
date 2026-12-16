@@ -285,7 +285,7 @@ namespace Convergence.App
             {
                 var u = attackers[i];
                 var c = ViewCenter(u) + new Vector2(BoardLeft, BoardTop);
-                var card = ActionCard(u, 400f, team, chainCount > 1 ? $"CHAIN ×{chainCount}" : null, Palette.Gold, out var portrait);
+                var card = ActionCard(u, 400f, team, chainCount > 1 ? UiText.Get("pincer/chain", ("n", chainCount)) : null, Palette.Gold, out var portrait);
                 var at = new Vector2(Mathf.Clamp(c.x, 150f, GameApp.StageWidth - 150f), Mathf.Max(BoardTop + 230f, c.y - 260f));
                 float spin = (i == 0 ? -1f : 1f) * 20f;
                 runs.Add(TwistCard(card, portrait, at, 0.2f, spin, new Vector2(i == 0 ? -1f : 1f, 0.3f)));
@@ -297,11 +297,11 @@ namespace Convergence.App
         private readonly HashSet<int> supportersShown = new HashSet<int>();
 
         /// <param name="tag">The supporter's class support action (GG-T187), e.g. "HEAL", "GUARD" — "SUPPORT" if unknown.</param>
-        private void SupporterPop(Unit sup, Team team, string tag = "SUPPORT")
+        private void SupporterPop(Unit sup, Team team, string tag = null)
         {
             if (!CutInsEnabled || ReduceMotion || !supportersShown.Add(sup.Id)) return;
             int index = supportersShown.Count - 1;
-            var card = ActionCard(sup, 300f, team, tag, Palette.Vfx.SupportCallout, out var portrait);
+            var card = ActionCard(sup, 300f, team, tag ?? UiText.Get("pincer/support-tag"), Palette.Vfx.SupportCallout, out var portrait);
             bool left = index % 2 == 0;
             var at = new Vector2(left ? 170f : GameApp.StageWidth - 170f, BoardTop + 330f + 300f * (index / 2));
             App.Audio.Sfx("battle.pickup", 0.6f, 1.3f + 0.1f * index);
@@ -316,9 +316,9 @@ namespace Convergence.App
             if (mc.Kind == ManaGainKind.Siphon) { App.Audio.Sfx("battle.cast", 0.6f); return; }
             if (mc.Reason == "pincer")
             {
-                string why = mc.Participants > 2 ? $" · {mc.Participants} heroes ÷{1f + BattleConfig.ChargeParticipantPenalty * (mc.Participants - 2):0.#}" : " · clean pincer";
-                if (mc.Chain > 1) why += $" · chain ×{1f + BattleConfig.ChargeChainBonus * (mc.Chain - 1):0.##}";
-                Billboard($"Mana +{mc.Amount}{why}", null, Palette.Mana); // GG-T408
+                string why = mc.Participants > 2 ? " · " + UiText.Get("pincer-mana/heroes", ("n", mc.Participants), ("div", (1f + BattleConfig.ChargeParticipantPenalty * (mc.Participants - 2)).ToString("0.#"))) : " · " + UiText.Get("pincer-mana/clean");
+                if (mc.Chain > 1) why += " · " + UiText.Get("pincer-mana/chain", ("mult", (1f + BattleConfig.ChargeChainBonus * (mc.Chain - 1)).ToString("0.##")));
+                Billboard(UiText.Get("pincer-mana/gain", ("n", mc.Amount), ("why", why)), null, Palette.Mana); // GG-T408
             }
             else if (mc.Reason == "guard") // GG-T189: the unused turn time Guard gave up, banked into the party bar
             {

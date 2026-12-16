@@ -108,7 +108,7 @@ namespace Convergence.App
             pill.style.translate = new Translate(Length.Percent(-50), Length.Percent(-50));
             IntentChip(Ui.Chip(IntentAmount(top.DamageMin, top.DamageMax), pill, tone: "bad", name: "intent-damage"));
             if (top.KillChance > 0f)
-                IntentChip(Ui.Chip(top.KillChance >= 1f ? "KO" : $"{Mathf.RoundToInt(top.KillChance * 100)}%", pill, RowKind.Bounty, tone: "gold", name: "intent-ko"));
+                IntentChip(Ui.Chip(top.KillChance >= 1f ? UiText.Get("outcome/ko") : $"{Mathf.RoundToInt(top.KillChance * 100)}%", pill, RowKind.Bounty, tone: "gold", name: "intent-ko"));
             intentLayer.Add(pill);
         }
 
@@ -124,10 +124,10 @@ namespace Convergence.App
         private void IntentSheetLine(VisualElement body, Unit u)
         {
             if (!intentHits.TryGetValue(u.Id, out var hit) || intentLayer == null || intentLayer.style.display == DisplayStyle.None) return;
-            string amount = hit.Min <= 0 ? $"up to {hit.Max}" : Range(hit.Min, hit.Max);
-            string foe = State.UnitById(hit.FoeId)?.Name ?? "a foe";
-            string ko = hit.Ko >= 1f ? " · it will KO" : hit.Ko > 0f ? $" · {Mathf.RoundToInt(hit.Ko * 100)}% to KO" : "";
-            var line = Ui.Text($"Next hit: {amount} damage from {foe}{ko}", "t-caption bad", body);
+            string amount = hit.Min <= 0 ? UiText.Get("intent/up-to", ("n", hit.Max)) : Range(hit.Min, hit.Max);
+            string foe = State.UnitById(hit.FoeId)?.Name ?? UiText.Get("intent/a-foe");
+            string ko = hit.Ko >= 1f ? " · " + UiText.Get("intent/will-ko") : hit.Ko > 0f ? " · " + UiText.Get("intent/ko-chance", ("pct", Mathf.RoundToInt(hit.Ko * 100))) : "";
+            var line = Ui.Text(UiText.Get("intent/next-hit", ("amount", amount), ("foe", foe), ("ko", ko)), "t-caption bad", body);
             line.name = "sheet-intent";
             line.style.marginTop = Space.S8;
             line.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: one line, the shared Marquee scrolls any overflow

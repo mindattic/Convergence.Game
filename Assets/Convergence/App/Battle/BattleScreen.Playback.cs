@@ -162,10 +162,10 @@ namespace Convergence.App
             switch (e)
             {
                 case ActionBeganEvent a when a.ActorId >= 0 && a.Label != "Move":
-                    ShowBanner($"{State.UnitById(a.ActorId)?.Name}: {a.Label}");
+                    ShowBanner(UiText.Get("battle/actor-action", ("name", State.UnitById(a.ActorId)?.Name), ("action", a.Label)));
                     return Tween.Wait(Timing.Quick);
                 case ActionBeganEvent a when a.Label == "Shield":
-                    ShowBanner("Shields up!");
+                    ShowBanner(UiText.Get("battle/shields-up"));
                     App.Audio.Sfx("battle.cast");
                     return Tween.Wait(Timing.Standard);
 
@@ -225,7 +225,7 @@ namespace Convergence.App
                 case ClutchPlayEvent cp: return ClutchPlayAnim(cp); // GG-T2865: off the beat, a tappable toast
                 case AbilityResolvedEvent ar: FlushTallies(); return AbilityAnim(ar);
                 case AbilityRefusedEvent rf: App.Audio.Sfx("ui.error"); ShowBanner(rf.Reason); refusal = rf.Reason; SyncPanel(); return null;
-                case ItemUsedEvent iu: pendingItemUser = iu.UserId; pendingItemId = iu.ItemId; ShowBanner($"{App.Content.TryItem(iu.ItemId)?.Name} ({iu.ChargesLeft} left)"); return Tween.Wait(Timing.Instant);
+                case ItemUsedEvent iu: pendingItemUser = iu.UserId; pendingItemId = iu.ItemId; ShowBanner(UiText.Get("battle/item-used", ("item", App.Content.TryItem(iu.ItemId)?.Name), ("n", iu.ChargesLeft))); return Tween.Wait(Timing.Instant);
                 case PlateHitEvent ph: return PlateHitAnim(ph);
                 case PlateBrokenEvent pbk: return PlateBrokenAnim(pbk);
                 case PlateShatteredEvent pse: return PlateShatteredAnim(pse);

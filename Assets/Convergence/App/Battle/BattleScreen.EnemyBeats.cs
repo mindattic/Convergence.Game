@@ -120,23 +120,23 @@ namespace Convergence.App
             switch (e)
             {
                 case PincerFormedEvent _:
-                    b.Action = "Pincer"; b.Major = true; b.OwnCard = true;
+                    b.Action = UiText.Get("beat/pincer"); b.Major = true; b.OwnCard = true;
                     break;
                 case CastQueuedEvent cq:
-                    b.Action = App.Content.TryAbility(cq.AbilityId)?.Name ?? (cq.IsCharge ? "Charge" : "Cast"); b.Major = true;
+                    b.Action = App.Content.TryAbility(cq.AbilityId)?.Name ?? (cq.IsCharge ? UiText.Get("beat/charge") : UiText.Get("beat/cast")); b.Major = true;
                     break;
                 case AbilityResolvedEvent ar:
                 {
                     var a = BattleEngine.ResolveAbilityId(App.Content, ar.AbilityId);
-                    b.Action = a?.Name ?? "Ability"; b.Major = true;
+                    b.Action = a?.Name ?? UiText.Get("beat/ability"); b.Major = true;
                     b.OwnCard = a != null && a.Kind == AbilityKind.Spell; // AbilityAnim's caster slide
                     break;
                 }
                 case TrapPlacedEvent _:
-                    b.Action = "Lay Trap";
+                    b.Action = UiText.Get("beat/lay-trap");
                     break;
                 case AttackEvent at:
-                    b.Action = at.IsRanged ? "Bolt" : "Strike";
+                    b.Action = at.IsRanged ? UiText.Get("beat/bolt") : UiText.Get("beat/strike");
                     break;
             }
         }
@@ -147,7 +147,7 @@ namespace Convergence.App
             b.IntentShown = true;
             var u = State.UnitById(b.ActorId);
             if (u == null || string.IsNullOrEmpty(b.Action) || !board.Units.TryGetValue(u.Id, out var v) || v.Dead) yield break;
-            string callout = $"{u.Name}: {b.Action}";
+            string callout = UiText.Get("battle/actor-action", ("name", u.Name), ("action", b.Action));
             ShowBanner(callout);
             v.SetGlow(Palette.Bad, 0.9f);
             if (!ReduceMotion)
@@ -155,7 +155,7 @@ namespace Convergence.App
             if (CutInsEnabled && !ReduceMotion && !b.OwnCard) yield return IntentSlide(u, callout, b.Major);
             else
             {
-                Text.Show(ViewCenter(u), CombatTextKind.Timer, b.Action + "!", 0f, Palette.Vfx.FoeText);
+                Text.Show(ViewCenter(u), CombatTextKind.Timer, UiText.Get("beat/exclaim", ("action", b.Action)), 0f, Palette.Vfx.FoeText);
                 yield return Tween.Wait(ReduceMotion ? Timing.Instant : Timing.Standard);
             }
             App.StartCoroutine(UnglowLater(v, Timing.Quick));

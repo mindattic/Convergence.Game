@@ -64,7 +64,7 @@ namespace Convergence.App
             BeginBoardInspect(unit);
             // The release must come back here even off the board, or the hold timer opens a card after the lift.
             board.Root.CapturePointer(evt.pointerId);
-            if (unit != null && unit.IsIndependent) { panelUnitId = unit.Id; SyncPanel(); ShowBanner(unit.Wanderer ? $"{unit.Name} is a wanderer: they fight on their own. Pincer beside them or heal them to earn their trust" : $"{unit.Name} is tamed: it fights on its own"); return; } // GG-T303, GG-T342
+            if (unit != null && unit.IsIndependent) { panelUnitId = unit.Id; SyncPanel(); ShowBanner(unit.Wanderer ? UiText.Get("input/wanderer", ("name", unit.Name)) : UiText.Get("input/tamed", ("name", unit.Name))); return; } // GG-T303, GG-T342
             if (unit != null && unit.IsHero)
             {
                 SelectHero(unit.Id);
@@ -74,7 +74,7 @@ namespace Convergence.App
                 {
                     bool acted = TurnRules.HasActed(State, unit); // §2.13: the turn mode says who has acted
                     if (!acted && !unit.IsImmobile && !BattleEngine.ActionFits(State, BattleEngine.MinDragSeconds)) { TooLittleTimeCue(); return; } // GG-T311
-                    ShowBanner(!acted ? $"{unit.Name} can't move" : "The party has acted this turn"); // GG-T2445: Mode A only, one action per party turn
+                    ShowBanner(!acted ? UiText.Get("input/cant-move", ("name", unit.Name)) : UiText.Get("input/party-acted")); // GG-T2445: Mode A only, one action per party turn
                     return;
                 }
                 pressing = true;
@@ -247,7 +247,7 @@ namespace Convergence.App
                 // GG-T539: during the hold-timer mark every drop is the cancel it teaches; a coached move drops only on its
                 // marked tile (anywhere else puts the hero back, no time spent).
                 if (coachCancelStep) { CancelDrag(); coachCancelDone = true; }
-                else if (CoachRail && dragTile != CoachDest) { CancelDrag(); ShowBanner("Drop it on the marked tile"); }
+                else if (CoachRail && dragTile != CoachDest) { CancelDrag(); ShowBanner(UiText.Get("input/drop-marked")); }
                 else if (DropCancels(evt.localPosition) && !CoachRail) CancelDrag();
                 else CommitDrag();
             }
@@ -312,8 +312,8 @@ namespace Convergence.App
             var sel = State.UnitById(SelectedHeroId);
             if (sel == null || !sel.Alive || TurnRules.HasActed(State, sel)) SelectHero(left[0].Id);
             float w = BattleEngine.TurnTicks(State) / (float)BattleConfig.TicksPerSecond;
-            string who = left.Count == 1 ? left[0].Name : $"{left.Count} heroes";
-            ShowBanner(w > 0f ? $"{who} can still act · {w:0.0}s left" : $"{who} can still act");
+            string who = left.Count == 1 ? left[0].Name : UiText.Get("input/heroes", ("n", left.Count));
+            ShowBanner(w > 0f ? UiText.Get("input/can-act-secs", ("who", who), ("secs", w.ToString("0.0"))) : UiText.Get("input/can-act", ("who", who)));
             App.Audio.Sfx("ui.select", 0.5f);
         }
 
@@ -327,7 +327,7 @@ namespace Convergence.App
             if (left.Count == 0) return;
             if (!left.Exists(h => h.Id == SelectedHeroId)) SelectHero(left[0].Id);
             float w = BattleEngine.TurnTicks(State) / (float)BattleConfig.TicksPerSecond;
-            ShowBanner(w > 0f ? $"Move any hero · {w:0.0}s left" : "Move any hero");
+            ShowBanner(w > 0f ? UiText.Get("input/move-any-secs", ("secs", w.ToString("0.0"))) : UiText.Get("input/move-any"));
         }
 
         /// <summary>
@@ -337,9 +337,9 @@ namespace Convergence.App
         private void TooLittleTimeCue()
         {
             float gap = BattleEngine.TurnTicks(State) / (float)BattleConfig.TicksPerSecond;
-            string rally = State.Rally > 0 ? $" · Rally {State.Rally}: foes slowed" : "";
-            string anyone = TurnRules.OneHeroPerTurn(State) ? " for any hero" : ""; // GG-T787: the one action fits nobody
-            ShowBanner($"Too little time{anyone} — Guard ({gap:0.0}s gap, a move needs {BattleEngine.MinDragSeconds:0.0#}s){rally}");
+            string rally = State.Rally > 0 ? " · " + UiText.Get("input/rally", ("n", State.Rally)) : "";
+            string anyone = TurnRules.OneHeroPerTurn(State) ? " " + UiText.Get("input/for-any-hero") : ""; // GG-T787: the one action fits nobody
+            ShowBanner(UiText.Get("input/too-little", ("anyone", anyone), ("gap", gap.ToString("0.0")), ("need", BattleEngine.MinDragSeconds.ToString("0.0#")), ("rally", rally)));
             App.Audio.Sfx("ui.error", 0.5f);
             SyncGuardCall();
         }
@@ -433,7 +433,7 @@ namespace Convergence.App
             {
                 heroTurnHero = -1;
                 App.Audio.Sfx("ui.error");
-                ShowBanner("Time's up!");
+                ShowBanner(UiText.Get("input/times-up"));
                 Commit(new ShieldCommand());
                 return;
             }
@@ -454,7 +454,7 @@ namespace Convergence.App
             if (holdWindow > 0f && holdElapsed >= holdWindow && !simulatingDrag && !CoachRail && !coachCancelStep)
             {
                 App.Audio.Sfx("ui.error");
-                ShowBanner("Time's up!");
+                ShowBanner(UiText.Get("input/times-up"));
                 CommitDrag();
             }
         }
@@ -488,7 +488,7 @@ namespace Convergence.App
             holdLane.style.width = laneW; // the stretch between the left edge (acts) and the next enemy
             holdLane.style.backgroundColor = Color.Lerp(Palette.Vfx.Harmful.WithA(0.7f), Palette.Gold.WithA(0.55f), 1f - k);
             int tenths = Mathf.RoundToInt(Mathf.Max(0f, holdWindow - holdElapsed) * 10f);
-            if (tenths != holdTenthsShown) { holdTenthsShown = tenths; holdLabel.text = $"{tenths / 10f:0.0}s"; }
+            if (tenths != holdTenthsShown) { holdTenthsShown = tenths; holdLabel.text = UiText.Get("input/hold-secs", ("secs", (tenths / 10f).ToString("0.0"))); }
             holdLabel.style.left = XOfU(0f) + Mathf.Max(0f, laneW * 0.5f - 30f);
         }
 
@@ -659,13 +659,13 @@ namespace Convergence.App
             if (pv.Pincers.Count == 0)
             {
                 int foes = shove.Displaced.Count(d => d.IsEnemy);
-                string move = foes > 0 ? (foes > 1 ? $"Shoving {foes} foes" : "Shoving a foe") : "";
+                string move = foes > 0 ? (foes > 1 ? UiText.Get("input/shoving", ("n", foes)) : UiText.Get("input/shoving-one")) : "";
                 ShowBanner(power.Length == 0 ? move : move.Length == 0 ? power : move + " · " + power);
                 return;
             }
-            string banner = pv.Pincers.Count > 1 ? $"PINCER ×{pv.Pincers.Count}!" : "PINCER!";
+            string banner = pv.Pincers.Count > 1 ? UiText.Get("pincer/callout-n", ("n", pv.Pincers.Count)) : UiText.Get("pincer/callout");
             int shoved = shove.ShovePincerCount;
-            if (shoved > 0) banner = (shoved == pv.Pincers.Count ? "SHOVE → " : $"SHOVE ×{shoved} → ") + banner;
+            if (shoved > 0) banner = (shoved == pv.Pincers.Count ? UiText.Get("input/shove") : UiText.Get("input/shove-n", ("n", shoved))) + " → " + banner;
             // GG-T39: the attacker (either endpoint, never a supporter) whose weapon is on its last point
             // would wear it to 0 and shatter in this very drop (§24.5) — call that out before it's a surprise.
             Unit shatterer = null;
@@ -676,7 +676,7 @@ namespace Convergence.App
             }
             if (power.Length > 0) banner += " · " + power;
             if (shatterer != null)
-                banner += $"  This pincer will shatter your {App.Content.TryItem(shatterer.WeaponId)?.Name ?? "weapon"}!";
+                banner += "  " + UiText.Get("input/shatter", ("weapon", App.Content.TryItem(shatterer.WeaponId)?.Name ?? UiText.Get("input/weapon")));
             ShowBanner(banner);
         }
 
@@ -690,11 +690,11 @@ namespace Convergence.App
             if (ends > 0)
             {
                 var sh = empowered.Exists(e => e.Shard.Magic) ? empowered.Find(e => e.Shard.Magic).Shard : empowered[0].Shard; // GG-T3124
-                return $"Shard Combo{(ends > 1 ? $" ×{ends}" : "")}: attack +{Mathf.RoundToInt(Shards.AttackBonus(sh) * 100f)}%, supports +{Mathf.RoundToInt(Shards.SupportBonus(sh) * 100f)}%";
+                return UiText.Get(ends > 1 ? "input/shard-combo-n" : "input/shard-combo", ("n", ends), ("attack", Mathf.RoundToInt(Shards.AttackBonus(sh) * 100f)), ("support", Mathf.RoundToInt(Shards.SupportBonus(sh) * 100f)));
             }
             var hero = State.UnitById(heroId);
             if (hero != null && pv.Positions.TryGetValue(heroId, out var under) && Shards.TelegraphedUnder(State, hero, under) != null)
-                return "A shard falls here next turn!";
+                return UiText.Get("input/shard-falls");
             return "";
         }
 

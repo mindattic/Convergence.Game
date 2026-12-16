@@ -177,6 +177,9 @@ The battle callouts and floats (GG-T3168): board callouts `ui:callout/*`, the Ch
 `ui:combo/rank`, taming `ui:tame/*`, wanderers `ui:wanderer/*`, tempo `ui:tempo/*`, neutrals `ui:recruit/*`, region
 rules and hazards `ui:region/*`, wave banners and floats `ui:wave/*`, mana gain sources `ui:mint/*`, turn lines
 `ui:turn/*` and foe casts `ui:cast/*`.
+Its second part (GG-T3172): pincer cards, callouts, feed and mana lines `ui:pincer/*` and `ui:pincer-mana/*`, foe
+action labels `ui:beat/*`, the intent line `ui:intent/*`, drag and turn banners `ui:input/*`, sheet, card and
+examine lines `ui:inspect/*`, outcome tags `ui:outcome/*` and the amplifier's lines `ui:amp/*`.
 
 **Conversations carry words and shape only.** Node ids, `next`, and choice order are kept so the game can join the text
 back onto its own records. Triggers, conditions, effects, speaker classes and portraits stay in dialogues.json.

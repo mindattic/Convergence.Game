@@ -99,18 +99,18 @@ namespace Convergence.App
             });
             if (!ReduceMotion) yield return Tween.Wait(Timing.Quick);
             tallying = true;
-            string label = p.Team == Team.Hero ? (chainCount > 1 ? $"CHAIN ×{chainCount}!" : "PINCER!") : "Enemy pincer!";
+            string label = p.Team == Team.Hero ? (chainCount > 1 ? UiText.Get("pincer/chain-callout", ("n", chainCount)) : UiText.Get("pincer/callout")) : UiText.Get("pincer/enemy");
             // The first link's cut-in is the announcement (§9.0, GG-T1913): the overlay line and board callout say it again, so they show only when no cut-in plays.
             bool cutInPlays = CutInsEnabled && !ReduceMotion && chainCount == 1;
-            Feed($"{(p.Team == Team.Hero ? "" : "Enemy ")}{(chainCount > 1 ? $"Chain ×{chainCount}" : "Pincer")}: {a.Name} & {b.Name}", p.Team == Team.Hero ? Palette.Gold : Palette.Vfx.FoeText);
+            Feed(UiText.Get(p.Team == Team.Hero ? (chainCount > 1 ? "pincer/feed-chain" : "pincer/feed") : (chainCount > 1 ? "pincer/feed-enemy-chain" : "pincer/feed-enemy"), ("n", chainCount), ("a", a.Name), ("b", b.Name)), p.Team == Team.Hero ? Palette.Gold : Palette.Vfx.FoeText);
             var supporters = p.Supporters.Select(State.UnitById).Where(x => x != null).ToList();
-            if (supporters.Count > 0) Billboard("Support: " + string.Join(", ", supporters.Select(x => x.Name)), null, Palette.Vfx.Sky);
+            if (supporters.Count > 0) Billboard(UiText.Get("pincer/support", ("names", string.Join(", ", supporters.Select(x => x.Name)))), null, Palette.Vfx.Sky);
             var mid = (BoardView.CenterOf(aAt.At) + BoardView.CenterOf(bAt.At)) / 2f;
             if (!cutInPlays) ShowBanner(label);
             if (p.BondTier > 0) // §25.20 (GG-T1308): bonded attackers hit harder
             {
-                Text.Show(mid + new Vector2(0f, 44f), CombatTextKind.Callout, $"Bond {p.BondTier}", 0f, Palette.Vfx.Bond);
-                Billboard($"Bond {p.BondTier}: +{Mathf.RoundToInt(p.BondTier * BattleConfig.PincerDamagePerCohesionTier * 100f)}% pincer damage", null, Palette.Vfx.Bond);
+                Text.Show(mid + new Vector2(0f, 44f), CombatTextKind.Callout, UiText.Get("pincer/bond", ("n", p.BondTier)), 0f, Palette.Vfx.Bond);
+                Billboard(UiText.Get("pincer/bond-damage", ("n", p.BondTier), ("pct", Mathf.RoundToInt(p.BondTier * BattleConfig.PincerDamagePerCohesionTier * 100f))), null, Palette.Vfx.Bond);
             }
             if (board.Units.TryGetValue(a.Id, out var av)) App.StartCoroutine(Tween.Pop(av.Root, 1.15f, 0.2f));
             if (board.Units.TryGetValue(b.Id, out var bv)) App.StartCoroutine(Tween.Pop(bv.Root, 1.15f, 0.2f));
@@ -329,7 +329,7 @@ namespace Convergence.App
 
         /// <summary>The feed line for a spawned amplifier; the dev <c>devamp</c> endpoint posts it too, so
         /// uicheck's layout audit covers the real text (GG-T110).</summary>
-        public const string AmpSpawnedFeed = "Power Amplifier appeared — pincer on its tile";
+        public static string AmpSpawnedFeed => UiText.Get("amp/spawned");
 
         public static readonly Color AmpFeedColor = Palette.Gold;
 
@@ -349,7 +349,7 @@ namespace Convergence.App
             yield return Tween.Run(Timing.Standard, k => board.PlaceAmp(Vector2.Lerp(from, to, Ease.Out(k))));
             board.SyncAmplifier(e.To);
             var by = State.UnitById(e.ByUnitId);
-            if (by != null) Feed($"{by.Name} shoved the amplifier", Palette.Vfx.Shove);
+            if (by != null) Feed(UiText.Get("amp/shoved", ("name", by.Name)), Palette.Vfx.Shove);
         }
 
         /// <summary>A non-hero entered a pickup's tile and shoved it aside (§13.3.1, GG-T228): it slides like the amplifier.</summary>
@@ -367,7 +367,7 @@ namespace Convergence.App
         {
             var at = BoardView.CenterOf(e.At);
             App.Audio.Sfx("battle.crit", 0.9f);
-            Billboard($"Power Amplifier ×{BattleConfig.AmplifierDamageMultiplier:0.##}", null, Palette.Gold);
+            Billboard(UiText.Get("amp/billboard", ("mult", BattleConfig.AmplifierDamageMultiplier.ToString("0.##"))), null, Palette.Gold);
             ampTally = true;
             // GG-T2424: the charge ring drains one arc while the flash ring spreads (snaps under Reduce Motion).
             if (ReduceMotion) board.SetAmpCharge(e.ChargeAfter);
@@ -386,7 +386,7 @@ namespace Convergence.App
                     yield return Tween.Run(Timing.Standard, k => board.Amp.style.opacity = board.AmpRing.style.opacity = 1f - k);
                 board.SyncAmplifier(null);
             }
-            yield return FloatText(e.HeroId, CombatTextKind.Buff, "AMPLIFIED!", 0.2f, 0.6f);
+            yield return FloatText(e.HeroId, CombatTextKind.Buff, UiText.Get("callout/amplified"), 0.2f, 0.6f);
         }
     }
 }

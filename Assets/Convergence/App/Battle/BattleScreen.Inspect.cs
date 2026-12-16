@@ -54,8 +54,8 @@ namespace Convergence.App
         {
             var parts = new List<string>();
             var sl = slot >= 0 && slot < hero.Bar.Count ? hero.Bar[slot] : null;
-            if (sl != null && sl.IsItem) parts.Add($"{sl.Charges} / {sl.MaxCharges} left");
-            if (hero.Cooldowns.TryGetValue(a.Id, out var cd) && cd > 0) parts.Add($"recharging: ready in {cd} turn{(cd == 1 ? "" : "s")}");
+            if (sl != null && sl.IsItem) parts.Add(UiText.Get("inspect/charges-left", ("n", sl.Charges), ("max", sl.MaxCharges)));
+            if (hero.Cooldowns.TryGetValue(a.Id, out var cd) && cd > 0) parts.Add(UiText.Get(cd == 1 ? "inspect/recharging-one" : "inspect/recharging", ("n", cd)));
             int price = State.SpellPrice(hero, slot);
             if (price > 0)
             {
@@ -64,7 +64,7 @@ namespace Convergence.App
                     : UiText.Get("inspect/spell-cost-short", ("mana", ManaText.Points(price)), ("pool", pool), ("short", price - pool)));
             }
             var status = BattleEngine.GetSlotStatus(State, hero.Id, slot);
-            if (status == SlotStatus.Ready) { if (TargetingSlot != slot) parts.Add($"tap to aim with {hero.Name}"); }
+            if (status == SlotStatus.Ready) { if (TargetingSlot != slot) parts.Add(UiText.Get("inspect/tap-to-aim", ("name", hero.Name))); }
             else if (status != SlotStatus.Cooldown && status != SlotStatus.Unaffordable && status != SlotStatus.OutOfCharges) parts.Add(StatusText(status));
             if (parts.Count == 0) return null;
             string line = string.Join(" · ", parts);
@@ -84,7 +84,7 @@ namespace Convergence.App
             var owner = State.UnitById(e.OwnerId);
             if (e.Kind == TimelineKind.Cast)
                 return InspectCard.Ability(body, App.Content.TryAbility(e.AbilityId)?.ForCaster(owner?.Def), // GG-T1134
-                    owner == null ? "Lands when it reaches the left edge." : $"{owner.Name}'s spell — lands when it reaches the left edge. Hit {owner.Name} to stagger it back.");
+                    owner == null ? UiText.Get("inspect/spell-lands") : UiText.Get("inspect/foe-spell-lands", ("name", owner.Name)));
             return owner != null && InspectCard.Unit(body, State, owner, Knowledge(owner));
         }
 
@@ -124,7 +124,7 @@ namespace Convergence.App
             if (FaceDownFoe(u))
             {
                 Ui.Heading("?", body).name = "sheet-hidden";
-                Ui.Para("Prone: face down until it acts again. You can't target it.", body, "dim");
+                Ui.Para(UiText.Get("inspect/prone"), body, "dim");
                 return true;
             }
             if (!InspectCard.Unit(body, State, u, Knowledge(u))) return false;
@@ -149,10 +149,10 @@ namespace Convergence.App
                 string name = sl.IsWeapon ? App.Content.TryItem(sl.WeaponId)?.Name ?? a.Name : sl.IsItem ? App.Content.TryItem(sl.ItemId)?.Name ?? a.Name : a.Name;
                 int cd = u.Cooldowns.TryGetValue(a.Id, out var c) ? c : 0;
                 int price = a.Kind == AbilityKind.Spell ? State.SpellPrice(u, i) : 0;
-                string when = sl.IsItem ? $"item · {sl.Charges}/{sl.MaxCharges} left"
-                    : a.Kind == AbilityKind.Skill ? (cd > 0 ? $"skill · ready in {cd} turns" : "skill · ready")
-                    : price > 0 ? UiText.Get("inspect/spell-row", ("mana", ManaText.Points(price)), ("pool", ShownPool)) : "spell";
-                var t = Ui.Text($"{name} — {when}", "t-caption", row);
+                string when = sl.IsItem ? UiText.Get("inspect/row-item", ("n", sl.Charges), ("max", sl.MaxCharges))
+                    : a.Kind == AbilityKind.Skill ? (cd > 0 ? UiText.Get("inspect/row-skill-cd", ("n", cd)) : UiText.Get("inspect/row-skill"))
+                    : price > 0 ? UiText.Get("inspect/spell-row", ("mana", ManaText.Points(price)), ("pool", ShownPool)) : UiText.Get("inspect/row-spell");
+                var t = Ui.Text(UiText.Get("inspect/row", ("name", name), ("when", when)), "t-caption", row);
                 t.style.flexShrink = 1;
                 t.style.whiteSpace = WhiteSpace.NoWrap; // GG-T2812: one line, the shared Marquee scrolls any overflow
             }
@@ -280,7 +280,7 @@ namespace Convergence.App
                 examineCard = b => BuildHazardCard(b, he);
             else if (RegionBoard.Sees(mark, Team.Hero))
                 examineCard = b => MarkCard(b, mark);
-            else examineNote = "Nothing here: an empty tile.";
+            else examineNote = UiText.Get("inspect/empty-tile");
             App.Audio.Sfx("ui.click");
             SyncPanel();
         }
@@ -326,14 +326,14 @@ namespace Convergence.App
             {
                 var rule = App.Content.TryRegionRule(id);
                 if (rule == null || string.IsNullOrEmpty(rule.Name)) continue;
-                var row = Ui.Text($"Rule: {rule.Name}", "small", panel);
+                var row = Ui.Text(UiText.Get("inspect/rule", ("name", rule.Name)), "small", panel);
                 row.name = "examine-rule";
                 row.style.marginTop = Space.S8;
                 Ui.Pressable(row);
                 row.RegisterCallback<ClickEvent>(_ =>
                 {
                     examineNote = null;
-                    examineCard = b => InspectCard.Explain(b, null, rule.Name, "Region rule", Palette.Info, rule.Description, Enumerable.Empty<string>());
+                    examineCard = b => InspectCard.Explain(b, null, rule.Name, UiText.Get("inspect/region-rule"), Palette.Info, rule.Description, Enumerable.Empty<string>());
                     App.Audio.Sfx("ui.click");
                     SyncPanel();
                 });
@@ -343,8 +343,8 @@ namespace Convergence.App
         private bool PickupCard(VisualElement body, Pickup p)
         {
             App.Content.Pickups.TryGetValue(p.PickupId ?? "", out var def);
-            return InspectCard.Explain(body, Art.UiIcon(def?.Icon), def?.Name ?? "Pickup", "Pickup", Palette.Hex(def?.Color, Palette.Gold), def?.Description,
-                new[] { "Walk a hero over it to grab it.", $"Fades in {p.ActionsLeft} action{(p.ActionsLeft == 1 ? "" : "s")}." });
+            return InspectCard.Explain(body, Art.UiIcon(def?.Icon), def?.Name ?? UiText.Get("battle/pickup"), UiText.Get("battle/pickup"), Palette.Hex(def?.Color, Palette.Gold), def?.Description,
+                new[] { UiText.Get("inspect/pickup-walk"), UiText.Get(p.ActionsLeft == 1 ? "inspect/pickup-fades-one" : "inspect/pickup-fades", ("n", p.ActionsLeft)) });
         }
 
         /// <summary>A painted region mark: the rule that painted it and what the mark does to whoever stands on it.</summary>
@@ -353,10 +353,10 @@ namespace Convergence.App
             var def = App.Content.TryTileState(m.State);
             var rule = App.Content.TryRegionRule(m.Rule);
             var bullets = new List<string>();
-            if (m.Blocks) bullets.Add("Blocks the tile: nothing can enter it.");
-            if (m.Hazard) bullets.Add("Harmful to stand on.");
-            if (m.Counter > 0 && def != null && def.Threshold > 0) bullets.Add($"Counter {m.Counter} / {def.Threshold}.");
-            return InspectCard.Explain(body, null, rule?.Name ?? m.State, m.Hazard ? "Hazard" : "Marked tile", Palette.Hex(def?.Color, Palette.Info), rule?.Description, bullets);
+            if (m.Blocks) bullets.Add(UiText.Get("inspect/mark-blocks"));
+            if (m.Hazard) bullets.Add(UiText.Get("inspect/mark-harmful"));
+            if (m.Counter > 0 && def != null && def.Threshold > 0) bullets.Add(UiText.Get("inspect/mark-counter", ("n", m.Counter), ("max", def.Threshold)));
+            return InspectCard.Explain(body, null, rule?.Name ?? m.State, m.Hazard ? UiText.Get("region/hazard") : UiText.Get("inspect/marked-tile"), Palette.Hex(def?.Color, Palette.Info), rule?.Description, bullets);
         }
 
         // ── Outcome preview ─────────────────────────────────────────────────────
@@ -369,7 +369,7 @@ namespace Convergence.App
             var parts = new List<string>();
             if (t.DamageMax > 0) parts.Add(Palette.Tag($"−{Range(t.DamageMin, t.DamageMax)}", Palette.Bad));
             if (t.HealMax > 0) parts.Add(Palette.Tag($"+{Range(t.HealMin, t.HealMax)}", Palette.Good));
-            if (t.KillChance > 0f) parts.Add(t.KillChance >= 1f ? "KO" : $"KO {Mathf.RoundToInt(t.KillChance * 100)}%");
+            if (t.KillChance > 0f) parts.Add(t.KillChance >= 1f ? UiText.Get("outcome/ko") : UiText.Get("outcome/ko-pct", ("pct", Mathf.RoundToInt(t.KillChance * 100))));
             return parts;
         }
 
@@ -396,7 +396,7 @@ namespace Convergence.App
             }
             if (p.ManaMax > 0)
             {
-                var m = Ui.Text($"Mana <nobr>+{Range(p.ManaMin, p.ManaMax)}</nobr>{(p.FillsMax > 0 ? $" · <nobr>{Range(p.FillsMin, p.FillsMax)} spell{(p.FillsMax == 1 ? "" : "s")} affordable</nobr>" : "")}", "t-caption", parent);
+                var m = Ui.Text(UiText.Get("outcome/mana", ("range", $"<nobr>+{Range(p.ManaMin, p.ManaMax)}</nobr>")) + (p.FillsMax > 0 ? " · <nobr>" + UiText.Get(p.FillsMax == 1 ? "outcome/fills-one" : "outcome/fills", ("range", Range(p.FillsMin, p.FillsMax))) + "</nobr>" : ""), "t-caption", parent);
                 m.style.color = Palette.Mana;
                 m.style.whiteSpace = WhiteSpace.Normal;
             }
@@ -415,7 +415,7 @@ namespace Convergence.App
                 if (u == null || u.IsHero || t.DamageMax <= 0) continue;
                 var at = pv.Positions.TryGetValue(u.Id, out var pos) ? pos : u.Pos;
                 var c = BoardView.CenterOf(at);
-                string text = $"−{Range(t.DamageMin, t.DamageMax)}" + (t.KillChance > 0f ? (t.KillChance >= 1f ? " KO" : $" KO {Mathf.RoundToInt(t.KillChance * 100)}%") : "");
+                string text = $"−{Range(t.DamageMin, t.DamageMax)}" + (t.KillChance > 0f ? " " + (t.KillChance >= 1f ? UiText.Get("outcome/ko") : UiText.Get("outcome/ko-pct", ("pct", Mathf.RoundToInt(t.KillChance * 100)))) : "");
                 var tag = new Label(text) { name = "outcome-tag", pickingMode = PickingMode.Ignore };
                 tag.AddToClassList("shadow");
                 tag.style.position = Position.Absolute;
@@ -483,7 +483,7 @@ namespace Convergence.App
             dragPath.Clear();
             preview = null;
             App.Audio.Sfx("ui.cancel");
-            ShowBanner("Move cancelled");
+            ShowBanner(UiText.Get("inspect/move-cancelled"));
             SyncAll();
         }
     }

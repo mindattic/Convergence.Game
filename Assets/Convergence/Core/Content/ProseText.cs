@@ -327,7 +327,25 @@ namespace Convergence.Core.Content
             "vendor/row/talk", "vendor/row/exit", "shop/bargain", "shop/nothing-to-sell", "shop/sold-out", "shop/own",
             "shop/receive", "shop/pay", "shop/item", "shop/items", "shop/sell-commit", "shop/bare", "shop/sold",
             "shop/pick-piece", "shop/durability", "shop/used-warn", "shop/owned", "shop/buy-for",
-            "vendor/aetherist/rate", "vendor/aetherist/rate-shards"
+            "vendor/aetherist/rate", "vendor/aetherist/rate-shards",
+            "pincer/chain", "pincer/support-tag", "pincer-mana/heroes", "pincer-mana/clean", "pincer-mana/chain",
+            "pincer-mana/gain", "beat/pincer", "beat/charge", "beat/cast", "beat/ability", "beat/lay-trap",
+            "beat/bolt", "beat/strike", "beat/exclaim", "battle/actor-action", "outcome/ko", "outcome/ko-pct",
+            "intent/up-to", "intent/a-foe", "intent/will-ko", "intent/ko-chance", "intent/next-hit", "input/wanderer",
+            "input/tamed", "input/cant-move", "input/party-acted", "input/drop-marked", "input/heroes",
+            "input/can-act-secs", "input/can-act", "input/move-any-secs", "input/move-any", "input/rally",
+            "input/for-any-hero", "input/too-little", "input/times-up", "input/hold-secs", "input/shoving",
+            "input/shoving-one", "pincer/callout-n", "pincer/callout", "input/shove", "input/shove-n", "input/shatter",
+            "input/weapon", "input/shard-combo", "input/shard-combo-n", "input/shard-falls", "inspect/charges-left",
+            "inspect/recharging-one", "inspect/recharging", "inspect/tap-to-aim", "inspect/spell-lands",
+            "inspect/foe-spell-lands", "inspect/prone", "inspect/row-item", "inspect/row-skill-cd",
+            "inspect/row-skill", "inspect/row-spell", "inspect/row", "inspect/empty-tile", "inspect/rule",
+            "inspect/region-rule", "inspect/pickup-walk", "inspect/pickup-fades-one", "inspect/pickup-fades",
+            "inspect/mark-blocks", "inspect/mark-harmful", "inspect/mark-counter", "inspect/marked-tile",
+            "outcome/mana", "outcome/fills-one", "outcome/fills", "inspect/move-cancelled", "battle/shields-up",
+            "battle/item-used", "pincer/chain-callout", "pincer/enemy", "pincer/feed", "pincer/feed-chain",
+            "pincer/feed-enemy", "pincer/feed-enemy-chain", "pincer/support", "pincer/bond", "pincer/bond-damage",
+            "amp/spawned", "amp/shoved", "amp/billboard", "callout/amplified"
         };
 
         /// <summary>GG-T936: prefix of a Codex entry's body key, "codex:&lt;kind&gt;/&lt;id&gt;" (<see cref="CodexDef.TextKey"/>).</summary>
