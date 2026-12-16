@@ -287,7 +287,7 @@ namespace Convergence.App
             public static readonly Color Crit = new Color(1f, 0.85f, 0.2f);
             public static readonly Color HeroHurt = new Color(1f, 0.5f, 0.45f);
             public static readonly Color HeroHurtFeed = new Color(1f, 0.65f, 0.6f);
-            public static readonly Color HurtTint = new Color(1f, 0.55f, 0.55f);
+            public static readonly Color HurtTint = new Color(0.62f, 0.62f, 0.62f);
             public static readonly Color HealGlow = new Color(0.4f, 1f, 0.5f);
             public static readonly Color HeroDown = new Color(1f, 0.45f, 0.4f);
             public static readonly Color FoePincer = new Color(1f, 0.3f, 0.3f);

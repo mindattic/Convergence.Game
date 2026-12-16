@@ -95,8 +95,8 @@ namespace Convergence.App
             return (hero != null ? ViewCenter(hero) : to - new UnityEngine.Vector2(BoardView.Tile * 2f, 0f), foe);
         }
 
-        /// <summary>One dev blow: the profile's stroke plus, at its impact, the foe's tile jolt and the screen shake a
-        /// basic hit of the current tier gives it (DamageAnim's), scaled by the profile.</summary>
+        /// <summary>One dev blow: the profile's stroke plus, at its impact, the foe's tile jolt, hurt flash and the screen
+        /// shake a basic hit of the current tier gives it (DamageAnim's), scaled by the profile.</summary>
         private HitFxBeat DevPlayHitFx(HitFxProfile p, int nth, DamageType element, float tier)
         {
             var (from, foe) = DevHitFxEnds(nth).Value;
@@ -104,7 +104,12 @@ namespace Convergence.App
             float shakeBy = Vfx.TierDef(hitTier).Shake * beat.Shake;
             hitFx.schedule.Execute(() =>
             {
-                if (board.Units.TryGetValue(foe.Id, out var v)) App.StartCoroutine(Tween.Shake(v.Root, Impact.HitTileShake * Fx, Timing.Quick));
+                if (board.Units.TryGetValue(foe.Id, out var v))
+                {
+                    App.StartCoroutine(Tween.Shake(v.Root, Impact.HitTileShake * Fx, Timing.Quick));
+                    HurtFlash(v, beat.Accent);
+                    hitFx.schedule.Execute(() => HurtFlash(v, null)).ExecuteLater((long)((Timing.Instant + (ReduceMotion ? 0f : Vfx.TierDef(hitTier).HitStop * beat.HitStop)) * 1000f));
+                }
                 if (shakeBy > 0f) App.StartCoroutine(Tween.Shake(shake, shakeBy * Fx, Timing.Standard));
             }).ExecuteLater((long)(beat.Impact * 1000f));
             return beat;

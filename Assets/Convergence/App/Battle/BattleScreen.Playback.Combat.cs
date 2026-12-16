@@ -262,8 +262,7 @@ namespace Convergence.App
                 else Text.Damage(at, kind, text, d.Amount, t.MaxHp, d.Effectiveness, d.Overkill, kind == CombatTextKind.Damage ? color : (Color?)null);
             }
             v.SetHp(d.HpAfter, t.MaxHp);
-            v.Frame.style.unityBackgroundImageTintColor = Palette.Bad;
-            v.Art.style.unityBackgroundImageTintColor = Palette.Vfx.HurtTint;
+            HurtFlash(v, blow ? beat.Accent : Palette.Vfx.HurtTint);
             App.StartCoroutine(Tween.Shake(v.Root, (crit ? Impact.CritTileShake : Impact.HitTileShake) * Fx, crit ? Timing.Standard : Timing.Quick));
             if (crit) App.StartCoroutine(Tween.Shake(shake, Impact.CritIconShake * Fx, Timing.Quick)); // GG-T827: a crit jolts the screen
             if (crit) ShakeTurnIcon(t.Id); // GG-T668: a crit jolts the target's timeline icon too
@@ -275,8 +274,17 @@ namespace Convergence.App
             yield return Tween.Wait(Timing.Instant + (ReduceMotion ? 0f : tier.HitStop * stopBy + (crit ? CombatText.CritHitStop : 0f)));
             // Follow-through: the target recoils back past rest and settles.
             if (!ReduceMotion) App.StartCoroutine(Tween.Run(Timing.Quick, k => v.Root.style.scale = new Scale(Vector2.one * Mathf.LerpUnclamped(0.94f, 1f, Ease.Back(k)))));
-            v.Art.style.unityBackgroundImageTintColor = Palette.White;
-            v.Frame.style.unityBackgroundImageTintColor = Palette.White;
+            HurtFlash(v, null);
+        }
+
+        /// <summary>GG-T3206: the target's "was hit" flash, or (null) its end. The portrait dips to the neutral
+        /// <see cref="Palette.Vfx.HurtTint"/>, a darkening that reads without colour (so under Colorblind too) and lets the
+        /// weapon's own stroke stand out over it; the frame takes <paramref name="frame"/>, a drawn blow's accent (never one
+        /// shared red over every weapon), else the same hurt tint.</summary>
+        private static void HurtFlash(UnitView v, Color? frame)
+        {
+            v.Frame.style.unityBackgroundImageTintColor = frame ?? Palette.White;
+            v.Art.style.unityBackgroundImageTintColor = frame.HasValue ? Palette.Vfx.HurtTint : Palette.White;
         }
 
         private IEnumerator HealAnim(HealedEvent h)

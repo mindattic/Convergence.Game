@@ -10,7 +10,9 @@ namespace Convergence.App
     public readonly struct HitFxBeat
     {
         public readonly float Duration, Impact, HitStop, Shake;
-        public HitFxBeat(float duration, float impact, float hitStop, float shake) { Duration = duration; Impact = impact; HitStop = hitStop; Shake = shake; }
+        /// <summary>The blow's resolved accent colour, which tints the target's frame as it lands (GG-T3206).</summary>
+        public readonly Color Accent;
+        public HitFxBeat(float duration, float impact, float hitStop, float shake, Color accent) { Duration = duration; Impact = impact; HitStop = hitStop; Shake = shake; Accent = accent; }
     }
 
     /// <summary>
@@ -130,7 +132,7 @@ namespace Convergence.App
             hits[slot] = hit;
             Emit(ref hit, reduceMotion ? p.ParticleCount / 2 : p.ParticleCount);
             MarkDirtyRepaint();
-            return new HitFxBeat(life, impact, p.HitStop, reduceMotion ? 0f : p.Shake);
+            return new HitFxBeat(life, impact, p.HitStop, reduceMotion ? 0f : p.Shake, hit.Accent);
         }
 
         public void Clear()
