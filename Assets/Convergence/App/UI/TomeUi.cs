@@ -55,21 +55,37 @@ namespace Convergence.App
             }
             if (s.Count(tome.Id) <= 0) return;
             Ui.Caption(s.Count(tome.Id) > 1 ? UiText.Get("tome/teach-to-n", ("n", s.Count(tome.Id))) : UiText.Get("tome/teach-to"), box, "dim");
+            TeachRow(box, tome, (id, name, teach, row) =>
+            {
+                var b = RowIcon.IconButton(name, RowKind.Hero, teach, "btn--small", row); // GG-T754 (§26.7)
+                Ui.Shrink(b, grow: true).style.flexBasis = Length.Percent(30);
+                return b;
+            }, (r, name) =>
+            {
+                Build(box, tome, after, r.Ok ? name : null, sentence);
+                after?.Invoke(r);
+            });
+        }
+
+        /// <summary>The "Teach to…" row: a button per roster hero (party first) from <paramref name="button"/> (hero id, name,
+        /// the teach action, the row), dimmed with the reason for one who can't learn <paramref name="tome"/>. A tap teaches,
+        /// voices the result and hands it and the hero's name to <paramref name="redraw"/>.</summary>
+        private static void TeachRow(VisualElement box, ItemDef tome, Func<string, string, Action, VisualElement, Button> button, Action<Result, string> redraw)
+        {
+            var c = App.Content; var s = App.Save;
             var row = Ui.El("row", box);
             row.style.flexWrap = Wrap.Wrap;
             foreach (var h in s.Roster.OrderByDescending(x => s.Party.Contains(x.ClassId)).ToList())
             {
                 string id = h.ClassId, name = c.TryClass(id)?.Name ?? id;
                 string why = Tomes.WhyNot(c, s, tome.Id, id);
-                var b = RowIcon.IconButton(name, RowKind.Hero, () => // GG-T754 (§26.7)
+                var b = button(id, name, () =>
                 {
                     var r = Tomes.Teach(c, s, tome.Id, id);
                     Ui.Voice(r, "battle.powerup", 2.4f);
-                    Build(box, tome, after, r.Ok ? name : null, sentence);
-                    after?.Invoke(r);
-                }, "btn--small", row);
+                    redraw(r, name);
+                }, row);
                 b.name = "teach-" + id;
-                Ui.Shrink(b, grow: true).style.flexBasis = Length.Percent(30);
                 Ui.SetEnabled(b, why == null);
                 if (why != null) b.tooltip = why;
             }
@@ -105,28 +121,17 @@ namespace Convergence.App
                 App.StartCoroutine(Tween.Pop(done, 1.12f, Timing.Quick));
             }
             if (left <= 0) return;
-            var row = Ui.El("row", box);
-            row.style.flexWrap = Wrap.Wrap;
-            foreach (var h in s.Roster.OrderByDescending(x => s.Party.Contains(x.ClassId)).ToList())
+            TeachRow(box, tome, (id, name, teach, row) =>
             {
-                string id = h.ClassId, name = c.TryClass(id)?.Name ?? id;
-                string why = Tomes.WhyNot(c, s, tome.Id, id);
-                var b = Ui.Button("", () =>
-                {
-                    var r = Tomes.Teach(c, s, tome.Id, id);
-                    Ui.Voice(r, "battle.powerup", 2.4f);
-                    DrawTeachCard(box, tome, r.Ok ? name : null);
-                }, "btn--small", row, confirmTap: true);
-                b.name = "teach-" + id;
+                var b = Ui.Button("", teach, "btn--small", row, confirmTap: true);
                 b.style.flexDirection = FlexDirection.Column;
                 b.style.alignItems = Align.Center;
                 b.style.flexGrow = 1; b.style.flexShrink = 1; b.style.flexBasis = Length.Percent(22); b.style.minWidth = Size.Target;
                 Ui.Pad(b, Space.S8, Space.S8, Space.S8, Space.S8);
                 Ui.Thumb(id, b, Size.Avatar).pickingMode = PickingMode.Ignore;
                 Ui.Caption(name, b).pickingMode = PickingMode.Ignore;
-                Ui.SetEnabled(b, why == null);
-                if (why != null) b.tooltip = why;
-            }
+                return b;
+            }, (r, name) => DrawTeachCard(box, tome, r.Ok ? name : null));
         }
 
         /// <summary>A Chest's "Open" button: rolls it, toasts the haul, and calls <paramref name="opened"/> with what came out.</summary>

@@ -11,7 +11,7 @@ namespace Convergence.App
     /// GG-T2979 (owner, GG-T2978: "in its most simple form, a scrolling list of buttons scrolling down until you defeat the
     /// boss at the end"; the world map is on the backburner): one region's road as a top-to-bottom list of full-width
     /// buttons, one per space in <see cref="RegionRoad.Positions"/> order. A space is a hand-built Stage (a major: its place
-    /// icon, name and Boss / Town / Cleared tag; the next one past the party shows <see cref="RegionRoad.HiddenMajorLabel"/>),
+    /// icon, name and Boss / Town / Cleared tag; the next one past the party shows ui:common/unknown),
     /// a wild space where foes may spring, or a quiet place to look around, camp and eat. The party's space is ringed and
     /// scrolled to the middle; Walk on / Back a space under the list move it one space. Every button, icon and tag explains
     /// itself on tap or long-press; tapping a space opens its sheet (RegionTravelScreen.Dots.cs / .Bars.cs).
@@ -291,7 +291,7 @@ namespace Convergence.App
         private VisualElement Bar(RoadMajor m, int index, int progress, int count, RoadSave st, VisualElement parent)
         {
             bool revealed = RegionRoad.MajorRevealed(index, progress);
-            string name = revealed ? MajorName(m) : RegionRoad.HiddenMajorLabel;
+            string name = revealed ? MajorName(m) : UiText.Get("common/unknown");
             // GG-T2844: a revealed stage opens its sheet (RegionTravelScreen.Bars.cs); a hidden one only says something lies ahead.
             bool reached = index <= progress;
             bool boss = m.Kind == RoadNodeKind.Battle && index == count - 1;

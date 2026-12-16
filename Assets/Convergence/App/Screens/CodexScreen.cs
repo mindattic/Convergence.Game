@@ -82,7 +82,7 @@ namespace Convergence.App
                 string id = e.Id;
                 if (!e.Unlocked)
                 {
-                    var locked = Ui.MenuRow("???", "", null, list, null, false);
+                    var locked = Ui.MenuRow(UiText.Get("common/unknown"), "", null, list, null, false);
                     locked.name = "codex-locked-" + id;
                     LockedKindIcon(locked, t.Kind, id);
                     continue;
@@ -241,7 +241,7 @@ namespace Convergence.App
                 if (!CodexKinds.TrySplit(key, out var rk, out var rid)) continue;
                 if (!Codex.IsUnlocked(S, rk, rid))
                 {
-                    var locked = Ui.MenuRow("???", KindName(rk), null, w, null, false);
+                    var locked = Ui.MenuRow(UiText.Get("common/unknown"), KindName(rk), null, w, null, false);
                     locked.name = "codex-link-" + rk + "-" + rid;
                     LockedKindIcon(locked, rk, rid);
                     continue;

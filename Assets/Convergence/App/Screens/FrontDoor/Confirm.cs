@@ -20,14 +20,13 @@ namespace Convergence.App
         {
             VisualElement veil = null;
             Action cancel = () => { veil.RemoveFromHierarchy(); onNo?.Invoke(); }; // Android Back answers Cancel (CancelTop)
-            var w = Ui.Modal(question, cancel, null, false);
+            var w = Ui.Modal(question, cancel);
             veil = w.parent;
             var row = Ui.ModalActions(w);
             // GG-T738 (§26.7): Cancel leads with the Close cross, the answer with the Confirm check.
             RowIcon.IconButton(UiText.Get("common/cancel"), RowKind.Close, cancel, null, row).name = "confirm-no";
             RowIcon.IconButton(yes, RowKind.Confirm, () => { veil.RemoveFromHierarchy(); onYes?.Invoke(); }, "btn--primary", row, confirmTap: false).name = "confirm-yes";
             GameApp.I.Audio.Sfx("ui.select");
-            if (!Tween.Calm) { veil.style.opacity = 0f; GameApp.I.StartCoroutine(Tween.Fade(veil, 0f, 1f, Timing.Quick)); }
             return veil;
         }
 
@@ -40,14 +39,13 @@ namespace Convergence.App
             VisualElement veil = null;
             Action a = () => { veil.RemoveFromHierarchy(); onFirst?.Invoke(); };
             Action b = () => { veil.RemoveFromHierarchy(); onSecond?.Invoke(); };
-            var w = Ui.Modal(question, secondIsDefault ? b : a, name, false);
+            var w = Ui.Modal(question, secondIsDefault ? b : a, name);
             veil = w.parent;
             if (!string.IsNullOrEmpty(note)) Ui.Note(note, w);
             var row = Ui.ModalActions(w);
             RowIcon.IconButton(first, firstKind, a, secondIsDefault ? null : "btn--primary", row).name = "choose-first";
             RowIcon.IconButton(second, secondKind, b, secondIsDefault ? "btn--primary" : null, row).name = "choose-second";
             app.Audio.Sfx("ui.select");
-            if (!Tween.Calm) { veil.style.opacity = 0f; app.StartCoroutine(Tween.Fade(veil, 0f, 1f, Timing.Quick)); }
             return veil;
         }
 
@@ -58,7 +56,7 @@ namespace Convergence.App
             var app = GameApp.I;
             VisualElement veil = null;
             Action a = () => { veil.RemoveFromHierarchy(); onOk?.Invoke(); };
-            var w = Ui.Modal(null, a, name, false);
+            var w = Ui.Modal(null, a, name);
             veil = w.parent;
             Ui.Caption(kicker, w, "gold");
             var head = Ui.Heading(title, w);
@@ -67,12 +65,7 @@ namespace Convergence.App
             var row = Ui.ModalActions(w);
             RowIcon.IconButton(ok, okKind, a, "btn--primary", row).name = "notice-ok";
             app.Audio.Sfx("battle.powerup");
-            if (!Tween.Calm)
-            {
-                veil.style.opacity = 0f;
-                app.StartCoroutine(Tween.Fade(veil, 0f, 1f, Timing.Quick));
-                app.StartCoroutine(Tween.Pop(head, 1.15f, Timing.Emphasis));
-            }
+            if (!Tween.Calm) app.StartCoroutine(Tween.Pop(head, 1.15f, Timing.Emphasis));
             return veil;
         }
 

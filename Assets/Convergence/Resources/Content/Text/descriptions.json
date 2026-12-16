@@ -37551,6 +37551,20 @@
         "context": "Skip button"
       }
     },
+    "ui:common/unknown": {
+      "key": "ui:common/unknown",
+      "id": "description-ui-common-unknown",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bc535c949bc74c197933f692520e1bb1bc5a7c81d402943dcbcb34d7e424659c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "???",
+        "context": "Stands in for a name or value the player hasn't uncovered yet: a locked bestiary stat, an undiscovered recipe, a codex entry, a domain not yet joined, the next region major"
+      }
+    },
     "ui:cosmetic/how/offer": {
       "key": "ui:cosmetic/how/offer",
       "id": "description-ui-cosmetic-how-offer",

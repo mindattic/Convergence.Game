@@ -201,7 +201,7 @@ namespace Convergence.App
         /// <summary>One knowledge row: its label, then the value, or "???" while <paramref name="value"/> is still locked (null).</summary>
         private static void Fact(VisualElement w, string name, string label, string value)
         {
-            Ui.Field(label, value ?? "???", w, value == null ? "dim" : null, name);
+            Ui.Field(label, value ?? UiText.Get("common/unknown"), w, value == null ? "dim" : null, name);
         }
     }
 }

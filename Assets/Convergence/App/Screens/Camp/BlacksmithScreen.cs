@@ -115,7 +115,7 @@ namespace Convergence.App
                 {
                     var missing = RecipeDiscovery.OneAwayMissing(s, r);
                     var missingItem = c.TryItem(missing.Item);
-                    row = Ui.MenuRow("???", UiText.Get("vendor/missing", ("item", missingItem?.Name ?? missing.Item)), () => { onPick?.Invoke(rec); ShowRecipe(detail, c, s, rec, page); }, list);
+                    row = Ui.MenuRow(UiText.Get("common/unknown"), UiText.Get("vendor/missing", ("item", missingItem?.Name ?? missing.Item)), () => { onPick?.Invoke(rec); ShowRecipe(detail, c, s, rec, page); }, list);
                     row.KindIcon(RowKind.Item); // GG-T717: an undiscovered result shows the Item emblem
                     row.style.opacity = Dim.Row;
                 }

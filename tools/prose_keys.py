@@ -1153,6 +1153,7 @@ UI_LINES = (
     "saves/import-in-use",
     "saves/import-no-space",
     "settings/px",
+    "common/unknown",
     "store/paid-summons-awaiting",
     "store/paid-summons-blocked",
     "store/lucky-awaiting",

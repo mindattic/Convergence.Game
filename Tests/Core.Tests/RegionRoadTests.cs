@@ -256,7 +256,6 @@ namespace Convergence.Tests
             Assert.That(RegionRoad.MajorRevealed(0, -1), Is.False);
             Assert.That(RegionRoad.MajorHidden(0, -1), Is.True);
             Assert.That(RegionRoad.MajorRevealed(-1, 2), Is.False);
-            Assert.That(RegionRoad.HiddenMajorLabel, Is.EqualTo("???"));
         }
 
         [Test]

@@ -406,7 +406,7 @@ namespace Convergence.App
                 var art = thumb.Q(Ui.ThumbArt);
                 if (!joined && art != null) art.style.unityBackgroundImageTintColor = Palette.Grey(0f);
                 var text = Ui.Shrink(Ui.El("col", card), grow: true);
-                Ui.Heading(joined ? d.Label : "???", text);
+                Ui.Heading(joined ? d.Label : UiText.Get("common/unknown"), text);
                 if (joined)
                 {
                     Ui.Caption(role, text, "dim");

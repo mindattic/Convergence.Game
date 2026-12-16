@@ -199,9 +199,6 @@ namespace Convergence.Meta
         public static RoadEncounterBias BiasOf(string terrain) =>
             terrain != null && Biases.TryGetValue(terrain, out var b) ? b : RoadEncounterBias.Mixed;
 
-        /// <summary>A major the party hasn't opened yet shows this instead of its name, its type hidden (owner rule).</summary>
-        public const string HiddenMajorLabel = "???";
-
         public string RegionId;
         /// <summary>The bars: the region's Stage and Settlement entries in order.</summary>
         public List<RoadMajor> Majors = new List<RoadMajor>();
@@ -628,7 +625,7 @@ namespace Convergence.Meta
             majorIndex >= 0 && majorIndex <= partyProgress;
 
         /// <summary>Major <paramref name="majorIndex"/> is the next one past the current open major: drawn as a bar reading
-        /// <see cref="HiddenMajorLabel"/>, its type hidden. Majors beyond it aren't drawn yet.</summary>
+        /// ui:common/unknown instead of its name, its type hidden (owner rule). Majors beyond it aren't drawn yet.</summary>
         public static bool MajorHidden(int majorIndex, int partyProgress) =>
             majorIndex >= 0 && majorIndex == partyProgress + 1;
 
