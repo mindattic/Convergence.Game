@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Convergence.Core.Battle;
 using Convergence.Core.Content;
 using Convergence.Core.Rules;
@@ -22,6 +23,10 @@ namespace Convergence.Core.Bot
         public const float BreakBonus = 6f;
         /// <summary>A strip that leaves the wall standing still brings the break a turn nearer.</summary>
         public const float DentBonus = 2f;
+        /// <summary>GG-T3294: a broken wall whose opposite side is open too: the pincer axis through it lands on flesh both ways next window.</summary>
+        public const float OpensPincer = 4f;
+        /// <summary>GG-T3294: a one-tile foe's broken side no longer refuses a slide, a swap lane through it.</summary>
+        public const float OpensLane = 2f;
         /// <summary>Shattering an unyielding wall: nothing else from that side ever gets through it.</summary>
         public const float UnyieldingShatter = 20f;
         /// <summary>Each pip still on an unyielding wall a shatter takes off.</summary>
@@ -36,15 +41,75 @@ namespace Convergence.Core.Bot
         /// (<see cref="BlockedHit"/> off). Otherwise each of the weapon's strikes knocks a pip (<see cref="Formulas.StrikesOf"/>),
         /// emptying the wall earns <see cref="BreakBonus"/>, and the strikes to spare carry their share of the hit back onto the
         /// body, as <c>PlateAbsorbs</c> deals it.</summary>
-        public static float PincerAttacker(ContentDb db, Unit o, Unit att, Coord at)
+        public static float PincerAttacker(ContentDb db, Unit o, Unit att, Coord at) =>
+            o == null ? 0f : Attacker(db, o, att, o.Facing, BattleRunner.SideOf(o, at));
+
+        /// <summary><see cref="PincerAttacker"/> for an attacker on <paramref name="edge"/> of <paramref name="o"/> as if it faced
+        /// <paramref name="facing"/> (GG-T3294: a setup judged against the foe's next facing). A blow that empties the wall
+        /// also earns what the opened side gives the party (<see cref="Opens"/>).</summary>
+        private static float Attacker(ContentDb db, Unit o, Unit att, Coord facing, Coord edge)
         {
-            var w = o?.WallOn(BattleRunner.SideOf(o, at));
+            var w = WallUnder(o, facing, edge);
             if (w == null) return 0f;
             if (w.Unyielding) return -BlockedHit;
             int strikes = Math.Max(1, Formulas.StrikesOf(db, att));
             int stripped = Math.Min(strikes, w.Pips);
             float spill = (strikes - stripped) / (float)strikes;
-            return stripped * PincerPip + (stripped >= w.Pips ? BreakBonus : 0f) - BlockedHit * (1f - spill);
+            float v = stripped * PincerPip - BlockedHit * (1f - spill);
+            return stripped >= w.Pips ? v + BreakBonus + Opens(o, facing, edge) : v;
+        }
+
+        /// <summary>GG-T3294: what breaking the wall on <paramref name="edge"/> opens: the pincer axis through it when the
+        /// opposite side is open too (<see cref="OpensPincer"/>), and a swap lane through a one-tile foe (<see cref="OpensLane"/>).</summary>
+        private static float Opens(Unit o, Coord facing, Coord edge) =>
+            (WallUnder(o, facing, new Coord(-edge.X, -edge.Y)) == null ? OpensPincer : 0f) + (o.IsMultiTile ? 0f : OpensLane);
+
+        /// <summary>The standing wall of <paramref name="u"/> on <paramref name="edge"/> were it facing <paramref name="facing"/>.</summary>
+        private static ArmorWall WallUnder(Unit u, Coord facing, Coord edge)
+        {
+            foreach (var w in u.Walls)
+                if (w.Standing && ArmorWalls.Edge(facing, w.Side) == edge) return w;
+            return null;
+        }
+
+        /// <summary>GG-T3294: what the walls add to or cost a pincer set up on <paramref name="o"/> (standing at
+        /// <paramref name="at"/> in the preview), <paramref name="mover"/> on its <paramref name="moverEdge"/> now and
+        /// <paramref name="partner"/> closing on the opposite edge. A setup the partner cannot close before the foe acts has to
+        /// survive the foe's turn, and the foe turns its walls at its turn end, so it is judged against
+        /// <see cref="NextFacing"/>, not the facing it shows now.</summary>
+        public static float Setup(BattleState s, MovePreview pv, Unit o, Coord moverEdge, Unit mover, Unit partner, bool closesFirst)
+        {
+            if (o == null || !o.HasPlate) return 0f;
+            var facing = closesFirst ? o.Facing : NextFacing(s, pv, o);
+            return Attacker(s.Content, o, mover, facing, moverEdge) + Attacker(s.Content, o, partner, facing, new Coord(-moverEdge.X, -moverEdge.Y));
+        }
+
+        /// <summary>GG-T3294: the facing <paramref name="o"/> turns to at its next turn end (<see cref="PlateFacing.Best"/>) on the
+        /// board <paramref name="pv"/> previews. Moves the units to their previewed tiles for the question and puts them back.</summary>
+        public static Coord NextFacing(BattleState s, MovePreview pv, Unit o)
+        {
+            var moved = new List<(Unit, Coord)>();
+            try
+            {
+                foreach (var kv in pv.Positions)
+                    if (s.UnitById(kv.Key) is Unit u && u.Pos != kv.Value) { moved.Add((u, u.Pos)); u.Pos = kv.Value; }
+                return PlateFacing.Best(s, o) ?? o.Facing;
+            }
+            finally { foreach (var (u, p) in moved) u.Pos = p; }
+        }
+
+        /// <summary>GG-T3294 (GG-T3288): does a standing wall refuse a step of <paramref name="path"/> walked by
+        /// <paramref name="mover"/>? The engine stops the drag at it, so the bot drops the path before previewing it.</summary>
+        public static bool Refused(BattleState s, Unit mover, List<Coord> path)
+        {
+            var from = mover.Pos;
+            foreach (var step in path)
+            {
+                var occ = s.UnitAt(step);
+                if (occ != null && occ != mover && ArmorWalls.Blocks(occ, from)) return true;
+                from = step;
+            }
+            return false;
         }
 
         /// <summary>What ability <paramref name="a"/> does to the wall on <paramref name="side"/> of <paramref name="t"/>: a shatter

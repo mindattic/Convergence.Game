@@ -172,6 +172,7 @@ namespace Convergence.Core.Bot
                 void AddDrag(List<Coord> full)
                 {
                     var path = full.Count > maxSteps ? full.GetRange(0, maxSteps) : full;
+                    if (PlateValue.Refused(s, h, path)) return; // GG-T3294: a wall would stop it; skip the preview
                     if (!previewed.TryGetValue(path, out var pv)) previewed[path] = pv = BattleEngine.PreviewMove(s, h.Id, path);
                     if (pv.StepsTaken.Count == 0) return;
                     int walked = pv.StepsTaken.Count;
@@ -1527,7 +1528,13 @@ namespace Convergence.Core.Bot
                     if (h.ActedThisRound && TurnRules.HeroesLeftToAct(s).Count > 1) continue;
                     // GG-T308: an ally still to act this window can close it before the foes move. §2.13.1 (GG-T785): under
                     // AnyHeroEveryTurn no ally acts again before the foes, so the set-up spans turns and earns only its base.
-                    if (hp.Manhattan(far) <= reach) { best = Math.Max(best, (e.HpFraction < 0.4f ? 4f : 3f) + (TurnRules.ActsLaterThisTurn(s, h) ? 2f : 0f)); break; }
+                    if (hp.Manhattan(far) <= reach)
+                    {
+                        bool first = TurnRules.ActsLaterThisTurn(s, h);
+                        float v = (e.HpFraction < 0.4f ? 4f : 3f) + (first ? 2f : 0f) + PlateValue.Setup(s, pv, e, new Coord(-dx, -dy), mover, h, first); // GG-T3294
+                        best = Math.Max(best, v);
+                        break;
+                    }
                 }
             }
             return best;
