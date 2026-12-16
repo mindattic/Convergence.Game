@@ -84,11 +84,11 @@ namespace Convergence.Meta
         public static bool TryDecode(byte[] data, ContentDb content, out SaveData save, out string error, string profileName = null)
         {
             save = null;
-            if (data == null || data.Length == 0) { error = "The cloud save is empty."; return false; }
-            if (data.Length > MaxSnapshotBytes) { error = "The cloud save is too large to be a save."; return false; }
+            if (data == null || data.Length == 0) { error = content.Ui("cloud-save/empty"); return false; }
+            if (data.Length > MaxSnapshotBytes) { error = content.Ui("cloud-save/too-large"); return false; }
             string code;
             try { code = new UTF8Encoding(false, true).GetString(data); }
-            catch (Exception) { error = "The cloud save is damaged."; return false; }
+            catch (Exception) { error = content.Ui("cloud-save/damaged"); return false; }
             return SaveTransfer.TryImport(code, content, out save, out error, profileName);
         }
 
@@ -233,11 +233,11 @@ namespace Convergence.Meta
 
         /// <summary>The question asked for <see cref="CloudChoice.OfferCloud"/>; <paramref name="cloudLocalTime"/> is the
         /// cloud copy's time already in the player's own time zone (the App converts; Meta has no time-zone policy).</summary>
-        public static string OfferQuestion(CloudSnapshotInfo cloud, DateTime cloudLocalTime, SaveData local)
+        public static string OfferQuestion(ContentDb c, CloudSnapshotInfo cloud, DateTime cloudLocalTime, SaveData local)
         {
-            var q = $"Use the cloud save from {cloudLocalTime:yyyy-MM-dd HH:mm}, {PlayTime(cloud.PlaySeconds)} played?";
-            if (local != null) q += $" This device's save is older ({PlayTime(local.PlaySeconds)} played) and would be replaced.";
-            return q;
+            string when = cloudLocalTime.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture);
+            return local == null ? c.Ui("cloud-save/offer", ("when", when), ("played", PlayTime(cloud.PlaySeconds)))
+                : c.Ui("cloud-save/offer-replace", ("when", when), ("played", PlayTime(cloud.PlaySeconds)), ("local", PlayTime(local.PlaySeconds)));
         }
     }
 

@@ -54,10 +54,10 @@ namespace Convergence.Meta
         public static bool CanLaunch(ContentDb c, SaveData s, out string why)
         {
             why = null;
-            if (s == null) { why = "No save loaded"; return false; }
-            if (TravelRules.OnTheRoad(s)) { why = "Closed on the road"; return false; }
-            if (!s.Party.Any(id => s.Hero(id) != null)) { why = "No party"; return false; }
-            if (Families(c, s).Count == 0) { why = "No foes met yet"; return false; }
+            if (s == null) { why = c.Ui("crucible/cant/no-save"); return false; }
+            if (TravelRules.OnTheRoad(s)) { why = c.Ui("crucible/cant/on-road"); return false; }
+            if (!s.Party.Any(id => s.Hero(id) != null)) { why = c.Ui("crucible/cant/no-party"); return false; }
+            if (Families(c, s).Count == 0) { why = c.Ui("crucible/cant/no-foes"); return false; }
             return true;
         }
 

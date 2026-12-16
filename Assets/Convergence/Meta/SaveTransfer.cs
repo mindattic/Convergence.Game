@@ -41,25 +41,25 @@ namespace Convergence.Meta
 
         /// <summary>The slot JSON inside a transfer code, or false with the reason. Spaces and line breaks a paste adds are
         /// ignored.</summary>
-        public static bool TryUnpack(string code, out string json, out string error)
+        public static bool TryUnpack(string code, out string json, out string error) // error: a ui:save-code/* id (GG-T3330)
         {
             json = null;
             error = null;
             try
             {
-                if (string.IsNullOrWhiteSpace(code)) { error = "Paste a save code first."; return false; }
-                if (code.Length > MaxCodeChars) { error = "That code is far too long to be a save."; return false; }
+                if (string.IsNullOrWhiteSpace(code)) { error = "save-code/empty"; return false; }
+                if (code.Length > MaxCodeChars) { error = "save-code/too-long"; return false; }
                 var clean = new string(code.Where(c => !char.IsWhiteSpace(c)).ToArray());
                 var parts = clean.Split('.');
                 if (parts.Length != 3 || !parts[0].StartsWith(Magic, StringComparison.Ordinal))
-                { error = "That isn't a save code."; return false; }
-                if (!int.TryParse(parts[0].Substring(Magic.Length), out int format)) { error = "That isn't a save code."; return false; }
-                if (format > FormatVersion) { error = "That code was made by a newer version of the game. Update the game, then import it."; return false; }
-                if (format < 1) { error = "That isn't a save code."; return false; }
+                { error = "save-code/not-a-code"; return false; }
+                if (!int.TryParse(parts[0].Substring(Magic.Length), out int format)) { error = "save-code/not-a-code"; return false; }
+                if (format > FormatVersion) { error = "save-code/newer"; return false; }
+                if (format < 1) { error = "save-code/not-a-code"; return false; }
 
                 byte[] packed;
                 try { packed = Convert.FromBase64String(parts[2]); }
-                catch (FormatException) { error = "That code is damaged (it may have been cut short when copied)."; return false; }
+                catch (FormatException) { error = "save-code/damaged"; return false; }
 
                 byte[] raw;
                 using (var input = new MemoryStream(packed))
@@ -71,19 +71,19 @@ namespace Convergence.Meta
                     while ((n = gz.Read(buffer, 0, buffer.Length)) > 0)
                     {
                         outStream.Write(buffer, 0, n);
-                        if (outStream.Length > MaxJsonBytes) { error = "That code is far too large to be a save."; return false; }
+                        if (outStream.Length > MaxJsonBytes) { error = "save-code/too-large"; return false; }
                     }
                     raw = outStream.ToArray();
                 }
                 if (!IdMatch.Same(Checksum(raw), parts[1]))
-                { error = "That code is damaged (it may have been cut short when copied)."; return false; }
+                { error = "save-code/damaged"; return false; }
                 json = new UTF8Encoding(false).GetString(raw);
                 return true;
             }
             catch (Exception)
             {
                 json = null;
-                error = "That code is damaged (it may have been cut short when copied).";
+                error = "save-code/damaged";
                 return false;
             }
         }
@@ -93,16 +93,16 @@ namespace Convergence.Meta
         public static bool TryImport(string code, ContentDb content, out SaveData save, out string error, string profileName = null)
         {
             save = null;
-            if (!TryUnpack(code, out var json, out error)) return false;
+            if (!TryUnpack(code, out var json, out error)) { error = content.Ui(error); return false; }
             SaveData s;
             try { s = SaveFiles.Deserialize(json); }
-            catch (Exception) { error = "That code doesn't hold a save."; return false; }
-            if (s == null || s.Roster == null) { error = "That code doesn't hold a save."; return false; }
+            catch (Exception) { error = content.Ui("save-code/no-save"); return false; }
+            if (s == null || s.Roster == null) { error = content.Ui("save-code/no-save"); return false; }
             if (s.Version != SaveData.CurrentVersion)
-            { error = "That save was made by a different version of the game and can't be read by this one."; return false; }
+            { error = content.Ui("save-code/other-version"); return false; }
             try { save = SaveSync.Sync(s, content, profileName); }
-            catch (Exception e) { error = "That save couldn't be read: " + e.Message; save = null; return false; }
-            if (save == null) { error = "That code doesn't hold a save."; return false; }
+            catch (Exception e) { error = content.Ui("save-code/unreadable", ("reason", e.Message)); save = null; return false; }
+            if (save == null) { error = content.Ui("save-code/no-save"); return false; }
             return true;
         }
 

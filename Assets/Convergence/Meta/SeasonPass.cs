@@ -103,15 +103,15 @@ namespace Convergence.Meta
         /// has a wallet to land in.</summary>
         public static string CantClaim(ContentDb c, SaveData s, AccountWallet w, int tier, PassTrack track, DateTime utc)
         {
-            if (s == null) return "No save";
+            if (s == null) return c.Ui("seasonpass/cant/no-save");
             var season = Sync(c, s, utc);
-            if (season == null) return "No season is running";
+            if (season == null) return c.Ui("seasonpass/cant/no-season");
             var reward = Reward(season, tier, track);
-            if (reward == null) return "No such tier";
-            if (Tier(season, s.Pass.Xp) < tier) return $"Reach tier {tier} first";
-            if (Claimed(s, tier, track)) return "Already claimed";
-            if (track == PassTrack.Premium && !IsPremium(w, season)) return "Needs the premium pass";
-            if (!string.IsNullOrEmpty(reward.Cosmetic) && w == null) return "Cosmetics need the account wallet";
+            if (reward == null) return c.Ui("seasonpass/cant/no-tier");
+            if (Tier(season, s.Pass.Xp) < tier) return c.Ui("seasonpass/cant/tier", ("tier", tier));
+            if (Claimed(s, tier, track)) return c.Ui("seasonpass/cant/claimed");
+            if (track == PassTrack.Premium && !IsPremium(w, season)) return c.Ui("seasonpass/cant/needs-premium");
+            if (!string.IsNullOrEmpty(reward.Cosmetic) && w == null) return c.Ui("seasonpass/cant/needs-wallet");
             return null;
         }
 

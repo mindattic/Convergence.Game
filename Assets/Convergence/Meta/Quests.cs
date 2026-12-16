@@ -267,26 +267,26 @@ namespace Convergence.Meta
             var o = q.Objective;
             switch (o.Kind)
             {
-                case QuestObjectiveKind.Defeat: return $"Defeat {Goal(q)}× {c.TryClass(o.Id)?.Name ?? o.Id}";
-                case QuestObjectiveKind.Bring: return $"Bring {Goal(q)}× {c.TryItem(o.Id)?.Name ?? o.Id}";
-                case QuestObjectiveKind.Flag: return "See it through";
+                case QuestObjectiveKind.Defeat: return c.Ui("quest/defeat", ("n", Goal(q)), ("foe", c.TryClass(o.Id)?.Name ?? o.Id));
+                case QuestObjectiveKind.Bring: return c.Ui("quest/bring", ("n", Goal(q)), ("item", c.TryItem(o.Id)?.Name ?? o.Id));
+                case QuestObjectiveKind.Flag: return c.Ui("quest/flag");
                 case QuestObjectiveKind.DefeatFamily:
                 {
                     var fam = QuestCatalog.FamilyClasses(c, o.Id);
                     string name = fam.Count > 0 ? fam[0].Name : o.Id;
-                    return $"Defeat {Goal(q)}× {name} or kin";
+                    return c.Ui("quest/defeat-kin", ("n", Goal(q)), ("foe", name));
                 }
-                case QuestObjectiveKind.Recruit: return $"Recruit {c.TryClass(o.Id)?.Name ?? o.Id}";
-                case QuestObjectiveKind.ReachLevel: return $"{HeroName(c, o.Hero)} reaches Lv {Goal(q)}";
-                case QuestObjectiveKind.LearnSkill: return $"{HeroName(c, o.Hero)} learns {c.TryAbility(o.Id)?.Name ?? o.Id}";
-                case QuestObjectiveKind.PayGold: return $"Pay {Goal(q)}g";
+                case QuestObjectiveKind.Recruit: return c.Ui("quest/recruit", ("hero", c.TryClass(o.Id)?.Name ?? o.Id));
+                case QuestObjectiveKind.ReachLevel: return c.Ui("quest/reach-level", ("hero", HeroName(c, o.Hero)), ("level", Goal(q)));
+                case QuestObjectiveKind.LearnSkill: return c.Ui("quest/learn", ("hero", HeroName(c, o.Hero)), ("skill", c.TryAbility(o.Id)?.Name ?? o.Id));
+                case QuestObjectiveKind.PayGold: return c.Ui("quest/pay", ("n", Goal(q)));
                 default:
                 {
-                    var line = $"Clear {c.TryStage(o.Id)?.Name ?? o.Id}";
+                    var line = c.Ui("quest/clear", ("stage", c.TryStage(o.Id)?.Name ?? o.Id));
                     var terms = new List<string>();
-                    if (o.MaxHeroes > 0) terms.Add($"with {o.MaxHeroes} hero{(o.MaxHeroes == 1 ? "" : "es")} or fewer");
-                    if (o.NoneFallen) terms.Add("without anyone falling");
-                    return terms.Count > 0 ? line + " " + string.Join(" and ", terms) : line;
+                    if (o.MaxHeroes > 0) terms.Add(c.Ui(o.MaxHeroes == 1 ? "quest/term/max-heroes-one" : "quest/term/max-heroes", ("n", o.MaxHeroes)));
+                    if (o.NoneFallen) terms.Add(c.Ui("quest/term/none-fallen"));
+                    return terms.Count == 0 ? line : c.Ui("quest/clear-with", ("line", line), ("terms", terms.Aggregate((a, b) => c.Ui("quest/and", ("a", a), ("b", b)))));
                 }
             }
         }
@@ -295,16 +295,16 @@ namespace Convergence.Meta
         public static string RewardText(ContentDb c, QuestDef q)
         {
             var parts = new List<string>();
-            if (q.RewardGold > 0) parts.Add($"{q.RewardGold}g");
-            if (q.RewardItem != null) parts.Add((c.TryItem(q.RewardItem)?.Name ?? q.RewardItem) + (q.RewardItemCount > 1 ? $" ×{q.RewardItemCount}" : ""));
-            if (q.RewardSkillPoints > 0) parts.Add($"{q.RewardSkillPoints} SP each");
+            if (q.RewardGold > 0) parts.Add(c.Ui("quest/reward/gold", ("n", q.RewardGold)));
+            if (q.RewardItem != null) parts.Add(q.RewardItemCount > 1 ? c.Ui("quest/reward/items", ("item", c.TryItem(q.RewardItem)?.Name ?? q.RewardItem), ("n", q.RewardItemCount)) : c.TryItem(q.RewardItem)?.Name ?? q.RewardItem);
+            if (q.RewardSkillPoints > 0) parts.Add(c.Ui("quest/reward/sp", ("n", q.RewardSkillPoints)));
             if (q.RewardTickets > 0) parts.Add(TicketText.Of(q.RewardTickets));
-            if (q.RewardHero != null) parts.Add($"{c.TryClass(q.RewardHero)?.Name ?? q.RewardHero} joins");
-            if (q.RewardFlag != null) parts.Add("a new conversation");
+            if (q.RewardHero != null) parts.Add(c.Ui("quest/reward/hero", ("hero", c.TryClass(q.RewardHero)?.Name ?? q.RewardHero)));
+            if (q.RewardFlag != null) parts.Add(c.Ui("quest/reward/talk"));
             return string.Join(" + ", parts);
         }
 
-        private static string HeroName(ContentDb c, string hero) => hero == null ? "Any hero" : c.TryClass(hero)?.Name ?? hero;
+        private static string HeroName(ContentDb c, string hero) => hero == null ? c.Ui("quest/any-hero") : c.TryClass(hero)?.Name ?? hero;
 
         /// <summary>The chain a quest belongs to (GG-T434), or null for a lone quest: "Part 2 of 3: Iron for the Forge
         /// (done) › Plate from the Wrecks › Quenched in Frost". A step not offered yet shows as "?".</summary>
@@ -315,9 +315,9 @@ namespace Convergence.Meta
             var steps = chain.Select(x =>
             {
                 var st = State(c, s, x);
-                return st == QuestState.Done ? $"{x.Name} (done)" : st == QuestState.Locked && x != q ? "?" : x.Name;
+                return st == QuestState.Done ? c.Ui("quest/chain-done", ("quest", x.Name)) : st == QuestState.Locked && x != q ? "?" : x.Name;
             });
-            return $"Part {chain.IndexOf(q) + 1} of {chain.Count}: " + string.Join(" › ", steps);
+            return c.Ui("quest/chain", ("n", chain.IndexOf(q) + 1), ("count", chain.Count), ("steps", string.Join(" › ", steps)));
         }
     }
 }

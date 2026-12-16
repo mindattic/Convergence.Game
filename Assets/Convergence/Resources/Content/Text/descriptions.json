@@ -35563,6 +35563,76 @@
         "context": "callout when the Choir grows"
       }
     },
+    "ui:cloud-save/damaged": {
+      "key": "ui:cloud-save/damaged",
+      "id": "description-ui-cloud-save-damaged",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5db641622ec42287d98c5c2a4f4d73be2f5e0baeed02143af33e92db496ea5e2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The cloud save is damaged.",
+        "context": "Why the cloud save could not be loaded"
+      }
+    },
+    "ui:cloud-save/empty": {
+      "key": "ui:cloud-save/empty",
+      "id": "description-ui-cloud-save-empty",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a8ef85a2355db292dc5affcec5dc990e08f9d195301b379e8ea6037430be65b9",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The cloud save is empty.",
+        "context": "Why the cloud save could not be loaded"
+      }
+    },
+    "ui:cloud-save/offer": {
+      "key": "ui:cloud-save/offer",
+      "id": "description-ui-cloud-save-offer",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7102a39d61030b28388aeeea1c912f73354448c33e077808e96ded0515f18c99",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Use the cloud save from {when}, {played} played?",
+        "context": "Asks whether to load the newer cloud save"
+      }
+    },
+    "ui:cloud-save/offer-replace": {
+      "key": "ui:cloud-save/offer-replace",
+      "id": "description-ui-cloud-save-offer-replace",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a6d350e3914d2215aedf554be65881a5fe9fbba45446920833d17e102ad47976",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Use the cloud save from {when}, {played} played? This device's save is older ({local} played) and would be replaced.",
+        "context": "Asks whether to load the newer cloud save over this device's older one"
+      }
+    },
+    "ui:cloud-save/too-large": {
+      "key": "ui:cloud-save/too-large",
+      "id": "description-ui-cloud-save-too-large",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:382270f18bd20a05b39556f8014296d467bb61c00915c22e2206ed1390907267",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The cloud save is too large to be a save.",
+        "context": "Why the cloud save could not be loaded"
+      }
+    },
     "ui:coach/ability-bar": {
       "key": "ui:coach/ability-bar",
       "id": "description-ui-coach-ability-bar",
@@ -36667,6 +36737,62 @@
       "payload": {
         "short": "{n} waves · {gold}",
         "context": "Crucible best run"
+      }
+    },
+    "ui:crucible/cant/no-foes": {
+      "key": "ui:crucible/cant/no-foes",
+      "id": "description-ui-crucible-cant-no-foes",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f123518aeadac72706e8d1ada7f5417d0a0d5fe920a8a8f5c43b471b8d52cf11",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No foes met yet",
+        "context": "Why the Crucible cannot be launched"
+      }
+    },
+    "ui:crucible/cant/no-party": {
+      "key": "ui:crucible/cant/no-party",
+      "id": "description-ui-crucible-cant-no-party",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:eacc29c8cb0306d74d4109fde7bbc53fea4d285c4222d90510b711b1096f5a6c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No party",
+        "context": "Why the Crucible cannot be launched"
+      }
+    },
+    "ui:crucible/cant/no-save": {
+      "key": "ui:crucible/cant/no-save",
+      "id": "description-ui-crucible-cant-no-save",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a397585288a66371a027102614ce90e0b4c92d10cc8aff80a769f6dd3c409ebc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No save loaded",
+        "context": "Why the Crucible cannot be launched"
+      }
+    },
+    "ui:crucible/cant/on-road": {
+      "key": "ui:crucible/cant/on-road",
+      "id": "description-ui-crucible-cant-on-road",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e2c51660c6068ae1edafb0799be667eeca38561606f04473b9766add4c7b9f77",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Closed on the road",
+        "context": "Why the Crucible cannot be launched"
       }
     },
     "ui:crucible/change-team": {
@@ -46091,6 +46217,314 @@
         "context": "name form title"
       }
     },
+    "ui:quest/and": {
+      "key": "ui:quest/and",
+      "id": "description-ui-quest-and",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b15943ef42f300c4cd2706aa1c035591cae72664d735efd5739f7432c056550e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{a} and {b}",
+        "context": "Joins two quest conditions"
+      }
+    },
+    "ui:quest/any-hero": {
+      "key": "ui:quest/any-hero",
+      "id": "description-ui-quest-any-hero",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a421d3b701fb0df550de07e573a8f4bd22e9e8b835fe68e05462bb5db18962dc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Any hero",
+        "context": "Quest line when any hero may meet the goal"
+      }
+    },
+    "ui:quest/bring": {
+      "key": "ui:quest/bring",
+      "id": "description-ui-quest-bring",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7839063ab948a9dc3db1d00706c82291d483f06c47ec124ea7a88db73cddab2d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Bring {n}× {item}",
+        "context": "Quest objective line"
+      }
+    },
+    "ui:quest/chain": {
+      "key": "ui:quest/chain",
+      "id": "description-ui-quest-chain",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9325b30d50463f67c4c3a9ddfc5f2abf2da49401eb9193abbcd3e76ef82bc8c1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Part {n} of {count}: {steps}",
+        "context": "Quest chain line: which part this is, then every step"
+      }
+    },
+    "ui:quest/chain-done": {
+      "key": "ui:quest/chain-done",
+      "id": "description-ui-quest-chain-done",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:db6b4f756fa3d57d138e6117e6e27df3480561ba41083cf4beb13eb6d43fa305",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{quest} (done)",
+        "context": "A finished step in a quest chain line"
+      }
+    },
+    "ui:quest/clear": {
+      "key": "ui:quest/clear",
+      "id": "description-ui-quest-clear",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:baa2bf8bec70f84049747681f1909c1237224f7ffc5d8ec7facc0d9fc66e2bc1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Clear {stage}",
+        "context": "Quest objective line"
+      }
+    },
+    "ui:quest/clear-with": {
+      "key": "ui:quest/clear-with",
+      "id": "description-ui-quest-clear-with",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f918a28ddf89cc5db688f3440294b4186a03a0c03f4e4df391f11a0a0e7272e2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{line} {terms}",
+        "context": "Clear-stage quest line with its conditions"
+      }
+    },
+    "ui:quest/defeat": {
+      "key": "ui:quest/defeat",
+      "id": "description-ui-quest-defeat",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:db72e9e6c84524e4100e51cae53af95ae60b680e1fcae50f9d725634402871b4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Defeat {n}× {foe}",
+        "context": "Quest objective line"
+      }
+    },
+    "ui:quest/defeat-kin": {
+      "key": "ui:quest/defeat-kin",
+      "id": "description-ui-quest-defeat-kin",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:52ffa9f260c8a04c974499f7780ecb3ee0ddfe7a1b6f9f4ab0a2dd3bd57dc6ab",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Defeat {n}× {foe} or kin",
+        "context": "Quest objective line"
+      }
+    },
+    "ui:quest/flag": {
+      "key": "ui:quest/flag",
+      "id": "description-ui-quest-flag",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:00fe37ac6bd2a9c0a7a49ff47cb482a3140a371a91d39829854b3a16ebff9f09",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "See it through",
+        "context": "Quest objective line"
+      }
+    },
+    "ui:quest/learn": {
+      "key": "ui:quest/learn",
+      "id": "description-ui-quest-learn",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:c08cc3add038c2c98e4e986eb60c36ef55611498aa54a12ca6583f22464e8274",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{hero} learns {skill}",
+        "context": "Quest objective line"
+      }
+    },
+    "ui:quest/pay": {
+      "key": "ui:quest/pay",
+      "id": "description-ui-quest-pay",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b8f4d99b45902500465d98a4d2dfe82531656454b44f58cf0546d343cb8dd59c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Pay {n}g",
+        "context": "Quest objective line"
+      }
+    },
+    "ui:quest/reach-level": {
+      "key": "ui:quest/reach-level",
+      "id": "description-ui-quest-reach-level",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9c131996ea4f11cca9fe4db9f212362c85825e875c0031d810dd03dbe599ad05",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{hero} reaches Lv {level}",
+        "context": "Quest objective line"
+      }
+    },
+    "ui:quest/recruit": {
+      "key": "ui:quest/recruit",
+      "id": "description-ui-quest-recruit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:daf784237ac5127085ac8366a7cc3c3128551bdeb102900e95459bf754d85ace",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Recruit {hero}",
+        "context": "Quest objective line"
+      }
+    },
+    "ui:quest/reward/gold": {
+      "key": "ui:quest/reward/gold",
+      "id": "description-ui-quest-reward-gold",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9ffc97716fbb692edcb6e5747261d4be278be1986eb356e5a1f05af0aa53043b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n}g",
+        "context": "Quest reward line part"
+      }
+    },
+    "ui:quest/reward/hero": {
+      "key": "ui:quest/reward/hero",
+      "id": "description-ui-quest-reward-hero",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:96f71903bf2791cdae7714a3931cd0372077f54ccc96c8c7143275f204d222bf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{hero} joins",
+        "context": "Quest reward line part"
+      }
+    },
+    "ui:quest/reward/items": {
+      "key": "ui:quest/reward/items",
+      "id": "description-ui-quest-reward-items",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9c60992dbd0ede504dd9633a9889cb738ca32a6845121fc11e7a3d7d9e8bdbf4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{item} ×{n}",
+        "context": "Quest reward line part"
+      }
+    },
+    "ui:quest/reward/sp": {
+      "key": "ui:quest/reward/sp",
+      "id": "description-ui-quest-reward-sp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4322b34da4edb2422038a2cc4a0eca77f018470b1d12fda6cff8c704fab8da2a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "{n} SP each",
+        "context": "Quest reward line part"
+      }
+    },
+    "ui:quest/reward/talk": {
+      "key": "ui:quest/reward/talk",
+      "id": "description-ui-quest-reward-talk",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:78df6c1ca6c07a34f6937f4d6921184fffe5bf41fd8ae1922d87fcc520a4994e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "a new conversation",
+        "context": "Quest reward line part"
+      }
+    },
+    "ui:quest/term/max-heroes": {
+      "key": "ui:quest/term/max-heroes",
+      "id": "description-ui-quest-term-max-heroes",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dd801e0ff4bafb9a032e9d6d7b104ebd777dbb72469e7a177c4af1222fbd6da4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "with {n} heroes or fewer",
+        "context": "Clear-stage quest condition"
+      }
+    },
+    "ui:quest/term/max-heroes-one": {
+      "key": "ui:quest/term/max-heroes-one",
+      "id": "description-ui-quest-term-max-heroes-one",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:350005acd7e4f91a41e4f0388b941dfc017ed2548ae19b4c448f2517df202a19",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "with 1 hero or fewer",
+        "context": "Clear-stage quest condition"
+      }
+    },
+    "ui:quest/term/none-fallen": {
+      "key": "ui:quest/term/none-fallen",
+      "id": "description-ui-quest-term-none-fallen",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a0c2cc56e9d34421d5dcca04e7db16760dfb84952472191e0f521174e1e38d22",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "without anyone falling",
+        "context": "Clear-stage quest condition"
+      }
+    },
     "ui:quests/accept": {
       "key": "ui:quests/accept",
       "id": "description-ui-quests-accept",
@@ -53553,6 +53987,132 @@
         "context": "Boss rule-break banner: an AxisWard boss's ward breaks"
       }
     },
+    "ui:save-code/damaged": {
+      "key": "ui:save-code/damaged",
+      "id": "description-ui-save-code-damaged",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0cf966c32b08f0875614e2e63c26551e5f2db5d516d4b6c9cf30c177fbc4c1bf",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "That code is damaged (it may have been cut short when copied).",
+        "context": "Why a pasted save code could not be imported"
+      }
+    },
+    "ui:save-code/empty": {
+      "key": "ui:save-code/empty",
+      "id": "description-ui-save-code-empty",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:34c17ee1f866d24a30e4d337e9d0398fa67a5d04abb4346571b8c2cf2e428f07",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Paste a save code first.",
+        "context": "Why a pasted save code could not be imported"
+      }
+    },
+    "ui:save-code/newer": {
+      "key": "ui:save-code/newer",
+      "id": "description-ui-save-code-newer",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d3f389af7b3adba98c432ca25fcd0a5321ba975d7d475a404a69c449eb9c257a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "That code was made by a newer version of the game. Update the game, then import it.",
+        "context": "Why a pasted save code could not be imported"
+      }
+    },
+    "ui:save-code/no-save": {
+      "key": "ui:save-code/no-save",
+      "id": "description-ui-save-code-no-save",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cdeff1960a923ff678b7d2433903cba89f5559d83c9f986e803ec2476d40dac3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "That code doesn't hold a save.",
+        "context": "Why a pasted save code could not be imported"
+      }
+    },
+    "ui:save-code/not-a-code": {
+      "key": "ui:save-code/not-a-code",
+      "id": "description-ui-save-code-not-a-code",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4177c3b10a4bf9b63b24469a322f1dae8b1558b801d4e7b01eee710eb7097c29",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "That isn't a save code.",
+        "context": "Why a pasted save code could not be imported"
+      }
+    },
+    "ui:save-code/other-version": {
+      "key": "ui:save-code/other-version",
+      "id": "description-ui-save-code-other-version",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2482b8afdb73ae604d8ddc2630632ad0cc6d3678b14545633b387be919812eb3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "That save was made by a different version of the game and can't be read by this one.",
+        "context": "Why a pasted save code could not be imported"
+      }
+    },
+    "ui:save-code/too-large": {
+      "key": "ui:save-code/too-large",
+      "id": "description-ui-save-code-too-large",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d1950e85f7775056e44c931af52c11a553b0492f8ee973a24a6f53a716f8ea1f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "That code is far too large to be a save.",
+        "context": "Why a pasted save code could not be imported"
+      }
+    },
+    "ui:save-code/too-long": {
+      "key": "ui:save-code/too-long",
+      "id": "description-ui-save-code-too-long",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e2cef880efc54cc7ff765d7fbb3e988a9810f6f5f4181bd0c8714e34a82146ad",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "That code is far too long to be a save.",
+        "context": "Why a pasted save code could not be imported"
+      }
+    },
+    "ui:save-code/unreadable": {
+      "key": "ui:save-code/unreadable",
+      "id": "description-ui-save-code-unreadable",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7c6e90f290e4c9443e25dc039b134c8ddf60b021c28042e8b80049d682f54aff",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "That save couldn't be read: {reason}",
+        "context": "Why a pasted save code could not be imported; {reason} is the technical cause"
+      }
+    },
     "ui:save/failed": {
       "key": "ui:save/failed",
       "id": "description-ui-save-failed",
@@ -54405,6 +54965,104 @@
       "payload": {
         "short": "{n}/{of} XP",
         "context": "Season Pass bar label"
+      }
+    },
+    "ui:seasonpass/cant/claimed": {
+      "key": "ui:seasonpass/cant/claimed",
+      "id": "description-ui-seasonpass-cant-claimed",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1598d05162e52a6744d55674b3a416ebd5ae0d14a37337badd512cf494d33034",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Already claimed",
+        "context": "Why a season pass reward cannot be claimed"
+      }
+    },
+    "ui:seasonpass/cant/needs-premium": {
+      "key": "ui:seasonpass/cant/needs-premium",
+      "id": "description-ui-seasonpass-cant-needs-premium",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:06c0b4f5c652920a52313a11a7076372132252b8b1657d088fbf1669023de44e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Needs the premium pass",
+        "context": "Why a season pass reward cannot be claimed"
+      }
+    },
+    "ui:seasonpass/cant/needs-wallet": {
+      "key": "ui:seasonpass/cant/needs-wallet",
+      "id": "description-ui-seasonpass-cant-needs-wallet",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:da1f2057337eeea65915e27bf667d7281926674657f2b6186fcc02b44d5f8759",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Cosmetics need the account wallet",
+        "context": "Why a season pass reward cannot be claimed"
+      }
+    },
+    "ui:seasonpass/cant/no-save": {
+      "key": "ui:seasonpass/cant/no-save",
+      "id": "description-ui-seasonpass-cant-no-save",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:be829685f31327df35385fbb81aab62b674f9e97bc7b6d5dccbc50d07255d875",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No save",
+        "context": "Why a season pass reward cannot be claimed"
+      }
+    },
+    "ui:seasonpass/cant/no-season": {
+      "key": "ui:seasonpass/cant/no-season",
+      "id": "description-ui-seasonpass-cant-no-season",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:41513e6d676caaf36d03896225fd0473dd823f9e5c951ad29c5a7ec5c7951ee0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No season is running",
+        "context": "Why a season pass reward cannot be claimed"
+      }
+    },
+    "ui:seasonpass/cant/no-tier": {
+      "key": "ui:seasonpass/cant/no-tier",
+      "id": "description-ui-seasonpass-cant-no-tier",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:daed990e4d8dcceda6608e6a0069aaff587346be7166d56a0e279ca1d9c00986",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "No such tier",
+        "context": "Why a season pass reward cannot be claimed"
+      }
+    },
+    "ui:seasonpass/cant/tier": {
+      "key": "ui:seasonpass/cant/tier",
+      "id": "description-ui-seasonpass-cant-tier",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9c5ad874b014605dff40726b2e0a57e80b75e0817865f06936a9fa0dbd6e6c32",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Reach tier {tier} first",
+        "context": "Why a season pass reward cannot be claimed yet"
       }
     },
     "ui:seasonpass/claimed": {

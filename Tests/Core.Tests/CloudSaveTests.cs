@@ -72,7 +72,7 @@ namespace Convergence.Tests
         [Test]
         public void The_offer_names_the_cloud_date_and_play_time()
         {
-            var q = CloudSave.OfferQuestion(new CloudSnapshotInfo { PlaySeconds = 2 * 3600 + 5 * 60, HasData = true },
+            var q = CloudSave.OfferQuestion(Real, new CloudSnapshotInfo { PlaySeconds = 2 * 3600 + 5 * 60, HasData = true },
                 new DateTime(2026, 11, 22, 18, 30, 0), Game(T0));
             Assert.That(q, Does.Contain("2026-11-22 18:30"));
             Assert.That(q, Does.Contain("2:05 played"));
