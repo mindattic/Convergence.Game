@@ -25,9 +25,12 @@ namespace Convergence.App
         public static readonly Color RockColor = Palette.SomnolithRock;
         /// <summary>GG-T3151: the crust's flesh band (uv.y) and its colours from the Somnolith palette (BIBLE 27.3): lit
         /// red-violet #974B72 and deep #2D346C, whose wrap-lit middle passes through plum #6B3C6A. Gamma: used as given.</summary>
-        public const float FleshBand = 0.28f;
+        public const float FleshBand = 0.4f;
         public static readonly Color FleshLit = new Color(0x97 / 255f, 0x4B / 255f, 0x72 / 255f);
         public static readonly Color FleshDeep = new Color(0x2D / 255f, 0x34 / 255f, 0x6C / 255f);
+        /// <summary>GG-T3194: the crust's inner light, vein light, film on facing facets and soft ceiling, raised so the
+        /// crystals glow against the dark rock at phone size without clipping to white.</summary>
+        private const float CrustGlow = 1.8f, CrustVeins = 0.9f, CrustFilmMix = 0.45f, CrustCeiling = 1.6f;
 
         private static readonly Vector3 StartEuler = new Vector3(15f, 0f, 25f);
         private static readonly Vector3 TumbleRate = new Vector3(3f, 7f, 1.7f); // deg/s about local X, Y, Z
@@ -136,7 +139,10 @@ namespace Convergence.App
             crustMat.SetColor("_DeepColor", ShardRig.CommonDeep);
             crustMat.SetColor("_InnerColor", ShardRig.CommonInner);
             crustMat.SetFloat("_Film", ShardRig.CommonFilm);
-            crustMat.SetFloat("_FilmMix", ShardRig.CommonFilmMix);
+            crustMat.SetFloat("_FilmMix", CrustFilmMix);
+            crustMat.SetFloat("_Glow", CrustGlow);
+            crustMat.SetFloat("_Veins", CrustVeins);
+            crustMat.SetFloat("_Ceiling", CrustCeiling);
             crustMat.SetColor("_RimColor", ManaBlue);
             crustMat.SetVector("_KeyDir", ViewToWorld(KeyFrom));
             crustMat.SetFloat("_Flesh", FleshBand);

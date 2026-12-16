@@ -30,8 +30,12 @@ namespace Convergence.App
     /// </summary>
     public static class SomnolithCrust
     {
-        public const int Count = 48, MaxTries = 4000;
-        public const float MinSpacing = 0.07f, SizeMin = 0.05f, SizeMax = 0.16f, BaseKeep = 0.25f;
+        public const int Count = 30, MaxTries = 4000;
+        public const float MinSpacing = 0.13f, SizeMin = 0.16f, SizeMax = 0.3f, BaseKeep = 0.25f;
+        /// <summary>GG-T3194: the first <see cref="HeroCount"/> anchors kept grow to <see cref="HeroSize"/>, so a few
+        /// crystals read from across the screen at phone size.</summary>
+        public const int HeroCount = 3;
+        public const float HeroSize = 0.42f;
         /// <summary>Fixed, so the Somnolith is the same in every picture.</summary>
         public const int Seed = SomnolithRig.Seed + 1;
         /// <summary>How far a full seam pushes an anchor's size toward <see cref="SizeMax"/>.</summary>
@@ -160,7 +164,8 @@ namespace Convergence.App
                 n = n.sqrMagnitude > 1e-12f ? n.normalized : fn;
                 if (Vector3.Dot(n, fn) < 0f) n = -n;
 
-                float size = Mathf.Lerp(SizeMin, SizeMax, sizeRoll + (1f - sizeRoll) * seam * SeamGrowth);
+                float size = anchors.Count < HeroCount ? HeroSize
+                    : Mathf.Lerp(SizeMin, SizeMax, sizeRoll + (1f - sizeRoll) * seam * SeamGrowth);
                 anchors.Add(new CrustAnchor(p, n, seam, size, anchorSeed));
                 if (!grid.TryGetValue(cell, out var list)) grid.Add(cell, list = new List<Vector3>());
                 list.Add(p);
@@ -230,7 +235,7 @@ namespace Convergence.App
             for (int k = 0; k < lumps; k++)
             {
                 float ang = k * step + Range(rnd, -0.35f, 0.35f) * step;
-                float r = core * Range(rnd, 0.6f, 0.95f), ring = core * Range(rnd, 0.9f, 1.3f);
+                float r = core * Range(rnd, 0.85f, 1.25f), ring = core * Range(rnd, 1f, 1.45f);
                 var size = new Vector3(r * Range(rnd, 1f, 1.35f), r * Range(rnd, 0.55f, 0.75f), r);
                 var turn = Quaternion.AngleAxis(ang, Vector3.up);
                 var centre = turn * new Vector3(0f, -size.y * Range(rnd, 0f, 0.25f), ring);
