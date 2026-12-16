@@ -92,6 +92,21 @@ namespace Convergence.App.Tests
             }
         }
 
+        /// <summary>GG-T3152: the satellite shader's veins are off unless a rig turns them on, so MoonRig's body is unchanged.</summary>
+        [Test]
+        public void SatelliteVeins_DefaultOff()
+        {
+            var shader = Resources.Load<Shader>("Shaders/SomnolithSatellite");
+            Assert.IsNotNull(shader);
+            var mat = new Material(shader);
+            try
+            {
+                Assert.IsTrue(mat.HasProperty("_Veins"));
+                Assert.AreEqual(0f, mat.GetFloat("_Veins"));
+            }
+            finally { Object.DestroyImmediate(mat); }
+        }
+
         [Test]
         public void Normals_AreUnitAndPointOutward()
         {

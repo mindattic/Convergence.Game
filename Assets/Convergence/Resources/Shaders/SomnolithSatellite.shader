@@ -5,6 +5,10 @@
 // probe; no shadows, as the rig lights cast none. The rim is emission on the normal-mapped normal, as before. The metallic
 // maps go in through URP's specular setup with the Standard shader's own dielectric reflectance for the colour space
 // (0.22 in this Gamma project, 0.04 in Linear): URP always uses 0.04, which left the body far darker than it was.
+// GG-T3152: off-by-default organic veins (_Veins 0 skips them, so MoonRig, which never sets them, is unchanged): F2-F1
+// cellular edges on the object-space position after one domain-warp step, raised as ridges by tilting the normal along
+// the field's screen-space slope (so the key light catches them through UniversalFragmentPBR), with a faint inner light
+// that breathes at _Pulse breaths a second on the rig's clock _Phase. ALU only, no textures.
 Shader "Convergence/SomnolithSatellite"
 {
     Properties
@@ -16,6 +20,11 @@ Shader "Convergence/SomnolithSatellite"
         _RimColor ("Rim", Color) = (0.459, 0.565, 0.784, 1)
         _RimPower ("Rim exponent", Float) = 3
         _RimIntensity ("Rim intensity", Float) = 1.5
+        _Veins ("Veins (0 = off)", Float) = 0
+        _VeinColor ("Vein light", Color) = (0.592, 0.294, 0.447, 1)
+        _VeinScale ("Vein cells per object unit", Float) = 6
+        _Pulse ("Breaths a second", Float) = 0.35
+        _Phase ("Phase (seconds)", Float) = 0
     }
     SubShader
     {
@@ -42,8 +51,9 @@ Shader "Convergence/SomnolithSatellite"
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _MainTex_ST;
-                half4 _RimColor;
-                half _BumpScale, _RimPower, _RimIntensity;
+                half4 _RimColor, _VeinColor;
+                half _BumpScale, _RimPower, _RimIntensity, _Veins, _Pulse;
+                float _VeinScale, _Phase;
             CBUFFER_END
 
             struct Attributes
@@ -61,7 +71,37 @@ Shader "Convergence/SomnolithSatellite"
                 float3 positionWS : TEXCOORD1;
                 half3 normalWS : TEXCOORD2;
                 half4 tangentWS : TEXCOORD3; // w: bitangent sign
+                float3 positionOS : TEXCOORD4;
             };
+
+            float3 VeinHash(float3 c)
+            {
+                c = frac(c * float3(0.1031, 0.1030, 0.0973));
+                c += dot(c, c.yxz + 33.33);
+                return frac((c.xxy + c.yxx) * c.zyx);
+            }
+
+            // x: the vein, 0 between cells .. 1 on a cell edge (F2 - F1 under width), the edges thinning out on a slow
+            // field so the net reads as branching veins rather than a uniform mesh; y: its wider, rounded ridge.
+            half2 VeinField(float3 p)
+            {
+                p += 0.5 * sin(p.yzx * 1.7 + float3(1.3, 4.1, 2.7)); // one domain-warp step
+                float3 cell = floor(p), f = frac(p);
+                float f1 = 8, f2 = 8;
+                [unroll] for (int z = -1; z <= 1; z++)
+                [unroll] for (int y = -1; y <= 1; y++)
+                [unroll] for (int x = -1; x <= 1; x++)
+                {
+                    float3 o = float3(x, y, z);
+                    float3 d = o + VeinHash(cell + o) - f;
+                    float dd = dot(d, d);
+                    f2 = dd < f1 ? f1 : min(f2, dd);
+                    f1 = min(f1, dd);
+                }
+                half edge = (half)(sqrt(f2) - sqrt(f1));
+                half width = max(0.16h * saturate(0.25h + 0.9h * (half)sin(dot(p, float3(0.9, 1.3, 0.7)) + 0.5)), 0.001h);
+                return 1 - half2(smoothstep(0, width, edge), smoothstep(0, width * 2.5h, edge));
+            }
 
             Varyings vert (Attributes v)
             {
@@ -73,6 +113,7 @@ Shader "Convergence/SomnolithSatellite"
                 o.uv = TRANSFORM_TEX(v.uv, _MainTex);
                 o.normalWS = n.normalWS;
                 o.tangentWS = half4(n.tangentWS, v.tangentOS.w * GetOddNegativeScale());
+                o.positionOS = v.positionOS.xyz;
                 return o;
             }
 
@@ -82,6 +123,20 @@ Shader "Convergence/SomnolithSatellite"
                 half3 normalTS = UnpackNormalScale(SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, i.uv), _BumpScale);
                 half3 bitangent = i.tangentWS.w * cross(i.normalWS, i.tangentWS.xyz);
                 half3 normalWS = NormalizeNormalPerPixel(TransformTangentToWorld(normalTS, half3x3(i.tangentWS.xyz, bitangent, i.normalWS)));
+                half3 bodyNormalWS = normalWS;
+                half vein = 0;
+                [branch] if (_Veins > 0)
+                {
+                    half2 field = VeinField(i.positionOS * _VeinScale);
+                    vein = field.x;
+                    // Raised ridge: bump from the field's screen-space slope (surface gradient, no tangent frame needed).
+                    float h = field.y * _Veins * 0.004;
+                    float3 dpdx = ddx(i.positionWS), dpdy = ddy(i.positionWS);
+                    float3 r1 = cross(dpdy, normalWS), r2 = cross(normalWS, dpdx);
+                    float det = dot(dpdx, r1);
+                    float3 grad = sign(det) * (ddx(h) * r1 + ddy(h) * r2);
+                    normalWS = (half3)normalize(abs(det) * normalWS - grad);
+                }
                 half3 viewWS = GetWorldSpaceNormalizeViewDir(i.positionWS);
 
                 InputData input = (InputData)0;
@@ -108,8 +163,14 @@ Shader "Convergence/SomnolithSatellite"
                 surface.normalTS = normalTS;
                 surface.occlusion = 1;
                 surface.alpha = 1;
-                half rim = 1 - saturate(dot(viewWS, normalWS));
+                half rim = 1 - saturate(dot(viewWS, bodyNormalWS)); // the ridges must not light the rim
                 surface.emission = _RimColor.rgb * _RimIntensity * pow(rim, _RimPower);
+                if (_Veins > 0)
+                {
+                    half pulse = 0.5h + 0.5h * (half)sin(_Phase * _Pulse * 6.28318);
+                    half crease = 1 - dot(baseColor, half3(0.299, 0.587, 0.114)); // stronger in the dark creases
+                    surface.emission += _VeinColor.rgb * vein * (0.35h + 0.65h * pulse) * (0.4h + 0.6h * crease);
+                }
 
                 // specular setup, specular highlights, no premultiply, no clear coat, no shadows, opaque, reflections
                 half4 c = UniversalFragmentPBR(input, surface, true, true, false, false, false, false, true);

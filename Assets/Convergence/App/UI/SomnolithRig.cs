@@ -32,6 +32,11 @@ namespace Convergence.App
         /// crystals glow against the dark rock at phone size without clipping to white.</summary>
         private const float CrustGlow = 1.8f, CrustVeins = 0.9f, CrustFilmMix = 0.45f, CrustCeiling = 1.6f;
 
+        /// <summary>GG-T3152: the body's vein ridges (strength), their cells across the model's longest edge, and their faint
+        /// inner light, the flesh's red-violet dimmed so it glows in the creases without blooming.</summary>
+        private const float BodyVeins = 1f, VeinCells = 7f;
+        private static readonly Color VeinLight = FleshLit * 0.7f;
+
         private static readonly Vector3 StartEuler = new Vector3(15f, 0f, 25f);
         private static readonly Vector3 TumbleRate = new Vector3(3f, 7f, 1.7f); // deg/s about local X, Y, Z
         private const float WobbleDegrees = 4f, WobbleSeconds = 40f;
@@ -60,7 +65,7 @@ namespace Convergence.App
         private ParticleSystem debris, dust;
         /// <summary>GG-T3150: the crystal crust's anchors, computed once, and its material (null without a crust).</summary>
         private CrustAnchor[] anchors;
-        private Material crustMat;
+        private Material crustMat, bodyMat;
         private bool started;
 
         protected override int CullLayer => Layer;
@@ -92,6 +97,7 @@ namespace Convergence.App
                 Resources.Load<Texture2D>("Somnolith/somnolith-satellite-normal-00"), 1f, 3f, 1.5f);
             FitModel(inst, pivot, mat);
             Crust(inst);
+            Veins(inst, mat);
 
             // Camera on +z (view space), looking back at the satellite. Unity is left-handed, so view-space +z = world -z.
             var bloom = BuildCamera("Somnolith", FovDegrees, FillHeight, 5f, -60f, TexSize);
@@ -152,6 +158,25 @@ namespace Convergence.App
             NoShadows(r);
             Debug.Log($"[Somnolith] crust: {anchors.Length} anchors, {clusters} clusters, {mesh.vertexCount} verts, " +
                 $"{mesh.GetIndexCount(0) / 3} tris, {watch.ElapsedMilliseconds} ms");
+        }
+
+        /// <summary>GG-T3152: turns on the body's vein ridges and their pulse, breathing at the crust's own rate on the same
+        /// clock (<see cref="Pose"/>), so the rock and its crystals breathe together.</summary>
+        private void Veins(GameObject inst, Material mat)
+        {
+            float longest = 0f;
+            foreach (var mf in inst.GetComponentsInChildren<MeshFilter>())
+                if (mf.sharedMesh != null)
+                {
+                    var size = mf.sharedMesh.bounds.size;
+                    longest = Mathf.Max(longest, Mathf.Max(size.x, Mathf.Max(size.y, size.z)));
+                }
+            if (longest <= 0f) return;
+            bodyMat = mat;
+            mat.SetFloat("_Veins", BodyVeins);
+            mat.SetFloat("_VeinScale", VeinCells / longest);
+            mat.SetColor("_VeinColor", VeinLight);
+            if (crustMat != null) mat.SetFloat("_Pulse", crustMat.GetFloat("_Breathe"));
         }
 
         /// <summary>View-space direction (+z toward the viewer) to world (Unity's +z points away from this camera).</summary>
@@ -310,6 +335,7 @@ namespace Convergence.App
         {
             pivot.localRotation = PoseAt(t);
             if (crustMat != null) crustMat.SetFloat("_Phase", t);
+            if (bodyMat != null) bodyMat.SetFloat("_Phase", t);
         }
 
         /// <summary>Moves the satellite and its debris on by <paramref name="dt"/> seconds with hand-stepped particles, so
