@@ -27933,6 +27933,902 @@
         "context": "toast: not enough gold for the Blacksmith's next upgrade"
       }
     },
+    "ui:camp-coach/adventure/start": {
+      "key": "ui:camp-coach/adventure/start",
+      "id": "description-ui-camp-coach-adventure-start",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:44a2419528842b718a048775eaca92bef0ae01cb0829b1706e9d0079a6f0f57d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The campaign starts at {stage}.",
+        "context": "camp lesson: the Journey row's first sentence; {stage} is the first stop's name"
+      }
+    },
+    "ui:camp-coach/adventure/text": {
+      "key": "ui:camp-coach/adventure/text",
+      "id": "description-ui-camp-coach-adventure-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3eb22399c54c27971c5fb32a50c8ea3c6556d704999ea7de61a917916a117004",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Journey, in the bar at the bottom, opens the road: its battles and towns in order, with spots to explore between them. Fight marches straight to the next battle.",
+        "context": "camp lesson: the Journey row"
+      }
+    },
+    "ui:camp-coach/adventure/title": {
+      "key": "ui:camp-coach/adventure/title",
+      "id": "description-ui-camp-coach-adventure-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4790ef828aa46932978222a68b057057fda723f679b7c1edaa84e27320276ec8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Journey",
+        "context": "camp lesson title: the Journey row"
+      }
+    },
+    "ui:camp-coach/board/node": {
+      "key": "ui:camp-coach/board/node",
+      "id": "description-ui-camp-coach-board-node",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2e4b950f9822f56f2860bb4db935736adc757522ef92939345c0a6b1f11e5086",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap a node next to your trail to see its route and cost, then Buy route.",
+        "context": "camp coach caption on the skill hexagon board"
+      }
+    },
+    "ui:camp-coach/board/text": {
+      "key": "ui:camp-coach/board/text",
+      "id": "description-ui-camp-coach-board-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:955879a2720d816039352af8ca66942094c2aff05be92f93e70edf007026777a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The {hero} earned a skill point. Every level gives 1 SP, and every node in Talents costs 1. Buy nodes next to the ones the hero owns: passives add stats, ability nodes teach the ability. The Codex explains Talents and its six families.",
+        "context": "camp lesson: a hero has a skill point"
+      }
+    },
+    "ui:camp-coach/board/title": {
+      "key": "ui:camp-coach/board/title",
+      "id": "description-ui-camp-coach-board-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8fa0c5a32ffba8f79284894bfadb09c4d96ae12b2e93b94444a0c1654ac36256",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Skill points",
+        "context": "camp lesson title: a hero has a skill point"
+      }
+    },
+    "ui:camp-coach/bolt/kicker": {
+      "key": "ui:camp-coach/bolt/kicker",
+      "id": "description-ui-camp-coach-bolt-kicker",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a24788d03669f78829009889f56f369025eaabb34721c023659d2b27eef0fec6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Items",
+        "context": "kicker above the tome lesson card"
+      }
+    },
+    "ui:camp-coach/bolt/text": {
+      "key": "ui:camp-coach/bolt/text",
+      "id": "description-ui-camp-coach-bolt-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f11209a69086418700938e92402711a2b764560a4f57418ab6b5dd464ae4ab3f",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The Collector's chest held the {tome}. Read it to the {hero}: she learns {spell}, and the spell goes straight onto her battle bar.",
+        "context": "lesson: read the Collector's tome"
+      }
+    },
+    "ui:camp-coach/bolt/title": {
+      "key": "ui:camp-coach/bolt/title",
+      "id": "description-ui-camp-coach-bolt-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3363df1248cb43ef5eb6abad3874ab3696cc9793ffb159a4472cb728ea7726b8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Read the {tome}",
+        "context": "lesson title: read the Collector's tome"
+      }
+    },
+    "ui:camp-coach/cart-potion": {
+      "key": "ui:camp-coach/cart-potion",
+      "id": "description-ui-camp-coach-cart-potion",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9eaa2dda72128ff3404c292ce9b65e8e0f4ba1ccc1498a76fb4f33d687f5a870",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap + to put a Healing Potion in your cart.",
+        "context": "camp coach caption on the Healing Potion's + button"
+      }
+    },
+    "ui:camp-coach/codex/text": {
+      "key": "ui:camp-coach/codex/text",
+      "id": "description-ui-camp-coach-codex-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:36d188d1185111fb062cffe262c1d539496996c05002ca639cca97e4e1168853",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Places, people, foes and story beats you meet are written into the Codex. A New badge marks the entries you haven't read yet.",
+        "context": "camp lesson: the Codex"
+      }
+    },
+    "ui:camp-coach/codex/title": {
+      "key": "ui:camp-coach/codex/title",
+      "id": "description-ui-camp-coach-codex-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f4a9648ad582c6491b6eded80fc30d39c4c65924a01bb5c6668ccff563840706",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The Codex",
+        "context": "camp lesson title: the Codex"
+      }
+    },
+    "ui:camp-coach/equip/again": {
+      "key": "ui:camp-coach/equip/again",
+      "id": "description-ui-camp-coach-equip-again",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1000027135811b5c72a4c5102243bb05604979ab5441a576ae7dded513e4e09b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap it again to put it on.",
+        "context": "camp coach caption on a piece of gear"
+      }
+    },
+    "ui:camp-coach/equip/compare": {
+      "key": "ui:camp-coach/equip/compare",
+      "id": "description-ui-camp-coach-equip-compare",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:64f6e3646fdd81d2d973e045554fde9e0dc038f5e04a706a5b69c15a6122b590",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap the {item} to compare it.",
+        "context": "camp coach caption on a piece of gear"
+      }
+    },
+    "ui:camp-coach/equip/tap-slot": {
+      "key": "ui:camp-coach/equip/tap-slot",
+      "id": "description-ui-camp-coach-equip-tap-slot",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:434dc1992bc1aeae2db32a8ce611e26fc146cf6a9276083dde5438b80dab0291",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap the {slot} slot.",
+        "context": "camp coach caption on a gear slot"
+      }
+    },
+    "ui:camp-coach/equip/text": {
+      "key": "ui:camp-coach/equip/text",
+      "id": "description-ui-camp-coach-equip-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a7a34120466df466ae5538e9e5e5f3fd8e8e14879ff02fe3893c61c45493d858",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Your {item} fits the {hero}'s empty {slot} slot. Gear in the bag does nothing until a hero wears it.",
+        "context": "camp lesson: wear gear from the bag; {slot} is the slot's name"
+      }
+    },
+    "ui:camp-coach/equip/title": {
+      "key": "ui:camp-coach/equip/title",
+      "id": "description-ui-camp-coach-equip-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:95c93589f2b2701d61740c27ba8fd81b4b31830e7a65895c36e32f49e8c24e46",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Equip gear",
+        "context": "camp lesson title: wear gear from the bag"
+      }
+    },
+    "ui:camp-coach/graduate/ok": {
+      "key": "ui:camp-coach/graduate/ok",
+      "id": "description-ui-camp-coach-graduate-ok",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:95790a463d35eab45d8b78c9917051d9d22e36e6f5452bb0ce4f2489612aee71",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Lead on",
+        "context": "button on the camp card after the training drills"
+      }
+    },
+    "ui:camp-coach/graduate/text": {
+      "key": "ui:camp-coach/graduate/text",
+      "id": "description-ui-camp-coach-graduate-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b1c519fdbb5db2f5ef0fc0fa24230a7a3a805cfef9fdfffa39718b466ba0d738",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Drills done, Commander. The front line holds, the healer mends, and the rest of us hit hard. Say the word and we march.",
+        "context": "camp card after the training drills were played"
+      }
+    },
+    "ui:camp-coach/graduate/text-skipped": {
+      "key": "ui:camp-coach/graduate/text-skipped",
+      "id": "description-ui-camp-coach-graduate-text-skipped",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f75c588aca82a77582f59e5274ad4aac4f96cbaa5720760ec2c438acd63e15ca",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "We know our work, Commander. The front line holds, the healer mends, and the rest of us hit hard. Say the word and we march.",
+        "context": "camp card when the training drills were skipped"
+      }
+    },
+    "ui:camp-coach/graduate/title": {
+      "key": "ui:camp-coach/graduate/title",
+      "id": "description-ui-camp-coach-graduate-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:5121afb0f5ca4376e7c07a6cf1764282fc247fcdf6540a7ff92467d13dca3624",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Your heroes are ready",
+        "context": "camp card after the training drills"
+      }
+    },
+    "ui:camp-coach/kicker": {
+      "key": "ui:camp-coach/kicker",
+      "id": "description-ui-camp-coach-kicker",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:eb01ee489d17d02d58a3309b6dddd6ffd2abdddcdf91e4e1a4606d9e5488df92",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Camp",
+        "context": "kicker above a camp coach lesson card"
+      }
+    },
+    "ui:camp-coach/potion/tap-potion": {
+      "key": "ui:camp-coach/potion/tap-potion",
+      "id": "description-ui-camp-coach-potion-tap-potion",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d57fd9cb9ea4d0882bdaee09a056ed95a1a90450c49c462ce42ad3f3c435b4de",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap the Healing Potion.",
+        "context": "camp coach caption on the Healing Potion"
+      }
+    },
+    "ui:camp-coach/potion/text": {
+      "key": "ui:camp-coach/potion/text",
+      "id": "description-ui-camp-coach-potion-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d4f48e6b032304a94f5bcfa7191c49e2ce7b1a105a8ad71260982d5cdc488193",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "A potion in the bag can't be drunk in battle until it sits on a hero's battle bar. Put the Healing Potion on the {hero}'s bar.",
+        "context": "camp lesson: put a potion on the battle bar"
+      }
+    },
+    "ui:camp-coach/potion/title": {
+      "key": "ui:camp-coach/potion/title",
+      "id": "description-ui-camp-coach-potion-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f6635b65725829f992bb3d438623d2f28299ba9d74f2f2ef27f61793a0d11da1",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Battle items",
+        "context": "camp lesson title: put a potion on the battle bar"
+      }
+    },
+    "ui:camp-coach/repair/all": {
+      "key": "ui:camp-coach/repair/all",
+      "id": "description-ui-camp-coach-repair-all",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:effd6a74fe15b09fa90d94d0ef8cab3de5bbf3b6c96dec627e73e005be05d2b6",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap Repair all to mend every worn piece.",
+        "context": "camp coach caption on Repair all"
+      }
+    },
+    "ui:camp-coach/repair/text": {
+      "key": "ui:camp-coach/repair/text",
+      "id": "description-ui-camp-coach-repair-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e2983f5f5703440aac809dad817fc7e7d4d7b159ef24e20743bde736539f45bc",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The Collector's blows wore your gear down. Edric Vane, the smith who forged that plate, offers to mend it. Worn gear shatters in battle, so repair it while camped or at a settlement.",
+        "context": "camp lesson: repair worn gear"
+      }
+    },
+    "ui:camp-coach/repair/title": {
+      "key": "ui:camp-coach/repair/title",
+      "id": "description-ui-camp-coach-repair-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:1d1dc5cde8ee09e6a4b105692eec1c5acfa0fe76eb9be601106dcfc48e0479ba",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Repair",
+        "context": "camp lesson title: repair worn gear"
+      }
+    },
+    "ui:camp-coach/road/camp-here": {
+      "key": "ui:camp-coach/road/camp-here",
+      "id": "description-ui-camp-coach-road-camp-here",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:cd7ed463eaa328ba0d47a8b6db8e2e39370ee7395b16d3d6f61a3647b68c52d8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Camp here spends a Camp Kit: the party rests to full and eats.",
+        "context": "road coach caption on a spot's Camp here button"
+      }
+    },
+    "ui:camp-coach/road/camp-kit": {
+      "key": "ui:camp-coach/road/camp-kit",
+      "id": "description-ui-camp-coach-road-camp-kit",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9c7332ab76be2b653381b35258034ad53255c2120416fd92e7f3f93a0f9695d3",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "You carry a Camp Kit: make camp where you stand to rest and eat.",
+        "context": "road lesson's last sentence when the party carries a Camp Kit"
+      }
+    },
+    "ui:camp-coach/road/here-battle": {
+      "key": "ui:camp-coach/road/here-battle",
+      "id": "description-ui-camp-coach-road-here-battle",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b5cca2f1344335c4c758e01d4689bdeb16730bcd090347dccea44c06f25108df",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Your party stands here. Tap this battle.",
+        "context": "road coach caption on the battle the party stands at"
+      }
+    },
+    "ui:camp-coach/road/here-spot": {
+      "key": "ui:camp-coach/road/here-spot",
+      "id": "description-ui-camp-coach-road-here-spot",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a15fda740c79b0c93cd3450e982f357bf34f7d8eaf38948d8717a78ce2ac9694",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Your party stands here. Tap this spot.",
+        "context": "road coach caption on the spot the party stands at"
+      }
+    },
+    "ui:camp-coach/road/kicker": {
+      "key": "ui:camp-coach/road/kicker",
+      "id": "description-ui-camp-coach-road-kicker",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a7550b7fef7d8e31b9888b7aa8a8eb647a5a2a87558a5e38c790607d5d3bef0c",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Journey",
+        "context": "kicker above the road lesson card"
+      }
+    },
+    "ui:camp-coach/road/make-camp": {
+      "key": "ui:camp-coach/road/make-camp",
+      "id": "description-ui-camp-coach-road-make-camp",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:59d37b1ccc90c45b5ce2006af51ecb82acfa9e52635b7674c104aab90fa40cfb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Make camp spends a Camp Kit: the party rests to full and eats.",
+        "context": "road coach caption on a battle's Make camp button"
+      }
+    },
+    "ui:camp-coach/road/next-stop": {
+      "key": "ui:camp-coach/road/next-stop",
+      "id": "description-ui-camp-coach-road-next-stop",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:7453a1df580473780cfb68de5e61a6728337127cc27cf57adbbeb8e653bb61a7",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Next stop: {stop}. Tap its bar any time to see what waits there and travel to it.",
+        "context": "road coach caption on the next stop's bar; {stop} is the objective's text"
+      }
+    },
+    "ui:camp-coach/road/text": {
+      "key": "ui:camp-coach/road/text",
+      "id": "description-ui-camp-coach-road-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2f8d19ddcb7d32d8ccf300d3a9afccc13207aadbe0feee264df8f3b90e524b2d",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The road runs top to bottom. The dark bars are its battles and towns; the dots between them are spots to explore. Tap any of them to see what's there and travel to it.",
+        "context": "road lesson"
+      }
+    },
+    "ui:camp-coach/road/title": {
+      "key": "ui:camp-coach/road/title",
+      "id": "description-ui-camp-coach-road-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:dc9350f5964145f8597b92b3038f59332b5042f16229da622b31b2f3b889f9c8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The road",
+        "context": "road lesson title"
+      }
+    },
+    "ui:camp-coach/station/alchemist/text": {
+      "key": "ui:camp-coach/station/alchemist/text",
+      "id": "description-ui-camp-coach-station-alchemist-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:4067aaddc9a550c9a29f78ec9789852ef3e64cd7733a1a3d0b4ae1c8b3f4666a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Potions brewed from battle drops cost far less than the Merchant's.",
+        "context": "camp lesson: the Alchemist joins the caravan"
+      }
+    },
+    "ui:camp-coach/station/alchemist/title": {
+      "key": "ui:camp-coach/station/alchemist/title",
+      "id": "description-ui-camp-coach-station-alchemist-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3f549c7c03fa6be98868a361ea54be3e6492dd22051f47c454c3604c3621bcd8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The Alchemist joined",
+        "context": "camp lesson title: the Alchemist joins the caravan"
+      }
+    },
+    "ui:camp-coach/station/blacksmith/text": {
+      "key": "ui:camp-coach/station/blacksmith/text",
+      "id": "description-ui-camp-coach-station-blacksmith-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d38b0db8d2fe09cf802f0c54afa32e3c6499023eac7bed32b50d03ef8045bdee",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Worn gear shatters in battle. The smith mends it, and later forges weapons and armor from what foes drop.",
+        "context": "camp lesson: the Blacksmith joins the caravan"
+      }
+    },
+    "ui:camp-coach/station/blacksmith/title": {
+      "key": "ui:camp-coach/station/blacksmith/title",
+      "id": "description-ui-camp-coach-station-blacksmith-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:bff46a99ea5b7164bdfbfe2c1ad3cb109fff0be1593bd7c7d8e64625e4d6f0ab",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The Blacksmith joined",
+        "context": "camp lesson title: the Blacksmith joins the caravan"
+      }
+    },
+    "ui:camp-coach/station/enchantress/text": {
+      "key": "ui:camp-coach/station/enchantress/text",
+      "id": "description-ui-camp-coach-station-enchantress-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3b63ebad64d7002bd557d897a3e69d754f48e40da05fb84f376e4c8099b05851",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Runes bound into worn armor give its wearer a lasting passive.",
+        "context": "camp lesson: the Enchantress joins the caravan"
+      }
+    },
+    "ui:camp-coach/station/enchantress/title": {
+      "key": "ui:camp-coach/station/enchantress/title",
+      "id": "description-ui-camp-coach-station-enchantress-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:30b9bedb3c484ce37c3ff069d3c17d7905bc2dbbcc786a949a07bb6c101a0e84",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The Enchantress joined",
+        "context": "camp lesson title: the Enchantress joins the caravan"
+      }
+    },
+    "ui:camp-coach/station/shop/text": {
+      "key": "ui:camp-coach/station/shop/text",
+      "id": "description-ui-camp-coach-station-shop-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0db37124a131134e4138fdba722b778389e2ffc538cbe2292985f06dfa2784a4",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The Merchant who found you at the vault trades from the caravan: potions, gear and bottles for the gold your battles win.",
+        "context": "camp lesson: the Merchant's row"
+      }
+    },
+    "ui:camp-coach/station/shop/title": {
+      "key": "ui:camp-coach/station/shop/title",
+      "id": "description-ui-camp-coach-station-shop-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:449c741e4efd5e826a779b57556d383c1312672a56f30a84d58ab4aa00cf394a",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The Merchant",
+        "context": "camp lesson title: the Merchant's row"
+      }
+    },
+    "ui:camp-coach/station/summon/text": {
+      "key": "ui:camp-coach/station/summon/text",
+      "id": "description-ui-camp-coach-station-summon-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:0c25eb762dc6066411f4258fa5c3e19e6d80a11dbd60480121ea48f59ea568a2",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Draw to call a new hero to the caravan. The odds always show before you pay.",
+        "context": "camp lesson: the Summon Circle opens"
+      }
+    },
+    "ui:camp-coach/station/summon/title": {
+      "key": "ui:camp-coach/station/summon/title",
+      "id": "description-ui-camp-coach-station-summon-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:9df6fd9f4d081ad9dff9aabbbcac4c807e1c5249da63f50380d0eb158443a783",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The Summon Circle is open",
+        "context": "camp lesson title: the Summon Circle opens"
+      }
+    },
+    "ui:camp-coach/sunder/text": {
+      "key": "ui:camp-coach/sunder/text",
+      "id": "description-ui-camp-coach-sunder-text",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a5441fcc71b1ecd510ca50e65c1797c0a5749970e3fde5394dbf0a7069d8ac14",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "The {hero} can learn {skill} free: its node sits next to the start of the {hero}'s trail on the Talents board, and the skill goes straight onto the battle bar.",
+        "context": "camp lesson: learn the first skill free"
+      }
+    },
+    "ui:camp-coach/sunder/title": {
+      "key": "ui:camp-coach/sunder/title",
+      "id": "description-ui-camp-coach-sunder-title",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:90db33dd3636ea8756682d292aa52cfe0369b58f483a37ca7d192803fb4d2489",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Learn {skill}",
+        "context": "camp lesson title: learn the first skill free"
+      }
+    },
+    "ui:camp-coach/tap-abilities": {
+      "key": "ui:camp-coach/tap-abilities",
+      "id": "description-ui-camp-coach-tap-abilities",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:475ebde9c5258d826bd4885ad6209c367b0b514fcb2e823c1f0e41ee7aba4943",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap Abilities.",
+        "context": "camp coach caption on the Abilities tab"
+      }
+    },
+    "ui:camp-coach/tap-buy": {
+      "key": "ui:camp-coach/tap-buy",
+      "id": "description-ui-camp-coach-tap-buy",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2bf01970a605349d9fb88c51a65632a915f93411a80280da6abeb6ad1bacf53b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap Buy.",
+        "context": "camp coach caption on a Buy row or button"
+      }
+    },
+    "ui:camp-coach/tap-equip": {
+      "key": "ui:camp-coach/tap-equip",
+      "id": "description-ui-camp-coach-tap-equip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:38801c1b9b687f178f0431c2dbe12aa6ac835bfa18589f50577e9e1fb9ba6b5e",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap Equip.",
+        "context": "camp coach caption on the Equip tab"
+      }
+    },
+    "ui:camp-coach/tap-heroes": {
+      "key": "ui:camp-coach/tap-heroes",
+      "id": "description-ui-camp-coach-tap-heroes",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:b2c58ef6b91527c5443e151ef4104d6089d13dded143d44b18c6703b936368d0",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap Heroes.",
+        "context": "camp coach caption on the Heroes button"
+      }
+    },
+    "ui:camp-coach/tap-items": {
+      "key": "ui:camp-coach/tap-items",
+      "id": "description-ui-camp-coach-tap-items",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:ddb4c236280c02c7865c615211de8681d9092799057e102e207f1af5c81b75db",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap Items.",
+        "context": "camp coach caption on the Items tab"
+      }
+    },
+    "ui:camp-coach/tap-learn": {
+      "key": "ui:camp-coach/tap-learn",
+      "id": "description-ui-camp-coach-tap-learn",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:8a098911774c7447694d0e52133db66e5a006a307b2a79170a34861fe3546d31",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap Learn.",
+        "context": "camp coach caption on the Learn button"
+      }
+    },
+    "ui:camp-coach/tap-repair": {
+      "key": "ui:camp-coach/tap-repair",
+      "id": "description-ui-camp-coach-tap-repair",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:e636759879832972167c73a985579120afdf991f7139a0a8424887fc89086fab",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap Repair.",
+        "context": "camp coach caption on the Blacksmith's Repair row"
+      }
+    },
+    "ui:camp-coach/tap-skill-hex": {
+      "key": "ui:camp-coach/tap-skill-hex",
+      "id": "description-ui-camp-coach-tap-skill-hex",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:3551221a0686f17c5199a0c85548e381cc3dc70c17349d7f07a02fb7bb87e1cb",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap Skill Hex.",
+        "context": "camp coach caption on the Skill Hex button"
+      }
+    },
+    "ui:camp-coach/tap-slot": {
+      "key": "ui:camp-coach/tap-slot",
+      "id": "description-ui-camp-coach-tap-slot",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f3643638fc43f678d11f0d43acaf0a27251c20978581cc2f71472bb0f1da1263",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap slot {n}.",
+        "context": "camp coach caption on a battle bar slot"
+      }
+    },
+    "ui:camp-coach/tip/armor": {
+      "key": "ui:camp-coach/tip/armor",
+      "id": "description-ui-camp-coach-tip-armor",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:2c2b648428d638650e7c3a4195c0e7b500bfd03993a5b03a7fc67b8633fc8999",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap a piece of worn armor.",
+        "context": "camp station tip caption at the Enchantress"
+      }
+    },
+    "ui:camp-coach/tip/auto-equip": {
+      "key": "ui:camp-coach/tip/auto-equip",
+      "id": "description-ui-camp-coach-tip-auto-equip",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:acb394f2891061c1fa3d8a9e853218f1c093f1f32b2805a868c66e46f87d7605",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap Auto-equip best, then tap again to confirm.",
+        "context": "camp station tip caption on Auto-equip best"
+      }
+    },
+    "ui:camp-coach/tip/draw": {
+      "key": "ui:camp-coach/tip/draw",
+      "id": "description-ui-camp-coach-tip-draw",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f72ff2d14fb9ff1be6b90b37e2e5f65780998843c2dddaf4d4278a9229c01282",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap Draw.",
+        "context": "camp station tip caption at the Summon Circle"
+      }
+    },
+    "ui:camp-coach/tip/here": {
+      "key": "ui:camp-coach/tip/here",
+      "id": "description-ui-camp-coach-tip-here",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:f32c49f3a776da5c04211587f0f4dfabeafa157eea4c5792b7f5bf518784652b",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap here.",
+        "context": "camp station tip caption"
+      }
+    },
+    "ui:camp-coach/tip/mend": {
+      "key": "ui:camp-coach/tip/mend",
+      "id": "description-ui-camp-coach-tip-mend",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:d4631a4806737875a069d3a141034e449615ff4f5f02a55a0845dd2251565118",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap the worn piece to mend it.",
+        "context": "camp station tip caption at the Blacksmith"
+      }
+    },
+    "ui:camp-coach/tip/recipe": {
+      "key": "ui:camp-coach/tip/recipe",
+      "id": "description-ui-camp-coach-tip-recipe",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:851f240fa805669785b640c9784efa14d871833169507bd244d42a9d4356c611",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Tap the recipe to see what goes in.",
+        "context": "camp station tip caption on a recipe"
+      }
+    },
     "ui:coach/ability-bar": {
       "key": "ui:coach/ability-bar",
       "id": "description-ui-coach-ability-bar",
@@ -28099,6 +28995,20 @@
       "payload": {
         "short": "Tap the {unit}: its card shows what it's immune to.",
         "context": "battle coach caption"
+      }
+    },
+    "ui:coach/lesson": {
+      "key": "ui:coach/lesson",
+      "id": "description-ui-coach-lesson",
+      "guid": null,
+      "version": 0,
+      "source": "seed",
+      "hash": "sha256:a343fc553437d9c62cbb26533519fd19f84db6e849847eb40c32b3f99b0c78d8",
+      "about": [],
+      "speakers": [],
+      "payload": {
+        "short": "Lesson",
+        "context": "kicker above a coach lesson card when it names none of its own"
       }
     },
     "ui:coach/lift-cancel": {

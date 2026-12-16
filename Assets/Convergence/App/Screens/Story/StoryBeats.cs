@@ -520,12 +520,12 @@ namespace Convergence.App
             bool Learned() => app.Save != s || s.Hero(Training.LearnHero)?.Known.Contains(Training.LearnSkill) == true;
             CoachWhenShown(screen, s, () => new CoachLesson
             {
-                Id = SunderLesson, Kicker = "Camp", Title = $"Learn {plan.Skill.Name}",
-                Text = $"The {hero} can learn {plan.Skill.Name} free: its node sits next to the start of the {hero}'s trail on the Talents board, and the skill goes straight onto the battle bar.",
+                Id = SunderLesson, Kicker = UiText.Get("camp-coach/kicker"), Title = UiText.Get("camp-coach/sunder/title", ("skill", plan.Skill.Name)),
+                Text = UiText.Get("camp-coach/sunder/text", ("hero", hero), ("skill", plan.Skill.Name)),
                 Image = "Tutorial/" + SunderLesson,
                 Steps = new List<CoachStep>
                 {
-                    new CoachStep { Caption = "Tap Learn.", Element = () => CampTipOverlay.Find(CampTips.CraftButton), Done = Learned },
+                    new CoachStep { Caption = UiText.Get("camp-coach/tap-learn"), Element = () => CampTipOverlay.Find(CampTips.CraftButton), Done = Learned },
                 },
                 Finished = _ =>
                 {
@@ -602,11 +602,11 @@ namespace Convergence.App
             bool Learned() => app.Save != s || s.Hero(BoltHero)?.Known.Contains(BoltSkill) == true;
             CoachWhenShown(screen, s, () => new CoachLesson
             {
-                Id = BoltLesson, Kicker = "Items", Title = $"Read the {tome.Name}",
-                Text = $"The Collector's chest held the {tome.Name}. Read it to the {hero}: she learns {spell}, and the spell goes straight onto her battle bar.",
+                Id = BoltLesson, Kicker = UiText.Get("camp-coach/bolt/kicker"), Title = UiText.Get("camp-coach/bolt/title", ("tome", tome.Name)),
+                Text = UiText.Get("camp-coach/bolt/text", ("tome", tome.Name), ("hero", hero), ("spell", spell)),
                 Steps = new List<CoachStep>
                 {
-                    new CoachStep { Caption = $"Tap the {hero}.", Element = () => CampTipOverlay.Find("teach-" + BoltHero), Done = Learned },
+                    new CoachStep { Caption = UiText.Get("coach/tap-the", ("name", hero)), Element = () => CampTipOverlay.Find("teach-" + BoltHero), Done = Learned },
                 },
                 Finished = _ =>
                 {

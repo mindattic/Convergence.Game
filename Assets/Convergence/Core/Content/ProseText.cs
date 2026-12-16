@@ -232,7 +232,27 @@ namespace Convergence.Core.Content
             "amp/name", "amp/kind", "amp/rule", "amp/charge", "amp/shove", "amp/summary", "pause-dev/kill",
             "pause-dev/win", "pause-dev/heal", "pause-dev/shard", "pause-dev/magic-shard", "pause-dev/shard-combo",
             "pause-dev/mana", "pause-dev/speed", "pause-dev/speed-value", "pause-dev/instant", "pause-dev/instant-on",
-            "pause-dev/instant-off"
+            "pause-dev/instant-off",
+            "coach/lesson", "camp-coach/kicker", "camp-coach/station/shop/title", "camp-coach/station/shop/text",
+            "camp-coach/station/blacksmith/title", "camp-coach/station/blacksmith/text",
+            "camp-coach/station/alchemist/title", "camp-coach/station/alchemist/text",
+            "camp-coach/station/enchantress/title", "camp-coach/station/enchantress/text",
+            "camp-coach/station/summon/title", "camp-coach/station/summon/text", "camp-coach/graduate/title",
+            "camp-coach/graduate/text", "camp-coach/graduate/text-skipped", "camp-coach/graduate/ok",
+            "camp-coach/adventure/title", "camp-coach/adventure/start", "camp-coach/adventure/text",
+            "camp-coach/road/kicker", "camp-coach/road/title", "camp-coach/road/text", "camp-coach/road/camp-kit",
+            "camp-coach/road/next-stop", "camp-coach/road/here-battle", "camp-coach/road/make-camp",
+            "camp-coach/road/here-spot", "camp-coach/road/camp-here", "camp-coach/board/title",
+            "camp-coach/board/text", "camp-coach/board/node", "camp-coach/tap-heroes", "camp-coach/tap-abilities",
+            "camp-coach/tap-skill-hex", "camp-coach/tap-repair", "camp-coach/tap-buy", "camp-coach/tap-items",
+            "camp-coach/tap-equip", "camp-coach/tap-learn", "camp-coach/tap-slot", "camp-coach/cart-potion",
+            "camp-coach/repair/title", "camp-coach/repair/text", "camp-coach/repair/all", "camp-coach/potion/title",
+            "camp-coach/potion/text", "camp-coach/potion/tap-potion", "camp-coach/codex/title",
+            "camp-coach/codex/text", "camp-coach/equip/title", "camp-coach/equip/text", "camp-coach/equip/tap-slot",
+            "camp-coach/equip/compare", "camp-coach/equip/again", "camp-coach/sunder/title", "camp-coach/sunder/text",
+            "camp-coach/bolt/kicker", "camp-coach/bolt/title", "camp-coach/bolt/text", "camp-coach/tip/recipe",
+            "camp-coach/tip/mend", "camp-coach/tip/draw", "camp-coach/tip/auto-equip", "camp-coach/tip/armor",
+            "camp-coach/tip/here"
         };
 
         /// <summary>GG-T936: prefix of a Codex entry's body key, "codex:&lt;kind&gt;/&lt;id&gt;" (<see cref="CodexDef.TextKey"/>).</summary>

@@ -17,26 +17,21 @@ namespace Convergence.App
     {
         private sealed class Station
         {
-            public string Row, Id, Title, Text;
+            public string Row, Id;
             public System.Func<SaveData, bool> Open;
         }
 
         private static readonly Station[] Stations =
         {
-            new Station { Row = "camp-merchant", Id = "shop", Title = "The Merchant",
-                Text = "The Merchant who found you at the vault trades from the caravan: potions, gear and bottles for the gold your battles win.",
+            new Station { Row = "camp-merchant", Id = "shop",
                 Open = s => CampUnlocks.NpcOpen(s, CampNpcs.Merchant) },
-            new Station { Row = "camp-blacksmith", Id = "blacksmith", Title = "The Blacksmith joined",
-                Text = "Worn gear shatters in battle. The smith mends it, and later forges weapons and armor from what foes drop.",
+            new Station { Row = "camp-blacksmith", Id = "blacksmith",
                 Open = s => CampUnlocks.NpcOpen(s, CampNpcs.Blacksmith) },
-            new Station { Row = "camp-alchemist", Id = "alchemist", Title = "The Alchemist joined",
-                Text = "Potions brewed from battle drops cost far less than the Merchant's.",
+            new Station { Row = "camp-alchemist", Id = "alchemist",
                 Open = s => CampUnlocks.NpcOpen(s, CampNpcs.Alchemist) },
-            new Station { Row = "camp-enchantress", Id = "enchantress", Title = "The Enchantress joined",
-                Text = "Runes bound into worn armor give its wearer a lasting passive.",
+            new Station { Row = "camp-enchantress", Id = "enchantress",
                 Open = s => Features.Enchanter && CampUnlocks.NpcOpen(s, CampNpcs.Enchantress) },
-            new Station { Row = "camp-summon-circle", Id = "summon", Title = "The Summon Circle is open",
-                Text = "Draw to call a new hero to the caravan. The odds always show before you pay.",
+            new Station { Row = "camp-summon-circle", Id = "summon",
                 Open = CampUnlocks.SummonOpen },
         };
 
@@ -89,9 +84,9 @@ namespace Convergence.App
             bool lesson = !Coach.Off(s);
             if (!lesson) FinishHubIntro(s);
             string text = Drills.Skipped(s)
-                ? "We know our work, Commander. The front line holds, the healer mends, and the rest of us hit hard. Say the word and we march."
-                : "Drills done, Commander. The front line holds, the healer mends, and the rest of us hit hard. Say the word and we march.";
-            Confirm.Notice("Camp", "Your heroes are ready", text, "Lead on", RowKind.Enter, () =>
+                ? UiText.Get("camp-coach/graduate/text-skipped")
+                : UiText.Get("camp-coach/graduate/text");
+            Confirm.Notice(UiText.Get("camp-coach/kicker"), UiText.Get("camp-coach/graduate/title"), text, UiText.Get("camp-coach/graduate/ok"), RowKind.Enter, () =>
             {
                 if (GameApp.I.Save != s || !lesson) return;
                 if (!AdventureNow(s)) FinishHubIntro(s);
@@ -107,9 +102,8 @@ namespace Convergence.App
             string first = HubScreen.NextStage(c, s) is string id ? c.TryStage(id)?.Name : null;
             return Coach.Run(new CoachLesson
             {
-                Id = AdventureLesson, Kicker = "Camp", Title = "Journey",
-                Text = (first != null ? $"The campaign starts at {first}. " : "") +
-                       "Journey, in the bar at the bottom, opens the road: its battles and towns in order, with spots to explore between them. Fight marches straight to the next battle.",
+                Id = AdventureLesson, Kicker = UiText.Get("camp-coach/kicker"), Title = UiText.Get("camp-coach/adventure/title"),
+                Text = (first != null ? UiText.Get("camp-coach/adventure/start", ("stage", first)) + " " : "") + UiText.Get("camp-coach/adventure/text"),
                 Image = "Tutorial/" + AdventureLesson,
                 Steps = TapSteps(s, row),
                 Finished = _ => { if (GameApp.I.Save == s) FinishHubIntro(s); },
@@ -128,7 +122,7 @@ namespace Convergence.App
                 if (shop) steps.AddRange(PotionBuySteps(GameApp.I.Content, s));
                 Coach.Run(new CoachLesson
                 {
-                    Id = "hub-" + st.Id, Kicker = "Camp", Title = st.Title, Text = st.Text, Image = "Tutorial/hub-" + st.Id,
+                    Id = "hub-" + st.Id, Kicker = UiText.Get("camp-coach/kicker"), Title = UiText.Get("camp-coach/station/" + st.Id + "/title"), Text = UiText.Get("camp-coach/station/" + st.Id + "/text"), Image = "Tutorial/hub-" + st.Id,
                     Steps = steps,
                     // GG-T2372: the purchase is taught: the Buy list's own + / Buy tip would only repeat it.
                     Finished = !shop ? (System.Action<CoachEnd>)null : how =>
@@ -170,8 +164,8 @@ namespace Convergence.App
                 && Codex.UnreadCount(GameApp.I.Content, s) > 0 && CampTipOverlay.Find("camp-codex") != null)
                 Coach.Run(new CoachLesson
                 {
-                    Id = CodexLesson, Kicker = "Camp", Title = "The Codex",
-                    Text = "Places, people, foes and story beats you meet are written into the Codex. A New badge marks the entries you haven't read yet.",
+                    Id = CodexLesson, Kicker = UiText.Get("camp-coach/kicker"), Title = UiText.Get("camp-coach/codex/title"),
+                    Text = UiText.Get("camp-coach/codex/text"),
                     Image = "Tutorial/" + CodexLesson,
                     Steps = TapSteps(s, "camp-codex"),
                 });
@@ -224,7 +218,7 @@ namespace Convergence.App
                 string bar = "travel-major-" + next.RoadKey, key = next.RoadKey;
                 steps.Add(new CoachStep
                 {
-                    Caption = $"Next stop: {next.Text}. Tap its bar any time to see what waits there and travel to it.",
+                    Caption = UiText.Get("camp-coach/road/next-stop", ("stop", next.Text)),
                     Element = () => OnRoad() ? CampTipOverlay.Find(bar) : null,
                     Enter = () => road.ScrollToStop(key), Info = true,
                 });
@@ -243,13 +237,13 @@ namespace Convergence.App
                     string bar = "travel-major-" + m.Key;
                     steps.Add(new CoachStep
                     {
-                        Caption = "Your party stands here. Tap this battle.",
+                        Caption = UiText.Get("camp-coach/road/here-battle"),
                         Element = () => OnRoad() ? CampTipOverlay.Find(bar) : null,
                         Enter = () => road.ScrollToStop(at), Done = () => road.BarSheetOpen,
                     });
                     steps.Add(new CoachStep
                     {
-                        Caption = "Make camp spends a Camp Kit: the party rests to full and eats.",
+                        Caption = UiText.Get("camp-coach/road/make-camp"),
                         Element = () => road.BarSheetOpen ? InSheet("travel-bar-camp") : null, Info = true,
                     });
                 }
@@ -260,13 +254,13 @@ namespace Convergence.App
                     string dot = "travel-dot-" + d.Id;
                     steps.Add(new CoachStep
                     {
-                        Caption = "Your party stands here. Tap this spot.",
+                        Caption = UiText.Get("camp-coach/road/here-spot"),
                         Element = () => OnRoad() ? CampTipOverlay.Find(dot) : null,
                         Enter = () => road.ScrollToStop(at), Done = () => road.DotSheetOpen,
                     });
                     steps.Add(new CoachStep
                     {
-                        Caption = "Camp here spends a Camp Kit: the party rests to full and eats.",
+                        Caption = UiText.Get("camp-coach/road/camp-here"),
                         Element = () => road.DotSheetOpen ? InSheet("travel-dot-camp") : null, Info = true,
                     });
                 }
@@ -274,9 +268,9 @@ namespace Convergence.App
 
             return new CoachLesson
             {
-                Id = RoadLesson, Kicker = "Journey", Title = "The road",
-                Text = "The road runs top to bottom. The dark bars are its battles and towns; the dots between them are spots to explore. Tap any of them to see what's there and travel to it." +
-                       (camp ? " You carry a Camp Kit: make camp where you stand to rest and eat." : ""),
+                Id = RoadLesson, Kicker = UiText.Get("camp-coach/road/kicker"), Title = UiText.Get("camp-coach/road/title"),
+                Text = UiText.Get("camp-coach/road/text") +
+                       (camp ? " " + UiText.Get("camp-coach/road/camp-kit") : ""),
                 Image = "Tutorial/" + RoadLesson,
                 Steps = steps,
             };
@@ -288,13 +282,13 @@ namespace Convergence.App
         {
             var group = CampMenu.Build(GameApp.I.Content, s, GameApp.I.Settings).FirstOrDefault(d => HubScreen.TileName(d) == row)?.Group;
             if (group != CampGroup.Craft && group != CampGroup.Journal)
-                return new List<CoachStep> { new CoachStep { Caption = $"Tap {NavLabel(row) ?? Label(row)}.", Element = () => CampTipOverlay.Find(row) } };
+                return new List<CoachStep> { new CoachStep { Caption = UiText.Get("coach/tap", ("name", NavLabel(row) ?? Label(row))), Element = () => CampTipOverlay.Find(row) } };
             string name = group == CampGroup.Craft ? "Craft" : "Journal", page = "camp-group-" + name.ToLowerInvariant();
             bool OnGroup() => GameApp.I.Router.Current is CampGroupScreen g && g.Id == page;
             return new List<CoachStep>
             {
-                new CoachStep { Caption = $"Tap {name}.", Element = () => CampTipOverlay.Find("camp-" + name.ToLowerInvariant()), Done = OnGroup },
-                new CoachStep { Caption = $"Tap {Label(row)}.", Element = () => OnGroup() ? CampTipOverlay.Find(row) : null },
+                new CoachStep { Caption = UiText.Get("coach/tap", ("name", name)), Element = () => CampTipOverlay.Find("camp-" + name.ToLowerInvariant()), Done = OnGroup },
+                new CoachStep { Caption = UiText.Get("coach/tap", ("name", Label(row))), Element = () => OnGroup() ? CampTipOverlay.Find(row) : null },
             };
         }
 
@@ -312,20 +306,19 @@ namespace Convergence.App
             bool OnAbilities() => GameApp.I.Router.Current is HeroScreen hs && hs.Id == "abilities" || GameApp.I.Router.Current is SkillHexScreen;
             return new CoachLesson
             {
-                Id = BoardLesson, Kicker = "Camp", Title = "Skill points",
-                Text = $"The {hero} earned a skill point. Every level gives 1 SP, and every node in Talents costs 1. " +
-                       "Buy nodes next to the ones the hero owns: passives add stats, ability nodes teach the ability. The Codex explains Talents and its six families.",
+                Id = BoardLesson, Kicker = UiText.Get("camp-coach/kicker"), Title = UiText.Get("camp-coach/board/title"),
+                Text = UiText.Get("camp-coach/board/text", ("hero", hero)),
                 Image = "Tutorial/" + BoardLesson,
                 Steps = new List<CoachStep>
                 {
-                    new CoachStep { Caption = "Tap Heroes.", Element = () => CampTipOverlay.Find("camp-heroes"),
+                    new CoachStep { Caption = UiText.Get("camp-coach/tap-heroes"), Element = () => CampTipOverlay.Find("camp-heroes"),
                         Done = () => GameApp.I.Router.Current is HeroScreen },
-                    new CoachStep { Caption = "Tap Abilities.", Element = () => CampTipOverlay.Find("tab-abilities"), Done = OnAbilities },
-                    new CoachStep { Caption = $"Tap the {hero}.", Element = () => CampTipOverlay.Find("hero-pick-" + id),
+                    new CoachStep { Caption = UiText.Get("camp-coach/tap-abilities"), Element = () => CampTipOverlay.Find("tab-abilities"), Done = OnAbilities },
+                    new CoachStep { Caption = UiText.Get("coach/tap-the", ("name", hero)), Element = () => CampTipOverlay.Find("hero-pick-" + id),
                         Done = () => GameApp.I.Router.Current is HeroScreen hs && hs.Id == "abilities" && hs.HeroId == id || GameApp.I.Router.Current is SkillHexScreen sx && sx.HeroId == id },
-                    new CoachStep { Caption = "Tap Skill Hex.", Element = () => CampTipOverlay.Find("abilities-skillhex"),
+                    new CoachStep { Caption = UiText.Get("camp-coach/tap-skill-hex"), Element = () => CampTipOverlay.Find("abilities-skillhex"),
                         Done = () => GameApp.I.Router.Current is SkillHexScreen },
-                    new CoachStep { Caption = "Tap a node next to your trail to see its route and cost, then Buy route.",
+                    new CoachStep { Caption = UiText.Get("camp-coach/board/node"),
                         Element = () => CampTipOverlay.Find("hex-board"), Info = true },
                 },
             };
@@ -348,18 +341,18 @@ namespace Convergence.App
                 ? TapSteps(s, "camp-blacksmith")
                 : new List<CoachStep>();
             if (steps.Count > 0)
-                steps.Add(new CoachStep { Caption = "Tap Repair.", Element = () => CampTipOverlay.Find("vendor-" + BlacksmithPage.RepairRow), Done = OnRepair });
+                steps.Add(new CoachStep { Caption = UiText.Get("camp-coach/tap-repair"), Element = () => CampTipOverlay.Find("vendor-" + BlacksmithPage.RepairRow), Done = OnRepair });
             steps.Add(new CoachStep
             {
-                Caption = "Tap Repair all to mend every worn piece.",
+                Caption = UiText.Get("camp-coach/repair/all"),
                 Element = () => OnRepair() ? CampTipOverlay.Find(BlacksmithScreen.RepairAllButton) : null,
                 // Not joined yet: Edric comes to the party himself, so his Repair tab opens without a Camp row.
                 Enter = steps.Count > 0 ? null : () => { if (!OnRepair()) GameApp.I.Router.Push(new BlacksmithScreen()); },
             });
             return new CoachLesson
             {
-                Id = RepairLesson, Kicker = "Camp", Title = "Repair",
-                Text = "The Collector's blows wore your gear down. Edric Vane, the smith who forged that plate, offers to mend it. Worn gear shatters in battle, so repair it while camped or at a settlement.",
+                Id = RepairLesson, Kicker = UiText.Get("camp-coach/kicker"), Title = UiText.Get("camp-coach/repair/title"),
+                Text = UiText.Get("camp-coach/repair/text"),
                 Image = "Tutorial/" + RepairLesson,
                 Steps = steps,
                 // The repair is taught: the Blacksmith's own Repair tip would only repeat it.
@@ -384,11 +377,11 @@ namespace Convergence.App
             int before = 0;
             return new List<CoachStep>
             {
-                new CoachStep { Caption = "Tap Buy.", Element = () => GameApp.I.Router.Current is MerchantPage ? CampTipOverlay.Find("vendor-" + VendorMenu.Buy) : null,
+                new CoachStep { Caption = UiText.Get("camp-coach/tap-buy"), Element = () => GameApp.I.Router.Current is MerchantPage ? CampTipOverlay.Find("vendor-" + VendorMenu.Buy) : null,
                     Done = OnBuy },
-                new CoachStep { Caption = "Tap + to put a Healing Potion in your cart.", Element = () => OnBuy() ? CampTipOverlay.Find("cart-plus-" + PotionId) : null,
+                new CoachStep { Caption = UiText.Get("camp-coach/cart-potion"), Element = () => OnBuy() ? CampTipOverlay.Find("cart-plus-" + PotionId) : null,
                     Valid = () => potion != null && s.Gold >= potion.BaseCost && Shop.MaxBuy(s, potion) > 0 },
-                new CoachStep { Caption = "Tap Buy.", Element = () => OnBuy() ? CampTipOverlay.Find("shop-commit") : null,
+                new CoachStep { Caption = UiText.Get("camp-coach/tap-buy"), Element = () => OnBuy() ? CampTipOverlay.Find("shop-commit") : null,
                     Enter = () => before = s.Count(PotionId), Done = () => s.Count(PotionId) > before },
             };
         }
@@ -415,18 +408,18 @@ namespace Convergence.App
             bool OnHero() => OnAbilities() && GameApp.I.Router.Current is HeroScreen hs && hs.HeroId == id;
             return new CoachLesson
             {
-                Id = PotionLesson, Kicker = "Camp", Title = "Battle items",
-                Text = $"A potion in the bag can't be drunk in battle until it sits on a hero's battle bar. Put the Healing Potion on the {hero}'s bar.",
+                Id = PotionLesson, Kicker = UiText.Get("camp-coach/kicker"), Title = UiText.Get("camp-coach/potion/title"),
+                Text = UiText.Get("camp-coach/potion/text", ("hero", hero)),
                 Image = "Tutorial/" + PotionLesson,
                 Steps = new List<CoachStep>
                 {
-                    new CoachStep { Caption = "Tap Heroes.", Element = () => CampTipOverlay.Find("camp-heroes"),
+                    new CoachStep { Caption = UiText.Get("camp-coach/tap-heroes"), Element = () => CampTipOverlay.Find("camp-heroes"),
                         Done = () => GameApp.I.Router.Current is HeroScreen },
-                    new CoachStep { Caption = "Tap Abilities.", Element = () => CampTipOverlay.Find("tab-abilities"), Done = OnAbilities },
-                    new CoachStep { Caption = $"Tap the {hero}.", Element = () => CampTipOverlay.Find("hero-pick-" + id), Done = OnHero },
-                    new CoachStep { Caption = $"Tap slot {barSlot + 1}.", Element = () => OnHero() ? CampTipOverlay.Find("bar-slot-" + barSlot) : null },
-                    new CoachStep { Caption = "Tap Items.", Element = () => OnHero() ? CampTipOverlay.Find("tab-items") : null },
-                    new CoachStep { Caption = "Tap the Healing Potion.", Element = () => OnHero() ? CampTipOverlay.Find("item-" + PotionId) : null,
+                    new CoachStep { Caption = UiText.Get("camp-coach/tap-abilities"), Element = () => CampTipOverlay.Find("tab-abilities"), Done = OnAbilities },
+                    new CoachStep { Caption = UiText.Get("coach/tap-the", ("name", hero)), Element = () => CampTipOverlay.Find("hero-pick-" + id), Done = OnHero },
+                    new CoachStep { Caption = UiText.Get("camp-coach/tap-slot", ("n", barSlot + 1)), Element = () => OnHero() ? CampTipOverlay.Find("bar-slot-" + barSlot) : null },
+                    new CoachStep { Caption = UiText.Get("camp-coach/tap-items"), Element = () => OnHero() ? CampTipOverlay.Find("tab-items") : null },
+                    new CoachStep { Caption = UiText.Get("camp-coach/potion/tap-potion"), Element = () => OnHero() ? CampTipOverlay.Find("item-" + PotionId) : null,
                         Done = () => h.Bar.Contains("item:" + PotionId) },
                 },
             };
@@ -466,19 +459,19 @@ namespace Convergence.App
             bool OnEquip() => GameApp.I.Router.Current is HeroScreen hs && hs.Id == "equip";
             return new CoachLesson
             {
-                Id = "equip", Kicker = "Camp", Title = "Equip gear",
-                Text = $"Your {item.Name} fits the {hero}'s empty {slotName} slot. Gear in the bag does nothing until a hero wears it.",
+                Id = "equip", Kicker = UiText.Get("camp-coach/kicker"), Title = UiText.Get("camp-coach/equip/title"),
+                Text = UiText.Get("camp-coach/equip/text", ("item", item.Name), ("hero", hero), ("slot", slotName)),
                 Image = "Tutorial/equip",
                 Steps = new List<CoachStep>
                 {
-                    new CoachStep { Caption = "Tap Heroes.", Element = () => CampTipOverlay.Find("camp-heroes"),
+                    new CoachStep { Caption = UiText.Get("camp-coach/tap-heroes"), Element = () => CampTipOverlay.Find("camp-heroes"),
                         Done = () => GameApp.I.Router.Current is HeroScreen },
-                    new CoachStep { Caption = "Tap Equip.", Element = () => CampTipOverlay.Find("tab-equip"), Done = OnEquip },
-                    new CoachStep { Caption = $"Tap the {hero}.", Element = () => CampTipOverlay.Find("hero-pick-" + id),
+                    new CoachStep { Caption = UiText.Get("camp-coach/tap-equip"), Element = () => CampTipOverlay.Find("tab-equip"), Done = OnEquip },
+                    new CoachStep { Caption = UiText.Get("coach/tap-the", ("name", hero)), Element = () => CampTipOverlay.Find("hero-pick-" + id),
                         Done = () => OnEquip() && GameApp.I.Router.Current is HeroScreen hs && hs.HeroId == id },
-                    new CoachStep { Caption = $"Tap the {slotName} slot.", Element = () => CampTipOverlay.Find("equip-slot-" + slot) },
-                    new CoachStep { Caption = $"Tap the {item.Name} to compare it.", Element = () => CampTipOverlay.Find("equip-ok-" + item.Id) },
-                    new CoachStep { Caption = "Tap it again to put it on.", Element = () => CampTipOverlay.Find("equip-ok-" + item.Id),
+                    new CoachStep { Caption = UiText.Get("camp-coach/equip/tap-slot", ("slot", slotName)), Element = () => CampTipOverlay.Find("equip-slot-" + slot) },
+                    new CoachStep { Caption = UiText.Get("camp-coach/equip/compare", ("item", item.Name)), Element = () => CampTipOverlay.Find("equip-ok-" + item.Id) },
+                    new CoachStep { Caption = UiText.Get("camp-coach/equip/again"), Element = () => CampTipOverlay.Find("equip-ok-" + item.Id),
                         Done = () => Equipment.Equipped(h, slot) == item.Id },
                 },
             };

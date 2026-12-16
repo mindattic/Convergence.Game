@@ -45,7 +45,7 @@ namespace Convergence.App
             Coach.Run(new CoachLesson
             {
                 Id = "camp-" + tip.Station,
-                Kicker = "Camp",
+                Kicker = UiText.Get("camp-coach/kicker"),
                 Title = tip.Title,
                 Text = tip.Text,
                 Image = "Tutorial/camp-" + tip.Station,
@@ -107,20 +107,20 @@ namespace Convergence.App
             string verb = Verb(tip.Station);
             if (tip.Station == "shop")
             {
-                steps.Add(Tap(tip.Target, "Tap + to put a Healing Potion in your cart."));
-                steps.Add(Tap("shop-commit", "Tap Buy."));
+                steps.Add(Tap(tip.Target, UiText.Get("camp-coach/cart-potion")));
+                steps.Add(Tap("shop-commit", UiText.Get("camp-coach/tap-buy")));
             }
             else if (tip.Target.StartsWith(CampTips.RecipeRowPrefix) || tip.Target.StartsWith(ArmorEnchanting.EnchantRowPrefix))
             {
-                steps.Add(Tap(tip.Target, "Tap the recipe to see what goes in."));
-                steps.Add(Tap(CampTips.CraftButton, $"Tap {verb}."));
+                steps.Add(Tap(tip.Target, UiText.Get("camp-coach/tip/recipe")));
+                steps.Add(Tap(CampTips.CraftButton, UiText.Get("coach/tap", ("name", verb))));
             }
-            else if (tip.Target == CampTips.CraftButton) steps.Add(Tap(CampTips.CraftButton, $"Tap {verb}."));
-            else if (tip.Station == "blacksmith") steps.Add(Tap(tip.Target, "Tap the worn piece to mend it."));
-            else if (tip.Station == "summon") steps.Add(Tap(tip.Target, "Tap Draw."));
-            else if (tip.Station == CampTips.AutoEquipTipStation) steps.Add(Tap(tip.Target, "Tap Auto-equip best, then tap again to confirm."));
-            else if (tip.Station == "enchantress") steps.Add(Tap(tip.Target, "Tap a piece of worn armor."));
-            else steps.Add(Tap(tip.Target, "Tap here."));
+            else if (tip.Target == CampTips.CraftButton) steps.Add(Tap(CampTips.CraftButton, UiText.Get("coach/tap", ("name", verb))));
+            else if (tip.Station == "blacksmith") steps.Add(Tap(tip.Target, UiText.Get("camp-coach/tip/mend")));
+            else if (tip.Station == "summon") steps.Add(Tap(tip.Target, UiText.Get("camp-coach/tip/draw")));
+            else if (tip.Station == CampTips.AutoEquipTipStation) steps.Add(Tap(tip.Target, UiText.Get("camp-coach/tip/auto-equip")));
+            else if (tip.Station == "enchantress") steps.Add(Tap(tip.Target, UiText.Get("camp-coach/tip/armor")));
+            else steps.Add(Tap(tip.Target, UiText.Get("camp-coach/tip/here")));
             return steps;
         }
     }

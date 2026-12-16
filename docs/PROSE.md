@@ -157,7 +157,9 @@ PassiveName/PassiveDescription, caravan Description and level text, pickups, bou
 The battle tutorial's lessons are `ui:tutorial/<lesson>/title|short|text|example|hint` (GG-T3161); its system popups
 `ui:tutorial/system/<id>/title|text`, its chrome (`tutorial/lesson-of`, `drill-of`, `next-wave`, `got-it`, `next`,
 `skip`, `new`), the battle coach captions `ui:coach/*`, the Power Amplifier card `ui:amp/*` and the pause menu's dev
-rows `ui:pause-dev/*` (GG-T3162). The camp coach's lessons and captions still wait to move.
+rows `ui:pause-dev/*` (GG-T3162). The camp coach is `ui:camp-coach/*` (station, graduation, Journey, road,
+Skill points, repair, potion, Codex, equip, Sunder and tome lessons, their captions and the camp station tips;
+`camp-coach/station/<id>/title|text`), with the default lesson kicker `ui:coach/lesson` (GG-T3163).
 
 **Conversations carry words and shape only.** Node ids, `next`, and choice order are kept so the game can join the text
 back onto its own records. Triggers, conditions, effects, speaker classes and portraits stay in dialogues.json.

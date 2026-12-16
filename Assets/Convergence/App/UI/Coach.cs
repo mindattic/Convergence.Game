@@ -41,7 +41,7 @@ namespace Convergence.App
     {
         /// <summary>The save flag suffix ("lesson:&lt;Id&gt;") and the lesson image's name (Resources/Tutorial/&lt;Id&gt;.png).</summary>
         public string Id;
-        public string Kicker = "Lesson";
+        public string Kicker = UiText.Get("coach/lesson");
         public string Title, Text;
         /// <summary>Image resource override (default "Tutorial/" + Id; the file is &lt;folder&gt;/&lt;name&gt;-00, GG-T561); a missing
         /// image is simply left out.</summary>
