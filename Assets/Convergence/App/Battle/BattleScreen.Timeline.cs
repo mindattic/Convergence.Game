@@ -52,10 +52,11 @@ namespace Convergence.App
         private const float ReadyBeatSlow = 1.6f;
         /// <summary>GG-T669: one beat at full strength.</summary>
         private const float ImminentBeat = Timing.Emphasis;
-        private const float ImminentHaloFloor = 0.55f, ImminentHaloSwell = 0.1f;
-        /// <summary>GG-T3118, GG-T3120: the NOW slot's and the bar icons' glow is a slim diamond rim this far off its diamond,
-        /// never a radial blob.</summary>
-        private const float SlotRimGap = 4f, SlotRimWidth = 4f;
+        /// <summary>GG-T3121: a diamond has one outline, its own frame in its owner's colour; the glow lifts that frame toward
+        /// white by up to this share on each beat (no second rim, no gold next-actor frame).</summary>
+        private const float GlowLift = 0.6f;
+        /// <summary>GG-T3121: the least clear track between two bar diamonds; ones closer in time spread right to keep it.</summary>
+        private const float IconGap = 6f;
         private const float ImminentFillFloor = 0.22f, ImminentFillSwing = 0.38f;
         private const float ImminentBorder = 6f, ImminentBorderSwing = 4f;
         /// <summary>GG-T672: eased ramp (0..1] for each drawn enemy-owned icon past <see cref="ReadyRampStart"/>.</summary>
@@ -67,8 +68,9 @@ namespace Convergence.App
         private readonly List<int> phaseDrop = new List<int>();
         private float lastPulseTime = -1f;
 
-        /// <summary>x of the "acts now" end of the track (u = 0): an icon there touches the prominence slot.</summary>
-        private static float TrackX0 => Fit.Edge + SlotSpan + Space.S16 + IconSpan / 2f;
+        /// <summary>x of the "acts now" end of the track (u = 0): GG-T3121: an icon there, lifted and
+        /// wearing its selection ring, stays clear of the prominence slot wearing its own.</summary>
+        private static float TrackX0 => Fit.Edge + SlotSpan + Space.S48 + IconSpan / 2f;
         /// <summary>x of u = 1 (BarSeconds away): an icon there ends a gutter short of the recovery tray.</summary>
         private static float TrackX1 => TrayX0 - 2 * Space.TargetHalfGap - IconSpan / 2f; // GG-T2403: R7's gap from the tray
 
@@ -88,12 +90,12 @@ namespace Convergence.App
         private static float TrayX0 => TrayX1 - TrayW;
         private static float XOfU(float u) => TrackX0 + Mathf.Clamp01(u) * (TrackX1 - TrackX0);
 
-        private VisualElement timelineFrame, timelineBar, timelineIcons, timelineSlot, slotFrame, slotHalo, slotSel;
+        private VisualElement timelineFrame, timelineBar, timelineIcons, timelineSlot, slotFrame, slotSocket, slotSel;
         private Label slotTime;
         private readonly List<(VisualElement d, float side, float seconds)> delimiters = new List<(VisualElement, float, float)>();
         private readonly Dictionary<int, VisualElement> timelineIconViews = new Dictionary<int, VisualElement>();
-        /// <summary>Each icon's rim and selection ring, held so the 30 Hz pulse doesn't query the tree for them every beat.</summary>
-        private readonly Dictionary<int, (VisualElement rim, VisualElement sel)> iconPulseParts = new Dictionary<int, (VisualElement, VisualElement)>();
+        /// <summary>Each icon's frame and selection ring, held so the 30 Hz pulse doesn't query the tree for them every beat.</summary>
+        private readonly Dictionary<int, (VisualElement frame, VisualElement sel)> iconPulseParts = new Dictionary<int, (VisualElement, VisualElement)>();
         /// <summary>What the bar draws right now: the state's entries plus in-flight cast ghosts, minus casts whose
         /// CastQueued beat hasn't played yet and icons whose owner isn't on the board (yet / any more).</summary>
         private readonly Dictionary<int, TimelineEntry> drawn = new Dictionary<int, TimelineEntry>();
@@ -275,10 +277,10 @@ namespace Convergence.App
             timelineSlot.style.width = timelineSlot.style.height = SlotSpan;
             timelineSlot.style.left = Fit.Edge; timelineSlot.style.top = TrackY - SlotSpan / 2f;
             frame.Add(timelineSlot);
-            slotHalo = DiamondRim(timelineSlot, "tl-slot-rim", SlotSide + 12f, Radius.R8, SlotSpan);
-            var socket = DiamondPart(timelineSlot, "tl-socket", SlotSide + 12f, SlotSpan);
-            socket.style.backgroundColor = Palette.Ink.WithA(0.7f);
-            SetBorder(socket, Radius.R8, 3f, Palette.Gold.WithA(0.9f));
+            // GG-T3121: the gold socket marks the empty slot; it hides under a diamond, so the slot shows one outline.
+            slotSocket = DiamondPart(timelineSlot, "tl-socket", SlotSide + 12f, SlotSpan);
+            slotSocket.style.backgroundColor = Palette.Ink.WithA(0.7f);
+            SetBorder(slotSocket, Radius.R8, 3f, Palette.Gold.WithA(0.9f));
             slotSel = SelectionRing(timelineSlot, SlotSide, Radius.R8, 13f, SlotSpan);
             slotFrame = DiamondPart(timelineSlot, "tl-frame", SlotSide, SlotSpan);
             slotFrame.style.backgroundColor = Palette.Ink;
@@ -470,18 +472,13 @@ namespace Convergence.App
             return d;
         }
 
-        /// <summary>The slim rim that glows <see cref="SlotRimGap"/> outside a diamond <paramref name="side"/> wide with corners
-        /// of <paramref name="radius"/>, parallel to it; hidden until its owner closes in. Its colour is its border's.</summary>
-        private static VisualElement DiamondRim(VisualElement host, string name, float side, float radius, float span)
+        /// <summary>GG-T3121: a diamond frame's one outline in its colour <paramref name="c"/>, lifted toward white by
+        /// <paramref name="glow"/> (0..1) as its owner closes in.</summary>
+        private static void GlowFrame(VisualElement frame, Color c, float glow)
         {
-            var rim = DiamondPart(host, name, side + 2f * (SlotRimGap + SlotRimWidth), span);
-            SetBorder(rim, Radius.Offset(radius, SlotRimGap + SlotRimWidth), SlotRimWidth, Palette.Gold);
-            rim.style.opacity = 0f;
-            return rim;
+            var g = Color.Lerp(c, Palette.White, GlowLift * Mathf.Clamp01(glow));
+            frame.style.borderTopColor = frame.style.borderBottomColor = frame.style.borderLeftColor = frame.style.borderRightColor = g;
         }
-
-        private static void TintRim(VisualElement rim, Color c) =>
-            rim.style.borderTopColor = rim.style.borderBottomColor = rim.style.borderLeftColor = rim.style.borderRightColor = c;
 
         /// <summary>
         /// Fills a diamond frame with its art, counter-rotated −45° so it stands upright. The art square is the frame's
@@ -587,14 +584,13 @@ namespace Convergence.App
             icon.style.flexShrink = 0;
             icon.style.width = icon.style.height = IconSpan;
             icon.style.top = TrackY - IconSpan / 2f; // centred on the line
-            iconPulseParts[e.Id] = (DiamondRim(icon, "tl-rim", IconSide, Radius.R5, IconSpan), SelectionRing(icon, IconSide, Radius.R5, 8f, IconSpan));
+            var sel = SelectionRing(icon, IconSide, Radius.R5, 8f, IconSpan);
             var frame = DiamondPart(icon, "tl-frame", IconSide, IconSpan);
             frame.style.backgroundColor = Palette.Ink; // opaque, so the track never shows through
             frame.style.overflow = Overflow.Hidden;
             SetBorder(frame, Radius.R5, IconBorder, EntryColor(e));
             SetDiamondArt(frame, IconSide, IconBorder, e);
-            // GG-T1071, GG-T2437: the diamond's back face, shown only while a spin has it facing away (CardFlip).
-            frame.Add(CardBack.Create("tl-back", EntryColor(e), IconBorder, hostTurned: true));
+            iconPulseParts[e.Id] = (frame, sel);
             if (e.Kind == TimelineKind.Turn) icon.Add(new RecoverRing(IconSpan));
             if (e.Kind == TimelineKind.Turn && State.UnitById(e.OwnerId) is Unit boss && boss.Team == Team.Enemy && boss.IsBossLike) BossTag(icon);
             AttachTimelineInspect(icon, e);
@@ -692,7 +688,7 @@ namespace Convergence.App
         private bool Halted(TimelineEntry e) => State.UnitById(e.OwnerId) is Unit o && o.IsTimelineHalted;
 
         /// <summary>
-        /// Picks the next actor (lowest u that can move; ties as the engine resolves them), rings it gold and lifts it,
+        /// Picks the next actor (lowest u that can move; ties as the engine resolves them), lifts it,
         /// fills the prominence slot, and records each icon's approach glow (0 outside <see cref="ApproachSeconds"/>,
         /// 1 at the left edge). New arrivals into the slot and new glows each make a sound.
         /// </summary>
@@ -712,12 +708,8 @@ namespace Convergence.App
             bool newGlow = false;
             foreach (var e in drawn.Values)
             {
-                if (!timelineIconViews.TryGetValue(e.Id, out var icon)) continue;
-                bool isNext = e.Id == nextActorEntry;
-                var c = EntryColor(e);
-                var frame = icon.Q("tl-frame");
-                if (frame != null) SetBorder(frame, Radius.R5, isNext ? IconBorder + 1f : IconBorder, isNext ? Palette.Gold : c);
-                icon.EnableInClassList("tl-next", isNext); // its scale is LayoutIcons' (the tray shrinks it)
+                if (!timelineIconViews.ContainsKey(e.Id)) continue;
+                var c = EntryColor(e); // GG-T3121: the frame keeps it (PulseTimeline glows it); the next actor reads by its size
                 float k = Halted(e) || inTray.Contains(e.Id) ? 0f : Mathf.Clamp01(1f - at[e.Id] * BattleConfig.BarSeconds / ApproachSeconds);
                 approach[e.Id] = (c, k);
                 float r = Halted(e) || inTray.Contains(e.Id) ? 0f : ReadyRamp(e, at);
@@ -779,6 +771,7 @@ namespace Convergence.App
                 if (you) SetYouArt(slotFrame, SlotSide, SlotBorder);
                 else SetDiamondArt(slotFrame, SlotSide, SlotBorder, e);
                 slotFrame.style.display = e != null || you ? DisplayStyle.Flex : DisplayStyle.None;
+                slotSocket.style.display = e != null || you ? DisplayStyle.None : DisplayStyle.Flex;
                 if (e != null && timelineSeeded)
                 {
                     App.Audio.Sfx("battle.whoosh", 0.5f, 1.25f); // a new actor takes the slot
@@ -796,19 +789,20 @@ namespace Convergence.App
 
         /// <summary>
         /// Every bar icon sits on the same centre line at its u (owner direction 2026-10-10: never lift or bury one). Where
-        /// icons overlap they form a cluster, and each member gets its own beat on top: the front one rotates every 1.2 s.
+        /// icons are too many for the bar to keep apart (SpreadOnTrack) they form a cluster, and each member gets its own beat on top: the front one rotates every 1.2 s.
         /// Recovering icons sit in the tray instead (GG-T319); an icon mid-flight between the two eases from where its
         /// flight began toward its live target.
         /// </summary>
         private void LayoutIcons(Dictionary<int, float> at)
         {
             var all = drawn.Values.Where(e => timelineIconViews.ContainsKey(e.Id) && at.ContainsKey(e.Id)).ToList();
-            var entries = all.Where(e => !inTray.Contains(e.Id)).OrderBy(e => at[e.Id]).ThenBy(e => e.Id).ToList();
+            var entries = all.Where(e => !inTray.Contains(e.Id)).OrderBy(e => SlideU(e.Id, at[e.Id])).ThenBy(e => e.Id).ToList();
             var tray = all.Where(e => inTray.Contains(e.Id))
                 .OrderBy(e => recoverView.TryGetValue(e.Id, out var r) ? r.left : int.MaxValue).ThenBy(e => e.Id).ToList();
             float now = Time.unscaledTime;
-            foreach (var e in entries)
-                PlaceIcon(e, XOfU(SlideU(e.Id, at[e.Id])), TrackY, e.Id == nextActorEntry ? NextScale : 1f, 0f, now);
+            var xs = SpreadOnTrack(entries, at);
+            for (int i = 0; i < entries.Count; i++)
+                PlaceIcon(entries[i], xs[i], TrackY, BarScale(entries[i]), 0f, now);
             for (int i = 0; i < tray.Count; i++)
             {
                 var (cx, cy) = TraySlot(i, tray.Count);
@@ -825,16 +819,37 @@ namespace Convergence.App
                 cluster.Clear();
             }
             float lastX = float.NegativeInfinity;
-            foreach (var e in entries)
+            for (int i = 0; i < entries.Count; i++)
             {
-                float x = XOfU(at[e.Id]);
-                if (x - lastX >= IconSpan * 0.85f) Flush();
-                cluster.Add(e);
-                lastX = x;
+                if (xs[i] - lastX >= IconSpan * 0.85f) Flush();
+                cluster.Add(entries[i]);
+                lastX = xs[i];
             }
             Flush();
             for (int i = tray.Count - 1; i >= 0; i--) timelineIconViews[tray[i].Id].BringToFront(); // the soonest back on top
             foreach (var id in trayFlights.Keys) if (timelineIconViews.TryGetValue(id, out var fv)) fv.BringToFront();
+        }
+
+        private float BarScale(TimelineEntry e) => e.Id == nextActorEntry ? NextScale : 1f;
+
+        /// <summary>
+        /// GG-T3121: each bar icon's centre x, <paramref name="entries"/> in track order: at its u, but never nearer the one
+        /// before it than the two diamonds' half spans plus <see cref="IconGap"/>, so icons close in time sit side by side
+        /// instead of stacking. Nothing goes left of u = 0 (the NOW slot keeps its room); only when the bar can't hold them
+        /// all are the last pulled back from its right end, and those overlap as a cluster.
+        /// </summary>
+        private List<float> SpreadOnTrack(List<TimelineEntry> entries, Dictionary<int, float> at)
+        {
+            var xs = new List<float>(entries.Count);
+            for (int i = 0; i < entries.Count; i++)
+            {
+                float x = XOfU(SlideU(entries[i].Id, at[entries[i].Id]));
+                xs.Add(i == 0 ? x : Mathf.Max(x, xs[i - 1] + Step(i)));
+            }
+            for (int i = entries.Count - 1; i >= 0; i--)
+                xs[i] = Mathf.Max(XOfU(0f), Mathf.Min(xs[i], i == entries.Count - 1 ? XOfU(1f) : xs[i + 1] - Step(i + 1)));
+            return xs;
+            float Step(int i) => IconSpan / 2f * (BarScale(entries[i - 1]) + BarScale(entries[i])) + IconGap;
         }
 
         /// <summary>Puts one icon at its target centre and scale, or partway there (spinning, GG-T2438) while a tray flight runs, and draws its
@@ -853,7 +868,7 @@ namespace Convergence.App
                     float ek = Tween.EaseInOut(k);
                     x = Mathf.Lerp(f.x, x, ek);
                     y = Mathf.Lerp(f.y, y, ek);
-                    spin = 360f * ek; // GG-T2438: one spin to the right as it slides, its back showing mid-turn
+                    spin = 360f * ek; // GG-T2438: one spin to the right as it slides
                     scale = Mathf.Lerp(f.s, scale, ek);
                     blend = Mathf.Lerp(1f - trayK, trayK, ek);
                 }
@@ -862,13 +877,11 @@ namespace Convergence.App
             bool tucked = hidden && !trayFlights.ContainsKey(e.Id); // waiting under the lattice, counted by its "+N"
             icon.style.display = tucked ? DisplayStyle.None : DisplayStyle.Flex;
             if (tucked && tapArrowFrom == icon) ClearTapArrow();
-            // GG-T1071: a pushback spins the diamond about its Y axis: its width follows |cos|, its back shows past 90°.
-            float w = 1f;
-            var back = icon.Q("tl-back");
+            // GG-T1071: a pushback spins the diamond. GG-T3121: in its own plane, whole and face up throughout: a turn about
+            // its Y axis passed edge-on, a sliver that read as nothing.
             if (pushSlides.TryGetValue(e.Id, out var ps) && trayK <= 0f) spin = ps.turns * 360f * PushEase(ps.k);
-            if (spin > 0f) w = CardFlip.Apply(back, spin, 1f / IconSpan);
-            else if (back != null) back.style.display = DisplayStyle.None;
-            icon.style.scale = new Scale(new Vector2(scale * w, scale));
+            icon.style.rotate = new Rotate(spin);
+            icon.style.scale = new Scale(new Vector2(scale, scale));
             iconScaleNow[e.Id] = scale;
             var ring = icon.Q<RecoverRing>();
             if (ring == null) return;
@@ -1004,7 +1017,7 @@ namespace Convergence.App
         // ── The glow, animated over time ────────────────────────────────────────
 
         /// <summary>
-        /// 30 Hz: each approaching icon's rim and its owner's tile pulse in the icon's colour, faster and brighter the
+        /// 30 Hz: each approaching icon's frame and its owner's tile pulse in the icon's colour, faster and brighter the
         /// nearer it is to acting; the next actor's tile keeps a ring in its own colour (GG-T1948). Reduce Motion holds it steady.
         /// </summary>
         private void PulseTimeline()
@@ -1040,14 +1053,8 @@ namespace Convergence.App
                 float inten = ramping ? ReadyIntensity(r) : 0f;
                 // A foe with a turn and a charge on the bar: its tile follows the readier entry's ramp and beat.
                 if (ramping && (!ownerRamp.TryGetValue(e.OwnerId, out var or) || r > or.r)) ownerRamp[e.OwnerId] = (r, beat);
-                if (iconPulseParts.TryGetValue(kv.Key, out var parts) && parts.rim is VisualElement rim)
-                {
-                    TintRim(rim, c);
-                    rim.style.opacity = ramping ? inten * (ImminentHaloFloor + (1f - ImminentHaloFloor) * beat) : k * pulse;
-                    // The rim swells on the beat; the icon itself keeps LayoutIcons' scale (and GG-T668's shake moves the icon, not the rim).
-                    float swell = 1f + ImminentHaloSwell * beat * inten;
-                    rim.style.scale = ramping && !ReduceMotion ? new Scale(new Vector2(swell, swell)) : new StyleScale(StyleKeyword.Null);
-                }
+                if (iconPulseParts.TryGetValue(kv.Key, out var parts))
+                    GlowFrame(parts.frame, c, ramping ? inten * beat : k * pulse);
                 bool isNext = kv.Key == nextActorEntry;
                 if (k <= 0f && !isNext && !ramping) continue;
                 // One cue per unit (a foe can have its turn and a charge on the bar): the nearer entry's colour wins.
@@ -1101,14 +1108,12 @@ namespace Convergence.App
                 board.SetActiveHeroUnit(State.ActiveHeroId, HeroTurnRing.WithA(breath));
             }
             else board.SetActiveHeroUnit(-1, HeroTurnRing);
-            if (slotHalo != null)
+            if (slotFrame != null && drawn.TryGetValue(slotEntry, out var se))
             {
-                // The slot's rim glows in its occupant's colour as it closes in, fully while it acts; an empty socket has none.
-                bool lit = drawn.TryGetValue(slotEntry, out var se);
-                float k = !lit ? 0f : Mathf.Max(approach.TryGetValue(slotEntry, out var sa) ? sa.k : 0f, slotEntry == actingEntry ? 1f : 0f);
+                // The slot's frame glows in its occupant's colour as it closes in, fully while it acts.
+                float k = Mathf.Max(approach.TryGetValue(slotEntry, out var sa) ? sa.k : 0f, slotEntry == actingEntry ? 1f : 0f);
                 float pulse = ReduceMotion ? 1f : 0.65f + 0.35f * Mathf.Sin(t * (3f + 7f * k));
-                TintRim(slotHalo, lit ? EntryColor(se) : Palette.Gold);
-                slotHalo.style.opacity = lit ? 0.25f + 0.75f * k * pulse : 0f;
+                GlowFrame(slotFrame, EntryColor(se), k * pulse);
             }
         }
     }

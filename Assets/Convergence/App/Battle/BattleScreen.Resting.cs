@@ -97,7 +97,9 @@ namespace Convergence.App
         private void SyncRestingTray(System.Collections.Generic.List<TimelineEntry> tray)
         {
             if (trayHost == null || State == null) return;
-            int shown = tray.Count(e => State.UnitById(e.OwnerId) is Unit o && o.Alive);
+            // GG-T3121: the tray shows once an icon has landed in it, never as an empty socket under one still flying in.
+            bool Resting(TimelineEntry e) => State.UnitById(e.OwnerId) is Unit o && o.Alive;
+            int shown = tray.Any(e => Resting(e) && !trayFlights.ContainsKey(e.Id)) ? tray.Count(Resting) : 0;
             if (restingShown != shown)
             {
                 restingShown = shown;

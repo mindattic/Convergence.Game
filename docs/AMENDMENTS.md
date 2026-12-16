@@ -2251,6 +2251,22 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
   diamonds meet, wholly inside the socket. Three resting stay left, top and bottom: the only three-icon shape symmetric about the track line, pointing the
   way the icons return. BIBLE §2.6 (approach glow) and §9 (recovery tray).
 
+## 2026-12-15 — One outline per timeline diamond, no stacking, no edge-on sliver (owner direction, GG-T3121)
+
+- **Was:** a bar icon wore its frame (gold for the next actor) inside a 4 px rim in its colour, and the NOW slot a red
+  frame inside a gold socket inside a red rim: two or three stacked outlines. Icons close in time stacked over each other,
+  and their rims reached over the NOW slot. A pushback or tray flight spun the diamond about its Y axis, so mid-turn it was
+  a thin red and black sliver. The tray's socket showed, empty, while the first icon was still flying in.
+- **Now:** owner, 2026-12-15: the bar is "perfect small diamonds like the NOW diamond", and whatever doesn't look right or
+  carry meaning is a bug. Each diamond has one outline, its frame in its owner's colour; the approach glow and the
+  imminent beat lift that frame toward white (`GlowFrame`) instead of adding a rim; the next actor is told by its lift and
+  the NOW slot, not a gold frame; the NOW slot's gold socket shows only while it is empty. *Why one frame, not one rim:*
+  the frame already carries who (its colour), so the glow saying when rides on it; a rim would either repeat the colour or
+  replace it. Bar icons keep 6 px of clear track between them (`SpreadOnTrack`, spreading right, never left of u = 0, now 48 px clear of the slot, so
+  never over NOW), overlapping only when the bar is full. Spins turn in the diamond's plane, so no frame is ever edge-on.
+  The tray socket waits for the first icon to land. The dev build's `randombattle` route takes `enemies=`, `waves=` and
+  `level=`, so a horde that outlasts the party's blows fills the tray past four (+N seen at 1 and 3). BIBLE §2.6 and §9.
+
 ## 2026-12-15 — A landed shard is a wall; the cast-from-shard bonus is gone (owner, GG-T3123)
 
 - **Was:** a landed Somnolith shard was floor: a unit could stand on it, step through it, be shoved or spawned onto it; a

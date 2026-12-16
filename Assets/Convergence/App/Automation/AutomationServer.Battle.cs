@@ -60,14 +60,25 @@ namespace Convergence.App.Automation
                     var src = q["stage"] != null ? app.Content.TryStage(q["stage"]) : realStages[UnityEngine.Random.Range(0, realStages.Count)];
                     if (src == null || src.Waves.Count == 0) return new { error = "unknown stage" };
                     var wave = q["wave"] != null ? src.Waves[Mathf.Clamp((int)F(q["wave"]), 0, src.Waves.Count - 1)] : src.Waves[UnityEngine.Random.Range(0, src.Waves.Count)];
+                    // GG-T3121: enemies=N repeats the wave's foes (fixed tiles dropped) until it fields N, and waves=N fights
+                    // it N times over (level=N sets the foes' level), e.g. to fill the recovery tray past its four slots and keep it filled.
+                    if (q["enemies"] != null && wave.Enemies.Count > 0)
+                    {
+                        int want = Mathf.Max(1, (int)F(q["enemies"]));
+                        wave = new WaveDef
+                        {
+                            Enemies = Enumerable.Range(0, want).Select(i => wave.Enemies[i % wave.Enemies.Count])
+                                .Select(e => new SpawnDef { Class = e.Class, Level = e.Level, DelayTicks = e.DelayTicks, RuleBreak = e.RuleBreak }).ToList(),
+                        };
+                    }
                     int srcIndex = app.Content.CampaignStages().FindIndex(x => x.Id == src.Id);
-                    int level = src.LevelOverride ?? (srcIndex >= 0 ? Progression.RecommendedLevel(srcIndex) : 5);
+                    int level = q["level"] != null ? Mathf.Max(1, (int)F(q["level"])) : src.LevelOverride ?? (srcIndex >= 0 ? Progression.RecommendedLevel(srcIndex) : 5);
                     var synthId = SynthPrefix + Guid.NewGuid().ToString("N").Substring(0, 8);
                     app.Content.Stages[synthId] = new StageDef
                     {
                         // keepname=1 (GG-T487 store screenshots): the source stage's own name in the HUD, no "Skirmish".
                         Id = synthId, Name = q["keepname"] == "1" ? src.Name : $"{src.Name} Skirmish", Theme = src.Theme, Background = src.Background,
-                        Music = src.Music, IsTest = false, LevelOverride = level, Waves = new List<WaveDef> { wave },
+                        Music = src.Music, IsTest = false, LevelOverride = level, Waves = Enumerable.Repeat(wave, Mathf.Max(1, (int)F(q["waves"], 1))).ToList(),
                     };
                     if (app.Save == null) { app.Save = Progression.NewGame(app.Content, "Bot"); app.Slot = 2; }
                     // ResetTo, not Push: this is meant to be called over and over for "tons of clips" —
