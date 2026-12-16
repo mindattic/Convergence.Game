@@ -100,7 +100,7 @@ namespace Convergence.Core.Battle
             if (!enemy.Alive || S.IsOver) return;
             EnemyAttack(enemy);
             if (CheckEnd() || !enemy.Alive) return;
-            FaceTarget(enemy);
+            TurnWalls(enemy);
         }
 
         /// <summary>MireSwap: cornered (a hero beside it), it trades tiles with the ally standing farthest from any hero.</summary>

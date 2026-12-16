@@ -186,6 +186,14 @@ namespace Convergence.Core.Battle
         /// <summary>Most charge one Guard can bank — Guard ends the turn, so this is also the per-turn limit.</summary>
         public const int GuardMaxCharge = 40;
 
+        // ── Wall facing (§13.5, GG-T3289): PlateFacing weighs each hero's threat on a plated foe's walls ──
+        /// <summary>Threat of a hero touching the foe's footprint: the blows that are coming next.</summary>
+        public const float WallThreatTouching = 4f;
+        /// <summary>Threat of a hero further off, divided by (1 + footprint distance): two tiles away counts 2, five counts 1.</summary>
+        public const float WallThreatNear = 6f;
+        /// <summary>Extra threat of the hero the foe means to attack (EnemyPlanner.PickTarget), so a taunt swings its shield.</summary>
+        public const float WallThreatTarget = 3f;
+
         // ── Steal (§6 stage 8) ──────────────────────────────────────────────────────
         public const float StealDivisor = 50f;
 

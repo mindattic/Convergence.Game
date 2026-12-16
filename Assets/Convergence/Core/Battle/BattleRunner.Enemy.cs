@@ -305,7 +305,7 @@ namespace Convergence.Core.Battle
 
         private void EndEnemyTurn(Unit enemy)
         {
-            if (enemy.Alive) FaceTarget(enemy);
+            if (enemy.Alive) TurnWalls(enemy);
             // ActionEnd, then TurnEnd passives (Regenerate knits 6% of MaxHP at the end of its own turn) — GG-T296.
             if (enemy.Alive) Fire(TriggerOn.ActionEnd, enemy, new TriggerContext());
             if (enemy.Alive) Fire(TriggerOn.TurnEnd, enemy, new TriggerContext());

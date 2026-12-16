@@ -497,17 +497,21 @@ namespace Convergence.Core.Battle
         // ── Armor plates (§13.5) ──
 
         /// <summary>The side of <paramref name="u"/> that <paramref name="from"/> stands on (dominant axis; ties go to the facing axis).</summary>
-        public static Coord SideOf(Unit u, Unit from) =>
-            SideOf(u, from.Pos.X + (from.W - 1) / 2f, from.Pos.Y + (from.H - 1) / 2f);
+        public static Coord SideOf(Unit u, Unit from) => SideOf(u, from, u.Facing);
+
+        /// <summary>GG-T3289: <see cref="SideOf(Unit, Unit)"/> as if <paramref name="u"/> faced <paramref name="facing"/> (the
+        /// diagonal tie follows the facing), for weighing a turn before it is made.</summary>
+        public static Coord SideOf(Unit u, Unit from, Coord facing) =>
+            SideOf(u, from.Pos.X + (from.W - 1) / 2f, from.Pos.Y + (from.H - 1) / 2f, facing);
 
         /// <summary>The side of <paramref name="u"/> a one-tile blow from <paramref name="from"/> lands on (GG-T867: an afterimage).</summary>
-        public static Coord SideOf(Unit u, Coord from) => SideOf(u, from.X, from.Y);
+        public static Coord SideOf(Unit u, Coord from) => SideOf(u, from.X, from.Y, u.Facing);
 
-        private static Coord SideOf(Unit u, float fx, float fy)
+        private static Coord SideOf(Unit u, float fx, float fy, Coord facing)
         {
             float cx = u.Pos.X + (u.W - 1) / 2f, cy = u.Pos.Y + (u.H - 1) / 2f;
             float dx = fx - cx, dy = fy - cy;
-            if (Math.Abs(dx) > Math.Abs(dy) || (Math.Abs(dx) == Math.Abs(dy) && u.Facing.X != 0))
+            if (Math.Abs(dx) > Math.Abs(dy) || (Math.Abs(dx) == Math.Abs(dy) && facing.X != 0))
                 return new Coord(Math.Sign(dx), 0);
             return new Coord(0, Math.Sign(dy));
         }
@@ -575,14 +579,13 @@ namespace Convergence.Core.Battle
         }
 
         /// <summary>An armored unit turns its plate toward the hero it wants.</summary>
-        private void FaceTarget(Unit u, bool emit = true)
+        /// <summary>GG-T3289: a plated foe turns its standing walls toward the nearest threats (<see cref="PlateFacing.Best"/>),
+        /// free and deterministic. Only at its own turn end (and silently at setup), so its facing holds still through the
+        /// player's window and the player can plan around it; a foe that lost its turn (asleep, frozen) does not turn.</summary>
+        private void TurnWalls(Unit u, bool emit = true)
         {
-            if (u.PlatePipsMax <= 0 || !u.Alive) return;
-            var t = EnemyPlanner.PickTarget(S, u);
-            if (t == null) return;
-            var f = SideOf(u, t);
-            if (f.X == 0 && f.Y == 0) return;
-            if (f == u.Facing) return;
+            if (!u.Alive || u.IsImmobile) return;
+            if (!(PlateFacing.Best(S, u) is Coord f) || (f.X == 0 && f.Y == 0) || f == u.Facing) return;
             u.Facing = f;
             if (emit) Emit(new FacingChangedEvent { UnitId = u.Id, Facing = f });
         }

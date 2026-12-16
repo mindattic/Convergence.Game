@@ -451,7 +451,7 @@ namespace Convergence.Core.Battle
             u.Hp = u.MaxHp;
             foreach (var p in def.Plates) u.AddWall(p.Side, p.Pips, p.Unyielding); // GG-T3224: no level or difficulty scaling
             if (!AddUnit(u)) return null;
-            if (u.PlatePipsMax > 0) FaceTarget(u, false);
+            if (u.PlatePipsMax > 0) TurnWalls(u, false);
             var entry = new TimelineEntry { Id = S.NextEntryId++, Kind = TimelineKind.Turn, OwnerId = u.Id };
             S.Timeline.Add(entry);
             // GG-T318: a foe arriving mid-battle (reinforcement, egg, risen remains) enters at its Speed's entry, spaced.
