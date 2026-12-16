@@ -136,31 +136,37 @@ namespace Convergence.Core.Battle
             return null;
         }
 
-        /// <summary>The shards a pincer whose ends stand at <paramref name="aAt"/> and <paramref name="bAt"/> strikes: each
-        /// end's <see cref="AlignedTo"/>, once each (both ends on one shard is one strike; on two, two).</summary>
-        public static List<Shard> Aligned(BattleState s, Unit a, Coord aAt, Unit b, Coord bAt, Dictionary<int, Coord> positions = null)
+        /// <summary>The ends of a pincer whose ends stand at <paramref name="aAt"/> and <paramref name="bAt"/> a Shard Combo
+        /// empowers, each with the shard it is aligned with (<see cref="AlignedTo"/>): both ends aligned are both empowered,
+        /// once each, by one shard (spent once) or two (both spent). A Speedster holding both ends is one end.</summary>
+        public static List<(Unit End, Shard Shard)> Empowered(BattleState s, Unit a, Coord aAt, Unit b, Coord bAt, Dictionary<int, Coord> positions = null)
         {
-            var list = new List<Shard>();
+            var list = new List<(Unit End, Shard Shard)>();
             if (s.Shards.Count == 0) return list;
             var sa = AlignedTo(s, a, aAt, positions);
-            if (sa != null) list.Add(sa);
+            if (sa != null) list.Add((a, sa));
+            if (b == a && sa != null) return list;
             var sb = AlignedTo(s, b, bAt, positions);
-            if (sb != null && sb != sa) list.Add(sb);
+            if (sb != null) list.Add((b, sb));
             return list;
         }
 
-        /// <summary>The shards the hero pincers of a move preview would strike (an afterimage end at its afterimage, every
-        /// other end where the walk leaves it), once each: what the drag preview names "Shard Strike".</summary>
-        public static List<Shard> PreviewStrikes(BattleState s, MovePreview pv)
+        /// <summary>The ends the hero pincers of a move preview would empower with a Shard Combo (an afterimage end at its
+        /// afterimage, every other end where the walk leaves it), in pincer order; a shard an earlier pincer spends empowers
+        /// no later one. What the drag preview names "Shard Combo".</summary>
+        public static List<(Unit End, Shard Shard)> PreviewEmpowered(BattleState s, MovePreview pv)
         {
-            var list = new List<Shard>();
+            var list = new List<(Unit End, Shard Shard)>();
             if (s.Shards.Count == 0 || pv == null) return list;
+            var spent = new List<Shard>();
             foreach (var p in pv.Pincers)
             {
                 if (p.A == null || !p.A.IsHero) continue;
                 var aAt = p.AAfterimage ?? (pv.Positions.TryGetValue(p.A.Id, out var a) ? a : p.A.Pos);
                 var bAt = p.BAfterimage ?? (pv.Positions.TryGetValue(p.B.Id, out var b) ? b : p.B.Pos);
-                foreach (var sh in Aligned(s, p.A, aAt, p.B, bAt, pv.Positions)) if (!list.Contains(sh)) list.Add(sh);
+                var ends = Empowered(s, p.A, aAt, p.B, bAt, pv.Positions);
+                foreach (var e in ends) if (!spent.Contains(e.Shard)) list.Add(e);
+                foreach (var e in ends) if (!spent.Contains(e.Shard)) spent.Add(e.Shard);
             }
             return list;
         }

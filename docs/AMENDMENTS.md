@@ -2208,6 +2208,17 @@ Owner: *"the real-money currency is 'Aetherite Shard(s)'"* (it was "Diamonds").
   with no actor or wall between (like a supporter, any distance), is a Shard Strike (each foe takes 50% of the blows again; the shard is spent); a hero's
   Skill or Spell cast from it gains +25% and keeps it. Foes ignore shards. Numbers are `BattleConfig` values.
 
+## 2026-12-15 — The Shard Strike becomes the Shard Combo: a shard empowers like a supporter (owner direction, GG-T3122)
+
+- **Was:** after a hero pincer's blows, each shard an end was aligned with shattered into a Shard Strike: every pincered
+  foe took 50% of what the blows dealt it again.
+- **Now:** owner, 2026-12-15: "if an attacker aligns with it the same way they align with an attacker they get a boost to
+  their attacks so do all that attackers supports passive bonuses"; the move is named a **Shard Combo**. In the pincer's
+  Prep phase each aligned end is empowered: its pincer blows deal +50% (`ShardAttackBonus`) and every supporter chained to
+  it supports at x1.5 (`ShardSupportBonus`) through the one support scale the cohesion bond already uses. The shard is
+  still spent; the crush and the +25% cast boost are unchanged. *Why:* a shard that acts like a supporter pays for
+  building the chain around it and needs no extra hits to read. Numbers are starting points for Telemetry. BIBLE §14.26.
+
 ## 2026-12-15 — The GG-T319 recovery tray comes back; slimmer halos (owner direction, GG-T3117)
 
 - **Was:** a kit chip of cropped faces in a small lattice beside a "Back in 2.4s" (or "+N · back in") line (GG-T1954,

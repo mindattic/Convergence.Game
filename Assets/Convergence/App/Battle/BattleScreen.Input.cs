@@ -683,12 +683,12 @@ namespace Convergence.App
         }
 
         /// <summary>GG-T3111 (BIBLE §14.26): what the drop does with the Somnolith shards, for the drag banner: a pincer aligned
-        /// with one (a Shard Strike), else the dragged hero landing on one, or under a telegraphed one. "" when the drop touches none.</summary>
+        /// with one (a Shard Combo), else the dragged hero landing on one, or under a telegraphed one. "" when the drop touches none.</summary>
         private string ShardNote(MovePreview pv, int heroId)
         {
             if (State.Shards.Count == 0) return "";
-            int strikes = Shards.PreviewStrikes(State, pv).Count;
-            if (strikes > 0) return $"Shard Strike{(strikes > 1 ? $" ×{strikes}" : "")} +{Mathf.RoundToInt(BattleConfig.ShardStrikeBonus * 100f)}%";
+            int ends = Shards.PreviewEmpowered(State, pv).Count;
+            if (ends > 0) return $"Shard Combo{(ends > 1 ? $" ×{ends}" : "")}: attack +{Mathf.RoundToInt(BattleConfig.ShardAttackBonus * 100f)}%, supports +{Mathf.RoundToInt(BattleConfig.ShardSupportBonus * 100f)}%";
             var hero = State.UnitById(heroId);
             if (hero != null && pv.Positions.TryGetValue(heroId, out var at) && Shards.Under(State, hero, at) != null)
                 return $"On a shard: skills and spells +{Mathf.RoundToInt(BattleConfig.ShardCastBonus * 100f)}%";

@@ -253,7 +253,7 @@ namespace Convergence.App
                 case ShardTelegraphedEvent stg: return ShardTelegraphAnim(stg); // GG-T3112 (BIBLE §14.26): BattleScreen.Shards
                 case ShardLandedEvent sld: return ShardFallAnim(sld);
                 case ShardCrushedEvent scr: return ShardCrushAnim(scr);
-                case ShardStrikeEvent sst: return ShardStrikeAnim(sst);
+                case ShardComboEvent sst: return ShardComboAnim(sst);
                 case ShardExpiredEvent sex: return ShardExpireAnim(sex);
                 case ShardBoostEvent sb: // GG-T3111 (BIBLE §14.26): the cast's boost called out on the caster
                     App.Audio.Sfx("battle.powerup", 0.6f);

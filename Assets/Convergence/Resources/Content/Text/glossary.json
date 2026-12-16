@@ -2918,15 +2918,15 @@
       "guid": null,
       "version": 0,
       "source": "seed",
-      "hash": "sha256:15f54176cb8673cab2544d624785c108773a021babdc8d11674c3d4befda5f85",
+      "hash": "sha256:eb03e6b819479b023334f8f12683018cbb0fc93a107dc831cb8d5d93f70ae615",
       "about": [],
       "speakers": [],
       "payload": {
         "term": "Somnolith shard",
         "aliases": [
-          "Shard Strike"
+          "Shard Combo"
         ],
-        "definition": "A sliver of the Somnolith's shell, fallen and embedded in the board for a few party turns; it pulses faster as it fades. Pincer in line with it, nothing between, for a Shard Strike: every pincered foe takes half the blows again and the shard is spent. A Skill or Spell cast while standing on it gains 25%."
+        "definition": "A sliver of the Somnolith's shell, fallen and embedded in the board for a few party turns; it pulses faster as it fades. A pincer attacker in line with it, nothing between, makes a Shard Combo: that attacker strikes 50% harder, every supporter chained to it supports 50% harder, and the shard is spent. A Skill or Spell cast while standing on it gains 25%."
       }
     },
     "glossary:soulfire": {

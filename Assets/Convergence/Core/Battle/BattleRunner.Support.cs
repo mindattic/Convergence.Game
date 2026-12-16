@@ -35,7 +35,7 @@ namespace Convergence.Core.Battle
             var attacker = p.AttackerOf(sup);
             if (!attacker.Alive) return;
             int bondTier = CohesionTier(sup, attacker);
-            float bonus = Math.Min(SupportDef.MaxCritBonus, Math.Max(0f, def.Magnitude * BondedSupportScale(bondTier)));
+            float bonus = Math.Min(SupportDef.MaxCritBonus, Math.Max(0f, def.Magnitude * SupportScale(attacker, bondTier)));
             attacker.SupportCritBonus += bonus;
             var ev = new SupportActionEvent { SupporterId = sup.Id, AttackerId = attacker.Id, Effect = def.Effect, Label = SupportLabel(sup, def), Amount = bonus, BondTier = bondTier };
             ev.Targets.Add(attacker.Id);
@@ -71,7 +71,7 @@ namespace Convergence.Core.Battle
         {
             var attacker = p.AttackerOf(sup);
             int bondTier = CohesionTier(sup, attacker);
-            float mag = def.Magnitude * BondedSupportScale(bondTier);
+            float mag = def.Magnitude * SupportScale(attacker, bondTier);
             var targets = new List<Unit>();
             AbilityDef spell = null;
             if (HitsTrapped(def.Effect)) { foreach (var o in p.Opponents) if (o.Alive && !wardedThisPincer.Contains(o)) targets.Add(o); }
@@ -103,7 +103,7 @@ namespace Convergence.Core.Battle
             switch (def.Effect)
             {
                 case SupportEffect.Strike:
-                    float frac = def.Magnitude > 0f ? mag : BattleConfig.SupporterDamageFraction * BondedSupportScale(bondTier);
+                    float frac = def.Magnitude > 0f ? mag : BattleConfig.SupporterDamageFraction * SupportScale(attacker, bondTier);
                     foreach (var target in targets)
                         if (sup.Alive && target.Alive) Strike(sup, target, frac, BlowKind.Support);
                     break;
@@ -168,6 +168,11 @@ namespace Convergence.Core.Battle
         /// <summary>§25.20 (GG-T1309): a supporter bonded to its attacker at <see cref="BattleConfig.BondedSupportTier"/>+ supports harder.</summary>
         private static float BondedSupportScale(int bondTier) =>
             bondTier >= BattleConfig.BondedSupportTier ? 1f + BattleConfig.BondedSupportBonus : 1f;
+
+        /// <summary>The one scale on a support's power: the bond's (<see cref="BondedSupportScale"/>), times
+        /// 1+<see cref="BattleConfig.ShardSupportBonus"/> when a Shard Combo empowered the attacker it is chained to (§14.26).</summary>
+        private float SupportScale(Unit attacker, int bondTier) =>
+            BondedSupportScale(bondTier) * (shardEmpowered != null && shardEmpowered.Contains(attacker) ? 1f + BattleConfig.ShardSupportBonus : 1f);
 
         /// <summary>Effects aimed at the trapped opponents rather than at allies.</summary>
         public static bool HitsTrapped(SupportEffect e) =>

@@ -321,6 +321,8 @@ namespace Convergence.Core.Battle
             // haste, cleanse, mana) act first, so an empowered or healed attacker strikes with it.
             var supportPush = new Dictionary<Unit, float>();
             PincerPhaseBegin(PincerPhase.Prep, chainIndex);
+            var outerShardEmpowered = shardEmpowered;
+            shardEmpowered = ShardCombo(p, team, supporters); // §14.26 (GG-T3122): aligned with a Somnolith shard
             PerformSupports(p, supporters, team, prep: true, supportPush);
             PincerPhaseEnd(PincerPhase.Prep, chainIndex);
 
@@ -328,8 +330,6 @@ namespace Convergence.Core.Battle
             var followUps = new List<PincerFollowUp>();
             PincerPhaseBegin(PincerPhase.Blows, chainIndex);
             pincerFollowUps = followUps;
-            var hpBeforeBlows = new Dictionary<Unit, int>();
-            foreach (var o in p.Opponents) hpBeforeBlows[o] = o.Hp;
             try
             {
                 for (int end = 0; end < 2; end++)
@@ -339,7 +339,7 @@ namespace Convergence.Core.Battle
                     // GG-T867: the Speedster strikes from its afterimage too (its plate side is the afterimage's), and its
                     // weapon wears once however many ends it holds.
                     strikeFromAfterimage = p.IsAfterimageEnd(end == 0) ? (end == 0 ? p.AAfterimage : p.BAfterimage) : null;
-                    float mult = 1f + attacker.PincerDamageBonus + bondTier * BattleConfig.PincerDamagePerCohesionTier;
+                    float mult = 1f + attacker.PincerDamageBonus + bondTier * BattleConfig.PincerDamagePerCohesionTier + ShardAttackBonus(attacker);
                     bool shatters = attacker.IsHero && attacker.WeaponId != null && attacker.WeaponDurability == 1;
                     if (shatters) mult *= BattleConfig.ShatterTargetMultiplier;
                     foreach (var target in p.Opponents)
@@ -353,7 +353,6 @@ namespace Convergence.Core.Battle
                 }
             }
             finally { pincerFollowUps = null; strikeFromAfterimage = null; }
-            ShardStrike(p, team, hpBeforeBlows); // §14.26 (GG-T3111): aligned with a Somnolith shard
             p.A.SupportCritBonus = p.B.SupportCritBonus = 0f;
             PincerPhaseEnd(PincerPhase.Blows, chainIndex);
 
@@ -396,6 +395,7 @@ namespace Convergence.Core.Battle
                 if (share > 0f)
                     EarnMana(Math.Max(BattleConfig.MinPincerCharge, (int)Math.Round(BattleConfig.PincerChargePerHp * share * chainMult / divisor)), p.A.Id, "pincer", participants, chainIndex + 1);
             }
+            shardEmpowered = outerShardEmpowered;
             chainBonusDepth = 0;
         }
 

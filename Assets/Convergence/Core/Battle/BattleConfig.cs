@@ -261,14 +261,16 @@ namespace Convergence.Core.Battle
         public const float ShardCrushDamage = 0.60f;
         /// <summary>…and a multi-tile unit (a 2x2 boss) touching the tile for this share.</summary>
         public const float ShardCrushBossDamage = 0.15f;
-        /// <summary>A Shard Strike's bonus hit on each pincered foe: this fraction of what the pincer's blows dealt it.</summary>
-        public const float ShardStrikeBonus = 0.5f;
+        /// <summary>A Shard Combo: the pincer blows of an attacker aligned with a shard deal this much more for that pincer…</summary>
+        public const float ShardAttackBonus = 0.5f;
+        /// <summary>…and every supporter chained to it supports at x(1 + this) (damage, heal, crit lent, haste, mana…).</summary>
+        public const float ShardSupportBonus = 0.5f;
         /// <summary>A hero's Skill or Spell resolved from a shard deals and heals this much more.</summary>
         public const float ShardCastBonus = 0.25f;
         /// <summary>HeroBot: the worth of a hero ending a move on a shard (about a third of a pincer)…</summary>
         public const float ShardStandValue = 3f;
-        /// <summary>…and of a pincer aligned with one (the Shard Strike), on top of the pincer's own worth.</summary>
-        public const float ShardStrikeValue = 6f;
+        /// <summary>…and of each pincer end a Shard Combo empowers, on top of the pincer's own worth.</summary>
+        public const float ShardComboValue = 6f;
         /// <summary>HeroBot: the cost of leaving a hero under a telegraphed shard (a heavy penalty)…</summary>
         public const float ShardCrushAvoidValue = 40f;
         /// <summary>…and the worth of shoving a foe under one.</summary>

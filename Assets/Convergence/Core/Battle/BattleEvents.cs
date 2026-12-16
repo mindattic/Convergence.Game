@@ -1019,17 +1019,15 @@ namespace Convergence.Core.Battle
         public override string ToString() => $"ShardCrushed #{ShardId} {VictimId} -{Damage}{(ShovedTo is Coord c ? $" ->{c}" : "")}";
     }
 
-    /// <summary>One foe's bonus hit in a <see cref="ShardStrikeEvent"/>.</summary>
-    public sealed class ShardHit { public int TargetId; public int Amount; }
-
-    /// <summary>§14.26 (GG-T3111): a hero pincer aligned with the shard on <see cref="At"/> shattered it into a Shard Strike:
-    /// the pincer's two ends, the <see cref="Percent"/> of their blows each foe takes again, and the hits, emitted before
-    /// their <see cref="DamagedEvent"/>s. The shard is gone.</summary>
-    public sealed class ShardStrikeEvent : BattleEvent
+    /// <summary>§14.26 (GG-T3122): a hero pincer aligned with the shard on <see cref="At"/> made a Shard Combo, in the
+    /// pincer's Prep phase: the <see cref="AttackerIds"/> it empowered strike +<see cref="Percent"/>% and the
+    /// <see cref="SupporterIds"/> chained to them support at +<see cref="SupportPercent"/>%. The shard is spent.</summary>
+    public sealed class ShardComboEvent : BattleEvent
     {
-        public int ShardId; public Coord At; public int Attacker1Id; public int Attacker2Id; public int Percent;
-        public List<ShardHit> Hits = new List<ShardHit>();
-        public override string ToString() => $"ShardStrike #{ShardId} {Attacker1Id}+{Attacker2Id} x{Hits.Count}";
+        public int ShardId; public Coord At; public int Percent; public int SupportPercent;
+        public List<int> AttackerIds = new List<int>();
+        public List<int> SupporterIds = new List<int>();
+        public override string ToString() => $"ShardCombo #{ShardId} {string.Join("+", AttackerIds)} +{Percent}% sup {SupporterIds.Count} +{SupportPercent}%";
     }
 
     /// <summary>§14.26 (GG-T3111): <see cref="UnitId"/>'s Skill or Spell (<see cref="AbilityId"/>) resolved from the shard on

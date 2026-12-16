@@ -6,7 +6,7 @@ using Convergence.Core.Rules;
 namespace Convergence.Core.Battle
 {
     /// <summary>Falling Somnolith shards (§14.26, GG-T3111): dropped, landed and dissolved at each party turn's start,
-    /// spent by an aligned hero pincer (a Shard Strike), and lending a hero's cast its boost. See <see cref="Shards"/>.</summary>
+    /// spent by an aligned hero pincer (a Shard Combo), and lending a hero's cast its boost. See <see cref="Shards"/>.</summary>
     internal sealed partial class BattleRunner
     {
         /// <summary>A party turn opens: landed shards age and dissolve, last turn's telegraphed shards land (and crush), then a new one
@@ -93,34 +93,49 @@ namespace Convergence.Core.Battle
             return bonus;
         }
 
-        /// <summary>A hero pincer an attacker of which is aligned with a landed shard (<see cref="Shards.Aligned"/>, each end
-        /// where it formed or at its afterimage) shatters it into a Shard Strike: each pincered foe still standing takes
-        /// <see cref="BattleConfig.ShardStrikeBonus"/> of what the pincer's blows dealt it, and the shard is spent. Two ends
-        /// on two shards strike twice. <paramref name="hpBeforeBlows"/>: each foe's HP as the blows began.</summary>
-        private void ShardStrike(Pincer p, Team team, Dictionary<Unit, int> hpBeforeBlows)
+        /// <summary>The pincer attackers a Shard Combo empowered for the pincer now resolving (null: none).</summary>
+        private HashSet<Unit> shardEmpowered;
+
+        /// <summary>A hero pincer an end of which is aligned with a landed shard (<see cref="Shards.Empowered"/>, each end
+        /// where it formed or at its afterimage) makes a Shard Combo, in the Prep phase before any support or blow: that
+        /// end's pincer blows deal +<see cref="BattleConfig.ShardAttackBonus"/> and every supporter chained to it supports at
+        /// x(1+<see cref="BattleConfig.ShardSupportBonus"/>) (<see cref="SupportScale"/>). Each shard used is spent: both ends
+        /// on one shard spend it once, on two spend both. Returns the empowered ends, or null.</summary>
+        private HashSet<Unit> ShardCombo(Pincer p, Team team, List<Unit> supporters)
         {
-            if (team != Team.Hero || S.Shards.Count == 0) return;
-            var dealt = new Dictionary<Unit, int>();
-            foreach (var o in p.Opponents)
-                if (hpBeforeBlows.TryGetValue(o, out int before)) dealt[o] = Math.Max(0, before - o.Hp);
-            foreach (var shard in Shards.Aligned(S, p.A, p.APos, p.B, p.BPos))
+            if (team != Team.Hero || S.Shards.Count == 0) return null;
+            var ends = Shards.Empowered(S, p.A, p.APos, p.B, p.BPos);
+            if (ends.Count == 0) return null;
+            var empowered = new HashSet<Unit>();
+            var shards = new List<Shard>();
+            foreach (var (end, shard) in ends)
+            {
+                empowered.Add(end);
+                if (!shards.Contains(shard)) shards.Add(shard);
+            }
+            foreach (var shard in shards)
             {
                 S.Shards.Remove(shard);
-                var ev = new ShardStrikeEvent { ShardId = shard.Id, At = shard.At, Attacker1Id = p.A.Id, Attacker2Id = p.B.Id, Percent = (int)Math.Round(BattleConfig.ShardStrikeBonus * 100f) };
-                var hits = new List<(Unit target, int amount)>();
-                foreach (var o in p.Opponents)
+                var ev = new ShardComboEvent
                 {
-                    if (!o.Alive || wardedThisPincer.Contains(o) || !dealt.TryGetValue(o, out int d)) continue;
-                    int amount = (int)Math.Round(d * BattleConfig.ShardStrikeBonus);
-                    if (amount <= 0) continue;
-                    hits.Add((o, amount));
-                    ev.Hits.Add(new ShardHit { TargetId = o.Id, Amount = amount });
+                    ShardId = shard.Id, At = shard.At,
+                    Percent = (int)Math.Round(BattleConfig.ShardAttackBonus * 100f), SupportPercent = (int)Math.Round(BattleConfig.ShardSupportBonus * 100f),
+                };
+                foreach (var (end, sh) in ends)
+                {
+                    if (sh != shard) continue;
+                    ev.AttackerIds.Add(end.Id);
+                    foreach (var su in supporters)
+                        if (su.Alive && p.AttackerOf(su) == end && !ev.SupporterIds.Contains(su.Id)) ev.SupporterIds.Add(su.Id);
                 }
                 Emit(ev);
-                foreach (var (target, amount) in hits)
-                    if (target.Alive) Damage(target, amount, p.A.Alive ? p.A : p.B, HitKind.Normal, DamageType.Physical, "Shard Strike");
             }
+            return empowered;
         }
+
+        /// <summary>What a Shard Combo adds to <paramref name="attacker"/>'s pincer blows this pincer (0 unless empowered).</summary>
+        private float ShardAttackBonus(Unit attacker) =>
+            shardEmpowered != null && shardEmpowered.Contains(attacker) ? BattleConfig.ShardAttackBonus : 0f;
 
         /// <summary>Dev (GG-T3111): telegraph a shard now, on the first free target tile, whatever the battle's odds and
         /// the cap; it lands at the next party turn's start like any other.</summary>

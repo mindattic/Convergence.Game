@@ -13,7 +13,7 @@ namespace Convergence.Tests
 {
     /// <summary>Falling Somnolith shards (BIBLE 14.26, GG-T3111): the odds by region and none without one, the telegraph and
     /// the landing a turn later, the nearest free tile when the target is taken, the lifetime, the cap of two, a pincer's
-    /// alignment, the Shard Strike and the cast boost. Written, not run.</summary>
+    /// alignment, the Shard Combo (GG-T3122) and the cast boost. Written, not run.</summary>
     public class ShardTests
     {
         private static Unit Enemy(BattleState s, string cls) => s.Units.First(u => u.Def.Id == cls && u.Alive);
@@ -304,7 +304,7 @@ namespace Convergence.Tests
             Assert.That(Align(s, k, (0, 3), (4, 3)), Is.Null, "a wall does");
         }
 
-        // ── the Shard Strike ───────────────────────────────────────────────────
+        // ── the Shard Combo ────────────────────────────────────────────────────
 
         /// <summary>The cleric at (2,3) and the knight walking from (5,3) to (4,3) pincer the tank at (3,3).</summary>
         private static (BattleState s, List<BattleEvent> ev, Unit tank) Pincer(params Coord?[] shards)
@@ -318,60 +318,103 @@ namespace Convergence.Tests
             return (s, ev, tank);
         }
 
+        private static int BlowsBy(BattleState s, List<BattleEvent> ev, string cls, Unit target) =>
+            ev.OfType<DamagedEvent>().Where(d => d.TargetId == target.Id && d.SourceId == Hero(s, cls).Id).Sum(d => d.Amount);
+
         [Test]
-        public void A_plain_pincer_strikes_no_shard()
+        public void A_plain_pincer_makes_no_Shard_Combo()
         {
             var (s, ev, _) = Pincer();
-            Assert.That(ev.OfType<ShardStrikeEvent>(), Is.Empty);
+            Assert.That(ev.OfType<ShardComboEvent>(), Is.Empty);
             var (s2, ev2, _) = Pincer(new Coord(3, 5));
-            Assert.That(ev2.OfType<ShardStrikeEvent>(), Is.Empty, "a shard level with neither attacker");
+            Assert.That(ev2.OfType<ShardComboEvent>(), Is.Empty, "a shard level with neither attacker");
             Assert.That(s2.Shards.Count, Is.EqualTo(1), "and it stays");
         }
 
-        [TestCase(4, 3, TestName = "Shard_Strike_from_an_attacker_standing_on_the_shard")]
-        [TestCase(4, 5, TestName = "Shard_Strike_from_a_shard_level_with_an_attacker")]
-        public void An_aligned_pincer_shatters_the_shard_for_half_its_blows_again(int x, int y)
+        [TestCase(4, 3, TestName = "Shard_Combo_from_an_attacker_standing_on_the_shard")]
+        [TestCase(4, 5, TestName = "Shard_Combo_from_a_shard_level_with_an_attacker")]
+        public void An_aligned_end_is_empowered_in_Prep_and_strikes_harder_and_the_shard_is_spent(int x, int y)
         {
+            var (s0, ev0, tank0) = Pincer();
             var (s, ev, tank) = Pincer(new Coord(x, y));
-            var strike = ev.OfType<ShardStrikeEvent>().Single();
-            int at = ev.IndexOf(strike);
-            Assert.That(strike.At, Is.EqualTo(new Coord(x, y)));
-            Assert.That(new[] { strike.Attacker1Id, strike.Attacker2Id }, Is.EquivalentTo(new[] { Hero(s, "knight").Id, Hero(s, "cleric").Id }));
-            Assert.That(strike.Percent, Is.EqualTo(50));
-            Assert.That(s.Shards, Is.Empty, "the shard is consumed");
+            var combo = ev.OfType<ShardComboEvent>().Single();
+            Assert.That(combo.At, Is.EqualTo(new Coord(x, y)));
+            Assert.That(combo.AttackerIds, Is.EqualTo(new[] { Hero(s, "knight").Id }), "the tank stands between the cleric and the shard");
+            Assert.That(combo.Percent, Is.EqualTo(50));
+            Assert.That(combo.SupportPercent, Is.EqualTo(50));
+            Assert.That(s.Shards, Is.Empty, "the shard is spent");
+            int at = ev.IndexOf(combo);
+            var prep = ev.OfType<PincerPhaseEvent>().First(p => p.Phase == PincerPhase.Prep && !p.End);
+            Assert.That(at, Is.GreaterThan(ev.IndexOf(prep)), "in the Prep phase");
+            Assert.That(ev.Take(at).OfType<DamagedEvent>().Any(d => d.TargetId == tank.Id), Is.False, "before any blow");
 
-            int blows = ev.Take(at).OfType<DamagedEvent>().Where(d => d.TargetId == tank.Id).Sum(d => d.Amount);
-            var hit = strike.Hits.Single();
-            Assert.That(hit.TargetId, Is.EqualTo(tank.Id));
-            Assert.That(hit.Amount, Is.EqualTo((int)Math.Round(blows * BattleConfig.ShardStrikeBonus)));
-            var bonus = ev.Skip(at).OfType<DamagedEvent>().First(d => d.TargetId == tank.Id);
-            Assert.That(bonus.Note, Is.EqualTo("Shard Strike"));
+            int plain = BlowsBy(s0, ev0, "knight", tank0), boosted = BlowsBy(s, ev, "knight", tank);
+            Assert.That(plain, Is.GreaterThan(0));
+            Assert.That(boosted / (float)plain, Is.EqualTo(1f + BattleConfig.ShardAttackBonus).Within(0.15f), "the knight's blows +50%");
+            Assert.That(BlowsBy(s, ev, "cleric", tank), Is.EqualTo(BlowsBy(s0, ev0, "cleric", tank0)), "the unaligned end is not");
+            Assert.That(ev.OfType<DamagedEvent>().Any(d => d.Note == "Shard Strike"), Is.False, "no bonus hits");
         }
 
         [Test]
-        public void Both_ends_on_one_shard_strike_once_and_on_two_shards_strike_twice()
+        public void An_empowered_attackers_supporters_support_harder()
+        {
+            // The knight (1,3) and the cleric stepping to (3,3) pincer the tank (2,3); the mage (1,4) lends the knight crit.
+            SupportActionEvent Crit(bool shard, out ShardComboEvent combo)
+            {
+                var db = Mini();
+                db.Classes["mage"].Support = new SupportDef { Effect = SupportEffect.Crit, Magnitude = 0.3f, Range = 1 };
+                var setup = new BattleSetup { Stage = Stage(("tank", 2, 3)), Seed = 7, UnlockedSlots = 5 };
+                setup.Party.Add(new HeroSpec { ClassId = "knight", Start = new Coord(1, 3) });
+                setup.Party.Add(new HeroSpec { ClassId = "cleric", Start = new Coord(3, 4) });
+                setup.Party.Add(new HeroSpec { ClassId = "mage", Start = new Coord(1, 4) });
+                var s = BattleEngine.Create(db, setup, new List<BattleEvent>());
+                if (shard) Landed(s, 0, 3);
+                var ev = BattleEngine.Apply(s, new MoveCommand { HeroId = Hero(s, "cleric").Id, Path = P((3, 3)) });
+                combo = ev.OfType<ShardComboEvent>().SingleOrDefault();
+                var act = ev.OfType<SupportActionEvent>().Single(e => e.SupporterId == Hero(s, "mage").Id);
+                if (combo != null)
+                {
+                    Assert.That(combo.AttackerIds, Is.EqualTo(new[] { Hero(s, "knight").Id }));
+                    Assert.That(combo.SupporterIds, Is.EqualTo(new[] { Hero(s, "mage").Id }));
+                    Assert.That(ev.IndexOf(combo), Is.LessThan(ev.IndexOf(act)), "the combo comes before the support");
+                }
+                return act;
+            }
+            var plain = Crit(false, out var none);
+            var boosted = Crit(true, out var combo);
+            Assert.That(none, Is.Null);
+            Assert.That(combo, Is.Not.Null);
+            Assert.That(plain.Amount, Is.EqualTo(0.3f).Within(1e-4));
+            Assert.That(boosted.Amount, Is.EqualTo(0.3f * (1f + BattleConfig.ShardSupportBonus)).Within(1e-4));
+        }
+
+        [Test]
+        public void Both_ends_on_one_shard_spend_it_once_and_on_two_shards_spend_both()
         {
             var (s1, _) = ShardBattle(0);
             Landed(s1, 0, 4);
-            Assert.That(Shards.Aligned(s1, Hero(s1, "knight"), new Coord(0, 3), Hero(s1, "cleric"), new Coord(0, 5)).Count, Is.EqualTo(1), "one shard both ends see strikes once");
+            var one = Shards.Empowered(s1, Hero(s1, "knight"), new Coord(0, 3), Hero(s1, "cleric"), new Coord(0, 5));
+            Assert.That(one.Count, Is.EqualTo(2), "both ends empowered");
+            Assert.That(one.Select(e => e.Shard).Distinct().Count(), Is.EqualTo(1), "by one shard");
             var (s, ev, _) = Pincer(new Coord(2, 5), new Coord(4, 1));
-            Assert.That(ev.OfType<ShardStrikeEvent>().Count(), Is.EqualTo(2), "the cleric's column and the knight's column");
-            Assert.That(s.Shards, Is.Empty, "both are consumed");
+            Assert.That(ev.OfType<ShardComboEvent>().Count(), Is.EqualTo(2), "the cleric's column and the knight's column");
+            Assert.That(ev.OfType<ShardComboEvent>().SelectMany(c => c.AttackerIds), Is.EquivalentTo(new[] { Hero(s, "knight").Id, Hero(s, "cleric").Id }));
+            Assert.That(s.Shards, Is.Empty, "both are spent");
             var (s3, ev3, _) = Pincer(new Coord(4, 3), new Coord(2, 3));
-            Assert.That(ev3.OfType<ShardStrikeEvent>().Count(), Is.EqualTo(2), "each end on its own shard");
+            Assert.That(ev3.OfType<ShardComboEvent>().Count(), Is.EqualTo(2), "each end on its own shard");
         }
 
         [Test]
-        public void The_preview_and_the_hero_bot_see_a_Shard_Strike()
+        public void The_preview_and_the_hero_bot_see_a_Shard_Combo()
         {
             var (s, _) = Battle(Mini(), Stage(("tank", 3, 3), ("goblin", 0, 0)), ("cleric", 2, 3), ("knight", 5, 3));
             var knight = Hero(s, "knight");
             var plain = BattleEngine.PreviewMove(s, knight.Id, P((4, 3)));
-            Assert.That(Shards.PreviewStrikes(s, plain), Is.Empty);
+            Assert.That(Shards.PreviewEmpowered(s, plain), Is.Empty);
             Landed(s, 4, 3);
             var pv = BattleEngine.PreviewMove(s, knight.Id, P((4, 3)));
-            Assert.That(Shards.PreviewStrikes(s, pv).Count, Is.EqualTo(1));
-            Assert.That(HeroBot.ShardValue(s, pv, knight), Is.EqualTo(BattleConfig.ShardStrikeValue + BattleConfig.ShardStandValue));
+            Assert.That(Shards.PreviewEmpowered(s, pv).Select(e => e.End), Is.EqualTo(new[] { knight }));
+            Assert.That(HeroBot.ShardValue(s, pv, knight), Is.EqualTo(BattleConfig.ShardComboValue + BattleConfig.ShardStandValue));
         }
 
         // ── the cast boost ─────────────────────────────────────────────────────

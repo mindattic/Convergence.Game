@@ -9,8 +9,8 @@ namespace Convergence.App
     /// <summary>
     /// GG-T3112 (BIBLE §14.26): the falling Somnolith shards played on the board (<see cref="ShardLayer"/>): the telegraph,
     /// the fall from the sky (an accelerating streak, like Ricochet's crates, shortened under Reduce Motion) and its
-    /// impact (shake, flash, debris, the explosion cue), the crush on whoever stood there, the Shard Strike's beams of
-    /// light to the pincer and its burst, and the dissolve when its time runs out.
+    /// impact (shake, flash, debris, the explosion cue), the crush on whoever stood there, the Shard Combo's beams of
+    /// light to the empowered attackers and their supporters and its burst, and the dissolve when its time runs out.
     /// </summary>
     public partial class BattleScreen
     {
@@ -161,9 +161,9 @@ namespace Convergence.App
             yield return FloatText(e.VictimId, CombatTextKind.Callout, "Crushed!", 0.3f, 1f, Palette.Bad);
         }
 
-        /// <summary>The Shard Strike: beams of light from the shard to each end of the pincer, the shard flaring and
-        /// shattering into a burst, the power cue and the callout; the bonus hits follow as their own events.</summary>
-        private IEnumerator ShardStrikeAnim(ShardStrikeEvent e)
+        /// <summary>The Shard Combo: beams of light from the shard to each empowered attacker and its supporters, the shard
+        /// flaring and shattering into a burst, the power cue and the callout.</summary>
+        private IEnumerator ShardComboAnim(ShardComboEvent e)
         {
             var v = ShardViews.Get(e.ShardId);
             if (v != null) v.Busy = true;
@@ -171,8 +171,10 @@ namespace Convergence.App
             App.Audio.Sfx("battle.powerup", 1f, 0.75f);
             App.Audio.Sfx("battle.cast", 0.7f, 0.6f);
             var beams = new System.Collections.Generic.List<VisualElement>();
-            foreach (int id in new[] { e.Attacker1Id, e.Attacker2Id })
+            foreach (int id in e.AttackerIds)
                 if (State.UnitById(id) is Unit a) beams.Add(Beam(from, ViewCenter(a)));
+            foreach (int id in e.SupporterIds)
+                if (State.UnitById(id) is Unit su) beams.Add(Beam(from, ViewCenter(su)));
             yield return Tween.Run(Timing.Emphasis, k =>
             {
                 foreach (var b in beams) { b.style.opacity = Mathf.Min(1f, k * 3f); b.style.scale = new Scale(new Vector2(Tween.EaseOut(k), 1f + 0.6f * Mathf.Sin(k * Mathf.PI))); }
@@ -187,7 +189,7 @@ namespace Convergence.App
             bloom.style.backgroundImage = new StyleBackground(Art.Glow);
             bloom.style.unityBackgroundImageTintColor = ShardLight;
             board.FxLayer.Add(bloom);
-            Billboard($"Shard Strike! +{e.Percent}%", Art.Glow, ShardLight, true);
+            Billboard($"Shard Combo! +{e.Percent}%", Art.Glow, ShardLight, true);
             yield return Tween.Run(Timing.Dramatic, k =>
             {
                 float size = BoardView.Tile * Mathf.Lerp(1f, 4f, Tween.EaseOut(k));

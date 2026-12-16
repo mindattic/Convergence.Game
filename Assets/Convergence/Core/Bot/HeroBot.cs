@@ -558,8 +558,8 @@ namespace Convergence.Core.Bot
         /// <summary>Base score of collecting one pickup on the way (GG-T2423: enough to out-weigh a free move's positional terms).</summary>
         private const float PickupWorth = 8f;
 
-        /// <summary>§14.26 (GG-T3111): what a move does with the Somnolith shards: each shard a pincer of it would strike (a
-        /// Shard Strike, <see cref="Shards.PreviewStrikes"/>) is worth <see cref="BattleConfig.ShardStrikeValue"/> more than
+        /// <summary>§14.26 (GG-T3111): what a move does with the Somnolith shards: each pincer end a Shard Combo of it would
+        /// empower (<see cref="Shards.PreviewEmpowered"/>) is worth <see cref="BattleConfig.ShardComboValue"/> more than
         /// the plain pincer; a party member ending on a landed shard (or leaving one) gains (or loses) its
         /// <see cref="Shards.StandValue"/>, which also charges <see cref="BattleConfig.ShardCrushAvoidValue"/> for ending
         /// under a telegraphed one; a foe swapped or shoved under a telegraphed shard is worth
@@ -567,7 +567,7 @@ namespace Convergence.Core.Bot
         public static float ShardValue(BattleState s, MovePreview pv, Unit hero)
         {
             if (s.Shards.Count == 0) return 0f;
-            float v = Shards.PreviewStrikes(s, pv).Count * BattleConfig.ShardStrikeValue;
+            float v = Shards.PreviewEmpowered(s, pv).Count * BattleConfig.ShardComboValue;
             foreach (var u in s.Units)
             {
                 if (!u.Alive || !pv.Positions.TryGetValue(u.Id, out var to) || to == u.Pos) continue;
